@@ -78,20 +78,20 @@ CSA のシナリオで管理者の要件が提示されたら、選択肢を選�
 ### サービス デスク チケットのレイヤー別修正サマリー
 
 ```text
-1. System Property (instance-wide):
+1. System Property（instance全体）:
    Table: sys_properties
    Name:  glide.ui.next_experience.instance_tools_disabled
    Old -> New: true -> false  (captured in Update Set)
 
-2. Shared Landing Configuration (team-wide):
-   Point the Service Desk Next Experience landing shortcut to the active team queue.
+2. Shared Landing Configuration（team共通）:
+   Service Desk Next Experienceのlanding shortcutを稼働中team queueへ向けます。
 
-3. Personalization (single agent):
-   Guide the individual analyst to re-pin her personal Favorite shortcut (do not change global menus).
+3. Personalization（個別agent）:
+   担当者本人に個人Favorite shortcutをpinし直すよう案内します（global menuは変更しません）。
 
-4. Validation:
-   Fresh login in TEST as a standard ITIL analyst confirms landing queue + header tools + personal favorite.
-   Confirm DEV and TEST banner captions and accent colors remain distinct from Production.
+4. 検証:
+   TESTへ標準ITIL analystとして新規loginし、landing queue、header tools、個人favoriteを確認します。
+   DEVとTESTのbanner captionとaccent colorがProductionと区別できることを確認します。
 ```
 
 :::predict 編集する前に影響範囲を予測してください:

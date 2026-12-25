@@ -87,11 +87,11 @@ status: draft
 ### チケットを正確に再現する手順
 
 ```text
-1. Confirm exact instance URL (test vs prod) and whether user is in Core UI or a Workspace.
-2. In Test, click User Menu > Impersonate User > select the reporting analyst.
-3. Open All menu -> filter for "Incident" -> inspect visible modules vs Favorites list.
-4. Test Global Search with a known Incident number (INC0012345) to separate table ACL read access from menu visibility.
-5. End Impersonation and fix ONLY the responsible layer (personal favorite/preference vs group role).
+1. instanceのURLがtestとprodのどちらか、利用者がCore UIとWorkspaceのどちらを使っているか確認します。
+2. TestでUser Menu > Impersonate Userを選び、レポート担当者を指定します。
+3. All menuを開き、"Incident"で絞ります。表示されるmoduleとFavorites listを比較します。
+4. 既知のIncident番号（INC0012345）でGlobal Searchを試し、table ACLによるread accessとmenu表示を切り分けます。
+5. End Impersonationを選び、原因の層（個人のfavorite/preferenceかgroup roleか）だけを直します。
 ```
 
 :::predict メニューを編集する前に原因を診断してください: Favorites から `Incident > Open` を見つけられない担当者が、Global Search で `INC0012345` を検索するとレコードが表示されるのはなぜでしょうか。

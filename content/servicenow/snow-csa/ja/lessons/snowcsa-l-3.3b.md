@@ -57,13 +57,13 @@ ServiceNow は、`task` を拡張する任意のテーブル向けに、**フリ
 
 ```text
 Board: Operations Daily Incident Standup
-Type: Data-Driven (Guided) on table: incident
-Lanes (Vertical): State (New, In Progress, On Hold, Resolved)
-Swimlanes (Horizontal): Priority
+Type: incident tableのData-Driven (Guided)
+Lanes（縦）: State（New, In Progress, On Hold, Resolved）
+Swimlanes（横）: Priority
 Card View fields: Number, Priority, Assignment group, Short description, Opened
-Verification:
-  1. Drag test INC card from "In Progress" -> "On Hold" -> open INC form -> confirm State updated to On Hold.
-  2. Create a private card on a separate Freeform board -> confirm it does NOT appear in incident.list.
+検証:
+  1. test INC cardを"In Progress"から"On Hold"へドラッグし、INC formを開いてStateがOn Holdに更新されたことを確認します。
+  2. 別のFreeform boardにprivate cardを作り、incident.listには表示されないことを確認します。
 ```
 
 なお、Guided VTB 上で担当者がカードを `Resolved` へドラッグした際、**Data Policy または Business Rule** によって `Resolution code` と `Resolution notes` が必須化されている場合は、VTB がガバナンスを素通りさせるのではなく、サーバー側がそれら必須フィールドの入力を強制します。

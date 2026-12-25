@@ -81,13 +81,13 @@ CSA 試験では、どの成果物が行を制御し、どの成果物が列を�
 ## ステップバイステップのチーム設定と引き継ぎ検証
 
 ```text
-1. Build & count-check condition: Assignment group is Network Operations AND Active is true.
-2. Click Save -> Name: "Duty Queue: Network Open" -> Visible to: Group -> Network Operations.
-3. Have the individual analyst add a private Tag ("watch-shift") to her three followed records.
-4. Impersonate a second Network Operations member in TEST:
-   - Confirm "Duty Queue: Network Open" appears under List Context Menu > Filters and returns exact rows.
-   - Confirm the analyst's private "watch-shift" tag is NOT visible to teammates.
-5. Document the filter owner in the team handover runbook, and verify via non-admin impersonation in TEST that restricted HR or security records tagged during triage remain hidden by table ACLs.
+1. 条件を作成して件数を照合: Assignment group is Network Operations AND Active is true。
+2. Saveを選び、Nameを"Duty Queue: Network Open"、Visible toをGroup、Network Operationsに設定します。
+3. 担当者本人にフォローしている3件のレコードへprivate Tag（"watch-shift"）を追加してもらいます。
+4. TESTでNetwork Operationsの別メンバーをImpersonateします:
+   - List Context Menu > Filtersに"Duty Queue: Network Open"が表示され、対象の行だけが返ることを確認します。
+   - 担当者個人のprivate "watch-shift" tagがチームの他のメンバーに見えないことを確認します。
+5. filter ownerをチームの引き継ぎ手順書へ記録します。TESTで非adminをImpersonateし、triage中にtagを付けた制限HR/security recordがtable ACLによって非表示のままか確認します。
 ```
 
 :::predict 回答する前に予測してください: ある担当者が HR ケースに `network-review` という共有タグを付けた場合、`Network Operations` の同僚はそのタグ一覧から該当 HR ケースを開けるでしょうか。

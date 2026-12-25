@@ -136,12 +136,12 @@ CSA のナレッジ問題では次の 2 つの見分けが決め手になるこ�
 ### 古くなったパスワード リセット記事の実践修正フロー
 
 ```text
-1. Inspect existing article metrics: views, star rating, Helpful %, and attached Incidents.
-2. Check out / create updated Draft using the Standard Troubleshooting template under Category: Account Access.
-3. Submit for Review -> peer Knowledge Approver verifies steps and approves -> transitions to Published.
-4. Test Actionable Feedback in TEST: flag a test article -> confirm kb_feedback_task generates and routes to the article owner.
-5. Attach the published article to a test Incident via Agent Assist and verify symptom-keyword search ranks it #1.
-6. Verify in TEST via non-admin Employee Center impersonation that only the updated article appears in search.
+1. 既存記事のview、star rating、Helpful %、関連Incidentを確認します。
+2. Category: Account AccessでStandard Troubleshooting templateを使い、更新Draftをcheck outまたは作成します。
+3. Submit for Reviewを選び、peer Knowledge Approverが手順を確認、承認してPublishedへ移します。
+4. TESTでActionable Feedbackを試します。test articleをflagし、kb_feedback_taskが作られてarticle ownerへ割り当たることを確認します。
+5. Agent AssistからPublished articleをtest Incidentへ添付し、症状keyword検索で1位になることを確認します。
+6. TESTで非admin Employee Center利用者をImpersonateし、更新記事だけが検索に出ることを確認します。
 ```
 
 :::predict Publish をクリックする前に予測してください: ある担当者が複雑な VPN 障害を解決し、インシデント フォームの `Knowledge` チェックボックスをオンにしました。その記事は直ちに Service Portal の全社員に表示されるでしょうか。

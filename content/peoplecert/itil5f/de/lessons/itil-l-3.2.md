@@ -4,13 +4,29 @@ exam: itil5f
 lang: de
 title: "Aktivitäten zu Entdeckung und Gestaltung"
 summary: "Erklären Sie die Entdeckung von Nachfrage und die Gestaltung von Produkten und Services, die zu Ergebnissen passen."
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-3.2]
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["The product and service lifecycle", "operation, delivery and support"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["A shared understanding of how value is defined and delivered", "Measurable performance and informed decision-making"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Vorprüfung für ein städtisches Genehmigungsportal
+Ein Stadtrat will sechs veraltete Genehmigungswebsites, vier gemeinsame E-Mail-Postfächer und eine stark ausgelastete Telefonwarteschlange in einem Portal für Einwohnerinnen und Einwohner zusammenführen. Ein Softwareanbieter legt innerhalb von 48 Stunden einen attraktiven Preis vor. Die Rechtsberatung weist jedoch darauf hin, dass gesetzliche Fristen je nach Genehmigungsart stark variieren. Das Frontpersonal erwartet nach Kommunalwahlen außerdem deutliche Nachfragespitzen. Vor dem Vertrag müssen Entdecken und Gestalten Nachfrage belegen, die Belegqualität bewerten sowie Randbedingungen und ausgeschlossene Leistungen festhalten.
+:::
 
-Ein Stadtrat möchte ein einzelnes Genehmigungsportal, nachdem Einwohnerinnen und Einwohner sechs Websites, E-Mail Postfächer und eine Telefonwarteschlange für routinemäßige Lizenzen nutzen. Entwicklerinnen und Entwickler nennen innerhalb von Tagen einen Baupreis, während Geschäftsteams warnen, dass gesetzliche Regeln je nach Genehmigungstyp abweichen und Frontpersonal nach Wahlen Nachfragespitzen erwartet. Der Sponsor fragt, was Entdeckung und Gestaltung vor der Beschaffung klären müssen, sodass der Rat kein elegantes Formularsystem kauft, das an der ersten gesetzlichen Frist scheitert, auf die es trifft.
-
-## Was Sie wissen müssen
+## Entdecken: Problem, Nachfrage und Belegqualität nachweisen
 
 ### Entdeckung beweist Problem und Nachfrage
 
@@ -42,9 +58,8 @@ Konsumenten, Frontpersonal, Risikoverantwortliche und Lieferanten enthüllen Fak
 
 Wählen Sie Optionen, die betroffene Rollen früh einbeziehen und ihre Belege erfassen. Späte Konsultation nach der Beschaffung funktioniert in der Regel als Ankündigung und nicht als Gestaltung.
 
-Die Überprüfung braucht eine neue Beobachtung und keine Erinnerung an die eben vorgenommene Änderung. Öffnen Sie den Ticketdatensatz für den Sprint zu Entdeckung und Gestaltung der Genehmigungen erneut und vergleichen Sie den Vorherwert, die vorgenommene Aktion und den Nachherwert in denselben Feldern. Prüfen Sie neben dem unmittelbaren Ergebnis auch die Beständigkeit: Eine Einstellung, die am falschen Ort gespeichert wurde, eine Rolle, die der falschen Gruppe erteilt wurde, oder ein Dokument, das aus dem falschen Service Datensatz verlinkt ist, können einen flüchtigen Blick bestehen und bei der nächsten Prüfung scheitern. Schauen Sie auch seitwärts auf Nachbarn. Wenn sich ein Lieferantendatensatz geändert hat, bestätigen Sie, dass der Datensatz des Servicekonsumenten weiterhin auf den gültigen Vertrag zeigt. Wenn sich eine Wertstromkarte geändert hat, bestätigen Sie, dass verantwortliche Person und aktuelle Schrittzahlen weiterhin zum Teamboard passen. Wenn ein Practice Guide aktualisiert wurde, bestätigen Sie, dass die lokale Verfahrensanweisung auf die neue Version zeigt und nicht auf eine heruntergeladene Kopie, für die niemand mehr verantwortlich ist. Notieren Sie die genaue Quelle, die Sie konsultiert haben, das Datum und das Feld, das den Erfolg belegt hat, sodass eine prüfende Person die Kontrolle wiederholen kann, ohne Sie erneut um eine Anmeldung zu bitten. Diese Gewohnheit verwandelt eine plausible Antwort in Belege, und Belege sind es, die Prüfungsoptionen belohnen, wenn zwei Wahlmöglichkeiten hilfreich klingen, aber nur eine zum angegebenen Ziel, zum Umfang und zur Randbedingung passt.
 
-## So funktioniert es in der Praxis
+## Gestalten: vollständiges Angebot statt nur Bildschirmmasken
 
 Führen Sie Entdeckung und Gestaltung für das Genehmigungsportal als Belegsprint vor der Beschaffung durch.
 
@@ -56,11 +71,12 @@ Führen Sie Entdeckung und Gestaltung für das Genehmigungsportal als Belegsprin
 6. Veröffentlichen Sie den Gestaltungsentscheidungsdatensatz mit Kennzahlen, verantwortlichen Personen und ungelösten Risiken für den Sponsor.
 
 ```text
-discovery evidence: volumes, failures, legal duties, workarounds
-design scope: outcomes, inclusions, exclusions
-constraints: statute, accessibility, staffing, suppliers
-prototype: two hardest permit journeys
-decision record: measures, owners, risks
+Entscheidungsdatensatz Entdecken und Gestalten vor der Beschaffung:
+- Entdeckungsbelege: 12 Monate Genehmigungsvolumen, Fehlerursachen, Spitzen nach Wahlen
+- Belegvertrauen: Hoch bei gesetzlicher Frist (juristisch bestätigt), mittel bei Wechsel zum Onlinekanal
+- Gestaltungsgrenzen: Bau-, Veranstaltungs- und Parkgenehmigungen enthalten; Widersprüche zu Denkmalschutz in Phase 2 ausgeschlossen
+- Prototypbeleg: die 2 schwierigsten Abläufe mit Einwohnern, Sachbearbeitung und Screenreadern getestet
+- Tor für Beschaffung: benannte Verantwortung, Betriebsmodell, Barrierefreiheitsprüfung und offene Risiken dokumentiert
 ```
 
 Der Sprint kehrt die Gewohnheit Angebot zuerst um. Die Beschaffung bepreist nun ein definiertes Angebot statt einer Vermutung. Umgehungen des Frontpersonals werden zu Gestaltungsinputs, was den Bau davor schützt, sie während der Überführung neu zu entdecken. Der Sponsor kann Entdeckungsbefunde mit Zuversicht finanzieren, weil jede Behauptung auf beobachtete Nachfrage oder Pflicht zurückführt.
@@ -71,27 +87,40 @@ Der Sprint kehrt die Gewohnheit Angebot zuerst um. Die Beschaffung bepreist nun 
 | Gestalten | Angebotsform und Grenzen | Umfangswachstum während des Baus |
 | Prototyp | Getestete harte Wege | Überraschungen bei gesetzlichen Fristen |
 
-## Häufige Fehler
+### Vor dem Vertrag das Beschaffungstor prüfen
 
-- **Einen Bau vor der Entdeckung anbieten.** Ein präziser Preis für das falsche Problem ist weiterhin Verschwendung.
-- **Nur Bildschirme gestalten.** Rollen, Gesetz, Daten und Partner entscheiden den Erfolg ebenso stark wie Schnittstellen.
-- **Nach der Beschaffung konsultieren.** Späte Beteiligung kündigt Entscheidungen an, statt sie zu verbessern.
-- **Umgehungen ignorieren.** Abkürzungen von Beschäftigten kodieren oft echte Randbedingungen, die die Gestaltung einhalten muss.
-- **Ausschlüsse überspringen.** Unbegrenzter Umfang garantiert umstrittenen Bauaufwand und Zeitpläne.
+Vor einer Ausschreibung bestätigt der Service Owner den Umfang der Bau-, Veranstaltungs- und Parkgenehmigungen und dokumentiert Denkmalschutz-Widersprüche ausdrücklich als Phase-2-Ausschluss. Annahmen zum Wechsel vom Telefon ins Web erhalten eine mittlere Vertrauensstufe und einen Puffer für Lizenzen und Support. Die Sachbearbeitung bestätigt Spitzenbesetzung und Ausnahmeübergaben. Einwände aus Barrierefreiheitstests werden mit verantwortlicher Person protokolliert. Diese Belege verhindern, dass ein Rabatttermin den Rat auf einen unklaren Umfang festlegt.
 
-## Prüfungsschwerpunkt
+### Ähnliche Prüfungsoptionen zu itil-3.2 unterscheiden
 
 - Platzieren Sie Nachfragebelege vor der Lösungsauswahl in Entdeckungsfragen.
 - Beurteilen Sie Gestaltung nach Ergebnissen, Randbedingungen, Grenzen und Betriebsmodell gemeinsam.
 - Beziehen Sie betroffene Rollen früh ein und bewahren Sie Abweichung im Datensatz.
 - Nutzen Sie Prototypen für harte Wege, bevor Sie Beschaffungsmittel binden.
 
-## Zusammenfassung
+### Die schwierigsten Abläufe zuerst prototypisieren
 
-- Beginnen Sie bei dem Sprint zu Entdeckung und Gestaltung der Genehmigungen mit dem angegebenen Ergebnis, benennen Sie die verantwortliche Person und prüfen Sie den Datensatz, der das Ergebnis belegt.
-- **Entdeckung beweist Problem und Nachfrage**: Entdeckung ermittelt das Konsumentenproblem, die betroffenen Gruppen, aktuelle Kosten und Schmerzen sowie das finanzierungswürdige Ergebnis.
-- **Gestaltung passt zu Ergebnis, Kontext und Randbedingungen**: Gestaltung verwandelt das entdeckte Problem in eine Angebotsform: Ergebnisse, Umfang, Interaktionen, Rollen, Informationsbedarf, Partnerinputs und Kennzahlen.
-- **Belegqualität steuert den Übergang von Entdeckung zu Gestaltung**: Entdeckung erzeugt Befunde von ungleicher Qualität.
-- **Entdeckung geht nach der Gestaltung weiter**: Nachfrage zu verstehen ist keine Phase, die endet, wenn Gestaltung beginnt.
-- **Beteiligung von Stakeholdern verbessert beide Phasen**: Konsumenten, Frontpersonal, Risikoverantwortliche und Lieferanten enthüllen Fakten, die Dokumente verbergen.
-- Schließen Sie das Ticket erst, wenn eine neue Prüfung zum Ziel passt und die Belege im Datensatz stehen.
+Teams verbringen oft Wochen damit, Anmeldung und Standardprofile zu polieren, während schwierige rechtliche Ausnahmen bis zum Ende warten. Hier dreht ein guter Entwurf die Reihenfolge um. Für mehrere Parteien bei Veranstaltungsgenehmigungen mit überlappenden Lärmschutzregeln und gewerbliche Schildverlängerungen nach Kommunalwahlen werden zuerst grobe klickbare Prototypen erstellt. Einwohnerinnen, Einwohner und Sachbearbeitung testen sie mit aktiven Screenreadern. Wenn fünf Testpersonen an einer mehrdeutigen gesetzlichen Frage hängen bleiben, bringt das in zwei Nachmittagen mehr Erkenntnis als ein isoliert geprüftes 60-seitiges Anforderungsdokument.
+
+### Vor dem Beschaffungstor Entscheidungen und Belege prüfen
+
+Vor Ausschreibung oder Vertragsunterzeichnung bestätigt der Service Owner vier Punkte. Bau-, Veranstaltungs- und Parkgenehmigungen sind mit den jeweiligen Fristen innerhalb des Umfangs. Widersprüche zu Denkmalschutz stehen ausdrücklich auf der Liste für Phase 2. Unsichere Annahmen, etwa der Anteil der Anrufenden, die auf Onlineformulare wechseln, tragen eine mittlere Vertrauensstufe und einen flexiblen Puffer für Lizenzen oder Support. Sachbearbeitungsleitung, Rechtsberatung und Support haben die Besetzung in Spitzenwochen und Übergaben für Ausnahmen bestätigt. Einwände von Frontpersonal oder Barrierefreiheitstestern sind mit verantwortlicher Person protokolliert, statt vor der Rabattfrist am Freitag glattgebügelt zu werden.
+
+Die Entwurfsentscheidungen werden anschließend an messbare Betriebsziele gebunden: keine verpassten gesetzlichen Fristen während der Nachwahlspitzen, weniger unvollständige Erstanträge und nachgewiesene Screenreader- sowie Tastaturbedienung auf den zwei schwierigsten Wegen. Diese Baseline hilft Bau- und Überführungsteams, Erfolg zu erkennen.
+
+:::predict Vorhersage vor der Prüfung: Ein Anbieter gewährt 20 Prozent Rabatt, wenn der Stadtrat diesen Freitag einen Vertrag mit festem Umfang unterschreibt, bevor Sachbearbeitung begleitet oder gesetzliche Fristen je Genehmigungsart geprüft wurden. Warum sollte der Sponsor die Beschaffung vertagen?
+Ein Bauvertrag vor Entdecken und Gestalten bindet den Rat an einen Preis für ein ungeprüftes Problem. Gesetzliche Fristen, Barrierefreiheit und Spitzenbesetzung werden später zu teuren Änderungsaufträgen oder zu einem Portal, das am ersten Tag geltende Pflichten verletzt.
+:::
+
+:::warning Häufige Fehler bei Entdecken und Gestalten
+- Direkt zu Anbieterpreisen springen: Ein genauer Preis für den falschen Umfang bleibt Verschwendung.
+- Gestaltung mit Oberflächenpolitur verwechseln: Rollen, Recht, Kapazität und klare Ausschlüsse gehören zum Entwurf.
+- Eine eindrückliche Anekdote als bestätigte Nachfrage behandeln: Belegqualität und Unbekanntes müssen sichtbar sein.
+- Betroffene Sachbearbeitung erst nach Vertragsabschluss einbeziehen: Dann wird Beteiligung zur Ankündigung statt zur frühen Fehlererkennung.
+:::
+
+:::exam-lens ITIL Foundation (Version 5), Prüfpunkte zum Lernziel itil-3.2
+- Nachfrage, Volumen, Umgehungen und Randbedingungen aus Entdecken gehören vor Preis und Lieferantenauswahl.
+- Vollständige Gestaltung umfasst Ergebnisse, Rollen im Betrieb, rechtliche und barrierefreie Vorgaben, Kennzahlen und ausdrückliche Ausschlüsse.
+- Betroffene Gruppen früh einbeziehen, schwierige Abläufe zuerst prototypisieren und Rückmeldungen auch nach der Gestaltungsfreigabe berücksichtigen.
+:::

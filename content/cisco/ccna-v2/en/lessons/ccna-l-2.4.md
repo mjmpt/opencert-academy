@@ -79,24 +79,32 @@ Run the bottom-up `show` sequence on `SW-FIN#` to uncover why Finance workstatio
     "show interfaces status": "Port      Name           Status       Vlan       Duplex  Speed Type\nGi1/0/13  fin-desk-13    connected    40         a-full a-1000 10/100/1000BaseTX\nGi1/0/14  fin-desk-14    err-disabled 40         auto   auto   10/100/1000BaseTX\nGi1/0/15  fin-desk-15    connected    40         a-full a-1000 10/100/1000BaseTX",
     "show interfaces status err-disabled": "Port      Name           Status       Reason               Err-disabled Vlans\nGi1/0/14  fin-desk-14    err-disabled bpduguard            40",
     "show logging": "Syslog logging: enabled (0 messages dropped)\nLog Buffer (32768 bytes):\nNov 23 03:12:44.980: %SPANTREE-2-BLOCK_BPDUGUARD: Received BPDU on port Gi1/0/14 with BPDU Guard enabled. Disabling port.\nNov 23 03:12:45.221: %PM-4-ERR_DISABLE: bpduguard error detected on Gi1/0/14, putting Gi1/0/14 in err-disable state",
-    "show mac address-table interface Gi1/0/14": "          Mac Address Table\n-------------------------------------------\nVlan    Mac Address       Type        Ports\n----    -----------       --------    -----\n(no dynamic MAC addresses currently learned on Gi1/0/14)"
+    "show mac address-table interface Gi1/0/14": "          Mac Address Table\n-------------------------------------------\nVlan    Mac Address       Type        Ports\n----    -----------       --------    -----\n(no dynamic MAC addresses currently learned on Gi1/0/14)",
+    "show int status": "Port      Name           Status       Vlan       Duplex  Speed Type\nGi1/0/13  fin-desk-13    connected    40         a-full a-1000 10/100/1000BaseTX\nGi1/0/14  fin-desk-14    err-disabled 40         auto   auto   10/100/1000BaseTX\nGi1/0/15  fin-desk-15    connected    40         a-full a-1000 10/100/1000BaseTX",
+    "show int status err-disabled": "Port      Name           Status       Reason               Err-disabled Vlans\nGi1/0/14  fin-desk-14    err-disabled bpduguard            40"
   },
   "tasks": [
     {
       "prompt": "Check port operational status across the Finance switch using show interfaces status",
-      "accept": ["^show\\s+int(erfaces)?\\s+status$"],
+      "accept": [
+        "^show\\s+int(erfaces)?\\s+status$"
+      ],
       "hint": "Run: show interfaces status",
       "success": "Spotted Gi1/0/14 in err-disabled state while neighboring Finance desks Gi1/0/13 and Gi1/0/15 are connected."
     },
     {
       "prompt": "Identify the exact protection trigger using show interfaces status err-disabled",
-      "accept": ["^show\\s+int(erfaces)?\\s+status\\s+err-disabled$"],
+      "accept": [
+        "^show\\s+int(erfaces)?\\s+status\\s+err-disabled$"
+      ],
       "hint": "Run: show interfaces status err-disabled",
       "success": "Confirmed Reason: bpduguard on VLAN 40."
     },
     {
       "prompt": "Check timestamped overnight events with show logging to establish when and why BPDU Guard fired",
-      "accept": ["^show\\s+logging$"],
+      "accept": [
+        "^show\\s+logging$"
+      ],
       "hint": "Run: show logging",
       "success": "Pinpointed the exact 03:12:44 event: %SPANTREE-2-BLOCK_BPDUGUARD (Severity 2 Critical) triggered when a rogue switch was plugged into desk 14."
     }

@@ -142,7 +142,7 @@ Siempre que dos grupos de partes interesadas tiren en direcciones opuestas apoy�
 4. Publique abiertamente los resultados del piloto a todas las partes afectadas (**Colaborar y promover la visibilidad**) para detectar sorpresas pronto.
 5. Registre en la gobernanza el compromiso elegido, el propietario designado y el disparador objetivo de revisión para que la ejecución avance con fluidez.
 
-### Diferenciar opciones similares del examen en itil-4.2b
+### Diferenciar opciones similares del examen en itil-4.2
 
 Las preguntas sobre resolución de conflictos entre principios rectores evalúan el juicio equilibrado frente a posturas extremas:
 - Descarte opciones donde un principio anula por completo riesgos válidos planteados por otro (como apresurar una automatización total ignorando a grupos excluidos o la seguridad normativa).

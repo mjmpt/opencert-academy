@@ -82,24 +82,31 @@ SVI `Vlan10`／`Vlan20`、ルーテッドアップリンク `Gi1/0/48`、およ�
     "show interfaces Gi1/0/48 switchport": "Name: Gi1/0/48\nSwitchport: Disabled",
     "show interfaces GigabitEthernet1/0/48 switchport": "Name: Gi1/0/48\nSwitchport: Disabled",
     "show int Gi1/0/48 switchport": "Name: Gi1/0/48\nSwitchport: Disabled",
-    "show ip arp vlan 20": "Protocol  Address      Age (min)  Hardware Addr   Type   Interface\nInternet  10.1.20.1           -   0050.56a0.0114  ARPA   Vlan20\nInternet  10.1.20.15          3   0021.5a3c.7788  ARPA   Vlan20"
+    "show ip arp vlan 20": "Protocol  Address      Age (min)  Hardware Addr   Type   Interface\nInternet  10.1.20.1           -   0050.56a0.0114  ARPA   Vlan20\nInternet  10.1.20.15          3   0021.5a3c.7788  ARPA   Vlan20",
+    "show int GigabitEthernet1/0/48 switchport": "Name: Gi1/0/48\nSwitchport: Disabled"
   },
   "tasks": [
     {
       "prompt": "show ip interface brief で Vlan10、Vlan20、ルーテッドアップリンク Gi1/0/48 がすべて up/up であることを確認してください",
-      "accept": ["^show\\s+ip\\s+int(erface)?\\s+brief$"],
+      "accept": [
+        "^show\\s+ip\\s+int(erface)?\\s+brief$"
+      ],
       "hint": "実行コマンド：show ip interface brief",
       "success": "Vlan10 (10.1.10.1)、Vlan20 (10.1.20.1)、および Gi1/0/48 (10.1.255.1) が up/up であることを確認しました。"
     },
     {
       "prompt": "show ip route で直接接続 (C)、ローカル (L)、デフォルトスタティック (S*) ルートを確認してください",
-      "accept": ["^show\\s+ip\\s+route$"],
+      "accept": [
+        "^show\\s+ip\\s+route$"
+      ],
       "hint": "実行コマンド：show ip route",
       "success": "ip routing が有効であり、両 VLAN の C/L エントリと 10.1.255.2 経由の S* 0.0.0.0/0 が登録されていることを確認しました。"
     },
     {
       "prompt": "show interfaces Gi1/0/48 switchport で Gi1/0/48 がレイヤ 3 ルーテッドポートであることを証明してください",
-      "accept": ["^show\\s+int(erfaces)?\\s+(GigabitEthernet|Gi)1/0/48\\s+switchport$"],
+      "accept": [
+        "^show\\s+int(erfaces)?\\s+(GigabitEthernet|Gi)1/0/48\\s+switchport$"
+      ],
       "hint": "実行コマンド：show interfaces Gi1/0/48 switchport",
       "success": "Switchport: Disabled を確認し、Gi1/0/48 が VLAN や STP なしの純粋なレイヤ 3 ポートとして動作していることを証明しました。"
     }

@@ -78,12 +78,12 @@ Incident Management 責任者から「`State = Resolved` のときに `Resolutio
 - 担当者が保存前に編集もできる再利用可能な初期値（`Category`、`Assignment group`、`Impact`）をワンクリックで呼び出したい -> **Form Template（`sys_template`）**を公開します。
 
 ```text
-Template contract recorded in ticket:
+ticketに記録するtemplateの要件:
 - Name: Network Incident (Branch Default)
 - Visibility: Group (Service Desk & Network Operations)
 - Prefills: Category=Network, Assignment group=Network Operations
-- Human-reviewed before submit: Caller, Impact, Urgency, Short description
-- Verified: Override Impact=1 succeeds; existing incidents untouched.
+- submit前に担当者が確認する項目: Caller, Impact, Urgency, Short description
+- 検証結果: Override Impact=1は成功し、既存Incidentは変更されません。
 ```
 
 :::predict 設定する前に予測してください: ある関係者が、承認済み Business Service を選択しない限り P1 インシデントを一切送信できないようにするテンプレートを求めています。フォーム テンプレートだけで十分でしょうか。

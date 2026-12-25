@@ -4,13 +4,29 @@ exam: itil5f
 lang: de
 title: "Leitprinzipien auf Konflikte anwenden"
 summary: "Wenden Sie die Leitprinzipien an, wenn sie eine Entscheidung in verschiedene Richtungen ziehen."
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.2]
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["ITIL Guiding Principles", "make better decisions"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["Alignment between governance, practices and continual improvement", "Holistic thinking across people, technology and partners"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Konflikt um Buchungskanäle im kommunalen Gesundheitsdienst
+Ein regionaler Gesundheitsdienst will Terminfehler in 14 Stadtteilen verringern. In benachteiligten Vierteln ist die Breitbandversorgung lückenhaft, und ältere Menschen sind auf telefonische Buchung angewiesen. Ein Softwareanbieter empfiehlt vollständige digitale Automatisierung und die sofortige Schließung des Telefondienstes. Ärzteschaft, Leitung und Patientenvertretungen berufen sich auf unterschiedliche Leitprinzipien. Der Konflikt braucht einen begrenzten, sichtbaren Versuch mit dokumentierter Abwägung statt einer Debatte über Schlagworte.
+:::
 
-Ein kommunaler Gesundheitsservice muss Buchungsfehler für Termine senken, ohne das Vertrauen in benachteiligten Stadtvierteln zu verlieren, in denen der digitale Zugang lückenhaft ist. Ein Lieferant schlägt vollständige Automatisierung und die Schließung des Telefonkanals vor. Ärzteschaft beruft sich auf den Ausgangspunkt und auf Einfachheit, Management beruft sich auf Wert und Sichtbarkeit, und Patientengruppen verlangen Zusammenarbeit, bevor ein Kanal geschlossen wird. Die verantwortliche Person für den Service muss die Prinzipienspannung öffentlich lösen, mit einem Piloten, der Fortschritt beweist, statt mit einer Debatte, die Parolen wiederholt.
-
-## Was Sie wissen müssen
+## Warum Leitprinzipien in unterschiedliche Richtungen ziehen
 
 ### Konflikte sind normal und aufschlussreich
 
@@ -42,9 +58,58 @@ Ganzheitliche Anwendung fragt, wer die Kosten trägt, wenn eine lokal effiziente
 
 Achten Sie in richtigen Antworten auf eine Analyse betroffener Gruppen. Optionen, die nur durchschnittliche Einsparungen zählen und ausgeschlossene Benutzerinnen und Benutzer ignorieren, bestehen die ganzheitliche Prüfung nicht.
 
-Die Überprüfung braucht eine neue Beobachtung und keine Erinnerung an die eben vorgenommene Änderung. Öffnen Sie den Ticketdatensatz für den Piloten der Gesundheitsbuchung erneut und vergleichen Sie den Vorherwert, die vorgenommene Aktion und den Nachherwert in denselben Feldern. Prüfen Sie neben dem unmittelbaren Ergebnis auch die Beständigkeit: Eine Einstellung, die am falschen Ort gespeichert wurde, eine Rolle, die der falschen Gruppe erteilt wurde, oder ein Dokument, das aus dem falschen Service Datensatz verlinkt ist, können einen flüchtigen Blick bestehen und bei der nächsten Prüfung scheitern. Schauen Sie auch seitwärts auf Nachbarn. Wenn sich ein Lieferantendatensatz geändert hat, bestätigen Sie, dass der Datensatz des Servicekonsumenten weiterhin auf den gültigen Vertrag zeigt. Wenn sich eine Wertstromkarte geändert hat, bestätigen Sie, dass verantwortliche Person und aktuelle Schrittzahlen weiterhin zum Teamboard passen. Wenn ein Practice Guide aktualisiert wurde, bestätigen Sie, dass die lokale Verfahrensanweisung auf die neue Version zeigt und nicht auf eine heruntergeladene Kopie, für die niemand mehr verantwortlich ist. Notieren Sie die genaue Quelle, die Sie konsultiert haben, das Datum und das Feld, das den Erfolg belegt hat, sodass eine prüfende Person die Kontrolle wiederholen kann, ohne Sie erneut um eine Anmeldung zu bitten. Diese Gewohnheit verwandelt eine plausible Antwort in Belege, und Belege sind es, die Prüfungsoptionen belohnen, wenn zwei Wahlmöglichkeiten hilfreich klingen, aber nur eine zum angegebenen Ziel, zum Umfang und zur Randbedingung passt.
 
-## So funktioniert es in der Praxis
+## Interaktives Entscheidungslabor: Buchungskanäle abwägen
+
+```oca-lab
+{
+  "id": "itil-l-4-2b-conflict-branch",
+  "type": "branch",
+  "title": "Konflikte der Leitprinzipien bei Gesundheitsbuchungen lösen",
+  "prompt": "Treffen Sie zwei aufeinanderfolgende Governance-Entscheidungen zu Effizienz, Zugangsgerechtigkeit, Rückmeldung und dokumentiertem Abschluss.",
+  "trademark": "Illustrative governance exercise. ITIL is a registered trademark of PeopleCert. OpenCert Academy is not affiliated with or endorsed by PeopleCert.",
+  "start": "c1",
+  "nodes": {
+    "c1": {
+      "prompt": "Schritt 1: Der Anbieter sagt in einer Tabelle 32 Prozent Einsparung voraus, wenn der Telefondienst am Starttag schließt und alle Patienten ein automatisiertes Webformular nutzen. Die Patientenvertretung warnt vor verpassten Terminen in Vierteln mit schlechtem Internet. Was sollte der Service Owner entscheiden?",
+      "choices": [
+        {
+          "label": "Einen zeitlich begrenzten, sichtbaren Pilot mit Patientenvertretungen und Ärzteschaft durchführen: zuerst das Webformular vereinfachen, Telefonzugang beibehalten und Buchungsfehler, versäumte Termine und Zugangslücken je Stadtteil veröffentlichen",
+          "outcome": "Verbindet Zugang, Iteration, Sichtbarkeit und Einfachheit",
+          "verdict": "best",
+          "explain": "Ganzheitliches Denken zeigt, wer die versteckten Folgen einer Telefonschließung trägt: verpasste Termine und volle Ambulanzen. Ein iterativer Pilot mit offenen Stadtteildaten klärt den Konflikt mit Belegen statt Prognosedurchschnitten.",
+          "next": "c2"
+        },
+        {
+          "label": "Den Telefonkanal sofort aufgrund der prognostizierten durchschnittlichen Einsparung von 32 Prozent schließen, damit die Automatisierung schneller den vollen Umfang erreicht",
+          "outcome": "Senkt lokale Kosten auf Kosten ausgeschlossener Patienten",
+          "verdict": "avoid",
+          "explain": "Durchschnittliche Einsparungen verdecken schwere Nachteile für ausgeschlossene Gruppen und verlagern höhere Kosten auf verpasste Termine und unangemeldete Ambulanzbesuche. Das verletzt „Fokus auf Wert“ und „Ganzheitlich denken und arbeiten“."
+        }
+      ]
+    },
+    "c2": {
+      "prompt": "Schritt 2: Nach sechs Wochen Pilotdaten haben vereinfachte Webhinweise Onlinefehler um 60 Prozent gesenkt. Zwei Stadtteile sind jedoch weiterhin stark auf telefonische Buchung angewiesen. Ärzteschaft und Leitung vereinbaren, gezielten Telefonsupport parallel zu vereinfachten Online-Erinnerungen beizubehalten. Wie sollte der Service Owner den Prinzipienkonflikt abschließen?",
+      "choices": [
+        {
+          "label": "Den Kompromiss nur informell im Sitzungsprotokoll festhalten, damit Teams ohne zusätzliche Dokumentation flexibel bleiben",
+          "outcome": "Nicht dokumentierte Abwägungen führen zu neuen Streitigkeiten",
+          "verdict": "avoid",
+          "explain": "Informelle Absprachen werden unterschiedlich erinnert und beim nächsten Budgetreview oder Vorfall erneut verhandelt."
+        },
+        {
+          "label": "Gewählte Abwägung, Pilotbelege je Stadtteil, verantwortliche entscheidende Person und konkreten Prüfauslöser dokumentieren, der die Kanalverteilung später erneut öffnet",
+          "outcome": "Nachvollziehbarer Governance-Beschluss",
+          "verdict": "best",
+          "explain": "Der Konflikt ist erst beigelegt, wenn Abwägung, Belege, benannte Verantwortung und Auslöser zur Wiederaufnahme festgehalten sind. So kann das Team handeln und die kontinuierliche Verbesserung die Wahl später prüfen."
+        }
+      ]
+    }
+  }
+}
+```
+
+## Ausgeschlossene Gruppen schützen und Konflikte sauber abschließen
 
 Lösen Sie die Entscheidung zum Buchungskanal durch einen sichtbaren Piloten mit Zugangsschutzmaßnahmen.
 
@@ -56,11 +121,12 @@ Lösen Sie die Entscheidung zum Buchungskanal durch einen sichtbaren Piloten mit
 6. Entscheiden Sie über die Zukunft der Kanäle erst, nachdem Pilot Ergebnisse den Wert für jede betroffene Gruppe bewiesen haben.
 
 ```text
-reality map: access, errors, effort by neighbourhood
-pilot: digital prompts, phones retained
-deterrence measures: errors, access gaps, trust, staff load
-simplify first: booking form before automation
-decision: evidence published, groups included
+Protokoll zur Abwägung der Gesundheitsbuchung:
+- Konflikt: automatisierte Webbuchung gegen Telefonzugang in 14 Stadtteilen
+- Pilotbelege: Webfehler um 60 % gesunken; 2 Stadtteile weiter zu 65 % auf Telefon angewiesen
+- Vereinbarte Lösung: vereinfachtes Webformular als Hauptweg, Telefonteam für 2 Stadtteile behalten
+- Verantwortlich: Service Owner für Zugang im kommunalen Gesundheitsdienst
+- Prüfauslöser: Breitbandzugang über 85 % oder Terminausfalllücke unter 2 % für 2 Quartale
 ```
 
 Der Pilot ehrt konkurrierende Prinzipien, ohne sich einem von ihnen zu ergeben. Bedenken zu Einfachheit und Ausgangspunkt prägen die Gestaltung. Wert und Sichtbarkeit prägen die Kennzahlen. Ganzheitliche Analyse schützt Einwohnerinnen und Einwohner, die Durchschnitte verbergen würden. Automatisierung verdient ihren Platz erst, nachdem der vereinfachte Weg sich mit echten Buchungen bewährt hat.
@@ -71,27 +137,29 @@ Der Pilot ehrt konkurrierende Prinzipien, ohne sich einem von ihnen zu ergeben. 
 | Geschwindigkeit gegenüber Vertrauen | Iterativer Fortschritt | Sichtbare Rückmeldung und Fehlerraten |
 | Einfachheit gegenüber Kontrollen | Beginnen Sie, wo Sie sind | Bestandsaufnahme des aktuellen Prozesses |
 
-## Häufige Fehler
+### Telefonzugang anhand von Pilotdaten steuern
 
-- **Ein Prinzip zum Gewinner erklären.** Ungewichtete Siege erzeugen Fehler, die die anderen Prinzipien vorhergesagt hatten.
-- **Kanäle aufgrund prognostizierter Einsparungen schließen.** Ausgeschlossene Benutzerinnen und Benutzer zahlen Kosten, die Durchschnitte verbergen.
-- **Ohne veröffentlichte Kennzahlen pilotieren.** Verborgene Piloten überzeugen nur ihre Sponsoren.
-- **Ein verwirrendes Formular automatisieren.** Auf Verwirrung angewandte Geschwindigkeit vervielfacht Abbrüche.
-- **Nach der Entscheidung konsultieren.** Zusammenarbeit vor der Bindung verändert die Gestaltungsqualität.
+Die Telefonlinie wird nicht nach einer Anbieterprognose geschlossen. Die Leitung veröffentlicht für alle 14 Stadtteile Buchungsfehler, versäumte Termine, Online-Abschluss ohne Wiederholung und Minuten Aufwand pro Buchung. Wenn Onlinefehler sinken, aber ältere Menschen in zwei Vierteln weiter telefonieren, bleibt dort gezielter Support bestehen. Ein späterer Prüftermin und messbarer Auslöser verhindern sowohl eine unbegründete Dauer-Ausnahme als auch eine spontane Schließung beim nächsten Budgetkürzungsversuch.
 
-## Prüfungsschwerpunkt
+### Ähnliche Prüfungsoptionen zu itil-4.2 unterscheiden
 
 - Formulieren Sie Konflikte als konkurrierende Güter mit benannten Risiken neu.
 - Legen Sie Spannung mit begrenzten Piloten und vorab vereinbarten sichtbaren Kennzahlen bei.
 - Prüfen Sie ausgeschlossene Gruppen, bevor Sie Effizienzbehauptungen akzeptieren.
 - Reihen Sie Vereinfachung und bewährte Ausgangspunkte vor Automatisierung.
 
-## Zusammenfassung
+### Stadtteilmittelwerte durch aufgeschlüsselte Ergebnisse ergänzen
 
-- Beginnen Sie bei dem Piloten der Gesundheitsbuchung mit dem angegebenen Ergebnis, benennen Sie die verantwortliche Person und prüfen Sie den Datensatz, der das Ergebnis belegt.
-- **Konflikte sind normal und aufschlussreich**: Leitprinzipien geraten in Konflikt, weil jedes ein anderes Gut schützt.
-- **Rückmeldung legt bei, was Debatte nicht kann**: Iteration mit Rückmeldung verwandelt Prinzipienspannung in prüfbare Behauptungen.
-- **Erfassen Sie den Zielkonflikt, wenn Prinzipien kollidieren**: Prinzipien geraten in echten Entscheidungen in Konflikt.
-- **Schließen Sie Konflikte mit einer aufgezeichneten Entscheidung ab**: Prinzipienkonflikte lösen sich selten durch mehr Debatte.
-- **Ganzheitliches Denken schützt die Ausgeschlossenen**: Ganzheitliche Anwendung fragt, wer die Kosten trägt, wenn eine lokal effiziente Wahl gewinnt.
-- Schließen Sie das Ticket erst, wenn eine neue Prüfung zum Ziel passt und die Belege im Datensatz stehen.
+Vor einem stadtweiten Start muss die Leitung Daten nach Vierteln und betroffenen Gruppen trennen. Ein Webformular kann in den meisten Stadtteilen gut funktionieren und trotzdem dort schaden, wo das Internet schwach ist. Wenn versäumte Termine in zwei einkommensarmen Vierteln doppelt so häufig werden, sind durchschnittliche Buchungskosten um 25 Prozent weniger kein Beleg für Wert. Ganzheitliches Denken prüft Zugang, verpasste Termine, unnötige Ambulanzbesuche und Arbeitsbelastung gemeinsam. Zusammenarbeit und Sichtbarkeit verlangen, diese Ergebnisse auch Patientenvertretungen und Klinikpersonal zugänglich zu machen.
+
+Ein sechs Wochen begrenzter Pilot lässt sich nach den ersten Wochen nachsteuern. Wenn vereinfachte Onlinehinweise die Fehler senken, aber Telefonbuchungen in zwei Stadtteilen wichtig bleiben, bleibt der Kanal gezielt offen. Ein dokumentierter Prüfauslöser verhindert sowohl eine dauerhafte Ausnahme ohne Begründung als auch eine willkürliche Schließung bei der nächsten Sparrunde.
+
+:::predict Vorhersage vor der Prüfung: Ein digitaler Rollout senkt die durchschnittlichen Buchungskosten stadtweit um 25 Prozent. In zwei einkommensarmen Vierteln ohne zuverlässigen Smartphonezugang verdoppeln sich aber versäumte Termine. Warum reichen stadtweite Durchschnittswerte nicht aus?
+Sie verdecken ausgeschlossene Gruppen und Folgekosten. „Ganzheitlich denken und arbeiten“ und „Fokus auf Wert“ verlangen, betroffene Gruppen getrennt zu betrachten, damit lokale Einsparungen keinen größeren Schaden für Patienten und volle Ambulanzen auslösen.
+:::
+
+:::exam-lens ITIL Foundation (Version 5), Prüfpunkte zu Prinzipienkonflikten in itil-4.2
+- Benennen Sie die Leitprinzipien und Risiken, die jede beteiligte Gruppe schützt.
+- Nutzen Sie begrenzte Piloten, vorab vereinbarte sichtbare Kennzahlen und getrennte Ergebnisse für betroffene Gruppen.
+- Dokumentieren Sie Abwägung, Belege, verantwortliche Person und Auslöser zur erneuten Prüfung.
+:::

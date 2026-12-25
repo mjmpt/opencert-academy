@@ -70,6 +70,19 @@ func TestInteractiveLessonRenderingAndIsolation(t *testing.T) {
 			t.Errorf("learn.js contains forbidden pattern %q", bad)
 		}
 	}
+	for _, want := range []string{
+		`spec.type === "terminal" && /^ccna-l-/i.test(spec.id || "")`,
+		`spec.prompt.replace(/#\s*$/, "")`,
+		`deviceName + " · Cisco IOS XE"`,
+		`isCiscoIOSXETerminal && spec.prompt ? spec.prompt : "[admin@rhel10 ~]$"`,
+		`isCiscoIOSXETerminal ? "Cisco IOS XE" : "RHEL 10 bash"`,
+		`isCiscoIOSXETerminal ? "Cisco IOS XE command input" : "Interactive Linux terminal prompt"`,
+		`(isCiscoIOSXETerminal ? "" : "bash: ") + cmd + ": command not found"`,
+	} {
+		if !strings.Contains(jbody, want) {
+			t.Errorf("learn.js missing Cisco terminal behavior %q", want)
+		}
+	}
 
 	// Verify shared course WebP asset is served cleanly
 	aresp, _ := c.get("/static/course/az-104/entra-new-group.webp")

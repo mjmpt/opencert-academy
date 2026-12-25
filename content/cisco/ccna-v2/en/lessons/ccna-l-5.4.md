@@ -15,6 +15,10 @@ sources:
     title: "RFC 3411, An Architecture for Describing SNMP Management Frameworks (IETF)"
     checked: 2026-11-25
     expect: ["SNMP"]
+  - url: https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/configuration_guide/nmgmt/b_1717_nmgmt_9300_cg/configuring_simple_network_management_protocol.html
+    title: "Network Management Configuration Guide, Cisco IOS XE 17.17.x (Catalyst 9300 Switches), Configuring Simple Network Management Protocol [Cisco Catalyst 9300 Series Switches]"
+    checked: 2026-12-25
+    expect: ["SNMP agent", "authPriv", "informs"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

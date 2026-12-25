@@ -92,24 +92,31 @@ Catalyst スイッチでは **`show interfaces status`** を使うと、ポー�
     "show interfaces Gi1/0/5": "GigabitEthernet1/0/5 is up, line protocol is up (connected)\n  Half-duplex, 100Mb/s, media type is 10/100/1000BaseTX\n  5 minute input rate 412000 bits/sec, 380 packets/sec\n     14 runts, 0 giants, 0 throttles\n     1867 input errors, 1867 CRC, 0 frame, 0 overrun, 0 ignored\n     0 output errors, 3411 collisions, 0 interface resets\n     812 late collision, 0 deferred",
     "show int Gi1/0/5": "GigabitEthernet1/0/5 is up, line protocol is up (connected)\n  Half-duplex, 100Mb/s, media type is 10/100/1000BaseTX\n  5 minute input rate 412000 bits/sec, 380 packets/sec\n     14 runts, 0 giants, 0 throttles\n     1867 input errors, 1867 CRC, 0 frame, 0 overrun, 0 ignored\n     0 output errors, 3411 collisions, 0 interface resets\n     812 late collision, 0 deferred",
     "clear counters GigabitEthernet1/0/5": "Clear \"show interface\" counters on interface GigabitEthernet1/0/5 [confirm]\nCounters cleared on GigabitEthernet1/0/5.",
-    "clear counters Gi1/0/5": "Clear \"show interface\" counters on interface GigabitEthernet1/0/5 [confirm]\nCounters cleared on GigabitEthernet1/0/5."
+    "clear counters Gi1/0/5": "Clear \"show interface\" counters on interface GigabitEthernet1/0/5 [confirm]\nCounters cleared on GigabitEthernet1/0/5.",
+    "show int GigabitEthernet1/0/5": "GigabitEthernet1/0/5 is up, line protocol is up (connected)\n  Half-duplex, 100Mb/s, media type is 10/100/1000BaseTX\n  5 minute input rate 412000 bits/sec, 380 packets/sec\n     14 runts, 0 giants, 0 throttles\n     1867 input errors, 1867 CRC, 0 frame, 0 overrun, 0 ignored\n     0 output errors, 3411 collisions, 0 interface resets\n     812 late collision, 0 deferred"
   },
   "tasks": [
     {
       "prompt": "show interfaces status でスイッチポートのスピードとデュプレックス一覧を確認してください",
-      "accept": ["^show\\s+int(erfaces)?\\s+status$"],
+      "accept": [
+        "^show\\s+int(erfaces)?\\s+status$"
+      ],
       "hint": "実行コマンド：show interfaces status",
       "success": "隣接ポートが a-full / a-1000 で動作する中、Gi1/0/5 だけが a-half / a-100 になっていることを確認しました。"
     },
     {
       "prompt": "show interfaces Gi1/0/5 で GigabitEthernet1/0/5 の詳細エラーカウンタを確認してください",
-      "accept": ["^show\\s+int(erfaces)?\\s+(GigabitEthernet|Gi)1/0/5$"],
+      "accept": [
+        "^show\\s+int(erfaces)?\\s+(GigabitEthernet|Gi)1/0/5$"
+      ],
       "hint": "実行コマンド：show interfaces Gi1/0/5",
       "success": "Half-duplex 100Mb/s ポート上で 1867 件の CRC エラーと 812 件の late collision を確認しました。典型的なデュプレックス不一致です。"
     },
     {
       "prompt": "デュプレックス一致後のエラーゼロを確認するため clear counters Gi1/0/5 でカウンタをリセットしてください",
-      "accept": ["^clear\\s+counters\\s+(GigabitEthernet|Gi)1/0/5$"],
+      "accept": [
+        "^clear\\s+counters\\s+(GigabitEthernet|Gi)1/0/5$"
+      ],
       "hint": "実行コマンド：clear counters Gi1/0/5",
       "success": "カウンタをリセットしました。Gi1/0/5 に speed 100 と duplex full を設定する（またはプリンタ側を auto に戻す）後、再読込して新たな CRC や late collision が 0 であることを確認します。"
     }

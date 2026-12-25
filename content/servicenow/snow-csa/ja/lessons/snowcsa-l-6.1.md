@@ -1,89 +1,93 @@
 ---
 id: snowcsa-l-6.1
 exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-6.1]
 lang: ja
-title: "フォーム動作を制御する UI ポリシーの利用"
-summary: "必須、読み取り専用、可視性制御に UI ポリシーを適用し、再チェック制限を尊重し、機密をクライアント ロジックに含めないようにします。"
+title: "UI Policyでフォームの動作を制御する"
+summary: "UI Policyで必須、読み取り専用、表示を制御し、再評価の限界を理解して、秘密情報をクライアント処理に置かないようにします。"
+origin: ai-draft
+sources:
+  - url: https://www.servicenow.com/docs/r/platform-administration/t_CreateAUIPolicy.html
+    title: "Using UI policies (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["Conditions are built with the condition builder"]
+  - url: https://www.servicenow.com/docs/r/api-reference/scripts/client-scripts.html
+    title: "Client scripts (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["run JavaScript on the client"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief フォーム改善依頼: Incident Managementの責任者は、IncidentがNewまたはIn Progressの間、`resolution_code`と`resolution_notes`を非表示にし、担当者が`state`をResolvedへ変えた時点で両方を表示して必須にしたいと考えています。宣言型**UI Policy**と**UI Policy Actions**を設定し、クライアント側の再評価制限を確認し、APIやリスト編集にはサーバー側の強制ルールを組み合わせます。
+:::
 
-解決コード フィールドは、インシデントが解決されたときにのみ現れ、必須になるべきですが、担当者はそれを常に見え、不備のまま送信できます。管理者は状態フィールドに UI ポリシーを構築します。可視性と必須フラグ向けアクション ルール付きで、手動変更パスをテストし、スクリプト駆動変更がポリシー評価を再トリガーしないという既知の制限を記録します。
+## UI PolicyとUI Policy Actionで宣言的にフォーム制御する
 
-## 押さえておくべきこと
+**UI Policy（`sys_ui_policy`）**はJavaScriptを書かずに、ブラウザーのフォーム上でフィールドや関連リストの動作を変えます。**Condition Builder**で条件（例:`State is Resolved`）を定義し、関連リストの**UI Policy Actions（`sys_ui_policy_action`）**で対象フィールドを制御します。必要に応じて**UI Policy Related List Actions**で関連リスト全体も表示/非表示にできます。
 
-### UI ポリシーはフォーム上のフィールド条件に反応します
+| UI Policy Action属性 | 値 | フォーム上の動作 |
+|---|---|---|
+| **Mandatory** | `True`、`False`、`Leave alone` | 送信前に入力を要求 |
+| **Visible** | `True`、`False`、`Leave alone` | フォーム上の表示/非表示を切替 |
+| **Read only** | `True`、`False`、`Leave alone` | 値は見せたままブラウザー上の編集を防止 |
+| **Clear the field value** | checkbox（`true` / `false`） | Action発生時にフィールド値を空にする |
 
-UI ポリシーは、特定の条件が満たされたときにフィールドを必須、読み取り専用、可視、非表示、クリアにできます。条件は条件ビルダーで構築され、ユーザーがフォーム上のフィールドを手動で変更したときに再チェックされます。ポリシー定義は条件、ポリシー アクション関連リスト内のアクション、スクリプトが実行されるかどうかを表明します。その構造は、プロセス所有者がスクリプトを開かずに読める宣言的フォーム動作に適します。本試験では、受験者が単純な条件付き表示と要件ルールにポリシーを選択することを期待しています。
+UI Policyヘッダーの5つの設定を慎重に行うと、一般的なフォーム不具合を防げます。
 
-単純な条件付きフォーム動作は UI ポリシーに属します。
+- **Reverse if false**: チェック時（既定）、条件がtrueからfalseへ変わるとActionを逆に戻します。Resolvedにすると`resolution_notes`が表示/必須になり、StateをIn Progressへ戻すと非表示/任意へ戻ります。否定条件用の2本目のPolicyは不要です。
+- **On load**: チェックすると既存レコードのフォーム読込時に条件を評価します。以前にResolvedとなったチケットを開き直しても`resolution_notes`が表示/必須になります。
+- **GlobalとView**: **Global**を有効にするとDefault、Workspace、Self Serviceなど全フォームViewへ適用されます。外す場合は特定の**View**に限定し、Service Deskだけに完了欄を見せてポータル利用者には簡素なフォームを表示できます。
+- **Inherit**: `task`のような拡張可能な親テーブルで有効にすると`incident`、`problem`、`change_request`など子へ継承します。無効なら親テーブルのViewだけに適用します。
+- **Run scriptsとUI Type**: **Run scripts**を選ぶと軽いメッセージ用の`Execute if true`と`Execute if false` client callback（`onCondition`）を使えます。**UI Type**（*Desktop*、*Mobile / Service Portal*、*All*）でClassic desktopだけかWorkspace、Portal、mobileにも適用するかを選びます。
 
-### アクションは 5 種類のフィールド状態を設定します
+フォーム設計の重要点として、UI Policy条件に使うフィールドはフォーム レイアウトに含めます。別ルールやSectionで隠れていてもブラウザーのフォームモデル（`g_form`）が評価できる状態にします。また、空のフィールドを`Mandatory = True`にしつつ`Visible = False`にすると、利用者には修正項目が見えないまま保存を妨げます。
 
-ポリシー アクションは、フィールドを必須、任意、読み取り専用、可視、非表示、値付きクリアに設定でき、条件が真のときに適用され、設定されていれば偽のときに元に戻ります。UI ポリシーにおける必須は、入力時に入力者を案内するフォーム レベル要件です。セキュリティ境界ではありません。サーバーは依然として API やインポートからの送信を検証しなければならないからです。管理者は重要な必須ルールをサーバー側チェックと組み合わせます。本試験が繰り返しテストするレイヤー化です。
+## UI Policy、Data Policy、Client Scriptの違い
 
-ポリシーの必須は入力を案内します。サーバー検証が強制します。両レイヤーが重要です。
+ルールが**どこで**動き、**どの経路**へ適用され、**何を**変えるかを区別します。
 
-### 再チェック制限がポリシーの機能場所を形作ります
+| 仕組み | 実行場所 | フォーム | List Editor / Import Set / REST API | 主な用途 |
+|---|---|---|---|---|
+| **UI Policy** | クライアント（browser） | 対応。コード不要 | **非対応** | フォームのMandatory、Visible、Read-only、値消去 |
+| **Client Script** | クライアント（browser） | 対応。JavaScript | **非対応**（list cellの`onCellEdit`を除く） | 複雑なクライアント処理、alert、field message、選択肢の絞り込み |
+| **Data Policy** | **サーバー**。任意でclientにも利用 | 任意（設定時） | **対応**。Import、web service、list edit、mobile | **Mandatory**と**Read-only**のデータ整合性。fieldを隠せない |
+| **ACL** | **サーバー** | 対応 | **対応** | 行/列アクセスの本当のセキュリティ境界 |
 
-条件は、ユーザーがフォーム上のフィールドを手動で変更した場合にのみ再チェックされます。変更が UI アクション、文脈メニュー アクション、リスト エディターを通じて行われた場合、評価されません。その単一事実が、ポリシーが文書化どおりに正確に動作する一方で壊れているように見えたチケット一群全体を説明します。管理者は、ユーザーが実際に取る手動パスを通じてポリシーをテストし、即時反応が必要な自動変更にはクライアント スクリプトやサーバー ルールで設計します。
+**Data Policy（`sys_data_policy2`）**はList Editor、Import Set、Inbound REST/SOAP、server scriptでinsert/updateするとき、サーバー側でMandatoryとRead-onlyを強制します。UI Policyと違って`Visible`はなく、フォーム上のfieldを隠したり値を消去したりできません。Data Policyの**Use as UI Policy on client**を選ぶ（またはUI ActionでUI Policy/Data Policyを変換する）と、サーバーとブラウザー両方でMandatory/Read-onlyを適用できます。重複したルールを別々に維持せず同じ条件を統制できます。
 
-手動変更はポリシーを再チェックします。自動変更はしません。それに応じて設計してください。
+## 再評価の制限とクライアント境界
 
-### ポリシー内スクリプトはなおクライアントで実行されます
+UI Policy条件は**フォームを開いたとき**（`On load`）または**フォーム上のフィールドを変えたとき**だけブラウザーで評価されます。
 
-UI ポリシー向けに作成されたスクリプトはすべてクライアント側で実行され、クライアント スクリプトはフォーム上のユーザー体験を最適化するためのものであり、データへの不要なアクセスを保護するためのものではありません。ポリシー スクリプトは優雅にメッセージを表示できますが、決意したユーザーや API 呼び出しはクライアント ロジックをまったく迂回します。したがってデータ、金銭、監査証拠を保護するルールはサーバーに存在します。クライアント レイヤーは案内と利便性のためであり、その区別は落とし穴セクションが示すものです。本試験の選択肢がそれを直接探るためです。
+1. **フォーム以外の更新はUI Policyを通らない**: List Editor、Import Set Transform Map、Table REST API、Flow/Business RuleからStateがResolvedへ変わっても、フォームはロードされずUI Policyは実行されません。Resolvedなら`resolution_code`と`resolution_notes`を必須にするなど、業務データを守る条件は**Data Policy**でサーバーに適用します。必要なら`Use as UI Policy on client`も有効にし、表示制御だけ別UI Policyにします。
+2. **クライアント処理はセキュリティ境界ではない**: UI Policyの**Run scripts**で`g_form.showFieldMsg`を呼んだり、機密fieldを`Read only`や`Visible = false`にしても、REST APIや開発者ツールから読書きできる場合があります。機密性はサーバー側**ACL**で守ります。UI Policyは使いやすさとフォーム品質に使い、アクセス制御にはしません。
 
-クライアント スクリプトは案内します。サーバー ルールは保護します。決してその仕事を交換しないでください。
-
-検証とは、行ったクリックを記憶することではなく、インスタンスの状態を証明することです。解決コード ポリシーのために変更したレコード、リスト、ダッシュボード、ルールを再び開き、各フィールドをチケット要件と比較します。対象の正確なテーブル、フィールド名、状態値、ロール、フィルター条件です。次に、同じ事実を別の側面から証明する 2 つ目のビューを確認します。たとえばフォームの横にあるリスト、通知定義の横にあるメール ログ、管理者アカウントの横にあるなりすまし中のユーザーです。周辺も確認してください。新しいフィルターが別のチームのレコードを隠してはいけません。グループに追加したロールはそのグループの全メンバーに届きます。同じレコードを更新するビジネス ルールは、トランザクションが失敗するまでループする可能性があります。変更前後の値を、日付と変更を行ったユーザーとともに記録してください。監査担当者はチケットが閉じた後も長く、誰が設定を変更し、なぜ変更したのかを尋ねるからです。2 つのビューが食い違う場合は、1 つのブラウザーに偶然表示されたものよりも、保存済みレコードとサーバー上で評価されるアクセス ルールを信頼し、その後、誤ったビューへ供給しているレイヤーを修正してください。最後に、新規ログイン、新しいブラウザー セッション、次のインポート実行のどれがあなたの変更を保持するかを問い、タスクがそれに依存する場合はその永続性を明示的に証明してください。その再現性こそが、偶然うまくいったセッションと健全な設定を分けるものです。
-
-## 実際の仕組み
-
-解決済み状態向け解決コード ポリシーを構築し、手動と自動の状態変更をテストしてください。
-
-1. テスト インスタンスで条件 state is Resolved を持って incident に UI ポリシーを作成します。
-2. アクションを追加します。真のときに解決コードを可視かつ必須にし、偽のときに非表示にします。
-3. テスト インシデントを手動で Resolved に設定し、そのフィールドが必須として現れることを確認します。
-4. リスト エディター編集を通じて状態を変更し、ポリシーが再チェックしなかったことを記録します。
-5. コードを欠く解決済み送信向けサーバー側チェックを追加し、両パスを再テストします。
+次の例は任意のUI Policy **Execute if true** scriptで、宣言型Actionに加えて利用者へ案内を表示します。
 
 ```javascript
+// Optional UI Policy "Execute if true" client script for extra user guidance
 function onCondition() {
-  g_form.setMandatory('resolution_code', true);
-  g_form.showFieldMsg('resolution_code', 'Required when resolved', 'error');
+  g_form.showFieldMsg('resolution_code', 'Select a resolution code before saving.', 'info');
 }
 ```
 
-ポリシー スクリプト例はクライアント フォーム API を使って必須状態を設定しメッセージを表示します。これはクライアント側案内動作です。手順で追加したサーバー チェックこそが実際にコードなしの API 送信を拒否し、実務でのレイヤー化を証明します。
+TESTでフィールドが反応しない、ルールが競合する場合、推測せず標準の**Field Watcher**を使います。Classic UIでフィールド ラベルを右クリックして**Watch '<field>'**を選ぶか、**JavaScript Log and Field Watcher**を開きます。load/change時にその列の`mandatory`、`readOnly`、`display`を変えたUI Policy、Data Policy、Client ScriptとOrderを確認できます。**UI Type = All**ならClassic desktopだけでなくService Operations Workspace / Service Portalでも動作を確認し、desktop専用の設定が残っていないか調べます。
 
-| 行動 | UI ポリシー | サーバー ルール |
-|---|---|---|
-| 解決時のみフィールド表示 | ネイティブの強み | フォームには該当しない |
-| 人間向け値の必須 | 入力時に案内する | API 向けにも依然として必要 |
-| スクリプト設定値に反応 | 再チェックしない | 保存時に何であれ実行される |
-| 機密データの保護 | 決して十分でない | 必須レイヤー |
+:::warning 複数UI PolicyのOrder競合
+`incident`上の2つのUI Policyが同時にtrueとなり、同じfieldへ逆のAction（片方は`resolution_code`を必須、もう片方は任意）を適用する場合、**Order番号が大きい方が後に実行され、最終値になります**。Policyの範囲を整理し、**UI Type**がClassic、Workspace、Portalなど稼働中UIを含むことを確認します。予期しない挙動は**Field Watcher**で重複Actionを調べます。
+:::
 
-## よくある落とし穴
+:::predict この隙間を説明してください。管理者はIncidentフォームで手動テストし、`State is Resolved`なら`resolution_code`を必須にするUI Policyを作りました。その後、外部監視ツールがTable REST APIから`resolution_code`を空のままIncidentをResolvedにしましたが、ServiceNowは受理しました。なぜUI PolicyはAPI呼び出しを止めなかったのですか。
+**UI Policyはフォームを操作する利用者のブラウザー上でだけ実行されます。** REST API、Import Set、server scriptの更新では動きません。フォームとAPIの両方で`resolution_code`を必須にするにはサーバー側の**Data Policy**（またはbefore Business Rule）が必要です。
+:::
 
-- **ポリシーがリスト エディター編集で再チェックすると期待すること。** 文書化された動作では再チェックしません。手動パスをテストしてください。
-- **クライアント必須を唯一のコントロールとして使うこと。** API はフォームを迂回します。サーバーでも強制してください。
-- **ポリシーで機密フィールドを隠し、それをセキュリティと呼ぶこと。** 非表示は保護ではありません。ACL が保護します。
-- **ポリシー スクリプトに複雑なロジックを構築すること。** 単純なルールはポリシーに属します。複雑な反応はクライアント スクリプトやルールに属します。
-- **偽の分岐を忘れること。** 条件が消えたときにアクションに定義済み動作が必要です。そうしないと古い必須フラグが残ります。
-
-## 試験のポイント
-
-- 明示的アクション付き条件によって UI ポリシーを適用します。
-- 手動変更再チェック制限を完全に知っておきます。
-- フォーム案内をサーバー強制と組み合わせます。
-- ポリシー スクリプトを目的と力の両面でクライアント側に保ちます。
-
-## まとめ
-
-- 解決コード ポリシーが最初に行います。何も変更する前に現在の状態を読み取ってください。
-- **UI ポリシーはフォーム上のフィールド条件に反応します**: UI ポリシーは、特定の条件が満たされたときにフィールドを必須、読み取り専用、可視、非表示、クリアにできます。
-- **アクションは 5 種類のフィールド状態を設定します**: ポリシー アクションは、フィールドを必須、任意、読み取り専用、可視、非表示、値付きクリアに設定でき、条件が真のときに適用され、設定されていれば偽のときに元に戻ります。
-- **再チェック制限がポリシーの機能場所を形作ります**: 条件は、ユーザーがフォーム上のフィールドを手動で変更した場合にのみ再チェックされます。
-- **ポリシー内スクリプトはなおクライアントで実行されます**: UI ポリシー向けに作成されたスクリプトはすべてクライアント側で実行され、クライアント スクリプトはフォーム上のユーザー体験を最適化するためのものであり、データへの不要なアクセスを保護するためのものではありません。
-- アクセスが関わる場合は、影響を受けるユーザーとして新規に確認し、最終状態を証明してください。
+:::exam-lens CSA UI Policyの確認点
+- フォームで**Mandatory**、**Visible**、**Read-only**、**Clear value**を設定するだけなら、Client Scriptより先にCondition BuilderとUI Policy Actionsを使います。
+- **Reverse if false**、**On load**、**Global / View**、**Inherit**、**UI Type**（`All`または`Desktop`）を意図して設定し、View違いや残留ロックを防ぎます。
+- **UI Policyはフォーム上のclient側だけ**で動きます。API、Import、List Editにも適用する必須/Read-only制約は**Data Policy**でサーバーに強制し、必要ならclientにも反映します。
+- フィールドを隠す/ロックするUI Policyを機密保護に使わず、**ACL**で守ります。
+:::

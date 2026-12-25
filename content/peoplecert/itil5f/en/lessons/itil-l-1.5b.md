@@ -81,7 +81,7 @@ Using the trade-off record above, the Research Service Owner sequences the quota
 
 When a single executive wears the Sponsor hat without checking Customer and User impacts, cost targets turn into brittle directives. In the university case, the Deputy Vice Chancellor sees a 12% storage saving on a quarterly slide, while faculty Customers watch grant deadlines slip and doctoral Users bypass campus governance altogether. Meanwhile, the cloud Partner cites the 45-day notice clause on minimum capacity commitments, turning an uncoordinated overnight quota cut into a contractual dispute. Writing all four perspectives into one shared trade-off record before executing any quota or service-tier change keeps financial discipline, research continuity, and partner obligations synchronized under the Research Service Owner.
 
-### Differentiating similar exam options on itil-1.5b
+### Differentiating similar exam options on itil-1.5
 
 When exam scenarios test stakeholder roles across complex funding and delivery chains, apply three quick checks:
 - Separate **User** (performs daily tasks), **Customer** (defines requirements and pays from departmental budget), and **Sponsor** (authorizes overall investment and strategic direction).

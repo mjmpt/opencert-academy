@@ -1,16 +1,39 @@
 ---
 id: ccna-l-2.4c
 exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-2.4]
 lang: ja
 title: "パケットキャプチャの出力: tcpdump と Wireshark のデータを読み、ネットワークの動作を確認する"
 summary: "適切な場所でトラフィックをキャプチャする方法、フレーム、IP、TCP の詳細を読む方法、そして ARP、DHCP、DNS、TCP のハンドシェイク、リセット、再送を見分ける方法を説明します。"
+sources:
+  - url: https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf
+    title: "200-301 CCNA v2.0 exam topics (Cisco, PDF)"
+    checked: 2026-11-23
+  - url: https://www.rfc-editor.org/rfc/rfc9293
+    title: "RFC 9293, Transmission Control Protocol (TCP)"
+    checked: 2026-11-23
+    expect: ["Transmission Control Protocol"]
+  - url: https://www.rfc-editor.org/rfc/rfc826
+    title: "RFC 826, An Ethernet Address Resolution Protocol"
+    checked: 2026-11-23
+    expect: ["Address Resolution"]
+  - url: https://www.rfc-editor.org/rfc/rfc2131
+    title: "RFC 2131, Dynamic Host Configuration Protocol"
+    checked: 2026-11-23
+    expect: ["DHCPDISCOVER"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief 障害の責任を押し付け合う状況: server team は firewall を疑う
 Web アプリケーションが、一部のユーザーでタイムアウトしています。サーバチームはサーバに問題はないと主張し、ファイアウォールチームはファイアウォールに問題はないと主張しています。あなたは、クライアント側で取ったキャプチャと、サーバ側で取ったキャプチャを入手しました。それらを読むと、SYN パケットはクライアントを出てサーバに届いていますが、SYN-ACK はファイアウォールを通って戻ってきていないことが分かります。キャプチャが、証拠によって議論に決着をつけます。
+:::
 
-## 押さえておくべきこと
+
+## キャプチャの目的と証拠の読み方
 
 ### どこで、どのようにキャプチャするか
 
@@ -54,76 +77,59 @@ Web アプリケーションが、一部のユーザーでタイムアウトし�
 
 ノート PC のための空きポートがない場合、多くの IOS XE のスイッチやルータは、組み込みパケットキャプチャ (Embedded Packet Capture) を使って自分でパケットをキャプチャできます。一般的な手順は、インターフェイスと方向でキャプチャポイントを定義し、一致フィルタを追加し、開始し、停止し、バッファを表示またはエクスポートすることです。たとえば、`monitor capture CAP interface GigabitEthernet1/0/5 both`、`monitor capture CAP match any`、`monitor capture CAP start`、後で `show monitor capture CAP buffer brief` です。正確なオプションはプラットフォームやリリースによって異なるため、特定のキーワードに頼る前に、機器の設定ガイドを確認してください。バッファは pcap ファイルとしてエクスポートでき、他のキャプチャと同じように Wireshark で開けます。
 
-## 実際の仕組み
+## 現場でのキャプチャ手順
 
 クライアント側のキャプチャです。`tcpdump` 形式です。
 
-```
+
+
+クライアントは、間隔を広げながら SYN を 3 回送信し、何も返ってきません。次にサーバ側のキャプチャです。
+
+
+
+server capture では client の SYN が `seq 1021`、server の返答が `seq 7731, ack 1022` です。TCP ACK は受信 sequence number に 1 を加えるため、`ack 1022` は SYN (`seq 1021`) を受け取った証拠です。server は 0 ms 内に SYN-ACK を返しています。client 側に戻らないため、firewall の inside/outside 両 interface で同じ 5-tuple を追います。応答はクライアントに届いていないため、その間の何かが破棄しています。ファイアウォールのルール、非対称な経路、または戻りのルートの欠落です。次の手順は、ファイアウォールの各インターフェイスでキャプチャすることです。SYN-ACK がサーバ側のインターフェイスには現れるのに、クライアント側には現れなければ、ファイアウォールが破棄しています。ファイアウォールのログとポリシーが、理由を示します。
+
+### スイッチのポートをミラーリングする
+
+Catalyst スイッチで、プリンタのトラフィックをキャプチャするには次のとおりです。
+
+
+
+セッションが動いている間、宛先ポートは通常のポートとしては動作しなくなります。後で `no monitor session 1` を使ってセッションを削除してください。
+
+### フラグメント化の問題を読む
+
+
+
+経路上のルータが、次のリンクの MTU は 1400 だと報告しています。このメッセージをファイアウォールがブロックしていると、送信側は制限を知ることができず、転送が止まります。解決策は、より小さい MSS を使うか、これらの ICMP メッセージを通過させることです。
+
+## client と server の tcpdump 証拠を比較
+
+```text
 $ tcpdump -n -i eth0 host 10.40.0.114 and port 443
 10:02:11.100 IP 10.40.0.114.51522 > 10.100.5.20.443: Flags [S], seq 1021, win 64240, length 0
 10:02:12.101 IP 10.40.0.114.51522 > 10.100.5.20.443: Flags [S], seq 1021, win 64240, length 0
 10:02:14.103 IP 10.40.0.114.51522 > 10.100.5.20.443: Flags [S], seq 1021, win 64240, length 0
 ```
 
-クライアントは、間隔を広げながら SYN を 3 回送信し、何も返ってきません。次にサーバ側のキャプチャです。
-
-```
+```text
 $ tcpdump -n -i ens192 port 443 and host 10.40.0.114
 10:02:11.102 IP 10.40.0.114.51522 > 10.100.5.20.443: Flags [S], seq 1021, win 64240, length 0
 10:02:11.102 IP 10.100.5.20.443 > 10.40.0.114.51522: Flags [S.], seq 7731, ack 1022, win 65535, length 0
-10:02:12.103 IP 10.40.0.114.51522 > 10.100.5.20.443: Flags [S], seq 1021, win 64240, length 0
-10:02:12.103 IP 10.100.5.20.443 > 10.40.0.114.51522: Flags [S.], seq 7731, ack 1022, win 65535, length 0
 ```
 
-サーバは SYN を受信し、SYN-ACK (`S.` フラグ) で応答しているため、サーバは正常です。応答はクライアントに届いていないため、その間の何かが破棄しています。ファイアウォールのルール、非対称な経路、または戻りのルートの欠落です。次の手順は、ファイアウォールの各インターフェイスでキャプチャすることです。SYN-ACK がサーバ側のインターフェイスには現れるのに、クライアント側には現れなければ、ファイアウォールが破棄しています。ファイアウォールのログとポリシーが、理由を示します。
+:::predict この capture exchange が証明することは何ですか？
+Client `10.10.1.50.54102 > 10.20.5.10.22: Flags [S]` の 1 ms 後に、`10.20.5.10.22 > 10.10.1.50.54102: Flags [R.], ack 1` が返っています。reply が戻るため L3 routing は双方向に動作しています。TCP port 22 が閉じている (例: `sshd` 停止または別 port で listen) か、inline firewall が TCP Reset (`RST`) を送っています。SYN 再送の silent drop と異なり、RST は応答可能な stack に packet が届いた証拠です。
+:::
 
-### スイッチのポートをミラーリングする
+:::warning キャプチャを読むときの注意
+- capture filter は収集対象を限定します。条件を誤ると必要な packet を記録できないため、短時間の広い capture を先に取り、必要に応じて絞ります。
+- SPAN の出力先が混雑すると packet が落ちることがあります。capture にないことだけで、実ネットワークでも packet が存在しなかったとは結論しません。
+- TCP checksum が不正に見える場合、checksum offload により NIC 送信前の capture で未計算の値が見えることがあります。
+:::
 
-Catalyst スイッチで、プリンタのトラフィックをキャプチャするには次のとおりです。
-
-```
-SW-F3(config)# monitor session 1 source interface GigabitEthernet1/0/15 both
-SW-F3(config)# monitor session 1 destination interface GigabitEthernet1/0/40
-SW-F3# show monitor session 1
-Session 1
----------
-Type                   : Local Session
-Source Ports           :
-    Both               : Gi1/0/15
-Destination Ports      : Gi1/0/40
-```
-
-セッションが動いている間、宛先ポートは通常のポートとしては動作しなくなります。後で `no monitor session 1` を使ってセッションを削除してください。
-
-### フラグメント化の問題を読む
-
-```
-10:15:01.400 IP 10.40.0.114.51600 > 10.100.5.20.443: Flags [P.], length 1460
-10:15:01.402 IP 172.16.0.2 > 10.40.0.114: ICMP 10.100.5.20 unreachable, need to frag (mtu 1400), length 556
-```
-
-経路上のルータが、次のリンクの MTU は 1400 だと報告しています。このメッセージをファイアウォールがブロックしていると、送信側は制限を知ることができず、転送が止まります。解決策は、より小さい MSS を使うか、これらの ICMP メッセージを通過させることです。
-
-## よくある落とし穴
-
-- **片側だけでキャプチャする。** 自分のパケットが出ていくのは見えますが、どこで失われたかは見えません。
-- **混雑したリンクでフィルタなしにキャプチャする。** ファイルが非常に大きくなり、ツールがパケットを落とします。
-- **SPAN は、送信元ポートが見ているものしかコピーしないことを忘れる。** 別の VLAN や別のポートのトラフィックは見えません。
-- **同期していない時計のタイムスタンプを信頼する。** 絶対時刻ではなく、パケットの順序を比べてください。
-- **暗号化されたトラフィックのキャプチャで内容を期待する。** TLS は、ハンドシェイクのデータとサイズを示すだけで、ペイロードは示しません。
-- **モニタセッションをそのままにする。** 宛先ポートを占有し、負荷を追加することがあります。
-
-## 試験のポイント
-
-- 基本的なパケットキャプチャの出力を読み、プロトコルのイベントを答える: ハンドシェイク、リセット、再送、DHCP、ARP、DNS。
-- 障害を特定するために、どこでキャプチャすべきかを決める。
-- キャプチャから、半開きの接続 (応答のない SYN) と MTU の問題を見分ける。
-- SPAN がトラフィックをアナライザのポートにミラーリングすることを知る。
-
-## まとめ
-
-- キャプチャは、ネットワークのある 1 点を実際に通過したものを示します。
-- 機器の前と後で取った 2 つのキャプチャは、パケットがどこで失われたかを示します。
-- SYN-ACK のない SYN は、経路またはサーバがそれを破棄していることを意味します。
-- TCP のフラグ、ARP、DHCP、DNS のパターンは、障害のレイヤを特定します。
-- SPAN は、送信元のポートまたは VLAN のトラフィックを、アナライザのポートにコピーします。
+:::exam-lens CCNA 200-301 v2.0 objective 2.4 packet capture
+- Ethernet、IP、TCP の header と SYN、ACK、FIN、RST を読みます。
+- ARP、DHCP、DNS、TCP retransmission、duplicate ACK、ICMP unreachable の意味を識別します。
+- capture point と表示 filter を選び、2 点の時刻・address・port を照合して故障範囲を示します。
+:::

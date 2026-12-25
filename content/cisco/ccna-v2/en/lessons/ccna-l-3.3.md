@@ -109,24 +109,32 @@ Inspect OSPFv2/OSPFv3 adjacencies and interface roles on `HQ#`:
     "show ip ospf int brief": "Interface    PID   Area            IP Address/Mask    Cost  State Nbrs F/C\nLo0          1     0               1.1.1.1/32         1     LOOP  0/0\nGi0/0/0      1     0               10.0.0.1/24        1     DR    3/3\nGi0/0/1      1     0               10.1.12.1/30       1     P2P   1/1",
     "show ip ospf interface Gi0/0/0": "GigabitEthernet0/0/0 is up, line protocol is up\n  Internet Address 10.0.0.1/24, Area 0, Attached via Interface Enable\n  Process ID 1, Router ID 1.1.1.1, Network Type BROADCAST, Cost: 1\n  Transmit Delay is 1 sec, State DR, Priority 255\n  Timer intervals configured, Hello 10, Dead 40, Wait 40, Retransmit 5",
     "show ip ospf interface GigabitEthernet0/0/0": "GigabitEthernet0/0/0 is up, line protocol is up\n  Internet Address 10.0.0.1/24, Area 0, Attached via Interface Enable\n  Process ID 1, Router ID 1.1.1.1, Network Type BROADCAST, Cost: 1\n  Transmit Delay is 1 sec, State DR, Priority 255\n  Timer intervals configured, Hello 10, Dead 40, Wait 40, Retransmit 5",
-    "show ipv6 ospf neighbor": "OSPFv3 Router with ID (1.1.1.1) (Process ID 1)\nNeighbor ID     Pri   State           Dead Time   Interface ID    Interface\n2.2.2.2           0   FULL/DROTHER    00:00:34    4               GigabitEthernet0/0/0\n3.3.3.3           0   FULL/DROTHER    00:00:37    4               GigabitEthernet0/0/0"
+    "show ipv6 ospf neighbor": "OSPFv3 Router with ID (1.1.1.1) (Process ID 1)\nNeighbor ID     Pri   State           Dead Time   Interface ID    Interface\n2.2.2.2           0   FULL/DROTHER    00:00:34    4               GigabitEthernet0/0/0\n3.3.3.3           0   FULL/DROTHER    00:00:37    4               GigabitEthernet0/0/0",
+    "show ip ospf int Gi0/0/0": "GigabitEthernet0/0/0 is up, line protocol is up\n  Internet Address 10.0.0.1/24, Area 0, Attached via Interface Enable\n  Process ID 1, Router ID 1.1.1.1, Network Type BROADCAST, Cost: 1\n  Transmit Delay is 1 sec, State DR, Priority 255\n  Timer intervals configured, Hello 10, Dead 40, Wait 40, Retransmit 5",
+    "show ip ospf int GigabitEthernet0/0/0": "GigabitEthernet0/0/0 is up, line protocol is up\n  Internet Address 10.0.0.1/24, Area 0, Attached via Interface Enable\n  Process ID 1, Router ID 1.1.1.1, Network Type BROADCAST, Cost: 1\n  Transmit Delay is 1 sec, State DR, Priority 255\n  Timer intervals configured, Hello 10, Dead 40, Wait 40, Retransmit 5"
   },
   "tasks": [
     {
       "prompt": "Check active OSPFv2 adjacencies and states with show ip ospf neighbor",
-      "accept": ["^show\\s+ip\\s+ospf\\s+neighbor$"],
+      "accept": [
+        "^show\\s+ip\\s+ospf\\s+neighbor$"
+      ],
       "hint": "Run: show ip ospf neighbor",
       "success": "Verified all three branches (2.2.2.2, 3.3.3.3, 4.4.4.4) are FULL/DROTHER with Pri 0 after fixing Branch4's /25 mask mismatch."
     },
     {
       "prompt": "Confirm HQ's interface states (DR on Gi0/0/0, P2P on Gi0/0/1) with show ip ospf interface brief",
-      "accept": ["^show\\s+ip\\s+ospf\\s+int(erface)?\\s+brief$"],
+      "accept": [
+        "^show\\s+ip\\s+ospf\\s+int(erface)?\\s+brief$"
+      ],
       "hint": "Run: show ip ospf interface brief",
       "success": "Confirmed Gi0/0/0 is State DR (3/3 Full neighbors) and Gi0/0/1 runs Network Type P2P with no DR overhead."
     },
     {
       "prompt": "Verify Hello/Dead timers (10/40), Area 0, and Priority 255 on Gi0/0/0 with show ip ospf interface Gi0/0/0",
-      "accept": ["^show\\s+ip\\s+ospf\\s+int(erface)?\\s+(GigabitEthernet|Gi)0/0/0$"],
+      "accept": [
+        "^show\\s+ip\\s+ospf\\s+int(erface)?\\s+(GigabitEthernet|Gi)0/0/0$"
+      ],
       "hint": "Run: show ip ospf interface Gi0/0/0",
       "success": "Confirmed Hello 10, Dead 40, Area 0, Subnet /24, Priority 255, and State DR."
     }

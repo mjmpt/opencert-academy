@@ -76,12 +76,12 @@ status: draft
 エグゼクティブ ダッシュボード上の Platform Analytics インジケーターを点検するときは、**Targets**、**Thresholds**、**KPI Signals** の役割を明確に押さえてください。**Target** は達成したい目標ライン（例: `95% SLA met`）を定義し、**Threshold** はスコアが個人またはグローバルな境界（`< 90%` など）を超えた際にアラートを発動させ、**KPI Signals** は収集済みスナップショット全体から統計的に異常な急増や急落を検出して、運用リーダーが日々の細かなノイズではなく本物の異常を調査できるようにします。
 
 ```text
-Dashboard Governance Blueprint: Duty Management Overview
-  Widget 1: Open P1 Count            -> Live Single Score visualization (real-time bridge metric)
-  Widget 2: Weekly SLA Breaches      -> Automated Platform Analytics Indicator + Target line
+Dashboard governance設計: Duty Management Overview
+  Widget 1: Open P1 Count            -> Live Single Score visualization（リアルタイムbridge指標）
+  Widget 2: Weekly SLA Breaches      -> 自動Platform Analytics Indicator + Target line
   Widget 3: Open Backlog by Group    -> Bar visualization + Interactive Assignment Group filter
-  Sharing:  Group "Duty Managers" (View); Platform Analytics Lead (Edit)
-  Validation: Verified via impersonation as Duty Manager AND standard ITIL Analyst in TEST, confirming Interactive Filter widgets slice matching reports and table ACLs hide restricted rows cleanly.
+  Sharing:  Group "Duty Managers"（View）；Platform Analytics Lead（Edit）
+  Validation: TESTでDuty Managerと標準ITIL AnalystをImpersonateし、Interactive Filterが対応reportを絞り、table ACLが制限行を隠すことを確認。
 ```
 
 :::predict 構築する前に判断してください: IT VP から「過去 12 か月間の毎月 1 日時点で未解決バックログに残っていたインシデント件数」を示すグラフを求められました。標準レポートと Platform Analytics インジケーターのどちらを作るべきでしょうか。

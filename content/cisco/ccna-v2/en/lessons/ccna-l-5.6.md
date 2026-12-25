@@ -15,6 +15,10 @@ sources:
     title: "RFC 5424, The Syslog Protocol (IETF)"
     checked: 2026-11-25
     expect: ["Emergency", "Debug"]
+  - url: https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-14/configuration_guide/sys_mgmt/b_1714_sys_mgmt_9300_cg/configuring_system_message_logs.html
+    title: "System Management Configuration Guide, Cisco IOS XE 17.14.x (Catalyst 9300 Switches), Configuring System Message Logs [Cisco Catalyst 9300 Series Switches]"
+    checked: 2026-12-25
+    expect: ["severity level", "Single-digit code from 0 to 7"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

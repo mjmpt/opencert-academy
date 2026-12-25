@@ -56,12 +56,12 @@ ServiceNow にはフォームと関連リストを構成するための 4 つの
 ## `Resolution code` を安全に復元しデータの無傷を証明する手順
 
 ```text
-1. Open an Incident record and confirm the active View name in the form header (Default view).
-2. Open Form Context Menu > Configure > Form Layout (or Form Design).
-3. Select Section: "Resolution Information" (verify View name is "Default view").
-4. Move "Resolution code" from Available back into Selected right beside "Resolution notes" -> Save.
-5. Open an older resolved Incident in a fresh session (and check incident.list) to confirm
-   stored values render immediately and Related Lists (e.g., Problem / Task SLAs) remain intact.
+1. Incident recordを開き、form headerでactive View name（Default view）を確認します。
+2. Form Context Menu > Configure > Form Layout（またはForm Design）を開きます。
+3. Section: "Resolution Information"を選び、View nameが"Default view"か確認します。
+4. "Resolution code"をAvailableからSelectedへ戻し、"Resolution notes"の隣に置いてSaveします。
+5. 新しいsessionで古いResolved Incidentを開き（incident.listも確認）、次を確かめます。
+   保存値がすぐ表示され、Related Lists（例: Problem / Task SLAs）が保たれること。
 ```
 
 ### フィールドの配置順序とビュー選択が運用上重要である理由

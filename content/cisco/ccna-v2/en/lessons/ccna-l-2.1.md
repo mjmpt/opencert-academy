@@ -82,24 +82,31 @@ Inspect multilayer switch `DS1#` after deploying SVIs `Vlan10`/`Vlan20`, routed 
     "show interfaces Gi1/0/48 switchport": "Name: Gi1/0/48\nSwitchport: Disabled",
     "show interfaces GigabitEthernet1/0/48 switchport": "Name: Gi1/0/48\nSwitchport: Disabled",
     "show int Gi1/0/48 switchport": "Name: Gi1/0/48\nSwitchport: Disabled",
-    "show ip arp vlan 20": "Protocol  Address      Age (min)  Hardware Addr   Type   Interface\nInternet  10.1.20.1           -   0050.56a0.0114  ARPA   Vlan20\nInternet  10.1.20.15          3   0021.5a3c.7788  ARPA   Vlan20"
+    "show ip arp vlan 20": "Protocol  Address      Age (min)  Hardware Addr   Type   Interface\nInternet  10.1.20.1           -   0050.56a0.0114  ARPA   Vlan20\nInternet  10.1.20.15          3   0021.5a3c.7788  ARPA   Vlan20",
+    "show int GigabitEthernet1/0/48 switchport": "Name: Gi1/0/48\nSwitchport: Disabled"
   },
   "tasks": [
     {
       "prompt": "Confirm Vlan10, Vlan20, and routed uplink Gi1/0/48 are all up/up with show ip interface brief",
-      "accept": ["^show\\s+ip\\s+int(erface)?\\s+brief$"],
+      "accept": [
+        "^show\\s+ip\\s+int(erface)?\\s+brief$"
+      ],
       "hint": "Run: show ip interface brief",
       "success": "Verified Vlan10 (10.1.10.1), Vlan20 (10.1.20.1), and Gi1/0/48 (10.1.255.1) are up/up."
     },
     {
       "prompt": "Inspect connected (C), local (L), and default static (S*) routes with show ip route",
-      "accept": ["^show\\s+ip\\s+route$"],
+      "accept": [
+        "^show\\s+ip\\s+route$"
+      ],
       "hint": "Run: show ip route",
       "success": "Confirmed ip routing is active with C/L entries for both VLANs plus S* 0.0.0.0/0 via 10.1.255.2."
     },
     {
       "prompt": "Prove Gi1/0/48 is configured as a Layer 3 routed port with show interfaces Gi1/0/48 switchport",
-      "accept": ["^show\\s+int(erfaces)?\\s+(GigabitEthernet|Gi)1/0/48\\s+switchport$"],
+      "accept": [
+        "^show\\s+int(erfaces)?\\s+(GigabitEthernet|Gi)1/0/48\\s+switchport$"
+      ],
       "hint": "Run: show interfaces Gi1/0/48 switchport",
       "success": "Confirmed Switchport: Disabled, proving Gi1/0/48 operates purely at Layer 3 with no VLAN or STP."
     }

@@ -81,7 +81,7 @@ Observe qué ocurre cuando la dirección implanta pares de métricas equilibrado
 
 En cada caso, asignar un único propietario designado por métrica impide que los cuadros equilibrados se conviertan en gráficos sin responsable. Cuando la **tasa de aprobación a la primera** cae por debajo del 90 %, el responsable de admisión asume probar un aviso de comprobación más claro antes de la siguiente revisión mensual, en vez de discutir sobre la rapidez de riesgos.
 
-### Diferenciar opciones similares del examen en itil-4.4b
+### Diferenciar opciones similares del examen en itil-4.4
 
 Las preguntas de examen sobre métricas de la cadena de valor evalúan si usted detecta KPI locales engañosos y diseña una gobernanza de flujo equilibrada:
 - Prefiera el **tiempo de flujo integral transcurrido** (separando la espera en cola del trabajo activo) y la **exactitud a la primera** frente a la suma de estimaciones internas de procesamiento por equipo.

@@ -418,8 +418,10 @@
 
     var home = spec.cwd || "/home/admin";
     var cwd = home;
-    var userHost = spec.promptText || "[admin@rhel10 ~]$";
-    var hostTitle = spec.hostTitle || "admin@rhel10:~ - bash (SSH)";
+    var isCiscoIOSXETerminal = spec.type === "terminal" && /^ccna-l-/i.test(spec.id || "");
+    var deviceName = typeof spec.prompt === "string" ? spec.prompt.replace(/#\s*$/, "") : "";
+    var userHost = spec.promptText || (isCiscoIOSXETerminal && spec.prompt ? spec.prompt : "[admin@rhel10 ~]$");
+    var hostTitle = spec.hostTitle || (isCiscoIOSXETerminal && deviceName ? deviceName + " · Cisco IOS XE" : "admin@rhel10:~ - bash (SSH)");
     var identity = userHost.match(/^\[?([^@\s]+)@([^:\s\]]+)/);
     var username = identity ? identity[1] : "admin";
     var hostname = identity ? identity[2] : "";
@@ -458,7 +460,7 @@
     dots.appendChild(el("i"));
     chrome.appendChild(dots);
     chrome.appendChild(el("span", "oca-term-title", hostTitle));
-    chrome.appendChild(el("span", "oca-term-badge", spec.envBadge || "RHEL 10 bash"));
+    chrome.appendChild(el("span", "oca-term-badge", spec.envBadge || (isCiscoIOSXETerminal ? "Cisco IOS XE" : "RHEL 10 bash")));
     term.appendChild(chrome);
 
     var body = el("div", "oca-term-body");
@@ -473,8 +475,8 @@
     inp.autocomplete = "off";
     inp.autocapitalize = "off";
     inp.spellcheck = false;
-    inp.placeholder = "type a real command and press Enter (Tab completes paths)...";
-    inp.setAttribute("aria-label", "Interactive Linux terminal prompt");
+    inp.placeholder = spec.placeholder || (isCiscoIOSXETerminal ? "Enter an IOS XE command and press Enter..." : "type a real command and press Enter (Tab completes paths)...");
+    inp.setAttribute("aria-label", spec.inputLabel || (isCiscoIOSXETerminal ? "Cisco IOS XE command input" : "Interactive Linux terminal prompt"));
     inlineForm.appendChild(pSpan);
     inlineForm.appendChild(inp);
 
@@ -718,7 +720,7 @@
         } else if (typeof taskOutput === "string") {
           out = taskOutput;
         } else {
-          err = "bash: " + cmd + ": command not found";
+          err = (isCiscoIOSXETerminal ? "" : "bash: ") + cmd + ": command not found";
         }
       }
 

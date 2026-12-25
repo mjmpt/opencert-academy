@@ -15,6 +15,10 @@ sources:
     title: "IEEE 802.1Q, Bridges and Bridged Networks"
     checked: 2026-11-23
     expect: ["Bridges and Bridged Networks"]
+  - url: https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/lyr2/b_1712_lyr2_9300_cg/configuring_optional_spanning_tree_features.html
+    title: "Layer 2 Configuration Guide, Cisco IOS XE Dublin 17.12.x (Catalyst 9300 Switches), Configuring Optional Spanning-Tree Features"
+    checked: 2026-12-25
+    expect: ["BPDU guard", "Root Guard", "Loop Guard"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

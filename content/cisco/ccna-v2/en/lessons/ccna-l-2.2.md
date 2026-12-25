@@ -8,6 +8,10 @@ title: "Edge ports for hosts: access VLANs, voice VLANs, PoE and port-level sett
 summary: "How to configure an access port for desktops, printers and IP phones, including the voice VLAN, PortFast and Power over Ethernet."
 origin: ai-draft
 sources:
+  - url: https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9200-series-switches/catalyst-9200cx-architecture-wp.html
+    title: "Catalyst 9200CX Architecture White Paper, Table 1 (Cisco)"
+    checked: 2026-12-25
+    expect: ["Host PSE Power", "71.3"]
   - url: https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf
     title: "200-301 CCNA v2.0 exam topics (Cisco, PDF)"
     checked: 2026-11-23
@@ -53,8 +57,8 @@ In PoE, the switch acts as **PSE (Power Sourcing Equipment)** and the phone, AP,
 |---|---|---|---|---|
 | **IEEE 802.3af** | PoE (Type 1) | **15.4 W** | 12.95 W | Basic IP phones, simple sensors |
 | **IEEE 802.3at** | **PoE+ (Type 2)** | **30.0 W** | 25.5 W | Enterprise Wi-Fi APs, video phones, PTZ cameras |
-| **IEEE 802.3bt Type 3** | **PoE++ / UPOE** | **60.0 W** | 51.0 W | High-power Wi-Fi 6E/7 APs, video conferencing |
-| **IEEE 802.3bt Type 4** | **PoE++** | **90 to 100 W** | 71.3 W | Thin clients, smart building lighting, kiosks |
+| **IEEE 802.3bt Type 3, Class 6** | **PoE++ / UPOE** | **60 W** | 51 W | High-power Wi-Fi 6E/7 APs, video conferencing |
+| **IEEE 802.3bt Type 4, Class 8** | **PoE++** | **90 W** | 71.3 W | Thin clients, smart building lighting, kiosks |
 
 IOS XE PoE interface controls:
 - **`power inline auto`** (default): detects PD resistance/class via IEEE or CDP/LLDP-MED and allocates power dynamically.
@@ -129,5 +133,5 @@ Either **`switchport voice vlan 130`** was omitted on `Gi1/0/5`, or **CDP/LLDP**
 :::exam-lens CCNA 200-301 v2.0 objective 2.2 host edge port checklist
 - Configure access ports cleanly with `switchport mode access`, `switchport access vlan`, `switchport voice vlan`, `spanning-tree portfast`, and `spanning-tree bpduguard enable`.
 - Explain how data (untagged) and voice (802.1Q tagged) share one access port and how CDP/LLDP-MED deliver the Voice VLAN ID to IP phones.
-- Memorize PoE standards (`802.3af` 15.4 W, `802.3at` 30 W, `802.3bt` 60 W / 100 W), PSE vs PD roles, `power inline` options, and `show power inline` / `show interfaces switchport` output.
+- Memorize PoE standards (`802.3af` 15.4 W, `802.3at` 30 W, `802.3bt` Type 3/Class 6 60 W / 51 W, Type 4/Class 8 90 W PSE / 71.3 W PD), PSE vs PD roles, `power inline` options, and `show power inline` / `show interfaces switchport` output.
 :::

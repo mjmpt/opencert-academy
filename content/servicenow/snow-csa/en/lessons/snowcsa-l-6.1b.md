@@ -22,7 +22,7 @@ review:
 status: draft
 ---
 
-:::brief Incident postmortem: whenever an agent resolves a P1 incident, the form stalls for ten seconds and throws a transaction error, or silently overwrites `resolution_notes`. Investigation reveals an **After Business Rule** on `incident` calling `current.update()` without a recursion guard, plus duplicated resolution logic copied across three separate rules. Your task is to choose the correct Business Rule timing, eliminate recursive `current.update()` calls, and centralize shared logic in a **Script Include**.
+:::brief Incident postmortem: whenever an agent resolves a P1 incident, the form stalls for ten seconds and throws a transaction error, or silently overwrites `resolution_code`. Investigation reveals an **After Business Rule** on `incident` calling `current.update()` without a recursion guard, plus duplicated resolution logic copied across three separate rules. Your task is to choose the correct Business Rule timing, eliminate recursive `current.update()` calls, and centralize shared logic in a **Script Include**. `ResolutionHelper` and `resolution_code` are supplied simulation names; verify the real Dictionary field names in your instance before implementation.
 :::
 
 ## Choosing Business Rule timing (`When to run`)

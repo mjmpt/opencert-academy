@@ -1,91 +1,115 @@
 ---
 id: itil-l-4.4
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.4]
 lang: de
 title: "Begriffe und Aktivitäten der Wertschöpfungskette"
-summary: "Erklären Sie die Begriffe der Wertschöpfungskette und die Aktivitäten, die Nachfrage in Wert verwandeln."
+summary: "Begriffe der Wertschöpfungskette und Aktivitäten erklären, die Nachfrage in Wert umwandeln."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["ITIL Value System", "value chain activities"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The ITIL Value System and its role in translating opportunity and demand into value", "The four dimensions shaping digital product and service management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Kapazitätsengpass im Paketnetz
+Ein landesweiter Paketdienst verfehlt regelmäßig seine Zusagen für Abendzustellungen. Der Vertrieb verkauft Next-Day-Upgrades mit spätem Annahmeschluss, ohne die Auslastung der Sortierzentren zu prüfen. Regionale Depots fangen die Überlastung informell mit teuren Überstunden ab, und die Finanzabteilung kann nicht feststellen, wo die Marge verloren geht. Jedes Team verteidigt seine lokalen Kennzahlen, doch Kundinnen und Kunden erleben ein einziges gebrochenes Versprechen. Die **Wertschöpfungskette** und ihre **Wertströme** zeigen, wo Nachfragesignale, Übergaben und Rückmeldungen tatsächlich versagen.
+:::
 
-Ein Paketnetzwerk verliert Abendkapazität, weil Kundenversprechen schneller wachsen als Sortierung, Transport und Lieferplanung. Verkaufsteams versprechen Upgrades auf den nächsten Tag, Depots fangen Ausnahmen informell ab, und die Finanzabteilung kann nicht sehen, wo Marge ausläuft. Die Betriebsdirektorin beziehungsweise der Betriebsdirektor bittet um Sprache der Wertschöpfungskette, die Nachfrageinputs, Transformationsaktivitäten, Outputs und Rückmeldung in einem Fluss abbildet, sodass Kapazitätsentscheidungen keine Streitereien zwischen Abteilungen mit Teilzahlen mehr sind.
+## Wertschöpfungskette und Wertstrom genau unterscheiden
 
-## Was Sie wissen müssen
+Prüfungsfragen testen oft den Unterschied zwischen der systemweiten **Wertschöpfungskette** und einem bestimmten operativen **Wertstrom**:
 
-### Die Wertschöpfungskette verbindet Inputs mit Ergebnissen
+| Begriff | Umfang | Definition | Beispiel aus dem Paketnetz |
+|---|---|---|---|
+| **Wertschöpfungskette** | Betriebsmodell auf Systemebene | Verbundene Kernaktivitäten (**Plan**, **Improve**, **Engage**, **Design and transition**, **Obtain/build**, **Deliver and support**), die gemeinsam Nachfrage oder Chancen in Produkte, Services und Wert umwandeln | Das gesamte Betriebsmodell vom Kundenkontakt und der Kapazitätsplanung bis zu Sortierung, Transport und Serviceverbesserung |
+| **Wertstrom** | Konkreter Nachfragepfad | Ein durchgängiger Pfad aus Schritten und einer passenden Kombination von Kettenaktivitäten und Practices für **eine bestimmte Nachfrageart** | Drei verschiedene Pfade: *Standard-Paketstrom*, *Abend-Prioritätsupgrade* und *Rücksendung beschädigter Ware* |
 
-Die Wertschöpfungskette (value chain) ist der Satz von Aktivitäten, die gemeinsam Wert für eine bestimmte Nachfrage oder Gelegenheit schaffen und liefern. Inputs wie Nachfrage, Ressourcen, Wissen und Partnerbeiträge treten in Aktivitäten ein, und Outputs wie gelieferte Ergebnisse und Rückmeldung verlassen sie. Die Kette ist um Wert für einen Konsumenten herum definiert und nicht um Abteilungsgrenzen. Sie abzubilden deckt doppelte Schritte, fehlende Schritte und Übergaben auf, an denen Verzögerung oder Fehler eintritt.
+Als Faustregel gilt: Fragen zur Kohärenz des Gesamtsystems gehören auf die Ebene der **Wertschöpfungskette**. Bei Flussverzögerungen, Warteschlangen und Übergaben geht es um den **Wertstrom**.
 
-Verfolgen Sie in einem Szenario eine Kundennachfrage durch die Kette vom ersten Signal bis zum endgültigen Ergebnis. Die gebrochene Übergabe markiert in der Regel das Managementproblem.
+## Aktivitäten mit Ein- und Austrittskriterien sowie Rückmeldung verbinden
 
-### Aktivitäten sind verbunden und nicht isoliert
+Die Aktivitäten der Wertschöpfungskette laufen weder in einer festen Reihenfolge noch isoliert voneinander. Jede Aktivität erhält **Inputs** wie Nachfrage, Einschränkungen, Ressourcen, Partnerergebnisse und Feedback. Sie erzeugt **Outputs** für nachgelagerte Aktivitäten oder Konsumentinnen und Konsumenten.
 
-Kettenaktivitäten hängen durch Informationen und Zeitpunkt voneinander ab. Einbindung prägt, was Gestaltung lösen muss. Gestaltung prägt, was gebaut oder beschafft werden kann. Lieferung schafft die Erfahrung, aus der Verbesserung lernen muss. Eine Verbindung zu schwächen erzwingt Ausgleichsarbeit anderswo, in der Regel als Überstunden, Nacharbeit oder Entschuldigungsaufwand. Eine Kettensicht beurteilt Änderungen daher nach stromabwärtiger Wirkung ebenso wie nach lokalem Gewinn.
+Viele Betriebsfehler liegen **an der Grenze zwischen Aktivitäten**, nicht innerhalb eines einzelnen Teams:
 
-Fragen Sie, was jede Aktivität an die nächste übergibt und in welcher Qualität. Vage Übergaben verwandeln sich direkt in stromabwärtige Kosten.
+- **Engage** muss klare und kapazitätsgeprüfte Kundenzusagen an **Plan** und **Deliver and support** übergeben. Verkauft der Vertrieb Abendzustellungen, ohne die Sortiergrenzen des Depots zu prüfen, versagt die Übergabe.
+- **Design and transition** muss getestete, supportfähige Verfahren an **Deliver and support** übergeben.
+- **Deliver and support** muss tatsächliche Ausnahmequoten, Überstundenkosten und Beschwerden an **Improve** und **Engage** zurückmelden. So bleiben kommerzielle Zusagen realistisch.
 
-### Jede Kettenaktivität braucht Eintritts- und Austrittskriterien
+Ausdrückliche **Eintritts- und Austrittskriterien** an jeder Aktivitätsgrenze halten Teams davon ab, unvollständige oder unmögliche Zusagen weiterzureichen und den Schaden in informellen Depotüberstunden zu verstecken.
 
-Die Wertschöpfungskette funktioniert, wenn jede Aktivität weiß, wie ein guter Input aussieht und welchen Output sie der nächsten Aktivität schuldet. Planen braucht bewertete Nachfrage und Randbedingungen. Einbinden braucht vereinbarte Erwartungen. Liefern und unterstützen brauchen getestete Angebote und Konsumentenbereitschaft. Ohne Kriterien geben Aktivitäten Fehler stromabwärts weiter und Streitigkeiten ersetzen den Fluss. Eintritts- und Austrittskriterien verwandeln die Kette von einem Diagramm in ein verwaltetes Produktionssystem für Wert.
+So greifen die sechs Aktivitäten, wenn der Paketdienst ein einzelnes **Abend-Prioritätsupgrade** bearbeitet, ineinander:
 
-Fragen Sie bei jedem Kettenbruch, welcher Übergabe Kriterien fehlten. Der Fehler sitzt in der Regel an der Grenze und nicht innerhalb eines Teams.
+1. **Engage:** Vertrieb oder Buchungsportal erfasst den Upgradewunsch, prüft die aktuelle Hubkapazität und bestätigt einen realistischen Annahmeschluss.
+2. **Plan:** Netzwerkplanung reserviert abendliche Sortierfenster und Kurierfahrten anhand von Regionalprognosen und saisonaler Personalplanung.
+3. **Design and transition:** Betriebstechnik aktualisiert die Routingregeln der Handscanner und prüft die Depotverfahren, bevor Upgrades zur Feiertagsspitze starten.
+4. **Obtain/build:** Technik richtet eine Echtzeit-Kapazitätsschnittstelle zwischen Verkaufsportal und Sortiersteuerung ein oder beschafft zusätzliche Kurierfahrzeuge.
+5. **Deliver and support:** Depots sortieren Pakete, Kuriere liefern abends aus, und der Kundensupport bearbeitet aktuelle Probleme mit erneuten Zustellungen.
+6. **Improve:** Jede verpasste Abendzusage, Überstundenschicht und fehlgeleitete Scannerbuchung fließt wöchentlich an **Plan** und **Engage** zurück. So werden Annahmeschlüsse und Kapazitäten vor der nächsten Spitzenauslastung angepasst.
 
-### Wertströme laufen innerhalb der Kette
-
-Ein Wertstrom (value stream) ist ein durchgängiger Pfad durch Kettenaktivitäten für eine bestimmte Nachfrageart. Das Paketnetzwerk kann einen Standardstrom, einen Prioritätsstrom und einen Rückgabestrom durch gemeinsame Aktivitäten mit verschiedenen Geschwindigkeiten und Kontrollen betreiben. Ströme lassen Managerinnen und Manager den Fluss für ein bestimmtes Nachfragemuster verbessern, ohne alles neu zu gestalten. Kettensprache sitzt auf Systemebene, während Stromsprache das tägliche Flussmanagement unterstützt.
-
-Ordnen Sie die Frageebene der Antwortebene zu. Fragen zur Systemstimmigkeit brauchen Kettenantworten. Fragen zu Fluss und Verzögerung brauchen Stromantworten.
-
-Die Überprüfung braucht eine neue Beobachtung und keine Erinnerung an die eben vorgenommene Änderung. Öffnen Sie den Ticketdatensatz für die Wertkettenkarte der Pakete erneut und vergleichen Sie den Vorherwert, die vorgenommene Aktion und den Nachherwert in denselben Feldern. Prüfen Sie neben dem unmittelbaren Ergebnis auch die Beständigkeit: Eine Einstellung, die am falschen Ort gespeichert wurde, eine Rolle, die der falschen Gruppe erteilt wurde, oder ein Dokument, das aus dem falschen Service Datensatz verlinkt ist, können einen flüchtigen Blick bestehen und bei der nächsten Prüfung scheitern. Schauen Sie auch seitwärts auf Nachbarn. Wenn sich ein Lieferantendatensatz geändert hat, bestätigen Sie, dass der Datensatz des Servicekonsumenten weiterhin auf den gültigen Vertrag zeigt. Wenn sich eine Wertstromkarte geändert hat, bestätigen Sie, dass verantwortliche Person und aktuelle Schrittzahlen weiterhin zum Teamboard passen. Wenn ein Practice Guide aktualisiert wurde, bestätigen Sie, dass die lokale Verfahrensanweisung auf die neue Version zeigt und nicht auf eine heruntergeladene Kopie, für die niemand mehr verantwortlich ist. Notieren Sie die genaue Quelle, die Sie konsultiert haben, das Datum und das Feld, das den Erfolg belegt hat, sodass eine prüfende Person die Kontrolle wiederholen kann, ohne Sie erneut um eine Anmeldung zu bitten. Diese Gewohnheit verwandelt eine plausible Antwort in Belege, und Belege sind es, die Prüfungsoptionen belohnen, wenn zwei Wahlmöglichkeiten hilfreich klingen, aber nur eine zum angegebenen Ziel, zum Umfang und zur Randbedingung passt.
-
-## So funktioniert es in der Praxis
-
-Bilden Sie den Fluss der Paketnachfrage als Wertschöpfungskette mit Inputs, Aktivitäten, Outputs und Rückmeldung ab.
-
-1. Erfassen Sie Nachfrageinputs nach Segment, einschließlich verkaufter Versprechenszeiten und Ausnahmenraten nach Depot.
-2. Listen Sie jede Aktivität von der Einbindung bis zum Support mit ihrer verantwortlichen Person, Inputs und Outputs auf.
-3. Markieren Sie Übergaben, an denen die Informationsqualität sinkt oder sich zu Abendspitzen Warteschlangen bilden.
-4. Bepreisen Sie jede Aktivitätenverbindung, einschließlich informeller Ausnahmenbearbeitung, die den wahren Aufwand verbirgt.
-5. Gestalten Sie die schwächste Übergabe mit einer benannten verantwortlichen Person und einer Flusskennzahl für die nächste Spitze neu.
-6. Veröffentlichen Sie die Kettenkarte und prüfen Sie sie, wann immer sich Vertriebsversprechen wesentlich ändern.
+Ein **Wertstrom** läuft nicht bei jeder Anfrage blind durch alle sechs Kästen. Eine gewöhnliche Paketzustellung nutzt vor allem **Engage** und **Deliver and support**. Eine Reklamation wegen beschädigter Ware verbindet **Deliver and support**, **Improve** und Regeln zur Partnererstattung.
 
 ```text
-inputs: demand, capacity, partner and resource contributions
-activities: engage, design, obtain/build, deliver/support, improve
-outputs: delivered outcome, experience, feedback
-weak handoff: evening promise to depot capacity
-proof: flow time and exception cost by segment
+Prüfung der Übergaben in der Paket-Wertschöpfungskette:
+- Eingangssignal:     verkaufte Abend-Upgrades je Postleitzahlgebiet
+- Schwache Grenze:    Engage (Vertriebszusage) -> Deliver (Sortiergrenze im Depot)
+- Verdeckte Kosten:   informelle Abendüberstunden + manuelle Umleitung von Kurierfahrten
+- Korrektur:          Echtzeit-Kapazitätsprüfung als Austrittskriterium vor der Zusage
+- Rückmeldung:        tatsächliche Pünktlichkeit und Ausnahmekosten wöchentlich an Engage und Plan
 ```
 
-Die Karte ersetzt Abteilungsstreit durch Flussbelege. Vertriebsversprechen treffen nun auf Kapazitätsfakten an der Übergabe, an der die Marge auslief. Informelle Ausnahmenarbeit wird zu sichtbaren Kosten, was der Direktion erlaubt, Sortierkapazität zu finanzieren oder Versprechen mit offenen Augen zu verschärfen. Rückmeldung aus gelieferten Ergebnissen kehrt zur Qualität der Einbindung zurück.
+### Die fehlerhafte Übergabe ohne Schuldzuweisung beheben
 
-| Kettenelement | Beispiel aus dem Paketbereich | Managementprüfung |
-|---|---|---|
-| Input | Verkaufte Prioritätsupgrades | Qualität des Nachfragesignals |
-| Aktivitätenverbindung | Versprechen zur Depotplanung | Vollständigkeit der Übergabe |
-| Output | Paket rechtzeitig geliefert | Beweis zu Ergebnis und Erfahrung |
-| Rückmeldung | Beschwerden und Ausnahmen | Lernen tritt in den nächsten Zyklus ein |
+Damit die Korrektur zwischen **Engage** und **Deliver and support** im laufenden Betrieb wirkt, prüft die Leitung des Paketnetzes wöchentlich drei Kennzahlen:
 
-## Häufige Fehler
+- **Abweisungsquote an der Grenze:** Wie oft blockiert das Verkaufsportal Abend-Upgrades automatisch, sobald ein regionales Sortierzentrum **95 %** Auslastung erreicht? So wird manuelle Kurierhektik nach dem Annahmeschluss ersetzt.
+- **Verdeckte Überstunden:** Sinken die Abendüberstunden in den Depots zusammen mit manuellen Umleitungsanrufen? Das zeigt, ob die Kosten tatsächlich beseitigt und nicht in ein anderes Schichtbudget verschoben wurden.
+- **Genauigkeit des durchgängigen Versprechens:** Welcher Anteil der Abend-Upgrades wird innerhalb des zugesagten Kundenzeitfensters geliefert? Vertriebsleitungen und Depotleitungen prüfen den Wert gemeinsam **jeden Montagmorgen**.
 
-- **Abteilungen statt Fluss abbilden.** Organisationskästen verbergen die Übergaben, an denen Wert tatsächlich ausläuft.
-- **Informelle Arbeit ignorieren.** Verborgene Ausnahmenbearbeitung unterschätzt die wahren Aktivitätenkosten.
-- **Nur eine Verbindung allein optimieren.** Lokale Geschwindigkeit kann die nächste Aktivität aushungern oder fluten.
-- **Kette mit Strom verwechseln.** Die Kette ist das System, ein Strom ist ein Nachfragepfad durch es.
-- **Rückmeldungsoutputs überspringen.** Liefererfahrung muss in Einbindungs- und Gestaltungsentscheidungen zurückkehren.
+Wenn Vertriebszusagen die aktuelle Hubkapazität beachten und Zustellausnahmen an **Engage** und **Plan** zurückfließen, gehen Margenverluste im ganzen Wertstrom zurück.
 
-## Prüfungsschwerpunkt
+### Drei unterschiedliche Wertströme des Paketdienstes vergleichen
 
-- Verfolgen Sie Nachfrage durch Inputs, Aktivitäten, Outputs und Rückmeldung durchgängig.
-- Beurteilen Sie jede Aktivität nach der Qualität ihrer Übergabe an die nächste Aktivität.
-- Unterscheiden Sie systemebene Kettenantworten von stromebene Flussantworten.
-- Bepreisen Sie informelle Ausgleichsarbeit als Teil der Kette.
+Eine Wertschöpfungskette unterstützt mehrere Wertströme mit unterschiedlichem Tempo, Kontrollen und Rückmeldungen:
 
-## Zusammenfassung
+- **Standard-Paketstrom:** Große Mengen durchlaufen automatisierte Sortierung und Zustellung am nächsten Arbeitstag. Standardkapazitätsgrenzen und planmäßige Sammelabfahrten steuern den Ablauf.
+- **Abend-Prioritätsupgrade:** Enge Prüfung des Annahmeschlusses zwischen **Engage** und **Deliver and support**, aktuelle Kontrolle der Fahrzeugauslastung vor Bestätigung und bevorzugte Sortierung im Hub.
+- **Rücksendung beschädigter Ware:** Rücknahmeanfrage, Fotobelege, Prüfung der Lieferantenhaftung und schnelle Kundengutschrift. Die Erkenntnisse fließen in **Improve**, um Verpackungsfehler zu erkennen.
 
-- Beginnen Sie bei der Wertkettenkarte der Pakete mit dem angegebenen Ergebnis, benennen Sie die verantwortliche Person und prüfen Sie den Datensatz, der das Ergebnis belegt.
-- **Die Wertschöpfungskette verbindet Inputs mit Ergebnissen**: Die Wertschöpfungskette ist der Satz von Aktivitäten, die gemeinsam Wert für eine bestimmte Nachfrage oder Gelegenheit schaffen und liefern.
-- **Aktivitäten sind verbunden und nicht isoliert**: Kettenaktivitäten hängen durch Informationen und Zeitpunkt voneinander ab.
-- **Jede Kettenaktivität braucht Eintritts- und Austrittskriterien**: Die Wertschöpfungskette funktioniert, wenn jede Aktivität weiß, wie ein guter Input aussieht und welchen Output sie der nächsten Aktivität schuldet.
-- **Wertströme laufen innerhalb der Kette**: Ein Wertstrom ist ein durchgängiger Pfad durch Kettenaktivitäten für eine bestimmte Nachfrageart.
-- Schließen Sie das Ticket erst, wenn eine neue Prüfung zum Ziel passt und die Belege im Datensatz stehen.
+Wer alle drei als eine undifferenzierte Warteschlange behandelt, bremst Standardpakete mit manuellen Prüfungen aus oder lässt Abend-Upgrades bei einer Auslastungsspitze ungeschützt.
+
+### Ähnliche Prüfungsoptionen zu itil-4.4 unterscheiden
+
+Prüfungsfragen zu Begriffen und Aktivitäten der Wertschöpfungskette prüfen, ob Sie den Aufbau und kritische Übergaben richtig erkennen:
+
+- Die **Wertschöpfungskette** ist das systemweite Set der sechs verbundenen Aktivitäten **Plan, Improve, Engage, Design and transition, Obtain/build, Deliver and support**. Ein **Wertstrom** ist ein konkreter, durchgängiger Pfad für eine bestimmte Nachfrageart.
+- Antworten, nach denen jede Anfrage alle sechs Aktivitäten in einem festen Wasserfall durchlaufen muss oder die Beschleunigung eines isolierten Teams automatisch das Kundenergebnis verbessert, sind falsch.
+- Prüfen Sie **Inputs, Outputs, Ein- und Austrittskriterien, informelle Ausgleichsarbeit und Rückmeldungen** an Aktivitätsgrenzen, statt nur das letzte Team in der Kette verantwortlich zu machen.
+
+:::predict Vorhersage: Das Sortierzentrum kauft schnellere Barcodescanner und steigert seine Sortierleistung um **25 %**. Die pünktliche Next-Day-Zustellung verbessert sich trotzdem nicht, weil der Vertrieb nach **18:00 Uhr** weiter Kurierfahrten überbucht. Welches Prinzip erklärt, warum der lokale Geschwindigkeitsgewinn nicht genügt?
+**Die Optimierung eines einzelnen Aktivitätsglieds verbessert den durchgängigen Wert nicht, wenn eine nachgelagerte Einschränkung oder fehlerhafte Übergabe den Fluss beherrscht.** Änderungen an der Wertschöpfungskette sind am durchgängigen Konsumentenergebnis und ihren Folgen für nachgelagerte Schritte zu messen, nicht an isolierter Teamgeschwindigkeit.
+:::
+
+:::warning Fehlerbilder bei Wertschöpfungskette und Wertstrom
+- **Organigrammkästen statt Ende-zu-Ende-Fluss abbilden:** Abteilungsdiagramme verbergen Übergaben, an denen Wartezeit und Nacharbeit entstehen.
+- **Informelle Ausgleichsarbeit ignorieren:** Nicht erfasste Überstunden und manuelle Notmaßnahmen verschleiern die tatsächlichen Kosten einer Aktivität.
+- **Wertschöpfungskette mit einem Wertstrom verwechseln:** Standard-, Prioritäts- und Rücksendungsströme durchlaufen dieselbe Kette mit jeweils anderen Geschwindigkeiten und Kontrollen.
+- **Rückmeldungen nicht weiterleiten:** Ohne Zustellausnahmen an Engage und Plan kehrt dieselbe Überlastung in jeder Spitzensaison zurück.
+:::
+
+:::exam-lens ITIL Foundation (Version 5), Checkpoints zu itil-4.4
+- **Wertschöpfungskette** als verbundenes Betriebsmodell auf Systemebene von **Wertstrom** als konkretem Ende-zu-Ende-Pfad für eine definierte Nachfrageart unterscheiden.
+- Nachfrage über **Inputs -> Aktivitäten -> Übergaben -> Outputs -> Rückmeldung** verfolgen und informelle Kosten von Ausnahmen berücksichtigen.
+- Wiederkehrende Fehler an Aktivitätsgrenzen untersuchen: Prüfen, ob **Eintritts- und Austrittskriterien** fehlen, statt nur das zuletzt beteiligte Team zu beschuldigen.
+:::

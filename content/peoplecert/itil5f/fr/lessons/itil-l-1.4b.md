@@ -131,7 +131,7 @@ Journal opérationnel de cocréation des inscriptions (contrôle de la semaine 1
 
 Après la clôture, les deux équipes tiennent une rétrospective de 30 minutes sous cinq jours ouvrés tant que la mémoire est fraîche, inscrivant les pré-contrôles et modèles éprouvés dans le manuel annuel de référence.
 
-### Différencier des options d'examen proches sur itil-1.4b
+### Différencier des options d'examen proches sur itil-1.4
 
 Les scénarios portant sur la pratique de cocréation tentent souvent les candidats avec des optimisations techniques rapides ou des cibles internes de tickets plus dures. Appliquez trois tests pour choisir la réponse la plus solide :
 - Rejetez les choix où le fournisseur IT optimise seulement la rapidité serveur ou le SLA de fermeture des tickets sans traiter la qualité des entrées consommateur, les validations ou la clarté de confirmation.

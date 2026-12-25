@@ -69,24 +69,31 @@ Audit Port-Channel `Po1` (L2 trunk to core) and `Po2` (L3 routed bundle) on `DS1
     "show etherchannel summary": "Flags:  D - down        P - bundled in port-channel\n        I - stand-alone s - suspended\n        H - Hot-standby (LACP only)\n        R - Layer3      S - Layer2\n        U - in use      f - failed to allocate aggregator\n\nGroup  Port-channel  Protocol    Ports\n------+-------------+-----------+----------------------------------------\n1      Po1(SU)         LACP      Gi1/0/47(P)    Gi1/0/48(P)\n2      Po2(RU)         LACP      Gi1/0/45(P)    Gi1/0/46(I)",
     "show etherchannel load-balance": "EtherChannel Load-Balancing Configuration:\n        src-dst-ip\n\nEtherChannel Load-Balancing Addresses Used Per-Protocol:\nNon-IP: Source XOR Destination MAC address\n  IPv4: Source XOR Destination IP address",
     "show lacp neighbor": "Flags:  S - Device is requesting Slow LACPDUs  F - Device is requesting Fast LACPDUs\n        A - Device is in Active mode            P - Device is in Passive mode\n\nChannel group 1 neighbors\n                  LACP port                        Admin  Oper   Port        Port\nPort      Flags   Priority  Dev ID          Age    key    Key    Number      State\nGi1/0/47  SA      32768     0050.56bb.0100   12s   0x0    0x1    0x12F       0x3D\nGi1/0/48  SA      32768     0050.56bb.0100   12s   0x0    0x1    0x130       0x3D\nChannel group 2 neighbors\nGi1/0/45  SA      32768     0050.56cc.0200    8s   0x0    0x2    0x12D       0x3D",
-    "show spanning-tree interface Port-channel1": "Vlan                Role Sts Cost      Prio.Nbr Type\n------------------- ---- --- --------- -------- --------------------------------\nVLAN0010            Root FWD 3         128.1001 P2p\nVLAN0020            Root FWD 3         128.1001 P2p\nVLAN0030            Root FWD 3         128.1001 P2p"
+    "show spanning-tree interface Port-channel1": "Vlan                Role Sts Cost      Prio.Nbr Type\n------------------- ---- --- --------- -------- --------------------------------\nVLAN0010            Root FWD 3         128.1001 P2p\nVLAN0020            Root FWD 3         128.1001 P2p\nVLAN0030            Root FWD 3         128.1001 P2p",
+    "show spanning-tree interface Po1": "Vlan                Role Sts Cost      Prio.Nbr Type\n------------------- ---- --- --------- -------- --------------------------------\nVLAN0010            Root FWD 3         128.1001 P2p\nVLAN0020            Root FWD 3         128.1001 P2p\nVLAN0030            Root FWD 3         128.1001 P2p"
   },
   "tasks": [
     {
       "prompt": "Check bundle and member flags across all port-channels with show etherchannel summary",
-      "accept": ["^show\\s+etherchannel\\s+summary$"],
+      "accept": [
+        "^show\\s+etherchannel\\s+summary$"
+      ],
       "hint": "Run: show etherchannel summary",
       "success": "Verified Po1(SU) L2 trunk has both Gi1/0/47(P) and Gi1/0/48(P) bundled, while L3 Po2(RU) shows Gi1/0/46(I) stand-alone!"
     },
     {
       "prompt": "Inspect LACP partner neighbors with show lacp neighbor to see why Gi1/0/46 is stand-alone (I)",
-      "accept": ["^show\\s+lacp\\s+neighbor$"],
+      "accept": [
+        "^show\\s+lacp\\s+neighbor$"
+      ],
       "hint": "Run: show lacp neighbor",
       "success": "Confirmed Gi1/0/46 receives ZERO LACPDUs from the peer (peer missing LACP config, set to static 'on', or patched to wrong switch)."
     },
     {
       "prompt": "Verify Spanning Tree sees Po1 as one single forwarding logical link with show spanning-tree interface Port-channel1",
-      "accept": ["^show\\s+spanning-tree\\s+interface\\s+(Port-channel1|Po1)$"],
+      "accept": [
+        "^show\\s+spanning-tree\\s+interface\\s+(Port-channel1|Po1)$"
+      ],
       "hint": "Run: show spanning-tree interface Port-channel1",
       "success": "Confirmed STP treats Po1 as one single FWD port with lower aggregate cost (3 vs 4 for a single 1G link)."
     }

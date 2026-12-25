@@ -142,7 +142,7 @@ Chaque fois que deux groupes de parties prenantes tirent en sens opposé à part
 4. Publiez ouvertement les résultats du pilote à toutes les parties concernées (**Collaborer et promouvoir la visibilité**) pour détecter les surprises tôt.
 5. Consignez dans les dossiers de gouvernance l'arbitrage choisi, le propriétaire nommé et le critère objectif de révision afin que l'exécution se poursuive sereinement.
 
-### Différencier des options d'examen proches sur itil-4.2b
+### Différencier des options d'examen proches sur itil-4.2
 
 Les questions sur la résolution de conflits entre principes directeurs évaluent le jugement équilibré face aux positions extrêmes :
 - Rejetez les choix où un principe balaie entièrement les risques valides soulevés par un autre (comme précipiter une automatisation totale en ignorant les publics exclus ou la sécurité réglementaire).
