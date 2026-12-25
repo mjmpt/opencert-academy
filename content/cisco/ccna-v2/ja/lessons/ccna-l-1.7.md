@@ -161,8 +161,9 @@ CCNA の問題文で「ある VLAN では正常なのに別の VLAN の端末だ
 4. **`giaddr` への戻り経路**：遠隔 DHCP サーバ側に `10.40.0.1` への戻りルートがあるか。
 5. **隠れた L2 遮断（DHCP スヌーピング）**：アクセススイッチで DHCP スヌーピングが有効になっていて DHCP サーバ／リレー側アップリンクに **`ip dhcp snooping trust`** が付いていない場合、スイッチはすべての `DHCPOFFER` と `DHCPACK` を無音で破棄します。
 
-:::predict 確認前の診断：`ip helper-address` を入れたのに、なぜスキャナがまだ `169.254.x.x` のままなのでしょうか？
 `SW-CORE` のデータセンター側アップリンク `Gi1/0/48` に `ip helper-address 10.10.10.5` を設定してしまい、`interface Vlan40` には入れていません。
+
+:::predict 確認前の診断：`ip helper-address` を入れたのに、なぜスキャナがまだ `169.254.x.x` のままなのでしょうか？
 `DHCPDISCOVER` ブロードキャストは **`Vlan40`** に到着し、`Gi1/0/48` へ届く前にその場で破棄されます。**`ip helper-address`** は必ず**クライアント側**のルータインターフェイスまたは SVI（`interface Vlan40`）に設定してください。
 :::
 

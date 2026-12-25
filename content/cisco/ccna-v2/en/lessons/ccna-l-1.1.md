@@ -147,8 +147,9 @@ When an exam question presents `show interfaces` output and asks for the **next 
 - **Climbing `giants` with `0 collisions`**: MTU mismatch between switch trunks or routed links (for example one switch sending 9000-byte jumbo frames into a 1500-byte default port).
 - **Climbing `output drops` with `0 input errors` and `0 CRC`**: healthy physical wire experiencing egress congestion or bursty microbursts exceeding port bandwidth or QoS queue depth.
 
-:::predict Diagnose before checking: what fault do these counters indicate?
 A port reports `Full-duplex, 1000Mb/s`, `0 collisions`, `0 late collisions`, `0 runts`, `0 giants`, and `4,210 CRC` errors climbing steadily every minute.
+
+:::predict Diagnose before checking: what fault do these counters indicate?
 Because collisions and late collisions are **`0`** on a full-duplex link, this is **not** a duplex mismatch. Steady CRC growth without collisions points straight to a **Layer 1 physical fault**: damaged or over-length (>100 m) copper cable, EMI interference, dirty fiber connector, or failing SFP transceiver.
 :::
 

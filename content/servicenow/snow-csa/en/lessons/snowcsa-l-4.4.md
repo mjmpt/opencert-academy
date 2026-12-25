@@ -71,8 +71,9 @@ Fixed Topic Contract: Check IT Ticket Status
 
 Before promoting a new or updated Topic through an Update Set, execute that illustrative validation checklist in a sub-production `TEST` environment by impersonating a non-admin employee. Test both happy-path lookups (for a user with three open Incidents and a user with zero open Incidents) and failure paths (invalid ticket ID, denied record access, or immediate request for a live agent) on both Web Chat and Teams/Slack if active. Confirm that Agent Chat receives the full chat transcript and ticket variable upon escalation.
 
-:::predict Evaluate this dashboard claim before signing off:
 A Virtual Agent report shows `1,200` "Ticket Status" conversations started this week, `450` abandoned mid-flow, `350` transferred to Live Agent, and `400` completed with zero follow-up tickets. The slide claims "1,200 deflected calls." What is the honest deflection count?
+
+:::predict How many deflections can the team substantiate?
 At most **`400`** (completed self-service resolutions with no follow-up ticket). Abandoned chats (`450`) and Live Agent transfers (`350`) did **not** deflect support work; reporting total starts as deflection hides broken Topics while live desk queues keep rising.
 :::
 

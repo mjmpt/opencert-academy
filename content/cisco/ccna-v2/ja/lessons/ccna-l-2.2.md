@@ -139,8 +139,9 @@ Gi1/0/3   auto   off        0.0            n/a                 n/a   30.0
 
 電話には給電されているのに、登録されません。音声 VLAN が設定されていないか、VLAN 130 用の電話の DHCP スコープがありません。PC は動きます。データ VLAN は正常だからです。音声 VLAN については `show interfaces switchport` を確認し、次にその VLAN の DHCP を確認してください (オプション 150、または電話のプロビジョニング用のベンダーオプション)。
 
-:::predict 確認前に診断する: PC は正常なのに、同じジャックの Cisco IP Phone が登録されないのはなぜですか？
 PC と電話は `Gi1/0/5` で給電され link up です。PC は `10.30.0.45` を取得して通信できますが、電話は voice IP の `10.130.x.x` ではなく `10.30.0.46` を取得しています。
+
+:::predict 確認前に診断する: PC は正常なのに、同じジャックの Cisco IP Phone が登録されないのはなぜですか？
 `Gi1/0/5` の **`switchport voice vlan 130`** が抜けているか、そのポートで **CDP/LLDP** (`no cdp enable` / `no lldp transmit`) が無効になり、電話に VLAN 130 のタグ付けを通知できていません。
 :::
 

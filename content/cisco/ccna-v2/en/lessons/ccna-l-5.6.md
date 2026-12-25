@@ -123,8 +123,9 @@ Two subtle operational details keep central SIEM pipelines clean and prevent CPU
 - **IOS subsystem name vs RFC 5424 protocol facility (`local0` to `local7`)**: in `%OSPF-5-ADJCHG`, `OSPF` is the human-readable IOS subsystem name, whereas **`logging facility local7`** sets the numeric facility tag inside the UDP 514 packet header so a central `rsyslog` or SIEM server can route Catalyst switches (`local6`) and core WAN routers (`local7`) into separate retention indexes cleanly.
 - **ACL `log` vs `log-input` and mandatory `undebug all`**: adding `log` (level `6` Informational) to an ACL entry requires `logging trap informational` (`6`) to reach the central server (while `log-input` also records the ingress interface and source MAC). Remember that level `7` (`debug ip ospf adj`) bypasses normal rate limits when sent to the console or buffer, so always run **`undebug all`** (alias `u all`) immediately after capturing diagnostic output.
 
-:::predict Determine which messages reach the central syslog server before checking:
 A router has `logging host 10.0.0.20` and `logging trap warnings`. Which of these three events arrive at `10.0.0.20`: (A) `%LINK-3-UPDOWN`, (B) `%PM-4-ERR_DISABLE`, (C) `%OSPF-5-ADJCHG`?
+
+:::predict Determine which messages reach the central syslog server before checking:
 **(A) and (B) arrive; (C) does NOT.** `warnings` is level **`4`**, so IOS XE forwards levels **`0` through `4`** (`3` Error and `4` Warning), while dropping level `5` (`Notification`) `%OSPF-5-ADJCHG`.
 :::
 

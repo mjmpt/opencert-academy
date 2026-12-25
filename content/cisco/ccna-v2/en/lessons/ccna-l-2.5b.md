@@ -137,8 +137,9 @@ Understanding how RSTP synchronizes links in milliseconds explains both its spee
 
 After correcting Floor 5's duplex mismatch on `SW-F5`'s uplink `Gi1/0/49`, run `show interfaces Gi1/0/49 status` to confirm `full` duplex, then run `show spanning-tree vlan 10` on `SW-F5` to confirm `Type` changed from `Shr` to **`P2p`**, `Gi1/0/49` holds **`Root FWD`**, and `Gi1/0/50` holds **`Altn BLK`**. Always verify both primary and secondary VLANs separately (for example VLAN 10 vs VLAN 30) because per-VLAN RSTP may hold opposite uplink ports as Root and Alternate across balanced VLANs. On CCNA exam questions, reject answers claiming the Root Bridge has a Root Port, claiming `BLK` in `show spanning-tree` means 802.1D instead of RSTP Discarding, or configuring `port-priority` on the local downstream switch rather than the upstream sender.
 
-:::predict Predict the port role and state before checking:
 On `SW-A` (non-root), `Gi1/0/49` connects to Root Bridge `DS1` (1 Gbps, cost 4), and `Gi1/0/50` connects to `DS2` (1 Gbps, total cost to root = 6). On `SW-A`, what are the exact RSTP roles and states of `Gi1/0/49` and `Gi1/0/50`?
+
+:::predict Predict the port role and state before checking:
 `Gi1/0/49` is **Root Port (`Root`) in Forwarding (`FWD`)** state (lowest cost `4`), and `Gi1/0/50` is **Alternate Port (`Altn`) in Discarding (`BLK`)** state (backup path to root).
 :::
 

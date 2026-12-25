@@ -100,8 +100,9 @@ Several subtle IOS XE behaviors separate reliable static backups from silent bla
 
 After applying the four static-route fixes on `Branch`, verify four outputs: `show track 1` must report `State is Up`, `show ip route static` must show `S* 0.0.0.0/0 [1/0] via 203.0.113.1` active (while the AD `5` LTE backup stays hidden in `running-config` until `track 1` goes `Down`), `show ip route 10.80.1.5` must resolve via `10.1.1.2`, and `show ipv6 route ::/0` must list `via FE80::1, GigabitEthernet0/0/0`. Then shut down the primary test condition during maintenance to prove `track 1` drops `Down` and `198.51.100.1 [5/0]` enters the RIB within seconds. On CCNA exam questions, rule out any answer using AD `<=` the primary protocol for a floating backup, omitting the exit interface on an `FE80::` next hop, or using an exit-interface-only static route over multi-access Ethernet without noting the Proxy ARP risk.
 
-:::predict Predict before checking: why does this floating static route immediately hijack primary OSPF traffic?
 `R1` learns `172.20.0.0/16` via OSPF (`AD 110`). An engineer adds a "backup" floating static route: `ip route 172.20.0.0 255.255.0.0 198.51.100.2 95`.
+
+:::predict Predict before checking: why does this floating static route immediately hijack primary OSPF traffic?
 Because AD **`95`** is **lower** than OSPF's default AD **`110`**, IOS XE prefers the static route immediately and drops the OSPF route from the RIB. To float cleanly behind OSPF, configure an AD strictly greater than `110` (for example `120` or `200`).
 :::
 

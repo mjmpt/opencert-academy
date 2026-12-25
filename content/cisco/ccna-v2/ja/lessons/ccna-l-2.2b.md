@@ -143,8 +143,9 @@ Po5       HYP-HOST-3        connected    trunk  a-full a-2000
 
 `SW-H2` を病院の運用へ戻す前に、`show interfaces status` で各ロールの `connected` と VLAN/trunk を確認します。`show etherchannel summary` は `Po5(SU)` と両 hypervisor link の `(P)`、`show port-security interface Gi1/0/12` は `Secure-up` と `Maximum MAC Addresses: 1` を示す必要があります。`show power inline` では AP が PoE+ (25.5 W または 30 W class) を使い、15.4 W 802.3af に落ちて secondary 5/6 GHz radio や USB port が無効になっていないことを確認します。試験では FlexConnect AP を access port にする、multi-VM hypervisor trunk に `port-security max 1` を設定する、VLAN 1 の未使用ポートを開いたままにする選択肢を除外します。
 
-:::predict 確認前に診断する: FlexConnect AP は WLC に参加できるのに、Guest SSID (VLAN 70) の端末が `169.254.x.x` を取得するのはなぜですか？
 技術者が `Gi1/0/11` を VLAN 50 の `switchport mode access` にし、trunk にしていません。
+
+:::predict 確認前に診断する: FlexConnect AP は WLC に参加できるのに、Guest SSID (VLAN 70) の端末が `169.254.x.x` を取得するのはなぜですか？
 タグなしの管理トラフィックは VLAN 50 を通るため AP は起動して WLC に登録できます。しかし Guest のフレームに **VLAN 70** のタグが付くと、access port はタグ付きフレームを破棄します。`Gi1/0/11` を 802.1Q trunk とし、`native vlan 50` と `allowed vlan 50,60,70` を設定します。
 :::
 

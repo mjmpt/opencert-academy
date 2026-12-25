@@ -65,14 +65,14 @@ status: draft
 6. Сообщите принятое решение и дату поставки инициатору и затронутым командам.
 
 ```text
-change record CR-014 (extract)
-request: exam invigilation reporting module, examinations office, week 28
-full request estimate: +3 weeks, $42,000, analyst diverted from testing, timetable data risk
-cumulative: 9th change this phase, milestone float now 4 days
-decision: change board approves reduced scope; sponsor authority for the data commitment to be checked
-reduced-scope forecast: +1 week for analysis, revised supplier estimate pending
-authorization pending: proposed contract variation 7, revised schedule and funding decision
-reserve release: none recorded
+запись об изменении CR-014 (фрагмент)
+запрос: модуль отчетности по надзору за экзаменами, экзаменационный отдел, неделя 28
+оценка полного запроса: +3 недели, $42,000, аналитик отвлекается от тестирования, риск для данных расписания
+итог: 9-е изменение в этой фазе, до контрольного срока осталось 4 дня резерва
+решение: совет по изменениям одобрил сокращенный объем; нужно проверить полномочия спонсора на обязательство по данным
+прогноз сокращенного объема: +1 неделя на анализ, обновленная оценка поставщика ожидается
+авторизация ожидается: предлагаемое изменение договора 7, обновленный график и решение о финансировании
+выделение резерва: не зарегистрировано
 ```
 
 Запись связывает запрос с его влиянием на пропускную способность аналитика и риском данных расписаний. Обзор накопленных изменений делает оставшийся четырехдневный резерв времени (float) видимым до авторизации работ. Закупки, планировщик и финансы должны согласовать объем, график и авторизованный бюджет перед выпуском заказа на выполнение работ.

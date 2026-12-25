@@ -107,8 +107,9 @@ Three operational practices prevent FHRP failovers from creating blackholes or s
 
 After correcting Building B's VRRP group mismatch and validating Building A's HSRP cutover, verify four outputs: `show standby brief` shows exactly one **`Active`** (`local`) and one **`Standby`** (`10.10.10.3`) with the **`P`** preempt flag set on both, `show standby Vlan10` confirms `Active virtual MAC address` (`0000.0c9f.f001`) and matching `Hello 3 sec / Hold 10 sec` timers, `show vrrp brief` in Building B shows one `Master` and one `Backup` in matching `Grp 10`, and `show mac address-table address 0000.0c9f.f001` on `SW-F2` points cleanly toward the Active gateway port. On CCNA exam questions, immediately reject options claiming HSRP enables preemption by default, claiming HSRP uses Master/Backup terminology, or allowing an HSRP Virtual IP to equal a router's physical interface IP (only VRRP IP Owner allows VIP == physical IP with priority `255`).
 
-:::predict Predict the Active router after recovery before checking:
 `DS1` runs HSRPv2 Group 1 (`priority 110`, **no `standby 1 preempt`**). `DS2` runs HSRPv2 Group 1 (`priority 100`, no preempt). `DS1` is currently Active, reboots for 4 minutes, and comes back online cleanly. Which switch is Active now?
+
+:::predict Predict the Active router after recovery before checking:
 **`DS2` remains Active** and `DS1` stays **`Standby`**. Because HSRP has **preemption disabled by default**, a recovering higher-priority router will **never** reclaim the Active role unless `standby 1 preempt` is explicitly configured.
 :::
 

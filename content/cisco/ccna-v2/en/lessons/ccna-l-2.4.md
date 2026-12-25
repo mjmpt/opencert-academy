@@ -142,8 +142,9 @@ When `show interfaces status` reports `connected` yet users report severe slowne
 
 Before declaring the `SW-FIN` incident resolved, verify four states in order: `show interfaces Gi1/0/14 status` must read `connected` on VLAN 40 with expected `a-full` / `a-1000` negotiation, `show mac address-table interface Gi1/0/14` must list the workstation's `DYNAMIC` MAC, `DS1# show ip arp 10.40.0.114` must resolve the identical MAC, and `show logging | include Gi1/0/14` must show zero new `%PM-4-ERR_DISABLE` alerts after port recovery. On CCNA exam questions, reject answers that advise wiping counters (`clear counters`) or clearing logs before diagnosing, bouncing an `err-disabled` port before unplugging the offending loop/rogue switch, or running broad `debug ip packet` on a live core switch.
 
-:::predict Decode this syslog message before checking: what subsystem, severity level, and fault occurred?
 `Nov 23 09:04:11.004: %SW_MATM-4-MACFLAP_NOTIF: Host 0050.56a1.1122 in vlan 20 is flapping between port Gi1/0/3 and port Gi1/0/19`
+
+:::predict Decode this syslog message before checking: what subsystem, severity level, and fault occurred?
 Facility = **`SW_MATM`** (switch MAC address table manager), Severity = **`4` (Warning)**, Mnemonic = **`MACFLAP_NOTIF`**. The same MAC address is rapidly alternating between two different switch ports, which is the classic signature of a **Layer 2 switching loop** (or a misconfigured NIC team / duplicate MAC).
 :::
 

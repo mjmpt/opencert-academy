@@ -120,8 +120,9 @@ Different non-PC edge devices break in distinct ways when given a generic deskto
 
 Before handing `SW-H2` back to hospital operations, verify `show interfaces status` shows `connected` with the exact VLAN or `trunk` per role, `show etherchannel summary` shows `Po5(SU)` with `(P)` on both hypervisor links, `show port-security interface Gi1/0/12` confirms `Secure-up` with `Maximum MAC Addresses: 1`, and `show power inline` confirms every AP negotiates full PoE+ wattage (`25.5 W` or `30 W` class) rather than running degraded on `15.4 W` 802.3af (which disables secondary 5/6 GHz radios or USB ports). On CCNA exam questions, eliminate choices that put FlexConnect APs on access ports, put `port-security max 1` on multi-VM hypervisor trunks, or leave unused ports unshut in VLAN 1.
 
-:::predict Diagnose before checking: why does the FlexConnect AP join the WLC fine, yet clients on the Guest SSID (VLAN 70) get `169.254.x.x`?
 An engineer configured `Gi1/0/11` as `switchport mode access` in VLAN 50 instead of a trunk.
+
+:::predict Diagnose before checking: why does the FlexConnect AP join the WLC fine, yet clients on the Guest SSID (VLAN 70) get `169.254.x.x`?
 Because the AP's untagged management traffic sits in VLAN 50, the AP boots and registers with the WLC normally. However, when FlexConnect tags Guest client frames with **VLAN 70**, the access port drops every tagged frame. Switching `Gi1/0/11` to an 802.1Q trunk with `native vlan 50` and `allowed vlan 50,60,70` fixes Guest Wi-Fi immediately.
 :::
 

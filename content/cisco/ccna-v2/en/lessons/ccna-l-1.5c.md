@@ -147,8 +147,9 @@ Keep these four distinctions clear on exam scenarios:
 - **Why WEP and TKIP fail audits**: WEP (RC4 + 24-bit IV) and WPA-TKIP are cryptographically broken/deprecated and also force 802.11n/ac/ax radios to fall back to slow `54 Mbps` legacy data rates.
 - **UDP ports for RADIUS**: authentication/authorization uses **UDP 1812** (legacy 1645) and accounting uses **UDP 1813** (legacy 1646), distinct from CAPWAP **UDP 5246/5247**.
 
-:::predict Diagnose before checking: is this a RADIUS failure or a switch trunk failure?
 A new employee connects to `CORP` (WPA3-Enterprise), sees "Connected, No Internet," and receives `169.254.18.92`. RADIUS logs show `Access-Accept` returning `VLAN 20`.
+
+:::predict Diagnose before checking: is this a RADIUS failure or a switch trunk failure?
 Wireless authentication **succeeded** completely. The fault is downstream at Layer 2/3: check whether VLAN 20 is allowed on the FlexConnect AP switch trunk (or WLC interface) and whether VLAN 20 has a working DHCP relay/scope.
 :::
 

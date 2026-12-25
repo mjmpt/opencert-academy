@@ -117,8 +117,9 @@ Understanding how IOS XE allocates PoE and prevents switch power exhaustion save
 
 When turning up new Floor-3 desk jacks, run three verification checks in sequence: run `show interfaces Gi1/0/1 switchport` to verify `Operational Mode: static access`, `Access Mode VLAN: 30`, and `Voice VLAN: 130`; run `show power inline` to confirm `Oper: on` and healthy `Remaining` wattage; and run `show cdp neighbors Gi1/0/1 detail` (or `show lldp neighbors detail`) to confirm the phone pulled an IP in VLAN 130. On CCNA exam questions, reject answers recommending `switchport mode trunk` for standard desk IP phones, disabling CDP/LLDP globally on a voice switch, or enabling `spanning-tree portfast` without `bpduguard` on user wall jacks.
 
-:::predict Diagnose before checking: why does the PC work perfectly while the Cisco IP Phone plugged into the same jack never registers?
 Both PC and phone get power and link up on `Gi1/0/5`, the PC pulls `10.30.0.45` and browses fine, yet the phone pulls `10.30.0.46` (data VLAN) instead of a `10.130.x.x` voice IP.
+
+:::predict Diagnose before checking: why does the PC work perfectly while the Cisco IP Phone plugged into the same jack never registers?
 Either **`switchport voice vlan 130`** was omitted on `Gi1/0/5`, or **CDP/LLDP** was disabled on that port (`no cdp enable` / `no lldp transmit`), preventing the switch from telling the phone to tag VLAN 130.
 :::
 

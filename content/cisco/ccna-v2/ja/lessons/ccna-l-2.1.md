@@ -154,8 +154,9 @@ PC `10.1.10.50` がプリンタ `10.1.20.15` へ印刷ジョブを送る際、PC
 - **両方の SVI が `up/up` で自 SVI へ ping できるのに他 VLAN へ通らない**：グローバル設定 **`ip routing`** が抜けています。
 - **VLAN 10 と VLAN 20 の間は通るのにインターネット／WAN への ping が失敗する**：ディストリビューションスイッチ上のデフォルトスタティックルート **`ip route 0.0.0.0 0.0.0.0 <next-hop>`**（または動的ルーティング隣接関係）が欠けています。
 
-:::predict 確認前の診断：なぜ `no shutdown` した直後なのに `Vlan20` が `down/down` のままなのでしょうか？
 `vlan 20` を作成し、`interface Vlan20` に `ip address 10.1.20.1 255.255.255.0` と `no shutdown` を設定したにもかかわらず、`show ip interface brief` は `Vlan20 down down` を表示します。
+
+:::predict 確認前の診断：なぜ `no shutdown` した直後なのに `Vlan20` が `down/down` のままなのでしょうか？
 `show vlan brief` と `show interfaces trunk` を確認してください。**VLAN 20 を運ぶ up かつ転送中（forwarding）のアクセスポートまたはトランクポートが 1 本もありません**。SVI はその VLAN に属する転送中ポートが少なくとも 1 本存在するまで自動的に `down/down` に留まります。
 :::
 

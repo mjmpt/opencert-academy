@@ -98,8 +98,9 @@ Notice the smoking gun: the 5 GHz radio is spotless (`SNR 34 dB`, `6%` retries),
 
 After re-tuning the warehouse RF profile, capture a post-change baseline during active forklift shifts rather than during an empty evening window: verify 5 GHz SNR stays at or above `25 dB` for voice scanners, confirm retries drop below `10%`, and check `show interfaces Gi1/0/9` on the wired switch for zero PoE resets or CRC growth. On CCNA scenario questions, match **raised noise floor (`-80 dBm` or worse)** directly to **non-Wi-Fi interference** (microwaves, motors, wireless cameras), whereas **high channel utilization with a normal `-92 dBm` noise floor** points to **co-channel contention** from overlapping APs on the same channel.
 
-:::predict Calculate SNR before checking: will voice calls stay stable here?
 A voice handset measures RSSI `-62 dBm` on 2.4 GHz channel 6 while a nearby break-room microwave raises the local noise floor to `-76 dBm`.
+
+:::predict Calculate SNR before checking: will voice calls stay stable here?
 `SNR = (-62) minus (-76) =` **`14 dB`**. Even though `-62 dBm` passes the `-67 dBm` RSSI guideline and displays strong signal bars, an SNR of **`14 dB`** falls well below the `~25 dB` voice target, causing jitter, high retries, and dropped audio.
 :::
 

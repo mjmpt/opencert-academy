@@ -100,8 +100,9 @@ Following governance principles such as the **NIST AI Risk Management Framework 
 4. **Data-classification boundaries**: never send secrets (enable secrets, TACACS+ keys, SNMP strings, private keys) to unapproved external AI endpoints.
 5. **Graduated autonomy ladder**: start at Level 1 (*observe & summarize*) -> Level 2 (*recommend actions for humans*) -> Level 3 (*execute after explicit human approval*) -> Level 4 (*autonomous only for narrow, low-risk, reversible actions like opening tickets or collecting extra logs*).
 
-:::predict Evaluate this agent action before approving:
 An AI agent detects an OSPF neighbor flap on `CORE-R1` and recommends running `clear ip ospf process` immediately at 10:30 AM to "reset adjacency state cleanly."
+
+:::predict Evaluate this agent action before approving:
 **Reject immediately.** `clear ip ospf process` tears down **every OSPF neighbor across the entire router** (massive blast radius during business hours) without first checking single-interface root causes (`show ip ospf interface`, MTU mismatch, physical CRC errors, or timer mismatch).
 :::
 
