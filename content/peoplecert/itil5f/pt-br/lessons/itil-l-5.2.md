@@ -1,14 +1,30 @@
 ---
 id: itil-l-5.2
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-5.2]
 lang: pt-br
 title: "Mapeamento e gerenciamento de fluxos de valor"
 summary: "Explique o propósito do mapeamento e do gerenciamento, a relação entre eles e os elementos de um mapa útil."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Value Stream Mapping and Management", "identify, map, and manage value streams"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief Mapeamento e gerenciamento de fluxos de valor
 Uma equipe de alta hospitalar desenha seu fluxo em um quadro branco após um inverno de esperas por macas. A imagem mostra doze etapas e três filas, mas ninguém registra tempos, responsáveis ou onde os resumos de alta retornam para correções. Dois meses depois o cartaz está desatualizado e as esperas estão em outro lugar. O gerente de operações reinicia o trabalho corretamente: mapear o estado atual com tempos medidos de etapas, acordar o estado futuro e depois gerenciar o fluxo semanalmente contra métricas de fluxo para que o mapa permaneça uma ferramenta de trabalho em vez de decoração de parede.
+:::
 
 ## O que você precisa saber
 
@@ -36,7 +52,6 @@ Depois que o estado atual é medido, a equipe desenha um estado futuro que ataca
 
 Vincule cada afirmação de estado futuro a um valor medido do estado atual. Benefícios não medidos são esperanças, e respostas de exame raramente recompensam esperanças frente a evidência.
 
-A verificação precisa de uma observação nova, e não de uma lembrança da mudança recém-feita. Reabra o registro do chamado para o fluxo de alta hospitalar e compare o valor anterior, a ação tomada e o valor posterior nos mesmos campos. Verifique também a persistência, além do resultado imediato: uma configuração salva no lugar errado, uma função concedida ao grupo errado ou um documento vinculado a partir do registro de serviço errado passarão em uma olhada rápida e falharão na próxima auditoria ou no próximo incidente. Olhe também para os vizinhos. Se um registro de fornecedor mudou, confirme que o registro do consumidor do serviço ainda aponta para o contrato vigente. Se um mapa de fluxo de valor mudou, confirme que o responsável e as contagens atuais de etapas ainda correspondem ao quadro da equipe. Se um guia de prática foi atualizado, confirme que o procedimento local aponta para a nova versão e não para uma cópia baixada da qual ninguém é mais responsável. Registre a fonte exata que você consultou, a data e o campo que provou o sucesso, para que um revisor possa repetir a verificação sem pedir que você faça login novamente. Esse hábito transforma uma resposta plausível em evidência, e é a evidência que as opções do exame recompensam quando duas escolhas parecem úteis, mas apenas uma corresponde ao objetivo, ao escopo e à restrição declarados.
 
 ## Como funciona na prática
 
@@ -50,14 +65,14 @@ Construa um mapa de estado atual para a alta hospitalar e depois desenhe e geren
 6. Atualize o mapa após cada mudança para que a próxima decisão sobre restrições use medidas novas.
 
 ```text
-trigger: decision to discharge
-steps: summary, pharmacy, transport, bed release (owners recorded)
-measure per step: work minutes, queue minutes, bounce back rate
-outcome measures: total flow time, discharges per day, readmission watch
-review: weekly, stream owner accountable
+Painel semanal do fluxo de alta hospitalar
+- Tempo entre a ordem de alta e a liberação do leito: de 265 para 175 minutos.
+- Qualidade na passagem da enfermaria à farmácia (%C&A): de 62% para 91% sem retrabalho.
+- Nova fila entre farmácia e transporte: a espera chega a 95 minutos na troca de turno das 16:00.
+- Segurança: taxa de reinternação não planejada em 7 dias estável, sem antecipar altas indevidamente.
 ```
 
-Note como os elementos transformam um cartaz em um instrumento. Responsáveis tornam as etapas acionáveis, medidas de espera expõem a restrição real e o ritmo semanal de gerenciamento mantém o mapa honesto à medida que a restrição se move. A relação importa para o exame: o mapeamento diagnostica, o gerenciamento sustenta. Cenários que elogiam um exercício único de mapeamento, mas nunca revisam o fluxo, estão descrevendo gerenciamento incompleto de fluxos de valor.
+O tempo até a liberação do leito caiu 90 minutos, e a farmácia passou a receber mais pedidos completos. Mesmo assim, o transporte acumula uma fila na troca de turno das 16:00. O responsável pelo fluxo pode testar novos horários de coleta com o fornecedor. Na revisão seguinte, confira a espera nesse horário e a taxa de reinternação em 7 dias para detectar se a pressão por rapidez afetou a segurança.
 
 | Elemento do mapa | O que registrar | Pergunta que ele responde |
 |---|---|---|
@@ -66,20 +81,16 @@ Note como os elementos transformam um cartaz em um instrumento. Responsáveis to
 | Passagens e retrabalho | Contagens de falhas e razões de retorno | Onde a qualidade vaza entre etapas? |
 | Medidas de resultado | Tempo de fluxo, vazão, qualidade do resultado | O fluxo está melhorando para o consumidor? |
 
-## Armadilhas comuns
+:::predict Antes de conferir: por que o mapeamento do fluxo de valor registra separadamente tempo de trabalho ativo e tempo de espera em fila em cada etapa?
+Porque, em muitos fluxos de TI e serviços, a espera em filas de passagem representa a maior parte do tempo total. Misturar trabalho e espera esconde filas e leva a acelerar digitação em vez de remover esperas e retrabalho.
+:::
 
-- **Desenhar etapas sem medidas.** O tempo de fluxo se esconde nas esperas, então mapas não medidos desviam o esforço.
-- **Mapear uma vez e nunca gerenciar.** Restrições migram, então o cartaz logo descreve o trimestre passado.
-- **Fazer médias que apagam os picos.** O comportamento das filas em horários movimentados decide o tempo de fluxo, e não médias silenciosas.
-- **Redesenhar tudo de uma vez.** Teste mudanças na restrição medida, aprenda e depois estenda.
-- **Deixar fornecedores fora do mapa.** Passagens externas definem esperas reais e taxas de retorno.
-
-## Foco do exame
-
+:::exam-lens ITIL Foundation (Version 5), objetivo itil-5.2
 - Declare o propósito do mapeamento de fluxos de valor: visibilidade medida do fluxo.
 - Declare o propósito do gerenciamento de fluxos de valor: revisão e ajuste sustentados do fluxo.
 - Liste os elementos do mapa e associe cada elemento à decisão que ele apoia.
 - Prefira remoção medida de restrição a exortações gerais para trabalhar mais rápido.
+:::
 
 ## Resumo
 
@@ -88,4 +99,122 @@ Note como os elementos transformam um cartaz em um instrumento. Responsáveis to
 - **Gerenciamento mantém o fluxo melhorando após o mapa**: O gerenciamento de fluxos de valor é a disciplina contínua que revisa métricas de fluxo, remove bloqueios e ajusta o fluxo à medida que demanda e capacidade mudam.
 - **Elementos de um mapa útil de fluxo de valor**: Um mapa utilizável mostra o evento gatilho, cada etapa em sequência, o responsável por cada etapa, tamanhos de fila ou tempos de espera, tempos de trabalho, passagens e suas taxas de falha e a medida de resultado no final.
 - **O desenho do estado futuro segue a restrição medida**: Depois que o estado atual é medido, a equipe desenha um estado futuro que ataca o bloco restritivo, o protege com critérios de entrada e limites de trabalho e declara o ganho esperado de tempo de fluxo.
-- Feche o chamado somente quando uma nova verificação corresponde ao objetivo e a evidência está escrita no registro.
+
+
+
+## Exercício interativo
+
+```oca-walkthrough
+{
+  "id": "itil-l-5-2-vsm-flow",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Value Stream Mapping & Management",
+  "title": "Mapear espera, trabalho e handoffs no fluxo de alta hospitalar",
+  "caption": "Um mapa útil torna visíveis o trabalho ativo, a espera, os handoffs e os pontos de intervenção ao longo da experiência do paciente.",
+  "trademark": "Esquema ilustrativo de gerenciamento de serviços. ITIL é marca registrada da PeopleCert. OpenCert Academy não é afiliada nem endossada pela PeopleCert.",
+  "nodes": [
+    {
+      "id": "trig",
+      "role": "Gatilho",
+      "label": "Decisão de alta"
+    },
+    {
+      "id": "ward",
+      "role": "Etapa 1",
+      "label": "Preparar paciente"
+    },
+    {
+      "id": "pharm",
+      "role": "Etapa 2",
+      "label": "Conferir medicação"
+    },
+    {
+      "id": "trans",
+      "role": "Etapa 3",
+      "label": "Organizar transporte"
+    },
+    {
+      "id": "bed",
+      "role": "Resultado",
+      "label": "Leito liberado"
+    }
+  ],
+  "edges": [
+    {
+      "from": "trig",
+      "to": "ward",
+      "label": "ordem e prontuário"
+    },
+    {
+      "from": "ward",
+      "to": "pharm",
+      "label": "lista de alta"
+    },
+    {
+      "from": "pharm",
+      "to": "trans",
+      "label": "paciente liberado"
+    },
+    {
+      "from": "trans",
+      "to": "bed",
+      "label": "transporte concluído"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Definir o gatilho e o resultado do fluxo",
+      "note": "Mapeie quando a alta começa e qual resultado importa para paciente e hospital.",
+      "activeNodes": [
+        "trig",
+        "ward"
+      ],
+      "states": {
+        "trig": "Alta indicada",
+        "ward": "Work 15m / Wait 25m"
+      },
+      "badge": "Limites do fluxo ficam claros",
+      "activeEdge": "trig->ward"
+    },
+    {
+      "label": "2. Observar trabalho ativo e espera",
+      "note": "Registre duração de tarefa e fila separadamente em cada etapa.",
+      "activeNodes": [
+        "ward",
+        "pharm"
+      ],
+      "activeEdge": "ward->pharm",
+      "states": {
+        "pharm": "Espera e conferência visíveis"
+      },
+      "badge": "Espera não fica escondida na média"
+    },
+    {
+      "label": "3. Identificar handoffs, devoluções e gargalos",
+      "note": "Marque transferências, dados ausentes e trabalho repetido que atrasam o resultado.",
+      "activeNodes": [
+        "pharm",
+        "trans"
+      ],
+      "activeEdge": "pharm->trans",
+      "states": {
+        "trans": "Dependência identificada"
+      },
+      "badge": "Intervenção mira a restrição real"
+    },
+    {
+      "label": "4. Gerenciar o fluxo e medir o resultado",
+      "note": "Priorize mudanças e revise o mapa com evidência de tempo, qualidade e experiência.",
+      "activeNodes": [
+        "trans",
+        "bed"
+      ],
+      "activeEdge": "trans->bed",
+      "states": {
+        "bed": "Leito liberado e prazo medido"
+      },
+      "badge": "Mapa e gestão formam um ciclo"
+    }
+  ]
+}
+```

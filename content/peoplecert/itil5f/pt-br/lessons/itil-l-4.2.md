@@ -1,14 +1,30 @@
 ---
 id: itil-l-4.2
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.2]
 lang: pt-br
 title: "Os sete princípios orientadores"
 summary: "Explique os sete princípios orientadores e como eles interagem nas decisões."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["ITIL Guiding Principles", "make better decisions"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The guiding principles that inform practical decision-making", "The practices that enable digital product and service delivery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief Os sete princípios orientadores
 Um serviço compartilhado financeiro introduz conciliação automatizada de faturas. Uma equipe cita o princípio de foco no valor para justificar um processo mais rápido, outra cita manter as coisas simples para defender as verificações manuais antigas e uma terceira avisa que o progresso precisa ser visível antes que os auditores aceitem as economias. O responsável pelo serviço precisa dos sete princípios declarados claramente, com orientação sobre qual princípio lidera em qual situação e como os conflitos são resolvidos sem transformar princípios em slogans para projetos favoritos.
+:::
 
 ## O que você precisa saber
 
@@ -36,7 +52,6 @@ Princípios ficam acima da governança e das práticas como orientação de deci
 
 Classifique uma ação de princípio como direção, e não como execução. Escolher pilotar com retorno é governança liderada por princípio sobre o trabalho, enquanto executar o piloto é atividade da cadeia de valor.
 
-A verificação precisa de uma observação nova, e não de uma lembrança da mudança recém-feita. Reabra o registro do chamado para a sequência de princípios da conciliação de faturas e compare o valor anterior, a ação tomada e o valor posterior nos mesmos campos. Verifique também a persistência, além do resultado imediato: uma configuração salva no lugar errado, uma função concedida ao grupo errado ou um documento vinculado a partir do registro de serviço errado passarão em uma olhada rápida e falharão na próxima auditoria ou no próximo incidente. Olhe também para os vizinhos. Se um registro de fornecedor mudou, confirme que o registro do consumidor do serviço ainda aponta para o contrato vigente. Se um mapa de fluxo de valor mudou, confirme que o responsável e as contagens atuais de etapas ainda correspondem ao quadro da equipe. Se um guia de prática foi atualizado, confirme que o procedimento local aponta para a nova versão e não para uma cópia baixada da qual ninguém é mais responsável. Registre a fonte exata que você consultou, a data e o campo que provou o sucesso, para que um revisor possa repetir a verificação sem pedir que você faça login novamente. Esse hábito transforma uma resposta plausível em evidência, e é a evidência que as opções do exame recompensam quando duas escolhas parecem úteis, mas apenas uma corresponde ao objetivo, ao escopo e à restrição declarados.
 
 ## Como funciona na prática
 
@@ -50,15 +65,14 @@ Aplique todos os sete princípios à decisão de conciliação de faturas e escr
 6. Mantenha simples e prático e depois otimize e automatize apenas as etapas estáveis e comprovadas.
 
 ```text
-focus on value: trusted saved effort
-start where you are: current checks inventoried
-iterate: pilot one family, feedback first
-visibility: measures shared with audit and suppliers
-holistic: payment risk and month end included
-simple then automate: stable steps only
+Piloto de conciliação de faturas com os 7 princípios
+- Valor: encurtar o prazo de pagamento sem gerar exceções de auditoria.
+- Ponto de partida: das 19 etapas observadas, manter 6 verificações legais e eliminar 7 aprovações redundantes.
+- Iteração e visibilidade: testar 1 categoria de fornecedor por 14 dias e abrir o registro diário de exceções à auditoria.
+- Visão do todo e otimização: padronizar o recebimento de PDFs antes de configurar a conciliação por RPA.
 ```
 
-A justificativa mostra sequenciamento em vez de troca de slogans. O foco no valor não pode apagar necessidades de controle, então o piloto acontece dentro da visibilidade da auditoria. A automação espera até que o processo simplificado se prove estável. Essa ordem respeita cada princípio enquanto dá à iteração o papel de líder durante a incerteza da implantação.
+A equipe pode retirar aprovações repetidas sem perder os controles exigidos por lei. Ao final dos 14 dias, compare o prazo de pagamento e as exceções de auditoria com os dados anteriores. Se a leitura do PDF falhar em um fornecedor, corrija a entrada antes de ampliar a automação. Assim, a regra de conciliação recebe dados consistentes.
 
 | Princípio | Comportamento observável | Verificação em conjunto |
 |---|---|---|
@@ -70,26 +84,33 @@ A justificativa mostra sequenciamento em vez de troca de slogans. O foco no valo
 | Mantenha simples e prático | Remova etapas desnecessárias | Automatize trabalho estável |
 | Otimize e automatize | Automatize etapas comprovadas | Retorno após a mudança |
 
-## Armadilhas comuns
 
+:::predict Antes de conferir: a TI quer implantar RPA imediatamente em um processo manual de aprovação de faturas com 19 etapas, 35% de retrabalho e três assinaturas gerenciais redundantes. Quais dois princípios mostram que a sequência está errada?
+**Mantenha simples e prático** e **Otimize e automatize**. Simplifique o fluxo e trate as causas dos 35% de retrabalho antes de automatizá-lo. Automatizar um processo defeituoso apenas reproduz erros mais depressa.
+:::
+
+:::warning Armadilhas comuns
 - **Memorizar slogans sem comportamento.** Cenários de exame testam ação observável, e não recitação.
 - **Permitir que um princípio vete todos os outros.** Princípios interagem, então sequenciamento geralmente vence absolutismo.
 - **Automatizar antes de simplificar.** Automatizar um processo confuso preserva a confusão em velocidade maior.
 - **Ocultar resultados do piloto.** A visibilidade é o que permite que auditores e parceiros confiem na iteração.
 - **Ignorar o ponto de partida.** Controles atuais podem existir por razões legais que o desenho deve respeitar.
 
-## Foco do exame
 
+
+:::
+
+
+:::exam-lens ITIL Foundation (Version 5), objetivo itil-4.2
 - Recite os sete princípios exatamente e associe um comportamento a cada nome.
 - Lidere com o princípio que corresponde ao risco dominante e depois aplique os restantes como verificações.
 - Sequencie simplificação antes de automação em cenários de eficiência.
 - Use visibilidade e retorno para resolver conflitos de princípios.
+:::
 
 ## Resumo
 
-- A sequência de princípios da conciliação de faturas: comece pelo resultado declarado, nomeie o responsável e verifique o registro que prova o resultado.
 - **Sete princípios direcionam sem roteirizar**: Os sete princípios orientadores são: foque no valor, comece onde você está, avance iterativamente com retorno, colabore e promova visibilidade, pense e trabalhe de forma holística, mantenha simples e prático e otimize e automatize.
 - **Princípios interagem como um conjunto**: Decisões reais raramente honram um princípio isoladamente.
 - **Princípios se tornam hábitos por meio de rotinas**: Princípios orientadores mudam pouco como cartazes.
 - **Princípios se conectam ao sistema de valor**: Princípios ficam acima da governança e das práticas como orientação de decisão.
-- Feche o chamado somente quando uma nova verificação corresponde ao objetivo e a evidência está escrita no registro.

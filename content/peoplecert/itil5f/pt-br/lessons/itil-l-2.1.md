@@ -1,14 +1,30 @@
 ---
 id: itil-l-2.1
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-2.1]
 lang: pt-br
 title: "As quatro dimensões e o gerenciamento holístico"
 summary: "Explique as quatro dimensões do gerenciamento de produto e serviço e a abordagem holística."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["four dimensions", "Organizations and People"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The ITIL Value System and its role in translating opportunity and demand into value", "The four dimensions shaping digital product and service management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief Revisão de falha nos caixas de uma rede varejista
 Uma rede varejista lança reparos de autoatendimento por meio de um novo aplicativo, mas as lojas ainda enfileiram formulários em papel, os técnicos não têm peças e a central de ajuda do fornecedor usa códigos de chamado diferentes. As vendas melhoraram por uma semana e depois as reclamações voltaram. O diretor de operações pergunta por que um aplicativo sólido falhou nas lojas, e o líder de melhoria insiste que a resposta envolve pessoas, fluxo de trabalho, tecnologia e parceiros juntos, e não outro ajuste no aplicativo. A revisão precisa das quatro dimensões como uma lista prática de verificação para o próximo incidente.
+:::
 
 ## O que você precisa saber
 
@@ -36,7 +52,6 @@ As dimensões são um auxílio de pensamento, e não quatro novos impérios depa
 
 Em um cenário, espere que a ação correta reúna as dimensões afetadas em torno de uma única revisão de resultado. Rejeite opções que entregam o problema a um único dono de dimensão e o encerram ali.
 
-A verificação precisa de uma observação nova, e não de uma lembrança da mudança recém-feita. Reabra o registro do chamado para a revisão das quatro dimensões do varejo e compare o valor anterior, a ação tomada e o valor posterior nos mesmos campos. Verifique também a persistência, além do resultado imediato: uma configuração salva no lugar errado, uma função concedida ao grupo errado ou um documento vinculado a partir do registro de serviço errado passarão em uma olhada rápida e falharão na próxima auditoria ou no próximo incidente. Olhe também para os vizinhos. Se um registro de fornecedor mudou, confirme que o registro do consumidor do serviço ainda aponta para o contrato vigente. Se um mapa de fluxo de valor mudou, confirme que o responsável e as contagens atuais de etapas ainda correspondem ao quadro da equipe. Se um guia de prática foi atualizado, confirme que o procedimento local aponta para a nova versão e não para uma cópia baixada da qual ninguém é mais responsável. Registre a fonte exata que você consultou, a data e o campo que provou o sucesso, para que um revisor possa repetir a verificação sem pedir que você faça login novamente. Esse hábito transforma uma resposta plausível em evidência, e é a evidência que as opções do exame recompensam quando duas escolhas parecem úteis, mas apenas uma corresponde ao objetivo, ao escopo e à restrição declarados.
 
 ## Como funciona na prática
 
@@ -50,14 +65,15 @@ Execute a revisão do incidente de varejo pelas quatro dimensões e produza uma 
 6. Combine uma correção conjunta por dimensão fraca, com uma medida compartilhada de resultado e uma data de revisão.
 
 ```text
-outcome: repair completed at first visit
-people: store cover and technician skills
-process: ticket codes and parts flow aligned
-technology: app records visible to technicians
-partners: parts and help desk commitments checked
+Recuperação dos caixas nas quatro dimensões
+- Organizações e pessoas: revisão de 15 minutos no horário de pico e responsável pela triagem em cada turno.
+- Informação e tecnologia: o técnico vê no celular as 3 últimas falhas da loja e o ID atual do ativo.
+- Parceiros e fornecedores: tabela comum com 12 códigos de falha e leitores de reserva nos centros regionais.
+- Fluxos de valor e processos: a triagem do chamado dispara o envio de peças sem novo cadastro.
+- Resultado compartilhado: resolver pelo menos 85% das falhas na primeira visita e retirar os formulários em papel.
 ```
 
-A revisão encerra a narrativa de apenas o aplicativo. Cada dimensão contribui com uma fraqueza testável e uma correção, todas ligadas à conclusão na primeira visita. Esse resultado compartilhado impede que um dono de dimensão declare vitória enquanto as filas persistem nas lojas.
+O líder do turno cruza os chamados com o registro de visitas. Se a loja ainda usa papel para abrir solicitações, o aplicativo pode estar funcionando sem que o processo tenha melhorado. Para encerrar o piloto, confira se a equipe resolve pelo menos 85% das falhas na primeira visita e se as lojas já conseguem dispensar os formulários.
 
 | Dimensão | Sinal de falha na loja | Foco da correção conjunta |
 |---|---|---|
@@ -66,26 +82,75 @@ A revisão encerra a narrativa de apenas o aplicativo. Cada dimensão contribui 
 | Informação e tecnologia | Técnicos não têm registros | Dados compartilhados precisos |
 | Parceiros e fornecedores | Peças e códigos incompatíveis | Compromissos alinhados |
 
-## Armadilhas comuns
 
-- **Ajustar apenas o aplicativo.** A força tecnológica não pode corrigir lacunas de pessoal, processo ou parceiros.
-- **Criar quatro silos de dimensão.** Impérios permanentes de dimensão recriam o problema que o modelo previne.
-- **Otimizar uma única medida.** Uma etapa mais rápida que alonga as filas perde no resultado total.
-- **Culpar as lojas pela resistência.** A resistência frequentemente relata uma fraqueza dimensional real.
-- **Revisar as dimensões separadamente.** Interações entre dimensões causam a maioria das falhas de serviço.
+## Exercício interativo
 
-## Foco do exame
+```oca-lab
+{
+  "id": "itil-l-2-1-four-dim-branch",
+  "type": "branch",
+  "title": "Equilibrar as quatro dimensões na recuperação do autoatendimento",
+  "prompt": "Tome duas decisões de gestão para corrigir o reparo dos caixas como um sistema conectado.",
+  "trademark": "Exercício ilustrativo de gerenciamento de serviços. ITIL é marca registrada da PeopleCert. OpenCert Academy não é afiliada nem endossada pela PeopleCert.",
+  "start": "d1",
+  "nodes": {
+    "d1": {
+      "prompt": "Etapa 1: a equipe do aplicativo propõe uma interface móvel mais rápida. Técnicos continuam sem peças e o fornecedor rejeita códigos de falha. O que a direção de operações deve fazer?",
+      "choices": [
+        {
+          "label": "Reunir operações das lojas, engenharia, fluxo de despacho e fornecedor para corrigir as quatro dimensões em torno da conclusão do reparo na primeira visita.",
+          "outcome": "Recuperação integrada",
+          "verdict": "best",
+          "explain": "A interface é apenas uma dimensão. O resultado depende também de habilidades, fluxo de trabalho e compromisso do fornecedor.",
+          "next": "d2"
+        },
+        {
+          "label": "Lançar a interface primeiro e ordenar que as lojas parem de usar formulários em papel.",
+          "outcome": "Otimização local de tecnologia",
+          "verdict": "avoid",
+          "explain": "A mudança não resolve a falta de peças ou a incompatibilidade de códigos, então as filas e os contornos persistem."
+        }
+      ]
+    },
+    "d2": {
+      "prompt": "Etapa 2: alguém sugere criar quatro departamentos permanentes, um para cada dimensão. A direção deve adotar essa estrutura?",
+      "choices": [
+        {
+          "label": "Sim. Departamentos separados garantem metas próprias para cada dimensão.",
+          "outcome": "Novos silos",
+          "verdict": "avoid",
+          "explain": "Metas locais podem competir e otimizar indicadores internos enquanto o resultado das lojas continua ruim."
+        },
+        {
+          "label": "Não. Manter um responsável pelo resultado do serviço e revisar as quatro dimensões em conjunto, registrando as trocas.",
+          "outcome": "Responsabilidade pelo resultado mantida",
+          "verdict": "best",
+          "explain": "As dimensões são uma lente de diagnóstico compartilhada, não quatro silos."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict Antes de conferir: reforçar a autenticação no aplicativo de reparos melhora a conformidade, mas acrescenta quatro telas de login manual no horário de pico e dobra as filas. Isso é gerenciamento equilibrado das quatro dimensões?
+**Não.** Uma medida de tecnologia melhorou enquanto pessoas e fluxo de valor pioraram. Procure um controle que proteja o acesso sem transferir uma demora excessiva para as lojas.
+:::
+
+### Comprovar que o reparo melhorou a experiência da loja
+
+A medida conjunta deve ser observável pelos quatro grupos. Compare a taxa de reparo na primeira visita, o tempo entre chamado e reposição, a taxa de rejeição dos códigos do fornecedor e o uso de formulários em papel. Segmente os dados por horário e loja para não esconder falhas noturnas em uma média diária. Se o aplicativo registrar mais chamados, isso prova adoção, mas não prova que os caixas foram restaurados mais cedo. O responsável pelo serviço deve revisar a evidência com operações e o fornecedor e ajustar a ação quando uma dimensão continuar bloqueando o resultado.
+
+:::exam-lens ITIL Foundation (Version 5), objetivo itil-2.1
 - Nomeie todas as quatro dimensões e localize a falha em cada uma antes de escolher uma correção.
 - Julgue as opções pelo resultado total, e não por uma medida de dimensão única.
 - Mantenha a propriedade do resultado com o responsável pelo serviço entre as dimensões.
 - Trate silos de dimensão como um padrão de resposta errada.
+:::
 
 ## Resumo
 
-- A revisão das quatro dimensões do varejo: comece pelo resultado declarado, nomeie o responsável e verifique o registro que prova o resultado.
 - **Quatro dimensões moldam todo serviço**: As quatro dimensões do gerenciamento de produto e serviço são organizações e pessoas, fluxos de valor e processos, informação e tecnologia e parceiros e fornecedores.
 - **Holístico significa otimizado conjuntamente**: Uma abordagem holística considera as dimensões juntas e otimiza o resultado completo em vez de uma parte.
 - **Trocas entre dimensões devem ser decididas explicitamente**: O gerenciamento holístico é testado quando as dimensões puxam em direções opostas.
 - **Dimensões orientam o diagnóstico, não silos**: As dimensões são um auxílio de pensamento, e não quatro novos impérios departamentais.
-- Feche o chamado somente quando uma nova verificação corresponde ao objetivo e a evidência está escrita no registro.

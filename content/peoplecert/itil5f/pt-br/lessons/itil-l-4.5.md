@@ -1,14 +1,30 @@
 ---
 id: itil-l-4.5
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.5]
 lang: pt-br
 title: "Práticas de gerenciamento e guias de práticas"
 summary: "Explique práticas de gerenciamento, guias de práticas e sua adoção local."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["management practices", "official practice guides support consistent"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The guiding principles that inform practical decision-making", "The practices that enable digital product and service delivery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief Práticas de gerenciamento e guias de práticas
 Um grupo de instalações executa tratamento de incidentes, revisão de problemas e aprovação de mudanças com hábitos locais respeitados que ninguém escreveu. Quando um coordenador sênior sai, a qualidade da resposta varia por depósito, iniciantes inventam etapas e auditores perguntam qual prática comprovada cada equipe segue. O líder de operações quer práticas de gerenciamento adotadas por meio de guias oficiais, adaptadas ao contexto local e medidas por resultados em vez de pela posse de documentos.
+:::
 
 ## O que você precisa saber
 
@@ -36,7 +52,6 @@ As práticas operam dentro das atividades da cadeia de valor, guiadas por princ�
 
 Rastreie uma tarefa recorrente do cenário até a prática que a possui. Trabalho recorrente sem dono é uma lacuna de prática, mesmo quando pessoas ocupadas o absorvem atualmente.
 
-A verificação precisa de uma observação nova, e não de uma lembrança da mudança recém-feita. Reabra o registro do chamado para o plano de adoção de práticas das instalações e compare o valor anterior, a ação tomada e o valor posterior nos mesmos campos. Verifique também a persistência, além do resultado imediato: uma configuração salva no lugar errado, uma função concedida ao grupo errado ou um documento vinculado a partir do registro de serviço errado passarão em uma olhada rápida e falharão na próxima auditoria ou no próximo incidente. Olhe também para os vizinhos. Se um registro de fornecedor mudou, confirme que o registro do consumidor do serviço ainda aponta para o contrato vigente. Se um mapa de fluxo de valor mudou, confirme que o responsável e as contagens atuais de etapas ainda correspondem ao quadro da equipe. Se um guia de prática foi atualizado, confirme que o procedimento local aponta para a nova versão e não para uma cópia baixada da qual ninguém é mais responsável. Registre a fonte exata que você consultou, a data e o campo que provou o sucesso, para que um revisor possa repetir a verificação sem pedir que você faça login novamente. Esse hábito transforma uma resposta plausível em evidência, e é a evidência que as opções do exame recompensam quando duas escolhas parecem úteis, mas apenas uma corresponde ao objetivo, ao escopo e à restrição declarados.
 
 ## Como funciona na prática
 
@@ -50,14 +65,15 @@ Adote três práticas centrais para o grupo de instalações usando guias, proce
 6. Revise resultados mensalmente e revise procedimentos locais onde etapas do guia falham na realidade do depósito.
 
 ```text
-practices adopted: incident, problem, change
-owner per practice: named coordinator lead
-guide reference: official practice guides linked
-local procedure: required steps only, evidence standard
-measures: outcome success, repeats removed, change success
+Adoção de práticas por etapas na gestão predial
+- Onda 1: começar pelos problemas locais com Incident Management, Problem Management e Change Enablement.
+- Responsabilidade: designar um titular por prática e vinculá-la ao guia oficial.
+- Procedimento: instruções de 1 página para o depósito e campos obrigatórios de evidência no chamado.
+- Indicadores: tempo de restauração, eliminação de incidentes recorrentes e taxa de sucesso das mudanças.
+- Revisão: conferir os resultados todo mês e ajustar as instruções quando a operação local mudar.
 ```
 
-A adoção converte ofício pessoal em capacidade organizacional. Os depósitos mantêm adaptação local onde ela importa, enquanto evidência e medidas se tornam comparáveis. A saída de um especialista deixa de ser um risco de serviço porque procedimentos, treinamento e medidas carregam a prática. Auditores ganham um rastro do guia ao procedimento local ao registro de resultado.
+Quando uma falha se repete no depósito, procure o chamado que restaurou o serviço e o registro de problema que investigou a causa. Se houve uma mudança, confira o resultado no turno seguinte. Essa sequência mostra ao responsável pela prática qual instrução precisa ser revista e permite verificar depois se a falha voltou.
 
 | Elemento da prática | Exemplo das instalações | Substituto fraco |
 |---|---|---|
@@ -66,20 +82,29 @@ A adoção converte ofício pessoal em capacidade organizacional. Os depósitos 
 | Procedimento local | Etapas curtas do depósito, regras de evidência | Manual copiado que ninguém usa |
 | Medidas | Sucesso de resultado por prática | Apenas contagens de chamados |
 
-## Armadilhas comuns
 
+:::predict Antes de conferir: uma empresa de médio porte compra acesso aos 34 guias de práticas e exige implantar todas as práticas em 90 dias, medindo sucesso por manuais assinados no SharePoint. Cite dois motivos de falha.
+**Primeiro, a adoção em massa cria sobrecarga documental** em vez de priorizar os problemas operacionais mais urgentes. **Segundo, possuir documentos não prova adoção.** Verifique resultados operacionais, como recuperação mais rápida e menos falhas, e introduza práticas em etapas.
+:::
+
+:::warning Armadilhas comuns
 - **Permitir que hábito substitua prática.** Habilidade não documentada vai embora com quem a detém.
 - **Copiar guias rigidamente.** Adoção sem adaptação cria trabalho que equipes pequenas não sustentam.
 - **Reinventar cada prática.** Invenção local desperdiça orientação comprovada e retarda o aprendizado.
 - **Medir a posse de documentos.** Resultados provam adoção, e não prateleira.
 - **Deixar práticas sem mapeamento.** Procedimentos duplicados e tarefas órfãs decorrem da falta de responsabilidade.
 
-## Foco do exame
 
+
+:::
+
+
+:::exam-lens ITIL Foundation (Version 5), objetivo itil-4.5
 - Defina uma prática pelo resultado que ela produz confiavelmente.
 - Use guias oficiais como base de adoção e depois adapte procedimentos locais.
 - Atribua um responsável e medidas de resultado a cada prática adotada.
 - Mapeie práticas no fluxo da cadeia de valor para fechar lacunas de responsabilidade.
+:::
 
 ## Resumo
 
@@ -88,4 +113,3 @@ A adoção converte ofício pessoal em capacidade organizacional. Os depósitos 
 - **Guias de práticas apoiam adoção consistente**: Guias oficiais de práticas descrevem objetivo, conceitos-chave, atividades, papéis, métricas e relacionamentos para cada prática.
 - **A adoção de práticas deve começar pela dor**: Uma organização raramente precisa de todas as práticas ao mesmo tempo.
 - **Práticas se encaixam no sistema de valor**: As práticas operam dentro das atividades da cadeia de valor, guiadas por princípios e limitadas pela governança.
-- Feche o chamado somente quando uma nova verificação corresponde ao objetivo e a evidência está escrita no registro.

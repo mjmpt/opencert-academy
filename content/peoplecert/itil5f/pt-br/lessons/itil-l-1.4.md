@@ -1,90 +1,101 @@
 ---
 id: itil-l-1.4
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.4]
 lang: pt-br
 title: "Valor e cocriação de valor"
-summary: "Explique valor, seus componentes e como provedor e consumidor criam valor juntos."
+summary: "Explicar valor, seus componentes e como provedor e consumidor criam valor juntos."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Discover how value is co-created", "Value co-creation"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["A shared understanding of how value is defined and delivered", "Measurable performance and informed decision-making"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
+:::brief Revisão mensal de relatórios
+Uma equipe de análise entregou um painel financeiro que seguia cada linha da especificação original. Três meses depois, gerentes de departamentos ainda exportam números brutos para planilhas privadas, ajustam totais à mão e enviam valores conflitantes ao diretor financeiro horas depois do prazo. A construção passou por todos os testes técnicos, mas a organização quase não obtém valor. É preciso diagnosticar por que cumprir a especificação não produziu valor e como provedor e consumidor criam ou reduzem valor durante o uso real.
+:::
 
-Um responsável por um serviço de relatórios apresenta um painel que a equipe de análise construiu conforme uma especificação precisa. Os gerentes ainda exportam os dados para planilhas, corrigem os totais manualmente e enviam suas próprias versões ao diretor financeiro. A construção atendeu a todos os requisitos escritos, mas o pacote mensal do conselho chega atrasado e ninguém confia duas vezes no mesmo número. O responsável precisa explicar por que uma entrega correta produziu pouco valor e como a prática do consumidor durante o uso protege ou destrói o benefício que o provedor pretendia.
+## Valor compara benefício percebido com custo e risco
 
-## O que você precisa saber
+No ITIL Foundation (Version 5), **valor** é o benefício, a utilidade e a importância percebidos de algo, avaliados continuamente em relação a **custo**, **risco**, **experiência** e **sustentabilidade**. Nenhuma saída técnica ou preço de licença comprova valor por si só:
 
-### Valor une benefício, custo e risco
+| Componente de valor | Contribuição do provedor | Contribuição do consumidor | O que destrói valor |
+|---|---|---|---|
+| **Benefício (resultado)** | Recursos confiáveis, cálculos precisos e orientações claras | Usar o painel diretamente para decisões do conselho no prazo | Software correto que ainda deixa o relatório atrasado e sem confiança |
+| **Custo** | Desenvolvimento, licenças, hospedagem e capacidade contínua de suporte | Tempo da equipe para aprender, inserir dados e manter hábitos | Licença barata compensada por **25 horas mensais** de conciliação manual em planilhas |
+| **Risco** | Controle de defeitos, segurança, disponibilidade de dados e avisos de mudança | Enviar dados de origem no prazo, cumprir aprovações combinadas e relatar defeitos | Entradas tardias ou sem verificação que geram totais financeiros conflitantes no conselho |
 
-Valor é o benefício percebido de um resultado ponderado frente ao seu custo e risco. Benefício diz respeito ao que melhora para o consumidor, custo diz respeito ao que o consumidor e o provedor cedem e risco diz respeito ao que pode reduzir o benefício ou causar dano. Experiência e sustentabilidade também moldam o julgamento, porque um benefício que esgota a equipe ou cria exposição de conformidade carrega custo oculto. Um preço único ou uma contagem de uso nunca resolve sozinho a questão do valor.
+## O valor é cocriado no uso, não entregue em uma só direção
 
-Quando um cenário lista uma economia ao lado de novas verificações manuais, leia os dois lados. A resposta certa compara o benefício líquido sob uso real, e não apenas a economia do folheto.
+A gestão de serviços já não trata o provedor de TI como alguém que entrega uma caixa pronta no balcão. A **cocriação de valor** acontece quando **provedor** e **consumidor** cumprem seus papéis durante o uso real do serviço:
 
-### Valor é cocriado durante o uso
+- O **provedor** fornece recursos confiáveis da plataforma, regras transparentes de cálculo, definições documentadas de dados e suporte responsivo na semana de fechamento.
+- O **consumidor** envia dados corretos e no prazo, segue procedimentos acordados, participa de verificações rápidas de prontidão e relata divergências em vez de contorná-las em silêncio.
 
-Cocriação de valor significa que provedor e consumidor contribuem juntos enquanto o serviço é usado. O provedor fornece capacidades, qualidade e orientação. O consumidor as aplica corretamente, fornece dados pontuais, segue etapas acordadas e relata problemas com honestidade. Se qualquer lado retém sua contribuição, o valor cai mesmo que a plataforma permaneça no ar. A cocriação é, portanto, um dever de gerenciamento, e não um slogan: cada lado precisa de expectativas claras e ciclos de retorno.
+Se a equipe de análise publica um painel impecável, mas gerentes regionais enviam lançamentos atrasados e se recusam a conciliar definições, o valor cai. Se os gerentes enviam dados perfeitos no prazo, mas fórmulas opacas exigem conferência manual dupla, também cai. As duas partes participam do resultado.
 
-Procure ações do consumidor dentro do cenário, como qualidade da entrada de dados ou uso de treinamento. Opções que atribuem toda a responsabilidade ao fornecedor geralmente perdem o ponto de cocriação que a questão está testando.
+A cocriação muda as perguntas de revisão. Em vez de perguntar apenas “a equipe de TI cumpriu a especificação?”, a revisão mensal conjunta verifica:
 
-### Valor é julgado ao longo do tempo, não no lançamento
+1. **Os recursos e orientações do provedor atendem ao fluxo real de fechamento?** Confirmar se regras de arredondamento na exportação e origem das fórmulas aparecem no painel, não apenas nas notas técnicas da versão.
+2. **Os dados do consumidor chegaram completos e no prazo?** Verificar se gerentes respeitaram o corte **T-2** e usaram códigos de centro de custo compartilhados em vez de mandar correções manuais atrasadas.
+3. **Onde a confiança entre as partes se rompeu?** Cada planilha privada exportada do painel marca uma fronteira concreta em que faltou clareza do provedor ou disciplina do consumidor.
 
-Avaliações de valor expiram. Um serviço que criou valor no lançamento pode destruí-lo depois quando as necessidades dos usuários mudam, as gambiarras se espalham ou a confiabilidade decai. A cocriação, portanto, precisa de reavaliação periódica frente a resultados, custos e riscos atuais, e não de um caso de negócio único. As trocas também se movem: utilidade extra comprada com garantia frágil pode parecer boa em uma lista de funcionalidades e ruim em um ano de interrupções. A revisão contínua do valor, com evidência nova de resultado, é o que mantém o julgamento original honesto.
+## O valor muda com o tempo e não se prova pelo número de acessos
 
-Pergunte quando o julgamento de valor foi testado pela última vez contra resultados reais. Afirmações antigas de valor são hipóteses, não fatos.
+Valor é dinâmico. Uma oferta que trouxe bons resultados no lançamento pode perdê-los em um ano, quando regras de negócio, exigências de conformidade ou rotinas da equipe mudam. Três erros distorcem revisões de valor:
 
-### Uso sem resultado é evidência fraca
-
-Uso elevado pode mostrar dependência, obrigação ou falta de escolha. Valor aparece quando os resultados melhoram de forma confiável e o consumidor continua escolhendo o caminho sob pressão normal. O comportamento dos gerentes é revelador aqui: planilhas privadas após um lançamento de painel sinalizam que confiança, tempo ou adequação estão faltando. Trate gambiarras como evidência de valor e investigue qual prática do consumidor ou orientação do provedor precisa mudar para removê-las.
-
-Combine números de uso com evidência de resultado e de experiência. Um aumento de logins ao lado de um pacote do conselho atrasado é um aviso, e a resposta correta melhora a prática conjunta em vez de comemorar a contagem de logins.
-
-A verificação precisa de uma observação nova, e não de uma lembrança da mudança recém-feita. Reabra o registro do chamado para a revisão do valor dos relatórios e compare o valor anterior, a ação tomada e o valor posterior nos mesmos campos. Verifique também a persistência, além do resultado imediato: uma configuração salva no lugar errado, uma função concedida ao grupo errado ou um documento vinculado a partir do registro de serviço errado passarão em uma olhada rápida e falharão na próxima auditoria ou no próximo incidente. Olhe também para os vizinhos. Se um registro de fornecedor mudou, confirme que o registro do consumidor do serviço ainda aponta para o contrato vigente. Se um mapa de fluxo de valor mudou, confirme que o responsável e as contagens atuais de etapas ainda correspondem ao quadro da equipe. Se um guia de prática foi atualizado, confirme que o procedimento local aponta para a nova versão e não para uma cópia baixada da qual ninguém é mais responsável. Registre a fonte exata que você consultou, a data e o campo que provou o sucesso, para que um revisor possa repetir a verificação sem pedir que você faça login novamente. Esse hábito transforma uma resposta plausível em evidência, e é a evidência que as opções do exame recompensam quando duas escolhas parecem úteis, mas apenas uma corresponde ao objetivo, ao escopo e à restrição declarados.
-
-## Como funciona na prática
-
-Execute uma revisão de valor para o serviço de relatórios que separe a qualidade da construção do benefício realizado.
-
-1. Reafirme o resultado do consumidor em uma frase, incluindo prazo e exigências de confiança.
-2. Liste as contribuições do provedor: qualidade dos dados, orientação, prontidão do suporte e avisos de mudança.
-3. Liste as contribuições do consumidor: entradas pontuais, verificações acordadas e relatórios honestos de defeitos.
-4. Compare custo e risco dos dois lados, incluindo tempo de correção manual e exposição a números errados.
-5. Escolha uma gambiarra para encerrar por meio de mudanças conjuntas, com um responsável de cada lado e uma data.
-6. Meça novamente após um ciclo mensal usando a pontualidade do resultado e o encerramento das planilhas como prova.
+1. **Tratar o business case do lançamento como verdade permanente:** necessidades mudam, regras regulatórias evoluem e a confiabilidade varia. O valor precisa ser revisto periodicamente com resultados, custos e riscos atuais, não presumido com base em uma apresentação aprovada há dois anos.
+2. **Confundir muitos acessos com muito valor:** ferramentas corporativas obrigatórias têm tráfego alto mesmo quando usuários não confiam nelas. Muitos acessos junto com planilhas privadas sinalizam **uso cativo**, não criação saudável de valor.
+3. **Ignorar trabalho oculto do consumidor no cálculo de custo:** licenças e hospedagem aparecem nas faturas de TI; já as **25 horas mensais** de pessoas da área financeira redigitando e conciliando números ficam escondidas na folha do departamento. A governança deve somar o esforço do provedor e do consumidor para calcular o benefício líquido.
 
 ```text
-outcome: trusted board pack on schedule
-provider contributes: clean data, guided checks, support
-consumer contributes: timely inputs, agreed review
-value risk: parallel spreadsheets, manual corrections
-proof: one number, on time, no private copies
+Diagnóstico de valor para relatórios (registro conjunto de provedor e consumidor):
+- Resultado-alvo:      um pacote confiável para o conselho, entregue no prazo mensal
+- Ações do provedor:   publicar origem das fórmulas, corrigir arredondamento e escalar suporte no fechamento
+- Ações do consumidor: cumprir corte T-2 e aposentar planilhas privadas de ajustes
+- Prova de valor:      nenhum total divergente e nenhuma planilha paralela por 2 ciclos
 ```
 
-A revisão transforma culpa em uma lista de prática conjunta. A qualidade da construção ainda importa, mas é apenas uma contribuição. Encerrar a planilha se torna o ponto de prova compartilhado, porque mostra que os consumidores confiam no caminho sob pressão real e que o provedor removeu a razão da gambiarra.
+### Fechar a lacuna de valor na revisão mensal de relatórios
 
-| Elemento de valor | Lado do provedor | Lado do consumidor |
-|---|---|---|
-| Benefício | Capacidade confiável e orientação | Aplicação correta nas decisões |
-| Custo | Esforço de construção e suporte | Tempo da equipe e hábitos alterados |
-| Risco | Defeitos e atraso do fornecedor | Entradas atrasadas ou de baixa qualidade |
+Para transformar conformidade com a especificação em valor comprovado, a pessoa responsável pelo serviço analítico e o diretor financeiro executam uma correção conjunta de dois ciclos:
 
-## Armadilhas comuns
+- **Semana 1 (transparência e arredondamento):** O provedor publica, ao lado de cada métrica do conselho, a origem clicável da fórmula e corrige a diferença de arredondamento na exportação CSV que gerava edições manuais. Cada KPI mostra tabela contábil de origem, horário de atualização e regra de arredondamento na dica da tela. Os gerentes deixam de ter de adivinhar a origem de um subtotal.
+- **Semana 2 (disciplina de dados):** Finanças aplica a todas as regiões o corte **T-2** e destaca lançamentos atrasados. Dados de origem ausentes não são confundidos com defeito do painel. Uma analista nomeada verifica o mapeamento de centros de custo antes do fechamento; gerentes usam códigos padronizados em vez de substituições por texto livre.
+- **Verificações dos meses 1 e 2:** As duas partes comparam totais do pacote final com o razão oficial e confirmam a retirada das planilhas paralelas de ajustes. O provedor registra tempos de resposta na semana de fechamento; Finanças mede as horas de conciliação poupadas. A pessoa responsável só informa que o valor foi restaurado depois de **dois fechamentos consecutivos** sem conciliação manual.
 
-- **Equiparar entrega a valor.** Atender a uma especificação ainda pode deixar o resultado atrasado e sem confiança.
-- **Comemorar apenas o uso.** Logins podem mostrar obrigação enquanto planilhas privadas mostram confiança perdida.
-- **Culpar apenas o provedor.** Entradas tardias do consumidor podem destruir o valor de uma plataforma sólida.
-- **Ignorar o custo do consumidor.** O tempo de correção manual é um preço real mesmo quando as licenças são baratas.
-- **Pular o ciclo de retorno.** Sem revisão conjunta, cada lado repete o comportamento que causa a gambiarra.
+### Diferenciar opções semelhantes sobre itil-1.4
 
-## Foco do exame
+Questões sobre valor e cocriação costumam contrapor a entrega unilateral de TI à responsabilidade compartilhada:
 
-- Pondere benefício frente a custo e risco dos dois lados da relação.
-- Identifique as contribuições do provedor e do consumidor antes de atribuir culpa.
-- Trate gambiarras como evidência sobre o valor realizado, e não como teimosia do usuário.
-- Exija evidência de resultado sob pressão normal, e não entusiasmo do dia do lançamento.
+- Rejeite respostas que encerram a responsabilidade do provedor quando o software atende à especificação inicial. O valor é julgado pelo resultado do consumidor durante o uso real.
+- Rejeite acessos, visualizações de página ou economia bruta de licença como prova isolada, sem considerar retrabalho manual, risco e experiência.
+- Prefira opções que combinem **ações explícitas do provedor** e **responsabilidades explícitas do consumidor** em torno de um resultado comum.
 
-## Resumo
+:::predict Pense antes de conferir: uma nova ferramenta de despesas registra **98 %** de adesão e reduz o gasto com licenças em **15 %**, mas a equipe financeira passa a gastar **40 horas extras por mês** corrigindo recibos classificados incorretamente, pois as categorias confundem os funcionários. O valor total aumentou com clareza?
+**Não.** Economia de licença e acesso obrigatório são métricas parciais. Quando se inclui o custo oculto de retrabalho, atrasos de aprovação e experiência ruim, o valor líquido provavelmente caiu até que orientação e prática do consumidor melhorem.
+:::
 
-- A revisão do valor dos relatórios: comece pelo resultado declarado, nomeie o responsável e verifique o registro que prova o resultado.
-- **Valor une benefício, custo e risco**: Valor é o benefício percebido de um resultado ponderado frente ao seu custo e risco.
-- **Valor é cocriado durante o uso**: Cocriação de valor significa que provedor e consumidor contribuem juntos enquanto o serviço é usado.
-- **Valor é julgado ao longo do tempo, não no lançamento**: Avaliações de valor expiram.
-- **Uso sem resultado é evidência fraca**: Uso elevado pode mostrar dependência, obrigação ou falta de escolha.
-- Feche o chamado somente quando uma nova verificação corresponde ao objetivo e a evidência está escrita no registro.
+:::warning Erros comuns ao avaliar valor
+- **Confundir cumprimento da especificação com valor:** entregar todas as funcionalidades no prazo não cria valor se os consumidores não confiam no resultado.
+- **Atribuir 100 % da responsabilidade ao provedor:** ignorar qualidade de dados, prazos e hábitos do consumidor quebra a cocriação.
+- **Ocultar custos de trabalho do consumidor:** correções manuais em planilhas são custos reais, mesmo fora da fatura de TI.
+- **Comemorar uso obrigatório:** combine acessos com pontualidade dos resultados, taxa de erros e eliminação de contornos.
+:::
+
+:::exam-lens ITIL Foundation (Version 5), pontos de verificação de itil-1.4
+- Avalie **valor** equilibrando **benefício/resultado** percebido com **custo**, **risco** e **experiência** para provedor e consumidor.
+- Identifique explicitamente a **cocriação de valor**: as duas partes precisam contribuir durante o uso real.
+- Rejeite lançamento técnico e contagem bruta de acessos como prova isolada de valor contínuo.
+:::

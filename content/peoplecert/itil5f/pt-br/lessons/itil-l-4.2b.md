@@ -1,14 +1,30 @@
 ---
 id: itil-l-4.2b
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.2]
 lang: pt-br
 title: "Aplicar princípios orientadores a conflitos"
 summary: "Aplique os princípios orientadores quando eles puxam uma decisão em direções diferentes."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["ITIL Guiding Principles", "make better decisions"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["Alignment between governance, practices and continual improvement", "Holistic thinking across people, technology and partners"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief Aplicar princípios orientadores a conflitos
 Um serviço comunitário de saúde precisa reduzir erros no agendamento de consultas sem perder a confiança em bairros carentes onde o acesso digital é irregular. Um fornecedor propõe automação total e fechamento do canal telefônico. Clínicos citam começar onde estão e manter as coisas simples, gerentes citam valor e visibilidade e grupos de pacientes exigem colaboração antes que qualquer canal feche. O responsável pelo serviço precisa resolver a tensão de princípios em público, com um piloto que prove progresso em vez de um debate que repita slogans.
+:::
 
 ## O que você precisa saber
 
@@ -42,7 +58,6 @@ A aplicação holística pergunta quem suporta o custo quando uma escolha localm
 
 Procure análise de grupos afetados nas respostas corretas. Opções que contam apenas economias médias ignorando usuários excluídos falham no teste holístico.
 
-A verificação precisa de uma observação nova, e não de uma lembrança da mudança recém-feita. Reabra o registro do chamado para o piloto de agendamento em saúde e compare o valor anterior, a ação tomada e o valor posterior nos mesmos campos. Verifique também a persistência, além do resultado imediato: uma configuração salva no lugar errado, uma função concedida ao grupo errado ou um documento vinculado a partir do registro de serviço errado passarão em uma olhada rápida e falharão na próxima auditoria ou no próximo incidente. Olhe também para os vizinhos. Se um registro de fornecedor mudou, confirme que o registro do consumidor do serviço ainda aponta para o contrato vigente. Se um mapa de fluxo de valor mudou, confirme que o responsável e as contagens atuais de etapas ainda correspondem ao quadro da equipe. Se um guia de prática foi atualizado, confirme que o procedimento local aponta para a nova versão e não para uma cópia baixada da qual ninguém é mais responsável. Registre a fonte exata que você consultou, a data e o campo que provou o sucesso, para que um revisor possa repetir a verificação sem pedir que você faça login novamente. Esse hábito transforma uma resposta plausível em evidência, e é a evidência que as opções do exame recompensam quando duas escolhas parecem úteis, mas apenas uma corresponde ao objetivo, ao escopo e à restrição declarados.
 
 ## Como funciona na prática
 
@@ -56,14 +71,15 @@ Resolva a decisão sobre o canal de agendamento por meio de um piloto visível c
 6. Decida o futuro dos canais somente depois que resultados do piloto provarem valor para cada grupo afetado.
 
 ```text
-reality map: access, errors, effort by neighbourhood
-pilot: digital prompts, phones retained
-deterrence measures: errors, access gaps, trust, staff load
-simplify first: booking form before automation
-decision: evidence published, groups included
+Decisão sobre o agendamento na rede comunitária de saúde
+- Conflito: automatizar o agendamento na web e manter o telefone nos 14 distritos.
+- Piloto: os erros na web caíram 60%. Em 2 distritos com pouca banda larga, 65% ainda dependem do telefone.
+- Escolha: priorizar o formulário simplificado e manter uma equipe telefônica dedicada aos 2 distritos.
+- Responsável: titular do serviço de acesso à saúde comunitária.
+- Reavaliar se a cobertura superar 85% ou se a diferença nas faltas ficar abaixo de 2% por 2 trimestres.
 ```
 
-O piloto honra princípios concorrentes sem se render a nenhum deles. Preocupações de simplicidade e de ponto de partida moldam o desenho. Valor e visibilidade moldam as medidas. A análise holística protege residentes que as médias esconderiam. A automação conquista seu lugar somente depois que o caminho simplificado se prova com agendamentos reais.
+A redução dos erros na web mede o desempenho do formulário. Para decidir sobre o atendimento telefônico, examine separadamente os dois distritos com pouca conectividade. Registre a proporção de consultas perdidas por distrito e a cobertura de banda larga. Esses dados indicam quando o responsável pode reabrir a decisão sem excluir moradores.
 
 | Tensão | Princípio que lidera | Evidência que a resolve |
 |---|---|---|
@@ -71,20 +87,16 @@ O piloto honra princípios concorrentes sem se render a nenhum deles. Preocupaç
 | Velocidade frente a confiança | Avance iterativamente | Retorno visível e taxas de erro |
 | Simplicidade frente a controles | Comece onde você está | Inventário do processo atual |
 
-## Armadilhas comuns
+:::predict Antes de conferir: uma implantação de agendamento digital reduz o custo médio por reserva em 25%, mas dobra faltas em dois bairros de baixa renda sem acesso confiável a smartphones. Por que a média geral não basta?
+**A média esconde grupos excluídos e custos transferidos ao sistema.** Examine os segmentos afetados pelos princípios **Pense e trabalhe holisticamente** e **Foco no valor**, para que a economia local não cause mais dano a consumidores vulneráveis e clínicas presenciais sobrecarregadas.
+:::
 
-- **Declarar um princípio vencedor.** Vitórias desequilibradas criam falhas que os outros princípios previram.
-- **Fechar canais com base em economias previstas.** Usuários excluídos pagam custos que as médias escondem.
-- **Pilotar sem medidas publicadas.** Pilotos ocultos convencem apenas seus patrocinadores.
-- **Automatizar um formulário confuso.** Velocidade aplicada à confusão multiplica o abandono.
-- **Consultar após a decisão.** Colaboração antes do compromisso muda a qualidade do desenho.
-
-## Foco do exame
-
+:::exam-lens ITIL Foundation (Version 5), objetivo itil-4.2
 - Reafirme conflitos como bens concorrentes com riscos nomeados.
 - Resolva a tensão com pilotos delimitados e medidas visíveis acordadas previamente.
 - Verifique grupos excluídos antes de aceitar afirmações de eficiência.
 - Sequencie simplificação e pontos de partida comprovados antes da automação.
+:::
 
 ## Resumo
 
@@ -94,4 +106,55 @@ O piloto honra princípios concorrentes sem se render a nenhum deles. Preocupaç
 - **Registre a troca quando princípios entram em conflito**: Princípios entram em conflito em decisões reais.
 - **Encerre conflitos com uma decisão registrada**: Conflitos de princípios raramente se resolvem com mais debate.
 - **O pensamento holístico protege quem está excluído**: A aplicação holística pergunta quem suporta o custo quando uma escolha localmente eficiente vence.
-- Feche o chamado somente quando uma nova verificação corresponde ao objetivo e a evidência está escrita no registro.
+
+
+
+## Exercício interativo
+
+```oca-lab
+{
+  "id": "itil-l-4-2b-conflict-branch",
+  "type": "branch",
+  "title": "Resolver conflito entre princípios no agendamento de consultas",
+  "prompt": "Tome duas decisões para reduzir erros sem excluir moradores com acesso digital limitado.",
+  "trademark": "Exercício ilustrativo de gerenciamento de serviços. ITIL é marca registrada da PeopleCert. OpenCert Academy não é afiliada nem endossada pela PeopleCert.",
+  "start": "c1",
+  "nodes": {
+    "c1": {
+      "prompt": "Etapa 1: a reserva digital reduz custo médio em 25%, mas faltas dobram em dois bairros com conectividade limitada. O que fazer?",
+      "choices": [
+        {
+          "label": "Examinar resultados por bairro e manter um canal acessível enquanto se testa uma mudança com consumidores afetados.",
+          "outcome": "Resultado inclusivo e medido",
+          "verdict": "best",
+          "explain": "Médias gerais podem ocultar dano. Pense holisticamente e avalie valor para grupos afetados.",
+          "next": "c2"
+        },
+        {
+          "label": "Expandir a reserva digital para toda a região, pois o custo médio caiu.",
+          "outcome": "Média mascara exclusão",
+          "verdict": "avoid",
+          "explain": "O custo menor não demonstra valor se alguns grupos deixam de acessar o serviço."
+        }
+      ]
+    },
+    "c2": {
+      "prompt": "Etapa 2: um gestor quer abandonar o canal presencial antes de confirmar se a nova jornada funciona para moradores sem smartphone. Qual decisão respeita os princípios?",
+      "choices": [
+        {
+          "label": "Fechar o canal presencial para forçar a adoção e medir apenas custo por reserva.",
+          "outcome": "Otimização de uma métrica",
+          "verdict": "avoid",
+          "explain": "Uma métrica isolada incentiva transferência de custo e exclusão, não valor cocriado."
+        },
+        {
+          "label": "Manter alternativas durante o teste e remover etapas ou controles redundantes com evidência dos usuários e do serviço.",
+          "outcome": "Mudança simples, inclusiva e verificada",
+          "verdict": "best",
+          "explain": "Simplificar e automatizar pode apoiar valor, mas a mudança precisa funcionar para os consumidores e para o sistema completo."
+        }
+      ]
+    }
+  }
+}
+```
