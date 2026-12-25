@@ -60,15 +60,15 @@ ServiceNow は、**プラットフォーム管理ロール**と**Knowledge Base 
 ## ガバナンスの監査と非管理者アカウントによる可視性検証
 
 ```text
-1. Inventory Knowledge Base owners, managers, and User Criteria (Can Read / Cannot Read / Can Contribute).
-2. Reassign orphaned articles/categories from inactive users to active Ownership Groups.
-3. Run an end-to-end feedback drill in TEST:
-   - Flag a published article -> confirm kb_feedback_task routes to the active Ownership Group.
-   - Update article, republish through approval, close feedback task with resolution notes.
-4. Impersonate an ordinary self-service employee (no itil/knowledge role):
-   - Confirm Published articles in employee KB are visible.
-   - Confirm Draft articles and internal IT-only KB articles are strictly HIDDEN.
-   - Impersonate an External Contractor in TEST and verify Cannot Read blocks restricted internal guides even if they belong to a broader Can Read group.
+1. Knowledge Baseのowner、manager、User Criteria（Can Read / Cannot Read / Can Contribute）を一覧化します。
+2. 非active userが所有するorphaned article/categoryをactive Ownership Groupへ再割り当てします。
+3. TESTでfeedback処理を最初から最後まで試します:
+   - Published articleをflagし、kb_feedback_taskがactive Ownership Groupへ送られることを確認します。
+   - 記事を更新し、承認後に再公開してresolution notesを記入しfeedback taskを閉じます。
+4. 通常のself-service employee（itil/knowledge roleなし）をImpersonateします:
+   - employee KBのPublished articleが見えることを確認します。
+   - Draft articleと社内IT専用KB articleが確実に非表示であることを確認します。
+   - TESTでExternal ContractorをImpersonateし、広いCan Read groupに属していてもCannot Readが制限付き社内guideを遮断することを確認します。
 ```
 
 ### 典型的な失敗モードと試験選択肢の見分け方

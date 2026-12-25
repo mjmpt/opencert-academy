@@ -81,7 +81,7 @@ En exploitation saine, chaque contournement temporaire déclenche trois suites d
 2. **Chiffrer la charge humaine cachée** : Consignez les heures de supervision et les retards absorbés sur la semaine pour que les propriétaires produit arbitrent justement la fusion des files face aux demandes de nouvelles fonctions.
 3. **Vérifier la fermeture définitive en production** : Une fois les deux files fusionnées en ingénierie, auditez la prochaine alerte de fortes pluies pour confirmer zéro doublon, vérifier l'envoi unique auprès des équipes et retirer officiellement le tableur manuel des fiches de poste.
 
-### Différencier des options d'examen proches sur itil-3.4b
+### Différencier des options d'examen proches sur itil-3.4
 
 Les questions sur Exploiter, Délivrer et Supporter testent votre capacité à distinguer santé technique, remise du résultat et accompagnement humain :
 - Attribuez santé d'infrastructure, capacité, correctifs et surveillance sécurité à **Exploiter**, remise exacte et ponctuelle du résultat au consommateur à **Délivrer**, et rétablissement/guidage des personnes touchées à **Supporter**.

@@ -1,16 +1,35 @@
 ---
 id: ccna-l-2.3
 exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-2.3]
 lang: ja
-title: "CDP と LLDP: 隣接機器の検出とネットワークドキュメントの検証"
-summary: "CDP と LLDP が機器の識別情報をどう通知するか、どのコマンドで隣接機器を一覧できるか、出力をネットワーク図と比較する方法、そして検出をいつオフにするかを説明します。"
+title: "CDP と LLDP: 隣接機器の検出とネットワーク図の検証"
+summary: "CDP と LLDP による機器情報の通知、隣接機器の表示、配線図との照合、検出を無効にする場所を説明します。"
+origin: ai-draft
+sources:
+  - url: https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf
+    title: "200-301 CCNA v2.0 exam topics (Cisco, PDF)"
+    checked: 2026-11-23
+  - url: https://standards.ieee.org/ieee/802.1AB/6047/
+    title: "IEEE 802.1AB, Station and Media Access Control Connectivity Discovery"
+    checked: 2026-11-23
+    expect: ["Station and Media Access Control Connectivity Discovery"]
+  - url: https://standards.ieee.org/ieee/802.3/10422/
+    title: "IEEE 802.3, Standard for Ethernet"
+    checked: 2026-11-23
+    expect: ["Ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief 配線図の監査: 古いラック図と見えない Cisco 以外のスイッチ
+インフラ監査では、フロア図に `DS1` の `Gi1/0/24` から小さなプリンター用スイッチへ配線するとあります。しかしトラフィックからは、フロア全体の uplink が接続されているように見えます。さらに、新しく設置した Juniper switch は `Gi1/0/30` にありますが、`show cdp neighbors` に表示されません。レイヤ2の隣接機器検出 **CDP** と **LLDP** を使えば、古い表に頼らずスイッチから実配線を確認できます。
+:::
 
-監査で、3 階のプリンタ用スイッチが、ディストリビューションスイッチのポート Gi1/0/24 に接続されているとネットワーク図に描かれていることが分かりました。しかし、実際にはそのポートは、管理されていない拠点へのトランクを運んでいます。同じラックにある Juniper のスイッチが CDP の隣接機器として表示されないと、請負業者も不満を述べています。隣接機器の検出を使って正確な全体像を作り直し、検出をどこでオンのままにするかを決める必要があります。
-
-## 押さえておくべきこと
+## レイヤ2隣接機器検出: CDP と LLDP
 
 ### 検出プロトコルが存在する理由
 
@@ -45,94 +64,69 @@ summary: "CDP と LLDP が機器の識別情報をどう通知するか、どの
 
 どちらのプロトコルも、タイマーに従って通知を送り、各隣接機器のエントリをホールドタイムの間保持します。Cisco 機器では、CDP の既定はタイマー 60 秒とホールドタイム 180 秒で、LLDP はタイマー 30 秒とホールドタイム 120 秒です。そのため、1 分前に移動されたケーブルは、しばらくの間、古い隣接機器を表示することがあります。変更の直後にドキュメントを検証する場合は、ホールドタイムが過ぎるのを待つか、出力を信頼する前に `clear cdp table` または `clear lldp table` でテーブルを消去してください。
 
-## 実際の仕組み
+## 現在の配線を監査し Juniper switch を検出する
 
-ディストリビューションスイッチの CDP の隣接機器を一覧します。
+CDP neighbor の一覧で、機器 ID、`DS1` 側のローカルポート、相手側のポート、機器種別を確認します。図に Gi1/0/24 はプリンター用 `SW-F3-P` とある一方、neighbor table は `SW-F3` の Gi1/0/48 と示すなら、ケーブルではなく図を直します。
 
-```
+```text
 DS1# show cdp neighbors
-Capability Codes: R: Router, T: Trans Bridge, B: Source Route Bridge
-                  S: Switch, H: Host, I: IGMP, r: Repeater, P: Phone,
-                  D: Remote, C: CVTA, M: Two-port Mac Relay
-
 Device ID        Local Intrfce     Holdtme    Capability  Platform  Port ID
 CORE1            Gig 1/0/47        150        R S I       C9500     Twe 1/0/1
 SW-F3            Gig 1/0/24        162        S I         C9200L    Gig 1/0/48
 AP-F3-02         Gig 1/0/12        140        R T         C9120AXI  Gig 0
 ```
 
-各行は、次のことに答えます。どのデバイスが、どのローカルポートに、隣接機器のどのポートで、どの種類の機器として接続されているか。図と比べてください。図では Gi1/0/24 がプリンタ用スイッチ SW-F3-P に接続されているとなっていますが、隣接機器は SW-F3 のポート Gi1/0/48 です。図が間違っているので、修正するのはケーブルではなくドキュメントです。
+`Local Intrfce` は `DS1` 側、`Port ID` は相手側のポートです。`Capability` の `R` は Router/L3 switch、`S` は Switch、`P` は Phone、`T` は Trans Bridge/AP を示します。`show cdp neighbors GigabitEthernet1/0/24 detail` は相手の管理 IP (`10.1.99.13`)、Catalyst model、IOS XE version、native VLAN (`999`)、duplex (`full`) を表示し、配線と native VLAN/duplex の両方を確認できます。
 
-詳細を確認するには次のとおりです。
+Juniper switch は CDP を使わないため、両側で LLDP を有効にします。
 
-```
-DS1# show cdp neighbors GigabitEthernet1/0/24 detail
--------------------------
-Device ID: SW-F3.corp.example
-Entry address(es):
-  IP address: 10.1.99.13
-Platform: cisco C9200L-48P-4G,  Capabilities: Switch IGMP
-Interface: GigabitEthernet1/0/24,  Port ID (outgoing port): GigabitEthernet1/0/48
-Holdtime : 162 sec
-Version :
-Cisco IOS Software [Cupertino], Catalyst L3 Switch Software ...
-native VLAN: 999
-Duplex: full
-```
-
-隣接機器の管理 IP、プラットフォーム、ソフトウェアのバージョン、ネイティブ VLAN、デュプレックスも表示されるため、1 つのコマンドでネイティブ VLAN やデュプレックスの不一致を見つけられます。
-
-Juniper のスイッチは CDP を話さないため、両側で LLDP を有効にします。
-
-```
+```text
 DS1(config)# lldp run
 DS1(config)# interface GigabitEthernet1/0/30
 DS1(config-if)# lldp transmit
 DS1(config-if)# lldp receive
 
 DS1# show lldp neighbors
-Capability codes:
-    (R) Router, (B) Bridge, (T) Telephone, (C) DOCSIS Cable Device
-    (W) WLAN Access Point, (P) Repeater, (S) Station, (O) Other
 Device ID           Local Intf     Hold-time  Capability      Port ID
 jun-sw-12           Gi1/0/30       120        B,R             ge-0/0/10
-Total entries displayed: 1
 ```
 
-Juniper 機器は、そのポート名とともに表示されます。Juniper 側では、LLDP は `set protocols lldp interface all` で設定します (Junos は多くのプラットフォームで既定でオフになっているため、機種を確認してください)。
+Juniper 側では `set protocols lldp interface all` で LLDP を設定します。Junos は多くのプラットフォームで既定 off なので、機種を確認します。
 
-### 検出を本来いるべきでない場所でオフにする
+## CDP/LLDP を無効にする場所
 
-隣接機器のフレームには、ソフトウェアのバージョンとアドレスが含まれます。アクセスポートに接続した攻撃者は、多くのことを知ることができます。よい方法は次のとおりです。
+検出フレームは機器 hostname、hardware model、software version、管理 IP、native VLAN ID を平文で知らせます。壁ジャックや ISP handoff から接続した攻撃者が情報を集めるおそれがあります。
 
-- ネットワーク機器同士のリンク、および必要な電話やアクセスポイントに接続するポートでは、CDP または LLDP を有効のままにする。
-- ユーザー、ゲスト、インターネットに向いたポートでは、オフにする。`no cdp enable` と `no lldp transmit` / `no lldp receive` を使います。
-- 音声 VLAN のために電話に依存しているキャンパスで、グローバルに無効にしないでください。
+- switch/router 間や、Voice VLAN/PoE 交渉が必要な電話/AP のポートでは有効にします。
+- 信頼されない user、guest、WAN/ISP-facing ポートでは `no cdp enable`、`no lldp transmit`、`no lldp receive` でポート単位に無効にします。
+- IP 電話の Voice VLAN 検出に CDP/LLDP-MED を使うアクセススイッチでグローバル無効にしません。
 
-### 検出では分からないこと
+管理スイッチ間に unmanaged switch/hub があると、1 ポートに複数 neighbor が表示されることがあります。neighbor が 0 件でも、remote peer で discovery が無効なだけならリンク断とは限りません。
 
-2 台の機器の間にあるハブや管理されていないスイッチは、本当の隣接機器を隠すか、1 つのポートに複数の機器を表示します。検出がオフになっている機器は見えません。隣接機器が見えないことは、障害の証拠ではありません。単に一方の端でプロトコルがオフになっているだけかもしれません。
+### `detail` 出力で隠れた L2 不一致を見つける
 
-## よくある落とし穴
+- **Native VLAN mismatch**: CDP は trunk の native VLAN ID を通知します。`DS1` の Gi1/0/24 が `999`、`SW-F3` の Gi1/0/48 が既定の `1` なら IOS XE は `%CDP-4-NATIVE_VLAN_MISMATCH` を記録します。`show cdp neighbors Gi1/0/24 detail` で `Native VLAN: 1` を確認できます。
+- **古い copper uplink の duplex mismatch**: 一方が `100/full`、相手が `auto` で auto-negotiation に失敗して `100/half` になると、late collision と低速が発生します。CDP の `%CDP-4-DUPLEX_MISMATCH` と `detail` 出力で相手側 duplex を確認します。
+- **電話のポート単位の確認**: 登録できない電話で `show lldp neighbors Gi1/0/5 detail` を実行し、`MED Information` の `Power: 6.3 W` と `Network Policy: Voice VLAN 130` を見て PoE と Voice VLAN TLV の交渉を確認します。
 
-- **CDP が非 Cisco の機器を見つけると思い込む。** LLDP を使ってください。
-- **LLDP が既定で有効だと思い込む。** IOS XE では、`lldp run` まで無効です。
-- **ホールドタイムを障害だと読む。** それは減っていき、通知のたびにリセットされます。
-- **隣接機器のテーブルより古い図を信頼する。** テーブルには、今日のケーブルが反映されています。
-- **信頼できないポートに向けて CDP を有効のままにする。** プラットフォーム、バージョン、アドレスが漏れます。
-- **検出はレイヤ3の最初のホップで止まることを忘れる。** フレームはルーティングされません。
+### 変更時間帯の確認と試験の選択肢
 
-## 試験のポイント
+キャンパス配線監査や firewall cutover では、core/distribution switch で `show cdp neighbors` と `show lldp neighbors` を実行し、rack spreadsheet の `Local Intrfce` (local) と `Port ID` (remote) を照合します。パッチケーブルを移動した後は `clear cdp table` または `clear lldp table` を実行して、古い 180 秒/120 秒の cache が図面確認を誤らせないようにします。WAN/ISP handoff と guest jack では `show cdp interface` と `show lldp interface` を確認し、`no cdp enable`、`no lldp transmit`、`no lldp receive` が適用されたか検証します。試験では、CDP が L3 router を越えて検出する、IOS XE で LLDP が既定有効、`Local Intrfce` が neighbor 側ポートを示すという選択肢を除外します。
 
-- 混在するベンダーのネットワークには CDP か LLDP かを選び、それぞれの既定値を知る。
-- `show cdp neighbors` と `show lldp neighbors` を読み、配線の誤りを見つける。
-- `detail` の出力を使って、隣接機器の IP アドレス、ネイティブ VLAN、プラットフォームを見つける。
-- プロトコルをどこでオフにするかを決める。
+:::predict `show cdp neighbors` の行を読んでください。`SW-A` で `Device ID: SW-B | Local Intrfce: Gig 1/0/12 | Holdtme: 145 | Capability: S I | Platform: C9200L | Port ID: Gig 1/0/48` と表示されます。`Gig 1/0/48` を所有するのはどちらですか？
+**`SW-B`** が `Gig 1/0/48`、**`SW-A`** が `Gig 1/0/12` を所有します。CDP/LLDP の表から構成図を描く際、`Local Intrfce` と `Port ID` を逆にするのが典型的な誤りです。
+:::
 
-## まとめ
+:::warning CCNA 200-301 v2.0 でよくある CDP/LLDP の誤り
+- IOS XE で LLDP が既定有効だと思う: CDP は既定 on、LLDP は `lldp run` まで off です。
+- CDP で Juniper、Aruba、Linux switch を検出できると思う: CDP は Cisco 独自です。複数ベンダーには IEEE 802.1AB の **LLDP** を使います。
+- ISP-facing WAN interface で CDP/LLDP を有効にしたままにする: router IOS version と内部管理 IP が外部に漏れます。
+- router hop を越えて検出できると思う: どちらも L2 link-local multicast で直接接続された peer までです。
+- `Holdtme` のカウントダウンを障害と混同する: 値は通常減少し (例: 180 -> 121)、CDP frame を受信する 60 秒ごとに戻ります。
+:::
 
-- CDP は Cisco 専用で、既定で有効です。LLDP は IEEE 802.1AB で、IOS XE では有効にする必要があります。
-- どちらもレイヤ2で、直接接続された隣接機器にだけ届きます。
-- `show cdp neighbors` と `show lldp neighbors` は、各ポートの反対側にいる機器を一覧します。
-- `detail` は、管理アドレス、プラットフォーム、ネイティブ VLAN を表示します。
-- ユーザーや信頼できないネットワークに面したポートでは、プロトコルをオフにしてください。
+:::exam-lens CCNA 200-301 v2.0 objective 2.3 neighbor discovery
+- CDP (Cisco 独自、既定 ON、60 s / 180 s、`01:00:0C:CC:CC:CC`) と LLDP (IEEE 802.1AB、IOS XE で既定 OFF、30 s / 120 s、`01:80:C2:00:00:0E`) を比較します。
+- `show cdp neighbors [detail]` と `show lldp neighbors [detail]` の `Local Intrfce`/remote `Port ID`、capabilities、管理 IP、native VLAN、duplex を読み、配線図を検証します。
+- 電話/インフラリンクを維持しつつ、信頼されない/ISP port では discovery をポート単位に無効にします。
+:::

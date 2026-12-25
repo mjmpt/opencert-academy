@@ -4,19 +4,35 @@ exam: itil5f
 lang: de
 title: "Aktivitäten zu Beschaffung und Bau"
 summary: "Erklären Sie die Beschaffung und den Bau von Angeboten, einschließlich der Entscheidungen für Eigenbau, Kauf und Partner."
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-3.3]
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["The product and service lifecycle", "operation, delivery and support", "management practices", "official practice guides support consistent"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (ITIL)"
+    checked: 2026-12-12
+    expect: ["product and service lifecycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Entscheidung zum Austausch der Routenplanungssoftware
+Ein regionales Logistikunternehmen muss veraltete Routenplanungssoftware in zwölf Depots ersetzen. Die Finanzabteilung vergleicht drei Angebote: eine Standard-SaaS-Lösung mit den niedrigsten Lizenzkosten im ersten Jahr, eine vollständige Eigenentwicklung und eine Plattform eines regionalen Partners, die für drei spezialisierte Kühlketten-Depots angepasst wird. Bei Beschaffung und Bau zählen Gesamtkosten über den Lebenszyklus, Integration, Schulung, Support, Ausstiegsklauseln und Betriebsfähigkeit vor der Überführung.
+:::
 
-Eine Logistikgruppe muss Routenplanungs Werkzeuge in allen Depots ersetzen. Ein Anbieter bietet ein Standardprodukt mit schwachen lokalen Regeln an, ein internes Team schlägt einen Eigenbau vor, und ein regionaler Partner schlägt vor, seine Plattform für drei Depots anzupassen. Die Finanzabteilung sieht drei Preise, der Betrieb sieht drei Risikoprofile, und der Sponsor möchte eine Entscheidungsregel, die Ergebnis Passung, Gesamtkosten, Geschwindigkeit, Fähigkeiten und Ausstiegskosten abwägt, bevor jemand unterschreibt. Die Lebenszyklusphase ist Beschaffung und Bau, und der Datensatz muss die Wahl beweisen.
-
-## Was Sie wissen müssen
+## Eigenbau, Kauf und Partner nach Lebenszykluswert vergleichen
 
 ### Beschaffen oder bauen ist eine Wertentscheidung
 
 Die Aktivitäten Beschaffung und Bau (acquire and build) schaffen oder beschaffen die Angebotselemente, die für das Ergebnis nötig sind: Software, Geräte, Lieferantenservices, Konfiguration, Daten und Dokumentation. Die Entscheidung vergleicht Passung zum Ergebnis, Gesamtkosten über die Nutzungsdauer, Zeit bis zum Wert, Risiko, benötigte Fähigkeiten und Fähigkeit zum späteren Ausstieg oder Wechsel. Der Lizenzpreis allein führt in die Irre, weil Support, Integration, Schulung und Ersatzkosten oft dominieren. Prüfungsszenarien verbergen diese Kosten vor den Augen der sorgfältigen Leserin beziehungsweise des sorgfältigen Lesers.
 
-Lesen Sie jede Erwähnung von Kosten als Teil der Entscheidung. Schulung, Integration und Ausstiegsbedingungen gehören neben den Schlagpreis in die Vergleichstabelle.
+Lesen Sie jede Erwähnung von Kosten als Teil der Entscheidung. Schulung, Integration und Ausstiegsbedingungen gehören neben den Angebotspreis in die Vergleichstabelle. Eine SaaS-Lizenz, die im ersten Jahr 40 Prozent günstiger aussieht, kann bis zum dritten Jahr zur teuersten Wahl werden, sobald Schnittstellen, Schulung in den Depots, Anbietergebühren für Änderungen und Ausstiegsstrafen eingerechnet sind. Bei einem Eigenbau muss die Firma zudem dauerhaft über Entwicklungs-, Sicherheitspatch- und 24/7-Supportkompetenz verfügen. Fehlt diese Bereitschaft, ist die scheinbar genaue Eigenlösung ein nicht tragfähiges Betriebsrisiko.
 
 ### Konfiguration schützt die Standardpassung
 
@@ -36,9 +52,58 @@ Bauen umfasst Programmierung, Konfiguration, Testen, Dokumentation, Schulungsmat
 
 Fragen Sie, was das Supportteam bei der Übergabe erhält. Runbooks, Kennzahlen und geschulte Mitarbeitende sind Lieferergebnisse des Baus und keine nachträglichen Gedanken der Überführung.
 
-Die Überprüfung braucht eine neue Beobachtung und keine Erinnerung an die eben vorgenommene Änderung. Öffnen Sie den Ticketdatensatz für die Beschaffungsentscheidung zur Routenplanung erneut und vergleichen Sie den Vorherwert, die vorgenommene Aktion und den Nachherwert in denselben Feldern. Prüfen Sie neben dem unmittelbaren Ergebnis auch die Beständigkeit: Eine Einstellung, die am falschen Ort gespeichert wurde, eine Rolle, die der falschen Gruppe erteilt wurde, oder ein Dokument, das aus dem falschen Service Datensatz verlinkt ist, können einen flüchtigen Blick bestehen und bei der nächsten Prüfung scheitern. Schauen Sie auch seitwärts auf Nachbarn. Wenn sich ein Lieferantendatensatz geändert hat, bestätigen Sie, dass der Datensatz des Servicekonsumenten weiterhin auf den gültigen Vertrag zeigt. Wenn sich eine Wertstromkarte geändert hat, bestätigen Sie, dass verantwortliche Person und aktuelle Schrittzahlen weiterhin zum Teamboard passen. Wenn ein Practice Guide aktualisiert wurde, bestätigen Sie, dass die lokale Verfahrensanweisung auf die neue Version zeigt und nicht auf eine heruntergeladene Kopie, für die niemand mehr verantwortlich ist. Notieren Sie die genaue Quelle, die Sie konsultiert haben, das Datum und das Feld, das den Erfolg belegt hat, sodass eine prüfende Person die Kontrolle wiederholen kann, ohne Sie erneut um eine Anmeldung zu bitten. Diese Gewohnheit verwandelt eine plausible Antwort in Belege, und Belege sind es, die Prüfungsoptionen belohnen, wenn zwei Wahlmöglichkeiten hilfreich klingen, aber nur eine zum angegebenen Ziel, zum Umfang und zur Randbedingung passt.
 
-## So funktioniert es in der Praxis
+## Interaktives Entscheidungslabor: Routenplanung beschaffen und bauen
+
+```oca-lab
+{
+  "id": "itil-l-3-3-acquire-branch",
+  "type": "branch",
+  "title": "Entscheidung über Eigenbau, Kauf oder Partner für die Routenplanung steuern",
+  "prompt": "Treffen Sie zwei aufeinanderfolgende Beschaffungs- und Bauentscheidungen, die Gesamtnutzen und Betriebsbereitschaft schützen.",
+  "trademark": "Illustrative governance exercise. ITIL is a registered trademark of PeopleCert. OpenCert Academy is not affiliated with or endorsed by PeopleCert.",
+  "start": "a1",
+  "nodes": {
+    "a1": {
+      "prompt": "Schritt 1: Die Standard-SaaS-Lösung hat die niedrigste Lizenzgebühr im ersten Jahr. Depotleitungen fordern jedoch, 14 Kernmodule des Anbieters umzuschreiben, damit jede Eigenheit ihrer alten Tabellen erhalten bleibt. Was sollte der Service Owner empfehlen?",
+      "choices": [
+        {
+          "label": "Gesamtkosten über den Lebenszyklus für Integration, Schulung, Support und Ausstieg vergleichen, das Standardprodukt nur für echte gesetzliche oder ergebnisrelevante Regeln konfigurieren und vor dem Flottenstart ein Depot pilotieren",
+          "outcome": "Schützt Standardpassung und Lebenszykluswert",
+          "verdict": "best",
+          "explain": "Konfiguration erhält Lieferantensupport und künftige Upgrades und hält die Lebenszykluskosten nachvollziehbar. Ein Pilot in nur einem Depot deckt Lücken in der Betriebsanpassung auf, bevor Verpflichtungen für mehrere Depots eingegangen werden.",
+          "next": "a2"
+        },
+        {
+          "label": "Sofort die günstigste SaaS-Lizenz für das erste Jahr unterzeichnen und den Anbieter für tiefe Anpassungen aller 14 alten Depotabläufe zusätzlich bezahlen",
+          "outcome": "Zerstört Upgradepfad und verschleiert Lebenszykluskosten",
+          "verdict": "avoid",
+          "explain": "Tiefe Änderungen an einem Standardprodukt behindern künftige Upgrades, erhöhen laufende Supportkosten und beseitigen den Kostenvorteil des Standardkaufs."
+        }
+      ]
+    },
+    "a2": {
+      "prompt": "Schritt 2: Alle Funktionen zur Routenoptimierung sind zwei Wochen früher fertig. Monitoring-Alarme, Support-Runbooks der Depots und Rückfallverfahren wurden jedoch noch nicht erstellt oder geprüft. Die Entwicklung will bereits nächsten Montag direkt in die Überführung starten. Wie entscheiden Sie?",
+      "choices": [
+        {
+          "label": "Die Überführung sofort genehmigen, weil alle Funktionen Unit-Tests bestanden haben und der Support Runbooks nach dem Go-live schreiben kann",
+          "outcome": "Übergibt einen nicht betriebsfähigen Service",
+          "verdict": "avoid",
+          "explain": "Ein funktionsvollständiger Bau ohne Monitoring, Runbooks, Zugriffskontrollen und getesteten Rückfall macht den Starttag zur Quelle neuer Vorfälle."
+        },
+        {
+          "label": "Das Austrittstor geschlossen halten, bis neben den Funktionen auch Betriebsartefakte geprüft sind: Monitoring-Dashboards, getesteter Rückfall, Support-Runbooks und geschulte Übergabe an den Service Desk",
+          "outcome": "Verankert Betriebsfähigkeit im Bau",
+          "verdict": "best",
+          "explain": "Zu den Ergebnissen von Beschaffung und Bau gehören von Beginn an Betriebsfähigkeit und Überführungsbereitschaft, nicht nur funktionierender Code oder konfigurierte Masken."
+        }
+      ]
+    }
+  }
+}
+```
+
+## Arbeitsblatt für den Beschaffungs- und Bau-Review
 
 Vergleichen Sie die drei Routenplanungsoptionen mit einem Entscheidungsdatensatz, dem sowohl Finanzabteilung als auch Betrieb vertrauen.
 
@@ -50,11 +115,12 @@ Vergleichen Sie die drei Routenplanungsoptionen mit einem Entscheidungsdatensatz
 6. Unterschreiben Sie erst, nachdem Überführungsbereitschaft, Betriebsfähigkeit und Ausstiegsbedingungen in demselben Datensatz stehen.
 
 ```text
-options: standard product, custom build, partner platform
-cost span: licence/build, integration, training, support, exit
-fit test: local rules, legal limits, depot variation
-operability: monitoring, run books, trained support
-decision proof: pilot outcome and support load
+Austrittsprotokoll Beschaffung und Bau (Routenplanungsplattform):
+- Beschaffungsmix: Standard-SaaS für 9 Depots konfiguriert, Partnermodul für Kühlkette in 3 Depots
+- Lebenszykluskosten: 3-Jahres-TCO mit Lizenz, API-Integration, Schulung und Datenausstieg berechnet
+- Anpassung: 12 von 14 alten Tabellenregeln verworfen, 2 gesetzliche Kühlkettenregeln konfiguriert
+- Betriebsfähigkeit: Alarmgrenzen, getesteter Rückfall unter 15 Minuten und Depot-Runbooks im Pilot verifiziert
+- Torregel: Rollout in mehreren Depots erst nach 14-tägigem Pilot mit bestandenen Betriebs- und Dispositions-SLAs
 ```
 
 Der Datensatz ersetzt Preissuche durch Lebenszyklusurteil. Die günstigste Lizenz kann verlieren, sobald Integrations und Ausstiegskosten eintreten. Die Partneroption erhält eine faire Anhörung, weil Anpassungstiefe und Supportbedingungen ausdrücklich sind. Der Betrieb vertraut den Pilotbelegen mehr als den Vorführungen der Anbieter.
@@ -65,26 +131,33 @@ Der Datensatz ersetzt Preissuche durch Lebenszyklusurteil. Die günstigste Lizen
 | Eigenbau erstellen | Genaue Regelpassung | Fähigkeiten, Support, langfristige Pflege |
 | Partneranpassung | Lokale Expertise | Abhängigkeit und Änderungsrechte |
 
-## Häufige Fehler
+### Den Ein-Depot-Pilot als Austrittstor verwenden
 
-- **Nur den Lizenzpreis vergleichen.** Die Gesamtkosten über die Dauer entscheiden den Wert und nicht die erste Rechnung.
-- **Ein Standardprodukt zu Tode anpassen.** Upgrades und Support brechen unter tiefen Änderungen zusammen.
-- **Bau nur als Programmierung behandeln.** Ergebnisse der Betriebsfähigkeit verhindern Überraschungen bei der Überführung.
-- **Den Pilottest überspringen.** Die Depotrealität deckt Passungsprobleme auf, die Verkaufsunterlagen verbergen.
-- **Ausstiegskosten ignorieren.** Festlegungsbedingungen prägen jede künftige Verhandlung und Ersetzung.
+Ein Pilot zeigt, ob die Routenplattform im Depotalltag funktioniert. Der Service Owner prüft GPS-Telemetriealarme, Kühlkettenausnahmen und Dispositions-SLAs, bevor elf weitere Depots gebunden werden. Die drei Kühlkettenstandorte brauchen klare Zuständigkeiten für Temperaturregeln und gemeinsame Störungsanalyse. Wenn ein Alarm zwischen SaaS-Kern und Partnermodul verloren geht, muss der Lieferant innerhalb vereinbarter Zeit reagieren. Ein bestandener Funktionscheck allein ersetzt diese Probe nicht.
 
-## Prüfungsschwerpunkt
+### Ähnliche Prüfungsoptionen zu itil-3.3 unterscheiden
 
 - Vergleichen Sie Optionen für Eigenbau, Kauf und Partner nach Passung, Gesamtkosten, Risiko, Geschwindigkeit und Ausstieg.
-- Bepreisen Sie Integration, Schulung, Support und Ausstieg neben dem Schlagpreis.
+- Bepreisen Sie Integration, Schulung, Support und Ausstieg neben dem Angebotspreis.
 - Schützen Sie den Wert von Standardprodukten durch Konfigurationsdisziplin.
 - Verlangen Sie Belege für Betriebsfähigkeit vor der Genehmigung der Überführung.
 
-## Zusammenfassung
+### Betriebsfähigkeit ist ein verbindliches Bau-Ergebnis
 
-- Beginnen Sie bei der Beschaffungsentscheidung zur Routenplanung mit dem angegebenen Ergebnis, benennen Sie die verantwortliche Person und prüfen Sie den Datensatz, der das Ergebnis belegt.
-- **Beschaffen oder bauen ist eine Wertentscheidung**: Die Aktivitäten Beschaffung und Bau schaffen oder beschaffen die Angebotselemente, die für das Ergebnis nötig sind: Software, Geräte, Lieferantenservices, Konfiguration, Daten und Dokumentation.
-- **Konfiguration schützt die Standardpassung**: Beim Kauf eines Standardprodukts passt Konfiguration Einstellungen, Arbeitsabläufe und Daten an lokale Bedürfnisse an, ohne den Kern neu zu schreiben.
-- **Bauergebnisse müssen die Bereitschaft für die Überführung beweisen**: Bauarbeit erzeugt mehr als einen konfigurierten Service.
-- **Bauarbeit braucht Betriebsfähigkeit von Anfang an**: Bauen umfasst Programmierung, Konfiguration, Testen, Dokumentation, Schulungsmaterial und Betriebsbereitschaft.
-- Schließen Sie das Ticket erst, wenn eine neue Prüfung zum Ziel passt und die Belege im Datensatz stehen.
+Ob Kauf, Eigenbau oder Partnerschaft: Der Bau ist nicht abgeschlossen, sobald der Code kompiliert. Vor der Überführung müssen gemeinsam sichtbare Dashboards Fehlermeldungen aus Fahrplandaten und Disposition auslösen. Bereitstellung und Rückfall werden in der Testumgebung geübt, damit eine fehlerhafte Routentabelle in Minuten zurückgenommen werden kann. Rollenbasierte Zugriffe, eine nachgewiesene Wiederherstellung aus Sicherungen und Runbooks für bekannte Fehler gehören ebenso dazu wie die Schulung der Service-Desk-Mitarbeitenden und Depotkoordination vor dem ersten Live-Pilot.
+
+### Partnerabhängigkeiten und Ausstieg vor Vertragsabschluss klären
+
+Für die drei Kühlketten-Depots muss der Vertrag festlegen, welche Temperaturregeln der Partner konfigurieren darf und wer Erweiterungen bei Änderungen an der Basis-API pflegt. Anbieter und Logistikunternehmen stimmen Reaktionszeiten und gemeinsame Fehleranalyse ab, wenn eine Temperaturwarnung zwischen SaaS-Kern und Partnermodul verloren geht. Der Vertrag sichert außerdem standardisierte Exporte der Routenhistorie, dokumentierte API-Abkündigungsfristen und feste Kosten für Überführungshilfe. Damit bleibt ein Wechsel im vierten Jahr möglich.
+
+Vor dem Ende der Bauphase simuliert das Team im Testbetrieb einen beschädigten Depotplan-Import. Ein Alarm muss innerhalb von fünf Minuten ausgelöst werden. Support muss das passende Runbook finden, Auditprotokolle müssen den Zugriff belegen und der getestete Rückfall muss die vorherige Routentabelle in weniger als 15 Minuten wiederherstellen. Eine Checkliste ersetzt diesen praktischen Nachweis nicht.
+
+:::predict Vorhersage vor der Prüfung: Warum warnt ITIL vor umfangreichen Anpassungen eines gekauften Standardprodukts, wenn Konfiguration und eine kleine Prozessänderung dasselbe Ergebnis erreichen?
+Tiefe Anpassungen zerstören Standard-Upgradepfade, erhöhen Regressionstests bei jedem Anbieter-Patch und schwächen den normalen Support. Ein zunächst günstiger Kauf kann dadurch zu dauerhaft teurer Wartung werden.
+:::
+
+:::exam-lens ITIL Foundation (Version 5), Prüfpunkte zum Lernziel itil-3.3
+- Vergleichen Sie Eigenbau, Kauf und Partner nach Gesamtkosten über den Lebenszyklus, Passung, Zeit bis zum Wert, Fähigkeiten, Risiko und Ausstieg.
+- Bevorzugen Sie Konfiguration gegenüber tiefen Anpassungen, damit Upgrades und Standardsupport erhalten bleiben.
+- Betriebsartefakte wie Monitoring, getesteter Rückfall, Runbooks, Sicherheit und geschulter Support sind Austrittskriterien vor der Überführung.
+:::

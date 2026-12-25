@@ -4,13 +4,29 @@ exam: itil5f
 lang: de
 title: "Der Produkt- und Servicelebenszyklus"
 summary: "Erklären Sie den Lebenszyklus, seine Phasen und seine iterative Nutzung in Managemententscheidungen."
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-3.1]
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["The product and service lifecycle", "operation, delivery and support"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Prüfung des Lebenszyklus einer ÖPNV-Plattform
+Ein Verkehrsverbund betreibt eine Fahrgastinformationsplattform, die vor fünf Jahren als kleiner Pilot für eine Stadt begann. Heute liefern vier verschiedene Anbieter Fahrpläne, Störungsmeldungen, Ticketlinks und Hinweise zur Barrierefreiheit. Niemand kann sagen, welche Lebenszyklusphase für welche Fähigkeit gilt. Fahrplanupdates brauchen schnelle wöchentliche Releases. Änderungen an Barrierefreiheit und Lieferantenverträgen erfordern dagegen gründliche Absicherung. Ohne einen gemeinsamen Produkt- und Servicelebenszyklus mit klaren Iterationsschleifen wirkt jedes Routine-Release wie eine improvisierte Krise.
+:::
 
-Eine Verkehrsbehörde betreibt einen Fahrgastinformationsservice, der als einzelnes städtisches Pilotprojekt begann. Fünf Jahre später kommen Fahrpläne, Warnungen, Ticketinglinks und Informationen zur Barrierefreiheit von verschiedenen Lieferanten, und kein Team kann sagen, welche Phase des Servicelebens als Nächstes kommt. Eine große Fahrplanänderung erzwingt wöchentliche Bereitstellungen, dennoch erwarten große Vorfälle weiterhin einen vierteljährlichen Planungszyklus. Die verantwortliche Person für den Service muss den vollen Lebenszyklus zeigen, erklären, wo Iteration innerhalb seiner stattfindet, und aufhören, jede Bereitstellung als Neustart oder als Krise zu behandeln.
-
-## Was Sie wissen müssen
+## Wie der Produkt- und Servicelebenszyklus iterativ funktioniert
 
 ### Lebenszyklusphasen folgen dem Wert und nicht den Projektdaten
 
@@ -36,9 +52,122 @@ Verwaiste Services erscheinen, wenn Bauteams sich bei der Einführung auflösen 
 
 Fragen Sie, welche Phase die aktuelle Entscheidung besitzt und welcher Datensatz beweist, dass das Angebot dorthin gehört. Fehlende Phasenbelege bedeuten in der Regel, dass Verantwortung und nicht Aufwand die echte Lücke ist.
 
-Die Überprüfung braucht eine neue Beobachtung und keine Erinnerung an die eben vorgenommene Änderung. Öffnen Sie den Ticketdatensatz für die Lebenszykluskarte der Fahrgastinformation erneut und vergleichen Sie den Vorherwert, die vorgenommene Aktion und den Nachherwert in denselben Feldern. Prüfen Sie neben dem unmittelbaren Ergebnis auch die Beständigkeit: Eine Einstellung, die am falschen Ort gespeichert wurde, eine Rolle, die der falschen Gruppe erteilt wurde, oder ein Dokument, das aus dem falschen Service Datensatz verlinkt ist, können einen flüchtigen Blick bestehen und bei der nächsten Prüfung scheitern. Schauen Sie auch seitwärts auf Nachbarn. Wenn sich ein Lieferantendatensatz geändert hat, bestätigen Sie, dass der Datensatz des Servicekonsumenten weiterhin auf den gültigen Vertrag zeigt. Wenn sich eine Wertstromkarte geändert hat, bestätigen Sie, dass verantwortliche Person und aktuelle Schrittzahlen weiterhin zum Teamboard passen. Wenn ein Practice Guide aktualisiert wurde, bestätigen Sie, dass die lokale Verfahrensanweisung auf die neue Version zeigt und nicht auf eine heruntergeladene Kopie, für die niemand mehr verantwortlich ist. Notieren Sie die genaue Quelle, die Sie konsultiert haben, das Datum und das Feld, das den Erfolg belegt hat, sodass eine prüfende Person die Kontrolle wiederholen kann, ohne Sie erneut um eine Anmeldung zu bitten. Diese Gewohnheit verwandelt eine plausible Antwort in Belege, und Belege sind es, die Prüfungsoptionen belohnen, wenn zwei Wahlmöglichkeiten hilfreich klingen, aber nur eine zum angegebenen Ziel, zum Umfang und zur Randbedingung passt.
 
-## So funktioniert es in der Praxis
+```oca-walkthrough
+{
+  "id": "itil-l-3-1-lifecycle-flow",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Product and Service Lifecycle",
+  "title": "Iterative Phasen des Produkt- und Servicelebenszyklus",
+  "caption": "Phasen überschneiden sich und werden anhand von Betriebserkenntnissen und Risiko wiederholt, statt als starre lineare Abfolge nur einmal durchlaufen zu werden.",
+  "trademark": "Illustrative service management schematic. ITIL is a registered trademark of PeopleCert. OpenCert Academy is not affiliated with or endorsed by PeopleCert.",
+  "nodes": [
+    {
+      "id": "disc",
+      "role": "Phase 1",
+      "label": "Entdecken und Gestalten"
+    },
+    {
+      "id": "build",
+      "role": "Phase 2",
+      "label": "Beschaffen und Bauen"
+    },
+    {
+      "id": "trans",
+      "role": "Phase 3",
+      "label": "Überführen"
+    },
+    {
+      "id": "ops",
+      "role": "Phase 4",
+      "label": "Betreiben, Bereitstellen und Unterstützen"
+    },
+    {
+      "id": "ret",
+      "role": "Phase 5",
+      "label": "Verbessern oder Stilllegen"
+    }
+  ],
+  "edges": [
+    {
+      "from": "disc",
+      "to": "build",
+      "label": "bestätigter Umfang"
+    },
+    {
+      "from": "build",
+      "to": "trans",
+      "label": "betriebsfähiges Release"
+    },
+    {
+      "from": "trans",
+      "to": "ops",
+      "label": "Bereitschaftstor"
+    },
+    {
+      "from": "ops",
+      "to": "ret",
+      "label": "Live-Belege"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Reale Nachfrage entdecken und Randbedingungen festlegen",
+      "note": "Nachfrage der Fahrgäste, Barrierefreiheitsvorgaben und Finanzierungsumfang prüfen, bevor Entwicklungs- oder Beschaffungsmittel gebunden werden.",
+      "activeNodes": [
+        "disc"
+      ],
+      "states": {
+        "disc": "Nachfrage und Gestaltung festgelegt"
+      },
+      "badge": "Falsche Phasenkennzahlen führen zu falschen Freigaben"
+    },
+    {
+      "label": "2. Betriebsfähige Schritte beschaffen oder bauen",
+      "note": "Fahrplandaten-Updates bauen oder Partnermodule beschaffen. Monitoring, Runbooks und Rückfallkriterien gehören von Anfang an dazu.",
+      "activeNodes": [
+        "disc",
+        "build"
+      ],
+      "activeEdge": "disc->build",
+      "states": {
+        "build": "Schritt gebaut"
+      },
+      "badge": "Projekte enden, Lebenszyklusverantwortung bleibt"
+    },
+    {
+      "label": "3. Sicher in den Livebetrieb überführen",
+      "note": "Absicherung an das Risiko anpassen: schnelle automatisierte Prüfungen für umkehrbare wöchentliche Fahrplanupdates, gründlichere Bereitschaftstore für größere Barrierefreiheits- oder Vertragsänderungen.",
+      "activeNodes": [
+        "build",
+        "trans",
+        "ops"
+      ],
+      "activeEdge": "trans->ops",
+      "states": {
+        "trans": "Tor bestanden",
+        "ops": "Live-Service"
+      },
+      "badge": "Iterationstempo passt zu Umkehrbarkeit und Risiko"
+    },
+    {
+      "label": "4. Live-Rückmeldungen für Iteration oder Abschaltung doppelter Kanäle nutzen",
+      "note": "Betriebsbelege fließen für Verbesserungen zurück in Entdecken und Gestalten oder lösen die geplante Abschaltung überlappender alter Warnkanäle aus.",
+      "activeNodes": [
+        "ops",
+        "ret"
+      ],
+      "activeEdge": "ops->ret",
+      "states": {
+        "ret": "Iterieren oder stilllegen"
+      },
+      "badge": "Redundante Kanäle abzuschalten senkt Kosten und Verwirrung"
+    }
+  ]
+}
+```
+
+## Iterationstempo auf Risiko und Umkehrbarkeit abstimmen
 
 Bilden Sie den Fahrgastinformationsservice über seinen Lebenszyklus ab und legen Sie Iterationsregeln für die wöchentliche Fahrplanänderung fest.
 
@@ -50,11 +179,12 @@ Bilden Sie den Fahrgastinformationsservice über seinen Lebenszyklus ab und lege
 6. Veröffentlichen Sie die Lebenszykluskarte im Service Datensatz und prüfen Sie sie bei jeder vierteljährlichen Planungssitzung.
 
 ```text
-stages: discover, design, acquire/build, transition, operate/deliver/support, improve, retire
-weekly loop: data check, small release, notice, watch
-slow loop: accessibility, supplier terms, assurance
-retire candidates: duplicate alert channels
-owner: passenger information service owner
+Datensatz zur Lebenszyklussteuerung der Transitplattform:
+- Service Owner: Verantwortlich für Fahrgastinformation über alle Lieferanten hinweg
+- Schnelle Schleife (wöchentlich): Fahrplandaten -> automatisierte Schema- und Rückfallprüfung -> Überführung -> Live
+- Kontrollierte Schleife (größere Änderungen): Barrierefreiheit und Lieferantenvertrag -> Entdecken/Gestalten -> vollständiges Bereitschaftstor
+- Feedbackschleife: Supportthemen und verpasste Warnungen alle zwei Wochen in den Gestaltungs-Backlog übernehmen
+- Stilllegung: doppelten alten SMS-Warnkanal nach Vorabmitteilung in Q3 abschalten
 ```
 
 Die Karte beendet die Neustartgewohnheit. Wöchentliche Änderungen werden zu einer geplanten Iteration innerhalb des Betriebs statt zu einer vierteljährlichen Krise. Langsame Entscheidungen behalten ihren Absicherungspfad. Phasenverantwortung überlebt Lieferantenwechsel, weil der Datensatz und nicht das persönliche Gedächtnis die Angebotshistorie trägt.
@@ -66,26 +196,40 @@ Die Karte beendet die Neustartgewohnheit. Wöchentliche Änderungen werden zu ei
 | Überführen | Bereitstellung zur gültigen Nutzung | Bereitschafts und Rückfallplan |
 | Betreiben und unterstützen | Betreiben und verbessern | Ergebnis- und Erfahrungskennzahlen |
 
-## Häufige Fehler
+### Doppelte Warnkanäle geordnet stilllegen
 
-- **Den Lebenszyklus als Einbahn Förderband behandeln.** Rückmeldung bringt Arbeit legitim in frühere Phasen zurück.
-- **Alles mit gleicher Geschwindigkeit iterieren.** Hochrisikoänderungen brauchen vollere Absicherung als Korrekturen von Fahrplandaten.
-- **Verantwortung bei der Einführung auflösen.** Betriebsteams erben Kosten und Risiko, die Bauteams mitverhindern müssen.
-- **Stilllegung ignorieren.** Doppelte Kanäle verbrauchen Geld und verwirren Benutzerinnen und Benutzer, bis sie jemand stilllegt.
-- **Projektdaten mit Phasen verwechseln.** Ein Meilenstein im Kalender beweist keine Lebenszyklusbereitschaft.
+Die alte SMS-Warnung läuft noch parallel zur gemeinsamen Fahrgastplattform. Bei einem Sturm müssen Betriebsteams beide Datenströme aktualisieren, Lieferanten stellen zwei Wartungsrechnungen, und Fahrgäste sehen widersprüchliche Ankunftszeiten. Eine Stilllegung verlangt vorher eine Migrationsprüfung, eine Ankündigung an die Fahrgäste, Archivierung von Compliance-Protokollen und das Ende der Lieferantenlizenz. Danach wird geprüft, ob Berichte oder andere Kanäle noch auf den alten Endpunkt zeigen. So bleibt kein verwaister Dienst zurück.
 
-## Prüfungsschwerpunkt
+### Ähnliche Prüfungsoptionen zu itil-3.1 unterscheiden
 
 - Verorten Sie die Angebotsphase, bevor Sie beurteilen, welche Entscheidung oder Kennzahl passt.
 - Stimmen Sie die Iterationsgeschwindigkeit auf Rückmeldungshäufigkeit und Umkehrkosten ab.
 - Halten Sie Verantwortung und Stilllegungskriterien über alle Phasen hinweg befestigt.
 - Lehnen Sie Beschreibungen des Lebenszyklus in Szenariooptionen ab, die nur einen Durchlauf kennen.
 
-## Zusammenfassung
+### Governance über alle fünf Lebenszyklusphasen hinweg
 
-- Beginnen Sie bei der Lebenszykluskarte der Fahrgastinformation mit dem angegebenen Ergebnis, benennen Sie die verantwortliche Person und prüfen Sie den Datensatz, der das Ergebnis belegt.
-- **Lebenszyklusphasen folgen dem Wert und nicht den Projektdaten**: Der Produkt- und Servicelebenszyklus beschreibt die Spanne von der Entdeckung eines Bedarfs über Gestaltung, Bau oder Beschaffung, Überführung, Betrieb, Lieferung und Support bis zu Verbesserung und Stilllegung.
-- **Iteration findet innerhalb des Lebenszyklus statt**: Iteration bedeutet, Phasenarbeit in kurzen Zyklen unter Nutzung von Rückmeldung zu wiederholen, statt jede Phase einmal in einer langen Reihenfolge abzuschließen.
-- **Lebenszyklusverantwortung überlebt Projektenden**: Projekte enden, Produkte und Services bestehen fort.
-- **Der Lebenszyklus verhindert verwaiste Verantwortung**: Verwaiste Services erscheinen, wenn Bauteams sich bei der Einführung auflösen und Betriebsteams undokumentierte Entscheidungen erben.
-- Schließen Sie das Ticket erst, wenn eine neue Prüfung zum Ziel passt und die Belege im Datensatz stehen.
+Die verantwortliche Person für den Fahrgastinformationsservice führt eine gemeinsame Karte für jeden aktiven Datenstrom und Lieferanten. Wöchentliche Fahrplandaten laufen durch automatisierte Schema- und Rückfallprüfungen, dann durch Überführung in den Livebetrieb. Größere Änderungen an Barrierefreiheit oder Lieferantenverträgen durchlaufen Entdecken und Gestalten sowie ein vollständiges Bereitschaftstor. Supportthemen und verpasste Warnungen werden alle zwei Wochen in den Gestaltungs-Backlog aufgenommen. Der doppelte SMS-Warnkanal wird erst im dritten Quartal abgeschaltet, nachdem Fahrgäste vorab informiert wurden.
+
+Im Quartalsreview prüft der Service Owner, ob die wöchentlichen Releases ohne Notfall-Rollback durch die automatisierten Prüfungen kamen und ob doppelte Kanäle wirklich abgeschaltet wurden. Ein Kanal, der weiterläuft, bindet Lieferantenbudget und kann widersprüchliche Ankunftszeiten anzeigen. Die Stilllegung braucht deshalb dieselbe Disziplin wie ein Start: Migration der Fahrgäste prüfen, Abschaltung ankündigen, Compliance-Protokolle archivieren, Lizenzen beenden und nachgelagerte Berichte auf verwaiste Verweise prüfen.
+
+### Iteration nicht mit ungesteuerter Geschwindigkeit verwechseln
+
+Ein starres Phasenmodell ist keine Iteration: Wenn Betriebsbelege sechs Monate nach dem Start nicht in den Gestaltungs-Backlog gelangen, entstehen informelle Umgehungen an veralteten Warnformaten. Das Gegenstück ist unkontrollierte Geschwindigkeit. Wöchentliche Releases ohne Übergangsprüfung können Barrierefreiheitsfehler oder Störungen wiederholen. Umkehrbarkeit und Folgen bestimmen das Gewicht der Absicherung. Für Fahrplandaten können Schema-Prüfung und Rückfall in fünf Minuten genügen. Für gesetzlich relevante Barrierefreiheit, mehrere Lieferanten-SLAs oder Vertragsänderungen braucht es ein vollständiges Bereitschaftstor.
+
+:::predict Vorhersage vor der Prüfung: Eine Verkehrsleitung will jede wöchentliche Fahrplandatenaktualisierung durch dasselbe achtwöchige Governance-Board schicken wie den Austausch eines Ticketing-Lieferanten im Millionenbereich. Welches Lebenszyklusprinzip wird verletzt?
+**Das Iterationstempo muss zu Risiko und Umkehrbarkeit passen.** Wöchentliche Fahrplandatenänderungen sind häufig und schnell rückgängig zu machen. Sie gehören in eine schnelle, standardisierte Schleife. Eine mehrwöchige Prüfung ist für folgenreiche, schwer umkehrbare Änderungen wie Barrierefreiheitsvorgaben oder Lieferantenverträge angemessen.
+:::
+
+:::warning Häufige Irrtümer zum Produkt- und Servicelebenszyklus
+- Den Lebenszyklus als einmalige Wasserfallfolge behandeln: Betriebserkenntnisse fließen zurück in Entdecken, Gestalten und Bauen.
+- Für jede Änderung dasselbe Tempo verlangen: eine regulatorische Änderung braucht mehr Absicherung als eine umkehrbare Fahrplandatenkorrektur.
+- Verantwortung mit dem Projektende auflösen: benannte Lebenszyklusverantwortung bleibt nach dem Go-live bestehen.
+- Stilllegung auslassen: doppelte Warnkanäle verursachen Kosten und verwirren Fahrgäste.
+:::
+
+:::exam-lens ITIL Foundation (Version 5), Prüfpunkte zum Lernziel itil-3.1
+- Ordnen Sie die Entscheidung der passenden Phase zu: Entdecken, Gestalten, Beschaffen/Bauen, Überführen, Betreiben/Bereitstellen/Unterstützen oder Verbessern/Stilllegen.
+- Lebenszyklusphasen wiederholen sich anhand von Betriebsrückmeldungen. Das Tempo richtet sich nach Risiko, Rückmeldegeschwindigkeit und Umkehrkosten.
+- Lebenszyklusverantwortung und Kriterien zur geordneten Stilllegung bleiben auch nach Projektabschluss beim Angebot.
+:::

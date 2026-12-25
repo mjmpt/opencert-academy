@@ -79,13 +79,13 @@ status: draft
 ## TEST から PROD への安全な有効化チェックリスト
 
 ```text
-1. Navigate to All > System Applications > All Available Applications > All in TEST.
-2. Search exact plugin/application name; inspect description, licensing, and Dependencies list.
-3. Click Install / Activate; confirm whether "Load demo data" should stay UNCHECKED.
-4. Record the main plugin ID plus all dependent plugins activated in the change ticket.
-5. Impersonate a test user with the newly installed role and execute a real end-to-end record workflow.
-6. After UAT sign-off, activate in PROD during the change window (or request via Now Support if entitlement-gated).
-7. Restrict access immediately via roles and ACLs if business approval changes after activation, because plugins cannot be deactivated.
+1. TESTでAll > System Applications > All Available Applications > Allへ移動します。
+2. plugin/application名を正確に検索し、説明、ライセンス、Dependencies listを確認します。
+3. Install / Activateを選び、"Load demo data"を未選択のままにするか確認します。
+4. 主plugin IDと有効化される依存pluginをすべてchange ticketに記録します。
+5. 新しいroleを持つtest userをImpersonateし、実際のrecord処理を最初から最後まで実行します。
+6. UAT承認後、change windowにPRODで有効化します（entitlement制限があればNow Supportへ依頼）。
+7. pluginは無効化できないため、有効化後に業務承認が変わったらroleとACLでaccessを直ちに制限します。
 ```
 
 :::predict クリックする前に予測してください: ある管理者が本番環境で余分なプラグインを誤って有効化してしまい、5 分後にきれいにアンインストールしたいと考えています。何ができるでしょうか。

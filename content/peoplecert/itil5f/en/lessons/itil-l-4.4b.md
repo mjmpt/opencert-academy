@@ -82,7 +82,7 @@ Observe what happens when leadership introduces balanced metric pairs across the
 
 In every case, assigning one named metric owner prevents balanced scorecards from turning into unowned charts. When the **first-time-right pass rate** dips below 90%, the Intake Lead owns testing a clearer checklist prompt before the next monthly review rather than debating underwriting speed.
 
-### Differentiating similar exam options on itil-4.4b
+### Differentiating similar exam options on itil-4.4
 
 Exam questions on value chain metrics test whether you can spot misleading local KPIs and design balanced flow governance:
 - Prefer **end-to-end elapsed flow time** (separating queue wait from active work) and **first-time correctness** over summing internal team processing estimates.

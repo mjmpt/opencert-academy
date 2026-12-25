@@ -1,91 +1,152 @@
 ---
 id: snowcsa-l-6.3
 exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-6.3]
 lang: ja
-title: "クライアントとサーバーでのスクリプト基礎の適用"
-summary: "安全なクライアントおよびサーバー JavaScript を読み書きし、Glide API を正しく使い、各タスクに適切な実行文脈を選択します。"
+title: "clientとserverのscript基礎を適用する"
+summary: "安全なclient/server JavaScriptを書き、Glide APIを正しく使い、taskに合う実行環境を選びます。"
+origin: ai-draft
+sources:
+  - url: https://www.servicenow.com/docs/r/api-reference/scripts/scripting-landing.html
+    title: "Scripting (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["scripting"]
+  - url: https://www.servicenow.com/docs/r/api-reference/c_GlideFormAPI.html
+    title: "GlideForm g_form client API (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["GlideForm"]
+  - url: https://www.servicenow.com/docs/r/api-reference/scripts/client-scripts.html
+    title: "Client scripts (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["run JavaScript on the client"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief コードレビューの仕分け: 2つの独自scriptがUATで失敗しました。1つ目はClient Scriptから`GlideRecord`で`cmdb_ci`を同期queryし、担当者のbrowserを止めます。2つ目はBefore Business Ruleから`g_form.setVisible('work_notes', false)`を呼び、保存時に`ReferenceError`になります。共通原因は**client-side**と**server-side**のGlide APIを混ぜたことです。
+:::
 
-フォーム スクリプトはブラウザーからデータベースをクエリしようとして失敗し、サーバー ルールはフィールドを隠そうとしてやはり失敗します。管理者は 2 つのスクリプトをその文脈に仕分けします。ブラウザー コードは表示動作にフォーム API を使い、サーバー コードはデータ作業にレコード API を使います。両スクリプトは適切な宿り家で書き直され、このチケットはチームの文脈選択リファレンスになります。
+## script作業をClientとServerへ分ける
 
-## 押さえておくべきこと
+JavaScriptを書く前に、**対話フォームのbrowser**を制御するのか、**server-sideのDB recordや検証**を扱うのか分類します。Client codeはロード済みDOMフォームをbrowser内で操作し、server codeはServiceNow application nodeで動いてDB tableやsystem serviceへアクセスします。
 
-### クライアント スクリプトはユーザー体験のためにブラウザーで実行されます
+| 実行環境 | どこで動くか | 起動種別 | API | 用途と制限 |
+|---|---|---|---|---|
+| **Client-side** | userのweb browser | Client Script（`onLoad`、`onChange`、`onSubmit`、`onCellEdit`）、UI Policy script | `g_form`、`g_user`、`GlideAjax` | 即時field案内、message、表示切替、動的必須。直接DB検索やsecurity enforcementは不可 |
+| **Server-side** | ServiceNow application node | Business Rule、Script Include、Scheduled Job、Flow script action | `GlideRecord`、`GlideAggregate`、`gs`、`current`、`previous` | table読書き、保存前検証、business rule。`g_form`や`alert()`は不可 |
 
-クライアント スクリプトにより、システムはフォームの読み込み時、フォーム送信後、フィールド値の変更時などのクライアントベース イベントのときに、JavaScript をクライアントで実行できます。クライアント スクリプトはフォーム上のユーザー体験を最適化するためのものです。GlideForm API である g_form はブラウザーでフィールド、メッセージ、可視性を操作します。クライアント コードはテーブルを直接クエリできず、保護のために決して信頼してはいけません。サーバーはブラウザーが送信したものを受け取るからです。
+Clientの**`g_form`（`GlideForm`）**には`getValue()`、`setValue()`、`setMandatory()`、`setReadOnly()`、`setVisible()`（空白を残す）、`setDisplay()`（空白を畳む）、`addOption()`、`removeOption()`、`showFieldMsg()`があります。Referenceを設定するとき`g_form.setValue('caller_id', userId, userName)`のように`sys_id`とdisplay nameを渡せば、表示名の追加検索を避けられます。**`g_user`（`GlideUser`）**は`userID`、`userName`、`hasRole('itil')`を提供します。`hasRole`はadminにもtrueですが、`hasRoleExactly`はadmin overrideなしで厳密に見ます。どちらもUI便宜でありアクセス制御ではありません。
 
-ブラウザー コードはユーザーを案内します。テーブルに到達できず、何も強制できません。
+browser上でcallerのVIP SLA tierやactive asset件数などserver値が必要でも、同期`GlideRecord`や`getXMLWait()`は使いません。browser UI threadを止め、Service PortalやNext Experience workspaceでも失敗します。**Client-callable Script Include**（`AbstractAjaxProcessor`継承）への非同期**`GlideAjax`**（`getXMLAnswer(callback)`、`getXML(callback)`）を使うか、フォーム読込時に**Display Business Rule**から読み取りcontextを`g_scratchpad`へ入れます。
 
-### サーバー スクリプトはレコード アクセス付きでプラットフォームで実行されます
+## onChange Client Scriptを直す演習
 
-サーバー側スクリプトは、レコードの読み取りと更新のために GlideRecord や関連 API へのアクセス付きで ServiceNow インスタンスで実行されます。ビジネス ルール、スクリプト インクルード、スケジュール済みジョブ、フロー スクリプト アクションがここに存在します。サーバー コードは現在のユーザーの権利とセッション文脈で実行されるため、アクセス ルールはそのクエリにもなお適用されます。管理者は、データ作業、強制、統合呼び出しが関与するときはいつでもサーバー実行を選択し、ブラウザー コードは即時フィードバックのためだけに保ちます。
+`priority`が`1`（Critical）になったbrowser formで、`g_form.setMandatory`により`assignment_group`を必須にし、`g_form.showFieldMsg`でinline warningを出します。server専用API（`GlideRecord`、`gs`）はbrowser codeに入れません。
 
-データ作業はユーザーの権利下でサーバーで行われます。アクセス ルールはそこでもなお適用されます。
-
-### GlideRecord はレコードを宣言的に読み書きします
-
-GlideRecord はテーブル名で作成され、addQuery 条件でフィルターされ、query で実行され、next で反復され、その間にフィールド値は getValue や setValue 形式アクセスを通じて読み設定されます。update と insert は変更を永続化し、それぞれ作成者が予見しなければならないビジネス ルール帰結を伴います。シラバス レベルのパターンは小さく、名前付きで、まず低位インスタンスでテストされます。サーバー スクリプトは実際の書き込み力で実行されるからです。スクリプト内のフィールド名はスキーマ名であるため、コーディングの前にディクショナリ読み取りが行われます。
-
-クエリし、反復し、設定し、永続化してください。更新が発火するルールを予見してください。
-
-### 文脈選択が最初のスクリプト設計決定です
-
-失敗チケットのスクリプトはそれぞれ誤った宿り家を選択しました。ブラウザー スクリプトはテーブルを望み、サーバー スクリプトはピクセルを望みました。必要性で仕分けすると両方が直ります。タスクが表示動作のみに触れる場合は g_form を持つクライアント コードが正しく、保存データに触れる場合は不便であってもサーバー コードが必要です。ハイブリッドな必要性は意図的に分割し、クライアントは集めて表示し、サーバーは検証して永続化します。本試験の選択肢は正確にこの仕分けを探り、本番レビューでもそうすべきです。
-
-表示の必要性はクライアントへ行きます。データの必要性はサーバーへ行きます。ハイブリッドは意図的に分割してください。
-
-検証とは、行ったクリックを記憶することではなく、インスタンスの状態を証明することです。配置を誤った 2 つのスクリプトのために変更したレコード、リスト、ダッシュボード、ルールを再び開き、各フィールドをチケット要件と比較します。対象の正確なテーブル、フィールド名、状態値、ロール、フィルター条件です。次に、同じ事実を別の側面から証明する 2 つ目のビューを確認します。たとえばフォームの横にあるリスト、通知定義の横にあるメール ログ、管理者アカウントの横にあるなりすまし中のユーザーです。周辺も確認してください。新しいフィルターが別のチームのレコードを隠してはいけません。グループに追加したロールはそのグループの全メンバーに届きます。同じレコードを更新するビジネス ルールは、トランザクションが失敗するまでループする可能性があります。変更前後の値を、日付と変更を行ったユーザーとともに記録してください。監査担当者はチケットが閉じた後も長く、誰が設定を変更し、なぜ変更したのかを尋ねるからです。2 つのビューが食い違う場合は、1 つのブラウザーに偶然表示されたものよりも、保存済みレコードとサーバー上で評価されるアクセス ルールを信頼し、その後、誤ったビューへ供給しているレイヤーを修正してください。最後に、新規ログイン、新しいブラウザー セッション、次のインポート実行のどれがあなたの変更を保持するかを問い、タスクがそれに依存する場合はその永続性を明示的に証明してください。その再現性こそが、偶然うまくいったセッションと健全な設定を分けるものです。
-
-## 実際の仕組み
-
-失敗したスクリプト 2 件を正しい文脈で書き直し、テスト インスタンスで各動作を証明してください。
-
-1. 各失敗スクリプトの必要性をチケットで表示動作かデータ作業かに分類します。
-2. テーブル クエリ ロジックを同じ目的のサーバー スクリプト インクルードに移動します。
-3. フィールド非表示ロジックを、ブラウザー文脈で g_form を使うクライアント スクリプトとして書き直します。
-4. テスト レコードでフォーム パスとサーバー パスを別々にテストします。
-5. チーム スクリプト標準のために文脈選択と使用 API を記録します。
-
-```javascript
-var gr = new GlideRecord('incident');
-gr.addQuery('number', current.getValue('parent_incident'));
-gr.query();
-if (gr.next()) {
-  g_form.setValue('caller_id', gr.getValue('caller_id'));
+```oca-lab
+{
+  "id": "snowcsa-l-6-3-client-onchange",
+  "type": "code",
+  "lang": "javascript",
+  "file": "priority_onchange_client.js",
+  "title": "GlideForm (g_form)を使うclient-side onChange script",
+  "prompt": "onChange(control, oldValue, newValue, isLoading)を完成。(1) isLoading || newValue === ''なら早期return。(2) newValue == '1'ならg_form.setMandatory('assignment_group', true)とg_form.showFieldMsg('assignment_group', 'Critical incidents require an assignment group.', 'error')を呼ぶ。(3) client codeでGlideRecordやgs.infoを呼ばない。",
+  "trademark": "Simulated ServiceNow GlideForm client script exercise. ServiceNow is a proprietary product and trademark of ServiceNow, Inc. OpenCert Academy is not affiliated with or endorsed by ServiceNow, Inc.",
+  "starter": "function onChange(control, oldValue, newValue, isLoading) {\n  if (isLoading || newValue === '') {\n    return;\n  }\n  // TODO: when newValue == '1', make assignment_group mandatory and show a field message\n\n}",
+  "hint": "if (newValue == '1') { g_form.setMandatory('assignment_group', true); g_form.showFieldMsg('assignment_group', 'Critical incidents require an assignment group.', 'error'); }",
+  "tests": [
+    {
+      "name": "Priority 1（newValue == '1'）を判定する",
+      "mustMatch": "newValue\\s*===?\\s*['\"]?1['\"]?",
+      "okMsg": "priorityが1へ変化した場合に分岐します。",
+      "failMsg": "Critical処理の前にnewValueが'1'か判定してください。"
+    },
+    {
+      "name": "assignment_groupへg_form.setMandatoryを使用する",
+      "mustMatch": "g_form\\.setMandatory\\(\\s*['\"]assignment_group['\"]\\s*,\\s*true\\s*\\)",
+      "okMsg": "GlideFormでbrowser formのassignment_groupを必須にします。",
+      "failMsg": "g_form.setMandatory('assignment_group', true)を呼んでください。"
+    },
+    {
+      "name": "g_form.showFieldMsgでフィールド案内を表示する",
+      "mustMatch": "g_form\\.showFieldMsg\\(\\s*['\"]assignment_group['\"]",
+      "okMsg": "担当者向けの明確なfield messageを表示します。",
+      "failMsg": "g_form.showFieldMsg('assignment_group', ..., 'error')を呼んでください。"
+    }
+  ],
+  "diagnostics": [
+    {
+      "match": "GlideRecord",
+      "why": "Client Scriptで同期GlideRecord queryをしないでください。browser threadを塞ぎます。Script Include経由のGlideAjaxか、Display Business Ruleのg_scratchpadを使います。"
+    },
+    {
+      "match": "\\bgs\\.",
+      "why": "gs（GlideSystem）はserver APIでbrowser Client Scriptにはありません。clientではg_form.addInfoMessageまたはg_form.showFieldMsgを使います。"
+    },
+    {
+      "match": "current\\.",
+      "why": "currentはBusiness Ruleのserver GlideRecordで、Client Scriptにはありません。browserではg_form.getValue()、g_form.setValue()を使います。"
+    }
+  ]
 }
 ```
 
-混合例は議論で意図的に分割されます。GlideRecord クエリはサーバー側思考であり、g_form.setValue はクライアント側です。実際のコードでは、クエリの半分はビジネス ルールやスクリプト インクルードで実行され、結果をフィールド値を通じてフォーム動作に渡します。それがこのレッスンが教えるハイブリッド パターンです。
+scriptは最初に`isLoading`を確認し、`newValue`を判定してから`g_form`を更新します。`assignment_group`の横へfield messageを出せば、同期server待ちなしに案内できます。`g_form`のmessageと必須チェックはフォーム利用性だけを守ります。同じtableをREST APIやImport Setが更新する場合は、重要なデータ要件をserver-side **Data Policy**または**Before Business Rule**でも強制します。
 
-| 必要性 | 文脈 | 典型的な API |
-|---|---|---|
-| フィールドを即時に隠す、または必須にする | クライアント | g_form setMandatory、showFieldMsg パターン |
-| 他のレコードを読む、または更新する | サーバー | GlideRecord クエリ、getValue、setValue |
-| 保存前に検証する | サーバー | 前置ビジネス ルール チェック |
-| 案内メッセージを表示する | クライアント | g_form フィールド メッセージ |
+## Server側のGlideRecord pattern
 
-## よくある落とし穴
+**`GlideRecord`**は`sys_dictionary`の正確な**column name**を使ってDB tableを検索、読み取り、挿入、更新する基礎APIです。次はactiveかつPriority 1のIncidentを検索します。
 
-- **ブラウザー スクリプトからテーブルをクエリすること。** ブラウザーはフォーム API に届き、テーブルには届きません。データ作業をサーバー側へ移動してください。
-- **ピクセルを期待するサーバー ルールからフィールドを隠すこと。** サーバー コードはデータを変えます。表示はクライアント コードに属します。
-- **クライアント検証を強制として信頼すること。** 送信はフォームを迂回できます。サーバーで検証してください。
-- **推測したフィールド名に対してコーディングすること。** ディクショナリを読んでください。スクリプト フィールド名はスキーマ名です。
-- **更新のルール副作用を無視すること。** すべての更新がルールを発火します。まず低位インスタンスでテストしてください。
+```javascript
+// Server-side GlideRecord pattern (Business Rule or Script Include)
+var inc = new GlideRecord('incident');
+inc.addQuery('active', true);
+inc.addQuery('priority', 1);
+inc.query();
+while (inc.next()) {
+  gs.info(inc.getValue('number') + ' caller=' + inc.getDisplayValue('caller_id'));
+}
+```
 
-## 試験のポイント
+1. **`getValue()`と`getDisplayValue()`を使う**: `inc.number`はprimitive stringではなく変更可能な`GlideElement`参照です。while loop内でarrayへ入れると各slotが最後のrowを指す場合があります。`getValue('number')`はstring値、`getDisplayValue('caller_id')`は32文字の`sys_id`でなく表示名を返します。
+2. **集計だけなら`GlideAggregate`**: `query()`後の`getRowCount()`は件数だけでも一致record全体を転送します。`addAggregate('COUNT')`ならDB内で`SELECT COUNT(*)`を行います。存在確認なら`setLimit(1)`と`hasNext()`を使います。
+3. **名前の衝突と危険なbulk更新を避ける**: globalの`gr`や`current`を隠さないよう`inc`、`chgGr`のような変数名にします。`gs.getUserID()`、`gs.hasRole()`、`gs.info()`、`gs.addErrorMessage()`を使います。
 
-- すべてのスクリプト必要性をクライアント表示文脈かサーバー データ文脈に仕分けします。
-- ブラウザー フォーム動作に g_form API を使います。
-- サーバー レコード作業に GlideRecord パターンを使います。
-- サーバーで強制し、クライアントで案内します。
+### `GlideAjax`とDisplay Business Rule
 
-## まとめ
+client scriptがserver由来の値（選択CIのopen P1数、callerのsupport contractなど）を必要とする場合、非同期**GlideAjax**を使います。
 
-- 配置を誤った 2 つのスクリプトが最初に行います。何も変更する前に現在の状態を読み取ってください。
-- **クライアント スクリプトはユーザー体験のためにブラウザーで実行されます**: クライアント スクリプトにより、システムはフォームの読み込み時、フォーム送信後、フィールド値の変更時などのクライアントベース イベントのときに、JavaScript をクライアントで実行できます。
-- **サーバー スクリプトはレコード アクセス付きでプラットフォームで実行されます**: サーバー側スクリプトは、レコードの読み取りと更新のために GlideRecord や関連 API へのアクセス付きで ServiceNow インスタンスで実行されます。
-- **GlideRecord はレコードを宣言的に読み書きします**: GlideRecord はテーブル名で作成され、addQuery 条件でフィルターされ、query で実行され、next で反復され、その間にフィールド値は getValue や setValue 形式アクセスを通じて読み設定されます。
-- **文脈選択が最初のスクリプト設計決定です**: 失敗チケットのスクリプトはそれぞれ誤った宿り家を選択しました。ブラウザー スクリプトはテーブルを望み、サーバー スクリプトはピクセルを望みました。
-- アクセスが関わる場合は、影響を受けるユーザーとして新規に確認し、最終状態を証明してください。
+1. `AbstractAjaxProcessor`継承の**Client callable Script Include**を作り、`this.getParameter('sysparm_<name>')`で入力を読み、`GlideRecord`または`GlideRecordSecure`で検索し、短いstring/JSONを返します。
+2. Client Scriptで`new GlideAjax('<ScriptIncludeName>')`を作り、`ga.addParam('sysparm_name', '<method>')`と入力を追加し、`ga.getXMLAnswer(callback)`を呼びます。browserは非同期で処理しformを止めません。
+3. record表示時に分かる固定contextは**Display Business Rule**で`g_scratchpad`に載せ、`onLoad`から追加network callなしに読みます。
+
+Clientからserverへ値を取りに行く場合も、返す情報は必要最小限にします。Script Include側で入力parameterの形式と対象recordの権限を確認し、`GlideRecordSecure`を使うか明示的に`canRead()`を判定します。成功/失敗の両方をTESTで試し、callback内でformがまだ開いているか、返却値が選択中のrecordに対応するかを確認してください。`g_scratchpad`はform load時に分かる読み取りcontext向けであり、ユーザーが後から変更した値を自動更新する仕組みではありません。
+
+API lookupが遅い場合は、browser側で同期的に待つのではなく、読み込み中表示や適切な失敗messageを出します。古い応答で新しい選択値を上書きしないよう、callbackが対象recordと一致することも検証します。
+
+## 4種類のClient Script
+
+**Client Script（`sys_script_client`）**は4つのbrowser hookから選びます。親table（例:`task`）上で作るなら**UI Type**（*Desktop*、*Mobile / Service Portal*、*All*）と**Inherited**も適切に設定します。
+
+- **`onLoad()`**: form描画後、ユーザー編集前に1回動きます。初期bannerや`g_scratchpad`によるoption設定に適します。
+- **`onChange(control, oldValue, newValue, isLoading, isTemplate)`**: 監視field変更時に動き、initial load中にも実行されます。ロード時でなくユーザー操作に反応させる場合、`if (isLoading || newValue === '') return;`でguardします。`isTemplate`はtemplateから値が入ったか示します。
+- **`onSubmit()`**: Save、Update、Submitを押した時に動きます。`false`を返すとbrowserでsubmitを止めて複数fieldを検証できます。
+- **`onCellEdit(sysIDs, table, oldValues, newValue, callback)`**: **List**のセル編集時に動きます。listでは`onChange`は動きません。`sysIDs`配列を受け取り、保存は`callback(true)`、拒否は`callback(false)`で非同期に返します。
+
+:::warning script前に宣言的機能を確認する
+独自scriptは継続保守、性能確認、upgrade skip reviewの負担を増やします。Client Script前に**UI Policy**だけで解決できないか確認します。server Business Rule前にも**Data Policy**または**Workflow Studio Flow**が同じ結果を宣言的に実現しないか検討します。
+:::
+
+:::predict 開発者が`g_form.setValue('caller_id', parentGr.getValue('caller_id'));`をIncidentの`Before` Business Ruleへコピーしました。担当者が保存すると何が起きますか。
+**Server scriptはruntime error（`g_form is not defined`）を投げます。** `g_form`（`GlideForm`）はbrowserにだけあります。server-side Business Ruleでは`current.setValue('caller_id', parentGr.getValue('caller_id'));`のようにserver recordを直接変更します。
+:::
+
+:::exam-lens CSA Client/Server Scriptingの確認点
+- **client API**（`g_form`、`g_user`、`GlideAjax`）をClient Script/UI Policyで、**server API**（`GlideRecord`、`GlideAggregate`、`gs`、`current`、`previous`）をBusiness Rule/Script Include/Scheduled Jobで使います。
+- 4つのClient Script type（`onLoad`、`onChange`、`onSubmit`、`onCellEdit`）、**UI Type**（`All`/`Desktop`）、onChangeの`isLoading` guardを理解します。
+- `GlideRecord` loopでは`getValue()`/`getDisplayValue()`を使い、件数には`getRowCount()`より**GlideAggregate**を使います。
+- clientからserverデータを得るには非同期**GlideAjax**とclient-callable Script Include、またはDisplay Business Ruleの`g_scratchpad`を使い、同期client `GlideRecord`や`getXMLWait()`を避けます。
+:::

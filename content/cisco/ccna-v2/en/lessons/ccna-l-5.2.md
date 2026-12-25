@@ -15,6 +15,10 @@ sources:
     title: "AI Risk Management Framework (NIST)"
     checked: 2026-11-25
     expect: ["AI RMF"]
+  - url: https://www.cisco.com/c/en/us/td/docs/security/cdo/ai-assistant/cisco-ai-assistant-guide/m_prompt-guide-for-cisco-ai-assistant.html
+    title: "Cisco AI Assistant User Guide, Prompt Guide for Cisco AI Assistant [Cisco Security Cloud Control]"
+    checked: 2026-12-25
+    expect: ["Be clear and specific", "Provide necessary background information"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

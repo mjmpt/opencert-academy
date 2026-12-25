@@ -131,7 +131,7 @@ Enrolment co-creation operating log (Week 1 check):
 
 Nach Kampagnenschluss halten beide Teams binnen fünf Arbeitstagen eine 30-minütige Retrospektive ab, solange Eindrücke frisch sind, und verankern bewährte Vorabprüfungen und Bestätigungsvorlagen fest im jährlichen Standardhandbuch.
 
-### Ähnliche Prüfungsoptionen zu itil-1.4b unterscheiden
+### Ähnliche Prüfungsoptionen zu itil-1.4 unterscheiden
 
 Szenariofragen zur praktischen Wertschöpfung locken häufig mit schnellem Technik-Tuning oder strengeren internen Ticketzielen. Wenden Sie drei Prüfungen an:
 - Verwerfen Sie Optionen, bei denen der IT-Anbieter allein Servertempo oder Ticket-SLAs optimiert, ohne Eingabequalität, Freigaben oder Bestätigungsklarheit beim Konsumenten anzugehen.

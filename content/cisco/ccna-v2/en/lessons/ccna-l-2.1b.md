@@ -72,24 +72,32 @@ Inspect `SW-F2#` to verify trunk operational status, native VLAN alignment, allo
     "show int trunk": "Port        Mode         Encapsulation  Status        Native vlan\nGi1/0/49    on           802.1q         trunking      1\n\nPort        Vlans allowed on trunk\nGi1/0/49    10,20,30,999\n\nPort        Vlans allowed and active in management domain\nGi1/0/49    10,20,999\n\nPort        Vlans in spanning tree forwarding state and not pruned\nGi1/0/49    10,20,999",
     "show interfaces Gi1/0/49 switchport": "Name: Gi1/0/49\nSwitchport: Enabled\nAdministrative Mode: trunk\nOperational Mode: trunk\nAdministrative Trunking Encapsulation: dot1q\nOperational Trunking Encapsulation: dot1q\nNegotiation of Trunking: Off\nTrunking Native Mode VLAN: 1 (default)\nTrunking VLANs Enabled: 10,20,30,999",
     "show interfaces GigabitEthernet1/0/49 switchport": "Name: Gi1/0/49\nSwitchport: Enabled\nAdministrative Mode: trunk\nOperational Mode: trunk\nAdministrative Trunking Encapsulation: dot1q\nOperational Trunking Encapsulation: dot1q\nNegotiation of Trunking: Off\nTrunking Native Mode VLAN: 1 (default)\nTrunking VLANs Enabled: 10,20,30,999",
-    "show vlan brief": "VLAN Name                             Status    Ports\n---- -------------------------------- --------- -------------------------------\n1    default                          active    \n10   STAFF                            active    Gi1/0/1, Gi1/0/2\n20   VOICE                            active    Gi1/0/3\n999  NATIVE-UNUSED                    active"
+    "show vlan brief": "VLAN Name                             Status    Ports\n---- -------------------------------- --------- -------------------------------\n1    default                          active    \n10   STAFF                            active    Gi1/0/1, Gi1/0/2\n20   VOICE                            active    Gi1/0/3\n999  NATIVE-UNUSED                    active",
+    "show int Gi1/0/49 switchport": "Name: Gi1/0/49\nSwitchport: Enabled\nAdministrative Mode: trunk\nOperational Mode: trunk\nAdministrative Trunking Encapsulation: dot1q\nOperational Trunking Encapsulation: dot1q\nNegotiation of Trunking: Off\nTrunking Native Mode VLAN: 1 (default)\nTrunking VLANs Enabled: 10,20,30,999",
+    "show int GigabitEthernet1/0/49 switchport": "Name: Gi1/0/49\nSwitchport: Enabled\nAdministrative Mode: trunk\nOperational Mode: trunk\nAdministrative Trunking Encapsulation: dot1q\nOperational Trunking Encapsulation: dot1q\nNegotiation of Trunking: Off\nTrunking Native Mode VLAN: 1 (default)\nTrunking VLANs Enabled: 10,20,30,999"
   },
   "tasks": [
     {
       "prompt": "Display all four 802.1Q trunk verification tables using show interfaces trunk",
-      "accept": ["^show\\s+int(erfaces)?\\s+trunk$"],
+      "accept": [
+        "^show\\s+int(erfaces)?\\s+trunk$"
+      ],
       "hint": "Run: show interfaces trunk",
       "success": "Spotted TWO faults immediately: Native vlan is 1 (peer SW-DC uses 999), and VLAN 30 is in 'Vlans allowed' yet MISSING from 'Vlans allowed and active'!"
     },
     {
       "prompt": "Check the local VLAN database with show vlan brief to confirm why VLAN 30 is missing from the active block",
-      "accept": ["^show\\s+vlan\\s+brief$"],
+      "accept": [
+        "^show\\s+vlan\\s+brief$"
+      ],
       "hint": "Run: show vlan brief",
       "success": "Confirmed VLAN 30 was never created in SW-F2's local VLAN database (creating 'vlan 30' brings it into active & forwarding blocks)."
     },
     {
       "prompt": "Verify DTP negotiation status and native VLAN on Gi1/0/49 with show interfaces Gi1/0/49 switchport",
-      "accept": ["^show\\s+int(erfaces)?\\s+(GigabitEthernet|Gi)1/0/49\\s+switchport$"],
+      "accept": [
+        "^show\\s+int(erfaces)?\\s+(GigabitEthernet|Gi)1/0/49\\s+switchport$"
+      ],
       "hint": "Run: show interfaces Gi1/0/49 switchport",
       "success": "Confirmed Negotiation of Trunking: Off (nonegotiate set) and Native Mode VLAN: 1, ready to fix with switchport trunk native vlan 999."
     }

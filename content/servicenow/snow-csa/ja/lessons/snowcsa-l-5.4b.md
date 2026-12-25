@@ -1,89 +1,97 @@
 ---
 id: snowcsa-l-5.4b
 exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-5.4]
 lang: ja
-title: "CSDM データ モデルを CMDB 設計に適用する"
-summary: "CMDB データを正しい CSDM ドメインとクラスに配置し、モデル準拠によって製品が連携する理由を説明します。"
+title: "CSDMデータモデルをCMDB設計に適用する"
+summary: "CMDBデータを適切なCSDMドメインとクラスに置き、モデル準拠が製品連携に必要な理由を説明します。"
+origin: ai-draft
+sources:
+  - url: https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-landing-page.html
+    title: "Common Service Data Model (CSDM) (ServiceNow Docs)"
+    checked: 2026-12-17
+    expect: ["the CSDM is the data model that admins should follow"]
+  - url: https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-conceptual-model.html
+    title: "CSDM data domains (ServiceNow Docs)"
+    checked: 2026-12-17
+    expect: ["configuration items (CIs) and relationships between CIs"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief アーキテクチャ監査: 経営ダッシュボードではBusiness Serviceにインフラ構成要素が1件も関連付かず、技術チームはService Offeringへ集約されないサーバーCIを何千件も管理しています。CMDBにはデータがありますが、途中の**Common Service Data Model（CSDM）**層を飛ばしたため、ITSM、ITOM、Service Portfolioが関係をたどれません。
+:::
 
-レポートには基盤コンポーネントを持たないビジネス サービスが表示されます。一方、技術サービスにはサービス オファリングが参照しないサーバーが存在します。管理者は環境を CSDM ドメインに対してマッピングします。設計データが欠け、基盤データが薄く、サービス インスタンスがモデリングされなかったためです。是正計画は、準拠して見えるようテーブル名を変更するのではなく、クラスごとにドメイン配置を修正します。
+## CSDMはインストールするプラグインではなく共通フレームワーク
 
-## 押さえておくべきこと
+**Common Service Data Model（CSDM）**は、サービス要素をどのCMDBテーブルに保存し、テーブル同士をどう結ぶかを定める標準データ フレームワークです。有償SKUや独立モジュール、壊れたデータを自動修復するプラグインではありません。ITSM、ITOM Visibility and Health、Strategic Portfolio Management、Customer Service Management、Security OperationsなどServiceNow製品が前提にするアーキテクチャ契約です。
 
-### CSDM は管理者が従うべき標準モデルです
+独自のCMDBクラスを作る、Business ApplicationをBusiness Serviceのテーブルへ直接置く、中間サービス層を省くと、製品横断レポートが静かに壊れます。Incidentからサーバー障害をBusiness Offeringまで集約できず、Event Managementは劣化した顧客サービスを特定できず、Changeリスク評価は本番依存を見落とします。
 
-Common Service Data Model は、製品とアプリケーションを設定するときに ServiceNow 管理者が使うべき標準化されたデータ モデルです。データが正しいテーブルに存在するよう、構成アイテムとその関係が CMDB 内でどのように整理されるかを定義します。CSDM に従うことは製品価値に不可欠です。製品が CSDM 準拠に設計され、1 つの基盤モデルを共有するからです。CSDM 外にモデリングされた環境は、すべての製品に回避策を強制し、回避策はアクティベーションごとに増えます。
+## CSDMドメインとFoundation層
 
-正しいテーブルが最初です。製品機能は CSDM 配置を前提としています。
+CSDMはサービス ライフサイクルでレコードを整理します。全ドメインの下には共有**Foundation**データがあります。
 
-### ドメインは目的によってモデルを整理します
+| CSDM層/ドメイン | 代表テーブル、概念 | 目的 | 省略時の症状 |
+|---|---|---|---|
+| **Foundation** | Company、Location、User、Group、Contract、Department | 全ドメインが共有する基本参照情報 | CIに所有者、サポート グループ、拠点がなく、ルーティングとレポートが失敗 |
+| **Design / Planning** | Business Capability、Business Application（`cmdb_ci_business_app`） | アーキテクチャ意図とポートフォリオ計画。運用Incident用ではない | 戦略アプリから稼働配備へ追跡できない |
+| **Manage Technical Services** | Technical Service、Technical Service Offering、Dynamic CI Group | ITチームが基盤を運用、サポートする方法 | サーバーとDBが担当Technical Serviceなしで孤立 |
+| **Service Delivery（Build / Run）** | Application Service（`cmdb_ci_service_auto` / service instance）、Infrastructure CI | PROD/TESTなど実稼働環境を基盤へ結ぶ | Incidentが故障サーバーを該当稼働サービスへ結び付けられない |
+| **Sell / Consume** | Business Service（`cmdb_ci_service`）、Business Service Offering、Service Portfolio | 利用者が申請、購読しSLAを測る対象 | 実際の運用要素と結び付かない利用ダッシュボード |
 
-CSDM は、管理者が CMDB 内で構成アイテムとその関係を構造化するための標準化データ モデルを提供し、設計と計画、構築と統合、サービス提供、サービス消費などのデータ ドメインに整理され、下に基盤データがあります。場所、会社、人物などの基盤データは、製品がそのモデルをうまく使う前に必要です。ドメイン配置は、クラス配置だけでは表現できない、サービス用語でそのレコードが何であるかという問い種に答えます。
+### 各ドメインの所有者とガバナンス
 
-ドメインはサービスの目的を表明します。クラスはレコード形状を表明します。両方の決定が必要です。
+CSDMは誰がどのデータを所有するか明確にし、Operationsが戦略ポートフォリオを勝手に作ったり、Enterprise Architectが稼働サーバー属性を変えたりするのを防ぎます。
 
-### サービス インスタンスは設計と消費を接続します
+- **Foundation**（`sys_user`、`sys_user_group`、`cmn_location`、`core_company`、`cmn_cost_center`）はPlatform AdministrationとHR/Finance同期が維持します。Support GroupやLocationが正しくなければ、構成済みサーバーでも自動生成Incidentを担当チームへ送れません。
+- **Design**（`cmdb_ci_business_app`）はEnterprise ArchitectとApplication Portfolio所有者が管理し、業務重要度、ソフトウェア ライフサイクル、アーキテクチャ準拠を追います。
+- **Manage Technical Services**（`cmdb_ci_service_technical`、Technical Service Offering、**Dynamic CI Group**）はInfrastructure/Platform Operationsの担当です。**Dynamic CI Group**（`cmdb_ci_query_based_service`）は1,500台のLinux serverを手でリンクせず、保存済みCMDB Group query（例: *EU-West Productionのactive Linux server全件*）でCIを動的にまとめます。Technical Service Offeringへ結び、Support GroupとChange Approval所有権を適用できます。
+- **Service Delivery**（Application Service、Discovery済みCI）はITOM Discovery、Service Mapping、Service Graph Connectorで見つける稼働環境を表します。
+- **Sell / Consume**（Business Service、Business Service Offering）はService Ownerが担当し、Catalog公開、Gold/Silver SLA、Employee Centerでの利用者表示を定義します。
 
-アプリケーション サービスとサービス インスタンスは、設計されたサービスとそれを実行する技術コンポーネントを橋渡しするため、消費レポートはビジネス サービスをサーバーまで下って再び上に戻ってたどれます。インスタンス レイヤーを省略した環境はチケット症状を生みます。コンポーネントを持たないビジネス サービスと、サービス文脈を持たないコンポーネントです。管理者はチェーンをクラスごとに意図的にモデリングし、ビジネス サービスから CI へたどって戻るクエリで追跡可能性を証明します。
+## Service InstanceでDesignからConsumptionへつなぐ
 
-追跡可能性がテストです。準拠を宣言する前に、ビジネス サービスからコンポーネントへたどって戻ってください。
+よくある誤りはBusiness Application（論理設計レコード、例: *SAP ERP*）をLinux serverへ直接つなぐこと、またはIncident/Changeの`Service`欄でBusiness Applicationを選ばせることです。CSDMの**Business Application**は全環境を表す概念であり、チケットやアラートに使う**運用CIではありません**。
 
-### 準拠は宣言ではなくクエリで証明されます
-
-CSDM ダッシュボードとデータ基盤評価は、CMDB 設定を評価し、重要データを検証し、標準ツールでリスクを強調します。管理者はそれらの評価を使って是正を優先付けします。欠けた基盤データが最初で、次にドメイン ギャップ、次に関係品質です。評価がギャップを示す一方でスライドで準拠を宣言すると、監査がその会話を強制するまで、リーダーシップにそのモデルを無視することを教えます。ロードマップは、アクティブ化済み製品向け獲得価値によって修正を順序付けし、アクティブ化済み製品が実際に読むドメインから始めます。
-
-基盤評価を実行してください。製品向け獲得価値によって是正し、順序どおりに行ってください。
-
-検証とは、行ったクリックを記憶することではなく、インスタンスの状態を証明することです。CSDM 追跡可能性修復のために変更したレコード、リスト、ダッシュボード、ルールを再び開き、各フィールドをチケット要件と比較します。対象の正確なテーブル、フィールド名、状態値、ロール、フィルター条件です。次に、同じ事実を別の側面から証明する 2 つ目のビューを確認します。たとえばフォームの横にあるリスト、通知定義の横にあるメール ログ、管理者アカウントの横にあるなりすまし中のユーザーです。周辺も確認してください。新しいフィルターが別のチームのレコードを隠してはいけません。グループに追加したロールはそのグループの全メンバーに届きます。同じレコードを更新するビジネス ルールは、トランザクションが失敗するまでループする可能性があります。変更前後の値を、日付と変更を行ったユーザーとともに記録してください。監査担当者はチケットが閉じた後も長く、誰が設定を変更し、なぜ変更したのかを尋ねるからです。2 つのビューが食い違う場合は、1 つのブラウザーに偶然表示されたものよりも、保存済みレコードとサーバー上で評価されるアクセス ルールを信頼し、その後、誤ったビューへ供給しているレイヤーを修正してください。最後に、新規ログイン、新しいブラウザー セッション、次のインポート実行のどれがあなたの変更を保持するかを問い、タスクがそれに依存する場合はその永続性を明示的に証明してください。その再現性こそが、偶然うまくいったセッションと健全な設定を分けるものです。
-
-## 実際の仕組み
-
-決済環境を CSDM ドメインにマッピングし、ビジネス サービス 1 件のコンポーネントへの追跡を証明してください。
-
-1. 現在のサービスを一覧化し、各クラスがどの CSDM ドメインに属するかを記入します。
-2. CI が使う欠けた場所や会社などの基盤ギャップを特定します。
-3. ビジネス サービスとコンポーネントの間に欠けたサービス インスタンス レイヤーをモデリングします。
-4. ビジネス サービスからサーバー CI へクエリでチェーンをたどり、戻ります。
-5. ドメイン ギャップと是正順序を CMDB ロードマップ チケットに記録します。
+代わりに各配備環境（*SAP ERP Production EU*、*SAP ERP UAT*など）を**Application Service**（service instance）としてモデル化します。Application Serviceは下方向に稼働環境のserver、database、load balancerへ結び、上方向は`Consumes::Consumed by`でBusiness Applicationへつないでポートフォリオに示します。さらに`Depends on::Used by`でBusiness Service Offeringへ結び、Service PortalやIncidentフォーム上の利用サービスへつなげます。
 
 ```text
-Chain proof: Business service -> Service offering -> Service instance -> Application service -> Server CI
-Foundation check: locations and companies present for scored CIs
-Gaps recorded: design domain empty, instance layer missing
-Next: model instances before activating consumption reporting
+期待されるエンドツーエンドの追跡経路:
+Business Service -> Business Service Offering -> Application Service (Instance) -> Server / DB CI
+                                                         ^
+                                         Consumes / Operationalized from
+                                                         |
+                                               Business Application (Design)
 ```
 
-チェーン項目は 1 行での準拠テストです。各矢印はモデルが期待する関係であり、任意の矢印での途切れは、汎用的なモデル負債ラベルではなく是正項目を正確に名指します。
+この経路を両方向に追うとテーブル分離の意味が分かります。03:00に`pay-db-01`が重大アラートを出すと、Event ManagementとDependency Viewは上へたどって該当**Production Application Service**を示し、UATではなく本番が劣化したと担当者に知らせます。次に**Business Service Offering**（*Online Customer Checkout (Gold Tier)*）へたどり、停止の重大度とSLA違反リスクを評価し、Business Application所有者へ信頼性傾向を返します。一方、OSホストのパッチ作業はDynamic CI Group経由で**Technical Service Offering**（*Linux Platform Support*）へまとめられ、業務影響経路を壊しません。
 
-| モデル レイヤー | 例を保持する | スキップしたレイヤーの症状 |
-|---|---|---|
-| 基盤 | 場所、会社、人物 | 文脈フィールドを持たない CI |
-| 設計と構築ドメイン | 計画されたサービスと構築済みサービス | 意図から実行部品への追跡なし |
-| サービス提供 | 技術サービスとインスタンス | コンポーネントがどのサービスにも属さない |
-| サービス消費 | ビジネス サービスとオファリング | コンポーネントなしに浮遊するレポート |
+## CSDM Data Foundationsで準拠を検証する
 
-## よくある落とし穴
+アーキテクチャ図だけでCSDM準拠を承認しないでください。**CMDB and CSDM Data Foundations Dashboards**を確認し、稼働中テーブルの準拠指標を継続的に調べます。ServiceNowの成熟度順で修復します。
 
-- **準拠して見えるようテーブル名を変更すること。** 配置は意味です。ドメインとクラスを正直にモデリングしてください。
-- **基盤データを省略すること。** 製品は文脈フィールドを読みます。薄い基盤は下流機能を壊します。
-- **インスタンス チェーンを持たないビジネス サービス。** 消費レポートは追跡できません。中央レイヤーをモデリングしてください。
-- **評価なしに準拠を宣言すること。** 基盤ダッシュボードを実行し、ギャップを公開してください。
-- **クラスをアルファベット順に是正すること。** 基盤を最初に、アクティブ化済み製品向け獲得価値によって順序付けてください。
+1. **Foundationを先に**: User、Group（active managerとgroup type）、Location、Company、Product Modelを整え、各CIが有効な所有参照を持つようにします。
+2. **Crawl（Core CMDB + Application Services）**: hardware、database、applicationを標準CMDBクラスへ分類し、重要な本番負荷のApplication Serviceを作成します。基盤CIとBusiness Applicationの双方へ結びます。
+3. **Walk（Technical Services）**: Technical Service、Technical Service Offering、Dynamic CI Groupを用意し、インフラ担当者に所有の可視性、自動Incident振り分け、サーバー/DB群のメンテナンス統制を与えます。
+4. **Run / Fly（Business Consumption & Portfolio）**: Business ServiceとOfferingを定義し、Catalog ItemとSLAをOfferingへ結びます。Business Capabilityを上位に接続し、経営ポートフォリオとvalue stream分析を実現します。
 
-## 試験のポイント
+CMDBとService Ownerが定期的に指標を確認します。Business ApplicationにApplication Serviceがない、CIにsupport groupがないなどの関係指標の問題を、静かに蓄積させず追跡可能なbacklog sprintへ入れます。
 
-- CI データを CSDM ドメインとクラスを一緒に配置します。
-- それを読む製品機能の前に基盤データを構築します。
-- 設計と消費を接続するようサービス インスタンスをモデリングします。
-- 追跡クエリと基盤評価で準拠を証明します。
+:::warning CSDM準拠を装うためにテーブル名を変更しない
+独自テーブルのラベルを「Application Service」に変えたり、概念設計レコードを`cmdb_ci_service`へ流用したりしても、ServiceNow製品は階層を認識しません。標準ワークフロー、Event Management、Change Impact Calculation、Portfolio dashboardは正規テーブル（`cmdb_ci_business_app`、`cmdb_ci_service_auto`、`cmdb_ci_service`、`service_offering`）と関係タイプ（`Depends on::Used by`、`Consumes::Consumed by`）を参照します。誤分類済みレコードはクラスごとに所定テーブルへ移行します。
+:::
 
-## まとめ
+:::predict 監査上の欠落を予測してください。Linux server CIを5,000件登録し、Business Serviceを20件作成しましたが、Foundation support groupとApplication Serviceは省略しました。すぐに失われるCSDM機能を2つ挙げてください。
+**1. 自動Incident/Changeルーティングと所有権が失敗します。** Foundationのsupport group、location、ownerがありません。**2. サービス影響を端から端まで追跡できません。** Application Service / service instance層がないため、Linux serverからBusiness Service/Offeringへつながりません。
+:::
 
-- CSDM 追跡可能性修復が最初に行います。何も変更する前に現在の状態を読み取ってください。
-- **CSDM は管理者が従うべき標準モデルです**: Common Service Data Model は、製品とアプリケーションを設定するときに ServiceNow 管理者が使うべき標準化されたデータ モデルです。
-- **ドメインは目的によってモデルを整理します**: CSDM は、管理者が CMDB 内で構成アイテムとその関係を構造化するための標準化データ モデルを提供し、設計と計画、構築と統合、サービス提供、サービス消費などのデータ ドメインに整理され、下に基盤データがあります。
-- **サービス インスタンスは設計と消費を接続します**: アプリケーション サービスとサービス インスタンスは、設計されたサービスとそれを実行する技術コンポーネントを橋渡しするため、消費レポートはビジネス サービスをサーバーまで下って再び上に戻ってたどれます。
-- **準拠は宣言ではなくクエリで証明されます**: CSDM ダッシュボードとデータ基盤評価は、CMDB 設定を評価し、重要データを検証し、標準ツールでリスクを強調します。
-- アクセスが関わる場合は、影響を受けるユーザーとして新規に確認し、最終状態を証明してください。
+:::exam-lens CSA CSDMの確認点
+- **CSDMは規範的データモデルの枠組み**であり、有料プラグインや独立アプリではありません。ServiceNow製品はCMDBが正規テーブルと関係タイプに沿う前提です。
+- **Foundation**（User、Group、Location、Company）は全ドメインの基盤です。Crawl/Walk/Run導入前に整えます。
+- **Business Application**（`cmdb_ci_business_app`、設計/ポートフォリオ、非運用）と**Application Service**（PROD/DEV等の稼働環境、Incident/Change対象）と**Business Service Offering**（利用者とSLA層）を区別します。
+- **Technical Service Offering**配下で**Dynamic CI Group**を使って大規模インフラを動的に管理し、**CSDM Data Foundations Dashboard**で進捗を検証します。
+:::

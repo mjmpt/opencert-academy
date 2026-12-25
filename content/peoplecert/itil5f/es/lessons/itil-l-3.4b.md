@@ -81,7 +81,7 @@ En una operación en vivo saludable, cada solución temporal activa tres accione
 2. **Cuantificar el coste laboral oculto**: Registre cuántas horas de supervisor y retrasos de despacho consumió la solución alternativa durante la semana para que los propietarios de producto prioricen con rigor la fusión de colas frente a nuevas funciones.
 3. **Verificar el cierre definitivo en uso vivo**: Cuando ingeniería fusione ambas colas de despacho, audite la siguiente alerta de lluvias intensas para confirmar que los duplicados caen a cero, compruebe con las cuadrillas un enrutamiento único exacto y retire formalmente la hoja manual de las listas de turno.
 
-### Diferenciar opciones similares del examen en itil-3.4b
+### Diferenciar opciones similares del examen en itil-3.4
 
 Las preguntas sobre Operar, Entregar y Soportar evalúan si usted separa la salud técnica del traspaso de resultados y de la recuperación humana:
 - Asigne salud de infraestructura, capacidad, parcheo y supervisión de seguridad a **Operar**, traspaso exacto y puntual de resultados al consumidor a **Entregar**, y restablecimiento/guía de personas afectadas a **Soportar**.

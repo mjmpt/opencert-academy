@@ -131,7 +131,7 @@ Registro operativo de cocreación de inscripciones (control de la semana 1):
 
 Tras cerrar la inscripción, ambos equipos celebran una retrospectiva de 30 minutos en un plazo de cinco días laborables mientras los hechos están frescos, fijando las comprobaciones previas y plantillas validadas en el manual anual estándar.
 
-### Diferenciar opciones similares del examen en itil-1.4b
+### Diferenciar opciones similares del examen en itil-1.4
 
 Los escenarios sobre cocreación práctica suelen tentar a los candidatos con ajustes técnicos rápidos o metas internas más estrictas de tickets. Aplique tres pruebas para escoger la mejor opción:
 - Descarte opciones donde el proveedor de TI optimice únicamente velocidad de servidor o SLA de cierre de tickets sin abordar calidad de datos del consumidor, aprobaciones o claridad de confirmación.

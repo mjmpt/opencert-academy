@@ -81,7 +81,7 @@ Utilizando el registro de compensaciones anterior, el Propietario del Servicio d
 
 Cuando un único directivo actúa desde el rol de Patrocinador sin revisar impactos sobre Cliente y Usuario, los objetivos de coste se vuelven directrices frágiles. En el caso universitario, el Vicerrectorado Adjunto ve un ahorro del 12 % en una diapositiva trimestral, mientras los Clientes de facultad ven retrasarse plazos de becas y los Usuarios de doctorado eluden por completo la gobernanza del campus. Entretanto, el Socio en la nube invoca el preaviso de 45 días sobre compromisos mínimos, convirtiendo un recorte nocturno descoordinado en una disputa contractual. Registrar las cuatro perspectivas en un documento compartido de compromisos antes de ejecutar cambios de cuota o nivel mantiene sincronizados la disciplina financiera, la continuidad investigadora y los deberes con el socio bajo el Propietario del servicio.
 
-### Diferenciar opciones similares del examen en itil-1.5b
+### Diferenciar opciones similares del examen en itil-1.5
 
 Cuando los escenarios evalúan roles de partes interesadas en cadenas complejas de financiación y entrega, aplique tres comprobaciones rápidas:
 - Separe **Usuario** (realiza tareas diarias), **Cliente** (define requisitos y paga desde presupuesto departamental) y **Patrocinador** (autoriza la inversión global y dirección estratégica).

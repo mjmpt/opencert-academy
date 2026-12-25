@@ -81,7 +81,7 @@ Registre des arbitrages entre parties prenantes (changement de quota de stockage
 
 Lorsqu'un dirigeant porte seul la casquette Sponsor sans vérifier les impacts Client et Utilisateur, les objectifs d'économie deviennent des directives fragiles. Dans le cas universitaire, le vice-président délégué voit une baisse de 12 % sur une diapositive trimestrielle, pendant que les Clients facultaires voient glisser leurs échéances de bourses et que les Utilisateurs doctorants contournent toute gouvernance du campus. Parallèlement, le Partenaire cloud invoque le préavis de 45 jours sur engagements minimums, transformant une coupure nocturne non coordonnée en différend contractuel. Rassembler les quatre angles dans un relevé partagé d'arbitrage avant d'exécuter un changement de palier ou de quota maintient alignés rigueur financière, continuité scientifique et engagements partenaires sous le Propriétaire de service.
 
-### Différencier des options d'examen proches sur itil-1.5b
+### Différencier des options d'examen proches sur itil-1.5
 
 Lorsque les scénarios examinent les rôles des parties prenantes à travers des chaînes complexes de financement et de livraison, appliquez trois vérifications rapides :
 - Distinguez **Utilisateur** (accomplit les tâches quotidiennes), **Client** (définit les besoins et paie sur budget départemental) et **Sponsor** (autorise l'investissement global et le cap stratégique).

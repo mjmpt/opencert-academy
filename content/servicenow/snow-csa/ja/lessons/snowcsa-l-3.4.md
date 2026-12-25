@@ -78,13 +78,13 @@ CSA の問題やレビュー会議では、次の 3 つのレポーティング�
 4. **共有 Report Source を固定する**: 検証済みの Report Source（`Incident.Active High Priority`）を DEV で公開し更新セットで昇格させ、全マネージャーが同一定義を参照するようにします。
 
 ```text
-Documented Report Contract:
-  Question:   How many P1 incidents opened last month, broken down by Assignment group?
+記録するReportの要件:
+  Question:   先月に作成されたP1 Incidentは何件か。Assignment group別に集計する。
   Table:      incident
   Conditions: Opened on Last month AND Priority is 1 (Critical)
-  Type:       Horizontal Bar grouped by Assignment group
-  Audit:      Matched exact row count against incident.list with identical filter.
-  Visibility: Impersonated a non-admin Duty Manager and regional analyst in TEST to confirm report_view ACLs enforce row scope cleanly.
+  Type:       Assignment group別のHorizontal Bar
+  Audit:      同一filterのincident.listと行数が一致することを確認。
+  Visibility: TESTで非admin Duty Managerとregional analystをImpersonateし、report_view ACLが表示する行の範囲を正しく制限することを確認。
 ```
 
 :::predict 確認する前に診断してください: まったく同じ瞬間に、同じ共有レポートで `admin` には `42` 件、地域マネージャーには `18` 件のインシデントが表示されるのはなぜでしょうか。

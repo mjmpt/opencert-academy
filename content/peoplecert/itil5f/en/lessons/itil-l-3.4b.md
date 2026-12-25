@@ -81,7 +81,7 @@ In healthy live operations, every temporary workaround triggers three follow-thr
 2. **Quantify the hidden labor cost**: Record how many supervisor hours and delayed dispatches the workaround consumed across the week so product owners prioritize the permanent queue merge accurately against feature requests.
 3. **Verify permanent closure in live use**: Once engineering merges the two dispatch queues, audit the next heavy-rain alert surge to confirm duplicate dispatches drop to zero, check that field crews report accurate single-job routing, and formally retire the manual spreadsheet workaround from supervisor shift checklists.
 
-### Differentiating similar exam options on itil-3.4b
+### Differentiating similar exam options on itil-3.4
 
 Exam questions on Operate, Deliver, and Support test whether you separate technical health from outcome handover and human recovery:
 - Assign infrastructure health, capacity, patching, and security monitoring to **Operate**, timely accurate outcome handover to **Deliver**, and restoring/guiding affected people to **Support**.

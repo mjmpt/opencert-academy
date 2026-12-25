@@ -92,24 +92,31 @@ Work through this Catalyst switch triage directly on `SW1#`: inspect port status
     "show interfaces Gi1/0/5": "GigabitEthernet1/0/5 is up, line protocol is up (connected)\n  Half-duplex, 100Mb/s, media type is 10/100/1000BaseTX\n  5 minute input rate 412000 bits/sec, 380 packets/sec\n     14 runts, 0 giants, 0 throttles\n     1867 input errors, 1867 CRC, 0 frame, 0 overrun, 0 ignored\n     0 output errors, 3411 collisions, 0 interface resets\n     812 late collision, 0 deferred",
     "show int Gi1/0/5": "GigabitEthernet1/0/5 is up, line protocol is up (connected)\n  Half-duplex, 100Mb/s, media type is 10/100/1000BaseTX\n  5 minute input rate 412000 bits/sec, 380 packets/sec\n     14 runts, 0 giants, 0 throttles\n     1867 input errors, 1867 CRC, 0 frame, 0 overrun, 0 ignored\n     0 output errors, 3411 collisions, 0 interface resets\n     812 late collision, 0 deferred",
     "clear counters GigabitEthernet1/0/5": "Clear \"show interface\" counters on interface GigabitEthernet1/0/5 [confirm]\nCounters cleared on GigabitEthernet1/0/5.",
-    "clear counters Gi1/0/5": "Clear \"show interface\" counters on interface GigabitEthernet1/0/5 [confirm]\nCounters cleared on GigabitEthernet1/0/5."
+    "clear counters Gi1/0/5": "Clear \"show interface\" counters on interface GigabitEthernet1/0/5 [confirm]\nCounters cleared on GigabitEthernet1/0/5.",
+    "show int GigabitEthernet1/0/5": "GigabitEthernet1/0/5 is up, line protocol is up (connected)\n  Half-duplex, 100Mb/s, media type is 10/100/1000BaseTX\n  5 minute input rate 412000 bits/sec, 380 packets/sec\n     14 runts, 0 giants, 0 throttles\n     1867 input errors, 1867 CRC, 0 frame, 0 overrun, 0 ignored\n     0 output errors, 3411 collisions, 0 interface resets\n     812 late collision, 0 deferred"
   },
   "tasks": [
     {
       "prompt": "List switch port speed and duplex summary with show interfaces status",
-      "accept": ["^show\\s+int(erfaces)?\\s+status$"],
+      "accept": [
+        "^show\\s+int(erfaces)?\\s+status$"
+      ],
       "hint": "Run: show interfaces status",
       "success": "Spotted Gi1/0/5 running at a-half / a-100 while neighboring ports run a-full / a-1000."
     },
     {
       "prompt": "Inspect detailed error counters on GigabitEthernet1/0/5 (or Gi1/0/5)",
-      "accept": ["^show\\s+int(erfaces)?\\s+(GigabitEthernet|Gi)1/0/5$"],
+      "accept": [
+        "^show\\s+int(erfaces)?\\s+(GigabitEthernet|Gi)1/0/5$"
+      ],
       "hint": "Run: show interfaces Gi1/0/5",
       "success": "Confirmed 1867 CRC errors and 812 late collisions on a Half-duplex 100Mb/s port: classic duplex mismatch."
     },
     {
       "prompt": "Reset interface counters on Gi1/0/5 so you can verify zero live errors after matching duplex",
-      "accept": ["^clear\\s+counters\\s+(GigabitEthernet|Gi)1/0/5$"],
+      "accept": [
+        "^clear\\s+counters\\s+(GigabitEthernet|Gi)1/0/5$"
+      ],
       "hint": "Run: clear counters Gi1/0/5",
       "success": "Counters reset. After matching speed 100 and duplex full on Gi1/0/5 (or returning the printer to auto), re-read to confirm 0 new CRC/late collisions."
     }

@@ -142,7 +142,7 @@ Whenever two stakeholder groups pull in opposite directions using ITIL principle
 4. Publish pilot results openly to all affected parties (**Collaborate and promote visibility**) so surprises are shared early.
 5. Record the chosen trade-off, named owner, and objective review trigger in governance records so execution proceeds smoothly.
 
-### Differentiating similar exam options on itil-4.2b
+### Differentiating similar exam options on itil-4.2
 
 Questions on resolving guiding principle conflicts test balanced judgment against extremes:
 - Reject choices where one principle completely overrides valid risks raised by another (such as rushing full automation while ignoring excluded user groups or regulatory safety).

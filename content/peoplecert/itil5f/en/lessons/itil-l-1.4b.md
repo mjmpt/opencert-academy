@@ -131,7 +131,7 @@ Enrolment co-creation operating log (Week 1 check):
 
 After enrolment closes, both teams hold a 30-minute retrospective within five working days while memory is fresh, locking proven pre-checks and confirmation templates into the standard annual runbook.
 
-### Differentiating similar exam options on itil-1.4b
+### Differentiating similar exam options on itil-1.4
 
 Scenario questions on practicing value co-creation often tempt candidates with fast technical tuning or stricter internal ticket targets. Apply three tests to select the strongest option:
 - Reject choices where the IT provider optimizes server speed or ticket-closure SLAs alone without addressing consumer input quality, approvals, or confirmation clarity.

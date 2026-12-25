@@ -4,13 +4,29 @@ exam: itil5f
 lang: de
 title: "Die sieben Leitprinzipien"
 summary: "Erklären Sie die sieben Leitprinzipien und wie sie in Entscheidungen zusammenwirken."
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.2]
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["ITIL Guiding Principles", "make better decisions"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The guiding principles that inform practical decision-making", "The practices that enable digital product and service delivery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Review zur Automatisierung des Rechnungsabgleichs
+Ein zentraler Finanzservice will den Abgleich von Lieferantenrechnungen automatisieren. Im Kick-off beruft sich der Betrieb auf „Fokus auf Wert“ und drängt auf Tempo. Sachbearbeitende nennen „Einfach und praktikabel halten“, um manuelle Freigaben zu bewahren. Die interne Revision verlangt nachvollziehbare Belege. Einzelne Leitprinzipien als Parolen zu verwenden, blockiert Entscheidungen. Wirksames Management wendet alle **sieben Leitprinzipien** als zusammenwirkendes Set an.
+:::
 
-Ein gemeinsamer Finanzservice führt automatisierten Rechnungsabgleich ein. Ein Team zitiert das Prinzip des Fokus auf Wert, um einen schnelleren Prozess zu rechtfertigen, ein anderes beruft sich darauf, es einfach zu halten, um die alten manuellen Prüfungen zu verteidigen, und ein drittes warnt, dass Fortschritt sichtbar sein muss, bevor Prüferinnen und Prüfer Einsparungen akzeptieren. Die verantwortliche Person für den Service braucht alle sieben Prinzipien klar genannt, mit einer Anleitung, welches Prinzip in welcher Situation führt und wie Konflikte gelöst werden, ohne Prinzipien zu Parolen für Lieblingsprojekte zu machen.
-
-## Was Sie wissen müssen
+## Die sieben ITIL-Leitprinzipien in der Praxis
 
 ### Sieben Prinzipien steuern ohne zu skripten
 
@@ -36,9 +52,8 @@ Prinzipien sitzen über Governance und Practices als Entscheidungsanleitung. Gov
 
 Stufen Sie eine Prinzipienhandlung als Steuerung und nicht als Ausführung ein. Mit Rückmeldung pilotartig zu beginnen ist prinzipiengeleitete Governance der Arbeit, während der Pilotlauf selbst Aktivität der Wertschöpfungskette ist.
 
-Die Überprüfung braucht eine neue Beobachtung und keine Erinnerung an die eben vorgenommene Änderung. Öffnen Sie den Ticketdatensatz für die Prinzipienreihenfolge des Rechnungsabgleichs erneut und vergleichen Sie den Vorherwert, die vorgenommene Aktion und den Nachherwert in denselben Feldern. Prüfen Sie neben dem unmittelbaren Ergebnis auch die Beständigkeit: Eine Einstellung, die am falschen Ort gespeichert wurde, eine Rolle, die der falschen Gruppe erteilt wurde, oder ein Dokument, das aus dem falschen Service Datensatz verlinkt ist, können einen flüchtigen Blick bestehen und bei der nächsten Prüfung scheitern. Schauen Sie auch seitwärts auf Nachbarn. Wenn sich ein Lieferantendatensatz geändert hat, bestätigen Sie, dass der Datensatz des Servicekonsumenten weiterhin auf den gültigen Vertrag zeigt. Wenn sich eine Wertstromkarte geändert hat, bestätigen Sie, dass verantwortliche Person und aktuelle Schrittzahlen weiterhin zum Teamboard passen. Wenn ein Practice Guide aktualisiert wurde, bestätigen Sie, dass die lokale Verfahrensanweisung auf die neue Version zeigt und nicht auf eine heruntergeladene Kopie, für die niemand mehr verantwortlich ist. Notieren Sie die genaue Quelle, die Sie konsultiert haben, das Datum und das Feld, das den Erfolg belegt hat, sodass eine prüfende Person die Kontrolle wiederholen kann, ohne Sie erneut um eine Anmeldung zu bitten. Diese Gewohnheit verwandelt eine plausible Antwort in Belege, und Belege sind es, die Prüfungsoptionen belohnen, wenn zwei Wahlmöglichkeiten hilfreich klingen, aber nur eine zum angegebenen Ziel, zum Umfang und zur Randbedingung passt.
 
-## So funktioniert es in der Praxis
+## Prinzipien in Routinen des Arbeitsalltags verankern
 
 Wenden Sie alle sieben Prinzipien auf die Entscheidung zum Rechnungsabgleich an und schreiben Sie die Begründung der Reihenfolge.
 
@@ -50,12 +65,11 @@ Wenden Sie alle sieben Prinzipien auf die Entscheidung zum Rechnungsabgleich an 
 6. Halten Sie es einfach und praktisch und optimieren und automatisieren Sie dann nur die bewährten stabilen Schritte.
 
 ```text
-focus on value: trusted saved effort
-start where you are: current checks inventoried
-iterate: pilot one family, feedback first
-visibility: measures shared with audit and suppliers
-holistic: payment risk and month end included
-simple then automate: stable steps only
+Pilotprotokoll Rechnungsabgleich (7 Leitprinzipien angewendet):
+- Fokus auf Wert: kürzerer Zahlungszyklus und keine Audit-Ausnahmen als Ziel
+- Beginnen Sie, wo Sie sind: 19 Schritte beobachtet, 6 gesetzliche Prüfungen behalten, 7 überflüssige Freigaben gestrichen
+- Iteration und Sichtbarkeit: 1 Lieferantenkategorie 14 Tage pilotiert, tägliches Ausnahmenprotokoll offen für Revision
+- Ganzheitlich und optimieren: PDF-Eingang standardisiert, bevor RPA-Regeln konfiguriert wurden
 ```
 
 Die Begründung zeigt Reihenfolge statt Parolenhandel. Der Fokus auf Wert kann Kontrollbedürfnisse nicht auslöschen, sodass der Pilot innerhalb der Prüfungssichtbarkeit läuft. Automatisierung wartet, bis der vereinfachte Prozess sich als stabil bewährt. Diese Reihenfolge respektiert jedes Prinzip und gibt der Iteration die Führungsrolle während der Unsicherheit der Einführung.
@@ -70,26 +84,36 @@ Die Begründung zeigt Reihenfolge statt Parolenhandel. Der Fokus auf Wert kann K
 | Halten Sie es einfach und praktisch | Unnötige Schritte entfernen | Stabile Arbeit automatisieren |
 | Optimieren und automatisieren Sie | Bewährte Schritte automatisieren | Rückmeldung nach der Änderung |
 
-## Häufige Fehler
+### Gesetzliche Prüfungen von alten Freigaben trennen
 
-- **Parolen ohne Verhalten auswendig lernen.** Prüfungsszenarien testen beobachtbare Handlung und nicht das Aufsagen.
-- **Ein Prinzip alles andere blockieren lassen.** Prinzipien wirken zusammen, sodass Reihenfolge in der Regel Absolutismus schlägt.
-- **Vor dem Vereinfachen automatisieren.** Automatisierung eines unordentlichen Prozesses bewahrt die Unordnung bei höherer Geschwindigkeit.
-- **Pilotergebnisse verbergen.** Sichtbarkeit ist es, die Prüferinnen und Prüfern und Partnern Vertrauen in Iteration erlaubt.
-- **Den Ausgangspunkt ignorieren.** Aktuelle Kontrollen können aus rechtlichen Gründen existieren, die die Gestaltung einhalten muss.
+Im Rechnungsabgleich darf die Vereinfachung keine Steuerprüfung entfernen, die gesetzlich vorgeschrieben ist. Das Team erfasst zuerst die 19 aktuellen Prozessschritte und kennzeichnet die 6 erforderlichen Prüfungen getrennt von den 7 überflüssigen Freigaben. Die Revision sieht das tägliche Ausnahmenprotokoll des 14-tägigen Pilots. Erst wenn Lieferanteneingang und Ausnahmebehandlung stabil sind, werden passende Regeln automatisiert. So bleiben Kontrollen erhalten, während unnötige Arbeit verschwindet.
 
-## Prüfungsschwerpunkt
+### Ähnliche Prüfungsoptionen zu itil-4.2 unterscheiden
 
 - Sagen Sie die sieben Prinzipien genau auf und verbinden Sie mit jedem Namen ein Verhalten.
 - Führen Sie mit dem Prinzip, das zum dominierenden Risiko passt, und wenden Sie dann den Rest als Prüfungen an.
 - Reihen Sie Vereinfachung vor Automatisierung in Effizienz Szenarien.
 - Nutzen Sie Sichtbarkeit und Rückmeldung, um Prinzipienkonflikte zu lösen.
 
-## Zusammenfassung
+### Prinzipien in der richtigen Reihenfolge anwenden
 
-- Beginnen Sie bei der Prinzipienreihenfolge des Rechnungsabgleichs mit dem angegebenen Ergebnis, benennen Sie die verantwortliche Person und prüfen Sie den Datensatz, der das Ergebnis belegt.
-- **Sieben Prinzipien steuern ohne zu skripten**: Die sieben Leitprinzipien lauten: Fokus auf Wert, beginnen Sie, wo Sie sind, iterativer Fortschritt mit Rückmeldung, kollaborieren Sie und fördern Sie Sichtbarkeit, denken und arbeiten Sie ganzheitlich, halten Sie es einfach und praktisch und optimieren und automatisieren Sie.
-- **Prinzipien wirken als Satz zusammen**: Echte Entscheidungen ehren selten ein Prinzip isoliert.
-- **Prinzipien werden durch Routinen zu Gewohnheiten**: Leitprinzipien verändern als Poster wenig.
-- **Prinzipien verbinden sich mit dem Wertsystem**: Prinzipien sitzen über Governance und Practices als Entscheidungsanleitung.
-- Schließen Sie das Ticket erst, wenn eine neue Prüfung zum Ziel passt und die Belege im Datensatz stehen.
+Im Rechnungsabgleich darf „Fokus auf Wert“ nicht als Vorwand dienen, sofort Automatisierung auszurollen. „Beginnen, wo Sie sind“ verlangt, erst die bestehenden Rechnungsprüfungen, Ausnahmequote und Kenntnisse der Sachbearbeitung zu beobachten. „Einfach und praktikabel halten“ unterscheidet gesetzliche Prüfungen von historisch gewachsenen Unterschriften. Danach werden mit „Optimieren und automatisieren“ nur stabile, gut verstandene Schritte automatisiert. Ein Pilot mit einer risikoarmen Lieferantenkategorie erprobt die Änderung in kleinen Schritten. Finanzabteilung, interne Revision und Lieferanten sehen wöchentlich Fehler- und Genauigkeitsbelege. So arbeiten „Iterativer Fortschritt mit Rückmeldung“, „Kollaborieren und Sichtbarkeit fördern“ und „Ganzheitlich denken und arbeiten“ gemeinsam.
+
+Nach 14 Tagen prüft das Team nicht nur eingesparte Minuten, sondern auch Ausnahmen, Zahlungszyklus, Audit-Ergebnisse und die Arbeit der Beschäftigten. Sauber eingehende Standardrechnungen können automatisch abgeglichen werden. Steuerabweichungen bleiben bei geschulten Sachbearbeitenden. Dieses Ergebnis ist belastbarer als eine hohe Anzahl automatisierter Rechnungen bei verborgenem Nacharbeitsaufwand.
+
+:::predict Vorhersage vor der Prüfung: Eine IT-Leitung will RPA sofort auf einen manuellen Rechnungsprozess mit 19 Schritten, 35 Prozent Nacharbeit und drei überflüssigen Freigaben anwenden. Welche zwei Leitprinzipien zeigen, dass die Reihenfolge falsch ist?
+**Einfach und praktikabel halten** sowie **Optimieren und automatisieren**. Zuerst muss der Prozess vereinfacht und stabilisiert werden. Die überflüssigen Freigaben und Ursachen der Nacharbeit werden beseitigt, bevor der passende Ablauf automatisiert wird. RPA auf einem kaputten Prozess produziert Fehler nur schneller.
+:::
+
+:::warning Häufige Fehler bei Leitprinzipien
+- Leitprinzipien als konkurrierende Parolen behandeln, statt die übrigen als Schutzplanken einzusetzen.
+- Unübersichtliche Abläufe automatisieren, bevor notwendige Schritte vereinfacht und stabilisiert sind.
+- Bestehende Kontrollen verwerfen, ohne zu prüfen, ob sie gesetzliche oder steuerliche Pflichten schützen.
+- Prinzipien als Ausführungsskripte behandeln: Sie lenken Entscheidungen; Wertschöpfungskette und Practices führen Arbeit aus.
+:::
+
+:::exam-lens ITIL Foundation (Version 5), Prüfpunkte zum Lernziel itil-4.2
+- Erkennen Sie alle sieben Leitprinzipien am exakten Namen und verbinden Sie jedes mit beobachtbarem Verhalten.
+- Vereinfachen und optimieren Sie, bevor Sie automatisieren.
+- Bevorzugen Sie mehrere zusammenwirkende Prinzipien als Schutzplanken statt eines einzelnen Prinzips als Ausrede.
+:::

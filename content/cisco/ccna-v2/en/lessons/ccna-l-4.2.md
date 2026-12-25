@@ -15,6 +15,18 @@ sources:
     title: "RFC 4251, The Secure Shell (SSH) Protocol Architecture (IETF)"
     checked: 2026-11-25
     expect: ["SSH"]
+  - url: https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/17-13/configuration_guide/sec/b_1713_sec_9200_cg/configuring_sftp.html
+    title: "Security Configuration Guide, Cisco IOS XE 17.13.x (Catalyst 9200 Switches), Configuring SSH File Transfer Protocol [Cisco Catalyst 9200 Series Switches]"
+    checked: 2026-12-25
+    expect: ["SSH File Transfer Protocol", "SFTP client"]
+  - url: https://man.openbsd.org/scp.1
+    title: "scp(1), OpenBSD manual pages"
+    checked: 2026-12-25
+    expect: ["legacy SCP protocol", "Since OpenSSH 9.0"]
+  - url: https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/17-15/configuration_guide/sys_mgmt/b_1715_sys_mgmt_9200_cg/secure_copy.html
+    title: "System Management Configuration Guide, Cisco IOS XE 17.15.x (Catalyst 9200 Switches), Secure Copy [Cisco Catalyst 9200 Series Switches]"
+    checked: 2026-12-25
+    expect: ["privilege level of 15"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -43,7 +55,7 @@ An internal security audit discovers that nightly router configuration backups (
 
 ## Configuring Cisco IOS XE as SCP/SFTP Client vs SCP Server
 
-Both directions require working **SSHv2** (`hostname`, `ip domain name`, RSA keys, `ip ssh version 2`) and a **privilege 15** user account. On multi-homed routers or switches with redundant uplinks, bind **`ip ssh source-interface Loopback0`** so outbound SCP and SFTP client connections originate from a predictable management IP that matches firewall and bastion allowlists. When an SSH client connects for the first time, record the switch's public key fingerprint (`show ip ssh` or `show ip ssh pubkey-hash`) inside your inventory system; if an engineer later sees a host-key mismatch warning during a routine backup, halt the transfer and investigate potential man-in-the-middle interception or an unscheduled device replacement.
+For IOS XE outbound transfers, enable **SSHv2** (`hostname`, `ip domain name`, RSA keys, `ip ssh version 2`) and use an account authorized for the requested file operation. On Catalyst 9200 running IOS XE 17.13, the documented SFTP feature is a **client** feature: configure **`ip ssh source-interface Loopback0`** to set the source interface for the SFTP connection. This does not enable an SFTP server on the switch. Treat the inbound SCP server separately: it requires **AAA authentication and exec authorization**, and the account must have **privilege level 15**. For host identity, compare the SSH host key presented on first connection with a value recorded in a trusted inventory through an independent, approved process. If the key changes unexpectedly, stop the transfer and investigate before accepting the new key.
 
 Also note why legacy FTP fails in restricted enterprise topologies even beyond its cleartext credentials: FTP separates its control channel (`TCP 21`) from a second data channel (`TCP 20` active or dynamic high ports in passive mode), which frequently triggers stateful firewall blocks across WAN tunnels. Both **SCP** and **SFTP** multiplex authentication, control, and payload inside a single **`TCP 22`** SSH stream, making firewall rule maintenance trivial. Choose **SFTP** when automated tools or operators need interactive directory browsing (`ls`, `mkdir`, `rm`) or resumable partial transfers; choose **SCP** for fast single-file pushes and pulls from scripts or CLI.
 
@@ -70,10 +82,10 @@ aaa authorization exec default local
 ip scp server enable
 ```
 
-From an admin workstation (always verify the device's SSH host key fingerprint via `show ip ssh` on first connect; a sudden unexpected host-key change signals potential MITM interception):
+From an admin workstation, connect to a server that supports only the legacy SCP protocol with `-O`. Since OpenSSH 9.0, `scp` uses SFTP by default; `-O` selects the legacy SCP protocol for an SCP-only server. Before transfer, verify the server's SSH host key against the trusted inventory. Stop if it does not match:
 
 ```bash
-scp cat9k_iosxe.17.12.bin netops@10.0.0.11:flash:cat9k_iosxe.17.12.bin
+scp -O cat9k_iosxe.17.12.bin netops@10.0.0.11:flash:cat9k_iosxe.17.12.bin
 ```
 
 ### 3. Automated backups on every save with IOS `archive`

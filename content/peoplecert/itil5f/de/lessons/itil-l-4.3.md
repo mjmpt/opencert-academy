@@ -1,98 +1,112 @@
 ---
 id: itil-l-4.3
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.3]
 lang: de
 title: "Governance und ihre ermöglichenden Aktivitäten"
-summary: "Erklären Sie Governance, ihren Zweck und die Aktivitäten, die sie ermöglichen."
+summary: "Governance, ihren Zweck und die Aktivitäten erklären, die sie ermöglichen."
+origin: ai-draft
+sources:
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["Alignment between governance, practices and continual improvement", "Holistic thinking across people, technology and partners"]
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["ITIL Value System", "value chain activities"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Complianceprüfung bei einem regionalen Energieversorger
+Eine interne Prüfung deckt zwei Jahre unkoordinierter Entscheidungen auf: Regionalleitungen schlossen eigenständig Lieferantenverträge, gewährten Ausnahmen von der Aufbewahrungsfrist für Kundendaten und genehmigten riskante Abrechnungsänderungen am Wochenende, ohne zentrale Stelle zu informieren. Alle Teams wollten sinnvoll handeln. Trotzdem kann der Vorstand den Aufsichtsbehörden nicht belegen, wer das Gesamtrisiko übernommen hat. Die Governance muss klare Richtung, nachvollziehbare Entscheidungsschwellen und aktive Assurance wiederherstellen, ohne jedes alltägliche Ticket vor einen Vorstandsausschuss zu bringen.
+:::
 
-Ein Energiehändler entdeckt, dass regionale Teams zwei Jahre lang ihre eigenen Lieferantenverträge, Ausnahmen bei der Datenaufbewahrung und Änderungen am Wochenende an Systemen genehmigt haben. Jede Entscheidung ergab lokal Sinn, dennoch kann die Organisation nicht beantworten, wer das Gesamtrisiko akzeptierte oder ob Aufsichtsbehörden eine stimmige Position sehen werden. Der Vorstand bittet um Governance, die steuert und beaufsichtigt, ohne jede operative Wahl zu einem Ausschusspunkt zu machen, und um die ermöglichenden Aktivitäten, die Steuerung echt halten: Politiken, Entscheidungsrechte, Leistungsprüfung und Prüfungsbelege.
+## Bewerten, ausrichten und überwachen: Aufgabe der Governance
 
-## Was Sie wissen müssen
+**Governance** ist das System, mit dem eine Organisation **gelenkt und kontrolliert** wird. Im ITIL Value System erfüllt sie drei Kernaufgaben:
 
-### Governance steuert, beaufsichtigt und verantwortet
+- **Evaluate (bewerten):** Bedürfnisse der Stakeholder, regulatorische Pflichten, Strategie und aktuelle Belege zu Leistung und Risiko prüfen.
+- **Direct (ausrichten):** Verantwortung zuweisen, Policies festlegen, die Risikobereitschaft bestimmen und klare **Entscheidungsrechte und Schwellenwerte** definieren.
+- **Monitor (überwachen):** Compliance, Ergebnisse und Ausnahmetrends verfolgen, um zu prüfen, ob die Policies in der Praxis wirken.
 
-Governance (governance) ist die Art, wie eine Organisation ihre Aktivitäten steuert und kontrolliert. Sie setzt eine an der Strategie ausgerichtete Richtung, definiert Entscheidungsrechte und Grenzen, beaufsichtigt Leistung und Risiko und sichert Verantwortung. Governance betreibt den täglichen Betrieb nicht, und Aufsicht mit Ausführung zu verwechseln verlangsamt beides. Das Versagen des Einzelhändlers ist genau ein Governanceversagen, weil die lokale Ausführung fröhlich weiterging, während die Gesamtrichtung und Verantwortung verschwanden.
+Governance **führt nicht den täglichen Betrieb aus**. Wenn ein Governancegremium Routine-Tickets mikromanagt oder jede kleine Standardänderung genehmigt, wachsen Warteschlangen. Teams umgehen dann womöglich die offiziellen Kanäle. Verschwindet Governance dagegen, häufen lokale Teams Risiken für das Gesamtunternehmen an, ohne dass jemand sie sieht.
 
-Stufen Sie Richtung, Grenzen und Assurance auf Vorstandsebene als Governance ein. Stufen Sie das Durchführen einer Änderung oder das Schließen eines Tickets als Ausführung innerhalb von Governance Grenzen ein.
+Beide Extreme schaden dem Energieversorger. In den letzten zwei Jahren fehlten klare Schwellen für **Direct**. So konnten Regionalleitungen ungeprüfte Lieferantenverträge unterschreiben und Regeln zur Aufbewahrung von Kundendaten lokal aussetzen. Dadurch entstand regulatorisches Risiko, das der Vorstand nicht einmal vollständig erfassen konnte. Würde der Vorstand nun jeden routinemäßigen Einkauf über **500 $** oder jeden Standard-Patch an einer Firewall selbst genehmigen, entstünde eine mehrwöchige Warteschlange. Teams könnten Rechnungen aufteilen oder Änderungen außerhalb des Systems organisieren.
 
-### Ermöglichende Aktivitäten machen Governance nutzbar
+Wirksames **Evaluate, Direct und Monitor** hält strategische Richtung und Risikogrenzen auf Leitungsebene klar. Innerhalb vorher vereinbarter Leitplanken können Betriebsteams zügig arbeiten.
 
-Governance wirkt durch ermöglichende Aktivitäten: Strukturen und Entscheidungsrechte definieren, Politiken setzen, planen und priorisieren, Leistung überwachen, Risiko managen und Compliancebelege sichern. Jede Aktivität braucht eine verantwortliche Person und einen Rhythmus. Priorisierung verbindet Strategie mit begrenzter Kapazität. Monitoring verbindet Ergebnisse mit Korrekturen. Risiko und Compliance Aktivitäten verbinden Appetit mit Entscheidungen, die sich Grenzen nähern.
+## Policies mit Aktivitäten und Schwellen in den Betrieb bringen
 
-Achten Sie in einem Szenario auf die fehlende ermöglichende Aktivität. Ungenehmigte Verträge zeigen auf Entscheidungsrechte. Überraschende Befunde zeigen auf Monitoring oder Beleglücken.
+Policies steuern den Alltag nur dann, wenn sie durch konkrete **ermöglichende Aktivitäten** und **numerische oder risikobasierte Schwellen** gestützt werden. Jede Person im Team sollte sie nennen können, ohne erst einen Ausschuss anzurufen.
 
-### Schwellen machen Governance operativ
+| Ermöglichende Governanceaktivität | Beantwortete Praxisfrage | Kontrolle beim Energieversorger | Warnsignal bei Fehlen |
+|---|---|---|---|
+| **Entscheidungsrechte und Strukturen** | Wer entscheidet regional, zentral und auf Vorstandsebene? | Regionen genehmigen Standardänderungen, die Zentrale Abrechnungsschemata, der Vorstand regulatorische Risiken | Genehmigungen sind nicht nachvollziehbar, Verträge widersprechen einander |
+| **Policies und Risikoschwellen** | Wo endet lokale Freiheit und wann beginnt die Eskalation? | Ausgabenlimits, Aufbewahrungsgrenzen, Fehlerbudget und Risikoschwelle für Wochenendänderungen | Allgemeine Blockaden oder unsichtbares lokales Risiko |
+| **Planung und Priorisierung** | Welche Anforderungen erhalten knappe Mittel und Personal? | Portfolio wird nach regulatorischem und Kundenrisiko geordnet | Regionale Wunschprojekte verdrängen verpflichtende Compliancearbeit |
+| **Monitoring und Assurance** | Werden Grenzen eingehalten und entstehen die beabsichtigten Ergebnisse? | Gemeinsame monatliche Prüfung von Ergebnissen, Ausnahmen und Auditbelegen | Überraschungen bei einer Aufsichtsprüfung |
+| **Lernen aus Policies und Schwellen** | Sind Leitplanken noch realistisch? | Regelmäßige Prüfung bei wiederkehrenden Ausnahmen | Veraltete Grenzen, die Teams still umgehen |
 
-Governance wird an Schwellen echt: Ausgabengrenzen, Risikostufen, Fehlerbudgets und Eskalationsauslöser, die jede Person zitieren kann, ohne einen Ausschuss anzurufen. Unter der Schwelle handeln Teams und lernen. Darüber entscheiden definierte Foren schnell mit den richtigen Belegen. Schwellen ersetzen sowohl Mikromanagement als auch Abdankung. Das Fehlen von Schwellen erklärt ein vertrautes Muster in Prüfungen: Viele Menschen informiert, niemand autorisiert, Entscheidungen treffen nach dem Schaden ein.
+## Freiheit und Kontrolle durch risikobasierte Eskalation ausgleichen
 
-Achten Sie in Szenarien auf die Zahl oder Bedingung, die Eskalation erzwingt. Governance ohne Schwellen ist Kommentar.
+Gute Governance gewährt Teams **schnelle Autonomie unterhalb der Schwelle** und ermöglicht **schnelle, belegte Eskalation oberhalb der Schwelle**:
 
-### Governance prüft ihre eigenen Schwellen
-
-Schwellen altern. Eine Ausgabengrenze, die gesetzt wurde, als Projekte klein waren, würgt Jahre später normale Arbeit ab, während eine Risikoschwelle, die vor einer neuen Regulierung geschrieben wurde, Verhalten erlaubt, das die Organisation nicht mehr akzeptiert. Periodische Governanceprüfung stillt veraltete Schwellen, ergänzt fehlende und prüft, dass Eskalationspfade weiterhin Personen mit Entscheidungsbefugnis erreichen. Governance, die sich niemals selbst prüft, wird vom Ermöglicher zu einer Archäologie, die Teams umgehen.
-
-Planen Sie Schwellenprüfungen mit derselben Ernsthaftigkeit wie Prüfungen. Veraltete Leitplanken sind schlimmer als keine, weil sie falsche Zuversicht verleihen.
-
-### Governance gleicht Freiheit und Kontrolle aus
-
-Gute Governance gewährt operative Freiheit innerhalb ausdrücklicher Grenzen und behält Ausnahmen verantwortlichen Entscheidungsträgerinnen und Entscheidungsträgern vor. Zu wenig Governance erzeugt das Einzelhändlermuster unsichtbarer lokaler Verpflichtungen. Zu viel erzeugt Warteschlangen, in denen jede kleine Wahl auf den Segen der Führungsebene wartet. Das Gleichgewicht ist risikobasiert: Routinearbeit innerhalb der Politik fließt frei, Grenzfälle eskalieren mit Belegen, und Muster von Ausnahmen lösen eine Politikprüfung aus.
-
-Wählen Sie risikobasierte Eskalation gegenüber universeller Genehmigung oder universeller Freiheit. Prüfungsoptionen belohnen den Mittelweg mit benannten Grenzen und Ausnahmen verantwortlichen Personen.
-
-Die Überprüfung braucht eine neue Beobachtung und keine Erinnerung an die eben vorgenommene Änderung. Öffnen Sie den Ticketdatensatz für die Governancezurücksetzung des Einzelhändlers erneut und vergleichen Sie den Vorherwert, die vorgenommene Aktion und den Nachherwert in denselben Feldern. Prüfen Sie neben dem unmittelbaren Ergebnis auch die Beständigkeit: Eine Einstellung, die am falschen Ort gespeichert wurde, eine Rolle, die der falschen Gruppe erteilt wurde, oder ein Dokument, das aus dem falschen Service Datensatz verlinkt ist, können einen flüchtigen Blick bestehen und bei der nächsten Prüfung scheitern. Schauen Sie auch seitwärts auf Nachbarn. Wenn sich ein Lieferantendatensatz geändert hat, bestätigen Sie, dass der Datensatz des Servicekonsumenten weiterhin auf den gültigen Vertrag zeigt. Wenn sich eine Wertstromkarte geändert hat, bestätigen Sie, dass verantwortliche Person und aktuelle Schrittzahlen weiterhin zum Teamboard passen. Wenn ein Practice Guide aktualisiert wurde, bestätigen Sie, dass die lokale Verfahrensanweisung auf die neue Version zeigt und nicht auf eine heruntergeladene Kopie, für die niemand mehr verantwortlich ist. Notieren Sie die genaue Quelle, die Sie konsultiert haben, das Datum und das Feld, das den Erfolg belegt hat, sodass eine prüfende Person die Kontrolle wiederholen kann, ohne Sie erneut um eine Anmeldung zu bitten. Diese Gewohnheit verwandelt eine plausible Antwort in Belege, und Belege sind es, die Prüfungsoptionen belohnen, wenn zwei Wahlmöglichkeiten hilfreich klingen, aber nur eine zum angegebenen Ziel, zum Umfang und zur Randbedingung passt.
-
-## So funktioniert es in der Praxis
-
-Entwerfen Sie die Governancezurücksetzung des Einzelhändlers mit Entscheidungsrechten, Grenzen und Assurance Rhythmus.
-
-1. Bestandsaufnahme der bestehenden lokalen Genehmigungen und Einstufung jeder nach Risiko, Kosten und regulatorischer Gefährdung.
-2. Veröffentlichen Sie Entscheidungsrechte: Was entscheiden Regionen allein, was braucht zentrale Zustimmung, was behält sich der Vorstand vor?
-3. Setzen Sie Politikgrenzen für Verträge, Aufbewahrungsausnahmen und Wochenendänderungen mit benannten Ausnahmen verantwortlichen Personen.
-4. Schaffen Sie eine monatliche Leistungs- und Risikoprüfung, die Ergebnisse, Ausnahmen und Prüfungsbelege gemeinsam liest.
-5. Leiten Sie wiederholte Ausnahmen in die Politikprüfung, sodass Grenzen lernen statt nur zu blockieren.
-6. Erfassen Sie jede vorbehaltene Entscheidung im Governance Register mit Begründung und Prüfungsdatum.
+- **Unterhalb der Schwelle:** Routinearbeit innerhalb der Policy läuft weiter, ohne auf ein Führungsgremium zu warten.
+- **Oberhalb der Schwelle:** Grenzfälle gehen mit dokumentierter Begründung und Ablaufdatum an eine namentlich zuständige Person.
+- **Wiederkehrende Ausnahmen:** Entstehen legitime Ausnahmen häufig, wertet Governance das als Hinweis, die Schwelle selbst zu überprüfen und anzupassen, statt dauerhafte Umgehungen zu akzeptieren.
 
 ```text
-decision rights: regional, central, board reserved
-limits: contracts, retention, weekend change
-monitoring: outcomes, exceptions, audit evidence
-risk appetite: stated, exceptions owned
-review rhythm: monthly, policy learning included
+Governance-Neustart beim Energieversorger:
+- Entscheidungsebenen: Region (Standardbetrieb) | Zentrale (Abrechnung/Lieferant > 50.000 $) | Vorstand (Gesetzespflichten/Daten)
+- Ausnahmen:          benannte Risikoverantwortung + dokumentiertes Risiko + Prüfung nach spätestens 90 Tagen
+- Schwellenpflege:    halbjährliches Audit, veraltete Grenzen entfernen, neue Regeln ergänzen
 ```
 
-Die Zurücksetzung stellt Richtung wieder her, ohne jede Wahl zu verstaatlichen. Regionen behalten Geschwindigkeit innerhalb veröffentlichter Grenzen. Ausnahmen erhalten verantwortliche Personen und Belege. Wiederholte Ausnahmen belehren die Politik darüber, wo die Realität sich bewegt hat, was Governance legitim hält statt theatralisch.
+### Prüfen, ob das Governance-Modell im Alltag wirkt
 
-| Governanceelement | Beantwortete Frage | Fehler bei fehlendem Element |
-|---|---|---|
-| Richtung | Wohin gehen wir? | Lokale Pläne driften auseinander |
-| Entscheidungsrechte | Wer darf was entscheiden? | Nicht nachvollziehbare Genehmigungen |
-| Grenzen und Politiken | Welche Freiheit existiert? | Versteckte Risikoansammlung |
-| Monitoring und Assurance | Funktioniert es rechtmäßig? | Überraschende Prüfungsbefunde |
+Eine dreistufige Entscheidungstabelle zu veröffentlichen, beweist noch keine funktionierende Governance. Neunzig Tage nach dem Neustart prüft die interne Assurance-Leitung vier Belege:
 
-## Häufige Fehler
+1. **Schwellen verstanden:** Fünf Regionalleitungen befragen. Jede Person soll das Lieferantenlimit von **50.000 $**, die Genehmigungsgrenze für Abrechnungsänderungen am Wochenende und den Eskalationsweg für Aufbewahrungsfragen erklären können.
+2. **Ausnahmeregister gepflegt:** Prüfen, ob jede aktive Ausnahme eine namentlich zuständige Risikoperson, eine kompensierende Kontrolle und ein festes Ablaufdatum nach **90 Tagen** hat. Abgelaufene Einträge sind zu schließen oder formell zu erneuern, nicht still weiterzuführen.
+3. **Tempo unterhalb der Schwelle:** Durchlaufzeit routinemäßiger regionaler Standardänderungen messen. Die zentrale Aufsicht darf risikoarme tägliche Arbeit nicht verlangsamen.
+4. **Rückmeldung in die Policy:** Erzeugt eine Policy in einem Quartal **fünf oder mehr** legitime Ausnahmen, wird die Schwelle überarbeitet. Teams werden nicht dafür bestraft, innerhalb einer unpraktischen Regel zu arbeiten.
 
-- **Governance mit Betrieb verwechseln.** Aufsicht, die Aufgaben ausführt, verlangsamt die Ausführung und verwischt Verantwortung.
-- **Alles zentral genehmigen.** Universelle Warteschlangen bringen Teams bei, Entscheidungen stattdessen zu verbergen.
-- **Grenzen ohne verantwortliche Personen setzen.** Ungeordnete Ausnahmen werden innerhalb von Wochen zur echten Politik.
-- **Ohne Konsequenzen überwachen.** Prüfungen, die niemals Grenzen oder Finanzierung ändern, sind Theater.
-- **Wiederholte Ausnahmen ignorieren.** Muster zeigen eine Politik an, der die Realität entwachsen ist.
+### Entscheidungsebenen für Lieferanten, Abrechnung und Daten festlegen
 
-## Prüfungsschwerpunkt
+Das dreistufige Modell begrenzt Engpässe und erhält zugleich die Verantwortung für das Gesamtrisiko:
 
-- Trennen Sie Governance Richtung und Aufsicht von der operativen Ausführung.
-- Benennen Sie Entscheidungsrechte, Politikgrenzen und Ausnahmen verantwortliche Personen in Governanceantworten.
-- Nutzen Sie risikobasierte Eskalation innerhalb klarer Grenzen.
-- Schließen Sie die Schleife von Monitoringbelegen zum Politiklernen.
+- **Region, schnelle lokale Entscheidungen:** Routinemäßige Tarifänderungen, Standardmitteilungen an Kundinnen und Kunden sowie Lieferantenverlängerungen unter **50.000 $** innerhalb vereinbarter Vertragsbedingungen genehmigen.
+- **Zentrale, regionsübergreifendes Risiko:** Änderungen am Abrechnungsschema, Lieferantenverträge über **50.000 $** für mehrere Regionen und risikoreiche Wochenendfenster prüfen, in denen eine Kundenunterbrechung droht.
+- **Vorstand, gesetzliche Pflichten und Unternehmensrisiko:** Standards zur Datenaufbewahrung setzen, Zielkonflikte bei regulatorischer Compliance entscheiden und Audittrends halbjährlich prüfen, statt einzelne Routinetickets zu lesen.
 
-## Zusammenfassung
+Eine festgelegte Ablaufprüfung nach **90 Tagen** bringt Risiken wieder ans Licht, bevor eine vorläufige Abkürzung zur dauerhaft unzugewiesenen Praxis wird. Wiederkehrende Ausnahmen zeigen der Assurance-Leitung, wo eine Leitlinie unter Spitzenlast unrealistisch geworden ist. Governance kann Schwellen dann gezielt anpassen, statt Vertrauen durch stillschweigende Umgehungen zu verlieren.
 
-- Beginnen Sie bei der Governancezurücksetzung des Einzelhändlers mit dem angegebenen Ergebnis, benennen Sie die verantwortliche Person und prüfen Sie den Datensatz, der das Ergebnis belegt.
-- **Governance steuert, beaufsichtigt und verantwortet**: Governance ist die Art, wie eine Organisation ihre Aktivitäten steuert und kontrolliert.
-- **Ermöglichende Aktivitäten machen Governance nutzbar**: Governance wirkt durch ermöglichende Aktivitäten: Strukturen und Entscheidungsrechte definieren, Politiken setzen, planen und priorisieren, Leistung überwachen, Risiko managen und Compliancebelege sichern.
-- **Schwellen machen Governance operativ**: Governance wird an Schwellen echt: Ausgabengrenzen, Risikostufen, Fehlerbudgets und Eskalationsauslöser, die jede Person zitieren kann, ohne einen Ausschuss anzurufen.
-- **Governance prüft ihre eigenen Schwellen**: Schwellen altern.
-- **Governance gleicht Freiheit und Kontrolle aus**: Gute Governance gewährt operative Freiheit innerhalb ausdrücklicher Grenzen und behält Ausnahmen verantwortlichen Entscheidungsträgerinnen und Entscheidungsträgern vor.
-- Schließen Sie das Ticket erst, wenn eine neue Prüfung zum Ziel passt und die Belege im Datensatz stehen.
+### Ähnliche Prüfungsoptionen zu itil-4.3 unterscheiden
+
+Prüfungsfragen zu Governance testen die Grenze zwischen **Richtung und Aufsicht** und **täglicher Ausführung** sowie den Umgang mit Schwellen:
+
+- Risikobereitschaft, Entscheidungsrechte, Policies und Compliance-Assurance gehören zu **Governance** (**Evaluate, Direct, Monitor**). Routinearbeit innerhalb dieser Grenzen erledigen Betriebsteams.
+- Antworten mit Genehmigung des Vorstands für jede kleine operative Änderung oder mit völlig freier lokaler Entscheidung ohne Eskalationsgrenzen sind unplausibel.
+- Bevorzugen Sie **risikobasierte Eskalationsstufen**, dokumentierte und befristete Ausnahmen mit benannten Verantwortlichen sowie regelmäßige Policyprüfungen anhand von Ausnahmetrends.
+
+:::predict Vorhersage: Nach der Prüfung nicht genehmigter Regionalverträge schlägt eine Führungskraft vor, dass der Vorstand jeden IT-Einkauf und jeden Änderungsantrag über **500 $** persönlich genehmigt. Warum widerspricht das ITIL-Governance?
+**Der Vorschlag verwechselt Governanceaufsicht mit operativer Ausführung.** Wenn auch risikoarme Routineentscheidungen durch den Vorstand müssen, entstehen lange Genehmigungswarteschlangen, die Leistung verzögern und Teams zum Umgehen der Kontrollen bewegen. Risikobasierte Schwellen geben lokale Freiheit innerhalb klarer Grenzen und reservieren zentrale Prüfung für wesentliche Risiken.
+:::
+
+:::warning Häufige Governancefehler
+- **Aufsicht mit Ausführung verwechseln:** Vorstände setzen Richtung und Grenzen und überwachen. Betriebsteams liefern innerhalb dieser Grenzen.
+- **Policies ohne Schwellen formulieren:** Vage Hinweise wie „mit Daten sorgfältig umgehen“ sagen niemandem, wann eine Eskalation nötig ist.
+- **Schwellen jahrelang ungeprüft lassen:** Alte Grenzen blockieren normalen Betrieb oder lassen neue regulatorische Risiken durch.
+- **Wiederholte Ausnahmen ignorieren:** Häufige Ausnahmen zeigen meist eine überholte Policy, nicht bloß fehlende Disziplin.
+:::
+
+:::exam-lens ITIL Foundation (Version 5), Checkpoints zu itil-4.3
+- Governance (**Evaluate, Direct, Monitor**, Entscheidungsrechte und Grenzen) von **operativer Ausführung** unterscheiden.
+- Auf **risikobasierte Eskalation**, ausdrückliche **Schwellen** und **benannte Verantwortliche für Ausnahmen** achten, nicht auf pauschale zentrale Genehmigung oder völlige lokale Freiheit.
+- Erkennen, dass Governance die eigenen **Schwellen anhand von Ausnahmetrends und Auditbelegen überwacht und überprüft**.
+:::

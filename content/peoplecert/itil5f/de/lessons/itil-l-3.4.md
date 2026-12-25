@@ -4,13 +4,29 @@ exam: itil5f
 lang: de
 title: "Aktivitäten der Überführung"
 summary: "Erklären Sie die Überführungsarbeit, die Angebote sicher in die gültige Nutzung bringt."
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-3.4]
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["The product and service lifecycle", "operation, delivery and support"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Fehler bei der Überführung der Prüfungsplanung
+Ein Schulverbund stellt die Prüfungsplanung während der Sommerferien auf eine neue Plattform um. Funktionstests waren im Mai bestanden, Webinare für Lehrkräfte im Juni abgeschlossen und der Lieferant erklärte das System im Juli für bereit. Am Morgen der Anmeldung im August fehlen jedoch Prüfungsräume in den migrierten Daten, die Screenreader-Bedienung scheitert und der Service Desk liest noch Fehlerbehebungsschritte für das alte System. Die Überführung misslang, weil bestandene Funktionstests nur einen Teil des sicheren Starts im Livebetrieb belegen.
+:::
 
-Eine Schulgruppe migriert die Prüfungsplanung in den Sommerferien auf eine neue Plattform. Der Bau bestand im Mai Tests, die Schulung des Personals endete im Juni, und der Lieferant erklärte im Juli die Bereitschaft. Die Augustregistrierung deckte dann fehlende Raumdaten auf, ungetestete Barrierefreiheitprüfungen und ein Hilfeskript, das für das alte System geschrieben worden war. Die Überführungsleitung muss erklären, warum das Testen von Features niemals dasselbe war wie die Überführung eines Services und welche Bereitschaftsbelege das Live Datum hätten steuern sollen.
-
-## Was Sie wissen müssen
+## Überführung bereitet alle vier Dimensionen auf den Livebetrieb vor
 
 ### Überführung bringt einen Service in die gültige Nutzung
 
@@ -18,15 +34,15 @@ Eine Schulgruppe migriert die Prüfungsplanung in den Sommerferien auf eine neue
 
 Listen Sie in einem Szenario die Bereitschaft nach Dimension auf, statt einen einzigen Bereitschaftsstempel zu akzeptieren. Das fehlende Element benennt die Überführungslücke, die die Frage prüft.
 
-### Bereitschaftstore schützen das Live Datum
+### Bereitschaftstore schützen den Starttermin
 
-Ein Bereitschaftstor prüft Belege gegen vereinbarte Kriterien, bevor eine Bereitstellung fortfährt. Kriterien können Fehlerschwellen, Datenabgleich, geschulte Supportabdeckung, gesendete Kommunikation, geprobten Rückfall und bestätigte Lieferantenkapazität bei Spitzennachfrage umfassen. Tore sind keine Bürokratie, wenn Kriterien auf bekannte Fehlermodi zurückführen. Sie verhindern, dass Optimismus sich in der Registrierungswoche direkt in Live Risiko verwandelt.
+Ein Bereitschaftstor prüft Belege gegen vereinbarte Kriterien, bevor eine Bereitstellung fortfährt. Kriterien können Fehlerschwellen, Datenabgleich, geschulte Supportabdeckung, gesendete Kommunikation, geprobten Rückfall und bestätigte Lieferantenkapazität bei Spitzennachfrage umfassen. Tore sind keine Bürokratie, wenn Kriterien auf bekannte Fehlermodi zurückführen. Sie verhindern, dass Optimismus sich in der Registrierungswoche direkt in Risiko im Livebetrieb verwandelt.
 
 Wählen Sie Torbelege gegenüber Kalenderdruck, wenn ein Szenario beides vermischt. Ein Datum ohne Bereitschaftsbelege ist eine Hoffnung mit angehefteter Frist.
 
 ### Überführung lernt aus frühen Livebelegen
 
-Unterstützung in der Anfangsphase (early life support) existiert, weil Livebedingungen immer etwas lehren, das Testumgebungen verfehlt haben. Volumenformen, Benutzerverhalten und Lieferanten Reaktionszeiten in der Produktion unterscheiden sich von Proben. Überführungsteams, die die ersten Wochen instrumentieren und täglich prüfen, können Schulung, Schwellen und Kapazität korrigieren, bevor kleine Lücken zu verfestigten Gewohnheiten werden. Dieses Lernen speist kontinuierliche Verbesserung und führt oft zurück in Gestaltung oder Bau für die nächste Bereitstellung.
+Unterstützung in der Anfangsphase (early life support) existiert, weil Livebedingungen immer etwas lehren, das Testumgebungen verfehlt haben. Volumenformen, Benutzerverhalten und Reaktionszeiten der Lieferanten in der Produktion unterscheiden sich von Proben. Überführungsteams, die die ersten Wochen instrumentieren und täglich prüfen, können Schulung, Schwellen und Kapazität korrigieren, bevor kleine Lücken zu verfestigten Gewohnheiten werden. Dieses Lernen speist kontinuierliche Verbesserung und führt oft zurück in Gestaltung oder Bau für die nächste Bereitstellung.
 
 Achten Sie auf Maßnahmen der Intensivbetreuung, tägliche frühe Prüfungen und Korrekturen, die zurück an Bau oder Gestaltung geleitet werden. Nerven allein sind keine Unterstützung in der Anfangsphase.
 
@@ -36,9 +52,8 @@ Unterstützung in der Anfangsphase bietet erhöhte Aufmerksamkeit nach der Über
 
 Stimmen Sie die Intensität der Anfangsphase auf Risiko und Neuheit ab. Eine Plattform, die einmal jährlich bei der Registrierung genutzt wird, verdient intensive Abdeckung in diesem Fenster und leichtere Abdeckung danach.
 
-Die Überprüfung braucht eine neue Beobachtung und keine Erinnerung an die eben vorgenommene Änderung. Öffnen Sie den Ticketdatensatz für das Bereitschaftstor der Schulüberführung erneut und vergleichen Sie den Vorherwert, die vorgenommene Aktion und den Nachherwert in denselben Feldern. Prüfen Sie neben dem unmittelbaren Ergebnis auch die Beständigkeit: Eine Einstellung, die am falschen Ort gespeichert wurde, eine Rolle, die der falschen Gruppe erteilt wurde, oder ein Dokument, das aus dem falschen Service Datensatz verlinkt ist, können einen flüchtigen Blick bestehen und bei der nächsten Prüfung scheitern. Schauen Sie auch seitwärts auf Nachbarn. Wenn sich ein Lieferantendatensatz geändert hat, bestätigen Sie, dass der Datensatz des Servicekonsumenten weiterhin auf den gültigen Vertrag zeigt. Wenn sich eine Wertstromkarte geändert hat, bestätigen Sie, dass verantwortliche Person und aktuelle Schrittzahlen weiterhin zum Teamboard passen. Wenn ein Practice Guide aktualisiert wurde, bestätigen Sie, dass die lokale Verfahrensanweisung auf die neue Version zeigt und nicht auf eine heruntergeladene Kopie, für die niemand mehr verantwortlich ist. Notieren Sie die genaue Quelle, die Sie konsultiert haben, das Datum und das Feld, das den Erfolg belegt hat, sodass eine prüfende Person die Kontrolle wiederholen kann, ohne Sie erneut um eine Anmeldung zu bitten. Diese Gewohnheit verwandelt eine plausible Antwort in Belege, und Belege sind es, die Prüfungsoptionen belohnen, wenn zwei Wahlmöglichkeiten hilfreich klingen, aber nur eine zum angegebenen Ziel, zum Umfang und zur Randbedingung passt.
 
-## So funktioniert es in der Praxis
+## Bereitschaftstore haben Vorrang vor Kalenderdruck
 
 Bauen Sie den Überführungsplan der Schule mit Bereitschaftstoren neu auf, die die Augustfehler abgefangen hätten.
 
@@ -50,11 +65,12 @@ Bauen Sie den Überführungsplan der Schule mit Bereitschaftstoren neu auf, die 
 6. Besetzen Sie die Unterstützung in der Anfangsphase täglich während der Registrierung und dimmen Sie sie dann gegen Ergebnis kennzahlen.
 
 ```text
-gate evidence: data reconciled, accessibility passed, support trained
-peak test: registration volumes and scripts
-rollback: rehearsed trigger and owner
-supplier cover: confirmed for registration window
-early life: daily checks until outcomes stable
+Checkliste für die überarbeitete Bereitschaft zur Prüfungsplanung:
+- Datentor: 100 % der Raum- und Kandidatendaten abgeglichen und von Schulverwaltungen bestätigt
+- Spitzenlast und Barrierefreiheit: mit 2-facher Anmeldespitzenlast getestet, Screenreader-Prüfung bestanden
+- Supporttor: neue Service-Desk-Skripte aktiv, die 10 häufigsten Vorfälle geübt
+- Rückfalltor: Auslöser des geübten Rückfalls und Go/No-go-Befugnis des Service Owners benannt
+- Anfangsphase: tägliches ELS-Huddle während der Anmeldewoche, Abbau erst nach 5 stabilen Tagen
 ```
 
 Der neu aufgebaute Plan behandelt Bereitschaft als Belege über die Dimensionen hinweg. Daten, Menschen, Prozess, Technologie und Partnerabdeckung steuern jeweils das Datum. Unterstützung in der Anfangsphase verwandelt die erste Registrierungswoche in beaufsichtigtes Lernen statt in öffentliches Scheitern, was das Vertrauen in einen Service schützt, den Schulen in ihrem am stärksten belasteten Moment nutzen.
@@ -66,26 +82,37 @@ Der neu aufgebaute Plan behandelt Bereitschaft als Belege über die Dimensionen 
 | Prozess | Aktuelle Skripte und Rückfall | Wiederbelebung alter Umgehungen |
 | Partner | Bestätigte Spitzenabdeckung | Verzögerungen bei Lieferanteneskalation |
 
-## Häufige Fehler
+### Den Auguststart nach Belegen begrenzen
 
-- **Featuretests mit Bereitschaft gleichsetzen.** Live Nutzung braucht ebenfalls Belege zu Daten, Menschen, Prozess und Partnern.
-- **Den Kalender Tore überstimmen lassen.** Daten ohne Belege verwandeln Optimismus in Live Risiko.
-- **Benutzer aber nicht den Support schulen.** Helpdesks scheitern öffentlich, wenn Skripte hinter dem neuen Service zurückbleiben.
-- **Rückfallprobe überspringen.** Ungeprobter Rückfall wird zu Improvisation bei Spitzennachfrage.
-- **Aufmerksamkeit bei der Einführung enden lassen.** Unterstützung in der Anfangsphase fängt Überführungsrauschen ab, bevor Misstrauen einsetzt.
+Fehlende Kapazitäten in drei Tabellen für besondere Vorkehrungen sind ein blockierendes Risiko, weil sie Zugang und rechtliche Konformität betreffen. Ein kosmetischer Fehler im Verwaltungsbericht ist es nicht. Der Service Owner lässt bestätigte Schulen umstellen und hält betroffene Schulen vorübergehend im Rückfallverfahren, wenn die Daten nicht fristgerecht geklärt werden. Die fehlende Wochenendnummer des Lieferanten wird mit einem echten Eskalationsanruf geprüft. Diese Unterscheidung schützt Kandidatinnen und Kandidaten, ohne den gesamten Start unnötig zu stoppen.
 
-## Prüfungsschwerpunkt
+### Ähnliche Prüfungsoptionen zu itil-3.4 unterscheiden
 
 - Trennen Sie Überführungsbereitschaft von Bautests in jedem Szenario.
-- Steuern Sie Live Daten auf Belegen zu Menschen, Prozess, Informationen, Technologie und Partnern.
+- Treffen Sie die Startentscheidung anhand von Bereitschaftsbelegen zu Menschen, Prozessen, Informationen, Technologie und Partnern.
 - Proben Sie den Rückfall und benennen Sie seinen Auslöser und seine verantwortliche Person.
 - Finanzieren Sie Unterstützung in der Anfangsphase passend zu Risiko und Nutzungsspitzen.
 
-## Zusammenfassung
+### Go/No-go bei unvollständigen Belegen diszipliniert entscheiden
 
-- Beginnen Sie bei dem Bereitschaftstor der Schulüberführung mit dem angegebenen Ergebnis, benennen Sie die verantwortliche Person und prüfen Sie den Datensatz, der das Ergebnis belegt.
-- **Überführung bringt einen Service in die gültige Nutzung**: Überführungsaktivitäten bereiten Menschen, Prozesse, Informationen, Technologie und Partner auf den Livebetrieb vor.
-- **Bereitschaftstore schützen das Live Datum**: Ein Bereitschaftstor prüft Belege gegen vereinbarte Kriterien, bevor eine Bereitstellung fortfährt.
-- **Überführung lernt aus frühen Livebelegen**: Unterstützung in der Anfangsphase existiert, weil Livebedingungen immer etwas lehren, das Testumgebungen verfehlt haben.
-- **Unterstützung in der Anfangsphase schließt die Schleife**: Unterstützung in der Anfangsphase bietet erhöhte Aufmerksamkeit nach der Überführung: zusätzliche Personalbesetzung, schnelle Fehlertriage, tägliche Ergebnisprüfungen und klare Eskalation an die Erbauer.
-- Schließen Sie das Ticket erst, wenn eine neue Prüfung zum Ziel passt und die Belege im Datensatz stehen.
+Zwei Tage vor Öffnung der Augustanmeldung sind 98 Prozent der Prüfungsräume sauber abgeglichen. Drei Tabellen zu besonderen Vorkehrungen enthalten aber noch abweichende Raumkapazitäten. Der externe Lieferant hat außerdem seine Telefonnummer für Wochenendeskalationen nicht bestätigt. Ohne Prüfung weiterzumachen gefährdet den Zugang der betroffenen Kandidatinnen und Kandidaten. Der Service Owner trennt deshalb blockierende Lücken von kleinen optischen Mängeln. Die drei Tabellen müssen binnen 24 Stunden von Schulverwaltungen und Migrationsteam abgeglichen werden. In derselben Frist wird mit dem Lieferanten ein echter Eskalationsanruf getestet. Gelingt das nicht, bleiben die drei Schulen beim Rückfallverfahren; nur bestätigte Schulen wechseln. Unkritische optische Mängel kommen mit verantwortlicher Person und Zieldatum in das tägliche ELS-Huddle.
+
+Early Life Support wird passend zu Risiko und Spitzenlast geplant. Für die Prüfungsplattform bedeutet das intensive Besetzung in der Anmeldewoche und danach den kontrollierten Übergang zum Normalbetrieb. Die tägliche Prüfung erfasst Vorfallmuster, Datenqualität und Ergebnisse der Schulen. Verbesserungen fließen zurück in Gestaltung, Bau und kontinuierliche Verbesserung. Erst wenn fünf aufeinanderfolgende Anmeldetage ohne schwerwiegenden Daten- oder Barrierefreiheitsfehler verlaufen, wird die Zusatzbetreuung zurückgefahren.
+
+:::predict Vorhersage vor der Prüfung: Der Sponsor sagt, der Lieferant habe 100 Prozent der Funktionstests bestanden. Deshalb brauche der Service Desk vor dem Start weder neue Skripte noch geübte Rückfallverfahren. Welche zwei Bereitschaftsbereiche fehlen?
+**Bereitschaft von Menschen und Prozessen sowie Risikokontrolle der Überführung.** Aktualisierte Service-Desk-Skripte und geübte Vorfallabläufe fehlen ebenso wie ein erprobter Rückfall mit Auslöser und verantwortlicher Person. Funktionstests beweisen das isolierte Softwareverhalten, nicht die Fähigkeit des Teams, Live-Nutzende zu unterstützen oder sauber zurückzurollen.
+:::
+
+:::warning Übergabemuster, die den Start gefährden
+- Softwaretests mit Servicebereitschaft gleichsetzen: ungeprüfte Migration, alte Skripte und unbestätigter Lieferantendienst gefährden den Start.
+- Den Starttermin über gescheiterte Bereitschaftstore stellen: Ein Kalenderdatum ersetzt keine Belege.
+- Endanwender schulen und den Service Desk vergessen: alte Skripte beschädigen Vertrauen schon in der ersten Stunde.
+- Einen Rückfallplan nie üben: Unter Spitzenlast wird ein ungetesteter Rückfall zum Rätselraten.
+- Betreuung am Go-live beenden: Ohne Early Life Support werden frühe Probleme zu dauerhaften Umgehungen.
+:::
+
+:::exam-lens ITIL Foundation (Version 5), Prüfpunkte zum Lernziel itil-3.4
+- Funktionstests sind nicht dasselbe wie Überführungsbereitschaft bei Personal, Prozessen, migrierten Daten, Technologie und Partnern.
+- Go-live braucht objektive Bereitschaftsbelege statt Termindruck, einschließlich geübtem Rückfall mit benanntem Auslöser und Owner.
+- Early Life Support passend zu Risiko und Spitzenlast stabilisiert den Service und speist Live-Erkenntnisse zurück in Gestaltung und Verbesserung.
+:::

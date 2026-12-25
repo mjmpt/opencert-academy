@@ -81,7 +81,7 @@ Observez ce qui change lorsque la direction instaure des paires équilibrées su
 
 Dans chaque cas, nommer un propriétaire unique par métrique empêche les tableaux de bord équilibrés de devenir des graphiques sans responsable. Quand le **taux d'acceptation au premier passage** passe sous 90 %, le responsable d'accueil s'engage à tester une consigne de liste de contrôle plus claire avant la revue mensuelle suivante plutôt que de débattre de la rapidité de l'analyse.
 
-### Différencier des options d'examen proches sur itil-4.4b
+### Différencier des options d'examen proches sur itil-4.4
 
 Les questions d'examen sur les métriques de chaîne de valeur vérifient si vous repérez les KPI locaux trompeurs et concevez une gouvernance de flux équilibrée :
 - Préférez le **temps de flux écoulé de bout en bout** (séparant attente en file et travail actif) et l'**exactitude du premier coup** à la somme d'estimations internes de traitement par équipe.
