@@ -1,58 +1,115 @@
 ---
 id: ccna-l-2.1
 exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-2.1]
 lang: ja
-title: "レイヤ2とレイヤ3のインターフェイス: スイッチポート、ルーテッドポート、SVI、マルチレイヤスイッチでの VLAN 間ルーティング"
-summary: "スイッチポートとルーテッドポートの違い、SVI が VLAN にゲートウェイを与える仕組み、そして VLAN 間ルーティングを構築し確認するためのコマンドを説明します。"
+title: "レイヤ 2 とレイヤ 3 インターフェイス：スイッチポート、ルーテッドポート、SVI、マルチレイヤスイッチでの VLAN 間ルーティング"
+summary: "スイッチポートとルーテッドポートの違い、SVI が VLAN にゲートウェイを与える仕組み、そして VLAN 間ルーティングを構築・検証するコマンドを学びます。"
+origin: ai-draft
+sources:
+  - url: https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf
+    title: "200-301 CCNA v2.0 exam topics (Cisco, PDF)"
+    checked: 2026-11-23
+  - url: https://standards.ieee.org/ieee/802.1Q/10323/
+    title: "IEEE 802.1Q, Bridges and Bridged Networks"
+    checked: 2026-11-23
+    expect: ["Bridges and Bridged Networks"]
+  - url: https://www.rfc-editor.org/rfc/rfc1812
+    title: "RFC 1812, Requirements for IP Version 4 Routers"
+    checked: 2026-11-23
+    expect: ["Requirements for IP Version 4 Routers"]
+  - url: https://www.rfc-editor.org/rfc/rfc791
+    title: "RFC 791, Internet Protocol"
+    checked: 2026-11-23
+    expect: ["Internet Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief 新オフィス開通作業：VLAN 10 の社員が VLAN 20 のプリンタへ到達できない
+新しい支社フロアでは社員（`VLAN 10`、`10.1.10.0/24`）とネットワークプリンタ（`VLAN 20`、`10.1.20.0/24`）を分離しています。各 VLAN 内部の通信は正常ですが社員 PC から印刷ができず、さらに WAN エッジルータへ向かう `Gi1/0/48` では `ip address` コマンドが拒否されます。Catalyst マルチレイヤスイッチでハードウェア速度の VLAN 間ルーティングを実現するには、`ip routing` を有効化し、Switch Virtual Interface（SVI）を立ち上げ、ルータ向けアップリンクをレイヤ 3 ルーテッドポート（`no switchport`）へ切り替える必要があります。
+:::
 
-新しいオフィスには、社員用の VLAN 10 と、プリンタ用の VLAN 20 があります。VLAN 10 のユーザーは、VLAN 同士をルーティングするものがないため、印刷できません。ディストリビューションスイッチはマルチレイヤスイッチで、エッジルータへのリンクは、VLAN を使わない普通のルーテッドリンクにする予定です。ゲートウェイを作成し、ルーティングを有効にして、ルータへのリンクをルーテッドポートにする必要があります。
+## スイッチポート（レイヤ 2）対 ルーテッドポート（レイヤ 3）
 
-## 押さえておくべきこと
+Cisco Catalyst マルチレイヤスイッチでは、すべての物理ポートは初期状態でレイヤ 2 の**スイッチポート**です。物理ポートを純粋なレイヤ 3 **ルーテッドポート**へ変換するには **`no switchport`** が必要です。
 
-### レイヤ2のポートかレイヤ3のポートか
-
-Catalyst スイッチでは、すべての物理ポートは既定で**スイッチポート**です。スイッチポートは VLAN に属し、MAC アドレスを学習し、IP アドレスを持ちません。**ルーテッドポート**は、`no switchport` を使って、物理ポートをレイヤ3のインターフェイスに変換したものです。IP アドレスを持ち、VLAN には属さず、そのリンクでは Spanning Tree を動かしません。
-
-| 機能 | スイッチポート (レイヤ2) | ルーテッドポート (レイヤ3) |
+| 特性 | スイッチポート（レイヤ 2） | ルーテッドポート（レイヤ 3） |
 |---|---|---|
-| 設定方法 | `switchport` (既定) | `no switchport` |
-| IP アドレス | なし | あり |
-| VLAN | アクセスまたはトランク | なし |
-| Spanning Tree | あり | なし |
-| 一般的な用途 | ホスト、AP、同じ VLAN ドメイン内のスイッチ間リンク | ルータ、ファイアウォール、別の L3 スイッチへのリンク |
+| IOS XE コマンド | `switchport`（初期値） | **`no switchport`** |
+| IP アドレスを直接設定できるか | いいえ（`ip address` を拒否） | **はい**（`ip address ...`） |
+| VLAN 所属 | アクセス VLAN または 802.1Q トランク | **なし** |
+| スパニングツリー（STP）が動くか | はい | **いいえ**（ブロードキャストと STP ドメインを縮小） |
+| 確認表示（`show int ... switchport`） | `Switchport: Enabled` | **`Switchport: Disabled`** |
+| キャンパスでの代表用途 | ホスト、AP、L2 アクセスアップリンク | WAN ルータ、FW、コア L3 スイッチとのポイントツーポイント接続 |
 
-ディストリビューションスイッチとコア間のルーテッドリンクは、現代のキャンパス設計では普通です。そのリンクで Spanning Tree を避け、ブロードキャストドメインを制限できるためです。
+## Switch Virtual Interface（SVI）と `up/up` になる 3 条件
 
-### スイッチ仮想インターフェイス
+**SVI（`interface Vlan10`）** はマルチレイヤスイッチ内部の仮想レイヤ 3 ゲートウェイインターフェイスです。SVI が **`up/up`** になり（RIB に `C` 直接接続ルートが登録される）ためには、次の **3 条件すべて**が同時に満たされなければなりません。
+1. ローカルの VLAN データベースにその VLAN が**存在する**こと（`show vlan brief` 上の `vlan 10`）。
+2. その VLAN を運ぶ**少なくとも 1 本のレイヤ 2 ポート**（VLAN 10 の up なアクセスポート、または VLAN 10 を許可した up なトランクポート）が **STP forwarding 状態**であること。
+3. SVI 自体が管理的に停止（shutdown）されていないこと（**`no shutdown`**）。
 
-**SVI** (スイッチ仮想インターフェイス) は、VLAN 用の仮想的なレイヤ3のインターフェイスです。`interface vlan <id>` で作成します。その VLAN 内のホストのデフォルトゲートウェイとして動作します。SVI が `up/up` になるには、次の 3 つが成り立つ必要があります。
+両方の SVI が `up/up` になっても、グローバルで **`ip routing`** を有効にするまでスイッチは **VLAN 間のパケット転送を行いません**。また Catalyst のレイヤ 3 スイッチと純粋なレイヤ 2 アクセス／トランクスイッチの違いにも注意してください。アクセススイッチ（全ポート `Switchport: Enabled`）は SSH 管理専用の管理 SVI（`Vlan99`）と `ip default-gateway` を持ちますが、`ip routing` が動くマルチレイヤディストリビューションスイッチは `ip default-gateway` を無視し、SVI や `no switchport` リンクを含めた完全な IP ルーティングテーブル（`ip route 0.0.0.0 0.0.0.0 ...`）で転送します。
 
-1. その VLAN が VLAN データベースに存在する。
-2. その VLAN 内の少なくとも 1 つのポートが起動している。アクセスポートで VLAN に属しているか、その VLAN を運ぶトランクである。
-3. SVI が shutdown されていない。
+### VLAN 間ルーティング方式の比較
 
-スイッチが SVI 同士をルーティングするには、`ip routing` も必要です。これがないと、スイッチは SVI を持ち、ping にも応答しますが、それらの間でトラフィックを転送しません。
-
-### VLAN 間ルーティングの方法
-
-| 方法 | 動作 | 使われる場面 |
+| 設計方式 | 仕組み | 最適な適用先 |
 |---|---|---|
-| 従来型、VLAN ごとにルータのインターフェイスを 1 つ | VLAN ごとに物理リンクを 1 本 | 廃止された方式 |
-| **ルータオンアスティック** | サブインターフェイスを VLAN ごとに持つルータへの 1 本のトランク | 小規模な支店。次のレッスンで扱う |
-| **SVI を持つマルチレイヤスイッチ** | スイッチが SVI 間をハードウェアでルーティングする | キャンパスのディストリビューションとコア |
+| **SVI を使うマルチレイヤスイッチ** | ASIC によるワイヤスピードで内部 SVI 間を直接ルーティング | キャンパスディストリビューションおよびコアスイッチ（企業標準設計） |
+| **Router-on-a-Stick（ROAS）** | 外部ルータへの単一 802.1Q トランク上で `.10` / `.20` サブインターフェイスを使用 | L3 スイッチを置かない小規模拠点 |
+| **レガシ（VLAN ごとに 1 物理リンク）** | VLAN ごとに個別のルータ NIC を配線 | 廃れた方式（ポートを浪費） |
 
-### デフォルトゲートウェイとトラフィックの流れ
+## インタラクティブ Cisco IOS XE CLI コンソール：`DS1#` で SVI、ルーテッドポート、ARP を確認
 
-ホストは、宛先が別のサブネットにある場合、そのパケットをデフォルトゲートウェイ、つまり SVI のアドレスに送ります。スイッチはルートを調べ、フレームを宛先の VLAN に転送します。これらはすべて 1 台の機器の中で行われるため、コストは低いです。
+SVI `Vlan10`／`Vlan20`、ルーテッドアップリンク `Gi1/0/48`、および `ip routing` を投入したマルチレイヤスイッチ `DS1#` を検証してください。
 
-## 実際の仕組み
-
-VLAN 10 と 20 のゲートウェイと、エッジルータへのルーテッドリンクを構築します。
-
+```oca-lab
+{
+  "id": "ccna-l-2-1-mls-cli",
+  "type": "terminal",
+  "title": "DS1 でのマルチレイヤスイッチ SVI、ルーテッドポート、ルーティングテーブル検証",
+  "prompt": "DS1#",
+  "welcome": "Catalyst 9300 マルチレイヤスイッチ DS1（ラボコンソール）\nVLAN 10 (10.1.10.1/24), VLAN 20 (10.1.20.1/24), ルーテッドアップリンク Gi1/0/48 (10.1.255.1/30)。\n実行できる IOS XE コマンド：show ip interface brief, show ip route, show interfaces Gi1/0/48 switchport, show ip arp vlan 20",
+  "trademark": "Simulated Cisco IOS XE CLI exercise. Cisco, Catalyst, IOS XE, and CCNA are registered trademarks of Cisco Systems, Inc. OpenCert Academy is not affiliated with or endorsed by Cisco Systems, Inc.",
+  "commands": {
+    "show ip interface brief": "Interface              IP-Address      OK? Method Status                Protocol\nVlan10                 10.1.10.1       YES manual up                    up\nVlan20                 10.1.20.1       YES manual up                    up\nGigabitEthernet1/0/48  10.1.255.1      YES manual up                    up",
+    "show ip int brief": "Interface              IP-Address      OK? Method Status                Protocol\nVlan10                 10.1.10.1       YES manual up                    up\nVlan20                 10.1.20.1       YES manual up                    up\nGigabitEthernet1/0/48  10.1.255.1      YES manual up                    up",
+    "show ip route": "Gateway of last resort is 10.1.255.2 to network 0.0.0.0\n\nS*    0.0.0.0/0 [1/0] via 10.1.255.2\n      10.0.0.0/8 is variably subnetted, 6 subnets, 3 masks\nC        10.1.10.0/24 is directly connected, Vlan10\nL        10.1.10.1/32 is directly connected, Vlan10\nC        10.1.20.0/24 is directly connected, Vlan20\nL        10.1.20.1/32 is directly connected, Vlan20\nC        10.1.255.0/30 is directly connected, GigabitEthernet1/0/48\nL        10.1.255.1/32 is directly connected, GigabitEthernet1/0/48",
+    "show interfaces Gi1/0/48 switchport": "Name: Gi1/0/48\nSwitchport: Disabled",
+    "show interfaces GigabitEthernet1/0/48 switchport": "Name: Gi1/0/48\nSwitchport: Disabled",
+    "show int Gi1/0/48 switchport": "Name: Gi1/0/48\nSwitchport: Disabled",
+    "show ip arp vlan 20": "Protocol  Address      Age (min)  Hardware Addr   Type   Interface\nInternet  10.1.20.1           -   0050.56a0.0114  ARPA   Vlan20\nInternet  10.1.20.15          3   0021.5a3c.7788  ARPA   Vlan20"
+  },
+  "tasks": [
+    {
+      "prompt": "show ip interface brief で Vlan10、Vlan20、ルーテッドアップリンク Gi1/0/48 がすべて up/up であることを確認してください",
+      "accept": ["^show\\s+ip\\s+int(erface)?\\s+brief$"],
+      "hint": "実行コマンド：show ip interface brief",
+      "success": "Vlan10 (10.1.10.1)、Vlan20 (10.1.20.1)、および Gi1/0/48 (10.1.255.1) が up/up であることを確認しました。"
+    },
+    {
+      "prompt": "show ip route で直接接続 (C)、ローカル (L)、デフォルトスタティック (S*) ルートを確認してください",
+      "accept": ["^show\\s+ip\\s+route$"],
+      "hint": "実行コマンド：show ip route",
+      "success": "ip routing が有効であり、両 VLAN の C/L エントリと 10.1.255.2 経由の S* 0.0.0.0/0 が登録されていることを確認しました。"
+    },
+    {
+      "prompt": "show interfaces Gi1/0/48 switchport で Gi1/0/48 がレイヤ 3 ルーテッドポートであることを証明してください",
+      "accept": ["^show\\s+int(erfaces)?\\s+(GigabitEthernet|Gi)1/0/48\\s+switchport$"],
+      "hint": "実行コマンド：show interfaces Gi1/0/48 switchport",
+      "success": "Switchport: Disabled を確認し、Gi1/0/48 が VLAN や STP なしの純粋なレイヤ 3 ポートとして動作していることを証明しました。"
+    }
+  ]
+}
 ```
+
+## 完全な IOS XE 設定とパケット書き換えトレース
+
+```text
 DS1(config)# ip routing
 DS1(config)# vlan 10
 DS1(config-vlan)# name STAFF
@@ -66,7 +123,6 @@ DS1(config-if)# interface Vlan20
 DS1(config-if)# ip address 10.1.20.1 255.255.255.0
 DS1(config-if)# no shutdown
 DS1(config-if)# interface GigabitEthernet1/0/48
-DS1(config-if)# description ROUTED-TO-EDGE
 DS1(config-if)# no switchport
 DS1(config-if)# ip address 10.1.255.1 255.255.255.252
 DS1(config-if)# no shutdown
@@ -74,78 +130,38 @@ DS1(config-if)# exit
 DS1(config)# ip route 0.0.0.0 0.0.0.0 10.1.255.2
 ```
 
-確認します。
+PC `10.1.10.50` がプリンタ `10.1.20.15` へ印刷ジョブを送る際、PC はまず自身のゲートウェイ `10.1.10.1`（SVI `Vlan10`）を ARP で解決します。`DS1` は受信した Ethernet ヘッダを取り外し、IPv4 の **TTL を 1 減算**して（送信元 IP `10.1.10.50` と宛先 IP `10.1.20.15` はそのまま維持）、`Vlan20` 上の `10.1.20.0/24` を検索し、VLAN 20 内の ARP で `10.1.20.15` の MAC を解決したうえで、新しい Ethernet ヘッダ（`src MAC = Vlan20 SVI`、`dst MAC = プリンタの MAC`）を付け直して送出します。
 
-```
-DS1# show ip interface brief | exclude unassigned
-Interface              IP-Address      OK? Method Status                Protocol
-Vlan10                 10.1.10.1       YES manual up                    up
-Vlan20                 10.1.20.1       YES manual up                    up
-GigabitEthernet1/0/48  10.1.255.1      YES manual up                    up
+### `show ip route` のサブネット／マスク集計行の読み方と SVI 対 ARP 障害の切り分け
 
-DS1# show ip route
-Gateway of last resort is 10.1.255.2 to network 0.0.0.0
+切替作業中にマルチレイヤスイッチを点検する際は、次の 2 つの検証習慣により微妙な誤診を防げます。
 
-S*    0.0.0.0/0 [1/0] via 10.1.255.2
-      10.0.0.0/8 is variably subnetted, 7 subnets, 2 masks
-C        10.1.10.0/24 is directly connected, Vlan10
-L        10.1.10.1/32 is directly connected, Vlan10
-C        10.1.20.0/24 is directly connected, Vlan20
-L        10.1.20.1/32 is directly connected, Vlan20
-C        10.1.255.0/30 is directly connected, GigabitEthernet1/0/48
-L        10.1.255.1/32 is directly connected, GigabitEthernet1/0/48
-```
+1. **ヘッダ行を読み飛ばさず、実際のプレフィックスエントリを `show ip route` で監査する**：上記の `10.0.0.0/8` 配下の直接接続（`C`）およびローカルホスト（`L`）ルートには、**`10.1.10.0/24`**、**`10.1.10.1/32`**、**`10.1.20.0/24`**、**`10.1.20.1/32`**、**`10.1.255.0/30`**、**`10.1.255.1/32`** が含まれています。これは **3 種類の異なるマスク長（`/24`、`/30`、`/32`）にまたがる 6 サブネット**です（`/30` アップリンクがないか別のメジャーネットワークにある場合だけ `2 masks` という表示と一致します）。必ずすべての `/24`、`/30`、`/32` エントリを直接目視し、SVI とアップリンクプレフィックスが実際に RIB へ登録されていることを確認してください。
+2. **転送中の VLAN メンバー不在と、SVI `up/up` 後の ARP 失敗を切り分ける**：
+   - **転送中の VLAN メンバー不在（`Vlan20` が `down/down`）**：VLAN 20 を運ぶ有効なアクセスポート（`show vlan brief`）またはプルーンされていない転送中トランクポート（`show interfaces trunk`）が 1 本もないため、SVI が条件 2 を満たせていません。STP forwarding 状態のポートが 1 本以上できるまで、`10.1.20.0/24` は `show ip route` にすら現れません。
+   - **SVI `up/up` 後の ARP 失敗（`Vlan20` は `up/up` なのにプリンタへ到達不可）**：VLAN 20 で転送中のポートが少なくとも 1 本あるため `10.1.20.0/24` は RIB に存在していますが、**`show ip arp vlan 20`** で `10.1.20.15` が **`Incomplete`**（またはエントリなし）になっています。これはプリンタ側のレイヤ 2 孤立（誤ったアクセス VLAN への接続、下流トランクでの VLAN 20 許可漏れ、またはプリンタ電源断／ローカルマスク誤り）を直ちに示します。
 
-C のルートは直接接続されたネットワークを、L のルートは (IOS XE における) ローカルのインターフェイスアドレスを示します。ゲートウェイ 10.1.10.1 を持つ 10.1.10.50 のユーザーは、10.1.20.15 のプリンタに到達できるようになりました。
+### 試験選択肢の見極め：Catalyst マルチレイヤ 対 ROAS 対 L2 管理 SVI
 
-### SVI が down/down の場合
+- **ルーテッドアップリンクポートが `ip address` を拒否する**：物理インターフェイスに **`no switchport`** が不足しています（`show interfaces <id> switchport` がまだ `Switchport: Enabled` のまま）。
+- **両方の SVI が `up/up` で自 SVI へ ping できるのに他 VLAN へ通らない**：グローバル設定 **`ip routing`** が抜けています。
+- **VLAN 10 と VLAN 20 の間は通るのにインターネット／WAN への ping が失敗する**：ディストリビューションスイッチ上のデフォルトスタティックルート **`ip route 0.0.0.0 0.0.0.0 <next-hop>`**（または動的ルーティング隣接関係）が欠けています。
 
-```
-DS1# show interfaces Vlan20
-Vlan20 is down, line protocol is down
-DS1# show vlan brief | include 20
-20   PRINTERS    active
-```
+:::predict 確認前の診断：なぜ `no shutdown` した直後なのに `Vlan20` が `down/down` のままなのでしょうか？
+`vlan 20` を作成し、`interface Vlan20` に `ip address 10.1.20.1 255.255.255.0` と `no shutdown` を設定したにもかかわらず、`show ip interface brief` は `Vlan20 down down` を表示します。
+`show vlan brief` と `show interfaces trunk` を確認してください。**VLAN 20 を運ぶ up かつ転送中（forwarding）のアクセスポートまたはトランクポートが 1 本もありません**。SVI はその VLAN に属する転送中ポートが少なくとも 1 本存在するまで自動的に `down/down` に留まります。
+:::
 
-VLAN は存在しますが、アクティブなポートがありません。プリンタのスイッチを接続するか、トランクに VLAN を追加すると、SVI が起動します。`show vlan brief` に VLAN 20 がなければ、作成してください。SVI が管理上 down になっている場合は、`no shutdown` を実行してください。
+:::warning CCNA 200-301 v2.0 におけるマルチレイヤスイッチと SVI のよくある落とし穴
+- **グローバルの `ip routing` を忘れる**：ホストは自身の SVI ゲートウェイに ping できますが、VLAN 10 と VLAN 20 間の通信が一切通りません。
+- **Catalyst の物理ポートで `no switchport` より先に `ip address` を打つ**：まだレイヤ 2 スイッチポートのままなので IOS XE がコマンドを拒否します。
+- **SVI が `down/down` に留まる理由を忘れる**：3 条件（DB に VLAN 存在、1 本以上の up かつ forwarding ポート所属、SVI の `no shutdown`）をすべて確認してください。
+- **ディストリビューションスイッチでデフォルトルート（`ip route 0.0.0.0 0.0.0.0 ...`）を忘れる**：VLAN 10 と VLAN 20 の間は通信できても、WAN やインターネットへ到達できません。
+- **レイヤ 3 ルーティングが送信元／宛先 IP アドレスを書き換えると思い込む**：ルーティングが書き換えるのは**レイヤ 2 MAC ヘッダ**と **TTL（1 減算）**だけであり、送信元・宛先 IP は変わりません（NAT が動く場合を除く）。
+:::
 
-### ポートがスイッチポートかどうかの確認
-
-`show interfaces GigabitEthernet1/0/48 switchport` を使ってポートを確認します。ルーテッドポートの場合は `Switchport: Disabled` と表示されます。ポートで `ip address` を含む設定が拒否される場合、そのポートはまだスイッチポートです。足りないのは `no switchport` のコマンドです。
-
-### スイッチ内での 1 つのパケットの追跡
-
-10.1.10.50 (VLAN 10) から、10.1.20.15 (VLAN 20) のプリンタへのパケットをたどります。PC は、10.1.20.15 が 10.1.10.0/24 の外にあることを認識するため、ゲートウェイ 10.1.10.1 の ARP を出し、VLAN 10 上のスイッチの MAC アドレスに向けてフレームを送ります。スイッチはレイヤ2ヘッダを取り除き、ルーティングテーブル (Vlan20 に接続されたルート) で 10.1.20.0/24 を調べ、VLAN 20 内で 10.1.20.15 の ARP を出します。その後、送信元を SVI Vlan20 の MAC、宛先をプリンタの MAC とする新しいフレームを作ります。変わったのはレイヤ2ヘッダだけです。IP ヘッダは、TTL が 1 減った以外は同じです。チケットに「ゲートウェイへの ping は通るが、別の VLAN への ping が失敗する」とあるときは、宛先の `show ip route`、プリンタの `show ip arp`、そして両方の SVI のアクセスリストを比べてください。
-
-```
-DS1# show ip arp vlan 20
-Protocol  Address      Age (min)  Hardware Addr   Type   Interface
-Internet  10.1.20.1           -   0050.56a0.0114  ARPA   Vlan20
-Internet  10.1.20.15          3   0021.5a3c.7788  ARPA   Vlan20
-```
-
-プリンタの ARP エントリが不完全な場合は、VLAN 20 から応答が届いていないことを意味します。プリンタのポート、その VLAN、そのポートのポートセキュリティを確認してください。
-
-## よくある落とし穴
-
-- **`ip routing` を忘れる。** SVI は存在し、スイッチから ping もできますが、VLAN 同士が通信しません。
-- **VLAN にアクティブなポートがないため、SVI が down のまま。** VLAN データベースとトランクを確認してください。
-- **スイッチポートに `ip address` を適用する。** まず `no switchport` を使ってください。
-- **マルチレイヤスイッチの既定ルートを忘れる。** ユーザー同士は通信できますが、インターネットには出られません。
-- **同じ VLAN のトランクの隣にルーテッドポートを置く。** ルーテッドポートは VLAN に参加しないため、設計で混在させると、到達性が欠けます。
-- **2 つの SVI で同じサブネットを使う。** IOS XE は、2 つ目のアドレスを重複として拒否します。
-
-## 試験のポイント
-
-- リンクをスイッチポートにするかルーテッドポートにするかを決め、設定する。
-- SVI を設定し、それが起動するための条件を知る。
-- マルチレイヤスイッチには `ip routing` と、ネットワーク全体へのルートが必要であることを知る。
-- `show ip interface brief`、`show ip route`、`show interfaces switchport` を読み、ゲートウェイまたはルーティングの欠落を見つける。
-
-## まとめ
-
-- スイッチポートはレイヤ2で、VLAN に属します。ルーテッドポートは IP アドレスを持ち、VLAN は持ちません。
-- SVI は VLAN のゲートウェイです。VLAN、アクティブなポート、no shutdown が必要です。
-- `ip routing` により、マルチレイヤスイッチは SVI 間で転送を行います。
-- ルーテッドリンクは Spanning Tree を避け、ブロードキャストドメインを小さくします。
-- C と L のルートは、直接接続されたネットワークとローカルアドレスを示します。
+:::exam-lens CCNA 200-301 v2.0 試験範囲 2.1 マルチレイヤスイッチングチェックリスト
+- レイヤ 2 スイッチポートとレイヤ 3 ルーテッドポート（`no switchport`、`Switchport: Disabled` で確認）を対比する。
+- SVI、グローバル `ip routing`、ルーテッドアップリンク、デフォルトルートを設定し、SVI が `up/up` になる 3 条件を診断する。
+- VLAN 間転送におけるレイヤ 2 MAC 書き換え、TTL 減算、および `show ip route`（`C`/`L`/`S*`）と `show ip arp vlan <id>` の出力を追跡する。
+:::
