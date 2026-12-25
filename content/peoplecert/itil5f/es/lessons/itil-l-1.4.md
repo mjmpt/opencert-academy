@@ -59,11 +59,11 @@ El valor es dinámico, no estático. Una oferta que generó alto valor al lanzar
 3. **Ignorar el esfuerzo oculto del consumidor en el cálculo de costes**: las licencias de software y las facturas de nube aparecen con claridad en las facturas de TI, mientras que 25 horas mensuales de administrativos financieros tecleando y conciliando cifras quedan ocultas en nóminas departamentales. Una gobernanza fiel suma el esfuerzo del proveedor y del consumidor al juzgar el beneficio neto.
 
 ```text
-Reporting value diagnostic (shared provider + consumer record):
-- Target outcome:       One trusted monthly board pack delivered on schedule
-- Provider actions:     Publish formula lineage, fix export rounding, staff close-week support
-- Consumer actions:     Enforce T-2 input cutoff, retire private adjustment spreadsheets
-- Proof of value:       Zero conflicting totals and zero parallel spreadsheet packs for 2 cycles
+Diagnóstico del valor de los informes (registro compartido de proveedor y consumidor):
+- Resultado esperado: un paquete mensual fiable para el comité, entregado según lo previsto
+- Acciones del proveedor: publicar la trazabilidad de las fórmulas, corregir el redondeo de exportación y reforzar el soporte durante la semana de cierre
+- Acciones del consumidor: aplicar el límite de entrada T-2 y retirar las hojas de cálculo privadas de ajustes
+- Prueba de valor: ningún total contradictorio ni paquete paralelo de hojas de cálculo durante 2 ciclos
 ```
 
 ### Cerrar la brecha de valor en la revisión mensual de informes

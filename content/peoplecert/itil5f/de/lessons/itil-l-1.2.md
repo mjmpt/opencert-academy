@@ -1,83 +1,112 @@
 ---
 id: itil-l-1.2
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.2]
 lang: de
-title: "Begriffe zu Erfahrung, Strategie und Transformation"
-summary: "Erklären Sie Erfahrung, Strategie und Transformation und wie jeder Begriff eine Managemententscheidung verändert."
+title: "Begriffe Erlebnis, Strategie und Transformation"
+summary: "Erklären Sie Erlebnis, Strategie und Transformation sowie die Frage, wie jeder Begriff eine Managemententscheidung verändert."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Digital product and service management concepts", "value creation"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Governance-Fall im Programm-Board
+Das Programm-Board für den digitalen Arbeitsplatz prüft ein neu eingeführtes Beschäftigtenportal. Die Systemverfügbarkeit liegt bei 99,9 %, doch die Schulungsteilnahme ist gesunken und zwei Finanzabteilungen nutzen im Stillen weiter ihre alten Tabellenkalkulationen, weil Monatsabschlüsse langsamer und unklarer wirkten. In der Runde nennt eine Führungskraft jedes Software-Upgrade eine „Transformation“, eine andere behandelt das Jahresbudget als „Strategie“, und der Support verweist auf Nutzerfrustration. Bevor Mittel für Phase zwei freigegeben werden, braucht das Board scharfe operative Definitionen, die Finanzierungs- und Stilllegungsentscheidungen tatsächlich steuern.
+:::
 
-Ein Programmvorstand für den digitalen Arbeitsplatz prüft eine Portalneueinführung. Die Nutzung stieg, die Teilnahmen an Schulungen sanken, und zwei Abteilungen behielten still ihre alten Tabellenkalkulationen, weil sich die neuen Bildschirme unter Druck langsamer anfühlten. Die Vorstandsvorsitzende bittet vor der Bewilligung weiterer Mittel um klare Definitionen von Erfahrung, Strategie und Transformation. Eine Führungskraft verwendet Transformation für jede Änderung, eine andere verwendet Strategie für das Budget, und die Supportleitung möchte die Diskussion an dem ausrichten, was Beschäftigte tatsächlich fühlen, wenn sie am Monatsende eine Aufgabe erledigen. Die Vorsitzende möchte außerdem jeden Begriff mit einer Entscheidung verknüpfen, die der Vorstand in diesem Quartal treffen muss, weil eine lockere Begrifflichkeit bereits drei konkurrierende Business Cases für dieselbe Portal Arbeit hervorgebracht hat.
+## Erlebnis, Strategie und Transformation durch beobachtbare Tests definieren
 
-## Was Sie wissen müssen
+In ITIL Foundation (Version 5) zählt Vokabular nur dann, wenn es verändert, wie Führungskräfte Belege prüfen und Ressourcen binden. Jeder der drei Begriffe trägt einen konkreten Governance-Test:
 
-### Erfahrung wird am Nutzungspunkt gemessen
+| Governance-Begriff | Operative Definition | Konkreter Nachweistest | Zu verwerfende Scheinvariante |
+|---|---|---|---|
+| **Erlebnis (Experience)** | Wie ein Konsument ein Angebot während realer Aufgaben wahrnimmt und bewertet | Abgeschlossene Aufgaben ohne Schatten-Workarounds, klare Führung, Vertrauen bei Fehlerbehebung | Technische Verfügbarkeit oder Seitenladezeit in Millisekunden allein |
+| **Strategie** | Bewusste Gesamtheit von Entscheidungen, die knappe Ressourcen über einen definierten Zeitraum auf gewählte Ergebnisse lenkt | Benanntes Prioritätsergebnis, Mittelverlagerung UND explizite **Ausschlüsse** (was nicht verfolgt wird) | Jahresbudget-Tabelle oder Wunschliste, die jede Anfrage genehmigt |
+| **Transformation** | Nachhaltige Veränderung in der Wertschöpfung und Bereitstellung über Struktur, Kompetenzen, Technologie, Partner und Messgrößen hinweg | Monate veränderten Alltagsverhaltens, stillgelegte Alt-Workarounds und stabil verbesserte Ergebnisse | Werkzeugtausch am Launch-Tag bei unveränderten Gewohnheiten, Anreizen und Kennzahlen |
 
-Erfahrung (experience) beschreibt, wie ein Konsument ein Angebot während der Nutzung wahrnimmt und beurteilt. Sie umfasst Leichtigkeit, Vertrauen, Geschwindigkeit unter realen Bedingungen, Klarheit der Anleitung und das Gefühl, unterstützt zu werden, wenn etwas schiefgeht. Erfahrung hängt mit einer technischen Kennzahl wie der Antwortzeit zusammen, ist aber nicht mit ihr identisch. Ein schneller Bildschirm mit verwirrenden Beschriftungen kann trotzdem eine schlechte Erfahrung erzeugen, und eine langsamere korrekte Antwort kann akzeptabel wirken, wenn die Benutzerin oder der Benutzer versteht, was als Nächstes passiert.
+## Das Erlebnis wird am Punkt der Nutzung beurteilt
 
-Nutzen Sie Erfahrungsbelege aus Aufgaben, Beschwerden, Umgehungen und Abbrüchen und nicht nur aus der Verfügbarkeit. Umgehungen sind starke Belege: Beschäftigte behalten eine Tabellenkalkulation, wenn der offizielle Weg sie Zeit oder Zuversicht kostet.
+Technische Verfügbarkeit und schnelle Serverantworten sind wichtig, doch sie ergeben kein gutes Erlebnis. Ein Portal, das in 200 Millisekunden lädt, aber verwirrende Feldbezeichnungen und stumme Fehlerzustände zeigt, liefert unter Monatsabschlussdruck ein schlechtes Erlebnis. Umgekehrt kann ein geringfügig langsamerer Ablauf hohes Vertrauen gewinnen, wenn Statusmeldungen eindeutig sind, Prüfhinweise genau erklären, wie ein Eintrag korrigiert wird, und der Support in der Abschlusswoche erreichbar bleibt.
 
-### Strategie verbindet Vorsatz mit Entscheidungen
+Erlebnis umfasst drei praktische Momente im Ablauf des Konsumenten:
+- **Klarheit vor dem Handeln**: Erkennt eine Finanzsachbearbeiterin auf einen Blick, welche Felder Pflicht sind, welcher Annahmeschluss gilt und wohin die Zahl als Nächstes geht?
+- **Sicherheit während der Ausführung**: Bestätigt das Portal den Eingang eindeutig mit Zeitstempel und Referenznummer, statt endlos zu laden oder ungespeicherte Zeilen zu verlieren?
+- **Rückhalt bei Störungen**: Erreicht die nutzende Person bei einem unerwarteten Fehler am 28. des Monats kompetente Hilfe vor Ablauf der Meldefrist?
 
-Eine Strategie ist der Satz von Entscheidungen, der Ressourcen über einen definierten Zeitraum auf gewählte Ergebnisse ausrichtet. Sie nennt, was die Organisation verfolgen wird, was sie nicht verfolgen wird und wie Zielkonflikte beigelegt werden, wenn Ziele miteinander konkurrieren. Ein Budget unterstützt eine Strategie, aber ein Budget allein beweist nicht, dass eine existiert. Suchen Sie in einem Prüfungsszenario nach Priorität, Umfang und bewusster Abgrenzung. Eine Strategie, die jede Anforderung akzeptiert, hat überhaupt keine Entscheidung getroffen.
+Lesen Sie **Workarounds** als objektiven Erlebnisbeleg. Führen Mitarbeitende neben einem offiziellen System parallele Tabellen, melden sie damit faktisch, dass der offizielle Weg zu viel Zeit, Klarheit oder Vertrauen kostet. Workarounds als Sturheit abzutun oder Nutzung per Rundschreiben zu erzwingen macht die Führung blind für reale Design- und Supportlücken.
 
-Prüfen Sie eine behauptete Strategie, indem Sie fragen, was gestoppt wurde. Wenn nichts verschoben, anders finanziert oder stillgelegt wurde, listet das Dokument wahrscheinlich Aktivitäten statt einer Strategie auf. Die richtige Option benennt in der Regel das Ergebnis, den Zeitraum und den Zielkonflikt.
+## Strategie erfordert explizite Zielkonflikte und Ausschlüsse
 
-### Transformation verändert das Betriebsmuster
+Ein Budget ermöglicht eine Strategie, aber ein Budget allein ist keine Strategie. Ebenso versagt ein Foliensatz mit zwölf Wunschprioritäten ohne Zielkonflikte im Alltag, sobald Engineering und Support an Kapazitätsgrenzen stoßen. Eine echte Strategie benennt:
+1. **Das gewählte Ergebnis** über einen festgelegten Zeithorizont, formuliert in messbaren Geschäftszielen statt Produktnamen.
+2. **Die finanzierten Prioritäten**, die knappes Personal, Lieferantenkapazität und Managementaufmerksamkeit zuerst erhalten.
+3. **Die bewussten Ausschlüsse**: was die Organisation zurückstellt, nicht mehr finanziert oder stilllegt, wenn Ziele konkurrieren.
 
-Transformation ist eine wesentliche Änderung der Art, wie Wert geschaffen und geliefert wird, die Struktur, Fähigkeiten, Technologie, Partner oder Kennzahlen gemeinsam betrifft. Ein Werkzeug zu ersetzen, während Rollen, Anreize und Kennzahlen gleich bleiben, ist eine Aktualisierung oder eine Änderung und noch keine Transformation. Transformation braucht daher Aufmerksamkeit der Governance, weil alte Gewohnheiten das alte Muster innerhalb neuer Technologie wiederherstellen können. Erfahrungsbelege sagen dem Vorstand, ob das neue Muster von den Beschäftigten tatsächlich gelebt wird.
+Prüfen Sie jedes vorgeschlagene Strategiepapier mit der Frage, was gestoppt wird. Wurde nichts ausgeschlossen oder neu priorisiert, beschreibt das Papier Aktivitäten statt strategischer Wahl. Im Portal-Review schafft das zweiquartalige Zurückstellen maßgeschneiderter Abteilungs-Startportale Engineering-Kapazität, um die geführte Validierung zu korrigieren und die Live-Bereitschaft am Monatsende zu besetzen. Ohne diesen Ausschluss zersplittert Engineering seine Stunden auf fünf Sonderportale, während der zentrale Abschlussprozess defekt bleibt.
 
-Verknüpfen Sie Transformationsbehauptungen mit anhaltenden Verschiebungen in Verhalten und Kennzahlen. Ein Einführungstermin beweist die Lieferung einer Änderung. Monate veränderter Arbeit, stillgelegte Umgehungen und stabile Ergebnisse beweisen Transformation.
+## Transformation verändert das Betriebsmuster, nicht nur die Software
 
-Die Überprüfung braucht eine neue Beobachtung und keine Erinnerung an die eben vorgenommene Änderung. Öffnen Sie den Ticketdatensatz für die Prüfung der Portalneueinführung durch den Vorstand erneut und vergleichen Sie den Vorherwert, die vorgenommene Aktion und den Nachherwert in denselben Feldern. Prüfen Sie neben dem unmittelbaren Ergebnis auch die Beständigkeit: Eine Einstellung, die am falschen Ort gespeichert wurde, eine Rolle, die der falschen Gruppe erteilt wurde, oder ein Dokument, das aus dem falschen Service Datensatz verlinkt ist, können einen flüchtigen Blick bestehen und bei der nächsten Prüfung scheitern. Schauen Sie auch seitwärts auf Nachbarn. Wenn sich ein Lieferantendatensatz geändert hat, bestätigen Sie, dass der Datensatz des Servicekonsumenten weiterhin auf den gültigen Vertrag zeigt. Wenn sich eine Wertstromkarte geändert hat, bestätigen Sie, dass verantwortliche Person und aktuelle Schrittzahlen weiterhin zum Teamboard passen. Wenn ein Practice Guide aktualisiert wurde, bestätigen Sie, dass die lokale Verfahrensanweisung auf die neue Version zeigt und nicht auf eine heruntergeladene Kopie, für die niemand mehr verantwortlich ist. Notieren Sie die genaue Quelle, die Sie konsultiert haben, das Datum und das Feld, das den Erfolg belegt hat, sodass eine prüfende Person die Kontrolle wiederholen kann, ohne Sie erneut um eine Anmeldung zu bitten. Diese Gewohnheit verwandelt eine plausible Antwort in Belege, und Belege sind es, die Prüfungsoptionen belohnen, wenn zwei Wahlmöglichkeiten hilfreich klingen, aber nur eine zum angegebenen Ziel, zum Umfang und zur Randbedingung passt.
+Ein Altportal durch ein moderneres SaaS-Werkzeug zu ersetzen, während identische Genehmigungsketten, Abteilungssilos und reine Aktivitätskennzahlen bestehen bleiben, ist ein **technisches Upgrade**, keine **Transformation**. Echte Transformation verändert Rollen, Fähigkeiten, Abläufe, Partnerregeln, Anreize und Leistungsmaße gemeinsam, damit alte Gewohnheiten nicht denselben Engpass in neuer Software nachbauen.
 
-## So funktioniert es in der Praxis
+Betrachten Sie, was gleichzeitig umgestellt werden muss, damit das Mitarbeiterportal als echte Transformation gilt:
+- **Struktur und Rollen**: Wechsel von getrennten Abteilungs-Hilfewarteschlangen zu einem bereichsübergreifenden Service Owner für den Monatsabschluss.
+- **Kompetenzen und Verhalten**: Schulung der Finanzteams auf den geführten Portalweg sowie Befähigung der Support-Analysten zur Lösung von Abschlussblockaden statt bloßer Passwort-Resets.
+- **Prozesse und Abläufe**: Ablösung mehrstufiger E-Mail-Freigaben durch automatisierte Plausibilitätsprüfungen und einen eindeutigen prüfbaren Einreichungsstatus.
+- **Messgrößen und Anreize**: Abschaffung der reinen Ticket-Abschlusszahl als Haupt-KPI zugunsten der Erstabschlussquote beim Monatsende und der Beseitigung paralleler Tabellen.
 
-Verwandeln Sie die Vorstandsdiskussion in einen einseitigen Datensatz, den ein neues Mitglied in fünf Minuten lesen und mit Belegen hinterfragen kann.
-
-1. Schreiben Sie die Erfahrungsbehauptung in den Worten der Beschäftigten und fügen Sie daneben die passende Aufgabenbelege hinzu.
-2. Formulieren Sie die Strategie in drei Zeilen: gewähltes Ergebnis, finanzierte Priorität und ausdrückliche Abgrenzung.
-3. Listen Sie auf, welche Rollen, Fähigkeiten, Partner oder Kennzahlen sich ändern müssen, damit Transformation Bestand hat.
-4. Benennen Sie das alte Muster, das stillgelegt wird, einschließlich der Tabellenkalkulationsumgehung und ihrer verantwortlichen Person.
-5. Legen Sie den Prüfpunkt fest, an dem Erfahrungs- und Ergebnis kennzahlen gemeinsam gelesen werden.
-6. Erfassen Sie die Entscheidung und die abweichenden Belege, sodass der nächste Vorstand sieht, warum Geld bewegt wurde.
+Erst wenn diese verknüpften Änderungen über mehrere Betriebszyklen tragen, hier nachgewiesen durch drei aufeinanderfolgende Monatsabschlüsse ohne Schatten-Tabellen, kann das Programm-Board eine tatsächliche Transformation bestätigen.
 
 ```text
-experience: month end task completed without workaround
-strategy outcome: one trusted portal path
-funded priority: guided tasks and support
-not funded: departmental starter kits
-transformation proof: retire spreadsheets, stable outcomes
+Vorstandsentscheidung (Q2-Review des Arbeitsplatzservices):
+- Erlebnisbeleg:        2 Abteilungen nutzen trotz 99,9 % Verfügbarkeit weiter parallele Monatsabschluss-Tabellen
+- Strategieergebnis:    Ein verlässlicher Portalweg für den Monatsabschluss innerhalb von 2 Quartalen
+- Finanzierte Priorität: Geführte Aufgabenprüfung und Supportbesetzung zum Monatsabschluss
+- Ausgeschlossen:       Individuelle Abteilungsportale warten, bis der zentrale Weg verlässlich ist
+- Transformationsbeleg: Parallele Tabellen abgeschaltet und 3 Monatsabschlüsse ohne Abbruch
 ```
 
-Die Notiz zwingt jeden Begriff, Belege zu tragen. Erfahrung ist keine einzelne Stimmungskennzahl, weil die erledigte Aufgabe und die stillgelegte Umgehung beobachtet werden können. Strategie wird in der Zeile zur Abgrenzung sichtbar. Transformation wird durch Verhaltensänderung über Monate geprüft, was den Vorstand davor schützt, den Erfolg bereits bei der Einführung zu erklären.
+### Freigabe der Phase-zwei-Mittel anhand der drei Governance-Tests prüfen
 
-| Begriff | Kernprüfung | Schwache Nachahmung |
-|---|---|---|
-| Erfahrung | Aufgabenerfolg plus Urteil der Benutzer | Verfügbarkeit allein |
-| Strategie | Priorität plus Abgrenzung | Budgetliste ohne Entscheidungen |
-| Transformation | Anhaltendes neues Betriebsmuster | Werkzeugtausch bei intakten alten Gewohnheiten |
+Bevor das Programm-Board Mittel für Phase zwei freigibt, durchläuft der Service Owner drei konkrete Prüfungen, die direkt an den Q2-Beschluss anknüpfen:
 
-## Häufige Fehler
+1. **Erlebnisprüfung**: Beobachten Sie fünf reale Monatsendsendungen mit Personal aus den beiden nachhinkenden Abteilungen. Prüfen Sie, ob Validierungshinweise Eingabefehler verhindern, ohne dass Mitarbeitende auf private Rechenblätter ausweichen.
+2. **Strategieprüfung**: Stellen Sie sicher, dass Backlog-Einträge für abteilungsspezifische Startportale sichtbar unter der expliziten Ausschlussregel geparkt bleiben, damit Engineering auf geführte Validierung und Abschluss-Support fokussiert bleibt.
+3. **Transformationsprüfung**: Verfolgen Sie den Abbau paralleler Tabellen, Schulungsabschlüsse und fehlerfreie Ersteinreichungen über drei aufeinanderfolgende Monatszyklen, bevor ein verändertes Betriebsmuster behauptet wird.
 
-- **Verfügbarkeit als Erfahrung verwenden.** Technische Verfügbarkeit zählt, dennoch beurteilen Benutzer auch Klarheit, Vertrauen und Wiederherstellung.
-- **Ein Budget als Strategie bezeichnen.** Geld ohne Priorität und Abgrenzung lässt jeden Zielkonflikt ungelöst.
-- **Transformation bei der Einführung erklären.** Verhalten und Kennzahlen müssen sich verschieben und verschoben bleiben, um den Begriff zu verdienen.
-- **Umgehungen ignorieren.** Eine versteckte Tabellenkalkulation ist ein Beleg dafür, dass das neue Muster noch nicht vertraut wird.
-- **Die drei Begriffe vermischen.** Erfahrung beschreibt die Nutzung, Strategie steuert Entscheidungen und Transformation verändert das Muster.
+Liegt die Verfügbarkeit bei 99,9 %, während parallele Tabellen fortbestehen, wertet das Board diese Lücke als unvollendete Transformation und hält den Ausbau von Phase zwei zurück, statt Startmetriken zu feiern.
 
-## Prüfungsschwerpunkt
+### Ähnliche Prüfungsoptionen zu itil-1.2 unterscheiden
 
-- Definieren Sie jeden Begriff über seine Prüfung und ordnen Sie dann die Szenariobelege dieser Prüfung zu.
-- Behandeln Sie bewusste Abgrenzung in der Wortwahl der Optionen als starkes Anzeichen für Strategie.
-- Verlangen Sie anhaltende Verhaltensänderung, bevor Sie eine Transformationsbehauptung akzeptieren.
-- Nutzen Sie Umgehungen und Aufgabenabbrüche als Erfahrungsbelege.
+Prüfungsfragen zu diesen drei Begriffen koppeln häufig eine attraktive Oberflächenkennzahl an ein tieferes Governance-Versagen:
+- Wählen Sie Antworten, die **Erlebnis** über Aufgabenerfüllung, Klarheit, Vertrauen und Abwesenheit von Workarounds messen statt allein über Serverantwortzeit oder Uptime.
+- Wählen Sie Antworten, die **Strategie** durch bewusste Zielkonflikte, Ressourcenfokus und **explizite Ausschlüsse** definieren statt durch das Abnicken jeder Anfrage im Budgetplan.
+- Wählen Sie Antworten, die **Transformation** als nachhaltigen mehrzyklischen Wandel über Menschen, Struktur, Abläufe, Technologie, Partner und Messgrößen begreifen statt als eintägige Softwareumstellung.
 
-## Zusammenfassung
+:::predict Vorher einschätzen: Eine Organisation ersetzt ihr altes ITSM-Ticketsystem in sechs Wochen durch eine moderne Cloud-Plattform, behält aber exakt dieselben Freigabe-Engpässe, Abteilungsübergaben und Ticketvolumen-KPIs bei. Der Programmsponsor verkündet am Go-Live-Tag „digitale Transformation abgeschlossen“. Erfüllt dies die ITIL-Definition von Transformation?
+**Nein.** Ein Werkzeug auszutauschen, ohne Betriebsstruktur, Kompetenzen, Abläufe, Anreize und Messgrößen zu verändern, ist ein Technologiewechsel oder Upgrade. Transformation ist erst bewiesen, wenn sich das zugrunde liegende Muster der Wertschöpfung dauerhaft verschiebt.
+:::
 
-- Beginnen Sie bei der Prüfung der Portalneueinführung durch den Vorstand mit dem angegebenen Ergebnis, benennen Sie die verantwortliche Person und prüfen Sie den Datensatz, der das Ergebnis belegt.
-- **Erfahrung wird am Nutzungspunkt gemessen**: Erfahrung beschreibt, wie ein Konsument ein Angebot während der Nutzung wahrnimmt und beurteilt.
-- **Strategie verbindet Vorsatz mit Entscheidungen**: Eine Strategie ist der Satz von Entscheidungen, der Ressourcen über einen definierten Zeitraum auf gewählte Ergebnisse ausrichtet.
-- **Transformation verändert das Betriebsmuster**: Transformation ist eine wesentliche Änderung der Art, wie Wert geschaffen und geliefert wird, die Struktur, Fähigkeiten, Technologie, Partner oder Kennzahlen gemeinsam betrifft.
-- Schließen Sie das Ticket erst, wenn eine neue Prüfung zum Ziel passt und die Belege im Datensatz stehen.
+:::warning Häufige Boardroom-Fallen bei diesen drei Begriffen
+- **Technische Verfügbarkeit mit Erlebnis gleichsetzen**: Verfügbarkeit misst einen System-Output, während Erlebnis Aufgabensicherheit, Klarheit und Erholung erfasst.
+- **Eine Budgetliste als Strategie bezeichnen**: Finanzierung ohne explizite Priorität und Ausschluss lässt Teams weiter um dasselbe knappe Personal konkurrieren.
+- **Transformation am Starttag verkünden**: Der Go-Live beweist die Umsetzung einer Änderung; anhaltender Verhaltenswandel und stillgelegte Workarounds beweisen Transformation.
+- **Schatten-Tabellen abtun**: Inoffizielle Workarounds sind eindeutige Belege dafür, dass das offizielle Erlebnis unter Druck versagt.
+:::
+
+:::exam-lens Prüfpunkte für Lernziel itil-1.2 in ITIL Foundation (Version 5)
+- Prüfen Sie jede Aussage zum **Erlebnis** anhand realer Aufgabenerfüllung, Nutzerbewertung sowie Vorhandensein oder Fehlen von Workarounds.
+- Erkennen Sie **Strategie** an expliziter Priorität, Ressourcenlenkung und **bewusstem Ausschluss** konkurrierender Anfragen.
+- Trennen Sie einen einmaligen Tool-Wechsel von **Transformation**, die Struktur, Kompetenzen, Technologie, Partner und Kennzahlen nachhaltig verändert.
+:::

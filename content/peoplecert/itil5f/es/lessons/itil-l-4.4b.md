@@ -58,11 +58,11 @@ Los indicadores únicos estrella distorsionan inevitablemente el comportamiento.
 Al revisar la traza hipotecaria mensual, financie primero la corrección de la **mayor espera en traspaso o bucle de retrabajo**, en lugar de contratar personal extra en un equipo local ya veloz. Incorporar cuatro analistas de riesgos adicionales cuando 31 de los 40 días se consumen esperando en colas de admisión y rebotes aporta una mejora casi nula al consumidor mientras encarece cada oferta completada.
 
 ```text
-Balanced mortgage value-chain scorecard (reviewed monthly):
-- Flow:       End-to-end days (Target <= 15d) | Handoff wait share (Target < 35%)
-- Quality:    First-time-right intake -> underwriting pass rate (Target >= 90%)
-- Outcome:    Cost per completed offer (includes rework + call chasing)
-- Experience: Applicant abandonment rate + zero-update gaps > 3 business days
+Cuadro de mando equilibrado de la cadena de valor hipotecaria (revisión mensual):
+- Flujo: días de extremo a extremo (objetivo <= 15d) | proporción de espera en traspasos (objetivo < 35%)
+- Calidad: recepción correcta al primer intento -> tasa de aprobación de evaluación crediticia (objetivo >= 90%)
+- Resultado: coste por oferta completada (incluye retrabajo y llamadas de seguimiento)
+- Experiencia: tasa de abandono de solicitudes y periodos sin actualizaciones > 3 días hábiles
 ```
 
 ### Auditar el cuadro de mando hipotecario en la revisión mensual de la cadena de valor

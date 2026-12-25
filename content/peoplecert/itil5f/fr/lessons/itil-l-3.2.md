@@ -63,12 +63,12 @@ Découvrir ne s'arrête pas net le jour où un dossier de conception est signé.
 De même, impliquez **tôt** habitants, agents de guichet, juristes et spécialistes de l'accessibilité et consignez les avis divergents au relevé de décision. Consulter les équipes concernées *après* la signature du marché transforme la concertation en simple annonce unilatérale.
 
 ```text
-Pre-procurement Discover & Design decision record:
-- Discovery evidence:  12-month permit volumes, failure causes, post-election peak profile
-- Evidence confidence: High on statutory deadlines (legal verified); Medium on online shift rate
-- Design boundaries:   Building, event, and parking permits IN; heritage appeals OUT (phase 2)
-- Prototype proof:     2 hardest permit flows tested with residents, clerks, and screen readers
-- Gate to Acquire:     Named owner, operating model, accessibility pass, and unresolved risks logged
+Compte rendu de décision Découvrir et Concevoir avant l’approvisionnement :
+- Preuves de découverte : volumes de permis sur 12 mois, causes d’échec et profil de pointe après les élections
+- Fiabilité des preuves : élevée pour les échéances légales (vérifiées par le juridique) ; moyenne pour le taux de transfert en ligne
+- Limites de conception : permis de construire, d’événement et de stationnement inclus ; recours patrimoniaux exclus (phase 2)
+- Preuve du prototype : 2 parcours de permis les plus complexes testés avec des habitants, des agents et des lecteurs d’écran
+- Passage à Acquérir : responsable nommé, modèle opérationnel, validation d’accessibilité et risques non résolus consignés
 ```
 
 ### Franchir le jalon préalable aux achats vers Acquérir et Construire

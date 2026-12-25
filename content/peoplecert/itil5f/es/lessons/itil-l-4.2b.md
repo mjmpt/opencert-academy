@@ -109,12 +109,12 @@ Tome dos decisiones consecutivas para la persona propietaria del servicio de sal
 Una vez concluido el piloto de seis semanas en salud comunitaria, la persona propietaria del servicio cierra el conflicto entre principios con un registro breve que evita que exactamente la misma discusión se reabra el trimestre siguiente:
 
 ```text
-Community health booking settlement record:
-- Conflict resolved:  Automated web booking vs neighbourhood phone access across 14 districts
-- Pilot evidence:     Web errors fell 60%; 2 low-broadband districts still 65% phone-reliant
-- Adopted balance:    Simplified web form primary + dedicated phone desk retained for 2 districts
-- Accountable owner:  Community Health Access Service Owner
-- Reopening trigger:  Broadband access > 85% or missed-appointment gap < 2% for 2 quarters
+Registro de resolución para reservas de salud comunitaria:
+- Conflicto resuelto: reserva web automatizada frente al acceso telefónico local en 14 distritos
+- Evidencia del piloto: los errores web bajaron 60%; 2 distritos con poca cobertura de banda ancha aún dependen del teléfono en un 65%
+- Equilibrio adoptado: formulario web simplificado como canal principal y mesa telefónica dedicada conservada para 2 distritos
+- Responsable accountable: Service Owner de acceso a la salud comunitaria
+- Criterio para reabrir la decisión: acceso a banda ancha > 85% o brecha de citas perdidas < 2% durante 2 trimestres
 ```
 
 Observe por qué importa registrar el **disparador de reapertura**. El acuerdo ni congela para siempre el mostrador telefónico ni lo deja expuesto a recortes arbitrarios en el siguiente ciclo presupuestario. Tanto las asociaciones de pacientes como los responsables financieros ven el umbral objetivo exacto requerido para revisar la combinación de canales.

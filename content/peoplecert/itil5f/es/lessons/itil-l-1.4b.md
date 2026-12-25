@@ -121,12 +121,12 @@ Celebre una breve **reunión semanal de defectos** durante los ciclos de alto vo
 Durante la semana de campaña, el propietario del servicio de TI y el responsable de campaña de RR. HH. revisan un resumen diario compacto con tres cifras: **tasa de inscripción correcta a la primera**, **número de envíos duplicados** y **excepciones por carga tardía**. El día dos, si 40 envíos duplicados apuntan a una etiqueta confusa de tramo de cobertura, TI actualiza de noche el texto de la pantalla de confirmación mientras RR. HH. envía a la mañana siguiente una nota aclaratoria dirigida a los gerentes afectados.
 
 ```text
-Enrolment co-creation operating log (Week 1 check):
-- Shared outcome:       First-time-correct enrolments moved from 86% to 97%
-- Provider fix:         Single final confirmation badge + effective date live before day 3
-- Consumer fix:         T-48h HR pre-check caught 22 stale spreadsheet rows before import
-- Trust indicator:      Duplicate employee re-submissions dropped by 70%
-- Next review:          Post-campaign retrospective within 5 working days of close
+Registro operativo de cocreación de inscripciones (control de la semana 1):
+- Resultado compartido: las inscripciones correctas al primer intento pasaron de 86% a 97%
+- Corrección del proveedor: distintivo único de confirmación final y fecha efectiva visibles antes del día 3
+- Corrección del consumidor: la comprobación previa de RR. HH. en T-48h detectó 22 filas obsoletas antes de importarlas
+- Indicador de confianza: los reenvíos duplicados de empleados bajaron un 70%
+- Próxima revisión: retrospectiva posterior a la campaña dentro de los 5 días laborables tras el cierre
 ```
 
 Tras cerrar la inscripción, ambos equipos celebran una retrospectiva de 30 minutos en un plazo de cinco días laborables mientras los hechos están frescos, fijando las comprobaciones previas y plantillas validadas en el manual anual estándar.

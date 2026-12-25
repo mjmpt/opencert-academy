@@ -113,12 +113,12 @@ La gestión madura saca esas disyuntivas a la luz, nombra a la persona responsab
 Antes de financiar la siguiente versión de la aplicación móvil de reportes, el Propietario del servicio recorre junto con operaciones de tienda, ingeniería de la app, responsables de despacho y el proveedor de reparación una lista operativa compartida:
 
 ```text
-Four-dimension checkout recovery record:
-- Organizations & People: 15-minute peak-shift refresher + named store triage lead per shift
-- Information & Technology: Technician mobile view exposes last 3 store faults + live asset ID
-- Partners & Suppliers:   Unified 12-code fault mapping + pre-staged spare scanners at regional hubs
-- Value Streams & Proc:   Single intake-to-parts dispatch triggered automatically at ticket triage
-- Shared outcome proof:   First-visit fix rate >= 85% and paper workaround forms retired
+Registro de recuperación de cajas según las cuatro dimensiones:
+- Organizaciones y personas: repaso de 15 minutos durante el turno punta y responsable de triaje asignado por tienda y turno
+- Información y tecnología: vista móvil del técnico muestra los 3 últimos fallos de la tienda y el ID del activo en tiempo real
+- Socios y proveedores: mapa unificado de 12 códigos de fallo y escáneres de repuesto preparados en centros regionales
+- Flujos de valor y procesos: envío único desde la recepción hasta el despacho de piezas, activado automáticamente durante el triaje del ticket
+- Prueba de resultado compartido: tasa de resolución en la primera visita >= 85% y formularios de contingencia en papel retirados
 ```
 
 Cada equipo sigue la misma **tasa de reparación en primera visita** junto con la retirada de formularios en papel. Si las tiendas dejan de usar papel pero los técnicos siguen haciendo dos desplazamientos porque los repuestos siguen en un almacén central, el Propietario del servicio detecta al instante que **Socios y Suministradores** y **Flujos de valor y Procesos** aún requieren ajuste en vez de culpar a la adopción de la app.

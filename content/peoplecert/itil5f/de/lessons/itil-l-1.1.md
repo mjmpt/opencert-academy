@@ -1,85 +1,214 @@
 ---
 id: itil-l-1.1
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.1]
 lang: de
 title: "Konzepte des Produkt- und Servicemanagements"
-summary: "Definieren Sie Produkt, Service und Produkt- und Servicemanagement in klaren, operativen Begriffen."
+summary: "Definieren Sie Produkt, Service sowie Produkt- und Servicemanagement in klaren operativen Begriffen."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Digital product and service management concepts", "value creation"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["A shared understanding of how value is defined and delivered", "Measurable performance and informed decision-making"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Fall für das Executive Governance Review
+Die Leitung des Service Desk eröffnet ein Quartalsreview, nachdem drei Abteilungen dieselbe Entgeltabrechnungsplattform unterschiedlich beschrieben haben. Engineering nennt sie ein Produkt, weil dort Code entwickelt und veröffentlicht wird. Support nennt sie einen Service, weil Mitarbeitende an jedem Zahltag auf sie angewiesen sind. Finance fragt, warum Softwarelizenzen in einem Budget stehen, Bereitschaftsschichten hingegen in einem anderen. Ihr Ziel ist ein gemeinsames operatives Vokabular, das verbindet, was gebaut wird, welchen Wert Konsumenten erleben und wer Lebenszyklusentscheidungen von der Entstehung bis zur Stilllegung verantwortet.
+:::
 
-Eine Service Desk-Leitung eröffnet eine Prüfung, nachdem drei Teams dieselbe Plattform auf drei verschiedene Arten beschreiben. Das Anwendungsteam nennt sie ein Produkt, weil es sie baut und bereitstellt. Das Supportteam nennt sie einen Service, weil Benutzerinnen und Benutzer täglich von ihr abhängen. Die Finanzabteilung fragt, warum Lizenzkosten unter dem Produkt verbucht werden, während Personalkosten unter dem Service stehen. Die Leitung braucht einen gemeinsamen Satz von Definitionen, der das gebaute Ding, den erlebten Wert und die Managementarbeit trennt, die beide über die Zeit nützlich hält, ohne für jede Diskussion eine neue Genehmigungskette einzuführen.
+## Produkt, Service, Ergebnis und Ressourcen sauber trennen
 
-## Was Sie wissen müssen
+In ITIL Foundation (Version 5) stützt sich das Management digitaler Produkte und Services auf ein gemeinsames Verständnis darüber, wie Wert teamübergreifend definiert und bereitgestellt wird:
 
-### Produkt, Service und Ergebnis (outcome)
+- **Produkt**: ein greifbares oder digitales Angebot, das eine Organisation bereitstellt, etwa eine Entgeltabrechnungssoftware, ein verwalteter Cloud-Mandant oder ein Firmenlaptop. Ein Produkt ist eine Konfiguration von Ressourcen, die erstellt oder beschafft wurde, um sie Konsumenten anzubieten. Allein für sich liegt ein unkonfiguriertes Softwarepaket oder ein nicht provisioniertes Cloud-Konto brach, ohne im Alltag Geschäftsergebnisse zu liefern.
+- **Service**: ein Mittel zur Wertlieferung für Konsumenten, indem angestrebte Ergebnisse ermöglicht werden, ohne dass die Konsumenten alle zugrunde liegenden Betriebskosten und Risiken selbst tragen oder steuern müssen (zum Beispiel Unterstützung beim Abrechnungslauf, Zugriffsverwaltung, Hosting-Betrieb und Störungswiederherstellung). Der Konsument verlässt sich auf den Service, damit sich Abrechnungsfachleute auf korrekte Gehälter und gesetzliche Regeln konzentrieren können statt auf Datenbank-Patches oder Server-Failover.
+- **Ergebnis (Outcome)**: das greifbare Resultat, das für den Konsumenten tatsächlich zählt (Mitarbeitende am Zahltag korrekt bezahlt, Steuererklärungen fehlerfrei übermittelt und Prüfungsnachweise auf Anfrage abrufbar). Ergebnisse liegen bei den Geschäftszielen des Konsumenten, während technische Verfügbarkeit oder bereitgestellte Funktionen vom Anbieter erzeugte **Outputs** sind.
+- **Ressourcen**: begrenzte Einsatzmittel, die während des Managements verbraucht oder genutzt werden, darunter Personal, Budget, Räume, Lieferanten, Technologie und verlässliche Informationen. Jede Änderung, Supportschicht und Lizenzverlängerung greift auf diesen begrenzten Bestand zu; Kapazitäts- und Finanzierungsgrenzen müssen Lebenszyklusentscheidungen daher vom ersten Tag an prägen.
 
-Ein Produkt ist ein physisches oder digitales Angebot, das eine Organisation bereitstellt, etwa eine Softwareanwendung, ein Gerät oder eine verwaltete Plattform. Ein Service ist eine Art, einem Konsumenten (consumer) Wert durch laufende Arbeit, Support und Zugang zu Fähigkeiten zu liefern, die der Konsument nicht selbst besitzen oder allein betreiben muss. Das Produkt- und Servicemanagement deckt die volle Spanne von der Idee bis zur Stilllegung für beide Arten von Angeboten ab, sodass eine Bereitstellung, ein Supportdienstplan und eine Nutzungsentscheidung in ein Managementgespräch gehören, selbst wenn verschiedene Teams die Arbeit erledigen.
+Viele reale Angebote verbinden Güter und Services. Ein Laptop ist ein physisches Gut, während Image-Bereitstellung, Sicherheits-Patches, Garantieaustausch und Helpdesk-Unterstützung die begleitenden Services sind, die Beschäftigte arbeitsfähig halten. Ebenso kombiniert die Entgeltplattform ein Softwareprodukt (Berechnungsmodul, Steuertabellen, Berichtsmasken) mit fortlaufenden Services (Freigabetests, Identitätsprovisionierung, Überwachung des Abrechnungslaufs und Notfallwiederherstellung). Wer trennt, was gebaut wird, von dem, was es nutzbar hält, verhindert, dass Engineering und Support aneinander vorbeireden.
 
-Benennen Sie zuerst das Angebot und dann das Ergebnis, das es ermöglicht. Eine Lohnanwendung ist das Produkt. Pünktliche und korrekte Zahlung jeden Monat ist das Ergebnis. Der Service umfasst Hosting, Support, Zugangskontrolle und Wiederherstellungsarbeit, die dieses Ergebnis schützen. Prüfungsoptionen vertauschen diese Schichten oft absichtlich, weshalb Sie jeden späteren Begriff an der Schicht verankern sollten, die er beschreibt.
+| Governance-Ebene | Beispiel Entgeltplattform | Zentrale Managementfrage |
+|---|---|---|
+| Produkt | Abrechnungsanwendung, Berichtsmodul, Hosting-Mandant | Welche genaue Konfiguration wurde gebaut oder gekauft? |
+| Service | Abrechnungs-Support, Zugriffsverwaltung, Incident-Wiederherstellung | Welche laufende Fähigkeit schützt den Konsumenten in jedem Zyklus? |
+| Ergebnis | Belegschaft pünktlich und korrekt bezahlt | Welcher Wert bricht weg, wenn dies fehlschlägt? |
+| Ressource | Spezialisierte Engineering-Stunden, Lieferantengebühren, HR-Datenqualität | Welche knappen Inputs begrenzen die Leistung und verursachen Kosten? |
 
-### Management über die volle Spanne
+### Bauentscheidungen, Betriebskosten und Konsumentenrisiko verknüpfen
 
-Management ist keine einzelne Genehmigung bei der Einführung. Es umfasst die Entscheidung, was gebaut oder gekauft wird, die Gestaltung und Überführung des Angebots, seinen Betrieb und Support, das Lernen aus der Nutzung und seine Stilllegung oder Ersetzung, wenn der Wert sinkt. Die Wertschöpfung liegt innerhalb dieser Managementarbeit, weil Kosten, Risiko, Erfahrung und Nachhaltigkeit in jeder Phase wechseln. Eine günstige Einführung kann jahrelang teuren Support erzeugen, und ein starker Supportbetrieb kann Wert lange schützen, nachdem das Bauteam weitergezogen ist.
+Bewertet Engineering eine Abrechnungsfunktion ausschließlich als Produkt-Release, wird versteckter Supportaufwand leicht übersehen. Angenommen, Engineering liefert eine neue Steuerexport-Maske ohne automatische Eingabeprüfung oder verständliche Fehlermeldungen aus. Die Freigabeliste wirkt grün, weil der Code kompiliert und Unit-Tests besteht. Doch bei jedem monatlichen Lauf stoßen Sachbearbeitende auf kryptische Exportabbrüche, öffnen 40 dringende Tickets und verbringen 30 Arbeitsstunden damit, CSV-Dateien von Hand abzugleichen. Diese 30 Stunden und verzögerte Meldungen gehören zu den realen Kosten und Risiken des Angebots.
 
-Das Denken in Lebenszyklusphasen verhindert die übliche Trennung, bei der Bauteams den Erfolg bei der Inbetriebnahme beurteilen und Betriebsteams jede Folge erben. Fragen Sie, wer das Ergebnis nach der Bereitstellung besitzt, welche Kennzahlen den Wert Monat für Monat belegen und welche Entscheidung das Angebot stilllegen würde. Diese drei Fragen decken fehlende Verantwortung früh auf.
+Werden Lizenzen und Support gemeinsam unter einer Lebenszyklussicht finanziert, müssen Teams Entwicklungsabkürzungen gegen laufenden Betriebsaufwand abwägen. Zwei zusätzliche Tage für Eingabevalidierung und Betriebshandbücher während der Erstellung können über die nächsten drei Jahre hunderte Supportstunden einsparen. Umgekehrt ignoriert das Festhalten an einem veralteten Eigenbaumodul nur wegen bereits bezahlter Lizenz die steigenden Engineering-Stunden, Compliance-Risiken und die Überlastung der Belegschaft bei jedem Abrechnungslauf.
 
-### Waren, Services und Ressourcen in einem Bild
+## Ganzheitliches Lebenszyklusmanagement und messbare Wertschöpfung
 
-Viele Angebote mischen Waren und Services. Ein Laptop ist eine Ware, während Bereitstellung, Reparatur und Softwareverteilung Services um ihn herum sind. Cloud-Kapazität verhält sich ähnlich: Der Konsument mietet Zugang und Fachwissen, statt jeden Server zu besitzen. Ressourcen wie Menschen, Geld, Einrichtungen und Informationen werden während des Managements verbraucht oder eingesetzt, und jede Ressource hat einen Preis und eine Grenze. Wenn Sie Ressourcen ausdrücklich erfassen, verhindern Sie einen Plan, der unbegrenzte Expertenzeit oder kostenfreie Lieferantenkapazität annimmt.
+Produkt- und Servicemanagement umspannt den gesamten Lebenszyklus: entscheiden, was gebaut oder beschafft wird, entwerfen und überführen, im Live-Betrieb unterstützen und betreiben, Leistung messen, fortlaufend verbessern und bei sinkendem Wert geordnet stilllegen oder ersetzen. Den Launch-Tag als Ziellinie zu behandeln lässt ein Angebot ohne klare Mittel für Upgrades, Sicherheitskonformität oder spätere Außerbetriebnahme zurück.
 
-Erwähnt ein Szenario Personalzeit, Lieferantengebühren oder Datenqualität, behandeln Sie diese Erwähnung als Managementfakt und nicht als Hintergrundfarbe. Die richtige Antwort schützt in der Regel die knappe Ressource, benennt ihre verantwortliche Person und nennt den akzeptierten Zielkonflikt.
+Um den gesamten Lebenszyklus sauber zu steuern, beantwortet jede Phase vor dem Weitergehen eine konkrete Managementfrage:
+1. **Konzept und Finanzierung**: Welches Konsumentenergebnis rechtfertigt hier knappe Fachkräfte und Mittel, und welche Alternativen wurden verworfen?
+2. **Design sowie Erstellung oder Beschaffung**: Umfasst der Entwurf neben Fachfunktionen auch Operabilität (Monitoring, Zugriffskontrolle, Backups, Betriebshandbücher)?
+3. **Transition und Live-Betrieb**: Sind Supportteams geschult, Datenflüsse geprüft und Eskalationsschwellen aktiv, bevor Konsumenten auf das Angebot angewiesen sind?
+4. **Messung und fortlaufende Verbesserung**: Bestätigen Ergebnispünktlichkeit, Kosten je Abrechnungslauf, Betriebsrisiko und Nutzererlebnis, dass der Wert stabil bleibt?
+5. **Stilllegung oder Ablösung**: Wenn Wartungslast, Lieferantenrisiko oder Regulierungslücken den Nutzen übersteigen, wie werden historische Entgeltdaten archiviert und Nutzende sauber migriert?
 
-Die Überprüfung braucht eine neue Beobachtung und keine Erinnerung an die eben vorgenommene Änderung. Öffnen Sie den Ticketdatensatz für die Produkt- und Serviceprüfung erneut und vergleichen Sie den Vorherwert, die vorgenommene Aktion und den Nachherwert in denselben Feldern. Prüfen Sie neben dem unmittelbaren Ergebnis auch die Beständigkeit: Eine Einstellung, die am falschen Ort gespeichert wurde, eine Rolle, die der falschen Gruppe erteilt wurde, oder ein Dokument, das aus dem falschen Service Datensatz verlinkt ist, können einen flüchtigen Blick bestehen und bei der nächsten Prüfung scheitern. Schauen Sie auch seitwärts auf Nachbarn. Wenn sich ein Lieferantendatensatz geändert hat, bestätigen Sie, dass der Datensatz des Servicekonsumenten weiterhin auf den gültigen Vertrag zeigt. Wenn sich eine Wertstromkarte geändert hat, bestätigen Sie, dass verantwortliche Person und aktuelle Schrittzahlen weiterhin zum Teamboard passen. Wenn ein Practice Guide aktualisiert wurde, bestätigen Sie, dass die lokale Verfahrensanweisung auf die neue Version zeigt und nicht auf eine heruntergeladene Kopie, für die niemand mehr verantwortlich ist. Notieren Sie die genaue Quelle, die Sie konsultiert haben, das Datum und das Feld, das den Erfolg belegt hat, sodass eine prüfende Person die Kontrolle wiederholen kann, ohne Sie erneut um eine Anmeldung zu bitten. Diese Gewohnheit verwandelt eine plausible Antwort in Belege, und Belege sind es, die Prüfungsoptionen belohnen, wenn zwei Wahlmöglichkeiten hilfreich klingen, aber nur eine zum angegebenen Ziel, zum Umfang und zur Randbedingung passt.
-
-## So funktioniert es in der Praxis
-
-Bearbeiten Sie die Prüfung als kurze Ticketübung. Die Leitung muss eine Seite erstellen, die sowohl die Finanzabteilung als auch der Support nutzen können, sodass jeder Satz ein klares Subjekt und eine prüfbare Aussage braucht.
-
-1. Öffnen Sie den Service Datensatz und schreiben Sie Angebotsname, Konsumentengruppe und Ergebnis in jeweils eine Zeile.
-2. Listen Sie die Produktelemente getrennt von den laufenden Serviceelementen auf, die Benutzerinnen und Benutzer erleben.
-3. Erfassen Sie die wichtigsten monatlich verbrauchten Ressourcen mit einer verantwortlichen Person für Personal, Geld, Lieferanten und Informationsinputs.
-4. Nennen Sie die aktuellen Wertanzeichen: erreichtes Ergebnis, entstandene Kosten, getragenes Risiko und gemeldete Erfahrung.
-5. Benennen Sie die entscheidungsverantwortliche Person für Weiterführung, Änderung oder Stilllegung und schreiben Sie das nächste Prüfungsdatum in den Datensatz.
-6. Verlinken Sie die Seite abschließend mit dem gültigen Ticket, sodass die nächste prüfende Person Belege liest und keine Meinung.
-
-```text
-offering: payroll platform
-product: application, hosting tenant, reports
-service: pay run support, access help, incident recovery
-outcome: staff paid correctly on payday
-owner: service owner
-next review: end of quarter
+```oca-walkthrough
+{
+  "id": "itil-l-1-1-lifecycle",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Value Lifecycle",
+  "title": "Wie Produkt- und Servicemanagement Bauentscheidungen mit laufendem Wert verbindet",
+  "caption": "Wertschöpfung verlangt messbare Ergebnisse und klare Verantwortung vom Konzept bis zur Stilllegung, nicht nur beim Start.",
+  "trademark": "Illustrative service management schematic. ITIL is a registered trademark of PeopleCert. OpenCert Academy is not affiliated with or endorsed by PeopleCert.",
+  "nodes": [
+    { "id": "plan", "role": "Entscheiden", "label": "Umfang & Ressourcen" },
+    { "id": "build", "role": "Erstellen", "label": "Produkt-Release" },
+    { "id": "run", "role": "Betreiben", "label": "Serviceerbringung" },
+    { "id": "eval", "role": "Steuern", "label": "Messen & Stilllegen" }
+  ],
+  "edges": [
+    { "from": "plan", "to": "build", "label": "Budget & Owner" },
+    { "from": "build", "to": "run", "label": "Transition" },
+    { "from": "run", "to": "eval", "label": "Ergebnismetriken" }
+  ],
+  "steps": [
+    {
+      "label": "1. Ergebnis, Owner und knappe Ressourcen vorab benennen",
+      "note": "Dokumentieren Sie Personal, Lieferantenkosten und Zielergebnisse vor Baubeginn, damit Pläne keine unbegrenzte Arbeitszeit voraussetzen.",
+      "activeNodes": ["plan"],
+      "states": { "plan": "Owner & Budget fixiert" },
+      "badge": "Verhindert unfinanzierte Supportübergaben"
+    },
+    {
+      "label": "2. Produkt liefern und in den Live-Service überführen",
+      "note": "Ein billiger Bau ohne Monitoring oder Runbooks verursacht nach dem Launch jahrelange hohe Supportkosten.",
+      "activeNodes": ["build", "run"],
+      "activeEdge": "build->run",
+      "states": { "build": "App veröffentlicht", "run": "Support aktiv" },
+      "badge": "Ein Produkt entfaltet Wert nur als Teil des laufenden Service"
+    },
+    {
+      "label": "3. Ergebnisse messen und über Fortführung, Verbesserung oder Stilllegung entscheiden",
+      "note": "Nutzen Sie messbare Leistung (Kosten, Risiko, Nutzererlebnis, Ergebnis), um das Angebot über die gesamte Lebensdauer zu steuern.",
+      "activeNodes": ["run", "eval"],
+      "activeEdge": "run->eval",
+      "states": { "eval": "Quartalsreview" },
+      "badge": "Wert zeigt sich durch Ergebnisse, nicht durch Startapplaus oder Nutzungsmenge"
+    }
+  ]
+}
 ```
 
-Die Notiz trennt Schichten, die die Prüfung verwischt hatte. Die Finanzabteilung kann Produktkosten und Servicekosten in verschiedenen Zeilen sehen. Der Support kann sehen, welches Ergebnis sein Dienstplan schützt. Die Zeile zur verantwortlichen Person beendet die Gewohnheit, ein beliebtes Produkt so zu behandeln, als würde Beliebtheit allein Wert beweisen. Eine prüfende Person kann jetzt fragen, ob sich Kosten oder Risiko genug bewegt haben, um die Entscheidung zu ändern.
+## Interaktives Entscheidungsszenario: das Entgelt-Review steuern
 
-| Schicht | Beispiel | Managementfrage |
-|---|---|---|
-| Produkt | Lohnanwendung und Berichte | Was genau wurde gebaut oder gekauft? |
-| Service | Support, Wiederherstellung, Zugangshilfe | Welches Ergebnis wird jede Woche geschützt? |
-| Ergebnis | Korrekte Zahlung am Zahltag | Welchen Wert würden Benutzer bemerken, wenn es scheiterte? |
-| Ressource | Spezialistenzeit, Lieferantengebühren | Welcher knappe Input begrenzt die Lieferung? |
+Durchlaufen Sie unten das vierteljährliche Governance-Meeting. Wählen Sie die Managementmaßnahme, die Produkt, Service, Ressourcen und Lebenszyklusverantwortung am besten aufeinander abstimmt.
 
-## Häufige Fehler
+```oca-lab
+{
+  "id": "itil-l-1-1-branch",
+  "type": "branch",
+  "title": "Eigentümersplit zwischen Entgeltprodukt und Entgeltservice auflösen",
+  "prompt": "Treffen Sie zwei aufeinanderfolgende Governance-Entscheidungen für messbaren Wert und klare Lebenszyklusverantwortung.",
+  "trademark": "Illustrative management scenario. ITIL is a registered trademark of PeopleCert.",
+  "start": "n1",
+  "nodes": {
+    "n1": {
+      "prompt": "Schritt 1: Engineering argumentiert, da die Entgelt-App pünktlich mit null Release-Fehlern gestartet sei, sei der eigene Managementauftrag erledigt. Der Support meldet jedoch 40 dringende Tickets bei jedem Lauf. Was sollte der Service-Desk-Leiter vorschlagen?",
+      "choices": [
+        {
+          "label": "Einen gemeinsamen Service-Datensatz definieren, der Produkt-Releases, laufenden Support, knappe Ressourcen und das Zahltagsergebnis unter einem benannten Owner verbindet",
+          "outcome": "Starke Lebenszyklus-Governance",
+          "verdict": "best",
+          "explain": "Produkt- und Servicemanagement umfasst Entwicklung, Betrieb, Verbesserung und Stilllegung gemeinsam. Releases an laufende Supportkosten und Konsumentenergebnisse zu binden beendet die Trennung zwischen Build und Run.",
+          "next": "n2"
+        },
+        {
+          "label": "Ein separates Budget-Silo genehmigen, sodass Engineering Startmetriken und Support Ticketzahlen unabhängig verfolgt",
+          "outcome": "Verstärkt organisatorische Silos",
+          "verdict": "avoid",
+          "explain": "Baumetriken von Betriebsergebnissen zu trennen verschleiert die wahren Kosten billiger Launches, die hohen laufenden Support erzeugen."
+        }
+      ]
+    },
+    "n2": {
+      "prompt": "Schritt 2: Sechs Monate später sind die Anmeldezahlen hoch, weil sich jede Person für Gehaltsabrechnungen einloggen muss, doch manuelle Workarounds kosten 30 Stunden monatlich und gefährden gesetzliche Meldungen. Finance fragt, ob die Plattform starken Wert liefert. Wie sollte der Owner antworten?",
+      "choices": [
+        {
+          "label": "Berichten, dass hohe Login-Zahlen hohen Wert beweisen, und Änderungen auf nächstes Jahr verschieben",
+          "outcome": "Verwechselt Pflichtnutzung mit Wert",
+          "verdict": "avoid",
+          "explain": "Beliebtheit oder erzwungene Nutzung beweist keinen Wert. Steigende Betriebskosten, manuelle Mehrarbeit und Compliance-Risiko zeigen sinkenden Wert."
+        },
+        {
+          "label": "Messbare Nachweise zu Ergebnis, Kosten, Risiko und Personalstunden vorlegen, um eine Verbesserungs- oder Ablöseentscheidung auszulösen",
+          "outcome": "Evidenzbasierte Lebenszyklusentscheidung",
+          "verdict": "best",
+          "explain": "ITIL Version 5 betont messbare Leistung und fundierte Entscheidungen über Kosten, Risiko, Erlebnis und Nachhaltigkeit zur Steuerung von Fortführung, Verbesserung oder Stilllegung."
+        }
+      ]
+    }
+  }
+}
+```
 
-- **Das Produkt als Service bezeichnen.** Die Anwendung kann existieren, während der Service scheitert, sodass Sie jede Schicht mit ihren eigenen Belegen beurteilen sollten.
-- **Wert nur bei der Einführung beurteilen.** Kosten, Risiko und Erfahrung bewegen sich nach der Bereitstellung weiter und können die ursprüngliche Entscheidung umkehren.
-- **Ressourcen ignorieren.** Ein Plan ohne benannte Personen, Geld und Lieferantenkapazität ist ein Wunsch und kein Managementdatensatz.
-- **Beliebtheit als Wert behandeln.** Starke Nutzung kann Abhängigkeit, Gewohnheit oder fehlende Alternative anzeigen statt eines guten Ergebnisses.
-- **Verantwortung unklar lassen.** Gemeinsames Interesse ist gut, aber eine benannte verantwortliche Person muss die Entscheidung zur Weiterführung oder Stilllegung tragen.
+## Einen gemeinsamen Management-Datensatz strukturieren
 
-## Prüfungsschwerpunkt
+Um Engineering, Support und Finance auf ein Angebot auszurichten, führen Sie einen knappen, prüfbaren Datensatz statt einer aufgeblähten Präsentation:
 
-- Trennen Sie Produkt, Service, Ergebnis und Ressource in jeder Definitionsfrage, bevor Sie eine Option wählen.
-- Achten Sie auf die volle Spanne von der Erstellung bis zur Stilllegung, wenn eine Option Managementarbeit beschreibt.
-- Lehnen Sie Antworten ab, die bei Einführung, Kauf oder Beliebtheit enden, wenn das Szenario nach Wert über die Zeit fragt.
-- Wählen Sie die Option, die eine verantwortliche Person und eine knappe Ressource benennt, wenn ein Plan kostenfrei klingt.
+```text
+Angebot: Lohnabrechnungsplattform
+Produkt: Abrechnungsanwendung, Berichtsmodul, Hosting-Mandant
+Service: Support für Abrechnungsläufe, Zugriffsverwaltung, Störungsbehebung
+Ergebnis: Beschäftigte erhalten am Zahltag korrekte Gehälter
+Ressourcen: 0,5 FTE Support-Rotation, Lieferantenlizenz, Qualität der HR-Daten
+Entscheidungsverantwortung: Payroll Service Owner
+Nächster Lebenszyklus-Review: Quartalsende
+```
 
-## Zusammenfassung
+Dieser zentrale Datensatz erlaubt es Finance, Lizenz- und Personaleinsatz gemeinsam zu verfolgen, zeigt dem Support klar, welches Ergebnis seine Bereitschaft schützt, und benennt, wer über Korrekturinvestitionen oder die Ablösung entscheidet, wenn Risiken den Wert übersteigen.
 
-- Beginnen Sie bei der Produkt- und Serviceprüfung mit dem angegebenen Ergebnis, benennen Sie die verantwortliche Person und prüfen Sie den Datensatz, der das Ergebnis belegt.
-- **Produkt, Service und Ergebnis**: Ein Produkt ist ein physisches oder digitales Angebot, das eine Organisation bereitstellt, etwa eine Softwareanwendung, ein Gerät oder eine verwaltete Plattform.
-- **Management über die volle Spanne**: Management ist keine einzelne Genehmigung bei der Einführung.
-- **Waren, Services und Ressourcen in einem Bild**: Viele Angebote mischen Waren und Services.
-- Schließen Sie das Ticket erst, wenn eine neue Prüfung zum Ziel passt und die Belege im Datensatz stehen.
+### Das Quartalsreview mit prüfbaren Nachweisen durchführen
+
+Im Quartalsreview prüft der Service Owner den gemeinsamen Datensatz anhand von vier konkreten Nachweisen statt auf bloßes Bauchgefühl zu vertrauen:
+
+1. **Ergebnisprüfung**: Prüfen Sie, ob alle geplanten Läufe am Zahltag exakt abgeschlossen wurden und gesetzliche Meldungen ohne manuelle Notkorrekturen fristgerecht erfolgten.
+2. **Ressourcen- und Kostenabgleich**: Addieren Sie Lizenzgebühren, Cloud-Hosting, 0,5 FTE Supportbereitschaft sowie die monatlich 30 Stunden manueller Sachbearbeiter-Abgleiche zu den realen Kosten pro Lauf.
+3. **Risiko- und Resilienzinspektion**: Prüfen Sie Beinahe-Vorfälle, ungepatchte Abhängigkeiten und Wissensmonopole in der Bereitschaftsrotation.
+4. **Erlebnis- und Workaround-Check**: Befragen Sie Sachbearbeitende direkt, um Schatten-Tabellen oder wiederkehrende Beschwerden aufzudecken, die Verfügbarkeitsgrafiken verbergen.
+
+Bleiben manuelle Workarounds zwei Quartale in Folge über dem Schwellenwert oder steigt das Compliance-Risiko, nutzt der Service Owner diese Belege, um gezielte Automatisierung zu finanzieren oder einen geordneten Plattformwechsel zu terminieren, inklusive Budgetwirkung und nächstem Review-Datum im gemeinsamen Datensatz.
+
+### Ähnliche Prüfungsoptionen zu itil-1.1 unterscheiden
+
+Prüfungsszenarien zu diesem Lernziel testen oft, ob Sie **Outputs** von **Outcomes** und **einmalige Launch-Projekte** von **vollständigem Lebenszyklusmanagement** trennen. Prüfen Sie zwei konstruktiv klingende Optionen anhand von drei Filtern:
+- Konzentriert sich eine Option auf termingerechten Codeabschluss, während die andere Bauentscheidungen an Supportkapazität und Zahltagsergebnis knüpft, wählen Sie die Lebenszyklus-Option.
+- Nimmt eine Option Login-Zahlen, Feature-Tempo oder 99,95 % Serververfügbarkeit als Wertbeweis, während die andere konsumentenseitige Ergebnisse gegen Kosten, Risiko und Erlebnis abwägt, wählen Sie die Option für messbaren Wert.
+- Behandelt eine Option interne Engineering-Stunden als kostenlos, weil Gehälter ohnehin gezahlt werden, während die andere Mitarbeiterzeit als knappe Ressource zählt, wählen Sie die ressourcenbewusste Option.
+
+:::predict Vorher einschätzen: Eine Anwendung erreicht 99,95 % Verfügbarkeit und 10.000 tägliche Logins, erfordert aber ständige manuelle Workarounds zur Vermeidung von Abrechnungsfehlern. Beweist die hohe Verfügbarkeit starken Servicewert?
+Nein. Verfügbarkeit misst einen technischen Produkt-Output, und Anmeldehäufigkeit kann schlicht Pflichtnutzung widerspiegeln. Wert hängt davon ab, ob Konsumenten das angestrebte Ergebnis zu vertretbaren Kosten, Risiken und Erlebnissen erreichen.
+:::
+
+:::warning Typische Audit- und Prüfungsfehler in der Service-Governance
+- **Produkt mit Service gleichsetzen**: Eine fehlerfreie Software kann als Service scheitern, wenn Support, Zugriffsverwaltung oder Wiederherstellung versagen.
+- **Verantwortung beim Go-Live beenden**: Lebenszyklusmanagement läuft durch Betrieb, Verbesserung und spätere Stilllegung weiter.
+- **Knappe Ressourcen weglassen**: Pläne ohne Personalkapazität, Lieferantengebühren oder Datenqualität brechen unter Last zusammen.
+- **Nutzungsvolumen mit Wert verwechseln**: Gefangene Nutzende erzeugen hohen Traffic selbst bei teuren, fehleranfälligen Angeboten.
+- **Entscheidungsverantwortung vage in Gremien streuen**: Zusammenarbeit ist wertvoll, doch eine benannte Person muss für Fortführen, Ändern oder Stilllegen geradestehen.
+:::
+
+:::exam-lens Entscheidungskriterien für Lernziel itil-1.1 in ITIL Foundation (Version 5)
+- Ordnen Sie Beispiele vor der Antwortwahl sauber in Produkt, Service, Ergebnis und Ressource ein.
+- Bevorzugen Sie Antworten mit durchgängigem Lebenszyklusmanagement (Konzept bis Stilllegung) statt einmaliger Startmeilensteine.
+- Erkennen Sie, dass fundierte Entscheidungen auf messbarer Leistung bei Ergebnis, Kosten, Risiko und Erlebnis beruhen, nicht auf Popularität.
+- Wählen Sie Optionen, die explizit begrenzte Ressourcen und benannte Entscheidungsverantwortung berücksichtigen.
+:::

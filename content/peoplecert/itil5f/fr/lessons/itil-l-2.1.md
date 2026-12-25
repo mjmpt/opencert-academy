@@ -113,12 +113,12 @@ La gestion mature expose ces arbitrages ouvertement, désigne la personne décis
 Avant de financer la version suivante de l'application mobile, le Propriétaire de service passe en revue avec opérations magasin, ingénierie applicative, responsables de flux et prestataire de réparation une liste de contrôle commune :
 
 ```text
-Four-dimension checkout recovery record:
-- Organizations & People: 15-minute peak-shift refresher + named store triage lead per shift
-- Information & Technology: Technician mobile view exposes last 3 store faults + live asset ID
-- Partners & Suppliers:   Unified 12-code fault mapping + pre-staged spare scanners at regional hubs
-- Value Streams & Proc:   Single intake-to-parts dispatch triggered automatically at ticket triage
-- Shared outcome proof:   First-visit fix rate >= 85% and paper workaround forms retired
+Compte rendu de rétablissement des caisses selon les quatre dimensions :
+- Organisations et personnes : rappel de formation de 15 minutes pendant le pic et responsable de triage nommé par magasin et par quart
+- Information et technologie : vue mobile des techniciens affichant les 3 dernières défaillances du magasin et l’identifiant d’actif en direct
+- Partenaires et fournisseurs : cartographie commune de 12 codes de défaillance et scanners de rechange prépositionnés dans les centres régionaux
+- Flux de valeur et processus : acheminement unique de la demande à l’envoi des pièces, déclenché automatiquement au triage du ticket
+- Preuve du résultat partagé : taux de résolution dès la première visite >= 85% et retrait des formulaires papier de contournement
 ```
 
 Chaque équipe suit la même **taux de réparation dès la première visite** parallèlement à l'abandon des fiches papier. Si les magasins cessent d'utiliser le papier mais que les techniciens effectuent encore deux visites faute de pièces disponibles localement, le Propriétaire de service voit tout de suite que **Partenaires et Fournisseurs** ainsi que **Flux de valeur et Processus** exigent un ajustement supplémentaire plutôt que d'accuser l'adoption de l'appli.

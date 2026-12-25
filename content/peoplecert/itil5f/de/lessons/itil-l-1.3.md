@@ -1,90 +1,160 @@
 ---
 id: itil-l-1.3
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.3]
 lang: de
 title: "Serviceangebote und Serviceinteraktionen"
-summary: "Erklären Sie Serviceangebote und die Interaktionen, die Anbieter, Konsument und Partner verbinden."
+summary: "Erklären Sie Serviceangebote sowie die Interaktionen, die Anbieter, Konsumenten und Partner verbinden."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Discover how value is co-created", "Value co-creation"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Who is ITIL (Version 5) aimed at overall", "continual improvement"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Eskalation im Arbeitsplatzbetrieb
+Regionalbüroleitungen eskalieren ein wiederkehrendes Problem in der Abrechnungswoche: Beschäftigte können sich an gemeinsam genutzten Druckern nicht anmelden, Tickets springen zwischen Facility Management, IT Identity und einem externen Druckdienstleister hin und her, und der Dienstleister beharrt darauf, sein Vertrag decke nur Hardware-Reparaturen ab. Jede Gruppe meldet ihre eigene Queue als erledigt, doch die Regionalbüros können Lohnpakete weiterhin nicht rechtzeitig drucken. Ihre Aufgabe ist es, ein klares **Serviceangebot** mit expliziten Grenzen zu definieren und die gestörten **Serviceinteraktionen** zwischen den Teams zu reparieren.
+:::
 
-Ein Team für Einrichtungen und IT unterstützt einen gemeinsamen Druck- und Identitätsservice für regionale Büros. Büroleitungen beschweren sich, dass Tickets zwischen Teams hin und her geschoben werden, während der Lieferant sagt, sein Vertrag decke nur Geräte ab. Benutzerinnen und Benutzer erleben eine gestörte Anmeldung, gesperrte Konten und Drucker, die in der Lohnwoche ausfallen. Die verantwortliche Person für den Service muss das Angebot in einer Sprache beschreiben, mit der jede Partei handeln kann, und zeigen, wer was bereitstellt, wer was konsumiert und wo jede Übergabe Zeit oder Verantwortung verlieren kann.
+## Ein Serviceangebot rund um Konsumentenergebnisse schnüren
 
-## Was Sie wissen müssen
+Ein **Serviceangebot** ist eine formale Beschreibung eines oder mehrerer Services, gebündelt für den Bedarf einer bestimmten Konsumentengruppe. Ein klar verfasstes Angebot beendet Abgrenzungsstreitigkeiten schon vor dem Störfall, indem es fünf Punkte ausdrücklich festlegt:
 
-### Ein Angebot nennt Wert und Grenzen
+1. **Ziel-Konsumentengruppe**: Wer zur Nutzung des Angebots berechtigt ist (Mitarbeitende der Regionalbüros).
+2. **Beabsichtigtes Ergebnis**: Was der Konsument erreicht (verlässliche Anmeldung und Druckausgabe in der Spitzenwoche der Entgeltabrechnung).
+3. **Enthaltene Fähigkeiten**: Güter, Ressourcenzugang und Serviceaktionen zusammen (Identitätsentstörung, Druckwarteschlangenzugang, gesteuerte Druckerreparatur).
+4. **Explizite Ausschlüsse**: Was NICHT enthalten ist (etwa Support für private Heimdrucker).
+5. **Nutzungsbedingungen**: Voraussetzungen und vereinbarte Eskalationswege.
 
-Ein Serviceangebot (service offering) ist der definierte Satz von Fähigkeiten und Ergebnissen, der einem Konsumenten bereitgestellt wird, mit ausdrücklichen Grenzen. Eine nützliche Angebotsbeschreibung benennt den Konsumenten, das Ergebnis, die enthaltenen Fähigkeiten, die Ausschlüsse und die Bedingungen, unter denen Wert realisiert wird. Grenzen sind wichtig, weil ein Vertrag nur für Geräte und ein Arbeitsplatzergebnis verschiedene Angebote mit verschiedenen Kosten sind. Die meisten Streitigkeiten über Verantwortung beginnen als vage Angebotssprache.
+Richten Sie die Bündelung auf **Ergebnisvollständigkeit für den Konsumenten** aus, nicht nach der zufälligen internen Abteilungsstruktur der IT. Fehlen einem Angebot Ausschlüsse, löst jede unerwartete Anfrage Schuldzuweisungen aus; trennt ein Angebot eng gekoppelte Schritte über unkoordinierte Silos, müssen Konsumenten den Service selbst zusammenbauen.
 
-Schreiben Sie das Angebot so, dass eine neue Mitarbeiterin oder ein neuer Mitarbeiter entscheiden kann, ob eine Anforderung im Umfang liegt. Gelangen zwei vernünftige Leserinnen oder Leser zu gegenteiligen Antworten, braucht die Grenze einen weiteren Satz und keine weitere Besprechung.
+Beachten Sie, wie jedes der fünf Elemente ein konkretes Betriebsproblem in der Abrechnungswoche verhindert:
+- Die Benennung der **Ziel-Konsumentengruppe** verhindert, dass unberechtigte Anfragen Spitzenkapazität verbrauchen, ohne berechtigte Standorte auszuschließen.
+- Die Festlegung des **beabsichtigten Ergebnisses** zwingt Identity, Facility und Druckdienstleister, auf pünktlichen Entgeltdruck hinzuarbeiten statt einzelne Warteschlangeneinträge abzuschließen.
+- Das Bündeln der **enthaltenen Fähigkeiten** in einem Angebot sorgt dafür, dass Mitarbeitende genau eine Anfrage stellen statt zu raten, ob ein defekter Kartenleser zu IT Identity oder Facility gehört.
+- Veröffentlichte **explizite Ausschlüsse** (private Heimdrucker oder nicht standardisierte USB-Geräte) geben dem Service Desk klare Handhabe, Anfragen außerhalb des Umfangs binnen Minuten höflich abzulehnen.
+- Klare **Nutzungsbedingungen** (gültige Verzeichniszugänge, freigegebene Bürohardware, Eskalationsfristen in der Abrechnungswoche) machen deutlich, was der Konsument beisteuert, damit die Erbringung reibungslos läuft.
 
-### Interaktionen schaffen und konsumieren Wert
+## Serviceinteraktionen und verantwortliche Übergaben nachverfolgen
 
-Wert wird durch Interaktionen realisiert. Der Anbieter bietet Fähigkeiten an, der Konsument wendet sie auf die eigene Arbeit an, und Partner können Elemente dazwischen bereitstellen. Jede Interaktion kann Klarheit oder Reibung hinzufügen: Ein klares Anforderungsformular hilft, ein wiederholtes Zurücksetzen des Passworts kostet Vertrauen, und eine stille Lieferantenverzögerung bricht die Kette. Serviceinteraktionen umfassen Anforderungen, Vorfälle, Änderungen, Beratung und die Nutzung selbst, sodass der Service Datensatz den Weg zeigen sollte, den eine Benutzerin oder ein Benutzer tatsächlich geht.
+Wert entsteht nicht durch einen statischen Katalogeintrag; er entsteht in **Serviceinteraktionen** (Anfragen, Störungsmeldungen, Änderungen, Beratung und Alltagsbetrieb), die Konsument, Anbieter und unterstützende Lieferanten verknüpfen. Tickets prallen ab, wenn jedes Team nur sein eigenes Postfach optimiert, während niemand den Übergabeweg verantwortet.
 
-Bilden Sie die Übergaben ab und nicht nur den Endzustand. Hin und her geschobene Tickets sind ein Interaktionsfehler, selbst wenn jedes Team seine Aufgabe am Ende gut erledigt. Die richtige Antwort repariert die Übergabe oder benennt ihre verantwortliche Person.
+Bei der Eskalation im Regionalbüro verursachten drei Interaktionsfehler die 48-stündige Verzögerung, obwohl jedes Einzelteam seine interne Kennzahl einhielt:
+1. **Unstrukturierte Annahme**: Regionalmitarbeitende riefen bei Hardware direkt Facility an und schrieben bei Anmeldefehlern eine E-Mail an IT Identity, wodurch ein Vorfall in zwei unverbundene Tickets zerfiel.
+2. **Belegverlust bei der Übergabe**: Leitete Facility ein Ticket an den Druckdienstleister weiter, fehlten Drucker-Asset-ID und Fehlercodes des Kartenlesers, sodass der Dienstleister den Einsatz ablehnte.
+3. **Fehlende Ende-zu-Ende-Frist**: Der Druckdienstleister maß sein 4-Stunden-Reparatur-SLA ab Annahme eines vollständigen Auftrags, während niemand die gesamte Wartezeit des Konsumenten ab Stillstand des Entgeltdrucks maß.
 
-### Angebote werden für einen Konsumentenbedarf gepackt
+Zur Behebung braucht es **eine verantwortliche Übergaberolle** (hier den Service Desk), die die Konsumentenbeziehung von der Annahme bis zur Abnahme hält, einen verbindlichen Mindestdatensatz vor jeder Weiterleitung definiert und die Gesamtwiederherstellungszeit an der Abrechnungsfrist misst.
 
-Ein Serviceangebot wird um einen Konsumentenbedarf herum gestaltet und nicht um den internen Katalog des Anbieters. Die Paketierung entscheidet, welche Fähigkeiten gemeinsam reisen, welche optionale Extras sind und welche die Konsumenten selbst bereitstellen müssen. Gute Paketierung hält das Ergebnis mit einem stimmigen Satz von Aktionen, Waren und Zugangsrechten erreichbar. Schlechte Paketierung zwingt Konsumenten, den Service aus Fragmenten zusammenzubauen, und beschuldigt dann den Anbieter, wenn das zusammengesetzte Ergebnis unvollständig ist. Prüfungsszenarien testen dies, indem sie fragen, wer das zusammengesetzte Ergebnis besitzt, wenn Teile von mehreren Lieferanten kommen.
-
-Beurteilen Sie Paketierung an der Vollständigkeit des Ergebnisses für den Konsumenten und nicht daran, wie ordentlich der Anbieterkatalog aussieht.
-
-### Konsument und Anbieter sind Rollen und keine Gebäude
-
-Dasselbe Team kann nach oben Anbieter und nach unten Konsument sein. Ein Büroservice konsumiert Netzwerk- und Identitätsservices, während er Arbeitsplatzergebnisse für Beschäftigte bereitstellt. Diese Rollensicht verhindert Verwirrung, wenn interne Teams einander belasten, finanzieren oder voneinander abhängen. Rollen klären auch, wer Risiko akzeptieren kann, wer Erfahrung beurteilt und wer vor einer Änderung konsultiert werden muss. Gebäude und Abteilungsnamen ändern sich; Rollen in einer bestimmten Interaktion bleiben brauchbar.
-
-Legen Sie in einem Szenario die Rollen für diese Interaktion fest, bevor Sie eine Handlung beurteilen. Der Lieferant ist gleichzeitig Anbieter für die Reparatur von Geräten und Konsument von Zugangsinformationen, und jede Rolle trägt andere Pflichten.
-
-Die Überprüfung braucht eine neue Beobachtung und keine Erinnerung an die eben vorgenommene Änderung. Öffnen Sie den Ticketdatensatz für die Beschreibung des gemeinsamen Arbeitsplatzangebots erneut und vergleichen Sie den Vorherwert, die vorgenommene Aktion und den Nachherwert in denselben Feldern. Prüfen Sie neben dem unmittelbaren Ergebnis auch die Beständigkeit: Eine Einstellung, die am falschen Ort gespeichert wurde, eine Rolle, die der falschen Gruppe erteilt wurde, oder ein Dokument, das aus dem falschen Service Datensatz verlinkt ist, können einen flüchtigen Blick bestehen und bei der nächsten Prüfung scheitern. Schauen Sie auch seitwärts auf Nachbarn. Wenn sich ein Lieferantendatensatz geändert hat, bestätigen Sie, dass der Datensatz des Servicekonsumenten weiterhin auf den gültigen Vertrag zeigt. Wenn sich eine Wertstromkarte geändert hat, bestätigen Sie, dass verantwortliche Person und aktuelle Schrittzahlen weiterhin zum Teamboard passen. Wenn ein Practice Guide aktualisiert wurde, bestätigen Sie, dass die lokale Verfahrensanweisung auf die neue Version zeigt und nicht auf eine heruntergeladene Kopie, für die niemand mehr verantwortlich ist. Notieren Sie die genaue Quelle, die Sie konsultiert haben, das Datum und das Feld, das den Erfolg belegt hat, sodass eine prüfende Person die Kontrolle wiederholen kann, ohne Sie erneut um eine Anmeldung zu bitten. Diese Gewohnheit verwandelt eine plausible Antwort in Belege, und Belege sind es, die Prüfungsoptionen belohnen, wenn zwei Wahlmöglichkeiten hilfreich klingen, aber nur eine zum angegebenen Ziel, zum Umfang und zur Randbedingung passt.
-
-## So funktioniert es in der Praxis
-
-Entwerfen Sie die Angebotsbeschreibung und den Interaktionspfad für den gemeinsamen Arbeitsplatzservice und prüfen Sie sie gegen den Ausfall in der Lohnwoche.
-
-1. Benennen Sie die Konsumentengruppe, das Ergebnis und die monatlichen Bedingungen, unter denen das Ergebnis am meisten zählt.
-2. Listen Sie die enthaltenen Fähigkeiten und die zwei am stärksten umstrittenen Ausschlüsse in klaren Worten auf.
-3. Zeichnen Sie den Anforderungspfad von der Bürobenutzerin oder dem Bürobenutzer über Service Desk, Identitätsteam, Netzwerkteam und Lieferanten.
-4. Markieren Sie jede Übergabe mit einer benannten verantwortlichen Person und den Belegen, die mit dem Ticket reisen.
-5. Schreiben Sie einen Typ hin und her geschobener Tickets als einen einzigen verantwortlichen Pfad mit einer Frist für die Eskalation neu.
-6. Veröffentlichen Sie die Beschreibung dort, wo Antragstellende und Lieferanten sie lesen, und verlinken Sie sie aus dem Service Datensatz.
-
-```text
-offering: workplace sign in and printing for regional offices
-consumer outcome: staff work without access delay
-included: identity support, print repair, guided requests
-excluded: personal device repair (separate offering)
-handoff owner: service desk for user facing path
+```oca-walkthrough
+{
+  "id": "itil-l-1-3-interactions",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Service Interactions",
+  "title": "Abprallende Tickets durch einen verantwortlichen Interaktionspfad beseitigen",
+  "caption": "Wert fließt, wenn Rollen, Übergabenachweise und eine zentrale Nutzerverantwortung Anbieter, interne Teams und Vertragslieferanten verbinden.",
+  "trademark": "Illustrative service management schematic. ITIL is a registered trademark of PeopleCert. OpenCert Academy is not affiliated with or endorsed by PeopleCert.",
+  "nodes": [
+    { "id": "user", "role": "Konsument", "label": "Regionalpersonal" },
+    { "id": "desk", "role": "Übergabe-Owner", "label": "Service Desk" },
+    { "id": "idteam", "role": "Interner Anbieter", "label": "Identity-Team" },
+    { "id": "vendor", "role": "Lieferant", "label": "Druckdienstleister" }
+  ],
+  "edges": [
+    { "from": "user", "to": "desk", "label": "Einzelannahme" },
+    { "from": "desk", "to": "idteam", "label": "Auth-Prüfung" },
+    { "from": "idteam", "to": "vendor", "label": "Geräte-Einsatz" }
+  ],
+  "steps": [
+    {
+      "label": "1. Konsument tritt über eine klare Angebotsgrenze ein",
+      "note": "Regionalpersonal meldet eine Druckanmeldestörung über genau ein veröffentlichtes Arbeitsplatzangebot statt zwischen IT und Facility zu raten.",
+      "activeNodes": ["user", "desk"],
+      "activeEdge": "user->desk",
+      "states": { "user": "Abrechnung blockiert", "desk": "Hält Nutzerpfad" },
+      "badge": "Service Desk bleibt Ende-zu-Ende verantwortlich"
+    },
+    {
+      "label": "2. Strukturierte Nachweise wandern durch die interne Übergabe",
+      "note": "Der Service Desk erfasst Nutzer-ID, Drucker-ID und Fehlercode einmalig und leitet mit definierter Eskalationsfrist an das Identity-Team weiter.",
+      "activeNodes": ["desk", "idteam"],
+      "activeEdge": "desk->idteam",
+      "states": { "idteam": "Prüft Ausweis/SSO" },
+      "badge": "Klare Übergabedaten verhindern Rückfragen an frustrierte Mitarbeitende"
+    },
+    {
+      "label": "3. Vertragslieferant führt abgegrenzte Hardwarereparatur aus",
+      "note": "Sobald Identity gültige Zugänge bestätigt, geht der Hardwarefall unter Vertrag raus, während der Service Desk die Gesamtwiederherstellung misst.",
+      "activeNodes": ["idteam", "vendor"],
+      "activeEdge": "idteam->vendor",
+      "states": { "vendor": "Repariert Hardware" },
+      "badge": "Gerätevertrag stützt das Angebot; Anbieter verantwortet Ergebnis"
+    }
+  ]
+}
 ```
 
-Die Beschreibung beendet den Lieferantenstreit, indem sie die Reparatur von Geräten vom breiteren Arbeitsplatzergebnis trennt. Die verantwortliche Person für die Übergabe besitzt den Benutzerpfad, selbst wenn Spezialistenteams die Reparaturarbeit erledigen. Prüfungsszenarien belohnen diese Trennung, weil sie zeigt, wo Verantwortung sitzt, ohne zu leugnen, dass Partner echte Arbeit innerhalb des Services erledigen.
+## Anbieter und Konsument sind Interaktionsrollen, keine Organigrammkästchen
 
-| Element | Frage, die es beantwortet | Fehler bei fehlendem Element |
-|---|---|---|
-| Angebotsgrenze | Was ist enthalten und was ist ausgeschlossen? | Umfangstreitigkeiten und hin und her geschobene Tickets |
-| Interaktionspfad | Wie reist Wert? | Übergaben verlieren Belege und Zeit |
-| Rollensicht | Wer stellt hier bereit und wer konsumiert hier? | Verantwortung folgt Gebäuden |
+Dasselbe interne Team tritt routinemäßig in einer Interaktion als **Anbieter** und in einer anderen als **Konsument** auf:
 
-## Häufige Fehler
+| Interaktionskontext | Rolle von Workplace IT | Rolle des Identity-Teams | Rolle des externen Druckdienstleisters |
+|---|---|---|---|
+| **Bereitstellung des Regionaldrucks** | **Anbieter** (verantwortet Gesamtergebnis) | Unterstützender interner Anbieter | **Lieferant** (erbringt vertragliche Hardwarereparatur) |
+| **Nutzung von SSO-Verzeichnistoken** | **Konsument** | **Anbieter** | Nicht beteiligt |
+| **Ausstellung von Ausweisen für Fremdtechniker** | **Anbieter** (gewährt temporären Zugang) | Zugriffsautorisierer | **Konsument** (nutzt Zugangsdaten) |
 
-- **Ein Angebot ohne Ausschlüsse schreiben.** Alles klingt enthalten, sodass jeder Fehler zum Fehler einer anderen Person wird.
-- **Kästen abbilden, aber keine Übergaben.** Teams können vollständig aussehen, während der Benutzerpfad zwischen ihnen zusammenbricht.
-- **Abteilungen als Rollen behandeln.** Ein Team kann einen Service bereitstellen und in derselben Woche einen anderen Service konsumieren.
-- **Den Lieferanten das Benutzerergebnis definieren lassen.** Eine Geräteklausel deckt weder die Anmeldeerfahrung noch den Druck der Lohnwoche ab.
-- **Die Beschreibung in einem Präsentationsdeck halten.** Veröffentlichen Sie sie im Service Datensatz, wo Antragstellende danach handeln.
+Die Festlegung von Rollen je Interaktion schafft sofort Klarheit: Der Lieferant erbringt Gerätereparaturen gemäß Vertrag, während der interne Serviceanbieter für das vollständige Arbeitsplatzergebnis verantwortlich bleibt.
 
-## Prüfungsschwerpunkt
+```text
+Veröffentlichtes Serviceangebot (Anmeldung und Druck in Regionalbüros):
+- Konsumenten:      Beschäftigte in Regionalbüros
+- Ergebnis:         Anmeldung und Druck von Gehaltsunterlagen ohne Verzögerung
+- Enthalten:        Hilfe bei Identitätsproblemen, Druckwarteschlange, Lieferanteneinsatz
+- Ausgeschlossen:   Private Heimdrucker (außerhalb des Umfangs)
+- Übergabe-Owner:   Service Desk verantwortet Nutzerkommunikation und Eskalationsfristen
+```
 
-- Nennen Sie Konsument, Ergebnis, Enthaltenes und Ausgeschlossenes, bevor Sie Fragen zum Umfang beurteilen.
-- Folgen Sie dem Interaktionspfad, wenn ein Szenario hin und her geschobene Tickets oder verlorene Belege beschreibt.
-- Legen Sie Anbieter- und Konsumentenrollen pro Interaktion fest und nicht pro Organisationsplan.
-- Wählen Sie die verantwortliche Person für die Übergabe statt des nächsten Spezialistenteams.
+### Das korrigierte Angebot in der nächsten Abrechnungswoche prüfen
 
-## Zusammenfassung
+Bevor der Workplace-IT-Service-Owner die Eskalation als behoben schließt, prüft er während des nächsten monatlichen Abrechnungsfensters vier konkrete Betriebssignale:
+1. **Einhaltung des zentralen Eingangs**: Bestätigen Sie, dass 100 % der regionalen Druck- und Anmelde-Incidents über das veröffentlichte Angebot eingehen und nicht über private Team-Postfächer.
+2. **Null abprallende Tickets**: Prüfen Sie Übergaben zwischen Service Desk, Identity-Team und externem Dienstleister, um sicherzustellen, dass Nutzer-ID, Drucker-Asset-ID und Fehlercodes beim ersten Transfer vollständig vorliegen.
+3. **Ende-zu-Ende-Wiederherstellungszeit**: Vergleichen Sie die 4-Stunden-Reparaturuhr des Dienstleisters mit der gesamten Wartezeit des Konsumenten von der Ticketaufgabe bis zum erfolgreichen Druck der Abrechnungspakete.
+4. **Klarheit bei Ausschlüssen**: Prüfen Sie, ob Anfragen außerhalb des Umfangs (wie Heimdrucker) sauber unter Verweis auf den veröffentlichten Ausschluss geschlossen statt fallweise ausdiskutiert wurden.
 
-- Beginnen Sie bei der Beschreibung des gemeinsamen Arbeitsplatzangebots mit dem angegebenen Ergebnis, benennen Sie die verantwortliche Person und prüfen Sie den Datensatz, der das Ergebnis belegt.
-- **Ein Angebot nennt Wert und Grenzen**: Ein Serviceangebot ist der definierte Satz von Fähigkeiten und Ergebnissen, der einem Konsumenten bereitgestellt wird, mit ausdrücklichen Grenzen.
-- **Interaktionen schaffen und konsumieren Wert**: Wert wird durch Interaktionen realisiert.
-- **Angebote werden für einen Konsumentenbedarf gepackt**: Ein Serviceangebot wird um einen Konsumentenbedarf herum gestaltet und nicht um den internen Katalog des Anbieters.
-- **Konsument und Anbieter sind Rollen und keine Gebäude**: Dasselbe Team kann nach oben Anbieter und nach unten Konsument sein.
-- Schließen Sie das Ticket erst, wenn eine neue Prüfung zum Ziel passt und die Belege im Datensatz stehen.
+Hält der Lieferant seine Vertragsfristen ein, während die Gesamtwartezeit dennoch die Abrechnungsfrist reißt, passt der Service Owner die internen Identity-Übergabefristen an, statt den Lieferanten zu beschuldigen.
+
+### Ähnliche Prüfungsoptionen zu itil-1.3 unterscheiden
+
+Prüfungsfragen zu Serviceangeboten und Interaktionen testen oft, ob Sie **interne Aufbauorganisation** mit **konsumentengerichteten Rollen** verwechseln. Wenden Sie beim Vergleichen drei Regeln an:
+- Bevorzugen Sie **gebündelte, ergebnisvollständige Serviceangebote** mit expliziten Ausschlüssen gegenüber Katalogen, die nur interne IT-Teamnamen abbilden.
+- Verorten Sie die **Ende-zu-Ende-Ergebnisverantwortung** beim internen Serviceanbieter, selbst wenn ein externer Lieferant technische Teilleistungen vertraglich erbringt.
+- Bestimmen Sie **Anbieter**, **Konsument** und **Lieferant** dynamisch für genau die im Fragetext beschriebene Interaktion, statt Abteilungsnamen als unveränderlich zu behandeln.
+
+:::predict Vorher einschätzen: Ein externer Drucklieferant erfüllt sein Hardware-Reparatur-SLA binnen 4 Stunden, doch Regionalmitarbeitende warteten 2 Tage, weil das Ticket ohne Drucker-IDs zwischen IT und Facility hin- und hergereicht wurde. Wer verantwortet die Behebung des zusammengesetzten Nutzererlebnisses?
+**Der interne Serviceanbieter (und sein benannter Service Owner).** Der Lieferant hat seine abgegrenzte Hardwareleistung erfüllt, aber das Zusammenführen von Fähigkeiten, Übergaben und Ende-zu-Ende-Konsumentenergebnissen obliegt dem Anbieter des Arbeitsplatzservice.
+:::
+
+:::warning Typische Fehler bei Serviceangeboten und Interaktionen
+- **Angebote ohne explizite Ausschlüsse veröffentlichen**: Unklare Grenzen verwandeln jeden Sonderfall in einen Zuständigkeitskonflikt.
+- **Bereiche ohne Übergaben gestalten**: Selbst schnelle Einzelteams enttäuschen Konsumenten, wenn Tickets zwischen Queues abprallen und Kontext verlieren.
+- **Organigramm-Etiketten mit Interaktionsrollen verwechseln**: Ein Team kann nach oben einen Service bereitstellen und nach unten Netz- oder Identitätsservices konsumieren.
+- **Einen engen Lieferantenvertrag das Konsumentenergebnis definieren lassen**: Hardwareklauseln ersetzen keine durchgängige Arbeitsplatzverantwortung.
+:::
+
+:::exam-lens Prüfpunkte für Lernziel itil-1.3 in ITIL Foundation (Version 5)
+- Definieren Sie ein **Serviceangebot** mit klarer Zielgruppe, Ergebnis, enthaltenen Fähigkeiten und **expliziten Ausschlüssen**.
+- Erkennen Sie, dass **Wert durch Serviceinteraktionen verwirklicht wird**; abprallende Tickets und verlorene Übergabedaten sind Interaktionsmängel, die eine verantwortliche Rolle verlangen.
+- Vergeben Sie **Anbieter**, **Konsument** und **Lieferant** als dynamische **Rollen je Interaktion**, nicht als dauerhafte Abteilungstitel.
+:::

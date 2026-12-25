@@ -1,91 +1,113 @@
 ---
 id: itil-l-4.5
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.5]
 lang: fr
-title: "Pratiques de gestion et guides de pratiques"
-summary: "Expliquez les pratiques de gestion, les guides de pratiques et leur adoption locale."
+title: "Pratiques de gestion et guides de pratique"
+summary: "Expliquer les pratiques de gestion, les guides de pratique et leur adoption au niveau local."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["management practices", "official practice guides support consistent"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The guiding principles that inform practical decision-making", "The practices that enable digital product and service delivery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scénario
+:::brief Standardisation opérationnelle multi-dépôts
+Une organisation nationale de gestion d'installations traite pannes, recherches de causes racines et changements de maintenance par des habitudes informelles non écrites transmises par des coordinateurs anciens dans chaque dépôt. Lorsqu'un coordinateur chevronné part à la retraite, la qualité de réponse chute brutalement, les nouveaux arrivants inventent des étapes contradictoires et les auditeurs de conformité ne trouvent aucune preuve homogène entre dépôts. Passer d'habitudes personnelles fragiles à une capacité organisationnelle fiable suppose d'adopter les **pratiques de gestion ITIL** à l'aide des **guides de pratique officiels**, adaptés avec discernement à la réalité locale.
+:::
 
-Un groupe des installations conduit la gestion des incidents, la revue des problèmes et l'approbation des changements avec des habitudes locales respectées que personne n'a écrites. Lorsqu'une coordinatrice senior part, la qualité de réponse varie selon le dépôt, les nouveaux venus inventent des étapes et les auditeurs demandent quelle pratique éprouvée suit chaque équipe. La responsable des opérations veut que les pratiques de gestion soient adoptées par des guides officiels, adaptées au contexte local et mesurées aux résultats plutôt qu'à la possession de documents.
+## Ce qu'est réellement une pratique de gestion
 
-## Ce qu'il faut savoir
+Une **pratique de gestion** est un ensemble de ressources organisationnelles (personnes formées, processus et procédures définis, outils, informations, règles partenaires et mesures de résultat) conçu pour réaliser un travail récurrent et atteindre un objectif précis de manière cohérente.
 
-### Les pratiques sont des manières éprouvées de travailler
+Parce qu'une pratique couvre les quatre dimensions plutôt que d'être un simple schéma PDF :
+- La **gestion des incidents** restaure rapidement et de façon fiable l'exploitation normale du service.
+- La **gestion des problèmes** réduit la probabilité et l'impact des incidents récurrents en identifiant les causes racines et en gérant contournements et erreurs connues.
+- L'**habilitation des changements** maximise la réussite des changements de service tout en maîtrisant le risque.
+- La **gestion des niveaux de service**, la **gestion des fournisseurs** et l'**amélioration continue** détiennent chacune des résultats récurrents distincts dans tout le système de valeur.
 
-Une pratique de gestion est un ensemble de ressources organisationnelles, de capacités et de manières de travailler éprouvées pour produire un type de résultat. Les pratiques couvrent des domaines comme la gestion des incidents, la gestion des problèmes, l'habilitation des changements, la gestion des niveaux de service, l'amélioration continue et la gestion des fournisseurs. La valeur d'une pratique réside dans une capacité réutilisable : des personnes formées, des procédures convenues, des outils et des mesures qu'une autre équipe peut adopter sans redécouvrir chaque leçon. L'habitude locale seule est fragile, car elle part avec les individus.
+Lorsqu'une organisation dépend exclusivement de héros individuels non documentés, la capacité disparaît dès qu'un collaborateur change de poste. Dans l'organisation multi-dépôts, transformer le savoir tacite des coordinateurs en véritable pratique de gestion exige d'équiper les **quatre dimensions** autour de chaque pratique :
+- **Organisations et personnes** : nommer un **propriétaire de pratique** responsable par pratique et former les coordinateurs de dépôt à des règles partagées de tri et d'escalade.
+- **Information et technologie** : configurer la classification obligatoire des tickets, les champs d'erreurs connues et les journaux de risque de changement dans la plateforme de service partagée plutôt que dans des carnets privés.
+- **Partenaires et fournisseurs** : aligner les prestataires externes de maintenance exactement sur les mêmes définitions de priorité d'incident et fenêtres de préavis de changement que les dépôts internes.
+- **Flux de valeur et processus** : intégrer des procédures sobres d'une page directement dans les flux de répartition des dépôts afin de capter les preuves au fil du travail quotidien, sans les reconstituer des semaines plus tard pour les auditeurs.
 
-Nommez la pratique par le résultat qu'elle produit de façon fiable. Si un scénario décrit un chaos répété d'incidents, l'élément manquant est en général l'adoption d'une pratique avec des procédures et des mesures, et non l'effort.
+## Utiliser les guides de pratique avec sagesse : adapter, ne pas copier aveuglément
 
-### Les guides de pratiques soutiennent une adoption cohérente
+Les **guides de pratique officiels ITIL** documentent objectif, concepts clés, rôles, flux de travail, facteurs de succès, métriques et liens avec les autres pratiques. Une adoption efficace se situe exactement entre deux extrêmes courants :
 
-Les guides officiels de pratiques décrivent l'objectif, les concepts clés, les activités, les rôles, les métriques et les relations de chaque pratique. Ils donnent aux équipes une référence partagée qui peut être adaptée au contexte, à la réglementation, à la taille et à la technologie. Un guide ne remplace pas le jugement, et copier chaque activité dans une petite équipe peut créer du gaspillage. Une bonne adoption sélectionne les activités pertinentes, définit des procédures locales, attribue des responsables et commence tôt à mesurer les résultats.
+| Posture d'adoption | Ce que font les équipes | Échec prévisible |
+|---|---|---|
+| **Réinvention locale pure** | Ignorer les guides éprouvés et inventer des habitudes ad hoc dépôt par dépôt | Qualité inégale, intégration lente et répétition d'erreurs évitables |
+| **Copie rigide à l'identique** | Copier d'un bloc chaque rôle, comité et document de 30 guides dans une petite équipe | Bureaucratie documentaire lourde (« documentation d'étagère ») abandonnée par le terrain |
+| **Adaptation progressive guidée par les douleurs (Meilleur)** | Commencer par les 2 ou 3 pratiques qui pénalisent le plus les résultats aujourd'hui, adapter les guides officiels en procédures locales simples, nommer des propriétaires et mesurer les résultats | Crédibilité rapide, vocabulaire partagé et preuves d'audit durables |
 
-Dans les options d'examen, préférez une adaptation guidée avec une propriété locale plutôt que la copie rigide ou la réinvention complète.
+Considérez un guide de pratique officiel comme une référence architecturale éprouvée plutôt que comme un code juridique rigide. Un bureau de support de 15 personnes pour les dépôts n'a pas besoin de cinq comités distincts pour pratiquer l'**habilitation des changements** ; il lui faut des paliers de risque clairs, des modèles de maintenance standard préautorisés et une règle rapide de revue par les pairs pour les changements plus risqués.
 
-### L'adoption des pratiques doit partir de la douleur
+## Intégrer les pratiques dans le flux de la chaîne de valeur
 
-Une organisation a rarement besoin de toutes les pratiques à la fois. Une adoption séquencée à partir de la douleur actuelle fonctionne le mieux : commencez là où les incidents, les changements ou les problèmes fournisseurs font le plus mal, adoptez la structure des guides de pratiques pour ce domaine, prouvez la valeur avec des métriques, puis étendez. Les programmes de pratiques en big bang s'effondrent sous leur propre paperasse. Une adoption séquencée construit aussi progressivement le langage commun, que les pratiques ultérieures peuvent réutiliser au lieu de le redéfinir.
+Les pratiques ne sont pas des silos autonomes ; elles opèrent *à l'intérieur* des activités de la **chaîne de valeur**, guidées par les **principes directeurs** et bornées par la **gouvernance**. Un flux de valeur complet d'incident utilisateur appelle couramment le **centre de services**, la **gestion des incidents**, la **gestion des problèmes**, l'**habilitation des changements** et la **gestion des connaissances** en enchaînement.
 
-Choisissez un séquencement mené par la douleur plutôt que des déploiements menés par l'exhaustivité. Les premiers gains financent la crédibilité de la pratique suivante.
-
-### Les pratiques s'assemblent dans le système de valeur
-
-Les pratiques opèrent à l'intérieur des activités de la chaîne de valeur, guidées par les principes et bornées par la gouvernance. La pratique d'incident soutient l'activité de fourniture et de support, tandis que la pratique d'amélioration alimente chaque activité avec une preuve. Le chevauchement est normal, car un résultat peut exiger plusieurs pratiques en séquence. Cartographier l'usage des pratiques jusqu'au flux de la chaîne évite les procédures en double pour la même étape et les lacunes où personne ne possède une tâche récurrente.
-
-Retracez une tâche récurrente du scénario jusqu'à la pratique qui la possède. Un travail récurrent sans responsable est une lacune de pratique, même lorsque des personnes occupées l'absorbent actuellement.
-
-La vérification exige une observation nouvelle, et non le souvenir du changement qui vient d'être fait. Rouvrez l'enregistrement du ticket pour le plan d'adoption des pratiques des installations et comparez, dans les mêmes champs, la valeur avant, l'action menée et la valeur après. Vérifiez aussi la persistance, et pas seulement le résultat immédiat : un paramètre enregistré au mauvais endroit, un rôle attribué au mauvais groupe ou un document lié au mauvais enregistrement de service passera un examen rapide et échouera au prochain audit ou au prochain incident. Regardez aussi les éléments voisins. Si un enregistrement fournisseur a changé, confirmez que l'enregistrement du consommateur de service pointe toujours vers le contrat en vigueur. Si une carte de flux de valeur a changé, confirmez que le responsable et les nombres d'étapes actuels correspondent toujours au tableau de l'équipe. Si un guide de pratique a été mis à jour, confirmez que la procédure locale pointe vers la nouvelle version, et non vers une copie téléchargée que plus personne ne possède. Enregistrez la source exacte consultée, la date et le champ qui a prouvé le succès, afin qu'un relecteur puisse répéter le contrôle sans vous demander de vous reconnecter. Cette habitude transforme une réponse plausible en preuve, et c'est la preuve que récompensent les options d'examen lorsque deux choix semblent utiles mais qu'un seul correspond à l'objectif, au périmètre et à la contrainte énoncés.
-
-## Comment cela fonctionne en pratique
-
-Adoptez trois pratiques centrales pour le groupe des installations au moyen de guides, de procédures locales et de mesures de résultat.
-
-1. Sélectionnez les pratiques d'incident, de problème et de changement comme le premier jeu d'adoption à partir de la preuve d'échecs récurrents.
-2. Attribuez un responsable de pratique par pratique et publiez la référence du guide officiel dans l'enregistrement de service.
-3. Écrivez de courtes procédures locales qui gardent les activités requises et suppriment les étapes qui n'ajoutent aucun contrôle.
-4. Définissez des mesures par pratique : résultat de restauration, suppression des causes d'incidents répétés et taux de succès des changements.
-5. Formez les coordinateurs par dépôt avec le même langage de procédure et un standard partagé de preuve de ticket.
-6. Revoyez les résultats chaque mois et révisez les procédures locales là où les étapes du guide échouent dans la réalité des dépôts.
+Cartographier exactement où chaque pratique se branche dans le flux de valeur referme deux brèches chroniques :
+1. Supprime les **procédures locales en doublon** rédigées séparément par deux équipes pour un même passage de relais.
+2. Met fin au **travail récurrent orphelin** que le personnel débordé absorbait auparavant de façon informelle sans propriétaire ni mesure.
 
 ```text
-practices adopted: incident, problem, change
-owner per practice: named coordinator lead
-guide reference: official practice guides linked
-local procedure: required steps only, evidence standard
-measures: outcome success, repeats removed, change success
+Plan d’adoption progressive des pratiques pour la gestion des installations :
+- Vague 1 (fondée sur les difficultés) : gestion des incidents, gestion des problèmes, habilitation des changements
+- Responsabilité : un responsable de pratique nommé par pratique, lié aux guides de pratique officiels
+- Procédure locale : étapes concises sur 1 page pour le dépôt et champs de preuve obligatoires dans le ticket
+- Mesures de résultat : délai de rétablissement du service | suppression des incidents répétés | taux de réussite des changements
+- Cadence de revue : revue mensuelle des résultats et adaptation des procédures locales aux changements sur le terrain
 ```
 
-L'adoption convertit un savoir-faire personnel en capacité organisationnelle. Les dépôts gardent une adaptation locale là où elle compte, tandis que la preuve et les mesures deviennent comparables. Le départ d'un expert cesse d'être un risque de service, car les procédures, la formation et les mesures portent la pratique. Les auditeurs gagnent une trace du guide à la procédure locale jusqu'à l'enregistrement du résultat.
+### Vérifier si les pratiques de la Vague 1 sont réellement adoptées dans les dépôts
 
-| Élément de pratique | Exemple des installations | Substitut faible |
-|---|---|---|
-| Objectif et résultat | Rétablir le service, supprimer les causes | Rester affairé tout le quart |
-| Guide | Référence officielle par pratique | Mémoire du personnel senior |
-| Procédure locale | Étapes courtes de dépôt, règles de preuve | Manuel copié que personne n'utilise |
-| Mesures | Succès de résultat par pratique | Nombre de tickets seul |
+Quatre-vingt-dix jours après le déploiement de la Vague 1 sur les dépôts d'installations, les propriétaires de pratique vérifient l'adoption en direct à l'aide de preuves opérationnelles plutôt qu'en comptant des manuels signés :
+1. **Audit de tickets en direct** : échantillonnez vingt pannes récentes en dépôt et confirmez que les coordinateurs ont saisi priorité, état du contournement et horodatages de rétablissement de manière homogène sans appeler les anciens au téléphone.
+2. **Suivi des incidents répétés** : vérifiez que les pannes récurrentes de climatisation et d'électricité ont migré des files d'incidents vers la **gestion des problèmes**, produisant des réparations définitives au lieu de réarmements provisoires répétés.
+3. **Taux de réussite des changements** : confirmez que les interventions standard courantes se sont exécutées rapidement sans goulot central, tandis que les coupures risquées de week-end comportaient des analyses de risque documentées.
 
-## Pièges courants
+Une fois les métriques de la Vague 1 stabilisées, l'organisation étend la démarche aux pratiques de Vague 2 telles que la **gestion des fournisseurs** et la **gestion des connaissances**.
 
-- **Laisser l'habitude tenir lieu de pratique.** Une compétence non documentée part avec la personne qui la détient.
-- **Copier les guides rigidement.** Une adoption non adaptée crée un travail que de petites équipes ne peuvent pas soutenir.
-- **Réinventer chaque pratique.** L'invention locale gaspille un guidage éprouvé et ralentit l'apprentissage.
-- **Mesurer la possession de documents.** Les résultats prouvent l'adoption, et non les étagères.
-- **Laisser les pratiques sans carte.** Les procédures en double et les tâches orphelines suivent l'absence de propriété.
+### Garder les guides pratiques utiles lors des intégrations et des audits
 
-## Points clés de l'examen
+Lorsque de nouveaux coordinateurs rejoignent un dépôt régional, leur remettre un guide ITIL de 90 pages copié mot pour mot ralentit l'intégration et garantit des raccourcis improvisés sous la pression du vendredi. À la place, chaque propriétaire de pratique tient deux supports complémentaires :
+- **Une fiche réflexe opérationnelle d'une page** : répertorie les cinq champs de ticket obligatoires, définitions de gravité, modèles préautorisés et délais d'escalade utilisés chaque jour par tout coordinateur.
+- **Un court lien de gouvernance de pratique** : relie cette fiche à l'objectif, aux facteurs de succès, au propriétaire nommé et aux contrôles mensuels du guide officiel afin que les auditeurs voient une filiation claire sans encombrer le terrain de classeurs inutilisés.
 
-- Définissez une pratique par le résultat qu'elle produit de façon fiable.
-- Utilisez les guides officiels comme base d'adoption, puis adaptez les procédures locales.
-- Attribuez un responsable et des mesures de résultat à chaque pratique adoptée.
-- Cartographiez les pratiques dans le flux de la chaîne de valeur pour fermer les lacunes de propriété.
+Cet équilibre préserve une capacité organisationnelle constante même lorsque les coordinateurs expérimentés partent à la retraite ou changent de dépôt.
 
-## Résumé
+### Différencier des options d'examen proches sur itil-4.5
 
-- le plan d'adoption des pratiques des installations Partez du résultat énoncé, nommez le responsable et vérifiez l'enregistrement qui prouve le résultat.
-- **Les pratiques sont des manières éprouvées de travailler** : Une pratique de gestion est un ensemble de ressources organisationnelles, de capacités et de manières de travailler éprouvées pour produire un type de résultat.
-- **Les guides de pratiques soutiennent une adoption cohérente** : Les guides officiels de pratiques décrivent l'objectif, les concepts clés, les activités, les rôles, les métriques et les relations de chaque pratique.
-- **L'adoption des pratiques doit partir de la douleur** : Une organisation a rarement besoin de toutes les pratiques à la fois.
-- **Les pratiques s'assemblent dans le système de valeur** : Les pratiques opèrent à l'intérieur des activités de la chaîne de valeur, guidées par les principes et bornées par la gouvernance.
-- Fermez le ticket seulement lorsqu'un contrôle nouveau correspond à l'objectif et que la preuve est écrite dans l'enregistrement.
+Les questions d'examen sur les pratiques de gestion testent le discernement pratique face à la bureaucratie et à l'héroïsme individuel :
+- Définissez une **pratique de gestion** comme un ensemble complet de ressources organisationnelles (personnes, outils, partenaires et processus) conçu pour atteindre un objectif récurrent, jamais comme un simple document d'organigramme.
+- Rejetez les réponses prônant un **déploiement massif simultané** des 34 pratiques ITIL ou la **copie littérale** des guides de pratique sans adaptation à la taille ni au risque local.
+- Préférez l'**adoption progressive guidée par les douleurs** s'appuyant sur les **guides de pratique officiels**, avec des **propriétaires de pratique nommés** et des **métriques de résultat** prouvant l'amélioration opérationnelle réelle.
+
+:::predict Anticipez avant de vérifier : une entreprise de taille moyenne achète l'accès aux 34 guides de pratique ITIL et impose de déployer toutes les pratiques simultanément en 90 jours, en mesurant le succès au fait que chaque équipe possède un manuel signé sur SharePoint. Donnez deux raisons pour lesquelles ce déploiement échouera.
+**1. L'adoption massive guidée par l'exhaustivité crée une surcharge documentaire** au lieu de partir des problèmes opérationnels les plus douloureux. **2. Mesurer la possession de documents (« documentation d'étagère ») ne prouve rien** ; une adoption réelle ne se prouve que par de meilleurs résultats opérationnels (rétablissement plus rapide, baisse des incidents répétés et hausse de la réussite des changements).
+:::
+
+:::warning Antipatrons d'adoption des pratiques
+- **Prendre l'héroïsme informel pour une pratique** : le savoir-faire non écrit reste fragile et disparaît lors des départs.
+- **Adopter toutes les pratiques d'un coup** : commencez là où la douleur opérationnelle est la plus forte, prouvez une valeur mesurable, puis élargissez.
+- **Copier les guides mot pour mot sans adaptation locale** : gardez les contrôles requis et retirez les étapes sans valeur ajoutée dans votre contexte.
+- **Juger l'adoption au nombre de documents** : les résultats et enregistrements opérationnels auditables prouvent qu'une pratique vit, non des classeurs intacts.
+:::
+
+:::exam-lens Points de décision de l'objectif itil-4.5 d'ITIL Foundation (Version 5)
+- Définissez une **pratique de gestion** comme un ensemble complet de ressources organisationnelles (personnes, procédures, outils, partenaires, mesures) visant un résultat récurrent précis.
+- Privilégiez une **adoption progressive guidée par les douleurs** avec les **guides de pratique officiels** adaptés en procédures locales sobres dotées de **propriétaires de pratique** nommés et de **mesures de résultat**.
+- Comprenez comment plusieurs pratiques collaborent à travers les activités de la **chaîne de valeur** pour éliminer doublons procéduraux et tâches récurrentes sans propriétaire.
+:::

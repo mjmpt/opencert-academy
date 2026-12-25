@@ -1,90 +1,99 @@
 ---
 id: itil-l-1.4
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.4]
 lang: de
-title: "Wert und gemeinschaftliche Wertschöpfung"
-summary: "Erklären Sie Wert, seine Bestandteile und wie Anbieter und Konsument Wert gemeinsam schaffen."
+title: "Wert und gemeinsame Wertschöpfung"
+summary: "Erklären Sie Wert, seine Bestandteile und wie Anbieter und Konsument gemeinsam Wert schaffen."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Discover how value is co-created", "Value co-creation"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["A shared understanding of how value is defined and delivered", "Measurable performance and informed decision-making"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Monatliches Reporting-Review
+Ein Analytics-Team lieferte ein Finanz-Dashboard aus, das jede Zeile der ursprünglichen Spezifikation erfüllte. Drei Monate später exportieren Abteilungsleitungen weiter Rohzahlen in private Tabellen, korrigieren Summen von Hand und mailen dem Finanzvorstand Stunden nach Fristablauf widersprüchliche Zahlen. Die Umsetzung bestand jeden technischen Test, doch die Organisation erhält kaum Wert. Ihre Aufgabe ist zu diagnostizieren, warum Spezifikationstreue keinen Wert erzeugte und wie Anbieter und Konsument Wert im Live-Betrieb gemeinsam schaffen oder zerstören.
+:::
 
-Eine verantwortliche Person für einen Berichtsservice stellt ein Dashboard vor, das das Analyseteam nach einer präzisen Spezifikation gebaut hat. Managerinnen und Manager exportieren die Daten weiterhin in Tabellenkalkulationen, korrigieren Summen von Hand und senden ihre eigenen Versionen an die Finanzdirektorin beziehungsweise den Finanzdirektor. Der Bau erfüllte jede schriftliche Anforderung, dennoch kommt die monatliche Vorstandspackung zu spät an und niemand vertraut zweimal derselben Zahl. Die verantwortliche Person muss erklären, warum eine korrekte Lieferung wenig Wert erzeugte und wie die Praxis der Konsumenten während der Nutzung den Nutzen schützt oder zerstört, den der Anbieter beabsichtigt hatte.
+## Wert wägt wahrgenommenen Nutzen gegen Kosten und Risiko ab
 
-## Was Sie wissen müssen
+In ITIL Foundation (Version 5) ist **Wert** der wahrgenommene Nutzen, die Brauchbarkeit und Bedeutung einer Leistung, fortlaufend bewertet im Verhältnis zu **Kosten**, **Risiko**, **Erlebnis** und **Nachhaltigkeit**. Wert wird niemals allein durch einen technischen Output oder Lizenzpreis bewiesen:
 
-### Wert verbindet Nutzen, Kosten und Risiko
+| Wertkomponente | Beitrag des Anbieters | Beitrag des Konsumenten | Was Wert zerstört |
+|---|---|---|---|
+| **Nutzen (Ergebnis)** | Verlässliche Funktionen, exakte Berechnungen, klare Führung | Dashboard direkt für pünktliche Vorstandsentscheidungen nutzen | Korrekte Software, die die Vorstandsvorlage trotzdem verspätet und unglaubwürdig lässt |
+| **Kosten** | Entwicklung, Lizenzen, Hosting und laufende Supportkapazität | Lernzeit, Datenerfassung und Pflege neuer Routinen | Günstige Lizenzen, aufgezehrt durch 25 Std./Monat versteckten manuellen Tabellenabgleich |
+| **Risiko** | Fehlerkontrolle, Sicherheit, Datenverfügbarkeit, Änderungshinweise | Pünktliche Quelldaten, vereinbarte Freigabechecks, offene Fehlermeldungen | Verspätete oder ungeprüfte Inputs, die abweichende Finanzsummen im Vorstand erzeugen |
 
-Wert (value) ist der wahrgenommene Nutzen eines Ergebnisses, gewogen gegen seine Kosten und sein Risiko. Nutzen betrifft das, was sich für den Konsumenten verbessert, Kosten betreffen das, was Konsument und Anbieter aufgeben, und Risiko betrifft das, was Nutzen verringern oder Schaden verursachen könnte. Erfahrung und Nachhaltigkeit prägen das Urteil ebenfalls, weil ein Nutzen, der Beschäftigte erschöpft oder eine Compliance Gefährdung schafft, versteckte Kosten trägt. Ein einzelner Preis oder eine einzelne Nutzungszahl entscheidet die Wertfrage niemals allein.
+## Wert wird im aktiven Gebrauch gemeinsam geschaffen, nicht einseitig geliefert
 
-Listet ein Szenario eine Einsparung neben neuen manuellen Prüfungen auf, lesen Sie beide Seiten. Die richtige Antwort vergleicht den Nettonutzen unter realer Nutzung und nicht nur die Broschürenersparnis allein.
+Früher sprach man davon, die IT „liefere Wert“, als würde ein Anbieter ein fertiges Paket über den Tresen reichen. Modernes Servicemanagement erkennt **gemeinsame Wertschöpfung (Value Co-Creation)**: Wert entsteht nur, wenn **Anbieter** und **Konsument** beide ihre Rollen in der realen Servicenutzung erfüllen.
 
-### Wert wird während der Nutzung gemeinsam geschaffen
+- Der **Anbieter** liefert stabile Plattformfähigkeiten, transparente Berechnungsregeln, dokumentierte Datendefinitionen und reaktionsschnellen Support in der Abschlusswoche.
+- Der **Konsument** liefert saubere, pünktliche Eingabedaten, hält vereinbarte Abläufe ein, nimmt an kurzen Readiness-Checks teil und meldet Abweichungen, statt sie still zu umgehen.
 
-Wertschöpfung in Gemeinschaft (value co-creation) bedeutet, dass Anbieter und Konsument gemeinsam beitragen, während der Service genutzt wird. Der Anbieter stellt Fähigkeiten, Qualität und Anleitung bereit. Der Konsument wendet sie korrekt an, liefert zeitnahe Daten, folgt vereinbarten Schritten und meldet Probleme ehrlich. Enthält eine Seite ihren Beitrag vor, sinkt der Wert, selbst wenn die Plattform online bleibt. Gemeinschaftliche Wertschöpfung ist daher eine Managementpflicht und keine Parole: Jede Seite braucht klare Erwartungen und Rückkopplungsschleifen.
+Liefert das Analytics-Team ein makelloses Dashboard, während Regionalleitungen Buchungen verspätet senden und Definitionen nicht abgleichen, bricht der Wert ein. Ebenso bricht der Wert ein, wenn Leitungen makellose Daten pünktlich liefern, aber undurchsichtige Dashboard-Formeln manuelle Doppelprüfungen erzwingen. Beide Seiten wirken am Ergebnis mit.
 
-Achten Sie in dem Szenario auf Handlungen des Konsumenten, etwa die Qualität der Dateneingabe oder die Nutzung von Schulungen. Optionen, die die gesamte Verantwortung dem Lieferanten zuweisen, verfehlen in der Regel den Punkt der Gemeinschaftsschöpfung, den die Frage prüft.
+Beachten Sie, wie Co-Creation Incident- und Verbesserungsreviews verändert. Statt nur zu fragen „hat die IT die Spezifikation erfüllt?“, stellt das monatliche gemeinsame Review drei operative Fragen:
+1. **Passten Anbieterfunktionen und Führung zum realen Abschlussablauf?** Prüfen Sie, ob Export-Rundungsregeln und Formelherkunft direkt im Dashboard sichtbar sind statt in technischen Release Notes versteckt zu bleiben.
+2. **Trafen Konsumenteneingaben vollständig und fristgerecht ein?** Prüfen Sie, ob Abteilungen den T-2-Annahmeschluss einhielten und gemeinsame Kostenstellencodes statt verspäteter Handkorrekturen nutzten.
+3. **Wo brach das Vertrauen zwischen beiden Seiten?** Jede aus dem Dashboard exportierte Privattabelle markiert exakt die Nahtstelle, an der Anbieterklarheit oder Konsumentendisziplin versagte.
 
-### Wert wird über die Zeit beurteilt und nicht bei der Einführung
+## Wert veraltet über die Zeit und wird nicht durch Login-Zahlen bewiesen
 
-Wertbeurteilungen veralten. Ein Service, der bei der Einführung Wert schuf, kann ihn später zerstören, wenn sich Nutzerbedürfnisse verschieben, Umgehungen sich verbreiten oder die Zuverlässigkeit nachlässt. Gemeinschaftsschöpfung braucht daher eine regelmäßige Neubewertung anhand aktueller Ergebnisse, Kosten und Risiken und kein einmaliges Business Case Dokument. Auch Zielkonflikte bewegen sich: Zusätzlicher Nutzen, erkauft mit fragiler Gewährleistung (warranty), kann in einer Featureliste gut aussehen und in einem Jahr mit Ausfällen schlecht aussehen. Die kontinuierliche Prüfung des Werts mit neuen Ergebnisbelegen hält das ursprüngliche Urteil ehrlich.
+Wert ist dynamisch, nicht statisch. Ein Angebot, das beim Start starken Wert stiftete, kann binnen eines Jahres leise an Wert verlieren, sobald sich Geschäftsregeln, Compliance-Vorgaben oder Arbeitsweisen verschieben. Zwei Messfehler verzerren Wertreviews immer wieder:
 
-Fragen Sie, wann das Werturteil zuletzt an gültigen Ergebnissen geprüft wurde. Alte Wertbehauptungen sind Hypothesen und keine Fakten.
-
-### Nutzung ohne Ergebnis ist ein schwacher Beleg
-
-Hohe Nutzung kann Abhängigkeit, Verpflichtung oder fehlende Wahl zeigen. Wert erscheint, wenn Ergebnisse zuverlässig besser werden und der Konsument den Weg unter normalem Druck weiterhin wählt. Das Verhalten von Führungskräften ist hier aufschlussreich: Private Tabellenkalkulationen nach der Einführung eines Dashboards zeigen, dass Vertrauen, Zeitpunkt oder Passung fehlt. Behandeln Sie Umgehungen als Wertbelege und untersuchen Sie, welche Konsumentenpraxis oder Anbieteranleitung sich ändern muss, um sie zu beseitigen.
-
-Kombinieren Sie Nutzungszahlen mit Ergebnis- und Erfahrungsbelegen. Ein Anstieg der Anmeldungen neben einer späten Vorstandspackung ist eine Warnung, und die richtige Reaktion verbessert die gemeinsame Praxis, statt die Anmeldezahl zu feiern.
-
-Die Überprüfung braucht eine neue Beobachtung und keine Erinnerung an die eben vorgenommene Änderung. Öffnen Sie den Ticketdatensatz für die Prüfung des Berichtswerts erneut und vergleichen Sie den Vorherwert, die vorgenommene Aktion und den Nachherwert in denselben Feldern. Prüfen Sie neben dem unmittelbaren Ergebnis auch die Beständigkeit: Eine Einstellung, die am falschen Ort gespeichert wurde, eine Rolle, die der falschen Gruppe erteilt wurde, oder ein Dokument, das aus dem falschen Service Datensatz verlinkt ist, können einen flüchtigen Blick bestehen und bei der nächsten Prüfung scheitern. Schauen Sie auch seitwärts auf Nachbarn. Wenn sich ein Lieferantendatensatz geändert hat, bestätigen Sie, dass der Datensatz des Servicekonsumenten weiterhin auf den gültigen Vertrag zeigt. Wenn sich eine Wertstromkarte geändert hat, bestätigen Sie, dass verantwortliche Person und aktuelle Schrittzahlen weiterhin zum Teamboard passen. Wenn ein Practice Guide aktualisiert wurde, bestätigen Sie, dass die lokale Verfahrensanweisung auf die neue Version zeigt und nicht auf eine heruntergeladene Kopie, für die niemand mehr verantwortlich ist. Notieren Sie die genaue Quelle, die Sie konsultiert haben, das Datum und das Feld, das den Erfolg belegt hat, sodass eine prüfende Person die Kontrolle wiederholen kann, ohne Sie erneut um eine Anmeldung zu bitten. Diese Gewohnheit verwandelt eine plausible Antwort in Belege, und Belege sind es, die Prüfungsoptionen belohnen, wenn zwei Wahlmöglichkeiten hilfreich klingen, aber nur eine zum angegebenen Ziel, zum Umfang und zur Randbedingung passt.
-
-## So funktioniert es in der Praxis
-
-Führen Sie eine Wertprüfung für den Berichtsservice durch, die Bauqualität von realisiertem Nutzen trennt.
-
-1. Formulieren Sie das Konsumentenergebnis in einem Satz neu, einschließlich der Anforderungen an Frist und Vertrauen.
-2. Listen Sie die Beiträge des Anbieters auf: Datenqualität, Anleitung, Reaktionsfähigkeit des Supports und Änderungsmitteilungen.
-3. Listen Sie die Beiträge des Konsumenten auf: zeitnahe Inputs, vereinbarte Prüfungen und ehrliche Fehlerberichte.
-4. Vergleichen Sie Kosten und Risiko auf beiden Seiten, einschließlich der Zeit für manuelle Korrekturen und der Gefährdung durch falsche Zahlen.
-5. Wählen Sie eine Umgehung, die durch gemeinsame Änderungen stillgelegt wird, mit einer verantwortlichen Person von jeder Seite und einem Datum.
-6. Messen Sie nach einem monatlichen Zyklus erneut und nutzen Sie Ergebnis Pünktlichkeit und die Stilllegung der Tabellenkalkulation als Beweis.
+1. **Business Cases vom Starttag als ewige Fakten behandeln**: Nutzerbedürfnisse wandeln sich, Gesetze ändern sich und Zuverlässigkeit driftet. Wert muss regelmäßig gegen heutige Ergebnisse, Kosten und Risiken geprüft werden, statt sich auf eine zwei Jahre alte Genehmigungsfolie zu verlassen.
+2. **Hohe Anmeldezahlen mit hohem Wert gleichsetzen**: Pflichtwerkzeuge im Unternehmen erzeugen hohen Traffic, selbst wenn Nutzende ihnen misstrauen. Steigende Logins neben parallelen Privattabellen signalisieren **erzwungene Nutzung**, keine gesunde Wertschöpfung.
+3. **Versteckte Konsumentenarbeit in Kostenrechnungen ausblenden**: Softwarelizenzen und Cloud-Rechnungen stehen sauber auf IT-Belegen, während 25 monatliche Stunden des Abtippens und Nachrechnens in Fachbereichsbudgets verborgen bleiben. Ehrliche Wert-Governance zählt Anbieter- und Konsumentenaufwand zusammen.
 
 ```text
-outcome: trusted board pack on schedule
-provider contributes: clean data, guided checks, support
-consumer contributes: timely inputs, agreed review
-value risk: parallel spreadsheets, manual corrections
-proof: one number, on time, no private copies
+Wertdiagnose zur Berichterstattung (gemeinsamer Datensatz von Anbieter und Konsument):
+- Zielergebnis:         Ein verlässlicher Monatsbericht, termingerecht bereitgestellt
+- Anbieteraktionen:     Berechnungsweg veröffentlichen, Rundung korrigieren, Support zur Abschlusswoche besetzen
+- Konsumentenaktionen:  Eingabeschluss T-2 einhalten, private Korrekturtabellen einstellen
+- Wertbeleg:            Keine widersprüchlichen Summen und keine parallelen Tabellenberichte in 2 Zyklen
 ```
 
-Die Prüfung verwandelt Schuldzuweisungen in eine gemeinsame Praxisliste. Bauqualität zählt weiterhin, ist aber nur ein Beitrag. Die Stilllegung der Tabellenkalkulation wird zum gemeinsamen Belegpunkt, weil sie zeigt, dass Konsumenten dem Weg unter realem Druck vertrauen und der Anbieter den Grund für die Umgehung beseitigt hat.
+### Die Wertlücke im monatlichen Reporting-Review schließen
 
-| Wertelement | Anbieterseite | Konsumentenseite |
-|---|---|---|
-| Nutzen | Zuverlässige Fähigkeit und Anleitung | Korrekte Anwendung auf Entscheidungen |
-| Kosten | Bau und Supportaufwand | Zeit der Beschäftigten und veränderte Gewohnheiten |
-| Risiko | Fehler und Lieferantenverzögerung | Späte oder qualitativ schlechte Inputs |
+Um von reiner Spezifikationstreue zu nachgewiesenem Wert zu gelangen, führen Analytics-Service-Owner und Finanzdirektion eine in der Diagnose festgehaltene zweizyklische Neuausrichtung durch:
 
-## Häufige Fehler
+- **Woche 1 (Transparenz und Rundungskorrektur)**: Der Analytics-Anbieter veröffentlicht eine anklickbare Formelherkunft neben jeder Vorstandskennzahl und behebt die CSV-Export-Rundungsabweichung, die zuvor manuelle Eingriffe auslöste. Jeder KPI zeigt nun Quelltabelle, Aktualisierungszeitstempel und Rundungsregel direkt im Tooltip, sodass Zweifel an Zwischensummen verschwinden.
+- **Woche 2 (Eingabedisziplin)**: Finance setzt den T-2-Eingabeschluss bei Regionalleitungen durch und kennzeichnet verspätete Buchungen sichtbar, damit fehlende Quelldaten nie als Dashboard-Fehler gelten. Ein benannter Finanzanalyst prüft vor Beginn der Abschlusswoche Kostenstellen-Zuordnungen auf standardisierte Codes statt Freitext.
+- **Kontrollpunkte Monat 1 und Monat 2**: Beide Seiten gleichen die Endsummen der Vorstandsvorlage mit dem offiziellen Hauptbuch ab und bestätigen den Rückbau paralleler Abgleichtabellen. Der Anbieter protokolliert Support-Reaktionszeiten in der Abschlusswoche, während Finance eingesparte manuelle Abgleichstunden erfasst. Erst nach zwei sauberen Abschlüssen in Folge ohne Handabgleich meldet der Owner wiederhergestellten Wert.
 
-- **Lieferung mit Wert gleichsetzen.** Eine Spezifikation zu erfüllen kann das Ergebnis trotzdem zu spät und misstraut zurücklassen.
-- **Nur die Nutzung feiern.** Anmeldungen können Verpflichtung zeigen, während private Tabellenkalkulationen verlorenes Vertrauen zeigen.
-- **Nur den Anbieter beschuldigen.** Späte Konsumenteninputs können Wert von einer soliden Plattform zerstören.
-- **Konsumentenkosten ignorieren.** Manuelle Korrekturzeit ist ein echter Preis, selbst wenn Lizenzen günstig sind.
-- **Die Rückkopplungsschleife überspringen.** Ohne gemeinsame Prüfung wiederholt jede Seite das Verhalten, das die Umgehung verursacht.
+### Ähnliche Prüfungsoptionen zu itil-1.4 unterscheiden
 
-## Prüfungsschwerpunkt
+Fragen zu Wert und gemeinsamer Wertschöpfung stellen klassische einseitige IT-Auslieferung moderner geteilter Verantwortung gegenüber. Nutzen Sie diese Prüffilter gegen Distraktoren:
+- Verwerfen Sie Optionen, die den Auftrag des Anbieters mit der Erfüllung der initialen Funktionsspezifikation beenden; Wert bemisst sich an Konsumentenergebnissen im Live-Betrieb.
+- Verwerfen Sie Optionen, die Login-Summen, Seitenaufrufe oder reine Lizenzeinsparungen als isolierten Wertbeweis nennen, ohne manuelle Nacharbeit, Risiko und Erlebnis zu gewichten.
+- Bevorzugen Sie Optionen, die **explizite Anbietermaßnahmen** mit **expliziten Konsumentenpflichten** unter einem gemeinsamen Ergebnisziel koppeln.
 
-- Wägen Sie Nutzen gegen Kosten und Risiko auf beiden Seiten der Beziehung ab.
-- Ermitteln Sie die Beiträge von Anbieter und Konsument, bevor Sie Schuld zuweisen.
-- Behandeln Sie Umgehungen als Belege über realisierten Wert und nicht als Sturheit der Benutzer.
-- Verlangen Sie Ergebnisbelege unter normalem Druck und keinen Enthusiasmus am Einführungstag.
+:::predict Vorher einschätzen: Ein neues Spesentool weist 98 % Mitarbeiter-Login-Quote auf und senkt die Software-Lizenzkosten um 15 %, doch Buchhaltungskräfte verbringen nun monatlich 40 zusätzliche Stunden damit, falsch zugeordnete Belege zu korrigieren, weil die Kategorie-Masken verwirrend sind. Ist der Gesamtwert eindeutig gestiegen?
+**Nein.** Geringere Lizenzkosten und Pflicht-Logins sind nur Teilmetriken. Sobald versteckte manuelle Nacharbeit auf Konsumentenseite, verzögerte Freigaben und schlechtes Erlebnis gegen die Lizenzersparnis gewogen werden, ist der Nettowert wahrscheinlich gesunken, bis sowohl Führungshilfe als auch Eingabepraxis verbessert sind.
+:::
 
-## Zusammenfassung
+:::warning Typische Fehlmuster in der Wertbewertung
+- **Spezifikationserfüllung mit Wert verwechseln**: Jede angeforderte Funktion pünktlich zu liefern schafft null Wert, solange Konsumenten dem Ergebnis nicht trauen.
+- **100 % der Verantwortung beim Anbieter abladen**: Wer Eingabequalität, Fristen und Nutzungsgewohnheiten des Konsumenten ignoriert, zerstört Co-Creation.
+- **Arbeitskosten beim Konsumenten verbergen**: Manuelle Tabellenkorrekturen sind echte Organisationskosten, auch wenn sie auf keiner IT-Rechnung stehen.
+- **Pflichtnutzungskennzahlen bejubeln**: Kombinieren Sie Nutzungszahlen stets mit Ergebnispünktlichkeit, Fehlerquoten und dem Abbau von Workarounds.
+:::
 
-- Beginnen Sie bei der Prüfung des Berichtswerts mit dem angegebenen Ergebnis, benennen Sie die verantwortliche Person und prüfen Sie den Datensatz, der das Ergebnis belegt.
-- **Wert verbindet Nutzen, Kosten und Risiko**: Wert ist der wahrgenommene Nutzen eines Ergebnisses, gewogen gegen seine Kosten und sein Risiko.
-- **Wert wird während der Nutzung gemeinsam geschaffen**: Gemeinschaftliche Wertschöpfung bedeutet, dass Anbieter und Konsument gemeinsam beitragen, während der Service genutzt wird.
-- **Wert wird über die Zeit beurteilt und nicht bei der Einführung**: Wertbeurteilungen veralten.
-- **Nutzung ohne Ergebnis ist ein schwacher Beleg**: Hohe Nutzung kann Abhängigkeit, Verpflichtung oder fehlende Wahl zeigen.
-- Schließen Sie das Ticket erst, wenn eine neue Prüfung zum Ziel passt und die Belege im Datensatz stehen.
+:::exam-lens Prüfpunkte für Lernziel itil-1.4 in ITIL Foundation (Version 5)
+- Bewerten Sie **Wert**, indem Sie wahrgenommenen **Nutzen/Ergebnis** gegen **Kosten**, **Risiko** und **Erlebnis** auf Anbieter- wie Konsumentenseite abwägen.
+- Erkennen Sie **gemeinsame Wertschöpfung (Value Co-Creation)** explizit: Achten Sie auf aktive Beiträge von Anbieter und Konsument während der realen Nutzung.
+- Verwerfen Sie Antworten, die technische Startlieferung oder rohe Anmeldezahlen als alleinigen Nachweis für laufenden Wert betrachten.
+:::

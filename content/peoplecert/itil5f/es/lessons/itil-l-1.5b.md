@@ -61,12 +61,12 @@ Las mismas personas ocupan estos roles todo el año, pero su peso operativo camb
 3. **Operación en vivo y mejora**: Los **Usuarios** aportan la evidencia diaria más elocuente mediante adopción, patrones de defectos y soluciones alternativas, mientras **Cliente** y **Patrocinador** evalúan si el valor continuo justifica mantener el gasto.
 
 ```text
-Stakeholder trade-off record (Research Storage Quota Change):
-- Users (Doctoral researchers):  Active runs interrupted -> requires 30-day archive migration path
-- Customer (Faculties):          Needs predictable per-lab storage chargeback tiers
-- Sponsor (Deputy VC):           Requires 12% quarterly storage cost reduction
-- Partner (Cloud provider):      Minimum-commit clause requires 45-day notice before tier drop
-- Accountable Owner:             Research Service Owner coordinates phased rollout with zero job loss
+Registro de compensaciones entre partes interesadas (cambio de cuota de almacenamiento de investigación):
+- Usuarios (investigadores doctorales): se interrumpen ejecuciones activas -> se requiere una ruta de migración al archivo de 30 días
+- Cliente (facultades): necesita niveles previsibles de refacturación del almacenamiento por laboratorio
+- Patrocinador (vicerrector adjunto): exige una reducción trimestral del 12% en los costes de almacenamiento
+- Socio (proveedor cloud): la cláusula de compromiso mínimo exige un aviso de 45 días antes de bajar de nivel
+- Responsable accountable: el responsable del servicio de investigación coordina el despliegue por fases sin pérdida de trabajos
 ```
 
 ### Resolver la disyuntiva universitaria de almacenamiento sin dañar investigación ni contratos

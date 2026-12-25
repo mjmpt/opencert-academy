@@ -62,12 +62,12 @@ Automatizar salidas de IA no medidas dentro de registros oficiales de producció
 Las organizaciones confunden con frecuencia la **IA generativa** con la **IA agéntica** al diseñar permisos. Un asistente GenAI que propone un borrador de resumen de incidente en un panel de vista previa de solo lectura puede revisarse por un analista de soporte en segundos. Por el contrario, un flujo de **IA agéntica** que consulta telemetría de monitorización, inspecciona grafos de dependencia en la CMDB y envía un ticket de cambio a producción actúa sobre sistemas vivos mediante API. Por ello, los flujos agénticos exigen alcances estrictos de mínimo privilegio en API, umbrales explícitos de aprobación paso a paso, registros inmutables de acciones e interruptores automáticos si repuntan las tasas de error.
 
 ```text
-Retail copilot operating guardrail card:
-- Scope:       Internal ticket summary & KB draft (source links mandatory)
-- Auto-run:    Read-only draft preview only; zero direct writes to closed ticket fields
-- Review gate: Human agent verifies every customer-visible reply and official record update
-- Quality KPI: Weekly sampled accuracy rate + minutes saved + data-gap root causes
-- Control:     Named Service Owner, full prompt/action log, documented kill switch
+Ficha de controles operativos del copiloto minorista:
+- Alcance: resumen interno de tickets y borradores de KB (enlaces a fuentes obligatorios)
+- Ejecución automática: solo vista previa de borradores en modo de solo lectura; cero escrituras directas en campos de tickets cerrados
+- Control de revisión: un agente verifica cada respuesta visible para el cliente y cada actualización de registros oficiales
+- KPI de calidad: tasa de precisión de muestras semanales + minutos ahorrados + causas raíz de brechas de datos
+- Control: Service Owner asignado, registro completo de prompts y acciones, kill switch documentado
 ```
 
 ### Auditar el valor del copiloto tras cuatro semanas en soporte en vivo

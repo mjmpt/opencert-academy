@@ -59,11 +59,11 @@ La valeur est dynamique, jamais figée. Une offre très créatrice de valeur au 
 3. **Ignorer le travail manuel caché du consommateur dans le calcul des coûts** : licences logicielles et factures cloud figurent nettement sur les lignes IT, alors que 25 heures mensuelles de ressaisie et réconciliation par des contrôleurs financiers restent noyées dans la masse salariale des services. Une gouvernance fidèle additionne effort fournisseur et effort consommateur pour juger du bénéfice net.
 
 ```text
-Reporting value diagnostic (shared provider + consumer record):
-- Target outcome:       One trusted monthly board pack delivered on schedule
-- Provider actions:     Publish formula lineage, fix export rounding, staff close-week support
-- Consumer actions:     Enforce T-2 input cutoff, retire private adjustment spreadsheets
-- Proof of value:       Zero conflicting totals and zero parallel spreadsheet packs for 2 cycles
+Diagnostic de valeur du reporting (enregistrement partagé fournisseur et consommateur) :
+- Résultat visé : un dossier mensuel fiable remis au comité dans les délais
+- Actions du fournisseur : publier la traçabilité des formules, corriger l’arrondi à l’export et renforcer le support la semaine de clôture
+- Actions du consommateur : imposer la date limite de saisie T-2 et retirer les feuilles d’ajustement privées
+- Preuve de valeur : aucun total contradictoire et aucun dossier parallèle pendant 2 cycles
 ```
 
 ### Combler l'écart de valeur lors de la revue mensuelle de reporting

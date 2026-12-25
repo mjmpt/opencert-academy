@@ -63,11 +63,11 @@ Unos principios impresos en un cartel no cambian nada. Modifican los resultados 
 ### Ejecutar el piloto de conciliación de facturas con los siete principios
 
 ```text
-Invoice-matching pilot record (7 principles applied):
-- Focus on value:        Target = shorter supplier payment cycle + zero audit exceptions
-- Start where you are:   Observed 19 steps -> 6 statutory checks kept, 7 redundant sign-offs cut
-- Iterate + Visibility:  Pilot 1 supplier category for 14 days; daily exception log open to audit
-- Holistic + Optimize:   Standardized supplier PDF intake before configuring RPA matching rules
+Registro del piloto de conciliación de facturas (7 principios aplicados):
+- Centrarse en el valor: objetivo = ciclo de pago a proveedores más corto y cero excepciones de auditoría
+- Empezar donde estás: se observaron 19 pasos -> se mantienen 6 controles legales y se eliminan 7 aprobaciones redundantes
+- Iterar y dar visibilidad: piloto de 1 categoría de proveedor durante 14 días; registro diario de excepciones disponible para auditoría
+- Pensar y trabajar holísticamente + optimizar: estandarizar la recepción de PDF de proveedores antes de configurar las reglas de conciliación RPA
 ```
 
 Al cabo de catorce días, el equipo de servicios compartidos financieros revisa junto con auditoría interna el número de excepciones y los minutos de trabajo ahorrados. Al haberse eliminado primero las aprobaciones redundantes y haberse estandarizado la recepción de facturas de proveedores, la automatización procesa con fiabilidad las coincidencias limpias mientras las discrepancias fiscales complejas siguen dirigiéndose a personal capacitado.

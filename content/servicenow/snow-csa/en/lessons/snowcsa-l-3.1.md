@@ -113,8 +113,8 @@ A colleague tried to query open P1 incidents (`priority=1` AND `state!=6` AND `s
 }
 ```
 
-:::predict Predict before clicking Run: why does `priority=1^state!=7^ORassignment_group=Network` return hundreds of Closed Priority 4 incidents?
-Because **`^OR`** binds loosely inside the condition chain, any ticket assigned to `Network` matches the filter regardless of priority or closed state. Either apply `AND` (`^`) to all three conditions, or place explicit **`^NQ`** (New Query) boundaries when combining distinct `OR` branches.
+:::predict What does `priority=1^ORstate=7` return? Does it include a Priority 4 Incident that is Closed?
+**Yes.** The filter means Priority 1 OR state 7. A Priority 4 Incident with state 7 matches the second condition.
 :::
 
 :::warning Common list filtering & condition builder pitfalls

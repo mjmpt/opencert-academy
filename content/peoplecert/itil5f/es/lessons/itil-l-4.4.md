@@ -59,12 +59,12 @@ Observe cómo interactúan las seis actividades de la cadena de valor de ITIL cu
 Advierta que un **flujo de valor** no recorre ciegamente las seis casillas cada vez: un envío estándar ordinario fluye principalmente por **Implicar** y **Entregar y dar soporte**, mientras que una reclamación por artículo dañado combina **Entregar y dar soporte**, **Mejorar** y reglas de compensación con socios.
 
 ```text
-Parcel value-chain handoff audit:
-- Input signal:     Evening priority upgrades sold per postal zone
-- Weak boundary:    Engage (sales promise) -> Deliver (depot sorting capacity cap)
-- Hidden cost:      Informal evening overtime + manual courier re-routing
-- Boundary repair:  Live hub capacity check as mandatory exit criterion before confirming cutoff
-- Feedback output:  Actual on-time rate & exception cost routed weekly back to Engage and Plan
+Auditoría de traspasos en la cadena de valor de paquetería:
+- Señal de entrada: mejoras de prioridad vespertina vendidas por zona postal
+- Límite débil: Engage (promesa de ventas) -> Deliver (límite de capacidad de clasificación del depósito)
+- Coste oculto: horas extra informales por la tarde y redireccionamiento manual de mensajeros
+- Corrección del límite: comprobación en directo de capacidad del centro como criterio de salida obligatorio antes de confirmar la hora límite
+- Resultado de feedback: tasa real de entregas a tiempo y coste de excepciones devueltos semanalmente a Engage y Plan
 ```
 
 ### Reparar la frontera rota sin generar culpas entre departamentos

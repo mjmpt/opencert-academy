@@ -165,13 +165,13 @@ Avance por la reunión trimestral de gobernanza. Seleccione la acción de gesti�
 Para alinear a Ingeniería, Soporte y Finanzas en una misma oferta, mantenga un registro breve y auditable en lugar de una presentación extensa:
 
 ```text
-offering: payroll platform
-product: payroll application, reporting module, hosting tenant
-service: pay-run support, access administration, incident recovery
-outcome: employees paid accurately on payday
-resources: 0.5 FTE support rota, vendor license fee, HR feed quality
-decision owner: payroll service owner
-next lifecycle review: end of quarter
+oferta: plataforma de nómina
+producto: aplicación de nómina, módulo de informes, entorno de alojamiento
+servicio: soporte de ciclos de nómina, administración de accesos, recuperación ante incidentes
+resultado: empleados reciben el pago correcto en la fecha de pago
+recursos: rotación de soporte de 0.5 FTE, tarifa de licencia del proveedor, calidad del flujo de RR. HH.
+responsable de decisión: responsable del servicio de nómina
+próxima revisión del ciclo de vida: fin del trimestre
 ```
 
 Este registro único permite que Finanzas supervise licencias y personal de forma conjunta, da a Soporte claridad sobre el resultado que protegen sus guardias y designa quién tiene autoridad para invertir en correcciones o retirar la oferta cuando el riesgo supera al valor.

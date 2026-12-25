@@ -58,11 +58,11 @@ Las organizaciones maduras conectan una **ruta estructurada de retorno** desde S
 Temporales severos, plazos fiscales y picos estacionales de comercio tensionan simultáneamente **Operar**, **Entregar** y **Soportar**. En lugar de improvisar en plena crisis, defina **disparadores de modo pico** preacordados que activen cambios coordinados en los tres frentes:
 
 ```text
-Water utility storm-mode trigger (Alert rate > 2x baseline):
-- Operate:  Verify auto-scaling capacity and supplier SMS gateway throughput
-- Deliver:  Enforce single merged crew dispatch queue with deduplication rule
-- Support:  Activate plain-language storm SMS templates (next step + ETA) + surge call rota
-- Proof:    First-visit repair accuracy holds; repeat status-check calls drop by half
+Activador del modo tormenta de la empresa de agua (tasa de alertas > 2x la línea base):
+- Operar: verificar la capacidad de autoescalado y el rendimiento de la pasarela SMS del proveedor
+- Entregar: imponer una única cola consolidada de despacho de cuadrillas con una regla de deduplicación
+- Soporte: activar plantillas SMS de tormenta en lenguaje sencillo (próximo paso + ETA) y rotación reforzada de llamadas
+- Prueba: se mantiene la precisión de reparación en la primera visita; las llamadas repetidas de consulta de estado se reducen a la mitad
 ```
 
 ### Revisar la recuperación tras la tormenta en las tres actividades en vivo
