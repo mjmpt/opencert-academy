@@ -69,15 +69,15 @@ Susun dan tetapkan baseline jadwal perluasan terminal melintasi pekerjaan sipil,
 6. Publikasikan rencana manajemen jadwal: irama pembaruan, ambang varians, dan jalur perubahan.
 
 ```text
-schedule baseline extract
-civil berth works: predictive network, tide windows, milestone week 40
-cranes: manufacture ends week 30, shipment ends week 36
-parallel quay reinforcement: ready week 36
-erect weeks 36 to 42, then commission through week 44
-commissioning gate: week 48, shared with port operations
-software: increments every 3 weeks, integration event week 44
-three point example: (10 + 4x14 + 18) / 6 = 14 weeks
-baseline version 1.0, dependent dredging project notified
+Kutipan baseline jadwal
+Pekerjaan sipil dermaga: jaringan prediktif, jendela pasang surut, milestone minggu ke-40
+Derek: manufaktur selesai minggu ke-30, pengiriman selesai minggu ke-36
+Penguatan dermaga paralel: siap minggu ke-36
+Pendirian minggu ke-36 sampai 42, lalu komisioning hingga minggu ke-44
+Gate komisioning: minggu ke-48, dipakai bersama operasi pelabuhan
+Perangkat lunak: inkremen setiap 3 minggu, acara integrasi minggu ke-44
+Contoh tiga titik: (10 + 4x14 + 18) / 6 = 14 minggu
+Versi baseline 1.0, proyek pengerukan yang bergantung sudah diberi tahu
 ```
 
 Kutipan baseline tersebut memperlihatkan perencanaan hybrid bekerja sebagai satu artefak. Rincian perangkat lunak agile tetap berhorizon dekat sementara peristiwa integrasinya mengunci ke rantai derek, sehingga tidak ada sisi yang mengabaikan irama sisi lain. Perhitungan tiga titik tercatat bersama masukannya, menjadikan estimasi empat belas minggu dapat diaudit saat realisasi tiba. Pemberitahuan ke proyek pengerukan tetangga saat penetapan baseline mengubah koordinasi dari temuan belakangan menjadi ketergantungan terkelola.

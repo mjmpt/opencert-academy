@@ -64,12 +64,12 @@ Zbuduj plan finansowy rozbudowy laboratorium: potrzeby, rezerwy, rytm śledzenia
 6. Zdefiniuj trzy produkty raportowe dla zespołu, komitetu finansowego oraz instytucji grantowej wraz z szablonami i datami.
 
 ```text
-financial plan (extract)
-construction baseline: 6.2m across 3 funding streams, conditions mapped per stream
-contingency: 420k quantified from risk register, held inside baseline, release by project board
-management reserve: 250k held by finance committee, release by decision only
-operating costs from month 31: excluded from grant, university budget paper due month 18
-tracking: weekly commitments, monthly earned value, quarterly grant checks
+plan finansowy (wyciąg)
+linia bazowa budowy: 6.2 mln z 3 strumieni finansowania, warunki przypisane do każdego strumienia
+rezerwa na nieprzewidziane zdarzenia: 420 tys. wycenione na podstawie rejestru ryzyk, w linii bazowej, uruchamia rada projektu
+rezerwa zarządcza: 250 tys. u komisji finansowej, uruchomienie wyłącznie decyzją
+koszty operacyjne od miesiąca 31: wyłączone z dotacji, dokument budżetowy uczelni wymagany w miesiącu 18
+monitorowanie: zobowiązania co tydzień, wartość wypracowana co miesiąc, kontrole dotacji co kwartał
 ```
 
 Plan czyni ochronę widoczną. Rezerwy na nieprzewidziane zdarzenia skwantyfikowanej z wycenionych ryzyk można bronić wiersz po wierszu, podczas gdy rezerwa zarządcza utrzymywana poza uprawnieniami projektu powstrzymuje ciche podbieranie środków. Wiersz kosztów operacyjnych zapobiega klasycznej pułapce dnia otwarcia, gdy sfinansowany budynek nie ma sfinansowanych techników. Nałożenie terminów wydatków na wygaśnięcie grantu zamienia kalendarz finansowy w ograniczenie dostawy, którym zespół potrafi zarządzać.

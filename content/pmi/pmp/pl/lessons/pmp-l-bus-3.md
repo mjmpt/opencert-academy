@@ -64,14 +64,14 @@ Wdróż kontrolę zmian dla migracji bibliotecznej i przeprowadź przez nią wni
 6. Zakomunikuj rozstrzygnięty wynik i termin dostarczenia wnioskodawcy oraz objętym zespołom.
 
 ```text
-change record CR-014 (extract)
-request: exam invigilation reporting module, examinations office, week 28
-full request estimate: +3 weeks, $42,000, analyst diverted from testing, timetable data risk
-cumulative: 9th change this phase, milestone float now 4 days
-decision: change board approves reduced scope; sponsor authority for the data commitment to be checked
-reduced-scope forecast: +1 week for analysis, revised supplier estimate pending
-authorization pending: proposed contract variation 7, revised schedule and funding decision
-reserve release: none recorded
+zapis zmiany CR-014 (wyciąg)
+wniosek: moduł raportowania nadzoru nad egzaminami, biuro egzaminów, tydzień 28
+szacunek pełnego wniosku: +3 tygodnie, 42000 USD, analityk odciągnięty od testów, ryzyko dla danych harmonogramu
+łącznie: 9. zmiana w tej fazie, do kamienia milowego pozostały 4 dni zapasu
+decyzja: rada ds. zmian zatwierdza ograniczony zakres; trzeba sprawdzić uprawnienie sponsora do zobowiązania dotyczącego danych
+prognoza ograniczonego zakresu: +1 tydzień na analizę, zaktualizowana wycena dostawcy w oczekiwaniu
+autoryzacja w toku: proponowana zmiana umowy 7, zaktualizowany harmonogram i decyzja o finansowaniu
+uruchomienie rezerwy: brak zapisu
 ```
 
 Zapis łączy wniosek z jego wpływem na dostępność analityka oraz ryzyko danych planów zajęć. Przegląd skumulowanych zmian uwidacznia cztery dni pozostałego zapasu czasu przed autoryzacją prac. Zakupy, planista i finanse muszą uzgodnić zakres, harmonogram oraz autoryzowany budżet przed wystawieniem zlecenia pracy.

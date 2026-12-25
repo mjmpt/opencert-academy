@@ -64,12 +64,12 @@ Wdróż rytm dostarczania oraz zestaw danych decyzyjnych dla programu muzeum, a 
 6. Audytuj identyfikowalność: sprawdź próbkę pięciu niedawnych decyzji i potwierdź, że każda widnieje w zaktualizowanym wierszu planu.
 
 ```text
-decision pack (extract, month 4)
-decision 1: exhibit dwell time 40 percent below target
- options: redesign interaction (cost 85k, 6 weeks), reallocate space, accept with events
-recommendation: redesign, funded from retained contingency
-definition check: spend on commitment basis, finance and build aligned
-action: integrated plan v4 issued, budget baseline updated
+pakiet decyzyjny (wyciąg, miesiąc 4)
+decyzja 1: czas przebywania przy eksponacie 40 procent poniżej celu
+warianty: przeprojektować interakcję (koszt 85 tys., 6 tygodni), zmienić przydział przestrzeni, zaakceptować z wydarzeniami
+rekomendacja: przeprojektować, finansowanie z zachowanej rezerwy na nieprzewidziane zdarzenia
+kontrola definicji: wydatki liczone według zobowiązań, finanse i budowa uzgodnione
+działanie: wydano zintegrowany plan v4, zaktualizowano linię bazową budżetu
 ```
 
 Pakiet przekształca trzy sprzeczne anegdoty w jedną możliwą do prześledzenia decyzję. Odchylenie czasu skupienia dociera z przyczynami i wycenionymi wariantami, więc sponsor wybiera zamiast reagować. Sprawdzenie definicji kończy spór o wydatki na stałe poprzez ustalenie podstawy pomiaru w słowniku. Ponowne wydanie v4 dowodzi, że decyzja weszła do planu, co odróżnia zarządzanie od protokołowania.

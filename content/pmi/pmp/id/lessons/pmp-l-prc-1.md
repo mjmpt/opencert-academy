@@ -65,12 +65,12 @@ Nilai komponen program museum lalu susun rekomendasi pendekatan dan strategi eks
 6. Sajikan rekomendasi sebagai makalah keputusan ringkas berisi opsi, penalaran, dan keputusan sponsor yang diminta.
 
 ```text
-approach recommendation (extract)
-gallery build: predictive, consent + weather windows fixed, baseline schedule
-visitor exhibits: adaptive, backlog + demo every 3 weeks
-exhibit power and mounts: hybrid, predictive shell dates, adaptive fit
-critical info: sustainability report quarterly, accessibility standard EN 301 549
-integration checkpoints: shell ready month 14, exhibits fit months 15 to 20
+Rekomendasi pendekatan (kutipan)
+Pembangunan galeri: prediktif, persetujuan dan jendela cuaca ditetapkan, jadwal menjadi baseline
+Pameran pengunjung: adaptif, gunakan backlog dan demo setiap 3 minggu
+Daya dan dudukan pameran: hibrida, tanggal gedung prediktif, penyesuaian pemasangan adaptif
+Info penting: laporan keberlanjutan per kuartal, standar aksesibilitas EN 301 549
+Titik pemeriksaan integrasi: gedung siap bulan ke-14, pameran terpasang bulan ke-15 sampai 20
 ```
 
 Rekomendasi memperoleh persetujuan sponsor karena penalarannya terlihat jelas per komponen. Sambungan hybrid pada daya dan dudukan adalah titik tempat sebagian besar program gagal diam-diam, karena tiap pihak mengira pihak lain memegang antarmuka tersebut. Menamainya sebagai komponen tersendiri dengan kedua disiplin ditugaskan mencegah celah itu. Baris informasi kritis menarik keberlanjutan dan aksesibilitas ke perencanaan bulan pertama alih-alih baru menemukannya saat audit.

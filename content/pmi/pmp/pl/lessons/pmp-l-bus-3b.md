@@ -64,11 +64,11 @@ Zamknij luki komunikacyjne i dokumentacyjne w kontroli zmian migracji bibliotecz
 6. Co kwartał audytuj zamknięte zmiany od początku do końca, w tym pod kątem niezarejestrowanego ukrytego zakresu.
 
 ```text
-change bulletin (extract, week 34)
-CR-014 exam reporting reduced slice: approved, delivery week 37, training v3 issued
-CR-016 timetable historical load: deferred to phase 2 candidate, review month 2
-CR-017 corridor promise item: no record found, returned to log by manager
-closure audit: 2 changes lagged training, checklist fix applied
+komunikat o zmianach (wyciąg, tydzień 34)
+CR-014 raportowanie egzaminów, ograniczony zakres: zatwierdzono, realizacja w tygodniu 37, wydano szkolenie v3
+CR-016 historyczne wczytanie harmonogramu: odroczono jako wariant dla fazy 2, przegląd w miesiącu 2
+CR-017 obietnica dotycząca korytarza: nie znaleziono zapisu, kierownik przywrócił ją do rejestru
+audyt zamknięcia: szkolenie dla 2 zmian opóźnione; wdrożono korektę listy kontrolnej
 ```
 
 Biuletyn czyni status możliwym do odnalezienia szybciej niż plotka, co jest operacyjnym testem komunikacji. Obietnica korytarzowa zostaje nazwana i zwrócona do ładu zarządczego bez zbędnej teatralności, ucząc zespół, gdzie mieszka zakres. Weryfikacja szkoleń dołącza do listy kontrolnej zamknięcia po tym, jak audyt wykrył opóźnienie, pokazując system kontroli doskonalący sam siebie. Każda zatwierdzona zmiana trafia teraz jako zbudowana, udokumentowana i objęta szkoleniem, czyli w jedynej postaci, jakiej doświadczają użytkownicy.

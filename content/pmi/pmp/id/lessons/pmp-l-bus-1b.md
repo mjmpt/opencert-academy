@@ -69,12 +69,12 @@ Bangun jalur dan ambang batas eskalasi untuk program kereta, lalu uji terhadap k
 6. Tinjau metrik eskalasi setiap kuartal dan perketat ambang di area yang menunjukkan keterlambatan pelaporan.
 
 ```text
-escalation thresholds (extract)
-schedule: gate predecessor variance over 5 working days, escalate region to programme in 5 days
-cost: control account variance over 2 percent, escalate with forecast
-safety evidence: any gap at gate, same day to programme board and regulator liaison
-quality: defect escapes above agreed rate for 2 consecutive weeks
-replay: equipment shortage triggers at week 2, options priced before week 4 accounts
+Ambang eskalasi (kutipan)
+Jadwal: varians pendahulu gate lebih dari 5 hari kerja, eskalasi wilayah ke program dalam 5 hari
+Biaya: varians akun kendali lebih dari 2%, eskalasi dengan prakiraan
+Bukti keselamatan: celah apa pun pada gate, laporkan pada hari yang sama ke dewan program dan penghubung regulator
+Kualitas: cacat yang lolos melebihi tingkat yang disepakati selama 2 minggu berturut-turut
+Simulasi ulang: kekurangan peralatan terpicu pada minggu ke-2, opsi diberi estimasi biaya sebelum pembukuan minggu ke-4
 ```
 
 Simulasi ulang (replay) tersebut mengukur perbaikan tata kelola secara nyata: kekurangan yang sama muncul empat minggu lebih awal, ketika opsi pemindahan dan penyewaan masih terukur biayanya dan tersedia. Ambang khusus per dimensi mengakui bahwa bukti keselamatan tidak dapat menunggu pita toleransi, sementara varians biaya layak memperoleh respons proporsional. Meninjau waktu dari deteksi ke keputusan menjadikan proses eskalasi itu sendiri terukur, yang mengungkap mengapa paket laporan hijau sebelumnya hanya melaporkan kesunyian alih-alih kesehatan program.

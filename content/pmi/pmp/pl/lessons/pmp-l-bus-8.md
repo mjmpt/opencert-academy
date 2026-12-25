@@ -64,12 +64,12 @@ Zbadaj otoczenie operatora promowego i przetasuj priorytety backlogu modernizacj
 6. Przeprowadź zatwierdzone zmiany backlogu przez kontrolę zmian i zaktualizuj prognozy korzyści.
 
 ```text
-environment survey and reprioritisation (extract)
-regulation: harbour emissions rule, 18 months lead, harbour routes accelerate
-supply: battery cells short, phase refits shortest routes first, smaller packs
-market: diesel plunge weakens distant route savings case
-competition: rival hybrid subsidy, interim hybrid retained for route 5
-backlog v9: harbour 1 to 3 first, comfort features to phase 2, route 6 refit cancelled
+badanie otoczenia i zmiana priorytetów (wyciąg)
+regulacje: zasada emisji w porcie, 18 miesięcy na wdrożenie, przyspieszyć trasy portowe
+dostawy: niedobór ogniw akumulatorowych, najpierw remonty najkrótszych tras, mniejsze pakiety
+rynek: spadek cen oleju napędowego osłabia uzasadnienie oszczędności na odległej trasie
+konkurencja: dopłata rywala do napędu hybrydowego, utrzymać tymczasową hybrydę dla trasy 5
+backlog v9: najpierw trasy portowe 1 do 3, funkcje komfortu do fazy 2, remont trasy 6 anulowany
 ```
 
 Przetasowanie pokazuje dowody środowiskowe rządzące kolejnością backlogu zamiast pierwotnych preferencji komfortu. Regulacja wygrywa priorytet, ponieważ daty zgodności wyprzedzają udogodnienia, podczas gdy niedobór akumulatorów kształtuje etapowanie według długości trasy. Anulowana modernizacja jest zapisana jako decyzja środowiskowa z dowodem dotacji, chroniąc zespół przed oskarżeniami o dryf. Śledzenie konsekwencji przez kontrolę zmian zamienia badanie w sfinansowaną kolejność zamiast komentarza strategicznego.

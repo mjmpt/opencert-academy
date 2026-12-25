@@ -65,13 +65,13 @@ Bersihkan hambatan otomasi laboratorium dan ubah risiko yang telah terjadi menja
 6. Tutup isu hanya setelah ada bukti dampaknya berakhir, lalu perbarui register risiko dengan konsekuensi aktual.
 
 ```text
-impediment and issue board (extract)
-P1 environment access 9 days: standard environments pre approved, wait under 1 day
-driver: vendor analyser spec, escalation via account manager, date day 10
-P1 integration engineer leave: borrowed capacity 3 days weekly, cross training started
-issue I-07 consumables: split order placed, second supplier qualifying
-issue I-08 engineer absence: workstream replanned around cover roster
-weekly reassessment: flow impact ranked, 2 interventions replaced
+Papan hambatan dan isu (kutipan)
+P1 akses lingkungan 9 hari: lingkungan standar disetujui sebelumnya, waktu tunggu kurang dari 1 hari
+Pemicu: spesifikasi penganalisis vendor, eskalasi melalui account manager, tenggat hari ke-10
+P1 cuti insinyur integrasi: kapasitas pinjaman 3 hari per minggu, pelatihan silang dimulai
+Isu I-07 bahan habis pakai: pesanan terpisah dibuat, kualifikasi pemasok kedua berlangsung
+Isu I-08 insinyur absen: alur kerja direncanakan ulang mengikuti jadwal petugas pengganti
+Penilaian ulang mingguan: dampak pada alur diperingkat, 2 intervensi diganti
 ```
 
 Papan tersebut memperlihatkan pengelolaan berbasis dampak aliran, bukan volume keluhan. Reformasi akses lingkungan menyerang penghalang pengali dengan perubahan proses, mengakhiri aksi heroik per permintaan. Butir vendor dieskalasi lewat jalur komersial bertanggal sesuai tipe ketergantungannya. Risiko yang terwujud menjadi isu dengan solusi sementara yang disepakati pemangku kepentingan yang harus menjalaninya, sementara penutupan menunggu bukti. Penilaian ulang mingguan mencegah intervensi yang gagal berubah menjadi kebiasaan permanen.

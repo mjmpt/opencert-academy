@@ -65,12 +65,12 @@ Pindai lingkungan operator feri dan prioritaskan ulang backlog peremajaan listri
 6. Salurkan perubahan backlog yang disetujui melalui pengendalian perubahan dan perbarui prakiraan manfaat.
 
 ```text
-environment survey and reprioritisation (extract)
-regulation: harbour emissions rule, 18 months lead, harbour routes accelerate
-supply: battery cells short, phase refits shortest routes first, smaller packs
-market: diesel plunge weakens distant route savings case
-competition: rival hybrid subsidy, interim hybrid retained for route 5
-backlog v9: harbour 1 to 3 first, comfort features to phase 2, route 6 refit cancelled
+Survei lingkungan dan penentuan ulang prioritas (kutipan)
+Regulasi: aturan emisi pelabuhan berlaku dalam 18 bulan, percepat rute pelabuhan
+Pasokan: sel baterai langka, lakukan retrofit bertahap mulai dari rute terpendek, gunakan paket lebih kecil
+Pasar: penurunan tajam harga diesel melemahkan dasar penghematan rute jauh
+Persaingan: subsidi hibrida pesaing, hibrida sementara dipertahankan untuk rute 5
+Backlog v9: dahulukan rute pelabuhan 1 sampai 3, fitur kenyamanan ke fase 2, retrofit rute 6 dibatalkan
 ```
 
 Pengurutan ulang tersebut menunjukkan bukti lingkungan mengendalikan urutan backlog, alih-alih preferensi kenyamanan awal. Regulasi memenangkan prioritas karena tenggat kepatuhan mengungguli fasilitas kenyamanan, sedangkan kelangkaan baterai membentuk penahapan menurut panjang rute. Peremajaan yang dibatalkan dicatat sebagai keputusan lingkungan dengan bukti subsidi, melindungi tim dari tuduhan penyimpangan. Konsekuensi yang terlacak melalui pengendalian perubahan mengubah pemindaian menjadi urutan kerja berdana, bukan sekadar komentar strategis.

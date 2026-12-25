@@ -65,12 +65,12 @@ Rencanakan kualitas dasbor menurut persyaratan pemangku kepentingan, pemilihan p
 6. Terbitkan ulang ke rumah sakit beserta bukti gerbang tertaut ke versi rilis untuk penerimaan.
 
 ```text
-quality plan gate evidence (extract)
-flag convention: design review signed, 2 colour faults fixed before build
-audit trail: reconstruction test 40 of 40 amendments traced, evidence linked release 2.1
-calibration: gate record per instrument, release blocked until complete
-turnaround: control chart by hour, variance traced to night shift staffing
-acceptance: hospitals accept release with evidence pack
+Bukti gate rencana kualitas (kutipan)
+Konvensi flag: tinjauan desain ditandatangani, 2 cacat warna diperbaiki sebelum pembangunan
+Jejak audit: tes rekonstruksi melacak 40 dari 40 perubahan, bukti ditautkan ke rilis 2.1
+Kalibrasi: catatan gate untuk tiap instrumen, rilis diblokir sampai lengkap
+Waktu penyelesaian: control chart per jam, varians ditelusuri ke kepegawaian sif malam
+Penerimaan: rumah sakit menerima rilis dengan paket bukti
 ```
 
 Bukti gerbang tersebut memperlihatkan kualitas dijalankan selama pembangunan alih-alih sekadar diklaim sesudahnya. Tinjauan penanda menangkap konvensi warna pada tahap desain, tempat perbaikan hanya memakan jam kerja bukan penolakan rumah sakit. Pengujian rekonstruksi membuktikan persyaratan audit dengan angka hitungan, bukan opini. Menautkan bukti ke rilis 2.1 memungkinkan pertanyaan rumah sakit di kemudian hari dijawab langsung terhadap rilis persis yang menghasilkan pembacaan yang dipermasalahkan.

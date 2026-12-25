@@ -65,12 +65,12 @@ Kelola pemasok transportasi melewati kuartal pertama yang tidak merata serta neg
 6. Catat rencana pemulihan beserta tanggal audit ulang dan salurkan riwayat kinerja ke keputusan sumber berikutnya.
 
 ```text
-supplier performance record (extract, quarter 1)
-response: weekday 94 percent in target, weekend evenings 71 percent, credits applied
-cleaning: 7 sites pass, 2 sites fail repeat audit, remedial plan day 30
-negotiation outcome: discharge ready notification protocol, midday service trimmed to fund weekend premium
-verification: sampled 120 trips, objective met at 7 of 9 sites
-next gate: re audit failed sites, contract review month 6
+Catatan kinerja pemasok (kutipan kuartal 1)
+Respons: hari kerja 94 persen sesuai target, malam akhir pekan 71 persen, kredit diterapkan
+Pembersihan: 7 lokasi lulus, 2 lokasi gagal audit ulang, rencana perbaikan hari ke-30
+Hasil negosiasi: protokol notifikasi siap berangkat, layanan tengah hari dikurangi untuk mendanai premi akhir pekan
+Verifikasi: sampel 120 perjalanan, sasaran tercapai di 7 dari 9 lokasi
+Gate berikutnya: audit ulang lokasi gagal, tinjauan kontrak bulan ke-6
 ```
 
 Catatan tersebut menyegmentasikan kinerja agar kegagalan akhir pekan tidak bersembunyi di dalam rata-rata hari kerja. Kredit yang diterapkan sesuai tulisan membuktikan perjanjian bertaring tanpa harus meningkat menjadi konflik. Negosiasi mempertukarkan kepentingan alih-alih mempertahankan posisi kaku: operator memperoleh pendanaan akhir pekan, dewan memperoleh keandalan jangkauan, dan keduanya memperbaiki antarmuka pemulangan yang memicu sebagian pola pelanggaran. Verifikasi melalui sampel perjalanan menjaga penilaian dewan tetap berpijak pada hasil nyata di setiap lokasi.

@@ -65,12 +65,12 @@ Pasang irama pengiriman dan himpunan data keputusan untuk program museum, lalu j
 6. Audit keterlacakan: ambil sampel lima keputusan terbaru dan pastikan masing-masing muncul pada baris rencana yang diperbarui.
 
 ```text
-decision pack (extract, month 4)
-decision 1: exhibit dwell time 40 percent below target
- options: redesign interaction (cost 85k, 6 weeks), reallocate space, accept with events
-recommendation: redesign, funded from retained contingency
-definition check: spend on commitment basis, finance and build aligned
-action: integrated plan v4 issued, budget baseline updated
+Paket keputusan (kutipan bulan ke-4)
+Keputusan 1: waktu tinggal di pameran 40 persen di bawah target
+Opsi: desain ulang interaksi (biaya 85k, 6 minggu), alokasikan ulang ruang, terima dengan acara
+Rekomendasi: desain ulang, didanai dari contingency yang ditahan
+Pemeriksaan definisi: belanja berdasarkan komitmen, keuangan dan konstruksi selaras
+Tindakan: rencana terpadu v4 diterbitkan, baseline anggaran diperbarui
 ```
 
 Paket tersebut mengubah tiga anekdot yang saling bertabrakan menjadi satu keputusan tertelusur. Varians waktu tinggal tiba lengkap dengan penyebab serta opsi berbiaya, sehingga sponsor memilih alih-alih bereaksi. Pemeriksaan definisi mengakhiri perdebatan belanja secara permanen dengan mengunci basis pengukuran di kamus. Penerbitan ulang v4 membuktikan keputusan masuk ke rencana, yang membedakan manajemen nyata dari sekadar pencatatan notulen.

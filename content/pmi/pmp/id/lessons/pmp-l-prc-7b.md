@@ -65,12 +65,12 @@ Optimalkan biaya kualitas dasbor, tutup celah pengarsipan kepatuhan, dan ubah ti
 6. Ukur ulang buku besar kuartal depan lalu pensiunkan aktivitas kualitas yang tidak lagi memberi nilai sepadan.
 
 ```text
-cost of quality ledger (extract, annual)
-prevention 20000, appraisal 30000, internal failure 45000, external failure 60000
-total 155000, external failure is 39 percent of total
-decision: add 15000 prevention, automated flag and reconstruction checks
-sustainability: avoided repeat runs and clinician hours logged per release
-compliance: change history migrated, gate filing check live
+Buku besar biaya kualitas (kutipan tahunan)
+Pencegahan 20000, penilaian 30000, kegagalan internal 45000, kegagalan eksternal 60000
+Total 155000, kegagalan eksternal adalah 39 persen dari total
+Keputusan: tambah 15000 untuk pencegahan, otomatisasi flag dan pemeriksaan rekonstruksi
+Keberlanjutan: proses ulang yang dihindari dan jam klinisi dicatat per rilis
+Kepatuhan: riwayat perubahan dimigrasikan, pemeriksaan pengajuan gate aktif
 ```
 
 Buku besar menjadikan argumen optimasi berbasis aritmetika alih-alih retorika. Kegagalan eksternal enam puluh ribu berbanding lima puluh ribu pencegahan dan penilaian membuktikan perimbangan saat ini membeli kegagalan dengan harga mahal. Pergeseran lima belas ribu dibenarkan oleh kategori yang diserangnya, dan pengukuran ulang kuartal depan akan menguji klaim tersebut. Memigrasikan riwayat perubahan menutup temuan audit pada akar sistemiknya alih-alih sekadar meminta maaf atas pengarsipan di surel.

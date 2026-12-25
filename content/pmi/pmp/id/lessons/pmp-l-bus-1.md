@@ -69,12 +69,12 @@ Tetapkan tata kelola program persinyalan kereta: struktur, aturan, pelaporan, da
 6. Jalankan siklus dewan pertama menggunakan struktur baru dan catat keputusan yang diambil di tingkat yang tepat.
 
 ```text
-governance pack (extract)
-board decisions: baselines, gates, budget over 2 percent, safety evidence acceptance
-regional delegation: sequencing and local resourcing inside baseline
-reporting: one pack, regions as annexes, decision page first
-success metrics: gate evidence complete, milestone adherence, cost variance, defect escapes
-escalation: region to programme within 5 working days on threshold breach
+Paket tata kelola (kutipan)
+Keputusan dewan: baseline, gate, varians anggaran di atas 2%, penerimaan bukti keselamatan
+Delegasi regional: urutan kerja dan alokasi sumber daya lokal dalam baseline
+Pelaporan: satu paket, wilayah sebagai lampiran, halaman keputusan di bagian awal
+Metrik keberhasilan: bukti gate lengkap, kepatuhan milestone, varians biaya, cacat yang lolos
+Eskalasi: wilayah ke program dalam 5 hari kerja jika ambang batas terlampaui
 ```
 
 Struktur ini mengakhiri empat gaya pelaporan yang tidak kompatibel dengan menjadikan satu paket sebagai bahasa resmi dewan dan detail regional sebagai lampiran. Batas delegasi menjaga kecepatan wilayah dalam mengambil keputusan pengurutan kerja, sekaligus mempertahankan persetujuan baseline dan penerimaan keselamatan di tingkat program tempat eksposur terhadap regulator berada. Metrik keberhasilan di tingkat dewan menghentikan kebiasaan suatu wilayah meraih angka lokal yang bagus dengan mengorbankan bukti, karena kelengkapan gerbang diukur secara identik di mana pun. Aturan eskalasi lima hari memberi masalah regional yang mulai muncul jalur bertanggal ke atas.

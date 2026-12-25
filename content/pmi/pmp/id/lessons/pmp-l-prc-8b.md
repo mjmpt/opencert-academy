@@ -69,21 +69,21 @@ Analisis variasi jadwal terminal pada minggu ketiga puluh dan siapkan opsi pemul
 6. Catat pemulihan terpilih, perbarui prakiraan setiap minggu, dan pertahankan catatan varians baseline tetap utuh.
 
 ```text
-critical path check (worked extract)
-status date: end of week 30; approved commissioning gate: week 48
-calendar: 5 working days/week; finish-to-start links; no leads/lags; no resource leveling
-crane manufacture: finish week 30; shipment: 6 weeks, finish week 36
-quay reinforcement/readiness: baseline finish week 36; current forecast week 38, 2 weeks late
-erection waits for shipment and quay readiness; 6 weeks from week 38 to week 44
-commissioning: 2 weeks; current controlling finish week 46
-baseline controlling path: 30 + max(6 shipment, 6 quay readiness) + 6 erection + 2 commissioning = 44 weeks
-baseline gate margin: 48 - 44 = 4 weeks = 20 working days
-current gate margin: 48 - 46 = 2 weeks = 10 working days; existing slip consumed 10 of 20 days
-additional 10 working days reaches week 48; any more delay breaches gate absent recovery/change
-shipment branch relative float: week 38 - week 36 = 2 weeks = 10 working days
-berth path: baseline week 42 + 3 working days = week 42.6 forecast
-berth gate float: 48 - 42.6 = 5.4 weeks = 27 working days
-berth relative float: 46 - 42.6 = 3.4 weeks = 17 working days
+Pemeriksaan jalur kritis (kutipan perhitungan)
+Tanggal status: akhir minggu ke-30; gate komisioning yang disetujui: minggu ke-48
+Kalender: 5 hari kerja/minggu; tautan finish-to-start; tanpa lead/lag; tanpa perataan sumber daya
+Manufaktur derek: selesai minggu ke-30; pengiriman: 6 minggu, selesai minggu ke-36
+Penguatan/kesiapan dermaga: baseline selesai minggu ke-36; prakiraan kini minggu ke-38, terlambat 2 minggu
+Pendirian menunggu pengiriman dan kesiapan dermaga; 6 minggu dari minggu ke-38 sampai minggu ke-44
+Komisioning: 2 minggu; penyelesaian pengendali saat ini minggu ke-46
+Jalur pengendali baseline: 30 + max(6 pengiriman, 6 kesiapan dermaga) + 6 pendirian + 2 komisioning = 44 minggu
+Margin gate baseline: 48 - 44 = 4 minggu = 20 hari kerja
+Margin gate saat ini: 48 - 46 = 2 minggu = 10 hari kerja; keterlambatan saat ini menghabiskan 10 dari 20 hari
+Tambahan 10 hari kerja mencapai minggu ke-48; keterlambatan lebih lanjut melanggar gate tanpa pemulihan/perubahan
+Float relatif cabang pengiriman: minggu ke-38 - minggu ke-36 = 2 minggu = 10 hari kerja
+Jalur dermaga: baseline minggu ke-42 + 3 hari kerja = prakiraan minggu ke-42.6
+Float gate dermaga: 48 - 42.6 = 5.4 minggu = 27 hari kerja
+Float relatif dermaga: 46 - 42.6 = 3.4 minggu = 17 hari kerja
 ```
 
 Perhitungan tersebut menunjukkan keterlambatan dermaga menghabiskan separuh margin gerbang awal sembari menjaga milestone eksternal minggu ke-48 tetap utuh. Pengiriman dan kesiapan dermaga merupakan pendahulu paralel, sehingga selisih dua minggu antara prakiraan selesainya saat ini menjadi float relatif jaringan pada pengiriman. Jalur tambatan memiliki 27 hari kerja ke gerbang dan 17 hari kerja relatif terhadap selesai minggu ke-46 saat ini. Nilai-nilai ini memungkinkan dewan operasi menguji keterlambatan mana yang berpotensi menjadi pengendali berikutnya. Usulan pemulihan apa pun tetap memerlukan tinjauan sumber daya dan kualitas sebelum dikomitmenkan.

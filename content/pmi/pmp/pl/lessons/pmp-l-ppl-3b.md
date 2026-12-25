@@ -64,12 +64,12 @@ Przygotuj reprezentację dla grupy sterującej i poprowadź sesję rozwiązywani
 6. Uzgodnij w tym tygodniu jedną widoczną normę wsparcia, na przykład pisemne podsumowania lub elastyczne godziny, i opublikuj ją zespołowi.
 
 ```text
-steering note (team voice, week 12)
-estimate: fraud screening 6 to 10 weeks, driver is vendor test environment
-request: environment 3 weeks earlier, anonymised data v1
-session decision: anonymise early sample, compliance check day 2
-criteria: date risk first, regulatory safety as gate
-support norm: written summaries within 1 hour of decisions
+notatka dla komitetu sterującego (głos zespołu, tydzień 12)
+szacunek: kontrola nadużyć 6 do 10 tygodni, przyczyną jest środowisko testowe dostawcy
+wniosek: środowisko 3 tygodnie wcześniej, zanonimizowane dane v1
+decyzja sesji: wczesna anonimizacja próbki, kontrola zgodności w dniu 2
+kryteria: najpierw ryzyko terminu, bezpieczeństwo regulacyjne jako bramka
+zasada wsparcia: pisemne podsumowania w ciągu 1 godziny od decyzji
 ```
 
 Notatka dla grupy sterującej zachowuje przedział oraz zależność, co czyni decyzję sponsora świadomą zamiast teatralną. Decyzja sesji łączy obserwację młodszej testerki ze sprawdzeniem zgodności przez starszych specjalistów, czego żadna grupa nie osiągnęłaby osobno. Norma wsparcia przekształca zróżnicowane potrzeby w opublikowaną regułę, na której członkowie zespołu mogą polegać bez negocjowania prywatnych wyjątków.

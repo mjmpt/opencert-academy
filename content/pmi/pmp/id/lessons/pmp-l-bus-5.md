@@ -65,13 +65,13 @@ Bangun ulang identifikasi risiko tanggul banjir, analisis, respons, dan irama pe
 6. Tetapkan tinjauan register bulanan dan berbasis peristiwa, sambil memensiunkan butir yang berlalu maupun yang terwujud.
 
 ```text
-risk register extract (rebuilt, month 9)
-R-03 steel supplier failure: 30 percent x 200000 = EMV 60000, mitigate dual source
-R-07 drainage delay: 20 percent x 50000 = EMV 10000, mitigate sequencing
-total priced EMV: 70000, contingency discussion basis
-R-11 surge levels revised: impact high, design review before fabrication
-R-14 closure permit politics: transfer via council agreement, owner sponsor
-review cadence: monthly programme, event driven on supplier news
+Register risiko (dibangun ulang, kutipan bulan ke-9)
+R-03 kegagalan pemasok baja: 30 persen x 200000 = EMV 60000, mitigasi dengan dua sumber
+R-07 keterlambatan drainase: 20 persen x 50000 = EMV 10000, mitigasi dengan mengatur urutan
+Total EMV yang dinilai: 70000, dasar pembahasan contingency
+R-11 revisi tingkat gelombang pasang: dampak tinggi, tinjauan desain sebelum fabrikasi
+R-14 risiko politik izin penutupan: alihkan melalui kesepakatan dewan kota, pemilik risiko adalah sponsor
+Siklus tinjauan: program ditinjau bulanan, dipicu peristiwa saat ada kabar pemasok
 ```
 
 Register yang dibangun ulang memberi harga pada apa yang harus didanai dewan dan memeringkat apa yang harus segera ditindak tim. Expected monetary value (EMV) mengubah kekhawatiran konsentrasi pasokan baja menjadi paparan 60000 dengan mitigasi yang biayanya dapat dibandingkan secara jujur. Perumusan penyebab membuka intervensi yang tepat: pemasok ganda menyerang konsentrasi pasokan, sementara tinjauan desain menyerang asumsi gelombang pasang yang kedaluwarsa. Irama bulanan ditambah pemicu peristiwa menjaga register tetap menggambarkan proyek saat ini, bukan seremoni persetujuan masa lalu.

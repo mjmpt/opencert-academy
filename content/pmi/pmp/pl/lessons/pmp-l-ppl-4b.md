@@ -64,12 +64,12 @@ Przesuń program przeciwpowodziowy od spornych wariantów do jednej uzgodnionej 
 6. Ponów analizę siły i potrzeby interesariuszy na bramce i zapisz zmiany planu wraz z właścicielami i datami.
 
 ```text
-alignment table (extract, funding gate)
-option A embankment: flood objective met, habitat rule failed, cost high
-option B cheaper wall: flood objective failed for 2 farm clusters, cost low
-option C shifted alignment: flood objective met, habitat mitigated, cost medium
-promises kept: compensation answers on date, twice
-next: sponsor decision on option C trade off, day 10
+tabela zgodności (wyciąg, bramka finansowania)
+wariant A, wał: cel przeciwpowodziowy spełniony, naruszona zasada ochrony siedlisk, koszt wysoki
+wariant B, tańszy mur: cel przeciwpowodziowy niespełniony dla 2 skupisk gospodarstw, koszt niski
+wariant C, przesunięty przebieg: cel przeciwpowodziowy spełniony, wpływ na siedliska ograniczony, koszt średni
+spełnione obietnice: odpowiedzi o odszkodowaniach dostarczone w terminie, dwa razy
+następny krok: decyzja sponsora o kompromisie dla wariantu C, dzień 10
 ```
 
 Tabela wymusza jedną wspólną bazę dowodową w trzech pokojach, dzięki czemu każda grupa negocjuje wobec tych samych faktów. Wariant C wyłania się nie z siły perswazji, lecz z kryteriów, które każda grupa już zaakceptowała. Wiersz dotrzymanych obietnic przypomina sponsorowi, dlaczego rolnicy i przedsiębiorstwo wodociągowe nadal uczestniczą: drobne zobowiązania dotrzymano na czas, co wykupiło wiarygodność dla jednej dużej spornej decyzji.

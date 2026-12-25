@@ -65,11 +65,11 @@ Susun catatan visi bersama untuk proyek penjadwalan rumah sakit dan ujilah terha
 6. Catat keputusan kelompok pengarah atas usulan tersebut terhadap visi, agar saringan terlihat bekerja secara terbuka.
 
 ```text
-vision: patients in every clinic get a suitable appointment sooner
-measure: empty slots down 50 percent within 6 months
-owner: project manager, reviewed at each steering meeting
-proposal test: self service booking for patients who struggle by phone
-decision rule: approve only if the appointment measure improves
+Visi: pasien di setiap klinik mendapatkan janji temu yang sesuai lebih cepat
+Ukuran: kurangi slot kosong 50 persen dalam 6 bulan
+Pemilik: manajer proyek, ditinjau pada setiap rapat pengarah
+Uji usulan: pemesanan mandiri bagi pasien yang kesulitan memesan melalui telepon
+Aturan keputusan: setujui hanya jika ukuran janji temu membaik
 ```
 
 Pada setiap rapat pengarah, bandingkan ukuran slot kosong dengan baseline yang sama dan laporkan untuk kesembilan klinik, bukan hanya sebagai total regional. Peningkatan rata-rata regional dapat menyembunyikan satu klinik yang aksesnya justru memburuk, sehingga pemilik harus menampilkan hasil agregat sekaligus pola per klinik sebelum meminta kelompok pengarah memperluas pemesanan mandiri. Usulan tidak dianggap berhasil semata-mata karena fiturnya sudah dirilis atau pemesanan berpindah ke jalur daring. Catatan keputusan harus menyatakan apakah ukuran yang disepakati bergerak, pasien mana yang diuntungkan, serta bukti aksesibilitas atau dukungan telepon apa yang masih terbuka. Jika target enam bulan meleset, tinjau ulang rumusan dan asumsi bersama perwakilan klinik sebelum mengubah visi; jangan menurunkan target hanya agar pengiriman tampak berhasil.

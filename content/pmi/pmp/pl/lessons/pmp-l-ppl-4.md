@@ -64,13 +64,13 @@ Odbuduj identyfikację interesariuszy, analizę oraz dopasowane angażowanie dla
 6. Przejrzyj analizę na bramce projektowej i zapisz każdą zmianę priorytetu wraz z jej przyczyną.
 
 ```text
-stakeholder analysis (extract, gate 2)
-water utility asset manager: power high, interest high, need design data access
-tailor: engineering workshop, asset data on table, monthly
-farmers union spokesperson: power medium, interest high, need field maps and compensation
-tailor: evening sessions, plain language maps, answers before modelling
-regulator case officer: power gate, interest low, need evidence pack
-tailor: statutory submission timetable
+analiza interesariuszy (wyciąg, bramka 2)
+kierownik zasobów przedsiębiorstwa wodociągowego: siła wysoka, zainteresowanie wysokie, potrzeba: dostęp do danych projektowych
+dopasowanie: warsztat inżynieryjny, dane o zasobach na stole, co miesiąc
+rzecznik związku rolników: siła średnia, zainteresowanie wysokie, potrzeba: mapy pól i informacje o odszkodowaniach
+dopasowanie: spotkania wieczorne, mapy prostym językiem, odpowiedzi przed modelowaniem
+inspektor prowadzący regulatora: uprawnienie do bramki, zainteresowanie niskie, potrzeba: pakiet dowodów
+dopasowanie: ustawowy harmonogram składania dokumentów
 ```
 
 Analiza rozbija nazwy organizacyjne na rozliczalnych ludzi o odrębnych potrzebach. Wpis przedsiębiorstwa wodociągowego wyjaśnia, dlaczego obecność młodszej kadry zawiodła: kanał nigdy nie dotarł do prawa decyzyjnego. Wpis rolników łączy wysoką potrzebę z formatem, w którym faktycznie mogą uczestniczyć, podczas gdy wpis regulatora chroni kalendarz zgód. Priorytet podąża teraz za potrzebą i siłą razem zamiast za liczbą otrzymanych e-maili.

@@ -65,12 +65,12 @@ Definisikan lingkup rekam medis pasien, uji batasnya bersama pemangku kepentinga
 6. Tinjau tiga permintaan tambahan pertama terhadap baseline dan catat hasilnya di dalam log lingkup.
 
 ```text
-scope baseline v1 (extract)
-included: registration, scheduling, clinic notes, 2 named interfaces
- excluded: waiting room displays, billing prompts, referral letters, text reminders
-assumptions: clinic workstations ready, network capacity per survey dated March
-acceptance: sponsor, 4 clinic leads, supplier, dated week 7
-borderline test: 10 items classified, 3 moved from assumed included to excluded
+Baseline lingkup v1 (kutipan)
+Termasuk: registrasi, penjadwalan, catatan klinik, 2 antarmuka bernama
+Tidak termasuk: layar ruang tunggu, pemberitahuan tagihan, surat rujukan, pengingat teks
+Asumsi: workstation klinik siap, kapasitas jaringan sesuai survei bertanggal Maret
+Penerimaan: sponsor, 4 pemimpin klinik, pemasok, bertanggal minggu ke-7
+Uji batas: 10 item diklasifikasikan, 3 dipindahkan dari asumsi termasuk menjadi tidak termasuk
 ```
 
 Baseline tersebut mengubah perdebatan bulan kesembilan menjadi pemeriksaan daftar pada minggu ketujuh. Daftar pengecualian adalah inti pelindungnya: setiap tambahan populer sudah dinamai dan dikeluarkan harganya di muka, sehingga permintaan kini masuk sebagai perubahan jujur beserta opsi. Jumlah uji perbatasan memperlihatkan kesepakatan diuji pada butir konkret alih-alih diasumsikan dari presentasi. Penerimaan tercatat dari tiga jenis pemegang hak keputusan membuat baseline dapat ditegakkan.

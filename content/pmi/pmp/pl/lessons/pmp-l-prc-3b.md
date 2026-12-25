@@ -68,12 +68,12 @@ Zbuduj system pomiaru korzyści dla platformy charytatywnej i oceń warianty dos
 6. Przetestuj pilotażowo przeprojektowanie warstwy opowieści na jednym segmencie zbiórki i uzależnij pełne finansowanie od zmierzonej reakcji.
 
 ```text
-benefits and earned value review (extract)
-conversion: 41 to 48 percent, same traffic definition, complaints flat
-recurring: new monthly donors plus 640, label switching excluded by cohort check
-earned value: PV 100000, EV 85000, AC 95000
+przegląd korzyści i wartości wypracowanej (wyciąg)
+konwersja: od 41 do 48 procent, ta sama definicja ruchu, liczba skarg bez zmian
+powtarzalne wpłaty: o 640 nowych miesięcznych darczyńców więcej, zmiany oznaczeń wykluczone kontrolą kohorty
+wartość planowana PV 100000, wartość wypracowana EV 85000, koszt rzeczywisty AC 95000
 CV -10000, SV -15000, CPI 0.89, SPI 0.85
-EAC 447059 against BAC 400000, forecast overrun about 47059 at current efficiency
+EAC 447059 wobec BAC 400000; prognozowane przekroczenie około 47059 przy obecnej wydajności
 ```
 
 Przegląd odpowiada uczciwie na pytanie zarządu o przyczynowość, utrzymując definicje stałe i sprawdzając kohorty. Zmiana etykiet zostaje wykluczona danymi zamiast zapewnieniem, co chroni uzasadnienie finansowania. Wartość wypracowana pokazuje efektywność dostarczania pozostającą w tyle za sukcesem korzyści, więc zarząd widzi obie prawdy: rezultaty się poprawiają, podczas gdy efektywność kosztowa i harmonogramowa wymaga korekty przed skalowaniem fazy drugiej.

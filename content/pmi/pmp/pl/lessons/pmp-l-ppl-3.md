@@ -64,12 +64,12 @@ Odbuduj oczekiwania zespołu, role i uprawnienia decyzyjne dla połączonego zes
 6. Przejrzyj schemat i oczekiwania z nowymi osobami w drugim tygodniu i koryguj nazwiska, a nie standardy.
 
 ```text
-team expectations (drafted by team, day 5)
-no silent rework: flag overlap in standup same day
-blockers raised within 1 hour, reviews within 1 working day
-decision owners: schema, release, incident, vendor (chart v1 posted)
-team decides alone: sprint sequencing, implementation approach
-gated: schema change and production release (regulatory)
+oczekiwania zespołu (opracowane przez zespół, dzień 5)
+bez cichego przerabiania: zgłoś nakładanie się prac na odprawie tego samego dnia
+przeszkody zgłaszane w ciągu 1 godziny, przeglądy w ciągu 1 dnia roboczego
+właściciele decyzji: schemat, wydanie, incydent, dostawca (opublikowano schemat v1)
+zespół decyduje samodzielnie: kolejność prac sprintu, podejście do realizacji
+wymaga bramki: zmiana schematu i wydanie do produkcji (regulacyjne)
 ```
 
 Wykorzystaj pierwsze dwa tygodnie po wywieszeniu schematu v1 jako test nowych barier ochronnych. Gdy rutynowa zamiana zadań dotyczy wyłącznie kolejności w sprincie, zespół decyduje i zapisuje zmianę bez czekania na kierownika projektu. Gdy propozycja zmienia schemat bazy danych lub wydanie produkcyjne, wskazana osoba zatwierdzająca otrzymuje dowody i podejmuje bramkowaną decyzję. Śledź powielaną pracę oraz blokady bez właściciela na tablicy zespołu, a następnie przejrzyj wzorzec z jedenastoma dotychczasowymi i ośmioma nowymi członkami w uzgodnionym punkcie kontrolnym. Jeśli ci sami dwaj liderzy nadal przerabiają nawzajem swoją pracę, sprawdź, czy schemat przypisuje jednego rozliczalnego właściciela, czy jedynie wymienia obu jako współtwórców. Zmień przypisanie ról, gdy dowody pokażą lukę kierowania spraw, utrzymując uzgodnione standardy zachowań zespołu stabilnymi dla nowych osób.

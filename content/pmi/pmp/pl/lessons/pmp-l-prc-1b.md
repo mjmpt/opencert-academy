@@ -64,12 +64,12 @@ Skonsoliduj sześć planów podprojektów muzeum w jeden zintegrowany plan i zam
 6. Ustaw comiesięczny przegląd danych porównujący wykonania z planem zintegrowanym, z przypisanymi działaniami na odchylenia.
 
 ```text
-integrated plan v3 (extract)
-shell handover: month 14, mounts install pulled to month 13.5, owner build lead
-curator demand: 120 percent of 2 people, gap 0.4 FTE, hire action day 20
-sustainability report month 12: energy model commissioned, delivery month 10
-monthly review: actuals vs plan, variances over 5 percent escalated
-version: integrated plan v3 supersedes subplans v1 to v6 for sponsor use
+zintegrowany plan v3 (wyciąg)
+przekazanie obudowy: miesiąc 14, montaż mocowań przesunięty na miesiąc 13.5, właściciel: kierownik budowy
+zapotrzebowanie kuratora: 120 procent dostępności 2 osób, brak 0.4 FTE, działanie rekrutacyjne w dniu 20
+raport zrównoważonego rozwoju, miesiąc 12: zlecono model energetyczny, dostawa w miesiącu 10
+przegląd co miesiąc: wykonanie wobec planu, odchylenia powyżej 5 procent eskalowane
+wersja: zintegrowany plan v3 zastępuje plany cząstkowe v1 do v6 do użytku sponsora
 ```
 
 Wyciąg pokazuje integrację wykonującą realną pracę. Kolizja dat mocowań zostaje rozwiązana w skonsolidowanej sekwencji zamiast wypłynąć w trzynastym miesiącu. Przeciążenie kuratorów staje się działaniem rekrutacyjnym z datą, a nie niespodzianką wypalenia. Luka zrównoważonego rozwoju zamyka się przez zlecenie modelu energetycznego dwa miesiące przed tym, jak raport go potrzebuje, co stanowi różnicę między zależnością odkrytą a zależnością odczutą boleśnie.

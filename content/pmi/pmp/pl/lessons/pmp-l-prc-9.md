@@ -64,12 +64,12 @@ Oceń status wdrożenia biletowego na czterdziestu stacjach i uzgodnij sprzeczne
 6. Przejrzyj, które artefakty zasługują na utrzymanie, i odpowiednio je wycofuj lub dodawaj.
 
 ```text
-reconciliation extract (station group north)
-delivery notes: 40 gate sets, invoices suggest duplicate charge on 3
-site survey: 34 installed, 6 in depot awaiting power connections
-training: tracker 3 weeks stale, 11 stations under 90 percent threshold
-status decision: 3 stations red, activation paused, duplicate invoice disputed
-artifact fixes: weekly tracker update owner named, power surveys for 6 stations
+uzgodnienie (wyciąg, północna grupa stacji)
+dowody dostawy: 40 zestawów bramek, faktury wskazują możliwe podwójne naliczenie za 3
+badanie terenowe: 34 zamontowane, 6 w zajezdni oczekuje na podłączenie zasilania
+szkolenie: rejestr opóźniony o 3 tygodnie, 11 stacji poniżej progu 90 procent
+decyzja statusowa: 3 stacje czerwone, aktywację wstrzymano, zakwestionowano podwójną fakturę
+korekty artefaktów: nazwano właściciela cotygodniowej aktualizacji rejestru, badania zasilania dla 6 stacji
 ```
 
 Uzgodnienie wyjaśnia porażkę zielonego pakietu na jednym widoku. Sprzęt istnieje, lecz leży bez zasilania, dowody szkoleń są nieaktualne dokładnie tam, gdzie skupia się ryzyko, a artefakty finansowe wyłapują duplikat ukrywany przez dokumenty dostawy. Każda rozbieżność niesie właściciela oraz konsekwencję statusową, zwłaszcza wstrzymanie aktywacji powiązane z uzgodnionym progiem szkoleń. Zarząd otrzymuje decyzje zamiast koloru, co jest sensem oceny statusu.

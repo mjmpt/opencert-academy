@@ -64,12 +64,12 @@ Przeprowadź spór o dane pulpitu przez uzgodnioną strategię i obsłuż narusz
 6. Potwierdź rozstrzygnięcie na kolejnym spotkaniu stand-up i przejrzyj je na następnym spotkaniu cotygodniowym.
 
 ```text
-resolution record 31
-decision: masked extract to contractor, no raw records
-decision right: security lead interpretation, sponsor accepts 2 day task shift
-breach handled: group chat criticism redirected to conflict log entry 32
-plan updates due: procurement task and release plan within 2 days
-follow up: weekly review, day 7
+zapis rozwiązania 31
+decyzja: zamaskowany wyciąg dla wykonawcy, bez surowych rekordów
+prawo do decyzji: kierownik ds. bezpieczeństwa interpretuje wymóg, sponsor akceptuje przesunięcie zadania o 2 dni
+obsługa naruszenia: krytykę na czacie grupowym przeniesiono do wpisu 32 w rejestrze konfliktów
+aktualizacje planu do wykonania: zadanie zakupowe i plan wydania w ciągu 2 dni
+kontrola dalszych działań: co tydzień, dzień 7
 ```
 
 Traktuj kolejne wydanie jako sprawdzenie akceptacyjne dla zapisu 31. Przed uzyskaniem dostępu przez wykonawcę lider bezpieczeństwa weryfikuje, czy wyciąg jest zamaskowany i czy wykluczono surowe rekordy; kierownik projektu potwierdza, że zadanie zakupowe oraz plan wydania odzwierciedlają zatwierdzone dwudniowe przesunięcie. Obawa inżyniera pozostaje we wpisie 32 rejestru konfliktów, podczas gdy zapis prywatnej rozmowy rozwojowej pozostaje poufny. Na przeglądzie siódmego dnia sprawdź, czy wykonawca użył wyłącznie zatwierdzonego wyciągu, czy obie aktualizacje planu trafiły na miejsce w ciągu dwóch dni oraz czy obawy wróciły do uzgodnionego rejestru zamiast na czat grupowy. Jeśli któreś sprawdzenie zawiedzie, otwórz ponownie właściwą kontrolę z jej odpowiedzialnym właścicielem zamiast traktować pierwotne rozstrzygnięcie jako dowód powodzenia wdrożenia.

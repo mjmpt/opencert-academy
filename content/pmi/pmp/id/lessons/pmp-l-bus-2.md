@@ -65,12 +65,12 @@ Bangun register kepatuhan untuk lini pengemasan: persyaratan, kategori, ancaman,
 6. Tinjau register pada gerbang desain dan perbarui ancaman seiring kepastian pemasok serta model kepegawaian.
 
 ```text
-compliance register (extract)
-food safety hygiene: legal, design review by specialist, threat late equipment cleanability
-labelling and allergens: legal, artwork approval gate, threat retailer artwork later than approval
-machinery conformity: regulatory, documentation language in purchase clause
-agency working time: legal, shift pattern approval by labour advisor
-retailer audit code: contractual in effect, traceability records designed into line
+Register kepatuhan (kutipan)
+Keamanan dan kebersihan pangan: persyaratan hukum, tinjauan desain oleh spesialis, risiko kemampuan peralatan dibersihkan terlambat diketahui
+Pelabelan dan alergen: persyaratan hukum, gate persetujuan artwork, risiko artwork pengecer datang setelah persetujuan
+Kesesuaian mesin: persyaratan regulasi, bahasa dokumentasi dicantumkan dalam klausul pembelian
+Jam kerja pekerja alih daya: persyaratan hukum, pola sif disetujui penasihat ketenagakerjaan
+Kode audit pengecer: secara efektif bersifat kontraktual, catatan ketertelusuran dirancang ke dalam lini
 ```
 
 Register ini menempatkan kode peritel pada bobot yang sesungguhnya. Karena berfungsi sebagai izin berdagang, kode itu menerima tindakan desain sejak awal, bukan improvisasi di minggu audit. Setiap ancaman menamai mekanisme kegagalannya, seperti klausul pembelian yang melewatkan bahasa dokumen, sehingga pencegahan menjadi revisi dokumen pengadaan alih-alih sekadar slogan pelatihan. Klasifikasi berdasarkan konsekuensi membantu tim memfokuskan tenaga spesialis pada titik konsentrasi sanksi dan pendapatan yang sebenarnya.

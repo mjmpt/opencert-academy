@@ -64,12 +64,12 @@ Zareaguj na braki z audytu wstępnego linii pakującej za pomocą analizy konsek
 6. Zamykaj i powtórnie testuj każdy brak, aktualizując rejestr aż do wyzerowania pozycji rezydualnych lub uzgodnionego wygaśnięcia.
 
 ```text
-compliance measurement (extract, pre opening)
-requirements sampled: 42, fully evidenced 35, partial with dates 5, noncompliant 2
-traceability: mock recall 6 hours to identify pallets, target 2, line held from operation
-labelling: 1 family artwork pending approval, family held from listing
-roster: 2 weeks breach calculated, pattern revised, system alert live
-residuals: 3 items under interim controls with expiry dates
+pomiar zgodności (wyciąg, przed otwarciem)
+wymagania objęte próbą: 42; w pełni udokumentowane 35; 5 częściowych z terminami; 2 niezgodne
+identyfikowalność: próbne wycofanie partii; ustalenie palet trwa 6 godzin, cel to 2; linia wstrzymana
+etykietowanie: grafika dla 1 rodziny produktów czeka na akceptację; rodzina wstrzymana przed wprowadzeniem do oferty
+grafik: wykryto naruszenie w ciągu 2 tygodni, zmieniono wzorzec, alert systemowy aktywny
+pozostałe: 3 pozycje objęte kontrolami tymczasowymi z datami wygaśnięcia
 ```
 
 Pomiar zastępuje pewność przed uruchomieniem zmierzonym zakresem. Czas próbnego wycofania czyni identyfikowalność werdyktem opartym na dowodach zamiast zamierzeniem projektowym, a decyzja o wstrzymaniu linii uczciwie podąża za analizą konsekwencji. Środki tymczasowe utrzymują ryzyko rezydualne pod nadzorem i z datami zamiast je pomijać. Zarząd otwiera projekt z otwartymi oczami: trzydzieści pięć wymagań udokumentowanych dowodami, siedem pozycji zarządzanych planem ważonym konsekwencjami, zero pozycji ukrytych.

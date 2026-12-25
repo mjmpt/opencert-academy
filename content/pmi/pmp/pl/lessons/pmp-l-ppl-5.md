@@ -64,12 +64,12 @@ Przeprowadź uzgodnienie oczekiwań dla wymiany systemu magazynowego we wszystki
 6. Wracaj do rejestru przy wdrożeniu w każdym centrum i odnotowuj dryf oczekiwań, zanim zamieni się w opór.
 
 ```text
-expectations register (extract)
-HQ standard process: core steps identical at all depots, owner process lead
-depot variation: sanctioned for layout steps only, 3 variants listed
-driver expectation: under 12 scans per pallet, no retyping of registration
-finance: licence count down by month 12, condition depot consolidation
-status: variants agreed in workshop day 4, mentoring pairs active
+rejestr oczekiwań (wyciąg)
+standardowy proces centrali: główne kroki identyczne we wszystkich zajezdniach, właściciel: kierownik procesu
+wariant w zajezdni: dozwolony wyłącznie dla kroków układu, wymieniono 3 warianty
+oczekiwanie kierowców: mniej niż 12 skanów na paletę, bez ponownego wpisywania rejestracji
+finanse: liczba licencji zmniejszona do miesiąca 12, warunek: konsolidacja zajezdni
+status: warianty uzgodniono na warsztacie w dniu 4, działają pary mentorskie
 ```
 
 Rejestr przekształca cztery rozsądne, lecz konkurujące nadzieje w datowane stanowiska z właścicielami. Sformułowanie zatwierdzonych wariantów ma znaczenie: wariant przetrwa tam, gdzie wymaga tego układ budynku, wewnątrz standardu, który centrala potrafi audytować. Oczekiwanie kierowców jest teraz mierzalne na urządzeniu, więc testy akceptacyjne potrafią je udowodnić. Pary mentoringowe pilnują, by uzgodniony standard był uczciwy wobec sezonowych szczytów, w których zespół projektowy nigdy nie pracował.

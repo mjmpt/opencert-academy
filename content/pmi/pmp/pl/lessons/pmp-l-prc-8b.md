@@ -68,21 +68,21 @@ Przeanalizuj odchylenie harmonogramu terminalu w trzydziestym tygodniu i przygot
 6. Zapisz wybrane odzyskanie, aktualizuj prognozy co tydzień i zachowaj nienaruszony bazowy zapis odchylenia.
 
 ```text
-critical path check (worked extract)
-status date: end of week 30; approved commissioning gate: week 48
-calendar: 5 working days/week; finish-to-start links; no leads/lags; no resource leveling
-crane manufacture: finish week 30; shipment: 6 weeks, finish week 36
-quay reinforcement/readiness: baseline finish week 36; current forecast week 38, 2 weeks late
-erection waits for shipment and quay readiness; 6 weeks from week 38 to week 44
-commissioning: 2 weeks; current controlling finish week 46
-baseline controlling path: 30 + max(6 shipment, 6 quay readiness) + 6 erection + 2 commissioning = 44 weeks
-baseline gate margin: 48 - 44 = 4 weeks = 20 working days
-current gate margin: 48 - 46 = 2 weeks = 10 working days; existing slip consumed 10 of 20 days
-additional 10 working days reaches week 48; any more delay breaches gate absent recovery/change
-shipment branch relative float: week 38 - week 36 = 2 weeks = 10 working days
-berth path: baseline week 42 + 3 working days = week 42.6 forecast
-berth gate float: 48 - 42.6 = 5.4 weeks = 27 working days
-berth relative float: 46 - 42.6 = 3.4 weeks = 17 working days
+kontrola ścieżki krytycznej (obliczenia)
+data stanu: koniec tygodnia 30; zatwierdzona bramka uruchomienia: tydzień 48
+kalendarz: 5 dni roboczych w tygodniu; zależności koniec-początek; bez wyprzedzeń i opóźnień; bez poziomowania zasobów
+produkcja żurawi: koniec w tygodniu 30; transport: 6 tygodni, koniec w tygodniu 36
+wzmocnienie/gotowość nabrzeża: bazowo koniec w tygodniu 36; bieżąca prognoza: tydzień 38, opóźnienie 2 tygodnie
+montaż czeka na transport i gotowość nabrzeża; trwa 6 tygodni, od tygodnia 38 do 44
+uruchomienie: 2 tygodnie; obecny koniec ścieżki kontrolującej: tydzień 46
+bazowa ścieżka kontrolująca: 30 + max(6 transport, 6 gotowość nabrzeża) + 6 montaż + 2 uruchomienie = 44 tygodnie
+zapas bazowej bramki: 48 - 44 = 4 tygodnie = 20 dni roboczych
+bieżący zapas bramki: 48 - 46 = 2 tygodnie = 10 dni roboczych; dotychczasowe opóźnienie zużyło 10 z 20 dni
+kolejne 10 dni roboczych doprowadza do tygodnia 48; każde dalsze opóźnienie przekracza bramkę bez odzyskania czasu lub zmiany
+zapas gałęzi transportu względem nabrzeża: tydzień 38 - tydzień 36 = 2 tygodnie = 10 dni roboczych
+ścieżka nabrzeża: bazowo tydzień 42 + 3 dni robocze = prognoza tydzień 42.6
+zapas ścieżki nabrzeża do bramki: 48 - 42.6 = 5.4 tygodnia = 27 dni roboczych
+zapas ścieżki nabrzeża względem ścieżki kontrolującej: 46 - 42.6 = 3.4 tygodnia = 17 dni roboczych
 ```
 
 Wyliczenie pokazuje, że opóźnienie nabrzeża zużywa połowę pierwotnego marginesu do bramki, pozostawiając zewnętrzny kamień milowy 48. tygodnia nienaruszonym. Transport statkiem i gotowość nabrzeża są równoległymi poprzednikami, więc dwutygodniowa różnica między ich bieżącymi prognozami zakończenia stanowi zapas względny w sieci dla transportu. Ścieżka stanowiska ma 27 dni roboczych do bramki i 17 dni roboczych względem bieżącego ukończenia w 46. tygodniu. Wartości te pozwalają radzie operacyjnej przetestować, które opóźnienie stałoby się sterujące jako następne. Każda propozycja odzyskania nadal wymaga przeglądu zasobów i jakości przed zobowiązaniem.

@@ -72,12 +72,12 @@ Przedstaw komitetowi finansowemu odchylenia laboratorium, wskaźniki, prognozę 
 6. Zapisz decyzję komitetu i odpowiednio zaktualizuj linię bazową oraz plan śledzenia.
 
 ```text
-finance committee pack (extract, month 18)
+pakiet komisji finansowej (wyciąg, miesiąc 18)
 PV 100000, EV 85000, AC 95000, BAC 400000
 CV -10000 (85000-95000), SV -15000 (85000-100000)
 CPI 85000/95000 = 0.895, SPI 85000/100000 = 0.850
 EAC 400000/(85000/95000) ≈ 447059, ETC 352059, VAC -47059
-decision requested: release contingency for ground risk, committee decision on residual
+wnioskowana decyzja: uruchomić rezerwę na ryzyko gruntu; komisja ma zdecydować o ryzyku rezydualnym
 ```
 
 Pakiet daje komitetowi arytmetykę możliwą do zaudytowania w kilka minut. Osobne odchylenia pokazują problemy gruntowe jednocześnie spowalniające prace i generujące koszty, co kieruje ku działaniom naprawczym zamiast ogólnych apeli. Prognoza przy wykazanej wydajności pozostaje uczciwa, pozwalając zarazem komitetowi zważyć, czy pozostałe ryzyko uzasadnia założenie mieszane. Salda rezerw obok prognozy zamieniają decyzję w ład zarządczy: rezerwa na nieprzewidziane zdarzenia dla wycenionego ryzyka, które nastąpiło, a osąd komitetu dla reszty.

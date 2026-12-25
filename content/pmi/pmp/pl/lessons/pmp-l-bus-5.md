@@ -64,13 +64,13 @@ Odbuduj identyfikację ryzyk bariery przeciwpowodziowej, analizę, reakcje oraz 
 6. Ustaw comiesięczne oraz uruchamiane zdarzeniami przeglądy rejestru, wycofując pozycje minione i zmaterializowane.
 
 ```text
-risk register extract (rebuilt, month 9)
-R-03 steel supplier failure: 30 percent x 200000 = EMV 60000, mitigate dual source
-R-07 drainage delay: 20 percent x 50000 = EMV 10000, mitigate sequencing
-total priced EMV: 70000, contingency discussion basis
-R-11 surge levels revised: impact high, design review before fabrication
-R-14 closure permit politics: transfer via council agreement, owner sponsor
-review cadence: monthly programme, event driven on supplier news
+wyciąg z rejestru ryzyka (odtworzony, miesiąc 9)
+R-03 awaria dostawcy stali: 30 procent x 200000 = EMV 60000; ograniczenie przez drugie źródło dostaw
+R-07 opóźnienie odwodnienia: 20 procent x 50000 = EMV 10000; ograniczenie przez zmianę kolejności
+łączna wyceniona wartość EMV: 70000; podstawa rozmowy o rezerwie na nieprzewidziane zdarzenia
+R-11 zaktualizowane poziomy wezbrania: duży wpływ; przegląd projektu przed produkcją
+R-14 polityczne ryzyko pozwolenia na zamknięcie: przeniesienie przez umowę z radą, właściciel: sponsor
+częstotliwość przeglądu: program co miesiąc, dodatkowo po informacji o dostawcy
 ```
 
 Odbudowany rejestr wycenia to, co zarząd musi sfinansować, i szereguje, na czym zespół musi zadziałać najpierw. Oczekiwana wartość pieniężna przekształca koncentrację stali ze zmartwienia w ekspozycję 60 000 $ z działaniem łagodzącym, którego koszt można uczciwie porównać. Sformułowanie przyczynowe odsłania interwencje: dwa źródła uderzają w koncentrację, przegląd projektu uderza w nieaktualne założenia spiętrzeń. Comiesięczny rytm wraz z wyzwalaczami zdarzeniowymi sprawiają, że rejestr opisuje bieżący projekt zamiast ceremonii zatwierdzania.

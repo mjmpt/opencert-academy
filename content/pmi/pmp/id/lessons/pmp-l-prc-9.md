@@ -65,12 +65,12 @@ Evaluasi status penerapan tiket di empat puluh stasiun dan rekonsiliasikan artef
 6. Tinjau artefak mana yang sepadan biaya pemeliharaannya lalu pensiunkan atau tambahkan seperlunya.
 
 ```text
-reconciliation extract (station group north)
-delivery notes: 40 gate sets, invoices suggest duplicate charge on 3
-site survey: 34 installed, 6 in depot awaiting power connections
-training: tracker 3 weeks stale, 11 stations under 90 percent threshold
-status decision: 3 stations red, activation paused, duplicate invoice disputed
-artifact fixes: weekly tracker update owner named, power surveys for 6 stations
+Kutipan rekonsiliasi (kelompok stasiun utara)
+Nota pengiriman: 40 set gerbang, faktur menunjukkan dugaan tagihan ganda untuk 3
+Survei lokasi: 34 terpasang, 6 di depo menunggu sambungan daya
+Pelatihan: pelacak terlambat diperbarui 3 minggu, 11 stasiun di bawah ambang 90 persen
+Keputusan status: 3 stasiun merah, aktivasi dihentikan sementara, faktur ganda disengketakan
+Perbaikan artefak: pemilik pembaruan pelacak mingguan ditetapkan, survei daya untuk 6 stasiun
 ```
 
 Rekonsiliasi tersebut menjelaskan kegagalan paket status hijau dalam satu pandangan. Perangkat keras ada tetapi menganggur tanpa listrik, bukti pelatihan usang tepat di titik konsentrasi risiko, dan artefak keuangan menangkap penagihan ganda yang disembunyikan surat jalan. Tiap selisih membawa pemilik serta konsekuensi status, khususnya jeda aktivasi yang terikat pada ambang pelatihan yang disepakati. Dewan menerima keputusan alih-alih sekadar warna, yang merupakan tujuan inti evaluasi status.

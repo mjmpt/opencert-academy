@@ -65,12 +65,12 @@ Nilai budaya penggabungan pada migrasi bank dan masukkan tindakan dampaknya ke d
 6. Lacak latensi keputusan dan saluran umpan balik setelah go-live hingga pola baru bertahan stabil.
 
 ```text
-culture and impact assessment (extract)
-legacy A: committee paper decisions, latency 10 working days
-legacy B: corridor decisions, latency same day, unrecorded
-impact actions: recorded decisions within 1 day, schedule buffer +5 days per gate, retention for 14 scarce advisors
-communication: branch review facts published fortnightly, dates stated
-reinforcement metric: decision latency weekly, target 2 days by month 6
+Penilaian budaya dan dampak (kutipan)
+Organisasi lama A: keputusan melalui makalah komite, jeda 10 hari kerja
+Organisasi lama B: keputusan di koridor, jeda pada hari yang sama, tanpa catatan
+Tindakan dampak: keputusan dicatat dalam 1 hari, buffer jadwal +5 hari per gate, retensi untuk 14 penasihat langka
+Komunikasi: fakta tinjauan cabang diterbitkan dua mingguan, tanggal dicantumkan
+Metrik penguatan: jeda keputusan diukur mingguan, target 2 hari pada bulan ke-6
 ```
 
 Penilaian tersebut memperlakukan budaya sebagai realitas operasional yang dapat diukur, bukan sekadar suasana. Latensi keputusan per kelompok warisan menjelaskan penyempitan jadwal yang dialami rencana dan menakar ukuran penyangga secara jujur. Mencatat keputusan lorong menjaga kecepatan sambil menciptakan jejak audit, menghormati budaya B sekaligus memperbaiki kelemahannya. Fakta bertanggal dua mingguan bersaing dengan rumor sesuai jadwal tetap, satu-satunya cara agar komunikasi resmi menang. Metrik penguatan membuktikan apakah satu pola operasi benar-benar terbentuk setelah go-live.

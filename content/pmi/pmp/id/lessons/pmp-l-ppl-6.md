@@ -65,12 +65,12 @@ Bangun pelacakan ekspektasi pelanggan ganda dan siklus respons bulanan untuk per
 6. Tinjau kedua dasbor setiap bulan dan catat tiap ekspektasi sebagai terpenuhi, berisiko, atau disesuaikan beserta buktinya.
 
 ```text
-expectation tracker (extract, month 4)
-residents: decision in 15 days wanted, charter 20 days, current median 17
-measure: survey 82 percent satisfied, form abandonment 6 percent
-staff: duplicate entry removed, current status interim macro shipped
-measure: rework loops down from 31 to 19 per week
-next response: full fix in release 2, date published
+Pelacak ekspektasi (kutipan, bulan ke-4)
+Warga: menginginkan keputusan dalam 15 hari, piagam menetapkan 20 hari, median saat ini 17
+Ukuran: 82 persen puas dalam survei, 6 persen meninggalkan formulir
+Staf: entri ganda dihapus, status saat ini makro sementara telah dirilis
+Ukuran: siklus pengerjaan ulang turun dari 31 menjadi 19 per minggu
+Tanggapan berikutnya: perbaikan penuh dalam rilis 2, tanggal diumumkan
 ```
 
 Pelacak tersebut menjaga kedua kelompok pelanggan tampil berdampingan, hal yang sebelumnya disembunyikan skor gabungan. Warga melihat median jujur dibandingkan angka piagam yang jujur alih-alih janji yang belum mampu dipenuhi sistem. Staf melihat keluhan utamanya dijawab dengan tindakan sementara bertanggal dan komitmen rilis. Ukuran perilaku, tingkat pembatalan formulir dan putaran pengerjaan ulang, menangkap apa yang disembunyikan kesopanan dalam survei.

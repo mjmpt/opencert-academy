@@ -64,12 +64,12 @@ Zbuduj podwójne śledzenie oczekiwań klientów oraz miesięczny cykl reakcji d
 6. Przeglądaj oba pulpity co miesiąc i oznaczaj każde oczekiwanie jako spełnione, zagrożone lub skorygowane wraz z dowodami.
 
 ```text
-expectation tracker (extract, month 4)
-residents: decision in 15 days wanted, charter 20 days, current median 17
-measure: survey 82 percent satisfied, form abandonment 6 percent
-staff: duplicate entry removed, current status interim macro shipped
-measure: rework loops down from 31 to 19 per week
-next response: full fix in release 2, date published
+rejestr oczekiwań (wyciąg, miesiąc 4)
+mieszkańcy: oczekiwali decyzji w 15 dni, karta określa 20 dni, mediana obecnie 17
+miernik: 82 procent zadowolonych w ankiecie, 6 procent porzuconych formularzy
+personel: usunięto podwójne wpisywanie, obecny stan: wdrożono tymczasowe makro
+miernik: liczba pętli poprawek spadła z 31 do 19 tygodniowo
+następna odpowiedź: pełna poprawka w wydaniu 2, opublikowano datę
 ```
 
 Narzędzie śledzenia utrzymuje obie grupy klientów widoczne obok siebie, co ukrywał uśredniony wynik. Mieszkańcy widzą uczciwą medianę na tle uczciwej wartości z karty zamiast obietnicy, której system jeszcze nie dotrzymuje. Pracownicy widzą odpowiedź na swoją największą frustrację w postaci datowanego działania tymczasowego oraz zobowiązania wydania. Miary behawioralne, czyli porzucenia i pętle poprawek, wyłapują to, co ukrywa grzeczność w ankietach.

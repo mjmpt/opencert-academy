@@ -65,12 +65,12 @@ Amankan pengetahuan musim badai dari kedua operator yang akan pensiun sebelum si
 6. Catat pengetahuan residual yang belum tuntas sebagai risiko terlacak, lengkap dengan sesi panggilan balik bernama sebagai mitigasinya.
 
 ```text
-critical knowledge log (extract)
-storm pump sequencing: consequence flooding, holders 2, retirement day 35
-fallback on telemetry loss: consequence service loss, drill passed by 3 successors
-oldest section valve quirks: consequence unsafe operation, partially explored
-mitigation: call back sessions booked, paired shifts through storm season
-glossary: 84 terms confirmed by both operators
+Log pengetahuan kritis (kutipan)
+Urutan pompa saat badai: dampak berupa banjir, pemegang pengetahuan 2 orang, pensiun hari ke-35
+Cadangan saat telemetri hilang: dampak berupa layanan terputus, latihan diluluskan oleh 3 penerus
+Karakteristik katup bagian tertua: dampak berupa operasi tidak aman, baru diselidiki sebagian
+Mitigasi: sesi panggilan ulang dijadwalkan, sif berpasangan selama musim badai
+Glosarium: 84 istilah dikonfirmasi oleh kedua operator
 ```
 
 Log tersebut memusatkan upaya menurut konsekuensi, sehingga pengetahuan pencegahan banjir ditransfer paling awal dan diuji paling keras. Hasil latihan jauh lebih penting daripada jumlah halaman dokumen: para penerus menjalankan prosedur cadangan tanpa bantuan di sistem nyata. Butir keanehan katup yang baru tergali sebagian tetap tampak sebagai risiko alih-alih disembunyikan di balik milestone serah terima yang dinyatakan selesai, dan sesi panggilan balik memberi proyek mitigasi bertanggal.

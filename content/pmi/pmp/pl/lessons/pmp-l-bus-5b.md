@@ -64,12 +64,12 @@ Monitoruj ryzyka programu przeciwpowodziowego przez postępy łagodzenia i komun
 6. Zapisuj zrealizowane szanse z dowodami obok zagrożeń w tym samym dokumencie statusowym.
 
 ```text
-risk status report (extract, month 15)
-steel: dual source 2 months behind, residual EMV still about 60000, fallback slots held
-surge: design absorbed, cost +38000 inside contingency, exposure retired
-labour: yard utilisation trigger 1 month from activation, fallback cost 55000
-secondary: supplier quality variance, inspection resource added
-board decision: approve fallback envelope, winter date credibility restated
+raport statusu ryzyk (wyciąg, miesiąc 15)
+stal: drugie źródło opóźnione o 2 miesiące, rezydualna wartość EMV nadal około 60000, zarezerwowano terminy awaryjne
+wezbranie: projekt uwzględnił zmianę, koszt +38000 w granicach rezerwy, ryzyko zamknięte
+siła robocza: uruchomienie progu wykorzystania placu za 1 miesiąc, koszt wariantu awaryjnego 55000
+ryzyko wtórne: odchylenie jakości dostawcy, dodano zasoby inspekcyjne
+decyzja rady: zatwierdzić limit wariantu awaryjnego, ponownie potwierdzić wiarygodność terminu zimowego
 ```
 
 Raport odrzuca komfort oparty na samej aktywności. Pieniądze wydane na łagodzenie bez postępu kwalifikacji pozostawiają ekspozycję niezmienioną i status mówi to wprost. Wycofanie ryzyka spiętrzeń uwalnia uzasadnienie rezerwy, które zarząd może świadomie przesunąć. Wyzwalacz dotyczący pracowników zbliżający się do aktywacji jest raportowany z kosztem planu awaryjnego przed uruchomieniem wyzwalacza, więc rada słyszy pytanie o wiarygodność zimy, dopóki pozostają opcje. Ryzyko wtórne z podwójnego zaopatrzenia trafia do rejestru natychmiast, utrzymując skutki uboczne reakcji pod nadzorem.

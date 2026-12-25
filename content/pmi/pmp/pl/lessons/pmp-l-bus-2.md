@@ -64,12 +64,12 @@ Zbuduj rejestr zgodności dla linii pakującej: wymagania, kategorie, zagrożeni
 6. Przeglądaj rejestr na bramkach projektowych i aktualizuj zagrożenia w miarę precyzowania dostawców i modeli obsady.
 
 ```text
-compliance register (extract)
-food safety hygiene: legal, design review by specialist, threat late equipment cleanability
-labelling and allergens: legal, artwork approval gate, threat retailer artwork later than approval
-machinery conformity: regulatory, documentation language in purchase clause
-agency working time: legal, shift pattern approval by labour advisor
-retailer audit code: contractual in effect, traceability records designed into line
+rejestr zgodności (wyciąg)
+higiena bezpieczeństwa żywności: wymóg prawny; przegląd projektu przez specjalistę; ryzyko: późne wykrycie trudności w czyszczeniu sprzętu
+etykiety i alergeny: wymóg prawny; bramka akceptacji grafiki; ryzyko: grafika dla sprzedawcy detalicznego trafia po terminie akceptacji
+zgodność maszyn: wymóg regulacyjny; język dokumentacji określony w klauzuli zakupu
+czas pracy agencji: wymóg prawny; wzorzec zmian zatwierdza doradca ds. prawa pracy
+kodeks audytu sprzedawcy: obowiązuje umownie; identyfikowalność zaprojektowana na linii
 ```
 
 Rejestr traktuje kodeks detalisty z jego rzeczywistą wagą. Funkcjonując jako licencja na handel, otrzymuje działanie projektowe zamiast improwizacji w tygodniu audytu. Każde zagrożenie nazywa mechanizm, taki jak klauzule zakupu pomijające język dokumentacji, co czyni zapobieganie poprawką w zakupach zamiast hasłem szkoleniowym. Klasyfikacja według konsekwencji pozwala zespołowi kierować wysiłek specjalistów tam, gdzie faktycznie skupiają się kary i przychody.

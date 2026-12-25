@@ -65,12 +65,12 @@ Tutup digitalisasi fase satu terhadap kriteria tertulis, lengkap dengan validasi
 6. Arsipkan catatan, selenggarakan retrospektif, dan salurkan pelajaran ke dalam aset proses organisasi.
 
 ```text
-closure checklist (extract, phase 1)
-criteria met: scanning volumes accepted, portal live, defects below threshold
-conditions: 2 operator posts to fill by month 2, metadata format agreed day 30
-approval: sponsor signed, operations signed with staffing condition, users accepted
-transition rehearsal: support playbook run, metadata sample consumed by phase 2 team
-concluded: supplier settled, accounts reconciled, records archived, retrospective held
+Daftar periksa penutupan (kutipan fase 1)
+Kriteria terpenuhi: volume pemindaian diterima, portal aktif, cacat di bawah ambang batas
+Syarat: isi 2 posisi operator paling lambat bulan ke-2, format metadata disepakati hari ke-30
+Persetujuan: sponsor menandatangani, operasi menandatangani dengan syarat kepegawaian, pengguna menerima
+Latihan transisi: playbook dukungan dijalankan, tim fase 2 menggunakan sampel metadata
+Selesai: pemasok dibayar, akun direkonsiliasi, catatan diarsipkan, retrospektif dilakukan
 ```
 
 Daftar periksa tersebut menunjukkan penutupan sebagai verifikasi alih-alih seremoni. Syarat-syarat dinyatakan eksplisit dan bertanggal, sehingga risiko penempatan staf operasi dimiliki sebelum tekanan operasional memuncak. Gladi resik transisi membuktikan penerima mampu mengoperasikan dan mengonsumsi keluaran, hal yang tidak pernah dibuktikan dokumen semata. Penutupan keuangan dan pengadaan duduk berdampingan dengan persetujuan, mencegah ekor panjang saat proyek yang dinyatakan tutup tetap melahirkan faktur dan permintaan catatan bertahun-tahun kemudian.

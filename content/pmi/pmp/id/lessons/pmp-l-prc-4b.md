@@ -65,12 +65,12 @@ Optimalkan ulang sumber daya lembaga penyiaran untuk ketidakhadiran insiden dan 
 6. Catat alokasi revisi, pemilik, dan tanggal tinjauan, serta beri tahu regulator sejak dini atas perubahan milestone apa pun.
 
 ```text
-reoptimisation record (extract, week 17)
-lead engineer: incident cover weeks 17 to 19, protected commissioning week 20
-snagging: resequenced to weeks 20 to 22 inside float, owner studio lead
-archive throughput: rebaselined from 800 to 520 items per week on survey evidence
-archivist shortfall options: premium contract, retiree consultancy, resequence with regulator notice
-governance decision due: week 18, options paper issued
+Catatan optimasi ulang (kutipan minggu ke-17)
+Insinyur utama: menangani insiden minggu ke-17 sampai 19, lindungi komisioning minggu ke-20
+Pekerjaan akhir: diurutkan ulang ke minggu ke-20 sampai 22 dalam float, pemilik pemimpin studio
+Throughput arsip: baseline diubah dari 800 menjadi 520 item per minggu berdasarkan bukti survei
+Opsi kekurangan arsiparis: kontrak premium, konsultasi pensiunan, ubah urutan dengan pemberitahuan regulator
+Keputusan tata kelola jatuh tempo minggu ke-18, dokumen opsi diterbitkan
 ```
 
 Catatan tersebut menampilkan optimasi sebagai perencanaan ulang berbasis bukti alih-alih imbauan semangat. Kapasitas keluaran turun ke laju hasil survei, yang membuat percakapan milestone berikutnya jujur. Berpasangan dan slot terlindungi menggandakan insinyur langka alih-alih sekadar menggeser kekurangan ke tempat lain. Makalah opsi menaruh konsekuensi pengunduran diri di hadapan tata kelola selagi tiga respons masih tersedia, momen terakhir saat pilihan masih murah.

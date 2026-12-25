@@ -65,13 +65,13 @@ Bangun ulang identifikasi pemangku kepentingan, analisis, dan pelibatan yang dis
 6. Tinjau ulang analisis pada gerbang desain dan catat setiap perubahan prioritas beserta alasannya.
 
 ```text
-stakeholder analysis (extract, gate 2)
-water utility asset manager: power high, interest high, need design data access
-tailor: engineering workshop, asset data on table, monthly
-farmers union spokesperson: power medium, interest high, need field maps and compensation
-tailor: evening sessions, plain language maps, answers before modelling
-regulator case officer: power gate, interest low, need evidence pack
-tailor: statutory submission timetable
+Analisis pemangku kepentingan (kutipan, gate 2)
+Manajer aset utilitas air: pengaruh tinggi, minat tinggi, perlu akses ke data desain
+Penyesuaian: lokakarya teknik, data aset dibahas, setiap bulan
+Juru bicara serikat petani: pengaruh sedang, minat tinggi, perlu peta lahan dan informasi kompensasi
+Penyesuaian: sesi malam, peta dengan bahasa sederhana, jawaban sebelum pemodelan
+Petugas kasus regulator: berwenang pada gate, minat rendah, perlu paket bukti
+Penyesuaian: ikuti jadwal pengajuan menurut undang-undang
 ```
 
 Analisis tersebut memecah nama organisasi menjadi orang-orang akuntabel dengan kebutuhan yang berbeda. Entri perusahaan air menjelaskan mengapa kehadiran staf junior gagal: salurannya tidak pernah menjangkau pemegang hak keputusan. Entri petani memasangkan kebutuhan tinggi dengan format pertemuan yang benar-benar dapat mereka hadiri, sedangkan entri regulator melindungi lini masa perizinan. Prioritas kini mengikuti kebutuhan dan kekuasaan secara bersama alih-alih volume surel yang masuk.

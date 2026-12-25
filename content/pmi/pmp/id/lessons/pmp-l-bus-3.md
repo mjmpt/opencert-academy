@@ -65,14 +65,14 @@ Terapkan pengendalian perubahan pada migrasi perpustakaan dan proses permintaan 
 6. Komunikasikan hasil keputusan dan tanggal pengiriman kepada pengusul serta tim yang terdampak.
 
 ```text
-change record CR-014 (extract)
-request: exam invigilation reporting module, examinations office, week 28
-full request estimate: +3 weeks, $42,000, analyst diverted from testing, timetable data risk
-cumulative: 9th change this phase, milestone float now 4 days
-decision: change board approves reduced scope; sponsor authority for the data commitment to be checked
-reduced-scope forecast: +1 week for analysis, revised supplier estimate pending
-authorization pending: proposed contract variation 7, revised schedule and funding decision
-reserve release: none recorded
+Catatan perubahan CR-014 (kutipan)
+Permintaan: modul pelaporan pengawasan ujian, kantor ujian, minggu ke-28
+Estimasi permintaan penuh: +3 minggu, $42,000, analis dialihkan dari pengujian, risiko data jadwal
+Kumulatif: perubahan ke-9 pada fase ini, float milestone kini 4 hari
+Keputusan: dewan perubahan menyetujui pengurangan lingkup; kewenangan sponsor atas komitmen data harus diperiksa
+Prakiraan lingkup yang dikurangi: +1 minggu untuk analisis, estimasi revisi pemasok masih ditunggu
+Menunggu otorisasi: usulan perubahan kontrak 7, revisi jadwal dan keputusan pendanaan
+Pencairan cadangan: tidak ada yang tercatat
 ```
 
 Catatan ini mengaitkan permintaan tersebut langsung dengan dampaknya pada kapasitas analis dan risiko data jadwal. Meninjau akumulasi perubahan membuat sisa kelonggaran jadwal (float) empat hari terlihat jelas sebelum pekerjaan diotorisasi. Pengadaan, penyusun jadwal, dan keuangan harus menyelaraskan lingkup, jadwal, serta anggaran yang sah sebelum menerbitkan surat perintah kerja.

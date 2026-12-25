@@ -65,12 +65,12 @@ Pantau risiko program banjir melalui kemajuan mitigasi lalu komunikasikan papara
 6. Catat peluang yang terealisasi disertai bukti berdampingan dengan ancaman dalam produk status yang sama.
 
 ```text
-risk status report (extract, month 15)
-steel: dual source 2 months behind, residual EMV still about 60000, fallback slots held
-surge: design absorbed, cost +38000 inside contingency, exposure retired
-labour: yard utilisation trigger 1 month from activation, fallback cost 55000
-secondary: supplier quality variance, inspection resource added
-board decision: approve fallback envelope, winter date credibility restated
+Laporan status risiko (kutipan bulan ke-15)
+Baja: dua sumber tertinggal 2 bulan, sisa EMV masih sekitar 60000, slot cadangan ditahan
+Gelombang pasang: diserap dalam desain, biaya +38000 masih dalam contingency, eksposur ditutup
+Tenaga kerja: pemicu pemanfaatan galangan tinggal 1 bulan sebelum aktif, biaya fallback 55000
+Sekunder: varians kualitas pemasok, sumber daya inspeksi ditambahkan
+Keputusan dewan: setujui batas anggaran fallback, kredibilitas tanggal musim dingin ditegaskan kembali
 ```
 
 Laporan tersebut menolak kenyamanan berbasis aktivitas belaka. Uang mitigasi yang sudah dibelanjakan tanpa kemajuan kualifikasi membuat paparan tetap utuh, dan laporan status menyatakannya apa adanya. Penutupan risiko gelombang pasang membebaskan dasar kontinjensi yang dapat dialihkan dewan secara sadar. Pemicu tenaga kerja yang mendekati aktivasi dilaporkan bersama biaya cadangannya sebelum pemicu menyala, sehingga dewan kota mendengar persoalan kredibilitas musim dingin selagi opsi masih tersedia. Risiko sekunder dari pemasok ganda langsung masuk register, menjaga efek samping respons tetap terkendali.

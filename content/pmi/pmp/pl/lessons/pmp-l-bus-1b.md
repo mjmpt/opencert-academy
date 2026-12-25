@@ -68,12 +68,12 @@ Zbuduj ścieżki i progi eskalacji dla programu kolejowego oraz przetestuj je na
 6. Przeglądaj mierniki eskalacji co kwartał i zaostrzaj progi tam, gdzie wykryto spóźnione reakcje.
 
 ```text
-escalation thresholds (extract)
-schedule: gate predecessor variance over 5 working days, escalate region to programme in 5 days
-cost: control account variance over 2 percent, escalate with forecast
-safety evidence: any gap at gate, same day to programme board and regulator liaison
-quality: defect escapes above agreed rate for 2 consecutive weeks
-replay: equipment shortage triggers at week 2, options priced before week 4 accounts
+progi eskalacji (wyciąg)
+harmonogram: odchylenie poprzednika etapu kontrolnego powyżej 5 dni roboczych; eskalacja z regionu do programu w ciągu 5 dni
+koszty: odchylenie konta kontrolnego powyżej 2 procent; eskalacja wraz z prognozą
+dowody bezpieczeństwa: każda luka na etapie kontrolnym zgłaszana tego samego dnia radzie programu i osobie kontaktowej regulatora
+jakość: liczba usterek, które przedostały się dalej, przekracza uzgodniony poziom przez 2 kolejne tygodnie
+ponowna ocena: niedobór sprzętu ujawnia się w tygodniu 2; przed rozliczeniem tygodnia 4 wyceniono warianty
 ```
 
 Odtworzenie mierzy poprawę ładu zarządczego: ten sam brak wypływa cztery tygodnie wcześniej, gdy opcje przeniesienia i wynajmu pozostają wycenione i dostępne. Progi właściwe dla danego wymiaru respektują fakt, że dowody bezpieczeństwa nie mogą czekać na pasma tolerancji, podczas gdy odchylenie kosztów zasługuje na proporcjonalną reakcję. Przegląd czasu od wykrycia do decyzji czyni samą eskalację mierzalną, dzięki czemu rada odkryła, że jej zielony pakiet raportował milczenie zamiast dobrej kondycji.
