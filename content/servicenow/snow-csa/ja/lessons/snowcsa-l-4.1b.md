@@ -1,89 +1,107 @@
 ---
 id: snowcsa-l-4.1b
 exam: snow-csa
+exam_version: "CSA Mainline Exam Blueprint KB0011554, updated January 2026"
+objective_ids: [snc-4.1]
 lang: ja
-title: "ナレッジのロール、所有権、記事品質作業"
-summary: "ナレッジ ロールを正しく割り当て、カテゴリとフィードバック キューを所有し、検索を有用に保つ反復的な品質作業を実行します。"
+title: "ナレッジ ロール、所有権、記事品質の運用"
+summary: "ナレッジ ロールを適切に割り当て、カテゴリとフィードバック キューの所有権を持ち、検索精度を保つ定例品質業務を回す方法を説明します。"
+origin: ai-draft
+sources:
+  - url: https://www.servicenow.com/docs/r/servicenow-platform/knowledge-management/r_KnowledgeFeedback.html
+    title: "Provide feedback on knowledge articles (ServiceNow Docs)"
+    checked: 2026-12-17
+    expect: ["view and contribute to feedback on knowledge articles", "provide a rating value for the article"]
+  - url: https://www.servicenow.com/docs/r/servicenow-platform/knowledge-management/create-knowledge-article.html
+    title: "Create a knowledge article (ServiceNow Docs)"
+    checked: 2026-12-11
+    expect: ["knowledge article"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
+:::brief ナレッジ ガバナンス監査: 滞留した 300 件のドラフトと未割り当てのフラグ付き記事
+四半期監査の結果、あるチームでは記事執筆が順調である一方、フィードバック キューの所有者がいないためにフラグ付き記事が 6 週間も放置され、さらに別カテゴリには退職した業務委託者が作った 300 件の孤立ドラフトが溜まっていることが判明しました。ナレッジ品質を持続的に維持するには、明確な **ナレッジ ロール**、**User Criteria**、**Ownership Group / 記事とカテゴリの所有権**、および毎週のトリアージ リズムが必要です。
+:::
 
-ナレッジ編集者は順調に公開しますが、フラグ付けされた記事は数週間古くなります。フィードバック キューを誰も所有しておらず、1 つのカテゴリにレビューされていない下書きが 300 件あるからです。管理者は誰が作成し、承認し、公開できるかを割り当て、カテゴリとフィードバックの所有権を割り当て、週次レビュー リズムを設定します。この修正は所有権設計であり、フラグ付けされたテスト記事が合意時間内に名前付きの人物に届くことで証明されます。
+## Knowledge Management のロールと User Criteria アクセス モデル
 
-## 押さえておくべきこと
+ServiceNow は、**プラットフォーム管理ロール**と**Knowledge Base ごとの User Criteria** を明確に分離しています。
 
-### ロールは執筆と公開権限を分離します
+| ロール / ガバナンス オブジェクト | 主な責務 | 典型的な保持者 |
+|---|---|---|
+| **`knowledge_admin`** | すべての Knowledge Base、プロパティ、ワークフロー、テンプレート、カテゴリの全面管理 | プラットフォーム / ナレッジ管理者 |
+| **`knowledge_manager`** | 担当する Knowledge Base の管理、記事のレビュー/承認/公開/廃止、カテゴリとフィードバックの管理 | Knowledge Base マネージャー |
+| **`knowledge`** | `Can Contribute` を満たす Knowledge Base 内での Draft 記事の作成、編集、提出 | サポート エンジニア / SME |
+| **User Criteria（`Can Read` / `Cannot Read`）** | 特定の Knowledge Base 内で公開記事を**誰が閲覧できるか**を制御（User、Group、Role、Company、Location、Department 単位） | KB ごと（任意で記事ごと）に設定 |
+| **User Criteria（`Can Contribute` / `Cannot Contribute`）** | その Knowledge Base 内で記事を**誰が作成・編集・廃止できるか**を制御 | KB ごとに設定 |
 
-ナレッジ ロールは誰が記事を作成し、編集し、承認し、公開できるかを統治します。承認者は記事を承認し、フィードバック タスクを処理し、所有範囲内で記事を編集できます。ロール設計は 2 つの古典的失敗を防ぎます。執筆者が未検証テキストを公開することと、承認者が何もレビューするには少なすぎることです。管理者は各人が名指された仕事を行える最も狭いロールを付与し、チームが変わったときにロール メンバーシップをレビューします。ナレッジ権限は他の権限と同様のプラットフォーム セキュリティであり、同じ監査期待を持ちます。
+**User Criteria** の評価順序を覚えておいてください。明示的な **`Cannot Read`** / **`Cannot Contribute`** は、常に **`Can Read`** / **`Can Contribute`** より優先されます（上書きします）。また、たとえ Knowledge Base 上の `Can Read` 条件を満たしていても、**Draft** および **Retired** 状態の記事は一般のセルフサービス閲覧者には表示されません。
 
-執筆者、承認者、所有者は異なる職務です。職務ごとにロールを付与してください。
+### ロール、User Criteria、Ownership Group の相互作用
 
-### 所有権は記事だけでなくカテゴリもカバーします
+正確な優先順位を理解することで、意図しない情報漏えいや空白の検索画面を防げます。
 
-記事所有者は自記事の内容品質を保守し、カテゴリ所有者はトピック領域について構造、命名、退役決定を保守します。フィードバック タスクは所有者にルーティングされるため、所有者のいないアカウントはフィードバックを滞らせます。所有権監査はチーム再編に属します。離脱する所有者が検索が提供し続ける孤児を残すからです。管理者はカテゴリごとに所有権リストを保守し、運用キュー向け割り当てグループ メンバーシップと全く同様に、引き継ぎ時に再割り当てします。
+- **Knowledge Base レベルと記事レベル**: KB レベルの User Criteria はコンテナ（`IT Internal KB` vs `Employee Self-Service KB`）への既定アクセスを制御します。機密性の高いセキュリティ手順書に記事レベルの User Criteria を追加した場合は、その特定レコードを誰が閲覧・編集できるかをさらに絞り込みます。
+- **ロールと User Criteria の分離**: `knowledge_admin` は KB 全体にわたるナレッジ アプリケーションを管理し、`knowledge_manager` は特定 KB のカテゴリ・承認・フィードバック キューを管理し、`knowledge` は標準執筆機能を有効にしますが、**各 KB の中で誰が閲覧または執筆できるかを最終的に制御するのは、その KB の `Can Read` / `Cannot Read` / `Can Contribute` / `Cannot Contribute` User Criteria**（または Ownership Group 権限）です。
+- **管理者バイパスに関する注意**: `knowledge_admin` は全 Knowledge Base の設定を閲覧できるため、`admin` や `knowledge_admin` でログインしたまま社員向け KB をテストすると誤った安心感を得てしまいます。必ず TEST 環境で一般社員（`itil` も `knowledge` も持たない `snc_internal`）と外部委託業者になりすまし、`Cannot Read` が制限付き記事を確実に遮断することを検証してください。
+- **承認とフィードバックのルーティング**: Feedback Tasks（`kb_feedback_task`）や公開承認は、（設定されていれば）**Ownership Group** へ、あるいは個別の作成者/KB マネージャーへルーティングされます。Ownership Group を使うことで、エンジニアがチーム異動や退職をしても記事が孤立しなくなります。
 
-すべてのカテゴリと記事には現役の所有者が必要です。すべての再編時に所有権を監査してください。
+## Ownership Group、カテゴリ所有者、定例品質キュー
 
-### 品質作業はプロジェクトではなく反復キューです
+| 所有権ロール | 空席のままにすると何が壊れるか | ベスト プラクティス |
+|---|---|---|
+| **Knowledge Base 所有者とマネージャー** | 承認ワークフローが停滞し、`Can Read` / `Can Contribute` が実態から乖離する | 主担当の所有者とバックアップ マネージャーを指定する |
+| **Ownership Group（記事 / カテゴリ）** | 個人の作成者 1 人が退職すると、Feedback Task が非アクティブ ユーザー宛てになり無期限に滞留する | 不在時にもグループ メンバーが記事を編集・対応できるよう、個人作成者だけに頼らず **Ownership Group** を割り当てる |
+| **週次の品質トリアージ** | 重複記事、低評価ガイド、期限切れ `Valid to` 記事が検索精度を落とす | 未処理の `kb_feedback_task`、期限切れ間近の記事、閲覧数が多いのに低評価のガイド、重複統合を扱う毎週の定例キューを配置する |
 
-フラグ付けされた内容、低評価、古い記事、重複候補は継続的に届きます。週次の習慣はフィードバック タスクをトリアージし、古くなった高トラフィック記事を更新し、重複をマージし、置き換えられた案内を退役させます。役立つマークや検索回避などの指標は、その作業が重要かどうかを示します。ナレッジ品質を一度限りのクリーンアップとして扱うチームは、四半期以内に同じ腐敗が戻るのを見ます。フィードバック キュー タイムスタンプに証明された怠慢という追加コストと共にです。
-
-ナレッジ品質は運用作業です。週次でスケジュールしてください。そうしないと腐敗が複利的に進みます。
-
-### アクセス ルールはなお誰が下書きとフィードバックを見るかを統治します
-
-下書き記事、フィードバック コメント、内部案内には、すべての読者に届いてはならない運用詳細が含まれます。したがってロールとアクセス ルールは他のデータと同様にナレッジ テーブルに適用されます。未認証ユーザーと外部ユーザーは、設定されたインスタンスではフィードバック参加についてより厳しい制限に直面します。管理者はテストで通常アカウントと外部形式アカウントでナレッジ アクセスを証明します。管理者セッションは重要な可視性ミスをすべて隠してしまうからです。
-
-下書きとフィードバックもデータです。非管理者アカウントで可視性を証明してください。所有権リストは、すべてのチーム再編と離職者プロセス中にグループ メンバーシップと同等の真剣さでレビューされます。
-
-検証とは、行ったクリックを記憶することではなく、インスタンスの状態を証明することです。ナレッジ所有権監査のために変更したレコード、リスト、ダッシュボード、ルールを再び開き、各フィールドをチケット要件と比較します。対象の正確なテーブル、フィールド名、状態値、ロール、フィルター条件です。次に、同じ事実を別の側面から証明する 2 つ目のビューを確認します。たとえばフォームの横にあるリスト、通知定義の横にあるメール ログ、管理者アカウントの横にあるなりすまし中のユーザーです。周辺も確認してください。新しいフィルターが別のチームのレコードを隠してはいけません。グループに追加したロールはそのグループの全メンバーに届きます。同じレコードを更新するビジネス ルールは、トランザクションが失敗するまでループする可能性があります。変更前後の値を、日付と変更を行ったユーザーとともに記録してください。監査担当者はチケットが閉じた後も長く、誰が設定を変更し、なぜ変更したのかを尋ねるからです。2 つのビューが食い違う場合は、1 つのブラウザーに偶然表示されたものよりも、保存済みレコードとサーバー上で評価されるアクセス ルールを信頼し、その後、誤ったビューへ供給しているレイヤーを修正してください。最後に、新規ログイン、新しいブラウザー セッション、次のインポート実行のどれがあなたの変更を保持するかを問い、タスクがそれに依存する場合はその永続性を明示的に証明してください。その再現性こそが、偶然うまくいったセッションと健全な設定を分けるものです。
-
-## 実際の仕組み
-
-ナレッジ ロールと所有者を割り当て、テスト インスタンスでフィードバック サイクル 1 件を端から端まで実行してください。
-
-1. 現在のナレッジ ロール保持者を列挙し、編集者名簿と比較します。
-2. アカウント アクセス トピックについてカテゴリ所有者と記事所有者を割り当てます。
-3. テスト記事をフラグ付けし、フィードバック タスクが名前付き所有者にルーティングされることを確認します。
-4. フィードバック タスクを処理します。証拠で編集または反論し、メモ付きで閉じます。
-5. 下書き記事が通常ユーザー アカウントに見えないことを確認します。
+## ガバナンスの監査と非管理者アカウントによる可視性検証
 
 ```text
-Roles in scope: author, approver, category owner assignments recorded
-Feedback cycle: flag -> task to owner -> edit -> close with evidence
-Visibility proof: draft hidden from ordinary account in test
-Ownership list updated in the ticket for handover
+1. Inventory Knowledge Base owners, managers, and User Criteria (Can Read / Cannot Read / Can Contribute).
+2. Reassign orphaned articles/categories from inactive users to active Ownership Groups.
+3. Run an end-to-end feedback drill in TEST:
+   - Flag a published article -> confirm kb_feedback_task routes to the active Ownership Group.
+   - Update article, republish through approval, close feedback task with resolution notes.
+4. Impersonate an ordinary self-service employee (no itil/knowledge role):
+   - Confirm Published articles in employee KB are visible.
+   - Confirm Draft articles and internal IT-only KB articles are strictly HIDDEN.
+   - Impersonate an External Contractor in TEST and verify Cannot Read blocks restricted internal guides even if they belong to a broader Can Read group.
 ```
 
-サイクル項目は意図ではなく行動で所有権を証明します。名前付き所有者に届き証拠付きで閉じるフラグは、品質システム全体をミニチュアで示し、すべてのカテゴリで繰り返し可能です。
+### 典型的な失敗モードと試験選択肢の見分け方
 
-| 責務 | 保持者 | 空席時の失敗 |
-|---|---|---|
-| 記事の作成と編集 | 編集ロールを持つ作成者 | ナレッジ更新が滞る |
-| 承認と公開 | 承認者 | 未検証テキストがライブになるかキューが増える |
-| カテゴリ構造 | カテゴリ所有者 | 見つけ可能性が静かに腐敗する |
-| フィードバック タスク | 記事所有者 | 既知の誤りが公開されたままになる |
+CSA のシナリオ問題では、ナレッジ ガバナンスに関する次の 3 つの罠が頻繁に出題されます。
 
-## よくある落とし穴
+- **`Cannot Read` の除外を確認せずに `Can Read` を付与する**: 大きな部門を `Can Read` に追加しても、重複する `Cannot Read` ルールに該当するユーザーにはアクセス権が与えられません。**常に `Cannot` が `Can` に勝つ**ためです。
+- **Ownership Group ではなく個人の作成者のみを記事に割り当てる**: 1 人のエンジニアが別部署へ異動すると、フィードバック タスクや改訂承認が非アクティブな受信トレイで止まってしまいます。すべての運用手順書に **Ownership Group**（`Network Operations KB Owners` など）を割り当て、アクティブなグループ メンバー全員が保守できるようにしてください。
+- **`knowledge` ロールと `Can Contribute` User Criteria を混同する**: 誰かに `knowledge` ロールを付与しても、対象の KB の **`Can Contribute`** User Criteria に本人（または所属グループ/ロール）が含まれていなければ、その Knowledge Base 内に記事を執筆できません。
 
-- **執筆者に未検証で公開させること。** 承認は自信満々の誤りを捕捉するために存在します。
-- **所有者が離脱したときに記事を孤児化すること。** すべての引き継ぎ時に再割り当てしてください。
-- **品質クリーンアップを一度限りのプロジェクトとして扱うこと。** 腐敗は継続的です。キューに週次で人をつけてください。
-- **すべての読者に下書きを公開すること。** 可視性ルールはナレッジ テーブルにも適用されます。
-- **利便性のために広範なロールを付与すること。** 職務ごとに狭いロールを付け、再編時にレビューしてください。
+### 四半期ナレッジ アクセス・品質監査の実践例
 
-## 試験のポイント
+CISO やナレッジ リードから、業務委託者が社内インフラ手順書を閲覧できないこと、および古い記事が継続的に保守されていることの証明を求められた場合は、TEST と PROD で次の 4 ステップの監査を実施します。
 
-- 名指された職務ごとにナレッジ ロールを付与します。
-- カテゴリと記事を名前付きの人物で所有させます。
-- フィードバックと更新作業を週次キューとして実行します。
-- 通常アカウントで下書きとフィードバックの可視性を証明します。
+1. **KB レベルと記事レベルの User Criteria を検証する**: `IT Internal KB` を確認し、`Can Read` に `IT Fulfillers`（`itil`）が含まれ、一方で `Cannot Read` に `External Contractors` と `Vendor Accounts` が明記されていることを確認します。業務委託者が全社配布グループを継承していても **`Cannot Read` が `Can Read` を上書きする**点に留意してください。
+2. **TEST でのなりすましによって重複メンバーシップをテストする**: TEST の Employee Center で 3 つの実ペルソナ（`Employee`、`Contractor`、`ITIL Support Engineer`）になりすまし、同じキーワード検索を実行します。社内手順書がエンジニアにのみ表示され、業務委託者へ一切漏れないことを確認します。
+3. **退職・異動した個人作成者の孤立記事を解消する**: `kb_knowledge` で `Active = true` かつ `Author.Active = false` または `Ownership group` が空の記事を検索し、有効な **Ownership Group**（`Server Operations KB Owners`）を割り当てて `kb_feedback_task` 通知が滞留しないようにします。
+4. **`Valid to` 期限切れと低評価フィードバックを見直す**: 未処理の `kb_feedback_task` レコードを記事閲覧数順に並べ、壊れた手順が残っている高トラフィックのガイドから優先して更新・再承認します。
 
-## まとめ
+:::predict アクセス権を変更する前に予測してください: ある社員が `All Employees` グループ（IT Knowledge Base の `Can Read` に登録）に所属し、同時に `External Contractors` グループ（同じ Knowledge Base の `Cannot Read` に登録）にも所属しています。この社員はその Knowledge Base 内の記事を読めるでしょうか。
+**いいえ、読めません。** ServiceNow ナレッジの User Criteria では、**`Cannot Read` が `Can Read` より優先されます**（同様に `Cannot Contribute` が `Can Contribute` を上書きします）。重複するグループ所属がある場合は、必ず非本番環境で実際のテスト ユーザーになりすまして検証してください。
+:::
 
-- ナレッジ所有権監査が最初に行います。何も変更する前に現在の状態を読み取ってください。
-- **ロールは執筆と公開権限を分離します**: ナレッジ ロールは誰が記事を作成し、編集し、承認し、公開できるかを統治します。承認者は記事を承認し、フィードバック タスクを処理し、所有範囲内で記事を編集できます。
-- **所有権は記事だけでなくカテゴリもカバーします**: 記事所有者は自記事の内容品質を保守し、カテゴリ所有者はトピック領域について構造、命名、退役決定を保守します。
-- **品質作業はプロジェクトではなく反復キューです**: フラグ付けされた内容、低評価、古い記事、重複候補は継続的に届きます。
-- **アクセス ルールはなお誰が下書きとフィードバックを見るかを統治します**: 下書き記事、フィードバック コメント、内部案内には、すべての読者に届いてはならない運用詳細が含まれます。
-- アクセスが関わる場合は、影響を受けるユーザーとして新規に確認し、最終状態を証明してください。
+:::warning ナレッジ ガバナンスと所有権のよくある落とし穴
+- **記事を書きたいだけの SME 全員に `knowledge_admin` を付与する**: 最小権限の原則に反します。特定の Knowledge Base に対する `knowledge` ロールと `Can Contribute` User Criteria のみを付与してください。
+- **Ownership Group を使わず個人の作成者だけを記事に割り当てる**: 社員が退職した途端に、フラグ報告された Feedback Task が非アクティブ アカウント上で止まります。
+- **`admin` または `knowledge_admin` でログインしたまま Draft や社内 KB の可視性をテストする**: 管理者は Draft や制限 KB も閲覧できます。必ず一般社員や外部ユーザーになりすまして検証してください。
+- **ナレッジの整理を年 1 回のプロジェクトとして扱う**: 毎週のフィードバック タスク処理と `Valid to` 点検がなければ、検索品質は継続的に劣化します。
+- **組織再編後に所有者のいない孤立カテゴリを放置する**: 退職処理や組織変更ワークフローのたびにナレッジ所有権を見直してください。
+:::
+
+:::exam-lens ServiceNow CSA 試験目標 snc-4.1 ナレッジ ガバナンス チェックリスト
+- `knowledge_admin`、`knowledge_manager`、`knowledge` ロールと、**User Criteria**（`Can Read`、`Cannot Read`、`Can Contribute`、`Cannot Contribute`。`Cannot` が `Can` を上書き）を区別できること。
+- 作成者が異動・退職しても Feedback Task が滞留しないよう、**Ownership Groups** と存続するカテゴリ/KB 所有者を置く理由を説明できること。
+- 毎週の品質トリアージ（フィードバック キュー、評価、重複、`Valid to` 期限切れ）を実行し、非管理者なりすましによって Draft や KB の可視性を検証できること。
+:::
