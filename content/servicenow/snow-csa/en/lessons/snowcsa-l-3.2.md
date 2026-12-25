@@ -38,11 +38,20 @@ Service desk analysts report that the **Resolution code** field disappeared from
 
 ## Form Design vs Form Layout vs Form Builder
 
-ServiceNow gives administrators three main editors for configuring forms (all captured inside Update Sets when edited in DEV):
+ServiceNow gives administrators four main editors for configuring forms and related lists (all captured inside Update Sets when edited in DEV):
 - **Configure > Form Design**: drag-and-drop canvas for arranging fields, creating new sections, adding field types directly onto a table, and switching between views cleanly.
 - **Configure > Form Layout**: classic slushbucket interface (`Available` <-> `Selected`), especially handy for **dot-walking** fields from referenced parent tables onto a form (e.g., pulling `Caller.Location` onto the Incident form) and creating new fields quickly.
-- **Form Builder** (Next Experience): modern visual workspace for editing both Core UI and Workspace views side by side.
+- **Form Builder** (Next Experience): modern visual workspace for editing both Core UI and Workspace views side by side, previewing field layout across viewports without leaving the design canvas.
 - **Configure > Related Lists**: separate slushbucket controlling which child tables appear at the bottom of the form (and **Configure > List Layout** inside a related list sets that related list's columns).
+
+### Dictionary entries, Labels, and UI Formatters
+
+Before dragging a field onto a form, confirm whether the request calls for a **new Dictionary field**, a **view-specific layout change**, or a **read-only Formatter**:
+
+- **Dictionary (`sys_dictionary`)**: defines the underlying column name (`u_impacted_site`), data type (`String`, `Reference`, `Choice`, `True/False`), max length, and table ownership. Adding a field in Form Design or Form Layout creates a Dictionary column on that table for *all* views, even if you only place it on one view.
+- **Field Labels (`sys_documentation`)**: store the human-readable display label and hint per table and language. Changing a field label on `task` vs `incident` affects every child table unless overridden specifically on `incident`.
+- **Personalize Form (`gear / dots menu` on form)**: allows individual users to hide non-mandatory fields for their own personal session (`sys_user_preference`). It never alters the shared form layout or removes mandatory fields required by UI Policy or Data Policy.
+- **Form Annotations and Formatters**: Annotations insert inline guidance text or warning banners onto a form, while Formatters (such as `Activity` stream or `Process Flow`) render dynamic workflow context without creating raw database columns.
 
 ## Restoring `Resolution code` safely and verifying intact data
 
@@ -58,6 +67,18 @@ ServiceNow gives administrators three main editors for configuring forms (all ca
 ### Why field order and view selection matter operationally
 
 Placing required fields near the top of a section in the exact chronological sequence an analyst works (Caller -> Category/Service -> Assignment -> Work Notes -> Resolution) cuts incomplete submissions. Always coordinate section reordering with the **process owner** and record the exact **View name + Section name** in your change ticket so no one accidentally edits `Self Service` when analysts use `Default view` or `Workspace`.
+
+### Failure modes and exam-option differentiation
+
+Three form-design mistakes cause recurring rework and exam traps:
+
+- **Deleting a field from Form Design vs deleting from the Dictionary**: dragging a field out of the form canvas in Form Design only **removes it from that Form View** (`sys_ui_section`). The column and its historical data stay intact in `sys_dictionary`, whereas deleting the column in **System Definition > Dictionary** permanently drops the column and destroys stored values across every view.
+- **Dot-walking editable vs read-only awareness**: pulling `Caller.Email` or `Caller.Location` onto an Incident form via **Form Layout** lets agents read user details quickly, yet editing a dot-walked parent field directly inside an Incident form writes back to the `sys_user` table (if ACLs permit) rather than storing a copy on `incident`. Lock dot-walked reference fields read-only via UI Policy or ACL unless direct parent editing is intended.
+- **Editing the wrong view in Update Sets**: always check the **View** selector at the top of Form Design, Form Layout, or Form Builder before saving, and impersonate an ITIL agent in TEST afterward to verify both Core UI (`Default view`) and Service Operations Workspace (`Workspace`) behave cleanly.
+
+### Choosing the right editor during form work
+
+Keep a quick rule of thumb when deciding which editor to open first: use **Form Design** or **Form Builder** when restructuring sections, adding brand-new columns, or arranging two-column layouts visually; switch to **Form Layout** when you need to **dot-walk** a parent field cleanly onto the screen via `Show Related Fields`; and open **Configure > Related Lists** whenever the request asks to display child records such as `Affected CIs`, `Outages`, or `Task SLAs` below the main form.
 
 :::predict Diagnose before checking: if an administrator removes `Business service` from `Incident`'s `Default view` using Form Design, what happens to existing `Business service` values stored on 50,000 closed incidents?
 **Nothing is lost.** Removing a field from a form view only removes it from that visual layout; the column stays in `sys_dictionary`, all 50,000 database values remain intact, lists/reports still display them, and other views (such as `Major Incident` or `Workspace`) continue showing the field normally.

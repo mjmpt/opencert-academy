@@ -40,6 +40,15 @@ ServiceNow separates **platform administrative roles** from **per-Knowledge-Base
 
 Remember the evaluation order of **User Criteria**: explicit **`Cannot Read`** / **`Cannot Contribute`** overrides **`Can Read`** / **`Can Contribute`**. Also remember that **Draft** and **Retired** articles remain invisible to ordinary self-service readers even if they satisfy `Can Read` on the Knowledge Base.
 
+### How roles, User Criteria, and Ownership Groups interact
+
+Understanding the exact precedence prevents accidental security leaks or empty search screens:
+
+- **Knowledge Base level vs Article level**: KB-level User Criteria control default access to the container (`IT Internal KB` vs `Employee Self-Service KB`). When Article-level User Criteria are added on a sensitive security runbook, they refine who can view or edit that specific record.
+- **Role vs User Criteria separation**: `knowledge_admin` administers the whole Knowledge application across KBs, `knowledge_manager` manages a specific KB's categories, approvals, and feedback queues, and `knowledge` enables standard authoring features, yet **who can read or contribute inside each KB is still governed by that KB's `Can Read` / `Cannot Read` / `Can Contribute` / `Cannot Contribute` User Criteria** (or Ownership Group permissions).
+- **Admin bypass caution**: a `knowledge_admin` can inspect configuration across Knowledge Bases, which is why testing an employee-facing KB while signed in as `admin` or `knowledge_admin` gives false confidence. Always impersonate a standard employee (`snc_internal` without `itil` or `knowledge`) and an external contractor in TEST to confirm `Cannot Read` blocks restricted articles cleanly.
+- **Approval and Feedback routing**: Feedback Tasks (`kb_feedback_task`) and publish approvals route to the **Ownership Group** (when assigned) or the individual author/KB manager. Using an Ownership Group eliminates orphaned articles whenever an engineer switches teams or leaves the company.
+
 ## Ownership Groups, Category Owners, and recurring quality queues
 
 | Ownership Role | What Breaks When Left Vacant | Best Practice |
@@ -59,7 +68,25 @@ Remember the evaluation order of **User Criteria**: explicit **`Cannot Read`** /
 4. Impersonate an ordinary self-service employee (no itil/knowledge role):
    - Confirm Published articles in employee KB are visible.
    - Confirm Draft articles and internal IT-only KB articles are strictly HIDDEN.
+   - Impersonate an External Contractor in TEST and verify Cannot Read blocks restricted internal guides even if they belong to a broader Can Read group.
 ```
+
+### Failure modes and exam-option differentiation
+
+Three Knowledge governance traps appear regularly on CSA scenario questions:
+
+- **Granting `Can Read` without checking `Cannot Read` exclusions**: adding a broad department to `Can Read` does not grant access to users matched by an overlapping `Cannot Read` rule, because **`Cannot` always wins over `Can`**.
+- **Assigning articles only to individual authors instead of Ownership Groups**: when an individual engineer moves departments, feedback tasks and revision approvals stall in an inactive inbox. Assign every operational runbook to an **Ownership Group** (`Network Operations KB Owners`) so any active group member can maintain it.
+- **Confusing `knowledge` role with `Can Contribute` User Criteria**: giving someone a role without adding them (or their group/role) to the target KB's **`Can Contribute`** User Criteria still leaves them unable to author articles inside that Knowledge Base.
+
+### Worked quarterly Knowledge access and quality audit
+
+When a CISO or Knowledge Lead asks to prove that contractors cannot view internal infrastructure runbooks and that stale articles are actively maintained, run this four-step governance audit in TEST and PROD:
+
+1. **Verify KB-level and Article-level User Criteria**: inspect `IT Internal KB` to confirm `Can Read` includes `IT Fulfillers` (`itil`), while `Cannot Read` explicitly includes `External Contractors` and `Vendor Accounts`. Remember that **`Cannot Read` overrides `Can Read`** even when a contractor inherits an employee distribution group.
+2. **Test overlapping memberships via impersonation in TEST**: impersonate three real test personas (`Employee`, `Contractor`, and `ITIL Support Engineer`) in TEST Employee Center and run identical keyword searches. Confirm internal guides appear strictly for the engineer and never leak to the contractor.
+3. **Clear orphaned individual authors**: query `kb_knowledge` for `Active = true` articles where `Author.Active = false` or `Ownership group` is empty, and assign an active **Ownership Group** (`Server Operations KB Owners`) so `kb_feedback_task` alerts never stall.
+4. **Review `Valid to` expirations and low-rated feedback**: sort open `kb_feedback_task` records by article views so high-traffic guides with broken steps are updated and re-approved first.
 
 :::predict Predict before changing access: an employee belongs to the `All Employees` group (listed in `Can Read` on the IT Knowledge Base) AND also belongs to the `External Contractors` group (listed in `Cannot Read` on that same Knowledge Base). Can they read articles in that Knowledge Base?
 **No.** In ServiceNow Knowledge User Criteria, **`Cannot Read` takes precedence over `Can Read`** (and `Cannot Contribute` overrides `Can Contribute`). Always test overlapping group memberships by impersonating a real test user in sub-production.

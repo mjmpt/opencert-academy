@@ -44,6 +44,14 @@ A **List Filter** (built with the **Condition Builder** funnel icon) limits whic
 
 Remember that **Reference fields** (such as `Assignment group` or `Caller`) display human-readable names in the UI yet store a **32-character `sys_id`** in the database. Building filters on the reference field directly (selecting the referenced record) survives group renames, whereas hard-coding display text can break after a rename.
 
+### Dot-walking in list filters and list columns
+
+The Condition Builder also supports **dot-walking** across reference relationships (marked with `Show Related Fields` at the bottom of the field dropdown in Classic/Core UI or via expanded reference arrows in Next Experience). For example, an analyst can filter `incident` records where `Caller.Department` is `Finance` or `Assignment group.Manager` is `Alex Rivera` without adding custom fields to the Incident table.
+
+Keep dot-walking balanced for performance and data hygiene:
+- **Prefer reference filters directly** (`assignment_group=<sys_id>`) over `assignment_group.name=Network Operations` whenever possible, because display names can change.
+- **Dot-walk read-only context onto lists** (such as `Caller.Location` or `Configuration item.Support group`) when managers need context at a glance without duplicating columns across tables.
+
 ## Separating row filtering from columns and sorting
 
 | List Setting | Changes Matched Row Count? | Purpose |
@@ -52,7 +60,11 @@ Remember that **Reference fields** (such as `Assignment group` or `Caller`) disp
 | **Columns (Personalize List vs Configure List Layout)** | **No** | Chooses which fields display left-to-right (gear icon = personal; Configure = all users) |
 | **Sort Order (column header click / `ORDERBY`)** | **No** | Changes row display sequence only (oldest P1 may simply sit on page 2!) |
 
-Always check the **total row count** (`1 to 20 of 4`) before assuming records are missing because a column is hidden or sorted in reverse.
+Always check the **total row count** (`1 to 20 of 4`) before assuming records are missing because a column is hidden or sorted in reverse. If the total row count looks unexpectedly low for a standard user while an admin sees 42 rows, remember that **table ACLs and query Business Rules** filter out unauthorized rows automatically and display a message such as `Number of rows removed from this list by Security constraints` at the bottom of the list.
+
+### Natural-language search vs Condition Builder precision
+
+Quick list search bars (`Search` above a single column or `for text`) work well for exploratory lookups, yet they depend on search operators (`*term` for contains, `=term` for exact match, `term*` for starts with). When auditing an SLA queue or preparing a handoff view, use the **Condition Builder** so every operator (`is`, `is not`, `on`, `before`, `is (dynamic) One of My Groups`) is explicit in the breadcrumb trail and repeatable across teammates.
 
 ## Reading and writing Encoded Queries (`^`, `^OR`, `^NQ`)
 
@@ -60,6 +72,17 @@ Every Condition Builder filter compiles into a compact **encoded query string** 
 - **`^`** joins conditions with **`AND`** (`priority=1^state!=6^state!=7` = Priority 1 AND State not Resolved AND State not Closed).
 - **`^OR`** joins conditions with **`OR`** inside the same group (`priority=1^ORpriority=2`).
 - **`^NQ`** starts a brand-new independent `OR` query group (preventing ungrouped `OR` clauses from accidentally admitting closed rows).
+
+### Failure modes and exam-option differentiation
+
+Three list-filter traps appear frequently on the CSA exam:
+- **Flat `OR` precedence errors**: writing `active=true^priority=1^ORpriority=2` is NOT the same as `(active=true AND priority=1) OR priority=2` when mixed carelessly without grouped `^NQ` boundaries. Verify the breadcrumb parentheses (`Active = true` AND `(Priority = 1 OR Priority = 2)`) before saving or copying the query.
+- **Clicking the wrong breadcrumb link**: clicking **All** clears the entire filter, whereas clicking an intermediate segment jumps backward to that condition and removes everything to its right.
+- **List layout vs personal gear icon**: clicking the **gear icon (`Personalize List Columns`)** changes columns only for your user (`sys_user_preference`). Changing columns for the entire team requires **Configure > List Layout** inside a DEV Update Set.
+
+### Quick verification checklist before sharing a query
+
+Before pasting an encoded query into a team filter, scheduled report, or Business Rule, read the breadcrumb left to right, confirm any `Reference` condition points to the exact target `sys_id` rather than typed display text, and verify that row counts match expectations for both an `itil` fulfiller and a restricted user in TEST.
 
 ### Interactive JavaScript workbench: fix an encoded `GlideRecord` query in `p1_filter.js`
 

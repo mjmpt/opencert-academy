@@ -90,6 +90,49 @@ Agents answer the exact same VPN password-reset question 40 times every week bec
 | **Valid to date** | Expiration date prompting owners to review or refresh time-sensitive articles before steps rot |
 | **Knowledge Feedback (`kb_feedback` / `kb_feedback_task`)** | Captures ratings, Helpful votes, comments, and **Flagged** alerts; actionable feedback turns flags into assignable tasks with owners |
 
+### Version control, `Valid to` dates, and Knowledge Blocks
+
+Enterprise Knowledge Management depends on clean lifecycle boundaries so outdated instructions disappear predictably:
+
+- **Article Versioning**: when Knowledge Management Advanced is active, editing a `Published` article checks out a new **`Draft` (`v2.0`)** while keeping **`v1.0` `Published`** for readers until the revision clears `Review` and is published. Readers never see half-finished edits live.
+- **`Valid to` expiration**: every published article carries a `Valid to` date. When `Valid to` passes, the article expires from active search results (unless configured otherwise) so stale firewall or VPN steps stop causing repeat incidents.
+- **Knowledge Blocks (`kb_knowledge_block`)**: reusable, independently governed snippets (such as a standard VPN diagnostic disclaimer or legal notice) embedded inside multiple articles so updating one block updates every referencing article cleanly without duplicating text.
+
+### Search behavior, Pinning, and Attachment vs Body visibility
+
+Understanding how Knowledge search ranks results helps administrators resolve "users cannot find our published guide" tickets:
+- **Pinning (`Featured` / Pin to top)** boosts critical outage advisories or high-frequency how-to guides to the top of matching search results, while **Search Synonyms** map internal jargon (`MFA`, `2FA`, `Authenticator`) to the same article.
+- **AI Search / Zing indexing**: articles written cleanly in the structured article body index faster and show helpful snippets in Employee Center and Agent Assist (`Incident` form contextual search), whereas hiding instructions inside an unindexed image screenshot reduces search accuracy.
+
+### Failure modes and exam-option differentiation
+
+Three Knowledge lifecycle traps show up repeatedly on CSA questions:
+
+- **Editing `Published` text silently without `Review` (when Approval Publish is configured)**: if an author bypasses governance or manually flips states without running the KB's publish workflow, unvetted steps or broken links reach employees directly. Keep **Approval Publish** enabled on employee-facing KBs.
+- **Deleting an outdated article instead of retiring it**: deleting destroys historical Incident attachment audit trails (`m2m_kb_task`), whereas transitioning the article through **`Pending Retirement -> Retired`** hides it from general search while preserving compliance records.
+- **Assuming `Create Knowledge` from an Incident publishes immediately**: checking the `Knowledge` box on a resolved Incident generates a **`Draft`** article (or triggers submission into the KB's workflow) so a technical reviewer can strip internal hostnames, passwords, and caller PII before publication.
+
+### Choosing the right Knowledge workflow and role handoff
+
+ServiceNow separates authoring, review, and publication cleanly across roles and workflows so every Knowledge Base matches its audience risk level:
+
+- **Employee Self-Service KB**: configure **Knowledge: Approval Publish** and **Knowledge: Approval Retire** workflows, require structured **Article Templates** (such as *KCS Article* or *How To*), enforce `Valid to` review dates every 6 to 12 months, and enable actionable **`kb_feedback_task`** creation whenever readers flag low ratings or outdated screenshots.
+- **Internal IT Engineering KB**: teams moving quickly during live triage may use **Knowledge: Instant Publish** inside an internal-only KB restricted via User Criteria (`itil`), while still relying on **Article Versioning** and **Ownership Groups** so engineers never overwrite published runbooks unreviewed or leave drafts stranded when someone changes teams.
+- **Agent Assist & Resolution Attachment**: when fulfillers resolve an Incident using an existing KB article, attaching the article directly via **Agent Assist** records usage metrics (`m2m_kb_task`) and helps Knowledge Managers identify high-impact guides worth pinning or translating.
+
+### Worked verification across self-service and fulfiller portals
+
+Before promoting a Knowledge Base workflow change from DEV/TEST to PROD, verify three distinct views in TEST:
+1. Impersonate a **standard author (`knowledge`)**: create a Draft from a resolved Incident, pick a Category, set `Valid to`, and submit for Review without publishing directly.
+2. Impersonate a **Knowledge Manager (`knowledge_manager`)**: approve the review task, confirm state moves to `Published`, and inspect **Version** history.
+3. Impersonate a **non-admin employee (`snc_internal`)**: search Employee Center for the topic, verify the new article ranks above retired drafts, and flag a test comment to confirm `kb_feedback_task` routes cleanly to the assigned owner.
+
+### Exam-option check: Article Quality, Retire Workflows, and Attachment Links
+
+Two quick differentiators often decide CSA Knowledge questions:
+- When a Knowledge article is attached to an Incident (`m2m_kb_task`), retiring the older article version through **Pending Retirement -> Retired** preserves the historical Incident link for audit reporting while preventing future employees from finding outdated steps in search.
+- Using **Knowledge: Approval Retire** protects critical self-service articles from accidental one-click removal by requiring Knowledge Manager sign-off before the article leaves Published status.
+
 ### Worked remediation for the outdated password-reset article
 
 ```text
@@ -98,6 +141,7 @@ Agents answer the exact same VPN password-reset question 40 times every week bec
 3. Submit for Review -> peer Knowledge Approver verifies steps and approves -> transitions to Published.
 4. Test Actionable Feedback in TEST: flag a test article -> confirm kb_feedback_task generates and routes to the article owner.
 5. Attach the published article to a test Incident via Agent Assist and verify symptom-keyword search ranks it #1.
+6. Verify in TEST via non-admin Employee Center impersonation that only the updated article appears in search.
 ```
 
 :::predict Predict before clicking Publish: an agent resolves a complex VPN outage and checks the `Knowledge` checkbox on the Incident form. Is the article immediately visible to all employees in the Service Portal?

@@ -84,6 +84,18 @@ ServiceNow stores all assignable IT work inside tables that **extend the base `t
 | **`Additional comments`** | Customer-facing status updates | **Visible to the Caller** and Watch list; normally triggers outbound email notifications |
 | **`Watch list` / `Work notes list`** | Extra subscribed users | `Watch list` receives customer-facing comment notifications; `Work notes list` receives internal work-note notifications |
 
+### Table inheritance, Dictionary Overrides, and parent vs child behavior
+
+Understanding the `task` inheritance tree prevents subtle cross-table mistakes on the CSA exam:
+
+- **Changes on `task` cascade downward**: adding a field directly to `task` or modifying a `task`-level Business Rule, ACL, or Dictionary Label affects `incident`, `problem`, `change_request`, `sc_req_item`, and every other child table automatically.
+- **Dictionary Overrides (`sys_dictionary_override`) customize per child**: when `incident` needs a different default `State`, reference qualifier, or read-only attribute for `Assigned to` without breaking `change_request` or `problem`, administrators create a **Dictionary Override** on the child table rather than cloning the field.
+- **Parent queries vs child fields**: a report or list on `task.list` can display every shared `task` column (`Number`, `Short description`, `Assignment group`, `State`, `Priority`), whereas child-only fields (such as `Incident state` or `Change risk`) only exist cleanly on that child table unless explicitly exposed via extended table configuration.
+
+### Why field-level security and work notes separation protect audit integrity
+
+Because `task` workflows span HR, Security, and IT operations, ACLs evaluate both **table level** (`task.*` or `incident.*`) and **field level** (`incident.work_notes`). Even if a caller can read their own Incident record in Employee Center (`Additional comments` visible), table/field ACLs restrict `Work notes` strictly to fulfillers (`itil`). Never bypass that boundary by copying internal triage diagnostics into `Additional comments` or emailing them to `Watch list` recipients by default.
+
 ## Auditing orphaned tasks across every child table in one query
 
 Because every child table extends `task`, a single read-only query against `'task'` catches Incidents, Changes, Problems, and Catalog Tasks missing an `Assignment group` in one pass:
@@ -98,6 +110,23 @@ gs.info('Active tasks with an assignee but NO assignment group: ' + gr.getRowCou
 ```
 
 Opening `task.list` (filtered by `Assigned to is (dynamic) Me` or `Assignment group is (dynamic) One of My Groups`) gives engineers and team leads a single unified queue spanning Incidents, Changes, Problems, and Catalog Tasks.
+
+### Failure modes and exam-option differentiation
+
+Keep these three operational traps clear when routing work across `task` tables:
+
+- **Selecting `Assigned to` before `Assignment group`**: `Assigned to` uses a dependent reference qualifier tied to `Assignment group`. Picking a person first clears or restricts choices inconsistently if the analyst changes the group afterward; set `Assignment group` first so only valid members appear.
+- **Writing internal troubleshooting steps into `Additional comments`**: `Additional comments` exposes every keystroke to the end user (`Caller`) and everyone on the `Watch list`, triggering customer-facing notifications. Internal technical handoffs, restarts, and vendor escalations belong strictly in **`Work notes`**.
+- **Choosing `sc_request` vs `sc_req_item` vs `sc_task` during fulfillment**: `sc_request` (`REQ`) is the parent shopping-cart wrapper, `sc_req_item` (`RITM`) tracks the requested catalog item, and `sc_task` (`SCTASK`) is the actionable fulfillment ticket worked by technicians. Closing an `SCTASK` advances the item flow rather than prematurely closing the entire `REQ`.
+
+### Worked SLA, Assignment Rule, and Child Task governance scenario
+
+Consider a laptop hardware failure incident (`INC0021044`) that turns out to affect 40 workstations on the same floor switch. Watch how `task` fields and extended tables coordinate across teams without duplicating data:
+
+1. **Assignment Rules route the initial queue cleanly**: when `Category = Network`, an Assignment Rule sets **`Assignment group = Network Operations`** automatically on insert while leaving `Assigned to` blank until an on-duty engineer takes ownership.
+2. **State changes drive SLA timers**: moving `State` from `New` to `In Progress` keeps the active **Resolution SLA** clock running; moving to `On Hold` (`Awaiting Caller`) pauses the SLA timer according to the SLA Condition Rules, and moving to `Resolved` stops the Resolution SLA clock while requiring `Resolution code` and `Resolution notes`.
+3. **Escalating into `problem` and `change_request` preserves audit links**: instead of keeping a recurring switch failure open as an Incident for weeks, the engineer links `INC0021044` to a parent **`Problem` (`PRB`)** for root-cause investigation and raises a **`Change Request` (`CHG`)** with child **`Change Tasks` (`CTASK`)** for the weekend switch replacement window.
+4. **Unified oversight through `task.list`**: during Monday morning standup, the Infrastructure Lead opens `task.list` filtered by `Assignment group = Network Operations` and `Active = true`. Incidents, Problem Tasks, Change Tasks, and Catalog Tasks appear in one sorted priority view because every child table shares `task.number`, `task.short_description`, `task.state`, `task.priority`, and `task.assignment_group`.
 
 :::predict Predict before hitting Post: an engineer pastes a database root-cause hypothesis and internal IP table into **Additional comments** instead of **Work notes** on an Incident. Who sees it?
 The **Caller (end user)** and everyone on the **Watch list** see it immediately (and typically receive an email notification containing the text). Internal technical diagnostics must always go into **Work notes** (yellow/internal stream), never **Additional comments**.

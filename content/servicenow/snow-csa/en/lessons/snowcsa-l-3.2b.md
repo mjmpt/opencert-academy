@@ -41,19 +41,41 @@ A **Form Template** (applied from the **Template Bar** toggled via the form head
 - Users can still adjust `Impact`, `Urgency`, or `Caller` before submitting.
 - Editing a template **never retroactively modifies existing records**.
 - Templates can be scoped by **User**, **Group**, or **Global** visibility, and should be reviewed whenever categories or groups change so stale defaults do not route tickets into retired queues.
+- Because `sys_template` records store static field values (`sys_id` references or choice strings), verify that referenced groups and categories exist identically across DEV, TEST, and PROD before enabling a global template.
+
+### Form Templates vs UI Policy vs Data Policy vs Business Rules
+
+CSA scenario questions routinely contrast these four mechanisms when stakeholders ask for "defaults, required fields, and validation":
+
+- **Form Template (`sys_template`)**: user-triggered or click-applied field preset on the form; optional, flexible, and applied only when selected (no enforcement).
+- **UI Policy (`sys_ui_policy`)**: client-side browser logic that dynamically makes fields **mandatory**, **read-only**, or **visible/hidden** as users edit a form interactively. UI Policies do **not** run when records arrive via REST API, Import Set, or background script.
+- **Data Policy (`sys_data_policy2`)**: server-side rule enforcing **mandatory** or **read-only** constraints everywhere (Interactive UI, Workspace, Import Sets, REST/SOAP APIs, and list edits). Enable **"Use as UI Policy on client"** to give instant visual feedback in the browser *and* guaranteed server enforcement.
+- **Business Rule (`sys_script`)**: server-side automation running before, after, async, or on display during database operations (`insert`, `update`, `delete`, `query`), capable of complex cross-table calculations or `current.setAbortAction(true)` validation.
 
 ## Advanced layout density, multiple views, and View Rules
 
 - **Single-column vs two-column sections**: Form Design lets administrators organize sections into 1-column (ideal for wide text fields like `Description`, `Work notes`, and guided beginner workflows) or 2-column layouts (reduces vertical scrolling for experienced agents working dense metadata fields). Review density choices with the process owner in TEST.
 - **Multiple views over one table**: a single `incident` table serves `Default view` (ITIL agents), `Self Service` (end users), `Major Incident` (incident commanders), and `Workspace` views simultaneously. Always name the exact view in every change ticket so edits for managers never strip fields away from Tier-1 agents.
-- **View Rules (`sysrule_view`)**: force a specific Form View automatically whenever defined record conditions match (for example opening every `Major Incident` record in the `Major Incident` view without relying on users to switch views manually).
+- **View Rules (`sysrule_view`)**: force a specific Form View automatically whenever defined record conditions match (for example opening every `Major Incident` record in the `Major Incident` view without relying on users to switch views manually). Note that View Rules evaluate before the form renders and override manual view switching when active conditions match.
 
 ## Separating form layout problems from submit rejections
 
 When a user says "I cannot submit this form," diagnose across layers before editing layouts:
-1. **Missing field on screen** -> check **Form View / Form Layout** or **Personalize Form** (user gear icon).
-2. **Field turns read-only, hidden, or mandatory dynamically** -> check **UI Policies** and **Client Scripts**.
-3. **Server rejects save with a red banner or API error** -> check **Data Policies**, **Business Rules (`current.setAbortAction(true)`)**, and **ACLs (`write`/`create`)**.
+1. **Missing field on screen** -> check **Form View / Form Layout** or **Personalize Form** (user gear icon). Note that a mandatory field hidden by an accidental Personalize Form change or view mismatch still blocks save.
+2. **Field turns read-only, hidden, or mandatory dynamically** -> check **UI Policies** and **Client Scripts** (including conflicting UI Policy order numbers where two policies target the same field).
+3. **Server rejects save with a red banner or API error** -> check **Data Policies**, **Business Rules (`current.setAbortAction(true)`)**, and **ACLs (`write`/`create`)**. Always impersonate the affected user role in TEST rather than debugging solely as `admin`, because `admin` can bypass ACL write checks that block standard analysts.
+
+### Worked triage example: Why a mandatory field bypass happened via REST API
+
+Suppose an Incident Management lead reports that 18 integrations tickets arrived yesterday with blank `Resolution notes` even though `Resolution notes` is marked mandatory in a **UI Policy** when `State = Resolved`. Why did those tickets save?
+
+Because **UI Policies run only in the user's browser**, REST API payloads, Transform Maps, and background scripts skip client-side UI Policy validation completely. Converting that requirement into a **Data Policy (`sys_data_policy2`)** with **"Use as UI Policy on client"** checked solves both paths at once: agents still see the red mandatory asterisk in Next Experience and Core UI forms, and the platform server enforces the identical rule on every REST insert, Import Set transform, and list edit.
+
+### Exam-option differentiation: View Rules vs Personalize Form vs Templates
+
+- Need every `Major Incident` to open automatically in a specialized layout regardless of which view the user opened previously -> create a **View Rule (`sysrule_view`)**.
+- Need to let an individual agent hide optional fields for their own screen only -> use **Personalize Form** (`sys_user_preference`).
+- Need one-click reusable default values (`Category`, `Assignment group`, `Impact`) that agents can still edit before saving -> publish a **Form Template (`sys_template`)**.
 
 ```text
 Template contract recorded in ticket:
