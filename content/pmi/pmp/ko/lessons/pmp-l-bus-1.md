@@ -68,12 +68,12 @@ status: draft
 6. 새 구조로 첫 번째 이사회 주기를 운영하고 올바른 수준에서 내려진 의사결정을 기록합니다.
 
 ```text
-governance pack (extract)
-board decisions: baselines, gates, budget over 2 percent, safety evidence acceptance
-regional delegation: sequencing and local resourcing inside baseline
-reporting: one pack, regions as annexes, decision page first
-success metrics: gate evidence complete, milestone adherence, cost variance, defect escapes
-escalation: region to programme within 5 working days on threshold breach
+거버넌스 자료 (발췌)
+위원회 결정: 기준선, 게이트, 예산 편차 2% 초과, 안전 증거 승인
+지역 위임: 기준선 내 작업 순서와 지역 자원 배정
+보고: 단일 자료에 지역별 부록을 포함하고 의사결정 페이지를 앞에 배치
+성공 지표: 게이트 증거 완전성, 마일스톤 준수, 비용 편차, 결함 유출
+에스컬레이션: 임계값 초과 시 5영업일 이내에 지역에서 프로그램으로 보고
 ```
 
 이 구조는 단일 보고 팩을 이사회의 공용 언어로 삼고 지역 상세 내역을 부록으로 배치하여, 양립할 수 없던 4가지 보고 방식을 정리합니다. 위임 한도는 지역 내 작업 순서 결정의 속도를 보호하면서도, 규제기관 대응 책임이 걸린 기준선과 안전 승인 권한은 프로그램 수준에 유지합니다. 이사회 수준에서 정의된 성공 지표는 모든 곳에서 관문 완성도를 동일하게 측정하므로, 증빙을 줄여 지역 성과만 좋게 보이려는 시도를 차단합니다. 5영업일 에스컬레이션 규칙은 지역에서 커지는 문제에 기한이 명시된 상향 보고 경로를 부여합니다.

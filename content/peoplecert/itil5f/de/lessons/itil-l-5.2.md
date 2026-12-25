@@ -1,91 +1,131 @@
 ---
 id: itil-l-5.2
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-5.2]
 lang: de
-title: "Abbildung und Management von Wertströmen"
-summary: "Erklären Sie den Zweck von Abbildung und Management, die Beziehung zwischen beiden und die Elemente einer nützlichen Karte."
+title: "Wertstrom-Mapping und -Management"
+summary: "Zweck und Zusammenhang von Mapping und Management sowie Bestandteile einer nützlichen Wertstromkarte erklären."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Value Stream Mapping and Management", "identify, map, and manage value streams"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Prüfung der Wartezeit bei Krankenhausentlassungen
+Nach einem Winter mit langen Wartezeiten auf Notfallbetten skizzierte ein Klinikteam den Entlassungsablauf auf einem Whiteboard im Besprechungsraum: zwölf Kästen, drei Pfeile. Niemand erfasste tatsächliche Arbeitsminuten, Wartezeit in Warteschlangen, verantwortliche Personen für Schritte oder wie oft die Apotheke Entlassungszusammenfassungen wegen fehlender Dosierungsfreigaben an Stationen zurückschickte. Zwei Monate später war das Whiteboard überholt und die Engpässe hatten sich verlagert. Aus einem statischen Poster wird erst durch **Value Stream Mapping** zusammen mit laufendem **Value Stream Management** ein Werkzeug für den Betrieb.
+:::
 
-Ein Krankenhaus Entlass Team zeichnet seinen Fluss nach einem Winter voller Liegen Wartezeiten auf ein Whiteboard. Das Bild zeigt zwölf Schritte und drei Warteschlangen, aber niemand erfasst Zeiten, verantwortliche Personen oder wo Entlassbriefe zur Korrektur zurückspringen. Zwei Monate später ist das Plakat veraltet und die Wartezeiten sitzen an einer anderen Stelle. Die Betriebsleitung beginnt die Arbeit ordentlich neu: den Istzustand mit gemessenen Schrittzeiten abbilden, den Sollzustand vereinbaren und dann den Strom wöchentlich anhand von Flusskennzahlen managen, sodass die Karte ein Arbeitswerkzeug bleibt statt Wanddekoration.
+## Mapping diagnostiziert, Management hält den Fluss auf Kurs
 
-## Was Sie wissen müssen
+**Value Stream Mapping (VSM)** und **Value Stream Management** ergänzen sich unmittelbar:
 
-### Abbildung macht Fluss sichtbar und messbar
+- **Value Stream Mapping** schafft gemessene Ende-zu-Ende-Sicht auf den **Istzustand**: wo Arbeit wartet, zurückkommt oder stockt. Daraus wird ein belegter **Sollzustand** abgeleitet, der auf den tatsächlichen Engpass zielt.
+- **Value Stream Management** ist die laufende wöchentliche oder monatliche Steuerung. Sie prüft aktuelle Flusskennzahlen, beseitigt Blockaden, verfolgt wandernde Engpässe und aktualisiert die Karte, wenn Nachfrage, Personal oder Lieferantenleistung sich ändern.
 
-Die Abbildung von Wertströmen (value stream mapping) erfasst die Schritte, denen eine Nachfrage folgt, die Warteschlangen zwischen den Schritten, die Übergaben und die Zeit, die jeder Schritt braucht oder wartet. Eine gute Karte misst Arbeitszeit getrennt von Wartezeit, weil Warten in der Regel die Flusszeit dominiert und sich in Übergaben versteckt. Sie markiert auch Nacharbeitsschleifen, in denen fehlende Informationen Arbeit rückwärts senden. Der Zweck ist Entscheidungsqualität: Verbesserungsaufwand geht zur gemessenen Einschränkung statt zur lautesten Beschwerde.
+Einmaliges Mapping ohne laufendes Management lässt Teams den Engpass des letzten Quartals beheben, während die Wartezeit weiter hinten im Prozess wächst. Im Krankenhaus verkürzt die Beseitigung der **38 %** Rückläufer aus der Apotheke die dortige Warteschlange deutlich. Dadurch wird unmittelbar die externe Terminplanung für Patiententransporte sichtbar. Zuvor war sie hinter den Verzögerungen der Apotheke verborgen. Jetzt ist sie der neue Engpass, der die Freigabe von Notfallbetten verzögert. Nur kontinuierliches **Value Stream Management** entdeckt diese Verschiebung innerhalb von Tagen und nicht erst beim Audit im nächsten Winter.
 
-Beurteilen Sie eine Karte danach, ob Zeiten, Warteschlangen und verantwortliche Personen erfasst sind. Ein Kastendiagramm ohne Kennzahlen ist eine Meinung und keine Istzustandskarte.
+### Belege für den Istzustand erfassen, ohne Stationen auszubremsen
 
-### Management hält den Strom nach der Karte verbessert
+Klinikteams wehren VSM manchmal ab, weil sie sich monatelange Beratung mit Stoppuhren vorstellen. Stattdessen stützt sich ein wirksames Mapping auf **20 bis 30 kürzlich abgeschlossene Entlassungen**. Dafür werden Zeitstempel aus elektronischer Patientenakte, Apotheke und Transport ausgewertet. Ein **45-minütiger** Rundgang mit einer Pflegekraft der Station, einer pharmazeutischen Fachkraft und einer Transportkoordination ergänzt die Daten. Stichproben zu echten Spitzenzeiten, etwa Montagmorgen oder Freitagnachmittag, verhindern, dass ruhige Sonntagnacht-Durchschnitte gerade jene Warteschlangen verbergen, die Patientinnen und Patienten auf Notfallbetten festhalten.
 
-Das Management von Wertströmen (value stream management) ist die laufende Disziplin, die Flusskennzahlen prüft, Blockierer beseitigt und den Strom anpasst, wenn sich Nachfrage und Kapazität ändern. Abbildung beantwortet, wo wir jetzt sind und wo wir sein wollen. Management beantwortet, wie der Strom diese Woche leistet, was sich geändert hat und welche Einschränkung als Nächstes anzugreifen ist. Teams, die einmal abbilden und niemals managen, sehen in der Regel zu, wie die Einschränkung zu einem neuen Schritt wandert, während ihre Verbesserungen auf den alten zielen.
-
-Wählen Sie die Sprache des Managements, wenn ein Szenario wöchentliche Prüfungen, wandernde Engpässe oder eine Karte betrifft, die aufgehört hat, der Realität zu entsprechen.
-
-### Elemente einer nützlichen Wertstromkarte
-
-Eine brauchbare Karte zeigt das auslösende Ereignis, jeden Schritt in Folge, die verantwortliche Person für jeden Schritt, Warteschlangengrößen oder Wartezeiten, Arbeitszeiten, Übergaben und ihre Fehlerquoten sowie die Ergebnis kennzahl am Ende. Sie markiert ermöglichende Schritte und externe Lieferanten ebenso sorgfältig wie interne Schritte. Daten und Quellenangaben zählen, weil eine im Januar aus dem Gedächtnis gezeichnete Karte Entscheidungen im Juni in die Irre führt. Das letzte Element ist der Kennzahlensatz: Flusszeit, Durchsatz, Nacharbeitsquote und Ergebnisqualität.
-
-Liest eine Prüfungsoption Kartenelemente auf, bevorzugen Sie den vollständigen Satz: Schritte, verantwortliche Personen, Wartezeiten, Übergaben, Nacharbeit und Ergebnis kennzahlen, jeweils an eine Datenquelle gebunden.
-
-### Sollzustandsgestaltung folgt der gemessenen Einschränkung
-
-Nachdem der Istzustand gemessen ist, gestaltet das Team einen Sollzustand, der den Einschränkungsblock angreift, ihn mit Eintrittskriterien und Arbeitsgrenzen schützt und den erwarteten Gewinn an Flusszeit nennt. Kleine, umkehrbare Änderungen, die am gültigen Strom getestet werden, schlagen große Neugestaltungen aus Workshops. Jede Änderung im Sollzustand erhält eine verantwortliche Person und ein Prüfungsdatum, was die Karte von der Analyse zum Management verwandelt. Der Fall der Krankenhausentlassung verbesserte sich erst, als die Qualität der Entlassbriefe am Schritt der Station gemessen und behoben wurde, was Rückspringer abschnitt, die die Warteschlange wieder füllten.
-
-Verknüpfen Sie jede Sollzustandsbehauptung mit einem gemessenen Istzustandswert. Ungemessene Vorteile sind Hoffnungen, und Prüfungsantworten belohnen selten Hoffnungen gegenüber Belegen.
-
-Die Überprüfung braucht eine neue Beobachtung und keine Erinnerung an die eben vorgenommene Änderung. Öffnen Sie den Ticketdatensatz für den Krankenhausentlassungsstrom erneut und vergleichen Sie den Vorherwert, die vorgenommene Aktion und den Nachherwert in denselben Feldern. Prüfen Sie neben dem unmittelbaren Ergebnis auch die Beständigkeit: Eine Einstellung, die am falschen Ort gespeichert wurde, eine Rolle, die der falschen Gruppe erteilt wurde, oder ein Dokument, das aus dem falschen Service Datensatz verlinkt ist, können einen flüchtigen Blick bestehen und bei der nächsten Prüfung scheitern. Schauen Sie auch seitwärts auf Nachbarn. Wenn sich ein Lieferantendatensatz geändert hat, bestätigen Sie, dass der Datensatz des Servicekonsumenten weiterhin auf den gültigen Vertrag zeigt. Wenn sich eine Wertstromkarte geändert hat, bestätigen Sie, dass verantwortliche Person und aktuelle Schrittzahlen weiterhin zum Teamboard passen. Wenn ein Practice Guide aktualisiert wurde, bestätigen Sie, dass die lokale Verfahrensanweisung auf die neue Version zeigt und nicht auf eine heruntergeladene Kopie, für die niemand mehr verantwortlich ist. Notieren Sie die genaue Quelle, die Sie konsultiert haben, das Datum und das Feld, das den Erfolg belegt hat, sodass eine prüfende Person die Kontrolle wiederholen kann, ohne Sie erneut um eine Anmeldung zu bitten. Diese Gewohnheit verwandelt eine plausible Antwort in Belege, und Belege sind es, die Prüfungsoptionen belohnen, wenn zwei Wahlmöglichkeiten hilfreich klingen, aber nur eine zum angegebenen Ziel, zum Umfang und zur Randbedingung passt.
-
-## So funktioniert es in der Praxis
-
-Erstellen Sie eine Istzustandskarte für die Krankenhausentlassung und gestalten und managen Sie dann den Sollzustand.
-
-1. Gehen Sie zwanzig jüngste Entlassungen durchgängig durch und messen Sie jeden Schritt und jede Warteschlange aus Systemdatensätzen.
-2. Fügen Sie verantwortliche Personen, Übergaben Fehlerzahlen und Gründe für Rückspringer zu jedem Schritt auf der Karte hinzu.
-3. Veröffentlichen Sie den Istzustand mit der Flusszeit, aufgeteilt in Arbeitszeit und Wartezeit pro Schritt.
-4. Gestalten Sie den Sollzustand um den größten Warteblock herum, mit Eintrittskriterien für diesen Schritt.
-5. Weisen Sie Verantwortung für den Strom und eine wöchentliche Prüfung zu, die Flusszeit, Durchsatz und Nacharbeit verfolgt.
-6. Aktualisieren Sie die Karte nach jeder Änderung, sodass die nächste Einschränkungsentscheidung frische Kennzahlen nutzt.
-
-```text
-trigger: decision to discharge
-steps: summary, pharmacy, transport, bed release (owners recorded)
-measure per step: work minutes, queue minutes, bounce back rate
-outcome measures: total flow time, discharges per day, readmission watch
-review: weekly, stream owner accountable
+```oca-walkthrough
+{
+  "id": "itil-l-5-2-vsm-flow",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Value Stream Mapping & Management",
+  "title": "Wertstrom Krankenhausentlassung: verborgene Wartezeit und Nacharbeit sichtbar machen",
+  "caption": "Die Trennung von Arbeitszeit, Wartezeit und Rückläufern zeigt den wirklichen Engpass. Die wöchentliche Steuerung kann dadurch den richtigen Schritt verbessern.",
+  "trademark": "Schematische Darstellung des Service Managements. ITIL ist eine eingetragene Marke von PeopleCert. OpenCert Academy ist weder mit PeopleCert verbunden noch von PeopleCert unterstützt.",
+  "nodes": [
+    { "id": "trig", "role": "Auslöser", "label": "Entlassungsentscheidung" },
+    { "id": "ward", "role": "Schritt 1 (Station)", "label": "Entlassungszusammenfassung" },
+    { "id": "pharm", "role": "Schritt 2 (Apotheke)", "label": "Medikamente ausgeben" },
+    { "id": "trans", "role": "Schritt 3 (Lieferant)", "label": "Patiententransport" },
+    { "id": "bed", "role": "Ergebnis", "label": "Bett freigegeben" }
+  ],
+  "edges": [
+    { "from": "trig", "to": "ward", "label": "25 Min. Wartezeit" },
+    { "from": "ward", "to": "pharm", "label": "38 % Rückläufer" },
+    { "from": "pharm", "to": "trans", "label": "95 Min. Wartezeit" },
+    { "from": "trans", "to": "bed", "label": "abgeschlossen" }
+  ],
+  "steps": [
+    { "label": "1. Karte am Auslöser und gemessenen Istzustand verankern", "note": "Zwanzig kürzliche Entlassungen anhand echter Systemzeitstempel verfolgen. An jedem Schritt aktive Arbeitsminuten getrennt von Warteminuten erfassen.", "activeNodes": ["trig", "ward"], "activeEdge": "trig->ward", "states": { "trig": "Ärztliche Freigabe", "ward": "15 Min. Arbeit / 25 Min. Warten" }, "badge": "Kästen ohne gemessene Zeiten sind Meinungen, keine Karte" },
+    { "label": "2. Gemessenen Engpass und Nacharbeit sichtbar machen", "note": "Die Messung zeigt: 38 % der Zusammenfassungen kommen wegen fehlender Unterschriften aus der Apotheke zurück. Das füllt Warteschlangen wieder auf und verursacht über 95 Minuten zusätzliche Verzögerung.", "activeNodes": ["ward", "pharm"], "activeEdge": "ward->pharm", "states": { "pharm": "Nacharbeitsschleife gefunden" }, "badge": "Vollständige Übergaben verkürzen die Apothekenwarteschlange" },
+    { "label": "3. Externe Lieferanten und unterstützende Übergaben einbeziehen", "note": "Die externe Transportplanung erhält eine eigene verantwortliche Person und Wartezeit. So bleiben externe Engpässe neben den internen Stationen sichtbar.", "activeNodes": ["pharm", "trans"], "activeEdge": "pharm->trans", "states": { "trans": "Lieferanten-SLA erfasst" }, "badge": "Ohne Lieferanten auf der Karte bleiben echte Wartezeiten verborgen" },
+    { "label": "4. Sollzustand wöchentlich steuern, wenn Engpässe wandern", "note": "Die verantwortliche Person prüft Flusszeit, Rückläuferquote und freigegebene Betten wöchentlich und aktualisiert die Karte, wenn der Engpass von der Apotheke zum Transport wandert.", "activeNodes": ["trans", "bed"], "activeEdge": "trans->bed", "states": { "bed": "Wöchentliche VSM-Prüfung" }, "badge": "Mapping diagnostiziert; Management verbessert fortlaufend" }
+  ]
+}
 ```
 
-Beachten Sie, wie die Elemente ein Plakat in ein Instrument verwandeln. Verantwortliche Personen machen Schritte handlungsfähig, Wartekennzahlen decken die echte Einschränkung auf, und der wöchentliche Managementrhythmus hält die Karte ehrlich, wenn die Einschränkung wandert. Die Beziehung zählt für die Prüfung: Abbildung diagnostiziert, Management erhält. Szenarien, die eine einmalige Abbildungsübung loben, aber den Fluss niemals prüfen, beschreiben unvollständiges Management von Wertströmen.
+## Bestandteile einer handlungsfähigen Wertstromkarte
 
-| Kartenelement | Was zu erfassen ist | Frage, die es beantwortet |
+Eine Skizze an der Konferenzraumwand mit anonymen Kästen hilft nicht bei Investitionsentscheidungen. Eine brauchbare Karte hält sechs konkrete Elemente mit datierter Datenquelle fest:
+
+| Kartenelement | Zu erfassende Angaben | Unterstützte Entscheidung |
 |---|---|---|
-| Schritte und verantwortliche Personen | Folge plus verantwortliches Team oder Lieferant | Wohin geht die Arbeit und wer besitzt jeden Schritt? |
-| Zeiten und Warteschlangen | Arbeitszeit, Wartezeit, Warteschlangengröße pro Schritt | Wo sammelt sich die Flusszeit tatsächlich? |
-| Übergaben und Nacharbeit | Fehlerzahlen und Rückkehrgründe | Wo geht Qualität zwischen Schritten verloren? |
-| Ergebnis kennzahlen | Flusszeit, Durchsatz, Ergebnisqualität | Verbessert sich der Strom für den Konsumenten? |
+| **Auslöser und Ergebnis** | Genauer Start (ärztliche Entlassungsanordnung) und Konsumentenergebnis (sichere Entlassung und freigegebenes Bett) | Ende-zu-Ende-Grenzen festlegen |
+| **Schritte und benannte Verantwortliche** | Jeder interne Schritt, Ermöglichungsschritt und externe Lieferantenschritt mit einer rechenschaftspflichtigen Person | Zeigt, wer einen fehlerhaften Schritt ändern kann |
+| **Arbeits- und Wartezeit** | Aktive Bearbeitungsminuten getrennt von Warteminuten, auch zu Spitzenzeiten und nicht nur in ruhigen Phasen | Zeigt, wo sich verstrichene Flusszeit ansammelt |
+| **Übergaben und Nacharbeit** | Rückläufer, Anteil vollständig und korrekt (`%C&A`) und häufigste Ablehnungsgründe | Zeigt, wo fehlende Daten Warteschlangen erneut füllen |
+| **Datenquelle und Datum** | Systemprotokoll und Datum der Stichprobe | Verhindert Entscheidungen auf Basis sechs Monate alter Schätzungen |
+| **Ergebnis- und Flusskennzahlen** | Gesamtflusszeit, Durchsatz (Entlassungen pro Tag), Nacharbeitsquote und Qualitätsschutz (Wiederaufnahme prüfen) | Prüft, ob Änderungen am Sollzustand wirklich Wert erzeugten |
 
-## Häufige Fehler
+## Den Sollzustand aus gemessener Realität entwerfen
 
-- **Schritte ohne Kennzahlen zeichnen.** Flusszeit versteckt sich im Warten, sodass ungemessene Karten Aufwand fehlleiten.
-- **Einmal abbilden und niemals managen.** Einschränkungen wandern, sodass das Plakat bald das letzte Vierteljahr beschreibt.
-- **Spitzen wegmitteln.** Das Warteschlangenverhalten zu beschäftigten Zeiten entscheidet die Flusszeit und nicht ruhige Durchschnitte.
-- **Alles auf einmal neu gestalten.** Testen Sie Änderungen an der gemessenen Einschränkung, lernen Sie und erweitern Sie dann.
-- **Lieferanten von der Karte lassen.** Externe Übergaben setzen echte Wartezeiten und Rückspringerquoten.
+Der **Sollzustand** sollte die größte gemessene Wartezeit oder Nacharbeitschleife mit kleinen, umkehrbaren Änderungen beheben. Ein Beispiel ist eine verpflichtende Vollständigkeitsprüfung der Entlassungszusammenfassung vor der Übergabe an die Apotheke. Ein störendes **12-monatiges** Neugestaltungsprogramm für das ganze Krankenhaus ist dafür nicht nötig. Eine namentlich benannte **Value Stream Owner** verfolgt, ob der Engpass nach der ersten Korrektur an anderer Stelle entsteht.
 
-## Prüfungsschwerpunkt
+### Die wöchentliche VSM-Besprechung im Krankenhaus durchführen
 
-- Nennen Sie den Zweck der Abbildung von Wertströmen: gemessene Sichtbarkeit des Flusses.
-- Nennen Sie den Zweck des Managements von Wertströmen: anhaltende Prüfung und Anpassung des Flusses.
-- Listen Sie Kartenelemente auf und ordnen Sie jedes Element der Entscheidung zu, die es unterstützt.
-- Bevorzugen Sie die Beseitigung gemessener Einschränkungen gegenüber allgemeinen Ermahnungen, schneller zu arbeiten.
+Nach Start der Vollständigkeitsprüfung hält die Value Stream Owner mit den Leitungen von Station, Apotheke und Patiententransport eine **20-minütige** wöchentliche Besprechung. Auf einem gemeinsamen Dashboard werden vier Werte angesehen:
 
-## Zusammenfassung
+```text
+Wöchentliche VSM-Kennzahlenkarte für Krankenhausentlassungen:
+- Flusszeit:          ärztliche Anordnung -> Bett frei (Baseline 265 Min. -> aktuell 175 Min.)
+- Nacharbeit (%C&A):  saubere Übergabe Station -> Apotheke (Baseline 62 % -> aktuell 91 %)
+- Wandernde Wartezeit: Apotheke -> Transport, zu Schichtwechsel 16:00 Uhr bis auf 95 Min.
+- Sicherheit:        ungeplante Wiederaufnahme innerhalb von 7 Tagen stabil
+```
 
-- Beginnen Sie bei dem Krankenhausentlassungsstrom mit dem angegebenen Ergebnis, benennen Sie die verantwortliche Person und prüfen Sie den Datensatz, der das Ergebnis belegt.
-- **Abbildung macht Fluss sichtbar und messbar**: Die Abbildung von Wertströmen erfasst die Schritte, denen eine Nachfrage folgt, die Warteschlangen zwischen den Schritten, die Übergaben und die Zeit, die jeder Schritt braucht oder wartet.
-- **Management hält den Strom nach der Karte verbessert**: Das Management von Wertströmen ist die laufende Disziplin, die Flusskennzahlen prüft, Blockierer beseitigt und den Strom anpasst, wenn sich Nachfrage und Kapazität ändern.
-- **Elemente einer nützlichen Wertstromkarte**: Eine brauchbare Karte zeigt das auslösende Ereignis, jeden Schritt in Folge, die verantwortliche Person für jeden Schritt, Warteschlangengrößen oder Wartezeiten, Arbeitszeiten, Übergaben und ihre Fehlerquoten sowie die Ergebnis kennzahl am Ende.
-- **Sollzustandsgestaltung folgt der gemessenen Einschränkung**: Nachdem der Istzustand gemessen ist, gestaltet das Team einen Sollzustand, der den Einschränkungsblock angreift, ihn mit Eintrittskriterien und Arbeitsgrenzen schützt und den erwarteten Gewinn an Flusszeit nennt.
-- Schließen Sie das Ticket erst, wenn eine neue Prüfung zum Ziel passt und die Belege im Datensatz stehen.
+Die Sicherheitskennzahl für Wiederaufnahmen innerhalb von **7 Tagen** verhindert, dass Entlassungen nur für bessere Minutenwerte überhastet werden. Die steigende Wartezeit beim **Schichtwechsel um 16:00 Uhr** zeigt den neuen Engpass beim Patiententransport. Die Value Stream Owner und der externe Lieferant können die Abholzeiten für die folgende Woche anpassen.
+
+### Die drei schwersten Fehler beim Value Stream Mapping vermeiden
+
+Auch gut gemeinte Klinik- oder IT-Teams schwächen VSM, wenn sie Messdisziplin oder vorgelagerte Übergaben auslassen:
+
+- **Ideale Richtlinie statt tatsächliches Verhalten abbilden:** Eine ideale Entlassungskarte verschweigt informelle Telefonate, doppelte Medikamentenprüfungen und fehlende Dosierungsfreigaben, die pro Patient tatsächlich **95 Minuten** kosten können. Echte Zeitstempel der letzten **20 bis 30** Entlassungen verwenden.
+- **Spitzen und ruhige Zeiten mitteln:** Ein Durchschnitt aus ruhigen Entlassungen um 03:00 Uhr und der Hektik beim Schichtwechsel um 16:00 Uhr verdeckt die Warteschlange, die Notfallbetten füllt. Spitzenzeiten neben dem Gesamtmedian messen.
+- **Externe Lieferanten von der Karte weglassen:** Liegt der Patiententransport oder eine externe Cloud-Authentifizierung außerhalb der Karte, sind Wartezeiten an Organisationsgrenzen nicht sichtbar und nicht verhandelbar. Jeden internen Ermöglichungs- und externen Lieferantenschritt mit Owner und SLA-Quelle aufnehmen.
+
+### Ein geschlossenes Experiment für den Sollzustand durchführen
+
+Die Value Stream Owner schreibt nicht für jede Station gleichzeitig die Richtlinie um. Sie testet die verpflichtende Vollständigkeitsprüfung auf **Station B** für **zehn Arbeitstage**. Pflegekräfte und Apotheke prüfen `%C&A` und Warteminuten täglich. Fallen Rückläufer aus der Apotheke unter **10 %**, wird die Checkliste in den übrigen Stationen eingeführt. Danach richtet sich die Aufmerksamkeit auf die Transportwarteschlange um 16:00 Uhr. Jede Kartenänderung erhält Stichprobendatum und Datenquelle. So erkennt die Klinikleitung, ob Werte den Winteranstieg oder eine veraltete Baseline abbilden. Der wöchentliche Vergleich mit der datierten Baseline zeigt, ob die Prüfung auf Station B Entlassungen beschleunigt, ohne Wiederaufnahmen zu erhöhen.
+
+### Ähnliche Prüfungsoptionen zu itil-5.2 unterscheiden
+
+Fragen zu Value Stream Mapping und Management prüfen, ob eine handlungsfähige Karte von einem statischen Wandbild und lebendiger Flusssteuerung unterschieden wird:
+
+- **Value Stream Mapping** erzeugt gemessene Sicht auf Ist- und Sollzustand. **Value Stream Management** prüft laufend Fluss, Qualitätsschutz und wandernde Engpässe.
+- Nicht gemessene Kästchendiagramme, Durchschnittswerte aus ruhigen Zeiten oder Karten ohne Lieferanten, Ermöglichungsschritte, `%C&A`-Nacharbeit und datierte Quellen sind unzureichend.
+- Bevorzugen Sie die getrennte Messung **aktiver Arbeitszeit** und **Wartezeit**, die schrittweise Behebung des größten gemessenen Engpasses und Geschwindigkeitskennzahlen zusammen mit Qualitäts- und Sicherheitsgrenzen unter einer benannten **Value Stream Owner**.
+
+:::predict Vorhersage: Warum verlangt Value Stream Mapping, **aktive Arbeitszeit** und **Wartezeit** an jedem Schritt getrennt zu erfassen?
+Weil in den meisten IT- und Serviceabläufen **Warten in Übergabewarteschlangen den größten Teil der gesamten Flusszeit ausmacht**. Eine vermischte Zahl verbirgt Leerlauf. Sie verleitet Führungskräfte dazu, die aktive Bearbeitung zu beschleunigen, statt Übergabewartezeiten und Nacharbeit zu beseitigen.
+:::
+
+:::exam-lens ITIL Foundation (Version 5), Checkpoints zu itil-5.2
+- **Value Stream Mapping** (gemessene Sicht auf Ist- und Sollzustand) von **Value Stream Management** (laufende Kennzahlenprüfung und Behebung wandernder Engpässe) unterscheiden.
+- Kernelemente der Karte kennen: **Auslöser**, **Schritte und Verantwortliche** einschließlich Ermöglichung und Lieferanten, **Arbeits- und Wartezeit**, **Übergaben und Nacharbeit**, **datierte Quellen** sowie **Ergebniskennzahlen**.
+- Sollzustandsänderungen auf **gemessene Engpässe zu Spitzenzeiten** stützen und iterativ testen, nicht auf statische Whiteboards oder Durchschnittswerte aus ruhigen Phasen.
+:::

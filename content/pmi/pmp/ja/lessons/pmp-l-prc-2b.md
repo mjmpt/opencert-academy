@@ -65,12 +65,12 @@ status: draft
 6. 対象外の紹介状機能について、コストとスケジュールへの影響を添えたフェーズ 2 オプションとして価格見積りを行います。
 
 ```text
-work breakdown roll up (extract)
-1.1 registration: matching, consent, check in, owner clinic ops, milestone week 20
-1.2 clinic notes: triage record, prescribing support, typed letters, owner clinical lead
- dictionary fixes boundary, estimate revised from 3 team totals to 1
-control account 1: budget 1.4m, gate at notes acceptance week 26
-excluded dependency: referral templates out of scope, phase 2 priced option 180k
+作業分解の集約（抜粋）
+1.1 登録: 照合、同意、受付、オーナーは診療所運用、第 20 週がマイルストーン
+1.2 診療記録: トリアージ記録、処方支援、タイプ入力した書簡、オーナーは臨床リード
+WBS 辞書で境界を修正: チーム別の 3 件の合計見積もりを 1 件に改訂
+コントロールアカウント 1: 予算 1.4m、診療記録の受け入れは第 26 週がゲート
+対象外の依存関係: 紹介状テンプレートは対象外、フェーズ 2 の価格付き選択肢は 180k
 ```
 
 この分解によって、構築へコミットする前に診療記録と対象外の紹介状テンプレートとの隠れた依存関係が露わになります。1 つの辞書境界が 3 つの相容れない見積りに取って代わることこそ、分解の実務的な見返りです。コントロールアカウントの行はスコープを資金および日付付きゲートに結び付けるため、スポンサーは診療記録パッケージの受け入れが予算の何を約束するのかを把握できます。価格見積り付きのフェーズ 2 オプションにより、対象外機能を密輸入するのではなく正直な形で生かしておけます。

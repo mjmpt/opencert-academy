@@ -65,12 +65,12 @@ status: draft
 6. コンバージョン、信頼、照合の証拠に紐付いた月次の再優先順位付けレビューを設定します。
 
 ```text
-value components (extract)
-trust restored: fraud loss rate and chargeback count, owner finance lead
-conversion recovered: checkout completion percent, owner product lead
-recurring giving: new monthly donors per month, owner fundraising lead
-priority 1: fraud fixes, trust value high, unblocks appeal
-priority 2: checkout speed slice, conversion proof in 3 weeks
+価値の構成要素（抜粋）
+信頼の回復: 不正損失率とチャージバック件数、オーナーは財務リード
+コンバージョンの回復: 決済完了率、オーナーはプロダクトリード
+継続寄付: 月ごとの新規月次寄付者数、オーナーは募金活動リード
+優先度 1: 不正対策、信頼への価値が高く、募金キャンペーンを可能にする
+優先度 2: 決済速度の改善範囲、3 週間でコンバージョン効果を検証
 ```
 
 理事会向けの順位は、見た目の好みではなくオーナー付きの成果に基づくようになりました。回復された信頼という価値要素が以降のキャンペーンでの寄付収入をすべて守るため、不正対策が先頭に立ちます。決済スライスは 3 週間以内にコンバージョン変化を証明できる規模に絞られており、より大きな継続寄付投資の前に価値仮説を証拠へ変えます。各要素に判定を下すステークホルダーが紐付いているため、意見が分かれても優先順位付けの誠実さを保てます。

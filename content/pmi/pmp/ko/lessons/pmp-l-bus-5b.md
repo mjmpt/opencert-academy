@@ -64,12 +64,12 @@ status: draft
 6. 동일한 상태 보고 산출물에서 위협과 함께 실현된 기회를 증빙과 더불어 기록합니다.
 
 ```text
-risk status report (extract, month 15)
-steel: dual source 2 months behind, residual EMV still about 60000, fallback slots held
-surge: design absorbed, cost +38000 inside contingency, exposure retired
-labour: yard utilisation trigger 1 month from activation, fallback cost 55000
-secondary: supplier quality variance, inspection resource added
-board decision: approve fallback envelope, winter date credibility restated
+위험 상태 보고 (15개월 차 발췌)
+철강: 이중 공급이 2개월 지연, 잔여 EMV는 여전히 약 60000, 대체 생산 슬롯 확보
+해일: 설계에 반영, 비용 +38000은 예비비 내, 위험 노출 해소
+노무: 조선소 가동률 트리거 발동까지 1개월, 대체 비용 55000
+2차 위험: 공급업체 품질 편차에 검사 자원 추가
+위원회 결정: 대체 예산 한도 승인, 겨울 일정의 신뢰도 재확인
 ```
 
 이 보고서는 활동량에 안주하는 보고를 거부합니다. 자격 심사 진척 없이 완화 예산을 썼다면 노출은 줄지 않은 것이며, 상태 보고서는 이를 명확히 밝힙니다. 해일 리스크 종결은 이사회가 인지하고 재배치할 수 있는 예비비 근거를 확보해 줍니다. 가동 시점이 다가오는 인력 트리거는 발동되기 전에 폴백 비용과 함께 보고되므로, 의회는 선택지가 남아 있는 상태에서 겨울 완공 신뢰성 문제를 논의할 수 있습니다. 이중 공급원 확보로 발생한 2차 리스크도 즉시 레지스터에 편입되어 대응의 부작용이 거버넌스 통제 아래 유지됩니다.

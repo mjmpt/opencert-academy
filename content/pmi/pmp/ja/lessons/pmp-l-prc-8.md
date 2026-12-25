@@ -69,15 +69,15 @@ status: draft
 6. 更新周期、差異しきい値、変更ルートを定めたスケジュールマネジメント計画を公開します。
 
 ```text
-schedule baseline extract
-civil berth works: predictive network, tide windows, milestone week 40
-cranes: manufacture ends week 30, shipment ends week 36
-parallel quay reinforcement: ready week 36
-erect weeks 36 to 42, then commission through week 44
-commissioning gate: week 48, shared with port operations
-software: increments every 3 weeks, integration event week 44
-three point example: (10 + 4x14 + 18) / 6 = 14 weeks
-baseline version 1.0, dependent dredging project notified
+スケジュールベースラインの抜粋
+バース土木工事: 予測型ネットワーク、潮位の作業可能時間を考慮、マイルストーンは第 40 週
+クレーン: 製造は第 30 週に完了、輸送は第 36 週に完了
+並行する岸壁補強: 第 36 週に準備完了
+据付は第 36〜42 週、その後第 44 週まで試運転
+試運転ゲート: 第 48 週、港湾運用と共有
+ソフトウェア: 3 週間ごとにインクリメント、第 44 週に統合イベント
+三点見積もりの例: (10 + 4x14 + 18) / 6 = 14 週間
+ベースラインのバージョンは 1.0、依存する浚渫プロジェクトへ通知済み
 ```
 
 ベースライン抜粋は、1 つの成果物として機能するハイブリッド計画を示しています。アジャイルソフトウェアの詳細は直近にとどめつつ、統合イベントはクレーン連鎖へ固定されているため、双方が相手のリズムを無視できません。3 点見積りの計算は入力値とともに記録されており、実績が届いた際に 14 週の見積りを監査可能にします。ベースライン時点で隣接の浚渫プロジェクトへ通知しておくことで、調整が後から発覚する問題ではなく管理された依存関係になります。

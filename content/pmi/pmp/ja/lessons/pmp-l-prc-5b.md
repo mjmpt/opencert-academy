@@ -65,12 +65,12 @@ status: draft
 6. 再監査日付きの是正計画を記録し、パフォーマンス履歴を将来の調達判断へ引き継ぎます。
 
 ```text
-supplier performance record (extract, quarter 1)
-response: weekday 94 percent in target, weekend evenings 71 percent, credits applied
-cleaning: 7 sites pass, 2 sites fail repeat audit, remedial plan day 30
-negotiation outcome: discharge ready notification protocol, midday service trimmed to fund weekend premium
-verification: sampled 120 trips, objective met at 7 of 9 sites
-next gate: re audit failed sites, contract review month 6
+サプライヤー実績記録（第 1 四半期の抜粋）
+応答: 平日は 94 パーセントが目標内、週末夜間は 71 パーセント、クレジットを適用
+清掃: 7 拠点が合格、2 拠点は再監査で不合格、是正計画は第 30 日
+交渉結果: 発車準備完了の通知手順を設定し、週末割増の原資として昼の運行を縮小
+検証: 120 件の運行をサンプルし、9 拠点中 7 拠点で目標を達成
+次のゲート: 不合格拠点を再監査し、第 6 か月に契約レビュー
 ```
 
 この記録はパフォーマンスを細分化しているため、週末の失敗が平日の平均値の中に隠れることがありません。契約書どおりに適用されたクレジットは、紛争へエスカレーションさせずに契約の拘束力を示しています。交渉では固執する立場ではなく利害を交換しました。事業者は週末の資金枠を得て、委員会は体制を確保し、双方が違反パターンの一因となっていた退院インターフェースを修復しました。120 トリップのサンプリング検証により、理事会の判断は各拠点の実際の成果に根差し続けます。

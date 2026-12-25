@@ -65,12 +65,12 @@ status: draft
 6. 立上げスケジュール、契約マネジャー役割、サービス指標、報告、ステップインと終了条項というデリバリーソリューションを設計します。
 
 ```text
-procurement strategy (extract)
-vehicles: fixed price supply to specification, risk on supplier defects
-core trips: fixed price per completed trip, service credits for response breaches
-surge cover: reimbursable against audited costs, rate card agreed
-cleaning: measurable standard, monthly audit, credit regime
-award basis: total value score, established operator, scoring record retained
+調達戦略（抜粋）
+車両: 仕様に基づく固定価格で供給し、サプライヤー欠陥のリスクをサプライヤーが負担
+主要な運行: 完了した運行ごとの固定価格、応答違反にはサービスクレジット
+需要急増時の対応: 監査済みコストに基づく実費精算、料金表に合意
+清掃: 測定可能な基準、月次監査、クレジット制度
+落札の基準: 総合価値スコア、実績ある運行事業者、採点記録を保管
 ```
 
 この戦略は、性質の異なるリスクに単一の契約形態を当てはめることを拒否しています。車両供給は仕様が安定しているため固定価格にでき、一方で急増需要は冬のピークを誰も正確に予測できないため実費償還にとどめます。サービスクレジット付きのトリップ単価は、応答時間の約束を行動上のインセンティブへ変換します。保管された採点記録は、安価な入札がレジリエンスと監査証跡の欠如で落ちたという理事会判断を守ります。これこそ監査が検証するために存在する意思決定です。

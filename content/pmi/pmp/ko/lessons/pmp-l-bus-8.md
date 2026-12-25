@@ -64,12 +64,12 @@ status: draft
 6. 승인된 백로그 변경을 변경 통제에 투입하고 편익 전망을 업데이트합니다.
 
 ```text
-environment survey and reprioritisation (extract)
-regulation: harbour emissions rule, 18 months lead, harbour routes accelerate
-supply: battery cells short, phase refits shortest routes first, smaller packs
-market: diesel plunge weakens distant route savings case
-competition: rival hybrid subsidy, interim hybrid retained for route 5
-backlog v9: harbour 1 to 3 first, comfort features to phase 2, route 6 refit cancelled
+외부 환경 조사 및 우선순위 재조정 (발췌)
+규제: 항만 배출 규정까지 18개월, 항만 노선 개조를 앞당김
+공급: 배터리 셀 부족, 가장 짧은 노선부터 단계적으로 개조하고 소형 팩 사용
+시장: 경유 가격 급락으로 장거리 노선의 절감 근거 약화
+경쟁: 경쟁사의 하이브리드 보조금, 노선 5의 임시 하이브리드 유지
+백로그 v9: 항만 노선 1~3을 우선하고 편의 기능은 2단계로, 노선 6 개조 취소
 ```
 
 이 재배치는 최초의 편의성 선호가 아니라 환경 증거가 백로그 순서를 지배함을 보여 줍니다. 규제 준수 기한이 편의 시설보다 우선하므로 규제가 우선순위를 차지하고, 배터리 희소성은 노선 길이에 따른 단계화 방식을 결정합니다. 취소된 개조는 보조금 증거를 갖춘 환경적 의사결정으로 기록되어 팀을 범위 표류 비난으로부터 보호합니다. 변경 통제를 통해 추적된 결과는 조사를 단순한 전략 논평이 아니라 자금이 배정된 실행 순서로 바꿉니다.

@@ -1,16 +1,33 @@
 ---
 id: ccna-l-4.4
 exam: ccna-v2
+exam_version: "v2.0, first test date 2027-02-03"
+objective_ids: [ccna2-4.4]
 lang: ja
 title: "DNS レコードの診断: A、AAAA、CNAME、MX、NS、PTR"
 summary: "各 DNS レコード種別の役割、名前解決の仕組み、変更後に名前解決が失敗する理由、Windows、macOS、Linux、IOS デバイスから名前解決をテストする方法を扱います。"
+sources:
+  - url: https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf
+    title: "200-301 CCNA v2.0 exam topics (Cisco, PDF)"
+    checked: 2026-11-25
+  - url: https://www.rfc-editor.org/rfc/rfc1035
+    title: "RFC 1035, Domain Names: Implementation and Specification (IETF)"
+    checked: 2026-11-25
+    expect: ["MX", "PTR", "CNAME"]
+  - url: https://www.rfc-editor.org/rfc/rfc3596
+    title: "RFC 3596, DNS Extensions to Support IP Version 6 (IETF)"
+    checked: 2026-11-25
+    expect: ["AAAA"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
-
-## シナリオ
-
+:::brief ホスティング切替後の障害: 4 種類の DNS 停止が同時に発生
 Web ショップは土曜日に新しいホスティング プロバイダーへ移行しました。月曜日、ヘルプデスクには 4 件のチケットが届いています。一部の顧客はまだ古いサイトに到達しています。IPv6 ネットワークの顧客は、ショップを全く表示できません。ショップ独自のメールボックスに送信される注文確認メールが届かなくなりました。ファイアウォール チームは、ログにはショップのサーバーの IP アドレスしか表示されず、名前が表示されないと報告しています。ネットワーク エンジニアは、各 DNS レコードを確認して障害を見つけ、変更すべき内容を書き出すよう求められています。
+:::
 
-## 押さえておくべきこと
+## DNS record と名前解決の基本
 
 ### 名前解決の仕組み
 
@@ -60,26 +77,11 @@ Web ショップは土曜日に新しいホスティング プロバイダーへ
 
 クライアントは、短い名前に検索ドメインを付け加えることがよくあります。そのため、`fileserver` は `fileserver.corp.example` になります。検索サフィックスが誤っていたり欠けていたりすると、完全な名前は動くのに短い名前だけが失敗します。Windows では `ipconfig /all` でサフィックスの一覧を確認できます。Linux では、リゾルバーの設定に記載されています。
 
-## 実際の仕組み
+## 各 OS と IOS XE で DNS を調べる
 
 ### 各レコードの確認
 
-```text
-$ dig shop.example A +short
-198.51.100.40            <- 旧ホスト
 
-$ dig @ns1.newhost.example shop.example A +short
-203.0.113.80             <- 新ホスト、権威のある回答
-
-$ dig shop.example AAAA +short
-2001:db8:old::40         <- 旧 IPv6 アドレス
-
-$ dig shop.example MX +short
-10 mail.oldhost.example.
-
-$ dig -x 203.0.113.80 +short
-                         <- 空: PTR がない
-```
 
 権威サーバーには新しい A レコードがありますが、公開リゾルバーは依然として古いアドレスを返しています。古いレコードの TTL は 86,400 秒 (1 日) でした。AAAA レコードは一度も更新されていません。MX は、すでに停止している旧ホストのメール サーバーを指したままです。新しいアドレスには PTR がありません。
 
@@ -92,12 +94,7 @@ $ dig -x 203.0.113.80 +short
 
 ### IOS ルーターからのテスト
 
-```text
-Router(config)# ip domain lookup
-Router(config)# ip name-server 10.0.0.53
-Router# ping shop.example
-Translating "shop.example"...domain server (10.0.0.53) [OK]
-```
+
 
 名前を解決しないはずのルーターでは、`no ip domain lookup` を設定すると、入力を誤ったコマンドをホスト名として扱い、DNS の応答を待つことを防げます。`ip host` は、デバイス自身に静的な名前エントリを作成します。
 
@@ -105,26 +102,38 @@ Translating "shop.example"...domain server (10.0.0.53) [OK]
 
 修正後、ヘルプデスクの担当者は、まだ古いサイトに到達している Windows クライアントで `ipconfig /flushdns` を実行します。ほかの場所のリゾルバーは、キャッシュされた TTL が切れると更新されます。
 
-## よくある落とし穴
+:::predict authoritative zone に `portal.example.com A 203.0.113.20` を追加した直後、一部 client が旧 address を得て、別 client は `NXDOMAIN` を見る場合、何を比べますか？
+client の recursive resolver、cache TTL、authoritative server の回答を分けて確認します。古い positive answer は TTL が切れるまで残り、negative answer も negative caching により一時的に残ることがあります。複数 resolver と client cache を別々に調べます。
+:::
 
-- **変更がすぐに見えると期待すること。** キャッシュされた回答は、TTL が切れるまで残ります。
-- **A を更新して AAAA を忘れること。** AAAA がある場合、IPv6 クライアントは AAAA を優先します。
-- **MX を IP アドレスや CNAME に向けること。** A レコードまたは AAAA レコードを持つ名前に向けてください。
-- **ゾーンの頂点に CNAME を作ること。** NS および SOA と競合します。
-- **逆引き DNS を自分が管理していると思い込むこと。** PTR レコードは、アドレスの所有者のものです。
+:::warning DNS のよくある誤解
+- CNAME owner に他の data を併置しません。apex は通常 SOA/NS を持つため CNAME にできません。
+- MX は mail host の名前を参照し、A/AAAA address を直接置きません。
+- PTR query は reverse zone に対して行い、forward A/AAAA と一致するか確認します。
+- `NXDOMAIN` と `SERVFAIL` は異なります。前者は名前不存在、後者は resolver/authority 処理失敗を示します。
+:::
 
-## 試験のポイント
+:::exam-lens CCNA 200-301 v2.0 objective 4.4 DNS
+- A、AAAA、CNAME、MX、NS、PTR の用途と制約を対応させます。
+- recursive cache、TTL、authoritative answer と negative caching を区別します。
+- OS と IOS XE の lookup tool で client/server 側の回答を検証します。
+:::
 
-- A、AAAA、CNAME、MX、NS、PTR をそれぞれの用途に対応付けられること。
-- 古い回答やメールの失敗などの症状から、名前解決の障害を診断できること。
-- nslookup、dig、IOS のコマンドを使って名前解決をテストできること。
-- TTL とキャッシュを説明し、変更時に与える影響を説明できること。
-- 逆引きには in-addr.arpa と ip6.arpa が使われることを知っていること。
+## DNS query と診断の出力例
 
-## まとめ
+```text
+$ dig shop.example A +short
+198.51.100.40                     # Stale cached A record (old 86,400 s TTL still expiring)
 
-- A と AAAA は名前を IPv4 と IPv6 に対応付けます。CNAME はエイリアスを作成します。MX はメール サーバーを指定します。
-- NS レコードはゾーンを権威サーバーに委任します。PTR レコードはアドレスを名前に対応付け直します。
-- TTL はキャッシュを制御するため、計画された変更の前に値を下げておきます。
-- MX の宛先は、アドレス レコードを持つ名前でなければなりません。ゾーンの頂点は CNAME にできません。
-- 複数のリゾルバーと権威サーバーからテストすると、どこで回答が誤っているかを特定できます。
+$ dig @ns1.newhost.example shop.example A +short
+203.0.113.80                      # Authoritative server already serves new IPv4 cleanly
+
+$ dig shop.example AAAA +short
+2001:db8:old::40                  # Forgotten AAAA record -> IPv6 shoppers hit dead old host
+
+$ dig shop.example MX +short
+10 mail.oldhost.example.          # Stale MX -> inbound store emails bounce
+
+$ dig -x 203.0.113.80 +short
+                                  # Empty -> hosting provider must add PTR in in-addr.arpa
+```

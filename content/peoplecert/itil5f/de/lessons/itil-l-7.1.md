@@ -1,90 +1,113 @@
 ---
 id: itil-l-7.1
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-7.1]
 lang: de
-title: "ITIL mit DevOps"
-summary: "Erklären Sie, wie ITIL und DevOps sich über den Produkt- und Servicelebenszyklus hinweg ergänzen."
+title: "ITIL und DevOps"
+summary: "Erklären, wie ITIL und DevOps sich im Lebenszyklus digitaler Produkte und Services ergänzen."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["works alongside frameworks such as PRINCE2", "governance, project management, and delivery frameworks"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The guiding principles that inform practical decision-making", "The practices that enable digital product and service delivery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
+:::brief Stillstand zwischen Release-Pipeline und Change-Gremium
+Ein Team für digitale Produkte erstellt und testet Software mehrmals täglich über automatisierte CI/CD-Pipelines. Releases bleiben dennoch **drei Wochen** liegen, bis ein monatlich tagendes Change Advisory Board (CAB) unterschreibt. Der Betrieb wehrt sich gegen schnellere Releases, weil die Entwicklung ohne Monitoring-Dashboards, Support-Runbooks oder getestete Rollbackpläne ausliefert. Der Stillstand endet erst, wenn klar ist: **ITIL und DevOps ergänzen sich** in einem gemeinsamen Produkt- und Servicelebenszyklus.
+:::
 
-Eine Softwaregruppe liefert tägliche Builds aus, während der Servicebetrieb weiterhin monatliche Änderungsboards und Papiergenehmigungen betreibt. Bereitstellungen durchlaufen die Entwicklung reibungslos und bleiben dann bei der Serviceeinführung stehen, weil Monitoring, Supportanleitung und Rückfallpläne spät eintreffen. Die beiden Leitungen hören auf zu streiten, welcher Prozess gewinnt. Sie bilden einen Lebenszyklus ab, in dem DevOps Practices ITIL Practices speisen: Pipelines erzeugen Belege, der Betrieb setzt Serviceziele, und Vorfälle fließen als Produktkorrekturen zurück statt als Schuldzuweisung.
+## Ergänzung statt Konkurrenz: der Beitrag beider Ansätze
 
-## Was Sie wissen müssen
+„ITIL gegen DevOps“ als Wettbewerb zu behandeln, ist ein verbreiteter Organisationsfehler. Beide lösen unterschiedliche Teile der Ende-zu-Ende-Wertschöpfung:
 
-### Ein Lebenszyklus und ergänzende Stärken
+- **DevOps ohne ITIL-Disziplin** liefert Code schnell in den Betrieb, erzeugt aber undokumentierte Betriebsschulden, ungeklärte Lieferantenabhängigkeiten, unklare Risikoschwellen und uneinheitliche Incidentbehandlung.
+- **ITIL ohne DevOps-Feedback** steuert langsame, seltene Releases. Teams erfahren erst Monate später, was Konsumentinnen und Konsumenten brauchen, und nutzen Papierarbeit statt automatisierter Belege.
 
-ITIL und DevOps ergänzen sich, wenn sie über einen Produkt- und Servicelebenszyklus hinweg angewandt werden. DevOps trägt schnelle Rückmeldung, automatisierte Bau- und Testpipelines, Infrastructure as Code und enge Verantwortung von Produktteams für Ergebnisse bei. ITIL trägt Serviceziele, Governance, Lieferanten- und Risikodisziplin und strukturierte Practices für Vorfälle, Probleme, Änderungen und kontinuierliche Verbesserung bei. Keines ersetzt das andere. DevOps ohne Servicedisziplin liefert schnell in operative Schulden hinein. ITIL ohne DevOps Rückmeldung regiert eine langsame Pipeline, die zu spät lernt.
+Im selben Lebenszyklus liefert **DevOps Tempo, Automatisierung und schnelles Feedback**. **ITIL** steuert Serviceziele, Risiken und strukturierte Practices. Gemeinsam bauen sie den dreiwöchigen CAB-Rückstand ab, ohne die Produktion unüberwachten oder nicht rücksetzbaren Releases auszusetzen.
 
-Wählen Sie Ergänzung statt Ersetzung. Prüfungsoptionen, die eine Wahl zwischen ITIL und DevOps erzwingen, beschreiben in der Regel die Falle und nicht die Antwort.
+### Risikogestuftes Change Enablement ermöglicht schnelle CI/CD-Pipelines
 
-### Wo die Practices ineinandergreifen
+Ein monatliches CAB behandelt einen risikoarmen CSS-Fehler wie eine Änderung am zentralen Zahlungsdatenbankschema. **Risikogestuftes Change Enablement** ersetzt diese Einheitsprüfung:
 
-ITIL Practices greifen an konkreten Punkten in DevOps Routinen ein. Änderungsermöglichung konsumiert Pipeline Belege wie automatisierte Tests, Peer Review und Bereitstellungshistorie, statt Unterschriften zu sammeln. Vorfallsmanagement speist Produkt Backlogs mit Daten zu Fehlerursachen, während Problemmanagement wiederkehrende Vorfälle in technische Korrekturen verwandelt. Service Level Ziele setzen Zuverlässigkeitsziele, gegen die Pipelines testen. Prüfungen der kontinuierlichen Verbesserung verbinden Lieferkennzahlen mit Serviceergebnissen, sodass Geschwindigkeit und Stabilität gemeinsam besser werden statt gegeneinander abzuwägen.
+- **Vorab genehmigte Standard Changes:** Routinemäßige, umkehrbare Releases bestehen automatisierte Unit- und Integrationstests, Sicherheitsscan, Peer Review und getesteten Rollback in der Pipeline. Sie werden automatisch ausgerollt, solange der Service innerhalb seines monatlichen Zuverlässigkeits-**Error-Budgets** bleibt.
+- **Risikogeprüfte Normal Changes:** Änderungen mit großer Wirkung, etwa Schemaänderungen, Wechsel des Zahlungsdienstleisters oder regulatorische Anpassungen, lösen gezielte Peer- und Risikoprüfung aus. Sie nutzt dieselben Pipelinebelege statt manueller Word-Formulare.
+- **Emergency Changes:** Korrekturen kritischer Ausfälle werden mit Freigabe durch den Service Owner beschleunigt. Eine verpflichtende Dokumentation nach der Umsetzung erhält die Auditierbarkeit.
 
-Benennen Sie den Ineinandergreifpunkt in einem Szenario: Pipelinebelege in Änderungsentscheidungen, Vorfallsdaten in Backlogposten, Serviceziele in Pipelinetests.
+## Verbindungspunkte zwischen DevOps und ITIL Practices
 
-### Geteilte Verantwortung schlägt Übergabemauern
+| Fähigkeit | DevOps-Beitrag | ITIL-Beitrag | Gemeinsames Ergebnis |
+|---|---|---|---|
+| **Change-Entscheidungen** | Automatisierte Tests, Peer Code Review, Sicherheitsscans, unveränderbare Deployment-Logs | Risikostufen, Vorabgenehmigung von Standard Changes, **Change Enablement** | Risikoarme Changes laufen bei belegtem Pipelineerfolg automatisch durch; Hochrisiko wird gezielt eskaliert |
+| **Zuverlässigkeit und Betrieb** | Infrastructure as Code, Telemetrie, automatisierter Rollback, Produkt-Ownership im Bereitschaftsdienst | **Service Level Objectives (SLOs)**, Error-Budgets, benannter Service Owner | Monitoring, Runbooks und Rollback sind vor dem Release Teil der Definition of Done |
+| **Aus Fehlern lernen** | Schuldarme Post-Incident-Prüfungen, schnelle Hotfixes | **Incident Management**, **Problem Management**, **Continual Improvement** | Wiederholte Incidents werden als dauerhafte Korrektur ins Produkt-Backlog übernommen |
+| **Wert messen** | Deploymenthäufigkeit, Lead Time, mittlere Wiederherstellungszeit | Kundenergebnisse, Erfahrungswerte, Gesamtkosten des Services | Tempo und Stabilität verbessern sich gemeinsam |
 
-Verantwortung im DevOps Stil bedeutet, dass Produktteams Services mit eingebautem Monitoring, Runbooks und Supportbereitschaft in den Betrieb tragen. Verantwortung für den Service in ITIL bedeutet, dass eine benannte verantwortliche Person Ergebnisse, Erfahrung und kontinuierliche Verbesserung über Lieferanten und Teams hinweg beobachtet. Die Kombination entfernt die Mauer, an der die Entwicklung fertig erklärt und der Betrieb Überraschungen erbt. Bereitschaftsdienste im Rotationsverfahren, schuldarme Prüfungen und gemeinsam besessene Serviceziele machen das geteilte Modell echt. Governance sichert dann Ergebnisse und Risiko ab, ohne die Mauer in Papierform neu zu bauen.
+## Übergabemauern durch gemeinsame Verantwortung ersetzen
 
-Bevorzugen Sie Optionen mit gemeinsamer Verantwortung, geteilten Zielen und Rückmeldungsschleifen. Lehnen Sie Übergabemodelle ab, in denen jede Seite nur ihre eigene Phase optimiert.
+Wenn Entwicklung Code „über den Zaun“ in den Betrieb wirft, entstehen langsame Releases und fragile Produktionssysteme. Gemeinsame DevOps- und ITIL-Arbeit beseitigt die Mauer auf zwei Wegen:
 
-### Automatisierung dient gesteuerten Ergebnissen
-
-Pipeline Automatisierung glänzt bei wiederholbarer Mechanik: bauen, testen, bereitstellen und zurückfallen. ITIL Governance entscheidet, welche Ergebnisse die Automatisierung vor der Bereitstellung beweisen muss und welche Risiken menschliches Urteil brauchen. Automatisierte Belege lassen die Änderungsermöglichung mit Pipelinegeschwindigkeit laufen und halten dabei Prüfqualität. Zuverlässigkeitspraktiken wie Fehlerbudgets verwandeln Serviceziele in Bereitstellungsentscheidungen. Das Paar funktioniert, wenn Automatisierung Belege liefert und Governance Schwellen liefert, statt dass eine Seite die ganze Aufgabe für sich beansprucht.
-
-Paaren Sie jede Automatisierungsbehauptung mit dem gesteuerten Ergebnis, das sie beweist. Geschwindigkeit mit Belegen ist das ergänzende Muster.
-
-Die Überprüfung braucht eine neue Beobachtung und keine Erinnerung an die eben vorgenommene Änderung. Öffnen Sie den Ticketdatensatz für den Bereitstellungsstau der Softwaregruppe erneut und vergleichen Sie den Vorherwert, die vorgenommene Aktion und den Nachherwert in denselben Feldern. Prüfen Sie neben dem unmittelbaren Ergebnis auch die Beständigkeit: Eine Einstellung, die am falschen Ort gespeichert wurde, eine Rolle, die der falschen Gruppe erteilt wurde, oder ein Dokument, das aus dem falschen Service Datensatz verlinkt ist, können einen flüchtigen Blick bestehen und bei der nächsten Prüfung scheitern. Schauen Sie auch seitwärts auf Nachbarn. Wenn sich ein Lieferantendatensatz geändert hat, bestätigen Sie, dass der Datensatz des Servicekonsumenten weiterhin auf den gültigen Vertrag zeigt. Wenn sich eine Wertstromkarte geändert hat, bestätigen Sie, dass verantwortliche Person und aktuelle Schrittzahlen weiterhin zum Teamboard passen. Wenn ein Practice Guide aktualisiert wurde, bestätigen Sie, dass die lokale Verfahrensanweisung auf die neue Version zeigt und nicht auf eine heruntergeladene Kopie, für die niemand mehr verantwortlich ist. Notieren Sie die genaue Quelle, die Sie konsultiert haben, das Datum und das Feld, das den Erfolg belegt hat, sodass eine prüfende Person die Kontrolle wiederholen kann, ohne Sie erneut um eine Anmeldung zu bitten. Diese Gewohnheit verwandelt eine plausible Antwort in Belege, und Belege sind es, die Prüfungsoptionen belohnen, wenn zwei Wahlmöglichkeiten hilfreich klingen, aber nur eine zum angegebenen Ziel, zum Umfang und zur Randbedingung passt.
-
-## So funktioniert es in der Praxis
-
-Verzahnen Sie eine DevOps Pipeline mit ITIL Practices für einen digitalen Service.
-
-1. Definieren Sie Serviceziele und Fehlerbudgets mit der verantwortlichen Person für den Service, bevor die Pipeline Arbeit beginnt.
-2. Verdrahten Sie Pipelinebelege (Tests, Prüfungen, Bereitstellungshistorie) in Entscheidungen der Änderungsermöglichung.
-3. Leiten Sie Vorfälle und wiederkehrende Fehler mit angehängten Ursachendaten in das Produkt Backlog.
-4. Nehmen Sie Monitoring, Runbooks und Rückfalltests in die Definition von fertig für jede Bereitstellung auf.
-5. Prüfen Sie Lieferkennzahlen neben Serviceergebnissen in einem Forum für kontinuierliche Verbesserung.
-6. Halten Sie eine benannte verantwortliche Person für den Service für Ergebnisse über Bau, Betrieb und Lieferantenteile verantwortlich.
+1. **Automatisierte Belege ersetzen Papierunterschriften:** Change Enablement bezieht echte CI/CD-Testergebnisse, Peer Reviews und Error-Budget-Status direkt aus der Pipeline. Screenshots in manuelle Formulare zu kopieren ist nicht erforderlich.
+2. **Gemeinsame Serviceverantwortung:** Produktteams planen Monitoring, Alarme, Runbooks und Rollbacktests in jeden Sprint ein. Ein benannter Service Owner verfolgt Kundenergebnisse, Lieferantenabhängigkeiten und kontinuierliche Verbesserung über den gesamten Lebenszyklus.
 
 ```text
-service objectives: availability, response, error budget
-pipeline evidence: tests, review, deploy history
-change decision: evidence plus risk tier
-feedback: incidents and problems into backlog
-review: delivery metrics with service outcomes
+Gemeinsame DevOps- und ITIL-Releasevereinbarung:
+- Serviceziel:      Checkout-SLO 99,9 % + monatliches Error-Budget des Service Owners
+- Pipelinebeleg:    automatisierte Tests + Sicherheitsscan + Peer Review + getesteter Rollback
+- Change-Regel:     Standardstufe automatisch genehmigt, wenn Pipeline besteht und Error-Budget > 20 %
+- Rückkopplung:     P1/P2-Incidents und Problem-Datensätze automatisch im nächsten Sprint-Backlog
 ```
 
-Lesen Sie das Muster erneut: DevOps liefert schnelle, belegte Rückmeldung innerhalb des Lebenszyklus. ITIL liefert Ziele, Governance und Practices, die diese Rückmeldung in vertrauenswürdige Serviceergebnisse verwandeln. Szenarien belohnen die Ineinandergreifpunkte, Belege in Änderungen, Fehler in Backlogs, Ziele in Tests. Szenarien bestrafen Übergabemauern und Prozessrivalität, weil beide das Lernen verlangsamen, während Konsumenten die Verzögerung spüren.
+### Error-Budget und Definition of Done durchsetzen
 
-| Fähigkeit | Beitrag von DevOps | Beitrag von ITIL |
-|---|---|---|
-| Bereitstellungsentscheidungen | Automatisierte Tests und Bereitstellungsbelege | Risikostufen und Änderungsgovernance |
-| Zuverlässigkeit | Beobachtbarkeit und schneller Rückfall | Serviceziele und Fehlerbudgets |
-| Lernschleifen | Schuldarme Prüfungen und schnelle Rückmeldung | Problemmanagement und kontinuierliche Verbesserung |
+Drei schnelle Deployments verursachen Checkout-Timeouts und verbrauchen innerhalb von **zehn Tagen 85 %** des monatlichen Error-Budgets. Es bleiben **15 %**, also weniger als die Freigabeschwelle von **20 %**. Die automatische Freigabe pausiert. Sprintkapazität wechselt von neuen Funktionen zu Ursachenbehebung im **Problem Management**, besserer Telemetrie und gehärtetem Rollback, bis der Checkout wieder stabil ist.
 
-## Häufige Fehler
+Bei der monatlichen Prüfung werden drei Belege kontrolliert:
 
-- **ITIL oder DevOps als Gewinner rahmen.** Der Lebenszyklus braucht Rückmeldungsgeschwindigkeit und Servicedisziplin gemeinsam.
-- **Papier Änderungsboards gegenüber Pipelinebelegen.** Belegbasierte Entscheidungen sind schneller und prüfbarer.
-- **Fertige Bauten über Mauern übergeben.** Verantwortung muss Betriebsfähigkeit ab dem ersten Sprint einschließen.
-- **Nur Bereitstellungszahlen messen.** Paaren Sie Lieferkennzahlen mit Serviceergebnissen und Erfahrung.
-- **Vorfälle in Tickets sterben lassen.** Wiederkehrende Fehler müssen durch Problemmanagement zu Backlogkorrekturen werden.
+1. Anteil der Standard-Pipeline-Releases ohne manuelle Gremienverzögerung bei eingehaltenem **99,9-%-SLO**.
+2. Monitoringalarme, Support-Runbooks und getestete Rollbacks als Teil der **Definition of Done** jedes Sprints.
+3. Anteil wiederkehrender Ursachen von P1/P2-Incidents, die direkt im nächsten Produktentwicklungssprint landen.
 
-## Prüfungsschwerpunkt
+Die Error-Budget-Regel macht aus Pipelinebelegen eine konkrete Freigabeentscheidung. Ein bestandenes Sicherheitsscan allein reicht nicht: Die Standardfreigabe gilt nur, wenn der Checkout zugleich sein **99,9-%-SLO** hält und mehr als **20 %** des Monatsbudgets verfügbar sind. Wird die Schwelle unterschritten, pausiert die Automatik. Neue Funktionen warten, während Teams die Zuverlässigkeit mit Ursachenbehebung, zusätzlicher Telemetrie und überprüftem Rollback wiederherstellen. Das ist keine Rückkehr zum monatlichen CAB, sondern eine überprüfbare, risikogestufte Regel.
 
-- Erklären Sie die Ergänzung: DevOps Rückmeldungsgeschwindigkeit mit ITIL Servicedisziplin.
-- Benennen Sie konkrete Ineinandergreifpunkte: Belege in Änderungen, Vorfälle in Backlogs, Ziele in Tests.
-- Bevorzugen Sie geteilte Verantwortung und gemeinsame Ziele gegenüber Übergabemauern.
-- Paaren Sie Automatisierung mit gesteuerten Ergebnissen und Schwellen.
+Auch bei einer Normal Change bleiben die Pipelineergebnisse nützlich. Peer Review, Testergebnisse und Sicherheitsbefunde bilden den Nachweis für eine gezielte Risikoprüfung. Das Gremium bewertet dadurch konkrete Auswirkungen und Abhängigkeiten, statt dieselben Unterlagen manuell neu zu erfassen. Bei einer Emergency Change beschleunigt die Freigabe durch den Service Owner die Wiederherstellung; die nachträgliche Dokumentation hält den Auditpfad offen.
 
-## Zusammenfassung
+### Gemeinsame Build-and-Run-Verantwortung in jedem Sprint
 
-- Beginnen Sie bei dem Bereitstellungsstau der Softwaregruppe mit dem angegebenen Ergebnis, benennen Sie die verantwortliche Person und prüfen Sie den Datensatz, der das Ergebnis belegt.
-- **Ein Lebenszyklus und ergänzende Stärken**: ITIL und DevOps ergänzen sich, wenn sie über einen Produkt- und Servicelebenszyklus hinweg angewandt werden.
-- **Wo die Practices ineinandergreifen**: ITIL Practices greifen an konkreten Punkten in DevOps Routinen ein.
-- **Geteilte Verantwortung schlägt Übergabemauern**: Verantwortung im DevOps Stil bedeutet, dass Produktteams Services mit eingebautem Monitoring, Runbooks und Supportbereitschaft in den Betrieb tragen.
-- **Automatisierung dient gesteuerten Ergebnissen**: Pipeline Automatisierung glänzt bei wiederholbarer Mechanik: bauen, testen, bereitstellen und zurückfallen.
-- Schließen Sie das Ticket erst, wenn eine neue Prüfung zum Ziel passt und die Belege im Datensatz stehen.
+Die Betriebsgruppe in „DevOps“ umzubenennen genügt nicht. Das Produktteam reserviert in jedem Feature-Sprint Kapazität für Betriebsbereitschaft und Zuverlässigkeit:
+
+- **Betriebsfähigkeit in der Definition of Done:** Ein Checkout-Feature ist nach dem Merge in `main` noch nicht fertig. Gesundheitsalarme, aktuelle Support-Runbooks und verifizierter Rollback müssen im selben Pull Request enthalten sein.
+- **Schuldarme Prüfung in Problem Management überführen:** Löst ein Deployment Checkoutfehler aus, prüfen Entwicklung und Support die Ursache innerhalb von **48 Stunden** gemeinsam **30 Minuten** lang. Sie ergänzen dauerhafte Regressionstests, statt sich in getrennten Ticketwarteschlangen zu beschuldigen.
+- **Gemeinsame Wertkennzahlen:** Produktleitung und Betrieb prüfen Deploymenthäufigkeit und Lead Time neben Checkout-Abschlussquote, Error-Budget und Supportkosten je Transaktion. So feiert niemand **20 Releases pro Woche**, während die Zuverlässigkeit sinkt.
+
+### Ähnliche Prüfungsoptionen zu itil-7.1 unterscheiden
+
+- Antworten ablehnen, die **DevOps als Ersatz für ITIL** darstellen oder ein **manuelles CAB für jeden routinemäßigen CI/CD-Commit** verlangen.
+- **Automatische Test-, Sicherheits- und Peer-Review-Belege** aus der Pipeline in risikogestuftes Change Enablement leiten, gesteuert durch **SLOs und Error-Budgets**.
+- Gemeinsame Verantwortung, eingebaute Betriebsfähigkeit (Monitoring, Runbooks, Rollback) und Problem Management als Weg wiederkehrender Ursachen ins Produkt-Backlog bevorzugen.
+
+:::predict Vorhersage: Continuous Deployment veröffentlicht **20 Releases pro Woche**. Checkoutfehler verdoppeln sich, weil das Team Error-Budgets ignoriert und Monitoring-Dashboards auslässt. Welche Hälfte der DevOps- und ITIL-Zusammenarbeit fehlte?
+**ITIL-Servicegovernance und Zuverlässigkeitsziele: SLOs, Error-Budgets, Betriebsfähigkeitsstandards und Rückmeldung aus Problem Management.** DevOps automatisiert Build und Deployment. ITIL legt Ergebnisgrenzen und Risikokontrollen fest, deren Belege die Pipeline vor einem Release prüfen muss.
+:::
+
+:::warning Häufige Fehlmuster bei ITIL und DevOps
+- **ITIL und DevOps als Gegensätze behandeln:** Keiner ersetzt den anderen; beide stärken denselben Lebenszyklus.
+- **Risikoarme automatisierte Releases durch monatliche Unterschriftengremien schicken:** Pipelinebelege stattdessen für risikogestufte Freigaben verwenden.
+- **Nur Deploymentzahlen messen:** Häufige Releases ohne Konsumentenergebnis und Stabilitätskennzahlen messen Bewegung, nicht Wert.
+- **Wiederkehrende Incidents in der Service-Desk-Warteschlange versanden lassen:** Problem Management direkt mit Produkt-Backlogs verbinden.
+:::
+
+:::exam-lens ITIL Foundation (Version 5), Checkpoints zu itil-7.1
+- **Ergänzung** wählen: ITIL und DevOps arbeiten in einem Lebenszyklus zusammen, statt einander zu ersetzen.
+- **CI/CD-Pipelinebelege steuern Change Enablement**, **SLOs und Error-Budgets begrenzen Releases**, Incident- und Problem-Daten fließen in Produkt-Backlogs.
+- **Gemeinsame Verantwortung** mit Monitoring, Runbooks und Rollback gegenüber Build-vs-Run-Übergabemauern bevorzugen.
+:::

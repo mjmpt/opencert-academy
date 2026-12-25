@@ -64,13 +64,13 @@ status: draft
 6. 영향이 종료되었다는 증빙이 확보된 경우에만 이슈를 종결하고, 실제 결과로 리스크 레지스터를 업데이트합니다.
 
 ```text
-impediment and issue board (extract)
-P1 environment access 9 days: standard environments pre approved, wait under 1 day
-driver: vendor analyser spec, escalation via account manager, date day 10
-P1 integration engineer leave: borrowed capacity 3 days weekly, cross training started
-issue I-07 consumables: split order placed, second supplier qualifying
-issue I-08 engineer absence: workstream replanned around cover roster
-weekly reassessment: flow impact ranked, 2 interventions replaced
+장애 및 이슈 보드 (발췌)
+P1 환경 접근 9일: 표준 환경을 사전 승인해 대기 시간을 1일 미만으로 단축
+원인: 공급업체 분석기 사양, 계정 관리자 경유 에스컬레이션, 기한은 10일 차
+P1 통합 엔지니어 휴가: 주 3일 지원 인력을 배치하고 교차 교육 시작
+이슈 I-07 소모품: 분할 주문 완료, 두 번째 공급업체 자격 심사 중
+이슈 I-08 엔지니어 부재: 대체 근무표에 맞춰 작업 스트림 재계획
+주간 재평가: 흐름 영향 순위를 매기고 개입 2건을 교체
 ```
 
 이 보드는 불만 크기가 아니라 흐름 영향에 기반한 관리를 보여 줍니다. 환경 개편은 곱셈 효과를 내는 장애 요소를 프로세스 변경으로 공략하여 건별 영웅적 대응을 끝냅니다. 공급업체 항목은 외부 의존성 유형에 맞춰 기한을 둔 상업적 지렛대로 에스컬레이션합니다. 현실화된 리스크는 이를 감당해야 할 이해관계자들이 합의한 우회 대책을 갖춘 이슈로 전환되며, 종결은 증빙이 나올 때까지 기다립니다. 주간 재평가는 실패한 개입이 영구적인 관행으로 굳어지는 것을 막습니다.

@@ -64,13 +64,13 @@ status: draft
 6. 월간 및 이벤트 기반 레지스터 검토를 설정하고, 지나가거나 현실화된 항목을 종결합니다.
 
 ```text
-risk register extract (rebuilt, month 9)
-R-03 steel supplier failure: 30 percent x 200000 = EMV 60000, mitigate dual source
-R-07 drainage delay: 20 percent x 50000 = EMV 10000, mitigate sequencing
-total priced EMV: 70000, contingency discussion basis
-R-11 surge levels revised: impact high, design review before fabrication
-R-14 closure permit politics: transfer via council agreement, owner sponsor
-review cadence: monthly programme, event driven on supplier news
+위험 등록부 (9개월 차 재구성 발췌)
+R-03 철강 공급업체 파산: 30% x 200000 = EMV 60000, 이중 공급으로 완화
+R-07 배수 지연: 20% x 50000 = EMV 10000, 작업 순서 조정으로 완화
+금액 산정 EMV 합계: 70000, 예비비 논의의 근거
+R-11 해일 수위 개정: 영향도 높음, 제작 전에 설계 검토
+R-14 폐쇄 허가 관련 정치적 위험: 시의회 합의로 이전, 오너는 스폰서
+검토 주기: 프로그램은 매월, 공급업체 소식이 있을 때 사건 기반 검토
 ```
 
 재구축된 레지스터는 이사회가 자금을 배정해야 할 항목의 가격을 산정하고, 팀이 먼저 행동해야 할 우선순위를 매깁니다. 기대 화폐 가치는 철강 공급 집중을 막연한 걱정에서 완화 비용과 정직하게 비교할 수 있는 $60,000 노출 규모로 전환합니다. 원인 서술은 개입 지점을 드러냅니다. 이중 공급원 확보는 공급 집중도를 낮추고, 설계 검토는 낡은 해일 가정을 바로잡습니다. 월간 주기와 이벤트 트리거가 결합되면 레지스터는 승인 의식이 아니라 현재 프로젝트를 반영하게 됩니다.

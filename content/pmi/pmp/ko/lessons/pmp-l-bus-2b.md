@@ -64,12 +64,12 @@ status: draft
 6. 각 공백을 종결 및 재시험하며, 잔여 항목이 0이 되거나 승인된 만료 처리가 될 때까지 레지스터를 업데이트합니다.
 
 ```text
-compliance measurement (extract, pre opening)
-requirements sampled: 42, fully evidenced 35, partial with dates 5, noncompliant 2
-traceability: mock recall 6 hours to identify pallets, target 2, line held from operation
-labelling: 1 family artwork pending approval, family held from listing
-roster: 2 weeks breach calculated, pattern revised, system alert live
-residuals: 3 items under interim controls with expiry dates
+컴플라이언스 측정 (개점 전 발췌)
+샘플 요구사항: 42건, 증거 완비 35건, 기한을 정해 부분 완비 5건, 미준수 2건
+추적성: 모의 리콜에서 팔레트 식별에 6시간 소요, 목표는 2시간, 생산 라인은 가동 보류
+표시: 제품군 1개의 아트워크 승인 대기, 해당 제품군은 목록 등록 보류
+근무표: 2주간의 위반을 산정하고 패턴을 개정했으며 시스템 알림 가동
+잔여 항목: 만료일이 있는 임시 통제 하의 항목 3건
 ```
 
 이 측정 체계는 근거 없는 가동 자신감을 표본 기반 수준 평가로 대체합니다. 모의 리콜 소요 시간은 추적성을 설계 의도가 아닌 증빙 기반 판정으로 바꾸며, 라인 가동 보류 결정은 결과 분석을 정직하게 따른 결과입니다. 임시 통제는 잔여 리스크가 잊히지 않고 기한과 함께 관리되도록 유지합니다. 이사회는 35개 요구 사항 증빙 완료, 7개 항목 결과 가중치 기반 계획 관리, 은폐 항목 0건이라는 투명한 상태에서 가동 여부를 결정할 수 있습니다.
