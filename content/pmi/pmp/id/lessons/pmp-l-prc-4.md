@@ -65,12 +65,12 @@ Definisikan dan rencanakan sumber daya bagi migrasi siaran lembaga penyiaran di 
 6. Dapatkan komitmen ketersediaan tertulis dari kepala departemen untuk setiap sumber daya internal bernama.
 
 ```text
-resource plan (extract, month 4 peak)
-studio fit out: 3 engineers demanded weeks 15 to 20
-transmission links: same 3 engineers demanded weeks 15 to 20
-resolution: studio snagging moved weeks 21 to 22, owner programme manager
-archive: 2 specialists contracted month 1, start month 5, successors paired from month 1
-deputy named: transmission commissioning, deputy starts month 2
+Rencana sumber daya (kutipan, puncak bulan ke-4)
+Penyelesaian studio: diperlukan 3 insinyur pada minggu ke-15 sampai 20
+Tautan transmisi: 3 insinyur yang sama diperlukan pada minggu ke-15 sampai 20
+Resolusi: pekerjaan akhir studio dipindahkan ke minggu ke-21 sampai 22, pemilik manajer program
+Arsip: 2 spesialis dikontrak bulan ke-1, mulai bulan ke-5, penerus dipasangkan sejak bulan ke-1
+Deputi ditunjuk: komisioning transmisi, deputi mulai bulan ke-2
 ```
 
 Kutipan tersebut mengubah tabrakan tersembunyi menjadi keputusan bertanggal. Menggeser penyempurnaan studio lebih belakangan melindungi milestone transmisi yang membawa konsekuensi regulasi. Mengontrak pengarsip empat bulan di muka menghormati masa pemberitahuan pengunduran diri mereka, sementara memasangkan penerus sejak bulan pertama memindahkan pengetahuan sebelum senior pergi. Wakil bernama mengakhiri titik kegagalan tunggal yang disembunyikan oleh rencana hitungan kepala.

@@ -65,11 +65,11 @@ Tutup celah komunikasi dan dokumentasi dalam pengendalian perubahan migrasi perp
 6. Audit perubahan yang ditutup setiap kuartal dari hulu ke hilir, termasuk pencarian lingkup bayangan yang tidak tercatat.
 
 ```text
-change bulletin (extract, week 34)
-CR-014 exam reporting reduced slice: approved, delivery week 37, training v3 issued
-CR-016 timetable historical load: deferred to phase 2 candidate, review month 2
-CR-017 corridor promise item: no record found, returned to log by manager
-closure audit: 2 changes lagged training, checklist fix applied
+Buletin perubahan (kutipan, minggu ke-34)
+CR-014 irisan lingkup laporan ujian yang dikurangi: disetujui, penyerahan minggu ke-37, pelatihan v3 diterbitkan
+CR-016 pemuatan historis jadwal: ditunda sebagai kandidat fase 2, ditinjau bulan ke-2
+CR-017 butir janji lisan: catatan tidak ditemukan, manajer mengembalikannya ke log
+Audit penutupan: pelatihan tertinggal pada 2 perubahan, perbaikan checklist diterapkan
 ```
 
 Buletin membuat status lebih cepat ditemukan daripada rumor, yang merupakan uji operasional bagi komunikasi. Janji lorong disebutkan secara jelas dan dikembalikan ke jalur tata kelola tanpa drama, mengajari tim tempat lingkup resmi berada. Verifikasi pelatihan masuk ke daftar periksa penutupan setelah audit menemukan ketertinggalan, menunjukkan sistem pengendalian mampu memperbaiki dirinya sendiri. Setiap perubahan yang disetujui kini hadir sebagai hasil yang dibangun, didokumentasikan, dan dilatihkan, yaitu satu-satunya bentuk yang benar-benar dirasakan pengguna.

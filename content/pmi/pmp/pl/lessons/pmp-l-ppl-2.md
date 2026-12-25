@@ -64,11 +64,11 @@ Zmapuj konflikt cyfryzacji przed spotkaniem sterującym i przygotuj własny zapi
 6. Omów osobno z obydwoma liderami ścieżkę eskalacji, aby spotkanie sterujące usłyszało warianty zamiast ultimatum.
 
 ```text
-conflict log entry 14
-source: standard (retention rule) plus authority (charter clauses 3 and 7 conflict)
-context: grant milestone in 9 days, migration step irreversible
-decision right: data protection lead interprets retention, sponsor decides schedule trade off
-ground rule test: concern raised in log within 1 working day
+wpis 14 w rejestrze konfliktów
+źródło: standard (zasada przechowywania) oraz organ uprawniony (sprzeczność klauzul 3 i 7 karty)
+kontekst: kamień milowy dotacji za 9 dni, krok migracji nieodwracalny
+prawo do decyzji: osoba ds. ochrony danych interpretuje zasady przechowywania, sponsor decyduje o kompromisie harmonogramu
+sprawdzenie reguły zespołu: zgłosić problem w rejestrze w ciągu 1 dnia roboczego
 ```
 
 Przed spotkaniem sterującym za trzy dni poproś lidera ochrony danych o wskazanie właściwego punktu retencji i dostarczenie interpretacji na piśmie. Utrzymaj etap migracji wstrzymany, dopóki ta interpretacja pozostaje nierozstrzygnięta, ponieważ scenariusz mówi, że krok jest nieodwracalny. Równolegle poproś lidera dostarczania o wycenę skutku harmonogramowego dziewięciodniowego terminu dotacji i przygotowanie wariantu zmiany kolejności prac dla sponsora. Lider interpretujący standard nie powinien być naciskany, by go przehandlować, a specjalista nie powinien być proszony o rozstrzyganie kompromisu finansowania. Decyzja sterująca może wtedy zapisać dwa odrębne fakty: ścieżkę zgodną z retencją oraz wybór harmonogramu dokonany przez sponsora. Dodaj datę, właściciela oraz kolejne sprawdzenie do rejestru konfliktów, aby zespoły widziały, że spór przeszedł z twierdzeń korytarzowych do rozliczalnej decyzji.

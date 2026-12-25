@@ -64,12 +64,12 @@ Podziel zakres dokumentacji pacjenta na pakiety, napisz słownik i przeprowadź 
 6. Wyceń wyłączoną funkcję skierowań jako wariant fazy drugiej ze skutkami dla kosztów i harmonogramu.
 
 ```text
-work breakdown roll up (extract)
-1.1 registration: matching, consent, check in, owner clinic ops, milestone week 20
-1.2 clinic notes: triage record, prescribing support, typed letters, owner clinical lead
- dictionary fixes boundary, estimate revised from 3 team totals to 1
-control account 1: budget 1.4m, gate at notes acceptance week 26
-excluded dependency: referral templates out of scope, phase 2 priced option 180k
+zestawienie struktury podziału pracy (wyciąg)
+1.1 rejestracja: dopasowanie, zgoda, przyjęcie, właściciel: operacje przychodni, kamień milowy: tydzień 20
+1.2 notatki z wizyt: zapis triage, wsparcie przepisywania, listy wpisane, właściciel: kierownik kliniczny
+poprawiono granice w słowniku, szacunek zmieniono z 3 sum zespołów na 1
+konto kontrolne 1: budżet 1.4 mln, bramka po akceptacji notatek w tygodniu 26
+zależność wyłączona: szablony skierowań poza zakresem; wyceniony wariant fazy 2 za 180 tys.
 ```
 
 Podział ujawnia ukrytą zależność między notatkami a wyłączonymi szablonami skierowań, zanim budowa się do niej zobowiąże. Jedna granica słownika zastępuje trzy niekompatybilne szacunki, co jest praktyczną korzyścią dekompozycji. Wiersz rachunku kontrolnego wiąże zakres z pieniędzmi i datowaną bramką, dzięki czemu sponsor widzi, do czego zobowiązuje budżet akceptacja pakietu notatek. Wyceniony wariant fazy drugiej utrzymuje wyłączoną funkcję przy życiu uczciwie zamiast przemycać ją do środka.

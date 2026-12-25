@@ -65,12 +65,12 @@ Bangun ulang ekspektasi tim, peran, dan kewenangan keputusan untuk tim pembayara
 6. Tinjau bagan dan ekspektasi bersama anggota baru pada minggu kedua lalu sesuaikan nama jika perlu, bukan standarnya.
 
 ```text
-team expectations (drafted by team, day 5)
-no silent rework: flag overlap in standup same day
-blockers raised within 1 hour, reviews within 1 working day
-decision owners: schema, release, incident, vendor (chart v1 posted)
-team decides alone: sprint sequencing, implementation approach
-gated: schema change and production release (regulatory)
+Ekspektasi tim (disusun tim pada hari ke-5)
+Tidak ada pengerjaan ulang diam-diam: tandai pekerjaan yang tumpang tindih dalam standup pada hari yang sama
+Ajukan blocker dalam 1 jam, lakukan tinjauan dalam 1 hari kerja
+Pemilik keputusan: skema, rilis, insiden, vendor (bagan v1 dipasang)
+Tim memutuskan sendiri: urutan sprint, pendekatan implementasi
+Memerlukan gate: perubahan skema dan rilis produksi (regulasi)
 ```
 
 Gunakan dua minggu pertama setelah memasang bagan v1 sebagai uji coba pagar pengaman baru. Ketika pertukaran tugas rutin hanya memengaruhi pengurutan sprint, skuad memutuskan dan mencatat perubahannya tanpa menunggu manajer proyek. Ketika suatu usulan mengubah skema basis data atau rilis produksi, pemberi persetujuan bernama menerima buktinya dan mengambil keputusan bergerbang. Lacak pekerjaan ganda dan penghalang tanpa pemilik di papan tim, lalu tinjau polanya bersama sebelas anggota lama dan delapan anggota baru pada titik pemeriksaan yang disepakati. Jika kedua pemimpin teknis yang sama masih mengulang pekerjaan satu sama lain, periksa apakah bagan menunjuk satu pemilik akuntabel atau sekadar mendaftarkan keduanya sebagai kontributor. Ubah pemetaan peran saat bukti menunjukkan celah pengarahan, sembari menjaga standar perilaku yang disepakati tim tetap stabil bagi anggota baru.

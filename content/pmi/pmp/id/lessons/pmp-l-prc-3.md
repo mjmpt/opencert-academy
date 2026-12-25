@@ -65,12 +65,12 @@ Identifikasi komponen nilai platform donasi dan susun urutan prioritas berbasis 
 6. Tetapkan tinjauan pemrioritasan ulang bulanan yang terikat pada bukti konversi, kepercayaan, dan rekonsiliasi.
 
 ```text
-value components (extract)
-trust restored: fraud loss rate and chargeback count, owner finance lead
-conversion recovered: checkout completion percent, owner product lead
-recurring giving: new monthly donors per month, owner fundraising lead
-priority 1: fraud fixes, trust value high, unblocks appeal
-priority 2: checkout speed slice, conversion proof in 3 weeks
+Komponen nilai (kutipan)
+Kepercayaan pulih: tingkat kerugian penipuan dan jumlah chargeback, pemilik pemimpin keuangan
+Konversi pulih: persentase penyelesaian checkout, pemilik pemimpin produk
+Donasi berulang: donor bulanan baru per bulan, pemilik pemimpin penggalangan dana
+Prioritas 1: perbaikan penipuan, nilai kepercayaan tinggi, memungkinkan kampanye penggalangan dana
+Prioritas 2: irisan peningkatan kecepatan checkout, bukti konversi dalam 3 minggu
 ```
 
 Pemeringkatan dewan kini bertumpu pada hasil yang berpemilik, bukan preferensi presentasi. Perbaikan penipuan memimpin karena komponen nilainya, yakni pemulihan kepercayaan, melindungi setiap rupiah donasi pada kampanye berikutnya. Irisan kecepatan pembayaran ditakar untuk membuktikan pergerakan konversi dalam tiga minggu, mengubah hipotesis nilai menjadi bukti sebelum investasi donasi bulanan yang lebih berat. Setiap komponen mencantumkan pemangku kepentingan yang akan menilainya, menjaga pemrioritasan tetap jujur saat opini bercabang.

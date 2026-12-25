@@ -65,12 +65,12 @@ Rencanakan strategi pengadaan transportasi pasien, bauran kontrak, dan evaluasi 
 6. Rancang solusi pengiriman: lini masa mobilisasi, peran manajer kontrak, ukuran layanan, pelaporan, ambil alih, dan keluar.
 
 ```text
-procurement strategy (extract)
-vehicles: fixed price supply to specification, risk on supplier defects
-core trips: fixed price per completed trip, service credits for response breaches
-surge cover: reimbursable against audited costs, rate card agreed
-cleaning: measurable standard, monthly audit, credit regime
-award basis: total value score, established operator, scoring record retained
+Strategi pengadaan (kutipan)
+Kendaraan: pasokan harga tetap sesuai spesifikasi, risiko cacat pemasok ditanggung pemasok
+Perjalanan inti: harga tetap per perjalanan selesai, kredit layanan untuk pelanggaran respons
+Kapasitas lonjakan: biaya dapat diganti berdasarkan biaya yang diaudit, daftar tarif disepakati
+Pembersihan: standar terukur, audit bulanan, skema kredit
+Dasar penganugerahan: skor nilai total, operator mapan, catatan penilaian disimpan
 ```
 
 Strategi ini menolak satu bentuk kontrak tunggal bagi risiko yang berbeda sifat. Pasokan kendaraan dapat dibuat tetap karena spesifikasinya stabil, sedangkan permintaan lonjakan tetap memakai penggantian biaya karena tidak ada yang mampu memprakirakan puncak musim dingin secara jujur. Memberi harga perjalanan dengan kredit layanan mengubah janji waktu respons menjadi insentif perilaku nyata. Catatan skor yang disimpan melindungi keputusan dewan bahwa penawaran lebih murah kalah pada ketahanan dan bukti audit, jenis keputusan yang justru diuji oleh audit.

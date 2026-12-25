@@ -64,12 +64,12 @@ Oceń komponenty programu muzeum i naszkicuj rekomendację podejścia oraz strat
 6. Przedstaw rekomendację jako krótki dokument decyzyjny z wariantami, uzasadnieniem i wnioskowaną decyzją sponsora.
 
 ```text
-approach recommendation (extract)
-gallery build: predictive, consent + weather windows fixed, baseline schedule
-visitor exhibits: adaptive, backlog + demo every 3 weeks
-exhibit power and mounts: hybrid, predictive shell dates, adaptive fit
-critical info: sustainability report quarterly, accessibility standard EN 301 549
-integration checkpoints: shell ready month 14, exhibits fit months 15 to 20
+rekomendacja podejścia (wyciąg)
+budowa galerii: predykcyjne, stałe zgody i okna pogodowe, harmonogram bazowy
+eksponaty dla odwiedzających: adaptacyjne, backlog i demonstracja co 3 tygodnie
+zasilanie i mocowania eksponatów: hybrydowe, predykcyjne terminy obudowy, adaptacyjne dopasowanie
+kluczowe informacje: raport zrównoważonego rozwoju co kwartał, standard dostępności EN 301 549
+punkty integracji: gotowa obudowa w miesiącu 14, montaż eksponatów w miesiącach 15 do 20
 ```
 
 Rekomendacja zyskuje zatwierdzenie sponsora, ponieważ rozumowanie jest widoczne dla każdego komponentu. Szew hybrydowy przy zasilaniu i mocowaniach jest miejscem, gdzie większość programów zawodzi po cichu, ponieważ każda strona zakłada, że druga jest właścicielem styku. Nazwanie go osobnym komponentem z przypisanymi obiema dyscyplinami zapobiega tej luce. Wiersz krytycznych informacji wciąga zrównoważony rozwój i dostępność do planowania w pierwszym miesiącu zamiast odkrywania ich na audycie.

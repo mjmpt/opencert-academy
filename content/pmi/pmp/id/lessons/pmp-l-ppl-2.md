@@ -65,11 +65,11 @@ Petakan konflik digitalisasi sebelum rapat pengarah dan siapkan catatan manajer 
 6. Beri pengarahan terpisah kepada kedua pimpinan mengenai jalur eskalasi, sehingga rapat pengarah mendengar opsi dan bukan ultimatum.
 
 ```text
-conflict log entry 14
-source: standard (retention rule) plus authority (charter clauses 3 and 7 conflict)
-context: grant milestone in 9 days, migration step irreversible
-decision right: data protection lead interprets retention, sponsor decides schedule trade off
-ground rule test: concern raised in log within 1 working day
+Entri log konflik 14
+Sumber: standar (aturan retensi) dan kewenangan (klausul 3 dan 7 dalam piagam bertentangan)
+Konteks: milestone hibah dalam 9 hari, langkah migrasi tidak dapat dibatalkan
+Hak keputusan: pemimpin perlindungan data menafsirkan retensi, sponsor memutuskan kompromi jadwal
+Uji aturan dasar: kekhawatiran dicatat dalam log dalam 1 hari kerja
 ```
 
 Sebelum rapat pengarah dalam tiga hari, minta pimpinan perlindungan data mengidentifikasi klausul retensi yang berlaku dan memberikan penafsirannya secara tertulis. Pertahankan langkah migrasi dalam keadaan dijeda selama penafsiran itu belum selesai karena skenario menyatakan langkah tersebut tidak dapat dibalikkan. Secara paralel, minta pimpinan pengiriman menghitung dampak jadwal dari tenggat hibah sembilan hari serta menyiapkan opsi pengurutan ulang bagi sponsor. Pimpinan yang menafsirkan standar tidak boleh ditekan untuk menukarnya, dan spesialis tidak boleh diminta memutuskan pertukaran pendanaan. Keputusan kelompok pengarah kemudian dapat mencatat dua fakta terpisah: jalur yang patuh retensi dan pilihan jadwal dari sponsor. Tambahkan tanggal, pemilik, dan pemeriksaan berikutnya ke log konflik agar tim melihat sengketa telah berpindah dari klaim lorong menuju keputusan yang akuntabel.

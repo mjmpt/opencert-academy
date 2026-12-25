@@ -65,12 +65,12 @@ Rancang strategi komunikasi, lingkaran umpan balik, dan produk pelaporan untuk p
 6. Ambil sampel penutupan lingkaran dalam tinjauan mingguan lalu publikasikan tingkat jawaban serta perubahan templat yang dilakukan.
 
 ```text
-communication matrix (extract)
-union representatives: duty patterns, 4 weeks ahead, formal pack, monthly session, answer in minutes
-depot managers: roster pack, 2 weeks ahead, system plus email, comment in system, answer 2 days
-drivers: personal change notice, 48 hours ahead, text message, short code reply, answer same shift
-steering pack: monthly, fixed template, decisions page first
-loop sample week 6: 94 percent answered within norm
+Matriks komunikasi (kutipan)
+Perwakilan serikat: pola tugas disampaikan 4 minggu sebelumnya lewat paket resmi, sesi bulanan, jawaban dicatat dalam notulen
+Manajer depo: paket daftar sif dikirim 2 minggu sebelumnya lewat sistem dan email, komentar di sistem, jawaban dalam 2 hari
+Pengemudi: pemberitahuan perubahan personal dikirim lewat SMS 48 jam sebelumnya, balasan kode singkat, jawaban pada sif yang sama
+Paket pengarah: bulanan, templat tetap, halaman keputusan di bagian awal
+Sampel putaran minggu ke-6: 94 persen dijawab dalam batas waktu
 ```
 
 Matriks tersebut mengganti PDF mingguan yang tak terbaca dengan produk bertempo keputusan untuk tiap audiens. Waktu tenggang berasal dari keputusan yang harus dibuat masing-masing kelompok, bukan dari kenyamanan proyek. Sampel lingkaran membuktikan umpan balik menutup dalam norma yang dinyatakan, dan koreksi redaksi masinis memperlihatkan lingkaran itu mengubah isi secara terbuka. Tata kelola memperoleh paket bulanan tetap sementara depo memperoleh daftar pengecualian harian yang benar-benar mereka buka.

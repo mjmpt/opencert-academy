@@ -65,12 +65,12 @@ Susun rencana keuangan perluasan laboratorium: kebutuhan, cadangan, irama pelaca
 6. Tetapkan tiga produk pelaporan bagi tim, komite keuangan, dan pemberi hibah lengkap dengan templat dan tanggalnya.
 
 ```text
-financial plan (extract)
-construction baseline: 6.2m across 3 funding streams, conditions mapped per stream
-contingency: 420k quantified from risk register, held inside baseline, release by project board
-management reserve: 250k held by finance committee, release by decision only
-operating costs from month 31: excluded from grant, university budget paper due month 18
-tracking: weekly commitments, monthly earned value, quarterly grant checks
+Rencana keuangan (kutipan)
+Baseline konstruksi: 6.2m dari 3 aliran pendanaan, persyaratan dipetakan per aliran
+Contingency: 420k dihitung dari register risiko, ditahan dalam baseline, dilepas oleh dewan proyek
+Management reserve: 250k ditahan komite keuangan, hanya dilepas berdasarkan keputusan
+Biaya operasi mulai bulan ke-31: tidak termasuk hibah, dokumen anggaran universitas jatuh tempo bulan ke-18
+Pelacakan: komitmen mingguan, earned value bulanan, pemeriksaan hibah per kuartal
 ```
 
 Rencana ini membuat perlindungan dana terlihat jelas. Kontinjensi yang dikuantifikasi dari risiko berharga dapat dipertanggungjawabkan baris demi baris, sementara cadangan manajemen yang dipegang di luar kewenangan proyek menghentikan pemakaian diam-diam. Baris biaya operasi mencegah jebakan klasik hari pembukaan ketika gedung berdana lengkap kekurangan teknisi berdana. Menumpangkan jadwal belanja pada kedaluwarsa hibah mengubah kalender keuangan menjadi batasan pengiriman yang dapat dikelola tim.

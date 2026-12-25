@@ -64,12 +64,12 @@ Zoptymalizuj koszt jakości pulpitu, zamknij lukę archiwizacji zgodności oraz 
 6. Zmierz księgę ponownie w kolejnym kwartale i wycofaj działania jakościowe, które już się nie spłacają.
 
 ```text
-cost of quality ledger (extract, annual)
-prevention 20000, appraisal 30000, internal failure 45000, external failure 60000
-total 155000, external failure is 39 percent of total
-decision: add 15000 prevention, automated flag and reconstruction checks
-sustainability: avoided repeat runs and clinician hours logged per release
-compliance: change history migrated, gate filing check live
+rejestr kosztów jakości (wyciąg roczny)
+zapobieganie 20000, ocena 30000, błędy wewnętrzne 45000, błędy zewnętrzne 60000
+łącznie 155000, błędy zewnętrzne to 39 procent całości
+decyzja: dodać 15000 na zapobieganie, automatyczny znacznik i kontrole odtworzenia
+zrównoważony rozwój: uniknięte powtórne przebiegi i godziny klinicystów ewidencjonowane przy wydaniu
+zgodność: przeniesiono historię zmian, działa kontrola złożenia dokumentów na bramce
 ```
 
 Księga czyni argument optymalizacji arytmetyką zamiast retoryką. Błędy zewnętrzne na poziomie sześćdziesięciu tysięcy wobec pięćdziesięciu tysięcy na zapobieganie i ocenę dowodzą, że obecna równowaga drogo kupuje porażki. Przesunięcie piętnastu tysięcy jest uzasadnione kategorią, w którą uderza, a ponowny pomiar w przyszłym kwartale przetestuje to twierdzenie. Migracja historii zmian zamyka ustalenie audytowe u jego systemowego źródła zamiast przepraszać za archiwizację w e-mailach.

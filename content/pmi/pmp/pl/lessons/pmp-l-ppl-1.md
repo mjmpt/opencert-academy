@@ -64,11 +64,11 @@ Zbuduj zapis wspólnej wizji dla projektu umawiania wizyt w szpitalach i przetes
 6. Zapisz decyzję sterującą w sprawie propozycji w odniesieniu do wizji, aby było widać publicznie, że filtr działa.
 
 ```text
-vision: patients in every clinic get a suitable appointment sooner
-measure: empty slots down 50 percent within 6 months
-owner: project manager, reviewed at each steering meeting
-proposal test: self service booking for patients who struggle by phone
-decision rule: approve only if the appointment measure improves
+wizja: pacjenci w każdej przychodni szybciej otrzymują odpowiedni termin
+miernik: liczba pustych terminów spada o 50 procent w ciągu 6 miesięcy
+właściciel: kierownik projektu; przegląd na każdym posiedzeniu komitetu sterującego
+próba propozycji: samoobsługowa rezerwacja dla pacjentów, którym trudno dodzwonić się telefonicznie
+reguła decyzji: zatwierdź wyłącznie wtedy, gdy poprawia się miernik dostępności terminu
 ```
 
 Na każdym spotkaniu sterującym porównuj miarę pustych okienek z tą samą linią bazową i raportuj ją dla wszystkich dziewięciu klinik, a nie wyłącznie jako sumę regionalną. Poprawa regionalna może ukryć klinikę, w której dostępność się pogorszyła, więc właściciel powinien pokazać zarówno wynik zagregowany, jak i wzorzec na poziomie klinik przed poproszeniem grupy o skalowanie samodzielnej rezerwacji. Propozycja nie odnosi sukcesu tylko dlatego, że funkcję dostarczono albo rezerwacje przeniosły się do sieci. Zapis decyzji powinien stwierdzać, czy uzgodniona miara się zmieniła, którzy pacjenci skorzystali oraz jakie dowody dostępności lub wsparcia telefonicznego pozostają otwarte. Jeśli sześciomiesięczny cel nie zostanie osiągnięty, przejrzyj sformułowanie i założenia z przedstawicielami klinik przed zmianą wizji; nie obniżaj celu wyłącznie po to, aby opisać dostawę jako sukces.

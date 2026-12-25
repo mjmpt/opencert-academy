@@ -65,12 +65,12 @@ Pecah lingkup rekam medis pasien menjadi paket kerja, tulis kamusnya, dan jalank
 6. Beri harga fitur surat rujukan yang dikecualikan sebagai opsi fase kedua lengkap dengan dampak biaya serta jadwalnya.
 
 ```text
-work breakdown roll up (extract)
-1.1 registration: matching, consent, check in, owner clinic ops, milestone week 20
-1.2 clinic notes: triage record, prescribing support, typed letters, owner clinical lead
- dictionary fixes boundary, estimate revised from 3 team totals to 1
-control account 1: budget 1.4m, gate at notes acceptance week 26
-excluded dependency: referral templates out of scope, phase 2 priced option 180k
+Rekap work breakdown (kutipan)
+1.1 registrasi: pencocokan, persetujuan, check-in, pemilik operasi klinik, milestone minggu ke-20
+1.2 catatan klinik: catatan triase, dukungan resep, surat yang diketik, pemilik pemimpin klinis
+WBS Dictionary memperjelas batas, estimasi direvisi dari 3 total tim menjadi 1
+Akun kendali 1: anggaran 1.4m, gate pada penerimaan catatan minggu ke-26
+Ketergantungan yang dikecualikan: templat rujukan di luar lingkup, opsi berharga fase 2 sebesar 180k
 ```
 
 Pemecahan tersebut menyingkap ketergantungan tersembunyi antara catatan dan templat rujukan yang dikecualikan sebelum pembangunan terikat padanya. Satu batas kamus menggantikan tiga estimasi yang tidak sebanding, manfaat praktis langsung dari dekomposisi. Baris akun kontrol mengikat lingkup pada dana dan gerbang bertanggal, sehingga sponsor melihat apa yang dikomitmenkan anggaran saat menerima paket catatan. Opsi fase kedua berharga menjaga fitur yang dikecualikan tetap hidup secara jujur alih-alih menyelundupkannya masuk.

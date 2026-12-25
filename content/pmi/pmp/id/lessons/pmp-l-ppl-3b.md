@@ -65,12 +65,12 @@ Siapkan paparan ke kelompok pengarah dan jalankan sesi pemecahan masalah penyari
 6. Sepakati satu norma dukungan yang terlihat minggu ini, seperti ringkasan tertulis atau jam fleksibel, lalu publikasikan kepada tim.
 
 ```text
-steering note (team voice, week 12)
-estimate: fraud screening 6 to 10 weeks, driver is vendor test environment
-request: environment 3 weeks earlier, anonymised data v1
-session decision: anonymise early sample, compliance check day 2
-criteria: date risk first, regulatory safety as gate
-support norm: written summaries within 1 hour of decisions
+Catatan pengarah (suara tim, minggu ke-12)
+Estimasi: penyaringan penipuan 6 sampai 10 minggu, pemicunya lingkungan uji vendor
+Permintaan: siapkan lingkungan 3 minggu lebih awal, data anonim v1
+Keputusan sesi: anonimkan sampel awal, pemeriksaan kepatuhan pada hari ke-2
+Kriteria: dahulukan risiko tanggal, jadikan keselamatan regulasi sebagai gate
+Norma dukungan: ringkasan tertulis dalam 1 jam setelah keputusan
 ```
 
 Catatan pengarah tersebut mempertahankan rentang waktu dan ketergantungan, yang membuat keputusan sponsor terinformasi alih-alih sekadar seremonial. Keputusan sesi memadukan pengamatan penguji junior dengan pemeriksaan kepatuhan senior, hasil yang tidak dicapai masing-masing pihak sendirian. Norma dukungan mengubah kebutuhan beragam menjadi aturan yang dipublikasikan, sehingga anggota tim dapat mengandalkannya tanpa harus menegosiasikan pengecualian pribadi.

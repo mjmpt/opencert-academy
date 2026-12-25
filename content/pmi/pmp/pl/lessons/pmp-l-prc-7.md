@@ -64,12 +64,12 @@ Zaplanuj jakość dla pulpitu według wymagań interesariuszy, wyboru procesów,
 6. Wydaj ponownie szpitalom wraz z dowodami bramkowymi powiązanymi z wersją wydania do akceptacji.
 
 ```text
-quality plan gate evidence (extract)
-flag convention: design review signed, 2 colour faults fixed before build
-audit trail: reconstruction test 40 of 40 amendments traced, evidence linked release 2.1
-calibration: gate record per instrument, release blocked until complete
-turnaround: control chart by hour, variance traced to night shift staffing
-acceptance: hospitals accept release with evidence pack
+dowody bramki planu jakości (wyciąg)
+konwencja oznaczania: podpisany przegląd projektu, 2 błędy kolorów poprawione przed budową
+ślad audytowy: test odtworzenia, prześledzono 40 z 40 zmian, dowody powiązane z wydaniem 2.1
+kalibracja: zapis bramki dla każdego przyrządu, wydanie zablokowane do zakończenia
+czas realizacji: wykres kontrolny godzinowy, odchylenie powiązane z obsadą nocnej zmiany
+akceptacja: szpitale akceptują wydanie wraz z pakietem dowodów
 ```
 
 Dowody bramkowe pokazują jakość realizowaną w trakcie budowy zamiast deklarowanej po niej. Przegląd flag wyłapał konwencję kolorów na etapie projektu, gdzie poprawka kosztowała godziny zamiast odrzucenia przez szpital. Testowanie odtwarzania dowodzi wymagania audytowego liczbą, a nie opinią. Powiązanie dowodów z wydaniem 2.1 pozwala później odpowiedzieć na pytanie szpitala wobec dokładnie tej wersji, która wytworzyła sporny wynik.

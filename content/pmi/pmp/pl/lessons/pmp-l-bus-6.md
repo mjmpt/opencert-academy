@@ -64,12 +64,12 @@ Zbuduj pętlę ciągłego doskonalenia w czterdziestu kontraktach usług obiekto
 6. Przeprojektowuj lub wycofuj usprawnienia nieprzechodzące weryfikacji oraz przeglądaj aktualność zasobów co roku.
 
 ```text
-improvement loop register (extract)
-lesson L-118: meetings without actions log lose commitments, 3 contracts affected
-asset update: playbook clause, log within 1 working day, version 4.2
-process fix: quarterly pattern review owner named, template cut to 1 page
-verification sample: 6 new contracts, log compliance 5 of 6, missed actions down 40 percent
-next: promote estimating guide change from pattern P-09
+rejestr pętli doskonalenia (wyciąg)
+lekcja L-118: spotkania bez rejestru działań gubią zobowiązania, dotknęło to 3 umów
+aktualizacja zasobu: klauzula w podręczniku, zapis w ciągu 1 dnia roboczego, wersja 4.2
+korekta procesu: nazwano właściciela kwartalnego przeglądu wzorców, skrócono szablon do 1 strony
+próba weryfikacyjna: 6 nowych umów, zgodność rejestru 5 z 6, liczba pominiętych działań spadła o 40 procent
+następny krok: wdrożyć zmianę przewodnika szacowania wynikającą ze wzorca P-09
 ```
 
 Rejestr śledzi jeden wniosek od bólu kontraktowego przez zasób portfelowy po zmierzoną zmianę zachowania. Agregacja w kontraktach odsłania wzorzec; żaden pojedynczy zespół nie posiadał dość dowodów do samodzielnego działania. Wersjonowany język podręcznika czyni wniosek dziedziczonym przez zespoły, które nigdy nie spotkały pierwotnego klienta. Próbkowanie weryfikacyjne zapobiega temu, by aktualizacje zasobów stały się dekoracją na półce, a redukcja o czterdzieści procent daje pętli wiarygodność do promocji kolejnego wzorca.

@@ -64,12 +64,12 @@ Zoptymalizuj ponownie zasoby nadawcy na okoliczność nieobecności incydentowej
 6. Zapisz skorygowane przydziały, właścicieli oraz daty przeglądów i wcześnie poinformuj regulatora o każdej zmianie kamienia milowego.
 
 ```text
-reoptimisation record (extract, week 17)
-lead engineer: incident cover weeks 17 to 19, protected commissioning week 20
-snagging: resequenced to weeks 20 to 22 inside float, owner studio lead
-archive throughput: rebaselined from 800 to 520 items per week on survey evidence
-archivist shortfall options: premium contract, retiree consultancy, resequence with regulator notice
-governance decision due: week 18, options paper issued
+zapis ponownej optymalizacji (wyciąg, tydzień 17)
+główny inżynier: obsługa incydentów w tygodniach 17 do 19, chronione uruchomienie w tygodniu 20
+usuwanie usterek: zmiana kolejności na tygodnie 20 do 22 w granicach zapasu, właściciel: kierownik studia
+przepustowość archiwum: zmieniono bazę z 800 na 520 pozycji tygodniowo na podstawie badania
+brak archiwistów, warianty: droższa umowa, konsultant emeryt, zmiana kolejności z powiadomieniem regulatora
+decyzja ładu zarządczego wymagana w tygodniu 18, wydano dokument z wariantami
 ```
 
 Zapis pokazuje optymalizację jako przeplanowanie oparte na dowodach zamiast nawoływań. Przerób spada do zbadanego tempa, co czyni kolejną rozmowę o kamieniu milowym uczciwą. Praca w parach i chronione okna mnożą rzadkiego inżyniera zamiast jedynie przesuwać niedobór w kółko. Dokument z wariantami stawia konsekwencję wypowiedzenia przed ładem zarządczym, dopóki dostępne pozostają trzy odpowiedzi, co jest ostatnim momentem, gdy wybór jest jeszcze tani.

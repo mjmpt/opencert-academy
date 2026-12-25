@@ -64,12 +64,12 @@ Oceń kulturę fuzji w migracji bankowej i wbuduj działania wynikające z wpły
 6. Śledź opóźnienie decyzyjne i kanały opinii po uruchomieniu produkcyjnym, aż nowy wzorzec się utrzyma.
 
 ```text
-culture and impact assessment (extract)
-legacy A: committee paper decisions, latency 10 working days
-legacy B: corridor decisions, latency same day, unrecorded
-impact actions: recorded decisions within 1 day, schedule buffer +5 days per gate, retention for 14 scarce advisors
-communication: branch review facts published fortnightly, dates stated
-reinforcement metric: decision latency weekly, target 2 days by month 6
+ocena kultury i wpływu (wyciąg)
+stara kultura A: decyzje w dokumentach komitetu, opóźnienie 10 dni roboczych
+stara kultura B: decyzje korytarzowe, tego samego dnia, bez zapisu
+działania wpływające: zapis decyzji w ciągu 1 dnia, bufor harmonogramu +5 dni na etap kontrolny, utrzymanie 14 rzadkich specjalistów
+komunikacja: fakty z przeglądu oddziału publikowane co dwa tygodnie wraz z datami
+miernik utrwalenia: opóźnienie decyzji co tydzień, cel 2 dni do miesiąca 6
 ```
 
 Ocena traktuje kulturę jako mierzalną rzeczywistość operacyjną, a nie atmosferę. Opóźnienie decyzyjne dla każdej dawnej grupy wyjaśnia ściśnięcie harmonogramu, którego doznał plan, i uczciwie wymiaruje bufor. Zapisywanie decyzji korytarzowych zachowuje szybkość, tworząc jednocześnie ślad audytowy, co szanuje kulturę B przy naprawie jej słabości. Datowane fakty co dwa tygodnie konkurują z plotką według harmonogramu, co jest jedynym sposobem, w jaki oficjalna komunikacja wygrywa. Miernik wzmacniania dowodzi, czy po uruchomieniu produkcyjnym faktycznie wyłania się jeden wzorzec działania.

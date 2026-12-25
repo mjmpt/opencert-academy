@@ -69,12 +69,12 @@ Bangun sistem pengukuran manfaat untuk platform badan amal dan evaluasi opsi pen
 6. Uji coba perancangan ulang narasi visual pada satu segmen kampanye dan ikat pendanaan penuhnya pada respons terukur.
 
 ```text
-benefits and earned value review (extract)
-conversion: 41 to 48 percent, same traffic definition, complaints flat
-recurring: new monthly donors plus 640, label switching excluded by cohort check
-earned value: PV 100000, EV 85000, AC 95000
+Tinjauan manfaat dan earned value (kutipan)
+Konversi: 41 menjadi 48 persen, definisi trafik sama, keluhan tetap
+Berulang: donor bulanan baru bertambah 640, pergantian label dikecualikan lewat pemeriksaan cohort
+Earned value: PV 100000, EV 85000, AC 95000
 CV -10000, SV -15000, CPI 0.89, SPI 0.85
-EAC 447059 against BAC 400000, forecast overrun about 47059 at current efficiency
+EAC 447059 dibanding BAC 400000, prakiraan kelebihan sekitar 47059 pada efisiensi saat ini
 ```
 
 Tinjauan tersebut menjawab pertanyaan kausalitas dewan secara jujur dengan menjaga definisi tetap konsisten dan memeriksa kohort. Pergantian label disingkirkan oleh data alih-alih pernyataan sepihak, melindungi dasar pendanaan. Earned value menunjukkan efisiensi pengiriman tertinggal di belakang keberhasilan manfaat, sehingga dewan melihat kedua kebenaran: hasil membaik sementara efisiensi biaya dan jadwal perlu dibenahi sebelum peningkatan skala fase kedua.

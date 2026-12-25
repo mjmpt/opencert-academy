@@ -64,12 +64,12 @@ Zaplanuj strategię zamówień transportu pacjentów, koszyk umów oraz ocenę d
 6. Zaprojektuj rozwiązanie dostawcze: harmonogram mobilizacji, rola menedżera umowy, miary usługowe, raportowanie, wejście zastępcze i wyjście.
 
 ```text
-procurement strategy (extract)
-vehicles: fixed price supply to specification, risk on supplier defects
-core trips: fixed price per completed trip, service credits for response breaches
-surge cover: reimbursable against audited costs, rate card agreed
-cleaning: measurable standard, monthly audit, credit regime
-award basis: total value score, established operator, scoring record retained
+strategia zakupowa (wyciąg)
+pojazdy: dostawa zgodna ze specyfikacją po cenie stałej, ryzyko usterek po stronie dostawcy
+główne przejazdy: stała cena za wykonany przejazd, rabaty umowne za przekroczenie czasu reakcji
+rezerwa na szczyt: zwrot kosztów rzeczywistych po audycie, uzgodniona karta stawek
+czyszczenie: mierzalny standard, audyt co miesiąc, zasady rabatów umownych
+podstawa udzielenia zamówienia: ocena całkowitej wartości, wybrany operator, zachowany zapis oceny
 ```
 
 Strategia odmawia jednego kształtu umowy dla niepodobnych ryzyk. Dostawa pojazdów może mieć stałą cenę, ponieważ specyfikacja jest stabilna, podczas gdy pokrycie szczytów popytu pozostaje na zwrocie kosztów, ponieważ nikt nie potrafi uczciwie prognozować szczytów zimowych. Wycena przejazdów z potrąceniami usługowymi zamienia obietnice czasu reakcji w bodźce zachowań. Zachowana punktacja chroni decyzję zarządu, w której tańsza oferta przegrała na odporności i dowodach audytowych, co stanowi dokładnie ten typ decyzji, do testowania którego istnieją audyty.

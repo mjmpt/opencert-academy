@@ -64,12 +64,12 @@ Zarządzaj dostawcą transportu przez nierówny pierwszy kwartał i wynegocjuj k
 6. Zapisuj plany naprawcze z datami ponownych audytów i wprowadzaj historię wyników do przyszłych decyzji zakupowych.
 
 ```text
-supplier performance record (extract, quarter 1)
-response: weekday 94 percent in target, weekend evenings 71 percent, credits applied
-cleaning: 7 sites pass, 2 sites fail repeat audit, remedial plan day 30
-negotiation outcome: discharge ready notification protocol, midday service trimmed to fund weekend premium
-verification: sampled 120 trips, objective met at 7 of 9 sites
-next gate: re audit failed sites, contract review month 6
+zapis wyników dostawcy (wyciąg, kwartał 1)
+reakcja: w dni robocze 94 procent w celu, wieczorami w weekend 71 procent, naliczono kredyty
+czyszczenie: 7 obiektów zaliczyło kontrolę, 2 ponownie nie zaliczyły audytu, plan naprawczy na dzień 30
+wynik negocjacji: uzgodniono protokół powiadamiania o gotowości do odłączenia, ograniczono usługę w południe, by sfinansować dopłatę weekendową
+weryfikacja: próba 120 przejazdów, cel osiągnięty w 7 z 9 obiektów
+następna bramka: ponowny audyt niezaliczonych obiektów, przegląd umowy w miesiącu 6
 ```
 
 Zapis segmentuje wyniki, aby weekendowa porażka nie ukryła się w średnich z dni roboczych. Potrącenia zastosowane tak, jak zapisano, dowodzą, że umowa ma zęby bez eskalowania do konfliktu. Negocjacje wymieniają interesy zamiast okopanych stanowisk: operator zyskuje finansowanie weekendowe, zarząd zyskuje pokrycie, a obie strony naprawiają styk wypisów, który wywoływał część wzorca naruszeń. Weryfikacja przez próbkowane przejazdy utrzymuje ocenę zarządu zakotwiczoną w rezultatach w każdej lokalizacji.

@@ -64,12 +64,12 @@ Zamknij pierwszą fazę cyfryzacji wobec pisemnych kryteriów, z walidacją goto
 6. Zarchiwizuj zapisy, przeprowadź retrospektywę oraz przenieś wnioski do zasobów procesów organizacyjnych.
 
 ```text
-closure checklist (extract, phase 1)
-criteria met: scanning volumes accepted, portal live, defects below threshold
-conditions: 2 operator posts to fill by month 2, metadata format agreed day 30
-approval: sponsor signed, operations signed with staffing condition, users accepted
-transition rehearsal: support playbook run, metadata sample consumed by phase 2 team
-concluded: supplier settled, accounts reconciled, records archived, retrospective held
+lista kontrolna zamknięcia (wyciąg, faza 1)
+kryteria spełnione: zaakceptowano wolumeny skanowania, portal działa, liczba usterek poniżej progu
+warunki: uzupełnić 2 stanowiska operatora do miesiąca 2, uzgodnić format metadanych w dniu 30
+akceptacja: podpisał sponsor, operacje zaakceptowały pod warunkiem obsady, użytkownicy zaakceptowali
+próba przekazania: uruchomiono podręcznik wsparcia, zespół fazy 2 wykorzystał próbkę metadanych
+zamknięcie: rozliczono dostawcę, uzgodniono konta, zarchiwizowano zapisy, odbyła się retrospektywa
 ```
 
 Lista kontrolna pokazuje zamknięcie jako weryfikację zamiast ceremonii. Warunki są jawne i datowane, więc ryzyko obsady operacyjnej ma właściciela, zanim urośnie presja po uruchomieniu. Próba przekazania dowodzi, że odbiorcy potrafią obsługiwać i konsumować dane, czego same dokumenty nigdy nie dowodzą. Zakończenie finansowe i zakupowe stoi obok zatwierdzenia, zapobiegając częstemu ogonowi, gdy zamknięty projekt generuje faktury i zapytania o dokumenty przez lata.

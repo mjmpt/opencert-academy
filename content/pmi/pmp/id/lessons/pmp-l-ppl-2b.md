@@ -65,12 +65,12 @@ Jalankan sengketa data dasbor melalui strategi yang disepakati dan tangani pelan
 6. Konfirmasikan putusan pada standup berikutnya dan tinjau kembali pada rapat mingguan selanjutnya.
 
 ```text
-resolution record 31
-decision: masked extract to contractor, no raw records
-decision right: security lead interpretation, sponsor accepts 2 day task shift
-breach handled: group chat criticism redirected to conflict log entry 32
-plan updates due: procurement task and release plan within 2 days
-follow up: weekly review, day 7
+Catatan resolusi 31
+Keputusan: berikan ekstrak yang telah disamarkan kepada kontraktor, tanpa rekaman mentah
+Hak keputusan: pemimpin keamanan memberi tafsir, sponsor menerima pergeseran tugas 2 hari
+Penanganan pelanggaran: kritik di obrolan grup dialihkan ke entri log konflik 32
+Batas pembaruan rencana: tugas pengadaan dan rencana rilis diperbarui dalam 2 hari
+Tindak lanjut: tinjauan mingguan, hari ke-7
 ```
 
 Perlakukan rilis berikutnya sebagai pemeriksaan penerimaan untuk catatan 31. Sebelum kontraktor memperoleh akses, pimpinan keamanan memverifikasi bahwa ekstrak sudah disamarkan dan catatan mentah dikecualikan; manajer proyek memastikan tugas pengadaan dan rencana rilis mencerminkan pergeseran dua hari yang disetujui. Kekhawatiran insinyur tetap tercatat di entri log konflik 32, sementara catatan pembinaan pribadi tetap bersifat rahasia. Pada tinjauan hari ketujuh, periksa apakah kontraktor hanya memakai ekstrak yang disetujui, apakah kedua pembaruan rencana masuk dalam dua hari, dan apakah kekhawatiran kembali masuk ke log yang disepakati alih-alih obrolan grup. Jika ada pemeriksaan yang gagal, buka kembali pengendalian terkait bersama pemilik akuntabelnya alih-alih menganggap putusan awal sebagai bukti keberhasilan implementasi.

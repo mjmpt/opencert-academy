@@ -64,12 +64,12 @@ Zdefiniuj zakres dokumentacji pacjenta, przetestuj jego granicę z interesariusz
 6. Przejrzyj trzy pierwsze prośby o dodatki wobec linii bazowej i zapisz wyniki w dzienniku zakresu.
 
 ```text
-scope baseline v1 (extract)
-included: registration, scheduling, clinic notes, 2 named interfaces
- excluded: waiting room displays, billing prompts, referral letters, text reminders
-assumptions: clinic workstations ready, network capacity per survey dated March
-acceptance: sponsor, 4 clinic leads, supplier, dated week 7
-borderline test: 10 items classified, 3 moved from assumed included to excluded
+linia bazowa zakresu v1 (wyciąg)
+w zakresie: rejestracja, planowanie, notatki z wizyt, 2 nazwane interfejsy
+poza zakresem: ekrany poczekalni, monity o płatnościach, listy skierowań, przypomnienia SMS
+założenia: stanowiska w przychodniach gotowe, przepustowość sieci zgodna z badaniem z marca
+akceptacja: sponsor, 4 kierowników przychodni, dostawca, data: tydzień 7
+próba graniczna: sklasyfikowano 10 pozycji, 3 przeniesiono z założeń „w zakresie” do „poza zakresem”
 ```
 
 Linia bazowa zamienia spór z dziewiątego miesiąca w sprawdzenie w siódmym tygodniu. Lista wyłączeń jest rdzeniem ochronnym: każdy popularny dodatek został nazwany i wyłączony z góry, więc prośby wchodzą teraz jako uczciwe zmiany z wariantami. Liczba testów granicznych pokazuje, że zgodę przetestowano na konkretnych pozycjach zamiast zakładać ją po prezentacji. Zapisana akceptacja trzech typów posiadaczy praw decyzyjnych czyni linię bazową egzekwowalną.

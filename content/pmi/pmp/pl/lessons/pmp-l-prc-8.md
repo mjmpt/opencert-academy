@@ -68,15 +68,15 @@ Zbuduj i zbazuj harmonogram rozbudowy terminalu dla prac budowlanych, dźwigów 
 6. Opublikuj plan zarządzania harmonogramem: rytm aktualizacji, progi odchyleń i ścieżkę zmian.
 
 ```text
-schedule baseline extract
-civil berth works: predictive network, tide windows, milestone week 40
-cranes: manufacture ends week 30, shipment ends week 36
-parallel quay reinforcement: ready week 36
-erect weeks 36 to 42, then commission through week 44
-commissioning gate: week 48, shared with port operations
-software: increments every 3 weeks, integration event week 44
-three point example: (10 + 4x14 + 18) / 6 = 14 weeks
-baseline version 1.0, dependent dredging project notified
+wyciąg z linii bazowej harmonogramu
+prace budowlane przy nabrzeżu: sieć predykcyjna, okna pływowe, kamień milowy w tygodniu 40
+żurawie: produkcja kończy się w tygodniu 30, transport w tygodniu 36
+równoległe wzmocnienie nabrzeża: gotowe w tygodniu 36
+montaż w tygodniach 36 do 42, następnie uruchomienie do tygodnia 44
+bramka uruchomienia: tydzień 48, wspólna z operacjami portu
+oprogramowanie: przyrost co 3 tygodnie, integracja w tygodniu 44
+przykład trzech punktów: (10 + 4x14 + 18) / 6 = 14 tygodni
+linia bazowa wersja 1.0, powiadomiono zależny projekt pogłębiania
 ```
 
 Wyciąg z bazy pokazuje planowanie hybrydowe działające jako jeden artefakt. Szczegółowość zwinnego oprogramowania pozostaje w bliskim horyzoncie, podczas gdy jego wydarzenie integracyjne spina się z łańcuchem dźwigów, dzięki czemu żadna ze stron nie udaje, że rytm drugiej nie istnieje. Wyliczenie trzypunktowe jest zapisane ze swoimi danymi wejściowymi, czyniąc czternastotygodniowy szacunek audytowalnym, gdy nadejdą wykonania. Powiadomienie sąsiedniego projektu pogłębiania przy bazowaniu zmienia koordynację z późniejszego odkrycia w zarządzaną zależność.

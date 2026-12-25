@@ -65,12 +65,12 @@ Jalankan penyelarasan ekspektasi untuk penggantian sistem gudang di kelima depo.
 6. Tinjau ulang register pada setiap penerapan depo dan catat pergeseran ekspektasi sebelum berubah menjadi resistensi.
 
 ```text
-expectations register (extract)
-HQ standard process: core steps identical at all depots, owner process lead
-depot variation: sanctioned for layout steps only, 3 variants listed
-driver expectation: under 12 scans per pallet, no retyping of registration
-finance: licence count down by month 12, condition depot consolidation
-status: variants agreed in workshop day 4, mentoring pairs active
+Register ekspektasi (kutipan)
+Proses standar kantor pusat: langkah inti sama di semua depo, pemiliknya pemimpin proses
+Variasi depo: hanya diizinkan untuk langkah tata letak, 3 variasi dicatat
+Ekspektasi pengemudi: kurang dari 12 pemindaian per palet, tanpa mengetik ulang registrasi
+Keuangan: jumlah lisensi turun pada bulan ke-12, dengan syarat konsolidasi depo
+Status: variasi disepakati dalam lokakarya hari ke-4, pasangan mentoring aktif
 ```
 
 Register ini mengubah empat harapan yang masuk akal tetapi saling bersaing menjadi posisi bertanggal dan berpemilik. Rumusan varian yang disahkan itu penting: variasi tetap hidup di tempat tata letak menuntutnya, di dalam standar yang tetap dapat diaudit kantor pusat. Ekspektasi pengemudi kini terukur pada perangkat, sehingga pengujian penerimaan dapat membuktikannya. Pasangan pendamping menjaga standar yang disepakati tetap jujur menghadapi puncak musiman yang belum pernah dialami tim desain.

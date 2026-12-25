@@ -73,12 +73,12 @@ Paparkan varians laboratorium, indeks, prakiraan, dan keputusan pelepasan cadang
 6. Catat keputusan komite lalu perbarui baseline dan rencana pelacakan sesuai keputusan tersebut.
 
 ```text
-finance committee pack (extract, month 18)
+Paket komite keuangan (kutipan bulan ke-18)
 PV 100000, EV 85000, AC 95000, BAC 400000
 CV -10000 (85000-95000), SV -15000 (85000-100000)
 CPI 85000/95000 = 0.895, SPI 85000/100000 = 0.850
 EAC 400000/(85000/95000) ≈ 447059, ETC 352059, VAC -47059
-decision requested: release contingency for ground risk, committee decision on residual
+Keputusan yang diminta: lepaskan contingency untuk risiko tanah, komite memutuskan sisa kebutuhan
 ```
 
 Paket tersebut memberi komite aritmetika yang dapat diaudit dalam hitungan menit. Varians terpisah memperlihatkan masalah tanah memperlambat sekaligus menambah biaya, yang mengarah ke pemulihan konkret alih-alih imbauan umum. Prakiraan pada efisiensi terbukti tetap jujur sekaligus memberi ruang bagi komite menimbang apakah sisa risiko membenarkan asumsi gabungan. Saldo cadangan di samping prakiraan mengubah keputusan menjadi tata kelola: kontinjensi bagi risiko berharga yang benar-benar terjadi, pertimbangan komite untuk sisanya.

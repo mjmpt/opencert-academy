@@ -65,12 +65,12 @@ Tangani celah pra-audit lini pengemasan dengan analisis konsekuensi, tindakan ko
 6. Tutup dan uji ulang setiap celah, perbarui register hingga butir residual mencapai nol atau batas kedaluwarsa yang disetujui.
 
 ```text
-compliance measurement (extract, pre opening)
-requirements sampled: 42, fully evidenced 35, partial with dates 5, noncompliant 2
-traceability: mock recall 6 hours to identify pallets, target 2, line held from operation
-labelling: 1 family artwork pending approval, family held from listing
-roster: 2 weeks breach calculated, pattern revised, system alert live
-residuals: 3 items under interim controls with expiry dates
+Pengukuran kepatuhan (kutipan, sebelum pembukaan)
+Persyaratan yang disampel: 42, bukti lengkap 35, sebagian dengan tanggal 5, tidak patuh 2
+Ketertelusuran: simulasi penarikan perlu 6 jam untuk mengidentifikasi palet, target 2 jam, lini tidak dioperasikan
+Pelabelan: artwork 1 kelompok produk menunggu persetujuan, kelompok tersebut ditahan dari pencantuman
+Daftar sif: pelanggaran selama 2 minggu dihitung, pola direvisi, peringatan sistem aktif
+Sisa: 3 item berada di bawah kendali sementara dengan tanggal kedaluwarsa
 ```
 
 Pengukuran tersebut menggantikan keyakinan sebelum pembukaan dengan tingkat kepatuhan yang teruji. Catatan waktu simulasi penarikan produk menjadikan keterlacakan sebuah putusan berbasis bukti, bukan niat desain semata, dan keputusan menahan operasi lini mengikuti analisis konsekuensi secara jujur. Pengendalian sementara menjaga risiko residual tetap dikelola serta bertanggal alih-alih terlupakan. Dewan membuka operasi dengan mata terbuka: tiga puluh lima persyaratan memiliki bukti lengkap, tujuh butir dikelola melalui rencana berbobot konsekuensi, dan nol butir disembunyikan.

@@ -64,12 +64,12 @@ Zabezpiecz wiedzę na sezon burzowy od dwóch odchodzących operatorów, zanim n
 6. Zapisz pozostałą niepełną wiedzę jako śledzone ryzyko z umówionymi konsultacjami telefonicznymi jako złagodzeniem.
 
 ```text
-critical knowledge log (extract)
-storm pump sequencing: consequence flooding, holders 2, retirement day 35
-fallback on telemetry loss: consequence service loss, drill passed by 3 successors
-oldest section valve quirks: consequence unsafe operation, partially explored
-mitigation: call back sessions booked, paired shifts through storm season
-glossary: 84 terms confirmed by both operators
+rejestr wiedzy krytycznej (wyciąg)
+kolejność uruchamiania pomp burzowych: skutek: zalanie, 2 posiadaczy wiedzy, odejście w dniu 35
+wariant po utracie telemetrii: skutek: utrata usługi, ćwiczenie zaliczone przez 3 następców
+specyfika zaworów w najstarszej sekcji: skutek: niebezpieczna obsługa, zbadano częściowo
+ograniczenie: zaplanowano sesje przypominające, wspólne zmiany przez sezon sztormowy
+glosariusz: obaj operatorzy potwierdzili 84 terminy
 ```
 
 Rejestr koncentruje wysiłek według konsekwencji, więc wiedza zapobiegająca zalaniu jest przekazywana jako pierwsza i testowana najmocniej. Wynik ćwiczeń liczy się bardziej niż liczba dokumentów: następcy wykonali procedurę awaryjną bez pomocy w prawdziwym narzędziu. Częściowo zbadana kwestia zaworów pozostaje widoczna jako ryzyko zamiast chować się za ukończonym kamieniem milowym przekazania, a umówione konsultacje telefoniczne dają projektowi datowane złagodzenie.

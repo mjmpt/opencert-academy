@@ -68,12 +68,12 @@ Ustanów ład zarządczy programu sygnalizacji kolejowej: strukturę, zasady, ra
 6. Przeprowadź pierwszy cykl posiedzeń rady w nowej strukturze i zapisz decyzje podjęte na właściwym poziomie.
 
 ```text
-governance pack (extract)
-board decisions: baselines, gates, budget over 2 percent, safety evidence acceptance
-regional delegation: sequencing and local resourcing inside baseline
-reporting: one pack, regions as annexes, decision page first
-success metrics: gate evidence complete, milestone adherence, cost variance, defect escapes
-escalation: region to programme within 5 working days on threshold breach
+pakiet ładu zarządczego (wyciąg)
+decyzje rady: linie bazowe, etapy kontrolne, budżet powyżej 2 procent, akceptacja dowodów bezpieczeństwa
+delegowanie regionalne: kolejność prac i lokalne zasoby w granicach linii bazowej
+raportowanie: jeden pakiet, regiony jako załączniki, strona decyzji na początku
+mierniki sukcesu: kompletność dowodów na etapach, realizacja kamieni milowych, odchylenie kosztów, usterki wykryte po przejściu etapu
+eskalacja: region do programu w ciągu 5 dni roboczych po przekroczeniu progu
 ```
 
 Struktura kończy z czterema niezgodnymi dialektami raportowania, czyniąc jeden pakiet językiem rady, a szczegóły regionalne załącznikiem. Limity delegowanych uprawnień chronią szybkość działań regionalnych przy decyzjach o kolejności prac, pozostawiając linie bazowe i akceptację bezpieczeństwa na poziomie programu, gdzie spoczywa odpowiedzialność wobec regulatora. Mierniki sukcesu określone na poziomie rady uniemożliwiają regionowi lokalny sukces kosztem pomijania dowodów, ponieważ kompletność na etapach kontrolnych mierzy się wszędzie identycznie. Zasada eskalacji w ciągu pięciu dni zapewnia narastającym problemom regionalnym terminową ścieżkę w górę.

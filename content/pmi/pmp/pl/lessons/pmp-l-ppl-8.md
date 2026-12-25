@@ -64,12 +64,12 @@ Zaprojektuj strategię komunikacji, pętle informacji zwrotnej i produkty raport
 6. Próbkuj zamykanie pętli na cotygodniowym przeglądzie i publikuj wskaźnik odpowiedzi oraz wszelkie wprowadzone zmiany szablonów.
 
 ```text
-communication matrix (extract)
-union representatives: duty patterns, 4 weeks ahead, formal pack, monthly session, answer in minutes
-depot managers: roster pack, 2 weeks ahead, system plus email, comment in system, answer 2 days
-drivers: personal change notice, 48 hours ahead, text message, short code reply, answer same shift
-steering pack: monthly, fixed template, decisions page first
-loop sample week 6: 94 percent answered within norm
+macierz komunikacji (wyciąg)
+przedstawiciele związku: grafiki dyżurów, 4 tygodnie wcześniej, formalny pakiet, spotkanie co miesiąc, odpowiedź w protokole
+kierownicy zajezdni: pakiet grafików, 2 tygodnie wcześniej, system i e-mail, komentarz w systemie, odpowiedź w 2 dni
+kierowcy: osobiste powiadomienie o zmianie, 48 godzin wcześniej, SMS, krótka odpowiedź kodem, odpowiedź podczas tej samej zmiany
+pakiet dla komitetu sterującego: co miesiąc, stały szablon, strona decyzji na początku
+próba pętli informacji, tydzień 6: 94 procent odpowiedzi w wymaganym czasie
 ```
 
 Macierz zastępuje nieczytany cotygodniowy PDF produktami dopasowanymi czasowo do decyzji dla każdego odbiorcy. Czasy wyprzedzenia wynikają z decyzji, jakie każda grupa musi podjąć, a nie z wygody projektu. Próbka pętli dowodzi, że informacja zwrotna zamyka się w deklarowanych normach, a korekta brzmienia dla maszynistów pokazuje pętlę zmieniającą treść publicznie. Ład zarządczy otrzymuje swój stały miesięczny pakiet, podczas gdy zajezdnie dostają dzienną listę wyjątków, którą faktycznie otworzą.

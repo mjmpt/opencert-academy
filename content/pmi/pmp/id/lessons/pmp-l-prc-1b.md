@@ -65,12 +65,12 @@ Konsolidasikan keenam subrencana proyek museum menjadi satu rencana terintegrasi
 6. Tetapkan tinjauan data bulanan yang membandingkan realisasi terhadap rencana terintegrasi beserta penugasan tindakan varians.
 
 ```text
-integrated plan v3 (extract)
-shell handover: month 14, mounts install pulled to month 13.5, owner build lead
-curator demand: 120 percent of 2 people, gap 0.4 FTE, hire action day 20
-sustainability report month 12: energy model commissioned, delivery month 10
-monthly review: actuals vs plan, variances over 5 percent escalated
-version: integrated plan v3 supersedes subplans v1 to v6 for sponsor use
+Rencana terpadu v3 (kutipan)
+Serah terima gedung: bulan ke-14, pemasangan dudukan dimajukan ke bulan ke-13.5, pemilik adalah pemimpin konstruksi
+Kebutuhan kurator: 120 persen dari 2 orang, kekurangan 0.4 FTE, tindakan perekrutan hari ke-20
+Laporan keberlanjutan bulan ke-12: model energi dipesan, penyerahan bulan ke-10
+Tinjauan bulanan: aktual dibanding rencana, varians di atas 5 persen dieskalasikan
+Versi: rencana terpadu v3 menggantikan subrencana v1 sampai v6 untuk penggunaan sponsor
 ```
 
 Kutipan tersebut menunjukkan integrasi melakukan kerja nyata. Tabrakan tanggal dudukan diselesaikan dalam urutan terkonsolidasi alih-alih meledak pada bulan ketiga belas. Kelebihan beban kurator berubah menjadi tindakan perekrutan bertanggal, bukan kejutan kelelahan kerja. Celah keberlanjutan tertutup dengan menugaskan model energi dua bulan sebelum laporan membutuhkannya, pembeda antara ketergantungan yang ditemukan dini dan ketergantungan yang diderita terlambat.

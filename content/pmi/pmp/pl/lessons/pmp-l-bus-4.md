@@ -64,13 +64,13 @@ Usuń przeszkody automatyzacji laboratorium i przekształć zmaterializowane ryz
 6. Zamykaj problemy wyłącznie na podstawie dowodów ustania wpływu i aktualizuj rejestr ryzyk o rzeczywiste konsekwencje.
 
 ```text
-impediment and issue board (extract)
-P1 environment access 9 days: standard environments pre approved, wait under 1 day
-driver: vendor analyser spec, escalation via account manager, date day 10
-P1 integration engineer leave: borrowed capacity 3 days weekly, cross training started
-issue I-07 consumables: split order placed, second supplier qualifying
-issue I-08 engineer absence: workstream replanned around cover roster
-weekly reassessment: flow impact ranked, 2 interventions replaced
+tablica przeszkód i problemów (wyciąg)
+P1 dostęp do środowiska, 9 dni: środowiska standardowe wstępnie zatwierdzone, oczekiwanie krótsze niż 1 dzień
+przyczyna: specyfikacja analizatora dostawcy; eskalacja przez kierownika konta, dzień 10
+P1 urlop inżyniera integracji: pożyczona wydajność 3 dni tygodniowo, rozpoczęto szkolenie krzyżowe
+problem I-07 materiały eksploatacyjne: złożono zamówienie podzielone, trwa kwalifikacja drugiego dostawcy
+problem I-08 nieobecność inżyniera: przeplanowano prace z uwzględnieniem grafiku zastępstw
+cotygodniowa ponowna ocena: uszeregowano wpływ na przepływ, zastąpiono 2 interwencje
 ```
 
 Tablica pokazuje zarządzanie według wpływu na przepływ zamiast głośności skarg. Reforma środowiska atakuje blokadę mnożnikową zmianą procesu, kończąc doraźny heroizm na pojedynczych wnioskach. Pozycja dostawcy eskaluje poprzez nacisk handlowy z wyznaczoną datą, odpowiadając swojemu typowi zależności. Zmaterializowane ryzyka stają się problemami z obejściami uzgodnionymi przez interesariuszy, którzy muszą z nimi żyć, a zamknięcie czeka na dowody. Cotygodniowa ponowna ocena powstrzymuje nieskuteczne interwencje przed zamianą w stałe rytuały.

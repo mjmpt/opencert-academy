@@ -64,12 +64,12 @@ Określ i zaplanuj zasoby dla migracji emisji nadawcy we wszystkich trzech strum
 6. Uzyskaj pisemne zobowiązania dostępności od kierowników działów dla każdego nazwanego zasobu wewnętrznego.
 
 ```text
-resource plan (extract, month 4 peak)
-studio fit out: 3 engineers demanded weeks 15 to 20
-transmission links: same 3 engineers demanded weeks 15 to 20
-resolution: studio snagging moved weeks 21 to 22, owner programme manager
-archive: 2 specialists contracted month 1, start month 5, successors paired from month 1
-deputy named: transmission commissioning, deputy starts month 2
+plan zasobów (wyciąg, szczyt miesiąc 4)
+wykończenie studia: zapotrzebowanie na 3 inżynierów w tygodniach 15 do 20
+łącza transmisyjne: ci sami 3 inżynierowie potrzebni w tygodniach 15 do 20
+rozwiązanie: usuwanie usterek studia przesunięte na tygodnie 21 do 22, właściciel: kierownik programu
+archiwum: 2 specjalistów zakontraktowanych w miesiącu 1, start w miesiącu 5, następców wdrażano parami od miesiąca 1
+wyznaczono zastępcę: uruchomienie transmisji, zastępca zaczyna w miesiącu 2
 ```
 
 Wyciąg zamienia ukrytą kolizję w datowaną decyzję. Przesunięcie poprawek studyjnych na później chroni kamień milowy transmisji, który niesie konsekwencję regulacyjną. Zakontraktowanie archiwistów na cztery miesiące naprzód honoruje ich okresy wypowiedzenia, podczas gdy łączenie następców w pary od pierwszego miesiąca przenosi odchodzącą wiedzę, zanim ta opuści firmę. Wskazany zastępca kończy pojedynczy punkt awarii, który plan liczbowy etatów by ukrył.

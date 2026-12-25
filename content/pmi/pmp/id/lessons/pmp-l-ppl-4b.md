@@ -65,12 +65,12 @@ Gerakkan program banjir dari opsi yang diperdebatkan menuju satu keputusan desai
 6. Analisis ulang kekuasaan dan kebutuhan pemangku kepentingan di gerbang lalu catat perubahan rencana beserta pemilik dan tanggalnya.
 
 ```text
-alignment table (extract, funding gate)
-option A embankment: flood objective met, habitat rule failed, cost high
-option B cheaper wall: flood objective failed for 2 farm clusters, cost low
-option C shifted alignment: flood objective met, habitat mitigated, cost medium
-promises kept: compensation answers on date, twice
-next: sponsor decision on option C trade off, day 10
+Tabel kompromi (kutipan, gate pendanaan)
+Opsi A tanggul: tujuan pengendalian banjir tercapai, aturan habitat dilanggar, biaya tinggi
+Opsi B dinding lebih murah: tujuan banjir gagal untuk 2 kelompok tani, biaya rendah
+Opsi C perubahan jalur: tujuan banjir tercapai, dampak habitat dikurangi, biaya sedang
+Janji dipenuhi: jawaban kompensasi diberikan tepat waktu, dua kali
+Berikutnya: sponsor memutuskan kompromi opsi C pada hari ke-10
 ```
 
 Tabel tersebut memaksa satu basis bukti bersama masuk ke tiga ruangan, sehingga setiap kelompok bernegosiasi di atas fakta yang sama. Opsi C muncul bukan dari kerasnya persuasi melainkan dari kriteria yang sudah diterima setiap kelompok. Baris janji yang ditepati mengingatkan sponsor mengapa petani dan perusahaan air masih hadir: komitmen kecil ditepati tepat jadwal, yang membeli kredibilitas bagi satu keputusan besar yang penuh perdebatan.

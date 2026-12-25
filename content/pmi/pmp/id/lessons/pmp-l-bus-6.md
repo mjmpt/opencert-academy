@@ -65,12 +65,12 @@ Bangun siklus perbaikan berkelanjutan di keempat puluh kontrak fasilitas.
 6. Rancang ulang atau pensiunkan perbaikan yang gagal verifikasi, serta tinjau kemutakhiran aset setiap tahun.
 
 ```text
-improvement loop register (extract)
-lesson L-118: meetings without actions log lose commitments, 3 contracts affected
-asset update: playbook clause, log within 1 working day, version 4.2
-process fix: quarterly pattern review owner named, template cut to 1 page
-verification sample: 6 new contracts, log compliance 5 of 6, missed actions down 40 percent
-next: promote estimating guide change from pattern P-09
+Register siklus perbaikan (kutipan)
+Pelajaran L-118: rapat tanpa log tindakan membuat komitmen hilang, 3 kontrak terdampak
+Pembaruan aset: klausul playbook, catat dalam 1 hari kerja, versi 4.2
+Perbaikan proses: pemilik tinjauan pola triwulanan ditetapkan, templat dipangkas menjadi 1 halaman
+Sampel verifikasi: 6 kontrak baru, kepatuhan log 5 dari 6, tindakan terlewat turun 40 persen
+Berikutnya: dorong perubahan panduan estimasi dari pola P-09
 ```
 
 Register ini melacak satu pelajaran dari masalah di kontrak menuju aset portofolio hingga perubahan perilaku yang terukur. Agregasi lintas kontrak itulah yang menyingkap pola; tidak ada satu tim pun yang memiliki cukup bukti untuk bertindak sendirian. Bahasa buku panduan berversi membuat pelajaran dapat diwarisi oleh tim yang belum pernah bertemu klien aslinya. Pengambilan sampel verifikasi mencegah pembaruan aset menjadi pajangan rak semata, dan penurunan empat puluh persen memberi kredibilitas bagi siklus untuk mempromosikan pola berikutnya.

@@ -64,12 +64,12 @@ Zidentyfikuj komponenty wartości platformy darowizn i przygotuj dla zarządu ko
 6. Wyznacz comiesięczny przegląd ponownej priorytetyzacji powiązany z dowodami konwersji, zaufania i uzgodnień.
 
 ```text
-value components (extract)
-trust restored: fraud loss rate and chargeback count, owner finance lead
-conversion recovered: checkout completion percent, owner product lead
-recurring giving: new monthly donors per month, owner fundraising lead
-priority 1: fraud fixes, trust value high, unblocks appeal
-priority 2: checkout speed slice, conversion proof in 3 weeks
+składowe wartości (wyciąg)
+przywrócone zaufanie: wskaźnik strat z oszustw i liczba obciążeń zwrotnych, właściciel: kierownik finansów
+odzyskana konwersja: odsetek zakończonych zakupów, właściciel: kierownik produktu
+regularne darowizny: nowi miesięczni darczyńcy w miesiącu, właściciel: kierownik pozyskiwania funduszy
+priorytet 1: poprawki oszustw, duża wartość zaufania, odblokowuje kampanię
+priorytet 2: skrócenie realizacji zakupu, dowód poprawy konwersji za 3 tygodnie
 ```
 
 Ranking zarządu opiera się teraz na posiadanych rezultatach zamiast preferencji prezentacyjnych. Naprawa oszustw prowadzi, ponieważ jej komponent wartości, odbudowane zaufanie, chroni każdą złotówkę lub funta późniejszej zbiórki. Wycinek szybkości płatności jest zwymiarowany tak, aby udowodnić ruch konwersji w ciągu trzech tygodni, zamieniając hipotezę wartości w dowód przed cięższą inwestycją w darowizny cykliczne. Każdy komponent niesie interesariusza, który go oceni, co utrzymuje priorytetyzację uczciwą, gdy opinie się rozchodzą.
