@@ -1,14 +1,30 @@
 ---
 id: itil-l-4.4b
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.4]
 lang: pt-br
 title: "Atividades e métricas da cadeia de valor"
 summary: "Explique métricas da cadeia de valor que provam fluxo, resultado e melhoria."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["ITIL Value System", "value chain activities"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["A shared understanding of how value is defined and delivered", "Measurable performance and informed decision-making"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief Atividades e métricas da cadeia de valor
 Um credor hipotecário mede cada equipe pela produção local: propostas processadas, chamadas atendidas, documentos cobrados. O tempo total da proposta até a oferta ainda se estica para quarenta dias, o retrabalho circula entre equipes e solicitantes abandonam jornadas que descrevem como silenciosas. O líder de qualidade propõe métricas de cadeia que sigam uma proposta de ponta a ponta: tempo de fluxo, correção da primeira vez, atraso de passagem, sucesso do resultado e custo por oferta bem-sucedida, revisados juntos a cada mês.
+:::
 
 ## O que você precisa saber
 
@@ -42,7 +58,6 @@ Um conjunto útil de métricas de cadeia equilibra fluxo, qualidade, resultado, 
 
 Nas opções do exame, escolha o conjunto equilibrado de métricas com responsáveis nomeados em vez do número único impressionante. Resistência à manipulação é uma característica de desenho, não um detalhe posterior.
 
-A verificação precisa de uma observação nova, e não de uma lembrança da mudança recém-feita. Reabra o registro do chamado para o conjunto de métricas da cadeia hipotecária e compare o valor anterior, a ação tomada e o valor posterior nos mesmos campos. Verifique também a persistência, além do resultado imediato: uma configuração salva no lugar errado, uma função concedida ao grupo errado ou um documento vinculado a partir do registro de serviço errado passarão em uma olhada rápida e falharão na próxima auditoria ou no próximo incidente. Olhe também para os vizinhos. Se um registro de fornecedor mudou, confirme que o registro do consumidor do serviço ainda aponta para o contrato vigente. Se um mapa de fluxo de valor mudou, confirme que o responsável e as contagens atuais de etapas ainda correspondem ao quadro da equipe. Se um guia de prática foi atualizado, confirme que o procedimento local aponta para a nova versão e não para uma cópia baixada da qual ninguém é mais responsável. Registre a fonte exata que você consultou, a data e o campo que provou o sucesso, para que um revisor possa repetir a verificação sem pedir que você faça login novamente. Esse hábito transforma uma resposta plausível em evidência, e é a evidência que as opções do exame recompensam quando duas escolhas parecem úteis, mas apenas uma corresponde ao objetivo, ao escopo e à restrição declarados.
 
 ## Como funciona na prática
 
@@ -56,14 +71,14 @@ Construa o conjunto de métricas da cadeia hipotecária e execute a primeira rev
 6. Revise mensalmente e financie a maior correção de atraso de passagem antes de aumentos locais de capacidade.
 
 ```text
-flow time: application to offer elapsed days
-handoff delay: waiting between activities
-first time correctness: pass without return
-outcome cost: total cost per successful offer
-experience: abandonment and silence complaints
+Painel mensal da cadeia de valor do financiamento imobiliário
+- Fluxo: até 15 dias de ponta a ponta e menos de 35% do tempo em espera entre equipes.
+- Qualidade: pelo menos 90% dos pedidos chegam à análise sem precisar de correção.
+- Resultado: custo por proposta concluída, incluindo retrabalho e ligações de acompanhamento.
+- Experiência: desistências e intervalos de mais de 3 dias úteis sem notícias para o solicitante.
 ```
 
-O conjunto de métricas muda a conversa do esforço da equipe para o comportamento da cadeia. Solicitantes vivenciam um único fluxo, então o credor agora gerencia um único fluxo. A maior correção de atraso ganha financiamento à frente de contratação local porque a evidência mostra que a espera, e não o trabalho, domina os quarenta dias. O custo por oferta bem-sucedida impede que retrabalho barato se passe por eficiência.
+Se a análise ficou mais rápida e o prazo total ainda supera 15 dias, consulte os horários de entrada e saída de cada fila. Confira quantas vezes o pedido voltou por falta de documentos e quanto tempo o cliente ficou sem resposta. Inclua o custo dessas ligações no cálculo por proposta concluída para comparar as equipes na mesma base.
 
 | Família de métricas | Pergunta respondida | Sinal hipotecário |
 |---|---|---|
@@ -72,20 +87,29 @@ O conjunto de métricas muda a conversa do esforço da equipe para o comportamen
 | Resultado e custo | O que tem sucesso a que custo? | Custo por oferta bem-sucedida |
 | Experiência | Como isso parece? | Abandono e reclamações de silêncio |
 
-## Armadilhas comuns
 
+:::predict Antes de conferir: quatro novos analistas reduzem a análise de crédito de dois dias para um, mas o prazo total da hipoteca cai só de 40 para 39 dias. Qual medida teria evitado financiar o gargalo errado?
+**Tempo de fluxo de ponta a ponta, decomposto por espera em passagens e taxa de retrabalho.** Mais de 30 dias estavam em filas e devoluções de pedidos incompletos. Acelerar uma etapa local de dois dias quase não muda a espera de 40 dias do consumidor.
+:::
+
+:::warning Armadilhas comuns
 - **Somar tempos locais de processamento.** Filas entre atividades desaparecem dessa aritmética.
 - **Comemorar apenas a vazão.** Mover itens lateralmente ainda pode privar o resultado.
 - **Usar uma única métrica de manchete.** Medidas únicas convidam à manipulação e escondem perda de qualidade.
 - **Revisar métricas sem responsáveis.** Variação sem dono se torna comentário mensal.
 - **Ignorar o abandono.** Solicitantes votam sobre a experiência antes que os gerentes leiam pesquisas.
 
-## Foco do exame
 
+
+:::
+
+
+:::exam-lens ITIL Foundation (Version 5), objetivo itil-4.4
 - Meça tempo de fluxo, atraso de passagem e correção da primeira vez juntos.
 - Combine vazão com resultado e custo por resultado bem-sucedido.
 - Equilibre fluxo, qualidade, custo e experiência com responsáveis nomeados por métrica.
 - Financie o maior atraso da cadeia antes de adicionar capacidade local.
+:::
 
 ## Resumo
 
@@ -95,4 +119,3 @@ O conjunto de métricas muda a conversa do esforço da equipe para o comportamen
 - **Árvores de métricas conectam medidas da equipe a resultados**: Métricas individuais de atividade enganam quando flutuam livres de resultados.
 - **Revise métricas em pares, nunca sozinhas**: Revisão em pares evita as distorções clássicas.
 - **Conjuntos de métricas precisam de equilíbrio e responsáveis**: Um conjunto útil de métricas de cadeia equilibra fluxo, qualidade, resultado, custo e experiência, com um responsável por métrica e um ritmo de revisão que age sobre a evidência.
-- Feche o chamado somente quando uma nova verificação corresponde ao objetivo e a evidência está escrita no registro.

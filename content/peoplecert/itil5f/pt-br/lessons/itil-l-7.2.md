@@ -1,14 +1,30 @@
 ---
 id: itil-l-7.2
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-7.2]
 lang: pt-br
 title: "ITIL com PRINCE2 e gerenciamento de projetos"
 summary: "Explique por que o gerenciamento de projetos importa no ITIL e como o PRINCE2 complementa o ciclo de vida de produto e serviço."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["works alongside frameworks such as PRINCE2", "governance, project management, and delivery frameworks", "What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (ITIL)"
+    checked: 2026-12-12
+    expect: ["product and service lifecycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief ITIL com PRINCE2 e gerenciamento de projetos
 Um conselho financia uma atualização de gerenciamento de casos como um projeto de nove meses com escopo fixo e um portão de estágio na entrada em produção. Três meses após o lançamento, a equipe de serviço descobre que os novos fluxos de trabalho conflitam com as escalas de pessoal, o treinamento foi pulado para equilibrar o orçamento e o caso de benefícios pressupunha eficiências que ninguém mede. O projeto entregou suas saídas no prazo. O serviço nunca ganhou o resultado. A revisão que se segue coloca disciplina de projeto e gerenciamento de serviços em um único ciclo de vida: projetos criam ou mudam serviços, e o gerenciamento de serviços prova se a mudança entregou valor.
+:::
 
 ## O que você precisa saber
 
@@ -36,7 +52,6 @@ Governança compartilhada impede que os mundos de projeto e de serviço otimizem
 
 Prefira opções que conectem a governança do projeto a resultados do serviço, prontidão operacional e revisão de benefícios pós-projeto.
 
-A verificação precisa de uma observação nova, e não de uma lembrança da mudança recém-feita. Reabra o registro do chamado para a atualização de gerenciamento de casos do conselho e compare o valor anterior, a ação tomada e o valor posterior nos mesmos campos. Verifique também a persistência, além do resultado imediato: uma configuração salva no lugar errado, uma função concedida ao grupo errado ou um documento vinculado a partir do registro de serviço errado passarão em uma olhada rápida e falharão na próxima auditoria ou no próximo incidente. Olhe também para os vizinhos. Se um registro de fornecedor mudou, confirme que o registro do consumidor do serviço ainda aponta para o contrato vigente. Se um mapa de fluxo de valor mudou, confirme que o responsável e as contagens atuais de etapas ainda correspondem ao quadro da equipe. Se um guia de prática foi atualizado, confirme que o procedimento local aponta para a nova versão e não para uma cópia baixada da qual ninguém é mais responsável. Registre a fonte exata que você consultou, a data e o campo que provou o sucesso, para que um revisor possa repetir a verificação sem pedir que você faça login novamente. Esse hábito transforma uma resposta plausível em evidência, e é a evidência que as opções do exame recompensam quando duas escolhas parecem úteis, mas apenas uma corresponde ao objetivo, ao escopo e à restrição declarados.
 
 ## Como funciona na prática
 
@@ -50,14 +65,15 @@ Una um projeto no estilo PRINCE2 à transferência para o serviço e à revisão
 6. Alimente lições operacionais no próximo briefing de projeto por meio da melhoria contínua.
 
 ```text
-business case: service outcomes and measures
-stage gate evidence: readiness, training, support
-tolerances: cost, time, scope, quality bounds
-closing: products and risks to service owner
-benefits review: baseline versus live outcomes
+Governança conjunta de PRINCE2 e ITIL na atualização do sistema de gestão de casos
+- Justificativa: medir tempo e custo atuais por caso e relacionar o projeto aos resultados do serviço em produção.
+- Etapas: exigir treinamento, procedimentos de suporte e compatibilidade com a escala dos turnos.
+- Tolerâncias: escalar exceções de custo, prazo ou escopo antes de cortar recursos necessários à operação.
+- Encerramento: entregar formalmente serviço, registro de riscos abertos e plano de revisão de benefícios ao responsável pelo serviço.
+- Benefícios: comparar os resultados com a linha de base após 90 e 180 dias e encaminhar as lições à melhoria contínua.
 ```
 
-O padrão do exame é trabalho de emenda. O PRINCE2 controla o esforço delimitado do projeto com estágios, tolerâncias e papéis responsáveis. O ITIL assegura que o serviço alterado entre em um ciclo de vida gerenciado, com propriedade, medidas e melhoria. Respostas que param na entrada em produção perdem o ponto da combinação, porque o valor aparece somente quando as operações executam a mudança e a evidência de benefícios confirma o caso.
+Se o projeto ultrapassar uma tolerância, apresente ao responsável pela decisão o impacto de cortar o treinamento antes de alterar o plano. Na entrega, confirme que a equipe de plantão sabe executar o procedimento. Nas revisões de 90 e 180 dias, compare o tempo e o custo por caso com a situação inicial. O responsável pelo serviço acompanha os riscos restantes mesmo depois de dissolvida a equipe do projeto.
 
 | Preocupação | Tratamento PRINCE2 | Tratamento no ciclo de vida ITIL |
 |---|---|---|
@@ -65,26 +81,30 @@ O padrão do exame é trabalho de emenda. O PRINCE2 controla o esforço delimita
 | Entregar a mudança | Planos de estágio e controle de exceções | Atividades de desenhar, construir e fazer a transição |
 | Provar valor | Relatório de encerramento e lições | Operar, medir resultados, melhorar continuamente |
 
-## Armadilhas comuns
 
+:::predict Antes de conferir: um projeto PRINCE2 entrega uma plataforma de folha de pagamento duas semanas antes e 5% abaixo do orçamento, mas corta treinamento do service desk e testes de reversão. O valor total já foi realizado no encerramento do projeto?
+**Não.** Entregar saídas no prazo e no orçamento comprova execução do projeto, não valor do serviço. O responsável pelo serviço deve aceitar a prontidão operacional, e uma revisão de benefícios após o lançamento deve comparar resultados ao valor inicial.
+:::
+
+:::warning Armadilhas comuns
 - **Declarar vitória na entrada em produção.** Prontidão de transferência e benefícios decidem o sucesso real.
 - **Escopo fixo com necessidades de serviço em mudança.** Evidência de estágio deve testar resultados, e não apenas saídas.
 - **Pular a prontidão operacional.** Treinamento, suporte e runbooks também são produtos do projeto.
 - **Perder a linha de base.** Revisões de benefícios precisam das medidas anteriores registradas no início.
 - **Executar a governança de projeto e de serviço separadamente.** Uma única lógica de investimento cobre construir e executar.
+:::
 
-## Foco do exame
 
+:::exam-lens ITIL Foundation (Version 5), objetivo itil-7.2
 - Explique por que o gerenciamento de projetos é necessário dentro do trabalho de ciclo de vida ITIL.
 - Descreva o controle PRINCE2 por estágios, tolerâncias, papéis e tratamento de exceções.
 - Complete a história além do encerramento: transferência para a propriedade do serviço e revisão de benefícios.
 - Conecte a governança do projeto a resultados do serviço e lições de melhoria contínua.
+:::
 
 ## Resumo
 
-- A atualização de gerenciamento de casos do conselho: comece pelo resultado declarado, nomeie o responsável e verifique o registro que prova o resultado.
 - **Projetos são como muitas mudanças são entregues**: O gerenciamento de projetos importa no ITIL porque produtos e serviços novos ou alterados raramente chegam apenas pela operação de rotina.
 - **PRINCE2 traz estágios controlados e responsabilidade**: O PRINCE2 fornece um método estruturado de projeto: temas definidos como organização, planos, risco e progresso, processos desde a inicialização até o encerramento de um projeto e governança por exceção dentro de tolerâncias acordadas.
 - **Projetos terminam na transferência, serviços provam o valor**: A complementaridade está na transferência.
 - **Governança conecta decisões de projeto e de serviço**: Governança compartilhada impede que os mundos de projeto e de serviço otimizem um contra o outro.
-- Feche o chamado somente quando uma nova verificação corresponde ao objetivo e a evidência está escrita no registro.

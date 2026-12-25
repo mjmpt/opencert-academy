@@ -1,14 +1,30 @@
 ---
 id: itil-l-4.4
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.4]
 lang: pt-br
 title: "Termos e atividades da cadeia de valor"
 summary: "Explique termos da cadeia de valor e as atividades que transformam demanda em valor."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["ITIL Value System", "value chain activities"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The ITIL Value System and its role in translating opportunity and demand into value", "The four dimensions shaping digital product and service management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief Termos e atividades da cadeia de valor
 Uma rede de encomendas perde capacidade à noite porque as promessas aos clientes crescem mais rápido do que a triagem, o transporte e o planejamento de entregas. Equipes de vendas prometem atualizações para o dia seguinte, depósitos absorvem exceções informalmente e o financeiro não consegue ver onde a margem vaza. O diretor de operações pede uma linguagem de cadeia de valor que mapeie entradas de demanda, atividades de transformação, saídas e retorno em um único fluxo, para que decisões de capacidade deixem de ser argumentos entre departamentos com números parciais.
+:::
 
 ## O que você precisa saber
 
@@ -36,7 +52,6 @@ Um fluxo de valor é um caminho de ponta a ponta pelas atividades da cadeia para
 
 Associe o nível da pergunta ao nível da resposta. Questões de coerência do sistema precisam de respostas de cadeia. Questões de fluxo e atraso precisam de respostas de fluxo.
 
-A verificação precisa de uma observação nova, e não de uma lembrança da mudança recém-feita. Reabra o registro do chamado para o mapa da cadeia de valor de encomendas e compare o valor anterior, a ação tomada e o valor posterior nos mesmos campos. Verifique também a persistência, além do resultado imediato: uma configuração salva no lugar errado, uma função concedida ao grupo errado ou um documento vinculado a partir do registro de serviço errado passarão em uma olhada rápida e falharão na próxima auditoria ou no próximo incidente. Olhe também para os vizinhos. Se um registro de fornecedor mudou, confirme que o registro do consumidor do serviço ainda aponta para o contrato vigente. Se um mapa de fluxo de valor mudou, confirme que o responsável e as contagens atuais de etapas ainda correspondem ao quadro da equipe. Se um guia de prática foi atualizado, confirme que o procedimento local aponta para a nova versão e não para uma cópia baixada da qual ninguém é mais responsável. Registre a fonte exata que você consultou, a data e o campo que provou o sucesso, para que um revisor possa repetir a verificação sem pedir que você faça login novamente. Esse hábito transforma uma resposta plausível em evidência, e é a evidência que as opções do exame recompensam quando duas escolhas parecem úteis, mas apenas uma corresponde ao objetivo, ao escopo e à restrição declarados.
 
 ## Como funciona na prática
 
@@ -50,14 +65,15 @@ Mapeie o fluxo de demanda de encomendas como uma cadeia de valor com entradas, a
 6. Publique o mapa da cadeia e revise-o sempre que as promessas de vendas mudarem materialmente.
 
 ```text
-inputs: demand, capacity, partner and resource contributions
-activities: engage, design, obtain/build, deliver/support, improve
-outputs: delivered outcome, experience, feedback
-weak handoff: evening promise to depot capacity
-proof: flow time and exception cost by segment
+Auditoria da passagem entre etapas na entrega de encomendas
+- Entrada: vendas de entrega prioritária à noite por região postal.
+- Ponto fraco: a promessa comercial em Engajar excede a capacidade de triagem do depósito em Entregar.
+- Custo oculto: horas extras informais à noite e remanejamento manual de entregadores.
+- Correção: consultar a capacidade atual do centro antes de confirmar o horário limite.
+- Retorno: enviar a taxa real de pontualidade e o custo das exceções a Engajar e Planejar toda semana.
 ```
 
-O mapa substitui argumento departamental por evidência de fluxo. As promessas de vendas agora encontram fatos de capacidade na passagem onde a margem vazava. O trabalho informal de exceções se torna custo visível, o que permite ao diretor financiar capacidade de triagem ou apertar promessas de olhos abertos. O retorno dos resultados entregues volta à qualidade do engajamento.
+Se o depósito já atingiu o limite de triagem, a equipe comercial deve oferecer outro horário antes que o cliente pague pela prioridade. Confira o que ocorreu nas entregas da semana. Uma taxa alta de pontualidade pode esconder horas extras e desvios de rota que inviabilizam a promessa na semana seguinte.
 
 | Elemento da cadeia | Exemplo de encomenda | Teste de gerenciamento |
 |---|---|---|
@@ -66,20 +82,29 @@ O mapa substitui argumento departamental por evidência de fluxo. As promessas d
 | Saída | Encomenda entregue no prazo | Prova de resultado e experiência |
 | Retorno | Reclamações e exceções | O aprendizado entra no próximo ciclo |
 
-## Armadilhas comuns
 
+:::predict Antes de conferir: scanners 25% mais rápidos no centro de triagem não melhoram entregas no prazo porque vendas continua excedendo a capacidade das vans após as 18h. Por que a melhoria local falhou?
+**Otimizar uma atividade isolada não corrige um gargalo ou uma passagem quebrada a jusante.** Avalie mudanças da cadeia pelo resultado de ponta a ponta e pelo impacto nas etapas seguintes, e não pela velocidade de um departamento.
+:::
+
+:::warning Armadilhas comuns
 - **Mapear departamentos em vez de fluxo.** Caixas organizacionais escondem as passagens onde o valor realmente vaza.
 - **Ignorar trabalho informal.** Tratamento oculto de exceções subestima o custo real da atividade.
 - **Otimizar um elo isoladamente.** Velocidade local pode deixar faminta ou inundar a próxima atividade.
 - **Confundir cadeia com fluxo.** A cadeia é o sistema; um fluxo é um caminho de demanda por ela.
 - **Pular saídas de retorno.** A experiência de entrega precisa reentrar nas decisões de engajamento e desenho.
 
-## Foco do exame
 
+
+:::
+
+
+:::exam-lens ITIL Foundation (Version 5), objetivo itil-4.4
 - Rastreie a demanda por entradas, atividades, saídas e retorno de ponta a ponta.
 - Julgue cada atividade pela qualidade de sua passagem para a próxima atividade.
 - Distinga respostas de cadeia no nível do sistema de respostas de fluxo no nível de fluxo.
 - Precifique o trabalho compensatório informal como parte da cadeia.
+:::
 
 ## Resumo
 
@@ -88,4 +113,3 @@ O mapa substitui argumento departamental por evidência de fluxo. As promessas d
 - **Atividades são conectadas, não isoladas**: As atividades da cadeia dependem umas das outras por meio de informação e tempo.
 - **Cada atividade da cadeia precisa de critérios de entrada e saída**: A cadeia de valor funciona quando cada atividade sabe como é uma boa entrada e que saída deve à próxima atividade.
 - **Fluxos de valor correm dentro da cadeia**: Um fluxo de valor é um caminho de ponta a ponta pelas atividades da cadeia para um tipo particular de demanda.
-- Feche o chamado somente quando uma nova verificação corresponde ao objetivo e a evidência está escrita no registro.

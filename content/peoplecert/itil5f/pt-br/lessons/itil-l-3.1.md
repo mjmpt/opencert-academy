@@ -1,14 +1,30 @@
 ---
 id: itil-l-3.1
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-3.1]
 lang: pt-br
 title: "O ciclo de vida de produto e serviço"
 summary: "Explique o ciclo de vida, seus estágios e seu uso iterativo em decisões de gerenciamento."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["The product and service lifecycle", "operation, delivery and support"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief Revisão do ciclo de vida da plataforma de transporte
 Uma autoridade de transporte opera um serviço de informação ao passageiro que começou como um piloto em uma única cidade. Cinco anos depois, horários, alertas, links de bilhetagem e orientações de acessibilidade chegam de fornecedores diferentes, e nenhuma equipe consegue dizer qual estágio da vida do serviço vem a seguir. Uma grande mudança de horários força lançamentos semanais, mas incidentes graves ainda esperam um ciclo trimestral de planejamento. O responsável pelo serviço precisa mostrar o ciclo de vida completo, explicar onde a iteração acontece dentro dele e parar de tratar cada lançamento como reinício ou como crise.
+:::
 
 ## O que você precisa saber
 
@@ -36,7 +52,6 @@ Serviços órfãos aparecem quando equipes de construção se dissolvem no lanç
 
 Pergunte qual estágio é dono da decisão atual e qual registro prova que a oferta pertence ali. Evidência de estágio ausente geralmente significa que responsabilidade, e não esforço, é a lacuna real.
 
-A verificação precisa de uma observação nova, e não de uma lembrança da mudança recém-feita. Reabra o registro do chamado para o mapa de ciclo de vida da informação ao passageiro e compare o valor anterior, a ação tomada e o valor posterior nos mesmos campos. Verifique também a persistência, além do resultado imediato: uma configuração salva no lugar errado, uma função concedida ao grupo errado ou um documento vinculado a partir do registro de serviço errado passarão em uma olhada rápida e falharão na próxima auditoria ou no próximo incidente. Olhe também para os vizinhos. Se um registro de fornecedor mudou, confirme que o registro do consumidor do serviço ainda aponta para o contrato vigente. Se um mapa de fluxo de valor mudou, confirme que o responsável e as contagens atuais de etapas ainda correspondem ao quadro da equipe. Se um guia de prática foi atualizado, confirme que o procedimento local aponta para a nova versão e não para uma cópia baixada da qual ninguém é mais responsável. Registre a fonte exata que você consultou, a data e o campo que provou o sucesso, para que um revisor possa repetir a verificação sem pedir que você faça login novamente. Esse hábito transforma uma resposta plausível em evidência, e é a evidência que as opções do exame recompensam quando duas escolhas parecem úteis, mas apenas uma corresponde ao objetivo, ao escopo e à restrição declarados.
 
 ## Como funciona na prática
 
@@ -50,14 +65,15 @@ Mapeie o serviço de informação ao passageiro em seu ciclo de vida e defina re
 6. Publique o mapa de ciclo de vida no registro do serviço e revise-o em cada reunião trimestral de planejamento.
 
 ```text
-stages: discover, design, acquire/build, transition, operate/deliver/support, improve, retire
-weekly loop: data check, small release, notice, watch
-slow loop: accessibility, supplier terms, assurance
-retire candidates: duplicate alert channels
-owner: passenger information service owner
+Governança do ciclo de vida da plataforma de transporte
+- Responsável pelo serviço de informação aos passageiros: responde pelo resultado entre fornecedores.
+- Ciclo semanal: horários -> validação automática do esquema e da reversão -> transição -> produção.
+- Mudanças maiores: alterações de acessibilidade ou contrato voltam à descoberta e ao desenho antes da avaliação completa.
+- Retorno quinzenal: levar temas do suporte e registros de alertas perdidos ao backlog de desenho.
+- Retirada: avisar os usuários e desativar o envio duplicado de SMS legado no 3º trimestre.
 ```
 
-O mapa encerra o hábito de reinício. A mudança semanal se torna uma iteração planejada dentro da operação em vez de uma crise trimestral. Decisões lentas mantêm seu caminho de garantia. A responsabilidade por estágio sobrevive a mudanças de fornecedor porque o registro, e não a memória pessoal, carrega o histórico da oferta.
+Uma atualização de horários pode seguir o ciclo semanal quando o arquivo passa na validação e a equipe consegue voltar à versão anterior. Já a troca de fornecedor altera responsabilidades e exige nova avaliação. Registre quem avisou os passageiros antes de retirar o SMS antigo e verifique se os alertas continuam chegando pelo canal escolhido.
 
 | Estágio do ciclo de vida | Decisão típica | Evidência necessária |
 |---|---|---|
@@ -66,20 +82,142 @@ O mapa encerra o hábito de reinício. A mudança semanal se torna uma iteraçã
 | Transição | Publicação em uso real | Prontidão e plano de reversão |
 | Operar e dar suporte | Executar e melhorar | Medidas de resultado e experiência |
 
-## Armadilhas comuns
 
+
+## Percurso visual do ciclo de vida
+
+```oca-walkthrough
+{
+  "id": "itil-l-3-1-lifecycle-flow",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Product and Service Lifecycle",
+  "title": "Estágios iterativos no ciclo de vida de produto e serviço",
+  "caption": "Os estágios se sobrepõem e se repetem conforme retorno operacional e risco, em vez de ocorrerem uma única vez numa linha rígida.",
+  "trademark": "Esquema ilustrativo de gerenciamento de serviços. ITIL é marca registrada da PeopleCert. OpenCert Academy não é afiliada nem endossada pela PeopleCert.",
+  "nodes": [
+    {
+      "id": "disc",
+      "role": "Etapa 1",
+      "label": "Descobrir e desenhar"
+    },
+    {
+      "id": "build",
+      "role": "Etapa 2",
+      "label": "Adquirir e construir"
+    },
+    {
+      "id": "trans",
+      "role": "Etapa 3",
+      "label": "Fazer a transição"
+    },
+    {
+      "id": "ops",
+      "role": "Etapa 4",
+      "label": "Operar, entregar e apoiar"
+    },
+    {
+      "id": "ret",
+      "role": "Etapa 5",
+      "label": "Melhorar ou encerrar"
+    }
+  ],
+  "edges": [
+    {
+      "from": "disc",
+      "to": "build",
+      "label": "escopo validado"
+    },
+    {
+      "from": "build",
+      "to": "trans",
+      "label": "versão operável"
+    },
+    {
+      "from": "trans",
+      "to": "ops",
+      "label": "prontidão aprovada"
+    },
+    {
+      "from": "ops",
+      "to": "ret",
+      "label": "evidência em uso"
+    }
+  ],
+  "steps": [
+    {
+      "label": "Descobrir demanda real e definir restrições",
+      "note": "Use retorno de passageiros, acessibilidade e obrigações legais para definir o resultado e o escopo.",
+      "activeNodes": [
+        "disc"
+      ],
+      "states": {
+        "disc": "Demand & design set"
+      },
+      "badge": "Decisão baseada em necessidade validada"
+    },
+    {
+      "label": "Adquirir ou construir incrementos operáveis",
+      "note": "Inclua monitoramento, suporte e capacidade de mudança junto com as funções.",
+      "activeNodes": [
+        "disc",
+        "build"
+      ],
+      "activeEdge": "disc->build",
+      "states": {
+        "build": "Increment built"
+      },
+      "badge": "A construção considera operação futura"
+    },
+    {
+      "label": "Fazer transição segura para o uso real",
+      "note": "Verifique dados, treinamento, suporte e recuperação antes da implantação.",
+      "activeNodes": [
+        "build",
+        "trans",
+        "ops"
+      ],
+      "activeEdge": "trans->ops",
+      "states": {
+        "trans": "Gate passed",
+        "ops": "Live service"
+      },
+      "badge": "Prontidão reduz risco de lançamento"
+    },
+    {
+      "label": "Usar retorno ao vivo para iterar ou encerrar canais duplicados",
+      "note": "Compare resultado, custo e risco. Ajuste ciclos curtos quando forem adequados ou encerre ofertas sem valor.",
+      "activeNodes": [
+        "ops",
+        "ret"
+      ],
+      "activeEdge": "ops->ret",
+      "states": {
+        "ret": "Iterate or retire"
+      },
+      "badge": "Evidência operacional orienta o próximo ciclo"
+    }
+  ]
+}
+```
+
+:::predict Antes de conferir: um gerente obriga cada atualização semanal dos horários de ônibus a passar pelo mesmo conselho de oito semanas usado para substituir um fornecedor de bilhetagem multimilionário. Qual princípio do ciclo de vida está sendo violado?
+**A cadência deve se ajustar ao risco e ao retorno.** Iterar em ciclos curtos é adequado para mudanças reversíveis e frequentes. Mudanças de maior risco precisam de garantia proporcional.
+:::
+
+:::warning Armadilhas comuns
 - **Tratar o ciclo de vida como uma esteira de mão única.** O retorno legitimamente devolve trabalho para estágios anteriores.
 - **Iterar tudo na mesma velocidade.** Mudanças de alto risco precisam de garantia mais completa do que correções de dados de horários.
 - **Dissolver a responsabilidade no lançamento.** Operadores herdam custo e risco que construtores devem ajudar a prevenir.
 - **Ignorar o encerramento.** Canais duplicados consomem dinheiro e confundem usuários até que alguém os encerre.
 - **Confundir datas de projeto com estágios.** Um marco de calendário não prova prontidão de ciclo de vida.
+:::
 
-## Foco do exame
-
+:::exam-lens ITIL Foundation (Version 5), objetivo itil-3.1
 - Localize o estágio da oferta antes de julgar qual decisão ou medida se encaixa.
 - Adeque a velocidade de iteração à frequência do retorno e ao custo de reversão.
 - Mantenha responsabilidade e critérios de encerramento ligados em todos os estágios.
 - Rejeite descrições de ciclo de vida de passagem única nas opções do cenário.
+:::
 
 ## Resumo
 
@@ -88,4 +226,3 @@ O mapa encerra o hábito de reinício. A mudança semanal se torna uma iteraçã
 - **A iteração acontece dentro do ciclo de vida**: Iteração significa repetir o trabalho de estágios em ciclos curtos usando retorno, em vez de concluir cada estágio uma vez em uma longa sequência.
 - **A responsabilidade pelo ciclo de vida sobrevive ao fim dos projetos**: Projetos terminam; produtos e serviços persistem.
 - **O ciclo de vida evita responsabilidade órfã**: Serviços órfãos aparecem quando equipes de construção se dissolvem no lançamento e operadores herdam escolhas não documentadas.
-- Feche o chamado somente quando uma nova verificação corresponde ao objetivo e a evidência está escrita no registro.

@@ -1,14 +1,30 @@
 ---
 id: itil-l-2.2
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-2.2]
 lang: pt-br
 title: "Fatores internos e externos entre as dimensões"
 summary: "Analise fatores internos e externos que influenciam as quatro dimensões."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["four dimensions", "Organizations and People"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["Alignment between governance, practices and continual improvement", "Holistic thinking across people, technology and partners"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief Planejamento de suporte bancário à noite
 Um banco regional planeja suporte noturno para pequenas empresas bancárias depois que um concorrente lança integração rápida. Internamente, o banco enfrenta falta de pessoal, verificações de identidade legadas e uma política de risco escrita para horários de agência. Externamente, mudanças regulatórias chegam às pequenas empresas, um fornecedor-chave de software eleva preços e os clientes esperam jornadas pensadas primeiro para celular. O líder de planejamento precisa separar o que o banco controla do que pressiona o banco e depois mostrar como cada fator incide sobre pessoas, processos, tecnologia e parceiros antes que o dinheiro seja comprometido.
+:::
 
 ## O que você precisa saber
 
@@ -36,7 +52,6 @@ Todo fator significativo influencia pelo menos uma dimensão e frequentemente v�
 
 Em cenários de exame, escolha a resposta que mapeia fator para dimensão para decisão. Declarações genéricas de conscientização pontuam pouco frente a opções que mudam pessoal, processo, tecnologia ou arranjos de parceiros.
 
-A verificação precisa de uma observação nova, e não de uma lembrança da mudança recém-feita. Reabra o registro do chamado para o mapa de fatores do suporte noturno e compare o valor anterior, a ação tomada e o valor posterior nos mesmos campos. Verifique também a persistência, além do resultado imediato: uma configuração salva no lugar errado, uma função concedida ao grupo errado ou um documento vinculado a partir do registro de serviço errado passarão em uma olhada rápida e falharão na próxima auditoria ou no próximo incidente. Olhe também para os vizinhos. Se um registro de fornecedor mudou, confirme que o registro do consumidor do serviço ainda aponta para o contrato vigente. Se um mapa de fluxo de valor mudou, confirme que o responsável e as contagens atuais de etapas ainda correspondem ao quadro da equipe. Se um guia de prática foi atualizado, confirme que o procedimento local aponta para a nova versão e não para uma cópia baixada da qual ninguém é mais responsável. Registre a fonte exata que você consultou, a data e o campo que provou o sucesso, para que um revisor possa repetir a verificação sem pedir que você faça login novamente. Esse hábito transforma uma resposta plausível em evidência, e é a evidência que as opções do exame recompensam quando duas escolhas parecem úteis, mas apenas uma corresponde ao objetivo, ao escopo e à restrição declarados.
 
 ## Como funciona na prática
 
@@ -50,14 +65,13 @@ Construa o mapa de fatores para a decisão de suporte noturno e transforme-o em 
 6. Revise o mapa trimestralmente para que nova pressão externa entre no planejamento antes de se tornar um incidente.
 
 ```text
-internal: staffing gaps, legacy checks, policy hours
-internal owners: operations, risk, technology leads
-external: competitor launch, supplier price rise, regulation
-responses: hiring plan, process redesign, partner terms
-review: quarterly factor and dimension check
+Registro de fatores para atendimento bancário à noite
+- Internos: Operações cobre os turnos, Tecnologia revê a identificação no sistema legado e Riscos define o horário permitido.
+- Externos: Jurídico revê a norma no 3º trimestre. O gestor do fornecedor avalia o reajuste de 18% a 120 dias da renovação.
+- Decisão: só marcar a estreia quando houver verba para as respostas internas nas quatro dimensões.
 ```
 
-O mapa transforma ansiedade em respostas com responsáveis. A pressão externa permanece visível sem fingir que o banco a controla. Responsáveis internos recebem ações financiadas ligadas às dimensões, que é exatamente a análise que um cenário de exame recompensa quando pergunta o que fazer em seguida.
+O banco controla a escala de plantão, mas não decide quando o regulador vai publicar uma norma. Por isso, o líder de Operações pode reservar pessoal agora, enquanto o Jurídico acompanha a consulta externa. Antes de anunciar a data, confira no orçamento se há recursos para cumprir as medidas que cabem ao banco.
 
 | Fator | Origem | Pressão sobre a dimensão |
 |---|---|---|
@@ -66,20 +80,29 @@ O mapa transforma ansiedade em respostas com responsáveis. A pressão externa p
 | Lançamento de concorrente | Externo | Fluxos de valor e expectativas dos clientes |
 | Aumento de preço do fornecedor | Externo | Parceiros e fornecedores |
 
-## Armadilhas comuns
 
+:::predict Antes de conferir: o gerente afirma que a política interna de risco, escrita para o horário das agências, é uma restrição externa que o banco não pode mudar. Como classificar a política?
+**Como fator interno.** A política foi definida dentro do banco. A regulação que ela atende pode ser externa, mas a política e o processo de resposta têm responsáveis internos.
+:::
+
+:::warning Armadilhas comuns
 - **Chamar tudo de externo.** Política interna e escolhas legadas têm responsáveis que podem agir.
 - **Chamar a regulação de interna.** O banco responde à regulação; ele não a escreve.
 - **Listar fatores sem dimensão.** Pressão não mapeada produz comentário, e não decisões.
 - **Culpar fornecedores por efeitos internos.** Preço é externo, enquanto o redesenho de aprovações é trabalho interno.
 - **Congelar o mapa no planejamento.** Fatores externos se movem, então o registro precisa de um ritmo de revisão.
+:::
 
-## Foco do exame
+### Atualizar o mapa antes que a pressão vire incidente
 
+O registro ambiental deve conectar cada fator à dimensão afetada, a um responsável interno, a uma fonte verificável e a um gatilho de revisão. Por exemplo, uma carta de aumento de preço do fornecedor é uma evidência externa; o responsável de compras pode negociar o prazo, testar uma alternativa ou atualizar a previsão de custo. Uma mudança regulatória também permanece externa, enquanto atualizar a política e treinar a equipe são respostas internas. Reavalie esses sinais em um ritmo definido e quando o gatilho ocorrer, para que o planejamento noturno incorpore novas restrições antes de comprometer verba ou data de lançamento.
+
+:::exam-lens ITIL Foundation (Version 5), objetivo itil-2.2
 - Classifique cada fator como interno ou externo por quem pode mudá-lo.
 - Mapeie cada fator para a dimensão que ele pressiona e o resultado em risco.
 - Responda à pressão externa com respostas internas com responsáveis e contingências.
 - Atualize o mapa de fatores em um ritmo, e não apenas após incidentes.
+:::
 
 ## Resumo
 
@@ -88,4 +111,3 @@ O mapa transforma ansiedade em respostas com responsáveis. A pressão externa p
 - **Fatores externos pressionam de fora**: Fatores externos incluem regulação, concorrência de mercado, preços de fornecedores, expectativas dos clientes, condições econômicas e mudanças tecnológicas mais amplas.
 - **Monitoramento ambiental é um hábito recorrente**: Fatores internos e externos mudam continuamente, então um workshop único de PESTLE fica desatualizado rapidamente.
 - **Fatores incidem sobre dimensões, não no abstrato**: Todo fator significativo influencia pelo menos uma dimensão e frequentemente várias.
-- Feche o chamado somente quando uma nova verificação corresponde ao objetivo e a evidência está escrita no registro.

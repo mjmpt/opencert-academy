@@ -1,14 +1,30 @@
 ---
 id: itil-l-4.6
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.6]
 lang: pt-br
 title: "O modelo de melhoria contínua"
 summary: "Explique o modelo de melhoria contínua e seu papel no sistema de valor."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["continual improvement model's step-by-step approach", "Continual improvement"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["Alignment between governance, practices and continual improvement", "Holistic thinking across people, technology and partners"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief O modelo de melhoria contínua
 Um varejista de telecomunicações melhora serviços por meio de explosões anuais de projetos. As equipes corrigem a reclamação mais alta, comemoram um lançamento e depois veem a mesma falha retornar após seis meses porque medidas, responsáveis e revisões de acompanhamento nunca foram definidos. O diretor de serviços quer melhoria contínua como um componente permanente do sistema, com um modelo que comece da visão e da realidade atual, defina o estado-alvo, planeje ações, execute-as e verifique resultados em um ciclo que nunca declara o trabalho terminado.
+:::
 
 ## O que você precisa saber
 
@@ -36,7 +52,6 @@ Após o estado-alvo, o planejamento de melhoria seleciona ações priorizadas co
 
 Escolha evidência de fechamento do ciclo em vez de anúncios de lançamento. Uma medida verificada movendo-se em direção ao alvo é melhoria. Um projeto terminado sozinho não é.
 
-A verificação precisa de uma observação nova, e não de uma lembrança da mudança recém-feita. Reabra o registro do chamado para o ciclo de melhoria de telecomunicações e compare o valor anterior, a ação tomada e o valor posterior nos mesmos campos. Verifique também a persistência, além do resultado imediato: uma configuração salva no lugar errado, uma função concedida ao grupo errado ou um documento vinculado a partir do registro de serviço errado passarão em uma olhada rápida e falharão na próxima auditoria ou no próximo incidente. Olhe também para os vizinhos. Se um registro de fornecedor mudou, confirme que o registro do consumidor do serviço ainda aponta para o contrato vigente. Se um mapa de fluxo de valor mudou, confirme que o responsável e as contagens atuais de etapas ainda correspondem ao quadro da equipe. Se um guia de prática foi atualizado, confirme que o procedimento local aponta para a nova versão e não para uma cópia baixada da qual ninguém é mais responsável. Registre a fonte exata que você consultou, a data e o campo que provou o sucesso, para que um revisor possa repetir a verificação sem pedir que você faça login novamente. Esse hábito transforma uma resposta plausível em evidência, e é a evidência que as opções do exame recompensam quando duas escolhas parecem úteis, mas apenas uma corresponde ao objetivo, ao escopo e à restrição declarados.
 
 ## Como funciona na prática
 
@@ -49,13 +64,7 @@ Configure o ciclo de melhoria contínua para um serviço usando a sequência do 
 5. Execute por meio da governança normal e meça novamente sob condições reais após a acomodação.
 6. Revise a linha de base frente aos novos resultados, revise alvos e transfira ações sobreviventes para o próximo ciclo.
 
-```text
-intent: vision and goals recorded
-baseline: outcome, cost, risk, experience measured
-target state: measurable levels and horizon
-actions: prioritised, owned, resourced
-execution and check: live measures compared to baseline
-```
+**Registro de melhoria:** visão e metas documentadas; linha de base de resultado, custo, risco e experiência medida; estado-alvo e prazo definidos; ações priorizadas com responsáveis e recursos; execução verificada com medidas ao vivo comparadas à linha de base.
 
 O ciclo transforma melhoria de explosões em realidade operacional. A disciplina de linha de base encerra argumentos sobre se as coisas melhoraram. A revisão de alvo mantém a ambição honesta à medida que as condições se movem. Na prática, a mesma sequência funciona para uma correção de fila de chamados e para uma mudança de portfólio, e é por isso que cenários de exame testam a sequência em vez do tamanho da mudança.
 
@@ -66,20 +75,16 @@ O ciclo transforma melhoria de explosões em realidade operacional. A disciplina
 | Planejar e executar | Quem faz o quê até quando? | Boas intenções, sem responsáveis |
 | Verificar e adaptar | Os resultados se moveram? | Falha repetida retorna |
 
-## Armadilhas comuns
+:::predict Antes de conferir: uma equipe pula a medição da taxa inicial de erros de provisionamento para economizar duas semanas e declara grande melhoria porque o novo formulário parece mais limpo. Quais etapas do Modelo de Melhoria Contínua foram quebradas?
+**Etapa 2, “Onde estamos agora?”, e etapa 6, “Chegamos lá?”.** Sem uma linha de base e uma comparação posterior com a meta, impressões do dia do lançamento não comprovam melhoria mensurável.
+:::
 
-- **Executar melhoria como explosões anuais.** O aprendizado decai enquanto os serviços continuam mudando diariamente.
-- **Pular a linha de base.** Sem medidas iniciais, afirmações de progresso não podem ser verificadas.
-- **Corrigir apenas a reclamação mais alta.** Prioridade precisa de intenção e alvo, não de volume de ruído.
-- **Declarar vitória no lançamento.** Resultados reais verificados provam melhoria, não datas de entrega.
-- **Deixar ações sem responsável.** Ações órfãs se juntam à próxima explosão de iniciativas esquecidas.
-
-## Foco do exame
-
+:::exam-lens ITIL Foundation (Version 5), objetivo itil-4.6
 - Rastreie a melhoria por intenção, linha de base, alvo, plano, execução e verificação.
 - Exija evidência de linha de base antes de aceitar afirmações de progresso.
 - Atribua responsáveis, recursos e um ritmo de revisão a cada ação de melhoria.
 - Feche o ciclo comparando resultados reais e revisando o alvo.
+:::
 
 ## Resumo
 
@@ -88,4 +93,132 @@ O ciclo transforma melhoria de explosões em realidade operacional. A disciplina
 - **O modelo começa com intenção e realidade**: O modelo de melhoria contínua começa clarificando por que a melhoria importa: a visão, a missão, os objetivos e a estratégia a que serve.
 - **Verificações podem revisar o alvo, não apenas o plano**: O estágio de verificação do modelo de melhoria compara resultados reais com linha de base e alvo.
 - **Ações, execução e verificações fecham o ciclo**: Após o estado-alvo, o planejamento de melhoria seleciona ações priorizadas com responsáveis e recursos.
-- Feche o chamado somente quando uma nova verificação corresponde ao objetivo e a evidência está escrita no registro.
+
+
+
+## Exercício interativo
+
+```oca-walkthrough
+{
+  "id": "itil-l-4-6-ci-model",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Continual Improvement Model",
+  "title": "Percorrer o Modelo de Melhoria Contínua com evidência",
+  "caption": "Uma melhoria começa com visão e linha de base, define objetivo, executa plano e verifica resultado antes de consolidar aprendizado.",
+  "trademark": "Esquema ilustrativo de gerenciamento de serviços. ITIL é marca registrada da PeopleCert. OpenCert Academy não é afiliada nem endossada pela PeopleCert.",
+  "nodes": [
+    {
+      "id": "vis",
+      "role": "Passo 1",
+      "label": "Qual é a visão?"
+    },
+    {
+      "id": "now",
+      "role": "Passo 2",
+      "label": "Onde estamos agora?"
+    },
+    {
+      "id": "tgt",
+      "role": "Passo 3",
+      "label": "Onde queremos estar?"
+    },
+    {
+      "id": "plan",
+      "role": "Passos 4 e 5",
+      "label": "Como chegamos lá?"
+    },
+    {
+      "id": "chk",
+      "role": "Passos 6 e 7",
+      "label": "Chegamos lá? / Como manter o ritmo?"
+    }
+  ],
+  "edges": [
+    {
+      "from": "vis",
+      "to": "now",
+      "label": "contexto e linha de base"
+    },
+    {
+      "from": "now",
+      "to": "tgt",
+      "label": "lacuna medida"
+    },
+    {
+      "from": "tgt",
+      "to": "plan",
+      "label": "meta e plano"
+    },
+    {
+      "from": "plan",
+      "to": "chk",
+      "label": "resultado e aprendizado"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Alinhar a visão de melhoria",
+      "note": "Defina por que a melhoria importa ao serviço e aos consumidores.",
+      "activeNodes": [
+        "vis"
+      ],
+      "states": {
+        "vis": "Visão acordada"
+      },
+      "badge": "Conecta o esforço à necessidade"
+    },
+    {
+      "label": "2. Medir a situação atual",
+      "note": "Registre uma linha de base confiável antes de mudar o serviço.",
+      "activeNodes": [
+        "vis",
+        "now"
+      ],
+      "activeEdge": "vis->now",
+      "states": {
+        "now": "Linha de base registrada"
+      },
+      "badge": "Sem linha de base, não há comparação"
+    },
+    {
+      "label": "3. Definir o estado desejado e a rota",
+      "note": "Escolha meta mensurável e plano viável para reduzir a lacuna.",
+      "activeNodes": [
+        "now",
+        "tgt"
+      ],
+      "activeEdge": "now->tgt",
+      "states": {
+        "tgt": "Meta definida"
+      },
+      "badge": "Meta e plano respondem à evidência"
+    },
+    {
+      "label": "4. Executar e verificar a mudança",
+      "note": "Implemente o plano e compare os resultados com a meta e a linha de base.",
+      "activeNodes": [
+        "tgt",
+        "plan"
+      ],
+      "activeEdge": "tgt->plan",
+      "states": {
+        "plan": "Executed iteratively"
+      },
+      "badge": "Verificação mede se a meta foi atingida"
+    },
+    {
+      "label": "5. Manter o ritmo e aprender",
+      "note": "Se a meta foi atingida, incorpore a melhoria e identifique o próximo ciclo; se não, ajuste o plano com base nas evidências.",
+      "activeNodes": [
+        "plan",
+        "chk"
+      ],
+      "activeEdge": "plan->chk",
+      "states": {
+        "chk": "Melhoria sustentada ou próximo ciclo"
+      },
+      "badge": "Continuidade depende de evidência e revisão"
+    }
+  ]
+}
+```

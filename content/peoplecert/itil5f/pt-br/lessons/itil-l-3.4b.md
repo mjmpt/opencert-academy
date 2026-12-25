@@ -1,14 +1,30 @@
 ---
 id: itil-l-3.4b
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-3.4]
 lang: pt-br
 title: "Atividades de operar, entregar e dar suporte"
 summary: "Explique operar, entregar e dar suporte a serviços após a transição."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["The product and service lifecycle", "operation, delivery and support", "management practices", "official practice guides support consistent"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (ITIL)"
+    checked: 2026-12-12
+    expect: ["product and service lifecycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief Revisão do serviço de utilidade durante tempestade
 Um serviço de saneamento opera alertas de vazamento, mensagens a clientes e coordenação de equipes de campo por meio de uma única plataforma. Durante uma semana de tempestade, o volume de alertas triplica, os modelos de mensagem confundem os residentes e as equipes recebem trabalhos duplicados de duas filas. A própria plataforma permaneceu disponível, mas os clientes julgaram o serviço pelas visitas perdidas e pelas mensagens vagas. O gerente de plantão precisa separar operar a plataforma de entregar o resultado e apoiar as pessoas que dependem de ambos.
+:::
 
 ## O que você precisa saber
 
@@ -42,7 +58,6 @@ O suporte ajuda os consumidores a recuperar valor quando algo falha ou os confun
 
 Em cenários, separe corrigir a causa técnica de apoiar as pessoas afetadas. A resposta certa frequentemente faz ambos, nessa ordem de visibilidade para o consumidor.
 
-A verificação precisa de uma observação nova, e não de uma lembrança da mudança recém-feita. Reabra o registro do chamado para a revisão do serviço na semana de tempestade e compare o valor anterior, a ação tomada e o valor posterior nos mesmos campos. Verifique também a persistência, além do resultado imediato: uma configuração salva no lugar errado, uma função concedida ao grupo errado ou um documento vinculado a partir do registro de serviço errado passarão em uma olhada rápida e falharão na próxima auditoria ou no próximo incidente. Olhe também para os vizinhos. Se um registro de fornecedor mudou, confirme que o registro do consumidor do serviço ainda aponta para o contrato vigente. Se um mapa de fluxo de valor mudou, confirme que o responsável e as contagens atuais de etapas ainda correspondem ao quadro da equipe. Se um guia de prática foi atualizado, confirme que o procedimento local aponta para a nova versão e não para uma cópia baixada da qual ninguém é mais responsável. Registre a fonte exata que você consultou, a data e o campo que provou o sucesso, para que um revisor possa repetir a verificação sem pedir que você faça login novamente. Esse hábito transforma uma resposta plausível em evidência, e é a evidência que as opções do exame recompensam quando duas escolhas parecem úteis, mas apenas uma corresponde ao objetivo, ao escopo e à restrição declarados.
 
 ## Como funciona na prática
 
@@ -56,14 +71,14 @@ Execute a revisão da semana de tempestade entre operação, entrega e suporte e
 6. Defina gatilhos de modo de pico para que pessoal, modelos e regras de fila mudem juntos antes da próxima tempestade.
 
 ```text
-operation: platform available, capacity held
- delivery: duplicate jobs, vague templates, missed visits
-support: waits, updates, repeat contacts
-fix: single job queue, storm templates, peak triggers
-proof: visits completed once, messages understood
+Operação da companhia de água em tempestades quando os alertas superam 2 vezes a taxa normal
+- Operar: conferir o escalonamento automático e a capacidade do gateway de SMS do fornecedor.
+- Entregar: reunir os despachos em uma fila única e eliminar duplicatas.
+- Apoiar: ativar a escala de reforço e os SMS com a próxima ação e a previsão de chegada em linguagem simples.
+- Evidência: manter o acerto dos reparos na primeira visita e reduzir à metade as ligações repetidas sobre o andamento.
 ```
 
-A revisão honra a operação sem permitir que ela reivindique o veredito completo. A evidência de entrega nomeia o dano ao consumidor, e a evidência de suporte nomeia o dano à confiança. Corrigir filas e modelos juntos mostra por que as três atividades precisam de um único gerente de plantão durante eventos de pico em vez de três relatórios separados.
+Compare os registros de despacho com os protocolos de atendimento. Se a rede entregou os SMS, mas as pessoas continuam ligando para saber quando a equipe chega, verifique se a mensagem traz uma previsão útil. Se duas equipes foram ao mesmo endereço, revise a regra que reúne os avisos antes de ampliar a capacidade do gateway.
 
 | Atividade | Pergunta central | Evidência da semana de tempestade |
 |---|---|---|
@@ -71,27 +86,30 @@ A revisão honra a operação sem permitir que ela reivindique o veredito comple
 | Entregar | O resultado está chegando às pessoas? | Trabalhos duplicados e visitas perdidas |
 | Dar suporte | As pessoas estão orientadas para a recuperação? | Modelos vagos e chamadas repetidas |
 
-## Armadilhas comuns
 
+:::predict Antes de conferir: durante uma interrupção causada por tempestade, a equipe restaura o banco de dados em 20 minutos, mas a satisfação cai porque os moradores não recebem atualizações por duas horas e congestionam o call center. Quais atividades ao vivo divergiram?
+**A restauração técnica e a comunicação/entrega do serviço.** Recuperar um componente não garante que o serviço esteja funcionando para consumidores. Acompanhe também suporte, informação e resultado percebido.
+:::
+
+:::warning Armadilhas comuns
 - **Relatar disponibilidade como sucesso do serviço.** Os clientes julgam visitas e mensagens, e não apenas a saúde do servidor.
 - **Contar atividade interna como entrega.** Trabalhos criados duas vezes parecem ocupação enquanto os resultados falham.
 - **Corrigir a tecnologia sem os modelos.** Os residentes precisam de orientação enquanto as equipes viajam para os reparos.
 - **Executar o modo de pico por hábito.** Gatilhos de tempestade devem mudar pessoal, filas e mensagens juntos.
 - **Ignorar filas duplicadas.** Duas filas de aparência correta ainda podem quebrar um único resultado.
+:::
 
-## Foco do exame
-
+:::exam-lens ITIL Foundation (Version 5), objetivo itil-3.4
 - Separe as medidas de operar, entregar e dar suporte em revisões de incidente.
 - Julgue a entrega por pontualidade, precisão e experiência do resultado do consumidor.
 - Trate a qualidade da comunicação como trabalho de suporte com necessidades de prontidão.
 - Use gatilhos de pico que ajustam operação, entrega e suporte juntos.
+:::
 
 ## Resumo
 
-- A revisão do serviço na semana de tempestade: comece pelo resultado declarado, nomeie o responsável e verifique o registro que prova o resultado.
 - **Operação mantém as capacidades funcionando**: A operação cobre a execução diária das capacidades: monitoramento, capacidade, confiabilidade, segurança e administração de rotina.
 - **Entrega cria o resultado do consumidor**: Entrega é a provisão contínua do resultado do serviço aos consumidores: alertas enviados corretamente, trabalhos coordenados uma vez, mensagens compreendidas e compromissos cumpridos nos horários prometidos.
 - **Fronteiras entre operar, entregar e dar suporte**: Operar mantém a capacidade funcionando: capacidade, disponibilidade e saúde da plataforma.
 - **A percepção do suporte deve chegar ao desenho**: Equipes de suporte ouvem a primeira versão honesta de todo serviço.
 - **Suporte restaura e orienta pessoas**: O suporte ajuda os consumidores a recuperar valor quando algo falha ou os confunde.
-- Feche o chamado somente quando uma nova verificação corresponde ao objetivo e a evidência está escrita no registro.

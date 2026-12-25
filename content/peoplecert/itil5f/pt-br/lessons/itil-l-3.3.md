@@ -1,14 +1,30 @@
 ---
 id: itil-l-3.3
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-3.3]
 lang: pt-br
 title: "Atividades de adquirir e construir"
 summary: "Explique adquirir e construir ofertas, incluindo escolhas de fazer, comprar e estabelecer parceria."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["The product and service lifecycle", "operation, delivery and support", "management practices", "official practice guides support consistent"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (ITIL)"
+    checked: 2026-12-12
+    expect: ["product and service lifecycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief Decisão de substituição da frota logística
 Um grupo de logística precisa substituir ferramentas de planejamento de rotas em vários depósitos. Um fabricante oferece um produto padrão com regras locais fracas, uma equipe interna propõe uma construção sob medida e um parceiro regional sugere adaptar sua plataforma para três depósitos. O financeiro vê três preços, as operações veem três perfis de risco e o patrocinador quer uma regra de decisão que pondere adequação ao resultado, custo total, velocidade, habilidades e custo de saída antes que alguém assine. O estágio do ciclo de vida é adquirir e construir, e o registro precisa provar a escolha.
+:::
 
 ## O que você precisa saber
 
@@ -36,7 +52,6 @@ Construir inclui codificação, configuração, teste, documentação, material 
 
 Pergunte o que a equipe de suporte recebe na transferência. Manuais de operação, medidas e equipe treinada são entregáveis da construção, e não detalhes posteriores da transição.
 
-A verificação precisa de uma observação nova, e não de uma lembrança da mudança recém-feita. Reabra o registro do chamado para a decisão de aquisição do planejamento de rotas e compare o valor anterior, a ação tomada e o valor posterior nos mesmos campos. Verifique também a persistência, além do resultado imediato: uma configuração salva no lugar errado, uma função concedida ao grupo errado ou um documento vinculado a partir do registro de serviço errado passarão em uma olhada rápida e falharão na próxima auditoria ou no próximo incidente. Olhe também para os vizinhos. Se um registro de fornecedor mudou, confirme que o registro do consumidor do serviço ainda aponta para o contrato vigente. Se um mapa de fluxo de valor mudou, confirme que o responsável e as contagens atuais de etapas ainda correspondem ao quadro da equipe. Se um guia de prática foi atualizado, confirme que o procedimento local aponta para a nova versão e não para uma cópia baixada da qual ninguém é mais responsável. Registre a fonte exata que você consultou, a data e o campo que provou o sucesso, para que um revisor possa repetir a verificação sem pedir que você faça login novamente. Esse hábito transforma uma resposta plausível em evidência, e é a evidência que as opções do exame recompensam quando duas escolhas parecem úteis, mas apenas uma corresponde ao objetivo, ao escopo e à restrição declarados.
 
 ## Como funciona na prática
 
@@ -50,14 +65,15 @@ Compare as três opções de planejamento de rotas usando um único registro de 
 6. Assine somente depois que prontidão de transição, operabilidade e termos de saída estiverem no mesmo registro.
 
 ```text
-options: standard product, custom build, partner platform
-cost span: licence/build, integration, training, support, exit
-fit test: local rules, legal limits, depot variation
-operability: monitoring, run books, trained support
-decision proof: pilot outcome and support load
+Critérios de saída da aquisição e construção do planejador de rotas
+- Fornecimento: núcleo SaaS configurado para 9 depósitos e módulo de cadeia fria de um parceiro para 3 depósitos.
+- Custo total em 3 anos: licenças, integração por API, treinamento e cláusula de exportação de dados na saída.
+- Adaptação: retirar 12 das 14 particularidades das planilhas e configurar as 2 regras legais da cadeia fria.
+- Operação: validar limites dos alertas, reversão em menos de 15 minutos e procedimentos dos depósitos no piloto.
+- Transição para vários depósitos: exigir 14 dias de piloto que comprovem a operação e o SLA de expedição.
 ```
 
-O registro substitui a comparação de preços por julgamento de ciclo de vida. A licença mais barata pode perder quando custos de integração e saída entram. A opção do parceiro ganha uma audiência justa porque a profundidade de adaptação e os termos de suporte são explícitos. As operações confiam mais na evidência do piloto do que em demonstrações do fabricante.
+No fim do piloto, compare o horário real de saída dos veículos com o SLA de expedição. Uma demonstração do fornecedor mostra como configurar uma rota, mas só o ensaio no depósito comprova se o despachante consegue retomar o trabalho após uma reversão. Anexe os horários e o resultado do ensaio à decisão de ampliar o uso.
 
 | Escolha | Força | Custo oculto a precificar |
 |---|---|---|
@@ -65,26 +81,71 @@ O registro substitui a comparação de preços por julgamento de ciclo de vida. 
 | Construir sob medida | Adequação exata às regras | Habilidades, suporte, cuidado de longo prazo |
 | Adaptar com parceiro | Especialização local | Dependência e direitos de mudança |
 
-## Armadilhas comuns
 
-- **Comparar apenas o preço da licença.** O custo total ao longo da vida decide o valor, e não a primeira fatura.
-- **Personalizar um produto padrão até destruí-lo.** Atualizações e suporte colapsam sob mudanças profundas.
-- **Tratar construção como apenas código.** Entregáveis de operabilidade evitam surpresas na transição.
-- **Pular o piloto.** A realidade do depósito expõe problemas de adequação que o material de vendas esconde.
-- **Ignorar o custo de saída.** Termos de aprisionamento moldam toda negociação e substituição futuras.
+## Exercício interativo
 
-## Foco do exame
+```oca-lab
+{
+  "id": "itil-l-3-3-acquire-branch",
+  "type": "branch",
+  "title": "Governar a escolha entre fazer, comprar ou estabelecer parceria",
+  "prompt": "Tome duas decisões de aquisição e construção que protejam valor no ciclo de vida e prontidão operacional.",
+  "trademark": "Exercício ilustrativo de gerenciamento de serviços. ITIL é marca registrada da PeopleCert. OpenCert Academy não é afiliada nem endossada pela PeopleCert.",
+  "start": "a1",
+  "nodes": {
+    "a1": {
+      "prompt": "Etapa 1: o SaaS pronto tem a menor licença no primeiro ano, mas os gerentes de depósito precisam de rastreio de peças reguladas e alertas de rota, ausentes na configuração padrão. Qual passo vem primeiro?",
+      "choices": [
+        {
+          "label": "Comparar fazer, comprar e parceria pela necessidade validada, custo total, risco, integração e suporte durante o ciclo de vida.",
+          "outcome": "Decisão de aquisição baseada no ciclo de vida",
+          "verdict": "best",
+          "explain": "A licença inicial não representa custo total nem prova que a oferta atende os resultados e controles exigidos.",
+          "next": "a2"
+        },
+        {
+          "label": "Comprar agora pelo menor preço e personalizar profundamente depois.",
+          "outcome": "Compra apressada com risco de customização",
+          "verdict": "avoid",
+          "explain": "A escolha ignora adequação, manutenção, integração e custo futuro antes de comprometer a organização."
+        }
+      ]
+    },
+    "a2": {
+      "prompt": "Etapa 2: o desenvolvimento termina recursos de roteamento duas semanas antes, mas alertas, runbooks e ensaios de recuperação ainda faltam. Pode iniciar a transição?",
+      "choices": [
+        {
+          "label": "Sim. A equipe de operações pode descobrir os alertas e a recuperação depois do lançamento.",
+          "outcome": "Transferência incompleta",
+          "verdict": "avoid",
+          "explain": "A organização transfere riscos conhecidos para a operação e consumidores sem evidência de prontidão."
+        },
+        {
+          "label": "Não. Concluir evidência de operabilidade e prontidão de suporte antes da passagem para uso real.",
+          "outcome": "Construção pronta para operar",
+          "verdict": "best",
+          "explain": "Concluir funcionalidades não comprova que o produto pode ser operado e suportado com segurança."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict Antes de conferir: por que evitar personalização extensa de um produto pronto quando uma configuração padrão e pequenos ajustes de processo atendem ao mesmo resultado?
+A personalização aumenta custo de manutenção, dependência do fornecedor e esforço de atualização. Prefira a configuração padrão quando ela atende o resultado, e valide custo e operabilidade ao longo do ciclo de vida.
+:::
+
+:::exam-lens ITIL Foundation (Version 5), objetivo itil-3.3
 - Compare opções de fazer, comprar e parceria quanto a adequação, custo total, risco, velocidade e saída.
 - Precifique integração, treinamento, suporte e saída ao lado do custo principal.
 - Proteja o valor do produto padrão por disciplina de configuração.
 - Exija evidência de operabilidade antes da aprovação da transição.
+:::
 
 ## Resumo
 
-- A decisão de aquisição do planejamento de rotas: comece pelo resultado declarado, nomeie o responsável e verifique o registro que prova o resultado.
 - **Adquirir ou construir é uma decisão de valor**: As atividades de adquirir e construir criam ou obtêm os elementos da oferta necessários para o resultado: software, dispositivos, serviços de fornecedores, configuração, dados e documentação.
 - **Configuração protege a adequação padrão**: Ao comprar um produto padrão, a configuração adapta configurações, fluxos de trabalho e dados às necessidades locais sem reescrever o núcleo.
 - **Resultados da construção devem provar prontidão para a transição**: O trabalho de construção produz mais do que um serviço configurado.
 - **O trabalho de construção precisa de operabilidade desde o início**: Construir inclui codificação, configuração, teste, documentação, material de treinamento e prontidão operacional.
-- Feche o chamado somente quando uma nova verificação corresponde ao objetivo e a evidência está escrita no registro.

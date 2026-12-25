@@ -1,14 +1,30 @@
 ---
 id: itil-l-7.1
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-7.1]
 lang: pt-br
 title: "ITIL com DevOps"
 summary: "Explique como ITIL e DevOps se complementam no ciclo de vida de produto e serviço."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["works alongside frameworks such as PRINCE2", "governance, project management, and delivery frameworks"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The guiding principles that inform practical decision-making", "The practices that enable digital product and service delivery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Cenário
-
+:::brief ITIL com DevOps
 Um grupo de software publica construções diárias enquanto a operação de serviços ainda executa conselhos mensais de mudança e aprovações em papel. As publicações passam pelo desenvolvimento sem problemas e depois emperram na introdução do serviço porque monitoramento, orientação de suporte e planos de reversão chegam tarde. Os dois líderes param de discutir qual processo vence. Eles mapeiam um único ciclo de vida onde práticas DevOps alimentam práticas ITIL: pipelines produzem evidência, as operações definem objetivos de serviço e incidentes fluem de volta como correções de produto em vez de culpa.
+:::
 
 ## O que você precisa saber
 
@@ -36,7 +52,6 @@ A automação do pipeline se destaca em mecânica repetível: construir, testar,
 
 Combine cada afirmação de automação com o resultado governado que ela prova. Velocidade com evidência é o padrão complementar.
 
-A verificação precisa de uma observação nova, e não de uma lembrança da mudança recém-feita. Reabra o registro do chamado para o emperramento de publicação do grupo de software e compare o valor anterior, a ação tomada e o valor posterior nos mesmos campos. Verifique também a persistência, além do resultado imediato: uma configuração salva no lugar errado, uma função concedida ao grupo errado ou um documento vinculado a partir do registro de serviço errado passarão em uma olhada rápida e falharão na próxima auditoria ou no próximo incidente. Olhe também para os vizinhos. Se um registro de fornecedor mudou, confirme que o registro do consumidor do serviço ainda aponta para o contrato vigente. Se um mapa de fluxo de valor mudou, confirme que o responsável e as contagens atuais de etapas ainda correspondem ao quadro da equipe. Se um guia de prática foi atualizado, confirme que o procedimento local aponta para a nova versão e não para uma cópia baixada da qual ninguém é mais responsável. Registre a fonte exata que você consultou, a data e o campo que provou o sucesso, para que um revisor possa repetir a verificação sem pedir que você faça login novamente. Esse hábito transforma uma resposta plausível em evidência, e é a evidência que as opções do exame recompensam quando duas escolhas parecem úteis, mas apenas uma corresponde ao objetivo, ao escopo e à restrição declarados.
 
 ## Como funciona na prática
 
@@ -50,14 +65,14 @@ Encaixe um pipeline DevOps com práticas ITIL para um serviço digital.
 6. Mantenha um responsável nomeado pelo serviço, responsável por resultados entre construção, execução e partes de fornecedores.
 
 ```text
-service objectives: availability, response, error budget
-pipeline evidence: tests, review, deploy history
-change decision: evidence plus risk tier
-feedback: incidents and problems into backlog
-review: delivery metrics with service outcomes
+Acordo de liberação entre DevOps e ITIL
+- Serviço: SLO de 99,9% no caixa e orçamento mensal de erros definido pelo responsável pelo serviço.
+- Evidências do pipeline: testes automatizados, análise de segurança, revisão por pares e reversão verificada.
+- Mudança padrão: autorizar automaticamente quando o pipeline passar e restar mais de 20% do orçamento de erros.
+- Retorno: vincular incidentes P1/P2 e registros de problemas ao backlog da próxima sprint.
 ```
 
-Leia o padrão novamente: o DevOps fornece retorno rápido e evidenciado dentro do ciclo de vida. O ITIL fornece objetivos, governança e práticas que transformam esse retorno em resultados de serviço confiáveis. Cenários recompensam os pontos de encaixe: evidência em mudanças, falhas em backlog, objetivos em testes. Cenários punem muros de passagem e rivalidade de processos, porque ambos tornam o aprendizado mais lento enquanto os consumidores sentem o atraso.
+Uma mudança pode passar em todos os testes e ainda exigir análise se restar pouco orçamento de erros. Confira o valor no momento da liberação, guarde o resultado do pipeline e registre a decisão. Se o caixa falhar depois, vincule o incidente à versão implantada. Na próxima sprint, a equipe poderá reproduzir a falha e incluir no pipeline o teste que faltou.
 
 | Capacidade | Contribuição DevOps | Contribuição ITIL |
 |---|---|---|
@@ -65,20 +80,26 @@ Leia o padrão novamente: o DevOps fornece retorno rápido e evidenciado dentro 
 | Confiabilidade | Observabilidade e reversão rápida | Objetivos de serviço e orçamentos de erro |
 | Ciclos de aprendizado | Revisões sem culpa e retorno rápido | Gestão de problemas e melhoria contínua |
 
-## Armadilhas comuns
 
+:::predict Antes de conferir: uma equipe automatiza implantação contínua para publicar 20 vezes por semana, mas falhas no checkout dobram porque ignorou orçamentos de erro e painéis de monitoramento. Qual parte da parceria DevOps e ITIL faltou?
+**Governança de serviço e objetivos de confiabilidade ITIL.** SLOs, orçamentos de erro, operabilidade e retorno da gestão de problemas definem limites que o pipeline precisa comprovar. Automação agiliza mecânica repetível, mas não define sozinha o risco aceitável nem o resultado para consumidores.
+:::
+
+:::warning Armadilhas comuns
 - **Enquadrar ITIL ou DevOps como vencedor.** O ciclo de vida precisa de velocidade de retorno e disciplina de serviço juntas.
 - **Conselhos de mudança em papel sobre evidência do pipeline.** Decisões baseadas em evidência são mais rápidas e mais auditáveis.
 - **Passar construções prontas por cima de muros.** A propriedade deve incluir operabilidade desde a primeira sprint.
 - **Medir apenas contagens de implantação.** Combine métricas de entrega com resultados de serviço e experiência.
 - **Permitir que incidentes morram em chamados.** Falhas repetidas precisam se tornar correções de backlog por meio da gestão de problemas.
+:::
 
-## Foco do exame
 
+:::exam-lens ITIL Foundation (Version 5), objetivo itil-7.1
 - Explique a complementaridade: velocidade de retorno DevOps com disciplina de serviço ITIL.
 - Nomeie encaixes concretos: evidência em mudanças, incidentes em backlog, objetivos em testes.
 - Prefira propriedade compartilhada e objetivos conjuntos a muros de passagem.
 - Combine automação com resultados governados e limiares.
+:::
 
 ## Resumo
 
@@ -87,4 +108,3 @@ Leia o padrão novamente: o DevOps fornece retorno rápido e evidenciado dentro 
 - **Onde as práticas se encaixam**: As práticas ITIL se encaixam com rotinas DevOps em pontos concretos.
 - **Responsabilidade compartilhada vence muros de passagem**: A propriedade no estilo DevOps significa que equipes de produto levam serviços para a operação com monitoramento, manuais de operação e prontidão de suporte incorporados.
 - **Automação serve a resultados governados**: A automação do pipeline se destaca em mecânica repetível: construir, testar, implantar e reverter.
-- Feche o chamado somente quando uma nova verificação corresponde ao objetivo e a evidência está escrita no registro.
