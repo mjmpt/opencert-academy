@@ -27,7 +27,7 @@ status: draft
 
 ## The Update Set promotion lifecycle
 
-An **Update Set** (`sys_update_set`) is a group of tracked configuration changes captured in one instance (typically **DEV**) and moved to another instance (**TEST**, then **PROD**). Always work inside a clearly named, scoped Update Set rather than leaving changes in the `Default` set.
+An **Update Set** (`sys_update_set`) is a tracked collection of configuration snapshots (**Customer Updates** stored in `sys_update_xml`) captured inside a development instance (**DEV**) and promoted cleanly through testing (**TEST**) into production (**PROD**). Always create and select a named, ticket-scoped Update Set in the instance header picker before editing any configuration record, and verify that your **Application Scope** matches the artifact you are editing. An Update Set belongs strictly to a single Application Scope; if you edit a Global Business Rule while your picker points to a custom scoped Update Set, ServiceNow silently routes that Global edit into the Global `Default` set instead of your feature set.
 
 ```oca-walkthrough
 {
@@ -81,9 +81,13 @@ An **Update Set** (`sys_update_set`) is a group of tracked configuration changes
 }
 ```
 
+Promotion always pulls **upward** from the target environment using an **Update Source** (`sys_update_source`): you sign into **TEST** and click **Retrieve Completed Update Sets** from **DEV** (and later sign into **PROD** to retrieve from **TEST** or **DEV**), rather than pushing files out from lower environments. Only Update Sets whose **State** equals **Complete** are pulled by Update Sources; sets still in **In Progress** remain invisible. Once pulled into the target instance's **Retrieved Update Sets (`sys_remote_update_set`)** list, the set waits safely in **Loaded** state with zero live database modifications applied until an administrator runs **Preview Update Set**, resolves every **Preview Problem**, and explicitly clicks **Commit Update Set**.
+
+When coordinating multi-sprint releases or cross-scope changes (for instance a Global ACL update alongside a scoped Integration Hub spoke), organize dependent sets under a Parent Update Set using **Update Set Batching**. Batching retrieves, previews, and commits the entire hierarchy as a single ordered unit while keeping each child set's audit history intact, whereas legacy **Merge Update Sets** collapses multiple local sets into one combined set in DEV and marks the originals *Ignore*. Also protect in-flight work ahead of system clones: before cloning **PROD over DEV or TEST**, export unfinished or unpromoted Update Sets to XML (or ensure clone preservation runs cleanly) so the clone does not overwrite weeks of pending DEV configuration.
+
 ## What Update Sets capture (and what they skip)
 
-One of the most frequently tested CSA facts is the boundary between **configuration** (tracked) and **transactional data** (not tracked):
+One of the highest-yield CSA exam topics is knowing the exact line between **tracked configuration tables** (`update_synch=true` on the dictionary collection) and **untracked data/operational tables**:
 
 | Captured in Update Sets (`update_synch=true`) | NOT captured in Update Sets by default |
 |---|---|
@@ -92,13 +96,18 @@ One of the most frequently tested CSA facts is the boundary between **configurat
 | ACLs, Roles, Notifications, Workflows, Flows, Reports | CMDB CIs (`cmdb_ci`), Knowledge Articles (`kb_knowledge`) |
 | Service Catalog Items, Variables, Variable Sets | Scheduled job execution logs, Homepages (unless explicitly added) |
 
-To move non-tracked records (such as reference data or specific test users/groups), use **Export/Import XML** or **Import Sets** alongside the release plan.
+Understanding what is skipped saves hours of post-release debugging. If your new Assignment Rule or Flow points to a brand-new `Cloud Operations` Assignment Group (`sys_user_group`) or a new CI location (`cmn_location`), the rule moves inside your Update Set while the group record stays behind in DEV. Move small reference/foundation records using **Export XML / Import XML** (preserving identical `sys_id` primary keys so Flow Data Pills and Reference conditions resolve reliably on TEST and PROD), or load bulk data through **Import Sets**. Similarly, classic Homepages and Performance Analytics dashboards often require explicit unload UI actions (such as *Unload Portal Page* or *Unload Dashboard*) to record into an Update Set.
+
+### Tracking Application Files cleanly and avoiding orphaned snapshots
+
+Whenever an administrator updates a tracked artifact in DEV, ServiceNow records the XML snapshot inside **`sys_update_xml` (Customer Updates)** linked to the active local Update Set (`sys_update_set`). If two different developers modify the same rule inside the same local Update Set, only the latest XML snapshot remains in that set, whereas modifying the same rule across **two separate local sets** creates independent snapshots that later trigger a Preview collision on TEST. Inspect the **Customer Updates** related list before marking any set **Complete** to verify that accidental test edits or wrong-table deletions did not slip into the release package. Where an unwanted edit entered a feature set during debugging, delete only that specific `sys_update_xml` entry (or move it back to a scratch set) before finalizing the release.
 
 ## Resolving collisions and handling recovery
 
-- **Never blind-click Accept**: a Preview collision means the target instance already has a newer or different version of that exact record (for example, `sys_ui_section` for the Incident form). Open **Compare with Local** to read both versions. When two teams modified the same form independently, neither `Accept` nor `Skip` preserves both changes; rebuild the combined form in DEV and promote a fresh merged Update Set.
-- **Avoid reopening Complete sets**: once an Update Set is marked **Complete** and retrieved downstream, do not switch it back to **In Progress** to add fixes. Create a new named Update Set (or group related sets using **Update Set Batching** with a Parent Update Set) so release history stays clean and deterministic.
-- **Forward recovery beats emergency backout**: while a Back Out button exists for certain record types, committed schema or multi-dependency changes rarely undo cleanly on a live target. Treat recovery as a **forward corrective Update Set** built in DEV and promoted through the exact same Preview -> Commit -> Test pipeline.
+- **Never blind-click Accept remote update**: during **Preview**, ServiceNow compares each incoming XML payload against the target record's current version and timestamp. A collision (`Remote update is older` or `Found a local update that is newer`) flags that someone already changed that exact artifact in TEST or PROD. Click **Compare with Local** to inspect side-by-side XML differences before deciding between **Skip remote update** (keep target as-is) and **Accept remote update** (overwrite target with incoming XML). Remember that composite UI records like Form Sections (`sys_ui_section`) store every field placement in one snapshot: neither *Accept* nor *Skip* merges two teams' separate form additions automatically. Whenever two teams edited the same form layout, rebuild the combined form layout cleanly inside **DEV** and promote the unified snapshot.
+- **Resolve missing-reference Preview Problems upstream**: if Preview reports *"Could not find a record in sys_user_group referenced by..."*, either import that missing parent dependency into TEST (via XML or dependent Update Set) and re-run Preview rather than blindly skipping the error, which leaves broken references behind.
+- **Never reopen a Complete Update Set**: once an Update Set is marked **Complete** and retrieved into TEST, changing it back to **In Progress** to append quick bug fixes breaks release determinism because TEST already holds an earlier snapshot. Leave the Complete set closed and capture fixes in a fresh named Update Set (for example `CHG0042-Cloud-Routing-v2`), batching them if needed before PROD promotion.
+- **Prefer forward corrective recovery over emergency Back Out**: although a **Back Out** button appears on committed Retrieved Update Sets, backing out changes that altered dictionary columns, deleted fields, or touched records modified later by another release often fails partially or strips data unexpectedly. When a committed change causes a defect, build and test a **forward corrective Update Set** in DEV and promote it through the exact same Retrieve -> Preview -> Commit -> Verify pipeline.
 
 :::warning Never develop inside the Default Update Set
 The `Default` Update Set is a system catch-all that cannot be safely promoted as a single cohesive release because it collects unrelated experiments and platform background edits. Before touching any configuration record, confirm the **Update Set picker** in the banner shows your ticket's named Update Set and the correct Application Scope.
@@ -109,8 +118,8 @@ The `Default` Update Set is a system catch-all that cannot be safely promoted as
 :::
 
 :::exam-lens CSA Update Sets checkpoints
-- An **Update Set** captures **configuration changes** (tables, forms, rules, scripts, ACLs, catalog items) and excludes **data records** (incidents, users, groups, CIs, KB articles).
-- Follow the mandatory sequence: **Create/Capture in DEV -> Mark Complete -> Retrieve on Target -> Preview & Resolve Collisions -> Commit -> Test**.
-- Never develop in the **Default** Update Set and avoid reopening a **Complete** Update Set after retrieval; use **Update Set Batching** (parent/child hierarchy) to preserve commit order across multiple sets.
-- Resolve Preview collisions by comparing diffs and, when work conflicts, rebuilding the combined state in DEV for forward promotion.
+- An **Update Set** captures **configuration changes** (`update_synch=true`: tables, forms, rules, scripts, ACLs, catalog items, Flows) and excludes **data records** (incidents, users, groups, group memberships, CIs, KB articles).
+- Follow the mandatory sequence: **Create/Capture in DEV (verify Scope + Set picker) -> Mark Complete -> Retrieve on Target via Update Source -> Preview & Compare Collisions -> Commit -> Post-Commit Test**.
+- Never develop in the **Default** Update Set and never reopen a **Complete** Update Set after retrieval; use **Update Set Batching** (parent/child hierarchy) to preserve commit order across multiple sets and export XML ahead of instance clones.
+- Resolve Preview collisions via **Compare with Local**; for conflicting form layouts or committed defects, rebuild cleanly in DEV and promote a **forward corrective Update Set**.
 :::
