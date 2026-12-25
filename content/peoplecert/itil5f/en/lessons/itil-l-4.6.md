@@ -107,9 +107,36 @@ Two steps separate real Continual Improvement from annual improvement theatre:
 
 Sometimes **Step 6 (`Did we get there?`)** reveals that the original target itself was unrealistic or overtaken by new market conditions. Revising the target explicitly with documented evidence is disciplined adaptation, whereas silently moving goalposts without recording the comparison violates the model.
 
+### Walking the telecom checkout failure through all seven steps
+
+To replace autumn emergency bursts with steady progress, the telecom retail service owner walks one concrete problem, repeated checkout and SIM-provisioning failures, through every step of the Continual Improvement Model:
+1. **What is the vision?**: Align with the retail strategy of reliable self-service order completion so customers activate SIMs cleanly without flooding support lines.
+2. **Where are we now?**: Measure two weeks of live telemetry before touching code: 11.4% checkout failure rate, 38% provisioning delays over two hours, and 620 weekly support calls traced to ambiguous error codes.
+3. **Where do we want to be?**: Set a 90-day measurable target: cut checkout failures below 3%, keep provisioning under 15 minutes for 98% of orders, and halve provisioning support calls without raising fraud risk.
+4. **How do we get there?**: Prioritize three concrete actions in the **Continual Improvement Register (CIR)** (fixing address validation, clarifying payment-retry errors, and automating provisioning status alerts), each with a named owner and change window.
+5. **Take action**: Deploy the three fixes iteratively across standard Change Enablement windows, sampling error logs after each release rather than waiting for one big autumn rollout.
+6. **Did we get there?**: Measure live traffic for four weeks post-change. Checkout failures drop to 2.7% and provisioning calls fall by 54%, proving the improvement against the dated Step 2 baseline.
+7. **How do we keep the momentum going?**: Update the checkout support runbook and automated regression tests, share the verified result with retail ops, and promote the next highest-impact CIR item (SIM-swap verification friction).
+
 ## Continual Improvement operates across the whole Value System
 
 Continual Improvement is not a single isolated team. Every component of the ITIL Value System (Governance, Value Chain activities, Management Practices, and services) feeds evidence into a prioritized **Continual Improvement Register (CIR)** with named owners and review cadence, ensuring steady incremental progress rather than sporadic crisis bursts.
+
+To prevent the **CIR** from turning into a forgotten wish list, run a brief bi-weekly review checking three simple questions:
+- Which active CIR items moved toward their measurable Step 3 target this cycle?
+- Which completed changes still need Step 6 verification against their Step 2 baseline before closing?
+- Which emerging incident trends, audit findings, or customer complaints merit adding as new ranked CIR entries?
+
+### Preventing the return of autumn "improvement bursts"
+
+Why do episodic improvement drives fade within six months? Because temporary task forces bypass normal operational ownership, never update standard runbooks, and disband right after launch day. In contrast, embedding Step 7 (**How do we keep the momentum going?**) requires locking three permanent habits into daily operations:
+1. **Standardize verified changes into daily procedures**: After checkout failures drop to 2.7%, update automated CI/CD regression checks, support scripts, and supplier validation rules so future code releases cannot reintroduce the old address-validation bug.
+2. **Publish before-and-after evidence openly**: Sharing the Step 2 baseline beside the Step 6 verified drop in support calls builds credibility with retail leadership and motivates frontline teams to submit practical CIR ideas.
+3. **Retire stale CIR items honestly**: If market priorities shift or an improvement proves ineffective at Step 6, close or re-scope the entry transparently with recorded rationale instead of letting stale items clog the register.
+
+### Linking Continual Improvement to everyday service practices
+
+Notice that Continual Improvement never works as a detached quarterly workshop. Incident Management supplies recurring failure counts, Problem Management supplies root-cause trends, Change Enablement provides safe deployment windows, and Service Level Management supplies consumer experience feedback. Together, those inputs keep the **Continual Improvement Register** grounded in live operational evidence rather than executive guesswork.
 
 :::predict Predict before checking: a telecom team skips measuring baseline provisioning error rates to save two weeks, deploys a new order screen, and declares a "major improvement" because checkout staff feel the new form looks cleaner. Which two steps of the Continual Improvement Model were broken?
 **Step 2 (`Where are we now?`, baseline assessment)** and **Step 6 (`Did we get there?`, objective post-change verification against the baseline and target).** Subjective launch-day impressions cannot prove measurable improvement without before-and-after evidence.
@@ -126,4 +153,11 @@ Continual Improvement is not a single isolated team. Every component of the ITIL
   7. *How do we keep the momentum going?*
 - Demand **baseline evidence** before changes and **verified live outcome comparison** after changes rather than launch-day celebration.
 - Use a maintained **Continual Improvement Register (CIR)** with named owners and recurring review rhythm to sustain gains across the entire Value System.
+
+### Differentiating similar exam options on itil-4.6
+
+Exam questions on the Continual Improvement Model test exact step sequencing and evidence discipline:
+- Reject options jumping directly from complaint to solution (`Take action`) without clarifying strategic fit (**Step 1**) or measuring an objective **baseline** (**Step 2**).
+- Reject options declaring improvement complete on go-live day or on subjective user impressions; demand post-implementation measurement against the starting baseline (**Step 6: Did we get there?**).
+- Prefer options that embed verified gains into daily standards and feed the next cycle through a prioritized **Continual Improvement Register** (**Step 7: How do we keep the momentum going?**).
 :::

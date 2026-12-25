@@ -45,6 +45,14 @@ The single most common failure point between project teams and service teams hap
 
 Cutting staff training, monitoring, or support runbooks in month eight to keep a project "green on budget" pushes far larger hidden costs onto operations for years afterward. Treating **operational readiness deliverables as mandatory PRINCE2 stage-gate products**, co-signed by the receiving **Service Owner**, closes that gap permanently.
 
+### How PRINCE2 tolerances and stage gates prevent operability cuts
+
+Notice how **PRINCE2 management by exception** and **ITIL lifecycle accountability** reinforce each other inside the municipal case-management upgrade:
+- During initiation, the project's **Business Case** relies on ITIL's **Discover** baseline (current average case turnaround, staff overtime hours, and rework error rate) rather than optimistic vendor guesses.
+- Across delivery, **stage boundaries** require the receiving **Service Owner** to inspect operational readiness products (shift-rota compatibility, trained support staff, tested rollback procedures, and reconciled migration data) before approving continuation into the final cutover stage.
+- When month-eight cost pressures threaten training budgets, **PRINCE2 tolerances** forbid silently dropping training to look "on budget"; any scope or quality reduction beyond tolerance triggers an explicit **Exception Report** to the Project Board, where both build savings and multi-year support consequences are weighed openly.
+- At **Closing a project**, formal transfer hands residual risks, known errors, and the **Benefits Review Plan** to the Service Owner so post-launch value is verified at 90 and 180 days.
+
 ```text
 Integrated PRINCE2 + ITIL governance seam (Case Management Upgrade):
 - Business case:   Baseline current case cycle time & cost; tie project case to live service outcomes
@@ -53,6 +61,24 @@ Integrated PRINCE2 + ITIL governance seam (Case Management Upgrade):
 - Project closure: Formal handover of service, open risk register, and Benefits Review Plan to Service Owner
 - Post-closure:    90-day & 180-day benefits review against baseline; lessons routed to Continual Improvement
 ```
+
+### Auditing the 90-day post-closure benefits review
+
+Three months after the municipal case-management project board dissolves, the **Service Owner** and business sponsor conduct the scheduled 90-day benefits review against the pre-project baseline:
+1. **Outcome comparison**: Compare current live case turnaround time and error rates against the baseline recorded during project initiation, proving whether promised savings actually arrived.
+2. **Operational cost and stability check**: Audit whether support ticket queues, shift-rota friction, and overtime stayed within expected operating budgets rather than spiking after project closure.
+3. **Continual Improvement handoff**: Route remaining workflow friction discovered during Early Life Support and the 90-day review straight into the ITIL **Continual Improvement Register (CIR)** with named owners.
+
+### Preventing the post-project "orphan service" trap
+
+When temporary project teams dissolve immediately after go-live, the biggest casualty is rarely the software codebase; it is operational accountability. Six months after launch, a new statutory form change arrives, a database license renews, or frontline shift patterns change, and nobody knows who owns funding or updating the system. Wiring **PRINCE2 Closing a project** directly to **ITIL Service Ownership** guarantees that budget lines, vendor contracts, open known errors, and Early Life Support watch items transfer cleanly to a permanent Service Owner before the project board signs off final closure.
+
+### Differentiating similar exam options on itil-7.2
+
+Exam questions on ITIL with PRINCE2 and project management test how temporary project delivery connects to permanent service ownership:
+- Recognize that **ITIL and PRINCE2 complement each other**: PRINCE2 provides structured temporary project governance (**business-case justification**, **management by stages**, **tolerances**, **directing/managing/delivering roles**), while ITIL governs the ongoing product and service lifecycle.
+- Reject answers claiming **value is realized on project closure day** or allowing teams to cut training, runbooks, or rollback testing silently to stay inside project budget tolerances.
+- Prefer answers requiring **Service Owner sign-off on operational readiness at stage gates**, formal **closure handover** (open risks, documentation, Benefits Review Plan), and **post-launch benefits reviews** against a pre-project baseline.
 
 :::predict Predict before checking: a PRINCE2 project manager delivers a new HR payroll platform two weeks early and 5% under budget, but deferred service-desk training and dropped rollback testing to hit the date. Can the organization declare full value realized at project closure?
 **No.** Delivering software outputs on time and under budget only proves project output delivery. Without operational readiness accepted by the Service Owner and post-launch **benefits review** proving live outcomes against the starting baseline, value has not been realized, and cutting operability shifts risk directly onto daily operations.

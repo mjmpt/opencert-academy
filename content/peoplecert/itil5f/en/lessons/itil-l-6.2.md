@@ -37,7 +37,12 @@ Three divisions inside a regional bank adopted AI assistants rapidly without sha
 | **Value Chain & Practices** | Applies controls inside live workflows, supplier contracts, security reviews, and incident logs | Supplier Management vets model-provider terms; Information Security enforces approved data flows; Incident Management logs AI errors |
 | **Continual Improvement** | Samples live output quality, funds capability gaps, and retires underperforming uses | Quarterly use-case register review widens proven uses and halts inaccurate ones |
 
-Distributing controls across existing governance and practices stops AI governance from turning into one overloaded central committee that staff route around with shadow tools.
+Distributing controls across existing governance and practices stops AI governance from turning into one overloaded central committee that staff route around with shadow tools. Notice how three existing ITIL practices absorb the bank's ninety-day risks immediately without inventing a parallel bureaucracy:
+- **Information Security Management** defines approved enterprise endpoints and redaction rules so procurement never pastes confidential supplier contracts into public consumer chatbots.
+- **Supplier Management** vets third-party model providers for data retention, training opt-out, encryption, and exit clauses before teams sign up on departmental credit cards.
+- **Incident and Problem Management** log fabricated customer letters or biased scoring outputs as real service defects with root-cause owners rather than brushing them off as model quirks.
+
+When AI controls live inside normal service practices, teams follow one familiar governance path from proposal to retirement.
 
 ## Interactive decision lab: scaling AI safely with capability evidence
 
@@ -93,9 +98,50 @@ Make two consecutive risk-governance decisions for the bank's Chief Risk Officer
 
 ## Using the ITIL AI Capability Model to pace investment
 
-The **ITIL AI Capability Model** evaluates whether a unit can actually run AI safely inside live value streams across five practical pillars: **leadership and accountability**, **data quality and access rules**, **controlled tooling**, **skilled people**, and **outcome and risk measurement**.
+The **ITIL AI Capability Model** evaluates whether a unit can actually run AI safely inside live value streams across five practical pillars:
+1. **Leadership and accountability**: Does each AI use case have a named business owner, risk tier, and clear decision authority to pause or retire it?
+2. **Data quality and access rules**: Are training and retrieval sources clean, current, access-controlled, and free of sensitive data leakage?
+3. **Controlled tooling**: Are approved models vetted by Supplier Management and Information Security with prompt/output logging active?
+4. **Skilled people**: Do frontline staff know how to verify AI drafts, spot hallucinations, and escalate unexpected behaviour?
+5. **Outcome and risk measurement**: Does the team sample real output accuracy, error costs, and customer impact rather than relying on vendor marketing benchmarks?
 
 Remember the pacing rule: **your weakest capability pillar sets the safe speed of scaling**, never your strongest tool demo. Keep an auditable **AI Use-Case Register** reviewed quarterly so leaders widen scope where sampled evidence holds and retire AI assists that fail to sustain quality.
+
+### Maintaining the bank's AI Use-Case Register quarterly
+
+```text
+Regional bank AI Use-Case Register (Q2 Governance Review):
+- UC-01 Internal ops summarizer:   Tier Low  | Owner Ops Lead   | Accuracy 96% -> Widen access
+- UC-02 Procurement clause check:  Tier Med  | Owner Legal Lead | Approved endpoint enforced -> Monitor
+- UC-03 Customer loan letters:     Tier High | Owner Credit Dir | Mandatory human sign-off gate active
+- UC-04 Mortgage advice assistant: Hold      | Weak data + zero sampling -> Fix data before scaling
+```
+
+Every quarterly review checks each entry's sampled accuracy, incident count, and data compliance status. High-performing low-risk tools expand smoothly, while premature high-risk proposals like UC-04 remain gated until data quality and sampling controls pass verification.
+
+### Matching risk tiers to concrete approval and monitoring duties
+
+Tiered AI governance keeps low-risk productivity gains moving without exposing regulated bank operations:
+- **Tier Low (internal drafts, search, summarization)**: Pre-approved inside vetted enterprise endpoints with prompt logging and monthly accuracy sampling. Staff may adopt these tools after completing a brief 20-minute data-handling check.
+- **Tier Medium (internal decision support, supplier contract review)**: Requires Information Security data-boundary verification, Supplier Management contract review, and mandatory human verification before any action enters official records.
+- **Tier High (customer-facing letters, credit eligibility, regulated mortgage advice)**: Requires formal Service Owner sign-off, documented bias and hallucination testing, human-in-the-loop approval before every customer communication, and an instant fallback procedure if model quality degrades.
+
+Notice why risk tiering outperforms both extremes: blanket bans push eager teams toward unvetted personal browser tools, whereas uniform self-service invites unreviewed AI loan letters into regulated customer inboxes.
+
+### Turning capability assessment gaps into funded improvement work
+
+When the ITIL AI Capability Assessment finds strong leadership enthusiasm alongside weak data quality and absent accuracy sampling (as in UC-04), the bank translates those gaps into funded work packages inside Continual Improvement rather than approving premature deployment. Data stewards clean and tag mortgage policy repositories, Risk defines a 50-case ground-truth test benchmark, and Support logs AI-assisted errors under Incident Management. Only when live internal accuracy and compliance hold across two test cycles does the governance board move UC-04 into limited pilot use.
+
+### Retiring underperforming AI use cases cleanly
+
+AI governance also covers **orderly retirement** when an assistant stops delivering net value. If weekly quality sampling reveals that an assistant generates frequent hallucinations or costs more human review minutes than it saves, the named use-case owner logs a retirement decision in the **AI Use-Case Register**, revokes model endpoint access through Information Security, notifies frontline staff, and archives prompt logs for audit retention. Treating retirement as normal lifecycle hygiene stops abandoned experiments from accumulating silent security and compliance exposure.
+
+### Differentiating similar exam options on itil-6.2
+
+Exam questions on AI Governance and Capability test integration into the Value System and disciplined pacing:
+- Reject options establishing **isolated AI governance silos** or indefinite blanket bans that drive shadow AI usage.
+- Prefer options placing **AI Governance inside existing ITIL Value System practices** (Governance, Supplier Management, Information Security, Incident/Problem, Continual Improvement) with **risk tiers** and an **AI Use-Case Register**.
+- When scaling an AI capability, always pace investment by strengthening the **weakest assessed capability pillar** using internal live evidence rather than vendor accuracy claims.
 
 :::predict Predict before checking: why must third-party AI model providers be governed through existing **Supplier Management** and **Information Security** practices instead of informal team credit-card sign-ups?
 Because model providers handle organizational data, carry uptime/pricing terms, and introduce data-retention and compliance obligations identical to any strategic technology supplier. Governing them inside existing ITIL practices ensures contracts, data boundaries, and incident paths are enforceable before sensitive records enter the tool.

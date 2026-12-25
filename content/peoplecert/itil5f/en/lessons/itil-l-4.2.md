@@ -47,14 +47,41 @@ Real-world decisions rarely rely on one principle alone. Applying a single princ
 - **Simplifying without checking reality** (`Keep it simple` without `Start where you are`) accidentally deletes a manual check that existed for a binding tax or legal regulation.
 - **Iterating without visibility** (`Progress iteratively` without `Collaborate and promote visibility`) alarms auditors and partners who see rapid changes without shared evidence.
 
-Lead with the principle matching the primary risk in the scenario, then apply the remaining six as guardrails.
+Lead with the principle matching the primary risk in the scenario, then apply the remaining six as guardrails. Notice how each guardrail rescues a narrow decision in the invoice-matching project:
+- When operations pushes for instant deployment under **Focus on value**, **Start where you are** forces them to measure the current 35% manual exception rate first so hidden tax-code errors do not get baked into code.
+- When clerks defend all 19 legacy sign-offs under **Keep it simple** ("don't change our routine"), **Collaborate and promote visibility** brings internal audit and finance clerks to the same whiteboard to separate mandatory statutory checks from historical habit.
+- When engineering wants to build a single massive automation release over six months, **Progress iteratively with feedback** slices the rollout into one low-risk supplier family first, proving real accuracy in two weeks before expanding.
+- When automation engineers write RPA scripts directly on top of chaotic email approvals, **Think and work holistically** alongside **Optimize and automate** requires stabilizing upstream supplier invoice formats and removing redundant approval steps before writing automation code.
 
 ## Embedding principles into daily routines
 
 Principles printed on a wall poster change nothing. They shape real outcomes when embedded into existing governance and operational ceremonies:
-- **Planning reviews** ask: *Which consumer outcome does this serve (Focus on value), and what proven assets can we reuse (Start where you are)?*
-- **Design and architecture reviews** ask: *How does this affect upstream/downstream teams (Think and work holistically), and which redundant steps can we cut before automating (Keep it simple -> Optimize and automate)?*
-- **Sprint and release reviews** ask: *What real feedback arrived from the last increment, and who still needs visibility (Progress iteratively + Collaborate and promote visibility)?*
+- **Planning reviews** ask: *Which consumer outcome does this serve (`Focus on value`), and what proven assets or data from current operations can we reuse (`Start where you are`)?*
+- **Design and architecture reviews** ask: *How does this affect upstream suppliers, month-end close, and audit trails (`Think and work holistically`), and which redundant manual steps can we cut before automating (`Keep it simple and practical` followed by `Optimize and automate`)?*
+- **Sprint and release reviews** ask: *What real feedback arrived from the last small increment, and which stakeholders still need open access to exception trends (`Progress iteratively with feedback` and `Collaborate and promote visibility`)?*
+
+### Running the invoice-matching pilot with all seven principles
+
+```text
+Invoice-matching pilot record (7 principles applied):
+- Focus on value:        Target = shorter supplier payment cycle + zero audit exceptions
+- Start where you are:   Observed 19 steps -> 6 statutory checks kept, 7 redundant sign-offs cut
+- Iterate + Visibility:  Pilot 1 supplier category for 14 days; daily exception log open to audit
+- Holistic + Optimize:   Standardized supplier PDF intake before configuring RPA matching rules
+```
+
+After fourteen days, the finance shared-services team reviews exception counts and staff minutes saved together with internal audit. Because redundant approvals were stripped first and supplier intake was standardized, automation handles clean matches reliably while complex tax discrepancies still route to trained clerks.
+
+### Avoiding principle misuse during budget cuts and urgent incidents
+
+Under quarterly cost pressure, teams often quote **Keep it simple and practical** to justify skipping peer reviews, or quote **Progress iteratively with feedback** to push half-tested workflows onto finance clerks without training. Those shortcuts violate **Focus on value** and **Think and work holistically** because they export hidden error-correction hours onto downstream staff. Whenever a team proposes dropping a step, verify whether that step protects a mandatory audit trail, consumer safety check, or upstream data contract before removing it. Simplicity eliminates waste, never essential risk controls.
+
+### Differentiating similar exam options on itil-4.2
+
+Exam scenarios on the seven guiding principles test both exact principle recognition and **correct sequencing**:
+- Sequence **Start where you are** before redesigning from scratch, and sequence **Keep it simple and practical** plus **Optimize** strictly ahead of **Automate**.
+- Reject options where a team invokes one principle (such as **Focus on value** for speed or **Optimize and automate** for cost cuts) to bypass essential legal controls, ignore current reality, or hide work from affected stakeholders.
+- Prefer choices that apply **multiple principles together** as mutual guardrails across small, visible iterations.
 
 :::predict Predict before checking: an IT lead wants to deploy robotic process automation (RPA) immediately onto a 19-step manual invoice approval process that has a 35% rework rate and three redundant manager signatures. Which two guiding principles show why automating immediately is the wrong sequence?
 **Keep it simple and practical** and **Optimize and automate.** You must **optimize and simplify** the workflow first (removing redundant approvals and stabilizing the 35% rework causes) before automating; automating a broken process merely generates errors faster.
