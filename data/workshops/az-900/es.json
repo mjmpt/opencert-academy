@@ -94,7 +94,7 @@
   ],
   [
     "Mover y administrar el archivo de auditoría",
-    "Un bufete debe mover un archivo grande mediante una conexión lenta, conservarlo a bajo costo y enviar una alerta antes de alcanzar el límite de gasto mensual. Configura la transferencia, el nivel de almacenamiento y el aviso de gasto.",
+    "Un bufete debe mover un archivo grande mediante una conexión lenta, conservarlo a bajo costo y enviar una alerta antes de alcanzar el límite de gasto mensual. Configura la transferencia, el nivel de almacenamiento y el aviso de gasto. Aplica la etiqueta de departamento del grupo de recursos a cada VM para agrupar los costos.",
     [
       [
         "az900-q-0123",

@@ -1053,7 +1053,7 @@
     back.addEventListener("click", function () {
       history.replaceState(null, "", location.pathname + "#projects");
       projectList(host, F, course, true);
-      host.querySelector("button").focus();
+      host.querySelectorAll(".project-open")[index].focus();
     });
     history.replaceState(null, "", location.pathname + "?project=" + (index + 1) + "#projects");
     var heading = tagLang(el("h3", null, project.title), lang);
@@ -1137,7 +1137,19 @@
       var passed = fields.map(function (test) { return test(); }).filter(Boolean).length;
       outcome.hidden = false;
       var ok = passed === fields.length;
-      outcome.textContent = passed + "/" + fields.length + " · " + T[!ok ? "work.retry" : guided ? "work.coached" : "work.success"];
+      outcome.textContent = passed + "/" + fields.length + " · " + T[!ok ? "work.try" : guided ? "work.coached" : "work.success"];
+      if (!ok) outcome.appendChild(el("br"));
+      form.querySelectorAll(".project-field:not(.verified)").forEach(function (field) {
+        var retry = el("button", "btn ghost small");
+        retry.type = "button";
+        retry.appendChild(tagLang(el("span", null, field.querySelector("legend").textContent), lang));
+        retry.addEventListener("click", function () {
+          field.querySelector("input:checked").focus({ preventScroll: true });
+          field.scrollIntoView({ block: "center" });
+        });
+        outcome.append(" ", retry);
+      });
+      outcome.scrollIntoView({ block: "nearest" });
       next.hidden = !ok || index + 1 === F.projects.length;
       if (ok && !guided) {
         if (store) P = load();
@@ -1186,6 +1198,12 @@
         !Number.isSafeInteger(road.updated) || road.updated <= 0 || road.updated > Date.now() + DAY ||
         (progress.road && progress.road.updated >= road.updated)) return;
     progress.road = { role: road.role, choices: road.choices.slice(), start: road.start, updated: road.updated };
+  }
+
+  // At the last stage, show the preceding course alongside the current one.
+  function roadPair(plan) {
+    var first = Math.min(plan.start, plan.choices.length - 2);
+    return plan.choices.slice(first, first + 2);
   }
 
   function roadState(data, idx, progress) {
@@ -1280,6 +1298,10 @@
       host.append(stages, total, suggestion, el("p", "small muted", T["road.why"]), button, status);
       function refresh() {
         status.textContent = "";
+        var pair = roadPair(plan);
+        a.value = pair[0];
+        b.value = pair[1];
+        compare();
         total.textContent = T["road.work"] + " · " + duration(plan.choices.slice(plan.start).reduce(function (n, id) { return n + minutes(id); }, 0));
         recommendation(suggestion);
       }
@@ -1310,7 +1332,6 @@
         }
         draw();
       }
-      render();
       var ids = Object.keys(data.catalog).sort(function (a, b) { return name(a).localeCompare(name(b)); });
       var controls = el("div", "road-grid"), cards = el("div", "road-grid"), shared = el("p", "road-rec");
       shared.setAttribute("aria-live", "polite");
@@ -1322,7 +1343,7 @@
         var common = data.skills[a.value].filter(function (s) { return data.skills[b.value].includes(s); });
         shared.textContent = T["road.shared"] + " · " + (skills(common) || T["road.none"]);
       }
-      compare();
+      render();
     }).catch(function () { host.appendChild(el("p", "muted", T["dash.unavailable"])); });
   }
   var catalogPanel = doc.querySelector("[data-catalog-coverage]");

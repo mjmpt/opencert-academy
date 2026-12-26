@@ -94,7 +94,7 @@
   ],
   [
     "Trasferire e gestire l’archivio di audit",
-    "Uno studio legale deve trasferire un archivio voluminoso tramite una connessione lenta, conservarlo a basso costo e ricevere un avviso prima che la spesa mensile raggiunga il limite. Configura il trasferimento, il livello di archiviazione e l’avviso di spesa.",
+    "Uno studio legale deve trasferire un archivio voluminoso tramite una connessione lenta, conservarlo a basso costo e ricevere un avviso prima che la spesa mensile raggiunga il limite. Configura il trasferimento, il livello di archiviazione e l’avviso di spesa. Applica a ogni VM il tag del reparto del gruppo di risorse per raggruppare i costi.",
     [
       [
         "az900-q-0123",

@@ -1,7 +1,7 @@
 [
   [
     "Role assignment failure",
-    "A deployment operator can update resources but cannot grant a teammate the required access. Set a role that permits the needed administration while preserving the boundary in the ticket.",
+    "A deployment operator already has Contributor on rg-app. Keep that role. Which additional role listed below lets the operator assign access to teammates within rg-app?",
     [
       [
         "az104-q-0005",
@@ -10,7 +10,7 @@
         "User Access Administrator",
         "Reader",
         "Check whether the task includes creating role assignments.",
-        "Contributor manages resources but cannot assign roles."
+        "User Access Administrator allows role assignments at the assigned scope. Contributor alone cannot grant access."
       ]
     ]
   ],
@@ -94,7 +94,7 @@
   ],
   [
     "Retention and deployment handoff",
-    "A team is standardizing storage retention and repeatable infrastructure deployment. Move old blobs by age, and ensure the deployment template supplies environment-specific values without removing unrelated resources.",
+    "A team is standardizing storage retention and repeatable infrastructure deployment. Move old blobs by age, and ensure the deployment template supplies environment-specific values without removing unrelated resources. The application must also survive a zone outage within one region.",
     [
       [
         "az104-q-0022",
@@ -130,7 +130,7 @@
         "Spread instances across availability zones",
         "Place instances in separate regions",
         "Choose separate datacenters within the same region for zone failure resilience.",
-        "Availability zones are physically separate datacenters within a region."
+        "Each availability zone contains one or more datacenters. Spreading instances across zones keeps a single zone outage from taking down every instance."
       ]
     ]
   ]

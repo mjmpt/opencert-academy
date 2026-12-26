@@ -1,7 +1,7 @@
 [
   [
     "Falha na atribuição de função",
-    "Um operador de implantação pode atualizar recursos, mas não consegue conceder a um colega o acesso necessário. Defina uma função que permita a administração necessária, preservando o limite registrado no chamado.",
+    "Um operador de implantação mantém a função Contributor em rg-app. Qual função adicional da lista permite que ele conceda acesso aos colegas em rg-app?",
     [
       [
         "az104-q-0005",
@@ -10,7 +10,7 @@
         "User Access Administrator",
         "Reader",
         "Verifique se a tarefa inclui criar atribuições de função.",
-        "Contributor gerencia recursos, mas não pode atribuir funções."
+        "User Access Administrator permite atribuir funções no escopo definido. A função Contributor sozinha não permite conceder acesso."
       ]
     ]
   ],
@@ -94,7 +94,7 @@
   ],
   [
     "Retenção e transferência da implantação",
-    "Uma equipe está padronizando a retenção de armazenamento e a implantação repetível de infraestrutura. Mova blobs antigos com base na idade e garanta que o template de implantação receba valores específicos do ambiente sem remover recursos não relacionados.",
+    "Uma equipe está padronizando a retenção de armazenamento e a implantação repetível de infraestrutura. Mova blobs antigos com base na idade e garanta que o template de implantação receba valores específicos do ambiente sem remover recursos não relacionados. A aplicação também deve resistir à falha de uma zona na mesma região.",
     [
       [
         "az104-q-0022",
@@ -130,7 +130,7 @@
         "Distribuir instâncias entre zonas de disponibilidade",
         "Colocar instâncias em regiões separadas",
         "Escolha datacenters distintos na mesma região para resistir a falhas de zona.",
-        "As zonas de disponibilidade são datacenters fisicamente separados dentro de uma região."
+        "Cada zona de disponibilidade contém um ou mais datacenters. Distribuir as instâncias entre zonas evita que a falha de uma zona interrompa todas elas."
       ]
     ]
   ]
