@@ -1,14 +1,69 @@
 ---
-id: "aif-l-2.3"
-exam: "aif-c01"
-lang: "ar"
-title: "خدمات AWS والبنية التحتية لبناء تطبيقات الذكاء الاصطناعي التوليدي، ومفاضلات التكلفة"
-summary: "أي خدمة من AWS تناسب كل حاجة في الذكاء الاصطناعي التوليدي (Bedrock وSageMaker AI وJumpStart وAgentCore وStrands Agents وAmazon Quick وKiro)، ولماذا تساعد الخدمات المدارة، وكيف تؤثر خيارات الدفع عند الطلب والدفعي والسعة المخصصة والمناطق والنماذج المخصصة في التكلفة."
+id: aif-l-2.3
+exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-2.3
+lang: ar
+title: خدمات AWS والبنية التحتية لبناء تطبيقات الذكاء الاصطناعي التوليدي، ومفاضلات التكلفة
+summary: أي خدمة من AWS تناسب كل حاجة في الذكاء الاصطناعي التوليدي (Bedrock وSageMaker AI وJumpStart وAgentCore وStrands Agents وAmazon Quick
+  وKiro)، ولماذا تساعد الخدمات المدارة، وكيف تؤثر خيارات الدفع عند الطلب والدفعي والسعة المخصصة والمناطق والنماذج المخصصة في التكلفة.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+  title: What is Amazon Bedrock?
+  checked: 2026-11-24
+  expect:
+  - amazon bedrock
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html
+  title: SageMaker JumpStart (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - jumpstart
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html
+  title: What is Amazon Bedrock AgentCore?
+  checked: 2026-11-24
+  expect:
+  - agentcore
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
+  title: Provisioned Throughput (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - provisioned throughput
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html
+  title: Batch inference (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - batch inference
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html
+  title: Cross-Region inference (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - cross-region inference
+- url: https://aws.amazon.com/bedrock/pricing/
+  title: Amazon Bedrock pricing
+  checked: 2026-11-24
+  expect:
+  - input tokens
+  - provisioned throughput
+- url: https://aws.amazon.com/compliance/shared-responsibility-model/
+  title: Shared Responsibility Model (AWS)
+  checked: 2026-11-24
+  expect:
+  - shared responsibility
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## السيناريو
-
+:::brief السيناريو
 لدى شركة تأمين متوسطة الحجم أربع أفكار معتمدة للذكاء الاصطناعي التوليدي وفريق منصة صغير. يريد قسم المطالبات أداة لتلخيص المستندات. ويريد فريق علوم البيانات تجربة نموذج مفتوح الأوزان يمكنه فحصه. ويريد قسم تقنية المعلومات وكيلا داخليا لفتح تذاكر مكتب الخدمة. ويريد محللو الأعمال طرح أسئلة على بياناتهم بلغة طبيعية. يجب على قائد المنصة التوصية بخدمات AWS المناسبة، كما يريد الشريك المالي نموذج تكلفة قبل إطلاق أي شيء: "كم ندفع، ومتى، وماذا يحدث للفاتورة إذا تضاعف الاستخدام؟"
+:::
 
 ## ما تحتاج إلى معرفته
 
@@ -58,26 +113,26 @@ summary: "أي خدمة من AWS تناسب كل حاجة في الذكاء ال
 يكتب قائد المنصة التوصية ونموذج التكلفة.
 
 ```text
-GenAI platform recommendation (PLAT-58)
+توصية منصة GenAI (PLAT-58)
 
-1. Claims document summarizer
-   Service: Amazon Bedrock, on-demand, mid-size text model
-   Nightly backlog of old claims: Bedrock batch inference (lower price)
-2. Open-weights experiments
-   Service: SageMaker JumpStart, deploy to a SageMaker AI endpoint in the data science account
-   Cost control: auto-stop dev endpoints at 19:00
-3. Service desk agent
-   Service: Strands Agents code on AgentCore Runtime, ticket API via AgentCore Gateway
-4. Analyst questions on data
-   Service: Amazon Quick for business users
+1. ملخّص مستندات المطالبات
+   الخدمة: Amazon Bedrock، حسب الطلب، نموذج نصي متوسط
+   تراكم المطالبات القديمة ليلًا: الاستدلال الدفعي في Bedrock (بسعر أقل)
+2. تجارب الأوزان المفتوحة
+   الخدمة: SageMaker JumpStart، والنشر إلى نقطة نهاية SageMaker AI في حساب علوم البيانات
+   ضبط التكلفة: إيقاف نقاط نهاية التطوير تلقائيًا عند 19:00
+3. وكيل مكتب الخدمة
+   الخدمة: شيفرة Strands Agents على AgentCore Runtime، وTicket API عبر AgentCore Gateway
+4. أسئلة المحللين عن البيانات
+   الخدمة: Amazon Quick لمستخدمي الأعمال
 
-Cost model for item 1 (monthly)
-  New claims: 40,000 x (3,000 input + 400 output tokens)
-  Input:  120 M tokens    Output: 16 M tokens   -> on-demand price list x volume
-  Backlog: 200,000 claims once -> batch inference at the discounted batch price
-  If usage doubles: on-demand cost doubles linearly
-  Review point: if steady volume passes the break-even with Provisioned Throughput,
-                compare 1-month commitment price per model unit with on-demand spend
+نموذج التكلفة للعنصر 1 (شهريًا)
+  المطالبات الجديدة: 40,000 x (3,000 رمز إدخال + 400 رمز إخراج)
+  الإدخال: 120 M رمز    الإخراج: 16 M رمز   -> قائمة أسعار حسب الطلب x الحجم
+  التراكم: 200,000 مطالبة مرة واحدة -> استدلال دفعي بسعر الدفعة المخفض
+  إذا تضاعف الاستخدام: تتضاعف تكلفة الطلب حسب الطلب خطيًا
+  نقطة المراجعة: إذا تجاوز الحجم المستقر نقطة التعادل مع Provisioned Throughput،
+                فقارن سعر الالتزام لمدة 1-month لكل وحدة نموذج بإنفاق الطلب حسب الطلب
 ```
 
 ### قراءة نقطة التعادل
@@ -88,20 +143,79 @@ Cost model for item 1 (monthly)
 
 يجب على شركة التأمين إبقاء بيانات المطالبات داخل الاتحاد الأوروبي. يختار الفريق منطقة في الاتحاد الأوروبي يتوفر فيها النموذج المختار، وإذا استخدم الاستدلال عبر المناطق، يختار ملف تعريف جغرافي للاتحاد الأوروبي حتى تبقى الطلبات ضمن مناطق الاتحاد الأوروبي.
 
-## الأخطاء الشائعة
+### مثال توضيحي: وجّه كل عبء عمل وقارن تكلفته
 
+ينبغي لشركة التأمين أن تبدأ ملخّص المطالبات باستخدام Amazon Bedrock عند الطلب إذا كان حجم المطالبات غير مؤكد. فهذا يجنبها دفع تكلفة سعة محجوزة بينما لا يزال الفريق يقيس حجم الطلبات وجودة المخرجات. إذا أمكن تأجيل المطالبات القديمة إلى مهمة مجدولة، فالاستدلال بالدفعات خيار مناسب لهذا العمل المتراكم. قارنوا الخيارين باستخدام العدد نفسه من المستندات وإجمالي الرموز وفحوص القبول. لا يفيد انخفاض سعر الدفعات إلا إذا كان موعد التسليم مناسبًا لاحتياجات عمليات المطالبات.
+
+لدى مجموعة علوم البيانات متطلب مختلف: تريد فحص نموذج مفتوح والتجربة عليه. يتيح SageMaker JumpStart نشر نموذج مختار على نقطة نهاية SageMaker AI. ينبغي للفريق إدراج ساعات تشغيل نقطة النهاية في التقدير، إذ قد تترتب عليها رسوم أثناء الخمول. يقلل الإيقاف التلقائي لنقاط نهاية التطوير مدة التشغيل غير المستخدمة، بينما يتطلب توافر الإنتاج تصميمًا ومراجعة تكلفة منفصلين.
+
+بالنسبة إلى وكيل مكتب الخدمة، يمكن لـ Strands Agents تحديد منطق الوكيل، بينما يمكن لـ AgentCore تشغيله وإدارته. تستطيع Gateway إتاحة واجهة برمجة تطبيقات التذاكر كأداة. وتظل مسؤولية فريق المنصة عن الأذونات وفحوص الهوية وسياسة الإجراءات المتعلقة بإنشاء التذاكر. أما المحللون الذين يحتاجون إلى مساحة عمل موجهة للأعمال، فـ Amazon Quick أنسب من بناء وكيل مخصص لمجرد إتاحة الوصول باللغة الطبيعية.
+
+ينبغي أن تتتبع المراجعة الشهرية أعداد رموز الإدخال والإخراج الفعلية وحجم الدفعات وساعات تشغيل نقاط النهاية وزمن الاستجابة. إذا استقر الاستخدام التفاعلي، فقارنوا الإنفاق المقاس عند الطلب بالتزام Provisioned Throughput المطلوب. تحققوا من توافر النموذج ومتطلب شركة التأمين المتعلق ببيانات الاتحاد الأوروبي قبل اختيار منطقة أو ملف استدلال عبر المناطق. تستند التوصية إلى توقيت عبء العمل واحتياجات التحكم والاستخدام المقاس، بدل اختيار خدمة واحدة لكل فريق.
+
+:::predict يمكن لفريق المطالبات الانتظار حتى الليل لمعالجة العمل المتراكم، لكن المطالبات الجديدة تحتاج إلى استجابة تفاعلية، كما أن الحجم الشهري لا يزال غير مؤكد. ما خياري الاستدلال المناسبين لهذين النوعين من العمل؟
+استخدموا الخدمة عند الطلب للمطالبات الجديدة، وقيّموا الاستدلال بالدفعات للعمل المتراكم، إذ تقبل نتائجه التأخير. قيسوا كليهما باستخدام أحجام الرموز الفعلية والموعد النهائي للعمل المتراكم. لا تلتزموا بـ Provisioned Throughput حتى يستقر الطلب التفاعلي بما يكفي لتبرير الدفع مقابل السعة بالساعة.
+:::
+```oca-lab
+{
+  "id": "aif23-service-cost-branch-001",
+  "type": "branch",
+  "title": "وائم توقيت عبء العمل مع تكلفة الخدمة",
+  "start": "claims-timing",
+  "nodes": {
+    "claims-timing": {
+      "prompt": "لدى شركة التأمين مطالبات جديدة تفاعلية وعمل متراكم كبير يمكن إنجازه ليلًا. ولا يمكن التنبؤ بالحجم الشهري بعد. كيف ينبغي لمسؤول المنصة أن يبدأ مقارنة التكاليف؟",
+      "choices": [
+        {
+          "label": "ابدأوا الطلبات التفاعلية بالخدمة عند الطلب، وقارنوا الاستدلال بالدفعات لمعالجة العمل المتراكم ليلًا.",
+          "verdict": "best",
+          "outcome": "يُوائم كل نوع من العمل مع فترة الاستجابة المطلوبة، مع قياس الاستخدام.",
+          "explain": "تتجنب الخدمة عند الطلب الالتزام بالسعة، وتناسب الدفعات العمل الذي يمكنه الانتظار.",
+          "next": "endpoint-hours"
+        },
+        {
+          "label": "اشتروا Provisioned Throughput لكلا نوعي العمل قبل قياس الطلب.",
+          "verdict": "avoid",
+          "outcome": "قد تدفع شركة التأمين مقابل سعة لا يستخدمها عبء العمل غير المؤكد.",
+          "explain": "يصعب تبرير التزام ثابت بالساعة قبل استقرار الحجم."
+        }
+      ]
+    },
+    "endpoint-hours": {
+      "prompt": "ينشر علماء البيانات نموذجًا مفتوحًا على نقطة نهاية SageMaker AI لإجراء تجارب نهارية. وتظل نقطة النهاية قيد التشغيل ليلًا من دون أي طلبات. ما الذي ينبغي تضمينه في توصية التكلفة؟",
+      "choices": [
+        {
+          "label": "أدرجوا ساعات تشغيل نقطة النهاية، وحددوا جدول إيقاف معتمدًا للاستخدام التطويري.",
+          "verdict": "best",
+          "outcome": "يعكس التقدير مدة استخدام السعة ويزيل وقت الخمول الذي يمكن تجنبه.",
+          "explain": "تدخل ساعات تشغيل نقطة النهاية ضمن التكلفة حتى عندما لا تُجرى أي تجربة."
+        },
+        {
+          "label": "احتسبوا الرموز المُنشأة فقط أثناء استخدام أحد العلماء للنموذج.",
+          "verdict": "avoid",
+          "outcome": "يغفل التقدير رسوم وقت خمول نقطة النهاية.",
+          "explain": "قد تُحاسب سعة نقطة النهاية المستضافة ذاتيًا بحسب ساعات المثيل حتى من دون حركة مرور."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning الأخطاء الشائعة
 - **شراء Provisioned Throughput لتجربة تجريبية.** الالتزامات تناسب الحجم المستقر والمثبت؛ ابدأ بالدفع عند الطلب.
 - **استخدام استدعاءات الوقت الفعلي للأعمال المتراكمة الكبيرة.** الاستدلال الدفعي أرخص عندما يمكن للنتائج الانتظار.
 - **ترك نقاط نهاية SageMaker AI قيد التشغيل.** نقاط النهاية المستضافة ذاتيا تُحتسب بالساعة حتى بدون حركة مرور.
 - **افتراض توفر كل نموذج في كل منطقة.** تحقق من توفر النموذج وإقامة البيانات قبل التصميم.
 - **نسيان حصة العميل في الأمان.** تؤمن AWS السحابة، وأنت تؤمن بياناتك والوصول وتطبيقك.
+:::
 
-## تركيز الاختبار
-
+:::exam-lens تركيز الاختبار
 - مطابقة كل حاجة مع Bedrock أو SageMaker AI أو JumpStart أو AgentCore أو Strands Agents أو Amazon Quick أو Kiro.
 - شرح مزايا خدمات الذكاء الاصطناعي التوليدي المدارة: خفض العائق، والسرعة، والكفاءة، والتكلفة.
 - وصف فوائد الأمان والامتثال والمسؤولية المشتركة للبنية التحتية في AWS.
 - المقارنة بين تكاليف الدفع عند الطلب والدفعي وProvisioned Throughput والنماذج المخصصة، وتأثير زمن الاستجابة والتوفر والمنطقة.
+:::
 
 ## الملخص
 

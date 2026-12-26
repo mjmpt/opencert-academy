@@ -1,14 +1,47 @@
 ---
 id: aif-l-3.4
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-3.4
 lang: pt-br
-title: "Avaliação de modelos de fundação: revisão humana, benchmarks, avaliações do Bedrock e métricas"
-summary: "Como avaliar a saída de FMs com revisão humana, conjuntos de benchmark e as avaliações do Amazon Bedrock, e o que medem ROUGE, BLEU, BERTScore e LLM-as-a-judge."
+title: 'Avaliação de modelos de fundação: revisão humana, benchmarks, avaliações do Bedrock e métricas'
+summary: Como avaliar a saída de FMs com revisão humana, conjuntos de benchmark e as avaliações do Amazon Bedrock, e o que medem ROUGE, BLEU,
+  BERTScore e LLM-as-a-judge.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html
+  title: Evaluate the performance of Amazon Bedrock resources
+  checked: 2026-11-24
+  expect:
+  - evaluation
+  - judge model
+  - human workers
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html
+  title: AIF-C01 exam guide, Domain 3 (AWS)
+  checked: 2026-11-24
+  expect:
+  - rouge
+  - bertscore
+  - llm-as-a-judge
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-use-augmented-ai-a2i-human-review-loops.html
+  title: Amazon Augmented AI for human review (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - human review
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa de mídia quer usar um modelo de fundação para escrever os resumos curtos que aparecem abaixo de cada notícia e para traduzi-los ao alemão e ao francês. O editor-chefe não aprova nada sem provas: "Mostre que os resumos são precisos e estão no nosso tom, e que as traduções são boas, antes de publicar qualquer um." A engenheira de ML tem três modelos candidatos e duas semanas. Ela precisa de um plano de avaliação em que a liderança possa confiar e que a equipe consiga executar de novo sempre que um modelo ou prompt mudar.
+:::
 
 ## O que você precisa saber
 
@@ -94,20 +127,70 @@ O Modelo C não atinge o critério. Os modelos A e B estão próximos em todas a
 
 O conjunto de teste, o prompt e as configurações dos jobs ficam salvos. Quando a equipe muda o prompt ou surge uma nova versão do modelo, ela roda os mesmos jobs de novo e compara com essa linha de base antes de trocar.
 
-## Armadilhas comuns
+:::predict A equipe deve escolher o Modelo A porque ele obteve a maior pontuação ROUGE-L?
+Evidência: A tem pontuação ROUGE-L de 0.41, enquanto B tem 0.39; B obteve BERTScore de 0.89, nota 4.6 de correção pelo avaliador e aprovação de 92 por cento pelos editores, valores próximos aos correspondentes de A: 0.90, 4.7 e 94 por cento. Primeiro, aplique o limite de aprovação definido, incluindo zero erros factuais na amostra humana. Se A e B forem aprovados, a diferença de qualidade medida é pequena, e o custo mais baixo e o tempo de resposta mais rápido de B favorecem a relação de compromisso declarada pela equipe. Antes da troca, confirme que a amostra humana não contém falhas factuais. ROUGE-L mede a correspondência com a redação de referência, portanto, sua vantagem, por si só, não comprova precisão, tom ou aptidão para publicação. Mantenha o mesmo conjunto de teste e execute-o novamente após alterações no modelo ou no prompt.
+:::
 
+```oca-lab
+{
+  "id": "aif34-branch-evaluation-choice",
+  "type": "branch",
+  "title": "Escolha uma decisão de avaliação",
+  "start": "metric",
+  "nodes": {
+    "metric": {
+      "prompt": "O Modelo A supera o ROUGE-L por 0.02, mas os dois candidatos têm resultados próximos na nota do avaliador e na aprovação dos editores. Que evidências devem orientar a escolha?",
+      "choices": [
+        {
+          "label": "Escolha A apenas porque seu valor de ROUGE-L é o mais alto.",
+          "verdict": "avoid",
+          "outcome": "A escolha desconsidera a análise humana e outros critérios.",
+          "explain": "ROUGE-L mede a sobreposição de sequências de palavras em relação às referências."
+        },
+        {
+          "label": "Verifique o limite de erros factuais da análise humana e compare o conjunto completo de métricas antes de considerar custo e velocidade.",
+          "verdict": "best",
+          "outcome": "A decisão usa o critério de qualidade da equipe e as contrapartidas comerciais.",
+          "explain": "A sobreposição, por si só, não comprova precisão factual nem adequação ao estilo da equipe.",
+          "next": "rerun"
+        }
+      ]
+    },
+    "rerun": {
+      "prompt": "O prompt muda antes do lançamento. Como a equipe deve verificar se houve regressão?",
+      "choices": [
+        {
+          "label": "Crie uma amostra nova e mais fácil e compare as pontuações brutas.",
+          "verdict": "avoid",
+          "outcome": "A comparação não consegue isolar a alteração do prompt.",
+          "explain": "Uma amostra diferente muda a base de comparação."
+        },
+        {
+          "label": "Execute novamente o conjunto de teste salvo com as mesmas configurações de avaliação e compare com a referência.",
+          "verdict": "best",
+          "outcome": "O novo prompt é comparado com base em evidências reproduzíveis.",
+          "explain": "Manter estáveis o conjunto de dados e as configurações permite interpretar a alteração."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - **Confiar apenas em benchmarks públicos.** Eles mostram a capacidade geral, não o desempenho no seu conteúdo e no seu estilo.
 - **Tratar ROUGE ou BLEU como verdade.** Eles contam palavras sobrepostas e deixam passar paráfrases corretas e erros factuais.
 - **Pular a revisão humana.** Tom, sensibilidade e erros factuais sutis exigem pessoas, pelo menos em uma amostra.
 - **Confiar cegamente em um juiz LLM.** Compare as notas dele com as avaliações humanas antes de depender dele.
 - **Avaliar uma vez só.** Refaça as avaliações sempre que o modelo, o prompt ou os dados mudarem.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Escolha entre avaliação humana, conjuntos de benchmark, métricas automáticas e LLM-as-a-judge para um cenário.
 - Descreva o que as avaliações do Amazon Bedrock oferecem: avaliações programáticas, humanas, com modelo juiz e de RAG.
 - Associe ROUGE à sumarização, BLEU à tradução e BERTScore à similaridade semântica.
 - Explique os limites das métricas baseadas em sobreposição.
+:::
 
 ## Resumo
 

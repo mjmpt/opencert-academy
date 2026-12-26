@@ -1,14 +1,51 @@
 ---
 id: aif-l-1.2
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-1.2
 lang: es
-title: "Casos prácticos de IA, cuándo no usar IA y cómo elegir la técnica de ML"
-summary: "Dónde la IA aporta valor, cuándo una regla o un informe supera a un modelo, y cómo relacionar una pregunta de negocio con regresión, clasificación o agrupamiento."
+title: Casos prácticos de IA, cuándo no usar IA y cómo elegir la técnica de ML
+summary: Dónde la IA aporta valor, cuándo una regla o un informe supera a un modelo, y cómo relacionar una pregunta de negocio con regresión,
+  clasificación o agrupamiento.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html
+  title: AIF-C01 exam guide, Domain 1 (AWS)
+  checked: 2026-11-24
+  expect:
+  - regression, classification, clustering
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html
+  title: Metrics and validation (Amazon SageMaker Autopilot)
+  checked: 2026-11-24
+  expect:
+  - regression
+  - binary classification
+  - multiclass classification
+- url: https://docs.aws.amazon.com/personalize/latest/dg/what-is-personalize.html
+  title: What is Amazon Personalize?
+  checked: 2026-11-24
+  expect:
+  - personalize
+  - recommendations
+- url: https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lens.html
+  title: Machine Learning Lens (AWS Well-Architected)
+  checked: 2026-11-24
+  expect:
+  - machine learning lens
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de logística tiene una lista de "ideas de IA" con doce elementos tras un taller de estrategia. El director de sistemas pide al equipo de arquitectura que las clasifique antes de la próxima reunión de dirección. Algunas ideas encajan bien: predecir cuántos paquetes recibirá cada depósito la semana que viene, marcar paquetes dañados a partir de imágenes de cámaras de la cinta transportadora, agrupar clientes según su comportamiento de envío. Otras son dudosas: "usar IA para calcular el IVA de las facturas", "usar IA para decidir qué conductor puede legalmente conducir esta noche" y "usar IA para el informe mensual de ingresos". El equipo necesita una forma clara de decir sí, no o "usa algo más sencillo", y, para cada sí, saber qué técnica de ML aplica.
+:::
 
 ## Lo que necesita saber
 ### Dónde aportan valor la IA y el ML
@@ -92,20 +129,77 @@ Beneficio neto mensual:                      unos 24.600 -> seguir con el piloto
 
 Estas cifras son estimaciones, pero escribirlas convierte "la IA suena bien" en una decisión que el comité puede comprobar después del piloto.
 
-## Errores comunes
+### Ejemplo resuelto: ordenar la lista de tareas según la incertidumbre y las consecuencias
 
+Para cada elemento pendiente, anota el resultado solicitado, la fuente de referencia y el costo de una respuesta incorrecta. Una estimación del volumen de paquetes puede admitir un intervalo de pronóstico si quienes planifican el personal de los depósitos pueden ajustar los turnos. Un clasificador de imágenes puede derivar los daños probables a inspección si los casos inciertos siguen siendo revisables. Agrupar clientes puede ser útil para explorar los datos, pero el equipo necesita una persona responsable del área de negocio que interprete los grupos antes de actuar. En cambio, el cálculo de impuestos y la habilitación legal de conductores se rigen por normas oficiales que deben aplicarse de forma uniforme, mientras que los ingresos mensuales se calculan a partir de transacciones registradas. Estas tareas no se benefician de un patrón probabilístico cuando una consulta o una regla exacta puede resolverlas. Después, comprueba si existen datos históricos representativos y suficientemente limpios, y si el negocio puede medir un beneficio que justifique los costos de recopilación, etiquetado, alojamiento y supervisión. Para las ideas aceptadas, elige una técnica acorde con el objetivo: una cantidad continua, una categoría conocida o grupos de similitud sin etiquetas. Registra una alternativa para los casos de baja confianza e identifica quién revisa las excepciones. Esta hoja de trabajo ayuda al equipo de arquitectura a rechazar usos inadecuados con fundamento, en vez de tratar cada sugerencia del taller como un proyecto de modelos.
+
+### Nota de revisión: convierte la decisión en algo medible
+
+Antes de aprobar cualquier opción, acuerda una referencia de comparación y una condición para detener el trabajo. Para los pronósticos de paquetes, compara el error con el método de planificación actual del depósito y mide si el personal puede usar el resultado a tiempo. Para detectar daños, evalúa precisión y exhaustividad con imágenes que representen la iluminación, los ángulos de cámara y las condiciones de los paquetes que producen realmente las cintas transportadoras; deriva los casos inciertos a inspección. Para los segmentos de clientes, comprueba que los grupos sean lo bastante estables como para interpretarlos y que una persona responsable de marketing pueda explicar un uso apropiado. Calcula el esfuerzo de etiquetado y revisión continua, además del costo de inferencia. Si la muestra histórica omite los picos estacionales o contiene decisiones sesgadas, el equipo debe reunir mejores evidencias antes de entrenar. Así, la conversación de arquitectura se basa en un resultado de negocio comprobable y no en la mera presencia de un modelo en el diseño.
+
+:::predict La lista de tareas incluye pronosticar el volumen de paquetes, detectar daños con cámaras, agrupar clientes, calcular exactamente el IVA, determinar la habilitación legal de conductores y elaborar un informe mensual de ingresos; ¿cuáles deberían avanzar como opciones de aprendizaje automático?
+Considera como opciones el pronóstico, la clasificación de imágenes y la agrupación de clientes, si la calidad de los datos y el beneficio medible son adecuados. Usa reglas o cálculos exactos para el IVA y la habilitación de conductores, y una consulta o un panel para los ingresos. Relaciona, respectivamente, las técnicas candidatas con la regresión, la clasificación y la agrupación no supervisada.
+:::
+```oca-lab
+{
+  "id": "aif-c01-backlog-triage",
+  "type": "branch",
+  "title": "Clasifica una lista de tareas de IA según el objetivo y las evidencias",
+  "start": "exact",
+  "nodes": {
+    "exact": {
+      "prompt": "La lista de tareas de logística incluye el cálculo del IVA y la habilitación de conductores. ¿Qué debería hacer primero el equipo de arquitectura?",
+      "choices": [
+        {
+          "label": "Aplica reglas exactas al IVA y a la habilitación de conductores, y reserva la evaluación de aprendizaje automático para tareas con patrones en los datos y beneficios medibles.",
+          "verdict": "best",
+          "outcome": "La lista evita respuestas probabilísticas cuando la decisión debe regirse por normas oficiales.",
+          "explain": "Un modelo no es adecuado cuando una regla estable o un cálculo exacto produce el resultado necesario. Separa esos elementos antes de elegir opciones de aprendizaje automático.",
+          "next": "candidate"
+        },
+        {
+          "label": "Entrena un clasificador con facturas y decisiones anteriores sobre conductores para sustituir las reglas actuales.",
+          "verdict": "avoid",
+          "outcome": "La propuesta podría reproducir incoherencias históricas en lugar de aplicar exactamente las normas vigentes.",
+          "explain": "Las etiquetas históricas no convierten un requisito basado en reglas en un problema de predicción. Mantén deterministas las decisiones exactas y comprueba si los demás casos presentan un patrón real."
+        }
+      ]
+    },
+    "candidate": {
+      "prompt": "El equipo evalúa pronosticar la cantidad de paquetes de cada depósito para la próxima semana. ¿Qué técnica y criterio de aceptación son adecuados?",
+      "choices": [
+        {
+          "label": "Usa agrupación y considera la etiqueta de cada grupo como la cantidad exacta de paquetes prevista.",
+          "verdict": "avoid",
+          "outcome": "Los grupos de similitud no proporcionan directamente un pronóstico numérico para cada depósito.",
+          "explain": "La agrupación encuentra grupos sin etiquetas; no predice la cantidad continua de paquetes. Ajusta el método al objetivo y evalúa el resultado."
+        },
+        {
+          "label": "Evalúa una regresión supervisada con cantidades históricas representativas y mide el error del pronóstico frente a una referencia de planificación.",
+          "verdict": "best",
+          "outcome": "El equipo puede determinar si un pronóstico numérico mejora la planificación del depósito lo suficiente como para justificar su operación.",
+          "explain": "La cantidad de paquetes es una medida continua, por lo que la regresión es una opción adecuada. Compárala con una referencia y con el valor para el negocio antes de implementarla."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Usar ML donde existe una fórmula.** Los impuestos, los intereses y los umbrales legales necesitan respuestas exactas. Use reglas.
 - **Confundir regresión con clasificación.** Si la salida es un número en una escala, es regresión, aunque después lo redondees.
 - **Tratar el agrupamiento como clasificación.** El agrupamiento no tiene etiquetas de antemano. Si ya conoce las categorías y tiene ejemplos etiquetados, es clasificación.
 - **Saltarse el análisis de costo-beneficio.** Un modelo que ahorra menos de lo que cuesta ejecutarlo es un proyecto fallido, por muy preciso que sea.
 - **Prometer automatización total desde el primer día.** Empiece asistiendo decisiones humanas, mida la tasa de error y después automatice los casos rutinarios.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Reconocer cuándo la IA y el ML aportan valor: apoyo a la decisión, escala y automatización.
 - Reconocer cuándo no: se necesitan resultados exactos, reglas conocidas, datos pobres, costo por encima del beneficio.
 - Elegir regresión, clasificación o agrupamiento según la forma de la respuesta y si existen etiquetas.
 - Asociar aplicaciones con nombre (visión, NLP, voz, recomendaciones, fraude, pronósticos, bases de conocimiento, agentes) con problemas de ejemplo.
+:::
 
 ## Resumen
 

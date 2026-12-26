@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A recruitment platform uses ML to rank job applicants and a GenAI assistant to write feedback to candidates who were not shortlisted. A journalist contacts the company with an analysis: applicants over 50 appear far less often in the top ranks, and one rejected candidate received feedback that mentioned a "lack of recent degree", which was not in her application. The chief risk officer opens an incident and asks the AI lead for a full responsible AI review: what went wrong, what the legal exposure is, and what controls the platform needs.
+:::
 
 ## What you need to know
 
@@ -133,21 +133,37 @@ The model never saw an "age" column. It learned age from "years since graduation
 
 After retraining, the team reruns the subgroup analysis on a held-out set before release. The release gate requires selection rates across age groups to be within an agreed range, and precision per group to be similar, so the fix does not simply shortlist more people at random.
 
-## Common pitfalls
+### Worked subgroup review
 
+A responsible AI review starts by stating the decision the system supports, who can be affected, and what evidence exists for each stage. A ranking model may not make the final hiring decision, but its position can influence which applications a recruiter reads. A writing assistant may not select candidates, but invented feedback can still harm a person's reputation and create legal exposure. The review should therefore include both automated ranking and generated communication. For each stage, record its owner, intended use, affected population, input data, output, and human control. Do not treat a human in the loop as a complete safeguard unless the person can see the evidence, has time to challenge it, and can override the result without penalty.
+
+Use a held-out evaluation set that resembles the population and operating conditions expected in production. Report overall performance and subgroup results together. Selection rate can show whether groups reach the next stage at different rates; precision and recall help show what happens after a group is selected or screened out. A single overall accuracy number can conceal group differences, especially when one group dominates the sample. Check sample size and uncertainty before comparing small groups. If the results are unstable, gather representative data or use a cautious human review path rather than claiming that a noisy metric proves fairness.
+
+Dataset review should inspect both labels and features. Historical outcomes can encode earlier human preferences, while seemingly neutral fields can act as proxies for protected characteristics. Removing a protected column does not remove every correlated signal. Ask how each feature was collected, whether it is job related, and whether its use has been approved for the decision. Review missing values and coverage by group. A model trained on people who were previously selected may be least informative about people excluded by the old process. Keep the data lineage and label rationale with the evaluation record so later reviewers can distinguish a model issue from a source-data issue.
+
+Production monitoring should reuse the evaluation's meaningful subgroup measures and define an owner for investigation. Compare like with like across time, note changes to the applicant pool or process, and set a documented response when an agreed guardrail is crossed. A finding does not automatically prove discrimination, but it does require examination. The response may include pausing an automated stage, checking whether a feature or label shifted, reviewing a sample with qualified humans, and consulting legal or compliance staff. Preserve the affected model version and decision evidence so the team can reproduce what happened. When the problem involves generated text, retain the prompt inputs and source fields needed for review under the privacy policy, and do not expose unnecessary personal data in broad logs.
+
+A release record should also identify which guardrails and review steps were active for the exact version. A content filter can reduce selected harmful or sensitive outputs, and a grounding check can flag text unsupported by supplied evidence, but neither establishes that a ranking is fair. Keep their results alongside subgroup measures rather than combining them into a single “responsible” score. If a candidate disputes feedback, preserve the source criteria, generated text, and review outcome in the approved record so the team can determine whether the system introduced a false statement. Limit access to that record because it may contain applicant information.
+
+:::predict A retrained hiring model has similar overall accuracy to its predecessor, but the held-out review shows lower precision for applicants over 50 while selection rates are closer across groups. Is the release gate met, and what should the review team do next?
+No. Similar overall accuracy and improved selection-rate balance do not establish that the updated model meets every agreed group-level quality criterion. Inspect the affected group's sample size, labels, feature effects, and error types; compare the result with the prior version on the same held-out data; and involve the model owner and responsible review staff before release. Keep automated ranking paused or under the approved human review path until the gap is understood and the release criteria are met. Record the decision and the evidence rather than describing one metric as proof of fairness.
+:::
+
+:::warning Common pitfalls
 - **Dropping the protected attribute and stopping there.** Proxies such as postcode or graduation year can carry the same bias.
 - **Using past human decisions as labels without checking them.** The model learns the old bias.
 - **Measuring only overall accuracy.** Compute metrics per subgroup.
 - **Relying on prompts for safety.** Use Guardrails filters and grounding checks, plus human review for high-impact outputs.
 - **Ignoring model size and energy.** A smaller model that meets the need is the more responsible choice.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define bias, fairness, inclusivity, robustness, safety and veracity.
 - Identify tools such as Amazon Bedrock Guardrails, SageMaker Clarify and A2I and what each does.
 - Recognize GenAI legal risks: IP claims, biased outputs, loss of trust, end user risk and hallucinations.
 - Describe good dataset characteristics and the effects of bias and variance on groups.
 - Describe ways to detect and monitor bias: label quality analysis, human audits and subgroup analysis.
+:::
 
 ## Summary
 

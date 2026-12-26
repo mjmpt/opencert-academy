@@ -1,14 +1,65 @@
 ---
 id: aif-l-1.3
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-1.3
 lang: fr
-title: "Cycle de vie du développement IA/ML : étapes du pipeline, sources de modèles et options de production"
-summary: "Les étapes d'un pipeline ML de l'objectif métier à la surveillance, l'origine des modèles, la manière dont ils sont servis en production et les services AWS qui soutiennent chaque étape."
+title: 'Cycle de vie du développement IA/ML : étapes du pipeline, sources de modèles et options de production'
+summary: Les étapes d'un pipeline ML de l'objectif métier à la surveillance, l'origine des modèles, la manière dont ils sont servis en production
+  et les services AWS qui soutiennent chaque étape.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html
+  title: What is Amazon SageMaker AI?
+  checked: 2026-11-24
+  expect:
+  - sagemaker
+- url: https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lens.html
+  title: Machine Learning Lens (AWS Well-Architected)
+  checked: 2026-11-24
+  expect:
+  - machine learning lens
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html
+  title: Amazon SageMaker Ground Truth
+  checked: 2026-11-24
+  expect:
+  - ground truth
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store.html
+  title: Amazon SageMaker Feature Store
+  checked: 2026-11-24
+  expect:
+  - feature store
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html
+  title: SageMaker JumpStart (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - jumpstart
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+  title: What is Amazon Bedrock?
+  checked: 2026-11-24
+  expect:
+  - amazon bedrock
+  - foundation models
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html
+  title: AIF-C01 exam guide, Domain 1 (AWS)
+  checked: 2026-11-24
+  expect:
+  - kiro
+  - amazon quick
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Un fournisseur d'électricité souhaite prédire quels transformateurs de son réseau risquent de tomber en panne dans les 90 prochains jours, afin que les équipes de terrain puissent les remplacer avant une coupure. Un data scientist a construit un modèle prometteur dans un notebook au trimestre dernier, mais personne ne sait comment le mettre en production, qui en est responsable ni comment maintenir sa précision. Le responsable des opérations ouvre un ticket : « Il nous faut un processus répétable, des données jusqu'au modèle en production, avec des étapes claires et des services AWS nommés, avant de financer la phase deux. » L'architecte cloud définit le cycle de vie.
+:::
 
 ## Ce qu'il faut savoir
 
@@ -90,21 +141,78 @@ Les équipes de terrain planifient leur semaine le lundi matin. Personne n'a bes
 
 Le plan désigne un responsable par étape : l'équipe d'ingénierie des données gère la collecte et la préparation, le data scientist gère l'entraînement et l'évaluation, le responsable des opérations approuve les modèles dans le registre, et l'équipe plateforme gère le déploiement et la surveillance. Une responsabilité claire est ce qui a transformé un notebook en produit.
 
-## Pièges courants
+### Exemple guidé : rendre le cycle de vie vérifiable à chaque transfert
 
+Le notebook de la compagnie d’électricité est une expérience, pas encore un processus de production. Au cadrage, consignez la période de risque, la fréquence d’évaluation et la mesure métier afin que le pipeline de données et l’évaluation servent le même objectif. Attribuez un responsable à chaque source de données et conservez un instantané reproductible ou une référence de version. La préparation devrait documenter les jointures, les valeurs manquantes et les calculs de caractéristiques afin que l’exécution suivante produise des entrées comparables. Les enregistrements d’entraînement doivent relier le code, les données et les paramètres à un artefact de modèle. L’évaluation devrait utiliser des exemples mis de côté et la mesure qui reflète le coût opérationnel des pannes manquées par rapport aux inspections inutiles. Avant le déploiement, consignez qui vérifie le résultat et approuve la mise en service. Après le lancement, enregistrez la version du modèle avec chaque score et surveillez les données d’entrée ainsi que la qualité du modèle par rapport à la référence. Un changement détecté par la surveillance devrait créer une tâche de vérification, sans réentraînement silencieux ni remplacement de l’artefact déployé. Le tableau des responsabilités de l’équipe devrait couvrir la collecte, les caractéristiques, l’entraînement, l’approbation, l’exploitation du point de terminaison ou du traitement par lots et le réentraînement. Ces traces permettent aux équipes d’exploitation d’expliquer quel modèle a produit une liste hebdomadaire, de la reproduire et de revenir à une version antérieure de mauvaise qualité. Elles révèlent aussi si le résultat du modèle justifie encore le coût de collecte et de traitement des données.
+
+### Examen de mise en service : conserver une voie de retour arrière
+
+La compagnie d’électricité devrait comparer les résultats du modèle candidat au processus d’exploitation actuel, et pas seulement aux mesures de son notebook. Documentez la taille attendue de la liste hebdomadaire, le coût d’envoyer des équipes sur des transformateurs en bon état et le risque de manquer une panne imminente. Conservez le modèle précédemment approuvé afin de pouvoir revenir à cette version si la nouvelle en produit un changement inattendu. Une liste de scores devrait indiquer la version du modèle et l’heure de génération, et les retours du terrain ne devraient être transmis à l’équipe comme données étiquetées qu’après validation. Ces décisions relient la surveillance technique à un responsable de service redevable et à une réponse concrète lorsque la qualité change.
+
+:::predict Le modèle de transformateur semblait prometteur dans un notebook, mais personne ne peut désigner son responsable en production ni reproduire son entraînement. Quelles traces du cycle de vie la deuxième phase devrait-elle exiger ?
+Exiger un pipeline reproductible et versionné, depuis les données collectées et préparées jusqu’aux caractéristiques, aux étiquettes, à l’entraînement, au réglage et à l’évaluation sur des données mises de côté. Enregistrer le modèle avec une approbation nominative, consigner la version déployée avec les scores, attribuer la responsabilité de la surveillance et du réentraînement, et définir la mesure opérationnelle qui justifie la poursuite de son utilisation.
+:::
+```oca-lab
+{
+  "id": "aif-c01-transformer-lifecycle-release",
+  "type": "branch",
+  "title": "Transformer le notebook sur les transformateurs en modèle de production contrôlé",
+  "start": "repeat",
+  "nodes": {
+    "repeat": {
+      "prompt": "La compagnie d’électricité dispose d’un notebook prometteur, mais ne peut pas reproduire son entraînement ni nommer le responsable du modèle. Que devrait établir en premier le plan de la deuxième phase ?",
+      "choices": [
+        {
+          "label": "Versionner les données, le code, les caractéristiques et la configuration d’entraînement dans un pipeline reproductible avec des responsables désignés pour chaque étape.",
+          "verdict": "best",
+          "outcome": "L’équipe peut reproduire une exécution et déterminer qui est responsable à chaque transfert.",
+          "explain": "Un notebook à lui seul ne décrit pas un processus de production reproductible. Relier les entrées, le code, les paramètres et les responsables assure la traçabilité de l’entraînement.",
+          "next": "promote"
+        },
+        {
+          "label": "Déployer directement le résultat du notebook et laisser chaque équipe de terrain décider quelle liste de scores est à jour.",
+          "verdict": "avoid",
+          "outcome": "Des équipes différentes pourraient agir à partir d’artefacts de modèle non suivis, sans évaluation reproductible ni responsable désigné.",
+          "explain": "La production exige une version de modèle connue, un déploiement contrôlé et des responsabilités claires. Une diffusion informelle ne fournit aucune trace du cycle de vie."
+        }
+      ]
+    },
+    "promote": {
+      "prompt": "L’exécution reproductible produit un modèle candidat. Quelle étape de validation doit avoir lieu avant que les équipes utilisent ses scores hebdomadaires ?",
+      "choices": [
+        {
+          "label": "L’évaluer sur des données mises de côté selon la mesure de panne convenue, enregistrer le candidat et exiger une approbation nominative avant le déploiement.",
+          "verdict": "best",
+          "outcome": "L’artefact mis en service dispose de données probantes documentées et d’une personne approbatrice redevable.",
+          "explain": "L’évaluation sur des données mises de côté vérifie la généralisation, et l’enregistrement avec approbation rend vérifiable le choix de production. La mesure devrait refléter l’objectif opérationnel énoncé."
+        },
+        {
+          "label": "Mettre en service l’exécution la plus récente, car une date d’entraînement récente prouve qu’elle est plus précise.",
+          "verdict": "avoid",
+          "outcome": "Un modèle plus récent pourrait parvenir aux équipes sans preuve que sa qualité respecte les exigences de la compagnie d’électricité.",
+          "explain": "La récence ne constitue pas un résultat d’évaluation. Comparez les performances du candidat sur des données inédites et conservez une trace d’approbation avant sa mise en service."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Pièges courants
 - **Sauter le cadrage du problème.** Sans cible claire ni métrique de succès, l'équipe ne peut pas juger si le modèle est suffisamment bon.
 - **Laisser fuiter les données de test dans l'entraînement.** Si le jeu de test influence l'entraînement ou la conception des caractéristiques, les scores d'évaluation paraissent meilleurs que les performances réelles.
 - **Considérer le déploiement comme la fin.** Les modèles se dégradent à mesure que les données changent. La surveillance et le réentraînement font partie du cycle de vie.
 - **Entraîner un modèle de fondation de zéro.** Partez d'un modèle pré-entraîné et adaptez-le ; le pré-entraînement complet coûte beaucoup plus cher.
 - **Confondre Ground Truth et Model Monitor.** Ground Truth étiquette les données avant l'entraînement. Model Monitor surveille les modèles après le déploiement.
+:::
 
-## Points clés de l'examen
-
+:::exam-lens Points clés de l'examen
 - Classer les étapes du pipeline ML dans l'ordre et indiquer ce que chacune produit.
 - Nommer le service AWS qui prend en charge une étape donnée (Ground Truth, Feature Store, Data Wrangler, Model Registry, Model Monitor, Pipelines).
 - Décrire les sources de modèles : modèles open source pré-entraînés, modèles ajustés (fine-tuned) et entraînement personnalisé.
 - Comparer un service d'API géré et une API auto-hébergée pour utiliser un modèle en production.
 - Reconnaître où se situent Amazon Bedrock, SageMaker AI, Amazon Quick et Kiro.
+:::
 
 ## Résumé
 

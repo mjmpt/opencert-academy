@@ -1,14 +1,55 @@
 ---
 id: aif-l-3.1
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-3.1
 lang: ja
-title: "FM アプリケーションの設計: モデル選定、推論パラメータ、カスタマイズコスト、エージェント"
-summary: "基盤モデルの選定基準、Temperature・Top P・長さ制限の働き、プロンプトキャッシュの効果、事前トレーニング・ファインチューニング・インコンテキスト学習・RAG・蒸留のコスト比較、およびエージェントの活用を解説します。"
+title: 'FM アプリケーションの設計: モデル選定、推論パラメータ、カスタマイズコスト、エージェント'
+summary: 基盤モデルの選定基準、Temperature・Top P・長さ制限の働き、プロンプトキャッシュの効果、事前トレーニング・ファインチューニング・インコンテキスト学習・RAG・蒸留のコスト比較、およびエージェントの活用を解説します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html
+  title: Inference request parameters (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - temperature
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html
+  title: Prompt caching (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - prompt caching
+  - cache checkpoint
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html
+  title: Customize your model (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - distillation
+  - fine-tuning
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html
+  title: Amazon Bedrock Agents
+  checked: 2026-11-24
+  expect:
+  - agents
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html
+  title: AIF-C01 exam guide, Domain 3 (AWS)
+  checked: 2026-11-24
+  expect:
+  - prompt caching
+  - in-context learning
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある銀行のデジタルチームは、リレーションシップマネージャー向けのアシスタントを構築しています。社内商品ルールに関する質問への回答、長い顧客面談メモの要約、英語とスペイン語への対応、そして 3 秒未満の応答時間が求められています。最初のプロトタイプでは利用可能な最大モデルをデフォルト設定で使いましたが、回答品質は良いものの応答が遅くコストが高く、金利について「創作」してしまうことがありました。テックリードに設計レビューのチケットが届きました。「適切なモデルと設定を選び、カスタマイズ方針を決定し、各オプションのコストを見積もってください。」
+:::
 
 ## 押さえておくべきこと
 
@@ -65,19 +106,19 @@ Amazon Bedrock の**プロンプトキャッシュ**を使うと、対応モデ�
 テックリードは、英語とスペイン語の実質問 150 件と面談メモ 30 件を用いて小規模な比較検証を行いました。
 
 ```text
-Model bake-off (design review DR-114), same prompts, temperature 0.2
+モデル比較テスト (設計レビュー DR-114)、同じプロンプト、temperature 0.2
 
-Model         Quality (graded)  ES quality  p50 latency  Cost per 1,000 requests
-Large         94%               93%         6.8 s        high
-Medium        92%               91%         2.1 s        medium
-Small         81%               74%         0.9 s        low
+モデル         品質 (採点)  ES品質  p50レイテンシー  1,000リクエストあたりの費用
+大             94%               93%         6.8 s        高
+中             92%               91%         2.1 s        中
+小             81%               74%         0.9 s        低
 
-Decision: Medium model
-  Settings: temperature 0.2, top P 0.9, max tokens 400 (answers), 250 (summaries)
-  Stop sequence: "</answer>"
-  Prompt caching: cache checkpoint after the 3,500-token system prompt + product rule summary
-  Knowledge: RAG over the product rule library (answers cite the rule ID)
-  Customization: none for now; revisit distillation if volume passes 1 M requests/month
+決定: 中規模モデル
+  設定: temperature 0.2、top P 0.9、最大トークン数400 (回答)、250 (要約)
+  停止シーケンス: "</answer>"
+  プロンプトキャッシュ: 3,500トークンのシステムプロンプト + 製品ルール要約の後にキャッシュチェックポイント
+  知識: 製品ルールライブラリを使うRAG (回答にはルールIDを引用)
+  カスタマイズ: 現時点ではなし。処理量が月1 Mリクエストを超えたら蒸留を再検討
 ```
 
 ### 現時点でファインチューニングを行わない理由
@@ -88,20 +129,24 @@ Decision: Medium model
 
 Temperature を 0.2 に下げることで、モデルは検索で取得したルールに忠実に従うようになりました。400 トークンの上限設定により冗長な回答が止まり、p50 レイテンシーがさらに低下して 1 回あたりの出力トークン数も約 3 分の 1 削減されました。キャッシュされたシステムプロンプトは大半の呼び出しでキャッシュから読み込まれるため、プロンプトの大きな固定部分のコストと処理時間が大幅に削減されました。
 
-## よくある落とし穴
+:::predict モデル比較試験では、大型モデルの評価点は94%で応答に6.8秒かかり、中型モデルの評価点は92%で応答に2.1秒かかりました。目標応答時間は三秒です。現行設計ではどちらを選ぶべきですか。
+応答目標を満たし、測定した品質も大型モデルに近く、費用も低い中型モデルを選びます。テストセットと言語別の評価を維持し、業務要件が変わった場合、または監視で品質が合意したしきい値を下回った場合に、選定を見直します。
+:::
 
+:::warning よくある落とし穴
 - **デフォルトで最大モデルを選ぶこと。** 自社データで検証すれば、中型モデルがより低いコストとレイテンシーで基準を満たすことがあります。
 - **事実ベースのタスクで Temperature を上げること。** Temperature が高いほどランダム性が増し、架空の細部が増える可能性があります。
 - **変化する事実を追加するためにファインチューニングすること。** 変化する知識には RAG を使い、ファインチューニングは動作や形式の調整に使ってください。
 - **可変テキストを静的テキストより前に置くこと。** プロンプトキャッシュは安定した先頭部分に効くため、先頭が変わるとキャッシュが無効になります。
 - **エージェントをチャットボットと同じように扱うこと。** エージェントはツール経由で行動するため、許可される操作に対する制御が必要です。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - コスト、モダリティ、レイテンシー、言語、サイズ、カスタマイズ性、入出力長、プロンプトキャッシュから FM を選定する。
 - Temperature、Top P、Top K、最大長、ストップシーケンスの効果を説明する。
 - カスタマイズ手法をコスト順に並べる（インコンテキスト学習、RAG、ファインチューニング、蒸留、事前トレーニング）。
 - AI エージェントとは何か、およびビジネス応用例を説明できるようにする。
+:::
 
 ## まとめ
 

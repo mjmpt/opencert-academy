@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A manufacturing company's field engineers phone the help desk dozens of times a day with questions such as "what torque setting for the M12 bolts on pump model P-400?". The answers are in 9,000 PDF service manuals, bulletins and spreadsheets stored in Amazon S3. A pilot chatbot that used a foundation model on its own gave confident but wrong torque values, because the model had never seen the manuals. The service director opens a project ticket: "Answers must come from our documents, show which document they came from, and stay current when engineering publishes a new bulletin."
+:::
 
 ## What you need to know
 
@@ -141,20 +141,24 @@ The model found both the manual and the newer bulletin, and asked for the serial
 
 The team picked OpenSearch Serverless because hybrid search helps with part numbers like "M12" that embeddings alone may not match well, and because Knowledge Bases can create the vector index automatically. The reliability team later wants to ask "which pumps share this seal with the failing model?" For that relationship question, they plan a second knowledge base on Neptune Analytics.
 
-## Common pitfalls
+:::predict Which evidence should the help desk trust when the manual and a newer bulletin conflict for a P-400?
+The retrieved passages identify the product model, the manual revision, the bulletin identifier, and the serial-number range where the bulletin applies. Ask for the pump serial number before stating a torque value. If it is below 40000, cite the manual table; if it is 40000 or higher, cite the bulletin. If retrieval omits either source or cannot establish the range, say that the answer is not established by the available passages and route the ticket for a source check. This decision uses the retrieved metadata and text, rather than a model's general memory. A citation is useful only when it supports the stated value and applies to this exact equipment variant. The operator should also confirm the document is current in the knowledge base sync record before relying on it for field work.
+:::
 
+:::warning Common pitfalls
 - **Expecting RAG to change the model.** RAG adds context at request time; the model weights stay the same.
 - **Mismatched embedding dimensions.** The vector index dimension must match the embeddings model; otherwise ingestion fails.
 - **Chunks too large or too small.** Huge chunks dilute relevance and cost tokens; tiny chunks lose context. Test the strategy.
 - **No "I don't know" instruction.** Without it, the model may fill gaps with guesses when retrieval finds nothing.
 - **Forgetting access control.** A knowledge base can expose every document it indexed. Index only what the users may see, or filter by metadata.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define RAG and explain how it grounds answers in company data.
 - Describe Amazon Bedrock Knowledge Bases and its business uses.
 - Identify AWS vector stores: OpenSearch Service, Aurora and RDS for PostgreSQL (pgvector), Neptune Analytics, and others Knowledge Bases supports.
 - Compare RAG with fine-tuning on freshness, citations and cost.
+:::
 
 ## Summary
 

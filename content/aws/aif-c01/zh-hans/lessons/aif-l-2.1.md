@@ -1,14 +1,50 @@
 ---
 id: aif-l-2.1
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-2.1
 lang: zh-hans
-title: "生成式 AI 概念：词元、嵌入、Transformer、FM 生命周期与按词元计费"
-summary: "GenAI 的基础构建模块（词元、分块、嵌入、向量、Transformer、多模态模型与扩散模型）、基础模型生命周期、按词元计费的工作方式，以及上下文工程的含义。"
+title: 生成式 AI 概念：词元、嵌入、Transformer、FM 生命周期与按词元计费
+summary: GenAI 的基础构建模块（词元、分块、嵌入、向量、Transformer、多模态模型与扩散模型）、基础模型生命周期、按词元计费的工作方式，以及上下文工程的含义。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html
+  title: AIF-C01 exam guide, Domain 2 (AWS)
+  checked: 2026-11-24
+  expect:
+  - token-based pricing
+  - context engineering
+  - diffusion models
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+  title: What is Amazon Bedrock?
+  checked: 2026-11-24
+  expect:
+  - amazon bedrock
+  - foundation models
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html
+  title: How content chunking works for knowledge bases (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - chunking
+- url: https://aws.amazon.com/bedrock/pricing/
+  title: Amazon Bedrock pricing
+  checked: 2026-11-24
+  expect:
+  - input tokens
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家软件公司的支持团队希望构建一个助手，能够基于 4,000 页的产品手册回答客户问题。财务总监看到为期两周的试点首张账单后，质疑为何团队“只是把手册加进了提示词”，账单就翻了三倍。工程经理也在每次会议上听到“词元（tokens）”、“嵌入（embeddings）”和“上下文窗口（context window）”等术语，却无法向财务部门解释清楚。她向云架构师提交了一张工单：“请解释 GenAI 的基础知识、我们的计费方式，以及如何在不降低质量的前提下控制成本。”
+:::
 
 ## 核心知识
 
@@ -102,21 +138,25 @@ summary: "GenAI 的基础构建模块（词元、分块、嵌入、向量、Tran
 
 在正式切换之前，团队将 200 个真实历史问题同时输入两种方案，并由两名支持工程师对回答进行评分。方案 B 在 93% 的问题上得分持平或更高，而成本仅为一小部分。
 
-## 常见误区
+:::predict 支持团队把支持手册中的 28,000 个 token 文本粘贴到每天 3,000 个请求中的每一个，但试点中相关答案通常只来自少数几个章节。架构师应推荐哪种设计？为什么？
+对分块后的手册执行检索，并只将相关文本块与问题一起发送。这样可以缩小重复输入，降低 token 费用和延迟，并为模型提供与支持请求相关的上下文。在替换试点方案之前，团队应使用同一批问题比较检索质量和 token 总量。
+:::
 
+:::warning 常见误区
 - **将词元等同于单词。** 词元数量取决于分词器，应以模型日志中的实际计数为准进行估算。
 - **忽视输出词元。** 输出词元的单价通常更高，而且直接决定响应延迟。
 - **塞满上下文窗口。** 上下文并非越多越好，无关文本不仅增加成本，还可能降低准确性。
 - **混淆嵌入向量与生成的回答。** 嵌入是用于搜索和相似度计算的向量，不是直接展示给用户的文本。
 - **混淆扩散模型与 Transformer 模型。** 扩散模型是通过去噪生成图像的常见选择，Transformer 则主导文本领域。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 定义词元、分块、嵌入、向量、Transformer、LLM、FM、多模态模型和扩散模型。
 - 识别 GenAI 用例，如摘要、助手、翻译、代码生成和搜索。
 - 按顺序排列 FM 生命周期阶段，从数据选择到反馈。
 - 解释输入与输出词元的按量计费如何影响成本和延迟。
 - 描述上下文工程及其为何能同时提升质量并降低成本。
+:::
 
 ## 总结
 

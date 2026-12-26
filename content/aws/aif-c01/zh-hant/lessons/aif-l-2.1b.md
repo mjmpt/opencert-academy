@@ -1,14 +1,62 @@
 ---
 id: aif-l-2.1b
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-2.1
 lang: zh-hant
-title: "代理式 AI 概念：工具、MCP、記憶、多代理模式與編排"
-summary: "什麼讓一個系統具備代理性、代理如何使用工具與 Model Context Protocol、記憶如何運作，以及 AWS 上常見的多代理與工作流程模式。"
+title: 代理式 AI 概念：工具、MCP、記憶、多代理模式與編排
+summary: 什麼讓一個系統具備代理性、代理如何使用工具與 Model Context Protocol、記憶如何運作，以及 AWS 上常見的多代理與工作流程模式。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html
+  title: AIF-C01 exam guide, Domain 2 (AWS)
+  checked: 2026-11-24
+  expect:
+  - model context protocol
+  - multi-agent
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html
+  title: What is Amazon Bedrock AgentCore?
+  checked: 2026-11-24
+  expect:
+  - agentcore
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html
+  title: Add memory to your Amazon Bedrock AgentCore agent
+  checked: 2026-11-24
+  expect:
+  - short-term memory
+  - long-term memory
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html
+  title: Amazon Bedrock AgentCore Gateway
+  checked: 2026-11-24
+  expect:
+  - gateway
+  - model context protocol
+- url: https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/strands-agents.html
+  title: Strands Agents (AWS Prescriptive Guidance)
+  checked: 2026-11-24
+  expect:
+  - strands agents
+  - model-driven
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents-multi-agent-collaboration.html
+  title: Multi-agent collaboration (Amazon Bedrock Agents)
+  checked: 2026-11-24
+  expect:
+  - supervisor agent
+  - collaborator agent
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 情境
-
+:::brief 情境
 一家旅遊公司的客服聊天機器人能很好地回答問題，但每一項訂位變更仍然需要人工客服處理。產品負責人希望有一個助理，能在同一段對話中查詢訂位、檢查座位是否可用、改訂班機、計算票價差額，並寄出新的行程表。資安負責人感到擔心：「如果它能改訂班機，要怎麼避免它改錯班次，或是把每一班都改掉？」架構團隊被要求在開始建置之前，先說明代理式 AI 如何運作、需要哪些組成部分，以及 AWS 服務如何搭配。
+:::
 
 ## 核心知識
 
@@ -109,21 +157,70 @@ supervisor -> comms_agent: send_email（新行程表）-> OK
 
 代理只能呼叫它被提供的工具。這些工具的範圍限定在已登入客戶的訂位，變更需要確認，而且模型之外的政策會阻擋其他任何動作。每一次呼叫都會被追蹤。模型負責推理，但由確定性的控管決定它被允許做什麼。
 
-## 常見誤區
+:::predict 重新訂位助理找到兩個星期六的航班和票價差額，但客戶尚未選擇航班，也未同意扣款。代理程式接下來應怎麼做？
+它應列出可選航班和金額，然後等待客戶明確確認，再呼叫任何變更或付款工具。工具存取權應僅限於已登入客戶的訂位，並由模型以外的機制執行政策和追蹤。計畫說得流暢，不代表取得了客戶授權。
+:::
+```oca-lab
+{
+  "id": "aif21b-rebooking-approval-001",
+  "type": "branch",
+  "title": "控管訂位變更",
+  "start": "review-options",
+  "nodes": {
+    "review-options": {
+      "prompt": "客戶要求將星期五的航班改期。訂位查詢顯示星期六有兩個座位，票價也各不相同。變更訂位前，助理應怎麼做？",
+      "choices": [
+        {
+          "label": "選擇最早的航班，現在就送出訂位變更。",
+          "verdict": "avoid",
+          "outcome": "助理未經客戶同意就變更訂位。",
+          "explain": "模型不得將一般性的要求視為對特定航班和票價的同意。"
+        },
+        {
+          "label": "列出兩個可選航班及其票價差額，然後請客戶選擇。",
+          "verdict": "best",
+          "outcome": "客戶取得了做出知情選擇所需的資訊。",
+          "explain": "唯讀查詢可以協助決定下一步，而不會變更訂位。",
+          "next": "confirm-change"
+        }
+      ]
+    },
+    "confirm-change": {
+      "prompt": "客戶選擇了 10:15 的航班，但尚未同意所列的票價差額。在付款和訂位工具執行前，應先做什麼？",
+      "choices": [
+        {
+          "label": "將選擇航班視為同意支付票價差額。",
+          "verdict": "avoid",
+          "outcome": "可能會在未明確同意金額的情況下扣款。",
+          "explain": "選擇航班不代表也確認了個別的付款步驟。"
+        },
+        {
+          "label": "說明確切的票價差額，並在進行任何變更或扣款前等待客戶明確確認。",
+          "verdict": "best",
+          "outcome": "執行前可以核對獲授權的金額和訂位變更。",
+          "explain": "確認程序會限制具副作用的工具，政策仍會限制訂位和扣款範圍。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常見誤區
 - **為了「以防萬一」而給代理過於廣泛的工具。** 每一個工具都是攻擊面。應只給最少的工具組合，並限定在使用者的範圍內。
 - **只依賴提示來保障安全。** 指示可能被忽略或被操弄。應在程式碼與模型之外的政策中強制執行限制。
 - **把 MCP 當成模型。** MCP 是用來連接代理與工具及資料的協定，不是 AI 模型。
 - **把所有東西都存進長期記憶。** 只保留對使用者有幫助的內容，並且要有同意與保留期限的限制。
 - **為一個簡單的任務建立龐大的多代理團隊。** 每一次交接都會增加 token 用量、延遲與失敗的可能性。
+:::
 
-## 考試重點
-
+:::exam-lens 考試重點
 - 說明代理迴圈：規劃、呼叫工具、觀察、重複。
 - 描述 MCP 及其在連接代理與外部系統中的角色。
 - 比較代理的短期記憶與長期記憶。
 - 辨識多代理模式（監督者、工作流程、群體），並說明何時使用。
 - 辨識 AgentCore、Strands Agents 及其在 AWS 上建置代理時的角色。
+:::
 
 ## 總結
 

@@ -1,14 +1,56 @@
 ---
 id: aif-l-1.3b
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-1.3
 lang: zh-hans
-title: "MLOps、模型指标与业务指标"
-summary: "使 ML 可重复且达到生产就绪状态的 MLOps 实践、如何解读准确率、精确率、召回率和 F1 分数，以及衡量模型是否值得运行的业务指标。"
+title: MLOps、模型指标与业务指标
+summary: 使 ML 可重复且达到生产就绪状态的 MLOps 实践、如何解读准确率、精确率、召回率和 F1 分数，以及衡量模型是否值得运行的业务指标。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/mlops.html
+  title: MLOps (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - mlops
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html
+  title: Data and model quality monitoring with Amazon SageMaker Model Monitor
+  checked: 2026-11-24
+  expect:
+  - model monitor
+  - data quality
+  - model quality
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines.html
+  title: Amazon SageMaker Pipelines
+  checked: 2026-11-24
+  expect:
+  - pipelines
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html
+  title: Model Registry (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - model registry
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html
+  title: Metrics and validation (Amazon SageMaker Autopilot)
+  checked: 2026-11-24
+  expect:
+  - precision
+  - recall
+  - harmonic mean
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家医院集团运行着一个模型，用于预测哪些患者会错过门诊预约，以便工作人员提前一天致电提醒。该模型在上线初期效果很好。六个月后，诊所经理抱怨道：致电名单里满是本来就会按时就诊的人，而许多真正爽约的患者却从未接到电话。当初构建该模型的数据科学家已经离职，训练笔记本再也无法运行，也没有人知道生产环境中运行的是哪个版本。新任 ML 负责人接手了这张事件工单，肩负两项任务：使整个流程可重复，并用数据证明该模型是否仍然值得运行。
+:::
 
 ## 核心知识
 
@@ -107,20 +149,32 @@ F1 分数   = 2 x 0.27 x 0.45 / (0.27+0.45) = 0.34
 
 ML 负责人使用 SageMaker Pipelines 重建了整个流程：拉取过去 18 个月的预约数据、准备特征、训练模型、在最近一个月的数据上评估，且仅当召回率不低于 0.65 且精确率不低于 0.35 时，才将模型注册到 Model Registry。新版本在部署前需由经理审批。Model Monitor 每天检查输入数据并在发现漂移时发出告警，管道每季度自动重新运行一次。现在每个版本都有完整的数据、代码、指标和审批人记录。
 
-## 常见误区
+### 案例解析：结合诊所成本解读指标变化
 
+这张包含 12,000 次预约的表格，比单看准确率能提供更多有用证据。类别分布不平衡，因此模型即使正确预测了许多会出席的患者，仍可能漏掉大量未到诊患者。precision 为 0.27，表示被模型列入名单并安排电话联系的患者中，预测正确的只占少数；recall 为 0.45，表示实际未到诊患者中超过一半没有被识别。指标较上线时下降，应触发对输入变化、结果标签和运行阈值的审核，但这并不能证明只有一个原因。晚间门诊和提醒方式都是值得调查的变化，因为它们可能改变输入模式，或改变特征与是否出席之间的关系。解读漂移信号前，应将线上人群与训练基准比较并检查数据质量。随后，在适当的验证集上评估重新训练的候选模型，看它能否改善漏掉未到诊患者与不必要电话之间的平衡。业务计算也需要复核：估算避免的预约次数，并不能自动证明电话联系导致了这一结果。除了模型指标和成本，还要跟踪实际运营结果，并清楚展示已部署版本及其审批记录，让员工知道工作中使用的是哪些评分。
+
+### 审核说明：将业务指标与模型评分一并记录
+
+替代模型上线前，要将预期的员工电话数量与诊所接待能力比较，并确认预测清单能及时送达正确团队。记录可接受的未到诊漏报与不必要电话之间的取舍，并在阈值变化后重新审核。带版本的对比记录能帮助理解后续结果，避免指标变化造成一次无法解释的模型替换。
+
+:::predict 未到诊模型目前的 accuracy 为 0.82、precision 为 0.27、recall 为 0.45，均低于上线时的数值；同时晚间门诊和提醒方式也有变化。ML 负责人应调查什么？
+即使 accuracy 数值看起来不错，也应将下降视为生产质量问题。将线上输入和结果与基准比较，检查数据漂移或概念漂移，核实标签和阈值行为，然后在留出数据上评估候选模型；经批准晋级前，还要比较员工电话成本和预约结果。
+:::
+
+:::warning 常见误区
 - **只关注准确率。** 在不平衡数据上，准确率会掩盖模型失效。应同时跟踪精确率、召回率和 F1 分数。
 - **混淆精确率与召回率。** 精确率问的是“在我发出的告警中，有多少是对的”；召回率问的是“在所有真实正例中，我捕获了多少”。
 - **没有模型版本控制。** 缺少模型注册表时，您无法确定哪个模型在线运行，也无法回滚。
 - **仅在有人想起来时手动重新训练。** 应使用按计划或由漂移告警触发的自动化管道。
 - **忽视业务指标。** 即使 F1 分数很高，如果运行成本高于所节省的费用，模型的 ROI 仍可能为负。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 描述 MLOps 实践：实验跟踪、可重复性、可扩展性、技术债务管理、生产就绪、监控和重新训练。
 - 说出 SageMaker Pipelines、Model Registry 和 Model Monitor 各自的功能。
 - 计算并解读准确率、精确率、召回率和 F1 分数，并针对具体场景判断哪项指标最重要。
 - 选用每用户成本、开发成本、客户反馈和 ROI 等业务指标评估模型价值。
+:::
 
 ## 总结
 

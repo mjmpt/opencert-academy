@@ -1,14 +1,58 @@
 ---
 id: aif-l-3.3
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-3.3
 lang: es
-title: "Entrenamiento y ajuste fino de modelos fundacionales, y preparación de los datos"
-summary: "Preentrenamiento, ajuste fino, preentrenamiento continuo, destilación y ajuste fino por refuerzo, los métodos de ajuste fino (ajuste por instrucciones, adaptación de dominio, aprendizaje por transferencia), y cómo seleccionar, gobernar, dimensionar y etiquetar los datos, incluido RLHF."
+title: Entrenamiento y ajuste fino de modelos fundacionales, y preparación de los datos
+summary: Preentrenamiento, ajuste fino, preentrenamiento continuo, destilación y ajuste fino por refuerzo, los métodos de ajuste fino (ajuste
+  por instrucciones, adaptación de dominio, aprendizaje por transferencia), y cómo seleccionar, gobernar, dimensionar y etiquetar los datos, incluido
+  RLHF.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html
+  title: Customize your model (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - fine-tuning
+  - reinforcement fine-tuning
+  - distillation
+  - labeled
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-distillation.html
+  title: Model distillation (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - distillation
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/how-it-works-training.html
+  title: Train a model with Amazon SageMaker AI
+  checked: 2026-11-24
+  expect:
+  - training
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html
+  title: Amazon SageMaker Ground Truth
+  checked: 2026-11-24
+  expect:
+  - ground truth
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html
+  title: AIF-C01 exam guide, Domain 3 (AWS)
+  checked: 2026-11-24
+  expect:
+  - instruction tuning
+  - transfer learning
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un despacho de abogados usa un modelo fundacional de propósito general para redactar primeras versiones de cartas a clientes. A los socios les gusta la rapidez, pero no el resultado: las cartas no siguen la estructura del despacho, usan ortografía americana para clientes británicos y omiten las advertencias estándar del despacho. Añadir ejemplos largos al prompt ayuda, pero hace que cada llamada sea lenta y cara. El responsable de gestión del conocimiento propone personalizar un modelo y pide al equipo de TI un plan: "¿Qué tipo de entrenamiento necesitamos, qué datos debemos preparar y qué gobernanza se aplica, dado que los datos son correspondencia con clientes?"
+:::
 
 ## Lo que necesita saber
 ### Elementos clave del entrenamiento de un FM
@@ -100,20 +144,24 @@ Despliegue  modelo personalizado; capacidad de inferencia según las reglas de B
 
 Después del ajuste fino, 91 de 100 cartas de prueba siguieron la estructura del despacho e incluyeron las advertencias correctas, frente a 54 del modelo base con un prompt corto. Los prompts se volvieron mucho más cortos porque el estilo ya no necesitaba ejemplos largos en cada llamada, lo que redujo los tokens de entrada por carta.
 
-## Errores comunes
+:::predict ¿Debería el equipo del bufete ajustar su modelo para que recuerde los plazos vigentes de presentación de documentos?
+Evidencia: los ejemplos propuestos enseñan la estructura de las cartas y dónde incluir las salvedades, mientras que el bufete también gestiona detalles cambiantes de los casos y plazos legales. Mantenga los datos cambiantes en una fuente de recuperación aprobada o en el contexto del caso revisado, y use el ajuste fino solo para reforzar comportamientos de respuesta estables, como la estructura y el tono. Antes del entrenamiento, verifique que cada ejemplo esté autorizado, vigente para el comportamiento que se enseña, correctamente etiquetado y que represente los tipos de cartas. Reserve ejemplos distintos para la evaluación. Después del entrenamiento, compare el modelo ajustado con el modelo base usando las mismas instrucciones y criterios de revisión. Una puntuación alta en ejemplos usados durante el entrenamiento no demuestra que el modelo gestione correctamente un asunto nuevo. El personal jurídico sigue siendo responsable de revisar las afirmaciones sustantivas antes de enviar una carta.
+:::
 
+:::warning Errores comunes
 - **Ajustar el modelo para añadir hechos que cambian.** Las leyes y los detalles de los casos cambian; use RAG para los hechos y el ajuste fino para el comportamiento.
 - **Entrenar con datos sin revisar.** El modelo copia errores y plantillas antiguas. Cura primero.
 - **Saltarse la gobernanza.** Los datos de clientes o personales en los conjuntos de entrenamiento necesitan base legal, enmascaramiento y control de acceso.
 - **Ejemplos desequilibrados.** Un modelo entrenado sobre todo con un tipo de carta rinde mal con los demás.
 - **Confundir el preentrenamiento continuo con el ajuste fino.** El preentrenamiento continuo usa texto de dominio sin etiquetar; el ajuste fino usa pares etiquetados de prompt y respuesta.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Distinguir preentrenamiento, ajuste fino, preentrenamiento continuo y destilación.
 - Describir el ajuste por instrucciones, la adaptación de dominio y el aprendizaje por transferencia.
 - Explicar la preparación de datos: curación, gobernanza, tamaño, etiquetado y representatividad.
 - Describir RLHF y por qué alinea los modelos con las preferencias humanas.
+:::
 
 ## Resumen
 

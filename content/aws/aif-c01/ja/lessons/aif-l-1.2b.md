@@ -1,14 +1,71 @@
 ---
 id: aif-l-1.2b
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-1.2
 lang: ja
-title: "AWS マネージド AI サービスと、従来型 ML か基盤モデルかの選定基準"
-summary: "Amazon Comprehend、Transcribe、Translate、Polly、Lex、Rekognition、Textract、Personalize、SageMaker AI の役割と、規制・説明可能性・運用制約から従来型 ML と基盤モデルを選ぶ判断基準を解説します。"
+title: AWS マネージド AI サービスと、従来型 ML か基盤モデルかの選定基準
+summary: Amazon Comprehend、Transcribe、Translate、Polly、Lex、Rekognition、Textract、Personalize、SageMaker AI の役割と、規制・説明可能性・運用制約から従来型 ML と基盤モデルを選ぶ判断基準を解説します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html
+  title: What is Amazon Comprehend?
+  checked: 2026-11-24
+  expect:
+  - comprehend
+  - natural language
+- url: https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html
+  title: What is Amazon Transcribe?
+  checked: 2026-11-24
+  expect:
+  - transcribe
+  - speech
+- url: https://docs.aws.amazon.com/translate/latest/dg/what-is.html
+  title: What is Amazon Translate?
+  checked: 2026-11-24
+  expect:
+  - translate
+- url: https://docs.aws.amazon.com/polly/latest/dg/what-is.html
+  title: What is Amazon Polly?
+  checked: 2026-11-24
+  expect:
+  - polly
+  - speech
+- url: https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html
+  title: What is Amazon Lex V2?
+  checked: 2026-11-24
+  expect:
+  - lex
+  - conversational
+- url: https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html
+  title: What is Amazon Rekognition?
+  checked: 2026-11-24
+  expect:
+  - rekognition
+- url: https://docs.aws.amazon.com/textract/latest/dg/what-is.html
+  title: What is Amazon Textract?
+  checked: 2026-11-24
+  expect:
+  - textract
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html
+  title: What is Amazon SageMaker AI?
+  checked: 2026-11-24
+  expect:
+  - sagemaker
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある保険会社のコンタクトセンターがモダナイゼーションを計画しています。プロジェクト概要には 6 つの要件が並んでいます。すべての通話録音をテキスト化すること、顧客が怒っているかどうかを検出すること、ポルトガル語やポーランド語で書かれた顧客からの手紙を翻訳すること、スキャンされた PDF の保険金請求書を読み取ること、電話で事故の第一報を受け付けられる音声ボットを提供すること、そして各請求の不正リスクをスコアリングすることです。IT 部門長は小規模なチームしか持っておらず、データサイエンティストは在籍していません。アーキテクチャレビューでの彼女の質問はこうです。「これらのうち、すぐに使える AWS サービスで購入できるものはどれで、カスタムモデルが必要なものはどれですか。また基盤モデルが適しているのはどこですか。」
+:::
 
 ## 押さえておくべきこと
 
@@ -56,18 +113,18 @@ AWS は、AWS 側で事前にトレーニングされたモデルを備える AI
 アーキテクチャレビューでは、要件に対するサービスマップが作成されました。
 
 ```text
-Contact center modernization: service map (architecture review AR-212)
+コンタクトセンターの近代化: サービスマップ (アーキテクチャレビュー AR-212)
 
-Need                              Approach                Service
-Call recordings -> text           Managed AI service      Amazon Transcribe
-Angry customer detection          Managed AI service      Amazon Comprehend (sentiment)
-Portuguese / Polish letters       Managed AI service      Amazon Translate
-Scanned claim forms               Managed AI service      Amazon Textract (forms, tables)
-Voice bot for first notice        Managed AI service      Amazon Lex + Amazon Polly
-Claim fraud risk score            Custom traditional ML   Amazon SageMaker AI
-Call summary for handler          Foundation model        Amazon Bedrock (human reviews)
+必要事項                         アプローチ               サービス
+通話録音 -> テキスト             マネージドAIサービス      Amazon Transcribe
+怒っている顧客の検出             マネージドAIサービス      Amazon Comprehend (感情分析)
+ポルトガル語 / ポーランド語の文書 マネージドAIサービス     Amazon Translate
+スキャンした請求フォーム         マネージドAIサービス      Amazon Textract (フォーム、表)
+初回通知用音声ボット             マネージドAIサービス      Amazon Lex + Amazon Polly
+請求不正リスクスコア             カスタム従来型ML          Amazon SageMaker AI
+担当者向け通話要約               基盤モデル               Amazon Bedrock (人がレビュー)
 
-Skills needed: API integration for 5 of 7 items; one ML engineer (contract) for fraud model.
+必要なスキル: 7項目中5項目でAPI統合、不正モデル向けにMLエンジニアを一名 (契約)。
 ```
 
 ### 通話パイプラインの処理順序
@@ -83,20 +140,32 @@ Skills needed: API integration for 5 of 7 items; one ML engineer (contract) for 
 
 コンプライアンス責任者は、却下またはエスカレーションされたすべての請求について、顧客と規制当局に説明できることを求めています。ラベル付き請求データで SageMaker AI 上にトレーニングした勾配ブースティング木モデルは、安定したスコアを返し、特徴量寄与度（フィーチャーアトリビューション）で説明でき、1 回あたりのコストもごくわずかです。FM にプロンプトで「不正リスクを評価せよ」と指示することもできますが、実行ごとに回答がぶれ、説明が難しく、年間 100 万件の請求ではコストがはるかに高くなります。
 
-## よくある落とし穴
+### 実例：APIと個別開発の境界を定める
 
+コンタクトセンターでは、通話ごとに必要な出力を書き出し、標準機能で対応できるか、業務固有の予測が必要かを確認します。文字起こし、感情分析、翻訳、文書からのテキスト抽出は一般的なタスクであり、モデル開発の要員も限られているため、マネージドAPIの利用を評価できます。音声ボットは単なる文字起こしエンドポイントではありません。音声入力、会話での応答、承認済みの操作経路を組み合わせる必要があります。そのため、アーキテクチャレビューでは、どの部分を既成サービスで対応できるか、基盤モデルがどこで役立つかを明らかにします。不正利用スコアは別の問題です。会社独自のラベル付き請求結果から学習したリスク推定が必要であり、汎用の生成モデルではこのタスクの定義を置き換えられません。どのサービスについても、アプリケーション外へ送るデータ、保存する結果、不確実または重大な結果を人が扱う箇所を定義します。運用を約束する前に、呼び出し量とコストを見積もり、代表的なサンプルで試します。マネージドサービスを使えばインフラ作業は減りますが、プライバシー、品質確認、例外対応、請求判断に出力が適しているかを決める責任は残ります。
+
+### レビュー用メモ：パイプラインの境界を守る
+
+サービスに送る前にサンプルの言語や文書を確認し、保存した出力へのアクセスを機密度に応じて制限します。抽出テキストと元ファイルの参照を一緒に保持し、確認担当者が誤りを情報源までたどれるようにします。サービスがタイムアウトした場合の再試行動作を定め、ワークフロー再試行時に結果を重複保存しないようにします。音声ボットでは、回答を話すことと、請求記録の変更などの操作を分けます。認可と確認はアプリケーションのフローに組み込みます。これらの確認により、小規模なチームでもマネージド機能を使いながら、データと業務判断の責任を保てます。
+
+:::predict 保険会社は文字起こし、感情分析、翻訳、スキャン済み帳票からの情報抽出、音声ボット、不正利用スコアを求めていますが、データサイエンスチームがありません。アーキテクチャレビューでは何を分けて検討すべきですか？
+一般的な文字起こし、感情分析、翻訳、文書抽出にはマネージドAPIを評価し、音声ボットの会話体験には操作制御を明示した基盤モデルを検討します。ラベル付きの結果と検証が十分であれば、請求の不正利用スコアは独自の教師ありML問題として扱い、汎用的なテキスト生成で代用しません。
+:::
+
+:::warning よくある落とし穴
 - **すでに解決済みの課題にカスタムモデルをトレーニングすること。** 音声からテキスト、翻訳、OCR はマネージドサービスとして提供されています。まずそこから検討してください。
 - **Polly と Transcribe を混同すること。** Transcribe は音声をテキストに変換します。Polly はテキストを音声に変換します。
 - **Textract と Rekognition を混同すること。** Textract はドキュメント、フォーム、テーブルを読み取ります。Rekognition は画像や動画の物体、顔、シーンを分析します。
 - **規制対象のスコアリングに FM を使うこと。** 非決定論的で説明しにくい出力は、構造化データに対する監査対象の意思決定には不向きです。
 - **ボット構築で Lex を忘れること。** Lex はインテント、スロット、対話管理を提供する、会話型インターフェース向けのマネージドサービスです。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ビジネス要件を Comprehend、Transcribe、Translate、Polly、Lex、Rekognition、Textract、Personalize、または SageMaker AI に対応付ける。
 - マネージド AI サービスは事前トレーニング済みで ML の専門知識が不要である一方、SageMaker AI はカスタムモデル向けであることを説明する。
 - 規制、説明可能性、運用制約を用いて従来型 ML と FM を使い分ける。
 - Transcribe の後に Comprehend を使うといった複合パイプラインを認識する。
+:::
 
 ## まとめ
 

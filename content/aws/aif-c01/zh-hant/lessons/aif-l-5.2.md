@@ -1,14 +1,64 @@
 ---
 id: aif-l-5.2
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-5.2
 lang: zh-hant
-title: "AI 的治理與合規：AWS 服務、資料治理與治理流程"
-summary: "能協助治理與合規的 AWS 服務（AWS Config、Amazon Inspector、AWS Artifact、AWS CloudTrail、AWS Trusted Advisor）、AI 的資料治理策略，以及如何以生成式 AI 安全範圍矩陣等框架執行治理審查。"
+title: AI 的治理與合規：AWS 服務、資料治理與治理流程
+summary: 能協助治理與合規的 AWS 服務（AWS Config、Amazon Inspector、AWS Artifact、AWS CloudTrail、AWS Trusted Advisor）、AI 的資料治理策略，以及如何以生成式 AI 安全範圍矩陣等框架執行治理審查。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html
+  title: What is AWS Config?
+  checked: 2026-11-24
+  expect:
+  - aws config
+- url: https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html
+  title: What is Amazon Inspector?
+  checked: 2026-11-24
+  expect:
+  - inspector
+  - vulnerability
+- url: https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html
+  title: What is AWS Artifact?
+  checked: 2026-11-24
+  expect:
+  - artifact
+  - compliance
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html
+  title: What is AWS CloudTrail?
+  checked: 2026-11-24
+  expect:
+  - cloudtrail
+- url: https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html
+  title: AWS Trusted Advisor
+  checked: 2026-11-24
+  expect:
+  - trusted advisor
+- url: https://aws.amazon.com/ai/generative-ai/security/scoping-matrix/
+  title: Generative AI Security Scoping Matrix (AWS)
+  checked: 2026-11-24
+  expect:
+  - scoping matrix
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html
+  title: AIF-C01 exam guide, Domain 5 (AWS)
+  checked: 2026-11-24
+  expect:
+  - generative ai security scoping matrix
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 情境
-
+:::brief 情境
 一家歐洲保險公司有十一個進行中的 AI 專案，從使用公開 GenAI 應用程式的員工聊天機器人，到自訂的詐欺偵測模型，以及在 Amazon Bedrock 上微調的理賠摘要工具。新任合規長發現，公司沒有這些系統的集中清單、沒有共通的審查流程，也沒有能提供給稽核人員的一致證據。董事會要求她在一季內建立 AI 治理計畫：哪些專案承擔哪些風險、每個專案必須證明什麼、多久審查一次，以及哪些 AWS 服務能產生這些證據。
+:::
 
 ## 核心知識
 
@@ -91,20 +141,40 @@ AI 治理計畫（董事會文件 GOV-2026-04）
 
 審查資料包包含：模型卡與最新的評估結果、訓練資料儲存貯體的 Config 合規狀態、CloudTrail 中誰修改了自訂模型或護欄的紀錄、應用程式容器的 Inspector 發現事項（沒有未處理的嚴重問題）、由理賠專家檢視的輸出樣本，以及上次審查以來的事件。委員會可以選擇核准、附帶行動項目後核准，或暫停使用。
 
-## 常見誤區
+### 變動中 AI 系統的治理審查實例
 
+治理清冊是持續運作的控管紀錄，不是專案名稱目錄。為每個 AI 系統提供穩定識別碼、負責任的負責人、業務目的、模型與供應商、資料類別、使用者族群、部署帳戶與 Region，以及目前的範疇層級。記錄系統使用的是公開消費者工具、第三方應用程式、既有模型 API、微調模型，或組織自行訓練的模型。清冊也應標示哪些系統會影響客戶、哪些會使用個人資料或受規範資料，以及哪些仰賴人工審查。系統範疇變更時必須重新評估，不能只因端點名稱不變就沿用舊核准。
+
+應依證據來源能回答的問題選用來源。AWS Config 可記錄組態並評估儲存加密與公開存取等規則。Inspector 會回報受支援運算資源與映像檔的軟體弱點。CloudTrail 會記錄帳戶 API 活動，包括有記錄時的模型與護欄變更。Artifact 提供 AWS 法遵報告與協議供稽核人員審查，不會記錄客戶自身的 API 活動。Trusted Advisor 會指出部分最佳實務問題，例如存取權與閒置資源。Audit Manager 可協助持續蒐集證據並對應至架構。這些服務無法取代負責人，由負責人判定發現事項是否相關，並以證據完成處理。
+
+資料治理涵蓋完整的資料生命週期。確認會建立哪些來源紀錄、提示、輸出、嵌入與記錄檔，誰可以使用、資料存放地點，以及何時必須封存或刪除。在蒐集超出業務需求的資料前，先訂定保留期限。檢查推論與儲存位置是否符合合約及法律要求。限制各類資料的存取，並將記錄檔保存在受保護的位置。保留規則應可驗證：記錄刪除流程，在適用時確認流程涵蓋副本或衍生資料，並保留流程已執行的證據。不要只因提示可能有助於未來模型評估，就無限期保留。
+
+審查投入應配合風險與變更。會影響客戶或使用敏感資訊的高影響系統，需要明確負責人、排定的審查，以及重大變更後的審查，例如新增資料、重新訓練模型、新工具或新使用者群組。技術審查可檢查組態、存取權、評估結果、弱點發現事項與事件紀錄。業務審查應確認系統是否仍達成核准目的。法律與倫理審查應考量公平性、隱私、授權，以及對受影響者提供的告知或申訴管道。訓練紀錄可證明員工了解允許用途及回報疑慮的方法。
+
+Generative AI Security Scoping Matrix 可協助團隊判定自己負責解決方案的哪些部分。公開聊天機器人與使用預訓練模型 API 的應用程式，責任範圍可能不同。微調會增加對訓練資料與模型客製化的控管責任；從頭訓練模型則會增加更多責任。範疇標籤應導向控管與證據清單，本身不應成為風險分數。記錄各層由哪一方控管，以及客戶必須在哪些地方實施防護措施。對外部應用程式，應審查供應商條款及員工可分享的資料。對自訂系統，審查計畫應納入資料保護、應用程式安全、評估、監控與營運責任。
+
+治理委員會應能追蹤發現事項從發現到結案的過程。附上系統識別碼、要求、觀察到的證據、負責人、到期日、決策、補救措施與驗證結果。尚未結案的發現事項應說明暫時接受的原因，以及例外何時到期。彙總狀態有助領導階層排定優先順序，但儀表板上的數量不等於補救證明。抽查底層紀錄，確認證據仍有效、對應正確的帳戶與系統，且受到保護，不會遭未授權修改。如此一來，治理計畫在正式稽核之間仍能發揮作用，而不會淪為每季才做一次的文件作業。
+
+審查證據應具備實際營運用途，且符合比例原則。定義哪些訊號會觸發調查、誰能核准暫時例外，以及團隊如何確認變更有效。Inspector 的重大發現事項，緊急程度可能不同於非正式環境映像檔中的低嚴重性套件問題，但兩者仍都需要負責人與處置結果。Config 法遵狀態可顯示儲存貯體仍為私人狀態，但另一次存取審查仍須判斷獲准的主體是否合適。CloudTrail 提供活動脈絡，但員工必須知道如何將其與系統清冊及變更單相互比對。使用最新證據建立審查資料包，手動抽查重要控管，並記錄未解決的假設。若資料類別、供應商或使用者群組變更，應重新審議治理決策，不要等到下一次行事曆排定的審查。
+
+:::predict 一個理賠摘要工具原本核准為使用預訓練模型 API 的應用程式。團隊現在使用客戶理賠紀錄微調模型，並每月重新訓練，但清冊仍列著先前的範疇與年度審查。核准下一次發布前，法遵負責人應更新哪些內容？
+更新清冊與範疇評估，反映微調模型、客戶資料及重新訓練流程。重新評估存取權、資料生命週期、資料所在地、保留期限、評估方式，以及訓練與部署的負責人。設定依風險而定的審查頻率，納入每次重大重新訓練或變更，並蒐集相關 AWS 控管的最新證據。不要把先前對應用程式的核准視為涵蓋新的資料與客製化內容。
+:::
+
+:::warning 常見誤區
 - **沒有清單。** 您無法治理自己不知道的 AI 系統，包括員工使用公開工具的情況。
 - **所有系統都採用同一套審查流程。** 審查力度應與風險與範圍層級相符。
 - **混淆 Artifact 與 CloudTrail。** Artifact 提供 AWS 的合規報告；CloudTrail 則記錄您自己的 API 活動。
 - **混淆 Config 與 Inspector。** Config 追蹤資源設定的合規狀態；Inspector 則找出軟體弱點。
 - **有紀錄卻沒有保留規則。** 依政策與法律要求保留，加以保護，並按時刪除。
+:::
 
-## 考試重點
-
+:::exam-lens 考試重點
 - 將 AWS Config、Amazon Inspector、AWS Artifact、AWS CloudTrail 與 AWS Trusted Advisor 對應到治理需求。
 - 說明資料治理策略：生命週期、紀錄、資料駐留、監控、觀察與保留期限。
 - 說明治理流程：政策、審查頻率、審查策略、框架、透明標準與訓練。
 - 運用生成式 AI 安全範圍矩陣，判斷一個解決方案的定位與相應責任。
+:::
 
 ## 總結
 

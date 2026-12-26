@@ -1,14 +1,51 @@
 ---
 id: aif-l-1.2
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-1.2
 lang: fr
-title: "Cas d'usage pratiques de l'IA, quand ne pas utiliser l'IA et choix de la technique ML"
-summary: "Où l'IA apporte de la valeur, quand une règle ou un rapport surpasse un modèle, et comment associer une question métier à la régression, à la classification ou au clustering."
+title: Cas d'usage pratiques de l'IA, quand ne pas utiliser l'IA et choix de la technique ML
+summary: Où l'IA apporte de la valeur, quand une règle ou un rapport surpasse un modèle, et comment associer une question métier à la régression,
+  à la classification ou au clustering.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html
+  title: AIF-C01 exam guide, Domain 1 (AWS)
+  checked: 2026-11-24
+  expect:
+  - regression, classification, clustering
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html
+  title: Metrics and validation (Amazon SageMaker Autopilot)
+  checked: 2026-11-24
+  expect:
+  - regression
+  - binary classification
+  - multiclass classification
+- url: https://docs.aws.amazon.com/personalize/latest/dg/what-is-personalize.html
+  title: What is Amazon Personalize?
+  checked: 2026-11-24
+  expect:
+  - personalize
+  - recommendations
+- url: https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lens.html
+  title: Machine Learning Lens (AWS Well-Architected)
+  checked: 2026-11-24
+  expect:
+  - machine learning lens
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Une entreprise de logistique dispose d'un backlog de douze « idées d'IA » après un atelier stratégique. Le DSI demande à l'équipe d'architecture de les trier avant le prochain comité de pilotage. Certains éléments sont de bons candidats : prédire le nombre de colis que chaque dépôt recevra la semaine prochaine, signaler les colis endommagés à partir des caméras du convoyeur, regrouper les clients selon leur comportement d'expédition. D'autres sont douteux : « utiliser l'IA pour calculer la TVA sur les factures », « utiliser l'IA pour décider quel chauffeur est légalement autorisé à conduire ce soir », et « utiliser l'IA pour notre rapport mensuel de chiffre d'affaires ». L'équipe a besoin d'une méthode claire pour dire oui, non ou « utilisez quelque chose de plus simple », et pour chaque oui, indiquer quelle technique de ML s'applique.
+:::
 
 ## Ce qu'il faut savoir
 
@@ -93,20 +130,77 @@ Bénéfice mensuel net :                      environ 24 600 -> passer au pilote
 
 Ces chiffres sont des estimations, mais les mettre par écrit transforme « l'IA semble prometteuse » en une décision que le comité de pilotage peut vérifier après le pilote.
 
-## Pièges courants
+### Exemple guidé : trier le carnet de demandes selon l’incertitude et les conséquences
 
+Pour chaque élément du carnet, consignez le résultat demandé, la source de référence et le coût d’une réponse erronée. Une estimation du volume de colis peut tolérer une fourchette de prévision si les responsables des dépôts peuvent ajuster les effectifs. Un classificateur d’images peut acheminer les dommages probables vers une inspection si les cas incertains restent vérifiables. Le regroupement de clients peut être utile à l’exploration, mais l’équipe a besoin d’un responsable métier pour interpréter les groupes avant d’agir. En revanche, le calcul des taxes et l’admissibilité des conducteurs reposent sur des règles faisant autorité qui doivent être appliquées uniformément, tandis que le chiffre d’affaires mensuel se calcule à partir des transactions enregistrées. Ces tâches ne tirent aucun avantage d’un motif probabiliste lorsqu’une requête exacte ou une règle suffit à fournir la réponse. Vérifiez ensuite s’il existe des données historiques représentatives et suffisamment propres, et si l’entreprise peut mesurer un bénéfice justifiant les coûts de collecte, d’annotation, d’hébergement et de surveillance. Pour les idées retenues, choisissez une technique adaptée à la cible : une quantité continue, une catégorie connue ou des groupes de similarité sans étiquettes. Consignez la solution de repli lorsque le niveau de confiance est faible et indiquez qui vérifie les exceptions. Cette fiche aide l’équipe d’architecture à écarter les usages inadaptés en donnant ses raisons, au lieu de traiter chaque suggestion d’atelier comme un projet de modèle.
+
+### Note de révision : rendre la décision mesurable
+
+Avant d’approuver une proposition, convenez d’une référence de comparaison et d’un critère d’arrêt. Pour les prévisions de colis, comparez l’erreur à la méthode de planification actuelle du dépôt et mesurez si le personnel peut utiliser le résultat à temps. Pour la détection des dommages, évaluez la précision et le rappel sur des images représentatives de l’éclairage, des angles de caméra et de l’état des colis réellement observés sur les convoyeurs ; envoyez les cas incertains en inspection. Pour les segments de clientèle, vérifiez que les groupes sont assez stables pour être interprétés et qu’un responsable marketing peut expliquer un usage approprié. Estimez également l’effort d’annotation et de vérification continue, ainsi que les frais d’inférence. Si l’échantillon historique ne couvre pas les pointes saisonnières ou contient des décisions biaisées, l’équipe devrait recueillir de meilleures données probantes avant l’entraînement. Ainsi, la discussion d’architecture reste ancrée dans un résultat métier vérifiable plutôt que dans la simple présence d’un modèle dans la conception.
+
+:::predict Le carnet comprend la prévision du volume de colis, la détection des dommages par caméra, le regroupement de clients, le calcul exact de la TVA, l’admissibilité juridique des conducteurs et un rapport mensuel sur le chiffre d’affaires. Lesquels devraient être retenus comme candidats à l’apprentissage automatique ?
+Retenez les prévisions, la classification d’images et le regroupement de clients comme pistes possibles si la qualité des données et le bénéfice mesurable sont suffisants. Utilisez des règles exactes ou un calcul pour la TVA et l’admissibilité des conducteurs, et une requête ou un tableau de bord pour le chiffre d’affaires. Faites respectivement correspondre les techniques candidates à la régression, à la classification et au regroupement non supervisé.
+:::
+```oca-lab
+{
+  "id": "aif-c01-backlog-triage",
+  "type": "branch",
+  "title": "Trier un carnet de demandes d’IA selon la cible et les données probantes",
+  "start": "exact",
+  "nodes": {
+    "exact": {
+      "prompt": "Le carnet logistique comprend le calcul de la TVA et l’admissibilité des conducteurs. Que devrait faire en premier l’équipe d’architecture ?",
+      "choices": [
+        {
+          "label": "Appliquer des règles exactes pour la TVA et l’admissibilité des conducteurs, et réserver l’évaluation de l’apprentissage automatique aux tâches qui présentent un motif dans les données et un bénéfice mesurable.",
+          "verdict": "best",
+          "outcome": "Le carnet évite les réponses probabilistes lorsque la décision doit reposer sur des règles faisant autorité.",
+          "explain": "Un modèle ne convient pas lorsqu’une règle stable ou un calcul exact fournit le résultat requis. Séparez ces éléments avant de choisir les pistes d’apprentissage automatique.",
+          "next": "candidate"
+        },
+        {
+          "label": "Entraîner un classificateur sur les anciennes factures et décisions concernant les conducteurs pour remplacer les règles actuelles.",
+          "verdict": "avoid",
+          "outcome": "Cette proposition risque de reproduire les incohérences historiques au lieu d’appliquer exactement les règles en vigueur.",
+          "explain": "Des étiquettes historiques ne transforment pas une exigence fondée sur des règles en problème de prédiction. Gardez les décisions exactes déterministes et vérifiez si les autres cas d’usage révèlent un véritable motif."
+        }
+      ]
+    },
+    "candidate": {
+      "prompt": "L’équipe envisage de prévoir le nombre de colis de la semaine prochaine pour chaque dépôt. Quelle technique et quel critère d’acceptation conviennent ?",
+      "choices": [
+        {
+          "label": "Utiliser le regroupement et traiter l’étiquette de chaque groupe comme le nombre exact de colis prévu.",
+          "verdict": "avoid",
+          "outcome": "Les groupes de similarité ne fournissent pas directement de prévision numérique pour chaque dépôt.",
+          "explain": "Le regroupement repère des groupes sans étiquettes ; il ne prédit pas le nombre continu de colis. Faites correspondre la méthode à la cible et évaluez le résultat."
+        },
+        {
+          "label": "Évaluer une régression supervisée sur des nombres historiques représentatifs et mesurer l’erreur de prévision par rapport à une référence de planification.",
+          "verdict": "best",
+          "outcome": "L’équipe peut déterminer si une prévision numérique améliore suffisamment la planification des dépôts pour justifier son exploitation.",
+          "explain": "Le nombre de colis est une quantité continue : la régression est donc une technique adaptée à envisager. Comparez-la à une référence et évaluez sa valeur métier avant le déploiement."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Pièges courants
 - **Utiliser le ML là où une formule existe.** Les taxes, les intérêts et les seuils légaux exigent des réponses exactes. Utilisez des règles.
 - **Confondre régression et classification.** Si la sortie est un nombre sur une échelle, il s'agit d'une régression, même si vous l'arrondissez ensuite.
 - **Traiter le clustering comme une classification.** Le clustering ne dispose d'aucune étiquette à l'avance. Si vous connaissez déjà les catégories et disposez d'exemples étiquetés, il s'agit d'une classification.
 - **Sauter l'étape coûts-bénéfices.** Un modèle qui fait économiser moins qu'il ne coûte à exploiter est un échec, quelle que soit sa précision.
 - **Promettre une automatisation complète dès le premier jour.** Commencez par assister les décisions humaines, mesurez le taux d'erreur, puis automatisez les cas courants.
+:::
 
-## Points clés de l'examen
-
+:::exam-lens Points clés de l'examen
 - Reconnaître quand l'IA et le ML apportent de la valeur : aide à la décision, passage à l'échelle et automatisation.
 - Reconnaître quand ce n'est pas le cas : résultats exacts requis, règles connues, données médiocres, coût supérieur au bénéfice.
 - Choisir la régression, la classification ou le clustering selon la forme de la réponse et la présence d'étiquettes.
 - Associer les applications nommées (vision, NLP, parole, recommandations, fraude, prévision, bases de connaissances, agents) à des exemples de problèmes.
+:::
 
 ## Résumé
 

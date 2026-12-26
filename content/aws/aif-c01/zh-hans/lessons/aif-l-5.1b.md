@@ -1,14 +1,59 @@
 ---
 id: aif-l-5.1b
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-5.1
 lang: zh-hans
-title: "安全数据工程、数据血缘与事实锚定：溯源、隐私与幻觉控制"
-summary: "了解如何记录 AI 数据来源（数据血缘、数据编目、来源引用、模型卡）、安全数据工程最佳实践（数据质量、隐私增强技术、访问控制、完整性），以及如何通过 RAG、输出验证和置信度评分检测幻觉并锚定输出。"
+title: 安全数据工程、数据血缘与事实锚定：溯源、隐私与幻觉控制
+summary: 了解如何记录 AI 数据来源（数据血缘、数据编目、来源引用、模型卡）、安全数据工程最佳实践（数据质量、隐私增强技术、访问控制、完整性），以及如何通过 RAG、输出验证和置信度评分检测幻觉并锚定输出。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html
+  title: AWS Glue Data Catalog
+  checked: 2026-11-24
+  expect:
+  - data catalog
+- url: https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html
+  title: What is AWS Lake Formation?
+  checked: 2026-11-24
+  expect:
+  - lake formation
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html
+  title: Amazon SageMaker Model Cards
+  checked: 2026-11-24
+  expect:
+  - model cards
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html
+  title: Contextual grounding check (Amazon Bedrock Guardrails)
+  checked: 2026-11-24
+  expect:
+  - contextual grounding
+  - grounding score
+- url: https://docs.aws.amazon.com/comprehend/latest/dg/how-pii.html
+  title: Detecting PII entities (Amazon Comprehend)
+  checked: 2026-11-24
+  expect:
+  - pii
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html
+  title: AIF-C01 exam guide, Domain 5 (AWS)
+  checked: 2026-11-24
+  expect:
+  - data lineage
+  - confidence scoring
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家制药公司的内部研究助手根据研究报告和已发表论文回答科学家的问题。一位筹备监管检查的审计员提出了三个团队无法回答的问题：“该模型的知识库是基于哪些文档构建的，由谁审批？如何证明研究报告在获批后未被篡改？当助手给出剂量数值时，如何确认它不是凭空编造的？”数据平台负责人有一个月时间来落实溯源、数据保护和事实锚定控制措施。
+:::
 
 ## 核心知识
 
@@ -50,56 +95,120 @@ summary: "了解如何记录 AI 数据来源（数据血缘、数据编目、来
 数据平台负责人落地了以下控制措施。
 
 ```text
-Research assistant: provenance and grounding controls (AUD-512)
+研究助手：来源沿袭和依据控制（AUD-512）
 
-Lineage and catalog
-  s3://rd-approved-docs/ : only documents with QA approval
-  Each document: metadata file (doc_id, study_id, version, approver, approved_date, sha256)
-  Glue Data Catalog table "approved_docs" lists all files with owner and classification
-  Lake Formation: scientists read catalog; only QA role can write to the approved prefix
-  Model card for the assistant lists the knowledge base, data sources and sync schedule
+来源沿袭与目录
+  s3://rd-approved-docs/：仅存放经 QA 批准的文档
+  每份文档：元数据文件（doc_id、study_id、version、approver、approved_date、sha256）
+  Glue Data Catalog 表 "approved_docs" 列出所有文件及其负责人和分类
+  Lake Formation：研究人员可读取目录；只有 QA 角色可写入获批前缀
+  助手的模型卡列出知识库、数据来源和同步计划
 
-Integrity
-  S3 Versioning + Object Lock (compliance mode) on the approved prefix
-  Nightly job recomputes sha256 and compares with the approval record -> alert on mismatch
+完整性
+  对获批前缀启用 S3 Versioning + Object Lock（合规模式）
+  夜间任务重新计算 sha256 并与批准记录比较 -> 不匹配时发出告警
 
-Privacy
-  Patient-level data excluded from the corpus; Macie scan on each new upload
-  Comprehend PII detection on parsed text; any hit -> quarantine for review
+隐私
+  语料库排除患者级数据；每次新上传都使用 Macie 扫描
+  使用 Comprehend 检测解析文本中的 PII；发现任何匹配项 -> 隔离待审查
 
-Grounding
-  Bedrock Knowledge Base with citations (doc_id, version, page)
-  Guardrail contextual grounding: grounding threshold 0.85, relevance 0.7
-  Output validator: every number in the answer must appear in a cited chunk
-  If grounding fails or no source found -> "No approved source answers this question."
+依据校验
+  Bedrock Knowledge Base 提供引用（doc_id、version、page）
+  Guardrail 上下文依据检查：grounding 阈值 0.85，relevance 为 0.7
+  输出验证器：答案中的每个数字都必须出现在引用的文本块中
+  如果依据校验失败或未找到来源 -> “没有获批来源可以回答此问题。”
 ```
 
 ### 审计员看到的单条回答证据
 
 ```text
-Question: maximum daily dose tested in study RX-221 phase II?
-Answer:   The highest daily dose tested was the value in table 4 of the RX-221
-          phase II report (version 3), page 37. [doc RX221-P2-CSR v3, p.37]
-Grounding score 0.94, relevance 0.91 -> passed
-Validator: number found in cited chunk -> passed
-Lineage: RX221-P2-CSR v3, approved by QA on 2026-05-02, sha256 matches approval record
+问题：RX-221 II 期研究中测试的最高日剂量是多少？
+回答：   测试的最高日剂量是第 4 表中的数值，见 RX-221
+          II 期报告（版本 3）第 37 页。[doc RX221-P2-CSR v3, p.37]
+grounding 评分 0.94，relevance 0.91 -> 通过
+验证器：在引用文本块中找到数字 -> 通过
+来源沿袭：RX221-P2-CSR v3 于 2026-05-02 经 QA 批准，sha256 与批准记录匹配
 ```
 
 审计员的三个问题现在都有据可查：数据目录和模型卡证明了使用了哪些文档以及由谁审批；Object Lock 和哈希校验确认文档未被篡改；引用、锚定分数和验证器证明该数值确系出自获批文档。
 
-## 常见误区
+### 剂量答案来源链审查示例
 
+有用的答案记录应将用户问题关联到确切的获准来源，而不只是知识库名称。科学家应能看到某项说法依据哪份报告及其哪个版本，平台团队则应能沿着解析、分块、嵌入、编制索引和检索的流程追踪报告。在元数据中保留稳定的文档标识符和版本号，这样新文件上传后，引用仍可区分。随来源记录批准负责人、日期、分类和完整性参考信息。如果替换了来源，工作流应显示新版本何时进入索引，以及旧版本何时不再符合检索条件。
+
+数据工程控制措施既保护科学工作，也保护隐私。摄取前应验证文档类型、必填字段、重复项和时效性。将获准的原始文件与派生文本及嵌入分开保存，以便审查人员重现处理过程。限制对获准前缀的写入权限，并且只向查询角色授予其所需的读取权限。如果报告包含助手目标语料之外的患者级材料，应在编制索引前将其隔离或排除。数据目录条目应注明负责人、分类、位置和允许用途。哈希值和不可变存储有助于发现未经批准的修改，但哈希值匹配只能证明文件与所记录文件相同，不能证明来源在科学上正确。
+
+依据核验是一连串检查。检索应返回可信段落及其来源引用。上下文依据检查可以将答案与这些段落进行比较，输出验证器则可以核对必需格式，以及某个数值说法是否出现在被引用的文本块中。这些检查针对不同的故障类型。相似度分数很高，并不能证明检索到了正确的文档版本；段落中出现某个数字，也不能证明该段落支持它周围的句子。对于高风险答案，人工审查仍然很重要，尤其是在来源含糊不清，或某个数值可能被误认为建议时。
+
+应使用应用团队负责的真实示例来调整阈值。针对每个有代表性的问题，记录预期来源、可接受的答案、引用、依据分数、相关性分数、验证器结果，以及是否需要人员审查。纳入来源缺失、版本过时、文档冲突、数值格式错误，以及看似回答了问题却没有依据支持的措辞等情况。阈值过低可能放行依据不足的输出；阈值过高则可能拦截可接受的答案。找不到获准证据时，系统应明确说明这一点，而不是从模型记忆中填补空缺。
+
+将被拦截的答案视为运维证据。拦截率上升可能表明来源缺失、文本块格式错误、权限过滤掉了正确材料，或用户开始提出新类型的问题。应指派负责人调查这些模式，并按规定的时间安排发布例外情况摘要。保留问题和必要的诊断元数据，但尽量减少日志中的敏感提示内容。数据平台、安全、质量保证和应用团队都应清楚各自维护哪项控制措施，以及检查失败时如何升级处理。
+
+模型卡可以补充来源链记录，但不能取代它。模型卡可以说明知识库、数据来源类型、预期用途、评估结果和已知限制。目录和文档记录则标明实际文件及其负责人。使用稳定标识符关联这些记录，并明确显示同步安排。报告撤回或更正时，负责人应能确定哪些已编入索引的文本块和先前答案可能受到影响。变更日志和可重复执行的重新索引流程，使团队能够确定影响范围，并确认只有更正后的材料符合使用条件。
+
+:::predict 一位科学家询问某个剂量数值。答案的依据分数为 0.89，高于配置的 0.85 阈值，但被引用研究报告的完整性检查与其批准记录不符。助手应显示答案吗？
+不应显示。依据分数达标并不能证明被引用来源是获准且未被修改的报告。应将校验不符的来源隔离，或从检索中移除，保留不匹配的证据，并由文档负责人在重新摄取前核实获准版本。在能够引用符合条件的来源并通过完整性和输出检查之前，助手应暂不提供该数值。记录这一决定，并使用更正后的版本重新测试答案。
+:::
+
+```oca-lab
+{
+  "id": "aif-c01-provenance-grounding-review",
+  "type": "branch",
+  "title": "核实来源完整性和说法依据",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "助手在剂量答案中引用了研究报告 v2，但目录将 v2 标记为已撤回，v3 标记为已批准。数据负责人应如何处理？",
+      "choices": [
+        {
+          "label": "暂不提供答案，保留版本不匹配的证据，并在核实同步完成后，只允许检索获准的报告。",
+          "verdict": "best",
+          "outcome": "负责人修复并核实索引版本期间，助手不再依据已撤回的来源作答。",
+          "explain": "引用已撤回的报告不属于获准的证据链。应核对文档记录，移除或隔离过时版本，同步获准来源，并在提供该说法前重新测试。",
+          "next": "second"
+        },
+        {
+          "label": "保留答案，因为它有引用，而且依据分数已达标。",
+          "verdict": "avoid",
+          "outcome": "回答仍在依据一个已不再获准的来源。",
+          "explain": "分数和引用不能凌驾于目录状态或来源完整性检查之上。允许检索前，先核实符合条件的版本。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "获准版本编入索引后，被引用段落中出现了一个数字，但周围文字描述的是不同的研究条件。应依据哪项检查来决定是否可以发布答案？",
+      "choices": [
+        {
+          "label": "发布答案，因为输出验证器在段落中找到了这个数字。",
+          "verdict": "avoid",
+          "outcome": "数字相同，仍可能对应错误的条件或说法。",
+          "explain": "数值是否出现属于格式或证据检查，不能证明段落支持该句子。应审查上下文及适用的临床来源。"
+        },
+        {
+          "label": "核实被引用的上下文是否支持确切说法；如果高风险答案仍有歧义，应交由具备资质的人员审查。",
+          "verdict": "best",
+          "outcome": "答案在影响科学工作前，会先根据含义和上下文接受评估。",
+          "explain": "依据核验和输出验证针对不同的故障类型。应由具备资质的审查人员解决歧义，不能把数字匹配视为充分依据。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见误区
 - **缺少从答案回溯至来源的数据血缘。** 没有血缘关系，就无法证明事实出处，也难以排查所有受影响的输出。
 - **以为 RAG 可以彻底消除幻觉。** 它只能减少幻觉，仍需配合锚定检查与输出验证。
 - **未经测试便设定锚定阈值。** 阈值过低会放过错误内容，过高则会误拦优质回答。
 - **将敏感数据“临时”复制到训练集中。** 数据在离开受控存储前就必须完成脱敏与访问控制。
 - **源文档可被随意修改。** 如果获批文档能被悄无声息地改动，所有基于它们生成的答案都会失去可信度。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 描述用于记录数据起源的数据血缘、数据编目、来源引用和模型卡。
 - 应用安全数据工程实践：质量检查、隐私增强技术、访问控制和完整性保护。
 - 解释幻觉检测与锚定机制：RAG 锚定、上下文锚定检查、输出验证和置信度评分。
+:::
 
 ## 总结
 

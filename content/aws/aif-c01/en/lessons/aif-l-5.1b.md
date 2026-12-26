@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A pharmaceutical company's internal research assistant answers scientists' questions from study reports and published papers. An auditor preparing for a regulatory inspection asks three questions the team cannot answer: "Which documents was this model's knowledge base built from, and who approved them? How do you know nobody altered a study report after approval? And when the assistant gives a dosage figure, how do you know it is not made up?" The data platform lead has a month to put provenance, data protection and grounding controls in place.
+:::
 
 ## What you need to know
 
@@ -119,19 +119,83 @@ Lineage: RX221-P2-CSR v3, approved by QA on 2026-05-02, sha256 matches approval 
 
 The auditor's three questions now have evidence: the catalog and model card show which documents were used and who approved them; Object Lock and hash checks show the documents were not altered; citations, grounding scores and the validator show the figure came from the approved source.
 
-## Common pitfalls
+### Worked review of a dosage answer's provenance
 
+A useful answer record connects the user question to the exact approved source, not merely to a knowledge base name. A scientist should be able to see which report and version support a claim, while the platform team can trace the report through parsing, chunking, embedding, indexing, and retrieval. Keep a stable document identifier and version in metadata so a citation remains distinguishable after a new upload. Record the approving owner, date, classification, and integrity reference with the source. If a source is replaced, the workflow should show when the new version entered the index and when the previous version stopped being eligible for retrieval.
+
+Data engineering controls protect both science and privacy. Validate document type, required fields, duplicates, and freshness before ingestion. Separate the raw approved file from derived text and embeddings so a reviewer can reproduce the processing path. Restrict write access to the approved prefix and grant query roles only the read permissions they need. If reports contain patient-level material outside the assistant's intended corpus, quarantine or exclude it before indexing. A data catalog entry should name the owner, classification, location, and allowed use. Hashes and immutable storage can help detect an unapproved edit, but a matching hash proves equality with the recorded file, not that the source was scientifically correct.
+
+Grounding is a chain of checks. Retrieval should return trusted passages with source references. A contextual grounding check can compare an answer with those passages, while an output validator can verify required format and whether a numeric claim appears in a cited chunk. These checks cover different failure modes. A high similarity score does not prove that the correct document version was retrieved, and a number appearing in a passage does not prove that the passage supports the sentence around it. A human reviewer remains important for high-risk answers, especially when the source is ambiguous or a value could be mistaken for a recommendation.
+
+Thresholds should be tuned against real examples owned by the application team. For each representative question, record the expected source, acceptable answer, citation, grounding score, relevance score, validator result, and whether a person needs to review it. Include missing-source cases, obsolete versions, conflicting documents, malformed values, and wording that resembles an answer but is not supported. A low threshold may let weakly grounded output through; a very high threshold can block acceptable answers. The system should clearly state when approved evidence is unavailable rather than fill the gap from model memory.
+
+Treat blocked answers as operational evidence. A rising block rate may indicate that sources are missing, chunks are malformed, permissions filter out the right material, or users are asking a new type of question. Assign owners to investigate these patterns and publish an exception summary on a defined schedule. Keep the question and necessary diagnostic metadata, but minimize sensitive prompt content in logs. The data platform, security, QA, and application teams should each know which control they maintain and how a failed check is escalated.
+
+A model card complements source lineage but does not replace it. The model card can state the knowledge base, data-source types, intended use, evaluation results, and known limitations. The catalog and document records identify the actual files and owners. Link these records by stable identifiers and keep the synchronization schedule visible. When a report is withdrawn or corrected, the owner should be able to identify which indexed chunks and prior answers may be affected. A change log and a repeatable re-index process let the team determine the scope and verify that the corrected material is the only eligible version.
+
+:::predict A scientist asks for a dosage figure. The answer's grounding score is 0.89, above the configured 0.85 threshold, but the cited study report's integrity check does not match its approval record. Should the assistant show the answer?
+No. A passing grounding score does not establish that the cited source is the approved, unchanged report. Quarantine or remove the mismatched source from retrieval, preserve the mismatch evidence, and have the document owner verify the approved version before re-ingestion. The assistant should withhold the figure until it can cite an eligible source and pass the integrity and output checks. Record the decision and retest the answer against the corrected version.
+:::
+
+```oca-lab
+{
+  "id": "aif-c01-provenance-grounding-review",
+  "type": "branch",
+  "title": "Verify source integrity and claim support",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The assistant cites study report v2 for a dosage answer, but the catalog marks v2 withdrawn and v3 approved. What should the data owner do?",
+      "choices": [
+        {
+          "label": "Withhold the answer, preserve the version mismatch evidence, and make only the approved report eligible after a verified sync.",
+          "verdict": "best",
+          "outcome": "The assistant stops relying on a withdrawn source while the owner repairs and verifies the indexed version.",
+          "explain": "A citation to a withdrawn report is not an approved evidence path. Confirm the document record, remove or quarantine the stale version, synchronize the approved source, and retest before serving the claim.",
+          "next": "second"
+        },
+        {
+          "label": "Keep the answer because the citation is present and the grounding score passed.",
+          "verdict": "avoid",
+          "outcome": "The response continues to rely on a source that is no longer approved.",
+          "explain": "A score and citation do not override the catalog status or source-integrity check. Confirm the eligible version before allowing retrieval."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "After the approved version is indexed, a number appears in the cited passage, but the surrounding text describes a different study condition. What check should decide whether the answer can be released?",
+      "choices": [
+        {
+          "label": "Release it because the output validator found the number in the passage.",
+          "verdict": "avoid",
+          "outcome": "A matching number could still be attached to the wrong condition or claim.",
+          "explain": "Presence of a value is a format or evidence check, not proof that the passage supports the sentence. Review the surrounding context and the applicable clinical source."
+        },
+        {
+          "label": "Verify that the cited context supports the exact claim and route the high-risk answer to qualified human review if it remains ambiguous.",
+          "verdict": "best",
+          "outcome": "The answer is evaluated for meaning and context before it can affect scientific work.",
+          "explain": "Grounding and output validation cover different failure modes. A qualified reviewer should resolve ambiguity instead of treating a matching number as sufficient support."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **No lineage from answer back to source.** Without it you cannot prove where a fact came from or fix all affected outputs.
 - **Assuming RAG removes hallucinations.** It reduces them; add grounding checks and validation.
 - **Setting grounding thresholds without testing.** Too low lets errors through; too high blocks good answers.
 - **Copying sensitive data into training sets "temporarily".** Apply masking and access control before data leaves its governed store.
 - **Mutable source documents.** If approved documents can change silently, every answer built on them is in doubt.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe data lineage, data cataloging, source citation and model cards for documenting data origins.
 - Apply secure data engineering practices: quality checks, privacy-enhancing technologies, access control and integrity.
 - Explain hallucination detection and grounding: RAG grounding, contextual grounding checks, output validation and confidence scoring.
+:::
 
 ## Summary
 

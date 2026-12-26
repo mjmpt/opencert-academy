@@ -1,14 +1,63 @@
 ---
-id: "aif-l-3.1b"
-exam: "aif-c01"
-lang: "ar"
-title: "التوليد المعزز بالاسترجاع ومخازن المتجهات على AWS"
-summary: "كيف يربط RAG النموذج التأسيسي بوثائقك الخاصة، وكيف تدير خدمة Amazon Bedrock Knowledge Bases خط الأنابيب، وأي قواعد بيانات AWS تخزن التضمينات (OpenSearch Service وAurora وRDS for PostgreSQL مع pgvector وNeptune Analytics وS3 Vectors)."
+id: aif-l-3.1b
+exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-3.1
+lang: ar
+title: التوليد المعزز بالاسترجاع ومخازن المتجهات على AWS
+summary: كيف يربط RAG النموذج التأسيسي بوثائقك الخاصة، وكيف تدير خدمة Amazon Bedrock Knowledge Bases خط الأنابيب، وأي قواعد بيانات AWS تخزن التضمينات
+  (OpenSearch Service وAurora وRDS for PostgreSQL مع pgvector وNeptune Analytics وS3 Vectors).
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html
+  title: Amazon Bedrock Knowledge Bases
+  checked: 2026-11-24
+  expect:
+  - knowledge bases
+  - retrieval augmented generation
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html
+  title: Prerequisites for using a vector store you created for a knowledge base (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - neptune analytics
+  - amazon s3 vectors
+  - aurora
+- url: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/knn.html
+  title: k-NN search (Amazon OpenSearch Service)
+  checked: 2026-11-24
+  expect:
+  - vector
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.VectorDB.html
+  title: Aurora PostgreSQL as a vector database (pgvector)
+  checked: 2026-11-24
+  expect:
+  - pgvector
+- url: https://docs.aws.amazon.com/neptune-analytics/latest/userguide/vector-index.html
+  title: Vector indexing in Neptune Analytics
+  checked: 2026-11-24
+  expect:
+  - vector search index
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html
+  title: How content chunking works for knowledge bases (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - chunking
+  - semantic chunking
+  - hierarchical chunking
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## السيناريو
-
+:::brief السيناريو
 يتصل مهندسو الصيانة الميدانية في شركة تصنيع بمكتب المساعدة عشرات المرات يوميا لطرح أسئلة مثل: "ما قيمة عزم الربط المناسبة لمسامير M12 في المضخة طراز P-400؟". توجد الإجابات في 9,000 ملف PDF لأدلة الصيانة والنشرات الفنية وجداول البيانات المخزنة في Amazon S3. وقد أعطى روبوت محادثة تجريبي اعتمد على نموذج تأسيسي وحده قيما واثقة ولكنها خاطئة لعزم الربط، لأن النموذج لم يطلع على الأدلة مطلقا. يفتح مدير الصيانة تذكرة مشروع نصها: "يجب أن تأتي الإجابات من وثائقنا، وأن توضح الوثيقة التي أخذت منها، وأن تبقى محدثة عندما ينشر قسم الهندسة نشرة جديدة."
+:::
 
 ## ما تحتاج إلى معرفته
 
@@ -75,32 +124,32 @@ summary: "كيف يربط RAG النموذج التأسيسي بوثائقك ا�
 يبني فريق السحابة مساعد أدلة الصيانة باستخدام Bedrock Knowledge Bases.
 
 ```text
-Knowledge base: field-service-kb (change CHG-6120)
+قاعدة المعرفة: field-service-kb (التغيير CHG-6120)
 
-Data source     s3://svc-manuals-prod/ (PDF manuals, bulletins, spec sheets)
-Metadata files  one per document: product_model, doc_type, published_date
-Parsing         foundation model parser for tables in spec sheets
-Chunking        hierarchical (parent sections with smaller child chunks)
-Embeddings      text embeddings model, 1,024 dimensions
-Vector store    OpenSearch Serverless vector collection (quick create)
-Sync            nightly, plus on demand when engineering publishes a bulletin
-Retrieval       hybrid search, top 6 chunks, filter product_model = user's selection
-Generation      FM with instruction: answer only from the sources, cite document and page,
-                say "not found in the manuals" if the sources do not contain the answer
-Access          IAM role for the app; S3 bucket private; KMS encryption
+مصدر البيانات     s3://svc-manuals-prod/ (أدلة PDF ونشرات وجداول مواصفات)
+ملفات البيانات الوصفية  ملف لكل مستند: product_model, doc_type, published_date
+التحليل         محلل foundation model للجداول في أوراق المواصفات
+التقسيم         هرمي (أقسام رئيسية مع مقاطع فرعية أصغر)
+التضمينات      نموذج تضمين نصي، 1,024 بُعدًا
+مخزن المتجهات    مجموعة متجهات OpenSearch Serverless (إنشاء سريع)
+المزامنة       ليلًا، وعند الطلب عندما ينشر فريق الهندسة نشرة
+الاسترجاع       بحث هجين، أفضل 6 مقاطع، مع ترشيح product_model وفق اختيار المستخدم
+التوليد         FM مع تعليمات: أجب من المصادر فقط، واستشهد بالمستند والصفحة،
+                وقل "غير موجود في الأدلة" إذا لم تتضمن المصادر الإجابة
+الوصول         دور IAM للتطبيق؛ حاوية S3 خاصة؛ تشفير KMS
 ```
 
 ### نموذج طلب
 
 ```text
-Question: torque setting for M12 bolts on pump P-400?
-Filter:   product_model = P-400
-Retrieved: P-400 Service Manual rev 7, section 5.3 (table 5-2)
-           Bulletin SB-2026-14 (supersedes table 5-2 for serial >= 40000)
-Answer:   For serial numbers below 40000, use the value in table 5-2 of the
-          P-400 Service Manual rev 7. For serial 40000 and later, bulletin SB-2026-14
-          gives an updated value. Which serial number is the pump?
-Sources:  [manual rev 7 p.88] [SB-2026-14 p.1]
+السؤال: ما قيمة عزم ربط مسامير M12 في المضخة P-400؟
+الترشيح:   product_model = P-400
+المسترجع: P-400 Service Manual rev 7، القسم 5.3 (الجدول 5-2)
+           النشرة SB-2026-14 (تحل محل الجدول 5-2 للأرقام التسلسلية >= 40000)
+الإجابة:   للأرقام التسلسلية الأقل من 40000، استخدم القيمة في الجدول 5-2 من
+          P-400 Service Manual rev 7. وللرقم التسلسلي 40000 أو أعلى، استخدم النشرة SB-2026-14
+          التي تقدم قيمة محدّثة. ما الرقم التسلسلي للمضخة؟
+المصادر:  [manual rev 7 p.88] [SB-2026-14 p.1]
 ```
 
 وجد النموذج كلا من الدليل والنشرة الأحدث، وسأل عن الرقم التسلسلي بدلا من التخمين. وهذا هو السلوك الذي أراده مدير الصيانة.
@@ -109,20 +158,24 @@ Sources:  [manual rev 7 p.88] [SB-2026-14 p.1]
 
 اختار الفريق OpenSearch Serverless لأن البحث الهجين يساعد في أرقام القطع مثل "M12" التي قد لا تطابقها التضمينات وحدها جيدا، ولأن Knowledge Bases يمكنها إنشاء فهرس المتجهات تلقائيا. ويرغب فريق الموثوقية لاحقا في طرح سؤال: "ما المضخات التي تشترك في حلقة الإحكام هذه مع الطراز المتعطل؟". ولهذا السؤال القائم على العلاقات، يخططون لإنشاء قاعدة معرفة ثانية على Neptune Analytics.
 
-## الأخطاء الشائعة
+:::predict ما الدليل الذي ينبغي لمكتب الدعم الاعتماد عليه عند تعارض الدليل مع نشرة أحدث بشأن P-400؟
+تحدد المقاطع المسترجعة طراز المنتج، ومراجعة الدليل، ومعرّف النشرة، ونطاق الأرقام التسلسلية التي تنطبق عليها النشرة. اطلب الرقم التسلسلي للمضخة قبل ذكر قيمة عزم الربط. إذا كان أقل من 40000، فأشر إلى جدول الدليل؛ وإذا كان 40000 أو أكثر، فأشر إلى النشرة. إذا لم يتضمن الاسترجاع أيًّا من المصدرين أو تعذر منه تحديد النطاق، فاذكر أن المقاطع المتاحة لا تثبت الإجابة، وأحِل التذكرة للتحقق من المصدر. يستند هذا القرار إلى البيانات الوصفية والنصوص المسترجعة، لا إلى المعرفة العامة للنموذج. لا يكون الاستشهاد مفيدًا إلا إذا دعم القيمة المذكورة وانطبق على هذا الطراز المحدد من المعدات. وينبغي للمشغّل أيضًا التأكد من حداثة المستند في سجل مزامنة قاعدة المعرفة قبل الاعتماد عليه في العمل الميداني.
+:::
 
+:::warning الأخطاء الشائعة
 - **توقع أن يغير RAG النموذج.** يضيف RAG سياقا وقت الطلب، بينما تبقى أوزان النموذج كما هي.
 - **عدم تطابق أبعاد التضمين.** يجب أن يتطابق بُعد فهرس المتجهات مع نموذج التضمينات، وإلا فستفشل عملية الاستيعاب.
 - **اختيار مقاطع كبيرة جدا أو صغيرة جدا.** المقاطع الضخمة تضعف الصلة وتستهلك الرموز (tokens)، والمقاطع الصغيرة جدا تفقد السياق. اختبر الاستراتيجية المناسبة.
 - **عدم وجود تعليمة "لا أعرف".** دونها قد يملأ النموذج الفجوات بالتخمين عندما لا يجد الاسترجاع شيئا.
 - **إغفال التحكم في الوصول.** يمكن لقاعدة المعرفة أن تكشف كل وثيقة فهرستها. فهرس فقط ما يحق للمستخدمين رؤيته، أو صف النتائج حسب البيانات الوصفية.
+:::
 
-## تركيز الاختبار
-
+:::exam-lens تركيز الاختبار
 - تعريف RAG وشرح كيف يربط الإجابات ببيانات الشركة.
 - وصف Amazon Bedrock Knowledge Bases واستخداماتها في الأعمال.
 - تحديد مخازن المتجهات في AWS: OpenSearch Service وAurora وRDS for PostgreSQL (pgvector) وNeptune Analytics وغيرها مما تدعمه Knowledge Bases.
 - مقارنة RAG مع الضبط الدقيق من حيث الحداثة والاستشهادات والتكلفة.
+:::
 
 ## الملخص
 

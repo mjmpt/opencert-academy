@@ -1,14 +1,49 @@
 ---
 id: aif-l-3.4b
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-3.4
 lang: zh-hant
-title: "評估基礎模型應用程式與商業成果：RAG、代理程式、工作流程與對齊指標"
-summary: "如何評估完整的基礎模型應用程式（RAG 檢索與生成、代理程式與多步驟工作流程），以及如何以任務完成率、使用者滿意度、每次互動成本與生產力，證明它符合商業目標。"
+title: 評估基礎模型應用程式與商業成果：RAG、代理程式、工作流程與對齊指標
+summary: 如何評估完整的基礎模型應用程式（RAG 檢索與生成、代理程式與多步驟工作流程），以及如何以任務完成率、使用者滿意度、每次互動成本與生產力，證明它符合商業目標。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-kb.html
+  title: Evaluate RAG sources with Amazon Bedrock evaluations
+  checked: 2026-11-24
+  expect:
+  - retrieve only
+  - retrieve and generate
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html
+  title: AgentCore Evaluations (Amazon Bedrock AgentCore)
+  checked: 2026-11-24
+  expect:
+  - evaluations
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability.html
+  title: AgentCore Observability (Amazon Bedrock AgentCore)
+  checked: 2026-11-24
+  expect:
+  - observability
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html
+  title: AIF-C01 exam guide, Domain 3 (AWS)
+  checked: 2026-11-24
+  expect:
+  - task completion rate
+  - cost per interaction
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 情境
-
+:::brief 情境
 一家電信公司三個月前在其應用程式中推出 AI 助理。它會依據知識庫回答問題，也能採取行動：變更行動方案、訂購 SIM 卡，或預約工程師到府服務。模型在上線前的測試中成績良好。現在董事會要求每季檢討：「對客戶與對我們而言，它有效嗎？」數位產品負責人發現，團隊過去只在固定的測試集上衡量模型的回答品質。沒有人衡量過客戶是否真的完成了任務、每次對話的成本是多少，或者出問題時哪一個步驟會失敗。
+:::
 
 ## 核心知識
 
@@ -101,20 +136,24 @@ Amazon Bedrock 評估支援兩種 RAG 評估作業：**僅檢索**，用來評�
 
 報告分為三點：助理在無人工介入的情況下完成四分之三的任務，客戶給予正面評價，而且它的成本大約是避免掉的那些通話成本的十分之一。報告也會列出那一個表現不佳的流程，以及正在進行中的修正。
 
-## 常見誤區
+:::predict 檢視季度助理評估結果後，產品負責人應優先處理哪個問題？
+證據：技術人員到府服務成功率為 63%，低於方案變更的 91% 和 SIM 訂單的 88%；追蹤記錄顯示系統在確認服務涵蓋範圍前就嘗試預約，接著工具回傳錯誤。調整工作流程順序，先檢查涵蓋範圍，並為服務區域外的地址定義安全回應。接著重新執行抽樣評估，比較到府服務成功率、升級率、任務完成率及每次互動成本。不要只憑模型回答品質分數推斷成功。追蹤記錄能指出失敗步驟，業務指標則能顯示變更是否改善客戶任務並符合成本目標。保留原始結果作為基準，並確保後續樣本同時包含服務區域內外的地址。
+:::
 
+:::warning 常見誤區
 - **只衡量模型品質。** 許多失敗來自檢索、工具與工作流程設計。
 - **只用答案來判斷 RAG。** 如果檢索錯誤，流暢的答案仍然是錯的。請分別衡量檢索。
 - **忽略每次互動的成本。** 能解決任務、但成本高於人工客服的助理，並未達成目標。
 - **沒有追蹤紀錄。** 沒有步驟層級的追蹤，就無法看出代理程式在哪裡失敗。
 - **只評估一次。** 正式環境的行為會隨著新內容、工具與使用者而漂移；應定期檢討。
+:::
 
-## 考試重點
-
+:::exam-lens 考試重點
 - 說明如何評估 RAG（檢索與生成）、代理程式（任務成功、工具使用、安全性）與工作流程（逐步驟與端到端）。
 - 辨識 Bedrock RAG 評估類型：僅檢索，以及檢索並生成。
 - 透過生產力、參與度與任務設計，判斷基礎模型是否符合商業目標。
 - 使用對齊指標：任務完成率、使用者滿意度與每次互動成本。
+:::
 
 ## 總結
 

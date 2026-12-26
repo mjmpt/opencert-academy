@@ -1,14 +1,57 @@
 ---
 id: aif-l-3.1
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-3.1
 lang: fr
-title: "Concevoir des applications FM : sélection de modèle, paramètres d'inférence, coût de personnalisation et agents"
-summary: "Comment choisir un modèle de fondation, ce que font la température, le top P et les limites de longueur, comment la mise en cache d'invites aide, comment le pré-entraînement, l'ajustement fin, l'apprentissage en contexte, le RAG et la distillation se comparent sur le coût, et où se situent les agents."
+title: 'Concevoir des applications FM : sélection de modèle, paramètres d''inférence, coût de personnalisation et agents'
+summary: Comment choisir un modèle de fondation, ce que font la température, le top P et les limites de longueur, comment la mise en cache d'invites
+  aide, comment le pré-entraînement, l'ajustement fin, l'apprentissage en contexte, le RAG et la distillation se comparent sur le coût, et où
+  se situent les agents.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html
+  title: Inference request parameters (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - temperature
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html
+  title: Prompt caching (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - prompt caching
+  - cache checkpoint
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html
+  title: Customize your model (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - distillation
+  - fine-tuning
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html
+  title: Amazon Bedrock Agents
+  checked: 2026-11-24
+  expect:
+  - agents
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html
+  title: AIF-C01 exam guide, Domain 3 (AWS)
+  checked: 2026-11-24
+  expect:
+  - prompt caching
+  - in-context learning
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 L'équipe numérique d'une banque conçoit un assistant pour les chargés de clientèle. Il doit répondre aux questions sur les règles produits internes, résumer de longs comptes rendus de réunions clients, fonctionner en anglais et en espagnol, et répondre en moins de trois secondes. Le premier prototype utilisait le plus grand modèle disponible avec les paramètres par défaut : les réponses étaient bonnes mais lentes et coûteuses, et parfois « créatives » sur les taux d'intérêt. Le responsable technique reçoit un ticket de revue de conception : « Choisissez le bon modèle et les bons réglages, décidez comment le personnaliser et estimez le coût de chaque option. »
+:::
 
 ## Ce qu'il faut savoir
 
@@ -88,20 +131,24 @@ Les erreurs de taux d'intérêt provenaient du fait que le modèle devinait des 
 
 Avec une température de 0,2, le modèle s'en tient étroitement aux règles récupérées. Le plafond de 400 jetons évite les réponses longues et bavardes, ce qui a encore abaissé la latence p50 et réduit les jetons de sortie par appel d'environ un tiers. L'invite système mise en cache est lue depuis le cache sur la majorité des appels, de sorte que la grande partie fixe de chaque invite coûte moins cher et se traite plus rapidement.
 
-## Pièges courants
+:::predict Lors de l’évaluation comparative, le grand modèle obtient 94% en 6.8 secondes, tandis que le modèle moyen obtient 92% et répond en 2.1 secondes, pour un objectif de trois secondes. Lequel l’équipe devrait-elle choisir pour la conception actuelle ?
+Choisir le modèle moyen, car il respecte l’objectif de temps de réponse et sa qualité mesurée est proche de celle du grand modèle, pour un coût inférieur. Conserver le jeu de tests et les notes par langue, puis réexaminer le choix si une exigence métier change ou si la surveillance révèle une qualité inférieure au seuil convenu.
+:::
 
+:::warning Pièges courants
 - **Choisir le plus grand modèle par défaut.** Testez sur vos propres données ; un modèle moyen peut atteindre le niveau requis à un coût et une latence inférieurs.
 - **Augmenter la température pour des tâches factuelles.** Une température plus élevée ajoute de l'aléatoire et peut accroître les détails inventés.
 - **Ajuster finement pour ajouter des faits changeants.** Utilisez le RAG pour les connaissances qui évoluent ; ajustez finement pour le comportement et le format.
 - **Placer le texte variable avant le texte statique.** La mise en cache d'invites fonctionne sur un préfixe stable ; modifier le début invalide le cache.
 - **Traiter les agents comme des chatbots.** Les agents agissent via des outils et ont besoin de contrôles sur ce qu'ils ont le droit de faire.
+:::
 
-## Points clés de l'examen
-
+:::exam-lens Points clés de l'examen
 - Choisir un FM selon le coût, la modalité, la latence, les langues, la taille, la personnalisation, la longueur d'entrée et de sortie et la mise en cache d'invites.
 - Expliquer l'effet de la température, du top P, du top K, de la longueur maximale et des séquences d'arrêt.
 - Classer les approches de personnalisation par coût : apprentissage en contexte, RAG, ajustement fin, distillation, pré-entraînement.
 - Décrire ce que sont les agents d'IA et citer des applications métier.
+:::
 
 ## Résumé
 

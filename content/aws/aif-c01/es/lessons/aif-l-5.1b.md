@@ -1,14 +1,61 @@
 ---
 id: aif-l-5.1b
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-5.1
 lang: es
-title: "Ingeniería de datos segura, linaje de datos y fundamentación: procedencia, privacidad y control de alucinaciones"
-summary: "Cómo documentar de dónde vienen los datos de IA (linaje, catalogación, citas de fuentes, model cards), las buenas prácticas de ingeniería de datos segura (calidad, tecnologías de mejora de la privacidad, control de acceso, integridad), y cómo detectar alucinaciones y fundamentar las salidas con RAG, validación y puntuaciones de confianza."
+title: 'Ingeniería de datos segura, linaje de datos y fundamentación: procedencia, privacidad y control de alucinaciones'
+summary: Cómo documentar de dónde vienen los datos de IA (linaje, catalogación, citas de fuentes, model cards), las buenas prácticas de ingeniería
+  de datos segura (calidad, tecnologías de mejora de la privacidad, control de acceso, integridad), y cómo detectar alucinaciones y fundamentar
+  las salidas con RAG, validación y puntuaciones de confianza.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html
+  title: AWS Glue Data Catalog
+  checked: 2026-11-24
+  expect:
+  - data catalog
+- url: https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html
+  title: What is AWS Lake Formation?
+  checked: 2026-11-24
+  expect:
+  - lake formation
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html
+  title: Amazon SageMaker Model Cards
+  checked: 2026-11-24
+  expect:
+  - model cards
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html
+  title: Contextual grounding check (Amazon Bedrock Guardrails)
+  checked: 2026-11-24
+  expect:
+  - contextual grounding
+  - grounding score
+- url: https://docs.aws.amazon.com/comprehend/latest/dg/how-pii.html
+  title: Detecting PII entities (Amazon Comprehend)
+  checked: 2026-11-24
+  expect:
+  - pii
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html
+  title: AIF-C01 exam guide, Domain 5 (AWS)
+  checked: 2026-11-24
+  expect:
+  - data lineage
+  - confidence scoring
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 El asistente de investigación interno de una empresa farmacéutica responde preguntas de los científicos a partir de informes de estudios y artículos publicados. Un auditor que se prepara para una inspección regulatoria hace tres preguntas que el equipo no puede contestar: "¿De qué documentos se construyó la base de conocimiento de este modelo, y quién los aprobó? ¿Cómo saben que nadie modificó un informe de estudio después de su aprobación? Y cuando el asistente da una cifra de dosis, ¿cómo saben que no se la ha inventado?" El responsable de la plataforma de datos tiene un mes para poner en marcha controles de procedencia, protección de datos y fundamentación.
+:::
 
 ## Lo que necesita saber
 ### Citas de fuentes y documentación del origen de los datos
@@ -86,19 +133,83 @@ Linaje: RX221-P2-CSR v3, aprobado por calidad el 2026-05-02, sha256 coincide con
 
 Las tres preguntas del auditor tienen ahora pruebas: el catálogo y la model card muestran qué documentos se usaron y quién los aprobó; Object Lock y las comprobaciones de hash muestran que los documentos no se alteraron; las citas, las puntuaciones de fundamentación y el validador muestran que la cifra procede de la fuente aprobada.
 
-## Errores comunes
+### Revisión guiada de la procedencia de una respuesta sobre dosis
 
+Un registro útil de respuestas vincula la pregunta del usuario con la fuente aprobada exacta, no solo con el nombre de una base de conocimientos. Un científico debe poder ver qué informe y versión respaldan una afirmación, mientras que el equipo de la plataforma puede rastrear el informe durante el análisis, la división en fragmentos, la generación de embeddings, la indexación y la recuperación. Mantenga en los metadatos un identificador de documento y una versión estables para que una cita siga distinguiéndose después de una nueva carga. Registre junto con la fuente al responsable que la aprobó, la fecha, la clasificación y la referencia de integridad. Si se sustituye una fuente, el flujo de trabajo debe mostrar cuándo se incorporó la nueva versión al índice y cuándo dejó la versión anterior de ser apta para la recuperación.
+
+Los controles de ingeniería de datos protegen tanto la ciencia como la privacidad. Valide el tipo de documento, los campos obligatorios, los duplicados y la vigencia antes de incorporarlo. Separe el archivo original aprobado del texto derivado y los embeddings para que una persona revisora pueda reproducir el proceso. Limite el acceso de escritura al prefijo aprobado y conceda a los roles de consulta solo los permisos de lectura que necesiten. Si los informes contienen datos a nivel de paciente que están fuera del corpus previsto para el asistente, póngalos en cuarentena o exclúyalos antes de indexarlos. Una entrada del catálogo de datos debe indicar al responsable, la clasificación, la ubicación y el uso permitido. Los hashes y el almacenamiento inmutable pueden ayudar a detectar una edición no aprobada, pero que un hash coincida solo demuestra igualdad con el archivo registrado, no que la fuente sea científicamente correcta.
+
+La fundamentación se basa en una cadena de verificaciones. La recuperación debe devolver pasajes fiables con referencias a las fuentes. Una comprobación contextual de fundamentación puede comparar una respuesta con esos pasajes, mientras que un validador de salida puede verificar el formato obligatorio y si una afirmación numérica aparece en un fragmento citado. Estas comprobaciones cubren distintos tipos de fallos. Una puntuación alta de similitud no demuestra que se haya recuperado la versión correcta del documento, y que un número aparezca en un pasaje no demuestra que ese pasaje respalde la oración que lo rodea. La revisión humana sigue siendo importante para las respuestas de alto riesgo, especialmente cuando la fuente es ambigua o un valor podría confundirse con una recomendación.
+
+Los umbrales deben ajustarse con ejemplos reales que gestione el equipo de la aplicación. Para cada pregunta representativa, registre la fuente esperada, la respuesta aceptable, la cita, la puntuación de fundamentación, la puntuación de pertinencia, el resultado del validador y si una persona debe revisarla. Incluya casos sin fuente, versiones obsoletas, documentos contradictorios, valores con formato incorrecto y textos que parezcan una respuesta pero carezcan de respaldo. Un umbral bajo puede dejar pasar resultados con poca fundamentación; uno demasiado alto puede bloquear respuestas aceptables. El sistema debe indicar claramente cuando no hay evidencia aprobada disponible, en vez de completar la respuesta con lo que recuerda el modelo.
+
+Trate las respuestas bloqueadas como evidencia operativa. Un aumento en la tasa de bloqueos puede indicar que faltan fuentes, que los fragmentos están mal formados, que los permisos excluyen el material adecuado o que los usuarios hacen un nuevo tipo de pregunta. Asigne responsables para investigar estos patrones y publique un resumen de excepciones con una periodicidad definida. Conserve la pregunta y los metadatos de diagnóstico necesarios, pero reduzca al mínimo el contenido sensible de las instrucciones en los registros. Los equipos de plataforma de datos, seguridad, QA y aplicación deben saber qué control mantiene cada uno y cómo se escala una comprobación fallida.
+
+La ficha del modelo complementa la trazabilidad de las fuentes, pero no la sustituye. Puede indicar la base de conocimientos, los tipos de fuentes de datos, el uso previsto, los resultados de evaluación y las limitaciones conocidas. El catálogo y los registros de documentos identifican los archivos y responsables concretos. Vincule estos registros mediante identificadores estables y haga visible el calendario de sincronización. Cuando se retire o corrija un informe, el responsable debe poder identificar qué fragmentos indexados y respuestas anteriores podrían verse afectados. Un registro de cambios y un proceso repetible de reindexación permiten al equipo determinar el alcance y verificar que el material corregido sea la única versión apta.
+
+:::predict Un científico solicita una cifra de dosis. La puntuación de fundamentación de la respuesta es 0.89, superior al umbral configurado de 0.85, pero la comprobación de integridad del informe de estudio citado no coincide con su registro de aprobación. ¿Debe mostrar el asistente la respuesta?
+No. Una puntuación de fundamentación aprobatoria no demuestra que la fuente citada sea el informe aprobado y sin cambios. Ponga en cuarentena o retire de la recuperación la fuente cuya integridad no coincide, conserve la evidencia de la discrepancia y pida al responsable del documento que verifique la versión aprobada antes de volver a incorporarla. El asistente debe ocultar la cifra hasta que pueda citar una fuente apta y superar las comprobaciones de integridad y salida. Registre la decisión y vuelva a probar la respuesta con la versión corregida.
+:::
+
+```oca-lab
+{
+  "id": "aif-c01-provenance-grounding-review",
+  "type": "branch",
+  "title": "Verificar la integridad de la fuente y el respaldo de la afirmación",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "El asistente cita el informe de estudio v2 para responder sobre una dosis, pero el catálogo indica que v2 se retiró y que v3 está aprobada. ¿Qué debe hacer el responsable de datos?",
+      "choices": [
+        {
+          "label": "Ocultar la respuesta, conservar la evidencia de la discrepancia entre versiones y habilitar únicamente el informe aprobado después de una sincronización verificada.",
+          "verdict": "best",
+          "outcome": "El asistente deja de basarse en una fuente retirada mientras el responsable corrige y verifica la versión indexada.",
+          "explain": "Citar un informe retirado no constituye una vía de evidencia aprobada. Confirme el registro del documento, retire o ponga en cuarentena la versión obsoleta, sincronice la fuente aprobada y vuelva a probar antes de presentar la afirmación.",
+          "next": "second"
+        },
+        {
+          "label": "Conservar la respuesta porque incluye una cita y superó la puntuación de fundamentación.",
+          "verdict": "avoid",
+          "outcome": "La respuesta sigue basándose en una fuente que ya no está aprobada.",
+          "explain": "Una puntuación y una cita no prevalecen sobre el estado del catálogo ni sobre la comprobación de integridad de la fuente. Confirme cuál es la versión apta antes de permitir su recuperación."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Después de indexar la versión aprobada, aparece un número en el pasaje citado, pero el texto que lo rodea describe una condición de estudio distinta. ¿Qué comprobación debe determinar si se puede publicar la respuesta?",
+      "choices": [
+        {
+          "label": "Publicarla porque el validador de salida encontró el número en el pasaje.",
+          "verdict": "avoid",
+          "outcome": "Un número coincidente aún podría estar asociado a una condición o afirmación equivocada.",
+          "explain": "La presencia de un valor es una comprobación de formato o de evidencia, no una prueba de que el pasaje respalde la oración. Revise el contexto que lo rodea y la fuente clínica pertinente."
+        },
+        {
+          "label": "Verifique que el contexto citado respalde la afirmación exacta y derive la respuesta de alto riesgo a una persona cualificada si sigue siendo ambigua.",
+          "verdict": "best",
+          "outcome": "La respuesta se evalúa por su significado y contexto antes de que pueda influir en el trabajo científico.",
+          "explain": "La fundamentación y la validación de salida cubren distintos tipos de fallos. Una persona revisora cualificada debe resolver la ambigüedad, en vez de considerar que un número coincidente basta como respaldo."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **No tener linaje desde la respuesta hasta la fuente.** Sin él no puede demostrar de dónde viene un dato ni corregir todas las salidas afectadas.
 - **Suponer que RAG elimina las alucinaciones.** Las reduce; añada comprobaciones de fundamentación y validación.
 - **Fijar umbrales de fundamentación sin probarlos.** Demasiado bajos dejan pasar errores; demasiado altos bloquean respuestas buenas.
 - **Copiar datos sensibles a conjuntos de entrenamiento "de forma temporal".** Aplica enmascaramiento y control de acceso antes de que los datos salgan de su almacén gobernado.
 - **Documentos fuente modificables.** Si los documentos aprobados pueden cambiar en silencio, cada respuesta construida sobre ellos queda en duda.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Describir el linaje de datos, la catalogación de datos, las citas de fuentes y las model cards para documentar el origen de los datos.
 - Aplicar prácticas de ingeniería de datos segura: comprobaciones de calidad, tecnologías de mejora de la privacidad, control de acceso e integridad.
 - Explicar la detección de alucinaciones y la fundamentación: fundamentación RAG, comprobaciones de fundamentación contextual, validación de salidas y puntuación de confianza.
+:::
 
 ## Resumen
 

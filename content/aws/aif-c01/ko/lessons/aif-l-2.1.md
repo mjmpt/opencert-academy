@@ -1,14 +1,50 @@
 ---
 id: aif-l-2.1
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-2.1
 lang: ko
-title: "생성형 AI 개념: 토큰, 청킹, 임베딩, 트랜스포머, FM 수명 주기와 토큰 기반 요금"
-summary: "생성형 AI의 기본 구성 요소(토큰, 청킹, 임베딩, 벡터, 트랜스포머, 멀티모달 모델과 디퓨전 모델), 파운데이션 모델 수명 주기, 토큰 기반 요금 방식, 컨텍스트 엔지니어링의 의미를 설명합니다."
+title: '생성형 AI 개념: 토큰, 청킹, 임베딩, 트랜스포머, FM 수명 주기와 토큰 기반 요금'
+summary: 생성형 AI의 기본 구성 요소(토큰, 청킹, 임베딩, 벡터, 트랜스포머, 멀티모달 모델과 디퓨전 모델), 파운데이션 모델 수명 주기, 토큰 기반 요금 방식, 컨텍스트 엔지니어링의 의미를 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html
+  title: AIF-C01 exam guide, Domain 2 (AWS)
+  checked: 2026-11-24
+  expect:
+  - token-based pricing
+  - context engineering
+  - diffusion models
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+  title: What is Amazon Bedrock?
+  checked: 2026-11-24
+  expect:
+  - amazon bedrock
+  - foundation models
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html
+  title: How content chunking works for knowledge bases (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - chunking
+- url: https://aws.amazon.com/bedrock/pricing/
+  title: Amazon Bedrock pricing
+  checked: 2026-11-24
+  expect:
+  - input tokens
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 소프트웨어 회사의 지원팀은 고객 질문에 제품 매뉴얼 4,000페이지를 바탕으로 답하는 어시스턴트를 원합니다. 재무 책임자는 2주 파일럿의 첫 청구서를 보고, 팀이 "매뉴얼을 프롬프트에 추가했을 뿐"인데 요금이 세 배로 늘어난 이유를 묻습니다. 엔지니어링 관리자도 회의마다 "토큰", "임베딩", "컨텍스트 창" 같은 용어를 듣지만, 이를 재무팀에 설명하기 어렵습니다. 그녀는 클라우드 아키텍트에게 티켓을 엽니다. "생성형 AI의 기본 개념, 요금이 청구되는 방식, 품질을 해치지 않고 비용을 통제하는 방법을 설명해 주세요."
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -102,21 +138,25 @@ Amazon Bedrock의 온디맨드 모델을 포함해 대부분의 관리형 FM은 
 
 전환 전에 팀은 실제 과거 질문 200개를 두 설계에 모두 넣고, 지원 엔지니어 두 명이 답변을 채점하게 합니다. 설계 B는 그중 93퍼센트에서 같거나 더 나은 점수를 받으며, 비용은 일부에 불과합니다.
 
-## 흔한 실수
+:::predict 지원팀은 3,000건의 일일 요청마다 지원 매뉴얼에서 가져온 28,000 tokens의 텍스트를 붙여 넣었지만, 시범 운영에서 관련 답변은 대개 몇 개 절에서 나왔습니다. 설계자는 어떤 방안을 권고해야 하며, 그 이유는 무엇입니까?
+매뉴얼을 청크로 나누어 검색하고, 관련 청크만 질문과 함께 전달하세요. 반복되는 입력이 줄어 토큰 요금과 지연 시간이 감소하고, 모델에는 지원 요청과 관련된 맥락이 제공됩니다. 시범 운영을 대체하기 전에 같은 질문으로 검색 품질과 총 토큰 수를 비교해야 합니다.
+:::
 
+:::warning 흔한 실수
 - **토큰을 단어로 취급하기.** 토큰 수는 토크나이저에 따라 달라집니다. 추정하지 말고 로그에 찍힌 모델의 토큰 수를 사용하세요.
 - **출력 토큰을 무시하기.** 출력 토큰은 보통 토큰당 가격이 높고 지연 시간을 좌우합니다.
 - **컨텍스트 창을 가득 채우기.** 문맥이 많다고 항상 좋은 것은 아닙니다. 관계없는 텍스트는 비용을 올리고 정확도를 떨어뜨릴 수 있습니다.
 - **임베딩과 생성된 답변을 혼동하기.** 임베딩은 검색과 유사도 계산에 쓰는 벡터이며, 사용자에게 보여 줄 텍스트가 아닙니다.
 - **디퓨전 모델과 트랜스포머 모델을 혼동하기.** 디퓨전 모델은 노이즈 제거를 통한 이미지 생성에 흔히 쓰이고, 텍스트에서는 트랜스포머가 주로 쓰입니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 토큰, 청킹, 임베딩, 벡터, 트랜스포머, LLM, FM, 멀티모달 모델, 디퓨전 모델을 정의할 수 있어야 합니다.
 - 요약, 어시스턴트, 번역, 코드 생성, 검색 같은 생성형 AI 활용 사례를 알아볼 수 있어야 합니다.
 - FM 수명 주기 단계를 데이터 선택부터 피드백까지 순서대로 나열할 수 있어야 합니다.
 - 입력과 출력에 대한 토큰당 요금이 비용과 지연 시간에 어떤 영향을 주는지 설명할 수 있어야 합니다.
 - 컨텍스트 엔지니어링을 설명하고, 이것이 품질과 비용을 어떻게 개선하는지 말할 수 있어야 합니다.
+:::
 
 ## 요약
 

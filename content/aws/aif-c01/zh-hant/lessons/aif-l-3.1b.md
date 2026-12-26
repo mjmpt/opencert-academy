@@ -1,14 +1,63 @@
 ---
 id: aif-l-3.1b
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-3.1
 lang: zh-hant
-title: "檢索增強生成與 AWS 上的向量儲存"
-summary: "RAG 如何以您自己的文件為基礎支撐基礎模型，Amazon Bedrock Knowledge Bases 如何執行整個管線，以及哪些 AWS 資料庫可以儲存嵌入（OpenSearch Service、搭配 pgvector 的 Aurora 與 RDS for PostgreSQL、Neptune Analytics、S3 Vectors）。"
+title: 檢索增強生成與 AWS 上的向量儲存
+summary: RAG 如何以您自己的文件為基礎支撐基礎模型，Amazon Bedrock Knowledge Bases 如何執行整個管線，以及哪些 AWS 資料庫可以儲存嵌入（OpenSearch Service、搭配 pgvector 的 Aurora 與 RDS for PostgreSQL、Neptune
+  Analytics、S3 Vectors）。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html
+  title: Amazon Bedrock Knowledge Bases
+  checked: 2026-11-24
+  expect:
+  - knowledge bases
+  - retrieval augmented generation
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html
+  title: Prerequisites for using a vector store you created for a knowledge base (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - neptune analytics
+  - amazon s3 vectors
+  - aurora
+- url: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/knn.html
+  title: k-NN search (Amazon OpenSearch Service)
+  checked: 2026-11-24
+  expect:
+  - vector
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.VectorDB.html
+  title: Aurora PostgreSQL as a vector database (pgvector)
+  checked: 2026-11-24
+  expect:
+  - pgvector
+- url: https://docs.aws.amazon.com/neptune-analytics/latest/userguide/vector-index.html
+  title: Vector indexing in Neptune Analytics
+  checked: 2026-11-24
+  expect:
+  - vector search index
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html
+  title: How content chunking works for knowledge bases (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - chunking
+  - semantic chunking
+  - hierarchical chunking
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 情境
-
+:::brief 情境
 一家製造公司的現場工程師每天多次打電話給服務台，問的問題像是「P-400 泵浦型號的 M12 螺栓要用多少扭力？」答案存放在 Amazon S3 中的 9,000 份 PDF 維修手冊、技術公告與試算表裡。先前的試點聊天機器人只靠基礎模型作答，結果給出了自信但錯誤的扭力值，因為模型從來沒有讀過這些手冊。服務主管開了一張專案工單：「答案必須來自我們的文件，要標示出處，而且工程部門發布新公告時，答案要能保持最新。」
+:::
 
 ## 核心知識
 
@@ -107,20 +156,24 @@ AWS 文件中有幾項值得注意的事實：儲存的向量維度必須與嵌�
 
 團隊選擇了 OpenSearch Serverless，原因有兩個：混合搜尋能幫助處理像「M12」這類單靠嵌入可能無法良好匹配的零件編號；而且 Knowledge Bases 可以自動建立向量索引。之後，可靠性團隊想詢問「哪些泵浦與故障型號共用同一個密封件？」這類關係型問題。為了這種問題，他們計畫在 Neptune Analytics 上建立第二個知識庫。
 
-## 常見誤區
+:::predict 當手冊與較新的公告對 P-400 有衝突時，服務台應信任哪項證據？
+檢索到的段落列出產品型號、手冊修訂版、公告識別碼，以及公告適用的序號範圍。在提供扭力值之前，先詢問泵浦序號。若低於 40000，引用手冊表格；若為 40000 或以上，引用公告。若檢索結果缺少任一來源，或無法確認範圍，就說明現有段落不足以確定答案，並將工單轉交來源核查。這項判斷使用檢索到的中繼資料與文字，而不是模型的一般記憶。只有在引用能支持所述數值，且確實適用於此設備變體時，才有用。現場作業依據文件之前，操作人員也應透過知識庫同步記錄確認文件為最新版本。
+:::
 
+:::warning 常見誤區
 - **以為 RAG 會改變模型。** RAG 會在請求時加入上下文，模型權重維持不變。
 - **嵌入維度不一致。** 向量索引的維度必須與嵌入模型相符，否則擷取會失敗。
 - **段落過大或過小。** 過大的段落會稀釋相關性並耗用權杖；過小的段落會失去上下文。請測試切分策略。
 - **沒有「我不知道」的指示。** 若沒有這項指示，檢索找不到內容時，模型可能會用猜測填補空缺。
 - **忘記存取控制。** 知識庫可能會讓人看到其索引的所有文件。只索引使用者可以看見的內容，或依中繼資料過濾。
+:::
 
-## 考試重點
-
+:::exam-lens 考試重點
 - 定義 RAG，並說明它如何以公司資料為答案提供依據。
 - 描述 Amazon Bedrock Knowledge Bases 及其商業用途。
 - 辨識 AWS 向量儲存：OpenSearch Service、搭配 pgvector 的 Aurora 與 RDS for PostgreSQL、Neptune Analytics，以及 Knowledge Bases 支援的其他儲存。
 - 在時效性、引用與成本方面比較 RAG 與微調。
+:::
 
 ## 總結
 

@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A travel company's customer service chatbot answers questions well, but every change to a booking still needs a human agent. The product owner wants an assistant that can look up a booking, check seat availability, rebook a flight, apply the fare difference and email the new itinerary, all inside one conversation. The security lead is nervous: "If it can rebook flights, what stops it from rebooking the wrong one, or every one?" The architecture team is asked to explain how agentic AI works, which parts it needs, and how AWS services fit, before any build starts.
+:::
 
 ## What you need to know
 
@@ -141,21 +141,70 @@ supervisor -> comms_agent: send_email(new itinerary) -> OK
 
 The agent can only call the tools it is given. Those tools are scoped to the signed-in customer's bookings, changes need confirmation, and a policy outside the model blocks anything else. Every call is traced. The model reasons, but deterministic controls decide what it is allowed to do.
 
-## Common pitfalls
+:::predict The rebooking assistant found two Saturday flights and a fare difference, but the customer has not selected a flight or approved a charge. What should the agent do next?
+It should present the options and amount, then wait for explicit confirmation before invoking any change or payment tool. Tool access should remain limited to the signed-in customer's booking, with policy and tracing enforced outside the model. A fluent plan is not customer authorization.
+:::
+```oca-lab
+{
+  "id": "aif21b-rebooking-approval-001",
+  "type": "branch",
+  "title": "Control a booking change",
+  "start": "review-options",
+  "nodes": {
+    "review-options": {
+      "prompt": "The customer asks to move Friday's flight. The booking lookup returns two Saturday seats and different fare amounts. What should the assistant do before changing the booking?",
+      "choices": [
+        {
+          "label": "Select the earliest flight and submit the booking change now.",
+          "verdict": "avoid",
+          "outcome": "The assistant changes a booking without customer approval.",
+          "explain": "The model must not treat a general request as approval for a specific flight and fare."
+        },
+        {
+          "label": "Show both available flights and their fare differences, then ask the customer to choose.",
+          "verdict": "best",
+          "outcome": "The customer receives the facts needed for an informed choice.",
+          "explain": "A read-only search can inform the next step without changing the booking.",
+          "next": "confirm-change"
+        }
+      ]
+    },
+    "confirm-change": {
+      "prompt": "The customer selects the 10:15 flight but has not approved the stated fare difference. What should happen before the payment and booking tools run?",
+      "choices": [
+        {
+          "label": "Treat the flight selection as permission to charge the fare difference.",
+          "verdict": "avoid",
+          "outcome": "A charge could be made without explicit approval of its amount.",
+          "explain": "Choosing a flight does not confirm the separate payment step."
+        },
+        {
+          "label": "State the exact fare difference and wait for explicit confirmation before any change or charge.",
+          "verdict": "best",
+          "outcome": "The authorized amount and booking change can be checked before execution.",
+          "explain": "Confirmation gates the side-effecting tools while policy still limits the booking and charge."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - **Giving an agent broad tools "just in case".** Each tool is attack surface. Give the minimum set, scoped to the user.
 - **Relying on the prompt alone for safety.** Instructions can be ignored or manipulated. Enforce limits in code and policy outside the model.
 - **Treating MCP as a model.** MCP is a protocol for connecting agents to tools and data, not an AI model.
 - **Storing everything in long-term memory.** Keep only what helps the user, with consent and retention limits.
 - **Building a large multi-agent team for a simple task.** Every hand-off adds tokens, latency and failure points.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain the agent loop: plan, call tools, observe, repeat.
 - Describe MCP and its role in connecting agents to external systems.
 - Compare short-term and long-term memory for agents.
 - Recognize multi-agent patterns (supervisor, workflow, swarm) and when to use them.
 - Identify AgentCore, Strands Agents and their roles in building agents on AWS.
+:::
 
 ## Summary
 

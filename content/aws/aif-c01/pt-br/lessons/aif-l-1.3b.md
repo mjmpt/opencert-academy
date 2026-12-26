@@ -1,14 +1,57 @@
 ---
 id: aif-l-1.3b
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-1.3
 lang: pt-br
-title: "MLOps, métricas de modelo e métricas de negócio"
-summary: "As práticas de MLOps que tornam o ML repetível e pronto para produção, como ler acurácia, precisão, revocação (recall) e F1, e as métricas de negócio que mostram se um modelo vale a pena ser executado."
+title: MLOps, métricas de modelo e métricas de negócio
+summary: As práticas de MLOps que tornam o ML repetível e pronto para produção, como ler acurácia, precisão, revocação (recall) e F1, e as métricas
+  de negócio que mostram se um modelo vale a pena ser executado.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/mlops.html
+  title: MLOps (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - mlops
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html
+  title: Data and model quality monitoring with Amazon SageMaker Model Monitor
+  checked: 2026-11-24
+  expect:
+  - model monitor
+  - data quality
+  - model quality
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines.html
+  title: Amazon SageMaker Pipelines
+  checked: 2026-11-24
+  expect:
+  - pipelines
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html
+  title: Model Registry (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - model registry
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html
+  title: Metrics and validation (Amazon SageMaker Autopilot)
+  checked: 2026-11-24
+  expect:
+  - precision
+  - recall
+  - harmonic mean
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um grupo de hospitais mantém um modelo que prevê quais pacientes vão faltar à consulta ambulatorial, para que a equipe possa ligar para eles no dia anterior. No lançamento, ele funcionou bem. Seis meses depois, os gerentes das clínicas reclamam: as listas de ligação estão cheias de pessoas que comparecem de qualquer forma, e muitas faltas nunca foram alvo de ligação. O cientista de dados que construiu o modelo saiu da empresa, o notebook de treinamento não roda mais, e ninguém sabe qual versão está em produção. O novo líder de ML recebe o chamado de incidente com dois objetivos: tornar o processo repetível e provar com números se o modelo ainda vale a pena ser executado.
+:::
 
 ## O que você precisa saber
 
@@ -107,20 +150,32 @@ O modelo ainda se paga, mas rende a metade do que rendia no lançamento.
 
 O líder de ML reconstrói o processo como um pipeline do SageMaker Pipelines: busca os últimos 18 meses de consultas, prepara as características, treina, avalia no mês mais recente e registra o modelo no Model Registry somente se a revocação for de pelo menos 0,65 e a precisão de pelo menos 0,35. Um gerente aprova a nova versão antes da implantação. O Model Monitor roda sobre os dados de entrada diários, com alertas de desvio, e o pipeline é executado de novo a cada trimestre. Cada versão agora tem registrados os seus dados, código, métricas e aprovador.
 
-## Armadilhas comuns
+### Exemplo resolvido: interprete a mudança nas métricas considerando os custos da clínica
 
+A tabela de 12.000 consultas oferece evidências mais úteis do que a acurácia isolada. A distribuição das classes é desequilibrada, então um modelo pode prever corretamente muitos comparecimentos e ainda deixar de identificar uma grande parcela das faltas. Uma precisão de 0.27 significa que apenas uma minoria dos pacientes contatados foi identificada corretamente; uma revocação de 0.45 significa que mais da metade das faltas reais não foi identificada. A queda em relação aos valores do lançamento deve levar à revisão de mudanças nas entradas, da rotulagem dos resultados e do limiar operacional, mas não comprova uma causa única. As clínicas noturnas e os lembretes são mudanças plausíveis a investigar, pois podem alterar os padrões de entrada ou a relação entre os atributos e o comparecimento. Compare a população atual com a referência de treinamento e verifique a qualidade dos dados antes de interpretar um sinal de desvio. Em seguida, avalie se um novo modelo treinado melhora o equilíbrio entre faltas não identificadas e chamadas desnecessárias em um conjunto de validação adequado. Também é preciso revisar o cálculo de negócio: uma estimativa de consultas evitadas não comprova automaticamente que as chamadas causaram esse resultado. Acompanhe os resultados operacionais observados junto às métricas do modelo e aos custos, e mantenha visíveis a versão implantada e sua aprovação para que a equipe saiba quais pontuações orientaram o trabalho.
+
+### Nota de revisão: mantenha as medidas de negócio junto às pontuações do modelo
+
+Antes de colocar uma substituição em operação, compare a quantidade esperada de chamadas da equipe com a capacidade da clínica e confirme que a lista de previsões chega à equipe certa a tempo. Documente o equilíbrio aceito entre faltas não identificadas e chamadas desnecessárias e revise esse equilíbrio após mudanças no limiar. Uma comparação versionada permite interpretar um resultado posterior, em vez de transformar uma mudança de métrica em uma troca de modelo sem explicação.
+
+:::predict O modelo de faltas agora tem acurácia de 0.82, precisão de 0.27 e revocação de 0.45, abaixo dos valores do lançamento, enquanto clínicas noturnas e lembretes foram alterados. O que a liderança de ML deve investigar?
+Trate a queda como um problema de qualidade em produção, apesar do valor de acurácia. Compare as entradas e os resultados atuais com a referência para detectar desvios nos dados ou no conceito, verifique os rótulos e o comportamento do limiar e, em seguida, avalie um modelo candidato com dados reservados. Compare também os custos das chamadas da equipe e os resultados das consultas antes de aprovar a promoção.
+:::
+
+:::warning Armadilhas comuns
 - **Acompanhar só a acurácia.** Em dados desbalanceados, a acurácia esconde a falha. Acompanhe precisão, revocação e F1.
 - **Confundir precisão com revocação.** A precisão pergunta "dos meus alertas, quantos estavam certos?". A revocação pergunta "dos casos reais, quantos eu capturei?".
 - **Não controlar a versão dos modelos.** Sem um registro, você não sabe qual modelo está no ar nem consegue reverter.
 - **Retreinar à mão quando alguém lembra.** Use um pipeline com agenda ou gatilho de desvio.
 - **Ignorar as métricas de negócio.** Um modelo com bom F1 ainda pode ter ROI negativo se executá-lo custar mais do que economiza.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Descreva as práticas de MLOps: experimentação, repetibilidade, escalabilidade, dívida técnica, prontidão para produção, monitoramento e retreinamento.
 - Cite o SageMaker Pipelines, o Model Registry e o Model Monitor, e o que cada um faz.
 - Calcule e interprete acurácia, precisão, revocação e F1, e escolha qual importa mais em um cenário.
 - Escolha métricas de negócio como custo por usuário, custo de desenvolvimento, feedback dos clientes e ROI para julgar um modelo.
+:::
 
 ## Resumo
 

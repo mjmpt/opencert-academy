@@ -1,14 +1,56 @@
 ---
 id: aif-l-3.3
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-3.3
 lang: zh-hans
-title: "训练和微调基础模型及数据准备"
-summary: "了解预训练、微调、持续预训练、蒸馏与强化微调，常见微调方法（指令调优、领域适配、迁移学习），以及如何筛选、治理、确定规模和标注数据，包括 RLHF。"
+title: 训练和微调基础模型及数据准备
+summary: 了解预训练、微调、持续预训练、蒸馏与强化微调，常见微调方法（指令调优、领域适配、迁移学习），以及如何筛选、治理、确定规模和标注数据，包括 RLHF。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html
+  title: Customize your model (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - fine-tuning
+  - reinforcement fine-tuning
+  - distillation
+  - labeled
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-distillation.html
+  title: Model distillation (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - distillation
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/how-it-works-training.html
+  title: Train a model with Amazon SageMaker AI
+  checked: 2026-11-24
+  expect:
+  - training
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html
+  title: Amazon SageMaker Ground Truth
+  checked: 2026-11-24
+  expect:
+  - ground truth
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html
+  title: AIF-C01 exam guide, Domain 3 (AWS)
+  checked: 2026-11-24
+  expect:
+  - instruction tuning
+  - transfer learning
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家律师事务所使用通用基础模型起草客户信函初稿。合伙人认可生成速度，但对结果不满意：信函不符合律所的结构规范，向英国客户使用了美式拼写，还遗漏了律所的标准免责声明。在提示词中加入冗长示例虽有帮助，但会导致每次调用变慢且成本增加。知识管理负责人提议自定义模型，并要求 IT 团队制定方案：“我们需要哪种训练方式？必须准备哪些数据？鉴于数据属于客户往来信函，需要遵循哪些治理要求？”
+:::
 
 ## 核心知识
 
@@ -64,27 +106,27 @@ Amazon Bedrock 按训练处理的 token 数量（训练数据 token 数乘以训
 IT 团队编写了如下自定义方案。
 
 ```text
-Letter drafting model: customization plan (KM-77)
+函件起草模型：定制计划（KM-77）
 
-Goal        Letters in firm structure, British spelling, standard caveats
-Method      Supervised fine-tuning (instruction tuning) on a Bedrock base model
-Why not     Continued pre-training: problem is style and format, not domain knowledge
-            RAG: caveats and structure are behavior; RAG is kept for case facts later
+目标        采用律所结构、英式拼写和标准免责声明的函件
+方法        基于 Bedrock 基础模型进行监督微调（指令微调）
+不选用      继续预训练：问题在于风格和格式，而非领域知识
+            RAG：免责声明和结构属于行为模式；RAG 留待后续检索案件事实
 
-Data
-  Source      12,000 sent letters (2022-2026), DMS export
-  Curation    keep partner-approved letters only -> 3,100
-              drop duplicates and superseded templates -> 2,400
-  Governance  client names, addresses, case numbers masked by script + manual check
-              legal sign-off on use of correspondence for training
-              training bucket encrypted with KMS, access: 3 named engineers
-  Format      JSONL, one record per line: {"prompt": "...", "completion": "..."}
-  Labels      prompt = instruction written by associates; completion = approved letter
-  Balance     8 letter types, 250 to 350 examples each
-  Split       2,000 train / 200 validation / 200 test (test kept untouched)
+数据
+  来源        12,000 封已寄出的函件（2022-2026），由 DMS 导出
+  筛选        仅保留合伙人批准的函件 -> 3,100
+              删除重复项和已废弃模板 -> 2,400
+  治理        使用脚本遮盖客户姓名、地址和案件编号，并进行人工检查
+              法律部门批准将往来函件用于训练
+              训练存储桶使用 KMS 加密；仅限 3 名指定工程师访问
+  格式        JSONL，每行一条记录：{"prompt": "...", "completion": "..."}
+  标签        prompt = 助理撰写的指令；completion = 已批准的函件
+  平衡        8 种函件类型，每种 250 到 350 个示例
+  划分        2,000 条训练 / 200 条验证 / 200 条测试（测试集保持未触碰）
 
-Evaluation   partners grade 100 test letters: structure, spelling, caveats, accuracy
-Deployment   custom model; inference capacity per Bedrock rules for custom models
+评估        合伙人评阅 100 封测试函件：结构、拼写、免责声明和准确性
+部署        自定义模型；推理容量遵循 Bedrock 自定义模型规则
 ```
 
 ### 单条训练记录示例
@@ -101,20 +143,24 @@ Deployment   custom model; inference capacity per Bedrock rules for custom model
 
 微调后，100 封测试信函中有 91 封符合律所结构并包含正确的免责声明，而使用简短提示词的基础模型仅有 54 封达标。由于不再需要在每次调用中附带冗长示例来约束风格，提示词大幅缩短，从而降低了每封信函的输入 token 消耗。
 
-## 常见误区
+:::predict 律师事务所团队是否应微调模型，让它记住当前的提交期限？
+证据：拟用示例用于教授信函结构和限定说明的放置方式，而事务所还要处理不断变化的案件详情和法律期限。将会变化的事实保存在获准的检索来源或经审核的案件背景中，只用微调来强化稳定的回复行为，例如结构和语气。训练前，应确认每个示例都已获准使用、对所教行为仍然有效、标注正确，并能代表各类信函。另留出独立示例用于评估。训练后，使用相同提示词和审核标准，将微调后的模型与基础模型进行比较。训练示例上的高分不能说明模型能正确处理新案件。发送信函前，法律工作人员仍须负责审核实质性主张。
+:::
 
+:::warning 常见误区
 - **试图通过微调添加会变化的事实。** 法律条文和案件细节会不断更新；请使用 RAG 处理事实，用微调塑造行为。
 - **使用未经审核的数据进行训练。** 模型会复制其中的错误和旧模板，务必先筛选数据。
 - **跳过治理环节。** 训练集中的客户或个人数据必须具备合法依据，并实施脱敏和访问控制。
 - **示例分布不均衡。** 如果训练数据主要集中在一种信函类型上，模型在其他类型上的效果就会很差。
 - **混淆持续预训练与微调。** 持续预训练使用未标注的领域文本，而微调使用已标注的提示词与响应数据对。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分预训练、微调、持续预训练和蒸馏。
 - 描述指令调优、领域适配和迁移学习。
 - 说明数据准备要点：筛选、治理、规模、标注和代表性。
 - 描述 RLHF 及其如何使模型与人类偏好对齐。
+:::
 
 ## 总结
 

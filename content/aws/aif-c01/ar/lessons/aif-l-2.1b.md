@@ -1,14 +1,63 @@
 ---
-id: "aif-l-2.1b"
-exam: "aif-c01"
-lang: "ar"
-title: "مفاهيم الذكاء الاصطناعي الوكيل: الأدوات وبروتوكول MCP والذاكرة وأنماط تعدد الوكلاء والتنسيق"
-summary: "ما الذي يجعل النظام وكيلا، وكيف يستخدم الوكلاء الأدوات وبروتوكول Model Context Protocol، وكيف تعمل الذاكرة، والأنماط الشائعة لتعدد الوكلاء وسير العمل على AWS."
+id: aif-l-2.1b
+exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-2.1
+lang: ar
+title: 'مفاهيم الذكاء الاصطناعي الوكيل: الأدوات وبروتوكول MCP والذاكرة وأنماط تعدد الوكلاء والتنسيق'
+summary: ما الذي يجعل النظام وكيلا، وكيف يستخدم الوكلاء الأدوات وبروتوكول Model Context Protocol، وكيف تعمل الذاكرة، والأنماط الشائعة لتعدد الوكلاء
+  وسير العمل على AWS.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html
+  title: AIF-C01 exam guide, Domain 2 (AWS)
+  checked: 2026-11-24
+  expect:
+  - model context protocol
+  - multi-agent
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html
+  title: What is Amazon Bedrock AgentCore?
+  checked: 2026-11-24
+  expect:
+  - agentcore
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html
+  title: Add memory to your Amazon Bedrock AgentCore agent
+  checked: 2026-11-24
+  expect:
+  - short-term memory
+  - long-term memory
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html
+  title: Amazon Bedrock AgentCore Gateway
+  checked: 2026-11-24
+  expect:
+  - gateway
+  - model context protocol
+- url: https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/strands-agents.html
+  title: Strands Agents (AWS Prescriptive Guidance)
+  checked: 2026-11-24
+  expect:
+  - strands agents
+  - model-driven
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents-multi-agent-collaboration.html
+  title: Multi-agent collaboration (Amazon Bedrock Agents)
+  checked: 2026-11-24
+  expect:
+  - supervisor agent
+  - collaborator agent
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## السيناريو
-
+:::brief السيناريو
 يجيب روبوت الدردشة لخدمة العملاء في شركة سفر عن الأسئلة بكفاءة، لكن كل تعديل على حجز لا يزال يتطلب موظفا بشريا. يريد مالك المنتج مساعدا يمكنه البحث عن حجز، والتحقق من توفر المقاعد، وإعادة حجز رحلة، وتحصيل فرق السعر، وإرسال مسار الرحلة الجديد بالبريد الإلكتروني، كل ذلك داخل محادثة واحدة. يشعر قائد الأمن بالقلق: "إذا كان بإمكانه إعادة حجز الرحلات، فما الذي يمنعه من إعادة حجز الرحلة الخطأ، أو جميع الرحلات؟" يُطلب من فريق الهندسة المعمارية شرح كيفية عمل الذكاء الاصطناعي الوكيل، والأجزاء التي يحتاجها، وكيف تتكامل خدمات AWS، قبل بدء أي بناء.
+:::
 
 ## ما تحتاج إلى معرفته
 
@@ -74,56 +123,105 @@ summary: "ما الذي يجعل النظام وكيلا، وكيف يستخدم
 يرسم فريق الهندسة المعمارية مخطط مساعد إعادة الحجز.
 
 ```text
-Rebooking assistant: design sketch (ARCH-907)
+مساعد إعادة الحجز: مخطط التصميم (ARCH-907)
 
-Framework     Strands Agents (Python), deployed on AgentCore Runtime
-Model         FM from Amazon Bedrock
-Agents        supervisor          -> routes the request
+الإطار     Strands Agents (Python)، منشور على AgentCore Runtime
+النموذج         FM من Amazon Bedrock
+الوكلاء        supervisor          -> يوجّه الطلب
               booking_agent       -> get_booking, search_flights, change_booking
               payment_agent       -> quote_fare_difference, charge_card
               comms_agent         -> send_email
-Tools         Existing booking REST API + payment Lambda -> exposed as MCP tools via AgentCore Gateway
-Memory        Short-term: current conversation
-              Long-term: seat preference, frequent routes (opt-in, 12-month retention)
-Controls      change_booking and charge_card require explicit customer confirmation
-              Policy: agent may change only bookings owned by the signed-in customer
-              Max one rebooking per conversation; amount limit per charge
-Observability Trace every tool call (who, what, parameters, result)
+الأدوات         REST API الحالية للحجز + payment Lambda -> متاحة كأدوات MCP عبر AgentCore Gateway
+الذاكرة        قصيرة الأجل: المحادثة الحالية
+              طويلة الأجل: تفضيل المقعد والمسارات المتكررة (اختياري، احتفاظ لمدة 12 شهرًا)
+عناصر التحكم      يتطلب change_booking وcharge_card تأكيدًا صريحًا من العميل
+              السياسة: لا يجوز للوكيل تغيير إلا الحجوزات المملوكة للعميل الذي سجّل الدخول
+              إعادة حجز واحدة كحد أقصى لكل محادثة؛ حد للمبلغ لكل عملية خصم
+قابلية المراقبة: تتبّع كل استدعاء أداة (الجهة، والإجراء، والمعلمات، والنتيجة)
 ```
 
 ### مثال على تشغيل عملي
 
 ```text
-Customer: Can you move my Friday flight to Saturday morning?
+العميل: هل يمكنك نقل رحلتي يوم الجمعة إلى صباح السبت؟
 supervisor -> booking_agent
-booking_agent: get_booking(ABC123) -> LHR-MAD Fri 18:05
-booking_agent: search_flights(LHR, MAD, Sat) -> 07:40, 10:15
-Agent: I found 07:40 and 10:15 on Saturday. The fare difference for 10:15 is 35.00. Shall I change it?
-Customer: Yes, 10:15.
-supervisor -> payment_agent: quote_fare_difference -> 35.00, charge_card (confirmed) -> OK
+booking_agent: get_booking(ABC123) -> LHR-MAD الجمعة 18:05
+booking_agent: search_flights(LHR, MAD, السبت) -> 07:40, 10:15
+الوكيل: وجدت رحلتين يوم السبت في 07:40 و10:15. فرق السعر لرحلة 10:15 هو 35.00. هل أغيّر الحجز؟
+العميل: نعم، 10:15.
+supervisor -> payment_agent: quote_fare_difference -> 35.00, charge_card (مؤكد) -> OK
 supervisor -> booking_agent: change_booking(ABC123, IB3171) -> OK
-supervisor -> comms_agent: send_email(new itinerary) -> OK
+supervisor -> comms_agent: send_email(مسار الرحلة الجديد) -> OK
 ```
 
 ### الإجابة عن مخاوف قائد الأمن
 
 لا يستطيع الوكيل استدعاء سوى الأدوات الممنوحة له. وهذه الأدوات محصورة في حجوزات العميل المسجل دخوله، وتتطلب التعديلات تأكيدا صريحا، كما تمنع سياسة خارج النموذج أي إجراء آخر. ويتم تتبع كل استدعاء. النموذج يستدل، لكن الضوابط الحتمية هي التي تقرر ما يُسمح له بفعله.
 
-## الأخطاء الشائعة
+:::predict عثر مساعد إعادة الحجز على رحلتين يوم السبت وفارق في السعر، لكن العميل لم يختر رحلة ولم يوافق على الرسوم. ما الخطوة التالية التي ينبغي للوكيل اتخاذها؟
+ينبغي أن يعرض الخيارات والمبلغ، ثم ينتظر تأكيدًا صريحًا قبل استدعاء أي أداة لإجراء تغيير أو دفع. يجب أن يظل الوصول إلى الأدوات محصورًا بحجز العميل المسجل دخوله، مع تطبيق السياسة والتتبع خارج النموذج. الخطة المصاغة بطلاقة لا تعني تفويضًا من العميل.
+:::
+```oca-lab
+{
+  "id": "aif21b-rebooking-approval-001",
+  "type": "branch",
+  "title": "التحكم في تغيير الحجز",
+  "start": "review-options",
+  "nodes": {
+    "review-options": {
+      "prompt": "يطلب العميل نقل رحلة يوم الجمعة. ويُظهر البحث عن الحجز مقعدين يوم السبت وأسعارًا مختلفة. ماذا ينبغي للمساعد أن يفعل قبل تغيير الحجز؟",
+      "choices": [
+        {
+          "label": "اختر الرحلة الأسبق وأرسل طلب تغيير الحجز الآن.",
+          "verdict": "avoid",
+          "outcome": "يغيّر المساعد الحجز من دون موافقة العميل.",
+          "explain": "يجب ألا يعامل النموذج طلبًا عامًا على أنه موافقة على رحلة وسعر محددين."
+        },
+        {
+          "label": "اعرض الرحلتين المتاحتين وفروق السعر بينهما، ثم اطلب من العميل الاختيار.",
+          "verdict": "best",
+          "outcome": "يحصل العميل على المعلومات اللازمة لاتخاذ قرار مستنير.",
+          "explain": "يمكن لبحث لا يُجري تغييرات أن يساعد في تحديد الخطوة التالية من دون تعديل الحجز.",
+          "next": "confirm-change"
+        }
+      ]
+    },
+    "confirm-change": {
+      "prompt": "اختار العميل رحلة الساعة 10:15، لكنه لم يوافق على فارق السعر المذكور. ما الذي ينبغي أن يحدث قبل تشغيل أدوات الدفع والحجز؟",
+      "choices": [
+        {
+          "label": "اعتبر اختيار الرحلة إذنًا بفرض فارق السعر.",
+          "verdict": "avoid",
+          "outcome": "قد تُحصّل الرسوم من دون موافقة صريحة على مبلغها.",
+          "explain": "اختيار الرحلة لا يؤكد خطوة الدفع المنفصلة."
+        },
+        {
+          "label": "اذكر فارق السعر المحدد وانتظر تأكيدًا صريحًا قبل أي تغيير أو تحصيل.",
+          "verdict": "best",
+          "outcome": "يمكن التحقق من المبلغ المصرح به وتغيير الحجز قبل التنفيذ.",
+          "explain": "يجعل التأكيد الأدوات التي تُحدث آثارًا فعلية مشروطة بالموافقة، بينما تظل السياسة مقيّدة للحجز والتحصيل."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning الأخطاء الشائعة
 - **منح الوكيل أدوات واسعة "للاحتياط فقط".** كل أداة تمثل سطح هجوم. امنح الحد الأدنى من الأدوات، محصورا في نطاق المستخدم.
 - **الاعتماد على الموجه وحده لتحقيق الأمان.** يمكن تجاهل التعليمات أو التلاعب بها. افرض الحدود في الشيفرة والسياسات خارج النموذج.
 - **التعامل مع MCP على أنه نموذج.** MCP هو بروتوكول لربط الوكلاء بالأدوات والبيانات، وليس نموذج ذكاء اصطناعي.
 - **تخزين كل شيء في الذاكرة طويلة المدى.** احتفظ فقط بما يفيد المستخدم، مع الحصول على موافقة وتحديد مدة احتفاظ.
 - **بناء فريق كبير متعدد الوكلاء لمهمة بسيطة.** كل عملية تسليم تضيف رموزا وزمن استجابة ونقاط فشل محتملة.
+:::
 
-## تركيز الاختبار
-
+:::exam-lens تركيز الاختبار
 - شرح حلقة الوكيل: التخطيط، واستدعاء الأدوات، والملاحظة، والتكرار.
 - وصف MCP ودوره في ربط الوكلاء بالأنظمة الخارجية.
 - المقارنة بين الذاكرة قصيرة المدى والذاكرة طويلة المدى للوكلاء.
 - التعرف على أنماط تعدد الوكلاء (المشرف، سير العمل، السرب) ومتى يُستخدم كل منها.
 - تحديد AgentCore وStrands Agents ودورهما في بناء الوكلاء على AWS.
+:::
 
 ## الملخص
 

@@ -1,14 +1,55 @@
 ---
 id: aif-l-4.1
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-4.1
 lang: zh-hans
-title: "负责任的 AI：核心特征、工具、法律风险、数据集与偏见"
-summary: "了解负责任 AI 的核心特征（偏见、公平性、包容性、稳健性、安全性、真实性）、Amazon Bedrock Guardrails 等辅助工具、可持续模型选择、生成式 AI 法律风险、数据集特征、偏差与方差以及如何监控偏见。"
+title: 负责任的 AI：核心特征、工具、法律风险、数据集与偏见
+summary: 了解负责任 AI 的核心特征（偏见、公平性、包容性、稳健性、安全性、真实性）、Amazon Bedrock Guardrails 等辅助工具、可持续模型选择、生成式 AI 法律风险、数据集特征、偏差与方差以及如何监控偏见。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html
+  title: Amazon Bedrock Guardrails
+  checked: 2026-11-24
+  expect:
+  - guardrails
+  - denied topics
+  - sensitive information filters
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-configure-processing-jobs.html
+  title: SageMaker Clarify processing jobs (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - clarify
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-use-augmented-ai-a2i-human-review-loops.html
+  title: Amazon Augmented AI for human review (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - human review
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html
+  title: AIF-C01 exam guide, Domain 4 (AWS)
+  checked: 2026-11-24
+  expect:
+  - veracity
+  - subgroup analysis
+- url: https://docs.aws.amazon.com/wellarchitected/latest/sustainability-pillar/sustainability-pillar.html
+  title: Sustainability Pillar (AWS Well-Architected)
+  checked: 2026-11-24
+  expect:
+  - sustainability
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家招聘平台使用机器学习对求职者进行排序，并使用生成式 AI 助手为未进入复试的候选人撰写反馈。一名记者向该公司发来分析报告：50 岁以上的求职者很少出现在靠前排名中，而且一名被拒候选人收到的反馈提到了“缺乏近期学位”，而她的申请材料中根本没有这项信息。首席风险官随即立案，要求 AI 负责人开展全面的负责任 AI 审查：问题出在哪里？存在哪些法律风险？平台需要哪些控制措施？
+:::
 
 ## 核心知识
 
@@ -71,30 +112,30 @@ summary: "了解负责任 AI 的核心特征（偏见、公平性、包容性、
 AI 负责人的审查产出了以下发现与整改措施。
 
 ```text
-Responsible AI review: incident RISK-219
+负责任 AI 评审：事件 RISK-219
 
-Finding 1: ranking model
-  Subgroup analysis (last 6 months, 48,000 applicants)
-  Age group   Applicants  Shortlisted  Selection rate
-  Under 30     14,200      2,130        15.0%
-  30 to 49     25,600      3,580        14.0%
-  50 and over   8,200        490         6.0%
-  Ratio 50+ vs highest group: 6.0 / 15.0 = 0.40 (far below parity)
-  Root cause: labels = past recruiter shortlists; feature "years since graduation"
-  Action: remove age-proxy features, retrain on job-relevant labels,
-          recompute subgroup metrics before release, quarterly human audit
+发现 1：排序模型
+  子群体分析（最近 6 个月，48,000 名申请者）
+  年龄组   申请者  入围者  入选率
+  30 岁以下     14,200      2,130        15.0%
+  30 至 49 岁   25,600      3,580        14.0%
+  50 岁及以上   8,200        490         6.0%
+  50 岁及以上组与最高组的比率：6.0 / 15.0 = 0.40（远低于均等水平）
+  根本原因：标签来自过去招聘人员的入围名单；特征为“毕业年限”
+  措施：移除年龄代理特征，使用与工作相关的标签重新训练，
+          发布前重新计算子群体指标，并每季度进行人工审计
 
-Finding 2: feedback assistant
-  Hallucinated "lack of recent degree" (not in application)
-  Action: ground feedback only in the scored criteria passed to the prompt
-          Bedrock Guardrails: contextual grounding check on responses,
-          denied topic "age, gender, ethnicity, health",
-          sensitive information filter masks personal data in logs
-          A2I human review for all feedback during 60-day remediation
+发现 2：反馈助手
+  虚构了“近期没有取得学位”（申请材料中并无此信息）
+  措施：反馈只能以传入提示的评分标准为依据
+          Bedrock Guardrails：对回复执行上下文依据检查，
+          拒绝讨论“年龄、性别、族裔、健康”等话题，
+          敏感信息筛选器会遮盖日志中的个人数据
+          A2I 对所有反馈进行人工审核，整改期为 60 天
 
-Finding 3: legal exposure
-  Possible discrimination claim, loss of client trust
-  Action: legal review, notify affected clients, publish fairness statement
+发现 3：法律风险
+  可能面临歧视索赔，并失去客户信任
+  措施：进行法律审查、通知受影响客户并发布公平性声明
 ```
 
 ### 为何代理特征至关重要
@@ -105,21 +146,37 @@ Finding 3: legal exposure
 
 重新训练后，团队在发布前对留出测试集重新运行了亚组分析。发布准入标准要求各年龄组的入选率处于约定范围内，且各组精确率相近，从而避免修复方案仅仅是随机扩大入围人数。
 
-## 常见误区
+### 分组审查示例
 
+负责任的 AI 审查应先说明系统支持什么决策、哪些人会受到影响，以及每个阶段有哪些证据。排序模型或许不会做出最终招聘决定，但它的位置会影响招聘人员阅读哪些申请。写作助手或许不会筛选候选人，但编造的反馈仍可能损害他人声誉并带来法律风险。因此，审查应同时涵盖自动排序和生成的沟通内容。对每个阶段，记录负责人、预期用途、受影响人群、输入数据、输出和人工控制措施。除非相关人员能查看证据、有时间提出质疑，而且可以无惩罚地推翻结果，否则不要把有人参与流程视为充分保障。
+
+使用与预期生产环境中的人群和运行条件相似的留出评估集。一起报告总体表现和各分组结果。入选率可显示不同群体进入下一阶段的比例是否不同；精确率和召回率有助于说明某个群体入选或被筛除后会发生什么。单一的总体准确率可能掩盖群体差异，尤其是在样本主要由一个群体构成时。比较小群体前，应检查样本量和不确定性。如果结果不稳定，应收集有代表性的数据，或采用谨慎的人工审查流程，不要声称噪声很大的指标证明了公平性。
+
+数据集审查应同时检查标签和特征。历史结果可能编码了过去的人类偏好，看似中性的字段也可能成为受保护特征的代理变量。删除受保护特征列并不能消除所有相关信号。应询问每项特征如何收集、是否与工作相关，以及是否已获准用于该决策。按群体检查缺失值和覆盖情况。若模型只用过去被选中的人训练，它对旧流程排除的人可能最缺乏参考价值。将数据来源链和标签依据随评估记录保存，以便后续审查人员区分模型问题与源数据问题。
+
+生产监控应沿用评估中有意义的分组指标，并指定调查负责人。应在可比条件下跨时间比较，记录申请人群体或流程的变化，并在触发约定的防护阈值时执行已记录的响应措施。发现异常并不自动证明存在歧视，但必须调查。响应措施可以包括暂停自动化环节、检查特征或标签是否发生偏移、由合格人员审查样本，以及咨询法务或合规人员。保留受影响的模型版本和决策证据，以便团队复现事件。若问题涉及生成文本，应根据隐私政策保留审查所需的提示输入和源字段，不要在广泛可见的日志中暴露不必要的个人数据。
+
+发布记录还应标明特定版本启用了哪些防护措施和审查步骤。内容过滤器可以减少某些有害或敏感输出，依据核验可以标记缺少所提供证据支持的文本，但两者都不能证明排序公平。应将它们的结果与分组指标并列保存，不要合并成一个“负责任”分数。如果候选人对反馈提出异议，应在获准的记录中保留源标准、生成文本和审查结果，以便团队判断系统是否引入了错误陈述。由于记录可能包含申请人信息，应限制访问权限。
+
+:::predict 重新训练后的招聘模型总体准确率与旧模型相近，但留出审查显示，对 50 岁以上申请人的精确率较低，而各群体的入选率更接近。是否满足发布门槛，审查团队下一步应做什么？
+不满足。总体准确率相近且入选率更均衡，并不能证明更新后的模型满足所有约定的群体质量标准。检查受影响群体的样本量、标签、特征影响和错误类型；在相同留出数据上与旧版本比较结果；并在发布前让模型负责人和相关审查人员参与评估。在差距得到解释且发布标准满足之前，应暂停自动排序，或沿用获准的人工审查流程。记录决定及其证据，不要把某一项指标描述成公平性的证明。
+:::
+
+:::warning 常见误区
 - **删除受保护属性后便止步于此。** 邮政编码或毕业年份等代理特征可能携带同样的偏见。
 - **未经核查就将历史人工决策用作标签。** 模型会学会并延续原有的偏见。
 - **只衡量整体准确率。** 应按亚组分别计算指标。
 - **仅依靠提示词保障安全。** 应结合 Guardrails 过滤器和锚定检查，并对高影响输出引入人工审核。
 - **忽视模型规模与能耗。** 只要较小模型能满足需求，它就是更负责任的选择。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 定义偏见、公平性、包容性、稳健性、安全性和真实性。
 - 识别 Amazon Bedrock Guardrails、SageMaker Clarify 和 A2I 等工具及其各自作用。
 - 识别生成式 AI 的法律风险：知识产权索赔、偏见输出、信任流失、最终用户风险和幻觉。
 - 描述优质数据集的特征以及偏差和方差对不同群体的影响。
 - 描述检测与监控偏见的方法：标签质量分析、人工审计和亚组分析。
+:::
 
 ## 总结
 

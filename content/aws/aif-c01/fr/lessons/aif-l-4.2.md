@@ -1,14 +1,50 @@
 ---
 id: aif-l-4.2
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-4.2
 lang: fr
-title: "Modèles transparents et explicables : outils, compromis et conception centrée sur l'humain"
-summary: "La différence entre modèles transparents et opaques, les outils qui les documentent et les expliquent (SageMaker Model Cards, évaluations Bedrock, Clarify, modèles ouverts et licences), le compromis entre interprétabilité et performance, et la conception centrée sur l'humain pour une IA explicable."
+title: 'Modèles transparents et explicables : outils, compromis et conception centrée sur l''humain'
+summary: La différence entre modèles transparents et opaques, les outils qui les documentent et les expliquent (SageMaker Model Cards, évaluations
+  Bedrock, Clarify, modèles ouverts et licences), le compromis entre interprétabilité et performance, et la conception centrée sur l'humain pour
+  une IA explicable.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html
+  title: Amazon SageMaker Model Cards
+  checked: 2026-11-24
+  expect:
+  - model cards
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html
+  title: AIF-C01 exam guide, Domain 4 (AWS)
+  checked: 2026-11-24
+  expect:
+  - sagemaker model cards
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html
+  title: Evaluate the performance of Amazon Bedrock resources
+  checked: 2026-11-24
+  expect:
+  - evaluation
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-model-explainability.html
+  title: Model explainability (Amazon SageMaker Clarify)
+  checked: 2026-11-24
+  expect:
+  - shap
+  - feature attribution
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Un organisme de crédit à la consommation refuse une demande de prêt en ligne. Le client se plaint auprès du régulateur : "un ordinateur a dit non et personne n'a su m'expliquer pourquoi". Le régulateur demande au prêteur de montrer comment le modèle de crédit prend ses décisions, sur quelles données il a été entraîné, comment il a été testé et ce qui est communiqué aux clients. L'équipe de gestion du risque modèle constate que la documentation du modèle consiste en une présentation vieille de deux ans et que la lettre envoyée au client indique uniquement "votre demande ne répondait pas à nos critères". La responsable du risque modèle doit corriger à la fois les preuves documentaires et l'expérience client.
+:::
 
 ## Ce qu'il faut savoir
 
@@ -97,20 +133,84 @@ Les raisons proviennent des principales attributions SHAP pour cette demande, tr
 
 La Model Card, les résultats d'évaluation et par sous-groupes, un échantillon de décisions avec leurs attributions, le modèle de courrier et les statistiques de recours. Chaque élément répond à l'une des questions du régulateur.
 
-## Pièges courants
+### Étude de cas sur l’examen d’une demande d’explication
 
+Un dossier d’explication doit répondre aux questions différentes de chaque public. Un client a besoin d’une raison concise et exacte, ainsi que d’un moyen de contester une décision lourde de conséquences. Une personne chargée de l’examen des risques liés au modèle a besoin de la version, de l’usage prévu, de la population évaluée, des résultats par sous-groupe, de la méthode d’attribution des caractéristiques, des limites et du dossier d’approbation. Une personne ingénieure a besoin de détails suffisants pour reproduire une prédiction précise et examiner une caractéristique au comportement inattendu. Répéter les mêmes détails bruts du modèle dans chaque réponse ne constitue pas une transparence utile. L’équipe doit décider quels éléments de preuve sont publics, lesquels sont accessibles à une personne concernée et lesquels doivent figurer dans un dossier d’audit à accès contrôlé.
+
+Pour une prédiction individuelle, l’attribution des caractéristiques peut montrer quelles entrées ont contribué au résultat du modèle. Elle décrit le comportement du modèle pour cette prédiction, et non une explication causale de la situation de la personne. Une attribution élevée pour une caractéristique ne prouve pas que sa modification produirait le résultat prédit. L’explication dépend aussi de la référence de départ, de la représentation des caractéristiques et de la version du modèle utilisée par l’outil. Conservez ensemble la prédiction d’origine et son attribution, indiquez la version et le contexte d’évaluation, puis demandez à une personne chargée de l’examen de comparer l’explication à la règle métier et aux données sources. Si l’explication semble s’appuyer sur un indicateur indirect invalide, consignez-le comme constat lors de l’examen du modèle au lieu de reformuler la lettre au client pour la rendre plus catégorique.
+
+La documentation rend ces vérifications reproductibles. Une Model Card peut consigner l’usage prévu, les sources des données d’entraînement, les limites connues, les résultats des tests, le niveau de risque, le responsable et les approbations. Elle doit être mise à jour lorsque le modèle, les données ou l’usage change. Les évaluations Bedrock peuvent fournir des résultats documentés et reproductibles pour un modèle de fondation ou une base de connaissances, mais elles ne remplacent pas l’évaluation de la décision prise par l’application et de ses effets sur les utilisateurs. Pour un modèle entraîné ou hébergé ailleurs, consignez les informations disponibles sur l’architecture, la licence et les données, puis indiquez ce qui reste inconnu. Ne laissez pas entendre que les poids publiés révèlent toutes les données d’entraînement ou le raisonnement interne.
+
+L’avantage apparent d’un modèle complexe en matière de performances doit être mis en balance avec le coût de son explication et de sa gouvernance. Comparez les modèles candidats sur les mêmes données mises de côté et selon le même objectif de décision. Demandez si l’écart est significatif pour les utilisateurs, si les performances par sous-groupe sont acceptables et si un modèle plus simple peut atteindre la qualité requise. Dans les contextes réglementés, l’examen humain et le recours font partie de la conception, ce ne sont pas des mesures ajoutées après une erreur. Consignez qui peut modifier un résultat, comment une contestation est traitée et si les retours influencent les évaluations futures. Une personne chargée de l’examen doit pouvoir retracer une décision sans exposer de renseignements privés sans rapport ni publier de détails qui affaibliraient les protections.
+
+Un dossier d’examen utile distingue aussi les éléments de preuve concernant le modèle de ceux concernant le processus. Un score de référence stable indique les performances du modèle sur un jeu de test défini. Il ne montre pas que les entrées en direct suivent la même distribution, que l’application utilise correctement le résultat ou que l’utilisateur reçoit un avis compréhensible. Conservez la séparation des données, la définition de la mesure, la date d’évaluation et la version du modèle avec chaque résultat. Si la population réelle ou la politique de décision change, comparez-la aux hypothèses initiales et planifiez une nouvelle évaluation. Ne comparez pas le score d’un modèle candidat obtenu sur un jeu de données à celui d’un modèle antérieur obtenu sur un autre jeu en qualifiant l’écart d’amélioration du modèle.
+
+Les explications doivent faire l’objet de leur propre contrôle qualité. Faites examiner un échantillon d’attributions par des spécialistes du domaine et à partir de scénarios vécus par les personnes concernées. Repérez les raisons instables pour des entrées presque identiques, les caractéristiques importantes manquantes ou les raisons impossibles à traduire en explication exacte et exploitable. Une personne chargée de l’examen doit pouvoir exprimer son désaccord et en consigner la raison. Si l’outil d’explication fournit une approximation, signalez cette limite lorsque c’est pertinent et ne présentez pas un classement des caractéristiques comme une affirmation causale. Ces contrôles permettent à l’équipe de donner des raisons utiles tout en distinguant une estimation, une décision de politique et un fait concernant le client.
+
+:::predict La Model Card d’un modèle de crédit limite son usage prévu aux prêts personnels non garantis. Une équipe métier propose d’utiliser le même score pour fixer des tarifs d’assurance, car l’AUC publiée est élevée et des explications par décision sont disponibles. Que doit exiger le responsable des risques liés au modèle avant toute réutilisation ?
+Ne considérez pas les performances et les explications obtenues pour les prêts comme une approbation d’un autre usage. Définissez l’usage envisagé en assurance et la population concernée, examinez les exigences juridiques et de politique, puis évaluez le modèle sur des données d’assurance représentatives, y compris les résultats par sous-groupe et les conséquences des erreurs. Documentez les nouvelles limites, le parcours d’explication et de recours, ainsi que la supervision humaine requise dans la Model Card et le dossier d’approbation. N’utilisez pas le score pour fixer les tarifs d’assurance avant que ce nouvel usage ait passé son propre examen.
+:::
+
+```oca-lab
+{
+  "id": "aif-c01-model-explanation-review",
+  "type": "branch",
+  "title": "Donner une raison utile et conserver les éléments de preuve de l’examen",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Un client conteste le refus d’un prêt. Le dossier actuel contient une attribution SHAP pour la décision, mais le projet de lettre énumère les noms bruts des caractéristiques et ne propose aucun moyen de recours. Que doit préparer l’équipe ?",
+      "choices": [
+        {
+          "label": "Envoyer la liste des caractéristiques telle quelle, car l’attribution correspond exactement au raisonnement causal du modèle.",
+          "verdict": "avoid",
+          "outcome": "Le client reçoit du jargon et une affirmation causale que la méthode d’explication ne permet pas d’établir.",
+          "explain": "L’attribution des caractéristiques décrit le comportement du modèle et constitue une approximation. Elle ne prouve pas que la modification d’une caractéristique entraînerait un résultat différent. Reformulez en langage clair les raisons étayées et conservez un moyen de demander un examen."
+        },
+        {
+          "label": "Reformuler les raisons étayées en langage clair, préciser les principales limites et proposer un recours auprès d’une personne.",
+          "verdict": "best",
+          "outcome": "Le client reçoit une explication exploitable et un moyen de contester la décision.",
+          "explain": "Les explications centrées sur les personnes doivent être compréhensibles et exploitables. Conservez l’attribution de la décision et la version du modèle dans le dossier à accès contrôlé destiné aux personnes chargées de l’examen, au lieu de les présenter au client comme du jargon sans explication.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Un organisme de réglementation demande comment la décision a été testée et qui a approuvé la version du modèle. Quels éléments de preuve l’équipe des risques doit-elle fournir ?",
+      "choices": [
+        {
+          "label": "Publier tous les paramètres du modèle et l’intégralité du corpus d’entraînement interne à destination de tous les clients.",
+          "verdict": "avoid",
+          "outcome": "Cette divulgation peut exposer des données privées ou des détails sensibles de mise en œuvre sans répondre aux questions précises de l’organisme de réglementation.",
+          "explain": "La transparence doit être adaptée au public. Les auditeurs peuvent avoir besoin d’éléments de preuve détaillés à accès contrôlé. Les clients ont besoin de raisons claires et d’un moyen de contestation, pas d’un accès sans restriction aux données internes."
+        },
+        {
+          "label": "Fournir la Model Card actuelle, les résultats de l’évaluation et des sous-groupes, le responsable et le dossier d’approbation, ainsi qu’une décision échantillonnée avec son attribution.",
+          "verdict": "best",
+          "outcome": "La personne chargée de l’examen peut relier l’usage prévu et les limites aux éléments de preuve de test associés à une version et aux responsabilités.",
+          "explain": "Une Model Card documente l’usage prévu, les risques, les données, les évaluations, les responsables et les approbations. Associez-la aux éléments de preuve propres à chaque décision tout en contrôlant l’accès aux détails sensibles."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Pièges courants
 - **Supposer qu'explicable signifie transparent.** Un modèle complexe peut être expliqué décision par décision sans être transparent dans son ensemble.
 - **Choisir le modèle le plus précis sans évaluer l'explicabilité.** Dans les décisions réglementées, un léger gain de précision peut ne pas justifier un modèle opaque.
 - **Explications remplies de jargon.** Les clients ont besoin de raisons simples et actionnables.
 - **Absence de canal de retour.** Les utilisateurs doivent pouvoir contester et faire appel des décisions.
 - **Documentation jamais mise à jour.** Tenez les Model Cards à jour à chaque version.
+:::
 
-## Points clés de l'examen
-
+:::exam-lens Points clés de l'examen
 - Distinguer les modèles transparents, explicables et opaques.
 - Identifier les outils : SageMaker Model Cards, évaluations Bedrock, Clarify, modèles open source, documentation des données et licences.
 - Expliquer les compromis entre interprétabilité et performance, ainsi qu'entre sécurité et transparence.
 - Décrire les principes de conception centrée sur l'humain : transparence des décisions et mécanismes de retour utilisateur.
+:::
 
 ## Résumé
 

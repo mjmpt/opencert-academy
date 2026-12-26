@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A bank's digital team is building an assistant for relationship managers. It must answer questions about internal product rules, summarize long client meeting notes, work in English and Spanish, and respond in under three seconds. The first prototype used the largest model available with default settings: answers were good but slow and expensive, and sometimes "creative" with interest rates. The tech lead receives a design review ticket: "Choose the right model and settings, decide how to customize it, and estimate the cost of each option."
+:::
 
 ## What you need to know
 
@@ -116,20 +116,24 @@ The interest-rate errors came from the model guessing numbers it did not have. F
 
 With temperature 0.2 the model sticks closely to retrieved rules. The 400-token cap stops long, chatty answers, which cut p50 latency further and reduced output tokens per call by about a third. The cached system prompt is read from cache on most calls, so the large fixed part of each prompt costs less and processes faster.
 
-## Common pitfalls
+:::predict In the bake-off, the large model scores 94% but takes 6.8 seconds, while the medium model scores 92% and responds in 2.1 seconds against a three-second target. Which should the team select for the current design?
+Select the medium model because it meets the response target and is close to the large model's measured quality at a lower cost. Keep the test set and language grades, then revisit the choice if a business requirement changes or monitoring shows quality below the agreed threshold.
+:::
 
+:::warning Common pitfalls
 - **Picking the biggest model by default.** Test on your own data; a medium model may meet the bar at lower cost and latency.
 - **Raising temperature for factual tasks.** Higher temperature adds randomness and can increase invented details.
 - **Fine-tuning to add changing facts.** Use RAG for knowledge that changes; fine-tune for behavior and format.
 - **Putting variable text before static text.** Prompt caching works on a stable prefix; changing the start breaks the cache.
 - **Treating agents as chatbots.** Agents act through tools and need controls on what they may do.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose an FM using cost, modality, latency, languages, size, customization, input and output length, and prompt caching.
 - Explain the effect of temperature, top P, top K, maximum length and stop sequences.
 - Rank customization approaches by cost: in-context learning, RAG, fine-tuning, distillation, pre-training.
 - Describe what AI agents are and name business applications.
+:::
 
 ## Summary
 

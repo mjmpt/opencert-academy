@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail bank's operations director hears "AI", "ML", "GenAI" and "agents" in every vendor pitch. She has three project requests on her desk for the next planning cycle. The first is a fraud score for card payments, checked while the customer waits at the till. The second is a tool that drafts replies to customer emails for agents to approve. The third is an assistant that can raise or lower a customer's card limit by itself after a chat. Before she signs anything, she opens a ticket with the cloud team: "Tell me which of these is AI, which is ML, which is GenAI, and how each one would run in production." This lesson gives the cloud team the vocabulary to answer that ticket.
+:::
 
 ## What you need to know
 
@@ -134,22 +134,30 @@ The fraud score must answer while the card terminal waits, and traffic is steady
 
 The team adds one line to the reply: all three projects are AI. Two use machine learning in some form. Only the second and third are generative, and only the third acts on its own. That ordering also follows risk: the more autonomy, the more controls.
 
-## Common pitfalls
+### Worked example: frame each request as an operating decision
 
+The director's three requests differ in what happens after an output is produced. For the fraud score, identify the input available at checkout, the decision deadline, and the outcome label the bank can later confirm. A model that arrives after the till decision is operationally unfit even if its offline score looks strong. For the email draft, identify which policy documents may be supplied as context and what review the agent performs before sending. For the card-limit request, list each proposed tool action, its authorization boundary, and the approval that must occur before a financial change. These details turn broad labels into a production description: data, inference timing, responsible owner, and consequence of error. The same model type can have different risk when it is only advisory or when a system can act on its output. Ask the team to record how it will evaluate quality on data not used for training and how it can identify a failure after launch. A vocabulary answer is useful only when it predicts the system's behavior and operating controls.
+
+:::predict The bank requests a card fraud score during checkout, an email reply draft for agent approval, and an assistant that can change card limits after chat; how should the cloud team classify and constrain them?
+Classify the fraud score as supervised ML for a low-latency prediction, the reply draft as GenAI with human review, and the limit-changing assistant as agentic AI. Require an approval gate and an audit record for every proposed limit change because the assistant can invoke an action tool.
+:::
+
+:::warning Common pitfalls
 - **Calling every AI project "GenAI".** A fraud score or demand forecast is classic ML. GenAI is about creating content.
 - **Mixing up training and inference.** Training builds the model; inference uses it. Cost and scaling decisions differ for each.
 - **Choosing a real-time endpoint for nightly jobs.** Batch transform scores a whole dataset with no endpoint left running.
 - **Expecting serverless inference to have no cold start.** It scales to zero, so the first request after idle time can be slower.
 - **Using unlabeled data for a supervised task.** Supervised learning needs the correct answer in each training example. Without labels, you need labeling first or an unsupervised method.
 - **Reading high training accuracy as success.** Check performance on held-out data to catch overfitting.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Place AI, ML, deep learning, GenAI and agentic AI in the right order and tell them apart from a short description.
 - Define model, algorithm, training, inference, overfitting, underfitting, bias and fairness.
 - Classify data as labeled or unlabeled, structured or unstructured, and recognize tabular, time-series, image and text data.
 - Match a problem to supervised, unsupervised or reinforcement learning.
 - Pick real-time, serverless, asynchronous or batch inference from latency, traffic and payload size.
+:::
 
 ## Summary
 

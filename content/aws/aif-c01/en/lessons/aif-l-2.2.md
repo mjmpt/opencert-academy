@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An online retailer's leadership team approved a GenAI budget for the year. Three teams pitch at the same meeting. Marketing wants product descriptions for 50,000 catalog items in six languages. Legal wants a tool that tells customers their exact refund entitlement under consumer law. Customer care wants a chat assistant to handle "where is my order" questions. The CFO asks the head of AI: "Which of these will actually work, what can go wrong, which model should each use, and how will we know it paid off?"
+:::
 
 ## What you need to know
 
@@ -121,20 +121,32 @@ For the order-status chat, the team sends the same 100 test questions five times
 
 Marketing runs an A/B test: half the catalog pages get new descriptions, half keep the old ones. After four weeks, conversion on the new pages is compared with the control. The cost side includes model tokens, reviewer time and engineering. That gives an ROI figure the CFO can check, instead of a general claim that "AI helped".
 
-## Common pitfalls
+### Worked example: separate generation from a legal decision
 
+The retailer's product-description team can use a model to draft copy because reviewers can correct wording before publication. The team should measure reviewer time, claim accuracy and conversion against pages that keep the existing descriptions. Six-language support is a model-selection requirement, so the bake-off must grade each language instead of relying on an English score. A low-cost model that misses product attributes in one language does not meet the business need.
+
+Refund entitlement has a different failure cost. A rules engine should determine the exact entitlement from approved inputs and current policy. The model may explain the result in plain language, but it should not infer a refund amount from a conversation. For order status, the assistant can answer conversationally after retrieving current data from the order API. A validation check should compare identifiers and dates in the draft answer with the tool response. If the check fails, the assistant should ask a human to review.
+
+For each proposal, record a baseline before launch. Product descriptions need a control group and a defined review sample. Order support needs repeated test questions because output can vary between runs. The team should report answer accuracy, response time, cost per conversation, reviewer effort and customer outcomes together. Those measures show whether the model meets the task and whether its benefits cover model, engineering and review costs.
+
+:::predict The order-status assistant returns an order date that differs from the order API, although its answer sounds confident. Should the team tune the wording or block the answer?
+Block it and route the case for review, because the API is the source of current order facts and fluency does not establish accuracy. Keep the validation tied to returned identifiers and dates, then include this case in repeated testing to measure whether the control catches similar mismatches.
+:::
+
+:::warning Common pitfalls
 - **Using GenAI for exact, auditable decisions.** Let rules or classic systems decide; let GenAI explain.
 - **Trusting fluent text.** Fluency is not accuracy. Ground answers and validate facts.
 - **Testing once.** Nondeterministic output needs repeated runs and a test set.
 - **Choosing the biggest model by default.** Measure quality, latency and cost on your own data; a smaller model often wins.
 - **Measuring only technical scores.** Leadership funds outcomes: conversion, efficiency, revenue, ROI.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - List the advantages of GenAI: adaptability, responsiveness, conversation and content generation.
 - Identify disadvantages: hallucinations, interpretability, inaccuracy and nondeterminism, and how to reduce them.
 - Choose a model using type, capability, performance, latency, cost, constraints, compliance and complexity.
 - Pick business metrics such as efficiency, accuracy, conversion rate, ARPU, CLV and ROI.
+:::
 
 ## Summary
 

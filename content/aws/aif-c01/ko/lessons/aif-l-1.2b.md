@@ -1,14 +1,72 @@
 ---
 id: aif-l-1.2b
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-1.2
 lang: ko
-title: "AWS 관리형 AI 서비스와 전통적 ML 또는 파운데이션 모델 선택 기준"
-summary: "Amazon Comprehend, Transcribe, Translate, Polly, Lex, Rekognition, Textract, Personalize, SageMaker AI의 역할과 규제, 설명 가능성, 운영 조건에 따른 전통적 ML과 FM 선택 방법을 설명합니다."
+title: AWS 관리형 AI 서비스와 전통적 ML 또는 파운데이션 모델 선택 기준
+summary: Amazon Comprehend, Transcribe, Translate, Polly, Lex, Rekognition, Textract, Personalize, SageMaker AI의 역할과 규제, 설명 가능성, 운영 조건에 따른 전통적
+  ML과 FM 선택 방법을 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html
+  title: What is Amazon Comprehend?
+  checked: 2026-11-24
+  expect:
+  - comprehend
+  - natural language
+- url: https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html
+  title: What is Amazon Transcribe?
+  checked: 2026-11-24
+  expect:
+  - transcribe
+  - speech
+- url: https://docs.aws.amazon.com/translate/latest/dg/what-is.html
+  title: What is Amazon Translate?
+  checked: 2026-11-24
+  expect:
+  - translate
+- url: https://docs.aws.amazon.com/polly/latest/dg/what-is.html
+  title: What is Amazon Polly?
+  checked: 2026-11-24
+  expect:
+  - polly
+  - speech
+- url: https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html
+  title: What is Amazon Lex V2?
+  checked: 2026-11-24
+  expect:
+  - lex
+  - conversational
+- url: https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html
+  title: What is Amazon Rekognition?
+  checked: 2026-11-24
+  expect:
+  - rekognition
+- url: https://docs.aws.amazon.com/textract/latest/dg/what-is.html
+  title: What is Amazon Textract?
+  checked: 2026-11-24
+  expect:
+  - textract
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html
+  title: What is Amazon SageMaker AI?
+  checked: 2026-11-24
+  expect:
+  - sagemaker
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 보험사의 고객 센터가 현대화를 추진하고 있습니다. 프로젝트 개요서에는 여섯 가지 요구 사항이 나열되어 있습니다. 녹음된 모든 통화를 텍스트로 변환하기, 고객이 화가 났는지 감지하기, 포르투갈어나 폴란드어로 작성된 고객 서신 번역하기, 스캔된 PDF로 도착한 보험 청구 양식 읽기, 전화로 첫 사고 접수를 받을 수 있는 음성 봇 제공하기, 그리고 각 청구의 사기 위험 점수 산정하기입니다. IT 부서장은 데이터 사이언티스트가 없는 소규모 팀을 이끌고 있습니다. 아키텍처 검토 회의에서 부서장이 묻습니다. "이 중 어떤 것을 바로 쓸 수 있는 AWS 서비스로 구매하고, 어떤 것에 커스텀 모델이 필요하며, 어디에 파운데이션 모델이 적합할까요?"
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -83,20 +141,32 @@ AWS는 이미 AWS가 학습시켜 둔 모델이 포함된 AI 서비스를 제공
 
 규정 준수 책임자는 거절되거나 에스컬레이션된 모든 청구를 고객과 규제 기관에 설명할 수 있어야 합니다. 레이블이 지정된 청구 데이터로 SageMaker AI에서 학습한 그레이디언트 부스팅 트리 모델은 안정적인 점수를 제공하고, 특성 기여도(feature attributions)로 설명할 수 있으며, 호출당 비용이 1센트 미만입니다. FM에 "사기 위험을 평가하라"고 프롬프트를 줄 수도 있지만, 실행할 때마다 답변이 달라지고 설명하기 어려우며 연간 100만 건의 청구에서는 비용이 훨씬 더 많이 듭니다.
 
-## 흔한 실수
+### 예제: API와 맞춤형 개발의 경계 정하기
 
+고객 센터의 경우 통화마다 필요한 결과를 나열하고, 표준 기능인지 사업별 예측인지 확인하세요. 음성 전사, 감정 분석, 번역, 문서 텍스트 추출은 일반적인 작업이며 모델 개발 역량이 제한적이므로 관리형 API 호출로 평가할 수 있습니다. 음성 봇은 단순한 전사 엔드포인트가 아닙니다. 음성 입력, 대화형 응답, 승인된 작업 경로를 결합해야 하므로 아키텍처 검토에서 바로 사용할 수 있는 서비스와 파운데이션 모델이 유용한 부분을 구분해야 합니다. 부정 거래 점수는 자체 라벨이 붙은 보험 청구 결과로 학습한 위험 추정치가 필요하다는 점에서 다릅니다. 범용 생성 모델은 그 작업 정의를 대체하지 않습니다. 각 서비스에서 애플리케이션 밖으로 나가는 데이터, 저장되는 결과, 불확실하거나 중대한 결과를 사람이 처리할 지점을 정하세요. 호출량과 비용을 추산한 뒤 운영 도입을 결정하기 전에 대표 표본으로 시험하세요. 관리형 서비스를 사용하면 인프라 작업은 줄지만, 개인정보 보호, 품질 확인, 예외 처리, 청구 결정에 결과가 적합한지 판단할 책임까지 없어지는 것은 아닙니다.
+
+### 검토 메모: 파이프라인의 경계 보호하기
+
+서비스에 보내기 전에 표본 언어와 문서를 확인하고, 저장된 결과에 대한 접근을 민감도에 맞게 제한하세요. 추출 오류를 원본까지 추적할 수 있도록 원본 파일 참조를 추출 텍스트와 함께 보관하세요. 서비스 시간 초과 시 재시도 동작을 정하고, 워크플로가 재시도할 때 결과가 중복 저장되지 않게 하세요. 음성 봇에서는 답변을 말하는 일과 청구 기록 변경 같은 작업을 실행하는 일을 분리하세요. 권한 확인과 승인은 애플리케이션 흐름에서 처리해야 합니다. 이러한 확인 절차를 갖추면 소규모 팀도 관리형 기능을 활용하면서 데이터와 사업 결정에 대한 책임을 유지할 수 있습니다.
+
+:::predict 보험사는 음성 전사, 감정 분석, 번역, 스캔 양식 추출, 음성 봇, 부정 거래 점수를 원하지만 데이터 과학 팀은 없습니다. 아키텍처 검토에서는 무엇을 구분해야 합니까?
+일반적인 음성 전사, 감정 분석, 번역, 문서 추출 작업에는 관리형 API를 평가하세요. 대화형 음성 봇 경험에는 작업 통제를 명시한 파운데이션 모델을 검토하세요. 라벨이 붙은 결과와 검증 근거가 뒷받침한다면 청구 부정 거래 점수는 맞춤형 지도 ML 문제로 유지하고, 일반 텍스트 생성으로 취급하지 마세요.
+:::
+
+:::warning 흔한 실수
 - **이미 해결된 문제에 커스텀 모델을 학습시키는 것.** 음성 텍스트 변환, 번역 및 OCR은 이미 관리형 서비스로 존재합니다. 거기서 시작하세요.
 - **Polly와 Transcribe를 혼동하는 것.** Transcribe는 음성을 텍스트로 바꿉니다. Polly는 텍스트를 음성으로 바꿉니다.
 - **Textract와 Rekognition을 혼동하는 것.** Textract는 문서, 양식 및 표를 읽습니다. Rekognition은 객체, 얼굴 및 장면을 찾기 위해 이미지와 비디오를 분석합니다.
 - **규제 대상 점수 산정에 FM을 사용하는 것.** 비결정적이고 설명하기 어려운 출력은 정형 데이터에 대한 감사 대상 결정에 적합하지 않습니다.
 - **봇에 Lex를 잊는 것.** Lex는 인텐트, 슬롯 및 대화 관리를 제공하며 대화형 인터페이스를 위한 관리형 서비스입니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 비즈니스 요구 사항을 Comprehend, Transcribe, Translate, Polly, Lex, Rekognition, Textract, Personalize 또는 SageMaker AI와 연결할 수 있어야 합니다.
 - 관리형 AI 서비스는 사전 학습되어 ML 전문 지식이 필요 없는 반면, SageMaker AI는 커스텀 모델용임을 설명할 수 있어야 합니다.
 - 규제, 설명 가능성 및 운영 제약을 사용하여 전통적 ML과 FM 중에서 결정할 수 있어야 합니다.
 - Transcribe 후 Comprehend를 사용하는 것과 같은 결합된 파이프라인을 인식할 수 있어야 합니다.
+:::
 
 ## 요약
 

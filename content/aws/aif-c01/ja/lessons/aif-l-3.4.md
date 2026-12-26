@@ -1,14 +1,46 @@
 ---
 id: aif-l-3.4
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-3.4
 lang: ja
-title: "基盤モデルの評価: 人間によるレビュー、ベンチマーク、Bedrock 評価、およびメトリクス"
-summary: "Human-in-the-loop レビュー、ベンチマークデータセット、Amazon Bedrock 評価を用いて基盤モデルの出力を評価する方法と、ROUGE、BLEU、BERTScore、LLM-as-a-judge が何を測定するかを解説します。"
+title: '基盤モデルの評価: 人間によるレビュー、ベンチマーク、Bedrock 評価、およびメトリクス'
+summary: Human-in-the-loop レビュー、ベンチマークデータセット、Amazon Bedrock 評価を用いて基盤モデルの出力を評価する方法と、ROUGE、BLEU、BERTScore、LLM-as-a-judge が何を測定するかを解説します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html
+  title: Evaluate the performance of Amazon Bedrock resources
+  checked: 2026-11-24
+  expect:
+  - evaluation
+  - judge model
+  - human workers
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html
+  title: AIF-C01 exam guide, Domain 3 (AWS)
+  checked: 2026-11-24
+  expect:
+  - rouge
+  - bertscore
+  - llm-as-a-judge
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-use-augmented-ai-a2i-human-review-loops.html
+  title: Amazon Augmented AI for human review (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - human review
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるメディア企業では、基盤モデルを使って各ニュース記事の下に表示する短い要約を作成し、さらにドイツ語とフランス語へ翻訳したいと考えています。編集長は根拠なしには承認しません。「公開する前に、要約が正確で当社のトーンに合っていること、そして翻訳の品質が高いことを証拠として示してほしい」と求めました。ML エンジニアに与えられたのは 3 つの候補モデルと 2 週間の期間です。経営陣が信頼でき、モデルやプロンプトを変更するたびに再実行できる評価計画が必要です。
+:::
 
 ## 押さえておくべきこと
 
@@ -61,28 +93,28 @@ ROUGE と BLEU は単語の一致を評価するため、別の表現で同じ�
 ML エンジニアは次のような評価計画を作成します。
 
 ```text
-Article summary and translation evaluation (EVAL-31)
+記事要約と翻訳の評価 (EVAL-31)
 
-Test set     400 recent articles with editor-written summaries (reference)
-             150 of those summaries with professional DE and FR translations
-Candidates   Model A (large), Model B (medium), Model C (small)
-Prompt       same template, temperature 0.2, max 60 words
+テストセット 編集者作成の要約を参照用に用意した最近の記事400件
+             そのうち150件の要約には専門家によるDEおよびFR翻訳がある
+候補         モデルA (大)、モデルB (中)、モデルC (小)
+プロンプト   同じテンプレート、temperature 0.2、最大60語
 
-Automatic    Bedrock programmatic evaluation job: summarization on the custom dataset
-             ROUGE-L and BERTScore vs editor summaries
-             BLEU for DE and FR vs professional translations
-LLM judge    Bedrock judge-model job: correctness (no facts absent from article),
-             completeness, house style; score 1 to 5 with explanation
-Human        Bedrock human evaluation job: 3 editors rate 60 summaries per model
-             (accuracy, tone, would publish yes/no)
-Pass bar     zero factual errors in human sample; judge correctness >= 4.5;
-             would-publish >= 90%
+自動評価     Bedrockプログラム評価ジョブ: カスタムデータセットの要約
+             編集者の要約とのROUGE-LおよびBERTScore比較
+             専門家翻訳とのDEおよびFRのBLEU比較
+LLM審査     Bedrock審査モデルジョブ: 正確性 (記事にない事実を含まないこと)、
+             網羅性、社内スタイル。説明付きで1から5点を採点
+人手評価     Bedrock人手評価ジョブ: 編集者3名がモデルごとに要約60件を採点
+             (正確性、トーン、公開するかどうか)
+合格基準     人手サンプルで事実誤りゼロ、審査モデルの正確性 >= 4.5、
+             公開可 >= 90%
 ```
 
 ### 評価結果
 
 ```text
-Model  ROUGE-L  BERTScore  BLEU-DE  BLEU-FR  Judge correctness  Editors: publish
+モデル  ROUGE-L  BERTScore  BLEU-DE  BLEU-FR  審査モデル正確性  編集者: 公開可
 A      0.41     0.90       0.38     0.42     4.7                94%
 B      0.39     0.89       0.36     0.41     4.6                92%
 C      0.33     0.85       0.27     0.31     4.0                71%
@@ -94,20 +126,70 @@ C      0.33     0.85       0.27     0.31     4.0                71%
 
 テストセット、プロンプト、ジョブ設定はすべて保存されています。チームがプロンプトを変更したり新しいモデルバージョンが登場したりした際には、同じジョブを再実行し、このベースラインと比較してから切り替えます。
 
-## よくある落とし穴
+:::predict ROUGE-L スコアが最も高いという理由で、チームはモデル A を選ぶべきですか。
+証拠: A の ROUGE-L スコアは 0.41、B は 0.39 です。一方、B は BERTScore 0.89、審査員による正確性評価 4.6、編集者承認率 92％で、A の対応値 0.90、4.7、94％に近い結果です。まず、人によるサンプル確認で事実誤りゼロという合格基準を含め、定めた基準を適用します。A と B の両方が合格するなら、品質差は小さく、B の低コストと短い応答時間はチームが示したトレードオフを支えます。切り替え前に、人の確認サンプルに事実誤りがないことを検証してください。ROUGE-L は参照文との語句の重なりを測るため、それだけでは正確性、トーン、公開可否を立証できません。同じテストセットを維持し、モデルまたはプロンプトを変更した後に再実行します。
+:::
 
+```oca-lab
+{
+  "id": "aif34-branch-evaluation-choice",
+  "type": "branch",
+  "title": "評価の判断を選ぶ",
+  "start": "metric",
+  "nodes": {
+    "metric": {
+      "prompt": "モデル A は ROUGE-L で 0.02 上回りますが、両候補の審査員スコアと編集者承認率は近い値です。選定を導くべき証拠は何ですか。",
+      "choices": [
+        {
+          "label": "ROUGE-L 値が最も高いという理由だけで A を選ぶ。",
+          "verdict": "avoid",
+          "outcome": "この選択は、人のレビューと他の基準を無視しています。",
+          "explain": "ROUGE-L は参照文との語順の重なりを測定します。"
+        },
+        {
+          "label": "人による事実誤りの合格基準を確認し、コストと速度を検討する前に全指標を比較する。",
+          "verdict": "best",
+          "outcome": "この判断では、チームの品質ゲートと業務上のトレードオフを使います。",
+          "explain": "語句の重なりだけでは、事実の正確さや社内文体を確認できません。",
+          "next": "rerun"
+        }
+      ]
+    },
+    "rerun": {
+      "prompt": "リリース前にプロンプトを変更します。回帰をどのように確認すべきですか。",
+      "choices": [
+        {
+          "label": "新しく、より簡単なサンプルを作って生スコアを比較する。",
+          "verdict": "avoid",
+          "outcome": "この比較では、プロンプト変更の影響を切り分けられません。",
+          "explain": "別のサンプルでは、比較の基準自体が変わります。"
+        },
+        {
+          "label": "保存済みテストセットを同じ評価設定で再実行し、基準値と比較する。",
+          "verdict": "best",
+          "outcome": "新しいプロンプトを再現可能な証拠で比較できます。",
+          "explain": "データセットと設定を固定すると、変更の影響を解釈できます。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **公開ベンチマークだけに頼ること。** 公開ベンチマークは汎用的な能力を示すものであり、自社のコンテンツやスタイルに対する性能を示すものではありません。
 - **ROUGE や BLEU を絶対視すること。** これらは単語の重なりを数えるだけで、正しい言い換えを低く評価したり、事実誤認を見逃したりします。
 - **人間によるレビューを省略すること。** トーン、繊細な表現、微妙な事実誤認は、少なくともサンプル単位で人間が確認する必要があります。
 - **LLM ジャッジを盲信すること。** 信頼して運用する前に、人間の採点結果と照合して検証する必要があります。
 - **一度しか評価しないこと。** モデル、プロンプト、データが変わるたびに評価を再実行する必要があります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - シナリオに応じて、人間評価、ベンチマークデータセット、自動メトリクス、LLM-as-a-judge を選択できるようにする。
 - Amazon Bedrock 評価が提供する機能（プログラマティック評価、人間ベース評価、ジャッジモデル評価、RAG 評価）を説明する。
 - ROUGE を要約、BLEU を翻訳、BERTScore を意味的類似度と対応付ける。
 - 単語の重なりに基づくメトリクスの限界を説明する。
+:::
 
 ## まとめ
 

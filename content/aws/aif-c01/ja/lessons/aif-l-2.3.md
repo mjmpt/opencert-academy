@@ -1,14 +1,69 @@
 ---
 id: aif-l-2.3
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-2.3
 lang: ja
-title: "生成 AI アプリケーション構築のための AWS サービス、インフラ、コストのトレードオフ"
-summary: "各生成 AI 要件に適した AWS サービス（Bedrock、SageMaker AI、JumpStart、AgentCore、Strands Agents、Amazon Quick、Kiro）、マネージドサービスの利点、およびオンデマンド・バッチ・Provisioned Throughput・リージョン・カスタムモデルによるコスト変化を解説します。"
+title: 生成 AI アプリケーション構築のための AWS サービス、インフラ、コストのトレードオフ
+summary: 各生成 AI 要件に適した AWS サービス（Bedrock、SageMaker AI、JumpStart、AgentCore、Strands Agents、Amazon Quick、Kiro）、マネージドサービスの利点、およびオンデマンド・バッチ・Provisioned
+  Throughput・リージョン・カスタムモデルによるコスト変化を解説します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+  title: What is Amazon Bedrock?
+  checked: 2026-11-24
+  expect:
+  - amazon bedrock
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html
+  title: SageMaker JumpStart (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - jumpstart
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html
+  title: What is Amazon Bedrock AgentCore?
+  checked: 2026-11-24
+  expect:
+  - agentcore
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
+  title: Provisioned Throughput (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - provisioned throughput
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html
+  title: Batch inference (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - batch inference
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html
+  title: Cross-Region inference (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - cross-region inference
+- url: https://aws.amazon.com/bedrock/pricing/
+  title: Amazon Bedrock pricing
+  checked: 2026-11-24
+  expect:
+  - input tokens
+  - provisioned throughput
+- url: https://aws.amazon.com/compliance/shared-responsibility-model/
+  title: Shared Responsibility Model (AWS)
+  checked: 2026-11-24
+  expect:
+  - shared responsibility
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある中堅保険会社では 4 つの生成 AI アイデアが承認されましたが、プラットフォームチームは小規模です。保険金請求部門はドキュメント要約ツールを求めています。データサイエンスチームは内部を検証できるオープンウェイトモデルで実験したいと考えています。IT 部門はサービスデスクのチケットを起票する社内エージェントを望んでいます。ビジネスアナリストは自然言語でデータに質問できる環境を求めています。プラットフォームリードは使用すべき AWS サービスを推奨する必要があり、財務担当者は本番稼働前のコストモデルを求めています。「何をいつ支払うのか、利用量が 2 倍になったら請求額はどう変わるのか。」
+:::
 
 ## 押さえておくべきこと
 
@@ -58,26 +113,26 @@ summary: "各生成 AI 要件に適した AWS サービス（Bedrock、SageMaker
 プラットフォームリードは推奨構成とコストモデルをまとめました。
 
 ```text
-GenAI platform recommendation (PLAT-58)
+生成AIプラットフォームの推奨 (PLAT-58)
 
-1. Claims document summarizer
-   Service: Amazon Bedrock, on-demand, mid-size text model
-   Nightly backlog of old claims: Bedrock batch inference (lower price)
-2. Open-weights experiments
-   Service: SageMaker JumpStart, deploy to a SageMaker AI endpoint in the data science account
-   Cost control: auto-stop dev endpoints at 19:00
-3. Service desk agent
-   Service: Strands Agents code on AgentCore Runtime, ticket API via AgentCore Gateway
-4. Analyst questions on data
-   Service: Amazon Quick for business users
+1. 保険金請求書類の要約
+   サービス: Amazon Bedrock、オンデマンド、中規模テキストモデル
+   古い請求案件の夜間バックログ: Bedrockバッチ推論 (低価格)
+2. オープンウェイトモデルの実験
+   サービス: SageMaker JumpStart、データサイエンスアカウントのSageMaker AIエンドポイントにデプロイ
+   コスト管理: 開発用エンドポイントを19:00に自動停止
+3. サービスデスクエージェント
+   サービス: AgentCore Runtime上のStrands Agentsコード、AgentCore Gateway経由のチケットAPI
+4. データに関するアナリストの質問
+   サービス: ビジネスユーザー向けAmazon Quick
 
-Cost model for item 1 (monthly)
-  New claims: 40,000 x (3,000 input + 400 output tokens)
-  Input:  120 M tokens    Output: 16 M tokens   -> on-demand price list x volume
-  Backlog: 200,000 claims once -> batch inference at the discounted batch price
-  If usage doubles: on-demand cost doubles linearly
-  Review point: if steady volume passes the break-even with Provisioned Throughput,
-                compare 1-month commitment price per model unit with on-demand spend
+項目1のコストモデル (月次)
+  新規請求: 40,000 x (入力3,000 + 出力400トークン)
+  入力: 120 Mトークン    出力: 16 Mトークン   -> オンデマンド料金表 x 使用量
+  バックログ: 請求200,000件を一度に処理 -> 割引バッチ料金でバッチ推論
+  利用量が倍増すると、オンデマンド費用も比例して倍増
+  検討点: 継続的な処理量がProvisioned Throughputとの損益分岐点を超えたら、
+                モデルユニットごとの1か月契約料金とオンデマンド費用を比較
 ```
 
 ### 損益分岐点の考え方
@@ -88,20 +143,79 @@ Cost model for item 1 (monthly)
 
 この保険会社は請求データを EU 内に保持する義務があります。チームは選択したモデルが利用可能な EU リージョンを選び、クロスリージョン推論を使用する場合もリクエストが EU リージョン内に留まるよう EU の地理プロファイルを選択しました。
 
-## よくある落とし穴
+### 実例: 作業ごとに方式を選び、料金を比較する
 
+保険会社は、請求件数が不確かな段階ではAmazon Bedrockのオンデマンドで請求要約を始めるべきです。依頼の規模と出力品質を測定している間、プロビジョニング済みの容量に料金を払わずに済みます。過去の請求を予定されたジョブまで待たせられるなら、その未処理分にはバッチ推論が候補になります。同じ数の文書、トークン総数、受け入れ基準で両方式を比較してください。バッチ料金が安くても、処理期限が請求業務の要件を満たさなければ役に立ちません。
+
+データサイエンスグループには別の要件があります。オープンモデルを調査して試したいと考えています。SageMaker JumpStartを使うと、選んだモデルをSageMaker AIエンドポイントにデプロイできます。エンドポイントはアイドル状態でも料金が発生することがあるため、見積もりには稼働時間を含めてください。開発用エンドポイントに自動停止を設定すれば未使用時間を減らせます。一方、本番環境の可用性には別途、設計と費用の検討が必要です。
+
+サービスデスクのエージェントでは、Strands Agentsでエージェントの処理を定義し、AgentCoreで実行と運用を行えます。Gatewayを使えば、チケットAPIをツールとして公開できます。チケット作成に関する権限、本人確認、操作ポリシーの管理責任は、引き続きプラットフォームチームにあります。業務担当者向けの作業環境を必要とする分析担当者には、自然言語でアクセスするためだけに独自のエージェントを構築するより、Amazon Quickが適しています。
+
+月次レビューでは、実際の入力トークン数と出力トークン数、バッチ量、エンドポイント稼働時間、応答時間を追跡します。対話型の利用が安定してきたら、実測したオンデマンド費用と、必要なProvisioned Throughputの契約を比較してください。Regionまたはクロスリージョン推論プロファイルを選ぶ前に、モデルの利用可否と保険会社のEUデータ要件を確認します。推奨は、どのチームにも同じサービスを選ぶのではなく、作業の時間要件、制御上の必要性、実測された利用状況に基づいて決めます。
+
+:::predict 請求チームは未処理分を夜間まで待たせられますが、新しい請求には対話形式の応答が必要で、月間件数もまだ不確かです。この二種類の作業には、どの推論方式が適していますか。
+新しい請求にはオンデマンドを使い、未処理分にはバッチ推論を検討します。未処理分は結果が遅れても問題ないためです。実際のトークン量と未処理分の期限を使って、両方を測定します。時間単位の容量料金を払う価値があるほど対話型の需要が安定するまでは、Provisioned Throughputを契約しないでください。
+:::
+```oca-lab
+{
+  "id": "aif23-service-cost-branch-001",
+  "type": "branch",
+  "title": "作業の時間要件に合わせてサービス費用を選ぶ",
+  "start": "claims-timing",
+  "nodes": {
+    "claims-timing": {
+      "prompt": "保険会社には、対話型で処理する新しい請求と、夜間に完了すればよい大量の未処理分があります。月間件数はまだ予測できません。プラットフォーム責任者は、費用の比較をどう始めるべきですか。",
+      "choices": [
+        {
+          "label": "対話型の依頼にはオンデマンドを使い、夜間に処理する未処理分にはバッチ推論を比較する。",
+          "verdict": "best",
+          "outcome": "利用量を測りながら、それぞれの作業を応答期限に合った方式にできます。",
+          "explain": "オンデマンドなら容量を事前に契約せずに済み、バッチなら待てる作業に適しています。",
+          "next": "endpoint-hours"
+        },
+        {
+          "label": "需要を測る前に、両方の作業にProvisioned Throughputを購入する。",
+          "verdict": "avoid",
+          "outcome": "利用が不確かな作業で使わない容量にも、保険会社が料金を払うおそれがあります。",
+          "explain": "利用量が安定する前に、時間単位の固定契約を正当化するのは困難です。"
+        }
+      ]
+    },
+    "endpoint-hours": {
+      "prompt": "データサイエンティストが昼間の実験用にオープンモデルをSageMaker AIエンドポイントへデプロイしました。夜間もリクエストがないままエンドポイントが稼働しています。費用の推奨には何を含めるべきですか。",
+      "choices": [
+        {
+          "label": "エンドポイントの稼働時間を含め、開発用途で承認済みの停止スケジュールを設定する。",
+          "verdict": "best",
+          "outcome": "見積もりに容量の稼働時間を反映し、回避できるアイドル稼働をなくせます。",
+          "explain": "実験を実行していない時間も、エンドポイントの稼働時間は費用に含まれます。"
+        },
+        {
+          "label": "科学者がモデルを使って生成したトークンだけを数える。",
+          "verdict": "avoid",
+          "outcome": "見積もりから、エンドポイントのアイドル時間にかかる料金が抜けています。",
+          "explain": "自前でホストするエンドポイントの容量は、トラフィックがなくてもインスタンス時間単位で課金されることがあります。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **パイロット段階で Provisioned Throughput を購入すること。** コミットメントは安定した実績ボリューム向けです。まずはオンデマンドから始めてください。
 - **大量のバックログにリアルタイム呼び出しを使うこと。** 結果を待てる場合はバッチ推論の方が安価です。
 - **SageMaker AI エンドポイントを起動したまま放置すること。** セルフホストエンドポイントはトラフィックがなくても時間単位で課金されます。
 - **すべてのモデルがすべてのリージョンにあると思い込むこと。** 設計前にモデルの提供状況とデータレジデンシーを確認してください。
 - **セキュリティにおける顧客側の責任を忘れること。** AWS はクラウド自体を保護し、顧客はデータ、アクセス、アプリケーションを保護します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 要件を Bedrock、SageMaker AI、JumpStart、AgentCore、Strands Agents、Amazon Quick、Kiro に対応付ける。
 - マネージド生成 AI サービスの利点（導入障壁の低減、スピード、効率、コスト）を説明する。
 - AWS インフラストラクチャのセキュリティ、コンプライアンス、責任共有モデルの利点を説明する。
 - オンデマンド、バッチ、Provisioned Throughput、カスタムモデルのコストと、レイテンシー・可用性・リージョンの影響を比較する。
+:::
 
 ## まとめ
 

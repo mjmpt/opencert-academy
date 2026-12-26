@@ -1,14 +1,62 @@
 ---
 id: aif-l-2.1b
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-2.1
 lang: zh-hans
-title: "代理型 AI 概念：工具、MCP、记忆机制、多代理模式与编排"
-summary: "系统具备代理能力的核心特征、代理如何使用工具与 Model Context Protocol、记忆机制的工作方式，以及 AWS 上常见的多代理与工作流模式。"
+title: 代理型 AI 概念：工具、MCP、记忆机制、多代理模式与编排
+summary: 系统具备代理能力的核心特征、代理如何使用工具与 Model Context Protocol、记忆机制的工作方式，以及 AWS 上常见的多代理与工作流模式。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html
+  title: AIF-C01 exam guide, Domain 2 (AWS)
+  checked: 2026-11-24
+  expect:
+  - model context protocol
+  - multi-agent
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html
+  title: What is Amazon Bedrock AgentCore?
+  checked: 2026-11-24
+  expect:
+  - agentcore
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html
+  title: Add memory to your Amazon Bedrock AgentCore agent
+  checked: 2026-11-24
+  expect:
+  - short-term memory
+  - long-term memory
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html
+  title: Amazon Bedrock AgentCore Gateway
+  checked: 2026-11-24
+  expect:
+  - gateway
+  - model context protocol
+- url: https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/strands-agents.html
+  title: Strands Agents (AWS Prescriptive Guidance)
+  checked: 2026-11-24
+  expect:
+  - strands agents
+  - model-driven
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents-multi-agent-collaboration.html
+  title: Multi-agent collaboration (Amazon Bedrock Agents)
+  checked: 2026-11-24
+  expect:
+  - supervisor agent
+  - collaborator agent
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家旅游公司的客服聊天机器人回答问题很出色，但每次修改预订仍需人工客服介入。产品负责人希望构建一个助手，能够在同一次对话中查询预订、检查座位可用性、改签航班、补收票价差额并发送新行程单邮件。安全负责人对此感到担忧：“如果它能改签航班，有什么能阻止它改签错误的航班，或者把所有航班都改了？”架构团队被要求在动工之前，先阐明代理型 AI 的工作原理、所需组件以及 AWS 服务的适配方式。
+:::
 
 ## 核心知识
 
@@ -109,21 +157,70 @@ supervisor -> comms_agent: send_email(新行程单) -> OK
 
 代理只能调用明确授予它的工具。这些工具被限定在已登录客户名下的预订范围内，修改操作需要确认，模型之外的策略会拦截其他一切越权行为，且每次调用均有完整追踪记录。模型负责推理，而确定性控制措施决定它被允许做什么。
 
-## 常见误区
+:::predict 改签助手找到了两趟周六航班和一个票价差额，但客户尚未选择航班，也没有批准收费。智能体接下来应怎么做？
+它应展示可选航班和金额，然后等待客户明确确认，再调用任何更改或付款工具。工具访问范围应继续限制为已登录客户的预订，并由模型之外的机制执行策略检查和追踪。流畅的计划不等于客户授权。
+:::
+```oca-lab
+{
+  "id": "aif21b-rebooking-approval-001",
+  "type": "branch",
+  "title": "控制预订变更",
+  "start": "review-options",
+  "nodes": {
+    "review-options": {
+      "prompt": "客户要求把周五的航班改期。预订查询返回了两趟周六航班和不同的票价金额。更改预订前，助手应怎么做？",
+      "choices": [
+        {
+          "label": "选择最早的一趟航班并立即提交预订变更。",
+          "verdict": "avoid",
+          "outcome": "助手未经客户批准就更改了预订。",
+          "explain": "模型不得把一般请求视为对特定航班和票价的批准。"
+        },
+        {
+          "label": "展示两趟可选航班及其票价差额，然后请客户选择。",
+          "verdict": "best",
+          "outcome": "客户获得了做出知情选择所需的信息。",
+          "explain": "只读查询可以为下一步提供信息，而不会更改预订。",
+          "next": "confirm-change"
+        }
+      ]
+    },
+    "confirm-change": {
+      "prompt": "客户选择了 10:15 的航班，但尚未批准已说明的票价差额。付款和预订工具运行前应先做什么？",
+      "choices": [
+        {
+          "label": "将选择航班视为允许收取票价差额。",
+          "verdict": "avoid",
+          "outcome": "这样可能会在未明确批准金额的情况下扣款。",
+          "explain": "选择航班并不代表确认了单独的付款步骤。"
+        },
+        {
+          "label": "说明确切的票价差额，并在执行任何变更或扣款前等待客户明确确认。",
+          "verdict": "best",
+          "outcome": "执行前可以核对获准金额和预订变更。",
+          "explain": "确认环节会拦截可能产生实际影响的工具调用，同时策略仍限制可更改的预订和收费金额。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常见误区
 - **抱着“以防万一”的心态给代理开放过多工具。** 每个工具都是攻击面，应授予最小集合并按用户权限限定范围。
 - **仅靠提示词保障安全。** 提示词指令可能被忽略或被操纵，必须在模型外部通过代码和策略强制执行限制。
 - **把 MCP 当作模型。** MCP 是连接代理与工具和数据的协议，而不是 AI 模型。
 - **把所有内容都存入长期记忆。** 仅保留对用户有帮助的信息，并需征得同意且设置保留期限。
 - **为简单任务构建庞大的多代理团队。** 每次交接都会增加词元消耗、延迟和故障点。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 解释代理循环：规划、调用工具、观察结果并循环执行。
 - 描述 MCP 及其在连接代理与外部系统中的作用。
 - 比较代理的短期记忆与长期记忆。
 - 识别多代理模式（监督者、工作流、群体）及其适用场景。
 - 识别 AgentCore 和 Strands Agents 及其在 AWS 上构建代理的角色。
+:::
 
 ## 总结
 

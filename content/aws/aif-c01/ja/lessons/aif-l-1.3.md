@@ -1,14 +1,64 @@
 ---
 id: aif-l-1.3
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-1.3
 lang: ja
-title: "AI/ML 開発ライフサイクル: パイプラインの各段階、モデルソース、本番運用の選択肢"
-summary: "ビジネス目標から監視までの ML パイプラインの各段階、モデルの入手元、本番環境での提供方法、および各段階を支える AWS サービスを解説します。"
+title: 'AI/ML 開発ライフサイクル: パイプラインの各段階、モデルソース、本番運用の選択肢'
+summary: ビジネス目標から監視までの ML パイプラインの各段階、モデルの入手元、本番環境での提供方法、および各段階を支える AWS サービスを解説します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html
+  title: What is Amazon SageMaker AI?
+  checked: 2026-11-24
+  expect:
+  - sagemaker
+- url: https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lens.html
+  title: Machine Learning Lens (AWS Well-Architected)
+  checked: 2026-11-24
+  expect:
+  - machine learning lens
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html
+  title: Amazon SageMaker Ground Truth
+  checked: 2026-11-24
+  expect:
+  - ground truth
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store.html
+  title: Amazon SageMaker Feature Store
+  checked: 2026-11-24
+  expect:
+  - feature store
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html
+  title: SageMaker JumpStart (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - jumpstart
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+  title: What is Amazon Bedrock?
+  checked: 2026-11-24
+  expect:
+  - amazon bedrock
+  - foundation models
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html
+  title: AIF-C01 exam guide, Domain 1 (AWS)
+  checked: 2026-11-24
+  expect:
+  - kiro
+  - amazon quick
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある電力会社は、今後 90 日以内に故障する可能性が高い変圧器を予測し、停電前に現場チームが交換できるようにしたいと考えています。データサイエンティストが前四半期にノートブックで有望なモデルを作成しましたが、それを本番環境へ移行する方法、所有者、精度を維持する方法を誰も把握していません。運用マネージャーはチケットを起票しました。「フェーズ 2 の予算を承認する前に、データから本番モデルまでの再現可能なプロセスを、明確な段階と AWS サービス名付きで整理してほしい。」クラウドアーキテクトがライフサイクルを設計します。
+:::
 
 ## 押さえておくべきこと
 
@@ -65,21 +115,21 @@ AWS Well-Architected Machine Learning Lens では、ML ライフサイクルを�
 アーキテクトはフェーズ 2 向けのライフサイクル計画を作成しました。
 
 ```text
-Transformer failure model: lifecycle plan (ticket OPS-3310)
+変圧器故障モデル: ライフサイクル計画 (チケット OPS-3310)
 
-Goal       Cut unplanned transformer outages by 20% in 12 months
-Framing    Binary classification: fail within 90 days (yes/no), weekly score per asset
-Data       SCADA sensor exports + maintenance system + weather -> s3://grid-ml-raw/
-Prepare    Glue job nightly: clean, join, aggregate per asset per week
-Features   oil_temp_avg_30d, load_peak_7d, age_years, days_since_service
-           -> SageMaker Feature Store (shared with the reliability team)
-Labels     From outage records: failed_within_90d = 1 / 0
-Train      SageMaker AI training job, XGBoost built-in algorithm, tuning on recall
-Evaluate   Hold-out year 2025, minimum recall 0.75 at precision 0.30
-Register   SageMaker Model Registry, status PendingManualApproval
-Deploy     Batch transform every Monday 05:00 -> list for field crews
-Monitor    SageMaker Model Monitor on input data; quarterly review of recall
-Retrain    Every quarter, or when drift alarm fires
+目標       12か月で変圧器の計画外停止を20%削減
+設定       二値分類: 90日以内に故障するか (はい/いいえ)、資産ごとに週次スコア
+データ     SCADAセンサーのエクスポート + 保守システム + 天候 -> s3://grid-ml-raw/
+準備       Glueジョブを毎晩実行: クレンジング、結合、資産ごと・週ごとに集計
+特徴量    oil_temp_avg_30d, load_peak_7d, age_years, days_since_service
+           -> SageMaker Feature Store (信頼性チームと共有)
+ラベル     停止記録から作成: failed_within_90d = 1 / 0
+学習       SageMaker AIトレーニングジョブ、XGBoost組み込みアルゴリズム、再現率を基準に調整
+評価       2025年をホールドアウト、precision 0.30でrecall 0.75以上
+登録       SageMaker Model Registry、ステータス PendingManualApproval
+デプロイ   毎週月曜日05:00にバッチ変換 -> 現場班向けリスト
+監視       入力データをSageMaker Model Monitorで監視、recallを四半期ごとに確認
+再学習     四半期ごと、またはドリフトアラーム発生時
 ```
 
 ### このケースでバッチとセルフホストを選んだ理由
@@ -90,21 +140,78 @@ Retrain    Every quarter, or when drift alarm fires
 
 計画では段階ごとに責任者を定めました。データ収集と準備はデータエンジニアリングチーム、トレーニングと評価はデータサイエンティスト、レジストリでのモデル承認は運用マネージャー、デプロイと監視はプラットフォームチームが担当します。責任の明確化によって、ノートブックが本番プロダクトへと変わりました。
 
-## よくある落とし穴
+### 実例：引き継ぎを監査できるライフサイクルにする
 
+電力会社のノートブックは実験であり、まだ本番運用のプロセスではありません。構想段階で障害を検出すべき期間、スコアの算出頻度、業務上の指標を記述し、データパイプラインと評価が同じ目標に役立つようにします。各データソースに責任者を割り当て、再現可能なスナップショットまたはバージョン参照を残します。準備段階では、結合、欠損値、特徴量の計算方法を記録し、次回も比較可能な入力を作れるようにします。学習記録では、コード、データ、パラメーターをモデル成果物に結び付けます。評価には保留データと、見逃した故障と不要な点検の運用コストを反映する指標を使います。デプロイ前に、結果を確認して昇格を承認する担当者を記録します。リリース後は各スコアにモデルのバージョンを記録し、入力データとモデル品質の両方を基準値と照らして監視します。変化を検知したら確認タスクを作成します。デプロイ済みの成果物を黙って再学習して置き換えてはいけません。チームの責任分担表には、データ収集、特徴量、学習、承認、エンドポイントまたはバッチ運用、再学習を含めます。こうした記録があれば、運用担当者は週次リストをどのモデルが生成したかを説明し、再現し、品質の低いバージョンを元に戻せます。また、データの収集と処理にかかるコストを出力が引き続き正当化するかも確認できます。
+
+### リリースレビュー：ロールバック手段を残す
+
+電力会社は候補モデルの結果を、ノートブックの指標だけでなく現在の運用プロセスとも比較します。週次リストの想定件数、正常な変圧器に作業員を派遣するコスト、故障の兆候を見逃すリスクを記録します。新しいバージョンで予期しない変化が起きたときに元へ戻せるよう、以前に承認されたモデルを利用可能な状態で保管します。スコア一覧にはモデルのバージョンと生成時刻を記載し、現場からのフィードバックは検証後にラベル付きの根拠としてチームへ戻します。これらの判断によって、技術的な監視を説明責任のあるサービス責任者と結び付け、品質変化への実務的な対応を可能にします。
+
+:::predict 変圧器モデルはノートブックでは有望でしたが、本番環境の責任者が分からず、学習を再現できません。第二段階でどのライフサイクル上の根拠を必須にすべきですか？
+収集・準備済みデータから特徴量、ラベル、学習、調整、保留データによる評価まで、再現可能でバージョン管理されたパイプラインを必須にします。責任者を定めた承認のためにモデルを登録し、スコアとデプロイ済みバージョンを記録します。監視と再学習の責任者を割り当て、継続利用を正当化する運用指標を定義します。
+:::
+```oca-lab
+{
+  "id": "aif-c01-transformer-lifecycle-release",
+  "type": "branch",
+  "title": "変圧器のノートブックを管理された本番モデルにする",
+  "start": "repeat",
+  "nodes": {
+    "repeat": {
+      "prompt": "電力会社には有望なノートブックがありますが、学習を再現できず、モデルの責任者も特定できません。第二段階の計画でまず確立すべきことは何ですか？",
+      "choices": [
+        {
+          "label": "データ、コード、特徴量、学習設定をバージョン管理し、段階ごとの責任者を明確にした再現可能なパイプラインを作ります。",
+          "verdict": "best",
+          "outcome": "チームは実行を再現でき、引き継ぎごとの責任者を特定できます。",
+          "explain": "ノートブックだけでは再現可能な本番プロセスを記録できません。入力、コード、設定、責任者を結び付けることで学習を追跡できます。",
+          "next": "promote"
+        },
+        {
+          "label": "ノートブックの出力をそのままデプロイし、どのスコア一覧が最新かは各現場チームに判断してもらいます。",
+          "verdict": "avoid",
+          "outcome": "現場ごとに、追跡できず、評価も再現できないモデル成果物に基づいて行動するおそれがあります。",
+          "explain": "本番運用には、特定できるモデルバージョン、管理されたデプロイ、明確な責任が必要です。非公式な配布ではライフサイクルの根拠が残りません。"
+        }
+      ]
+    },
+    "promote": {
+      "prompt": "再現可能な実行で候補モデルができました。現場が週次スコアを使う前に、どのゲートを設けるべきですか？",
+      "choices": [
+        {
+          "label": "合意済みの故障指標を使って保留データで評価し、候補を登録してから、責任者を明示した承認を得てデプロイします。",
+          "verdict": "best",
+          "outcome": "昇格した成果物には文書化された根拠があり、説明責任を持つ承認者がいます。",
+          "explain": "保留データでの評価により汎化性能を確認できます。登録と承認によって、本番採用の判断を監査可能にできます。指標は明示した運用目標を反映させます。"
+        },
+        {
+          "label": "学習日が新しいことは精度向上の根拠なので、最新の実行結果を昇格させます。",
+          "verdict": "avoid",
+          "outcome": "品質が電力会社の要件を満たす証拠がないまま、新しいモデルが現場に届くおそれがあります。",
+          "explain": "新しさは評価結果ではありません。未知のデータで候補の性能を比較し、昇格前に承認記録を残します。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **問題設定を省くこと。** 明確な目標と成功指標がなければ、モデルが十分かどうか判断できません。
 - **テストデータをトレーニングに混入させること（データリーク）。** テストセットがトレーニングや特徴量設計に影響すると、評価スコアが実性能より高く見えてしまいます。
 - **デプロイをゴールとみなすこと。** データの変化に伴いモデルは劣化します。監視と再トレーニングはライフサイクルの一部です。
 - **基盤モデルをゼロからトレーニングすること。** 事前トレーニング済みモデルから始めて適応させる方がはるかに低コストです。
 - **Ground Truth と Model Monitor を混同すること。** Ground Truth はトレーニング前のデータラベリング、Model Monitor はデプロイ後のモデル監視に使います。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ML パイプラインの各段階を正しい順序に並べ、各段階で何を生成するかを説明できるようにする。
 - 指定された段階を支援する AWS サービス（Ground Truth、Feature Store、Data Wrangler、Model Registry、Model Monitor、Pipelines）を挙げらるようにする。
 - モデルの入手元（オープンソースの事前トレーニング済みモデル、ファインチューニング済みモデル、カスタムトレーニング）を説明する。
 - 本番環境でのモデル利用において、マネージド API サービスとセルフホスト API を比較する。
 - Amazon Bedrock、SageMaker AI、Amazon Quick、Kiro のそれぞれの位置付けを認識する。
+:::
 
 ## まとめ
 

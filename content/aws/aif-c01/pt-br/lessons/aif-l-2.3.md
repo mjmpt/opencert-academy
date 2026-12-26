@@ -1,14 +1,70 @@
 ---
 id: aif-l-2.3
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-2.3
 lang: pt-br
-title: "Serviços e infraestrutura da AWS para criar aplicações de IA generativa, e seus compromissos de custo"
-summary: "Qual serviço da AWS se encaixa em cada necessidade de IA generativa (Bedrock, SageMaker AI, JumpStart, AgentCore, Strands Agents, Amazon Quick, Kiro), por que os serviços gerenciados ajudam, e como sob demanda, lote, throughput provisionado, Regiões e modelos personalizados mudam o custo."
+title: Serviços e infraestrutura da AWS para criar aplicações de IA generativa, e seus compromissos de custo
+summary: Qual serviço da AWS se encaixa em cada necessidade de IA generativa (Bedrock, SageMaker AI, JumpStart, AgentCore, Strands Agents, Amazon
+  Quick, Kiro), por que os serviços gerenciados ajudam, e como sob demanda, lote, throughput provisionado, Regiões e modelos personalizados mudam
+  o custo.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+  title: What is Amazon Bedrock?
+  checked: 2026-11-24
+  expect:
+  - amazon bedrock
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html
+  title: SageMaker JumpStart (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - jumpstart
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html
+  title: What is Amazon Bedrock AgentCore?
+  checked: 2026-11-24
+  expect:
+  - agentcore
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
+  title: Provisioned Throughput (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - provisioned throughput
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html
+  title: Batch inference (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - batch inference
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html
+  title: Cross-Region inference (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - cross-region inference
+- url: https://aws.amazon.com/bedrock/pricing/
+  title: Amazon Bedrock pricing
+  checked: 2026-11-24
+  expect:
+  - input tokens
+  - provisioned throughput
+- url: https://aws.amazon.com/compliance/shared-responsibility-model/
+  title: Shared Responsibility Model (AWS)
+  checked: 2026-11-24
+  expect:
+  - shared responsibility
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma seguradora de porte médio aprovou quatro ideias de IA generativa e tem uma equipe de plataforma pequena. Sinistros quer um sumarizador de documentos. A equipe de ciência de dados quer experimentar um modelo de pesos abertos que possa inspecionar. A TI quer um agente interno que abra chamados na central de serviços. Os analistas de negócio querem fazer perguntas sobre os seus dados em linguagem simples. O líder de plataforma precisa recomendar quais serviços da AWS usar, e o parceiro financeiro quer um modelo de custo antes de qualquer coisa entrar em produção: "Quanto pagamos, quando, e o que acontece com a conta se o uso dobrar?"
+:::
 
 ## O que você precisa saber
 
@@ -88,20 +144,79 @@ O custo sob demanda cresce em linha reta com os tokens. O Provisioned Throughput
 
 A seguradora precisa manter os dados de sinistros na União Europeia. A equipe escolhe uma Região da UE onde o modelo escolhido está disponível e, se usar inferência entre Regiões, um perfil geográfico da UE para que as solicitações permaneçam dentro de Regiões europeias.
 
-## Armadilhas comuns
+### Exemplo prático: encaminhar cada carga de trabalho e comparar seus custos
 
+A seguradora deve começar o resumidor de sinistros com o modo sob demanda do Amazon Bedrock se o volume de sinistros for incerto. Assim, evita pagar por capacidade provisionada enquanto a equipe ainda mede o tamanho das solicitações e a qualidade das respostas. Se os sinistros antigos puderem aguardar um processo agendado, a inferência em lote pode ser considerada para esse acúmulo. Compare as duas opções usando o mesmo número de documentos, os mesmos totais de tokens e os mesmos critérios de aceitação. Um preço menor para processamento em lote só é útil se o prazo de entrega atender às necessidades da operação de sinistros.
+
+O grupo de ciência de dados tem outra necessidade: quer inspecionar e testar um modelo aberto. O SageMaker JumpStart oferece um caminho para implantar um modelo selecionado em um endpoint do SageMaker AI. A equipe deve incluir as horas de funcionamento do endpoint na estimativa, pois pode haver cobranças enquanto ele está ocioso. O desligamento automático de endpoints de desenvolvimento reduz o tempo de execução sem uso, enquanto a disponibilidade de produção requer um projeto e uma análise de custos separados.
+
+Para o agente da central de serviços, Strands Agents pode definir a lógica do agente, e AgentCore pode executá-lo e operá-lo. O Gateway pode disponibilizar a API de chamados como ferramenta. A equipe da plataforma continua responsável pelas permissões, verificações de identidade e políticas de ações relacionadas à criação de chamados. Para analistas que precisam de um espaço de trabalho voltado aos negócios, Amazon Quick é mais adequado do que criar um agente personalizado apenas para oferecer acesso em linguagem natural.
+
+A revisão mensal deve acompanhar os tokens reais de entrada e saída, o volume de processamento em lote, as horas de endpoint e o tempo de resposta. Se o uso interativo se tornar constante, compare os gastos medidos no modo sob demanda com o compromisso de Provisioned Throughput necessário. Verifique a disponibilidade do modelo e o requisito de dados da seguradora na UE antes de escolher uma região ou um perfil de inferência entre regiões. A recomendação deve seguir o horário da carga de trabalho, as necessidades de controle e o uso medido, em vez de escolher um único serviço para todas as equipes.
+
+:::predict A equipe de sinistros pode esperar até a noite para processar o acúmulo, mas os novos sinistros precisam de uma resposta interativa e o volume mensal ainda é incerto. Quais opções de inferência atendem a essas duas cargas de trabalho?
+Use o modo sob demanda para novos sinistros e avalie a inferência em lote para o acúmulo, pois os resultados podem ser adiados nesse caso. Meça as duas opções com volumes reais de tokens e o prazo limite para o acúmulo. Não assuma um compromisso de Provisioned Throughput até que a demanda interativa seja constante o bastante para justificar o pagamento por hora da capacidade.
+:::
+```oca-lab
+{
+  "id": "aif23-service-cost-branch-001",
+  "type": "branch",
+  "title": "Relacionar o prazo da carga de trabalho ao custo do serviço",
+  "start": "claims-timing",
+  "nodes": {
+    "claims-timing": {
+      "prompt": "A seguradora tem novos sinistros interativos e um grande acúmulo que pode ser processado durante a noite. O volume mensal ainda não é previsível. Como o responsável pela plataforma deve iniciar a comparação de custos?",
+      "choices": [
+        {
+          "label": "Inicie as solicitações interativas no modo sob demanda e compare a inferência em lote para o acúmulo processado durante a noite.",
+          "verdict": "best",
+          "outcome": "Cada carga de trabalho é associada ao seu prazo de resposta enquanto o uso é medido.",
+          "explain": "O modo sob demanda evita um compromisso de capacidade, e o processamento em lote atende ao trabalho que pode esperar.",
+          "next": "endpoint-hours"
+        },
+        {
+          "label": "Compre Provisioned Throughput para as duas cargas de trabalho antes de medir a demanda.",
+          "verdict": "avoid",
+          "outcome": "A seguradora pode pagar por uma capacidade que a carga de trabalho imprevisível não utiliza.",
+          "explain": "É difícil justificar um compromisso fixo por hora antes que o volume se estabilize."
+        }
+      ]
+    },
+    "endpoint-hours": {
+      "prompt": "Cientistas de dados implantam um modelo aberto em um endpoint do SageMaker AI para fazer experimentos durante o dia. O endpoint permanece em execução durante a noite sem receber solicitações. O que deve constar na recomendação de custos?",
+      "choices": [
+        {
+          "label": "Inclua as horas de funcionamento do endpoint e defina um cronograma de desligamento aprovado para uso em desenvolvimento.",
+          "verdict": "best",
+          "outcome": "A estimativa considera o tempo de capacidade e elimina o tempo ocioso evitável.",
+          "explain": "As horas de funcionamento do endpoint fazem parte do custo mesmo quando nenhum experimento está em execução."
+        },
+        {
+          "label": "Conte apenas os tokens gerados enquanto um cientista estiver usando o modelo.",
+          "verdict": "avoid",
+          "outcome": "A estimativa não considera as cobranças pelo tempo ocioso do endpoint.",
+          "explain": "A capacidade de um endpoint auto-hospedado pode ser cobrada por hora de instância mesmo sem tráfego."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - **Comprar Provisioned Throughput para um piloto.** Compromissos servem para volume estável e comprovado; comece sob demanda.
 - **Usar chamadas em tempo real para grandes backlogs.** A inferência em lote é mais barata quando os resultados podem esperar.
 - **Deixar endpoints do SageMaker AI ligados.** Endpoints auto-hospedados são cobrados por hora mesmo sem tráfego.
 - **Presumir que todo modelo está em todas as Regiões.** Verifique a disponibilidade do modelo e a residência de dados antes de desenhar a solução.
 - **Esquecer a parte de segurança que cabe ao cliente.** A AWS protege a nuvem; você protege os seus dados, acessos e aplicação.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Associe uma necessidade ao Bedrock, SageMaker AI, JumpStart, AgentCore, Strands Agents, Amazon Quick ou Kiro.
 - Explique as vantagens dos serviços gerenciados de IA generativa: barreira menor, velocidade, eficiência, custo.
 - Descreva os benefícios de segurança, conformidade e responsabilidade compartilhada da infraestrutura da AWS.
 - Compare os custos de sob demanda, lote, Provisioned Throughput e modelos personalizados, e o efeito de latência, disponibilidade e Região.
+:::
 
 ## Resumo
 

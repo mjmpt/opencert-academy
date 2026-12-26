@@ -1,14 +1,51 @@
 ---
 id: aif-l-3.4b
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-3.4
 lang: fr
-title: "Évaluer les applications FM et les résultats métier : RAG, agents, workflows et métriques d'alignement"
-summary: "Comment évaluer une application FM complète (récupération et génération RAG, agents et workflows en plusieurs étapes), et comment démontrer qu'elle atteint les objectifs métier grâce au taux de réalisation des tâches, à la satisfaction des utilisateurs, au coût par interaction et à la productivité."
+title: 'Évaluer les applications FM et les résultats métier : RAG, agents, workflows et métriques d''alignement'
+summary: Comment évaluer une application FM complète (récupération et génération RAG, agents et workflows en plusieurs étapes), et comment démontrer
+  qu'elle atteint les objectifs métier grâce au taux de réalisation des tâches, à la satisfaction des utilisateurs, au coût par interaction et
+  à la productivité.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-kb.html
+  title: Evaluate RAG sources with Amazon Bedrock evaluations
+  checked: 2026-11-24
+  expect:
+  - retrieve only
+  - retrieve and generate
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html
+  title: AgentCore Evaluations (Amazon Bedrock AgentCore)
+  checked: 2026-11-24
+  expect:
+  - evaluations
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability.html
+  title: AgentCore Observability (Amazon Bedrock AgentCore)
+  checked: 2026-11-24
+  expect:
+  - observability
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html
+  title: AIF-C01 exam guide, Domain 3 (AWS)
+  checked: 2026-11-24
+  expect:
+  - task completion rate
+  - cost per interaction
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Un opérateur télécom a lancé il y a trois mois un assistant IA dans son application. Il répond aux questions à partir d'une base de connaissances et peut également agir : changer de forfait mobile, commander une carte SIM ou planifier l'intervention d'un technicien. Le modèle a obtenu de bons résultats lors des tests avant lancement. Aujourd'hui, le conseil d'administration demande un bilan trimestriel : "Est-ce que cela fonctionne, pour les clients et pour nous ?" La responsable produit numérique découvre que l'équipe n'a jamais mesuré que la qualité des réponses du modèle sur un jeu de test fixe. Personne n'a mesuré si les clients menaient réellement leurs tâches à bien, combien coûte chaque conversation ou quelle étape échoue en cas de problème.
+:::
 
 ## Ce qu'il faut savoir
 
@@ -101,20 +138,24 @@ Les interventions technicien échouent le plus souvent. Les traces montrent que 
 
 Le rapport tient en trois lignes : l'assistant accomplit trois tâches sur quatre sans humain, les clients l'évaluent positivement et il coûte environ un dixième de ce qu'auraient coûté les appels évités. Il mentionne également le seul flux faible et le correctif en cours.
 
-## Pièges courants
+:::predict Quel problème le responsable produit doit-il traiter en priorité après l’examen des résultats trimestriels de l’assistant ?
+Éléments : le taux de réussite des visites de techniciens est de 63 pour cent, inférieur à celui des changements de forfait, à 91 pour cent, et des commandes de carte SIM, à 88 pour cent ; les traces montrent que la réservation est tentée avant la vérification de la couverture, puis l’outil renvoie une erreur. Corrigez l’ordre du processus en vérifiant d’abord la couverture et définissez une réponse sûre lorsque l’adresse se trouve hors de la zone de service. Relancez ensuite l’évaluation par échantillonnage et comparez le taux de réussite des visites de techniciens, le taux de transfert, l’achèvement des tâches et le coût par interaction. Ne déduisez pas la réussite du seul score de qualité des réponses du modèle. Une trace peut révéler l’étape défaillante, tandis que les indicateurs opérationnels montrent si la modification a amélioré la tâche du client tout en respectant les objectifs de coût. Conservez le résultat initial comme référence et vérifiez que l’échantillon de suivi comprend des adresses couvertes et hors zone.
+:::
 
+:::warning Pièges courants
 - **Mesurer uniquement la qualité du modèle.** La récupération, les outils et la conception du workflow causent de nombreux échecs.
 - **Juger la RAG uniquement sur la réponse.** Si la récupération est mauvaise, une réponse fluide reste fausse. Mesurez la récupération séparément.
 - **Ignorer le coût par interaction.** Un assistant qui résout des tâches mais coûte plus cher qu'un agent humain ne répond pas à l'objectif.
 - **Absence de traces.** Sans traces par étape, vous ne pouvez pas voir où les agents échouent.
 - **Évaluation ponctuelle.** Le comportement en production dérive avec les nouveaux contenus, outils et utilisateurs ; planifiez des revues régulières.
+:::
 
-## Points clés de l'examen
-
+:::exam-lens Points clés de l'examen
 - Expliquer comment évaluer la RAG (récupération et génération), les agents (réussite des tâches, utilisation des outils, sécurité) et les workflows (par étape et de bout en bout).
 - Reconnaître les types d'évaluation RAG dans Bedrock : retrieve only et retrieve and generate.
 - Déterminer si un FM atteint ses objectifs métier via la productivité, l'engagement et l'ingénierie des tâches.
 - Utiliser les métriques d'alignement : taux de réalisation des tâches, satisfaction utilisateur et coût par interaction.
+:::
 
 ## Résumé
 

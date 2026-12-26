@@ -1,14 +1,57 @@
 ---
 id: aif-l-1.3b
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-1.3
 lang: es
-title: "MLOps, métricas de modelo y métricas de negocio"
-summary: "Las prácticas de MLOps que hacen el ML repetible y listo para producción, cómo leer exactitud, precisión, recall y F1, y las métricas de negocio que muestran si un modelo merece seguir funcionando."
+title: MLOps, métricas de modelo y métricas de negocio
+summary: Las prácticas de MLOps que hacen el ML repetible y listo para producción, cómo leer exactitud, precisión, recall y F1, y las métricas
+  de negocio que muestran si un modelo merece seguir funcionando.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/mlops.html
+  title: MLOps (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - mlops
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html
+  title: Data and model quality monitoring with Amazon SageMaker Model Monitor
+  checked: 2026-11-24
+  expect:
+  - model monitor
+  - data quality
+  - model quality
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines.html
+  title: Amazon SageMaker Pipelines
+  checked: 2026-11-24
+  expect:
+  - pipelines
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html
+  title: Model Registry (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - model registry
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html
+  title: Metrics and validation (Amazon SageMaker Autopilot)
+  checked: 2026-11-24
+  expect:
+  - precision
+  - recall
+  - harmonic mean
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un grupo hospitalario tiene en funcionamiento un modelo que predice qué pacientes no acudirán a su cita ambulatoria, para que el personal los llame el día anterior. Al principio funcionó bien. Seis meses después, los responsables de las clínicas se quejan: las listas de llamadas están llenas de personas que acuden de todos modos, y muchas de las ausencias nunca fueron llamadas. El científico de datos que construyó el modelo se ha ido, el cuaderno de entrenamiento ya no se ejecuta y nadie sabe qué versión está en producción. El nuevo líder de ML recibe el ticket de incidencia y dos objetivos: hacer el proceso repetible y demostrar con números si el modelo sigue valiendo la pena.
+:::
 
 ## Lo que necesita saber
 ### Qué es MLOps
@@ -106,20 +149,32 @@ El modelo sigue pagándose solo, pero la mitad de bien que en el lanzamiento.
 
 El líder de ML reconstruye el proceso como un flujo de SageMaker Pipelines: extraer los últimos 18 meses de citas, preparar las características, entrenar, evaluar con el mes más reciente y registrar el modelo en Model Registry solo si el recall es de al menos 0,65 y la precisión de al menos 0,35. Un gerente aprueba la nueva versión antes del despliegue. Model Monitor se ejecuta sobre los datos de entrada diarios con alertas de deriva, y el flujo se vuelve a ejecutar cada trimestre. Cada versión tiene ahora registrados sus datos, código, métricas y aprobador.
 
-## Errores comunes
+### Ejemplo resuelto: interpretar el cambio de métricas según los costos de la clínica
 
+La tabla de 12 000 citas aporta más evidencias útiles que la exactitud por sí sola. La distribución de clases está desequilibrada, así que un modelo puede predecir correctamente muchas asistencias y aun así pasar por alto una gran proporción de las ausencias. Una precisión de 0.27 significa que solo se predijo correctamente a una minoría de los pacientes contactados; una exhaustividad de 0.45 significa que no se identificó a más de la mitad de las ausencias reales. La caída respecto de los valores iniciales debe motivar una revisión de los cambios en los datos de entrada, el etiquetado de resultados y el umbral operativo, pero no demuestra una causa única. Las consultas vespertinas y los recordatorios son cambios plausibles que conviene investigar, porque pueden modificar los patrones de entrada o la relación entre las características y la asistencia. Compara la población actual con la referencia de entrenamiento y verifica la calidad de los datos antes de interpretar una señal de deriva. Después, evalúa si un modelo candidato reentrenado mejora el equilibrio entre las ausencias no detectadas y las llamadas innecesarias con un conjunto de validación apropiado. También se debe revisar el cálculo de negocio: una estimación de citas evitadas no demuestra por sí sola que las llamadas hayan producido ese resultado. Haz seguimiento de los resultados operativos reales junto con las métricas y los costos del modelo. Mantén visible la versión implementada y su aprobación para que el personal sepa qué puntuaciones guiaron su trabajo.
+
+### Nota de revisión: presenta las medidas del negocio junto a las puntuaciones del modelo
+
+Antes de implementar un reemplazo, compara la cantidad prevista de llamadas del personal con la capacidad de la clínica y confirma que la lista de predicciones llegue a tiempo al equipo adecuado. Documenta el equilibrio aceptado entre las ausencias no detectadas y las llamadas innecesarias, y vuelve a revisarlo cuando cambie el umbral. Una comparación con versiones registradas permite interpretar resultados posteriores, en lugar de convertir un cambio de métricas en un reemplazo inexplicado del modelo.
+
+:::predict El modelo de ausencias ahora tiene exactitud de 0.82, precisión de 0.27 y exhaustividad de 0.45, cifras inferiores a las iniciales. También cambiaron las consultas vespertinas y los recordatorios. ¿Qué debería investigar la persona responsable de aprendizaje automático?
+Trata la caída como un problema de calidad en producción, pese a la cifra de exactitud. Compara los datos de entrada y los resultados actuales con la referencia para detectar cambios en los datos o en el concepto; verifica las etiquetas y el comportamiento del umbral. Después, evalúa un modelo candidato con datos reservados y compara el costo de las llamadas del personal y los resultados de las citas antes de aprobar su promoción.
+:::
+
+:::warning Errores comunes
 - **Mirar solo la exactitud.** Con datos desbalanceados, la exactitud oculta el fallo. Siga la precisión, el recall y la F1.
 - **Confundir precisión con recall.** La precisión pregunta "de mis alertas, ¿cuántas acertaron?". El recall pregunta "de los casos reales, ¿cuántos detecté?".
 - **No controlar las versiones de los modelos.** Sin un registro no puede saber qué modelo está activo ni volver atrás.
 - **Reentrenar a mano cuando alguien se acuerda.** Usa un flujo con programación o con un disparador de deriva.
 - **Ignorar las métricas de negocio.** Un modelo con buena F1 puede tener un ROI negativo si ejecutarlo cuesta más de lo que ahorra.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Describir las prácticas de MLOps: experimentación, repetibilidad, escalabilidad, deuda técnica, preparación para producción, monitorización y reentrenamiento.
 - Nombrar SageMaker Pipelines, Model Registry y Model Monitor y lo que hace cada uno.
 - Calcular e interpretar exactitud, precisión, recall y F1, y elegir cuál importa más en un escenario.
 - Elegir métricas de negocio como costo por usuario, costo de desarrollo, opinión de los clientes y ROI para juzgar un modelo.
+:::
 
 ## Resumen
 

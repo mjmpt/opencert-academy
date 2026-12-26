@@ -1,14 +1,70 @@
 ---
 id: aif-l-2.3
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-2.3
 lang: fr
-title: "Services et infrastructure AWS pour créer des applications GenAI, et leurs compromis de coût"
-summary: "Quel service AWS convient à quel besoin GenAI (Bedrock, SageMaker AI, JumpStart, AgentCore, Strands Agents, Amazon Quick, Kiro), pourquoi les services gérés aident, et comment la tarification à la demande, par lots, Provisioned Throughput, les Régions et les modèles personnalisés modifient le coût."
+title: Services et infrastructure AWS pour créer des applications GenAI, et leurs compromis de coût
+summary: Quel service AWS convient à quel besoin GenAI (Bedrock, SageMaker AI, JumpStart, AgentCore, Strands Agents, Amazon Quick, Kiro), pourquoi
+  les services gérés aident, et comment la tarification à la demande, par lots, Provisioned Throughput, les Régions et les modèles personnalisés
+  modifient le coût.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+  title: What is Amazon Bedrock?
+  checked: 2026-11-24
+  expect:
+  - amazon bedrock
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html
+  title: SageMaker JumpStart (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - jumpstart
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html
+  title: What is Amazon Bedrock AgentCore?
+  checked: 2026-11-24
+  expect:
+  - agentcore
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
+  title: Provisioned Throughput (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - provisioned throughput
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html
+  title: Batch inference (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - batch inference
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html
+  title: Cross-Region inference (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - cross-region inference
+- url: https://aws.amazon.com/bedrock/pricing/
+  title: Amazon Bedrock pricing
+  checked: 2026-11-24
+  expect:
+  - input tokens
+  - provisioned throughput
+- url: https://aws.amazon.com/compliance/shared-responsibility-model/
+  title: Shared Responsibility Model (AWS)
+  checked: 2026-11-24
+  expect:
+  - shared responsibility
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Un assureur de taille moyenne a approuvé quatre idées GenAI et dispose d'une petite équipe plateforme. Les sinistres veulent un outil de synthèse de documents. L'équipe de data science veut expérimenter avec un modèle à poids ouverts (open-weights) qu'elle peut inspecter. L'informatique veut un agent interne qui crée des tickets de support. Les analystes métier veulent poser des questions sur leurs données en langage courant. Le responsable plateforme doit recommander quels services AWS utiliser, et le partenaire financier demande un modèle de coûts avant toute mise en production : « Que payons-nous, quand, et qu'advient-il de la facture si l'usage double ? »
+:::
 
 ## Ce qu'il faut savoir
 
@@ -88,20 +144,79 @@ Le coût à la demande croît en ligne droite avec les jetons. Provisioned Throu
 
 L'assureur doit conserver les données de sinistres dans l'UE. L'équipe sélectionne une Région de l'UE où le modèle choisi est disponible et, si elle utilise l'inférence inter-Régions, un profil géographique UE afin que les requêtes restent à l'intérieur des Régions de l'UE.
 
-## Pièges courants
+### Exemple détaillé : acheminer chaque charge de travail et comparer son coût
 
+Si le volume des sinistres est incertain, l’assureur devrait commencer par utiliser Amazon Bedrock à la demande pour résumer les déclarations. Cela évite de payer une capacité provisionnée pendant que l’équipe mesure encore la taille des demandes et la qualité des résultats. Si les anciens dossiers peuvent attendre un traitement planifié, l’inférence par lots peut convenir à ce retard de traitement. Comparer les deux options avec le même nombre de documents, le même total de tokens et les mêmes contrôles d’acceptation. Le tarif inférieur des lots n’est avantageux que si le délai de livraison répond aux besoins des opérations de gestion des sinistres.
+
+Le groupe de science des données a un autre besoin : examiner et expérimenter un modèle ouvert. SageMaker JumpStart permet de déployer un modèle choisi sur un point de terminaison SageMaker AI. L’équipe devrait inclure les heures de fonctionnement du point de terminaison dans l’estimation, car il peut occasionner des frais lorsqu’il est inactif. L’arrêt automatique des points de terminaison de développement réduit le temps de fonctionnement inutilisé, tandis que la disponibilité en production nécessite une conception et une analyse des coûts distinctes.
+
+Pour l’agent du centre de services, Strands Agents peut définir la logique de l’agent et AgentCore peut l’exécuter et l’exploiter. Gateway peut exposer l’API des tickets en tant qu’outil. L’équipe de la plateforme reste responsable des autorisations, des contrôles d’identité et des règles d’action pour la création de tickets. Pour les analystes qui ont besoin d’un espace de travail destiné aux activités métier, Amazon Quick convient mieux que la création d’un agent personnalisé uniquement pour offrir un accès en langage naturel.
+
+L’examen mensuel devrait suivre les nombres réels de tokens en entrée et en sortie, le volume de traitement par lots, les heures de fonctionnement des points de terminaison et le temps de réponse. Si l’utilisation interactive devient régulière, comparer les dépenses mesurées à la demande avec l’engagement Provisioned Throughput nécessaire. Vérifier la disponibilité du modèle et l’exigence de l’assureur concernant les données dans l’UE avant de choisir une Region ou un profil d’inférence interrégional. La recommandation dépend du calendrier de la charge de travail, des besoins de contrôle et de l’utilisation mesurée, plutôt que du choix d’un seul service pour toutes les équipes.
+
+:::predict L’équipe des sinistres peut attendre la nuit pour traiter un arriéré, mais les nouveaux dossiers nécessitent une réponse interactive et le volume mensuel reste incertain. Quelles options d’inférence conviennent à ces deux charges de travail ?
+Utiliser le mode à la demande pour les nouveaux dossiers et évaluer l’inférence par lots pour l’arriéré, puisque les résultats peuvent attendre. Mesurer les deux options avec les volumes réels de tokens et l’échéance de traitement de l’arriéré. Ne pas s’engager dans Provisioned Throughput avant que la demande interactive soit assez régulière pour justifier le paiement horaire de la capacité.
+:::
+```oca-lab
+{
+  "id": "aif23-service-cost-branch-001",
+  "type": "branch",
+  "title": "Adapter le coût du service au calendrier de la charge de travail",
+  "start": "claims-timing",
+  "nodes": {
+    "claims-timing": {
+      "prompt": "L’assureur traite de nouveaux sinistres de façon interactive et dispose d’un important arriéré qui peut être traité pendant la nuit. Le volume mensuel n’est pas encore prévisible. Comment le responsable de la plateforme devrait-il commencer la comparaison des coûts ?",
+      "choices": [
+        {
+          "label": "Lancer les demandes interactives à la demande et comparer l’inférence par lots pour l’arriéré traité pendant la nuit.",
+          "verdict": "best",
+          "outcome": "Chaque charge de travail est associée à son délai de réponse pendant que l’utilisation est mesurée.",
+          "explain": "Le mode à la demande évite un engagement de capacité, et le traitement par lots convient aux tâches qui peuvent attendre.",
+          "next": "endpoint-hours"
+        },
+        {
+          "label": "Acheter Provisioned Throughput pour les deux charges de travail avant de mesurer la demande.",
+          "verdict": "avoid",
+          "outcome": "L’assureur risque de payer une capacité que la charge de travail incertaine n’utilisera pas.",
+          "explain": "Il est difficile de justifier un engagement horaire fixe avant que le volume soit régulier."
+        }
+      ]
+    },
+    "endpoint-hours": {
+      "prompt": "Des scientifiques des données déploient un modèle ouvert sur un point de terminaison SageMaker AI pour des expérimentations en journée. Le point de terminaison reste actif toute la nuit sans recevoir de demandes. Que faut-il inclure dans la recommandation de coût ?",
+      "choices": [
+        {
+          "label": "Inclure les heures de fonctionnement du point de terminaison et définir un calendrier d’arrêt approuvé pour l’utilisation en développement.",
+          "verdict": "best",
+          "outcome": "L’estimation tient compte de la durée d’utilisation de la capacité et élimine les périodes d’inactivité évitables.",
+          "explain": "Les heures de fonctionnement du point de terminaison font partie du coût, même lorsqu’aucune expérimentation n’est en cours."
+        },
+        {
+          "label": "Ne compter que les tokens générés pendant l’utilisation du modèle par un scientifique.",
+          "verdict": "avoid",
+          "outcome": "L’estimation omet les frais liés au temps d’inactivité du point de terminaison.",
+          "explain": "La capacité d’un point de terminaison autogéré peut être facturée à l’heure par instance, même sans trafic."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Pièges courants
 - **Acheter du Provisioned Throughput pour un pilote.** Les engagements conviennent à un volume régulier et prouvé ; commencez à la demande.
 - **Utiliser des appels en temps réel pour de gros arriérés.** L'inférence par lots est moins chère lorsque les résultats peuvent attendre.
 - **Laisser tourner des points de terminaison SageMaker AI.** Les points de terminaison auto-hébergés facturent à l'heure même sans trafic.
 - **Supposer que chaque modèle existe dans chaque Région.** Vérifiez la disponibilité du modèle et la résidence des données avant de concevoir.
 - **Oublier la part de sécurité du client.** AWS sécurise le cloud ; vous sécurisez vos données, vos accès et votre application.
+:::
 
-## Points clés de l'examen
-
+:::exam-lens Points clés de l'examen
 - Associer un besoin à Bedrock, SageMaker AI, JumpStart, AgentCore, Strands Agents, Amazon Quick ou Kiro.
 - Expliquer les avantages des services GenAI gérés : barrière réduite, rapidité, efficacité, coût.
 - Décrire les bénéfices de l'infrastructure AWS en matière de sécurité, conformité et responsabilité partagée.
 - Comparer les coûts à la demande, par lots, Provisioned Throughput et de modèles personnalisés, ainsi que l'effet de la latence, de la disponibilité et de la Région.
+:::
 
 ## Résumé
 

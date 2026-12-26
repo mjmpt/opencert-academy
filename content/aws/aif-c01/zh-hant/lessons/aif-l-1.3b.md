@@ -1,14 +1,56 @@
 ---
 id: aif-l-1.3b
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-1.3
 lang: zh-hant
-title: "MLOps、模型指標與業務指標"
-summary: "讓 ML 可重複執行並能上線營運的 MLOps 做法，如何解讀準確率、精確率、召回率與 F1，以及能判斷模型是否值得運行的業務指標。"
+title: MLOps、模型指標與業務指標
+summary: 讓 ML 可重複執行並能上線營運的 MLOps 做法，如何解讀準確率、精確率、召回率與 F1，以及能判斷模型是否值得運行的業務指標。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/mlops.html
+  title: MLOps (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - mlops
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html
+  title: Data and model quality monitoring with Amazon SageMaker Model Monitor
+  checked: 2026-11-24
+  expect:
+  - model monitor
+  - data quality
+  - model quality
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines.html
+  title: Amazon SageMaker Pipelines
+  checked: 2026-11-24
+  expect:
+  - pipelines
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html
+  title: Model Registry (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - model registry
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html
+  title: Metrics and validation (Amazon SageMaker Autopilot)
+  checked: 2026-11-24
+  expect:
+  - precision
+  - recall
+  - harmonic mean
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 情境
-
+:::brief 情境
 一個醫療集團運行著一個模型，用來預測哪些病患會錯過門診預約，讓工作人員能在前一天打電話提醒他們。模型剛上線時運作得很好。六個月後，診所主管抱怨：通話名單上塞滿了仍然會來看診的人，而許多爽約的病患從來沒有被打過電話。建置這個模型的資料科學家已經離職，訓練用的筆記本再也無法執行，也沒有人知道正式環境中跑的是哪一個版本。新任 ML 負責人接到這張事件工單，帶著兩個目標：讓流程可以重複執行，並用數字證明這個模型是否仍然值得運行。
+:::
 
 ## 核心知識
 
@@ -107,20 +149,32 @@ F1        = 2 x 0.27 x 0.45 / (0.27+0.45) = 0.34
 
 ML 負責人把流程重建為一條 SageMaker Pipelines 管線：拉取過去 18 個月的預約資料，準備特徵，訓練，在最近一個月上評估，並且只有在召回率至少為 0.65、精確率至少為 0.35 時，才把模型註冊到 Model Registry。部署前由一位主管核准新版本。Model Monitor 每天對輸入資料執行並在出現漂移時發出警示，管線則每季重新執行一次。現在每個版本的資料、程式碼、指標與核准人都有紀錄。
 
-## 常見誤區
+### 範例解析：依診所成本解讀指標變化
 
+12,000 筆預約資料表比單看準確率更有參考價值。類別分布不平衡，因此模型即使能正確預測許多會出席的患者，仍可能漏掉大量未出席者。精確率 0.27 代表被模型判斷正確的致電對象只占少數；召回率 0.45 代表實際未出席者中，超過一半未被辨識出來。指標低於上線時的數值，應觸發對輸入變化、結果標註與作業門檻的檢查，但不能據此斷定單一原因。晚間門診與提醒方式都是值得調查的變化，因為它們可能改變輸入模式，或改變特徵與出席情況之間的關係。解讀資料漂移訊號前，先將線上服務族群與訓練基準比較並檢查資料品質。接著，在適當的驗證資料上評估重新訓練的候選模型，確認它是否改善漏掉未出席者與不必要致電之間的取捨。業務計算也值得檢查：估計避免的預約未出席，不會自動構成致電帶來成效的因果證據。除了模型指標與成本，也要追蹤實際營運結果，並清楚標示已部署版本與核准資訊，讓員工知道工作依據的是哪些評分。
+
+### 審查備註：將業務指標與模型評分一併檢視
+
+新版本上線前，先比較預期的員工致電量與診所接待能力，並確認預測清單能及時送達正確團隊。記錄可接受的未出席漏判與不必要致電之間的取捨，並在門檻變更後重新檢視。具版本紀錄的比較能讓後續結果易於解讀，避免指標變化導致模型更換卻沒有說明。
+
+:::predict 未出席預測模型目前準確率為 0.82、精確率為 0.27、召回率為 0.45，均低於上線時的數值；同時晚間門診與提醒方式已有變更。ML 負責人應調查什麼？
+即使準確率看似不錯，仍應將下降視為正式營運品質問題。將線上輸入與結果和基準比較，以檢查資料漂移或概念漂移，確認標籤與門檻行為，再於保留資料上評估候選模型，並在核准升版前比較員工致電成本與預約結果。
+:::
+
+:::warning 常見誤區
 - **只看準確率。** 在不平衡的資料上，準確率會掩蓋失敗。應追蹤精確率、召回率與 F1。
 - **混淆精確率與召回率。** 精確率問的是「我的警示中，有多少是正確的？」召回率問的是「真正的案例中，我抓到了多少？」
 - **模型沒有版本控管。** 沒有註冊表，您就無法分辨哪個模型正在上線，也無法回滾。
 - **想到才手動重新訓練。** 應使用帶有排程或漂移觸發條件的管線。
 - **忽略業務指標。** 如果運行模型的成本高於它所節省的金額，即使 F1 很好，模型的 ROI 仍可能是負的。
+:::
 
-## 考試重點
-
+:::exam-lens 考試重點
 - 描述 MLOps 的做法：實驗管理、可重複性、可擴展性、技術債、正式環境就緒、監控與重新訓練。
 - 說出 SageMaker Pipelines、Model Registry 與 Model Monitor，以及各自的功能。
 - 計算並解讀準確率、精確率、召回率與 F1，並在某個情境中選出最重要的指標。
 - 挑選每位使用者成本、開發成本、客戶回饋與 ROI 等業務指標，用來判斷模型的價值。
+:::
 
 ## 總結
 

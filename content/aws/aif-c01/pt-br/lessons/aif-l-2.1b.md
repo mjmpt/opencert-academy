@@ -1,14 +1,63 @@
 ---
 id: aif-l-2.1b
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-2.1
 lang: pt-br
-title: "Conceitos de IA agêntica: ferramentas, MCP, memória, padrões multiagente e orquestração"
-summary: "O que torna um sistema agêntico, como os agentes usam ferramentas e o Model Context Protocol, como funciona a memória e os padrões comuns de multiagentes e de fluxo de trabalho na AWS."
+title: 'Conceitos de IA agêntica: ferramentas, MCP, memória, padrões multiagente e orquestração'
+summary: O que torna um sistema agêntico, como os agentes usam ferramentas e o Model Context Protocol, como funciona a memória e os padrões comuns
+  de multiagentes e de fluxo de trabalho na AWS.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html
+  title: AIF-C01 exam guide, Domain 2 (AWS)
+  checked: 2026-11-24
+  expect:
+  - model context protocol
+  - multi-agent
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html
+  title: What is Amazon Bedrock AgentCore?
+  checked: 2026-11-24
+  expect:
+  - agentcore
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html
+  title: Add memory to your Amazon Bedrock AgentCore agent
+  checked: 2026-11-24
+  expect:
+  - short-term memory
+  - long-term memory
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html
+  title: Amazon Bedrock AgentCore Gateway
+  checked: 2026-11-24
+  expect:
+  - gateway
+  - model context protocol
+- url: https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/strands-agents.html
+  title: Strands Agents (AWS Prescriptive Guidance)
+  checked: 2026-11-24
+  expect:
+  - strands agents
+  - model-driven
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents-multi-agent-collaboration.html
+  title: Multi-agent collaboration (Amazon Bedrock Agents)
+  checked: 2026-11-24
+  expect:
+  - supervisor agent
+  - collaborator agent
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 O chatbot de atendimento de uma empresa de viagens responde bem às perguntas, mas toda alteração em uma reserva ainda precisa de um atendente humano. O dono do produto quer um assistente que consiga consultar uma reserva, verificar a disponibilidade de assentos, remarcar um voo, aplicar a diferença de tarifa e enviar por e-mail o novo itinerário, tudo dentro de uma única conversa. O responsável por segurança está preocupado: "Se ele pode remarcar voos, o que impede que remarque o voo errado, ou todos?" A equipe de arquitetura precisa explicar como funciona a IA agêntica, quais partes ela exige e como os serviços da AWS se encaixam, antes de qualquer construção começar.
+:::
 
 ## O que você precisa saber
 
@@ -109,21 +158,70 @@ supervisor -> comms_agent: send_email(novo itinerário) -> OK
 
 O agente só pode chamar as ferramentas que recebe. Essas ferramentas são restritas às reservas do cliente autenticado, as alterações exigem confirmação, e uma política fora do modelo bloqueia qualquer outra coisa. Cada chamada é rastreada. O modelo raciocina, mas controles determinísticos decidem o que ele tem permissão de fazer.
 
-## Armadilhas comuns
+:::predict O assistente de remarcação encontrou dois voos no sábado e uma diferença de tarifa, mas o cliente ainda não escolheu um voo nem aprovou a cobrança. O que o agente deve fazer em seguida?
+Ele deve apresentar as opções e o valor, depois aguardar a confirmação explícita antes de acionar qualquer ferramenta de alteração ou pagamento. O acesso às ferramentas deve continuar restrito à reserva do cliente conectado, com políticas e rastreamento aplicados fora do modelo. Um plano bem formulado não significa autorização do cliente.
+:::
+```oca-lab
+{
+  "id": "aif21b-rebooking-approval-001",
+  "type": "branch",
+  "title": "Controlar a alteração de uma reserva",
+  "start": "review-options",
+  "nodes": {
+    "review-options": {
+      "prompt": "O cliente pede para mudar o voo de sexta-feira. A consulta da reserva retorna dois assentos disponíveis no sábado e valores diferentes de tarifa. O que o assistente deve fazer antes de alterar a reserva?",
+      "choices": [
+        {
+          "label": "Escolha o voo mais cedo e envie a alteração da reserva agora.",
+          "verdict": "avoid",
+          "outcome": "O assistente altera uma reserva sem a aprovação do cliente.",
+          "explain": "O modelo não deve interpretar um pedido geral como aprovação de um voo e uma tarifa específicos."
+        },
+        {
+          "label": "Mostre os dois voos disponíveis e as diferenças de tarifa, depois peça ao cliente que escolha.",
+          "verdict": "best",
+          "outcome": "O cliente recebe os dados necessários para fazer uma escolha consciente.",
+          "explain": "Uma busca somente para leitura pode orientar a próxima etapa sem alterar a reserva.",
+          "next": "confirm-change"
+        }
+      ]
+    },
+    "confirm-change": {
+      "prompt": "O cliente escolhe o voo das 10:15, mas ainda não aprovou a diferença de tarifa informada. O que deve acontecer antes de as ferramentas de pagamento e reserva serem executadas?",
+      "choices": [
+        {
+          "label": "Trate a escolha do voo como autorização para cobrar a diferença de tarifa.",
+          "verdict": "avoid",
+          "outcome": "Uma cobrança poderia ser feita sem aprovação explícita do valor.",
+          "explain": "Escolher um voo não confirma a etapa separada de pagamento."
+        },
+        {
+          "label": "Informe o valor exato da diferença de tarifa e aguarde a confirmação explícita antes de qualquer alteração ou cobrança.",
+          "verdict": "best",
+          "outcome": "O valor autorizado e a alteração da reserva podem ser verificados antes da execução.",
+          "explain": "A confirmação condiciona o uso das ferramentas que causam alterações, enquanto as políticas continuam limitando a reserva e a cobrança."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Armadilhas comuns
 - **Dar ferramentas amplas a um agente "por precaução".** Cada ferramenta é uma superfície de ataque. Dê o conjunto mínimo, restrito ao usuário.
 - **Confiar só no prompt para a segurança.** Instruções podem ser ignoradas ou manipuladas. Imponha limites no código e em uma política fora do modelo.
 - **Tratar o MCP como um modelo.** O MCP é um protocolo para conectar agentes a ferramentas e dados, não um modelo de IA.
 - **Guardar tudo na memória de longo prazo.** Mantenha apenas o que ajuda o usuário, com consentimento e limites de retenção.
 - **Montar uma equipe grande de multiagentes para uma tarefa simples.** Cada transferência acrescenta tokens, latência e pontos de falha.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Explique o ciclo do agente: planejar, chamar ferramentas, observar e repetir.
 - Descreva o MCP e seu papel na conexão de agentes a sistemas externos.
 - Compare memória de curto e de longo prazo para agentes.
 - Reconheça os padrões multiagente (supervisor, fluxo de trabalho, enxame) e quando usá-los.
 - Identifique o AgentCore, o Strands Agents e seus papéis na construção de agentes na AWS.
+:::
 
 ## Resumo
 

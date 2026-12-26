@@ -1,14 +1,71 @@
 ---
 id: aif-l-1.2b
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-1.2
 lang: zh-hant
-title: "AWS 代管式 AI 服務，以及何時選擇傳統 ML 或基礎模型"
-summary: "Amazon Comprehend、Transcribe、Translate、Polly、Lex、Rekognition、Textract、Personalize 與 SageMaker AI 各自的功能，以及法規、可解釋性與營運如何決定採用傳統 ML 還是 FM。"
+title: AWS 代管式 AI 服務，以及何時選擇傳統 ML 或基礎模型
+summary: Amazon Comprehend、Transcribe、Translate、Polly、Lex、Rekognition、Textract、Personalize 與 SageMaker AI 各自的功能，以及法規、可解釋性與營運如何決定採用傳統 ML 還是 FM。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html
+  title: What is Amazon Comprehend?
+  checked: 2026-11-24
+  expect:
+  - comprehend
+  - natural language
+- url: https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html
+  title: What is Amazon Transcribe?
+  checked: 2026-11-24
+  expect:
+  - transcribe
+  - speech
+- url: https://docs.aws.amazon.com/translate/latest/dg/what-is.html
+  title: What is Amazon Translate?
+  checked: 2026-11-24
+  expect:
+  - translate
+- url: https://docs.aws.amazon.com/polly/latest/dg/what-is.html
+  title: What is Amazon Polly?
+  checked: 2026-11-24
+  expect:
+  - polly
+  - speech
+- url: https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html
+  title: What is Amazon Lex V2?
+  checked: 2026-11-24
+  expect:
+  - lex
+  - conversational
+- url: https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html
+  title: What is Amazon Rekognition?
+  checked: 2026-11-24
+  expect:
+  - rekognition
+- url: https://docs.aws.amazon.com/textract/latest/dg/what-is.html
+  title: What is Amazon Textract?
+  checked: 2026-11-24
+  expect:
+  - textract
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html
+  title: What is Amazon SageMaker AI?
+  checked: 2026-11-24
+  expect:
+  - sagemaker
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 情境
-
+:::brief 情境
 一家保險公司的客服中心想要現代化。專案說明列出六項需求：把每一通錄音通話轉成文字，偵測客戶是否生氣，翻譯以葡萄牙文或波蘭文寫來的信件，讀取以掃描 PDF 形式送來的理賠表單，提供能透過電話受理首次出險通報的語音機器人，以及為每件理賠評估詐欺風險分數。資訊長底下的團隊人手不多，也沒有資料科學家。她在架構審查會議中提出問題：「這些需求中，哪些可以直接購買現成的 AWS 服務，哪些需要自訂模型，而基礎模型又在哪裡有意義？」
+:::
 
 ## 核心知識
 
@@ -83,20 +140,32 @@ AWS 提供的 AI 服務已內建 AWS 預先訓練好的模型。您把資料送�
 
 法遵人員要求，每一件被拒絕或被升級處理的理賠，都必須能向客戶與監管機關說明。在 SageMaker AI 中以已標記理賠資料訓練的梯度提升樹模型，能給出穩定的分數，能以特徵歸因來解釋，而且每次呼叫的成本只是幾分之一美分。FM 雖然也可以被提示「評估詐欺風險」，但它的答案會因每次執行而不同，難以解釋，而且每年一百萬件理賠的成本會高得多。
 
-## 常見誤區
+### 範例解析：劃分 API 與客製化工作的界線
 
+針對客服中心，列出每通電話所需的輸出，並確認它是標準功能還是業務專屬的預測。由於所需任務普遍常見，且團隊建立模型的能力有限，語音轉文字、情緒分析、翻譯與文件文字擷取可評估採用代管 API。語音機器人不只是語音轉文字端點：它必須整合語音輸入、對話回覆，以及任何獲准的動作流程，因此架構審查應確認哪些部分已有可用服務，以及基礎模型在哪些環節有用。詐欺評分則不同，公司需要根據自身已標註的理賠結果，學得風險估計；通用生成式模型無法取代這項任務定義。對每項服務，請說明哪些資料會離開應用程式、哪些結果會被儲存，以及由誰處理不確定或後果重大的結果。估算呼叫量與成本，再用具代表性的樣本測試，之後才承諾正式營運。代管服務能減少基礎架構工作，但不會免除隱私、品質檢查、例外處理，或判斷輸出是否適用於理賠決策的責任。
+
+### 審查備註：保護流程各環節的界線
+
+在將樣本語言與文件送往任何服務前先行檢查，並依儲存輸出的敏感程度限制存取權。將原始檔案參照與擷取文字一併保留，讓審查人員能追查錯誤來源。定義服務逾時時的重試行為，並避免工作流程重試時儲存重複結果。對語音機器人，應將口頭回答與變更理賠紀錄等動作分開；授權與確認必須納入應用程式流程。這些檢查能讓小型團隊使用代管功能，同時繼續負責資料與業務決策。
+
+:::predict 保險公司想要語音轉文字、情緒分析、翻譯、掃描表單擷取、語音機器人與詐欺評分，但沒有資料科學團隊；架構審查應如何區分？
+常見的語音轉文字、情緒分析、翻譯與文件擷取任務可評估採用代管 API；對話式語音機器人體驗可評估採用基礎模型，並明確控制其動作。若有已標註結果且驗證結果支持，應將理賠詐欺評分視為客製化監督式 ML 問題，而非通用文字生成。
+:::
+
+:::warning 常見誤區
 - **為已經解決的問題訓練自訂模型。** 語音轉文字、翻譯與 OCR 早已有代管式服務。先從這些服務開始。
 - **混淆 Polly 與 Transcribe。** Transcribe 把語音轉成文字，Polly 把文字轉成語音。
 - **混淆 Textract 與 Rekognition。** Textract 讀取文件、表單與表格；Rekognition 分析圖像與影片中的物件、人臉與場景。
 - **把 FM 用於受監管的評分。** 結果不確定且難以解釋的輸出，不適合用在結構化資料上需要稽核的決策。
 - **忘記機器人可以使用 Lex。** Lex 提供意圖、槽位與對話管理，是對話式介面的代管式服務。
+:::
 
-## 考試重點
-
+:::exam-lens 考試重點
 - 把業務需求對應到 Comprehend、Transcribe、Translate、Polly、Lex、Rekognition、Textract、Personalize 或 SageMaker AI。
 - 說明代管式 AI 服務已經預先訓練，不需要 ML 專業，而 SageMaker AI 用於自訂模型。
 - 依據法規、可解釋性與營運限制，在傳統 ML 與 FM 之間做選擇。
 - 辨識組合式管線，例如先 Transcribe 再 Comprehend。
+:::
 
 ## 總結
 

@@ -1,14 +1,54 @@
 ---
 id: aif-l-1.1
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-1.1
 lang: pt-br
-title: "IA, ML, deep learning, IA generativa e IA agêntica: os termos centrais"
-summary: "Como os principais termos de IA se encaixam, o que são modelos, algoritmos, treinamento e inferência, os tipos de dados e de aprendizado e as quatro formas de executar inferência na AWS."
+title: 'IA, ML, deep learning, IA generativa e IA agêntica: os termos centrais'
+summary: Como os principais termos de IA se encaixam, o que são modelos, algoritmos, treinamento e inferência, os tipos de dados e de aprendizado
+  e as quatro formas de executar inferência na AWS.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html
+  title: AIF-C01 exam guide, Domain 1 (AWS)
+  checked: 2026-11-24
+  expect:
+  - agentic ai
+  - batch, real-time, asynchronous, serverless
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model.html
+  title: Deploy models for inference (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - inference
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html
+  title: Asynchronous inference (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - asynchronous inference
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html
+  title: Serverless Inference (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - serverless inference
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/batch-transform.html
+  title: Batch transform (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - batch transform
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 A diretora de operações de um banco varejista ouve "IA", "ML", "GenAI" e "agentes" em todas as apresentações de fornecedores. Ela tem três pedidos de projeto na mesa para o próximo ciclo de planejamento. O primeiro é um escore de fraude para pagamentos com cartão, verificado enquanto o cliente espera no caixa. O segundo é uma ferramenta que rascunha respostas a e-mails de clientes para os atendentes aprovarem. O terceiro é um assistente que pode aumentar ou reduzir sozinho o limite do cartão de um cliente depois de um chat. Antes de assinar qualquer coisa, ela abre um chamado com a equipe de nuvem: "Me diga qual destes é IA, qual é ML, qual é IA generativa e como cada um rodaria em produção." Esta lição dá à equipe de nuvem o vocabulário para responder a esse chamado.
+:::
 
 ## O que você precisa saber
 
@@ -106,22 +146,30 @@ O escore de fraude precisa responder enquanto o terminal do cartão espera, e o 
 
 A equipe acrescenta uma linha à resposta: os três projetos são de IA. Dois usam aprendizado de máquina de alguma forma. Só o segundo e o terceiro são generativos, e só o terceiro age por conta própria. Essa ordem também segue o risco: quanto mais autonomia, mais controles.
 
-## Armadilhas comuns
+### Exemplo resolvido: formule cada solicitação como uma decisão operacional
 
+As três solicitações do diretor diferem pelo que acontece depois que uma saída é produzida. Para a pontuação de fraude, identifique a entrada disponível no momento da compra, o prazo para a decisão e o rótulo de resultado que o banco poderá confirmar depois. Um modelo que chega depois da decisão no caixa não serve para a operação, mesmo que sua pontuação em testes offline pareça boa. Para o rascunho do e-mail, identifique quais documentos de política podem ser fornecidos como contexto e qual revisão o agente fará antes do envio. Para a solicitação de limite do cartão, liste cada ação de ferramenta proposta, seu limite de autorização e a aprovação que deve ocorrer antes de uma alteração financeira. Esses detalhes transformam rótulos amplos em uma descrição de produção: dados, momento da inferência, responsável e consequência de um erro. O mesmo tipo de modelo pode apresentar riscos diferentes quando apenas oferece recomendações ou quando um sistema pode agir com base em sua saída. Peça à equipe que registre como avaliará a qualidade usando dados que não foram usados no treinamento e como identificará uma falha após o lançamento. Uma resposta baseada apenas no vocabulário só é útil quando permite prever o comportamento do sistema e os controles operacionais.
+
+:::predict O banco solicita uma pontuação de fraude no cartão durante a compra, um rascunho de resposta por e-mail para aprovação do atendente e um assistente que pode alterar limites de cartão após uma conversa. Como a equipe de nuvem deve classificá-los e definir seus limites?
+Classifique a pontuação de fraude como ML supervisionado para uma previsão de baixa latência, o rascunho da resposta como GenAI com revisão humana e o assistente que altera limites como AI agêntica. Exija uma etapa de aprovação e um registro de auditoria para cada alteração de limite proposta, pois o assistente pode acionar uma ferramenta de ação.
+:::
+
+:::warning Armadilhas comuns
 - **Chamar todo projeto de IA de "GenAI".** Um escore de fraude ou uma previsão de demanda é ML clássico. IA generativa é sobre criar conteúdo.
 - **Confundir treinamento com inferência.** O treinamento constrói o modelo; a inferência o usa. As decisões de custo e de escala são diferentes para cada um.
 - **Escolher um endpoint em tempo real para jobs noturnos.** A transformação em lote pontua um conjunto de dados inteiro sem deixar nenhum endpoint ligado.
 - **Esperar que a inferência sem servidor não tenha início a frio.** Ela escala a zero, então a primeira solicitação depois de um período ocioso pode ser mais lenta.
 - **Usar dados não rotulados em uma tarefa supervisionada.** O aprendizado supervisionado precisa da resposta certa em cada exemplo de treinamento. Sem rótulos, é preciso rotular antes ou usar um método não supervisionado.
 - **Ler acurácia alta no treinamento como sucesso.** Verifique o desempenho em dados de teste separados para detectar overfitting.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Coloque IA, ML, deep learning, IA generativa e IA agêntica na ordem certa e diferencie-os por uma descrição curta.
 - Defina modelo, algoritmo, treinamento, inferência, overfitting, underfitting, viés e equidade.
 - Classifique dados como rotulados ou não rotulados, estruturados ou não estruturados, e reconheça dados tabulares, de série temporal, de imagem e de texto.
 - Associe um problema a aprendizado supervisionado, não supervisionado ou por reforço.
 - Escolha inferência em tempo real, sem servidor, assíncrona ou em lote a partir de latência, tráfego e tamanho da carga.
+:::
 
 ## Resumo
 

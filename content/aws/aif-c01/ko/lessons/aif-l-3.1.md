@@ -1,14 +1,55 @@
 ---
 id: aif-l-3.1
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-3.1
 lang: ko
-title: "FM 애플리케이션 설계: 모델 선택, 추론 매개변수, 사용자 지정 비용과 에이전트"
-summary: "파운데이션 모델을 고르는 방법, 온도, Top P, 길이 제한이 하는 일, 프롬프트 캐싱이 도움이 되는 이유, 사전 학습, 미세 조정, 인컨텍스트 학습, RAG, 증류를 비용 관점에서 비교하고, 에이전트가 들어갈 자리를 설명합니다."
+title: 'FM 애플리케이션 설계: 모델 선택, 추론 매개변수, 사용자 지정 비용과 에이전트'
+summary: 파운데이션 모델을 고르는 방법, 온도, Top P, 길이 제한이 하는 일, 프롬프트 캐싱이 도움이 되는 이유, 사전 학습, 미세 조정, 인컨텍스트 학습, RAG, 증류를 비용 관점에서 비교하고, 에이전트가 들어갈 자리를 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html
+  title: Inference request parameters (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - temperature
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html
+  title: Prompt caching (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - prompt caching
+  - cache checkpoint
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html
+  title: Customize your model (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - distillation
+  - fine-tuning
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html
+  title: Amazon Bedrock Agents
+  checked: 2026-11-24
+  expect:
+  - agents
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html
+  title: AIF-C01 exam guide, Domain 3 (AWS)
+  checked: 2026-11-24
+  expect:
+  - prompt caching
+  - in-context learning
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 은행의 디지털 팀은 고객 담당 직원을 위한 어시스턴트를 만들고 있습니다. 이 어시스턴트는 내부 상품 규정에 관한 질문에 답하고, 긴 고객 상담 메모를 요약하며, 영어와 스페인어로 작동하고, 3초 안에 응답해야 합니다. 첫 프로토타입은 사용 가능한 가장 큰 모델을 기본 설정으로 사용했습니다. 답변은 좋았지만 느리고 비쌌으며, 금리에 대해서는 때때로 "창의적으로" 답했습니다. 기술 책임자는 설계 검토 티켓을 받습니다. "적절한 모델과 설정을 고르고, 맞춤화 방법을 정하고, 각 옵션의 비용을 추정하세요."
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -88,20 +129,24 @@ Small         81%               74%         0.9 s        낮음
 
 온도 0.2에서 모델은 검색된 규정에 가깝게 머뭅니다. 400토큰 상한은 길고 수다스러운 답변을 막아 p50 지연 시간을 더 줄였고, 호출당 출력 토큰도 약 3분의 1 줄었습니다. 캐시된 시스템 프롬프트는 대부분의 호출에서 캐시에서 읽히므로, 프롬프트의 큰 고정 부분이 비용도 덜 들고 더 빨리 처리됩니다.
 
-## 흔한 실수
+:::predict 성능 비교에서 대형 모델은 94%를 기록했지만 응답에 6.8초가 걸렸습니다. 중형 모델은 92%를 기록하고 세 초 목표에 대해 2.1초 만에 응답했습니다. 현재 설계에 어떤 모델을 선택해야 합니까?
+응답 목표를 충족하고 측정된 품질도 대형 모델에 근접하면서 비용은 더 낮은 중형 모델을 선택하세요. 테스트 세트와 언어별 평가를 유지하고, 사업 요건이 달라지거나 모니터링 결과 품질이 합의된 기준 아래로 내려가면 선택을 다시 검토하세요.
+:::
 
+:::warning 흔한 실수
 - **기본값으로 가장 큰 모델 고르기.** 자체 데이터로 테스트하세요. 중간 크기 모델이 더 낮은 비용과 지연 시간으로 기준을 충족할 수 있습니다.
 - **사실을 다루는 작업에서 온도 높이기.** 온도가 높으면 무작위성이 늘어나고 지어낸 세부 내용도 늘 수 있습니다.
 - **변하는 사실을 추가하려고 미세 조정하기.** 변하는 지식에는 RAG를 쓰고, 미세 조정은 동작과 형식에 쓰세요.
 - **고정 텍스트보다 변하는 텍스트를 앞에 두기.** 프롬프트 캐싱은 안정된 접두사에서 작동합니다. 앞부분이 바뀌면 캐시가 깨집니다.
 - **에이전트를 챗봇처럼 다루기.** 에이전트는 도구를 통해 행동하므로, 할 수 있는 일을 통제해야 합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 비용, 모달리티, 지연 시간, 언어, 크기, 맞춤화, 입력과 출력 길이, 프롬프트 캐싱을 기준으로 FM을 고를 수 있어야 합니다.
 - 온도, Top P, Top K, 최대 길이, 중지 시퀀스의 효과를 설명할 수 있어야 합니다.
 - 인컨텍스트 학습, RAG, 미세 조정, 증류, 사전 학습을 비용 순서대로 나열할 수 있어야 합니다.
 - AI 에이전트가 무엇인지 설명하고 비즈니스 활용 사례를 말할 수 있어야 합니다.
+:::
 
 ## 요약
 

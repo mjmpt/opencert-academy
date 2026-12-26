@@ -1,14 +1,51 @@
 ---
 id: aif-l-2.1
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-2.1
 lang: pt-br
-title: "Conceitos de IA generativa: tokens, embeddings, transformers, ciclo de vida de FMs e preço por token"
-summary: "Os blocos básicos da IA generativa (tokens, fragmentação, embeddings, vetores, transformers, modelos multimodais e de difusão), o ciclo de vida de modelos de fundação, como funciona a cobrança por token e o que é engenharia de contexto."
+title: 'Conceitos de IA generativa: tokens, embeddings, transformers, ciclo de vida de FMs e preço por token'
+summary: Os blocos básicos da IA generativa (tokens, fragmentação, embeddings, vetores, transformers, modelos multimodais e de difusão), o ciclo
+  de vida de modelos de fundação, como funciona a cobrança por token e o que é engenharia de contexto.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html
+  title: AIF-C01 exam guide, Domain 2 (AWS)
+  checked: 2026-11-24
+  expect:
+  - token-based pricing
+  - context engineering
+  - diffusion models
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+  title: What is Amazon Bedrock?
+  checked: 2026-11-24
+  expect:
+  - amazon bedrock
+  - foundation models
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html
+  title: How content chunking works for knowledge bases (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - chunking
+- url: https://aws.amazon.com/bedrock/pricing/
+  title: Amazon Bedrock pricing
+  checked: 2026-11-24
+  expect:
+  - input tokens
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 A equipe de suporte de uma empresa de software quer um assistente que responda perguntas de clientes com base em 4.000 páginas de manuais do produto. O controller financeiro viu a primeira fatura de um piloto de duas semanas e pergunta por que a conta triplicou, já que a equipe "só colocou os manuais no prompt". O gerente de engenharia também ouve termos como "tokens", "embeddings" e "janela de contexto" em todas as reuniões e não consegue explicá-los às finanças. Ela abre um chamado para o arquiteto de nuvem: "Explique o básico de IA generativa, como estamos sendo cobrados e como controlar o custo sem prejudicar a qualidade."
+:::
 
 ## O que você precisa saber
 
@@ -102,21 +139,25 @@ O arquiteto envia ao controller três pontos. A conta cresceu porque cada pergun
 
 Antes de trocar, a equipe roda 200 perguntas reais do passado pelos dois desenhos, e dois engenheiros de suporte avaliam as respostas. O desenho B tem nota igual ou melhor em 93 por cento delas, por uma fração do custo.
 
-## Armadilhas comuns
+:::predict A equipe de suporte colou 28.000 tokens de texto dos manuais de suporte em cada uma das 3.000 solicitações diárias, embora as respostas relevantes para o projeto-piloto geralmente viessem de algumas poucas seções. Que projeto o arquiteto deve recomendar e por quê?
+Use recuperação de informações sobre manuais divididos em trechos e envie apenas os trechos relevantes junto com a pergunta. Isso reduz a repetição de dados de entrada, os custos com tokens e a latência, além de fornecer ao modelo um contexto relacionado à solicitação de suporte. Antes de substituir o projeto-piloto, a equipe deve comparar a qualidade da recuperação e o total de tokens usando as mesmas perguntas.
+:::
 
+:::warning Armadilhas comuns
 - **Tratar tokens como palavras.** A contagem de tokens depende do tokenizador; estime com as contagens do próprio modelo, obtidas dos registros.
 - **Ignorar os tokens de saída.** Eles costumam ter preço maior por token e determinam a latência.
 - **Lotar a janela de contexto.** Mais contexto nem sempre é melhor. Texto irrelevante aumenta o custo e pode reduzir a precisão.
 - **Confundir embeddings com a resposta gerada.** Embeddings são vetores usados para busca e similaridade; não são texto para o usuário.
 - **Confundir modelos de difusão com transformers.** Modelos de difusão são a escolha comum para gerar imagens por remoção de ruído; transformers dominam o texto.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Defina tokens, fragmentação, embeddings, vetores, transformers, LLMs, FMs, modelos multimodais e de difusão.
 - Reconheça casos de uso de IA generativa como resumo, assistentes, tradução, geração de código e busca.
 - Coloque as etapas do ciclo de vida de FMs em ordem, da seleção de dados à retroalimentação.
 - Explique como o preço por token de entrada e de saída afeta custo e latência.
 - Descreva a engenharia de contexto e por que ela melhora qualidade e custo.
+:::
 
 ## Resumo
 
