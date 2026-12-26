@@ -5,7 +5,7 @@ exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions pag
 objective_ids: [clf-4.2]
 lang: ja
 title: "AWS billing と cost management: Budgets、Cost Explorer、Pricing Calculator"
-summary: "estimate、budget alert、spend analysis、allocation tag と consolidated billing を使い分けます。"
+summary: "費用の見積もり、予算の通知、支出分析、コスト配分タグ、一括請求を使い分けます。"
 origin: ai-draft
 sources:
   - url: https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html
@@ -55,7 +55,7 @@ status: draft
 ---
 
 :::brief 研究助成金の費用超過を防ぐ
-研究チームは新しい Aurora environment の費用を見積もり、actual/forecast spend が助成金の閾値を超えた時に財務へ知らせ、先月の増加要因を account と service 別に説明する必要があります。見積もり、alert、実績分析の目的ごとに AWS tool を使い分けます。
+研究チームは新しい Aurora 環境の費用を見積もります。支出の実績額か予測額が助成金のしきい値を超えたら、財務部門に知らせます。先月の費用が増えた理由もアカウント別、サービス別に説明する必要があります。それぞれの目的に合う AWS のツールを選びます。
 :::
 
 ある大学の IT 部門は、30 の研究グループのプロジェクトを AWS 上で運用しています。各グループは独自のアカウントと研究費を持っています。先月、あるグループが連休中に GPU クラスターを起動したまま放置し、四半期分の予算すべてを 4 日間で使い切ってしまいました。請求書が届くまで誰も気づきませんでした。IT マネージャーは財務部門から次のチケットを受け取りました。「プロジェクト開始前に各グループへ見積もりを出し、予算が尽きる前にアラートを出し、誰がいくら使ったかの月次レポートを作成し、公平に配分できる 1 本の請求書にまとめてください。」
@@ -109,20 +109,20 @@ status: draft
 
 ## 予算を設定して費用のアラートを受け取る
 
-AWS Budgets template walkthrough の画面は AWS console の例です。template を選択し、Monthly cost budget と amount、actual/forecast alert を確認します。demo の alert amount は通知 threshold であり spend cap ではありません。作成を実行する前に account scope と通知先を確認してください。
+以下は AWS コンソールで AWS Budgets のテンプレートを選択する例です。Monthly cost budget を選び、予算額と、実績額と予測額に基づく通知条件を確認します。通知のしきい値は支出の上限ではありません。予算を作成する前に対象アカウントと通知先を確認してください。
 
 ```oca-walkthrough
 {
   "id": "clf-l-4-2-monthly-budget-template",
   "mode": "screen",
   "platform": "AWS Billing and Cost Management: AWS Budgets",
-  "title": "送信せずに月額 cost budget template を確認する",
+  "title": "送信せずに月額コスト予算のテンプレートを確認する",
   "trademark": "Screenshot は AWS Control Your AWS Costs tutorial に由来します。console header と vendor mark を除いた crop を CC BY-SA 4.0 で翻案しています。Copyright Amazon Web Services. AWS と AWS Budgets は Amazon.com, Inc. またはその affiliates の trademark です。OpenCert Academy は AWS と独立しています。",
   "steps": [
     {
-      "label": "簡易 template の手順を確認する",
+      "label": "簡易設定の選択肢を確認する",
       "img": "/static/course/clf-c02/budget-template-type.webp",
-      "alt": "Use a template simplified option を選んだ budget 設定画面",
+      "alt": "Use a template (simplified) を選択した予算設定画面",
       "hotspots": [
         {
           "x": 2.31,
@@ -131,12 +131,12 @@ AWS Budgets template walkthrough の画面は AWS console の例です。templat
           "h": 17.29
         }
       ],
-      "note": "選択されている Use a template (simplified) を確認します。この walkthrough は画面説明のみで、budget を作成・保存しません。"
+      "note": "Use a template (simplified) が選択されていることを確認します。この演習では画面を確認するだけで、予算の作成や保存は行いません。"
     },
     {
-      "label": "Find Monthly cost budget",
+      "label": "Monthly cost budget を探す",
       "img": "/static/course/clf-c02/budget-template-type.webp",
-      "alt": "AWS budget template 一覧で Monthly cost budget を選択",
+      "alt": "AWS の予算テンプレート一覧で Monthly cost budget を選択した画面",
       "hotspots": [
         {
           "x": 50.63,
@@ -145,12 +145,12 @@ AWS Budgets template walkthrough の画面は AWS console の例です。templat
           "h": 17.52
         }
       ],
-      "note": "Monthly cost budget template は毎月の cost target に使います。この画像で選択しても account の設定は変わりません。"
+      "note": "Monthly cost budget は毎月のコスト目標を設定するためのテンプレートです。この画像で選択してもアカウントの設定は変わりません。"
     },
     {
-      "label": "Read the amount field",
+      "label": "金額欄の値を読み取る",
       "img": "/static/course/clf-c02/budget-template-alerts.webp",
-      "alt": "例示値 100.00 を示す budget amount field",
+      "alt": "例として 100.00 と表示された予算額の入力欄",
       "hotspots": [
         {
           "x": 2.31,
@@ -159,12 +159,12 @@ AWS Budgets template walkthrough の画面は AWS console の例です。templat
           "h": 6.3
         }
       ],
-      "note": "表示された 100.00 は tutorial の例示額です。支出上限ではなく、支出を承認する値でもありません。"
+      "note": "表示された 100.00 は演習用の金額です。支出の上限を設定したり、支出を承認したりするものではありません。"
     },
     {
-      "label": "Inspect default alert thresholds",
+      "label": "通知のしきい値の初期設定を確認する",
       "img": "/static/course/clf-c02/budget-template-alerts.webp",
-      "alt": "actual/forecast alert threshold の summary",
+      "alt": "実績額と予測額に対する通知のしきい値の一覧",
       "hotspots": [
         {
           "x": 2.42,
@@ -173,7 +173,7 @@ AWS Budgets template walkthrough の画面は AWS console の例です。templat
           "h": 13.74
         }
       ],
-      "note": "template summary は actual spend 85% と 100%、forecasted spend 100% の通知を示します。通知は支出を強制停止しません。"
+      "note": "テンプレートの概要には、実績額が予算の 85% と 100%、予測額が予算の 100% に達したときに通知すると表示されています。通知だけでは支出は止まりません。"
     }
   ]
 }
@@ -256,13 +256,13 @@ aws budgets describe-budget \
 - コスト配分タグを有効化すると、プロジェクト、チーム、研究費ごとにコストを配分できます。
 - SCP と予算アクションにより、請求書が届く前に過剰支出を防ぐガードレールを設けられます。
 
-:::predict 確認前に予測する: Aurora deployment の見積もり、actual/forecast spend の閾値 alert、先月の増加要因の説明には、それぞれどの AWS tool を使いますか。
-**AWS Pricing Calculator** は provisioning 前の見積もり、**AWS Budgets** は threshold alert、**AWS Cost Explorer** は過去 spend の分析と account/service 別の確認に使います。Budget alert は支出を停止しません。
+:::predict Aurora の導入費用の見積もり、支出の実績額や予測額に基づく通知、先月の費用増加の原因分析には、それぞれどの AWS ツールを使いますか。
+**AWS Pricing Calculator** で構築前に費用を見積もり、**AWS Budgets** でしきい値に基づく通知を設定します。**AWS Cost Explorer** では過去の支出をアカウント別やサービス別に分析します。予算の通知だけでは支出は止まりません。
 :::
-:::warning budget alert は hard spending cap ではない
-AWS Budgets は通知・追跡 tool であり、threshold を超えても resource を停止するとは限りません。権限のある account scope、通知先、actual と forecast の条件を確認します。
+:::warning 予算の通知は支出の上限を設定しない
+AWS Budgets で支出を追跡し、通知を設定できます。しきい値を超えてもリソースが自動的に停止するとは限りません。管理権限のあるアカウントの範囲、通知先、実績額と予測額の条件を確認します。
 :::
-:::exam-lens CLF-C02 objective clf-4.2: billing と cost tool を区別する
-- Pricing Calculator は将来 estimate、Budgets は threshold alert、Cost Explorer は過去 spend の分析です。
-- budget threshold は支出上限ではありません。
+:::exam-lens CLF-C02 試験範囲 clf-4.2: 請求とコスト管理のツールを区別する
+- 将来の費用は Pricing Calculator で見積もり、通知は Budgets で設定し、過去の支出は Cost Explorer で分析します。
+- 予算のしきい値は支出の上限ではありません。
 :::
