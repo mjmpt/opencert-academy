@@ -1,14 +1,30 @@
 ---
-id: itil-l-5.2
-exam: itil5f
-lang: it
+id: "itil-l-5.2"
+exam: "itil5f"
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: ["itil-5.2"]
+lang: "it"
 title: "Mappatura e gestione dei value stream"
 summary: "Spiegare lo scopo di mappatura e gestione, la relazione tra loro e gli elementi di una mappa utile."
+origin: ai-draft
+sources:
+  - url: "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Value Stream Mapping and Management", "identify, map, and manage value streams"]
+  - url: "https://www.peoplecert.org/help-and-support/faq-itil"
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenario
-
-Un team ospedaliero per le dimissioni disegna il proprio flusso su una lavagna dopo un inverno di attese delle barelle. L'immagine mostra dodici passaggi e tre code, ma nessuno registra tempi, responsabili o dove le lettere di dimissione rimbalzano indietro per correzioni. Due mesi dopo il manifesto è obsoleto e le attese siedono in un posto diverso. Il responsabile operativo riavvia il lavoro correttamente: mappi lo stato corrente con tempi misurati per passaggio, concordi lo stato futuro, poi gestisca lo stream settimanalmente contro metriche di flusso così la mappa resta uno strumento di lavoro invece di decorazione murale.
+:::brief Revisione delle attese alla dimissione
+Dopo un inverno di attese ai trolley, il team disegna dodici caselle ma non misura lavoro, attesa, owner o ritorni dalla farmacia per firme mancanti. Due mesi dopo la mappa è obsoleta e i colli di bottiglia si sono spostati. Unire Value Stream Mapping e Management trasforma il poster in gestione continua.
+:::
 
 ## Ciò che deve sapere
 
@@ -38,6 +54,122 @@ Colleghi ogni affermazione sullo stato futuro a un valore misurato dello stato c
 
 La verifica richiede un'osservazione nuova, non il ricordo della modifica appena fatta. Riapra il record del ticket per lo stream di dimissione ospedaliera e confronti il valore precedente, l'azione intrapresa e il valore successivo negli stessi campi. Verifichi anche la persistenza oltre al risultato immediato: un'impostazione salvata nel posto sbagliato, un ruolo concesso al gruppo sbagliato o un documento collegato al record di servizio sbagliato supereranno un controllo rapido e falliranno alla prossima verifica o al prossimo incidente. Guardi anche ai record vicini. Se è cambiato un record fornitore, confermi che il record del consumatore del servizio punti ancora al contratto attivo. Se è cambiata una mappa del value stream, confermi che responsabile e conteggi correnti dei passaggi corrispondano ancora alla board del team. Se è stata aggiornata una guida alle pratiche, confermi che la procedura locale punti alla nuova versione e non a una copia scaricata che nessuno possiede più. Registri la fonte esatta consultata, la data e il campo che ha provato il successo, così un revisore può ripetere il controllo senza chiederLe di accedere di nuovo. Questa abitudine trasforma una risposta plausibile in evidenza, e l'evidenza è ciò che le opzioni d'esame premiano quando due scelte sembrano utili ma solo una corrisponde a obiettivo, ambito e vincolo dichiarati.
 
+## Mappare il value stream delle dimissioni
+
+```oca-walkthrough
+{
+  "id": "itil-l-5-2-vsm-flow",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Value Stream Mapping & Management",
+  "title": "Value stream delle dimissioni ospedaliere: evidenziare attese nascoste e cicli di rilavorazione",
+  "caption": "Separare il tempo di lavoro dall’attesa in coda e dalle rilavorazioni di ritorno rivela il vero vincolo nelle dimissioni, così la gestione settimanale interviene sul passaggio giusto.",
+  "trademark": "Schema illustrativo di gestione dei servizi. ITIL è un marchio registrato di PeopleCert. OpenCert Academy non è affiliata né approvata da PeopleCert.",
+  "nodes": [
+    {
+      "id": "trig",
+      "role": "Trigger",
+      "label": "Decisione di dimissione"
+    },
+    {
+      "id": "ward",
+      "role": "Passaggio 1 (reparto)",
+      "label": "Riepilogo di dimissione"
+    },
+    {
+      "id": "pharm",
+      "role": "Passaggio 2 (farmacia)",
+      "label": "Consegna dei farmaci"
+    },
+    {
+      "id": "trans",
+      "role": "Passaggio 3 (fornitore)",
+      "label": "Trasporto del paziente"
+    },
+    {
+      "id": "bed",
+      "role": "Esito",
+      "label": "Letto disponibile"
+    }
+  ],
+  "edges": [
+    {
+      "from": "trig",
+      "to": "ward",
+      "label": "attesa 25 min"
+    },
+    {
+      "from": "ward",
+      "to": "pharm",
+      "label": "38% di ritorni"
+    },
+    {
+      "from": "pharm",
+      "to": "trans",
+      "label": "attesa 95 min"
+    },
+    {
+      "from": "trans",
+      "to": "bed",
+      "label": "completo e chiaro"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Ancorare la mappa al trigger e allo stato attuale misurato",
+      "note": "Esaminare 20 dimissioni recenti usando i timestamp reali del sistema, non stime. Registrare separatamente i minuti di lavoro attivo e quelli di attesa in coda per ogni passaggio.",
+      "activeNodes": [
+        "trig",
+        "ward"
+      ],
+      "activeEdge": "trig->ward",
+      "states": {
+        "trig": "Convalida del medico",
+        "ward": "Lavoro 15 min / Attesa 25 min"
+      },
+      "badge": "Senza tempi misurati, le caselle sono opinioni, non una mappa"
+    },
+    {
+      "label": "2. Evidenziare il vincolo misurato e il ciclo di rilavorazione",
+      "note": "Le misurazioni mostrano che il 38% dei riepiloghi di reparto torna dalla farmacia per firme mancanti, riempiendo di nuovo le code e aggiungendo oltre 95 minuti di ritardo a valle.",
+      "activeNodes": [
+        "ward",
+        "pharm"
+      ],
+      "activeEdge": "ward->pharm",
+      "states": {
+        "pharm": "Ciclo di rilavorazione individuato"
+      },
+      "badge": "Completare i dati del reparto riduce rapidamente le code in farmacia"
+    },
+    {
+      "label": "3. Includere fornitori esterni e passaggi abilitanti",
+      "note": "La pianificazione del trasporto esterno dei pazienti è mappata con un responsabile e un tempo di attesa dedicati, così i colli di bottiglia esterni restano visibili accanto a quelli interni.",
+      "activeNodes": [
+        "pharm",
+        "trans"
+      ],
+      "activeEdge": "pharm->trans",
+      "states": {
+        "trans": "SLA del fornitore monitorato"
+      },
+      "badge": "Escludere i fornitori dalla mappa nasconde le attese reali del consumer"
+    },
+    {
+      "label": "4. Gestire settimanalmente lo stato futuro mentre i vincoli si spostano",
+      "note": "Ogni settimana il Stream Owner rivede il tempo totale di flusso, la percentuale di ritorni e il ritmo di liberazione dei letti, aggiornando la mappa quando il collo di bottiglia si sposta dalla farmacia al trasporto.",
+      "activeNodes": [
+        "trans",
+        "bed"
+      ],
+      "activeEdge": "trans->bed",
+      "states": {
+        "bed": "Revisione settimanale VSM"
+      },
+      "badge": "La mappatura formula la diagnosi; la gestione migliora il flusso nel tempo"
+    }
+  ]
+}
+```
 ## Come funziona nella pratica
 
 Costruisca una mappa dello stato corrente per le dimissioni ospedaliere, poi progetti e gestisca lo stato futuro.
@@ -50,11 +182,11 @@ Costruisca una mappa dello stato corrente per le dimissioni ospedaliere, poi pro
 6. Aggiorni la mappa dopo ogni cambiamento così la prossima decisione sul vincolo usa misure fresche.
 
 ```text
-trigger: decision to discharge
-steps: summary, pharmacy, transport, bed release (owners recorded)
-measure per step: work minutes, queue minutes, bounce back rate
-outcome measures: total flow time, discharges per day, readmission watch
-review: weekly, stream owner accountable
+Scorecard settimanale VSM dimissioni ospedaliere:
+- Tempo flusso: ordine dimissione medico -> letto liberato (baseline 265m -> corrente 175m)
+- Rilavorazione (%C&A): passaggio pulito reparto -> farmacia (baseline 62% -> corrente 91%)
+- Attesa in spostamento: farmacia -> trasporto (sale a 95m durante cambio turno delle 16:00)
+- Vincolo sicurezza: tasso riammissione non pianificata a 7 giorni stabile (nessuna dimissione prematura)
 ```
 
 Noto come gli elementi trasformano un manifesto in uno strumento. I responsabili rendono i passaggi azionabili, le misure di attesa espongono il vincolo reale, e il ritmo settimanale di gestione mantiene onesta la mappa quando il vincolo si muove. La relazione conta per l'esame: la mappatura diagnostica, la gestione sostiene. Gli scenari che lodano un esercizio una tantum di mappatura ma non revisionano mai il flusso descrivono una gestione dei value stream incompleta.
@@ -80,6 +212,14 @@ Noto come gli elementi trasformano un manifesto in uno strumento. I responsabili
 - Dichiari lo scopo della gestione dei value stream: revisione e regolazione sostenute del flusso.
 - Elenchi gli elementi della mappa e associ ciascuno alla decisione che supporta.
 - Preferisca la rimozione misurata del vincolo alle esortazioni generali a lavorare più velocemente.
+
+:::predict Perché una mappa separa lavoro attivo e attesa in coda per ogni step?
+Separare minuti di lavoro attivo e minuti in coda mostra che gran parte del tempo totale è attesa nei passaggi. Fonderli in un numero nasconde le code e induce a velocizzare la digitazione invece di rimuovere handoff e rilavorazioni.
+:::
+
+:::exam-lens Punti d’esame per itil-5.2
+Mapping crea visibilità misurata dello stato corrente e futuro; Management rivede metriche e vincoli nel tempo. Includa trigger, step e owner, tempi di lavoro e attesa, handoff, rilavorazioni, fonti datate e misure di esito.
+:::
 
 ## Riepilogo
 

@@ -1,14 +1,30 @@
 ---
-id: itil-l-4.1
-exam: itil5f
-lang: it
+id: "itil-l-4.1"
+exam: "itil5f"
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: ["itil-4.1"]
+lang: "it"
 title: "Il sistema di valore ITIL"
 summary: "Spiegare i componenti del sistema di valore ITIL e il suo scopo."
+origin: ai-draft
+sources:
+  - url: "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["ITIL Value System", "value chain activities"]
+  - url: "https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5"
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The ITIL Value System and its role in translating opportunity and demand into value", "The four dimensions shaping digital product and service management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenario
-
-Un grande dettagliante ristruttura il supporto dopo anni di strategie separate per negozi, ecommerce e sistemi di supply chain. Ogni area ottimizza le proprie misure, i fornitori ricevono avvisi di cambiamento confliggenti e i progetti di miglioramento competono per gli stessi specialisti. Il direttore operativo chiede un'unica immagine di sistema che mostri come opportunità e domanda diventano valore, dove la governance indirizza, dove avviene il lavoro quotidiano della value chain e dove pratiche e miglioramento mantengono coerente l'intero arrangiamento.
+:::brief Sistema del valore nel retail nazionale
+Retail, ecommerce e supply chain seguono playbook separati. Ogni silos ottimizza le proprie metriche, i fornitori ricevono cambiamenti contraddittori e tre iniziative competono per gli stessi specialisti database. Il COO deve mostrare come opportunità e domanda diventano valore attraverso componenti coordinati, senza creare altre divisioni.
+:::
 
 ## Ciò che deve sapere
 
@@ -38,6 +54,121 @@ Tracci uno scenario dal trigger all'esito. Le opzioni che saltano direttamente d
 
 La verifica richiede un'osservazione nuova, non il ricordo della modifica appena fatta. Riapra il record del ticket per la mappa del sistema di valore del dettagliante e confronti il valore precedente, l'azione intrapresa e il valore successivo negli stessi campi. Verifichi anche la persistenza oltre al risultato immediato: un'impostazione salvata nel posto sbagliato, un ruolo concesso al gruppo sbagliato o un documento collegato al record di servizio sbagliato supereranno un controllo rapido e falliranno alla prossima verifica o al prossimo incidente. Guardi anche ai record vicini. Se è cambiato un record fornitore, confermi che il record del consumatore del servizio punti ancora al contratto attivo. Se è cambiata una mappa del value stream, confermi che responsabile e conteggi correnti dei passaggi corrispondano ancora alla board del team. Se è stata aggiornata una guida alle pratiche, confermi che la procedura locale punti alla nuova versione e non a una copia scaricata che nessuno possiede più. Registri la fonte esatta consultata, la data e il campo che ha provato il successo, così un revisore può ripetere il controllo senza chiederLe di accedere di nuovo. Questa abitudine trasforma una risposta plausibile in evidenza, e l'evidenza è ciò che le opzioni d'esame premiano quando due scelte sembrano utili ma solo una corrisponde a obiettivo, ambito e vincolo dichiarati.
 
+## Il Value System in pratica
+
+```oca-walkthrough
+{
+  "id": "itil-l-4-1-value-system",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Value System",
+  "title": "Da opportunità e domanda al valore attraverso i cinque componenti del Value System",
+  "caption": "Opportunità e domanda entrano nel Value System, dove Guiding Principles, Governance, Value Chain, Practices e Continual Improvement si coordinano per creare valore.",
+  "trademark": "Schema illustrativo di gestione dei servizi. ITIL è un marchio registrato di PeopleCert. OpenCert Academy non è affiliata né approvata da PeopleCert.",
+  "nodes": [
+    {
+      "id": "in",
+      "role": "Input",
+      "label": "Opportunità e domanda"
+    },
+    {
+      "id": "gov",
+      "role": "Indirizzo",
+      "label": "Principi e governance"
+    },
+    {
+      "id": "vc",
+      "role": "Esecuzione",
+      "label": "Value Chain e pratiche"
+    },
+    {
+      "id": "ci",
+      "role": "Apprendimento",
+      "label": "Miglioramento continuo"
+    },
+    {
+      "id": "val",
+      "role": "Risultato",
+      "label": "Valore"
+    }
+  ],
+  "edges": [
+    {
+      "from": "in",
+      "to": "gov",
+      "label": "filtrare e dare priorità"
+    },
+    {
+      "from": "gov",
+      "to": "vc",
+      "label": "indirizzo e limiti"
+    },
+    {
+      "from": "vc",
+      "to": "ci",
+      "label": "evidenze dal servizio attivo"
+    },
+    {
+      "from": "ci",
+      "to": "val",
+      "label": "risultati duraturi"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Opportunità e domanda attivano il sistema",
+      "note": "Il lavoro entra solo quando si presenta una reale domanda del consumer, un obbligo normativo, una lacuna prestazionale o un’opportunità strategica. Filtrare gli input impedisce che richieste di scarso valore sommergano gli specialisti, che sono risorse limitate.",
+      "activeNodes": [
+        "in"
+      ],
+      "states": {
+        "in": "Trigger verificati"
+      },
+      "badge": "Il lavoro senza trigger spreca capacità limitata"
+    },
+    {
+      "label": "2. Guiding Principles e Governance orientano le decisioni",
+      "note": "I Guiding Principles rendono coerenti le decisioni tra i team, mentre Governance definisce limiti di autorità, vincoli di conformità e responsabilità tra negozi, ecommerce e supply chain.",
+      "activeNodes": [
+        "in",
+        "gov"
+      ],
+      "activeEdge": "in->gov",
+      "states": {
+        "gov": "Limiti e priorità definiti"
+      },
+      "badge": "Elimina le comunicazioni contraddittorie di modifica ai fornitori"
+    },
+    {
+      "label": "3. Value Chain e Management Practices eseguono il lavoro",
+      "note": "Le attività della Value Chain coordinano il flusso end-to-end (coinvolgere, pianificare, progettare, costruire, erogare, supportare) usando Management Practices consolidate (Incident, Change, Supplier, Problem) per un’esecuzione coerente.",
+      "activeNodes": [
+        "gov",
+        "vc"
+      ],
+      "activeEdge": "gov->vc",
+      "states": {
+        "vc": "Erogazione coordinata"
+      },
+      "badge": "Le pratiche forniscono capacità consolidate nel flusso della Value Chain"
+    },
+    {
+      "label": "4. Continual Improvement trasforma il feedback in valore duraturo",
+      "note": "Le evidenze prestazionali di negozi, ecommerce e magazzini alimentano il miglioramento continuo di tutti i componenti, affinché il valore realizzato migliori costantemente.",
+      "activeNodes": [
+        "vc",
+        "ci",
+        "val"
+      ],
+      "activeEdge": "ci->val",
+      "states": {
+        "ci": "Apprendimento trasversale ai silos",
+        "val": "Valore coerente"
+      },
+      "badge": "Il Value System è un sistema operativo, non un organigramma"
+    }
+  ]
+}
+```
 ## Come funziona nella pratica
 
 Disegni il sistema di valore del dettagliante su una pagina e collochi dentro di esso gli avvisi confliggenti.
@@ -50,11 +181,12 @@ Disegni il sistema di valore del dettagliante su una pagina e collochi dentro di
 6. Pubblichi il sistema di una pagina e ritiri le rotte di avviso confliggenti che scavalcano la governance.
 
 ```text
-triggers: demand and opportunity recorded
-governance: direction, limits, accountability
-value chain: activities that create and deliver value
-practices: proven recurring ways of work
-improvement: evidence routed to owners
+Record di allineamento Value System retailer:
+- Intake condiviso: backlog unico prioritizzato tra POS, web e ingegneri DB del magazzino
+- Limiti governance: finestra unificata di change supplier e livelli di rischio al posto di avvisi contraddittori
+- Flusso value chain: Engage -> Plan -> Obtain/Build -> Transition -> Deliver & Support mappato
+- Allineamento pratiche: guide Change Enablement, Incident, Problem e Supplier adattate una volta sola
+- Ciclo miglioramento: revisione settimanale dei difetti checkout e inventario tra canali, con responsabili nominati
 ```
 
 Il sistema di una pagina dà al dettagliante una mappa condivisa. Gli avvisi confliggenti diventano visibili come scavalcamenti della governance invece di scontri di personalità. Le evidenze di miglioramento ora possono viaggiare tra negozi, ecommerce e sistemi di supply perché ogni componente ha un posto nell'immagine e un responsabile allegato.
@@ -80,6 +212,18 @@ Il sistema di una pagina dà al dettagliante una mappa condivisa. Gli avvisi con
 - Tracci i trigger da opportunità o domanda al valore realizzato.
 - Collochi limiti di governance e responsabilità prima di giudicare azioni locali.
 - Instradi le evidenze sulle prestazioni nel miglioramento attraverso i componenti.
+
+:::predict Il Value System è un organigramma da dividere in cinque dipartimenti?
+Il Value System descrive capacità e flussi che interagiscono, non un organigramma. Dividere i cinque componenti in cinque dipartimenti crea nuovi silos; governance, principi, pratiche e miglioramento operano trasversalmente.
+:::
+
+:::warning Errori sul Value System
+Non trasformare i componenti in reparti. Filtra la domanda prima di consumare capacità specialistica. Non confondere Management Practices con Value Chain activities: le pratiche forniscono capacità a più attività. Riporta le evidenze di miglioramento nei componenti interessati.
+:::
+
+:::exam-lens Punti d’esame per itil-4.1
+Riconosca input Opportunity e Demand, output Value e i cinque componenti: Guiding Principles, Governance, Value Chain, Management Practices, Continual Improvement. Distingua soglie decisionali, pratiche, flusso end-to-end, euristiche e revisioni basate su evidenze.
+:::
 
 ## Riepilogo
 

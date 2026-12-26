@@ -1,14 +1,30 @@
 ---
-id: itil-l-4.4b
-exam: itil5f
-lang: it
+id: "itil-l-4.4b"
+exam: "itil5f"
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: ["itil-4.4"]
+lang: "it"
 title: "Attività e metriche della value chain"
 summary: "Spiegare le metriche della value chain che provano flusso, esito e miglioramento."
+origin: ai-draft
+sources:
+  - url: "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["ITIL Value System", "value chain activities"]
+  - url: "https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5"
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["A shared understanding of how value is defined and delivered", "Measurable performance and informed decision-making"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenario
-
-Un istituto di credito ipotecario misura ogni team per output locale: pratiche elaborate, chiamate risposte, documenti sollecitati. Il tempo totale dalla domanda all'offerta si allunga comunque a quaranta giorni, le rilavorazioni circolano tra team e i richiedenti abbandonano percorsi che descrivono come silenziosi. Il responsabile qualità propone metriche di chain che seguono una pratica end to end: tempo di flusso, correttezza al primo tentativo, ritardo dei passaggi, successo dell'esito e costo per offerta riuscita, revisionati insieme ogni mese.
+:::brief Riunione di revisione delle metriche
+I dirigenti confrontano dashboard verdi dei reparti con reclami dei consumatori, ritardi e correzioni manuali. Nessuno sa collegare l’attività locale al valore complessivo. Una gerarchia di misure deve mostrare come indicatori operativi contribuiscono agli esiti e quando attivare un intervento.
+:::
 
 ## Ciò che deve sapere
 
@@ -56,11 +72,11 @@ Costruisca l'insieme di metriche della chain ipotecaria ed esegua la prima revis
 6. Revisioni mensilmente e finanzi la correzione del maggiore ritardo di passaggio prima di aumenti di capacità locale.
 
 ```text
-flow time: application to offer elapsed days
-handoff delay: waiting between activities
-first time correctness: pass without return
-outcome cost: total cost per successful offer
-experience: abandonment and silence complaints
+Scorecard bilanciata value chain mutui (revisione mensile):
+- Flusso: giorni end-to-end (obiettivo <= 15d) | quota attesa handoff (obiettivo < 35%)
+- Qualità: intake corretto al primo tentativo -> tasso approvazione underwriting (obiettivo >= 90%)
+- Esito: costo per offerta completata (include rilavorazioni e solleciti telefonici)
+- Esperienza: tasso abbandono richiedenti e intervalli senza aggiornamenti > 3 giorni lavorativi
 ```
 
 L'insieme di metriche cambia la conversazione dallo sforzo del team al comportamento della chain. I richiedenti vivono un unico flusso, quindi il creditore ora gestisce un unico flusso. La correzione del maggiore ritardo guadagna finanziamento prima delle assunzioni locali perché le evidenze mostrano che l'attesa, non il lavoro, domina i quaranta giorni. Il costo per offerta riuscita impedisce alla rilavorazione economica di posare come efficienza.
@@ -86,6 +102,18 @@ L'insieme di metriche cambia la conversazione dallo sforzo del team al comportam
 - Abbini throughput a esito e costo per esito riuscito.
 - Bilanci flusso, qualità, costo ed esperienza con responsabili nominati delle metriche.
 - Finanzi il maggiore ritardo della chain prima di aggiungere capacità locale.
+
+:::predict Una sola metrica di produttività dimostra il valore per il consumatore?
+Una singola metrica di produttività non prova valore. Colleghi i KPI operativi a un metric tree e verifichi l’esito del consumatore, includendo qualità, costo e tempi.
+:::
+
+:::warning Errori nelle revisioni delle metriche
+Non premiare i conteggi di attività senza qualità o risultato. Eviti indicatori senza definizione, fonte, owner e soglia. Riveda la catena causale quando un KPI locale migliora ma l’esito finale peggiora.
+:::
+
+:::exam-lens Punti d’esame sulle metriche di valore
+Distinguere input, output e outcome. Cercare una metrica end-to-end con baseline e soglia d’azione. Tracciare il KPI attraverso la gerarchia fino al valore per il consumatore e attribuire responsabilità.
+:::
 
 ## Riepilogo
 

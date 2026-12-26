@@ -1,14 +1,30 @@
 ---
-id: itil-l-1.4
-exam: itil5f
-lang: it
+id: "itil-l-1.4"
+exam: "itil5f"
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: ["itil-1.4"]
+lang: "it"
 title: "Valore e co-creazione del valore"
 summary: "Spiegare il valore, i suoi componenti e come provider e consumatore creano valore insieme."
+origin: ai-draft
+sources:
+  - url: "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Discover how value is co-created", "Value co-creation"]
+  - url: "https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5"
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["A shared understanding of how value is defined and delivered", "Measurable performance and informed decision-making"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenario
-
-Il responsabile di un servizio di reportistica presenta una dashboard che il team analitico ha costruito su specifiche precise. I manager esportano ancora i dati in fogli di calcolo, correggono i totali a mano e inviano le proprie versioni al direttore finanziario. La costruzione ha soddisfatto ogni requisito scritto, ma il pacchetto mensile per il consiglio arriva in ritardo e nessuno si fida due volte dello stesso numero. Il responsabile deve spiegare perché una consegna corretta ha prodotto poco valore e come la pratica del consumatore durante l'uso protegge o distrugge il beneficio inteso dal provider.
+:::brief Revisione dei report mensili
+La dashboard finanziaria rispetta la specifica, ma dopo tre mesi i manager esportano i dati in fogli privati, correggono i totali e inviano numeri discordanti oltre la scadenza. I test tecnici sono passati, ma l’organizzazione ottiene poco valore. Valuti il contributo di provider e consumatore durante l’uso reale.
+:::
 
 ## Ciò che deve sapere
 
@@ -50,11 +66,11 @@ Esegua una revisione del valore per il servizio di reportistica che separi la qu
 6. Rimiduri dopo un ciclo mensile usando tempestività dell'esito e ritiro dei fogli di calcolo come prova.
 
 ```text
-outcome: trusted board pack on schedule
-provider contributes: clean data, guided checks, support
-consumer contributes: timely inputs, agreed review
-value risk: parallel spreadsheets, manual corrections
-proof: one number, on time, no private copies
+Diagnosi del valore dei report (record condiviso provider e consumer):
+- Esito obiettivo: un unico pacchetto mensile affidabile per il Board, consegnato nei tempi
+- Azioni provider: pubblicare la derivazione delle formule, correggere gli arrotondamenti export, presidiare la settimana di chiusura
+- Azioni consumer: rispettare la scadenza input T-2, ritirare i fogli privati di rettifica
+- Prova del valore: zero totali discordanti e zero pacchetti paralleli per 2 cicli
 ```
 
 La revisione sposta la colpa in un elenco di pratiche congiunte. La qualità di costruzione conta ancora, ma è solo un contributo. Ritirare il foglio di calcolo diventa il punto di prova condiviso, perché mostra che i consumatori si fidano del percorso sotto pressione reale e il provider ha rimosso la ragione della soluzione alternativa.
@@ -79,6 +95,18 @@ La revisione sposta la colpa in un elenco di pratiche congiunte. La qualità di 
 - Identifichi contributi di provider e consumatore prima di assegnare colpe.
 - Tratti le soluzioni alternative come evidenze sul valore realizzato, non come testardaggine dell'utente.
 - Richieda evidenze di esito sotto pressione normale, non l'entusiasmo del giorno di lancio.
+
+:::predict Con il 98% di accessi, licenze più economiche del 15% e 40 ore mensili di correzioni manuali, il valore è aumentato?
+Uno strumento spese ha il 98% di accessi e riduce del 15% i costi di licenza, ma i contabili impiegano 40 ore in più ogni mese per correggere ricevute classificate male. Il valore è aumentato? No: accessi e risparmio sono misure parziali. Il lavoro manuale, i ritardi e l’esperienza confusa possono superare il risparmio; provider e consumatori devono migliorare guida e pratica.
+:::
+
+:::warning Errori nel giudicare il valore
+Conformità alla specifica non prova valore se il consumatore non si fida del risultato. Il provider non può ottenere co-creazione senza input e uso corretti da parte del consumatore. Le correzioni manuali sono costi reali anche se non compaiono nella fattura IT. Affianchi agli accessi misure di puntualità, errori e rimozione delle soluzioni alternative.
+:::
+
+:::exam-lens Punti d’esame per itil-1.4
+Valuti benefici ed esiti insieme a costi, rischi ed esperienza per provider e consumatore. Cerchi contributi attivi di entrambe le parti nella co-creazione del valore. Non usi il rilascio tecnico o gli accessi come prova autonoma di valore continuativo.
+:::
 
 ## Riepilogo
 

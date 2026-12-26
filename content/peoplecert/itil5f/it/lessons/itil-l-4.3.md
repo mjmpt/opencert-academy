@@ -1,14 +1,30 @@
 ---
-id: itil-l-4.3
-exam: itil5f
-lang: it
+id: "itil-l-4.3"
+exam: "itil5f"
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: ["itil-4.3"]
+lang: "it"
 title: "Governance e le sue attività abilitanti"
 summary: "Spiegare la governance, il suo scopo e le attività che la rendono possibile."
+origin: ai-draft
+sources:
+  - url: "https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5"
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["Alignment between governance, practices and continual improvement", "Holistic thinking across people, technology and partners"]
+  - url: "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["ITIL Value System", "value chain activities"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenario
-
-Un dettagliante energetico scopre che i team regionali hanno approvato per due anni i propri contratti con fornitori, eccezioni sulla conservazione dei dati e cambiamenti di sistema nel weekend. Ogni decisione aveva senso localmente, eppure l'organizzazione non sa rispondere chi ha accettato il rischio totale o se i regolatori vedranno una posizione coerente. Il consiglio chiede una governance che indirizzi e supervisioni senza trasformare ogni scelta operativa in un punto di comitato, e le attività abilitanti che mantengono reale la direzione: politiche, diritti decisionali, revisione delle prestazioni ed evidenze di audit.
+:::brief Controllo delle decisioni nell’energy retail
+Un audit rileva contratti regionali indipendenti, eccezioni ai dati dei clienti e cambiamenti di fatturazione rischiosi senza visibilità centrale. Il board non sa chi abbia accettato il rischio complessivo. Governance deve fissare direzione e soglie, lasciando le decisioni operative entro limiti chiari.
+:::
 
 ## Ciò che deve sapere
 
@@ -56,11 +72,10 @@ Progetti il reset di governance del dettagliante con diritti decisionali, limiti
 6. Registri ogni decisione riservata nel registro di governance con motivazione e data di revisione.
 
 ```text
-decision rights: regional, central, board reserved
-limits: contracts, retention, weekend change
-monitoring: outcomes, exceptions, audit evidence
-risk appetite: stated, exceptions owned
-review rhythm: monthly, policy learning included
+Reset governance retailer energetico:
+- Livelli decisionali: regionale (operation standard) | centrale (fatturazione/vendor > $50k) | Board (statuto/dati)
+- Regola eccezioni: responsabile nominato, rischio documentato e revisione obbligatoria di scadenza a 90 giorni
+- Igiene soglie: audit semestrale che ritira limiti obsoleti e aggiunge nuove regole normative
 ```
 
 Il reset ripristina la direzione senza nazionalizzare ogni scelta. Le regioni mantengono la velocità dentro limiti pubblicati. Le eccezioni guadagnano responsabili ed evidenze. Le eccezioni ripetute insegnano alla politica dove la realtà si è mossa, il che mantiene la governance legittima invece che teatrale.
@@ -86,6 +101,18 @@ Il reset ripristina la direzione senza nazionalizzare ogni scelta. Le regioni ma
 - Nomini diritti decisionali, limiti di politica e responsabili delle eccezioni nelle risposte di governance.
 - Usi escalation basata sul rischio dentro limiti chiari.
 - Chiuda il ciclo dalle evidenze di monitoraggio all'apprendimento di politica.
+
+:::predict Perché non sottoporre tutte le decisioni operative a basso rischio al board centrale?
+Mandare ogni decisione routinaria a basso rischio al board centrale confonde governance e operatività e crea code di approvazione. Definisca limiti e deleghe: gli owner operativi decidono entro soglie concordate, mentre le eccezioni salgono al livello appropriato.
+:::
+
+:::warning Errori di governance
+Non lasciare decisioni senza autorità o soglie. Non centralizzare ogni scelta di routine. Mantenga evidenza dell’accettazione del rischio e delle eccezioni. Governance dirige e assicura; i team operativi eseguono entro l’autorità delegata.
+:::
+
+:::exam-lens Punti d’esame per itil-4.3
+Distingua Governance da gestione operativa. Identifichi autorità, limiti decisionali, assurance e responsabilità. Le decisioni ordinarie restano ai livelli delegati; rischio oltre tolleranza e deroghe richiedono escalation documentata.
+:::
 
 ## Riepilogo
 

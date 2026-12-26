@@ -1,14 +1,30 @@
 ---
-id: itil-l-2.2
-exam: itil5f
-lang: it
+id: "itil-l-2.2"
+exam: "itil5f"
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: ["itil-2.2"]
+lang: "it"
 title: "Fattori interni ed esterni attraverso le dimensioni"
 summary: "Analizzare i fattori interni ed esterni che influenzano le quattro dimensioni."
+origin: ai-draft
+sources:
+  - url: "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["four dimensions", "Organizations and People"]
+  - url: "https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5"
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["Alignment between governance, practices and continual improvement", "Holistic thinking across people, technology and partners"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenario
-
-Una banca regionale pianifica supporto serale per il banking alle piccole imprese dopo che un concorrente lancia un onboarding veloce. Internamente, la banca affronta carenze di personale, controlli legacy di identità e una politica sui rischi scritta per gli orari di filiale. Esternamente, cambiamenti normativi raggiungono le piccole imprese, un fornitore software chiave alza i prezzi e i clienti si aspettano percorsi mobile first. Il responsabile della pianificazione deve separare ciò che la banca controlla da ciò che la preme, poi mostrare come ogni fattore ricade su persone, processi, tecnologia e partner prima che il denaro sia impegnato.
+:::brief Pianificazione del supporto serale bancario
+Una banca regionale vuole ampliare il supporto serale alle piccole imprese. Internamente mancano addetti serali, le schermate di verifica identità sono legacy e la policy di rischio è limitata agli orari di filiale. All’esterno cambiano le norme, il fornitore aumenta i canoni del 18% e i clienti si aspettano servizi mobile. Mappi fattori interni ed esterni sulle quattro dimensioni.
+:::
 
 ## Ciò che deve sapere
 
@@ -50,11 +66,10 @@ Costruisca la mappa dei fattori per la decisione sul supporto serale e la trasfo
 6. Revisioni la mappa trimestralmente così la nuova pressione esterna entra nella pianificazione prima di diventare un incidente.
 
 ```text
-internal: staffing gaps, legacy checks, policy hours
-internal owners: operations, risk, technology leads
-external: competitor launch, supplier price rise, regulation
-responses: hiring plan, process redesign, partner terms
-review: quarterly factor and dimension check
+Estratto registro fattori banca serale:
+- Interni sotto controllo: copertura del personale (Ops Lead), controllo ID legacy (Tech Lead), orari di policy (Risk Lead)
+- Esterni monitorati: avviso normativo (Legal, revisione Q3), rinnovo vendor +18% (Vendor Mgr, T-120d)
+- Regola: la data di lancio è subordinata al finanziamento delle risposte interne per tutte e quattro le dimensioni
 ```
 
 La mappa trasforma l'ansia in risposte con responsabilità. La pressione esterna resta visibile senza fingere che la banca la controlli. I responsabili interni ricevono azioni finanziate legate alle dimensioni, il che è esattamente l'analisi che uno scenario d'esame premia quando chiede cosa fare dopo.
@@ -80,6 +95,18 @@ La mappa trasforma l'ansia in risposte con responsabilità. La pressione esterna
 - Mappi ogni fattore alla dimensione che preme e all'esito a rischio.
 - Risponda alla pressione esterna con risposte interne assegnate e contingenze.
 - Aggiorni la mappa dei fattori con un ritmo, non solo dopo gli incidenti.
+
+:::predict La policy interna sugli orari di filiale è un vincolo esterno non modificabile?
+Un responsabile dice che la vecchia policy bancaria sugli orari di filiale è un vincolo esterno non modificabile prima del lancio serale. Come la classifica? È interna: è stata definita e governata dall’organizzazione, quindi un responsabile del rischio può riesaminarla o autorizzare eccezioni. Una legge emanata dal regolatore è invece esterna.
+:::
+
+:::warning Errori nell’analisi dei fattori
+Non definisca “esterni” sistemi legacy e policy interne difficili da cambiare: hanno proprietari interni. Regolamenti e prezzi di mercato sono esterni, anche se la risposta organizzativa è interna. Colleghi i trend PESTLE a personale, flusso, tecnologia o fornitori. Riesamini l’ambiente a intervalli regolari, non solo al lancio.
+:::
+
+:::exam-lens Punti d’esame per itil-2.2
+Classifichi fattori interni controllabili e pressioni PESTLE esterne. Distingua l’aumento del prezzo del fornitore dalla risposta interna, per esempio rinegoziare o riprogettare il flusso. Per ogni fattore rilevante indichi la dimensione colpita, il responsabile e una cadenza di revisione.
+:::
 
 ## Riepilogo
 

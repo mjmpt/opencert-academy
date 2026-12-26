@@ -1,14 +1,30 @@
 ---
-id: itil-l-6.2
-exam: itil5f
-lang: it
+id: "itil-l-6.2"
+exam: "itil5f"
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: ["itil-6.2"]
+lang: "it"
 title: "Governance e capacità dell'AI"
 summary: "Spiegare la governance dell'AI e usare la valutazione delle capacità per far crescere l'uso dell'AI in modo responsabile dentro il sistema di valore."
+origin: ai-draft
+sources:
+  - url: "https://www.peoplecert.org/help-and-support/faq-itil"
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["AI governance does not operate in isolation", "Complexity-Ready ITIL (Version 5)", "automate work, enhance decision-making", "designing, delivering, managing, and improving"]
+  - url: "https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5"
+    title: "ITIL Foundation (Version 5) (ITIL)"
+    checked: 2026-12-12
+    expect: ["product and service lifecycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenario
-
-Una banca consente alle unità di business di adottare assistenti AI velocemente. Entro un trimestre, un'unità redige lettere ai clienti senza revisione, un'altra alimenta dati contrattuali in uno strumento non approvato e una terza riporta eccellenti risparmi di tempo che nessuno può verificare. Il direttore rischi non vieta l'AI. Invece la banca fissa una governance dell'AI: casi d'uso approvati, regole sui dati, responsabilità umana, livelli di rischio ed evidenze di capacità per unità. L'uso dell'AI continua, ma ora ogni unità deve mostrare la capacità di eseguire il proprio caso d'uso in sicurezza prima che l'ambito si allarghi.
+:::brief Revisione dei rischi AI nella banca
+In novanta giorni tre divisioni adottano assistenti senza supervisione: lettere di prestito non revisionate, contratti del fornitore inseriti in uno strumento pubblico e risparmi dichiarati senza audit. Il CRO rifiuta sia il divieto totale sia l’uso libero e integra governance AI e valutazione delle capacità nel Value System.
+:::
 
 ## Ciò che deve sapere
 
@@ -38,6 +54,55 @@ Preferisca le risposte che richiedono registri, campioni e revisioni rispetto a 
 
 La verifica richiede un'osservazione nuova, non il ricordo della modifica appena fatta. Riapra il record del ticket per il rollout della governance AI della banca e confronti il valore precedente, l'azione intrapresa e il valore successivo negli stessi campi. Verifichi anche la persistenza oltre al risultato immediato: un'impostazione salvata nel posto sbagliato, un ruolo concesso al gruppo sbagliato o un documento collegato al record di servizio sbagliato supereranno un controllo rapido e falliranno alla prossima verifica o al prossimo incidente. Guardi anche ai record vicini. Se è cambiato un record fornitore, confermi che il record del consumatore del servizio punti ancora al contratto attivo. Se è cambiata una mappa del value stream, confermi che responsabile e conteggi correnti dei passaggi corrispondano ancora alla board del team. Se è stata aggiornata una guida alle pratiche, confermi che la procedura locale punti alla nuova versione e non a una copia scaricata che nessuno possiede più. Registri la fonte esatta consultata, la data e il campo che ha provato il successo, così un revisore può ripetere il controllo senza chiederLe di accedere di nuovo. Questa abitudine trasforma una risposta plausibile in evidenza, e l'evidenza è ciò che le opzioni d'esame premiano quando due scelte sembrano utili ma solo una corrisponde a obiettivo, ambito e vincolo dichiarati.
 
+## Laboratorio decisionale: governare l’AI con evidenze
+
+```oca-lab
+{
+  "id": "itil-l-6-2-aigov-branch",
+  "type": "branch",
+  "title": "Stabilire una governance AI per livelli e la prontezza delle capacità",
+  "prompt": "Prenda due decisioni consecutive di governance per controllare i rischi dell’AI senza bloccare il valore legittimo per l’organizzazione.",
+  "trademark": "Esercizio illustrativo di governance. ITIL è un marchio registrato di PeopleCert. OpenCert Academy non è affiliata né approvata da PeopleCert.",
+  "start": "g1",
+  "nodes": {
+    "g1": {
+      "prompt": "Passaggio 1: dopo aver scoperto che un team ha incollato contratti di fornitori in uno strumento pubblico non approvato e un altro ha inviato ai clienti lettere generate dall’AI senza revisione, quale modello di governance dovrebbe introdurre il Chief Risk Officer?",
+      "choices": [
+        {
+          "label": "Creare un registro centrale dei casi d’uso AI con livelli di rischio espliciti (bozze interne a basso rischio rispetto a output regolamentati o destinati ai clienti ad alto rischio), regole sui dati approvati, responsabili nominati e verifiche campionarie della qualità integrate nelle pratiche del Value System",
+          "outcome": "Governance AI abilitante e bilanciata",
+          "verdict": "best",
+          "explain": "Una governance per livelli protegge dati regolamentati e clienti, consentendo al contempo un uso rapido degli strumenti interni a basso rischio ed evitando sia esposizioni avventate sia soluzioni AI ombra.",
+          "next": "g2"
+        },
+        {
+          "label": "Imporre un divieto aziendale a tempo indeterminato su tutti gli strumenti AI finché un nuovo dipartimento AI separato non potrà approvare manualmente ogni singolo prompt",
+          "outcome": "Genera AI ombra e blocca il valore",
+          "verdict": "avoid",
+          "explain": "Divieti indiscriminati e colli di bottiglia nelle approvazioni centralizzate spingono i team verso strumenti personali non approvati e bloccano incrementi di produttività sicuri e verificabili."
+        }
+      ]
+    },
+    "g2": {
+      "prompt": "Passaggio 2: un’unità aziendale chiede di estendere il proprio assistente AI alla consulenza ipotecaria regolamentata il prossimo mese. Una valutazione ITIL AI Capability rileva strumenti adeguati e leadership motivata, ma qualità dei dati debole e nessun campionamento dell’accuratezza. Cosa dovrebbe guidare la decisione di estensione?",
+      "choices": [
+        {
+          "label": "Approvare subito l’estensione perché i benchmark del vendor software indicano un’accuratezza del 96% e la leadership sostiene il progetto",
+          "outcome": "Estende l’uso oltre il collegamento più debole delle capacità",
+          "verdict": "avoid",
+          "explain": "I benchmark del vendor non sostituiscono mai la qualità dei propri dati né il campionamento dell’accuratezza. Estendere l’uso con dati deboli moltiplica le violazioni di conformità regolamentare."
+        },
+        {
+          "label": "Sospendere l’estensione alla consulenza regolamentata, finanziare prima la correzione degli elementi di capacità più deboli (qualità dei dati e campionamento degli output) e ampliare l’ambito solo quando le evidenze operative confermano prestazioni sicure",
+          "outcome": "Evoluzione delle capacità guidata dalle evidenze",
+          "verdict": "best",
+          "explain": "ITIL AI Capability Model regola il ritmo di adozione rafforzando il collegamento più debole rilevato (responsabilità, dati, strumenti, competenze o misurazione) prima di estendere l’uso a casi più rischiosi."
+        }
+      ]
+    }
+  }
+}
+```
 ## Come funziona nella pratica
 
 Costruisca la governance dell'AI e una baseline delle capacità per le unità di business della banca che adottano assistenti.
@@ -50,11 +115,11 @@ Costruisca la governance dell'AI e una baseline delle capacità per le unità di
 6. Revisioni il registro trimestralmente: ritiri gli usi falliti, allarghi quelli provati, pubblichi le evidenze.
 
 ```text
-register: use case, owner, data, risk tier
-rules per tier: auto-run, review, sign-off
-capability baseline: accountability, data, tooling, skills, measurement
-weakest element funded first
-evidence: quality samples, incident log, quarterly review
+Registro casi d’uso AI banca regionale (revisione governance Q2):
+- UC-01 Riepilogo operation interna: livello Low | responsabile Ops Lead | accuratezza 96% -> ampliare accesso
+- UC-02 Verifica clausole procurement: livello Med | responsabile Legal Lead | endpoint approvato applicato -> monitorare
+- UC-03 Lettere prestiti clienti: livello High | responsabile Credit Dir | gate approvazione umana obbligatorio attivo
+- UC-04 Assistente consulenza mutui: sospeso | dati deboli + zero campionamento -> correggere dati prima di estendere
 ```
 
 L'esempio della banca mostra la governance come abilitante invece che freno. Le regole per livelli permettono alla redazione a basso rischio di muoversi velocemente mentre gli usi che influiscono sui clienti guadagnano fiducia attraverso evidenze di capacità. La valutazione delle capacità fornisce la sequenza: corregga l'elemento più debole, lo provi con campioni, poi allarghi l'ambito. Quella sequenza rispecchia il miglioramento continuo e mantiene la crescita dell'AI dentro il sistema di valore invece che accanto ad esso.
@@ -79,6 +144,14 @@ L'esempio della banca mostra la governance come abilitante invece che freno. Le 
 - Usi il modello delle capacità per trovare l'elemento più debole prima di scalare l'uso AI.
 - Collochi i controlli AI dentro governance, attività della chain, pratiche e miglioramento.
 - Richieda registri, campioni e revisioni come base di evidenze per la fiducia.
+
+:::predict Perché i provider AI vanno governati come fornitori strategici dentro le pratiche ITIL?
+I provider AI gestiscono dati, disponibilità, prezzi, retention e obblighi normativi come altri fornitori strategici. Usare Supplier Management e Information Security rende applicabili contratti, confini dei dati e percorsi incidenti prima che entrino record sensibili.
+:::
+
+:::exam-lens Punti d’esame per itil-6.2
+Integra policy nella Governance, esecuzione in Value Chain e Practices, verifiche in Continual Improvement. Usi livelli di rischio e registro dei casi d’uso invece di divieti. Valuti la capacità AI interna e rafforzi l’elemento più debole prima di scalare.
+:::
 
 ## Riepilogo
 

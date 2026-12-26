@@ -1,14 +1,30 @@
 ---
-id: itil-l-3.4
-exam: itil5f
-lang: it
+id: "itil-l-3.4"
+exam: "itil5f"
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: ["itil-3.4"]
+lang: "it"
 title: "Attività di transizione"
 summary: "Spiegare il lavoro di transizione che porta le offerte in sicurezza nell'uso reale."
+origin: ai-draft
+sources:
+  - url: "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["The product and service lifecycle", "operation, delivery and support"]
+  - url: "https://www.peoplecert.org/help-and-support/faq-itil"
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenario
-
-Un gruppo scolastico migra la pianificazione degli esami a una nuova piattaforma durante le vacanze estive. La costruzione ha superato i test a maggio, la formazione del personale è finita a giugno e il fornitore dichiara prontezza a luglio. Le iscrizioni di agosto espongono poi dati mancanti sulle aule, controlli di accessibilità non verificati e uno script del service desk scritto per il vecchio sistema. Il responsabile della transizione deve spiegare perché verificare le funzionalità non è mai stato transizione di un servizio, e quali evidenze di prontezza avrebbero dovuto regolare la data di entrata in esercizio.
+:::brief Prontezza della migrazione del servizio esami
+La rete scolastica migra la pianificazione degli esami durante l’estate. I test funzionali passano, i webinar terminano e il fornitore dichiara “Ready”; ad agosto mancano aule, il lettore di schermo fallisce e il service desk usa script del sistema ritirato. Transition richiede evidenze oltre ai test funzionali.
+:::
 
 ## Ciò che deve sapere
 
@@ -50,11 +66,12 @@ Ricostruisca il piano di transizione scolastica con gate di prontezza che avrebb
 6. Presidi il supporto precoce in esercizio ogni giorno durante le iscrizioni, poi lo riduca in base alle misure di esito.
 
 ```text
-gate evidence: data reconciled, accessibility passed, support trained
-peak test: registration volumes and scripts
-rollback: rehearsed trigger and owner
-supplier cover: confirmed for registration window
-early life: daily checks until outcomes stable
+Checklist di prontezza Transition ricostruita (pianificazione esami):
+- Gate dati: 100% delle tabelle di aule e candidati riconciliato e firmato dai registrar scolastici
+- Picco e accesso: test carico a 2x il picco di registrazione e superamento verifica screen reader assistivo
+- Gate supporto: nuovi script help desk attivi; prove dei 10 incidenti principali eseguite
+- Gate rollback: trigger di fallback provato e autorità go/no-go del Service Owner nominato
+- Early life: huddle ELS giornaliero durante la settimana di registrazione; riduzione solo dopo 5 giorni stabili
 ```
 
 Il piano ricostruito tratta la prontezza come evidenza attraverso le dimensioni. Dati, persone, processo, tecnologia e copertura dei partner regolano ciascuno la data. Il supporto precoce in esercizio trasforma la prima settimana di iscrizioni in apprendimento supervisionato invece di fallimento pubblico, il che protegge la fiducia in un servizio che le scuole usano nel momento più pressante.
@@ -80,6 +97,18 @@ Il piano ricostruito tratta la prontezza come evidenza attraverso le dimensioni.
 - Regoli le date di esercizio con evidenze su persone, processo, informazioni, tecnologia e partner.
 - Provi il ritorno indietro e nomini il suo trigger e responsabile.
 - Finanzi il supporto precoce in esercizio adeguato a rischio e picchi d'uso.
+
+:::predict Quali evidenze di prontezza mancano quando i test funzionali passano ma il go-live fallisce?
+Servono prontezza di persone e processi, script di supporto aggiornati, esercitazioni del service desk e controllo di rischio Transition con trigger e owner del rollback provati. I test funzionali non dimostrano che il supporto sappia ripristinare il servizio live.
+:::
+
+:::warning Errori nella transizione
+QA del software non equivale a prontezza del servizio. Una data di lancio non sostituisce evidenze dei gate. Formi anche il service desk, non solo gli utenti. Provi il trigger del rollback e verifichi migrazione dati, capacità dei partner e script.
+:::
+
+:::exam-lens Punti d’esame per itil-3.4
+Distingua test di build da prontezza Transition di persone, processi, dati, tecnologia e partner. Richieda evidenze oggettive e rollback provato con owner nominato. Usi Early Life Support commisurato al rischio e ai picchi.
+:::
 
 ## Riepilogo
 
