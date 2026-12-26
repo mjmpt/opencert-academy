@@ -27,6 +27,14 @@ Open **https://opencertacademy.org/** in any current browser (Chrome, Edge, Fire
 - **Your progress stays in your browser.** Lessons you mark as done and your practice results are stored on your device (browser storage), never sent anywhere. The site asks the browser to keep this storage permanently.
 - **Keep a backup file.** On **My progress**, save your progress to a small file and load it back on another browser or computer. The site reminds you every week if you have not saved, and warns you when the browser may not keep your data (private windows, storage turned off, low space). Clearing your browser data removes the progress, so keep the file.
 
+### Learning dashboard
+
+Open **My courses** or choose **Learning dashboard** on a course page. Set an optional exam date, minutes per study day and a weekly goal. The dashboard starts with 30 minutes and five days a week. It estimates the reading pace needed before the exam, using the remaining lesson times. Allow extra time for labs and practice.
+
+Today's plan links to unfinished practice, due questions, lessons and labs. The dashboard shows recent scores, results by domain and objective, and outstanding labs. Preparation averages the share of lessons completed, the share of labs completed where available, and the share of the question bank last answered correctly with confidence. It is a study indicator, not an exam score prediction.
+
+Schedules and lab completions stay in your browser and travel with new progress backups. Earlier backups still load. To include lab completions from an earlier version, create a fresh backup on the device where you completed them. Save a course again while online to update an older offline copy.
+
 ### Personalized practice
 
 Open a course and choose **Personalized practice** in the practice section. Start with a short assessment or choose a domain, objective and question count. Recommended review puts due questions first, then unseen questions from weaker objectives, followed by other unseen questions. You can also practice only your mistakes or browse the mistake notebook for explanations and related lessons.

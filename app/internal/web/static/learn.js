@@ -27,11 +27,16 @@
       var m = loadLabs();
       m[id] = Date.now();
       window.localStorage.setItem(LAB_KEY, JSON.stringify(m));
+      doc.dispatchEvent(new CustomEvent("oca:labdone", { detail: m }));
     } catch (e) { /* storage off */ }
   };
   var isLabDone = function (id) {
     var m = loadLabs();
-    return Boolean(id && m[id]);
+    if (m[id]) return true;
+    try {
+      var progress = JSON.parse(window.localStorage.getItem("oca:progress"));
+      return Boolean(progress && progress.labs && progress.labs[id]);
+    } catch (e) { return false; }
   };
 
   var el = function (tag, cls, text) {
@@ -503,7 +508,7 @@
     hintBtn.type = "button";
     var resetBtn = el("button", "btn ghost small", "Reset console");
     resetBtn.type = "button";
-    var status = el("span", "oca-wcount", isLabDone(spec.id) ? "Completed earlier" : "0 / " + tasks.length + " tasks");
+    var status = el("span", "oca-wcount");
     ctl.appendChild(hintBtn);
     ctl.appendChild(resetBtn);
     ctl.appendChild(status);
@@ -1761,6 +1766,13 @@
     if (!spec) return;
     if (kind === "walkthrough") initWalkthrough(node, spec);
     else if (kind === "lab") {
+      node.id = "lab-" + spec.id;
+      // The exercise itself resets on reload. Preserve prior verification
+      // separately from the task counter for this run.
+      if (isLabDone(spec.id)) {
+        var badge = el("span", "tag brand", (window.ocaText || {})["dash.done"] || "Completed");
+        node.querySelector(".oca-whead").appendChild(badge);
+      }
       if (spec.type === "terminal") initTerminal(node, spec);
       else if (spec.type === "code") initCode(node, spec);
       else if (spec.type === "policy") initPolicy(node, spec);

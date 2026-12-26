@@ -1678,3 +1678,59 @@ form.quiz > .qbar { position: sticky; top: 63px; z-index: 30; background: var(--
 .adapt-field, .adapt-select, .adapt-stat { min-width: 0; }
 .adapt-field { grid-template-columns: minmax(0, 1fr); }
 .adapt-objective a { color: var(--link); }
+
+/* Personal study dashboard */
+[data-dashboard], .dash-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; overflow-wrap: anywhere; }
+[data-dashboard] { margin-block: 0 36px; }
+.dash-picker { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; font-size: .85rem; font-weight: 650; }
+.dash-picker select { font-size: 1rem; height: 46px; }
+.dash-body .dash-course { margin: 0; padding: 0; border: 0; font-size: clamp(1.15rem, 3vw, 1.65rem); }
+.dash-course a { color: var(--ink); text-decoration: none; }
+.dash-course a:hover { text-decoration: underline; }
+.dash-overview { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.dash-body .adapt-panel { margin: 0; padding: clamp(14px, 2.5vw, 24px); }
+.dash-body h3 { margin: 0 0 10px; font-size: 1.12rem; }
+.dash-prep h3 { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+.dash-prep h3 strong { font-size: 1.75rem; color: var(--brand); font-variant-numeric: tabular-nums; }
+.dash-metric { display: grid; gap: 6px 12px; grid-template-columns: 1fr auto; margin-block: 14px; font-size: .9rem; }
+.dash-metric progress, .dash-chart-meter { grid-column: 1 / -1; width: 100%; height: 10px; accent-color: var(--brand); }
+.dash-today { background: linear-gradient(140deg, var(--brand-soft), var(--surface)); border-block-start: 3px solid var(--brand); }
+.dash-task { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 3px 8px; padding: 12px 0; border-top: 1px solid var(--line-2); color: var(--link); text-decoration: none; }
+.dash-task:hover strong { text-decoration: underline; }
+.dash-task span { grid-column: 1; font-size: .88rem; color: var(--ink-2); }
+.dash-task svg { grid-area: 1 / 2 / 3; }
+.dash-open { display: block; margin-top: 8px; }
+.dash-fields { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+.dash-fields input { min-width: 0; min-height: 44px; font-size: 1rem; }
+.dash-plan [role=status]:not(:empty) { margin-top: 10px; }
+.dash-pace { display: flex; gap: 8px 18px; flex-wrap: wrap; align-items: center; margin-top: 14px; font-size: .85rem; }
+.dash-pace > p { margin: 0; }
+.dash-pace .weekdots { flex: 1 1 100%; }
+.dash-pace .weekgoal { flex-basis: auto; margin: 0; margin-inline-start: 6px; }
+.dash-counts { display: flex; gap: 4px 14px; flex-wrap: wrap; font-weight: 450; color: var(--ink-2); font-size: .82rem; margin-block: 5px; }
+.dash-counts b { color: var(--brand); }
+.dash-topic { border-inline-start: 2px solid var(--line); margin-top: 12px; font-size: .9rem; }
+.dash-topic bdi { font-weight: 650; }
+.oca-lab[id] { scroll-margin-block-start: 7rem; }
+.dash-section { min-width: 0; }
+.dash-chart { display: grid; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.dash-chart-item { min-width: 0; }
+.dash-chart-link { display: grid; grid-template-columns: minmax(5.5rem, auto) minmax(0, 1fr) minmax(3rem, 2fr) auto auto; gap: 8px 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-sm); color: var(--ink); text-decoration: none; background: var(--surface-2); }
+.dash-chart-link:hover { border-color: var(--brand); }
+.dash-chart-date, .dash-chart-mode, .dash-chart-count { color: var(--ink-2); font-size: .82rem; }
+.dash-chart-meter { grid-column: auto; }
+.dash-chart-score { color: var(--brand); }
+.dash-group { padding: 10px 0; border-top: 1px solid var(--line); }
+.dash-group > summary { cursor: pointer; font-weight: 700; }
+.dash-topic { padding-inline-start: 12px; }
+.dash-lesson-links { display: flex; flex-wrap: wrap; gap: 6px 12px; grid-column: 1 / -1; }
+.dash-labs { display: grid; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.dash-lab-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-2); }
+@media (max-width: 640px) {
+  .dash-overview { grid-template-columns: minmax(0, 1fr); }
+  .dash-fields .adapt-field { flex-basis: 100%; }
+  .dash-chart-link { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; }
+  .dash-chart-meter { grid-column: 1; grid-row: 2; }
+  .dash-chart-score { grid-column: 2; grid-row: 2; }
+  .dash-chart-count { grid-column: 1 / -1; }
+}

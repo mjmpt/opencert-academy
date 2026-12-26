@@ -205,7 +205,14 @@ type Lesson struct {
 	HasInteractive bool          `yaml:"-"` // embeds walkthrough or lab widget
 	FigureRefs     []string      `yaml:"-"` // /static/course/... paths referenced
 	WidgetIDs      []string      `yaml:"-"` // walkthrough/lab IDs checked for uniqueness
+	Labs           []LabRef      `yaml:"-"` // rendered oca-lab IDs and titles
 	WidgetProblems []string      `yaml:"-"` // schema or attribution issues checked by lib.Check
+}
+
+// LabRef identifies a rendered interactive lab in a lesson.
+type LabRef struct {
+	ID    string
+	Title string
 }
 
 // CourseAsset is one shared media or data file under content/<vendor>/<exam>/assets/.

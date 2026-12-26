@@ -160,6 +160,7 @@ type renderedLesson struct {
 	CustomCallouts bool
 	FigureRefs     []string
 	WidgetIDs      []string
+	Labs           []LabRef
 	Problems       []string
 }
 
@@ -260,12 +261,13 @@ func renderLessonBody(raw []byte, md goldmark.Markdown) (renderedLesson, error) 
 						wordLines = append(wordLines, text)
 					}
 				case "oca-lab":
-					markup, wid, text, probs := buildLab(rawJSON)
+					markup, lab, text, probs := buildLab(rawJSON)
 					res.Problems = append(res.Problems, probs...)
-					if wid != "" {
-						res.WidgetIDs = append(res.WidgetIDs, wid)
+					if lab.ID != "" {
+						res.WidgetIDs = append(res.WidgetIDs, lab.ID)
 					}
 					if markup != "" {
+						res.Labs = append(res.Labs, lab)
 						res.HasInteractive = true
 						addBlock(markup)
 						wordLines = append(wordLines, text)
@@ -543,10 +545,10 @@ func checkRegex(context, pat string) string {
 	return ""
 }
 
-func buildLab(raw string) (string, string, string, []string) {
+func buildLab(raw string) (string, LabRef, string, []string) {
 	var spec labSpec
 	if err := json.Unmarshal([]byte(raw), &spec); err != nil {
-		return "", "", "", []string{"oca-lab invalid JSON: " + err.Error()}
+		return "", LabRef{}, "", []string{"oca-lab invalid JSON: " + err.Error()}
 	}
 	var probs []string
 	if strings.TrimSpace(spec.ID) == "" {
@@ -675,7 +677,7 @@ func buildLab(raw string) (string, string, string, []string) {
 	compact, err := compactJSON(raw)
 	if err != nil {
 		probs = append(probs, "oca-lab compact JSON: "+err.Error())
-		return "", spec.ID, "", probs
+		return "", LabRef{ID: spec.ID, Title: spec.Title}, "", probs
 	}
 
 	var b strings.Builder
@@ -704,7 +706,7 @@ func buildLab(raw string) (string, string, string, []string) {
 		b.WriteString(`</span></p>`)
 	}
 	b.WriteString(`</section>`)
-	return b.String(), spec.ID, spec.Title + " " + spec.Prompt, probs
+	return b.String(), LabRef{ID: spec.ID, Title: spec.Title}, spec.Title + " " + spec.Prompt, probs
 }
 
 func labBadge(kind string) string {

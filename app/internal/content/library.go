@@ -438,6 +438,7 @@ func loadLesson(raw []byte, md goldmark.Markdown) (*Lesson, error) {
 	l.HasInteractive = rendered.HasInteractive
 	l.FigureRefs = rendered.FigureRefs
 	l.WidgetIDs = rendered.WidgetIDs
+	l.Labs = rendered.Labs
 	l.WidgetProblems = rendered.Problems
 	l.Minutes = readingMinutes(rendered.PlainWords)
 	return l, nil
