@@ -29,9 +29,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A school network lets every classroom laptop reach the finance server because they share one flat network, and a contractor plugs in a personal laptop in a corridor socket to test a printer. The network manager wants rules that keep teaching devices useful, keep finance isolated, and stop unknown devices from joining freely. This lesson covers access control at network scale: traffic filtering, segmentation, authenticated admission and the reviews that keep rules honest.
+:::
 
 ## What you need to know
 
@@ -83,21 +83,71 @@ Zones bounded the blast radius before admission checked identity. Classroom devi
 
 Segment first by trust, filter at boundaries with stateful rules, and authenticate before admission. Every rule needs an owner, test evidence and a review date.
 
-## Common pitfalls
+:::predict A guest device receives a valid address and can browse public sites. It can also open an internal payroll page. Which control should the operator verify?
+Review the effective segmentation policy between the guest network and internal applications. Successful address assignment confirms connectivity, while the payroll result contradicts the intended access boundary.
+:::
 
+```oca-lab
+{
+  "id": "sscp-6.3-review",
+  "type": "branch",
+  "title": "Verify a guest network change",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The approved design permits public browsing and denies internal application access. What should the acceptance test include?",
+      "choices": [
+        {
+          "label": "Use an authorized guest test device to verify browsing and denial at a designated internal test service.",
+          "verdict": "best",
+          "outcome": "The test checks both requirements.",
+          "explain": "A positive test alone cannot establish that the internal boundary holds.",
+          "next": "second"
+        },
+        {
+          "label": "Confirm only that the device receives an address.",
+          "verdict": "avoid",
+          "outcome": "The application boundary remains untested.",
+          "explain": "Address assignment says nothing about the destination policy."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The internal test is denied but the guest portal now fails. Can the change be signed off?",
+      "choices": [
+        {
+          "label": "Approve the change because internal access is blocked.",
+          "verdict": "avoid",
+          "outcome": "Guests still cannot complete admission.",
+          "explain": "The denial satisfies only one part of the design."
+        },
+        {
+          "label": "Keep it open and review the portal dependency with the network owner.",
+          "verdict": "best",
+          "outcome": "The service regression is tracked.",
+          "explain": "The guest workflow must still work under the approved restrictions."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Running one flat network where classroom devices can probe finance servers freely.
 - Placing correct rules at the wrong boundary or after broad permits that match first.
 - Letting unknown devices join by plugging into live ports without authentication.
 - Creating permanent exception ports for printers and legacy devices with no scope.
 - Keeping incident era openings forever because nobody reviews rule use and expiry.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Place ACLs and stateful filtering at trust boundaries with correct order and logging.
 - Design zones from data flows with default deny between different trust levels.
 - Authenticate devices with 802.1X style admission and quarantine failures.
 - Scope exception devices by profile to minimal segments with review dates.
 - Review, test and prune rules by owner, purpose, hits and expiry.
+:::
 
 ## Summary
 

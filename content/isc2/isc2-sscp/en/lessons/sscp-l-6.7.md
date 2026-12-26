@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A warehouse installs temperature sensors, badge readers and camera units from three vendors, all joining the same network as office laptops. Months later sensors report to a vendor cloud over plain factory credentials, cameras phone home to unexpected addresses, and nobody knows which devices still receive updates. The operations manager wants the sensing benefits without giving constrained devices a route into office systems. This lesson covers IoT inventory, hardening by procurement, segmentation and behavioural monitoring for devices that cannot protect themselves.
+:::
 
 ## What you need to know
 
@@ -80,21 +80,71 @@ Segmentation turned vague worry into enforceable flows. Each device class kept t
 
 Inventory ownership, procurement duties, narrow segmentation and network behaviour monitoring compensate for devices that cannot protect themselves.
 
-## Common pitfalls
+:::predict A facilities team wants a smart meter kept online after vendor support expires. It reports readings every 15 minutes and has no documented owner. Which evidence should the security team request?
+Identify the accountable owner, supported replacement date, required destinations and current software status. Review the consequence of a missed reading with facilities. If temporary operation is approved, document the restricted network paths, monitoring and exception expiry. Confirm that representative readings still reach the collection service after controls are applied. A regular reporting interval shows the device is active, but cannot establish supportability or acceptable residual risk.
+:::
 
+```oca-lab
+{
+  "id": "sscp-6.7-review",
+  "type": "branch",
+  "title": "Review a meter exception",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The meter needs one collector. A proposed rule allows access to all office systems. What scope should be reviewed?",
+      "choices": [
+        {
+          "label": "Limit the proposal to the documented collector flow and verify reporting.",
+          "verdict": "best",
+          "outcome": "The review links access to a business requirement.",
+          "explain": "The collector provides a specific destination for the required readings.",
+          "next": "second"
+        },
+        {
+          "label": "Approve the office segment because facilities manages it.",
+          "verdict": "avoid",
+          "outcome": "Unnecessary paths remain available.",
+          "explain": "Administrative ownership alone does not justify every destination."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The replacement is delayed past the exception date. What should happen next?",
+      "choices": [
+        {
+          "label": "Remove the expiry date from the ticket.",
+          "verdict": "avoid",
+          "outcome": "The record no longer reflects the approval.",
+          "explain": "Changing a date cannot authorize continued exposure."
+        },
+        {
+          "label": "Route updated risk and monitoring evidence to the authorized owner for a new decision.",
+          "verdict": "best",
+          "outcome": "Continued operation requires an explicit decision.",
+          "explain": "The earlier approval had a defined end date."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Joining sensors and cameras to the office network with general reachability.
 - Leaving factory default credentials in place because devices seem unimportant.
 - Trusting vendor cloud destinations without an explicit reviewed list.
 - Waiting for endpoint agents on devices that cannot run them.
 - Ignoring support end dates until unpatchable devices remain safety critical.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Inventory IoT devices with owners, firmware, data flows and cloud dependencies.
 - Set procurement duties for credentials, signed updates, encryption and support periods.
 - Segment device classes to narrow documented flows with default deny elsewhere.
 - Monitor network behaviour baselines for destinations, volumes and logins.
 - Replace or isolate unsupported devices at lifecycle end with owner decisions.
+:::
 
 ## Summary
 

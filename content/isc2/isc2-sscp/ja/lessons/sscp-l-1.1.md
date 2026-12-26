@@ -1,14 +1,42 @@
 ---
 id: sscp-l-1.1
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-1.1
 lang: ja
-title: "倫理コードと職業行動基準"
-summary: "倫理コードが課す専門職としての義務、利益相反の開示、能力の境界、そして記録に残す対応手順を解説します。"
+title: 倫理コードと職業行動基準
+summary: 倫理コードが課す専門職としての義務、利益相反の開示、能力の境界、そして記録に残す対応手順を解説します。
+origin: ai-draft
+sources:
+- url: https://www.isc2.org/ethics
+  title: ISC2 Code of Ethics (ISC2)
+  checked: 2026-12-10
+  expect:
+  - Code of Ethics
+- url: https://www.isc2.org/certifications/sscp
+  title: SSCP certification (ISC2)
+  checked: 2026-12-10
+  expect:
+  - Systems Security Certified Practitioner
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)
+  checked: 2026-12-10
+  expect:
+  - Security and Privacy Controls for Information Systems and Organizations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるクリニックの管理者が、現在の患者の予約エクスポートを個人用ドライブにコピーするよう担当者に依頼します。自宅で請求業務を続けられるようにするためです。この依頼はクリニックのプライバシー規則と、顧客データを慎重に扱う専門職としての義務に反しますが、管理者は月末の締切に選択肢がないと言い、コピーについては口外しないよう求めます。担当者には 1 時間で回答し、データを保護し、職場関係を損なわないことが求められています。このレッスンでは、その場面に対する落ち着いた手順を示します。適用される義務を名指しし、安全でない近道を断り、業務を完了させる適法な方法を提案し、後で判断を説明できるよう出来事を記録します。
+:::
 
 ## 押さえておくべきこと
 
@@ -33,19 +61,19 @@ summary: "倫理コードが課す専門職としての義務、利益相反の�
 クリニックのチケットは短い決定メモで閉じられます。以下のメモは、1 年後でも監査人が読める形式で、事実、適用した義務、準拠した代替案、フォローアップの担当者を示しています。
 
 ```text
-Ticket INC-4182 decision note
-Request: copy appointment export to personal drive for home billing work
-Data involved: patient names, appointment times, clinician notes (sensitive client data)
-Rule applied: employer privacy policy section 4 and professional confidentiality duty
-Decision: request declined, no copy made, no data left clinic systems
-Alternative offered: approved remote desktop session with multifactor sign in, 2 hours
-Follow up: manager to review month end staffing so deadline pressure does not recur
-Recorded by: practitioner on duty, ticket updated, copy retained in ticket system
+チケット INC-4182 の判断記録
+依頼: 自宅で請求業務を行うため、予約データのエクスポートを個人用ドライブにコピーする
+対象データ: 患者名、予約時刻、臨床担当者のメモ（機微な顧客データ）
+適用規則: 雇用主のプライバシーポリシー第4節および職業上の守秘義務
+判断: 依頼を却下。コピーは作成せず、診療所のシステム外へデータを持ち出さなかった
+提示した代替案: 多要素サインインを使う承認済みリモートデスクトップセッション、2時間
+フォローアップ: 期限の圧力が再発しないよう、マネージャーが月末の人員配置を見直す
+記録者: 当番の実務担当者。チケットを更新し、コピーをチケットシステムに保管
 
-What was said to the requester:
-- The export stays inside approved systems.
-- Remote access gives the same billing screens without a local copy.
-- If remote access fails, raise a service ticket before any export is approved.
+依頼者に伝えた内容:
+- エクスポートデータは承認済みシステム内に保管します。
+- リモートアクセスを使えば、ローカルコピーを作らずに同じ請求画面を利用できます。
+- リモートアクセスに失敗した場合は、エクスポートが承認される前にサービスチケットを起票してください。
 ```
 
 このメモに含まれていないものに注目してください。管理者の意図の悪さを非難しておらず、締切の問題も隠していません。人と依頼を切り離しており、職場関係を使い続けられる状態に保ちます。代替案の提示は拒否そのものと同じくらい重要です。請求という目的自体は正当であったとしても、手順が正当ではなかったからです。フォローアップの担当者を記録することで、一度きりの拒否がプロセスの修正に変わります。圧力を生んだのは個人の徳ではなく月末の人員配置だったという点が明確になります。試験の設問ではこの構造を探します。正解の選択肢は通常、人とデータをまず守り、真実を述べ、利益相反があれば開示し、決定を文書化します。問題を隠す、公の場で同僚を非難する、決定を円滑にするために贈り物を受け取る選択肢は、忠誠らしく、あるいは効率的に聞こえても不正解です。
@@ -62,21 +90,25 @@ What was said to the requester:
 
 この表を分類テストとして使います。行動を名指す前に義務を名指してください。2 つの行動がどちらも役に立ちそうに見えても、他のすべてに優先する義務を尊重するのはそのうち 1 つだけだからです。
 
-## よくある落とし穴
+:::predict 審査担当者は、採点対象の供給業者の一社を親族が所有していると知りました。採点の提出期限は今日で、担当者はすでにその供給業者に低い評価を記録しています。低い評価を付けたことで利益相反は解消しますか？
+審査手続きを通じて関係を開示し、独立した採点を手配します。低い評価を付けても公正さの証明にはなりません。既存のメモを保存し、後任の審査担当者が記録済みの所見と当初の推奨を区別できるようにします。
+:::
 
+:::warning よくある落とし穴
 - 雇用主への忠誠を、監査人や顧客から悪い知らせを隠す許可として扱うこと。
 - 締切が現実的でデータが無害に見えるため、依頼を黙って受け入れること。
 - 決定の後にだけ利益相反を開示し、開示によって誰が決定するかを変えられなくなること。
 - 業務上知る必要のない親切な同僚と、調査の詳細を共有すること。
 - 準拠した代替案を提示せずに拒否し、依頼者を隠れた回避策へ駆り立てること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 忠誠、安全、正直さ、都合が異なる方向を向くときに義務の順位を付けること。
 - 利益相反と贈り物を特定し、黙って受け入れるのではなく開示または忌避を選ぶこと。
 - 機密保持をデータ、所見、調査の存在自体に適用すること。
 - 能力の境界と、その境界を超えた場合に監督を求める義務を認識すること。
 - 文書化された対応を選ぶことです。一時停止し、規則を示し、代替案を提案し、記録してエスカレーションします。
+:::
 
 ## まとめ
 

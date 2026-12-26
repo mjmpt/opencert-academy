@@ -1,14 +1,45 @@
 ---
 id: sscp-l-7.5
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-7.5
 lang: es
-title: "Entornos virtuales seguros y plataformas de contenedores"
-summary: "Los hipervisores deben aislar inquilinos mientras hosts, imágenes y redes necesitan reforzado. La proliferación de máquinas virtuales y la exposición de instantáneas crean rutas ocultas de ataque y de datos. La seguridad de contenedores añade procedencia de imágenes, límites de ejecución y separación del orquestador. Los planos de gestión de la virtualización son activos críticos que exigen autenticación fuerte. Los controles de ciclo de vida cubren aprobación de imágenes, parcheo, migración y eliminación verificada."
+title: Entornos virtuales seguros y plataformas de contenedores
+summary: Los hipervisores deben aislar inquilinos mientras hosts, imágenes y redes necesitan reforzado. La proliferación de máquinas virtuales
+  y la exposición de instantáneas crean rutas ocultas de ataque y de datos. La seguridad de contenedores añade procedencia de imágenes, límites
+  de ejecución y separación del orquestador. Los planos de gestión de la virtualización son activos críticos que exigen autenticación fuerte.
+  Los controles de ciclo de vida cubren aprobación de imágenes, parcheo, migración y eliminación verificada.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/125/b/final
+  title: NIST SP 800-125B, Secure Virtual Network Configuration for VM Protection (NIST)
+  checked: 2026-12-10
+  expect:
+  - Secure Virtual Network Configuration for Virtual Machine (VM) Protection
+- url: https://csrc.nist.gov/pubs/sp/800/190/final
+  title: NIST SP 800-190, Application Container Security Guide (NIST)
+  checked: 2026-12-10
+  expect:
+  - Application Container Security Guide
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)
+  checked: 2026-12-10
+  expect:
+  - Security and Privacy Controls for Information Systems and Organizations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un estudio de diseño ejecuta proyectos de clientes en máquinas virtuales en un host, guarda años de instantáneas en una carpeta compartida, y permite que las construcciones de contenedores descarguen imágenes públicas sin revisión. Una cliente pregunta si los datos del proyecto están aislados de otras clientes, y la persona líder del estudio no puede explicar el acceso a instantáneas ni los orígenes de las imágenes. Esta lección cubre la seguridad de la virtualización desde el aislamiento del hipervisor hasta las cadenas de suministro de contenedores, para que la infraestructura compartida gane confianza mediante controles y no mediante diagramas.
+:::
 
 ## Lo que necesita saber
 
@@ -33,19 +64,19 @@ Las plataformas virtuales necesitan monitorización operativa ajustada a sus cap
 El estudio gobierna ahora invitados, instantáneas e imágenes explícitamente. El extracto siguiente muestra las reglas de plataforma adoptadas por capa.
 
 ```text
-Virtual platform extract, design studio
-Hypervisor layer:
-  Hosts patched under change windows, management interfaces on admin network only
-  Administrator sign in requires hardware backed factor, sessions logged centrally
-Guest layer:
-  Approved template images only for client projects, owner and data class recorded
-  Production snapshots encrypted, access by named role, deletion after 14 days unless held
-  Orphan powered off tests reviewed monthly, unowned guests removed by owner decision
-Container layer:
-  Base images pulled from internal curated registry after scan and approval
-  Containers run without root by default, host mounts denied by policy
-  Secrets injected from vault at runtime, never stored in images
-Migration and backup channels use authenticated encryption between hosts and backup storage
+Extracto de plataforma virtual, estudio de diseño
+Capa de hipervisor:
+  Hosts actualizados durante ventanas de cambio; interfaces de administración solo en la red administrativa
+  El inicio de sesión de administrador requiere un factor respaldado por hardware; las sesiones se registran centralmente
+Capa de invitados:
+  Solo imágenes de plantilla aprobadas para proyectos de clientes; se registran el responsable y la clase de datos
+  Instantáneas de producción cifradas, acceso por rol identificado y eliminación después de 14 días salvo retención
+  Las pruebas huérfanas apagadas se revisan mensualmente; se eliminan los invitados sin propietario mediante decisión del responsable
+Capa de contenedor:
+  Imágenes base extraídas del registro interno seleccionado después del análisis y la aprobación
+  Los contenedores se ejecutan sin privilegios de root por defecto; la política deniega los montajes de host
+  Los secretos se inyectan desde la bóveda durante la ejecución; nunca se almacenan en las imágenes
+Los canales de migración y copia de seguridad usan cifrado autenticado entre hosts y almacenamiento de respaldo
 ```
 
 Cada capa ganó una persona responsable y una regla. El aislamiento de la gestión del host protege a cada inquilino a la vez, la gobernanza de plantillas e instantáneas impide que las copias de datos se multipliquen invisiblemente, y la curación del registro más los límites de ejecución aseguran los contenedores antes y después del inicio. El estudio puede responder ahora a preguntas de aislamiento de clientes con registros en lugar de optimismo de arquitectura. Para el examen, separe los deberes de hipervisor, invitado, instantánea, imagen y orquestador, y después aplique el control de ciclo de vida en cada capa. La virtualización cambia dónde se ejecutan los sistemas. Multiplica las copias, rutas y planos de gestión que la propiedad debe cubrir. Las reuniones de revisión deben recorrer una carga de trabajo por cada capa en orden, desde la imagen de registro o plantilla hasta la ejecución del invitado o contenedor y después el manejo de instantáneas y copias. Las brechas suelen aparecer entre equipos en lugar de dentro de una sola tecnología. Registrar la persona responsable de cada capa en el registro de la carga de trabajo evita el hallazgo habitual donde el personal de plataforma supone que las personas propietarias de invitados parchean plantillas mientras las personas propietarias de invitados suponen que la plataforma es dueña de todo bajo su aplicación. Ese único registro responde a las preguntas de aislamiento de clientes más rápido que cualquier diagrama dibujado de memoria.
@@ -62,21 +93,71 @@ Cada capa ganó una persona responsable y una regla. El aislamiento de la gesti�
 
 Las afirmaciones de aislamiento necesitan evidencia capa por capa. Gestione hosts, invitados, instantáneas, imágenes y autoridad de ejecución como activos separados con responsable.
 
-## Errores comunes
+:::predict Una imagen de contenedor pasó la revisión al compilarse. El despliegue en ejecución ahora usa un resumen de imagen distinto con la misma etiqueta. ¿Qué artefacto debe verificar el responsable del lanzamiento?
+Compare el resumen desplegado con el artefacto aprobado y su registro de validación. Una etiqueta reutilizable puede identificar compilaciones diferentes con el tiempo. Pause la promoción hasta tener en cuenta la imagen específica en ejecución y luego verifique por separado la configuración de despliegue aprobada.
+:::
 
+```oca-lab
+{
+  "id": "sscp-7.5-review",
+  "type": "branch",
+  "title": "Verifique un registro de despliegue",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "El registro del lanzamiento indica el resumen A. El entorno de ejecución informa el resumen B con la misma etiqueta. ¿Cuál es el siguiente paso de revisión?",
+      "choices": [
+        {
+          "label": "Aplique automáticamente la aprobación de A.",
+          "verdict": "avoid",
+          "outcome": "La compilación B no tiene una revisión confirmada.",
+          "explain": "El resultado registrado corresponde a otro resumen."
+        },
+        {
+          "label": "Concilie el resumen desplegado con los registros de compilación y aprobación.",
+          "verdict": "best",
+          "outcome": "El equipo puede identificar la compilación real.",
+          "explain": "Una etiqueta compartida no establece la identidad del artefacto.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Se restableció el resumen aprobado, pero ahora la carga de trabajo tiene un montaje de host inesperado. ¿Qué queda pendiente?",
+      "choices": [
+        {
+          "label": "Cierre la revisión porque la imagen ahora coincide.",
+          "verdict": "avoid",
+          "outcome": "El acceso adicional sigue sin explicación.",
+          "explain": "La identidad de la imagen no permite establecer toda la configuración del entorno de ejecución."
+        },
+        {
+          "label": "Revise la especificación del entorno de ejecución y corrija el montaje no aprobado mediante el control de cambios.",
+          "verdict": "best",
+          "outcome": "La revisión abarca el acceso durante la ejecución, además de la identidad de la imagen.",
+          "explain": "Se puede proporcionar un montaje al iniciar una carga de trabajo."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - Exponer la gestión del hipervisor a redes generales de usuarios o invitados.
 - Mantener para siempre máquinas virtuales apagadas sin dueño e instantáneas antiguas.
 - Descargar imágenes públicas de contenedores a producción sin escaneo ni aprobación.
 - Ejecutar contenedores como root con montajes amplios del host por defecto.
 - Incorporar secretos en imágenes y clonarlas por registros e instantáneas.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Refuerce y parchee hipervisores con planos de gestión aislados y fuertemente autenticados.
 - Gobierne plantillas de invitados, propiedad, redes y proliferación mediante registros de inventario.
 - Proteja instantáneas y clones como copias cifradas de datos con retención y eliminación.
 - Cure imágenes de contenedores mediante registros confiables, escaneo y procedencia.
 - Limite privilegio de ejecución de contenedores, montajes, manejo de secretos y recursos.
+:::
 
 ## Resumen
 

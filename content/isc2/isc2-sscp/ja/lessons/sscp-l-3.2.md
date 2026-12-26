@@ -1,14 +1,42 @@
 ---
 id: sscp-l-3.2
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-3.2
 lang: ja
-title: "法的および規制上の義務、プライバシー、管轄権"
-summary: "義務の源泉、個人データの原則、管轄権と越境データ、保持と通知と説明責任の証拠を解説します。"
+title: 法的および規制上の義務、プライバシー、管轄権
+summary: 義務の源泉、個人データの原則、管轄権と越境データ、保持と通知と説明責任の証拠を解説します。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)
+  checked: 2026-12-10
+  expect:
+  - Security and Privacy Controls for Information Systems and Organizations
+- url: https://csrc.nist.gov/projects/cybersecurity-framework
+  title: NIST Cybersecurity Framework (NIST)
+  checked: 2026-12-10
+  expect:
+  - Cybersecurity Framework
+- url: https://www.cisecurity.org/controls/v8
+  title: CIS Critical Security Controls Version 8 (CIS)
+  checked: 2026-12-10
+  expect:
+  - CIS Critical Security Controls Version 8
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 1 つの国のウェブサーバー、2 つ目の国のサポート職員、複数の国の顧客を持つ小売店は、述べられた目的を超えて保持されたマーケティングリストについて規制当局からの依頼を受けます。マーケティングチームは別の国の法律が保管を許可すると主張しますが、プライバシー通知は 1 年後の削除を約束しています。担当者は、どの義務が適用されるか、どの証拠を出すか、なぜ地元の習慣が述べられた適法根拠を上書きできないかを説明しなければなりません。このレッスンでは担当者が日常で出会う法的景観を、平易な運用用語で扱います。
+:::
 
 ## 押さえておくべきこと
 
@@ -33,18 +61,18 @@ summary: "義務の源泉、個人データの原則、管轄権と越境デー�
 小売店はデータマップ抜粋と是正措置で規制当局依頼に応えます。以下の抜粋はマーケティングリストに適用された義務を示しています。
 
 ```text
-Data map extract, marketing list
-Purpose stated to customers: delivery updates and offers for one year from signup
-Lawful basis recorded: consent, withdrawable through account settings
-Locations: web server country A, support access country B, customers in several countries
-Issues found and actions:
-  List held 26 months, beyond stated one year purpose
-  Deletion job created, old exports deleted with log entry
-  Transfers to support staff limited to masked addresses by default
-  Privacy notice and retention schedule aligned, review date set
-Breach readiness:
-  Notification owner named, regulator clock starts at awareness of qualifying breach
-  Logs for the list system preserved 13 months under legal advice
+データマップの抜粋、マーケティングリスト
+顧客に示した目的: 登録から一年間、配送状況の更新とキャンペーン情報を送信
+記録した適法な根拠: 同意、アカウント設定から撤回可能
+所在地: 国AのWebサーバー、国Bからのサポートアクセス、複数国の顧客
+判明した問題と対応:
+  リストを26か月保管し、明示した一年間の目的を超過
+  削除ジョブを作成し、古いエクスポートを削除してログに記録
+  サポート職員への転送は、既定でマスク済みアドレスに限定
+  プライバシー通知と保管期間表を整合させ、レビュー日を設定
+侵害への備え:
+  通知責任者を指定し、該当する侵害を認識した時点で規制当局への報告期限が開始
+  法務の助言に基づき、リストシステムのログを13か月保全
 ```
 
 この対応は担当者がよく併合する 3 つの質問を分けます。どの義務が適用されるか、どの技術的統制策がそれを実装するか、どの証拠が運用を証明するか。保持しすぎたリストの削除は最小化を満たし、マスクされたサポートアクセスは管轄権を越えた露出を減らします。通知とスケジュールを揃えることで、次の約束ギャップが防げます。ログ保持が法的助言の下に設定された節度にも注目してください。証拠義務と最小化は法務が均衡させる必要があることを認めたものです。試験では、すべての法的設問を根拠、目的、保持、移転保護措置、通知時計、証拠に翻訳してください。国境を越えて解釈が争われるときはエスカレーションしてください。担当者は実装と保全を行い、弁護士は解釈します。この対応の順序も重要です。まず収集時の目的と適法根拠を記録し、保持期間をスケジュールに落とし、次に処理者と移転先を確認し、最後に漏えい通知の役割と時計をプレイブックに置きます。順序を逆にすると、保持しすぎたリストの削除が原因の確認より先に証拠を消したり、通知の決定が法務の確認より先に進んだりします。逆に、この順序を守れば、各統制策は義務に遡って説明でき、監査人や規制当局は表明ではなく運用の証拠を見ることになります。国境を越えるアクセスでは、根拠と目的に加えて移転保護措置の有無を常に確認し、判断が割れる場合は実装を止めて解釈を権限ある法務へ委ねることが、担当者の最も防御可能な行動です。
@@ -61,21 +89,25 @@ Breach readiness:
 
 法的設問は運用への翻訳、つまり根拠、目的、保持、移転保護措置、通知役割、証拠を評価します。解釈の争いは法務に属します。
 
-## よくある落とし穴
+:::predict サポートチームは1件の問題を診断するため、顧客データ全件のエクスポートを求めています。転送先は別の管轄区域で、承認済みのサポート手順ではマスク済みサンプルが認められています。最初に何をすべきですか？
+問題を再現できるなら承認済みの最小限のサンプルを使います。より広範な転送を提案する場合は、データを公開する前にプライバシーと法務のレビューに回します。チケットはサポート上の必要性を示しますが、全記録を転送する権限を定めるものではありません。
+:::
 
+:::warning よくある落とし穴
 - 統制策を実装して解釈をエスカレーションする代わりに、チケットで法的助言者として振る舞うこと。
 - 新しい適法根拠評価なしに、個人データを新しい目的に再利用すること。
 - 保持義務が削除を要求するのに、慎重さのあまりデータを無期限に保持すること。
 - 移転保護措置やマスクアクセス設計なしに、国境を越えてデータをエクスポートすること。
 - プレイブックで漏えい決定を所有する者がおらず、通知時計を見逃すこと。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 制定法、規制、契約、ポリシー義務とその重なり効果を認識すること。
 - 個人データに適法根拠、目的制限、最小化、保持を適用すること。
 - ホスティング、職員アクセス、顧客、証拠の移動について管轄権を評価すること。
 - 事前に漏えい通知の役割、時計、証拠保全を用意すること。
 - 台帳、契約、統制テストを通じて説明責任の証拠を出すこと。
+:::
 
 ## まとめ
 

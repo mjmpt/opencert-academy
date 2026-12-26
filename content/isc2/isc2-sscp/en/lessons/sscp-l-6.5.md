@@ -29,9 +29,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A retailer installs an intrusion prevention appliance at the internet edge, discovers it drops valid payment traffic whenever signatures update, and bypasses it for a week while the vendor promises a fix. During that week the gateway runs without inspection and nobody records the exception. This lesson explains what each network appliance actually does, where it belongs, and how to operate appliances so protective value survives updates, failures and staff enthusiasm for bypass switches.
+:::
 
 ## What you need to know
 
@@ -84,21 +84,25 @@ Placement now matches threats to inspection points instead of stacking products 
 
 Match inspection depth to the path and threat. Failure behaviour, staged updates and bypass expiry are part of appliance configuration, not afterthoughts.
 
-## Common pitfalls
+:::predict A sensor produces an alert and the application log shows that the request completed. The service owner expected the appliance to block the request. Which record should the analyst inspect first?
+Check the approved placement and active policy for that traffic path. A passive sensor can report activity while the application continues to receive traffic. Even an inline device may be configured to alert for a particular rule. Correlate the rule action with the device log and service event before declaring enforcement faulty. If prevention is required, review the proposed policy change and its impact on legitimate traffic before deployment.
+:::
 
+:::warning Common pitfalls
 - Bypassing intrusion prevention for a week with no ticket, owner or expiry review.
 - Expecting a packet filter to stop application input attacks it cannot inspect.
 - Leaving origin servers directly reachable around reverse proxies meant to hide them.
 - Applying signature updates to production with no standby test or rollback.
 - Treating appliance logs as a substitute for patching repeatedly reported flaws.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Place firewalls and web application filters by boundary, layer and threat inspected.
 - Distinguish detection alerts from inline prevention blocking and tune both.
 - Use forward proxies for egress policy and reverse proxies for publishing control.
 - Decide and record fail open or fail closed behaviour per crossing.
 - Control updates, bypasses and capacity through change and health monitoring.
+:::
 
 ## Summary
 

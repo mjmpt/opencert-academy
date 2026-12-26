@@ -1,14 +1,45 @@
 ---
 id: sscp-l-6.7
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-6.7
 lang: es
-title: "Seguridad y monitorización de dispositivos del Internet de las Cosas"
-summary: "El inventario IoT identifica dispositivos, responsables, flujos de datos y vías de actualización antes de fijar controles. Los valores por defecto débiles, el firmware sin parche y las dependencias en la nube crean los principales riesgos IoT. La segmentación confina los dispositivos limitados a rutas estrechas sin alcanzabilidad general de red. La monitorización vigila el comportamiento porque muchos endpoints IoT no pueden ejecutar agentes. La responsabilidad de ciclo de vida cubre comprobaciones de adquisición, cambios de credenciales, actualizaciones y eliminación."
+title: Seguridad y monitorización de dispositivos del Internet de las Cosas
+summary: El inventario IoT identifica dispositivos, responsables, flujos de datos y vías de actualización antes de fijar controles. Los valores
+  por defecto débiles, el firmware sin parche y las dependencias en la nube crean los principales riesgos IoT. La segmentación confina los dispositivos
+  limitados a rutas estrechas sin alcanzabilidad general de red. La monitorización vigila el comportamiento porque muchos endpoints IoT no pueden
+  ejecutar agentes. La responsabilidad de ciclo de vida cubre comprobaciones de adquisición, cambios de credenciales, actualizaciones y eliminación.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/213/final
+  title: NIST SP 800-213, IoT Device Cybersecurity Guidance (NIST)
+  checked: 2026-12-10
+  expect:
+  - IoT Device Cybersecurity Guidance for the Federal Government
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)
+  checked: 2026-12-10
+  expect:
+  - Security and Privacy Controls for Information Systems and Organizations
+- url: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  title: NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy (NIST)
+  checked: 2026-12-10
+  expect:
+  - Guidelines on Firewalls and Firewall Policy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un almacén instala sensores de temperatura, lectores de credenciales y unidades de cámara de tres proveedores, todos uniéndose a la misma red que los portátiles de oficina. Meses después los sensores informan a una nube del proveedor con credenciales de fábrica en claro, las cámaras llaman a casa a direcciones inesperadas, y nadie sabe qué dispositivos aún reciben actualizaciones. La gerencia de operaciones quiere los beneficios de sensado sin dar a dispositivos limitados una ruta hacia sistemas de oficina. Esta lección cubre el inventario IoT, el reforzado mediante adquisición, la segmentación y la monitorización por comportamiento para dispositivos que no pueden protegerse a sí mismos.
+:::
 
 ## Lo que necesita saber
 
@@ -33,18 +64,18 @@ La mayoría de los dispositivos limitados no pueden ejecutar agentes de endpoint
 El almacén inventaría dispositivos y segmenta cada clase. El extracto siguiente muestra las reglas de flujo resultantes y las comprobaciones de monitorización.
 
 ```text
-IoT segmentation extract, warehouse devices
-Inventory classes found: temperature sensors, badge readers, cameras, vendor gateway
-Network design:
-  Sensors -> collector VLAN on report port only, no office or internet paths except vendor update window
-  Badge readers -> access controller only, events forwarded to security log platform
-  Cameras -> recorder and viewing workstations by named application path
-  Vendor gateway -> approved vendor cloud destinations listed in firewall object
-Monitoring checks weekly:
-  New destination addresses per device class reviewed against vendor list
-  Outbound volume anomalies and after hours management logins investigated
-  Firmware versions compared with support status, unsupported units isolated
-Defaults audit: every device credential unique, factory accounts disabled, evidence filed
+Extracto de segmentación de IoT, dispositivos de almacén
+Clases de inventario detectadas: sensores de temperatura, lectores de credenciales, cámaras y puerta de enlace del proveedor
+Diseño de red:
+  Sensores -> VLAN del recopilador solo por el puerto de informes; sin rutas de oficina o Internet, salvo durante la ventana de actualización del proveedor
+  Lectores de credenciales -> solo controlador de acceso; eventos reenviados a la plataforma de registros de seguridad
+  Cámaras -> grabador y estaciones de visualización mediante rutas de aplicación identificadas
+  Puerta de enlace del proveedor -> destinos de nube aprobados del proveedor enumerados en el objeto del cortafuegos
+Comprobaciones de supervisión semanales:
+  Las direcciones de destino nuevas por clase de dispositivo se comparan con la lista del proveedor
+  Se investigan anomalías de volumen saliente e inicios de sesión de administración fuera del horario laboral
+  Las versiones de firmware se comparan con el estado del soporte; las unidades sin soporte quedan aisladas
+Auditoría de valores predeterminados: credencial única en cada dispositivo, cuentas de fábrica deshabilitadas y evidencia archivada
 ```
 
 La segmentación convirtió una preocupación vaga en flujos aplicables. Cada clase de dispositivo conservó las rutas que su función exige y perdió la alcanzabilidad general, mientras la dependencia en la nube del proveedor se convirtió en una lista explícita revisada de destinos en lugar de confianza silenciosa. La monitorización por comportamiento vigila lo que los agentes no pueden, conciliada con las ventanas de actualización para que el cambio legítimo no oculte anomalías reales. Para el examen, inventaríe primero con responsables y firmware, compre con seguridad con deberes de credenciales y actualizaciones, segmente por clase de dispositivo y monitorice el comportamiento de red. Los dispositivos limitados necesitan redes diseñadas en torno a sus límites.
@@ -61,21 +92,71 @@ La segmentación convirtió una preocupación vaga en flujos aplicables. Cada cl
 
 La propiedad del inventario, los deberes de adquisición, la segmentación estrecha y la monitorización del comportamiento de red compensan dispositivos que no pueden protegerse a sí mismos.
 
-## Errores comunes
+:::predict El equipo de instalaciones quiere mantener conectado un medidor inteligente después de que venza el soporte del proveedor. Informa lecturas cada 15 minutos y no tiene un propietario documentado. ¿Qué evidencia debe solicitar el equipo de seguridad?
+Identifique al responsable, la fecha de reemplazo compatible, los destinos necesarios y el estado actual del software. Revise con instalaciones las consecuencias de perder una lectura. Si se aprueba la operación temporal, documente las rutas de red restringidas, la supervisión y el vencimiento de la excepción. Confirme que las lecturas representativas sigan llegando al servicio de recopilación después de aplicar los controles. Un intervalo regular de informes demuestra que el dispositivo está activo, pero no establece que tenga soporte ni que el riesgo residual sea aceptable.
+:::
 
+```oca-lab
+{
+  "id": "sscp-6.7-review",
+  "type": "branch",
+  "title": "Revise una excepción para el medidor",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "El medidor necesita un único recopilador. Una regla propuesta permite acceder a todos los sistemas de oficina. ¿Qué alcance se debe revisar?",
+      "choices": [
+        {
+          "label": "Limite la propuesta al flujo documentado hacia el recopilador y verifique los informes.",
+          "verdict": "best",
+          "outcome": "La revisión vincula el acceso con una necesidad empresarial.",
+          "explain": "El recopilador proporciona un destino específico para las lecturas necesarias.",
+          "next": "second"
+        },
+        {
+          "label": "Apruebe el segmento de oficina porque lo administra el área de instalaciones.",
+          "verdict": "avoid",
+          "outcome": "Quedan disponibles rutas innecesarias.",
+          "explain": "La responsabilidad administrativa por sí sola no justifica todos los destinos."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "El reemplazo se retrasa más allá de la fecha de la excepción. ¿Qué debe ocurrir ahora?",
+      "choices": [
+        {
+          "label": "Elimine la fecha de vencimiento del ticket.",
+          "verdict": "avoid",
+          "outcome": "El registro ya no refleja la aprobación.",
+          "explain": "Cambiar una fecha no autoriza la exposición continua."
+        },
+        {
+          "label": "Envíe la evidencia actualizada de riesgos y supervisión al responsable autorizado para que tome una nueva decisión.",
+          "verdict": "best",
+          "outcome": "La operación continua requiere una decisión explícita.",
+          "explain": "La aprobación anterior tenía una fecha de finalización definida."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - Unir sensores y cámaras a la red de oficina con alcanzabilidad general.
 - Dejar credenciales por defecto de fábrica en su sitio porque los dispositivos parecen poco importantes.
 - Confiar en destinos en la nube del proveedor sin una lista explícita revisada.
 - Esperar agentes de endpoint en dispositivos que no pueden ejecutarlos.
 - Ignorar las fechas de fin de soporte hasta que dispositivos sin parche siguen siendo críticos para la seguridad.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Inventaríe dispositivos IoT con responsables, firmware, flujos de datos y dependencias en la nube.
 - Fije deberes de adquisición para credenciales, actualizaciones firmadas, cifrado y periodos de soporte.
 - Segmente las clases de dispositivos a flujos documentados estrechos con denegación por defecto en el resto.
 - Monitorice las líneas base de comportamiento de red para destinos, volúmenes e inicios de sesión.
 - Sustituya o aísle dispositivos sin soporte al fin del ciclo de vida con decisiones de responsables.
+:::
 
 ## Resumen
 

@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 At 09:10 the help desk reports that several staff cannot open shared files and filenames carry an unfamiliar suffix. By 09:25 the duty analyst suspects ransomware, executives ask for instant restoration, and a well meaning administrator proposes wiping the first infected server before anyone captures logs. The incident lead must sequence containment, evidence preservation, communication and recovery decisions under pressure. This lesson walks the lifecycle phases with that clock running, so speed never destroys the knowledge needed to recover safely.
+:::
 
 ## What you need to know
 
@@ -79,21 +79,71 @@ Sequence protected both service and knowledge. Isolation stopped spread within m
 
 Order is evidence, then containment, then cause removal, then staged recovery. Communication and lessons run through every phase, owned from the start.
 
-## Common pitfalls
+:::predict A service has been restored from a clean image. The incident log contains no validation by the business owner and monitoring has been suspended during the rebuild. Is recovery complete?
+Resume monitoring and verify the service with representative business transactions before closure. Confirm the original symptoms have stopped and the corrective action remains in place. Record the service owner’s acceptance and schedule a review of the response. A successful boot confirms only that the image starts.
+:::
 
+```oca-lab
+{
+  "id": "sscp-4.1-review",
+  "type": "branch",
+  "title": "Return a service to operation",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The rebuilt application answers a health check, but a synthetic order fails at payment. Which decision is supported?",
+      "choices": [
+        {
+          "label": "Keep recovery open and trace the payment dependency with its owner.",
+          "verdict": "best",
+          "outcome": "The failed transaction stays visible.",
+          "explain": "Reachability does not establish that the business process works.",
+          "next": "second"
+        },
+        {
+          "label": "Declare full recovery based on the application health check.",
+          "verdict": "avoid",
+          "outcome": "The status report overstates service availability.",
+          "explain": "Customers still cannot complete the transaction."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "An approved configuration correction restores payment. What belongs in the handoff?",
+      "choices": [
+        {
+          "label": "Retain only the time the server restarted.",
+          "verdict": "avoid",
+          "outcome": "The recovery evidence is incomplete.",
+          "explain": "The payment correction happened after the restart."
+        },
+        {
+          "label": "Record the test order result, monitoring interval and owner acceptance.",
+          "verdict": "best",
+          "outcome": "The next shift can verify the recovery decision.",
+          "explain": "The record links the correction to observed service behavior."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Wiping the first infected host before capturing logs, images or entry point evidence.
 - Restoring from the newest backup without proving it predates compromise and is clean.
 - Skipping declaration so isolation and notification decisions lack authority.
 - Letting executives or rumour set the pace while responders improvise without phases.
 - Closing after recovery with no lessons actions feeding controls and training.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Prepare roles, playbooks, out of band comms and tested backups before incidents.
 - Declare incidents with severity rationale granting containment authority.
 - Contain spread while preserving evidence, then eradicate cause and persistence.
 - Recover in stages from verified clean backups with heightened monitoring.
 - Communicate on a cadence, meet notification duties and run lessons learned.
+:::
 
 ## Summary
 

@@ -1,14 +1,42 @@
 ---
 id: sscp-l-7.1
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-7.1
 lang: ja
-title: "悪性コードと悪性活動の分析"
-summary: "マルウェア系統、テレメトリとサンプルからの特定、安全な分析方法、指標とハンティングと根絶を解説します。"
+title: 悪性コードと悪性活動の分析
+summary: マルウェア系統、テレメトリとサンプルからの特定、安全な分析方法、指標とハンティングと根絶を解説します。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  title: NIST SP 800-83 Rev. 1, Guide to Malware Incident Prevention and Handling (NIST)
+  checked: 2026-12-10
+  expect:
+  - Guide to Malware Incident Prevention and Handling for Desktops and Laptops
+- url: https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  title: NIST SP 800-61 Rev. 2, Computer Security Incident Handling Guide (NIST)
+  checked: 2026-12-10
+  expect:
+  - Computer Security Incident Handling Guide
+- url: https://owasp.org/www-project-top-ten/
+  title: OWASP Top 10 (OWASP)
+  checked: 2026-12-10
+  expect:
+  - OWASP Top 10
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ワークステーション 1 台が文書を暗号化し始め、別の事務所は請求書添付を開いた後に同じポップアップを報告します。アンチウイルスは 1 台をフラグしますが、もう 1 台を見逃し、ヘルプデスクはファイルを削除して次へ進みたいと言います。インシデントリードは代わりに両ホストを隔離し、承認経路を通じてサンプルを保全し、各プログラムが何をするか、どう到着したか、その足跡が他にどこに現れるかを尋ねます。このレッスンでは、清掃を根絶に変えるマルウェア特定と分析規律を扱います。
+:::
 
 ## 押さえておくべきこと
 
@@ -33,19 +61,19 @@ summary: "マルウェア系統、テレメトリとサンプルからの特定�
 対応は隔離、分析、環境全体ハンティングに従います。以下の抜粋は対応者が使った消毒済み所見ログを示しています。
 
 ```text
-Malware findings extract, invoice attachment campaign
-Patient hosts: WS-118 and WS-204, both isolated before cleanup began
-Telemetry observed in sandbox analysis:
-  Attachment macro dropped loader executable to user profile path
-  Loader created persistence through a scheduled task, contacted rare external domain
-  Credential access behaviour against browser stores observed in sandbox
-Estate hunt:
-  Hash hunt found no further hosts, behaviour hunt found one host with same task name
-  Email gateway search found 14 recipients, 3 opened attachments, users contacted
-Eradication recorded:
-  Hosts rebuilt from clean image, task and loader removed by rebuild
-  Exposed credentials rotated, mail filtering rule added for attachment pattern
-  Entry path review: macros blocked by policy for external documents, update ticket raised
+マルウェア調査結果の抜粋、請求書添付ファイルを使った攻撃
+感染したホスト: WS-118 と WS-204。どちらもクリーンアップ開始前に隔離済み
+サンドボックス分析で観測したテレメトリ:
+  添付ファイルのマクロがユーザープロファイルのパスにローダー実行ファイルを配置
+  ローダーがスケジュールされたタスクで永続化し、まれな外部ドメインに接続
+  サンドボックスでブラウザ保存情報への認証情報アクセス動作を観測
+環境全体の調査:
+  ハッシュ調査では追加ホストなし。動作調査では同じタスク名のホストを1台検出
+  メールゲートウェイ検索で受信者14人を特定。3人が添付ファイルを開いており、利用者に連絡済み
+駆除の記録:
+  ホストをクリーンイメージから再構築し、再構築によってタスクとローダーを除去
+  露出した認証情報をローテーションし、添付ファイルのパターンに対するメールフィルタリングルールを追加
+  侵入経路のレビュー: 外部文書のマクロをポリシーでブロックし、更新チケットを起票
 ```
 
 分析が範囲を変えました。ハッシュ照合だけでは、異なるローダーコピーを持つ 2 つ目のホストを見逃したはずですが、行動ハンティングは永続化パターンを通じてそれを見つけました。メール検索は、まだ何も報告していない受領者へ指導を広げました。再構築はファイル削除よりも信頼できる形で永続化を取り除き、マクロポリシーチケットが次キャンペーン向け侵入経路を閉じました。試験では、行動で分類し、裏付けられたテレメトリで特定し、隔離内部でのみ分析し、指標と行動でハントし、永続化と侵入口を根絶してください。その順序のない清掃は再感染を招きます。
@@ -62,21 +90,25 @@ Eradication recorded:
 
 伝播とペイロードの手がかりが系統を名指します。根絶は永続化と侵入経路を取り除き、最初の感染ホストを超えてハントしなければなりません。
 
-## よくある落とし穴
+:::predict エンドポイント警告を受け、ワークステーションが隔離されました。ヘルプデスクは直ちに再イメージ化したいと考えていますが、対応責任者は証拠の保全を指示しています。技術者は何をすべきですか？
+承認済みの封じ込め状態を維持し、再構築の前に対応責任者と連携して証拠を保全します。端末の識別情報、タイムスタンプ、すでに実施した操作を記録します。再構築によって、影響範囲の特定や他のエンドポイントへの対応判断に必要な情報が失われる場合があります。証拠の担当者が必要な資料の保全を確認した後、承認済みの復旧計画に従います。ワークステーションを戻す前に、監視が有効で、想定された構成が復元されていることを確認します。
+:::
 
+:::warning よくある落とし穴
 - スケジュールタスクと永続化項目が生き延びる間、見えるファイルを削除すること。
 - 何が起きるか見るために、本番アナリストマシンで疑わしいサンプルを開くこと。
 - 新しい、あるいは変異したコードに対して、クリーンな署名判定 1 つを信頼すること。
 - メールと行動ハントなしに、初期ホストを総範囲として扱うこと。
 - マクロ、パッチ、認証情報の侵入経路を開いたままホストを再構築すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 伝播、永続化、ペイロード行動でマルウェアを分類すること。
 - ハッシュ、テレメトリ、評判、裏付けを通じてサンプルを特定すること。
 - 隔離環境内部でのみ静的および動的に分析すること。
 - 信頼度ラベルを伴い、指標と行動パターンで環境全体をハントすること。
 - 永続化と侵入経路を根絶し、露出秘密をローテーションし、次に復旧を検証すること。
+:::
 
 ## まとめ
 

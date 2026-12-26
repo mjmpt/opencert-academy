@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Advisers use personal phones for email, documents and client calls, while the firm has no clear line between private photos and client files. One adviser leaves to join a competitor, and nobody knows whether company documents remain on the phone or which accounts still accept sessions from it. This lesson covers mobile administration that respects ownership models: corporate devices under full control, personal devices with a managed work container, and lifecycle steps that remove organisational access cleanly at leaving.
+:::
 
 ## What you need to know
 
@@ -80,21 +80,25 @@ Ownership clarity made every later control possible. Corporate tablets accepted 
 
 Match control strength to ownership honestly. Container wipe protects firm data on personal phones, while corporate retirement needs full sanitisation evidence.
 
-## Common pitfalls
+:::predict An employee reports a lost personal phone enrolled for work email. The management console shows a separate work profile and the device is offline. Can the team report that all work data has been removed?
+Follow the approved lost-device procedure to revoke work access and request the permitted management action. Record its pending status until confirmation arrives. A queued command provides no evidence of delivery. Respect the scope of the personal-device agreement and distinguish server-side access revocation from data removal on the phone.
+:::
 
+:::warning Common pitfalls
 - Demanding full device wipe rights over personal phones the firm does not own.
 - Letting unenrolled personal devices reach sensitive systems on trust and passwords.
 - Checking device health only at enrolment while patches and jailbreaks drift later.
 - Leaving containers, certificates and sessions active after an adviser leaves.
 - Inspecting private device areas beyond the stated and lawful management scope.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Classify corporate, personal container and shared device ownership models.
 - Enforce encryption, passcodes, updates and health checks before sensitive access.
 - Separate work data in managed containers with controlled sharing paths.
 - Scope mobile network reach by application with device certificate authentication.
 - Remove containers, certificates and sessions promptly at leaving or compromise.
+:::
 
 ## Summary
 

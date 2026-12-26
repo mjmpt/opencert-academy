@@ -1,14 +1,47 @@
 ---
 id: sscp-l-6.4
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-6.4
 lang: ja
-title: "ネットワークセキュリティアーキテクチャ: ゾーン、遠隔アクセス、安全な経路"
-summary: "信頼ゾーンと経路設計、遠隔アクセス設計、管理プレーン保護、送信（egress）とサービス露出を解説します。"
+title: 'ネットワークセキュリティアーキテクチャ: ゾーン、遠隔アクセス、安全な経路'
+summary: 信頼ゾーンと経路設計、遠隔アクセス設計、管理プレーン保護、送信（egress）とサービス露出を解説します。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  title: NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy (NIST)
+  checked: 2026-12-10
+  expect:
+  - Guidelines on Firewalls and Firewall Policy
+- url: https://csrc.nist.gov/pubs/sp/800/77/r1/final
+  title: NIST SP 800-77 Rev. 1, Guide to IPsec VPNs (NIST)
+  checked: 2026-12-10
+  expect:
+  - Guide to IPsec VPNs
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)
+  checked: 2026-12-10
+  expect:
+  - Security and Privacy Controls for Information Systems and Organizations
+- url: https://www.rfc-editor.org/rfc/rfc4301.txt
+  title: RFC 4301, Security Architecture for IP (IETF)
+  checked: 2026-12-10
+  expect:
+  - Security Architecture for the Internet Protocol
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 慈善団体は職員に自宅勤務を許し、寄付者記録を事務所ネットワークから到達可能なサーバーに保ちますが、自宅の侵害ノートパソコンがメールに使われる同じ遠隔アクセスを通じて寄付者データベースに到達できることを発見します。理事会は、自宅勤務がメールと文書には便利なまま、機密システムへさまようことができない設計を求めます。このレッスンでは安全な経路（secure path）のアーキテクチャを扱います。ゾーン横断、認証済み遠隔アクセス、保護された管理プレーン、統制された送信経路などです。
+:::
 
 ## 押さえておくべきこと
 
@@ -33,18 +66,18 @@ summary: "信頼ゾーンと経路設計、遠隔アクセス設計、管理プ�
 慈善団体は自宅勤務向け横断を引き直します。以下の抜粋は寄付者システムと遠隔アクセスで採用された経路マップを示しています。
 
 ```text
-Path architecture extract, charity systems
-Zones: internet, public web, staff devices, donor database, management jump host
-Flows allowed:
-  Home staff -> identity provider with MFA -> approved document applications
-  Home staff -> donor database: no direct flow, application broker with device certificate only
-  Office staff -> donor application server on required database ports through firewall
-  Administrators -> jump host with recorded session -> donor and network devices
-Flows denied and logged:
-  Staff VLAN -> donor database directly on database ports
-  Payroll and donor servers -> general internet browsing paths
-  Any home tunnel session -> management interfaces
-Public listeners reviewed: website and named application only, owners recorded
+慈善団体システムの経路アーキテクチャ抜粋
+ゾーン: internet、public web、staff devices、donor database、management jump host
+許可する通信フロー:
+  在宅スタッフ -> MFAを使うidentity provider -> 承認済みdocument applications
+  在宅スタッフ -> donor database: 直接の通信フローなし。device certificateのみを使うapplication brokerを経由
+  オフィススタッフ -> ファイアウォール経由で必要なdatabase portsを使いdonor application serverへ
+  管理者 -> 記録されたセッションでjump hostに接続 -> donorおよびnetwork devices
+拒否して記録する通信フロー:
+  staff VLAN -> database portsを使ったdonor databaseへの直接接続
+  payrollおよびdonor servers -> 一般的なinternet閲覧経路
+  在宅のトンネルセッション -> management interfaces
+公開待受を確認: websiteと指定されたapplicationのみ、担当者を記録
 ```
 
 自宅勤務の利便性は、遠隔アクセスを事務所ネットワーク全体ではなくアプリケーションにスコープすることで生き残りました。寄付者データベースは職員デバイスからの直接経路を失い、管理は記録済みチョークポイントを得て、サーバー送信は承認チャネルへ縮小しました。それは、パケットが存在する前に経路を取り除くことで、監視ができない仕事をアーキテクチャが行っている点です。試験では、まずゾーンとフローを対応付け、遠隔ユーザーとデバイスをアプリケーションごとに認証し、管理プレーンを隔離し、送信をフィルタしてください。ネットワーク存在は決してそれ自体では権限ではありません。
@@ -61,21 +94,25 @@ Public listeners reviewed: website and named application only, owners recorded
 
 データフローから、デフォルト拒否で横断を設計してください。遠隔存在、管理到達可能性、サーバー送信はそれぞれスコープされ認証された経路が必要です。
 
-## よくある落とし穴
+:::predict リモート従業員が必要とするのは単一のチケット管理サービスです。提案された設計では、各従業員に管理ゾーン全体へのネットワークアクセスを許可します。アーキテクチャレビューでは何を求めるべきですか？
+必要なアプリケーションフロー、ID確認、必要な依存関係を整理します。承認済みサービスへのアクセスを許可し、無関係な管理システムとの分離を保つ境界を定義します。サポートチームがアクセスを確認し、ログを点検し、接続を取り消す方法を文書化します。保護されたリモート接続は転送中の通信を保護できますが、業務に必要な範囲より広い宛先へのアクセスを許可する場合があります。
+:::
 
+:::warning よくある落とし穴
 - 職員が 2 つのアプリケーションを必要とするのに、遠隔トンネルに完全なネットワーク到達可能性を与えること。
 - 管理コンソールをユーザゾーンまたは公開インターネットに露出させること。
 - マルウェア利用のために、機密サーバーに無制限の送信インターネット経路を許すこと。
 - プロキシと制限が未使用であるのに、起源サーバーを直接公開すること。
 - VPN からのネットワーク存在を、すべての内部サービスへの認可として扱うこと。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - あらゆる横断でデフォルト拒否を伴い、信頼ゾーンと許容フローを描くこと。
 - ネットワーク存在の代わりに、ユーザー、デバイス、アプリケーションで遠隔アクセスをスコープすること。
 - 記録済み特権セッションを伴うジャンプホストの後ろに管理プレーンを隔離すること。
 - 検査済み経路を通じ送信をフィルタし、DNS 解決経路を統制すること。
 - 所有者付きで公開リスナーを棚卸しし、起源を統制入口の後ろに隠すこと。
+:::
 
 ## まとめ
 

@@ -29,9 +29,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 The duty analyst receives three alerts in one morning: a manager downloading a large report at 07:00, a server resolving an unfamiliar domain, and a workstation beaconing every ten minutes overnight. Each alert alone could be innocent, and the morning queue contains forty more. The analyst must decide what to investigate first, how to corroborate each hint, and when a hint becomes an incident. This lesson teaches that triage method, from first enrichment checks to a timeline a responder and auditor can both trust.
+:::
 
 ## What you need to know
 
@@ -88,21 +88,25 @@ Context ordering saved the queue. Two alarming hints dissolved under corroborati
 
 Rank by combined context, not by alert wording. Corroboration and benign explanations from tickets are part of evidence, not delays.
 
-## Common pitfalls
+:::predict Two reports cite the same unusual sign-in. One is a forwarded copy of the other, and the username belongs to a shared support account. How much independent corroboration do the reports provide?
+They represent one observation. Preserve the source event and trace the forwarding relationship. Compare it with independent records such as an approved support session or device assignment before attributing the action to an individual.
+:::
 
+:::warning Common pitfalls
 - Escalating the loudest alert while context points to a quieter serious pattern.
 - Declaring incidents from a single log line without independent corroboration.
 - Dismissing alerts as noise with no recorded benign reason for the next analyst.
 - Building timelines from unsynchronised clocks and treating sequence gaps as proof.
 - Closing hunts without feeding detections, coverage fixes or lessons back to monitoring.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Enrich alerts with asset, user, rarity and intelligence context before ranking.
 - Corroborate stories across identity, endpoint, network and application sources.
 - Run hypothesis driven hunts with named sources, benign checks and stopping rules.
 - Build synchronised timelines with unknowns marked honestly.
 - Record dispositions and feed detections and coverage fixes back to monitoring.
+:::
 
 ## Summary
 

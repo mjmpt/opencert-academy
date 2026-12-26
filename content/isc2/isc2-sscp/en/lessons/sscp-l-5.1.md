@@ -29,9 +29,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A health app vendor encrypts its database but sends session tokens over plain connections from older partner clinics, stores backup keys beside the backups, and lets developers choose home grown ciphers for each feature. A client security review asks why cryptography requirements exist beyond buying a library, and which failures matter most. This lesson explains the security services cryptography provides, the duties that mandate it, and the requirement questions that must be answered before implementation.
+:::
 
 ## What you need to know
 
@@ -87,21 +87,25 @@ Requirements now name the service first and the mechanism second, which is the o
 
 Name the service from the verb in the stem, then match the primitive. Custody, randomness and verification decide whether sound maths survives contact with operations.
 
-## Common pitfalls
+:::predict The archive encrypts payroll files, but authorized readers cannot tell whether a file came from payroll or another department. What additional requirement should the design record?
+Require verifiable origin and integrity for the released file. Encryption addresses disclosure, while the receiving team also needs a trusted association between the file and its publisher.
+:::
 
+:::warning Common pitfalls
 - Using encryption to prove origin or hashing to hide content, mismatching service and primitive.
 - Accepting home grown ciphers or retired algorithms because no exploit is known yet.
 - Storing keys beside the data or backups they protect.
 - Leaving downgrade suites enabled so agility becomes a forced weakening path.
 - Writing vague encryption requirements that auditors cannot test against configurations.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match confidentiality, integrity, authenticity and non repudiation verbs to primitives.
 - Trace cryptography duties to law, contract, regulation and specific risk paths.
 - Specify approved algorithms, minimum strengths and migration retirement paths.
 - Require disciplined key generation, custody, rotation, revocation and destruction.
 - Fence algorithm negotiation with minimum suites to block downgrade attacks.
+:::
 
 ## Summary
 

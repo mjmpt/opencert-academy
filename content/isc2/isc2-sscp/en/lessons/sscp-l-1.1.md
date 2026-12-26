@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A clinic administrator asks the practitioner to copy the current patient appointment export to a personal drive so that billing work can continue at home. The request would break the clinic privacy rule and the professional duty to handle client data with care, but the administrator says the month end deadline leaves no choice and asks for silence about the copy. The practitioner has one hour to answer, protect the data, and keep working relations intact. This lesson gives a calm method for that moment: name the duty that applies, refuse the unsafe shortcut, offer a lawful way to finish the work, and record what happened so the decision can be defended later.
+:::
 
 ## What you need to know
 
@@ -81,21 +81,25 @@ Notice what the note does not contain. It does not accuse the administrator of b
 
 Use the table as a sorting test. Name the duty before you name the action, because two actions can look helpful while only one respects the duty that outranks the others.
 
-## Common pitfalls
+:::predict A reviewer discovers that a relative owns one of the suppliers being scored. The scores are due today and the reviewer has already recorded a low rating for that supplier. Does the low score resolve the conflict?
+Disclose the relationship through the review process and arrange independent scoring. A low rating cannot demonstrate impartiality. Preserve the existing notes so the replacement reviewer can distinguish documented findings from the original recommendation.
+:::
 
+:::warning Common pitfalls
 - Treating loyalty to the employer as permission to hide bad news from auditors or clients.
 - Accepting the request quietly because the deadline is real and the data seems harmless.
 - Disclosing a conflict only after the decision, when disclosure can no longer change who decides.
 - Sharing investigation details with helpful colleagues who have no business need to know.
 - Refusing without offering a compliant alternative, which drives the requester to a hidden workaround.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Rank duties when loyalty, safety, honesty and convenience point in different directions.
 - Spot conflicts of interest and gifts, and choose disclosure or recusal over quiet acceptance.
 - Apply confidentiality to data, findings and the existence of an investigation.
 - Recognise the competence boundary and the duty to seek supervision beyond it.
 - Choose the documented response: pause, cite the rule, offer an alternative, record and escalate.
+:::
 
 ## Summary
 

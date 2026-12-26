@@ -1,14 +1,42 @@
 ---
 id: sscp-l-7.3
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-7.3
 lang: ja
-title: "モバイルデバイス管理と運用"
-summary: "モバイル所有権モデルと登録、ポリシーベースラインとコンテナ保護、認証とネットワーク到達範囲、ライフサイクルを解説します。"
+title: モバイルデバイス管理と運用
+summary: モバイル所有権モデルと登録、ポリシーベースラインとコンテナ保護、認証とネットワーク到達範囲、ライフサイクルを解説します。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/124/r2/final
+  title: NIST SP 800-124 Rev. 2, Guidelines for Managing Mobile Device Security (NIST)
+  checked: 2026-12-10
+  expect:
+  - Guidelines for Managing the Security of Mobile Devices in the Enterprise
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)
+  checked: 2026-12-10
+  expect:
+  - Security and Privacy Controls for Information Systems and Organizations
+- url: https://www.cisecurity.org/controls/v8
+  title: CIS Critical Security Controls Version 8 (CIS)
+  checked: 2026-12-10
+  expect:
+  - CIS Critical Security Controls Version 8
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 アドバイザーは個人用携帯電話でメール、文書、顧客通話を行い、企業には私的な写真と顧客ファイルの明確な線がありません。1 人のアドバイザーが競合へ移るために退職しますが、会社文書が電話に残っているか、どのアカウントがそこからのセッションを依然として受け入れるかを誰も知りません。このレッスンでは、所有権モデルを尊重するモバイル管理を扱います。完全統制下の企業デバイス、管理された業務コンテナを持つ個人デバイス、そして退職時に組織アクセスを綺麗に取り除くライフサイクル手順などです。
+:::
 
 ## 押さえておくべきこと
 
@@ -33,18 +61,18 @@ summary: "モバイル所有権モデルと登録、ポリシーベースライ�
 コンサルティング企業は企業モデルと個人モデルを分けます。以下の抜粋は個人デバイス向け登録記録と退職者行動を示しています。
 
 ```text
-Mobile enrolment extract, advisory firm
-Ownership models in use:
-  Corporate tablets for advisers on client sites, fully managed profile
-  Personal phones for email and calendar, managed work container only
-Baseline checks before sensitive access:
-  Device encryption on, passcode present, operating system within support window
-  Jailbreak check passed, managed apps only for client documents
-  Device certificate valid and bound to the enrolled user
-Leaver actions for personal phones:
-  Work container wiped, certificates revoked, sessions ended, confirmation logged
-  Private photos and personal accounts untouched by design
-  Help desk confirms no client documents remain outside the container in managed apps
+モバイル登録の抜粋、advisory firm
+使用中の所有モデル:
+  顧客先でアドバイザーが使う会社所有タブレット、完全管理プロファイル
+  メールとカレンダー用の個人所有スマートフォン、管理対象の業務コンテナのみ
+機密アクセス前のベースライン確認:
+  デバイス暗号化が有効、パスコード設定済み、オペレーティングシステムがサポート期間内
+  jailbreak 確認に合格。顧客文書には管理対象アプリのみ使用
+  デバイス証明書が有効で、登録ユーザーに紐付け済み
+個人所有スマートフォンの退職者対応:
+  業務コンテナを消去し、証明書を失効させ、セッションを終了して、確認結果を記録
+  設計上、個人の写真とアカウントには触れない
+  管理対象アプリのコンテナ外に顧客文書が残っていないことをヘルプデスクが確認
 ```
 
 所有権の明確さにより後のあらゆる統制策が可能になりました。企業タブレットは完全管理を受け入れ、個人用携帯電話は私的エリアを尊重しながらコンテナ義務を受け入れ、退職者処理は個人コンテンツに触れずに企業データを拭き取りました。健全性ベースアクセスはトークンを、登録日を永遠に信頼する代わりに、暗号化、パッチ状態、ジェイルブレイクチェックに結び付けました。試験では、まず所有権モデルを名指し、次にそのモデルが許すコンテナ、認証、ライフサイクル義務を適用してください。企業ハードウェア向けに書かれたポリシーは個人デバイスで失敗し、その逆も然りです。データ保護は意図ではなく、コンテナと証明書に従います。ヘルプデスクスクリプトはサポート通話中も同じ所有権の論理に従うべきです。個人デバイスのアドバイザーはコンテナ修正と登録支援を受けます。電話の私的側面の放棄を要求する指示を決して受けません。企業タブレットのアドバイザーは、述べられたポリシー範囲内の更新と遠隔診断を含む完全なデバイス支援を受けます。どのモデルが各チケット急増を生んだか記録することで、管理は失敗が集中する場所の登録指針を改善できます。最初の質問から境界を尊重するとき、サポート品質とプライバシーの正直さは互いに強化します。
@@ -61,21 +89,25 @@ Leaver actions for personal phones:
 
 統制策の強さを所有権に正直に合わせます。コンテナ拭き取りは個人用携帯電話上の企業データを守り、一方企業退役には完全な消去証拠が必要です。
 
-## よくある落とし穴
+:::predict 従業員から、業務用メールに登録した個人所有のスマートフォンを紛失したとの報告がありました。管理コンソールには独立したwork profileが表示され、デバイスはオフラインです。チームは業務データがすべて削除されたと報告できますか？
+承認済みの紛失デバイス手順に従い、業務アクセスを失効させ、許可された管理操作を要求します。確認が届くまでは保留状態を記録してください。キューに登録されたコマンドは、配信された証拠にはなりません。個人所有デバイスの合意範囲を守り、サーバー側のアクセス失効とスマートフォン上のデータ削除を区別します。
+:::
 
+:::warning よくある落とし穴
 - 企業が所有していない個人用携帯電話の完全デバイス拭き取り権限を求めること。
 - 未登録の個人デバイスを、信頼とパスワードで機密システムに到達させること。
 - 登録時だけデバイス健全性を確認し、パッチとジェイルブレイクが後にドリフトすること。
 - アドバイザーが退職した後もコンテナ、証明書、セッションを有効なままにすること。
 - 述べられ適法な管理範囲を超えて私的デバイスエリアを検査すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 企業、個人コンテナ、共有デバイスの所有権モデルを分類すること。
 - 機密アクセス前に暗号化、パスコード、更新、健全性チェックを強制すること。
 - 統制された共有経路を伴い、管理コンテナ内で業務データを分離すること。
 - デバイス証明書認証を伴い、モバイルネットワーク到達範囲をアプリケーションでスコープすること。
 - 退職または侵害時にコンテナ、証明書、セッションを速やかに取り除くこと。
+:::
 
 ## まとめ
 

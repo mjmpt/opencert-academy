@@ -1,14 +1,50 @@
 ---
 id: sscp-l-6.3
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-6.3
 lang: es
-title: "Control de acceso a la red: ACL, segmentación y admisión"
-summary: "El control de acceso a la red decide qué dispositivos y usuarios pueden comunicarse, dónde y cuándo. Las ACL filtran el tráfico por dirección, puerto y protocolo en puntos de aplicación definidos. La segmentación limita el radio de explosión separando zonas con niveles de confianza distintos. La admisión al estilo 802.1X autentica dispositivos antes de conceder acceso a la red. Las reglas necesitan responsables, revisiones, registro y pruebas como cualquier otro control de seguridad."
+title: 'Control de acceso a la red: ACL, segmentación y admisión'
+summary: El control de acceso a la red decide qué dispositivos y usuarios pueden comunicarse, dónde y cuándo. Las ACL filtran el tráfico por dirección,
+  puerto y protocolo en puntos de aplicación definidos. La segmentación limita el radio de explosión separando zonas con niveles de confianza
+  distintos. La admisión al estilo 802.1X autentica dispositivos antes de conceder acceso a la red. Las reglas necesitan responsables, revisiones,
+  registro y pruebas como cualquier otro control de seguridad.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  title: NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy (NIST)
+  checked: 2026-12-10
+  expect:
+  - Guidelines on Firewalls and Firewall Policy
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)
+  checked: 2026-12-10
+  expect:
+  - Security and Privacy Controls for Information Systems and Organizations
+- url: https://www.rfc-editor.org/rfc/rfc2865.txt
+  title: RFC 2865, RADIUS (IETF)
+  checked: 2026-12-10
+  expect:
+  - Remote Authentication Dial In User Service (RADIUS)
+- url: https://www.rfc-editor.org/rfc/rfc3748.txt
+  title: RFC 3748, Extensible Authentication Protocol (IETF)
+  checked: 2026-12-10
+  expect:
+  - Extensible Authentication Protocol (EAP)
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una red escolar permite que cada portátil de aula alcance el servidor de finanzas porque comparten una única red plana, y un contratista conecta un portátil personal en un enchufe de pasillo para probar una impresora. La gerencia de red quiere reglas que mantengan útiles los dispositivos docentes, mantengan finanzas aislado e impidan que dispositivos desconocidos se unan libremente. Esta lección cubre el control de acceso a escala de red: filtrado de tráfico, segmentación, admisión autenticada y las revisiones que mantienen honestas las reglas.
+:::
 
 ## Lo que necesita saber
 
@@ -33,17 +69,17 @@ Las reglas de acceso decaen cuando cambian aplicaciones, personal y amenazas. Ca
 La escuela implementa zonas y admisión. El extracto siguiente muestra un patrón de filtro al estilo de router y las decisiones de admisión registradas.
 
 ```text
-Zone filter pattern, school network, illustrative router syntax
-Zone map: internet -> web DMZ -> staff VLAN -> finance VLAN -> management jump host
-Deny finance access from staff and classroom zones except through approved application server.
-Allow outbound web from staff VLAN on tcp 443 only.
-Deny inbound connections to finance VLAN from classroom zone on all ports.
-Log denied attempts at zone boundaries for review each week.
-Admission decisions from 802.1X style switch ports:
-  Staff laptop with valid certificate: staff VLAN, normal rules
-  Unknown laptop no certificate: quarantine VLAN, help desk ticket only
-  Printer profile matched by vendor and port: printer VLAN, print ports only
-  Corridor socket with moved staff laptop: certificate valid, staff VLAN, event logged
+Patrón de filtro de zonas, red escolar, sintaxis ilustrativa de enrutador
+Mapa de zonas: Internet -> DMZ Web -> VLAN del personal -> VLAN de finanzas -> host de salto de administración
+Denegar el acceso a finanzas desde las zonas del personal y de aulas, salvo a través del servidor de aplicaciones aprobado.
+Permitir tráfico Web saliente desde la VLAN del personal solo por tcp 443.
+Denegar en todos los puertos las conexiones entrantes a la VLAN de finanzas desde la zona de aulas.
+Registrar semanalmente para revisión los intentos denegados en los límites entre zonas.
+Decisiones de admisión desde puertos de conmutador de tipo 802.1X:
+  Portátil del personal con certificado válido: VLAN del personal, reglas normales
+  Portátil desconocido sin certificado: VLAN de cuarentena, solo ticket al servicio de asistencia
+  Perfil de impresora coincidente por proveedor y puerto: VLAN de impresoras, solo puertos de impresión
+  Toma del pasillo con portátil del personal trasladado: certificado válido, VLAN del personal, evento registrado
 ```
 
 Las zonas acotaron el radio de explosión antes de que la admisión comprobara la identidad. Los dispositivos de aula perdieron toda vía hacia finanzas, el personal ganó solo los flujos que sus funciones necesitan, y los dispositivos desconocidos aterrizaron en cuarentena donde hay ayuda sin alcanzabilidad de red. La revisión de reglas y el registro de denegaciones cierran el ciclo de vida, mostrando qué reglas se ganan su sitio. Para el examen, parta de los flujos de datos, sitúe el filtrado con estado en los límites, segmente por confianza, autentique dispositivos antes de admitirlos y pode las reglas con responsables y vencimiento. Una red plana con monitorización heroica es un fallo de contención esperando su informe de incidente.
@@ -60,21 +96,71 @@ Las zonas acotaron el radio de explosión antes de que la admisión comprobara l
 
 Segmente primero por confianza, filtre en los límites con reglas con estado y autentique antes de admitir. Cada regla necesita una persona responsable, evidencia de prueba y una fecha de revisión.
 
-## Errores comunes
+:::predict Un dispositivo de invitados recibe una dirección válida y puede navegar por sitios públicos. También puede abrir una página interna de nóminas. ¿Qué control debe verificar el operador?
+Revise la política de segmentación efectiva entre la red de invitados y las aplicaciones internas. La asignación correcta de una dirección confirma la conectividad, mientras que el acceso a nóminas contradice el límite previsto.
+:::
 
+```oca-lab
+{
+  "id": "sscp-6.3-review",
+  "type": "branch",
+  "title": "Verifique un cambio en la red de invitados",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "El diseño aprobado permite navegar por sitios públicos y deniega el acceso a aplicaciones internas. ¿Qué debe incluir la prueba de aceptación?",
+      "choices": [
+        {
+          "label": "Use un dispositivo de prueba de invitados autorizado para verificar la navegación y la denegación en un servicio interno de prueba designado.",
+          "verdict": "best",
+          "outcome": "La prueba comprueba ambos requisitos.",
+          "explain": "Una prueba positiva por sí sola no demuestra que se mantenga el límite interno.",
+          "next": "second"
+        },
+        {
+          "label": "Confirme únicamente que el dispositivo recibe una dirección.",
+          "verdict": "avoid",
+          "outcome": "El límite de la aplicación sigue sin probarse.",
+          "explain": "La asignación de una dirección no dice nada sobre la política del destino."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Se deniega la prueba interna, pero el portal de invitados ahora falla. ¿Se puede aprobar el cambio?",
+      "choices": [
+        {
+          "label": "Apruebe el cambio porque el acceso interno está bloqueado.",
+          "verdict": "avoid",
+          "outcome": "Los invitados todavía no pueden completar el registro de acceso.",
+          "explain": "La denegación satisface solo una parte del diseño."
+        },
+        {
+          "label": "Mantenga el cambio abierto y revise la dependencia del portal con el responsable de red.",
+          "verdict": "best",
+          "outcome": "La regresión del servicio queda registrada para seguimiento.",
+          "explain": "El flujo de invitados aún debe funcionar dentro de las restricciones aprobadas."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - Ejecutar una sola red plana donde los dispositivos de aula pueden sondear libremente servidores de finanzas.
 - Situar reglas correctas en el límite equivocado o tras permisos amplios que coinciden primero.
 - Permitir que dispositivos desconocidos se unan conectándose a puertos vivos sin autenticación.
 - Crear puertos de excepción permanentes para impresoras y dispositivos heredados sin alcance.
 - Mantener para siempre aperturas de la era de un incidente porque nadie revisa el uso y el vencimiento de las reglas.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Sitúe las ACL y el filtrado con estado en límites de confianza con orden y registro correctos.
 - Diseñe zonas desde flujos de datos con denegación por defecto entre niveles distintos de confianza.
 - Autentique dispositivos con admisión al estilo 802.1X y ponga en cuarentena los fallos.
 - Limite los dispositivos de excepción por perfil a segmentos mínimos con fechas de revisión.
 - Revise, pruebe y pode las reglas por responsable, propósito, aciertos y vencimiento.
+:::
 
 ## Resumen
 

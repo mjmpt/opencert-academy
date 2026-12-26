@@ -1,14 +1,47 @@
 ---
 id: sscp-l-6.5
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-6.5
 lang: ja
-title: "ネットワークセキュリティ装置とサービス: ファイアウォール、IDS、IPS、プロキシ"
-summary: "ファイアウォール、侵入検知と防止、プロキシとアプリケーションゲートウェイ、装置の障害と変更への対応を解説します。"
+title: 'ネットワークセキュリティ装置とサービス: ファイアウォール、IDS、IPS、プロキシ'
+summary: ファイアウォール、侵入検知と防止、プロキシとアプリケーションゲートウェイ、装置の障害と変更への対応を解説します。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  title: NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy (NIST)
+  checked: 2026-12-10
+  expect:
+  - Guidelines on Firewalls and Firewall Policy
+- url: https://csrc.nist.gov/pubs/sp/800/94/final
+  title: NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems (NIST)
+  checked: 2026-12-10
+  expect:
+  - Guide to Intrusion Detection and Prevention Systems
+- url: https://owasp.org/www-project-top-ten/
+  title: OWASP Top 10 (OWASP)
+  checked: 2026-12-10
+  expect:
+  - OWASP Top 10
+- url: https://csrc.nist.gov/pubs/sp/800/92/final
+  title: NIST SP 800-92, Guide to Computer Security Log Management (NIST)
+  checked: 2026-12-10
+  expect:
+  - Guide to Computer Security Log Management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 小売店はインターネット境界に侵入防止装置を設置しますが、署名更新のたびに正当な決済トラフィックを落とすことを発見し、業者が修正を約束する間 1 週間それを迂回します。その週、ゲートウェイは検査なしに動作し、誰も例外を記録しません。このレッスンでは、各ネットワーク装置が実際に何をするか、どこに属するか、そして更新、失敗、迂回スイッチへの職員の熱意を生き延びるよう装置を運用する方法を説明します。
+:::
 
 ## 押さえておくべきこと
 
@@ -33,18 +66,18 @@ summary: "ファイアウォール、侵入検知と防止、プロキシとア�
 小売店は迂回ウィーク後に装置運用を修正します。以下の抜粋は配置決定と当番チームが見直したサンプル検知規則パターンを示しています。
 
 ```text
-Appliance placement record, retailer gateway
-Edge stateful firewall: default deny inbound, allow published shop services only
-Web application firewall in front of shop application: HTTP rules in blocking mode for known attacks
-Intrusion prevention sensor inline at zone crossing: signatures updated in staged windows
-Forward proxy for office egress: approved categories only, uploads logged by user
-Failure behaviour recorded:
-  Shop path fails closed for uninspected traffic, bypass requires duty lead approval
-  Bypass ticket expires in 24 hours with automatic review alert
-Signature update pattern:
-  Test update on standby unit first, payment traffic checks, then promote to active
-Sample detection intent reviewed weekly:
-  Alert on repeated authentication failures from one source to shop admin paths
+機器配置記録、retailer gateway
+エッジのステートフルファイアウォール: インバウンドはデフォルト拒否、公開済み店舗サービスのみ許可
+店舗アプリケーションの前段に Web application firewall: 既知の攻撃に対する HTTP ルールをブロックモードで適用
+ゾーン境界にインライン配置した Intrusion prevention sensor: シグネチャを段階的な時間枠で更新
+オフィスの外向き通信に Forward proxy: 承認済みカテゴリのみ許可し、アップロードをユーザー別に記録
+障害時の動作を記録:
+  検査されていない通信では店舗経路をフェイルクローズし、バイパスには当番責任者の承認が必要
+  バイパスチケットは24時間で失効し、自動レビューアラートを発生
+シグネチャ更新手順:
+  まずスタンバイ装置で更新をテストし、決済通信を確認してからアクティブ側に昇格
+検知意図のサンプルを毎週レビュー:
+  店舗管理経路への単一ソースからの認証失敗が繰り返されたらアラート
 ```
 
 配置は今や製品を 1 つの境界に積み重ねる代わりに、脅威を検査点に対応付けます。ウェブ層はアプリケーション規則を得て、ゾーン横断は侵入防止を得て、事務所送信はプロキシポリシーを得ます。失敗動作と迂回失効により、保守近道が恒久的な未検査露出になることが止まります。段階的署名更新は、治療による停止から決済トラフィックを守ります。試験では、装置の仕事を名指し、その仕事が重要な経路に置き、フェイルオープンかフェイルクローズか動作を述べ、更新と迂回を変更統制で包んでください。ログ記録だけでは迂回された統制策を決して補償しません。
@@ -61,21 +94,25 @@ Sample detection intent reviewed weekly:
 
 検査深度を経路と脅威に合わせてください。失敗動作、段階的更新、迂回失効は後回しではなく装置設定の一部です。
 
-## よくある落とし穴
+:::predict センサーがアラートを出し、アプリケーションログにはリクエストが完了したと記録されています。サービスオーナーはアプライアンスがリクエストをブロックする想定でした。アナリストは最初にどの記録を確認すべきですか？
+そのトラフィック経路について、承認済みの配置と有効なポリシーを確認します。パッシブセンサーは、アプリケーションが引き続きトラフィックを受信していても、その活動を報告できます。インラインデバイスでも、特定のルールに対してアラートのみを出す設定の場合があります。強制適用に問題があると判断する前に、ルールのアクションをデバイスログとサービスイベントに照合します。防止が必要な場合は、正当なトラフィックへの影響を確認してから、ポリシー変更案をレビューし、導入します。
+:::
 
+:::warning よくある落とし穴
 - チケット、所有者、失効見直しなしに、1 週間侵入防止を迂回すること。
 - 検査できないアプリケーション入力攻撃を、パケットフィルターが止めると期待すること。
 - 隠すはずのリバースプロキシの周囲で起源サーバーを直接到達可能にしておくこと。
 - スタンバイテストやロールバックなしに本番へ署名更新を適用すること。
 - 繰り返し報告される欠陥のパッチの代わりとして、装置ログを扱うこと。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 境界、層、検査する脅威により、ファイアウォールとウェブアプリケーションフィルターを配置すること。
 - 検知アラートとインライン防止遮断を区別し、両方を調整すること。
 - 送信ポリシー向けフォワードプロキシと公開統制向けリバースプロキシを使うこと。
 - 横断ごとにフェイルオープンまたはフェイルクローズ動作を決め記録すること。
 - 変更と健全性監視を通じて、更新、迂回、容量を統制すること。
+:::
 
 ## まとめ
 

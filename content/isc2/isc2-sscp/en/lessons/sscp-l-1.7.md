@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A council office finds that invoice fraud succeeds twice in one month because staff receive realistic payment change emails and forward them inside the building instead of reporting them. Training records show every employee completed an annual online course, yet nobody remembers reporting steps and the finance team was never given role specific practice. The manager asks why completed training did not prevent the loss. This lesson separates awareness from skill training and shows how to build a programme measured by reporting behaviour rather than course completions.
+:::
 
 ## What you need to know
 
@@ -82,21 +82,25 @@ The rebuilt programme fixes both gaps from the incident. Generic awareness now t
 
 Match the level to the audience. Broad messages need awareness, money and data handlers need practised training, and both need behaviour metrics.
 
-## Common pitfalls
+:::predict Course completion reaches 99%, but staff still send suspected messages to a shared mailbox that nobody monitors. What should the next training evaluation measure?
+Measure correct reporting through the monitored channel and the time until a report reaches the response team. Confirm that the advertised channel actually works. Attendance alone cannot demonstrate that staff can route a report.
+:::
 
+:::warning Common pitfalls
 - Counting annual course completion as proof that staff will report fraud correctly.
 - Shaming staff who click a simulation, which teaches concealment instead of reporting.
 - Teaching generic topics instead of the payment, reset and data risks each role faces.
 - Launching training with no owner, schedule trigger or follow up measurement.
 - Treating a successful incident as a personnel failure and missing the procedure gap.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish awareness for all staff from role based skill training and deeper education.
 - Design reporting paths that are simple, fast and safe to use after a mistake.
 - Measure reporting rate, time to report and repeat behaviour instead of attendance.
 - Trigger training at joining, role change, incidents and threat changes.
 - Assign content ownership to security and completion ownership to line managers.
+:::
 
 ## Summary
 

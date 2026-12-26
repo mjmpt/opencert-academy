@@ -1,14 +1,42 @@
 ---
 id: sscp-l-6.7
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-6.7
 lang: ja
-title: "IoT デバイスの保護と監視"
-summary: "IoT インベントリとリスクプロファイル、調達と強化の要求、制限デバイス向けセグメンテーション、エージェントなし監視を解説します。"
+title: IoT デバイスの保護と監視
+summary: IoT インベントリとリスクプロファイル、調達と強化の要求、制限デバイス向けセグメンテーション、エージェントなし監視を解説します。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/213/final
+  title: NIST SP 800-213, IoT Device Cybersecurity Guidance (NIST)
+  checked: 2026-12-10
+  expect:
+  - IoT Device Cybersecurity Guidance for the Federal Government
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)
+  checked: 2026-12-10
+  expect:
+  - Security and Privacy Controls for Information Systems and Organizations
+- url: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  title: NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy (NIST)
+  checked: 2026-12-10
+  expect:
+  - Guidelines on Firewalls and Firewall Policy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 倉庫は 3 業者の温度センサー、バッジリーダー、カメラユニットを設置し、すべてが事務所ノートパソコンと同じネットワークに参加します。数か月後、センサーは工場出荷時認証情報で業者のクラウドに報告し、カメラは予期しないアドレスへ自社へ連絡し、どのデバイスが依然として更新を受けているか誰も知りません。運用マネージャは、制限デバイスに事務所システムへの経路を与えずにセンシングの利点を求めます。このレッスンでは IoT インベントリ、調達による強化、セグメンテーション、そして自らを守れないデバイス向け行動監視を扱います。
+:::
 
 ## 押さえておくべきこと
 
@@ -33,18 +61,18 @@ IoT デバイスは通常狭い経路を要します。センサーはコレク�
 倉庫はデバイスを棚卸しし、各クラスをセグメントします。以下の抜粋はその結果のフロー規則と監視チェックを示しています。
 
 ```text
-IoT segmentation extract, warehouse devices
-Inventory classes found: temperature sensors, badge readers, cameras, vendor gateway
-Network design:
-  Sensors -> collector VLAN on report port only, no office or internet paths except vendor update window
-  Badge readers -> access controller only, events forwarded to security log platform
-  Cameras -> recorder and viewing workstations by named application path
-  Vendor gateway -> approved vendor cloud destinations listed in firewall object
-Monitoring checks weekly:
-  New destination addresses per device class reviewed against vendor list
-  Outbound volume anomalies and after hours management logins investigated
-  Firmware versions compared with support status, unsupported units isolated
-Defaults audit: every device credential unique, factory accounts disabled, evidence filed
+IoTセグメント分割の抜粋、倉庫機器
+確認されたインベントリ分類: 温度センサー、バッジリーダー、カメラ、vendor gateway
+ネットワーク設計:
+  センサー -> レポート用ポートだけを使うcollector VLAN。vendorの更新時間枠を除き、オフィスやインターネットへの経路なし
+  バッジリーダー -> access controller のみ。イベントはsecurity log platformへ転送
+  カメラ -> 名前付きアプリケーション経路でrecorderと閲覧用ワークステーションに接続
+  vendor gateway -> ファイアウォールオブジェクトに記載された承認済みvendor cloud宛先
+毎週の監視項目:
+  デバイス分類ごとの新しい宛先アドレスをvendorの一覧と照合
+  外向き通信量の異常と時間外の管理ログインを調査
+  ファームウェアのバージョンをサポート状態と比較し、サポート対象外の機器を隔離
+デフォルト設定の監査: 各デバイスの認証情報を固有にし、工場出荷時のアカウントを無効化して、証拠を保管
 ```
 
 セグメンテーションは曖昧な心配を強制可能なフローに変えました。各デバイスクラスは機能が必要とする経路を保ち、一般到達可能性を失いました。一方、業者クラウド依存は黙った信頼の代わりに明示的な見直し宛先リストになりました。行動監視はエージェントができないことを見守り、正当な変更が本当の異常を隠さないよう更新ウィンドウと照合されます。試験では、まず所有者とファームウェア付きで棚卸しし、認証情報と更新義務で安全に購入し、デバイスクラスでセグメントし、ネットワーク行動を監視してください。制限デバイスには、その限界を中心に設計されたネットワークが必要です。
@@ -61,21 +89,71 @@ Defaults audit: every device credential unique, factory accounts disabled, evide
 
 インベントリ所有権、調達義務、狭いセグメンテーション、ネットワーク行動監視は、自らを守れないデバイスを補償します。
 
-## よくある落とし穴
+:::predict 施設チームは、ベンダーサポート終了後もスマートメーターをオンラインに保ちたいと考えています。メーターは15分ごとに測定値を送信しますが、文書化されたオーナーはいません。セキュリティチームはどの証拠を求めるべきですか？
+責任を負うオーナー、サポート対象の交換日、必要な宛先、現在のソフトウェア状態を特定します。測定値を受信できなかった場合の影響を施設チームと確認します。一時的な運用が承認された場合は、制限するネットワーク経路、監視、例外の有効期限を文書化します。制御を適用した後も、代表的な測定値が収集サービスに届くことを確認します。定期的な送信間隔から端末が稼働中であることは分かりますが、サポート可能性や残留リスクが許容できるかは判断できません。
+:::
 
+```oca-lab
+{
+  "id": "sscp-6.7-review",
+  "type": "branch",
+  "title": "メーターの例外を確認",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "メーターが必要とするのは単一の収集先です。提案されたルールでは、すべてのオフィスシステムへのアクセスを許可します。どの範囲を確認すべきですか？",
+      "choices": [
+        {
+          "label": "提案を文書化された収集フローに限定し、測定値が届くことを確認します。",
+          "verdict": "best",
+          "outcome": "このレビューではアクセスを業務要件に結び付けます。",
+          "explain": "収集先は必要な測定値の具体的な宛先です。",
+          "next": "second"
+        },
+        {
+          "label": "施設チームが管理しているため、オフィスセグメントを承認します。",
+          "verdict": "avoid",
+          "outcome": "不要な経路が引き続き利用可能です。",
+          "explain": "管理上の責任だけでは、すべての宛先へのアクセスを正当化できません。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "交換が遅れ、例外の期限を過ぎました。次に何をすべきですか？",
+      "choices": [
+        {
+          "label": "チケットから有効期限を削除します。",
+          "verdict": "avoid",
+          "outcome": "記録が承認内容を反映しなくなります。",
+          "explain": "日付を変更しても、リスクにさらされた状態の継続は承認されません。"
+        },
+        {
+          "label": "更新したリスクと監視の証拠を、権限のあるオーナーに提示して新たな判断を求めます。",
+          "verdict": "best",
+          "outcome": "運用の継続には明示的な判断が必要です。",
+          "explain": "以前の承認には明確な終了日が設定されていました。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - 一般到達可能性を伴い、センサーとカメラを事務所ネットワークに参加させること。
 - デバイスが重要でないように見えるため、工場デフォルト認証情報をそのままにすること。
 - 明示的な見直しリストなしに、業者クラウド宛先を信頼すること。
 - 実行できないデバイスでエンドポイントエージェントを待つこと。
 - パッチできないデバイスが安全重要になるまで、サポート終了日を無視すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 所有者、ファームウェア、データフロー、クラウド依存を伴い IoT デバイスを棚卸しすること。
 - 認証情報、署名付き更新、暗号化、サポート期間向け調達義務を設定すること。
 - 他所デフォルト拒否を伴い、デバイスクラスを狭い文書化フローへセグメントすること。
 - 宛先、量、ログイン向けネットワーク行動ベースラインを監視すること。
 - ライフサイクル終了時に所有者決定でサポートされていないデバイスを交換または隔離すること。
+:::
 
 ## まとめ
 

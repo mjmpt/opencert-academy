@@ -1,14 +1,45 @@
 ---
 id: sscp-l-1.8
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-1.8
 lang: es
-title: "Colaboración con las operaciones de seguridad física"
-summary: "Los controles físicos protegen personas, dispositivos y medios donde los controles lógicos no pueden llegar. La colaboración une los procesos de credenciales, cámaras y guardias con los registros de identidad e incidentes. Las reglas de visitantes, acceso pegado y áreas seguras necesitan disciplina en recepción y ensayo. Los registros físicos se convierten en evidencia de seguridad cuando se conservan y se revisan. La seguridad de las personas prima sobre la protección de activos en toda decisión de incidente físico."
+title: Colaboración con las operaciones de seguridad física
+summary: Los controles físicos protegen personas, dispositivos y medios donde los controles lógicos no pueden llegar. La colaboración une los
+  procesos de credenciales, cámaras y guardias con los registros de identidad e incidentes. Las reglas de visitantes, acceso pegado y áreas seguras
+  necesitan disciplina en recepción y ensayo. Los registros físicos se convierten en evidencia de seguridad cuando se conservan y se revisan.
+  La seguridad de las personas prima sobre la protección de activos en toda decisión de incidente físico.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)
+  checked: 2026-12-10
+  expect:
+  - Security and Privacy Controls for Information Systems and Organizations
+- url: https://csrc.nist.gov/glossary/term/access_control
+  title: NIST glossary, access control (NIST)
+  checked: 2026-12-10
+  expect:
+  - access control
+- url: https://csrc.nist.gov/pubs/sp/800/92/final
+  title: NIST SP 800-92, Guide to Computer Security Log Management (NIST)
+  checked: 2026-12-10
+  expect:
+  - Guide to Computer Security Log Management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una persona técnica de un centro de datos encuentra que una credencial de limpieza que debió vencer el mes pasado aún abre una puerta de sala de servidores, y la cámara que cubre esa puerta apunta a una pared desde que se movió una estantería. Nadie ha resultado dañado y ningún servidor ha sido tocado, pero la persona líder de seguridad de TI debe decidir si se trata de un asunto de orden interno o de un fallo de control notificable. La administración de instalaciones controla credenciales y cámaras, TI controla los servidores del interior, y cada parte supuso que la otra comprobaba. Esta lección cubre el trabajo conjunto que cierra tales brechas: responsabilidad compartida, disciplina de ciclo de vida para el acceso físico y evidencia que ambos equipos pueden usar.
+:::
 
 ## Lo que necesita saber
 
@@ -33,18 +64,18 @@ La colaboración eficaz tiene un ritmo. Las reuniones semanales o mensuales conc
 Ambos equipos ejecutan una conciliación conjunta y corrigen la unión. El extracto siguiente muestra las acciones registradas en el ticket compartido.
 
 ```text
-Joint physical and systems actions, server room door D4
-Badge reconciliation:
-  3 expired contractor badges found active, removed same day
-  Cleaner badge list moved to monthly review owned by facilities
-Door and camera checks:
-  Door closer repaired, latch test passed this week
-  Camera re-aimed to door approach, test recording reviewed
-  Badge clock synchronised with server time source
-Shared routine agreed:
-  Monthly joiners, movers and leavers comparison, both lists signed
-  Visitor escort rule restated at reception, log kept 12 months
-  Any out of hours door alarm calls guard and IT duty lead together
+Acciones conjuntas de seguridad física y sistemas, puerta D4 de la sala de servidores
+Conciliación de credenciales:
+  Se encontraron activas 3 credenciales vencidas de contratistas; se retiraron el mismo día
+  La lista de credenciales de limpieza pasó a una revisión mensual a cargo de instalaciones
+Comprobaciones de puerta y cámara:
+  Se reparó el cierrapuertas y esta semana se aprobó la prueba del pestillo
+  Se reorientó la cámara hacia el acceso a la puerta y se revisó una grabación de prueba
+  El reloj de las credenciales se sincronizó con la fuente horaria del servidor
+Rutina compartida acordada:
+  Comparación mensual de altas, traslados y bajas; ambas listas firmadas
+  Se reiteró en recepción la regla de acompañamiento de visitantes; el registro se conserva durante 12 meses
+  Cualquier alarma de puerta fuera del horario laboral avisa conjuntamente al guardia y al responsable de guardia de TI
 ```
 
 La credencial vencida y la cámara mal orientada fueron un solo fallo, no dos descuidos de orden interno. Cada uno se situaba en una unión entre equipos: el ciclo de vida de credenciales quedaba entre instalaciones y contratos, las líneas de visión de cámaras quedaban entre movimientos de estanterías que nadie comunicó a instalaciones, y las fuentes de tiempo quedaban entre dos administraciones. Las correcciones combinan por ello reparaciones técnicas con una rutina compartida y responsables nombrados en ambos lados. La retención y la sincronización convierten los eventos de credencial en evidencia útil para el próximo incidente. Para el examen, siempre que un enunciado divida la responsabilidad entre instalaciones, TI y contratistas, busque el paso de conciliación y la prioridad de seguridad. La responsabilidad conjunta con un calendario supera a la culpa pasada por encima de la valla.
@@ -61,21 +92,25 @@ La credencial vencida y la cámara mal orientada fueron un solo fallo, no dos de
 
 Los registros físicos y lógicos describen a las mismas personas y lugares. Conciliarlos según un calendario es lo que convierte dos listas en un solo control.
 
-## Errores comunes
+:::predict Una credencial de visitante se devolvió al mediodía. Aparece un evento de puerta para la misma credencial a las 12:08, pero el registro de recepción usa otro reloj. ¿Qué debe establecer el analista antes de atribuir la entrada?
+Conserve ambos registros, compruebe las diferencias de reloj y confirme si se reasignó la credencial. Pida a seguridad física que valide el evento de acceso mediante sus registros aprobados antes de vincularlo con una persona.
+:::
 
+:::warning Errores comunes
 - Tratar las credenciales vencidas de contratistas como inofensivas porque aún no se ha notado robo alguno.
 - Instalar cámaras sin comprobaciones de que las líneas de visión sobreviven a cambios de sala y mantenimiento.
 - Permitir que las visitas pasen pegadas por puertas controladas mientras el personal mira con educación.
 - Guardar registros de credenciales y visitas sin retención, protección ni sincronización horaria.
 - Priorizar la recuperación de equipos sobre la seguridad de la vida durante un incidente físico.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Aplique disciplina de petición, provisión, revisión y retirada al acceso físico.
 - Concilie los titulares de credenciales con las listas de personal, contratos y cuentas según un calendario.
 - Use cámaras y registros de acceso como evidencia de seguridad conservada y alineada en el tiempo.
 - Defina roles conjuntos de incidente con la seguridad de la vida primero y la evidencia preservada.
 - Cierre las brechas de traspaso entre instalaciones, TI, contratistas y recursos humanos.
+:::
 
 ## Resumen
 

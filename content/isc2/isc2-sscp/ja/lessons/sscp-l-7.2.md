@@ -1,14 +1,42 @@
 ---
 id: sscp-l-7.2
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-7.2
 lang: ja
-title: "エンドポイントデバイスセキュリティ: 強化、検知、統制"
-summary: "エンドポイント強化、保護的および検知的統制策、最小権限、準拠、紛失対応と退役を解説します。"
+title: 'エンドポイントデバイスセキュリティ: 強化、検知、統制'
+summary: エンドポイント強化、保護的および検知的統制策、最小権限、準拠、紛失対応と退役を解説します。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  title: NIST SP 800-83 Rev. 1, Guide to Malware Incident Prevention and Handling (NIST)
+  checked: 2026-12-10
+  expect:
+  - Guide to Malware Incident Prevention and Handling for Desktops and Laptops
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)
+  checked: 2026-12-10
+  expect:
+  - Security and Privacy Controls for Information Systems and Organizations
+- url: https://www.cisecurity.org/controls/v8
+  title: CIS Critical Security Controls Version 8 (CIS)
+  checked: 2026-12-10
+  expect:
+  - CIS Critical Security Controls Version 8
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 現場技術者のノートパソコンは 4 か月間パッチ適用を見逃し、利便性のためにローカル管理者アカウントを実行し、クライアントエクスポートを暗号化なしに保管します。ノートパソコンが車両から盗まれたとき、企業はデータが暗号化されていたか、どのアカウントをローテーションしなければならないか、遠隔拭き取りが電源オフデバイスに到達するかを言えません。このレッスンでは、エンドポイントセキュリティを管理ライフサイクルとして構築します。発行時のベースライン強化、使用中の継続的保護と検知、全体を通じた準拠チェック、断固とした紛失手順などです。
+:::
 
 ## 押さえておくべきこと
 
@@ -33,17 +61,17 @@ summary: "エンドポイント強化、保護的および検知的統制策、�
 企業は現場艦隊をエンドポイントベースラインに対して監査します。以下の抜粋は準拠チェックパターンと紛失ドリル手順を示しています。
 
 ```text
-Endpoint baseline check extract, field laptops
-Checks from management console:
-  Disk encryption on: 96 percent, 3 devices restricted until fixed
-  Agent health reporting: 98 percent, silent devices assigned owners this week
-  Patch age over 30 days on sensitive roles: list sent to team leads
-  Local administrator standing rights: removed, elevation by ticket with expiry
-Loss drill recorded steps:
-  1. Custodian reports loss to duty desk, ticket opened with device and data class
-  2. Account sessions revoked, VPN certificate suspended, remote lock queued
-  3. Client data exposure assessed from classification and encryption state
-  4. Replacement issued only after baseline checks pass, old record closed on return or wipe proof
+エンドポイントベースライン確認の抜粋、現場用ノートPC
+管理コンソールからの確認:
+  ディスク暗号化は96 percent。3台のデバイスは修正までアクセスを制限
+  エージェントの稼働報告は98 percent。応答のないデバイスは今週、所有者を割り当て
+  機密性の高い役割で30日を超えているパッチ適用状況: チームリーダーに一覧を送付
+  ローカル管理者の恒常的な権限: 削除済み。期限付きチケットで権限昇格
+紛失訓練で記録した手順:
+  1. 管理担当者が紛失を当番窓口に報告し、デバイスとデータ分類を含むチケットを起票
+  2. アカウントセッションを失効させ、VPN証明書を一時停止し、リモートロックをキューに登録
+  3. 分類と暗号化状態から顧客データの露出を評価
+  4. ベースライン確認の合格後にのみ交換機を発行。旧記録は返却または消去証明の確認後に終了
 ```
 
 準拠により、1 台のノートパソコンに関する逸話は、所有者と行動を伴う艦隊事実に変わりました。非準拠デバイスの制限は完全な強制を装わずに機密作業を守りました。紛失ドリルは正直な順序を暴きました。通知が取り消しとデータ評価を促しますが、拭き取りは複数ツールの中の 1 つにすぎず、接続を待つことがあります。試験では、強化イメージからエンドポイントを構築し、検知と対応とともに予防を層状に重ね、使いやすい昇格を伴う標準権限にユーザーを保ち、準拠を継続的に監視し、取り消しと分類を通じて紛失を練習してください。デバイス信頼は証拠を伴う維持された状態です。艦隊報告は登録デバイスを準拠、健全デバイスから分けるべきです。各状態には異なる所有者行動が必要だからです。デバイスは登録済みなのに未パッチであり得ますし、パッチ済みなのに黙っており得ますし、健全なのに常設管理者権限を持ち得ます。週次報告でそれらの状態を分けることで、平均が最も危険なサブグループを隠すことが止まります。チームリードは自部門の人々向けデバイスリストを受け取り、一方プラットフォーム所有者はセンサー障害を中央で修正します。その分担により、監督者へエージェントデバッグを依頼せずに、説明責任をユーザー近くに保ちます。各例外の閉鎖にはチーム会議での口頭保証ではなく、準拠復旧の証拠が必要です。
@@ -60,21 +88,71 @@ Loss drill recorded steps:
 
 エンドポイントは、維持されたベースライン、層を重ねた保護、使いやすい特権経路、そして取り消し証拠を伴う練習済み紛失対応を通じて信頼されます。
 
-## よくある落とし穴
+:::predict コンソールには400台のノートPCへのポリシー配布が成功したと表示されています。更新後にチェックインしたデバイスは371台だけです。新しい設定を確認できたデバイスは何台ですか？
+配布後に有効な設定を報告できたのは、最大で371台です。それらの報告にある実際の値とポリシーのリビジョンを確認してください。残りの29台は未確認として扱い、フォローアップを割り当て、再接続後にもう一度比較します。配布タスクの成功と適用の確認は別のものです。
+:::
 
+```oca-lab
+{
+  "id": "sscp-7.2-review",
+  "type": "branch",
+  "title": "エンドポイントの準拠状況を確認する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "ノートPCが最新のチェックイン時に昨日のポリシーバージョンを報告しました。管理者は何を確認すべきですか？",
+      "choices": [
+        {
+          "label": "割り当てられたグループと有効なポリシーを、承認済みの展開内容と比較します。",
+          "verdict": "best",
+          "outcome": "この確認では、対象指定と配信を区別します。",
+          "explain": "デバイスはチェックインしても、異なるプロファイルを受け取ることがあります。",
+          "next": "second"
+        },
+        {
+          "label": "コンソールに接続したため、ノートPCを準拠済みと判定する。",
+          "verdict": "avoid",
+          "outcome": "古いポリシーが引き続き適用されています。",
+          "explain": "最近接続したことだけでは、正しいバージョンが適用された証明になりません。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "割り当てを修正しました。完了を裏付ける証拠はどれですか？",
+      "choices": [
+        {
+          "label": "割り当てチケットだけを使います。",
+          "verdict": "avoid",
+          "outcome": "実際の設定は不明なままです。",
+          "explain": "チケットには意図が記載されていますが、結果は確認されていません。"
+        },
+        {
+          "label": "承認済みのリビジョンと必要な設定を示す最新のレポートを要求します。",
+          "verdict": "best",
+          "outcome": "デバイスが適用を確認します。",
+          "explain": "変更後にエンドポイントから得られた結果です。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - 利便性のために常設ローカル管理者権限付きでノートパソコンを発行すること。
 - 継続的準拠チェックなしに、購入記録から暗号化状態を信頼すること。
 - 艦隊全体で黙ったエンドポイントエージェントを未調査のままにすること。
 - 取り消し手順なしに遠隔拭き取りを紛失対応全体として約束すること。
 - 消去、証明書除去、インベントリ閉鎖なしにデバイスを退役させること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 管理者に登録された強化暗号化イメージからエンドポイントを発行すること。
 - パッチ適用、アンチマルウェア、検知対応、アプリケーション統制、ホストファイアウォールを層状に重ねること。
 - 常設管理者権限を、承認された一時的昇格経路に置き換えること。
 - 暗号化、パッチ経過時間、エージェント健全性、ドリフト向け艦隊準拠を監視すること。
 - 通知、取り消し、ロック、拭き取り、評価を通じて紛失対応を練習すること。
+:::
 
 ## まとめ
 

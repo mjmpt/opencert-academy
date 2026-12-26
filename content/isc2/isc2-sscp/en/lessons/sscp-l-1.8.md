@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A data centre technician finds a cleaner badge that should have expired last month still opening a server room door, and the camera covering that door has been pointing at a wall since a shelf move. Nobody is harmed and no server is touched, yet the IT security lead must decide whether this is a housekeeping issue or a reportable control failure. The facilities manager controls badges and cameras, IT controls the servers inside, and each side assumed the other was checking. This lesson covers the joint working that closes such gaps: shared ownership, lifecycle discipline for physical access, and evidence both teams can use.
+:::
 
 ## What you need to know
 
@@ -80,21 +80,25 @@ The expired badge and the misaimed camera were one failure, not two housekeeping
 
 Physical and logical records describe the same people and places. Reconciling them on a schedule is what turns two lists into one control.
 
-## Common pitfalls
+:::predict A visitor badge was returned at noon. A door event for the same badge appears at 12:08, but the reception log uses a different clock. What should the analyst establish before attributing the entry?
+Preserve both records, check clock offsets and confirm whether the badge was reassigned. Ask physical security to validate the access event through its approved records before linking it to a person.
+:::
 
+:::warning Common pitfalls
 - Treating expired contractor badges as harmless because no theft has been noticed yet.
 - Installing cameras without checks that sight lines survive room changes and maintenance.
 - Letting visitors tailgate through controlled doors while staff watch politely.
 - Storing badge and visitor logs with no retention, protection or time synchronisation.
 - Prioritising equipment recovery over life safety during a physical incident.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Apply request, provision, review and removal discipline to physical access.
 - Reconcile badge holders with staff, contract and account lists on a schedule.
 - Use cameras and access logs as retained, time aligned security evidence.
 - Define joint incident roles with life safety first and evidence preserved.
 - Close hand off gaps between facilities, IT, contractors and human resources.
+:::
 
 ## Summary
 

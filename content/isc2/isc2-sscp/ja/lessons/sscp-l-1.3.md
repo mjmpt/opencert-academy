@@ -1,14 +1,42 @@
 ---
 id: sscp-l-1.3
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-1.3
 lang: ja
-title: "セキュリティ統制: カテゴリ、種類、選択"
-summary: "統制策のカテゴリ、実施の種類、リスクに基づく選択、補償統制、残留リスクの受容を解説します。"
+title: 'セキュリティ統制: カテゴリ、種類、選択'
+summary: 統制策のカテゴリ、実施の種類、リスクに基づく選択、補償統制、残留リスクの受容を解説します。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)
+  checked: 2026-12-10
+  expect:
+  - Security and Privacy Controls for Information Systems and Organizations
+- url: https://csrc.nist.gov/projects/cybersecurity-framework
+  title: NIST Cybersecurity Framework (NIST)
+  checked: 2026-12-10
+  expect:
+  - Cybersecurity Framework
+- url: https://csrc.nist.gov/glossary/term/access_control
+  title: NIST glossary, access control (NIST)
+  checked: 2026-12-10
+  expect:
+  - access control
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 小規模な小売店は、店舗の在庫システムも実行するコンピューター上でカード決済データを保護しなければなりません。決済ソフトウェアの業者はそのコンピューターへの変更を禁止しているため、通常のパッチ適用ツールや監視ツールをインストールできません。所有者は、リスクをなお低減する統制策を選ぶこと、各統制策を選んだ理由を文書化すること、そして評価者に、どのギャップが開いたまま残っているかを伝えることを担当者に求めます。このレッスンでは評価者が使う用語を取り上げます。予防的、検知的、是正的、抑止的、復旧的、補償的統制を、技術的、管理的ならびに物理的種類で扱うことで、小売店が単一製品を購入するのではなく、防御可能な一式を構築できるようにします。
+:::
 
 ## 押さえておくべきこと
 
@@ -33,18 +61,18 @@ summary: "統制策のカテゴリ、実施の種類、リスクに基づく選�
 担当者は決済コンピューター向けの 1 ページの統制策マトリクスを作成します。各行は経路、統制カテゴリと種類、そして評価者が確認できる証拠を名指します。
 
 ```text
-Control matrix extract, shop payment computer
-Path: internet to payment computer
-  Preventive technical: firewall allows traffic from processor address only
-  Detective administrative: daily transaction totals reconciled by owner
-Path: staff misuse or theft of card data
-  Preventive administrative: handling procedure, no card numbers on paper
-  Physical: payment room locked, key list reviewed monthly
-  Deterrent: sign at door states customer area is monitored
-Path: malware on payment computer
-  Compensating: isolated segment, no general web browsing, vendor patch window monthly
-  Corrective: restore image kept offline, tested quarterly
-Residual risk accepted by owner: agent cannot run on this host, review in 6 months
+管理策マトリックス抜粋、店舗決済コンピューター
+経路: インターネットから決済コンピューター
+  技術的な予防策: ファイアウォールは決済処理業者のアドレスからの通信のみ許可
+  管理上の検知策: 所有者が毎日の取引合計を照合
+経路: 職員によるカードデータの不正使用または窃取
+  管理上の予防策: 取扱手順を定め、カード番号を紙に記載しない
+  物理的対策: 決済室を施錠し、鍵の一覧を毎月確認
+  抑止策: 顧客エリアを監視中と示す標識をドアに掲示
+経路: 決済コンピューター上のマルウェア
+  代替策: 分離セグメントを使用し、一般のウェブ閲覧を禁止。ベンダーパッチを毎月適用
+  是正策: 復元用イメージをオフラインで保管し、四半期ごとにテスト
+所有者が受容した残留リスク: このホストではエージェントを実行できない。6か月後に見直す
 ```
 
 このマトリクスは、カテゴリと種類の両方が重要な理由を示しています。ファイアウォール規則は予防し、調整は検知し、リストアイメージは是正し、掲示は抑止します。一方、鍵と手順はソフトウェアでは到達できない人員側面をカバーします。補償の行は欠けているエージェントについて正直であり、隔離にプロセス確認を組み合わせています。評価者がまさに見たいものがそれです。残留リスクの日付にも注目してください。補償の取り決めはネットワークとソフトウェアの変化に伴ってずれていくため、日付のない受容は忘れられたリスクになります。試験では、各選択肢を判断する前に動詞と実施方法で分類してください。次に、その一式が検知と復旧を含め設問の経路全体をカバーしているか、そして残るリスクに名前のある担当者がいるかを尋ねます。
@@ -62,21 +90,25 @@ Residual risk accepted by owner: agent cannot run on this host, review in 6 mont
 
 最初に動詞で分類し、次に実施方法で分類します。誤用を明らかにするポリシーは検知的かつ管理的であり、窃盗を思いとどまらせるカメラは抑止的かつ物理的です。
 
-## よくある落とし穴
+:::predict ドアセンサーは入室後にアラートを送信します。評価担当者は、有効なバッジがなければ入室を阻止する制御を求めています。既存のセンサーは要件を満たしますか？
+センサーは入室を検知します。要件はドアでの予防に関するものなので、バッジリーダーとロックがどのように入室を制御するか確認します。予期しない入室を検知する別の手段として、アラートは保持します。
+:::
 
+:::warning よくある落とし穴
 - ログ記録と監視が目的上は検知的であるのに、すべての統制策を予防的と呼ぶこと。
 - 研修や人員配置の問題に技術的製品を提案すること、あるいはその逆をすること。
 - 名指しされた残留リスクを低減するのではなく、補償統制策がリスクを完全に除去すると主張すること。
 - 権限、担当者、見直し日なしに、黙って残留リスクを受容すること。
 - 最も上位にランクされた攻撃経路が開いたままであるのに、最も目立つ統制策に資金を充てること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 止める、明らかにする、修復する、思いとどまらせる、復旧するという動詞を使って目的により統制策を分類すること。
 - 統制策を技術的、管理的、物理的実施種類に分類すること。
 - コストと使いやすさを重み付けしながら、資産価値、脅威、弱点から統制策を選ぶこと。
 - 補償統制策が同じリスク経路をカバーしているかどうかで判断すること。
 - 担当者を伴う正式なリスク受容と、所見の無視を区別すること。
+:::
 
 ## まとめ
 

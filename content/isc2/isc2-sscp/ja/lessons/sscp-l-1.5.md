@@ -1,14 +1,42 @@
 ---
 id: sscp-l-1.5
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-1.5
 lang: ja
-title: "ハードウェア、ソフトウェア、データの資産管理ライフサイクル"
-summary: "資産台帳、分類、ライフサイクル段階、ソフトウェアとデータの管理、証拠付きの廃棄を解説します。"
+title: ハードウェア、ソフトウェア、データの資産管理ライフサイクル
+summary: 資産台帳、分類、ライフサイクル段階、ソフトウェアとデータの管理、証拠付きの廃棄を解説します。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)
+  checked: 2026-12-10
+  expect:
+  - Security and Privacy Controls for Information Systems and Organizations
+- url: https://csrc.nist.gov/pubs/sp/800/88/r1/final
+  title: NIST SP 800-88 Rev. 1, Guidelines for Media Sanitization (NIST)
+  checked: 2026-12-10
+  expect:
+  - Guidelines for Media Sanitization
+- url: https://www.cisecurity.org/controls/v8
+  title: CIS Critical Security Controls Version 8 (CIS)
+  checked: 2026-12-10
+  expect:
+  - CIS Critical Security Controls Version 8
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 保険見直し中に、物流会社はノートパソコンが何台存在するのか、どのソフトウェアバージョンが動作しているのか、交換後に廃止サーバー 3 台がどこへ送られたのかを言えませんでした。財務には購入記録があり、IT には部分的なスプレッドシートがあり、倉庫にはラベルのない古いドライブのケージがありました。保険会社は更新前に信頼できる単一のインベントリを求めました。このレッスンでは、そのインベントリを生み出すライフサイクルの規律を扱います。存在するものを登録し、それに載るデータを分類し、使用を通じて維持し、証拠とともに廃棄します。
+:::
 
 ## 押さえておくべきこと
 
@@ -33,17 +61,17 @@ summary: "資産台帳、分類、ライフサイクル段階、ソフトウェ�
 同社は 3 つの情報源を 1 つの台帳に照合します。以下の抜粋は、欠けていたサーバーを見つけた継ぎ目と、それらを閉じた廃棄証拠を示しています。
 
 ```text
-Reconciliation extract, logistics firm
-Sources compared: finance purchases 2024 to 2026, network discovery scan, cage count
-Found by discovery only: 6 laptops with no register row, added with owners assigned
-Found by finance only: 3 servers written off in 2025, no disposal evidence on file
-Found by cage count: 11 drives awaiting sanitisation, 4 labelled client data
+照合記録抜粋、物流会社
+比較した情報源: 2024年から2026年の財務部門の購入記録、ネットワーク検出スキャン、保管ケージの棚卸し
+検出でのみ発見: 台帳に記載のないノートパソコン6台。所有者を割り当てて追加
+財務記録でのみ発見: 2025年に除却されたサーバー3台。処分証拠の記録なし
+ケージの棚卸しで発見: サニタイズ待ちのドライブ11台。そのうち4台に顧客データのラベル
 
-Disposal record for the 3 servers, created this week:
-  Drives removed, serial numbers logged against register rows
-  Sanitisation method matched to classification, certificates filed
-  Accounts and monitoring entries disabled, licences reclaimed
-  Finance notified, register state changed to disposed with date
+サーバー3台の処分記録、今週作成:
+  ドライブを取り外し、シリアル番号を台帳の各行に記録
+  分類に適合するサニタイズ方法を適用し、証明書を保管
+  アカウントと監視項目を無効化し、ライセンスを回収
+  財務部門に通知し、台帳の状態を処分済みに変更して日付を記録
 ```
 
 照合は両方向で資産を見つけました。所有者のいないネットワーク上のデバイスと、終わりのない購入デバイスです。廃棄記録は、テレメトリだけでは閉じられない循環をその後閉じました。電源オフのサーバーはネットワークの痕跡を残さないからです。ケージ内のラベル付きドライブに対する消去義務を分類がどう左右しているかに注目してください。ラベルのないドライブは最初に調査が必要だったはずであり、受入時のラベリングが退役時の苦しい判断を節約する理由がそこにあります。試験の設問では、資産の話に対して 3 つの質問をしてください。どの情報源がその項目を見つけたか、今誰が所有しているか、どの証拠がライフサイクルを閉じるか。所有権や廃棄証拠を飛ばす回答は、インベントリ数が整って見えても不完全です。
@@ -60,21 +88,71 @@ Disposal record for the 3 servers, created this week:
 
 資産は段階間の手渡しで逃げ出します。受領、退職者の回収、再割り当て、廃棄の門がインベントリが見逃す経路を閉じます。
 
-## よくある落とし穴
+:::predict 返却されたノートPCには廃棄証明書がありますが、シリアル番号が資産台帳と1桁異なります。管理担当者は廃棄処理を完了できますか？
+記録を未完了のままにし、実物のラベル、移管受領書、証明書を廃棄業者と照合します。その証明書は別の機器のものかもしれません。不一致が解決したら、修正履歴を保持します。
+:::
 
+```oca-lab
+{
+  "id": "sscp-1.5-review",
+  "type": "branch",
+  "title": "資産の廃棄までを追跡する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "リサイクル業者の受領書には機器が24台とあります。マニフェストには25台とあります。管理担当者が最初に確認すべきことは何ですか？",
+      "choices": [
+        {
+          "label": "各シリアル番号を署名済みの引き取り記録と照合する。",
+          "verdict": "best",
+          "outcome": "不足している機器を特定できます。",
+          "explain": "合計だけでは、管理責任がどこで移ったか特定できません。",
+          "next": "second"
+        },
+        {
+          "label": "在庫数を受領書に合わせて減らす。",
+          "verdict": "avoid",
+          "outcome": "件数上の不一致は見えなくなります。",
+          "explain": "件数を編集しても、資産を特定できず、問題の兆候を消すだけです。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "最後の機器は引き取り待ちで施錠キャビネットにあると判明しました。台帳はどのように更新すべきですか？",
+      "choices": [
+        {
+          "label": "ほかの24台の証明書を適用する。",
+          "verdict": "avoid",
+          "outcome": "台帳では廃棄済みの範囲が実態より大きくなります。",
+          "explain": "別のシリアル番号の証明書では、この機器の行方を証明できません。"
+        },
+        {
+          "label": "実際の場所を記録し、廃棄保留の状態を維持する。",
+          "verdict": "best",
+          "outcome": "管理責任は組織に残っています。",
+          "explain": "機器はまだリサイクル業者に引き渡されていません。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - 財務購入などの単一情報源を、完全なインベントリであるかのように信頼すること。
 - データは分類しながら、それを保持するデバイスとアカウントをラベル付けしないこと。
 - 回収が誰の責任でもないため、退職者と貸出しにデバイスを持ち続けさせること。
 - 消去証拠なしに販売や埋立ての慣行でハードウェアを処分すること。
 - バージョン、ライセンス、サポート終了コンポーネントを無視してソフトウェア名だけを追跡すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 財務、発見、物理数え上げを、所有される 1 つの資産台帳に照合すること。
 - データ、ハードウェア、ソフトウェアに分類を適用し、合致する取り扱い規則を付けること。
 - 受領、発行、再割り当て、回収、廃棄のライフサイクルの引き継ぎを閉じること。
 - 消去、ライセンス、アカウント閉鎖の証拠で廃棄を検証すること。
 - インベントリを用いてパッチ適用、監視、インシデント範囲の優先順位を付けること。
+:::
 
 ## まとめ
 

@@ -1,14 +1,47 @@
 ---
 id: sscp-l-2.1
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-2.1
 lang: ja
-title: "認証方式とその強さ"
-summary: "認証要素、多要素認証、パスワードの扱い、トークンと生体情報、認証の日常運用を解説します。"
+title: 認証方式とその強さ
+summary: 認証要素、多要素認証、パスワードの扱い、トークンと生体情報、認証の日常運用を解説します。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/63/b/final
+  title: NIST SP 800-63B, Digital Identity Guidelines (NIST)
+  checked: 2026-12-10
+  expect:
+  - Digital Identity Guidelines
+- url: https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html
+  title: OWASP Authentication Cheat Sheet (OWASP)
+  checked: 2026-12-10
+  expect:
+  - Authentication
+- url: https://csrc.nist.gov/glossary/term/authentication
+  title: NIST glossary, authentication (NIST)
+  checked: 2026-12-10
+  expect:
+  - authentication
+- url: https://www.rfc-editor.org/rfc/rfc6238.txt
+  title: RFC 6238, TOTP One Time Password Algorithm (IETF)
+  checked: 2026-12-10
+  expect:
+  - Time-Based One-Time Password Algorithm
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 攻撃者が一夜の間に数千のありふれたパスワードを職員メールアカウントに試し、翌朝ヘルプデスクはロックアウト急増を見ます。経営陣は、より長いパスワードだけでその試行を止められたのかを尋ね、企業はすべての机に指紋リーダーを購入すべきかも尋ねます。このレッスンでは、各認証要素が何を証明するのか、独立した要素の組み合わせが計算をどう変えるのか、そして速度制限、漏えいスクリーニング、ログ記録といった支援統制策がパスワード規則の隣にどう座らなければならないかを説明します。
+:::
 
 ## 押さえておくべきこと
 
@@ -33,17 +66,17 @@ summary: "認証要素、多要素認証、パスワードの扱い、トーク�
 企業はパスワードスプレーの夜への対応として層を重ねた認証変更を行います。以下の抜粋は当番管理者が使う設定とログを示しています。
 
 ```text
-Authentication hardening extract, staff email service
-Sign in protections now active:
-  Breached password screening on signup and password change
-  Progressive delay after 5 failures, alert after 50 failures per minute estate wide
-  MFA required for email, VPN and finance systems, authenticator app or hardware key
-  Number matching prompt on push approvals to reduce approval fatigue
-Logs reviewed each morning:
+認証強化の抜粋、職員メールサービス
+サインイン保護を有効化:
+  登録時とパスワード変更時に漏えいパスワードを照合
+  5回失敗後は段階的に遅延し、全環境で一分あたり50回失敗したらアラート
+  メール、VPN、財務システムでMFAを必須化し、認証アプリまたはハードウェアキーを使用
+  プッシュ承認のプロンプトで番号照合を求め、承認疲れを軽減
+ログを毎朝確認:
 2026-12-09 02:14:10  user=a.smith svc=imap src=203.0.113.44 result=fail reason=bad_password
 2026-12-09 02:14:31  user=b.jones  svc=imap src=203.0.113.44 result=fail reason=bad_password
 2026-12-09 02:21:05  user=a.smith svc=webmail src=198.51.100.9 result=success factor=mfa_push
-Help desk reset rule: verify with manager call back plus government ID check for finance staff
+ヘルプデスクのリセット規則: 財務職員は管理者への折り返し確認と公的身分証の確認を実施
 ```
 
 この対応はパスワードの長さだけを議論する代わりに、独立した防御を層状に重ねます。漏えいスクリーニングは既知の秘密を取り除き、遅延はスプレーを遅くし、MFA はなお着地するパスワードを打ち負かし、番号照合は承認疲労を弱めます。ログレビューは 1 つの送信元からの複数アカウントにわたるパターンに注目します。スプレーが物忘れの多い 1 人のユーザーと異なるのはそこです。リセット規則にも注目してください。攻撃者は復旧の扉を好むため、財務職員についてはヘルプデスク確認が強化されました。試験では、MFA の主張を受け入れる前に要素タイプを数え、保管、速度制限、復旧、ログ記録を検査してください。弱いリセット経路を持つ強い登録は、強いラベルを着た弱いシステムです。
@@ -60,21 +93,71 @@ Help desk reset rule: verify with manager call back plus government ID check for
 
 プロンプトの数ではなく独立した要素タイプを数えてください。知識に関する質問 2 つは要素 1 つであり、弱い復旧経路はどの方式も要素 1 つに低下させ得ます。
 
-## よくある落とし穴
+:::predict ポータルはパスワードと、記憶している別のPINを求めます。異なる要素カテゴリはいくつ使われていますか？
+どちらの秘密情報も知識要素です。異なる要素カテゴリが必要な要件を満たすには、登録済み認証器の所持など、別カテゴリも実際に必須か確認します。
+:::
 
+```oca-lab
+{
+  "id": "sscp-2.1-review",
+  "type": "branch",
+  "title": "復旧経路を確認する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "通常のログインでは登録済み認証器が必要です。復旧窓口では記憶した答えだけで対応します。どの経路をレビューする必要がありますか？",
+      "choices": [
+        {
+          "label": "通常のログインで認証器を求められるかだけをテストする。",
+          "verdict": "avoid",
+          "outcome": "復旧経路がテスト対象から外れたままです。",
+          "explain": "通常ログインのプロンプトを見ても、交換がどう承認されるかは確認できません。"
+        },
+        {
+          "label": "認証器を交換する前に、窓口がどのように本人確認するか評価する。",
+          "verdict": "best",
+          "outcome": "レビューで登録の判断まで確認できます。",
+          "explain": "次に誰が信頼できる要素を受け取るかは、復旧手続きで決まる場合があります。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "承認済みの交換品が登録されました。案件を終了するには、どの証拠が必要ですか？",
+      "choices": [
+        {
+          "label": "配送追跡ページが配達済みと示したら終了する。",
+          "verdict": "avoid",
+          "outcome": "アカウントとの関連付けは不明です。",
+          "explain": "配達だけでは、登録や失効を証明できません。"
+        },
+        {
+          "label": "旧デバイスが失効し、交換品が確認済みの利用者に使えることを確認する。",
+          "verdict": "best",
+          "outcome": "意図したデバイスだけが使用可能です。",
+          "explain": "削除と登録の両方を検証する必要があります。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - パスワードに秘密の質問を加えたものを 2 要素と数えること。
 - 複雑な構成規則を課しながら、漏えいパスワードのスクリーニングと再利用を無視すること。
 - データベースインシデント後にパスワードを高速ハッシュや平文で保管すること。
 - フォールバックのリセット経路が単一の弱い質問を受け入れるのに、生体情報を購入すること。
 - 休眠、共有、ヘルプデスクリセットアカウントを除き、いたるところで MFA を強制すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 方式を知識、所持、生体情報、文脈に正しく分類すること。
 - 独立した要素タイプと、機密アクセスへのフィッシング耐性選択肢を求めること。
 - パスワードに長さ、漏えいスクリーニング、安全なソルト付き保管、速度制限を適用すること。
 - 登録、復旧、ヘルプデスクリセットを主要な認証基準に保つこと。
 - 認証ログを用いてスプレー、承認疲労、不可能な移動を検知すること。
+:::
 
 ## まとめ
 

@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 An employee moves from sales to finance, keeps the old sales file shares and reporting tools, gains payment approval rights, and is never recertified in either role. A month later an auditor samples the account and finds dormant access from the previous job plus a service account owned by the same employee for a reporting script. Nobody made a single dramatic error. The identity lifecycle simply had no owner for moves, reviews or service accounts. This lesson sets out the full lifecycle so access follows the person accurately through every change.
+:::
 
 ## What you need to know
 
@@ -81,21 +81,25 @@ The mover checklist attacks accumulation directly: new rights arrive with old ri
 
 Access should follow authoritative events with dates and owners. Manual memory is not a lifecycle step, and movers need removal dates as firmly as grant dates.
 
-## Common pitfalls
+:::predict A transfer ticket adds payroll access on Monday. The former manager confirms that purchasing duties ended on Friday, but the old approval group still contains the user. Which lifecycle action is missing?
+Complete the removal side of the transfer. Reconcile the purchasing group and any direct grants with the approved new role. Verify effective access after the change and document any separately authorized overlap.
+:::
 
+:::warning Common pitfalls
 - Copying a predecessor account for a joiner and inheriting years of accumulated rights.
 - Granting new role access for movers while old role rights stay open indefinitely.
 - Relying on forwarded emails for leaver events instead of an authoritative feed.
 - Rubber stamping access reviews with long lists and no dormant account checks.
 - Ignoring service accounts owned by leavers and their unrotated secrets.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Drive joiner, mover and leaver actions from authoritative records with defined times.
 - Provision from role templates with approvals matched to entitlement sensitivity.
 - Remove old rights for movers and recertify access including dormant accounts.
 - Inventory service and shared identities with owners, vaulting and rotation.
 - Revoke sessions and tokens at leaving, not only at account deletion.
+:::
 
 ## Summary
 

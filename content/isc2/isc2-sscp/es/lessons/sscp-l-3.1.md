@@ -1,14 +1,45 @@
 ---
 id: sscp-l-3.1
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-3.1
 lang: es
-title: "Gestión de riesgos: evaluación, tratamiento y aceptación"
-summary: "La gestión de riesgos identifica amenazas y vulnerabilidades y después las clasifica por probabilidad e impacto. Las opciones de tratamiento son mitigación, transferencia, evitación y aceptación, elegidas por riesgo. La clasificación cualitativa conviene a juicios, mientras las estimaciones cuantitativas apoyan decisiones de costo. El riesgo residual tras el tratamiento necesita una persona responsable nombrada y revisión periódica. Los registros de riesgos mantienen amenazas, controles, responsables y fechas de revisión en un registro vivo."
+title: 'Gestión de riesgos: evaluación, tratamiento y aceptación'
+summary: La gestión de riesgos identifica amenazas y vulnerabilidades y después las clasifica por probabilidad e impacto. Las opciones de tratamiento
+  son mitigación, transferencia, evitación y aceptación, elegidas por riesgo. La clasificación cualitativa conviene a juicios, mientras las estimaciones
+  cuantitativas apoyan decisiones de costo. El riesgo residual tras el tratamiento necesita una persona responsable nombrada y revisión periódica.
+  Los registros de riesgos mantienen amenazas, controles, responsables y fechas de revisión en un registro vivo.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: NIST SP 800-37 Rev. 2, Risk Management Framework (NIST)
+  checked: 2026-12-10
+  expect:
+  - Risk Management Framework for Information Systems and Organizations
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: NIST SP 800-30 Rev. 1, Guide for Conducting Risk Assessments (NIST)
+  checked: 2026-12-10
+  expect:
+  - Guide for Conducting Risk Assessments
+- url: https://csrc.nist.gov/glossary/term/risk
+  title: NIST glossary, risk (NIST)
+  checked: 2026-12-10
+  expect:
+  - risk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una asociación de vivienda revisa los riesgos antes de comprar un ciberseguro. Un riesgo es que un ransomware cifre los registros de personas inquilinas, otro es que una inundación en la planta baja destruya archivos en papel, y un tercero es un paquete contable popular pero sin soporte. El consejo pregunta qué riesgos debe corregir, cuáles asegurar y cuáles aceptar, y quiere motivos que pueda levantar en acta. Esta lección ofrece el vocabulario de riesgo y los patrones de decisión tras esas respuestas, desde la evaluación hasta el tratamiento y la aceptación formal con responsable.
+:::
 
 ## Lo que necesita saber
 
@@ -33,23 +64,23 @@ Un registro de riesgos convierte la evaluación en gestión. Cada fila nombra ac
 La asociación registra tres riesgos del consejo con los cálculos mostrados. El extracto siguiente es la sección del registro que el consejo levantó en acta.
 
 ```text
-Risk register extract, housing association board review
-R1 Ransomware encrypts tenant records
-  Likelihood possible, impact severe (legal duties, housing service halt)
-  Single event cost estimate 180000, yearly rate estimate 0.25, expected yearly loss 45000
-  Treatment: mitigate with patching, segmented backups tested monthly, staff training
-  Transfer part of residual financial risk through cyber insurance
-  Residual owner: operations director, review in 6 months
+Extracto del registro de riesgos, revisión del consejo de la asociación de viviendas
+R1 El ransomware cifra los registros de inquilinos
+  Probabilidad posible, impacto grave (obligaciones legales e interrupción del servicio de vivienda)
+  Estimación del costo de un evento: 180000; estimación de la tasa anual: 0.25; pérdida anual esperada: 45000
+  Tratamiento: mitigar mediante parches, pruebas mensuales de copias segmentadas y capacitación del personal
+  Transferir parte del riesgo financiero residual mediante un seguro cibernético
+  Responsable residual: director de operaciones; revisión en 6 meses
 
-R2 Flood destroys ground floor paper archive
-  Likelihood rare, impact moderate (digital copies exist for most records)
-  Treatment: mitigate by moving archive upstairs, accept remaining risk
-  Owner: facilities manager, review yearly
+R2 Una inundación destruye el archivo en papel de la planta baja
+  Probabilidad rara, impacto moderado (existen copias digitales de la mayoría de los registros)
+  Tratamiento: mitigar trasladando el archivo al piso superior y aceptar el riesgo restante
+  Responsable: gerente de instalaciones; revisión anual
 
-R3 Unsupported accounting package with known flaws
-  Likelihood likely if exposed, impact serious
-  Treatment: avoid by retiring package and migrating accounts this quarter
-  Owner: finance lead, migration date is the review trigger
+R3 Paquete contable sin soporte con fallos conocidos
+  Probabilidad probable si queda expuesto, impacto grave
+  Tratamiento: evitar retirando el paquete y migrando las cuentas este trimestre
+  Responsable: líder de finanzas; la fecha de migración activa la revisión
 ```
 
 El registro muestra pensamiento combinado. El ransomware se mitiga y se transfiere en parte, porque el seguro paga dinero mientras las copias de seguridad restauran el servicio. El riesgo de inundación se mitiga barato mediante reubicación y después se acepta a un nivel que la digitalización ya redujo. El paquete sin soporte se evita por completo, porque blindar software abandonado para siempre cuesta más que migrar. Las cifras apoyan la decisión sobre ransomware sin fingir precisión: la estimación de pérdida esperada justifica controles financiados, mientras las etiquetas cualitativas llevan la clasificación de riesgo al consejo. Para el examen, calcule la pérdida esperada sencilla cuando se den cifras, nombre correctamente el verbo de tratamiento y adjunte siempre una persona responsable y una fecha de revisión al riesgo residual aceptado.
@@ -66,21 +97,71 @@ El registro muestra pensamiento combinado. El ransomware se mitiga y se transfie
 
 El seguro transfiere consecuencias monetarias, no la responsabilidad de proteger a las personas. La aceptación necesita autoridad y apetito, mientras la evitación retira la propia actividad.
 
-## Errores comunes
+:::predict Un gerente firma una excepción para una aplicación no compatible. El registro ahora marca el riesgo como resuelto, aunque el reemplazo tardará seis meses. ¿Qué debe mostrar el registro?
+Registre la aceptación autorizada del riesgo residual, la fecha de revisión, el responsable y las salvaguardas provisionales. La condición sigue existiendo. Mantenga visible el hito de migración para reconsiderar la exposición si se retrasa el reemplazo.
+:::
 
+```oca-lab
+{
+  "id": "sscp-3.1-review",
+  "type": "branch",
+  "title": "Revise una solicitud de excepción",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "La evaluación de riesgos supone que hay una copia de seguridad diaria. El responsable del servicio no encuentra ninguna copia correcta de los últimos nueve días. ¿Qué debe cambiar primero?",
+      "choices": [
+        {
+          "label": "Actualice la estimación de exposición usando la evidencia real de recuperación.",
+          "verdict": "best",
+          "outcome": "La decisión refleja la brecha de recuperación actual.",
+          "explain": "Una salvaguarda supuesta no puede justificar la misma calificación residual si no se ha verificado su funcionamiento.",
+          "next": "second"
+        },
+        {
+          "label": "Conserve la calificación anterior hasta la próxima evaluación anual.",
+          "verdict": "avoid",
+          "outcome": "La decisión depende de un supuesto desactualizado.",
+          "explain": "Las copias de seguridad fallidas afectan materialmente al impacto esperado."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Ahora se completa una restauración correctamente. ¿Quién debe decidir si la exposición restante es aceptable?",
+      "choices": [
+        {
+          "label": "Envíe la evaluación revisada al responsable de riesgos designado.",
+          "verdict": "best",
+          "outcome": "La decisión llega a la autoridad responsable.",
+          "explain": "La verificación técnica respalda la decisión sin transferir la autoridad de aceptación."
+        },
+        {
+          "label": "Considere que el resultado de la prueba del operador de restauración constituye aceptación formal.",
+          "verdict": "avoid",
+          "outcome": "No se registra ninguna aceptación autorizada.",
+          "explain": "Una restauración correcta solo confirma la capacidad de recuperación."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - Comprar controles antes de evaluar probabilidad, impacto y controles existentes.
 - Tratar la compra de un seguro como eliminación del riesgo en lugar de transferencia financiera.
 - Aceptar riesgos en silencio sin responsable, prueba de apetito ni fecha de revisión.
 - Presentar estimaciones cuantitativas conjeturadas como hechos precisos sin supuestos.
 - Olvidar que el tratamiento deja riesgo residual que necesita reevaluación y responsabilidad.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Evalúe activos, amenazas, vulnerabilidades, probabilidad e impacto antes de tratar riesgos.
 - Elija clasificación cualitativa o pérdida esperada cuantitativa para la decisión en cuestión.
 - Distinga mitigación, transferencia, evitación y aceptación por sus verbos.
 - Registre el riesgo residual con una persona responsable, base de apetito y disparador de revisión.
 - Monitorice los registros a medida que cambian amenazas, vulnerabilidades y controles.
+:::
 
 ## Resumen
 

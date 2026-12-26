@@ -1,14 +1,47 @@
 ---
 id: sscp-l-5.1
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-5.1
 lang: ja
-title: "暗号が求められる理由と達成すべきもの"
-summary: "暗号が提供するセキュリティサービス、暗号を求める義務とリスク理由、強さと柔軟性と退役、鍵管理の失敗を解説します。"
+title: 暗号が求められる理由と達成すべきもの
+summary: 暗号が提供するセキュリティサービス、暗号を求める義務とリスク理由、強さと柔軟性と退役、鍵管理の失敗を解説します。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+  title: NIST SP 800-131A Rev. 2, Transitioning Cryptographic Algorithms (NIST)
+  checked: 2026-12-10
+  expect:
+  - Transitioning the Use of Cryptographic Algorithms and Key Lengths
+- url: https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  title: NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (NIST)
+  checked: 2026-12-10
+  expect:
+  - Recommendation for Key Management
+- url: https://csrc.nist.gov/glossary/term/encryption
+  title: NIST glossary, encryption (NIST)
+  checked: 2026-12-10
+  expect:
+  - encryption
+- url: https://csrc.nist.gov/glossary/term/integrity
+  title: NIST glossary, integrity (NIST)
+  checked: 2026-12-10
+  expect:
+  - integrity
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 医療アプリ業者はデータベースを暗号化していますが、古いパートナークリニックからは平文接続でセッショントークンを送信し、バックアップキーとバックアップを並べて保管し、開発者に機能ごとに自作暗号を選ばせています。顧客のセキュリティレビューは、ライブラリを購入することを超えて暗号要件が存在する理由と、どの失敗が最も重要かを尋ねます。このレッスンでは、暗号が提供するセキュリティサービス、それを義務付ける責任、実装前に答えなければならない要件の質問を説明します。
+:::
 
 ## 押さえておくべきこと
 
@@ -33,21 +66,21 @@ summary: "暗号が提供するセキュリティサービス、暗号を求め�
 業者は医療アプリ向けテスト可能な暗号要件を書きます。以下の抜粋は各サービスを承認メカニズムと保管義務に対応付けます。
 
 ```text
-Cryptography requirements extract, health app
-Data at rest, patient records:
-  Service: confidentiality plus integrity
-  Mechanism: approved authenticated encryption, keys in managed key store
-  Custody: keys separate from backups, dual control for key export
-Data in transit, clinic connections:
-  Service: confidentiality, integrity and server authenticity
-  Mechanism: TLS 1.2 or newer with approved cipher suites only, certificates verified
-  Requirement: plain connections refused, downgrade suites disabled
-Passwords and tokens:
-  Passwords hashed with slow salted password function, breached lists screened
-  Session tokens random with at least 128 bits, expire and rotate on sign in risk
-Updates:
-  Service: authenticity of code origin
-  Mechanism: vendor signatures verified on device before install
+暗号化要件の抜粋、医療アプリケーション
+保存中データ、患者記録:
+  サービス: 機密性と完全性
+  方式: 承認済みの認証付き暗号化、キーは管理対象のキーストアに保管
+  保管管理: キーをバックアップと分離し、キーのエクスポートには二者統制
+転送中データ、診療所の接続:
+  サービス: 機密性、完全性、サーバー認証
+  方式: 承認済み暗号スイートのみでTLS 1.2以降を使用し、証明書を検証
+  要件: 平文接続を拒否し、ダウングレード暗号スイートを無効化
+パスワードとトークン:
+  パスワードはソルト付きの低速パスワード関数でハッシュ化し、漏えいリストと照合
+  セッショントークンはランダムに生成した128ビット以上とし、サインインリスクに応じて期限切れとローテーション
+更新:
+  サービス: コードの出所を認証
+  方式: インストール前にデバイス上でベンダー署名を検証
 ```
 
 要件は今やサービスを最初に、メカニズムを次に名指します。それが監査人がテストする順序です。保管分離と検証義務はアルゴリズムの横に現れます。失敗が生じる場所がそこだからです。ダウングレードスイートは明示的に無効化され、下限で囲まれた柔軟性を示しています。パスワード取り扱いは汎用暗号化や高速ハッシュではなく専用の遅い関数を使います。試験では、すべての暗号設問を、必要なサービス、義務付ける責任、供給する承認メカニズム、鍵の生成、保管、ローテーション、取り消しの方法に翻訳してください。洗練された数学も保管を怠れば失敗します。要件をテスト可能に書くときは、サービス、データクラス、環境、承認アルゴリズム、鍵長や証明書運用、保管責任を一つの文に収めることが目安になります。たとえば「暗号化を使う」だけでは、監査人は設定のどこを見れば適合と言えるのか分かりませんが、保管データへの認証暗号化、送信向けの検証済み証明書を伴う TLS、遅いソルト付きパスワードハッシュと名指せば、設定エクスポートと保管記録で検証できます。アルゴリズムの移行も要件に含めるべきです。標準化団体がアルゴリズムや鍵長を退役させたときに、システムが新しいものへ交換できる柔軟性と、弱い選択肢へのダウングレードを防ぐ下限の両方をあらかじめ定めておくことで、互換性例外が恒久的な弱点になることを防げます。
@@ -64,21 +97,25 @@ Updates:
 
 設問中の動詞からサービスを名指し、次にプリミティブを合わせてください。保管、乱数性、検証が、健全な数学が運用接触を生き延びるかどうかを決めます。
 
-## よくある落とし穴
+:::predict アーカイブは給与ファイルを暗号化していますが、許可された閲覧者はファイルが給与部門と別部門のどちらから来たか判別できません。設計記録に追加すべき要件は何ですか？
+公開するファイルについて、検証可能な出所と完全性を必須にします。暗号化は情報漏えいに対処しますが、受信チームにはファイルと発行者の信頼できる結び付きも必要です。
+:::
 
+:::warning よくある落とし穴
 - サービスとプリミティブを不一致させ、起源証明に暗号化や内容隠蔽にハッシュを使うこと。
 - 悪用がまだ既知でないため、自作暗号や退役アルゴリズムを受け入れること。
 - 守るデータやバックアップの横に鍵を保管すること。
 - ダウングレードスイートを有効なままにし、柔軟性を強制弱体化経路にすること。
 - 監査人が設定でテストできない曖昧な暗号化要件を書くこと。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 機密性、完全性、真正性、否認防止の動詞をプリミティブに対応付けること。
 - 暗号義務を法律、契約、規制、特定リスク経路に遡ること。
 - 承認アルゴリズム、最小強度、移行と退役経路を指定すること。
 - 規律ある鍵生成、保管、ローテーション、取り消し、破壊を求めること。
 - ダウングレード攻撃を防ぐため、最小スイートでアルゴリズム交渉を囲うこと。
+:::
 
 ## まとめ
 

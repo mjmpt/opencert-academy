@@ -1,14 +1,47 @@
 ---
 id: sscp-l-3.3
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-3.3
 lang: ja
-title: "セキュリティ評価と脆弱性管理"
-summary: "評価方法とその限界、深刻度を超えた優先順位付け、パッチリング、検証と例外と報告を解説します。"
+title: セキュリティ評価と脆弱性管理
+summary: 評価方法とその限界、深刻度を超えた優先順位付け、パッチリング、検証と例外と報告を解説します。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/115/final
+  title: NIST SP 800-115, Technical Guide to Information Security Testing and Assessment (NIST)
+  checked: 2026-12-10
+  expect:
+  - Technical Guide to Information Security Testing and Assessment
+- url: https://csrc.nist.gov/pubs/sp/800/70/r5/final
+  title: NIST SP 800-70 Rev. 5, National Checklist Program for IT Products (NIST)
+  checked: 2026-12-10
+  expect:
+  - National Checklist Program for IT Products
+- url: https://csrc.nist.gov/glossary/term/vulnerability
+  title: NIST glossary, vulnerability (NIST)
+  checked: 2026-12-10
+  expect:
+  - vulnerability
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)
+  checked: 2026-12-10
+  expect:
+  - Security and Privacy Controls for Information Systems and Organizations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 脆弱性スキャンは、休暇中変更ウィンドウの 2 日前に、学校ネットワーク全体で 400 件の所見を報告します。その一部はインターネット向けシステム上の深刻なものであり、多くは教室コンピューター上の中程度のものであり、一部はプリンター上のスキャナ誤りのように見えます。校長は月曜日までにすべてを修正したいと言いますが、人員では提供できません。このレッスンでは、所見を信頼できる計画にトリアージし、リングでパッチを適用し、待てないものを隔離し、再テストで修正を証明する方法を示します。
+:::
 
 ## 押さえておくべきこと
 
@@ -33,19 +66,19 @@ CVSS のような深刻度スコアは技術的重大さを推定しますが、
 学校は 400 件の所見を層とリングにトリアージします。以下の抜粋は変更ウィンドウで合意された計画を示しています。
 
 ```text
-Scan triage extract, school network, 400 findings
-Emergency tier, act today:
-  Internet facing web server, exploited flaw class, patch approved to pilot ring tonight
-  VPN gateway, serious flaw, isolated to staff addresses until patch window tomorrow
-Urgent tier, holiday window:
-  File servers and domain controllers in first production ring
-  Classroom computers in waves by building, pilot class reports breakage first
-Scheduled tier, next cycle:
-  Printer findings validated, two false positives documented with evidence
-  Library computers patched with the standard image refresh
-Exception recorded:
-  Legacy door controller cannot patch, network isolated, owner facilities lead, review 90 days
-Retest rule: no finding closes without rescan evidence filed on the ticket
+スキャンの優先度判定記録、学校ネットワーク、検出件数400件
+緊急区分、本日対応:
+  インターネット公開Webサーバー、悪用されている脆弱性の種類、パッチは今夜パイロットリングへの適用を承認済み
+  VPNゲートウェイ、重大な脆弱性、明日のパッチ適用時間まで職員アドレスに限定
+至急区分、休日の作業時間:
+  ファイルサーバーとドメインコントローラーを最初の本番リングに適用
+  校舎ごとに教室のコンピューターを段階展開し、最初にパイロットクラスから不具合を報告
+予定区分、次回サイクル:
+  プリンターの検出結果を検証し、二件の誤検知を証拠とともに記録
+  標準イメージの更新時に図書館のコンピューターへパッチを適用
+例外を記録:
+  旧式のドア制御装置にはパッチを適用できず、ネットワークを分離、オーナーは施設責任者、90日後にレビュー
+再テスト規則: チケットに再スキャンの証拠を添付しない限り、検出結果をクローズしない
 ```
 
 トリアージは月曜日までにすべてという不可能な要求を、防御可能な順序に変えます。悪用された露出は今日封じ込められ、重要資産システムは初期リングに入り、通常のエンドポイントは破壊を制限する波状で続き、誤検知は議論ではなく証拠で閉じられます。ドアコントローラーの例外は正直な扱いを示しています。黙って無視する代わりに、隔離と所有者と見直し日です。試験では悪用可能性、露出、資産価値で順位付けし、変更管理付きパッチリングを使い、待つ間に隔離し、再テスト証明を求めてください。深刻度スコアが議論を始め、文脈が終えます。
@@ -62,21 +95,25 @@ Retest rule: no finding closes without rescan evidence filed on the ticket
 
 優先順位は悪用可能性、露出、価値のすべてに従います。単独の深刻度数値が、重要資産への悪用済み経路に勝ることは決してありません。
 
-## よくある落とし穴
+:::predict スキャナーが本番サーバー上の古いコンポーネントを検出しました。所有者は修正版ビルドのインストールチケットを提示しましたが、最新のインベントリには以前のバージョンが記載されています。どの証拠で指摘内容を確定すべきですか？
+両方の記録が同じ資産を指すことを確認し、スキャン時刻をインストール時刻と再起動時刻に照らします。承認済みのインベントリ手順で稼働中のコンポーネントを検証し、認可済みの確認を実行します。チケットの完了だけでは稼働中の状態を証明できません。
+:::
 
+:::warning よくある落とし穴
 - 重要システム上の悪用中欠陥が待つ間に、スコアだけでパッチすること。
 - 再スキャンや標的テストの証拠なしに、業者の保証で所見を閉じること。
 - パイロットリングやロールバックなしにパッチを環境全体へ展開すること。
 - 例外記録付き隔離の代わりに、パッチできないシステムを露出させておくこと。
 - カバレッジギャップと繰り返す根本原因が隠れたまま、チケット数を報告すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - スキャンタイプ、設定レビュー、侵入テストを評価目標に合わせること。
 - 悪用可能性、露出、資産価値、既存統制策で優先順位を付けること。
 - 安全に修復を順序付けるため、パッチリング、変更管理、隔離を使うこと。
 - 再スキャンと裏付けのある誤検知処理で閉鎖を検証すること。
 - 補償統制策、所有者、見直し日付きで例外を記録すること。
+:::
 
 ## まとめ
 

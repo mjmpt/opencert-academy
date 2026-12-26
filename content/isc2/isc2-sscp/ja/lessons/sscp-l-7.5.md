@@ -1,14 +1,42 @@
 ---
 id: sscp-l-7.5
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-7.5
 lang: ja
-title: "仮想環境とコンテナプラットフォームの保護"
-summary: "ハイパーバイザとホストの強化、ゲストとスナップショット、コンテナイメージとランタイム、ライフサイクル統制を解説します。"
+title: 仮想環境とコンテナプラットフォームの保護
+summary: ハイパーバイザとホストの強化、ゲストとスナップショット、コンテナイメージとランタイム、ライフサイクル統制を解説します。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/125/b/final
+  title: NIST SP 800-125B, Secure Virtual Network Configuration for VM Protection (NIST)
+  checked: 2026-12-10
+  expect:
+  - Secure Virtual Network Configuration for Virtual Machine (VM) Protection
+- url: https://csrc.nist.gov/pubs/sp/800/190/final
+  title: NIST SP 800-190, Application Container Security Guide (NIST)
+  checked: 2026-12-10
+  expect:
+  - Application Container Security Guide
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)
+  checked: 2026-12-10
+  expect:
+  - Security and Privacy Controls for Information Systems and Organizations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 デザインスタジオは 1 台のホスト上で仮想マシンにより顧客プロジェクトを運用し、共有フォルダに何年もスナップショットを保ち、見直しなしにコンテナビルドが公開イメージを引っ張ることを許します。顧客はプロジェクトデータが他の顧客から隔離されているかを尋ねますが、スタジオリードはスナップショットアクセスやイメージ起源を説明できません。このレッスンでは、共有インフラが図面ではなく統制策を通じて信頼を得るよう、ハイパーバイザ隔離からコンテナサプライチェーンまで仮想化セキュリティを扱います。
+:::
 
 ## 押さえておくべきこと
 
@@ -33,19 +61,19 @@ summary: "ハイパーバイザとホストの強化、ゲストとスナップ�
 スタジオは今やゲスト、スナップショット、イメージを明示的に統治します。以下の抜粋は層ごとに採用されたプラットフォーム規則を示しています。
 
 ```text
-Virtual platform extract, design studio
-Hypervisor layer:
-  Hosts patched under change windows, management interfaces on admin network only
-  Administrator sign in requires hardware backed factor, sessions logged centrally
-Guest layer:
-  Approved template images only for client projects, owner and data class recorded
-  Production snapshots encrypted, access by named role, deletion after 14 days unless held
-  Orphan powered off tests reviewed monthly, unowned guests removed by owner decision
-Container layer:
-  Base images pulled from internal curated registry after scan and approval
-  Containers run without root by default, host mounts denied by policy
-  Secrets injected from vault at runtime, never stored in images
-Migration and backup channels use authenticated encryption between hosts and backup storage
+仮想プラットフォーム抜粋、デザインスタジオ
+ハイパーバイザーレイヤー:
+  ホストには変更時間帯にパッチを適用し、管理インターフェースは管理ネットワーク上にのみ配置
+  管理者のサインインにはハードウェアベースの要素を必須とし、セッションを一元的に記録
+ゲストレイヤー:
+  顧客プロジェクトには承認済みテンプレートイメージのみを使用し、所有者とデータ分類を記録
+  本番スナップショットを暗号化し、指定ロールにアクセスを許可。保留対象でなければ14日後に削除
+  所有者不明で電源オフのテスト環境を毎月レビューし、所有者の判断で未所有のゲストを削除
+コンテナレイヤー:
+  スキャンと承認の後、社内の管理済みレジストリからベースイメージを取得
+  コンテナは既定でroot権限なしで実行し、ポリシーによりホストのマウントを禁止
+  シークレットは実行時にVaultから注入し、イメージには保存しない
+移行チャネルとバックアップチャネルでは、ホストとバックアップストレージ間の通信に認証付き暗号化を使用
 ```
 
 各層が所有者と規則を得ました。ホスト管理隔離はすべてのテナントを一度に守り、テンプレートとスナップショット統治はデータコピーが目に見えずに増えるのを止め、レジストリ精選とランタイム制限は開始前後でコンテナを保護します。スタジオは今やアーキテクチャ楽観主義ではなく記録で顧客隔離の質問に答えられます。試験では、ハイパーバイザ、ゲスト、スナップショット、イメージ、オーケストレータ義務を分け、次に各層でライフサイクル統制を適用してください。仮想化はシステムがどこで動くかを変えます。所有権がカバーしなければならないコピー、経路、管理プレーンを増やします。レビュー会議では、1 つのワークロードをすべての層を順にたどるべきです。レジストリイメージまたはテンプレートから、ゲストまたはコンテナランタイムへ、そしてスナップショットとバックアップ取り扱いへです。ギャップは通常、単一技術内部ではなくチーム間に現れます。各層所有者をワークロード記録に記録することで、プラットフォーム職員はゲスト所有者がテンプレートをパッチすると想定し、ゲスト所有者はプラットフォームがアプリケーションの下のすべてを所有すると想定する一般的な所見が防げます。その単一記録は、記憶から描いたどの図面よりも速く顧客隔離の質問に答えます。
@@ -62,21 +90,71 @@ Migration and backup channels use authenticated encryption between hosts and bac
 
 隔離の主張には層ごとの証拠が必要です。ホスト、ゲスト、スナップショット、イメージ、ランタイム権限を別個に所有された資産として管理してください。
 
-## よくある落とし穴
+:::predict コンテナイメージはビルド時にレビューに合格しました。現在、稼働中のデプロイでは同じタグの別のイメージダイジェストが使われています。リリース担当者はどの成果物を確認すべきですか？
+デプロイ済みのダイジェストを、承認済み成果物とその検証記録に照らして比較します。再利用可能なタグは、時間の経過とともに異なるビルドを示すことがあります。実際に稼働している特定のイメージを確認できるまで昇格を一時停止し、その後、承認済みのデプロイ設定を別途検証してください。
+:::
 
+```oca-lab
+{
+  "id": "sscp-7.5-review",
+  "type": "branch",
+  "title": "デプロイ記録を確認する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "リリース記録にはダイジェストAとあります。実行環境は同じタグでダイジェストBを報告しています。次に行う確認手順は何ですか？",
+      "choices": [
+        {
+          "label": "Aへの承認を自動的に引き継ぐ。",
+          "verdict": "avoid",
+          "outcome": "ビルドBのレビューは確認されていません。",
+          "explain": "記録された結果は別のダイジェストに適用されます。"
+        },
+        {
+          "label": "デプロイ済みダイジェストをビルド記録および承認記録と照合します。",
+          "verdict": "best",
+          "outcome": "チームが実際のビルドを特定できます。",
+          "explain": "タグが共通していても、成果物の同一性は証明されません。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "承認済みダイジェストに戻しましたが、ワークロードに想定外のホストマウントがあります。何が未解決ですか？",
+      "choices": [
+        {
+          "label": "イメージが一致したため、レビューを完了する。",
+          "verdict": "avoid",
+          "outcome": "追加のアクセスは説明されていません。",
+          "explain": "イメージの同一性だけでは、実行時設定全体を確認できません。"
+        },
+        {
+          "label": "実行時仕様を確認し、変更管理を通じて未承認のマウントを修正します。",
+          "verdict": "best",
+          "outcome": "この確認では、イメージの同一性と実行時アクセスの両方を対象にします。",
+          "explain": "ワークロードの起動時にマウントを指定できます。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - ハイパーバイザ管理を一般ユーザーやゲストネットワークに露出させること。
 - 所有されていない電源オフ仮想マシンと古代スナップショットを無期限に保持すること。
 - スキャンや承認なしに公開コンテナイメージを本番へ引っ張ること。
 - デフォルトで広いホストマウントを伴い root としてコンテナを実行すること。
 - 秘密をイメージに焼き込み、レジストリとスナップショットを通じてそれらをクローンすること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 管理プレーンを隔離され強く認証された状態でハイパーバイザを強化しパッチすること。
 - インベントリ記録を通じてゲストテンプレート、所有権、ネットワーク、蔓延を統治すること。
 - 保持と削除を伴う暗号化データコピーとしてスナップショットとクローンを守ること。
 - 信頼レジストリ、スキャン、来歴を通じてコンテナイメージを精選すること。
 - コンテナランタイムの特権、マウント、秘密取り扱い、資源を制限すること。
+:::
 
 ## まとめ
 

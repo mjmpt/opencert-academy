@@ -1,14 +1,47 @@
 ---
 id: sscp-l-6.1
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-6.1
 lang: ja
-title: "ネットワークの基礎: 層、アドレッシング、スイッチング"
-summary: "層モデルとカプセル化、IPv4 とサブネット、スイッチングと VLAN とルーティング、輸送と支援サービスを解説します。"
+title: 'ネットワークの基礎: 層、アドレッシング、スイッチング'
+summary: 層モデルとカプセル化、IPv4 とサブネット、スイッチングと VLAN とルーティング、輸送と支援サービスを解説します。
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc791.txt
+  title: RFC 791, Internet Protocol (IETF)
+  checked: 2026-12-10
+  expect:
+  - Internet Protocol
+- url: https://www.rfc-editor.org/rfc/rfc8200.txt
+  title: RFC 8200, Internet Protocol Version 6 (IETF)
+  checked: 2026-12-10
+  expect:
+  - Internet Protocol, Version 6
+- url: https://www.rfc-editor.org/rfc/rfc1035.txt
+  title: RFC 1035, Domain Names (IETF)
+  checked: 2026-12-10
+  expect:
+  - Domain names
+- url: https://www.rfc-editor.org/rfc/rfc2131.txt
+  title: RFC 2131, Dynamic Host Configuration Protocol (IETF)
+  checked: 2026-12-10
+  expect:
+  - Dynamic Host Configuration Protocol
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 新しい支店事務所には 40 の机があり、ネットワークリストから消えるプリンターがあり、次の部屋のファイルサーバーには到達できるがインターネットには到達できないノートパソコンがあります。ケーブル業者はすべて正しくパッチされていると言い、マネージャは障害が無線なのか、アドレスなのか、新しいスイッチなのかを尋ねます。このレッスンでは、障害を特定する層別方法を示します。まず物理リンク、次にスイッチングとアドレッシング、次にルーティングとサービスであり、各層を次の層が非難される前に証明します。
+:::
 
 ## 押さえておくべきこと
 
@@ -33,19 +66,19 @@ TCP は接続設定、フロー制御、再送を伴う信頼できる順序付�
 技術者は支店で層ごとにテストします。以下の抜粋はチケットに記録されたアドレスチェックとパケット観察を示しています。
 
 ```text
-Branch fault isolation notes
-Layer 1 and 2 checks:
-  Link lights agree on switch and desks, cables tested good
-  Printer MAC learned on switch port 12 in VLAN 20, expected VLAN 30
-  Correcting the access port VLAN restored printer visibility
-Layer 3 checks:
-  Laptop address 192.168.30.44 mask 255.255.255.0 gateway 192.168.30.1
-  File server is 192.168.20.10, different subnet, routing required
-  Gateway route to server subnet was missing, added by network change
-Service checks:
-  DHCP gave correct gateway and DNS server to the laptop
-  DNS lookup for fileserver.branch.local returned 192.168.20.10
-  Ping by address and by name both succeeded after the route fix
+支店の障害切り分けメモ
+Layer 1と2の確認:
+  スイッチとデスクのリンクランプは一致し、ケーブルのテスト結果は正常
+  プリンターのMACアドレスはスイッチポート12のVLAN 20で学習、想定はVLAN 30
+  アクセスポートのVLANを修正すると、プリンターが見えるようになった
+Layer 3の確認:
+  ノートPCのアドレスは192.168.30.44、マスクは255.255.255.0、ゲートウェイは192.168.30.1
+  ファイルサーバーは192.168.20.10で別サブネットにあり、ルーティングが必要
+  サーバーサブネットへのゲートウェイルートがなかったため、ネットワーク変更で追加
+サービスの確認:
+  DHCPはノートPCに正しいゲートウェイとDNSサーバーを割り当てた
+  fileserver.branch.localのDNS検索結果は192.168.20.10
+  ルート修正後、アドレス指定と名前指定の両方でPingに成功
 ```
 
 1 つの苦情の背後に 2 つの障害が隠れていました。プリンターは層 2 で誤った VLAN に座っており、一方ノートパソコンには層 3 で欠けたルートが必要でした。サービスチェックは次に DHCP と DNS を晴らしました。そのため不要なアプリケーション再構築が防げました。方法は特定の修正よりも重要です。最も低い層を証明し、1 段階ずつ上に上がり、次のテストを指す観察を記録します。試験では、サブネットを慎重に計算し、アドレスタイプでスイッチングとルーティングを分け、支援サービスを直接テストしてください。接続性の物語はアプリケーションの服を着た層の物語です。
@@ -62,21 +95,25 @@ Service checks:
 
 最も低い層から上に診断します。MAC 転送はブロードキャストドメイン内部にとどまり、IP 転送はルーターとゲートウェイを通じネットワークを横切ります。
 
-## よくある落とし穴
+:::predict あるワークステーションは同一サブネット上のプリンターには接続できますが、別のサブネット上のサーバーには接続できません。同じスイッチ上の別のワークステーションは両方に接続できます。最初にどのホスト設定を比較すべきですか？
+アドレス、プレフィックス長、デフォルトゲートウェイを承認済みの設定と比較します。ローカルへの通信はゲートウェイを使わずに成功することがあります。正常な端末と比較すれば、影響を受けた端末がどのように経路を選択するかを確認する際に役立ちます。
+:::
 
+:::warning よくある落とし穴
 - リンク、VLAN、アドレッシング、ゲートウェイ確認が証明される前にアプリケーションを非難すること。
 - IP アドレスによるルーター転送と MAC アドレスによるスイッチ転送を混同すること。
 - ゲートウェイが誤ったネットワークに座るようサブネット境界を誤計算すること。
 - サービスをテストせず、DNS や DHCP 失敗をサーバー停止として扱うこと。
 - エンドポイントを誤 VLAN に置き、存在しないルーティング障害をハントすること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 物理信号からアプリケーションサービスまで層モデルで障害を特定すること。
 - IPv4 サブネット、ゲートウェイ、プライベートレンジ、ルーティング済み対ローカル経路を計算すること。
 - MAC と IP 転送動作で、スイッチング、VLAN、ルーティングを区別すること。
 - TCP と UDP の保証、よく知られたサービスポートを比較すること。
 - DNS、DHCP、ARP または近傍発見、NTP を別個サービスとしてテストすること。
+:::
 
 ## まとめ
 

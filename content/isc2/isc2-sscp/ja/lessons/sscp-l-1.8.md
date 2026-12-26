@@ -1,14 +1,42 @@
 ---
 id: sscp-l-1.8
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-1.8
 lang: ja
-title: "物理セキュリティ運用との連携"
-summary: "物理統制策と論理統制策の連携、物理アクセスのライフサイクル、カメラとログを証拠として使う方法、共同運用を解説します。"
+title: 物理セキュリティ運用との連携
+summary: 物理統制策と論理統制策の連携、物理アクセスのライフサイクル、カメラとログを証拠として使う方法、共同運用を解説します。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)
+  checked: 2026-12-10
+  expect:
+  - Security and Privacy Controls for Information Systems and Organizations
+- url: https://csrc.nist.gov/glossary/term/access_control
+  title: NIST glossary, access control (NIST)
+  checked: 2026-12-10
+  expect:
+  - access control
+- url: https://csrc.nist.gov/pubs/sp/800/92/final
+  title: NIST SP 800-92, Guide to Computer Security Log Management (NIST)
+  checked: 2026-12-10
+  expect:
+  - Guide to Computer Security Log Management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 データセンターの技術者が、先月期限切れになるはずの清掃員のバッジが依然としてサーバー室のドアを開けていることを見つけました。そのドアをカバーするカメラは、棚移動以来壁を向いています。誰も害を受けず、サーバーにも触れられていませんが、IT セキュリティリードは、これが単なる片付けの問題なのか、報告すべき統制失敗なのかを判断しなければなりません。施設管理者はバッジとカメラを管理し、IT は内部のサーバーを管理し、双方が相手が確認していると思い込んでいました。このレッスンでは、そのようなギャップを閉じる共同作業を扱います。共有された所有権、物理アクセスのライフサイクル規律、そして両チームが使える証拠です。
+:::
 
 ## 押さえておくべきこと
 
@@ -33,18 +61,18 @@ summary: "物理統制策と論理統制策の連携、物理アクセスのラ�
 2 チームは共同照合を実行し、継ぎ目を修正します。以下の抜粋は共有チケットに記録された行動を示しています。
 
 ```text
-Joint physical and systems actions, server room door D4
-Badge reconciliation:
-  3 expired contractor badges found active, removed same day
-  Cleaner badge list moved to monthly review owned by facilities
-Door and camera checks:
-  Door closer repaired, latch test passed this week
-  Camera re-aimed to door approach, test recording reviewed
-  Badge clock synchronised with server time source
-Shared routine agreed:
-  Monthly joiners, movers and leavers comparison, both lists signed
-  Visitor escort rule restated at reception, log kept 12 months
-  Any out of hours door alarm calls guard and IT duty lead together
+物理対策とシステム対策の連携、サーバールームのドアD4
+バッジの照合:
+  期限切れの委託業者バッジ3枚が有効なまま見つかり、同日中に無効化
+  清掃担当者のバッジ一覧を施設部門が担当する月次レビューに移行
+ドアとカメラの確認:
+  ドアクローザーを修理し、今週ラッチのテストに合格
+  カメラをドアへの接近経路に向け直し、テスト録画を確認
+  バッジの時計をサーバー時刻ソースに同期
+共同手順に合意:
+  入社、異動、退職の一覧を毎月照合し、双方が署名
+  来訪者の付き添い規則を受付で再周知し、記録を12か月保管
+  時間外のドアアラームでは警備員とIT当番責任者の両方に連絡
 ```
 
 期限切れバッジと方向のずれたカメラは、片付けミス 2 件ではなく 1 つの失敗でした。各々がチーム間の継ぎ目に座っていました。バッジのライフサイクルは施設と契約の間に、カメラの視線は施設に知らされなかった棚移動の間に、時刻源は 2 つの管理の間に位置していたのです。そのため修正策は技術的修理に、共有ルーティンと両側の名前のある所有者を組み合わせます。保持と同期はバッジ事象を次のインシデントで使える証拠に変えます。試験では、設問が施設、IT、請負業者間で責任を分けるときはいつでも、照合手順と安全優先順位を探してください。スケジュールを伴う共同所有は、フェンス越しに責任を押し付け合うことに勝ちます。
@@ -61,21 +89,25 @@ Shared routine agreed:
 
 物理記録と論理記録は同じ人々と同じ場所を述べています。スケジュールを持ってそれらを照合することが、2 つのリストを 1 つの統制策に変えるのです。
 
-## よくある落とし穴
+:::predict 訪問者バッジは正午に返却されました。同じバッジのドアイベントが12:08に記録されていますが、受付ログとは時刻が異なります。入室者を特定する前に、アナリストは何を確認すべきですか？
+両方の記録を保全し、時計のずれを確認して、バッジが再割り当てされたか確かめます。人物と結び付ける前に、承認済みの記録を使って入室イベントを検証するよう施設警備に依頼します。
+:::
 
+:::warning よくある落とし穴
 - 窃盗がまだ気付かれていないため、期限切れ請負業者バッジを無害として扱うこと。
 - 部屋の変更と保守後にも視線が維持されるか確認せずにカメラを設置すること。
 - 職員が礼儀正しく見守る間、来訪者を統制ドアの尾行で通すこと。
 - バッジログと来訪者ログを、保持、保護、時刻同期なしに保管すること。
 - 物理インシデント中に、命の安全よりも機器復旧を優先すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 物理アクセスに依頼、提供、見直し、除去の規律を適用すること。
 - バッジホルダーを職員、契約、アカウントリストとスケジュールを持って照合すること。
 - カメラとアクセスログを、保持され時刻が揃ったセキュリティ証拠として使うこと。
 - 命の安全を第一に、証拠を保全する共同インシデント役割を定義すること。
 - 施設、IT、請負業者、人事の間の引き継ぎギャップを閉じること。
+:::
 
 ## まとめ
 

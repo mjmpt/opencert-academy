@@ -1,14 +1,47 @@
 ---
 id: sscp-l-7.4
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-7.4
 lang: ja
-title: "クラウドセキュリティ設定と責任分担"
-summary: "サービスモデル別責任分担、ID とネットワークとデータの設定、ログと監視、回復力と退出とアカウント復旧を解説します。"
+title: クラウドセキュリティ設定と責任分担
+summary: サービスモデル別責任分担、ID とネットワークとデータの設定、ログと監視、回復力と退出とアカウント復旧を解説します。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/146/final
+  title: NIST SP 800-146, Cloud Computing Synopsis and Recommendations (NIST)
+  checked: 2026-12-10
+  expect:
+  - Cloud Computing Synopsis and Recommendations
+- url: https://csrc.nist.gov/pubs/sp/800/144/final
+  title: NIST SP 800-144, Guidelines on Security and Privacy in Public Cloud Computing (NIST)
+  checked: 2026-12-10
+  expect:
+  - Guidelines on Security and Privacy in Public Cloud Computing
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)
+  checked: 2026-12-10
+  expect:
+  - Security and Privacy Controls for Information Systems and Organizations
+- url: https://www.cisecurity.org/controls/v8
+  title: CIS Critical Security Controls Version 8 (CIS)
+  checked: 2026-12-10
+  expect:
+  - CIS Critical Security Controls Version 8
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 研修会社は予約システムをクラウドサービスへ移し、プロバイダが今やバックアップ、パスワードポリシー、監視を扱うと想定します。最初の監査では公開ストレージバケット、スプレッドシート内の管理者鍵、新しいファイアウォール規則へのアラートなしが見つかります。プロバイダのサポート窓口は、プラットフォームが健全であり、設定は顧客に属すると正しく言います。このレッスンではサービスモデル別責任分担と、実質的なクラウドセキュリティを決める顧客設定義務を説明します。
+:::
 
 ## 押さえておくべきこと
 
@@ -33,17 +66,17 @@ summary: "サービスモデル別責任分担、ID とネットワークとデ�
 研修会社はプロバイダネイティブ統制策でクラウド設定を修正します。以下の抜粋は最小権限ポリシーパターンと記録された監査チェックを示しています。
 
 ```text
-Cloud hardening extract, booking system
-Identity decisions:
-  Root account hardware factor enrolled, break glass procedure vaulted and alarmed
-  Application roles scoped to required buckets and queues, long lived user keys retired
-Network decisions:
-  Application in private subnet, public entry through controlled load balancer only
-  Storage buckets block public access by account level setting, verified by posture scan
-Data and monitoring:
-  Backups copied to separate account with immutable retention for 30 days
-  Control plane logs forwarded to security account, new firewall rule alerts on duty phone
-Shared responsibility recorded per service with customer owner named for each row
+クラウド強化の抜粋、予約システム
+IDに関する判断:
+  root アカウントにハードウェア要素を登録し、緊急時手順を保管庫に格納してアラートを設定
+  アプリケーションロールを必要なbucketとqueueに限定し、長期間有効なユーザーキーを廃止
+ネットワークに関する判断:
+  アプリケーションをプライベートサブネットに配置し、制御されたload balancer経由のみで外部公開
+  アカウントレベルの設定でstorage bucketのパブリックアクセスをブロックし、posture scanで検証
+データと監視:
+  バックアップを別アカウントに複製し、30 daysの変更不能な保持を設定
+  control planeログをsecurity accountに転送し、新しいファイアウォールルールは当番の電話にアラート
+サービスごとに共有責任を記録し、各行に顧客側の所有者を明記
 ```
 
 修正策はまさに顧客分担に座ります。プロバイダプラットフォームの健全性は公開バケット、スプレッドシート鍵、黙ったネットワーク変更には決して対処しませんでした。それらは最初からテナント設定だったからです。別アカウントバックアップと転送ログは、本番を運用するのと同じ管理者から、回復と証拠を守ります。試験では、責任を非難したりツールを購入したりする前に、サービスモデルで義務を分けます。ID スコープ、ネットワーク露出、データ暗号化と保管、アカウント外へのログ転送、テスト済み回復は、あらゆるモデルでの顧客設定作業です。クラウドは結果を所有する者が誰かではなく、統制策がどこで動くかを変えます。
@@ -59,21 +92,25 @@ Shared responsibility recorded per service with customer owner named for each ro
 
 責任はサービスモデル行ごとに従います。顧客は展開するサービスで、常にデータ、ID、設定帰結を所有します。
 
-## よくある落とし穴
+:::predict マネージドデータベースのプロバイダーは、インフラストラクチャのパッチが最新だと確認しました。監査では、顧客が管理するレポート用ロールに書き込み権限があることも判明しました。この指摘に対処するのは誰ですか？
+アクセスポリシーを担当する顧客チームが、サービス契約に基づいてロールを確認し、修正します。承認済みのテストIDで有効な権限を検証し、レポート機能が引き続き動作する証拠を保存してください。プロバイダーのパッチ記録が対象とするのは、共有責任モデルの別の領域です。
+:::
 
+:::warning よくある落とし穴
 - プロバイダセキュリティにテナントバケット、パスワード、ファイアウォール規則が含まれると想定すること。
 - 長命管理者鍵をコード、スプレッドシート、共有ドライブに保管すること。
 - 作成後に誰も検証しなかったデフォルト設定でストレージを公開したままにすること。
 - ログとバックアップを、ワークロード管理者が統制する同じアカウントに保つこと。
 - ロックアウトが打つまで、エクスポート、リストア、ルートアカウント復旧ドリルを飛ばすこと。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - インフラストラクチャ、プラットフォーム、ソフトウェアサービスモデルでクラウド義務を割り当てること。
 - 最小権限ロールと保護されたルート復旧でクラウド ID をスコープすること。
 - ワークロード向けプライベートネットワーク、統制入口と送信を設定すること。
 - 明示的な鍵保管と保持義務を伴い、データを暗号化し分類すること。
 - 制御プレーンログをアカウント外へ転送し、バックアップと退出回復を証明すること。
+:::
 
 ## まとめ
 

@@ -1,14 +1,42 @@
 ---
 id: sscp-l-4.1
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-4.1
 lang: ja
-title: "インシデント対応ライフサイクル: 準備、検知、封じ込め、根絶、復旧"
-summary: "インシデントライフサイクルの各段階、順序、証拠保全、連絡、教訓による閉鎖を解説します。"
+title: 'インシデント対応ライフサイクル: 準備、検知、封じ込め、根絶、復旧'
+summary: インシデントライフサイクルの各段階、順序、証拠保全、連絡、教訓による閉鎖を解説します。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  title: NIST SP 800-61 Rev. 2, Computer Security Incident Handling Guide (NIST)
+  checked: 2026-12-10
+  expect:
+  - Computer Security Incident Handling Guide
+- url: https://csrc.nist.gov/pubs/sp/800/86/final
+  title: NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (NIST)
+  checked: 2026-12-10
+  expect:
+  - Guide to Integrating Forensic Techniques into Incident Response
+- url: https://csrc.nist.gov/pubs/sp/800/184/final
+  title: NIST SP 800-184, Guide for Cybersecurity Event Recovery (NIST)
+  checked: 2026-12-10
+  expect:
+  - Guide for Cybersecurity Event Recovery
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 午前 9 時 10 分、ヘルプデスクは、数名の職員が共有ファイルを開けず、ファイル名に見慣れない接尾辞があることを報告します。午前 9 時 25 分までに当番アナリストはランサムウェアを疑い、幹部は即時復旧を求め、善意の管理者は誰もログを取る前に最初の感染サーバーを拭くことを提案します。インシデントリードは圧力下で、封じ込め、証拠保全、連絡、復旧決定を順序付けなければなりません。このレッスンでは、その時計が走る中でライフサイクル段階をたどります。そのため速度が、安全に復旧するために必要な知識を破壊することはありません。
+:::
 
 ## 押さえておくべきこと
 
@@ -33,17 +61,17 @@ summary: "インシデントライフサイクルの各段階、順序、証拠�
 ランサムウェア対応が段階別に記録されます。以下の抜粋は証拠義務が保全された最初の 2 時間を示しています。
 
 ```text
-Incident timeline, shared file encryption reports
-09:10 Detection: help desk reports locked files and renamed documents on shares
-09:18 Analysis: 3 workstations show encryption behaviour, server shares affected
-09:25 Declaration: severity 1, incident lead authorised isolation and comms
-09:31 Containment: affected hosts isolated, compromised service account disabled
-  Evidence preserved: memory notes, file lists, firewall and auth logs forwarded
-09:47 Eradication planning: entry point hunt across VPN and email logs underway
-  No hosts wiped yet, disk images started for the first infected workstation
-10:05 Communication: staff told to avoid shares, executives briefed, next update 11:00
-10:40 Recovery preparation: backup from two days earlier verified clean in lab
-Lessons review scheduled within 5 working days, actions to be owned and dated
+インシデントのタイムライン、共有ファイルの暗号化報告
+09:10 検知: 共有上のファイルがロックされ、文書名が変更されたとヘルプデスクが報告
+09:18 分析: 3台のワークステーションに暗号化の挙動、サーバー共有にも影響
+09:25 宣言: 重大度1、インシデント責任者が隔離と連絡を承認
+09:31 封じ込め: 影響を受けたホストを隔離、侵害されたサービスアカウントを無効化
+  証拠を保全: メモリ記録とファイル一覧を保存、ファイアウォールと認証ログを転送
+09:47 根絶計画: VPNとメールログ全体で侵入経路を調査中
+  ホストはまだ消去していない、最初の感染ワークステーションのディスクイメージを作成開始
+10:05 連絡: 共有を使わないよう職員に通知、役員に説明、次回報告は11:00
+10:40 復旧準備: 二日前のバックアップがクリーンであることをラボで確認
+教訓レビューを5営業日以内に予定し、対応項目に担当者と期限を設定
 ```
 
 順序はサービスと知識の両方を守りました。隔離は宣言から数分で拡散を止め、一方イメージングとログ転送は、急いだ拭き取りが消したであろう侵入点証拠を保全しました。復旧準備は、最新のバックアップに暗号化または侵害データが含まれている可能性があるため、古い検証済みバックアップを使いました。連絡ケイデンスは噂をスケジュール済み事実に置き換えました。試験では段階を順にたどり、根絶前の再構築、バックアップ清潔さ検証前の復旧、教訓と通知なしの閉鎖を主張する選択肢を拒否してください。速度は順序の代わりにではなく、順序の内部で重要です。圧力が強い場面ほど、段階を飛ばしたくなる誘惑は強くなります。幹部は即時復旧を求め、現場は静かになったことだけを見て再感染の可能性を軽視しがちです。しかし宣言、封じ込め、証拠保全、根絶、段階的復旧という順序は、速さと両立させるためにあります。隔離は数分で拡散を止め、その間にイメージとログを火が及ぶ前に確保し、侵入点のハントを古いバックアップの検証と並行させれば、復旧を遅らせることなく原因を潰せます。連絡は順序の外側で継続し、次回更新の時刻を約束することで噂の空白を埋めます。この並行化の考え方を試験の設問に当てはめると、選択肢は「順序を守りながら速いもの」と「速いが順序を壊すもの」に分かれ、前者が正解になることが分かります。
@@ -60,21 +88,71 @@ Lessons review scheduled within 5 working days, actions to be owned and dated
 
 順序は証拠、次に封じ込め、次に原因除去、次に段階的復旧です。連絡と教訓はすべての段階を通じ、最初から所有されます。
 
-## よくある落とし穴
+:::predict サービスはクリーンイメージから復元されました。インシデントログには業務責任者による検証がなく、再構築中は監視が停止されていました。復旧は完了していますか？
+クローズする前に監視を再開し、代表的な業務トランザクションでサービスを検証します。元の症状が解消し、是正措置が維持されていることを確認します。サービス所有者の受け入れを記録し、対応のレビューを予定します。起動に成功しても、イメージが立ち上がることしか確認できません。
+:::
 
+```oca-lab
+{
+  "id": "sscp-4.1-review",
+  "type": "branch",
+  "title": "サービスを運用に戻す",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "再構築したアプリケーションはヘルスチェックに応答しますが、合成注文は決済で失敗します。どの判断が妥当ですか？",
+      "choices": [
+        {
+          "label": "復旧を継続中とし、決済の依存関係をその所有者とともに追跡する。",
+          "verdict": "best",
+          "outcome": "失敗したトランザクションが記録に残る。",
+          "explain": "接続できても、業務プロセスが機能するとは限らない。",
+          "next": "second"
+        },
+        {
+          "label": "アプリケーションのヘルスチェックに基づいて完全復旧を宣言する。",
+          "verdict": "avoid",
+          "outcome": "ステータス報告がサービスの可用性を実態以上に示してしまう。",
+          "explain": "顧客はまだトランザクションを完了できない。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "承認済みの構成修正によって決済が復旧しました。引き継ぎに何を記載すべきですか？",
+      "choices": [
+        {
+          "label": "サーバーの再起動時刻だけを残す。",
+          "verdict": "avoid",
+          "outcome": "復旧の証拠が不十分である。",
+          "explain": "決済の修正は再起動後に行われた。"
+        },
+        {
+          "label": "テスト注文の結果、監視期間、所有者の受け入れを記録する。",
+          "verdict": "best",
+          "outcome": "次のシフト担当者が復旧判断を検証できる。",
+          "explain": "記録によって修正内容と観測されたサービスの動作が結び付く。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - ログ、イメージ、侵入点証拠を取る前に最初の感染ホストを拭くこと。
 - 最新バックアップが侵害前に遡りクリーンであることを証明せずに、そこから復旧すること。
 - 宣言を飛ばし、隔離と通知決定に権限が欠けること。
 - 対応者が段階なしに即興する間、幹部や噂がペースを決めること。
 - 統制策と研修へ供給する教訓行動なしに、復旧後閉じること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - インシデント前に役割、プレイブック、帯域外連絡、テスト済みバックアップを用意すること。
 - 封じ込め権限を与える重大度根拠付きでインシデントを宣言すること。
 - 証拠を保全しながら拡散を封じ込め、次に原因と永続化を根絶すること。
 - 監視を強化しながら、検証済みクリーンバックアップから段階的に復旧すること。
 - ケイデンスを持って連絡し、通知義務を満たし、学んだ教訓を実行すること。
+:::
 
 ## まとめ
 

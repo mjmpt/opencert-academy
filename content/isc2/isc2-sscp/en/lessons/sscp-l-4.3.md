@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A flood closes the local office of a claims firm for a week while the phone system and file server are unreachable. Staff can work from home if systems return within one business day and no more than four hours of transactions are lost, but nobody recorded those targets before the flood. The manager asks how much downtime is tolerable and how fresh backups must be, and the IT lead has only vendor brochures to offer. This lesson defines recovery objectives, backup strategies and plan contents so the next disruption is a rehearsed procedure rather than an improvisation.
+:::
 
 ## What you need to know
 
@@ -81,21 +81,71 @@ Objectives now drive spending instead of brochures. Intake balances speed and da
 
 RTO governs downtime, RPO governs data age. Strategies must match both numbers and survive the disaster they plan for, proven by timed restores.
 
-## Common pitfalls
+:::predict A recovery exercise completes in 80 minutes against a 90-minute time objective. The newest usable data is 45 minutes old against a 15-minute recovery point objective. Did the service meet both goals?
+The elapsed recovery time meets the target. The data gap exceeds the permitted loss by 30 minutes. Review the backup or replication interval and the availability of usable recovery points separately from restart speed.
+:::
 
+```oca-lab
+{
+  "id": "sscp-4.3-review",
+  "type": "branch",
+  "title": "Review a recovery exercise",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The database opens at minute 40. Users can transact only at minute 95. The service target is 90 minutes. Which result should be reported?",
+      "choices": [
+        {
+          "label": "Report a five-minute miss against the service target.",
+          "verdict": "best",
+          "outcome": "The result reflects actual usability.",
+          "explain": "The exercise measures service recovery through a completed transaction.",
+          "next": "second"
+        },
+        {
+          "label": "Report a 50-minute margin based on database startup.",
+          "verdict": "avoid",
+          "outcome": "The report excludes the application delay.",
+          "explain": "A working database is one dependency of the service."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The exercise log shows 35 minutes waiting for a network approval. What follow-up is most useful?",
+      "choices": [
+        {
+          "label": "Assign an owner to rehearse the approved network recovery process.",
+          "verdict": "best",
+          "outcome": "The retest can measure the identified delay.",
+          "explain": "The timeline points to a specific coordination dependency."
+        },
+        {
+          "label": "Increase backup frequency to reduce the approval wait.",
+          "verdict": "avoid",
+          "outcome": "The approval delay remains.",
+          "explain": "More recovery points address data loss without changing the approval path."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Confusing RTO downtime tolerance with RPO data age tolerance when setting targets.
 - Buying replication without an immutable copy, so corruption replicates faithfully.
 - Trusting untested backups that fail on missing dependencies during real recovery.
 - Writing plans with objectives but no declaration owner, restore order or contacts.
 - Imposing one uniform target on every service regardless of business impact.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Separate continuity workarounds for essential functions from system restoration.
 - Set RTO for downtime and RPO for data age per service from impact analysis.
 - Match backup, replication and site strategies to the objectives and cost.
 - Protect at least one recovery copy from the disaster being survived.
 - Prove plans with timed restore exercises, owners and updated dependencies.
+:::
 
 ## Summary
 

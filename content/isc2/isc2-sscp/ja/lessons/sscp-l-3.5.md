@@ -1,14 +1,47 @@
 ---
 id: sscp-l-3.5
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-3.5
 lang: ja
-title: "監視結果の分析と脅威ハンティング"
-summary: "文脈によるトリアージ、情報源を越えた裏付け、仮説駆動ハンティング、タイムライン、処分とフィードバックを解説します。"
+title: 監視結果の分析と脅威ハンティング
+summary: 文脈によるトリアージ、情報源を越えた裏付け、仮説駆動ハンティング、タイムライン、処分とフィードバックを解説します。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/92/final
+  title: NIST SP 800-92, Guide to Computer Security Log Management (NIST)
+  checked: 2026-12-10
+  expect:
+  - Guide to Computer Security Log Management
+- url: https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  title: NIST SP 800-61 Rev. 2, Computer Security Incident Handling Guide (NIST)
+  checked: 2026-12-10
+  expect:
+  - Computer Security Incident Handling Guide
+- url: https://csrc.nist.gov/pubs/sp/800/94/final
+  title: NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems (NIST)
+  checked: 2026-12-10
+  expect:
+  - Guide to Intrusion Detection and Prevention Systems
+- url: https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html
+  title: OWASP Logging Cheat Sheet (OWASP)
+  checked: 2026-12-10
+  expect:
+  - Logging
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 当番アナリストはある朝 3 つのアラートを受け取ります。午前 7 時に大きなレポートをダウンロードするマネージャ、見慣れないドメインを解決するサーバー、夜通し 10 分ごとにビーコンを送るワークステーションです。各アラートだけなら無実であり得ますし、朝のキューにはさらに 40 件あります。アナリストは最初に何を調査するか、各手がかりをどう裏付けるか、手がかりがいつインシデントになるかを決めなければなりません。このレッスンではそのトリアージ方法を、最初の付加確認から対応者と監査人の双方が信頼できるタイムラインまで教えます。
+:::
 
 ## 押さえておくべきこと
 
@@ -33,22 +66,22 @@ summary: "文脈によるトリアージ、情報源を越えた裏付け、仮�
 アナリストは朝の 3 つのアラートを文脈順に処理します。以下の抜粋は使われたトリアージ注記とタイムライン確認を示しています。
 
 ```text
-Triage notes, morning queue
-Alert 1: manager bulk download 07:00 weekdays pattern
-  Context: finance manager, board meeting today, usual report size matched
-  Corroboration: proxy showed report portal only, endpoint showed no archiving tool
-  Disposition: benign, reason recorded, no user contact needed
+優先度判定メモ、朝のキュー
+アラート1: 平日の07:00に管理者が一括ダウンロードするパターン
+  状況: 財務管理者、今日は役員会、通常のレポートサイズと一致
+  裏付け: プロキシにはレポートポータルのみ、エンドポイントにアーカイブツールなし
+  判定: 正常、理由を記録、ユーザーへの連絡は不要
 
-Alert 2: server DNS query to unfamiliar domain
-  Context: application server, domain seen once, no proxy traffic followed
-  Corroboration: change ticket showed vendor licence check changed last night
-  Disposition: benign with monitoring, vendor domain added to allow list review
+アラート2: サーバーが不明なドメインへDNSクエリ
+  状況: アプリケーションサーバー、ドメインの確認は一回のみ、その後のプロキシ通信なし
+  裏付け: 変更チケットに、昨夜ベンダーライセンス確認が変更されたと記載
+  判定: 監視を継続して正常扱い、ベンダードメインを許可リストレビューに追加
 
-Alert 3: workstation beacon every 10 minutes overnight
-  Context: payroll workstation, pattern started after remote access login
-  Corroboration: endpoint process tree unknown, network destination rare in estate
-  Disposition: incident declared, host isolated, timeline preserved for responders
-  Feedback: hunt rule added for low jitter beaconing to rare destinations
+アラート3: ワークステーションが夜間に10分ごとビーコン通信
+  状況: 給与処理用ワークステーション、リモートアクセスのサインイン後にパターン開始
+  裏付け: エンドポイントのプロセスツリーは不明、ネットワーク宛先は環境内でまれ
+  判定: インシデントを宣言、ホストを隔離、対応者向けにタイムラインを保全
+  フィードバック: 変動の小さいビーコン通信とまれな宛先を検出するハンティングルールを追加
 ```
 
 文脈順序付けがキューを救いました。2 つの不穏な手がかりは、スケジュール、変更チケット、ピアパターンによる裏付けの下で消え、一方静かな夜間ビーコンは、資産、タイミング、裏付けが揃ったためインシデントになりました。各処分は理由を記録します。そのため次のアナリストは謎ではなく判断を受け継ぎます。ハント規則フィードバックは、1 つの苦いパターンを次回の早期検知に変えることで循環を閉じます。試験では、順位付け前に付加し、独立情報源で裏付け、同期された証拠からタイムラインを構築し、処分と検知フィードバックで終えてください。単一アラートの劇は運用でも試験でも罠です。
@@ -65,21 +98,25 @@ Alert 3: workstation beacon every 10 minutes overnight
 
 アラートの言い回しではなく組み合わせた文脈で順位付けします。チケットからの裏付けと良性説明は遅延ではなく証拠の一部です。
 
-## よくある落とし穴
+:::predict 同じ珍しいサインインについて二件の報告があります。一方はもう一方の転送コピーで、ユーザー名は共有サポートアカウントのものです。この2件の報告は、独立した裏付けをどの程度提供していますか？
+これは1つの観測を表しています。元のイベントを保持し、転送関係を追跡します。その行為を個人に帰属させる前に、承認済みサポートセッションやデバイス割り当てなどの独立した記録と比較します。
+:::
 
+:::warning よくある落とし穴
 - 文脈はより静かな深刻パターンを指すのに、最も騒々しいアラートをエスカレーションすること。
 - 独立した裏付けなしに、1 行のログからインシデントを宣言すること。
 - 次のアナリスト向けの記録済み良性理由なしに、アラートをノイズとして却下すること。
 - 同期されていない時計からタイムラインを構築し、順序のギャップを証明として扱うこと。
 - 検知、カバレッジ修正、教訓を監視へ還流させずにハントを閉じること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 順位付け前に資産、ユーザー、まれさ、インテリジェンス文脈でアラートを付加すること。
 - ID、エンドポイント、ネットワーク、アプリケーション情報源を越えて物語を裏付けること。
 - 名指し情報源、良性確認、停止規則を伴う仮説駆動型ハントを実行すること。
 - 未知を正直に印付けした同期タイムラインを構築すること。
 - 処分を記録し、検知とカバレッジ修正を監視へ還流させること。
+:::
 
 ## まとめ
 

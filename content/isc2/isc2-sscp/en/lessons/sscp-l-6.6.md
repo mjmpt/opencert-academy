@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A clinic waiting room guest network can reach the appointment system because both use the same wireless passphrase printed at reception. A contractor also reports a second clinic network name with stronger signal in the car park, operated by nobody on staff. The manager asks whether wireless encryption alone solves both problems. This lesson covers wireless authentication, radio reality, rogue detection and segmentation so guest convenience never becomes a path to clinical systems.
+:::
 
 ## What you need to know
 
@@ -81,21 +81,25 @@ Separation fixed what encryption alone could not. Guests kept convenient interne
 
 Radio reach crosses walls, so authentication and segmentation must do the work walls cannot. Guest access should never share trust with staff systems.
 
-## Common pitfalls
+:::predict Employees authenticate to the corporate wireless network successfully, yet one floor places them in the guest segment. What should the wireless team compare across floors?
+Compare the affected access points’ assigned profiles and the role or network assignment returned after authentication. Use a known authorized device and compare the resulting address and permitted services. Successful sign-in does not guarantee correct placement.
+:::
 
+:::warning Common pitfalls
 - Printing one reception passphrase that also opens staff wireless access.
 - Assuming building walls contain radio coverage attackers in car parks can use.
 - Ignoring rogue access points plugged into live wall ports for convenience.
 - Letting staff devices auto join lookalike evil twin network names.
 - Encrypting a flat guest and staff network while leaving reachability unchanged.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Use enterprise per identity authentication for organisational wireless networks.
 - Survey radio coverage and power treating exterior spill as exposure.
 - Detect rogue radios and follow wired uplinks to ports and owners.
 - Stop clients auto joining unauthenticated lookalike networks.
 - Segment guests, staff and devices by authentication strength and reachable zones.
+:::
 
 ## Summary
 

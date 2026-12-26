@@ -1,14 +1,47 @@
 ---
 id: sscp-l-6.3
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-6.3
 lang: ja
-title: "ネットワークアクセス制御: ACL、セグメンテーション、入場可否"
-summary: "アクセス制御リスト、ゾーン分割、802.1X 形式の認証入場、規則のライフサイクルと見直しを解説します。"
+title: 'ネットワークアクセス制御: ACL、セグメンテーション、入場可否'
+summary: アクセス制御リスト、ゾーン分割、802.1X 形式の認証入場、規則のライフサイクルと見直しを解説します。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  title: NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy (NIST)
+  checked: 2026-12-10
+  expect:
+  - Guidelines on Firewalls and Firewall Policy
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)
+  checked: 2026-12-10
+  expect:
+  - Security and Privacy Controls for Information Systems and Organizations
+- url: https://www.rfc-editor.org/rfc/rfc2865.txt
+  title: RFC 2865, RADIUS (IETF)
+  checked: 2026-12-10
+  expect:
+  - Remote Authentication Dial In User Service (RADIUS)
+- url: https://www.rfc-editor.org/rfc/rfc3748.txt
+  title: RFC 3748, Extensible Authentication Protocol (IETF)
+  checked: 2026-12-10
+  expect:
+  - Extensible Authentication Protocol (EAP)
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 学校ネットワークでは、すべての教室ノートパソコンが 1 つのフラットネットワークを共有するため財務サーバーに到達でき、請負業者はプリンターをテストするために廊下のソケットに個人用ノートパソコンを接続します。ネットワークマネージャは、教育用デバイスを使える状態に保ち、財務を隔離し、未知デバイスが自由に参加することを止める規則を求めます。このレッスンではネットワーク規模のアクセス制御を扱います。トラフィックフィルタリング、セグメンテーション、認証入場、そして規則を正直に保つレビューです。
+:::
 
 ## 押さえておくべきこと
 
@@ -33,17 +66,17 @@ summary: "アクセス制御リスト、ゾーン分割、802.1X 形式の認証
 学校はゾーンと入場を実装します。以下の抜粋はルーター形式フィルターパターンと記録された入場決定を示しています。
 
 ```text
-Zone filter pattern, school network, illustrative router syntax
-Zone map: internet -> web DMZ -> staff VLAN -> finance VLAN -> management jump host
-Deny finance access from staff and classroom zones except through approved application server.
-Allow outbound web from staff VLAN on tcp 443 only.
-Deny inbound connections to finance VLAN from classroom zone on all ports.
-Log denied attempts at zone boundaries for review each week.
-Admission decisions from 802.1X style switch ports:
-  Staff laptop with valid certificate: staff VLAN, normal rules
-  Unknown laptop no certificate: quarantine VLAN, help desk ticket only
-  Printer profile matched by vendor and port: printer VLAN, print ports only
-  Corridor socket with moved staff laptop: certificate valid, staff VLAN, event logged
+学校ネットワークのゾーンフィルター例、ルーター構文は例示
+ゾーン構成: internet -> web DMZ -> staff VLAN -> finance VLAN -> management jump host
+承認済みアプリケーションサーバー経由を除き、staff zoneからfinanceへのアクセスを拒否します。
+staff VLANからの外向きweb通信はtcp 443のみ許可します。
+すべてのポートで、classroom zoneからfinance VLANへの着信接続を拒否します。
+ゾーン境界で拒否した試行を記録し、毎週確認します。
+802.1X形式のスイッチポートでの接続許可判定:
+  有効な証明書を持つstaff laptop: staff VLAN、通常のルール
+  証明書のない未知のlaptop: quarantine VLAN、ヘルプデスクチケットのみ
+  ベンダーとポートで一致したprinter profile: printer VLAN、印刷用ポートのみ
+  移動されたstaff laptopがある廊下のソケット: 証明書は有効、staff VLAN、イベントを記録
 ```
 
 ゾーンは入場が ID を確認する前に影響範囲を有界化しました。教室デバイスは財務へのあらゆる経路を失い、職員は業務が必要とするフローだけを得て、未知デバイスはネットワーク到達なしに助けが利用できる検疫に着地しました。規則見直しと拒否ログ記録がライフサイクルを閉じ、どの規則がその存在に値するかを示します。試験ではデータフローから始め、境界にステートフルフィルタリングを置き、信頼でセグメントし、入場前にデバイスを認証し、所有者と失効付きで規則を剪定してください。英雄的監視を伴うフラットネットワークは、インシデント報告書を待つ封じ込め失敗です。
@@ -60,21 +93,71 @@ Admission decisions from 802.1X style switch ports:
 
 まず信頼でセグメントし、ステートフル規則で境界をフィルタし、入場前に認証してください。すべての規則には所有者、テスト証拠、見直し日が必要です。
 
-## よくある落とし穴
+:::predict ゲスト端末は有効なアドレスを取得し、公開サイトを閲覧できます。また、社内の給与ページも開けます。担当者はどの制御を確認すべきですか？
+ゲストネットワークと社内アプリケーション間に適用されるセグメンテーションポリシーを確認します。アドレスの割り当てに成功したことは接続性を示しますが、給与ページを開けることは意図したアクセス境界に反しています。
+:::
 
+```oca-lab
+{
+  "id": "sscp-6.3-review",
+  "type": "branch",
+  "title": "ゲストネットワーク変更の確認",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "承認済み設計では、公開サイトの閲覧を許可し、社内アプリケーションへのアクセスを拒否します。受け入れテストには何を含めるべきですか？",
+      "choices": [
+        {
+          "label": "許可されたゲストテスト端末を使い、閲覧ができることと、指定した社内テストサービスへのアクセスが拒否されることを確認します。",
+          "verdict": "best",
+          "outcome": "このテストで両方の要件を確認します。",
+          "explain": "許可のテストだけでは、社内の境界が保たれていることを確認できません。",
+          "next": "second"
+        },
+        {
+          "label": "端末がアドレスを取得することだけを確認します。",
+          "verdict": "avoid",
+          "outcome": "アプリケーションの境界は未確認のままです。",
+          "explain": "アドレスの割り当てから宛先ポリシーは分かりません。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "社内テストへのアクセスは拒否されましたが、ゲストポータルが動作しなくなりました。この変更を承認できますか？",
+      "choices": [
+        {
+          "label": "社内アクセスがブロックされているため、変更を承認します。",
+          "verdict": "avoid",
+          "outcome": "ゲストは引き続き利用登録を完了できません。",
+          "explain": "アクセス拒否で満たされるのは設計の一部だけです。"
+        },
+        {
+          "label": "未完了のままにし、ネットワークオーナーとポータルの依存関係を確認します。",
+          "verdict": "best",
+          "outcome": "サービスの退行を記録します。",
+          "explain": "承認済みの制限の範囲内で、ゲストの作業手順も引き続き機能する必要があります。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - 教室デバイスが財務サーバーを自由に探れる 1 つのフラットネットワークを運用すること。
 - 最初に一致する広い許可の後に、または誤った境界に正しい規則を置くこと。
 - 認証なしにライブポートへ接続することで未知デバイスに参加させること。
 - スコープなしにプリンターとレガシーデバイス向け恒久的例外ポートを作ること。
 - 誰も規則使用と失効を見直さないため、インシデント時代の開放を永遠に保つこと。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 正しい順序とログ記録を伴い、ACL とステートフルフィルタリングを信頼境界に置くこと。
 - 異なる信頼水準間でデフォルト拒否を伴い、データフローからゾーンを設計すること。
 - 802.1X 形式入場でデバイスを認証し、失敗を検疫すること。
 - 見直し日を伴う最小セグメントへ、プロファイルで例外デバイスをスコープすること。
 - 所有者、目的、ヒット、失効で規則を見直し、テストし、剪定すること。
+:::
 
 ## まとめ
 

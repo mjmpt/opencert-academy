@@ -29,9 +29,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A retailer buys a monitoring platform and forwards firewall, server and endpoint logs into it, yet analysts ignore most alerts because rules fire on every software update and nobody owns tuning. A real intrusion hides inside the noise for two days. The operations manager asks whether the platform failed or the operating model failed. This lesson covers continuous monitoring as a staffed service: deciding what to collect, writing and tuning detections, protecting log integrity, and keeping the platform itself healthy.
+:::
 
 ## What you need to know
 
@@ -87,21 +87,71 @@ The rebuild treats monitoring as a service with staff, queues and maintenance ra
 
 Continuous monitoring is staffing, tuning and evidence discipline around a platform. Coverage, ownership, integrity and triage must all be present.
 
-## Common pitfalls
+:::predict The operations dashboard shows zero authentication failures for 40 minutes. Every source except the identity service has sent recent events. What should the operator verify before reporting a quiet period?
+Check the last source event, forwarding state and ingestion timestamp for the identity feed. Mark the interval as incomplete until delivery is restored and any backlog is reconciled.
+:::
 
+```oca-lab
+{
+  "id": "sscp-3.4-review",
+  "type": "branch",
+  "title": "Check a monitoring gap",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The source has current events and the collector queue is growing. Where should the operator focus?",
+      "choices": [
+        {
+          "label": "Lower the alert threshold for failed logins.",
+          "verdict": "avoid",
+          "outcome": "The dashboard still lacks events.",
+          "explain": "A threshold cannot evaluate records that never arrive."
+        },
+        {
+          "label": "Compare queue age and delivery acknowledgments with the receiving service.",
+          "verdict": "best",
+          "outcome": "The review isolates delayed delivery.",
+          "explain": "The source continues to produce events, so the gap lies farther along the path.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Delivery resumes and the newest event is current. What proves the missing interval is covered?",
+      "choices": [
+        {
+          "label": "Close the incident based on the latest timestamp.",
+          "verdict": "avoid",
+          "outcome": "Historical coverage remains unknown.",
+          "explain": "New arrivals alone cannot account for queued events."
+        },
+        {
+          "label": "Reconcile source and destination counts for that interval and check for gaps or duplicates.",
+          "verdict": "best",
+          "outcome": "The recovery check covers the backlog.",
+          "explain": "A current timestamp can coexist with missing older records."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Buying a platform and calling log collection monitoring before anyone tunes detections.
 - Keeping noisy rules forever until analysts ignore real alerts inside the noise.
 - Leaving clocks unsynchronised so incident timelines cannot be reconstructed.
 - Storing logs only on the hosts attackers control first during intrusions.
 - Ignoring platform health until an incident reveals silent agents and dropped events.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Design collection around detection needs with known coverage and reliable transport.
 - Own, test, tune and retire detection rules with local baselines and expiry suppressions.
 - Protect log integrity with time discipline, off host forwarding and retention tiers.
 - Staff triage queues with runbooks, service levels and escalation to incident response.
 - Monitor the monitoring platform health, coverage and false positive burden.
+:::
 
 ## Summary
 
