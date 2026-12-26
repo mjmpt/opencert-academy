@@ -290,3 +290,21 @@ func TestTerminalCaptureUpdates(t *testing.T) {
 		}
 	}
 }
+
+func TestGuidedCLI(t *testing.T) {
+	const lab = `{"id":"compare","type":"terminal","guidedCLI":true,"title":"Review","tasks":[{"prompt":"Compare","promptText":"lab#","hint":"show | compare","output":"[edit]","accept":["^show [|] compare$"]}]}`
+	for _, tc := range []struct {
+		raw   string
+		valid bool
+	}{
+		{lab, true},
+		{strings.Replace(lab, "lab#", "", 1), false},
+		{strings.Replace(lab, "[edit]", "", 1), false},
+		{strings.Replace(lab, "show | compare", "commit", 1), false},
+	} {
+		_, _, _, problems := buildLab(tc.raw)
+		if (len(problems) == 0) != tc.valid {
+			t.Errorf("valid=%v, problems=%v", tc.valid, problems)
+		}
+	}
+}
