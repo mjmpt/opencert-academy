@@ -114,14 +114,14 @@ This test does not complete the entire assignment checklist. The credit control 
       "choices": [
         {
           "label": "Confirm CA10 and chart compatibility against the approved template, then inspect the assignment display and repeat a controlled test.",
-          "outcome": "verified",
+          "outcome": "The review confirms whether CA10 fits this company code.",
           "verdict": "best",
           "explain": "The blank assignment is relevant, but compatibility and approved scope must be confirmed before a structural link is changed.",
           "next": "second"
         },
         {
           "label": "Assign CA10 immediately because the name appears in the template.",
-          "outcome": "unsafe",
+          "outcome": "The template name alone drives a configuration change.",
           "verdict": "avoid",
           "explain": "Assign CA10 immediately because the name appears in the template. The blank assignment is relevant, but compatibility and approved scope must be confirmed before a structural link is changed."
         }
@@ -132,13 +132,13 @@ This test does not complete the entire assignment checklist. The credit control 
       "choices": [
         {
           "label": "Change the user role to broad administrator and retry the CO posting.",
-          "outcome": "unsafe",
+          "outcome": "The assignment remains unverified despite wider permissions.",
           "verdict": "avoid",
           "explain": "The symptom points to an integration assignment. Broadening user rights does not repair it and increases access unnecessarily. Change the user role to broad administrator and retry the CO posting."
         },
         {
           "label": "Capture the company code to controlling area assignment, template reference, and successful CO test document or result.",
-          "outcome": "complete",
+          "outcome": "The handoff includes a reproducible CO test.",
           "verdict": "best",
           "explain": "The symptom points to an integration assignment. Broadening user rights does not repair it and increases access unnecessarily."
         }

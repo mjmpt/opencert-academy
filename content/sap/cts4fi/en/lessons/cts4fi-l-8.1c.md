@@ -120,13 +120,13 @@ List Viewer execution produces auditor grade asset listings by class with area v
       "choices": [
         {
           "label": "Run the report again with a wider date range and assume the asset is retired.",
-          "outcome": "retire",
+          "outcome": "The retirement status is still uncertain.",
           "verdict": "avoid",
           "explain": "A broader report cannot establish the posting state of this asset."
         },
         {
           "label": "Display the retirement document and asset values for the same asset and date.",
-          "outcome": "retire",
+          "outcome": "The asset history shows what actually posted.",
           "verdict": "best",
           "explain": "The document and asset view establish whether the retirement posted and its scope.",
           "next": "retire"
@@ -138,13 +138,13 @@ List Viewer execution produces auditor grade asset listings by class with area v
       "choices": [
         {
           "label": "Review the retirement scope and valuation area before correcting the remaining value.",
-          "outcome": "done",
+          "outcome": "The remaining value can be traced to its valuation area.",
           "verdict": "best",
           "explain": "Scope and area explain a partial result before any controlled correction."
         },
         {
           "label": "Post another full retirement immediately.",
-          "outcome": "done",
+          "outcome": "A second posting could duplicate the retirement.",
           "verdict": "avoid",
           "explain": "A second full retirement risks duplicating the disposal while the first document remains active."
         }
