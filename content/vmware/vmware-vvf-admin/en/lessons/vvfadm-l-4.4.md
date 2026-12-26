@@ -27,11 +27,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An application platform team processes more than 40 virtual machine requests per month via email tickets. Administrators clone from locally saved templates scattered across multiple datastores, manually attach VLANs, assign static IP addresses, and email passwords back to developers. Provisioning takes four days on average. Worse, templates drift out of patch compliance quickly, and dozens of forgotten test VMs keep consuming expensive memory and storage months after projects finish.
 
 Moving from manual ticket cloning to governed consumption solves both speed and control problems at once. Administrators curate standardized templates and blueprints once, enforce resource limits and expiration policies declaratively, and expose a self-service catalog or API so teams consume infrastructure safely on demand.
+:::
 
 ## What you need to know
 
@@ -86,22 +86,89 @@ The platform team replaces the four-day manual VM ticket queue using a phased ro
 7. Enable organization administrator reporting views so leads can track utilization, active leases, and reclaimed capacity each month.
 8. Pilot the catalog with one friendly development team, gather feedback on form inputs and approval timing, then decommission the old email cloning process for standard builds.
 
-## Common pitfalls
+### Make ownership part of the request
 
+The original ticket queue is slow, but speed alone does not solve the lifecycle gap. Each catalog request should capture the owning team, cost center, environment, and intended lifetime. These fields support placement rules, usage reports, and later retirement. A required owner tag that accepts any text is not enough if nobody checks whether the value maps to a real team. Validate the request against an approved project or organization where the platform supports that control, and make the owner visible to the people responsible for the workload.
+
+Separate platform defaults from consumer choices. The platform team owns the curated image, approved network and storage options, naming rules, and workflow behavior. A developer can choose among supported sizes or environments without changing the underlying controls. This keeps the request form understandable while avoiding unrestricted access to infrastructure settings. When a team needs a new option, handle it as a reviewed catalog change with an identified use case and capacity impact.
+
+Quota and lease policies solve different problems. A quota limits how much a team can consume at one time. A lease sets a review or expiry point for temporary resources. A small quota does not retire abandoned VMs, and a short lease does not prevent a team from requesting more than the cluster can support. Set both from observed usage and cluster headroom. Give owners a notice before expiry and a clear way to renew a resource that is still needed. The retirement workflow should be idempotent and should check ownership and state before deleting associated records. A stale DNS entry or backup job after VM retirement is an operational defect even when compute capacity was reclaimed.
+
+### Test the complete service path
+
+The pilot should include more than a successful clone. Follow one request through authorization, policy evaluation, provisioning, customization, registration, monitoring and backup enrollment, reporting, renewal, and retirement. Record the request identity and resulting VM identity at each handoff. If provisioning succeeds but IPAM registration fails, the user needs a visible and recoverable status, not a VM with unknown network ownership. If a workflow retries, it should avoid creating duplicate CMDB records or backup jobs. These are integration behaviors that need an owner and a clear failure path.
+
+Check template currency separately from VM lifecycle. Publishing a patched content library version improves future deployments, but existing VMs remain tied to their deployed state unless another guest patching process updates them. Track the template version used at request time and route guest updates through the appropriate OS management service. A catalog can provide consistent starting points, naming, and metadata. It cannot by itself prove that every running guest remains patched.
+
+Policy as code also needs a review path. Store the rules with change history, test expected allowed and denied requests, and provide a way to diagnose a rejected deployment. A policy that blocks an unsafe network choice is useful; a policy that silently rejects every valid request will send users back to email. Compare the denial with the request's evidence, such as project quota, selected network, and required tags. Make changes to the common policy layer so UI and API callers receive the same decision. Do not repair one client by granting it a bypass that another client lacks.
+
+:::predict Case evidence: a developer's VM is created from the latest content library version and receives its owner tag, but the prior VM still runs an older guest build. What should the administrator conclude about template publication?
+The new template version affected the new deployment only. The older VM needs review through the guest operating system patch and lifecycle process. Template publication does not update already deployed guests, so record the VM's current build and route it to the established update workflow.
+:::
+
+```oca-lab
+{
+  "id": "vvfadm-44-governed-consumption-branch",
+  "type": "branch",
+  "title": "Trace a self-service request",
+  "prompt": "Use the request and workflow evidence to select the next administrative action.",
+  "start": "quota-check",
+  "nodes": {
+    "quota-check": {
+      "prompt": "A project request selects an approved VM size and network, but the quota report shows that the project is already at its vCPU limit. What should happen next?",
+      "choices": [
+        {
+          "label": "Return the quota decision with the project usage evidence and route an increase through the approved capacity review.",
+          "verdict": "best",
+          "outcome": "The catalog keeps the guardrail and gives the requester a reviewable path.",
+          "explain": "The request uses approved options, but the quota is an independent limit and current usage is at that limit. A documented capacity review can determine whether more allocation is safe without weakening the shared policy.",
+          "next": "registration-check"
+        },
+        {
+          "label": "Temporarily bypass the quota for the UI request because the selected VM size is approved.",
+          "verdict": "avoid",
+          "outcome": "The bypass removes a control without resolving the capacity evidence.",
+          "explain": "An approved size does not establish that the project has remaining allocation. A UI-only exception also creates different behavior from API requests and hides the decision from capacity governance."
+        }
+      ]
+    },
+    "registration-check": {
+      "prompt": "After an approved request provisions successfully, the VM exists and has its owner tag, but the workflow log shows IPAM registration failed. What is the next operational action?",
+      "choices": [
+        {
+          "label": "Close the request because the VM exists and the owner tag is present.",
+          "verdict": "avoid",
+          "outcome": "The failed integration remains invisible to network operations.",
+          "explain": "The record shows a specific failed IPAM step. Closing based only on VM creation leaves the address inventory incomplete and makes future troubleshooting less reliable."
+        },
+        {
+          "label": "Expose the partial workflow status, retry or reconcile IPAM registration safely, and verify the resulting record before closing the request.",
+          "verdict": "best",
+          "outcome": "The VM and its network ownership are reconciled through the supported workflow.",
+          "explain": "Provisioning success does not prove that downstream registration succeeded. Use the request and VM identifiers to repair the failed handoff, check for duplicates, and report a complete status to the owner."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Publishing a self-service catalog without quotas or lease expiration rules, accelerating resource sprawl and orphaned VMs.
 - Keeping dozens of unversioned local templates scattered across datastores instead of consolidating into centralized content libraries.
 - Relying on the traditional cloning method without lifecycle ownership for patching, tagging, monitoring, or retirement.
 - Skipping workflow cleanup hooks on deletion, leaving stale DNS records, backup jobs, and CMDB entries behind.
 - Allowing unrestricted network or storage selection inside consumer forms instead of exposing a short list of approved options.
 - Building separate manual rules for UI users and API users instead of backing both with the same policy-as-code guardrails.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain why ad hoc template cloning fails at scale (template proliferation and lack of built-in lifecycle management).
 - Identify the role of a self-service catalog, content hub, quotas, and organization administrator tracking views.
 - Understand how workflow and script extensibility integrates provisioning with IPAM, DNS, CMDB, monitoring, and backup systems.
 - Recognize the value of policy as code for enforcing repeatable naming, placement, security, and lifecycle rules consistently.
 - Distinguish manual ticket provisioning, content library cloning, self-service catalogs, and declarative GitOps/API consumption.
+:::
 
 ## Summary
 

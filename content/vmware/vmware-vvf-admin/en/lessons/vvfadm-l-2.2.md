@@ -23,11 +23,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 During month-end close, the finance team submits a high-priority ticket reporting that interactive reporting dashboards pause for several seconds at a time. When the on-call administrator checks the cluster summary graph, average CPU usage sits near 55 percent and memory consumption looks well below the physical ceiling.
 
 That gap between average metrics and user experience is a classic compute fundamentals problem. A cluster can show comfortable average utilization while individual VMs experience CPU ready wait times, NUMA node mismatches, or memory contention during simultaneous batch spikes. Resolving the ticket requires understanding how ESX schedules vCPUs, allocates memory, enforces resource controls, and balances workloads across hosts with vSphere DRS and vSphere HA.
+:::
 
 ## What you need to know
 
@@ -82,8 +82,19 @@ To resolve the finance analytics ticket cleanly, the administrator follows a dis
 7. Validate vSphere HA admission control settings so surviving hosts can still support critical reservations after a single host failure.
 8. Test changes during a controlled change window and record before-and-after ready time and dashboard latency metrics in the ticket.
 
-## Common pitfalls
+### Separate scheduler pressure from policy and memory symptoms
 
+For the finance ticket, capture a short interval that includes the dashboard pause and the batch start. Record per-VM CPU ready and co-stop, active memory, ballooning and swap activity, and the effective CPU and memory limits. Compare the reporting VM with a batch worker on the same host and with a similar reporting VM on another host. These observations prevent a cluster average from deciding the case before the workload evidence is reviewed.
+
+Consider a reporting VM with a 12-vCPU allocation that shows ready time spikes only while a batch worker starts. The host average remains near 55 percent, the reporting VM has no CPU limit, and memory ballooning and swap remain at zero. This pattern supports CPU scheduling contention during the shared peak. It does not prove that the entire cluster lacks capacity. A large vCPU shape can be harder to schedule, and the batch demand is time-bound. The administrator should compare the VM's actual peak demand with its allocation, review DRS placement and any placement rules, then test a right-sized allocation or an appropriate relative priority in a controlled window.
+
+A similar pause with low ready time and a configured CPU limit has a different explanation. A limit is a ceiling that applies even when physical capacity is available. Raising shares would not remove that ceiling. The administrator should confirm the limit's owner and intent in the change record, then remove or adjust it through the approved change if it is unintended. If the limit is intentional, communicate the expected cap to the application owner and evaluate whether the policy still fits the reporting workload.
+
+Memory evidence must be read independently. Ballooning shows reclamation through the guest driver; swapping indicates a more severe pressure path and can add storage latency. Low average memory consumption does not rule out a short host-level pressure interval or a reservation that constrains placement. Inspect host and VM counters during the actual pause, and compare them with admission-control headroom. Do not remove a critical reservation merely to make a chart look healthier. Reservations protect a floor but consume capacity available for failover and power-on operations.
+
+Finally distinguish balancing from recovery. DRS can recommend or perform placement changes to balance a running cluster, subject to configuration and migration constraints. HA restarts VMs after a host failure. Admission control protects planned failover capacity. A DRS move cannot fix a hard limit, and HA is not a response to an ordinary application slowdown. If maintenance evacuation is part of the change, review local storage, mounted media, reservations, and CPU compatibility before the window. An observed migration blocker is evidence about that VM's mobility, not proof that the cluster scheduler is broken.
+
+:::warning Common pitfalls
 - Trusting average cluster CPU utilization while ignoring per-VM CPU ready time and co-stop spikes.
 - Oversizing vCPU counts "just in case," which increases scheduling wait times across the entire host.
 - Setting hard CPU or memory limits on production VMs to quiet noisy neighbors, causing throttling even when hosts are idle.
@@ -91,14 +102,66 @@ To resolve the finance analytics ticket cleanly, the administrator follows a dis
 - Forgetting that high memory reservations reduce the effective failover capacity calculated by vSphere HA admission control.
 - Leaving CD/DVD ISOs mounted or using local storage, which blocks automated DRS evacuation during Maintenance Mode.
 - Placing both nodes of an HA application pair on the same physical host without an anti-affinity rule.
+:::
 
-## Exam focus
+:::predict At month-end, a 12-vCPU reporting VM has CPU ready spikes when batch work starts, no configured CPU limit, zero ballooning and swap, and a cluster average of 55 percent; what evidence-based first change should the administrator pilot?
+Compare the VM's peak demand and scheduling counters with its oversized allocation, then pilot a right-sized vCPU allocation in a controlled window while measuring ready time and dashboard latency. The evidence points to burst-time CPU scheduling pressure, not memory reclamation or a hard limit. The moderate cluster average does not exclude contention on the VM's host.
+:::
 
+```oca-lab
+{
+  "id": "vvfadm-l-2-2-finance-compute-branch",
+  "type": "branch",
+  "title": "Triage the month-end reporting delay",
+  "prompt": "Use each ticket's recorded counters and policy state to choose a targeted administrative response.",
+  "start": "reporting-vm",
+  "nodes": {
+    "reporting-vm": {
+      "prompt": "During batch start, the 12-vCPU reporting VM shows CPU ready spikes. It has no CPU limit, zero ballooning and swap, and the cluster average is 55 percent. Which first action best tests the leading explanation?",
+      "choices": [
+        {
+          "label": "Raise the VM's memory reservation immediately because dashboard pauses usually mean the host is short of RAM.",
+          "verdict": "avoid",
+          "outcome": "The proposed change does not match the recorded counters",
+          "explain": "This ticket records zero ballooning and swap, while CPU ready rises during the batch window. A larger reservation could consume failover headroom and does not test the observed CPU scheduling signal."
+        },
+        {
+          "label": "Compare peak demand with the 12-vCPU allocation and pilot a right-sized allocation while recording ready time and dashboard latency.",
+          "next": "policy-ticket",
+          "verdict": "best",
+          "outcome": "A controlled CPU scheduling test is prepared",
+          "explain": "The ready-time spikes coincide with batch start, while the recorded memory counters and absent limit weaken those alternatives. Testing a smaller, demand-based allocation measures whether the VM shape contributes to contention without treating the 55 percent cluster average as decisive."
+        }
+      ]
+    },
+    "policy-ticket": {
+      "prompt": "A separate dashboard VM has low CPU ready time and zero memory reclamation, but its effective CPU limit is 2 GHz. The change record contains no approved reason for the cap. What should the administrator do next?",
+      "choices": [
+        {
+          "label": "Trace the 2 GHz limit to its owner and change record, then adjust or remove it through an approved change if it is unintended and measure the result.",
+          "verdict": "best",
+          "outcome": "The policy is reviewed at the layer that can explain it",
+          "explain": "This case has low ready time and no memory pressure, but a concrete CPU cap with no recorded justification. Checking ownership prevents silently undoing an intentional control; an approved adjustment directly tests the throttling explanation."
+        },
+        {
+          "label": "Increase shares so the VM outranks batch workers and leave the 2 GHz ceiling in place.",
+          "verdict": "avoid",
+          "outcome": "The active hard ceiling remains unexplained",
+          "explain": "Shares affect relative access during contention. They do not remove a configured ceiling that can throttle the VM even when spare CPU exists. Confirm the limit's ownership and intent before changing policy."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::exam-lens Exam focus
 - Differentiate reservations, limits, and shares, especially how limits behave when a host is idle.
 - Explain why CPU ready time increases on oversized VMs even when average utilization looks modest.
 - Identify the roles of vSphere DRS, vSphere HA, admission control, vMotion, and EVC in maintaining resilient clusters.
 - Recognize memory reclamation order and why swapping causes severe latency compared with ballooning.
 - Choose the correct affinity or anti-affinity rule type for redundancy versus licensing scenarios.
+:::
 
 ## Summary
 
