@@ -1,14 +1,42 @@
 ---
-exam: github-foundations
-lang: ko
 id: ghf-l-018
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-4.2
+lang: ko
 title: Copilot 지원, 에이전트 및 모델 선택 구분
 summary: 생성된 변경 사항에 대한 사람의 검토를 유지하면서 코드 제안, 채팅 모드, 자율 에이전트 작업 및 모델 선택을 비교합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/using-github-copilot/copilot-chat/asking-github-copilot-questions-in-your-ide
+  title: Asking GitHub Copilot questions in your IDE
+  checked: '2026-12-13'
+  expect:
+  - give you code suggestions, explain code, generate unit tests
+- url: https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-agent-mode
+  title: Using agent mode in your IDE
+  checked: '2026-12-13'
+  expect:
+  - Give Copilot a task and let it work autonomously
+- url: https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/chat-with-copilot/change-the-chat-model
+  title: Changing the AI model for GitHub Copilot Chat
+  checked: '2026-12-13'
+  expect:
+  - Changing the AI model for GitHub Copilot Chat
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 개발팀이 고객이 보고한 날짜 파싱 결함에 대한 패치를 준비하고 있습니다. 한 개발자는 기존 함수에 대한 설명을 요청하고, 테스트 후보를 원하며, 여러 파일에 걸친 변경을 구현하는 데 도움을 받아야 합니다. 팀은 둘 이상의 Copilot 모델도 사용할 수 있으며, 언제 모델을 바꿀지와 결과물을 어떻게 검토할지 결정해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -54,22 +82,26 @@ Copilot의 출력은 제안된 기여로 취급하세요. 변경된 파일, 생�
 
 에이전트가 작업을 마치면 diff를 살펴보세요. 의도한 파일만 변경했는지, 테스트가 요구 사항을 반영하는지, 자격 증명이나 무관한 생성 파일이 나타나지 않았는지 확인하세요. 에이전트가 실행한 각 명령을 검토하고 신뢰할 수 있는 프로젝트 환경에서 표준 테스트 및 정적 분석 명령을 다시 실행하세요. 다른 지원 모델이 필요하다면 모델 선택기를 사용하고 검토를 반복하세요. 테스트 스위트 통과는 테스트한 사례에 대한 증거일 뿐, 전체적으로 올바르다는 보장은 아닙니다.
 
-## 흔한 문제
+:::predict assistant가 세 파일을 바꾸는 변경을 제안하고 테스트 통과를 보고합니다. 한 파일은 요청 범위 밖의 접근 규칙을 변경합니다. 병합 전에 reviewer는 무엇을 해야 합니까?
+전체 diff를 살펴보고 관련 없는 변경을 제거하거나 정당화하며 최종 revision에서 관련 테스트를 확인합니다. 다른 model을 선택해도 접근 변경이 이 pull request에 속한다는 사실은 입증되지 않습니다.
+:::
 
+:::warning 흔한 문제
 - 그럴듯한 제안을 검증된 코드로 취급합니다. 프로젝트에서 확인하고 관련 검증을 실행하세요.
 - 모호한 목표에 Agent 모드를 사용합니다. 도구에 작업을 맡기기 전에 범위, 기대 동작 및 경계를 정하세요.
 - Plan 모드를 구현과 혼동합니다. 계획은 단계를 설명하며, 검토와 실행은 별도의 결정입니다.
 - 모델 선택이 접근 권한을 변경한다고 가정합니다. 모델 선택은 저장소 권한이나 조직 정책을 대체하지 않습니다.
 - 에이전트의 요약만 검토합니다. 작업 공간에 영향을 준 전체 diff와 명령을 살펴보세요.
 - 정책을 검토하지 않고 민감한 소스 코드나 고객 정보를 공유합니다. 승인된 클라이언트와 데이터 처리 규칙만 사용하세요.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 제안, 설명, 테스트 및 수정 사항 등 일반적인 Copilot 코드 지원을 알아봅니다.
 - 목적에 따라 Ask, Agent 및 Plan 모드를 구분합니다.
 - Agent 모드를 파일을 편집하고 명령을 실행할 수 있는 도구 사용 자율 작업으로 파악합니다.
 - 모델 선택은 클라이언트 및 정책에 따라 사용 가능한 채팅 모델 중 선택하는 것임을 이해합니다.
 - 개발 과정에서 사람의 검토와 테스트를 유지합니다.
+:::
 
 ## 요약
 

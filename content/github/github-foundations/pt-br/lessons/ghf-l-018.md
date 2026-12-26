@@ -1,15 +1,43 @@
 ---
-exam: github-foundations
-lang: pt-br
 id: ghf-l-018
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-4.2
+lang: pt-br
 title: Diferencie a assistência do Copilot, os agentes e a escolha do modelo
-summary: Compare sugestões de código, modos de chat, tarefas autônomas de agente e seleção de modelo, mantendo a revisão humana
-  das alterações geradas.
+summary: Compare sugestões de código, modos de chat, tarefas autônomas de agente e seleção de modelo, mantendo a revisão humana das alterações
+  geradas.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/using-github-copilot/copilot-chat/asking-github-copilot-questions-in-your-ide
+  title: Asking GitHub Copilot questions in your IDE
+  checked: '2026-12-13'
+  expect:
+  - give you code suggestions, explain code, generate unit tests
+- url: https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-agent-mode
+  title: Using agent mode in your IDE
+  checked: '2026-12-13'
+  expect:
+  - Give Copilot a task and let it work autonomously
+- url: https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/chat-with-copilot/change-the-chat-model
+  title: Changing the AI model for GitHub Copilot Chat
+  checked: '2026-12-13'
+  expect:
+  - Changing the AI model for GitHub Copilot Chat
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe de desenvolvimento está preparando um patch para corrigir um defeito de análise de datas relatado por um cliente. Uma pessoa desenvolvedora pede uma explicação da função existente, quer testes candidatos e, em seguida, precisa de ajuda para implementar uma alteração em vários arquivos. A equipe também tem acesso a mais de um modelo do Copilot e precisa decidir quando trocar de modelo e como revisar o trabalho resultante.
+:::
 
 ## O que você precisa saber
 
@@ -55,22 +83,26 @@ Se o defeito envolver um analisador, um auxiliar de validação e testes, use o 
 
 Quando o agente terminar, inspecione o diff. Confirme se ele alterou apenas os arquivos pretendidos, se os testes refletem o requisito e se não apareceram credenciais ou arquivos gerados sem relação com a tarefa. Revise cada comando executado pelo agente e execute novamente os comandos padrão de teste e análise estática no ambiente confiável do projeto. Se o código precisar de outro modelo compatível, use o seletor de modelo e repita a revisão. Uma suíte de testes aprovada é uma evidência sobre os casos testados, não uma garantia de correção geral.
 
-## Armadilhas comuns
+:::predict Um assistente propõe uma alteração em três arquivos e informa que os testes passaram. Um arquivo muda regras de acesso fora do escopo solicitado. O que o revisor deve fazer antes da mesclagem?
+Examine o diff completo, remova ou justifique a alteração sem relação e verifique os testes pertinentes na revisão final. Escolher outro modelo não demonstraria que a alteração de acesso pertence a este pull request.
+:::
 
+:::warning Armadilhas comuns
 - Tratar uma sugestão plausível como código verificado. Confira-a no projeto e execute a validação relevante.
 - Usar o modo Agent para um objetivo vago. Defina o escopo, o comportamento esperado e os limites antes de delegar a tarefa à ferramenta.
 - Confundir o modo Plan com a implementação. Um plano descreve etapas; revisão e execução são decisões separadas.
 - Presumir que a escolha do modelo altera os direitos de acesso. A seleção de modelo não substitui as permissões do repositório nem as políticas da organização.
 - Revisar apenas o resumo do agente. Inspecione o diff completo e os comandos que afetaram o espaço de trabalho.
 - Compartilhar código-fonte confidencial ou informações de clientes sem verificar as políticas. Use apenas clientes aprovados e siga as regras de tratamento de dados.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Reconheça formas comuns de assistência de código do Copilot, como sugestões, explicações, testes e correções.
 - Diferencie os modos Ask, Agent e Plan pela finalidade.
 - Identifique o modo Agent como trabalho autônomo que usa ferramentas, pode editar arquivos e executar comandos.
 - Entenda a seleção de modelo como uma escolha entre modelos de chat disponíveis, sujeita ao cliente e às políticas.
 - Mantenha a revisão humana e os testes no processo de desenvolvimento.
+:::
 
 ## Resumo
 

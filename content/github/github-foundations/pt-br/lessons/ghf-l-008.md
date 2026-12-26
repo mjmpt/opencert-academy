@@ -1,15 +1,43 @@
 ---
-exam: github-foundations
-lang: pt-br
 id: ghf-l-008
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-2.1
+lang: pt-br
 title: Dê funções operacionais distintas aos arquivos do repositório
-summary: Use os arquivos README, LICENSE, CONTRIBUTING, CODEOWNERS e SECURITY para explicar um projeto, definir expectativas,
-  direcionar revisões e relatar vulnerabilidades.
+summary: Use os arquivos README, LICENSE, CONTRIBUTING, CODEOWNERS e SECURITY para explicar um projeto, definir expectativas, direcionar revisões
+  e relatar vulnerabilidades.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes
+  title: About files and directories in a repository
+  checked: '2026-12-13'
+  expect:
+  - A README is often the first item a visitor will see when visiting your repository
+- url: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+  title: About code owners
+  checked: '2026-12-13'
+  expect:
+  - Code owners are automatically requested for review when someone opens a pull request
+- url: https://docs.github.com/en/code-security/getting-started/adding-a-security-policy-to-your-repository
+  title: Adding a security policy to your repository
+  checked: '2026-12-13'
+  expect:
+  - You can give instructions for how to report a security vulnerability in your project
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma cooperativa de software está preparando um repositório público para uma ferramenta interna que poderá aceitar contribuições externas no futuro. Novos usuários conseguem encontrar o código-fonte, mas não sabem como instalá-la, quais permissões a licença concede, onde relatar vulnerabilidades ou qual equipe revisa uma alteração. A pessoa responsável pela manutenção precisa de um pequeno conjunto de arquivos no repositório que responda a essas perguntas no lugar que os colaboradores já consultam.
+:::
 
 ## O que você precisa saber
 
@@ -58,20 +86,70 @@ Essa configuração oferece a diferentes leitores uma ação inicial útil. Uma 
 
 Revise os arquivos quando houver mudanças de responsabilidade, versões importantes e alterações de processo. Por exemplo, quando um repositório migra para um monorepo, padrões antigos de CODEOWNERS podem deixar silenciosamente de corresponder aos caminhos desejados. Quando um projeto muda as ferramentas de teste, atualize o comando das orientações para colaboradores. Se o canal de resposta mudar, atualize SECURITY.md antes de remover o canal antigo. Cada arquivo deve descrever um processo que alguém possa realmente seguir hoje.
 
-## Erros comuns
+:::predict Um colaborador precisa de instruções de compilação, do processo de revisão do projeto e de um canal privado para relatar uma possível vulnerabilidade. Onde deve procurar primeiro em cada caso?
+Comece pelo README para a configuração, por CONTRIBUTING para o processo de contribuição e por SECURITY para o canal de relato. Siga o procedimento de divulgação do projeto antes de compartilhar detalhes sensíveis.
+:::
 
+```oca-lab
+{
+  "id": "ghf-008-review",
+  "type": "branch",
+  "title": "Encaminhar uma alteração de documentação",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "O guia de configuração funciona, mas novos colaboradores não encontram instruções para propor alterações. Onde a equipe deve colocar o processo?",
+      "choices": [
+        {
+          "label": "Acrescente o processo a LICENSE.",
+          "verdict": "avoid",
+          "outcome": "As instruções ficam escondidas entre termos legais.",
+          "explain": "Termos de licença e procedimentos de contribuição respondem a perguntas diferentes."
+        },
+        {
+          "label": "Descreva o processo em CONTRIBUTING e crie um link para ele no README.",
+          "verdict": "best",
+          "outcome": "Colaboradores conseguem encontrar o processo a partir da visão geral do projeto.",
+          "explain": "A visão geral direciona os leitores às instruções detalhadas de contribuição.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A equipe de documentação quer encaminhar pedidos de revisão por caminho de arquivo. Qual arquivo o mantenedor deve consultar?",
+      "choices": [
+        {
+          "label": "Verifique em CODEOWNERS um caminho correspondente e a equipe pretendida.",
+          "verdict": "best",
+          "outcome": "O mantenedor consegue verificar a regra de encaminhamento da revisão.",
+          "explain": "Padrões de propriedade associam arquivos a revisores. A aprovação obrigatória depende das regras aplicáveis ao repositório."
+        },
+        {
+          "label": "Liste os revisores somente no exemplo de configuração.",
+          "verdict": "avoid",
+          "outcome": "Os nomes ficam visíveis, mas não existe uma regra por caminho.",
+          "explain": "Um exemplo em prosa não configura o encaminhamento de revisões."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Erros comuns
 - **Tratar a visibilidade pública como uma licença.** Publique uma licença explícita quando a reutilização for permitida.
 - **Colocar todos os detalhes de configuração no README.** Mantenha a apresentação útil e inclua links para guias técnicos atualizados.
 - **Presumir que CODEOWNERS exige aprovação por conta própria.** Configure as proteções de revisão do repositório para exigir aprovações.
 - **Publicar uma política de segurança sem um canal monitorado.** Verifique se o canal privado de relato chega a uma equipe responsável.
 - **Copiar instruções de contribuição de outro projeto.** Valide os comandos e as expectativas com base no fluxo de trabalho real deste repositório.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Diferencie o público e a finalidade de README, LICENSE, CONTRIBUTING, CODEOWNERS e SECURITY.
 - Reconheça que CODEOWNERS direciona solicitações de revisão, enquanto as configurações do repositório controlam as aprovações obrigatórias.
 - Identifique por que a visibilidade pública não concede direitos de reutilização sem termos de licença.
 - Associe as orientações para relatar vulnerabilidades a SECURITY.md, em vez de a um processo geral de contribuição.
+:::
 
 ## Resumo
 

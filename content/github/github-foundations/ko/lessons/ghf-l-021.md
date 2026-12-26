@@ -1,14 +1,39 @@
 ---
-exam: github-foundations
-lang: ko
 id: ghf-l-021
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-4.5
+lang: ko
 title: 가벼운 저장소 편집에 github.dev 사용
 summary: 브라우저 편집기와 Codespaces를 비교하여 가벼운 파일 편집에 원격 컴퓨팅이 필요하지 않은 경우를 판단합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/codespaces/the-githubdev-web-based-editor
+  title: Using VS Code for the Web from GitHub (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - The editor doesn’t clone the repository
+  - The editor doesn’t clone the repository
+- url: https://docs.github.com/en/codespaces/about-codespaces/what-are-codespaces
+  title: What are GitHub Codespaces? (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - connect to your codespaces from your browser
+  - A codespace is a development environment that's hosted in the cloud
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 릴리스 관리자가 태블릿에서 풀 리퀘스트를 검토하다가 배포 안내서의 오타를 발견합니다. 수정은 짧은 Markdown 편집이며 빌드나 테스트를 실행할 필요가 없습니다. 관리자는 브라우저에서 변경 사항을 준비하려 하지만, 실제 개발 작업에는 언제 이 편집기가 충분하지 않은지 알아야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -62,20 +87,30 @@ GitHub Codespaces는 개발 컨테이너가 있는 가상 머신에서 클라우
 
 실용적인 판단 체크리스트에서는 다음을 확인합니다. 코드를 실행하거나, 터미널을 사용하거나, 네이티브 확장 기능을 설치하거나, 프로세스를 디버그해야 하나요? 그렇다면 Codespaces 또는 로컬 개발 환경을 선택하세요. 검사나 작은 편집이 작업이라면 github.dev로 대개 충분합니다. 그런 다음 작업을 커밋하고 검토했는지 확인하세요. 이렇게 하면 편집기의 편리함과 변경 제어를 구분할 수 있습니다.
 
-## 흔한 문제
+### 작동 진단: 작업에 맞는 편집기 경계 선택하기
 
+release 담당자의 tablet 작업은 build가 필요 없는 작은 Markdown 수정입니다. github.dev는 이처럼 가벼운 browser 편집에 적합합니다. 같은 변경에 테스트 모음 실행, 로컬 database 검사, runtime toolchain 사용이 필요하다면 browser 편집기만으로는 프로젝트 전체 개발 environment를 제공하지 않습니다. 저장했다고 검증까지 끝난 것으로 여기지 말고 codespace나 지원되는 다른 로컬 workflow로 옮겨 작업합니다.
+
+commit 전에 수정 파일을 확인하고 diff를 검토합니다. 작은 변경이어도 repository의 branch 및 pull request 절차를 따릅니다. browser 편집은 설정 부담을 줄이지만 review, check, repository 권한을 우회하지는 않습니다. 팀 안내에서는 편집의 편리함과 컴퓨팅 요구를 명확히 구분합니다.
+
+:::predict 증거: tablet을 사용하는 담당자가 배포 안내서의 오타 하나를 고쳐야 합니다. build나 테스트는 필요 없습니다. 두 번째 ticket은 같은 담당자에게 repository의 명령줄 통합 테스트 모음을 실행하라고 요청합니다. 각 작업에 어떤 편집기 경계가 적절합니까?
+가벼운 browser 편집만 필요한 작은 Markdown 수정에는 github.dev를 사용합니다. 프로젝트 runtime과 명령 실행이 필요한 통합 테스트 모음에는 codespace나 다른 지원 개발 environment를 사용합니다. repository 정책에 맞게 각 변경을 검토하고 검증합니다.
+:::
+
+:::warning 흔한 문제
 - 터미널이 필요한 작업에 github.dev를 선택합니다. 실행이 필요한 작업에는 Codespaces 또는 로컬 환경을 사용하세요.
 - 브라우저 편집 내용이 자동으로 커밋된다고 생각합니다. diff를 검토하고 커밋하세요.
 - 커밋하기 전에 탭을 닫습니다. 브라우저 로컬 저장소는 저장된 저장소 커밋을 대신할 수 없습니다.
 - 모든 데스크톱 확장 기능이 브라우저에서도 작동할 것으로 기대합니다. 확장 기능이 웹 실행을 지원하는지 확인하세요.
 - Codespace를 편집기로만 여깁니다. Codespace는 원격 컴퓨팅과 터미널도 제공합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 가벼운 편집과 저장소 탐색에는 github.dev를 선택합니다.
 - 작업에 터미널, 컴퓨팅, 빌드, 실행 또는 디버깅이 필요하면 Codespaces를 선택합니다.
 - 브라우저 작업은 커밋될 때까지 로컬에 저장된다는 점을 파악합니다.
 - 시작 속도와 확장 기능 지원을 Codespaces에서 사용할 수 있는 컴퓨팅 리소스와 비교합니다.
+:::
 
 ## 요약
 

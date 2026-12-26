@@ -29,9 +29,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software operations team wants a code scanning integration from GitHub Marketplace. The security lead asks which repositories it can reach and who approves the installation. The team must understand Marketplace as a way to discover tools and the installation flow as an access decision.
+:::
 
 ## What you need to know
 
@@ -85,18 +85,22 @@ A personal installation is not interchangeable with an organization installation
 
 For an OAuth app, the authorization step grants the app the ability to act on behalf of the user within requested scopes. An app may be installed without authorization, and it may be authorized without being installed. Keep the distinction clear when investigating an integration request. Ask which resources the integration needs and whether it is operating as an installation or as a user. This prevents a team from treating every Marketplace setup screen as the same permission model.
 
-## Common pitfalls
+:::predict Evidence: a proposed pull request assistant needs to read code and write review comments, but its listing also requests organization member and repository administration access with no stated product need. The pilot covers three repositories. What is the sound installation decision?
+Answer: pause to verify the publisher and request a specific justification or narrower permission configuration, then scope an approved installation to the three pilot repositories if supported. Do not equate Marketplace presence with a security certification.
+:::
 
+:::warning Common pitfalls
 - **Assuming a listing guarantees safety.** Review publisher and permissions before installation.
 - **Granting every repository by default.** Scope access to the task where possible.
 - **Confusing install with user authorization.** Review each access step separately.
 - **Leaving an integration ownerless.** Assign a team and review date.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify Marketplace as a catalog for GitHub Apps and Actions.
 - Distinguish app installation from authorization.
 - Assess repository scope and requested permissions.
+:::
 
 ## Summary
 

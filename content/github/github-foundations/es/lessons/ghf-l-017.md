@@ -1,15 +1,38 @@
 ---
-exam: github-foundations
-lang: es
 id: ghf-l-017
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-4.1
+lang: es
 title: Automatice el trabajo del repositorio con GitHub Actions
-summary: Comprenda los flujos de trabajo, los eventos, los trabajos, los ejecutores y las acciones para que las comprobaciones
-  rutinarias se ejecuten en el momento adecuado del ciclo de vida de un repositorio.
+summary: Comprenda los flujos de trabajo, los eventos, los trabajos, los ejecutores y las acciones para que las comprobaciones rutinarias se ejecuten
+  en el momento adecuado del ciclo de vida de un repositorio.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/get-started/understand-github-actions
+  title: Understanding GitHub Actions
+  checked: '2026-12-13'
+  expect:
+  - automate your build, test, and deployment pipeline
+- url: https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows
+  title: Events that trigger workflows
+  checked: '2026-12-13'
+  expect:
+  - specific activity on GitHub happens
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un equipo de software financiero tiene una solicitud de incorporación de cambios que modifica un servicio de conciliación de pagos. Actualmente, los revisores piden al autor que ejecute manualmente las comprobaciones de formato y las pruebas unitarias, y de vez en cuando se incorpora un cambio sin ninguna de las dos comprobaciones. El equipo quiere un flujo de trabajo repetible que se ejecute en las solicitudes de incorporación de cambios y muestre un resultado visible antes de la fusión.
+:::
 
 ## Lo que necesita saber
 
@@ -64,22 +87,26 @@ Un flujo de trabajo de implementación separado podría escuchar los envíos a `
 
 Al depurar una ejecución fallida, inspeccione el evento y el paso que falló antes de cambiar el flujo de trabajo. Un fallo en una prueba puede indicar que el código es incorrecto, mientras que un fallo de configuración puede señalar que falta una herramienta o que no está disponible una dependencia. Es posible que un trabajo omitido esté siguiendo exactamente una condición o dependencia tal como está escrita. Compruebe el resumen de la ejecución, el grafo de trabajos y la salida del paso; después, reproduzca el fallo específico en una rama segura. Evite volver a ejecutar un trabajo de implementación solo para quitar un indicador rojo hasta que comprenda si realizó cambios antes de fallar. En un flujo de trabajo que procesa solicitudes de incorporación de cambios y envíos, rastree qué contexto de evento está presente y si coinciden los filtros de rama. Los flujos de trabajo pequeños y explícitos son más fáciles de analizar para los revisores que un único archivo grande con muchas condiciones indirectas. Documente qué valida una comprobación obligatoria para que los revisores sepan qué demuestra y qué no demuestra un resultado satisfactorio.
 
-## Errores comunes
+:::predict Un workflow debe comprobar cambios propuestos, pero su único event configurado es una ejecución programada. El job tiene éxito cada noche. ¿Por qué no se ejecuta al abrir una pull request?
+La programación configurada no suscribe el workflow a la actividad de pull request. Revisa la declaración de event y los filtros pertinentes; después confirma que una pull request que cumpla las condiciones inicia el job previsto.
+:::
 
+:::warning Errores comunes
 - Ejecutar la implementación en cada solicitud de incorporación de cambios. Restrinja la implementación a un evento y una rama de confianza, y use protecciones de entorno cuando sea necesario.
 - Confundir un flujo de trabajo con una acción. El flujo de trabajo coordina los trabajos; las acciones realizan tareas reutilizables dentro de los pasos.
 - Suponer que los trabajos comparten un sistema de archivos. Los trabajos son unidades de ejecución independientes, salvo que se utilicen artefactos u otros mecanismos de transferencia.
 - Dejar un resultado de pruebas como meramente informativo cuando la seguridad de la fusión depende de él. Configure comprobaciones de estado obligatorias en las reglas del repositorio.
 - Otorgar permisos amplios de escritura a todos los flujos de trabajo. Conceda únicamente los permisos que necesita cada trabajo.
 - Tratar un ejecutor autohospedado como si no necesitara mantenimiento. Aplíquele parches, aísle los trabajos y controle qué código no confiable puede ejecutarse allí.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Identifique los flujos de trabajo como procesos de automatización definidos en YAML.
 - Relacione los desencadenadores con actividades del repositorio, horarios o eventos externos.
 - Distinga entre trabajos, pasos, ejecutores y acciones reutilizables.
 - Explique cómo las comprobaciones de CI pueden respaldar la revisión de solicitudes de incorporación de cambios y las reglas de rama.
 - Reconozca por qué los desencadenadores de implementación, los secretos y los permisos requieren controles más estrictos.
+:::
 
 ## Resumen
 

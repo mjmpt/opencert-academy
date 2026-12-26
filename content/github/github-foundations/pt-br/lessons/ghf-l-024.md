@@ -1,15 +1,40 @@
 ---
-exam: github-foundations
-lang: pt-br
 id: ghf-l-024
+exam: github-foundations
+objective_ids:
+- ghf-5.3
+lang: pt-br
 title: Reutilize respostas cuidadosas e atribua responsabilidades com clareza
-summary: Use respostas salvas para manter uma comunicação consistente e responsáveis atribuídos para deixar clara a responsabilidade
-  em issues e pull requests.
+summary: Use respostas salvas para manter uma comunicação consistente e responsáveis atribuídos para deixar clara a responsabilidade em issues
+  e pull requests.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/get-started/writing-on-github/working-with-saved-replies/about-saved-replies
+  title: About saved replies (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - reusable response to issues and pull requests
+  - maximum of 100 saved replies
+- url: https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/assigning-issues-and-pull-requests-to-other-github-users
+  title: Assigning issues and pull requests (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Assignees clarify who is working
+  - up to 10 assignees
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Skills measured as of January 2026
 ---
 
-## Cenário
-
+:::brief Cenário
 A equipe de plataforma de uma organização sem fins lucrativos recebe relatos recorrentes sobre documentação inacessível e links quebrados. Os mantenedores perdem tempo digitando novamente o mesmo pedido de etapas para reproduzir o problema, enquanto várias issues não têm um responsável visível. A equipe quer enviar primeiras respostas consistentes e deixar as responsabilidades claras, mantendo a revisão humana de cada relato.
+:::
 
 ## O que você precisa saber
 
@@ -65,21 +90,78 @@ Em um projeto, a pessoa coordenadora pode exibir o campo Assignees em uma tabela
 
 A equipe revisa periodicamente as respostas salvas e as práticas de atribuição. Remova instruções obsoletas, atualize links que mudaram e confirme que o texto ainda reflete o processo atual para relatar problemas. Durante a triagem, verifique se as issues ativas têm uma pessoa responsável e se as issues resolvidas já não aparecem como responsabilidade ativa. Esses pequenos hábitos mantêm os atalhos úteis, em vez de criarem registros enganosos.
 
-## Erros comuns
+### Diagnóstico trabalhado: usar uma resposta reutilizável para solicitar evidências
 
+Uma resposta salva é selecionada e publicada por um mantenedor; ela não decide automaticamente sobre um relato. Para relatos recorrentes de acessibilidade e links quebrados, solicite em linguagem neutra a página afetada, o navegador, as etapas de reprodução e o resultado esperado. Depois acrescente uma frase específica ao relato para que a pessoa saiba qual detalhe está faltando. Não classifique o relato como inválido antes de lê-lo nem prometa um prazo de resposta que talvez não se aplique a todos os repositórios.
+
+A atribuição é uma transferência de responsabilidade separada. Escolha uma pessoa responsável principal com contexto e disponibilidade para investigar e use revisores ou processos da equipe para as obrigações de aprovação. Uma pessoa atribuída não aprova automaticamente uma alteração. Se o projeto agrupar itens por responsável, mantenha a atribuição atualizada quando o trabalho mudar para que a visualização continue útil.
+
+:::predict Evidência: um relato diz apenas “a documentação está quebrada”, e o mantenedor tem uma resposta salva que solicita a página, o navegador, as etapas e o resultado esperado. A issue também não tem responsável. Qual é a resposta e a transferência apropriadas?
+Use a resposta salva como rascunho, adapte-a ao relato e solicite os detalhes de reprodução ausentes sem declarar que o relato é inválido. Atribua uma pessoa responsável principal adequada para coordenar o acompanhamento. Mantenha as obrigações de revisão e aprovação separadas da atribuição.
+:::
+
+```oca-lab
+{
+  "id": "ghf-024-saved-reply-and-owner",
+  "type": "branch",
+  "title": "Usar uma resposta salva e atribuir um acompanhamento claro",
+  "prompt": "Issue sintética: uma pessoa relata “a documentação está quebrada” sem indicar página, navegador, etapas de reprodução ou resultado esperado. A issue não tem responsável. O mantenedor tem uma resposta salva neutra que solicita esses detalhes. Escolha a resposta e depois a etapa de atribuição.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Como o mantenedor deve usar a resposta salva?",
+      "choices": [
+        {
+          "label": "Publique-a sem alterações e marque o relato como inválido antes de ler mais.",
+          "verdict": "avoid",
+          "outcome": "Uma resposta salva é um texto reutilizável, não uma decisão automática sobre a validade do relato.",
+          "explain": "Adapte o comentário ao relato específico."
+        },
+        {
+          "label": "Use-a como rascunho, adapte-a e solicite as evidências ausentes de forma neutra.",
+          "verdict": "best",
+          "outcome": "Isso mantém a consistência e responde ao caso real da pessoa que relatou.",
+          "explain": "Um mantenedor escolhe e pode editar uma resposta salva.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "O que deve acontecer com a responsabilidade?",
+      "choices": [
+        {
+          "label": "Atribua todas as pessoas que poderiam contribuir e trate a atribuição como aprovação.",
+          "verdict": "avoid",
+          "outcome": "Muitas pessoas atribuídas podem ocultar a responsabilidade, e a atribuição não equivale a aprovação.",
+          "explain": "Use revisores e o processo da equipe para as obrigações de revisão."
+        },
+        {
+          "label": "Atribua uma pessoa principal adequada para coordenar a investigação e mantenha as obrigações de aprovação separadas.",
+          "verdict": "best",
+          "outcome": "Uma atribuição torna a responsabilidade visível sem alegar autoridade para aprovar.",
+          "explain": "Escolha alguém com contexto e disponibilidade."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Erros comuns
 - **Publicar uma resposta salva sem ler o relato.** Edite o texto para solicitar apenas as informações que faltam e abordar a issue específica.
 - **Tratar uma resposta salva como uma decisão automática.** Uma pessoa a seleciona e publica, então ela não deve sugerir uma decisão que ainda não foi tomada.
 - **Solicitar credenciais às pessoas que fazem relatos.** Peça detalhes que permitam reproduzir o problema e mantenha segredos e informações privadas da conta fora dos comentários.
 - **Atribuir alguém como substituto da aprovação.** Responsáveis atribuídos indicam quem é responsável pelo trabalho; revisão e aprovação seguem processos próprios.
 - **Adicionar todos os possíveis colaboradores como responsáveis atribuídos.** Mantenha a responsabilidade clara e siga as convenções da equipe para trabalhos compartilhados.
 - **Manter uma pessoa inativa como responsável por uma issue.** Atualize a atribuição quando a responsabilidade mudar, para que as visualizações do projeto continuem úteis.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Explique como as respostas salvas reduzem a digitação repetitiva e continuam sendo comentários editáveis.
 - Reconheça que as respostas salvas pertencem à conta da pessoa usuária e podem ser reutilizadas em diferentes repositórios.
 - Identifique a atribuição como uma forma de esclarecer quem está trabalhando em uma issue ou pull request.
 - Diferencie responsabilidade de aprovação de revisão e de garantia de progresso.
+:::
 
 ## Resumo
 

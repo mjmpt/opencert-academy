@@ -35,9 +35,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A development team is preparing a patch for a customer-reported date parsing defect. A developer asks for an explanation of the existing function, wants candidate tests, and then needs help implementing a multi-file change. The team also has access to more than one Copilot model and must decide when to change the model and how to review the resulting work.
+:::
 
 ## What you need to know
 
@@ -83,22 +83,26 @@ If the defect crosses a parser, validation helper, and tests, use Plan mode to r
 
 After the agent finishes, inspect the diff. Confirm that it changed only intended files, that tests reflect the requirement, and that no credentials or unrelated generated files appeared. Review each command the agent ran and rerun the standard test and static analysis commands in the trusted project environment. If the code needs a different supported model, use the model selector and repeat the review. A passing test suite is evidence about tested cases, not a guarantee of overall correctness.
 
-## Common pitfalls
+:::predict An assistant proposes a change across three files and reports that tests passed. One file changes access rules outside the requested task. What should the reviewer do before merging?
+Inspect the full diff, remove or justify the unrelated change and verify the relevant tests on the final revision. Selecting a different model would not establish that the access change belongs in this pull request.
+:::
 
+:::warning Common pitfalls
 - Treating a plausible suggestion as verified code. Check it in the project and run relevant validation.
 - Using Agent mode for a vague goal. Define scope, expected behavior, and boundaries before delegating the task to the tool.
 - Confusing Plan mode with implementation. A plan describes steps; review and execution are separate decisions.
 - Assuming model choice changes access rights. Model selection does not replace repository permissions or organization policies.
 - Reviewing only an agent's summary. Inspect the complete diff and commands that affected the workspace.
 - Sharing sensitive source or customer information without policy review. Use only approved clients and data handling rules.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recognize common Copilot code assistance such as suggestions, explanations, tests, and fixes.
 - Distinguish Ask, Agent, and Plan modes by their purpose.
 - Identify Agent mode as tool-using autonomous work that can edit files and run commands.
 - Understand model selection as choice among available chat models, subject to client and policy.
 - Keep human review and testing in the development process.
+:::
 
 ## Summary
 

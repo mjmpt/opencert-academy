@@ -1,15 +1,45 @@
 ---
-exam: github-foundations
-lang: pt-br
 id: ghf-l-009
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-2.2
+lang: pt-br
 title: Crie repositórios com uma estrutura inicial padronizada
-summary: Escolha as configurações de propriedade, visibilidade, inicialização e modelo do repositório para oferecer a um novo
-  projeto um ponto de partida fácil de manter.
+summary: Escolha as configurações de propriedade, visibilidade, inicialização e modelo do repositório para oferecer a um novo projeto um ponto
+  de partida fácil de manter.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository
+  title: Creating a new repository
+  checked: '2026-12-13'
+  expect:
+  - You can create a new repository on your personal account or any organization where you have sufficient permissions
+  - You can create a new repository on your personal account or any organization where you have sufficient permissions
+- url: https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-template-repository
+  title: Creating a template repository
+  checked: '2026-12-13'
+  expect:
+  - You can make an existing repository a template
+  - Branches created from a template have unrelated histories
+- url: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-branches-in-your-repository
+  title: Managing branches in your repository
+  checked: '2026-12-13'
+  expect:
+  - Whenever you propose a change in Git, you create a new branch
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um grupo de tecnologia sem fins lucrativos lança vários serviços pequenos mantidos por diferentes equipes de voluntários. Atualmente, cada novo repositório tem uma branch padrão diferente, documentação ausente e arquivos iniciais inconsistentes. Os mantenedores querem que novos projetos comecem com a mesma estrutura útil, mantendo o histórico e a propriedade de cada projeto independentes.
+:::
 
 ## O que você precisa saber
 
@@ -54,20 +84,24 @@ No novo projeto dos voluntários, a equipe define sua branch padrão, cria os di
 
 Antes de clicar em Create repository, confirme o proprietário, o nome, a visibilidade, a escolha de modelo ou importação, os arquivos iniciais e, no caso de importação, o algoritmo de hash. Após a criação, verifique a branch padrão, as permissões e as configurações do repositório. Essa breve revisão detecta erros enquanto o repositório ainda está vazio e reduz a chance de expor arquivos ou criar automações para a branch errada.
 
-## Erros comuns
+:::predict Quatro equipes precisam de repositórios independentes com a mesma estrutura inicial de diretórios e o mesmo guia de contribuição. Cada equipe deve reconstruir a estrutura a partir de uma captura de tela?
+Use um repositório de modelo aprovado e revise o proprietário e a visibilidade de cada novo repositório. Confira os arquivos gerados antes de convidar colaboradores. Um ponto de partida compartilhado não elimina as decisões de acesso de cada projeto.
+:::
 
+:::warning Erros comuns
 - **Escolher um modelo para contribuir com um projeto de origem.** Um modelo cria um histórico sem relação com o original; use um fork quando a colaboração com o projeto de origem for pretendida.
 - **Presumir que um modelo sempre copia apenas a branch padrão.** Quem cria o repositório pode optar por incluir todas as branches.
 - **Pré-preencher uma importação com arquivos duplicados.** O histórico existente pode entrar em conflito com arquivos README ou de licença inicializados recentemente.
 - **Alterar a visibilidade do repositório sem revisar o conteúdo.** A visibilidade pública expõe o repositório a qualquer pessoa na internet.
 - **Tratar branches como limites de permissão separados.** As permissões e regras do repositório continuam valendo para todas as branches.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Escolha um modelo para obter uma estrutura inicial reutilizável e um fork para contribuir com um projeto de origem.
 - Explique que repositórios gerados a partir de modelos têm históricos sem relação com o original.
 - Identifique as principais decisões na criação de um repositório: proprietário, nome, visibilidade, inicialização e compatibilidade da importação.
 - Descreva branches como trabalho paralelo e a branch padrão como metadado configurável do repositório.
+:::
 
 ## Resumo
 

@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software team needs to update a deployment check after a failed release. The default branch must remain usable while the change is prepared, reviewed, and tested. The release manager asks the author to show how GitHub Flow provides an isolated work area and a traceable route to merge.
+:::
 
 ## What you need to know
 
@@ -91,22 +91,26 @@ A hospital software team receives a ticket to correct a deployment check. The au
 | Integrate | Merge after approval and required checks | Put accepted work on the default branch |
 | Clean up | Delete the merged branch | Mark the work stream complete |
 
-## Common pitfalls
+:::predict A reviewer approved a pull request yesterday. The author then changed the implementation, and a required check now fails. What should happen before merge?
+Investigate the failing check on the current revision, update the branch and confirm the applicable review and check requirements again. The earlier approval describes a different state of the change.
+:::
 
+:::warning Common pitfalls
 - Committing directly to the default branch while the change is still under review. Work on a branch to isolate the proposal.
 - Combining unrelated changes on one branch. Separate them so a reviewer can reason about each change and delay.
 - Opening a pull request with no summary or issue context. Explain the problem and link the relevant issue.
 - Treating a review comment as a merge approval. Check the repository’s actual review requirements and status checks.
 - Creating a second pull request for each review revision. Update the original branch so the existing pull request reflects the new commit.
 - Keeping stale branches indefinitely after merge. Delete completed branches while retaining pull request history.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe GitHub Flow as a lightweight branch-based workflow.
 - Explain how a branch separates proposed changes from the default branch.
 - Identify the pull request as the request for feedback and review.
 - Track how comments, commits, and checks update a pull request.
 - Recognize merge and branch deletion as the completion and cleanup stages.
+:::
 
 ## Summary
 

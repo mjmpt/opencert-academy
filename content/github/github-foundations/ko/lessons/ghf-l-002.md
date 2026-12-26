@@ -1,14 +1,39 @@
 ---
-exam: github-foundations
-lang: ko
 id: ghf-l-002
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.2
+lang: ko
 title: 팀 워크플로에서 Git과 GitHub 구분하기
 summary: Git을 버전 관리 소프트웨어로, GitHub를 저장소 협업 및 프로젝트 도구를 추가하는 호스팅 플랫폼으로 식별합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/get-started/using-github
+  title: GitHub FAQ
+  checked: '2026-12-13'
+  expect:
+  - You can discuss specific projects and changes
+  - You can discuss specific projects and changes
+- url: https://docs.github.com/en/get-started/using-git/about-git
+  title: About Git (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - GitHub hosts Git repositories
+  - git commit saves the snapshot to the project history
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 소프트웨어 팀이 창고 직원들이 사용하는 내부 재고 관리 도구를 지원합니다. 신입 개발자가 "GitHub에 수정 사항을 커밋했어요"라고 말하지만, 커밋은 개발자의 노트북에만 있고 나머지 팀원은 볼 수 없습니다. 팀 리드는 워크플로의 어느 부분을 Git이 처리하고 어느 부분이 GitHub에 달려 있는지 명확히 해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -62,19 +87,69 @@ git push --set-upstream origin fix/inventory-label
 
 팀 리드는 결과를 간단히 설명할 수 있습니다. Git이 로컬 커밋을 만들고 이력을 관리했습니다. 푸시는 Git을 사용해 해당 커밋을 GitHub로 전송했습니다. 이제 GitHub가 브랜치를 호스팅하며 검토에 사용하는 풀 리퀘스트 인터페이스를 제공합니다. 합의된 검사와 승인이 완료된 후에만 브랜치를 병합할 수 있으며, 배포는 팀의 릴리스 프로세스가 관리하는 별도의 단계입니다.
 
-## 흔히 발생하는 문제
+:::predict 동료는 오프라인 상태인 노트북에서 새 commit을 볼 수 있지만 공유 repository에는 이전 revision이 표시됩니다. 변경 사항은 어디에 기록되었으며 검토를 요청하기 전에 무엇을 확인해야 합니까?
+Git은 commit을 로컬에 기록했습니다. 다시 연결되면 올바른 remote와 branch인지 확인하고 branch를 push한 뒤 GitHub에서 commit을 확인하고 검토를 요청해야 합니다.
+:::
 
+```oca-lab
+{
+  "id": "ghf-002-review",
+  "type": "branch",
+  "title": "누락된 revision 추적하기",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "로컬 기록에 문서 commit이 있지만 팀은 원격 branch에서 찾지 못합니다. 작성자는 무엇을 먼저 확인해야 합니까?",
+      "choices": [
+        {
+          "label": "로컬 branch와 목적지가 팀이 보고 있는 branch와 일치하는지 비교합니다.",
+          "verdict": "best",
+          "outcome": "작성자는 게시되지 않았거나 잘못된 곳으로 보낸 변경인지 확인할 수 있습니다.",
+          "explain": "로컬 Git commit은 공유 branch가 갱신되었다는 증거가 아닙니다.",
+          "next": "second"
+        },
+        {
+          "label": "동료에게 issue 댓글에서 변경 사항을 다시 만들도록 요청합니다.",
+          "verdict": "avoid",
+          "outcome": "repository 기록에는 여전히 해당 revision이 없습니다.",
+          "explain": "issue는 작업을 설명할 수 있지만 기존 commit을 게시할 수는 없습니다."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "작성자가 올바른 branch를 push했습니다. maintainer는 이제 commit을 볼 수 있지만 제안된 변경에 대한 논의를 원합니다. 어떤 조치가 적절합니까?",
+      "choices": [
+        {
+          "label": "commit 메시지만 채팅으로 보냅니다.",
+          "verdict": "avoid",
+          "outcome": "reviewer가 repository에서 함께 비교할 내용이 없습니다.",
+          "explain": "메시지는 변경을 알릴 수 있지만 요청한 검토 절차를 만들지는 않습니다."
+        },
+        {
+          "label": "의도한 base branch를 대상으로 pull request를 엽니다.",
+          "verdict": "best",
+          "outcome": "reviewer는 차이를 살펴보고 논의할 수 있습니다.",
+          "explain": "pull request는 제안 branch의 변경과 검토를 연결합니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔히 발생하는 문제
 - **"Git"과 "GitHub"를 같은 뜻으로 사용합니다.** 로컬 버전 관리 작업인지 호스팅 플랫폼 기능인지 정확히 표현하세요.
 - **로컬 커밋이 온라인에 있다고 가정합니다.** 검토자에게 작업이 준비되었다고 알리기 전에 푸시 상태와 원격 브랜치를 확인하세요.
 - **GitHub가 모든 Git 저장소를 소유한다고 가정합니다.** Git은 다른 호스팅 서비스와 함께 사용하거나 호스팅 서비스 없이 사용할 수 있습니다.
 - **GitHub가 코드를 자동으로 승인하거나 배포한다고 가정합니다.** 검토 요건과 배포 자동화는 설정해야 합니다.
 - **확인되지 않은 원격 저장소로 푸시합니다.** 작업을 게시하기 전에 저장소 URL과 브랜치를 확인하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - Git은 버전 관리 소프트웨어로서 프로젝트 변경 사항을 추적하고 결합한다고 설명합니다.
 - GitHub는 Git 저장소를 호스팅하고 협업 및 프로젝트 도구를 추가한다고 설명합니다.
 - 로컬 커밋, 푸시, GitHub 풀 리퀘스트를 구분합니다.
+:::
 
 ## 요약
 

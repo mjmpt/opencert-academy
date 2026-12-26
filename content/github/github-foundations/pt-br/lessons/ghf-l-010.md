@@ -1,14 +1,37 @@
 ---
-exam: github-foundations
-lang: pt-br
 id: ghf-l-010
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-2.3
+lang: pt-br
 title: Gerenciar arquivos do repositório por meio de uma alteração revisada
 summary: Criar e revisar alterações em arquivos.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/repositories/working-with-files/managing-files/creating-new-files
+  title: Creating new files (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - You can create new files directly on GitHub in any repository you have write access to
+- url: https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository
+  title: Adding a file to a repository (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - You can upload and commit an existing file to a repository
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe regional de operações mantém um repositório para a configuração de sites. Um responsável por um serviço solicita um novo runbook e uma pequena correção em um arquivo de contatos existente antes de uma janela de manutenção programada. Vários operadores podem gravar no repositório, mas a branch padrão é protegida e os revisores precisam de um registro claro do que foi alterado.
+:::
 
 ## O que você precisa saber
 
@@ -63,20 +86,70 @@ Essa sequência evita um erro comum: considerar o envio bem-sucedido de um arqui
 
 Para uma correção de uma linha no README, o editor do navegador pode ser suficiente. Para um lote de arquivos gerados, uma branch local oferece melhor controle do diff e uma validação repetível. Para um artefato binário de lançamento, use a política de artefatos ou LFS do projeto em vez de tratar o repositório de código-fonte como armazenamento de uso geral. Selecione o fluxo de trabalho com base no comportamento do repositório que precisa ser preservado, não apenas no botão mais rápido.
 
-## Armadilhas comuns
+:::predict Um pull request destinado a corrigir um comando de configuração também substitui seis capturas de tela de uma reformulação sem relação. Como a pessoa autora pode facilitar a revisão da correção?
+Separe o trabalho das capturas de tela da correção do comando. Confira a lista de arquivos resultante e o diff, depois peça a um revisor que verifique o comando no diretório documentado.
+:::
 
+```oca-lab
+{
+  "id": "ghf-010-review",
+  "type": "branch",
+  "title": "Revisar uma correção de configuração",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Uma pessoa de suporte tem um guia atualizado pronto no laptop. O repositório exige revisão. Como ela deve propor a alteração?",
+      "choices": [
+        {
+          "label": "Coloque o guia no caminho pretendido em uma branch e abra um pull request.",
+          "verdict": "best",
+          "outcome": "Os revisores podem examinar a revisão proposta.",
+          "explain": "A branch mantém a alteração separada até o fim do processo de revisão.",
+          "next": "second"
+        },
+        {
+          "label": "Envie uma segunda cópia ao lado do guia existente e mantenha os dois links.",
+          "verdict": "avoid",
+          "outcome": "Os leitores ficam com dois procedimentos de configuração concorrentes.",
+          "explain": "Um segundo arquivo não define qual versão deve substituir as instruções antigas."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A alteração proposta mostra um guia excluído e um novo arquivo em outro diretório. A equipe de suporte espera que o link original continue funcionando. O que o revisor deve pedir?",
+      "choices": [
+        {
+          "label": "Aprove apenas com base no novo nome do arquivo.",
+          "verdict": "avoid",
+          "outcome": "O ponto de entrada antigo continua sem teste.",
+          "explain": "O nome do arquivo não confirma que as referências existentes funcionam."
+        },
+        {
+          "label": "Confira o caminho pretendido e teste os links existentes antes de mesclar.",
+          "verdict": "best",
+          "outcome": "A revisão cobre como os leitores chegam ao guia.",
+          "explain": "Mover o arquivo pode quebrar referências recebidas mesmo que o comando esteja correto."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - **Editar diretamente a branch padrão.** Use a branch aprovada e o fluxo de solicitação de pull quando a proteção exigir revisão.
 - **Presumir que o envio pelo navegador aplica atributos do Git.** Use um fluxo local do Git quando terminações de linha ou filtros forem relevantes.
 - **Tratar um limite de tamanho como recomendação de projeto.** Armazene produtos de compilação grandes no sistema de artefatos aprovado.
 - **Enviar um segredo porque há proteção contra envio.** Mantenha segredos fora do controle de versão e use o armazenamento de segredos aprovado.
 - **Ignorar as convenções do repositório.** Consulte as orientações de contribuição, a nomenclatura e a validação antes de adicionar um novo caminho.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Escolher entre criar um arquivo na interface web, enviar um arquivo existente e usar Git.
 - Reconhecer como o acesso, a proteção de branch e os conjuntos de regras afetam as alterações em arquivos.
 - Identificar os limites de tamanho de envio pelo navegador e pela linha de comando.
 - Explicar por que o histórico do repositório e a revisão por solicitação de pull apoiam a colaboração controlada.
+:::
 
 ## Resumo
 

@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software team supports an internal inventory tool used by warehouse staff. A new developer says, "I committed the fix to GitHub," but the commit exists only on the developer's laptop and the rest of the team cannot see it. The team lead needs to clarify which part of the workflow is handled by Git and which part depends on GitHub.
+:::
 
 ## What you need to know
 
@@ -88,19 +88,69 @@ If the commit is already on the remote branch, the issue may simply be that the 
 
 The team lead can explain the result plainly: Git created the local commit and manages its history. The push used Git to transfer that commit to GitHub. GitHub now hosts the branch and supplies the pull request interface used for review. Only after the agreed checks and approvals can the branch be merged, and deployment is a further step controlled by the team's release process.
 
-## Common pitfalls
+:::predict A colleague can see a new commit on her laptop while offline. The shared repository still shows the previous revision. Where was the change recorded, and what should she check before requesting review?
+Git recorded the commit locally. Once connected, she should check the intended remote and branch, push the branch and verify the commit on GitHub before asking reviewers to inspect it.
+:::
 
+```oca-lab
+{
+  "id": "ghf-002-review",
+  "type": "branch",
+  "title": "Trace a missing revision",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The local history contains a documentation commit. The team cannot find it on the remote branch. What should the author check first?",
+      "choices": [
+        {
+          "label": "Compare the local branch and its destination with the branch the team is viewing.",
+          "verdict": "best",
+          "outcome": "The author can identify an unpublished or misdirected change.",
+          "explain": "A local Git commit does not establish that the shared branch has advanced.",
+          "next": "second"
+        },
+        {
+          "label": "Ask a teammate to recreate the change in an issue comment.",
+          "verdict": "avoid",
+          "outcome": "The repository history still lacks the revision.",
+          "explain": "An issue can describe work but cannot publish an existing commit."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The author pushes the correct branch. A maintainer can now see the commit but wants a discussion tied to the proposed changes. Which action fits?",
+      "choices": [
+        {
+          "label": "Send only the commit message in a chat.",
+          "verdict": "avoid",
+          "outcome": "The reviewer has no shared comparison in the repository.",
+          "explain": "A message can draw attention to a change without creating the requested review."
+        },
+        {
+          "label": "Open a pull request against the intended base branch.",
+          "verdict": "best",
+          "outcome": "Reviewers can inspect the difference and discuss it.",
+          "explain": "The pull request connects the proposed branch changes with their review."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Using "Git" and "GitHub" as synonyms.** Name the local version control action or the hosting-platform feature precisely.
 - **Assuming a local commit is online.** Check push status and the remote branch before telling a reviewer work is ready.
 - **Assuming GitHub owns all Git repositories.** Git is usable with other hosts or without a hosted service.
 - **Assuming GitHub automatically approves or deploys code.** Review requirements and deployment automation must be configured.
 - **Pushing to an unverified remote.** Confirm repository URL and branch before publishing work.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - State that Git tracks and combines project changes as version control software.
 - State that GitHub hosts Git repositories and adds collaboration and project tools.
 - Distinguish a local commit from a push and from a GitHub pull request.
+:::
 
 ## Summary
 

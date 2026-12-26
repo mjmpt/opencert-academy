@@ -1,14 +1,39 @@
 ---
-exam: github-foundations
-lang: ko
 id: ghf-l-033
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-7.3
+lang: ko
 title: 프로젝트를 이끄는 사람과 조직 팔로우하기
 summary: GitHub 사용자와 조직을 팔로우하면 공개 활동을 확인하고 지속적으로 프로젝트를 발견하는 데 어떻게 도움이 되는지 파악합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/get-started/exploring-projects-on-github/following-people
+  title: Following people
+  checked: '2026-12-13'
+  expect:
+  - receive notifications about their activity
+  - public activity on your personal dashboard
+- url: https://docs.github.com/en/get-started/exploring-projects-on-github/following-organizations
+  title: Following organizations
+  checked: '2026-12-13'
+  expect:
+  - public activity on your personal dashboard
+  - currently in public preview
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 지방자치단체 IT 그룹은 오픈 소스 접근성 툴킷과 클라우드 네이티브 로깅 프로젝트를 사용합니다. 직원들은 신뢰하는 메인테이너와 조직의 공개 프로젝트 활동을 부담 없이 확인할 방법이 필요합니다. 또한 업데이트 피드를 공식 지원 채널이나 보안 알림 채널로 오해하지 않으려 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -61,16 +86,66 @@ Security monitoring: approved advisory workflow
 | 리포지토리 알림 | 선택한 리포지토리의 이벤트 | 특정 프로젝트와 관련된 작업 추적 |
 | 내부 종속성 목록 | 팀 소유 기록과 검토 책임자 | 운영 및 보안 관련 의사 결정 관리 |
 
-## 흔한 문제
+:::predict 증거: 엔지니어는 접근성 toolkit maintainer를 팔로우해 dashboard에서 공개 게시물을 봤습니다. 팀은 repository 보안 release에 안정적인 알림이 필요합니다. feed는 무엇을 증명하며 팀은 알림을 어디에 정의해야 합니까?
+답변: feed는 공개 활동을 선택적으로 보여줄 뿐 완전한 event 기록이나 공식 보안 경보가 아닙니다. repository 알림 설정이나 승인된 모니터링 절차를 사용하고 팀 의존성 inventory에 프로젝트를 기록합니다.
+:::
 
+```oca-lab
+{
+  "id": "ghf-l-033-follow-vs-monitor",
+  "type": "branch",
+  "title": "개인 발견을 활용하면서 운영 알림 유지하기",
+  "prompt": "가상 dashboard 및 release 증거를 사용해 인지와 신뢰할 수 있는 모니터링을 구분하세요.",
+  "start": "dashboard-signal",
+  "nodes": {
+    "dashboard-signal": {
+      "prompt": "직원이 접근성 toolkit maintainer를 팔로우해 dashboard에서 공개 활동을 봅니다. 팀은 이 활동으로 모든 보안 release를 알 수 있는지 묻습니다. 올바른 해석은 무엇입니까?",
+      "choices": [
+        {
+          "label": "dashboard 항목을 회사가 해당 프로젝트의 모든 보안 event를 구독한다는 증거로 봅니다.",
+          "verdict": "avoid",
+          "outcome": "팀은 개인 feed를 조직 전체 모니터링 제어로 오해합니다.",
+          "explain": "팔로우 관계는 로그인한 사용자에게 속하며 완전한 event stream이 아닙니다."
+        },
+        {
+          "label": "이를 선택적인 개인 인지 기능으로 사용하고 repository에서 맥락을 확인하되 완전한 감사나 경보 채널로 취급하지 않습니다.",
+          "verdict": "best",
+          "outcome": "팀은 운영상 기대를 현실적으로 유지하면서 dashboard를 발견 수단으로 사용합니다.",
+          "explain": "팔로우는 공개 활동을 보여줄 수 있지만 모든 repository event를 전달하지는 않습니다.",
+          "next": "reliable-alert"
+        }
+      ]
+    },
+    "reliable-alert": {
+      "prompt": "의존성은 업무상 중요하며 직원이 없을 때도 팀은 보안 release를 안정적으로 검토해야 합니다. 무엇을 마련해야 합니까?",
+      "choices": [
+        {
+          "label": "프로젝트를 팀 소유 의존성 inventory에 추가하고 release reviewer를 지정하며 필요한 event에는 repository 알림이나 승인된 모니터링 절차를 사용합니다.",
+          "verdict": "best",
+          "outcome": "한 사람의 dashboard가 바뀌어도 책임과 경보가 유지됩니다.",
+          "explain": "inventory와 승인된 절차는 개인 큐레이션을 넘어 연속성을 제공합니다."
+        },
+        {
+          "label": "maintainer에게 모든 보안 갱신을 공개 게시해 달라고 요청하고 팔로우한 사용자의 dashboard만 기록으로 사용합니다.",
+          "verdict": "avoid",
+          "outcome": "팀이 개인의 선택적 feed와 합의되지 않은 maintainer 의무에 의존합니다.",
+          "explain": "팔로우는 서비스 약속이나 완전한 알림을 보장하지 않습니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 문제
 - **개인 피드를 회사 구독으로 간주합니다.** 각 사용자의 팔로우 관계는 개인에게 적용됩니다. 팀의 소유권은 별도로 문서화하세요.
 - **모든 프로젝트 이벤트가 표시된다고 가정합니다.** 필수 신호를 받으려면 리포지토리 알림과 공식 모니터링을 사용하세요.
 - **추천을 보증으로 간주합니다.** 라이선스, 보안, 유지 관리 상태, 적합성을 독립적으로 평가하세요.
 - **팔로우와 별표 표시를 혼동합니다.** 팔로우는 계정 활동을 확인하는 기능이고, 별표는 리포지토리나 토픽을 저장합니다.
 - **프리뷰 기능을 고정된 제어로 신뢰합니다.** 프리뷰 동작은 바뀔 수 있으므로 최신 문서를 확인하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 사람을 팔로우하면 공개 활동과 프로젝트 발견에 어떤 도움이 되는지 설명합니다.
 - 개인 대시보드에 표시될 수 있는 조직 활동을 파악합니다.
 - 사용자 및 조직 팔로우와 리포지토리 별표 표시를 구분합니다.
@@ -81,6 +156,7 @@ Security monitoring: approved advisory workflow
 유용한 팔로우 목록은 선별적으로 관리합니다. 엔지니어가 명확한 관심사 없이 수십 개 계정을 팔로우하면 대시보드 활동을 검토하기 어려워집니다. 팀은 학습 목표나 유지 관리 중인 종속성과 더 이상 관련이 없는 계정을 주기적으로 목록에서 제거할 수 있습니다. 이는 개인별 선별이며 접근 검토가 아닙니다. 팔로우를 취소해도 리포지토리 권한이 제거되거나 토큰이 해지되거나 조직 멤버십이 변경되지는 않습니다.
 
 운영상의 연속성을 위해 특정 업스트림 프로젝트와 변경 사항을 검토할 팀 역할을 기록하세요. 계정 활동 피드는 해당 담당자가 공지를 알아차리는 데 도움이 되지만, 다른 사람도 종속성 목록과 기존 모니터링 절차를 바탕으로 업무를 이어갈 수 있어야 합니다. 이렇게 역할을 나누면 발견은 편리하게 유지하면서 필수 대응 업무는 팀이 실제로 소유한 시스템에서 처리할 수 있습니다.
+:::
 
 ## 요약
 

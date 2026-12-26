@@ -1,14 +1,37 @@
 ---
-exam: github-foundations
-lang: ko
 id: ghf-l-012
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-2.5
+lang: ko
 title: 변경되는 저장소를 계속 사용 가능하게 유지하기
 summary: 명확하고 안전한 협업 공간을 유지합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/repositories/archiving-a-github-repository/archiving-repositories
+  title: Archiving repositories (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - You can archive a repository to make it read-only for all users
+- url: https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-template-repository
+  title: Creating a template repository (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - You can make an existing repository a template
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 데이터 과학 그룹이 파일럿을 마치고 저장소를 중앙 엔지니어링 팀에 넘길 준비를 하고 있습니다. 프로젝트에는 아직 미해결 이슈, 오래된 설정 안내, 더 이상 변경을 받아서는 안 되는 브랜치가 있습니다. 팀은 유용한 이력을 보존하고, 소유권을 명확히 하며, 실수로 진행 중인 프로젝트를 읽기 전용으로 만들지 않아야 합니다.
+:::
 
 ## 알아야 할 사항
 
@@ -58,20 +81,70 @@ GitHub는 보관하기 전에 이슈와 풀 리퀘스트를 닫고 README와 저
 
 활성 저장소의 경우 소유권이 바뀌면 권한과 필수 검사를 검토하는 것도 유지 관리에 포함됩니다. 조직의 일반 절차에 따라서만 액세스 권한을 제거하고 필요한 감사 맥락을 보존합니다. 이슈 템플릿과 기여 안내를 현재 지원 기대치에 맞게 유지합니다. 저장소에 기술적으로 쓰기 권한이 있어도 요청이 분류 없이 사라진다면 유지 관리가 제대로 되지 않는 것입니다. 목표는 상태와 조치 경로를 명확하게 하는 것입니다.
 
-## 흔한 문제
+:::predict 은퇴한 repository를 과거 참고용으로 계속 제공해야 합니다. 후속 프로젝트는 이미 새 기여를 받고 있습니다. 소유자는 원본을 보관 처리하기 전에 무엇을 확인해야 합니까?
+쓰기 작업이 필요한 일이 남지 않았는지 확인하고 열린 작업을 옮기거나 해결하며 독자를 후속 프로젝트로 안내합니다. 원본을 읽기 전용으로 바꾸는 것이 보존 계획에 맞는지 확인합니다.
+:::
 
+```oca-lab
+{
+  "id": "ghf-012-review",
+  "type": "branch",
+  "title": "프로젝트 안전하게 종료하기",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "오래된 라이브러리는 다음 주에 마지막 수정 하나를 받습니다. 그 뒤 팀은 읽기 전용 기록을 원합니다. 소유자는 언제 보관 처리해야 합니까?",
+      "choices": [
+        {
+          "label": "마지막 수정을 완료하고 검증한 다음 보관 처리합니다.",
+          "verdict": "best",
+          "outcome": "예정된 변경은 여전히 검토를 거칠 수 있습니다.",
+          "explain": "repository를 보관 처리하면 그 상태로 있는 동안 읽기 전용이 됩니다.",
+          "next": "second"
+        },
+        {
+          "label": "지금 보관 처리한 뒤 기여자들이 일반적으로 수정을 병합할 것이라고 기대합니다.",
+          "verdict": "avoid",
+          "outcome": "예정된 병합을 기대한 방식으로 진행할 수 없습니다.",
+          "explain": "읽기 전용 상태는 대기 중인 갱신과 맞지 않습니다."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "수정은 배포되었습니다. 사용자는 여전히 오래된 북마크로 들어옵니다. 지원 경로를 찾도록 어떤 인계 단계가 도움이 됩니까?",
+      "choices": [
+        {
+          "label": "보관 전에 기존 README에 대체 프로젝트와 지원 경로를 갱신합니다.",
+          "verdict": "best",
+          "outcome": "북마크로 들어온 독자에게 다음 목적지가 명확합니다.",
+          "explain": "남겨 둔 안내 페이지에서 활성 유지 관리가 어디로 이동했는지 설명할 수 있습니다."
+        },
+        {
+          "label": "오래된 프로젝트를 삭제하고 사용자가 대체 프로젝트를 찾을 것이라고 기대합니다.",
+          "verdict": "avoid",
+          "outcome": "과거 링크가 예정된 목적지를 잃습니다.",
+          "explain": "삭제는 기록 보존 요구와 충돌합니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 문제
 - **미완성 프로젝트를 숨기려고 보관합니다.** 읽기 전용으로 만들기 전에 소유권을 정하고 상태를 알립니다.
 - **보관하면 삭제된다고 생각합니다.** 보관된 저장소는 계속 검색할 수 있고 콘텐츠도 보존됩니다.
 - **템플릿이 기존 복사본을 업데이트한다고 기대합니다.** 사용자가 향후 변경 사항을 받을 방법을 계획합니다.
 - **포크가 기준 유지 관리 복사본이라는 사실을 알리지 않고 사용합니다.** 업스트림과 릴리스의 소유권을 명확히 합니다.
 - **인계 중 이슈와 안내를 오래된 상태로 둡니다.** 저장소 안내를 업데이트하고 열린 작업을 계획적으로 처리합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 템플릿, 포크, 활성 저장소, 보관된 저장소를 구분합니다.
 - 보관이 콘텐츠, 협업, 권한에 미치는 영향을 파악합니다.
 - 보관 전에 권장되는 공지 및 정리 단계를 알아봅니다.
 - 사용자에게 소유권과 상태를 명확히 알리는 유지 관리 조치를 선택합니다.
+:::
 
 ## 요약
 

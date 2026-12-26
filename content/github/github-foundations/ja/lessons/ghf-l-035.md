@@ -1,14 +1,37 @@
 ---
-exam: github-foundations
-lang: ja
 id: ghf-l-035
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-7.5
+lang: ja
 title: InnerSourceによって社内の作業を再利用可能にする
 summary: InnerSourceは、企業の境界内での再利用と貢献を可能にします。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/enterprise-best-practices/use-innersource
+  title: Using innersource in your enterprise
+  checked: '2026-12-13'
+  expect:
+  - Innersource makes it easy for all employees to discover and reuse work
+- url: https://docs.github.com/en/enterprise-cloud@latest/repositories/creating-and-managing-repositories/about-repositories
+  title: About repositories
+  checked: '2026-12-13'
+  expect:
+  - collaborate using open source methodologies without sharing proprietary information publicly
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 プラットフォームチームが、5つの製品グループで必要とされるデプロイワークフローを構築しました。各グループは少しずつ異なるコピーを維持しており、修正が反映されるタイミングも異なります。エンジニアリング部門の責任者は、会社のコードを企業内に留めながら、チーム間で貢献し合えるようにしたいと考えています。
+:::
 
 ## 知っておくべきこと
 
@@ -62,18 +85,69 @@ InnerSourceは、対象者を意図的に定めることが前提です。内部
 
 リポジトリのREADMEでは、プロジェクトがサポートするユースケースと制限を説明できます。トピックを使えば関連する作業を見つけやすくなりますが、プロジェクトが保守されている証拠にはなりません。ディスカッションを通じて、他のチームにも意思決定を共有できます。テンプレートを使えば、出発点となる構成を配布できます。それぞれの機能は、再利用の異なる段階を支援します。利用者が、文書化されていない個人的なつながりに頼らず、プロジェクトを見つけ、評価し、採用し、貢献できるとき、プログラムは成功しています。
 
-## よくある落とし穴
+:::predict 証拠: 5つの製品グループが同じデプロイワークフローを必要としているが、それぞれのコピーは異なる時期に修正される。ワークフローには会社固有のデプロイ情報があり、他グループからのレビュー済みコントリビューションを受け付けたい。どのリポジトリと管理モデルが適するか。
+回答: 社内で見つけられるリポジトリを保守し、担当メンテナー、文書化されたコントリビューションとサポート経路、バージョン管理したリリースを用意する。認証情報を含めず、責任に基づいてアクセスを付与し、チーム横断の pull request をマージ前にレビューする。
+:::
 
+```oca-lab
+{
+  "id": "ghf-l-035-innersource-workflow",
+  "type": "branch",
+  "title": "管理責任を維持しながらワークフローを共有する",
+  "prompt": "合成した5チームのワークフロー事例から、アクセス境界とコントリビューション経路を選ぶ。",
+  "start": "shared-home",
+  "nodes": {
+    "shared-home": {
+      "prompt": "社内5つの製品グループが会社固有のデプロイワークフローを必要としている。プラットフォームチームは Enterprise 内で見つけられ、利用者からのレビュー済みコントリビューションを受けたい。どこに置くべきか。",
+      "choices": [
+        {
+          "label": "すべてのチームが見つけやすいようワークフローを公開し、デプロイ情報とアクセス範囲はそのままにする。",
+          "verdict": "avoid",
+          "outcome": "意図的な公開判断なしに、会社固有情報がインターネットから見える。",
+          "explain": "Enterprise 全体で見つけられるようにするために、公開する必要はない。"
+        },
+        {
+          "label": "明確な README、指名したメンテナー、コントリビューション手順、認証情報なしの社内リポジトリを使う。各チームの作業に応じてアクセス権を付与する。",
+          "verdict": "best",
+          "outcome": "会社のコードを Enterprise 境界内に保ちながら、チームが変更を見つけて提案できる。",
+          "explain": "InnerSource は明確な可視性と権限境界の中で、オープンな協業慣行を用いる。",
+          "next": "change-review"
+        }
+      ]
+    },
+    "change-review": {
+      "prompt": "利用チームが入力不足を見つけ、pull request を開いた。ワークフローは5つのグループすべてで使われる。メンテナーは提案をどう扱うべきか。",
+      "choices": [
+        {
+          "label": "中央レビューの待ちを避けるため、利用チーム全員に書き込み権限を付け、各チームが個別にマージできるようにする。",
+          "verdict": "avoid",
+          "outcome": "変更が分岐したり、他チームへ影響するのに調整レビューが行われなかったりする。",
+          "explain": "オープンなコントリビューションで提案は可能になるが、無制限のマージ権限が必要になるわけではない。"
+        },
+        {
+          "label": "互換性とセキュリティへの影響をレビューし、代表的なサービスでテストして、バージョン付き変更を文書化する。破壊的な挙動があれば周知する。",
+          "verdict": "best",
+          "outcome": "所有者とレビュー経路を迂回せず、共有コンポーネントを改善できる。",
+          "explain": "共有範囲が広いほど変更の影響も大きいため、互換性とリリース告知はメンテナーの責任である。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **すべてのリポジトリを広く見えるようにする。** まず情報の分類を確認してください。
 - **内部可視性をパブリック可視性として扱う。** 企業内の対象者を確認してください。
 - **サポートの責任者を決めずに再利用を認める。** メンテナーと対応に関する期待事項を明記してください。
 - **すべての貢献者に書き込みアクセスを与える。** レビューと権限の境界を活用してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - InnerSourceが企業内でオープンなコラボレーションの実践をどのように取り入れるか説明する。
 - 想定する対象者に合ったリポジトリの可視性を選ぶ。
 - 再利用の要件として、文書化とメンテナーの必要性を理解する。
+:::
 
 ## まとめ
 

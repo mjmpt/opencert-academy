@@ -1,15 +1,39 @@
 ---
-exam: github-foundations
-lang: pt-br
 id: ghf-l-001
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.1
+lang: pt-br
 title: Use o controle de versão para tornar útil o histórico de alterações
-summary: Use um histórico de alterações compartilhado para revisar o trabalho, coordenar colaboradores e recuperar versões
-  anteriores do projeto.
+summary: Use um histórico de alterações compartilhado para revisar o trabalho, coordenar colaboradores e recuperar versões anteriores do projeto.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/get-started/using-git/about-git
+  title: About Git (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - A version control system, or VCS, tracks the history of changes
+  - Which changes were made?
+- url: https://docs.github.com/en/get-started/using-github
+  title: GitHub FAQ
+  checked: '2026-12-13'
+  expect:
+  - You can discuss specific projects and changes
+  - You can discuss specific projects and changes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma organização regional sem fins lucrativos implanta um pequeno serviço de agendamento usado por cinco escritórios. Depois que uma atualização feita às pressas altera a forma como os lembretes de consultas são enviados, a equipe relata notificações ausentes, e o administrador não consegue identificar qual arquivo foi alterado nem como restaurar o comportamento anterior. A equipe precisa de um registro confiável das edições e de uma forma de coordenar correções sem sobrescrever o trabalho uns dos outros.
+:::
 
 ## O que você precisa saber
 
@@ -62,19 +86,23 @@ Em seguida, o desenvolvedor compartilha o commit no repositório remoto da equip
 
 Para recuperar uma versão, primeiro determine qual publicação foi afetada e inspecione o histórico de alterações relevante. Reverter uma alteração geralmente cria uma nova alteração que desfaz seu efeito, preservando a trilha de auditoria. Reescrever o histórico pode remover ou alterar registros compartilhados, por isso exige cuidado e acordo da equipe. O método de recuperação adequado depende de a alteração já ter sido compartilhada e do fluxo de trabalho do repositório. Nunca trate uma operação destrutiva no histórico como um atalho rotineiro para lidar com incidentes.
 
-## Erros comuns
+:::predict Uma versão alterou um endereço em um guia de suporte. Dois commits posteriores corrigiram erros ortográficos sem relação com a mudança. Como o revisor pode recuperar o endereço anterior sem perder essas correções?
+Compare as revisões em torno da alteração do endereço, confirme o valor anterior com o suporte e envie uma correção específica. Substituir o guia inteiro pela cópia antiga descartaria as correções ortográficas posteriores.
+:::
 
+:::warning Erros comuns
 - **Tratar um commit como backup do computador inteiro.** Ele cobre apenas o conteúdo controlado naquele repositório. Mantenha backups adequados dos outros dados.
 - **Presumir que o histórico de versões comprova aprovação.** Use controles de revisão e procedimentos de alteração para registrar a autorização.
 - **Fazer commit de todos os arquivos do diretório de trabalho.** Inspecione o status e as diferenças preparadas para não incluir arquivos gerados, segredos ou trabalho sem relação com a tarefa.
 - **Confundir o histórico do código-fonte com evidências em tempo de execução.** Durante um incidente, associe o histórico do código aos registros de implantação, logs e monitoramento.
 - **Presumir que o trabalho local já foi compartilhado.** Um commit local permanece local até ser enviado a um repositório remoto.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Explique como o histórico ajuda a entender e recuperar alterações do projeto.
 - Identifique como o controle de versão distribuído permite que as pessoas trabalhem sem uma conexão constante com um sistema central.
 - Relacione os benefícios da colaboração a alterações visíveis e passíveis de revisão, sem presumir que o controle de versão concede aprovação.
+:::
 
 ## Resumo
 

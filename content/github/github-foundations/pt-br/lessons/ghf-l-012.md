@@ -1,14 +1,37 @@
 ---
-exam: github-foundations
-lang: pt-br
 id: ghf-l-012
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-2.5
+lang: pt-br
 title: Mantenha um repositório utilizável à medida que ele muda
 summary: Mantenha uma superfície de colaboração clara e segura.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/repositories/archiving-a-github-repository/archiving-repositories
+  title: Archiving repositories (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - You can archive a repository to make it read-only for all users
+- url: https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-template-repository
+  title: Creating a template repository (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - You can make an existing repository a template
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um grupo de ciência de dados concluiu um projeto-piloto e está se preparando para transferir seu repositório à equipe central de engenharia. O projeto ainda tem problemas em aberto, instruções de configuração desatualizadas e uma ramificação que não deve mais receber alterações. A equipe precisa preservar o histórico útil, esclarecer a responsabilidade e evitar tornar um projeto ativo somente leitura por engano.
+:::
 
 ## O que você precisa saber
 
@@ -58,20 +81,70 @@ A equipe central registra qual local é oficial e quem é responsável pelos rel
 
 Em um repositório ativo, a manutenção inclui revisar as permissões e as verificações obrigatórias quando a responsabilidade muda. Remova o acesso somente pelo processo normal da organização e preserve o contexto de auditoria necessário. Mantenha os modelos de problemas e as instruções de contribuição alinhados às expectativas atuais de suporte. Um repositório pode permitir gravação tecnicamente e ainda assim ser mal mantido se as solicitações não forem triadas. O objetivo é deixar clara a situação e o caminho para tomar providências.
 
-## Erros comuns
+:::predict Um repositório aposentado precisa continuar disponível para consulta histórica. Um projeto sucessor já aceita novas contribuições. O que o responsável deve verificar antes de arquivar o original?
+Confirme que nenhum trabalho restante exige gravações, transfira ou resolva tarefas abertas e encaminhe os leitores ao sucessor. Verifique se tornar o original somente leitura está de acordo com o plano de retenção.
+:::
 
+```oca-lab
+{
+  "id": "ghf-012-review",
+  "type": "branch",
+  "title": "Aposentar um projeto com segurança",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A biblioteca antiga receberá uma última correção na próxima semana. Depois disso, a equipe quer manter um registro somente leitura. Quando o responsável deve arquivá-la?",
+      "choices": [
+        {
+          "label": "Conclua e verifique a última correção antes de arquivar.",
+          "verdict": "best",
+          "outcome": "A alteração planejada ainda pode passar por revisão.",
+          "explain": "O arquivamento torna o repositório somente leitura enquanto ele permanecer arquivado.",
+          "next": "second"
+        },
+        {
+          "label": "Arquive agora e espere que os colaboradores mesclem a correção normalmente.",
+          "verdict": "avoid",
+          "outcome": "A mesclagem planejada não pode prosseguir como esperado.",
+          "explain": "O estado somente leitura entra em conflito com a atualização pendente."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A correção foi publicada. Os usuários ainda chegam por favoritos antigos. Qual etapa de transição os ajuda a encontrar suporte?",
+      "choices": [
+        {
+          "label": "Atualize o README antigo com o projeto substituto e o canal de suporte antes de arquivar.",
+          "verdict": "best",
+          "outcome": "Leitores que chegam pelos favoritos têm um destino claro.",
+          "explain": "A visão geral mantida pode explicar para onde foi a manutenção ativa."
+        },
+        {
+          "label": "Exclua o projeto antigo e confie que os usuários encontrarão um substituto.",
+          "verdict": "avoid",
+          "outcome": "Links históricos perdem o destino pretendido.",
+          "explain": "A exclusão entra em conflito com o requisito de manter o registro."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Erros comuns
 - **Arquivar para ocultar um projeto inacabado.** Resolva a responsabilidade e comunique a situação antes de torná-lo somente leitura.
 - **Presumir que arquivar significa excluir.** Os repositórios arquivados continuam pesquisáveis e preservam seu conteúdo.
 - **Esperar que um modelo atualize cópias existentes.** Planeje como os consumidores receberão alterações futuras.
 - **Usar um fork como cópia oficial mantida sem informar isso.** Esclareça quem é responsável pelo upstream e pelas versões.
 - **Deixar problemas e instruções desatualizados durante a transferência.** Atualize as orientações do repositório e encaminhe deliberadamente o trabalho em aberto.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Diferenciar um modelo, um fork, um repositório ativo e um repositório arquivado.
 - Identificar o efeito do arquivamento sobre o conteúdo, a colaboração e as permissões.
 - Reconhecer as etapas de comunicação e limpeza recomendadas antes de arquivar.
 - Escolher ações de manutenção que esclareçam a responsabilidade e a situação para os usuários.
+:::
 
 ## Resumo
 

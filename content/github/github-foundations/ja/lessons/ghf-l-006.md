@@ -1,14 +1,39 @@
 ---
-exam: github-foundations
-lang: ja
 id: ghf-l-006
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.6
+lang: ja
 title: 役立つMarkdownでissueとpull requestを書く
 summary: 見出し、リスト、リンク、表、コード書式を使い、issueとpull requestの根拠を見つけやすくします。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github
+  title: Getting started with writing and formatting on GitHub
+  checked: '2026-12-13'
+  expect:
+  - GitHub Flavored Markdown
+  - issues, pull requests, and wikis
+- url: https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting
+  title: Working with advanced formatting
+  checked: '2026-12-13'
+  expect:
+  - You can build tables to organize information in comments, issues, pull requests, and wikis
+  - Share samples of code with fenced code blocks and enabling syntax highlighting
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある自治体のITチームは、公開ステータスサイトのリポジトリを管理しています。サポートチケットはGitHubのissueとして届き、変更はpull requestを通じてレビューされます。ログ、期待される結果、対応項目が混在しているため、チームの報告は読み取りにくくなっています。メンテナーは簡潔なMarkdownの使い方を統一し、読者が根拠や判断をすばやく見つけられるようにします。
+:::
 
 ## 知っておくべきこと
 
@@ -51,10 +76,10 @@ The public status page returned an error after the latest deployment.
 | `HTTP 200` | `HTTP 503` |
 
 ## Evidence
-```text
+~~~text
 GET /api/region/status
 HTTP/1.1 503 Service Unavailable
-```
+~~~
 ```
 
 実際のissueでは、より長い外側のフェンスを使うか、サンプルを別に配置して、内側のコードフェンスが正しく表されるようにしてください。ホスト名、トークン、顧客識別子、公開すべきでないデータはサニタイズします。抜粋から読者が何を読み取るべきかをissueで説明してください。抜粋だけでは原因を特定できません。pull requestではissueにリンクし、その動作に対処するコードや設定の変更内容を記載します。回帰テストの追加など、残っている作業にはタスクリストを使います。送信前にレンダリングされたプレビューを確認してください。表の区切りが不正、フェンスが未閉鎖、見出しレベルが不統一だと、役立つ情報を見つけにくくなります。狭い画面では密度の高いセルが読みづらいため、段落や大量のログを表に入れるのは避けてください。
@@ -78,22 +103,72 @@ HTTP/1.1 503 Service Unavailable
 | 表 | 簡潔な並列比較 | 期待される結果と観測された結果 |
 | タスクリスト | 後続作業の追跡 | 修正を確認、回帰テストを追加 |
 
-## よくある落とし穴
+:::predict issue には3行のエラーメッセージと、2つのOSにおける期待値と観測値の比較がある。証拠を見やすくするには、どの Markdown 要素が適切か。
+エラーメッセージの形を保つにはフェンス付きコードブロックを使い、OSごとに1行を持つ表を使う。期待値と観測値を比べられるよう、各列に明確な見出しを付ける。
+:::
 
+```oca-lab
+{
+  "id": "ghf-006-review",
+  "type": "branch",
+  "title": "再現レポートを改善する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "貼り付けたログのインデントが失われ、先頭文字がリスト記号のように表示されている。報告者は何を変えるべきか。",
+      "choices": [
+        {
+          "label": "ログの各行を見出しにする。",
+          "verdict": "avoid",
+          "outcome": "issue のアウトラインにログの断片が並んでしまう。",
+          "explain": "見出しはセクションを整理するが、元のテキスト配置を保つものではない。"
+        },
+        {
+          "label": "元の行をフェンス付きコードブロックに入れる。",
+          "verdict": "best",
+          "outcome": "読者がログの文字どおりの配置を確認できる。",
+          "explain": "フェンス付きブロックは改行を保ち、周囲の Markdown とログを分離する。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "メンテナーは、3つの再現手順のうちどれを検証済みか尋ねている。報告者は何を追加すべきか。",
+      "choices": [
+        {
+          "label": "タスクリストを使い、実際に検証した手順だけにチェックを付ける。",
+          "verdict": "best",
+          "outcome": "読者は残っているチェックを確認できる。",
+          "explain": "各手順の完了状態が明示される。"
+        },
+        {
+          "label": "issue タイトルの横にチェックマークを1つ置く。",
+          "verdict": "avoid",
+          "outcome": "個々の検証状態は曖昧なままである。",
+          "explain": "チェック1つでは別々の3項目を区別できない。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - 意味のある階層を設けずに見出しを使うこと。関連する詳細は、それを説明するセクションの下にまとめます。
 - 複数行のログにインラインコードを使うこと。フェンス付きブロックを使い、先に秘密情報を削除します。
 - 解釈を加えずに生の出力を貼り付けること。その根拠が示す内容と、まだ分からないことを記載します。
 - 長い文章に表を使うこと。表は短く比較可能な値に使います。
 - Markdownがどこでも同じようにレンダリングされると思い込むこと。最終的なGitHub上の表示を確認します。
 - 「こちら」のような曖昧なテキストでリンクすること。リンク先が文脈から切り離されても分かるように説明します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - GitHubのコラボレーション領域で使用できる書式構文として、GitHub Flavored Markdownを識別する。
 - issueやpull requestのコミュニケーションを整理するために、見出し、リスト、タスクリストを選ぶ。
 - インラインコードとフェンス付きブロックを使い、文字どおりの技術的な値を本文と区別する。
 - リンクと参照を使って、issue、pull request、関連ドキュメントを結び付ける。
 - レンダリングされたMarkdownを確認し、投稿前に機密性の高い根拠を保護する。
+:::
 
 ## まとめ
 

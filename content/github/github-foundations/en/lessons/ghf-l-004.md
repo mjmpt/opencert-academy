@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional engineering company has eight product groups, each with its own repositories, owners, and release process. The security director needs central policy and billing across those groups, while developers need their individual contributions attributed correctly. The platform administrator must identify which account types provide each boundary before moving repositories.
+:::
 
 ## What you need to know
 
@@ -89,21 +89,71 @@ An engineering company has grown through acquisitions. Each division already has
 | Enterprise Server | Self-hosted Enterprise deployment | Customer administrators | Company operates GitHub infrastructure |
 | Enterprise Cloud | GitHub-hosted Enterprise deployment | GitHub and customer administrators | Organization uses hosted enterprise controls |
 
-## Common pitfalls
+:::predict Three teams need one shared project owner even when the current maintainer leaves. Each contributor needs an individual identity. Which account should own the repositories?
+Use an organization for shared ownership and give contributors access through their own accounts. Keep individual identities separate so a departure changes membership without transferring project ownership.
+:::
 
+```oca-lab
+{
+  "id": "ghf-004-review",
+  "type": "branch",
+  "title": "Plan ownership for a second team",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A new project will outlast its first maintainer. Two teams will manage it together. Where should they create it?",
+      "choices": [
+        {
+          "label": "Create the repository under their shared organization.",
+          "verdict": "best",
+          "outcome": "Ownership stays with the group.",
+          "explain": "The teams can manage access without relying on a single employee’s repository.",
+          "next": "second"
+        },
+        {
+          "label": "Use the first maintainer’s personal repository and share the password.",
+          "verdict": "avoid",
+          "outcome": "The project depends on a shared personal credential.",
+          "explain": "That arrangement obscures individual actions and complicates departures."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A contractor finishes an assignment. The other contributors must keep working. What should the owner review?",
+      "choices": [
+        {
+          "label": "Review the contractor’s direct and team access and remove permissions no longer needed.",
+          "verdict": "best",
+          "outcome": "The review is scoped to the departing contributor.",
+          "explain": "Individual accounts let the owner change access without replacing the project."
+        },
+        {
+          "label": "Move the repository to the next maintainer’s personal account.",
+          "verdict": "avoid",
+          "outcome": "The move creates another individual ownership dependency.",
+          "explain": "A personnel change does not require abandoning the shared owner."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Treating an organization as a login. People sign in with their own user accounts, and their actions remain attributed to those accounts.
 - Using an enterprise account as the repository owner. Organizations own the team repositories; the enterprise account manages multiple organizations centrally.
 - Assuming managed users behave like personal accounts. Confirm whether outside contributions and public publishing are needed.
 - Assuming every enterprise feature is on every plan. Check current plan and deployment documentation.
 - Granting organization owner to every team lead. Use organization roles and teams to assign only the required administrative access.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish user, organization, and enterprise account responsibilities.
 - Choose an organization when a team needs shared ownership and access management.
 - Recognize enterprise accounts as the central management layer for multiple organizations.
 - Compare Enterprise Cloud and Enterprise Server at the deployment level.
 - Identify why managed user restrictions affect external collaboration.
+:::
 
 ## Summary
 

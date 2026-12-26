@@ -35,9 +35,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A small software vendor receives three requests during a release week. Support wants a short reproducible command example, engineers need a lasting guide to the service architecture, and marketing wants a public status and product information site. The team needs to choose a GitHub sharing feature for each request without treating a public URL as access control.
+:::
 
 ## What you need to know
 
@@ -79,8 +79,57 @@ For the runbook, add a Wiki page organized around the team's operational tasks. 
 
 For the marketing site, store the site's source in a repository and configure Pages to publish the intended branch or workflow output. Review generated links, assets, and content at the published URL. A static site can still contain stale or accidentally exposed information, so publication review remains necessary.
 
-## Common pitfalls
+:::predict A team has a small reusable example, an internal maintenance handbook and a public documentation site. Should all three be published in a public Gist?
+No. A Gist can suit the shareable example. Keep the handbook in an access-controlled project space and publish only approved public material through Pages. Verify access separately for each destination.
+:::
 
+```oca-lab
+{
+  "id": "ghf-016-review",
+  "type": "branch",
+  "title": "Choose a documentation destination",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The maintainers need a collection of editable reference pages associated with their project. The repository has Wikis enabled. Which option fits?",
+      "choices": [
+        {
+          "label": "Use the repository Wiki and verify who may read and edit it.",
+          "verdict": "best",
+          "outcome": "Maintainers have a project reference space.",
+          "explain": "A Wiki can organize several related pages with navigation between them.",
+          "next": "second"
+        },
+        {
+          "label": "Put the entire handbook into an unrelated public snippet.",
+          "verdict": "avoid",
+          "outcome": "The handbook leaves its intended project context.",
+          "explain": "A public snippet does not meet the stated access and organization needs."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A separate release guide is approved for the public. The team wants a static site built from repository content. Which service should it evaluate?",
+      "choices": [
+        {
+          "label": "Use an issue assignment to publish the static site.",
+          "verdict": "avoid",
+          "outcome": "The assignment records ownership only.",
+          "explain": "An issue can track the publishing task but does not build the site."
+        },
+        {
+          "label": "Evaluate GitHub Pages and check the published site as a reader.",
+          "verdict": "best",
+          "outcome": "The release guide has a publication path.",
+          "explain": "Pages serves static content. Checking the resulting URL verifies what readers receive."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Treating a secret Gist as private. Anyone with the URL can view it, so use a real access-controlled location for confidential content.
 - Putting a multi-page manual in disconnected snippets. Use the repository Wiki or a maintained documentation site with navigation.
 - Expecting Pages to execute backend code. Publish static assets there and host server-side behavior elsewhere.
@@ -89,14 +138,15 @@ For the marketing site, store the site's source in a repository and configure Pa
 - Sharing examples before removing secrets. Review snippets and static files for credentials, customer data, and internal-only details.
 
 Before choosing, ask who must maintain the material and how readers arrive at it. A snippet often begins in a support reply and should stay small enough to understand without a project tour. A Wiki page is easier to find beside source code and can grow as maintainers add procedures. A Pages site is more suitable when readers need a deliberate public entry point with navigation and a consistent presentation. These are operational distinctions, not guarantees of correctness or confidentiality. A link can outlive its original ticket, and a public site can be indexed or copied. Make the intended audience explicit in the content, avoid publishing information that should expire, and establish a review path for material that informs production work. If the documentation includes a command that changes infrastructure, require the same review discipline as a code change. If it only explains a stable concept, a lighter editorial review may be enough. In either case, check links and examples after the underlying feature changes.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match a small shareable code example to Gists.
 - Distinguish an unlisted secret Gist from an access-controlled private resource.
 - Identify a repository Wiki as a place for project-specific long-form documentation.
 - Recognize Pages as static website hosting from repository content.
 - Select a feature based on content size, audience, and publishing behavior.
+:::
 
 ## Summary
 

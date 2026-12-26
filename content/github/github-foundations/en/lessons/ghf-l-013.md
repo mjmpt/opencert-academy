@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A small software company maintains a public command-line tool and an internal deployment service. Support reports that a configuration flag is ignored after an upgrade. At the same time, a contributor proposes a code fix, while users want to discuss whether the flag should be renamed. The maintainers need a way to track the defect, review the actual change, and host a broader product conversation without mixing those records.
+:::
 
 ## What you need to know
 
@@ -84,20 +84,24 @@ Before using these features, agree on a small set of repository conventions. Ask
 
 An open issue does not guarantee that work is underway. A merged PR does not prove that a feature is deployed to every customer. A discussion with many comments does not automatically represent a team decision. Use labels, project fields, milestones, review status, or a written decision summary where configured. Each feature provides collaboration records, while the team remains responsible for accurate status and clear ownership.
 
-## Common pitfalls
+:::predict A community member asks whether the project should support another platform. The team has made no decision and there is no proposed code. Where should the conversation begin?
+Use a discussion if enabled. Once the team agrees on a specific deliverable, create an issue with acceptance criteria and link the later pull request to that issue.
+:::
 
+:::warning Common pitfalls
 - **Opening a PR for an idea with no proposed diff.** Use a discussion for broad exploration or an issue when there is a concrete work item.
 - **Treating an issue as code review.** Put line-specific feedback and approval on the PR that contains the proposed changes.
 - **Assuming a PR closes every related issue automatically.** Add a supported closing reference and verify the target and merge outcome.
 - **Using discussions as an untracked task list.** Convert agreed work into issues with an owner and acceptance criteria.
 - **Posting operational secrets in public records.** Redact logs and credentials, and use the approved private disclosure channel for sensitive reports.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match a bug or task to an issue, a code proposal to a PR, and open-ended community exchange to a discussion.
 - Explain how a PR review differs from issue tracking.
 - Recognize that repository settings affect whether issues or discussions are available.
 - Describe how related records preserve context across a conversation and implementation.
+:::
 
 ## Summary
 

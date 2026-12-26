@@ -1,14 +1,40 @@
 ---
-exam: github-foundations
-lang: ja
 id: ghf-l-015
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-3.3
+lang: ja
 title: コラボレーション作業を管理するために通知を設定する
 summary: GitHub が通知を送信する理由を理解し、重要な作業を見逃さないように配信方法と受信トレイの扱いを調整します。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/account-and-profile/managing-subscriptions-and-notifications-on-github/setting-up-notifications/about-notifications
+  title: About notifications (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Notifications provide updates about the activity on GitHub that you've subscribed to
+  - You can use the notifications inbox to customize, triage, and manage your updates
+- url: https://docs.github.com/en/subscriptions-and-notifications/get-started/configuring-notifications
+  title: Configuring notifications (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Choose the type of activity on GitHub that you want to receive notifications for
+  - The notifications inbox in the GitHub web interface
+  - Mark completed notifications as Done and remove them from your inbox
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるプラットフォームエンジニアは、複数のプルリクエストのレビューを割り当てられ、別のチームが使用するリポジトリもウォッチしています。毎朝、レビュー依頼、Issue でのメンション、リリース通知、すでに対応済みの会話で受信トレイが埋まっていることに気づきます。更新の一部はメールで届き、一部は GitHub の受信トレイに届き、モバイルでは見逃すものもあります。エンジニアは、どのアクティビティがサブスクリプションを作成するのかを理解し、管理しやすい配信ワークフローを設定する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -56,21 +82,25 @@ GitHub では、Web インターフェイスと GitHub Mobile に通知の受信
 
 通知は、関連するアクティビティがあったことを知らせます。それ自体が永続的なチームの割り当てシステムになるわけではありません。Issue に担当者や期限が必要なら、Issue またはプロジェクトを更新してください。PR にレビューが必要なら、リポジトリのレビューワークフローを使ってください。通知を受けて対応した後は、元の作業が続いていても通知を「完了」にできます。この違いを理解すると、受信トレイの整理とプロジェクトの完了を混同せずに済みます。
 
-## よくある落とし穴
+:::predict レビュー担当者は通常のリポジトリメールを減らしたいが、直接のレビュー依頼は引き続き受け取りたい。忙しいスレッドをミュートする前に、何を確認すべきか。
+通知が届いた理由、リポジトリの watch 設定、レビュー依頼の配信設定を確認する。設定変更後に実際の依頼を試し、意図した受信箱へ届くことを確認する。
+:::
 
+:::warning よくある落とし穴
 - **すべての通知を新しいタスクとして扱う。** 対応する前に理由と元の作業の状態を確認してください。
 - **すべてのリポジトリを既定でウォッチする。** 注意が必要な作業に応じてサブスクリプションの範囲を選んでください。
 - **「完了」にすると Issue がクローズされると考える。** 「完了」は受信トレイの通知に適用され、元の会話には適用されません。
 - **フォローアップの計画なしに項目を保存する。** 適切なチームの作業管理ツールに担当者や期限を記録してください。
 - **認証済みアドレスと同期の動作を確認せずにメールに依存する。** 現在の通知設定で配信を確認してください。
 - **サブスクリプションを変更するためにフィルターを作成する。** フィルターは受信トレイを整理します。どの更新を受け取るかはサブスクリプション設定で制御します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 通知はサブスクライブ済み、または直接関連するアクティビティに対応することを説明する。
 - Web、モバイル、メールの配信方法を特定する。
 - 受信トレイでの選別操作と、元の Issue やプルリクエストへの変更を区別する。
 - 必要な作業を見逃さずにノイズを減らせるサブスクリプションとフィルターの設定を選ぶ。
+:::
 
 ## まとめ
 

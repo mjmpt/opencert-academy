@@ -1,15 +1,40 @@
 ---
-exam: github-foundations
-lang: pt-br
 id: ghf-l-032
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-7.2
+lang: pt-br
 title: Encontrando um caminho útil para contribuir
-summary: Descreva como os recursos do GitHub ajudam as pessoas a descobrir projetos de código aberto, conhecer as expectativas
-  do projeto e fazer contribuições que os responsáveis pela manutenção possam avaliar.
+summary: Descreva como os recursos do GitHub ajudam as pessoas a descobrir projetos de código aberto, conhecer as expectativas do projeto e fazer
+  contribuições que os responsáveis pela manutenção possam avaliar.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/get-started/exploring-projects-on-github
+  title: Exploring projects on GitHub
+  checked: '2026-12-13'
+  expect:
+  - Discover interesting projects on GitHub
+  - contribute to open source by collaborating with other people
+- url: https://docs.github.com/en/discussions/collaborating-with-your-community-using-discussions/collaborating-with-maintainers-using-discussions
+  title: Collaborating with maintainers using discussions
+  checked: '2026-12-13'
+  expect:
+  - contribute to the goals, plans, health, and community
+  - open forum for conversation among maintainers and the community
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma agência municipal de transporte encontra uma pequena ferramenta de código aberto que converte alertas de serviço em formatos acessíveis. Uma analista quer ajudar a melhorar um guia de configuração confuso, enquanto um engenheiro identificou um defeito reproduzível. O projeto tem issues públicas e orientações para contribuições, mas nenhum dos funcionários já trabalhou com os responsáveis pela manutenção.
+:::
 
 ## O que você precisa saber
 
@@ -58,16 +83,19 @@ O responsável pela manutenção pode inspecionar o diff e as evidências dos te
 | Discussão | Explorar uma pergunta ou proposta | Comentários e direcionamento da comunidade |
 | Pull request | Revisar uma alteração proposta | Decisão dos responsáveis pela manutenção sobre um diff específico |
 
-## Erros comuns
+:::predict Evidência: um app de revisão de código foi solicitado para três repositórios piloto, mas a tela de instalação também oferece todos os repositórios e o app pede acesso a membros da organização sem relação declarada com a geração de achados. O que o revisor deve resolver antes da instalação?
+Resposta: confirme o publicador e a finalidade do app, pergunte por que a permissão de membros é necessária e selecione apenas os repositórios piloto, se houver suporte. Pause a aprovação até que as permissões solicitadas correspondam a uma função documentada.
+:::
 
+:::warning Erros comuns
 - **Escolher apenas pelo número de estrelas.** Avalie a manutenção, a licença, a segurança e a compatibilidade operacional.
 - **Publicar segredos em um relato de reprodução.** Sanitize registros, dados de exemplo e configurações antes de compartilhá-los.
 - **Abrir um pull request sem ler as orientações para contribuições.** Siga o processo e as verificações preferidos pelo projeto.
 - **Usar uma issue para toda pergunta.** Verifique se as discussões ou a documentação existente são o lugar mais adequado.
 - **Presumir que um patch proposto será aceito.** Os responsáveis pela manutenção decidem se e quando vão integrar as contribuições.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Relacione as ferramentas de descoberta à exploração geral, à pesquisa direcionada e ao salvamento de repositórios.
 - Diferencie issues, discussões e pull requests de acordo com suas finalidades.
 - Descreva como um fork pode fornecer uma cópia separada para uma contribuição proposta.
@@ -77,6 +105,7 @@ O responsável pela manutenção pode inspecionar o diff e as evidências dos te
 Um projeto público não é uma fila de solicitações controlada por uma organização. Os responsáveis pela manutenção definem as prioridades, estabelecem os requisitos para contribuições e decidem se uma proposta pertence ao projeto. Uma empresa ainda pode planejar em torno de uma dependência mantendo uma alternativa testada, alocando tempo de engenharia ou escolhendo outro componente. Uma comunicação clara ajuda os responsáveis pela manutenção a entender o impacto, mas a urgência dentro de uma organização não altera automaticamente o roteiro do projeto.
 
 Quando uma contribuição é aceita, mantenha o registro interno vinculado ao pull request de origem e à versão que a inclui. Isso facilita o rastreamento de atualizações futuras. Se os responsáveis pela manutenção sugerirem um projeto diferente, compare a alternativa com a necessidade original em vez de insistir na primeira implementação. O objetivo é resolver um problema de usuário ou operacional de uma maneira compatível com o projeto, mantendo os controles locais para testes e implantação.
+:::
 
 ## Resumo
 

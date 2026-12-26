@@ -1,14 +1,39 @@
 ---
-exam: github-foundations
-lang: ja
 id: ghf-l-032
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-7.2
+lang: ja
 title: 貢献するための有用な方法を見つける
 summary: GitHub の機能が、オープンソースの作業を見つけ、プロジェクトの期待事項を学び、メンテナーが評価できる貢献を行ううえで、どのように役立つかを説明します。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/get-started/exploring-projects-on-github
+  title: Exploring projects on GitHub
+  checked: '2026-12-13'
+  expect:
+  - Discover interesting projects on GitHub
+  - contribute to open source by collaborating with other people
+- url: https://docs.github.com/en/discussions/collaborating-with-your-community-using-discussions/collaborating-with-maintainers-using-discussions
+  title: Collaborating with maintainers using discussions
+  checked: '2026-12-13'
+  expect:
+  - contribute to the goals, plans, health, and community
+  - open forum for conversation among maintainers and the community
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある都市交通機関が、運行情報をアクセシブルな形式に変換する小規模なオープンソースツールを見つけました。アナリストは分かりにくいセットアップガイドの改善に協力したいと考え、エンジニアは再現可能な不具合を特定しました。このプロジェクトには公開されているイシューと貢献ガイドがありますが、どちらの職員もこれまでそのメンテナーと関わったことはありません。
+:::
 
 ## 知っておくべきこと
 
@@ -57,16 +82,19 @@ Scope: parser behavior only; no formatting changes
 | ディスカッション | 質問や提案を検討する | コミュニティからのフィードバックと方針 |
 | プルリクエスト | 提案された変更をレビューする | 特定の差分に対するメンテナーの判断 |
 
-## よくある落とし穴
+:::predict 証拠: 3つのパイロットリポジトリ向けにコードレビューアプリが申請されているが、インストール画面にはすべてのリポジトリを対象とする選択肢もある。アプリは報告機能と無関係な組織メンバー情報へのアクセスも要求している。インストール前にレビュー担当者は何を解決すべきか。
+回答: アプリの公開者と目的を確認し、メンバー権限が必要な理由を尋ねる。可能ならパイロット対象のリポジトリだけを選ぶ。要求権限が文書化された機能に合うまで承認を保留する。
+:::
 
+:::warning よくある落とし穴
 - **スターの数だけで選ぶ。** メンテナンス状況、ライセンス、安全性、運用上の適合性を評価します。
 - **再現手順に秘密情報を載せる。** 共有する前にログ、サンプルデータ、設定から機密情報を取り除きます。
 - **貢献ガイドを読まずにプルリクエストを作成する。** プロジェクトが推奨する手順とチェックに従います。
 - **あらゆる質問にイシューを使う。** ディスカッションや既存のドキュメントのほうが適切か確認します。
 - **提案したパッチが採用された作業だと思い込む。** 貢献をマージするか、いつマージするかはメンテナーが決めます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 発見用ツールを、幅広い探索、対象を絞った検索、リポジトリの保存の各用途に対応させます。
 - イシュー、ディスカッション、プルリクエストを目的に基づいて区別します。
 - フォークによって、貢献案のための独立したコピーを用意できることを説明します。
@@ -76,6 +104,7 @@ Scope: parser behavior only; no formatting changes
 公開プロジェクトは、組織が管理するリクエスト窓口ではありません。メンテナーは優先順位を決め、貢献要件を定め、提案がプロジェクトに適しているかを判断します。企業は、テスト済みの代替手段を維持する、エンジニアリングの時間を確保する、別のコンポーネントを選ぶなどして、依存関係に備えた計画を立てられます。影響をメンテナーが理解できるよう明確に伝えることは役立ちますが、組織内の緊急性によってプロジェクトのロードマップが自動的に変わるわけではありません。
 
 貢献が受け入れられたら、上流のプルリクエストと、それを含むリリースに内部記録をリンクしておきます。こうすることで、後のアップグレードで経緯を追跡しやすくなります。メンテナーから別の設計を提案された場合は、最初の実装に固執せず、元のニーズに照らして代替案を比較します。目的は、プロジェクトに適合する方法でユーザーや運用上の問題を解決しながら、テストとデプロイに関するローカルな管理を維持することです。
+:::
 
 ## まとめ
 

@@ -1,14 +1,37 @@
 ---
-exam: github-foundations
-lang: es
 id: ghf-l-012
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-2.5
+lang: es
 title: Mantenga un repositorio utilizable a medida que cambia
 summary: Mantener una superficie de colaboración clara y segura.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/repositories/archiving-a-github-repository/archiving-repositories
+  title: Archiving repositories (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - You can archive a repository to make it read-only for all users
+- url: https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-template-repository
+  title: Creating a template repository (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - You can make an existing repository a template
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un grupo de ciencia de datos ha terminado un proyecto piloto y se prepara para entregar su repositorio al equipo central de ingeniería. El proyecto aún tiene incidencias abiertas, instrucciones de configuración desactualizadas y una rama que ya no debería recibir cambios. El equipo debe preservar el historial útil, aclarar la titularidad y evitar convertir por error un proyecto activo en uno de solo lectura.
+:::
 
 ## Lo que necesita saber
 
@@ -58,20 +81,70 @@ El equipo central registra cuál es la ubicación oficial y quién se encarga de
 
 En un repositorio activo, el mantenimiento incluye revisar los permisos y las comprobaciones obligatorias cuando cambia la titularidad. Retire el acceso solo mediante el proceso habitual de la organización y conserve el contexto de auditoría necesario. Mantenga las plantillas de incidencias y las instrucciones de contribución alineadas con las expectativas actuales de soporte. Un repositorio puede permitir técnicamente la escritura y aun así tener un mantenimiento deficiente si las solicitudes desaparecen sin clasificación. El objetivo es que el estado y la vía para actuar sean claros.
 
-## Errores habituales
+:::predict Un repository retirado debe seguir disponible como referencia histórica. Un proyecto sucesor ya acepta nuevas contribuciones. ¿Qué debe comprobar quien posee el repository antes de archivarlo?
+Confirma que no quede trabajo que requiera escritura, traslada o resuelve las tareas abiertas y dirige a quienes leen al sucesor. Verifica que dejar el original en modo de solo lectura encaje en el plan de retención.
+:::
 
+```oca-lab
+{
+  "id": "ghf-012-review",
+  "type": "branch",
+  "title": "Retirar un proyecto de forma segura",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "La biblioteca antigua recibirá una corrección final la semana que viene. Después el equipo quiere conservar un registro de solo lectura. ¿Cuándo debe archivarla quien la posee?",
+      "choices": [
+        {
+          "label": "Termina y verifica la corrección final antes de archivar.",
+          "verdict": "best",
+          "outcome": "El cambio previsto aún puede pasar por revisión.",
+          "explain": "El archivado deja el repository en solo lectura mientras permanezca archivado.",
+          "next": "second"
+        },
+        {
+          "label": "Archívalo ahora y espera que quienes colaboran integren la corrección con normalidad.",
+          "verdict": "avoid",
+          "outcome": "La integración prevista no puede continuar como se esperaba.",
+          "explain": "El modo de solo lectura entra en conflicto con la actualización pendiente."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "La corrección se publicó. Algunas personas siguen llegando mediante marcadores antiguos. ¿Qué paso de transición les ayuda a encontrar soporte?",
+      "choices": [
+        {
+          "label": "Actualiza el README antiguo con el proyecto sustituto y la vía de soporte antes de archivarlo.",
+          "verdict": "best",
+          "outcome": "Quienes llegan desde un marcador tienen un destino claro.",
+          "explain": "La introducción conservada puede explicar dónde se trasladó el mantenimiento activo."
+        },
+        {
+          "label": "Elimina el proyecto antiguo y confía en que los usuarios encuentren el sustituto.",
+          "verdict": "avoid",
+          "outcome": "Los enlaces históricos pierden su destino previsto.",
+          "explain": "La eliminación contradice el requisito de conservar el registro."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores habituales
 - **Archivar para ocultar un proyecto sin terminar.** Resuelva la titularidad y comunique el estado antes de convertirlo en uno de solo lectura.
 - **Suponer que archivar equivale a eliminar.** Los repositorios archivados siguen apareciendo en las búsquedas y conservan su contenido.
 - **Esperar que una plantilla actualice las copias existentes.** Planifique cómo recibirán los consumidores los cambios futuros.
 - **Usar una bifurcación como copia oficial con mantenimiento sin decirlo.** Aclare quién es responsable del proyecto de origen y de las versiones.
 - **Dejar obsoletas las incidencias y las instrucciones durante la transferencia.** Actualice las indicaciones del repositorio y gestione deliberadamente el trabajo abierto.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Diferenciar una plantilla, una bifurcación, un repositorio activo y uno archivado.
 - Identificar el efecto del archivado en el contenido, la colaboración y los permisos.
 - Reconocer las tareas de comunicación y limpieza recomendadas antes de archivar.
 - Elegir acciones de mantenimiento que aclaren la titularidad y el estado a los usuarios.
+:::
 
 ## Resumen
 

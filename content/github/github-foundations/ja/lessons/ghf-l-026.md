@@ -1,14 +1,39 @@
 ---
-exam: github-foundations
-lang: ja
 id: ghf-l-026
+exam: github-foundations
+objective_ids:
+- ghf-6.1
+lang: ja
 title: 2FAとパスキーでアカウントへのアクセスを保護する
 summary: 復旧に伴うリスクを考慮しながら、二要素認証の方法とパスキーを選択し、管理する。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa
+  title: Securing your account with two-factor authentication (2FA) (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - You can set up your account on GitHub to require an authentication code in addition to your password when you sign in.
+  - You can set up a variety of recovery methods to access your account if you lose your two-factor authentication credentials.
+- url: https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication
+  title: Configuring two-factor authentication (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Passkeys allow you to sign in securely to GitHub in your browser
+  - passkeys satisfy both password and 2FA requirements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Skills measured as of January 2026
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある非営利団体のリリースエンジニアは、署名済みリリースを公開し、複数のリポジトリを管理できるGitHubアカウントを持っています。エンジニアはスマートフォンに認証アプリを設定していましたが、その端末を交換することになり、アカウント復旧のリスクを増やさずにパスキーでサインインを簡単にできるか尋ねています。古い端末を消去する前に、認証要素、登録方法、復旧の準備について説明する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -54,20 +79,77 @@ GitHubの設定ドキュメントでは、パスキーを追加する前に、TO
 
 スマートフォンを紛失した場合は、登録済みの別の方法または復旧コードを使用します。どちらも利用できない場合は、GitHubのアカウント復旧手順に従ってください。組織のオーナーは、ユーザーに復旧コードをチャットで送るよう求めてはいけません。アカウント復旧後、特にデバイスやセッションが侵害された証拠がある場合は、組織のメンバーシップとリポジトリへのアクセスを確認してください。
 
-## よくある落とし穴
+### 診断例: デバイス交換中も動作中の復旧経路を保つ
 
+エンジニアは古い電話でまだサインインできるため、交換機を登録している間はその動作中の方法を残す。承認済みの保護場所に復旧コードがあることを確認し、新しいサポート対象要素を設定して、別のブラウザーセッションでテストする。新しいサインインと復旧経路の動作を確認してから古い認証器を無効にする。復旧コードを再生成すると以前のセットは置き換わるため、その操作が必要なら保護されたコピーも更新する。
+
+その後、リポジトリのツールは別に確認する。ブラウザーの2FA登録では SSH 認証は設定されず、HTTPS Git 操作ではアカウントパスワードではなく承認済み個人アクセストークンを使う。復旧コードをチャットで送ったり、issue に置いたりしない。新しいデバイス設定が失敗したら、古い動作中の方法を保ち、消去や交換前に登録問題を解決する。
+
+:::predict 証拠: エンジニアは古い電話でまだサインインできるが、新しい認証器をテストしていない。電話は今日工場出荷状態にリセットする予定である。ロックアウトのリスクを下げる手順は何か。
+古い電話をリセットする前に、保護された復旧コードを確認し、新しい方法を登録し、別セッションで新たにサインインして試す。新しい方法と復旧経路を確認した後にのみ古い認証器を無効にする。設定が失敗した場合は、現在動作する方法を残してから問題を解決する。
+:::
+
+```oca-lab
+{
+  "id": "ghf-026-safe-authenticator-replacement",
+  "type": "branch",
+  "title": "復旧手段を失わずに認証器を交換する",
+  "prompt": "合成したアカウントケース: リリースエンジニアは古い電話でサインインできるが、新しい認証器は未テストで、今日古い電話を工場出荷状態にリセットする予定である。最初の操作を選び、次に安全な完了確認を選ぶ。",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "古い電話をリセットする前に何をすべきか。",
+      "choices": [
+        {
+          "label": "現在の認証器を削除し、必要ならアカウント復旧に頼る。",
+          "verdict": "avoid",
+          "outcome": "交換機のアクセスを確認する前に唯一テスト済みの方法を削除すると、ロックアウトにつながる可能性がある。",
+          "explain": "登録中は動作する方法を残す。"
+        },
+        {
+          "label": "保護された復旧コードを確認し、古い方法が使える間に新しい方法を登録する。",
+          "verdict": "best",
+          "outcome": "新しいアクセスを確立する間、現在の方法を引き続き使える。",
+          "explain": "復旧は登録後に考えるものではなく、登録手順の一部である。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "古い認証器を無効にしてよいと判断する証拠は何か。",
+      "choices": [
+        {
+          "label": "新しい方法でブラウザーから新たにサインインし、復旧経路も利用可能であることを確認する。",
+          "verdict": "best",
+          "outcome": "新規サインイン成功と保護された復旧手段によって、ロックアウトのリスクが下がる。",
+          "explain": "古い方法を削除する前にテストする。"
+        },
+        {
+          "label": "デバイスにパスキーのプロンプトが表示されたため、設定完了と見なす。",
+          "verdict": "avoid",
+          "outcome": "プロンプトが見えただけでは登録やサインイン成功は分からない。",
+          "explain": "実際のサインイン経路を検証する。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **先に古い要素を削除する。** 使える方法を無効にする前に、交換用の方法を登録してテストしてください。
 - **パスキーを復旧計画とみなす。** デバイスを紛失すると、バックアップ方法またはアカウント復旧が必要になる場合があります。
 - **復旧コードをデバイスのそばに保存する。** 別のアクセス制御がある保護された場所に保管してください。
 - **ブラウザーの2FAとGitの認証を混同する。** HTTPSではトークンを、SSHでの操作ではSSHキーを使用してください。
 - **SMSがどこでも使えると思い込む。** サポート対象の国を確認し、ユーザーの状況に合った信頼できる方法を選んでください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 2FAがパスワードに加えて証明を追加する仕組みを説明する。
 - 利用できる認証要素の種類とパスキーの役割を見分ける。
 - 認証デバイスを交換または紛失する前に復旧を計画する。
 - ブラウザーでのサインインと、HTTPSトークンおよびSSH認証を区別する。
+:::
 
 ## まとめ
 

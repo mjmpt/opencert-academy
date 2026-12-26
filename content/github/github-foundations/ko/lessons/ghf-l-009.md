@@ -1,14 +1,44 @@
 ---
-exam: github-foundations
-lang: ko
 id: ghf-l-009
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-2.2
+lang: ko
 title: 반복 가능한 시작 구조로 리포지토리 만들기
 summary: 새 프로젝트가 유지 관리하기 쉬운 출발점을 갖도록 리포지토리 소유권, 표시 여부, 초기화 및 템플릿 설정을 선택합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository
+  title: Creating a new repository
+  checked: '2026-12-13'
+  expect:
+  - You can create a new repository on your personal account or any organization where you have sufficient permissions
+  - You can create a new repository on your personal account or any organization where you have sufficient permissions
+- url: https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-template-repository
+  title: Creating a template repository
+  checked: '2026-12-13'
+  expect:
+  - You can make an existing repository a template
+  - Branches created from a template have unrelated histories
+- url: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-branches-in-your-repository
+  title: Managing branches in your repository
+  checked: '2026-12-13'
+  expect:
+  - Whenever you propose a change in Git, you create a new branch
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 비영리 기술 그룹에서 여러 자원봉사 팀이 관리하는 소규모 서비스를 몇 개 출시합니다. 현재 새 리포지토리마다 기본 브랜치가 다르고, 문서가 없거나 시작 파일 구성이 일관되지 않습니다. 유지 관리자는 프로젝트마다 이력과 소유권은 독립적으로 유지하면서도 새 프로젝트가 동일하고 유용한 구조로 시작하기를 원합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -53,20 +83,24 @@ summary: 새 프로젝트가 유지 관리하기 쉬운 출발점을 갖도록 �
 
 Create repository를 클릭하기 전에 소유자, 이름, 표시 여부, 템플릿 또는 가져오기 선택, 초기 파일 및 가져오는 경우 해시 알고리즘을 확인합니다. 만든 후에는 기본 브랜치, 권한 및 리포지토리 설정을 검증합니다. 이 짧은 검토를 통해 리포지토리가 비어 있을 때 실수를 찾아내고 파일 노출이나 잘못된 브랜치를 기준으로 자동화를 구성할 가능성을 줄입니다.
 
-## 흔히 발생하는 문제
+:::predict 네 팀이 같은 초기 디렉터리 구조와 기여 안내를 가진 독립 repository를 필요로 합니다. 각 팀이 스크린샷을 보고 구조를 다시 만들어야 합니까?
+승인된 template repository를 사용하고 새 repository마다 소유자와 공개 범위를 검토합니다. 기여자를 초대하기 전에 생성된 파일을 확인합니다. 시작 구조를 공유해도 각 프로젝트의 접근 결정을 따로 해야 합니다.
+:::
 
+:::warning 흔히 발생하는 문제
 - **업스트림 기여에 템플릿 선택.** 템플릿은 관련 없는 이력을 만듭니다. 업스트림 협업이 목적이라면 포크합니다.
 - **템플릿이 언제나 기본 브랜치만 복사한다고 가정.** 만든 사람은 모든 브랜치를 포함하도록 선택할 수 있습니다.
 - **가져오기 중 중복 파일 미리 채우기.** 기존 이력이 새로 초기화된 README 또는 라이선스 파일과 충돌할 수 있습니다.
 - **콘텐츠를 검토하지 않고 리포지토리 표시 여부 변경.** 공개 표시 여부는 리포지토리를 인터넷의 모든 사람에게 공개합니다.
 - **브랜치를 별도의 권한 경계로 취급.** 리포지토리 권한과 규칙은 브랜치 전반에 계속 적용됩니다.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 반복 가능한 시작 구조에는 템플릿을, 업스트림 프로젝트에 기여하려면 포크를 선택합니다.
 - 템플릿에서 생성된 리포지토리는 관련 없는 이력을 갖는다고 설명합니다.
 - 리포지토리 생성 시 주요 결정 사항인 소유자, 이름, 표시 여부, 초기화 및 가져오기 호환성을 파악합니다.
 - 브랜치를 병렬 작업으로, 기본 브랜치를 구성 가능한 리포지토리 메타데이터로 설명합니다.
+:::
 
 ## 요약
 

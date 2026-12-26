@@ -1,14 +1,39 @@
 ---
-exam: github-foundations
-lang: ja
 id: ghf-l-020
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-4.4
+lang: ja
 title: 開発コンテナーでCodespacesを再現可能にする
 summary: 開発コンテナーの構成を使用して、コントリビューターがCodespacesを作成するときに、ツールチェーンとセットアップ手順を一貫させます。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/codespaces/about-codespaces/what-are-codespaces
+  title: What are GitHub Codespaces? (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - A codespace is a development environment that's hosted in the cloud
+  - Each codespace you create is hosted by GitHub in a Docker container
+- url: https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration/introduction-to-dev-containers
+  title: Introduction to dev containers (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - the default dev container configuration is used
+  - If you don’t define a configuration in the repository then GitHub Codespaces uses a default configuration
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある製品チームは、Node.js、ローカルデータベース、コマンドラインのテストスイートを使用するサービスをサポートしています。新入社員は初日に、ランタイムの不一致やツールの不足への対応に追われています。リポジトリの所有者は、プロジェクトの要件が常にそろったクラウド環境で、コントリビューターが作業を開始できるようにしたいと考えています。
+:::
 
 ## 知っておくべきこと
 
@@ -69,21 +94,78 @@ Codespaceが起動しない場合は、関係のない設定を繰り返し変�
 
 Codespaceが正常に起動しても、それは本番環境へのデプロイテストではありません。コンテナーの目的は開発です。本番環境とは権限、サービスエンドポイント、データが異なる場合があります。デプロイの検証は、実際のCIやリリースプロセスで行ってください。この境界を明確にすると、開発環境で本番環境の認証情報を安全に使える、または運用上のあらゆる条件を検証できるという誤解を避けられます。
 
-## よくある落とし穴
+### 診断例: ツールの不足と設定未適用を区別する
 
+新入社員から、リポジトリの dev container 設定には Node.js 環境とプロジェクトツールが指定されているのに、すでに起動済みの codespace では古いランタイムのままだと報告された。選択中の設定を確認し、設定変更後にコンテナを再ビルドしたかを調べる。devcontainer.json を編集しても、既存環境の中身がその場で変わるわけではない。設定が要求ツールのないイメージや Dockerfile を参照する場合は、エディターテーマや無関係な個人設定を変更せず、その参照先とビルド出力を調べる。
+
+セットアップコマンドと参照先イメージは、実行可能なサプライチェーン入力として扱う。レビューし、本番認証情報は使わず、クリーンな codespace から設定をテストする。起動成功が証明するのは環境を作れることだけであり、本番と一致することやデプロイを検証できることではない。ビルドとリリースのチェックは CI に任せる。
+
+:::predict 証拠: 必須ツールを追加するため devcontainer.json を更新したが、既存 codespace ではまだツールが見つからない。ファイルには意図した設定が記載され、参照先イメージも存在する。Dockerfile を変更する前に、コントリビューターは何をすべきか。
+既存 codespace を再ビルドして更新済み設定を適用し、選択された設定を確認する。再ビルド後もツールがない場合は、参照先イメージまたはセットアップ手順とそのビルド出力を調べる。再ビルドされていない環境を、新しい設定が失敗した証拠と扱わない。
+:::
+
+```oca-lab
+{
+  "id": "ghf-020-rebuild-devcontainer",
+  "type": "branch",
+  "title": "dev container の変更を安全に適用する",
+  "prompt": "合成したオンボーディングケース: リポジトリの devcontainer 設定を変更して必須ランタイムツールを追加した。既存 codespace ではツールがないと報告され、参照先イメージは利用可能である。次の確認を選び、その後に結果を検証する。",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Dockerfile を変更する前に、新入社員がすべきことは何か。",
+      "choices": [
+        {
+          "label": "無関係なツールをもう1つ追加し、エディターを再起動する。",
+          "verdict": "avoid",
+          "outcome": "エディターの再起動ではリポジトリのコンテナ変更は適用されず、ツール設定もまだ試されていない。",
+          "explain": "既存環境にコミット済みの設定が適用されたか確認する。"
+        },
+        {
+          "label": "選択中の設定を確認し、既存 codespace を再ビルドする。",
+          "verdict": "best",
+          "outcome": "再ビルドによって、更新された設定が実行中 codespace に適用される。",
+          "explain": "設定ファイルを編集しても、既存環境の中身は変わらない。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "再ビルドが完了した。オンボーディング issue を閉じる前に、所有者はどの証拠を集めるべきか。",
+      "choices": [
+        {
+          "label": "起動に成功したことを、本番環境と codespace が一致する証拠として扱う。",
+          "verdict": "avoid",
+          "outcome": "codespace は開発環境であり、権限、サービス、データが異なる可能性がある。",
+          "explain": "CI とリリース検証は別のチェックとして維持する。"
+        },
+        {
+          "label": "再ビルド後の環境で必須ツールが利用できることを確認し、クリーンな codespace からテストする。",
+          "verdict": "best",
+          "outcome": "カスタマイズ済みコンテナに頼らず、新しいコントリビューター向けの設定済み環境を検証できる。",
+          "explain": "ツールがまだ見つからない場合は、イメージとセットアップ手順をレビューする。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - Codespaceがローカルコンテナーだと思い込む。CodespaceはGitHubが仮想マシン上でホストします。
 - 既定のイメージにプロジェクトの依存関係がすべて含まれると思い込む。共有する要件はリポジトリの構成に記載します。
 - `devcontainer.json`を編集した後も古い環境で作業を続ける。構成の変更を適用するには再構築します。
 - 個人用のテーマやエイリアスをチーム共有の構成に追加する。個人設定にはdotfilesやエディターの設定を使います。
 - インストールスクリプトをレビューせずに追加する。セットアップ構成は実行可能なコードとして扱い、参照元とその影響を確認します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Codespacesをクラウドでホストされる開発環境として説明する。
 - リポジトリの開発コンテナーファイルが、再現可能なプロジェクトセットアップを提供することを理解する。
 - 主要な構成ファイルの場所が`.devcontainer/devcontainer.json`であることを把握する。
 - 共有するプロジェクト要件と個人用エディターのカスタマイズを区別する。
 - 構成の変更を適用するには、コンテナーの再構築が必要な場合があると理解する。
+:::
 
 ## まとめ
 

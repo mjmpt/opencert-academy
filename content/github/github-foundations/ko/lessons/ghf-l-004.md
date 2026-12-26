@@ -1,14 +1,39 @@
 ---
-exam: github-foundations
-lang: ko
 id: ghf-l-004
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.4
+lang: ko
 title: 팀에 적합한 GitHub 계정 경계 선택
 summary: 사용자, 조직, 엔터프라이즈 계정을 비교하여 ID, 공유 소유권, 관리 기능을 적절한 수준에 배치합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/get-started/learning-about-github/types-of-github-accounts
+  title: Types of GitHub accounts
+  checked: '2026-12-13'
+  expect:
+  - Every person who uses GitHub signs in to a user account
+  - an enterprise account allows central management of multiple organizations
+- url: https://docs.github.com/en/get-started/learning-about-github/githubs-plans
+  title: GitHub's plans
+  checked: '2026-12-13'
+  expect:
+  - GitHub Enterprise includes two deployment options
+  - GitHub Free for organizations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 지역 엔지니어링 회사에는 각자 저장소, 소유자, 릴리스 프로세스를 보유한 제품 그룹이 8개 있습니다. 보안 책임자는 이 그룹 전반에 적용되는 중앙 정책과 결제를 필요로 하고, 개발자들은 각자의 기여가 올바르게 기록되기를 원합니다. 플랫폼 관리자는 저장소를 이전하기 전에 각 경계를 제공하는 계정 유형을 파악해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -64,21 +89,71 @@ GitHub Enterprise Cloud는 GitHub에서 호스팅합니다. GitHub Enterprise Se
 | Enterprise Server | 자체 호스팅 엔터프라이즈 배포 | 고객 관리자 | 회사가 GitHub 인프라를 운영함 |
 | Enterprise Cloud | GitHub 호스팅 엔터프라이즈 배포 | GitHub 및 고객 관리자 | 조직이 호스팅 엔터프라이즈 제어 기능을 사용함 |
 
-## 흔한 문제
+:::predict 현재 maintainer가 떠나도 세 팀이 하나의 공유 프로젝트 소유자를 유지해야 합니다. 각 기여자는 개별 신원이 필요합니다. 어떤 계정이 repository를 소유해야 합니까?
+공유 소유권을 위해 organization을 사용하고 각 기여자에게 자신의 계정으로 접근 권한을 줍니다. 개인 신원을 분리하면 퇴사 시 프로젝트 소유권 이전 없이 구성원 자격만 바꿀 수 있습니다.
+:::
 
+```oca-lab
+{
+  "id": "ghf-004-review",
+  "type": "branch",
+  "title": "두 번째 팀을 위한 소유권 계획하기",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "새 프로젝트는 첫 maintainer보다 오래 유지되어야 합니다. 두 팀이 함께 관리합니다. 어디에 만들어야 합니까?",
+      "choices": [
+        {
+          "label": "공유 organization 아래에 repository를 만듭니다.",
+          "verdict": "best",
+          "outcome": "그룹이 소유권을 유지합니다.",
+          "explain": "팀은 직원 한 명의 개인 repository에 의존하지 않고 접근을 관리할 수 있습니다.",
+          "next": "second"
+        },
+        {
+          "label": "첫 maintainer의 개인 repository를 사용하고 비밀번호를 공유합니다.",
+          "verdict": "avoid",
+          "outcome": "프로젝트가 개인 자격 증명 공유에 의존합니다.",
+          "explain": "이 방식은 누가 어떤 작업을 했는지 불분명하게 만들고 퇴사를 복잡하게 합니다."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "계약자의 업무가 끝났습니다. 다른 기여자들은 계속 작업해야 합니다. 소유자는 무엇을 검토해야 합니까?",
+      "choices": [
+        {
+          "label": "계약자의 직접 권한과 팀 권한을 검토하고 더 이상 필요하지 않은 권한을 제거합니다.",
+          "verdict": "best",
+          "outcome": "검토 범위는 퇴사하는 기여자에게 한정됩니다.",
+          "explain": "개별 계정을 사용하면 프로젝트를 옮기지 않고 접근 권한을 변경할 수 있습니다."
+        },
+        {
+          "label": "repository를 다음 maintainer의 개인 계정으로 옮깁니다.",
+          "verdict": "avoid",
+          "outcome": "이전으로 또 다른 개인 소유 의존성이 생깁니다.",
+          "explain": "인사 변경 때문에 공유 소유자를 포기할 필요는 없습니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 문제
 - 조직을 로그인 계정으로 취급합니다. 사용자는 자신의 사용자 계정으로 로그인하며, 활동은 계속 해당 계정에 귀속됩니다.
 - 엔터프라이즈 계정을 저장소 소유자로 사용합니다. 조직이 팀 저장소를 소유하고, 엔터프라이즈 계정은 여러 조직을 중앙에서 관리합니다.
 - 관리형 사용자가 개인 계정처럼 작동한다고 가정합니다. 외부 기여와 공개 게시가 필요한지 확인하세요.
 - 모든 플랜에 모든 엔터프라이즈 기능이 포함된다고 가정합니다. 현재 플랜 및 배포 문서를 확인하세요.
 - 모든 팀 리드에게 조직 소유자 권한을 부여합니다. 조직 역할과 팀을 사용하여 필요한 관리 액세스만 할당하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 사용자, 조직, 엔터프라이즈 계정의 책임을 구분합니다.
 - 팀에 공유 소유권과 액세스 관리가 필요할 때 조직을 선택합니다.
 - 엔터프라이즈 계정이 여러 조직을 위한 중앙 관리 계층임을 파악합니다.
 - 배포 수준에서 Enterprise Cloud와 Enterprise Server를 비교합니다.
 - 관리형 사용자 제한이 외부 협업에 영향을 미치는 이유를 파악합니다.
+:::
 
 ## 요약
 

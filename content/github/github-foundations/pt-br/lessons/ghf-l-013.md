@@ -1,15 +1,39 @@
 ---
-exam: github-foundations
-lang: pt-br
 id: ghf-l-013
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-3.1
+lang: pt-br
 title: Encaminhe o trabalho da equipe por meio de issues, pull requests e discussões
-summary: Escolha o espaço de colaboração do GitHub adequado a uma tarefa rastreada, uma mudança proposta ou uma conversa aberta
-  da comunidade.
+summary: Escolha o espaço de colaboração do GitHub adequado a uma tarefa rastreada, uma mudança proposta ou uma conversa aberta da comunidade.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/issues/tracking-your-work-with-issues/about-issues
+  title: About issues (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Issues can track bug reports, new features and ideas
+  - create issues in your repository to plan, discuss, and track work
+- url: https://docs.github.com/en/discussions/collaborating-with-your-community-using-discussions/about-discussions
+  title: About discussions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Use discussions to ask and answer questions, share information, make announcements
+  - an administrator must enable GitHub Discussions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma pequena empresa de software mantém uma ferramenta de linha de comando pública e um serviço interno de implantação. O suporte informa que uma opção de configuração é ignorada após uma atualização. Ao mesmo tempo, um colaborador propõe uma correção de código, enquanto usuários querem discutir se a opção deve ser renomeada. Os mantenedores precisam de uma forma de rastrear o defeito, revisar a mudança em si e promover uma conversa mais ampla sobre o produto sem misturar esses registros.
+:::
 
 ## O que você precisa saber
 
@@ -59,20 +83,24 @@ Antes de usar esses recursos, definam um pequeno conjunto de convenções para o
 
 Uma issue aberta não garante que o trabalho esteja em andamento. Um PR mesclado não prova que um recurso foi implantado para todos os clientes. Uma discussão com muitos comentários não representa automaticamente uma decisão da equipe. Usem rótulos, campos de projeto, marcos, status de revisão ou um resumo escrito da decisão, quando estiverem configurados. Cada recurso fornece registros de colaboração, enquanto a equipe continua responsável por manter o status correto e a responsabilidade bem definida.
 
-## Armadilhas comuns
+:::predict Uma pessoa da comunidade pergunta se o projeto deve oferecer suporte a outra plataforma. A equipe ainda não decidiu e não há código proposto. Onde a conversa deve começar?
+Use uma discussão, se estiver habilitada. Quando a equipe concordar com uma entrega específica, crie uma issue com critérios de aceitação e vincule a ela o pull request posterior.
+:::
 
+:::warning Armadilhas comuns
 - **Abrir um PR para uma ideia sem diff proposto.** Usem uma discussão para uma exploração ampla ou uma issue quando houver um item de trabalho concreto.
 - **Tratar uma issue como revisão de código.** Façam comentários sobre linhas específicas e aprovações no PR que contém as mudanças propostas.
 - **Presumir que um PR fecha automaticamente todas as issues relacionadas.** Adicionem uma referência de fechamento compatível e verifiquem o destino e o resultado da mesclagem.
 - **Usar discussões como uma lista de tarefas sem acompanhamento.** Convertam o trabalho acordado em issues com uma pessoa responsável e critérios de aceitação.
 - **Publicar segredos operacionais em registros públicos.** Removam informações confidenciais dos logs e das credenciais e usem o canal privado de divulgação aprovado para relatos confidenciais.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Associar um bug ou uma tarefa a uma issue, uma proposta de código a um PR e uma conversa aberta da comunidade a uma discussão.
 - Explicar como uma revisão de PR difere do acompanhamento de issues.
 - Reconhecer que as configurações do repositório afetam a disponibilidade de issues ou discussões.
 - Descrever como registros relacionados preservam o contexto ao longo de uma conversa e de uma implementação.
+:::
 
 ## Resumo
 

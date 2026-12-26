@@ -1,14 +1,37 @@
 ---
-exam: github-foundations
-lang: ko
 id: ghf-l-036
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-7.6
+lang: ko
 title: 맥락을 보존하는 협업 경로 선택
 summary: 검색, Explore, 토픽, README를 통해 저장소를 찾을 수 있습니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-template-repository
+  title: Creating a template repository
+  checked: '2026-12-13'
+  expect:
+  - same directory structure, branches, and files
+- url: https://docs.github.com/en/pull-requests/reference/forks
+  title: Forks
+  checked: '2026-12-13'
+  expect:
+  - A branch is part of one repository
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 데이터 엔지니어링 그룹은 다른 팀이 라이브러리를 테스트하고, 비슷한 프로젝트를 시작하며, 수정 사항을 업스트림에 기여하기를 원합니다. 저장소 소유자는 검색 및 탐색, 템플릿, 포크 중에서 선택해야 합니다. 이 선택은 팀이 작업을 찾는 방식과 변경 사항이 원본 저장소와 연결되는 방식에 영향을 줍니다.
+:::
 
 ## 알아야 할 내용
 
@@ -66,18 +89,22 @@ GitHub는 Explore, 검색, 토픽, 별표, 사람 또는 조직 팔로우를 통
 
 먼저 목표가 기존 프로젝트를 찾는 것인지, 별도 프로젝트를 시작하는 것인지, 업스트림에 변경 사항을 기여하는 것인지 확인하세요. 검색, Explore, 토픽을 사용해 탐색하세요. 표준 레이아웃을 갖춘 독립 프로젝트에는 템플릿을 사용하세요. 기여에 업스트림과 연결된 별도 저장소가 필요하다면 포크를 사용하세요. 동일한 저장소에서 권한이 있는 작업을 할 때는 브랜치를 사용하세요. 그런 다음 접근 정책, 공개 범위, 소유권을 확인하세요. 이 순서를 따르면 습관적으로 기능을 고르는 대신 협업 관계에 맞춰 도구를 선택할 수 있습니다.
 
-## 흔히 발생하는 문제
+:::predict 증거: 엔지니어들은 새 서비스 구조와 공유 라이브러리 수정 모두를 필요로 합니다. 한 팀은 라이브러리 repository에 쓸 권한이 있지만 다른 팀에는 없습니다. 각 작업에 어떤 협업 방식이 맞습니까?
+답변: 독립 서비스는 template에서 새 repository를 생성합니다. 공유 라이브러리에 쓸 권한이 있으면 branch를 사용하고, 직접 쓰기 권한이 없으면 upstream 수정 제안에 fork를 사용합니다.
+:::
 
+:::warning 흔히 발생하는 문제
 - **업스트림 기여에 템플릿 사용.** 대신 포크나 브랜치를 사용하세요.
 - **프로젝트 골격으로 포크 사용.** 반복 가능한 시작 파일에는 템플릿을 사용하세요.
 - **검색으로 저장소 접근 권한을 얻는다고 가정.** 공개 범위와 권한을 확인하세요.
 - **템플릿에 오래된 기본값을 복사.** 내용과 소유권을 주기적으로 검토하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 템플릿, 포크, 브랜치를 구분합니다.
 - 작업을 찾을 때는 탐색 기능을 선택합니다.
 - 저장소를 재사용할 때 공개 범위와 정책을 고려합니다.
+:::
 
 ## 요약
 

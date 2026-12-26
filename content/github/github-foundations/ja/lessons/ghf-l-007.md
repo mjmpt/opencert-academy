@@ -1,14 +1,39 @@
 ---
-exam: github-foundations
-lang: ja
 id: ghf-l-007
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.7
+lang: ja
 title: 目の前の作業に適したGitHubクライアントを選ぶ
 summary: ローカルリポジトリの操作にはDesktopを選び、ワークステーションから離れている間のレビュー、トリアージ、通知にはMobileを選びます。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/desktop/overview/about-github-desktop
+  title: About GitHub Desktop
+  checked: '2026-12-13'
+  expect:
+  - GitHub Desktop helps you work with projects hosted on GitHub
+  - Use GitHub Desktop to download a GitHub repository to your computer and create a new branch
+- url: https://docs.github.com/en/get-started/using-github/github-mobile
+  title: GitHub Mobile
+  checked: '2026-12-13'
+  expect:
+  - Triage, collaborate, and manage your work on GitHub from your mobile device
+  - Read, review, and collaborate on issues and pull requests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 地域のサポートチームは、セキュリティが確保されたオフィスのワークステーションからリポジトリの変更を扱い、出張中には緊急のIssueをトリアージしています。スタッフはモバイルでのコラボレーションをフル機能のデスクトップ開発ワークフローと混同し、スマートフォンから本番ファイルを編集し始めています。サービスオーナーは、レビュー管理を弱めることなくGitHub Desktop、GitHub Mobile、ブラウザーのいずれを選ぶかについて、明確なルールを必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -49,20 +74,24 @@ GitHub MobileはAndroidとiOSで利用できます。通知のトリアージ、
 
 スマートフォンからワークステーションへタスクを引き継ぐ際は、後から確認できる記録を残してください。Issueまたはプルリクエストへのリンク、確認された症状、まだ必要な証拠を記載します。モバイルでレビューしやすくするために、コメントへ秘密情報や顧客記録をコピーしないでください。機密性の高い運用情報には、リポジトリで承認されているインシデント用チャンネルを使います。適切な引き継ぎにより、修正の重複を避け、別の担当者が判断の根拠を再現できるようになります。
 
-## よくある落とし穴
+:::predict ワークステーションから離れているメンテナーが、今すぐ issue をトリアージし、後でノートPC上の未コミット変更を調べる必要がある。各作業にどのクライアントが適するか。
+issue のレビューと振り分けには GitHub Mobile を使う。ノートPCでは GitHub Desktop を使ってローカルリポジトリの変更を調べる。issue 通知では、作業ディレクトリから一度も出ていないファイルは確認できない。
+:::
 
+:::warning よくある落とし穴
 - **グラフィカルなクライアントを安全確認の仕組みとみなす。** Desktopは変更を見えるようにしますが、担当者が内容を確認し、レビュー管理に従う必要があります。
 - **Mobileを通知ビューアーだけだと思い込む。** Issueやプルリクエストでのコラボレーション、プルリクエスト内のファイル編集、リポジトリの閲覧、コード検索にも対応しています。
 - **Mobileが開発用ワークステーションの代わりになると思い込む。** ビルド、テスト、広範囲の編集が必要なタスクでは、プロジェクト標準の環境を使います。
 - **利用できるならネットワークにも対応していると思い込む。** モバイルアクセスを頼りにする前に、VPN、Enterpriseのバージョン、Organizationのポリシー要件を確認します。
 - **変更された行をすべてまとめてコミットする。** 差分を確認し、無関係な作業が含まれている場合は意図した変更だけをステージします。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Desktopをローカルリポジトリのワークフローと視覚的なGit操作に対応付けます。
 - Mobileを通知、Issueやプルリクエストでのコラボレーション、閲覧、サポート対象のファイル編集に対応付けます。
 - クライアントの機能とリポジトリの権限やブランチポリシーを区別します。
 - ローカルツールや十分な検証が必要なタスクには、ワークステーションのワークフローを選びます。
+:::
 
 ## まとめ
 

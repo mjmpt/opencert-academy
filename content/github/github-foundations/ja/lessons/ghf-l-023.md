@@ -1,14 +1,45 @@
 ---
-exam: github-foundations
-lang: ja
 id: ghf-l-023
+exam: github-foundations
+objective_ids:
+- ghf-5.2
+lang: ja
 title: プロジェクトのフィールド、マイルストーン、ワークフローを設定する
 summary: 一貫性のあるメタデータと適用範囲を絞った組み込みワークフローを使い、作業の変化に応じてプロジェクトを有用な状態に保ちます。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects
+  title: About Projects (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - custom fields to track metadata
+  - You can use up to 50 fields
+- url: https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-built-in-automations
+  title: Using the built-in automations (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - automatically set the status to Todo
+  - When issues or pull requests in your project are closed
+- url: https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/about-milestones
+  title: About milestones (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - track progress on groups of issues or pull requests
+  - milestone's completion percentage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Skills measured as of January 2026
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある自治体のIT部門は、GitHubで複数チームにまたがるID基盤のアップグレードを管理しています。プロジェクトではステータス名に一貫性がなく、ラベルが重複し、プルリクエストがマージされた後もイシューが進行中のままになっています。変更コーディネーターは、レビューに使える信頼性の高いメタデータと、重要な判断を見えにくくすることなく定型的な後処理を減らす、少数の自動化を必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -55,21 +86,31 @@ Projectsには、イベントに応じてアイテムのStatusを設定できる
 
 新しいアイテムが正しいビューに入り、意味のあるステータスが設定され、想定したラベルまたはマイルストーンから見つけられるようになれば、設定は完了です。通常のトリアージ中に自動化の結果を確認してください。ワークフローは運用の一部なので、チームのプロセスが変わったときに編集または無効化する方法を、担当者が把握しておく必要があります。
 
-## よくある落とし穴
+### 診断例: プロジェクト自動化が行う正確な遷移を確認する
 
+identity upgrade チームから、pull request のマージ後も issue が In progress のままだと報告された。まずステータス名を追加してはならない。プロジェクトのステータスフィールド値、ワークフローのトリガーと条件、自動化が評価する項目または pull request の関連付けを調べる。ルールが意図した状態を設定するには、イベントがルールに届き、条件が正しいプロジェクト項目に一致する必要がある。マージ済みの例と、まだ開いている例を比較して、どの手順が異なるかを見つける。
+
+メタデータ規約は小さく明確に保つ。重複ラベルや似すぎたステータス名は、フィルターとレポートを分かりにくくする。利用チームと意図した状態遷移を定義し、広く適用する前に代表的な項目で自動化を試す。プロジェクトメタデータを変更するワークフローは、元の issue が完了した証明ではない。コードのマージ、残りのフォローアップ、作業完了の違いをチーム内で維持する。
+
+:::predict 証拠: pull request のマージ後も issue が1件 In progress のままである。プロジェクトにはステータスフィールドがあるが、コーディネーターはワークフローのトリガーが実行されたか、条件がリンク先の issue に一致したかを確認していない。最初に何を調べるべきか。
+ワークフローの実行または自動化履歴、トリガーと条件、リンクされた issue の現在のステータス値を確認する。マージされた例と、遷移が機能した代表的な項目を比較する。その後でルールを変更する。見落とされた遷移を特定せずにステータスラベルを増やしても、欠陥が残る可能性がある。
+:::
+
+:::warning よくある落とし穴
 - **判断の目的を決めずにフィールドを作る。** すべてのフィールドに目的と更新担当者が必要です。
 - **ラベルとカスタムフィールドを同じように使う。** 値をどこで使うべきかに基づいて、リポジトリのメタデータかプロジェクトの計画用メタデータを選びます。
 - **マイルストーンがリリース準備完了を意味すると考える。** マイルストーンが要約するのは関連するイシューとプルリクエストです。記録されていない作業や運用リスクは含まれません。
 - **範囲の広いフィルターで自動追加する。** 条件を絞り込み、プロジェクトのレポートに依存する前に、どのアイテムが対象になるかを確認します。
 - **対応関係を確認せずにステータス同期を有効にする。** 同期を有効にすると、プロジェクト内での移動がイシューのステータスに影響する場合があります。
 - **デフォルトのワークフローを承認ゲートとして扱う。** ステータス更新は追跡を自動化しますが、デプロイを承認したり変更を検証したりするものではありません。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ラベル、マイルストーン、プロジェクトフィールド、ワークフローを目的別に区別する。
 - 組み込みワークフローがイベントに応じてStatusを更新する仕組みを説明する。
 - クローズしたイシューとマージしたプルリクエストに対するデフォルトのDone動作を理解する。
 - イシューのステータス同期によって、プロジェクトの変更がイシューの状態に影響する場合を特定する。
+:::
 
 ## まとめ
 

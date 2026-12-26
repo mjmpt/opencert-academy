@@ -1,14 +1,44 @@
 ---
-exam: github-foundations
-lang: ja
 id: ghf-l-003
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.3
+lang: ja
 title: Gitの一部としてリポジトリ、コミット、ブランチを理解する
 summary: リポジトリにプロジェクトの履歴が含まれ、コミットがスナップショットを記録し、ブランチが別々の開発ラインを提供する仕組みを説明する。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/get-started/using-git/about-git
+  title: About Git (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - The file history appears as snapshots in time called commits
+  - The commits can be organized into multiple lines of development called branches
+- url: https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories
+  title: About repositories (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - A repository contains all of your code, your files, and each file's revision history
+  - parallel version of your code that is contained within the repository
+- url: https://docs.github.com/en/pull-requests/reference/branches
+  title: Branches (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Branches let you develop features, fix bugs, or safely experiment with new ideas
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある公共図書館のWebチームは、現在のサイトを維持しながら、新しいカタログ検索ページを準備しています。スタッフの一人は`main`という用語を見て、それがプロジェクト全体を指すと思い込み、別のスタッフは保存された変更をそれぞれブランチと呼んでいます。リリースコーディネーターは、全員がリポジトリ全体、記録されたスナップショットとしてのコミット、提案された作業のための別々の開発ラインとしてのブランチを理解する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -64,20 +94,24 @@ git commit -m "add catalog search field"
 
 コーディネーターは、最初の用語に関する質問に正確に答えられます。`main`は設定されたデフォルトブランチであり、リポジトリ全体ではありません。各コミットは記録されたスナップショットであり、ブランチはコミットを含む開発ラインです。リポジトリにはプロジェクトファイルとその履歴が含まれます。
 
-## よくある落とし穴
+:::predict 2つのブランチは当初、同じコミットを指していた。デザイナーが一方のブランチで新しい画像をコミットした。変更していないブランチを使う同僚は、そのブランチのファイルに自動的に画像が見えるか。
+いいえ。新しいコミットは作業に使ったブランチを進める。ブランチ先端を比較して画像を見つけ、別のブランチに取り込む前に変更をレビューする。
+:::
 
+:::warning よくある落とし穴
 - **ブランチを別のリポジトリと呼ぶ。** ブランチはリポジトリ内の開発ラインです。
 - **コミットを作業ディレクトリの編集と呼ぶ。** コミットされていない編集は、まだ履歴に記録されていません。
 - **デフォルトブランチ名が共通だと思い込む。** GitHubは新しいリポジトリでデフォルトとして`main`を使用しますが、管理者はブランチ名を設定できます。
 - **pull requestをコミットとして扱う。** pull requestはブランチを比較し、レビューを支援するGitHub上の提案です。
 - **確認せずにすべてをステージする。** コミットに意図した作業が記録されるように、ステージしたファイルと差分を確認してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - リポジトリをプロジェクトファイルとそのリビジョン履歴として識別する。
 - コミットを履歴内に記録されたスナップショットとして識別する。
 - ブランチをリポジトリ内の別の開発ラインとして識別する。
 - pull requestがブランチを使って変更をレビューに提案する仕組みを説明する。
+:::
 
 ## まとめ
 

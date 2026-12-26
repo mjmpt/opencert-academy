@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A public library's web team is preparing a new catalog search page while maintaining the current site. A staff member sees the term `main` and assumes it is the entire project; another calls each saved change a branch. The release coordinator needs everyone to understand the repository as a whole, commits as recorded snapshots, and branches as separate lines for proposed work.
+:::
 
 ## What you need to know
 
@@ -95,20 +95,24 @@ If work needs to pause, the branch preserves its own commits while other changes
 
 The coordinator can answer the original terminology questions precisely: `main` is the configured default branch, not the whole repository. Each commit is a recorded snapshot, and a branch is a line of development containing commits. The repository encompasses the project files and their history.
 
-## Common pitfalls
+:::predict Two branches originally pointed to the same commit. A designer commits a new image on one branch. Will a teammate on the unchanged branch automatically see it in that branch’s files?
+No. The new commit advances the branch used for the work. Compare the branch tips to find the image and review the change before incorporating it into the other branch.
+:::
 
+:::warning Common pitfalls
 - **Calling a branch a separate repository.** A branch is a line of development inside a repository.
 - **Calling a commit a working directory edit.** Uncommitted edits have not yet been recorded in history.
 - **Assuming the default branch name is universal.** GitHub uses `main` by default for new repositories, but administrators can configure branch names.
 - **Treating a pull request as a commit.** A pull request is a GitHub proposal that compares branches and supports review.
 - **Staging everything without inspection.** Review staged files and differences so a commit captures the intended work.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify a repository as project files and their revision history.
 - Identify a commit as a recorded snapshot in history.
 - Identify a branch as a separate line of development within a repository.
 - Explain how a pull request uses branches to propose changes for review.
+:::
 
 ## Summary
 

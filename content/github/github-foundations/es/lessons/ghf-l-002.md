@@ -1,15 +1,40 @@
 ---
-exam: github-foundations
-lang: es
 id: ghf-l-002
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.2
+lang: es
 title: Distinguir Git de GitHub en un flujo de trabajo de equipo
-summary: Identifique Git como software de control de versiones y GitHub como una plataforma alojada que añade colaboración
-  en repositorios y herramientas para proyectos.
+summary: Identifique Git como software de control de versiones y GitHub como una plataforma alojada que añade colaboración en repositorios y herramientas
+  para proyectos.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/get-started/using-github
+  title: GitHub FAQ
+  checked: '2026-12-13'
+  expect:
+  - You can discuss specific projects and changes
+  - You can discuss specific projects and changes
+- url: https://docs.github.com/en/get-started/using-git/about-git
+  title: About Git (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - GitHub hosts Git repositories
+  - git commit saves the snapshot to the project history
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un equipo de software mantiene una herramienta interna de inventario que usa el personal del almacén. Un desarrollador nuevo dice: «Confirmé la corrección en GitHub», pero la confirmación solo existe en la computadora portátil del desarrollador y el resto del equipo no puede verla. La persona responsable del equipo debe aclarar qué parte del flujo de trabajo gestiona Git y cuál depende de GitHub.
+:::
 
 ## Lo que necesita saber
 
@@ -63,19 +88,69 @@ Si la confirmación ya está en la rama remota, quizá el problema sea simplemen
 
 La persona responsable del equipo puede explicar el resultado con claridad: Git creó la confirmación local y administra su historial. El envío usó Git para transferir esa confirmación a GitHub. Ahora GitHub aloja la rama y proporciona la interfaz de solicitud de cambios usada para la revisión. La rama solo se puede integrar después de completar las comprobaciones y aprobaciones acordadas; la implementación es un paso posterior, controlado por el proceso de publicación del equipo.
 
-## Errores frecuentes
+:::predict Una colega puede ver un commit nuevo en su portátil aunque no esté conectada. El repository compartido aún muestra la revisión anterior. ¿Dónde se registró el cambio y qué debe comprobar antes de pedir revisión?
+Git registró el commit localmente. Cuando vuelva a conectarse, debe comprobar el remote y la rama previstos, publicar la rama y verificar el commit en GitHub antes de pedir que lo revisen.
+:::
 
+```oca-lab
+{
+  "id": "ghf-002-review",
+  "type": "branch",
+  "title": "Seguir una revisión ausente",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "El historial local contiene un commit de documentación. El equipo no lo encuentra en la rama remota. ¿Qué debe comprobar primero la autora?",
+      "choices": [
+        {
+          "label": "Compara la rama local y su destino con la rama que el equipo está viendo.",
+          "verdict": "best",
+          "outcome": "La autora puede identificar un cambio aún no publicado o dirigido a otra rama.",
+          "explain": "Un commit local de Git no demuestra que haya avanzado la rama compartida.",
+          "next": "second"
+        },
+        {
+          "label": "Pide a alguien del equipo que vuelva a crear el cambio en un comentario de issue.",
+          "verdict": "avoid",
+          "outcome": "El historial del repository sigue sin incluir la revisión.",
+          "explain": "Una issue puede describir el trabajo, pero no publicar un commit existente."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "La autora publica la rama correcta. Quien mantiene el proyecto ya puede ver el commit y quiere una conversación asociada a los cambios propuestos. ¿Qué acción corresponde?",
+      "choices": [
+        {
+          "label": "Envía solo el mensaje del commit por chat.",
+          "verdict": "avoid",
+          "outcome": "Quien revisa no tiene una comparación compartida en el repository.",
+          "explain": "Un mensaje puede llamar la atención sobre un cambio sin crear la revisión solicitada."
+        },
+        {
+          "label": "Abre una pull request contra la rama base prevista.",
+          "verdict": "best",
+          "outcome": "Quienes revisan pueden inspeccionar las diferencias y comentarlas.",
+          "explain": "La pull request conecta los cambios de la rama propuesta con su revisión."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores frecuentes
 - **Usar «Git» y «GitHub» como sinónimos.** Nombre con precisión la acción de control de versiones local o la función de la plataforma de alojamiento.
 - **Suponer que una confirmación local está en línea.** Compruebe el estado del envío y la rama remota antes de decirle a una persona revisora que el trabajo está listo.
 - **Suponer que GitHub es propietario de todos los repositorios de Git.** Git se puede usar con otros servicios de alojamiento o sin un servicio alojado.
 - **Suponer que GitHub aprueba o implementa código automáticamente.** Los requisitos de revisión y la automatización de la implementación deben configurarse.
 - **Enviar cambios a un remoto sin verificar.** Confirme la URL del repositorio y la rama antes de publicar el trabajo.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Indique que Git registra y combina cambios del proyecto como software de control de versiones.
 - Indique que GitHub aloja repositorios de Git y añade herramientas para la colaboración y los proyectos.
 - Distinga una confirmación local de un envío y de una solicitud de cambios de GitHub.
+:::
 
 ## Resumen
 

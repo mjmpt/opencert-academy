@@ -44,9 +44,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A manufacturing company has added several product teams to its GitHub organization. Engineers need write access to their own repositories, release coordinators need to manage issues and pull requests, and a small platform group administers organization settings. The current setup gives every organization member broad base access and allows unrestricted repository creation.
+:::
 
 ## What you need to know
 
@@ -107,22 +107,26 @@ The quarterly review compares three paths: organization base permissions, team g
 | Repository | Read, triage, write, maintain, admin | Assigning work access to a person or group | Higher repository grants can exceed the organization base. |
 | Organization default | Base permissions and repository creation | Setting the baseline for members and new repositories | Base permission excludes outside collaborators; creation rules do not govern later visibility changes. |
 
-## Common pitfalls
+:::predict Evidence: product engineers need to write code in assigned repositories, release coordinators manage issues and pull requests but do not change repository settings, and platform staff administer organization settings. Which access design keeps duties scoped?
+Answer: grant engineers repository write through the relevant teams, give coordinators the least powerful repository role that supports their issue and pull request work, and reserve organization owner access for the platform administrators with continuity coverage.
+:::
 
+:::warning Common pitfalls
 - **Giving owner to everyone who manages a project.** Assign a repository role or narrow organization role when the person does not need full administrative control.
 - **Assuming team maintainer means organization owner.** Use it for team administration and grant organization duties separately.
 - **Removing a user from one team and assuming access is gone.** Check direct grants, other teams, base permissions, and every affected repository.
 - **Setting a broad base permission for convenience.** Remember it affects existing and new members across repositories.
 - **Using repository creation restrictions as visibility-change controls.** Creation settings do not prevent an existing repository from changing visibility.
 - **Forgetting outside collaborators during a base permission change.** Their access is managed through their repository assignments, not the member base.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish organization, team, and repository role scopes.
 - Select repository roles based on whether the task needs viewing, triage, code writing, maintenance, or full administration.
 - Explain how teams group members and can carry cascading repository access.
 - Identify which organization settings govern defaults, member privileges, and repository creation.
 - Recognize the effects of base permissions on existing and new members and the exclusion of outside collaborators.
+:::
 
 ## Summary
 

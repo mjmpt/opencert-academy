@@ -1,14 +1,37 @@
 ---
-exam: github-foundations
-lang: ja
 id: ghf-l-010
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-2.3
+lang: ja
 title: レビュー済みの変更でリポジトリのファイルを管理する
 summary: ファイル変更の作成とレビュー。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/repositories/working-with-files/managing-files/creating-new-files
+  title: Creating new files (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - You can create new files directly on GitHub in any repository you have write access to
+- url: https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository
+  title: Adding a file to a repository (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - You can upload and commit an existing file to a repository
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 地域運用チームは、サイト設定用のリポジトリを管理しています。サービスオーナーは、予定されているメンテナンス時間帯の前に、新しいランブックと既存の連絡先ファイルの小さな修正を依頼しました。複数のオペレーターがリポジトリに書き込めますが、デフォルトブランチは保護されており、レビュアーは変更内容を明確に記録する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -63,20 +86,70 @@ git diff -- runbooks/edge-cache-restart.md contacts/region-west.yaml
 
 READMEの1行修正であれば、ブラウザーエディターで十分な場合があります。生成ファイルをまとめて変更する場合は、ローカルブランチを使うと、差分をより適切に管理し、再現可能な検証を行えます。バイナリのリリースアーティファクトには、ソースリポジトリを汎用ストレージとして扱うのではなく、プロジェクトのアーティファクトまたはLFSポリシーを使用します。最も手早いボタンではなく、維持すべきリポジトリの動作に基づいてワークフローを選択してください。
 
-## よくある落とし穴
+:::predict セットアップコマンドの修正を目的とする pull request で、関係のない再設計のスクリーンショット6枚も置き換えている。作成者はどうすれば修正をレビューしやすくできるか。
+スクリーンショット作業とコマンド修正を分ける。変更後のファイル一覧と差分を確認し、文書に記載されたディレクトリでコマンドが動くことをレビュー担当者に検証してもらう。
+:::
 
+```oca-lab
+{
+  "id": "ghf-010-review",
+  "type": "branch",
+  "title": "セットアップ修正をレビューする",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "サポートエンジニアが更新済みガイドをノートPCに用意した。リポジトリではレビューが必須である。エンジニアはどう変更を提案すべきか。",
+      "choices": [
+        {
+          "label": "意図したパスにガイドを置いたブランチを作り、pull request を開く。",
+          "verdict": "best",
+          "outcome": "レビュー担当者は提案されたリビジョンを確認できる。",
+          "explain": "ブランチによって、レビュー手順が終わるまで変更を分離しておける。",
+          "next": "second"
+        },
+        {
+          "label": "既存ガイドの隣に2つ目のコピーをアップロードし、両方をリンクしたままにする。",
+          "verdict": "avoid",
+          "outcome": "読者には競合するセットアップ手順が2つ表示される。",
+          "explain": "2つ目のファイルを置いても、どの版が古い手順を置き換えるかは決まらない。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "提案された変更ではガイドを削除し、別ディレクトリに新しいファイルを作っている。サポートチームは元のリンクを引き続き使いたい。レビュー担当者は何を求めるべきか。",
+      "choices": [
+        {
+          "label": "新しいファイル名だけを根拠に承認する。",
+          "verdict": "avoid",
+          "outcome": "古い入口が機能するか未検証のままである。",
+          "explain": "ファイル名だけでは既存参照が解決するか分からない。"
+        },
+        {
+          "label": "意図したパスを確認し、マージ前に既存リンクをテストする。",
+          "verdict": "best",
+          "outcome": "レビューで読者がガイドにたどり着く方法も確認できる。",
+          "explain": "コマンドが正しくても、ファイル移動で既存リンクが壊れる可能性がある。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **デフォルトブランチを直接編集する。** 保護によってレビューが必要な場合は、承認されたブランチとプルリクエストの手順を使用します。
 - **ブラウザーからのアップロードでGit属性が適用されると思い込む。** 行末やフィルターが重要な場合は、ローカルのGitワークフローを使用します。
 - **サイズ制限を設計上の推奨と見なす。** 大きなビルド生成物は、承認されたアーティファクトシステムに保存します。
 - **プッシュ保護があるからと秘密情報をアップロードする。** 秘密情報はソース管理に含めず、承認されたシークレットストアを使用します。
 - **リポジトリの規約を無視する。** 新しいパスを追加する前に、コントリビューションガイド、命名、検証要件を確認します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ウェブインターフェースでのファイル作成、既存ファイルのアップロード、Gitの使用を選び分ける。
 - アクセス権、ブランチ保護、ルールセットがファイル変更に与える影響を理解する。
 - ブラウザーとコマンドラインでのアップロードサイズの境界を把握する。
 - リポジトリの履歴とプルリクエストレビューが、管理された共同作業をどのように支えるか説明する。
+:::
 
 ## まとめ
 

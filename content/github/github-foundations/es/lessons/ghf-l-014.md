@@ -1,15 +1,45 @@
 ---
-exam: github-foundations
-lang: es
 id: ghf-l-014
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-3.2
+lang: es
 title: Conecte el trabajo con referencias a incidencias, plantillas, filtros y asignaciones
-summary: Mantenga el trabajo del repositorio fácil de encontrar vinculando las solicitudes de incorporación de cambios con
-  las incidencias y aplicando prácticas uniformes de recepción, búsqueda y asignación de responsabilidades.
+summary: Mantenga el trabajo del repositorio fácil de encontrar vinculando las solicitudes de incorporación de cambios con las incidencias y aplicando
+  prácticas uniformes de recepción, búsqueda y asignación de responsabilidades.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/issues/tracking-your-work-with-issues/filtering-and-searching-issues-and-pull-requests
+  title: Filtering and searching issues and pull requests (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - filter, sort, and search issues and pull requests
+  - issues and pull requests that are assigned to you
+- url: https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/configuring-issue-templates-for-your-repository
+  title: Configuring issue templates for your repository (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - issue templates for your repository
+  - customize the templates that are available for contributors to use when they open new issues
+- url: https://docs.github.com/en/issues/tracking-your-work-with-issues/assigning-issues-and-pull-requests-to-other-github-users
+  title: Assigning issues and pull requests to other GitHub users (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Assignees clarify who is working on specific issues and pull requests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa regional de software recibe informes de errores, correcciones de documentación y solicitudes de funciones en un mismo repositorio. La cola de incidencias contiene informes incompletos y muchas tareas sin asignar. A menudo, los revisores no pueden determinar qué incidencia aborda una solicitud de incorporación de cambios, y los ingenieros vuelven a buscar manualmente en la misma lista. Los responsables del repositorio quieren uniformar la recepción y establecer una ruta clara desde el informe hasta la implementación, sin convertir cada función de conveniencia en un proceso rígido.
+:::
 
 ## Lo que necesita saber
 
@@ -60,21 +90,71 @@ Use una regla operativa breve: cree una incidencia para el trabajo, añada una r
 
 Después de combinar los cambios, confirme que la incidencia prevista haya cambiado de estado y que la PR muestre la rama base esperada. Si una PR tiene como destino una rama de lanzamiento en lugar de la rama predeterminada, no dé por sentado que el comportamiento de cierre sea el mismo que el de una PR combinada en la rama predeterminada. Si una tarea queda parcialmente completada, cree una incidencia de seguimiento y haga referencia al contexto original. Esto mantiene el cierre significativo para futuras búsquedas y auditorías.
 
-## Errores comunes
+:::predict Una issue está asignada a Priya, pero quien revisa no puede saber qué cambio propuesto la resuelve. ¿Qué debe añadir la persona autora a la pull request?
+Referencia la issue en la pull request y explica qué criterios de aceptación cubre el cambio. La asignación identifica a una persona responsable, no la implementación.
+:::
 
+```oca-lab
+{
+  "id": "ghf-014-review",
+  "type": "branch",
+  "title": "Vincular una corrección con un informe",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Tres informes de issue incluyen detalles distintos del mismo fallo. ¿Qué puede mejorar la recepción de futuros informes?",
+      "choices": [
+        {
+          "label": "Asigna todas las issues a la misma persona sin modificar el formulario.",
+          "verdict": "avoid",
+          "outcome": "Los informes aún pueden omitir detalles esenciales.",
+          "explain": "La responsabilidad asignada no aporta datos de reproducción que faltan."
+        },
+        {
+          "label": "Añade una plantilla que solicite la versión afectada, pasos de reproducción y resultado observado.",
+          "verdict": "best",
+          "outcome": "Los siguientes informes pedirán detalles comparables.",
+          "explain": "Una plantilla puede solicitar evidencia cuando la persona contribuidora presenta el informe.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Una corrección propuesta cubre solo una de las dos tareas pendientes en la issue. ¿Cómo debe describirla la persona autora?",
+      "choices": [
+        {
+          "label": "Usa una palabra clave de cierre y describe toda la issue como resuelta.",
+          "verdict": "avoid",
+          "outcome": "La tarea pendiente podría desaparecer del seguimiento activo.",
+          "explain": "El cambio propuesto solo cubre parte del trabajo indicado."
+        },
+        {
+          "label": "Enlaza la issue e indica qué tarea sigue abierta.",
+          "verdict": "best",
+          "outcome": "Quienes revisan pueden distinguir el progreso de la finalización.",
+          "explain": "Una referencia aporta contexto sin afirmar que se hayan completado todos los requisitos."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Usar una palabra clave de cierre para una dependencia.** Use una referencia normal si la incidencia debe permanecer abierta.
 - **Suponer que el vínculo verifica la corrección.** Revise por separado el resultado solicitado, la diferencia y la validación.
 - **Hacer que las plantillas sean demasiado largas.** Solicite solo la información que cambie la clasificación o la investigación.
 - **Asignar trabajo antes de que alguien lo acepte.** Deje sin asignar el trabajo recibido o designe a una persona responsable de la clasificación con un alcance claro.
 - **Confundir los filtros con cambios de estado.** La búsqueda y la ordenación modifican la vista, no el estado subyacente del trabajo.
 - **Tratar una referencia de PR como una concesión de permisos.** Las reglas de acceso al repositorio determinan quién puede revisar o combinar cambios.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Explique cómo una PR puede hacer referencia a una incidencia o cerrarla.
 - Relacione las plantillas con la recepción uniforme de incidencias y los filtros con la búsqueda de registros pertinentes.
 - Distinga a una persona asignada de un revisor, una persona suscrita o alguien con permisos de colaborador.
 - Reconozca que los resultados de búsqueda dependen de la consulta y del ámbito del repositorio.
+:::
 
 ## Resumen
 

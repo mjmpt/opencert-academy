@@ -37,9 +37,9 @@ status: draft
 exam_version: Skills measured as of January 2026
 ---
 
-## Scenario
-
+:::brief Scenario
 A municipal IT department tracks a multi-team identity upgrade in GitHub. Its project has inconsistent status names, duplicate labels, and issues that remain in progress after their pull requests merge. The change coordinator needs reliable metadata for reviews and a small set of automations that reduces routine cleanup without hiding meaningful decisions.
+:::
 
 ## What you need to know
 
@@ -86,21 +86,31 @@ Issue status sync deserves its own decision. If the team wants moving an item be
 
 The configuration is ready when a new item enters the correct view, receives a meaningful status, and can be found through the expected label or milestone. Review automation results during ordinary triage. A workflow is part of operations, so its owner should know how to edit or disable it when the team’s process changes.
 
-## Common pitfalls
+### Worked diagnostic: verify the project automation's exact transition
 
+The identity-upgrade team reports that an issue stays In progress after its pull request merges. Do not start by adding another status name. Inspect the project's status field values, the workflow trigger and condition, and the item or pull request relationship the automation evaluates. A rule can only apply the intended status if the event reaches it and its condition matches the correct project item. Compare one merged example with one still-open example to identify which step differs.
+
+Keep metadata conventions small and explicit. Duplicate labels or near-identical status names make filters and reports harder to interpret. Define the intended state transitions with the teams that use them, then test the automation with representative items before applying it broadly. A workflow changing project metadata is not proof that the underlying issue is complete; preserve the team's distinction between merged code, remaining follow-up, and finished work.
+
+:::predict Evidence: one issue remains In progress after its pull request merges. The project has a status field, but the coordinator has not checked whether the workflow trigger ran or whether its condition matched that linked issue. What should be inspected first?
+Check the workflow run or automation history, its trigger and condition, and the linked issue's current status value. Compare the merged example with a representative item where the transition worked. Only then change the rule; adding another status label without finding the missed transition may preserve the defect.
+:::
+
+:::warning Common pitfalls
 - **Creating fields without a decision in mind.** Every field needs a purpose and a clear owner for updates.
 - **Using labels and custom fields interchangeably.** Choose repository metadata or project planning metadata based on where the value should be used.
 - **Assuming a milestone means release readiness.** It summarizes associated issues and pull requests, not unrecorded work or operational risk.
 - **Auto-adding with a broad filter.** Narrow the criteria and verify which items qualify before relying on project reporting.
 - **Enabling status sync without checking the mapping.** Project movement can affect issue status after synchronization is enabled.
 - **Treating a default workflow as an approval gate.** Status updates automate tracking; they do not authorize deployment or validate a change.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish labels, milestones, project fields, and workflows by their purpose.
 - Explain how built-in workflows update Status in response to events.
 - Recognize the default Done behavior for closed issues and merged pull requests.
 - Identify when issue status synchronization can make project changes affect issue state.
+:::
 
 ## Summary
 

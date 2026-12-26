@@ -1,14 +1,37 @@
 ---
-exam: github-foundations
-lang: es
 id: ghf-l-011
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-2.4
+lang: es
 title: Leer la actividad del repositorio y las señales de visibilidad
 summary: Interpretar los datos de actividad del repositorio.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/about-repository-graphs
+  title: About repository graphs (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Repository graphs help you view and analyze data for your repository.
+- url: https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/viewing-traffic-to-a-repository
+  title: Viewing repository traffic (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Anyone with push access to a repository can view its traffic
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un equipo de plataforma está decidiendo si adoptar un repositorio público de utilidades y si sus responsables están respondiendo a los defectos. Un gerente ve una gran cantidad de estrellas y supone que el proyecto tiene mantenimiento activo. El equipo debe separar las señales de popularidad, tráfico, actividad de contribución y dependencias antes de tomar una decisión de soporte.
+:::
 
 ## Lo que necesita saber
 
@@ -59,20 +82,24 @@ Una nota de evaluación útil distingue los datos observados, la interpretación
 
 El mismo método se aplica a un repositorio interno. Un panel puede identificar una caída repentina de las contribuciones o un retraso en las revisiones. Pregunte qué cambió, quién es responsable del flujo de trabajo y qué registros pueden confirmar la causa. Las métricas son útiles cuando conducen a una pregunta verificable. Se vuelven engañosas cuando un equipo combina varias señales diferentes en una sola valoración sin explicar sus definiciones.
 
-## Errores comunes
+:::predict El repository recibió el doble de commits este mes, pero la cola de soporte aún contiene los mismos incidentes sin resolver. ¿Puede quien mantiene el proyecto informar de que se duplicó la velocidad de resolución?
+No. El recuento de commits describe actividad. Compara el tiempo desde la recepción hasta la resolución verificada de incidentes similares durante periodos equivalentes. Varios commits pueden contribuir a una sola corrección.
+:::
 
+:::warning Errores comunes
 - **Tratar las estrellas como prueba de adopción o calidad.** Use también pruebas de actividad, soporte, versiones y seguridad.
 - **Suponer que todos los repositorios tienen todos los gráficos.** Compruebe la visibilidad, el plan, los permisos y los límites documentados.
 - **Interpretar la falta de datos como actividad nula.** Confirme si el gráfico está disponible para ese repositorio.
 - **Considerar que todas las páginas Insights son la misma función.** Distinga los gráficos generales de Repository Insights de la organización.
 - **Usar métricas sin definir un período o una definición.** Registre el alcance y el intervalo de fechas antes de comparar.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Relacione los datos de tráfico, colaboradores, confirmaciones, bifurcaciones y red con las preguntas que pueden responder.
 - Reconozca las restricciones de visibilidad del repositorio y del plan para la disponibilidad de los gráficos.
 - Explique por qué las estrellas y las métricas de actividad son indicadores, no pruebas de la calidad del proyecto.
 - Distinga los gráficos generales del repositorio de Repository Insights de la organización.
+:::
 
 ## Resumen
 

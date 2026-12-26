@@ -1,14 +1,44 @@
 ---
-exam: github-foundations
-lang: ko
 id: ghf-l-003
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.3
+lang: ko
 title: Git의 구성 요소로 저장소, 커밋, 브랜치 이해하기
 summary: 저장소에 프로젝트 이력이 포함되고, 커밋이 스냅샷을 기록하며, 브랜치가 별도의 개발 흐름을 제공하는 방식을 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/get-started/using-git/about-git
+  title: About Git (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - The file history appears as snapshots in time called commits
+  - The commits can be organized into multiple lines of development called branches
+- url: https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories
+  title: About repositories (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - A repository contains all of your code, your files, and each file's revision history
+  - parallel version of your code that is contained within the repository
+- url: https://docs.github.com/en/pull-requests/reference/branches
+  title: Branches (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Branches let you develop features, fix bugs, or safely experiment with new ideas
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 공공 도서관의 웹 팀은 현재 사이트를 유지하면서 새 카탈로그 검색 페이지를 준비하고 있습니다. 한 직원은 `main`라는 용어를 보고 이것이 프로젝트 전체라고 생각하고, 다른 직원은 저장된 변경 사항을 각각 브랜치라고 부릅니다. 릴리스 코디네이터는 모두가 저장소 전체, 기록된 스냅샷으로서의 커밋, 제안된 작업을 위한 별도의 흐름으로서의 브랜치를 이해하기를 바랍니다.
+:::
 
 ## 알아야 할 내용
 
@@ -64,20 +94,24 @@ git commit -m "add catalog search field"
 
 코디네이터는 원래 용어에 관한 질문에 정확히 답할 수 있습니다. `main`는 구성된 기본 브랜치이지 저장소 전체가 아닙니다. 각 커밋은 기록된 스냅샷이고, 브랜치는 커밋을 포함하는 개발 흐름입니다. 저장소에는 프로젝트 파일과 그 이력이 포함됩니다.
 
-## 흔히 저지르는 실수
+:::predict 두 branch는 원래 같은 commit을 가리켰습니다. 디자이너가 한 branch에 새 이미지를 commit합니다. 변경되지 않은 branch에 있는 동료도 해당 branch의 파일에서 자동으로 새 이미지를 볼 수 있습니까?
+아니요. 새 commit은 작업에 사용된 branch를 앞당깁니다. branch 끝을 비교해 이미지를 찾고 다른 branch에 반영하기 전에 변경을 검토합니다.
+:::
 
+:::warning 흔히 저지르는 실수
 - **브랜치를 별도의 저장소라고 부르기.** 브랜치는 저장소 내의 개발 흐름입니다.
 - **커밋을 작업 디렉터리의 편집이라고 부르기.** 커밋되지 않은 편집 내용은 아직 이력에 기록되지 않았습니다.
 - **기본 브랜치 이름이 어디서나 같다고 가정하기.** GitHub는 새 저장소에서 기본적으로 `main`를 사용하지만, 관리자는 브랜치 이름을 설정할 수 있습니다.
 - **풀 리퀘스트를 커밋으로 취급하기.** 풀 리퀘스트는 브랜치를 비교하고 검토를 지원하는 GitHub 제안입니다.
 - **검토 없이 모든 항목을 스테이징하기.** 커밋에 의도한 작업이 담기도록 스테이징된 파일과 차이를 검토하세요.
+:::
 
-## 시험 중점 사항
-
+:::exam-lens 시험 중점 사항
 - 저장소를 프로젝트 파일과 리비전 이력으로 식별합니다.
 - 커밋을 이력에 기록된 스냅샷으로 식별합니다.
 - 브랜치를 저장소 내의 별도 개발 흐름으로 식별합니다.
 - 풀 리퀘스트가 브랜치를 사용해 변경 사항을 검토용으로 제안하는 방식을 설명합니다.
+:::
 
 ## 요약
 

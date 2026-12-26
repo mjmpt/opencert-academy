@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A municipal IT team maintains a repository for its public status site. Support tickets arrive as GitHub issues, and changes are reviewed through pull requests. The team’s reports are hard to scan because logs, expected results, and action items run together. A maintainer standardizes concise Markdown so readers can find evidence and decisions quickly.
+:::
 
 ## What you need to know
 
@@ -76,10 +76,10 @@ The public status page returned an error after the latest deployment.
 | `HTTP 200` | `HTTP 503` |
 
 ## Evidence
-```text
+~~~text
 GET /api/region/status
 HTTP/1.1 503 Service Unavailable
-```
+~~~
 ```
 
 In the actual issue, ensure the inner code fence is represented correctly by using a longer outer fence or by placing the sample separately. Sanitize hostnames, tokens, customer identifiers, and any data that should not be public. The issue should explain what the reader should infer from the excerpt; the excerpt alone does not establish cause. In the pull request, link the issue and say what code or configuration changes address the behavior. Use a task list for remaining actions such as adding a regression test. Before submitting, inspect the rendered preview: malformed table separators, an unclosed fence, or headings at inconsistent levels can make useful information difficult to scan. Avoid using a table for paragraphs or large logs because narrow screens make dense cells hard to read.
@@ -103,22 +103,72 @@ The municipal status-site team has a recurring issue template with a short summa
 | Table | Compact side-by-side comparison | Expected versus observed result |
 | Task list | Tracking follow-up work | Confirm fix, add regression test |
 
-## Common pitfalls
+:::predict An issue contains a three-line error message and a comparison of expected and observed values for two operating systems. Which Markdown elements would make the evidence easy to inspect?
+Use a fenced code block to preserve the error message and a table with one row per operating system. Give each column a clear heading so the reader can compare expected and observed values.
+:::
 
+```oca-lab
+{
+  "id": "ghf-006-review",
+  "type": "branch",
+  "title": "Improve a reproducibility report",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A pasted log has lost indentation, and its leading characters appear as list markers. What should the reporter change?",
+      "choices": [
+        {
+          "label": "Turn every log line into a heading.",
+          "verdict": "avoid",
+          "outcome": "The issue outline now contains log fragments.",
+          "explain": "Headings organize sections but do not preserve the original text layout."
+        },
+        {
+          "label": "Put the original lines in a fenced code block.",
+          "verdict": "best",
+          "outcome": "Readers can inspect the literal log layout.",
+          "explain": "A fenced block preserves line breaks and keeps the log separate from surrounding Markdown.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A maintainer asks which of three reproduction steps have been verified. What should the reporter add?",
+      "choices": [
+        {
+          "label": "Use a task list and mark only the steps actually verified.",
+          "verdict": "best",
+          "outcome": "Readers can see the remaining checks.",
+          "explain": "Each step has an explicit completion state."
+        },
+        {
+          "label": "Put one check mark next to the issue title.",
+          "verdict": "avoid",
+          "outcome": "The individual verification states remain ambiguous.",
+          "explain": "A single mark cannot distinguish three separate checks."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Using headings without a meaningful hierarchy. Keep related details under the section that explains them.
 - Putting multi-line logs in inline code. Use a fenced block and remove secrets first.
 - Pasting raw output without interpretation. State what the evidence demonstrates and what remains unknown.
 - Using a table for long prose. Reserve tables for short, comparable values.
 - Assuming Markdown renders identically everywhere. Check the final GitHub-rendered result.
 - Linking with vague text such as “here.” Describe the destination so readers can understand the link out of context.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify GitHub Flavored Markdown as the formatting syntax available in GitHub collaboration areas.
 - Choose headings, lists, and task lists to organize issue and pull request communication.
 - Use inline code and fenced blocks to distinguish literal technical values from prose.
 - Use links and references to connect issues, pull requests, and supporting documentation.
 - Review rendered Markdown and protect sensitive evidence before posting.
+:::
 
 ## Summary
 

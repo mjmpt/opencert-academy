@@ -1,15 +1,44 @@
 ---
-exam: github-foundations
-lang: pt-br
 id: ghf-l-003
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.3
+lang: pt-br
 title: Entenda repositórios, commits e branches como partes do Git
-summary: Explique como um repositório contém o histórico do projeto, commits registram snapshots e branches oferecem linhas
-  separadas de desenvolvimento.
+summary: Explique como um repositório contém o histórico do projeto, commits registram snapshots e branches oferecem linhas separadas de desenvolvimento.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/get-started/using-git/about-git
+  title: About Git (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - The file history appears as snapshots in time called commits
+  - The commits can be organized into multiple lines of development called branches
+- url: https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories
+  title: About repositories (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - A repository contains all of your code, your files, and each file's revision history
+  - parallel version of your code that is contained within the repository
+- url: https://docs.github.com/en/pull-requests/reference/branches
+  title: Branches (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Branches let you develop features, fix bugs, or safely experiment with new ideas
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 A equipe web de uma biblioteca pública está preparando uma nova página de busca do catálogo enquanto mantém o site atual. Um funcionário vê o termo `main` e presume que ele seja o projeto inteiro; outra pessoa chama cada alteração salva de branch. A pessoa responsável pelo lançamento precisa que todos entendam o repositório como um todo, os commits como snapshots registrados e as branches como linhas separadas para o trabalho proposto.
+:::
 
 ## O que você precisa saber
 
@@ -65,20 +94,24 @@ Se o trabalho precisar ser pausado, a branch preserva seus próprios commits enq
 
 A pessoa responsável pela coordenação pode responder com precisão às dúvidas originais sobre a terminologia: `main` é a branch padrão configurada, não o repositório inteiro. Cada commit é um snapshot registrado, e uma branch é uma linha de desenvolvimento que contém commits. O repositório abrange os arquivos do projeto e seu histórico.
 
-## Erros comuns
+:::predict Duas branches apontavam originalmente para o mesmo commit. Uma designer faz commit de uma nova imagem em uma das branches. Um colega na branch que não mudou verá automaticamente a imagem nos arquivos dessa branch?
+Não. O novo commit avança a branch usada no trabalho. Compare as pontas das branches para localizar a imagem e revise a alteração antes de incorporá-la à outra branch.
+:::
 
+:::warning Erros comuns
 - **Chamar uma branch de repositório separado.** Uma branch é uma linha de desenvolvimento dentro de um repositório.
 - **Chamar uma edição no diretório de trabalho de commit.** Edições não confirmadas ainda não foram registradas no histórico.
 - **Presumir que o nome da branch padrão é universal.** O GitHub usa `main` por padrão em novos repositórios, mas os administradores podem configurar nomes de branches.
 - **Tratar um pull request como um commit.** Um pull request é uma proposta do GitHub que compara branches e permite a revisão.
 - **Preparar tudo sem inspecionar.** Revise os arquivos e as diferenças preparados para que um commit registre o trabalho pretendido.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Identificar um repositório como os arquivos do projeto e seu histórico de revisões.
 - Identificar um commit como um snapshot registrado no histórico.
 - Identificar uma branch como uma linha separada de desenvolvimento dentro de um repositório.
 - Explicar como um pull request usa branches para propor alterações para revisão.
+:::
 
 ## Resumo
 

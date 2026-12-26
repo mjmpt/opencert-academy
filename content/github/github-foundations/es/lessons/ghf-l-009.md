@@ -1,15 +1,45 @@
 ---
-exam: github-foundations
-lang: es
 id: ghf-l-009
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-2.2
+lang: es
 title: Cree repositorios con una estructura inicial reproducible
-summary: Elija la propiedad, la visibilidad, la inicialización y la configuración de plantilla del repositorio para dar a
-  un proyecto nuevo un punto de partida fácil de mantener.
+summary: Elija la propiedad, la visibilidad, la inicialización y la configuración de plantilla del repositorio para dar a un proyecto nuevo un
+  punto de partida fácil de mantener.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository
+  title: Creating a new repository
+  checked: '2026-12-13'
+  expect:
+  - You can create a new repository on your personal account or any organization where you have sufficient permissions
+  - You can create a new repository on your personal account or any organization where you have sufficient permissions
+- url: https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-template-repository
+  title: Creating a template repository
+  checked: '2026-12-13'
+  expect:
+  - You can make an existing repository a template
+  - Branches created from a template have unrelated histories
+- url: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-branches-in-your-repository
+  title: Managing branches in your repository
+  checked: '2026-12-13'
+  expect:
+  - Whenever you propose a change in Git, you create a new branch
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un grupo tecnológico sin fines de lucro lanza varios servicios pequeños mantenidos por distintos equipos de voluntarios. Actualmente, cada repositorio nuevo tiene una rama predeterminada diferente, carece de documentación y contiene archivos iniciales inconsistentes. Los responsables del mantenimiento quieren que los proyectos nuevos comiencen con la misma estructura útil, pero que el historial y la propiedad de cada proyecto sigan siendo independientes.
+:::
 
 ## Lo que necesita saber
 
@@ -54,20 +84,24 @@ Para el nuevo proyecto de voluntarios, el equipo configura su rama predeterminad
 
 Antes de hacer clic en Crear repositorio, confirme el propietario, el nombre, la visibilidad, la opción de plantilla o importación, los archivos iniciales y el algoritmo de hash cuando importe. Después de la creación, verifique la rama predeterminada, los permisos y la configuración del repositorio. Esta breve revisión permite detectar errores cuando el repositorio todavía está vacío y reduce la posibilidad de exponer archivos o crear automatizaciones basadas en la rama equivocada.
 
-## Errores comunes
+:::predict Cuatro equipos necesitan repositorios independientes con la misma estructura inicial de directorios y guía de contribución. ¿Debe reconstruir cada equipo la estructura a partir de una captura de pantalla?
+Usa un repository de plantilla aprobado y revisa quién es propietario y la visibilidad de cada repository nuevo. Comprueba los archivos generados antes de invitar a personas contribuidoras. Una estructura inicial compartida no elimina la necesidad de decidir el acceso de cada proyecto.
+:::
 
+:::warning Errores comunes
 - **Elegir una plantilla para contribuir a un proyecto ascendente.** Una plantilla crea un historial no relacionado; use una bifurcación si se busca colaborar con el proyecto ascendente.
 - **Suponer que una plantilla siempre copia solo la rama predeterminada.** Quien crea el repositorio puede optar por incluir todas las ramas.
 - **Completar de antemano una importación con archivos duplicados.** El historial existente puede entrar en conflicto con archivos README o de licencia recién inicializados.
 - **Cambiar la visibilidad del repositorio sin revisar su contenido.** La visibilidad pública expone el repositorio a todas las personas en internet.
 - **Tratar las ramas como límites de permisos independientes.** Los permisos y las reglas del repositorio siguen aplicándose a todas las ramas.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Elija una plantilla para obtener una estructura inicial reproducible y una bifurcación para contribuir a un proyecto ascendente.
 - Explique que los repositorios generados a partir de plantillas tienen historiales no relacionados.
 - Identifique las decisiones clave al crear un repositorio: propietario, nombre, visibilidad, inicialización y compatibilidad de la importación.
 - Describa las ramas como trabajo paralelo y la rama predeterminada como metadatos configurables del repositorio.
+:::
 
 ## Resumen
 

@@ -1,14 +1,39 @@
 ---
-exam: github-foundations
-lang: ko
 id: ghf-l-019
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-4.3
+lang: ko
 title: 거버넌스 경계에 따라 Copilot 플랜 선택
 summary: 개인, 조직 또는 엔터프라이즈에 중앙 집중식 정책 및 좌석 관리가 필요한지에 맞춰 Copilot 플랜 제어 기능을 선택합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/get-started/plans
+  title: Plans for GitHub Copilot (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Made for organizations and enterprises, this plan offers centralized management and Copilot policy control
+  - This plan includes all the features of Copilot Business
+- url: https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/set-up-copilot
+  title: Set up Copilot (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - access to GitHub Copilot through a free or paid plan, or through an organization or enterprise
+  - configure it for your environment
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 소프트웨어 회사에서 개발자 38명이 개인 Copilot 구독을 사용하고 있습니다. 보안 담당자는 액세스를 중앙에서 제어하거나 조직 정책을 적용할 수 없으며, 구매 담당자는 회사에서 라이선스를 할당하기를 원합니다. 관리자는 배포를 권장하기 전에 개인 플랜과 조직 및 엔터프라이즈 제품을 구분해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -61,20 +86,30 @@ Copilot Enterprise는 GitHub Enterprise Cloud를 사용하는 엔터프라이즈
 
 가격 정보는 오래 유지되는 선택 기준이 아닙니다. 청구 방식에 따라 달라질 수 있고 시간이 지나면서 바뀔 수 있습니다. 시험 목표는 정책의 역할과 함께 개인, Business 및 Enterprise 범위를 구분하는 것입니다. 실제 운영을 담당하는 관리자는 정확한 금액과 자격 요건을 최신 구매 페이지에서 확인해야 합니다.
 
-## 흔히 발생하는 문제
+### 작동 진단: 거버넌스 요구를 계정 경계에 맞추기
 
+회사는 개발자 38명에게 접근 권한을 중앙에서 할당하고 회수하려 합니다. 인원수만으로 Business와 Enterprise를 구분할 수는 없습니다. 먼저 organization이 GitHub Enterprise Cloud의 관리를 받는지, enterprise 수준 기능이나 기존 계약이 필요한지 확인합니다. 구체적인 요구가 조직 관리 좌석과 정책 제어라면 Business를 유력한 출발점으로 볼 수 있습니다. enterprise 소유자가 여러 조직을 관리해야 하거나 문서화된 enterprise 기능이 필요하다면 Enterprise도 비교합니다.
+
+시범 운영 전에 관측 가능한 확인 항목을 적습니다. 누가 좌석을 할당하고 회수하는지, 기능 정책이 어디서 설정되는지, 시범 사용자들이 어떤 기능을 쓸 수 있는지, 사용량을 어떻게 점검하는지 기록합니다. 모델 접근을 약속하거나 예산을 정하기 전에 현재 문서에서 plan과 정책 조합을 확인합니다. repository 권한은 별도 제어입니다. Copilot 좌석이 repository 접근 권한을 주지는 않습니다.
+
+:::predict 증거: 구매팀은 개발자 38명의 좌석을 organization에서 할당하고 기능 정책도 중앙 관리하려 합니다. 회사는 이미 GitHub Enterprise Cloud를 사용하지만 추가 enterprise 기능이 필요한지는 확인되지 않았습니다. 인원수만으로 Enterprise가 자동으로 필요합니까?
+아니요. 인원수만으로 plan 경계가 정해지지는 않습니다. 명시된 조직 단위 좌석 및 정책 제어 요구에 Business를 비교한 다음 enterprise 소유자에게 enterprise 전용 요구나 기존 계약이 Enterprise 범위를 적절하게 만드는지 확인합니다. 배포 전에 현재 기능 적격성과 정책 설정을 확인합니다.
+:::
+
+:::warning 흔히 발생하는 문제
 - 많은 직원이 Pro를 사용한다는 이유로 Pro를 조직 라이선스로 취급합니다. 개인 소유와 중앙에서 할당한 좌석을 구분합니다.
 - Business와 Enterprise를 서로 바꿔 사용할 수 있다고 가정합니다. Enterprise는 GitHub Enterprise Cloud 고객을 위한 플랜이며 추가 엔터프라이즈 기능을 포함합니다.
 - 모든 모델이나 기능이 기본적으로 활성화된다고 가정합니다. 관리자 정책과 지출 제어를 검토합니다.
 - 오래된 스크린샷이나 기억에 의존한 가격으로 예산을 책정합니다. 최신 플랜 및 청구 문서를 확인합니다.
 - 정책을 검토하기 전에 모든 구성원에게 액세스를 부여합니다. 정의된 그룹으로 파일럿을 진행하고 실제 사용 경험을 확인합니다.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 필요한 것이 개인 액세스, 조직 제어 또는 엔터프라이즈 기능 중 무엇인지 식별합니다.
 - 중앙 관리 및 정책 제어가 Business 플랜의 목적임을 파악합니다.
 - Enterprise에 Business 기능이 포함되고 엔터프라이즈 기능이 추가됨을 파악합니다.
 - 기능 이용 가능 여부를 평가할 때 관리자 정책과 지출 제어를 고려합니다.
+:::
 
 ## 요약
 

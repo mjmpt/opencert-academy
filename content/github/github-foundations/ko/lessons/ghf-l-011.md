@@ -1,14 +1,37 @@
 ---
-exam: github-foundations
-lang: ko
 id: ghf-l-011
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-2.4
+lang: ko
 title: 저장소 활동 및 공개 범위 신호 읽기
 summary: 저장소 활동 데이터 해석하기.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/about-repository-graphs
+  title: About repository graphs (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Repository graphs help you view and analyze data for your repository.
+- url: https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/viewing-traffic-to-a-repository
+  title: Viewing repository traffic (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Anyone with push access to a repository can view its traffic
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 플랫폼 팀이 공개 유틸리티 저장소를 도입할지, 그리고 유지 관리자가 결함에 대응하고 있는지 판단하고 있습니다. 한 관리자는 별 수가 많다는 이유로 프로젝트가 활발히 유지 관리되고 있다고 가정합니다. 팀은 지원 여부를 결정하기 전에 인기도, 트래픽, 기여 활동, 종속성 신호를 구분해야 합니다.
+:::
 
 ## 알아야 할 사항
 
@@ -59,20 +82,24 @@ summary: 저장소 활동 데이터 해석하기.
 
 같은 방법은 내부 저장소에도 적용됩니다. 대시보드로 기여가 갑자기 감소했거나 검토가 밀리고 있음을 확인할 수 있습니다. 무엇이 바뀌었는지, 워크플로를 누가 소유하는지, 원인을 확인할 수 있는 기록은 무엇인지 질문하세요. 지표는 검증 가능한 질문으로 이어질 때 유용합니다. 정의를 설명하지 않고 여러 신호를 하나의 평점으로 합치면 오해를 부를 수 있습니다.
 
-## 흔한 문제
+:::predict repository의 이번 달 commit 수가 두 배가 되었지만 지원 대기열에는 여전히 같은 미해결 사고가 있습니다. maintainer는 해결 속도가 두 배가 되었다고 보고할 수 있습니까?
+아니요. commit 수는 활동량을 설명합니다. 비슷한 사고가 접수된 시점부터 해결이 검증될 때까지 걸린 시간을 동등한 기간끼리 비교합니다. 하나의 수정에 여러 commit이 들어갈 수 있습니다.
+:::
 
+:::warning 흔한 문제
 - **별을 도입 또는 품질의 증거로 취급합니다.** 활동, 지원, 릴리스, 보안 관련 증거도 활용하세요.
 - **모든 저장소에 모든 그래프가 있다고 가정합니다.** 공개 범위, 플랜, 권한, 문서화된 제한을 확인하세요.
 - **데이터가 없다는 것을 활동이 0이라는 뜻으로 해석합니다.** 해당 저장소에서 그래프를 사용할 수 있는지 확인하세요.
 - **모든 Insights 페이지를 같은 기능이라고 부릅니다.** 일반 그래프와 조직의 Repository Insights를 구분하세요.
 - **기간이나 정의 없이 지표를 사용합니다.** 비교하기 전에 범위와 날짜 범위를 기록하세요.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 트래픽, 기여자, 커밋, 포크, 네트워크 데이터가 답할 수 있는 질문을 파악합니다.
 - 그래프 제공 여부에 영향을 주는 저장소 공개 범위와 플랜 제약을 인식합니다.
 - 별과 활동 지표가 프로젝트 품질의 증명이 아니라 지표인 이유를 설명합니다.
 - 일반 저장소 그래프와 조직의 Repository Insights를 구분합니다.
+:::
 
 ## 요약
 

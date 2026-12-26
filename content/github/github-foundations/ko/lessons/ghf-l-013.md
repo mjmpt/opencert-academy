@@ -1,14 +1,39 @@
 ---
-exam: github-foundations
-lang: ko
 id: ghf-l-013
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-3.1
+lang: ko
 title: 이슈, 풀 리퀘스트, 토론을 통해 팀 작업을 진행하세요
 summary: 추적해야 할 작업, 제안된 변경 사항, 진행 중인 커뮤니티 대화에 적합한 GitHub 협업 공간을 선택하세요.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/issues/tracking-your-work-with-issues/about-issues
+  title: About issues (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Issues can track bug reports, new features and ideas
+  - create issues in your repository to plan, discuss, and track work
+- url: https://docs.github.com/en/discussions/collaborating-with-your-community-using-discussions/about-discussions
+  title: About discussions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Use discussions to ask and answer questions, share information, make announcements
+  - an administrator must enable GitHub Discussions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 소규모 소프트웨어 회사에서 공개 명령줄 도구와 내부 배포 서비스를 유지 관리합니다. 지원팀은 업그레이드 후 구성 플래그가 무시된다는 보고를 받았습니다. 동시에 한 기여자는 코드 수정안을 제안하고, 사용자들은 해당 플래그의 이름을 바꿔야 하는지 토론하려고 합니다. 유지 관리자는 결함을 추적하고, 실제 변경 사항을 검토하며, 이 기록들을 뒤섞지 않고 더 폭넓은 제품 관련 대화를 진행할 방법이 필요합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -58,20 +83,24 @@ GitHub 토론은 프로젝트의 방향과 미래에 관한 대화를 나눌 공
 
 이슈가 열려 있다고 해서 작업이 진행 중임을 보장하지는 않습니다. PR이 병합되었다고 해서 모든 고객에게 기능이 배포되었다는 뜻은 아닙니다. 댓글이 많은 토론이 자동으로 팀의 결정을 나타내는 것도 아닙니다. 설정되어 있다면 레이블, 프로젝트 필드, 마일스톤, 검토 상태 또는 서면 결정 요약을 사용하세요. 각 기능은 협업 기록을 제공하지만, 상태를 정확히 유지하고 책임 소재를 명확히 하는 일은 팀의 책임입니다.
 
-## 흔히 발생하는 문제
+:::predict 커뮤니티 구성원이 프로젝트에서 다른 플랫폼도 지원할지 묻습니다. 팀은 결정하지 않았고 코드 제안도 없습니다. 대화는 어디서 시작해야 합니까?
+활성화되어 있다면 discussion을 사용합니다. 팀이 구체적인 결과물에 합의하면 수락 기준이 있는 issue를 만들고 이후 pull request를 해당 issue에 연결합니다.
+:::
 
+:::warning 흔히 발생하는 문제
 - **제안된 diff 없이 아이디어를 PR로 여는 경우.** 폭넓은 검토에는 토론을 사용하고, 구체적인 작업 항목이 있다면 이슈를 사용하세요.
 - **이슈를 코드 검토로 취급하는 경우.** 제안된 변경 사항이 포함된 PR에 줄 단위 피드백과 승인을 남기세요.
 - **PR이 관련된 모든 이슈를 자동으로 닫는다고 가정하는 경우.** 지원되는 종료 참조를 추가하고 대상 및 병합 결과를 확인하세요.
 - **토론을 추적되지 않는 작업 목록으로 사용하는 경우.** 합의된 작업을 담당자와 승인 기준이 포함된 이슈로 전환하세요.
 - **공개 기록에 운영 비밀 정보를 게시하는 경우.** 로그와 자격 증명을 가리고, 민감한 보고에는 승인된 비공개 공개 채널을 사용하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 버그나 작업에는 이슈, 코드 제안에는 PR, 열린 커뮤니티 대화에는 토론을 선택하세요.
 - PR 검토와 이슈 추적의 차이를 설명하세요.
 - 저장소 설정에 따라 이슈나 토론을 사용할 수 있는지가 달라진다는 점을 파악하세요.
 - 관련 기록을 연결하면 대화와 구현 전반에서 맥락이 유지되는 방식을 설명하세요.
+:::
 
 ## 요약
 

@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A municipal IT group relies on an open-source accessibility toolkit and a cloud-native logging project. Staff need a low-effort way to notice public project activity from maintainers and organizations they trust. The team also wants to avoid mistaking a feed of updates for a formal support or security alerting channel.
+:::
 
 ## What you need to know
 
@@ -84,16 +84,66 @@ When a dashboard shows a new repository or discussion, the engineer opens the or
 | Repository notifications | Events from selected repositories | Track work relevant to a specific project |
 | Internal dependency inventory | Team-owned record and review ownership | Manage operational and security decisions |
 
-## Common pitfalls
+:::predict Evidence: an engineer follows the accessibility toolkit maintainer and sees a public post on their dashboard, while the team needs a reliable alert for a repository security release. What does the feed establish, and where should the team define the alert?
+Answer: the feed provides selective awareness of public activity, not a complete event log or formal security alert. Use repository notification settings or the approved monitoring process and record the project in the team dependency inventory.
+:::
 
+```oca-lab
+{
+  "id": "ghf-l-033-follow-vs-monitor",
+  "type": "branch",
+  "title": "Use personal discovery without losing operational alerts",
+  "prompt": "Use the synthetic dashboard and release evidence to distinguish awareness from dependable monitoring.",
+  "start": "dashboard-signal",
+  "nodes": {
+    "dashboard-signal": {
+      "prompt": "A staff member follows the maintainer of an accessibility toolkit and sees a public activity item on their dashboard. The team asks whether this proves that every security release will be noticed. What is the correct interpretation?",
+      "choices": [
+        {
+          "label": "Treat the dashboard item as proof that the company is subscribed to every security event for that project.",
+          "verdict": "avoid",
+          "outcome": "The team mistakes a personal feed for an organization-wide monitoring control.",
+          "explain": "A follow relationship belongs to the signed-in user and is not a complete event stream."
+        },
+        {
+          "label": "Treat it as selective personal awareness, open the repository for context, and do not treat the feed as a complete audit or alert channel.",
+          "verdict": "best",
+          "outcome": "The team uses the dashboard as discovery while keeping its operational expectation realistic.",
+          "explain": "Following can surface public activity but does not deliver every repository event.",
+          "next": "reliable-alert"
+        }
+      ]
+    },
+    "reliable-alert": {
+      "prompt": "The dependency is business-relevant, and the team must reliably review security releases even when the staff member is away. What should it establish?",
+      "choices": [
+        {
+          "label": "Add the project to a team-owned dependency inventory, name a release reviewer, and use repository notifications or the approved monitoring process for the required events.",
+          "verdict": "best",
+          "outcome": "Responsibility and alerting survive changes to one person's dashboard.",
+          "explain": "The inventory and approved process provide continuity beyond personal curation."
+        },
+        {
+          "label": "Ask the maintainer to post every security update publicly and rely on the followed user's dashboard as the only record.",
+          "verdict": "avoid",
+          "outcome": "The team depends on a personal, selective feed and an unagreed maintainer obligation.",
+          "explain": "Following does not create a service commitment or guarantee complete notifications."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating a personal feed as a company subscription.** Each user’s follow relationship is personal; document team ownership separately.
 - **Assuming all project events appear.** Use repository notifications and formal monitoring for required signals.
 - **Treating recommendations as endorsements.** Assess license, security, maintenance, and fit independently.
 - **Confusing following with starring.** Following is about account activity; stars save repositories or topics.
 - **Relying on a preview feature as a fixed control.** Check current documentation because preview behavior may change.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain what following people does for public activity and project discovery.
 - Identify organization activity that can appear on a personal dashboard.
 - Distinguish following users and organizations from starring repositories.
@@ -103,6 +153,7 @@ When a dashboard shows a new repository or discussion, the engineer opens the or
 A useful follow list is selective. If an engineer follows dozens of accounts without a clear interest, dashboard activity becomes harder to review. A team can periodically remove accounts that no longer relate to its learning goals or maintained dependencies. This is personal curation, not an access review: unfollowing does not remove repository permissions, revoke tokens, or alter organization membership.
 
 For operational continuity, write down the specific upstream project and the team role responsible for reviewing changes. The account activity feed can help that person notice an announcement, but a second person should be able to continue the work from the dependency inventory and established monitoring process. That division keeps discovery convenient while leaving required response duties in systems the team actually owns.
+:::
 
 ## Summary
 

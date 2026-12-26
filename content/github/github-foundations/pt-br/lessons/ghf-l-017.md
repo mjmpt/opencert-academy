@@ -1,15 +1,38 @@
 ---
-exam: github-foundations
-lang: pt-br
 id: ghf-l-017
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-4.1
+lang: pt-br
 title: Automatize o trabalho no repositório com o GitHub Actions
-summary: Entenda workflows, eventos, jobs, runners e actions para que verificações rotineiras sejam executadas no momento
-  certo do ciclo de vida de um repositório.
+summary: Entenda workflows, eventos, jobs, runners e actions para que verificações rotineiras sejam executadas no momento certo do ciclo de vida
+  de um repositório.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/get-started/understand-github-actions
+  title: Understanding GitHub Actions
+  checked: '2026-12-13'
+  expect:
+  - automate your build, test, and deployment pipeline
+- url: https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows
+  title: Events that trigger workflows
+  checked: '2026-12-13'
+  expect:
+  - specific activity on GitHub happens
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe de software financeiro tem um pull request que altera um serviço de reconciliação de pagamentos. Atualmente, os revisores pedem que o autor execute manualmente a formatação e os testes unitários, e às vezes uma mesclagem é feita sem nenhuma dessas verificações. A equipe quer um workflow repetível que seja executado em pull requests e apresente um resultado visível antes da mesclagem.
+:::
 
 ## O que você precisa saber
 
@@ -64,22 +87,26 @@ Um workflow de implantação separado poderia escutar um push para `main`, mas t
 
 Ao depurar uma execução com falha, inspecione o evento e o step que falhou antes de alterar o workflow. Uma falha de teste pode indicar que o código está incorreto, enquanto uma falha de configuração pode indicar uma ferramenta ausente ou uma dependência indisponível. Um job ignorado pode estar seguindo exatamente uma condição ou dependência definida. Verifique o resumo da execução, o grafo de jobs e a saída do step; em seguida, reproduza a falha específica em uma branch segura. Evite executar novamente um job de implantação apenas para remover um indicador vermelho antes de entender se ele fez alterações antes de falhar. Para um workflow que processa pull requests e pushes, rastreie qual contexto de evento está presente e se os filtros de branch correspondem. Workflows pequenos e explícitos são mais fáceis de os revisores compreenderem do que um único arquivo grande com muitas condições indiretas. Documente o que uma verificação obrigatória valida para que os revisores saibam o que um resultado verde comprova e o que não comprova.
 
-## Armadilhas comuns
+:::predict Um workflow deve verificar alterações propostas, mas seu único evento configurado é uma execução agendada. O job funciona todas as noites. Por que não há uma execução quando um pull request é aberto?
+O agendamento configurado não inscreve o workflow em eventos de pull request. Revise a declaração de eventos e os filtros pertinentes, depois confirme que um pull request elegível inicia o job esperado.
+:::
 
+:::warning Armadilhas comuns
 - Executar a implantação em todos os pull requests. Restrinja a implantação a um evento e uma branch confiáveis e use proteções de ambiente quando necessário.
 - Confundir um workflow com uma action. O workflow coordena jobs; as actions realizam tarefas reutilizáveis dentro dos steps.
 - Presumir que os jobs compartilham um sistema de arquivos. Jobs são unidades de execução separadas, a menos que sejam usados artefatos ou outros mecanismos de transferência.
 - Deixar um resultado de teste como mera recomendação quando a segurança da mesclagem depende dele. Configure verificações de status obrigatórias nas regras do repositório.
 - Conceder permissões amplas de gravação a todos os workflows. Conceda somente as permissões necessárias para cada job.
 - Tratar um runner autohospedado como se não exigisse manutenção. Aplique patches, isole os jobs e controle qual código não confiável pode ser executado nele.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Identifique workflows como processos de automação definidos em YAML.
 - Relacione disparadores a atividades do repositório, programações ou eventos externos.
 - Diferencie jobs, steps, runners e actions reutilizáveis.
 - Explique como verificações de CI podem apoiar a revisão de pull requests e as regras de branch.
 - Reconheça por que disparadores de implantação, secrets e permissões precisam de controles mais rigorosos.
+:::
 
 ## Resumo
 

@@ -1,14 +1,37 @@
 ---
-exam: github-foundations
-lang: ja
 id: ghf-l-034
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-7.4
+lang: ja
 title: 管理された拡張ポイントとしての GitHub Marketplace
 summary: Marketplace は、チームが GitHub 拡張機能を見つけるのに役立ちます。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/apps/github-marketplace/github-marketplace-overview/about-github-marketplace-for-apps
+  title: About GitHub Marketplace for apps
+  checked: '2026-12-13'
+  expect:
+  - GitHub Marketplace connects you to developers who want to extend and improve their GitHub workflows
+- url: https://docs.github.com/en/apps/using-github-apps/installing-a-github-app-from-github-marketplace-for-your-organizations
+  title: Installing a GitHub App from GitHub Marketplace for your organizations
+  checked: '2026-12-13'
+  expect:
+  - During the installation process, GitHub will tell you which permissions the GitHub App requested
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ソフトウェア運用チームが、GitHub Marketplace からコードスキャンの統合を導入しようとしています。セキュリティ責任者は、その統合がどのリポジトリにアクセスできるのか、誰がインストールを承認するのかを尋ねます。チームは、Marketplace がツールを見つける手段であり、インストールの流れがアクセスに関する判断であることを理解する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -62,18 +85,22 @@ Marketplace を使うと、購入とセットアップを、わかりやすい�
 
 OAuth アプリの場合、認可の手順で、要求されたスコープ内においてユーザーに代わって動作する権限がアプリに付与されます。アプリがインストールされても認可されていない場合があり、認可されてもインストールされていない場合があります。統合の依頼を調べる際は、この違いを明確にしてください。統合に必要なリソースと、インストールとして動作するのかユーザーとして動作するのかを確認します。こうすることで、Marketplace のセットアップ画面がすべて同じ権限モデルだとチームが誤解するのを防げます。
 
-## よくある落とし穴
+:::predict 証拠: 提案されたコードレビューアシスタントにはコードの読み取りとレビューコメントの書き込みが必要だが、掲載情報では理由が示されないまま組織メンバー情報とリポジトリ管理権限も要求している。パイロットは3つのリポジトリである。妥当なインストール判断は何か。
+回答: 一旦保留し、公開者を確認して具体的な理由またはより狭い権限設定を求める。サポートされる場合は、承認済みのインストール範囲を3つのパイロットリポジトリに限る。Marketplace に掲載されていることをセキュリティ認証と同一視しない。
+:::
 
+:::warning よくある落とし穴
 - **掲載情報が安全性を保証すると考える。** インストール前に発行元と権限を確認します。
 - **初期設定のまますべてのリポジトリに許可を与える。** 可能な場合は、作業に合わせてアクセス範囲を設定します。
 - **インストールとユーザー認可を混同する。** アクセスの手順をそれぞれ個別に確認します。
 - **統合に責任者を割り当てない。** チームと見直し日を設定します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Marketplace が GitHub Apps と Actions のカタログであることを特定する。
 - アプリのインストールと認可を区別する。
 - リポジトリの範囲と要求される権限を評価する。
+:::
 
 ## まとめ
 

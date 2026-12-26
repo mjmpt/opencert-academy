@@ -1,14 +1,39 @@
 ---
-exam: github-foundations
-lang: ko
 id: ghf-l-001
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.1
+lang: ko
 title: 버전 관리를 사용해 변경 이력을 유용하게 만들기
 summary: 공유 변경 이력을 사용해 작업을 검토하고, 기여자 간 협업을 조정하며, 프로젝트의 이전 버전을 복구합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/get-started/using-git/about-git
+  title: About Git (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - A version control system, or VCS, tracks the history of changes
+  - Which changes were made?
+- url: https://docs.github.com/en/get-started/using-github
+  title: GitHub FAQ
+  checked: '2026-12-13'
+  expect:
+  - You can discuss specific projects and changes
+  - You can discuss specific projects and changes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 지역 비영리 단체가 5개 사무실에서 사용하는 소규모 일정 관리 서비스를 배포합니다. 서둘러 진행한 업데이트로 예약 알림 전송 방식이 바뀐 뒤 직원들이 알림 누락을 보고하지만, 관리자는 어떤 파일이 변경되었는지 또는 이전 동작을 어떻게 복원할지 알 수 없습니다. 팀에는 편집 내용을 신뢰할 수 있게 기록하고 서로의 작업을 덮어쓰지 않으면서 수정 사항을 조율할 방법이 필요합니다.
+:::
 
 ## 알아야 할 사항
 
@@ -61,19 +86,23 @@ git commit -m "restore reminder retry handling"
 
 복구하려면 먼저 영향을 받은 릴리스를 확인하고 관련 변경 이력을 살펴봅니다. 변경 사항을 되돌리면 보통 그 효과를 취소하는 새 변경 사항이 만들어져 감사 추적이 보존됩니다. 이력을 다시 쓰면 공유 기록을 제거하거나 수정할 수 있으므로 주의와 팀의 합의가 필요합니다. 적절한 복구 방법은 변경 사항이 이미 공유되었는지, 저장소의 작업 흐름이 어떤지에 따라 달라집니다. 파괴적인 이력 작업을 일상적인 사고 대응 지름길로 취급하지 마세요.
 
-## 흔히 저지르는 실수
+:::predict 릴리스에서 지원 안내서의 주소가 변경되었습니다. 이후 두 커밋은 관련 없는 맞춤법 오류를 수정했습니다. 후속 수정 내용을 잃지 않고 이전 주소를 복원하려면 어떻게 해야 합니까?
+주소 변경 전후 revision을 비교하고 지원팀에 이전 값을 확인한 뒤 해당 부분만 수정합니다. 안내서 전체를 이전 사본으로 바꾸면 이후의 맞춤법 수정이 사라집니다.
+:::
 
+:::warning 흔히 저지르는 실수
 - **커밋을 컴퓨터 전체의 백업으로 취급합니다.** 커밋은 해당 저장소에서 추적하는 콘텐츠만 포함합니다. 다른 데이터는 적절한 방식으로 백업하세요.
 - **버전 이력이 승인을 입증한다고 가정합니다.** 검토 제어와 변경 절차를 사용해 승인을 기록하세요.
 - **작업 디렉터리의 모든 파일을 커밋합니다.** 상태와 스테이징된 차이를 확인해 생성된 파일, 비밀 정보 또는 관련 없는 작업이 포함되지 않도록 하세요.
 - **소스 이력과 런타임 증거를 혼동합니다.** 사고 발생 시 코드 이력을 배포 기록, 로그 및 모니터링과 함께 살펴보세요.
 - **로컬 작업이 이미 공유되었다고 가정합니다.** 로컬 커밋은 원격 저장소에 푸시하기 전까지 로컬에만 남습니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 이력이 프로젝트 변경 사항을 이해하고 복구하는 데 어떻게 도움이 되는지 설명합니다.
 - 분산 버전 관리가 중앙 저장소에 계속 연결되지 않고 작업할 수 있게 하는 방식을 파악합니다.
 - 버전 관리가 승인을 부여한다고 가정하지 말고, 협업의 이점을 확인 가능하고 검토할 수 있는 변경 사항과 연결합니다.
+:::
 
 ## 요약
 

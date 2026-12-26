@@ -1,14 +1,39 @@
 ---
-exam: github-foundations
-lang: ko
 id: ghf-l-031
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-7.1
+lang: ko
 title: 오픈소스의 가치와 지속 가능한 자금 지원
 summary: 오픈소스 협업의 실질적인 이점과 GitHub Sponsors가 프로젝트를 유지 관리하는 사람과 조직을 지원하는 방법을 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/get-started/exploring-projects-on-github
+  title: Exploring projects on GitHub
+  checked: '2026-12-13'
+  expect:
+  - Discover interesting projects on GitHub
+  - contribute to open source by collaborating with other people
+- url: https://docs.github.com/en/sponsors/getting-started-with-github-sponsors/about-github-sponsors
+  title: About GitHub Sponsors
+  checked: '2026-12-13'
+  expect:
+  - financially support the people and organizations
+  - design, build, and maintain the open source projects
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 지역 병원은 여러 내부 도구에서 오픈소스 일정 관리 라이브러리를 사용합니다. 이 종속 항목은 소규모 팀이 유지 관리하고 있으며, 보안 업데이트가 검토를 기다리고 있습니다. 구매 담당자는 병원이 프로젝트를 통제하지 않고도 지속 가능한 운영을 도울 수 있는지 묻습니다. 플랫폼 책임자는 개방형 개발의 가치를 설명하고 적절한 지원 방법을 선택해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -58,16 +83,66 @@ Operational owner: Platform Engineering
 | 코드 기여 | 프로젝트 검토를 위한 변경 제안 | 자동 수락 또는 상위 프로젝트 릴리스 |
 | 내부 포크 | 로컬 복사본과 변경 사항에 대한 통제 | 상위 프로젝트의 유지 관리 또는 리베이스 작업 감소 |
 
-## 흔히 발생하는 문제
+:::predict 증거: 병원은 소규모 팀이 유지하는 일정 관리 라이브러리에 의존합니다. 보안 업데이트가 검토 대기 중이고 구매팀은 소유권을 넘겨받거나 응답 시간 보장을 기대하지 않으면서 프로젝트를 지원하려 합니다. 어떤 지원 경로가 적절하며 병원에는 어떤 운영 책임이 남습니까?
+답변: 프로필과 후원 tier를 검토한 뒤 적격 maintainer나 조직에 GitHub Sponsors를 고려합니다. 의존성 평가, 업그레이드, 사고, 대체 계획은 병원이 계속 소유해야 합니다. 후원은 repository 권한이나 응답 시간 보장을 제공하지 않습니다.
+:::
 
+```oca-lab
+{
+  "id": "ghf-l-031-upstream-support",
+  "type": "branch",
+  "title": "소유권을 혼동하지 않고 upstream 의존성 지원하기",
+  "prompt": "가상 구매 및 유지 관리 증거로 지원 경로와 내부 안전 조치를 선택하세요.",
+  "start": "support-goal",
+  "nodes": {
+    "support-goal": {
+      "prompt": "병원은 일정 관리 라이브러리를 유지하는 소규모 팀을 지원하고 싶지만 프로젝트를 장악하거나 합의된 서비스 수준이 있다고 가정하지 않습니다. 구매팀은 무엇을 검토해야 합니까?",
+      "choices": [
+        {
+          "label": "적격 maintainer 또는 조직의 프로필과 제안된 GitHub Sponsors tier를 검토하고, 후원이 작업을 지원하지만 응답이나 repository 권한을 약속하지 않는다는 점을 기록합니다.",
+          "verdict": "best",
+          "outcome": "제안된 지원은 목표에 맞으며 한계를 이해합니다.",
+          "explain": "후원받는 계정이 tier와 혜택을 정합니다. 후원은 소유권이나 지원 계약이 아닙니다.",
+          "next": "dependency-plan"
+        },
+        {
+          "label": "프로젝트를 후원하고 대기 중인 보안 업데이트를 특정 날짜까지 제공한다는 보장된 약속으로 간주합니다.",
+          "verdict": "avoid",
+          "outcome": "구매팀이 후원으로 확립되지 않은 기대를 기록합니다.",
+          "explain": "tier는 응답 시간이나 특정 수정 사항의 제공을 보장하지 않습니다."
+        }
+      ]
+    },
+    "dependency-plan": {
+      "prompt": "병원은 maintainer 후원을 선택했습니다. 라이브러리는 여전히 업무상 중요하고 업데이트는 검토 대기 중입니다. 병원이 내부에 유지해야 하는 업무는 무엇입니까?",
+      "choices": [
+        {
+          "label": "후원이 유지 관리 책임을 upstream 팀으로 옮기므로 업그레이드와 사고 추적을 중단합니다.",
+          "verdict": "avoid",
+          "outcome": "병원은 자체 의존성 위험의 담당자를 없앱니다.",
+          "explain": "후원은 로컬 통합 및 운영 책임을 이전하지 않습니다."
+        },
+        {
+          "label": "의존성 버전과 취약점 상태를 추적하고 업데이트를 테스트하며 사고 책임을 정하고 후원과 별개인 대체 계획을 유지합니다.",
+          "verdict": "best",
+          "outcome": "병원은 upstream 작업을 지원하면서 운영 소유권을 보존합니다.",
+          "explain": "오픈 소스 이용 가능성과 후원은 내부 서비스 수준 보장을 제공하지 않습니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔히 발생하는 문제
 - **“오픈소스”는 의무가 없다는 뜻이라고 가정합니다.** 구체적인 라이선스와 소프트웨어 배포 방식을 확인합니다.
 - **후원 등급을 지원 계약으로 취급합니다.** 등급 조건을 읽고 운영 지원은 별도로 마련합니다.
 - **눈에 보이는 코드 작업에만 자금을 지원합니다.** 프로젝트를 계속 사용할 수 있도록 하는 문서화, 이슈 분류, 유지 관리 기여도 고려합니다.
 - **내부 책임을 무시합니다.** 버전, 보안 공지, 업그레이드 테스트를 추적할 담당자를 지정합니다.
 - **계획 없이 오래 유지되는 비공개 패치를 보유합니다.** 적절한 경우 기여를 제출하거나 차이를 유지 관리할 예산을 책정합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 소스 코드 공개를 통해 검토, 재사용, 기여가 가능해질 수 있지만 라이선스 검토는 여전히 필요하다는 점을 설명합니다.
 - 커뮤니티 지원과 계약상 서비스 약속을 구분합니다.
 - GitHub Sponsors가 자격을 갖춘 프로젝트 기여자와 조직을 재정적으로 지원하는 방법임을 파악합니다.
@@ -77,6 +152,7 @@ Operational owner: Platform Engineering
 유용한 평가는 최초 설치만이 아니라 전체 수명 주기를 고려합니다. 프로젝트의 릴리스 공개 방식, 호환성을 깨뜨리는 변경 사항의 공지 방식, 보고된 취약성의 처리 방식, 지원 버전의 문서화 방식을 확인합니다. 이러한 방식을 서비스에서 해당 종속 항목이 맡는 역할과 비교합니다. 중요하지 않은 프로토타입에서 쓰는 도구는 환자 기록을 처리하거나 프로덕션 워크플로를 제어하는 라이브러리보다 가벼운 검토가 필요할 수 있습니다. 목표는 모든 종속 항목을 똑같이 위험한 것으로 취급하는 것이 아니라, 위험에 비례해 책임을 지는 것입니다.
 
 오픈소스 참여는 조직의 이해를 높일 수도 있습니다. 잘 작성된 이슈를 작성하려면 팀이 오류를 일으키는 조건을 분리해야 합니다. 문서 기여를 통해 여러 내부 그룹이 공유하는 설정 가정이 드러날 수 있습니다. 이런 개선 사항이 상위 프로젝트에 반영되면 다른 사람에게도 도움이 되고, 기여자는 검토와 프로젝트 관례를 통해 배울 수 있습니다. 상위 프로젝트가 기여를 수락해도 조직의 배포, 구성, 데이터 처리가 검증되는 것은 아니므로 내부 테스트를 계속합니다.
+:::
 
 ## 요약
 

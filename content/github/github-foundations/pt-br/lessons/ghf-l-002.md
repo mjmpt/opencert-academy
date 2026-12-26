@@ -1,15 +1,40 @@
 ---
-exam: github-foundations
-lang: pt-br
 id: ghf-l-002
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.2
+lang: pt-br
 title: Distinguir Git de GitHub em um fluxo de trabalho de equipe
-summary: Identifique Git como um software de controle de versão e GitHub como uma plataforma hospedada que adiciona ferramentas
-  de colaboração em repositórios e de projetos.
+summary: Identifique Git como um software de controle de versão e GitHub como uma plataforma hospedada que adiciona ferramentas de colaboração
+  em repositórios e de projetos.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/get-started/using-github
+  title: GitHub FAQ
+  checked: '2026-12-13'
+  expect:
+  - You can discuss specific projects and changes
+  - You can discuss specific projects and changes
+- url: https://docs.github.com/en/get-started/using-git/about-git
+  title: About Git (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - GitHub hosts Git repositories
+  - git commit saves the snapshot to the project history
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe de software dá suporte a uma ferramenta interna de inventário usada pela equipe do armazém. Um novo desenvolvedor diz: "Fiz o commit da correção no GitHub", mas o commit existe apenas no laptop do desenvolvedor e o restante da equipe não consegue vê-lo. O líder da equipe precisa esclarecer qual parte do fluxo de trabalho é tratada pelo Git e qual depende do GitHub.
+:::
 
 ## O que você precisa saber
 
@@ -63,19 +88,69 @@ Se o commit já estiver na ramificação remota, talvez o problema seja simplesm
 
 O líder da equipe pode explicar o resultado de forma clara: Git criou o commit local e gerencia seu histórico. O push usou Git para transferir esse commit para GitHub. Agora, GitHub hospeda a ramificação e fornece a interface de pull request usada para revisão. A ramificação só poderá ser mesclada após as verificações e aprovações acordadas, e a implantação é uma etapa posterior controlada pelo processo de lançamento da equipe.
 
-## Erros comuns
+:::predict Uma colega consegue ver um novo commit no laptop enquanto está offline. O repositório compartilhado ainda mostra a revisão anterior. Onde a alteração foi registrada e o que ela deve verificar antes de pedir uma revisão?
+O Git registrou o commit localmente. Quando voltar a ter conexão, ela deve conferir o remoto e a branch pretendidos, enviar a branch e verificar o commit no GitHub antes de pedir que os revisores o analisem.
+:::
 
+```oca-lab
+{
+  "id": "ghf-002-review",
+  "type": "branch",
+  "title": "Rastrear uma revisão ausente",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "O histórico local contém um commit de documentação. A equipe não consegue encontrá-lo na branch remota. O que a pessoa autora deve verificar primeiro?",
+      "choices": [
+        {
+          "label": "Compare a branch local e seu destino com a branch que a equipe está consultando.",
+          "verdict": "best",
+          "outcome": "A pessoa autora consegue identificar uma alteração ainda não publicada ou enviada para o destino errado.",
+          "explain": "Um commit local do Git não significa que a branch compartilhada avançou.",
+          "next": "second"
+        },
+        {
+          "label": "Peça a um colega que recrie a alteração em um comentário de issue.",
+          "verdict": "avoid",
+          "outcome": "O histórico do repositório continua sem a revisão.",
+          "explain": "Uma issue pode descrever o trabalho, mas não publica um commit existente."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A pessoa autora envia a branch correta. Agora, um mantenedor consegue ver o commit, mas quer uma discussão vinculada às alterações propostas. Que ação atende a isso?",
+      "choices": [
+        {
+          "label": "Envie apenas a mensagem do commit em um chat.",
+          "verdict": "avoid",
+          "outcome": "O revisor não tem uma comparação compartilhada no repositório.",
+          "explain": "Uma mensagem pode chamar atenção para uma alteração sem criar a revisão solicitada."
+        },
+        {
+          "label": "Abra um pull request direcionado à branch base pretendida.",
+          "verdict": "best",
+          "outcome": "Os revisores podem examinar a diferença e discuti-la.",
+          "explain": "O pull request conecta as alterações propostas na branch ao processo de revisão."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Erros comuns
 - **Usar "Git" e "GitHub" como sinônimos.** Identifique com precisão a ação local de controle de versão ou o recurso da plataforma de hospedagem.
 - **Presumir que um commit local está online.** Verifique o status do push e a ramificação remota antes de dizer a uma pessoa revisora que o trabalho está pronto.
 - **Presumir que GitHub controla todos os repositórios Git.** Git pode ser usado com outros serviços de hospedagem ou sem um serviço hospedado.
 - **Presumir que GitHub aprova ou implanta código automaticamente.** Os requisitos de revisão e a automação de implantação precisam ser configurados.
 - **Fazer push para um remoto não verificado.** Confirme o URL do repositório e a ramificação antes de publicar o trabalho.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Afirme que Git acompanha e combina alterações do projeto como software de controle de versão.
 - Afirme que GitHub hospeda repositórios Git e adiciona ferramentas de colaboração e de projetos.
 - Diferencie um commit local de um push e de um pull request do GitHub.
+:::
 
 ## Resumo
 

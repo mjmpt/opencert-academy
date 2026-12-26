@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A finance software team has a pull request that changes a payment reconciliation service. Reviewers currently ask the author to run formatting and unit tests manually, and an occasional merge lands without either check. The team wants a repeatable workflow that runs on pull requests and provides a visible result before merge.
+:::
 
 ## What you need to know
 
@@ -87,22 +87,26 @@ A separate deployment workflow could listen for a push to `main`, but it should 
 
 When debugging a failed run, inspect the event and the step that failed before changing the workflow. A test failure may show that the code is incorrect, while a setup failure may indicate a missing tool or an unavailable dependency. A skipped job may be following a condition or dependency exactly as written. Check the run summary, job graph, and step output, then reproduce the narrow failure in a safe branch. Avoid rerunning a deployment job merely to clear a red indicator until you understand whether it made changes before failing. For a workflow that processes both pull requests and pushes, trace which event context is present and whether branch filters match. Small, explicit workflows are easier for reviewers to reason about than one large file with many indirect conditions. Document what a required check validates so reviewers know what a green result does and does not prove.
 
-## Common pitfalls
+:::predict A workflow should check proposed changes, but its only configured event is a scheduled run. The job succeeds each night. Why is there no run when a pull request opens?
+The configured schedule does not subscribe the workflow to pull request activity. Review the event declaration and relevant filters, then confirm that a qualifying pull request starts the intended job.
+:::
 
+:::warning Common pitfalls
 - Running deployment on every pull request. Restrict deployment to a trusted event and branch, and use environment protections where needed.
 - Confusing a workflow with an action. The workflow coordinates jobs; actions perform reusable tasks inside steps.
 - Assuming jobs share a filesystem. Jobs are separate execution units unless artifacts or other transfer mechanisms are used.
 - Letting a test result remain advisory when merge safety depends on it. Configure required status checks in repository rules.
 - Giving every workflow broad write permissions. Grant only the permissions needed by each job.
 - Treating a self-hosted runner as maintenance-free. Patch it, isolate jobs, and control what untrusted code can execute there.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify workflows as YAML-defined automation processes.
 - Match triggers to repository activity, schedules, or external events.
 - Distinguish jobs, steps, runners, and reusable actions.
 - Explain how CI checks can support pull request review and branch rules.
 - Recognize why deployment triggers, secrets, and permissions need tighter controls.
+:::
 
 ## Summary
 

@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software cooperative is preparing a public repository for an internal tool that may later accept outside contributions. New users can find the source code, but they do not know how to install it, what permissions its license grants, where to report vulnerabilities, or which team reviews a change. The maintainer needs a small set of repository files that answer those questions in the place contributors already look.
+:::
 
 ## What you need to know
 
@@ -85,20 +85,70 @@ This setup gives different readers a useful first action. A user reads the READM
 
 Review the files during ownership changes, major releases, and process changes. For example, when a repository moves to a monorepo, old CODEOWNERS patterns can silently stop matching intended paths. When a project changes test tooling, update the contribution command. If the response channel changes, update SECURITY.md before removing the old route. Each file should describe a process that someone can actually follow today.
 
-## Common pitfalls
+:::predict A contributor needs build instructions, the project’s review process and a private reporting channel for a suspected vulnerability. Where should they look first for each?
+Start with the README for setup, CONTRIBUTING for the contribution process and SECURITY for the reporting route. Follow the project’s stated disclosure procedure before sharing sensitive details.
+:::
 
+```oca-lab
+{
+  "id": "ghf-008-review",
+  "type": "branch",
+  "title": "Route a documentation change",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The setup guide works, but new contributors cannot find instructions for proposing changes. Where should the team put the process?",
+      "choices": [
+        {
+          "label": "Append the process to LICENSE.",
+          "verdict": "avoid",
+          "outcome": "The instructions are hidden among legal terms.",
+          "explain": "License terms and contribution procedures answer different questions."
+        },
+        {
+          "label": "Describe it in CONTRIBUTING and link to it from the README.",
+          "verdict": "best",
+          "outcome": "Contributors can find the process from the project overview.",
+          "explain": "The overview directs readers to the detailed contribution instructions.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The documentation team wants review requests routed by file path. Which file should the maintainer inspect?",
+      "choices": [
+        {
+          "label": "Check CODEOWNERS for a matching path and the intended team.",
+          "verdict": "best",
+          "outcome": "The maintainer can verify the review routing rule.",
+          "explain": "Ownership patterns associate files with reviewers. Required approval depends on the applicable repository rules."
+        },
+        {
+          "label": "List the reviewers only in the setup example.",
+          "verdict": "avoid",
+          "outcome": "The names are visible but no path rule exists.",
+          "explain": "A prose example does not configure review routing."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating public visibility as a license.** Publish an explicit license when reuse is intended.
 - **Putting all setup detail in the README.** Keep the introduction useful and link to maintained technical guides.
 - **Assuming CODEOWNERS enforces approval by itself.** Configure repository review protections for required approvals.
 - **Publishing a security policy with no monitored route.** Verify that the private reporting channel reaches an accountable team.
 - **Copying contribution instructions from another project.** Validate commands and expectations against this repository’s real workflow.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish the audience and purpose of README, LICENSE, CONTRIBUTING, CODEOWNERS, and SECURITY.
 - Recognize that CODEOWNERS routes review requests while repository settings control required approvals.
 - Identify why public visibility does not grant reuse rights without license terms.
 - Match vulnerability reporting guidance to SECURITY.md rather than a general contribution process.
+:::
 
 ## Summary
 

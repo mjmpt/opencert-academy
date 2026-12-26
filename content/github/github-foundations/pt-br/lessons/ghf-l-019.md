@@ -1,15 +1,40 @@
 ---
-exam: github-foundations
-lang: pt-br
 id: ghf-l-019
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-4.3
+lang: pt-br
 title: Escolha os planos do Copilot de acordo com o limite de governança
-summary: Alinhe os controles do plano do Copilot à necessidade de gerenciamento centralizado de políticas e licenças por parte
-  de uma pessoa, organização ou empresa.
+summary: Alinhe os controles do plano do Copilot à necessidade de gerenciamento centralizado de políticas e licenças por parte de uma pessoa,
+  organização ou empresa.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/get-started/plans
+  title: Plans for GitHub Copilot (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Made for organizations and enterprises, this plan offers centralized management and Copilot policy control
+  - This plan includes all the features of Copilot Business
+- url: https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/set-up-copilot
+  title: Set up Copilot (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - access to GitHub Copilot through a free or paid plan, or through an organization or enterprise
+  - configure it for your environment
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa de software tem 38 desenvolvedores usando assinaturas pessoais do Copilot. A equipe de segurança não consegue controlar o acesso de forma centralizada nem aplicar políticas da organização, e o setor de compras quer que as licenças sejam atribuídas pela empresa. Antes de recomendar uma implementação, o administrador precisa distinguir um plano pessoal das opções para organizações e empresas.
+:::
 
 ## O que você precisa saber
 
@@ -62,20 +87,30 @@ Para um projeto-piloto, registre o grupo de teste, a política pretendida, a pes
 
 Os detalhes de preços não são um atalho confiável para a escolha do plano. Eles podem variar conforme o tipo de cobrança e mudar com o tempo. O objetivo do exame é distinguir os escopos Individual, Business e Enterprise, além de compreender o papel das políticas. Para valores exatos e critérios de elegibilidade, o administrador responsável pela implementação deve consultar as páginas de compra atuais.
 
-## Erros comuns
+### Diagnóstico trabalhado: relacionar a necessidade de governança ao limite da conta
 
+A empresa tem 38 desenvolvedores e quer que o setor de compras atribua e revogue o acesso de forma centralizada. O tamanho da equipe, por si só, não diferencia Business de Enterprise. Primeiro confirme se a organização já é governada pelo GitHub Enterprise Cloud e se há necessidade de recursos de nível empresarial ou um contrato existente. Se a necessidade concreta for gerenciar assentos e controles de políticas no nível da organização, Business é uma opção inicial relevante. Enterprise entra na comparação quando o responsável corporativo precisa governar organizações ou a equipe precisa de um recurso empresarial documentado.
+
+Antes do piloto, registre verificações observáveis: quem atribui e revoga assentos, onde a política de recursos é definida, quais recursos os participantes do piloto podem usar e como os controles de uso são monitorados. Confirme a combinação de plano e política na documentação atual antes de prometer acesso a modelos ou definir o orçamento. As permissões do repositório continuam sendo um controle separado; uma licença do Copilot não concede acesso aos repositórios.
+
+:::predict Evidência: o setor de compras quer assentos atribuídos pela organização e políticas de recursos gerenciadas centralmente para 38 desenvolvedores. A empresa já usa GitHub Enterprise Cloud, mas a equipe ainda não identificou necessidade de recursos empresariais adicionais. O tamanho da equipe exige automaticamente o Enterprise?
+Não. O tamanho da equipe não determina o limite do plano. Compare o Business para os controles de assentos e políticas no nível da organização descritos e peça ao responsável corporativo que confirme se requisitos específicos ou um contrato existente tornam Enterprise o escopo correto. Confirme a elegibilidade atual dos recursos e as configurações de política antes da implantação.
+:::
+
+:::warning Erros comuns
 - Tratar o Pro como uma licença organizacional porque muitos funcionários o usam. Diferencie a titularidade individual das licenças atribuídas centralmente.
 - Presumir que Business e Enterprise são intercambiáveis. O Enterprise destina-se a clientes do GitHub Enterprise Cloud e inclui recursos empresariais adicionais.
 - Presumir que todos os modelos ou recursos estão habilitados por padrão. Revise as políticas dos administradores e os controles de gastos.
 - Fazer o orçamento com base em capturas de tela antigas ou preços lembrados. Consulte a documentação atual de planos e cobrança.
 - Conceder acesso a todos os membros antes da revisão das políticas. Faça um projeto-piloto com um grupo definido e verifique a experiência real.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Identifique se a necessidade é de acesso pessoal, controle organizacional ou recursos empresariais.
 - Reconheça o gerenciamento centralizado e o controle de políticas como objetivos do plano Business.
 - Reconheça que o Enterprise inclui os recursos do Business e acrescenta recursos empresariais.
 - Considere as políticas dos administradores e os controles de gastos ao avaliar a disponibilidade de recursos.
+:::
 
 ## Resumo
 

@@ -36,9 +36,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A nonprofit technology group launches several small services maintained by different volunteer teams. Each new repository currently has a different default branch, missing documentation, and inconsistent starter files. Maintainers want new projects to begin with the same useful structure while keeping each project’s history and ownership independent.
+:::
 
 ## What you need to know
 
@@ -83,20 +83,24 @@ For the new volunteer project, the team sets its default branch, creates `docs/`
 
 Before clicking Create repository, confirm the owner, name, visibility, template or import choice, initial files, and hash algorithm when importing. After creation, verify the default branch, permissions, and repository settings. This short review catches mistakes while the repository is empty and reduces the chance of exposing files or building automation around the wrong branch.
 
-## Common pitfalls
+:::predict Four teams need independent repositories with the same initial directory layout and contribution guide. Should each team reconstruct the layout from a screenshot?
+Use an approved template repository and review the owner and visibility of each new repository. Check the generated files before inviting contributors. A shared starting structure still leaves each project with its own access decisions.
+:::
 
+:::warning Common pitfalls
 - **Choosing a template for an upstream contribution.** A template creates unrelated history; fork when upstream collaboration is intended.
 - **Assuming a template copies only the default branch in every case.** The creator can opt to include all branches.
 - **Pre-populating an import with duplicate files.** Existing history can conflict with newly initialized README or license files.
 - **Changing repository visibility without reviewing contents.** Public visibility exposes the repository to everyone on the internet.
 - **Treating branches as separate permission boundaries.** Repository permissions and rules still apply across branches.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose a template for repeatable starter structure and a fork for contribution to an upstream project.
 - Explain that generated template repositories have unrelated histories.
 - Identify key decisions in repository creation: owner, name, visibility, initialization, and import compatibility.
 - Describe branches as parallel work and the default branch as configurable repository metadata.
+:::
 
 ## Summary
 

@@ -1,15 +1,39 @@
 ---
-exam: github-foundations
-lang: es
 id: ghf-l-025
+exam: github-foundations
+objective_ids:
+- ghf-5.4
+lang: es
 title: Lea la información del proyecto como evidencia operativa
-summary: Cree e interprete gráficos actuales e históricos para hacer seguimiento del progreso del proyecto y localizar cuellos
-  de botella.
+summary: Cree e interprete gráficos actuales e históricos para hacer seguimiento del progreso del proyecto y localizar cuellos de botella.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/issues/planning-and-tracking-with-projects/viewing-insights-from-your-project/about-insights-for-projects
+  title: About insights for Projects (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - You can view and customize charts that are built from your project's data.
+  - Insights does not track items you have archived or deleted.
+- url: https://docs.github.com/en/issues/planning-and-tracking-with-projects/viewing-insights-from-your-project/configuring-charts
+  title: Configuring charts (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - To change the type of chart, select the Layout dropdown
+  - To change the type of chart, select the Layout dropdown
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Skills measured as of January 2026
 ---
 
-## Escenario
-
+:::brief Escenario
 Un equipo regional de software no ha cumplido dos objetivos de lanzamiento, y su director pregunta si la causa es el aumento del alcance o la lentitud de las revisiones. El equipo realiza un seguimiento de las incidencias y las solicitudes de incorporación de cambios en un GitHub Project, pero su vista de tablero solo muestra la cola actual. Usted configurará gráficos útiles, explicará qué conclusiones permiten establecer sus datos e identificará qué aspectos aún requieren una conversación con el equipo.
+:::
 
 ## Lo que necesita saber
 
@@ -58,20 +82,30 @@ Durante la revisión, el director observa que aumentaron los elementos completad
 
 Mantenga reproducible la configuración del gráfico. Anote el proyecto, el período, los filtros, el eje, la agrupación y la agregación. Cuando el gráfico cambie tras una actualización del flujo de trabajo del equipo, registre ese cambio. Si un elemento se archiva o elimina, recuerde que la información no hace seguimiento de ese elemento. Conserve los registros del proyecto según las necesidades de informes del equipo en lugar de suponer que un gráfico preserva todos los elementos anteriores.
 
-## Errores comunes
+### Diagnóstico práctico: no convertir una tendencia en una causa
 
+La dirección observa que aumenta el trabajo completado mientras también crece la cola abierta. El gráfico describe cambios de elementos del proyecto en el periodo elegido; no mide directamente el tiempo de espera de revisión ni identifica por qué creció la cola. Comprueba el diseño, periodo, filtros y categorías de estado antes de comparar periodos. Después investiga el trabajo entrante, el retraso de revisión y la capacidad del equipo con medidas que realmente respondan a esas preguntas.
+
+Alinea el título con lo que mide el gráfico. «Elementos por estado a lo largo del tiempo» es más seguro que «Cuello de botella de revisión» si los datos no incluyen la duración de revisión. Guarda el proyecto, filtros, ejes, agrupación y agregación con las notas del análisis para que otra persona pueda reproducirlo. Es posible que los elementos archivados o eliminados no estén representados; explica los límites de los datos del proyecto.
+
+:::predict Evidencia: un gráfico histórico muestra más elementos completados y una cola abierta mayor durante el mismo periodo de release. El proyecto no tiene un campo de tiempo de espera de revisión. ¿Puede concluir la dirección que la revisión de código causó el crecimiento de la cola?
+No. El gráfico muestra tendencias de elementos, pero no mide el retraso de revisión ni establece la causa. Comprueba periodo y filtros; después compara trabajo entrante, espera de revisión y capacidad con evidencia adecuada. Titula el gráfico según las medidas que realmente muestra.
+:::
+
+:::warning Errores comunes
 - **Tratar un gráfico actual como si fuera histórico.** Los gráficos actuales reflejan los campos actuales; use un gráfico histórico para observar cambios a lo largo del tiempo.
 - **Interpretar una correlación como causa.** Una tendencia plantea una pregunta que investigar, no ofrece una explicación.
 - **Ignorar los filtros al presentar los resultados.** Indique el filtro y el período para que quienes revisan los resultados puedan evaluar su alcance.
 - **Comparar equipos incoherentes.** Unifique los valores de los campos, las etiquetas y la inclusión de elementos antes de comparar resultados.
 - **Suponer que los elementos archivados siguen apareciendo en la información.** Planifique la conservación y el archivado según la evidencia que necesite el proyecto.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Distinga los gráficos actuales de los históricos según la pregunta que responde cada uno.
 - Elija campos, filtros y diseños de gráficos que correspondan a la pregunta sobre el proyecto.
 - Explique por qué los resultados de los gráficos dependen de que los datos del proyecto sean completos y coherentes.
 - Interprete una tendencia como evidencia que justifica investigar, no como prueba de una causa.
+:::
 
 ## Resumen
 

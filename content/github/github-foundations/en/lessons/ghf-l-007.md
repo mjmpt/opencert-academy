@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional support team handles repository changes from a secured office workstation and urgent issue triage while traveling. Staff have started editing production files from phones because they confuse mobile collaboration with a full desktop development workflow. The service owner needs a clear rule for choosing GitHub Desktop, GitHub Mobile, or a browser without weakening review controls.
+:::
 
 ## What you need to know
 
@@ -74,20 +74,24 @@ For an urgent issue, a responder can use Mobile to locate the repository, inspec
 
 When handing a task from phone to workstation, leave a durable record. Link the issue or pull request, describe the observed symptom, and identify what evidence is still needed. Do not copy a secret or customer record into a comment to make mobile review easier. Use the repository’s approved incident channel for sensitive operational details. A clean handoff avoids duplicate fixes and allows a second operator to reproduce the reasoning.
 
-## Common pitfalls
+:::predict A maintainer away from a workstation needs to triage an issue now and later inspect uncommitted changes on a laptop. Which client fits each task?
+Use GitHub Mobile to review the issue and route it. Use GitHub Desktop at the laptop to inspect changes in the local repository. An issue notification cannot show files that have never left the working directory.
+:::
 
+:::warning Common pitfalls
 - **Treating a graphical client as a safety check.** Desktop makes changes visible, but a person must still inspect them and follow review controls.
 - **Assuming Mobile is only a notification viewer.** It also supports issue and pull request collaboration, file edits in pull requests, repository browsing, and code search.
 - **Assuming Mobile replaces a development workstation.** Use the project’s normal environment when a task needs builds, tests, or broad edits.
 - **Assuming availability means network compatibility.** Confirm VPN, enterprise version, and organization policy requirements before depending on mobile access.
 - **Committing every changed line together.** Review the diff and stage only the intended change when unrelated work is present.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match Desktop with local repository workflows and visual Git operations.
 - Match Mobile with notifications, issue and pull request collaboration, browsing, and supported file edits.
 - Separate client capability from repository permission and branch policy.
 - Choose a workstation workflow when the task needs local tooling or substantial validation.
+:::
 
 ## Summary
 

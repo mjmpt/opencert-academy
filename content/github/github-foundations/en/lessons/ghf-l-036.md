@@ -29,9 +29,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A data engineering group wants other teams to test a library, start similar projects, and contribute fixes upstream. The repository owner must choose among discovery, a template, and a fork. The choice affects how teams find the work and how their changes relate to the source repository.
+:::
 
 ## What you need to know
 
@@ -89,18 +89,22 @@ Fork behavior has security implications. Policies can restrict whether and where
 
 First ask whether the goal is to find an existing project, begin a separate project, or contribute a change upstream. Use search, Explore, and topics for discovery. Use a template for an independent project with a standard layout. Use a fork when the contribution needs a separate repository connected to upstream. Use a branch for authorized work in the same repository. Then check access policy, visibility, and ownership. This sequence keeps the tool choice tied to the collaboration relationship instead of choosing a feature by habit.
 
-## Common pitfalls
+:::predict Evidence: engineers need both a new service scaffold and a fix to a shared library; one team is authorized to write in the library repository, while another team is not. Which collaboration mechanism fits each task?
+Answer: generate a new repository from the template for the independent service, and use a branch in the shared library repository when authorized or a fork to propose the upstream fix when direct write access is absent.
+:::
 
+:::warning Common pitfalls
 - **Using a template for an upstream contribution.** Use a fork or branch instead.
 - **Using a fork as a project scaffold.** Templates provide repeatable starting files.
 - **Assuming discovery grants repository access.** Check visibility and permissions.
 - **Copying stale defaults into templates.** Review contents and ownership periodically.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish a template from a fork and a branch.
 - Select discovery features for finding work.
 - Consider visibility and policy when reusing repositories.
+:::
 
 ## Summary
 

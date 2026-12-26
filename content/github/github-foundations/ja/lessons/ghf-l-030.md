@@ -1,14 +1,51 @@
 ---
-exam: github-foundations
-lang: ja
 id: ghf-l-030
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-6.5
+lang: ja
 title: 組織の設定、チーム、ロールを管理する
 summary: 組織のデフォルト、チーム、適用範囲を限定したロールを使用して、作業に必要なアクセスを付与しながら管理権限の範囲を制限します。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization
+  title: Roles in an organization
+  checked: '2026-12-13'
+  expect:
+  - sets of permissions
+  - Organization owners have complete administrative access
+- url: https://docs.github.com/en/organizations/organizing-members-into-teams
+  title: Organizing members into teams
+  checked: '2026-12-13'
+  expect:
+  - cascading access permissions
+  - team maintainer role
+- url: https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/setting-base-permissions-for-an-organization
+  title: Setting base permissions for an organization
+  checked: '2026-12-13'
+  expect:
+  - apply to all members
+  - do not apply to outside collaborators
+- url: https://docs.github.com/en/organizations/managing-organization-settings/restricting-repository-creation-in-your-organization
+  title: Restricting repository creation in your organization
+  checked: '2026-12-13'
+  expect:
+  - Organization owners can always create
+  - does not prevent changing the visibility
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある製造会社が、GitHub組織に複数の製品チームを追加しました。エンジニアには各自のリポジトリへの書き込みアクセスが必要です。リリースコーディネーターにはイシューとプルリクエストの管理が必要で、少人数のプラットフォームグループが組織設定を管理しています。現在の構成では、すべての組織メンバーに広範な基本アクセスが付与され、制限なくリポジトリを作成できます。
+:::
 
 ## 知っておくべきこと
 
@@ -69,22 +106,26 @@ Quarterly review:
 | リポジトリ | Read、triage、write、maintain、admin | 個人またはグループへの作業アクセスの割り当て | より高いリポジトリ権限は、組織の基本権限を上回る場合があります。 |
 | 組織のデフォルト | 基本権限とリポジトリ作成 | メンバーと新しいリポジトリの基準を設定 | 基本権限は組織外のコラボレーターには適用されません。作成ルールは後からの公開範囲変更を制御しません。 |
 
-## よくある落とし穴
+:::predict 証拠: 製品エンジニアは担当リポジトリでコードを書く必要がある。リリース調整担当者は issue と pull request を管理するが、リポジトリ設定は変更しない。プラットフォーム担当者は組織設定を管理する。職務を適切なスコープに保つアクセス設計はどれか。
+回答: 関係するチームを通じてエンジニアにリポジトリの Write 権限を付与する。調整担当者には issue と pull request の作業に必要な最小権限のリポジトリロールを付与する。組織 Owner は継続性を確保したうえで、プラットフォーム管理者に限定する。
+:::
 
+:::warning よくある落とし穴
 - **プロジェクト管理者全員にownerを付与する。** 完全な管理権限が不要な場合は、リポジトリロールまたは限定的な組織ロールを割り当てます。
 - **team maintainerを組織オーナーと同じだと思い込む。** チームの管理に使用し、組織業務の権限は別途付与します。
 - **ユーザーを1つのチームから削除すればアクセスがなくなると思い込む。** 直接付与、ほかのチーム、基本権限、および影響を受けるすべてのリポジトリを確認します。
 - **利便性のために広範な基本権限を設定する。** 既存メンバーと新規メンバーの両方に対して、各リポジトリで適用されることを忘れないでください。
 - **リポジトリ作成制限を公開範囲変更の制御に使う。** 作成設定では、既存リポジトリの公開範囲変更を防げません。
 - **基本権限の変更時に組織外のコラボレーターを忘れる。** そのアクセスはメンバーの基本権限ではなく、リポジトリへの割り当てで管理されます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 組織、チーム、リポジトリのロールの適用範囲を区別する。
 - 閲覧、triage、コードへの書き込み、メンテナンス、完全な管理のどれが必要かに基づいてリポジトリロールを選ぶ。
 - チームでメンバーをグループ化し、リポジトリアクセスを継承できる仕組みを説明する。
 - デフォルト、メンバー権限、リポジトリ作成を制御する組織設定を特定する。
 - 基本権限が既存メンバーと新規メンバーに与える影響、および組織外のコラボレーターが対象外であることを理解する。
+:::
 
 ## まとめ
 

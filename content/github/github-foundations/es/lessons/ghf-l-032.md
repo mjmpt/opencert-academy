@@ -1,15 +1,40 @@
 ---
-exam: github-foundations
-lang: es
 id: ghf-l-032
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-7.2
+lang: es
 title: Encontrar una forma útil de contribuir
-summary: Describa cómo las funciones de GitHub ayudan a las personas a descubrir proyectos de código abierto, conocer las
-  expectativas de los proyectos y realizar contribuciones que las personas responsables del mantenimiento puedan evaluar.
+summary: Describa cómo las funciones de GitHub ayudan a las personas a descubrir proyectos de código abierto, conocer las expectativas de los
+  proyectos y realizar contribuciones que las personas responsables del mantenimiento puedan evaluar.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/get-started/exploring-projects-on-github
+  title: Exploring projects on GitHub
+  checked: '2026-12-13'
+  expect:
+  - Discover interesting projects on GitHub
+  - contribute to open source by collaborating with other people
+- url: https://docs.github.com/en/discussions/collaborating-with-your-community-using-discussions/collaborating-with-maintainers-using-discussions
+  title: Collaborating with maintainers using discussions
+  checked: '2026-12-13'
+  expect:
+  - contribute to the goals, plans, health, and community
+  - open forum for conversation among maintainers and the community
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una agencia de transporte municipal encuentra una pequeña herramienta de código abierto que convierte alertas de servicio a formatos accesibles. Una analista quiere ayudar a mejorar una guía de configuración confusa, mientras que un ingeniero ha identificado un defecto reproducible. El proyecto tiene incidencias públicas y directrices de contribución, pero ninguno de los empleados ha trabajado antes con las personas responsables del mantenimiento.
+:::
 
 ## Lo que necesita saber
 
@@ -58,16 +83,19 @@ La persona responsable del mantenimiento puede inspeccionar las diferencias y la
 | Discusión | Explorar una pregunta o propuesta | Comentarios y orientación de la comunidad |
 | Solicitud de incorporación de cambios | Revisar un cambio propuesto | Decisión de la persona responsable del mantenimiento sobre unas diferencias específicas |
 
-## Errores frecuentes
+:::predict Evidencia: se solicita una app de revisión de código para tres repositorios piloto, pero la pantalla de instalación ofrece todos los repositorios y la app pide acceso a los miembros de organización sin relación declarada con informar resultados. ¿Qué debe resolver quien revisa antes de instalarla?
+Respuesta: confirma quién publica la app y su propósito, pregunta por qué necesita permiso sobre miembros y selecciona solo los repositorios piloto si se admite. Pausa la aprobación hasta que los permisos solicitados coincidan con una función documentada.
+:::
 
+:::warning Errores frecuentes
 - **Elegir únicamente por el número de estrellas.** Evalúe el mantenimiento, la licencia, la seguridad y la adecuación operativa.
 - **Publicar secretos al describir cómo reproducir un problema.** Depure los registros, los datos de ejemplo y la configuración antes de compartirlos.
 - **Abrir una solicitud de incorporación de cambios sin leer las directrices de contribución.** Siga el proceso y las comprobaciones preferidos por el proyecto.
 - **Usar una incidencia para cada pregunta.** Compruebe si Discussions o la documentación existente son lugares más adecuados.
 - **Suponer que un parche propuesto ya ha sido aceptado.** Las personas responsables del mantenimiento deciden si incorporan las contribuciones y cuándo lo hacen.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Relacione las herramientas de descubrimiento con la exploración general, la búsqueda específica y el guardado de repositorios.
 - Distinga las incidencias, las discusiones y las solicitudes de incorporación de cambios según su propósito.
 - Describa cómo una bifurcación puede proporcionar una copia independiente para una contribución propuesta.
@@ -77,6 +105,7 @@ La persona responsable del mantenimiento puede inspeccionar las diferencias y la
 Un proyecto público no es una cola de solicitudes que controla una organización. Las personas responsables del mantenimiento establecen las prioridades, definen los requisitos para contribuir y deciden si una propuesta tiene cabida en el proyecto. Aun así, una empresa puede planificar el uso de una dependencia manteniendo una alternativa probada, asignando tiempo de ingeniería o eligiendo otro componente. Una comunicación clara ayuda a explicar el impacto, pero la urgencia dentro de una organización no cambia automáticamente la hoja de ruta del proyecto.
 
 Cuando se acepta una contribución, vincule el registro interno con la solicitud de incorporación de cambios de origen y con la versión que la incluye. Esto facilita el seguimiento de futuras actualizaciones. Si las personas responsables del mantenimiento sugieren un diseño distinto, compare la alternativa con la necesidad original en vez de insistir en la primera implementación. El objetivo es resolver un problema de uso u operación de una forma que se ajuste al proyecto, conservando al mismo tiempo los controles locales de pruebas e implementación.
+:::
 
 ## Resumen
 

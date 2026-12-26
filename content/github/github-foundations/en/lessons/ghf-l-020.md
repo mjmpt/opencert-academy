@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A product team supports a service built in Node.js with a local database and a command line test suite. New hires spend their first day resolving mismatched runtimes and missing tools. The repository owner wants contributors to start in a cloud environment that consistently contains the project requirements.
+:::
 
 ## What you need to know
 
@@ -94,21 +94,78 @@ When a codespace fails to start, diagnose the build sequence rather than repeate
 
 A successful codespace start is also not a production deployment test. The container's purpose is development. It may have different permissions, service endpoints, and data from production. Keep deployment validation in the project's actual CI and release processes. This boundary helps avoid the mistaken belief that a developer environment can safely use production credentials or validate every operational condition.
 
-## Common pitfalls
+### Worked diagnostic: distinguish a missing tool from an unapplied configuration
 
+A new hire reports that the repository's dev container configuration names the Node.js environment and project tools, but the already-running codespace still has the old runtime. Check the selected configuration and whether the container was rebuilt after the configuration change. Editing devcontainer.json does not mutate an existing environment in place. If the configuration points to an image or Dockerfile that lacks the requested tool, inspect that reference and its build output rather than changing editor themes or unrelated personal settings.
+
+Treat setup commands and referenced images as executable supply-chain inputs. Review them, avoid production credentials, and test the configuration from a clean codespace. A successful startup proves the environment can be created, not that it matches production or validates deployment. Keep CI responsible for build and release checks.
+
+:::predict Evidence: devcontainer.json was updated to add a required tool, but an existing codespace still reports that the tool is missing. The file names the intended configuration and its image exists. What should the contributor do before changing the Dockerfile?
+Rebuild the existing codespace so the updated configuration is applied, then confirm the selected configuration. If the tool is still absent after rebuild, inspect the referenced image or setup steps and their build output. Do not treat an unrebuilt environment as evidence that the new configuration failed.
+:::
+
+```oca-lab
+{
+  "id": "ghf-020-rebuild-devcontainer",
+  "type": "branch",
+  "title": "Apply a dev container change safely",
+  "prompt": "Synthetic onboarding case: a repository devcontainer configuration was changed to add a required runtime tool. An existing codespace still reports that the tool is missing, and the referenced image is available. Choose the next check, then verify the result.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "What should the new hire do before changing the Dockerfile?",
+      "choices": [
+        {
+          "label": "Add a second unrelated tool and restart the editor.",
+          "verdict": "avoid",
+          "outcome": "The editor restart does not apply the repository container change, and the tool configuration has not been tested yet.",
+          "explain": "Check whether the existing environment applied the committed configuration."
+        },
+        {
+          "label": "Confirm the selected configuration and rebuild the existing codespace.",
+          "verdict": "best",
+          "outcome": "Rebuilding applies the updated configuration to the running codespace.",
+          "explain": "An edit to the config file does not mutate an existing environment.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The rebuild completes. What evidence should the owner collect before closing the onboarding issue?",
+      "choices": [
+        {
+          "label": "Treat a successful startup as proof that production matches the codespace.",
+          "verdict": "avoid",
+          "outcome": "The codespace is a development environment with potentially different permissions, services, and data.",
+          "explain": "Keep CI and release validation as separate checks."
+        },
+        {
+          "label": "Confirm the required tool is available in the rebuilt environment and test from a clean codespace.",
+          "verdict": "best",
+          "outcome": "This verifies the configured environment for a new contributor rather than relying on a customized container.",
+          "explain": "Review the image and setup steps if the tool remains absent."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Assuming a codespace is a local container. It is hosted by GitHub on a virtual machine.
 - Assuming the default image has every project dependency. Describe shared requirements in repository configuration.
 - Editing `devcontainer.json` but continuing in the old environment. Rebuild to apply the configuration change.
 - Putting personal themes and aliases in the team's shared configuration. Use dotfiles or editor settings for personal preferences.
 - Adding install scripts without review. Treat setup configuration as executable code and review its sources and effects.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe Codespaces as cloud-hosted development environments.
 - Recognize that repository dev container files provide repeatable project setup.
 - Locate the primary configuration in `.devcontainer/devcontainer.json`.
 - Distinguish shared project requirements from personal editor customization.
 - Understand that configuration changes may require rebuilding the container.
+:::
 
 ## Summary
 

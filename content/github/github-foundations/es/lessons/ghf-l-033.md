@@ -1,15 +1,40 @@
 ---
-exam: github-foundations
-lang: es
 id: ghf-l-033
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-7.3
+lang: es
 title: Seguir a las personas y organizaciones detrás de los proyectos
-summary: Identifique cómo seguir a usuarios y organizaciones de GitHub muestra actividad pública y puede facilitar el descubrimiento
-  continuo de proyectos.
+summary: Identifique cómo seguir a usuarios y organizaciones de GitHub muestra actividad pública y puede facilitar el descubrimiento continuo
+  de proyectos.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/get-started/exploring-projects-on-github/following-people
+  title: Following people
+  checked: '2026-12-13'
+  expect:
+  - receive notifications about their activity
+  - public activity on your personal dashboard
+- url: https://docs.github.com/en/get-started/exploring-projects-on-github/following-organizations
+  title: Following organizations
+  checked: '2026-12-13'
+  expect:
+  - public activity on your personal dashboard
+  - currently in public preview
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un equipo municipal de TI depende de un conjunto de herramientas de accesibilidad de código abierto y de un proyecto de registro nativo de la nube. El personal necesita una forma sencilla de conocer la actividad pública de los proyectos de responsables de mantenimiento y organizaciones de confianza. El equipo también quiere evitar confundir un flujo de actualizaciones con un canal formal de alertas de soporte o seguridad.
+:::
 
 ## Lo que necesita saber
 
@@ -59,16 +84,66 @@ Cuando el panel muestra un repositorio o una conversación nuevos, el ingeniero 
 | Notificaciones del repositorio | Eventos de repositorios seleccionados | Seguir el trabajo pertinente a un proyecto específico |
 | Inventario interno de dependencias | Registro propiedad del equipo y responsables de revisión | Gestionar decisiones operativas y de seguridad |
 
-## Errores frecuentes
+:::predict Evidencia: una persona ingeniera sigue a quien mantiene el kit de accesibilidad y ve una publicación pública en su dashboard, mientras el equipo necesita una alerta fiable para un release de seguridad del repository. ¿Qué demuestra el feed y dónde debe definir el equipo la alerta?
+Respuesta: el feed ofrece conocimiento selectivo de actividad pública, no un registro completo de eventos ni una alerta de seguridad formal. Usa los ajustes de notificación del repository o el proceso de monitorización aprobado y registra el proyecto en el inventario de dependencias del equipo.
+:::
 
+```oca-lab
+{
+  "id": "ghf-l-033-follow-vs-monitor",
+  "type": "branch",
+  "title": "Usar descubrimiento personal sin perder alertas operativas",
+  "prompt": "Usa la evidencia sintética de dashboard y release para distinguir conocimiento de monitorización fiable.",
+  "start": "dashboard-signal",
+  "nodes": {
+    "dashboard-signal": {
+      "prompt": "Una persona del equipo sigue a quien mantiene un kit de accesibilidad y ve una actividad pública en su dashboard. El equipo pregunta si eso prueba que notará cada release de seguridad. ¿Cuál es la interpretación correcta?",
+      "choices": [
+        {
+          "label": "Trata el elemento del dashboard como prueba de que la empresa está suscrita a todos los eventos de seguridad del proyecto.",
+          "verdict": "avoid",
+          "outcome": "El equipo confunde un feed personal con un control de monitorización de toda la organización.",
+          "explain": "La relación de seguimiento pertenece a la persona que inició sesión y no es un flujo completo de eventos."
+        },
+        {
+          "label": "Trátalo como conocimiento personal selectivo, abre el repository para obtener contexto y no uses el feed como auditoría o canal de alertas completo.",
+          "verdict": "best",
+          "outcome": "El equipo usa el dashboard para descubrir actividad sin exagerar lo que puede esperar operativamente.",
+          "explain": "Seguir puede mostrar actividad pública, pero no entrega todos los eventos de cada repository.",
+          "next": "reliable-alert"
+        }
+      ]
+    },
+    "reliable-alert": {
+      "prompt": "La dependencia es importante para el negocio y el equipo debe revisar los releases de seguridad aunque la persona del equipo esté ausente. ¿Qué debe establecer?",
+      "choices": [
+        {
+          "label": "Añade el proyecto al inventario de dependencias del equipo, nombra una persona revisora de releases y usa notificaciones del repository o el proceso de monitorización aprobado para los eventos necesarios.",
+          "verdict": "best",
+          "outcome": "La responsabilidad y las alertas sobreviven a los cambios en el dashboard de una sola persona.",
+          "explain": "El inventario y el proceso aprobado aportan continuidad más allá de la selección personal."
+        },
+        {
+          "label": "Pide a quien mantiene el proyecto que publique cada actualización de seguridad y usa como único registro el dashboard de la persona seguida.",
+          "verdict": "avoid",
+          "outcome": "El equipo depende de un feed personal y selectivo y de una obligación no acordada para quien mantiene el proyecto.",
+          "explain": "Seguir no crea un compromiso de servicio ni garantiza notificaciones completas."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores frecuentes
 - **Tratar un flujo personal como una suscripción de la empresa.** La relación de seguimiento de cada usuario es personal; documente por separado la responsabilidad del equipo.
 - **Suponer que aparecen todos los eventos del proyecto.** Use notificaciones del repositorio y supervisión formal para las señales necesarias.
 - **Tratar las recomendaciones como avales.** Evalúe por separado la licencia, la seguridad, el mantenimiento y la idoneidad.
 - **Confundir seguir con marcar con una estrella.** Seguir se refiere a la actividad de una cuenta; las estrellas guardan repositorios o temas.
 - **Depender de una función preliminar como si fuera un control fijo.** Consulte la documentación actual porque el comportamiento de la versión preliminar podría cambiar.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Explique qué permite hacer seguir a personas en relación con la actividad pública y el descubrimiento de proyectos.
 - Identifique la actividad de organizaciones que puede aparecer en un panel personal.
 - Distinga entre seguir a usuarios y organizaciones y marcar repositorios con estrellas.
@@ -78,6 +153,7 @@ Cuando el panel muestra un repositorio o una conversación nuevos, el ingeniero 
 Una lista útil de cuentas seguidas es selectiva. Si un ingeniero sigue a decenas de cuentas sin un interés claro, se vuelve más difícil revisar la actividad del panel. El equipo puede eliminar periódicamente las cuentas que ya no se relacionen con sus objetivos de aprendizaje o sus dependencias mantenidas. Esta es una selección personal, no una revisión de acceso: dejar de seguir no elimina permisos del repositorio, revoca tokens ni modifica la pertenencia a una organización.
 
 Para mantener la continuidad operativa, anote el proyecto de origen específico y el rol del equipo responsable de revisar los cambios. El flujo de actividad de la cuenta puede ayudar a esa persona a detectar un anuncio, pero otra persona debería poder continuar el trabajo a partir del inventario de dependencias y del proceso de supervisión establecido. Esta distribución facilita el descubrimiento y mantiene las obligaciones de respuesta necesarias en sistemas que el equipo controla.
+:::
 
 ## Resumen
 

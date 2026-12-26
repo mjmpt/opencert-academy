@@ -1,14 +1,37 @@
 ---
-exam: github-foundations
-lang: pt-br
 id: ghf-l-036
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-7.6
+lang: pt-br
 title: Escolha um caminho de colaboração que preserve o contexto
 summary: Pesquisa, Explorar, tópicos e arquivos README ajudam as pessoas a descobrir repositórios.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-template-repository
+  title: Creating a template repository
+  checked: '2026-12-13'
+  expect:
+  - same directory structure, branches, and files
+- url: https://docs.github.com/en/pull-requests/reference/forks
+  title: Forks
+  checked: '2026-12-13'
+  expect:
+  - A branch is part of one repository
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um grupo de engenharia de dados quer que outras equipes testem uma biblioteca, iniciem projetos semelhantes e contribuam com correções para o repositório upstream. O proprietário do repositório precisa escolher entre descoberta, um template e um fork. Essa escolha afeta como as equipes encontram o trabalho e como suas alterações se relacionam com o repositório de origem.
+:::
 
 ## O que você precisa saber
 
@@ -66,18 +89,22 @@ O comportamento dos forks tem implicações de segurança. As políticas podem r
 
 Primeiro, pergunte se o objetivo é encontrar um projeto existente, iniciar um projeto separado ou contribuir com uma alteração para o upstream. Use a pesquisa, Explorar e os tópicos para descobrir projetos. Use um template para um projeto independente com um layout padrão. Use um fork quando a contribuição precisar de um repositório separado conectado ao upstream. Use uma branch para trabalho autorizado no mesmo repositório. Depois, verifique a política de acesso, a visibilidade e a propriedade. Essa sequência vincula a escolha da ferramenta à relação de colaboração, em vez de escolher um recurso por hábito.
 
-## Armadilhas comuns
+:::predict Evidência: engenheiros precisam tanto de um esqueleto para um novo serviço quanto de uma correção para uma biblioteca compartilhada; uma equipe tem autorização para escrever no repositório da biblioteca, enquanto outra não tem. Qual mecanismo de colaboração atende a cada tarefa?
+Resposta: gere um novo repositório a partir do modelo para o serviço independente e use uma branch no repositório da biblioteca compartilhada quando houver autorização ou um fork para propor a correção upstream quando não houver acesso direto de escrita.
+:::
 
+:::warning Armadilhas comuns
 - **Usar um template para contribuir com o upstream.** Use um fork ou uma branch.
 - **Usar um fork como estrutura inicial de projeto.** Templates fornecem arquivos iniciais reutilizáveis.
 - **Presumir que a descoberta concede acesso ao repositório.** Verifique a visibilidade e as permissões.
 - **Copiar padrões desatualizados para templates.** Revise periodicamente o conteúdo e a propriedade.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Diferencie um template de um fork e de uma branch.
 - Escolha recursos de descoberta para encontrar projetos.
 - Considere a visibilidade e as políticas ao reutilizar repositórios.
+:::
 
 ## Resumo
 

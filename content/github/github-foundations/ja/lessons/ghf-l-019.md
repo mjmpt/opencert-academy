@@ -1,14 +1,39 @@
 ---
-exam: github-foundations
-lang: ja
 id: ghf-l-019
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-4.3
+lang: ja
 title: ガバナンス境界に応じてCopilotプランを選ぶ
 summary: 個人、組織、エンタープライズのいずれが一元的なポリシー管理とシート管理を必要としているかに応じて、Copilotプランの管理機能を選びます。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/get-started/plans
+  title: Plans for GitHub Copilot (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Made for organizations and enterprises, this plan offers centralized management and Copilot policy control
+  - This plan includes all the features of Copilot Business
+- url: https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/set-up-copilot
+  title: Set up Copilot (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - access to GitHub Copilot through a free or paid plan, or through an organization or enterprise
+  - configure it for your environment
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるソフトウェア会社では、38人の開発者が個人向けCopilotサブスクリプションを利用しています。セキュリティ担当者はアクセスを一元管理したり、組織のポリシーを適用したりできず、調達部門は会社を通じてライセンスを割り当てたいと考えています。管理者は展開を推奨する前に、個人向けプランと組織向けおよびエンタープライズ向けプランの違いを見分ける必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -61,20 +86,30 @@ Copilot Enterpriseは、GitHub Enterprise Cloudを利用するエンタープラ
 
 価格の詳細は、長期的に有効な選択の近道にはなりません。請求方法によって異なり、時間の経過とともに変更されることがあります。試験の学習目標は、個人、Business、Enterpriseの適用範囲の違いと、ポリシーの役割を理解することです。本番環境の管理者は、正確な金額と利用条件について最新の購入ページを確認してください。
 
-## よくある落とし穴
+### 診断例: ガバナンス要件をアカウント境界に対応させる
 
+会社には開発者が38人おり、調達部門はアクセスを一元的に割り当て、回収したいと考えている。従業員数だけでは Business と Enterprise を区別できない。まず、組織がすでに GitHub Enterprise Cloud の管理下にあるか、Enterprise レベルの機能や既存契約が必要かを確認する。具体的な要件が組織単位のシート管理とポリシー制御なら、Business は検討の出発点になる。Enterprise 管理者が複数組織を管理する必要がある場合や、チームが文書化された Enterprise 機能を求める場合に、Enterprise も比較対象に含める。
+
+パイロット前に観測可能な確認項目を書き出す。誰がシートを割り当てて回収するか、機能ポリシーをどこで設定するか、パイロット参加者が利用できる機能、利用状況の制御をどう監視するかを記載する。モデルアクセスや予算を約束する前に、現在のドキュメントでプランとポリシーの組み合わせを確認する。リポジトリ権限は別の制御である。Copilot のシートがあってもリポジトリへのアクセスは付与されない。
+
+:::predict 証拠: 調達部門は、開発者38人のシート割り当てと機能ポリシーを組織で一元管理したい。会社はすでに GitHub Enterprise Cloud を使っているが、チームには追加の Enterprise 機能が必要だとまだ確認できていない。従業員数だけで Enterprise が必須だと決まるか。
+いいえ。人数だけではプランの境界は決まらない。示された組織レベルのシート管理とポリシー制御について Business を比較し、Enterprise 固有の要件や既存契約によって Enterprise が適切なスコープになるかを Enterprise 管理者に確認する。展開前に現在の機能利用資格とポリシー設定を検証する。
+:::
+
+:::warning よくある落とし穴
 - 多くの従業員がProを使っているからといって、Proを組織ライセンスとして扱う。個人所有と一元的に割り当てられるシートを区別してください。
 - BusinessとEnterpriseを同じものと見なす。EnterpriseはGitHub Enterprise Cloudの顧客を対象とし、追加のエンタープライズ向け機能が含まれます。
 - すべてのモデルや機能が既定で有効だと思い込む。管理者のポリシーと使用額の制限を確認してください。
 - 古いスクリーンショットや記憶している価格をもとに予算を立てる。最新のプランと請求に関するドキュメントを確認してください。
 - ポリシーを確認する前にすべてのメンバーへアクセスを付与する。対象を定めたグループでパイロットを行い、実際の利用環境を確認してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ニーズが個人のアクセス、組織の管理、エンタープライズ向け機能のどれに当たるかを特定します。
 - 一元管理とポリシー管理がBusinessプランの目的であることを理解します。
 - EnterpriseにはBusinessの機能が含まれ、エンタープライズ向け機能が追加されることを理解します。
 - 機能の利用可否を評価する際に、管理者のポリシーと使用額の制限を考慮します。
+:::
 
 ## まとめ
 

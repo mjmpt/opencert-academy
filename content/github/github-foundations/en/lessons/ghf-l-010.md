@@ -29,9 +29,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional operations team maintains a repository for site configuration. A service owner asks for a new runbook and a small correction to an existing contact file before a scheduled maintenance window. Several operators can write to the repository, but the default branch is protected and reviewers need a clear record of what changed.
+:::
 
 ## What you need to know
 
@@ -86,20 +86,70 @@ This sequence prevents a common mistake: treating a successful file upload as co
 
 For a one-line README correction, the browser editor may be sufficient. For a batch of generated files, a local branch gives better control over the diff and repeatable validation. For a binary release artifact, use the project’s artifact or LFS policy instead of treating the source repository as general-purpose storage. Select the workflow based on what repository behavior must be preserved, not just which button is quickest.
 
-## Common pitfalls
+:::predict A pull request intended to correct a setup command also replaces six screenshots from an unrelated redesign. How should the author make the correction easier to review?
+Separate the screenshot work from the command correction. Check the resulting file list and diff, then ask a reviewer to verify the command in the documented directory.
+:::
 
+```oca-lab
+{
+  "id": "ghf-010-review",
+  "type": "branch",
+  "title": "Review a setup correction",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A support engineer has an updated guide ready on a laptop. The repository requires review. How should the engineer propose the change?",
+      "choices": [
+        {
+          "label": "Put the guide at the intended path on a branch and open a pull request.",
+          "verdict": "best",
+          "outcome": "Reviewers can inspect the proposed revision.",
+          "explain": "The branch keeps the change separate until the review process finishes.",
+          "next": "second"
+        },
+        {
+          "label": "Upload a second copy beside the existing guide and leave both linked.",
+          "verdict": "avoid",
+          "outcome": "Readers have two competing setup procedures.",
+          "explain": "A second file does not establish which version should replace the old instructions."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The proposed change shows a deleted guide and a new file under a different directory. The support team expects the original link to work. What should the reviewer request?",
+      "choices": [
+        {
+          "label": "Approve based on the new filename alone.",
+          "verdict": "avoid",
+          "outcome": "The old entry point remains untested.",
+          "explain": "A filename cannot confirm that existing references resolve."
+        },
+        {
+          "label": "Check the intended path and test existing links before merging.",
+          "verdict": "best",
+          "outcome": "The review covers how readers reach the guide.",
+          "explain": "Moving the file may break inbound references even if the command is correct."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Editing the default branch directly.** Use the approved branch and pull request path when protection requires review.
 - **Assuming browser upload applies Git attributes.** Use a local Git workflow when line endings or filters matter.
 - **Treating a size limit as a design recommendation.** Store large build products in the approved artifact system.
 - **Uploading a secret because push protection exists.** Keep secrets out of source control and use the approved secret store.
 - **Ignoring repository conventions.** Check contribution guidance, naming, and validation before adding a new path.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose between creating a file in the web interface, uploading an existing file, and using Git.
 - Recognize how access, branch protection, and rulesets affect file changes.
 - Identify the browser and command line upload size boundaries.
 - Explain why repository history and pull request review support controlled collaboration.
+:::
 
 ## Summary
 

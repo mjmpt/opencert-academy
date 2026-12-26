@@ -1,15 +1,40 @@
 ---
-exam: github-foundations
-lang: es
 id: ghf-l-013
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-3.1
+lang: es
 title: Canalice el trabajo del equipo mediante incidencias, solicitudes de incorporación de cambios y debates
-summary: Elija el espacio de colaboración de GitHub que corresponda a una tarea registrada, un cambio propuesto o una conversación
-  abierta de la comunidad.
+summary: Elija el espacio de colaboración de GitHub que corresponda a una tarea registrada, un cambio propuesto o una conversación abierta de
+  la comunidad.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/issues/tracking-your-work-with-issues/about-issues
+  title: About issues (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Issues can track bug reports, new features and ideas
+  - create issues in your repository to plan, discuss, and track work
+- url: https://docs.github.com/en/discussions/collaborating-with-your-community-using-discussions/about-discussions
+  title: About discussions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Use discussions to ask and answer questions, share information, make announcements
+  - an administrator must enable GitHub Discussions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una pequeña empresa de software mantiene una herramienta pública de línea de comandos y un servicio interno de implementación. El equipo de soporte informa que se ignora una marca de configuración después de una actualización. Al mismo tiempo, un colaborador propone una corrección de código, mientras que los usuarios quieren debatir si se debería cambiar el nombre de la marca. Los responsables de mantenimiento necesitan una forma de registrar el defecto, revisar el cambio en sí y mantener una conversación más amplia sobre el producto sin mezclar esos registros.
+:::
 
 ## Lo que necesita saber
 
@@ -59,20 +84,24 @@ Antes de usar estas características, acuerde un pequeño conjunto de convencion
 
 Que una incidencia esté abierta no garantiza que el trabajo haya comenzado. Que se haya incorporado una PR no demuestra que la característica esté implementada para todos los clientes. Que un debate tenga muchos comentarios no significa automáticamente que represente una decisión del equipo. Use etiquetas, campos de proyecto, hitos, el estado de revisión o un resumen escrito de la decisión cuando estén configurados. Cada característica proporciona registros de colaboración, mientras que el equipo sigue siendo responsable de mantener un estado preciso y asignar claramente la responsabilidad.
 
-## Errores comunes
+:::predict Una persona de la comunidad pregunta si el proyecto debe admitir otra plataforma. El equipo no ha decidido nada y no hay código propuesto. ¿Dónde debe comenzar la conversación?
+Usa una discusión si está habilitada. Cuando el equipo acuerde un entregable específico, crea una issue con criterios de aceptación y enlaza la pull request posterior a esa issue.
+:::
 
+:::warning Errores comunes
 - **Abrir una PR para una idea sin una diferencia propuesta.** Use un debate para una exploración general o una incidencia cuando haya un elemento de trabajo concreto.
 - **Tratar una incidencia como una revisión de código.** Envíe los comentarios sobre líneas específicas y la aprobación en la PR que contiene los cambios propuestos.
 - **Suponer que una PR cierra automáticamente todas las incidencias relacionadas.** Añada una referencia de cierre admitida y verifique el destino y el resultado de la incorporación.
 - **Usar los debates como una lista de tareas sin seguimiento.** Convierta el trabajo acordado en incidencias con una persona responsable y criterios de aceptación.
 - **Publicar secretos operativos en registros públicos.** Oculte la información confidencial de los registros y las credenciales, y use el canal privado de divulgación aprobado para los informes confidenciales.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Asocie un error o una tarea con una incidencia, una propuesta de código con una PR y un intercambio abierto de la comunidad con un debate.
 - Explique en qué se diferencia la revisión de una PR del seguimiento de incidencias.
 - Reconozca que la configuración del repositorio afecta la disponibilidad de las incidencias y los debates.
 - Describa cómo los registros relacionados conservan el contexto entre una conversación y una implementación.
+:::
 
 ## Resumen
 

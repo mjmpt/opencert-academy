@@ -33,9 +33,9 @@ status: draft
 exam_version: Skills measured as of January 2026
 ---
 
-## Scenario
-
+:::brief Scenario
 A nonprofit’s release engineer has a GitHub account that can publish signed releases and administer several repositories. The engineer enabled an authenticator app on a phone that is now being replaced, and asks whether a passkey can simplify sign-in without creating an account recovery risk. You need to explain the factors, enrollment choices, and recovery preparation before the old device is wiped.
+:::
 
 ## What you need to know
 
@@ -81,20 +81,77 @@ After the checks pass, remove the old phone’s authenticator or revoke its acce
 
 For an incident involving a lost phone, use a remaining registered method or recovery code. If none are available, follow GitHub’s account recovery instructions. Organization owners should not ask the user to send recovery codes in chat. They should review the organization’s membership and repository access after account recovery, particularly if there is evidence that the device or session was compromised.
 
-## Common pitfalls
+### Worked diagnostic: keep a working recovery path during device replacement
 
+The engineer can still sign in with the old phone, so preserve that working method while enrolling the replacement. Confirm recovery codes are available in an approved protected location, configure the new supported factor, and test it in a separate browser session. Only after the new sign-in and recovery path work should the old authenticator be retired. Regenerating recovery codes replaces the previous set, so update the protected copy if that operation is needed.
+
+Then check repository tooling separately. Browser 2FA enrollment does not configure SSH authentication, and HTTPS Git operations use an approved personal access token instead of an account password. Do not send recovery codes in chat or place them in an issue. If the new device setup fails, keep the old working method and resolve enrollment before wiping or replacing it.
+
+:::predict Evidence: the engineer still signs in with the old phone but has not tested the replacement authenticator. The phone is scheduled for a factory reset today. What sequence reduces lockout risk?
+Before resetting the old phone, confirm protected recovery codes, enroll the replacement method, and test a fresh sign-in in a separate session. Retire the old authenticator only after the new method and recovery path are confirmed. If setup fails, preserve the current working method and resolve the issue first.
+:::
+
+```oca-lab
+{
+  "id": "ghf-026-safe-authenticator-replacement",
+  "type": "branch",
+  "title": "Replace an authenticator without losing recovery",
+  "prompt": "Synthetic account case: the release engineer can still sign in with the old phone, has not tested the replacement authenticator, and plans to factory-reset the old phone today. Choose the first action, then the safe completion check.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "What should happen before the old phone is reset?",
+      "choices": [
+        {
+          "label": "Delete the current authenticator and rely on account recovery if needed.",
+          "verdict": "avoid",
+          "outcome": "Removing the only tested method before confirming replacement access can cause lockout.",
+          "explain": "Keep a working method during enrollment."
+        },
+        {
+          "label": "Confirm protected recovery codes and enroll the new method while the old one still works.",
+          "verdict": "best",
+          "outcome": "The current method remains available while replacement access is established.",
+          "explain": "Recovery is part of enrollment, not an afterthought.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "What confirms it is safe to retire the old authenticator?",
+      "choices": [
+        {
+          "label": "Test a fresh browser sign-in with the new method and confirm the recovery path remains accessible.",
+          "verdict": "best",
+          "outcome": "A successful new sign-in and protected recovery option reduce lockout risk.",
+          "explain": "Test before removing the old method."
+        },
+        {
+          "label": "Assume the setup is complete because the device displayed a passkey prompt.",
+          "verdict": "avoid",
+          "outcome": "Seeing a prompt does not establish successful enrollment or sign-in.",
+          "explain": "Verify the actual sign-in path."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Removing the old factor first.** Enroll and test the replacement before retiring a working method.
 - **Treating a passkey as a recovery plan.** A lost device can still require a backup method or account recovery.
 - **Saving recovery codes beside the device.** Store them in a protected location with separate access controls.
 - **Confusing browser 2FA with Git authentication.** Use a token for HTTPS or an SSH key for SSH operations.
 - **Assuming SMS works everywhere.** Check supported countries and prefer a reliable method for the user’s situation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how 2FA adds a proof beyond the password.
 - Recognize the available factor types and the role of passkeys.
 - Plan recovery before replacing or losing an authenticator device.
 - Distinguish browser sign-in from HTTPS token and SSH authentication.
+:::
 
 ## Summary
 

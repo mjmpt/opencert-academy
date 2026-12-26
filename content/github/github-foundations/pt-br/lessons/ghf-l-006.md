@@ -1,15 +1,39 @@
 ---
-exam: github-foundations
-lang: pt-br
 id: ghf-l-006
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.6
+lang: pt-br
 title: Escreva issues e pull requests com Markdown útil
-summary: Use títulos, listas, links, tabelas e formatação de código para facilitar a leitura das evidências em issues e pull
-  requests.
+summary: Use títulos, listas, links, tabelas e formatação de código para facilitar a leitura das evidências em issues e pull requests.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github
+  title: Getting started with writing and formatting on GitHub
+  checked: '2026-12-13'
+  expect:
+  - GitHub Flavored Markdown
+  - issues, pull requests, and wikis
+- url: https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting
+  title: Working with advanced formatting
+  checked: '2026-12-13'
+  expect:
+  - You can build tables to organize information in comments, issues, pull requests, and wikis
+  - Share samples of code with fenced code blocks and enabling syntax highlighting
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe municipal de TI mantém um repositório para seu site público de status. Os chamados de suporte chegam como issues do GitHub, e as alterações são revisadas por meio de pull requests. Os relatórios da equipe são difíceis de ler porque logs, resultados esperados e itens de ação aparecem todos juntos. Uma pessoa mantenedora padroniza o uso de Markdown conciso para que os leitores encontrem rapidamente as evidências e decisões.
+:::
 
 ## O que você precisa saber
 
@@ -52,10 +76,10 @@ The public status page returned an error after the latest deployment.
 | `HTTP 200` | `HTTP 503` |
 
 ## Evidence
-```text
+~~~text
 GET /api/region/status
 HTTP/1.1 503 Service Unavailable
-```
+~~~
 ```
 
 Na issue real, certifique-se de representar corretamente o delimitador interno do bloco de código, usando um delimitador externo mais longo ou colocando o exemplo à parte. Remova ou generalize nomes de host, tokens, identificadores de clientes e quaisquer dados que não devam ser públicos. A issue deve explicar o que o leitor deve deduzir do trecho; o trecho, sozinho, não determina a causa. No pull request, inclua um link para a issue e diga quais alterações de código ou configuração corrigem o comportamento. Use uma lista de tarefas para as ações pendentes, como adicionar um teste de regressão. Antes de enviar, examine a prévia renderizada: separadores de tabela malformados, um bloco não fechado ou títulos em níveis inconsistentes podem dificultar a leitura de informações úteis. Evite usar tabelas para parágrafos ou logs extensos, pois as células densas são difíceis de ler em telas estreitas.
@@ -79,22 +103,72 @@ A equipe responsável pelo site municipal de status usa um modelo recorrente de 
 | Tabela | Comparação lado a lado concisa | Resultado esperado versus observado |
 | Lista de tarefas | Acompanhar trabalho de continuidade | Confirmar a correção, adicionar teste de regressão |
 
-## Armadilhas comuns
+:::predict Uma issue contém uma mensagem de erro de três linhas e uma comparação entre valores esperados e observados em dois sistemas operacionais. Quais elementos Markdown tornam as evidências fáceis de examinar?
+Use um bloco de código cercado para preservar a mensagem de erro e uma tabela com uma linha para cada sistema operacional. Dê a cada coluna um cabeçalho claro para que o leitor compare os valores esperados e observados.
+:::
 
+```oca-lab
+{
+  "id": "ghf-006-review",
+  "type": "branch",
+  "title": "Melhorar um relatório reproduzível",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Um log colado perdeu a indentação, e os caracteres iniciais aparecem como marcadores de lista. O que a pessoa que relatou deve mudar?",
+      "choices": [
+        {
+          "label": "Transforme cada linha do log em um título.",
+          "verdict": "avoid",
+          "outcome": "O esboço da issue agora contém fragmentos do log.",
+          "explain": "Títulos organizam seções, mas não preservam a disposição original do texto."
+        },
+        {
+          "label": "Coloque as linhas originais em um bloco de código cercado.",
+          "verdict": "best",
+          "outcome": "Os leitores podem examinar a disposição literal do log.",
+          "explain": "Um bloco cercado preserva as quebras de linha e separa o log do Markdown ao redor.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Um mantenedor pergunta quais das três etapas de reprodução foram verificadas. O que a pessoa que relatou deve adicionar?",
+      "choices": [
+        {
+          "label": "Use uma lista de tarefas e marque somente as etapas realmente verificadas.",
+          "verdict": "best",
+          "outcome": "Os leitores conseguem ver as verificações restantes.",
+          "explain": "Cada etapa tem um estado explícito de conclusão."
+        },
+        {
+          "label": "Coloque uma única marca de seleção ao lado do título da issue.",
+          "verdict": "avoid",
+          "outcome": "Os estados de verificação individuais continuam ambíguos.",
+          "explain": "Uma única marca não diferencia três verificações."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - Usar títulos sem uma hierarquia significativa. Mantenha os detalhes relacionados na seção que os explica.
 - Colocar logs com várias linhas em código em linha. Use um bloco cercado por crases e remova os segredos primeiro.
 - Colar a saída bruta sem interpretá-la. Diga o que as evidências demonstram e o que permanece desconhecido.
 - Usar uma tabela para textos longos. Reserve as tabelas para valores curtos e comparáveis.
 - Presumir que o Markdown é renderizado da mesma forma em todos os lugares. Confira o resultado final renderizado pelo GitHub.
 - Usar textos vagos em links, como “aqui”. Descreva o destino para que os leitores entendam o link fora de contexto.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Identifique o GitHub Flavored Markdown como a sintaxe de formatação disponível nas áreas de colaboração do GitHub.
 - Escolha títulos, listas e listas de tarefas para organizar a comunicação em issues e pull requests.
 - Use código em linha e blocos cercados por crases para distinguir valores técnicos literais da prosa.
 - Use links e referências para conectar issues, pull requests e documentação de apoio.
 - Revise o Markdown renderizado e proteja as evidências confidenciais antes de publicar.
+:::
 
 ## Resumo
 

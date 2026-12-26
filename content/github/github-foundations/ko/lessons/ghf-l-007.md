@@ -1,14 +1,39 @@
 ---
-exam: github-foundations
-lang: ko
 id: ghf-l-007
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.7
+lang: ko
 title: 당면한 작업에 맞는 GitHub 클라이언트 선택
 summary: 로컬 저장소 작업에는 Desktop을, 워크스테이션에서 떨어져 있을 때 검토, 분류, 알림 확인에는 Mobile을 선택하세요.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/desktop/overview/about-github-desktop
+  title: About GitHub Desktop
+  checked: '2026-12-13'
+  expect:
+  - GitHub Desktop helps you work with projects hosted on GitHub
+  - Use GitHub Desktop to download a GitHub repository to your computer and create a new branch
+- url: https://docs.github.com/en/get-started/using-github/github-mobile
+  title: GitHub Mobile
+  checked: '2026-12-13'
+  expect:
+  - Triage, collaborate, and manage your work on GitHub from your mobile device
+  - Read, review, and collaborate on issues and pull requests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 지역 지원팀은 보안이 적용된 사무실 워크스테이션에서 저장소 변경을 처리하고, 이동 중에는 긴급 이슈를 분류합니다. 직원들은 모바일 협업을 완전한 데스크톱 개발 워크플로와 혼동하여 휴대폰에서 프로덕션 파일을 편집하기 시작했습니다. 서비스 담당자는 검토 제어를 약화하지 않으면서 GitHub Desktop, GitHub Mobile 또는 브라우저 중 무엇을 선택할지 명확한 기준이 필요합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -49,20 +74,24 @@ GitHub Mobile은 Android와 iOS에서 사용할 수 있습니다. 알림 분류,
 
 휴대폰에서 워크스테이션으로 작업을 넘길 때는 지속적으로 확인할 수 있는 기록을 남기세요. 이슈 또는 풀 리퀘스트 링크를 첨부하고, 관찰된 증상을 설명하며, 아직 필요한 증거를 명시합니다. 모바일 검토를 쉽게 하려고 댓글에 비밀 정보나 고객 기록을 복사하지 마세요. 민감한 운영 세부 정보는 저장소에서 승인된 장애 대응 채널을 사용하세요. 명확한 인계는 중복 수정을 방지하고 다른 담당자가 추론 과정을 재현할 수 있게 합니다.
 
-## 흔히 발생하는 문제
+:::predict 워크스테이션에서 떨어진 maintainer가 지금 issue를 분류하고 나중에 노트북에서 commit되지 않은 변경을 살펴야 합니다. 각 작업에 어떤 client가 적합합니까?
+GitHub Mobile로 issue를 검토하고 담당 경로를 정합니다. 노트북에서는 GitHub Desktop으로 로컬 repository의 변경을 확인합니다. issue 알림은 작업 디렉터리를 벗어난 적 없는 파일을 보여줄 수 없습니다.
+:::
 
+:::warning 흔히 발생하는 문제
 - **그래픽 클라이언트를 안전성 검사로 취급.** Desktop은 변경 사항을 눈에 보이게 하지만, 담당자는 여전히 직접 검사하고 검토 제어를 따라야 합니다.
 - **Mobile을 알림 확인 전용으로 가정.** Mobile은 이슈 및 풀 리퀘스트 협업, 풀 리퀘스트 내 파일 편집, 저장소 탐색, 코드 검색도 지원합니다.
 - **Mobile이 개발 워크스테이션을 대체한다고 가정.** 빌드, 테스트 또는 광범위한 편집이 필요한 작업에는 프로젝트의 정상 환경을 사용하세요.
 - **사용 가능하면 네트워크 호환성도 보장된다고 가정.** 모바일 액세스에 의존하기 전에 VPN, 엔터프라이즈 버전, 조직 정책 요구 사항을 확인하세요.
 - **변경된 모든 줄을 한꺼번에 커밋.** 관련 없는 작업이 포함된 경우 diff를 검토하고 의도한 변경 사항만 스테이징하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - Desktop은 로컬 저장소 워크플로와 시각적 Git 작업에 연결합니다.
 - Mobile은 알림, 이슈 및 풀 리퀘스트 협업, 탐색, 지원되는 파일 편집에 연결합니다.
 - 클라이언트 기능과 저장소 권한 및 브랜치 정책을 구분합니다.
 - 로컬 도구나 상당한 검증이 필요한 작업에는 워크스테이션 워크플로를 선택합니다.
+:::
 
 ## 요약
 

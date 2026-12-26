@@ -1,14 +1,37 @@
 ---
-exam: github-foundations
-lang: ko
 id: ghf-l-017
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-4.1
+lang: ko
 title: GitHub Actions로 저장소 작업 자동화
 summary: 워크플로, 이벤트, 작업, 러너, 액션을 이해하여 저장소 수명 주기의 적절한 시점에 반복적인 검사가 실행되도록 합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/get-started/understand-github-actions
+  title: Understanding GitHub Actions
+  checked: '2026-12-13'
+  expect:
+  - automate your build, test, and deployment pipeline
+- url: https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows
+  title: Events that trigger workflows
+  checked: '2026-12-13'
+  expect:
+  - specific activity on GitHub happens
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 금융 소프트웨어 팀에서 결제 조정 서비스를 변경하는 풀 리퀘스트가 있습니다. 현재 검토자들은 작성자에게 포맷 검사와 단위 테스트를 수동으로 실행해 달라고 요청하며, 가끔은 어느 검사도 거치지 않은 채 병합이 이루어집니다. 팀은 풀 리퀘스트에서 실행되고 병합 전에 확인 가능한 결과를 제공하는 반복 가능한 워크플로를 원합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -63,22 +86,26 @@ jobs:
 
 실행 실패를 디버깅할 때는 워크플로를 변경하기 전에 이벤트와 실패한 단계를 살펴보세요. 테스트 실패는 코드가 잘못되었음을 나타낼 수 있고, 설정 실패는 도구 누락이나 사용할 수 없는 종속성을 의미할 수 있습니다. 작업이 건너뛰어졌다면 작성된 조건이나 종속성이 그대로 적용된 것일 수 있습니다. 실행 요약, 작업 그래프, 단계 출력을 확인한 다음 안전한 브랜치에서 실패 범위를 좁혀 재현하세요. 실패 전에 변경이 이루어졌는지 파악할 때까지 빨간색 표시를 지우려고 배포 작업을 다시 실행하지 마세요. 풀 리퀘스트와 푸시를 모두 처리하는 워크플로라면 어떤 이벤트 컨텍스트가 적용되는지, 브랜치 필터가 일치하는지 추적하세요. 간접 조건이 많은 대형 파일보다 작고 명시적인 워크플로가 검토자가 이해하기 쉽습니다. 필수 검사에서 무엇을 검증하는지 문서화하여 검토자가 녹색 결과가 무엇을 증명하고 무엇은 증명하지 않는지 알 수 있게 하세요.
 
-## 일반적인 함정
+:::predict workflow는 제안된 변경을 검사해야 하지만 구성된 event는 예약 실행뿐입니다. job은 매일 밤 성공합니다. pull request를 열어도 왜 실행되지 않습니까?
+구성된 schedule은 workflow를 pull request 활동에 연결하지 않습니다. event 선언과 관련 필터를 검토한 뒤 조건에 맞는 pull request가 의도한 job을 시작하는지 확인합니다.
+:::
 
+:::warning 일반적인 함정
 - 모든 풀 리퀘스트에서 배포를 실행하는 것. 배포를 신뢰할 수 있는 이벤트와 브랜치로 제한하고 필요한 경우 환경 보호를 사용하세요.
 - 워크플로와 액션을 혼동하는 것. 워크플로는 작업을 조정하고, 액션은 단계 안에서 재사용 가능한 작업을 수행합니다.
 - 작업이 파일 시스템을 공유한다고 가정하는 것. 아티팩트나 다른 전송 메커니즘을 사용하지 않는 한 작업은 별도의 실행 단위입니다.
 - 병합 안전에 테스트 결과가 필요한데도 이를 참고용으로만 두는 것. 저장소 규칙에서 필수 상태 검사를 구성하세요.
 - 모든 워크플로에 광범위한 쓰기 권한을 부여하는 것. 각 작업에 필요한 권한만 부여하세요.
 - 자체 호스팅 러너에 유지 관리가 필요 없다고 여기는 것. 패치를 적용하고 작업을 격리하며, 신뢰할 수 없는 코드가 그곳에서 실행할 수 있는 범위를 제어하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 워크플로가 YAML로 정의된 자동화 프로세스임을 식별합니다.
 - 트리거를 저장소 활동, 일정 또는 외부 이벤트에 맞게 연결합니다.
 - 작업, 단계, 러너, 재사용 가능한 액션을 구분합니다.
 - CI 검사가 풀 리퀘스트 검토와 브랜치 규칙을 어떻게 지원하는지 설명합니다.
 - 배포 트리거, 시크릿, 권한에 더 엄격한 제어가 필요한 이유를 파악합니다.
+:::
 
 ## 요약
 

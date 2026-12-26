@@ -1,14 +1,37 @@
 ---
-exam: github-foundations
-lang: ko
 id: ghf-l-010
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-2.3
+lang: ko
 title: 검토를 거쳐 저장소 파일 변경 관리
 summary: 파일 변경 사항 생성 및 검토.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/repositories/working-with-files/managing-files/creating-new-files
+  title: Creating new files (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - You can create new files directly on GitHub in any repository you have write access to
+- url: https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository
+  title: Adding a file to a repository (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - You can upload and commit an existing file to a repository
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 지역 운영팀은 사이트 구성을 위한 저장소를 관리합니다. 서비스 담당자가 예정된 유지 관리 시간 전에 새 런북과 기존 연락처 파일의 간단한 수정을 요청합니다. 여러 운영자가 저장소에 쓸 수 있지만 기본 브랜치는 보호되어 있으며, 검토자는 변경된 내용을 명확히 기록해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -63,20 +86,70 @@ git diff -- runbooks/edge-cache-restart.md contacts/region-west.yaml
 
 README 한 줄을 수정하는 경우 브라우저 편집기로 충분할 수 있습니다. 생성된 파일을 일괄 처리하는 경우 로컬 브랜치를 사용하면 diff를 더 잘 제어하고 검증을 반복할 수 있습니다. 바이너리 릴리스 아티팩트에는 소스 저장소를 범용 저장소처럼 취급하지 말고 프로젝트의 아티팩트 또는 LFS 정책을 사용하세요. 어떤 버튼이 가장 빠른지가 아니라 보존해야 하는 저장소 동작을 기준으로 작업 흐름을 선택합니다.
 
-## 일반적인 실수
+:::predict 설정 명령을 수정하려는 pull request가 관련 없는 redesign의 스크린샷 여섯 장도 교체합니다. 작성자는 어떻게 하면 수정 사항을 더 쉽게 검토할 수 있습니까?
+스크린샷 작업과 명령 수정 사항을 분리합니다. 결과 파일 목록과 diff를 확인하고 문서화된 디렉터리에서 명령을 검증해 달라고 reviewer에게 요청합니다.
+:::
 
+```oca-lab
+{
+  "id": "ghf-010-review",
+  "type": "branch",
+  "title": "설정 수정 검토하기",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "지원 엔지니어가 노트북에서 업데이트된 안내서를 준비했습니다. repository는 검토를 요구합니다. 엔지니어는 어떻게 변경을 제안해야 합니까?",
+      "choices": [
+        {
+          "label": "예정된 경로에 안내서를 넣은 branch를 만들고 pull request를 엽니다.",
+          "verdict": "best",
+          "outcome": "reviewer는 제안된 revision을 살펴볼 수 있습니다.",
+          "explain": "검토가 끝날 때까지 branch가 변경을 분리해 둡니다.",
+          "next": "second"
+        },
+        {
+          "label": "기존 안내서 옆에 사본을 하나 더 올리고 둘 다 연결합니다.",
+          "verdict": "avoid",
+          "outcome": "독자는 서로 충돌하는 설정 절차 두 개를 봅니다.",
+          "explain": "두 번째 파일을 만든다고 기존 지침을 어느 버전으로 교체할지 정해지지 않습니다."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "제안된 변경에서 기존 안내서 삭제와 다른 디렉터리의 새 파일이 보입니다. 지원팀은 기존 링크가 작동하기를 기대합니다. reviewer는 무엇을 요청해야 합니까?",
+      "choices": [
+        {
+          "label": "새 파일 이름만 보고 승인합니다.",
+          "verdict": "avoid",
+          "outcome": "기존 진입 경로는 검증되지 않았습니다.",
+          "explain": "파일 이름만으로 기존 참조가 열리는지 확인할 수 없습니다."
+        },
+        {
+          "label": "병합 전에 의도한 경로를 확인하고 기존 링크를 테스트합니다.",
+          "verdict": "best",
+          "outcome": "검토에서 독자가 안내서에 도달하는 방법도 확인합니다.",
+          "explain": "명령이 올바르더라도 파일을 이동하면 들어오는 참조가 깨질 수 있습니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 일반적인 실수
 - **기본 브랜치를 직접 편집.** 보호 정책에 검토가 요구되면 승인된 브랜치 및 풀 리퀘스트 경로를 사용합니다.
 - **브라우저 업로드가 Git 속성을 적용한다고 가정.** 줄 끝이나 필터가 중요하면 로컬 Git 작업 흐름을 사용합니다.
 - **크기 제한을 설계 권장 사항으로 취급.** 대규모 빌드 결과물은 승인된 아티팩트 시스템에 저장합니다.
 - **푸시 보호가 있으니 비밀 정보를 업로드.** 비밀 정보는 소스 제어에 넣지 말고 승인된 비밀 정보 저장소를 사용합니다.
 - **저장소 규칙을 무시.** 새 경로를 추가하기 전에 기여 지침, 이름 지정, 검증 요구 사항을 확인합니다.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 웹 인터페이스에서 파일 만들기, 기존 파일 업로드, Git 사용 중에서 선택합니다.
 - 접근 권한, 브랜치 보호, 규칙 세트가 파일 변경에 미치는 영향을 파악합니다.
 - 브라우저와 명령줄 업로드 크기 제한을 확인합니다.
 - 저장소 기록과 풀 리퀘스트 검토가 제어된 협업을 지원하는 이유를 설명합니다.
+:::
 
 ## 요약
 

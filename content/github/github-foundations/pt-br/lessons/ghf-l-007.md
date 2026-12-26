@@ -1,15 +1,40 @@
 ---
-exam: github-foundations
-lang: pt-br
 id: ghf-l-007
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.7
+lang: pt-br
 title: Escolha um cliente do GitHub para o trabalho que você precisa realizar
-summary: Selecione o Desktop para operações em repositórios locais e o Mobile para revisão, triagem e notificações quando
-  estiver longe de uma estação de trabalho.
+summary: Selecione o Desktop para operações em repositórios locais e o Mobile para revisão, triagem e notificações quando estiver longe de uma
+  estação de trabalho.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/desktop/overview/about-github-desktop
+  title: About GitHub Desktop
+  checked: '2026-12-13'
+  expect:
+  - GitHub Desktop helps you work with projects hosted on GitHub
+  - Use GitHub Desktop to download a GitHub repository to your computer and create a new branch
+- url: https://docs.github.com/en/get-started/using-github/github-mobile
+  title: GitHub Mobile
+  checked: '2026-12-13'
+  expect:
+  - Triage, collaborate, and manage your work on GitHub from your mobile device
+  - Read, review, and collaborate on issues and pull requests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe regional de suporte lida com alterações em repositórios a partir de uma estação de trabalho segura no escritório e faz a triagem de problemas urgentes durante viagens. Os funcionários começaram a editar arquivos de produção pelo celular porque confundem a colaboração móvel com um fluxo completo de desenvolvimento para desktop. O responsável pelo serviço precisa de uma regra clara para escolher entre GitHub Desktop, GitHub Mobile ou um navegador sem enfraquecer os controles de revisão.
+:::
 
 ## O que você precisa saber
 
@@ -50,20 +75,24 @@ Em uma issue urgente, uma pessoa responsável pela resposta pode usar o Mobile p
 
 Ao transferir uma tarefa do celular para a estação de trabalho, deixe um registro duradouro. Inclua um link para a issue ou o pull request, descreva o sintoma observado e identifique quais evidências ainda são necessárias. Não copie um segredo ou registro de cliente em um comentário para facilitar a revisão pelo celular. Use o canal de incidentes aprovado pelo repositório para detalhes operacionais confidenciais. Uma transferência clara evita correções duplicadas e permite que outra pessoa reproduza o raciocínio.
 
-## Erros comuns
+:::predict Um mantenedor longe da estação de trabalho precisa fazer a triagem de uma issue agora e depois examinar alterações sem commit em um laptop. Qual cliente atende a cada tarefa?
+Use o GitHub Mobile para revisar e encaminhar a issue. Use o GitHub Desktop no laptop para examinar as alterações no repositório local. Uma notificação de issue não mostra arquivos que nunca saíram do diretório de trabalho.
+:::
 
+:::warning Erros comuns
 - **Tratar um cliente gráfico como uma verificação de segurança.** O Desktop torna as alterações visíveis, mas alguém ainda precisa inspecioná-las e seguir os controles de revisão.
 - **Presumir que o Mobile é apenas um visualizador de notificações.** Ele também oferece suporte à colaboração em issues e pull requests, à edição de arquivos em pull requests, à navegação por repositórios e à pesquisa de código.
 - **Presumir que o Mobile substitui uma estação de trabalho de desenvolvimento.** Use o ambiente normal do projeto quando uma tarefa exigir compilações, testes ou edições amplas.
 - **Presumir que disponibilidade significa compatibilidade de rede.** Confirme os requisitos de VPN, versão empresarial e política da organização antes de depender do acesso móvel.
 - **Fazer commit de todas as linhas alteradas de uma só vez.** Revise as diferenças e prepare apenas a alteração pretendida quando houver trabalho sem relação com ela.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Associe o Desktop a fluxos de trabalho com repositórios locais e operações visuais do Git.
 - Associe o Mobile a notificações, colaboração em issues e pull requests, navegação e edições de arquivos compatíveis.
 - Diferencie os recursos do cliente das permissões do repositório e das políticas de branch.
 - Escolha um fluxo de trabalho em estação de trabalho quando a tarefa exigir ferramentas locais ou validação substancial.
+:::
 
 ## Resumo
 

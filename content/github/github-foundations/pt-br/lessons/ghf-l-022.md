@@ -1,15 +1,39 @@
 ---
-exam: github-foundations
-lang: pt-br
 id: ghf-l-022
+exam: github-foundations
+objective_ids:
+- ghf-5.1
+lang: pt-br
 title: Escolha um layout de Projects adequado à decisão em questão
-summary: Combine as visualizações de tabela, quadro e roteiro com a questão de planejamento, mantendo um conjunto compartilhado
-  de itens de trabalho.
+summary: Combine as visualizações de tabela, quadro e roteiro com a questão de planejamento, mantendo um conjunto compartilhado de itens de trabalho.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects
+  title: About Projects (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - adaptable table, board, and roadmap
+  - high-density table layout
+- url: https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project
+  title: Customizing views in your project (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - kanban board
+  - timeline-style roadmap
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Skills measured as of January 2026
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe regional de software para saúde está preparando uma versão trimestral. Os engenheiros precisam de uma fila compacta de issues, a pessoa responsável pela entrega quer ver o trabalho avançar pela revisão, e a diretoria precisa de uma visualização da versão orientada por datas. A equipe tem um projeto com as mesmas issues e pull requests, mas cada grupo precisa de uma maneira diferente de analisá-los.
+:::
 
 ## O que você precisa saber
 
@@ -63,20 +87,77 @@ Por exemplo, a tabela pode exibir este instantâneo operacional:
 
 A primeira linha revela um problema na transferência de responsabilidade: um trabalho de alta prioridade não tem responsável. O quadro ajuda a equipe a discutir a capacidade por etapa. O roteiro ajuda a pessoa responsável a avaliar se a rotação da chave e a atualização da API podem compartilhar com segurança uma janela de alteração. Cada visualização apoia uma decisão distinta usando os mesmos itens vinculados.
 
-## Armadilhas comuns
+### Diagnóstico trabalhado: fazer cada visualização responder a uma pergunta específica
 
+Use a pergunta do responsável pelo lançamento para escolher o layout. Para localizar itens de alta prioridade sem responsável, uma tabela mostra prioridade e pessoa atribuída ao mesmo tempo, facilitando a leitura e a filtragem. Para discutir onde o trabalho está se acumulando, um quadro agrupado pelo campo de status da equipe torna visível a movimentação entre etapas. Para examinar datas planejadas e janelas de lançamento, um roteiro mostra os itens em uma linha do tempo. São visualizações dos mesmos itens compartilhados do projeto, não cópias separadas do trabalho.
+
+Uma data no roteiro é um valor de planejamento, não prova de que uma dependência foi concluída nem garantia de entrega. Antes da revisão, confirme o significado dos status e mantenha atualizados os campos das issues vinculadas. Se uma visualização não responder à pergunta pretendida, ajuste seus campos ou filtros em vez de criar registros de trabalho duplicados. Salve um nome que indique a finalidade para que os colegas saibam qual decisão a visualização apoia.
+
+:::predict Evidência: a reunião de triagem precisa localizar issues de alta prioridade sem responsável, enquanto a conversa de lançamento deve identificar vários itens grandes planejados para a mesma janela de datas. Quais visualizações atendem melhor a essas duas decisões?
+Use uma tabela que mostre e ordene prioridade e pessoa atribuída para expor lacunas de responsabilidade. Use um roteiro para a conversa de lançamento orientada a datas. Um quadro pode mostrar etapas do fluxo de trabalho, mas não substitui a comparação densa de campos da tabela nem a linha do tempo do roteiro.
+:::
+
+```oca-lab
+{
+  "id": "ghf-022-project-view-choice",
+  "type": "branch",
+  "title": "Escolher visualizações do projeto para triagem e planejamento",
+  "prompt": "Reunião de lançamento sintética: o grupo de triagem precisa localizar issues de alta prioridade sem responsável. A diretoria precisa ver quais itens grandes compartilham uma janela de data-alvo. Os dois grupos trabalham com os mesmos itens vinculados do projeto. Escolha uma visualização para cada decisão.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Qual visualização expõe melhor lacunas urgentes de responsabilidade?",
+      "choices": [
+        {
+          "label": "Uma tabela que mostre prioridade e pessoa atribuída, ordenada ou filtrada para itens de alta prioridade sem responsável.",
+          "verdict": "best",
+          "outcome": "A tabela mostra os dois campos juntos para leitura e filtragem detalhadas.",
+          "explain": "Use uma visualização que coloque os campos da decisão lado a lado.",
+          "next": "second"
+        },
+        {
+          "label": "Um roteiro com datas, mas sem o campo de pessoa atribuída.",
+          "verdict": "avoid",
+          "outcome": "A linha do tempo não responde quais itens urgentes estão sem responsável.",
+          "explain": "Associe o layout à pergunta."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Qual visualização atende melhor à conversa da diretoria sobre a janela de datas?",
+      "choices": [
+        {
+          "label": "Outra tabela ordenada apenas por prioridade.",
+          "verdict": "avoid",
+          "outcome": "Isso não mostra como o trabalho planejado se sobrepõe na linha do tempo.",
+          "explain": "Use uma visualização orientada a datas para planejar a janela de lançamento."
+        },
+        {
+          "label": "Um roteiro que mostre itens em relação às datas-alvo.",
+          "verdict": "best",
+          "outcome": "A linha do tempo revela sobreposições para discussão, mas as datas continuam sendo valores de planejamento.",
+          "explain": "Um roteiro não garante conclusão nem prontidão das dependências."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - **Tratar uma visualização como uma lista de tarefas separada.** As visualizações exibem itens do projeto. Mantenha a issue ou o pull request de origem atualizado para que todas as perspectivas estejam alinhadas.
 - **Escolher um quadro para todas as perguntas.** Um quadro é indicado para visualizar o fluxo, enquanto uma tabela é melhor para examinar muitos campos e um roteiro para datas.
 - **Interpretar uma data do roteiro como garantia.** As datas expressam um plano. Confirme dependências, responsáveis e riscos separadamente.
 - **Criar visualizações sem especificar o público.** Dê a cada visualização salva um nome que indique sua finalidade e remova os campos que não ajudam aquele público a decidir.
 - **Confiar em um gráfico criado com registros desatualizados.** Revise o escopo dos itens e a consistência dos campos antes de apresentar os insights do projeto.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Selecione uma tabela quando a tarefa exigir revisão detalhada, classificação ou comparação dos campos dos itens.
 - Selecione um quadro quando a equipe precisar de uma visualização dos estágios do fluxo de trabalho.
 - Selecione um roteiro quando a questão de planejamento se concentrar em datas e sequenciamento.
 - Explique que várias visualizações podem apresentar o trabalho compartilhado do projeto por diferentes ângulos.
+:::
 
 ## Resumo
 

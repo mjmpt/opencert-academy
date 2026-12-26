@@ -1,14 +1,39 @@
 ---
-exam: github-foundations
-lang: ko
 id: ghf-l-006
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.6
+lang: ko
 title: 유용한 Markdown으로 이슈와 풀 리퀘스트 작성하기
 summary: 제목, 목록, 링크, 표, 코드 서식을 사용해 이슈와 풀 리퀘스트의 근거를 쉽게 훑어볼 수 있게 하세요.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github
+  title: Getting started with writing and formatting on GitHub
+  checked: '2026-12-13'
+  expect:
+  - GitHub Flavored Markdown
+  - issues, pull requests, and wikis
+- url: https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting
+  title: Working with advanced formatting
+  checked: '2026-12-13'
+  expect:
+  - You can build tables to organize information in comments, issues, pull requests, and wikis
+  - Share samples of code with fenced code blocks and enabling syntax highlighting
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 지방자치단체의 IT 팀이 공공 상태 페이지용 저장소를 관리합니다. 지원 티켓은 GitHub 이슈로 접수되고, 변경 사항은 풀 리퀘스트를 통해 검토됩니다. 로그, 예상 결과, 조치 항목이 한데 뒤섞여 팀의 보고서를 훑어보기 어렵습니다. 한 유지 관리자가 간결한 Markdown 서식을 표준화해 독자가 근거와 결정을 빠르게 찾을 수 있도록 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -51,10 +76,10 @@ The public status page returned an error after the latest deployment.
 | `HTTP 200` | `HTTP 503` |
 
 ## Evidence
-```text
+~~~text
 GET /api/region/status
 HTTP/1.1 503 Service Unavailable
-```
+~~~
 ```
 
 실제 이슈에서는 더 긴 바깥쪽 코드 블록을 사용하거나 예시를 별도로 배치해 내부 코드 블록이 올바르게 표시되도록 하세요. 호스트 이름, 토큰, 고객 식별자 및 공개해서는 안 되는 데이터를 비식별화하세요. 독자가 발췌 내용에서 무엇을 추론해야 하는지 이슈에 설명하세요. 발췌 내용만으로 원인이 입증되지는 않습니다. 풀 리퀘스트에서는 이슈를 링크하고 어떤 코드 또는 구성을 변경해 해당 동작을 해결하는지 설명하세요. 회귀 테스트 추가와 같은 남은 작업에는 작업 목록을 사용하세요. 제출 전에 렌더링된 미리 보기를 확인하세요. 표 구분자가 잘못되거나 코드 블록이 닫히지 않았거나 제목 단계가 일관되지 않으면 유용한 정보를 훑어보기 어려워집니다. 좁은 화면에서는 셀이 빽빽한 표를 읽기 어려우므로 문단이나 큰 로그에는 표를 사용하지 마세요.
@@ -78,22 +103,72 @@ HTTP/1.1 503 Service Unavailable
 | 표 | 간결한 나란히 비교 | 예상 결과와 관찰된 결과 |
 | 작업 목록 | 후속 작업 추적 | 수정 확인, 회귀 테스트 추가 |
 
-## 흔히 발생하는 문제
+:::predict issue에 세 줄짜리 오류 메시지와 두 운영 체제의 예상값 및 관측값 비교가 있습니다. 증거를 쉽게 확인하려면 어떤 Markdown 요소를 사용해야 합니까?
+오류 메시지를 보존하려면 fenced code block을 사용하고 운영 체제마다 한 행이 있는 표를 만듭니다. 예상값과 관측값을 비교할 수 있도록 각 열에 명확한 제목을 붙입니다.
+:::
 
+```oca-lab
+{
+  "id": "ghf-006-review",
+  "type": "branch",
+  "title": "재현 보고서 개선하기",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "붙여 넣은 로그의 들여쓰기가 사라졌고 첫 문자가 목록 표시처럼 보입니다. 보고자는 무엇을 바꿔야 합니까?",
+      "choices": [
+        {
+          "label": "모든 로그 줄을 heading으로 바꿉니다.",
+          "verdict": "avoid",
+          "outcome": "issue 개요에 로그 조각이 들어갑니다.",
+          "explain": "heading은 섹션을 구성하지만 원래 텍스트 배치를 보존하지 않습니다."
+        },
+        {
+          "label": "원래 줄을 fenced code block에 넣습니다.",
+          "verdict": "best",
+          "outcome": "독자는 로그의 문자 그대로의 배치를 확인할 수 있습니다.",
+          "explain": "fenced block은 줄바꿈을 보존하고 로그를 주변 Markdown과 분리합니다.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "maintainer가 재현 단계 세 개 중 무엇을 검증했는지 묻습니다. 보고자는 무엇을 추가해야 합니까?",
+      "choices": [
+        {
+          "label": "task list를 사용하고 실제로 검증한 단계만 표시합니다.",
+          "verdict": "best",
+          "outcome": "독자는 남은 검사를 볼 수 있습니다.",
+          "explain": "각 단계에 명시적인 완료 상태가 생깁니다."
+        },
+        {
+          "label": "issue 제목 옆에 확인 표시 하나를 둡니다.",
+          "verdict": "avoid",
+          "outcome": "개별 검증 상태가 여전히 모호합니다.",
+          "explain": "표시 하나로는 별도 검사 세 개를 구분할 수 없습니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔히 발생하는 문제
 - 의미 있는 계층 구조 없이 제목을 사용합니다. 관련 세부 정보는 이를 설명하는 섹션 아래에 두세요.
 - 여러 줄 로그를 인라인 코드로 넣습니다. 코드 블록을 사용하고 먼저 비밀 정보를 제거하세요.
 - 원시 출력을 해석 없이 붙여 넣습니다. 근거가 보여 주는 내용과 아직 알 수 없는 내용을 설명하세요.
 - 긴 설명문에 표를 사용합니다. 짧고 비교 가능한 값에만 표를 사용하세요.
 - Markdown이 어디서나 똑같이 렌더링된다고 가정합니다. 최종 GitHub 렌더링 결과를 확인하세요.
 - “여기”처럼 모호한 링크 텍스트를 사용합니다. 맥락 없이도 링크를 이해할 수 있도록 목적지를 설명하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - GitHub Flavored Markdown이 GitHub 협업 영역에서 사용할 수 있는 서식 문법임을 식별합니다.
 - 제목, 목록, 작업 목록을 선택해 이슈와 풀 리퀘스트 커뮤니케이션을 구성합니다.
 - 인라인 코드와 코드 블록을 사용해 문자 그대로의 기술 값과 설명문을 구분합니다.
 - 링크와 참조를 사용해 이슈, 풀 리퀘스트, 관련 문서를 연결합니다.
 - 게시 전에 렌더링된 Markdown을 검토하고 민감한 근거를 보호합니다.
+:::
 
 ## 요약
 

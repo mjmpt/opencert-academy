@@ -1,14 +1,45 @@
 ---
-exam: github-foundations
-lang: ja
 id: ghf-l-028
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-6.3
+lang: ja
 title: 管理対象 ID と Copilot ポリシーを管理する
 summary: ID の境界が必要な場合は Enterprise Managed Users を選択し、エンタープライズと組織の Copilot ポリシーがどのように組み合わされるかを確認します。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/enterprise-fundamentals/choose-an-enterprise-type
+  title: Choosing an enterprise type for GitHub Enterprise Cloud
+  checked: '2026-12-13'
+  expect:
+  - Enterprise Managed Users
+  - personal accounts
+- url: https://docs.github.com/en/enterprise-cloud@latest/admin/managing-iam/understanding-iam-for-enterprises/abilities-and-restrictions-of-managed-user-accounts
+  title: Abilities and restrictions of managed user accounts
+  checked: '2026-12-13'
+  expect:
+  - identity provider
+  - private and internal repositories
+- url: https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/manage-policies
+  title: Managing policies and features for GitHub Copilot in your organization
+  checked: '2026-12-13'
+  expect:
+  - cannot override
+  - organization owners
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地方銀行が、エンジニアリングチームを GitHub Enterprise Cloud に移行しています。ID チームは会社が管理するアカウントを求めていますが、2 つのチームは引き続き公開オープンソースプロジェクトに貢献しています。別途、セキュリティチームは、組織の設定によってエンタープライズの決定が弱められることなく、パイロットグループで Copilot の機能を有効にしたいと考えています。
+:::
 
 ## 知っておくべきこと
 
@@ -67,21 +98,25 @@ Effective review:
 | 組織ポリシー | ローカルでどの機能とモデルが有効になっているか | 組織の Copilot の Policies ページと Models ページを確認する。 |
 | リポジトリの権限と範囲 | ユーザーがこのリポジトリにアクセスできるか、またこのリポジトリが機能の対象範囲に含まれるか | リポジトリアクセスを、パイロットと除外リポジトリのテストと照合する。 |
 
-## よくある落とし穴
+:::predict 証拠: パイロット利用者には利用対象の Copilot ライセンスがあり、承認済みリポジトリを読めるが、Enterprise ポリシーではその組織が対象機能から除外されている。組織設定では有効と表示される。どの制御でこの結果が決まり、組織側から上書きできるか。
+回答: 実効的な機能利用可否は Enterprise ポリシーによって決まり、組織側からその特定の Enterprise 判断を上書きすることはできない。下位設定を変える前に、Enterprise の対象組織設定を確認する。
+:::
 
+:::warning よくある落とし穴
 - **サインインの一元化だけを理由に EMU を選ぶ。** エンタープライズの種類を選ぶ前に、公開プロジェクトへの貢献、外部とのコラボレーション、gist、Pages の要件を整理します。
 - **管理対象アカウントを通常の個人アカウントとみなす。** エンタープライズ内に限られる貢献の制約を確認し、外部作業が必要な場合はアカウントの切り替えを計画します。
 - **エンタープライズポリシーに反するよう組織設定を変更する。** 特定のエンタープライズの選択は下位レベルで上書きできないため、まずエンタープライズ所有者の決定を確認します。
 - **Copilot ライセンスがあれば認可も完了するとみなす。** ポリシーの範囲とリポジトリアクセスを別々の制御として確認します。
 - **1 人のユーザーのトラブルシューティングのためにポリシーを無効にする。** まず、ユーザーのライセンス、組織への所属、リポジトリの権限、有効なエンタープライズポリシーを照合します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - EMU は ID プロバイダーが管理するアカウントであり、エンタープライズの範囲に限定されたコラボレーション上の制約があることを理解する。
 - 公開または外部とのコラボレーションが管理対象アカウントの制約と矛盾する場合を特定する。
 - 特定のエンタープライズ Copilot ポリシーが組織設定より優先されることを説明する。
 - 機能ポリシー、モデルの利用可否、ライセンス割り当て、リポジトリアクセスを区別する。
 - 組織レベルの設定を変更する前に、有効なポリシーを確認する。
+:::
 
 ## まとめ
 

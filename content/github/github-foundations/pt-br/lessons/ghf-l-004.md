@@ -1,15 +1,39 @@
 ---
-exam: github-foundations
-lang: pt-br
 id: ghf-l-004
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.4
+lang: pt-br
 title: Escolha o limite de conta do GitHub adequado à equipe
-summary: Compare contas de usuário, organização e empresa para definir o nível correto de identidade, propriedade compartilhada
-  e administração.
+summary: Compare contas de usuário, organização e empresa para definir o nível correto de identidade, propriedade compartilhada e administração.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/get-started/learning-about-github/types-of-github-accounts
+  title: Types of GitHub accounts
+  checked: '2026-12-13'
+  expect:
+  - Every person who uses GitHub signs in to a user account
+  - an enterprise account allows central management of multiple organizations
+- url: https://docs.github.com/en/get-started/learning-about-github/githubs-plans
+  title: GitHub's plans
+  checked: '2026-12-13'
+  expect:
+  - GitHub Enterprise includes two deployment options
+  - GitHub Free for organizations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa regional de engenharia tem oito grupos de produtos, cada um com seus próprios repositórios, responsáveis e processo de lançamento. O diretor de segurança precisa de políticas e faturamento centralizados entre esses grupos, enquanto os desenvolvedores precisam que suas contribuições individuais sejam atribuídas corretamente. O administrador da plataforma precisa identificar quais tipos de conta oferecem cada limite antes de mover os repositórios.
+:::
 
 ## O que você precisa saber
 
@@ -65,21 +89,71 @@ Uma empresa de engenharia cresceu por meio de aquisições. Cada divisão já te
 | Enterprise Server | Implantação Enterprise auto-hospedada | Administradores do cliente | Empresa opera a infraestrutura do GitHub |
 | Enterprise Cloud | Implantação Enterprise hospedada pelo GitHub | Administradores do GitHub e do cliente | Organização usa controles corporativos hospedados |
 
-## Erros comuns
+:::predict Três equipes precisam de um único responsável compartilhado pelo projeto, mesmo que o mantenedor atual saia. Cada colaborador precisa de uma identidade individual. Qual conta deve ser proprietária dos repositórios?
+Use uma organização para a propriedade compartilhada e conceda acesso aos colaboradores por meio das próprias contas. Mantenha as identidades individuais separadas para que uma saída altere a associação sem transferir a propriedade do projeto.
+:::
 
+```oca-lab
+{
+  "id": "ghf-004-review",
+  "type": "branch",
+  "title": "Planejar a propriedade para uma segunda equipe",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Um novo projeto precisa durar mais que seu primeiro mantenedor. Duas equipes vão gerenciá-lo em conjunto. Onde devem criá-lo?",
+      "choices": [
+        {
+          "label": "Crie o repositório na organização compartilhada.",
+          "verdict": "best",
+          "outcome": "A propriedade permanece com o grupo.",
+          "explain": "As equipes podem gerenciar o acesso sem depender do repositório pessoal de um funcionário.",
+          "next": "second"
+        },
+        {
+          "label": "Use o repositório pessoal do primeiro mantenedor e compartilhe a senha.",
+          "verdict": "avoid",
+          "outcome": "O projeto passa a depender de uma credencial pessoal compartilhada.",
+          "explain": "Essa configuração oculta ações individuais e complica desligamentos."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Uma pessoa contratada termina o trabalho. Os demais colaboradores precisam continuar. O que o responsável deve revisar?",
+      "choices": [
+        {
+          "label": "Revise o acesso direto e o acesso por equipes da pessoa contratada e remova as permissões que não são mais necessárias.",
+          "verdict": "best",
+          "outcome": "A revisão se limita à pessoa que está saindo.",
+          "explain": "Contas individuais permitem alterar o acesso sem substituir o projeto."
+        },
+        {
+          "label": "Mova o repositório para a conta pessoal do próximo mantenedor.",
+          "verdict": "avoid",
+          "outcome": "A mudança cria outra dependência de propriedade individual.",
+          "explain": "Uma mudança de pessoal não exige abandonar a propriedade compartilhada."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Erros comuns
 - Tratar uma organização como um login. As pessoas entram com suas próprias contas de usuário, e suas ações continuam atribuídas a essas contas.
 - Usar uma conta corporativa como proprietária do repositório. As organizações são proprietárias dos repositórios das equipes; a conta corporativa gerencia várias organizações centralmente.
 - Presumir que usuários gerenciados funcionam como contas pessoais. Confirme se são necessárias contribuições externas e publicação de conteúdo público.
 - Presumir que todo recurso Enterprise está disponível em todos os planos. Consulte a documentação atual do plano e da implantação.
 - Conceder a função de proprietário da organização a todos os líderes de equipe. Use funções e equipes da organização para conceder apenas o acesso administrativo necessário.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Diferenciar as responsabilidades das contas de usuário, organização e empresa.
 - Escolher uma organização quando uma equipe precisar de propriedade compartilhada e gerenciamento de acesso.
 - Reconhecer contas corporativas como a camada de gerenciamento central de várias organizações.
 - Comparar Enterprise Cloud e Enterprise Server no nível de implantação.
 - Identificar por que as restrições de usuários gerenciados afetam a colaboração externa.
+:::
 
 ## Resumo
 

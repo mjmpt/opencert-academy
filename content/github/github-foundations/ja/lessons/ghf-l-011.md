@@ -1,14 +1,37 @@
 ---
-exam: github-foundations
-lang: ja
 id: ghf-l-011
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-2.4
+lang: ja
 title: リポジトリのアクティビティと可視性のシグナルを読み取る
 summary: リポジトリのアクティビティデータを解釈する。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/about-repository-graphs
+  title: About repository graphs (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Repository graphs help you view and analyze data for your repository.
+- url: https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/viewing-traffic-to-a-repository
+  title: Viewing repository traffic (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Anyone with push access to a repository can view its traffic
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 プラットフォームチームは、公開ユーティリティリポジトリを採用するか、またそのメンテナーが不具合に対応しているかを判断しようとしています。マネージャーはスター数が多いのを見て、プロジェクトが積極的に保守されていると考えます。サポートの判断を下す前に、チームは人気度、トラフィック、コントリビューションのアクティビティ、依存関係のシグナルを切り分ける必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -59,20 +82,24 @@ summary: リポジトリのアクティビティデータを解釈する。
 
 同じ方法は内部リポジトリにも当てはまります。ダッシュボードで、コントリビューションの急減やレビューの滞留を特定できます。何が変わったのか、ワークフローの担当者は誰か、原因を確認できる記録はどれかを確認してください。メトリクスは、検証可能な問いにつながるときに役立ちます。定義を説明せずに、異なるシグナルを単一の評価にまとめると、誤解を招きます。
 
-## よくある落とし穴
+:::predict 今月、リポジトリのコミット数は2倍になったが、サポートキューには同じ未解決インシデントが残っている。メンテナーは解決速度が2倍になったと報告できるか。
+いいえ。コミット数が示すのは活動量である。同等のインシデントについて、受付から検証済み解決までの時間を、比較可能な期間で比べる。1つの修正に複数コミットが含まれる場合もある。
+:::
 
+:::warning よくある落とし穴
 - **スターを採用や品質の指標とみなす。** アクティビティ、サポート、リリース、セキュリティの根拠も確認してください。
 - **すべてのリポジトリにすべてのグラフがあると想定する。** 可視性、プラン、権限、文書化された制限を確認してください。
 - **データがないことをアクティビティがゼロであると解釈する。** そのリポジトリでグラフを利用できるか確認してください。
 - **すべてのInsightsページを同じ機能とみなす。** 一般的なグラフと、組織向けのRepository Insightsを区別してください。
 - **期間や定義なしでメトリクスを使う。** 比較する前に対象範囲と日付の範囲を記録してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - トラフィック、コントリビューター、コミット、フォーク、ネットワークのデータを、それぞれが答えられる問いに対応付ける。
 - グラフの利用可否に関するリポジトリの可視性とプランの制約を理解する。
 - スターやアクティビティメトリクスが、プロジェクト品質の証明ではなく指標である理由を説明する。
 - 一般的なリポジトリグラフと組織向けのRepository Insightsを区別する。
+:::
 
 ## まとめ
 

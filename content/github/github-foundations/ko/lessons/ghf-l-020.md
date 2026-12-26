@@ -1,14 +1,39 @@
 ---
-exam: github-foundations
-lang: ko
 id: ghf-l-020
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-4.4
+lang: ko
 title: 개발 컨테이너로 Codespaces의 재현성 확보
 summary: 개발 컨테이너 구성을 사용하여 기여자가 Codespaces를 만들 때 도구 체인과 설정 단계가 일관되도록 하세요.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/codespaces/about-codespaces/what-are-codespaces
+  title: What are GitHub Codespaces? (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - A codespace is a development environment that's hosted in the cloud
+  - Each codespace you create is hosted by GitHub in a Docker container
+- url: https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration/introduction-to-dev-containers
+  title: Introduction to dev containers (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - the default dev container configuration is used
+  - If you don’t define a configuration in the repository then GitHub Codespaces uses a default configuration
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 제품 팀은 로컬 데이터베이스와 명령줄 테스트 모음을 사용하는 Node.js 기반 서비스를 지원합니다. 신입 직원은 첫날을 서로 다른 런타임과 누락된 도구를 해결하는 데 보냅니다. 저장소 소유자는 기여자가 프로젝트 요구 사항을 일관되게 포함하는 클라우드 환경에서 작업을 시작하기를 바랍니다.
+:::
 
 ## 알아야 할 내용
 
@@ -69,21 +94,78 @@ codespace가 시작되지 않으면 관련 없는 설정을 반복해서 변경�
 
 codespace가 성공적으로 시작되었다고 해서 프로덕션 배포 테스트가 완료된 것은 아닙니다. 컨테이너는 개발용입니다. 프로덕션과 권한, 서비스 엔드포인트, 데이터가 다를 수 있습니다. 배포 검증은 프로젝트의 실제 CI 및 릴리스 프로세스에서 수행하세요. 이렇게 구분하면 개발 환경에서 프로덕션 자격 증명을 안전하게 사용하거나 모든 운영 조건을 검증할 수 있다고 잘못 판단하는 일을 막을 수 있습니다.
 
-## 일반적인 실수
+### 작동 진단: 도구 누락과 적용되지 않은 구성을 구분하기
 
+신입 직원은 repository의 dev container 구성에서 Node.js environment와 프로젝트 도구를 지정했는데도 이미 실행 중인 codespace에는 이전 runtime이 남아 있다고 합니다. 선택된 구성과 설정 변경 후 container를 다시 빌드했는지 확인합니다. devcontainer.json을 편집해도 기존 environment가 그 자리에서 바뀌지는 않습니다. 구성이 요청된 도구가 없는 image나 Dockerfile을 가리키면 편집기 테마나 관련 없는 개인 설정보다 해당 참조와 build 출력을 살펴봅니다.
+
+setup 명령과 참조 image는 실행 가능한 공급망 입력으로 다룹니다. 검토하고 production 자격 증명은 피하며 깨끗한 codespace에서 구성을 테스트합니다. 시작에 성공했다고 해서 environment가 production과 일치하거나 배포를 검증하는 것은 아닙니다. build 및 release 검증은 CI에 맡깁니다.
+
+:::predict 증거: 필수 도구를 추가하도록 devcontainer.json을 갱신했지만 기존 codespace는 여전히 도구가 없다고 표시합니다. 파일은 의도한 구성을 가리키고 image도 존재합니다. Dockerfile을 바꾸기 전에 기여자는 무엇을 해야 합니까?
+기존 codespace를 다시 빌드해 갱신된 구성을 적용한 다음 선택된 구성을 확인합니다. 재빌드 후에도 도구가 없으면 참조 image나 setup 단계와 build 출력을 살펴봅니다. 다시 빌드하지 않은 environment를 새 구성 실패의 증거로 취급하지 마세요.
+:::
+
+```oca-lab
+{
+  "id": "ghf-020-rebuild-devcontainer",
+  "type": "branch",
+  "title": "dev container 변경을 안전하게 적용하기",
+  "prompt": "가상 온보딩 사례: 필수 runtime 도구를 추가하도록 repository의 devcontainer 구성을 변경했습니다. 기존 codespace는 여전히 도구가 없다고 표시하며 참조 image는 사용할 수 있습니다. 다음 확인 작업을 고르고 결과를 검증하세요.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Dockerfile을 변경하기 전에 신입 직원은 무엇을 해야 합니까?",
+      "choices": [
+        {
+          "label": "관련 없는 도구를 하나 더 추가하고 편집기를 다시 시작합니다.",
+          "verdict": "avoid",
+          "outcome": "편집기를 다시 시작해도 repository container 변경이 적용되지 않으며 도구 구성이 아직 테스트되지 않았습니다.",
+          "explain": "기존 environment가 commit된 구성을 적용했는지 확인합니다."
+        },
+        {
+          "label": "선택한 구성을 확인하고 기존 codespace를 다시 빌드합니다.",
+          "verdict": "best",
+          "outcome": "재빌드는 갱신된 구성을 실행 중인 codespace에 적용합니다.",
+          "explain": "구성 파일 편집은 기존 environment를 바꾸지 않습니다.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "재빌드가 완료되었습니다. 온보딩 issue를 닫기 전에 소유자는 어떤 증거를 모아야 합니까?",
+      "choices": [
+        {
+          "label": "시작 성공을 production과 codespace가 일치한다는 증거로 취급합니다.",
+          "verdict": "avoid",
+          "outcome": "codespace는 권한, 서비스, 데이터가 다를 수 있는 개발 environment입니다.",
+          "explain": "CI와 release 검증은 별도의 검사로 유지합니다."
+        },
+        {
+          "label": "재빌드된 environment에서 필수 도구를 사용할 수 있는지 확인하고 깨끗한 codespace에서 테스트합니다.",
+          "verdict": "best",
+          "outcome": "사용자 지정 container에 의존하지 않고 새 기여자를 위해 구성된 environment를 검증합니다.",
+          "explain": "도구가 계속 없으면 image와 setup 단계를 검토합니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 일반적인 실수
 - codespace가 로컬 컨테이너라고 가정합니다. codespace는 GitHub가 가상 머신에서 호스팅합니다.
 - 기본 이미지에 모든 프로젝트 종속 항목이 있다고 가정합니다. 저장소 구성에 공통 요구 사항을 지정하세요.
 - `devcontainer.json`를 편집한 뒤 이전 환경에서 계속 작업합니다. 구성을 변경한 후 다시 빌드하여 적용하세요.
 - 개인 테마와 별칭을 팀 공유 구성에 넣습니다. 개인 설정에는 dotfiles 또는 편집기 설정을 사용하세요.
 - 검토 없이 설치 스크립트를 추가합니다. 설정 구성을 실행 가능한 코드로 취급하고 출처와 영향을 검토하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - Codespaces를 클라우드에서 호스팅되는 개발 환경으로 설명합니다.
 - 저장소 개발 컨테이너 파일이 반복 가능한 프로젝트 설정을 제공한다는 점을 파악합니다.
 - 기본 구성이 있는 위치를 확인합니다: `.devcontainer/devcontainer.json`.
 - 공유 프로젝트 요구 사항과 개인 편집기 사용자 지정을 구분합니다.
 - 구성 변경 사항을 적용하려면 컨테이너를 다시 빌드해야 할 수 있음을 이해합니다.
+:::
 
 ## 요약
 

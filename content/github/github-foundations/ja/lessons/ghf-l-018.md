@@ -1,14 +1,42 @@
 ---
-exam: github-foundations
-lang: ja
 id: ghf-l-018
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-4.2
+lang: ja
 title: Copilotの支援、エージェント、モデル選択を区別する
 summary: コード候補、チャットモード、自律型エージェントのタスク、モデル選択を比較し、生成された変更に対する人間のレビューを維持します。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/using-github-copilot/copilot-chat/asking-github-copilot-questions-in-your-ide
+  title: Asking GitHub Copilot questions in your IDE
+  checked: '2026-12-13'
+  expect:
+  - give you code suggestions, explain code, generate unit tests
+- url: https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-agent-mode
+  title: Using agent mode in your IDE
+  checked: '2026-12-13'
+  expect:
+  - Give Copilot a task and let it work autonomously
+- url: https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/chat-with-copilot/change-the-chat-model
+  title: Changing the AI model for GitHub Copilot Chat
+  checked: '2026-12-13'
+  expect:
+  - Changing the AI model for GitHub Copilot Chat
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 開発チームは、顧客から報告された日付解析の不具合に対するパッチを準備しています。ある開発者は、既存の関数の説明とテスト候補を求め、その後、複数ファイルにまたがる変更の実装支援を必要としています。チームは複数のCopilotモデルも利用できるため、いつモデルを切り替えるか、生成された作業をどのようにレビューするかを判断しなければなりません。
+:::
 
 ## 知っておくべきこと
 
@@ -54,22 +82,26 @@ Copilotの出力は、提案された貢献として扱ってください。変�
 
 エージェントの作業が終わったら、差分を確認します。意図したファイルだけが変更されていること、テストが要件を反映していること、認証情報や無関係な生成ファイルが含まれていないことを確認してください。エージェントが実行した各コマンドをレビューし、信頼できるプロジェクト環境で標準のテストと静的解析のコマンドを再実行します。別の対応モデルが必要であれば、モデルセレクターで切り替えてレビューを繰り返します。テストスイートの合格は、テストしたケースについての証拠であり、全体的な正しさを保証するものではありません。
 
-## よくある落とし穴
+:::predict アシスタントは3つのファイルにまたがる変更を提案し、テストは成功したと報告している。1つのファイルでは依頼の範囲外のアクセスルールが変更された。マージ前にレビュー担当者は何をすべきか。
+差分全体を確認し、無関係な変更を削除するか、その理由を説明させ、最終リビジョンで関連テストを検証する。別のモデルを選んでも、このアクセス変更が pull request に含まれるべきかは判断できない。
+:::
 
+:::warning よくある落とし穴
 - もっともらしい提案を検証済みコードとして扱う。プロジェクト内で確認し、関連する検証を実行してください。
 - 曖昧な目標にAgentモードを使う。タスクをツールに任せる前に、範囲、期待する動作、境界を定めてください。
 - Planモードと実装を混同する。計画は手順を記述するものであり、レビューと実行は別の判断です。
 - モデル選択でアクセス権が変わると思い込む。モデル選択はリポジトリの権限や組織ポリシーに代わるものではありません。
 - エージェントの要約だけをレビューする。差分全体と、ワークスペースに影響したコマンドを調べてください。
 - ポリシーを確認せず、機密性の高いソースコードや顧客情報を共有する。承認されたクライアントとデータ取り扱い規則のみを使用してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 提案、説明、テスト、修正など、一般的なCopilotのコード支援を認識する。
 - Ask、Agent、Planモードをそれぞれの目的で区別する。
 - Agentモードが、ファイルを編集してコマンドを実行できる、ツールを使った自律的な作業であると理解する。
 - モデル選択が、クライアントとポリシーの制約を受ける、利用可能なチャットモデルからの選択であると理解する。
 - 開発プロセスで人間によるレビューとテストを維持する。
+:::
 
 ## まとめ
 

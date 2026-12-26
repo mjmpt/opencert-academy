@@ -1,14 +1,51 @@
 ---
-exam: github-foundations
-lang: ko
 id: ghf-l-029
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-6.4
+lang: ko
 title: 저장소 공개 범위와 중요한 브랜치 보호
 summary: 저장소 공개 범위 변경의 영향을 평가하고, 검토 요구 사항을 브랜치 보호 또는 규칙 집합과 결합합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories
+  title: About repositories
+  checked: '2026-12-13'
+  expect:
+  - Public repositories are accessible to everyone
+  - Private repositories are only accessible
+- url: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility
+  title: Setting repository visibility
+  checked: '2026-12-13'
+  expect:
+  - public forks
+  - automatically unpublished
+- url: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets
+  title: About rulesets
+  checked: '2026-12-13'
+  expect:
+  - all applicable rules are enforced
+  - most restrictive version
+- url: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches
+  title: About protected branches
+  checked: '2026-12-13'
+  expect:
+  - passing status checks
+  - linear commit history
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 의료 소프트웨어 팀은 오래된 테스트 픽스처가 포함된 저장소가 공개되어 있음을 발견합니다. 해당 픽스처는 내부용으로 사용하려던 것이었습니다. 또한 저장소의 기본 브랜치에 직접 푸시할 수 있어 검토자가 풀 리퀘스트 검사 결과에 의존할 수 없습니다. 팀은 한 가지 설정으로 두 문제가 모두 해결된다고 가정하지 않고 접근을 바로잡고 검토 절차를 마련해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -66,22 +103,73 @@ Review before save:
 | 저장소 규칙 집합 | 저장소 대상에 이름이 지정된 규칙 모음 적용 | 대상 선택, 적용 상태, 우회 목록, 기타 적용 가능한 규칙 |
 | 조직 규칙 집합 | 선택한 저장소 전반에 기준 적용 | 저장소 선택 및 저장소 수준 규칙과의 상호 작용 |
 
-## 흔히 발생하는 문제
+:::predict 증거: public repository에 내부 테스트 fixture가 들어 있고 `main`에 직접 push할 수 있습니다. 소유자는 fixture가 공개용이 아니라고 확인했습니다. 팀이 해결해야 할 두 가지 별도 제어는 무엇이며 공개 범위 변경만으로 해결할 수 없는 것은 무엇입니까?
+답변: 노출된 fixture를 사고 절차에 따라 처리하고 영향 검토 후 repository 공개 범위를 변경한 다음 pull request 및 필수 check 규칙으로 `main`을 보호합니다. 공개 범위 변경은 commit된 자격 증명을 폐기하거나 이미 얻은 사본을 지우지 못합니다.
+:::
 
+```oca-lab
+{
+  "id": "ghf-l-029-repository-boundary",
+  "type": "branch",
+  "title": "repository 노출 및 검토 제어 복구하기",
+  "prompt": "가상 repository 증거를 사용하여 대상 접근 제어와 branch 변경 제어를 구분하세요.",
+  "start": "exposure",
+  "nodes": {
+    "exposure": {
+      "prompt": "public repository에 내부 테스트 fixture가 있습니다. 소유자는 공개용이 아니었다고 확인합니다. 공개 범위 수정 전후에 무엇을 해야 합니까?",
+      "choices": [
+        {
+          "label": "repository를 즉시 private으로 바꾸고 fixture가 기본 페이지에서 보이지 않으므로 사고를 종료합니다.",
+          "verdict": "avoid",
+          "outcome": "fork, 복사된 데이터, 자격 증명, 연결 서비스가 검토되지 않은 채 남을 수 있습니다.",
+          "explain": "공개 범위를 변경하기 전에 영향 분석이 필요하며 이전 접근을 되돌리지는 못합니다."
+        },
+        {
+          "label": "사고 절차에 따라 증거를 보존하고 fixture 및 기록의 노출을 평가합니다. 그런 다음 소유자가 공개 범위를 변경하고 fork, 로그, Pages, 영향받은 자격 증명을 검토합니다.",
+          "verdict": "best",
+          "outcome": "팀은 사고의 과거 노출과 현재 대상 범위를 별도로 처리합니다.",
+          "explain": "공개 범위 변경은 향후 repository 접근을 제한하지만 과거 접근을 취소하거나 자격 증명을 폐기할 수 없습니다.",
+          "next": "branch-control"
+        }
+      ]
+    },
+    "branch-control": {
+      "prompt": "노출 대응 후에도 `main`은 직접 push를 허용하며 팀은 병합 전 CI 검증을 원합니다. 이 두 번째 문제에 맞는 제어는 무엇입니까?",
+      "choices": [
+        {
+          "label": "적용 가능한 branch protection rule 또는 ruleset을 추가해 pull request, 검토, 안정적인 CI check를 요구하고 차단 및 준수 변경을 모두 테스트합니다.",
+          "verdict": "best",
+          "outcome": "기본 branch에 명시적인 검토 및 검증 경로가 생깁니다.",
+          "explain": "branch 제어는 branch에 들어오는 변경을 관리하고 repository 공개 범위는 콘텐츠에 접근할 수 있는 대상을 관리합니다."
+        },
+        {
+          "label": "branch는 열어 두고 repository만 private으로 바꾸면 안전하지 않은 직접 push를 막을 수 있습니다.",
+          "verdict": "avoid",
+          "outcome": "권한 있는 작성자는 여전히 의도된 검토 조건 없이 push할 수 있습니다.",
+          "explain": "공개 범위와 branch 보호는 서로 다른 문제를 해결합니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔히 발생하는 문제
 - **비공개 설정으로 공개 노출을 되돌릴 수 있다고 여기는 경우.** 자격 증명을 교체하고 복사본, 포크, 로그, 사고 대응 의무를 별도로 평가하세요.
 - **Pages 또는 DNS를 확인하지 않고 공개 범위를 변경하는 경우.** 변경 전에 게시된 사이트와 사용자 지정 도메인을 검토하세요.
 - **공개 포크도 원본과 함께 비공개가 된다고 가정하는 경우.** 기존 공개 포크는 계속 공개되며 새 네트워크로 분리됩니다.
 - **`main`와 일치하지 않는 패턴으로 해당 브랜치를 보호하는 경우.** 실제 사용하는 정확한 브랜치 이름에 패턴을 적용해 확인하세요.
 - **적용 가능한 여러 규칙 집합 중 하나만 살펴보는 경우.** 요구 사항이 합산되므로 모든 활성 규칙과 브랜치 보호를 함께 평가하세요.
 - **결과를 보고하지 않는 상태 검사를 요구하는 경우.** 적용 전에 테스트 풀 리퀘스트에서 검사 이름이 표시되는지 확인하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 공개, 비공개, 엔터프라이즈 내부 저장소 공개 범위를 설명합니다.
 - 어느 방향으로든 공개 범위를 변경할 때의 운영상 결과를 파악합니다.
 - 주어진 작업 흐름에 맞는 검토, 검사, 선형 기록, 서명된 커밋 등의 브랜치 요구 사항을 선택합니다.
 - 적용 가능한 브랜치 보호 규칙 하나와 여러 겹으로 적용되는 규칙 집합을 구별합니다.
 - 보호된 브랜치를 대상으로 하는 모든 규칙의 결합된 효과를 평가합니다.
+:::
 
 ## 요약
 
