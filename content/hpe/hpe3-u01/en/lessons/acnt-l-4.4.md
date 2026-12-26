@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 An exam style lab gives a switch table with four entries and asks where six different frames will exit. The trainee who guesses fails half the questions, while the trainee who runs the three outcome rules answers instantly. The same rules explain real behaviour when a server moves ports during maintenance and traffic briefly floods before relearning.
+:::
 
 ## What you need to know
 
@@ -75,20 +75,31 @@ Simulating in order answers every variant of the question family. Notice frame 3
 
 Learn first, then decide. The table state at frame arrival time determines the outcome.
 
-## Common pitfalls
+### Frame sequence from a relocated server
+During a maintenance window, a file server moves from switch port 8 to port 21 in VLAN 60. The switch table initially lists its MAC on port 8. A client sends a frame to that MAC before the server has transmitted from its new connection. The switch forwards toward port 8 because the destination is known there; it does not infer a move from a destination address. Staff see a brief timeout and conclude the switch failed to learn. A second engineer expects immediate flooding because the cable moved. Both explanations omit learning direction.
 
+A switch learns source addresses from frames that arrive. A frame sourced by the server on port 21 updates the table to port 21. Until that occurs, the old entry may remain and traffic may continue toward the old port. If the entry ages out first, client frames to the server become unknown unicast and flood within VLAN 60, excluding the ingress port. The server reply then teaches the new location. Broadcast traffic is flooded by design, while known unicast is sent only to its learned port. A destination lookup alone does not teach a switch where the destination lives.
+
+The team checks the table with timestamps and confirms the server sent no frame after reconnection because its NIC was disabled during the move. Enabling the interface generates a source frame; the entry changes to port 21 and subsequent file requests succeed. Clearing the whole table would have caused unnecessary flooding for every silent device in that VLAN. The narrow fix was to restore the server link and verify source learning. A packet capture at the client and a table snapshot before and after the move provide useful evidence. If the MAC instead appears on alternating ports while the link is stable, investigate a loop or duplicate attachment. If it is absent everywhere, check whether the endpoint emitted traffic and whether the correct VLAN is in use.
+
+:::warning Common pitfalls
 - Guessing outcomes without simulating learning from earlier frames in the sequence.
 - Treating initial flooding to a new host as a switch fault.
 - Forgetting to filter frames addressed to a station on the ingress port.
 - Assuming entries are permanent instead of aged and relearned.
 - Confusing flooding with broadcasting only, when unknown unicast also floods.
+:::
 
-## Exam focus
+:::predict A server moves from port 8 to port 21, but the switch still lists its MAC on port 8; the server NIC has remained disabled and has sent no frame since the move. What evidence-based action will update the table?
+Restore the server interface through the approved maintenance procedure and verify a source frame arrives on port 21. The switch learns location from source MAC addresses, so moving a cable alone does not update the entry. Then confirm the table maps the MAC to port 21 and test a client session.
+:::
 
+:::exam-lens Exam focus
 - Run the learn then lookup forwarding algorithm.
 - Predict outcomes for known, unknown, broadcast and same port frames.
 - Simulate table updates across a frame sequence.
 - Explain brief flooding after moves and ageing.
+:::
 
 ## Summary
 

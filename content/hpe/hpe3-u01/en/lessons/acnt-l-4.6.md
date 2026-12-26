@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A caretaker plugs both ends of a spare patch cable into the same access switch to tidy a cupboard, and within a minute the whole floor loses network service. Frames loop endlessly, MAC tables flap, and broadcasts multiply. The fix takes seconds once the cause is named: layer 2 has no TTL, loops amplify traffic without limit, and spanning tree exists precisely to block redundant paths until a failure needs them.
+:::
 
 ## What you need to know
 
@@ -78,20 +78,73 @@ Removing one cable ended the storm, which confirms the diagnosis retroactively. 
 
 No TTL plus flooding equals storm risk. Spanning tree is the topological answer, storm control the seatbelt.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "hpe-u01-46-loop-recovery",
+  "type": "branch",
+  "title": "Isolate and verify a loop",
+  "start": "initial",
+  "nodes": {
+    "initial": {
+      "prompt": "A closet change added a redundant uplink. Broadcast traffic rose, and a client MAC moved between uplinks. What is the safest first response?",
+      "choices": [
+        {
+          "label": "Disable spanning tree so both uplinks forward.",
+          "verdict": "avoid",
+          "outcome": "Both uplinks may circulate the same frames.",
+          "explain": "Removing loop protection can turn instability into a sustained storm."
+        },
+        {
+          "label": "Check spanning tree roles, restore one known path, and verify stable MAC learning.",
+          "next": "followup",
+          "verdict": "best",
+          "outcome": "The broadcast surge subsides on the known path.",
+          "explain": "The loop hypothesis fits both storm and MAC movement evidence. A controlled topology change preserves a clear recovery path."
+        }
+      ]
+    },
+    "followup": {
+      "prompt": "The storm has stopped with one uplink isolated. The ticket requires redundant service. What evidence is still missing?",
+      "choices": [
+        {
+          "label": "Confirm intended root and port roles, then test documented failover.",
+          "verdict": "best",
+          "outcome": "You can demonstrate controlled failover.",
+          "explain": "Stable forwarding plus expected roles shows redundancy is available without keeping a loop active."
+        },
+        {
+          "label": "Leave the second link disconnected and close the ticket.",
+          "verdict": "avoid",
+          "outcome": "The closet still lacks tested redundancy.",
+          "explain": "That restores service but leaves intended resilience unverified."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative network administration exercise. OpenCert Academy is not affiliated with any network equipment vendor."
+}
+```
 
+When documenting recovery, include the before and after port roles, the selected root, the physical links retained, and a timestamp for the MAC table check. This gives the next shift a way to distinguish a stable redundant design from a temporary reduction in traffic. If users still report a single application failure after broadcast levels normalize, reopen that symptom as a separate service or policy investigation. A storm can obscure other faults, so resolving the loop does not automatically explain every ticket raised during the outage.
+
+:::predict After the uplink change, broadcasts rise sharply and a client MAC alternates between both uplink ports. Which cause best fits these two observations?
+A layer 2 forwarding loop is the leading cause. Inspect spanning tree and the changed topology, restore one controlled path, and verify stable MAC learning and broadcast levels.
+:::
+
+:::warning Common pitfalls
 - Patching a spare cable between live ports without loop control.
 - Rebooting the core during a storm instead of removing the loop source.
 - Treating a blocked redundant port as a fault to be unblocked manually.
 - Placing the spanning tree root at an edge switch by accident.
 - Expecting IP style TTL behaviour from Ethernet frames.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain why layer 2 loops storm without a TTL.
 - Describe root election and blocked redundant ports.
 - Read loop evidence in MAC flapping and broadcast counters.
 - State recovery order: remove the source, verify the tree.
+:::
 
 ## Summary
 

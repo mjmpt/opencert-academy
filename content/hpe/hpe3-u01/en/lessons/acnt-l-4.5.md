@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A school shares one pair of switches between staff laptops, student devices, office printers and a guest WiFi network. Without VLANs, every broadcast reaches every device and guests could browse the staff file share. The design answer is logical segmentation on shared hardware. Building it well means choosing VLAN IDs, access and trunk assignments, and a gateway plan that keeps each group in its own broadcast domain.
+:::
 
 ## What you need to know
 
@@ -81,20 +81,31 @@ The plan separates broadcast domains while sharing two switches and one trunk pa
 
 VLAN, subnet and gateway form one aligned triple. Check all three before blaming hardware.
 
-## Common pitfalls
 
+## Field evidence and fault isolation
+
+On a Tuesday change, the help desk moves a printer from port 18 to port 22. The printer receives an address from the student subnet, while its old reservation belongs to the printer subnet. A tempting explanation is a DHCP outage because the address is unexpected. The evidence separates the causes: a laptop still on port 18 receives the staff scope, the trunk status is unchanged, and the printer's MAC appears in the student VLAN's forwarding table on port 22. The port assignment is the direct cause. Correct the access VLAN after checking the approved port map, then renew the lease and verify the address, mask, gateway, and switch VLAN membership together. A scope change by itself would hide the mismatch rather than repair the boundary.
+
+A second ticket reports that staff cannot reach a printer in another building after a switch replacement. Both endpoint addresses are correct and each can reach its local gateway. The trunk between buildings is up, but the allowed VLAN list on one side omits the printer VLAN. This differs from a missing gateway: local first-hop tests pass, while the required VLAN identity never traverses the link. Verify the VLAN exists at both ends, confirm that it is permitted on every trunk in the path, and check the printer access port. If all VLAN carriage checks pass but cross-subnet traffic still fails, move to the layer 3 gateway and policy. This sequence keeps a layer 2 transport fault from being misdiagnosed as an IP addressing problem.
+
+:::predict A printer moved from port 18 to port 22 receives a student-scope address; a staff laptop on port 18 still gets the staff scope, trunks are unchanged, and the printer MAC is learned in the student VLAN. Which fault best fits this evidence?
+The printer port is assigned to the wrong access VLAN. Verify the approved port map, correct that membership, renew the lease, and check the full address, mask, and gateway.
+:::
+
+:::warning Common pitfalls
 - Assuming two VLANs on one switch can talk at layer 2 without routing.
 - Forgetting the trunk must allow the VLAN on both ends.
 - Creating subnets but no gateway plan for inter VLAN traffic.
 - Letting the native VLAN mismatch quietly merge untagged traffic.
 - Putting guests and staff in one VLAN and hoping policy alone separates them.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define a VLAN as a broadcast domain boundary.
 - Distinguish access ports from 802.1Q trunk ports.
 - Align VLAN IDs with subnets and gateways.
 - Diagnose wrong membership, trunk and native VLAN faults.
+:::
 
 ## Summary
 

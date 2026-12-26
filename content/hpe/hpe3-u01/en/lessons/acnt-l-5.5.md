@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A university enables IPv6 in one lab and students report oddities at once: addresses have four times the groups of IPv4, two addresses seem to belong to each interface, and pinging the gateway uses a link local address. The technician explains the design in one sitting: 128 bit groups, global and link local addresses side by side, and autoconfiguration replacing manual setup for most hosts.
+:::
 
 ## What you need to know
 
@@ -78,20 +78,26 @@ Compression changed nothing about the address, only its typing length, which the
 
 Classify by prefix first, then by scope. Valid notation always expands to eight groups.
 
-## Common pitfalls
+Use the address scope as evidence. A link-local address supports communication on its directly attached link, including neighbor discovery and router interaction. It does not establish that the host received a usable global prefix or a default route. Check whether advertisements arrive, whether the host has completed duplicate address detection, and whether the expected prefix appears in its address list. If those items are correct but a remote destination fails, inspect route selection and policy. Do not disable Neighbor Discovery to test a problem that may be limited to DNS or upstream routing. IPv6 uses multicast for local discovery, so the absence of an IPv4-style broadcast is expected.
 
+:::predict An IPv6 host pings its router at fe80::1 on the local interface but has only a link-local address and no default route. What should the technician inspect next?
+Inspect Router Advertisements, the advertised prefix and flags, and host address configuration. A link-local ping proves first-hop communication only, not a global address or routed path.
+:::
+
+:::warning Common pitfalls
 - Using a link local address as an internet destination.
 - Writing :: twice in one address or leaving a group longer than four hex digits.
 - Searching for an IPv6 broadcast address that does not exist.
 - Assigning LAN prefixes other than /64 where SLAAC is expected.
 - Confusing unique local fc00::/7 with globally routable space.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compress and expand IPv6 notation by the three rules.
 - Classify global, link local, unique local and multicast ranges.
 - Explain SLAAC and the Router Advertisement role.
 - Contrast Neighbor Discovery with ARP and note no broadcast.
+:::
 
 ## Summary
 

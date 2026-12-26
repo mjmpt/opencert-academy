@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A help desk ticket says a laptop can ping the database server yet the application times out before login. The packet capture shows a single SYN leaving the laptop and no reply at all. The technician recognises the pattern immediately: if step one of the TCP handshake gets no answer, no session exists, and the fault sits with reachability of the port, a firewall rule, or the service itself, not with the application login code.
+:::
 
 ## What you need to know
 
@@ -74,20 +74,34 @@ Annotating X and Y takes ten seconds on paper and removes all doubt about acknow
 
 SYN consumes one sequence number. That single fact generates every acknowledgement value in the table.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Expecting data before the third segment completes the handshake.
 - Reading a missing SYN ACK as an application fault instead of a reachability or port fault.
 - Confusing an RST refusal with a silent timeout on a blocked port.
 - Forgetting that each direction carries its own sequence space.
 - Treating UDP as if it also performs a three way handshake.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Order the SYN, SYN ACK and ACK segments with flags and values.
 - Compute acknowledgement numbers from initial sequence values.
 - Read failure patterns from which segment is missing or refused.
 - Contrast TCP connection setup with connectionless UDP.
+:::
+
+### Case review: distinguish silence, refusal, and a completed open
+
+A service desk ticket says a workstation cannot open a database session, but name resolution and a ping to the database host succeed. The capture shows three connection attempts at regular intervals. Each attempt contains a SYN from the workstation to the expected server address and port, with no SYN ACK or RST returning. That is silence, not a refusal. A reachable host that has no listener often returns a reset, while a firewall or an unavailable return path may silently discard traffic. Ping success proves only that an ICMP exchange succeeded under the current policy. It does not prove that the database TCP port is reachable.
+
+The competing explanations should be tested with low-impact, authorized checks. Confirm the configured destination address and port against the service owner’s record. Ask the server administrator to verify the service state and listening socket from the host. Review the approved firewall rule and its counters for the client subnet, destination, and port. Compare a working client from the same VLAN and a known-good client from another permitted segment. If the server is listening and the firewall counter shows denied connection attempts from the affected subnet, policy scope is the likely cause. If the server has no listener and local service status shows stopped, a host-side service issue is stronger. This evidence is more useful than repeatedly restarting the client application.
+
+If the capture instead shows SYN followed by RST, the host or an intervening device actively rejected the attempt. Confirm which device generated the reset by checking TTL, interface captures, and server logs; a reset alone does not identify its source with certainty. If SYN, SYN ACK, and the final ACK all appear, the transport connection opened. A later login error then belongs to a higher stage such as credentials, application policy, or data exchange. Keep the stages separate so a working handshake is not misreported as a successful application transaction.
+
+Sequence values provide a consistency check. If the client sends SYN with initial sequence X, the server’s SYN ACK acknowledges X plus one and carries its own initial sequence Y. The client’s final ACK acknowledges Y plus one. SYN consumes a sequence number even though it carries no application byte. These values help identify missing or unexpected segments, but they do not reveal why a segment was lost. Use them with timestamps, direction, interface location, and device logs. UDP offers no comparable opening handshake, so a missing UDP response must be analyzed through the application protocol and path evidence rather than by expecting SYN flags.
+
+:::predict A client sends repeated SYN segments to a server, receives no reply, and can ping that host. Has TCP opened, and what should be checked next?
+TCP has not opened because the SYN ACK and final ACK are absent. Verify the destination port, server listener state, and relevant firewall counters with the service and network administrators.
+:::
 
 ## Summary
 

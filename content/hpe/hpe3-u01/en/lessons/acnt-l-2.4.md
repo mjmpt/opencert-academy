@@ -33,9 +33,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A new technician inherits a small office and a capture file full of unfamiliar protocol names. The senior asks for a one line job description for each protocol in the capture and the layer where it works. Without that map, every later troubleshooting step is guesswork. The technician builds the map protocol by protocol, from the Ethernet frame on the wire up to the HTTP request the user actually cares about.
+:::
 
 ## What you need to know
 
@@ -87,20 +87,31 @@ With the map written, the capture stops being noise. A row of ARP frames explain
 
 Carrier, address, transport and service form the four placement tests. Answer all four and the layer is rarely in doubt.
 
-## Common pitfalls
+### Ticket evidence: separate name, path, and transport failures
+A help desk ticket says a workstation can open a web portal by numeric address, but the normal name fails. A packet capture shows DNS queries leaving on UDP port 53 with no response, while an HTTPS connection to the numeric address completes over TCP port 443. The first tempting explanation is that the web service is down. The completed TCP session contradicts that claim. The second is that the switch is dropping frames. The capture shows the host exchanging frames with its gateway, and the same host reaches the destination address. The remaining evidence points to name resolution, an application service carried over UDP, rather than Ethernet, IP reachability, or TCP setup.
 
+A single user report can cross several layers. The browser asks for a name through DNS. DNS returns an address. IP routes packets toward it. TCP establishes a reliable byte stream for HTTPS, and Ethernet carries each next-hop frame. A failure at one stage can make a page unavailable while leaving other stages healthy. A technician should record which stage has direct evidence, then test the next boundary. A successful ping to a numeric address alone does not prove HTTPS works. A successful TCP handshake does not prove the server returned a useful HTTP response. Layer labels help narrow the question; they do not replace checking the application result.
+
+For this ticket, compare a query to the configured resolver with a query to an approved working resolver only where policy permits. Check the client DNS setting and resolver logs. Keep the successful numeric-address test as evidence that the route and TCP service are available. Do not change VLAN membership or replace a switch based on a name lookup symptom. The repair belongs at the service that failed to answer DNS, and should preserve the independently verified path and web service.
+
+:::warning Common pitfalls
 - Placing LLDP at layer 7 because it sounds like management software.
 - Describing ARP as a routing protocol instead of a local address resolver.
 - Assigning reliable delivery to UDP because a service feels important.
 - Forgetting ICMP carries errors and diagnostics, not user data streams.
 - Naming a protocol without its layer, transport or port context.
+:::
 
-## Exam focus
+:::predict A laptop reaches a web server by numeric address, completes TCP on port 443, but cannot resolve the service name; the capture shows unanswered DNS queries to its configured resolver. Which layer 7 service should the administrator investigate first?
+Investigate DNS resolution at the configured resolver and verify the requested name and record. The working numeric-address route and completed HTTPS TCP session show that Ethernet forwarding, IP reachability, and TCP setup are available for this test. They do not prove the web application response, but the observed failed step is name resolution.
+:::
 
+:::exam-lens Exam focus
 - Place Ethernet, WiFi, IP, ICMP, ARP, TCP and UDP by layer.
 - Match each application protocol to its transport and well known port.
 - Use frames, addresses, ports and services as placement clues.
 - Explain TCP reliability versus UDP speed trade offs.
+:::
 
 ## Summary
 

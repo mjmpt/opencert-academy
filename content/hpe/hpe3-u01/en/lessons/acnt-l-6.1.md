@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A college refresh replaces access points bought a decade ago, and the tender lists three generations side by side with confusing names: WiFi 5, WiFi 6 and WiFi 7 hardware at three prices. The committee asks what each generation actually buys beyond marketing numbers. The technician answers with bands, channel widths and multi user features, then maps each generation to the college device mix that will use it.
+:::
 
 ## What you need to know
 
@@ -81,20 +81,26 @@ The committee stops comparing headline gigabit figures, which no classroom will 
 
 Name to amendment to feature is the recall chain. Peak rates are marketing context, not design truth.
 
-## Common pitfalls
+Keep the generation mapping separate from the sales name. 802.11ac is WiFi 5, 802.11ax is WiFi 6, and 802.11be is WiFi 7. The access point does not upgrade a client radio’s supported amendments. A WiFi 7 AP can still serve older compatible clients, but they use only features both sides support. In a crowded room, scheduling efficiency can matter more than a single client’s maximum rate. Compare measurements by device class and location, then check channel utilization and signal quality before widening channels. This evidence supports a capacity decision tied to the fleet instead of assuming every device benefits from the newest radio.
 
+:::predict A WiFi 7 access point serves mostly WiFi 5 laptops and some WiFi 6 tablets. Tablets improve in a crowded hall, but the older laptops cannot use 6 GHz. What explains the difference?
+Client capability and airtime efficiency explain it. WiFi 5 clients cannot use 6 GHz, while WiFi 6 clients can use ax features such as OFDMA in a dense cell.
+:::
+
+:::warning Common pitfalls
 - Confusing WiFi 6E with a separate amendment instead of ax in 6 GHz.
 - Buying 6 GHz hardware for a fleet with no 6 GHz clients.
 - Quoting peak PHY rates as expected classroom throughput.
 - Forgetting backward compatibility mixes old clients into new cells.
 - Matching OFDMA to ac or multi link operation to ax.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Map WiFi generations to 802.11 amendments.
 - Name the band and channel advances per generation.
 - Attribute OFDMA, MU-MIMO and multi link operation correctly.
 - Judge hardware by the client fleet that must use it.
+:::
 
 ## Summary
 

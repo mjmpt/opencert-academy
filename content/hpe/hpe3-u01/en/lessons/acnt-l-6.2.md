@@ -21,9 +21,14 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A warehouse WiFi survey shows strong signal at the scanner but terrible throughput, and the spectrum view reveals three neighbouring networks sharing the same channel through thin walls. Signal bars look perfect while applications stall. The technician must explain propagation losses, channel reuse and interference types before the redesign can move a single access point.
+:::
+
+:::predict RF review prompt: At position A, signal is −52 dBm, throughput is poor, channel utilisation is 85 percent, and three audible networks use channel 6. Which fault best fits the evidence?
+Co-channel contention is the leading explanation. Strong signal confirms coverage, while shared airtime and high utilisation explain poor throughput.
+:::
+
 
 ## What you need to know
 
@@ -77,20 +82,23 @@ Moving APs by metres and lowering power fixed what signal strength could not. Sc
 
 Channel relationship names the interference family. Remedies follow the family, not the signal meter.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Trusting signal strength alone while channel utilisation sits at 85 percent.
 - Placing neighbouring APs on overlapping adjacent channels with wide widths.
 - Raising transmit power to fix coverage, worsening co-channel interference everywhere.
 - Surveying an empty building and missing body absorption at peak occupancy.
 - Forgetting non-WiFi sources such as ovens and cameras in 2.4 GHz.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain distance loss, absorption and multipath in indoor propagation.
 - Count non overlapping channels and plan reuse with power.
 - Distinguish CCI, ACI and non-WiFi interference by symptoms.
 - Read survey data as signal, interference and density together.
+:::
+
+### Evidence review: warehouse channel contention
+The warehouse ticket includes four independent observations: −52 dBm at the scanner, 85 percent channel utilisation, repeated retries, and three audible networks on channel 6. A weak signal explanation conflicts with the strong received level. A faulty scanner remains possible, but the retries occur across multiple devices and align with the busy channel measurement. A throughput test at a quiet time would help separate contention from a persistent client defect. The remediation should be tested at the same busy location and time. If utilisation falls and retries drop while signal remains similar, the channel plan was the useful change. Raising power alone would enlarge the contention area and would not create additional airtime. Record before and after readings so the change can be reviewed against user impact.
 
 ## Summary
 

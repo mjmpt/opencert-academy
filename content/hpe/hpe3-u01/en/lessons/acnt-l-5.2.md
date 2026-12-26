@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 An employee can open the office share and ping the printer, yet every internet site times out. The IP address looks correct and the subnet mask matches the wall chart. The missing line in the host configuration is the default gateway, empty since a manual setup skipped it. Without a gateway, the laptop knows only its own subnet exists, and the entire internet is effectively unreachable.
+:::
 
 ## What you need to know
 
@@ -78,20 +78,73 @@ Setting one field repaired internet access for that laptop, because every other 
 
 Mask comparison decides the row. The gateway must sit inside the host subnet for the second row to work.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "hpe-u01-52-gateway-check",
+  "type": "branch",
+  "title": "Trace the default gateway",
+  "start": "initial",
+  "nodes": {
+    "initial": {
+      "prompt": "A laptop is 192.168.40.27/24 with gateway 192.168.41.1. It reaches 192.168.40.12 but not remote IP 10.20.8.15. What should be checked first?",
+      "choices": [
+        {
+          "label": "Correct the gateway to an approved on-link address, then test the first hop.",
+          "next": "followup",
+          "verdict": "best",
+          "outcome": "The laptop can resolve its first hop locally.",
+          "explain": "The gateway is outside the host /24, while local delivery works. Repair the endpoint first."
+        },
+        {
+          "label": "Change the remote router route.",
+          "verdict": "avoid",
+          "outcome": "The laptop still has no usable first hop.",
+          "explain": "This skips the endpoint first-hop fault."
+        }
+      ]
+    },
+    "followup": {
+      "prompt": "After correcting the gateway, numeric IP reachability succeeds but the service name fails. What is the next check?",
+      "choices": [
+        {
+          "label": "Revert the gateway change and replace the adapter.",
+          "verdict": "avoid",
+          "outcome": "Previously working remote connectivity is lost.",
+          "explain": "The gateway and numeric tests pass, so rollback contradicts the evidence."
+        },
+        {
+          "label": "Check DNS because numeric IP reachability now succeeds.",
+          "verdict": "best",
+          "outcome": "You can isolate a missing or incorrect DNS answer.",
+          "explain": "The evidence now isolates name resolution from IP forwarding."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative network administration exercise. OpenCert Academy is not affiliated with any network equipment vendor."
+}
+```
 
+The host uses its mask to decide whether a destination is local. For 192.168.40.12, it resolves the destination directly on the link. For 10.20.8.15, it selects the gateway and must resolve that gateway address to a local hardware address. The configured 192.168.41.1 does not belong to the laptop’s /24. This evidence is more specific than the user report that “the internet is down.” Once the first hop works, test a numeric remote address, then test a name. If the gateway responds but only one remote subnet fails, investigate routing or policy beyond the endpoint.
+
+:::predict A laptop is 192.168.40.27/24 with gateway 192.168.41.1. It reaches 192.168.40.12 but not numeric destination 10.20.8.15. What should be corrected first?
+Correct the gateway to the approved on-link address in the laptop subnet, then verify neighbor resolution and remote reachability. The current gateway is outside 192.168.40.0/24.
+:::
+
+:::warning Common pitfalls
 - Leaving the gateway field blank during manual address setup.
 - Copying a gateway IP from another subnet into the host triple.
 - Blaming DNS when remote ping by number also fails.
 - Using a mask that misclassifies near neighbour subnets as local.
 - Assuming one gateway address can serve every VLAN subnet.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Decide on link versus off link using mask arithmetic.
 - State the gateway role and its usual plan position.
 - Diagnose blank, wrong subnet and dead gateway patterns.
 - Audit address, mask and gateway as one triple.
+:::
 
 ## Summary
 

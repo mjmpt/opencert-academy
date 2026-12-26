@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 After a desk move, a PC cannot reach the printer that worked yesterday, although the link light is on. The MAC table on the access switch still points the printer address at the old port, while the PC ARP cache holds a stale entry built before the move. Two small tables, one on the switch and one on the host, explain a fault that looks physical but is really about learned addresses going stale.
+:::
 
 ## What you need to know
 
@@ -82,20 +82,31 @@ The gateway worked throughout, which cleared routing and the uplink. The printer
 
 Two stage resolution: host converts IP to MAC, switch converts MAC to port. Faults can hide in either stage.
 
-## Common pitfalls
+### Two caches, two different claims
+A warehouse handheld can reach its gateway but not a label printer after an address reservation change. The host ARP table maps printer IP to MAC P-old. On the access switch, P-old is absent, while P-new is learned on the printer port in the correct VLAN. One technician suspects the switch has forgotten the printer. Another suspects an IP conflict. The switch evidence shows the new physical address is arriving on the expected port. The host cache still claims the printer IP belongs to the old address, so stale ARP is the leading explanation. An IP conflict remains possible if another device is answering, but there is no second MAC reply in the capture.
 
+The two tables answer different questions. ARP maps a local IPv4 address to a MAC address. The switch forwarding table maps a source MAC plus VLAN to an outgoing port. Neither table alone proves end-to-end application health. For an off-subnet destination, the host resolves the gateway IP to the gateway MAC, then sends the IP packet toward that next hop. It does not ARP for a distant printer address. This is why a correct route can still fail if local gateway mapping or VLAN forwarding is wrong.
+
+The technician records old and new mappings, clears the stale host entry using the supported endpoint procedure, and triggers a new request. The reply maps printer IP to P-new. A switch lookup now shows P-new on the expected port, and a print test succeeds. If the host received replies from both P-old and P-new, the next investigation would focus on duplicate IP ownership or intentional failover, not repeated cache clearing. For IPv6, Neighbor Discovery provides neighbor mapping and reachability state rather than ARP. Capture request and response, check VLAN, and compare the host cache with the switch table. Preserve timestamps because dynamic entries can age or change during the test.
+
+:::warning Common pitfalls
 - Blaming routing when the ARP cache or MAC table holds the stale entry.
 - Expecting ARP to resolve addresses on remote subnets instead of via the gateway MAC.
 - Forgetting that unknown MAC entries cause flooding, not drops.
 - Ignoring VLAN in MAC table rows while checking ports.
 - Replacing a moved printer before checking what the switch learned.
+:::
 
-## Exam focus
+:::predict A handheld cannot reach a printer. Its ARP cache maps the printer IP to P-old, while the switch learns P-new on the correct printer port and a capture shows only P-new replying to fresh ARP requests. Which cache should be refreshed first?
+Refresh the handheld ARP cache using the supported endpoint procedure, then confirm a fresh reply maps the printer IP to P-new. The switch already learns the new source MAC on the correct port. Clearing or rebuilding the switch table would not correct the host stale IP-to-MAC mapping.
+:::
 
+:::exam-lens Exam focus
 - Explain MAC learning, ageing and table based forwarding.
 - Walk the ARP request and reply exchange on a link.
 - Contrast IPv4 ARP with IPv6 Neighbor Discovery.
 - Use both tables to isolate stale entry faults.
+:::
 
 ## Summary
 

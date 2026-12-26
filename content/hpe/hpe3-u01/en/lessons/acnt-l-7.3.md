@@ -29,9 +29,14 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A multi site services firm replaces bicycle shed WiFi management with one subscription platform. Branch APs phone home to the cloud, headquarters sees every site on one map, and a technician in another country pushes a WLAN change to a branch without a site visit. The operations manager asks what the platform actually does day to day, beyond drawing a pretty map.
+:::
+
+:::predict Central management prompt: APs at one branch still forward client traffic, but the console shows stale status after the site WAN failed. What is the best interpretation?
+Local forwarding can continue while cloud telemetry and management are unavailable. Restore and verify management reachability before treating stale status as a radio failure.
+:::
+
 
 ## What you need to know
 
@@ -82,20 +87,48 @@ The first branch needed no headquarters visit after equipment arrival, because c
 
 Management centralises; forwarding stays local. That split is the defining Central concept for this exam level.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Describing user traffic as flowing through the cloud platform.
 - Forgetting sites need internet reachability for management check in.
 - Skipping site assignment, leaving devices claimed but unlocated.
 - Promising instant control during a total WAN outage.
 - Ignoring licensing and subscription entitlements in design answers.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - State what a cloud management platform centralises.
 - Use lifecycle verbs: claim, assign, group, push, verify.
 - Separate management reachability from local user forwarding.
 - Name benefits and preconditions in balanced answers.
+:::
+
+### Evidence review: stale cloud status
+At a branch, clients continue printing and reaching internal services after the WAN circuit drops. The cloud console last received telemetry 18 minutes earlier, while local switch counters continue to advance. A radio failure is one possible explanation for reports from a few users, but it does not explain the timestamp gap across every managed device. The immediate evidence points to lost management reachability, while local forwarding remains available. Check the site circuit and documented outbound path, then wait for a fresh check-in and compare device status with local observations. Do not make a cloud configuration change based on stale telemetry as if it were current. Once the management path returns, verify that the intended configuration is present and review queued changes before any further rollout. The recovery record should distinguish user service continuity from management visibility.
+
+```oca-lab
+{
+  "id": "hpe-u01-73-cloud-stale-status-branch",
+  "type": "branch",
+  "title": "Separate local service from cloud visibility",
+  "start": "observe",
+  "nodes": {
+    "observe": {
+      "prompt": "Branch clients still reach local services after WAN loss. Cloud telemetry is 18 minutes old across the site. Which interpretation best fits?",
+      "choices": [
+        {"label": "Treat the stale cloud status as proof that every AP radio has failed.", "verdict": "avoid", "outcome": "The conclusion ignores continued local service and shared telemetry age.", "explain": "A site-wide stale timestamp during WAN loss points first to management reachability, not simultaneous radio failure."},
+        {"label": "Record local forwarding as available and investigate the site management path separately.", "next": "recover", "verdict": "best", "outcome": "The two service states are kept distinct.", "explain": "Local client forwarding can continue while cloud management and telemetry are unavailable."}
+      ]
+    },
+    "recover": {
+      "prompt": "The WAN path has returned and devices are checking in. What is the safe verification step?",
+      "choices": [
+        {"label": "Confirm fresh device status and intended configuration, then review queued changes before rollout.", "verdict": "best", "outcome": "Current state is established before further administration.", "explain": "Fresh telemetry and configuration review restore a reliable management view after the outage."},
+        {"label": "Immediately push a new configuration because the old status was stale.", "verdict": "avoid", "outcome": "A new change could compound an unreviewed recovery state.", "explain": "Stale status alone does not establish a configuration defect. Verify current state first."}
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

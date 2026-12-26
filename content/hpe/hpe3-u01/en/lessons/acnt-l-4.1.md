@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 An office complains that file transfers crawl whenever many staff work at once, and the old hub based segments show constant collisions on the monitoring graph. After the refresh to switches, collisions vanish, yet the team still splits departments into VLANs. The technician must explain both improvements separately: switches removed collisions, and VLAN boundaries limited broadcast scope. Two different domain problems, two different fixes.
+:::
 
 ## What you need to know
 
@@ -78,20 +78,31 @@ The report separates the two wins. Collisions disappeared because each port beca
 
 Count collision domains per segment and broadcast domains per VLAN. Trunks extend VLANs; routers end them.
 
-## Common pitfalls
+### Counting domains in a training room
+A training room has one unmanaged switch, eight instructor stations, and two uplinks to campus. A diagram labels each switch port as a separate broadcast domain. A trainee argues the label is correct because each port has its own collision domain. The observation about collision domains is valid for switched full-duplex links, but does not establish ten broadcast domains. With all access ports in one VLAN, a broadcast from one station is forwarded to the other member ports. A router interface or VLAN boundary is needed to separate that broadcast scope. The diagram confused two different boundaries.
 
+A collision domain concerns where simultaneous Ethernet transmissions can contend for the medium. A hub repeats signals and places attached devices in one shared collision domain. A switch creates separate collision domains per port. On modern full-duplex point-to-point links, collisions are not expected, but the term still helps compare a shared hub segment with switched links. A broadcast domain concerns where layer 2 broadcasts are delivered. A VLAN defines a logical broadcast domain across assigned switch ports, and a router interface separates that VLAN from another IP network. A trunk carries multiple VLANs between devices; it extends those VLANs rather than collapsing them into one.
+
+The technician checks VLAN membership and confirms the stations are in VLAN 10. The two uplinks are trunks carrying VLAN 10 to the campus switch. There is one local broadcast domain for the room's VLAN 10, not one per port and not necessarily one for the entire campus if upstream VLAN boundaries differ. The exact count follows VLAN membership and routing topology, not the number of sockets. If the instructor asks for isolation, placing a station on another switch port alone is insufficient. Assigning it to a separate VLAN and providing the intended layer 3 boundary changes broadcast scope. Evidence should include endpoint VLANs, allowed VLANs on trunks, and the router or multilayer-switch interfaces that connect VLANs.
+
+:::warning Common pitfalls
 - Saying a switch removes broadcast domains when it only splits collisions.
 - Counting two switches joined by a trunk as two broadcast domains for the same VLAN.
 - Forgetting that a hub merges collision domains instead of splitting them.
 - Blaming collisions on a modern full duplex switched network without evidence.
 - Making broadcast domains huge and then blaming hosts for slow ARP responses.
+:::
 
-## Exam focus
+:::predict A switched training room has eight full-duplex endpoint ports in VLAN 10 and two trunk uplinks that carry VLAN 10; the diagram labels every port as a separate broadcast domain. How many local broadcast domains does the room create for VLAN 10?
+The room has one local broadcast domain for VLAN 10. Each switched port is a separate collision domain, but ports in the same VLAN share broadcast scope. The trunks extend VLAN 10 to upstream switches, so the campus topology may extend that same logical domain beyond the room.
+:::
 
+:::exam-lens Exam focus
 - Count collision domains in hub and switched diagrams.
 - Count broadcast domains by VLAN and router interfaces.
 - Explain which device splits which domain type.
 - Link load slowdowns to collisions and floor wide noise to broadcasts.
+:::
 
 ## Summary
 

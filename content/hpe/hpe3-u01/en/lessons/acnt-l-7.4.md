@@ -29,9 +29,14 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A branch AP is screwed to the ceiling, powered, and associating clients with a default SSID, yet it never appears in the cloud console at headquarters. The local network works perfectly, which misleads everyone. Missing from the site checklist is the management path: name resolution, outbound reachability to the management service, and device claiming. Local user traffic needs none of those, which is why the AP looks healthy while staying unmanaged.
+:::
+
+:::predict Onboarding prompt: An AP serves its default local SSID, has an address and gateway, but the console has no device record. What should be checked next?
+Check DNS resolution and outbound management reachability, then verify claim and site assignment. Local SSID service does not establish cloud onboarding.
+:::
+
 
 ## What you need to know
 
@@ -86,20 +91,23 @@ In the branch case DNS pointed at a dead server, so the AP never resolved the pl
 
 Local forwarding health proves nothing about management reachability. Check prerequisites in dependency order.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Troubleshooting radio settings for an AP that cannot resolve the platform name.
 - Opening inbound internet access instead of permitting documented outbound flows.
 - Leaving replacement APs unclaimed after a hardware swap.
 - Ignoring clock skew when certificate errors appear at check in.
 - Skipping site assignment so policy never reaches the device.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Order IP, gateway, DNS, outbound path and time checks.
 - Explain AP initiated outbound management sessions.
 - Sequence claim then site assignment for new devices.
 - Separate local WLAN health from management health.
+:::
+
+### Evidence review: the absent AP
+The installation record shows PoE, a DHCP lease, a default gateway and successful local client association. The AP is absent from the organisation inventory. A radio fault does not explain the missing inventory record, and a basic address failure is contradicted by the lease. Verify that the configured DNS resolver can resolve the vendor documented management hostname and that the approved outbound path is available. If those pass, inspect the claiming record for the device identity and confirm that it belongs to the correct organisation. A claimed device without a site assignment is a separate state from an unclaimed device; distinguish them in the console before correcting anything. Record the AP serial, site and observed check-in state in the change ticket. Avoid opening unsolicited inbound access as a shortcut because the documented management session is initiated outward from the site.
 
 ## Summary
 

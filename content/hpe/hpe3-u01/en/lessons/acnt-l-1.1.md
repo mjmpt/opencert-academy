@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A small distributor opens a second warehouse across town. Office staff there need the same inventory application that runs at headquarters, printers must work in both buildings, and the manager asks a simple question during the kickoff: is this one network or two, and what equipment connects them? The technician must explain LAN and WAN in plain terms and name every component the design will need, before anyone orders cables or a circuit.
+:::
 
 ## What you need to know
 
@@ -76,20 +76,34 @@ The drawing settles the kickoff question. There are two LANs and one WAN link be
 
 Use the table as a sorting test. Any stem detail that points to ownership, distance or a provider circuit moves the answer toward WAN ideas, even if the question never uses the term.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Calling a whole multi site setup one LAN because the same application runs everywhere.
 - Describing a router as a big switch because both sit in a rack and have ports.
 - Forgetting that broadcast traffic stops at a router, so a name server question can fail across sites.
 - Assuming the carrier maintains the office cabling at each end of a WAN circuit.
 - Naming products instead of roles when a question only asks which device forwards by MAC or by IP.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish LAN scope, ownership and forwarding from WAN scope, ownership and routing.
 - Name the role of hosts, switches, routers, access points and firewalls in a small diagram.
 - Decide whether traffic stays local or crosses a router boundary.
 - Match a ticket symptom to the side of a boundary that owns the fault.
+:::
+
+### Case review: separating a LAN fault from a WAN fault
+
+The warehouse opening ticket records four useful observations: local printers answer inside each building, headquarters users reach the inventory server, the warehouse cannot reach that server, and the carrier handoff reports an alarm. A missing application route is one possible explanation, but it does not explain the carrier alarm. A failed access switch is another possibility, but local printer traffic demonstrates that at least the warehouse switching domain is operating. The technician should preserve these observations separately instead of collapsing them into “the network is down.”
+
+The next evidence should identify the boundary. Confirm the warehouse client address, mask, default gateway, and whether a second warehouse client has the same result. Check the switch port link and VLAN assignment, then check whether the gateway can reach the headquarters next hop. The carrier circuit status and interface counters belong in the same timeline. If local hosts communicate and the gateway has a healthy LAN interface, the remaining fault is more likely at routing or the WAN handoff. If the gateway itself is unreachable from multiple clients, the local LAN or gateway becomes the stronger explanation. A single successful ping is not proof that the application path works, because ICMP and the application may follow different policies.
+
+Ownership follows the boundary evidence. The internal team owns endpoint configuration, switch ports, VLANs, gateway configuration, and the service route it administers. The carrier owns the contracted circuit up to its demarcation point. The ticket should state the last known good point, timestamp, interface state, and tests from each side. That detail lets the carrier act without asking the site team to repeat basic checks. It also prevents an unnecessary circuit dispatch when the actual cause is an incorrect default gateway on one workstation.
+
+For a small design, the LAN is the local switched network in a building or site. A WAN connects separated LANs through routed infrastructure and a service arrangement. The labels describe scope and administration, not a particular cable color or speed. A site may use Ethernet inside the building and fiber for the carrier handoff, yet it remains a LAN connected to a WAN. When a question asks who provides the long-distance connection, look for the carrier or service provider. When it asks how a workstation reaches another subnet, look for the router or layer 3 gateway.
+
+:::predict The warehouse LAN can print locally, but its gateway cannot reach the carrier next hop and the carrier reports a circuit alarm. Which team should receive the first escalation, and what two facts belong in the ticket?
+The carrier should receive the first escalation because the local LAN evidence is healthy and the alarm is at the contracted handoff. Include the timestamped carrier alarm and the last successful local test, including the gateway interface or next-hop result.
+:::
 
 ## Summary
 

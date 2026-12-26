@@ -29,9 +29,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A trainee asks why a switch needs no configuration to forward traffic for a brand new PC, yet a second PC moved to another port still works minutes later. The answer is the learning process running silently on every switch port. Understanding layer 2 device duties, learning, flooding, filtering and trunking, explains behaviour that otherwise looks like magic during faults and exam questions alike.
+:::
 
 ## What you need to know
 
@@ -86,20 +86,56 @@ Three frames demonstrate the whole layer 2 repertoire: learn the source, forward
 
 Learn, forward, filter, flood. Four verbs cover almost every layer 2 forwarding stem.
 
-## Common pitfalls
+### Change window: trace a VLAN without broadening it
+An office adds a printer to an existing staff VLAN. The printer link comes up, and the switch learns its source MAC on port 17, but staff cannot print. The change record says the access port should be in VLAN 40. The first explanation is a bad NIC because link is up but service is unavailable. The second is a trunk failure because the print server sits in another closet. Table evidence resolves the first layer: the MAC appears in VLAN 1 on port 17, not VLAN 40. The cable and NIC are transmitting, while the port assignment is wrong. The trunk question remains relevant after correcting and validating the access side.
 
+A VLAN is a logical layer 2 segment. An access port typically carries one untagged endpoint VLAN. A trunk carries tagged traffic for multiple VLANs between devices, subject to the allowed list and native VLAN behavior. Creating VLAN 40 globally does not automatically assign port 17 to it. Putting port 17 in VLAN 40 does not prove that the uplink carries VLAN 40. Each link has a distinct role. The MAC table should be read with VLAN and port together, because a correct address in the wrong VLAN is still evidence of incorrect segmentation.
+
+The administrator changes only port 17 to the approved access VLAN, then checks operational mode, VLAN membership, and the learned MAC entry. The endpoint renews its address and reaches its gateway. The print server remains unreachable, so the second fault is examined separately: VLAN 40 is missing from the uplink allowed list. The network owner approves adding only VLAN 40 during the window. After the change, a test print succeeds and unrelated VLANs remain untouched. A broad trunk change could have expanded broadcast reach before confirming the endpoint-side issue. Verify endpoint port, trunk path, gateway, and application service in order, and tie each change to evidence.
+
+```oca-lab
+{
+  "id": "hpe3-u01-4-2-branch-vlan-path",
+  "type": "branch",
+  "title": "Trace the printer VLAN path",
+  "start": "access-evidence",
+  "nodes": {
+    "access-evidence": {
+      "prompt": "The new printer on port 17 has link and a learned MAC in VLAN 1. The approved change specifies VLAN 40, and the uplink allowed list does not include VLAN 40. What is the safe first action?",
+      "choices": [
+        {"label": "Verify and correct port 17 as an access port in VLAN 40, then test its address and gateway.", "next": "uplink-evidence", "verdict": "best", "outcome": "Endpoint-side membership is corrected and measured first.", "explain": "The MAC entry proves the printer transmits in VLAN 1. Correcting the approved access assignment establishes whether the endpoint can join the intended segment."},
+        {"label": "Add VLAN 40 to every trunk and change the printer port to trunk mode at once.", "verdict": "avoid", "outcome": "The change expands scope and hides the first fault.", "explain": "An endpoint port is expected to be access mode. Broad trunk edits add unrelated exposure and make it harder to determine which correction affected the result."}
+      ]
+    },
+    "uplink-evidence": {
+      "prompt": "The printer now receives a VLAN 40 address and reaches its gateway, but cannot reach the print server. The server path crosses an uplink that still excludes VLAN 40. What follows?",
+      "choices": [
+        {"label": "Confirm the path and approval, add only VLAN 40 to the required uplink, then verify the print service.", "verdict": "best", "outcome": "The remaining path gap is fixed with bounded scope.", "explain": "Endpoint membership and gateway checks now pass. The documented allowed-list gap is the remaining network evidence, so change that link narrowly and retest the application."},
+        {"label": "Replace the printer because the first test still failed after its address changed.", "verdict": "avoid", "outcome": "A healthy endpoint would be replaced for an upstream path issue.", "explain": "The printer has a valid address and gateway reachability. The uplink evidence explains why remote service traffic cannot cross the VLAN path."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Expecting manual configuration before a switch can forward for a new host.
 - Forgetting that unknown unicast floods, which can look like broadcast behaviour.
 - Calling a trunk port an access port because a PC cable fits the same socket.
 - Ignoring native VLAN mismatches on trunk links as a fault source.
 - Reading IP routing tables to answer a pure MAC forwarding question.
+:::
 
-## Exam focus
+:::predict A printer on port 17 has link and a learned MAC entry in VLAN 1, but the approved change assigns it to VLAN 40; the uplink does not yet allow VLAN 40. Which two checks and changes should happen in order?
+Set and verify port 17 as an access port in VLAN 40, then verify and obtain approval to carry VLAN 40 on the uplink. Retest the printer after each step. The current MAC entry proves the endpoint is transmitting, but in the wrong VLAN. The missing trunk VLAN is a separate path issue and should be changed only after the access side is correct.
+:::
 
+:::exam-lens Exam focus
 - Describe learning, flooding, filtering and forwarding decisions.
 - Distinguish access ports from tagged trunk ports.
 - Name the layer 2 evidence tables used in troubleshooting.
 - Place bridges, switches and AP bridging at layer 2.
+:::
 
 ## Summary
 

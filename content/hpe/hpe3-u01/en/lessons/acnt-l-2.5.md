@@ -41,9 +41,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A branch office reports a blue Monday: laptops show no network name, websites refuse to load by name yet work by typed IP address, a file transfer to headquarters fails, and the technician cannot remote in to fix anything. Four services fail in four different ways, and each symptom names its own service. The technician works the list service by service instead of replacing the router on instinct.
+:::
 
 ## What you need to know
 
@@ -102,20 +102,56 @@ The branch office checks land in order. One laptop class has a link local addres
 
 Symptom accents identify services faster than port memory. Learn the accent, then confirm with the port.
 
-## Common pitfalls
+### Ticket evidence: address assignment versus name lookup
+At a small branch, six laptops report that an internal time application is unavailable. Two laptops show an address, mask, gateway, and resolver that match the approved network plan. They can reach the application server by address, but name lookup returns no record. Four other laptops show an automatic private address and have no usable gateway. The first explanation is one failed DNS server because users describe the same application. That explains the two name failures but cannot explain why four devices never received normal settings. The evidence supports two faults: DHCP service or relay reachability for four machines, and a DNS record or resolver response issue affecting the other two.
 
+Keep the layers and services separate. DHCP uses a client broadcast and server exchange to provide configuration, including address, lease, router, and DNS options. A valid lease is evidence that assignment worked at that moment; it does not prove the resolver has the correct application record. DNS maps names to records and may use UDP or TCP port 53 depending on the operation. ICMP echo can test a path, but it does not validate the application protocol. LLDP can help identify the connected switch port and neighbor, but it is link-local discovery and does not assign client addresses.
+
+The ticket should have two device groups and two proof points. For four automatic-address clients, inspect lease state, VLAN, and relay path before renewal. For two correctly addressed clients, compare the queried name, resolver, and returned record against an approved working client. Do not point every laptop at a public resolver: internal names may only exist in the organization resolver, and policy may prohibit external DNS. Also avoid treating a successful lookup as proof of HTTP health. After the record is correct, verify the application response and certificate as separate checks. This sequencing prevents a DNS repair from masking a DHCP fault.
+
+```oca-lab
+{
+  "id": "hpe3-u01-2-5-branch-services",
+  "type": "branch",
+  "title": "Separate address and name service faults",
+  "start": "classify-clients",
+  "nodes": {
+    "classify-clients": {
+      "prompt": "Four clients have automatic private addresses and no gateway. Two have valid leases and reach the service by IP, but name lookup fails. What is the first response?",
+      "choices": [
+        {"label": "Open separate DHCP path and DNS path investigations, using one representative from each group.", "next": "verify-service", "verdict": "best", "outcome": "Two independently testable failures are recorded.", "explain": "The addressless group lacks evidence of successful DHCP delivery. The leased group has a name-resolution symptom despite working IP reachability. Separate checks preserve both clues."},
+        {"label": "Change every client to a public resolver and close the DHCP issue as a DNS outage.", "verdict": "avoid", "outcome": "Internal records and missing leases remain unaddressed.", "explain": "A resolver change cannot provide an address or gateway, and public DNS may not contain internal names or be permitted by policy."}
+      ]
+    },
+    "verify-service": {
+      "prompt": "The two valid clients query the approved resolver and receive no record. The four others still have no lease. Which next action preserves the evidence?",
+      "choices": [
+        {"label": "Check the internal record and resolver response for the leased clients, while checking VLAN and DHCP relay or server delivery for the others.", "verdict": "best", "outcome": "Each symptom is tested at its owning service boundary.", "explain": "A missing DNS record and absent DHCP lease call for different evidence and owners. Retest both groups after narrowly approved corrections."},
+        {"label": "Reboot the branch router and treat any recovery as proof that DNS caused both symptoms.", "verdict": "avoid", "outcome": "A broad reset obscures which service failed.", "explain": "A transient recovery would not distinguish DHCP delivery from DNS data. Capture lease and query results before changing shared infrastructure."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Replacing network hardware for a name failure that ping by IP proves is DNS only.
 - Ignoring the 169.254 link local address, which announces a DHCP failure plainly.
 - Testing the web application before checking address, gateway and DNS assignment.
 - Treating LLDP as routable management traffic instead of link local announcements.
 - Forgetting FTP needs a data connection beyond the port 21 control channel.
+:::
 
-## Exam focus
+:::predict Four branch laptops have automatic private addresses and no gateway, while two others have valid leases and can reach the application by IP but fail name lookup. What two service paths should the administrator investigate?
+Investigate DHCP delivery or relay reachability for the four clients, then investigate the approved DNS resolver and record for the two clients with valid leases. These are separate evidence groups. A single DNS change cannot supply missing addresses, and renewing a valid lease does not establish that the application name resolves.
+:::
 
+:::exam-lens Exam focus
 - Recite the DHCP DORA exchange and the contents of the ACK.
 - Diagnose name versus IP behaviour as a DNS test.
 - Match HTTP, SSH, FTP and ICMP to ports, transports and symptoms.
 - Use LLDP neighbour data to verify physical connections.
+:::
 
 ## Summary
 

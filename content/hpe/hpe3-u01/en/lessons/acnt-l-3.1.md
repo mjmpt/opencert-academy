@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A small retailer network has a drawing with four identical box icons and no labels. One device connects the till PCs, one joins the shop network to the internet, one wireless device serves customer laptops, and the owner asks why the shop needs all of them. The technician labels each box by the layer it works at and the addresses it uses, then the drawing explains itself to the owner and to the next engineer.
+:::
 
 ## What you need to know
 
@@ -81,20 +81,31 @@ The owner now sees why four boxes with similar shapes earn their keep. Removing 
 
 Address type and boundary are twin tests. Either one usually identifies the device before product details matter.
 
-## Common pitfalls
+### Evidence from a floor move
+A retailer moves the checkout desk to a new room. The terminal associates with the nearby ceiling access point, and the access point reports a wired uplink. The terminal receives an address from the expected subnet, but cannot reach a printer in a different subnet. Staff suggest replacing the access point because the outage began after the move. Another explanation is a failed router because the printer is remote. Association and a valid lease show that the access layer and address service function for this client. A same-subnet test succeeds. The configured gateway does not answer, while other clients on the original floor still use that gateway successfully.
 
+An AP normally bridges wireless client traffic onto the wired LAN. Its presence does not make it the device routing between checkout and printer VLANs. A switch can forward frames within a VLAN and may also provide inter-VLAN routing if it has the relevant interfaces and routes. A router forwards IP packets between networks and is the likely place to inspect the checkout VLAN gateway. A wireless router combines several roles, but that product label should not cause an administrator to assume every enterprise AP performs routing.
+
+The technician compares the moved port VLAN with the old port, then checks the gateway interface and route state. The AP management address is reachable, and LLDP identifies the switch uplink. The port carrying the AP had been assigned to the guest VLAN during room preparation. The SSID still broadcasts, so association looked healthy, but client traffic entered the wrong broadcast domain. Restoring the documented access VLAN resolves the issue. Radio association, Ethernet bridging, IP assignment, and routing are separate operations. Verify each with evidence before replacing a device that may be doing its job correctly.
+
+:::warning Common pitfalls
 - Calling an access point a router because clients connect through it wirelessly.
 - Expecting a layer 2 switch to route between VLANs without a layer 3 feature or gateway.
 - Treating a hub as a small switch because the boxes look alike.
 - Ignoring that a wireless router contains three devices in one enclosure.
 - Answering with a brand or model when the stem asks for a device role.
+:::
 
-## Exam focus
+:::predict After a desk move, a laptop associates to the access point, receives the expected subnet address, reaches same-subnet hosts, but cannot reach its gateway; the AP uplink is assigned to the guest VLAN. Which device function and setting best explain the failure?
+The switch port carrying the access point has the wrong VLAN assignment. The AP has established wireless association and bridged client traffic, while the client received addressing and reaches local peers. Correct the approved access VLAN on the AP uplink, then verify gateway reachability. Replacing the AP or changing routing would not address the demonstrated segmentation mismatch.
+:::
 
+:::exam-lens Exam focus
 - Match device, layer, address type and boundary.
 - Distinguish AP from wireless router clearly.
 - Explain multilayer switching as layer 2 plus layer 3 in one platform.
 - State what stops at each device: collisions, broadcasts or routes.
+:::
 
 ## Summary
 

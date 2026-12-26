@@ -29,9 +29,14 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A technician must stand up a staff WLAN at a new branch before Monday trading. Devices are claimed and assigned, but no wireless network exists yet. The cloud wizard walks through stages in a fixed order, and rushing to the SSID name before site and security decisions are settled creates a network nobody can join securely. The staged flow, followed slowly, produces a working and documented WLAN in one sitting.
+:::
+
+:::predict WLAN deployment prompt: A client joins BranchStaff successfully but receives an address from the guest subnet. Which deployment setting is the strongest first suspect?
+Check the SSID to VLAN mapping and the AP uplink trunk allowance. Association proves the radio and authentication path, not correct client network placement.
+:::
+
 
 ## What you need to know
 
@@ -87,20 +92,23 @@ Following stage order produced a joinable staff network whose clients landed in 
 
 Stages inherit decisions in order. Verification evidence belongs to each stage, not only to the final test.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Creating an SSID before choosing the site and devices that receive it.
 - Selecting open security for a staff network that needs authenticated access.
 - Mapping the SSID to a VLAN the uplink trunk does not allow.
 - Activating without a review of scope, devices and timing.
 - Declaring success on association alone without address and application tests.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Order wizard stages by decision dependency.
 - Match SSID, security method and VLAN per user group.
 - Verify each stage with its own evidence.
 - Close with client address, gateway and application tests.
+:::
+
+### Evidence review: wrong client subnet
+The BranchStaff client completes enterprise authentication and associates to the expected AP. Its DHCP lease, however, belongs to the guest range. The DHCP server is responding, so a total DHCP outage is unlikely. The strongest candidates are an incorrect SSID VLAN assignment or a trunk that omits the staff VLAN and falls back according to the site design. Compare the intended mapping in the reviewed wizard summary, the AP uplink allowed VLAN list, and the lease gateway. A second client on another AP helps establish whether the fault is site wide or limited to one uplink. Correct the smallest confirmed mismatch in an approved change window, then repeat association, authentication, address, gateway and application checks. A successful join alone is not acceptance evidence for a WLAN deployment.
 
 ## Summary
 
