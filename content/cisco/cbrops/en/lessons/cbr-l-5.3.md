@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 At 06:40 on a Monday the help desk of a regional hospital group gets three calls: files on the radiology share have the extension `.lockd`, and a text file in each folder demands payment. The SOC analyst on the early shift confirms that the file server's disk activity is extremely high and that two more servers in the same subnet show the same pattern. The incident response plan exists and the team has rehearsed it. This lesson follows the incident through each phase of the NIST life cycle, showing what the team does, why it does it in that order, and what it writes down.
+:::
 
 ## What you need to know
 
@@ -90,20 +90,24 @@ Forensics shows initial access through a VPN account without MFA, used at 23:50 
 
 The lessons-learned meeting records what went well (backups, playbook, phone bridge), what did not (VPN accounts without MFA, exfiltration not alerted on), and actions with owners and dates: an alert on large outbound transfers, a quarterly review of VPN accounts, and an update to the breach notification checklist. Legal leads the notification process because patient data was likely taken.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Wiping before collecting evidence.** Root cause and legal duties need that evidence.
 - **Containing too late or too broadly.** Choose a strategy using the NIST criteria, not panic.
 - **Restoring without eradicating.** The attacker returns through the same door.
 - **Skipping lessons learned.** The same gaps cause the next incident.
 - **Losing the timeline.** One record with times in UTC is the backbone of every phase.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Name the four phases of the SP 800-61 Rev. 2 life cycle in order.
 - Place actions in the right phase: jump kit (preparation), validation (detection and analysis), isolation (containment), removal of malware (eradication), restore (recovery), meeting (post-incident).
 - Know the criteria for choosing a containment strategy.
 - Know that Rev. 3 maps the work to CSF 2.0 functions.
+:::
+
+## Case review: evidence, alternatives, and resolution
+
+Begin by preserving the alert, timestamps, account identifier, source addresses, and relevant authentication records. Confirm the time zone and whether the logs use the same clock basis. Triage asks whether the event is credible and urgent. Scoping then identifies related accounts, hosts, sessions, and time boundaries. A maintenance ticket and jump-host record may explain the login, but a successful event without a named operator leaves an accountability gap. Contact the change owner and compare approved source, schedule, target list, and authentication method. Prioritize based on privilege, asset criticality, and evidence of active misuse. A suspicious privileged session on an exposed critical server can justify a narrow, reversible containment step before every related endpoint is identified. Preserve logs and session details first if that can be done without materially increasing risk. Do not wait for a complete incident narrative while an active session can change systems. Equally, do not disable a shared account across all infrastructure merely because one login is unclear; that can interrupt recovery and obscure attribution. Coordinate with the service owner and incident lead, choose the smallest safe control, and keep a record of the decision. Documentation is part of analysis because later responders need to know what was observed, what was inferred, and what remains unknown. Notification and reporting follow established thresholds and roles. Revisit scope after containment because the action itself may alter available evidence. The order is iterative, but evidence, impact, and authority should guide each step.
 
 ## Summary
 
@@ -112,3 +116,54 @@ The lessons-learned meeting records what went well (backups, playbook, phone bri
 - Containment choices balance damage, evidence, availability, effort and duration.
 - Eradication removes the cause; recovery restores and monitors.
 - Lessons learned feed back into preparation.
+
+```oca-lab
+{
+  "id": "cbrops-5-3-branch-decision",
+  "type": "branch",
+  "title": "Sequence incident analysis",
+  "prompt": "Choose the response supported by the evidence, then reassess after the new case fact appears.",
+  "start": "sequence",
+  "nodes": {
+    "sequence": {
+      "prompt": "A privileged shared account succeeds from a jump host during a maintenance window, but no operator is listed. What is the first defensible analysis action?",
+      "choices": [
+        {
+          "label": "Disable the account on every server immediately and investigate afterward.",
+          "verdict": "avoid",
+          "outcome": "A broad lockout can interrupt unrelated services.",
+          "explain": "A broad action can disrupt recovery and erase context. Preserve records and determine whether an active session presents immediate risk."
+        },
+        {
+          "label": "Preserve authentication details and compare the source, target, time, and ticket with the change owner before setting scope.",
+          "verdict": "best",
+          "outcome": "The responder can reconstruct the order of the sign-in events.",
+          "explain": "This resolves the strongest benign explanation while retaining evidence. Escalate promptly if a suspicious active privileged session remains.",
+          "next": "followup"
+        }
+      ]
+    },
+    "followup": {
+      "prompt": "The owner cannot confirm the login, and the privileged session is still active on a critical host. What is the next step?",
+      "choices": [
+        {
+          "label": "Coordinate with the incident lead and apply a narrow authorized containment step while continuing scope analysis.",
+          "verdict": "best",
+          "outcome": "The incident lead can contain the observed activity within the approved scope.",
+          "explain": "The active session and unresolved ownership justify prompt scoped containment. Preserve session and authentication evidence and document authorization."
+        },
+        {
+          "label": "Wait until every related host is identified before acting.",
+          "verdict": "avoid",
+          "outcome": "A complete inventory becomes a barrier to timely containment.",
+          "explain": "An active privileged session can cause harm while scope is being established. Use authorized proportionate containment."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict An alert shows failed logins followed by one successful login to a shared administration account. The same account is active on three servers during a maintenance window, and the ticket has no named operator. What analysis tasks come first, and what finding would justify containment before the full scope is known?
+Preserve authentication records and confirm the maintenance owner, source, and target list. A suspicious active privileged session can justify narrow containment before full scope is known. Revisit the evidence before escalating the conclusion.
+:::

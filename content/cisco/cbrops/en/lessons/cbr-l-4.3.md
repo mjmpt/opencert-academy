@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A manufacturer's branch offices connect to headquarters through routers with simple access lists. An incident review found that malware on a branch PC reached the internet over TCP port 443, carrying its command traffic in a custom protocol that was not HTTPS at all. The ACL allowed it because it only checked the port. The network architect proposes replacing the branch routers' ACLs with stateful firewalls, and the security architect argues for next-generation firewalls with deep packet inspection. The SOC lead is asked to explain the difference to the budget committee, including what the SOC would see in each case.
+:::
 
 ## What you need to know
 
@@ -110,20 +110,27 @@ The ACL let the malware through and left no trace. The stateful firewall also le
 
 Simple ACLs remain useful on core routers and internet edges to drop obviously bad traffic early (for example, spoofed private source addresses arriving from the internet), protecting the more expensive inspection devices behind them.
 
-## Common pitfalls
+### Check what the inspection point could see
+Two teams disagree about a blocked file. The perimeter record shows a permitted encrypted connection. A gateway report names the attachment and the policy that blocked delivery. Confirm where the approved gateway processes the decrypted content and whether the two records describe the same request. A permitted transport session can carry a request that the application gateway subsequently rejects. If neither system has access to the decrypted content, a claim about a specific attachment needs another source, such as a mail delivery record.
 
+:::predict The firewall permits an established HTTPS session, while deep packet inspection flags a suspicious request body inside it. Why can the stateful rule and DPI result differ?
+Stateful filtering evaluates connection state and headers, while DPI examines application content; the request can belong to a valid session yet contain suspicious content.
+:::
+
+:::warning Common pitfalls
 - **Assuming port equals application.** Attackers tunnel other protocols over 80 and 443.
 - **Thinking stateful means content-aware.** Stateful firewalls track sessions, not payloads.
 - **Expecting DPI to see inside TLS without decryption.** It sees metadata only unless it decrypts.
 - **Disabling permit logging everywhere.** Connection logs are often the only record of C2.
 - **Ignoring performance.** Full DPI on high-speed links needs capacity planning.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare packet filtering, stateful inspection and deep packet inspection.
 - Explain what each can detect and what it misses.
 - Identify which technology produced a given log and what it shows.
 - Recognize protocol misuse on allowed ports as a DPI use case.
+:::
 
 ## Summary
 

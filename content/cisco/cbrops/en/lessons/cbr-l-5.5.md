@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An engineering firm that designs parts for a defense contractor finds that an attacker has accessed a project share holding technical drawings. Within an hour, five different people ask the SOC manager for updates: the CEO, the general counsel, the head of HR (because a staff account was used), the communications director and the customer's security contact. The SOC manager also has to decide whether the FBI, the Department of Defense or the cyber insurer must be told, and how quickly. The incident response plan has a stakeholder section, and this incident tests it.
+:::
 
 ## What you need to know
 
@@ -93,20 +93,24 @@ FBI                   extortion note found? not yet; decision noted   General co
 
 The SOC manager sets a rhythm: a 15-minute call for leadership at 09:00 and 16:00, a written update in the incident channel every two hours, and direct calls only for decisions. The five people who asked for updates are told when and where they will get them. That frees the technical team to work. Legal starts the DFARS report within the first day, and the IR team preserves images of the affected server for at least 90 days, as the clause requires.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Telling everyone everything.** Share by need-to-know; route external contact through legal and communications.
 - **Forgetting the insurer.** Late notice can void coverage.
 - **Missing contractual deadlines.** DFARS 7012 sets 72 hours for defense contractors.
 - **No contact list.** Build and test it before the incident.
 - **Ad hoc updates.** A fixed update rhythm reduces interruptions.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - List internal stakeholders: management, legal, HR, communications, IT, business owners, physical security.
 - List external stakeholders: law enforcement, regulators, customers, suppliers, insurers, CSIRTs and ISACs, media.
 - Know that CMMC applies to US defense contractors handling FCI and CUI and builds on SP 800-171.
 - Recognize that external communication goes through designated people.
+:::
+
+## Case review: evidence, alternatives, and resolution
+
+Start by clarifying the investigative question, authority, business constraints, and whether the activity is ongoing. Volatile data such as active connections and process state can disappear on shutdown, while centralized logs may be safer to preserve quickly. Follow the organization’s approved collection procedure and involve the incident lead before actions that could interrupt service. Record the system identity, collector, date and time with time zone, commands or tools used, storage destination, and any access restrictions. Hash collected files when appropriate and retain the original in controlled storage; a matching hash supports integrity but does not prove that the original data was accurate. Chain-of-custody records show who handled evidence and when. A write blocker can protect media during acquisition, but it does not replace authorization or careful documentation. One reasonable view is to isolate or power down immediately to stop suspected activity. Another is to gather volatile evidence first to understand scope. The correct sequence depends on active harm and the approved response plan. If immediate containment is necessary, record the reason and collect what can safely be obtained first. Examination extracts relevant artifacts, analysis interprets them against other evidence, and reporting states methods, findings, and limitations. Keep observed facts separate from hypotheses. In this case, preserve central logs and key volatile state if feasible, coordinate a controlled containment decision, then capture stable disk evidence under procedure. Never improvise a forensic collection that changes evidence without recording the change.
 
 ## Summary
 
@@ -115,3 +119,54 @@ The SOC manager sets a rhythm: a 15-minute call for leadership at 09:00 and 16:0
 - Legal and communications control external messages.
 - Defense contractors face CMMC requirements and 72-hour DFARS reporting.
 - Log every external contact in the incident record.
+
+```oca-lab
+{
+  "id": "cbrops-5-5-branch-decision",
+  "type": "branch",
+  "title": "Preserve live evidence",
+  "prompt": "Choose the response supported by the evidence, then reassess after the new case fact appears.",
+  "start": "forensic",
+  "nodes": {
+    "forensic": {
+      "prompt": "An application server has an unknown process and cannot be rebooted without service approval. Which first action best protects evidence and service?",
+      "choices": [
+        {
+          "label": "Capture relevant centralized logs and feasible volatile state under approved procedure, documenting time and collector.",
+          "verdict": "best",
+          "outcome": "The collection preserves available evidence before a disruptive action.",
+          "explain": "This preserves information that may disappear while avoiding an unapproved outage. Coordinate any containment decision with the incident lead.",
+          "next": "followup"
+        },
+        {
+          "label": "Reboot immediately so the unknown process cannot continue, without recording current state.",
+          "verdict": "avoid",
+          "outcome": "The reboot removes volatile state and interrupts service.",
+          "explain": "A reboot may destroy volatile evidence and disrupt service. Immediate action may be necessary only when harm requires it, with the reason documented."
+        }
+      ]
+    },
+    "followup": {
+      "prompt": "The incident lead authorizes isolation after evidence capture. How should the analyst make the collection reviewable?",
+      "choices": [
+        {
+          "label": "Copy files to a personal workstation and describe the transfer in a later email.",
+          "verdict": "avoid",
+          "outcome": "The files leave the approved evidence area.",
+          "explain": "Uncontrolled copies weaken custody and access control. Use approved storage and record every transfer."
+        },
+        {
+          "label": "Record source, timestamps, collector, method, destination, access, and hashes where appropriate, then retain evidence in controlled storage.",
+          "verdict": "best",
+          "outcome": "The evidence custodian can trace collection and access.",
+          "explain": "These records support integrity review and chain of custody. A hash supports unchanged data after collection but does not prove its original accuracy."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict A server may have an unauthorized process running, but it also hosts a customer service that cannot be taken offline without approval. The analyst has a live process list, access to centralized logs, and a request to reboot immediately. What should be collected first, and how should custody and integrity be documented?
+Preserve centralized logs and feasible volatile state, record collection and custody details, and coordinate containment before reboot unless active harm requires immediate action. Revisit the evidence before escalating the conclusion.
+:::

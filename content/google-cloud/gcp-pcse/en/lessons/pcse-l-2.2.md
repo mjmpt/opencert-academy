@@ -30,9 +30,13 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare analytics provider hosts a three-tier patient portal (web frontend, application API, and backend database) plus a sensitive BigQuery and Cloud Storage data lake across three separate projects. Right now, every tier sits in the default VPC with permissive internal allow rules, and a compromised frontend VM could reach the database directly or copy BigQuery tables out to an attacker's personal Cloud Storage bucket using stolen credentials. You must segment the network boundaries for N-tier isolation, centralize network governance across projects, and deploy a data exfiltration perimeter around managed Google Cloud services.
+:::
+
+:::predict A frontend request to the database is denied by the intended tier firewall rule, but audit logs show a service account with valid BigQuery access exporting a table to a bucket in a project outside the data perimeter; what control and evidence should the administrator use to address the copy-out path?
+Use VPC Service Controls for the protected BigQuery and Cloud Storage API boundary, inspect the corresponding perimeter audit finding, and model only approved cross-boundary workflows as narrow ingress or egress exceptions after dry-run review. The firewall denial concerns VM packet reachability and does not govern this API export.
+:::
 
 ## What you need to know
 
@@ -140,22 +144,36 @@ gcloud access-context-manager perimeters dry-run create hc_datalake_perimeter \
 
 After analyzing dry-run violation logs in Cloud Logging to confirm all legitimate corporate admin IPs and ETL service accounts are covered by an access level or ingress rule, promote the dry-run configuration to live enforcement (`gcloud access-context-manager perimeters dry-run enforce hc_datalake_perimeter --policy=998877665544`). Also configure DNS and routing for `restricted.googleapis.com` (`199.36.153.4/30`) so VMs inside the VPC cannot reach unprotected external APIs.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Assuming VPC Network Peering is transitive.** Peering A to B and B to C never lets A reach C. Use Network Connectivity Center or a transit virtual appliance if transitive routing is required.
 - **Relying on VPC firewall rules to prevent BigQuery or Cloud Storage data exfiltration.** Firewalls only inspect VPC network traffic, not API calls from compromised credentials over the public internet or cross-project exports. Use **VPC Service Controls** for API perimeter protection.
 - **Using `private.googleapis.com` instead of `restricted.googleapis.com` inside a VPC Service Controls perimeter.** `private.googleapis.com` (`199.36.153.8/30`) allows access to all Google APIs, including services not supported by VPC Service Controls, creating an exfiltration path. Use `restricted.googleapis.com` (`199.36.153.4/30`) or Private Service Connect with `vpc-sc` bundles.
 - **Deploying a live VPC Service Controls perimeter without dry-run testing.** Enabling an enforced perimeter immediately blocks Cloud Build, Terraform runners, or admins coming from outside the perimeter. Always validate with `perimeters dry-run` first.
 - **Overlooking Shared VPC service project subnet permissions.** Granting `roles/compute.networkUser` at the host project level lets service project teams attach VMs to *any* subnet in the Shared VPC. Grant `compute.networkUser` only on the specific delegated subnet (`--subnet`).
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish **Shared VPC** (centralized network control in one organization across host and service projects) from **VPC Network Peering** (decentralized, non-transitive connection across same or different organizations).
 - Design **N-tier segmentation** using separate subnets, **service-account-scoped or secure-tag-scoped firewall rules**, and internal load balancers.
 - Know when **VPC Service Controls** is the right answer: stopping **data exfiltration** to external projects, protecting multi-tenant APIs (`bigquery`, `storage`), combining with **Access Context Manager** access levels, **ingress/egress rules**, **perimeter bridges**, and **dry-run mode**.
 - Remember that `restricted.googleapis.com` (`199.36.153.4/30`) restricts reachable APIs strictly to VPC Service Controls supported services.
+:::
 
 ## Summary
+
+### Separate packet reachability from API boundaries
+
+The healthcare case includes two different ways data might move. A frontend VM reaching a database is a packet path inside the VPC. A principal using BigQuery or Cloud Storage APIs to copy data into another project is an API access path. Firewall rules can constrain the first path, but they do not by themselves establish a service perimeter around managed APIs. Diagnose each one using its own evidence: flow or firewall logs for network traffic, and VPC Service Controls audit findings for perimeter violations.
+
+Start the network review by checking the actual network attached to each workload. A default VPC can contain convenience rules that are broader than a production tier requires. Identify source and target service accounts or secure tags, destination port, direction, and rule priority. An allow rule with the wrong target identity does not create the intended path. A rule that permits all internal addresses may allow lateral access between tiers even if their subnet ranges are distinct. Separate subnets improve organization and routing clarity, but the firewall policy must still define which workloads can communicate.
+
+Shared VPC fits a centralized network team that needs to own subnets and firewall rules while service projects deploy workloads. Grant network use on only the delegated subnet where practical, and confirm the project relationship is within the same organization. Peering fits independent networks that need private IP connectivity and retain separate administration. It does not create transitive routing. If the request says that several spokes must exchange traffic through a shared hub, evaluate an explicitly supported hub design such as Network Connectivity Center rather than assuming a chain of peerings will relay traffic.
+
+For managed services, establish which projects and services belong inside the VPC Service Controls boundary. A perimeter can block supported API access across its boundary even when IAM allows the caller, but it does not replace IAM. A service perimeter also does not automatically make every network route private. Review ingress and egress rules as explicit exceptions. An exception should identify the principal or source, service, and method needed. Broad exceptions can recreate the copy-out path the perimeter is meant to control.
+
+Dry-run findings are operational evidence, not merely a deployment checkbox. Group findings by caller, service, project, and reason. A legitimate data pipeline may need a narrowly scoped ingress or egress rule, while an unexpected external project may indicate an access path that should remain blocked. Validate the approved data workflows with owners before enforcement. Keep a rollback plan for the perimeter configuration, and verify that the intended traffic is routed through the expected Google API endpoint configuration. This avoids mistaking DNS or route behavior for an IAM or perimeter decision.
+
+
 
 - VPC networks start with implied deny ingress and implied allow egress; build custom VPCs and bind least-privilege firewall rules to service accounts or secure tags.
 - Shared VPC separates network administration (host project) from workload deployment (service projects), while VPC Network Peering links independent VPCs non-transitively.

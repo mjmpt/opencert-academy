@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A web hosting company's IDS raised a single alert overnight: "Possible web shell access" against one customer's server. The packet capture for the hour around the alert is 1.8 GB and contains traffic from hundreds of hosts. The SOC lead asks the analyst to find, in the PCAP, the attacker's address, the targeted server and service, how the attacker got in, what they did afterwards, and whether any command and control channel was set up, and to report the key elements in a form the incident responders can use.
+:::
 
 ## What you need to know
 
@@ -131,20 +131,33 @@ Timeline (UTC)      01:52 scan, 01:55 brute force, 02:04 upload, 02:05 shell use
 
 The responders now know which host to isolate, which file to remove, which credentials to rotate (the database password), which addresses to block, and that a database dump left the network.
 
-## Common pitfalls
+### Prepare an incident timeline for review
+A capture covers the service network from 14:00 to 14:20 UTC. The analyst receives a reverse proxy report, a server log and a packet summary. The proxy uses UTC, but the server log has no time zone label. A network sensor restarted at 14:12 and resumed collection at 14:14. A handoff that lists every timestamp in ascending order without these qualifications can give a false impression of precision.
 
+Start with an ordinary service request present in both the proxy and server records. Ask the service owner to confirm the server clock configuration and compare several known requests across the interval. Keep the stored values and a separate normalized time column. If the offset varies between samples, record an uncertainty interval instead of forcing the events into a precise sequence.
+
+The proxy reports a successful request before the sensor restart. The capture shows an outbound connection after collection resumes. The timeline supports the order of those observations. It leaves the activity during the restart unknown. Request the host process record and the application audit trail for the gap. A shared server address alone cannot establish that the earlier request caused the later connection.
+
+Prepare two statements for the incident lead. One should describe what the capture directly establishes, including endpoints, observed timing and the relevant direction of traffic. The other should state the remaining questions about process ownership, data contents and service impact. Assign each question to the team that holds the corresponding records. Include the capture identifier and the exact missing interval in the handoff so the next shift can continue the review without repeating the initial reconstruction.
+
+:::predict The PCAP shows a web shell upload followed by a successful request, then the server opens an outbound session to port 4444 and transfers 52 MB. What intrusion elements should the responder report?
+Report the web server and upload path as the target and entry evidence, the outbound address and port as a likely command channel, and the transfer size and UTC sequence as impact evidence, with packet references.
+:::
+
+:::warning Common pitfalls
 - **Scrolling packet by packet.** Start with statistics and conversations, then filter.
 - **Confusing capture filters with display filters.** They use different syntax.
 - **Missing the outbound connection.** Servers that start outbound sessions are a strong C2 sign.
 - **Ignoring responses.** The server's reply shows whether an exploit succeeded.
 - **Losing the timeline.** Record times in UTC for each step.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify source and destination addresses and ports, protocols and payloads of an intrusion in a PCAP.
 - Use Wireshark statistics, display filters and Follow Stream to find them.
 - Reconstruct attack stages from packet evidence.
 - Recognize signs of C2 such as reverse shells and regular outbound connections.
+:::
 
 ## Summary
 

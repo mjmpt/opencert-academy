@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail company suspects that a store manager deleted sales records to hide cash theft. HR wants to dismiss him and the legal team wants to know whether the evidence would support a police report. The SOC has collected a forensic image of the store's point-of-sale back-office PC, database audit logs, badge access logs for the back office, and a camera timestamp from the night in question. The legal counsel asks the analyst to label each item: which is best evidence, which corroborates it, and which is only indirect.
+:::
 
 ## What you need to know
 
@@ -110,19 +110,75 @@ Legal counsel asks: "Could someone else have used the manager's account?" The an
 
 If the analyst had opened the original image in a tool that wrote to it, its hash would no longer match. It would become an altered image and lose its status as a true copy. That is why the register shows analysis on a working copy.
 
-## Common pitfalls
+### Reconcile two evidence transfers
+An examiner receives a sealed drive at 14:10. The case record lists the drive serial number, the acquisition time and a digest for the image. A second entry lists a working copy under a different filename. Its digest matches, but the transfer form omits the receiving analyst.
 
+Treat the content check and the custody gap separately. The matching values support using the copy as a representation of the recorded bytes. They do not identify the person who received it. Preserve both entries and ask the evidence custodian to reconcile the missing receipt against the access register. Record any correction with its author, time and basis. If the recipient cannot be established, leave the limitation visible to the case reviewer. Renaming the copy to match the image would do nothing to resolve the missing transfer.
+
+:::predict The database audit log is an original export with a recorded hash, the forensic image hash matches its source drive, and the badge record places the manager onsite. How should these items be classified?
+The audit log and verified image are best evidence, while the badge record is corroborative evidence that supports the timeline without proving who used the account.
+:::
+
+```oca-lab
+{
+  "id": "cbrops-l-3.4-case-branch",
+  "type": "branch",
+  "title": "Preserve and classify case evidence",
+  "prompt": "Use the case evidence at each step. Choose the supported defensive administration action.",
+  "start": "assess",
+  "nodes": {
+    "assess": {
+      "prompt": "An evidence drive has a verified forensic image. A badge log places the account owner in the building. How should the analyst proceed?",
+      "choices": [
+        {
+          "label": "Preserve the original hashed image and analyze a working copy; document the badge record as corroboration, not proof of account use.",
+          "next": "confirm",
+          "verdict": "best",
+          "outcome": "The source remains available for independent review.",
+          "explain": "A working copy protects the original. A badge event establishes physical presence at a reader, not who submitted a database command."
+        },
+        {
+          "label": "Analyze the original image directly and treat the badge swipe as conclusive identity evidence.",
+          "verdict": "avoid",
+          "outcome": "The original image and the attribution claim are both at risk.",
+          "explain": "Direct analysis can alter the evidence. A person inside the building might never have used the account."
+        }
+      ]
+    },
+    "confirm": {
+      "prompt": "The database audit names an account. What should the report say about the individual?",
+      "choices": [
+        {
+          "label": "Record the account and event time, link the audit record and keep personal attribution open.",
+          "verdict": "best",
+          "outcome": "The report distinguishes account use from identity.",
+          "explain": "A reviewer can trace the action without assuming the person who used the badge controlled the session."
+        },
+        {
+          "label": "Identify the badge holder as the operator without additional session evidence.",
+          "verdict": "avoid",
+          "outcome": "The finding overstates the badge log.",
+          "explain": "The badge reader has no evidence about the keyboard or session."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Working on the original image.** Always analyze a working copy; keep the verified original sealed.
 - **Not recording hashes at collection.** Without them you cannot prove the evidence is unchanged.
 - **Relying on indirect evidence alone.** Motive and search history do not prove the act.
 - **Using screenshots instead of originals.** Copies without integrity proof carry less weight.
 - **Overstating conclusions.** Say what the evidence shows and where it has gaps.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Classify evidence as best, corroborative or indirect from a description or log.
 - Distinguish an original (verified) disk image from an altered image.
 - Explain how hashing preserves and proves evidence integrity.
+:::
 
 ## Summary
 

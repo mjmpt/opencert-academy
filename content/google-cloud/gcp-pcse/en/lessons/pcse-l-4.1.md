@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software-as-a-service engineering team runs microservices on Google Kubernetes Engine (GKE) and Cloud Run alongside legacy Compute Engine VMs. Last month, three production issues slipped past manual reviews: a developer pushed a container image with a critical OpenSSL CVE directly from a laptop into production GKE, twenty Compute Engine VMs missed emergency OS kernel patches for six weeks, and an engineer manually relaxed a firewall rule in the console causing infrastructure drift away from the approved Terraform baseline. You need to automate vulnerability scanning, deployment attestation, OS image hardening and patching, and posture drift detection across the entire pipeline.
+:::
 
 ## What you need to know
 
@@ -155,20 +155,24 @@ description: "Detects VPC firewall rules allowing SSH from 0.0.0.0/0."
 
 Combine this with **Security Posture deployment** (`gcloud scc posture-deployments create`) so any deviation from approved organization policies or SHA detectors is flagged as posture drift in Security Command Center.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Referencing mutable container tags (`:latest`) in Binary Authorization or GKE manifests.** Binary Authorization verifies attestations tied to immutable **SHA-256 digests** (`image@sha256:...`). Deployments referencing mutable tags fail validation or bypass deterministic verification.
 - **Forgetting to allowlist Google system images in Binary Authorization.** Setting `defaultAdmissionRule` to `REQUIRE_ATTESTATION` without including `globalPolicyEvaluationMode: ENABLE` or system image patterns (`gke.gcr.io/*`, `us-docker.pkg.dev/gke-release/*`) can block GKE control-plane add-ons from scheduling.
 - **Enabling VM Manager Patch without the OS Config agent or IAM permissions.** VM Manager requires `osconfig.googleapis.com`, the `osconfig-agent` running inside the guest VM, and the metadata flag `enable-osconfig=TRUE`.
 - **Confusing preventive organization policies with detective SHA custom modules.** Organization policies block non-compliant API requests at creation/update time, whereas Security Health Analytics custom modules monitor existing and new resources continuously and emit SCC findings without blocking the API call. Use both together.
 - **Leaving `DRYRUN_AUDIT_LOG_ONLY` active indefinitely.** Dry-run validates your attestors safely during rollout, but you must switch to `ENFORCED_BLOCK_AND_AUDIT_LOG` to actually stop unapproved images.
+:::
 
-## Exam focus
+:::predict A release image has digest `sha256:7ac4...`, its scan report shows one fixable HIGH finding, and the production GKE policy requires a vulnerability attestation. The build job completed, but the image has no attestation for this digest. Should the release be admitted because the scan report exists?
+No. The scan report is evidence for review, but it does not satisfy the configured admission requirement. Keep the release blocked, apply the team's documented severity policy, rebuild or remediate if required, then create and verify the required attestation for this exact digest before promotion. A tag or an attestation for a different digest cannot establish that the deployed artifact is the reviewed artifact.
+:::
 
+:::exam-lens Exam focus
 - Know the supply-chain flow: **Cloud Build** (builds and emits SLSA provenance) -> **Artifact Registry + Artifact Analysis** (scans for CVEs on push/on-demand) -> **Attestor** (signs attestation with Cloud KMS) -> **Binary Authorization** (enforces digest-based admission on **GKE** and **Cloud Run**).
 - Use **VM Manager** (`os-config`) for automated VM OS patching and OS policy enforcement, **Shielded VMs** for boot integrity, and `compute.trustedImageProjects` for golden image enforcement.
 - Distinguish **Security Posture** (declarative org policy + SHA bundle with drift detection), **Custom Organization Policies** (preventive CEL guardrails), and **Security Health Analytics custom modules** (detective CEL rules generating SCC findings).
 - Know how Binary Authorization **break-glass** works (annotation `alpha.image-policy.k8s.io/break-glass` bypasses admission in emergencies while logging an audit event).
+:::
 
 ## Summary
 

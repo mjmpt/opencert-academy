@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A law firm suffered a near miss. An attacker sent a convincing phishing email to a paralegal, who entered her password on a fake login page. The attacker tried to sign in to the firm's email, but multifactor authentication blocked the attempt. The managing partner is relieved but asks the security team: "We spent money on an email filter, and it still let the email through. Why do we pay for so many products if one of them can fail?" The SOC lead uses the incident to explain defense in depth.
+:::
 
 ## What you need to know
 
@@ -107,20 +107,78 @@ Three layers failed: training, the email filter and the web filter. That is norm
 
 The review also shows that two more users visited the page. Their passwords were reset, and MFA had protected them too. The team adds a control that blocks sign-ins from countries where the firm has no staff, which adds one more layer for this attack path.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "cbrops-layer-review",
+  "type": "branch",
+  "title": "Verify the controls across one phishing timeline",
+  "start": "email",
+  "nodes": {
+    "email": {
+      "prompt": "A suspicious email reached a nurse. Endpoint protection blocked its file, and identity logs show no unfamiliar successful sign-in. What should the analyst establish before closure?",
+      "choices": [
+        {
+          "label": "Match the message and host timestamps, verify the block preceded execution, and review endpoint process and identity session records.",
+          "verdict": "best",
+          "next": "scope",
+          "outcome": "Mail, endpoint, and identity evidence are joined around the same user and interval.",
+          "explain": "A block alert and an unfamiliar-sign-in search describe different layers; verify their coverage before stating that activity stopped."
+        },
+        {
+          "label": "Declare the organization protected because endpoint protection blocked one file.",
+          "verdict": "avoid",
+          "outcome": "The conclusion extends beyond the control that produced the alert.",
+          "explain": "A blocked file does not establish whether the same message reached another user or whether earlier activity occurred."
+        }
+      ]
+    },
+    "scope": {
+      "prompt": "The block occurred before the recorded endpoint process launch, and the nurse workstation sensor was reporting. What should the SOC verify next?",
+      "choices": [
+        {
+          "label": "Isolate every clinical workstation because the attachment was suspicious.",
+          "verdict": "avoid",
+          "outcome": "A broad disruptive action is proposed without evidence that other hosts executed the file.",
+          "explain": "Clinical containment needs host-specific evidence and the approved clinical impact process."
+        },
+        {
+          "label": "Search for the same message among other recipients and document the endpoint and identity coverage for the full interval.",
+          "verdict": "best",
+          "outcome": "The review tests whether the event was contained to one recipient and notes what the available records can establish.",
+          "explain": "Correlated coverage across recipients and control layers supports a defensible closure statement."
+        }
+      ]
+    }
+  }
+}
+```
 
+### Worked review: verify the layer that stopped the chain
+
+In the phishing case, the mail gateway, endpoint control, and identity service provide evidence at different points. First align their timestamps and identify the same message, recipient, host, and user. Verify that endpoint protection blocked the attachment before it executed, rather than only quarantining a later copy. Review the host process timeline for a child process from the mail client, file writes, or a connection associated with the attachment. Then check identity records for successful sessions and token use during the same period. A lack of unfamiliar sign-ins narrows the evidence but does not prove that the endpoint had no activity.
+
+The controls also have different owners. The messaging team can confirm delivery and message identity; endpoint staff can confirm the block and any process evidence; identity staff can check session records. The SOC should retain a single timeline with source references rather than treating each green dashboard as proof of total protection. If the file was blocked and no later process or session evidence exists, record the observed containment and the remaining visibility gaps. If a second workstation received the same message, expand the search to other recipients before closing the incident.
+
+A useful verification is to confirm the endpoint sensor was reporting during the relevant interval and that identity logs cover the same time range. If a source is missing, name that limitation. Do not isolate a clinical workstation automatically: confirm its role with the clinical owner and follow the approved response process. Layered defense reduces the chance that one missed control becomes a full incident, but each layer still needs evidence and an accountable owner.
+
+:::warning Common pitfalls
 - **Expecting any single control to be perfect.** Plan for each layer to fail sometimes.
 - **Stacking identical controls.** Two filters with the same blind spot are not two layers.
 - **Prevention only.** Without detection and response layers, a bypass goes unnoticed.
 - **Flat networks.** Without segmentation, one compromised host can reach everything.
 - **Ignoring people and process.** Training, procedures and least privilege are layers too.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain the goal of defense in depth: multiple independent layers so one failure does not cause a breach.
 - Identify layers from policy and physical through perimeter, network, host and application to data.
 - Describe supporting principles: diversity of controls, least privilege, segmentation, prevent, detect and respond.
 - Analyze an incident to see which layer stopped or detected it.
+:::
+
+:::predict A suspicious email reaches a user, endpoint protection blocks its file, and identity logs show no unfamiliar successful sign-in. What supports containment before closure?
+Confirm the block preceded execution, correlate mail and endpoint times, and check process, file, and session records for follow-on activity. Delivery alone does not establish execution.
+:::
 
 ## Summary
 

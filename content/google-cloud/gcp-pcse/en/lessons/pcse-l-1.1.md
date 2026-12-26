@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An enterprise bank acquired a regional lender with 2,400 employees managed in an on-premises Active Directory domain. The security team just opened a high-priority ticket with four findings from an internal readiness review. First, engineers are creating unmanaged personal consumer accounts to access Google Cloud projects. Second, three former contractors still appear in Google Cloud IAM bindings because offboarding from Active Directory never removes their cloud access. Third, six engineers hold the Cloud Identity super administrator role for daily tasks. Fourth, an external audit firm needs temporary console access for 30 auditors without provisioning Google Cloud Identity user accounts for them. You must design a Cloud Identity and federation architecture that fixes all four findings.
+:::
 
 ## What you need to know
 
@@ -152,20 +152,40 @@ gcloud iam workforce-pools providers create-oidc auditor-idp \
 
 Now grant read-only IAM roles (such as `roles/viewer` or `roles/logging.viewer`) to the mapped workforce pool group principal. When the engagement ends, disable the provider or update the `attribute-condition`, revoking all 30 auditors in one change.
 
-## Common pitfalls
+:::predict The lender's directory team reports that GCDS completed a simulated run with 312 proposed suspensions after a new LDAP search base was entered. The HR roster still shows those users as active, while the Google Admin audit log shows no corresponding termination events. What should the administrator do before the scheduled sync?
+Do not apply the proposed suspensions. Keep the last known good synchronization configuration, compare the LDAP search base and filters with the authoritative HR population, and rerun a simulation. The count is evidence of a scope or source discrepancy, not evidence that 312 employees left. Confirm representative users and groups in both directories, then approve a bounded sync only after the proposed changes match the roster.
+:::
 
+### Reading identity evidence before changing access
+
+A directory integration should be treated as a controlled data pipeline. When a user is missing from a group, first determine which system owns that attribute. GCDS is commonly configured as a one-way synchronization process, so a group edited in the Admin console may be reset at the next run. An SSO failure has a different evidence trail: the user may exist and be active in Cloud Identity while the IdP rejects the authentication request. Check the user state, group membership, sync report, and IdP event separately. A single symptom such as “cannot open the console” does not identify which layer failed.
+
+The bank's 312 proposed suspensions illustrate why a preview is operational evidence. The administrator should compare the exact scope, not merely the total. A changed base DN can make valid users invisible to the sync query. A changed filter can omit a whole OU. A genuine HR termination batch can also create a large count, but that explanation requires matching source records and a change record. Use a small sample across departments and employment states. Confirm that expected employees remain in scope and that known terminated accounts are selected. Safety limits reduce the impact of a bad run, but they do not prove that the run is correct.
+
+Access for the 30 auditors presents a separate identity boundary. Workforce Identity Federation can let external identities reach Google Cloud resources through a workforce pool without creating Cloud Identity accounts. The pool provider must validate the external issuer and map stable claims to Google attributes. IAM bindings should target the intended workforce pool principal or principal set and the specific resource. A broad group claim from the audit firm's tenant should not automatically mean project-wide access. Agree on the claim value with the partner, test it with a non-production resource, and grant only the read permissions required for the audit. Federation to Google Cloud does not create Google Workspace accounts or grant Drive access.
+
+Keep recovery independent from routine federation. Two protected super administrator accounts provide a way to repair domain settings if the external IdP or its network path is unavailable. Their use should be exceptional, monitored, and reviewed after each event. Daily cloud administration should use delegated roles and named identities. The reason is accountability as well as availability: if a shared emergency account is used for ordinary work, the log can show the account but not reliably establish which operator made a change. Store recovery credentials under an approved custody process and test the documented recovery procedure without weakening the controls.
+
+Lifecycle automation should also be verified end to end. A termination in HR may suspend an IdP account, remove a directory group, or trigger a provisioning action. Those are related but distinct events. Verify that the relevant process removes Google Cloud access, including direct IAM bindings and memberships that were granted outside the normal group workflow. A suspended identity cannot start a new SSO session, but already issued sessions and separately provisioned credentials may have their own expiration and revocation behavior. Keep the offboarding checklist explicit about each access path.
+
+For scripts, prefer an auditable API workflow with narrow scopes, a service identity designed for automation, and logs that identify the initiating actor. The Admin SDK Directory API and Cloud Identity Groups API address different directory resources, so select the API that owns the object being changed. A script that edits group membership should validate the target group, report proposed changes, and use an approval boundary for high-impact removals. Store configuration in reviewed source control, but do not place user secrets or recovery credentials in the repository.
+
+The competing explanations in this case are a real termination wave, an LDAP query error, and a change in GCDS configuration. The evidence currently favors a configuration scope problem because HR still lists the people as active and no matching termination events appear in the audit record. That conclusion is provisional until the exact LDAP query and sample records are checked. Separating source-of-truth evidence from destination symptoms prevents a fast but damaging “fix,” such as deleting accounts manually in Google Admin.
+
+:::warning Common pitfalls
 - **Running GCDS without deletion thresholds.** An unreachable LDAP container can look empty to GCDS and suspend every user in Cloud Identity. Always configure safety limits and test with simulation mode first.
 - **Using super administrator accounts for routine IAM work.** Super administrators bypass SAML SSO and hold full control over the domain and organization link. Keep them strictly as break-glass accounts with hardware security keys.
 - **Expecting GCDS to migrate passwords.** GCDS syncs user objects and group memberships, not Active Directory password hashes. Plan SAML SSO or Password Sync separately before onboarding users.
 - **Using Workforce Identity Federation when Google Workspace or native Google Groups are required.** Workforce Identity Federation only issues credentials for Google Cloud APIs, `gcloud`, and the Cloud console; it does not provision Workspace mailboxes or Cloud Identity managed groups.
 - **Allowing unmanaged consumer accounts on corporate domains.** Without domain verification and consumer-account transfer, engineers can create personal accounts with corporate emails that escape offboarding and MFA policies.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose **GCDS** for one-way sync from Active Directory or LDAP, and choose **SCIM / IdP provisioning** with SAML SSO for automated cloud user lifecycle management.
 - Remember that **super administrators bypass SAML SSO** and must be minimized, protected with hardware 2SV keys, and separated from daily administrative duties.
 - Use the **Admin SDK Directory API** and **Cloud Identity Groups API** (including security-labeled groups) to administer users and groups programmatically.
 - Distinguish **Cloud Identity + SSO** from **Workforce Identity Federation** (which removes the need to manage Cloud Identity accounts for external or multi-cloud users).
+:::
 
 ## Summary
 

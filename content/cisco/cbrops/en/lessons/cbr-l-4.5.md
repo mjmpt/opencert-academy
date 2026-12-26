@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A university's network security team has a limited budget for monitoring storage. The internet link runs at 10 Gbps on average during the day. One proposal is to capture every packet on the link and keep it for 30 days. Another is to export NetFlow from the border routers and keep it for a year. The CIO asks the SOC lead what the SOC would gain and lose with each choice, using last term's incident, a compromised research server that sent data out for three months, as the test case.
+:::
 
 ## What you need to know
 
@@ -102,20 +102,29 @@ tcpdump -i eth2 -nn -s 0 -w edge-%Y%m%d%H.pcap -G 3600 'not (host 10.0.0.50 and 
 
 This rotates files every hour and excludes a high-volume backup flow, saving space for traffic that matters.
 
-## Common pitfalls
+### Compare an export with a transfer record
+A flow collector reports 6.1 GB sent by a server. An approved transfer job lists a 5.8 GB archive during the same hour. Before treating the difference as a second transfer, check whether both reports use the same units, direction, time window and accounting layer. A flow total may include other sessions, and a job summary may describe only the archive contents.
 
+Ask the service owner for the job identifier, destination, completion status and recorded file size. Compare them with the relevant flow intervals. If the archive transfer accounts for only part of the window, report what remains unexplained. The flow record can justify follow-up without claiming to identify the contents of encrypted traffic.
+
+:::predict NetFlow shows RS-12 sent 6.1 GB to an external address over SFTP, but the payload is encrypted. What can the analyst establish from this record?
+The analyst can establish timing, endpoints, protocol, duration, and byte counts, but cannot identify the transferred file contents from NetFlow.
+:::
+
+:::warning Common pitfalls
 - **Expecting payload in NetFlow.** Flow records have metadata and counters only.
 - **Planning long retention of full packets on fast links.** The storage cost is huge; size it first.
 - **Ignoring sampling.** Sampled NetFlow gives estimates and can miss short connections.
 - **Assuming capture shows content.** Most traffic is encrypted; capture then gives mostly metadata.
 - **Forgetting privacy.** Packet capture holds user content; restrict access and retention.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare full packet data with NetFlow and IPFIX transactional data.
 - Explain content, size, retention and the questions each answers.
 - Recognize NetFlow record fields and what they reveal.
 - Describe how the two are combined in network traffic analysis.
+:::
 
 ## Summary
 

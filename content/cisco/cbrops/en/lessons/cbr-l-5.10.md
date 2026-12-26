@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A threat intelligence analyst at an energy company is asked to brief the SOC on a phishing campaign that has hit three companies in the sector. The SOC has its own evidence from one blocked attempt: an email with a link to a fake login page, a domain registered two days earlier, and a second-stage payload seen in a sandbox. The SOC lead wants two things: to know where the company stopped the attack and where it could have stopped it earlier, and to build a picture of the attacker that can be shared with the other companies. The analyst uses the Cyber Kill Chain for the first question and the Diamond Model for the second.
+:::
 
 ## What you need to know
 
@@ -95,20 +95,24 @@ Meta            2026-11-24 07:12 UTC, phase delivery, result failed, direction i
 
 The analyst pivots from the infrastructure corner: passive DNS shows two more look-alike domains on the same IP, one for a fourth energy company. That company is warned through the sector ISAC. The shared report uses the diamond so other analysts can pivot from any corner.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Mixing up weaponization and delivery.** Weaponization builds the package; delivery sends it.
 - **Stopping at the first detection.** Ask where the chain could be broken earlier.
 - **Leaving diamond corners empty.** Unknown is fine; mark it and keep pivoting.
 - **Using only one model.** Each answers a different question.
 - **Ignoring internal movement.** The Kill Chain covers it poorly; use ATT&CK there.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Name the seven Kill Chain phases in order and place an event in the right phase.
 - Name the four Diamond Model core features and describe pivoting.
 - Know the meta-features: timestamp, phase, result, direction, methodology, resources.
 - Explain how the Kill Chain, the Diamond Model and ATT&CK complement each other.
+:::
+
+## Case review: evidence, alternatives, and resolution
+
+A short containment interval is not automatically a good outcome. The second case may have reduced spread quickly but caused avoidable service impact, while the first may reflect a complex scope or an agreed safe change window. Define each clock consistently: the start event, the stop event, time zone, pause rules, and whether acknowledgement, containment, eradication, or recovery is being measured. Preserve the timestamps from alert creation, analyst acknowledgement, incident declaration, approved action, and validation. Separate elapsed time from staffed working time if both are useful. Then compare case severity, initial scope, business criticality, staffing, dependencies, and confidence in the evidence. A fast metric achieved by prematurely closing an alert or selecting a blunt action rewards the wrong behavior. Pair speed measures with quality indicators such as recurrence, missed scope found later, customer impact, and completeness of records. Use a sample large enough to avoid treating one unusual case as a trend. Review outliers with responders to find bottlenecks in access, approvals, telemetry, or runbooks. The value of measurement is operational learning, not ranking analysts without context. In this example, the first case may be the stronger response if containment was deliberate and verified; the second needs review of dependency mapping and decision criteria. The metric alone cannot settle it.
 
 ## Summary
 
@@ -117,3 +121,54 @@ The analyst pivots from the infrastructure corner: passive DNS shows two more lo
 - The Diamond Model links adversary, capability, infrastructure and victim.
 - Analysts pivot across diamond edges to find related activity.
 - Use the Kill Chain for phases, the Diamond for intelligence and ATT&CK for detail.
+
+```oca-lab
+{
+  "id": "cbrops-5-10-branch-decision",
+  "type": "branch",
+  "title": "Interpret response metrics",
+  "prompt": "Choose the response supported by the evidence, then reassess after the new case fact appears.",
+  "start": "metrics",
+  "nodes": {
+    "metrics": {
+      "prompt": "Two incidents have different severity and business impact. One has a shorter containment time but caused a broad outage. What should the review do?",
+      "choices": [
+        {
+          "label": "Compare the raw times and rank the responders by speed.",
+          "verdict": "avoid",
+          "outcome": "The ranking mixes different response conditions.",
+          "explain": "Raw time ignores severity, scope, and service impact and can reward a harmful shortcut."
+        },
+        {
+          "label": "Check clock definitions and case context, then pair elapsed time with impact, recurrence, and scope quality.",
+          "verdict": "best",
+          "outcome": "The review compares intervals with consistent start and end events.",
+          "explain": "Consistent definitions and outcome measures make the comparison meaningful and support improvement rather than speed-only incentives.",
+          "next": "followup"
+        }
+      ]
+    },
+    "followup": {
+      "prompt": "The shorter response followed an unverified isolation of a shared service. What is the useful follow-up?",
+      "choices": [
+        {
+          "label": "Review dependency mapping and authorization criteria, then assign corrective work with an owner and due date.",
+          "verdict": "best",
+          "outcome": "Dependency and approval delays now have an owner for follow-up.",
+          "explain": "The review targets the process gap behind avoidable impact and creates a measurable improvement."
+        },
+        {
+          "label": "Exclude the incident from all metrics so the reported average looks stable.",
+          "verdict": "avoid",
+          "outcome": "Dropping the slow case distorts the reported average.",
+          "explain": "Removing an inconvenient outcome hides a real process weakness. Retain the record and explain any metric treatment transparently."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict During a review, one incident has a 12 minute detection time and a 4 hour containment time. Another was contained in 20 minutes but affected more endpoints because the first responder isolated a shared service without checking dependencies. Which response should be called better? Define the evidence and safeguards needed before comparing these outcomes.
+The metric alone cannot rank the responses. Compare severity, impact, scope, timestamp definitions, and recurrence, then review the avoidable service impact in the second case. Revisit the evidence before escalating the conclusion.
+:::

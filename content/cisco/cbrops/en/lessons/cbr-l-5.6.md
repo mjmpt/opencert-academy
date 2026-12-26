@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A finance employee at a logistics company resigns and joins a competitor. Two weeks later, a customer says the competitor quoted them prices that match the company's confidential pricing model. Legal asks the security team to examine the employee's returned laptop, the file server logs and the email system, and warns that the results may end up in court. The analyst who takes the laptop has done many malware investigations, but never one where evidence handling will be challenged by a lawyer. Every step now needs to follow forensic practice.
+:::
 
 ## What you need to know
 
@@ -110,21 +110,25 @@ On a working copy of the image, the analyst filters for files in the last 30 day
 
 The report states the questions asked, the evidence collected with hashes, the tools and versions used, each finding with the supporting artifact and timestamp, and the limits (the USB device itself was not recovered). It is written so a non-technical reader, such as a judge, can follow it. Legal decides next steps.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Working on the original.** Always analyze a verified copy.
 - **Skipping the chain of custody.** One unrecorded transfer weakens all the evidence.
 - **Ignoring volatility.** Shutting down first loses memory evidence.
 - **Unsynchronized clocks.** Timelines across sources do not line up.
 - **Overstating findings.** Report what the evidence shows, and its limits.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Name the four phases of SP 800-86: collection, examination, analysis, reporting.
 - Order data sources by volatility.
 - Explain write blockers, bit-for-bit images and hash verification.
 - Define chain of custody and best evidence.
 - Distinguish direct, corroborating and indirect evidence.
+:::
+
+## Case review: evidence, alternatives, and resolution
+
+A profile describes expected behavior by segment, direction, time, volume, ports, duration, and critical assets. The spike is a real deviation from the current baseline, but a deviation is not automatically malicious. The approved destination supports a backup explanation, while the timing mismatch may indicate a changed schedule, a delayed job, or unauthorized use of a trusted service. Check the backup console’s job ID, change records, server process, destination identity, and flow byte counts. Compare both directions and session duration. Confirm that the cloud range is still assigned to the organization’s provider and that the server is the expected source. A logging gap is another possibility: time-zone or exporter changes can make an expected job appear outside its window. Validate exporter timestamps and sampling before changing alert thresholds. If the job owner confirms a documented schedule change and matching records show expected files and volume, update the baseline through change control. If no approved job explains the transfer, preserve flow records and investigate the host. A broad allowlist for the cloud range would hide future misuse and is not a sound resolution. Profiles need enough history to include month-end, weekends, and seasonal work, but expanding the baseline to absorb unexplained activity teaches the system that abnormal behavior is normal. Set thresholds that prompt review, attach the evidence, and revisit them after operational changes. Measure the profile’s usefulness by whether analysts can explain deviations and route them to the right owner.
 
 ## Summary
 
@@ -133,3 +137,7 @@ The report states the questions asked, the evidence collected with hashes, the t
 - Write blockers and hashes prove integrity; analyze copies, not originals.
 - Chain of custody records every hand that touched the evidence.
 - Reports state methods, findings and limits in plain language.
+
+:::predict A branch office normally sends 2 to 4 Mbps overnight. On Tuesday, flow records show 18 Mbps from a backup server to an approved cloud range for 40 minutes. There is no new destination, but the transfer is outside the recorded backup window. Is this an incident, a baseline exception, or a monitoring defect? Resolve the alternatives using evidence.
+Verify the job ID, owner, change record, process, and exporter time basis. Update the baseline only after an approved schedule change is confirmed. Revisit the evidence before escalating the conclusion.
+:::

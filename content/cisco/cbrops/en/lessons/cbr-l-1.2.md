@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A hospital wants better visibility after a ransomware scare at a neighboring clinic. In the planning meeting, the network team proposes a new intrusion prevention system (IPS) at the data center edge. The desktop team wants an endpoint agent on every workstation. The biomedical engineering team says its infusion pumps and imaging devices cannot run any agent and must not be patched without vendor approval. The CISO asks the SOC lead a direct question: "What would each option see, what would it miss, and how do we bring it all together so the analysts are not drowning in consoles?"
+:::
 
 ## What you need to know
 
@@ -101,20 +101,57 @@ Suppose a phishing email drops a malicious script on a nurse's workstation, whic
 
 The pumps have no agent, so the plan relies on segmentation and network monitoring. If a pump suddenly talks to a workstation VLAN or the internet, the network sensor and NetFlow records show it, and the SIEM raises an alert.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "cbrops-telemetry-gap",
+  "type": "branch",
+  "title": "Triage the missing endpoint timeline",
+  "start": "agent",
+  "nodes": {
+    "agent": {
+      "prompt": "The workstation EDR agent reports healthy, its last event is 19 hours old, and firewall logs show outbound sessions during the gap. What should the analyst verify first?",
+      "choices": [
+        {"label": "Check heartbeat delivery, endpoint clock, and collector queue, then align the gap with the firewall timestamps.", "verdict": "best", "next": "resolve", "outcome": "The team tests whether EDR evidence for this host and interval reached the search system.", "explain": "A healthy service state does not establish event delivery; the clock and collector can explain an empty search."},
+        {"label": "Close the alert because the agent status says healthy.", "verdict": "avoid", "outcome": "The outbound sessions remain unexplained while endpoint telemetry is missing.", "explain": "Service health is not proof that process events arrived during the 19-hour gap."}
+      ]
+    },
+    "resolve": {
+      "prompt": "After preserving the firewall sessions and delivery evidence, the collector begins receiving events again. What is the next useful scope check?",
+      "choices": [
+        {"label": "Correlate process and file events for the same workstation and interval, then check whether other recipients or hosts show the same activity.", "verdict": "best", "outcome": "The analyst can distinguish a host-specific event from a broader pattern and retain the evidence gap.", "explain": "Firewall records show connections but not the initiating process or payload; endpoint and recipient evidence answer different parts of the case."},
+        {"label": "Treat one outbound destination as proof that the workstation is compromised and stop collecting records.", "verdict": "avoid", "outcome": "The incident scope and cause remain unsupported.", "explain": "A connection during a telemetry gap needs corroboration from process, identity, or approved destination records."}
+      ]
+    }
+  }
+}
+```
 
+### Ticket review: test the telemetry path before declaring a clean host
+
+For the workstation in the scenario, an agent's healthy service state is only one part of endpoint coverage. Record the endpoint identity, last event timestamp, agent policy, and collector destination. Compare the endpoint clock with the firewall timestamps, then inspect heartbeat delivery and collector queue health. A clock mismatch can make recent events appear outside the search window; a disconnected or backlogged collector can make the search empty. Preserve the firewall sessions and endpoint status before restarting or reinstalling the agent, since those actions can change the evidence.
+
+The next source depends on what the firewall record establishes. A destination and time can show that a connection occurred, but encrypted traffic does not identify the process or payload. If EDR resumes, correlate the process tree and file activity for the same host and interval. If the device is an infusion pump that cannot run an agent, use the network sensor, segmentation logs, and the device management records instead. Do not use the absence of endpoint events as a clean result until the collection path is shown to be working for the period under review.
+
+The SIEM alert should retain source references and uncertainty rather than merge unrelated observations into a single claim. SOAR can open the ticket and enrich the destination, but isolation of a clinical system remains subject to an analyst decision and the clinical impact process. Verify whether the host is clinical before any containment action, and record who approved it.
+
+:::warning Common pitfalls
 - **Assuming network tools see everything.** Encryption hides payloads; endpoint data fills the gap.
 - **Assuming every device can take an agent.** Plan agentless coverage for appliances, medical, industrial and IoT devices.
 - **Calling a SIEM a SOAR.** A SIEM correlates and alerts; a SOAR runs response playbooks.
 - **Relying only on signature antivirus.** It misses new and fileless malware.
 - **Automating destructive actions without approval.** Isolating a clinical workstation can affect patients; keep a human decision for high-impact steps.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare network, endpoint and application security systems by what they see.
 - Compare agent-based and agentless protection and when each fits.
 - Contrast legacy antivirus with modern antimalware and EDR.
 - Distinguish log management, SIEM and SOAR by their main job.
+:::
+
+:::predict EDR says an agent is healthy but has sent no events for 19 hours while firewall logs show outbound sessions. What should the analyst establish before treating an empty search as clean?
+Check heartbeat and collector delivery, endpoint clock, policy, and queue status. The network evidence plus telemetry gap means absence of EDR events cannot establish a clean endpoint.
+:::
 
 ## Summary
 

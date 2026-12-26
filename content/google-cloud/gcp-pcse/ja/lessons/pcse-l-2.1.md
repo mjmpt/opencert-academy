@@ -1,14 +1,63 @@
 ---
 id: pcse-l-2.1
 exam: gcp-pcse
+exam_version: English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)
+objective_ids:
+- pcse-2.1
 lang: ja
-title: "境界セキュリティの設計と構成"
-summary: "Cloud NGFWルールとL7インスペクション、Identity-Aware Proxy、Cloud Armor WAF、Secure Web Proxy、Certificate Authority Service、Cloud DNSSEC、API制限を使用してGoogle Cloudネットワーク境界を保護します。"
+title: 境界セキュリティの設計と構成
+summary: Cloud NGFWルールとL7インスペクション、Identity-Aware Proxy、Cloud Armor WAF、Secure Web Proxy、Certificate Authority Service、Cloud DNSSEC、API制限を使用してGoogle
+  Cloudネットワーク境界を保護します。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/firewall/docs/about-firewalls
+  title: Cloud NGFW overview (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - cloud ngfw
+- url: https://cloud.google.com/iap/docs/concepts-overview
+  title: Identity-Aware Proxy overview (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - identity-aware proxy
+- url: https://cloud.google.com/armor/docs/cloud-armor-overview
+  title: Cloud Armor overview (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - cloud armor
+  - waf
+- url: https://cloud.google.com/secure-web-proxy/docs/overview
+  title: Secure Web Proxy overview (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - secure web proxy
+- url: https://cloud.google.com/certificate-authority-service/docs/ca-service-overview
+  title: Certificate Authority Service overview (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - certificate authority service
+- url: https://cloud.google.com/dns/docs/dnssec
+  title: DNSSEC overview (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - dnssec
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 金融サービスチームが、グローバル外部Application Load Balancerの背後にある外部顧客ポータルと、Compute Engine VM上の社内管理ダッシュボードを運用しています。ペネトレーションテストで、テスターは4つの弱点を報告しました。公開ポータルにOWASP SQLインジェクションおよびDDoSレート制限保護がないこと、エンジニアがバックエンドVMを管理するためにパブリックIPアドレス上でSSHポート22を開放していること、アウトバウンドワークロードがインターネット上の任意のドメインから任意の実行可能ファイルを取得できること、そして内部マイクロサービスが管理された信頼のルートなしに自己署名TLS証明書を使用していることです。インバウンド、アウトバウンド、L7インスペクション、DNS整合性、証明書、API攻撃面の削減を網羅した多層的な境界防御を構築する必要があります。
+:::
+
+:::predict 管理VMに外部IPはありません。VPCファイアウォールは `35.235.240.0/20` からの TCP 22 のみを許可し、管理者の IAP トンネルは成功しますが、ゲストへのログインは拒否されます。一方、管理者は IAP 経由で内部運用Webアプリを開けます。失敗境界に直接合致する次の確認事項は何ですか？
+管理者の OS Login または承認済みゲストアカウント設定と、必要なログイン権限を含め、VMのゲストログイン経路を確認します。トンネルの成功は IAP とネットワーク経路が機能していることを示します。別のWebアプリにアクセスできても、ゲストOSログインの設定が適切とは限りません。ファイアウォールを広げたり、パブリックIPを追加したりしないでください。
+:::
 
 ## 押さえておくべきこと
 
@@ -132,22 +181,59 @@ gcloud compute ssh admin-bastion-01 --zone=us-central1-a --tunnel-through-iap
 
 4番目に、内部サービス向けの短命なmTLS証明書を発行するためにDevOpsティアで**Certificate Authority Service** CAプール（`internal-sub-ca-pool`）を構築し、パブリックCloud DNSゾーンで**DNSSEC**を有効にし（`gcloud dns managed-zones update public-zone --dnssec-state=on`）、`constraints/gcp.restrictServiceUsage`経由で有効化されたプロジェクトAPIを制限します。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **IAPを使用する代わりにTCPポート22で`0.0.0.0/0`を開放すること。** パブリックSSHは自動ブルートフォース攻撃を招きます。必ず外部IPを削除し、`roles/iap.tunnelResourceAccessor`と併用して`35.235.240.0/20`からのインバウンドのみを許可してください。
 - **Cloud Armorを有効にしてもバックエンドサービスにアタッチしないこと。** セキュリティポリシーを作成しただけでは、対象の外部ロードバランサーのバックエンドサービスにバインドするまで何も機能しません。
 - **アウトバウンドのVPCエグレスフィルタリングにCloud Armorを使用すること。** Cloud Armorは外部ロードバランサーに到達するインバウンドトラフィックのみを検査します。エグレス制御には**Secure Web Proxy**またはCloud NGFWのFQDNルールを使用してください。
 - **ファイアウォールルールでネットワークタグとIAM管理のセキュアタグを混同すること。** `compute.instances.setTags`を持つユーザーは誰でもレガシーのネットワークタグをVMにアタッチしてファイアウォール例外を取得できてしまいます。IAMで管理された**セキュアタグ**を持つCloud NGFWファイアウォールポリシーを使用してください。
 - **本番環境でブロックする前にWAFプレビューモードをスキップすること。** `--preview`なしで厳格なOWASPルール（`sqli-v33-stable`）を有効にすると、誤検知によって正当なアプリケーションペイロードがブロックされるおそれがあります。最初にプレビューモードでテストし、ログを検査してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 外部Application Load BalancerのエッジDDoS保護、OWASP WAFフィルタリング、地域ブロック、レート制限には**Cloud Armor**を選択する。
 - ゼロトラストのWebアプリアクセス（Access Context Managerとの統合）には**Identity-Aware Proxy（IAP）**を選択し、パブリックIPなしのプライベートVMへのSSH/RDPには**IAP TCP転送（`35.235.240.0/20`）**を選択する。
 - **Cloud NGFW**（階層型ポリシー、セキュアタグ、ファイアウォールエンドポイント経由のL7 IPS）と**Secure Web Proxy**（エグレスHTTP/HTTPS FQDNフィルタリング、TLSインスペクション、サービスアカウント認識ルール）の使い分けを把握する。
 - 管理されたプライベートPKI（mTLS、内部証明書）には**Certificate Authority Service**、パブリックゾーンの整合性には**Cloud DNSSEC**、有効なAPIを最小化するには**Service Usage制限**を使用する。
+:::
+
+```oca-lab
+{
+  "id": "pcse-21-perimeter-triage-branch",
+  "type": "branch",
+  "title": "境界アクセスとエグレスを切り分ける",
+  "start": "portal",
+  "nodes": {
+    "portal": {
+      "prompt": "ポリシー変更後、顧客ポータルで要求が拒否されるとの報告があります。外部ロードバランサーは正常で、Cloud Armorログには特定ルールとの一致が記録されています。次に行う安全な診断手順は何ですか？",
+      "choices": [
+        {"label": "すべてのセキュリティポリシールールを無効にしてバックエンドを公開状態にする", "verdict": "avoid", "outcome": "拒否の症状は消えるかもしれませんが、無関係な保護も取り除かれます。", "explain": "広範な無効化は証拠の境界を壊し、報告された要求に一致していない制御まで削除します。"},
+        {"label": "アプリ所有者と一致した要求サンプルを確認し、限定的なプレビュー調整を検証する", "verdict": "best", "outcome": "強制を変更する前に、誤検知と望ましくない要求を区別できます。", "explain": "バックエンドが正常で特定ルールが一致したため、調査対象はポリシー判断に絞られます。狭い範囲のレビュー済みプレビュー変更なら、有用な証拠を保ち影響を限定できます。", "next": "egress"}
+      ]
+    },
+    "egress": {
+      "prompt": "ビルドワーカーが未承認のHTTPSパッケージホストに接続できます。Cloud Armorには、この接続に一致する受信ロードバランサーイベントがありません。ネットワークチームが評価すべき制御は何ですか？",
+      "choices": [
+        {"label": "ワーカーIDと承認済み宛先セットに対する Secure Web Proxy ポリシーを評価する", "verdict": "best", "outcome": "エグレス要求はアウトバウンドWebトラフィック向けの制御で評価されます。", "explain": "証拠が示すのはアウトバウンドHTTPSです。Secure Web Proxy は、サポートされる構成でワークロードID条件を使うHTTP/HTTPS宛先ポリシーに適しています。"},
+        {"label": "ポータルバックエンドに Cloud Armor ルールを追加し、ワーカーのエグレスもフィルターされるとみなす", "verdict": "avoid", "outcome": "ワーカーのアウトバウンド接続はポータルのバックエンドポリシー経路の外に残ります。", "explain": "Cloud Armor はサポートされるロードバランサートラフィックを保護します。バックエンドポリシーはビルドワーカーからの無関係なアウトバウンド接続を制御しません。"}
+      ]
+    }
+  }
+}
+```
 
 ## まとめ
+
+### 観測したトラフィックから境界を切り分ける
+
+サポートチケットには、ポータルでHTTPS要求が大量に拒否されること、管理者がプライベートVMへのアクセスを必要としていることが記載されています。さらに、ビルドワーカーが未承認の外部パッケージ配布先へ接続できます。これらは異なる制御点にまたがります。要求ログとリソース経路を確認し、ポータル要求が外部ロードバランサーのバックエンドに到達したか、管理者がWebアプリを使うのかSSHトンネルを開くのか、ビルドワーカーの宛先がHTTPかHTTPSかを特定します。単一の境界製品ですべての経路は制御できません。
+
+ポータル要求では、該当バックエンドサービスに関連付けられた Cloud Armor セキュリティポリシーを調べ、一致したルールとプレビューまたは強制の結果を確認します。ポリシーオブジェクトを作成しただけで関連付けていなければ、バックエンドは保護されません。レート制限では、同じ企業NAT配下の多数のユーザーを一つの送信元と扱うことがあります。閾値を変える前に、観測されたキーと要求分布を業務パターンと照合します。WAFの一致は悪意ある要求の場合も、ルール署名に似た正当なペイロードの場合もあります。ログ証拠を保全し、可能な範囲で狭いプレビュー調整をテストし、本番の強制を変更する前にアプリ所有者の確認を得ます。
+
+管理者アクセスでは、Identity-Aware Proxy のWebアプリ要求とVMへのTCP接続を区別します。Webアプリ向け IAP と IAP TCP forwarding は別のアクセス経路です。プライベートVMでは、不要な外部アドレスがないこと、ファイアウォールが必要なポートで IAP TCP forwarding の送信元範囲を許可すること、ユーザーに必要なトンネルおよびVMログイン権限があることを確認します。トンネルが開いてもログインに失敗する場合、原因はネットワーク経路ではなくゲストOSのID設定かもしれません。IAM問題の切り分けにSSHを広く開放しないでください。
+
+ビルドのエグレスには Cloud Armor は適しません。Cloud Armor はサポート対象のロードバランサートラフィックを保護します。Secure Web Proxy は、サポートされる構成でワークロードID条件を含むHTTP/HTTPS宛先制御を適用できます。Cloud NGFW はネットワークファイアウォールポリシーとサポートされるL7検査に適します。宛先がドメイン、IP、またはHTTP以外のプロトコルかを見極め、そのトラフィックを観測できる制御を選びます。Certificate Authority Service はプライベート証明書発行に対応し、DNSSEC はDNS応答の完全性を保護します。どちらもエグレスフィルタリングの代替ではありません。組織ポリシーは公開サービス面を減らせますが、個々の要求は検査しません。
+
+すべての変更に検証経路が必要です。WAF更新では代表的なアプリ要求を試し、バックエンドの健全性を確認します。IAPでは承認済み管理者IDで試し、未承認IDが引き続き拒否されることを確認します。エグレスでは必要なパッケージレジストリへの接続が成功し、未承認宛先が意図した制御点で拒否されることを確かめます。ログ、ポリシーバージョン、対象リソース、承認者、ロールバック手順を変更記録に残します。これによりルーティングや健全性の問題と認可問題を分離し、原因を隠す広い例外を避けられます。
 
 - `compute.vmExternalIpAccess`でパブリックIPの露出を最小限に抑え、外部IPは管理された境界ゲートウェイにのみ予約します。
 - Cloud Armorは外部ロードバランサーにエッジDDoSおよびL7 WAF防御を提供し、Secure Web ProxyはFQDNとワークロードIDによってアウトバウンドHTTP/HTTPSエグレスを管理します。

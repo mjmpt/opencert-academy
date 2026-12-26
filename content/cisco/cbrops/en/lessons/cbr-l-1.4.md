@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A manufacturing company's weekly vulnerability scan reports 1,200 findings. The IT manager asks the SOC to tell him which ones to fix first, because his team can patch about 60 systems per week. A few days later, a news alert says a criminal group is actively using a flaw in the company's VPN appliance, and a public proof-of-concept exploit is on a code-sharing site. The board wants to know: "Are we at risk, and how much?" The analyst must explain the difference between a vulnerability, a threat, an exploit and risk, and then rank the work.
+:::
 
 ## What you need to know
 
@@ -106,20 +106,32 @@ The analyst writes: "We have a vulnerability in our VPN. A known criminal group 
 
 Because exploitation is active, patching is not enough. The SOC searches VPN logs for the indicators published with the alert, and looks for unusual sessions in the weeks before the patch. Reducing risk going forward does not answer whether the past was safe.
 
-## Common pitfalls
+### Worked risk decision: score exposure without claiming exploitation
 
+The public gateway has a documented vulnerability, but the affected function requires an account and supports a critical service. Those facts inform likelihood and impact separately. Public reachability can increase exposure, while the account requirement changes the access assumptions. Critical service dependency increases potential business impact. None of these facts proves that an attacker used the flaw. Keep the vulnerability record distinct from an incident record unless logs or other evidence show exploitation.
+
+Before assigning a treatment date, verify the product and version against the vendor advisory, identify which gateway instances expose the affected function, and confirm whether authentication is actually enforced on the relevant path. Review the current vulnerability assessment for its assumptions and record any environmental context that changes the risk. The score is a prioritization aid, not a substitute for the evidence. A public service with a high-impact role may justify an emergency change even when exploitation is unconfirmed, while a test system could receive a different treatment based on its exposure and business role.
+
+If a patch cannot be applied immediately, document a temporary reduction such as limiting the VPN to known ranges or restricting access to the affected function, then verify the control in configuration and access logs. Set an owner, expiry or review date, and the patch window. Search relevant authentication and gateway logs for signs of use during the exposure period, but do not call the system compromised from the vulnerability alone. If evidence of exploitation appears, open a separate incident and preserve the original logs before remediation.
+
+:::warning Common pitfalls
 - **Treating CVSS as risk.** CVSS rates technical severity; risk adds exposure, asset value and threat activity.
 - **Mixing up threat and vulnerability.** The attacker or event is the threat; the weakness is the vulnerability.
 - **Calling a vulnerability an exploit.** The exploit is the method or code that uses the weakness.
 - **Accepting risk informally.** Acceptance needs a named owner and a record.
 - **Patching an actively exploited flaw without checking for past compromise.** Look for signs of earlier exploitation too.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish risk, threat, vulnerability and exploit in a scenario.
 - Explain risk as likelihood combined with impact, and how scoring and weighting work.
 - Describe risk assessment and the responses: reduce, transfer, accept, avoid.
 - Recognize that active exploitation and exposure raise priority.
+:::
+
+:::predict A public gateway has a documented flaw, requires an account for the affected function, and supports a critical service. Does the flaw prove compromise, and what informs treatment?
+No. The flaw is a weakness, not evidence of exploitation. Assess exposure, prerequisites, asset impact, mitigations, and signs of use, then document a proportionate risk treatment.
+:::
 
 ## Summary
 

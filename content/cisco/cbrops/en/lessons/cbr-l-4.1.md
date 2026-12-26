@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A new analyst joins a managed security service provider. The SIEM shows events from hundreds of customers' devices, and the normalized view sometimes drops the "source device" field. On her first shift, the team lead gives her six raw events and asks her to say which technology produced each one, because the source determines how far the event can be trusted, what it can see, and where to look next. This skill also matters when a customer sends a single pasted log line in a ticket without saying where it came from.
+:::
 
 ## What you need to know
 
@@ -107,19 +107,28 @@ Event 6
 
 Events 1, 3, 4 and 6 involve the same host, 10.4.2.19 (WS-019). The proxy shows jdoe downloaded `inv.exe`; antivirus quarantined it, but the IDS shows beacon activity to 203.0.113.12, and NetFlow confirms repeated small connections to the same address. Because antivirus acts on the file but the beaconing continues, something else may already be running. The analyst checks EDR process history next.
 
-## Common pitfalls
+### Count independent observations
+A help desk ticket includes three notifications. The endpoint console raised an event at 08:15, the SIEM received its event identifier at 08:16, and an automation workflow copied the SIEM description into a ticket at 08:17. All three messages quote the same process identifier and original event. Count one underlying endpoint observation when judging corroboration.
 
+A separate identity provider record can add context if it identifies the account, device and session during the relevant interval. Verify those fields before joining the records. The same account may have several active sessions. In the handoff, list the producer of each observation and the systems that forwarded it. If a notification went missing, that map also identifies which delivery boundary to check before reopening the endpoint investigation.
+
+:::predict The endpoint records Excel spawning PowerShell, the SIEM correlates a matching alert, and the firewall records outbound HTTPS to the report domain. Which source best establishes the process behavior, and how should the other records be used?
+Endpoint telemetry establishes the process chain; the SIEM and firewall records corroborate alert correlation and network activity.
+:::
+
+:::warning Common pitfalls
 - **Treating an IDS alert as proof of compromise.** It shows a pattern on the wire, not success on the host.
 - **Expecting verdicts in NetFlow.** Flow records have no signature or content.
 - **Confusing firewall and proxy logs.** Firewalls log connections and rules; proxies log URLs and users.
 - **Assuming quarantine ends the incident.** Network evidence may show activity that started before the quarantine.
 - **Ignoring application control.** It reveals tools tunneled over allowed ports.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify whether an event came from an IDS/IPS, firewall, application control, proxy, antivirus or NetFlow.
 - State what each source can and cannot show.
 - Combine events from several sources to describe an incident.
+:::
 
 ## Summary
 

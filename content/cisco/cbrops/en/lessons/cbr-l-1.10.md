@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A threat intelligence partner warns a university that one of its addresses contacted a known command and control server at 14:32 UTC yesterday. The partner can only see the university's public address, 198.51.100.20, and the destination 192.0.2.77 on port 8443. Behind that public address sit 12,000 students and staff, all sharing it through port address translation. The analyst has firewall logs, NAT logs and flow records from the campus core. The task: find the single internal host that made the connection, so it can be isolated before it does more harm.
+:::
 
 ## What you need to know
 
@@ -105,20 +105,76 @@ Regular five-minute connections to the same destination look like command and co
 
 Without the source port, step 3 would return hundreds of translations from 198.51.100.20 at 14:32. The outside source port 40121 narrowed it to exactly one internal host.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "cbrops-pat-join",
+  "type": "branch",
+  "title": "Correlate the campus NAT translation",
+  "start": "pat",
+  "nodes": {
+    "pat": {
+      "prompt": "At 14:32 UTC, the edge records TCP 198.51.100.20:40121 to 192.0.2.77:8443. NAT maps it to 10.44.8.143:52344. What is the next investigation action?",
+      "choices": [
+        {
+          "label": "Search only the public address and destination, then assign the first matching lease.",
+          "verdict": "avoid",
+          "outcome": "The result may attribute the connection to the wrong campus device.",
+          "explain": "Many hosts can share a public address, and the first current lease may not match the recorded time."
+        },
+        {
+          "label": "Match protocol, complete outside tuple, and timestamp, then pivot to the inside tuple and the DHCP lease valid at that time.",
+          "verdict": "best",
+          "next": "host",
+          "outcome": "The shared public address is joined to a specific inside translation before host attribution.",
+          "explain": "The source port and time distinguish this translation; the time-valid lease can then identify the device."
+        }
+      ]
+    },
+    "host": {
+      "prompt": "The time-valid DHCP lease maps 10.44.8.143 to LIB-PC-031, a library public workstation. What can the analyst conclude and check next?",
+      "choices": [
+        {
+          "label": "Declare the workstation compromised because its public connection matched a threat report.",
+          "verdict": "avoid",
+          "outcome": "A network tuple is treated as proof of host compromise.",
+          "explain": "Confirm the process and destination context with host and DNS evidence before making an incident claim."
+        },
+        {
+          "label": "Record the host attribution, then correlate its process, user, DNS, and nearby flow records before assessing the connection.",
+          "verdict": "best",
+          "outcome": "The connection is tied to the correct workstation while its purpose remains evidence-based.",
+          "explain": "NAT and DHCP identify the host at the recorded time; they do not prove the payload or malicious intent."
+        }
+      ]
+    }
+  }
+}
+```
 
+### Worked correlation: preserve the translation record
+
+At 14:32 UTC, the public edge tuple identifies a connection to 192.0.2.77:8443, but multiple campus devices may share the public address. The NAT record adds the translated inside tuple and timestamp, which can identify 10.44.8.143:52344. Confirm the log's time zone, translation start time, protocol, and whether the records refer to the same connection. A destination and public address without source port and time can match several translations and lead to the wrong device.
+
+After the join, use the DHCP lease and MAC address to resolve the inside address to LIB-PC-031 for that time, not to whichever device currently has the address. Then pivot to the endpoint's process and user records, DNS history, and adjacent flow entries. Preserve the edge, NAT, lease, and endpoint events with their original timestamps. The mapping establishes which host used the translation; it does not establish what the connection carried or whether the activity was malicious. Verify the destination against the workstation's expected software and document any gaps before making an incident claim.
+
+:::warning Common pitfalls
 - **Ignoring the source port.** Behind PAT, it is the only way to separate hosts sharing one public IP.
 - **Unsynchronized clocks.** Use UTC and NTP, and allow a small time window when joining logs.
 - **Stopping at the IP address.** Use DHCP or asset data to find the device and user, since IPs change.
 - **Isolating without scoping.** Check the host's other connections for lateral movement first, or at the same time.
 - **Forgetting the protocol.** TCP and UDP flows with the same addresses and ports are different connections.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Name the five elements of the 5-tuple.
 - Use the 5-tuple and timestamps to correlate firewall, NAT, flow and proxy logs.
 - Explain why the source port is critical behind PAT.
 - Isolate a compromised host from a grouped set of logs and scope its activity.
+:::
+
+:::predict At 14:32 UTC the edge records TCP 198.51.100.20:40121 to 192.0.2.77:8443; NAT maps it to 10.44.8.143:52344. Which host is the match, and why is the public address insufficient?
+Investigate 10.44.8.143. The public address is shared by many clients through PAT; the translated source port, protocol, destination tuple, and time identify the specific internal flow.
+:::
 
 ## Summary
 

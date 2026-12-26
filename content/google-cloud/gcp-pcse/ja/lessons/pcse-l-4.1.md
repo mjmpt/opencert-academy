@@ -1,14 +1,52 @@
 ---
 id: pcse-l-4.1
 exam: gcp-pcse
+exam_version: English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)
+objective_ids:
+- pcse-4.1
 lang: ja
-title: "インフラストラクチャとアプリケーションのセキュリティの自動化"
-summary: "Artifact AnalysisによるCI/CDでのCVEスキャンの自動化、GKEおよびCloud RunでのBinary Authorizationの強制、VM ManagerによるVMおよびコンテナイメージの強化、Security PostureとSHAカスタムモジュールによるドリフト検出を行います。"
+title: インフラストラクチャとアプリケーションのセキュリティの自動化
+summary: Artifact AnalysisによるCI/CDでのCVEスキャンの自動化、GKEおよびCloud RunでのBinary Authorizationの強制、VM ManagerによるVMおよびコンテナイメージの強化、Security PostureとSHAカスタムモジュールによるドリフト検出を行います。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/artifact-registry/docs/analysis
+  title: Artifact Analysis and vulnerability scanning (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - artifact analysis
+- url: https://cloud.google.com/binary-authorization/docs/overview
+  title: Binary Authorization overview (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - binary authorization
+- url: https://cloud.google.com/compute/docs/os-patch-management
+  title: About VM Manager Patch (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - patch
+- url: https://cloud.google.com/security-command-center/docs/security-posture-overview
+  title: Security posture overview (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - security posture
+- url: https://cloud.google.com/security-command-center/docs/custom-modules-sha-overview
+  title: Overview of custom modules for Security Health Analytics (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - security health analytics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるSaaSエンジニアリングチームは、Google Kubernetes Engine（GKE）とCloud Run上でマイクロサービスを運用し、並行してレガシーのCompute Engine VMも運用しています。先月、手動レビューをすり抜けた3つの本番問題が発生しました。開発者が重大なOpenSSL CVEを含むコンテナイメージをノートPCから直接本番GKEにプッシュしたこと、20台のCompute Engine VMで緊急のOSカーネルパッチ適用が6週間遅れたこと、そしてエンジニアがコンソール上で手動でファイアウォールルールを緩和したことで承認済みのTerraformベースラインからのインフラストラクチャドリフトが発生したことです。パイプライン全体で脆弱性スキャン、デプロイメントアテステーション、OSイメージ強化とパッチ適用、態勢ドリフト検出を自動化する必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -127,20 +165,24 @@ description: "Detects VPC firewall rules allowing SSH from 0.0.0.0/0."
 
 これを**Security Postureデプロイ**（`gcloud scc posture-deployments create`）と組み合わせることで、承認済みの組織ポリシーまたはSHA検出器からの逸脱がSecurity Command Centerで態勢ドリフトとしてフラグ付けされます。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **Binary AuthorizationやGKEマニフェストで可変のコンテナタグ（`:latest`）を参照すること。** Binary Authorizationは不変の**SHA-256ダイジェスト**（`image@sha256:...`）に紐づくアテステーションを検証します。可変タグを参照するデプロイは検証に失敗するか、決定論的な検証をバイパスしてしまいます。
 - **Binary AuthorizationでGoogleシステムイメージの許可リストへの登録を忘れること。** `globalPolicyEvaluationMode: ENABLE`やシステムイメージパターン（`gke.gcr.io/*`、`us-docker.pkg.dev/gke-release/*`）を含めずに`defaultAdmissionRule`を`REQUIRE_ATTESTATION`に設定すると、GKEコントロールプレーンのアドオンのスケジューリングがブロックされるおそれがあります。
 - **OS ConfigエージェントやIAM権限なしでVM Manager Patchを有効にすること。** VM Managerには`osconfig.googleapis.com`、ゲストVM内で実行されている`osconfig-agent`、およびメタデータフラグ`enable-osconfig=TRUE`が必要です。
 - **予防的な組織ポリシーと検出的なSHAカスタムモジュールを混同すること。** 組織ポリシーは作成/更新時に非準拠のAPIリクエストをブロックするのに対し、Security Health Analyticsカスタムモジュールは既存および新規のリソースを継続的に監視し、API呼び出しをブロックすることなくSCC検出結果を発行します。両方を併用してください。
 - **`DRYRUN_AUDIT_LOG_ONLY`を無期限に有効なままにすること。** ドライランはロールアウト中にアテスターを安全に検証しますが、未承認イメージを実際に停止するには`ENFORCED_BLOCK_AND_AUDIT_LOG`に切り替える必要があります。
+:::
 
-## 試験のポイント
+:::predict リリースイメージのダイジェストは`sha256:7ac4...`で、スキャンレポートには修正可能なHIGHの検出結果が1件あります。本番GKEポリシーは脆弱性アテステーションを必須としています。ビルドジョブは完了しましたが、このダイジェストに対するアテステーションはありません。スキャンレポートがあることを理由にリリースを許可すべきですか？
+いいえ。スキャンレポートは審査の証拠ですが、設定されたアドミッション要件を満たしません。リリースをブロックしたまま、チームの文書化された重大度ポリシーに従ってください。必要に応じて修正または再ビルドし、昇格前にこのダイジェストそのものに対する必須のアテステーションを作成して検証します。タグや別のダイジェストに対するアテステーションでは、デプロイ対象が審査済み成果物であることを証明できません。
+:::
 
+:::exam-lens 試験のポイント
 - サプライチェーンフローを把握する: **Cloud Build**（ビルドしてSLSA来歴を出力）-> **Artifact Registry + Artifact Analysis**（プッシュ時/オンデマンドでCVEをスキャン）-> **Attestor**（Cloud KMSでアテステーションに署名）-> **Binary Authorization**（**GKE**と**Cloud Run**でダイジェストベースのアドミッションを強制）。
 - 自動化されたVM OSパッチ適用とOSポリシー強制には**VM Manager**（`os-config`）、ブート整合性には**Shielded VM**、ゴールデンイメージの強制には`compute.trustedImageProjects`を使用する。
 - **Security Posture**（ドリフト検出を備えた宣言型の組織ポリシー + SHAバンドル）、**カスタム組織ポリシー**（予防的なCELガードレール）、および**Security Health Analyticsカスタムモジュール**（SCC検出結果を生成する検出的なCELルール）を区別する。
 - Binary Authorizationの**break-glass**の仕組み（`alpha.image-policy.k8s.io/break-glass`アノテーションにより、監査イベントを記録しつつ緊急時にアドミッションをバイパスする）を把握する。
+:::
 
 ## まとめ
 

@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An insurance company is migrating core claims workloads to Google Cloud under a strict compliance mandate: zero workloads may have public IP addresses, all traffic between the corporate data center and Google Cloud must be encrypted and redundant, on-premises batch jobs must query BigQuery without traversing the public internet, an external partner's SaaS billing engine hosted in another Google Cloud organization must be consumed privately without VPC peering, and internal VMs still need controlled outbound access to download OS security patches. You must select and configure the right private connectivity pattern for each flow.
+:::
 
 ## What you need to know
 
@@ -152,20 +152,71 @@ gcloud compute routers nats create claims-cloud-nat \
 
 Enable Cloud NAT logging (`--enable-logging`) so outbound connection translations and dropped packets appear in Cloud Logging for auditing.
 
-## Common pitfalls
+:::predict A claims batch host resolves `bigquery.googleapis.com` to a public address, although its Cloud Router advertises `199.36.153.4/30` and the VPN is healthy; which evidence should the administrator verify first, and what correction fits the observed failure?
+Check the on-premises DNS forwarding and the returned address. The route advertisement proves a path exists for the restricted VIP range, but it does not change DNS answers. Configure the approved forwarding rule so the API name resolves to the restricted VIP, then confirm the host receives that answer and can reach the API through the existing hybrid route.
+:::
 
+```oca-lab
+{
+  "id": "pcse-l-2-3-claims-private-path",
+  "type": "branch",
+  "title": "Triage the claims data path",
+  "prompt": "Use the recorded flow evidence to choose a safe private connectivity correction.",
+  "start": "api-dns",
+  "nodes": {
+    "api-dns": {
+      "prompt": "A data center batch host has a healthy HA VPN and Cloud Router advertises 199.36.153.4/30. Its query for bigquery.googleapis.com returns a public address. What should the administrator check next?",
+      "choices": [
+        {
+          "label": "Inspect the on-premises DNS forwarding path and configure the approved Google API name resolution to the restricted VIP.",
+          "next": "partner-service",
+          "verdict": "best",
+          "outcome": "The route and name resolution are checked as separate controls.",
+          "explain": "The observed public answer points to DNS configuration. The existing BGP route does not rewrite a DNS response. Correct forwarding first, then verify the private answer and API path."
+        },
+        {
+          "label": "Replace the redundant VPN with Cloud NAT because the host is resolving a public address.",
+          "verdict": "avoid",
+          "outcome": "The private hybrid route is discarded without fixing the name lookup.",
+          "explain": "Cloud NAT provides outbound translation for supported Google Cloud workloads. It does not repair on-premises DNS or provide the required hybrid API route. Keep the healthy VPN and investigate DNS."
+        }
+      ]
+    },
+    "partner-service": {
+      "prompt": "The partner billing service is published through a service attachment. The consumer and producer both use 10.40.0.0/16, and the consumer needs only this service. Which design should the team review?",
+      "choices": [
+        {
+          "label": "Create a full VPC peering connection and ask the partner to renumber before testing.",
+          "verdict": "avoid",
+          "outcome": "A broad routed relationship is proposed for one service despite the known overlap.",
+          "explain": "The overlapping ranges make ordinary peering unsuitable, and the consumer needs a single published service rather than broad network reachability. Preserve the limited service scope."
+        },
+        {
+          "label": "Have the consumer use a Private Service Connect endpoint for the published attachment and validate the approved service connection.",
+          "verdict": "best",
+          "outcome": "The consumer receives service-scoped private access across the overlap.",
+          "explain": "Private Service Connect is designed for consumer access to a published service and can handle overlapping address ranges at the service boundary. Validate the endpoint and producer approval before application cutover."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Forgetting DNS overrides for `*.googleapis.com` when using Private Google Access or PSC.** Simply enabling Private Google Access on a subnet or advertising `199.36.153.4/30` over Cloud Router does nothing if VMs or on-premises hosts still resolve `storage.googleapis.com` to public Google IPs. Always configure Cloud DNS private zones (`199.36.153.4/30` or the PSC endpoint IP).
 - **Assuming Cloud Interconnect is encrypted by default.** Dedicated and Partner Interconnect transmit traffic over private circuits, not encrypted IPsec tunnels. Add **HA VPN over Cloud Interconnect** or **MACsec** whenever encryption in transit over the circuit is mandatory.
 - **Using VPC Network Peering to consume an external SaaS partner service.** Peering fails when IP subnets overlap, exposes full subnet routes bilaterally, and eats into peering limits. Use **Private Service Connect** instead.
 - **Treating Cloud NAT as an ingress firewall or L7 URL proxy.** Cloud NAT performs outbound SNAT and allows only return traffic for established flows; it does not filter destinations by URL or hostname. Pair with firewall egress rules or Secure Web Proxy for L7 egress control.
 - **Configuring only one HA VPN tunnel or static routing.** HA VPN's 99.99% SLA requires **both** interfaces (`0` and `1`) connected to redundant peer gateways using dynamic **BGP** routing on Cloud Router.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know how **Private Google Access**, **Restricted Google Access (`199.36.153.4/30`)**, and **Private Google Access for on-premises hosts** work (including BGP advertisement + DNS resolution).
 - Choose **Private Service Connect (PSC)** for consuming published services across overlapping CIDRs/organizations or accessing Google APIs (`vpc-sc` / `all-apis`) via your own private VPC IP.
 - Choose **HA VPN** (99.99% SLA, IPsec), **Cloud Interconnect** (dedicated bandwidth), and **HA VPN over Cloud Interconnect** or **MACsec** when both high-bandwidth private connectivity and link/payload encryption are required.
 - Use **Cloud NAT** so private VMs without external IPs can initiate outbound connections (for patching or external APIs) without accepting unsolicited inbound connections.
+:::
 
 ## Summary
 

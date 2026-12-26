@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A hospital's SOC gets two tickets on the same morning. In the first, a developer asks whether he can email the private key of the patient portal's certificate to a contractor "so they can test the load balancer". In the second, the network team reports that the IDS sees almost nothing interesting on the internet link any more, because nearly all traffic is TLS 1.3. The SOC lead decides both tickets are really about the same topic: how keys and certificates work, which parts are public and which must never cross the network, and what encryption does to monitoring.
+:::
 
 ## What you need to know
 
@@ -128,20 +128,28 @@ Verify return code: 0 (ok)
 
 The chain goes from the portal's certificate through an intermediate to a trusted root, the session uses TLS 1.3 with AES-256-GCM, and verification succeeded.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Sharing private keys.** Each system or party should have its own key pair.
 - **Mixing up which key does what.** Encrypt with the recipient's public key; sign with your own private key.
 - **Using asymmetric encryption for bulk data.** It is slow; protocols use it to exchange symmetric keys.
 - **Ignoring revocation.** A compromised key must be revoked, not just replaced.
 - **Assuming TLS inspection is free.** It needs managed trust, privacy exceptions and careful key protection on the inspection device.
+:::
 
-## Exam focus
+:::predict Branch users see an expired proxy certificate on the secondary node, while the primary has the renewed certificate and deployment records show the secondary missed the change. Should users bypass the warning to restore access?
+No. The warning reflects a real validation failure even though the evidence points to an internal deployment gap. Repair the secondary through the approved change, verify issuer and validity from the affected branch, and confirm service recovery. User bypass would hide the failure and weaken trust checks.
+:::
 
+:::exam-lens Exam focus
 - Compare symmetric and asymmetric cryptography and their uses.
 - Explain which keys may cross the network and which must stay private.
 - Describe PKI components: CAs, intermediates, roots, RAs and revocation.
 - Describe how TLS uses both types of cryptography and how encryption affects monitoring.
+:::
+
+### Evidence review and competing explanations
+
+The incident commander receives three reports about a possible outage: a monitoring alert says the service is unreachable, a user says a certificate warning appeared, and a network dashboard shows normal traffic volume. These observations can coexist. The analyst first checks whether the alert measures availability from the affected user segment or from a central probe. A central probe succeeds, while branch users fail, narrowing the issue to a path or branch-specific trust configuration. The certificate presented at the branch proxy has the expected subject but an expired validity date. That is concrete evidence for a trust failure, but it does not explain every failed request until DNS resolution and proxy reachability are checked. The team compares the proxy certificate with its approved renewal record and confirms that the renewed certificate was installed on the primary node but not the secondary node serving this branch. A malicious interception hypothesis is considered because unexpected certificate changes can be serious. The issuer, deployment logs, and node inventory instead point to a missed update in the managed proxy pair. The corrective action is a controlled certificate deployment followed by verification from the user segment. Do not ask users to bypass warnings. Record the exact endpoint, issuer, dates, and serving node so the fix addresses the affected path and the renewal process.
 
 ## Summary
 

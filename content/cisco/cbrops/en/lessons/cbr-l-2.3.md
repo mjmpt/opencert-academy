@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A university's network sensor raised fewer alerts this year than last year, and the security committee asks whether that is good news. The SOC lead suspects not. Over the year, the campus moved most web traffic to HTTPS, added carrier-grade NAT for student Wi-Fi, allowed a research group to run peer-to-peer data sharing, and saw students using TOR and personal VPNs to bypass content filters. The SOC lead must explain to the committee how each of these changes affects what the SOC can see, and what it would take to restore visibility.
+:::
 
 ## What you need to know
 
@@ -66,7 +66,11 @@ Analysts need NAT translation logs (inside and outside address and port, with ti
 
 **Load balancers** distribute connections across servers. A server behind one often logs the load balancer's address instead of the client's, unless the original address is passed in a header such as X-Forwarded-For or via proxy protocol. Traffic for one session can also be spread across servers, splitting the evidence.
 
-### Summary of effects
+#### Evidence review and competing explanations
+
+During change CHG-882, the campus team compares three views of the same transfer. The inside sensor records 10.44.8.23, the edge firewall records a shared public address and source port, and the application server sees a load balancer address. None is automatically wrong. NAT translation logs map the internal tuple to the public tuple for the relevant minute; the load balancer request log maps its client header to the original workstation. This resolves the apparent disagreement without treating an address as a person. The service desk also reports that encrypted sessions increased after a browser update. Encryption explains why payload signatures fell, but it does not explain the separate loss of host attribution caused by missing translation records. A research system generated many peer connections during the same window. That can be normal distribution work or a source of unauthorized transfers, so compare its approved inventory, connection pattern, and owner confirmation rather than labeling all P2P traffic malicious. For tunneled traffic, record what the sensor can actually see: outer protocol, endpoints, timing, and volume. Do not infer the hidden inner destination from an encrypted wrapper. Restore useful visibility through logging at the translation and termination points and retain timestamps in a consistent time zone.
+
+## Summary of effects
 
 | Technology | What it hides or changes | How to compensate |
 |---|---|---|
@@ -109,19 +113,70 @@ Host 10.80.14.22, last 1 hour
 
 Thousands of long, unique subdomains to one domain is typical of DNS tunneling. Encryption hid the web traffic, but the tunnel's own behavior gave it away. The host is isolated for investigation.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "cbrops-2-3-map-visibility",
+  "type": "branch",
+  "title": "Map the campus visibility gap",
+  "prompt": "A campus review finds a shared NAT address, encrypted research traffic, and a load balancer between clients and servers. Choose a safe way to restore attribution.",
+  "start": "mapping",
+  "nodes": {
+    "mapping": {
+      "prompt": "Which record best maps an external connection to its internal client?",
+      "choices": [
+        {
+          "label": "Correlate the time-bounded NAT address and port translation record with the inside flow record.",
+          "verdict": "best",
+          "outcome": "The translation record ties the public connection to a time and port.",
+          "explain": "The tuple and timestamp map the translated connection to the internal host while preserving the address seen at the edge.",
+          "next": "retention"
+        },
+        {
+          "label": "Assign the public address to the first workstation that reports slow access.",
+          "verdict": "avoid",
+          "outcome": "A shared address is incorrectly assigned to a single workstation.",
+          "explain": "A shared translated address represents multiple clients. User reports do not replace the required time and port mapping."
+        }
+      ]
+    },
+    "retention": {
+      "prompt": "After identifying the client host, what should the team add for future encrypted sessions?",
+      "choices": [
+        {
+          "label": "Keep synchronized NAT and proxy or VPN termination logs, and document their retention and access controls.",
+          "verdict": "best",
+          "outcome": "Later reviews can correlate the same session across network boundaries.",
+          "explain": "These records preserve client attribution at the points where identity is translated or traffic terminates, without claiming payload visibility."
+        },
+        {
+          "label": "Enable broad TLS interception on every network segment immediately.",
+          "verdict": "avoid",
+          "outcome": "Unnecessary interception expands access to private traffic.",
+          "explain": "Inspection can create privacy, policy, and operational issues and is not required to restore basic connection attribution. Use approved controls and scope."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - **Reading fewer alerts as less risk.** Lost visibility also lowers alert counts.
 - **Forgetting NAT when using external reports.** A public IP may represent thousands of hosts.
 - **Assuming encrypted means invisible.** Metadata, DNS and endpoint data still reveal a lot.
 - **Missing denied traffic.** ACLs without logging hide scans and attack attempts.
 - **Ignoring load balancer headers.** Without them, web logs lose the client's real address.
+:::
 
-## Exam focus
+:::predict At 14:06, an edge record shows public address 198.51.100.40, while the inside sensor shows 10.44.8.23 and the application log shows the load balancer. Translation and proxy logs align the times. Which identity should the incident record attribute as the originating host?
+Attribute the observed client host 10.44.8.23, citing the NAT and load balancer mappings and their timestamps. Keep the public address as the externally observed translated address. The records support a host attribution, not a named-user attribution; confirm the logged-on user separately.
+:::
 
+:::exam-lens Exam focus
 - Describe how ACLs, NAT and PAT, tunneling, TOR, encryption, P2P, encapsulation and load balancing affect data visibility.
 - Identify what remains visible in each case.
 - Suggest ways to restore visibility, such as NAT logs, TLS inspection, metadata analysis and endpoint telemetry.
+:::
 
 ## Summary
 

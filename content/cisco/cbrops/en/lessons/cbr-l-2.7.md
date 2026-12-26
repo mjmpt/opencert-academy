@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A finance clerk at a construction company receives an email from the CFO asking her to pay an urgent supplier invoice to a new bank account. Ten minutes later, her phone rings: the voice sounds exactly like the CFO, apologizes for the rush and confirms the request. She starts the payment. Her manager stops it at the approval step because the supplier's bank details changed without the normal verification letter. The SOC is asked to investigate: was this really the CFO, and how did the attacker know about the supplier and the CFO's voice?
+:::
 
 ## What you need to know
 
@@ -106,19 +106,27 @@ The email came from a lookalike domain, not the CFO's account. The voice on the 
 
 Remove the forwarding rule, reset the mailbox credentials, disable legacy authentication, enforce MFA on all mailboxes, block the lookalike domain, alert staff about voice impersonation, and add a rule: any bank detail change is verified by calling the supplier on the number in the vendor master file, never a number in the email.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Training users only to spot typos.** AI lures are fluent; teach verification instead.
 - **Trusting a familiar voice or caller ID.** Both can be faked; call back on a known number.
 - **Treating DKIM and SPF pass as legitimacy.** They pass for an attacker's own lookalike domain.
 - **Ignoring the earlier compromise.** BEC often follows a quiet mailbox takeover; check rules and sign-ins.
 - **Relying only on technology.** Process controls such as dual approval stop many attacks that pass the filters.
+:::
 
-## Exam focus
+:::predict MAIL-064 was delivered with a clean gateway verdict; the attachment was opened, macros were disabled, and no child process or outbound session appears in endpoint records. The sender domain conflicts with the supplier profile. What is the supported conclusion?
+The message has a sender identity discrepancy and merits phishing handling, but the supplied telemetry does not show macro execution or a follow-on connection. Preserve and report the message through the approved workflow, confirm the supplier identity, and avoid describing the attachment as executed malware without evidence.
+:::
 
+:::exam-lens Exam focus
 - Identify phishing, spear phishing, whaling, vishing, smishing, pretexting, baiting, tailgating and BEC from a scenario.
 - Describe how generative AI changes social engineering (fluent lures, voice and video deepfakes, scale).
 - Recommend defenses: verification through a separate channel, email authentication, MFA, awareness and process controls.
+:::
+
+### Evidence review and competing explanations
+
+The service desk escalates case MAIL-064 after a user reports a suspicious attachment that was delivered despite a clean gateway verdict. The email gateway records sender, recipient, message identifier, attachment hash, and delivery action. Endpoint telemetry shows that the file was opened, but the application control record indicates that its macro content was disabled by policy. A clean gateway verdict means the configured inspection did not identify a known issue; it does not prove the file harmless. Conversely, opening the document does not prove malicious execution. The analyst checks the hash against the approved internal reputation source, reviews the endpoint child-process timeline, and asks the user whether the document was expected through the business workflow. The sender display name resembles a supplier, while the authenticated sending domain does not match the supplier record. This discrepancy makes impersonation a credible explanation, but it needs message-header evidence and supplier confirmation. The response is to preserve the original message and endpoint records, report the mismatch, and follow the organization's mail quarantine process. Avoid forwarding the attachment casually because that can spread it and break evidence handling. A useful case note distinguishes delivery, user interaction, execution, and network contact. Each is a separate event with a separate source.
 
 ## Summary
 

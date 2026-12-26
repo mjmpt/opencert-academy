@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A multinational healthcare and payments enterprise is migrating regulated workloads (HIPAA patient records in the US, EU sovereign data under GDPR, and a PCI-DSS cardholder data environment) onto Google Cloud. The compliance officer presents three mandates before go-live: regulated workloads must be strictly isolated in scope from non-regulated corporate apps, data and administrative support personnel access must stay within approved geographic regions with cryptographic customer approval before any Google support engineer can view customer content, and external auditors will request technical evidence proving network segmentation, encryption, and full audit log coverage. You must architect the compliance environment and map every mandate to native Google Cloud controls.
+:::
 
 ## What you need to know
 
@@ -140,20 +140,24 @@ gcloud projects add-iam-policy-binding prod-eu-patient-01 \
 
 Fourth, isolate the PCI-DSS cardholder data environment (`prod-pci-cde`) in its own dedicated VPC and **VPC Service Controls** perimeter, enable **Data Access audit logs** on all CDE data services, enforce **CMEK** and **Uniform bucket-level access**, and export **Security Command Center** compliance reports (PCI-DSS / HIPAA / CIS benchmarks) to provide continuous audit evidence.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Assuming Google Cloud compliance certifications make your deployed app automatically compliant.** Google certifies the underlying infrastructure and services (shared responsibility *of* the cloud), while you remain responsible for IAM, encryption choices, network segmentation, logging, and data residency (*in* the cloud).
 - **Routing EU or sovereign audit logs into the default `global` Cloud Logging bucket.** Compliance residency mandates cover logs too. Create regional Cloud Logging buckets (`europe-west4`) and configure organization/folder log settings or aggregated sinks to keep log storage inside the required region.
 - **Trying to apply Assured Workloads retroactively to an existing populated folder.** Assured Workloads provisions and governs a new compliance folder; existing projects must be migrated into the Assured Workloads folder (after ensuring their existing resources comply with its policies).
 - **Enabling Access Transparency without Access Approval when explicit pre-access sign-off is required.** Access Transparency *records* Google personnel access after or during the event (detective), whereas **Access Approval** *blocks* access until a customer approver approves the request (preventive).
 - **Mixing regulated and non-regulated workloads in a single Shared VPC or project.** Putting general corporate workloads in the same project or flat VPC as cardholder or PHI workloads expands the audit scope dramatically, increasing audit cost and compliance risk.
+:::
 
-## Exam focus
+:::predict An auditor confirms that a regulated folder enforces approved resource locations. A support access event appears in the audit evidence, but the customer had no approval request to accept or reject before the access. Which control is missing for that requirement?
+Access Approval is missing or not enrolled for the affected service. A location policy controls where supported resources may be created, while Access Transparency records eligible Google personnel access. Neither provides the customer's pre-access decision. Verify service eligibility and enrollment, assign a tightly scoped approver group, and test the approval notification and expiry path before relying on it for the regulated workload.
+:::
 
+:::exam-lens Exam focus
 - Apply the **shared responsibility model** across IaaS, PaaS, and SaaS: determine which controls Google manages versus what the security engineer must configure.
 - Know **Assured Workloads** for automated compliance folder provisioning (data residency, allowed services, regional/cleared support personnel controls, continuous SCC monitoring).
 - Distinguish **Access Transparency** (audit logs of Google personnel access) from **Access Approval** (explicit customer approval required before Google support accesses data) and **Key Access Justifications** (with Cloud EKM).
 - Minimize compliance **scope** by isolating regulated workloads into dedicated folders, projects, VPCs, and **VPC Service Controls** perimeters, and enforce **regionalization** across both workload resources and **regional Cloud Logging buckets**.
+:::
 
 ## Summary
 

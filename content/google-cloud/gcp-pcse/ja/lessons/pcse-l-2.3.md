@@ -1,14 +1,52 @@
 ---
 id: pcse-l-2.3
 exam: gcp-pcse
+exam_version: English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)
+objective_ids:
+- pcse-2.3
 lang: ja
-title: "プライベート接続の確立"
-summary: "Private Google Access、Private Service Connect、HA VPN、Cloud Interconnect、Cloud NATを使用して、VPC、Google API、オンプレミスデータセンター間のプライベート接続を設計します。"
+title: プライベート接続の確立
+summary: Private Google Access、Private Service Connect、HA VPN、Cloud Interconnect、Cloud NATを使用して、VPC、Google API、オンプレミスデータセンター間のプライベート接続を設計します。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/vpc/docs/private-google-access
+  title: Private Google Access (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - private google access
+- url: https://cloud.google.com/vpc/docs/private-service-connect
+  title: Private Service Connect (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - private service connect
+- url: https://cloud.google.com/network-connectivity/docs/vpn/concepts/overview
+  title: Cloud VPN overview (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - ha vpn
+- url: https://cloud.google.com/network-connectivity/docs/interconnect/concepts/overview
+  title: Cloud Interconnect overview (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - cloud interconnect
+- url: https://cloud.google.com/nat/docs/overview
+  title: Cloud NAT overview (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - cloud nat
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある保険会社が、厳格なコンプライアンス要件の下で基幹の保険金請求ワークロードをGoogle Cloudに移行しています。要件は次のとおりです。パブリックIPアドレスを持つワークロードをゼロにすること、企業データセンターとGoogle Cloud間のすべてのトラフィックを暗号化かつ冗長化すること、オンプレミスのバッチジョブがパブリックインターネットを経由せずにBigQueryへクエリを実行できるようにすること、別のGoogle Cloud組織でホストされている外部パートナーのSaaS課金エンジンをVPCピアリングなしでプライベートに利用すること、そして内部VMがOSセキュリティパッチをダウンロードするための制御されたアウトバウンドアクセスを依然として確保することです。各フローに最適なプライベート接続パターンを選択して構成する必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -124,20 +162,71 @@ gcloud compute routers nats create claims-cloud-nat \
 
 監査のためにアウトバウンド接続変換とドロップされたパケットがCloud Loggingに表示されるよう、Cloud NATロギング（`--enable-logging`）を有効にします。
 
-## よくある落とし穴
+:::predict claimsのバッチホストは、Cloud Routerが`199.36.153.4/30`を広報しVPNも正常であるにもかかわらず、`bigquery.googleapis.com`をパブリックアドレスに解決します。管理者が最初に確認すべき証拠は何ですか。また、観測された障害に合う修正は何ですか。
+オンプレミスのDNS転送経路と返されたアドレスを確認します。経路広報から制限付きVIP範囲への経路が存在することは分かりますが、DNS応答は変わりません。承認済みの転送ルールを構成してAPI名が制限付きVIPに解決されるようにし、ホストがその応答を受け取り、既存のハイブリッド経路を通じてAPIに到達できることを確認します。
+:::
 
+```oca-lab
+{
+  "id": "pcse-l-2-3-claims-private-path",
+  "type": "branch",
+  "title": "保険金請求データ経路のトラブルシューティング",
+  "prompt": "記録されたフローの証拠を使い、安全なプライベート接続の修正を選択してください。",
+  "start": "api-dns",
+  "nodes": {
+    "api-dns": {
+      "prompt": "データセンターのバッチホストではHA VPNが正常で、Cloud Routerは199.36.153.4/30を広報しています。bigquery.googleapis.comの名前解決結果はパブリックアドレスです。管理者は次に何を確認すべきですか。",
+      "choices": [
+        {
+          "label": "オンプレミスのDNS転送経路を調べ、承認済みのGoogle API名前解決を制限付きVIPに向けて構成する。",
+          "next": "partner-service",
+          "verdict": "best",
+          "outcome": "経路と名前解決を別々の制御として確認します。",
+          "explain": "観測されたパブリック応答はDNS構成に問題があることを示します。既存のBGP経路はDNS応答を書き換えません。まず転送を修正し、その後プライベートな応答とAPI経路を確認します。"
+        },
+        {
+          "label": "ホストがパブリックアドレスに解決しているため、冗長VPNをCloud NATに置き換える。",
+          "verdict": "avoid",
+          "outcome": "名前解決を直さずにプライベートハイブリッド経路を破棄することになります。",
+          "explain": "Cloud NATは、対応するGoogle Cloudワークロードのアウトバウンド変換を提供します。オンプレミスのDNSを修復する機能も、必要なハイブリッドAPI経路を提供する機能もありません。正常なVPNを維持してDNSを調査してください。"
+        }
+      ]
+    },
+    "partner-service": {
+      "prompt": "パートナーの課金サービスはサービスアタッチメント経由で公開されています。コンシューマーとプロデューサーはどちらも10.40.0.0/16を使用し、コンシューマーが必要とするのはこのサービスだけです。チームはどの設計を検討すべきですか。",
+      "choices": [
+        {
+          "label": "全面的なVPCピアリング接続を作成し、テスト前にパートナーへアドレスの再割り当てを依頼する。",
+          "verdict": "avoid",
+          "outcome": "既知のアドレス重複があるのに、単一サービスに広範なルーティング関係を提案しています。",
+          "explain": "アドレス範囲が重複しているため通常のピアリングは適さず、コンシューマーが必要とするのは広範なネットワーク到達性ではなく公開された単一サービスです。サービス範囲を限定してください。"
+        },
+        {
+          "label": "コンシューマーに公開済みアタッチメント向けのPrivate Service Connectエンドポイントを使わせ、承認済みのサービス接続を検証する。",
+          "verdict": "best",
+          "outcome": "コンシューマーはアドレス重複をまたいでサービス限定のプライベートアクセスを得ます。",
+          "explain": "Private Service Connectは公開サービスへのコンシューマーアクセス向けに設計されており、サービス境界で重複するアドレス範囲を処理できます。アプリケーションを切り替える前にエンドポイントとプロデューサーの承認を検証してください。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **Private Google AccessやPSCを使用する際に`*.googleapis.com`のDNSオーバーライドを忘れること。** サブネットでPrivate Google Accessを有効にしたり、Cloud Router経由で`199.36.153.4/30`を広報したりしても、VMやオンプレミスホストが依然として`storage.googleapis.com`をパブリックGoogle IPに解決していれば意味がありません。必ずCloud DNSプライベートゾーン（`199.36.153.4/30`またはPSCエンドポイントIP）を構成してください。
 - **Cloud Interconnectがデフォルトで暗号化されていると想定すること。** DedicatedおよびPartner Interconnectは暗号化されたIPsecトンネルではなくプライベート回線上でトラフィックを伝送します。回線上の転送中の暗号化が必須な場合は、必ず**HA VPN over Cloud Interconnect**または**MACsec**を追加してください。
 - **外部SaaSパートナーサービスを利用するためにVPC Network Peeringを使用すること。** ピアリングはIPサブネットが重複すると失敗し、双方のサブネットルートを全面的に公開し、ピアリング数の上限を消費します。代わりに**Private Service Connect**を使用してください。
 - **Cloud NATをインバウンドファイアウォールやL7 URLプロキシとして扱うこと。** Cloud NATはアウトバウンドSNATを実行し、確立されたフローの戻りトラフィックのみを許可します。URLやホスト名による宛先フィルタリングは行いません。L7エグレス制御にはファイアウォールエグレスルールまたはSecure Web Proxyと組み合わせてください。
 - **1つのHA VPNトンネルまたは静的ルーティングのみを構成すること。** HA VPNの99.99% SLAには、Cloud Router上の動的**BGP**ルーティングを使用して冗長なピアゲートウェイに接続された**両方**のインターフェース（`0`と`1`）が必要です。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - **Private Google Access**、**Restricted Google Access（`199.36.153.4/30`）**、および**オンプレミスホスト向けPrivate Google Access**の仕組み（BGP広報 + DNS名前解決を含む）を把握する。
 - 重複するCIDRや異なる組織間で公開されたサービスを利用する場合や、独自のプライベートVPC IP経由でGoogle API（`vpc-sc` / `all-apis`）にアクセスする場合は、**Private Service Connect（PSC）**を選択する。
 - **HA VPN**（99.99% SLA、IPsec）、**Cloud Interconnect**（専用帯域幅）、および高帯域幅のプライベート接続とリンク/ペイロード暗号化の両方が求められる場合の**HA VPN over Cloud Interconnect**または**MACsec**を選択する。
 - 要請されていないインバウンド接続を受け入れることなく、外部IPを持たないプライベートVMが（パッチ適用や外部APIのために）アウトバウンド接続を開始できるようにするには、**Cloud NAT**を使用する。
+:::
 
 ## まとめ
 

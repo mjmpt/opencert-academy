@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 The CFO of an online retailer wants to know whether the money spent on a new SIEM and two more analysts has made a difference. The SOC manager has a dashboard with dozens of charts, but the CFO asks for something simple: "Are we finding attacks faster, and stopping them faster, than last year?" The manager decides to present four time-based metrics and to explain what each one says about the SOC, and also how they connect to the scope of an incident, since a faster SOC should mean smaller incidents.
+:::
 
 ## What you need to know
 
@@ -90,20 +90,24 @@ Time to detect improved most, because the new SIEM correlates endpoint and ident
 
 The manager adds one more slide: the average number of hosts affected per high-severity incident fell from 14 to 3. Comparing timelines shows why: last year attackers often reached domain controllers before detection; this year most incidents were contained on the first or second host. For the CFO, this is the business case: smaller scope means less downtime, fewer records exposed and lower recovery cost. The manager also notes the next goal: reduce time to contain for cloud incidents, which still takes longer because cloud teams are not on call at night.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Undefined metrics.** Write down exactly where each clock starts and stops.
 - **Averages only.** A few long incidents hide improvement; use medians and percentiles.
 - **Speed without quality.** Track reopened incidents and missed detections too.
 - **Ignoring severity.** Mixing low and high incidents hides the important trend.
 - **Bad timestamps.** Without synchronized clocks and state changes, metrics are guesses.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define time to detect, time to respond, time to contain and time to control.
 - Explain why shorter detection and containment times reduce incident scope.
 - Know that metrics should be defined, measured consistently and tied to goals (SP 800-55).
 - Recognize misuse of metrics that encourages bad behaviour.
+:::
+
+## Case review: evidence, alternatives, and resolution
+
+A plan needs authority, goals, communication paths, roles, and a way to coordinate response with business operations. A list of teams is not enough if no one can approve a service shutdown or determine customer obligations. Confirm a primary and alternate for the service owner, a current legal and privacy escalation route, and tested contact channels for affected partners. Establish who can declare an incident, authorize containment, preserve evidence, and approve restoration. Keep the plan at the governance level so it remains useful across event types. Procedures can define repeatable tasks, while playbooks can guide a specific scenario such as a supplier account compromise. The exercise should reveal whether those documents agree and whether staff can find them during an outage. A competing interpretation is that the SOC can act alone because it owns detection. That fails when a response affects contractual service, regulated information, or business continuity. Conversely, waiting for every stakeholder before taking a clearly authorized protective action can increase harm. Define delegated authority and escalation thresholds in advance, then capture decisions and rationale during the event. Validate contact lists with the owners, set review triggers after organization changes, and record exercise findings as assigned work with dates. The plan is effective only when participants can reach the right decision makers and execute their responsibilities under realistic constraints.
 
 ## Summary
 
@@ -112,3 +116,7 @@ The manager adds one more slide: the average number of hosts affected per high-s
 - Faster detection and containment mean smaller scope.
 - Pair speed metrics with quality metrics.
 - Accurate timestamps and clear definitions make metrics trustworthy.
+
+:::predict A tabletop exercise starts with a suspected compromise of a supplier portal. The plan names the SOC and IT, but the service owner is unavailable, legal is not listed, and the only customer contact is an outdated mailbox. What should the coordinator repair before calling the plan effective? Distinguish plan content from incident-specific procedures.
+Repair owner and alternate contacts, legal and customer escalation routes, approval authority, and tested communication channels, then retest them in an exercise. Revisit the evidence before escalating the conclusion.
+:::

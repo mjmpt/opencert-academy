@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retailer's SOC receives a tip from a payment card brand: cards used at its online store are appearing on a fraud forum. The analysts start an investigation and keep hitting walls. Web traffic to the store is HTTPS, so the network sensor sees only encrypted sessions. The store's containers live for a few hours and are replaced, and their logs were never shipped anywhere. The cloud storage bucket that hosts the checkout script has no access logging. The internal firewall logs are kept for seven days, but the breach may be months old. The CISO asks for a report on why the SOC could not see the attack, and what it needs to see the next one.
+:::
 
 ## What you need to know
 
@@ -101,20 +101,32 @@ Actions (90 days)
 
 The team still recovers part of the story. The cloud API audit log shows a storage key used from an unfamiliar IP address 70 days ago, and DNS logs from the corporate resolver show nothing, because the skimmer ran in customers' browsers, not on company hosts. Comparing the current script with an archived copy reveals the injected code and the collection domain. The lesson for the SOC: for this attack, the most important evidence lived in cloud logs that were off by default.
 
-## Common pitfalls
+### Worked visibility review: state what flow records can and cannot show
 
+For the deleted container, the 640 MB flow record supports that a substantial transfer occurred between the recorded endpoints during the measured interval. It does not reveal the encrypted payload, the process that initiated the flow, or which files the receiver retained. Preserve the flow record with source, destination, timestamps, byte counts, and the collection point. Then determine whether host audit, container runtime, orchestration, DNS, identity, or storage access records cover that same container and time window. A container identifier that has already disappeared may still be mapped through scheduler events or image and workload metadata.
+
+The unfamiliar service should be checked against approved destinations and the application's expected dependencies. Ask the service owner whether the connection matches a scheduled export or backup, and compare the amount and timing with a known baseline. A legitimate explanation should be supported by a job record and ownership, not accepted only because the service name sounds familiar. If the flow was unauthorized, the exact data scope may require storage audit or endpoint records; network volume alone cannot produce a list of exposed files.
+
+Record the visibility gap explicitly: encrypted payload and process events are unavailable. That limitation affects confidence and next steps, not the fact that the flow was observed. If the same destination appears in other workloads, preserve those records and compare workload identities before broad blocking. Add the missing collection source only after confirming the operational impact and retention requirements. The aim is to improve future attribution while avoiding a claim stronger than the available evidence.
+
+:::warning Common pitfalls
 - **Assuming logs exist because the service exists.** Many cloud and host logs are off by default.
 - **Relying on payload inspection.** Most traffic is encrypted; collect metadata and endpoint data.
 - **Ignoring NAT logs.** Without them, external evidence cannot be tied to an internal host.
 - **Short retention.** Many intrusions are found weeks or months later.
 - **Leaving logs on the host.** Attackers delete local logs; forward them centrally.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify visibility challenges for network data (encryption, NAT, tunneling, volume, placement).
 - Identify challenges for host data (missing agents, audit settings, retention, time).
 - Identify challenges for cloud data (shared responsibility, ephemeral resources, logs off by default, many accounts).
 - Suggest ways to close each gap.
+:::
+
+:::predict A deleted container has flow records showing 640 MB to an unfamiliar service, but encrypted payloads and process events are unavailable. What can be claimed and which records may clarify the action?
+The flow supports a transfer of the recorded volume to that destination, not its contents or purpose. Check retained cloud control-plane and account audit events, while documenting the expired process evidence.
+:::
 
 ## Summary
 

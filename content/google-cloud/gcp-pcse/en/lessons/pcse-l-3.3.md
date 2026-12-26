@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An enterprise healthcare group is launching two AI initiatives: a custom fine-tuned clinical summarization model trained on patient notes, and an internal customer-support agent built on **Gemini Enterprise Agent Platform** that queries internal knowledge stores and triggers backend tools. Before launch, the red team identifies three threats: raw PII from patient notes could be memorized during training or leaked in prompts, attackers could embed **indirect prompt injection** instructions inside uploaded support tickets to make the AI agent exfiltrate internal records via tool calls, and training clusters on Compute Engine VMs have public IPs and open Cloud Storage access. You must secure both the training pipeline and the runtime agent platform.
+:::
 
 ## What you need to know
 
@@ -135,20 +135,72 @@ Verify the Model Armor template and bind it to the Gemini Enterprise / agent app
 
 Finally, configure the support agent's RAG connector to preserve **per-user ACL enforcement** (via Workforce Identity Federation / Cloud Identity user tokens) and restrict tool-execution service accounts to read-only operations unless explicit user confirmation is granted.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "pcse-3-3-clinical-ai-boundary",
+  "type": "branch",
+  "title": "Review the clinical model boundary",
+  "prompt": "Follow the evidence from training input controls to the agent's runtime boundary.",
+  "start": "dataset",
+  "nodes": {
+    "dataset": {
+      "prompt": "The training export contains patient identifiers. CMEK and a VPC Service Controls perimeter are already enabled. What is the next decision?",
+      "choices": [
+        {
+          "label": "Pause the training job and validate a Sensitive Data Protection de-identification output before approving a versioned training dataset.",
+          "next": "agent",
+          "verdict": "best",
+          "outcome": "Training input content is reviewed before model exposure",
+          "explain": "Encryption and perimeter controls protect storage and service boundaries. They do not remove identifiers from readable records. The dataset must pass de-identification and validation before it becomes a training input."
+        },
+        {
+          "label": "Continue training because the bucket uses CMEK and the project is inside the service perimeter.",
+          "verdict": "avoid",
+          "outcome": "Sensitive values remain in the model input",
+          "explain": "Those controls do not sanitize content. An authorized job can still read the identifiers and incorporate them into training."
+        }
+      ]
+    },
+    "agent": {
+      "prompt": "A support agent retrieves internal documents using one broad service account. Which change best addresses the observed access boundary?",
+      "choices": [
+        {
+          "label": "Keep the shared account and rely on Model Armor to remove any unauthorized document from the final response.",
+          "verdict": "avoid",
+          "outcome": "The retrieval layer still has excessive access",
+          "explain": "Response screening does not replace authorization at retrieval time. The shared identity can fetch documents beyond the caller's permissions before response generation."
+        },
+        {
+          "label": "Preserve the invoking user's document ACLs during retrieval and narrow each agent tool identity to the actions it needs.",
+          "verdict": "best",
+          "outcome": "The agent receives only authorized grounding material",
+          "explain": "Per-user ACL enforcement limits retrieved records at the source. Narrow tool credentials also constrain what the agent can do after retrieval, reducing the impact of an unsafe request."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Google Cloud AI security exercise. Google Cloud, Vertex AI, and Gemini are trademarks of Google LLC. OpenCert Academy is not affiliated with or endorsed by Google."
+}
+```
 
+:::warning Common pitfalls
 - **Running RAG / agent searches under a single over-privileged service account.** If the agent queries an enterprise datastore using a shared admin service account without passing user identity ACLs, any employee can ask the agent to summarize HR or executive documents they are not allowed to read.
 - **Training or fine-tuning models on unredacted PII.** Even with CMEK and VPC Service Controls, sensitive records memorized in model weights can surface in model outputs. Always de-identify datasets with Sensitive Data Protection first.
 - **Assuming VPC Service Controls alone stops prompt injection.** VPC Service Controls stops unauthorized *network/API* data exfiltration across project boundaries, but it does not inspect semantic prompt text. Pair VPC-SC with **Model Armor** to block prompt injections, jailbreaks, and PII leakage in prompts and responses.
 - **Using default service accounts for PaaS training jobs or IaaS GPU VMs.** Default service accounts often carry broad permissions. Always attach a dedicated custom service account scoped only to the exact training bucket and registry.
 - **Forgetting to separate CMEK, SDP, and Model Armor regionality.** Model Armor templates, KMS CMEK keys, and Vertex AI / Gemini endpoints must match the same supported region (such as `us-central1` or `europe-west4`).
+:::
 
-## Exam focus
+:::predict A clinical fine-tuning review finds that the training bucket has CMEK enabled and sits inside a VPC Service Controls perimeter, but a sample export still contains patient names and record numbers. Which control gap does this evidence establish, and what should happen before training continues?
+The dataset has not passed de-identification. CMEK protects stored bytes and VPC Service Controls constrains service access paths, but neither removes identifiers from content that an authorized training job can read. Stop the job, run a Sensitive Data Protection de-identification workflow on the source, validate the resulting fields against the clinical data policy, and train only from the approved sanitized dataset. Record the dataset version and validation result so the training input can be traced.
+:::
 
+:::exam-lens Exam focus
 - Understand the **shared responsibility shift between IaaS-hosted and PaaS-hosted AI workloads** (customer OS/image/VM hardening in IaaS vs platform-managed compute with CMEK, VPC-SC, and IAM in PaaS).
 - Choose **Model Armor** (prompt injection/jailbreak detection, unsafe URL checks, SDP PII redaction, floor settings) for runtime LLM and agent prompt/response protection.
 - Know how to secure **Gemini Enterprise Agent Platform** and agentic systems: **per-user document ACL enforcement** on grounding datastores, **least-privilege tool scopes**, **CMEK**, **data residency**, **Access Transparency**, and **VPC Service Controls**.
 - Apply **Sensitive Data Protection (SDP)** before model training or RAG indexing, and align defenses with **Google's Secure AI Framework (SAIF)**.
+:::
 
 ## Summary
 

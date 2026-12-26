@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 The email gateway quarantined an attachment named `Remittance_Advice_Nov.xlsm` sent to the accounts payable team, and automatically submitted it to the company's malware sandbox. The report comes back with a verdict of "malicious, score 92/100" and four pages of detail. The SOC lead asks the analyst to read the report and produce three things: a short explanation of what the file does, the list of indicators to block and hunt for, and an answer to whether any user opened it before the gateway caught it.
+:::
 
 ## What you need to know
 
@@ -121,19 +121,75 @@ Indicators to block and hunt: both SHA-256 hashes, the domain and its IP, the C2
 
 Did anyone open it? The gateway quarantined three copies but released one to a user two minutes earlier, before the verdict. EDR search for the DLL hash finds it on AP-PC-07. That host is isolated, and the case moves to incident response.
 
-## Common pitfalls
+### Review a difference between two environments
+A report describes a file that produced a warning in the analysis environment. A workstation inventory lists a file with the same name, but the recorded digests differ. The software team confirms that two versions of an approved installer used that filename during the week. The report alone cannot identify which version the workstation received.
 
+Ask the endpoint owner for the retained file identity, download time and available execution history. Compare the digest against the exact object named in the analysis report. If the endpoint record shows only a download, keep execution as an open question. Record the copy and version that the verdict covers so a later reviewer does not apply the conclusion to every installer with that name.
+
+:::predict The sandbox shows Excel spawning encoded PowerShell, which downloads a DLL, creates a Run key, and begins a 60-second beacon. EDR finds the DLL hash on AP-PC-07, while the gateway released one copy shortly before the verdict. What should the analyst conclude and do?
+Treat the file as malicious and AP-PC-07 as affected, preserve the report and indicators, and continue incident response on that host because endpoint evidence confirms execution beyond the sandbox verdict.
+:::
+
+```oca-lab
+{
+  "id": "cbrops-l-3.6-case-branch",
+  "type": "branch",
+  "title": "Respond to a confirmed malicious file",
+  "prompt": "Use the case evidence at each step. Choose the supported defensive administration action.",
+  "start": "assess",
+  "nodes": {
+    "assess": {
+      "prompt": "A gateway blocked most copies of a malicious attachment. Endpoint telemetry matches the sandbox file on AP-PC-07. What needs attention?",
+      "choices": [
+        {
+          "label": "Close the case because the gateway quarantined most copies and the sandbox verdict is only a score.",
+          "verdict": "avoid",
+          "outcome": "A device with a matching file remains unexamined.",
+          "explain": "Quarantine totals describe gateway actions. They cannot establish the state of AP-PC-07."
+        },
+        {
+          "label": "Treat AP-PC-07 as affected, preserve the sandbox and EDR evidence, and follow the incident process for isolation and scope review.",
+          "next": "confirm",
+          "verdict": "best",
+          "outcome": "The affected device enters the incident workflow.",
+          "explain": "The endpoint match is evidence that gateway filtering did not contain every copy."
+        }
+      ]
+    },
+    "confirm": {
+      "prompt": "Another laptop received the message but has no endpoint report for that hour. How should the incident lead classify it?",
+      "choices": [
+        {
+          "label": "Mark the laptop clean because the endpoint console has no matching event.",
+          "verdict": "avoid",
+          "outcome": "The scope report treats a collection gap as a clean scan.",
+          "explain": "The unavailable hour is precisely when endpoint evidence is needed."
+        },
+        {
+          "label": "Track it as exposed pending endpoint review and request the missing telemetry.",
+          "verdict": "best",
+          "outcome": "The team can follow up on the visibility gap.",
+          "explain": "Delivery establishes exposure. Neither execution nor a clean result follows from a missing report."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Trusting the score alone.** Read the behaviors that produced it.
 - **Treating a clean report as proof of safety.** Malware can detect sandboxes or wait.
 - **Ignoring dropped files.** Second-stage payloads have their own hashes to block and hunt.
 - **Missing persistence.** Registry, scheduled tasks and services in the report tell you what to clean.
 - **Blocking without hunting.** Check whether the file already ran somewhere before the block.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe what a sandbox or detonation chamber does.
 - Interpret a sandbox report: hashes, process tree, file, registry and network activity, signatures and ATT&CK mappings.
 - Extract indicators and decide on actions from the report.
+:::
 
 ## Summary
 

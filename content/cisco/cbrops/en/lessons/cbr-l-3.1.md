@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A law firm's endpoint team is replacing an old antivirus product. The vendor pitch for the new suite lists "HIDS, next-gen antimalware with predictive AI, host firewall, application control and sandboxing". The CIO asks the SOC lead, who will consume the alerts, to explain in plain words what each piece does, what it would add to monitoring, and where it might cause problems for the lawyers' daily work. Last month, a paralegal ran a macro-enabled document that the old antivirus did not detect, so the question is urgent.
+:::
 
 ## What you need to know
 
@@ -114,19 +114,74 @@ SIEM receives: macro block event, behavior detection, quarantine, allow list blo
 
 The SOC lead proposes allow listing first in audit mode for a month, to collect the list of legitimate applications (document management, dictation software, court e-filing tools), then enforce it. Macro blocking applies only to files from the internet, so internal templates still work. Predictive AI detections go to a quarantine that the SOC reviews, with a fast release process for false positives.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "cbrops-3-1-endpoint-controls",
+  "type": "branch",
+  "title": "Choose endpoint evidence and response",
+  "prompt": "A workstation viewer is signed but differs from the approved publisher record. It spawned a helper process, created a startup entry, and its outbound attempt was blocked.",
+  "start": "correlate",
+  "nodes": {
+    "correlate": {
+      "prompt": "What is the best next evidence check?",
+      "choices": [
+        {
+          "label": "Allow the viewer because any signed installer is trusted.",
+          "verdict": "avoid",
+          "outcome": "An unrelated signed binary could receive approval.",
+          "explain": "A valid signature does not establish organizational approval or explain the observed behavior."
+        },
+        {
+          "label": "Compare the package hash and signer with the managed repository, then inspect the helper process and startup entry timeline.",
+          "verdict": "best",
+          "outcome": "The package is compared with the organization’s approved release.",
+          "explain": "Repository comparison validates approval while process and persistence telemetry clarify behavior.",
+          "next": "contain"
+        }
+      ]
+    },
+    "contain": {
+      "prompt": "The hash is absent from the repository and the application owner cannot confirm the source. What action fits?",
+      "choices": [
+        {
+          "label": "Delete all endpoint records and permanently allow the publisher to avoid disrupting users.",
+          "verdict": "avoid",
+          "outcome": "The response destroys the records needed to assess the installer.",
+          "explain": "Deleting evidence obstructs review, and a publisher-wide exception is broader than the unverified package."
+        },
+        {
+          "label": "Keep execution contained under the response procedure, preserve relevant metadata, and escalate the unapproved package for review.",
+          "verdict": "best",
+          "outcome": "The team retains the installer evidence while containing execution.",
+          "explain": "This limits further activity while retaining evidence and uses the established owner and incident workflow."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - **Assuming antivirus equals antimalware.** Signatures alone missed the macro attack.
 - **Enforcing allow listing without an audit phase.** It will block legitimate tools and frustrate users.
 - **Ignoring host firewall logs.** Blocked inbound connections can reveal a compromised neighbor scanning.
 - **Treating predictive AI verdicts as infallible.** Review false positives and keep explainable evidence.
 - **Confusing application sandboxing with detonation sandboxes.** One contains running apps; the other analyzes suspicious files.
+:::
 
-## Exam focus
+:::predict LAW-22 ran a newly received viewer, spawned a helper process, attempted a denied connection, and created a startup entry. The package signature differs from the approved publisher record. Is the signed installer sufficient reason to allow it?
+No. A signature identifies a signer but does not establish that the package is approved or that its behavior is expected. Keep execution controlled, compare the hash and publisher with the managed repository, verify the business ticket, and investigate the child process and startup entry before disposition.
+:::
 
+:::exam-lens Exam focus
 - Describe HIDS, antimalware and antivirus, host firewalls, allow and block listing, and system-based sandboxing.
 - Compare signature, rule, behavior and predictive AI detection on the endpoint.
 - Identify what each technology contributes to security monitoring.
+:::
+
+### Evidence review and competing explanations
+
+On workstation LAW-22, a new document viewer triggers an endpoint alert after creating a child process and attempting an outbound connection. The help desk says the viewer was installed for a court filing deadline, which is a plausible business explanation. The software inventory confirms a signed package, but its publisher differs from the approved vendor record. The process tree shows that the child process appeared only after opening a document received by email. Host firewall records show the connection was denied, and HIDS reports a new startup entry. Those independent controls provide stronger evidence than the installer name alone. They still do not prove that the document was malicious: a legitimate viewer may use a helper process or update component. The SOC compares the file hash and signer with the managed software repository, checks the change ticket, and asks the application owner to confirm the package source. Until resolved, the response can block execution through policy and preserve the file metadata without deleting the only evidence. Allow listing should be piloted in audit mode because a broad immediate policy may disrupt court workflows. A block list has lower operational friction but would not stop a previously unseen program. Endpoint controls are complementary: firewall records describe network decisions, HIDS describes host changes, and antimalware describes file or behavior verdicts. The analyst must retain each control's evidence and uncertainty.
 
 ## Summary
 

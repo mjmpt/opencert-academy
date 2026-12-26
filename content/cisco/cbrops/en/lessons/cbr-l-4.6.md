@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An IDS alert reports that a workstation downloaded a Windows executable over plain HTTP from an unfamiliar domain. The SOC's packet capture system still has the traffic. The shift lead hands the analyst a PCAP file of the session and asks for three things: the file itself, its SHA-256 hash for searching across the EDR fleet, and a sandbox verdict. The analyst has Wireshark on an isolated analysis workstation.
+:::
 
 ## What you need to know
 
@@ -109,20 +109,74 @@ The analyst searches the hash in threat intelligence (no match: possibly new), t
 
 Later, the analyst sees a file sent over a custom protocol on TCP 8081. Export Objects lists nothing, because Wireshark does not know the protocol. Following the TCP stream, the analyst finds the `MZ` header partway through the data, saves the raw server-to-client bytes, cuts everything before `MZ` with a hex editor, and hashes the result. The method is slower, but it works for any unencrypted protocol.
 
-## Common pitfalls
+### Record the capture boundary
+A second analyst exports the same object from a shorter capture and gets a different digest. Compare capture start and end times, missing segment indications and the object size before questioning the custody record. Preserve both exports with distinct evidence identifiers. The shorter file may simply lack the beginning of the transfer, even if its remaining bytes match the longer export.
 
+:::predict Wireshark Export Objects lists a 734,208-byte HTTP executable, and the response Content-Length is also 734,208 bytes. What should the analyst do before using the file in the investigation?
+Save it to the isolated analysis area, verify its file type and SHA-256, record the evidence handling, then use the hash for approved searches and submit the file only under policy.
+:::
+
+```oca-lab
+{
+  "id": "cbrops-l-4.6-case-branch",
+  "type": "branch",
+  "title": "Validate an extracted network file",
+  "prompt": "Use the case evidence at each step. Choose the supported defensive administration action.",
+  "start": "assess",
+  "nodes": {
+    "assess": {
+      "prompt": "An approved capture contains a suspicious HTTP object. The examiner needs a file for the case. Which handling step is appropriate?",
+      "choices": [
+        {
+          "label": "Open the executable on the analyst workstation to confirm what it does before hashing it.",
+          "verdict": "avoid",
+          "outcome": "The analyst workstation is exposed to untrusted content.",
+          "explain": "Execution is unnecessary for documenting the captured file and can introduce additional changes."
+        },
+        {
+          "label": "Export the listed HTTP object to the isolated evidence area, then verify its type, size, hash, and handling record.",
+          "next": "confirm",
+          "verdict": "best",
+          "outcome": "The extracted object has a traceable origin.",
+          "explain": "An isolated evidence area and recorded digest support later comparison without executing the object."
+        }
+      ]
+    },
+    "confirm": {
+      "prompt": "The exported object is smaller than the transfer size recorded in the case. What should the examiner report?",
+      "choices": [
+        {
+          "label": "Certify the export as complete because its digest is repeatable.",
+          "verdict": "avoid",
+          "outcome": "The report confuses reproducibility with completeness.",
+          "explain": "A partial export can have the same digest on every repeat."
+        },
+        {
+          "label": "Document the size difference, check capture completeness and retain the original capture.",
+          "verdict": "best",
+          "outcome": "The extracted file is marked as potentially incomplete.",
+          "explain": "A digest identifies the bytes actually collected. It cannot supply bytes absent from the capture."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Trusting file names and extensions.** Check magic bytes and the `file` command output.
 - **Saving both directions of a stream.** For a download, save only server-to-client data.
 - **Leaving headers in the file.** Strip protocol headers before hashing a raw extraction.
 - **Expecting extraction from encrypted traffic.** HTTPS content needs decryption keys first.
 - **Handling malware carelessly.** Use an isolated system and safe storage.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Use Wireshark's Export Objects to extract files from HTTP, SMB and similar protocols.
 - Use Follow TCP Stream and raw save to extract data from other protocols.
 - Verify extracted files with file type checks and hashes.
 - Explain the limits of extraction with encrypted traffic.
+:::
 
 ## Summary
 

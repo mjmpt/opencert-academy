@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A security audit of a production payments project uncovers four serious risks. First, all Compute Engine VMs run using the Compute Engine default service account, which still holds the legacy Editor role (`roles/editor`) across the entire project. Second, a CI/CD pipeline in GitHub Actions authenticates using a downloaded JSON service account key created three years ago and stored as a repository secret. Third, five developers have downloaded separate JSON keys to their laptops so they can test BigQuery queries locally. Fourth, a workload in AWS needs to write reports to a Cloud Storage bucket, and the team planned to export another static key. You need to remediate every finding without breaking deployments.
+:::
 
 ## What you need to know
 
@@ -176,20 +176,75 @@ gcloud bq query --use_legacy_sql=false \
 
 Fourth, delete the existing JSON keys (`gcloud iam service-accounts keys delete`) and enforce the organization policy `constraints/iam.disableServiceAccountKeyCreation` so no new static keys can be created.
 
-## Common pitfalls
+:::predict The payments change ticket says the VM migration is complete, but Cloud Audit Logs still show the old default service account calling the Storage API every 20 minutes. The team asks to delete that account today. What is the safe next action?
+Keep the account available and disable it only after identifying the remaining caller and moving that workload to its dedicated identity. The recurring API activity is direct evidence that a dependency remains, even if the primary VM migration passed. Check the principal, resource, and caller context in the logs, validate the replacement permissions, then observe the disabled state before deletion.
+:::
 
+### Branch lab: replace credentials in stages
+
+Use the change evidence to decide how to remove long-lived credentials without interrupting the reporting service. The first decision concerns a default identity with observed activity. The second concerns an external CI workload whose repository key has no current business justification. Each branch should follow evidence and preserve a rollback point.
+
+```oca-lab
+{
+  "id": "pcse-1-2-credential-transition-branch",
+  "type": "branch",
+  "title": "Resolve two service identity findings",
+  "prompt": "Choose a safe action at each stage using the recorded service account evidence.",
+  "start": "vm-identity",
+  "nodes": {
+    "vm-identity": {
+      "prompt": "The VM migration ticket is closed, but logs show the default service account still reads an object every 20 minutes. What should the operator do?",
+      "choices": [
+        {
+          "label": "Trace the caller in audit records, grant the replacement identity only the required bucket access, then test and observe before retiring the default identity.",
+          "verdict": "best",
+          "next": "ci-key",
+          "outcome": "The dependency is migrated with evidence and a reversible checkpoint.",
+          "explain": "The activity timestamp, principal, and resource provide a concrete lead. Least-privilege replacement access and an observation period show whether the workload has moved before deletion."
+        },
+        {
+          "label": "Delete the default service account now because the migration ticket is closed.",
+          "verdict": "avoid",
+          "outcome": "A live dependency may fail without a clear recovery path.",
+          "explain": "The recurring Storage API calls contradict the claim that migration is complete. Identify the caller and move it to a dedicated identity before disabling or deleting the old account."
+        }
+      ]
+    },
+    "ci-key": {
+      "prompt": "The GitHub repository contains a three-year-old service account key. The workflow can request an OIDC identity token, and the repository owner claim is available. What is the appropriate remediation?",
+      "choices": [
+        {
+          "label": "Rotate the JSON key and save the replacement as another repository secret for the same workflow.",
+          "verdict": "avoid",
+          "outcome": "The long-lived credential exposure pattern remains in place.",
+          "explain": "Rotation changes the credential value but leaves a downloadable key stored by the workflow. Since OIDC is available, federation removes the static key dependency and allows a repository condition to limit trust."
+        },
+        {
+          "label": "Create a Workload Identity Federation provider with a condition for the approved repository owner, grant narrowly scoped access, test the workflow, then revoke the old key.",
+          "verdict": "best",
+          "outcome": "The workflow exchanges its short-lived external identity after its source is constrained.",
+          "explain": "The available OIDC claim supports restricting which repository can federate. Validate the mapping and resource permissions in a controlled run, then revoke the exposed long-lived credential so the workflow no longer depends on it."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Granting `serviceAccountUser` or `serviceAccountTokenCreator` at the project level.** A user with project-level `serviceAccountUser` can attach any privileged service account in that project to a Compute Engine VM and extract its tokens. Always bind these roles on the individual service account resource.
 - **Leaving default service accounts with the Editor role.** New projects inherit default Editor grants unless `iam.automaticIamGrantsForDefaultServiceAccounts` is enforced. Remove Editor and use dedicated service accounts.
 - **Omitting `attribute-condition` on Workload Identity Federation OIDC providers.** Without an attribute condition (such as checking `assertion.repository_owner` for GitHub Actions), any user on the public OIDC issuer could attempt to authenticate against your pool.
 - **Deleting a service account immediately instead of disabling it first.** Deleting breaks production immediately if an undocumented script still uses it. Disable first, verify logs are quiet, then delete.
 - **Sharing one service account across multiple applications.** If one microservice is compromised, attackers gain every permission assigned to the shared identity. Create one service account per workload.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know how to **secure default service accounts** using `iam.automaticIamGrantsForDefaultServiceAccounts` and dedicated user-managed accounts.
 - Replace long-lived **service account keys** with **attached identities**, **short-lived credentials** (`iamcredentials` API), **service account impersonation**, or **Workload Identity Federation**.
 - Understand when to use `roles/iam.serviceAccountUser` (attaching to Compute Engine/Cloud Run) versus `roles/iam.serviceAccountTokenCreator` (impersonation and signing) versus `roles/iam.workloadIdentityUser` (federation).
 - Know how to restrict Workload Identity Federation providers with `--attribute-condition` to prevent unauthorized external tenants from federating.
+:::
 
 ## Summary
 

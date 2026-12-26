@@ -1,14 +1,57 @@
 ---
 id: pcse-l-3.1
 exam: gcp-pcse
+exam_version: English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)
+objective_ids:
+- pcse-3.1
 lang: ja
-title: "機密データの保護とデータ損失の防止"
-summary: "Sensitive Data ProtectionでPIIを検出、分類、匿名化し、BigQuery、Cloud Storage、Cloud SQLへのアクセスを制限し、Secret Managerに認証情報を保存してCompute Engineメタデータを保護します。"
+title: 機密データの保護とデータ損失の防止
+summary: Sensitive Data ProtectionでPIIを検出、分類、匿名化し、BigQuery、Cloud Storage、Cloud SQLへのアクセスを制限し、Secret Managerに認証情報を保存してCompute Engineメタデータを保護します。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/sensitive-data-protection/docs/sensitive-data-protection-overview
+  title: Sensitive Data Protection overview (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - sensitive data protection
+- url: https://cloud.google.com/sensitive-data-protection/docs/deidentify-sensitive-data
+  title: De-identifying sensitive data (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - de-identification
+- url: https://cloud.google.com/secret-manager/docs/overview
+  title: Secret Manager overview (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - secret manager
+- url: https://cloud.google.com/compute/docs/metadata/overview
+  title: About VM metadata (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - metadata
+- url: https://cloud.google.com/storage/docs/uniform-bucket-level-access
+  title: Uniform bucket-level access (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - uniform bucket-level access
+- url: https://cloud.google.com/bigquery/docs/column-level-security-intro
+  title: Introduction to column-level access control (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - policy tags
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 GDPRおよびPCI-DSS評価の準備を進めている小売企業が、分析およびコンピュート環境全体で4つのデータ露出リスクを発見しました。1つ目は、マスクされていない国民IDやクレジットカード番号を含む顧客エクスポートがCloud StorageとBigQueryに保存されており、下流の分析チームが平文のPIIを見ることなく顧客レコードを結合する必要があることです。2つ目は、2つのCloud Storageバケットに依然として`allUsers`に読み取りアクセスを付与するオブジェクトレベルのACLが残っていることです。3つ目は、データベースパスワードとサードパーティAPIトークンがCompute Engine VMのカスタムメタデータと平文の環境変数に保存されていることです。4つ目は、BigQueryの顧客テーブルでSQLクエリを実行するマーケティングアナリストが、購入合計のみを必要としているにもかかわらず、機密の`ssn`および`salary`列を読み取れてしまうことです。すべてのレイヤーを保護する必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -120,20 +163,24 @@ gcloud compute project-info add-metadata \
   --project=prod-analytics-01
 ```
 
-## よくある落とし穴
+:::predict `contact_email`としてタグ付けされた列に顧客のメールアドレスを含むサポートエクスポートがあります。分析担当者は元のアドレスを復元できないようにしつつ、月次ファイル間で安定した結合を行う必要があります。両方の条件を満たす、根拠に基づいた非識別化の選択肢は何ですか。
+HMAC鍵を使うCryptoHashなどの鍵付き暗号学的ハッシュ変換を使用します。一貫した鍵付き出力によりファイル間の結合が可能になり、このワークフローでは変換結果から元の値を復元できません。各バッチで同じ保護された鍵と構成を使用することを確認し、変換後のデータセットとソースの両方へのアクセスを制限します。
+:::
 
+:::warning よくある落とし穴
 - **Compute EngineメタデータやCloud Runの平文環境変数にシークレットを保存すること。** どちらもdescribe呼び出し（`compute.instances.get`、`run.services.get`）やコンソールUIから閲覧可能です。認証情報は必ず**Secret Manager**に保存し、シークレットごとに`secretAccessor`を付与してください。
 - **プロジェクトレベルで`roles/secretmanager.secretAccessor`を付与すること。** プロジェクト内の任意のワークロードがそのプロジェクト内のすべてのシークレットを読み取れるようになってしまいます。`secretAccessor`は個別のシークレットリソースにバインドしてください。
 - **下流チームがレコードを結合したりトークン化を復元したりする必要がある場合に不可逆マスキングを使用すること。** 一方向の結合には`CryptoHashConfig`、可逆的な結合には`CryptoDeterministicConfig`、固定の列形式（16桁カード、9桁SSN）を有効に保つ必要がある場合は**FPE**（`CryptoReplaceFpeFfxConfig`）を使用してください。
 - **Cloud Storageのパブリックアクセス防止と均一なバケットレベルのアクセスを混同すること。** 均一なバケットレベルのアクセスはIAMがバケットを管理するようレガシーACLを無効化するのに対し、**パブリックアクセス防止**は`allUsers`および`allAuthenticatedUsers`のIAMバインディングとパブリックACLを明示的にブロックします。両方を有効にしてください。
 - **レガシーのCompute Engineメタデータエンドポイント（`v0.1`/`v1beta1`）を有効なままにすること。** レガシーメタデータエンドポイントは`Metadata-Flavor: Google` HTTPヘッダーを必要としないため、SSRF攻撃が容易になります。`disable-legacy-endpoints=true`および`enable-oslogin=TRUE`を強制してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - **Sensitive Data Protection（SDP）**の変換を正確に選択する: **墨消し/マスキング**（不可逆）、**HMAC / CryptoHash**（一貫した結合、不可逆）、**CryptoDeterministic**（可逆）、**フォーマット保持暗号化（FPE）**（長さ/形式を維持）、および**k-匿名性 / l-多様性**（再識別リスク分析）。
 - データサービスアクセスを制限する: **均一なバケットレベルのアクセス + パブリックアクセス防止**（Cloud Storage）、**承認済みビュー / ポリシータグ / 動的データマスキング / 行レベルセキュリティ**（BigQuery）、**プライベートIP + SSL + Cloud SQL Auth Proxy + IAM DB認証**（Cloud SQL）。
 - すべての認証情報に、シークレット単位のIAMバインディングとバージョン管理を備えた**Secret Manager**を使用し、VMメタデータや平文の環境変数は決して使わない。
 - Compute Engineメタデータを**OS Login**（`enable-oslogin=TRUE`）と**`disable-legacy-endpoints=true`**（`Metadata-Flavor: Google`）で強化する。
+:::
 
 ## まとめ
 

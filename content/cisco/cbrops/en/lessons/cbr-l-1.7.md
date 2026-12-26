@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A security advisory lands in the SOC's inbox for a flaw in the company's web conferencing server. It carries a CVSS base score of 9.8 and a vector string of `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`. The same morning, the vulnerability scanner reports a 7.8 flaw on every Windows laptop with the vector `CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H`. The vulnerability manager asks the analyst to explain both vectors in plain words to the change advisory board, so the board can see why one needs an emergency change and the other can follow the normal patch cycle.
+:::
 
 ## What you need to know
 
@@ -107,20 +107,78 @@ Recommendation
 
 The conferencing server holds recordings of board meetings. The team records a high confidentiality requirement in the environmental metrics, which keeps the score at the top of the range. For flaw B, EDR blocks the known exploit technique, so the environmental score drops slightly, but the board still wants it patched, because local privilege escalation is a common second step after phishing.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "cbrops-cvss-compare",
+  "type": "branch",
+  "title": "Reconcile the gateway vulnerability assessments",
+  "start": "vectors",
+  "nodes": {
+    "vectors": {
+      "prompt": "Two scanners report one gateway flaw. One vector says network reachable with no privileges; the other says local access with privileges. What should happen before prioritizing the public gateway?",
+      "choices": [
+        {
+          "label": "Average the two scores and use the result as the gateway's final priority.",
+          "verdict": "avoid",
+          "outcome": "The conflicting assessment assumptions are hidden rather than resolved.",
+          "explain": "Averaging incompatible vectors does not establish which scanner described the exposed gateway."
+        },
+        {
+          "label": "Compare CVSS versions and vector metrics, scan method, deployed gateway path, and the vendor advisory.",
+          "verdict": "best",
+          "next": "context",
+          "outcome": "The team identifies which access assumptions match the deployed service.",
+          "explain": "The vectors encode different reachability and privilege assumptions, so their scores are not directly interchangeable."
+        }
+      ]
+    },
+    "context": {
+      "prompt": "The vendor version matches the advisory and the gateway is publicly reachable, but no exploit evidence has been found. What should the risk record say?",
+      "choices": [
+        {
+          "label": "Mark the gateway compromised because one scanner reported network access.",
+          "verdict": "avoid",
+          "outcome": "A scanner's vector is treated as incident evidence it did not provide.",
+          "explain": "Confirm exploitation from relevant gateway or identity records and preserve the vulnerability assessment separately."
+        },
+        {
+          "label": "Record confirmed exposure and service impact, choose a treatment owner and date, and keep exploitation status unconfirmed unless logs show use.",
+          "verdict": "best",
+          "outcome": "The gateway can be prioritized without turning vulnerability evidence into a compromise claim.",
+          "explain": "CVSS and business context inform treatment; neither proves that an attacker used the flaw."
+        }
+      ]
+    }
+  }
+}
+```
 
+### Worked prioritization: reconcile the assessment inputs
+
+The two scanner results describe different attack assumptions, so do not average their scores or choose the more alarming number without review. Record the CVSS version, complete vector, scanner source, scan time, and target asset for each finding. Compare whether each scan was authenticated, which interface it tested, and whether the gateway is reachable from the stated network. Then verify the vendor advisory and the gateway's deployed version. A scanner reporting local access with privileges may be describing a different configuration or assessment path than one reporting network access without privileges.
+
+Once the facts are reconciled, add environmental context. The gateway's public reachability, the business service it supports, existing access controls, and the cost of an outage can alter priority without changing the base technical observation. State the reason for treatment in the ticket: for example, exposure is confirmed and the service is critical, or the scanner assumption is not present on the deployed path. If an emergency patch is selected, record the owner, rollback plan, and verification of the deployed version. If a temporary access restriction is used, confirm it in the gateway policy and connection logs, and give it an expiry review.
+
+Keep the original scanner findings even if one is later marked not applicable. A reviewer should be able to see what the tool observed and why the final assessment changed. A score summarizes defined metrics; it does not establish exploitation, business impact, or the absence of compensating controls. Reassess when the exposure or service role changes.
+
+:::warning Common pitfalls
 - **Reading AV:L as "low risk".** Local flaws are often used after phishing for privilege escalation.
 - **Treating the base score as the organization's risk.** Add threat activity, exposure and environment.
 - **Mixing up attack complexity and privileges required.** Complexity is about conditions; privileges is about access already held.
 - **Ignoring scope changed.** A scope change means impact crosses a security boundary, such as VM escape.
 - **Assuming v3.1 and v4.0 vectors are interchangeable.** v4.0 adds metrics such as attack requirements and splits impact.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define attack vector, attack complexity, privileges required, user interaction and scope.
 - Interpret a CVSS vector string and explain what it means in plain words.
 - Relate CVSS impact metrics to confidentiality, integrity and availability.
 - Recognize that base scores describe severity, not organizational risk.
+:::
+
+:::predict Two scanners list one flaw, but one says network reachable without privileges and the other says local access with privileges. What should be compared before prioritizing the gateway?
+Compare vector version, metric values, scan method, and affected deployment against the vendor advisory. Keep environmental asset value and exposure context distinct from the base score.
+:::
 
 ## Summary
 

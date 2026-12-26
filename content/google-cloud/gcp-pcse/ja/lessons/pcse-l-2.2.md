@@ -1,14 +1,53 @@
 ---
 id: pcse-l-2.2
 exam: gcp-pcse
+exam_version: English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)
+objective_ids:
+- pcse-2.2
 lang: ja
-title: "境界セグメンテーションの構成"
-summary: "Shared VPC、VPC Network Peering、ファイアウォールルール、N層ネットワーク分離、VPC Service Controls境界を使用してVPCアーキテクチャをセグメント化します。"
+title: 境界セグメンテーションの構成
+summary: Shared VPC、VPC Network Peering、ファイアウォールルール、N層ネットワーク分離、VPC Service Controls境界を使用してVPCアーキテクチャをセグメント化します。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/vpc/docs/shared-vpc
+  title: Shared VPC (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - shared vpc
+  - host project
+- url: https://cloud.google.com/vpc/docs/vpc-peering
+  title: VPC Network Peering (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - vpc network peering
+- url: https://cloud.google.com/firewall/docs/firewalls
+  title: VPC firewall rules (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - firewall rules
+- url: https://cloud.google.com/vpc-service-controls/docs/overview
+  title: Overview of VPC Service Controls (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - vpc service controls
+  - service perimeter
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるヘルスケア分析プロバイダーは、3つの別々のプロジェクトにまたがって、3層の患者ポータル（Webフロントエンド、アプリケーションAPI、バックエンドデータベース）および機密性の高いBigQueryとCloud Storageのデータレイクをホストしています。現在、すべての層が緩やかな内部許可ルールを持つデフォルトVPC内に置かれており、侵害されたフロントエンドVMがデータベースに直接到達したり、盗まれた認証情報を使って攻撃者の個人用Cloud StorageバケットにBigQueryテーブルをコピーしたりできてしまう状態です。N層分離のためにネットワーク境界をセグメント化し、プロジェクト全体のネットワークガバナンスを一元化し、マネージドGoogle Cloudサービスの周囲にデータ持ち出し防止境界をデプロイする必要があります。
+:::
+
+:::predict フロントエンドからデータベースへの要求は意図した層別ファイアウォールルールで拒否されています。しかし監査ログには、有効な BigQuery 権限を持つサービスアカウントが、データ境界外のプロジェクトにあるバケットへテーブルをエクスポートした記録があります。コピーアウト経路への対処に使う制御と証拠は何ですか？
+保護対象の BigQuery と Cloud Storage API の境界に VPC Service Controls を使用し、対応する境界監査の検出結果を確認します。承認済みの境界越えワークフローだけを、ドライランの確認後に限定的なイングレスまたはエグレス例外としてモデル化します。ファイアウォールによる拒否はVMのパケット到達性に関するもので、このAPIエクスポートは制御しません。
+:::
 
 ## 押さえておくべきこと
 
@@ -116,22 +155,34 @@ gcloud access-context-manager perimeters dry-run create hc_datalake_perimeter \
 
 Cloud Loggingでドライラン違反ログを分析し、正当な企業管理者のIPとETLサービスアカウントがすべてアクセスレベルまたはイングレスルールでカバーされていることを確認したら、ドライラン構成をライブ強制へ昇格させます（`gcloud access-context-manager perimeters dry-run enforce hc_datalake_perimeter --policy=998877665544`）。また、VPC内のVMが保護されていない外部APIに到達できないよう、`restricted.googleapis.com`（`199.36.153.4/30`）のDNSとルーティングも構成してください。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **VPC Network Peeringが推移的であると想定すること。** AとB、BとCをピアリングしても、AからCへは到達できません。推移的なルーティングが必要な場合は、Network Connectivity Centerまたはトランジット仮想アプライアンスを使用してください。
 - **BigQueryやCloud Storageのデータ持ち出しを防ぐためにVPCファイアウォールルールに頼ること。** ファイアウォールはVPCネットワークトラフィックのみを検査し、パブリックインターネット経由での侵害された認証情報からのAPI呼び出しやプロジェクト間のエクスポートは検査しません。API境界保護には**VPC Service Controls**を使用してください。
 - **VPC Service Controls境界内で`restricted.googleapis.com`ではなく`private.googleapis.com`を使用すること。** `private.googleapis.com`（`199.36.153.8/30`）はVPC Service Controlsでサポートされていないサービスを含むすべてのGoogle APIへのアクセスを許可するため、持ち出し経路が生まれます。`restricted.googleapis.com`（`199.36.153.4/30`）または`vpc-sc`バンドル付きのPrivate Service Connectを使用してください。
 - **ドライランテストなしでライブVPC Service Controls境界をデプロイすること。** 強制境界をいきなり有効にすると、境界外からアクセスするCloud Build、Terraformランナー、管理者が即座にブロックされます。必ず最初に`perimeters dry-run`で検証してください。
 - **Shared VPCサービスプロジェクトのサブネット権限を見落とすこと。** ホストプロジェクトレベルで`roles/compute.networkUser`を付与すると、サービスプロジェクトチームがShared VPC内の*任意の*サブネットにVMをアタッチできてしまいます。`compute.networkUser`は特定の委任サブネット（`--subnet`）に対してのみ付与してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - **Shared VPC**（ホストプロジェクトとサービスプロジェクト間で1つの組織内にネットワーク制御を一元化）と**VPC Network Peering**（同一組織または異なる組織間の分散型・非推移的接続）を区別する。
 - 独立したサブネット、**サービスアカウントスコープまたはセキュアタグスコープのファイアウォールルール**、および内部ロードバランサーを使用して**N層セグメンテーション**を設計する。
 - **VPC Service Controls**が正解となる場面を把握する: 外部プロジェクトへの**データ持ち出し**の阻止、マルチテナントAPI（`bigquery`、`storage`）の保護、**Access Context Manager**アクセスレベル、**イングレス/エグレスルール**、**境界ブリッジ**、**ドライランモード**の組み合わせ。
 - `restricted.googleapis.com`（`199.36.153.4/30`）は到達可能なAPIをVPC Service Controls対応サービスのみに厳格に制限することを覚えておく。
+:::
 
 ## まとめ
+
+### パケット到達性とAPI境界を分ける
+
+医療の事例には、データが移動する異なる2つの経路があります。フロントエンドVMからデータベースへの到達は、VPC内のパケット経路です。BigQuery または Cloud Storage API を使って別プロジェクトへデータをコピーするのは、APIアクセス経路です。ファイアウォールルールは前者を制限できますが、マネージドAPIのサービス境界を単独で確立するものではありません。それぞれ固有の証拠で診断します。ネットワークトラフィックにはフローログまたはファイアウォールログ、境界違反には VPC Service Controls の監査検出結果を使います。
+
+ネットワークの確認では、各ワークロードに実際に接続されているネットワークを調べます。デフォルトVPCには、本番層に必要な範囲より広い便宜的ルールが含まれることがあります。送信元と宛先のサービスアカウントまたはセキュアタグ、宛先ポート、方向、ルール優先度を特定します。対象IDが誤った許可ルールでは意図した経路になりません。すべての内部アドレスを許可するルールは、サブネット範囲を分けても層間の横方向アクセスを許すことがあります。サブネット分離は整理とルーティングを明確にしますが、通信可能なワークロードはファイアウォールポリシーで定義する必要があります。
+
+Shared VPC は、サービスプロジェクトがワークロードをデプロイする一方、中央ネットワークチームがサブネットとファイアウォールルールを所有する場合に適します。可能な範囲で委任されたサブネットだけにネットワーク使用権限を付与し、プロジェクト間の関係が同じ組織内であることを確認します。Peering は、独立して管理されるネットワーク間のプライベートIP接続に適しますが、推移的ルーティングは作りません。複数のスポークが共有ハブ経由で通信する要件なら、ピアリングの連鎖が中継すると想定せず、Network Connectivity Center など明示的にサポートされたハブ設計を評価します。
+
+マネージドサービスでは、どのプロジェクトとサービスを VPC Service Controls 境界内に置くかを定めます。IAMが呼び出し元を許可していても、境界はサポート対象APIへの境界越えアクセスをブロックできます。ただしIAMの代わりにはならず、すべてのネットワーク経路を自動的にプライベート化するものでもありません。イングレスとエグレスルールは明示的な例外として見直します。例外には必要なプリンシパルまたは送信元、サービス、メソッドを指定します。広い例外は境界が防ぐはずのコピーアウト経路を再び作ることがあります。
+
+ドライランの検出結果は、単なるデプロイ確認欄ではなく運用上の証拠です。呼び出し元、サービス、プロジェクト、理由ごとに分類します。正当なデータパイプラインには限定的なイングレスまたはエグレスルールが必要かもしれません。一方、予期しない外部プロジェクトはブロックすべきアクセス経路を示す可能性があります。強制前に所有者と承認済みデータワークフローを検証します。境界構成のロールバック計画を保ち、想定するGoogle APIエンドポイント構成を通じてトラフィックがルーティングされることを確認します。DNSやルートの挙動をIAMまたは境界の判断と取り違えないためです。
 
 - VPCネットワークは暗黙のインバウンド拒否と暗黙のアウトバウンド許可から始まります。カスタムVPCを構築し、最小権限のファイアウォールルールをサービスアカウントまたはセキュアタグにバインドします。
 - Shared VPCはネットワーク管理（ホストプロジェクト）とワークロードデプロイ（サービスプロジェクト）を分離し、VPC Network Peeringは独立したVPCを非推移的に接続します。
