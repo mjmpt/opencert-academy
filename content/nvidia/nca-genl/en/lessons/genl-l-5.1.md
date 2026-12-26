@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A hospital pilot summarises discharge notes for clinicians, and the review board asks questions the project plan never answered. Who is accountable when a summary drops a medication change? Which patient groups get worse summaries? What may be shown to whom, and who can override the system? The senior engineer asks you to set out the principles that should have framed the design from the start.
+:::
 
 ## What you need to know
 
@@ -73,20 +73,83 @@ for risk in risks:
 | Safety and reliability | What happens under stress, drift, and failure? | Load and failure tests, monitored service levels |
 | Human accountability | Who owns decisions and can stop the system? | Named owner, review path, override and incident logs |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Judging trustworthiness by benchmark scores: Benchmarks measure a task in isolation. Deployment adds people, permissions, pressure, and consequences.
 - Claiming all principles at maximum strength: Principles trade off. Named balances with owners beat slogans that promise everything.
 - Fairness by averages: Group harms hide inside healthy averages. Measure errors for the affected groups explicitly.
 - Oversight that nobody can exercise: Review paths without time, authority, or information become theatre. Test that overrides really work.
 - Evidence kept in chat threads: Undocumented decisions cannot be inspected later. Keep registers, logs, and limitations notes as artefacts.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define fairness, transparency, privacy and security, safety and reliability, and human accountability in plain terms.
 - Explain why trustworthiness is a property of the deployed system in context, following govern, map, measure, and manage thinking.
 - Recognise trade offs between principles and the need for recorded balances with named owners.
 - State associate contributions: affected groups named, limits documented, disaggregated checks, decision logs, evidenced escalation.
+:::
+
+### Turn principles into a reviewable decision
+
+A support assistant is proposed for a limited launch. It answers quickly in internal tests, but it sometimes gives a confident answer when its source is missing. The product owner emphasizes availability and speed. The privacy lead asks whether prompts and answers are retained. The service manager asks who is responsible when a user follows incorrect advice. Each concern reflects a different trustworthy AI principle. Availability and usefulness matter, but they do not erase safety, privacy, transparency, or accountability. Record the intended use, affected users, data flows, known limitations, and named decision owners before treating a successful demo as a launch decision.
+
+A competing explanation for a poor answer may be a weak model or an incomplete retrieval index. Evidence should separate them. Compare the answer with the retrieved passages, check whether the source was current and accessible to that user, and inspect whether the interface indicated uncertainty. If retrieval returned no relevant passage, adding more compute may not solve the failure. If the source was relevant but the response misrepresented it, evaluation and generation controls need attention. This distinction prevents a technology change from being mistaken for a governance decision.
+
+Transparency means giving users enough information to understand the system's role and limits. It does not mean exposing hidden system details or overwhelming users with technical descriptions. A practical notice can identify that an answer is machine generated, indicate the source basis where appropriate, and explain how to reach a human. Accountability requires a person or team who can investigate reports, approve changes, and suspend a harmful use. A policy document without an operational owner cannot resolve a user complaint.
+
+Fairness needs measurements tied to the use. If different user groups receive different refusal rates or answer quality, aggregate satisfaction can conceal the problem. Define the groups and measures with appropriate governance, report sample sizes, and avoid drawing strong conclusions from tiny samples. Privacy needs a data inventory, purpose, access rules, retention period, and deletion path. Safety needs failure testing and a route to contain incidents. These are related but distinct evidence areas; a strong result in one does not prove the others.
+
+Principles can conflict in a specific decision. More detailed logs may improve accountability while increasing privacy exposure. A strict refusal policy may reduce unsafe answers while blocking legitimate users. Faster releases may improve service but reduce time for evaluation. Document the options considered, evidence, residual risk, and person who accepted that risk. Associates should surface the conflict early and provide factual evidence. They should not quietly decide a legal or organizational tradeoff outside their authority.
+
+:::predict A launch review finds that the assistant answers from current approved documents, but a user complaint has no named owner or human escalation route. The team suggests adding a longer transparency notice. What is the immediate governance gap, and what should be assigned before launch?
+The immediate gap is accountability. Assign a named operational owner with authority to investigate complaints, route them to the relevant team, and pause or correct the service when needed. A transparency notice can help users understand the system, but it does not create responsibility or a working remedy. Record the escalation path and verify that users can reach it before launch approval.
+:::
+
+```oca-lab
+{
+  "id": "nca-genl-5-1-accountability-review-branch",
+  "type": "branch",
+  "title": "Close an accountability gap",
+  "start": "complaint",
+  "nodes": {
+    "complaint": {
+      "prompt": "A launch review finds accurate answers and current sources, but no named owner or human route for complaints. What should be resolved first?",
+      "choices": [
+        {
+          "label": "Expand the transparency notice and leave complaint handling to whichever team sees it first.",
+          "verdict": "avoid",
+          "outcome": "Users receive information without a reliable remedy",
+          "explain": "A longer notice does not establish ownership, authority, or a consistent escalation path. Assign these responsibilities before relying on the notice."
+        },
+        {
+          "label": "Assign an operational owner with authority to investigate, correct, and pause the service, then document a user escalation route.",
+          "verdict": "best",
+          "outcome": "A working accountability path is defined",
+          "explain": "Accuracy and source freshness do not provide responsibility when harm or error is reported. A named owner and usable route make investigation and remedy possible.",
+          "next": "verify"
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "The owner is named. Which check best shows that the accountability path works for users?",
+      "choices": [
+        {
+          "label": "Count the number of governance documents and assume a larger set means complaints will be handled.",
+          "verdict": "avoid",
+          "outcome": "Document volume is mistaken for operational evidence",
+          "explain": "Documents can describe a process without proving that users can reach it or that an owner can act. Test a representative report through the actual route."
+        },
+        {
+          "label": "Confirm that a test complaint reaches the named queue, receives an accountable response, and can trigger correction or suspension.",
+          "verdict": "best",
+          "outcome": "The route is tested end to end",
+          "explain": "The check verifies delivery, ownership, response, and authority to act. A policy statement alone does not demonstrate that a report can be handled."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative trustworthy AI governance exercise. NVIDIA is a trademark of NVIDIA Corporation. OpenCert Academy is not affiliated with or endorsed by NVIDIA."
+}
+```
 
 ## Summary
 

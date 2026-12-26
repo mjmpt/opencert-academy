@@ -21,9 +21,13 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A product manager asks whether the new onboarding flow reduced drop-off. The senior analyst hands you the analysis with supervision: agree the question definition, explore the funnel data, and bring back findings the manager can act on. Your first draft compares this month with last month and declares victory, and the senior analyst sends it back with questions you should learn to ask yourself.
+:::
+
+:::predict A weekly activation report shows a 14% increase after a data pipeline update. The denominator fell from 2,400 eligible accounts to 1,760, 420 duplicate events were removed, and the event definition changed on Wednesday. What should the analyst do before describing this as product improvement?
+Reconcile the old and new event definitions, reconstruct comparable numerator and denominator counts if possible, and mark the series break. Report the duplicate removal and the changed population as data-quality findings. Until a consistent cohort and measure are rebuilt, the increase is not evidence of improved activation.
+:::
 
 ## What you need to know
 
@@ -70,20 +74,20 @@ for name, cohort in [("old", old), ("new", new)]:
 | Analysis | Rates with counts, segments, uncertainty | Method stated before results? |
 | Recommendation | Decision plus threshold plus limits | Can a peer reproduce the headline? |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Comparing unmatched months: Channel and intent mix differ between months and masquerade as flow effects. Match cohorts before comparing rates.
 - Raw counts without denominators: Counts rise with traffic and prove nothing about rates. Always show started and completed counts beside percentages.
 - Ignoring instrumentation changes: Renamed or newly fired events break before and after logic. Profile logging changes as part of the analysis.
 - Confident percentages on tiny samples: A jump from one of two to two of two is not a trend. Report counts and uncertainty.
 - Skipping senior review: Supervision catches definition errors cheaply. Findings that skip review fail expensively in public.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - State the supervised analysis sequence: brief, quality profile, analysis, review package, recommendation.
 - Define cohort matching and decision thresholds before touching data.
 - Name funnel traps: duplicate events, test accounts, timezone shifts, instrumentation changes.
 - Require counts, intervals, segment breakdowns, and a sensitivity check behind every headline rate.
+:::
 
 ## Summary
 

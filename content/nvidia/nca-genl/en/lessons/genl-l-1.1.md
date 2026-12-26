@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A support chatbot built on an LLM NIM passes a demo with five users. The product manager now expects 400 concurrent chats during a launch week, and the senior engineer asks you to help prove whether the service holds its latency and error budgets. You have no authority to change the production configuration, so your job is to set up measurements, run a controlled load test, and report what breaks first.
+:::
 
 ## What you need to know
 
@@ -70,20 +70,25 @@ print("Errors appear only at high load: add replicas or reduce per request memor
 | Error rate | Failed or rejected requests | Errors that start at a repeatable load level |
 | GPU memory | Headroom for cache and concurrency | Memory near the limit before any error appears |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Testing only with short prompts: Short prompts hide memory pressure from long conversations and long documents. Match the test prompt mix to production traffic.
 - Reporting averages only: Averages hide the users who time out. Always report p95 latency and the error count next to the average.
 - Changing several settings at once: If replicas, batching, and timeouts all change together, nobody can tell which change helped. Change one variable per run.
 - Declaring success from a demo: Five friendly users prove nothing about launch load. A controlled load test with recorded conditions is the evidence that counts.
 - Ignoring failure behaviour: A service that only works while every replica is healthy is not reliable. Test what happens when one replica stops.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish latency measures: time to first token, total latency, and queue time, and know why p95 matters more than the average for user experience.
 - Recognise the first bottleneck signals: widening p95 spread, flat throughput under rising concurrency, and GPU memory pressure.
 - Recall that scalability work at associate level means assisting with measurement and reporting under supervision, not owning production changes.
 - Connect sequence length and model size to memory use, and therefore to how many concurrent requests a replica can serve.
+:::
+
+:::predict During a controlled NIM load test, concurrency rises from 40 to 80 while the model, prompt set, output limit, and hardware stay fixed. p50 remains 1.2 seconds, p95 rises from 3.1 to 9.4 seconds, queue time grows, and errors remain below one percent. Which first response gives the team the strongest evidence?
+
+The evidence points first to saturation or queueing under higher concurrency, not a changed model response. Repeat the run or inspect utilization and queue metrics under the same controlled conditions, then report the p95 and error budget to the senior engineer. Stable p50 does not cancel the tail-latency regression.
+:::
 
 ## Summary
 

@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 An LLM summarizer project stalls because nobody can say whether the new model is actually better than the old one. The team has a pile of scores from a single test file, no feature definitions for the routing classifier that picks the model size, and strong opinions instead of evidence. The senior data scientist asks you to lay out the fundamentals the team should have applied first.
+:::
 
 ## What you need to know
 
@@ -71,20 +71,51 @@ for k, fold in enumerate(folds):
 | Precision and recall | Separate false alarm cost from missed case cost | Accuracy only on imbalanced data |
 | Overfitting control | Protect generalisation to fresh data | Memorising training specifics |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "genl-1-5-split-integrity",
+  "type": "branch",
+  "title": "Repair the evaluation split",
+  "prompt": "Choose an evaluation plan using the observed customer overlap and the deployment decision.",
+  "start": "partition",
+  "nodes": {
+    "partition": {
+      "prompt": "A routing model has 96 percent accuracy, but the same customers appear in training and test rows. What is the next defensible step?",
+      "choices": [
+        {"label": "Rebuild partitions by customer group, keep the test set untouched during selection, and compare against a simple baseline.", "verdict": "best", "next": "metrics", "outcome": "The evaluation reduces identity leakage", "explain": "Grouping prevents records from one customer teaching the model about that customer before evaluation. Keeping the test set untouched preserves an independent final check."},
+        {"label": "Keep the random split and add more model layers to improve the score further.", "verdict": "avoid", "outcome": "The source of optimistic evaluation remains", "explain": "More capacity can memorize customer-specific patterns and widen the gap between test results and real deployment. Fix the partition before changing model complexity."}
+      ]
+    },
+    "metrics": {
+      "prompt": "The grouped evaluation is complete. Errors are costly when urgent requests route to the wrong queue. Which report best supports the operational decision?",
+      "choices": [
+        {"label": "Report the chosen error-sensitive metrics, confusion counts, performance by request segment, and the baseline on the same held-out groups.", "verdict": "best", "outcome": "The team can see both overall and costly failure modes", "explain": "Metrics should reflect the cost of missed urgent work. Segment results and a shared baseline help reviewers judge practical value beyond one headline score."},
+        {"label": "Report only the highest average accuracy from the model search and omit segment counts for brevity.", "verdict": "avoid", "outcome": "The decision hides operationally important errors", "explain": "Average accuracy can conceal a weak urgent-request segment and model selection may overfit repeated validation. Show error counts and relevant segment behavior."}
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Tuning on the test set: Repeated peeking turns the test set into training data. Freeze it and judge once at the end.
 - Accuracy on imbalanced data: A majority class shortcut scores well and catches nothing. Report precision, recall, and the confusion counts.
 - Leaky features: Features derived from outcomes leak the future and inflate scores. Every feature must exist before the decision it informs.
 - One split, strong conclusions: A single lucky split misleads. Cross validation or repeated splits give estimates with known stability.
 - Comparing models on different inputs: Different prompts, lengths, or limits make the comparison meaningless. Identical conditions or no conclusion.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define feature engineering and name leakage as its cardinal sin: no feature may use information from after the decision point.
 - Explain train, validation, and test roles, and why the test set must stay untouched during tuning.
 - Describe cross validation as rotated validation folds that stabilise estimates on small datasets.
 - Choose metrics by error cost: precision for false alarms, recall for misses, and loss functions that weight errors during training.
+:::
+
+:::predict A routing classifier scores 96 percent on a random test split. Inspection shows each customer has multiple rows, and rows for the same customer appear in both train and test. Can the team use this score to approve deployment?
+
+No. Customer overlap leaks identity-specific information across the split and makes the score optimistic. Group records by customer so a customer appears in only one partition, preserve the deployment time boundary if relevant, and evaluate against a baseline with metrics suited to the decision.
+:::
 
 ## Summary
 

@@ -21,9 +21,13 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A fine-tuning run for a support summarizer is scheduled overnight. The senior engineer hands you the runbook: launch the supervised fine-tuning job with the approved configuration, watch loss and evaluation metrics, and escalate if the run diverges. You are not tuning hyperparameters solo, but your monitoring decides whether a bad run wastes a night of GPU time.
+:::
+
+:::predict The training loss falls, held out loss rises, and one worker reports storage retries. Which evidence should you check first before recommending a stop?
+Check the run configuration and dataset manifest against the approved plan, then correlate worker retries with timestamped metrics. Escalate against the preset threshold; one loss point alone does not justify stopping.
+:::
 
 ## What you need to know
 
@@ -74,20 +78,28 @@ print("evaluation regression from best:", round(best-last, 3))
 | Preference optimisation | Ranked or rated responses | Alignment with human preferences |
 | Evaluation gate | Held out task sets | Decide progress or rollback |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Changing settings mid run silently: Unrecorded tuning destroys provenance and reproducibility. Deviations get logged and approved, never improvised.
 - Watching training loss only: Falling training loss with regressing evaluation is overfitting, not progress. Held out scores gate the run.
 - Skipping input verification: Wrong dataset version or adapter invalidates the night. Verify files and config hashes before launch.
 - No checkpoints: A late failure without checkpoints loses the whole run. Checkpoint on the runbook schedule.
 - Ignoring data faults: Duplicates and misformatted labels produce misleading curves. Sample outputs and inputs during monitoring.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Order the stages: pretraining, supervised fine-tuning, preference optimisation, with evaluation gates between them.
 - Explain optimisation levers: learning rate, batch size, epochs, sequence length, and LoRA style parameter efficient methods.
 - Recognise curve signatures: divergence, overfitting, underfitting, and data fault patterns.
 - State the supervised boundary: execute the approved config, monitor with thresholds, escalate, never improvise silently.
+:::
+
+### Overnight run: separate a bad configuration from a bad dataset
+
+At 01:20 the training dashboard shows the training loss falling while held out loss rises after the third evaluation. Throughput is also 18 percent below the runbook estimate. The first alert does not prove that the learning rate is too high. A validation file may have changed, a worker may be retrying, or the effective batch may differ from the approved configuration. Preserve the run ID, configuration hash, dataset manifest, worker health, and timestamped metrics before taking action. Compare the observed learning rate, batch size, sequence length, gradient accumulation, and evaluation cadence with the signed run plan. A mismatch is direct evidence of execution drift; matching values shift attention to data and model behaviour.
+
+The competing explanations have different checks. If only one worker reports slower steps and its logs show repeated storage retries, the throughput issue is infrastructure related. If all workers slow together after a configuration change, inspect the changed setting and ask the senior owner whether to pause. If training loss improves but held out loss worsens across repeated evaluations, overfitting is plausible, but first verify that the held out split and preprocessing version match the manifest. A single noisy point is not enough to stop a run. Use the pre-set escalation threshold and never silently alter hyperparameters mid-run. When a stop is authorized, record the exact checkpoint and reason so the team can resume or discard deliberately.
+
+For an adapter run, verify that the base model is frozen and that the approved adapter parameters are the ones being trained. A small trainable parameter count can reduce memory and update cost, but it does not guarantee useful generalisation. Compare the adapter against the unchanged base on the same held out task examples. If the adapter improves the target format while degrading a safety or capability slice, report both results. The useful operational artifact is a concise run record: expected curve, observed curve, configuration identity, data identity, deviations, and the escalation decision. This gives the senior engineer evidence to decide whether to continue, stop, or schedule a controlled rerun.
 
 ## Summary
 

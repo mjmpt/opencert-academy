@@ -21,9 +21,13 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A search feature needs embeddings for English support articles today and German and Spanish manuals next quarter. Vendor benchmarks promise excellent scores, but every candidate was tested on different data. The senior engineer asks you to design the selection test, run it on the team own questions, and recommend a model with numbers the team can defend.
+:::
+
+:::predict The search team tested two embedding models on 40 handpicked questions. Model A ranks 31 expected documents in its top five and Model B ranks 29, but the questions all come from one product area and the relevance labels were written by the model vendor. What evidence should you request before selecting a model?
+Build a representative, independently judged query set across the product areas and failure types, then compare both models with identical chunking, filters, and retrieval settings. Report per-query results and the cost and latency tradeoffs. The two-document gap on a narrow, vendor-labeled sample is not a defensible selection.
+:::
 
 ## What you need to know
 
@@ -73,20 +77,68 @@ for name, hits in results.items():
 | Latency and throughput | Query speed and corpus encoding rate | Online feel and rebuild cost |
 | Licence and hosting | Local, API, or NIM deployment rights | Legal and data residency constraints |
 
-## Common pitfalls
 
+```oca-lab
+{
+  "id": "genl-1-8-embedding-evidence-branch",
+  "type": "branch",
+  "title": "Choose an embedding evaluation",
+  "prompt": "Follow the evidence from the retrieval ticket to a defensible model comparison.",
+  "start": "sample",
+  "nodes": {
+    "sample": {
+      "prompt": "The pilot has 40 questions from one product area. Model A places 31 expected documents in the top five and Model B places 29. Vendor staff supplied all relevance labels. What should happen next?",
+      "choices": [
+        {
+          "label": "Select Model A because it leads by two documents and has the higher pilot score.",
+          "verdict": "avoid",
+          "outcome": "A narrow score is mistaken for reliable evidence",
+          "explain": "The sample covers one area and its labels come from an interested party. A two-document difference may reflect selection or labeling choices rather than a useful general advantage."
+        },
+        {
+          "label": "Create a representative query set and obtain independent relevance judgments before comparing the models under matched settings.",
+          "next": "comparison",
+          "verdict": "best",
+          "outcome": "The evaluation becomes representative and reviewable",
+          "explain": "Independent labels and broader query coverage reduce two specific sources of bias. Holding chunking, filters, and retrieval settings constant makes model differences interpretable."
+        }
+      ]
+    },
+    "comparison": {
+      "prompt": "The expanded set includes billing, setup, and troubleshooting queries. Model A leads on setup, while Model B retrieves more relevant results for billing and troubleshooting. Both use the same chunking and filters. How should the team decide?",
+      "choices": [
+        {
+          "label": "Review per-area retrieval quality with latency and cost, then select against the service team's stated priorities and thresholds.",
+          "verdict": "best",
+          "outcome": "The choice reflects user needs and operating limits",
+          "explain": "Per-area results show where each model helps. Cost and latency complete the tradeoff, so the decision follows the team's actual query mix and service constraints."
+        },
+        {
+          "label": "Average all queries into one score and choose the model with the largest aggregate, without examining cost or latency.",
+          "verdict": "avoid",
+          "outcome": "Important product-area differences disappear",
+          "explain": "An aggregate can hide a regression in a high-value area, and a retrieval gain may be unusable if latency or operating cost exceeds the service target."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Choosing by vendor benchmark: Public benchmarks measure other people data. Internal recall on real questions decides.
 - Mixing models in one index: Vectors from different models are incomparable. One index holds one model version, fully re-embedded on change.
 - Ignoring the context limit: Inputs beyond the limit truncate silently and lose the answer bearing tail. Chunk first, then encode.
 - Skipping the keyword baseline: Embeddings that cannot beat keyword search on your questions add cost without value. Measure both.
 - No multilingual test: A model chosen on English only may fail the announced German expansion. Test every launch language now.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define embeddings as semantic vectors where distance signals relevance, produced by one consistent model for corpus and queries.
 - List selection criteria: language coverage, domain fit measured internally, dimension, context limit, latency, licence, and hosting.
 - Explain re-embedding as the only migration path when the embedding model changes.
 - Use recall at k on a known question set, against a keyword baseline, as the selection evidence.
+:::
 
 ## Summary
 

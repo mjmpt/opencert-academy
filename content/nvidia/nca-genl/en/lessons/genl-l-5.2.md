@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A team proposes training a support assistant on two years of chat transcripts and scraping public forums for extra examples. The transcripts contain names, order details, and angry messages from customers who contacted the company for help, not for model training. Legal asks what consent covers each use, and the senior engineer asks you to explain the balance between useful data and rights respecting data before anyone trains anything.
+:::
 
 ## What you need to know
 
@@ -73,20 +73,36 @@ for record in records:
 | Retrieval over company documents | Staff access does not equal user access | Permission filters inside search, tested before launch |
 | Keeping prompt and answer logs | Logs accumulate sensitive text by default | Short retention, restricted access, deletion with the source record |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Treating collection consent as training consent: Permission for one purpose does not stretch to another. Consent is specific to the described use.
 - Assuming public means free to use: Visible posts still carry terms, licences, and author rights. Provenance and takedown handling remain duties.
 - Trusting de-identification blindly: Rare detail combinations re-identify people. Test cleaned data and keep handling rules until checks pass.
 - Forgetting logs and caches: Deletion that misses vectors, caches, backups, and prompt logs is theatre. Propagate withdrawal everywhere.
 - Collecting ever more data just in case: Unneeded personal data is pure risk with no benefit. Minimise at collection, not after an incident.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define privacy duties across the data lifecycle: minimisation, access control, retention, and deletion propagation.
 - Explain consent qualities: informed, specific, freely given, and revocable, with records kept per use.
 - Apply the balance per dataset: valid basis, cleaning with limits, licence respect, and documented exclusions.
 - Name privacy by design controls for LLM pipelines: pre-training filters, retrieval permission checks, log governance, incident habits.
+:::
+
+### Follow the purpose through each data copy
+
+A team receives a support archive for a retrieval assistant. The archive includes customer messages, account identifiers, and internal notes. The project lead says the data is already available to the company, so it can be used for model improvement. The privacy reviewer says the original collection notice covered support, not training. Availability and permission are different questions. Trace the proposed purpose, the people represented, the authority for that purpose, and any restrictions attached to the archive. If the documented basis does not cover the planned use, pause that use and ask the responsible privacy or legal owner to determine an approved path.
+
+Consent should be recorded with the purpose and the data scope it covers. A broad statement that a person “agreed to terms” is not enough evidence for every later use. Also record withdrawal and preference changes, then define how those changes reach derived systems. One source export may feed a cleaned dataset, an embedding index, a cache, a prompt log, and backups. Removing the original row while leaving searchable derivatives does not demonstrate effective deletion. Assign an owner to map each copy and verify completion across the pipeline.
+
+De-identification can lower exposure, but it does not automatically make content anonymous. Free text may contain names, unique events, or combinations of details that identify a person. Evaluate the residual risk for the actual dataset and access pattern. Restrict access, minimize fields, and avoid copying sensitive text into routine logs. If a team proposes synthetic or redacted data, test whether the transformation preserves the utility needed for the task and whether identifying details remain. Describe the limits instead of labeling data “safe” based only on removing a direct identifier column.
+
+Privacy and usefulness can pull in different directions. Detailed histories may improve retrieval quality, while data minimization reduces the consequences of exposure. Resolve the tension by testing whether each field changes a defined task outcome. Remove fields with no demonstrated need, shorten retention, and restrict access to the smallest group that can perform the work. When a less sensitive sample can support evaluation, use it for that purpose. Keep a record of the decision, the approved purpose, and the evidence that supports retained data.
+
+Operational checks should cover ingestion, training or tuning, indexing, inference, monitoring, export, and retirement. Confirm that access filters are applied before retrieval, that prompt and response logs follow the approved retention policy, and that deletion requests have a tracked status. Test one representative deletion request end to end using approved test records. Check indexes and caches after the operation, and verify that backups follow their documented expiry process. If a system cannot honor a required deletion or purpose limitation, the team must change the system or avoid that use.
+
+:::predict A customer withdraws permission for a documented use. The original record is removed, but a retrieval index and prompt cache still contain derived text. What should the service owner do before marking the request complete?
+Track the withdrawal through each derived copy, including the index and cache, and verify removal under the documented deletion process. The owner should also confirm the backup expiry handling and record completion evidence. Removing only the source record does not demonstrate that the data is no longer available to the system.
+:::
 
 ## Summary
 

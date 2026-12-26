@@ -21,9 +21,13 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Three datasets wait in the same folder with similar names: web text for pretraining, instruction examples for fine-tuning, and ranked responses for RLHF. The senior engineer refuses to launch anything until each dataset matches its stage contract. You are assigned the preparation pass for all three, with different quality bars for each.
+:::
+
+:::predict A preference dataset has valid fields, but sampled chosen and rejected responses sometimes answer different prompts. What should happen before this batch is used?
+Quarantine the mismatched pairs, inspect the transformation and prompt linkage, correct or exclude them with a recorded reason, then validate a fresh sample before training.
+:::
 
 ## What you need to know
 
@@ -75,20 +79,74 @@ print("format ok:", roles)
 | RLHF and preference | Prompt with chosen and rejected responses | Pair quality differences are real, not formatting tricks |
 | All stages | Documented sources and exclusions | Random sample reads before launch |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Mixing stage contracts: Web text in fine-tuning teaches rambling; instructions in pretraining waste breadth. Contract per dataset, enforced at gates.
 - No provenance for scraped data: Unaccounted sources block takedown and licence compliance. Log source, terms, and date per collection.
 - Tokenizer mismatch: Training with the wrong tokenizer invalidates the run. The tokenizer belongs to the target model family.
 - Skipping deduplication: Duplicates waste compute and amplify memorisation, including of personal data. Dedup before tokenising.
 - Contaminated evaluation: Training on benchmark data fabricates scores. Carve held out sets first and check overlap explicitly.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - State the three stage data contracts: breadth for pretraining, instruction fidelity for fine-tuning, judgement pairs for preference stages.
 - Explain collection duties: licence and terms compliance, provenance logging, personal data handling, quality filtering.
 - Describe tokenisation and formatting rules: model matched tokenizer, chat templates, preference schemas, held out carving.
 - Name gates: deduplication, contamination checks, sample reads, and token counts for compute planning.
+:::
+
+### Dataset intake case: three folders, three decisions
+
+A data staging area contains a large text archive, a set of support question and answer examples, and ranked pairs from a preference study. Similar filenames do not make these interchangeable. Start with a manifest that records source owner, collection date, permitted purpose, licence evidence, format version, row count, language coverage, and any deletion or exclusion request. Keep the original immutable and make a separately versioned processed copy. If the archive lacks a clear licence record, quarantine it and ask the data owner to resolve provenance. Its size and apparent quality do not override the missing permission evidence.
+
+For the support examples, inspect a stratified sample for prompt and response boundaries, duplicated templates, personally identifying details, and whether the answer actually follows the requested task. A schema validator can show that every row has required fields, but cannot establish that the answer is correct or that a user consented to this use. A second plausible explanation for a sudden row-count drop is an overzealous deduplication rule. Compare counts before and after each transformation and inspect a small sample of removed records. If near-identical but meaningfully different cases were collapsed, revise the rule under review rather than restoring the whole raw set blindly.
+
+For preference pairs, verify that chosen and rejected answers address the same prompt and that the rubric explains the distinction. A pair with reversed labels teaches the opposite preference. Disagreement can indicate ambiguous rubric wording, not careless raters; route sampled disagreements for adjudication and preserve the decision. Tokenize with the target model's tokenizer after text normalization, then inspect sequence-length distributions and truncation counts. A sharp tail can indicate malformed records or legitimate long examples, and the response should differ: fix corrupt records, while documenting a deliberate length policy for valid ones. Deduplicate and check evaluation contamination before training. Keep rejected or uncertain records in a quarantine report with reason codes, so exclusions are reproducible and can be revisited when permission or interpretation changes.
+
+```oca-lab
+{
+  "id": "nca-genl-data-intake-gate",
+  "type": "branch",
+  "title": "Gate dataset intake before training",
+  "start": "data-provenance-review",
+  "nodes": {
+    "data-provenance-review": {
+      "prompt": "The batch has complete preference fields, but the source owner and consent scope are blank. What is the next action?",
+      "choices": [
+        {
+          "label": "Start the run because the schema is valid.",
+          "outcome": "Start the run because the schema is valid.",
+          "verdict": "avoid",
+          "explain": "Schema validity does not establish provenance or permission. Keep the batch out of training and resolve the missing records."
+        },
+        {
+          "label": "Quarantine the batch and request documented provenance and purpose approval.",
+          "outcome": "Quarantine the batch and request documented provenance and purpose approval.",
+          "verdict": "best",
+          "explain": "The data contract is incomplete. Hold it from training until the accountable owner supplies evidence.",
+          "next": "data-pair-audit"
+        }
+      ]
+    },
+    "data-pair-audit": {
+      "prompt": "The owner supplies permission records. A sample still shows chosen and rejected answers tied to different prompts. What should you do?",
+      "choices": [
+        {
+          "label": "Keep the pairs because raters selected the preferred answer.",
+          "outcome": "Keep the pairs because raters selected the preferred answer.",
+          "verdict": "avoid",
+          "explain": "A preference label cannot be interpreted when the responses address different prompts. This would create misleading supervision."
+        },
+        {
+          "label": "Repair or exclude affected pairs with reason codes, then validate a fresh sample.",
+          "outcome": "Repair or exclude affected pairs with reason codes, then validate a fresh sample.",
+          "verdict": "best",
+          "explain": "Prompt linkage determines what preference the pair teaches. Preserve the source, record corrections, and verify a new sample."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

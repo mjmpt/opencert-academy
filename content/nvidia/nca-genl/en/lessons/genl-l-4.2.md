@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 At 07:40 the morning report shows support tickets down by half, but nobody celebrated because the data collection job silently dropped a field overnight. In the same week a fine-tuning run sat at zero utilisation for six hours and a chatbot breach of its latency target went unnoticed until users complained. The senior engineer hands you the monitoring notes and asks what should have alerted, what a runbook would say, and who acts at each threshold.
+:::
 
 ## What you need to know
 
@@ -80,20 +80,61 @@ if not (volume_ok and stale_ok and errors_ok):
 | Live service | Latency percentiles, error rate, queue time, cost per request | Confirm replica health, check recent changes, escalate at the severity threshold |
 | Monitoring itself | Heartbeat age per job, alert volume, dashboard use | Restore the alert path first, then re-read the silent interval as unmonitored time |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Monitoring only the live service: Collection and experiment failures stay invisible until their damage reaches users. Each process needs its own health picture and owner.
 - Alerts on single odd minutes: One strange minute pages people for noise. Alert on sustained deviation from a recorded baseline.
 - No staleness checks: Silent jobs emit no errors. Time since last success is often the most important signal of all.
 - Runbooks that authorise improvisation: Panicked changes destroy evidence. Runbooks list safe actions and escalation triggers, not creative repairs.
 - Keeping every alert forever: Noisy alerts train teams to ignore the channel. Review and retire alerts that never lead to action.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Separate the health pictures for data collection, experiments, and live services, with an owner for each.
 - Explain baselines, sustained deviation thresholds, two level alerting, and staleness checks.
 - State runbook contents: signal meaning, first logs, safe associate actions, senior decisions, evidence to attach.
 - Include monitoring costs, heartbeat checks for the monitoring path itself, and periodic alert reviews.
+:::
+
+### Distinguish a quiet pipeline from a broken dashboard
+
+At 09:00 the collection dashboard shows no new records, while the experiment tracker reports no errors and the inference service remains within its latency target. One explanation is a healthy but quiet source. Another is a stalled collection job whose failure never reached the dashboard. A third is a monitoring export problem. Treat these as separate hypotheses. Check the source watermark and expected schedule, inspect the job's last successful completion and output count, and compare the raw operational record with the monitoring view. If the source itself has no new events and its owner confirms a planned quiet period, zero volume may be normal. If the source has new events but the job watermark is old, collection is stalled. If the job output is current but the dashboard is stale, investigate telemetry delivery.
+
+This case shows why one green status cannot represent three different processes. Data collection needs volume, schema, freshness, and rejection measures. Experiments need run state, progress, artifact location, and resource use. Serving needs availability, latency, error rates, and capacity. A shared dashboard can summarize these views, but it should preserve their separate definitions and owners. Otherwise, a healthy serving endpoint can hide stale training data, and an experiment that has stopped making progress can look quiet rather than failed.
+
+Build thresholds from observed baselines across normal operating cycles. Record the measurement window, expected range, and duration required before an alert fires. A single short dip may reflect normal batching or a transient dependency. A sustained deviation, missed scheduled completion, or unexpected schema change deserves attention. Staleness checks are particularly useful because a process can exit successfully while producing no useful output. Compare the latest event time, row count, or artifact timestamp with the source schedule, and alert when the age exceeds the agreed service expectation.
+
+Before an alert is enabled, name the responder and document the first safe checks. A collection runbook might verify source availability, credentials through approved administration, job status, and output location. It should define when to pause downstream use, when to rerun an idempotent job, and when to escalate to the source owner. Do not prescribe retries without considering duplicate records or partial writes. For experiment monitoring, preserve the run identifier and artifact version so an owner can distinguish a slow run from a lost run. For inference, state the customer impact threshold that triggers incident handling.
+
+Finally, monitor the monitoring path. A test event can verify that collection, alert evaluation, notification delivery, and acknowledgement all work. Track missing telemetry and notification failures as service issues with owners. Review alert volume and false alarms with responders. If an alert is routinely ignored, either its threshold is poor or its action is unclear. Adjust it using incident evidence, then document the change. Monitoring is dependable only when the signal, delivery route, and response procedure are all checked.
+
+:::predict The daily collection dashboard shows zero new records, but the upstream source has a current watermark and the scheduled job log reports a successful run with 640 output rows. The dashboard timestamp is 90 minutes old. Which component should you investigate first, and what evidence supports that choice?
+Investigate telemetry delivery and dashboard ingestion first. The source watermark and successful job output show collection completed and produced records, while the old dashboard timestamp indicates the monitoring view did not receive or display current data. Compare the job's output count and completion time with the raw telemetry event and dashboard refresh logs. Keep the experiment and inference service status separate until those checks establish whether they share the same monitoring path.
+:::
+
+```oca-lab
+{
+  "id": "nca-genl-4-2-dashboard-staleness-branch",
+  "type": "branch",
+  "title": "Triage a stale collection dashboard",
+  "start": "signal",
+  "nodes": {
+    "signal": {
+      "prompt": "The source watermark is current, the job reports 640 output rows, and the dashboard timestamp is 90 minutes old. What is the best first check?",
+      "choices": [
+        {"label": "Compare the job completion event with telemetry delivery and dashboard refresh records.", "verdict": "best", "outcome": "The monitoring path is isolated for review", "explain": "The source and job evidence indicate successful collection. The old dashboard timestamp points toward telemetry transport or dashboard ingestion. Compare timestamps and counts across those boundaries before rerunning collection.", "next": "confirm"},
+        {"label": "Rerun the collection job immediately and assume the dashboard will catch up.", "verdict": "avoid", "outcome": "A duplicate run may obscure the monitoring defect", "explain": "The job already reports 640 rows and a current completion. A rerun can create duplicate work while leaving the stale telemetry path unexplained. Check the monitoring records first."}
+      ]
+    },
+    "confirm": {
+      "prompt": "The raw completion event exists, but the dashboard consumer has no event after 07:30. What should the operator do next?",
+      "choices": [
+        {"label": "Inspect the approved telemetry consumer status and route the missing event to its monitoring owner with timestamps and job identifier.", "verdict": "best", "outcome": "The failure is assigned with useful evidence", "explain": "The event exists before the dashboard boundary and is absent after it. The consumer path is now the leading fault domain, and the event time plus run identifier lets its owner investigate a bounded failure."},
+        {"label": "Change the collection threshold so the dashboard treats zero as healthy.", "verdict": "avoid", "outcome": "A symptom is hidden without restoring visibility", "explain": "The missing event remains missing. Altering a threshold could suppress future alerts and would not restore the monitoring data or prove collection health."}
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

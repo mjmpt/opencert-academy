@@ -21,9 +21,13 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A support copilot answers accurately but formats every reply differently, from one paragraph to a wall of bullets. The team keeps rewriting the prompt by taste. The senior engineer asks you to rebuild the prompt as an engineered artefact: a written contract, test inputs, and measured variants instead of opinions.
+:::
+
+:::predict A prompt change improves JSON validity from 91% to 97% across 100 test cases, but 70 cases are paraphrases of the examples used while drafting the prompt. The remaining 30 include only one refusal case. What should the reviewer conclude and request?
+Treat the gain as provisional because the evaluation set is contaminated by prompt development and poorly covers refusal behavior. Freeze the prompt, evaluate on a held-out set with representative normal, malformed, and refusal cases, and inspect schema violations by category before claiming improvement.
+:::
 
 ## What you need to know
 
@@ -77,20 +81,20 @@ Rebuild the support prompt as an engineered artefact. First, write the output co
 | Delimiters for untrusted input | Injection resistance | Whenever documents or users supply text |
 | Versioned evaluation | Measured improvement over taste | Every prompt change that ships |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Tuning by taste: Rewriting prompts because output felt off produces churn without progress. Freeze test inputs and measure each variant.
 - No output contract: Free form replies break parsers and reviews alike. Specify schema, length, and citation duties up front.
 - Instructions buried once: Critical rules only in a distant system message get diluted. Restate key constraints near the task.
 - Trusting retrieved text: Documents can contain instructions aimed at the model. Delimit untrusted content and validate output.
 - Overfitting the test set: A prompt tuned to fifty examples may fail on new traffic. Rotate fresh examples into evaluation regularly.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe prompt anatomy: system role, user task, delimited untrusted input, and examples that demonstrate behaviour.
 - Define an output contract and explain how it makes evaluation and downstream parsing possible.
 - State the iteration discipline: frozen test set, one change at a time, version control, fresh example rotation.
 - Name standing failure modes: dilution in long contexts, contradictory instructions, injection, and false premises.
+:::
 
 ## Summary
 

@@ -21,9 +21,13 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A preference data project needs thousands of ranked responses. A vendor offers cheap raters overseas with no stated consent terms, and the responses include distressing content from moderation queues. The senior engineer pauses the purchase and asks you to describe how human data collection should work before money moves.
+:::
+
+:::predict A vendor cannot show that participant consent covers model training. What is the correct data handling decision?
+Hold the affected batch out of training and escalate for documented purpose and consent evidence before any use.
+:::
 
 ## What you need to know
 
@@ -70,20 +74,30 @@ Data: minimisation, redaction, retention date, deletion route
 | Fair compensation | Legal rates, paid training and qualification | Exploitation and reputational exposure |
 | Quality system | Double rating, adjudication, feedback loops | Reward models trained on noise |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Buying labels without terms: Cheap raters with no consent documentation import legal and ethical debt. Audit terms before price negotiations.
 - Exposing raters without support: Distressing queues without warnings or opt outs harm people and corrupt labels. Welfare provisions are quality provisions.
 - Unpaid qualification funnels: Unpaid tests filter for desperation and poison the rater pool. Pay qualification time and bias check the funnel.
 - Privacy as an afterthought: Personal data in prompts reaches every rater who touches the task. Redact and minimise before rating starts.
 - Agreement metrics ignored: No inter rater agreement measurement means no idea whether labels mean anything. Report agreement and adjudication rates.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe the RLHF human loop: raters rank or score, preferences train reward models and policies.
 - State consent duties: purpose, retention, withdrawal, and jurisdiction aware legal review before collection.
 - Explain rater welfare and fair terms: warnings, opt outs, exposure limits, support, and lawful pay including training time.
 - Name quality systems: rubric training, double rating, agreement metrics, adjudication, and feedback loops.
+:::
+
+### Rater program review: consent, exposure, and label quality
+
+Before a vendor begins ranking support responses, ask for a written data flow: what raters see, what the project stores, who can access records, how long raw and derived data remain, and how an approved deletion request propagates. Confirm that participants receive a clear explanation of the task and intended use before they contribute. A generic contract clause is not evidence that a specific collection was informed or limited to its stated purpose. If the vendor cannot identify the collection source or prove that consent covers model training, stop that batch from entering the pipeline and escalate to the responsible privacy and procurement owners.
+
+The queue includes examples from moderation work, so exposure is a welfare issue as well as a quality issue. Review whether raters receive accurate previews, can pause or skip disallowed material, have reasonable session limits, and know how to reach support. Cheap unit pricing may reflect unpaid training, excessive quotas, or no time for careful review. Compare the proposed workload with pilot completion times and disagreement rates. If workers finish unusually quickly while labels conflict, investigate task pressure and rubric ambiguity before calling it low performance. Payment terms, training time, and appeal routes belong in the vendor assessment.
+
+For label quality, train raters on the same rubric and use calibration examples with documented rationales. Double-rate a sample and calculate agreement by category, not only as one aggregate. High agreement can still be wrong if the rubric encodes a mistaken rule, so adjudicate difficult examples against the project purpose. Low agreement may reveal unclear criteria, culturally narrow assumptions, or insufficient expertise. Update the rubric, retrain, and recheck a fresh sample before accepting the next batch. Keep original labels and adjudicated outcomes linked with access controls so later audits can reconstruct what changed.
+
+Minimise the material shown to raters. Remove identifiers that do not affect the judgement, restrict access to the assigned project, and avoid copying full conversation histories when a bounded excerpt is sufficient. Record incidents and deletion requests through the agreed channel. A complete approval packet includes purpose and consent evidence, retention limits, security controls, training and welfare arrangements, quality results, escalation contacts, and an exit plan. If one element is missing, describe the gap precisely and hold the affected data or purchase decision until the accountable owner resolves it. This protects both the people providing feedback and the reliability of the alignment signal.
 
 ## Summary
 

@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Reviewers notice that a screening assistant summarises identical CVs differently depending on names signalling different backgrounds, and its shortlist recommendations skew the same way. Aggregate accuracy looks strong, so nobody had looked closer. The senior team asks you to explain where the bias entered, how to measure it properly, and which reductions are realistic before the tool touches another candidate.
+:::
 
 ## What you need to know
 
@@ -75,20 +75,36 @@ print('gap in accuracy:', round(rate_a-rate_b, 3))
 | Evaluation | Healthy averages hiding group errors | Disaggregated metrics with counts, fixed counterfactual sets |
 | Operation | Drift and unchallenged outputs | Live sampling per group, human override, appeal routes |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Reporting only aggregate accuracy: Group harms hide inside strong averages. Disaggregate every headline metric with counts and uncertainty.
 - Deleting the protected attribute and stopping: Proxies reconstruct the attribute easily. Audit features and outcomes, not field lists.
 - Tuning fairness on the probe set: Counterfactual sets used for tuning stop measuring honestly. Keep probe sets fixed and separate.
 - Oversight without authority: Human review that cannot change outcomes is decoration. Reviewers need time, information, and override power.
 - Declaring bias solved after one fix: Data, population, and purpose drift. Bias control is a repeating operating discipline, not a patch.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace bias entry points across data, labels, features, prompts, pretraining, evaluation, and interface stages.
 - Require disaggregated metrics with sample sizes, error type costs, and fixed counterfactual tests.
 - State reduction order: representative data and label audits, proxy review, curated tuning data, then runtime controls.
 - Explain limits: proxies persist, fairness metrics trade off, and high stakes thresholds belong to senior and legal owners.
+:::
+
+### Separate a measured gap from its cause
+
+A hiring support pilot reports similar overall accuracy for two groups, but reviewers notice that one group receives more “insufficient evidence” summaries. One explanation is a real difference in the input records. Another is inconsistent historical labels. A third is that a school or employment-gap feature acts as a proxy for group membership. The aggregate score cannot settle these explanations. Build matched examples that differ only in a name or other relevant marker, and review the underlying records and labels. Measure summary tone, shortlist outcomes, false rejection estimates, and sample counts separately. The test can show a difference; pipeline evidence is needed to explain where it entered.
+
+Choose metrics based on the decision being supported. Accuracy alone treats all errors as equivalent, although a false rejection and a false acceptance can have different consequences. Report error types and outcome rates with uncertainty and sample sizes. If a group has very few observations, say that the estimate is unstable rather than presenting a precise looking rate. Disaggregation should be designed with appropriate governance because group information is sensitive. The aim is to identify material differences and make accountable decisions, not to expose personal data unnecessarily.
+
+Audit the target before adjusting the model. If the target is past shortlist decisions, a model may reproduce historical preferences even when it predicts those decisions accurately. Ask whether the label represents the legitimate task outcome or merely an earlier process. Review who labeled examples, what instructions they received, and whether label quality differs across groups. Then inspect feature proxies and missingness. Removing an explicit group field does not remove information carried by correlated fields, and removing a useful field without analysis may create a different quality problem.
+
+Mitigation options have limits. Better population coverage can improve evaluation and reveal gaps, but more samples do not repair a biased target. Reweighting may alter error patterns and should be checked for memorization or unstable performance. Feature removal can reduce reliance on an irrelevant signal, but proxies may remain. Threshold changes can shift error rates and introduce legal or ethical concerns. Senior and legal owners must approve high impact tradeoffs. The associate should document the measured effects and avoid claiming that a single fairness metric proves the system is fair.
+
+Controls continue after a model update. Sample live outputs under an approved process, compare group-specific outcomes over time, and investigate shifts in data sources or population. Provide a clear correction or appeal route for affected people. Human review must have the authority, time, and context to override a recommendation; otherwise it only records the model's decision. Document residual gaps, compensating controls, owners, and review dates. Repeat the assessment when the purpose, data, model, or user population changes, since earlier evidence may no longer describe the system in use.
+
+:::predict Two matched CVs differ only in the names used, and one receives a consistently more negative summary. Overall accuracy remains high. What is the next defensible step?
+Record the counterfactual difference with the test method, sample size, and uncertainty, then inspect labels, features, prompts, and output handling for plausible sources. Do not treat aggregate accuracy as a resolution or claim the name alone caused the gap without pipeline evidence. Escalate the measured risk to the accountable owners before the tool influences decisions.
+:::
 
 ## Summary
 

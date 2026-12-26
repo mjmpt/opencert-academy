@@ -21,9 +21,13 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A deployed summarizer drifts: user complaints rise while the original launch benchmark still passes. The senior engineer assigns you an evaluation pass: reproduce the complaints on a frozen set, classify the failures, and propose the smallest refinement that fixes the dominant class.
+:::
+
+:::predict Recent summaries omit deadlines, and traces show those deadlines are absent from retrieved context. Which refinement lever best matches the evidence?
+Correct retrieval coverage or chunking under supervision, because the required evidence never reaches generation.
+:::
 
 ## What you need to know
 
@@ -74,20 +78,76 @@ print(sorted(counts.items(), key=lambda item: item[1], reverse=True))
 | Fine-tuning on failures | Weeks | Dominant repeated behaviour class |
 | Model swap or more training | Weeks plus budget | Capability ceiling on the task |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Trusting the launch benchmark: Traffic drifts and benchmarks fossilise. Refresh sets from production while versioning for comparability.
 - Headline scores without error analysis: A passing average with rising complaints means unexamined failure classes. Tag and count failures every evaluation.
 - Refining the wrong lever: Retraining cannot fix a missing prompt field, and prompts cannot fix stale retrieval. Match lever to failure cause.
 - One change, no regression slice: Fixes that break previously passing segments ship blind. Always rerun regression segments.
 - No version discipline: Model, prompt, corpus, and benchmark versions decide what results mean. Record all four per cycle.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define benchmark evaluation for existing models: frozen sets, segment scores, baseline comparisons, failure tagging.
 - Order refinement levers by cost: prompt, retrieval, targeted data and fine-tuning, then model changes.
 - Describe loop discipline: one change, full rerun, regression checks, shadow and canary deployment, version records.
 - Recognise no-refine findings: broken sources, stale benchmarks, routing answers, and noise sized gaps.
+:::
+
+### Drift review: complaints rise while the dashboard stays green
+
+A summarizer's launch set still passes, yet service desk tickets now report missing owners and due dates. Freeze the current model, prompt, retrieval corpus, scoring code, and benchmark versions, then sample recent production cases under the approved privacy process. Do not overwrite the launch benchmark. Build a separately versioned refresh set and compare traffic mix, document templates, and request length with the original. This preserves a stable reference while testing whether the old set still represents current use.
+
+A quick review finds 24 failures in 120 sampled summaries: 13 omit a due date, six omit an owner, three invent a decision, and two are overlong. That pattern suggests a targeted issue, but it does not establish a prompt defect. Possible causes include a new ticket template that places deadlines in an attachment, retrieval returning only the first page, or a context limit truncating the relevant section. Inspect examples and stage traces. If the source record contains the deadline but retrieved context does not, repair retrieval or chunking. If the deadline is present in the prompt context and the output omits it, a format contract or model behaviour is more plausible. If source records lack the field, model refinement cannot recover a fact that was never provided.
+
+Use the smallest approved change that matches the evidence. A prompt change can require explicit owner and deadline fields and a clear “unknown” value. A retrieval adjustment may be needed when relevant evidence is absent. A fine-tuning or model change costs more and requires stronger evidence of a repeated behaviour class. Change one lever per cycle when feasible, keep the full benchmark and regression slices, and compare segment-level results, latency, and cost. A better average is not an improvement if one important request segment becomes less reliable.
+
+For example, after a supervised prompt revision, the refreshed set may show deadline omissions falling from 13 to 5 while factual errors remain stable. That is a candidate improvement, not an automatic release. Review the changed cases, run the launch set and regression slices, and shadow the candidate before a limited canary if thresholds pass. If the apparent gain vanishes on a fresh sample, investigate sample noise or benchmark overfitting. Record the decision, version identifiers, reviewer, and rollback point. A disciplined refinement report says what class changed, what competing explanation was ruled out, what remains unresolved, and which threshold authorized the next step.
+
+```oca-lab
+{
+  "id": "nca-genl-refinement-evidence",
+  "type": "branch",
+  "title": "Choose a refinement from failure evidence",
+  "start": "refine-trace-review",
+  "nodes": {
+    "refine-trace-review": {
+      "prompt": "Recent summaries omit deadlines. The trace shows the source has a deadline, but retrieved context does not. Which action fits?",
+      "choices": [
+        {
+          "label": "Rewrite the generation prompt to demand a deadline.",
+          "outcome": "Rewrite the generation prompt to demand a deadline.",
+          "verdict": "avoid",
+          "explain": "The model cannot reliably report evidence it never receives. The trace points to retrieval coverage."
+        },
+        {
+          "label": "Review retrieval coverage and chunking under the approved change process.",
+          "outcome": "Review retrieval coverage and chunking under the approved change process.",
+          "verdict": "best",
+          "explain": "The missing evidence is upstream of generation. Target retrieval, then measure stage and end-to-end outcomes.",
+          "next": "refine-regression-review"
+        }
+      ]
+    },
+    "refine-regression-review": {
+      "prompt": "A retrieval change improves deadline recall on the refreshed set. What evidence is needed before recommending release?",
+      "choices": [
+        {
+          "label": "Ship immediately because the refreshed set improved.",
+          "outcome": "Ship immediately because the refreshed set improved.",
+          "verdict": "avoid",
+          "explain": "One set does not show regression safety or production cost. Complete the planned comparisons first."
+        },
+        {
+          "label": "Rerun the frozen benchmark and regression slices, then review latency and cost.",
+          "outcome": "Rerun the frozen benchmark and regression slices, then review latency and cost.",
+          "verdict": "best",
+          "explain": "A targeted gain must preserve prior performance and remain within operational limits before a canary recommendation."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

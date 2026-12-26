@@ -21,9 +21,13 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A new LLM service passes developer tests on a workstation GPU and fails acceptance on the target server. Latency doubles, memory errors appear under load, and nobody recorded the hardware configuration during development. The senior engineer asks you to design the test plan that should have existed, covering both the machines and the software behaviour.
+:::
+
+:::predict Acceptance latency grows only under concurrency while isolated requests remain correct. Which test dimension should the team investigate first?
+Investigate hardware capacity and serving integration under the target concurrent workload, using memory and latency percentiles to distinguish queueing from model behaviour.
+:::
 
 ## What you need to know
 
@@ -69,20 +73,30 @@ Retrieval: recall at 5 at or above 0.85 on frozen questions
 | Integration | Streaming, timeouts, replica loss | Contract behaviour and recovery logs |
 | Retrieval data | Frozen question set recall | Recall at k per corpus version |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Testing only on the dev workstation: Acceptance hardware differs in memory and thermals. The production target is the test configuration that counts.
 - Correctness without load: Outputs verified at concurrency one fail at concurrency fifty. Capacity tests join correctness tests in the plan.
 - Exact match assertions on samples: Nondeterministic outputs need property and distribution checks. Assert schemas, grounding, and score ranges.
 - Unrecorded configurations: Results without GPU, precision, and version context cannot be reproduced or compared. Log conditions per run.
 - One verdict for mixed failures: Retrieval failures reported as model failures send fixes to the wrong team. Classify failures by dimension.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Name test dimensions: hardware capacity, software behaviour, integration, and retrieval data quality.
 - Explain hardware test design around the production target with stepped load and sustained runs.
 - Describe property based software tests for nondeterministic outputs: format, grounding, refusal, golden regressions.
 - Require recorded configurations, thresholds per dimension, and residual risk statements in reports.
+:::
+
+### Acceptance failure investigation: workstation success, server failure
+
+A candidate service returns correct answers in a developer smoke test, then times out on the acceptance server at 30 concurrent requests. Start by capturing the exact model and engine versions, GPU type and count, available memory, precision, maximum sequence length, request mix, concurrency, and warm-up state. Compare these with the test record from the workstation. “Same model” is not a sufficient comparison when engine builds, batching, cache allocation, or hardware differ. Preserve representative request and response metadata while removing sensitive user content from the evidence bundle.
+
+The incident has at least three plausible causes. A memory error that follows long prompts may reflect key-value cache demand, while a broad latency increase under concurrency may reflect queueing or an undersized deployment. A regression in answer format across both short and long requests may instead be software or prompt behaviour. Separate the dimensions with controlled checks: run a short and a long request at low concurrency, then repeat at the acceptance load; observe memory and p50, p95, and p99 latency. If correctness is stable at low load but tails grow sharply with concurrency, investigate capacity and scheduling before changing model instructions. If malformed structured output appears even in isolated requests, route that case to the software owner and retain the failing input class as a regression test.
+
+Hardware acceptance should use the intended target and sustained representative load. Record warm-up separately from steady state, because startup costs and continuous throughput answer different operational questions. Software checks should assert required fields, valid citations or grounding properties where applicable, refusal behaviour, and bounded output length. Exact sampled wording is usually too brittle as the only assertion. Integration checks should cover streaming, client disconnects, timeouts, retries, and health reporting. For retrieval applications, record retrieval recall or another stage metric before generation so an empty context is not mislabeled as a model failure.
+
+A useful test matrix identifies each configuration, workload, measurement, threshold, and owner. Mark a cell blocked if its hardware or data conditions were not reproduced. Do not average a failing high-load cell into a passing overall score. The result should distinguish a confirmed defect from a hypothesis, name the next measurement that would discriminate between causes, and state whether the launch gate is met. This makes the acceptance decision defensible and gives the next shift a clear, bounded investigation.
 
 ## Summary
 
