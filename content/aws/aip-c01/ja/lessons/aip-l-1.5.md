@@ -1,14 +1,45 @@
 ---
 id: aip-l-1.5
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-1.5
 lang: ja
-title: "チャンク化戦略、解析オプション、Titan Text Embeddings V2"
-summary: "Amazon Bedrock Knowledge Bases でドキュメントの解析戦略とチャンク化戦略を選択し、Amazon Titan Text Embeddings V2 の次元を決めます。"
+title: チャンク化戦略、解析オプション、Titan Text Embeddings V2
+summary: Amazon Bedrock Knowledge Bases でドキュメントの解析戦略とチャンク化戦略を選択し、Amazon Titan Text Embeddings V2 の次元を決めます。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html
+  title: How content chunking works for knowledge bases
+  checked: 2026-12-06
+  expect:
+  - Hierarchical chunking
+  - Semantic chunking
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-advanced-parsing.html
+  title: Parsing options for your data source
+  checked: 2026-12-06
+  expect:
+  - default parser
+  - Bedrock Data Automation
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/titan-embedding-models.html
+  title: Amazon Titan Text Embeddings models
+  checked: 2026-12-06
+  expect:
+  - amazon.titan-embed-text-v2:0
+  - Requests Per Minute
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるエンジニアリングチームは、40,000 件の財務報告書、複雑な図を含む技術マニュアル、製品仕様の表を対象に、Amazon Bedrock Knowledge Base を構築しました。ユーザーは検索の失敗を 2 つ見つけました。1 つ目は、表の行がチャンクをまたいで真っ二つに切られ、モデルが重要な数値を見逃していたこと。2 つ目は、数百万のパッセージがインデックス化されるにつれて、ベクトルストレージの消費が急速に増えたことです。本番環境にスケールする前に、適切なパーサーを選び、表とコンテキストを保持するチャンク化戦略を選び、検索精度とストレージコストのバランスが取れる Amazon Titan Text Embeddings V2 の次元を選ぶ必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -85,20 +116,28 @@ except ClientError as err:
 | セマンティックチャンク化 | FM がバッファサイズとブレークポイントのパーセンタイルを使って文をグループ化 | コーパスのサイズに応じて FM の追加コスト | トピックの変化が重要な、叙述的なドキュメント |
 | no chunking | 1 つのドキュメントが 1 つのチャンク | ページの引用とページ番号のフィルタを無効化 | 事前に分割されたファイル、またはカスタムの Lambda によるチャンク化 |
 
-## よくある落とし穴
+:::predict 検索テストでは、合意した検索スコアを 512 次元で満たし、1,024 次元よりベクトルストレージの使用量も少なくなりました。すべての文書を再インデックスする前に、チームは何を確認すべきですか。
+同じ問い合わせセットと合格基準でその結果が得られることを確認し、保存先のベクトル次元数の設定を調べ、代表的なデータの取り込みと検索を検証します。その後、全件の再インデックスを予定する前に、バッチ処理に必要な RPM の上限を見積もります。
+:::
 
+チャンク分割は、検索タスクと情報源の構成を踏まえて決めてください。ポリシー文書では、規則を定める見出しと周辺の条件を含めることで、有用なチャンクになる場合があります。財務報告書では、表の行とその見出しを一緒に保ち、意味が分かる状態にする必要があります。小さなチャンクは一致箇所を絞り込みやすくしますが、大きなチャンクや親チャンクなら文脈を保てます。検索の関連性に加え、何が省かれたかを推測しなくても、確認者が返された箇所を理解できるかテストしてください。
+
+埋め込みの次元数も、測定して決めるトレードオフです。小さいベクトルはストレージとメモリの必要量を減らしますが、次元数を変更する前に、同じ代表的な問い合わせセットで検索品質を比較してください。大量のインデックス作成では、サービスが埋め込み要求を毎分の要求数で制限するため、要求数を見積もり、RPM の上限を検証します。バッチでのインデックス作成とリアルタイム検索では必要な遅延が異なるので、それぞれの処理経路に適した呼び出し方式を選んでください。埋め込み応答と保存先の両方でベクトル次元数を一致させ、全データを処理する前に、小規模な取り込みと検索のサンプルを検証してください。
+
+:::warning よくある落とし穴
 - **コストを確認せずに、PDF が混在するバケットで BDA または FM の解析を有効にすること。** 高度なパーサーは、無料のデフォルトパーサーで処理できたはずのプレーンテキストの PDF を含め、データソース内のすべての `.pdf` で実行されます。
 - **Titan Text Embeddings に TPM のクォータ引き上げを要求すること。** Bedrock の埋め込みモデルは、Tokens Per Minute（TPM）ではなく、Requests Per Minute（RPM）でスロットリングされます。
 - **8,000 トークンを超える S3 ベクトルバケットで階層的チャンク化を組み合わせること。** 大きな親チャンクと、添付された 10,000 文字の表のコンテキストは、S3 ベクトルバケットのメタデータのサイズの上限を超えることがあります。
 - **ページ単位の引用が必要なときに no chunking を使うこと。** no chunking を選ぶと、引用からページ番号が削除され、`x-amz-bedrock-kb-document-page-number` によるフィルタリングが無効になります。
 - **Titan Text Embeddings V2 で言語をまたいだ検索を前提にすること。** ある言語でドキュメントをインデックス化し、別の言語でクエリすると、最適ではない結果になります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 3 つのパーサーを比較する。デフォルト（無料、テキストのみ）、Bedrock Data Automation（ページ/画像ごとの料金、プロンプトのカスタマイズなし）、基盤モデル（トークン料金、カスタマイズ可能なプロンプト、100 GB の合計ファイル上限）。高度なパーサーはすべての PDF を処理することに注意する。
 - チャンク化のトレードオフを知る。デフォルト（約 300 トークン）、固定サイズ、階層的（子の検索から親の返却、トークン単位の絶対的な重なり）、セマンティック（`Maximum tokens`、`Buffer size`、`Breakpoint percentile threshold`、追加の FM コスト）、そして no chunking の制限。
 - markdown の表と図のより広いコンテキストの添付（最大 10,000 文字、`numberOfResults` より少ない結果、S3 ベクトルバケットでは `AMAZON_BEDROCK_TEXT` と `AMAZON_BEDROCK_METADATA` のキー）を知る。
 - `amazon.titan-embed-text-v2:0` の仕様を知る。8,192 トークン / 50,000 文字、出力サイズ `1,024`（既定）、`512`、`256`、レイテンシーに最適化されたエンドポイントとバッチジョブの違い、RPM によるスロットリング。
+:::
 
 ## まとめ
 

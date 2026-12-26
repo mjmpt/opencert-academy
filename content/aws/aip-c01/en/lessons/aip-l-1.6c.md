@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A travel technology company is moving beyond single-turn prompts to two complex workflows. The first workflow chains prompt generation, knowledge base lookups for approved itineraries, and an AWS Lambda function that emails confirmations, while requiring safe version rollouts and rollback without client code changes. The second workflow powers a multi-turn itinerary builder built with LangGraph that can pause mid-conversation, survive disconnects, checkpoint text and image inputs at every step, and resume without asking travelers to repeat preferences. At the same time, an operations batch pipeline already built on AWS Step Functions needs to call Amazon Bedrock with large JSON payloads exceeding 256 KiB. You must choose between Amazon Bedrock Flows, AWS Step Functions, and Amazon Bedrock session management APIs for each part of the architecture.
+:::
 
 ## What you need to know
 
@@ -116,20 +116,70 @@ For the operations batch pipeline calling Amazon Bedrock from AWS Step Functions
 
 Meanwhile, the interactive itinerary workflow built on LangGraph uses `BedrockSessionSaver` (backed by `CreateSession`, `CreateInvocation`, and `PutInvocationStep`) to save text and image checkpoints after every destination update, while the email confirmation pipeline runs as an Amazon Bedrock Flow connecting a prompt node, a knowledge base node, and a Lambda function node behind an alias so version upgrades only adjust the alias routing configuration.
 
-## Common pitfalls
+:::predict A Step Functions request body is larger than 256 KiB, while a LangGraph conversation must resume after an interrupted image checkpoint; which storage and orchestration choices fit?
+Use the optimized Bedrock integration's `Input` and `Output` `S3Uri` fields for the oversized model request and response. Use Bedrock Session Management APIs with the framework's `BedrockSessionSaver` for the LangGraph checkpoint. The first requirement concerns payload transfer through a Step Functions task, where inline `Body` has a 256 KiB limit. The second concerns persistent conversation state, including image checkpoints, rather than a single inference payload. Keep the two responsibilities distinct. Review session retention and quotas before treating sessions as permanent records, and grant the creating role permission for the selected KMS key if customer managed encryption is configured. A Flow alias can manage a workflow version, but it does not replace session checkpoint storage.
+:::
 
+```oca-lab
+{
+  "id": "aip16c-branch-01",
+  "type": "branch",
+  "title": "Route a large workflow request",
+  "start": "payload",
+  "nodes": {
+    "payload": {
+      "prompt": "A Step Functions Bedrock task receives a 300 KiB prompt and must write a large response. How should the task pass the data?",
+      "choices": [
+        {
+          "label": "Put the request and response in S3 and use Input and Output S3Uri fields.",
+          "verdict": "best",
+          "outcome": "The task uses the documented large payload path.",
+          "explain": "The inline Body limit is 256 KiB.",
+          "next": "state"
+        },
+        {
+          "label": "Keep the full request in the inline Body field.",
+          "verdict": "avoid",
+          "outcome": "The task exceeds its inline payload limit.",
+          "explain": "The request is larger than 256 KiB."
+        }
+      ]
+    },
+    "state": {
+      "prompt": "The LangGraph conversation then stops during an image review and must resume later. What should the application use for its conversation checkpoint?",
+      "choices": [
+        {
+          "label": "Publish another Flow version and expect it to retain conversation state.",
+          "verdict": "avoid",
+          "outcome": "The workflow version does not provide the requested checkpoint.",
+          "explain": "Flow versioning and session persistence serve different roles."
+        },
+        {
+          "label": "Use BedrockSessionSaver with the Session Management APIs.",
+          "verdict": "best",
+          "outcome": "The framework can persist and resume checkpoint state.",
+          "explain": "Session steps can include text and images."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Passing payloads over 256 KiB in Step Functions `Body`.** The optimized `InvokeModel` `Body` parameter caps payloads at 256 KiB; use the `Input` `S3Uri` field for larger inputs and `Output` `S3Uri` to offload responses to S3.
 - **Trying to manage Bedrock sessions in the AWS Management Console.** Session Management APIs are accessible only through Amazon Bedrock APIs and AWS SDKs, not the console.
 - **Calling `PutInvocationStep` after `EndSession`.** Ending a session freezes it for read-only inspection and debugging; once ended, no additional invocations or steps can be appended.
 - **Building custom Session Management calls for Amazon Bedrock Agents.** Bedrock Agents automatically store conversation context via `sessionId` in `InvokeAgent`; standalone Session Management APIs are meant for open-source frameworks such as LangGraph and LlamaIndex.
 - **Overlooking KMS permissions for encrypted sessions.** Specifying a customer managed AWS KMS key during `CreateSession` fails unless the caller's IAM identity has permission to use that key.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish when to use **Amazon Bedrock Flows** (chaining prompts, knowledge bases, FMs, and Lambda with expressions, working drafts, immutable versions, and `InvokeFlow` alias routing) versus **AWS Step Functions** optimized integration (`InvokeModel` with `Body` <= 256 KiB or `S3Uri` `Input`/`Output`, plus `CreateModelCustomizationJob.sync`).
 - Know the Session Management API workflow (`CreateSession`, `CreateInvocation`, `PutInvocationStep`, `GetSession`/`ListInvocations`/`GetInvocationStep`, `EndSession`, `DeleteSession`) and `BedrockSessionSaver` for LangGraph.
 - Memorize session quotas and behaviors: 1,000 steps per session, 50 MB max step size, 1 hour idle timeout, 30 day automatic retention, and AWS-managed or customer-managed KMS encryption.
 - Remember that Step Functions does not validate the model-specific payload inside `Body` and that least-privilege IAM policies should name exact foundation or provisioned model ARNs rather than wildcards.
+:::
 
 ## Summary
 

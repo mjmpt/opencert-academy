@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A global customer support platform suffered two incidents last month. First, an inference traffic surge hit Regional capacity limits in `us-east-1`, and hardcoded model IDs prevented operations from shifting traffic without a full CI/CD code deployment. Second, when the model endpoint timed out, the orchestration workflow crashed immediately instead of retrying with jitter or failing over to a lighter fallback path. You need to redesign model access so teams can switch models dynamically without redeploying code, distribute inference across Regions within compliance rules, and handle failures gracefully in AWS Step Functions.
+:::
 
 ## What you need to know
 
@@ -136,20 +136,74 @@ To guard against throttling or timeouts, the Step Functions `Task` state defines
 
 If `InvokeBedrock` hits transient throttling, Step Functions retries up to three times with `FULL` jitter capped at eight seconds. If failures persist or the 10-second `TimeoutSeconds` limit expires, the `Catch` block preserves the input under `$.errorInfo` and routes cleanly to `FallbackModelOrStaticReply`, while AppConfig validators and CloudWatch alarms protect model swaps from bad deployments.
 
-## Common pitfalls
+:::predict The configured model is throttled during a scheduled workload. A cross-Region profile is available, but the request contains regulated customer data. Should the workflow immediately retry through it?
+First verify that the profile and destination Regions are approved for this data and workload. If they are, use the designed bounded retry and record the inference Region. Otherwise stop with a visible, actionable failure and route the issue to the service owner.
+:::
 
+Treat a model switch as a configuration change with a defined contract. The application should read a validated configuration, record which model and inference profile handled a request, and keep the previous known-good configuration available for rollback. AWS AppConfig can distribute configuration, but it does not prove that a new model produces acceptable answers. Run the same reviewed examples against the proposed target before changing the setting. The change record should identify the owner, validation evidence, expected impact, and rollback trigger.
+
+Cross-Region inference can help route requests across supported Regions, but the design review must consider the model profile, data handling requirements, and the Region actually used. Use request metadata and service records to understand routing behavior after a trial. In a Step Functions workflow, classify errors before retrying. A transient service failure may justify a bounded retry with backoff; invalid input or a permission failure needs correction, not repeated calls. Give the workflow a terminal path that records the failed stage and lets an operator act. This keeps resilience observable and prevents retries from hiding a broken configuration.
+
+```oca-lab
+{
+  "id": "aip12b-branch-01",
+  "type": "branch",
+  "title": "Review the operational decision",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A model change is proposed through AppConfig. What must happen before the new setting serves requests?",
+      "choices": [
+        {
+          "label": "Validate the candidate model against the reviewed workload and define rollback.",
+          "verdict": "best",
+          "outcome": "The configuration change has evidence and a recovery path.",
+          "explain": "Distribution tooling does not validate model behavior.",
+          "next": "second"
+        },
+        {
+          "label": "Change the model identifier and rely on the first live request.",
+          "verdict": "avoid",
+          "outcome": "Users become the first evaluation set.",
+          "explain": "A configuration rollout needs prior validation."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A request receives a transient throttling error on an approved cross-Region profile. What should the workflow do?",
+      "choices": [
+        {
+          "label": "Retry indefinitely without recording attempts.",
+          "verdict": "avoid",
+          "outcome": "The workflow can amplify failure and obscure routing.",
+          "explain": "Retries need bounds and operational evidence."
+        },
+        {
+          "label": "Apply the bounded retry policy and record the selected inference Region.",
+          "verdict": "best",
+          "outcome": "The retry remains controlled and traceable.",
+          "explain": "Transient errors can use designed retries when destination use is approved."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Allowing only the source Region in IAM or SCPs for Geographic profiles.** Cross-Region inference fails unless IAM policies and SCPs permit the destination Regions or include a `bedrock:InferenceProfileArn` exception.
 - **Trying to attach Provisioned Throughput to an inference profile.** Inference profiles do not support Provisioned Throughput.
 - **Omitting `JitterStrategy: "FULL"` in Step Functions retries.** Unjittered exponential retries synchronize across concurrent executions and worsen throttling.
 - **Assuming `States.ALL` catches every error.** `States.ALL` cannot catch `States.Runtime` or `States.DataLimitExceeded`, and `States.TaskFailed` excludes `States.Timeout`.
 - **Using Global cross-Region inference under strict data residency rules.** Global profiles route to any supported commercial Region worldwide; choose Geographic profiles when processing must stay inside US, EU, or APAC boundaries.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know when to use AWS AppConfig AI model invocation and prompt configurations (dynamic model/prompt updates without code redeployment, validators, automatic alarm-based rollback, local Agent vs `StartConfigurationSession` and `GetLatestConfiguration`).
 - Contrast Geographic cross-Region inference (residency boundaries, standard pricing, destination Region or `bedrock:InferenceProfileArn` SCP rules) with Global cross-Region inference (worldwide commercial Regions, ~10% savings, `"aws:RequestedRegion": "unspecified"` SCP).
 - Know that CloudTrail records cross-Region requests in the source Region with `additionalEventData.inferenceRegion` identifying where processing occurred, and that application inference profiles wrap single-Region or system-defined cross-Region profiles for tagged cost tracking.
 - Understand Step Functions `Retry` (`BackoffRate`, `MaxDelaySeconds`, `JitterStrategy`) and `Catch` (`ResultPath`, `States.TaskFailed`, `States.Timeout`) execution order (retries run before catchers).
+:::
 
 ## Summary
 

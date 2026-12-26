@@ -1,14 +1,45 @@
 ---
 id: aip-l-5.1b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-5.1
 lang: ja
-title: "人による評価、プロンプトのテスト、本番バリアントによるオンライン A/B テスト"
-summary: "人による評価ジョブ、Prompt management のバージョンテスト、SageMaker AI の複数バリアントによる A/B テストと制御されたトラフィックの移行を使って、GenAI の変更を検証します。"
+title: 人による評価、プロンプトのテスト、本番バリアントによるオンライン A/B テスト
+summary: 人による評価ジョブ、Prompt management のバージョンテスト、SageMaker AI の複数バリアントによる A/B テストと制御されたトラフィックの移行を使って、GenAI の変更を検証します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-human.html
+  title: Creating a model evaluation job that use human workers in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - human workers
+  - Manage a work team
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-test.html
+  title: Test a prompt using Prompt management
+  checked: 2026-12-06
+  expect:
+  - promptVariables field
+  - Create version
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/model-ab-testing.html
+  title: Testing models with production variants
+  checked: 2026-12-06
+  expect:
+  - TargetVariant parameter
+  - production variants
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある金融アドバイザリーチームは 2 つの更新を準備しています。1 つは Amazon Bedrock Prompt management で改訂された、顧客向けのプロンプトテンプレート、もう 1 つは Amazon SageMaker AI にデプロイされた新しくファインチューニングされたモデルです。自動評価ジョブは有望なスコアを示しましたが、プロダクトのレビュー担当者は、自動評価ツールが見落とした、微妙なトーンと書式のリグレッションを指摘しました。同時に、プラットフォームの信頼性エンジニアは、本番環境のレイテンシーと精度をまず検証せずに、ライブトラフィックの 100 パーセントを新しい SageMaker モデルへ一度に切り替えることを拒否しています。人による評価、再現可能なプロンプトのテスト、制御された複数バリアントの A/B テストを組み合わせて、両方の更新を安全に検証する必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -95,20 +126,70 @@ sm.update_endpoint_weights_and_capacities(
 
 ウェイトの更新を実行する前に、チームは CloudWatch でバリアントごとの `Invocations` と `Latency` を、精度と F1 のメトリクスとあわせて確認します。`Variant2` がトラフィックの 75 パーセントで `Variant1` を上回ったら、`update_endpoint_weights_and_capacities` をもう一度、ウェイトを `0` と `1` にして呼び出し、`Variant1` を削除する前にリクエストの 100 パーセントを `Variant2` にルーティングします。
 
-## よくある落とし穴
+:::predict 新しい本番バリアントではプロンプト評価スコアが向上しましたが、レビュー担当者から、繰り返し発生するサポート事例への回答が悪化したと報告されています。リリース責任者はトラフィックを切り替える前に何をすべきですか？
+現行バージョンと候補バージョンで同じ代表的なサポート事例を実行し、人による評価と失敗例を確認してください。回帰の内容が分かるまでトラフィックの切り替えを保留します。全体スコアだけでは、特定の事例で許容できる回答が維持されているとは判断できません。
+:::
 
+```oca-lab
+{
+  "id": "aip-c01-eval-review-001",
+  "type": "branch",
+  "title": "評価の回帰を確認する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "検索のみの実行では関連するサポート用パッセージが見つかりますが、生成された回答の根拠評価は低くなっています。レビュー担当者は次に何を調べるべきですか？",
+      "choices": [
+        {
+          "label": "生成された回答を取得済みのパッセージと比較し、生成設定を調べる。",
+          "verdict": "best",
+          "outcome": "回帰が見られる段階に焦点を当ててレビューできる。",
+          "explain": "検索結果に関連性があるため、次に確認すべきなのは回答でのコンテキストの利用方法です。",
+          "next": "second"
+        },
+        {
+          "label": "回答を確認せずに検索結果の件数を増やす。",
+          "verdict": "avoid",
+          "outcome": "根拠に基づく回答の評価が低い理由は分からないままである。",
+          "explain": "関連するパッセージが検索されたことは、すでに証拠で示されています。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "候補バージョンの全体スコアは高くなりましたが、人によるレビューでは、繰り返し発生するサポート事例の回答が悪化したと分かりました。安全なリリース判断は何ですか？",
+      "choices": [
+        {
+          "label": "全体スコアが向上したため、トラフィックを切り替える。",
+          "verdict": "avoid",
+          "outcome": "特定事例の回帰がユーザーに届く可能性がある。",
+          "explain": "全体スコアでは、把握済みの繰り返し発生する失敗を解消できません。"
+        },
+        {
+          "label": "切り替えを保留し、サポート事例で両方のバージョンを比較する。",
+          "verdict": "best",
+          "outcome": "報告された回帰の証拠に基づいてリリースを判断できる。",
+          "explain": "トラフィックを変更する前に、代表的な事例と人による評価を確認する。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **コンソールの `Test variables` がプロンプトと一緒に保存されると想定すること。** Prompt management のテスト変数の値は一時的なものであり、保存すると消えます。リグレッションの入力は、テストスイートのコードに保存してください。
 - **`Converse` で管理されたプロンプトの ARN と一緒に `inferenceConfig` や `system` を渡すこと。** `modelId` が Prompt management の ARN である場合、Amazon Bedrock は `additionalModelRequestFields`、`inferenceConfig`、`system`、`toolConfig` を拒否します。
 - **管理されたプロンプトにおける `guardrailConfig` の適用範囲を誤解すること。** `guardContent` ブロックで特定の `ContentBlock` のエントリに絞り込まない限り、`guardrailConfig` を指定するとガードレールがプロンプト全体に適用されます。
 - **A/B の移行中にエンドポイントの構成ではなくウェイトを変更すること。** エンドポイントを再作成せずにトラフィックの割合をライブで調整するには、`UpdateEndpointWeightsAndCapacities` を使ってください。
 - **`TargetVariant` がエンドポイントのウェイトの分割に従うと想定すること。** `InvokeEndpoint` で `TargetVariant` を渡すと、ランダムなトラフィックの分配が上書きされ、その呼び出しは指定されたバリアントだけにルーティングされます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 人を使った評価ジョブが自動メトリクスをどう補完するか、そしてそれにはマネージドなワークチームとカスタムのプロンプトデータセットが必要であることを把握してください。
 - `Converse` で Prompt management のプロンプトを呼び出す方法（`modelId` にプロンプトの ARN、`promptVariables` のマップ）と、禁止されている 4 つのリクエストフィールド（`additionalModelRequestFields`、`inferenceConfig`、`system`、`toolConfig`）を覚えてください。
 - SageMaker AI の複数バリアントの A/B テストを理解してください。同じ `initial_weight` はトラフィックを均等に分割し、`TargetVariant` は直接呼び出しのために加重ルーティングを上書きし、`UpdateEndpointWeightsAndCapacities` はエンドポイントのダウンタイムなしでライブのトラフィックを移行します（例: 50/50 から 25/75、そして 0/100 へ）。
 - 古いバリアントを廃止する前に、CloudWatch のバリアントごとの `Latency` と `Invocations` が、トラフィックの分布と性能をどう確認するかを把握してください。
+:::
 
 ## まとめ
 

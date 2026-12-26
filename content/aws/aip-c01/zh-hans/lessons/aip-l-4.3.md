@@ -1,14 +1,57 @@
 ---
 id: aip-l-4.3
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-4.3
 lang: zh-hans
-title: "监控生成式 AI 应用：CloudWatch 指标、调用日志与异常检测"
-summary: "借助 CloudWatch 指标、调用日志和异常检测告警，为 Amazon Bedrock 运行时推理、知识库数据摄取和 Guardrails 构建全栈可观测性。"
+title: 监控生成式 AI 应用：CloudWatch 指标、调用日志与异常检测
+summary: 借助 CloudWatch 指标、调用日志和异常检测告警，为 Amazon Bedrock 运行时推理、知识库数据摄取和 Guardrails 构建全栈可观测性。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-runtime-metrics.html
+  title: Monitor bedrock-runtime inference using CloudWatch metrics
+  checked: 2026-12-06
+  expect:
+  - upfront reservation of input tokens
+  - Estimated Tokens Per Minute
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html
+  title: Monitor model invocation using CloudWatch Logs and Amazon S3
+  checked: 2026-12-06
+  expect:
+  - invocation logging is disabled
+  - Log entry format
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-bases-logging.html
+  title: Monitor knowledge bases using CloudWatch Logs
+  checked: 2026-12-06
+  expect:
+  - PutDeliverySource API
+  - bedrock:AllowVendedLogDeliveryForResource permission
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-guardrails-cw-metrics.html
+  title: Monitor Amazon Bedrock Guardrails using CloudWatch metrics
+  checked: 2026-12-06
+  expect:
+  - guardrails intervened
+  - ApplyGuardrail API
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Anomaly_Detection.html
+  title: Using CloudWatch anomaly detection
+  checked: 2026-12-06
+  expect:
+  - ANOMALY_DETECTION_BAND metric
+  - two weeks of metric data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一款企业支持应用在生产环境中运行于 `bedrock-runtime` 之上，并使用了知识库和 Guardrails。过去一周，用户反映早高峰期间出现间歇性故障，财务部门发现令牌消耗出现了意料之外的跃升，还有几份新的合规 PDF 未能出现在搜索回答中。运维仪表板仅按 `ModelId` 过滤并绘制 `Invocations` 图表，并使用固定阈值告警，因此漏掉了预校验阶段的错误，无法识别是哪个 IAM 调用方导致了令牌激增，也无法看到数据摄取失败的情况。您需要设计一套监控架构，涵盖运行时指标、模型调用日志、知识库投递日志、护栏指标以及异常检测。
+:::
 
 ## 核心知识
 
@@ -88,20 +131,24 @@ print(delivery_resp["delivery"]["id"])
 
 一旦 `APPLICATION_LOGS` 流入 CloudWatch Logs，工程师便运行一条 Logs Insights 查询，筛选 `level = "ERROR" or level = "WARN"` 以及 `event.status = "RESOURCE_IGNORED"`，以读取被跳过 PDF 的 `status_reasons`。与此同时，他们将模型调用日志同时启用到 CloudWatch Logs 和一个加密的 S3 存储桶（这样超过 100 KB 的负载也能成功记录），运行一条按 `identity.arn` 对 `input.inputTokenCount` 分组的 Logs Insights 查询，以找出导致令牌激增的角色；同时移除错误告警上的 `ModelId` 过滤条件，以捕获路由之前的失败；并在 `InputTokenCount` 上附加一个异常检测告警，以动态捕获未来的流量突增。
 
-## 常见误区
+:::predict CloudWatch 错误警报按 `ModelId` 过滤后一直没有触发，但调用方报告了验证失败，而且该指标没有 `ModelId` 维度。操作员应先检查什么？
+从错误警报中移除 `ModelId` 过滤条件，并检查未过滤的错误序列。在 Bedrock 解析出目标模型之前被拒绝的请求可能没有此维度，因此即使应用程序看到错误，带过滤条件的警报也可能漏报。
+:::
 
+:::warning 常见误区
 - **仅按 `ModelId` 过滤错误告警。** 在 Bedrock 解析出目标模型之前即失败的请求，只会发布不带 `ModelId` 的指标，导致仪表板低估客户端错误和验证错误。
 - **将 `EstimatedTPMQuotaUsage` 视为精确的配额容量。** 节流是由输入令牌加 `max_tokens` 的预先预留驱动的，因此仅依赖估算用量指标，可能导致意外的 `InvocationThrottles`。
 - **在没有 S3 的情况下将大型负载或图像发送到 CloudWatch Logs。** CloudWatch Logs 仅内联存储最多 100 KB 的 JSON 正文；更大的正文和二进制图像需要使用 S3 目的地，并存放在 data 前缀下。
 - **将 `ModelId + ContextWindow` 加到 `ModelId` 总数上。** `ContextWindow`（`1M`）序列是 `ModelId` 的子集，而非额外的计数；将两者相加会重复计算长上下文用量。
 - **在不受支持的存储类型上尝试知识库日志投递。** 对于配置了结构化数据存储或 Kendra GenAI Index 的知识库，不支持 `APPLICATION_LOGS` 投递。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 了解哪些请求会计入 `Invocations`、`InvocationClientErrors` 和 `InvocationThrottles`，以及为何按 `ModelId` 过滤会掩盖早期失败。
 - 记住模型调用日志中 100 KB 内联 JSON 的界限、为何更大的负载和二进制图像必须使用 S3，以及即使没有 `requestMetadata`，`identity.arn` 如何支持调用方归因。
 - 区分知识库投递日志（通过 `PutDeliverySource`、`PutDeliveryDestination`、`CreateDelivery` 实现的 `APPLICATION_LOGS`）与模型调用日志（`PutModelInvocationLoggingConfiguration`）。
 - 了解 `AWS/Bedrock/Guardrails` 的维度（`GuardrailContentSource`、`GuardrailPolicyType`），以及 CloudWatch 异常检测如何适应生成式 AI 流量的季节性模式。
+:::
 
 ## 总结
 

@@ -1,14 +1,57 @@
 ---
 id: aip-l-1.5b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-1.5
 lang: ja
-title: "Amazon Bedrock Knowledge Bases、リランカー、ツールによる検索品質"
-summary: "Retrieve、RetrieveAndGenerate、GenerateQuery、AgenticRetrieveStream の中から選び、リランキングとメタデータフィルターで結果を調整し、検索をモデルのツールとして公開します。"
+title: Amazon Bedrock Knowledge Bases、リランカー、ツールによる検索品質
+summary: Retrieve、RetrieveAndGenerate、GenerateQuery、AgenticRetrieveStream の中から選び、リランキングとメタデータフィルターで結果を調整し、検索をモデルのツールとして公開します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-retrieval.html
+  title: Retrieving information from data sources using Amazon Bedrock Knowledge Bases
+  checked: 2026-12-06
+  expect:
+  - RetrieveAndGenerate operation
+  - deduplicated source chunks
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-test.html
+  title: Test your knowledge base with queries and responses
+  checked: 2026-12-06
+  expect:
+  - optional metadata filters
+  - customer-managed knowledge bases
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/rerank.html
+  title: Improve the relevance of query responses with a reranker model in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - reranker model
+  - override the default ranking
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/rerank-use.html
+  title: Use a reranker model in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - list of RerankResult objects
+  - inlineDocumentSource field
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/tool-use.html
+  title: Use a tool to complete an Amazon Bedrock model response
+  checked: 2026-12-06
+  expect:
+  - Client-side tool use
+  - Server-side tool use
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある企業のエンジニアリングチームは、製品マニュアル、リリースノート、社内の構造化された分析ストアを対象に、Amazon Bedrock Knowledge Bases を基盤とするサポートアシスタントを運用しています。サポートエンジニアは、パイロットテスト中に 3 つの失敗パターンを報告しました。第一に、複数部分からなるトラブルシューティングの質問は、システムが質問をより小さな検索に分割しない限り、関連する段落を見逃します。第二に、Knowledge Base が大量の候補チャンクを返すと、無関係なパッセージがプロンプトを埋め尽くし、トークンのコストとレイテンシーが増える一方で、質問への回答に必要な正確なセクションが依然として欠けていました。第三に、ユーザーが特定の製品リリースについて尋ねると、古いリリースのチャンクが生成された回答に混入することがありました。チームは、各ワークロードにどの Knowledge Base の検索 API が適しているか、リランカーモデルとメタデータフィルターを適用するかどうか、そして単一の固定呼び出しではなく、モデルのツールインターフェイスの背後で検索を公開するかどうかを決める必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -122,20 +165,24 @@ for result in response["results"]:
 
 レスポンスには、`results` 内の `RerankResult` オブジェクトのリストが返されます。各オブジェクトは、`document`、`relevanceScore`、および入力の `sources` 配列に対応する 0 始まりの `index` を含みます。結果が複数のページにまたがる場合は、返された `nextToken` を後続の呼び出しで渡してください。`numberOfResults` を `2` に設定することで、チームは生成のプロンプトを組み立てる前に、3 番目のパッセージを破棄します。
 
-## よくある落とし穴
+:::predict サポートへの問い合わせではリリース 4.2 のタイムアウト設定を求めていますが、最初の検索結果には汎用ネットワーク付録と古いリリースノートが含まれています。生成の前にチームは何を変更すべきですか？
+`Retrieve` をリリース 4.2 のメタデータフィルター付きで実行し、候補チャンクを確認してから、テキストの結果を再ランキングし、最も関連性の高い箇所だけを残します。根拠から、無関係な付録が上位に来ることと、別リリースの文書が対象になっていることの二つの検索上の問題が分かります。フィルターは対象となる文書を制限し、再ランキングは対象内のテキストの順序を変えます。整った回答によって検索の欠陥が見えなくならないよう、生成を呼び出す前に返されたチャンクを比較します。質問に複数の依存する部分がある場合は、管理対象ナレッジベースで `AgenticRetrieveStream` を試し、サブクエリのトレースを確認します。再ランキングではリリースのメタデータを検証できず、検索テストの代わりにもなりません。
+:::
 
+:::warning よくある落とし穴
 - **検索を先に確認せずに生成を評価すること。** `Retrieve` が正しいチャンクを一度も返さない場合、生成のプロンプトを調整しても、ハルシネーションは直りません。`RetrieveAndGenerate` をテストする前に、代表的なクエリと任意のメタデータフィルターを使って、必ず `Retrieve` をテストしてください。
 - **リランカーモデルに非テキストのチャンクを送ること。** リランキングはテキストデータのみをサポートします。サポートされていないバイナリや画像のペイロードを渡すと、失敗するか、視覚的な関連性のシグナルが回避されます。
 - **リランカーモデルのサービスロールの権限を省略すること。** Knowledge Base のクエリにリランカーを追加するには、Knowledge Base のサービスロールが、そのリランカーモデルの ARN に対する呼び出しの権限を持つ必要があります。
 - **カスタムのオーケストレーションが必要なときに `RetrieveAndGenerate` を使うこと。** `RetrieveAndGenerate` は検索と `InvokeModel` を結合しているため、カスタムのスコアリング、複数ストアのマージ、または条件付きのルックアップが必要な場合は、`Retrieve` とクライアント側またはサーバー側のツール利用に切り替えてください。
 - **`AgenticRetrieveStream` がお客様管理の Knowledge Base で動作すると想定すること。** `AgenticRetrieveStream` によるサブクエリへの分解と反復的な十分性チェックは、すべてのお客様管理の構成ではなく、マネージドの Knowledge Base に適用されます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - `Retrieve`（カスタムのパイプライン向けにチャンクまたは画像を返す）、`RetrieveAndGenerate`（引用と画像の帰属を伴う完全な RAG）、`GenerateQuery`（自然言語から構造化ストアのクエリへ）、`AgenticRetrieveStream`（マネージドの Knowledge Base でのクエリの分解と反復的な検索）の正確な境界を知る。
 - リランカーモデルが下流の FM のコストとレイテンシーを削減する理由を理解する。上位 k 件の精度が高いと、プロンプトに渡すチャンクを減らせる。
 - `Rerank` の 3 つの必須のリクエストフィールド（`queries`、`sources`、`rerankingConfiguration`）、`TEXT` と `JSON` の `RerankDocument` の型、返される `RerankResult` のフィールド（`document`、`relevanceScore`、`index`、およびページ分割のための `nextToken`）を知る。
 - クライアント側のツール利用（Responses、Chat Completions、Converse、`InvokeModel` にまたがり、アプリケーションがツールを実行する）と、サーバー側のツール利用（Responses API で、Bedrock が Lambda 関数または AgentCore Gateway を呼び出す）を区別する。
+:::
 
 ## まとめ
 

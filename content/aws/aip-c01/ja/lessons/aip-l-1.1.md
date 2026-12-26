@@ -1,14 +1,45 @@
 ---
 id: aip-l-1.1
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-1.1
 lang: ja
-title: "Amazon Bedrock による AWS 上の生成 AI アーキテクチャの設計"
-summary: "ビジネス要件を、Amazon Bedrock の基盤モデル、統合パターン、デプロイオプション、および Well-Architected の原則を用いた AWS 生成 AI アーキテクチャに変換します。"
+title: Amazon Bedrock による AWS 上の生成 AI アーキテクチャの設計
+summary: ビジネス要件を、Amazon Bedrock の基盤モデル、統合パターン、デプロイオプション、および Well-Architected の原則を用いた AWS 生成 AI アーキテクチャに変換します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+  title: Overview
+  checked: 2026-12-06
+  expect:
+  - Amazon Bedrock is a fully managed service
+  - bedrock-runtime endpoint
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html
+  title: Key terminology
+  checked: 2026-12-06
+  expect:
+  - Retrieval augmented generation
+  - Provisioned Throughput
+- url: https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/generative-ai-lens.html
+  title: 'Generative AI Lens: AWS Well-Architected Framework'
+  checked: 2026-12-06
+  expect:
+  - Operational excellence
+  - shared responsibilities
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある資産運用会社は、顧客のポートフォリオを要約し、コンプライアンスマニュアルのポリシーに関する質問に答え、ポートフォリオのリバランスのワークフローを起動できる社内アシスタントを求めています。当初、アーキテクチャチームは、オープンウェイトのモデルを仮想マシン上でホストし、独自の推論サーバーを作成する案を提案していました。設計レビューの中で、これらのビジネス要件をマネージドな AWS アーキテクチャに対応付け、基盤モデルの直接呼び出しで十分な場面と、検索やオーケストレーションが必要な場面を判断し、設計を AWS Well-Architected のガイダンスに合わせる必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -92,20 +123,28 @@ print(response["output"]["message"]["content"][0]["text"])
 
 `invoke_model` ではなく `converse` を使うと、後でプロバイダーを切り替えてもメッセージ構造が統一されたままになります。さらに、`content` ブロックに RAG のコンテキストを重ねることや、多段階のアクションが必要になったときにエージェントへ移行することも可能です。
 
-## よくある落とし穴
+:::predict ポートフォリオの要約には提供されたアカウントデータを使えますが、ポリシーに関する回答には最新のマニュアルが必要です。どの処理に検索を使い、どの処理を直接推論で行うべきですか？
+リクエストに含まれるアカウントデータの要約には、直接推論を使います。ポリシーに関する質問にはRAGを使い、検索したマニュアルの該当箇所を根拠に回答します。リバランスの実行は、認可されたワークフローの中に置きます。文章を生成しただけでは、保有資産を変更する承認が得られたことにはなりません。
+:::
 
+ポートフォリオアシスタントには、異なる三つの役割があります。ポリシー回答には最新のコンプライアンス文書が必要で、ポートフォリオの要約には提供されたアカウントデータが必要です。また、リバランスによる変更は顧客の保有資産に影響します。直接のモデルリクエストでプロンプト内のデータを要約することはできますが、不足しているマニュアルを補ったり、ポートフォリオをいつ変更すべきか安全に判断したりはできません。ポリシー処理にはKnowledge Baseの検索ステップを組み込み、リバランスのワークフローは、検証と監査可能な承認境界を備えた、明示的に認可されたアプリケーション操作の中に置きます。リクエストに複数ステップの調整が本当に必要な場合に限り、エージェントが役立ちます。
+
+アーキテクチャレビューでは、各処理について入力、信頼できる情報源、出力、結果を記録します。その後、代表的で承認済みの例を使って、回答品質と遅延を測定します。検索した箇所がない場合や古い場合は、自信ありげなポリシー上の主張を示すのではなく、その制約を回答経路に明示させます。モデル評価でより単純な構成が目標を満たすと分かったら、オーケストレーションを追加しないでください。測定したトラフィックから容量の確保が妥当と判断できた段階で、モデルを予約します。こうすることで、選択したBedrockの構成を、業務上の必要性、運用の責任者、信頼性、コストに結び付けられます。
+
+:::warning よくある落とし穴
 - **単一の一往復タスクにエージェントを使うこと。** 単一の `converse` 呼び出しや RAG クエリで解決できる場合、循環的なオーケストレーションはレイテンシーとトークンのコストを増やします。
 - **RAG を試す前にカスタムモデルをトレーニングすること。** ファインチューニングはタスクの振る舞いに合わせてモデルパラメータを調整するものであり、頻繁に変わる事実には向きません。ポリシーやカタログが頻繁に変わる場合は RAG を使います。
 - **エージェントの過剰な権限を無視すること。** エージェントにエンタープライズ API への無制限の書き込みアクセスを与えると、Security の柱に違反します。アクションの範囲を絞り、入力を検証します。
 - **不必要に基盤モデルを自己ホストすること。** 一般的な FM 推論のためにカスタム GPU サーバーを実行すると、Amazon Bedrock と比べて運用の優秀性と持続可能性の負担が増えます。
 - **初期のプロトタイピングで Provisioned Throughput を購入すること。** モデル評価とトラフィックのサイジングで選んだモデルとトークンのレートが確認されてから、初めて Provisioned Throughput を確定します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ベースモデル、RAG（クエリ、プロンプトの拡張、生成）、オーケストレーション、エージェント、モデルのカスタマイズ（ラベル付きデータとハイパーパラメータによるファインチューニング）を区別する。
 - `bedrock-runtime` が新規アプリケーションに推奨されていること、また `Converse`、`InvokeModel`、Anthropic の `Messages`、OpenAI の `Responses` と `Chat Completions` API をサポートしていることを知っておく。
 - Generative AI Lens の柱を設計目標に対応付ける: Security（過剰な権限、有害な出力、プロンプトのセキュリティ）、Reliability（障害時の適切な処理、アーティファクトのバージョン管理、分散推論）、Sustainability（サーバーレスアーキテクチャ、モデル効率化）。
 - 責任ある AI の制御範囲を定める際に、モデルの製作者、プロバイダー、利用者にまたがる共同責任モデルを認識する。
+:::
 
 ## まとめ
 

@@ -1,14 +1,51 @@
 ---
 id: aip-l-3.2b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-3.2
 lang: ko
-title: "개인정보 보호 통제: Bedrock PII 필터, Amazon Comprehend, Amazon Macie, 데이터 보존"
-summary: "Bedrock 민감 정보 필터, Comprehend PII 탐지, Amazon Macie, Bedrock 데이터 보존 모드를 사용해 프롬프트, 응답, S3 저장소 전반의 민감 데이터를 보호하는 방법을 설명합니다."
+title: '개인정보 보호 통제: Bedrock PII 필터, Amazon Comprehend, Amazon Macie, 데이터 보존'
+summary: Bedrock 민감 정보 필터, Comprehend PII 탐지, Amazon Macie, Bedrock 데이터 보존 모드를 사용해 프롬프트, 응답, S3 저장소 전반의 민감 데이터를 보호하는 방법을 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html
+  title: Remove PII from conversations by using sensitive information filters
+  checked: 2026-12-06
+  expect:
+  - sensitive information filters
+  - Amazon CloudWatch log data protection
+- url: https://docs.aws.amazon.com/comprehend/latest/dg/how-pii.html
+  title: Detecting PII entities
+  checked: 2026-12-06
+  expect:
+  - English or Spanish text documents
+  - asynchronous batch job
+- url: https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html
+  title: What is Amazon Macie?
+  checked: 2026-12-06
+  expect:
+  - Automated sensitive data discovery
+  - custom data identifiers
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html
+  title: Data retention
+  checked: 2026-12-17
+  expect:
+  - zero data retention
+  - set your data retention mode to none
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 건강보험 회사는 Amazon S3 문서 저장소를 기반으로 하는 청구 어시스턴트를 Amazon Bedrock에서 운영하고 있습니다. 개인정보 준수 감사 후 엔지니어링 팀은 네 가지 긴급 조치 항목을 받았습니다. 첫째, Bedrock 가드레일이 PII를 마스킹하도록 구성되어 있었는데도, 감사자들은 CloudWatch 모델 호출 로그와 도구 호출 인수 안에서 원시 이메일 주소와 사회보장번호를 발견했습니다. 둘째, S3에 저장된 과거 청구 기록 5만 건은 지식 베이스 수집 전에 PII를 제거해야 합니다. 셋째, 보안 팀은 새로 업로드된 암호화되지 않은 PII나 실수로 공개된 버킷을 잡아내기 위해 모든 S3 버킷을 지속적으로 모니터링하기를 원합니다. 넷째, 법무 팀은 AWS 계정 전체에 걸쳐 데이터 보존 제로를 적용하고 Organization 정책으로 강제하기를 요구하며, 인간 검토가 필요한 최신 모델이 어떻게 동작하는지도 명확히 하라고 요청합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -126,20 +163,71 @@ aws bedrock get-project \
 
 이 프로젝트 수준 `none` 보존 설정을 `none` 이외의 `bedrock:DataRetentionMode` 값을 거부하는 SCP와 결합하고, 호출 로그 그룹에는 CloudWatch 로그 데이터 보호를 적용하고, S3 지식 베이스 수집 전에는 Comprehend 배치 수정을 쓰고, S3 버킷에는 Macie 자동 탐지를 적용하면, 감사에서 제기된 모든 개인정보 공백을 막을 수 있습니다.
 
-## 흔한 실수
+:::predict 증거: 감사에서 S3 지식 기반에 복사된 원본 문서에 민감한 필드가 있고, 조직은 보존된 Bedrock 데이터에 none 설정을 요구합니다. 무엇을 바로잡아야 합니까?
+조직의 보존 제한을 적용하고 관련 각 Region에서 실제 설정을 확인합니다. 문서가 S3 지식 기반에 들어가기 전에 민감한 필드를 가리고, 결과 원본 데이터와 invocation logging 구성을 검토합니다. 보존 제어로는 수집 원본에 이미 있는 민감한 값이 제거되지 않습니다.
+:::
 
+```oca-lab
+{
+  "id": "privacy-ingestion",
+  "type": "branch",
+  "title": "지식 기반 입력 보호",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "팀이 S3 지식 기반에 수집하기 전에 문서에서 고객 계정 번호를 발견했습니다. 다음으로 해야 할 일은 무엇입니까?",
+      "choices": [
+        {
+          "label": "문서를 수정 없이 수집하고 Bedrock 보존 설정에 의존합니다.",
+          "verdict": "avoid",
+          "outcome": "민감한 값이 지식 기반 원본에 그대로 남습니다.",
+          "explain": "보존 설정은 보존되는 추론 데이터를 관리하며 기존 원본 문서는 관리하지 않습니다."
+        },
+        {
+          "label": "수집 전에 민감한 필드를 가리고 결과 원본 문서를 검사합니다.",
+          "verdict": "best",
+          "outcome": "검토된 콘텐츠가 지식 기반에 전달됩니다.",
+          "explain": "보존 설정으로 원본 말뭉치의 민감한 값이 제거되지는 않습니다.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "말뭉치에서 민감한 정보를 가렸습니다. 애플리케이션을 활성화하기 전에 팀은 무엇을 확인해야 합니까?",
+      "choices": [
+        {
+          "label": "관련 각 Region에서 조직의 보존 제한이 적용되는지 확인하고 logging 접근 권한을 검토합니다.",
+          "verdict": "best",
+          "outcome": "배포가 데이터 처리 요구사항을 충족합니다.",
+          "explain": "실제 구성과 log 접근 권한을 모두 감사해야 합니다.",
+          "next": ""
+        },
+        {
+          "label": "한 Region에서 설정하면 전역에 제한이 적용된다고 가정합니다.",
+          "verdict": "avoid",
+          "outcome": "Region마다 보존 구성이 다를 수 있습니다.",
+          "explain": "이 과정의 제어를 충족하려면 해당 Region을 확인해야 합니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 실수
 - **Bedrock PII 마스킹이 CloudWatch 호출 로그나 도구 호출을 보호한다고 가정하는 것**: 호출 로그는 수정되지 않은 입력을 기록하고, 트레이스 `match` 필드에는 원래 PII가 들어 있으며, 도구 필드(`toolUse.input`, `toolResult`, `toolSpec`)는 민감 정보 필터가 평가하지 않습니다.
 - **데이터 보존 제로를 위해 Responses API의 `store=false`에 의존하는 것**: 보존 모드를 명시적으로 `none`으로 설정하지 않으면, 일부 모델은 안전 검토를 위해 여전히 데이터를 보존합니다.
 - **데이터 보존 SCP에서 `CreateProject`와 `UpdateProject`를 빼먹는 것**: 프로젝트 모드가 계정 모드를 재정의하므로, `PutAccountDataRetention`만 제한하면 프로젝트를 통한 우회로가 남습니다.
 - **`regexesConfig`에 정규식 lookaround 문법을 쓰는 것**: 가드레일 사용자 지정 정규식 필터는 lookaround 매칭을 지원하지 않으며, 검증에 실패합니다.
 - **단일 단어 입력으로 Bedrock PII 탐지를 테스트하는 것**: ML 탐지기는 문맥에 의존합니다. 주변 문장 없이 단일 단어나 숫자만 있으면 탐지 정확도가 떨어집니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - **Bedrock 민감 정보 필터**의 정확한 맹점을 알아 두세요. `toolUse.input`/`toolResult`/`toolSpec`, CloudWatch 모델 호출 로그(CloudWatch 로그 데이터 보호로 해결), 트레이스 `match` 필드입니다.
 - **Amazon Comprehend PII**를 언제 쓰는지 알아 두세요(오프셋과 함께 최대 100KB를 동기 탐지하는 영어/스페인어 문서, 또는 `*`로 S3 배치 수정). 그리고 **Amazon Macie**를 언제 쓰는지도 알아 두세요(S3 버킷 보안 상태, 자동 샘플링 탐지 대 목표 작업, 근접 규칙을 가진 사용자 지정 데이터 식별자, EventBridge/Security Hub 조사 결과).
 - **Bedrock 데이터 보존 우선순위**(`project -> account -> model default`에서 첫 번째 `inherit`가 아닌 값)와 모드 순서(`none < default < aws_review < provider_data_share`)를 외워 두세요.
 - **`aws_review`**는 모델이 요구할 때만 AWS 검토용으로 데이터를 AWS 안에서 최대 30일 보존하며, 콘텐츠를 모델 제공자와 절대 공유하지 않고, `none`으로 설정하면 보존이 필요한 모델이 `ValidationException`으로 막힌다는 점을 알아 두세요.
+:::
 
 ## 요약
 

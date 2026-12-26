@@ -1,14 +1,52 @@
 ---
 id: aip-l-4.3b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-4.3
 lang: ko
-title: "에이전트 관찰: CloudWatch 지표, AgentCore 텔레메트리, 트레이스, EventBridge"
-summary: "Amazon Bedrock Agents CloudWatch 지표, InvokeAgent 트레이스, Amazon Bedrock AgentCore OpenTelemetry 텔레메트리, EventBridge 작업 이벤트를 통해 에이전트를 관찰하고 디버그하는 방법을 설명합니다."
+title: '에이전트 관찰: CloudWatch 지표, AgentCore 텔레메트리, 트레이스, EventBridge'
+summary: Amazon Bedrock Agents CloudWatch 지표, InvokeAgent 트레이스, Amazon Bedrock AgentCore OpenTelemetry 텔레메트리, EventBridge 작업 이벤트를 통해 에이전트를 관찰하고
+  디버그하는 방법을 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-agents-cw-metrics.html
+  title: Monitor Amazon Bedrock Agents using CloudWatch Metrics
+  checked: 2026-12-06
+  expect:
+  - Time-to-first-token metric
+  - Amazon Bedrock Agents
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents-test.html
+  title: Test and troubleshoot agent behavior
+  checked: 2026-12-06
+  expect:
+  - calling PrepareAgent
+  - working draft
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability.html
+  title: Observability, audit logging, and tracing for your agents
+  checked: 2026-12-06
+  expect:
+  - AgentCore Observability
+  - CloudTrail data event logging
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-eventbridge.html
+  title: Monitor Amazon Bedrock job state changes using Amazon EventBridge
+  checked: 2026-12-06
+  expect:
+  - Model customization jobs
+  - Batch inference jobs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 내부 IT 서비스 데스크는 Knowledge Base에서 티켓 이력을 조회하고 액션 그룹을 통해 복구 API를 호출하는 다단계 에이전트를 운영합니다. 사용자들은 일부 요청이 평소보다 세 배 느리거나 워크플로 중간에 멈춘다고 보고하지만, 팀은 CloudWatch에서 에이전트 지표를 전혀 볼 수 없습니다. 같은 팀은 야간 배치 추론과 모델 사용자 지정 작업도 운영하는데, 오케스트레이션 Lambda가 `GetModelInvocationJob`을 몇 초마다 폴링하여 계속 API 속도 제한에 걸립니다. 누락된 에이전트 지표를 고치고, 트레이스로 단계별 에이전트 추론을 검사하고, AgentCore 워크로드의 관찰 가능성을 정렬하고, 작업 폴링을 EventBridge로 대체해야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -91,20 +129,70 @@ for event in response["completion"]:
 
 트레이스 출력에서 에이전트가 복구 액션 그룹을 호출하기 전에 지식 기반을 두 번 호출한다는 사실이 드러나며, 이것이 `TotalTime`이 `ModelLatency`보다 긴 이유를 설명합니다. 마지막으로, 야간 배치 추론 작업에 대한 폴링 루프를 없애기 위해 팀은 Bedrock 배치 추론 작업 상태 변경을 듣는 EventBridge 규칙을 구성하여, 작업이 끝나면 하류 알림이 자동으로 발생하게 합니다.
 
-## 흔한 실수
+:::predict 에이전트 요청의 `TotalTime`은 길고 `ModelLatency`는 훨씬 짧습니다. 추적 기록에는 지식 기반 호출 두 건 뒤에 작업 그룹이 표시됩니다. 운영자는 어느 부분을 먼저 조사해야 합니까?
+추적 기록에서 지식 기반 호출과 그 사이의 오케스트레이션 단계를 확인하십시오. `TotalTime`과 `ModelLatency`의 차이는 모델 추론 외부에서 소비된 시간을 나타냅니다. 기록된 호출을 기준으로 지연 시간을 구체적으로 측정할 수 있습니다.
+:::
 
+```oca-lab
+{
+  "id": "aip-c01-agent-trace-review-001",
+  "type": "branch",
+  "title": "에이전트 요청의 지연 위치 찾기",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "CloudWatch에서 TotalTime은 급증하지만 ModelLatency는 일정합니다. 모델을 바꾸기 전에 운영자가 수집해야 할 근거는 무엇입니까?",
+      "choices": [
+        {
+          "label": "총 소요 시간만 보고 더 빠른 모델을 선택합니다.",
+          "verdict": "avoid",
+          "outcome": "모델을 바꾼 뒤에도 지연이 계속될 수 있습니다.",
+          "explain": "추론 metric은 일정합니다. 총 소요 시간에는 모델 외부에서 수행되는 작업이 포함됩니다."
+        },
+        {
+          "label": "영향을 받은 시간대의 느린 요청과 일반 요청 추적 기록을 비교합니다.",
+          "verdict": "best",
+          "outcome": "팀은 추론 전후 작업에 걸린 시간을 측정할 수 있습니다.",
+          "explain": "차이에는 검색 및 작업 그룹이 포함될 수 있습니다. 추적 기록을 사용하면 어떤 단계가 바뀌었는지 좁힐 수 있습니다.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "느린 추적 기록에서는 대부분의 시간이 inventory 작업 그룹을 기다리는 데 쓰입니다. 원인을 좁히려면 무엇을 확인해야 합니까?",
+      "choices": [
+        {
+          "label": "영향을 받은 작업 호출을 inventory 서비스 로그와 대조하고 해당 호출 시간을 일반 호출과 비교합니다.",
+          "verdict": "best",
+          "outcome": "의존 서비스 담당자에게 조사할 구체적인 시간대와 작업이 전달됩니다.",
+          "explain": "같은 요청을 대조하면 inventory 처리 지연과 오케스트레이션의 다른 지연을 구분할 수 있습니다."
+        },
+        {
+          "label": "지식 기반에서 가져오는 구절 수를 늘립니다.",
+          "verdict": "avoid",
+          "outcome": "inventory 대기 원인은 여전히 확인되지 않습니다.",
+          "explain": "이 추적 기록에서는 검색이 빠르게 완료되었습니다. 구절을 더 가져오면 관련 없는 단계만 바뀝니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 실수
 - **`PrepareAgent`를 호출하지 않고 에이전트 초안을 테스트하는 것.** 지시사항, 액션 그룹, 지식 기반의 편집은 에이전트를 준비하고 `preparedAt`을 확인하기 전까지 `TSTALIASID`에 반영되지 않습니다.
 - **AWS CLI에서 `InvokeAgent`를 실행하려고 하는 것.** AWS CLI는 `InvokeAgent`를 지원하지 않습니다. AWS SDK(예: `boto3`)나 Amazon Bedrock 콘솔 테스트 창을 사용하세요.
 - **에이전트 서비스 역할에 `cloudwatch:PutMetricData`를 빠뜨리는 것.** `AWS/Bedrock/Agents`로 조건을 건 권한이 없으면, 에이전트 런타임 지표가 CloudWatch에 채워지지 않습니다.
 - **스트리밍을 활성화할 때 `bedrock:InvokeModelWithResponseStream`을 간과하는 것.** 스트리밍을 활성화해 만든 에이전트는 에이전트 실행 역할에 스트림 호출 권한이 필요합니다.
 - **`GetModelInvocationJob`이나 `GetModelCustomizationJob`을 빠른 루프에서 폴링하는 것.** 폴링은 컴퓨팅을 낭비하고 API 속도 제한을 유발합니다. 대신 EventBridge 상태 변경 규칙을 사용하세요.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - `AWS/Bedrock/Agents`에서 `TotalTime`과 `ModelLatency`를 비교하고, 스트리밍이 활성화된 상태에서 `TTFT`를 확인하여 에이전트 병목을 분리하는 방법을 알아야 합니다.
 - `PrepareAgent` + `GetAgent`(`preparedAt`) + `InvokeAgent`(`TSTALIASID`, `enableTrace`, `returnControl`) 작업 흐름과 AWS CLI의 제한을 기억하세요.
 - AgentCore Observability의 세 축, 즉 OTEL 호환 추적, 에이전트/게이트웨이/메모리용 CloudWatch 지표 및 대시보드, AgentCore Gateway와 Agent Registry에 대한 CloudTrail 감사를 이해하세요.
 - EventBridge가 `Get*` 폴링 없이 Amazon Bedrock 모델 사용자 지정 작업과 배치 추론 작업을 거의 실시간으로 모니터링한다는 점을 알아야 합니다.
+:::
 
 ## 요약
 

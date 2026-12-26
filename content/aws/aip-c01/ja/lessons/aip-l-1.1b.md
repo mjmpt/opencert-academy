@@ -1,14 +1,51 @@
 ---
 id: aip-l-1.1b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-1.1
 lang: ja
-title: "概念実証と AWS Well-Architected レンズによる標準化されたレビュー"
-summary: "Amazon Bedrock のプレイグラウンドと API クイックスタートで生成 AI の実現可能性を検証し、AWS Well-Architected Tool でアーキテクチャレビューを標準化します。"
+title: 概念実証と AWS Well-Architected レンズによる標準化されたレビュー
+summary: Amazon Bedrock のプレイグラウンドと API クイックスタートで生成 AI の実現可能性を検証し、AWS Well-Architected Tool でアーキテクチャレビューを標準化します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/playgrounds.html
+  title: Generate responses in the console using playgrounds
+  checked: 2026-12-06
+  expect:
+  - experiment with foundation models
+  - provisioned throughput
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/getting-started-api.html
+  title: Get started with the API
+  checked: 2026-12-06
+  expect:
+  - AmazonBedrockFullAccess
+  - temporary credentials
+- url: https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/generative-ai-lens.html
+  title: 'Generative AI Lens: AWS Well-Architected Framework'
+  checked: 2026-12-06
+  expect:
+  - AWS Well-Architected Tool
+  - continuous improvement
+- url: https://docs.aws.amazon.com/wellarchitected/latest/userguide/lenses.html
+  title: Using lenses in AWS WA Tool
+  checked: 2026-12-06
+  expect:
+  - Lens Catalog
+  - maximum of 20 lenses
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある小売業のエンジニアリングチームは、Amazon Bedrock のモデルが正確な顧客対応の返信を作成し、返品を分類できるかを検証するため、2 週間の概念実証（PoC）が必要です。開発者はまずブラウザでの高速なテストを行い、その後にローカルのワークステーションや Amazon SageMaker AI のノートブックから Python スクリプトを実行したいと考えています。一方、クラウドアーキテクチャボードは、PoC を本番に移す前に繰り返し可能なレビュープロセスを求めています。これにより、チームごとに一貫性のないセキュリティやコストのチェックリストが作られることを防ぎます。
+:::
 
 ## 押さえておくべきこと
 
@@ -91,20 +128,74 @@ PoC の承認や本番対応のレビュー中、このレンズは、文書化�
 
 IAM の重要な詳細を一つ補足します。明示的な `Deny` と `DateGreaterThan` は、タイムスタンプを過ぎるとすべてのアクションをブロックします。一方、`AmazonBedrockFullAccess` と `MarketplaceBedrock` は、テスト期間中の Bedrock の利用とモデルのサブスクリプションを許可します。本番環境へ昇格する前に、アーキテクトは Generative AI Lens を AWS WA Tool にインポートし、ワークロードに追加し（レンズの上限 20 個以内に収める）、セキュリティ、信頼性、コスト最適化、運用の優秀性を対象とした調査結果と改善計画を記録します。
 
-## よくある落とし穴
+:::predict プレイグラウンドでポリシーに関するレビュー済みプロンプト20件を試したところ、18件に正しく回答しました。ただし、貼り付けた抜粋を使い、オペレーター一人のアカウントで実行しました。これで本番利用を承認できますか？
+いいえ。この結果から分かるのは、限定的な品質比較の結果までで、本番運用の準備ができたことではありません。維持管理されているマニュアルの情報源を使って検索をテストし、アプリケーションの認証情報、アクセス権、運用時の動作、残った失敗を確認してから承認してください。
+:::
 
+有用な概念実証では、試行ごとに質問、モデル識別子、推論設定、入力の版、レビュー結果を正確に記録します。レビュー担当者が確認できる規模に比較対象を絞りつつ、日常的なリクエストと既知の難しいケースを含めます。プレイグラウンドの結果から、モデルが指定形式に従うか、必須項目を見落とすかを確認できます。しかし、それだけでは、同時負荷がある本番環境での動作、サービスレベル、業務システムへの安全なアクセスは確認できません。次の判断を支える根拠をチームが説明できるようになってから、コンソールでの試行をAPIクイックスタートに進めます。
+
+Well-Architectedレビューでは、各指摘事項に責任者と根拠の情報源を割り当てます。回答品質に関する指摘には、レビュー済みの評価セットを根拠として示します。認証情報に関する指摘には、アプリケーションが使う予定のアクセス方法と、必要最小限の権限を示します。容量に関する指摘には、想定トラフィックと、その根拠となる測定値を明記します。これにより、モデル、プロンプト、データソースが変わっても、レビューを再現できます。試作データがその環境に適切であることを確認し、本番環境へのデプロイ前に何を置き換える必要があるか記録します。
+
+```oca-lab
+{
+  "id": "aip11b-branch-01",
+  "type": "branch",
+  "title": "運用上の判断を見直す",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "試作品は、貼り付けたマニュアルの文章を基にポリシーの質問に答えます。本番運用の準備ができたと判断する前に、どのような根拠を集めるべきですか？",
+      "choices": [
+        {
+          "label": "維持管理されている情報源を使ってレビュー済みの質問をテストし、アクセス要件と運用要件を確認します。",
+          "verdict": "best",
+          "outcome": "レビューでは、回答の根拠と本番運用上の責任を確認します。",
+          "explain": "プレイグラウンドで成功しても、情報源が最新であることやデプロイの準備が整ったことは証明されません。",
+          "next": "second"
+        },
+        {
+          "label": "デモに説得力があったので承認する。",
+          "verdict": "avoid",
+          "outcome": "本番運用に必要な根拠がまだ検証されていません。",
+          "explain": "小規模なデモだけでは、アーキテクチャレビューを完了できません。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "評価結果は許容範囲ですが、失敗した一件は必須の回答項目に関するものでした。次に何をすべきですか？",
+      "choices": [
+        {
+          "label": "失敗を記録し、候補を修正または却下してから、レビュー済みのケース一式を再実行します。",
+          "verdict": "best",
+          "outcome": "判断を具体的な合格条件に結び付けています。",
+          "explain": "必須項目は回答の契約条件の一部です。"
+        },
+        {
+          "label": "この一件は無視して、すぐに承認する。",
+          "verdict": "avoid",
+          "outcome": "既知の契約違反が本番環境に持ち込まれます。",
+          "explain": "平均スコアが高くても、必須条件を満たす必要があります。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **コンソールのプレイグラウンドでカスタムモデルをテストしようとすること。** コンソールのプレイグラウンドはカスタムモデルをサポートしていません。プロビジョンドスループットを備えたカスタムモデルは、API を通じて呼び出してください。
 - **PoC のリポジトリに認証情報をコミットすること。** プロジェクトのディレクトリに、キーの直接記述や認証情報ファイルを置かないでください。開発にルートユーザーの認証情報を使ってはいけません。
 - **`AmazonBedrockFullAccess` と長期の IAM キーを残したままにすること。** `AmazonBedrockFullAccess` は範囲を絞ったポリシーに置き換え、一時的な IAM ユーザーのキーは `aws:CurrentTime` を使って期限を設定し、作業が終わったらテスト用の IAM ユーザーを削除してください。
 - **サードパーティモデルのマーケットプレイスのアクセス許可を省略すること。** プロバイダーのモデルをサブスクライブするプリンシパルには、`aws-marketplace:ViewSubscriptions`、`aws-marketplace:Subscribe`、`aws-marketplace:Unsubscribe` が必要です。
 - **WA Tool のレビューを一度きりのイベントとして扱うこと。** Generative AI Lens には継続的改善が含まれます。モデル、プロンプト、カスタマイズの必要性が変化するに応じて、ワークロードを再評価してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - コンソールのプレイグラウンドでは、プロンプトと推論パラメータを対話的にテストできるが、カスタムモデルにはプロビジョンドスループットを備えたプログラムによる API 呼び出しが必要であることを知っておく。
 - IAM ユーザーの長期アクセスキーより、一時的な認証情報（IAM ロールまたは IAM Identity Center）を優先する。アクセスキーが必要な場合は、`aws:CurrentTime` に対する `DateGreaterThan` で期限を強制する。
 - AWS WA Tool のレンズの仕組みを理解する。Well-Architected Framework Lens は自動的に適用される。Lens Catalog のレンズは AWS が管理する。カスタムレンズはユーザーが定義し、アカウント間で共有できる。一度に 5 つ追加でき、ワークロードごとに最大 20 個まで追加できる。
 - Generative AI Lens は、公開されている AWS Well-Architected カスタムレンズの GitHub リポジトリから AWS WA Tool にインポートされることを覚えておく。
+:::
 
 ## まとめ
 

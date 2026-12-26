@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An internal IT service desk runs a multi-step agent that looks up ticket history in a Knowledge Base and triggers remediation APIs through an action group. Users report that some requests take three times longer than normal or stall mid-workflow, yet the team sees no agent metrics in CloudWatch. In parallel, the same team runs nightly batch inference and model customization jobs, and their orchestration Lambda keeps hitting API rate limits because it polls `GetModelInvocationJob` every few seconds. You need to fix missing agent metrics, inspect step-by-step agent reasoning with traces, align observability for AgentCore workloads, and replace job polling with EventBridge.
+:::
 
 ## What you need to know
 
@@ -115,20 +115,70 @@ for event in response["completion"]:
 
 The trace output reveals that the agent calls the knowledge base twice before invoking the remediation action group, explaining why `TotalTime` exceeds `ModelLatency`. Finally, to eliminate the polling loop on nightly batch inference jobs, the team configures an EventBridge rule listening for Bedrock batch inference job state changes so downstream notifications fire automatically when a job finishes.
 
-## Common pitfalls
+:::predict An agent request has a long `TotalTime`, a much shorter `ModelLatency`, and its trace shows two knowledge base calls before an action group. Which part should the operator investigate first?
+Inspect the knowledge base calls and intervening orchestration steps in the trace. The gap between `TotalTime` and `ModelLatency` points to time outside model inference, and the recorded calls provide a concrete place to measure that delay.
+:::
 
+```oca-lab
+{
+  "id": "aip-c01-agent-trace-review-001",
+  "type": "branch",
+  "title": "Locate the delay in an agent request",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "CloudWatch shows a jump in TotalTime while ModelLatency is steady. What evidence should the operator collect before changing the model?",
+      "choices": [
+        {
+          "label": "Choose a faster model based on the total duration alone.",
+          "verdict": "avoid",
+          "outcome": "The delay may persist after the change.",
+          "explain": "The inference metric is steady. Total duration includes work performed outside the model."
+        },
+        {
+          "label": "Compare traces for slow and typical requests over the affected interval.",
+          "verdict": "best",
+          "outcome": "The team can time the operations surrounding inference.",
+          "explain": "The gap can include retrieval and action groups. Traces help isolate which step changed.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Slow traces spend most of their time waiting for the inventory action group. What check would narrow the cause?",
+      "choices": [
+        {
+          "label": "Match the affected action calls to inventory service logs and compare their durations with normal calls.",
+          "verdict": "best",
+          "outcome": "The dependency owner gets a specific interval and operation to inspect.",
+          "explain": "Matching the same requests distinguishes slow inventory processing from delays elsewhere in orchestration."
+        },
+        {
+          "label": "Increase the number of passages retrieved from the knowledge base.",
+          "verdict": "avoid",
+          "outcome": "The inventory wait remains untested.",
+          "explain": "Retrieval completed promptly in these traces. Fetching more passages changes an unrelated step."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Testing an agent draft without calling `PrepareAgent`.** Edits to instructions, action groups, or knowledge bases do not take effect in `TSTALIASID` until you prepare the agent and verify `preparedAt`.
 - **Trying to run `InvokeAgent` from the AWS CLI.** The AWS CLI does not support `InvokeAgent`; use an AWS SDK (such as `boto3`) or the Amazon Bedrock console test window.
 - **Omitting `cloudwatch:PutMetricData` on the agent service role.** Without that permission conditioned on `AWS/Bedrock/Agents`, agent runtime metrics fail to populate in CloudWatch.
 - **Overlooking `bedrock:InvokeModelWithResponseStream` when enabling streaming.** Agents created with streaming enabled require stream invocation permission on the agent execution role.
 - **Polling `GetModelInvocationJob` or `GetModelCustomizationJob` in tight loops.** Polling wastes compute and triggers API rate limits; use EventBridge state change rules instead.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know how to isolate agent bottlenecks by comparing `TotalTime` against `ModelLatency` and checking `TTFT` with streaming enabled in `AWS/Bedrock/Agents`.
 - Remember the `PrepareAgent` + `GetAgent` (`preparedAt`) + `InvokeAgent` (`TSTALIASID`, `enableTrace`, `returnControl`) workflow and the AWS CLI limitation.
 - Understand AgentCore Observability's three pillars: OTEL-compatible tracing, CloudWatch metrics/dashboards for agents/gateway/memory, and CloudTrail auditing for AgentCore Gateway and Agent Registry.
 - Know that EventBridge monitors Amazon Bedrock model customization jobs and batch inference jobs in near real time without `Get*` polling.
+:::
 
 ## Summary
 

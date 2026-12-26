@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An enterprise support application runs in production on `bedrock-runtime` with a Knowledge Base and Guardrails. Over the last week, users reported intermittent failures during morning peaks, finance flagged an unexpected jump in token consumption, and several new compliance PDFs failed to appear in search answers. The operations dashboard only graphs `Invocations` filtered by `ModelId` with a fixed threshold alarm, so it missed pre-validation errors, could not identify which IAM caller drove the token spike, and had no visibility into ingestion failures. You must design a monitoring architecture covering runtime metrics, model invocation logs, knowledge base vended logs, guardrail metrics, and anomaly detection.
+:::
 
 ## What you need to know
 
@@ -116,20 +116,24 @@ print(delivery_resp["delivery"]["id"])
 
 Once `APPLICATION_LOGS` flow into CloudWatch Logs, the engineer runs a Logs Insights query filtering `level = "ERROR" or level = "WARN"` and `event.status = "RESOURCE_IGNORED"` to read `status_reasons` for the skipped PDFs. Simultaneously, they enable model invocation logging to both CloudWatch Logs and an encrypted S3 bucket (so payloads over 100 KB still succeed), run a Logs Insights query grouping `input.inputTokenCount` by `identity.arn` to find the role behind the token surge, remove the `ModelId` filter on their error alarm so pre-routing failures are captured, and attach an anomaly detection alarm on `InputTokenCount` to catch future bursts dynamically.
 
-## Common pitfalls
+:::predict A CloudWatch error alarm filtered by `ModelId` stays quiet while callers report validation failures, and the metric has no `ModelId` dimension. What should the operator check first?
+Remove the `ModelId` filter from the error alarm and inspect the unfiltered error series. A request rejected before Bedrock resolves a target model can lack that dimension, so the filtered alarm can miss the failure even while the application sees errors.
+:::
 
+:::warning Common pitfalls
 - **Filtering error alarms exclusively by `ModelId`.** Requests that fail before Bedrock resolves the target model emit metrics without `ModelId`, causing dashboards to undercount client and validation errors.
 - **Treating `EstimatedTPMQuotaUsage` as exact quota capacity.** Throttling is driven by upfront reservation of input tokens plus `max_tokens`, so relying solely on the estimated usage metric can cause surprise `InvocationThrottles`.
 - **Sending large payloads or images to CloudWatch Logs without S3.** CloudWatch Logs only stores JSON bodies up to 100 KB inline; larger bodies and binary images require an S3 destination under the data prefix.
 - **Adding `ModelId + ContextWindow` to `ModelId` totals.** The `ContextWindow` (`1M`) series is a subset of `ModelId` rather than an extra count; adding them double-counts long-context usage.
 - **Attempting Knowledge Base log delivery on unsupported store types.** Vended `APPLICATION_LOGS` delivery is not supported for knowledge bases configured with a structured data store or a Kendra GenAI Index.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know which requests are counted in `Invocations`, `InvocationClientErrors`, and `InvocationThrottles`, and why `ModelId` filtering can hide early failures.
 - Remember the 100 KB inline JSON boundary for model invocation logging, why S3 is mandatory for larger payloads and binary images, and how `identity.arn` enables caller attribution even without `requestMetadata`.
 - Distinguish Knowledge Base vended logging (`APPLICATION_LOGS` via `PutDeliverySource`, `PutDeliveryDestination`, `CreateDelivery`) from model invocation logging (`PutModelInvocationLoggingConfiguration`).
 - Know the `AWS/Bedrock/Guardrails` dimensions (`GuardrailContentSource`, `GuardrailPolicyType`) and how CloudWatch anomaly detection adapts to seasonal GenAI traffic patterns.
+:::
 
 ## Summary
 

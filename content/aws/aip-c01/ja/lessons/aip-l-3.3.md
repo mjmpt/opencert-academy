@@ -1,14 +1,57 @@
 ---
 id: aip-l-3.3
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-3.3
 lang: ja
-title: "ガバナンスと監査: 呼び出しログ、CloudTrail、コンプライアンス、タグ付け、モデルカード"
-summary: "Bedrock のモデル呼び出しログ、CloudTrail の管理イベントとデータイベント、AWS Artifact のコンプライアンスレポート、リソースタグ付け、SageMaker Model Cards を使って、AWS 上で監査可能な生成 AI ガバナンス層を構築する方法を解説します。"
+title: 'ガバナンスと監査: 呼び出しログ、CloudTrail、コンプライアンス、タグ付け、モデルカード'
+summary: Bedrock のモデル呼び出しログ、CloudTrail の管理イベントとデータイベント、AWS Artifact のコンプライアンスレポート、リソースタグ付け、SageMaker Model Cards を使って、AWS 上で監査可能な生成 AI ガバナンス層を構築する方法を解説します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html
+  title: Monitor model invocation using CloudWatch Logs and Amazon S3
+  checked: 2026-12-06
+  expect:
+  - model invocation logging
+  - CloudWatch Logs destinations
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html
+  title: Monitor Amazon Bedrock API calls using CloudTrail
+  checked: 2026-12-06
+  expect:
+  - management events
+  - stream-completion event
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/compliance-validation.html
+  title: Compliance validation for Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - AWS Artifact
+  - regulated workloads
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/tagging.html
+  title: Tagging Amazon Bedrock resources
+  checked: 2026-12-06
+  expect:
+  - cost allocation tags
+  - TagResource request
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html
+  title: Amazon SageMaker Model Cards
+  checked: 2026-12-06
+  expect:
+  - Model Registry
+  - risk rating
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある企業のヘルスケア分析部門が AWS 上で生成 AI ポータルを公開する前に、社内監査部門と FinOps チームが 4 つのガバナンス要件を提示しました。第一に、コンプライアンス部門は、監査と Athena によるクエリのために、`bedrock-runtime` 上のすべてのプロンプト、モデル出力、呼び出し元の ID、トークン数の完全な記録を保持する必要があります。第二に、セキュリティオペレーションは、コントロールプレーンの変更、ナレッジベースとガードレールのデータプレーン呼び出し、そしてトークン計測イベントを二重に数えずに正確なストリーミング呼び出し数を追跡する、API レベルの監査証跡を必要としています。第三に、外部監査人が Amazon Bedrock に関するサードパーティの SOC および ISO コンプライアンスレポートを要求しています。第四に、FinOps はエージェントとプロジェクトを横断したコスト配分タグを必要とし、モデルリスク管理は、カスタムモデルの想定用途、リスク評価、評価結果について標準化されたドキュメントを必要としています。
+:::
 
 ## 押さえておくべきこと
 
@@ -107,21 +150,25 @@ print(current_tags["tags"])
 
 `PutModelInvocationLoggingConfiguration` によって暗号化された S3 バケットに gzip 圧縮ログを配信する設定と組み合わせると、監査人はエンドツーエンドの可視性を得られます。CloudTrail は誰が `RetrieveAndGenerate` と `ApplyGuardrail` を呼び出したかを証明し、呼び出しログは `identity.arn` ごとに正確なテキストとトークン数を保持し、タグは部門ごとに支出を割り当て、Model Cards は承認されたリスク評価を文書化します。
 
-## よくある落とし穴
+:::predict 証拠: finance 部門は Bedrock の支出を部門別に集計できず、監査担当者は retrieval 応答と呼び出し元を結び付けられません。チームはどの記録を整備すべきですか。
+department cost allocation タグを必須にし、billing レポートで有効化します。また、該当する retrieval とガードレール API call の CloudTrail record を保持し、監査利用のアクセスを制御します。タグは費用の分類に役立ち、CloudTrail は呼び出し元とアクションの証跡になります。
+:::
 
+:::warning よくある落とし穴
 - **CloudTrail でストリーミング呼び出しを二重計上すること**: `AwsApiCall` と `AwsServiceEvent` のストリーム完了イベントの両方を数えると、報告される呼び出し量が 2 倍になります。呼び出し回数と認可の確認には、必ず `eventType = "AwsApiCall"` でフィルタリングしてください。
 - **呼び出しログが `bedrock-mantle` やリージョンをまたぐバケットを記録すると期待すること**: モデル呼び出しログは `bedrock-runtime` の呼び出しのみを記録し、CloudWatch のロググループまたは S3 バケットが完全に同じアカウントと同じリージョンにあることを必要とします。
 - **呼び出しログのバケットで S3 ACL を有効のままにすること**: `bedrock.amazonaws.com` に `s3:PutObject` を付与するバケットポリシーは、バケット ACL を無効にしない限り有効になりません。
 - **`InvokeAgent` や `Retrieve` がデフォルトで CloudTrail に表示されると想定すること**: `InvokeModel` や `Converse` と異なり、エージェント、フロー、プロンプト、ガードレール、ナレッジベースのランタイム操作はデータイベントであり、明示的な高度なイベントセレクターが必要です。
 - **CloudTrail の `assessments` 配列の位置を特定のガードレールに対応付けること**: 複数のガードレールが適用される場合、CloudTrail は評価の順序を保証せず、評価ごとのガードレール ID も含みません。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - **モデル呼び出しログ**が記録する内容（`bedrock-runtime` 上の `Converse`、`ConverseStream`、`InvokeModel`、`InvokeModelWithResponseStream`）、100 KB のインライン JSON のしきい値（これを超える JSON やバイナリは S3 に保存されます）、そして自動的に設定される `identity.arn` と呼び出し側が指定する `requestMetadata` の違いを把握してください。
 - **CloudTrail** のイベント分類を把握してください。`InvokeModel` と `Converse` は管理イベント（デフォルトで記録）であり、`InvokeAgent`、`Retrieve`、`RetrieveAndGenerate`、`InvokeFlow`、`RenderPrompt`、`ApplyGuardrail` は、高度なイベントセレクターを必要とするデータイベントです。
 - **ストリーム完了の `AwsServiceEvent`** のパターン（`serviceEventDetails.parentRequestId`、`AdditionalEventData` のトークン数、`AwsApiCall` によるフィルタリング）を把握してください。
 - サードパーティの監査レポートについては **AWS Artifact** と **AWS Services in Scope by Compliance Program** を把握してください。
 - **SageMaker Model Cards** のスキーマのセクション、`risk_rating` の値（`Unknown`、`Low`、`Medium`、`High`）、内容編集時の不変のバージョン管理、そして Model Registry との統合を把握してください。
+:::
 
 ## まとめ
 

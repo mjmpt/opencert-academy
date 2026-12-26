@@ -1,14 +1,57 @@
 ---
 id: aip-l-3.2
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-3.2
 lang: zh-hans
-title: "Amazon Bedrock 中的数据安全：隔离、加密、VPC 与 IAM"
-summary: "Amazon Bedrock 如何借助模型部署账户、AWS KMS 加密、Amazon VPC 与 AWS PrivateLink 端点以及最小权限 IAM 策略来保护客户数据。"
+title: Amazon Bedrock 中的数据安全：隔离、加密、VPC 与 IAM
+summary: Amazon Bedrock 如何借助模型部署账户、AWS KMS 加密、Amazon VPC 与 AWS PrivateLink 端点以及最小权限 IAM 策略来保护客户数据。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html
+  title: Data protection
+  checked: 2026-12-06
+  expect:
+  - Model Deployment Account
+  - recommend TLS 1.3
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/data-encryption.html
+  title: Data encryption
+  checked: 2026-12-06
+  expect:
+  - customModelKmsKeyId field
+  - customerEncryptionKeyArn field
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/usingVPC.html
+  title: Protect your data using Amazon VPC and AWS PrivateLink
+  checked: 2026-12-06
+  expect:
+  - VPC Flow Logs
+  - default DNS settings
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html
+  title: Use interface VPC endpoints (AWS PrivateLink) to create a private connection between your VPC and Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - Enable Private DNS Name
+  - VPC endpoint policy
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam_id-based-policy-examples.html
+  title: Identity-based policy examples for Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - least-privilege permissions
+  - IAM Access Analyzer
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一个医疗科技团队正在将临床病历摘要服务从概念验证推进到 Amazon Bedrock 上的生产环境。在架构安全评审中，浮现出三项强制性控制要求。第一，法律顾问要求提供书面保证：第三方基础模型提供商无法读取患者的提示词、补全内容或 Bedrock 日志，并且传输过程中使用经 FIPS 140-3 验证的加密技术。第二，安全工程团队要求，对于自定义模型、代理、知识库摄取和评估作业，必须使用客户托管的 AWS KMS 密钥进行静态加密，并且私有应用子网零互联网出站流量。第三，IAM 审计发现，应用程序的 Lambda 执行角色附加了 `AmazonBedrockFullAccess` 托管策略，而不是一个仅限于已批准预置模型的限定范围策略。
+:::
 
 ## 核心知识
 
@@ -117,21 +160,25 @@ response = client.converse(
 
 请注意两项控制如何相互补充：VPC 端点确保网络数据包永远不会经过公共互联网，而 IAM 策略则确保即使应用程序代码传入了不同的 `modelId`，Bedrock 也会拒绝对任何未经批准的基础模型的访问。
 
-## 常见误区
+:::predict 证据：私有应用必须通过 VPC 端点访问 Bedrock，但应用变更仍可能提供未经批准的模型 ID。哪两种控件可以分别处理这两种风险？
+使用 VPC 端点保持服务路径私有，然后应用 IAM 条件以限制允许的模型资源。验证这两种控件：确认请求通过该端点，并确认对未经批准模型的请求会被拒绝。网络路由和授权负责请求中的不同环节。
+:::
 
+:::warning 常见误区
 - **将 PII 或凭据放入资源标签或 `Name` 字段**：标签和自由格式 `Name` 字段中的值可能会传播到账单和诊断日志中，从而泄露敏感的客户数据。
 - **在使用 Agents 或控制平面 API 时只创建 `bedrock-runtime` VPC 端点**：每个 API 层面都使用独立的接口端点（`bedrock`、`bedrock-runtime`、`bedrock-mantle`、`bedrock-agent`、`bedrock-agent-runtime`），因此缺少端点会导致私有子网超时。
 - **禁用私有 DNS 时忘记设置 `endpoint_url`**：如果 VPC 端点上未启用私有 DNS，则除非显式设置了 `endpoint_url`，否则标准的区域主机名会尝试公共 DNS 解析，并在隔离子网中失败。
 - **只拒绝 `InvokeModel` 而未意识到 `Converse` 的行为或遗漏批量作业**：拒绝 `InvokeModel` 虽然会阻止 `Converse` 和 `StartAsyncInvoke`，但仍应包含 `bedrock:CreateModelInvocationJob`（并为清晰起见包含 `bedrock:Converse`/`ConverseStream`），以关闭批量推理路径。
 - **将仅限 API 的最小策略附加给控制台用户**：使用 Bedrock 控制台或 Playground 的开发人员需要读取/列出以及 Marketplace 订阅权限（`aws:CalledViaLast`）；否则控制台页面将无法加载。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 理解**模型部署账户**：由 Amazon Bedrock 团队按区域和模型提供商拥有的隔离账户，可防止模型提供商访问提示词、补全内容或日志。
 - 了解哪个 **AWS KMS 参数**属于哪个 API（`CreateModelCustomizationJob` 上的 `customModelKmsKeyId`，`CreateAgent` 上的 `customerEncryptionKeyArn`，`CreateDataSource`/`UpdateDataSource` 上的 `kmsKeyArn`，`CreateEvaluationJob` 上的 `customerEncryptionKeyId`），以及 S3 SSE-KMS 和 Secrets Manager。
 - 区分 **PrivateLink 接口 VPC 端点**（无需互联网网关或 NAT 即可实现私有连接，FIPS 变体 `bedrock-fips` 和 `bedrock-runtime-fips`，私有 DNS 与 `endpoint_url` 的区别）与 **VPC 端点策略**（在端点边界处进行基于资源的访问控制）。
 - 掌握**最小权限 IAM** 模式：将 `Resource` 限制为特定的模型或 `provisioned-model` ARN，对未经批准的模型使用显式 `Deny` 语句，并使用 **IAM Access Analyzer** 验证策略。
 - 牢记传输标准：**要求 TLS 1.2，推荐 TLS 1.3**，并且对于受监管的 CLI/API 流量使用 FIPS 140-3 端点。
+:::
 
 ## 总结
 

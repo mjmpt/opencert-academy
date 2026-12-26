@@ -42,9 +42,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An enterprise architecture review covers a new company-wide Q&A assistant. Engineering teams hold policy PDFs in Amazon S3, customer metrics in a relational data warehouse, an existing Amazon Aurora PostgreSQL cluster, a mature Amazon Kendra search deployment, and thousands of incident post-mortems full of cross-referenced service names and root causes. Rather than forcing every dataset into one generic vector index, you need to pick the right Amazon Bedrock Knowledge Bases architecture and configure each backend cleanly.
+:::
 
 ## What you need to know
 
@@ -130,20 +130,28 @@ Using `vector(1024)` matches Amazon Titan Text Embeddings V2's default dimension
 | Amazon Kendra GenAI index | Reusing existing Kendra enterprise search investments | Connects Bedrock directly to existing Kendra index | No document re-ingestion required |
 | Neptune Analytics (GraphRAG) | Multi-hop reasoning across linked documents | Vector search followed by graph relationship traversal | S3 only, no autoscaling, delete KB before deleting graph |
 
-## Common pitfalls
+:::predict Staff search finds current policy passages, but a user without access to a restricted HR document can retrieve its matching chunk. Is semantic relevance sufficient to return it?
+No. Retrieval must respect the user authorization and configured data boundaries. Correct the access and filtering design, then verify both permitted and restricted queries before relying on the Knowledge Base response.
+:::
 
+Begin backend selection with access patterns and operational ownership. A vector store supports semantic retrieval through embeddings, but the application still needs appropriate document access, metadata filters, and a plan for updates. A relational store may suit structured records and queries that preserve explicit relationships. Enterprise search can be a better fit when existing search capabilities and indexed content meet the need. A graph store represents connected entities and relationships when those links are central to a question. The Knowledge Base configuration should follow the data and query requirements rather than a preference for a particular storage product.
+
+Make the decision with a representative query set. Include questions that need a close passage match, questions that need structured constraints, and questions that need relationships across records. Review retrieved sources for relevance and confirm that permissions and metadata filters exclude material the requester should not see. Track ingestion freshness and retrieval quality separately: a healthy vector index can still contain stale documents, while current documents can still be split or indexed in ways that make useful passages hard to retrieve. Record the criteria and operational owner for the selected backend.
+
+:::warning Common pitfalls
 - **Omitting `size` in OpenSearch `knn` queries.** Without `size`, OpenSearch returns `k` neighbors per shard and segment rather than `k` total results.
 - **Oversizing k-NN graphs relative to OpenSearch node RAM.** Exceeding half of the non-heap memory (8 GiB on a 32 GiB node) trips performance degradation or the `knn.memory.circuit_breaker.limit`.
 - **Forgetting RDS Data API or `custom_metadata` on Aurora PostgreSQL.** Bedrock requires RDS Data API and Secrets Manager credentials, and omitting `custom_metadata jsonb` forces you to add individual columns for every metadata attribute before ingestion.
 - **Deleting a Neptune Analytics graph before deleting its Knowledge Base.** Deleting the Knowledge Base does not remove the underlying graph, and deleting the graph first can fail unless the data source deletion policy is set to `RETAIN`.
 - **Expecting parent chunks when combining hierarchical chunking with GraphRAG.** GraphRAG returns specific child chunks rather than replacing them with parent chunks.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish Managed Knowledge Base capabilities (third-party connectors, ACL permissions, Smart Parsing, Agentic Retrieval, AgentCore Gateway/Observability) from customer-managed vector stores.
 - Know Aurora PostgreSQL prerequisites (`pgvector` 0.5.0+, RDS Data API, Secrets Manager, `bedrock_integration.bedrock_kb` schema, HNSW `vector_cosine_ops` and GIN indexes).
 - Know OpenSearch k-NN sizing (`KNNGraphMemoryUsage`, Java heap cap at 32 GiB, 50% of remaining RAM for graphs) and query rules (`size` with `k`, `post_filter` behavior).
 - Match special backends to requirements: `GenerateQuery` for structured SQL tables, Kendra GenAI index for existing Kendra reuse, and Neptune Analytics GraphRAG for multi-hop cross-document relationships.
+:::
 
 ## Summary
 

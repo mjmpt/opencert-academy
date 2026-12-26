@@ -1,14 +1,52 @@
 ---
 id: aip-l-2.2b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-2.2
 lang: ko
-title: "배치, 서버리스, 비동기 추론 패턴"
-summary: "페이로드 크기, 지연 시간 허용 범위, 트래픽 패턴에 따라 Amazon Bedrock 배치 추론, Amazon SageMaker Serverless Inference, SageMaker Asynchronous Inference 중에서 선택하는 방법을 설명합니다."
+title: 배치, 서버리스, 비동기 추론 패턴
+summary: 페이로드 크기, 지연 시간 허용 범위, 트래픽 패턴에 따라 Amazon Bedrock 배치 추론, Amazon SageMaker Serverless Inference, SageMaker Asynchronous Inference 중에서 선택하는
+  방법을 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html
+  title: Process multiple prompts with batch inference
+  checked: 2026-12-06
+  expect:
+  - generate responses asynchronously
+  - Amazon S3 bucket
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html
+  title: Deploy models with Amazon SageMaker Serverless Inference
+  checked: 2026-12-06
+  expect:
+  - Serverless Inference
+  - Provisioned Concurrency
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html
+  title: Asynchronous inference
+  checked: 2026-12-06
+  expect:
+  - Asynchronous inference
+  - AsyncInferenceConfig object
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-eventbridge.html
+  title: Monitor Amazon Bedrock job state changes using Amazon EventBridge
+  checked: 2026-12-06
+  expect:
+  - GetModelInvocationJob
+  - Batch inference jobs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 법률 분석 팀은 매주 대화형이 아닌 워크로드 세 가지를 실행합니다. 첫째는 파운데이션 모델을 사용해 150만 개의 계약 조항을 밤새 추출하는 작업입니다. 둘째는 짧은 폭주 사이사이에 몇 시간씩 유휴 상태로 있는 사용자 지정 PyTorch 문서 분류기 컨테이너입니다. 셋째는 450MB PDF 묶음을 받아 작업당 최대 25분이 걸리는 멀티모달 문서 파서입니다. 실시간 인스턴스를 24시간 돌리면 유휴 시간에 돈이 낭비되고, 동기식 API 게이트웨이는 25분짜리 작업에서 시간 초과가 납니다. 여러분은 Amazon Bedrock 배치 추론, Amazon SageMaker Serverless Inference, Amazon SageMaker Asynchronous Inference 중에서 골라야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -82,19 +120,23 @@ Amazon Bedrock에서 밤새 실행하는 계약 추출 배치 작업의 경우, 
 | SageMaker Serverless Inference | 동기 요청; RAM 최대 6144MB | 0까지 축소; `OverheadLatency`로 측정되는 콜드 스타트(Provisioned Concurrency 제외) | CPU 전용 관리형 컨테이너(이미지 최대 10GB) | GPU 불가, VPC 구성 불가, 프라이빗 레지스트리 불가, 실시간으로 되돌리기 불가 |
 | SageMaker Asynchronous Inference | S3 페이로드 최대 1GB; 실행 시간 최대 1시간 | 큐에 쌓인 요청; 인스턴스 수를 0까지 자동 확장 가능 | 완전한 SageMaker 인스턴스(CPU 또는 GPU) | `AsyncInferenceConfig`를 설정하면 엔드포인트가 `InvokeEndpointAsync`만 받음 |
 
-## 흔한 실수
+:::predict 보험금 청구팀은 매일 저녁 대용량 archive를 제출하고 분석가는 다음 날 아침까지 결과가 필요합니다. 별도의 고객 채팅 기능은 각 대화 중 응답해야 합니다. 각 워크로드에 어떤 추론 방식을 적용해야 합니까?
+완료 기한을 맞출 수 있는 대기 archive에는 배치 추론을 사용하고, 채팅에는 동기식 real-time 경로를 사용합니다. 대화형 요청의 응답이 늦어져도 되고 대기열 응답을 허용한다면 페이로드 및 latency 요구를 기준으로 asynchronous 추론도 평가합니다. 하나의 엔드포인트를 선호할지 여부가 아니라 워크로드 일정과 응답 약정에 따라 선택합니다.
+:::
 
+:::warning 흔한 실수
 - **Bedrock 배치 추론에서 `toolConfig`가 있는 `Converse` 형식을 쓰는 것.** `Converse` 배치 모드에서는 `toolConfig`가 포함된 레코드가 400 오류로 실패합니다. 배치 작업에 도구 정의가 필요하면 `InvokeModel` 호출 유형으로 바꾸세요.
 - **SageMaker 실시간 엔드포인트를 서버리스로 전환하려고 하는 것.** 인스턴스 기반 실시간 엔드포인트를 서버리스로 업데이트하면 `ValidationError`가 발생하며, 서버리스를 실시간으로 바꾸는 것은 단방향입니다.
 - **Serverless Inference에 GPU 또는 VPC 격리 모델을 배포하는 것.** Serverless Inference에서는 GPU와 VPC 구성이 모두 제외됩니다. 대신 실시간 또는 비동기 엔드포인트를 사용하세요.
 - **서버리스 컨테이너 안에서 워커를 여러 개 띄우는 것.** 실시간 컨테이너와 달리 서버리스 컨테이너는 RAM 6GB 한도를 지키기 위해 워커를 하나만 실행하고 모델 사본을 하나만 로드해야 합니다.
 - **배치 완료를 확인하려고 `GetModelInvocationJob`을 계속 폴링하는 것.** 잦은 폴링은 컴퓨팅을 소모하고 API 스로틀링 위험을 높입니다. 다음 단계는 Amazon EventBridge 이벤트로 트리거하세요.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - Bedrock 배치 추론은 Amazon S3에서 읽고 S3에 쓰며, `Converse` 작업에서 `toolConfig`를 거부하여 대신 `InvokeModel`을 요구하고, 프로비저닝된 모델에서는 실행되지 않으며, 상태 변경을 위해 EventBridge와 통합된다는 점을 알아 두세요.
 - SageMaker Serverless Inference의 제한(RAM 1024~6144MB, 임시 스토리지 5GB, 컨테이너 최대 10GB, 엔드포인트당 최대 동시성 200, 리전 계정 동시성 500 또는 1,000, `OverheadLatency`, Provisioned Concurrency, GPU와 VPC 같은 제외 기능)을 알아 두세요.
 - SageMaker Asynchronous Inference의 사양(S3를 통한 최대 1GB 페이로드, 최대 1시간 처리 시간, `CreateEndpointConfig`의 `AsyncInferenceConfig`, `InvokeEndpointAsync`, SNS 알림, 0까지 자동 확장)을 알아 두세요.
+:::
 
 ## 요약
 

@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A wealth management firm wants an internal assistant that summarizes client portfolios, answers policy questions from compliance manuals, and triggers portfolio rebalancing workflows. The architecture team initially proposed hosting open-weight models on virtual machines and writing custom inference servers. During a design review, you need to map these business requirements to a managed AWS architecture, decide where direct foundation model calls are enough versus where retrieval or orchestration is required, and align the design with AWS Well-Architected guidance.
+:::
 
 ## What you need to know
 
@@ -112,20 +112,28 @@ print(response["output"]["message"]["content"][0]["text"])
 
 Using `converse` instead of `invoke_model` keeps the message structure uniform if you later swap providers, while leaving room to layer RAG context into the `content` block or move to an agent when multi-step actions are needed.
 
-## Common pitfalls
+:::predict A portfolio summary can use supplied account data, while policy answers require current manuals. Which paths should use retrieval and which can use direct inference?
+Use direct inference to summarize the account data included in the request. Use RAG for policy questions so retrieved manual passages ground the answer. Keep any rebalancing action behind an authorized workflow, since generating text does not itself establish approval to change holdings.
+:::
 
+The portfolio assistant has three distinct jobs. Policy answers need current compliance text, portfolio summaries need supplied account data, and rebalancing changes affect customer holdings. A direct model request can summarize data included in its prompt, but it does not supply missing manuals or safely decide when to change a portfolio. Put a Knowledge Base retrieval step in the policy path, and keep the rebalancing workflow behind an explicitly authorized application action with validation and an auditable approval boundary. An agent is useful only where the request truly needs multi-step coordination.
+
+During architecture review, write down the input, source of truth, output, and consequence for each job. Then measure response quality and latency with representative, approved examples. If retrieved passages are absent or stale, the answer path should expose that limitation instead of presenting a confident policy claim. If a model evaluation shows the simpler pattern meets the target, avoid adding orchestration. Reserve a model only after measured traffic justifies the capacity commitment. This ties the selected Bedrock pattern to business need, operational ownership, reliability, and cost.
+
+:::warning Common pitfalls
 - **Using an agent for single-turn tasks.** Cyclical orchestration adds latency and token cost when a direct `converse` call or RAG query solves the problem.
 - **Training a custom model before trying RAG.** Fine-tuning adjusts model parameters for task behavior, not fast-changing facts. Use RAG when policies or catalogs change often.
 - **Ignoring excessive agency in agents.** Giving an agent unrestricted write access to enterprise APIs violates the Security pillar. Scope actions and validate inputs.
 - **Self-hosting base models unnecessarily.** Running custom GPU servers for commodity FM inference increases Operational excellence and Sustainability overhead compared to Amazon Bedrock.
 - **Purchasing Provisioned Throughput during early prototyping.** Lock in Provisioned Throughput only after model evaluation and traffic sizing confirm your chosen model and token rate.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish base models, RAG (query, augment prompt, generate), orchestration, agents, and model customization (fine-tuning with labeled data and hyperparameters).
 - Know that `bedrock-runtime` is recommended for new applications and supports `Converse`, `InvokeModel`, Anthropic `Messages`, and OpenAI `Responses` and `Chat Completions` APIs.
 - Map Generative AI Lens pillars to design goals: Security (excessive agency, harmful outputs, prompt security), Reliability (graceful failure, artifact versioning, distributed inference), and Sustainability (serverless architectures, model efficiency).
 - Recognize the shared responsibility model across model producers, providers, and consumers when scoping responsible AI controls.
+:::
 
 ## Summary
 

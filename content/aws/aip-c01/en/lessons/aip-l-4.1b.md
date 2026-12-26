@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An enterprise platform group hosts shared generative AI services on Amazon Bedrock for finance, legal, and customer support teams. Finance complains that monthly Bedrock invoices show one undifferentiated total, making chargeback impossible. Meanwhile, teams inconsistently tag requests, one developer accidentally placed customer email addresses in session tags, and the platform architect needs to decide when to reserve fixed capacity with Provisioned Throughput or Reserved service tier versus routing background jobs to Flex tier. You must implement accurate cost allocation, centralized tagging governance, and workload-aligned capacity tiers.
+:::
 
 ## What you need to know
 
@@ -138,20 +138,24 @@ The application inference profile delivers daily billed dollars per team to Cost
 | Reserved tier (`reserved`) | Monthly per 1K TPM, 1 or 3 months | Separate reservation; overflows to Standard | Mission-critical apps needing 99.5% uptime target |
 | Provisioned Throughput | Hourly per Model Unit, none / 1 / 6 months | Dedicated fixed MU capacity | Sustained high-utilization traffic or custom models |
 
-## Common pitfalls
+:::predict A team’s monthly report shows a sudden cost increase after enabling a cost allocation tag, but the tag was activated yesterday and the report covers the prior month. Should the team expect the tag to reclassify those earlier charges?
+No. Tag activation is not retroactive and can take up to 24 hours to appear in Cost Explorer and CUR. Keep the prior period intact, verify the tag is active, and assess tagged usage after the reporting delay before drawing a cost conclusion.
+:::
 
+:::warning Common pitfalls
 - **Passing an application inference profile ARN to `Responses` or `Chat Completions`.** Both APIs reject AIPs with HTTP 400 on either endpoint; use Projects on `bedrock-mantle` or IAM principal attribution instead.
 - **Waiting for historical costs to show up after activating cost allocation tags.** Tag activation is never retroactive and takes up to 24 hours to surface in Cost Explorer and CUR.
 - **Putting user emails or high-cardinality trace IDs into resource or session tags.** Email addresses leak PII into CUR 2.0 and invocation logs, and high-cardinality tags degrade billing analytics; use hashed IDs and keep trace IDs in `requestMetadata`.
 - **Under-sizing Reserved tier TPM when prompt caching is enabled.** Because token quota burn includes both `InputTokenCount` and `CacheWriteInputTokens`, you must sum both CloudWatch metrics before sizing a reservation.
 - **Assuming Provisioned Throughput works with cross-Region inference profiles.** Inference profiles do not support Provisioned Throughput, and Provisioned Throughput continues billing hourly until explicitly deleted.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish application inference profiles (model-specific cost allocation tags for `InvokeModel` and `Converse`, daily CUR/Cost Explorer dollar grain) from `requestMetadata` (per-call token grain in invocation logs, 16-key limit).
 - Know gateway attribution best practices: enforce tags in a shared wrapper blocked behind SCP/IAM controls, and cache STS assumed-role credentials per user to avoid STS throttling.
 - Compare Provisioned Throughput (hourly MU billing, no/1/6-month commitments, mandatory for custom models) with Reserved service tier (monthly TPM billing, 100K input / 10K output minimum, 1/3-month commitments, automatic overflow to Standard).
 - Understand `service_tier` options (`reserved`, `priority`, `default`, `flex`) and how `ResolvedServiceTier` in CloudWatch tracks actual execution tier.
+:::
 
 ## Summary
 

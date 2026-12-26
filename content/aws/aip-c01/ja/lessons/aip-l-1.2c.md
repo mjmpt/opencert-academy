@@ -1,14 +1,57 @@
 ---
 id: aip-l-1.2c
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-1.2
 lang: ja
-title: "基盤モデルのカスタマイズとライフサイクルの管理"
-summary: "ファインチューニング、強化ファインチューニング、モデル蒸留、カスタムモデルのインポート、SageMaker JumpStart のファインチューニング、Model Registry によるバージョン管理とデプロイの中から選択します。"
+title: 基盤モデルのカスタマイズとライフサイクルの管理
+summary: ファインチューニング、強化ファインチューニング、モデル蒸留、カスタムモデルのインポート、SageMaker JumpStart のファインチューニング、Model Registry によるバージョン管理とデプロイの中から選択します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html
+  title: Customize your model to improve its performance for your use case
+  checked: 2026-12-06
+  expect:
+  - Supervised fine-tuning
+  - Reinforcement fine-tuning
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-distillation.html
+  title: Customize a model with distillation in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - synthetic data
+  - requestMetadata
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/import-pre-trained-model.html
+  title: Import a pre-trained model into Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - custom model import jobs
+  - proprietary model weights
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html
+  title: Model Registration Deployment with Model Registry
+  checked: 2026-12-06
+  expect:
+  - Model Registry
+  - approval status
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-fine-tune.html
+  title: Fine-Tune a Model
+  checked: 2026-12-06
+  expect:
+  - transfer learning
+  - model.tar.gz
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある医療ソフトウェアプロバイダーは、臨床の退院サマリーを厳密な施設の JSON スキーマに整形する抽出モデルを必要としています。大規模なフラッグシップモデルへのプロンプトで高い精度は得られますが、トークンごとの推論コストと応答レイテンシーが本番の予算を超えています。一方、別のチームは Amazon SageMaker AI で独自のオープンウェイトモデルをすでにトレーニングしており、モデルを本番に入れる前に、統一された推論、厳格なバージョンの系譜、正式なデプロイ承認を求めています。チームごとに適切なカスタマイズ手法を選び、バージョン管理されたライフサイクルのガバナンスを確立する必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -85,20 +128,28 @@ print(response["output"]["message"]["content"][0]["text"])
 
 一方、データサイエンスチームは、SageMaker パイプラインからファインチューニングされた JumpStart の `model.tar.gz` アーティファクトを、SageMaker Model Registry の Model Group に登録します。レビューアは、添付されたトレーニングメトリクスと Model Card を確認し、モデルバージョンの承認ステータスを更新します。すると CI/CD パイプラインが、承認されたバージョンをステージングから本番へ昇格させます。あるいは、オープンウェイトや Nova のカスタマイズを Amazon Bedrock にインポートして、統一された呼び出しを行います。
 
-## よくある落とし穴
+:::predict サポートチームは、現在のモデルが予算を超えているため、より小さなモデルを使いたいと考えています。候補モデルの蒸留は完了しましたが、保留評価セットでは必須項目の見落としが増えました。現在のモデルと置き換えるべきですか？
+いいえ。コスト目標を理由に回答の契約条件を無視してはいけません。失敗を調査し、候補モデルまたは学習例を修正して、デプロイ前に保留評価セットの要件に対する評価をやり直す間は、現在のモデルを使い続けます。
+:::
 
+カスタマイズは、測定で明らかになった不足に応じて選びます。プロンプトと検索で必要なコンテキストと形式を提供できるなら、効果が実証されていない追加学習は作業を増やすだけです。教師ありファインチューニングは、ラベル付きの例で繰り返し使える回答パターンを学習させる場合に適しています。強化ファインチューニングは、定義済みの基準に照らして出力を評価できる学習信号がある用途に向いています。蒸留では、大きなモデルの挙動を生成した学習例で小さなモデルに移せますが、チームはそれらの例をレビューし、学習後のモデルを評価する必要があります。カスタムモデルのインポートとSageMaker JumpStartでは制御方法が異なるため、選択前にホスティングとライフサイクルの責任を比較します。
+
+候補ごとにデータセットの出所と評価の根拠を保管します。学習例と、動作確認に使う保留ケースを分け、カスタマイズを正当化した具体的なタスクで失敗がないか調べます。学習ジョブの成功が示すのは、ジョブが完了したことだけです。そのモデルがアプリケーションに適しているとは限りません。Model Registryで候補の版を管理し、デプロイは意図的にレビュー可能な手順として行います。リリース後は、評価時に使った品質指標と運用シグナルを継続して監視します。性能が許容範囲を下回った場合は、最新版が自動的に優れていると見なさず、記録されたロールバックまたは再学習の手順を使います。
+
+:::warning よくある落とし穴
 - **一致しない呼び出しログから蒸留すること。** 呼び出しログのプロンプトと応答のペアを再利用する場合、蒸留ジョブに設定された教師モデルがログに記録されたモデルと一致している必要があります。一致しないと、ログは無視されます。
 - **蒸留でのデータ合成の料金を見落とすこと。** Bedrock のデータ合成を有効にすると、データセットが最大 15,000 組まで拡張され、教師モデルのオンデマンド推論料金でアカウントに課金されます。
 - **SageMaker JumpStart のトレーニングデータを別のリージョンに置くこと。** クロスリージョンのリクエストはサポートされていないため、S3 のトレーニングバケットは SageMaker 環境と同じ AWS リージョンに存在する必要があります。
 - **マルチ GPU インスタンス間でバッチサイズを拡大するのを忘れること。** `p3.8xlarge`（GPU 4 基）などのマルチ GPU インスタンスでは、合計のバッチサイズを GPU に分割するか、GPU あたりのバッチサイズに GPU 数を掛けてください。
 - **Nova とオープンソースモデルで誤った Bedrock のインポートワークフローを使うこと。** オープンソースの重み（Llama、Mistral AI）はカスタムモデルのインポートジョブを使いますが、SageMaker でトレーニングされた Amazon Nova モデルは、専用の SageMaker トレーニングレシピと Bedrock のカスタムモデル作成が必要です。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Bedrock のカスタマイズ方法を要件に対応付ける。教師ありファインチューニング（ラベル付きのペア）、強化ファインチューニング（Lambda の報酬関数）、モデル蒸留（`.jsonl` プロンプトまたは `requestMetadata` でフィルタリングされた呼び出しログによる、教師から生徒への圧縮）。
 - Bedrock の 2 つのインポート経路を知る。オープンソースの FM にはカスタムモデルのインポートジョブ、ファインチューニングされた Amazon Nova モデルには専用の SageMaker AI のレシピを使ったカスタムモデル作成。
 - SageMaker JumpStart のファインチューニングの要件を覚えておく。`fine-tunable: Yes`、同じリージョンの S3 バケット、`data.csv` と `.jpg` のサブディレクトリ、`Epochs`、`Learning rate`、`Batch size`、`model.tar.gz` の出力。
 - SageMaker Model Registry の概念を理解する。Model Package Group、モデルバージョン、Collections、Model Cards、系譜、ステージング構成、承認ステータス、CI/CD の自動化。
+:::
 
 ## まとめ
 

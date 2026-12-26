@@ -1,14 +1,57 @@
 ---
 id: aip-l-2.5b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-2.5
 lang: ja
-title: "Bedrock の開発者ツール：Q Developer、API キー、CloudFormation、プレイグラウンド"
-summary: "Amazon Q Developer、Bedrock のプレイグラウンド、AWS SDK、短期と長期の API キー、再現可能な Bedrock のデプロイのための CloudFormation テンプレートの使い方を解説します。"
+title: Bedrock の開発者ツール：Q Developer、API キー、CloudFormation、プレイグラウンド
+summary: Amazon Q Developer、Bedrock のプレイグラウンド、AWS SDK、短期と長期の API キー、再現可能な Bedrock のデプロイのための CloudFormation テンプレートの使い方を解説します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/what-is.html
+  title: What is Amazon Q Developer?
+  checked: 2026-12-06
+  expect:
+  - inline code completions
+  - AWS Builder ID
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/creating-resources-with-cloudformation.html
+  title: Create Amazon Bedrock resources with AWS CloudFormation
+  checked: 2026-12-06
+  expect:
+  - CloudFormation namespaces
+  - control-plane resources
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/playgrounds.html
+  title: Generate responses in the console using playgrounds
+  checked: 2026-12-06
+  expect:
+  - console playgrounds
+  - provisioned throughput
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/getting-started-api.html
+  title: Get started with the API
+  checked: 2026-12-06
+  expect:
+  - Cryptographically sign
+  - IAM Identity Center
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys.html
+  title: API keys
+  checked: 2026-12-06
+  expect:
+  - Amazon Bedrock API keys
+  - bearer token instead of AWS
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 新しく結成されたエンジニアリングチームは、Amazon Bedrock で最初の生成 AI アプリケーションを構築しています。開発者はコンソールで素早くプロンプトを反復したいと考えています。Python のサービスを書く間は IDE でコードの支援を受けたいと考えています。初日から IAM Identity Center のプロファイルを完全に設定しなくても、ローカルで素早く API をテストしたいと考えています。さらに、エージェント、ナレッジベース、フロー、ガードレールを開発環境から本番へ昇格させるための、再現可能な Infrastructure as Code のパイプラインも必要としています。アーキテクチャレビューの最中に、ある開発者が、ファインチューニングしたモデルがコンソールのプレイグラウンドに表示されない理由を尋ねました。また、セキュリティチームは、IAM ユーザーのアクセスキーがハードコードされたドラフトのスクリプトにフラグを立てました。あなたは、各フェーズに適した開発者ツールを選び、安全な認証情報とインフラストラクチャの運用方法を確立しなければなりません。
+:::
 
 ## 押さえておくべきこと
 
@@ -97,21 +140,25 @@ print(response["output"]["message"]["content"][0]["text"])
 | AWS SDK と CLI | アプリケーションの統合 | リクエストの自動署名、再試行、エラー処理 | IAM ロールや Identity Center の認証情報を優先する |
 | AWS CloudFormation | ステージングと本番のロールアウト | 再現可能なテンプレート（`AWS::Bedrock`、`AWS::BedrockMantle`） | コントロールプレーンと Mantle プロジェクトのリソースを対象とする |
 
-## よくある落とし穴
+:::predict 証拠: managed runtime から Bedrock にアクセスするサービスがありますが、デプロイレビューでは container の環境変数に長期間有効な API key を保存する方法が却下されました。どの credential 方式が適切ですか。
+runtime に割り当てられた IAM ロールを使い、サービスが必要とする Bedrock のアクションとリソースだけを許可します。AWS SDK に一時的なロール credential を取得させます。これにより、長期有効な bearer key の配布を避け、通常の IAM ポリシーの手順でアクセスレビューを行えます。
+:::
 
+:::warning よくある落とし穴
 - **コンソールのプレイグラウンドでカスタムモデルをテストしようとすること。** Provisioned Throughput を持つファインチューニングモデルやカスタムモデルは、プレイグラウンドではサポートされておらず、API を通じてプログラムで呼び出す必要があります。
 - **IAM ユーザーのアクセスキーや長期 Bedrock API キーをコードにハードコードすること。** ソースファイルや共有のプレーンテキストの認証情報ファイルにある認証情報は、漏えいのリスクがあります。IAM ロール、IAM Identity Center、または短期の自動更新トークンを使ってください。
 - **サードパーティのモデルに必要な AWS Marketplace の権限を忘れること。** `AmazonBedrockFullAccess` があっても、モデルにサブスクライブするには `aws-marketplace:ViewSubscriptions`、`aws-marketplace:Subscribe`、`aws-marketplace:Unsubscribe` が必要です。
 - **本番で Bedrock のリソースを手動で作成すること。** コンソールでクリックして設定すると、環境間でずれが生じます。エージェント、ナレッジベース、フロー、ガードレール、プロンプトは、`AWS::Bedrock` の CloudFormation テンプレートで定義してください。
 - **短期 API キーを AWS リージョンをまたいで再利用すること。** 短期キーは、生成されたリージョンでのみ動作します。リージョンを切り替えるときは、新しいトークンを生成してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - AWS SDK が自動的に処理する内容（暗号署名、再試行、エラー処理）と、推奨される認証情報の階層（IAM ユーザーのキーより IAM ロールと IAM Identity Center を優先し、ルートは決して使わない）を理解する。
 - コンソールのプレイグラウンドはカスタムモデルを除外しており、カスタムモデルには Provisioned Throughput を使ってプログラムによる API 呼び出しが必要であることを理解する。
 - IDE における Amazon Q Developer の役割を理解する（Bedrock を基盤とし、Builder ID でサインインでき、セキュリティスキャン、コードのアップグレード、そして 2027 年 4 月 30 日の IDE プラグインのサポート終了に伴う Kiro への移行）。
 - Bedrock の 2 つの CloudFormation の名前空間を理解する（エージェント、ナレッジベース、フロー、ガードレール、プロンプト向けの `AWS::Bedrock` と、Mantle プロジェクト向けの `AWS::BedrockMantle`）。
 - 短期と長期の Bedrock API キーの違い、および Marketplace のサブスクリプション権限が IAM とどのように連携するかを理解する。
+:::
 
 ## まとめ
 

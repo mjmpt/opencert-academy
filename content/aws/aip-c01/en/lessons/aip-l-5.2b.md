@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 After deploying a customer-facing knowledge base assistant on Amazon Bedrock, three quality bugs surface in production. First, queries targeting pricing tables return fewer chunks than the requested `numberOfResults`, and several PDF citations lack page numbers. Second, benign customer questions about billing disputes are unexpectedly blocked before reaching the model. Third, a subset of user requests triggers off-topic answers, and developers cannot see the exact prompt bodies sent to the model. You need to explain why chunking alters retrieved passages, test knowledge base retrieval independently, inspect guardrail traces to eliminate false positives, and enable model invocation logging to audit problematic prompts.
+:::
 
 ## What you need to know
 
@@ -131,20 +131,24 @@ print("Caller:", log_entry["identity"]["arn"], "Input tokens:", log_entry["input
 | False positive guardrail block | Overly broad denied topic, content filter strength, or managed word list | Set `X-Amzn-Bedrock-Trace` to `ENABLED` and inspect `amazon-bedrock-trace` | Refine topic definitions, lower filter strength, and test in `DRAFT` |
 | Missing `ModelInvocationLog` payloads | Calls hit `bedrock-mantle` or bodies exceed 100 KB without S3 delivery | Check endpoint name and `GetModelInvocationLoggingConfiguration` | Log `bedrock-runtime` calls and add an S3 destination in the same Region |
 
-## Common pitfalls
+:::predict A knowledge base query requests ten results but returns fewer, and the returned chunks include broader context from parsed tables. What should the operator check before treating this as a retrieval failure?
+Inspect the chunk contents and parsing behavior for shared broader context. Parsed tables or figures can return context that combines overlapping material, reducing the count of distinct results even when the requested result limit is higher.
+:::
 
+:::warning Common pitfalls
 - **Assuming `Retrieve` always returns `numberOfResults` items.** Shared broader context on parsed tables or figures and parent-chunk replacement in hierarchical chunking merge duplicate contexts into single results.
 - **Using hierarchical chunking with high token counts on S3 vector buckets.** Combined chunks over 8,000 tokens can hit vector metadata limits unless you keep sizes down and set `AMAZON_BEDROCK_TEXT` and `AMAZON_BEDROCK_METADATA` as non-filterable keys.
 - **Sending `amazon-bedrock-guardrailConfig` when the guardrail is disabled.** Passing the config field without an active guardrail, omitting it when enabled, or using non-JSON `Content-Type` triggers request errors.
 - **Expecting streaming guardrail traces on early chunks.** For `InvokeModelWithResponseStream`, `amazon-bedrock-trace` appears only on the final chunk.
 - **Querying CloudWatch Logs for calls sent to `bedrock-mantle` or images over 100 KB.** Invocation logging only captures `bedrock-runtime` operations, and payloads above 100 KB or binary images require an S3 destination.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know why parsed markdown tables or figures (up to 10,000 characters) and hierarchical child-to-parent replacement reduce returned result counts, and why no chunking removes `x-amz-bedrock-kb-document-page-number`.
 - Know how to test retrieval separately with `Retrieve`, reranking, metadata filters, and `AgenticRetrieveStream` for managed knowledge bases.
 - Know the guardrail trace headers (`X-Amzn-Bedrock-Trace: ENABLED`), `amazon-bedrock-guardrailConfig` rules, and `amazon-bedrock-trace` structure (`topicPolicy`, `contentPolicy`, `wordPolicy`, `sensitiveInformationPolicy`, `invocationMetrics`).
 - Know the `bedrock-runtime` scope, 100 KB CloudWatch Logs inline cap, S3 ACL and KMS requirements, and `ModelInvocationLog` fields (`identity.arn`, `requestMetadata`, `inputBodyJson`, `inputTokenCount`).
+:::
 
 ## Summary
 

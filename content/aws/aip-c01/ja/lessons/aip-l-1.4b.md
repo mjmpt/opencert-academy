@@ -1,14 +1,57 @@
 ---
 id: aip-l-1.4b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-1.4
 lang: ja
-title: "メタデータの仕組みと Knowledge Base を最新に保つこと"
-summary: "ドキュメントと CSV のメタデータを準備し、S3 オブジェクトのメタデータを管理し、データソースを同期して、AWS Lambda で取り込みをカスタマイズします。"
+title: メタデータの仕組みと Knowledge Base を最新に保つこと
+summary: ドキュメントと CSV のメタデータを準備し、S3 オブジェクトのメタデータを管理し、データソースを同期して、AWS Lambda で取り込みをカスタマイズします。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-metadata.html
+  title: Include metadata in a data source to improve knowledge base query
+  checked: 2026-12-06
+  expect:
+  - RECORD_BASED_STRUCTURE_METADATA
+  - fieldsToInclude
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingMetadata.html
+  title: Working with object metadata
+  checked: 2026-12-06
+  expect:
+  - user-defined metadata
+  - S3 Metadata
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-data.html
+  title: Turning data into a knowledge base
+  checked: 2026-12-06
+  expect:
+  - direct ingestion
+  - vector store
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-custom-transformation.html
+  title: Use a custom transformation Lambda function to define how your data is ingested
+  checked: 2026-12-06
+  expect:
+  - customTransformationConfiguration
+  - chunk-level metadata
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build.html
+  title: Build a knowledge base with vector stores
+  checked: 2026-12-06
+  expect:
+  - Sync your data
+  - resync the changes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある不動産ポータルは、Amazon S3 に保存された数千件の物件掲載の CSV エクスポートと、近隣地域のガイドの PDF を対象に、Amazon Bedrock Knowledge Base を運用しています。エージェントからは、価格の問い合わせで過去数か月に売却済みの物件が返されるとの報告があり、また都市で掲載をフィルタリングできないとも報告されていました。一方、エンジニアリングチームは、数十ファイルしか変更されていなくても、完全な取り込みの同期に時間がかかりすぎることに気づきました。さらに、カスタムの PDF のセクションには、フィルタリング用のセクションレベルのタグがありませんでした。オブジェクトとドキュメントのメタデータを構造化し、更新を効率化し、取り込み時にチャンクレベルの属性を注入する必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -121,20 +164,74 @@ Bedrock Knowledge Base がサポートする非構造化データソースには
 | `fileName.csv.metadata.json` | 複数行の CSV ファイル（`RECORD_BASED_STRUCTURE_METADATA`） | 1 つの `contentFields` 列。列のメタデータは文字列として保存 | 何千ものサイドカーファイルなしで、大規模な表形式の掲載情報を扱う |
 | カスタム変換の Lambda | 中間の S3 を経由する `POST_CHUNKING` のバッチ | カスタムのチャンク化（`no chunking`）またはチャンクレベルのメタデータによる上書き | 特殊な分割、またはチャンクごとのセクションレベルの属性 |
 
-## よくある落とし穴
+:::predict 元文書ファイルのメタデータでは部門が Finance ですが、変換処理ではチャンクの部門に Legal が設定されています。同じ名前のメタデータキーが競合した場合、どちらの値が使われますか。
+チャンク単位の値が優先されるため、そのキーでは Legal が検索対象になります。変換処理を修正するか、異なる属性名を使い、利用者が依存する前にフィルターの動作をテストしてください。
+:::
 
+メタデータが役立つのは、情報源から検索まで意味が一貫している場合に限られます。サイドカーファイルや CSV メタデータを生成する前に、フィールド名、型、使用可能な値を合意してください。場所や文書分類のフィルターで検索範囲を絞れますが、属性が誤っていると、有効な根拠が除外されたり、本来一致してはならない情報が含まれたりします。既知の例でフィルターをテストし、含まれる結果と除外される結果の両方を確認してください。情報源の変更と再同期の手順について明確な責任者を定め、更新した文書がいつ検索可能になるか利用者に分かるようにしてください。
+
+Lambda の変換処理では、入力と出力の契約を明確にし、同じ入力から同じ結果が得られるようにしてください。再試行しても、同じ情報源のバージョンに対して異なるチャンク属性が作られてはいけません。失敗したバッチの診断に必要な識別子と結果を記録し、機密文書の本文を運用ログにコピーしないでください。チャンク単位のメタデータとファイル単位のメタデータに同じキーがある場合、仕様で定められた優先順位によりチャンクの値が使われます。意味が異なる場合は別々のキーを使い、一方の意味で他方を置き換える場合は、意図した上書きが起きることをテストしてください。情報源を編集または削除した後は、同期処理またはサポート対象のファイル操作によって、インデックス内の表現が更新されたことを確認してください。
+
+```oca-lab
+{
+  "id": "aip14b-branch-01",
+  "type": "branch",
+  "title": "運用上の判断を確認する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "S3 上の文書を変更しましたが、検索結果には以前のチャンクが表示されます。責任者は何を確認すべきですか。",
+      "choices": [
+        {
+          "label": "必要な同期処理またはサポート対象の直接更新を実行し、その後インデックスの検索結果を検証します。",
+          "verdict": "best",
+          "outcome": "情報源を変更した後にインデックスを確認する。",
+          "explain": "情報源を編集しても、ベクトルは自動更新されません。",
+          "next": "second"
+        },
+        {
+          "label": "何もしなくても検索が変更に気付くまで待つ。",
+          "verdict": "avoid",
+          "outcome": "検索結果に古い内容が残ることがあります。",
+          "explain": "インデックスの更新には、仕様で定められた取り込み処理が必要です。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "チャンク属性がファイル単位のキーと競合しています。意図しないフィルター結果を防ぐには、チームはどうすべきですか。",
+      "choices": [
+        {
+          "label": "常にファイル単位の値が優先されると考える。",
+          "verdict": "avoid",
+          "outcome": "その結果、フィルターが誤った値を使う可能性があります。",
+          "explain": "チャンクメタデータの競合時の優先順位は定められています。"
+        },
+        {
+          "label": "意図を明確にした別のキーを使うか、チャンクによる上書きの動作をテストします。",
+          "verdict": "best",
+          "outcome": "フィルターの意味が明確になり、検証されています。",
+          "explain": "キーが競合した場合はチャンク単位のメタデータが優先されます。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **同じ列を `fieldsToInclude` と `fieldsToExclude` の両方に入れること。** 包含リストと除外リストの重なりは、Amazon Bedrock に検証例外を投げさせ、取り込みを失敗させます。
 - **CSV の列のメタデータに対して数値の範囲比較を期待すること。** `RECORD_BASED_STRUCTURE_METADATA` で抽出された列は文字列として保存されます。`NUMBER` や `BOOLEAN` の型が必要な場合は、サイドカーの `.metadata.json` ファイルを使ってください。
 - **`x-amz-meta-` ヘッダーをその場で更新しようとすること。** ユーザー定義の S3 メタデータはアップロード時に固定され、オブジェクトのコピーが必要です。一方、S3 のタグとアノテーションはアップロード後に変更できます。
 - **ファイルレベルのメタデータが Lambda のチャンクメタデータを上書きすると想定すること。** カスタム変換中にキーが衝突した場合、チャンクレベルの `contentMetadata` が `fileMetadata` を上書きします。
 - **更新の再同期や直接取り込みを忘れること。** S3 のソースオブジェクトを変更しても、ベクトルインデックスは自動的には更新されません。データソースの同期を実行するか、ファイルの直接の取り込みや削除を使ってください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - S3 のメタデータの違いを知る。変更不可の `x-amz-meta-` ユーザー定義メタデータ（2 KB の上限）、最大 10 個のオブジェクトタグ、1 MB のアノテーション、分析クエリ用の S3 Metadata の Iceberg テーブル。
 - `RECORD_BASED_STRUCTURE_METADATA` のルールを知る。ヘッダー行を持つ RFC4180 準拠の UTF-8 CSV、単一の `contentFields` 列、`fieldsToInclude` と `fieldsToExclude` の競合時の挙動、CSV のメタデータ列における文字列の保存。
 - ベクトルストアを最新に保つため、ファイルの直接の取り込みや削除と、データソースの完全な同期のどちらを使うべきかを知る。
 - 2 つの `customTransformationConfiguration`（`POST_CHUNKING`）の Lambda パターンを知る。`no chunking` によるカスタムのチャンク化と、ネイティブのチャンク化によるチャンクレベルの `contentMetadata` の拡張。
+:::
 
 ## まとめ
 

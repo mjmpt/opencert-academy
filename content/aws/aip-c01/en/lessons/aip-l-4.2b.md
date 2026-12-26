@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform team supports an internal engineering assistant built on Amazon Bedrock Knowledge Bases with an Amazon OpenSearch Service vector store. As the document corpus grew, support tickets reported two opposing failures. First, search queries sometimes missed relevant sections, so the team raised `k` in their vector queries to pull more candidates into the prompt. That increased input token counts, raised foundation model (FM) latency, and still left off-topic passages near the top of the context window. Second, during peak morning traffic, OpenSearch data nodes experienced sharp latency spikes. You are asked to diagnose the retrieval path, adjust OpenSearch domain sizing and k-NN query behavior, and decide whether adding a reranker model improves both answer quality and end-to-end efficiency.
+:::
 
 ## What you need to know
 
@@ -114,20 +114,24 @@ In this configuration, `k` is set to `20` to give the query enough candidate nei
 
 For their Knowledge Bases pipeline, the team moves from sending 15 raw chunks straight to the generator FM to attaching a reranker model in `Retrieve` (and `RetrieveAndGenerate` for their standard Q&A route). Because the reranker scores textual chunks against the user query and overrides the default ranking, the application passes only the top few high-scoring passages into the generator prompt. On complex analytical queries that span multiple documents, the team routes requests to `AgenticRetrieveStream` so the FM decomposes the question into sub-queries and returns deduplicated chunks with trace events. Finally, they re-run representative load tests against the OpenSearch domain to confirm stable `KNNGraphMemoryUsage` and lower end-to-end response latency.
 
-## Common pitfalls
+:::predict An OpenSearch vector search returns far more passages than expected because its request sets `k` but omits top-level `size`; the generator prompt then grows and latency rises. What should the team change first?
+Set an explicit top-level `size` to cap total returned hits, then tune `k` against representative queries and inspect whether `post_filter` is reducing the final result count. This separates candidate retrieval from the number of passages sent downstream.
+:::
 
+:::warning Common pitfalls
 - **Omitting `size` in OpenSearch `knn` queries.** Without `size`, OpenSearch returns `k` results per shard and per segment instead of `k` total results, flooding downstream prompts and wasting network bandwidth.
 - **Exceeding the k-NN graph memory budget.** Letting `KNNGraphMemoryUsage` surpass 50 percent of non-heap RAM triggers memory pressure and degrades search latency; monitor it against `knn.memory.circuit_breaker.limit`.
 - **Expecting `k` results when `post_filter` is present.** Because `post_filter` runs after nearest-neighbor selection, strict metadata predicates can shrink the returned list below `k`.
 - **Sending non-textual chunks to a reranker.** Amazon Bedrock reranker models work only on textual data; multimodal knowledge bases with image chunks cannot rely on reranking for images.
 - **Skipping load testing after initial OpenSearch sizing.** Storage estimates are only a baseline; failing to test with representative query concurrency leaves shard and memory bottlenecks hidden until production.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know the OpenSearch Service k-NN memory split: half of instance RAM goes to Java heap (up to 32 GiB), and k-NN uses up to 50 percent of the remaining half by default.
 - Remember why both `k` and `size` appear in OpenSearch `knn` queries, how `post_filter` reduces hit counts, and when to use `_msearch` for high-volume queries.
 - Distinguish `Retrieve`, `RetrieveAndGenerate`, `GenerateQuery`, and `AgenticRetrieveStream` in Amazon Bedrock Knowledge Bases.
 - Understand when adding a Bedrock reranker model reduces overall FM cost and latency despite adding a reranking call, and note the text-only limitation.
+:::
 
 ## Summary
 

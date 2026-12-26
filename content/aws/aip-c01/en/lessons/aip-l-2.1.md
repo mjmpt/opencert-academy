@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A hospitality company maintains an existing Amazon Bedrock Agents Classic assistant that lets guests create, look up, and cancel hotel bookings while answering policy questions from an internal operations manual. During QA testing, engineers hit two serious issues. First, when a guest asks to book a room without giving a check-in date, the foundation model invents a default date and triggers the booking API anyway. Second, the security team forbids granting the agent's Lambda execution role direct write access to a regulated payment microservice, meaning the calling web backend must run that final API call itself after reviewing parameters. You need to explain how the agent's build-time and runtime architecture works, stop parameter hallucinations with user input elicitation, and use return of control for the restricted payment action.
+:::
 
 ## What you need to know
 
@@ -185,20 +185,24 @@ To configure the `BookHotel` action group referenced in the hospitality scenario
 
 Next, the team attaches the builtin User input `ActionGroup` so missing `checkInDate` or `nights` values trigger a clarifying question to the user rather than model guessing, associates the policy knowledge base for cancellation rules, prepares the agent, and validates the orchestration rationale and observations using `TSTALIASID` with trace enabled before publishing a production version and alias.
 
-## Common pitfalls
+:::predict A hotel guest requests a booking but omits the check-in date; the payment API must be called by the web backend after authorization, and the agent trace shows a guessed date. What should the team change?
+Mark the check-in date as required in the action schema, enable the builtin User input action group, and configure the payment action for return of control. The required field gives orchestration a clear condition to check. User input asks the guest for the missing date instead of allowing the model to invent one. Return of control supplies the identified operation and parameters to the web backend, where the application can authorize and execute the payment call under its own policy. Test the prepared agent on `TSTALIASID` with trace enabled, confirming that the missing date causes a question and that no payment operation is invoked before the backend review. Then publish the approved version and point the production alias to it.
+:::
 
+:::warning Common pitfalls
 - **Leaving User input disabled on action groups with required parameters.** Without the builtin User input action group, the FM can assume defaults or hallucinate missing parameter values to complete an API call.
 - **Forgetting to prepare the agent after schema or instruction edits.** Build-time changes do not take effect in runtime tests until you prepare the agent to package updated configurations.
 - **Assuming post-processing runs automatically.** Post-processing is turned off by default; enable or customize its base prompt template only if you need an extra formatting pass.
 - **Skipping runtime trace during troubleshooting.** Guessing why an agent picked the wrong action wastes time; enabling trace reveals the exact rationale, full FM prompts, knowledge base queries, and observations at each step.
 - **Assuming new AWS accounts can onboard to Agents Classic.** Sign-ups for Amazon Bedrock Agents Classic are closed; new code-defined agents use the Strands Agents SDK on Amazon Bedrock AgentCore.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know the three runtime phases triggered by `InvokeAgent` (pre-processing, iterative orchestration producing rationales and observations, and optional post-processing that is off by default).
 - Distinguish the two action group schema choices (OpenAPI schema vs. function detail schema) and the two fulfillment choices (Lambda function execution vs. return of control in the `InvokeAgent` response).
 - Remember how the builtin User input `ActionGroup` prevents FM parameter hallucination by prompting the user when required fields are missing.
 - Know the build-time workflow: configure FM, instructions, at least one action group or knowledge base, optionally customize the four base prompt templates, prepare the agent, test on `TSTALIASID` with trace, and deploy via versions and aliases.
+:::
 
 ## Summary
 

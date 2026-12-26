@@ -1,14 +1,45 @@
 ---
 id: aip-l-1.6
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-1.6
 lang: ko
-title: "Amazon Bedrock 파운데이션 모델을 위한 프롬프트 엔지니어링 기초"
-summary: "일관된 모델 출력을 위해 프롬프트 구성 요소, 퓨샷 예시, 단계별 추론, 출력 지시자, 재사용 가능한 템플릿, 추론 파라미터를 구조화하는 방법을 설명합니다."
+title: Amazon Bedrock 파운데이션 모델을 위한 프롬프트 엔지니어링 기초
+summary: 일관된 모델 출력을 위해 프롬프트 구성 요소, 퓨샷 예시, 단계별 추론, 출력 지시자, 재사용 가능한 템플릿, 추론 파라미터를 구조화하는 방법을 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html
+  title: Prompt engineering concepts
+  checked: 2026-12-06
+  expect:
+  - few-shot prompting
+  - Prompt template
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/design-a-prompt.html
+  title: Design a prompt
+  checked: 2026-12-06
+  expect:
+  - Use output indicators
+  - Control the model response
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01-domain1.html
+  title: 'Content Domain 1: Foundation Model Integration, Data Management, and Compliance'
+  checked: 2026-12-06
+  expect:
+  - chain-of-thought instruction patterns
+  - output format specifications
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 재무 운영 팀은 들어오는 고객 이메일을 분류하고 계좌 번호와 날짜를 추출하기 위해 Amazon Bedrock 기반의 티켓 분류 도구 프로토타입을 만들었습니다. 초기 테스트에서 파운데이션 모델은 구조화된 필드 대신 긴 대화체 단락을 반환했고, 팀의 분류 체계에 없는 범주를 추측했으며, 이메일에 날짜가 없을 때는 날짜를 지어냈습니다. 개발자들은 샘플 이메일 다섯 개를 놓고 문구를 즉흥적으로 바꿔 보았는데, 그 결과 다른 묶음의 티켓에서 정확도가 깨졌습니다. 추론 파라미터를 조정하기 전에, 구조화된 구성 요소, 명시적인 출력 지시자, 퓨샷 예시, 복잡한 티켓을 위한 단계별 추론, 재사용 가능한 템플릿, 그리고 엄격한 테스트 분할을 사용하여 프롬프트를 다시 설계해야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -109,20 +140,70 @@ print(rendered_prompt)
 
 `{{INPUT_EMAIL}}`가 호출 전에 깔끔하게 대체되는 템플릿 자리 표시자로 작동하고, 예시가 `H:`와 `A:` 표시가 있는 `<example>` 태그로 분리되며, 선택지가 `\n` 구분자로 명시적으로 나열되고, 최종 작업 지시가 `Assistant:` 바로 앞 맨 아래에 놓이는 방식에 주목하십시오. 추론 시점에 팀은 이 프롬프트를 `temperature = 0`과 낮은 최대 토큰 한도와 함께 보류 테스트 세트에서 검증한 뒤에 프롬프트를 승격합니다.
 
-## 흔한 실수
+:::predict 티켓 분류기가 승인된 label 중 하나 대신 문단을 출력하고, few-shot 예시는 현재 queue와 다른 범주를 사용합니다. 프롬프트 담당자는 무엇부터 수정해야 합니까?
+허용된 label을 명시하고 분류 작업을 직접 정의한 뒤, 티켓 텍스트 다음에 지시와 선택지를 둡니다. 범주가 맞지 않는 예시는 현재와 같은 범주를 사용하고 실제 티켓과 비슷한 예시로 바꿉니다. 문단 출력은 결과 형식에 대한 약속이 불명확하다는 뜻이고, 오래된 예시는 서로 다른 경계를 학습시킵니다. label을 명확히 한 뒤 zero-shot 프롬프트부터 시작합니다. 테스트에서 사례가 여전히 모호할 때만 관련 예시를 소수 추가합니다. 기대하는 출력 형식과 근거가 부족할 때의 대체 응답을 지정하고, 후속 routing 전에 응답을 검증합니다. 범주를 맞추지 않은 채 예시 수만 늘리면 잘못된 판단을 강화하고 token 비용만 늘어납니다.
+:::
 
+```oca-lab
+{
+  "id": "aip16-branch-01",
+  "type": "branch",
+  "title": "불확실한 티켓 분류",
+  "start": "labels",
+  "nodes": {
+    "labels": {
+      "prompt": "티켓에는 사용자가 로그인할 수 없다고 적혀 있지만 error code는 없습니다. 분류기는 문단을 반환합니다. 프롬프트 담당자는 먼저 무엇을 해야 합니까?",
+      "choices": [
+        {
+          "label": "티켓에 관해 더 자세한 문단을 요청합니다.",
+          "verdict": "avoid",
+          "outcome": "응답이 여전히 routing 필드에 맞지 않을 수 있습니다.",
+          "explain": "이 작업에는 더 많은 설명이 아니라 범주가 필요합니다."
+        },
+        {
+          "label": "승인된 label을 지정하고 label 하나만 출력하도록 요구합니다.",
+          "verdict": "best",
+          "outcome": "응답에 명확한 분류 규칙이 적용됩니다.",
+          "explain": "선택지를 명시하면 자유 형식 출력을 줄일 수 있습니다.",
+          "next": "evidence"
+        }
+      ]
+    },
+    "evidence": {
+      "prompt": "테스트 티켓 하나가 여전히 두 범주 사이에 걸립니다. 기존 예시는 이전 queue를 사용합니다. 다음에 무엇을 테스트해야 합니까?",
+      "choices": [
+        {
+          "label": "현재 범주 정의를 사용한 관련 쌍 예시를 추가합니다.",
+          "verdict": "best",
+          "outcome": "모델이 현재 적용되는 경계에 맞는 예시를 봅니다.",
+          "explain": "Few-shot 예시는 실제 작업과 비슷해야 합니다."
+        },
+        {
+          "label": "이전 예시를 유지하고 관계없는 예시를 여러 개 추가합니다.",
+          "verdict": "avoid",
+          "outcome": "프롬프트가 오래된 경계를 계속 학습시킵니다.",
+          "explain": "예시의 수가 범주 불일치를 해결하지는 않습니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 실수
 - **긴 문맥 단락 위에 지시를 배치하는 것.** 빽빽한 텍스트가 뒤따르면 모델은 앞부분의 지시에 집중하지 못합니다. 질문, 지시, 분류 선택지는 끝에 두십시오.
 - **퓨샷 예시 안에 `Human:`과 `Assistant:`를 사용하는 것.** 시연 예시 안에서 주 대화 구분자를 반복하면 Anthropic Claude 모델이 혼란스러워합니다. 대신 `<example></example>` 태그 안에서 `H:`와 `A:`를 사용하십시오.
 - **명시적인 범주 이름이나 출력 지시자를 생략하는 것.** 범주 이름, 길이 제한, XML 태그를 지정하지 않고 모델에게 "분류하라"거나 "요약하라"고만 요청하면, 일관성 없는 산문이 나옵니다.
 - **전체 샘플 데이터 세트로 프롬프트를 튜닝하는 것.** 보류 테스트 세트가 없으면 프롬프트 편집은 개발 예시에 과적합되어 본 적 없는 프로덕션 입력에서 실패합니다.
 - **추출 작업에 높은 기본 temperature를 그대로 두는 것.** 높은 temperature는 불필요한 무작위성을 끌어들입니다. 반복 가능하고 결정론적인 필드가 필요하면 `temperature = 0`을 사용하십시오.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 네 가지 핵심 프롬프트 구성 요소(작업/지시, 문맥, 시연 예시, 입력 텍스트)와, 지시와 답변 선택지를 끝에 배치하면 정확도가 높아지는 이유를 알아야 합니다.
 - Bedrock 가이드라인에 문서화된 모델별 형식 규칙을 기억해야 합니다. Claude의 경우 `\n\nHuman: ... \n\nAssistant:`와 `H:`/`A:`를 사용하는 `<example>` 태그, Titan의 경우 끝에 붙는 `\n`과 줄바꿈으로 구분된 선택지, 이전 턴은 프롬프트 안에 있어야 한다는 상태 없는 API 호출 특성이 여기에 해당합니다.
 - 제로샷과 퓨샷 프롬프팅을 구별해야 합니다(단순 분류에는 예시 3~5개, 더 높은 정확도를 위해서는 의미적으로 유사한 예시). 또한 사고 연쇄 프롬프트("Think step-by-step")가 복잡한 추론을 어떻게 개선하는지 알아야 합니다.
 - 개발 세트와 보류 테스트 세트로 일반화를 검증하는 방법을 알고, Temperature, Top-p, 최대 새 토큰, 종료 시퀀스, 모델별 파라미터(Claude의 `Top-k`, AI21 Jurassic의 페널티)가 무엇을 제어하는지 이해해야 합니다.
+:::
 
 ## 요약
 

@@ -1,14 +1,51 @@
 ---
 id: aip-l-3.4b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-3.4
 lang: zh-hans
-title: "透明性与可解释性：模型卡、水印、引用与人工评估"
-summary: "使用 SageMaker Model Cards 记录模型局限性，在生成的文本与语音中嵌入水印，展示知识库引用，并组织人工评估作业。"
+title: 透明性与可解释性：模型卡、水印、引用与人工评估
+summary: 使用 SageMaker Model Cards 记录模型局限性，在生成的文本与语音中嵌入水印，展示知识库引用，并组织人工评估作业。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html
+  title: Amazon SageMaker Model Cards
+  checked: 2026-12-06
+  expect:
+  - Intended uses of a model
+  - Risk rating for model card
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/watermarking.html
+  title: Watermarking in Amazon Bedrock
+  checked: 2026-12-12
+  expect:
+  - statistical pattern
+  - add the x-openai-watermark header with the value true
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-retrieval.html
+  title: Retrieving information from data sources using Amazon Bedrock Knowledge Bases
+  checked: 2026-12-06
+  expect:
+  - The RetrieveAndGenerate operation
+  - deduplicated source chunks
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-human.html
+  title: Creating a model evaluation job that use human workers in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - human-based model evaluation job
+  - custom prompt dataset
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某企业医疗科技集团正在为临床摘要助手和医疗政策检索门户做上线前的治理审批准备。内部审计人员要求提供一份正式的工件，记录每个模型的预期用途、禁止用途、风险评级、评估指标和注意事项。产品合规部门还询问，生成的文本和合成语音能否携带不可察觉的水印，政策知识库的回答如何证明每项论断由哪些文档片段支持，以及如何在上线前将领域专家组织成一次正式的评估作业。您需要将 SageMaker Model Cards、Amazon Bedrock 水印、知识库检索引用以及人工评估作业结合起来，形成一套连贯的透明性方案。
+:::
 
 ## 核心知识
 
@@ -105,20 +142,24 @@ print(response.output_text)
 | Knowledge Bases `AgenticRetrieveStream` | 去重后的片段与子查询跟踪事件 | Amazon Bedrock 知识库 | 返回的是检索证据与跟踪信息，而非最终回答 |
 | Bedrock 人工评估作业 | 领域专家的评估结果 | Amazon Bedrock 模型评估 | 需要自定义提示词数据集和受管理的工作团队 |
 
-## 常见误区
+:::predict 审核记录显示，一个生成样本带有水印信号，而一个经过编辑的样本没有信号，且两者经过了不同的转换。缺少信号能证明编辑后的样本是由人撰写的吗？
+不能。水印检测具有概率性，转换过程也可能移除信号。应将结果记录为有限证据，保留样本历史，并遵循获准的来源追踪和审核流程，不要把信号缺失当作作者身份的证明。
+:::
 
+:::warning 常见误区
 - **将水印视为可见披露或作者身份证明。** 水印是不可察觉的概率性信号，而非可见通知；编辑、改写或短回答都可能将其抹去，而没有检测到水印也绝不能证明内容由人类创作。
 - **标头值无效。** 只发送一个 `x-openai-watermark` 标头。用 `true` 启用水印，用 `false` 关闭。两个 Responses API 端点遇到重复标头或 `True`、`1` 等值时都会返回 HTTP 400。
 - **在水印很重要时更改 Claude 4.5 或 4.6 模型的默认采样参数。** 在这些模型上，非默认的 `temperature`、`top_p` 或 `top_k` 值会妨碍水印的可靠嵌入。
 - **期望自动获得内置引用时却选择 `Retrieve`。** `Retrieve` 返回的是供自定义流程使用的原始源片段，而 `RetrieveAndGenerate` 会生成附带片段和图像来源归因的回答。
 - **编写非正式的 wiki 文档，而非带版本的模型卡。** Wiki 会与已部署的工件产生偏差；SageMaker Model Cards 则将 `intended_uses`、`risk_rating`、Clarify 或 Model Monitor 的 JSON 报告以及注意事项直接绑定到 Model Registry 中不可变的版本上。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 掌握 SageMaker Model Card JSON 架构的六个部分、四个 `risk_rating` 枚举值（`High`、`Medium`、`Low`、`Unknown`）、PDF 导出，以及从 S3 自动解析 Clarify 或 Model Monitor 的 JSON 报告。
 - 对比各提供商的水印行为：Nova Sonic 语音（默认开启，仅针对音频而非文本转录）、Anthropic Claude 文本（默认开启，在 4.5/4.6 上受非默认采样参数影响），以及 OpenAI GPT 文本（默认关闭，在任一端点的 Responses API 上通过 `x-openai-watermark: true` 选择启用）。
 - 区分知识库检索操作：`Retrieve`（原始片段）、`RetrieveAndGenerate`（带片段和图像引用的完整 RAG）、`GenerateQuery`（生成结构化存储查询）以及 `AgenticRetrieveStream`（迭代分解子查询并输出跟踪事件）。
 - 认识 Bedrock 中基于人工的模型评估作业，它是将受管理的工作团队与自定义提示词数据集引入模型质量评估的机制。
+:::
 
 ## 总结
 

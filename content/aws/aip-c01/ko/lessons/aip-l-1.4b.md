@@ -1,14 +1,57 @@
 ---
 id: aip-l-1.4b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-1.4
 lang: ko
-title: "메타데이터 프레임워크와 Knowledge Base의 최신 상태 유지"
-summary: "문서와 CSV 메타데이터 준비, S3 객체 메타데이터 관리, 데이터 소스 동기화, AWS Lambda로 수집 사용자 지정하기를 다룹니다."
+title: 메타데이터 프레임워크와 Knowledge Base의 최신 상태 유지
+summary: 문서와 CSV 메타데이터 준비, S3 객체 메타데이터 관리, 데이터 소스 동기화, AWS Lambda로 수집 사용자 지정하기를 다룹니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-metadata.html
+  title: Include metadata in a data source to improve knowledge base query
+  checked: 2026-12-06
+  expect:
+  - RECORD_BASED_STRUCTURE_METADATA
+  - fieldsToInclude
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingMetadata.html
+  title: Working with object metadata
+  checked: 2026-12-06
+  expect:
+  - user-defined metadata
+  - S3 Metadata
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-data.html
+  title: Turning data into a knowledge base
+  checked: 2026-12-06
+  expect:
+  - direct ingestion
+  - vector store
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-custom-transformation.html
+  title: Use a custom transformation Lambda function to define how your data is ingested
+  checked: 2026-12-06
+  expect:
+  - customTransformationConfiguration
+  - chunk-level metadata
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build.html
+  title: Build a knowledge base with vector stores
+  checked: 2026-12-06
+  expect:
+  - Sync your data
+  - resync the changes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 부동산 포털은 Amazon S3에 저장된 수천 개의 매물 목록 CSV 내보내기 파일과 동네 PDF 가이드를 대상으로 Amazon Bedrock Knowledge Base를 운영합니다. 상담원들은 가격 질의에 지난달에 팔린 매물이 반환되고, 도시별로 매물을 필터링할 수 없다고 보고했습니다. 한편 엔지니어링 팀은 몇십 개의 파일만 바뀌어도 전체 수집 동기화에 너무 오래 걸린다는 것을 발견했고, 사용자 지정 PDF 섹션에는 필터링을 위한 섹션 수준 태그가 없었습니다. 객체와 문서 메타데이터를 구조화하고, 업데이트를 간소화하며, 수집 중에 청크 수준 속성을 주입해야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -121,20 +164,74 @@ Bedrock Knowledge Base가 지원하는 비정형 데이터 소스에는 Amazon S
 | `fileName.csv.metadata.json` | 여러 행으로 이루어진 CSV 파일(`RECORD_BASED_STRUCTURE_METADATA`) | `contentFields` 열 하나, 열 메타데이터는 문자열로 저장 | 수천 개의 사이드카 파일 없이 대규모 표 형식 목록 관리 |
 | 사용자 지정 변환 Lambda | 중간 S3를 통한 `POST_CHUNKING` 배치 | 사용자 지정 청킹(`no chunking`) 또는 청크 수준 메타데이터 덮어쓰기 | 청크별 특수 분할이나 섹션 수준 속성 |
 
-## 흔한 실수
+:::predict 원본 문서의 파일 메타데이터에는 부서가 Finance로 되어 있지만, 변환 과정에서는 청크의 부서가 Legal로 지정됩니다. 메타데이터 key가 충돌하면 어떤 값이 적용됩니까?
+청크 수준의 값이 우선하므로 해당 key에 대한 검색 결과에는 Legal이 표시됩니다. 변환을 수정하거나 서로 다른 attribute를 사용한 다음, 사용자가 의존하기 전에 필터 동작을 테스트하십시오.
+:::
 
+메타데이터는 소스부터 검색까지 의미가 일관될 때만 유용합니다. sidecar 파일이나 CSV 메타데이터를 만들기 전에 필드 이름, type, 허용 값을 합의하십시오. 위치나 문서 분류 필터로 검색 범위를 좁힐 수 있지만, 잘못된 attribute는 유효한 근거를 제외하거나 일치하지 않아야 할 자료를 포함할 수 있습니다. 알려진 사례로 필터를 테스트하고 포함 및 제외 결과를 모두 검토하십시오. 소스 변경과 resync 과정을 맡을 담당자를 정해 업데이트된 문서를 언제 검색할 수 있는지 사용자가 알 수 있게 하십시오.
+
+Lambda 변환에서는 입력 및 출력 계약을 명확히 하고 변환을 반복 실행해도 같은 결과가 나오게 하십시오. 같은 소스 버전의 재시도에서 서로 다른 청크 attribute 집합이 만들어지면 안 됩니다. 실패한 배치를 진단하는 데 필요한 식별자와 결과를 기록하되, 민감한 문서 내용을 운영 로그에 복사하지 마십시오. 청크 수준 메타데이터가 파일 수준에도 있는 key를 사용하면 문서화된 우선순위에 따라 청크 값이 적용됩니다. 두 의미가 다르면 별도 key를 사용하고, 한 의미가 다른 의미를 덮어써야 한다면 그 동작을 의도적으로 테스트하십시오. 소스를 수정하거나 삭제한 뒤에는 동기화 또는 지원되는 직접 파일 작업으로 색인 표현이 갱신되었는지 확인하십시오.
+
+```oca-lab
+{
+  "id": "aip14b-branch-01",
+  "type": "branch",
+  "title": "운영 결정을 검토하십시오",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "S3의 문서를 변경했는데 검색 결과에는 이전 청크가 계속 나옵니다. 담당자는 무엇을 확인해야 합니까?",
+      "choices": [
+        {
+          "label": "필요한 동기화 또는 지원되는 직접 업데이트를 실행한 다음 색인 결과를 확인합니다.",
+          "verdict": "best",
+          "outcome": "소스 변경 후 index를 확인합니다.",
+          "explain": "소스 수정이 벡터를 자동으로 업데이트하지는 않습니다.",
+          "next": "second"
+        },
+        {
+          "label": "검색이 알아서 변경 사항을 감지할 때까지 기다립니다.",
+          "verdict": "avoid",
+          "outcome": "검색에서 오래된 콘텐츠가 계속 반환될 수 있습니다.",
+          "explain": "index 업데이트에는 문서화된 ingestion 작업이 필요합니다."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "청크 attribute가 파일 수준 key와 충돌합니다. 의도하지 않은 필터 결과를 막으려면 팀은 어떻게 해야 합니까?",
+      "choices": [
+        {
+          "label": "항상 파일 수준 값이 우선한다고 가정합니다.",
+          "verdict": "avoid",
+          "outcome": "필터가 잘못된 값을 사용할 수 있습니다.",
+          "explain": "충돌 시 청크 메타데이터의 우선순위가 정해져 있습니다."
+        },
+        {
+          "label": "의도적으로 별도 key를 사용하거나 청크 override 동작을 테스트합니다.",
+          "verdict": "best",
+          "outcome": "필터의 의미가 명확하고 검증됩니다.",
+          "explain": "충돌하면 청크 수준 메타데이터가 우선합니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 실수
 - **같은 열을 `fieldsToInclude`와 `fieldsToExclude`에 모두 나열하는 것.** 포함 목록과 제외 목록이 겹치면 Amazon Bedrock이 검증 예외를 던지고 수집이 실패합니다.
 - **CSV 열 메타데이터에 대해 숫자 범위 비교를 기대하는 것.** `RECORD_BASED_STRUCTURE_METADATA`로 추출된 열은 문자열로 저장됩니다. `NUMBER`나 `BOOLEAN` 타입이 필요하면 사이드카 `.metadata.json` 파일을 사용하십시오.
 - **`x-amz-meta-` 헤더를 제자리에서 업데이트하려고 하는 것.** 사용자 정의 S3 메타데이터는 업로드 시점에 고정되며, 변경하려면 객체를 복사해야 합니다. 반면 S3 태그와 주석은 업로드 후에 수정할 수 있습니다.
 - **파일 수준 메타데이터가 Lambda 청크 메타데이터를 덮어쓴다고 가정하는 것.** 사용자 지정 변환 중에 키가 충돌하면, 청크 수준의 `contentMetadata`가 `fileMetadata`를 덮어씁니다.
 - **업데이트를 다시 동기화하거나 직접 수집하는 것을 잊는 것.** S3에서 원본 객체를 수정해도 벡터 인덱스는 자동으로 업데이트되지 않습니다. 데이터 소스 동기화를 실행하거나 파일 직접 수집/삭제를 사용하십시오.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - S3 메타데이터의 차이를 알아야 합니다. 변경 불가능한 `x-amz-meta-` 사용자 정의 메타데이터(2KB 한도), 최대 10개의 객체 태그, 1MB 주석, 분석 쿼리를 위한 S3 Metadata Iceberg 테이블이 여기에 해당합니다.
 - `RECORD_BASED_STRUCTURE_METADATA` 규칙을 알아야 합니다. 헤더 행이 있는 RFC4180 UTF-8 CSV, 단일 `contentFields` 열, `fieldsToInclude`와 `fieldsToExclude` 충돌 동작, CSV 메타데이터 열의 문자열 저장이 해당합니다.
 - 벡터 스토어를 최신 상태로 유지하기 위해 파일 직접 수집/삭제를 사용할 때와 전체 데이터 소스 동기화를 사용할 때를 구별해야 합니다.
 - 두 가지 `customTransformationConfiguration`(`POST_CHUNKING`) Lambda 패턴을 알아야 합니다. `no chunking`을 사용하는 사용자 지정 청킹과, 네이티브 청킹과 함께 청크 수준 `contentMetadata`를 보강하는 방식의 차이가 여기에 해당합니다.
+:::
 
 ## 요약
 

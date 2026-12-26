@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail analytics team feeds daily partner product feeds and cataloged Amazon S3 tables into an Amazon Bedrock retrieval and summarization pipeline. Last week, a partner changed a price column to text strings and sent duplicate product descriptions with thousands of blank rows. No pre-ingestion validation gate existed, so the corrupted records entered the pipeline, skewed downstream summaries, and wasted foundation model inference tokens on garbage input. A design review now requires automated checks at rest and in transit, interactive profiling for new feeds, and operational metrics that alert on-call engineers before bad data reaches a model.
+:::
 
 ## What you need to know
 
@@ -114,20 +114,28 @@ In this design, the Glue ETL job handles batch files and routes failed records t
 | SageMaker Data Wrangler | Interactive profiling and feature prep for new datasets | Data Insights and Quality Report, visualizations, target leakage analysis | Interactive workflow, requires Studio Classic 1.3.0+ or Canvas |
 | Custom Lambda + CloudWatch `PutMetricData` | App-specific checks and sub-minute operational alerting | Custom logic, up to 30 dimensions, 1-second high-resolution metrics | Custom code to maintain, per-call `PutMetricData` billing |
 
-## Common pitfalls
+:::predict A nightly catalog batch passes its job status check, but the required product identifier rule reports failures in 7% of rows. Should the team publish the batch?
+No. The failed identifier rule means affected records cannot be reliably associated with products. Hold the batch, inspect the rule results, assign remediation to the data owner, and publish only after the corrected batch meets the agreed contract.
+:::
 
+A validation workflow should distinguish a bad batch from a broken measurement. Start with a defined data contract: required columns, accepted ranges, permitted nulls, and the action for a failed rule. Glue Data Quality rules can express checks and produce results, while Data Wrangler insights can help an analyst inspect distributions and identify unexpected patterns. Neither step should silently repair a value when the intended correction is unknown. Route exceptions to an owner and preserve enough context to reproduce the decision.
+
+For a production ingestion schedule, choose thresholds that match the business consequence. A missing identifier may block a batch because downstream records cannot be matched. A small shift in a numeric distribution may warrant a review rather than a full stop. Publish custom CloudWatch metrics for the conditions operators need to see, such as rejected records or late arrivals, and define an alarm response. A green job status is not a substitute for checking the data quality result. Keep the validation report with the input batch and code version so a later investigation can establish which records were admitted and why.
+
+:::warning Common pitfalls
 - **Running Glue Data Quality directly on nested JSON.** DQDL rules cannot evaluate nested or list-type fields, so flatten nested structs in ETL before checking rules.
 - **Using Data Catalog checks when row-level quarantine is required.** Only Glue ETL Data Quality identifies individual failing records; Data Catalog checks score the table without isolating bad rows.
 - **Publishing statistic sets when percentile alarms are needed.** Aggregating with `--statistic-values` saves API calls, but CloudWatch cannot calculate percentiles unless `SampleCount` is 1 or `Minimum` equals `Maximum`.
 - **Omitting zero values on periodic health metrics.** If a validator emits no metrics during clean runs, an alarm checking for missing data will fire falsely; publish `0` explicitly.
 - **Using the wrong dimension syntax across CLI commands.** `put-metric-data` expects `Key=Value`, whereas `get-metric-statistics` and `put-metric-alarm` require `Name=Key,Value=Value`, and queries must supply every dimension defined on the metric.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know when to choose Glue Data Quality for the Data Catalog (governance, rule recommendations, catalog-wide monitoring) versus Glue ETL jobs (proactive filtering, identifying failed records, auto scaling, Glue Flex).
 - Know DQDL capabilities: dynamic rules such as `RowCount > avg(last(10))`, ML-based anomaly detection, file rules (`FileFreshness`, `FileSize`), `where` clauses, and the 2,000-rule / 65 KB ruleset limit.
 - Know SageMaker Data Wrangler's role in generating a Data Insights and Quality Report, detecting target leakage, and exporting flows to S3, SageMaker Pipelines, Feature Store, or Python scripts.
 - Know CloudWatch custom metric trade-offs: standard (1-minute) versus high-resolution (1-second) granularity, statistic sets versus raw data points for percentiles, and up to 30 dimensions.
+:::
 
 ## Summary
 

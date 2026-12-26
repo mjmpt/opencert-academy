@@ -1,14 +1,57 @@
 ---
 id: aip-l-4.3
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-4.3
 lang: ko
-title: "GenAI 애플리케이션 모니터링: CloudWatch 지표, 호출 로그, 이상 탐지"
-summary: "CloudWatch 지표, 호출 로그, 이상 탐지 경보를 사용하여 Amazon Bedrock 런타임 추론, Knowledge Bases 수집, Guardrails에 대한 풀스택 관찰 가능성을 구축하는 방법을 설명합니다."
+title: 'GenAI 애플리케이션 모니터링: CloudWatch 지표, 호출 로그, 이상 탐지'
+summary: CloudWatch 지표, 호출 로그, 이상 탐지 경보를 사용하여 Amazon Bedrock 런타임 추론, Knowledge Bases 수집, Guardrails에 대한 풀스택 관찰 가능성을 구축하는 방법을 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-runtime-metrics.html
+  title: Monitor bedrock-runtime inference using CloudWatch metrics
+  checked: 2026-12-06
+  expect:
+  - upfront reservation of input tokens
+  - Estimated Tokens Per Minute
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html
+  title: Monitor model invocation using CloudWatch Logs and Amazon S3
+  checked: 2026-12-06
+  expect:
+  - invocation logging is disabled
+  - Log entry format
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-bases-logging.html
+  title: Monitor knowledge bases using CloudWatch Logs
+  checked: 2026-12-06
+  expect:
+  - PutDeliverySource API
+  - bedrock:AllowVendedLogDeliveryForResource permission
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-guardrails-cw-metrics.html
+  title: Monitor Amazon Bedrock Guardrails using CloudWatch metrics
+  checked: 2026-12-06
+  expect:
+  - guardrails intervened
+  - ApplyGuardrail API
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Anomaly_Detection.html
+  title: Using CloudWatch anomaly detection
+  checked: 2026-12-06
+  expect:
+  - ANOMALY_DETECTION_BAND metric
+  - two weeks of metric data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 기업 지원 애플리케이션이 Knowledge Base 및 Guardrails와 함께 `bedrock-runtime`에서 운영 중입니다. 지난 일주일 동안 사용자들은 오전 피크 시간대에 간헐적인 실패를 보고했고, 재무팀은 토큰 소비가 예상치 못하게 급증했다고 지적했으며, 새로 추가된 여러 컴플라이언스 PDF가 검색 답변에 나타나지 않았습니다. 운영 대시보드는 `ModelId`로 필터링한 `Invocations`만 고정 임계값 경보와 함께 그래프로 보여 주고 있어, 사전 검증 오류를 놓쳤고, 토큰 급증을 일으킨 IAM 호출자를 식별할 수 없었으며, 수집 실패는 전혀 볼 수 없었습니다. 런타임 지표, 모델 호출 로그, 지식 기반 제공 로그, 가드레일 지표, 이상 탐지를 포괄하는 모니터링 아키텍처를 설계해야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -88,20 +131,24 @@ print(delivery_resp["delivery"]["id"])
 
 `APPLICATION_LOGS`가 CloudWatch Logs로 들어오면, 엔지니어는 `level = "ERROR" or level = "WARN"`과 `event.status = "RESOURCE_IGNORED"`로 필터링한 Logs Insights 쿼리를 실행해 건너뛴 PDF의 `status_reasons`를 읽습니다. 동시에 모델 호출 로깅을 CloudWatch Logs와 암호화된 S3 버킷 둘 다에 활성화하여(100 KB를 넘는 페이로드도 성공하도록), `input.inputTokenCount`를 `identity.arn`별로 그룹화하는 Logs Insights 쿼리를 실행해 토큰 급증의 원인 역할을 찾고, 오류 경보에서 `ModelId` 필터를 제거하여 라우팅 전 실패도 포착하며, `InputTokenCount`에 이상 탐지 경보를 붙여 앞으로의 버스트를 동적으로 잡아냅니다.
 
-## 흔한 실수
+:::predict `ModelId`로 필터링된 CloudWatch 오류 alarm은 계속 조용하지만 호출자는 validation 실패를 보고하며, metric에는 `ModelId` 차원이 없습니다. 운영자는 무엇을 먼저 확인해야 합니까?
+오류 alarm에서 `ModelId` 필터를 제거하고 필터링하지 않은 오류 시계열을 확인하십시오. Bedrock이 대상 모델을 확인하기 전에 거부된 요청에는 해당 차원이 없을 수 있습니다. 따라서 애플리케이션에서 오류가 발생해도 필터링된 alarm이 이를 놓칠 수 있습니다.
+:::
 
+:::warning 흔한 실수
 - **오류 경보를 `ModelId`로만 필터링하는 것.** Bedrock이 대상 모델을 해석하기 전에 실패한 요청은 `ModelId` 없이 지표를 내보내므로, 대시보드가 클라이언트 오류와 검증 오류를 과소 집계하게 됩니다.
 - **`EstimatedTPMQuotaUsage`를 정확한 할당량 용량으로 취급하는 것.** 스로틀링은 입력 토큰과 `max_tokens`의 선예약으로 결정되므로, 추정 사용량 지표에만 의존하면 예상치 못한 `InvocationThrottles`가 생길 수 있습니다.
 - **S3 없이 큰 페이로드나 이미지를 CloudWatch Logs로 보내는 것.** CloudWatch Logs는 최대 100 KB의 JSON 본문만 인라인으로 저장합니다. 더 큰 본문과 바이너리 이미지는 데이터 접두사 아래 S3 대상이 필요합니다.
 - **`ModelId` 합계에 `ModelId + ContextWindow`를 더하는 것.** `ContextWindow`(`1M`) 시리즈는 추가 개수가 아니라 `ModelId`의 부분 집합입니다. 둘을 더하면 장문 컨텍스트 사용량이 두 번 집계됩니다.
 - **지원되지 않는 저장소 유형에서 Knowledge Base 로그 전달을 시도하는 것.** 구조화된 데이터 저장소나 Kendra GenAI Index로 구성된 지식 기반에는 제공 `APPLICATION_LOGS` 전달이 지원되지 않습니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - `Invocations`, `InvocationClientErrors`, `InvocationThrottles`에 어떤 요청이 집계되는지, 그리고 `ModelId` 필터링이 초기 실패를 왜 가릴 수 있는지 알아야 합니다.
 - 모델 호출 로깅의 인라인 JSON 100 KB 경계, 더 큰 페이로드와 이미지에 S3가 필수인 이유, `requestMetadata`가 없어도 `identity.arn`으로 호출자 귀속이 가능한 방식을 기억하세요.
 - Knowledge Base 제공 로깅(`PutDeliverySource`, `PutDeliveryDestination`, `CreateDelivery`를 통한 `APPLICATION_LOGS`)과 모델 호출 로깅(`PutModelInvocationLoggingConfiguration`)을 구별하세요.
 - `AWS/Bedrock/Guardrails` 차원(`GuardrailContentSource`, `GuardrailPolicyType`)과, CloudWatch 이상 탐지가 계절성이 있는 GenAI 트래픽 패턴에 어떻게 적응하는지 알아야 합니다.
+:::
 
 ## 요약
 

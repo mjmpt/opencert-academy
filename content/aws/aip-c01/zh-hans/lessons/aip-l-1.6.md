@@ -1,14 +1,45 @@
 ---
 id: aip-l-1.6
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-1.6
 lang: zh-hans
-title: "Amazon Bedrock 基础模型的提示工程基础"
-summary: "组织提示词组件、少样本示例、逐步推理、输出指示符、可复用模板和推理参数，以获得一致的模型输出。"
+title: Amazon Bedrock 基础模型的提示工程基础
+summary: 组织提示词组件、少样本示例、逐步推理、输出指示符、可复用模板和推理参数，以获得一致的模型输出。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html
+  title: Prompt engineering concepts
+  checked: 2026-12-06
+  expect:
+  - few-shot prompting
+  - Prompt template
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/design-a-prompt.html
+  title: Design a prompt
+  checked: 2026-12-06
+  expect:
+  - Use output indicators
+  - Control the model response
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01-domain1.html
+  title: 'Content Domain 1: Foundation Model Integration, Data Management, and Compliance'
+  checked: 2026-12-06
+  expect:
+  - chain-of-thought instruction patterns
+  - output format specifications
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一支财务运营团队在 Amazon Bedrock 上构建了一个工单分诊原型工具，用于对收到的客户邮件进行分类，并提取账户号码和日期。在早期测试中，基础模型返回的是冗长的会话式段落，而不是结构化字段；它会猜测团队分类体系中不存在的类别；并且当邮件中缺少日期时，它还会编造日期。开发人员尝试针对五封示例邮件随意调整措辞，结果在另一批工单上准确率反而下降。您需要使用结构化组件、明确的输出指示符、少样本示例、针对复杂工单的逐步推理、可复用模板，以及严格的测试划分来重新设计提示词，然后再调整推理参数。
+:::
 
 ## 核心知识
 
@@ -109,20 +140,70 @@ print(rendered_prompt)
 
 请注意，`{{INPUT_EMAIL}}` 作为一个干净的模板占位符，会在调用前被替换；示例被隔离在 `<example>` 标签中，并使用 `H:` 和 `A:` 标记；选项则以 `\n` 分隔并明确列出；最终的任务指令位于底部，紧邻 `Assistant:` 之前。在推理阶段，团队会在其留出测试集上将此提示词与 `temperature = 0` 以及较低的最大词元上限搭配使用，然后才将该提示词投入生产。
 
-## 常见误区
+:::predict 工单分类器输出了一段文字，而不是一个获准标签；其少样本示例使用的类别也与当前队列不同。提示词负责人应先修改什么？
+列出允许的标签，直接定义分类任务，并将指令和选项放在工单文本之后。用类别一致且类似当前工单的示例替换不匹配的示例。段落式输出说明输出约定不够明确，而过时示例则传授了相互冲突的分类边界。先明确标签并测试零样本提示词；只有测试表明仍有案例含糊不清时，才添加少量相关示例。说明预期的输出格式，并规定证据不足时的回退方式，然后在下游路由前验证响应。类别不一致时增加示例数量只会强化错误决策并增加 token 成本。
+:::
 
+```oca-lab
+{
+  "id": "aip16-branch-01",
+  "type": "branch",
+  "title": "处理分类不确定的工单",
+  "start": "labels",
+  "nodes": {
+    "labels": {
+      "prompt": "某工单称用户无法登录，但未提供错误代码。分类器返回了一段文字。提示词负责人首先应怎么做？",
+      "choices": [
+        {
+          "label": "要求对工单写一段更详细的描述。",
+          "verdict": "avoid",
+          "outcome": "响应仍可能不符合路由字段的要求。",
+          "explain": "任务需要的是类别，而不是更多文字。"
+        },
+        {
+          "label": "指定获准标签，并要求只输出一个标签。",
+          "verdict": "best",
+          "outcome": "响应有了明确的分类约定。",
+          "explain": "明确选项可减少自由文本输出。",
+          "next": "evidence"
+        }
+      ]
+    },
+    "evidence": {
+      "prompt": "一个测试工单仍介于两个类别之间。现有示例使用的是旧队列。接下来应测试什么？",
+      "choices": [
+        {
+          "label": "根据当前类别定义添加相关的成对示例。",
+          "verdict": "best",
+          "outcome": "模型看到的示例符合当前生效的分类边界。",
+          "explain": "少样本示例应类似真实任务。"
+        },
+        {
+          "label": "保留旧示例，再添加几个无关示例。",
+          "verdict": "avoid",
+          "outcome": "提示词仍在传授过时的分类边界。",
+          "explain": "示例数量无法修复类别不匹配。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见误区
 - **将指令放在较长的上下文段落之前。** 当密集文本紧随其后时，模型会失去对开头指令的关注。应将问题、指令和分类选项放在末尾。
 - **在少样本示例中使用 `Human:` 和 `Assistant:`。** 在示范示例中重复主要的对话分隔符会混淆 Anthropic Claude 模型；应在 `<example></example>` 标签内使用 `H:` 和 `A:`。
 - **省略明确的类别名称或输出指示符。** 要求模型“分类”或“总结”，却不指定类别名称、长度限制或 XML 标签，会产生不一致的散文。
 - **在整个样本数据集上调优提示词。** 如果没有留出测试集，提示词修改就会过度拟合于开发示例，并在未见过的生产输入上失败。
 - **在抽取任务中保留默认的较高 temperature。** 较高的 temperature 会引入不必要的随机性；当您需要可重复、确定性的字段时，请使用 `temperature = 0`。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 掌握四个核心提示词组件（任务/指令、上下文、示范示例、输入文本），以及为何将指令和答案选项放在末尾能够提高准确率。
 - 记住 Bedrock 指南中记录的特定模型格式规则：Claude 的 `\n\nHuman: ... \n\nAssistant:` 以及带有 `H:`/`A:` 的 `<example>` 标签；Titan 的末尾 `\n` 和以换行分隔的选项；以及无状态 API 调用要求在提示词中包含先前的轮次。
 - 区分零样本与少样本提示（简单分类使用 3 到 5 个示例，语义相似的示例可获得更好的准确率），并了解思维链提示（“Think step-by-step”）如何改进复杂推理。
 - 了解如何使用开发集和留出测试集验证泛化能力，并理解 Temperature、Top-p、最大新词元数、结束序列以及模型专属参数（Claude 的 `Top-k`，AI21 Jurassic 的惩罚项）各自控制什么。
+:::
 
 ## 总结
 

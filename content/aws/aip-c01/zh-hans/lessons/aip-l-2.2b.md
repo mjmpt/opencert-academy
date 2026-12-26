@@ -1,14 +1,51 @@
 ---
 id: aip-l-2.2b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-2.2
 lang: zh-hans
-title: "批量、无服务器与异步推理模式"
-summary: "根据批量大小、延迟容忍度和流量模式，在 Amazon Bedrock 批量推理、Amazon SageMaker Serverless Inference 与 SageMaker Asynchronous Inference 之间做出选择。"
+title: 批量、无服务器与异步推理模式
+summary: 根据批量大小、延迟容忍度和流量模式，在 Amazon Bedrock 批量推理、Amazon SageMaker Serverless Inference 与 SageMaker Asynchronous Inference 之间做出选择。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html
+  title: Process multiple prompts with batch inference
+  checked: 2026-12-06
+  expect:
+  - generate responses asynchronously
+  - Amazon S3 bucket
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html
+  title: Deploy models with Amazon SageMaker Serverless Inference
+  checked: 2026-12-06
+  expect:
+  - Serverless Inference
+  - Provisioned Concurrency
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html
+  title: Asynchronous inference
+  checked: 2026-12-06
+  expect:
+  - Asynchronous inference
+  - AsyncInferenceConfig object
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-eventbridge.html
+  title: Monitor Amazon Bedrock job state changes using Amazon EventBridge
+  checked: 2026-12-06
+  expect:
+  - GetModelInvocationJob
+  - Batch inference jobs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一个法律分析团队每周运行三类非交互式工作负载：每晚对 150 万条合同条款使用基础模型进行抽取；一个自定义 PyTorch 文档分类器容器，在短暂的突发之间会空闲数小时；以及一个多模态文档解析器，接收 450 MB 的 PDF 文件包，每个作业最长耗时 25 分钟。若让实时实例全天候运行，会在空闲时段浪费资金；而同步 API 网关则会在 25 分钟的作业上超时。您必须在 Amazon Bedrock 批量推理、Amazon SageMaker Serverless Inference 和 Amazon SageMaker Asynchronous Inference 之间做出选择。
+:::
 
 ## 核心知识
 
@@ -82,19 +119,23 @@ Amazon Bedrock 批量推理允许您将大量提示词存放在 **Amazon S3 存�
 | SageMaker Serverless Inference | 同步请求；内存最高 6144 MB | 缩减至 0；冷启动（`OverheadLatency`），除非使用预置并发 | 仅 CPU 的托管容器（镜像最大 10 GB） | 不支持 GPU、VPC 配置、私有注册表，不能从实时端点回滚 |
 | SageMaker Asynchronous Inference | 最大 1 GB 的 S3 负载；运行时长最长 1 小时 | 请求排队；实例数量可自动扩缩至 0 | 完整的 SageMaker 实例（CPU 或 GPU） | 一旦设置 `AsyncInferenceConfig`，端点只接受 `InvokeEndpointAsync` |
 
-## 常见误区
+:::predict 索赔团队每晚提交大型归档，分析人员需要在次日早晨前拿到结果。另一个客户聊天功能必须在每次交互期间响应。这两种工作负载分别适合哪种推理模式？
+如果完成时限可以接受，则对排队等待处理的归档使用批量推理；聊天则使用同步实时路径。如果交互式请求可以耗时更长并容忍排队响应，可根据负载和延迟要求评估异步推理。应根据工作负载时间安排和响应约定来选择，而不是一味偏好某一种端点。
+:::
 
+:::warning 常见误区
 - **在 Bedrock 批量推理中对 `Converse` 格式使用 `toolConfig`。** 在 `Converse` 批量模式下，包含 `toolConfig` 的记录会以 400 错误失败；当批量作业需要工具定义时，请切换为 `InvokeModel` 调用类型。
 - **尝试将 SageMaker 实时端点转换为无服务器。** 将基于实例的实时端点更新为无服务器会抛出 `ValidationError`，而且将无服务器转换为实时是单向的。
 - **在 SageMaker Serverless Inference 上部署 GPU 或 VPC 隔离的模型。** GPU 和 VPC 配置都不被 Serverless Inference 支持；应改用实时端点或异步端点。
 - **在无服务器容器内生成多个工作进程。** 与实时容器不同，无服务器容器应只运行一个工作进程并加载一份模型副本，以保持在 6 GB 内存上限之内。
 - **持续轮询 `GetModelInvocationJob` 以等待批量作业完成。** 频繁轮询会消耗计算资源并有触发 API 限流的风险；应由 Amazon EventBridge 事件触发后续步骤。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 了解 Bedrock 批量推理会读写 Amazon S3，拒绝在 `Converse` 作业上使用 `toolConfig`（需改用 `InvokeModel`），不在预置模型上运行，并与 EventBridge 集成以获取状态变化。
 - 了解 SageMaker Serverless Inference 的限制（1024 至 6144 MB 内存、5 GB 临时存储、10 GB 容器上限、每端点 200 的最大并发、500 或 1,000 的区域账户并发、`OverheadLatency`、预置并发，以及 GPU 和 VPC 等被排除的功能）。
 - 了解 SageMaker Asynchronous Inference 的规格（通过 S3 传递最大 1 GB 的负载、最长 1 小时的处理时间、`CreateEndpointConfig` 中的 `AsyncInferenceConfig`、`InvokeEndpointAsync`、SNS 通知，以及可自动扩缩至零）。
+:::
 
 ## 总结
 

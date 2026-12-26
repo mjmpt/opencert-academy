@@ -1,14 +1,51 @@
 ---
 id: aip-l-2.3b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-2.3
 lang: ko
-title: "엔터프라이즈 데이터 소스 연결과 CloudFormation 배포"
-summary: "비정형 문서, 정형 SQL 저장소, Amazon Kendra GenAI 인덱스를 기반으로 Amazon Bedrock 지식 베이스를 구성하고, AWS CloudFormation으로 리소스를 배포하는 방법을 설명합니다."
+title: 엔터프라이즈 데이터 소스 연결과 CloudFormation 배포
+summary: 비정형 문서, 정형 SQL 저장소, Amazon Kendra GenAI 인덱스를 기반으로 Amazon Bedrock 지식 베이스를 구성하고, AWS CloudFormation으로 리소스를 배포하는 방법을 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-data.html
+  title: Turning data into a knowledge base
+  checked: 2026-12-06
+  expect:
+  - Amazon Redshift query engine
+  - Amazon S3 Vectors
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-structured.html
+  title: Build a knowledge base by connecting to a structured data store
+  checked: 2026-12-06
+  expect:
+  - GenerateQuery API operation
+  - structured data store
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-kendra-genai-index.html
+  title: Build an Amazon Bedrock knowledge base with an Amazon Kendra GenAI index
+  checked: 2026-12-06
+  expect:
+  - Amazon Kendra GenAI index
+  - Amazon Bedrock Managed Knowledge Base
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/creating-resources-with-cloudformation.html
+  title: Create Amazon Bedrock resources with AWS CloudFormation
+  checked: 2026-12-06
+  expect:
+  - CloudFormation namespaces
+  - multiple AWS accounts and Regions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 리테일 분석 그룹이 엔터프라이즈 어시스턴트를 도입하려고 합니다. 이 어시스턴트는 SharePoint와 Amazon S3에 있는 PDF 및 아키텍처 다이어그램에서 정책 질문에 답해야 하고, Amazon Redshift와 AWS Glue Data Catalog에 저장된 분기별 매출 표를 요약해야 하며, 이미 Amazon Kendra에 색인된 기존 사내 문서 모음을 재사용해야 합니다. 경영진은 또한 모든 지식 베이스와 Bedrock 프로젝트가 수동 콘솔 편집 없이 개발, 스테이징, 운영 계정에 일관되게 배포되기를 요구합니다. 여러분은 데이터 연결 아키텍처를 설계하고 AWS CloudFormation으로 배포를 자동화해야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -91,20 +128,24 @@ if __name__ == "__main__":
 | 정형 표 데이터 | Amazon Redshift, AWS Glue Data Catalog(AWS Lake Formation) | 스키마 메타데이터와 쿼리 기록을 Amazon Redshift 쿼리 엔진을 통해 SQL로 변환 | `Retrieve`, `RetrieveAndGenerate`, `GenerateQuery` |
 | 기존 Kendra 문서 모음 | Amazon Kendra GenAI 인덱스 | 문서를 다시 수집하지 않고 기존 Kendra 인덱스를 재사용 | `Retrieve`, `RetrieveAndGenerate` |
 
-## 흔한 실수
+:::predict 인사팀은 S3의 정책 파일에 관해 질문하고, 재무팀은 이미 SQL 접근용으로 catalog에 등록된 관리형 table에서 합계를 조회합니다. 두 dataset을 모두 벡터 store에 복사해야 합니까?
+아니요. 비정형 정책 문서에는 적합한 Knowledge Base 검색 경로를 사용하고, 재무 query에는 Redshift query engine을 통해 자연어를 SQL로 변환하는 정형 데이터 통합을 사용합니다. 각 소스의 접근 권한과 답변 경로가 데이터 형태에 맞는지 확인합니다. 기존 Kendra GenAI index가 필요한 애플리케이션을 이미 지원한다면 이를 재사용하는 방법도 있습니다.
+:::
 
+:::warning 흔한 실수
 - **정형 Redshift 표를 벡터 청크로 바꾸는 것.** 정형 저장소는 벡터 임베딩 없이 Amazon Redshift 쿼리 엔진을 통해 표를 직접 쿼리합니다. 표 행을 벡터화하면 관계형 필터링과 집계 정확도가 떨어집니다.
 - **워크플로에 SQL 문 자체가 필요한데 `RetrieveAndGenerate`를 고르는 것.** 하위 프로세스가 Bedrock 바깥에서 SQL을 검사, 기록, 실행해야 한다면 독립된 `GenerateQuery` API 작업을 쓰세요.
 - **새 Bedrock 앱만을 위해 새 Kendra GenAI 인덱스를 만드는 것.** 기존 Kendra GenAI 인덱스를 재사용하면 문서를 다시 수집하지 않아도 되지만, 새로 시작하는 구축에는 AWS가 Amazon Bedrock Managed Knowledge Base를 권장합니다.
 - **`AWS::Bedrock`과 `AWS::BedrockMantle` CloudFormation 네임스페이스를 혼동하는 것.** 컨트롤 플레인의 에이전트, 지식 베이스, 플로우, 가드레일, 프롬프트는 `AWS::Bedrock` 아래에 있고, `bedrock-mantle` 프로젝트는 `AWS::BedrockMantle` 아래에 있습니다.
 - **직접 수집을 쓸 수 있는데도 S3의 작은 업데이트 뒤에 전체 동기화를 실행하는 것.** 지원되는 데이터 소스에서는 직접 수집과 직접 삭제를 써서 전체 문서 모음을 느리게 다시 색인하는 일을 피하세요.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 일곱 가지 비정형 데이터 소스와 여덟 가지 벡터 저장소 옵션(Amazon S3 Vectors, OpenSearch Serverless, Aurora RDS, Neptune 포함), 그리고 멀티모달 임베딩 지원을 알아 두세요.
 - 정형 데이터 저장소 통합을 알아 두세요. Amazon Redshift 쿼리 엔진을 통한 Amazon Redshift와 AWS Glue Data Catalog(AWS Lake Formation), 벡터 임베딩이 필요 없음, `GenerateQuery`와 `Retrieve`, `RetrieveAndGenerate`의 차이.
 - 기존 Amazon Kendra GenAI 인덱스를 재사용할 때와 Amazon Bedrock Managed Knowledge Base를 도입할 때를 구분하세요.
 - 반복 가능한 다중 계정 및 다중 리전 배포를 위한 두 가지 CloudFormation 네임스페이스(컨트롤 플레인 리소스용 `AWS::Bedrock`, `bedrock-mantle` 프로젝트용 `AWS::BedrockMantle`)를 알아 두세요.
+:::
 
 ## 요약
 

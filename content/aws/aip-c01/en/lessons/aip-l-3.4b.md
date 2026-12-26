@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An enterprise healthcare technology group is preparing a clinical summarization assistant and a medical-policy retrieval portal for governance sign-off. Internal auditors require a formal artifact capturing each model's intended uses, prohibited uses, risk rating, evaluation metrics, and caveats. Product compliance also asks whether generated text and synthesized speech can carry imperceptible watermarks, how answers from the policy repository prove which document chunks supported each claim, and how subject-matter experts can be organized into a formal evaluation job before launch. You need to combine SageMaker Model Cards, Amazon Bedrock watermarking, Knowledge Base retrieval citations, and human evaluation jobs into a coherent transparency plan.
+:::
 
 ## What you need to know
 
@@ -129,20 +129,24 @@ For the retrieval portal itself, call `RetrieveAndGenerate` so every generated p
 | Knowledge Bases `AgenticRetrieveStream` | Deduplicated chunks and sub-query trace events | Amazon Bedrock Knowledge Bases | Returns retrieved evidence and traces rather than final answer |
 | Bedrock human evaluation jobs | Domain-expert evaluation results | Amazon Bedrock model evaluation | Requires custom prompt dataset and managed work team |
 
-## Common pitfalls
+:::predict The review record shows a watermark signal on one generated sample, while an edited sample has no signal and both passed through different transformations. Can the missing signal establish that the edited sample was written by a person?
+No. Watermark detection is probabilistic and transformations can remove the signal. Record the result as limited evidence, retain the sample history, and use the approved provenance and review process rather than treating absence as authorship proof.
+:::
 
+:::warning Common pitfalls
 - **Treating watermarks as visible disclosures or proof of authorship.** Watermarks are imperceptible, probabilistic signals rather than visible notices; editing, paraphrasing, or short responses can erase them, and missing watermarks never prove human creation.
 - **Using an invalid header value.** Send one `x-openai-watermark` header. Use `true` to opt in and `false` to opt out. Duplicate headers, `True` and `1` cause HTTP 400 on either Responses API endpoint.
 - **Changing default sampling parameters on Claude 4.5 or 4.6 models when watermarking matters.** Non-default `temperature`, `top_p`, or `top_k` values prevent reliable watermark embedding on those models.
 - **Choosing `Retrieve` when you expect built-in citations automatically.** `Retrieve` returns raw source chunks for custom pipelines, whereas `RetrieveAndGenerate` generates the answer with citations and image source attribution attached.
 - **Writing informal wiki docs instead of versioned Model Cards.** Wikis drift from deployed artifacts; SageMaker Model Cards bind `intended_uses`, `risk_rating`, Clarify/Model Monitor JSON reports, and caveats directly to immutable versions in Model Registry.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know the six sections of the SageMaker Model Card JSON schema, the four `risk_rating` enum values (`High`, `Medium`, `Low`, `Unknown`), PDF export, and automatic parsing of Clarify or Model Monitor JSON reports from S3.
 - Contrast watermarking behavior across providers: Nova Sonic speech (on by default, audio only, not transcript), Anthropic Claude text (on by default, affected by non-default sampling on 4.5/4.6), and OpenAI GPT text (off by default, opt in via `x-openai-watermark: true` on the Responses API at either endpoint).
 - Distinguish Knowledge Bases retrieval operations: `Retrieve` (raw chunks), `RetrieveAndGenerate` (full RAG with chunk and image citations), `GenerateQuery` (structured store query generation), and `AgenticRetrieveStream` (iterative sub-query decomposition with trace events).
 - Recognize human-based model evaluation jobs in Bedrock as the mechanism for bringing a managed work team and custom prompt dataset into model quality assessment.
+:::
 
 ## Summary
 

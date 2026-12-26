@@ -1,14 +1,51 @@
 ---
 id: aip-l-2.1
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-2.1
 lang: ko
-title: "Amazon Bedrock Agents, 액션 그룹, 사용자 입력을 활용한 작업 오케스트레이션"
-summary: "Amazon Bedrock Agents의 빌드 타임 스키마, 런타임 전처리와 오케스트레이션 루프, 지식 베이스 통합, 제어 반환(return of control)과 사용자 입력 요청을 설명합니다."
+title: Amazon Bedrock Agents, 액션 그룹, 사용자 입력을 활용한 작업 오케스트레이션
+summary: Amazon Bedrock Agents의 빌드 타임 스키마, 런타임 전처리와 오케스트레이션 루프, 지식 베이스 통합, 제어 반환(return of control)과 사용자 입력 요청을 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html
+  title: Automate tasks in your application using AI agents
+  checked: 2026-12-06
+  expect:
+  - Amazon Bedrock Agents Classic
+  - At least one action group
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents-how.html
+  title: How Amazon Bedrock Agents works
+  checked: 2026-12-06
+  expect:
+  - OpenAPI schema
+  - returns control
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents-action-create.html
+  title: Use action groups to define actions for your agent to perform
+  checked: 2026-12-06
+  expect:
+  - Define actions in the action group
+  - Handle fulfillment of the action
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents-user-input.html
+  title: Configure agent to request information from user to increase accuracy of function prediction
+  checked: 2026-12-06
+  expect:
+  - request more information
+  - builtin ActionGroup
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 호스피탈리티 기업은 기존 Amazon Bedrock Agents Classic 기반 어시스턴트를 운영하고 있습니다. 이 어시스턴트는 투숙객이 호텔 예약을 생성, 조회, 취소할 수 있게 하며, 내부 운영 매뉴얼을 바탕으로 정책 질문에 답합니다. QA 테스트 중 엔지니어들은 두 가지 심각한 문제를 발견했습니다. 첫째, 투숙객이 체크인 날짜를 주지 않고 객실 예약을 요청하면 파운데이션 모델이 기본 날짜를 임의로 만들어 예약 API를 그대로 호출합니다. 둘째, 보안 팀은 에이전트의 Lambda 실행 역할에 규제 대상 결제 마이크로서비스에 대한 직접 쓰기 권한을 부여하는 것을 금지합니다. 따라서 호출하는 웹 백엔드가 매개변수를 검토한 뒤 마지막 API 호출을 직접 실행해야 합니다. 여러분은 에이전트의 빌드 타임 및 런타임 구조를 설명하고, 사용자 입력 요청으로 매개변수 환각을 막고, 제한된 결제 작업에 제어 반환을 사용하는 방법을 설명해야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -161,20 +198,24 @@ Amazon Bedrock Agents는 파운데이션 모델(FM), 지식 베이스, 회사 AP
 
 다음으로 팀은 내장 User input `ActionGroup`을 연결하여 `checkInDate` 또는 `nights` 값이 빠졌을 때 모델이 추측하지 않고 사용자에게 확인 질문을 하도록 합니다. 취소 규칙을 위해 정책 지식 베이스를 연결하고, 에이전트를 준비한 뒤, 트레이스를 켠 상태에서 `TSTALIASID`로 오케스트레이션 근거와 관찰을 검증한 다음, 운영 버전과 별칭을 게시합니다.
 
-## 흔한 실수
+:::predict 호텔 투숙객이 예약을 요청했지만 check-in 날짜를 입력하지 않았습니다. 결제 API는 승인 후 웹 백엔드가 호출해야 하는데 에이전트 추적 기록에는 날짜를 추측한 흔적이 있습니다. 팀은 무엇을 변경해야 합니까?
+작업 스키마에서 check-in 날짜를 필수로 지정하고, 기본 제공 User input 작업 그룹을 활성화하며, 결제 작업이 제어권을 반환하도록 설정합니다. 필수 필드는 오케스트레이션이 확인해야 할 조건을 명확히 합니다. User input은 모델이 날짜를 지어내는 대신 투숙객에게 누락된 날짜를 묻게 합니다. 제어권 반환은 확인된 작업과 매개변수를 웹 백엔드에 전달합니다. 그러면 애플리케이션이 자체 정책에 따라 결제 호출을 승인하고 실행할 수 있습니다. 추적 기록을 활성화하고 `TSTALIASID`에서 준비된 에이전트를 테스트하여, 날짜가 빠지면 질문을 하고 백엔드 검토 전에 결제 작업을 호출하지 않는지 확인합니다. 그런 다음 승인된 버전을 게시하고 운영 환경 alias가 이를 가리키도록 합니다.
+:::
 
+:::warning 흔한 실수
 - **필수 매개변수가 있는 액션 그룹에서 User input을 꺼 두는 것.** 내장 User input 액션 그룹이 없으면 FM은 기본값을 가정하거나 누락된 매개변수 값을 환각으로 만들어 API 호출을 완료할 수 있습니다.
 - **스키마나 지침을 수정한 뒤 에이전트를 준비하지 않는 것.** 빌드 타임 변경은 업데이트된 구성을 패키징하도록 에이전트를 준비하기 전까지 런타임 테스트에 반영되지 않습니다.
 - **후처리가 자동으로 실행된다고 가정하는 것.** 후처리는 기본적으로 꺼져 있으므로, 추가 포맷 단계가 필요할 때만 켜거나 기본 프롬프트 템플릿을 커스터마이즈하세요.
 - **문제 해결 중 런타임 트레이스를 건너뛰는 것.** 에이전트가 잘못된 작업을 고른 이유를 추측하면 시간이 낭비됩니다. 트레이스를 켜면 각 단계의 정확한 근거, 전체 FM 프롬프트, 지식 베이스 쿼리, 관찰이 드러납니다.
 - **새 AWS 계정이 Agents Classic에 가입할 수 있다고 가정하는 것.** Amazon Bedrock Agents Classic의 신규 가입은 닫혀 있으며, 새로운 코드 정의 에이전트는 Amazon Bedrock AgentCore의 Strands Agents SDK를 사용합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - `InvokeAgent`가 시작하는 세 가지 런타임 단계(전처리, 근거와 관찰을 생성하는 반복적 오케스트레이션, 기본적으로 꺼져 있는 선택적 후처리)를 알아 두세요.
 - 두 가지 액션 그룹 스키마 선택지(OpenAPI 스키마와 함수 세부 정보 스키마)와 두 가지 실행 선택지(Lambda 함수 실행과 `InvokeAgent` 응답의 제어 반환)를 구분하세요.
 - 내장 User input `ActionGroup`이 필수 필드가 빠졌을 때 사용자에게 물어서 FM의 매개변수 환각을 어떻게 막는지 기억하세요.
 - 빌드 타임 워크플로를 알아 두세요. FM, 지침, 최소 하나의 액션 그룹 또는 지식 베이스를 구성하고, 필요하면 네 가지 기본 프롬프트 템플릿을 커스터마이즈하고, 에이전트를 준비하고, 트레이스와 함께 `TSTALIASID`에서 테스트한 뒤, 버전과 별칭으로 배포합니다.
+:::
 
 ## 요약
 

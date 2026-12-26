@@ -1,14 +1,51 @@
 ---
 id: aip-l-1.1b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-1.1
 lang: zh-hans
-title: "概念验证与 AWS Well-Architected 透镜的标准化审查"
-summary: "借助 Amazon Bedrock Playground 和 API 快速入门验证生成式 AI 的可行性，并在 AWS Well-Architected Tool 中标准化架构审查。"
+title: 概念验证与 AWS Well-Architected 透镜的标准化审查
+summary: 借助 Amazon Bedrock Playground 和 API 快速入门验证生成式 AI 的可行性，并在 AWS Well-Architected Tool 中标准化架构审查。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/playgrounds.html
+  title: Generate responses in the console using playgrounds
+  checked: 2026-12-06
+  expect:
+  - experiment with foundation models
+  - provisioned throughput
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/getting-started-api.html
+  title: Get started with the API
+  checked: 2026-12-06
+  expect:
+  - AmazonBedrockFullAccess
+  - temporary credentials
+- url: https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/generative-ai-lens.html
+  title: 'Generative AI Lens: AWS Well-Architected Framework'
+  checked: 2026-12-06
+  expect:
+  - AWS Well-Architected Tool
+  - continuous improvement
+- url: https://docs.aws.amazon.com/wellarchitected/latest/userguide/lenses.html
+  title: Using lenses in AWS WA Tool
+  checked: 2026-12-06
+  expect:
+  - Lens Catalog
+  - maximum of 20 lenses
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一支零售工程团队需要一个为期两周的概念验证（PoC），以测试 Amazon Bedrock 模型能否起草准确的客户服务回复并对退货进行分类。开发人员希望先在浏览器中快速测试，随后再从本地工作站和 Amazon SageMaker AI 笔记本中使用 Python 脚本进行测试。与此同时，云架构委员会要求，任何 PoC 在迁移到生产环境之前都必须经过可重复的审查流程，以免各团队自行拟定不一致的安全或成本检查清单。
+:::
 
 ## 核心知识
 
@@ -91,20 +128,74 @@ AWS WA Tool 支持两类透镜：
 
 请注意一个关键的 IAM 细节：带有 `DateGreaterThan` 的显式 `Deny` 会在时间戳过期后阻止所有操作，而 `AmazonBedrockFullAccess` 和 `MarketplaceBedrock` 则在测试窗口期间允许使用 Bedrock 并订阅模型。投产之前，架构师会将生成式 AI 透镜导入 AWS WA Tool，将其添加到工作负载中（保持在 20 个透镜的上限之内），并记录审查结果和改进计划，涵盖安全性、可靠性、成本优化和卓越运营。
 
-## 常见误区
+:::predict Playground 试用对 18 个（共 20 个）经过评审的策略提示答对了，但使用的是粘贴的摘录和一个操作员账户。这足以批准投入生产吗？
+不够。该结果只能支持有限的质量比较，不能证明已具备生产就绪条件。应使用维护中的手册来源测试检索，并在批准前检查应用凭证、权限、运维行为和其余失败案例。
+:::
 
+有用的概念验证应记录每次试验的确切问题、模型标识符、推理设置、输入版本和评审结果。比较集应足够小，便于评审人员检查，同时包含常规请求和已知难例。Playground 结果可以揭示模型是否遵循指定格式，或是否遗漏必填字段。但它本身不能证明并发负载下的生产行为、服务级别，或对业务系统的安全访问。只有团队能够说明哪些证据支持下一项决策后，才从控制台探索转到 API quickstart。
+
+进行 Well-Architected 评审时，为每项发现指定负责人和证据来源。关于回答质量的发现可以指向经过评审的评估集。关于凭证的发现应指向应用预期的访问方式和最小必要权限。关于容量的发现应说明预期流量及其测量依据。这样在模型、提示或数据源变更时，评审仍可重复进行。原型数据必须适合当前环境，并记录生产部署前必须替换的内容。
+
+```oca-lab
+{
+  "id": "aip11b-branch-01",
+  "type": "branch",
+  "title": "评审运维决策",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "原型根据粘贴的手册文本回答策略问题。要认定它已具备生产就绪条件，应先收集哪些证据？",
+      "choices": [
+        {
+          "label": "使用维护中的来源测试经过评审的问题，并检查访问和运维要求。",
+          "verdict": "best",
+          "outcome": "评审会检查依据来源和生产责任。",
+          "explain": "Playground 试用成功不能证明来源是最新的，也不能证明已具备部署条件。",
+          "next": "second"
+        },
+        {
+          "label": "演示看起来可信，所以批准。",
+          "verdict": "avoid",
+          "outcome": "重要的生产证据仍未经过测试。",
+          "explain": "小型演示并不等于完整的架构评审。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "评估结果可接受，但有一次失败涉及必填响应字段。下一步应做什么？",
+      "choices": [
+        {
+          "label": "记录失败，修正或否决候选方案，然后重新运行经过评审的案例集。",
+          "verdict": "best",
+          "outcome": "该决策与明确的验收条件关联。",
+          "explain": "必填字段属于响应契约的一部分。"
+        },
+        {
+          "label": "忽略这一个案例并立即批准。",
+          "verdict": "avoid",
+          "outcome": "已知的契约失败会进入生产环境。",
+          "explain": "平均值不能抵消必需条件未满足的问题。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见误区
 - **尝试在控制台 Playground 中测试自定义模型。** 控制台 Playground 不支持自定义模型；应通过 API 调用带 Provisioned Throughput 的自定义模型。
 - **将凭证提交到 PoC 代码仓库。** 切勿在项目目录中放置明文访问密钥或凭证文件，开发时也切勿使用根用户凭证。
 - **保留 `AmazonBedrockFullAccess` 和长期 IAM 密钥。** 应将 `AmazonBedrockFullAccess` 替换为限定范围的策略，使用 `aws:CurrentTime` 让临时 IAM 用户密钥过期，并在测试结束后删除测试 IAM 用户。
 - **跳过第三方模型的模型市场权限。** 订阅提供商模型的主体需要 `aws-marketplace:ViewSubscriptions`、`aws-marketplace:Subscribe` 和 `aws-marketplace:Unsubscribe`。
 - **将 WA Tool 审查视为一次性事件。** 生成式 AI 透镜包含持续改进的内容；随着模型、提示词和定制需求的演变，应重新评估工作负载。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 了解控制台 Playground 支持以交互方式测试提示词和推理参数，但自定义模型需要带 Provisioned Throughput 的编程式 API 调用。
 - 优先使用临时凭证（IAM 角色或 IAM Identity Center），而非长期 IAM 用户访问密钥；如果必须使用访问密钥，请使用 `aws:CurrentTime` 上的 `DateGreaterThan` 强制设置过期时间。
 - 掌握 AWS WA Tool 透镜机制：Well-Architected 框架透镜会自动应用，Lens Catalog 透镜由 AWS 维护，自定义透镜由用户定义并可跨账户共享，每次可添加 5 个，每个工作负载最多 20 个。
 - 记住，生成式 AI 透镜需要从公共 AWS Well-Architected 自定义透镜 GitHub 仓库导入到 AWS WA Tool 中。
+:::
 
 ## 总结
 

@@ -1,14 +1,45 @@
 ---
 id: aip-l-1.5
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-1.5
 lang: ko
-title: "청킹 전략, 파싱 옵션 및 Titan Text Embeddings V2"
-summary: "Amazon Bedrock Knowledge Bases에서 문서 파싱과 청킹 전략을 선택하고, Amazon Titan Text Embeddings V2 차원을 정하는 방법을 설명합니다."
+title: 청킹 전략, 파싱 옵션 및 Titan Text Embeddings V2
+summary: Amazon Bedrock Knowledge Bases에서 문서 파싱과 청킹 전략을 선택하고, Amazon Titan Text Embeddings V2 차원을 정하는 방법을 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html
+  title: How content chunking works for knowledge bases
+  checked: 2026-12-06
+  expect:
+  - Hierarchical chunking
+  - Semantic chunking
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-advanced-parsing.html
+  title: Parsing options for your data source
+  checked: 2026-12-06
+  expect:
+  - default parser
+  - Bedrock Data Automation
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/titan-embedding-models.html
+  title: Amazon Titan Text Embeddings models
+  checked: 2026-12-06
+  expect:
+  - amazon.titan-embed-text-v2:0
+  - Requests Per Minute
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 엔지니어링 팀이 40,000건의 재무 보고서, 복잡한 다이어그램이 포함된 기술 매뉴얼, 제품 사양 표를 대상으로 Amazon Bedrock Knowledge Base를 구축했습니다. 사용자는 두 가지 검색 실패를 발견했습니다. 표의 행이 청크 사이에서 반으로 잘려 모델이 핵심 수치를 놓쳤고, 수백만 개의 구절이 인덱싱되면서 벡터 스토리지 사용량이 빠르게 늘었습니다. 프로덕션으로 확장하기 전에, 올바른 파서를 고르고, 표와 문맥을 보존하는 청킹 전략을 선택하고, 검색 정확도와 스토리지 비용의 균형을 맞추는 Amazon Titan Text Embeddings V2 차원을 정해야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -85,20 +116,28 @@ except ClientError as err:
 | 의미 기반 청킹 | FM이 버퍼 크기와 분할 백분위수를 기준으로 문장을 묶음 | 코퍼스 규모에 따라 FM 비용 추가 | 주제 전환이 중요한 서술형 문서 |
 | 청킹 없음 | 문서 하나가 청크 하나 | 페이지 인용과 페이지 번호 필터 비활성화 | 미리 분할된 파일 또는 사용자 지정 Lambda 청킹 |
 
-## 흔한 실수
+:::predict 검색 테스트에서 512차원은 합의된 검색 점수를 충족하고 1,024차원보다 벡터 저장 공간을 적게 사용합니다. 모든 문서를 다시 색인하기 전에 팀은 무엇을 확인해야 합니까?
+같은 쿼리 집합과 승인 기준으로 결과를 확인하고, 대상 store에 설정된 벡터 dimension을 점검하며, 대표 ingestion 및 검색 샘플을 검증하십시오. 전체 재색인을 예약하기 전에 배치의 RPM 용량도 추정하십시오.
+:::
 
+chunking은 검색 작업과 소스 구성에 맞춰 결정해야 합니다. 정책 설명서에서는 유용한 청크에 section 제목과 규칙을 정의하는 인접 조건이 필요할 수 있습니다. 재무 보고서에서는 표의 행과 레이블을 함께 이해할 수 있어야 합니다. 작은 청크는 일치 항목을 더 구체적으로 만들 수 있고, 더 큰 청크나 parent 청크는 맥락을 유지할 수 있습니다. 검색 관련성과 함께, 검토자가 생략된 내용을 추측하지 않고 반환된 구절을 해석할 수 있는지도 테스트하십시오.
+
+임베딩 dimension도 측정에 근거해 절충해야 합니다. 작은 벡터는 저장 공간과 메모리 요구량을 줄이지만, dimension을 바꾸기 전에 같은 대표 쿼리 집합으로 검색 품질을 비교해야 합니다. 대규모 색인 작업은 요청량을 추정하고 RPM 용량을 검증하십시오. 서비스는 분당 요청 수에 따라 임베딩 요청을 제한합니다. 배치 색인과 실시간 검색은 지연 시간 요구가 다르므로 각 경로에 맞는 호출 방식을 선택하십시오. 임베딩 응답과 대상 store에서 선택한 벡터 dimension을 일치시키고, 전체 corpus를 처리하기 전에 소규모 ingestion 및 검색 샘플을 검증하십시오.
+
+:::warning 흔한 실수
 - **비용을 확인하지 않고 혼합 PDF 버킷에 BDA나 FM 파싱을 켜는 것.** 고급 파서는 데이터 소스의 모든 `.pdf`에 실행되며, 무료 기본 파서로 처리할 수 있는 텍스트 전용 PDF도 포함됩니다.
 - **Titan Text Embeddings에 TPM 할당량 증가를 요청하는 것.** Bedrock의 임베딩 모델은 TPM(Tokens Per Minute)이 아니라 RPM(Requests Per Minute)으로 스로틀링됩니다.
 - **S3 벡터 버킷과 8,000토큰을 넘는 계층적 청킹을 결합하는 것.** 큰 부모 청크와 첨부된 10,000자 표 문맥은 S3 벡터 버킷의 메타데이터 크기 한도를 넘을 수 있습니다.
 - **페이지 수준 인용이 필요한데 청킹 없음을 사용하는 것.** 청킹 없음을 선택하면 인용에서 페이지 번호가 제거되고 `x-amz-bedrock-kb-document-page-number`로 필터링할 수 없습니다.
 - **Titan Text Embeddings V2에서 언어 간 검색에 의존하는 것.** 한 언어로 문서를 인덱싱하고 다른 언어로 질의하면 최적 이하의 결과가 나옵니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 세 가지 파서를 비교할 수 있어야 합니다. 기본 파서(무료, 텍스트 전용), Bedrock Data Automation(페이지/이미지 단위 요금, 프롬프트 사용자 지정 없음), 파운데이션 모델(토큰 요금, 사용자 지정 프롬프트, 총 100GB 파일 한도)이며, 고급 파서는 모든 PDF를 처리한다는 점을 알아야 합니다.
 - 청킹의 트레이드오프를 알아야 합니다. 기본(약 300토큰), 고정 크기, 계층적(자식 검색 후 부모 반환, 절대 겹침 토큰), 의미 기반(`Maximum tokens`, `Buffer size`, `Breakpoint percentile threshold`, 추가 FM 비용), 청킹 없음의 제약이 여기에 해당합니다.
 - 마크다운 표와 그림에 대한 더 넓은 문맥 첨부 기능(최대 10,000자, `numberOfResults`보다 적은 결과, S3 벡터 버킷용 `AMAZON_BEDROCK_TEXT` 및 `AMAZON_BEDROCK_METADATA` 키)을 알아야 합니다.
 - `amazon.titan-embed-text-v2:0`의 사양을 알아야 합니다. 8,192토큰 / 50,000자, 출력 크기 `1,024`(기본), `512`, `256`, 지연 시간 최적화 엔드포인트와 배치 작업의 차이, RPM 스로틀링이 여기에 해당합니다.
+:::
 
 ## 요약
 

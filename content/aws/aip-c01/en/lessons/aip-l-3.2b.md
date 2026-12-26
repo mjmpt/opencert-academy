@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A health insurance carrier operates a claims assistant on Amazon Bedrock supported by an Amazon S3 document repository. After a privacy compliance audit, the engineering team receives four urgent action items. First, auditors discovered raw email addresses and Social Security numbers inside CloudWatch model invocation logs and inside tool call arguments, even though a Bedrock guardrail was configured to mask PII. Second, 50,000 historical claim transcripts stored in S3 must be scrubbed of PII before knowledge base ingestion. Third, security wants continuous monitoring across all S3 buckets to catch newly uploaded unencrypted PII or accidentally public buckets. Fourth, legal requires zero data retention enforced across the AWS account and enforced by Organization policy, while clarifying how newer models with human review requirements behave.
+:::
 
 ## What you need to know
 
@@ -150,20 +150,71 @@ aws bedrock get-project \
 
 Combining this project-level `none` retention setting with an SCP denying `bedrock:DataRetentionMode` values other than `none`, CloudWatch log data protection on invocation log groups, Comprehend batch redaction before S3 knowledge base ingestion, and Macie automated discovery on S3 buckets closes every privacy gap raised in the audit.
 
-## Common pitfalls
+:::predict Evidence: an audit finds sensitive fields in source documents copied to an S3 knowledge base, while the organization requires retained Bedrock data to use the none setting. What should be corrected?
+Apply the organization’s retention restriction and verify the effective setting for each relevant Region. Redact sensitive fields before documents enter the S3 knowledge base, then review the resulting source data and invocation logging configuration. Retention controls do not remove sensitive values already present in an ingestion source.
+:::
 
+```oca-lab
+{
+  "id": "privacy-ingestion",
+  "type": "branch",
+  "title": "Protect knowledge base inputs",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A team finds customer account numbers in documents before S3 knowledge base ingestion. What is the correct next step?",
+      "choices": [
+        {
+          "label": "Ingest the documents unchanged and rely on a Bedrock retention setting.",
+          "verdict": "avoid",
+          "outcome": "Sensitive values remain in the knowledge base source.",
+          "explain": "A retention setting governs retained inference data, not existing source documents."
+        },
+        {
+          "label": "Redact the sensitive fields before ingestion and inspect the resulting source documents.",
+          "verdict": "best",
+          "outcome": "The knowledge base receives the reviewed content.",
+          "explain": "Retention settings do not remove sensitive values from the source corpus.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The redacted corpus is ready. What should the team verify before enabling the application?",
+      "choices": [
+        {
+          "label": "Confirm the organization retention restriction is effective in each relevant Region and review logging access.",
+          "verdict": "best",
+          "outcome": "The deployment matches the data handling requirement.",
+          "explain": "Effective configuration and log access both matter to the audit.",
+          "next": ""
+        },
+        {
+          "label": "Assume the restriction applies globally after setting it in one Region.",
+          "verdict": "avoid",
+          "outcome": "A Region may use a different retention configuration.",
+          "explain": "The lesson’s controls require checking the applicable Regions."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Assuming Bedrock PII masking protects CloudWatch invocation logs or tool calls**: Invocation logs capture the unmodified input, trace `match` fields contain original PII, and tool fields (`toolUse.input`, `toolResult`, `toolSpec`) are not evaluated by sensitive information filters.
 - **Relying on `store=false` in the Responses API for zero data retention**: Some models still retain data for safety review unless the retention mode is explicitly set to `none`.
 - **Omitting `CreateProject` and `UpdateProject` from data retention SCPs**: Because project mode overrides account mode, restricting only `PutAccountDataRetention` leaves a bypass through projects.
 - **Using regex lookaround syntax in `regexesConfig`**: Guardrail custom regex filters do not support lookaround matches and will fail validation.
 - **Testing Bedrock PII detection with single-word inputs**: The ML detector is context-dependent; single words or bare numbers without surrounding prose reduce detection accuracy.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know the exact blind spots of **Bedrock sensitive information filters**: `toolUse.input`/`toolResult`/`toolSpec`, CloudWatch model invocation logs (use CloudWatch log data protection), and trace `match` fields.
 - Know when to use **Amazon Comprehend PII** (English/Spanish document detection up to 100 KB sync with offsets, or asynchronous batch S3 redaction with `*`) versus **Amazon Macie** (S3 bucket security posture, automated sampling discovery vs targeted jobs, custom data identifiers with proximity rules, EventBridge/Security Hub findings).
 - Memorize the **Bedrock data retention precedence** (`project -> account -> model default` first non-`inherit` value) and mode ordering (`none < default < aws_review < provider_data_share`).
 - Know that **`aws_review`** retains data within AWS for up to 30 days for AWS review only where a model requires it, never shares content with model providers, and setting `none` blocks models requiring retention with `ValidationException`.
+:::
 
 ## Summary
 

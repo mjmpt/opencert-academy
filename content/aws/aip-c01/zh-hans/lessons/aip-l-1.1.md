@@ -1,14 +1,45 @@
 ---
 id: aip-l-1.1
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-1.1
 lang: zh-hans
-title: "在 Amazon Bedrock 上设计 AWS 生成式 AI 架构"
-summary: "使用 Amazon Bedrock 基础模型、集成模式、部署选项和 Well-Architected 原则，将业务需求转化为 AWS 生成式 AI 架构。"
+title: 在 Amazon Bedrock 上设计 AWS 生成式 AI 架构
+summary: 使用 Amazon Bedrock 基础模型、集成模式、部署选项和 Well-Architected 原则，将业务需求转化为 AWS 生成式 AI 架构。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+  title: Overview
+  checked: 2026-12-06
+  expect:
+  - Amazon Bedrock is a fully managed service
+  - bedrock-runtime endpoint
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html
+  title: Key terminology
+  checked: 2026-12-06
+  expect:
+  - Retrieval augmented generation
+  - Provisioned Throughput
+- url: https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/generative-ai-lens.html
+  title: 'Generative AI Lens: AWS Well-Architected Framework'
+  checked: 2026-12-06
+  expect:
+  - Operational excellence
+  - shared responsibilities
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家财富管理公司希望搭建一个内部助手，用于汇总客户投资组合、回答合规手册中的政策问题，并触发投资组合再平衡工作流。架构团队最初提议在虚拟机上托管开放权重模型，并编写定制推理服务器。在一次设计评审中，您需要将这些业务需求映射到托管式 AWS 架构，判断何时直接调用基础模型即可、何时需要检索或编排，并使设计与 AWS Well-Architected 指南保持一致。
+:::
 
 ## 核心知识
 
@@ -92,20 +123,28 @@ print(response["output"]["message"]["content"][0]["text"])
 
 使用 `converse` 而非 `invoke_model`，可以在日后更换提供商时保持消息结构统一，同时保留空间，以便在 `content` 块中叠加 RAG 上下文，或在需要多步操作时切换为代理。
 
-## 常见误区
+:::predict 投资组合摘要可以使用提供的账户数据，而策略问题需要当前手册。哪些路径应使用检索，哪些可以直接推理？
+直接推理请求中包含的账户数据并生成摘要。策略问题使用 RAG，让检索到的手册段落为回答提供依据。任何再平衡操作都应置于经授权的工作流之后，因为生成文本本身并不代表已获准更改持仓。
+:::
 
+投资组合助手有三项不同工作。策略回答需要当前合规文本，投资组合摘要需要提供的账户数据，再平衡变更会影响客户持仓。直接向模型发出请求可以总结提示中包含的数据，但无法补充缺失的手册，也无法安全地判断何时应调整投资组合。在策略处理路径中加入 Knowledge Base 检索步骤，并将再平衡工作流置于明确授权的应用操作之后，同时进行验证并设置可审计的审批边界。只有请求确实需要多步骤协调时，智能体才有用。
+
+架构评审期间，为每项工作记下输入、真实数据来源、输出和后果。然后使用有代表性且获准使用的示例测量回答质量与延迟。如果检索结果缺失或过时，回答路径应说明这一限制，而不是自信地给出策略结论。如果模型评估表明较简单的模式已达到目标，就不要增加编排。只有在测得的流量证明容量承诺合理后，才预留模型容量。这样，所选 Bedrock 模式就能对应业务需求、运维责任、可靠性和成本。
+
+:::warning 常见误区
 - **对单轮任务使用代理。** 当一次直接的 `converse` 调用或 RAG 查询即可解决问题时，循环式编排会增加延迟和词元成本。
 - **在尝试 RAG 之前训练自定义模型。** 微调调整的是模型针对任务的行为参数，而非快速变化的事实。当政策或目录经常变化时，请使用 RAG。
 - **忽视代理中的过度代理权。** 授予代理对企业 API 的无限制写入权限，违背了安全性支柱。应限定操作范围并校验输入。
 - **不必要地自行托管基座模型。** 为通用 FM 推理运行自定义 GPU 服务器，相比 Amazon Bedrock 会增加卓越运营和可持续性方面的开销。
 - **在早期原型阶段购买 Provisioned Throughput。** 只有在模型评估和流量规模确认所选模型与词元速率后，才应锁定 Provisioned Throughput。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分基座模型、RAG（查询、增强提示词、生成）、编排、代理，以及模型定制（使用有标签数据和超参数进行微调）。
 - 了解对于新应用，推荐使用 `bedrock-runtime`，它支持 `Converse`、`InvokeModel`、Anthropic `Messages`，以及 OpenAI `Responses` 和 `Chat Completions` API。
 - 将生成式 AI 透镜的支柱映射到设计目标：安全性（过度代理权、有害输出、提示词安全）、可靠性（优雅的故障处理、工件版本管理、分布式推理）以及可持续性（无服务器架构、模型效率）。
 - 在界定负责任 AI 控制措施的范围时，认识到模型生产方、提供方和使用方之间的共同责任模型。
+:::
 
 ## 总结
 

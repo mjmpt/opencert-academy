@@ -1,14 +1,51 @@
 ---
 id: aip-l-5.2b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-5.2
 lang: ja
-title: "ナレッジベースの検索、ガードレール、呼び出しログのトラブルシューティング"
-summary: "検索のチャンク分割の異常を診断し、ナレッジベースのクエリをテストし、ガードレールのトレース違反を確認し、モデル呼び出しログを使ってプロンプトを監査する方法を解説します。"
+title: ナレッジベースの検索、ガードレール、呼び出しログのトラブルシューティング
+summary: 検索のチャンク分割の異常を診断し、ナレッジベースのクエリをテストし、ガードレールのトレース違反を確認し、モデル呼び出しログを使ってプロンプトを監査する方法を解説します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-test.html
+  title: Test your knowledge base with queries and responses
+  checked: 2026-12-06
+  expect:
+  - AgenticRetrieveStream operation
+  - optional metadata filters
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html
+  title: How content chunking works for knowledge bases
+  checked: 2026-12-06
+  expect:
+  - child and parent chunks
+  - Breakpoint percentile threshold
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-test.html
+  title: Test your guardrail
+  checked: 2026-12-06
+  expect:
+  - X-Amzn-Bedrock-Trace to ENABLED
+  - returned only for the last chunk
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html
+  title: Monitor model invocation using CloudWatch Logs and Amazon S3
+  checked: 2026-12-06
+  expect:
+  - CloudWatch Logs Insights
+  - up to 100 KB in size
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 Amazon Bedrock 上で顧客向けのナレッジベースアシスタントを公開した後、本番環境で 3 つの品質の不具合が表面化しました。第一に、価格表を対象とするクエリが、要求された `numberOfResults` より少ないチャンクを返し、いくつかの PDF の引用にはページ番号がありません。第二に、請求の争いに関する無害な顧客の質問が、モデルに届く前に予期せずブロックされています。第三に、一部のユーザーのリクエストがトピック外の回答を引き起こしており、開発者はモデルに送られた正確なプロンプト本文を確認できません。チャンク分割が検索された一節を変える理由を説明し、ナレッジベースの検索を独立してテストし、誤検知を取り除くためにガードレールのトレースを確認し、問題のあるプロンプトを監査するためにモデル呼び出しログを有効にする必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -107,20 +144,24 @@ print("Caller:", log_entry["identity"]["arn"], "Input tokens:", log_entry["input
 | ガードレールの誤検知によるブロック | 禁止されたトピックが広すぎる、コンテンツフィルターの強度、またはマネージドの単語リスト | `X-Amzn-Bedrock-Trace` を `ENABLED` に設定し、`amazon-bedrock-trace` を確認する | トピックの定義を絞り込み、フィルターの強度を下げ、`DRAFT` でテストする |
 | `ModelInvocationLog` のペイロードが欠けている | 呼び出しが `bedrock-mantle` に届いた、または S3 への配信なしで本文が 100 KB を超えた | エンドポイント名と `GetModelInvocationLoggingConfiguration` を確認する | `bedrock-runtime` の呼び出しをログに記録し、同じリージョンに S3 の保存先を追加する |
 
-## よくある落とし穴
+:::predict ナレッジベースのクエリでは結果を十件要求していますが、返された件数はそれより少なく、チャンクには解析済みテーブルからの広い範囲のコンテキストが含まれています。検索失敗と判断する前に、オペレーターは何を確認すべきですか？
+チャンクの内容と解析動作を調べ、広い範囲で共有されるコンテキストがないか確認してください。解析済みテーブルや図では、重複する内容を組み合わせたコンテキストが返されることがあります。その場合、要求した結果上限が高くても、異なる結果の件数は少なくなることがあります。
+:::
 
+:::warning よくある落とし穴
 - **`Retrieve` が常に `numberOfResults` 件の項目を返すと想定すること。** パースされた表や図に共有されるより広いコンテキスト、および階層型チャンク分割における親チャンクの置き換えは、重複するコンテキストを 1 つの結果にまとめてしまいます。
 - **S3 ベクトルバケットで、トークン数の多い階層型チャンク分割を使うこと。** サイズを小さく保ち、`AMAZON_BEDROCK_TEXT` と `AMAZON_BEDROCK_METADATA` をフィルタリング不可のキーとして設定しない限り、合計 8,000 トークンを超える結合されたチャンクは、ベクトルのメタデータの上限に達することがあります。
 - **ガードレールが無効なときに `amazon-bedrock-guardrailConfig` を送信すること。** アクティブなガードレールがないのに構成フィールドを渡すこと、有効なときにそれを省略すること、または JSON 以外の `Content-Type` を使うことは、リクエストのエラーを引き起こします。
 - **ストリーミングのガードレールのトレースが早期のチャンクに現れると期待すること。** `InvokeModelWithResponseStream` では、`amazon-bedrock-trace` は最後のチャンクにだけ現れます。
 - **`bedrock-mantle` に送信された呼び出しや 100 KB を超える画像を CloudWatch Logs でクエリすること。** 呼び出しログは `bedrock-runtime` の操作だけを記録し、100 KB を超えるペイロードやバイナリの画像には S3 の保存先が必要です。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - パースされたマークダウンの表や図（最大 10,000 文字）と、階層型の子から親への置き換えが、返される結果の件数をどのように減らすか、そしてチャンク分割なしが `x-amz-bedrock-kb-document-page-number` を取り除く理由を把握してください。
 - `Retrieve`、リランキング、メタデータフィルター、そしてマネージドのナレッジベースに対する `AgenticRetrieveStream` を使って、検索を独立してテストする方法を把握してください。
 - ガードレールのトレースのヘッダー（`X-Amzn-Bedrock-Trace: ENABLED`）、`amazon-bedrock-guardrailConfig` のルール、そして `amazon-bedrock-trace` の構造（`topicPolicy`、`contentPolicy`、`wordPolicy`、`sensitiveInformationPolicy`、`invocationMetrics`）を把握してください。
 - `bedrock-runtime` の対象範囲、CloudWatch Logs のインライン 100 KB の上限、S3 の ACL と KMS の要件、そして `ModelInvocationLog` のフィールド（`identity.arn`、`requestMetadata`、`inputBodyJson`、`inputTokenCount`）を把握してください。
+:::
 
 ## まとめ
 

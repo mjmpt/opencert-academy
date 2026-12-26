@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A financial operations team built a prototype ticket triage tool on Amazon Bedrock to classify incoming customer emails and extract account numbers and dates. In early tests, the foundation model returned long conversational paragraphs instead of structured fields, guessed categories that were not in the team's taxonomy, and invented dates when an email omitted them. Developers tried tweaking the wording ad hoc against five sample emails, which broke accuracy on another batch of tickets. You need to redesign the prompts using structured components, explicit output indicators, few-shot examples, step-by-step reasoning for complex tickets, reusable templates, and a disciplined testing split before tuning inference parameters.
+:::
 
 ## What you need to know
 
@@ -129,20 +129,70 @@ print(rendered_prompt)
 
 Notice how `{{INPUT_EMAIL}}` acts as a clean template placeholder replaced before invocation, examples are isolated in `<example>` tags with `H:` and `A:` markers, choices are listed explicitly with `\n` separators, and the final task directive sits at the bottom right before `Assistant:`. During inference, the team pairs this prompt with `temperature = 0` and a low maximum token limit on their hold-out test set before promoting the prompt.
 
-## Common pitfalls
+:::predict A ticket classifier emits a paragraph instead of one of the approved labels, and its few-shot examples use different categories from the current queue; what should the prompt owner revise first?
+Name the allowed labels, define the classification task directly, and place the instruction and choices after the ticket text. Replace the mismatched demonstrations with examples that use the same categories and resemble current tickets. The paragraph suggests the output contract is underspecified, while the stale examples teach a conflicting boundary. Start with a zero-shot prompt after making the labels explicit; add a small set of relevant examples only if testing shows that cases remain ambiguous. State the expected output shape and a fallback for insufficient evidence, then validate the response before downstream routing. Increasing example count without aligning the categories would reinforce the wrong decisions and add token cost.
+:::
 
+```oca-lab
+{
+  "id": "aip16-branch-01",
+  "type": "branch",
+  "title": "Triage an uncertain ticket",
+  "start": "labels",
+  "nodes": {
+    "labels": {
+      "prompt": "A ticket says the user cannot sign in, but gives no error code. The classifier returns a paragraph. What should the prompt owner do first?",
+      "choices": [
+        {
+          "label": "Ask for a more detailed paragraph about the ticket.",
+          "verdict": "avoid",
+          "outcome": "The response still may not fit the routing field.",
+          "explain": "The task needs a category, not more prose."
+        },
+        {
+          "label": "Specify the approved labels and require one label as output.",
+          "verdict": "best",
+          "outcome": "The response has a clear classification contract.",
+          "explain": "Named choices reduce free-form output.",
+          "next": "evidence"
+        }
+      ]
+    },
+    "evidence": {
+      "prompt": "A test ticket still falls between two categories. The existing examples use an old queue. What should be tested next?",
+      "choices": [
+        {
+          "label": "Add relevant paired examples using the current category definitions.",
+          "verdict": "best",
+          "outcome": "The model sees examples that match the active boundary.",
+          "explain": "Few-shot examples should resemble the real task."
+        },
+        {
+          "label": "Keep the old examples and add several unrelated examples.",
+          "verdict": "avoid",
+          "outcome": "The prompt continues teaching stale boundaries.",
+          "explain": "Example quantity does not repair category mismatch."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Placing instructions above long context passages.** Models lose focus on early directives when followed by dense text. Put the question, instruction, and classification choices at the end.
 - **Using `Human:` and `Assistant:` inside few-shot examples.** Repeating main conversation delimiters inside demonstration examples confuses Anthropic Claude models; use `H:` and `A:` inside `<example></example>` tags instead.
 - **Omitting explicit category names or output indicators.** Asking a model to "classify" or "summarize" without naming categories, length limits, or XML tags produces inconsistent prose.
 - **Tuning prompts on the entire sample dataset.** Without a held-out test set, prompt edits overfit to development examples and fail on unseen production inputs.
 - **Leaving default high temperature on extraction tasks.** High temperature introduces unnecessary randomness; use `temperature = 0` when you need repeatable, deterministic fields.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know the four core prompt components (task/instruction, context, demonstration examples, input text) and why placing instructions and answer choices at the end improves accuracy.
 - Remember model-specific formatting rules documented in Bedrock guidelines: `\n\nHuman: ... \n\nAssistant:` and `<example>` tags with `H:`/`A:` for Claude; trailing `\n` and newline-separated options for Titan; stateless API calls requiring prior turns in the prompt.
 - Distinguish zero-shot from few-shot prompting (3 to 5 examples for simple classification, semantically similar examples for better accuracy) and know how chain-of-thought prompts ("Think step-by-step") improve complex reasoning.
 - Know how to verify generalization using a development set and a hold-out test set, and understand what Temperature, Top-p, Maximum new tokens, End sequence, and model-specific parameters (`Top-k` on Claude, penalties on AI21 Jurassic) control.
+:::
 
 ## Summary
 

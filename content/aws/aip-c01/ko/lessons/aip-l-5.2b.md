@@ -1,14 +1,51 @@
 ---
 id: aip-l-5.2b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-5.2
 lang: ko
-title: "지식 기반 검색, 가드레일, 호출 로그 문제 해결"
-summary: "검색 청킹 이상을 진단하고, 지식 기반 쿼리를 테스트하고, 가드레일 트레이스 위반을 검사하여 오탐을 없애고, 모델 호출 로깅으로 문제가 되는 프롬프트를 감사하는 방법을 설명합니다."
+title: 지식 기반 검색, 가드레일, 호출 로그 문제 해결
+summary: 검색 청킹 이상을 진단하고, 지식 기반 쿼리를 테스트하고, 가드레일 트레이스 위반을 검사하여 오탐을 없애고, 모델 호출 로깅으로 문제가 되는 프롬프트를 감사하는 방법을 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-test.html
+  title: Test your knowledge base with queries and responses
+  checked: 2026-12-06
+  expect:
+  - AgenticRetrieveStream operation
+  - optional metadata filters
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html
+  title: How content chunking works for knowledge bases
+  checked: 2026-12-06
+  expect:
+  - child and parent chunks
+  - Breakpoint percentile threshold
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-test.html
+  title: Test your guardrail
+  checked: 2026-12-06
+  expect:
+  - X-Amzn-Bedrock-Trace to ENABLED
+  - returned only for the last chunk
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html
+  title: Monitor model invocation using CloudWatch Logs and Amazon S3
+  checked: 2026-12-06
+  expect:
+  - CloudWatch Logs Insights
+  - up to 100 KB in size
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 고객 대면 지식 기반 어시스턴트를 Amazon Bedrock에 배포한 뒤, 프로덕션에서 세 가지 품질 버그가 드러납니다. 첫째, 가격 표를 대상으로 한 쿼리가 요청된 `numberOfResults`보다 적은 조각을 반환하고, 여러 PDF 인용에는 페이지 번호가 없습니다. 둘째, 청구 분쟁에 관한 정상적인 고객 질문이 모델에 도달하기도 전에 예상치 못하게 차단됩니다. 셋째, 일부 사용자 요청이 주제에서 벗어난 답변을 유발하는데, 개발자들은 모델로 보내진 정확한 프롬프트 본문을 볼 수 없습니다. 청킹이 검색된 구절을 어떻게 바꾸는지 설명하고, 지식 기반 검색을 독립적으로 테스트하고, 가드레일 트레이스를 검사하여 오탐을 없애고, 문제가 되는 프롬프트를 감사하도록 모델 호출 로깅을 활성화해야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -107,20 +144,24 @@ print("Caller:", log_entry["identity"]["arn"], "Input tokens:", log_entry["input
 | 가드레일의 거짓 양성 차단 | 지나치게 넓은 거부 주제, 콘텐츠 필터 강도, 또는 관리형 단어 목록 | `X-Amzn-Bedrock-Trace`를 `ENABLED`로 설정하고 `amazon-bedrock-trace` 검사 | 주제 정의를 다듬고, 필터 강도를 낮추고, `DRAFT`에서 테스트 |
 | `ModelInvocationLog` 페이로드 누락 | 호출이 `bedrock-mantle`로 갔거나, S3 전달 없이 본문이 100 KB를 넘음 | 엔드포인트 이름과 `GetModelInvocationLoggingConfiguration` 확인 | `bedrock-runtime` 호출을 로깅하고 같은 리전의 S3 대상 추가 |
 
-## 흔한 실수
+:::predict 지식 기반 쿼리가 결과 열 개를 요청했지만 더 적은 수를 반환합니다. 반환된 청크에는 파싱된 표에서 나온 더 넓은 맥락이 포함되어 있습니다. 이를 검색 실패로 판단하기 전에 운영자는 무엇을 확인해야 합니까?
+공유된 더 넓은 맥락이 포함되었는지 청크 내용과 파싱 동작을 확인하십시오. 파싱된 표나 그림은 겹치는 내용을 결합한 맥락을 반환할 수 있습니다. 따라서 요청한 결과 한도가 더 높아도 서로 다른 결과의 수는 줄어들 수 있습니다.
+:::
 
+:::warning 흔한 실수
 - **`Retrieve`가 항상 `numberOfResults`개의 항목을 반환한다고 가정하는 것.** 파싱된 표나 그림에 대한 공유된 더 넓은 맥락과, 계층적 청킹에서의 부모 조각 대체는 중복 맥락을 하나의 결과로 병합합니다.
 - **S3 벡터 버킷에서 토큰 수가 많은 계층적 청킹을 쓰는 것.** 결합된 조각이 8,000토큰을 넘으면 벡터 메타데이터 한도에 닿을 수 있습니다. 크기를 줄이고 `AMAZON_BEDROCK_TEXT`와 `AMAZON_BEDROCK_METADATA`를 필터링할 수 없는 키로 설정하지 않는 한 그렇습니다.
 - **가드레일이 비활성화되어 있는데 `amazon-bedrock-guardrailConfig`를 보내는 것.** 활성 가드레일 없이 구성 필드를 전달하거나, 활성화되어 있는데 생략하거나, JSON이 아닌 `Content-Type`을 쓰면 요청 오류가 발생합니다.
 - **스트리밍 가드레일 트레이스가 초기 청크에 있을 것이라고 기대하는 것.** `InvokeModelWithResponseStream`에서 `amazon-bedrock-trace`는 마지막 청크에만 나타납니다.
 - **`bedrock-mantle`로 보낸 호출이나 100 KB를 넘는 이미지를 CloudWatch Logs에서 찾는 것.** 호출 로깅은 `bedrock-runtime` 작업만 캡처하며, 100 KB를 넘는 페이로드나 바이너리 이미지는 S3 대상이 필요합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 파싱된 마크다운 표나 그림(최대 10,000자)과 계층적 자식-부모 대체가 반환되는 결과 수를 줄이는 이유, 그리고 청킹을 하지 않으면 `x-amz-bedrock-kb-document-page-number`가 사라지는 이유를 알아야 합니다.
 - `Retrieve`, 재순위 지정, 메타데이터 필터로 검색을 따로 테스트하는 방법과, 관리형 지식 기반에 대해 `AgenticRetrieveStream`을 쓰는 방법을 알아야 합니다.
 - 가드레일 트레이스 헤더(`X-Amzn-Bedrock-Trace: ENABLED`), `amazon-bedrock-guardrailConfig` 규칙, `amazon-bedrock-trace` 구조(`topicPolicy`, `contentPolicy`, `wordPolicy`, `sensitiveInformationPolicy`, `invocationMetrics`)를 알아야 합니다.
 - `bedrock-runtime` 범위, CloudWatch Logs의 100 KB 인라인 상한, S3 ACL과 KMS 요건, `ModelInvocationLog` 필드(`identity.arn`, `requestMetadata`, `inputBodyJson`, `inputTokenCount`)를 알아야 합니다.
+:::
 
 ## 요약
 

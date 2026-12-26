@@ -1,14 +1,45 @@
 ---
 id: aip-l-1.3
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-1.3
 lang: zh-hans
-title: "在数据进入模型之前进行验证：Glue Data Quality、Data Wrangler 与 CloudWatch"
-summary: "借助 AWS Glue Data Quality 的 DQDL 规则、SageMaker Data Wrangler 洞察、自定义 Lambda 检查以及 CloudWatch 自定义指标，构建摄取前的数据验证工作流。"
+title: 在数据进入模型之前进行验证：Glue Data Quality、Data Wrangler 与 CloudWatch
+summary: 借助 AWS Glue Data Quality 的 DQDL 规则、SageMaker Data Wrangler 洞察、自定义 Lambda 检查以及 CloudWatch 自定义指标，构建摄取前的数据验证工作流。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html
+  title: AWS Glue Data Quality
+  checked: 2026-12-06
+  expect:
+  - Data Quality Definition Language
+  - AWS Glue Data Catalog
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/data-wrangler.html
+  title: Prepare ML Data with Amazon SageMaker Data Wrangler
+  checked: 2026-12-06
+  expect:
+  - Data Insights and Quality Report
+  - built-in data visualization tools
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/publishingMetrics.html
+  title: Publish custom metrics (PutMetricData / EMF)
+  checked: 2026-12-06
+  expect:
+  - PutMetricData API
+  - High-resolution metrics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一支零售分析团队将每日合作伙伴的产品数据源和已编目的 Amazon S3 表格输入到 Amazon Bedrock 检索与摘要流水线中。上周，某合作伙伴将价格列改为文本字符串，并发送了重复的产品描述以及数千行空白记录。由于当时不存在摄取前的验证关卡，这些损坏的记录进入了流水线，扭曲了下游摘要，并且在无效输入上浪费了基础模型的推理词元。现在的设计评审要求：对静态与传输中的数据进行自动化检查，对新数据源进行交互式分析，并建立运维指标，在不良数据到达模型之前提醒值班工程师。
+:::
 
 ## 核心知识
 
@@ -94,20 +125,28 @@ aws cloudwatch get-metric-statistics \
 || SageMaker Data Wrangler | 对新数据集进行交互式分析和特征准备 | 数据洞察与质量报告、可视化、目标泄漏分析 | 交互式工作流，需要 Studio Classic 1.3.0+ 或 Canvas |
 || 自定义 Lambda + CloudWatch `PutMetricData` | 特定于应用的检查以及亚分钟级的运维告警 | 自定义逻辑、最多 30 个维度、1 秒高分辨率指标 | 需要维护自定义代码，每次 `PutMetricData` 调用均计费 |
 
-## 常见误区
+:::predict 夜间目录批处理通过了作业状态检查，但必需的产品标识符规则报告有 7% 的行失败。团队应发布这批数据吗？
+不应发布。标识符规则失败意味着无法可靠地将受影响记录与产品关联。暂停这批数据，检查规则结果，将修复工作分配给数据负责人，并且只有在修正后的数据符合约定契约后才发布。
+:::
 
+验证工作流应区分数据批次不合格和测量机制故障。先定义数据契约，包括必需列、可接受范围、允许为空的字段，以及规则失败时的处理措施。Glue Data Quality 规则可以表达检查条件并生成结果，Data Wrangler insights 可以帮助分析人员检查分布并发现异常模式。如果不知道预期修正值，任何一步都不应悄悄改写数据。将异常交给负责人，并保留足够上下文以便重现决策。
+
+针对生产数据摄取计划选择与业务后果相符的阈值。缺少标识符可能需要阻止整批数据，因为下游记录无法匹配。数值分布的轻微变化可能只需评审，不必完全停止。为操作员需要关注的情况发布自定义 CloudWatch 指标，例如被拒记录或延迟到达，并定义告警响应。作业状态为绿色，不能代替数据质量结果检查。将验证报告与输入批次和代码版本一并保存，以便后续调查确认哪些记录获准进入以及原因。
+
+:::warning 常见误区
 - **直接在嵌套 JSON 上运行 Glue Data Quality。** DQDL 规则无法评估嵌套或列表类型的字段，因此应先在 ETL 中展平嵌套结构，再检查规则。
 - **在需要行级隔离时使用 Data Catalog 检查。** 只有 Glue ETL 数据质量能够识别单条失败的记录；Data Catalog 检查会为表打分，但无法隔离不良行。
 - **在需要百分位告警时发布统计值集。** 使用 `--statistic-values` 聚合可以节省 API 调用，但除非 `SampleCount` 为 1 或 `Minimum` 等于 `Maximum`，否则 CloudWatch 无法计算百分位数。
 - **在周期性健康指标中省略零值。** 如果验证器在干净运行期间不发出任何指标，检查数据缺失的告警就会误报；应显式发布 `0`。
 - **在各 CLI 命令中使用错误的维度语法。** `put-metric-data` 使用 `Key=Value` 格式，而 `get-metric-statistics` 和 `put-metric-alarm` 要求使用 `Name=Key,Value=Value` 格式，并且查询必须提供该指标定义的全部维度。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 了解何时为 Data Catalog 选择 Glue Data Quality（治理、规则推荐、目录级监控），何时为 Glue ETL 作业选择它（主动过滤、识别失败记录、自动扩缩、Glue Flex）。
 - 了解 DQDL 的功能：动态规则（如 `RowCount > avg(last(10))`）、基于机器学习的异常检测、文件规则（`FileFreshness`、`FileSize`）、`where` 子句，以及 2,000 条规则 / 65 KB 的规则集上限。
 - 了解 SageMaker Data Wrangler 在生成数据洞察与质量报告、检测目标泄漏，以及将数据流导出到 S3、SageMaker Pipelines、Feature Store 或 Python 脚本方面的作用。
 - 了解 CloudWatch 自定义指标的权衡：标准（1 分钟）与高分辨率（1 秒）粒度、用于百分位数的统计值集与原始数据点，以及最多 30 个维度。
+:::
 
 ## 总结
 

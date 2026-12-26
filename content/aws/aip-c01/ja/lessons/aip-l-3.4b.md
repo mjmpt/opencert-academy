@@ -1,14 +1,51 @@
 ---
 id: aip-l-3.4b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-3.4
 lang: ja
-title: "透明性と説明可能性: モデルカード、電子透かし、引用、人による評価"
-summary: "SageMaker Model Cards でモデルの制約を文書化し、生成されたテキストと音声に電子透かしを埋め込み、ナレッジベースの引用を提示し、人による評価ジョブを整理する方法を解説します。"
+title: '透明性と説明可能性: モデルカード、電子透かし、引用、人による評価'
+summary: SageMaker Model Cards でモデルの制約を文書化し、生成されたテキストと音声に電子透かしを埋め込み、ナレッジベースの引用を提示し、人による評価ジョブを整理する方法を解説します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html
+  title: Amazon SageMaker Model Cards
+  checked: 2026-12-06
+  expect:
+  - Intended uses of a model
+  - Risk rating for model card
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/watermarking.html
+  title: Watermarking in Amazon Bedrock
+  checked: 2026-12-12
+  expect:
+  - statistical pattern
+  - add the x-openai-watermark header with the value true
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-retrieval.html
+  title: Retrieving information from data sources using Amazon Bedrock Knowledge Bases
+  checked: 2026-12-06
+  expect:
+  - The RetrieveAndGenerate operation
+  - deduplicated source chunks
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-human.html
+  title: Creating a model evaluation job that use human workers in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - human-based model evaluation job
+  - custom prompt dataset
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある企業のヘルスケアテクノロジーグループは、ガバナンス承認に向けて、臨床要約アシスタントと医療ポリシー検索ポータルを準備しています。社内監査人は、各モデルの想定用途、禁止用途、リスク評価、評価メトリクス、注意事項を記録した正式な成果物を求めています。製品コンプライアンス部門はまた、生成されたテキストと合成音声に知覚できない電子透かしを付与できるか、ポリシーリポジトリからの回答が各主張を支えたドキュメントのチャンクを証明できるか、そして公開前に専門家を正式な評価ジョブとして組織できるかを確認したいと考えています。SageMaker Model Cards、Amazon Bedrock の電子透かし、ナレッジベースの検索による引用、人による評価ジョブを組み合わせて、一貫した透明性の計画を立てる必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -105,20 +142,24 @@ print(response.output_text)
 | Knowledge Bases の `AgenticRetrieveStream` | 重複を除いたチャンクとサブクエリのトレースイベント | Amazon Bedrock Knowledge Bases | 最終的な回答ではなく、取得された根拠とトレースを返します |
 | Bedrock の人による評価ジョブ | ドメインの専門家による評価結果 | Amazon Bedrock のモデル評価 | カスタムのプロンプトデータセットと管理されたワークチームが必要です |
 
-## よくある落とし穴
+:::predict レビュー記録では、生成されたサンプルの一つにウォーターマークのシグナルが確認されました。一方、編集済みサンプルにはシグナルがなく、両者には異なる変換処理が行われています。シグナルがないことから、編集済みサンプルを人が作成したと判断できますか？
+いいえ。ウォーターマークの検出は確率的であり、変換によってシグナルが消えることがあります。結果は限定的な証拠として記録し、サンプルの履歴を保持してください。シグナルの不在を人による作成の証明とみなさず、承認済みの来歴確認とレビュー手順を使用してください。
+:::
 
+:::warning よくある落とし穴
 - **電子透かしを目に見える開示や著作の証明とみなすこと。** 電子透かしは目に見える通知ではなく、確率的で知覚できない信号です。編集、言い換え、短い応答によって消えることがあり、電子透かしがないことは人が作成したことを決して証明しません。
 - **ヘッダー値の誤り。** `x-openai-watermark` は 1 回だけ指定します。有効にするには `true`、無効にするには `false` を使います。どちらの Responses API エンドポイントでも、重複したヘッダーや `True`、`1` は HTTP 400 の原因になります。
 - **電子透かしが重要な場合に、Claude 4.5 または 4.6 のモデルでデフォルトのサンプリングパラメーターを変更すること。** これらのモデルでは、デフォルト以外の `temperature`、`top_p`、`top_k` の値によって、電子透かしを確実に埋め込めなくなります。
 - **自動的に組み込みの引用が得られると期待して `Retrieve` を選ぶこと。** `Retrieve` は、カスタムのパイプライン向けに生の情報源のチャンクを返します。一方、`RetrieveAndGenerate` は、チャンクと画像の情報源の帰属が付いた回答を生成します。
 - **バージョン管理されたモデルカードではなく、非公式の Wiki に文書を書くこと。** Wiki は、デプロイされた成果物から乖離していきます。SageMaker Model Cards は、`intended_uses`、`risk_rating`、Clarify や Model Monitor の JSON レポート、注意事項を、Model Registry の不変のバージョンに直接紐付けます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - SageMaker Model Cards の JSON スキーマの 6 つのセクション、`risk_rating` の 4 つの列挙値（`High`、`Medium`、`Low`、`Unknown`）、PDF エクスポート、S3 からの Clarify や Model Monitor の JSON レポートの自動解析を把握してください。
 - プロバイダーごとの電子透かしの挙動を比較してください。Nova Sonic の音声（デフォルトでオン、音声のみで、書き起こしには入らない）、Anthropic Claude のテキスト（デフォルトでオン、4.5/4.6 でデフォルト以外のサンプリングの影響を受ける）、OpenAI GPT のテキスト（デフォルトでオフ、両エンドポイントの Responses API で `x-openai-watermark: true` によってオプトインする）です。
 - ナレッジベースの検索オペレーションを区別してください。`Retrieve`（生のチャンク）、`RetrieveAndGenerate`（チャンクと画像の引用を伴う完全な RAG）、`GenerateQuery`（構造化ストアのクエリ生成）、`AgenticRetrieveStream`（トレースイベントを伴う反復的なサブクエリの分解）です。
 - Bedrock の人によるモデル評価ジョブを、管理されたワークチームとカスタムのプロンプトデータセットをモデル品質の評価に取り入れるための仕組みとして認識してください。
+:::
 
 ## まとめ
 

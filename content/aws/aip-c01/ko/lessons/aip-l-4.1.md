@@ -1,14 +1,63 @@
 ---
 id: aip-l-4.1
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-4.1
 lang: ko
-title: "Amazon Bedrock의 비용 최적화: 토큰 계산, 캐싱, 라우팅, 배치, 증류"
-summary: "모델 호출 전에 입력 토큰을 계산하고, 반복되는 프롬프트 접두사를 캐싱하고, 프롬프트를 동적으로 라우팅하고, 배치 작업을 실행하고, 모델을 증류하여 Amazon Bedrock의 추론 비용을 줄이는 방법을 설명합니다."
+title: 'Amazon Bedrock의 비용 최적화: 토큰 계산, 캐싱, 라우팅, 배치, 증류'
+summary: 모델 호출 전에 입력 토큰을 계산하고, 반복되는 프롬프트 접두사를 캐싱하고, 프롬프트를 동적으로 라우팅하고, 배치 작업을 실행하고, 모델을 증류하여 Amazon Bedrock의 추론 비용을 줄이는 방법을 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/count-tokens.html
+  title: Monitor your token usage by counting tokens before running inference
+  checked: 2026-12-06
+  expect:
+  - CountTokens API
+  - bedrock-mantle endpoint
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html
+  title: Prompt caching for faster model inference
+  checked: 2026-12-06
+  expect:
+  - Implicit Prompt Caching
+  - Explicit Prompt Caching
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html
+  title: Process multiple prompts with batch inference
+  checked: 2026-12-06
+  expect:
+  - InvokeModel or Converse API format
+  - provisioned models
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-routing.html
+  title: Understanding intelligent prompt routing in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - default prompt routers
+  - response quality difference
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-distillation.html
+  title: Customize a model with distillation in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - teacher model
+  - invocation logs
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/cost-management.html
+  title: Track usage and costs in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - Per-request metadata tagging
+  - CUR 2.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 SaaS 고객 운영 팀은 세 가지 Amazon Bedrock 워크로드를 운영합니다. 첫째, 모든 사용자 턴에 3,500토큰짜리 시스템 프롬프트와 도구 카탈로그를 붙이는 대화형 지원 코파일럿입니다. 둘째, 지원 티켓 200,000건을 분류하는 야간 파이프라인입니다. 셋째, 모든 영문 FAQ와 복잡한 문제 해결 질문을 한 모델 계열에서 가장 비싼 모델로 보내는 질의 라우터입니다. 재무팀은 월 비용이 급격히 늘어난 원인으로, 계산되지 않은 과대 입력, 동일한 프롬프트 접두사의 전체 요금 재처리, 야간 배치 작업을 위한 동기식 실시간 호출, 과잉 프로비저닝된 모델 선택을 지적합니다. 프롬프트별 비용 귀속을 유지하면서 추론 비용을 줄이려면 Bedrock 토큰 계산, 프롬프트 캐싱, 지능형 프롬프트 라우팅, 배치 추론, 모델 증류를 적용해야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -111,20 +160,71 @@ except ClientError as err:
 | 배치 추론 | 대규모 데이터 세트를 S3에서 비동기로 처리함 | 야간 분류 및 오프라인 보강 | 프로비저닝된 모델 불가. `Converse` 배치에서는 `toolConfig` 불가 |
 | 모델 증류 | 큰 교사 모델을 미세 조정된 학생 모델로 대체함 | 범위가 좁은 대량 전문 작업 | 합성 교사 데이터에는 온디맨드 교사 요금이 발생함 |
 
-## 흔한 실수
+:::predict 지원 어시스턴트에는 반복되는 system 프롬프트와 도구 정의가 있습니다. 최신 `Converse` 측정값에서 `inputTokens`는 감소하고 `cacheReadInputTokens`는 증가합니다. `inputTokens`가 더 낮아진 것이 전체 입력량을 뜻합니까?
+아니요. `Converse`의 전체 입력량을 계산하려면 `inputTokens`, `cacheReadInputTokens`, `cacheWriteInputTokens`를 더하십시오. 프롬프트 구성을 바꾸기 전에 이 값들을 지연 시간 및 비용과 비교하십시오. 재사용 가능한 prefix를 캐시할 수 있도록 요청별 메시지보다 안정적인 내용을 앞에 배치하십시오.
+:::
 
+```oca-lab
+{
+  "id": "aip-l-4-1-prompt-cache-review",
+  "type": "branch",
+  "title": "프롬프트 캐시 근거 검토",
+  "prompt": "요청 측정값과 프롬프트 구성을 바탕으로 측정된 캐시 대응 방안을 선택하십시오.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "지원 요청마다 같은 system 지침과 도구가 반복되고, 측정값에는 캐시 읽기가 표시됩니다. 입력량을 추정하기 전에 관리자가 무엇을 확인해야 합니까?",
+      "choices": [
+        {
+          "label": "inputTokens, cacheReadInputTokens, cacheWriteInputTokens를 더한 뒤 안정적인 내용이 가변 메시지보다 앞에 있는지 확인합니다.",
+          "verdict": "best",
+          "next": "second",
+          "outcome": "추정값에 캐시된 입력이 포함되고 재사용 가능한 prefix가 유지됩니다",
+          "explain": "Converse의 inputTokens에는 캐시된 토큰이 포함되지 않으며, 앞부분의 내용을 바꾸면 뒤에 있는 캐시된 내용이 무효화될 수 있습니다."
+        },
+        {
+          "label": "inputTokens를 요청 전체 값으로 간주하고 사용자 내용을 프롬프트의 맨 앞에 배치합니다.",
+          "verdict": "avoid",
+          "outcome": "추정값에서 캐시된 토큰이 빠지고 prefix 재사용이 약해집니다",
+          "explain": "이 측정값에는 캐시 토큰 수가 포함되지 않습니다. 안정적인 내용 앞에 가변 내용을 두면 캐시 재사용이 줄어들 수 있습니다."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "계산을 바로잡은 뒤에도 캐시 읽기는 안정적이지만 새 배포에서 도구 블록이 바뀌었습니다. 다음으로 무엇을 확인해야 합니까?",
+      "choices": [
+        {
+          "label": "요청 수가 같으므로 이전 캐시 적중률이 그대로 적용된다고 가정합니다.",
+          "verdict": "avoid",
+          "outcome": "이 결론은 프롬프트 구성 변경을 고려하지 않습니다",
+          "explain": "요청 수가 같아도 도구가 바뀐 뒤 같은 내용이 캐시 가능한 상태로 유지되었다는 뜻은 아닙니다."
+        },
+        {
+          "label": "도구 변경 후의 downstream system 및 message 캐시 동작을 검토한 다음 새로운 측정값과 비교합니다.",
+          "verdict": "best",
+          "outcome": "검토 과정에서 영향을 받은 캐시 순서를 확인합니다",
+          "explain": "도구가 바뀌면 뒤에 있는 system 및 messages 캐시가 무효화될 수 있으므로 새 구성에 대한 근거를 다시 수집해야 합니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 실수
 - **`Converse`에서 프롬프트 캐싱이 활성화된 상태로 `inputTokens`를 잘못 읽는 것.** `Converse`에서 `inputTokens`는 캐시된 토큰을 제외합니다. 전체 입력 양을 계산하려면 항상 `cacheReadInputTokens`와 `cacheWriteInputTokens`를 더하세요. 반면 OpenAI Responses API의 `input_tokens`에는 둘 다 이미 포함되어 있습니다.
 - **가변 콘텐츠를 정적 콘텐츠보다 앞에 두거나 TTL 순서를 거꾸로 두는 것.** `tools`를 수정하면 그 뒤의 `system`과 `messages` 캐시가 무효화되며, 1시간 TTL 체크포인트보다 5분 TTL 체크포인트를 앞에 두면 순서 규칙을 위반합니다.
 - **CRIS 전용 Claude 모델에 대해 `bedrock-runtime`에서 `count_tokens`를 호출하는 것.** 이 모델들은 SigV4 또는 API 키를 사용하여 `bedrock-mantle`의 `/anthropic/v1/messages/count_tokens`로 HTTP POST를 보내야 합니다.
 - **`toolConfig`를 포함한 `Converse` 배치 작업을 제출하는 것.** `Converse` 호출 유형을 사용하는 배치 작업은 `toolConfig`를 HTTP 400으로 거부합니다. 도구 호출 배치 레코드는 대신 `InvokeModel`로 포맷하세요.
 - **지능형 프롬프트 라우팅이 실시간 피드백으로 학습할 것이라고 기대하는 것.** 프롬프트 라우터는 영어 프롬프트에 대해 사전 학습된 품질 예측에 의존하며, 애플리케이션별 지표로 라우팅 결정을 조정하지 않습니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - `bedrock-runtime`의 `CountTokens`와 `bedrock-mantle`의 `/anthropic/v1/messages/count_tokens` 중 언제 무엇을 사용하는지 알고, `CountTokens`에는 추론 요금이 없다는 점을 기억하세요.
 - 명시적 프롬프트 캐싱의 작동 방식을 익히세요. `tools -> system -> messages` 평가 순서, 누적 최소 토큰 임계값, 최대 4개 체크포인트, TTL 규칙(`5m`, `1h`, `30m`), 배치 추론에서는 프롬프트 캐싱을 쓸 수 없는 이유가 포함됩니다.
 - 지능형 프롬프트 라우팅에서 `responseQualityDifference`와 대체 모델이 어떻게 작동하는지, 그리고 영어 전용 및 한 계열 두 모델이라는 제약을 이해하세요.
 - 모델 증류가 호출 로그(`requestMetadata`로 필터링하고 교사 모델이 일치하는 경우)의 기존 프롬프트-응답 쌍을 재사용할 수 있는 때와, 최대 15,000쌍까지 새 교사 출력을 합성하는 때를 구별하세요.
+:::
 
 ## 요약
 

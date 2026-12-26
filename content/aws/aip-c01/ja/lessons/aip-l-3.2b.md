@@ -1,14 +1,51 @@
 ---
 id: aip-l-3.2b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-3.2
 lang: ja
-title: "プライバシーの管理：Bedrock の PII フィルター、Amazon Comprehend、Amazon Macie、データ保持"
-summary: "Bedrock の機密情報フィルター、Comprehend による PII の検出、Amazon Macie、Bedrock のデータ保持モードを使って、プロンプト、応答、S3 のリポジトリにまたがる機密データを保護する方法を解説します。"
+title: プライバシーの管理：Bedrock の PII フィルター、Amazon Comprehend、Amazon Macie、データ保持
+summary: Bedrock の機密情報フィルター、Comprehend による PII の検出、Amazon Macie、Bedrock のデータ保持モードを使って、プロンプト、応答、S3 のリポジトリにまたがる機密データを保護する方法を解説します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html
+  title: Remove PII from conversations by using sensitive information filters
+  checked: 2026-12-06
+  expect:
+  - sensitive information filters
+  - Amazon CloudWatch log data protection
+- url: https://docs.aws.amazon.com/comprehend/latest/dg/how-pii.html
+  title: Detecting PII entities
+  checked: 2026-12-06
+  expect:
+  - English or Spanish text documents
+  - asynchronous batch job
+- url: https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html
+  title: What is Amazon Macie?
+  checked: 2026-12-06
+  expect:
+  - Automated sensitive data discovery
+  - custom data identifiers
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html
+  title: Data retention
+  checked: 2026-12-17
+  expect:
+  - zero data retention
+  - set your data retention mode to none
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある医療保険会社は、Amazon S3 のドキュメントリポジトリに支えられた、Amazon Bedrock 上の保険金請求アシスタントを運用しています。プライバシーのコンプライアンス監査の後、エンジニアリングチームは 4 つの緊急の対応項目を受け取りました。1 つ目は、Bedrock のガードレールが PII をマスクするように設定されていたにもかかわらず、監査人が、生のメールアドレスと社会保障番号が CloudWatch のモデル呼び出しログの中と、ツール呼び出しの引数の中に含まれていることを発見したことです。2 つ目は、S3 に保存された 50,000 件の過去の保険金請求の記録から、ナレッジベースの取り込みの前に PII を取り除く必要があることです。3 つ目は、セキュリティチームが、新しくアップロードされた暗号化されていない PII や、誤って公開されたバケットを検出するために、すべての S3 バケットを継続的に監視することを望んでいることです。4 つ目は、法務部門が、AWS アカウント全体でゼロデータ保持を強制し、それを Organizations のポリシーで強制することを求めていることです。さらに、人間によるレビューが必要な新しいモデルが、どのように動作するかを明確にすることも求めています。
+:::
 
 ## 押さえておくべきこと
 
@@ -126,20 +163,71 @@ aws bedrock get-project \
 
 このプロジェクトレベルの `none` の保持設定を、`none` 以外の `bedrock:DataRetentionMode` の値を拒否する SCP、呼び出しログのロググループに対する CloudWatch のログデータ保護、S3 のナレッジベースの取り込みの前の Comprehend のバッチによる編集、S3 バケットに対する Macie の自動検出と組み合わせると、監査で指摘されたプライバシーのギャップがすべて解消されます。
 
-## よくある落とし穴
+:::predict 証拠: 監査で、S3 ナレッジベースにコピーされたソースドキュメントに機密項目が含まれていることが判明しました。また、組織では保持される Bedrock データの設定に none を要求しています。何を是正すべきですか。
+組織の保持期間制限を適用し、該当する各 Region で有効な設定を確認します。ドキュメントを S3 ナレッジベースに取り込む前に機密項目を redact し、処理後のソースデータと invocation logging の設定を確認します。保持期間 control では、ingestion ソースにすでに含まれる機密値は削除されません。
+:::
 
+```oca-lab
+{
+  "id": "privacy-ingestion",
+  "type": "branch",
+  "title": "ナレッジベースの入力を保護する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "チームが S3 ナレッジベースへの取り込み前に、ドキュメント内の顧客アカウント number を見つけました。次に行うべきことは何ですか。",
+      "choices": [
+        {
+          "label": "ドキュメントを変更せずに取り込み、Bedrock の保持期間設定に頼ります。",
+          "verdict": "avoid",
+          "outcome": "機密値がナレッジベースのソースに残ります。",
+          "explain": "保持期間設定が制御するのは保持される推論データであり、既存のソースドキュメントではありません。"
+        },
+        {
+          "label": "取り込み前に機密項目を redact し、処理後のソースドキュメントを確認します。",
+          "verdict": "best",
+          "outcome": "ナレッジベースにはレビュー済みの内容が取り込まれます。",
+          "explain": "保持期間設定では、ソース corpus の機密値は削除されません。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "redact 済み corpus の準備ができました。アプリケーションを有効にする前に、チームは何を確認すべきですか。",
+      "choices": [
+        {
+          "label": "該当する各 Region で組織の保持期間制限が有効なことを確認し、logging アクセスをレビューします。",
+          "verdict": "best",
+          "outcome": "デプロイがデータ handling 要件を満たします。",
+          "explain": "有効な設定と log アクセスの両方が監査に関係します。",
+          "next": ""
+        },
+        {
+          "label": "一つの Region で設定した後、制限が全体に適用されたと判断します。",
+          "verdict": "avoid",
+          "outcome": "Region によって保持期間設定が異なる場合があります。",
+          "explain": "この lesson の control では、該当する Region ごとの確認が必要です。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **Bedrock の PII のマスキングが、CloudWatch の呼び出しログやツール呼び出しを保護すると想定すること**: 呼び出しログは変更されていない入力を記録し、トレースの `match` フィールドには元の PII が含まれ、ツールのフィールド（`toolUse.input`、`toolResult`、`toolSpec`）は機密情報フィルターによって評価されません。
 - **ゼロデータ保持を実現するために、Responses API の `store=false` に頼ること**: 保持モード が明示的に `none` に設定されていない限り、一部のモデルは安全性のレビューのためにデータを保持し続けます。
 - **データ保持の SCP から `CreateProject` と `UpdateProject` を除外すること**: プロジェクトのモードはアカウントのモードを上書きするため、`PutAccountDataRetention` だけを制限すると、プロジェクトを通じた回避経路が残ります。
 - **`regexesConfig` で正規表現の先読み構文を使うこと**: ガードレールのカスタム正規表現フィルターは先読みのマッチをサポートしておらず、検証に失敗します。
 - **Bedrock の PII 検出を、単一の単語を入力してテストすること**: ML の検出器は文脈に依存するため、周囲の文章がない単独の単語や数字だけでは、検出の精度が下がります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - **Bedrock の機密情報フィルター**の正確な死角を知る。`toolUse.input`/`toolResult`/`toolSpec`、CloudWatch のモデル呼び出しログ（CloudWatch のログデータ保護を使う）、トレースの `match` フィールド。
 - **Amazon Comprehend の PII**（英語とスペイン語のドキュメントを、オフセット付きで最大 100 KB まで同期的に検出する、または `*` による S3 の非同期バッチ編集）と、**Amazon Macie**（S3 バケットのセキュリティの状態、自動化されたサンプリングによる検出と対象を絞ったジョブ、近接ルールを持つカスタムデータ識別子、EventBridge と Security Hub の検出結果）を、いつ使うかを理解する。
 - **Bedrock のデータ保持の優先順位**（`project -> account -> model default` の順で、最初の `inherit` 以外の値）と、モードの順序（`none < default < aws_review < provider_data_share`）を覚える。
 - **`aws_review`** は、モデルがそれを必要とする場合にのみ、AWS のレビューのために AWS の内部で最大 30 日間データを保持し、モデルプロバイダーとはコンテンツを決して共有しないこと、そして `none` を設定すると、保持を必要とするモデルが `ValidationException` でブロックされることを理解する。
+:::
 
 ## まとめ
 

@@ -1,14 +1,57 @@
 ---
 id: aip-l-3.1b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-3.1
 lang: zh-hans
-title: "基础验证、自动推理检查、ApplyGuardrail 与提示词注入防御"
-summary: "如何在 Amazon Bedrock 中结合上下文基础验证、自动推理形式化验证、解耦的 ApplyGuardrail API、输入标记以及提示词注入防御。"
+title: 基础验证、自动推理检查、ApplyGuardrail 与提示词注入防御
+summary: 如何在 Amazon Bedrock 中结合上下文基础验证、自动推理形式化验证、解耦的 ApplyGuardrail API、输入标记以及提示词注入防御。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html
+  title: Use contextual grounding check to filter hallucinations in responses
+  checked: 2026-12-06
+  expect:
+  - contextual grounding checks
+  - grounding threshold and relevance threshold
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html
+  title: What are Automated Reasoning checks in Amazon Bedrock Guardrails?
+  checked: 2026-12-06
+  expect:
+  - Automated Reasoning checks
+  - operate in detect mode only
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use-independent-api.html
+  title: Use the ApplyGuardrail API in your application
+  checked: 2026-12-06
+  expect:
+  - ApplyGuardrail API
+  - decoupled from foundational models
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-injection.html
+  title: Prompt injection security
+  checked: 2026-12-06
+  expect:
+  - application-level security concern
+  - default pre-processing prompt
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-test.html
+  title: Test your guardrail
+  checked: 2026-12-06
+  expect:
+  - working draft
+  - by using streamProcessingMode
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家零售银行团队在 Amazon Bedrock 上运行一个客户助手，该助手由一条检索管道提供支持，用于查询费用表和贷款资格文件。在投产前的安全评审中，发现了三个阻碍上线的问题。第一，模型偶尔会陈述检索段落中并不存在的费用减免，或者在客户询问国际电汇费用时，引用了准确但属于国内转账的手续费。第二，一个内部房贷资格微服务调用了 Amazon Bedrock 之外的第三方模型，从而完全绕过了 Bedrock Guardrails。第三，红队测试发现，隐藏在用户提供的账户备注中的多轮提示词注入尝试。团队需要决定上下文基础验证应在何处适用，何时自动推理检查是更好的选择，如何通过 `ApplyGuardrail` 独立地应用安全防护措施，如何将可信的参考段落与不可信的用户文本分开标记，以及如何在推广护栏版本之前测试变更。
+:::
 
 ## 核心知识
 
@@ -128,21 +171,25 @@ for assessment in response.get("assessments", []):
 
 如果 `candidate_response` 改为 `"Domestic transfers have no charge"`，由于该事实存在于 `source_text` 中，基础性分数仍会很高，但相关性分数会降至阈值以下，`action` 将返回 `GUARDRAIL_INTERVENED`。由于 `outputScope` 设置为 `FULL`，即使对于通过检查的响应，您的应用程序也能获得精确的分数，从而可以在生产环境中收紧 `0.7` 这一阈值之前，先离线调整阈值。
 
-## 常见误区
+:::predict 证据：当自动生成响应的依据相关性过低时，必须拦截该响应，且审查者需要评分数据来调整阈值。哪种评估设置可以支持这一决策？
+使用带有相关性阈值的上下文依据检查，并配置输出范围以返回分析所需的评分信息。测试已知依据充分和依据薄弱的示例，确认拦截行为，并使用记录的评分在加强生产环境执行前校准阈值。
+:::
 
+:::warning 常见误区
 - **单独使用 `Automated Reasoning` 而不配合其他策略**：自动推理检查无法检测提示词注入或离题响应，并且会忽略 Base64 或十六进制编码的混淆内容；应始终将其与内容过滤器和主题策略结合使用。
 - **期望自动推理能够拦截或支持流式传输**：自动推理检查仅以检测模式运行，且不支持流式 API，因此您的应用程序必须在完整响应上检查发现结果，并自行处理重写或拦截。
 - **在 `UpdateGuardrail` 中省略 `tierConfig`**：更新 Standard 层级的上下文基础护栏时若不重新提交 `tierConfig`，护栏会被重置为 `CLASSIC`，从而改变会话式响应的评分行为。
 - **流式上下文基础相关性带来的意外**：只要任一片段回答了查询，相关性即被满足；因此在流式端点上，不相关的响应可能在最终检查将其标记之前已完整流式传输给用户。
 - **在 `InvokeModel` 标头中遗漏 `amazon-bedrock-guardrailConfig`**：通过 `X-Amzn-Bedrock-GuardrailIdentifier` 启用护栏，却没有在 JSON 请求体中提供匹配的 `amazon-bedrock-guardrailConfig`（或发送了非 `application/json` 的内容类型），会导致错误。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 了解**基础性**（由 `grounding_source` 在事实上支持）与**相关性**（回答 `query`）的区别、`0` 至 `0.99` 的阈值范围，以及 Classic 与 Standard 层级之间的权衡（Standard 支持会话式和推理类内容，并要求配置 `crossRegionConfig`）。
 - 了解何时应选择**自动推理检查**而非上下文基础验证：针对明确领域规则的形式逻辑验证，并提供可审计的发现结果；仅检测模式，仅支持英语（美国），不支持流式传输，也不提供提示词注入或编码文本的防护。
 - 了解 **`ApplyGuardrail`** 如何将护栏执行与 Bedrock 基础模型调用解耦（`source` 为 `INPUT` 与 `OUTPUT` 的区别，以及用于调试的 `outputScope="FULL"`）。
 - 了解 **`qualifiers`**（`grounding_source`、`query`、`guard_content`）和 **`tagSuffix`** XML 标签如何控制每个块由哪些策略进行评估。
 - 了解根据责任共担模型，提示词注入属于客户应用程序层面的责任，可通过输入验证、参数化提示词、护栏提示词攻击过滤器以及代理预处理提示词加以缓解。
+:::
 
 ## 总结
 

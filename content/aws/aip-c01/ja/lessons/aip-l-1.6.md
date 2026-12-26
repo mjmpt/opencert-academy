@@ -1,14 +1,45 @@
 ---
 id: aip-l-1.6
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-1.6
 lang: ja
-title: "Amazon Bedrock の基盤モデルのためのプロンプトエンジニアリングの基礎"
-summary: "一貫したモデル出力のために、プロンプトの構成要素、few-shot の例、段階的な推論、出力の指標、再利用可能なテンプレート、推論パラメータを構成します。"
+title: Amazon Bedrock の基盤モデルのためのプロンプトエンジニアリングの基礎
+summary: 一貫したモデル出力のために、プロンプトの構成要素、few-shot の例、段階的な推論、出力の指標、再利用可能なテンプレート、推論パラメータを構成します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html
+  title: Prompt engineering concepts
+  checked: 2026-12-06
+  expect:
+  - few-shot prompting
+  - Prompt template
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/design-a-prompt.html
+  title: Design a prompt
+  checked: 2026-12-06
+  expect:
+  - Use output indicators
+  - Control the model response
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01-domain1.html
+  title: 'Content Domain 1: Foundation Model Integration, Data Management, and Compliance'
+  checked: 2026-12-06
+  expect:
+  - chain-of-thought instruction patterns
+  - output format specifications
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある金融オペレーションチームは、受信した顧客メールを分類し、口座番号と日付を抽出する、Amazon Bedrock 上のチケットのトリアージツールのプロトタイプを構築しました。初期のテストでは、基盤モデルが構造化されたフィールドの代わりに長い会話形式の段落を返し、チームの分類体系にないカテゴリを推測し、メールに日付が含まれていない場合は日付を捏造しました。開発者は 5 件のサンプルメールに対して場当たり的に文言を調整しましたが、別のバッチのチケットでは精度が低下しました。推論パラメータを調整する前に、構造化された構成要素、明示的な出力の指標、few-shot の例、複雑なチケットの段階的な推論、再利用可能なテンプレート、そして規律のあるテストの分割を使って、プロンプトを再設計する必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -109,20 +140,70 @@ print(rendered_prompt)
 
 `{{INPUT_EMAIL}}` が、呼び出しの前に置換されるクリーンなテンプレートのプレースホルダーとして機能し、例は `H:` と `A:` のマーカーを持つ `<example>` タグで分離され、選択肢は `\n` の区切り文字で明示的に列挙され、最後のタスクの指示が `Assistant:` の直前の末尾に置かれていることに注目してください。推論の際、チームは、プロンプトを本番に昇格させる前に、ホールドアウトのテストセットで、このプロンプトと `temperature = 0` および低い最大トークン上限を組み合わせます。
 
-## よくある落とし穴
+:::predict チケット分類器が承認済みラベルのいずれかではなく段落を出力し、few-shot の例では現在のキューと異なるカテゴリを使っています。プロンプトの担当者はまず何を見直すべきですか？
+使用できるラベルを明示し、分類タスクを直接定義して、チケット本文の後に指示と選択肢を置きます。カテゴリが合っていない例を、同じカテゴリを使い現在のチケットに似た例に差し替えます。段落の出力は、出力仕様が曖昧であることを示しています。また、古い例は相反する境界を学習させています。ラベルを明示したうえで、まず zero-shot プロンプトを試します。テストで曖昧なケースが残る場合に限り、関連する少数の例を追加します。期待する出力形式と、根拠が不十分な場合の代替動作を指定し、その後、下流の振り分け前に応答を検証します。カテゴリを揃えずに例を増やすと、誤った判断を強化し、トークンコストも増えます。
+:::
 
+```oca-lab
+{
+  "id": "aip16-branch-01",
+  "type": "branch",
+  "title": "判断が難しいチケットをトリアージする",
+  "start": "labels",
+  "nodes": {
+    "labels": {
+      "prompt": "チケットにはユーザーがサインインできないとありますが、エラーコードはありません。分類器は段落を返しました。プロンプトの担当者が最初に行うべきことは何ですか？",
+      "choices": [
+        {
+          "label": "チケットについて、さらに詳しい段落を書くよう求める。",
+          "verdict": "avoid",
+          "outcome": "応答が振り分け用フィールドに収まらない可能性が残ります。",
+          "explain": "このタスクに必要なのはカテゴリであり、文章の追加ではありません。"
+        },
+        {
+          "label": "承認済みラベルを指定し、出力を一つのラベルに限定する。",
+          "verdict": "best",
+          "outcome": "分類の出力仕様が明確になります。",
+          "explain": "選択肢を明示すると自由形式の出力が減ります。",
+          "next": "evidence"
+        }
+      ]
+    },
+    "evidence": {
+      "prompt": "テスト用チケットが依然として二つのカテゴリの境界にあります。既存の例は古いキューを使っています。次に何をテストすべきですか？",
+      "choices": [
+        {
+          "label": "現在のカテゴリ定義に沿った、関連性の高い対になる例を追加する。",
+          "verdict": "best",
+          "outcome": "モデルが現在有効な境界に合った例を参照できます。",
+          "explain": "Few-shot の例は実際のタスクに似ている必要があります。"
+        },
+        {
+          "label": "古い例を残し、無関係な例をいくつか追加する。",
+          "verdict": "avoid",
+          "outcome": "プロンプトが古い境界を教え続けます。",
+          "explain": "例の数を増やしても、カテゴリの不一致は解消されません。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **長いコンテキストの段落の上に指示を置くこと。** 密度の高いテキストが続くと、モデルは最初の指示に集中しなくなります。質問、指示、分類の選択肢は末尾に置いてください。
 - **few-shot の例の中で `Human:` と `Assistant:` を使うこと。** デモンストレーションの例の中で主要な会話の区切り文字を繰り返すと、Anthropic Claude モデルが混乱します。代わりに `<example></example>` タグの中で `H:` と `A:` を使ってください。
 - **明示的なカテゴリ名や出力の指標を省略すること。** カテゴリ名、長さの制限、XML タグを挙げずに、モデルに「分類」や「要約」を求めると、一貫性のない散文になります。
 - **サンプルデータセット全体でプロンプトを調整すること。** ホールドアウトのテストセットがないと、プロンプトの編集は開発用の例に過剰適合し、未見の本番の入力で失敗します。
 - **抽出タスクで高い temperature のデフォルトのままにすること。** 高い temperature は不要なランダム性をもたらします。再現可能で決定的なフィールドが必要な場合は `temperature = 0` を使ってください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 4 つの中核的なプロンプトの構成要素（タスク/指示、コンテキスト、デモンストレーションの例、入力テキスト）と、指示と回答の選択肢を末尾に置くことで精度が上がる理由を知る。
 - Bedrock のガイドラインに記載されたモデル固有の書式ルールを覚えておく。Claude では `\n\nHuman: ... \n\nAssistant:` と、`H:`/`A:` を伴う `<example>` タグ。Titan では末尾の `\n` と改行で区切られた選択肢。ステートレスな API 呼び出しでは、以前のターンをプロンプトに含める必要がある。
 - ゼロショットと few-shot を区別する（単純な分類では 3 ～ 5 個の例、精度を上げるには意味的に似た例）。また、思考の連鎖のプロンプト（「Think step-by-step」）が複雑な推論をどう改善するかを知る。
 - 開発セットとホールドアウトのテストセットを使って汎化を検証する方法を知り、Temperature、Top-p、最大新規トークン数、終了シーケンス、モデル固有のパラメータ（Claude の `Top-k`、AI21 Jurassic のペナルティ）が何を制御するかを理解する。
+:::
 
 ## まとめ
 

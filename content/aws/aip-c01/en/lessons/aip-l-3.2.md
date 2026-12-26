@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare technology team is moving a clinical note summarization service from proof of concept to production on Amazon Bedrock. During an architecture security review, three mandatory controls emerge. First, legal counsel requires documented assurance that third-party foundation model providers cannot read patient prompts, completions, or Bedrock logs, and that FIPS 140-3 validated cryptography is used over the wire. Second, security engineering requires encryption at rest with customer-managed AWS KMS keys for custom models, agents, knowledge base ingestion, and evaluation jobs, along with zero internet egress from private application subnets. Third, an IAM audit found the `AmazonBedrockFullAccess` managed policy attached to the application's Lambda execution role instead of a scoped policy restricted to approved provisioned models.
+:::
 
 ## What you need to know
 
@@ -145,21 +145,25 @@ response = client.converse(
 
 Notice how both controls complement each other: the VPC endpoint ensures network packets never traverse the public internet, while the IAM policy ensures that even if application code passes a different `modelId`, Bedrock denies access to any unapproved foundation model.
 
-## Common pitfalls
+:::predict Evidence: a private application must reach Bedrock through a VPC endpoint, and an application change could still supply an unapproved model ID. What two controls address these separate risks?
+Use the VPC endpoint to keep the service path private, then apply IAM conditions that limit allowed model resources. Validate both controls: confirm requests use the endpoint and confirm a request for an unapproved model is denied. Network routing and authorization cover different parts of the request.
+:::
 
+:::warning Common pitfalls
 - **Putting PII or credentials in resource tags or `Name` fields**: Values in tags and free-form `Name` fields can propagate to billing and diagnostic logs, leaking sensitive customer data.
 - **Creating only a `bedrock-runtime` VPC endpoint when using Agents or Control Plane APIs**: Each API surface uses a distinct interface endpoint (`bedrock`, `bedrock-runtime`, `bedrock-mantle`, `bedrock-agent`, `bedrock-agent-runtime`), so missing endpoints cause private subnet timeouts.
 - **Forgetting `endpoint_url` when Private DNS is disabled**: Without Private DNS enabled on the VPC endpoint, standard Regional hostnames attempt public DNS resolution and fail inside isolated subnets unless `endpoint_url` is set explicitly.
 - **Denying only `InvokeModel` without realizing `Converse` behavior or missing batch jobs**: While denying `InvokeModel` blocks `Converse` and `StartAsyncInvoke`, include `bedrock:CreateModelInvocationJob` (and `bedrock:Converse`/`ConverseStream` for clarity) to close batch inference paths.
 - **Attaching minimal API-only policies to console users**: Developers using the Bedrock console or Playground need read/list and Marketplace subscription permissions (`aws:CalledViaLast`); otherwise, console pages fail to load.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Understand **Model Deployment Accounts**: isolated accounts owned by the Amazon Bedrock team per Region and model provider, preventing model providers from accessing prompts, completions, or logs.
 - Know which **AWS KMS parameter** belongs to which API (`customModelKmsKeyId` on `CreateModelCustomizationJob`, `customerEncryptionKeyArn` on `CreateAgent`, `kmsKeyArn` on `CreateDataSource`/`UpdateDataSource`, `customerEncryptionKeyId` on `CreateEvaluationJob`), plus S3 SSE-KMS and Secrets Manager.
 - Distinguish **PrivateLink interface VPC endpoints** (private connectivity without internet gateway/NAT, FIPS variants `bedrock-fips` and `bedrock-runtime-fips`, Private DNS vs `endpoint_url`) from **VPC endpoint policies** (resource-based access control at the endpoint boundary).
 - Know **least-privilege IAM** patterns: restricting `Resource` to specific model or `provisioned-model` ARNs, using explicit `Deny` statements for unapproved models, and validating policies with **IAM Access Analyzer**.
 - Remember transport standards: **TLS 1.2 required, TLS 1.3 recommended**, and FIPS 140-3 endpoints for regulated CLI/API traffic.
+:::
 
 ## Summary
 

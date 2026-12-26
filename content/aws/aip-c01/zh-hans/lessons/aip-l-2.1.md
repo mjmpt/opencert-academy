@@ -1,14 +1,51 @@
 ---
 id: aip-l-2.1
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-2.1
 lang: zh-hans
-title: "通过 Amazon Bedrock Agents、操作组与用户输入编排任务"
-summary: "理解 Amazon Bedrock Agents 的构建时架构、运行时预处理与编排循环、知识库集成、控制权返回以及用户输入收集。"
+title: 通过 Amazon Bedrock Agents、操作组与用户输入编排任务
+summary: 理解 Amazon Bedrock Agents 的构建时架构、运行时预处理与编排循环、知识库集成、控制权返回以及用户输入收集。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html
+  title: Automate tasks in your application using AI agents
+  checked: 2026-12-06
+  expect:
+  - Amazon Bedrock Agents Classic
+  - At least one action group
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents-how.html
+  title: How Amazon Bedrock Agents works
+  checked: 2026-12-06
+  expect:
+  - OpenAPI schema
+  - returns control
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents-action-create.html
+  title: Use action groups to define actions for your agent to perform
+  checked: 2026-12-06
+  expect:
+  - Define actions in the action group
+  - Handle fulfillment of the action
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents-user-input.html
+  title: Configure agent to request information from user to increase accuracy of function prediction
+  checked: 2026-12-06
+  expect:
+  - request more information
+  - builtin ActionGroup
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家酒店集团维护着一个现有的 Amazon Bedrock Agents Classic 助手，允许客人创建、查询和取消酒店预订，并根据内部运营手册回答政策问题。在 QA 测试期间，工程师遇到了两个严重问题。第一，当客人要求订房却没有提供入住日期时，基础模型会自行编造一个默认日期，并仍然触发预订 API。第二，安全团队禁止授予代理的 Lambda 执行角色对受监管的支付微服务进行直接写入访问，这意味着调用方的 Web 后端必须在审核参数后自行执行最终的 API 调用。您需要解释代理的构建时与运行时架构如何运作，借助用户输入收集来阻止参数幻觉，并针对受限的支付操作使用控制权返回。
+:::
 
 ## 核心知识
 
@@ -161,20 +198,24 @@ Amazon Bedrock Agents 通过协调基础模型（FM）、知识库、企业 API 
 
 接下来，团队附加内置的用户输入 `ActionGroup`，使缺失的 `checkInDate` 或 `nights` 值会触发向用户提出的澄清问题，而不是由模型猜测；关联取消规则所在的政策知识库；准备代理；然后使用 `TSTALIASID` 并开启追踪来验证编排推理依据和观察结果，之后再发布生产版本和别名。
 
-## 常见误区
+:::predict 酒店客人请求预订，但未提供入住日期；付款 API 必须在授权后由 Web 后端调用，而智能体跟踪记录显示日期是猜出来的。团队应做什么调整？
+在操作架构中将入住日期标为必填，启用内置的 User input 操作组，并将付款操作配置为返回控制权。必填字段让编排流程有明确条件可检查。User input 会要求客人补充缺失日期，避免模型自行编造。返回控制权会将已识别的操作及其参数交给 Web 后端，由应用根据自身策略授权并执行付款调用。使用启用跟踪的 `TSTALIASID` 测试已准备好的智能体，确认缺失日期会触发提问，且后端审核前不会调用任何付款操作。然后发布获批版本，并将生产别名指向该版本。
+:::
 
+:::warning 常见误区
 - **在具有必填参数的操作组上保持用户输入关闭。** 如果没有内置的用户输入操作组，基础模型可能会假定默认值，或对缺失的参数值进行幻觉式编造，以完成 API 调用。
 - **修改架构或指令后忘记准备代理。** 构建时的更改在您准备代理以打包更新后的配置之前，不会在运行时测试中生效。
 - **假定后处理会自动运行。** 后处理默认关闭；只有在需要额外的格式化步骤时，才启用或自定义其基础提示词模板。
 - **排查问题时跳过运行时追踪。** 猜测代理为何选择了错误的操作会浪费时间；启用追踪可以在每一步展示确切的推理依据、完整的基础模型提示词、知识库查询和观察结果。
 - **假定新的 AWS 账户可以接入 Agents Classic。** Amazon Bedrock Agents Classic 已停止注册；新的以代码定义的代理应使用 Amazon Bedrock AgentCore 上的 Strands Agents SDK。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 了解由 `InvokeAgent` 触发的三个运行时阶段（预处理、产生推理依据和观察结果的迭代编排，以及默认关闭的可选后处理）。
 - 区分两种操作组架构选择（OpenAPI 架构与函数详细信息架构），以及两种履行选择（Lambda 函数执行与 `InvokeAgent` 响应中的控制权返回）。
 - 记住内置的用户输入 `ActionGroup` 如何通过在缺少必填字段时提示用户，来防止基础模型的参数幻觉。
 - 了解构建时工作流程：配置基础模型、指令、至少一个操作组或知识库，可选地自定义四个基础提示词模板，准备代理，在 `TSTALIASID` 上带追踪进行测试，并通过版本和别名进行部署。
+:::
 
 ## 总结
 

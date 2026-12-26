@@ -1,14 +1,51 @@
 ---
 id: aip-l-4.2b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-4.2
 lang: ko
-title: "검색과 벡터 검색 성능: OpenSearch 규모 산정, k-NN 튜닝, 재순위 지정"
-summary: "Amazon Bedrock Knowledge Bases 검색과 재순위 지정과 함께 Amazon OpenSearch Service의 k-NN 메모리와 쿼리를 튜닝하여 관련성, 지연 시간, 비용의 균형을 맞추는 방법을 설명합니다."
+title: '검색과 벡터 검색 성능: OpenSearch 규모 산정, k-NN 튜닝, 재순위 지정'
+summary: Amazon Bedrock Knowledge Bases 검색과 재순위 지정과 함께 Amazon OpenSearch Service의 k-NN 메모리와 쿼리를 튜닝하여 관련성, 지연 시간, 비용의 균형을 맞추는 방법을 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/sizing-domains.html
+  title: Sizing Amazon OpenSearch Service domains
+  checked: 2026-12-06
+  expect:
+  - Calculating storage requirements
+  - Choosing instance types and testing
+- url: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/knn.html
+  title: k-Nearest Neighbor (k-NN) search in Amazon OpenSearch Service
+  checked: 2026-12-06
+  expect:
+  - knn.memory.circuit_breaker.limit statistic
+  - KNNGraphMemoryUsage metric on each data node
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-retrieval.html
+  title: Retrieving information from data sources using Amazon Bedrock Knowledge Bases
+  checked: 2026-12-06
+  expect:
+  - RetrieveAndGenerate operation
+  - deduplicated source chunks
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/rerank.html
+  title: Improve the relevance of query responses with a reranker model in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - reranker model
+  - decrease cost and latency
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 플랫폼 팀은 Amazon OpenSearch Service 벡터 저장소를 사용하는 Amazon Bedrock Knowledge Bases 위에 내부 엔지니어링 어시스턴트를 운영합니다. 문서 말뭉치가 커지면서 서로 상반된 두 가지 장애가 보고되었습니다. 첫째, 검색 쿼리가 관련 섹션을 놓치는 일이 있어서 팀은 벡터 쿼리의 `k`를 높여 더 많은 후보를 프롬프트에 넣었습니다. 그 결과 입력 토큰 수가 늘고 기반 모델(FM) 지연 시간이 길어졌으며, 컨텍스트 창 상단 근처에는 여전히 주제에서 벗어난 구절이 남았습니다. 둘째, 오전 피크 트래픽 동안 OpenSearch 데이터 노드에서 급격한 지연 시간 급등이 발생했습니다. 검색 경로를 진단하고, OpenSearch 도메인 규모와 k-NN 쿼리 동작을 조정하고, 재순위 지정 모델을 추가하는 것이 답변 품질과 종단 간 효율을 모두 개선하는지 결정해야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -90,20 +127,24 @@ FM 프롬프트에 검색된 조각을 더 많이 넣으면 입력 토큰 소비
 
 Knowledge Bases 파이프라인에서 팀은 생성기 FM에 원본 조각 15개를 바로 보내던 방식에서, `Retrieve`(표준 Q&A 경로에서는 `RetrieveAndGenerate`에도)에 재순위 지정 모델을 연결하는 방식으로 바꿨습니다. 재순위 지정기가 텍스트 조각을 사용자 질의와 비교해 점수를 매기고 기본 순위를 재정의하므로, 애플리케이션은 상위 고득점 구절 몇 개만 생성기 프롬프트에 넣습니다. 여러 문서에 걸친 복잡한 분석 질의에서는 팀이 요청을 `AgenticRetrieveStream`으로 보내, FM이 질문을 하위 질의로 나누고 트레이스 이벤트와 함께 중복 제거된 조각을 반환하도록 했습니다. 마지막으로 팀은 대표적인 부하 테스트를 OpenSearch 도메인에 다시 실행하여, `KNNGraphMemoryUsage`가 안정적이고 종단 간 응답 지연 시간이 낮아졌는지 확인합니다.
 
-## 흔한 실수
+:::predict OpenSearch 벡터 검색 요청에 `k`는 설정되어 있지만 최상위 `size`가 빠져 있어 예상보다 훨씬 많은 구절이 반환됩니다. 그 결과 generator 프롬프트가 길어지고 지연 시간이 증가합니다. 팀은 무엇을 먼저 바꿔야 합니까?
+최상위 `size`를 명시하여 반환되는 전체 hit 수를 제한한 다음 대표 쿼리를 사용해 `k`를 조정하고 `post_filter`가 최종 결과 수를 줄이는지 확인하십시오. 이렇게 하면 후보 검색과 downstream으로 전달할 구절 수를 구분할 수 있습니다.
+:::
 
+:::warning 흔한 실수
 - **OpenSearch `knn` 쿼리에서 `size`를 생략하는 것.** `size`가 없으면 OpenSearch는 전체 결과 `k`개 대신 샤드와 세그먼트마다 `k`개의 결과를 반환하여, 후속 프롬프트를 넘치게 하고 네트워크 대역폭을 낭비합니다.
 - **k-NN 그래프 메모리 예산을 초과하는 것.** `KNNGraphMemoryUsage`가 힙 외 RAM의 50%를 넘도록 두면 메모리 압박이 생기고 검색 지연 시간이 나빠집니다. `knn.memory.circuit_breaker.limit`과 비교하여 모니터링하세요.
 - **`post_filter`가 있을 때 `k`개의 결과를 기대하는 것.** `post_filter`는 최근접 이웃을 선택한 뒤에 실행되므로, 엄격한 메타데이터 조건은 반환 목록을 `k`개보다 줄일 수 있습니다.
 - **텍스트가 아닌 조각을 재순위 지정기에 보내는 것.** Amazon Bedrock 재순위 지정 모델은 텍스트 데이터에서만 작동하므로, 이미지 조각이 있는 멀티모달 지식 기반은 이미지에 대해 재순위 지정에 의존할 수 없습니다.
 - **초기 OpenSearch 규모 산정 후 부하 테스트를 건너뛰는 것.** 저장 추정치는 기준선일 뿐입니다. 대표적인 쿼리 동시성으로 테스트하지 않으면, 샤드와 메모리 병목은 운영 환경에 도달할 때까지 숨겨집니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - OpenSearch Service k-NN 메모리 분할을 알아야 합니다. 인스턴스 RAM의 절반은 Java 힙(최대 32 GiB)에 쓰고, k-NN은 기본적으로 나머지 절반의 최대 50%를 사용합니다.
 - OpenSearch `knn` 쿼리에 `k`와 `size`가 함께 나타나는 이유, `post_filter`가 히트 수를 줄이는 방식, 대량 쿼리에 `_msearch`를 쓰는 때를 기억하세요.
 - Amazon Bedrock Knowledge Bases의 `Retrieve`, `RetrieveAndGenerate`, `GenerateQuery`, `AgenticRetrieveStream`을 구별하세요.
 - Bedrock 재순위 지정 모델을 추가하면 재순위 지정 호출이 늘어도 전체 FM 비용과 지연 시간이 줄어드는 시점을 이해하고, 텍스트 전용이라는 제약을 알아 두세요.
+:::
 
 ## 요약
 

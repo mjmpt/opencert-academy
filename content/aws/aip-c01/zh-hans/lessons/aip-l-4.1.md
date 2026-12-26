@@ -1,14 +1,63 @@
 ---
 id: aip-l-4.1
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-4.1
 lang: zh-hans
-title: "Amazon Bedrock 成本优化：令牌计数、缓存、路由、批处理与蒸馏"
-summary: "在调用模型之前统计输入令牌、缓存重复的提示词前缀、动态路由提示词、运行批处理作业以及蒸馏模型，从而降低 Amazon Bedrock 的推理支出。"
+title: Amazon Bedrock 成本优化：令牌计数、缓存、路由、批处理与蒸馏
+summary: 在调用模型之前统计输入令牌、缓存重复的提示词前缀、动态路由提示词、运行批处理作业以及蒸馏模型，从而降低 Amazon Bedrock 的推理支出。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/count-tokens.html
+  title: Monitor your token usage by counting tokens before running inference
+  checked: 2026-12-06
+  expect:
+  - CountTokens API
+  - bedrock-mantle endpoint
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html
+  title: Prompt caching for faster model inference
+  checked: 2026-12-06
+  expect:
+  - Implicit Prompt Caching
+  - Explicit Prompt Caching
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html
+  title: Process multiple prompts with batch inference
+  checked: 2026-12-06
+  expect:
+  - InvokeModel or Converse API format
+  - provisioned models
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-routing.html
+  title: Understanding intelligent prompt routing in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - default prompt routers
+  - response quality difference
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-distillation.html
+  title: Customize a model with distillation in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - teacher model
+  - invocation logs
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/cost-management.html
+  title: Track usage and costs in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - Per-request metadata tagging
+  - CUR 2.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一个 SaaS 客户运营团队运行着三个 Amazon Bedrock 工作负载：一个交互式支持副驾驶，每轮用户对话都会附带 3,500 个令牌的系统提示词和工具目录；一个每晚运行、用于对 200,000 张支持工单进行分类的流水线；以及一个查询路由器，它会把每个英文常见问题和复杂的故障排查问题都发送给某个模型系列中最昂贵的模型。财务部门发现月度成本急剧上升，原因包括：未经统计的超大输入、相同提示词前缀被按全价重复处理、夜间批处理作业却使用同步的实时调用，以及模型选择的资源配置过高。您需要应用 Bedrock 令牌计数、提示词缓存、智能提示词路由、批量推理和模型蒸馏，在降低推理成本的同时，保持每个提示词的成本归因完整。
+:::
 
 ## 核心知识
 
@@ -111,20 +160,71 @@ except ClientError as err:
 | 批量推理 | 对大型数据集进行异步 S3 处理 | 夜间分类与离线补充 | 不支持预配吞吐量模型；`Converse` 批处理中不支持 `toolConfig` |
 | 模型蒸馏 | 以经过微调的学生模型取代大型教师模型 | 范围狭窄、吞吐量高的专业任务 | 合成的教师数据会产生按需教师费用 |
 
-## 常见误区
+:::predict 支持助手使用重复的系统提示和工具定义，但其最新的 `Converse` 指标显示 `inputTokens` 下降，而 `cacheReadInputTokens` 上升。较低的 `inputTokens` 数值代表完整输入量吗？
+不代表。对于 `Converse`，应将 `inputTokens`、`cacheReadInputTokens` 和 `cacheWriteInputTokens` 相加，计算完整输入量。在调整提示布局前，先比较这些数值与延迟和成本，并将稳定内容放在针对具体请求的消息之前，以便可复用的前缀继续使用缓存。
+:::
 
+```oca-lab
+{
+  "id": "aip-l-4-1-prompt-cache-review",
+  "type": "branch",
+  "title": "审核提示缓存证据",
+  "prompt": "根据请求指标和提示布局，选择有测量依据的缓存处理方式。",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "支持请求重复使用相同的系统指令和工具，而指标显示有缓存读取。估算输入量前，管理员应核实什么？",
+      "choices": [
+        {
+          "label": "将 inputTokens、cacheReadInputTokens 和 cacheWriteInputTokens 相加，然后确认稳定内容位于可变消息之前。",
+          "verdict": "best",
+          "next": "second",
+          "outcome": "估算包含缓存输入，并保留了可复用前缀",
+          "explain": "Converse 的 inputTokens 不包含缓存令牌，而且更改较早的内容可能使后续缓存内容失效。"
+        },
+        {
+          "label": "将 inputTokens 视为完整请求总量，并把用户内容移到提示最前面。",
+          "verdict": "avoid",
+          "outcome": "估算遗漏了缓存令牌，并削弱了前缀复用",
+          "explain": "该指标不包含缓存令牌数，而且将可变内容放在稳定内容之前会降低缓存复用率。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "修正统计后，缓存读取保持稳定，但新部署更改了工具区块。接下来应检查什么？",
+      "choices": [
+        {
+          "label": "假设请求数量没有变化，所以之前的缓存命中率仍然适用。",
+          "verdict": "avoid",
+          "outcome": "这个结论忽略了提示布局的变化",
+          "explain": "请求数量相同，并不能说明工具变更后仍有相同内容可供缓存。"
+        },
+        {
+          "label": "工具变更后，检查下游系统和消息的缓存行为，然后比较新的指标。",
+          "verdict": "best",
+          "outcome": "审核检查了受影响的缓存顺序",
+          "explain": "更改工具可能使下游的系统和消息缓存失效，因此需要用新证据评估新的布局。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见误区
 - **在 `Converse` 启用提示词缓存时误读 `inputTokens`。** 在 `Converse` 中，`inputTokens` 不包含缓存令牌；计算输入总量时，必须加上 `cacheReadInputTokens` 和 `cacheWriteInputTokens`，而 OpenAI Responses API 的 `input_tokens` 已包含这两者。
 - **将可变内容放在静态内容之前，或将 TTL 顺序颠倒。** 修改 `tools` 会使其下游的 `system` 和 `messages` 缓存失效；若将 5 分钟 TTL 的检查点放在 1 小时 TTL 的检查点之前，则违反了排序规则。
 - **对仅通过 CRIS 使用的 Claude 模型在 `bedrock-runtime` 上调用 `count_tokens`。** 这些模型需要使用 SigV4 或 API 密钥，在 `bedrock-mantle` 上向 `/anthropic/v1/messages/count_tokens` 发送 HTTP POST 请求。
 - **提交包含 `toolConfig` 的 `Converse` 批处理作业。** 使用 `Converse` 调用类型的批处理作业会以 HTTP 400 拒绝 `toolConfig`；工具调用的批处理记录应改用 `InvokeModel` 进行格式化。
 - **期望智能提示词路由能从实时反馈中学习。** 提示词路由器依赖于针对英文提示词预先训练的质量预测，不会根据您应用特定的指标调整路由决策。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 了解何时在 `bedrock-runtime` 上使用 `CountTokens`，何时在 `bedrock-mantle` 上使用 `/anthropic/v1/messages/count_tokens`，并记住 `CountTokens` 不产生推理费用。
 - 掌握显式提示词缓存的机制：`tools -> system -> messages` 的求值顺序、累计的最小令牌阈值、最多 4 个检查点的上限、TTL 规则（`5m`、`1h`、`30m`），以及为何批量推理无法使用提示词缓存。
 - 理解智能提示词路由中 `responseQualityDifference` 与备用模型的工作方式，以及其仅限英文和单一系列两个模型的约束。
 - 认识在何种情况下，模型蒸馏可以复用调用日志中现有的提示词-回答对（经 `requestMetadata` 过滤并与教师模型匹配），以及在何种情况下需要合成最多 15,000 组新的教师输出。
+:::
 
 ## 总结
 

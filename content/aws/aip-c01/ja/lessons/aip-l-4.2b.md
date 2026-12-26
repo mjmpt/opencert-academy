@@ -1,14 +1,51 @@
 ---
 id: aip-l-4.2b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-4.2
 lang: ja
-title: "検索とベクトル検索のパフォーマンス: OpenSearch のサイジング、k-NN のチューニング、リランキング"
-summary: "Amazon Bedrock Knowledge Bases の検索とリランキングと合わせて Amazon OpenSearch Service の k-NN のメモリとクエリをチューニングし、関連性、レイテンシー、コストのバランスを取る方法を解説します。"
+title: '検索とベクトル検索のパフォーマンス: OpenSearch のサイジング、k-NN のチューニング、リランキング'
+summary: Amazon Bedrock Knowledge Bases の検索とリランキングと合わせて Amazon OpenSearch Service の k-NN のメモリとクエリをチューニングし、関連性、レイテンシー、コストのバランスを取る方法を解説します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/sizing-domains.html
+  title: Sizing Amazon OpenSearch Service domains
+  checked: 2026-12-06
+  expect:
+  - Calculating storage requirements
+  - Choosing instance types and testing
+- url: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/knn.html
+  title: k-Nearest Neighbor (k-NN) search in Amazon OpenSearch Service
+  checked: 2026-12-06
+  expect:
+  - knn.memory.circuit_breaker.limit statistic
+  - KNNGraphMemoryUsage metric on each data node
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-retrieval.html
+  title: Retrieving information from data sources using Amazon Bedrock Knowledge Bases
+  checked: 2026-12-06
+  expect:
+  - RetrieveAndGenerate operation
+  - deduplicated source chunks
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/rerank.html
+  title: Improve the relevance of query responses with a reranker model in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - reranker model
+  - decrease cost and latency
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 プラットフォームチームは、Amazon OpenSearch Service のベクトルストアを使う Amazon Bedrock Knowledge Bases 上に構築された、社内のエンジニアリングアシスタントを支えています。ドキュメントコーパスが増えるにつれて、サポートチケットには相反する 2 つの障害が報告されました。第一に、検索クエリが関連するセクションを取りこぼすことがあったため、チームはベクトルクエリの `k` を増やして、より多くの候補をプロンプトに取り込みました。その結果、入力トークン数が増え、基盤モデル（FM）のレイテンシーが上がりましたが、それでもコンテキストウィンドウの上位にはトピック外の一節が残っていました。第二に、朝のピーク時のトラフィック中に、OpenSearch のデータノードでレイテンシーが急激に跳ね上がりました。検索経路を診断し、OpenSearch ドメインのサイジングと k-NN クエリの挙動を調整し、リランカーモデルを追加することで、回答品質とエンドツーエンドの効率の両方が改善するかを判断する必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -90,20 +127,24 @@ FM のプロンプトに取得するチャンクを増やすと、入力トー�
 
 Knowledge Bases のパイプラインについては、チームは、生の 15 件のチャンクを生成 FM に直接送る方式から、`Retrieve`（および標準の Q&A 経路では `RetrieveAndGenerate`）にリランカーモデルを接続する方式に移行しました。リランカーはテキストのチャンクをユーザーのクエリに対してスコアリングし、デフォルトのランキングを上書きするため、アプリケーションは、スコアの高い上位数件の一節だけを生成モデルのプロンプトに渡します。複数のドキュメントにまたがる複雑な分析クエリについては、チームはリクエストを `AgenticRetrieveStream` にルーティングし、FM が質問をサブクエリに分解して、トレースイベント付きの重複を除いたチャンクを返すようにしました。最後に、代表的な負荷テストを OpenSearch ドメインに対して再実行し、`KNNGraphMemoryUsage` が安定していること、エンドツーエンドの応答レイテンシーが下がったことを確認します。
 
-## よくある落とし穴
+:::predict OpenSearch のベクトル検索で、リクエストに `k` は指定されていますがトップレベルの `size` がないため、想定よりはるかに多くのパッセージが返されています。その結果、生成プロンプトが長くなり、レイテンシーも上昇しています。チームはまず何を変更すべきですか？
+トップレベルの `size` を明示して返されるヒット総数を制限し、代表的なクエリで `k` を調整してください。`post_filter` によって最終的な結果数が減っているかも確認します。これにより、候補の検索と後続処理に送るパッセージ数を切り分けられます。
+:::
 
+:::warning よくある落とし穴
 - **OpenSearch の `knn` クエリで `size` を省略すること。** `size` がないと、OpenSearch は合計で `k` 件ではなく、シャードごと、セグメントごとに `k` 件を返すため、後続のプロンプトが溢れ、ネットワーク帯域が無駄になります。
 - **k-NN のグラフメモリの予算を超えること。** `KNNGraphMemoryUsage` が非ヒープ RAM の 50 パーセントを超えるままにすると、メモリの圧迫が起こり、検索レイテンシーが劣化します。`knn.memory.circuit_breaker.limit` と照らし合わせて監視してください。
 - **`post_filter` があるときに `k` 件の結果を期待すること。** `post_filter` は最近傍の選択の後で実行されるため、厳格なメタデータの条件によって、返されるリストが `k` 件を下回ることがあります。
 - **テキスト以外のチャンクをリランカーに送ること。** Amazon Bedrock のリランカーモデルはテキストデータでのみ動作します。画像のチャンクを含むマルチモーダルなナレッジベースでは、画像にリランキングを頼ることはできません。
 - **OpenSearch の初期サイジングの後に負荷テストを省略すること。** ストレージの見積もりは基準値にすぎません。代表的なクエリの同時実行数でテストしなければ、シャードとメモリのボトルネックが本番環境まで隠れたままになります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - OpenSearch Service の k-NN のメモリの分配を把握してください。インスタンスの RAM の半分が Java ヒープに割り当てられ（最大 32 GiB）、k-NN はデフォルトで残りの半分のうち最大 50 パーセントを使用します。
 - OpenSearch の `knn` クエリに `k` と `size` の両方が現れる理由、`post_filter` がヒット件数を減らす仕組み、そして大量のクエリに `_msearch` を使うべき場合を理解してください。
 - Amazon Bedrock Knowledge Bases における `Retrieve`、`RetrieveAndGenerate`、`GenerateQuery`、`AgenticRetrieveStream` を区別してください。
 - リランキングの呼び出しが追加されても、Bedrock のリランカーモデルを追加すると全体の FM のコストとレイテンシーが下がる場合を理解し、テキストのみという制約に注意してください。
+:::
 
 ## まとめ
 

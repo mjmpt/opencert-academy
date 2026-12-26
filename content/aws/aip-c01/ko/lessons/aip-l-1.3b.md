@@ -1,14 +1,76 @@
 ---
 id: aip-l-1.3b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-1.3
 lang: ko
-title: "멀티모달 입력 처리와 Bedrock 모델을 위한 요청 형식 지정"
-summary: "Bedrock Data Automation, Amazon Transcribe, Amazon Comprehend로 구조화된 신호를 추출하고, Converse, InvokeModel, 추론 파라미터, 구조화된 출력으로 추론 호출을 형식화하는 방법을 설명합니다."
+title: 멀티모달 입력 처리와 Bedrock 모델을 위한 요청 형식 지정
+summary: Bedrock Data Automation, Amazon Transcribe, Amazon Comprehend로 구조화된 신호를 추출하고, Converse, InvokeModel, 추론 파라미터, 구조화된 출력으로 추론 호출을 형식화하는
+  방법을 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/bda.html
+  title: Transform unstructured data into meaningful insights using Amazon Bedrock Data Automation
+  checked: 2026-12-06
+  expect:
+  - Bedrock Data Automation
+  - visual grounding
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/bda-how-it-works.html
+  title: How Bedrock Data Automation works
+  checked: 2026-12-06
+  expect:
+  - InvokeDataAutomationAsync
+  - Custom output
+- url: https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html
+  title: What is Amazon Transcribe?
+  checked: 2026-12-06
+  expect:
+  - automatic speech recognition
+  - PII content redaction
+- url: https://docs.aws.amazon.com/comprehend/latest/dg/how-entities.html
+  title: Entities
+  checked: 2026-12-06
+  expect:
+  - DetectEntities
+  - StartEntitiesDetectionJob
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html
+  title: Inference using Converse API
+  checked: 2026-12-06
+  expect:
+  - ConverseStream
+  - additionalModelRequestFields
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/inference-api.html
+  title: Inference using Invoke API
+  checked: 2026-12-06
+  expect:
+  - InvokeModelWithResponseStream
+  - StartAsyncInvoke
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html
+  title: Influence response generation with inference parameters
+  checked: 2026-12-06
+  expect:
+  - probability distribution
+  - Stop sequences
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/structured-output.html
+  title: Get validated JSON results from models
+  checked: 2026-12-06
+  expect:
+  - outputConfig.textFormat
+  - additionalProperties
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 보험 청구 플랫폼은 스캔된 PDF 청구 양식, 손해 사진, 녹음된 고객 통화, 자유 텍스트 손해사정인 메모를 수집합니다. 이전에는 엔지니어링 팀이 별도의 OCR 스크립트, 사용자 지정 정규식 파서, 모델별 JSON 래퍼를 연결해서 사용했고, 파운데이션 모델을 바꿀 때마다 파싱 예외가 자주 발생했습니다. 새 아키텍처 검토는 추론 전에 관리형 멀티모달 추출을 의무화하고, 모델 제공업체 전반에서 작동하는 단일 대화 API, 조정된 생성 제어, 하류 청구 데이터베이스를 위한 엄격한 JSON 스키마 보장을 요구합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -114,20 +176,74 @@ Bedrock은 스키마를 JSON Schema Draft 2020-12의 부분 집합에 대해 검
 | Converse API | `Converse`, `ConverseStream` | FM 전반에서 이식 가능한 다중 턴 및 멀티모달 채팅 | `additionalModelResponseFieldPaths`에 나열되지 않으면 native 필드가 제거됨 |
 | Invoke API | `InvokeModel`, `StartAsyncInvoke` | 임베딩, 이미지 생성, 비동기 비디오, native 페이로드 | 요청 `body` 스키마가 모델 제공업체마다 다름 |
 
-## 흔한 실수
+:::predict invoice extraction 결과는 유효한 JSON이지만 total 필드가 원본 페이지에 표시된 금액과 다릅니다. 워크플로에서 결제를 완료 처리해도 됩니까?
+아니요. 유효한 JSON은 응답 구조만 확인합니다. 결제 작업을 보류하고 소스 reference를 보존한 뒤, 재무 상태를 변경하기 전에 불일치를 검증 담당자에게 전달하십시오.
+:::
 
+다음 단계에 필요한 정보에 따라 처리 단계를 선택하십시오. 녹음된 고객 통화에는 Transcribe로 텍스트를 만들고 후속 분석에 사용할 수 있습니다. Comprehend는 텍스트에서 지원되는 언어 신호를 찾고, Bedrock Data Automation은 지원되는 multimodal 문서에서 구조화된 정보를 추출할 수 있습니다. 검토자가 불분명한 필드의 원본을 다시 확인할 수 있도록 추출 결과와 함께 원본 reference 및 변환 상태를 보관하십시오. extraction 신뢰도나 올바른 형식의 응답만으로 업무 결정에 사용할 값이 정확하다고 보장되지는 않습니다.
+
+추론 시에는 지원 모델 전반에서 일관된 대화 interface가 유용하면 Converse를 사용하고, provider별 요청 형식이 필요하면 InvokeModel을 사용하십시오. 전송 전에 입력을 검증하고 저장하거나 조치하기 전에 구조화된 출력을 검증하십시오. 스키마 검사는 필드 누락이나 type 오류를 찾지만 사실의 정확성을 보장하지 않습니다. 형식이 잘못된 출력은 검토 가능한 실패로 처리하고 안전한 재시도 정책을 유지하십시오. 애플리케이션이 업무 검증을 마칠 때까지 downstream 변경을 실행하지 마십시오. 모델 parameter는 작업에 맞게 설정하고 같은 대표 입력 집합으로 변경 사항을 비교하십시오.
+
+```oca-lab
+{
+  "id": "aip13b-branch-01",
+  "type": "branch",
+  "title": "운영 결정 검토",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "문서 extraction에서 스키마는 유효하지만 원본 image와 다른 금액이 나왔습니다. 애플리케이션은 어떻게 해야 합니까?",
+      "choices": [
+        {
+          "label": "downstream 작업을 보류하고 불일치를 원본 검토로 전달합니다.",
+          "verdict": "best",
+          "outcome": "검증할 때까지 원본이 기준 정보입니다.",
+          "explain": "구조가 유효해도 추출 값의 정확성이 증명되지는 않습니다.",
+          "next": "second"
+        },
+        {
+          "label": "JSON 검증을 통과했으므로 필드를 승인합니다.",
+          "verdict": "avoid",
+          "outcome": "잘못된 값이 업무 작업을 유발할 수 있습니다.",
+          "explain": "스키마 검사는 형식을 확인하며 사실의 정확성은 확인하지 않습니다."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "수정된 extraction 결과가 추론에 사용할 준비가 됐습니다. 여러 모델에서 공통 대화 interface를 제공하는 요청 경로는 무엇입니까?",
+      "choices": [
+        {
+          "label": "모델 호출이 성공했으므로 응답 검사를 생략합니다.",
+          "verdict": "avoid",
+          "outcome": "형식이 잘못되거나 불완전한 내용을 놓칠 수 있습니다.",
+          "explain": "호출 성공이 유효한 업무 데이터를 보장하지 않습니다."
+        },
+        {
+          "label": "Converse를 사용하고 구조화된 응답을 저장 전에 검증합니다.",
+          "verdict": "best",
+          "outcome": "애플리케이션이 일관된 요청 경로를 유지하고 결과를 검사합니다.",
+          "explain": "Converse는 지원 provider 전반에 통합 interface를 제공합니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 실수
 - **Converse에서 Nova가 아닌 모델에 `s3Location`을 전달하는 것.** Amazon Nova 모델만 `image`, `document`, `video` 콘텐츠 블록에서 S3 URI를 허용합니다. 다른 모델은 검증 오류로 거부합니다.
 - **`document` 블록에서 `format`을 빠뜨리거나 신뢰할 수 없는 파일 이름을 사용하는 것.** Bedrock은 `name`이나 S3 확장자에서 형식을 추론하지 않으며, 모델은 `name` 문자열을 프롬프트 지침으로 취급할 수 있습니다.
 - **구조화된 출력에서 `"additionalProperties": false`를 잊는 것.** 중첩된 객체 중 하나라도 이를 생략하면 400 `ValidationException`이 발생하고, 선택적 속성이 12개를 넘으면 문법 컴파일 중에 실패합니다.
 - **첫 구조화된 출력 호출에서 기본 SDK 읽기 시간 초과를 그대로 두는 것.** 처음 문법을 컴파일하는 데는 약 90초가 걸릴 수 있으므로, 클라이언트 읽기 시간 초과를 최소 120초로 설정하십시오.
 - **비디오에 사용자 지정 BDA 블루프린트를 사용하는 것.** 표준 출력은 문서, 이미지, 비디오, 오디오를 지원하지만, 사용자 지정 출력 블루프린트는 문서, 오디오, 이미지만 지원합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - BDA 표준 출력과 사용자 지정 출력(블루프린트, 프로젝트, `InvokeDataAutomationAsync`, 시각적 근거 표시), Amazon Transcribe의 배치 대 스트리밍과 PII/PHI 기능, Amazon Comprehend 엔터티 탐지 API와 신뢰 점수를 알아야 합니다.
 - `Converse`/`ConverseStream`(통일된 `messages`, `ContentBlock`, `inferenceConfig`, `additionalModelRequestFields`)과 `InvokeModel`/`StartAsyncInvoke`의 구조적 차이를 알아야 합니다.
 - `temperature`, `Top K`, `Top P`, `stopSequences`가 토큰 선택과 출력 길이를 어떻게 바꾸는지 알아야 합니다.
 - 구조화된 출력 구성(`outputConfig.textFormat`, `output_config.format`, `response_format`, `strict: true`), Draft 2020-12 규칙(`additionalProperties: false`, 선택적 속성 12개/유니언 16개 한도), 90초 컴파일과 24시간 캐시 동작을 알아야 합니다.
+:::
 
 ## 요약
 

@@ -1,14 +1,45 @@
 ---
 id: aip-l-5.1b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-5.1
 lang: ko
-title: "휴먼 평가, 프롬프트 테스트, 프로덕션 변형을 이용한 온라인 A/B 테스트"
-summary: "휴먼 기반 평가 작업, Prompt management 버전 테스트, 통제된 트래픽 이동을 사용하는 SageMaker AI 다중 변형 A/B 테스트로 GenAI 변경 사항을 검증하는 방법을 설명합니다."
+title: 휴먼 평가, 프롬프트 테스트, 프로덕션 변형을 이용한 온라인 A/B 테스트
+summary: 휴먼 기반 평가 작업, Prompt management 버전 테스트, 통제된 트래픽 이동을 사용하는 SageMaker AI 다중 변형 A/B 테스트로 GenAI 변경 사항을 검증하는 방법을 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-human.html
+  title: Creating a model evaluation job that use human workers in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - human workers
+  - Manage a work team
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-test.html
+  title: Test a prompt using Prompt management
+  checked: 2026-12-06
+  expect:
+  - promptVariables field
+  - Create version
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/model-ab-testing.html
+  title: Testing models with production variants
+  checked: 2026-12-06
+  expect:
+  - TargetVariant parameter
+  - production variants
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 금융 자문 팀은 두 가지 업데이트를 준비하고 있습니다. 하나는 Amazon Bedrock Prompt management에서 고객에게 보이는 프롬프트 템플릿을 수정한 것이고, 다른 하나는 Amazon SageMaker AI에 배포된 새로 미세 조정한 모델입니다. 자동 평가 작업은 유망한 점수를 보여 주었지만, 제품 검토자들은 자동 평가기가 놓친 미묘한 어조와 서식 회귀를 지적했습니다. 동시에 플랫폼 신뢰성 엔지니어는 프로덕션 지연 시간과 정확도를 먼저 검증하지 않고는 실시간 트래픽 100%를 새 SageMaker 모델로 한꺼번에 옮기지 않으려고 합니다. 두 업데이트를 안전하게 검증하려면 휴먼 평가, 반복 가능한 프롬프트 테스트, 통제된 다중 변형 A/B 테스트를 결합해야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -95,20 +126,70 @@ sm.update_endpoint_weights_and_capacities(
 
 가중치를 업데이트하기 전에 팀은 CloudWatch에서 변형별 `Invocations`와 `Latency`를 정확도 및 F1 지표와 함께 확인합니다. 75% 트래픽에서 `Variant2`가 `Variant1`보다 나은 성능을 보이면, 가중치를 `0`과 `1`로 설정하여 `update_endpoint_weights_and_capacities`를 한 번 더 호출해 요청 100%를 `Variant2`로 보낸 뒤 `Variant1`을 제거합니다.
 
-## 흔한 실수
+:::predict 새 운영 환경 variant에서 프롬프트 평가 점수는 높아졌지만 검토자는 반복적으로 발생하는 지원 사례의 답변이 나빠졌다고 보고합니다. 트래픽을 전환하기 전에 릴리스 담당자는 무엇을 해야 합니까?
+현재 버전과 후보 버전으로 같은 대표 지원 사례를 실행하고, 사람의 평가와 실패 사례를 검토하십시오. 회귀 원인을 파악할 때까지 트래픽 전환을 보류하십시오. 종합 점수만으로 특정 사례가 여전히 적절하다고 판단할 수 없습니다.
+:::
 
+```oca-lab
+{
+  "id": "aip-c01-eval-review-001",
+  "type": "branch",
+  "title": "평가 회귀 검토",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "retrieve-only 실행에서 관련 지원 구절을 찾았지만 생성된 답변의 groundedness가 낮습니다. 검토자는 다음으로 무엇을 살펴봐야 합니까?",
+      "choices": [
+        {
+          "label": "생성된 답변을 검색된 구절과 비교하고 generation 설정을 살펴봅니다.",
+          "verdict": "best",
+          "outcome": "검토의 초점이 회귀가 나타난 단계에 맞춰집니다.",
+          "explain": "검색 결과가 관련성이 있으므로 다음으로 맥락이 답변에 사용된 방식을 확인하는 것이 유용합니다.",
+          "next": "second"
+        },
+        {
+          "label": "답변을 검토하지 않고 검색 결과 수를 늘립니다.",
+          "verdict": "avoid",
+          "outcome": "낮은 groundedness의 원인은 여전히 설명되지 않습니다.",
+          "explain": "근거상 관련 구절은 이미 검색되었습니다."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "후보 버전의 전체 점수는 더 높지만 사람 검토자는 반복되는 지원 사례의 결과가 나빠졌다고 판단합니다. 안전한 릴리스 결정은 무엇입니까?",
+      "choices": [
+        {
+          "label": "종합 점수가 높아졌으므로 트래픽을 전환합니다.",
+          "verdict": "avoid",
+          "outcome": "특정 사례의 회귀가 사용자에게 노출될 수 있습니다.",
+          "explain": "종합 점수만으로 이미 확인된 반복 실패가 해결되지는 않습니다."
+        },
+        {
+          "label": "전환을 보류하고 해당 지원 사례에서 두 버전을 비교합니다.",
+          "verdict": "best",
+          "outcome": "릴리스 결정에 보고된 회귀에 대한 근거가 반영됩니다.",
+          "explain": "트래픽을 바꾸기 전에 대표 사례와 사람의 평가를 검토합니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 실수
 - **콘솔의 `Test variables`가 프롬프트와 함께 저장된다고 가정하는 것.** Prompt management의 테스트 변수 값은 임시이며 저장 시 사라집니다. 회귀 입력은 테스트 스위트 코드에 저장하세요.
 - **`Converse`에서 관리되는 프롬프트 ARN과 함께 `inferenceConfig`나 `system`을 전달하는 것.** `modelId`가 Prompt management ARN이면 Amazon Bedrock은 `additionalModelRequestFields`, `inferenceConfig`, `system`, `toolConfig`를 거부합니다.
 - **관리되는 프롬프트에서 `guardrailConfig` 범위를 잘못 이해하는 것.** `guardrailConfig`를 제공하면, `guardContent` 블록이 특정 `ContentBlock` 항목으로 범위를 좁히지 않는 한 가드레일은 전체 프롬프트에 적용됩니다.
 - **A/B 이동 중에 가중치 대신 엔드포인트 구성을 수정하는 것.** 엔드포인트를 다시 만들지 않고 실시간으로 트래픽 비율을 조정하려면 `UpdateEndpointWeightsAndCapacities`를 사용하세요.
 - **`TargetVariant`가 엔드포인트 가중치 분배를 따른다고 가정하는 것.** `InvokeEndpoint`에서 `TargetVariant`를 전달하면 무작위 트래픽 분배를 무시하고, 해당 호출을 지정된 변형에만 보냅니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 휴먼 기반 모델 평가 작업이 자동 지표를 언제 보완하는지, 그리고 관리되는 작업 팀과 사용자 지정 프롬프트 데이터 세트가 필요하다는 점을 알아야 합니다.
 - `Converse`를 통해 Prompt management 프롬프트를 호출하는 방법(`modelId`를 프롬프트 ARN으로 설정, `promptVariables` 맵)과 금지된 요청 필드 네 가지(`additionalModelRequestFields`, `inferenceConfig`, `system`, `toolConfig`)를 기억하세요.
 - SageMaker AI 다중 변형 A/B 테스트를 이해하세요. 같은 `initial_weight`는 트래픽을 고르게 나누고, `TargetVariant`는 직접 호출에 대해 가중 라우팅을 무시하며, `UpdateEndpointWeightsAndCapacities`는 엔드포인트 다운타임 없이 트래픽을 실시간으로 이동합니다(예: 50/50에서 25/75, 0/100으로).
 - 이전 변형을 폐기하기 전에 CloudWatch의 변형별 `Latency`와 `Invocations`가 트래픽 분배와 성능을 어떻게 확인하는지 알아야 합니다.
+:::
 
 ## 요약
 

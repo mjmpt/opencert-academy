@@ -1,14 +1,52 @@
 ---
 id: aip-l-3.3b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-3.3
 lang: ko
-title: "대규모 가드레일 정책 적용: 버전, IAM 조건, 조직 적용 및 SCP"
-summary: "가드레일 버전, bedrock:GuardrailIdentifier IAM 조건, 계정 및 조직 가드레일 적용, 서비스 제어 정책을 사용하여 불변 Amazon Bedrock Guardrails를 애플리케이션, 계정, AWS Organizations 전반에 적용하는 방법을 설명합니다."
+title: '대규모 가드레일 정책 적용: 버전, IAM 조건, 조직 적용 및 SCP'
+summary: 가드레일 버전, bedrock:GuardrailIdentifier IAM 조건, 계정 및 조직 가드레일 적용, 서비스 제어 정책을 사용하여 불변 Amazon Bedrock Guardrails를 애플리케이션, 계정, AWS Organizations
+  전반에 적용하는 방법을 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-permissions-id.html
+  title: Enforce the use of specific guardrails in model inference requests
+  checked: 2026-12-06
+  expect:
+  - bedrock:GuardrailIdentifier condition key
+  - guardrail input tags
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-enforcements.html
+  title: Apply cross-account safeguards with Amazon Bedrock Guardrails enforcements
+  checked: 2026-12-06
+  expect:
+  - PutEnforcedGuardrailConfiguration API
+  - call DescribeEffectivePolicy
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-versions-create.html
+  title: Create a version of a guardrail
+  checked: 2026-12-06
+  expect:
+  - CreateGuardrailVersion request
+  - Working draft
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+  title: Service control policies (SCPs)
+  checked: 2026-12-06
+  expect:
+  - permission guardrail
+  - logical intersection
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 엔터프라이즈 플랫폼 그룹은 AWS Organizations 아래 별도의 AWS 멤버 계정에서 운영되는 18개 제품 팀을 관리합니다. 보안 리더십은 모든 멤버 계정의 모든 Amazon Bedrock 모델 호출에 기본 기업 가드레일(혐오 발언, 프롬프트 공격, PII 유출 차단)을 적용하도록 요구하면서도, 제품 팀이 더 엄격한 도메인별 가드레일을 추가로 연결할 수 있도록 허용하기를 원합니다. 이전 시도에서는 `bedrock:GuardrailIdentifier` 조건 키를 확인하는 IAM 자격 증명 기반 정책을 사용했는데, 이 방식은 `RetrieveAndGenerate`와 `InvokeAgent`를 호출하는 팀을 실패하게 만들었고, 호출자가 입력 태그를 사용해 프롬프트 검사를 건너뛸 수 있게 했습니다. 플랫폼 엔지니어링 팀에는 불변 가드레일 버전, 계정 수준 및 조직 수준의 가드레일 적용, 서비스 제어 정책(SCP)을 결합한 확장 가능한 적용 설계가 필요합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -157,21 +195,72 @@ Amazon Bedrock **Guardrails 적용**은 호출자가 모든 API 호출에 가드
 
 `BEDROCK_POLICY`를 연결한 뒤에는 멤버 계정에서 `DescribeEffectivePolicy`로 우선 적용되는 정책을 확인하고, 관리 계정 가드레일의 리소스 기반 정책과 멤버 계정 역할 모두에 `ApplyGuardrail` 권한이 있는지 확인하세요.
 
-## 흔한 실수
+:::predict 증거: 멤버 계정이 조직의 Bedrock 정책을 상속하지만, 팀은 어떤 정책이 적용되는지 또는 애플리케이션이 가드레일을 호출할 수 있는지 알 수 없습니다. 관리자는 무엇을 확인해야 합니까?
+멤버 계정에서 DescribeEffectivePolicy를 호출해 해석된 정책을 확인합니다. 멤버 역할에 필요한 ApplyGuardrail 권한이 있고 가드레일 리소스 정책이 멤버 계정을 허용하는지 확인합니다. 적용 여부에 의존하기 전에 권한이 부여된 비프로덕션 요청으로 검증합니다.
+:::
 
+```oca-lab
+{
+  "id": "policy-resolution",
+  "type": "branch",
+  "title": "상속된 정책 확인",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "멤버 계정이 Bedrock 정책을 상속하지만 애플리케이션에서 가드레일 호출이 거부되었다고 보고합니다. 관리자는 먼저 무엇을 검사해야 합니까?",
+      "choices": [
+        {
+          "label": "DescribeEffectivePolicy를 확인하고 역할 및 가드레일 리소스 권한을 검증합니다.",
+          "verdict": "best",
+          "outcome": "팀은 정책 해석 문제와 권한 부여 실패를 구분할 수 있습니다.",
+          "explain": "실제 적용 정책과 권한은 별도로 확인해야 합니다.",
+          "next": "second"
+        },
+        {
+          "label": "해석된 정책을 확인하지 않고 조직 정책을 추가로 연결합니다.",
+          "verdict": "avoid",
+          "outcome": "실제 적용 결과와 거부 원인을 여전히 알 수 없습니다.",
+          "explain": "정책 연결을 변경하기 전에 상속된 결과를 확인합니다."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "실제 적용 정책은 올바르지만 역할에 ApplyGuardrail 권한이 없습니다. 다음 조치는 무엇입니까?",
+      "choices": [
+        {
+          "label": "필요한 범위 제한 권한을 부여하고 권한이 있는 테스트 요청으로 검증합니다.",
+          "verdict": "best",
+          "outcome": "검증 후 애플리케이션에서 의도한 가드레일을 사용할 수 있습니다.",
+          "explain": "역할에 권한이 필요하며 리소스 정책도 호출을 허용해야 합니다.",
+          "next": ""
+        },
+        {
+          "label": "애플리케이션 요청을 성공시키기 위해 가드레일을 비활성화합니다.",
+          "verdict": "avoid",
+          "outcome": "의도한 제어가 제거됩니다.",
+          "explain": "승인된 가드레일은 유지하면서 권한 문제를 해결합니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 실수
 - **적용된 가드레일에 Automated Reasoning 정책을 포함하는 것.** 적용된 가드레일은 Automated Reasoning 정책을 지원하지 않으며, 이 정책이 연결되어 있으면 런타임에 실패합니다.
 - **에이전트 또는 지식 기반 역할에 `bedrock:GuardrailIdentifier` IAM 조건을 사용하는 것.** `RetrieveAndGenerate`, `InvokeAgent`, `InvokeInlineAgent`는 가드레일 없이 내부 `InvokeModel` 호출을 수행하므로 `AccessDenied` 오류가 발생합니다.
 - **Organizations에서 `BEDROCK_POLICY` 연결 두 개가 모두 실행된다고 가정하는 것.** 조직, 계정, 요청 가드레일이 계층을 이루어 합집합을 형성하는 것과 달리, 부모와 자식의 `BEDROCK_POLICY` 문서는 상속을 통해 하나의 유효 정책으로 해석됩니다. `DescribeEffectivePolicy`로 확인하세요.
 - **멤버 IAM 또는 리소스 기반 `bedrock:ApplyGuardrail` 권한을 잊는 것.** 관리 계정 가드레일이 계정 간 접근을 허용하고 멤버 역할이 `bedrock:ApplyGuardrail`을 허용하지 않으면, 조직 수준 적용은 런타임에 실패합니다.
 - **SCP가 관리 계정이나 서비스 연결 역할을 제한할 것이라고 기대하는 것.** SCP는 멤버 계정(위임된 관리자 포함)만 제한하며, 관리 계정이나 서비스 연결 역할에는 절대 적용되지 않습니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - **`bedrock:GuardrailIdentifier`** IAM 조건의 정확한 제약을 알아야 합니다. `RetrieveAndGenerate`, `InvokeAgent`, `InvokeInlineAgent`를 차단하고, 입력 태그를 통한 프롬프트 우회를 허용하며(출력은 항상 실행됨), 같은 조직 내 공유가 필요합니다.
 - **계층 간 합집합**(조직, 계정, 요청 가드레일이 모두 실행되며 가장 제한적인 것이 적용됨)과 **같은 조직 안의 `BEDROCK_POLICY` 상속**(`DescribeEffectivePolicy`로 확인되는 하나의 정책으로 해석됨)의 차이를 알아야 합니다.
 - **`selective_content_guarding`**(기본값인 `comprehensive`는 호출자 입력 태그를 통한 우회를 막고, `selective`는 태그를 따름)과 **`model_enforcement`**(제외 모델이 포함 모델보다 우선함)를 알아야 합니다.
 - **`CreateGuardrailVersion`**의 불변 숫자 버전과 수정 가능한 `DRAFT`의 차이, 그리고 적용된 가드레일에 대한 `DeleteGuardrail` 보호를 알아야 합니다.
 - **SCP의 기본 원리**를 알아야 합니다. 권한 가드레일(권한을 절대 부여하지 않음), 논리적 교집합, 관리 계정과 서비스 연결 역할의 예외, 루트 연결 전 스테이징 OU에서의 테스트가 포함됩니다.
+:::
 
 ## 요약
 

@@ -1,14 +1,57 @@
 ---
 id: aip-l-4.1b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-4.1
 lang: ja
-title: "コストの追跡と配分: 推論プロファイル、Provisioned Throughput、サービス階層"
-summary: "アプリケーション推論プロファイルとコスト配分タグで Bedrock の支出を帰属させ、タグ付けのベストプラクティスを徹底し、Provisioned Throughput の規模を決め、サービス階層を選択する方法を解説します。"
+title: 'コストの追跡と配分: 推論プロファイル、Provisioned Throughput、サービス階層'
+summary: アプリケーション推論プロファイルとコスト配分タグで Bedrock の支出を帰属させ、タグ付けのベストプラクティスを徹底し、Provisioned Throughput の規模を決め、サービス階層を選択する方法を解説します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/cost-mgmt-application-inference-profiles.html
+  title: Application inference profiles
+  checked: 2026-12-06
+  expect:
+  - cost allocation tags
+  - aggregated billed dollars
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/cost-mgmt-best-practices.html
+  title: Best practices for cost attribution
+  checked: 2026-12-06
+  expect:
+  - low-cardinality keys
+  - shared client wrapper
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles.html
+  title: Set up a model invocation resource using inference profiles
+  checked: 2026-12-06
+  expect:
+  - predefined in Amazon Bedrock
+  - Application inference profiles
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
+  title: Increase model invocation capacity with Provisioned Throughput in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - Model Units
+  - commitment term
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/service-tiers-inference.html
+  title: Service tiers for optimizing performance and cost
+  checked: 2026-12-06
+  expect:
+  - Reserved Tier
+  - where ResolvedServiceTier shows the actual tier
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある企業のプラットフォームグループは、財務、法務、カスタマーサポートのチーム向けに、Amazon Bedrock 上で共有の生成 AI サービスを提供しています。財務部門は、毎月の Bedrock の請求書が区別のない 1 つの合計額しか示さず、チャージバックができないと不満を述べています。一方で、チームごとにリクエストへのタグ付けがばらばらで、ある開発者が誤って顧客のメールアドレスをセッションタグに入れてしまいました。プラットフォームアーキテクトは、固定の容量を Provisioned Throughput や Reserved サービス階層で確保するタイミングと、バックグラウンドジョブを Flex 階層にルーティングするタイミングを決める必要があります。正確なコスト配分、一元化されたタグ付けのガバナンス、ワークロードに合った容量階層を実装しなければなりません。
+:::
 
 ## 押さえておくべきこと
 
@@ -110,20 +153,24 @@ print(summary["usage"], summary["served_tier"])
 | Reserved 階層（`reserved`） | 1K TPM あたり毎月、1 か月または 3 か月 | 独立した予約枠。Standard にあふれる | 稼働率 99.5% の目標を必要とするミッションクリティカルなアプリ |
 | Provisioned Throughput | MU あたり 1 時間単位、コミットメントなし / 1 か月 / 6 か月 | 専用の固定 MU 容量 | 継続的に高い利用率のトラフィック、またはカスタムモデル |
 
-## よくある落とし穴
+:::predict チームの月次レポートでは、コスト配分タグを有効にした後にコストが急増しています。しかし、タグを有効にしたのは昨日で、レポートは前月分です。タグによって過去の料金も再分類されると考えるべきですか？
+いいえ。タグの有効化は遡及適用されず、Cost Explorer と CUR に反映されるまで最大 24 時間かかることがあります。前の期間の記録はそのまま保持し、タグが有効であることを確認してください。レポートの反映待ち時間後にタグ付き使用量を評価してから、コストについて判断してください。
+:::
 
+:::warning よくある落とし穴
 - **アプリケーション推論プロファイルの ARN を `Responses` または `Chat Completions` に渡すこと。** どちらの API も、どちらのエンドポイントでも AIP を HTTP 400 で拒否します。代わりに、`bedrock-mantle` のプロジェクトか、IAM プリンシパルによる帰属を使ってください。
 - **コスト配分タグを有効化した後、過去のコストが表示されるのを待つこと。** タグの有効化は遡って適用されず、Cost Explorer と CUR に表示されるまで最大 24 時間かかります。
 - **リソースタグやセッションタグにユーザーのメールアドレスや高カーディナリティのトレース ID を入れること。** メールアドレスは PII を CUR 2.0 と呼び出しログに漏らし、高カーディナリティのタグは請求分析の性能を低下させます。ハッシュ化された ID を使い、トレース ID は `requestMetadata` に入れてください。
 - **プロンプトキャッシングが有効な場合に、Reserved 階層の TPM を過小に見積もること。** トークンのクォータの消費には `InputTokenCount` と `CacheWriteInputTokens` の両方が含まれるため、予約の規模を決める前に、両方の CloudWatch メトリクスを合計する必要があります。
 - **Provisioned Throughput がクロスリージョンの推論プロファイルで動作すると想定すること。** 推論プロファイルは Provisioned Throughput をサポートしておらず、Provisioned Throughput は明示的に削除されるまで時間単位で課金され続けます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - アプリケーション推論プロファイル（`InvokeModel` と `Converse` のモデル固有のコスト配分タグ、日次の CUR と Cost Explorer の金額粒度）と、`requestMetadata`（呼び出しログにおける呼び出しごとのトークン粒度、16 キーの上限）を区別してください。
 - ゲートウェイによる帰属のベストプラクティスを把握してください。SCP や IAM の制御の背後にある共有ラッパーでタグを徹底し、STS のスロットリングを避けるためにユーザーごとに STS の引き受けロールの認証情報をキャッシュします。
 - Provisioned Throughput（MU 単位の時間課金、コミットメントなし / 1 か月 / 6 か月、カスタムモデルでは必須）と、Reserved サービス階層（TPM 単位の毎月課金、入力 100K / 出力 10K の最小値、1 か月 / 3 か月のコミットメント、Standard への自動あふれ）を比較してください。
 - `service_tier` のオプション（`reserved`、`priority`、`default`、`flex`）を理解し、CloudWatch の `ResolvedServiceTier` が実際に実行された階層をどのように追跡するかを把握してください。
+:::
 
 ## まとめ
 

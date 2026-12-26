@@ -1,14 +1,51 @@
 ---
 id: aip-l-3.4
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-3.4
 lang: zh-hans
-title: "实践中的负责任 AI：公平性检查、人工审核与滥用检测"
-summary: "使用 SageMaker Clarify 实施偏差与可解释性分析，使用 Amazon A2I 构建人工审核循环，并借助 Amazon Bedrock 中的自动化审核与人工审核进行滥用检测。"
+title: 实践中的负责任 AI：公平性检查、人工审核与滥用检测
+summary: 使用 SageMaker Clarify 实施偏差与可解释性分析，使用 Amazon A2I 构建人工审核循环，并借助 Amazon Bedrock 中的自动化审核与人工审核进行滥用检测。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-configure-processing-jobs.html
+  title: Fairness, model explainability and bias detection with SageMaker Clarify
+  checked: 2026-12-06
+  expect:
+  - Pre-training bias metrics
+  - shadow endpoint
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-use-augmented-ai-a2i-human-review-loops.html
+  title: Using Amazon Augmented AI for Human Review
+  checked: 2026-12-06
+  expect:
+  - low-confidence predictions
+  - built-in human review workflows
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.html
+  title: Amazon Bedrock abuse detection
+  checked: 2026-12-06
+  expect:
+  - abuse detection mechanisms
+  - automated offline abuse detection
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/automated-review-human-review.html
+  title: Automated review and human review in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - mode to aws_review
+  - Enterprise Frontier Safeguards
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家受监管的贷款机构在 AWS 上运行两套 AI 系统：一套是在 Amazon SageMaker AI 中训练和托管的自定义信用风险分类器，另一套是基于 Amazon Bedrock 构建的内部承保助手。在年度合规审计前，风险委员会提出了三个问题。第一，团队缺乏针对该贷款分类器的训练前和训练后公平性指标、特征归因以及生产环境漂移基线的书面记录。第二，即使提取置信度较低，手写字迹潦草的扫描房贷申请仍会直接进入自动化决策。第三，法律顾问希望了解 Amazon Bedrock 在什么情况下会为滥用检测而留存提示词和输出，AWS 审核人员何时可以检查被标记的对话记录，以及客户自主管理的审核计划或服务控制策略（SCP）会如何改变这些行为。您需要设计一套负责任 AI 架构，涵盖自动化偏差检查、人工审核循环以及 Bedrock 安全审核控制措施。
+:::
 
 ## 核心知识
 
@@ -114,20 +151,24 @@ def submit_underwriting_prompt(prompt_text, application_id):
 | Bedrock EFS 或 EDC | 客户自主审核 Anthropic 模型的标记 | 客户的安全或合规团队 | 客户在自有 S3 存储桶中检查案例，并须在审核窗口结束前回复 |
 | Bedrock PSP | 面向 OpenAI 模型的自动化安全审核 | 仅自动化审核（无人工审核人员） | 数据留存于客户的 S3 存储桶中；AWS 和 OpenAI 均不进行人工检查 |
 
-## 常见误区
+:::predict 证据：当前低提取置信度的抵押贷款扫描仍会进入自动决策流程，审计还要求提供分类器的公平性证据。应如何调整工作流以处理这两项发现？
+将低置信度的提取结果转交人工审查，然后再作出贷款决策。在适当的训练阶段添加 Clarify 分析，并将其偏差指标和特征归因报告保存在 S3 中。人工审查处理不确定的个案，而分析报告提供模型级证据。
+:::
 
+:::warning 常见误区
 - **以为零数据留存会禁用 CSAM 筛查。** 无论 ZDR、EFS、EDC 或 SCP 设置如何，CSAM 检测都适用于每个账户和每次请求，被标记的负载仍可能被 HTTP 400 `ValidationException` 拦截，并仅为判定是否为 CSAM 而接受审核。
 - **认为第三方提供商会读取留存的 Bedrock 对话记录。** 即使启用了 `aws_review` 留存或 AWS 人工审核，AWS 也只会在内部存储和处理留存的输入和输出，并仅与模型提供商共享案例元数据（案例 ID、状态、账户 ID 和结果）。
 - **在 EFS 或 EDC 案例上不作回应，任由其过期。** 在自主审核计划下，若未在审核窗口结束前回复未结案例，可能导致需要审核的模型访问权限被暂停。
 - **在没有模型引用的情况下运行 Clarify 训练后作业。** 训练前偏差作业只需要 S3 数据集和 JSON 配置；而训练后偏差、Shapley 值和 PDP 则需要端点名称或模型名称，以便 Clarify 启动并清理影子端点。
 - **忽视 AWS 账户邮件通知。** Bedrock 会将滥用和合规询问发送至 AWS 账户上登记的邮箱地址；若该邮箱无人查看，可能导致服务被暂停。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分 SageMaker Clarify 的训练前偏差指标（仅依赖数据）、训练后偏差指标（依赖模型预测以及数据和标签）、Shapley 值、PDP 以及临时影子端点。
 - 认识 Amazon A2I 是一种托管的人机协同模式，可用于审核来自 Textract、Rekognition、Comprehend、Transcribe、Translate 以及 SageMaker 端点的低置信度预测或随机样本。
 - 理解 Bedrock `aws_review` 模式：自动化审核会在留存流量中扫描跨请求的模式；美国及全局 CRIS 流量在美国审核，欧盟流量在欧盟审核；而拒绝 `aws_review` 的 SCP 会通过禁用需要审核的模型，阻止人工审核。
 - 区分 AWS 人工审核（未加入时的默认方式）与客户自主审核（Anthropic EFS 通过 KMS 直接写入客户 S3；EDC 在添加 S3 存储桶后复制未结案例），以及 OpenAI PSP（仅自动化审核）。
+:::
 
 ## 总结
 

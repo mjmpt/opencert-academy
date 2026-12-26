@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A compliance engineering team plans to upgrade both the foundation model and the retrieval backend powering an internal policy assistant. Stakeholders are dissatisfied with ad hoc spot checks because manual demos fail to show whether wrong answers come from irrelevant retrieved passages or weak model synthesis. Furthermore, the team wants to compare an Amazon Bedrock foundation model against a customized model and an external model running outside Bedrock, then store auditable reports for governance review. You must choose the right Amazon Bedrock evaluation workflows to benchmark the models and RAG pipeline objectively.
+:::
 
 ## What you need to know
 
@@ -133,20 +133,24 @@ print(json.dumps({"pair": pair, "sample": sample}, indent=2))
 
 The team runs a **Retrieve only** evaluation first to compare two Knowledge Base configurations and confirm retrieval alignment against `groundTruthContexts`. After locking in the higher-scoring retriever, they run a **Retrieve and generate** evaluation across their Bedrock generator candidates, and an LLM-as-a-judge job with pre-captured responses from their external model. In the console, they inspect the histogram and the first five prompt explanations on the metrics summary card, then download the full S3 reports once job status turns `Ready` to select the model with the strongest score-to-cost balance.
 
-## Common pitfalls
+:::predict A RAG evaluation gives strong retrieve-only relevance scores, but the retrieve-and-generate run has weak groundedness. Which stage should the reviewer examine first?
+Review the generated answers against the retrieved passages and inspect the generation configuration. Retrieval relevance indicates that useful context arrived, while weak groundedness points to how the response used that context. Keep the two evaluation stages separate when locating the regression.
+:::
 
+:::warning Common pitfalls
 - **Running only end-to-end RAG evaluation when debugging bad answers.** Skipping a Retrieve-only job makes it impossible to tell whether errors stem from missing retrieved chunks or generator hallucinations.
 - **Omitting ground truth from RAG evaluation datasets.** RAG evaluations require expected retrieved texts and expected responses so the evaluator can verify alignment.
 - **Expecting the console to show explanations for every prompt.** The metrics summary card displays explanations only for the first five prompts in the dataset; retrieve the full results from Amazon S3.
 - **Trying to select an OpenAI Responses API generator in the Bedrock console.** Models invoked via the OpenAI Responses API on `bedrock-mantle` are supported in evaluation jobs only via the AWS CLI and Bedrock API.
 - **Re-invoking an external model unnecessarily.** When evaluating a non-Bedrock model, include its inference response data in the prompt dataset so Bedrock skips model invocation and evaluates directly.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish automatic model evaluation (built-in or custom prompt datasets, metrics such as semantic robustness) from LLM-as-a-judge (two models: generator and evaluator, built-in vs custom metrics, console histogram + first 5 explanations vs full S3 report).
 - Know how to evaluate non-Bedrock models and external RAG sources by bringing your own inference response data so Bedrock skips invocation.
 - Know when to choose Retrieve-only versus Retrieve-and-generate RAG evaluation and the ground-truth requirement.
 - Remember the six Bedrock model types supported as generator models and where the full evaluation output lives once job status is `Ready`.
+:::
 
 ## Summary
 

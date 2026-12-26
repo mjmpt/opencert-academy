@@ -1,14 +1,57 @@
 ---
 id: aip-l-4.2
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-4.2
 lang: zh-hans
-title: "应用性能：延迟优化、流式输出、缓存与吞吐量扩展"
-summary: "借助延迟优化推理、ConverseStream、提示词缓存、跨区域推理以及感知令牌的重试处理，降低 Amazon Bedrock 的响应延迟并扩展吞吐量。"
+title: 应用性能：延迟优化、流式输出、缓存与吞吐量扩展
+summary: 借助延迟优化推理、ConverseStream、提示词缓存、跨区域推理以及感知令牌的重试处理，降低 Amazon Bedrock 的响应延迟并扩展吞吐量。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/latency-optimized-inference.html
+  title: Optimize model inference for latency
+  checked: 2026-12-06
+  expect:
+  - Latency-optimized inference for foundation models
+  - Standard latency rates
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html
+  title: Inference using Converse API
+  checked: 2026-12-06
+  expect:
+  - ConverseStream response
+  - ContentBlockDeltaEvent events
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html
+  title: Prompt caching for faster model inference
+  checked: 2026-12-06
+  expect:
+  - Time To Live
+  - cache checkpoints
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/scaling-throughput-best-practices.html
+  title: Scaling and throughput best practices
+  checked: 2026-12-06
+  expect:
+  - bedrock-mantle endpoint
+  - exponential backoff with random jitter
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html
+  title: Route model inference requests across AWS Regions with cross-Region inference
+  checked: 2026-12-06
+  expect:
+  - Geographic Cross-Region Inference
+  - Global Cross-Region Inference
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 Amazon Bedrock 上的一款实时智能体辅助副驾驶在早高峰时段出现了两个生产瓶颈。第一，坐席在屏幕上出现任何文字之前需要等待数秒，因为后端在同步响应上阻塞，并且每一轮对话都要重新处理一段 3,000 个令牌的政策提示词。第二，单一区域的流量突增会触发 HTTP 429 和 503 错误，而过于激进的重试循环以及 `bedrock-mantle` 上过大的 `max_tokens` 值，则会更快地耗尽可用吞吐量。您需要借助延迟优化推理、`ConverseStream`、提示词缓存、跨区域推理以及感知令牌的并发控制，缩短首个令牌的生成时间，并干净地扩展吞吐量。
+:::
 
 ## 核心知识
 
@@ -121,20 +164,71 @@ except ClientError as err:
 | 地理 CRIS | 边界内的多区域吞吐量 | 美国、欧盟或亚太配置文件；SCP 允许目标区域 | 按标准区域定价；不支持预配吞吐量 |
 | 全局 CRIS | 全球容量与约 10% 的节省 | 商业区域；SCP 允许 `unspecified` | 数据可在全球任一商业区域处理 |
 
-## 常见误区
+:::predict 请求队列低于每分钟请求数限制，但较长的提示和较高的 `max_tokens` 设置导致 `bedrock-mantle` 接入失败。团队应先调查哪个限制？
+调查令牌接入和并发情况，包括输入令牌与 `max_tokens` 的合计预留量。设置符合实际的输出上限，跟踪令牌用量，并对暂时性容量响应采用有上限且带随机抖动的退避重试，不要只提高 RPM 限制。
+:::
 
+```oca-lab
+{
+  "id": "aip-l-4-2-token-capacity-review",
+  "type": "branch",
+  "title": "审核推理容量信号",
+  "prompt": "根据已记录的令牌预留量和请求证据，选择容量处理方式。",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "bedrock-mantle 队列未达到 RPM 上限，但长提示和过大的 max_tokens 值同时出现接入失败。操作员应检查什么？",
+      "choices": [
+        {
+          "label": "提高 RPM 上限，同时保持最大输出预留量不变。",
+          "verdict": "avoid",
+          "outcome": "此更改没有解决观察到的限制",
+          "explain": "记录的失败与令牌预留压力相符，即使请求速率仍低于限制。"
+        },
+        {
+          "label": "测量令牌用量以及输入令牌加 max_tokens 的预留量，然后设置符合实际的输出上限。",
+          "verdict": "best",
+          "next": "second",
+          "outcome": "调查方向符合接入信号",
+          "explain": "RPM 本身无法反映令牌接入情况，而且过高的输出上限会在生成前预留容量。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "现在的输出上限符合实际，但短暂突发仍收到临时 503 响应。受控的后续处理是什么？",
+      "choices": [
+        {
+          "label": "每次失败后立即重试，直到请求成功。",
+          "verdict": "avoid",
+          "outcome": "这种重试方式可能加剧容量压力",
+          "explain": "连续立即重试可能让调用方的请求同步发生，并在服务暂时受限时增加负载。"
+        },
+        {
+          "label": "设置有上限的重试，并使用退避和随机抖动；存在 Retry-After 时遵循该值，同时观察感知令牌用量的队列深度。",
+          "verdict": "best",
+          "outcome": "重试节奏受到控制，容量证据仍清晰可见",
+          "explain": "有上限且带随机抖动的重试可避免同步突发，同时感知令牌用量的队列监控会跟踪相关工作负载。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见误区
 - **在 `bedrock-mantle` 上将 `max_tokens` 设为模型上限。** 由于准入检查会预留 `input tokens + max_tokens`，虚高的限制会在未使用的令牌回补之前，就耗尽并发容量。
 - **使用仅基于 RPM 的速率限制器。** 每分钟请求数相同的工作负载，其令牌量可能相差极大；务必强制执行感知令牌的并发控制和队列上限。
 - **在没有退避或抖动的情况下激进地重试 503 或 529 错误。** 同步的重试风暴会放大容量限制；应遵守 `Retry-After` 标头，加入随机抖动，并限制总尝试次数。
 - **以为全局 CRIS 可在严格的区域锁定 SCP 下运行。** 全局跨区域推理需要在 SCP 中允许 `"aws:RequestedRegion": "unspecified"`，而地理 CRIS 则需要允许配置文件中的每个目标区域。
 - **期望在推理配置文件上使用预配吞吐量。** 跨区域推理配置文件与预配吞吐量是两种独立的机制；推理配置文件不支持预配吞吐量。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 了解 `performanceConfig: {"latency": "optimized"}` 在配额耗尽时的行为（回退到标准模式并按标准费率计费），以及 Meta Llama 3.1 405B 的 11K 令牌限制。
 - 理解 `ConverseStream` 的事件顺序（`messageStart`、`contentBlockStart`、`contentBlockDelta`、`contentBlockStop`、`messageStop`、`metadata`），以及 `latencyMs` 和缓存令牌指标出现的位置。
 - 对比 `bedrock-runtime` 的配额（合并令牌加可选的 RPM）与 `bedrock-mantle` 的配额（独立的输入/输出 TPM、`max_tokens` 准入预留、无 RPM）。
 - 比较地理 CRIS（数据驻留、标准成本）与全局 CRIS（全球路由、约 10% 节省、`unspecified` SCP 规则、CloudTrail 中的 `additionalEventData.inferenceRegion`）。
+:::
 
 ## 总结
 

@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software provider needs an extraction model that formats clinical discharge summaries into strict institutional JSON schemas. Prompting a large flagship model achieves high accuracy, but per-token inference cost and response latency exceed production budgets. Meanwhile, another team already trained proprietary open-weight models on Amazon SageMaker AI and wants unified inference, strict version lineage, and formal deployment approvals before models reach production. You must select the right customization approach for each team and establish versioned lifecycle governance.
+:::
 
 ## What you need to know
 
@@ -113,20 +113,28 @@ print(response["output"]["message"]["content"][0]["text"])
 
 Meanwhile, the data science team registers fine-tuned JumpStart `model.tar.gz` artifacts from their SageMaker pipeline into a SageMaker Model Registry Model Group. A reviewer inspects the attached training metrics and Model Card, updates the model version's approval status, and lets the CI/CD pipeline promote the approved version through staging to production, or import open-weight or Nova customizations into Amazon Bedrock for unified invocation.
 
-## Common pitfalls
+:::predict A support team wants a smaller model because its current model costs more than planned. The candidate completes distillation, but the held-out set shows more missed required fields. Should it replace the current model?
+No. The cost goal does not override the response contract. Keep the current version while the team investigates the failures, revises the candidate or its examples, and repeats evaluation against the held-out requirements before deployment.
+:::
 
+Choose customization from a measured gap. If a prompt and retrieval provide the needed context and format, additional training adds work without a demonstrated benefit. Supervised fine-tuning is relevant when labeled examples teach a repeatable response pattern. Reinforcement fine-tuning fits a use case where the training signal can evaluate outputs against defined criteria. Distillation can transfer a larger model’s behavior into a smaller model using generated training examples, but the team must review those examples and evaluate the resulting model. Custom model import and SageMaker JumpStart provide different control paths, so compare their hosting and lifecycle responsibilities before selecting one.
+
+Keep dataset provenance and evaluation evidence with each candidate. Separate training examples from the held-out cases used to check behavior, and look for failures in the exact task that justified customization. A successful training job only means the job completed. It does not show that the model is suitable for the application. In Model Registry, version the candidate and make deployment a deliberate, reviewable step. After release, monitor the same quality measures and operational signals used during evaluation. If performance falls below the accepted range, use the documented rollback or retraining process rather than treating the newest version as automatically better.
+
+:::warning Common pitfalls
 - **Distilling from mismatched invocation logs.** If you reuse prompt-response pairs from invocation logs, the teacher model configured in the distillation job must match the model recorded in the logs, or the logs are ignored.
 - **Overlooking synthetic data charges in distillation.** Enabling Bedrock data synthesis can expand the dataset up to 15,000 pairs and bills your account at the teacher model's on-demand inference rates.
 - **Placing SageMaker JumpStart training data in a different Region.** The S3 training bucket must reside in the same AWS Region as your SageMaker environment because cross-Region requests are not supported.
 - **Forgetting to scale batch size across multi-GPU instances.** On multi-GPU instances such as `p3.8xlarge` (4 GPUs), divide total batch size across GPUs or multiply your per-GPU batch size by GPU count.
 - **Using the wrong Bedrock import workflow for Nova vs open-source models.** Open-source weights (Llama, Mistral AI) use custom model import jobs, whereas SageMaker-trained Amazon Nova models require specialized SageMaker training recipes and Bedrock custom model creation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match Bedrock customization methods to requirements: supervised fine-tuning (labeled pairs), reinforcement fine-tuning (Lambda reward functions), and model distillation (teacher-to-student compression with `.jsonl` prompts or `requestMetadata`-filtered invocation logs).
 - Know the two Bedrock import paths: custom model import jobs for open-source FMs and custom model creation with specialized SageMaker AI recipes for fine-tuned Amazon Nova models.
 - Remember SageMaker JumpStart fine-tuning requirements: `fine-tunable: Yes`, same-Region S3 bucket, `data.csv` vs `.jpg` subdirectories, `Epochs`/`Learning rate`/`Batch size`, and `model.tar.gz` output.
 - Know SageMaker Model Registry concepts: Model Package Groups, model versions, Collections, Model Cards, lineage, staging constructs, approval status, and CI/CD automation.
+:::
 
 ## Summary
 

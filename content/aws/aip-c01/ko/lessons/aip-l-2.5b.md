@@ -1,14 +1,57 @@
 ---
 id: aip-l-2.5b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-2.5
 lang: ko
-title: "Bedrock 개발자 도구: Q Developer, API 키, CloudFormation, 플레이그라운드"
-summary: "Amazon Q Developer, Bedrock 플레이그라운드, AWS SDK, 단기 및 장기 API 키, 반복 가능한 Bedrock 배포를 위한 CloudFormation 템플릿을 사용하는 방법을 설명합니다."
+title: 'Bedrock 개발자 도구: Q Developer, API 키, CloudFormation, 플레이그라운드'
+summary: Amazon Q Developer, Bedrock 플레이그라운드, AWS SDK, 단기 및 장기 API 키, 반복 가능한 Bedrock 배포를 위한 CloudFormation 템플릿을 사용하는 방법을 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/what-is.html
+  title: What is Amazon Q Developer?
+  checked: 2026-12-06
+  expect:
+  - inline code completions
+  - AWS Builder ID
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/creating-resources-with-cloudformation.html
+  title: Create Amazon Bedrock resources with AWS CloudFormation
+  checked: 2026-12-06
+  expect:
+  - CloudFormation namespaces
+  - control-plane resources
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/playgrounds.html
+  title: Generate responses in the console using playgrounds
+  checked: 2026-12-06
+  expect:
+  - console playgrounds
+  - provisioned throughput
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/getting-started-api.html
+  title: Get started with the API
+  checked: 2026-12-06
+  expect:
+  - Cryptographically sign
+  - IAM Identity Center
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys.html
+  title: API keys
+  checked: 2026-12-06
+  expect:
+  - Amazon Bedrock API keys
+  - bearer token instead of AWS
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 새로 꾸려진 엔지니어링 팀이 Amazon Bedrock에서 첫 번째 생성형 AI 애플리케이션을 만들고 있습니다. 개발자들은 콘솔에서 프롬프트를 빠르게 반복하고 싶어 하고, Python 서비스를 작성하는 동안 IDE의 코드 지원을 받고 싶어 하며, 첫날부터 전체 IAM Identity Center 프로파일을 설정하지 않고도 로컬에서 API를 빠르게 테스트하고 싶어 합니다. 또한 에이전트, 지식 베이스, 플로우, 가드레일을 개발 환경에서 운영 환경으로 승격하기 위해 반복 가능한 IaC(인프라 as 코드) 파이프라인을 원합니다. 아키텍처 검토 중 한 개발자가 미세 조정된 모델이 콘솔 플레이그라운드에 보이지 않는 이유를 묻고, 보안 팀은 IAM 사용자 액세스 키가 하드코딩된 초안 스크립트를 문제로 제기합니다. 여러분은 각 단계에 맞는 개발자 도구를 고르고, 안전한 자격 증명과 인프라 관행을 세워야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -97,21 +140,25 @@ print(response["output"]["message"]["content"][0]["text"])
 | AWS SDK와 CLI | 애플리케이션 통합 | 요청 서명, 재시도, 오류 처리 자동화 | IAM 역할이나 Identity Center 자격 증명을 우선 |
 | AWS CloudFormation | 스테이징과 운영 배포 | 반복 가능한 템플릿(`AWS::Bedrock`, `AWS::BedrockMantle`) | 컨트롤 플레인과 Mantle 프로젝트 리소스를 포함 |
 
-## 흔한 실수
+:::predict 증거: 관리형 런타임에서 서비스가 Bedrock에 접근해야 하며, 배포 검토에서 컨테이너 환경 변수에 장기 API key를 저장하는 방식이 거부됩니다. 어떤 자격 증명 방식이 적절합니까?
+런타임에 할당된 IAM 역할을 사용하고 서비스에 필요한 Bedrock 작업과 리소스만 허용합니다. AWS SDK가 임시 역할 자격 증명을 가져오게 합니다. 이렇게 하면 지속적으로 유효한 bearer key를 배포하지 않고, 일반적인 IAM 정책 검토 절차에서 접근을 관리할 수 있습니다.
+:::
 
+:::warning 흔한 실수
 - **콘솔 플레이그라운드에서 사용자 지정 모델을 테스트하려는 것.** Provisioned Throughput이 있는 미세 조정 모델이나 사용자 지정 모델은 플레이그라운드에서 지원되지 않으며, API로 프로그래밍 방식으로 호출해야 합니다.
 - **IAM 사용자 액세스 키나 장기 Bedrock API 키를 코드에 하드코딩하는 것.** 소스 파일이나 공유된 평문 자격 증명 파일의 자격 증명은 노출 위험이 있습니다. IAM 역할, IAM Identity Center, 또는 자동 갱신되는 단기 토큰을 쓰세요.
 - **서드파티 모델에 필요한 AWS Marketplace 권한을 잊는 것.** `AmazonBedrockFullAccess`가 있어도 모델을 구독하려면 `aws-marketplace:ViewSubscriptions`, `aws-marketplace:Subscribe`, `aws-marketplace:Unsubscribe`가 필요합니다.
 - **운영 환경에서 Bedrock 리소스를 수동으로 만드는 것.** 콘솔에서 클릭하며 만들면 환경 간 드리프트가 생깁니다. 에이전트, 지식 베이스, 플로우, 가드레일, 프롬프트는 `AWS::Bedrock` CloudFormation 템플릿에 정의하세요.
 - **단기 API 키를 여러 AWS 리전에서 재사용하는 것.** 단기 키는 생성된 리전에서만 작동합니다. 리전을 바꿀 때는 새 토큰을 생성하세요.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - AWS SDK가 자동으로 처리하는 것(암호화 서명, 재시도, 오류 처리)과 권장 자격 증명 계층(IAM 사용자 키보다 IAM 역할과 IAM Identity Center를 우선하며, 루트는 절대 사용하지 않음)을 알아 두세요.
 - 콘솔 플레이그라운드는 사용자 지정 모델을 제외하며, 이들은 Provisioned Throughput과 함께 프로그래밍 방식의 API 호출이 필요하다는 점을 알아 두세요.
 - IDE에서 Amazon Q Developer의 역할(Bedrock 기반, Builder ID 로그인, 보안 검사, 코드 업그레이드, 2027년 4월 30일 IDE 플러그인 지원 종료 후 Kiro로의 전환)을 알아 두세요.
 - Bedrock용 두 가지 CloudFormation 네임스페이스(에이전트, 지식 베이스, 플로우, 가드레일, 프롬프트용 `AWS::Bedrock`, Mantle 프로젝트용 `AWS::BedrockMantle`)를 알아 두세요.
 - 단기 대 장기 Bedrock API 키와 Marketplace 구독 권한이 IAM과 어떻게 작동하는지 알아 두세요.
+:::
 
 ## 요약
 

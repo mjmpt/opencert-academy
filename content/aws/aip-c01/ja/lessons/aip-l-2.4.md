@@ -1,14 +1,57 @@
 ---
 id: aip-l-2.4
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-2.4
 lang: ja
-title: "基盤モデル API の呼び出し：InvokeModel、Converse、ストリーミング、トークンのカウント"
-summary: "InvokeModel と Converse の使い分け、レスポンスのストリーミング、推論パラメータの調整、構造化出力の強制、Amazon Bedrock でのトークンのカウントについて解説します。"
+title: 基盤モデル API の呼び出し：InvokeModel、Converse、ストリーミング、トークンのカウント
+summary: InvokeModel と Converse の使い分け、レスポンスのストリーミング、推論パラメータの調整、構造化出力の強制、Amazon Bedrock でのトークンのカウントについて解説します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/inference-api.html
+  title: Inference using Invoke API
+  checked: 2026-12-06
+  expect:
+  - bedrock-runtime endpoint only
+  - InvokeModel or InvokeModelWithResponseStream
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html
+  title: Inference using Converse API
+  checked: 2026-12-06
+  expect:
+  - Using the Converse API
+  - JSON Pointer paths
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html
+  title: Influence response generation with inference parameters
+  checked: 2026-12-06
+  expect:
+  - Randomness and diversity
+  - cumulative probability distribution
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/structured-output.html
+  title: Get validated JSON results from models
+  checked: 2026-12-06
+  expect:
+  - JSON Schema output format
+  - 12 optional properties
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/count-tokens.html
+  title: Monitor your token usage by counting tokens before running inference
+  checked: 2026-12-06
+  expect:
+  - bedrock-mantle endpoint
+  - CountTokens API
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あなたのプラットフォームチームは、Amazon Bedrock 上で注文のトリアージを行うサービスを構築しています。初期のプロトタイプでは、プロバイダーごとに異なるペイロードで `InvokeModel` を直接呼び出し、`temperature` の設定をハードコードし、自由形式のモデルの応答から JSON のフィールドを取り出すために正規表現を使っていました。ステージングでは 2 つの問題が表面化しました。1 つ目は、2 つ目のモデルファミリーに切り替えたところ、リクエストのシリアライザーとレスポンスのパーサーが動かなくなったことです。2 つ目は、不正な JSON のせいで高コストな再試行が発生し、チームの毎分トークン数のクォータを圧迫したことです。プロダクトの関係者は、Web コンソールでのトークンのライブストリーミングも求めており、課金の前に大きすぎるチケットが素早く失敗するよう、事前のトークンチェックも求めています。あなたは、マルチモデル呼び出しを標準化し、差分を綺麗にストリーミングし、スキーマに適合した JSON を強制し、入力トークン数を事前に数えるために、Bedrock Runtime API を使って推論レイヤーを再設計する必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -140,22 +183,26 @@ except ClientError as err:
 | `StartAsyncInvoke` | `bedrock-runtime` | モデルネイティブの非同期ペイロード | 後で取得する非同期の動画生成 |
 | `CountTokens` | `bedrock-runtime` または `bedrock-mantle` | `invokeModel.body` または `converse` | 無料の事前の入力トークンのカウントとプロンプトのサイズ見積もり |
 
-## よくある落とし穴
+:::predict ステージングの変更中に、チームが対応モデルファミリーを別のものに切り替えたところ、応答パーサーが失敗しました。同じサービスでは、コンソールにテキストを逐次表示し、トリアージ用の機械可読フィールドも必要です。どの API と出力方式が要件に対応しますか？
+対応モデル間で共通のメッセージインターフェースを使うには Converse を使用し、コンソールでイベントを逐次表示するには ConverseStream を使用します。オブジェクトを additionalProperties を false にして閉じるスキーマを指定し、構造化 JSON を要求します。また、ペイロード全体が入るよう maxTokens に十分な値を設定します。推論前に予算を確認する必要がある場合は、入力トークン数を数えます。
+:::
 
+:::warning よくある落とし穴
 - **構造化出力で `additionalProperties: false` を省略すること。** `outputConfig.textFormat` または `output_config.format` にあるすべての JSON オブジェクトは、`additionalProperties` を明示的に `false` に設定しなければなりません。さもないと、Bedrock はリクエストを 400 の `ValidationException` で拒否します。
 - **新しいスキーマに対して、SDK の既定の読み取りタイムアウトを使うこと。** 初回の文法コンパイルには、24 時間キャッシュされる前に最大で約 90 秒かかることがあるため、短い HTTP の読み取りタイムアウトでは最初のリクエストが失敗します。
 - **スキーマで制約された呼び出しで `maxTokens` を低すぎるように設定すること。** 生成がまず `maxTokens` に到達すると、応答は `max_tokens` で停止し、構造化出力を有効にしていても、切り詰められた解析不能な JSON が返されます。
 - **Prompt management ARN を指定して `inferenceConfig` を渡すこと。** `Converse` または `ConverseStream` の `modelId` が保存されたプロンプトを指している場合、`inferenceConfig`、`system`、`toolConfig`、`additionalModelRequestFields` は許可されません。
 - **CRIS のみの Claude モデルに対して、`bedrock-runtime` の `CountTokens` を呼び出すこと。** `bedrock-runtime` でクロスリージョン推論のみを通じて提供されるモデルは、`count_tokens` の検証で失敗します。代わりに `bedrock-mantle` のトークンカウントのエンドポイントを使ってください。
 - **推論モデルを使うときに、会話の履歴を変更すること。** 以前のメッセージを変更すると、`reasoningText.signature` のハッシュが無効になり、後続の `Converse` のリクエストが失敗します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - マルチモデルの移植性、統一された `usage` と `metrics`、`additionalModelResponseFieldPaths` の JSON Pointer のために、`InvokeModel` よりも `Converse` と `ConverseStream` を選ぶべき場合を理解する。
 - `ConverseStream` のイベントの並び（`messageStart`、`contentBlockStart`、`contentBlockDelta`、`contentBlockStop`、`messageStop`、`metadata`）と、AWS CLI がストリーミングをサポートしていないことを理解する。
 - `temperature`、`topP`、`topK`（`additionalModelRequestFields` 経由）、`maxTokens`、`stopSequences` が、次のトークンのサンプリングと出力の長さをどのように変えるかを理解する。
 - 構造化出力のパラメータ（`outputConfig.textFormat`、`output_config.format`、`response_format`、`strict: true`）、スキーマの制限（任意のプロパティ 12 個、ユニオン型 16 個、`additionalProperties: false`）、90 秒の初回コンパイルの時間を理解する。
 - `CountTokens` が無料であること、`bedrock:CountTokens` と `bedrock:InvokeModel` の両方の権限が必要であること、CRIS のみの Claude モデルでは `bedrock-mantle` にフォールバックすることを理解する。
+:::
 
 ## まとめ
 

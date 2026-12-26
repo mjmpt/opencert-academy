@@ -1,14 +1,57 @@
 ---
 id: aip-l-4.2
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-4.2
 lang: ko
-title: "애플리케이션 성능: 지연 시간 최적화, 스트리밍, 캐싱, 처리량 확장"
-summary: "지연 시간 최적화 추론, ConverseStream, 프롬프트 캐싱, 교차 리전 추론, 토큰 인식 재시도 처리를 사용하여 Amazon Bedrock에서 응답 지연 시간을 줄이고 처리량을 확장하는 방법을 설명합니다."
+title: '애플리케이션 성능: 지연 시간 최적화, 스트리밍, 캐싱, 처리량 확장'
+summary: 지연 시간 최적화 추론, ConverseStream, 프롬프트 캐싱, 교차 리전 추론, 토큰 인식 재시도 처리를 사용하여 Amazon Bedrock에서 응답 지연 시간을 줄이고 처리량을 확장하는 방법을 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/latency-optimized-inference.html
+  title: Optimize model inference for latency
+  checked: 2026-12-06
+  expect:
+  - Latency-optimized inference for foundation models
+  - Standard latency rates
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html
+  title: Inference using Converse API
+  checked: 2026-12-06
+  expect:
+  - ConverseStream response
+  - ContentBlockDeltaEvent events
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html
+  title: Prompt caching for faster model inference
+  checked: 2026-12-06
+  expect:
+  - Time To Live
+  - cache checkpoints
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/scaling-throughput-best-practices.html
+  title: Scaling and throughput best practices
+  checked: 2026-12-06
+  expect:
+  - bedrock-mantle endpoint
+  - exponential backoff with random jitter
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html
+  title: Route model inference requests across AWS Regions with cross-Region inference
+  checked: 2026-12-06
+  expect:
+  - Geographic Cross-Region Inference
+  - Global Cross-Region Inference
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 Amazon Bedrock 위에서 동작하는 실시간 상담원 지원 코파일럿에 오전 피크 시간대에 두 가지 운영 병목이 나타납니다. 첫째, 백엔드가 동기식 응답을 기다리느라 막혀 있고 매 턴마다 3,000토큰짜리 정책 프롬프트를 다시 처리하기 때문에, 상담원은 화면에 텍스트가 나타나기까지 몇 초씩 기다립니다. 둘째, 단일 리전의 트래픽 폭주로 HTTP 429와 503 오류가 발생하며, 지나치게 공격적인 재시도 루프와 `bedrock-mantle`에서 과도하게 큰 `max_tokens` 값이 사용 가능한 처리량 용량을 더 빨리 고갈시킵니다. 지연 시간 최적화 추론, `ConverseStream`, 프롬프트 캐싱, 교차 리전 추론, 토큰 인식 동시성 제어를 사용해 첫 토큰까지의 시간을 줄이고 처리량을 깔끔하게 확장해야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -121,20 +164,71 @@ except ClientError as err:
 | 지역 CRIS | 경계 안에서의 다중 리전 처리량 | US, EU, APAC 프로필. SCP가 대상 허용 | 표준 리전 요금. Provisioned Throughput 불가 |
 | 글로벌 CRIS | 전 세계 용량과 약 10% 절감 | 상업 리전. SCP에서 `unspecified` 허용 | 전 세계 어떤 상업 리전에서도 데이터가 처리됨 |
 
-## 흔한 실수
+:::predict 요청 대기열은 분당 요청 한도보다 낮지만, 긴 프롬프트와 높은 `max_tokens` 설정 때문에 `bedrock-mantle`에서 요청 수락 실패가 발생합니다. 팀은 어떤 한도를 먼저 조사해야 합니까?
+입력 토큰과 `max_tokens`를 합산한 예약량을 포함해 토큰 수락 및 동시성 한도를 조사하십시오. 현실적인 출력 상한을 적용하고 토큰량을 추적하십시오. RPM 한도만 높이는 대신 일시적인 용량 응답에는 제한된 횟수의 지수형 대기와 jitter를 사용하십시오.
+:::
 
+```oca-lab
+{
+  "id": "aip-l-4-2-token-capacity-review",
+  "type": "branch",
+  "title": "추론 용량 신호 검토",
+  "prompt": "문서화된 토큰 예약량과 요청 근거를 사용하여 용량 대응 방안을 선택하십시오.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "bedrock-mantle 대기열은 RPM 한도 미만이지만 긴 프롬프트와 지나치게 큰 max_tokens 값이 요청 수락 실패와 함께 나타납니다. 운영자는 무엇을 확인해야 합니까?",
+      "choices": [
+        {
+          "label": "최대 출력 예약량은 그대로 두고 RPM 한도를 높입니다.",
+          "verdict": "avoid",
+          "outcome": "이 변경은 관찰된 제약을 해결하지 못합니다",
+          "explain": "요청률이 한도보다 낮아도 기록된 실패는 토큰 예약량 압박과 일치합니다."
+        },
+        {
+          "label": "토큰량과 입력 토큰 및 max_tokens의 예약 합계를 측정한 다음 현실적인 출력 상한을 설정합니다.",
+          "verdict": "best",
+          "next": "second",
+          "outcome": "조사 방향이 요청 수락 신호에 부합합니다",
+          "explain": "RPM만으로는 토큰 수락 상황을 파악할 수 없으며, 지나치게 높은 출력 상한은 생성 전에 용량을 예약합니다."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "출력 상한을 현실적인 수준으로 조정했지만 짧은 순간적인 급증에도 일시적인 503 응답이 발생합니다. 어떤 통제된 후속 조치를 취해야 합니까?",
+      "choices": [
+        {
+          "label": "요청이 성공할 때까지 모든 실패를 즉시 재시도합니다.",
+          "verdict": "avoid",
+          "outcome": "이 재시도 방식은 용량 압박을 키울 수 있습니다",
+          "explain": "즉시 반복 재시도하면 호출이 동시에 몰려 일시적인 서비스 제약 중에 부하가 더해질 수 있습니다."
+        },
+        {
+          "label": "재시도 횟수를 제한하고 backoff 및 jitter를 적용하십시오. Retry-After가 있으면 따르고 토큰을 고려한 대기열 깊이를 관찰하십시오.",
+          "verdict": "best",
+          "outcome": "재시도 간격이 조정되고 용량 근거가 계속 관찰됩니다",
+          "explain": "횟수가 제한된 jitter 재시도는 호출이 동시에 몰리는 것을 막고, 토큰 기반 대기열 모니터링은 관련 작업량을 추적합니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 실수
 - **`bedrock-mantle`에서 `max_tokens`를 모델 최대값으로 설정하는 것.** 요청 수락 검사는 `input tokens + max_tokens`를 예약하므로, 부풀린 한도는 사용되지 않은 토큰이 되돌아오기 전에 동시 용량을 고갈시킵니다.
 - **RPM만 사용하는 속도 제한기를 쓰는 것.** 분당 요청 수가 같은 워크로드라도 토큰 양은 크게 다를 수 있으므로, 항상 토큰 인식 동시성과 큐 경계를 적용하세요.
 - **백오프나 지터 없이 503이나 529 오류를 공격적으로 재시도하는 것.** 재시도가 동기화되면 폭풍처럼 몰려 용량 제약을 증폭시킵니다. `Retry-After` 헤더를 따르고, 무작위 지터를 추가하고, 총 시도 횟수를 제한하세요.
 - **엄격한 리전 잠금 SCP에서 글로벌 CRIS가 작동한다고 가정하는 것.** 글로벌 교차 리전 추론은 SCP에서 `"aws:RequestedRegion": "unspecified"`를 허용해야 하고, 지역 CRIS는 프로필의 각 대상 리전을 허용해야 합니다.
 - **추론 프로필에 Provisioned Throughput이 있을 것이라고 기대하는 것.** 교차 리전 추론 프로필과 Provisioned Throughput은 별개의 메커니즘이며, 추론 프로필은 Provisioned Throughput을 지원하지 않습니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - `performanceConfig: {"latency": "optimized"}`가 할당량 소진 시 어떻게 동작하는지(Standard로 대체되고 Standard 요율로 청구됨), 그리고 Meta Llama 3.1 405B의 11K 토큰 제한을 알아야 합니다.
 - `ConverseStream` 이벤트 순서(`messageStart`, `contentBlockStart`, `contentBlockDelta`, `contentBlockStop`, `messageStop`, `metadata`)와 `latencyMs` 및 캐시 토큰 지표가 나타나는 위치를 이해하세요.
 - `bedrock-runtime` 할당량(결합된 토큰과 선택적 RPM)과 `bedrock-mantle` 할당량(입력/출력 TPM 분리, `max_tokens` 수락 예약, RPM 없음)을 대조하세요.
 - 지역 CRIS(데이터 거주성, 표준 비용)와 글로벌 CRIS(전 세계 라우팅, 약 10% 절감, `unspecified` SCP 규칙, CloudTrail의 `additionalEventData.inferenceRegion`)를 비교하세요.
+:::
 
 ## 요약
 

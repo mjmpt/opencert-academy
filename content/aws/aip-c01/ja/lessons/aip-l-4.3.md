@@ -1,14 +1,57 @@
 ---
 id: aip-l-4.3
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-4.3
 lang: ja
-title: "GenAI アプリケーションの監視: CloudWatch メトリクス、呼び出しログ、異常検出"
-summary: "CloudWatch メトリクス、呼び出しログ、異常検出アラームを使って、Amazon Bedrock のランタイム推論、Knowledge Bases のインジェスト、Guardrails のフルスタックの可観測性を構築する方法を解説します。"
+title: 'GenAI アプリケーションの監視: CloudWatch メトリクス、呼び出しログ、異常検出'
+summary: CloudWatch メトリクス、呼び出しログ、異常検出アラームを使って、Amazon Bedrock のランタイム推論、Knowledge Bases のインジェスト、Guardrails のフルスタックの可観測性を構築する方法を解説します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-runtime-metrics.html
+  title: Monitor bedrock-runtime inference using CloudWatch metrics
+  checked: 2026-12-06
+  expect:
+  - upfront reservation of input tokens
+  - Estimated Tokens Per Minute
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html
+  title: Monitor model invocation using CloudWatch Logs and Amazon S3
+  checked: 2026-12-06
+  expect:
+  - invocation logging is disabled
+  - Log entry format
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-bases-logging.html
+  title: Monitor knowledge bases using CloudWatch Logs
+  checked: 2026-12-06
+  expect:
+  - PutDeliverySource API
+  - bedrock:AllowVendedLogDeliveryForResource permission
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-guardrails-cw-metrics.html
+  title: Monitor Amazon Bedrock Guardrails using CloudWatch metrics
+  checked: 2026-12-06
+  expect:
+  - guardrails intervened
+  - ApplyGuardrail API
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Anomaly_Detection.html
+  title: Using CloudWatch anomaly detection
+  checked: 2026-12-06
+  expect:
+  - ANOMALY_DETECTION_BAND metric
+  - two weeks of metric data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある企業のサポートアプリケーションは、Knowledge Base と Guardrails を使い、`bedrock-runtime` 上で本番稼働しています。ここ 1 週間、ユーザーは朝のピーク時に断続的な障害を報告し、財務部門はトークン消費の予期しない急増を指摘し、いくつかの新しいコンプライアンス PDF が検索の回答に現れませんでした。運用ダッシュボードは `ModelId` で絞り込んだ `Invocations` を固定のしきい値のアラームでグラフ化しているだけであり、そのため、事前検証のエラーを見逃し、トークンの急増をどの IAM の呼び出し元が引き起こしたかを特定できず、インジェストの失敗がまったく見えていませんでした。ランタイムのメトリクス、モデル呼び出しログ、ナレッジベースの配信ログ、Guardrails のメトリクス、異常検出を網羅する監視アーキテクチャを設計する必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -88,20 +131,24 @@ print(delivery_resp["delivery"]["id"])
 
 `APPLICATION_LOGS` が CloudWatch Logs に流れ込んだら、エンジニアは `level = "ERROR" or level = "WARN"` と `event.status = "RESOURCE_IGNORED"` で絞り込んだ Logs Insights のクエリを実行し、スキップされた PDF の `status_reasons` を読み取ります。同時に、モデル呼び出しログを CloudWatch Logs と暗号化された S3 バケットの両方に有効にします（100 KB を超えるペイロードも成功するように）。さらに、`identity.arn` ごとに `input.inputTokenCount` をグループ化する Logs Insights のクエリを実行し、トークンの急増の背後にあるロールを特定します。エラーアラームから `ModelId` のフィルターを削除して、ルーティングの前の失敗も捕捉されるようにし、将来の急増を動的に検出するために、`InputTokenCount` に異常検出アラームを設定します。
 
-## よくある落とし穴
+:::predict `ModelId` でフィルターした CloudWatch エラーアラームが反応しない一方で、呼び出し元からは検証エラーが報告されています。メトリクスには `ModelId` ディメンションがありません。オペレーターが最初に確認すべきことは何ですか？
+エラーアラームから `ModelId` フィルターを外し、フィルターなしのエラー系列を調べてください。Bedrock が対象モデルを解決する前にリクエストが拒否されると、そのディメンションが付かないことがあります。そのため、アプリケーションでエラーが発生していても、フィルター付きアラームでは検知できない場合があります。
+:::
 
+:::warning よくある落とし穴
 - **エラーアラームを `ModelId` だけで絞り込むこと。** Bedrock が対象のモデルを解決する前に失敗したリクエストは、`ModelId` なしのメトリクスを発行するため、ダッシュボードではクライアントエラーと検証エラーが少なく数えられてしまいます。
 - **`EstimatedTPMQuotaUsage` を正確なクォータの容量とみなすこと。** スロットリングは、入力トークンと `max_tokens` の事前の予約によって駆動されるため、推定の使用量メトリクスだけに頼ると、予期しない `InvocationThrottles` が発生することがあります。
 - **S3 を使わずに、大きなペイロードや画像を CloudWatch Logs に送ること。** CloudWatch Logs は、最大 100 KB の JSON 本文をインラインで保存するだけです。より大きな本文やバイナリの画像には、data プレフィックスの下の S3 の保存先が必要です。
 - **`ModelId + ContextWindow` を `ModelId` の合計に加算すること。** `ContextWindow`（`1M`）の系列は、加算すべき別個のカウントではなく、`ModelId` の部分集合です。両方を加算すると、長いコンテキストの使用量が二重に数えられます。
 - **サポートされていないストアの種類でナレッジベースのログ配信を試みること。** 構造化データストアまたは Kendra GenAI Index で構成されたナレッジベースでは、`APPLICATION_LOGS` の配信はサポートされていません。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - `Invocations`、`InvocationClientErrors`、`InvocationThrottles` でどのリクエストが数えられるかを把握してください。また、`ModelId` で絞り込むと、早い段階の失敗が隠れてしまう理由を理解してください。
 - モデル呼び出しログの 100 KB のインライン JSON の境界、より大きなペイロードやバイナリ画像に S3 が必須である理由、そして `requestMetadata` がなくても `identity.arn` によって呼び出し元の帰属ができることを覚えてください。
 - ナレッジベースの配信ログ（`PutDeliverySource`、`PutDeliveryDestination`、`CreateDelivery` による `APPLICATION_LOGS`）と、モデル呼び出しログ（`PutModelInvocationLoggingConfiguration`）を区別してください。
 - `AWS/Bedrock/Guardrails` のディメンション（`GuardrailContentSource`、`GuardrailPolicyType`）と、CloudWatch の異常検出が GenAI の季節性のあるトラフィックのパターンにどう適応するかを把握してください。
+:::
 
 ## まとめ
 
