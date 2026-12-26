@@ -1,14 +1,42 @@
 ---
 id: sx-l-2.6
 exam: securityx
+exam_version: V5 (CAS-005), exam objectives version 3.0
+objective_ids:
+- securityx-2.6
 lang: ja
-title: "Zero Trustアーキテクチャの原則と論理コンポーネント"
-summary: "NIST SP 800-207の原則、ポリシーエンジンと強制ポイント、コントロールプレーンとデータプレーンの分離、展開パターンを用いてZero Trustアーキテクチャを設計します。"
+title: Zero Trustアーキテクチャの原則と論理コンポーネント
+summary: NIST SP 800-207の原則、ポリシーエンジンと強制ポイント、コントロールプレーンとデータプレーンの分離、展開パターンを用いてZero Trustアーキテクチャを設計します。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/207/final
+  title: NIST SP 800-207, Zero Trust Architecture
+  checked: 2026-12-22
+  expect:
+  - Zero Trust Architecture
+- url: https://csrc.nist.gov/pubs/sp/800/207/a/final
+  title: NIST SP 800-207A, A Zero Trust Architecture Model for Access Control in Cloud-Native Applications in Multi-Cloud Environments
+  checked: 2026-12-22
+  expect:
+  - Zero Trust Architecture
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls
+  checked: 2026-12-22
+  expect:
+  - Security and Privacy Controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある金融サービス企業は3つの地域拠点を運営しており、リモート職員はレガシーなVPNコンセントレーター経由で接続しています。VPN認証を通過すると、すべてのノートPCがフラットな社内サブネットへ入り、社内ファイル共有、人事ポータル、データベース管理ポートへ直接到達できます。内部監査では、リソース単位の認可と端末ポスチャ検証の欠如が指摘されました。セキュリティアーキテクトは、複数年のエンジニアリング予算を申請する前に、NIST SP 800-207に基づくZero Trust Architecture（ZTA）の設計図を作成する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -118,22 +146,26 @@ opa eval -d treasury.rego -i request-unpatched.json "data.zta.treasury.allow"
 
 監査専用モードのログで、正規の業務フローが想定外の拒否なしに成功することを確認できたら、アーキテクトは財務ポータルを強制モードへ切り替え、そのサブネット向けのレガシーなフラットVPN経路を廃止します。
 
-## よくある誤り
+:::predict リモート従業員の端末には有効なデバイス証明書がありますが、端末は準拠状態ではなく、要求されたアプリケーションには機密性の高い給与データが含まれています。証明書だけを根拠にポリシーエンジンがアクセスを許可すべきですか？
+いいえ。証明書はアクセス判断の入力の1つです。ポリシーエンジンはID、端末の状態、リソースの機密性、現在のコンテキストを評価し、必要な端末状態が回復するまでポリシー適用ポイントに拒否または制限を指示します。
+:::
 
+:::warning よくある誤り
 - Zero Trustを単一製品の購入として扱うこと。実効性のあるZTAは、ID、エンドポイントポスチャ、暗号化、セグメンテーション、テレメトリを複数システム横断で統合します。
 - PEPとPEを混同すること。中央のPolicy Engineを置かずに分散ゲートウェイ内へ複雑な信頼ロジックを持たせると、ポリシードリフトと不整合なアクセス判断が生じます。
 - 機密システムでCDMや脅威フィードの障害時にフェイルオープンさせること。資産の重要度に基づき、フェイルクローズと猶予期間の動作を明確に定義します。
 - ネットワーク位置を主要な信頼属性として依存すること。オフィスのIPアドレスであっても、認証、暗号化、リソースレベルの認可は必須です。
 - 非人間IDとサービス間通信を見落とすこと。API、バッチジョブ、マイクロサービスにも、人間のユーザーと同様に暗号学的IDとセッションポリシーが必要です。
 - 監査モードでベースライントラフィックを観測する前に厳格な強制を有効にすること。早すぎる遮断は正規業務を妨げ、恒久的なポリシーバイパスを求める圧力を生みます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - レガシーな境界設計とZero Trust要件を比較する際、NIST SP 800-207の7原則を特定して適用します。
 - Policy Engine（PE）、Policy Administrator（PA）、Policy Enforcement Point（PEP）の責任範囲を区別します。
 - コントロールプレーンとデータプレーンの分離によって、未承認の到達防止とセッション途中の失効が可能になる理由を説明します。
 - 基準ベース対スコアベース、単独評価対文脈評価のトラストアルゴリズムを比較します。
 - ワークロードと利用者の制約に基づき、Enhanced Identity Governance、マイクロセグメンテーション、SDPまたはネットワークインフラ展開を選択します。
+:::
 
 ## まとめ
 

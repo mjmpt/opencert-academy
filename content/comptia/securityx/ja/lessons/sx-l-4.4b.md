@@ -1,14 +1,52 @@
 ---
 id: sx-l-4.4b
 exam: securityx
+exam_version: V5 (CAS-005), exam objectives version 3.0
+objective_ids:
+- securityx-4.4
 lang: ja
-title: "インシデント対応調整、封じ込め、根絶、復旧、事後レビュー"
-summary: "NIST SP 800-61 Rev. 3の下で部門横断のインシデント対応を調整し、均衡の取れた封じ込め戦略を選び、クリーンな復旧を検証し、持続的な改善を推進します。"
+title: インシデント対応調整、封じ込め、根絶、復旧、事後レビュー
+summary: NIST SP 800-61 Rev. 3の下で部門横断のインシデント対応を調整し、均衡の取れた封じ込め戦略を選び、クリーンな復旧を検証し、持続的な改善を推進します。
+origin: ai-draft
+sources:
+- url: https://www.comptia.org/en-us/certifications/securityx/
+  title: CompTIA SecurityX certification page
+  checked: 2026-12-22
+  expect:
+  - SecurityX (V5) exam objectives summary
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management
+  checked: 2026-12-22
+  expect:
+  - incident response
+- url: https://www.first.org/standards/frameworks/csirts/csirt_services_framework_v2.1
+  title: CSIRT Services Framework version 2.1 (FIRST)
+  checked: 2026-12-22
+  expect:
+  - csirt
+- url: https://www.cisa.gov/resources-tools/resources/federal-government-cybersecurity-incident-and-vulnerability-response-playbooks
+  title: Federal Government Cybersecurity Incident and Vulnerability Response Playbooks (CISA)
+  checked: 2026-12-22
+  expect:
+  - playbooks
+- url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+  title: NIST SP 800-34 Rev. 1, Contingency Planning Guide
+  checked: 2026-12-22
+  expect:
+  - Contingency Planning Guide
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 複数拠点を持つ病院ネットワークで、非臨床の請求サーバー2台への無許可横展開が確認され、特権サポートアカウントの資格情報悪用アラートも発生しました。臨床部門の責任者は突然の全ネットワーク停止が患者ケアを妨げることを懸念しており、法務チームは規制通知判断の明確な期限を求めています。複数部門が別々のチャットチャネルで矛盾する状況報告を投稿し始めています。構造化されたインシデント指揮体制を立ち上げ、臨床業務を守る均衡の取れた封じ込めを選び、根絶と検証済み復旧を順序立てて実行し、恒久的にリスクを下げる非難なき事後レビューを行う必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -86,22 +124,26 @@ next_exec_brief_utc: "2026-12-22T19:30:00Z"
 
 フォレンジックスナップショットが完了し根本原因のアクセス経路が閉じられた後、エンジニアはゲート付き復旧チェックリストに従います。クリーン確認済みのインシデント前不変バックアップから請求データを復元し、パッチ済み本番サブネットへ再ビルドサーバーを展開し、サービス資格情報とTLS証明書をローテーションし、復元した層で14日間強化SIEMアラートを運用し、7営業日後に正式な事後レビューを開催します。すべてのアクション項目（古い特権トークン有効期間の短縮や請求VLAN外向き通信アラート自動化など）は、担当所有者と完了目標を付けて追跡可能なエンジニアリングバックログへ登録します。
 
-## よくある誤り
+:::predict 2台の請求サーバーで無許可の内部スキャンが確認され、特権サポートアカウントでは通常と異なるサインインがありました。一方、臨床ネットワークのテレメトリーに異常はありません。クリーンなバックアップはハッシュが一致していますが、資格情報の露出は未解決です。今すぐ請求サービスを復旧して安全ですか？
+いいえ。一致するハッシュが裏付けるのはコピーの完全性であり、バックアップがクリーンであることやアクセス経路が閉じたことではありません。対象サーバーを封じ込めたままにし、証拠を保全し、露出した資格情報をローテーションし、信頼できるイメージから再ビルドして、承認済み復旧基準に照らしてバックアップを検証します。臨床部門とサービス所有者へ通知し、監視を強化した上で、Incident Commanderの復旧ゲートを通して請求層を再開します。新たな証拠で範囲が広がれば封じ込めを強化します。
+:::
 
+:::warning よくある誤り
 - インシデントコマンダーが決定、タイムライン、利害関係者、エスカレーションの調整ではなく実務的なログクエリ作業へ引き込まれること。指揮役割と調査役割を明確に分離します。
 - 限定的なホスト隔離やトークン失効で安全に拡散を止められる場面で、ミッションクリティカルなネットワーク全体を衝動的に停止すること。封じ込めは業務影響と安全制約に直接整合させます。
 - 機微な対応調整に侵害の可能性のある社内メールやチャット基盤を使うこと。検証済みの帯域外通信チャネルとオフラインプレイブックコピーを維持します。
 - 露出資格情報のローテーション、根本原因パッチ適用、信頼イメージからの再ビルドを行わずに、単一アーティファクト削除のみで本番復帰させること。
 - 法務顧問が検証済み事実を確認する前に未承認の内外憶測を広めること。すべての公式発表は指定の広報窓口を通します。
 - 事後レビューを犯人捜しの場にしたり、追跡可能な修正チケットを起票せず報告書を棚上げしたりすること。所有者と期限を持つ体系的な改善へ集中します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - インシデント対応をエンタープライズリスク管理、法務、広報、運用と結び付けるNIST SP 800-61 Rev. 3の調整概念を適用します。
 - インシデントコマンダーの職務と実務的な技術調査を分離し、タイムスタンプ付きの正本状況ログを維持します。
 - 拡散防止と運用安全性の均衡を取り、短期、長期、または完全隔離の均衡した封じ込め戦略を選びます。
 - 根絶と復旧を正しく順序立てます。資格情報ローテーション、根本原因閉鎖、信頼イメージ再ビルド、検証済みクリーンバックアップ復元、復旧後監視強化を含みます。
 - 根本原因所見を追跡可能統制、更新済みプレイブック、標的型机上演習へ変換する非難のない事後レビューを設計します。
+:::
 
 ## まとめ
 

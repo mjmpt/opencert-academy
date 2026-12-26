@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 After a full authenticated scan across 12,000 endpoints and cloud workloads, a manufacturing company's security platform reports 38,000 open findings, including 640 rated high or critical by base severity score. Infrastructure engineers can safely deploy only 40 major maintenance patches per weekly change window. Sorting the backlog solely by Common Vulnerability Scoring System (CVSS) base score stalls progress because internal lab tools crowd out an internet-facing identity gateway flaw that appears on an active exploitation catalog. You must build a defensible, risk-based prioritization model that directs limited patching capacity to the exposures most likely to cause business harm.
+:::
 
 ## What you need to know
 
@@ -137,22 +137,72 @@ Notice how `idp-gateway-01` moves straight to the front of the queue despite hav
 
 Operations teams also fetch updated threat feeds automatically and verify schema integrity before recalculating daily queues. Keeping the rule table inside version control lets risk committees, auditors, and engineers inspect exactly why any ticket received its SLA deadline.
 
-## Common pitfalls
+:::predict CVE-B is listed in KEV and has a high EPSS score on the internet-reachable payment gateway, but its owner says the patch window is two days away. CVE-A has a higher CVSS score on an isolated QA image. Should the team downgrade CVE-B until the window opens?
+No. The gateway’s exposure and exploitation evidence keep CVE-B at the front of the risk queue. Confirm the affected component is enabled, document the owner and maintenance window, and apply an approved temporary exposure reduction with a review date while the patch is scheduled. Do not mark the issue closed based on the planned window. Verify the installed version and exposure after the change, then record the evidence. CVE-A remains tracked for routine remediation because its higher base score does not erase the context difference.
+:::
 
+```oca-lab
+{
+  "id": "securityx-42-remediation-priority-review",
+  "type": "branch",
+  "title": "Prioritize a vulnerability queue",
+  "start": "rank",
+  "nodes": {
+    "rank": {
+      "prompt": "The inventory lists CVE-A at CVSS 9.8 on an isolated test image with no production route and no known exploitation. CVE-B has CVSS 7.4, appears in the KEV catalog, has a high EPSS score, and affects an internet-reachable payment gateway. Which ticket should lead the urgent queue?",
+      "choices": [
+        {
+          "label": "Always patch CVE-A first because its CVSS number is higher.",
+          "verdict": "avoid",
+          "outcome": "A single severity value overrides the available context",
+          "explain": "CVE-A is isolated on a test image with no known exploitation. CVSS remains useful, but it does not account by itself for the gateway's exposure and exploitation evidence."
+        },
+        {
+          "label": "Prioritize CVE-B for immediate mitigation planning and validate the gateway exposure and change path.",
+          "verdict": "best",
+          "next": "plan",
+          "outcome": "The queue reflects exploitation evidence and business exposure",
+          "explain": "The KEV listing, elevated EPSS, internet reachability, and payment role combine into urgent operational risk even though the base score is lower."
+        }
+      ]
+    },
+    "plan": {
+      "prompt": "The gateway owner confirms the vulnerable component is enabled, but a patch requires a two-hour payment maintenance window. What should the risk owner record while arranging that window?",
+      "choices": [
+        {
+          "label": "Mark the vulnerability closed because the maintenance window has been requested.",
+          "verdict": "avoid",
+          "outcome": "A planned change is mistaken for verified remediation",
+          "explain": "A request does not show that the vulnerable component was patched or that exposure changed. Keep the issue open until the approved change is completed and the installed state is checked."
+        },
+        {
+          "label": "Document the affected asset and evidence, set an expedited owner and deadline, and approve a temporary exposure reduction with a verification date.",
+          "verdict": "best",
+          "outcome": "Urgency and operational constraints are managed together",
+          "explain": "A scheduled patch is actionable, while a time-limited, verified interim measure reduces exposure during the wait. The record should preserve why the deadline is exceptional and who owns closure."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Prioritizing exclusively by CVSS base score, which treats an isolated lab host with a high theoretical score as more urgent than an exposed gateway with confirmed exploitation. Always pair severity with threat and asset context.
 - Confusing EPSS probability with CVSS impact. A high EPSS score means exploitation is likely, not necessarily high impact; conversely, a low EPSS score does not erase impact on a mission-critical database.
 - Treating CISA KEV findings as ordinary monthly patches because their CVSS base score appears moderate. Confirmed exploitation requires accelerated remediation or documented containment.
 - Scoring against stale asset inventories that lack internet-exposure flags, environment tags, or accountable owners. Fix CMDB and cloud labeling gaps alongside scanning programs.
 - Allowing tickets to close automatically based on an engineer's claim without automated rescan verification or patch evidence.
 - Hiding overdue findings by creating open-ended risk acceptances. Require executive sign-off, compensating controls, and mandatory expiration dates on every exception.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish the purpose of CVSS base severity, CVSS environmental adjustments, EPSS likelihood scores, and CISA KEV catalog membership.
 - Prioritize remediation across competing findings by integrating asset criticality, internet reachability, existing controls, and business impact.
 - Design tiered remediation SLAs that balance security urgency against safe operational change-management capacity.
 - Explain why risk-based vulnerability management tracks both likelihood and impact rather than relying on a single numerical rating.
 - Identify governance metrics such as SLA compliance, MTTR, backlog aging, and expiring risk exceptions.
+:::
 
 ## Summary
 

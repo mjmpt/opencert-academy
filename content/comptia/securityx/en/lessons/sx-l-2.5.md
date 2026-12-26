@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A manufacturing enterprise operates payroll in a SaaS suite, analytics in one public cloud provider, and customer-facing APIs in another. After an acquisition, a newly absorbed subsidiary connects a third cloud account straight to the corporate directory without baseline logging or egress controls. During an internal audit, the compliance team cannot confirm who owns encryption keys, which accounts permit public storage, or how incidents are escalated across providers. The security architect must define a unified cloud security architecture that clarifies provider duties, enforces guardrails across accounts, and scales without slowing delivery teams.
+:::
 
 ## What you need to know
 
@@ -140,22 +140,26 @@ aws cloudtrail describe-trails \
 
 The team pairs this AWS guardrail with equivalent Azure Policy assignments and Google Cloud organization policy constraints. All three providers send management plane logs to the isolated security account, where retention and immutability policies prevent tampering. Finally, the team documents exception handling: any workload requiring a non-standard region or direct public ingress submits a time-bound request approved by both the business owner and the security governance board.
 
-## Common pitfalls
+:::predict A cloud review finds that the provider patches the managed database engine, while the customer still owns database roles, data classification, and private endpoint policy. A team says the provider owns every database security task because the service is managed. Which responsibility should the customer retain?
+The customer must retain responsibility for database identities, data classification, and network exposure. Managed service operation can shift infrastructure maintenance to the provider, but it does not transfer customer data governance or access decisions. Record the service boundary and test those customer controls in the landing zone.
+:::
 
+:::warning Common pitfalls
 - Treating the shared responsibility model as a reason to skip SaaS security configuration. You still own user lifecycle, conditional access, OAuth integrations, and sensitive data settings.
 - Running production workloads inside the management or root account. Compromise or misconfiguration of that account jeopardizes governance controls across every child account.
 - Relying on separate local cloud IAM users in each provider instead of federating through a central identity provider. Offboarding becomes slow and error-prone across acquisitions.
 - Using region policies without accounting for global control plane services. Blocking every action outside a region breaks IAM, billing, and certificate operations unless global actions are exempted.
 - Measuring multi-cloud security purely by tool count. Deploying duplicate scanners without normalized control objectives and clear ownership creates alert noise without closing gaps.
 - Ignoring backups, snapshots, and support logs when verifying data residency. A compliant primary database still violates policy if disaster recovery replicas sit in an unapproved region.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Determine whether the CSP or customer owns OS patching, runtime security, tenant settings, and data protection across IaaS, PaaS, and SaaS scenarios.
 - Design multi-account landing zone structures that isolate security logs, shared networking, management governance, and workload environments.
 - Combine preventive organization-level guardrails with detective drift monitoring and documented, time-bound exception workflows.
 - Address multi-cloud risks by normalizing control objectives, federating identity, preventing overlapping network ranges, and centralizing telemetry.
 - Evaluate data residency, data sovereignty, encryption key ownership, and exit portability requirements before approving a cloud deployment.
+:::
 
 ## Summary
 

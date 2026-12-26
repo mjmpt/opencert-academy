@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An insurance enterprise rolls out a quarterly HR reorganization and simultaneously enables LDAPS enforcement on its directory controllers. Within an hour, two critical issues surface. Newly promoted claims managers receive intermittent "access denied" errors when hitting regional APIs, depending on which directory site answers the query. Meanwhile, a terminated contractor retains API access for nearly a full day despite immediate account disablement in the directory. The IAM architect must resolve directory synchronization, authorization policy conflicts, and token revocation gaps without weakening directory security.
+:::
 
 ## What you need to know
 
@@ -118,22 +118,26 @@ EOF
 
 The sample output reveals a 480-minute (8-hour) access token lifetime with no revocation check. The engineering team reduces access token lifetimes to 15 minutes, enables refresh token rotation with automatic revocation on user disablement, and configures the API gateway to check a shared revocation cache for high-risk administrative endpoints.
 
-## Common pitfalls
+:::predict A user receives HTTP 403 after a group removal. The directory audit confirms the removal, but the application token was issued 20 minutes earlier and remains within its one-hour lifetime. What evidence best explains the access?
+The application is likely honoring claims in the still-valid token or cached session. Verify token claims, application cache behavior, and revocation design. Apply the documented session revocation or reauthentication process and confirm the user loses access without broadly changing directory permissions.
+:::
 
+:::warning Common pitfalls
 - Treating every "access denied" error as a firewall or password issue. Verify whether the failure happens during authentication (HTTP 401) or authorization (HTTP 403).
 - Issuing long-lived stateless JWT access tokens for sensitive operations without an immediate revocation path. Disabled accounts retain access until the token expires.
 - Disabling TLS certificate verification inside LDAP clients to work around SAN or CA chain errors. Install the proper enterprise CA bundle and fix the server certificate instead.
 - Stuffing every directory group into a single JWT or SAML assertion. Use app-scoped group claims or claims filtering to avoid header truncation and privilege leakage.
 - Ignoring nested groups and case sensitivity inside ABAC and directory queries. Standardize canonical attribute formats across HR sources and identity providers.
 - Reusing one directory bind account across multiple applications. One bad password configuration can lock out all dependent systems simultaneously.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Troubleshoot LDAPS connectivity, certificate SAN/trust chains, `baseDN` search scope, nested group queries, and directory replication lag.
 - Distinguish authentication failures from RBAC and ABAC authorization conflicts, including explicit deny precedence and token size bloat.
 - Evaluate JWT stateless token trade-offs, access token lifetime sizing, refresh token rotation, and session revocation mechanisms.
 - Apply RFC 9700 OAuth 2.0 best practices such as audience restriction, short-lived tokens, and sender constraints where supported.
 - Link directory and token design directly to automated joiner, mover, and leaver lifecycle workflows.
+:::
 
 ## Summary
 

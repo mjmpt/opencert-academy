@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional credit union is replacing a single web server with a customer portal that must stay available during routine maintenance and a local equipment failure. Its first design puts every security device in one network path and sends all application traffic through one gateway. The infrastructure lead asks for a design review before ordering equipment. The security architect must place controls by function, remove single points of failure, and preserve clear recovery behavior.
+:::
 
 ## What you need to know
 
@@ -109,22 +109,26 @@ This record makes trade-offs visible. It also gives operations a basis for revie
 | Horizontal scaling | Add service instances | Shared state, consistency, health checks | Dependency recovery |
 | Vertical scaling | Increase resources on one instance | Capacity ceiling and instance dependency | High availability by itself |
 
-## Common pitfalls
+:::predict A design review lists encrypted storage and centralized logging for a claims service. The data owner says the service also exports daily reports to a managed analytics tenant, but that flow is absent from the architecture record. Can the design be approved based on the listed controls?
+Not yet. The unrecorded export leaves the data boundary and responsibility model incomplete. Confirm report contents, destination, receiving owner, access path, retention, and provider responsibilities. Then determine whether encryption and monitoring cover that flow. Approval should cite the completed data-flow record and evidence for the relevant safeguards.
+:::
 
+:::warning Common pitfalls
 - Putting every control on one device or power path. Identify shared failure domains and design alternatives.
 - Treating a VPN or gateway login as application authorization. Apply the service's own identity and access policy.
 - Assuming an IDS blocks traffic. Detection and inline prevention have different failure and response behavior.
 - Adding a load balancer without checking data, identity, or session dependencies. Test the complete service path.
 - Replicating data without checking residency, access, key management, and retention duties. Include governance owners in location decisions.
 - Failing to define what happens during a control outage. State whether the service fails closed, fails open for a bounded function, or uses an approved fallback.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Place network and application controls according to traffic direction and the boundary they protect.
 - Compare detection with inline prevention and account for availability effects.
 - Identify single points of failure across power, networks, identity, data, and administration.
 - Choose vertical or horizontal scaling based on state, workload, and operating capability.
 - Verify that recovery restores service, data consistency, monitoring, and control ownership.
+:::
 
 ## Summary
 

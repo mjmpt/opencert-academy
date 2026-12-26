@@ -1,14 +1,52 @@
 ---
 id: sx-l-4.2b
 exam: securityx
+exam_version: V5 (CAS-005), exam objectives version 3.0
+objective_ids:
+- securityx-4.2
 lang: ja
-title: "攻撃対象領域の縮小と継続的エクスポージャー管理"
-summary: "外部および内部の正確な資産可視性を維持し、不要な露出を継続的に縮小し、ハイブリッド環境全体の未管理サービスを排除します。"
+title: 攻撃対象領域の縮小と継続的エクスポージャー管理
+summary: 外部および内部の正確な資産可視性を維持し、不要な露出を継続的に縮小し、ハイブリッド環境全体の未管理サービスを排除します。
+origin: ai-draft
+sources:
+- url: https://www.comptia.org/en-us/certifications/securityx/
+  title: CompTIA SecurityX certification page
+  checked: 2026-12-22
+  expect:
+  - SecurityX (V5) exam objectives summary
+- url: https://csrc.nist.gov/glossary/term/attack_surface
+  title: Attack surface (NIST CSRC glossary)
+  checked: 2026-12-22
+  expect:
+  - attack surface
+- url: https://www.cisa.gov/news-events/directives/bod-23-01-improving-asset-visibility-and-vulnerability-detection-federal-networks
+  title: CISA BOD 23-01, Improving Asset Visibility and Vulnerability Detection
+  checked: 2026-12-22
+  expect:
+  - Asset Visibility
+- url: https://www.cisecurity.org/controls
+  title: CIS Critical Security Controls
+  checked: 2026-12-22
+  expect:
+  - controls
+- url: https://csrc.nist.gov/pubs/sp/800/137/final
+  title: NIST SP 800-137, Information Security Continuous Monitoring
+  checked: 2026-12-22
+  expect:
+  - continuous monitoring
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある小売コングロマリットが2つの地域EC子会社を買収したところ、外部監査で7つの忘れられたパブリックIPアドレスがレガシー管理ポータル、期限切れTLS証明書、孤立クラウドストレージバケットをなお公開していることが判明しました。四半期スキャン対象リストが手作業の表計算シート更新に依存していたため、これらはいずれも中央の脆弱性スキャナーに載っていませんでした。経営陣は、到達可能な全資産を自動発見し、不要なサービスを縮小し、外部・内部の攻撃対象領域を承認済み業務要件へ合わせ続けるため、継続的エクスポージャー管理プログラムを発足させました。
+:::
 
 ## 知っておくべきこと
 
@@ -98,22 +136,26 @@ exposure_policy:
 
 継続照合の開始から2か月以内に、同小売企業は19件の孤立サブドメインを退役させ、すべての管理ポータルを直接のインターネット公開から切り離し、エンジニアリングレビューを年次監査時の事後清掃から日次の自動ガードレールへと移行しました。
 
-## よくある誤り
+:::predict 承認済み資産インベントリには顧客ポータルのホスト名が1つ記載されています。定期的な外部探索レポートには同じ証明書系列を持つ2つ目のホスト名が載っていますが、サービス所有者とデプロイ記録がありません。最初のホスト名は記録済みでパッチ適用済みです。2つ目を攻撃者管理のシステムと分類すべきですか？
+いいえ。この情報だけでは所有者や管理主体を特定できません。未管理の外部資産候補として優先度を付け、DNS、証明書、クラウドインベントリ、変更記録を確認し、サービス所有者に照会します。検証が終わるまで、インターネットからの到達性と機微データの有無を評価し、承認された手順で一時的なリスク低減を行います。証明書系列が同じというだけで、攻撃者の管理下だと断定できません。
+:::
 
+:::warning よくある誤り
 - 古い表計算シートや静的CMDBエクスポートを正本資産範囲として扱うこと。クラウドAPI、DNSゾーン、IDディレクトリ、ネットワークフローテレメトリーから直接発見を自動化します。
 - 基盤サーバーやクラウドリソースの廃止後にDNSレコードを有効なまま残すこと。同じ退役チェックリスト内でDNSポインター削除と関連証明書失効を行います。
 - 未使用ポート、デモ環境、レガシー管理インターフェースをインターネットに開いたまま、公開サービスのパッチ適用だけに注力すること。不要な露出を取り除くことで、継続的なパッチ負荷を恒久的に下げられます。
 - 脆弱なOT（制御技術）やレガシー本番システムへ調整なしの攻撃的ディスカバリースキャンを実行すること。機微な環境では受動インベントリと承認済み保守ウィンドウを優先します。
 - 迅速な事前承認済みセルフサービステンプレートを用意せず、懲罰的な方針だけでシャドーITを禁止すること。安全な既定値を用意すると統制回避の動機が減ります。
 - 明確な業務所有者やチケット経路を割り当てずに露出を発見するだけにとどめること。すべての自動所見は、合意済みSLAを持つ責任チームへ直接ルーティングする必要があります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - クラウド、SaaS、DNS、API、ID、ネットワーク、エンドポイント、サードパーティ境界にまたがるエンタープライズ攻撃対象領域の全体像を定義します。
 - 継続的エクスポージャー管理が定期的な点時点脆弱性スキャンをどう上回るかを説明します。
 - 廃止、dangling DNS清掃、サービス最小化、セグメンテーション、公開管理ポート削除といった実践的な攻撃対象領域縮小統制を選びます。
 - シャドーITや買収子会社資産を表面化させるため、受動発見ソースと認証付き資産検証を組み合わせます。
 - 再導入された露出を防ぐ所有権タグ、ライフサイクル有効期限、自動ガードレールを設計します。
+:::
 
 ## まとめ
 

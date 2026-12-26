@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional payment processor depends on a hosted identity service and two data providers. One provider reports a prolonged outage, and the processor cannot reconcile settlement records for several clients. The risk manager must advise leaders whether to invoke recovery procedures, how to prioritize affected data, and what assurance to require before relying on the provider again.
+:::
 
 ## What you need to know
 
@@ -106,22 +106,73 @@ This process does not assume the provider's report is complete. It uses availabl
 | Supplier due diligence | What does the provider control and where are the gaps? | Contract, assessment evidence, incident and change terms | A report may omit a service or subprocessor |
 | Backup and recovery test | Can the organization restore usable data and service? | Restore results and reconciliation evidence | A backup job alone does not prove recovery |
 
-## Common pitfalls
+:::predict A merger review finds that 18 privileged accounts remain active although the source HR feed shows 11 departures; the directory connector reports a successful run. Is the connector status sufficient evidence that lifecycle control works?
+No. The successful run proves only that the connector completed its job. Compare authoritative departure records with target account state, identify where reconciliation failed, assign an owner, and retain evidence of access removal. Check mapping, timing, exceptions, and downstream systems before deciding whether the cause is a stale feed, a provisioning rule, or a target application that does not honor the event.
+:::
 
+```oca-lab
+{
+  "id": "sx-securityx-12-identity-reconcile",
+  "type": "branch",
+  "title": "Reconcile identity lifecycle evidence",
+  "start": "feed",
+  "nodes": {
+    "feed": {
+      "prompt": "A connector reports success, but the HR feed lists 11 departures and 18 privileged accounts remain active. What should be checked first?",
+      "choices": [
+        {
+          "label": "Treat all 18 as confirmed former employees and disable them without checking identity type or ownership.",
+          "verdict": "avoid",
+          "outcome": "Active staff could lose access.",
+          "explain": "The count alone cannot identify account owners."
+        },
+        {
+          "label": "Compare authoritative departure records with directory and application account state, then trace timing and exceptions by identity.",
+          "verdict": "best",
+          "outcome": "Ownership becomes traceable.",
+          "explain": "One departure can affect several accounts.",
+          "next": "follow"
+        }
+      ]
+    },
+    "follow": {
+      "prompt": "The review finds seven accounts not explained by the departure list. What next?",
+      "choices": [
+        {
+          "label": "Close the ticket because the connector returned success and wait for the monthly review.",
+          "verdict": "avoid",
+          "outcome": "Seven identities remain unchecked.",
+          "explain": "Connector success covers a job, not every entitlement."
+        },
+        {
+          "label": "Assign owners to verify those identities against employment and access records, preserve current state evidence, then remove confirmed unneeded grants through the approved workflow.",
+          "verdict": "best",
+          "outcome": "Seven exceptions enter review.",
+          "explain": "Checking employment and access together distinguishes valid grants from stale ones."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative security administration exercise. CompTIA and SecurityX are trademarks of CompTIA, Inc. OpenCert Academy is not affiliated with or endorsed by CompTIA."
+}
+```
+
+:::warning Common pitfalls
 - Treating a risk score as approval. A score informs the decision, but an authorized owner accepts or treats the residual exposure.
 - Giving false precision to uncertain estimates. Record assumptions, ranges, and confidence.
 - Assuming a contract or insurance removes supplier risk. Operational, privacy, and reputation consequences may remain.
 - Treating a backup as a recovery plan. Test restoration, access, reconciliation, and role assignments.
 - Applying the same tolerance to every service. Tie recovery and exposure limits to business impact.
 - Leaving risk records open without a next review. Name an owner, treatment, due date, and trigger for reassessment.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish impact, likelihood, appetite, tolerance, and residual risk.
 - Choose qualitative or quantitative analysis based on the decision and evidence available.
 - Prioritize third-party exposure by service criticality, data access, dependencies, and assurance.
 - Match confidentiality, integrity, and availability concerns to appropriate administrative controls.
 - Select continuity, backup, or recovery actions based on tested objectives and documented authority.
+:::
 
 ## Summary
 

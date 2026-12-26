@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A municipal water utility is integrating smart pressure sensors and automated pump telemetry into its enterprise reporting dashboard. During commissioning, the IT team runs a standard vulnerability scanner against the plant subnet and accidentally freezes two programmable logic controllers (PLCs), forcing operators onto manual bypass valves. You must redesign the network boundary, asset monitoring approach, and device onboarding controls so enterprise analysts receive timely telemetry without risking physical safety or interrupting continuous treatment operations.
+:::
 
 ## What you need to know
 
@@ -124,22 +124,26 @@ In addition to conduit rules, operators establish a passive monitoring workflow:
 2. Baseline expected communicating pairs, protocol commands, and engineering workstation hours over 30 days.
 3. Route read-only security alerts from the OT sensor through the IDMZ to the enterprise SIEM so SOC analysts detect anomalies such as unauthorized PLC firmware writes without gaining interactive network paths back into the plant.
 
-## Common pitfalls
+:::predict The control network runs fragile PLCs using protocols without authentication, and safety availability is the top priority. How should the team establish visibility and reduce exposure?
+Use passive monitoring from a SPAN port or optical tap, then segment OT zones and restrict conduits. Avoid active scans that could disrupt controllers.
+:::
 
+:::warning Common pitfalls
 - Running standard IT active vulnerability scanners on live PLC or RTU subnets. Use passive monitoring and test active scans only on identical spare hardware in a lab.
 - Allowing direct RDP, VPN, or database connections from corporate laptops straight into Level 2 HMIs or Level 1 controllers. Terminate remote access inside an IDMZ jump host with MFA, session recording, and time-bound approval.
 - Putting smart building sensors, printers, and cameras on the same VLAN as corporate workstations or control systems. Segment IoT fleets with strict east-west blocking and egress allowlists.
 - Leaving vendor default passwords or shared technician accounts active across field devices and engineering workstations. Replace defaults immediately and rotate vendor credentials after every maintenance engagement.
 - Treating a dual-homed server with network cards in both IT and OT as an acceptable shortcut. Routing or bridging across IT and OT breaks the IDMZ boundary and creates a direct path for malware propagation.
 - Failing to coordinate security patches with plant safety engineers and physical backup procedures. Always validate changes on test rigs and maintain tested offline golden backups of PLC ladder logic and HMI configurations.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Prioritize physical safety, operational reliability, and availability when evaluating security controls for OT, ICS/SCADA, and safety systems.
 - Map assets and traffic flows accurately across the Purdue model, placing jump hosts, replicated historians, and data diodes inside the Industrial DMZ (Level 3.5).
 - Explain why passive packet inspection is preferred over active scanning in legacy OT environments.
 - Address common IoT and embedded risks, including default credentials, resource limits, unencrypted legacy protocols, and missing EDR support.
 - Design strict procurement, onboarding, and network egress rules for enterprise IoT fleets.
+:::
 
 ## Summary
 

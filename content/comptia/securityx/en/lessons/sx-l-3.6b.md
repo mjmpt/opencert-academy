@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A 24/7 security operations center (SOC) receives roughly 900 phishing reports and identity risk alerts each week. Analysts spend most of each shift copying sender domains, IP addresses, and file hashes between five separate portals before deciding whether to disable an account or block an indicator. Mean time to respond is rising and tired analysts occasionally miss urgent alerts or accidentally disable executive accounts. You must design a SOAR workflow architecture, defensive scripting guardrails, and hardened API integrations that accelerate triage while keeping high-impact containment safely gated by human approval.
+:::
 
 ## What you need to know
 
@@ -136,22 +136,26 @@ def evaluate_isolation_request(host: str, recent_count: int) -> dict:
 
 Notice how the function refuses to execute an unvalidated string, avoids shell execution altogether, enforces a 10-second timeout so a hanging vendor API cannot stall the worker queue, protects critical hosts via an explicit exclusion set, and fails safe into human approval if the hourly threshold is reached.
 
-## Common pitfalls
+:::predict An automation rule can disable accounts during an alert, but a false positive could interrupt service. What response design fits this evidence?
+Use a human approval gate for high-impact account disablement, retain audit logs and a dry-run path, and automate only bounded low-risk actions.
+:::
 
+:::warning Common pitfalls
 - Automating destructive actions (isolating servers, blocking core domains, disabling accounts) without exclusion lists or circuit breakers. One false positive or malformed feed can halt enterprise operations.
 - Passing raw alert fields (subject lines, URLs, hostnames) straight into shell subprocess calls. Always validate input formats strictly and use parameterized API clients.
 - Disabling TLS certificate verification (`verify=False`) inside scripts to work around an internal certificate error. Fix the trust store properly instead of breaking transport authenticity.
 - Sharing a single administrator API key across multiple SOAR playbooks. Create dedicated, least-privilege service identities per workflow so one compromised connector cannot compromise the entire environment.
 - Neglecting webhook signature validation on inbound triggers. Unsigned webhooks allow anyone who discovers the endpoint URL to inject spoofed alerts or trigger containment loops.
 - Letting automation scripts fail silently without dead-letter queues or error alerts. Silent failures leave enrichment gaps that analysts may misread as "no malicious findings."
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish orchestration (connecting tools and workflows across APIs), automation (executing individual steps programmatically), and playbooks (structured decision and escalation logic).
 - Decide which SOC actions are safe to run autonomously versus which require exclusion lists, circuit breakers, or human-in-the-loop approval.
 - Apply secure coding practices to defensive scripts: input validation, avoidance of shell injection, idempotency, backoff handling, secret injection, and artifact signing.
 - Harden API and webhook integrations with scoped OAuth/mTLS identities, HMAC signature verification, strict TLS validation, and tamper-resistant audit logs.
 - Explain how dry-run testing and error alerting prevent automated response gaps during active incidents.
+:::
 
 ## Summary
 

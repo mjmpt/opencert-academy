@@ -46,9 +46,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An enterprise campus completes a DNSSEC key rollover, enables IEEE 802.1X port enforcement on two office floors, switches its perimeter IPS from detect-only to inline blocking, and deploys RPKI Route Origin Validation on its edge BGP routers. Within twenty minutes, recursive resolvers return `SERVFAIL` for a public partner domain, conference-room phones lose network connectivity, an internal ERP reporting job is blocked mid-transfer, and one regional prefix disappears from the routing table. The network security engineer must restore each service cleanly without ripping out cryptographic validation or network access controls.
+:::
 
 ## What you need to know
 
@@ -130,22 +130,74 @@ Third, IPS alert correlation identifies a single signature firing on legitimate 
 
 Fourth, consider a documentation example where a locally configured route policy rejects a missing `/48`. The router assigns it the `Invalid` state because the covering VRP is for `2001:db8:1200::/40` with `maxLength: 40`, so it does not authorize a more-specific `2001:db8:1234::/48`. RFC 3849 reserves these addresses for documentation. They must not be used for actual traffic or advertised globally. In a real change, the engineer first confirms the production prefix and origin ASN are approved. The resource holder then updates the ROA through its registry process to authorize that planned prefix length. The route can then match a VRP and the configured policy can accept it while continuing to reject unauthorized origins.
 
-## Common pitfalls
+:::predict A validating resolver returns SERVFAIL for one partner zone, while a checking-disabled diagnostic query returns an address. The parent DS key tag differs from the active child DNSKEY, and other domains resolve normally. What should the operator do?
+Ask the partner zone owner to correct the parent DS record so it matches the active DNSKEY, then verify normal validation. The evidence isolates a broken DNSSEC chain for that zone. Keep resolver validation enabled and avoid masking the mismatch with a global policy change.
+:::
 
+```oca-lab
+{
+  "id": "sx33b-dnssec-nac",
+  "type": "branch",
+  "title": "Triage two campus trust alerts",
+  "prompt": "Use resolver and access-control evidence to identify a scoped repair.",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "One partner domain fails validation. A checking-disabled query returns data, and its parent DS does not match the child DNSKEY. What is the next action?",
+      "choices": [
+        {
+          "label": "Keep validation enabled, provide the mismatch evidence to the partner DNS owner, and retest after the DS correction.",
+          "verdict": "best",
+          "outcome": "Controlled evidence-based decision",
+          "explain": "The evidence points to a zone-specific chain mismatch and supports an owner-led repair.",
+          "next": "release"
+        },
+        {
+          "label": "Disable DNSSEC validation for all corporate resolvers until the partner responds.",
+          "verdict": "avoid",
+          "outcome": "Control gap remains",
+          "explain": "This hides validation failures for every domain and weakens a protective control."
+        }
+      ]
+    },
+    "release": {
+      "prompt": "Conference phones fail 802.1X, while RADIUS logs show no client certificate for those devices. Laptops on the same switches authenticate normally. What should be reviewed?",
+      "choices": [
+        {
+          "label": "Use the approved phone profile for a restricted voice VLAN with its required ACLs, then verify the port state.",
+          "verdict": "best",
+          "outcome": "Controlled evidence-based decision",
+          "explain": "The evidence isolates a legacy device authentication gap and supports a constrained documented profile."
+        },
+        {
+          "label": "Move every unauthenticated device to the production user VLAN.",
+          "verdict": "avoid",
+          "outcome": "Control gap remains",
+          "explain": "That removes the access boundary for devices that have not authenticated."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative defensive administration exercise. CompTIA and SecurityX are trademarks of CompTIA, Inc. OpenCert Academy is not affiliated with or endorsed by CompTIA."
+}
+```
+
+:::warning Common pitfalls
 - Disabling DNSSEC validation globally across resolvers whenever a single partner domain returns `SERVFAIL`. Confirm the broken `DS` or expired `RRSIG` and fix the authoritative zone.
 - Switching enterprise switch ports straight to closed 802.1X enforcement without discovering printers, VoIP phones, and legacy IoT devices first.
 - Setting `maxLength` without matching the approved announcement plan. A value that is too narrow prevents a legitimate route from matching. An overly broad value authorizes more-specific announcements by the listed ASN than the plan requires.
 - Disabling entire IPS signature categories when one internal job causes a false positive. Write narrow, documented, time-bound exceptions instead.
 - Blocking TCP port 53 at egress firewalls, which breaks DNSSEC large-response fallback and causes intermittent validation failures.
 - Ignoring RPKI-to-Router cache freshness or RADIUS server failover pairs, creating single points of failure for core campus connectivity.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Troubleshoot DNSSEC `SERVFAIL` outcomes by checking `DS`, `DNSKEY`, `RRSIG` expiration, clock sync, and TCP/53 fallback.
 - Diagnose IEEE 802.1X authentication failures across supplicant certificates, RADIUS shared secrets, dynamic VLAN assignment, and MAB isolation for legacy devices.
 - Manage inline IDS/IPS trade-offs including false-positive tuning, fail-open versus fail-closed design, flow symmetry, and throughput bottlenecks.
 - Interpret RPKI Route Origin Validation states from covering VRPs, origin ASN, and `maxLength`, then apply the operator's configured route policy.
 - Use read-only protocol diagnostics to isolate cryptographic or policy failures before making targeted configuration changes.
+:::
 
 ## Summary
 

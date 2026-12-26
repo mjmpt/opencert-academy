@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional software provider has customers in health care, financial services, and local government. Sales staff promise that the product is compliant, but they do not say which service, data, or legal obligation the claim covers. An enterprise customer asks for an audit package and an explanation of how its contract requirements map to the provider's controls. The security lead needs a strategy that is accurate, supportable, and useful to engineering.
+:::
 
 ## What you need to know
 
@@ -100,22 +100,26 @@ This gives sales staff a factual response. It prevents them from converting one 
 | Certification | Show that a named subject met a certification scheme | Certificate with scope and validity | That every product or risk is secure |
 | Framework crosswalk | Organize obligations, controls, and evidence | Mapped requirements and owners | That the controls are implemented or effective |
 
-## Common pitfalls
+:::predict A payment service meets its availability target, but a recovery exercise restored records from a backup that was 19 hours old against a 4-hour recovery point objective. Should the service be marked recovered because it came online within the recovery time objective?
+No. Recovery time and recovery point measure different outcomes. The service returned within its time target, but the restored data exceeded the accepted loss window. Record the exercise as a recovery-point failure, determine why the selected backup was older, and test the approved backup and replication path. Do not silently redefine the objective after seeing the result.
+:::
 
+:::warning Common pitfalls
 - Claiming organization-wide compliance from a limited review. State the exact service, boundary, period, and exclusions.
 - Treating a framework as a law or certification. Identify the source of each obligation and the assessment method.
 - Reusing a report outside its stated scope. Confirm the service, region, period, evaluator, and limitations.
 - Collecting evidence without a population or time boundary. State which accounts, changes, or events the evidence covers.
 - Mixing design gaps with missed operating steps. Assign a corrective action that fixes the actual cause.
 - Giving legal interpretations without authority. Preserve the facts and route interpretation to legal or privacy specialists.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Determine which requirements apply to a service, dataset, location, and business role.
 - Use a framework to organize a program while keeping legal and contractual obligations explicit.
 - Tell an assessment, audit, attestation, and certification apart by scope and output.
 - Select evidence that supports the stated control and review period.
 - Report limitations and exceptions without overstating what a review proves.
+:::
 
 ## Summary
 

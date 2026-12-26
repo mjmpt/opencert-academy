@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare network completed a high-level Zero Trust roadmap last year and now must execute phase one without disrupting clinical care. Hospitals run modern cloud EHR portals alongside ten-year-old imaging appliances that cannot accept endpoint agents or modern authentication protocols. The infrastructure team wants to lock down every subnet overnight, while clinical operations refuses any downtime during patient rounds. The architect must design a phased migration with practical microsegmentation, continuous verification, and safe compensating controls for legacy gear.
+:::
 
 ## What you need to know
 
@@ -131,22 +131,74 @@ sudo journalctl -k -g "ZTA-RELAY-DROP" --since "30 min ago"
 
 At the Kubernetes tier supporting the new clinical portal, the team adds mutual TLS authentication between API services via a service mesh so compromised pods cannot spoof backend identities. Unapproved connections trigger immediate alerts in the centralized SIEM, and the exception record for the legacy imaging appliances links directly to the compensating proxy and gateway rules.
 
-## Common pitfalls
+:::predict After a microsegmentation pilot, application logs show the payroll service needs one documented connection to the reporting tier. The proposed exception permits the entire subnet to reach all payroll ports. What should the change owner approve?
+Approve a narrowly scoped rule for the identified source, destination, protocol, and required service, with an owner and review date. The wider subnet rule exceeds the observed dependency and increases lateral reach. Validate the narrow rule in monitor mode before enforcement.
+:::
 
+```oca-lab
+{
+  "id": "sx26b-segment-rollout",
+  "type": "branch",
+  "title": "Stage a microsegmentation change",
+  "prompt": "Use observed application dependencies and rollback evidence to choose a safe enforcement sequence.",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "A pilot flow log records one payroll-to-reporting connection. The draft permits all office clients to reach every payroll port. Which change is ready for validation?",
+      "choices": [
+        {
+          "label": "Replace the broad draft with the documented source, destination, and service, then observe it in monitor mode.",
+          "verdict": "best",
+          "outcome": "Controlled evidence-based decision",
+          "explain": "The rule follows measured dependency and monitor mode can reveal missed legitimate flows before enforcement.",
+          "next": "release"
+        },
+        {
+          "label": "Keep the broad rule because the pilot has not reported an outage.",
+          "verdict": "avoid",
+          "outcome": "Control gap remains",
+          "explain": "No outage under a broad rule does not prove that the additional reach is necessary."
+        }
+      ]
+    },
+    "release": {
+      "prompt": "The narrow rule has passed the agreed observation window with no denied business flow. How should enforcement proceed?",
+      "choices": [
+        {
+          "label": "Enforce it across every site immediately and remove the rollback plan.",
+          "verdict": "avoid",
+          "outcome": "Control gap remains",
+          "explain": "A global change increases blast radius and removes a recovery path."
+        },
+        {
+          "label": "Enforce for the pilot group, verify application transactions and logs, and retain the documented rollback owner and trigger.",
+          "verdict": "best",
+          "outcome": "Controlled evidence-based decision",
+          "explain": "A bounded rollout checks real behavior while preserving a controlled recovery decision."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative defensive administration exercise. CompTIA and SecurityX are trademarks of CompTIA, Inc. OpenCert Academy is not affiliated with or endorsed by CompTIA."
+}
+```
+
+:::warning Common pitfalls
 - Attempting a big-bang network lockdown across the entire enterprise. Always pilot one protect surface in observe mode, validate flows, and expand incrementally.
 - Writing microsegmentation rules solely against ephemeral IP addresses in cloud or container environments. Bind policies to workload identity, certificates, or verified labels instead.
 - Treating initial authentication as sufficient for long-lived sessions. Continuous verification must re-evaluate posture, tokens, and risk while sessions remain active.
 - Leaving legacy appliances flat on clinical or corporate VLANs because they cannot run agents. Wrap them in dedicated network segments behind inline proxies and hypervisor or switch ACLs.
 - Forgetting outbound (egress) rules when deploying host or container segmentation. Inbound-only policies still allow unauthorized outbound channels and internal pivoting.
 - Ignoring operational ownership of policy rules. When an application owner cannot approve flow changes, shadow exceptions accumulate and defeat microsegmentation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Apply protect-surface scoping (data, applications, assets, services) and passive flow discovery prior to policy enforcement.
 - Select the appropriate microsegmentation layer (host agent, hypervisor, service mesh, proxy, or NAC) for cloud, server, and agentless legacy systems.
 - Design continuous verification workflows that balance adaptive session responses against operational availability.
 - Sequence a phased Zero Trust migration starting with identity, device posture, and high-value protect surfaces.
 - Architect compensating controls and documented exceptions for legacy systems that cannot support modern Zero Trust protocols.
+:::
 
 ## Summary
 

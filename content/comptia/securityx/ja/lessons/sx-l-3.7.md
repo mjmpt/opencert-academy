@@ -1,14 +1,47 @@
 ---
 id: sx-l-3.7
 exam: securityx
+exam_version: V5 (CAS-005), exam objectives version 3.0
+objective_ids:
+- securityx-3.7
 lang: ja
-title: "エンタープライズPKIアーキテクチャ、証明書ライフサイクル、OCSP/CRL失効、信頼ガバナンス"
-summary: "耐障害性の高いCA階層を設計し、ACMEでライフサイクル運用を自動化し、信頼性の高い失効運用と暗号信頼ガバナンスを確立します。"
+title: エンタープライズPKIアーキテクチャ、証明書ライフサイクル、OCSP/CRL失効、信頼ガバナンス
+summary: 耐障害性の高いCA階層を設計し、ACMEでライフサイクル運用を自動化し、信頼性の高い失効運用と暗号信頼ガバナンスを確立します。
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc5280
+  title: RFC 5280, Internet X.509 Public Key Infrastructure Certificate and CRL Profile
+  checked: 2026-12-22
+  expect:
+  - certificate
+- url: https://www.rfc-editor.org/rfc/rfc6960
+  title: RFC 6960, X.509 Internet Public Key Infrastructure Online Certificate Status Protocol
+  checked: 2026-12-22
+  expect:
+  - Online Certificate Status Protocol
+- url: https://www.rfc-editor.org/rfc/rfc8555
+  title: RFC 8555, Automatic Certificate Management Environment (ACME)
+  checked: 2026-12-22
+  expect:
+  - ACME
+- url: https://csrc.nist.gov/pubs/sp/800/57/pt2/r1/final
+  title: 'NIST SP 800-57 Part 2 Rev. 1, Recommendation for Key Management: Best Practices'
+  checked: 2026-12-22
+  expect:
+  - key management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある大手銀行グループでは、単一のオンラインルート認証局（CA）がTLSサーバー証明書、VPN利用者証明書、内部コード署名バイナリに直接署名しています。過去1年間に2回、証明書の期限切れが顧客向けAPIの障害を引き起こし、最近の監査ではCAガバナンスと日常運用の分離不足が指摘されました。オフラインルートを持つ階層型構造へPKIを再設計し、厳格な証明書プロファイルと失効ワークフローを定義し、自動化された証明書ライフサイクル管理を導入する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -88,22 +121,73 @@ openssl s_client -connect api.corp.example:443 -servername api.corp.example -sta
 4. 外部および内部サービスを自動ACME更新へオンボードし、残存有効期間30%で監視アラートが発報するように構成します。
 5. ステージング環境で発行CAの鍵侵害を想定した演習を行い、失効情報の公開、迅速な再発行、信頼ストアのロールバックを確認します。
 
-## よくある誤り
+:::predict オンラインのルートCAがTLS、VPN、コード署名の証明書を発行しており、証明書の期限切れでAPI障害が起きました。両方の問題に対処する構成変更は何ですか？
+保護されたオフラインルートを維持し、用途ごとに分離した発行CAと厳格なプロファイルを作成します。更新を自動化し、証明書の有効期限を監視します。
+:::
 
+```oca-lab
+{
+  "id": "sx-l-3-7-branch",
+  "type": "branch",
+  "title": "証明書サービスのレジリエンスを回復する",
+  "prompt": "提示された証拠に基づいて、安全な管理操作を選んでください。",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "発行CA証明書は20日後に期限切れとなります。台帳には自動更新されないサービスが3つあり、OCSPレスポンダーの待機系は未検証です。 最初に何をしますか。",
+      "choices": [
+        {
+          "label": "サービスを監視付き更新の対象にし、失効検証の適用を変更する前にレスポンダーのフェイルオーバーをテストする。",
+          "verdict": "best",
+          "next": "verify",
+          "outcome": "更新漏れの検知と継続性の検証が可能になります。",
+          "explain": "発行元の期限切れと応答装置の停止には別々のリスクがあります。"
+        },
+        {
+          "label": "すべてのクライアントで直ちにハードフェイル検証を有効にする。",
+          "verdict": "avoid",
+          "outcome": "応答装置の停止が全クライアントに影響しかねません。",
+          "explain": "代替の応答経路はまだ検証していません。"
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "更新と切り替えの検証が完了しました。新しいプロファイルをどう導入しますか。",
+      "choices": [
+        {
+          "label": "1回の変更時間帯ですべてのサービスを新しいプロファイルへ移行する。",
+          "verdict": "avoid",
+          "outcome": "プロファイルまたはチェーンの問題が、サービス全体に一度に影響するおそれがあります。",
+          "explain": "段階的な対象群により、広範な移行前に運用上の証拠を得られます。"
+        },
+        {
+          "label": "用途別の発行CAプロファイルを段階導入し、有効期限と証明書チェーンを確認しながら少数のサービスを移行します。",
+          "verdict": "best",
+          "outcome": "広範な移行の前に、パイロットでプロファイルと更新経路を検証します。",
+          "explain": "段階的な対象群で影響を抑えながら、プロファイルや信頼チェーンの問題を発見できる。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある誤り
 - 証明書発行を簡単にする目的でルートCAをオンライン稼働させること。1度の侵害で全社的なルート差し替えが必要になります。ルートはHSMのクォーラム統制下で厳格にオフライン維持します。
 - サーバー認証、クライアント認証、コード署名を兼ねた多目的証明書を発行すること。専用テンプレートごとに最小限のKey UsageとEKU拡張を強制します。
 - 有効期限の追跡を表計算シートや個人メールのリマインダーに頼ること。ACMEやCLMツールで検出と更新を自動化し、期限切れ前に更新失敗を通知します。
 - SAN拡張からDNS名を省略し、従来のCommon Nameフィールドで現代のTLSクライアントに受け入れられると期待すること。すべてのサーバー証明書にSANを明示的に設定します。
 - 冗長なレスポンダーの可用性やキャッシュ動作を確認せずにOCSP Must-Stapleやハードフェイルを有効化すること。計画外のレスポンダー停止で正当なクライアントが締め出されます。
 - 公開ドメインをCAAレコードやCertificate Transparency監視なしで運用すること。事前監視を行えば、なりすまし攻撃へ拡大する前に無許可発行を検知できます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - CPおよびCPSガバナンス文書を踏まえ、オフラインルートと用途別発行CAの階層構造を設計します。
 - 検証とトラブルシューティングの文脈でX.509拡張（SAN、Basic Constraints、パス長、Key Usage、EKU、Name Constraints、CDP、AIA）を解釈します。
 - CRL、差分CRL、直接OCSP、OCSP Stapling、Must-Staple、およびソフトフェイルとハードフェイルの挙動を比較します。
 - ACME自動化、短命証明書、CAAレコード、Certificate Transparencyが障害および不正発行リスクをどう減らすかを説明します。
 - 侵害された発行CAの安全な廃止、失効、復旧演習の計画を立てます。
+:::
 
 ## まとめ
 

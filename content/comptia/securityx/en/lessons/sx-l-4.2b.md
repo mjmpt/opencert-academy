@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail conglomerate acquires two regional e-commerce subsidiaries and discovers during an external audit that seven forgotten public IP addresses still expose legacy administration portals, expired TLS certificates, and orphaned cloud storage buckets. None of those assets appeared in the central vulnerability scanner because the quarterly scan list depended on manual spreadsheet updates. Leadership charters a continuous exposure management program to discover every reachable asset automatically, shrink unnecessary services, and keep external and internal attack surfaces aligned with approved business needs.
+:::
 
 ## What you need to know
 
@@ -126,22 +126,26 @@ exposure_policy:
 
 Within two months of continuous reconciliation, the retailer retires 19 orphaned subdomains, removes direct internet exposure from all administrative portals, and shifts engineering reviews from reactive annual audit cleanups to daily automated guardrails.
 
-## Common pitfalls
+:::predict An approved asset inventory lists a customer portal at one hostname. A scheduled external discovery report shows a second hostname with the same certificate family, while its service owner and deployment record are missing. The first hostname is documented and patched. Should you classify the second as an attacker-controlled system?
+No. The evidence establishes an unmanaged or unexplained exposure that needs ownership and authorization checks, not malicious control. Compare DNS history, certificate inventory, cloud account records, procurement data, and change tickets. Ask the relevant service and business owners to confirm whether the hostname is a current asset, a retired alias, or a third-party service. Apply the organization’s approved exposure handling process, document the evidence and decision, and remove or restrict a service only when ownership and operational impact are understood. Keep the inventory discrepancy open until verified.
+:::
 
+:::warning Common pitfalls
 - Treating an outdated spreadsheet or static CMDB export as the authoritative asset scope. Automate discovery directly from cloud APIs, DNS zones, identity directories, and network flow telemetry.
 - Leaving DNS records active after decommissioning the underlying server or cloud resource. Remove DNS pointers and revoke associated certificates inside the same retirement checklist.
 - Focusing solely on patching exposed services while leaving unused ports, demos, and legacy admin interfaces open to the internet. Removing unnecessary exposure permanently reduces ongoing patch burden.
 - Running aggressive uncoordinated discovery scans against fragile operational technology (OT) or legacy production systems. Favor passive inventory and approved maintenance windows for sensitive environments.
 - Blocking shadow IT solely with punitive policies without offering fast, pre-approved self-service templates. Safe defaults reduce the incentive to bypass governance.
 - Discovering exposures without assigning a clear business owner or ticketing path. Every automated finding must route directly to an accountable team with an agreed SLA.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define the full enterprise attack surface across cloud, SaaS, DNS, API, identity, network, endpoint, and third-party boundaries.
 - Explain how continuous exposure management improves upon periodic point-in-time vulnerability scanning.
 - Select practical attack surface reduction controls, including decommissioning, dangling DNS cleanup, service minimization, segmentation, and removing public administrative ports.
 - Combine passive discovery sources with authenticated asset validation to surface shadow IT and acquired-subsidiary assets.
 - Design ownership tags, lifecycle expiration dates, and automated guardrails that prevent re-introduced exposure.
+:::
 
 ## Summary
 

@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Two weeks after an operations team closed 120 vulnerability tickets during a quarterly hardening sprint, an independent audit discovered that 19 production servers still failed baseline checks. Several services had not restarted to load updated libraries, one golden virtual machine image still deployed an outdated configuration, and a regulated laboratory analyzer could not accept vendor patches for six months without voiding certification. You must establish reliable remediation verification, automated configuration drift detection, and formally governed compensating controls so risk closures stay trustworthy.
+:::
 
 ## What you need to know
 
@@ -131,22 +131,26 @@ remediation_plan: "Deploy vendor-certified firmware release v4.2 in Q2 2027"
 
 Every 30 days, automated jobs validate that the isolation firewall rule remains active and unchanged. If drift alters the rule, an urgent alert opens automatically so the compensating control never silently erodes.
 
-## Common pitfalls
+:::predict The patch dashboard reports success for server `acct-17`, but a fresh authenticated inventory still reports the old package version. Configuration management also shows the required service setting reverted twice overnight. Is the remediation complete?
+No. The dashboard records a deployment result, not a verified final state. The inventory mismatch may indicate a failed installation, stale reporting, or a different package source, while repeated setting reversions suggest active configuration drift or an automation conflict. Confirm the installed version locally through an approved read-only check, compare timestamps and device identity across tools, and inspect the authorized baseline and change history. Keep the finding open, assign an owner to resolve the drift source, and use any compensating control only with scope, expiry, monitoring, and approval recorded.
+:::
 
+:::warning Common pitfalls
 - Closing vulnerability tickets based solely on package installation success without restarting affected daemons or verifying runtime state. Always pair patch deployment with service reload checks and authenticated rescans.
 - Patching running instances manually while leaving the golden image or container Dockerfile unchanged. Future autoscaling events or rebuilds immediately reintroduce the fixed exposure.
 - Assuming compensating controls eliminate a vulnerability forever. Compensating controls reduce likelihood or impact temporarily and still require active monitoring and an eventual permanent fix.
 - Treating a broad security tool such as a generic firewall or antivirus product as an undocumented compensating control for an unrelated flaw. Map each control directly to the specific exposure path.
 - Granting permanent exceptions with no expiration date or verification requirement. Bind every exception to a review calendar and executive approval.
 - Applying emergency console hotfixes without updating the desired-state code repository, causing automated deployment pipelines to revert the fix or create hidden drift.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Verify remediation completely using authenticated rescans, service restart checks, and golden-image or IaC pipeline updates.
 - Explain configuration drift, baseline hardening standards (such as CIS Benchmarks), and the role of declarative desired-state enforcement.
 - Evaluate whether a proposed compensating control adequately mitigates a specific exposure on an unpatchable or legacy asset.
 - Apply governance requirements for compensating controls and exceptions, including owner, residual risk, executive approval, monitoring, and expiration date.
 - Distinguish temporary mitigations such as virtual patching or isolation from permanent remediation.
+:::
 
 ## Summary
 

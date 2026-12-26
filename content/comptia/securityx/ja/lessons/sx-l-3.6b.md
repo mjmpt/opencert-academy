@@ -1,14 +1,47 @@
 ---
 id: sx-l-3.6b
 exam: securityx
+exam_version: V5 (CAS-005), exam objectives version 3.0
+objective_ids:
+- securityx-3.6
 lang: ja
-title: "SOARワークフロー、防御スクリプト、API駆動のセキュリティ運用"
-summary: "統制されたSOARプレイブック、防御スクリプト、安全なAPI連携を通じて、反復的なトリアージ、エンリッチメント、および限定された封じ込めを自動化します。"
+title: SOARワークフロー、防御スクリプト、API駆動のセキュリティ運用
+summary: 統制されたSOARプレイブック、防御スクリプト、安全なAPI連携を通じて、反復的なトリアージ、エンリッチメント、および限定された封じ込めを自動化します。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/glossary/term/security_orchestration_automation_and_response
+  title: Security orchestration, automation and response (NIST CSRC glossary)
+  checked: 2026-12-22
+  expect:
+  - orchestration
+- url: https://www.cisa.gov/resources-tools/resources/federal-government-cybersecurity-incident-and-vulnerability-response-playbooks
+  title: Cybersecurity Incident and Vulnerability Response Playbooks (CISA)
+  checked: 2026-12-22
+  expect:
+  - playbooks
+- url: https://owasp.org/API-Security/
+  title: OWASP API Security Project
+  checked: 2026-12-22
+  expect:
+  - api security
+- url: https://docs.sigstore.dev/
+  title: Sigstore documentation
+  checked: 2026-12-22
+  expect:
+  - Sigstore
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 24時間365日稼働のSOC（Security Operations Center）では、毎週約900件のフィッシング報告とIDリスクアラートを受信しています。アナリストはシフトの大半を費やして送信元ドメイン、IPアドレス、ファイルハッシュを5つの別々のポータル間でコピーし、アカウント無効化やインジケーター遮断を判断しています。平均対応時間が延び、疲労したアナリストが緊急アラートを見逃したり、誤って役員アカウントを無効化したりする事案が起きています。高い影響を持つ封じ込めを人の承認ゲートで安全に保護しつつ、トリアージを迅速化するSOARワークフロー設計、防御スクリプトのガードレール、強化されたAPI連携を構築する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -112,22 +145,26 @@ def evaluate_isolation_request(host: str, recent_count: int) -> dict:
 
 この関数は、未検証文字列の実行を拒否し、シェル実行を完全に避け、応答のないベンダーAPIがワーカーキューを停滞させないように10秒のタイムアウトを強制しています。また、明示的な除外セットで重要ホストを保護し、時間あたりしきい値に達した場合は安全側に倒して人の承認へ回します。
 
-## よくある誤り
+:::predict アラート時にアカウントを無効化する自動化ルールがありますが、誤検知でサービスが中断するおそれがあります。どの対応設計が状況に合いますか？
+影響の大きいアカウント無効化には人の承認ゲートを設け、監査ログとドライラン経路を維持します。範囲を限定した低リスク操作だけを自動化します。
+:::
 
+:::warning よくある誤り
 - 除外リストやサーキットブレーカーなしに、破壊的操作（サーバー隔離、主要ドメイン遮断、アカウント無効化）を自動化すること。1件の誤検知や破損フィードで全社業務が停止する恐れがあります。
 - 生のアラート項目（件名、URL、ホスト名）をシェルのサブプロセス呼び出しへ直接渡すこと。常に入力形式を厳密に検証し、パラメータ化されたAPIクライアントを使用します。
 - 内部証明書のエラーを回避する目的でスクリプト内のTLS証明書検証（`verify=False`）を無効化すること。通信の真正性を壊すのではなく、信頼ストアを正しく修正します。
 - 複数のSOARプレイブックで単一の管理者APIキーを共有すること。1つのコネクタが侵害されても環境全体に影響しないよう、ワークフローごとに最小権限の専用サービスIDを作成します。
 - 受信トリガーでのWebhook署名検証を怠ること。未署名のWebhookを許可すると、エンドポイントURLを知った第三者が偽造アラートを注入し、封じ込めループを引き起こせます。
 - デッドレターキューやエラー通知なしに自動化スクリプトをサイレント失敗させること。サイレント失敗はエンリッチメントの欠落を生み、アナリストが「悪性所見なし」と誤認する原因になります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - オーケストレーション（API経由のツールおよびワークフロー接続）、自動化（個別手順のプログラム実行）、プレイブック（構造化された判断とエスカレーションロジック）を区別します。
 - どのSOC操作を自律実行でき、どの操作に除外リスト、サーキットブレーカー、または人による承認ゲートが必要かを判断します。
 - 防御スクリプトにセキュアコーディングの原則を適用します。入力検証、シェルインジェクション回避、べき等性、バックオフ処理、シークレット注入、アーティファクト署名を確認します。
 - スコープ限定OAuth/mTLS ID、HMAC署名検証、厳格なTLS検証、改ざん耐性のある監査ログによってAPIおよびWebhook連携を強化します。
 - インシデント対応中に自動化の欠落を防ぐうえで、ドライラン検証とエラー通知がどう機能するかを説明します。
+:::
 
 ## まとめ
 

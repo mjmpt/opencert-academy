@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional payment processor detects unauthorized administrative changes on a production Linux application server and two ephemeral cloud containers. An eager operations engineer immediately suggests rebooting the Linux host to clear suspicious sessions and deleting the containers to restore capacity. Legal counsel warns that the incident could trigger regulatory reporting and contractual disputes, requiring defensible evidence that remains intact from collection through external review. You must direct evidence preservation in the proper order, enforce unbroken chain of custody, and establish forensic readiness across both traditional and cloud workloads.
+:::
 
 ## What you need to know
 
@@ -125,22 +125,72 @@ Second, every collected artifact receives a structured chain-of-custody entry st
 
 Whenever a forensic analyst opens the bundle, they retrieve a read-only working copy, recalculate the SHA-256 manifest before inspection, confirm the digest matches `EVD-0012`, and append an access entry to the transfer history.
 
-## Common pitfalls
+:::predict A cloud disk snapshot completed at 15:20 UTC, but the affected workload is still running and its short-lived runtime records expire at 15:30. The service owner requests immediate termination to restore capacity. What should the incident lead do?
+The snapshot preserves persistent disk state but does not capture all volatile runtime evidence. Under the approved response and legal authority, coordinate a quick, documented capture of the relevant volatile state before termination if that can be done safely. Record the snapshot and capture times, collectors, asset identity, commands or tools used, and hashes where applicable. If business or safety needs require immediate termination, document the decision and the evidence that will be lost. Do not describe the disk snapshot as a complete capture of the running workload.
+:::
 
+```oca-lab
+{
+  "id": "securityx-44-evidence-preservation-gate",
+  "type": "branch",
+  "title": "Preserve evidence before workload retirement",
+  "start": "preserve",
+  "nodes": {
+    "preserve": {
+      "prompt": "A disk snapshot completed at 15:20 UTC. Runtime records expire at 15:30, and the service owner requests termination. What should the incident lead do?",
+      "choices": [
+        {
+          "label": "Under approved authority, coordinate a focused volatile capture, record timestamps and handlers, and document any business reason that requires earlier termination.",
+          "verdict": "best",
+          "next": "verify",
+          "outcome": "Fragile evidence and operational needs are both addressed",
+          "explain": "The ten-minute expiry makes runtime evidence time-sensitive. A controlled capture and contemporaneous decision record preserve context while allowing the owner to raise urgent service needs."
+        },
+        {
+          "label": "Treat the disk snapshot as complete evidence and terminate immediately without recording the decision.",
+          "verdict": "avoid",
+          "outcome": "Volatile evidence and decision context are lost",
+          "explain": "A persistent disk snapshot does not preserve all running state. The missing record also leaves later reviewers unable to determine why termination occurred before runtime collection."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "The team captured a runtime summary and exported the disk snapshot to the evidence vault. What check should happen before analysis begins?",
+      "choices": [
+        {
+          "label": "Verify the recorded asset and collection times, calculate or confirm hashes, log custody transfers, and analyze a verified working copy.",
+          "verdict": "best",
+          "outcome": "The evidence can be traced and checked for integrity",
+          "explain": "Clear identity, timestamps, hashes, and transfer records support later validation. Analysis on a working copy protects the preserved original."
+        },
+        {
+          "label": "Edit the original snapshot metadata to make the two collection times match, then let each analyst download it directly.",
+          "verdict": "avoid",
+          "outcome": "The record is altered and custody becomes unclear",
+          "explain": "Different capture times are meaningful evidence and should be recorded accurately. Editing originals and uncontrolled downloads weaken integrity and transfer accountability."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Rebooting a compromised server or terminating containers immediately during triage, permanently destroying volatile memory, open sockets, and transient runtime evidence. Isolate network access first while preserving state whenever safe and authorized.
 - Conducting analysis directly against original disks or uncopied log exports. Always hash originals immediately and inspect verified working copies instead.
 - Leaving gaps in chain-of-custody logs, such as emailing unhashed archives between engineers or omitting transfer timestamps. Store evidence in controlled vaults with automated access logs.
 - Failing to pause automated log rotation, lifecycle deletion, or endpoint reimaging during an active legal hold. Trigger hold workflows across cloud, mail, SIEM, and backup teams simultaneously.
 - Storing forensic snapshots inside the same cloud account where the incident occurred, risking tampering by a compromised account administrator. Replicate evidence cross-account with independent KMS keys.
 - Waiting until a major breach occurs to verify collection permissions, legal boundaries, or storage capacity. Test forensic readiness scripts regularly during scheduled exercises.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain the elements of forensic readiness across traditional data-center, cloud, and ephemeral container architectures.
 - Apply RFC 3227 order-of-volatility principles when deciding what artifacts to collect first during live response.
 - Construct complete chain-of-custody documentation including unique IDs, UTC timestamps, handlers, transfers, legal holds, and SHA-256 verification.
 - Separate original preserved evidence from working analysis copies and isolate evidence storage from compromised environments.
 - Coordinate legal hold, privacy, and cross-border considerations with counsel during evidence preservation.
+:::
 
 ## Summary
 

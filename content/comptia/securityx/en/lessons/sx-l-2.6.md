@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A financial services firm operates three regional offices and supports remote staff connecting through a legacy VPN concentrator. Once authenticated to the VPN, every laptop lands on a flat corporate subnet with direct reachability to internal file shares, HR portals, and database management ports. An internal audit flags the lack of per-resource authorization and device posture validation. The security architect is tasked with drafting a Zero Trust Architecture (ZTA) blueprint grounded in NIST SP 800-207 before requesting multi-year engineering funding.
+:::
 
 ## What you need to know
 
@@ -138,22 +138,26 @@ opa eval -d treasury.rego -i request-unpatched.json "data.zta.treasury.allow"
 
 Once audit-only logs confirm that legitimate workflows succeed with zero unexpected denials, the architect moves the treasury portal to enforcement mode and retires the legacy flat VPN route to that subnet.
 
-## Common pitfalls
+:::predict A remote employee has a valid device certificate, but the device is out of compliance and the requested application contains sensitive payroll data. Should the policy engine grant access based on the certificate alone?
+No. The certificate is one input to the access decision. The policy engine should evaluate identity, device state, resource sensitivity, and current context, then instruct the policy enforcement point to deny or constrain access until required posture is restored.
+:::
 
+:::warning Common pitfalls
 - Treating Zero Trust as a single product purchase. Effective ZTA integrates identity, endpoint posture, encryption, segmentation, and telemetry across multiple systems.
 - Confusing the PEP with the PE. Putting complex trust logic inside distributed gateways without a centralized Policy Engine creates policy drift and inconsistent access decisions.
 - Allowing a failed CDM or threat feed to fail open for sensitive systems. Define explicit fail-closed versus grace-period behavior based on asset criticality.
 - Relying on network location as a primary trust attribute. An office IP address still requires authentication, encryption, and resource-level authorization.
 - Overlooking non-human identities and service-to-service traffic. APIs, batch jobs, and microservices require cryptographic identity and session policy just like human users.
 - Enabling strict enforcement before observing baseline traffic in audit mode. Premature blocking disrupts legitimate business workflows and drives pressure for permanent policy bypasses.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify and apply the seven NIST SP 800-207 tenets when evaluating legacy perimeter designs against Zero Trust requirements.
 - Distinguish the responsibilities of the Policy Engine (PE), Policy Administrator (PA), and Policy Enforcement Point (PEP).
 - Explain why separating the control plane from the data plane prevents unauthorized reachability and enables mid-session revocation.
 - Compare criteria-based versus score-based and singular versus contextual trust algorithms.
 - Select among Enhanced Identity Governance, microsegmentation, and SDP/network infrastructure deployments based on workload and user constraints.
+:::
 
 ## Summary
 

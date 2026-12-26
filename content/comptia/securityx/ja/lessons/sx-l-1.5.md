@@ -1,14 +1,42 @@
 ---
 id: sx-l-1.5
 exam: securityx
+exam_version: V5 (CAS-005), exam objectives version 3.0
+objective_ids:
+- securityx-1.5
 lang: ja
-title: "AI導入にセキュリティとプライバシー管理を設ける"
-summary: "データ規則、アクセス境界、委託先確認、人による監督、出力と連携サービスの管理を通して、承認済みのAI利用を統制します。"
+title: AI導入にセキュリティとプライバシー管理を設ける
+summary: データ規則、アクセス境界、委託先確認、人による監督、出力と連携サービスの管理を通して、承認済みのAI利用を統制します。
+origin: ai-draft
+sources:
+- url: https://www.comptia.org/en-us/certifications/securityx/
+  title: CompTIA SecurityX certification page
+  checked: 2026-12-19
+  expect:
+  - SecurityX (V5) exam objectives summary
+- url: https://www.nist.gov/itl/ai-risk-management-framework
+  title: NIST AI Risk Management Framework
+  checked: 2026-12-19
+  expect:
+  - AI Risk Management Framework
+- url: https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence
+  title: 'NIST Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile'
+  checked: 2026-12-19
+  expect:
+  - Generative Artificial Intelligence Profile
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 地域の保険会社は、生成AIアシスタントで保険金請求の記録を要約し、顧客向けの手紙案を作ろうとしています。一部のチームはすでに一般向けサービスへ機密記録を貼り付けています。生成文を職員がどう検証するか、管理者も合意していません。セキュリティアーキテクトは、顧客情報を守り、アシスタントの権限に明確な制限を設け、承認済み利用の安全な方法を職員に示す必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -86,22 +114,26 @@ AIアシスタントは、定義済みのIDと権限を持つ利用者向けサ�
 | 連携 | 責任者を定めた台帳登録済みの連携 | データアクセスが不明な未追跡のプラグイン | 承認、権限確認、ログ、削除手順 |
 | 監視 | 利用監査に必要な限定記録 | 機密入力を無期限に保持する | 目的を定めたログ、アクセス、保持期間 |
 
-## よくある誤り
+:::predict サプライヤー停止のリスクが、年次質問票に合格したことを理由に低く評価されています。しかしサービスマップでは、配車承認への経路がそのサプライヤーだけだと分かります。次の見直しではどの証拠を基準にすべきですか？
+サービス依存関係と業務影響に基づいてリスクを再評価します。質問票はサプライヤーに関する一時点の証拠であり、サービスなしで組織が業務を続けられることを示しません。停止許容時間、復旧手段、契約上の支援、説明責任者を確認し、リスクの根拠と対応判断を更新します。
+:::
 
+:::warning よくある誤り
 - 目的と権限を決めずにツールを承認すること。許可用途と判断境界を先に定義します。
 - 一般向け利用条件が機密業務データに適すると考えること。個別の法人サービスとデータ条件を確認します。
 - 利便性を理由にアシスタントへ広範なアクセスを与えること。ID、情報源、操作を承認用途に絞ります。
 - 人の確認を形式的なチェックにすること。確認者に元資料、時間、権限、却下方法を用意します。
 - プライバシー上の目的なく入力文をすべて記録すること。説明責任とインシデント対応に必要な証跡だけを残します。
 - 変更を確認せず試験運用を拡大すること。委託先、モデル、連携、手順の変更時に再評価します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - AI機能の承認用途、責任者、利用者、データ範囲、判断境界を定めます。
 - 分類、最小化、保持、承認済みサービスの選択で開示を減らします。
 - アシスタントと連携サービスに最小権限を適用します。
 - 影響の大きい操作には人の承認を求め、正式な情報源と出力を照合します。
 - 変更や誤りを監視し、管理策がリスクに合わない場合は利用を見直すか停止します。
+:::
 
 ## まとめ
 

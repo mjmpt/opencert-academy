@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional utility is replacing a customer billing application. The project already has a launch date, but its requirements say only that the service must be “secure.” Developers need to know what controls apply, operations needs a safe deployment process, and service owners need evidence before approving production use. The security architect joins the project early to turn that vague requirement into decisions the team can implement and verify.
+:::
 
 ## What you need to know
 
@@ -98,22 +98,73 @@ The exact tools may vary. The control is the approved, traceable process that li
 | SBOM | Which software components are included in this release? | Build and supplier governance | Does not show that every listed component is safe or affected |
 | Canary release | Does a limited release remain healthy before wider rollout? | Deployment | Needs monitoring, decision criteria, and rollback capability |
 
-## Common pitfalls
+:::predict A release review has a signed acceptance test and a clean static analysis summary, but the test was run against a build from two revisions earlier than the release candidate. Is the evidence enough to approve release?
+No. The evidence does not establish that the release candidate was assessed. Link the tested artifact and source revision to the candidate, review intervening changes, and rerun required checks against the correct build. The clean result may be valid for the earlier revision, but it cannot be generalized without a documented basis.
+:::
 
+```oca-lab
+{
+  "id": "sx-securityx-22-release-evidence",
+  "type": "branch",
+  "title": "Match assurance evidence to the release",
+  "start": "revision",
+  "nodes": {
+    "revision": {
+      "prompt": "The signed test and clean analysis summary cover a build two revisions behind the release candidate. What should be checked first?",
+      "choices": [
+        {
+          "label": "Approve using the earlier signed summary because it came from the same project.",
+          "verdict": "avoid",
+          "outcome": "The candidate remains untested.",
+          "explain": "A signature authenticates the earlier record only."
+        },
+        {
+          "label": "Map evidence to exact artifact and revision, inspect intervening changes, and run required checks against the candidate.",
+          "verdict": "best",
+          "outcome": "Results identify the candidate.",
+          "explain": "Intervening changes can alter the packaged build.",
+          "next": "follow"
+        }
+      ]
+    },
+    "follow": {
+      "prompt": "The candidate changes a dependency manifest but not application source. What next?",
+      "choices": [
+        {
+          "label": "Assess the dependency change under release criteria, capture candidate-specific results, and obtain the required owner decision.",
+          "verdict": "best",
+          "outcome": "The review covers the new manifest.",
+          "explain": "A dependency selection can change runtime behavior."
+        },
+        {
+          "label": "Reuse the old result because application source files did not change.",
+          "verdict": "avoid",
+          "outcome": "A dependency change escapes review.",
+          "explain": "Unchanged source can still load different libraries."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative security administration exercise. CompTIA and SecurityX are trademarks of CompTIA, Inc. OpenCert Academy is not affiliated with or endorsed by CompTIA."
+}
+```
+
+:::warning Common pitfalls
 - Writing a requirement that cannot be observed. Define a measurable result and expected evidence.
 - Treating a test tool as a complete security review. Use multiple assurance views and maintain requirements, design, and operations review.
 - Ignoring usability and accessibility. Test the control with the people who will perform the work.
 - Allowing unreviewed changes to pipeline definitions. Protect, review, and trace the delivery configuration.
 - Promoting a canary without stop criteria. Set health measures and rollback authority before release.
 - Waiting until support ends to plan replacement. Track lifecycle and dependencies while a migration is still possible.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Translate business objectives into functional and non-functional security requirements.
 - Compare assurance activities by what they examine and when they run.
 - Place reviews and tests in the development workflow with clear owners and exception handling.
 - Use branch, build, and deployment controls to preserve approval and traceability.
 - Include support, migration, and end-of-life actions in the system's security life cycle.
+:::
 
 ## Summary
 

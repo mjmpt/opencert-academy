@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics firm deploys forty new Linux application servers and refreshes two hundred field laptops in preparation for a regulatory audit. Post-deployment scans show SSH password authentication enabled, unused printing and file-sharing daemons listening on all interfaces, SELinux switched to permissive mode by an installer script, and inconsistent disk encryption across laptops. The security engineering team must define repeatable server and endpoint hardening baselines that pass the audit and resist unauthorized tampering without breaking operations.
+:::
 
 ## What you need to know
 
@@ -119,22 +119,74 @@ sudo cp /var/lib/aide/aide.db.new.gz /var/lib/aide/aide.db.gz
 
 Note that if the application requires a non-standard listening port (such as TCP 8443), the team registers that port with `semanage port` instead of disabling SELinux. Finally, they store the updated AIDE database digest off-host in the immutable logging system and schedule automated daily integrity checks linked to their change-management calendar.
 
-## Common pitfalls
+:::predict A server baseline reports a changed system binary, while the approved maintenance ticket records a signed vendor update at the same time. The service remains healthy. Should the administrator immediately restore the old file?
+First verify the installed package version, vendor signature, change record, and expected file hash for that update. A legitimate patch can explain the change, while unauthorized modification remains possible. Preserve the alert evidence and restore only if integrity checks fail or the change is not approved.
+:::
 
+```oca-lab
+{
+  "id": "sx32-integrity-baseline",
+  "type": "branch",
+  "title": "Resolve a file integrity alert",
+  "prompt": "Separate an approved package update from an unexplained integrity change using administrative evidence.",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "FIM reports a changed service binary during a maintenance window. The ticket names a vendor update, but the installed signature has not been checked. What should happen first?",
+      "choices": [
+        {
+          "label": "Restore the prior binary immediately without preserving the alert details.",
+          "verdict": "avoid",
+          "outcome": "Control gap remains",
+          "explain": "This can undo an approved update and discards useful evidence."
+        },
+        {
+          "label": "Preserve the alert, verify package version and signature, and compare the file with the approved update record.",
+          "verdict": "best",
+          "outcome": "Controlled evidence-based decision",
+          "explain": "Correlating integrity, provenance, and change evidence distinguishes expected maintenance from an unexplained change.",
+          "next": "release"
+        }
+      ]
+    },
+    "release": {
+      "prompt": "The signature and version match the approved package, but the baseline still reflects the old version. What is the appropriate closeout?",
+      "choices": [
+        {
+          "label": "Disable file integrity monitoring on the server to prevent repeat alerts.",
+          "verdict": "avoid",
+          "outcome": "Control gap remains",
+          "explain": "Disabling monitoring removes visibility and does not correct the stale baseline."
+        },
+        {
+          "label": "Update the approved baseline after recording the package evidence and owner review.",
+          "verdict": "best",
+          "outcome": "Controlled evidence-based decision",
+          "explain": "The baseline should reflect the verified authorized state and retain an auditable reason."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative defensive administration exercise. CompTIA and SecurityX are trademarks of CompTIA, Inc. OpenCert Academy is not affiliated with or endorsed by CompTIA."
+}
+```
+
+:::warning Common pitfalls
 - Setting SELinux to `disabled` or leaving it `permissive` permanently when an application hits a denial. Diagnose the denied context with audit logs and create the narrowest policy or label fix.
 - Applying hardening benchmarks blindly to production without staging tests. Aggressive ciphers, audit rules, or account-lockout thresholds can interrupt critical applications.
 - Treating disk encryption as complete protection while a user is logged in. Full-disk encryption stops offline disk theft; MAC, least privilege, and runtime controls protect live sessions.
 - Leaving standard workstation users in local administrator or passwordless `sudo` groups. Broad local rights undermine baselines, disable security agents, and speed up configuration drift.
 - Storing FIM baselines solely on the monitored host. An administrator or compromised service with root access can modify both the system files and the local reference database.
 - Hardening once at build time without continuous drift detection. Manual emergency edits quickly erode baseline compliance between audits.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Apply surface reduction and configuration baselines (CIS Benchmarks, STIGs, NIST SP 800-123) tailored to server and endpoint roles.
 - Differentiate DAC from MAC and choose or troubleshoot SELinux (label-based) and AppArmor (path-based) confinement.
 - Combine disk encryption, Secure Boot, TPM attestation, least-privilege local accounts, and OS memory protections on endpoints.
 - Design File Integrity Monitoring workflows that protect baselines off-host and correlate alerts with authorized change windows.
 - Operationalize hardening as code with automated drift monitoring and documented, time-bound exceptions.
+:::
 
 ## Summary
 

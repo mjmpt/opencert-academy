@@ -1,14 +1,47 @@
 ---
 id: sx-l-3.1
 exam: securityx
+exam_version: V5 (CAS-005), exam objectives version 3.0
+objective_ids:
+- securityx-3.1
 lang: ja
-title: "エンタープライズのフェデレーション、SAML、OIDC、Kerberos、MFAのトラブルシューティング"
-summary: "SAML 2.0アサーション、OpenID Connectフロー、Kerberosチケット、多要素認証システムにわたる認証障害を診断します。"
+title: エンタープライズのフェデレーション、SAML、OIDC、Kerberos、MFAのトラブルシューティング
+summary: SAML 2.0アサーション、OpenID Connectフロー、Kerberosチケット、多要素認証システムにわたる認証障害を診断します。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/63/4/final
+  title: NIST SP 800-63-4, Digital Identity Guidelines
+  checked: 2026-12-22
+  expect:
+  - Digital Identity Guidelines
+- url: https://www.rfc-editor.org/rfc/rfc4120.html
+  title: RFC 4120, The Kerberos Network Authentication Service (V5)
+  checked: 2026-12-22
+  expect:
+  - Kerberos
+- url: https://www.rfc-editor.org/rfc/rfc7522.html
+  title: RFC 7522, Security Assertion Markup Language (SAML) 2.0 Profile for OAuth 2.0
+  checked: 2026-12-22
+  expect:
+  - Security Assertion Markup Language
+- url: https://learn.microsoft.com/en-us/entra/identity-platform/v2-protocols-oidc
+  title: Microsoft Learn, OpenID Connect on the Microsoft identity platform
+  checked: 2026-12-22
+  expect:
+  - OpenID Connect
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 週末の証明書ローテーションとIdPポリシー更新の後、月曜日の朝に3件の緊急チケットが起票されました。財務アナリストがSAML SSOでSaaS経費ツールへサインインできません。開発者はOpenID Connect（OIDC）による社内Webポータルへのサインイン時にリダイレクトエラーを受け取ります。支社のWindowsドメインユーザーはKerberos経由で社内ファイル共有へアクセスできませんが、ローカルアカウントでは動作します。IAMエンジニアは、アクセス復旧のためにセキュリティ統制を無効化するのではなく、各プロトコル障害を体系的に切り分ける必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -107,22 +140,26 @@ JWKSには日曜日のローテーションで生成された新しい `kid` が
 
 3つ目に、財務SaaSツールのSAMLメタデータXMLをIdP側と比較したところ、SaaSテナントが古いトークン署名証明書のサムプリントを保持していることが分かります。古い証明書と並べて新しいIdP証明書をアップロードする（段階的ロールオーバー）ことで、署名検証を無効化せずに財務チームのSSOが復旧します。
 
-## よくある誤り
+:::predict フェデレーションのトレースでは、SAML応答を10:14:08 UTCに受信していますが、アサーションの有効期限は10:14:00 UTCです。DNSとアプリケーションのヘルスチェックは正常で、ユーザーはほかのサービスにはサインインできます。最も可能性の高い原因は何ですか？
+サービスプロバイダーが評価した時点でアサーションが期限切れです。時刻のずれ、または誤った有効期間が最も考えられます。署名証明書を変更したりMFAを無効にしたりする前に、IDプロバイダーとサービスプロバイダーの時刻、アサーションのタイムスタンプ、許容される時刻差を確認します。
+:::
 
+:::warning よくある誤り
 - 迅速に切り分けるためにSAML署名検証、OIDC発行者チェック、MFAポリシーを無効化すること。原因調査のために本番の検証を弱めてはいけません。
 - 依存パーティ全体で新旧両証明書を事前配置する代わりに、IdP署名証明書を即時一括切り替えすること。
 - リモート支社でのNTP時刻ずれを見落とすこと。数分のクロックスキューでKerberos、TOTP、短い有効期間のSAML/JWTが同時に停止します。
 - サービスを別アカウントへ移行する際に重複SPNを登録し、Kerberosのサイレント失敗や不要なNTLMフォールバックを招くこと。
 - ディスカバリエンドポイントから有効期限付きキャッシュで鍵を動的取得せず、静的なJWKSファイルをアプリケーション内にハードコードすること。
 - トラブルシューティング中にシークレット、リフレッシュトークン、完全なSAMLアサーションを安全でないチケット管理システムや公開オンラインデコーダーへ渡すこと。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 署名証明書ローテーション、ACS URL、`Audience` 制限、クロックスキュー、`NameID` クレームに関するSAML障害を診断します。
 - `redirect_uri`、PKCE、`state`/`nonce`、`iss`/`aud`、古いJWKSキャッシュに起因するOIDC/OAuth障害を切り分けます。
 - クロックスキュー、SPN欠落や重複、DNS正規化、暗号化方式不一致によるKerberos障害を解消します。
 - TOTP、プッシュ通知、FIDO2/WebAuthnの依存パーティ制約にわたるMFA障害モードを区別します。
 - 統制をバイパスせずに暗号検証を維持し、ログやチケット内の機密トークンを保護する安全なトラブルシューティング手順を適用します。
+:::
 
 ## まとめ
 

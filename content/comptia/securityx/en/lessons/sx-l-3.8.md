@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An e-commerce logistics platform stores shipping manifests, customer invoices, and driver telemetry across object storage, managed relational databases, and distributed Kubernetes microservices. During a recent architecture review, engineers discovered legacy CBC-mode file encryption without integrity checks, internal microservices speaking plaintext HTTP inside the cluster, and a single static AES key stored in application environment variables encrypting 40 TB of object data. You must redesign transport protection, select authenticated encryption modes, and implement a scalable envelope encryption hierarchy.
+:::
 
 ## What you need to know
 
@@ -132,22 +132,73 @@ During envelope encryption rollouts, teams verify three operational safeguards:
 2. Require exact `encryption_context_aad` matching on KMS decrypt calls so ciphertext cannot be replayed across customer tenants.
 3. Audit TLS termination points end to end (re-encrypting between load balancers and backend pods via mTLS) so unencrypted internal segments never expose sensitive payloads.
 
-## Common pitfalls
+:::predict The platform has unauthenticated CBC files, plaintext internal HTTP, and one static key for 40 TB. What change should the team make?
+Use an authenticated encryption mode for stored data, mTLS for service links, and envelope encryption with per-data DEKs wrapped by a managed KEK.
+:::
 
+```oca-lab
+{
+  "id": "sx-l-3-8-branch",
+  "type": "branch",
+  "title": "Replace shared data encryption keys",
+  "prompt": "Choose a safe administrative action from the supplied evidence.",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "A storage review finds one static key in application environment variables and legacy CBC ciphertext without an integrity check. Which action should the team take first?",
+      "choices": [
+        {
+          "label": "Keep the same key and switch files to a new mode in place without validating recovery.",
+          "verdict": "avoid",
+          "outcome": "The only copy may become unreadable.",
+          "explain": "An in-place rewrite leaves no verified fallback if conversion fails."
+        },
+        {
+          "label": "Move key wrapping to the approved KMS and plan authenticated re-encryption with staged verification and rollback.",
+          "verdict": "best",
+          "next": "verify",
+          "outcome": "Key handling moves out of the application environment.",
+          "explain": "Managed wrapping limits direct exposure of long-lived keys."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "Key management is ready. How should the team validate migration?",
+      "choices": [
+        {
+          "label": "Convert all objects at once and delete the old copies immediately.",
+          "verdict": "avoid",
+          "outcome": "A conversion fault could leave no verified recovery copy.",
+          "explain": "Staged conversion and restore checks protect data availability during migration."
+        },
+        {
+          "label": "Pilot a representative dataset, verify authenticated decrypt and restore behavior, then schedule measured rollout.",
+          "verdict": "best",
+          "outcome": "The team validates correctness and recovery before expanding conversion.",
+          "explain": "A representative pilot provides evidence that data and recovery procedures remain usable."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Using ECB mode or unauthenticated CBC mode for new application encryption. Always select AEAD constructions such as AES-256-GCM or ChaCha20-Poly1305.
 - Reusing a nonce/IV with the same AES-GCM key. Nonce reuse breaks both confidentiality and integrity tag guarantees.
 - Assuming database TDE or volume encryption prevents unauthorized `SELECT` queries by compromised application accounts or DBAs. Add field-level encryption and strict least privilege for high-impact attributes.
 - Encrypting large files directly through a KMS API call instead of using envelope encryption. Generate local DEKs and send only the wrapped DEK to KMS.
 - Leaving TLS 1.3 `0-RTT` early data enabled for state-changing API endpoints. Early data lacks full replay protection unless explicitly mitigated at the application layer.
 - Terminating TLS at an edge load balancer and sending plaintext HTTP across shared internal VPC or cluster subnets. Enforce end-to-end encryption using mTLS between internal services.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select appropriate encryption modes (AES-GCM, ChaCha20-Poly1305, AES-XTS) and explain why ECB and unauthenticated CBC are unsafe.
 - Explain TLS 1.3 security improvements (mandatory ephemeral PFS, removal of legacy ciphers, 1-RTT speed, and 0-RTT replay caveats) alongside mTLS, IPsec, and MACsec.
 - Distinguish volume encryption, database TDE, and application field-level encryption by the threat boundary each addresses.
 - Diagram envelope encryption (DEK encrypting bulk data, KEK inside KMS/HSM wrapping the DEK, AAD binding ciphertext to context).
 - Explain why nonce uniqueness and end-to-end TLS termination policies matter operationally.
+:::
 
 ## Summary
 

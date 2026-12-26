@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An enterprise banking group operates a single online root certificate authority (CA) that directly signs TLS server certificates, VPN user certificates, and internal code-signing binaries. Twice in the past year, expired certificates caused customer-facing API outages, and a recent audit criticized the lack of separation between CA governance and day-to-day operations. You must redesign the organization's PKI into a tiered hierarchy with an offline root, define strict certificate profiles and revocation workflows, and introduce automated certificate lifecycle management.
+:::
 
 ## What you need to know
 
@@ -112,22 +112,73 @@ When deploying the new tiered hierarchy, execute the transition in controlled ph
 4. Onboard external and internal services onto automated ACME renewal with monitoring alerts triggering at 30 percent remaining lifetime.
 5. Rehearse a simulated issuing-CA key compromise drill in staging to verify revocation publishing, rapid re-issuance, and trust-store rollback.
 
-## Common pitfalls
+:::predict One online root CA signs TLS, VPN, and code-signing certificates, and expired certificates caused API outages. What architecture change addresses both findings?
+Keep a protected offline root and create purpose-separated issuing CAs with strict profiles, then automate renewal and monitor certificate expiry.
+:::
 
+```oca-lab
+{
+  "id": "sx-l-3-7-branch",
+  "type": "branch",
+  "title": "Restore certificate service resilience",
+  "prompt": "Choose a safe administrative action from the supplied evidence.",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "An issuing CA certificate expires in 20 days. The inventory shows three services without automated renewal, and the OCSP responder has no tested standby. Which action should the team take first?",
+      "choices": [
+        {
+          "label": "Enroll the services in monitored renewal and test responder failover before changing revocation enforcement.",
+          "verdict": "best",
+          "next": "verify",
+          "outcome": "The team can detect missed renewals and test continuity.",
+          "explain": "Issuer expiry and responder failure pose separate risks."
+        },
+        {
+          "label": "Enable hard-fail validation immediately on every client.",
+          "verdict": "avoid",
+          "outcome": "A responder outage may block every client.",
+          "explain": "No alternate response path has been tested."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "Renewal and failover tests pass. How should the new profile be introduced?",
+      "choices": [
+        {
+          "label": "Move every service to the new profile in one change window.",
+          "verdict": "avoid",
+          "outcome": "A profile or chain issue could affect the entire service fleet at once.",
+          "explain": "A staged cohort provides operational evidence before broader migration."
+        },
+        {
+          "label": "Stage the purpose-specific issuing CA profile and migrate a small service cohort with expiry and chain checks.",
+          "verdict": "best",
+          "outcome": "A pilot validates the profile and renewal path before wider migration.",
+          "explain": "A staged cohort catches profile or trust-chain issues while limiting impact."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Running a root CA online to simplify certificate issuance. A single compromise forces an organization-wide root replacement; keep the root strictly offline behind HSM quorum controls.
 - Issuing multi-purpose certificates combining server authentication, client authentication, and code signing. Enforce minimal Key Usage and EKU extensions per dedicated template.
 - Relying on spreadsheets or personal inbox reminders to track expiration dates. Automate discovery and renewal with ACME or CLM tooling and alert on failed renewal attempts before expiration.
 - Leaving DNS names out of the SAN extension and expecting legacy Common Name fields to pass modern TLS clients. Populate SANs explicitly on every server certificate.
 - Turning on OCSP Must-Staple or hard-fail validation without verifying redundant responder availability and caching behavior. Unplanned responder outages will lock out legitimate clients.
 - Publishing unmonitored public domains without CAA records or Certificate Transparency alerting. Proactive monitoring spots unauthorized issuance before impersonation attacks escalate.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Design offline root and purpose-separated issuing CA hierarchies, referencing CP and CPS governance documents.
 - Interpret X.509 extensions (SAN, Basic Constraints, path length, Key Usage, EKU, Name Constraints, CDP, AIA) during validation and troubleshooting.
 - Compare CRL, delta CRL, direct OCSP, OCSP stapling, Must-Staple, and soft-fail versus hard-fail behaviors.
 - Explain how ACME automation, short-lived certificates, CAA records, and Certificate Transparency reduce outage and rogue-issuance risks.
 - Plan safe decommissioning, revocation, and recovery exercises for compromised issuing CAs.
+:::
 
 ## Summary
 

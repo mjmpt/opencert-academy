@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A global logistics company operates regional data centers, two public cloud platforms, and several acquired branch offices. During a quarterly readiness exercise, the security operations team tried to reconstruct a suspicious service account sign-in across firewall, identity, and Linux server records. Timestamps differed by up to six minutes between regions, two high-volume proxies overwhelmed the central collector and caused silent drops, and an acquired subsidiary stored raw logs locally with local root write permissions. You must redesign the enterprise telemetry pipeline so analysts receive normalized, time-synchronized, tamper-evident records within predictable storage and ingestion budgets.
+:::
 
 ## What you need to know
 
@@ -157,22 +157,26 @@ openssl dgst -sha256 -sign /etc/log-signing/manifest-key.pem \
 
 Finally, the operations team configures a collector monitoring rule that compares rolling ingestion rates against a 14-day baseline and pages the on-call engineer if any tier-one log source drops below 50 percent of expected volume for more than ten minutes.
 
-## Common pitfalls
+:::predict A regional collector reports normal CPU, but its queue depth rose from 2,000 to 180,000 events while the SIEM indexer was paused for maintenance; the archive received the hourly batch. Is this evidence that collection is healthy?
+No. The archive confirms that one route worked, but the growing queue and paused indexer show that searchable SIEM delivery is delayed. Compare source event time with ingestion time, check disk-buffer capacity and retry counters, and communicate the coverage gap to analysts. Preserve the queued data and restore downstream processing before declaring the pipeline healthy. A normal CPU reading says little about delivery completeness.
+:::
 
+:::warning Common pitfalls
 - Forwarding raw logs directly to the SIEM with no intermediate buffering tier, causing silent event loss during network blips or indexer upgrades. Deploy disk-backed queues or message brokers between collection and storage.
 - Relying on local system time zones or unsynchronized clocks, which corrupts cross-system timelines during incident reconstruction. Enforce authenticated NTP and store UTC timestamps alongside ingestion times.
 - Using unencrypted UDP syslog across shared networks, exposing records to loss, truncation, and injection. Require TLS with mutual certificate validation for transport.
 - Filtering out failed parsing events silently instead of routing them to a dead-letter queue. Silent drops hide vendor schema changes after firmware or cloud updates.
 - Granting system administrators delete permissions on centralized log stores or archive buckets. Separate infrastructure administration from security log custody and enable immutable retention locks.
 - Monitoring only pipeline errors while ignoring missing data. Always alert on silent or abnormally quiet critical log sources.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Design resilient, multi-stage telemetry pipelines that decouple log producers from storage with buffering, transformation, enrichment, and routing.
 - Explain why NTP synchronization, UTC timestamps, and structured formats such as RFC 5424 enable reliable event correlation across regions.
 - Select appropriate hot, warm, and cold retention tiers to balance query speed, compliance mandates, legal holds, and storage cost.
 - Apply separation of duties, TLS transport security, WORM immutability, and cryptographic hashing to preserve log integrity and availability.
 - Recognize telemetry health monitoring needs, including ingestion lag, dead-letter handling, and alerting on unexpected drops in source volume.
+:::
 
 ## Summary
 
