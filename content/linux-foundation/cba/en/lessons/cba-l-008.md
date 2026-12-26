@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A university IT group is preparing a Backstage upgrade in a scheduled change window. A clean workstation fails during dependency installation, while a developer laptop succeeds using a warm cache. The team must identify whether the issue is the package manager version, registry access, workspace state, or an incompatible package before changing production code.
+:::
 
 ## What you need to know
 
@@ -97,22 +97,78 @@ Package installation and Backstage CLI operations are separate layers. The CLI p
 | Workspace package cannot be found | Directory or workspace metadata | Return to the documented root and inspect workspace configuration |
 | Install succeeds, compilation fails | Source or type compatibility | Run the repository's compiler and review the reported source errors |
 
-## Common pitfalls
+### Worked case: an install that fails only in CI
 
+A pull request adds a Backstage package. The developer reports that `yarn install` succeeds locally, while the CI job stops during `yarn install --immutable`. The evidence is specific: CI prints that the lockfile would have been modified, and the branch contains a package manifest change with no matching lockfile update. A teammate suggests that the registry is down because the failure happens during dependency installation. That explanation does not fit the message. A registry outage would more likely appear as a request timeout, name resolution failure, or unavailable package response. Another suggestion is to delete the lockfile and regenerate it in CI. That would hide the review gap and make the job resolve a new graph rather than verify the committed one.
+
+The resolution is to reproduce from the repository root using the same immutable install mode, inspect the package manifest and lockfile diff, and regenerate the lockfile with the project’s documented package manager and toolchain. Review the resulting dependency changes, commit the lockfile with the manifest, then rerun the immutable install. If the install still fails, classify the new output before changing anything else. A version mismatch points toward the documented runtime or package-manager setup. A network error points toward registry reachability. A workspace resolution error points toward package boundaries or the command’s working directory. The useful evidence is the first specific error and the exact command, not the broad label “dependency problem.”
+
+:::predict Which evidence should the operator check first when immutable installation fails only in CI?
+Compare the manifest and lockfile changes, then classify the exact install error. A lockfile-change message points to an uncommitted dependency resolution; a timeout points to registry access.
+:::
+
+```oca-lab
+{
+  "id": "cba-l-008-dependency-triage",
+  "type": "branch",
+  "title": "Triage an immutable install failure",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "CI fails during yarn install --immutable. Which evidence should you inspect first? Evidence: The log says the lockfile would change. The pull request changed a package manifest but not the lockfile.",
+      "choices": [
+        {
+          "label": "Review the manifest and lockfile together, regenerate the lockfile with the project toolchain, and rerun immutable install.",
+          "outcome": "The manifest and lockfile now agree.",
+          "verdict": "best",
+          "explain": "The exact error and changed files identify a lockfile consistency issue. Immutable mode is meant to reject an unresolved manifest and lockfile difference.",
+          "next": "verify"
+        },
+        {
+          "label": "Delete the lockfile and let CI resolve an unreviewed graph.",
+          "outcome": "The build no longer has a reviewed dependency graph.",
+          "verdict": "avoid",
+          "explain": "Deleting the lockfile changes unrelated resolutions and removes the comparison baseline."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "The clean installation succeeds locally. What should the reviewer require before merging?",
+      "choices": [
+        {
+          "label": "Commit only the manifest because the developer install passed.",
+          "outcome": "CI still lacks the updated lockfile.",
+          "explain": "Local success depended on a file excluded from the proposed change.",
+          "verdict": "avoid"
+        },
+        {
+          "label": "Review the dependency diff and run the same immutable install in clean CI.",
+          "outcome": "CI verifies the committed graph.",
+          "explain": "The clean checkout tests whether all required files are included in the change.",
+          "verdict": "best"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Deleting the lockfile first.** This hides the original issue and can change many package versions. Preserve it until evidence points to a lockfile defect.
 - **Using force flags as a repair.** Overrides may hide incompatibility. Check documented package compatibility and team policy.
 - **Leaking registry credentials.** Logs and shell history can persist. Use approved secret storage and redact diagnostic output.
 - **Assuming the cache proves availability.** Cached packages do not establish that a clean CI environment can retrieve them.
 - **Changing tooling and dependencies together.** Separate the changes so each result can be reviewed and reproduced.
 - **Calling an install successful validation.** Run the project's type checking and tests after installation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Use error characteristics to distinguish local tooling, network access, package resolution, and workspace configuration.
 - Preserve the lockfile while diagnosing an install failure.
 - Avoid force options that bypass compatibility checks unless project policy supports them.
 - Protect registry credentials while collecting useful evidence.
 - Treat installation, compilation, and application testing as separate validation steps.
+:::
 
 ## Summary
 

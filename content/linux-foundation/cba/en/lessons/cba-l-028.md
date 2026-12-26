@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A developer portal team is adding a compact “recent deployments” panel to a service page. The first prototype uses fixed pixel margins, hard-coded colors, and plain text elements. It looks acceptable in one theme but clashes with the portal's dark palette and leaves the content cramped on smaller screens. The engineer needs to use the Material UI components already present in the Backstage app and preserve theme behavior.
+:::
 
 ## What you need to know
 
@@ -114,20 +114,24 @@ The engineer runs the app and checks the panel with both light and dark themes. 
 
 If the team later decides all cards should have a different border, it should evaluate a shared theme or component override. A one-off CSS selector on this panel would not be a reliable way to establish global behavior. Conversely, changing the global theme to fix one panel could affect many routes. The scope of the design decision should determine the layer that owns it.
 
-## Common pitfalls
+:::predict A deployment card is readable in light mode but its hard-coded gray labels disappear in dark mode. The panel uses Material UI components. What should be checked before adding a global color override?
+Check the active theme palette roles and the component APIs already used by the panel. A theme-aware text color may solve the local contrast issue. A global override has wider scope and should be considered only if the same design defect is shared across components.
+:::
 
+:::warning Common pitfalls
 - **Hard-coding color and spacing values.** Use palette and spacing values where possible so the component follows the active theme.
 - **Assuming all Backstage components use MUI.** Check whether the specific component belongs to Material UI or Backstage UI before styling it.
 - **Using plain text for every visual role.** Use theme aware typography and semantic heading levels for titles and labels.
 - **Adding global overrides for one panel.** Keep a local requirement local unless the design decision is intentionally application wide.
 - **Testing only short data in one theme.** Check long values, narrow layouts, light and dark themes, and the reading order.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select Material UI layout components for page structure and grouping.
 - Explain how theme values affect spacing, palette, and typography.
 - Distinguish a local component style from a shared theme override.
 - Recognize that Backstage UI and Material UI can coexist and require their own styling approaches.
+:::
 
 ## Summary
 

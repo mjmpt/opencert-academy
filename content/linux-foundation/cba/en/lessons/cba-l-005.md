@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional utility adds a frontend plugin and a backend integration to its Backstage portal. The pull request passes the editor's incremental type check, but CI later reports a type error in a package that the developer did not open. The release manager needs to know which checks validate types, which commands compile packages, and which step creates deployable bundles.
+:::
 
 ## What you need to know
 
@@ -104,21 +104,71 @@ Use the failure stage to select the next evidence. A compiler diagnostic points 
 
 When CI and a local run disagree, compare tool versions, lockfile state, command arguments, and working directory. Reproduce from a clean dependency install when the failure may depend on stale generated files. Avoid deleting caches as the first response: first capture the error and determine whether the cache is actually involved. A clean run is useful evidence, but it does not replace understanding why the original run differed.
 
-## Common pitfalls
+:::predict The pull request adds a frontend import and changes the shared package manifest, but CI reports an unresolved module only in the backend build. What should the reviewer compare before editing dependency versions?
+Check which package imports the module, where the dependency is declared, and which build stage failed. A dependency available to the frontend is not automatically declared for backend use. Confirm the intended package boundary and existing workspace conventions before changing versions.
+:::
 
+```oca-lab
+{
+  "id": "cba-005-package-build-triage",
+  "type": "branch",
+  "start": "failure",
+  "nodes": {
+    "failure": {
+      "prompt": "Ticket: full type checking passes. The backend package build fails with an unresolved import introduced by a plugin change. Which evidence comes first?",
+      "choices": [
+        {
+          "label": "Change the TypeScript interface to make the import optional",
+          "outcome": "Unrelated contract edited",
+          "verdict": "avoid",
+          "explain": "The failure is module resolution after a passing type check. An interface change does not establish that the module is available."
+        },
+        {
+          "label": "Inspect the importing package manifest and the exact module resolution error",
+          "next": "scope",
+          "outcome": "Package boundary identified",
+          "verdict": "best",
+          "explain": "This tests whether the importing package declares the dependency and keeps the repair aligned with the failing build scope."
+        }
+      ]
+    },
+    "scope": {
+      "prompt": "The frontend manifest declares the module, but the backend package imports it and has no corresponding dependency declaration. What is the targeted next action?",
+      "choices": [
+        {
+          "label": "Declare the needed dependency in the importing backend package using the repository's existing convention, then rebuild it",
+          "outcome": "Backend dependency scope corrected",
+          "verdict": "best",
+          "explain": "The evidence identifies a package ownership mismatch. Rebuilding the failed package checks the specific repair."
+        },
+        {
+          "label": "Run only the frontend build again and mark the pull request ready",
+          "outcome": "Backend failure remains unverified",
+          "verdict": "avoid",
+          "explain": "The frontend is not the failing package. Its success cannot verify the backend import."
+        }
+      ]
+    }
+  },
+  "title": "Isolate a package build failure"
+}
+```
+
+:::warning Common pitfalls
 - **Treating a green build as a full type check.** Run the project's complete TypeScript command when that is the required CI check.
 - **Assuming `repo build` includes every app bundle.** Check the documented default and whether `--all` is used.
 - **Confusing checking with transformation.** Type correctness does not prove package output or bundling succeeds.
 - **Running only a package-local check after a shared type change.** Include dependents or the full repository check.
 - **Using a broad cast to hide a compiler error.** Trace the value to its source and correct the declared contract.
 - **Reporting “compile failed” without a stage.** Record the command, package, compiler message, and CI job.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish TypeScript type checking from package building and runtime bundling.
 - Explain why the Backstage CLI uses package roles to guide build behavior.
 - Identify when `repo build --all` is needed to include frontend and backend bundles.
 - Explain why a complete CI type check may catch errors missed by an incremental local run.
+:::
 
 ## Summary
 

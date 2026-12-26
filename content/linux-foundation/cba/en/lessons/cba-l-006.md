@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare network's Backstage team updates a shared TypeScript interface used by its catalog plugin and service ownership page. Local checks pass, but the pull request's full check finds an incompatible property in a downstream package. The change owner must locate the broken contract, correct it without concealing the type error, and show that the full affected build is healthy.
+:::
 
 ## What you need to know
 
@@ -113,21 +113,25 @@ If the compiler reports the issue only in CI, compare the CI command with the lo
 
 When you finish, attach the diagnostic, the command used, and the affected package to the change record. State whether the full type check and build passed. If you did not run a broader build, identify the verified scope. This lets a reviewer assess evidence without inferring that one green command covered the entire application.
 
-## Common pitfalls
+:::predict The same revision installs cleanly on one workstation but fails during dependency resolution on another. What should be compared before changing the lockfile?
+Compare the package manager version, repository revision, install command, working directory, and exact registry or network error. A resolution failure is not yet evidence that the lockfile is wrong. Keep the existing graph fixed while testing access and tool alignment so the second attempt remains comparable.
+:::
 
+:::warning Common pitfalls
 - **Fixing a diagnostic at the wrong layer.** Trace the type from its source to the consumer before editing a declaration.
 - **Silencing errors with `any`.** Use a valid contract, guard, or explicit handling for missing data.
 - **Comparing different compiler commands.** Run the same full CI command before concluding that results disagree.
 - **Assuming a package check covers dependents.** Shared types require checks across their consumers.
 - **Treating a build as a substitute for tests.** Build success and behavioral correctness are different evidence.
 - **Reporting success without scope.** Name the command and packages that were actually checked.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Interpret TypeScript diagnostics as disagreements between values and declared contracts.
 - Describe the purpose of incremental local checking and the stricter full CI check.
 - Choose between package-level and repository-level validation based on change scope.
 - Distinguish a type-check failure from a package build or bundle failure.
+:::
 
 ## Summary
 

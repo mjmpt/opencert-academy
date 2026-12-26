@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company’s engineering portal has separate teams for the catalog, search, and release tooling. The search team wants its results to link to catalog entities, while the release team wants a card on each component page. A rushed proposal has both teams importing private implementation files from another plugin. The platform owner needs a safer way to explain composition, extension, and plugin boundaries before accepting the change.
+:::
 
 ## What you need to know
 
@@ -98,21 +98,31 @@ A staged rollout uses a feature flag to expose the card to a pilot group. The te
 
 The search team applies the same public-interface rule. It declares an outgoing route and lets the app bind that route to the catalog feature. If the catalog is not installed, the app can omit the binding or provide a deliberate alternative. This is safer than making search construct a catalog URL from an assumed path. The result is a portal whose plugins can evolve independently while the app remains responsible for bringing them together.
 
-## Common pitfalls
+### Worked case: a plugin route collision after an upgrade
 
+A team adds a plugin page to an app that already has a route at the same path. After the change, users reach the older page and cannot find the new feature. The initial report says the plugin is broken. Evidence shows the plugin package is installed, its extension appears in the app composition, and its route component loads when opened through a temporary unique path. That makes a missing package or backend outage less likely. The competing explanation is that the app’s route composition points the public path at the other extension.
+
+The team reviews the route definitions and the extension composition rather than editing plugin internals. It confirms that two app-level route choices claim the same user-facing path. The app owner selects a distinct route, updates navigation references, and tests both destinations. The plugin remains responsible for its feature, while the app remains responsible for composing the user experience. This avoids forking a plugin to solve an app composition problem. If the route had rendered but its data call failed, the investigation would move to the plugin API and backend dependency. If the extension were absent from the composition, the team would inspect the app’s registration and package version. The diagnosis follows the observed boundary and keeps customization in the layer that owns the decision.
+
+:::predict A plugin works at a temporary path but not at the expected path. What should the app owner inspect?
+Inspect app route and extension composition for a collision. The plugin loading at another path is evidence against a missing package.
+:::
+
+:::warning Common pitfalls
 - **Importing another plugin’s private files.** Use its documented library, utility API, route, or extension point.
 - **Assuming installation guarantees visibility.** Check that the app composes the plugin’s extensions and meets their conditions.
 - **Hard-coding another plugin’s URL.** Declare a route relationship and let the app bind it.
 - **Using a frontend feature flag as access control.** Protect sensitive backend actions with appropriate authorization.
 - **Treating a blank card as a composition defect.** Follow the route and API request before changing the extension tree.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how plugins contribute extensions to an app.
 - Distinguish a plugin from an extension and an override.
 - Recognize route bindings and public APIs as collaboration boundaries.
 - Explain why backend modules use the owning plugin’s extension points.
 - Diagnose whether a missing feature is a composition or runtime problem.
+:::
 
 ## Summary
 

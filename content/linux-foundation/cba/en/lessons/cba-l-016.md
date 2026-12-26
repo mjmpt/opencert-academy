@@ -39,9 +39,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company has a working Backstage instance in a developer namespace, and a release ticket requests a production deployment before a quarterly service launch. The image builds on a laptop, but production uses a different Node.js base image, an identity provider, and PostgreSQL managed by another team. The release manager needs a reproducible build and a promotion checklist that catches environment gaps before the production change window.
+:::
 
 ## What you need to know
 
@@ -95,22 +95,36 @@ A common release failure occurs when the image starts but cannot reach PostgreSQ
 
 Another failure occurs when the application is reachable but users receive an authentication error. Compare the configured public URL, identity provider callback, and runtime configuration with the actual production hostname. A staging callback should not be assumed to work in production. Keep environment differences in reviewed configuration and deployment inputs, rather than rebuilding an otherwise identical app with manual edits in the production cluster.
 
-## Common pitfalls
+### Worked release review: one image behaves differently in staging
 
+A release ticket proposes promoting image `portal:2026.12.4` from staging to production. Staging starts successfully with a test identity provider. In production, the container starts and then authentication fails. One engineer suspects that the image was built incorrectly. Another proposes rebuilding it with production credentials included so the environments behave identically. The release record shows that both environments use the same image digest, and the production logs identify the default Guest provider as active. The image itself is therefore not the leading explanation. Runtime configuration and authentication setup differ by environment.
+
+The release owner checks the build artifact, source revision, and backend build output, then compares only the non-secret configuration keys across staging and production. They confirm that the production deployment omitted the intended auth configuration. Credentials remain external and are supplied through the approved runtime mechanism. The team corrects the environment configuration, deploys the same reviewed image digest again, and tests sign-in using an approved production test account. The change record tracks the configuration revision and test result, not credential contents.
+
+This resolution preserves the image as a repeatable artifact. Rebuilding separately for production would make it harder to determine whether a code or configuration change fixed the issue. Embedding credentials would expose them to anyone able to inspect or redistribute the image. A staging success is useful evidence about the artifact, but it cannot prove that production-specific identity settings, database connectivity, or external endpoints are correct. Promotion needs both artifact identity and environment checks.
+
+A useful release checklist names the artifact digest, source revision, build result, configuration source, database prerequisite, authentication provider, and rollback target. The operator should be able to explain what changed between environments without treating every difference as a code change. If a failure starts after promotion, preserve the failed revision and logs long enough to compare the actual runtime settings. Do not silently rebuild under the same mutable tag and call that a rollback.
+
+:::predict Staging and production run the same image digest, but only production reports that the Guest provider is active. What should the release owner compare first?
+Compare the effective non-secret authentication configuration and how production receives it. The shared digest makes a build difference less likely, while the log identifies a runtime provider. Correct the managed environment configuration, retain credentials outside the image, and verify sign-in after promotion.
+:::
+
+:::warning Common pitfalls
 - **Building with a different Node version from the image base.** Align build and runtime versions to avoid native module failures.
 - **Deploying the default Guest provider.** Configure an authentication integration intended for the deployment.
 - **Promoting an image without a reachable PostgreSQL service.** Confirm connectivity and credentials from the production runtime.
 - **Putting credentials in source or image layers.** Deliver secrets at runtime using the approved mechanism.
 - **Assuming config schema validation proves operational correctness.** Also verify URL, identity, network, and access settings.
 - **Using untracked manual edits in the production cluster.** Promote a recorded image and configuration revision through the normal delivery process.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the build, registry, and cluster deployment stages in a production release.
 - Explain why the Node version used for the build should match the Docker base image.
 - Recognize authentication and PostgreSQL as prerequisites for a containerized Backstage app.
 - Describe environment-specific configuration loading and schema validation.
 - Distinguish configuration validation from an end-to-end production acceptance check.
+:::
 
 ## Summary
 

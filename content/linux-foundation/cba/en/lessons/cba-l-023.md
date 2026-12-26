@@ -31,9 +31,9 @@ status: draft
 exam_version: Current public CBA curriculum, unversioned
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform team receives a ticket that a service disappeared from the Backstage catalog after a repository reorganization. The catalog location still points to the old file path, and the repository now contains two descriptors with the same entity name. The administrator must find whether the entity was never ingested, failed processing, or was skipped as a duplicate before changing registration.
+:::
 
 ## What you need to know
 
@@ -94,21 +94,90 @@ The GitHub integration must be configured for the host and have access consisten
 | Entity has unexpected relations | Processing or stitching | Entity status, relations and processor events | Check references and emitted relation inputs |
 | Entity absent after source move | Location tracking | Configured target versus repository path | Update the location and verify a fresh read |
 
-## Common pitfalls
+:::predict A descriptor is readable at its repository URL and its YAML parses locally. The entity is absent from search, and the backend records a duplicate identity warning for the same namespace and name. What evidence should determine the next change?
+The duplicate identity warning is the strongest discriminator. Compare both descriptors and their locations, then identify the intended source of truth. Do not repair YAML syntax or repeatedly add the same location when the recorded issue is identity collision.
+:::
 
+
+```oca-lab
+{
+  "id": "cba-023-entity-ingestion-triage",
+  "type": "branch",
+  "title": "Triage the missing billing entity",
+  "start": "location",
+  "nodes": {
+    "location": {
+      "prompt": "Evidence: the configured URL returns the current descriptor, and the backend fetch event names that URL. What should you inspect next?",
+      "choices": [
+        {
+          "label": "Change repository credentials",
+          "next": "credential",
+          "outcome": "No fetch failure is present, so rotating access does not address the evidence.",
+          "verdict": "avoid",
+          "explain": "Do not change credentials when the event confirms the backend read the file."
+        },
+        {
+          "label": "Inspect identity and duplicate discovery events",
+          "next": "identity",
+          "outcome": "The source was fetched. Identity evidence can distinguish a duplicate from later processing failure.",
+          "verdict": "best",
+          "explain": "A successful fetch weakens the stale path hypothesis. Check namespace and name across discovered descriptors."
+        }
+      ]
+    },
+    "identity": {
+      "prompt": "Evidence: two discovered files declare Component production/billing-api, and one is an obsolete copy. What is the safest resolution?",
+      "choices": [
+        {
+          "label": "Remove or rename the obsolete descriptor through source review, then verify the entity",
+          "outcome": "The duplicate identity is resolved at its source and the catalog can process one intended record.",
+          "verdict": "best",
+          "explain": "Keep one authoritative descriptor, then confirm status and relations after processing."
+        },
+        {
+          "label": "Keep both and re-add the current URL repeatedly",
+          "outcome": "The identity collision remains and repeated registration adds no useful evidence.",
+          "verdict": "avoid",
+          "explain": "Duplicate records are not a safe way to represent separate entities."
+        }
+      ]
+    },
+    "credential": {
+      "prompt": "The fetch event already confirms read access. Which check now fits the evidence?",
+      "choices": [
+        {
+          "label": "Grant broader repository access",
+          "outcome": "Broader access changes security without addressing the collision.",
+          "verdict": "avoid",
+          "explain": "Access is already demonstrated by the successful fetch."
+        },
+        {
+          "label": "Compare descriptor identities and duplicate warnings",
+          "outcome": "This checks the reported collision directly.",
+          "verdict": "best",
+          "explain": "Use the stage-specific warning as the next lead."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating every missing row as a parser failure.** Confirm the configured URL is reachable before examining YAML syntax.
 - **Changing the descriptor while a stale location remains.** Update the source path and the registered location through the mechanism that owns it.
 - **Keeping duplicate identities to represent environments.** Use distinct namespaces or names when separate entities are intended.
 - **Assuming successful ingestion means the entity is API-visible.** Check processing and stitching evidence as well.
 - **Using local file locations in a production deployment.** Publish descriptors through a supported source integration and URL location.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace a catalog entity through ingestion, processing, and stitching.
 - Identify required descriptor envelope fields and entity identity inputs.
 - Diagnose the difference between an unreadable source, malformed descriptor, and duplicate identity.
 - Explain why backend integration access and catalog rules affect ingestion outcomes.
 - Select evidence from logs, entity status, source files, and configured locations.
+:::
 
 ## Summary
 
@@ -119,3 +188,16 @@ The GitHub integration must be configured for the host and have access consisten
 - Duplicate descriptor names can cause one discovered copy to be skipped.
 
 When investigating a real incident, preserve the original descriptor and record its repository revision before changing it. Compare the source file with the catalog's configured location, then check backend events for that same entity reference. This gives reviewers a way to distinguish a corrected source from a temporary UI change and makes a rollback possible if the ingestion fix affects another entity. After the repair, verify the entity through the catalog API and confirm that the status and relations match the intended owner and namespace.
+
+
+### Resolve the incident with a controlled change
+
+The evidence sequence matters because each proposed fix has a different blast radius. The repository move explains why the old configured path is suspect, but it does not prove that the current entity is absent only for that reason. A successful read at the new URL establishes that the backend can retrieve at least one descriptor. The duplicate warning then establishes a separate identity conflict. Keep these observations attached to the same entity reference and time window; otherwise, an old event can be mistaken for the result of the current source revision.
+
+The team records the repository revision, both descriptor paths, each declared namespace and name, and the configured location. It confirms which file represents the active billing service with the service owner. The obsolete file is removed or renamed in the repository review so the change has an auditable source. The static location is updated by the configuration owner because it is app configuration. Those are two separate ownership actions. Neither requires deleting an entity through an API that does not own the static location.
+
+After deployment, the operator checks the fetch event for the new path, then checks processing status for the intended entity reference. If the duplicate warning is gone but a processing error remains, the incident has progressed and the new error becomes the next diagnostic lead. If the record appears, the operator compares its namespace, owner, lifecycle, and relations with the reviewed descriptor. A visible row alone is insufficient if it resolves to an unintended duplicate or retains stale relations.
+
+The competing explanations can now be ranked against evidence. A credentials problem predicts a fetch error, which is not present for the current file. A YAML syntax problem predicts a parse or processing error, which is not the reported duplicate warning. A stale location is supported by the repository move and should be corrected, but successful retrieval means it cannot explain the duplicate identity by itself. The duplicate descriptor is directly supported by the warning and source search. Resolving the collision at source, then verifying the pipeline, is therefore a controlled fix rather than a guess.
+
+For the ticket, include the original location, corrected location, reviewed revision, duplicate file disposition, event reference, and post-change entity status. State whether the owner relation matches the expected group. If processing remains asynchronous, report the observed state and revisit the same reference rather than declaring success from the source commit alone. This record lets the next operator distinguish a delayed catalog refresh from a recurrence of the identity collision.

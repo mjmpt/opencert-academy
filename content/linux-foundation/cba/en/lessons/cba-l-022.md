@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company is onboarding a small vendor-owned application that has no repository discovery integration. The platform operator adds its `catalog-info.yaml` URL to the catalog, but later discovers that production policy requires all entities to come from centrally reviewed configuration. The team must understand who registered the source, whether the entity is still managed, and how to retire the temporary registration without deleting unrelated catalog data.
+:::
 
 ## What you need to know
 
@@ -105,22 +105,26 @@ Do not treat an orphan marker as a cleanup command. It is an indication that the
 
 A location can be a URL or another supported location type. The type determines how the target is interpreted. For production data, local `file` locations are intended for development, tests, and examples rather than deployment. They depend on filesystem paths in the backend environment, which can differ between a developer laptop and a container. Prefer a remote, governed source for production ingestion.
 
-## Common pitfalls
+:::predict The deployment preview shows the build completed, but the new page is blank. The browser console reports a missing frontend module, while the backend health endpoint and catalog API both return normally. Which layer should you inspect first?
+The browser evidence points to frontend loading or route composition. Backend health and catalog responses make a backend outage a weaker explanation. Confirm the app bundle includes the plugin and that the route is registered before changing catalog data or restarting backend services.
+:::
 
+:::warning Common pitfalls
 - **Trying to delete a static location through the API.** Remove it from configuration and deploy the reviewed change.
 - **Assuming browser access proves backend access.** Verify the matching integration and backend read permissions.
 - **Removing a source before its replacement is active.** Compare the discovered entities first and inspect resulting orphan markers.
 - **Treating a Location entity as a single Component.** A location can lead to multiple entities, so assess the full downstream set.
 - **Using local file locations for production ingestion.** Their paths depend on the backend filesystem and are intended for development or test data.
 - **Deleting orphaned entities immediately.** Investigate why their sources disappeared and use the approved cleanup workflow.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the difference between a registered location and an entity ingested from it.
 - Explain why static locations are removed through configuration rather than the catalog locations API.
 - Recognize readonly mode as disabling API registration and deletion of locations.
 - Predict that entities may receive an orphan marker after losing their active source.
 - Check integrations, catalog rules, duplicate names, and backend logs when a manual source fails.
+:::
 
 ## Summary
 

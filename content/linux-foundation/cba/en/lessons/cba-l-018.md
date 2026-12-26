@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company runs its catalog, scaffolder, and search features in one Backstage backend deployment. During a scheduled repository integration, the scaffolder queue grows and catalog requests slow down. The platform team is deciding whether to increase capacity, isolate one feature, or rewrite plugin code, and needs to understand which boundaries the backend architecture actually provides.
+:::
 
 ## What you need to know
 
@@ -105,21 +105,82 @@ When a customization is needed, check whether the plugin exposes an extension po
 
 Write runbooks around observable boundaries: endpoint, backend instance, plugin, service, and database. For each alert, name evidence that moves investigation to the next layer. A 503 suggests reachability or backend availability. Stale catalog entities may point to ingestion. A page that cannot load data needs browser network evidence and server request logs.
 
-## Common pitfalls
+### Worked incident: one plugin fails while other backend routes work
 
+During a maintenance window, the catalog page and search API continue to work, but the scaffolder request times out. The on-call engineer sees healthy backend pods and initially suspects an ingress outage. The ingress access log shows successful responses for catalog routes and repeated upstream timeouts only for scaffolder requests. A second hypothesis is a shared database outage. Catalog requests still return current entity data, and the database health check is green. The difference in route behavior points toward the plugin path or a dependency used specifically by that plugin.
+
+The team compares timestamps from ingress, backend, and plugin logs. The backend receives each scaffolder request, then waits for a configured external service. No corresponding completion appears in the plugin log. A recent configuration change changed that service endpoint. DNS resolution from the backend environment fails for the new host, while the catalog plugin does not use it. This evidence explains why pod readiness, catalog behavior, and database checks all look healthy while scaffolder requests stall.
+
+The change owner restores the last known working endpoint through the approved configuration path, rolls the backend, and submits a small test task. The ingress now records a completed response and the plugin log records the expected downstream call. The team documents the dependency and adds a pre-release connectivity check. It does not scale every backend plugin or restart the database because neither action addresses the route-specific evidence.
+
+A Backstage backend can host multiple plugins and shared services, but that does not make every request share identical dependencies. A healthy process can still expose a broken feature. Trace a request from ingress to backend route, plugin, shared service, and external dependency. Keep the scope tied to evidence: successful routes help establish what remains healthy, and a failure isolated to one plugin is a clue. Separate backend deployments can improve isolation in an architecture that needs it, but introducing that topology is not a substitute for finding a wrong endpoint in the current one.
+
+:::predict Ingress logs show catalog responses succeeding and scaffolder requests timing out. Backend logs show the scaffolder waiting on a host that fails DNS resolution. What is the best first correction?
+Validate and correct the scaffolder dependency endpoint through the approved configuration path, then test a representative task and correlate logs across the route. Adding replicas or restarting the database does not address the route-specific DNS evidence.
+:::
+
+```oca-lab
+{
+  "id": "cba-l-018-plugin-trace",
+  "type": "branch",
+  "title": "Trace the plugin timeout",
+  "prompt": "Use route and dependency evidence to choose a focused backend response.",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "Catalog requests succeed. Scaffolder requests time out, and ingress confirms they reach the backend. Which evidence is most useful next?",
+      "choices": [
+        {
+          "label": "Correlate the scaffolder request timestamp with plugin logs and the downstream dependency call.",
+          "next": "resolve",
+          "verdict": "best",
+          "outcome": "Narrow the fault to the plugin path",
+          "explain": "Successful catalog traffic weakens a general ingress or backend outage theory. Correlated plugin evidence can identify where the request stops."
+        },
+        {
+          "label": "Restart the shared database and scale every backend deployment.",
+          "verdict": "avoid",
+          "outcome": "Broad changes without supporting evidence",
+          "explain": "The affected route is isolated, while catalog requests work. Database and global capacity changes are not justified by these observations."
+        }
+      ]
+    },
+    "resolve": {
+      "prompt": "The plugin log shows a call to a newly configured host, and DNS lookup from the backend fails. What is the best next action?",
+      "choices": [
+        {
+          "label": "Add plugin replicas while leaving the unresolvable host unchanged.",
+          "verdict": "avoid",
+          "outcome": "More instances repeat the same dependency failure",
+          "explain": "Replicas cannot resolve an invalid or unavailable configured hostname. Correct the endpoint before revisiting capacity."
+        },
+        {
+          "label": "Validate and correct the configured host through change control, then run a representative scaffolder task and correlate logs.",
+          "verdict": "best",
+          "outcome": "Fix the evidenced dependency and verify",
+          "explain": "The failed DNS lookup and recent endpoint change identify a specific dependency fault. A task-level retest confirms the plugin path recovered."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Assuming each plugin must be a separate deployment.** The backend instance can wire multiple features. Split only when capacity or isolation goals justify the extra operations.
 - **Calling a backend service a plugin.** Services provide shared utilities; plugins implement features. Identify which contract owns the failing behavior.
 - **Expecting direct in-process calls between backend plugins.** The documented current system uses wire communication between plugins. Trace the actual endpoint and request path.
 - **Deploying a plugin module by itself.** A module extends a plugin and must be deployed with that plugin in the same backend instance.
 - **Changing a shared database after one plugin reports an error.** Correlate symptoms across consumers and inspect service health before changing shared state.
 - **Assuming frontend and backend installation are interchangeable.** Check the frontend feature bundle and backend plugin deployment independently.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe the backend instance as the unit that wires plugins and services and is deployed.
 - Distinguish plugin features from shared services and plugin extension points.
 - Explain why multiple backends may support scaling or feature isolation, while recognizing that a single backend can host multiple plugins.
 - Trace a request across frontend, backend plugin, service, and database boundaries.
+:::
 
 ## Summary
 

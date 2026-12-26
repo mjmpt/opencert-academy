@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional insurance company is evaluating Backstage for an internal developer portal. The platform team needs a disposable local instance to demonstrate the interface and test a small catalog change. They want a reliable setup they can reproduce on another workstation, while keeping the demo separate from production data.
+:::
 
 ## What you need to know
 
@@ -93,21 +93,25 @@ For a first code change, the team inspects the generated structure rather than e
 
 A useful incident note records the app directory, Node and Yarn versions, exact command, completion or failure point, and relevant terminal output. Avoid copying secrets or personal access tokens into that note. If a browser page is blank, record whether frontend compilation completed. If the page renders but catalog data is missing, inspect backend startup and local database behavior. This evidence narrows the next diagnostic step.
 
-## Common pitfalls
+:::predict The app opens with an empty catalog. The backend log shows the catalog plugin initialized without an error. Should you reinstall dependencies, edit the frontend, or inspect the configured catalog source?
+Inspect the source and local demo configuration first. Choose the action that tests the remaining uncertain boundary. The last two observations make dependency failure and frontend rendering less likely. Inspecting the data source distinguishes a healthy empty catalog from a failed ingestion path.
+:::
 
+:::warning Common pitfalls
 - **Treating a standalone install as production-ready.** Use it for evaluation and development. Plan production storage, secrets, access controls, and deployment separately.
 - **Starting from an unsupported runtime.** Check the current guide for Node.js and Yarn expectations before creating the app.
 - **Running the wizard in a valuable checkout.** Generate into a dedicated new directory so template files cannot overwrite unrelated work.
 - **Installing a dependency in the root by reflex.** The guide cautions that dependencies generally belong in the intended workspace package.
 - **Closing the terminal immediately after launch.** The local frontend and backend processes are attached to the command window.
 - **Confusing demo content with company catalog data.** Connect organization data sources deliberately before treating the catalog as authoritative.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the purpose of the standalone installation workflow.
 - Recognize the generated app, backend, configuration, and catalog descriptor files.
 - Explain what `yarn start` runs in a local development session.
 - Distinguish an evaluation environment from a production deployment.
+:::
 
 ## Summary
 

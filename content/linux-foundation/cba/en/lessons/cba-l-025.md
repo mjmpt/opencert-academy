@@ -44,9 +44,9 @@ status: draft
 exam_version: Current public CBA curriculum, unversioned
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health network is adding an application ownership panel to its developer portal. The panel must render service metadata in a browser, while a separate integration retrieves deployment status from a protected internal API. The platform team needs to decide which work belongs in a frontend plugin, which belongs in a backend plugin, and how the two sides exchange information.
+:::
 
 ## What you need to know
 
@@ -119,20 +119,24 @@ During review, ask whether the proposed code needs a browser, a trusted server, 
 
 For deployment, operators can keep both plugins in one backend installation when scale and isolation do not require a split. They can separate backend deployments when a feature needs distinct scaling or isolation. That choice changes network, availability, and operational responsibilities. It does not change the basic distinction between browser-facing frontend behavior and server-side backend behavior.
 
-## Common pitfalls
+:::predict A scaffolder task creates a repository, but the resulting component never appears in the catalog. The task log shows the descriptor was written to a path different from the registered location. Which check best separates a generation problem from a catalog processing problem?
+Compare the generated path and descriptor with the exact catalog location first. Until the location can read the generated file, there is no evidence that the processor received it. After correcting that mismatch, inspect processing status only if the entity remains absent.
+:::
 
+:::warning Common pitfalls
 - **Putting credentials in frontend configuration.** Browser-delivered code is visible to users. Keep privileged credentials on the server and protect the API.
 - **Treating a plugin as a deployment boundary.** A plugin is a feature boundary. Operators decide how many backend instances to deploy.
 - **Expecting direct calls between backend plugins.** Design an API or another documented over-the-wire contract.
 - **Adding a backend for a visual-only change.** Keep page rendering and navigation in the frontend when no trusted server behavior is needed.
 - **Copying legacy examples into a current-system app.** Check the app’s architecture and use the matching documentation set.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Classify a requirement as frontend, backend, or a feature that needs both.
 - Explain why frontend code cannot protect a private credential.
 - Describe how backend plugins communicate and what the backend instance wires together.
 - Distinguish plugin boundaries from process or container deployment boundaries.
+:::
 
 ## Summary
 

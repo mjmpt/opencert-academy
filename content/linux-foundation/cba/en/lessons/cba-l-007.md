@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform team reviews a Backstage pull request from a developer who added a catalog plugin. The change includes a package manifest but no lockfile update. CI installs a different transitive package version than the developer tested. The release manager needs a repeatable install and a review that explains every dependency change.
+:::
 
 ## What you need to know
 
@@ -98,22 +98,72 @@ For an update, look at both the requested range and the selected version. A mani
 | Both lockfiles appear unexpectedly | Stop and establish the repository's intended manager | CI and local development may resolve different graphs |
 | No lockfile or manager guidance is visible | Check project documentation and CI configuration | Do not guess from global preferences |
 
-## Common pitfalls
+:::predict A developer added a dependency to a workspace package and CI's immutable install fails because the lockfile would change. What should the reviewer verify before accepting a generated lockfile update?
+Confirm the direct dependency belongs to the package that imports it, the repository's declared package manager and version were used at the workspace root, and the proposed resolution changes match that addition. An immutable failure exposes manifest and lockfile disagreement; it does not explain whether every generated resolution is appropriate.
+:::
 
+```oca-lab
+{
+  "id": "cba-007-lockfile-review",
+  "type": "branch",
+  "start": "manifest",
+  "nodes": {
+    "manifest": {
+      "prompt": "Review evidence: a plugin import was added in packages/app, but only the root package manifest changed. CI immutable install reports that the lockfile is stale. What is the first decision?",
+      "choices": [
+        {
+          "label": "Delete all lockfiles and run whichever package manager is installed globally",
+          "outcome": "Reproducibility evidence discarded",
+          "verdict": "avoid",
+          "explain": "Removing tracked resolution data and guessing the manager creates a new, unexplained dependency graph."
+        },
+        {
+          "label": "Check the importing package's dependency declaration and repository package-manager guidance",
+          "next": "manager",
+          "outcome": "Declaration ownership checked",
+          "verdict": "best",
+          "explain": "The import location and manager choice establish where a valid dependency change belongs before regenerating resolution data."
+        }
+      ]
+    },
+    "manager": {
+      "prompt": "The repository documents Yarn at the workspace root. The plugin import is in packages/app, and the root-only declaration is not the package convention. What next?",
+      "choices": [
+        {
+          "label": "Move the declaration to the importing package, run the documented root install, and review the lockfile diff",
+          "outcome": "Manifest and resolution reviewed together",
+          "verdict": "best",
+          "explain": "This aligns dependency ownership with the consumer and uses the repository's documented workspace workflow."
+        },
+        {
+          "label": "Commit the stale lockfile and assume CI will resolve it",
+          "outcome": "Immutable install still fails",
+          "verdict": "avoid",
+          "explain": "The recorded resolution does not match the manifest, and immutable CI explicitly refuses to rewrite it."
+        }
+      ]
+    }
+  },
+  "title": "Review the workspace dependency change"
+}
+```
+
+:::warning Common pitfalls
 - **Running the install in a nested package.** Workspace context can be lost. Start at the repository root specified by the project.
 - **Mixing package managers.** A second manager may add another lockfile. Use the manager that CI and contributors already use.
 - **Ignoring the declared tool version.** A newer global version can rewrite resolutions. Check the project version first.
 - **Treating a lockfile as a manifest.** The lockfile captures resolutions, but the package manifest still declares the direct dependency.
 - **Accepting a large unexplained lockfile diff.** Investigate package manager version, registry settings, and the actual dependency change before committing it.
 - **Installing untrusted changes on production systems.** Package installation can execute scripts. Use a controlled developer or CI environment.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the intended manager from repository files and documented workflow.
 - Install from the workspace root when the project defines workspaces.
 - Relate manifest edits to the corresponding lockfile update.
 - Distinguish repeatable dependency resolution from dependency security review.
 - Treat a tool-version mismatch as a setup issue to resolve before accepting generated changes.
+:::
 
 ## Summary
 

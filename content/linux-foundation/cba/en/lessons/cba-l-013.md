@@ -31,9 +31,9 @@ status: draft
 exam_version: Current public CBA curriculum, unversioned
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional software company runs one Backstage image in staging and production. A release changed the backend URL in the shared file, and the staging login callback now points at production. The platform team needs environment-specific values while keeping the same reviewed application artifact.
+:::
 
 ## What you need to know
 
@@ -111,22 +111,78 @@ Before promoting, run the configuration check for the project and inspect startu
 | `${VAR}` substitution | Deployment-provided values, including credentials | Does the deployment provide the variable at startup? |
 | `APP_CONFIG_` override | A small targeted deployment override | Is parsing and key conversion understood? |
 
-## Common pitfalls
+### Worked case: staging points at the production callback
 
+A release candidate uses one reviewed application artifact in staging and production. After a configuration change, staging login returns to a production URL. The platform team compares the base file, the selected staging overlay, deployment arguments, and the resolved public URL visible in the browser. One engineer suspects that the staging file failed to load. Another suspects that a later source replaced the intended value. A third points to a stale frontend build. The evidence shows the deployment explicitly loads the base and staging files, but also sets an `APP_CONFIG_app_baseUrl` override with the production value. Because that override targets the same key, changing the YAML alone cannot fix the resolved setting.
+
+The team removes the conflicting deployment override, records the expected source of the value, and restarts a canary with the same artifact. It verifies the browser-facing callback and backend URL in the canary before promotion. It also checks that no production overlay is included in the staging command. The explanation is supported by the resolved value and the deployment environment, not by guessing from filenames. If the overlay were absent, the loaded file list would expose that. If the browser retained an old value after correction, then artifact or cache behavior would deserve investigation. The practical lesson is to trace one setting through every selected source and verify the final behavior at the point where users encounter it.
+
+:::predict The staging overlay contains the correct URL, but the browser gets the production URL. Which source should be traced next?
+Inspect deployment overrides such as APP_CONFIG_app_baseUrl and verify the resolved value. Later configuration sources can override the file value.
+:::
+
+```oca-lab
+{
+  "id": "cba-l-013-config-trace",
+  "type": "branch",
+  "title": "Trace an environment URL to its source",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "Staging resolves a production URL. Which source should you inspect first? Evidence: The staging files contain the staging URL, while deployment environment includes APP_CONFIG_app_baseUrl with the production URL.",
+      "choices": [
+        {
+          "label": "Edit the YAML overlay again without checking the environment override.",
+          "outcome": "The effective value still points at production.",
+          "verdict": "avoid",
+          "explain": "The deployment override still takes priority over the file."
+        },
+        {
+          "label": "Remove or correct the conflicting deployment override, then verify the resolved URL in a canary.",
+          "outcome": "The canary now reports the staging URL.",
+          "verdict": "best",
+          "explain": "The environment override targets the same key and takes precedence in the resolved configuration. Verify behavior after fixing the source.",
+          "next": "verify"
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "The next deployment restores the production URL. The deployment template still sets the old value. What should change?",
+      "choices": [
+        {
+          "label": "Fix the staging template and check the URL after a fresh deployment.",
+          "outcome": "A replacement instance gets the intended URL.",
+          "explain": "Correcting the persistent source prevents the override from being recreated.",
+          "verdict": "best"
+        },
+        {
+          "label": "Remove the variable from the current instance only.",
+          "outcome": "The next replacement restores the incorrect URL.",
+          "explain": "An instance edit leaves the deployment template unchanged.",
+          "verdict": "avoid"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Assuming the last file replaces the whole document.** Objects merge, but arrays and primitive values replace their earlier values. Inspect the specific key type.
 - **Passing one config flag and assuming the base file still loads.** Include the base file explicitly when using a custom config list.
 - **Using multiple `BACKSTAGE_ENV` values as alternatives.** They stack in order, so later settings can override earlier ones.
 - **Leaving a required variable unset.** Confirm names and injection at deployment time, then validate startup in a canary.
 - **Moving every setting into environment variables.** Keep normal configuration legible in files and reserve overrides for small targeted changes.
 - **Treating a valid YAML parse as a successful deployment.** Validate schema, then test connectivity, identity, and user-facing behavior.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the default configuration files and the role of local overrides.
 - Predict which file or variable takes precedence for a setting.
 - Distinguish object merging from whole-array replacement.
 - Select file overlays or environment substitution for a deployment difference.
 - Recognize that parsed configuration does not establish connectivity or authorization.
+:::
 
 ## Summary
 

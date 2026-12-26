@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional payments company has imported 240 services into Backstage. Engineers can find each Component, but its catalog page lacks links to deployment dashboards and its TechDocs build reads the wrong directory for a monorepo service. The platform team needs to add useful metadata without confusing annotations with catalog ownership or editing fields that the catalog manages itself.
+:::
 
 ## What you need to know
 
@@ -106,21 +106,35 @@ An annotation can be valid YAML and still fail operationally. For example, `dir:
 | Track catalog ingestion source | Managed-by annotations | Catalog-maintained value, do not normally author it |
 | Add organization-specific integration data | Namespaced custom annotation | Plugin contract, ownership, and stable value format |
 
-## Common pitfalls
+### Worked annotation check: documentation builds from the wrong directory
 
+A monorepo has two Backstage Components, `billing-api` and `invoice-worker`. Both entity pages link to the same repository, but TechDocs for `invoice-worker` displays the billing service documentation. The first theory is a stale documentation build. The second is that the worker’s source repository link is wrong. The build log shows it successfully reads `services/billing/docs/mkdocs.yml`; the worker descriptor is under `services/invoice-worker/catalog-info.yaml`, with `backstage.io/techdocs-ref: dir:../billing/docs`. The build is following the configured reference. The problem is the reference value, not necessarily the build service or repository URL.
+
+The team checks the repository tree and confirms the worker configuration is at `services/invoice-worker/docs/mkdocs.yml`. It updates the worker’s TechDocs reference to a path relative to that descriptor, validates the path in the repository, and requests a new build. The billing descriptor remains unchanged. The source-location annotation continues to identify the repository directory, while the TechDocs annotation identifies documentation content. The annotations serve separate consumers and should not be copied as if both values meant “repository URL.”
+
+Before merging, the descriptor owner checks the exact annotation contract and searches the diff for catalog-managed keys. They leave `backstage.io/managed-by-location` and the orphan marker to the catalog. The team also confirms the custom dashboard annotation is consumed by its plugin and contains no credentials. After ingestion, it checks the worker’s entity response and build output to confirm the new path was used.
+
+The evidence separates three likely causes: the browser may display an old build, the repository source link may be incorrect, or the TechDocs reference may point to a different directory. Each requires a different check. The build log provides direct evidence of the path consumed, and the repository tree confirms the intended path. An annotation is a string with a contract, not a guarantee that a target exists or that an integration can access it. Validate syntax, relative resolution, access, and consumer behavior independently.
+
+:::predict The worker build log names the billing directory, while the worker descriptor contains a relative TechDocs reference to that directory. What should change?
+Correct the worker’s `backstage.io/techdocs-ref` relative to the worker descriptor, then verify the target configuration exists and rebuild. Leave the billing entity and catalog-managed annotations untouched because the evidence identifies a component-specific path error.
+:::
+
+:::warning Common pitfalls
 - **Treating every annotation as a URL.** Some values are paths, entity references, or location references. Read the consumer's contract first.
 - **Writing managed-by annotations into source YAML.** The catalog injects these as part of ingestion. Let the catalog maintain them.
 - **Manually setting the orphan marker.** Investigate why an entity lost its source and use the supported catalog workflow.
 - **Using a repository-root assumption for relative paths.** Resolve relative references from the descriptor that contains the annotation.
 - **Omitting a directory URL's trailing slash.** The source-location documentation calls this out for consistent relative resolution.
 - **Assuming an annotation activates a feature by itself.** Confirm that the relevant plugin is installed and reads the key.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish entity annotations from ordinary links and specification fields.
 - Select `backstage.io/techdocs-ref` for documentation source location and `backstage.io/source-location` for source code location.
 - Recognize managed-by and orphan annotations as catalog-maintained metadata.
 - Check whether a value is a relative path, URL, entity reference, or location reference before editing it.
+:::
 
 ## Summary
 

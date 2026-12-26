@@ -35,9 +35,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A university developer platform team builds Backstage in CI, pushes an image to its registry, and deploys it to a test cluster. The new image starts locally but fails in the cluster after a dependency update. CI logs only show the last Docker layer, while developers disagree about whether to rebuild without cache or change the Dockerfile. The release owner needs a diagnostic sequence that distinguishes build-context, dependency, and runtime failures.
+:::
 
 ## What you need to know
 
@@ -99,22 +99,78 @@ After a successful build, CI runs the image in a test environment, verifies star
 | Suspected stale cached layer | Layer inputs and prior build comparison | Retry with `--no-cache` as a targeted diagnostic |
 | Image exits after deployment | Container logs and runtime configuration | Check libraries, auth, database, and injected settings |
 
-## Common pitfalls
+### Worked case: distinguish a stale layer from a bad artifact
 
+During a maintenance window, a rebuilt image still reports the old backend behavior. The pipeline log contains a successful build, and the registry has a new tag. The incident channel offers two explanations: Docker reused a stale layer, or the deployment still runs the previous image. A third possibility is that the source change did not enter the build context. These causes require different evidence. First compare the running workload’s image reference with the reference produced by the release. A mutable tag can point to a new image while an existing workload continues using a previously resolved image. Next inspect the build output and context to confirm the changed source file was included. Only then is cache behavior a strong candidate.
+
+For this case, the deployment manifest still names the previous digest. The image build was correct, but promotion did not update the workload reference. The operator updates the manifest to the verified digest, applies the change through the normal deployment path, and confirms the running workload reports that same identity. The behavior then matches the source change. A no-cache rebuild would have consumed time and produced another image without addressing the stale deployment reference. Cache controls are useful when evidence points to a cached build input; image identity checks are the right first step when the registry and runtime disagree. Keep the build log, digest, manifest revision, and rollout result together so the next reviewer can follow the artifact from build to runtime.
+
+:::predict The rebuilt image exists, but users see old behavior. What evidence separates a stale deployment from a stale build layer?
+Compare the running workload reference with the newly built image digest first. If they differ, correct promotion before changing cache settings.
+:::
+
+```oca-lab
+{
+  "id": "cba-l-010-image-promotion",
+  "type": "branch",
+  "title": "Trace an image from build to runtime",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "A newly built image exists, but the running service shows old behavior. Which check comes first? Evidence: The running workload references an older digest than the release build recorded.",
+      "choices": [
+        {
+          "label": "Update the deployment reference to the verified digest and confirm the running workload uses it.",
+          "outcome": "The new digest appears on the first replica.",
+          "verdict": "best",
+          "explain": "The runtime reference proves promotion is stale. A cache rebuild does not change the digest already used by the workload.",
+          "next": "verify"
+        },
+        {
+          "label": "Run a no-cache rebuild before checking which digest is deployed.",
+          "outcome": "The running digest has not changed.",
+          "verdict": "avoid",
+          "explain": "A second build cannot promote the existing release."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "Requests alternate between old and new behavior. One replica still runs the old digest. What do you check?",
+      "choices": [
+        {
+          "label": "Mark the release complete after the first successful response.",
+          "outcome": "Some requests still reach the old version.",
+          "explain": "The response only verifies the replica that served that request.",
+          "verdict": "avoid"
+        },
+        {
+          "label": "Inspect rollout status and readiness for each replica before declaring success.",
+          "outcome": "The remaining old replica is identified.",
+          "explain": "A single updated replica cannot establish that the rollout finished.",
+          "verdict": "best"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Switching strategies without evidence.** Identify the failing stage before migrating from host build to multi-stage.
 - **Reusing one ignore file for both strategies.** Host packaging and source compilation require different context contents.
 - **Using no-cache on every build.** Reserve it for investigating a cache hypothesis; it can slow normal CI.
 - **Treating a registry push as a successful deployment.** Verify the manifest reference, rollout, and runtime dependencies separately.
 - **Promoting a mutable tag that has been overwritten.** Record and deploy the tested image digest or enforce immutable tags.
 - **Putting secrets into layers.** Supply credentials at runtime and limit registry pull permissions.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare host compilation with compilation in a multi-stage Docker build.
 - Use context and `.dockerignore` reasoning to diagnose missing files during image creation.
 - Explain what plain progress and no-cache flags contribute during troubleshooting.
 - Trace the workflow from image build through registry, Deployment manifest, and cluster application.
 - Separate image packaging failures from authentication, database, and runtime configuration failures.
+:::
 
 ## Summary
 

@@ -31,9 +31,9 @@ status: draft
 exam_version: Current public CBA curriculum, unversioned
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software company has 40 product repositories and several vendor-hosted services. Teams have started adding catalog entries by hand, but ownership and update practices differ. The platform administrator must select ingestion methods that keep records maintainable while preventing unreviewed sources from becoming part of the production inventory.
+:::
 
 ## What you need to know
 
@@ -94,21 +94,82 @@ When teams create new repositories through a Software Template, the template inc
 
 If the organization wants the catalog to mirror an external inventory, it configures the relevant processor and considers readonly mode. Before enabling readonly mode, it tests any plugin that registers locations through the catalog API. It documents how to remove a stale entity at the source, because deleting a catalog record directly may only cause discovery to add it again. The operating model must specify whether source repositories, central configuration, or the external inventory owns each record.
 
-## Common pitfalls
+### Worked onboarding case: discovery finds a duplicate service
 
+A platform team pilots repository discovery for a limited organization. After the first scan, `invoice-api` appears once in search, but backend diagnostics report duplicate entity names from two repository descriptors. One team proposes deleting the record that looks older in the UI. Another wants to expand discovery across the whole organization to see whether the issue is more widespread. The configuration identifies both locations, and both descriptors use the same `metadata.name`. The catalog documentation says duplicate names result in one being processed and others skipped with an investigation log. The visible record alone does not establish which source should be authoritative.
+
+The platform team pauses expansion and asks both repository owners which descriptor is maintained. One file is a current service definition; the other is a copied example in an archived repository. The owners agree to remove the obsolete location from the discovery scope and clean up the stale descriptor. The team reruns discovery on the pilot scope, checks diagnostics for the duplicate warning, and confirms that the surviving entity’s managed-by location points to the intended repository. Only after the source boundary is clear does it consider adding the next repository group.
+
+This resolution uses source ownership, location configuration, and processing evidence together. Deleting the catalog entry would not solve a duplicate source if discovery continues to find both descriptors. Broadening scope would increase noise and make it harder to see whether the initial configuration is correct. The safe order is to identify sources, establish an owner for each, remove or correct the duplicate at its source, and verify the resulting entity and logs.
+
+Choose ingestion routes according to who owns updates. A few curated locations can be centrally reviewed. Templates are useful for new repositories that should start with expected metadata. Discovery can reduce manual registration at larger scale, but its scope and credentials need deliberate boundaries. Static configuration changes require deployment and cannot be removed through the locations API. Each option changes where an operator investigates a stale or duplicate entity, so the operating procedure should name that source of truth.
+
+:::predict Discovery reports two descriptors with the same entity name, and the catalog log says one was skipped. What should the operator establish before changing catalog data?
+Identify both source locations and ask their owners which descriptor is authoritative. Then remove or correct the obsolete source and verify the pilot scan and managed-by location. The catalog record is an ingestion result, so deleting it without fixing its sources can leave the duplicate condition intact.
+:::
+
+```oca-lab
+{
+  "id": "cba-l-020-duplicate-location-review",
+  "type": "branch",
+  "title": "Resolve a duplicate catalog source",
+  "prompt": "Use source ownership and processing evidence to decide how to handle duplicate names.",
+  "start": "sources",
+  "nodes": {
+    "sources": {
+      "prompt": "A pilot discovery scan reports two descriptors with the same entity name, and one is skipped. What should the platform team establish first?",
+      "choices": [
+        {
+          "label": "Identify both locations and ask their owners which descriptor is the maintained source of truth.",
+          "next": "correct",
+          "verdict": "best",
+          "outcome": "Establish source ownership",
+          "explain": "The catalog log identifies a collision, but does not choose the authoritative repository for the organization. Ownership determines the correct source change."
+        },
+        {
+          "label": "Delete the visible catalog entity and expand discovery to the whole organization.",
+          "verdict": "avoid",
+          "outcome": "Leaves the source collision and widens scope",
+          "explain": "Discovery can ingest both descriptors again. Expanding scope increases noise before the pilot behavior is understood."
+        }
+      ]
+    },
+    "correct": {
+      "prompt": "Owners confirm one descriptor is current and the other is an archived copy. What should happen next?",
+      "choices": [
+        {
+          "label": "Rely on whichever descriptor the catalog currently processes and ignore the duplicate warning.",
+          "verdict": "avoid",
+          "outcome": "Leaves the selected source ambiguous",
+          "explain": "Duplicate handling is not a reliable ownership policy. Future processing can remain confusing until the duplicate source is resolved."
+        },
+        {
+          "label": "Remove the archived source from discovery or correct it at its owner, rerun the pilot, and verify diagnostics and managed-by location.",
+          "verdict": "best",
+          "outcome": "Resolve the duplicate at its source",
+          "explain": "The source correction addresses why the collision recurs. A focused scan confirms the intended entity is ingested from the maintained location."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Registering a repository URL instead of a descriptor URL.** Point the location at a readable entity YAML file.
 - **Using file locations in production.** Reserve local file targets for development, tests, and examples.
 - **Assuming a successful config load means every entity appeared.** Inspect logs and unprocessed entities for per-source errors.
 - **Adding a catalog rule without retaining defaults.** Remember that `catalog.rules` replaces the default set.
 - **Enabling discovery across an overly broad organization.** Pilot scope and permissions before expanding.
 - **Turning on readonly mode without checking plugins.** Test workflows that create or manage locations through the catalog API.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select an ingestion route based on whether the source is curated, template-created, or discovered externally.
 - Distinguish URL locations from local file locations and know the production limitation of file targets.
 - Explain why duplicate entity names and descriptor errors require investigation.
 - Predict the effects of explicit catalog rules and readonly mode.
+:::
 
 ## Summary
 

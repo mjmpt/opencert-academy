@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional engineering company is moving its internal developer portal from a test VM into a Kubernetes cluster. The operations ticket asks for multiple app replicas, a recoverable catalog database, and a rollout that does not lose user data when a pod restarts. The platform team needs to decide which parts belong in the Backstage container and which require independent persistence and operational ownership.
+:::
 
 ## What you need to know
 
@@ -90,21 +90,83 @@ If a pod crashes during rollout, inspect its logs and events before increasing r
 
 The team also records how it will restore service. It identifies who owns PostgreSQL backups, where restore tests are documented, and how the Backstage app is reconnected after a database recovery. App replicas can be recreated from the image and configuration, but database recovery depends on the chosen service and its backup design. This separation makes the failure boundary visible in the runbook.
 
-## Common pitfalls
+### Worked incident: replicas are ready, but the catalog is empty
 
+At 09:10 the change owner reports three Ready Backstage pods and a successful deployment rollout. At 09:14 the catalog page returns an error. The database team reports that PostgreSQL is accepting connections, while the app logs show repeated authentication failures. A teammate argues that the cluster needs a fourth replica because the portal is busy. Another suspects that the Service selector is routing to old pods. The evidence does not support either change yet. Ready status only says the configured readiness check passed. It does not prove that the configured identity can use the database.
+
+The operator compares the active Deployment template with the approved revision. The image digest matches, the Service endpoints list the three new pods, and requests reach the new backend. In the pod environment, the secret reference names `backstage-db-current`; the namespace contains `backstage-db-previous`. This gives a direct explanation for the authentication errors. The database itself is reachable, so changing replica count or restarting PostgreSQL would add risk without addressing the credential mismatch.
+
+The resolution follows the credential owner’s rotation procedure. The team confirms the active credential version, updates the Kubernetes secret through its approved secret workflow, and restarts the backend pods in a controlled rollout. It then checks logs for successful database initialization, opens a catalog entity through the public route, and verifies that the page remains available after replacing one app pod. The incident record includes timestamps, the secret reference mismatch, and the recovery owner. It does not include the secret value.
+
+This case separates four checks that are often collapsed into “the deployment is up”: pod readiness, service routing, database reachability, and application authentication. Each check has different evidence. A replica increase can help capacity, but it cannot repair an incorrect credential reference. A database restart can interrupt healthy clients. The most useful next action is the smallest change that explains the observed failure and can be verified at the boundary where it occurred.
+
+:::predict The pods are Ready, service endpoints point to the new revision, PostgreSQL accepts connections, and application logs show authentication failure. Which evidence should you inspect next?
+Compare the backend’s configured secret reference with the current secret name and rotation state, without displaying or copying the secret value. The evidence already weakens the routing and database availability explanations. Confirm the reference with the credential owner, then test a controlled correction through the normal rollout and verify a catalog request end to end.
+:::
+
+```oca-lab
+{
+  "id": "cba-l-015-stateless-triage",
+  "type": "branch",
+  "title": "Triage a Backstage rollout failure",
+  "prompt": "Follow the deployment evidence to locate the failing boundary before choosing a change.",
+  "start": "route",
+  "nodes": {
+    "route": {
+      "prompt": "Three pods are Ready and the Service lists all three endpoints. The public catalog request reaches the backend but fails during database authentication. Which check comes next?",
+      "choices": [
+        {
+          "label": "Increase the replica count and restart PostgreSQL immediately.",
+          "verdict": "avoid",
+          "outcome": "Changes unrelated to the observed failure",
+          "explain": "More app replicas do not repair an incorrect credential reference, and restarting a reachable database can add disruption."
+        },
+        {
+          "label": "Compare the runtime secret reference with the current credential rotation state, without exposing the value.",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "Investigate the evidenced authentication boundary",
+          "explain": "Routing and pod readiness have evidence of success. The error occurs at database authentication, so inspect the reference and rotation state with the credential owner."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "The deployment references `backstage-db-current`, but the namespace contains only `backstage-db-previous`. What should the operator do?",
+      "choices": [
+        {
+          "label": "Confirm the active version with the credential owner, correct the reference through the approved secret workflow, and test a catalog request after rollout.",
+          "verdict": "best",
+          "outcome": "Correct the mismatch and verify end to end",
+          "explain": "The reference mismatch explains the authentication evidence. A controlled correction and user-path check validate the fix without recording secret contents."
+        },
+        {
+          "label": "Copy the previous secret value into the ticket and restart all cluster workloads.",
+          "verdict": "avoid",
+          "outcome": "Exposes sensitive data and broadens impact",
+          "explain": "Secret values do not belong in tickets, and unrelated workloads do not need to restart. Keep the correction scoped to the Backstage credential workflow."
+        }
+      ]
+    }
+  }
+}
+```
+
+
+:::warning Common pitfalls
 - **Putting durable records on pod-local storage.** Use an independently managed database for production data and verify its recovery path.
 - **Treating base64 as secret protection.** Restrict API access and use cluster encryption or an approved secret manager.
 - **Assuming replica count solves every fault.** Check database availability, plugin behavior, ingress, and authentication separately.
 - **Using the default development authentication setup in a container.** Configure an authentication provider suitable for the deployment.
 - **Declaring success from Ready pods alone.** Exercise the public route and a representative feature that reaches the backend.
 - **Running a database inside every app replica.** Keep stateful database operations outside the replaceable app tier.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain why the production app tier should be replaceable while its data has independent persistence.
 - Select Kubernetes objects that provide namespace isolation, deployment control, and stable service routing.
 - Recognize that base64 encoding does not encrypt Kubernetes Secret values.
 - Distinguish pod readiness from a successful user-facing and database-backed check.
+:::
 
 ## Summary
 

@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A public-sector engineering group has a local Backstage demo that worked on one laptop but fails on a newly provisioned Linux workstation. One operator sees a dependency error during setup; another can start the app but sees an empty catalog after replacing the demo configuration. The team needs a repeatable way to locate the failure layer before changing project code.
+:::
 
 ## What you need to know
 
@@ -79,21 +79,71 @@ If a clean baseline works while a customized app fails, compare the changed conf
 
 A development run is successful when the expected app loads and the required local features initialize. It is not a production readiness review. Production has deployment, database, security, availability, and operational concerns beyond this objective. The deployment documentation recommends following the organization's established software deployment approach. Keep that boundary clear when reporting a successful workstation demo.
 
-## Common pitfalls
+:::predict The browser displays the app shell, while the terminal reports a backend plugin initialization error. Which process should be investigated first, and what evidence would distinguish a bad configuration from an unavailable dependency?
+The page shell is evidence that frontend startup progressed, not proof that backend routes work. Start with the backend error, identify the plugin and exact failing operation, then compare its configuration and dependency resolution with the same revision on a working host. Reinstalling every package before reading the error would change several variables at once.
+:::
 
+```oca-lab
+{
+  "id": "cba-002-startup-triage",
+  "type": "branch",
+  "start": "phase",
+  "nodes": {
+    "phase": {
+      "prompt": "Ticket evidence: the browser shows the Backstage shell. Frontend compilation completed. The backend log names catalog initialization as the first failure. What do you inspect first?",
+      "choices": [
+        {
+          "label": "Inspect the named backend error and the catalog configuration it references",
+          "next": "config",
+          "outcome": "Focused backend evidence collected",
+          "verdict": "best",
+          "explain": "The first failing component and its configuration are identified. The frontend already rendered, so its build is not the first suspect."
+        },
+        {
+          "label": "Delete the lockfile and regenerate the entire application",
+          "outcome": "Failure context lost",
+          "verdict": "avoid",
+          "explain": "This changes the dependency graph and project state before establishing whether dependencies caused the named backend failure."
+        }
+      ]
+    },
+    "config": {
+      "prompt": "The log says the configured catalog location cannot be loaded. The demo entity file exists, but the active app configuration points to a different path. What is the next step?",
+      "choices": [
+        {
+          "label": "Add production credentials to the local demo configuration",
+          "outcome": "Unrelated secret exposure risk",
+          "verdict": "avoid",
+          "explain": "The observed failure is a local path mismatch. Credentials do not repair that evidence and are unnecessary for this check."
+        },
+        {
+          "label": "Compare the active configuration with the intended local source, correct the path, and restart",
+          "outcome": "Catalog source path corrected and verified",
+          "verdict": "best",
+          "explain": "The evidence connects the failure to a specific configuration mismatch. A restart verifies the correction at the affected boundary."
+        }
+      ]
+    }
+  },
+  "title": "Trace a failed catalog startup"
+}
+```
+
+:::warning Common pitfalls
 - **Treating all startup output as one process.** Distinguish frontend compilation from backend plugin initialization.
 - **Changing dependencies before identifying the failure phase.** Preserve the manifest and lockfile while diagnosing the reported error.
 - **Assuming an empty catalog means the app failed.** Check the configured data source and the local demo setup.
 - **Using demo success as proof of production readiness.** The standalone installation guide explicitly excludes production readiness.
 - **Copying secrets into diagnostic notes.** Record names and failure points, not credential values.
 - **Regenerating over a customized working tree.** Save changes and compare against a clean baseline in a separate directory.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace a local failure to host prerequisites, generation, compilation, backend initialization, or browser behavior.
 - Distinguish frontend and backend responsibilities during a development run.
 - Explain why demo catalog behavior depends on local data configuration.
 - Use reproducible evidence before changing project files.
+:::
 
 ## Summary
 
