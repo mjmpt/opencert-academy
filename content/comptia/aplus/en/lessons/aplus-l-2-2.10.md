@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A user's browser has three toolbars, a search engine she did not choose, constant pop-ups and a warning on the company payroll site that "Your connection is not private". She also saves all her passwords in a text file on the desktop. You need to clean up the browser, explain the certificate warning, set up secure password storage and apply settings that stop this from happening again.
+:::
 
 ## What you need to know
 
@@ -118,20 +118,20 @@ Record what you removed and changed in the ticket, so the same cleanup can be re
 
 Follow up with the user a week later to confirm no pop-ups returned.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Clicking through certificate warnings** on login pages.
 - **Installing extensions from unknown sources.**
 - **Saving passwords in files** or reusing them.
 - **Believing private browsing hides activity** from employers or networks.
 - **Disabling the pop-up blocker entirely** for one site instead of adding an exception.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Install browsers from trusted sources and verify signatures and hashes.
 - Manage extensions and plug-ins, and use password managers.
 - Understand secure connections, certificates and warnings.
 - Configure pop-up blockers, clearing data, private browsing, sync, ad blockers, proxy and secure DNS.
+:::
 
 ## Summary
 
@@ -140,3 +140,25 @@ Follow up with the user a week later to confirm no pop-ups returned.
 - Certificate warnings on credential pages mean stop and report.
 - Reset browsers hijacked by adware and remove unknown extensions.
 - Private browsing is not anonymity.
+
+## Restore a browser without losing useful evidence
+
+Begin with the user's report and capture the browser name, profile, symptoms, and approximate time the problem began. Ask whether the behavior affects one site or every site, and whether it began after installing an extension or another program. Do not start by clearing all data. That can remove useful session information and sign the user out of business services before the cause is understood. If the browser is managed, check policy and approved extension lists before changing settings locally.
+
+For unwanted toolbars or redirects, inspect installed extensions and their publishers and permissions. Remove unfamiliar items according to policy, then review installed applications for related software. A reset can restore default search and startup settings, but it does not replace checking for the source of the change. Update the browser and operating system, run the approved endpoint scan, and review whether the same extension or application was installed elsewhere. If the issue returns, preserve the time and behavior and escalate rather than repeatedly resetting the profile.
+
+Use the smallest data cleanup that addresses the symptom. If one site has a login loop, clearing that site's cookies and cache is less disruptive than deleting all browsing data. Tell the user that removing cookies may sign them out. If a clean profile works, compare extensions, cookies, and profile settings before migrating anything. Do not import unknown extensions or copy a compromised configuration wholesale. In a managed environment, apply the approved profile configuration after confirming that business bookmarks or required settings are backed up through an authorized method.
+
+Certificate warnings require a separate response. Check the exact address and the certificate information available in the browser. A mismatch between the site name and certificate identity, an expired certificate, or an untrusted issuer can have different causes, but each is a reason to stop before entering credentials. Confirm the correct payroll URL through a trusted internal source and report the warning to IT. Do not advise the user to click through because the page “looks right.” If the warning appears only on one device, IT can investigate its clock, trust configuration, or network path. If coworkers see it too, report the broader impact. Avoid installing certificates or changing trust settings without an authorized procedure.
+
+Move the desktop password file into the approved password-management process. First confirm the destination manager and its account recovery steps. Import or replace credentials using the approved secure workflow, then remove the plaintext file according to organizational data handling rules. Because its contents may have been exposed, follow policy for changing affected passwords, starting with important work accounts. Use unique credentials and MFA where available. Do not paste the file into a ticket or email it to support.
+
+### Worked diagnostic: payroll certificate warning
+
+The user reports a privacy warning on payroll. The address bar shows `payroll.example.net`, while the organization's trusted intranet link points to `payroll.example.com`. The certificate details identify the `.net` name. This is a name mismatch and a suspicious address difference. Stop before login, do not bypass the warning, and report both the typed address and certificate identity through the support channel. Confirm the correct site from the trusted link, remove the questionable bookmark, and have the security team assess whether credentials were entered. If credentials were submitted, follow the account response procedure. The visible mismatch is enough to justify stopping, but does not by itself establish who operated the other site or how the address got into the bookmark list.
+
+When resolving the broader browser issue, document which extensions were removed, what settings were reset, and whether pop-ups returned after a follow-up period. Turn on the approved safe-browsing or reputation protections, retain the pop-up blocker, and add an exception only for a verified business requirement. The user should know that private browsing does not hide activity from an employer or network operator. Management policies should keep approved settings consistent across devices.
+
+:::predict The payroll warning shows a certificate identity for a different name than the address bar, and the user may have entered a password. What should happen before routine browser cleanup?
+Stop use of the page, preserve the address and certificate mismatch as evidence, report the possible credential exposure, and follow the organization's account response process. Do not bypass the warning or erase the evidence first.
+:::

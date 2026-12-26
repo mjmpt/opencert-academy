@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
-A technician is asked to replace a power supply in a server, carry three 30 kg UPS units to the second floor, clean a laser printer that spilled toner and swap a swollen laptop battery, all before lunch. Each task has a safety risk: electric shock, back injury, toner inhalation and battery fire. Following simple procedures protects the technician, colleagues and the equipment.
+:::brief Scenario
+A technician is asked to service a server power supply, move three 30 kg UPS units to the second floor, clean a laser printer that spilled toner and assess a swollen laptop battery, all before lunch. Each task has a safety risk: electric shock, back injury, toner exposure and battery fire. Following approved procedures protects the technician, colleagues and the equipment.
+:::
 
 ## What you need to know
 
@@ -62,7 +62,7 @@ Do not wear a wrist strap when working on high-voltage equipment such as power s
 
 ### Batteries, toner and chemicals
 
-- **Swollen or damaged lithium-ion batteries**: do not puncture, bend or charge them; store in a fire-resistant container and recycle through approved channels.
+- **Swollen or damaged lithium-ion batteries**: do not charge, bend, puncture, compress or casually remove them. Stop using the device and follow the incident procedure and manufacturer guidance. Use a fire-resistant container or approved collection method only as directed by the trained, authorized handling procedure.
 - **Toner** is a fine powder: clean spills with a **toner vacuum** or damp cloth, not a normal vacuum; wear a mask and gloves for large spills; wash with cold water.
 - **Cleaning chemicals**: use the right product (isopropyl alcohol for contacts and print heads); read the **safety data sheet (SDS)** for handling, protective equipment, first aid and disposal.
 
@@ -88,20 +88,29 @@ Technicians often carry equipment between sites. Use bags with wheels for heavy 
 
 Report injuries, electrical shocks, battery incidents and near misses through the company's process, even when nobody was hurt. Near-miss reports show risks before they cause harm, such as a frayed cable at a desk or a rack that wobbles. Fixing them is cheap compared with an injury or an equipment fire.
 
+If a task falls outside your training, the equipment procedure or local policy, stop and ask the responsible supervisor. A familiar-looking chassis does not establish that its internal parts are safe to service. Record the model and the reported symptom, keep people away from an immediate hazard, and use the approved escalation route. Do not bypass an interlock, defeat a safety device or improvise a repair to meet a deadline.
+
+Treat a swollen or damaged battery as a hazard that needs controlled handling. Do not charge, bend, puncture, compress or casually remove it. Stop using the device, keep it away from combustible materials when that can be done without handling the battery, and follow the organization's incident procedure and the manufacturer's instructions. Removal should be attempted only when the design, training and approved procedure allow it. Arrange an approved collection route; do not put the battery in ordinary waste or a general recycling bin.
+
+The safest lifting decision may be to delay the move. Check the route and destination first, consider the equipment's shape as well as its weight, and use a cart, lift or trained helpers when required by workplace rules. Do not lift an awkward load alone just because its weight seems manageable. If the route is blocked or the equipment cannot be controlled, stop and get help. A team lift needs a clear lead person and a shared plan for setting the load down.
+
+For electrical work, distinguish a routine external check from internal service. A technician can report a damaged cord or move a device only when the action is safe under local procedure. Internal work must follow the equipment guide and site isolation rules. Disconnecting power does not make every component immediately safe, so do not open a power supply or battery enclosure to inspect it. Keep the work area clear and report any shock, smoke, unusual heat or damaged insulation through the incident process.
+
 ## How it works in practice
 
 ```text
-Server PSU swap:
-  - Confirm with the server owner; schedule; shut down
-  - Unplug both power cords; wait; wrist strap to chassis
-  - Swap hot-swap PSU per vendor guide (or with power off if not hot-swappable)
+Server PSU service:
+  - Confirm the exact model and approved vendor procedure with the server owner
+  - If the procedure requires shutdown, schedule downtime, shut down and disconnect all power cords
+  - Service only a hot-swappable unit when the equipment is designed for it and you are authorized; never open the PSU
+  - Follow the vendor procedure for ESD protection and verify status after the work
 UPS units (3 x 30 kg):
   - Use a cart and the lift; team lift onto the rack shelf; mount at the bottom of the rack
 Toner spill:
   - Printer off and cool; mask and gloves; toner vacuum; damp cloth for residue; bag waste
 Swollen laptop battery:
-  - Do not charge; remove only if designed to be removed; place in fire-resistant bin
-  - Arrange recycling with the vendor or approved collector; log the incident
+  - Stop using the device; do not charge, press or casually remove the battery
+  - Follow the incident procedure and vendor guidance; arrange approved handling and collection, then log the incident
 ```
 
 ### Safety in the workplace
@@ -112,27 +121,31 @@ Keep a small safety kit in the IT room: antistatic straps and bags, nitrile glov
 
 Make sure every new technician knows where the kit is, how to use the fire extinguisher, and who to call after an incident, as part of their first-week induction.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Opening a PSU or UPS** to "have a look".
 - **Wearing a wrist strap while working on high-voltage parts.**
 - **Lifting heavy equipment alone** or with a bent back.
 - **Using a normal vacuum on toner.**
 - **Charging or storing swollen batteries** in a drawer.
 - **Water on electrical fires.**
+:::
 
-## Exam focus
+:::predict A laptop battery is visibly swollen, and the user asks you to remove it quickly so the laptop can be returned to service. What is the safe next step?
+Stop using the device and do not charge, press, puncture or casually remove the battery. Keep people away from the hazard, follow the site's incident procedure and the manufacturer's guidance, and arrange approved handling and collection. Only remove it if the device design, your training and the approved procedure all permit that work.
+:::
 
+:::exam-lens Exam focus
 - Apply electrical safety: disconnect power, avoid opening PSUs, lockout/tagout, remove jewelry.
 - Use ESD protection: wrist strap, mat, bags, grounding.
 - Use safe lifting techniques and equipment.
 - Handle batteries, toner and chemicals with SDS guidance and PPE.
 - Know fire safety basics and comply with local regulations.
+:::
 
 ## Summary
 
 - Unplug before opening; never open PSUs or UPS battery units.
 - Wrist straps and mats protect components from ESD.
 - Lift with your legs; use carts and team lifts.
-- Swollen batteries go to a fire-resistant container and recycling.
+- Stop using a device with a swollen battery. Follow manufacturer guidance and arrange approved collection by trained staff.
 - Read the SDS and wear the right PPE.

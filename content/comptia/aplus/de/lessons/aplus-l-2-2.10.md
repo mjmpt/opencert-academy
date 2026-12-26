@@ -1,14 +1,34 @@
 ---
 id: aplus-l-2-2.10
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-2.10]
 lang: de
 title: "Browser-Installation und Sicherheitseinstellungen"
 summary: "So installieren Sie Browser aus vertrauenswürdigen Quellen, überprüfen Downloads, verwalten Erweiterungen und Plug-ins, nutzen Passwortmanager, sichern Verbindungen und Zertifikate ab und konfigurieren Pop-up-Blocker, Datenschutzeinstellungen, das Löschen von Daten, privates Surfen, Synchronisierung sowie Proxy-Einstellungen."
+origin: ai-draft
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/
+    title: "Microsoft Defender SmartScreen (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["smartscreen"]
+  - url: https://www.rfc-editor.org/rfc/rfc8446
+    title: "RFC 8446 The Transport Layer Security (TLS) Protocol Version 1.3"
+    checked: 2026-11-24
+    expect: ["tls"]
+  - url: https://www.cisa.gov/secure-our-world/use-strong-passwords
+    title: "Use strong passwords (CISA)"
+    checked: 2026-11-24
+    expect: ["password"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Der Browser einer Mitarbeiterin hat drei Symbolleisten, eine Suchmaschine, die sie nicht ausgewählt hat, ständige Pop-ups und eine Warnung auf der Gehaltsabrechnungsseite des Unternehmens mit dem Hinweis „Ihre Verbindung ist nicht privat“. Außerdem speichert sie alle ihre Passwörter in einer Textdatei auf dem Desktop. Sie müssen den Browser bereinigen, die Zertifikatswarnung erklären, eine sichere Passwortspeicherung einrichten und Einstellungen anwenden, die verhindern, dass dies erneut geschieht.
+:::
 
 ## Was Sie wissen müssen
 
@@ -98,20 +118,20 @@ Dokumentieren Sie im Ticket, was Sie entfernt und geändert haben, damit dieselb
 
 Fragen Sie eine Woche später bei der betroffenen Person nach, um sicherzustellen, dass keine Pop-ups zurückgekehrt sind.
 
-## Häufige Fehler
-
+:::warning Häufige Fehler
 - **Zertifikatswarnungen auf Anmeldeseiten wegklicken.**
 - **Erweiterungen aus unbekannten Quellen installieren.**
 - **Passwörter in Dateien speichern** oder mehrfach verwenden.
 - **Glauben, dass privates Surfen Aktivitäten** vor dem Arbeitgeber oder dem Netzwerk verbirgt.
 - **Den Pop-up-Blocker für eine einzige Website komplett abschalten**, statt eine Ausnahme hinzuzufügen.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Browser aus vertrauenswürdigen Quellen installieren sowie Signaturen und Hashes überprüfen.
 - Erweiterungen und Plug-ins verwalten und Passwortmanager einsetzen.
 - Sichere Verbindungen, Zertifikate und Warnmeldungen verstehen.
 - Pop-up-Blocker, das Löschen von Daten, privates Surfen, Synchronisierung, Werbeblocker, Proxy und sicheres DNS konfigurieren.
+:::
 
 ## Zusammenfassung
 
@@ -120,3 +140,25 @@ Fragen Sie eine Woche später bei der betroffenen Person nach, um sicherzustelle
 - Zertifikatswarnungen auf Seiten mit Anmeldedaten bedeuten: anhalten und melden.
 - Setzen Sie von Adware übernommene Browser zurück und entfernen Sie unbekannte Erweiterungen.
 - Privates Surfen ist keine Anonymität.
+
+## Browser wiederherstellen und Belege sichern
+
+Erfassen Sie Browser, Profil, Symptome und ungefähren Beginn. Fragen Sie, ob eine oder alle Websites betroffen sind und ob zuvor eine Erweiterung oder Anwendung installiert wurde. Löschen Sie nicht sofort alle Daten: Das kann Sitzungsinformationen entfernen und Nutzende abmelden. Bei verwalteten Browsern prüfen Sie zuerst Richtlinien und freigegebene Erweiterungen.
+
+Untersuchen Sie bei Symbolleisten oder Weiterleitungen Erweiterungen, Herausgeber und Berechtigungen. Entfernen Sie unbekannte Elemente gemäß Richtlinie und prüfen Sie installierte Anwendungen auf zusammengehörige Software. Ein Reset setzt Suche und Startseiten zurück, ersetzt aber nicht die Ursachenprüfung. Aktualisieren Sie Browser und Betriebssystem, führen Sie den genehmigten Endpoint-Scan aus und prüfen Sie, ob dieselbe Software auf anderen Geräten installiert wurde. Bei Wiederauftreten dokumentieren und eskalieren Sie, statt das Profil wiederholt zurückzusetzen.
+
+Begrenzen Sie die Datenbereinigung auf das Symptom. Bei einer Anmeldeschleife löschen Sie nur Cookies und Cache der betroffenen Website. Informieren Sie, dass Cookies abmelden können. Funktioniert ein sauberes Profil, vergleichen Sie Erweiterungen, Cookies und Einstellungen, bevor Sie etwas übernehmen. Importieren Sie keine unbekannten Erweiterungen und kopieren Sie keine kompromittierte Konfiguration.
+
+Behandeln Sie Zertifikatswarnungen gesondert. Prüfen Sie genaue Adresse und Zertifikatsangaben. Namensabweichung, Ablauf oder nicht vertrauenswürdige Aussteller sind Gründe, vor Eingabe von Zugangsdaten anzuhalten. Bestätigen Sie die Gehaltsabrechnungs-URL über eine vertrauenswürdige interne Quelle und melden Sie den Hinweis. Installieren Sie keine Zertifikate und ändern Sie keine Vertrauenseinstellungen ohne genehmigtes Verfahren.
+
+Überführen Sie die Passwortdatei vom Desktop in den genehmigten Passwortmanager. Prüfen Sie Ziel und Wiederherstellung, importieren oder ersetzen Sie Zugangsdaten sicher und entfernen Sie die Klartextdatei nach Richtlinie. Da Inhalte offengelegt worden sein könnten, ändern Sie betroffene Passwörter gemäß Verfahren, beginnend mit wichtigen Arbeitskonten. Nutzen Sie eindeutige Passwörter und MFA. Fügen Sie die Datei keinem Ticket und keiner E-Mail bei.
+
+### Worked Example: Zertifikatswarnung bei der Gehaltsabrechnung
+
+Die Adressleiste zeigt `payroll.example.net`, der vertrauenswürdige Intranet-Link der Organisation führt zu `payroll.example.com`. Auch das Zertifikat weist den `.net`-Namen aus. Das ist eine Namensabweichung und eine verdächtige Adressdifferenz. Halten Sie vor der Anmeldung an, umgehen Sie die Warnung nicht und melden Sie eingegebene Adresse und Zertifikatsidentität. Bestätigen Sie die richtige Website über den vertrauenswürdigen Link, entfernen Sie das fragliche Lesezeichen und lassen Sie prüfen, ob Zugangsdaten eingegeben wurden. Bei Eingabe gilt das Kontoreaktionsverfahren. Die Abweichung rechtfertigt den Stopp, beweist aber nicht, wer die andere Website betreibt oder wie das Lesezeichen entstand.
+
+Dokumentieren Sie entfernte Erweiterungen und zurückgesetzte Einstellungen und prüfen Sie später, ob Pop-ups zurückkehren. Aktivieren Sie genehmigte Schutzfunktionen und behalten Sie den Pop-up-Blocker bei. Privates Surfen verbirgt Aktivitäten nicht vor Arbeitgebern oder Netzbetreibern.
+
+:::predict Die Gehaltsabrechnungswarnung zeigt eine andere Zertifikatsidentität als die Adresse, und möglicherweise wurde ein Passwort eingegeben. Was muss vor der normalen Browserbereinigung geschehen?
+Beenden Sie die Nutzung der Seite, sichern Sie Adresse und Zertifikatsabweichung als Belege, melden Sie die mögliche Offenlegung und befolgen Sie das Kontoreaktionsverfahren. Umgehen Sie die Warnung nicht und löschen Sie vorher keine Belege.
+:::

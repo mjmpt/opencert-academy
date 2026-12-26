@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An audit of a small law office's Windows PCs found: three users with local administrator rights "to install printers", BitLocker off on two laptops, Defender real-time protection turned off on one PC "because it was slow", a firewall rule allowing all inbound traffic, and a shared folder where "Everyone" has Full Control. You have a day to fix these findings without breaking anyone's work.
+:::
 
 ## What you need to know
 
@@ -118,21 +118,21 @@ Store that baseline with the network documentation and update it in the same cha
 
 Share it with the office manager too.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Giving users admin rights to solve one task.** Fix the task instead.
 - **Turning off antivirus for performance.** Use documented exclusions sparingly.
 - **"Allow all" firewall rules.** Open only specific ports for specific sources.
 - **Using Deny permissions widely.** They override group Allows and confuse access.
 - **Enabling BitLocker without saving the recovery key.**
 - **Assuming copied files keep their permissions.**
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Configure Defender Antivirus, firewall and Windows Security features.
 - Manage local users and groups, UAC and Run as administrator.
 - Apply NTFS and share permissions and work out effective access, inheritance and move versus copy behavior.
 - Use BitLocker, BitLocker To Go and EFS; know AD basics (domain, OU, GPO, folder redirection).
+:::
 
 ## Summary
 
@@ -141,3 +141,73 @@ Share it with the office manager too.
 - Effective network access = most restrictive of share and NTFS permissions.
 - BitLocker encrypts volumes; EFS encrypts files; save recovery keys.
 - Group Policy enforces settings across domain PCs.
+
+## Diagnose the law office findings
+
+Treat the audit as a set of related symptoms, not as six unrelated clicks. First establish which device and account are affected, whether the setting is locally managed or enforced by policy, and whether a change could interrupt work. Record the current state before changing it. For example, an inbound firewall rule may support a business application, even if its broad scope is unsafe. Identify the owning application and test an approved narrow replacement before removing the rule.
+
+For the users in the Administrators group, ask what printer task requires elevation. If users only need to print, deploy the printer through an approved method and return those users to standard accounts. Verify that printing works after sign-out and sign-in. Do not retain local admin membership as a convenience. For the shared folder, record the business owner and intended readers and editors. Replace broad access with role groups, then test with a representative account. NTFS and share permissions both matter for network access, so inspect both layers. If the test user still cannot open a needed file, investigate group membership and inheritance before adding an individual exception.
+
+BitLocker status should be checked on each affected volume, and recovery-key storage must be confirmed before or during enablement according to the organization's procedure. A status report that says protection is off is evidence of exposure, not proof that encryption can be enabled without preparation. Check device readiness, backup destination, and user impact. After encryption is enabled, verify reported protection status and confirm the recovery key is available to authorized support staff. Keep the key out of the ticket notes.
+
+The Defender performance complaint also needs diagnosis. Check whether the slowdown is limited to one application, occurs during scans, or affects the whole workstation. Review the current protection state and recent change history. Do not assume that turning protection off solved the cause. Restore protection, then use approved diagnostic steps and vendor guidance. Any exclusion should be narrow, justified, assigned an owner, and reviewed. An exclusion that covers a whole drive can hide unrelated files from scanning.
+
+### Worked diagnostic: inbound firewall exposure
+
+The ticket contains this evidence: `Firewall rule: Allow all inbound`, `Profile: Public`, `Remote address: Any`, and the user reports that a case application needs access to a shared folder. These facts do not show that the application needs every inbound connection. They show that a broad rule exists on a network profile where the workstation may be less trusted. The requested shared folder is ordinarily accessed as a client connection, so do not infer that the broad inbound rule is required from the user's report alone.
+
+Ask the application owner which host or service is involved and reproduce the work task with the current rule documented. Coordinate a change window if the application has a server component. Replace the broad rule only with an approved, narrowly scoped rule when its required traffic is known; otherwise remove the unnecessary rule and test the application. Confirm the Public profile remains protected, review the rule list for similar broad entries, and record the before and after state. If printing or the case application fails, restore only the documented prior configuration while investigating. Do not open a wider range as a guess.
+
+:::predict Which finding should you validate with a representative user account before closing the access change, and what two permission layers can affect access to a network share?
+Test that the intended user can perform the required file task after the broad `Everyone` grant is removed. Network access is constrained by the share permissions and the NTFS permissions; the more restrictive effective result governs.
+:::
+
+### Guided decision practice
+
+Use the decision tree to choose a safe first response to an access complaint during the audit. It models process choices only. It does not change Windows settings.
+
+```oca-lab
+{
+  "id": "aplus-2-2-5-permission-triage",
+  "type": "branch",
+  "start": "complaint",
+  "nodes": {
+    "complaint": {
+      "prompt": "A user cannot edit a shared case file after the access review. What do you check first?",
+      "choices": [
+        {
+          "label": "Confirm the user, file path, and intended role, then inspect group membership and both permission layers",
+          "next": "inspect",
+          "outcome": "Compare the user's need with group-based share and NTFS access before changing anything.",
+          "verdict": "best",
+          "explain": "This gathers the scope and evidence needed to diagnose effective access."
+        },
+        {
+          "label": "Restore Everyone Full Control so work can continue",
+          "outcome": "Broad access returns, but the audit finding remains and exposure increases.",
+          "verdict": "avoid",
+          "explain": "Do not solve a scoped access issue by restoring unrestricted permissions."
+        }
+      ]
+    },
+    "inspect": {
+      "prompt": "The user is in the correct role group. Share access permits Change, but NTFS grants Read only. What follows?",
+      "choices": [
+        {
+          "label": "Grant Full Control at the share only",
+          "outcome": "The user still cannot edit the file.",
+          "explain": "NTFS still limits access to Read. The broader share permission also exceeds the request.",
+          "verdict": "avoid"
+        },
+        {
+          "label": "Ask the data owner to confirm the required edit role, then adjust the appropriate group permission and retest",
+          "outcome": "The approved role receives only the access needed, and the task is verified.",
+          "verdict": "best",
+          "explain": "Effective network access is limited by the more restrictive share or NTFS permission."
+        }
+      ]
+    }
+  },
+  "title": "Trace shared file access"
+}
+```

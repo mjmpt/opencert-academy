@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional hospital group is standardizing telemetry across a patient scheduling platform. The platform already uses a mature logging framework and several vendor-neutral database libraries. Replacing those libraries would delay the rollout, while sending raw log lines directly to a new backend would lose trace correlation and create a second configuration system.
+:::
 
 ## What you need to know
 
@@ -91,22 +91,26 @@ Use a migration checklist rather than changing every service simultaneously:
 
 If the records appear in the backend but lack trace links, inspect context integration and the appender's access to the active context. If no records arrive, check whether the bridge is attached, whether an SDK provider is registered, whether the pipeline is enabled, and whether export errors are reported. Do not solve every symptom by changing the application logger. Each layer has a separate responsibility.
 
-## Common pitfalls
+:::predict A database library already uses OpenTelemetry API calls, but a service team wants to add useful database operation attributes without forking the library. What is the safer extension point?
+Add instrumentation around the existing library boundary or use an appropriate instrumentation library. Keep the existing code reusable and avoid a fork that couples application changes to the dependency.
+:::
 
+:::warning Common pitfalls
 - **Replacing a mature framework before testing a bridge.** A bridge can preserve call sites while a staged migration proceeds.
 - **Running both old and new appenders unknowingly.** Inventory destinations and detect duplicate events.
 - **Putting service identity in instrumentation scope.** Use resource attributes for the service and scope for the emitting library.
 - **Associating logs by parsing message text.** Use supported context integration for trace correlation.
 - **Assuming successful API calls prove backend delivery.** Check provider, pipeline, exporter, and backend independently.
 - **Forwarding every legacy field unchanged.** Review sensitive fields and field cardinality before export.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify API bridges as extension points for existing logging libraries.
 - Explain how a provider supplies API instruments to instrumentation code.
 - Distinguish the responsibility of an appender from that of an SDK exporter.
 - Separate resource attributes and instrumentation scope metadata.
 - Diagnose why a log can be emitted without being correlated or exported.
+:::
 
 ## Summary
 

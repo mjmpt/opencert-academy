@@ -1,14 +1,38 @@
 ---
 id: aplus-l-2-4.9
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-4.9]
 lang: de
 title: "Technologien für den Fernzugriff"
 summary: "Wie Techniker und Benutzer Fernverbindungen herstellen: RDP, VPN, SSH, VNC, Werkzeuge für Remote Monitoring and Management, Werkzeuge für Bildschirmfreigabe und Fernunterstützung sowie die jeweiligen Sicherheitsaspekte."
+origin: ai-draft
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/clients/remote-desktop-clients
+    title: "Remote Desktop clients (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["remote desktop"]
+  - url: https://learn.microsoft.com/en-us/windows/client-management/client-tools/quick-assist
+    title: "Quick Assist (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["quick assist"]
+  - url: https://www.rfc-editor.org/rfc/rfc4251
+    title: "RFC 4251 The Secure Shell (SSH) Protocol Architecture"
+    checked: 2026-11-24
+    expect: ["secure shell"]
+  - url: https://csrc.nist.gov/pubs/sp/800/46/r2/final
+    title: "NIST SP 800-46 Rev. 2 Guide to Enterprise Telework, Remote Access, and BYOD Security"
+    checked: 2026-11-24
+    expect: ["telework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Unternehmen beschäftigt Mitarbeitende, die drei Tage pro Woche im Homeoffice arbeiten, einen Helpdesk, der sie aus der Ferne unterstützt, einen Linux-Webserver in einem Rechenzentrum sowie einen externen IT-Dienstleister, der die Server verwaltet. Im letzten Monat drang ein Angreifer über einen Remote-Desktop-Port ein, der „vorübergehend“ ins Internet geöffnet worden war. Der IT-Leiter wünscht ein klares Konzept für den Fernzugriff: welches Werkzeug für welchen Zweck und wie jedes einzelne abgesichert wird.
+:::
 
 ## Was Sie wissen müssen
 
@@ -53,6 +77,14 @@ Viele Organisationen wechseln von „per VPN mit dem Netzwerk verbinden“ zu **
 
 Mitarbeitende im Homeoffice benötigen klare Vorgaben: Unternehmensgeräte verwenden, diese aktuell halten, sich über das genehmigte VPN oder freigegebene Apps verbinden, öffentliches WLAN nicht ohne VPN nutzen, den Bildschirm zu Hause sperren und verlorene Geräte sofort melden. Eine kurze Richtlinie für mobiles Arbeiten und eine einseitige Einrichtungsanleitung verhindern viele Tickets und Vorfälle.
 
+### Fernzugriff schichtweise eingrenzen
+
+Beginnen Sie mit dem genauen Werkzeug und der Fehlerstelle. Kann ein Benutzer über VPN eine Dateifreigabe nicht erreichen, kommen Anmeldung, MFA, Gerätekonformität, Tunnel, DNS oder Ressourcenberechtigung infrage. Bestätigen Sie, ob die VPN-Anmeldung gelingt, das Gerät die erforderliche Richtlinie erfüllt und andere interne Ressourcen erreichbar sind. Testen Sie anschließend den benannten Dateidienst und prüfen Sie genehmigte Verbindungsprotokolle. Behandeln Sie nicht jeden Fernzugriffsfehler als Firewallproblem und deaktivieren Sie keine Sicherheitsprüfung, nur um die Sitzung herzustellen.
+
+Prüfen Sie bei Remote Desktop oder SSH, ob das Zielgerät online ist, das Konto berechtigt ist und die Verbindung den genehmigten Pfad nimmt. RDP muss auf Admin-VPN oder Gateway begrenzt sein, mit NLA und erforderlicher MFA. SSH verwendet den genehmigten Schlüssel und Quellbeschränkungen. Ein Dienst, der im Büro erreichbar ist, aber nicht von zu Hause, kann absichtlich vor direktem Internetzugriff geschützt sein. Der Benutzer muss dann den genehmigten VPN- oder Gatewaypfad nutzen. Fügen Sie niemals als schnelle Lösung eine eingehende Internetregel hinzu.
+
+Bestätigen Sie bei einer Helpdesk-Bildschirmfreigabe, dass der Benutzer die Sitzung gestartet oder genehmigt hat und sieht, wann die Fernsteuerung aktiv ist. Erklären Sie die einzelnen Schritte, vermeiden Sie den Blick auf nicht benötigte persönliche Daten und beenden Sie die Sitzung nach Abschluss. Prüfen Sie vor dem Zugang eines Anbieters Ticketfreigabe, benanntes Konto, Zeitlimit, Berechtigungen und Sitzungsprotokoll. Entziehen Sie nach der Arbeit temporären Zugriff und bestätigen Sie, dass der Dienst funktioniert, ohne ein nicht genehmigtes Fernwerkzeug oder dauerhaftes Konto zurückzulassen.
+
 ## So funktioniert es in der Praxis
 
 Das neue Konzept des Unternehmens:
@@ -88,20 +120,24 @@ Prüfen Sie nach dem Vorfall die Firewall auf eingehende Regeln, die Fernzugriff
 
 Dokumentieren Sie jede Überprüfung und ihr Ergebnis, damit Prüfer und der IT-Leiter nachvollziehen können, dass der Fernzugriff dauerhaft und über Personalwechsel hinweg unter Kontrolle bleibt.
 
-## Häufige Fehler
-
+:::warning Häufige Fehler
 - **RDP ins Internet öffnen**, „nur für ein Wochenende“.
 - **Unverschlüsseltes VNC** über nicht vertrauenswürdige Netze nutzen.
 - **Passwort-basiertes SSH ohne Schlüssel** auf aus dem Internet erreichbaren Servern.
 - **Dauerhafter Anbieterzugriff** mit gemeinsam genutzten Zugangsdaten.
 - **Fernwartung ohne Zustimmung** oder Benachrichtigung des Benutzers.
 - **Ungepatchte VPN-Appliances.**
+:::
 
-## Prüfungsschwerpunkt
+:::predict Eine externe Administratorin erreicht einen Windows-Server über das Admin-VPN, kann aber von ihrem privaten Internetanschluss keine RDP-Verbindung herstellen. Die Firewall hat wie vorgeschrieben keine eingehende Regel für Port 3389. Sollten Sie für ihre Adresse eine temporäre Internetregel hinzufügen?
+Nein. Die blockierte direkte Verbindung ist erwartet. Bestätigen Sie VPN-Verbindung, Kontoberechtigung, NLA und den genehmigten Gatewaypfad und nutzen Sie dann RDP über diesen Weg. Dokumentieren Sie die Prüfung und lassen Sie die öffentliche Firewall geschlossen. Eine temporäre Ausnahme würde den Dienst exponieren und das Zugriffskonzept umgehen, statt ein bestätigtes Zugriffsproblem zu beheben.
+:::
 
+:::exam-lens Prüfungsschwerpunkt
 - Vergleichen Sie RDP, VPN, SSH, VNC, RMM, Werkzeuge für Fernunterstützung, Desktop-Management, Videokonferenzen und Werkzeuge für Dateiübertragung.
 - Wählen Sie die passende Fernzugriffsmethode für ein Szenario.
 - Wenden Sie Sicherheitsmaßnahmen an: MFA, Gateways, schlüsselbasiertes SSH, Verschlüsselung, Zustimmung, Kontrollen für externe Dienstleister und Protokollierung.
+:::
 
 ## Zusammenfassung
 

@@ -1,14 +1,34 @@
 ---
 id: aplus-l-2-3.2
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-3.2]
 lang: de
 title: "PC-Sicherheitsprobleme beheben"
 summary: "So erkennen und beantworten Sie Anzeichen einer Kompromittierung auf einem PC: Browser-Weiterleitungen, Pop-ups, Zertifikatswarnungen, deaktivierte Sicherheitswerkzeuge, unerwartete Dateien und Änderungen, Desktop-Benachrichtigungen, Lösegeldforderungen, fehlgeschlagene OS-Updates sowie E-Mail-Anzeichen eines übernommenen Kontos."
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+    title: "NIST SP 800-61 Rev. 3 Incident Response Recommendations"
+    checked: 2026-11-24
+    expect: ["incident response"]
+  - url: https://csrc.nist.gov/pubs/sp/800/83/r1/final
+    title: "NIST SP 800-83 Rev. 1 Guide to Malware Incident Prevention and Handling for Desktops and Laptops"
+    checked: 2026-11-24
+    expect: ["malware"]
+  - url: https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/
+    title: "Microsoft Defender SmartScreen (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["smartscreen"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Eine Projektleiterin ruft an, weil „etwas mit meinem PC nicht stimmt“. Der Browser öffnet eine fremde Suchseite, Windows-Sicherheit meldet, dass der Schutz von einer unbekannten App verwaltet wird, Dateien auf ihrem Desktop haben die neue Endung `.lockd` und Kolleginnen berichten, dass sie E-Mails von ihr über eine „überfällige Rechnung“ erhalten haben. Sie fragt, ob sie neu starten und weiterarbeiten soll. Sicherheitssymptome schnell zu erkennen und in der richtigen Reihenfolge zu reagieren, begrenzt den Schaden.
+:::
 
 ## Was Sie wissen müssen
 
@@ -86,19 +106,19 @@ Halten Sie die vereinbarten Änderungen jeweils mit verantwortlicher Person und 
 
 Teilen Sie anschließend eine kurze, nicht-technische Zusammenfassung mit der Belegschaft.
 
-## Häufige Fehler
-
+:::warning Häufige Fehler
 - **Bei Anzeichen von Ransomware neu starten oder „einfach weiterarbeiten“.**
 - **Einen PC mit Ransomware oder unerlaubtem Fernzugriff bereinigen statt neu aufsetzen.**
 - **Cloud-Konto und Postfachregeln der betroffenen Person vergessen.**
 - **Netzwerkfreigaben ignorieren**, auf die das kompromittierte Konto zugreifen konnte.
 - **Jede Zertifikatswarnung als Angriff behandeln**, ohne zuvor die Systemuhr zu prüfen.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Symptome erkennen: Weiterleitungen, Pop-ups, Zertifikatswarnungen, deaktivierte Sicherheit, umbenannte Dateien, Lösegeldforderungen, fehlgeschlagene Updates, übernommene E-Mail-Konten, Desktop-Warnungen.
 - In der richtigen Reihenfolge reagieren: eindämmen, melden, Konten schützen, Umfang ermitteln, beheben, wiederherstellen, lernen.
 - Gezielte Maßnahmen für Browser-Hijacks, gefälschte Zertifikate, deaktivierten Schutz, Ransomware und E-Mail-Kompromittierung anwenden.
+:::
 
 ## Zusammenfassung
 
@@ -107,3 +127,15 @@ Teilen Sie anschließend eine kurze, nicht-technische Zusammenfassung mit der Be
 - Konten von einem sauberen Gerät aus absichern.
 - Nach Ransomware oder Kompromittierung über Fernzugriff das System neu aufsetzen.
 - Aus sauberen Backups wiederherstellen und Nutzende schulen.
+
+## Sicherheitsvorfall: Geräte- und Kontobelege zusammenführen
+
+Der Bericht der Projektleiterin enthält mehrere unabhängige Anzeichen: eine unbekannte Browser-Suchseite, Schutz durch eine unbekannte App, umbenannte Dateien und Nachrichten, die sie nicht versandt hat. Die umbenannten Dateien und die E-Mail-Aktivität machen daraus einen Vorfall, auch wenn die Browseränderung allein eine unerwünschte Erweiterung sein könnte. Bitten Sie die Person, den PC nicht weiter zu bedienen. Folgen Sie dem Eindämmungsprozess der Organisation, trennen Sie die Netzwerkverbindung und kontaktieren Sie das Sicherheitsteam. Notieren Sie, wann die Änderungen erstmals auffielen, und bewahren Sie Lösegeldforderung und sichtbare Fehlermeldungen auf. Löschen Sie keine umbenannten Dateien und führen Sie keine improvisierte Bereinigung aus, die Belege vernichten könnte.
+
+Wegen der E-Mail-Aktivität muss die Untersuchung auch das Identitätskonto einbeziehen. Autorisierte Einsatzkräfte prüfen von einem sauberen Verwaltungsgerät aus aktive Sitzungen und Postfachregeln und schützen das Konto nach dem Vorfallverfahren. Prüfen Sie, ob das Konto Nachrichten an interne oder externe Empfänger gesendet hat und ob freigegebene Ordner erreichbar waren. Wurden auch Dateien auf einer Netzwerkfreigabe verändert, notieren Sie Freigabe und Zeitpunkt der ersten Beobachtung und stimmen Sie die Eindämmung mit der zuständigen Person ab. Ziel ist, weiteren Schaden zu verhindern und zugleich genügend Informationen zur Bestimmung des Umfangs zu erhalten.
+
+Die Belege passen zu einer möglichen Kompromittierung des Endgeräts und einem möglichen Missbrauch des Kontos. Sie zeigen für sich allein weder den ursprünglichen Zugangsweg noch, welche Dateien aufgerufen wurden. Leiten Sie aus einer Dateiendung keine bestimmte Malware-Familie ab. Das Sicherheitsteam kann diese Fragen anhand gesicherter Protokolle, Endgerätedaten und Kontoaktivitäten untersuchen. Im Helpdesk-Ticket stehen Beobachtungen, ergriffene Maßnahmen, die Eskalationsstelle und offene Fragen. Nach der Eindämmung kann die Organisation entscheiden, ob sie das Gerät neu aufsetzt, saubere Daten wiederherstellt und betroffene Personen informiert. Geben Sie den PC nicht allein deshalb wieder frei, weil der Desktop normal aussieht.
+
+:::predict Welche Belege machen dieses Ticket schon vor der Ursachenklärung zu einem eskalationspflichtigen Vorfall?
+Belege: Dateien haben eine neue Endung, die Person hat die beobachteten Nachrichten nicht gesendet, und eine unbekannte App steuert den Schutz. Diese unabhängigen Anzeichen sprechen für eine mögliche Kompromittierung von Dateien und Konto. Sichern Sie die Details und folgen Sie der Eindämmung für Sicherheitsvorfälle. Sie beweisen weder einen bestimmten Angreifer noch eine bestimmte Malware-Familie.
+:::

@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A nonprofit receives a grant that requires "workstation security in line with good practice" within 60 days. Their 25 PCs have no screen lock, a shared "office" account on three reception PCs, passwords on sticky notes, AutoPlay on, and several PCs that have not had updates in months. The director asks you for a checklist that you can apply to every PC and explain to staff. This lesson builds that checklist.
+:::
 
 ## What you need to know
 
@@ -123,20 +123,20 @@ Review the checklist once a year against current guidance, such as the CIS Bench
 
 Keep each yearly version so changes can be traced.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Shared accounts at reception or shop counters.** Use named accounts with quick switching.
 - **Long screen lock times "for convenience".** Unattended PCs left signed in are easy targets.
 - **Forced 30-day password changes** that lead to predictable patterns. Prefer long passphrases plus MFA.
 - **Local admin password identical on all PCs.** One leak opens every machine; use LAPS.
 - **Hardening without telling users.** Explain changes, or users find workarounds.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Apply data-at-rest encryption and backup practices.
 - Configure password policies, account lockout, MFA, default account changes and least privilege.
 - Configure screen locks, timeouts and AutoRun/AutoPlay settings.
 - Keep systems patched, protected and with unnecessary services disabled.
+:::
 
 ## Summary
 
@@ -145,3 +145,23 @@ Keep each yearly version so changes can be traced.
 - Lock screens quickly; teach Win + L.
 - Turn off AutoPlay and unused services.
 - Patch on a schedule and measure compliance.
+
+## Make the baseline repeatable
+
+Start with an inventory that identifies each device, assigned user, operating system, management method, and business purpose. Similar systems can share a baseline, but exceptions need evidence. A reception PC may need a shared workflow, yet that does not require a shared identity. Give each staff member a named account and use an approved role or managed sign-in method for the reception task. A named account makes troubleshooting and review possible.
+
+Set an owner for each baseline item. The endpoint administrator owns update and protection status, the user confirms that business tasks still work, and the manager approves exceptions that affect workflow. Keep exceptions specific: describe the device, setting, reason, compensating measure, owner, and review date. “The app needs it” is not enough detail to justify leaving AutoPlay enabled or delaying updates indefinitely. Ask which app, which workflow, and what evidence supports the request. If vendor instructions require a setting, record that reference and limit the exception to affected devices.
+
+Patching needs a staged process. Identify available updates, apply them to a representative group, and check sign-in, printing, network access, and essential applications. Then schedule wider deployment and track devices that missed the window. A device that is offline is not compliant merely because a deployment was sent. Follow up with its assigned user and confirm the installed state. If an update causes a failure, capture the device, update, symptoms, and recovery action for the responsible administrator. Avoid disabling update controls as a quick fix.
+
+Screen locking and user habits belong in the plan. Configure automatic locking through the supported management method, explain how to lock a screen when stepping away, and show staff how to report a lost device or suspected password exposure. Teach people to use unique credentials in the approved password manager and avoid shared accounts. If a password may have been exposed, follow account recovery procedure and review sign-in activity as directed by the security team. Never ask a user to send a password in a ticket.
+
+### Worked diagnostic: delayed updates
+
+The inventory shows three PCs with old update dates. Two have been powered off during scheduled maintenance. The third is in use daily, but its user reports repeated restart prompts and a bookkeeping application that failed after the last update. The evidence supports different next steps. Contact the two absent users and arrange a supported update window, then verify the installed state. For the third PC, capture update history and the application's exact symptom, check for a documented compatibility issue, and coordinate a test or remediation. Do not label all three devices “update blocked” or disable updates across the fleet. Track the third as an exception only with an owner, evidence, and review date.
+
+Review the baseline after material changes such as a new device type, application, or management platform. Compare actual endpoint reports with expected state. A report that a policy was assigned is not the same as a report that it applied. Sample a device directly when management data is unclear. Close the review with counts, unresolved devices, and named follow-up owners. Aggregate success percentages can hide a few endpoints that never checked in.
+
+:::predict Three PCs missed updates. Two were powered off during rollout, while one has an application failure after an update. Why should the technician track them as separate cases?
+The first two need a supported maintenance window and an installed-state check. The third needs evidence-based compatibility troubleshooting with the application owner. Treating every case as one update failure hides the different cause and next action.
+:::

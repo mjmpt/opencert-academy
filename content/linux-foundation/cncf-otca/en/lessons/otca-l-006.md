@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A payment platform already has automatic spans for HTTP requests and database calls. During an incident, the support team cannot tell whether a slow request waited for a fraud check, a payment authorization, or a retry. The service team needs application-specific spans and a bounded metric that clarify the path without recording payment credentials or changing transaction decisions.
+:::
 
 ## What you need to know
 
@@ -107,22 +107,82 @@ Then use a controlled load test to check whether the new instrumentation creates
 
 For deployment, roll out to one instance or a small service group, compare the new measurements with the existing dashboards, then expand. Keep the change reversible through the established deployment configuration. If data unexpectedly contains a secret, disable or filter the affected telemetry, follow incident procedures, and remove the unsafe attribute at its source. A Collector transform can be a useful additional control, but it is not a reason to knowingly emit sensitive data from the application.
 
-## Common pitfalls
+:::predict A span appears in application code but nothing reaches the staging backend. Which distinct configuration boundary should you inspect before changing the span attributes?
+Verify that the SDK provider, processing or reader path, and exporter are configured and registered. Successful API calls alone do not prove export.
+:::
 
+### Worked case: add one useful operation measurement
+
+A notification service has a dashboard for delivery attempts but cannot explain why a small set of messages take several seconds. The team considers adding a span around the queue client, a counter for every message identifier, or a histogram for delivery duration. A quick trace review shows the queue call is short and the delay occurs in the provider submission operation. The first candidate would measure the wrong boundary, and a counter dimension containing message IDs would create a distinct series for individual messages.
+
+The team defines the question as “How long does provider submission take, and how often does it return an approved outcome or a technical failure?” They add a stable span around submission and a duration histogram with a bounded provider result category. The active request context is passed so the span remains a child of the message processing trace. The span name describes the operation rather than embedding a destination address. The result attribute uses a small reviewed set; message content, address, token, and exception text are excluded.
+
+In staging, one successful submission and one controlled timeout are exercised. Both spans end, the failure span records an error status according to the chosen language SDK behavior, and the histogram records one observation for each attempt. The exception still reaches the retry handler. The team verifies that no provider credential appears in exported attributes and that the SDK is actually initialized. This separates instrumentation API usage from export configuration: code can compile and create measurements while no configured SDK sends them anywhere.
+
+The rollout starts on a small instance group. Engineers compare the new duration distribution with existing queue age and delivery outcome measures. If the span count rises but user-visible completion does not change, the new data may be describing activity without improving the operational decision. If the histogram shows a tail, traces can help inspect individual examples, subject to sampling. The team keeps the change reversible and records the approved attribute set so later contributors do not add high-cardinality fields casually.
+
+```oca-lab
+{
+  "id": "otca-branch-006",
+  "type": "branch",
+  "title": "Find a missing custom span",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A manual span is present in code but absent from the staging backend. What should be verified first?",
+      "choices": [
+        {
+          "label": "Verify SDK provider registration and the configured processing or reader and exporter path.",
+          "next": "second",
+          "outcome": "The evidence is narrowed to the relevant operation and configuration boundary.",
+          "verdict": "best",
+          "explain": "This check tests the leading distinction without assigning an unsupported cause."
+        },
+        {
+          "label": "Add a unique request identifier to every metric and wait for a new series.",
+          "outcome": "The original evidence remains ambiguous and the investigation gains risk or noise.",
+          "verdict": "avoid",
+          "explain": "This action either changes several variables or mistakes a signal boundary for end-to-end proof."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The provider and exporter are configured, but no span is exported. What is the best next check?",
+      "choices": [
+        {
+          "label": "Rename the span repeatedly because naming controls whether it is exported.",
+          "outcome": "The conclusion is not supported by the available evidence.",
+          "verdict": "avoid",
+          "explain": "Duration location, mismatched operation outcomes, and span naming each have limits that this choice ignores."
+        },
+        {
+          "label": "Confirm the instrumented code path runs, then inspect sampling, processor or reader behavior, and exporter diagnostics.",
+          "outcome": "The finding stays bounded to tested behavior and a verified telemetry path.",
+          "verdict": "best",
+          "explain": "A controlled comparison distinguishes competing explanations and validates what the signal can establish."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Starting a span without the active context.** Pass or propagate the current context so the operation stays in its request trace.
 - **Using unique values in span names or metric attributes.** Keep names stable and dimensions bounded to control volume and protect identifiers.
 - **Recording every function call.** Instrument meaningful operations tied to an operational question.
 - **Treating a valid business outcome as an exception.** Define business results separately from technical failures.
 - **Assuming API calls guarantee export.** Check that an SDK provider, processor or reader, and exporter are configured for the application.
 - **Treating pseudocode as a language reference.** Consult the official API for the runtime and test both completion paths.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how application instrumentation adds business-specific telemetry beyond automatic integrations.
 - Identify the importance of ending spans and preserving parent context.
 - Select counters, histograms, traces, and logs according to the operational question.
 - Distinguish the OpenTelemetry API from the SDK implementation and export configuration.
 - Recognize cardinality and sensitive-data risks in attributes and metric dimensions.
+:::
 
 ## Summary
 

@@ -29,9 +29,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare scheduling platform sees a rise in failed API requests after a gateway migration. The mobile, web, and appointment services emit HTTP spans, but each uses different names for method, route, and status. The on-call team needs a common view while ensuring that patient identifiers in URLs do not enter telemetry.
+:::
 
 ## What you need to know
 
@@ -96,22 +96,82 @@ If a client request traverses a proxy, the team preserves the distinction betwee
 | `http.response.status_code` | HTTP response status | Calculate response classes and failure rates |
 | `error.type` | Error classification when applicable | Group failures by cause without marking success as error |
 
-## Common pitfalls
+:::predict The edge records an accepted response while a downstream inventory operation records a server error. Does the edge record prove the user’s inventory operation succeeded?
+No. The records describe different boundaries. Check the asynchronous completion outcome and align each dashboard with the operation it measures.
+:::
 
+### Worked case: interpret an HTTP failure consistently
+
+Two services disagree about an increase in failed requests. The edge service records a successful response for some calls, while the inventory service records server errors. A dashboard groups both services under a generic status field and reports a lower error rate than the inventory team expects. Plausible explanations include a real difference in what each service observes, incorrect status mapping, or a dashboard query that combines unlike records.
+
+The integration owner samples one request from each service and checks the emitted HTTP attributes against the documented convention used by the instrumentation version. The edge span ends after returning an accepted response because its work is asynchronous. The inventory span represents a later attempt to reserve stock and records a server-side failure. These are different operations and response points. The edge record is not evidence that the final inventory operation succeeded. The team also finds that one custom attribute uses an older name, causing the dashboard query to omit part of the inventory population.
+
+The team updates the query to use the convention-aligned attributes and labels the edge measure as request acceptance, not completed fulfillment. They keep separate views for edge acceptance and inventory reservation outcome. A controlled test with a known inventory failure confirms that the inventory span and metric now appear in the expected group. The result resolves the dashboard disagreement without forcing the two services to claim the same outcome. The evidence does not establish a general user-impact rate until the asynchronous completion measure is also checked.
+
+When applying a convention, identify the operation boundary, the source of each value, and whether the attribute is required or optional for the relevant instrumentation. Do not copy a field merely because a similarly named one exists in another protocol or version. Review cardinality and privacy as well as spelling. A semantically correct attribute with an unbounded identifier can still create an operational problem. Document any translation from application state to telemetry, then test success, failure, and asynchronous completion paths separately.
+
+```oca-lab
+{
+  "id": "otca-branch-004",
+  "type": "branch",
+  "title": "Interpret the inventory response",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "An edge service shows accepted responses while inventory records failures. What evidence should be checked first?",
+      "choices": [
+        {
+          "label": "Compare operation boundaries and inspect correlated evidence for one affected request.",
+          "next": "second",
+          "outcome": "The evidence is narrowed to the relevant operation and configuration boundary.",
+          "verdict": "best",
+          "explain": "This check tests the leading distinction without assigning an unsupported cause."
+        },
+        {
+          "label": "Treat the edge accepted response as proof that inventory completed.",
+          "outcome": "The original evidence remains ambiguous and the investigation gains risk or noise.",
+          "verdict": "avoid",
+          "explain": "This action either changes several variables or mistakes a signal boundary for end-to-end proof."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The trace shows a short edge operation and a downstream inventory failure. What is the best next interpretation?",
+      "choices": [
+        {
+          "label": "Combine accepted requests and completed inventory into one success measure.",
+          "outcome": "The conclusion is not supported by the available evidence.",
+          "verdict": "avoid",
+          "explain": "Duration location, mismatched operation outcomes, and span naming each have limits that this choice ignores."
+        },
+        {
+          "label": "Measure asynchronous completion separately and test a known inventory failure against the corrected query.",
+          "outcome": "The finding stays bounded to tested behavior and a verified telemetry path.",
+          "verdict": "best",
+          "explain": "A controlled comparison distinguishes competing explanations and validates what the signal can establish."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Grouping by raw paths.** Use route templates where possible and assess whether concrete values contain identifiers.
 - **Confusing client and server telemetry.** Select conventions for the span side and operation being described.
 - **Renaming based on a key name alone.** Confirm value meaning, type, and scope before mapping legacy fields.
 - **Capturing opt-in headers by default.** Headers can contain credentials or personal data; collect only what has a reviewed purpose.
 - **Treating a business rejection as transport failure.** Classify errors according to the actual protocol and operation outcome.
 - **Changing dashboards and emitters at once.** Use a canary, compatibility query, and planned removal for the old field.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify common HTTP semantic attributes and their distinct purposes.
 - Distinguish a concrete path from a route template and consider cardinality.
 - Read requirement levels for the relevant span type before deciding what to emit.
 - Recognize privacy risks in URL, header, and request-body data.
 - Plan a schema migration that protects dashboards during an instrumentation rollout.
+:::
 
 ## Summary
 

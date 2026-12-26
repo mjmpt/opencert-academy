@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A delivery platform receives a checkout request, calls inventory, and then schedules an asynchronous shipment job. During a latency incident, the dashboard shows fragments and the team is unsure whether the missing parent span means a new trace began. The on-call engineer needs to interpret identifiers and relationships without mistaking data gaps for separate operations.
+:::
 
 ## What you need to know
 
@@ -89,20 +89,75 @@ First compare trace IDs. Different trace IDs usually indicate separate traces, t
 
 Do not infer child existence from a parent record. Parent spans do not contain a complete inventory of descendants. Also avoid using a request identifier as a replacement for trace and span identifiers. Business identifiers may be useful attributes, but trace identity and parentage are carried by the span context fields.
 
-## Common pitfalls
+### Evidence review and decision
 
+A checkout trace view contains checkout server span A and inventory server span C. C has trace ID T and parent span ID B, but B is absent from the query. Two explanations compete: the inventory operation began a new trace, or an upstream span was sampled out, delayed, filtered, or otherwise unavailable. Since C retains T and names B as parent, the identifiers support a missing record in the same trace. The operator checks query filters and export evidence before changing instrumentation. A later batch job is different: it deliberately starts a new trace and links to the producer context, preserving causal reference without claiming direct parentage.
+
+```oca-lab
+{
+  "id": "otca-010-evidence-branch",
+  "type": "branch",
+  "title": "Reconstruct the fragmented checkout trace",
+  "prompt": "Use the incident evidence to select the best next operational decision at each step.",
+  "start": "step-one",
+  "nodes": {
+    "step-one": {
+      "prompt": "The checkout server span has trace ID T and span ID A. The inventory server span has trace ID T, span ID C, and parent span ID B. Span B is absent from the selected view. Choose the sound interpretation.",
+      "choices": [
+        {
+          "label": "Treat C as a fragment of trace T with an unresolved parent, then check sampling, export, retention, and query filters for B.",
+          "explain": "The matching trace ID and explicit parent ID preserve the known relationship. Missing data does not turn C into a root.",
+          "next": "relationship",
+          "verdict": "best",
+          "outcome": "Evidence based decision selected"
+        },
+        {
+          "label": "Rewrite C as a root because its parent record is not visible.",
+          "explain": "That erases the parent relationship already carried by C and confuses query completeness with trace identity.",
+          "verdict": "avoid",
+          "outcome": "Unsupported decision avoided"
+        }
+      ]
+    },
+    "relationship": {
+      "prompt": "A shipment consumer processes messages from two producer traces and should form its own processing trace. How should it retain causal context?",
+      "choices": [
+        {
+          "label": "Assign both producer span IDs as the consumer span parent.",
+          "explain": "A span has a direct parent relationship, not multiple parent IDs. Links are the appropriate relationship for these multiple causes.",
+          "verdict": "avoid",
+          "outcome": "Unsupported decision avoided"
+        },
+        {
+          "label": "Start a new root trace and add links to both producer span contexts.",
+          "explain": "Links represent multiple causal references while keeping the consumer trace separate. Neither producer is falsely selected as the sole direct parent.",
+          "verdict": "best",
+          "outcome": "Evidence based decision selected"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict A child span carries trace ID T and parent span ID B, but B is missing from the view. Should the operator create a new root span for the child?
+No. Keep the child in trace T with its unresolved parent reference. Check sampling, export, retention, and query filters to explain the absent record. The available identifiers already establish the relationship.
+:::
+
+:::warning Common pitfalls
 - **Assuming a trace is one exported record.** A trace is reconstructed from individual spans that share a trace ID and relationships.
 - **Treating a missing parent as a new root.** Check trace ID and parent ID; collection gaps commonly create fragments.
 - **Using a link as a parent edge.** A link adds a causal reference but does not establish parentage or merge trace IDs.
 - **Reading timestamps as the only ordering signal.** Clock differences can distort cross-process wall-clock order; inspect causal identifiers too.
 - **Assuming the root proves completeness.** Sampling, loss, filtering, and delayed work can hide other spans.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the role of trace ID, span ID, and parent span ID in a trace.
 - Distinguish direct parent-child causality from a link to another span context.
 - Interpret a missing parent as a possible incomplete trace rather than automatic evidence of a separate trace.
 - Explain why spans can be assembled independently of export order.
+:::
 
 ## Summary
 

@@ -29,9 +29,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer has three teams instrumenting checkout, inventory, and delivery services. Each team records the deployment name under a different key, so the incident dashboard cannot group errors by production release. The observability lead needs a consistent attribute vocabulary without forcing teams to share application code.
+:::
 
 ## What you need to know
 
@@ -94,22 +94,36 @@ The same method applies when a vendor agent or library emits a legacy attribute.
 | Span or log attributes | Details of one operation or record | Filter HTTP requests by method or route |
 | Custom attributes | Domain-specific information without a matching convention | Record a documented business workflow category |
 
-## Common pitfalls
+:::predict Two service groups have different names but share a deployment identifier. What should you inspect before declaring that two services have different reliability?
+Compare the emitted resource identity and configuration paths. A naming inconsistency can split one population in a backend; preserve genuine scope distinctions and verify the corrected grouping.
+:::
 
+### Worked case: repair a misleading service identity
+
+A platform team sees two apparent checkout services in its telemetry backend. One has a high error rate and the other looks healthy. The incident channel suggests a partial outage, but a release engineer suspects inconsistent resource attributes. Three explanations remain: separate deployments are behaving differently, one service is emitting duplicate telemetry, or the service identity is changing between instrumentation paths.
+
+The team compares resource attributes on records from both groups. The service name differs only in capitalization and one group is missing the deployment environment. Their instrumentation scope names are also different, which first appears to support separate producers. The team then compares stable deployment identifiers and confirms both groups came from the same rollout and instance set. A release diff shows that one instrumentation path sets service identity from a configuration value while another uses a default. The differing labels split one population in the backend.
+
+The fix is to define the service identity once at process configuration and apply it consistently to both paths. The team preserves the distinction between resource attributes, which describe the emitting entity, and instrumentation scope, which identifies the instrumentation source. It does not merge every differing field: the scope difference remains useful and accurately describes two instrumentation libraries. After a controlled restart, new records share the intended resource identity, while the existing scope values remain distinct. The apparent error-rate split disappears when the query groups the same service population.
+
+Before changing a name, check whether it is part of an established semantic convention and whether downstream dashboards, alerts, or service maps use it. A spelling fix can alter grouping and create an apparent reset in historical series. Record the old and new identity, the rollout boundary, and any dashboard query changes. Attribute consistency improves comparability, but it cannot repair missing records or incorrect instrumentation. Validate the emitted resource values at the source and verify how the backend groups them. The diagnostic conclusion is that inconsistent identity caused a misleading view, not that the underlying errors were imaginary.
+
+:::warning Common pitfalls
 - **Treating a familiar key as equivalent.** Check the documented meaning and value type before mapping a custom name to a standard one.
 - **Putting instance details in every span.** Use resource identity for producer-level facts and operation attributes for request-level facts.
 - **Assuming the convention creates data.** Verify that the instrumentation emits the attribute and that the SDK version supports it.
 - **Collecting every available value.** Review privacy, retention, access, and cardinality before capturing headers, identifiers, or raw paths.
 - **Changing names without migration.** Support old and new data deliberately, test consumer queries, and set a date to remove compatibility handling.
 - **Ignoring stability status.** Check current stability and migration notes before depending on an evolving convention.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain why shared semantic names make telemetry interoperable.
 - Distinguish resource identity from instrumentation scope and operation attributes.
 - Select a standard convention only when its documented meaning matches the data.
 - Use requirement level and stability information to guide instrumentation decisions.
 - Recognize that conventions do not replace privacy and cardinality controls.
+:::
 
 ## Summary
 

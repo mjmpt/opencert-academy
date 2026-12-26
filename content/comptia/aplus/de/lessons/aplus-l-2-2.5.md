@@ -1,14 +1,38 @@
 ---
 id: aplus-l-2-2.5
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-2.5]
 lang: de
 title: "Windows-Sicherheitseinstellungen: Defender, Firewall, Konten, Berechtigungen und Verschlüsselung"
 summary: "So konfigurieren Sie Windows Security (Defender Antivirus, Firewall), Benutzer und Gruppen, NTFS- und Freigabeberechtigungen, UAC, Als Administrator ausführen, BitLocker und EFS sowie Active Directory-Grundlagen für eine sichere Windows-Arbeitsstation."
+origin: ai-draft
+sources:
+  - url: https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-windows
+    title: "Microsoft Defender Antivirus in Windows (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["microsoft defender antivirus"]
+  - url: https://learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/
+    title: "User Account Control (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["user account control"]
+  - url: https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/
+    title: "BitLocker overview (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["bitlocker"]
+  - url: https://learn.microsoft.com/en-us/windows/win32/fileio/file-security-and-access-rights
+    title: "File security and access rights (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["access rights"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Audit der Windows-PCs einer kleinen Anwaltskanzlei ergab folgende Mängel: drei Benutzer mit lokalen Administratorrechten „um Drucker zu installieren“, deaktiviertes BitLocker auf zwei Laptops, abgeschalteter Defender-Echtzeitschutz auf einem PC „weil er langsam war“, eine Firewall-Regel, die sämtlichen eingehenden Datenverkehr zulässt, und ein freigegebener Ordner, bei dem „Everyone“ Vollzugriff hat. Sie haben einen Tag Zeit, diese Punkte zu beheben, ohne die Arbeit der Mitarbeitenden zu unterbrechen.
+:::
 
 ## Was Sie wissen müssen
 
@@ -94,21 +118,21 @@ Legen Sie diese Baseline bei der Netzwerkdokumentation ab und aktualisieren Sie 
 
 Teilen Sie die Dokumentation auch mit der Kanzleileitung.
 
-## Häufige Fehler
-
+:::warning Häufige Fehler
 - **Benutzern Adminrechte geben, um ein einzelnes Problem zu lösen.** Lösen Sie stattdessen die konkrete Aufgabe.
 - **Virenschutz für bessere Leistung abschalten.** Nutzen Sie dokumentierte Ausschlüsse nur sparsam.
 - **Firewall-Regeln für „Alle zulassen“.** Öffnen Sie nur bestimmte Ports für bestimmte Quellen.
 - **Verweigern-Berechtigungen (Deny) breit einsetzen.** Sie überschreiben Gruppen-Zulassungen und machen Zugriffsrechte unübersichtlich.
 - **BitLocker aktivieren, ohne den Wiederherstellungsschlüssel zu sichern.**
 - **Annehmen, dass kopierte Dateien ihre Berechtigungen behalten.**
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Konfigurieren Sie Defender Antivirus, Firewall und Funktionen von Windows Security.
 - Verwalten Sie lokale Benutzer und Gruppen, UAC und Als Administrator ausführen.
 - Wenden Sie NTFS- und Freigabeberechtigungen an und bestimmen Sie effektiven Zugriff, Vererbung sowie das Verhalten beim Verschieben und Kopieren.
 - Nutzen Sie BitLocker, BitLocker To Go und EFS; beherrschen Sie die AD-Grundlagen (Domäne, OU, GPO, Ordnerumleitung).
+:::
 
 ## Zusammenfassung
 
@@ -117,3 +141,73 @@ Teilen Sie die Dokumentation auch mit der Kanzleileitung.
 - Effektiver Netzwerkzugriff = strengere Regel aus Freigabe- und NTFS-Berechtigungen.
 - BitLocker verschlüsselt Volumes; EFS verschlüsselt Dateien; sichern Sie Wiederherstellungsschlüssel.
 - Gruppenrichtlinien setzen Einstellungen auf Domänen-PCs durch.
+
+## Befunde der Kanzlei diagnostizieren
+
+Betrachten Sie das Audit als zusammenhängende Symptome. Ermitteln Sie zuerst Gerät, Konto und Zuständigkeit der jeweiligen Einstellung. Prüfen Sie, ob eine Richtlinie sie erzwingt und ob eine Änderung die Arbeit unterbrechen könnte. Dokumentieren Sie den Ist-Zustand. Eine weit gefasste Firewall-Regel kann beispielsweise eine Geschäftsanwendung unterstützen. Ermitteln Sie deren verantwortliche Person und testen Sie eine genehmigte, engere Regel, bevor Sie die bestehende entfernen.
+
+Klären Sie bei Mitgliedern der Gruppe Administrators, welche Druckaufgabe erhöhte Rechte erfordert. Wenn nur gedruckt werden muss, stellen Sie den Drucker über ein genehmigtes Verfahren bereit und setzen Sie die Konten auf Standardbenutzer zurück. Prüfen Sie den Druck nach Ab- und erneuter Anmeldung. Ermitteln Sie beim freigegebenen Ordner die fachlich zuständige Person und die vorgesehenen Lese- und Bearbeitungsrollen. Ersetzen Sie den allgemeinen Zugriff durch Rollengruppen und testen Sie mit einem passenden Konto. Für Netzwerkzugriffe gelten Freigabe- und NTFS-Berechtigungen. Prüfen Sie Gruppenmitgliedschaft und Vererbung, bevor Sie eine Einzel-Ausnahme hinzufügen.
+
+Prüfen Sie BitLocker für jedes betroffene Volume. Bestätigen Sie nach Organisationsverfahren, dass der Wiederherstellungsschlüssel sicher hinterlegt werden kann. Ein Status „Schutz aus“ belegt ein Risiko, aber nicht, dass die Verschlüsselung ohne Vorbereitung aktiviert werden kann. Prüfen Sie Gerätebereitschaft, Speicherziel und Auswirkungen auf Nutzende. Kontrollieren Sie danach den Schutzstatus und die Verfügbarkeit des Schlüssels für autorisierten Support. Schreiben Sie den Schlüssel nicht ins Ticket.
+
+Untersuchen Sie auch die Leistungsbeschwerde zu Defender. Tritt die Verlangsamung bei einer Anwendung, während eines Scans oder systemweit auf? Prüfen Sie Schutzstatus und letzte Änderungen. Aktivieren Sie den Schutz wieder und diagnostizieren Sie die Ursache mit genehmigten Schritten und Herstellerhinweisen. Ein Ausschluss muss eng begrenzt, begründet, zugewiesen und überprüft sein.
+
+### Worked Example: weitreichende eingehende Firewall-Regel
+
+Im Ticket stehen `Firewall rule: Allow all inbound`, `Profile: Public`, `Remote address: Any`. Die Person sagt, eine Fallverwaltungsanwendung benötige Zugriff auf einen freigegebenen Ordner. Daraus folgt nicht, dass die Anwendung alle eingehenden Verbindungen braucht. Ein freigegebener Ordner wird normalerweise als Clientverbindung genutzt. Leiten Sie aus der Aussage keinen Bedarf für die breite Regel ab.
+
+Fragen Sie die Anwendungsverantwortlichen nach Host und Dienst. Dokumentieren Sie die aktuelle Regel und testen Sie den Arbeitsablauf. Planen Sie bei einer Serverkomponente ein Wartungsfenster. Ersetzen Sie die breite Regel nur durch eine genehmigte, eng begrenzte Regel, wenn der nötige Datenverkehr bekannt ist. Andernfalls entfernen Sie die unnötige Regel und testen die Anwendung. Prüfen Sie das Public-Profil, ähnliche Regeln und den Vorher-/Nachher-Zustand. Bei einem Fehler stellen Sie nur die dokumentierte vorherige Konfiguration wieder her.
+
+:::predict Welchen Befund sollten Sie vor Abschluss mit einem repräsentativen Benutzerkonto prüfen, und welche zwei Berechtigungsebenen beeinflussen den Zugriff auf eine Netzwerkfreigabe?
+Testen Sie, ob die vorgesehene Person nach Entfernen von `Everyone` die benötigte Datei bearbeiten kann. Für den Netzwerkzugriff gelten Freigabe- und NTFS-Berechtigungen. Das strengere effektive Ergebnis ist maßgeblich.
+:::
+
+### Geführte Entscheidungsübung
+
+Der Entscheidungsbaum übt eine sichere erste Reaktion auf ein Zugriffsproblem. Er ändert keine Windows-Einstellungen.
+
+```oca-lab
+{
+  "id": "aplus-2-2-5-permission-triage",
+  "type": "branch",
+  "start": "complaint",
+  "nodes": {
+    "complaint": {
+      "prompt": "Eine Person kann nach der Zugriffsprüfung eine freigegebene Fallakte nicht bearbeiten. Was prüfen Sie zuerst?",
+      "choices": [
+        {
+          "label": "Person, Dateipfad und vorgesehene Rolle bestätigen, dann Gruppenmitgliedschaft und beide Berechtigungsebenen prüfen",
+          "next": "inspect",
+          "outcome": "Vergleichen Sie den Bedarf mit gruppenbasierten Freigabe- und NTFS-Rechten, bevor Sie etwas ändern.",
+          "verdict": "best",
+          "explain": "So erfassen Sie Umfang und Belege zur Diagnose des effektiven Zugriffs."
+        },
+        {
+          "label": "Everyone Full Control wiederherstellen, damit die Arbeit weitergeht",
+          "outcome": "Der breite Zugriff ist zurück, aber der Audit-Befund bleibt bestehen und das Risiko steigt.",
+          "verdict": "avoid",
+          "explain": "Lösen Sie ein begrenztes Zugriffsproblem nicht mit uneingeschränkten Rechten."
+        }
+      ]
+    },
+    "inspect": {
+      "prompt": "Die Person ist in der richtigen Rollengruppe. Die Freigabe erlaubt Change, NTFS jedoch nur Read. Was folgt?",
+      "choices": [
+        {
+          "label": "Nur auf der Freigabe Vollzugriff erteilen",
+          "outcome": "Die Datei lässt sich weiterhin nicht bearbeiten.",
+          "explain": "NTFS erlaubt weiterhin nur Lesen. Der Vollzugriff auf der Freigabe geht zudem über den Antrag hinaus.",
+          "verdict": "avoid"
+        },
+        {
+          "label": "Datenverantwortliche Person bestätigt die nötige Bearbeitungsrolle; passende Gruppenberechtigung anpassen und erneut testen",
+          "outcome": "Die genehmigte Rolle erhält nur den nötigen Zugriff und die Aufgabe wird geprüft.",
+          "verdict": "best",
+          "explain": "Der Netzwerkzugriff wird durch die strengere Freigabe- oder NTFS-Berechtigung begrenzt."
+        }
+      ]
+    }
+  },
+  "title": "Zugriff auf eine freigegebene Datei prüfen"
+}
+```

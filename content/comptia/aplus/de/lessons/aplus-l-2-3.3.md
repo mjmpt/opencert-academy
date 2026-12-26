@@ -1,14 +1,38 @@
 ---
 id: aplus-l-2-3.3
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-3.3]
 lang: de
 title: "Probleme mit mobilen Betriebssystemen und Apps beheben"
 summary: "So beheben Sie mobile Apps, die abstürzen oder nicht laden, langsame Geräte, schnelle Akkuentladung, fehlgeschlagene Updates, Verbindungsprobleme, Probleme mit der Bildschirmdrehung, AirDrop- oder Freigabeprobleme sowie Synchronisationsfehler unter iOS, iPadOS und Android."
+origin: ai-draft
+sources:
+  - url: https://support.apple.com/guide/iphone/welcome/ios
+    title: "iPhone User Guide (Apple Support)"
+    checked: 2026-11-24
+    expect: ["iphone"]
+  - url: https://support.google.com/android/answer/9059108
+    title: "Share a mobile connection by hotspot or tethering on Android (Google)"
+    checked: 2026-11-24
+    expect: ["hotspot"]
+  - url: https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/what-is-intune
+    title: "What is Microsoft Intune (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["intune"]
+  - url: https://support.google.com/android/answer/7665064?hl=en
+    title: "Find problem apps by rebooting to safe mode on Android (Android Help)"
+    checked: 2026-12-26
+    expect: ["safe mode"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Am Montag melden mehrere Außendienstmitarbeitende Smartphone-Probleme: Die Zeiterfassungs-App schließt sich sofort nach dem Öffnen, ein iPad dreht den Bildschirm nicht, ein Android-Smartphone ist langsam und heiß, ein iPhone hat seit Freitag keine E-Mails mehr synchronisiert und ein Tablet meldet, dass es das neueste Betriebssystem-Update nicht installieren kann. Die meisten mobilen Softwareprobleme lassen sich in wenigen Minuten mit einer festen Prüfreihenfolge lösen.
+:::
 
 ## Was Sie wissen müssen
 
@@ -87,19 +111,19 @@ Besprechen Sie diese Muster monatlich mit der Teamleitung und lassen Sie sie in 
 
 Kleine Notizen dieser Art werden über Monate hinweg zu belastbaren Belegen für Budgetanträge und Richtlinienänderungen.
 
-## Häufige Fehler
-
+:::warning Häufige Fehler
 - **Sofort auf Werkseinstellungen zurücksetzen.** Testen Sie zuerst die weniger eingreifenden Schritte und sichern Sie vor jedem Zurücksetzen die Daten.
 - **Speicherplatz ignorieren.** Voller Speicher verursacht viele Abstürze und Update-Fehler.
 - **App-Speicher statt Cache leeren** unter Android, wodurch lokale Daten gelöscht werden.
 - **Passwortänderungen vergessen**, wenn die E-Mail-Synchronisierung stoppt.
 - **OS-Updates über lange Zeit blockieren**, was zu App-Inkompatibilität führt.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Abstürzende oder nicht ladende Apps, langsame Leistung, schnelle Akkuentladung, Update-Fehler, fehlende Drehung, Verbindungs- und Synchronisationsprobleme beheben.
 - Standardschritte anwenden: Neustart, Update, Berechtigungen, Speicherplatz, Cache, Neuinstallation, Zurücksetzen der Netzwerkeinstellungen, Werkseinstellungen.
 - Unterschiede zwischen Android und iOS sowie Auswirkungen von MDM-Profilen kennen.
+:::
 
 ## Zusammenfassung
 
@@ -108,3 +132,61 @@ Kleine Notizen dieser Art werden über Monate hinweg zu belastbaren Belegen für
 - Passwortänderungen unterbrechen die E-Mail-Synchronisierung, bis das neue Passwort eingegeben wird.
 - Die Ausrichtungssperre verursacht die meisten Tickets zu „Bildschirm dreht nicht“.
 - Das Zurücksetzen auf Werkseinstellungen ist der letzte Schritt, nach einer Datensicherung.
+
+## Diagnosebeispiel: App-Absturz nach einem Update
+
+Eine Außendienstkraft meldet, dass sich die Zeiterfassungs-App direkt nach dem Start schließt. Erfassen Sie vor einer Neuinstallation Gerätemodell, Betriebssystemversion, App-Version, genaue Fehlerzeit und ob dasselbe Problem auf einem anderen verwalteten Smartphone auftritt. Fragen Sie, was geändert wurde und ob der Fehler sowohl im WLAN als auch über mobile Daten auftritt. So bleibt die Diagnose am tatsächlichen Bericht orientiert und unterscheidet ein einzelnes Gerät von einem Fehler, der viele Personen nach einer Veröffentlichung betrifft.
+
+In diesem Beispiel wurde die App am Samstag aktualisiert. Das Smartphone kann die neuere Betriebssystemversion nicht installieren, und zwei weitere Personen mit derselben Betriebssystemversion melden denselben Absturz. Es ist genügend Speicher frei und andere Apps starten normal. Das macht einen einzelnen beschädigten Cache weniger wahrscheinlich und ist ein sinnvoller Hinweis auf App- und Betriebssystemkompatibilität für die Eskalation. Notieren Sie Versionen und reproduzierbares Symptom. Prüfen Sie über den freigegebenen Supportprozess die veröffentlichten Status- oder Versionshinweise des App-Anbieters und fragen Sie die Anwendungsverantwortlichen, ob eine unterstützte ältere Version oder eine Umgehungslösung verfügbar ist. Installieren Sie kein Paket aus einer nicht freigegebenen Quelle und versprechen Sie nicht, dass eine Neuinstallation ein gemeinsames Kompatibilitätsproblem behebt.
+
+Ist nur dieses Smartphone betroffen, beginnen Sie mit reversiblen Prüfungen: App und Gerät neu starten, Verbindung prüfen, freien Speicher kontrollieren und verwaltete App- sowie Betriebssystemversion bestätigen. Wenn die Verwaltungsrichtlinie es erlaubt, leeren Sie nur den App-Cache oder installieren Sie die App über den genehmigten Store oder Verwaltungskanal neu. Fragen Sie vor dem Löschen von App-Daten, was lokal gespeichert ist, und bestätigen Sie Sicherung oder Synchronisierung. Prüfen Sie nach jeder Änderung erneut den ursprünglichen Ablauf. Ein erfolgreicher App-Start genügt nicht, wenn die Person weiterhin keine Zeiterfassung absenden kann. Prüfen Sie den betroffenen Arbeitsablauf und dokumentieren Sie das Ergebnis.
+
+:::predict Welche Beobachtung lenkt die Untersuchung am stärksten von diesem einzelnen Smartphone auf ein Kompatibilitätsproblem der App?
+Belege: Der Absturz begann nach dem App-Update, das Gerät kann das neuere Betriebssystem nicht installieren, und weitere Personen mit demselben Betriebssystem melden den Fehler, während andere Apps funktionieren. Übereinstimmende Berichte stützen die Eskalation an die Anwendungsverantwortlichen, beweisen aber nicht den genauen Fehler.
+:::
+
+```oca-lab
+{
+  "id": "aplus-c2-3-3-mobile-triage",
+  "type": "branch",
+  "start": "reports",
+  "nodes": {
+    "reports": {
+      "prompt": "Mehrere Personen melden denselben App-Absturz nach einem App-Update. Was ist der nächste sinnvolle Schritt?",
+      "choices": [
+        {
+          "label": "App- und Betriebssystemversion, genaues Symptom und Zeitpunkt erfassen und an die Anwendungsverantwortlichen eskalieren",
+          "next": "shared",
+          "outcome": "Ein gemeinsames Muster wird für die Kompatibilitätsprüfung dokumentiert.",
+          "verdict": "best",
+          "explain": "Übereinstimmende Berichte benötigen Versionsbelege und eine zuständige Stelle, die unterstützte Versionen bestätigen kann."
+        },
+        {
+          "label": "Alle Smartphones auf Werkseinstellungen zurücksetzen",
+          "outcome": "Eine eingreifende Maßnahme wird ohne gerätespezifische Belege erwogen.",
+          "verdict": "avoid",
+          "explain": "Beginnen Sie mit eingegrenzten, reversiblen Prüfungen und schützen Sie die Daten der Nutzenden."
+        }
+      ]
+    },
+    "shared": {
+      "prompt": "Auf einem Smartphone ist außerdem nur sehr wenig Speicher frei. Was sollte die zuständige Person tun?",
+      "choices": [
+        {
+          "label": "Annehmen, dass der Speicherplatzmangel alle App-Abstürze erklärt",
+          "outcome": "Die Belege erklären die übrigen Berichte nicht.",
+          "verdict": "avoid",
+          "explain": "Übertragen Sie einen lokalen Befund nicht auf die ganze Gruppe."
+        },
+        {
+          "label": "Speicher sicher freigeben, lokale Daten schützen und denselben Ablauf erneut testen",
+          "outcome": "Das einzelne Gerät hat ein prüfbares lokales Problem, während der gemeinsame App-Bericht weiter eskaliert bleibt.",
+          "verdict": "best",
+          "explain": "Halten Sie gemeinsame und gerätespezifische Belege auseinander."
+        }
+      ]
+    }
+  },
+  "title": "Fehler nach einem App-Update untersuchen"
+}
+```

@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Every Monday, a help desk technician spends an hour checking free disk space on 40 PCs, restarting a stuck print service on two print servers and copying a log folder to the file server. A senior colleague suggests "just script it". The technician has never written a script and worries about breaking something. This lesson covers what scripts can do, the main script types and how to use them safely.
+:::
 
 ## What you need to know
 
@@ -115,6 +115,14 @@ if [ "$use" -gt 90 ]; then
 fi
 ```
 
+### Review scope and failure behavior before scheduling
+
+Before a script runs unattended, trace its input and its effects. Confirm which computers, accounts, files, services, and destinations it can reach. A list read from a file may include a retired or production system that the author did not expect. Check that the script reports errors and leaves a useful log; a scheduled task that exits quietly can make a failed copy look successful. Confirm the output path is approved and has enough access protection for the logs it contains.
+
+Run a reviewed copy on a small test group and compare its output with the manual process. For PowerShell commands that support it, use `-WhatIf` to preview changes before applying them. Check both the expected result and the failure case, such as a PC that is offline or a share that is unavailable. Use a service account with only the rights needed for the task, and make sure its owner and purpose are documented. Do not put its password in the script.
+
+A safe script rollout has a clear stop condition. If the test changes an unexpected service, writes to the wrong destination, or produces incomplete logs, stop and correct the script before expanding the target group. Keep the approved version in the shared repository and include a change note so the team can identify what changed. A small review prevents a routine Monday task from becoming a multi-device incident.
+
 ### Reading scripts you find
 
 You will often meet scripts written by others: login scripts, scheduled maintenance jobs, vendor install scripts. Before running or changing one, read it top to bottom, identify what it changes (files, registry, services, accounts), check where it gets input from, and look for hard-coded passwords or paths. Ask the owner if anything is unclear. This habit also helps during incidents, because attackers often use scripts, and recognizing suspicious commands is part of a technician's job.
@@ -123,21 +131,73 @@ Start small: automate one repeated task, run it alongside the manual process for
 
 Share the script with the team and explain it in a short demo, so others can run, review and maintain it with confidence.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "aplus-l-2-4-8-script-review-branch",
+  "type": "branch",
+  "title": "Review the Monday maintenance script",
+  "prompt": "Check scope, permissions, and observable results before scheduling the script across devices.",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "A colleague's script checks disk space on 40 PCs, restarts the print spooler on two servers, and copies logs. It has not been tested. What is the safest next step?",
+      "choices": [
+        {
+          "label": "Read the script and confirm its target list, commands, output path, and required rights; then test on two PCs and compare its log with the manual check.",
+          "next": "schedule",
+          "verdict": "best",
+          "outcome": "The scope and result are reviewed before wider use",
+          "explain": "The script can affect many devices and services. A small test and useful log reveal targeting or permission problems before the task is scheduled broadly."
+        },
+        {
+          "label": "Run it on all 40 PCs as a domain administrator and check whether users report problems the next morning.",
+          "verdict": "avoid",
+          "outcome": "Production is used as the first test with excessive privilege",
+          "explain": "A broad run can multiply a mistake, and an administrator account has more access than a routine check needs. Review and test with limited rights first."
+        }
+      ]
+    },
+    "schedule": {
+      "prompt": "The two-PC test works and the log shows disk results, service status, and copy errors. What should happen before scheduling the weekly run?",
+      "choices": [
+        {
+          "label": "Have the owner approve the reviewed version, document its purpose and service account, set a limited-rights schedule, and check its logged results after the first run.",
+          "verdict": "best",
+          "outcome": "The automation has an owner and an observable result",
+          "explain": "Approval, ownership, limited rights, and log review make routine automation maintainable and easier to investigate if a later run fails."
+        },
+        {
+          "label": "Remove the logs to save space and store the service account password in the script so no one needs to renew it.",
+          "verdict": "avoid",
+          "outcome": "Troubleshooting evidence and credential safety are lost",
+          "explain": "Logs show whether the task succeeded, and passwords must not be stored in plain text in scripts. Use the approved credential and service-account process."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative scripting safety exercise. PowerShell is a trademark of Microsoft Corporation. OpenCert Academy is not affiliated with or endorsed by Microsoft or CompTIA."
+}
+```
 
+:::warning Common pitfalls
 - **Running scripts from the internet** without reading them.
 - **Testing on production first.**
 - **Hard-coding passwords** in scripts.
 - **No logging**, so failures go unnoticed.
 - **Using broad admin accounts** to run scheduled scripts.
 - **Disabling execution policy entirely** instead of signing scripts.
+:::
 
-## Exam focus
+:::predict A script attached to an email contains an encoded PowerShell command and asks you to disable endpoint protection before running. The sender says it will fix disk alerts on every PC. Should you disable protection and test it on one production device?
+No. Do not run the script or disable protection. Preserve the message and script according to policy, report it to the security team, and verify any legitimate maintenance need with the known script owner through a separate trusted channel. If the task is valid, use a reviewed and approved script, test it in a controlled environment, and deploy it with limited rights and logging.
+:::
 
+:::exam-lens Exam focus
 - Identify script file types: .bat, .ps1, .vbs, .sh, .js, .py.
 - Explain use cases: automation, restarts, drive mapping, installs, backups, data gathering, updates.
 - Know basic concepts: variables, data types, conditions, loops, comments, environment variables.
 - Recognize risks: unintended changes, crashes, malware, credential handling, execution policy.
+:::
 
 ## Summary
 

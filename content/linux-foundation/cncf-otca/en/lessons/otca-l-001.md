@@ -38,9 +38,9 @@ status: draft
 exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional food distributor sees checkout timeouts during its morning dispatch window. The dashboard shows an increase in failed requests, but the on-call engineer cannot tell whether the cause is a slow database call, a saturated service, or a burst of malformed requests. The team must choose telemetry that answers each question without collecting customer secrets.
+:::
 
 ## What you need to know
 
@@ -104,20 +104,34 @@ value: 1.42
 
 This single example is illustrative. A real histogram contains a distribution, and the metric name and attributes depend on instrumentation and semantic conventions. The point indicates a slow request measurement grouped by route, response code, and version. It does not carry the full database query or identify a customer. A trace and a safe log record provide that additional detail when available.
 
-## Common pitfalls
+:::predict A request-rate chart is unchanged, the upper latency buckets rise, and one slow trace spends most of its time in a child operation. What can you conclude now, and what evidence would you seek before naming a root cause?
+You can conclude that a subset of requests became slower and that the child operation is where the sampled request spent time. Compare more affected traces and a healthy control, then inspect correlated events and dependency or local wait measurements before assigning cause.
+:::
 
+### Worked case: separate a service symptom from a signal gap
+
+At 09:12, the catalog team reports that search requests sometimes return slowly. The gateway dashboard shows request volume near its usual level, while a latency panel has a narrow spike. Three explanations are plausible: the search dependency is slow, a recent gateway change added work, or the latency panel combines routes with very different behavior. The first useful move is to state the question precisely: which operation accounts for the added elapsed time for affected search requests?
+
+The on-call engineer filters the metric to the search route and compares the same five-minute intervals before and after the report. Request rate stays within its usual range, but the upper latency buckets increase. This rules against a broad traffic surge as the immediate explanation, but it does not identify a component. A trace from one slow request shows a short gateway span, a much longer catalog lookup child span, and a brief cache check. That makes the catalog lookup a leading location, not yet a proven cause. A second slow trace has a similar shape. A normal request has a short lookup span, which weakens the idea that the instrumentation always reports a fixed long duration.
+
+The team checks a structured log for the trace identifier. It records a lookup retry, while the cache event is a hit. They compare the same interval on another instance and see the retry pattern there too. The evidence supports a dependency lookup delay with retry activity. It does not distinguish a remote catalog slowdown from local connection contention. The incident update records that boundary and names the next check: compare dependency response timing with local pool wait measurements. This is stronger than saying “the catalog is broken,” because the evidence locates the wait without claiming an unobserved mechanism.
+
+The lesson is to select a signal for the claim it can support. A metric establishes the population trend. A trace locates time in one request path. A correlated log contributes event detail. None should be stretched beyond its scope. If the trace lacks the lookup child span, the correct conclusion is an instrumentation gap, not proof that the lookup did no work. Keep the time interval, route filter, and comparison population in the incident note so another engineer can reproduce the reasoning.
+
+:::warning Common pitfalls
 - **Using metrics to reconstruct an individual request.** Metrics aggregate measurements. Pivot to a trace for a request path.
 - **Treating one trace as a population statistic.** Check aggregate metrics and multiple traces before claiming a broad pattern.
 - **Putting unique identifiers in metric dimensions.** Prefer bounded attributes that make useful groups without creating unbounded series.
 - **Logging secrets to make debugging easier.** Record safe identifiers and event categories, then control access to sensitive telemetry.
 - **Assuming OpenTelemetry is the storage backend.** It produces and moves telemetry; a backend handles storage and analysis.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match a troubleshooting question to traces, metrics, or logs.
 - Explain what a span represents and how spans form a trace.
 - Distinguish an aggregated measurement from an individual event record.
 - Describe why signal correlation helps an investigation without making the signals identical.
+:::
 
 ## Summary
 

@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A clinic is replacing 30 PCs, 4 laptops, a NAS with eight drives, two multifunction printers coming off lease and a box of old USB sticks. Some PCs will be donated to a school, the leased printers go back to the leasing company, and the rest go to recycling. All of them may hold patient data. The practice manager asks: "Is it enough to format them?" It is not, and the right method depends on what happens to each device next.
+:::
 
 ## What you need to know
 
@@ -113,20 +113,20 @@ Ask two questions: how sensitive is the data, and where will the device go? Pati
 
 Keep certificates and the asset list together for the period the policy sets.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Quick formatting and donating.** Data is easily recovered.
 - **Degaussing SSDs.** It does nothing to flash memory.
 - **Forgetting printers, phones and network devices.** They store data too.
 - **No serial-level records.** A certificate without serial numbers proves little.
 - **Throwing devices in general waste.** Follow electrical waste and battery rules.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose between clear, purge and destroy for a scenario.
 - Know physical destruction methods: shredding, drilling, degaussing, incineration.
 - Know overwrite, secure erase and crypto erase, and which work on HDDs and SSDs.
 - Explain certificates of destruction, chain of custody and outsourcing.
+:::
 
 ## Summary
 
@@ -135,3 +135,23 @@ Keep certificates and the asset list together for the period the policy sets.
 - Degaussing works only on magnetic media.
 - Crypto erase is fast and effective on encrypted drives.
 - Keep serial-level records and certificates of destruction.
+
+## Match sanitization to the device's next destination
+
+Disposal is a chain of decisions. First identify every storage device and its data sensitivity. Then identify where it will go and who will control it next. Reuse inside the organization, transfer to another owner, return under lease, and recycling create different exposure. The same action is not automatically suitable for all four outcomes. A department's habit of reinstalling an operating system does not establish that the previous data is unrecoverable.
+
+For internal reassignment, a clear method may be appropriate when organizational policy permits it and the media remains controlled. Remove user data, apply the selected sanitization method, install the approved image, and verify the device before issuing it. For donation or external transfer, choose a method aligned with the sensitivity and the media technology. SSD behavior differs from magnetic disks, so a simple overwrite may not address every storage area. Follow a supported device sanitization function or use a qualified service when required by policy. If the device cannot be sanitized with confidence, destruction may be the appropriate route.
+
+Do not treat encryption as a shortcut unless the device was encrypted and key handling is understood. Cryptographic erase depends on destroying the relevant encryption key, and the organization needs evidence that the method applies to that storage. Confirm encryption coverage, identify any recovery or escrow copies that matter under policy, and use the approved procedure. A technician should not claim a drive was purged based only on the fact that a user remembers turning on encryption once.
+
+Printers, multifunction devices, NAS units, and USB media belong in the asset review. A printer may retain stored jobs or configuration data. A NAS has multiple drives, and every serial number must be accounted for. A small USB stick can leave the building as easily as a large disk. Include peripherals and removable media in the same custody record, and follow vendor instructions for data erase features. When a device is leased, coordinate with the leasing company before return and retain the erase evidence.
+
+### Worked diagnostic: clinic retirement list
+
+The clinic lists 30 PCs for donation, four encrypted laptops for internal reassignment, eight NAS drives for recycling, two leased printers for return, and a box of USB sticks. A quick format is not adequate evidence for the donation or lease transfer. Build an asset list with each serial number and destination. For donated PCs, select an approved sanitization method suitable for the installed media, then reinstall and verify the system. For internal laptops, confirm encryption and the approved crypto-erase or reimage process before reissue. Arrange documented destruction for the NAS drives and USB sticks if policy and sensitivity require it. For the leased printers, use the vendor's supported erase process, confirm requirements with the leasing company, and match the return record to each device. Close no item until its method and evidence are recorded.
+
+At handoff, compare the vendor certificate or erase report against the inventory, including serial numbers and date. Missing media or a mismatch is an open issue. Keep devices awaiting disposition in a controlled location and limit access to the people handling the process. The asset record should state method, destination, custodian, and evidence reference. This makes later questions answerable without keeping unnecessary sensitive data in the ticket itself.
+
+:::predict A laptop is moving to another employee inside the clinic, while a similar laptop is being donated. Why can the same sanitization choice be unsuitable for both?
+The destination and resulting custody differ. Internal reuse may permit a clear method under policy, while donation transfers control and may require a stronger approved method based on data sensitivity and media type.
+:::

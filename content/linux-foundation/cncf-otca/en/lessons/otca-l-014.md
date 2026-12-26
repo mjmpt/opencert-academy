@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company is migrating three services from different instrumentation setups to a common deployment platform. The observability team needs to review resource identity, propagators, samplers, and exporters together. Simple environment variables have become difficult to compare because each service uses a different set and some required settings have no corresponding variable in its SDK.
+:::
 
 ## What you need to know
 
@@ -98,21 +98,25 @@ The team discovers that the old deployment still sets `OTEL_TRACES_SAMPLER` outs
 
 During migration from environment variables, start with the published migration configuration as a reference. Compare the old process environment with the resulting structured model, including resource attributes, propagators, exporter protocol, endpoint, batching, and signal coverage. Test one signal at a time if the service currently exports only traces. Then test metrics and logs before changing production traffic. Record unsupported settings and their replacements instead of silently dropping them. Keep the final file alongside version-controlled deployment configuration, but avoid putting secrets into that repository. Use secret references supported by the deployment platform and confirm that the process can read the referenced values. Include a short validation checklist with the change so another operator can repeat the canary checks.
 
-## Common pitfalls
+:::predict A process sets `OTEL_CONFIG_FILE` and also sets `OTEL_TRACES_SAMPLER` outside the YAML file. The file contains a sampler block but no substitution for that variable. Which sampler should the operator expect to take effect?
+The sampler configured in the declarative file. With `OTEL_CONFIG_FILE` active, other environment variables are ignored unless the configuration explicitly references them.
+:::
 
+:::warning Common pitfalls
 - **Assuming the file merges with every environment variable.** Explicitly reference needed variables or define their values in the file.
 - **Assuming every SDK supports declarative configuration.** Confirm the language compliance matrix and installed version.
 - **Treating a stable schema as universally stable implementation support.** The schema and implementation adoption have different status.
 - **Configuring a trace exporter and expecting metrics and logs to follow.** Review each provider and signal pipeline.
 - **Using the wrong endpoint form for HTTP or gRPC.** Match exporter type and endpoint syntax.
 - **Migrating without comparing effective settings.** Inventory the old environment and validate the new model in a canary.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain when a structured configuration file is useful.
 - State the effect of setting `OTEL_CONFIG_FILE` on other environment variables.
 - Identify the separate resource, propagator, provider, processor, and exporter responsibilities.
 - Compare schema stability with implementation support across languages.
+:::
 
 ## Summary
 

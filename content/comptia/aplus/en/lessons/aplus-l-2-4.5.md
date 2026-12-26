@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A small manufacturing company keeps its server, NAS and network rack in a storeroom next to the workshop. In summer, the room reaches 35 C, and a fine dust from the workshop coats everything. The NAS failed twice this year, the UPS beeps several times a week, and a pile of old monitors, batteries and toner cartridges sits in the corner waiting "for someone to deal with it". The owner asks what to fix first.
+:::
 
 ## What you need to know
 
@@ -101,7 +101,7 @@ Priority 2: Power (UPS beeping)
   - Configure automatic shutdown of server and NAS on low battery
 Priority 3: E-waste corner
   - Inventory items; wipe or destroy any drives
-  - Batteries in a separate fire-safe container; book certified recycler collection
+  - Keep batteries separate only under the approved handling procedure; arrange certified recycler collection
   - Return toner through the vendor program; keep collection receipts
 ```
 
@@ -115,21 +115,60 @@ Store a printed copy of the runbook and the contact list inside the equipment ro
 
 Note the date of the last test on the printed copy.
 
-## Common pitfalls
+Treat an alert as evidence to investigate, not as a diagnosis by itself. Compare the sensor reading with its recent history and the location of the sensor. A single high reading near a warm exhaust may not describe the air entering every device, while a rising intake temperature across several sensors points to a broader cooling problem. Check whether a sensor is reporting a stale value or a communication failure before making a facility change. Record the time, location, reading and actions in the ticket so the facilities team can correlate it with cooling and power events.
 
+Use the equipment manufacturer's operating limits for each device. The general target in this lesson is a planning example, not permission to exceed a product limit or a building rule. If temperatures continue to rise, follow the approved runbook and escalation path. A technician should not improvise electrical work, move a loaded rack, or change building cooling controls without authorization. Ask facilities to assess the room and the equipment load, and document any temporary operating decision.
+
+When an alert and an equipment symptom occur together, separate the possibilities before changing several things at once. For example, an audible UPS alarm may be related to a power event or a battery condition; its event log and status help narrow the cause. A hot rack may also have blocked airflow or dusty filters. Preserve the observed readings and timestamps, check the documented indicators, and make one authorized change at a time. This leaves a useful record and makes it easier to tell whether the change helped.
+
+Waste handling also needs a documented owner. Keep discarded equipment in a controlled area until an approved collection is arranged, and track any device that may contain storage. Sanitization or destruction must match the organization's policy and the device's condition. Separate batteries from general equipment according to local rules, and keep collection receipts with the asset record. If the correct route is unclear, hold the item securely and ask the environmental or facilities contact instead of guessing.
+
+```oca-lab
+{
+  "id": "aplus-l-2-4-5-environment-triage",
+  "type": "branch",
+  "title": "Triage an equipment-room alert",
+  "prompt": "Use the recorded evidence to choose the next safe, useful action.",
+  "start": "heat",
+  "nodes": {
+    "heat": {
+      "prompt": "The intake sensor has risen across several readings. A technician also finds a dusty filter. What should happen first?",
+      "choices": [
+        {"label": "Record the readings, check the approved cooling runbook, and contact facilities while reducing nonessential load only as authorized.", "next": "ups", "verdict": "best", "outcome": "Investigate the supported cooling risk", "explain": "A trend at the intake plus a dusty filter supports a cooling investigation. Follow local authority and escalation rules."},
+        {"label": "Move the loaded rack and change the building thermostat without asking facilities.", "verdict": "avoid", "outcome": "Make uncontrolled facility changes", "explain": "The evidence does not authorize moving a loaded rack or changing building controls. Use the runbook and facilities contact."}
+      ]
+    },
+    "ups": {
+      "prompt": "The UPS log shows recent transfers to battery and an old battery. What should the technician do next?",
+      "choices": [
+        {"label": "Save the event log, check the documented status, and ask the qualified owner or electrician to assess the power issue and replacement procedure.", "verdict": "best", "outcome": "Preserve evidence and escalate safely", "explain": "The log supports investigation but does not identify a single cause. Do not open the UPS; follow the approved service route."},
+        {"label": "Open the UPS enclosure to inspect the battery and internal wiring.", "verdict": "avoid", "outcome": "Enter an unsafe service boundary", "explain": "The lesson's safety guidance says not to open UPS battery compartments unless trained and authorized. Escalate through the approved procedure."}
+      ]
+    }
+  },
+  "trademark": "Illustrative equipment-room troubleshooting exercise."
+}
+```
+
+:::warning Common pitfalls
 - **Server rooms that double as storerooms or workshops.**
 - **Ignoring UPS alarms** until the battery fails during an outage.
 - **No environmental monitoring**, so heat problems are found only after failures.
 - **Laser printers on UPS outlets.**
 - **Throwing batteries and electronics in general waste.**
 - **Recycling devices without sanitizing their storage.**
+:::
 
-## Exam focus
+:::predict Several temperature sensors show a rising intake trend, and a UPS log records repeated transfers to battery. Which evidence should guide the first response, and what should remain with the qualified facilities or electrical contact?
+Record the readings, sensor locations, timestamps and UPS events. Follow the runbook and notify facilities about cooling, while the qualified electrical contact assesses the supply and UPS service path. Do not open the UPS or alter building controls based on an alert alone.
+:::
 
+:::exam-lens Exam focus
 - Explain the effects of temperature, humidity, ventilation and air quality on equipment.
 - Choose power protection: surge protectors, line conditioners, UPS, generators, PDUs.
 - Use environmental monitoring and maintenance.
 - Dispose of equipment, batteries and consumables according to local regulations and SDS guidance.
+:::
 
 ## Summary
 
@@ -138,3 +177,7 @@ Note the date of the last test on the printed copy.
 - Protect power with surge protection and UPS units; replace UPS batteries on time.
 - Monitor temperature, humidity and power with alerts.
 - Recycle e-waste, batteries and toner through approved channels after sanitizing data.
+
+The order is a local decision based on risk and the available evidence. The failed NAS and dusty, hot room support an early review of cooling and airflow. The UPS log and battery age support a separate power investigation, but they do not prove that the building supply is the only cause. Keep the log, ask the qualified electrician to assess the supply, and do not open the UPS. Before changing the backup power arrangement, confirm the equipment load and shutdown requirements with the system owner.
+
+After the corrective work, compare readings and event logs with the original ticket. Confirm that alerts arrive at the right on-call contact, that the runbook identifies who may shut down equipment, and that recovery steps do not depend on network access during an outage. Close the ticket only after the owner has reviewed the evidence and any remaining risk has an assigned follow-up.

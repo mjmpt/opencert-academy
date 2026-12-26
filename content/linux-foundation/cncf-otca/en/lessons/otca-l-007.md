@@ -38,9 +38,9 @@ status: draft
 exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online pharmacy receives reports that some prescription orders remain in “processing” for several minutes. The API dashboard shows a normal request rate and no broad outage. The on-call engineer needs to determine whether the delay is in the order API, payment service, or database, then explain the finding to the incident lead without treating one graph as proof.
+:::
 
 ## What you need to know
 
@@ -95,21 +95,35 @@ This note separates confirmed user impact from a technical lead. It also suggest
 
 The result is an operational decision, not merely a chart description. The incident lead may pause a rollout, route traffic to a healthy region, or keep the current service while gathering evidence. Choose a response based on impact, reversibility, and the risk of losing or duplicating orders. Before and after any change, compare the same user outcome measure and ensure that trace volume or sampling settings have not changed in a way that creates a false improvement.
 
-## Common pitfalls
+:::predict Queue depth rises, completed worker duration remains stable, and the completion measure falls. Which explanation is best supported so far, and what should you inspect next?
+The evidence favors delay before worker execution over slower work once started. Check worker availability and scheduling evidence, then validate the user outcome after a controlled mitigation.
+:::
 
+### Worked case: explain a delayed customer outcome
+
+A support team reports that file exports remain queued for several minutes. The worker request metric looks healthy, and a separate error panel shows no sharp rise. The incident engineer considers three explanations: workers are saturated, object storage is slow, or the export completion event is not being recorded. The question is whether affected exports are delayed in processing or merely absent from the completion view.
+
+The engineer compares the user-facing completion measure with queue depth and worker duration for the affected region. Completion falls while queue depth rises, but the worker duration distribution for completed work remains stable. That weakens the claim that each export operation became slower. Several traces show short worker spans followed by a gap before a storage operation begins. This points toward scheduling or queue wait, but sampled traces cannot establish how common the gap is. A correlated log records that the worker accepted the job, while a later event marks the export complete. The event identifiers match the trace context for the examined sample.
+
+The team checks worker availability and finds fewer ready workers after a capacity change. Storage spans that do occur have normal durations. They restore the previous worker capacity in one region and watch the same completion measure and queue depth. Completion begins recovering and the queue shrinks. The evidence supports reduced worker availability as the immediate operational cause. It does not prove why the capacity change reduced readiness, so that remains a follow-up investigation. The incident note separates observed timing, controlled response, and unresolved mechanism.
+
+This case illustrates why a healthy component panel can coexist with a poor user outcome. A request can be accepted without finishing, and a trace can show only the portions that were instrumented and sampled. Use the user outcome to establish impact, metrics to establish scope, traces to inspect a path, and logs to verify state transitions. After the mitigation, confirm that the completion event population and the telemetry configuration did not change. Otherwise, an apparent recovery could come from a reporting change rather than service behavior.
+
+:::warning Common pitfalls
 - **Treating a single trace as representative.** Inspect multiple affected requests and a healthy comparison before generalizing.
 - **Using average duration alone.** Averages can conceal a slow subset; inspect distributions and user outcome measures.
 - **Calling a slow child span the root cause.** It locates elapsed time, but additional evidence is needed to explain why it was slow.
 - **Correlating only by wall-clock time.** Prefer trace and span identifiers because busy services emit many concurrent events.
 - **Equating HTTP success with user success.** Measure the completion state the user needs, including asynchronous work.
 - **Ignoring instrumentation coverage.** Missing spans or logs can mean a blind spot, not that an operation did not occur.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose metrics to understand the trend and extent of a change, then use traces to inspect an individual request path.
 - Use correlated logs to add event detail while checking that they belong to the relevant request.
 - Distinguish a measured outcome from a hypothesis about its cause.
 - Recognize sampling, aggregation, and missing instrumentation as limits on an analysis.
+:::
 
 ## Summary
 

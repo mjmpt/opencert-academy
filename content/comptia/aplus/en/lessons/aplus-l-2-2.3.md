@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A receptionist calls: her browser home page changed, pop-ups appear every few minutes, the PC is slow, and colleagues received strange emails "from her" with a link. A week earlier, she installed a free PDF converter she found through a search ad. The PC is connected to the office network and has a mapped drive to the shared client folder. You need to contain the problem, remove the malware, check for spread and prevent it from happening again.
+:::
 
 ## What you need to know
 
@@ -115,20 +115,59 @@ If files are being encrypted, disconnect the device immediately and do not shut 
 
 Close the ticket only after a follow-up scan a few days later comes back clean.
 
-## Common pitfalls
+### Worked example: respond to a suspected malware incident
 
+The signs in the ticket cross several systems: an unknown browser extension, high CPU use by `pdfconv_helper.exe`, and phishing messages in Sent Items. Treat the endpoint and the user account as potentially affected, and notify the security team. Record the time, device, user, visible symptoms and first actions. Do not forward the suspicious message to colleagues or continue using the endpoint to investigate its links. Isolate the device from the network using the approved procedure so it cannot continue communicating or affect shared resources.
+
+Because messages were sent to 30 contacts, account compromise is part of the incident. From a separate trusted device, reset the user's password, revoke sessions and review MFA methods. The security team should assess sign-in and mail evidence and coordinate warnings to recipients. Do not assume that cleaning the endpoint alone protects the mailbox. Preserve the relevant ticket details and let the incident owner decide what evidence must be retained.
+
+Follow the documented malware-removal sequence. Verify the symptoms, quarantine the system, handle System Restore as the procedure specifies, remediate with approved tools, apply updates, restore the clean restore point if appropriate and educate the user. The example uses an offline Defender scan and checks scheduled tasks and startup entries for persistence. If EDR indicates credential theft or a remote access tool, or the security team cannot confirm a clean state, reimage rather than claim that a scan proves the system is safe. Coordinate the action with the security owner and retain the evidence needed for the incident record.
+
+If files are actively being encrypted, isolate the device immediately and follow the security team's direction about power state and evidence. Identify affected shares and prevent further access. Restore only from backups the ransomware could not reach, after the affected system is cleaned or rebuilt. Confirm the restored files and business workflow with the owner before closing the ticket. A backup's existence is not enough; the restore must be usable. Do not make a payment or recovery decision as a desktop technician. Report under company policy and applicable law.
+
+Close the incident only after follow-up checks show the endpoint is clean, required updates and protection are active, the account is secured, and users who received messages have been warned. If any part remains uncertain, state the gap and owner in the ticket. The goal is a supported recovery with evidence, not merely removal of a visible pop-up.
+
+Use the incident ticket as the handoff point between desktop support and the security team. Record what the technician observed, what the security owner authorized, and what remains unknown. Do not copy sensitive artifacts into a general support note when the incident process provides a protected location for them.
+
+:::predict The offline scan removes the detected items, but EDR still shows a remote access tool and the user sent phishing messages. Why is ordinary cleanup insufficient, and what must be coordinated next?
+The remote access tool leaves the clean state uncertain, and sent phishing messages indicate possible account compromise. Coordinate reimaging with the security team, secure the account from a separate trusted device, revoke sessions, review MFA and warn affected recipients.
+:::
+
+```oca-lab
+{
+  "id": "aplus-l-2-2-3-malware-containment",
+  "type": "branch",
+  "title": "Choose a safe malware response",
+  "prompt": "Use the incident evidence to decide what the technician should do next.",
+  "trademark": "Windows and Microsoft Defender are trademarks of Microsoft Corporation. OpenCert Academy is independent of Microsoft.",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "An offline scan removes detected malware, but EDR still reports a remote access tool. The endpoint sent phishing email to contacts. What is the safest next action?",
+      "choices": [
+        {"label": "Keep the endpoint isolated, notify the security team, secure the account from another trusted device, and coordinate reimaging.", "verdict": "best", "outcome": "Endpoint, account and recipients are handled as one incident.", "explain": "A remote access tool means the clean state is not confirmed, and sent messages point to account impact. Follow the incident process and reimage when directed by the security owner."},
+        {"label": "Reconnect the endpoint because the scan removed the detected items.", "verdict": "avoid", "outcome": "The evidence still indicates unresolved persistence risk.", "explain": "A successful scan does not override the EDR finding or prove the system is clean. Keep isolation until the security team confirms the next step."},
+        {"label": "Only reset the user's password from the affected endpoint and close the case.", "verdict": "avoid", "outcome": "The endpoint and active sessions remain unaddressed.", "explain": "Use a separate trusted device to secure the account, revoke sessions and review MFA. The endpoint needs a coordinated clean-state decision and recipients need a warning."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Leaving the infected PC on the network** while you investigate.
 - **Skipping System Restore steps**, so the malware returns from an old restore point.
 - **Cleaning a PC that showed signs of a RAT or rootkit** instead of reimaging it.
 - **Forgetting the account.** Malware that sent emails means the account is compromised too.
 - **No user education.** The same behavior leads to the next infection.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify malware types from their behavior.
 - Choose tools: endpoint protection, EDR, offline scans, recovery environment, reimaging, email and DNS filtering.
 - Put the malware removal steps in the correct order.
 - Recommend prevention measures.
+:::
 
 ## Summary
 

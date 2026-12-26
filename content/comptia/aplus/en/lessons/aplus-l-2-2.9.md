@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A family-run travel agency works from a converted house. The internet router came from the ISP four years ago: the admin password is printed on a sticker, the Wi-Fi password has never changed, WPS is on, remote management is enabled, and a port forward sends traffic to an old webcam. A security scan by their insurer flagged the router. The owner wants it fixed today without buying expensive equipment.
+:::
 
 ## What you need to know
 
@@ -119,20 +119,20 @@ Also note the ISP support number and account reference in the document, because 
 
 Store it next to the router documentation.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Default admin passwords.** Attackers try them automatically.
 - **Leaving remote management on.** It exposes the admin page.
 - **Old port forwards.** Each is a hole; review them regularly.
 - **WPS left enabled.**
 - **Trusting MAC filtering or hidden SSIDs** as security.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Secure a SOHO router: firmware, admin credentials, remote management, physical placement.
 - Configure Wi-Fi security: encryption, passphrase, SSID, WPS, guest network.
 - Manage firewall, port forwarding, DMZ, UPnP and content filtering.
 - Configure DHCP reservations, static IPs and DNS settings.
+:::
 
 ## Summary
 
@@ -141,3 +141,23 @@ Store it next to the router documentation.
 - Remove port forwards and UPnP; use a VPN for remote access.
 - Isolate guests and IoT devices.
 - Replace routers that no longer receive updates.
+
+## Plan and verify the router change
+
+Before changing the travel agency router, record the current model, firmware, network names, DHCP reservations, and documented port forwards. Confirm that someone can reach the ISP support channel if connectivity is lost. Save a configuration backup if the device offers one, but protect that file because it may contain credentials or network details. Agree on a short maintenance window and tell staff that wireless devices may need to reconnect. Keep the current configuration details available so the technician can recover from an accidental outage.
+
+Prioritize the settings that reduce immediate exposure. Remove the old webcam port forward after confirming with the owner that it is no longer needed. Disable internet-side remote administration and change the router admin password to a unique credential stored in the company password manager. Update firmware through the router's supported process and check that the device comes back online. Configure supported Wi-Fi encryption and a new passphrase, disable WPS, and provide guests a separate network with client isolation when available. Change one area at a time and test the expected user task after each stage. If the ISP requires a particular setting, record that requirement instead of guessing.
+
+Do not enable a collection of features without checking their consequences. A filtering DNS service can affect access to business sites, so test the agency's booking and accounting workflows. A DHCP scope change can strand devices if reservations or static settings are overlooked. UPnP may be unnecessary, but disabling it can disrupt a device that relies on it. Inventory connected devices, identify their owner, and remove or document each dependency. Treat a device you cannot identify as an investigation item, not as proof of compromise.
+
+Verification should match the change. From the router's status view, confirm the firmware and wireless security setting. Review remote management and forwarding entries to confirm the old exposure is gone. From a guest device, confirm internet access works and that it cannot reach office resources if client isolation is intended. From a staff device, verify ordinary internet and printing. Use the insurer's approved external scan or other authorized check to confirm the previously forwarded service is no longer exposed. Do not scan unrelated systems or expand testing beyond the agency's authorized scope.
+
+### Worked diagnostic: insurer's flagged webcam
+
+The insurer's report names an exposed service at the agency's public address. The router's forwarding list contains one entry for the old webcam, and the owner says the camera has been replaced. The evidence supports validating the entry with the owner, removing the obsolete forward, and confirming that remote management is disabled. Save the before state in the change record, apply the change, then use the insurer's authorized rescan or another approved external validation. If the finding remains, compare the reported service and address with the router's current configuration and ask the ISP or security contact for help. Do not create a replacement forward or expose a different device to make the scan pass.
+
+Keep the handover short and useful: current firmware, network names, owner for the router, approved remote-access method, known reservations, and review date. Store the admin credential in the approved password manager. Schedule a recurring review of firmware, connected devices, guest isolation, and forwarding rules. The purpose is to catch drift such as a temporary camera exception left in place after the project ends.
+
+:::predict The obsolete webcam forward is removed, but the insurer's rescan still reports an exposed service. What evidence should you compare before changing another router setting?
+Compare the reported address and service with the current router forwarding and remote-management configuration, and confirm the rescan targets the agency's current public address. Escalate through authorized support if the evidence does not match; do not guess at a new rule.
+:::

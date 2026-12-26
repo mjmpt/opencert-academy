@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A small architecture firm lost a week of drawings when a laptop was stolen from a car. The laptop "had backups", but they were on an external drive in the same bag. Two months later, ransomware encrypted the file server, and the nightly backup to a NAS was encrypted too because the NAS share was mapped on the server. The partners ask for a backup plan that actually works. You need to choose backup types, storage locations, schedules and testing.
+:::
 
 ## What you need to know
 
@@ -106,20 +106,32 @@ Not everything needs the same protection. Business data on servers and in cloud 
 
 Store the policy with the DR plan and link it from each system's documentation.
 
-## Common pitfalls
+Keep the restore procedure beside the backup schedule. A schedule says when a job runs, but it does not prove that the right account can read the data or that the restored files open. Name the person who reviews job results, the person who can approve a recovery, and the place where recovery credentials are held. Do not put passwords in the same folder as the backup instructions. During a test, record the source date, selected files, destination, elapsed time and any permissions that changed. Use a separate test location so the check does not overwrite current work.
 
+For a laptop that may be offline, confirm when its last successful backup reached the service. A local status message can be stale if the device has not connected. If a cloud or network job fails, preserve the error details and retry only after checking available storage, connectivity and the account status. Repeated retries do not fix a revoked account or an unreachable target. Escalate a failure that threatens the documented RPO rather than assuming a later run will catch up.
+
+Before a recovery, agree on the scope with the data owner. A request to restore one overwritten drawing is different from rebuilding a stolen laptop or recovering a shared folder after ransomware. Confirm the selected recovery point and destination, then check a sample with the requester. This creates evidence that the restored data is usable and reduces the chance of replacing newer files with an older copy.
+
+Make the recovery record useful to the next technician. Include the ticket number, system or user, data owner, selected recovery point, approval, destination, result and follow-up. If a restore fails, preserve the error and note what was attempted instead of repeatedly changing credentials or overwriting a second location. The record helps the team distinguish a damaged backup from a permissions issue, missing encryption key or unavailable destination. Store recovery instructions where authorized staff can find them during an outage, and review access when roles change. A backup can exist and still be unusable if no one can identify the right set, reach the storage or obtain the approved key. Keep the written procedure aligned with the actual tool and current retention policy. During a scheduled review, confirm the person responsible for each step and update contacts that have changed. This turns recovery from an informal memory task into a repeatable service process.
+
+:::warning Common pitfalls
 - **Backups stored with the original** (same bag, same building, same mapped share).
 - **Treating sync as backup.** Deleted or encrypted files sync too.
 - **Never testing restores.**
 - **Backup credentials equal to domain admin credentials.** Attackers can delete backups.
 - **No retention plan**, so old versions are gone when you need them.
+:::
 
-## Exam focus
+:::predict A laptop reports that its cloud folders are synchronized, but the backup agent has failed for several nights. A user deleted a project folder today. What evidence should you check before deciding that the folder is recoverable?
+Check the sync service's version history and retention, then inspect the backup agent's last successful job and recovery point. Synchronization alone does not prove that a separate backup exists. Confirm the restore scope and test the recovered folder in a separate location before replacing current data.
+:::
 
+:::exam-lens Exam focus
 - Compare full, incremental, differential and synthetic backups and how restores work for each.
 - Apply the 3-2-1 rule, on-site and off-site storage and rotation schemes such as GFS.
 - Explain RPO and RTO.
 - Choose workstation backup tools and test restores.
+:::
 
 ## Summary
 

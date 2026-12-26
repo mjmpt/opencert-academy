@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail platform sees telemetry volume triple during a seasonal promotion. The Collector gateway fleet reports growing exporter queues, while Prometheus scrape completion is approaching the configured interval. The operations lead needs to decide which tier to scale, whether more replicas will help, and how to keep scraping and trace processing correct.
+:::
 
 ## What you need to know
 
@@ -96,21 +96,33 @@ Consider two possible observations. In the first, the Collector queue grows, Col
 
 Queue growth should also be interpreted with memory. Increasing queue capacity may absorb a short delay, but queued data consumes resources and does not fix a sustained rate mismatch. A larger queue only postpones rejection when input persistently exceeds export. Set thresholds and capacity with expected bursts and loss policy in mind.
 
-## Common pitfalls
+### Capacity incident: isolate the saturated stage
 
+A regional ticketing service reports that trace search is several minutes behind during the morning shift. The service owners report normal request latency, while the Collector dashboard shows exporter queue occupancy rising from 18 percent to 91 percent over twelve minutes. Receiver accepted-span counts remain close to the prior hour, processor error counts are zero, and the backend status page reports no broad incident. Three explanations remain plausible: a sudden traffic increase, a slow network path from the Collector, or an exporter destination that is throttling writes.
+
+The operator compares the same five-minute intervals across three gateway instances. Incoming spans per second changed by less than four percent. Two instances show stable queues and the third has both increasing send latency and repeated retryable response errors. This weakens the traffic-volume explanation. A network probe from that host resolves the expected destination and completes a connection, which rules out a basic DNS or port failure but does not prove that the backend accepts writes. The exporter logs show the destination response and retry delay, while receiver and processor counters continue to advance.
+
+The team checks the deployment diff and finds no endpoint or credential change. Backend operators confirm a temporary write throttling event for that tenant. The resolution is to preserve the bounded retry behavior, coordinate the tenant limit correction, and monitor queue slope and dropped spans. The operator does not scale every Collector: adding replicas would not fix a shared destination limit and could increase offered load. After the limit is corrected, send latency falls, the queue drains, and fresh traces become searchable. The incident record includes the stable ingress rate, isolated instance, backend response, and recovery evidence. This evidence-based conclusion distinguishes a constrained destination from insufficient receiver capacity.
+
+:::predict A queue rises on one gateway while ingress remains flat and peer gateways are stable. What evidence should decide whether to add Collector replicas or investigate the destination?
+Compare exporter response and send-latency evidence with queue slope and receiver rate. A shared destination throttle will not be corrected by adding replicas; stable ingress and isolated exporter failures point downstream.
+:::
+
+:::warning Common pitfalls
 - **Scaling every receiver identically.** Separate stateless push ingestion from scrape jobs and stateful processing.
 - **Cloning a Prometheus target list.** Shard targets or allocate them so each endpoint has intentional ownership.
 - **Trusting a replica count.** Check actual per-replica traffic, especially with long-lived gRPC connections.
 - **Adding workers during backend saturation.** Diagnose backend and network limits before increasing export pressure.
 - **Treating a larger queue as a permanent fix.** A queue handles a bounded delay, not a sustained capacity deficit.
 - **Scaling down after a short quiet period.** Use sustained observations and preserve the minimum capacity needed for resilience.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Decide whether the bottleneck is Collector compute, scraping, exporter throughput, network, or backend capacity.
 - Choose horizontal replicas for a stateless tier when traffic can be distributed effectively.
 - Explain why scraper targets must be sharded and stateful processing needs routing or coordination.
 - Interpret queue and refusal metrics as evidence, then identify what additional checks are required.
+:::
 
 ## Summary
 

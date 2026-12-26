@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health services company has three copies of its appointment API running in separate clusters. Its dashboard groups errors by the library that emitted them, so operators cannot tell which service instance is unhealthy. The observability lead needs a reliable way to distinguish the emitting entity from the instrumentation and from each individual measurement or event.
+:::
 
 ## What you need to know
 
@@ -99,20 +99,24 @@ Suppose every appointment request adds `customer.id` to a metric. The number of 
 
 Keep resource values stable for the lifetime of the represented entity. A pod instance may get a new instance identifier when recreated, while the service name remains stable. Avoid placing rollout-specific or request-specific values on every resource unless they truly identify the source at the needed scope. Consistent resource conventions let a backend group observations without confusing source identity with workload activity.
 
-## Common pitfalls
+:::predict A dashboard groups all appointment API telemetry under one service instance, but the emitting package names differ. Which field should distinguish the producing entity, and which should identify the emitting instrumentation?
+Use resource attributes for the producing service or instance and instrumentation scope for the library or package. The two describe different roles, even when one library emits telemetry for many resources.
+:::
 
+:::warning Common pitfalls
 - **Treating a scope as the service identity.** Scope identifies instrumentation. Use resource attributes to identify the observed service or process.
 - **Putting request values on a resource.** A resource describes a source across many observations. Keep operation-specific values with the span, point, or log event.
 - **Treating logs, metrics, and traces as duplicate copies.** They answer different operational questions and may complement one another.
 - **Using unbounded identifiers as metric dimensions.** Prefer bounded categories for aggregation, and apply privacy review to identifiers in any signal.
 - **Assuming the model dictates backend storage.** The model standardizes meaning; exporters and backends can represent it differently.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Classify telemetry as trace, metric, or log data based on the question being answered.
 - Distinguish source identity in a resource from emitting instrumentation scope.
 - Identify whether a value describes the source or one telemetry occurrence.
 - Explain why consistent semantic attribute names improve cross-service analysis.
+:::
 
 ## Summary
 

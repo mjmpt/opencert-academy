@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional payment company has eight Java services and a release freeze approaching. The operations team needs traces for the existing HTTP and database framework calls, while developers need to avoid modifying payment behavior during the freeze. They must choose a first instrumentation method, prove its coverage, and identify gaps before proposing code changes.
+:::
 
 ## What you need to know
 
@@ -93,22 +93,36 @@ Once baseline coverage is stable, identify a missing business operation. Suppose
 
 Roll out in stages. Record the deployment revision, configuration, expected service identity, and test request. Compare process resource use and application health against the baseline. If telemetry causes startup failures, excessive volume, or unexpected sensitive attributes, disable the instrumentation configuration through the normal rollback path and preserve the incident evidence. After the pilot, expand by service group and monitor export errors and volume. Instrumentation is production code even when an agent supplies most of it.
 
-## Common pitfalls
+:::predict Automatic instrumentation shows incoming requests and database calls, but the slow interval is an opaque custom operation. Which next step best addresses the observed gap?
+Check supported coverage and ownership, then add a narrow manual operation span if the custom boundary is absent. Avoid duplicating existing spans or instrumenting unrelated helper calls.
+:::
 
+### Worked case: choose instrumentation for an inherited service
+
+A team adopts an older Java service that exposes request metrics through an existing agent, but it has no useful trace detail around a slow report-generation operation. The team considers adding manual spans, enabling more automatic instrumentation, or changing the service to emit only logs. The key constraint is that the service is maintained by another group and a broad code change would delay a scheduled reliability fix.
+
+The team first checks what the current zero-code path already captures in a staging environment. Incoming server requests and database client calls appear, but the report builder is a custom operation and remains one opaque interval. A trace shows that database time is low while most duration sits inside that interval. This evidence supports adding a narrow manual span at the report boundary. It does not support instrumenting every helper method, which would add volume without improving the operational question. Existing automatic instrumentation stays in place for libraries it already covers.
+
+The owners review who controls the SDK and exporter configuration. The application team owns deployment settings; the service library must not silently replace the process provider. They add the smallest code change that records a stable operation name and a bounded report type. They leave customer identifiers and document titles out of attributes. A staging comparison confirms that the span nests beneath the request span and that duration remains visible in both normal and controlled failure paths. They can now distinguish report-building time from database time without replacing the established agent configuration.
+
+This decision is specific to the observed blind spot. If the existing agent already provided the needed operation boundary, manual instrumentation would duplicate data. If source changes were unavailable, a supported extension or configuration option might be appropriate, but its coverage would need verification. Compare options by signal coverage, operational ownership, privacy, compatibility, and rollback cost. Record what the selected path captures and what remains invisible, so responders do not infer that missing spans mean missing work.
+
+:::warning Common pitfalls
 - **Assuming automatic means complete.** Check framework coverage with representative request paths and list the operations that remain invisible.
 - **Expecting an exporter to create spans.** An exporter transports recorded telemetry. It cannot infer an application operation that was never instrumented.
 - **Adding business fields without review.** Treat span attributes as data leaving the process. Use approved, low-cardinality categories and exclude secrets and personal data.
 - **Forcing an SDK from a reusable library.** A library should generally depend on the API and let the application configure its SDK and exporter.
 - **Treating missing telemetry as proof of no activity.** Check sampling, integration support, initialization, propagation, and export health before concluding that a request did not occur.
 - **Enabling every integration at once.** Pilot one representative workload, inspect data and overhead, then expand with a rollback plan.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish automatic instrumentation from API calls made in application code.
 - Select code-based instrumentation when domain-specific boundaries or attributes are needed.
 - Explain why a reusable instrumentation library should not dictate the application's exporter.
 - Identify the role of instrumentation scope and service identity.
 - Recognize that producing telemetry and exporting it are separate responsibilities.
+:::
 
 ## Summary
 

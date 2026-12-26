@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional hospital runs a scheduling service on several virtual machines. Its security team will not allow application processes to send telemetry directly to a public vendor endpoint. The platform team proposes a Collector agent beside each service, with agents forwarding data to a controlled backend. You need to explain the data path and identify when this pattern becomes difficult to operate.
+:::
 
 ## What you need to know
 
@@ -100,22 +100,40 @@ For host fleets, manage the agent configuration as a versioned deployment artifa
 | Gateway | As a central service reached by applications or agents | Shared processing and backend routing | Central capacity and availability must be managed |
 | Agent plus gateway | Local agents forward to central Collectors | Keeps local collection while centralizing shared work | More tiers, network paths, and failure points |
 
-## Common pitfalls
+### Incident review: local collection works on some hosts only
 
+A hospital scheduling service runs on six virtual machines. The security team requires telemetry to pass through an approved local Collector before reaching the central endpoint. Four hosts show traces centrally; two show application spans in local diagnostics but no central arrivals. One proposal is to replace all agents with direct application exports. Another is to deploy a larger gateway. The operator first maps the actual path on each host: SDK endpoint, agent receiver, configured signal pipeline, exporter target, and backend. This keeps placement decisions tied to evidence.
+
+On the two affected hosts, the application points to the local OTLP endpoint and the agent process is running. The agent's receiver activity increases during test requests, so a blanket network failure between application and agent is unlikely. The trace pipeline references the receiver, a batch processor, and the expected exporter. However, the exporter error log names a target that differs from the approved central service. The other four hosts use the current target. That explains why the local hop succeeds while central delivery fails.
+
+A competing explanation is that the backend silently filters those hosts. The operator checks the backend's accepted-resource view and finds no arrivals for the two affected hosts during the interval. A controlled test after correcting the agent configuration reaches the backend with the host identity attribute intact. The evidence supports configuration drift in two agent instances, not a general gateway capacity issue. A separate host lacks a local span for one request because that workload did not use the expected SDK endpoint. That remains an application configuration issue and is not solved by changing the agent exporter.
+
+The team repairs the two agents through its host configuration system, validates the configuration against the installed Collector distribution, and rolls out to one canary first. It confirms receiver input, exporter success, and backend arrival for a test trace before expanding to the second host. The fleet inventory records the effective config revision and the agent version for each machine. Agents offer a clear local control point, but every instance can drift if configuration ownership and rollout evidence are weak.
+
+The incident also tests the deployment pattern itself. A host agent is appropriate here because the policy requires a local collection boundary and host identity is useful. A central gateway may still provide shared routing or credentials, but adding one would not repair a wrong target in an agent's pipeline. Nor would a sidecar automatically help a service already running directly on a VM. The pattern should match where telemetry originates and which team owns the first hop.
+
+A useful operational measure is not merely the number of running processes. The team tracks whether each expected host has recent receiver activity, successful export evidence, and representative backend data. It records gaps separately because an idle host may be healthy or may have stopped emitting telemetry. A canary request makes the path testable without assuming ordinary traffic will exercise every service. During the change, no agent receiver is opened beyond the approved local boundary to simplify testing.
+
+:::predict Four hosts export centrally. Two affected hosts show receiver activity and local spans, but their agent logs name an outdated exporter endpoint. A third host has no receiver activity for one application. What is the best first action?
+Correct and validate the two stale agent configurations through a canary, then investigate the third host's application-to-agent endpoint separately. The evidence identifies different failure boundaries. Replacing the whole deployment pattern or scaling the gateway would not address either a stale target or an application that sends elsewhere.
+:::
+
+:::warning Common pitfalls
 - Binding the receiver to loopback when the application runs in a separate network namespace. Verify reachability from the application environment.
 - Assuming any Collector binary includes every component. Check the distribution's component list before deployment.
 - Defining an exporter without referencing it from a pipeline. Components are configured separately from pipeline wiring.
 - Reusing one receiver across pipelines without checking whether this causes duplicate delivery or different processing.
 - Treating a healthy process as proof of delivery. Confirm telemetry reaches the backend.
 - Scaling agents across a fleet without configuration management. Version and roll out agent settings consistently.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recognize an agent as a Collector running alongside an application or on the same host.
 - Trace telemetry from SDK to receiver, through optional processors, and to exporter destinations.
 - Compare the simpler local mapping of agents with the shared endpoint and operational responsibilities of gateways.
 - Identify when scale or changing deployment requirements make a one-to-one agent mapping harder to maintain.
 - Remember that signal compatibility and component availability affect whether configuration loads.
+:::
 
 ## Summary
 

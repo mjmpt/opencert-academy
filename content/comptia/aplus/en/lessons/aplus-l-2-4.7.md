@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A technician arrives 25 minutes late to fix a sales director's laptop before a client presentation. The director is angry and says "IT is useless". The technician starts explaining the DHCP lease problem with technical terms, takes a personal phone call during the repair, and leaves without saying whether the problem is fixed. The fix worked, but the director files a complaint. The technical work was fine; the communication was not.
+:::
 
 ## What you need to know
 
@@ -107,21 +107,33 @@ Next day: short follow-up message: "Is everything still working?"
 
 Much support communication is written: ticket updates, emails and chat. Keep messages short, clear and polite, with the most important information first ("Your laptop is fixed. It was a network setting."). Avoid all capitals and blame. For outages, send status updates at agreed intervals even when there is no news. Never ask users for passwords in writing, and remind them that IT will never ask for them, which also helps against phishing that imitates the help desk.
 
-## Common pitfalls
+### Close the loop during delays and handoffs
 
+A good support interaction includes a next update, not only a technical action. If you need another team, tell the user what information you are sending, who owns the next step, and when you will check back. Do not promise that another team will fix the issue by a time you cannot control. If the agreed estimate changes, contact the user before the deadline and give a revised estimate or a safe workaround. This is especially important when the device is needed for a meeting, payroll, patient care, or another time-sensitive task.
+
+Write ticket notes so another technician can continue without asking the user to repeat the whole story. Record the reported impact, tests performed, results, changes made, and the user's confirmation. Separate facts from guesses: “VPN sign-in succeeds, but the file share times out” is more useful than “VPN is broken.” Do not include passwords, private message content, or unnecessary personal details. If the ticket contains regulated data, use the restricted record and channel required by policy.
+
+When a conversation becomes hostile or the request crosses your authority, keep your voice even, state the boundary briefly, and offer the approved escalation route. If a user asks to bypass MFA or install unapproved software before a deadline, explain the control in plain language and find a permitted option, such as a loaner device or an authorized application. Escalate threats, suspected abuse, or a safety concern according to workplace policy. Professionalism means clear, respectful action within the rules, not agreeing to every request.
+
+:::warning Common pitfalls
 - **Using jargon** that makes users feel ignorant.
 - **Arguing or taking anger personally.**
 - **Taking personal calls** during work with a user.
 - **Promising times you cannot meet.**
 - **Leaving without confirming** the fix with the user.
 - **Talking about users' problems** with others or online.
+:::
 
-## Exam focus
+:::predict A sales director needs slides for a client meeting in 30 minutes. Their laptop cannot reach the file share, and your first network check shows the office connection is still under investigation. Should you promise the share will be fixed before the meeting?
+No. Acknowledge the time pressure, explain what is known, and avoid promising a result outside your control. Offer the approved workaround, such as opening the verified cloud copy on a loaner device, and state when you will update the director. Record the symptom, test, workaround, and confirmation so the next technician can continue without repeating the diagnosis.
+:::
 
+:::exam-lens Exam focus
 - Use proper language, avoid jargon, listen actively and clarify.
 - Maintain professional behavior: punctuality, appearance, no distractions, respect for property and privacy.
 - Handle difficult customers: stay calm, do not argue or minimize, empathize, escalate.
 - Set and meet expectations, document services and follow up.
+:::
 
 ## Summary
 

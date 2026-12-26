@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A company has staff working from home three days a week, a help desk that supports them remotely, a Linux web server in a data center, and an outsourced IT provider that manages its servers. Last month, an attacker got in through a Remote Desktop port left open to the internet "temporarily". The IT manager wants a clear remote access design: which tool for which purpose, and how to secure each one.
+:::
 
 ## What you need to know
 
@@ -77,6 +77,14 @@ Many organizations are moving from "connect to the network with a VPN" to **zero
 
 Remote staff need clear guidance: use company devices, keep them updated, connect through the approved VPN or apps, avoid public Wi-Fi without the VPN, lock the screen at home, and report lost devices at once. A short remote work policy and a one-page setup guide prevent many tickets and incidents.
 
+### Troubleshoot remote access in layers
+
+Start with the exact tool and failure point. A user who cannot reach a file share over VPN may have a sign-in, MFA, device-compliance, tunnel, DNS, or resource-permission problem. Confirm whether the user can sign in to the VPN, whether the device meets the required policy, and whether other internal resources are reachable. Then test the named file service and review the approved connection logs. Do not treat every remote failure as a firewall issue or disable a security check to make the session work.
+
+For remote desktop or SSH, verify that the destination is online, the account is authorized, and the connection arrives through the approved path. RDP should be limited to the admin VPN or gateway, with NLA and MFA as required. SSH access should use the approved key and source restrictions. A service that is reachable from the office but not from home may be correctly protected from direct internet access; the user's path should go through the approved VPN or gateway. Never add an inbound internet rule as a quick fix.
+
+For help desk screen sharing, confirm the user has initiated or approved the session and can see when control is active. Explain each step, avoid viewing unrelated personal information, and end the session when the task is complete. For a vendor, check the ticket approval, named account, time limit, permissions, and session record before access begins. After the work, revoke temporary access and verify that the intended service works without leaving an unapproved remote tool or permanent account behind.
+
 ## How it works in practice
 
 The company's new design:
@@ -112,20 +120,24 @@ Review remote access accounts and vendor permissions every quarter, and remove t
 
 Record each review and its outcome so auditors and the IT manager can see that remote access stays under control over time and across staff changes.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Opening RDP to the internet** "just for a weekend".
 - **Unencrypted VNC** across untrusted networks.
 - **Password-only SSH** on internet-facing servers.
 - **Permanent vendor access** with shared credentials.
 - **Remote support without user consent** or notification.
 - **Unpatched VPN appliances.**
+:::
 
-## Exam focus
+:::predict A remote administrator can reach a Windows server over the admin VPN, but cannot connect to RDP directly from home internet. The firewall has no inbound rule for port 3389, as required by policy. Should you add a temporary internet rule for the administrator's address?
+No. The blocked direct path is expected. Confirm VPN connectivity, account permission, NLA and the approved gateway path, then use RDP through that route. Record the test and keep the public firewall closed. A temporary exception would expose the service and bypass the design instead of fixing a verified access problem.
+:::
 
+:::exam-lens Exam focus
 - Compare RDP, VPN, SSH, VNC, RMM, remote assistance tools, desktop management, video conferencing and file transfer tools.
 - Choose a remote access method for a scenario.
 - Apply security considerations: MFA, gateways, key-based SSH, encryption, consent, vendor access controls, logging.
+:::
 
 ## Summary
 

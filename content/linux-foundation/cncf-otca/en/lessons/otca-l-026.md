@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A hospital scheduling platform reports that traces from two application clusters stopped appearing in the central observability backend after a Collector configuration rollout. Application logs still show requests completing, and the central dashboard has partial data from another region. The on-call engineer needs to locate the first failing hop without changing production routing blindly.
+:::
 
 ## What you need to know
 
@@ -79,22 +79,80 @@ Record each observation with timestamp, instance, signal, and sanitized identifi
 
 After correcting the endpoint, verify that the Collector reports successful export and that the backend accepts the synthetic trace. Then confirm a real service trace using an approved restricted dashboard. Watch internal telemetry for drops or queue growth during the rollout. Remove the temporary debug route and diagnostic exposure, preserve the change record, and document the failing hop and the evidence that ruled out the others.
 
-## Common pitfalls
+### Pipeline investigation: locate where the canary disappears
 
+A canary deployment sends one synthetic trace every minute. The application reports successful export, yet the trace is absent from search. The on-call engineer has three hypotheses: the client targets the wrong receiver, a Collector processor drops the canary, or the backend accepts the export but indexes it under an unexpected service name. A healthy pod status alone cannot distinguish them.
+
+The engineer uses one unique synthetic trace identifier and checks evidence in order. Client diagnostics show the configured Collector endpoint and a successful export response. Receiver accepted-span counts increment at the matching time. A sanitized local debug output from a restricted staging copy contains the identifier after the processor chain, so a filter drop is unlikely there. In production, exporter success counters increase, but the backend query used the canary's old service name. Resource attributes in the processed sample show the new service name introduced by the deployment. Thus the trace reached export, and the apparent absence comes from the search predicate rather than transport failure.
+
+The operator updates the canary query to search by the stable synthetic identifier and verifies the record in the expected time range. They separately confirm the intended service-name change with the application owner, then update the dashboard selector in a reviewed change. The team does not restart Collectors or alter the exporter endpoint because the evidence already crosses those boundaries. A final run confirms the identifier appears in the backend and that the dashboard includes the new service name. The case records which evidence came from client, receiver, processed output, exporter, and backend so future responders can repeat the path without turning on broad debug logging.
+
+```oca-lab
+{
+  "id": "otca-l-026-hop-diagnostic-branch",
+  "type": "branch",
+  "start": "first-boundary",
+  "nodes": {
+    "first-boundary": {
+      "prompt": "The application reports successful export, but the trace is not searchable. What evidence should you collect first?",
+      "choices": [
+        {
+          "label": "Use one synthetic trace ID and compare client, receiver, and pipeline evidence",
+          "next": "search-boundary",
+          "outcome": "Correct. A stable identifier lets you follow the same signal across hops.",
+          "verdict": "best",
+          "explain": "Boundary-specific evidence narrows the first point where the signal disappears."
+        },
+        {
+          "label": "Restart every Collector instance",
+          "outcome": "A restart can erase useful evidence and does not isolate a hop.",
+          "verdict": "avoid",
+          "explain": "First locate whether ingress, processing, export, or search is failing."
+        }
+      ]
+    },
+    "search-boundary": {
+      "prompt": "Receiver and exporter counters advance, and processed output has the ID. What check best distinguishes delivery from a query mismatch?",
+      "choices": [
+        {
+          "label": "Add a filter exception for the service immediately",
+          "outcome": "This changes processing without evidence that processing removed the trace.",
+          "verdict": "avoid",
+          "explain": "The signal is present after processing, so inspect backend search and resource labels first."
+        },
+        {
+          "label": "Search the backend by the exact ID and inspect its stored resource attributes",
+          "outcome": "Correct. This tests final presence independently of the dashboard predicate.",
+          "verdict": "best",
+          "explain": "A changed service attribute can hide a stored record from an old query."
+        }
+      ]
+    }
+  },
+  "title": "Locate the missing canary span"
+}
+```
+
+:::predict A controlled span increments receiver and exporter success counters, but a dashboard lookup returns nothing. Which evidence should you inspect before changing the pipeline?
+Check the exact identifier, time range, and resource attributes in backend search. A changed service name can invalidate a query even when the signal was delivered.
+:::
+
+:::warning Common pitfalls
 - **Restarting every Collector at once.** Identify the failing hop first and limit the change scope.
 - **Checking only process health.** A running Collector can have an inactive or failing signal pipeline.
 - **Assuming a declared receiver is active.** Confirm it is referenced by the service pipeline.
 - **Treating a debug export as proof of backend ingestion.** Validate the final destination and backend acceptance separately.
 - **Changing processors before capturing input and output.** Compare sanitized samples to locate where content changes.
 - **Using a laptop network test as deployment evidence.** Test DNS, proxy, firewall, and routing from the Collector environment.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace a telemetry failure through receiver, processor, exporter, and destination stages.
 - Distinguish no ingestion from processing loss and export failure.
 - Select logs, internal telemetry, local exporters, or extensions for a specific diagnostic question.
 - Recognize configuration wiring and network policy as separate failure areas.
 - Use a controlled synthetic signal to test a suspected hop.
+:::
 
 ## Summary
 

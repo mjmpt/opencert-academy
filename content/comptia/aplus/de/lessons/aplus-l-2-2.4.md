@@ -1,14 +1,34 @@
 ---
 id: aplus-l-2-2.4
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-2.4]
 lang: de
 title: "Social Engineering, Bedrohungen und Schwachstellen"
 summary: "Wie Phishing, Vishing, Smishing, Whaling, Identitätsmissbrauch, Tailgating, Shoulder Surfing und Dumpster Diving funktionieren, welche technischen Bedrohungen (DoS, On-Path, Brute Force, SQL Injection, XSS, Zero-Day, Supply Chain) ein Techniker erkennen muss und wie Schwachstellen wie ungepatchte oder abgekündigte Systeme Risiken schaffen."
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/glossary/term/social_engineering
+    title: "Social engineering (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["social engineering"]
+  - url: https://www.cisa.gov/secure-our-world/recognize-and-report-phishing
+    title: "Recognize and report phishing (CISA)"
+    checked: 2026-11-24
+    expect: ["phishing"]
+  - url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+    title: "NIST SP 800-61 Rev. 3 Incident Response Recommendations"
+    checked: 2026-11-24
+    expect: ["incident response"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Eine Mitarbeiterin in der Buchhaltung erhält einen Anruf von jemandem, der sich als Helpdesk ausgibt: „Wir sehen Malware auf Ihrem PC, bitte lesen Sie mir den Code aus Ihrer Authenticator-App vor, damit wir ihn bereinigen können.“ Zuvor hatte der Finanzvorstand eine E-Mail erhalten, die scheinbar vom Geschäftsführer stammte und um eine dringende Überweisung an einen neuen Lieferanten bat. Die Mitarbeiterin zögert und ruft den echten Helpdesk an. Ihre Aufgabe ist es zu erklären, um welche Angriffe es sich handelt, wie man sie erkennt und was der Helpdesk als Nächstes tut.
+:::
 
 ## Was Sie wissen müssen
 
@@ -92,19 +112,35 @@ Mitarbeitende, die schnell melden, begrenzen den Schaden. Machen Sie das Melden 
 
 Teilen Sie die Erkenntnisse mit dem Team, damit alle daraus lernen.
 
-## Häufige Fehler
+### Durchgearbeitetes Beispiel: Aus einer verdächtigen Anfrage einen eingedämmten Vorfall machen
 
+Der Anruf der Mitarbeiterin beim echten Helpdesk ist eine sinnvolle Prüfung über einen unabhängigen Kanal. Der Techniker dokumentiert behauptete Identität, Rückrufnummer, Uhrzeit und angeforderte Handlung, ohne die Mitarbeiterin weiter mit dem Anrufer interagieren zu lassen. Eine vertraut wirkende Rufnummer beweist keine Identität. Weisen Sie darauf hin, kein Passwort und keinen MFA-Code offenzulegen. Folgen Sie dann dem Vorfallprozess, prüfen Sie Anmeldeprotokolle und informieren Sie die Sicherheitsverantwortung. Hat die Person bereits einen Code geteilt, behandeln Sie dies als mögliche Kontooffenlegung und widerrufen Sitzungen, setzen Zugangsdaten zurück und prüfen MFA gemäß Verfahren.
+
+Bei der Zahlungs-E-Mail sind Anzeigename und verifizierte Berechtigung ebenfalls getrennt zu betrachten. Der Finanzvorstand verwendete eine bekannte Rufnummer aus dem Firmenverzeichnis, nicht die Nummer oder Antwortadresse der E-Mail. Die Prüfung bestätigte, dass der Geschäftsführer die Anfrage nicht gestellt hatte. Der Helpdesk kann die Nachricht melden, Kopien in anderen Postfächern suchen und die genehmigte Mail-Gateway-Maßnahme anwenden. Bewahren Sie Nachricht und relevante Header für den Vorfallnachweis auf. Antworten Sie nicht auf die verdächtige Nachricht und öffnen Sie ihren Link nicht zum Test. Wurden Zahlungsdaten geändert oder eine Überweisung gestartet, eskalieren Sie sofort gemäß Finanzvorfallprozess.
+
+Hat ein Benutzer geklickt, Zugangsdaten eingegeben oder einen Anhang geöffnet, fragen Sie ohne Vorwurf nach Zeitpunkt und genauer Handlung. Wurden Zugangsdaten eingegeben, eine MFA-Abfrage bestätigt oder eine Datei geöffnet? Folgen Sie dem Reaktionsplan zum Kontoschutz und Endpunkt-Scan und prüfen Sie, ob weitere Personen dieselbe Nachricht erhielten. Ein Klick beweist keine Kompromittierung, reicht aber für Meldung und Untersuchung. Ist der Ablauf unklar, dokumentieren Sie die Unsicherheit, statt zu raten.
+
+Dokumentieren Sie zum Abschluss Nachweise, Eindämmung, Verantwortlichen und nächsten Prüftermin. Teilen Sie eine kurze Warnung über den genehmigten Sicherheitskanal, wenn weitere Mitarbeitende betroffen sein könnten. Bedanken Sie sich bei der meldenden Person und erklären Sie den sicheren nächsten Schritt. Eine Meldekultur funktioniert, wenn Beschäftigte Bedenken rasch ansprechen können, ohne für einen ehrlichen Fehler beschuldigt zu werden.
+
+Bewahren Sie die Meldung der betroffenen Person nach Möglichkeit in deren eigenen Worten auf und trennen Sie sie von den Schlussfolgerungen des Technikers. Halten Sie Meldeschaltfläche, Rückrufweg und Eskalationsverantwortung im Ticket leicht auffindbar. So kann eine andere Fachkraft anhand der Nachweise handeln, ohne den verdächtigen Link erneut zu öffnen oder einem ungeprüften Anrufer zu vertrauen.
+
+:::predict Ein Mitarbeiter gab nach einem Link-Klick ein Passwort ein und meldete dies sofort. Was sollte der Helpdesk zuerst tun, und welchen Angaben aus der ursprünglichen Nachricht sollte er nicht vertrauen?
+Nutzen Sie den genehmigten Kontovorfallprozess über einen separaten vertrauenswürdigen Kanal: Konto sichern, Sitzungen widerrufen und MFA prüfen; danach Endpunkt und weitere Empfänger bewerten. Anzeigename, Antwortadresse und eingebettete Telefonnummer sind kein Identitätsnachweis.
+:::
+
+:::warning Häufige Fehler
 - **Helpdesk-Mitarbeitende setzen Passwörter oder MFA allein auf Zuruf eines Anrufers zurück.** Prüfen Sie die Identität zuerst über einen bekannten Kanal.
 - **Anruferkennung oder Anzeigenamen blind vertrauen.** Beides lässt sich fälschen.
 - **Benutzer tadeln, die spät melden.** Das entmutigt künftige Meldungen.
 - **EOL-Systeme ignorieren**, weil „bisher noch nichts passiert ist“.
 - **Fremden in gesicherten Bereichen die Tür aufhalten.**
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Ordnen Sie Social-Engineering-Angriffe anhand von Szenarien zu: Phishing-Varianten, Vishing, Smishing, Whaling, Identitätsmissbrauch, Tailgating, Shoulder Surfing, Dumpster Diving und Evil Twin.
 - Erkennen Sie technische Bedrohungen: DoS/DDoS, On-Path, Brute Force, Credential Stuffing, SQL Injection, XSS, Zero-Day, Supply Chain, Insider und Spoofing.
 - Benennen Sie Schwachstellen: ungepatchte, EOL-, nicht konforme, ungeschützte und BYOD-Systeme.
+:::
 
 ## Zusammenfassung
 

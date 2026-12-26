@@ -1,14 +1,34 @@
 ---
 id: aplus-l-2-4.3
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-4.3]
 lang: de
 title: "Methoden zur Datensicherung und Wiederherstellung für Arbeitsstationen"
 summary: "Wie vollständige, inkrementelle, differenzielle und synthetische Sicherungen funktionieren, wie die 3-2-1-Regel und die Sicherungsrotation Daten schützen, wie Wiederherstellungen getestet werden und welche Werkzeuge Windows-, macOS- und Cloud-Daten sichern."
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/34/r1/final
+    title: "NIST SP 800-34 Rev. 1 Contingency Planning Guide for Federal Information Systems"
+    checked: 2026-11-24
+    expect: ["contingency planning"]
+  - url: https://support.microsoft.com/en-us/windows/backup-and-restore-with-file-history-7bf065bf-f1ea-0a78-c1cf-7dcf51cc8bfc
+    title: "Backup and restore with File History (Microsoft Support)"
+    checked: 2026-11-24
+    expect: ["file history"]
+  - url: https://support.apple.com/guide/mac-help/back-up-your-mac-with-time-machine-mh35860/mac
+    title: "Back up your Mac with Time Machine (Apple Support)"
+    checked: 2026-11-24
+    expect: ["time machine"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein kleines Architekturbüro verlor die Zeichnungen einer ganzen Woche, als ein Laptop aus einem Auto gestohlen wurde. Der Laptop „hatte Sicherungen“, doch diese lagen auf einer externen Festplatte in derselben Tasche. Zwei Monate später verschlüsselte Ransomware den Dateiserver, und auch die nächtliche Sicherung auf einem NAS wurde verschlüsselt, weil die NAS-Freigabe auf dem Server als Laufwerk eingebunden war. Die Partner fordern ein Sicherungskonzept, das wirklich funktioniert. Sie müssen Sicherungstypen, Speicherorte, Zeitpläne und Tests auswählen.
+:::
 
 ## Was Sie wissen müssen
 
@@ -86,20 +106,32 @@ Nicht alles benötigt denselben Schutz. Geschäftsdaten auf Servern und in Cloud
 
 Bewahren Sie die Richtlinie zusammen mit dem Notfallwiederherstellungsplan (DR-Plan) auf und verlinken Sie sie in der Dokumentation jedes Systems.
 
-## Häufige Fehler
+Bewahren Sie die Wiederherstellungsanleitung zusammen mit dem Sicherungsplan auf. Ein Zeitplan zeigt, wann ein Auftrag ausgeführt wird. Er beweist aber nicht, dass das richtige Konto die Daten lesen kann oder dass wiederhergestellte Dateien zu öffnen sind. Legen Sie fest, wer die Auftragsberichte prüft, wer eine Wiederherstellung freigibt und wo die Wiederherstellungszugänge sicher verwahrt werden. Passwörter gehören nicht in denselben Ordner wie die Sicherungsanleitung. Halten Sie bei einem Test den Stand der Quelle, die ausgewählten Dateien, das Ziel, die benötigte Zeit und geänderte Berechtigungen fest. Verwenden Sie einen separaten Testort, damit aktuelle Daten nicht überschrieben werden.
 
+Prüfen Sie bei einem möglicherweise offline betriebenen Laptop, wann die letzte erfolgreiche Sicherung den Dienst erreicht hat. Eine lokale Statusanzeige kann veraltet sein, wenn das Gerät keine Verbindung hatte. Bewahren Sie bei einem fehlgeschlagenen Cloud- oder Netzwerkauftrag die Fehlerdetails auf. Prüfen Sie Speicherplatz, Verbindung und Kontostatus, bevor Sie erneut starten. Wiederholte Versuche beheben weder ein gesperrtes Konto noch ein unerreichbares Ziel. Wenn der dokumentierte RPO gefährdet ist, eskalieren Sie den Fehler, statt anzunehmen, dass der nächste Lauf ihn aufholt.
+
+Klären Sie vor einer Wiederherstellung mit der Datenverantwortung, was genau benötigt wird. Eine einzelne überschriebene Zeichnung wiederherzustellen ist etwas anderes, als einen gestohlenen Laptop neu aufzubauen oder nach Ransomware einen gemeinsamen Ordner zurückzuholen. Bestätigen Sie den Wiederherstellungszeitpunkt und das Ziel und prüfen Sie anschließend eine Stichprobe gemeinsam mit der anfragenden Person. So lässt sich belegen, dass die Daten verwendbar sind, ohne neuere Dateien versehentlich durch einen älteren Stand zu ersetzen.
+
+Gestalten Sie den Wiederherstellungsnachweis so, dass die nächste Fachkraft damit arbeiten kann. Halten Sie Ticketnummer, System oder Benutzer, Datenverantwortung, Wiederherstellungszeitpunkt, Freigabe, Ziel, Ergebnis und offene Schritte fest. Bewahren Sie bei einem Fehler die Meldung auf und notieren Sie den Versuch, statt wiederholt Zugangsdaten zu ändern oder einen zweiten Ort zu überschreiben. Der Nachweis hilft, eine beschädigte Sicherung von einem Berechtigungsproblem, einem fehlenden Verschlüsselungsschlüssel oder einem nicht erreichbaren Ziel zu unterscheiden. Bewahren Sie die Anleitung an einem Ort auf, den berechtigte Mitarbeitende auch während eines Ausfalls erreichen. Prüfen Sie den Zugriff bei Rollenwechseln. Eine Sicherung kann vorhanden und dennoch unbrauchbar sein, wenn niemand den richtigen Satz findet, den Speicher erreicht oder den freigegebenen Schlüssel erhält. Halten Sie die schriftliche Anleitung mit dem tatsächlich eingesetzten Werkzeug und der geltenden Aufbewahrungsrichtlinie auf dem aktuellen Stand. Prüfen Sie bei einer geplanten Durchsicht, wer für jeden Schritt zuständig ist, und aktualisieren Sie geänderte Kontakte. So wird Wiederherstellung zu einem wiederholbaren Serviceprozess statt zu einer Aufgabe, die nur vom Gedächtnis abhängt.
+
+:::warning Häufige Fehler
 - **Sicherungen zusammen mit dem Original aufbewahren** (dieselbe Tasche, dasselbe Gebäude, dieselbe eingebundene Freigabe).
 - **Synchronisierung als Sicherung behandeln.** Gelöschte oder verschlüsselte Dateien werden ebenfalls synchronisiert.
 - **Wiederherstellungen nie testen.**
 - **Sicherungskonten mit denselben Zugangsdaten wie Domänen-Admins.** Angreifer können Sicherungen löschen.
 - **Kein Aufbewahrungsplan**, sodass alte Versionen fehlen, wenn Sie sie brauchen.
+:::
 
-## Prüfungsschwerpunkt
+:::predict Ein Laptop meldet synchronisierte Cloud-Ordner, aber der Sicherungsagent ist seit mehreren Nächten ausgefallen. Heute wurde ein Projektordner gelöscht. Welche Belege prüfen Sie, bevor Sie entscheiden, ob sich der Ordner wiederherstellen lässt?
+Prüfen Sie Versionsverlauf und Aufbewahrung des Synchronisierungsdienstes sowie den letzten erfolgreichen Lauf und Wiederherstellungspunkt des Sicherungsagenten. Synchronisierung allein belegt keine separate Sicherung. Bestätigen Sie den Umfang und testen Sie die Wiederherstellung an einem separaten Ort, bevor Sie aktuelle Daten ersetzen.
+:::
 
+:::exam-lens Prüfungsschwerpunkt
 - Vergleichen Sie vollständige, inkrementelle, differenzielle und synthetische Sicherungen sowie die Funktionsweise der jeweiligen Wiederherstellung.
 - Wenden Sie die 3-2-1-Regel, Vor-Ort- und Off-Site-Speicherung sowie Rotationsschemata wie GFS an.
 - Erklären Sie RPO und RTO.
 - Wählen Sie Sicherungswerkzeuge für Arbeitsstationen aus und testen Sie Wiederherstellungen.
+:::
 
 ## Zusammenfassung
 

@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A finance assistant receives a call from someone claiming to be the help desk: "We see malware on your PC, please read me the code from your authenticator app so we can clean it." Earlier, the CFO got an email that looked like it came from the CEO asking for an urgent wire transfer to a new supplier. The assistant hesitates and calls the real help desk. Your job is to explain what these attacks are, how to recognize them, and what the help desk does next.
+:::
 
 ## What you need to know
 
@@ -112,19 +112,35 @@ Users who report quickly limit damage. Make reporting easy (one button in the ma
 
 Share the outcome with the team so everyone learns from it.
 
-## Common pitfalls
+### Worked example: turn a suspicious request into a contained incident
 
+The assistant's call to the real help desk is a useful independent-channel check. The technician should record the caller's claimed identity, callback number, time and requested action without asking the user to engage further. A caller ID that appears familiar is not proof of identity. Tell the user not to disclose a password or MFA code, then follow the incident process to review sign-in records and notify the security owner. If the user already shared a code, treat that as a possible account exposure and use the approved process to revoke sessions, reset credentials and review MFA methods.
+
+The payment email needs the same separation between a display name and verified authority. The CFO used a known telephone number from the firm's directory rather than the number or reply address in the email. That check established that the CEO had not made the request. The help desk can report the message, search for copies in other mailboxes, and apply the approved mail-gateway action. Preserve the message and relevant headers for the incident record. Do not reply to the suspicious message or click its link to test it. If payment details were changed or a transfer was started, escalate immediately through the firm's financial incident procedure.
+
+For a user who clicked, entered credentials or opened an attachment, gather the time and exact action without blame. Ask whether credentials were typed, whether an MFA prompt was approved, and whether a file was opened. Follow the response plan for account protection and endpoint scanning, and check whether other recipients received the same message. A click alone does not prove compromise, but it is enough to report and assess. If the user is unsure, preserve the uncertainty rather than guessing.
+
+At the end, document the evidence, containment, owner and next review time. Share a short warning through the approved security channel when other staff may be targeted. Thank the reporter and explain the safe next step. A reporting culture works when staff can raise a concern quickly without being blamed for an honest mistake.
+
+Preserve the user's report in their own words where practical, and distinguish it from the technician's conclusions. Keep the report button, callback path and escalation owner easy to find in the ticket. This lets another analyst act on the evidence without reopening the suspicious link or relying on an unverified caller.
+
+:::predict An employee entered a password after following a link, then immediately reported it. What should the help desk do first, and which details should it avoid trusting from the original message?
+Use the approved account incident process from a separate trusted channel: secure the account, revoke sessions and review MFA, then assess the endpoint and other recipients. Do not trust the sender display name, reply address or phone number embedded in the message as identity proof.
+:::
+
+:::warning Common pitfalls
 - **Help desk staff resetting passwords or MFA on a caller's word.** Verify identity through a known channel first.
 - **Trusting caller ID or display names.** Both can be spoofed.
 - **Blaming users who report late.** It discourages reporting.
 - **Ignoring EOL systems** because "nothing has happened yet".
 - **Holding doors for strangers** in secure areas.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify social engineering attacks from scenarios: phishing variants, vishing, smishing, whaling, impersonation, tailgating, shoulder surfing, dumpster diving, evil twin.
 - Recognize technical threats: DoS/DDoS, on-path, brute force, credential stuffing, SQL injection, XSS, zero-day, supply chain, insider, spoofing.
 - Identify vulnerabilities: unpatched, EOL, non-compliant, unprotected, BYOD systems.
+:::
 
 ## Summary
 

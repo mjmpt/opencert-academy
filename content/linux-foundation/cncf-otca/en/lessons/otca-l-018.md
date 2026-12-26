@@ -35,9 +35,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare scheduling team sees separate traces for a browser request, its API call, and a message consumer. Each service exports spans, but teams cannot follow one request across the boundaries. The incident review needs a safe way to preserve trace identity without treating propagated metadata as trusted authorization data. A team will update HTTP middleware and its queue consumer, then validate the resulting parent relationships with synthetic traffic.
+:::
 
 ## What you need to know
 
@@ -94,22 +94,87 @@ For a message queue, equivalent logic applies to message metadata. The producer 
 
 When correlation fails, compare both sides' propagator configuration and inspect whether the carrier survives each intermediary. Validate with a test that asserts trace identity and parent identity, not merely that the header exists. Then test the normal automatic instrumentation path so the fix does not depend on custom code that production bypasses. Keep separate checks for authentication and authorization.
 
-## Common pitfalls
+### Incident review: a worker span starts a new trace
 
+A fulfillment team reports that traces stop at the message broker. The API span is present, and workers process messages, but the worker spans appear as unrelated roots. The team has three explanations: the worker instrumentation is missing, the message carrier loses context, or the tracing backend displays related spans separately. Before changing code, the operator captures one API trace ID, the outgoing message headers, the worker's extracted context, and the worker span's parent ID. This evidence distinguishes a missing relationship from a missing operation.
+
+The API span contains a child publish operation. Its trace ID is `4f...` in the trace view, and the message payload is present in the broker audit record. The first worker attempt creates a span with trace ID `a1...` and no parent. This confirms that worker code ran, so missing worker instrumentation is not the best explanation. The operator checks the supported propagator configuration on both services and finds that the producer injects trace context into message headers, but a broker adapter allowlist forwards only a subset of headers. The trace context header is absent at worker extraction.
+
+A second explanation is that the worker extracted the context but intentionally started a new root. The worker diagnostic record shows no extracted remote span context. A controlled message sent through a test queue with the required headers produces the expected trace ID and a parent relationship to the producer span. That test makes a backend display issue less likely. The team then repeats through the production adapter in a canary path and captures headers at both sides. The context disappears between producer and consumer, narrowing the defect to the carrier handling boundary.
+
+The resolution is to preserve the standard propagation fields across the broker adapter and verify injection and extraction using the language's propagators API. The team does not invent a private header or copy a trace ID into an unrelated business field. It also checks baggage separately. Trace context establishes correlation; baggage can carry additional propagated values and therefore needs its own privacy and size review. A successful trace ID match does not prove that every baggage value is appropriate to forward.
+
+Asynchronous work complicates parent-child interpretation. A worker may process a message long after the producer span ended. The propagated context can still provide the causal parent. When a batch combines independent messages, choosing one arbitrary message as the parent can imply a false single-parent history. Links can represent associations when supported by the instrumentation model. The team documents its batch semantics and checks that its trace backend can display those links; it does not force a tree where the work is many-to-one.
+
+A regression check uses two messages with distinct trace IDs and verifies that each worker operation retains the matching context. It then tests the actual production adapter path, because a unit test of injection alone would miss header filtering. The operator records the boundary and header names, not payload secrets. The final incident note separates the discovered propagation break from a separate sample whose worker span was dropped by sampling. That distinction prevents a single fix from being credited with resolving two different causes.
+
+:::predict A worker span exists, has no parent, and carries a new trace ID. The producer's outgoing message has trace context, but the worker-side message does not. A controlled direct test with preserved headers links correctly. Where is the strongest supported fault location?
+The message transport or adapter boundary is the strongest candidate because the context is present before handoff and absent before extraction. Verify the production path and its header forwarding rules. Do not conclude that instrumentation is missing or that the backend is broken when the worker span exists and a preserved-header test links correctly.
+:::
+
+```oca-lab
+{
+  "id": "otca-l-018-context-boundary-branch",
+  "type": "branch",
+  "title": "Find where message context disappears",
+  "prompt": "Follow trace context through producer, message carrier, and worker extraction using the supplied evidence.",
+  "start": "producer",
+  "nodes": {
+    "producer": {
+      "prompt": "The producer span has trace ID 4f... and injects context. The outgoing message contains the expected context header. What should you inspect next?",
+      "choices": [
+        {
+          "label": "Capture the same header at the consumer boundary and compare it with the worker's extracted context.",
+          "next": "consumer",
+          "verdict": "best",
+          "outcome": "The handoff boundary is tested directly",
+          "explain": "Injection is evidenced, but extraction depends on the carrier surviving the broker and adapter. Inspect both sides before changing worker instrumentation."
+        },
+        {
+          "label": "Replace the standard propagation header with a private business payload field.",
+          "verdict": "avoid",
+          "outcome": "A nonstandard and potentially unsafe contract is introduced",
+          "explain": "Use the configured propagators and supported carrier. A private payload field can be filtered, misused, or expose context in the wrong place."
+        }
+      ]
+    },
+    "consumer": {
+      "prompt": "The production adapter removes the context header. A controlled path that preserves it creates the correct trace ID and parent. What is the best resolution?",
+      "choices": [
+        {
+          "label": "Change the backend display settings because the worker span is a new root.",
+          "verdict": "avoid",
+          "outcome": "The proven carrier loss remains",
+          "explain": "The consumer never receives the header, and the preserved-header test links correctly. Display settings do not restore missing context."
+        },
+        {
+          "label": "Update the adapter forwarding policy for the required propagation fields and verify the full production path with two distinct test traces.",
+          "verdict": "best",
+          "outcome": "The context contract is restored and checked end to end",
+          "explain": "Evidence locates the break at the adapter. Distinct test contexts confirm that one message does not inherit another message's identity."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Starting a new root span when extracted remote context should be the parent. Confirm extraction occurs before creating the server span.
 - Copying a header as an opaque string but never invoking extraction. A carrier alone does not update the active context.
 - Reusing the remote parent span ID as the local server span ID. Each operation should have its own span identity.
 - Assuming context automatically crosses queues or custom transports. Explicitly propagate through their metadata carrier.
 - Putting secrets or regulated data in baggage. Keep baggage minimal and treat it as externally supplied input.
 - Treating trace headers as identity or authorization evidence. Use the service's authenticated security controls for those decisions.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain the distinction between in-process Context and serialized propagation across processes.
 - Identify injection at the sender and extraction at the receiver.
 - Recognize W3C Trace Context and `traceparent` as the default trace propagation mechanism.
 - Follow a remote parent into a new local server span without reusing span identifiers.
 - Distinguish trace correlation metadata from baggage and from security identity.
+:::
 
 ## Summary
 
