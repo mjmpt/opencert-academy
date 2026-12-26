@@ -1,12 +1,40 @@
 ---
 id: ccnaauto-l-1.6
 exam: ccna-auto
+exam_version: v1.1
 lang: ja
-title: "MVCとObserverパターンで責務を分ける"
-summary: "アプリケーションの表示、状態、入力処理と、イベント通知の役割を整理します。"
+objective_ids:
+- ccnaauto-1.6
+title: MVCとObserverパターンで責務を分ける
+summary: アプリケーションの表示、状態、入力処理と、イベント通知の役割を整理します。
+scenario: An operations dashboard shows device inventory and health events. A new requirement adds a filtered view and sends a notification when
+  a site loses connectivity. The team wants to add both features without mixing display code, network state, and event delivery.
+sources:
+- url: https://developer.cisco.com/site/svm/documents/svm-ios-framework/
+  title: Cisco StadiumVision Mobile iOS framework
+  checked: 2026-12-19
+  expect:
+  - Model View Controller (MVC) design pattern separates aspects
+  - Model, View and Controller
+- url: https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/Catalyst-Center-Platform-Documentation/3-3-x/user-guide/cisco-catalyst-center-platform-ug-3-3-x/b-dnac-platform-ug-3-3-x-chapter-0111/t_work_with_event_notifications.html
+  title: Configure event notifications, Cisco Catalyst Center Platform 3.3.x
+  checked: 2026-12-23
+  expect:
+  - event notification
+  - webhook
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+origin: ai-draft
+status: draft
 ---
-## シナリオ
+:::brief シナリオ
 運用ダッシュボードは、機器インベントリと状態イベントを表示します。新しい要件で絞り込み表示を追加し、拠点の接続が失われたときに通知を送ることになりました。表示コード、ネットワーク状態、イベント配信を混在させずに機能を追加します。責務を分けると、同じインベントリを使う別の処理への影響を抑え、テストしやすくなります。
+:::
 
 ## 知っておくこと
 ### MVCはユーザーインターフェイスの役割を分ける
@@ -69,19 +97,25 @@ events.publish({"device": "edge-07", "state": "unreachable"})
 
 境界ごとに異なる目的でテストします。modelがインベントリを正しく表すか確認します。既知のmodelフィクスチャをviewが描画するか検査します。controllerのフィルターで無関係な状態が変わらないことを確認します。publisherが登録済みリスナーへ通知するかテストします。統合環境では、プラットフォーム購読で文書化されたフィールドを持つイベントが送信されるか確認します。運用応答に影響するなら、停止中のリスナーや重複イベントもテストします。
 
-## よくある誤り
+:::warning よくある誤り
 - MVCを三つの別サーバーと考える。これは責務パターンであり、一つのプロセスでも利用できます。
 - 各viewに独自のインベントリコピーを持たせる。権威あるmodelを共有するか、定義済みサービスから再取得します。
 - controllerやviewに隠れた設定変更を実行させる。書き込み操作を明示し、保護します。
 - Observer通知が常に最新、順序どおり、または一度だけ届くと考える。プラットフォームの保証を確認し、欠落や重複に対処します。
 - 一つの決まった関数呼び出しにもObserverを使う。利用側が個別登録しないなら直接呼び出す方が簡潔な場合があります。
 - 一つの失敗リスナーが必須の監査や通知を黙って止める。障害時の動作を定義してテストします。
+:::
 
-## 試験で確認すること
+:::exam-lens 試験で確認すること
 - 利用者向けワークフローからmodel、view、controllerの役割を特定する。
 - MVCで異なるviewが同じアプリケーション状態を再利用できる理由を説明する。
 - イベント通知でpublisherとobserverを特定する。
 - 結合を弱める効果と、配信、順序、リスナー障害の課題を比較する。
+:::
+
+:::predict ダッシュボードの絞り込みインベントリ表示には最新のモデル状態が表示されますが、イベントsubscriberは `branch-14` について同じ `site-unreachable` 通知を2回報告します。表示と重複イベントには、それぞれどの責務を割り当てるべきですか？
+Viewはcontrollerを通じて選択されたモデル状態を描画します。イベント処理経路では、イベントIDまたは文書化された配信動作に基づき、通知の重複を識別または許容します。重複通知は、Viewがイベント配信を担うことや、モデルを別のstoreに複製すべきことを示すものではありません。
+:::
 
 ## まとめ
 - MVCはアプリケーション状態、表示、入力調整を分離します。

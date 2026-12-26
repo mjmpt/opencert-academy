@@ -20,8 +20,9 @@ review: { expert: { by: "", date: "" }, second: { by: "", date: "" } }
 origin: ai-draft
 status: draft
 ---
-## Scenario
+:::brief Scenario
 An operations group must automate branch onboarding before a scheduled hardware refresh. Requirements are partly known, security review is mandatory, and pilot sites will reveal missing details. The delivery lead must choose a way to plan the work without delaying feedback until every branch is complete. A method is useful when it fits the work, compliance needs, team skills, and rate of change.
+:::
 
 ## What you need to know
 ### Waterfall organizes work into planned stages
@@ -72,19 +73,25 @@ Then inspect the actual flow. Record when work enters review, how long it waits,
 
 At the end of the pilot, review the outcome with operators. Ask whether the generated preview is understandable, whether the validation caught incorrect inventory, and whether the rollback steps are usable during a maintenance window. Record decisions and update the next increment. If the requirements become stable after pilot feedback, later deployment steps may follow a more fixed sequence with sign-off gates. The planning method can change as uncertainty changes.
 
-## Common pitfalls
+:::warning Common pitfalls
 - Treating waterfall as a synonym for careless or untested work. It describes staged planning; testing and review can occur before the final phase.
 - Calling a project agile because it has short meetings. Frequent review needs usable increments and a real path for feedback to change priorities.
 - Treating lean as a target to eliminate every review. Remove avoidable delay while retaining controls that prevent unsafe changes.
 - Starting many tasks at once to appear busy. Excess work in progress can increase queues and slow delivery.
 - Waiting for a complete automation platform before asking operators to review it. Small previews can expose incorrect assumptions earlier.
 - Assuming every part of a network project must use the same method. Stable approvals and uncertain implementation details may need different planning practices.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
 - Compare waterfall sequencing with iterative agile delivery and feedback.
 - Recognize lean concerns such as value, waste, queues, and continuous improvement.
 - Match method characteristics to requirements, approvals, uncertainty, and operational risk.
 - Identify when teams combine methods and retain mandatory change controls.
+:::
+
+:::predict The branch onboarding plan has approved security requirements, but pilot site `north-03` reveals that its management subnet conflicts with a documented local service; which delivery approach best handles the evidence while retaining the required approval gate?
+Use short, reviewed increments for discovery and implementation, record the subnet conflict as a requirement change, and keep the security and production approval gates. The pilot evidence justifies adapting the next increment; it does not authorize bypassing review or applying an unvalidated workaround.
+:::
 
 ## Summary
 - Waterfall plans major work in sequential phases and suits stable scope or formal handoffs.

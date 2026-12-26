@@ -20,8 +20,9 @@ review: { expert: { by: "", date: "" }, second: { by: "", date: "" } }
 origin: ai-draft
 status: draft
 ---
-## Scenario
+:::brief Scenario
 An engineering team plans a routing policy change across several sites. One group proposes a controller workflow, another plans direct device configuration, and a third wants to run an imperative Python script. The safe design represents intended state as reviewed code, tests the impact, and selects a tool that matches the resource boundary and recovery needs.
+:::
 
 ## What you need to know
 ### Model-driven automation separates intent from device commands
@@ -78,7 +79,7 @@ The team stores the routing intent and test inputs in version control. CI checks
 
 The team chooses the controller API because the controller owns the routing policy and can report task state. If a resource is not represented by the controller, the change plan identifies a separate device-level operation and its ownership. The final report stores revision, target IDs, task references, test results, and rollback guidance without storing credentials.
 
-## Common pitfalls
+:::warning Common pitfalls
 - Mixing controller and direct-device ownership for the same setting.
 - Treating a lab simulation as proof of hardware or scale compatibility.
 - Running network tests that only check command success and not expected state.
@@ -87,14 +88,41 @@ The team chooses the controller API because the controller owns the routing poli
 - Assuming an imperative Ansible command task is idempotent.
 - Repeating a custom Python workflow instead of using a supported orchestration tool.
 - Rolling back automatically without accounting for dependencies and partial completion.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
 - Explain model-driven programmability and infrastructure as code.
 - Compare controller-level and device-level management.
 - Select CML and pyATS roles in simulation and network testing.
 - Identify CI/CD gates for infrastructure changes.
 - Compare Ansible, Terraform, NSO, and Python API scripts by their roles.
 - Recognize common Cisco API workflows suitable for automation and the checks required.
+:::
+
+:::predict A network team proposes a reviewed prefix-policy update for 24 routers. A dry-run report lists 24 intended targets and four model validation errors. The service owner argues to bypass validation because the same text worked on one lab router. A second reviewer notes that the lab uses a newer model revision and a different software release. Which path best controls the rollout, and what evidence should permit progression?
+Do not bypass validation based on a single lab result. The model revision and software release differ, so the lab does not establish compatibility for all production targets. Resolve the four validation errors against supported model and platform versions, test representative devices in the target release cohort, review the resulting diff, and proceed in a bounded wave only after prechecks and rollback criteria are agreed.
+:::
+
+## Decision lab
+
+```oca-lab
+{
+  "id": "ccnaauto-5-1-policy-rollout-branch",
+  "type": "branch",
+  "title": "Stage a model-driven policy rollout",
+  "start": "validation",
+  "nodes": {
+    "validation": {"prompt": "The 24-router dry run reports four model errors. The lab router runs a newer release. What should happen next?", "choices": [
+      {"label": "Map the errors to each target model and release, then validate a representative cohort", "verdict": "best", "outcome": "Compatibility evidence gathered", "explain": "The production target versions, not the newer lab alone, define whether the model is supported.", "next": "cohort"},
+      {"label": "Disable model validation because one lab device accepted the payload", "verdict": "avoid", "outcome": "Target risk unresolved", "explain": "One newer device cannot establish safe support across the 24 production routers."}
+    ]},
+    "cohort": {"prompt": "Representative devices pass validation and the proposed diff matches the approved prefix policy. What is the controlled next step?", "choices": [
+      {"label": "Apply to all 24 at once and inspect only if users report a problem", "verdict": "avoid", "outcome": "Impact unbounded", "explain": "This skips staged observation and delays detection of release-specific behavior."},
+      {"label": "Apply to a bounded first wave, verify operational state, then continue against the approved criteria", "verdict": "best", "outcome": "Staged rollout", "explain": "A measured first wave provides production evidence before broader exposure."}
+    ]}
+  }
+}
+```
 
 ## Summary
 - Model desired infrastructure as reviewed data and keep resource ownership clear.

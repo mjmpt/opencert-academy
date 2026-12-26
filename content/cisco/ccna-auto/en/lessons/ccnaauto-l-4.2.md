@@ -20,8 +20,9 @@ review: { expert: { by: "", date: "" }, second: { by: "", date: "" } }
 origin: ai-draft
 status: draft
 ---
-## Scenario
+:::brief Scenario
 A team has written a Python inventory service that queries a Cisco platform and produces a report for an upcoming change window. A developer can run it on a laptop, but the operations team needs a repeatable release. The pipeline should test the code, build a container image, and promote that exact artifact into the target environment.
+:::
 
 ## What you need to know
 ### A CI/CD pipeline makes changes repeatable
@@ -69,7 +70,7 @@ A rollback should identify the last known good artifact and the steps needed to 
 ## How it works in practice
 The pipeline checks out a reviewed commit, installs pinned Python requirements, runs unit tests with mocked Cisco responses, and builds an image tagged with the revision. It runs the image in a lab with a read-only token and confirms the inventory report. The artifact is pushed to a registry and identified by digest. During the approved window, the deployment system uses that same digest with production secrets supplied at runtime. A post-deploy health check confirms the service is working before the team closes the change.
 
-## Common pitfalls
+:::warning Common pitfalls
 - Testing only on a developer laptop and assuming the pipeline environment is identical.
 - Rebuilding a different image for each environment instead of promoting one artifact.
 - Copying credentials into a Dockerfile or build context.
@@ -77,13 +78,40 @@ The pipeline checks out a reviewed commit, installs pinned Python requirements, 
 - Testing only the happy path and ignoring empty, malformed, or timed-out API responses.
 - Using mutable image tags without recording an immutable digest.
 - Assuming image rollback reverses network changes already made by the application.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
 - Identify the major stages and artifacts in a CI/CD pipeline.
 - Construct a unit test with controlled inputs and meaningful assertions.
 - Interpret common Dockerfile instructions and build context behavior.
 - Use a Docker image locally with runtime configuration and limited access.
 - Promote a tested artifact and verify deployment health.
+:::
+
+:::predict During a reviewed deployment, a wrapper prints “request accepted” and exits with status zero. The sequence diagram shows a POST to a controller, a 202 response, then a later task-status GET. The wrapper never performs that GET. A teammate argues that the successful HTTP status proves the configuration is active; another points to the device diff, which remains unchanged six minutes later. The controller log shows a queued task identifier but no completion record. Which evidence should determine whether the change is complete, and what observation resolves the disagreement?
+HTTP 202 and the queued task identifier show acceptance for asynchronous processing, not completion. The unchanged device diff is consistent with a pending or failed task and does not by itself identify why. Poll the returned task identifier using the documented status operation, inspect its terminal state and controller detail, then compare the device state. Report completion only when the task result and observed configuration agree.
+:::
+
+## Decision lab
+
+```oca-lab
+{
+  "id": "ccnaauto-4-2-async-verify-branch",
+  "type": "branch",
+  "title": "Verify an asynchronous change",
+  "start": "response",
+  "nodes": {
+    "response": {"prompt": "The controller returned HTTP 202 and task id T-884. The device diff is unchanged. What is the next check?", "choices": [
+      {"label": "Poll T-884 through the documented task-status operation", "verdict": "best", "outcome": "Task state retrieved", "explain": "The response confirms queued work, so task status is the missing completion evidence.", "next": "result"},
+      {"label": "Mark the change complete from the 202 response", "verdict": "avoid", "outcome": "Completion unproven", "explain": "Acceptance is not a terminal task result, and the device diff has not changed."}
+    ]},
+    "result": {"prompt": "T-884 reports failed because the controller rejected one unsupported field. What should the change owner do?", "choices": [
+      {"label": "Remove the unsupported field only after checking the target model and revise the reviewed payload", "verdict": "avoid", "outcome": "Review required", "explain": "A blind payload edit can alter intent; confirm the supported schema and obtain the required review."},
+      {"label": "Record the failure, correct the payload against the target model, rerun validation, and submit a reviewed retry", "verdict": "best", "outcome": "Controlled retry prepared", "explain": "This preserves the intended change while using the controller's explicit failure and schema evidence."}
+    ]}
+  }
+}
+```
 
 ## Summary
 - CI/CD automates checks and moves a known artifact through release stages.

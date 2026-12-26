@@ -1,12 +1,46 @@
 ---
 id: ccnaauto-l-5.2
 exam: ccna-auto
+exam_version: v1.1
 lang: ja
-title: "自動化の処理手順と変更差分を読み解く"
-summary: "Ansible、Bash、YANGの記述を読み、差分やシーケンス図からAPIの呼び出し順序を確認します。"
+objective_ids:
+- ccnaauto-5.8
+- ccnaauto-5.9
+- ccnaauto-5.10
+- ccnaauto-5.11
+- ccnaauto-5.12
+- ccnaauto-5.13
+- ccnaauto-5.14
+title: 自動化の処理手順と変更差分を読み解く
+summary: Ansible、Bash、YANGの記述を読み、差分やシーケンス図からAPIの呼び出し順序を確認します。
+scenario: A reviewer receives an Ansible playbook, Bash wrapper, YANG payload, unified diff, and sequence diagram for one network change. The
+  reviewer must trace what runs, what data changes, and where completion or failure is observed.
+sources:
+- url: https://developer.cisco.com/docs/nx-os/ansible/
+  title: Ansible, Open NX-OS
+  checked: 2026-12-19
+  expect:
+  - Playbooks specify a list of tasks
+  - Inventory is the representation of information about hosts
+- url: https://developer.cisco.com/docs/cisco-netconf-and-rest-device-management-api-documentation/
+  title: Cisco NETCONF and REST Device Management API Documentation
+  checked: 2026-12-19
+  expect:
+  - YANG models
+  - 'NETCONF: XML'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+origin: ai-draft
+status: draft
 ---
-## シナリオ
+:::brief シナリオ
 network変更のreview担当者がAnsible playbook、Bash wrapper、YANG payload、unified diff、sequence diagramを受け取ります。それぞれ実行内容、変更data、完了と失敗の観測箇所を示します。承認前に対象選択、data flow、変更、失敗処理を追跡します。
+:::
 
 ## 知っておくこと
 ### Inventoryからtask結果までAnsible playbookを読む
@@ -62,7 +96,7 @@ API flowではcaller、identity provider、controller、device、callback receiv
 ## 実務での手順
 VLAN workflowの承認前にinventoryが承認済みlab deviceを選ぶこと、playbookが意図moduleを使うこと、variable値がchange記録に合うことを確認します。YANG pathは正しいinterface list entryを示します。unified diffに無関係なsite-wide variable変更がないことを見ます。sequence diagramに認証、設定要求、task polling、read-back、error分岐が含まれることを確認します。Bash wrapperはtest失敗時に停止しproduction commandへ進まない必要があります。
 
-## よくある誤り
+:::warning よくある誤り
 - Ansible task名だけ読み、inventory範囲とvariable優先順位を無視する。
 - すべてのAnsible taskが冪等と思う。
 - `set -e` が全Bash失敗経路を扱うと思う。
@@ -71,14 +105,20 @@ VLAN workflowの承認前にinventoryが承認済みlab deviceを選ぶこと、
 - diff書式だけreviewして意味的範囲を確認しない。
 - test環境とcoverageを確認せずCI成功だけでapproveする。
 - task受付でsequence diagramが完了すると考える。
+:::
 
-## 試験で確認すること
+:::exam-lens 試験で確認すること
 - 一般的なAnsible playbookとBash workflowの動作を追跡する。
 - status、error、YANG構造でNETCONF/RESTCONF応答を解釈する。
 - modelのcontainer、list、key、leaf、型、設定stateを特定する。
 - Unified diffの追加、削除、contextを読む。
 - Code reviewの利点と確認根拠を説明する。
 - Sequence diagramのAPI call、response、loop、分岐を追う。
+:::
+
+:::predict 変更バンドルは「branch_routers」グループを対象に構成タスクを実行し、その後 REST エンドポイントを呼び出します。統合差分には新しい NTP サーバーが示され、シーケンス図では REST 呼び出しに「verify」と付いています。ログでは play は成功しましたが、REST リクエストは 401 を返しました。レビュー担当者の一人はネットワーク変更が失敗したと言い、もう一人は検証失敗でも構成は適用済みかもしれないと言います。結果を判別するには何を確認しますか？
+play の結果と差分は、構成タスクが適用された可能性を示します。一方、401 は後続 API 検証が認可されなかったことを示します。構成モジュールのタスク結果を確認し、認可された方法でデバイスの運用 NTP 状態を読み取ります。検証に成功するまではワークフロー全体を失敗または未完了として扱い、検証用認証情報の適用範囲は構成タスクと分けて修正します。
+:::
 
 ## まとめ
 - Workflow reviewは対象範囲と有効入力から始めます。

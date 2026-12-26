@@ -20,8 +20,9 @@ review: { expert: { by: "", date: "" }, second: { by: "", date: "" } }
 origin: ai-draft
 status: draft
 ---
-## Scenario
+:::brief Scenario
 A containerized automation service resolves the controller's hostname but times out while submitting a change. The service runs behind a corporate proxy, a firewall, and a remote-access VPN. Another host can make the request from a management subnet. The engineer must check network services, ports, address translation, and application constraints before changing API credentials.
+:::
 
 ## What you need to know
 ### Common network services support application operation
@@ -76,7 +77,7 @@ This layered method prevents unrelated changes. Rotating a token will not fix a 
 ## How it works in practice
 For the timed-out container, first resolve the hostname from inside the container and inspect its proxy environment. Test a TCP connection to the documented controller port, then validate TLS and system time. Confirm the container's route and source address, and compare the firewall policy with the actual egress path. If a proxy is required, verify that it permits the API host and passes the expected certificate chain. Only after the HTTP request reaches the API should the engineer troubleshoot token permissions or request schema.
 
-## Common pitfalls
+:::warning Common pitfalls
 - Treating DNS success as proof that the service port is reachable.
 - Assuming a standard port applies to every product or deployment.
 - Ignoring proxy variables inside containers or service managers.
@@ -85,13 +86,19 @@ For the timed-out container, first resolve the hostname from inside the containe
 - Confusing VPN tunnel establishment with reachability to every remote prefix.
 - Retrying a timed-out write without checking whether it completed.
 - Increasing timeout or concurrency instead of finding the failing network layer.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
 - Describe DHCP, DNS, NAT, SNMP, and NTP functions and typical transports.
 - Recognize common service ports while verifying product-specific requirements.
 - Diagnose connectivity through NAT, firewalls, proxies, and VPN routes.
 - Relate latency, bandwidth, loss, and MTU to application behavior.
 - Separate DNS, transport, TLS, HTTP, and response-schema failures.
+:::
+
+:::predict A container resolves api.example.test to 192.0.2.44 and completes a TLS handshake, but POST requests time out after 30 seconds. The proxy access log records the POST and a 504 after 31 seconds. The API status endpoint returns quickly from the same container. The application team suspects DNS; the network team suspects a blocked port. What should the operator investigate next?
+DNS resolution, TCP establishment, TLS, and proxy forwarding are demonstrated by the successful status request and recorded POST. A 504 after the proxy timeout points toward slow API processing, an upstream dependency, or a request-specific payload path. Correlate the request ID with API logs and check whether the timed-out write completed before retrying. Do not alter DNS or open another port without evidence.
+:::
 
 ## Summary
 - Network services provide address, name, translation, monitoring, and time functions.

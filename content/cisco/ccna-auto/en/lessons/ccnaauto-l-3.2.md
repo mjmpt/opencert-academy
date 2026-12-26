@@ -20,8 +20,9 @@ review: { expert: { by: "", date: "" }, second: { by: "", date: "" } }
 origin: ai-draft
 status: draft
 ---
-## Scenario
+:::brief Scenario
 A data center change request covers three activities: inspect a switch inventory, update a campus policy, and change a server profile. The network controller and compute management service expose different resource models. A script that sends every request to one API will fail or affect the wrong layer. The engineer begins by identifying the platform that owns each desired state.
+:::
 
 ## What you need to know
 ### A management platform presents an operational view
@@ -68,7 +69,71 @@ For a request that updates a switch policy and a server profile, first resolve t
 
 Before scaling beyond one target, test the exact methods in a Cisco sandbox or designated lab. Confirm that IDs, enum values, and API versions match the production platform. A sandbox validates client mechanics, not the production change's authorization or target mapping. Keep a separate approval step for production scope.
 
-## Common pitfalls
+### Map ownership before selecting an endpoint
+
+A change ticket requests a campus VLAN update and a UCS server profile adjustment. The network team proposes sending both through Catalyst Center because it already has a device inventory. The compute team proposes sending both through Intersight because it manages UCS. Inventory visibility does not prove configuration ownership, and a platform's broad product scope does not mean it owns every requested object. Split the ticket into resource, desired state, current owner, approved interface, and verification source before composing requests.
+
+For the campus switch, confirm whether Catalyst Center owns the relevant network intent and whether the device is assigned to that controller. If the controller owns the VLAN policy, a direct device edit can create drift that the controller later reverses. For a property outside controller ownership, device-level model interfaces may be appropriate when documented and permitted. The resolution is an ownership decision supported by inventory and platform configuration, not a preference for a familiar endpoint.
+
+For the server profile, verify that the target is represented in the Intersight account and that the requested change maps to a documented resource and permission. A profile name is not always a stable identifier. Resolve it to the documented ID and confirm organization or account scope. If the record is absent, competing explanations include wrong account context, delayed discovery, stale inventory, or a mistaken identifier. Do not interpret absence as permission to create a duplicate profile until those cases are ruled out.
+
+Treat dependencies explicitly. A server profile change may depend on a network resource being available, but a successful network task does not imply the compute operation succeeded. Track each platform task separately, with target IDs and terminal states. If network work completes and the compute call is rejected, report partial completion and pause dependent steps. Retrying the whole workflow can duplicate work or obscure which platform changed.
+
+A read-first workflow reduces uncertainty. Read the current VLAN and profile assignments. Compare them with the approved change. Submit the smallest change through the owning platform. Poll a task only when the contract says the operation is asynchronous. Then read each resource from its authoritative owner. A controller dashboard can lag device state; a device read can disagree with intended controller state. That discrepancy is evidence of ownership or reconciliation trouble and should be recorded rather than hidden by choosing whichever value looks convenient.
+
+Document the platform decision in the ticket. Include the API operation, target identifier, permission basis, expected response, and verification source. This gives the next operator a concrete trail and prevents a later script from sending a similar-looking field to the wrong service. Keep credentials and full sensitive payloads out of routine logs.
+
+:::predict A change ticket covers a Catalyst Center managed campus VLAN and an Intersight managed UCS profile. The switch controller shows the approved VLAN intent, while a direct device read shows the old value. The server profile is visible in a different Intersight account than the automation token uses. Which immediate actions resolve these two discrepancies safely?
+Use the Catalyst Center owned workflow for the VLAN, inspect its deployment task, and verify the authoritative controller intent and device state after reconciliation. For the UCS profile, stop and confirm the token's account scope and resolve the documented profile ID there before writing. Do not send a guessed profile name or repeat the VLAN write to force agreement.
+:::
+
+```oca-lab
+{
+  "id": "ccnaauto-3-2-owner-scope-branch",
+  "type": "branch",
+  "title": "Route a split network and compute change",
+  "start": "vlan",
+  "nodes": {
+    "vlan": {
+      "prompt": "Catalyst Center owns the campus VLAN intent, but a direct switch read still shows the old value during deployment. What is the safest next action?",
+      "choices": [
+        {
+          "label": "Inspect the Catalyst Center deployment task and target identity, then read the authoritative intent and device state after completion.",
+          "next": "profile",
+          "verdict": "best",
+          "outcome": "The discrepancy is checked at its owning platform",
+          "explain": "A stale device value during deployment can reflect pending work. Task status and post-completion readback distinguish progress from failure."
+        },
+        {
+          "label": "Repeat the direct device write until its read matches the approved value.",
+          "verdict": "avoid",
+          "outcome": "Controller ownership may be bypassed and drift increased",
+          "explain": "The controller is the identified owner. Repeated direct writes can conflict with reconciliation and do not reveal the task state."
+        }
+      ]
+    },
+    "profile": {
+      "prompt": "The UCS profile exists in a different Intersight account from the one configured for the automation token. Which action should the operator take?",
+      "choices": [
+        {
+          "label": "Stop the write and verify account scope and the documented profile ID with the account owner before resuming.",
+          "verdict": "best",
+          "outcome": "The target and authorization boundary are reconciled",
+          "explain": "A visible profile in another account is not proof that this token can or should change it. Confirm scope and stable ID before any mutation."
+        },
+        {
+          "label": "Create a profile with the same display name in the token's current account and continue.",
+          "verdict": "avoid",
+          "outcome": "A duplicate resource could be created in the wrong scope",
+          "explain": "Display names do not establish identity or ownership. Resolve the intended account and profile ID rather than creating a lookalike."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Sending a server profile request to a network controller because both expose REST APIs.
 - Assuming a controller object update deployed configuration to devices.
 - Editing a shared policy without checking every attached profile or device.
@@ -76,13 +141,15 @@ Before scaling beyond one target, test the exact methods in a Cisco sandbox or d
 - Treating one platform's task identifier as valid in another platform.
 - Rerunning a multi-platform workflow without checking which steps already completed.
 - Reporting API acceptance as operational success without verifying observed state.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
 - Match network and compute tasks to the Cisco platform that owns the resource.
 - Recognize the role of Catalyst Center and Intersight APIs and their resource models.
 - Use API and OpenAPI documentation to identify operations, parameters, versions, and permissions.
 - Verify asynchronous workflow completion and device or resource state.
 - Plan cross-platform automation with explicit checkpoints and failure handling.
+:::
 
 ## Summary
 - Management platforms expose APIs for their own inventory and lifecycle models.

@@ -20,8 +20,13 @@ review: { expert: { by: "", date: "" }, second: { by: "", date: "" } }
 origin: ai-draft
 status: draft
 ---
-## Scenario
+:::brief Scenario
 A scheduled change script calls a network controller to find devices, then calls a second service to read test results. The controller rejects the first request with 401. The second service accepts a token in the `Authorization` header, while the controller requires the script to obtain a short-lived token first. The engineer must read each API's authentication documentation and keep the two credential flows separate.
+:::
+
+:::predict The Catalyst Center token endpoint accepts Basic credentials and returns X-Auth-Token. A resource call using Authorization: Bearer with that value returns 401. What correction follows the documented flow?
+Send the acquired token in the X-Auth-Token header for Catalyst Center resource requests, and keep the separate service bearer format confined to the API that documents it.
+:::
 
 ## What you need to know
 ### Authentication identifies the caller
@@ -94,7 +99,7 @@ result.raise_for_status()
 
 The endpoint and response details must match the controller release being used. The sample intentionally does not print the password, token, or full response. A production client should also handle token expiry, safe retries for read operations, pagination, and structured API errors. For another service, change the authentication code only after checking that service's documented scheme.
 
-## Common pitfalls
+:::warning Common pitfalls
 - Treating Base64 as encryption or sending Basic credentials over an unverified connection.
 - Assuming all Cisco products use the same token header or token lifetime.
 - Confusing successful authentication with authorization to perform a change.
@@ -102,14 +107,16 @@ The endpoint and response details must match the controller release being used. 
 - Logging request headers or token responses during troubleshooting.
 - Retrying 401 responses repeatedly and triggering lockout controls.
 - Reusing one broad credential for development, testing, and production.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
 - Identify the scheme and exact credential placement from API documentation.
 - Explain why Basic authentication must be protected by HTTPS.
 - Distinguish initial Basic authentication from a later custom token header.
 - Recognize the bearer format and the need to protect token possession.
 - Select safe storage, least privilege, rotation, and revocation practices.
 - Separate an authentication failure from a permission failure.
+:::
 
 ## Summary
 - Authentication proves caller identity; authorization controls allowed actions.

@@ -1,12 +1,44 @@
 ---
 id: ccnaauto-l-6.1
 exam: ccna-auto
+exam_version: v1.1
 lang: ja
-title: "同一ネットワーク内の通信とルーターを経由する通信を追う"
-summary: "MACアドレス、VLAN、IP経路を手掛かりに、通信を中継する機器と各プレーンの役割を確認します。"
+objective_ids:
+- ccnaauto-6.1
+- ccnaauto-6.2
+- ccnaauto-6.3
+- ccnaauto-6.4
+- ccnaauto-6.5
+title: 同一ネットワーク内の通信とルーターを経由する通信を追う
+summary: MACアドレス、VLAN、IP経路を手掛かりに、通信を中継する機器と各プレーンの役割を確認します。
+scenario: An automation job can reach a controller but cannot reach one group of managed devices. The engineer is given a topology diagram, VLAN
+  assignments, interface addresses, routes, and management endpoints.
+sources:
+- url: https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/lan-wan/lan-wan/m_lsw-conf-rout-vlan.html
+  title: Configuring Routing Between VLANs, Cisco IOS XE
+  checked: 2026-12-19
+  expect:
+  - logically segmented
+  - broadcast domain
+- url: https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13788-3.html
+  title: Configure IP Addresses and Unique Subnets for New Users
+  checked: 2026-12-19
+  expect:
+  - network portion and host portion
+  - subnet mask
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+origin: ai-draft
+status: draft
 ---
-## シナリオ
+:::brief シナリオ
 自動化hostからcontrollerへ届きますが、管理対象deviceの一部へは到達できません。topology図、VLAN割当、interface address、route、管理endpointが与えられています。
+:::
 
 ## 知っておくこと
 ### MAC addressとVLANはlocal転送範囲を識別する
@@ -53,7 +85,7 @@ Management planeは設定、監視、管理アクセスを運びます。Control
 
 endpointにTCP接続が届かない時は資格情報変更ではなくhopごとに確認します。特にNATがある場合、各routing境界で観測されるsource addressを記録します。API接続はできてもconfiguration taskがdeviceへ届かない場合、controllerの管理経路は自動化hostと別かもしれません。双方を検証します。
 
-## よくある誤り
+:::warning よくある誤り
 - MAC addressを全routing網で使える識別子と考える。
 - switch port upならVLANも正しいと思う。
 - 一方向だけ追跡しreturn routeやfirewall stateを無視する。
@@ -61,13 +93,67 @@ endpointにTCP接続が届かない時は資格情報変更ではなくhopごと
 - Firewall、routing、load balancing、proxyを混同する。
 - junction記号なしの交差線を接続とみなす。
 - Management accessでdata-plane forwardingも正常と判断する。
+:::
 
-## 試験で確認すること
+:::exam-lens 試験で確認すること
 - MAC学習、VLAN分割、trunk状況を説明する。
 - 経路上のIP address、prefix、gateway、routeを解釈する。
 - switch、router、firewall、load balancerを区別する。
 - Topologyを追い、障害境界候補を特定する。
 - Management、control、data planeの動作を分離する。
+:::
+
+:::predict 10.44.18.27/24 のデバイスには VLAN 318 のノート PC から到達できますが、VLAN 410 の自動化ホストからは到達できません。ホストはゲートウェイ 10.44.10.1 に到達できます。ルーターには 10.44.18.0/24 への経路があり、ファイアウォール ログには試行した SSH 接続のセッションがありません。同僚の一人はデバイスのマスク変更を提案し、別の同僚はスイッチのトランク確認を提案しています。両方の説明を最もよく切り分ける確認は何ですか？
+既存の経路がありファイアウォール セッションがないため、直近の不足箇所は送信元側の転送またはポリシーです。まず自動化ホストの経路、選択された送信元アドレス、VLAN 410 のゲートウェイ経路を確認します。次に、ルーターがその送信元をファイアウォールへ転送するか、ポリシーが TCP 22 を許可する設計か確認します。VLAN 318 のホストから到達でき、デバイスのアドレスも示された /24 に属するため、デバイスのマスクが原因だという根拠はありません。
+:::
+
+## 判断ラボ
+
+```oca-lab
+{
+  "id": "ccnaauto-6-1-vlan-path-branch",
+  "type": "branch",
+  "title": "管理経路を追跡する",
+  "start": "source",
+  "nodes": {
+    "source": {
+      "prompt": "VLAN 410 のホストは 10.44.10.1 に到達しますが、ファイアウォールに SSH セッションがありません。まずどの証拠を集めますか？",
+      "choices": [
+        {
+          "label": "ホスト経路、選択された送信元アドレス、ゲートウェイから先への転送経路を確認する",
+          "verdict": "best",
+          "outcome": "送信元経路を確認",
+          "explain": "ゲートウェイ到達で証明できるのはローカル ホップだけです。送信元選択とその先の転送は未確認です。",
+          "next": "policy"
+        },
+        {
+          "label": "対象デバイスのマスクを VLAN 410 に合わせて変更する",
+          "verdict": "avoid",
+          "outcome": "根拠のないエンドポイント変更",
+          "explain": "デバイスは指定された /24 にあり、VLAN 318 からすでに到達可能です。この変更を裏付ける証拠はありません。"
+        }
+      ]
+    },
+    "policy": {
+      "prompt": "ルーティングはホストの送信元をファイアウォールへ送りますが、この管理フローに対するポリシー ルールがありません。安全な解決策は何ですか？",
+      "choices": [
+        {
+          "label": "VLAN 410 からデバイス サブネットへのすべてのトラフィックを許可する",
+          "verdict": "avoid",
+          "outcome": "範囲が広すぎる",
+          "explain": "証拠が示すのは特定の管理フローであり、VLAN 全体への無制限アクセスではありません。"
+        },
+        {
+          "label": "必要な送信元とデバイスに限定した承認済み SSH ルールを申請し、戻りトラフィックを検証する",
+          "verdict": "best",
+          "outcome": "限定した経路を復旧",
+          "explain": "観測された経路にルールを合わせ、最小権限を保ちながら応答経路も確認できます。"
+        }
+      ]
+    }
+  }
+}
+```
 
 ## まとめ
 - VLANとMAC学習がlocal Layer 2転送を制御します。

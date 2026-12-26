@@ -20,8 +20,9 @@ review: { expert: { by: "", date: "" }, second: { by: "", date: "" } }
 origin: ai-draft
 status: draft
 ---
-## Scenario
+:::brief Scenario
 An automation team needs a repeatable interface report and a controlled VLAN change across IOS XE and NX-OS devices. Some devices are already managed by a controller. Others expose native programmable interfaces. The team must check which data models and transports are available on each release, and should not send a model path that the device does not implement.
+:::
 
 ## What you need to know
 ### Model-driven programmability uses structured data models
@@ -68,7 +69,71 @@ For interface inventory, check the device's capabilities and available YANG modu
 
 For a mixed IOS XE and NX-OS fleet, store platform, release, management owner, and supported interface in inventory. Select a handler based on that data rather than guessing from hostname. Each handler should normalize the result for reporting while preserving the original error and device identifier for diagnosis. Do not hide a device that failed capability discovery from the rollout summary.
 
-## Common pitfalls
+### Diagnose model and transport mismatches
+
+A maintenance window includes two IOS XE routers and one NX-OS switch. A script can read interface state from both routers but receives an unsupported resource response from the switch. The initial explanation is that the YANG path is wrong on every device. The router evidence argues against that broad conclusion. Compare platform, software release, advertised capabilities, and model revisions per device. A valid path on one release does not establish support on another, and a transport error is different from a missing model node.
+
+For each target, discover supported interfaces and models before sending a write. NETCONF capability exchange can show what operations and modules the server advertises. RESTCONF resource discovery and the platform documentation can establish available paths and media types. If the switch exposes NX-API for the needed operation but not the expected RESTCONF module, select a documented NX-API workflow or use the owning controller. Do not repeatedly vary guessed YANG paths until one returns data. That can conceal a platform mismatch and makes the change hard to review.
+
+A second case shows a successful PATCH response, but the VLAN value remains unchanged in a read. Plausible explanations include a wrong list key, a payload using a field from another model revision, a controller reconciliation, or a write that was accepted but not committed. Inspect the exact target path, response body, transaction behavior, and owner. If a candidate datastore is involved, follow its documented commit sequence. If a controller owns the setting, use its workflow and inspect deployment status. A successful protocol response only establishes what the protocol operation reports.
+
+Use the smallest possible edit. Read the interface object first, preserve unrelated fields, change the targeted VLAN leaf, then read it back. A broad parent replacement can remove configuration that the ticket did not mention. Compare before and after values and verify service behavior with an approved operational check. If a response is empty, confirm that the selected resource and representation are correct; an empty body is not proof of no change or missing configuration.
+
+Store capabilities with the inventory record: platform, release, management owner, enabled transport, supported module revision, and last discovery time. Select the handler from that evidence. When discovery is stale or incomplete, mark the target ineligible for automated writes and ask for an approved manual capability check. Preserve failed targets in the report so a partial fleet does not look complete. This is safer than silently falling back to CLI or another interface with different semantics.
+
+Security and reliability depend on the management boundary too. Use protected credentials, verify TLS where applicable, restrict access to management endpoints, and apply least privilege. Use a test device or approved lab for unfamiliar model behavior. Keep the rollback or recovery procedure specific to the platform's supported transaction model.
+
+:::predict An IOS XE router advertises the required YANG module and accepts a small RESTCONF PATCH, but readback still shows the old VLAN. The same script's NX-OS target does not advertise that module and returns an unsupported resource error. What is the next safe diagnostic decision for each device?
+On IOS XE, inspect the exact list key, payload schema, datastore or commit behavior, and controller ownership, then read back the targeted resource before retrying. On NX-OS, stop sending the unsupported model path and select a documented supported interface such as the owning controller or a release-supported NX-API operation. Treat the two outcomes as separate platform evidence.
+:::
+
+```oca-lab
+{
+  "id": "ccnaauto-3-4-model-capability-branch",
+  "type": "branch",
+  "title": "Resolve mixed model interface evidence",
+  "start": "router",
+  "nodes": {
+    "router": {
+      "prompt": "An IOS XE router advertises the expected YANG module. A small RESTCONF PATCH returns success, but readback still shows the old VLAN. What should be checked first?",
+      "choices": [
+        {
+          "label": "Inspect the exact list key and payload schema, datastore or commit behavior, task result, and controller ownership before retrying.",
+          "next": "switch",
+          "verdict": "best",
+          "outcome": "The accepted request is reconciled with authoritative state",
+          "explain": "A success response alone does not establish the intended value. These checks distinguish wrong target, payload mismatch, transaction state, and controller reconciliation."
+        },
+        {
+          "label": "Replace the whole parent resource with a guessed payload so the VLAN field is forced into place.",
+          "verdict": "avoid",
+          "outcome": "Unrelated configuration may be overwritten",
+          "explain": "A broad replacement can change fields outside the ticket and still target the wrong modeled object. Determine the precise contract first."
+        }
+      ]
+    },
+    "switch": {
+      "prompt": "The NX-OS switch does not advertise the required module and returns an unsupported resource error. How should the workflow proceed?",
+      "choices": [
+        {
+          "label": "Keep trying nearby RESTCONF paths until one returns a value, then use that path for the change.",
+          "verdict": "avoid",
+          "outcome": "Unsupported behavior is hidden by path guessing",
+          "explain": "The capability evidence says the expected module is unavailable. Guessing paths does not establish a supported write contract."
+        },
+        {
+          "label": "Select a documented supported interface for that release, such as the owning controller or an applicable NX-API operation, and verify its contract.",
+          "verdict": "best",
+          "outcome": "The handler follows platform capability evidence",
+          "explain": "Platform and release support differ. Choose an interface documented for this target and keep its result separate from the IOS XE operation."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Guessing a YANG path from a CLI command or a different device model.
 - Treating XML or JSON as the model instead of the encoding.
 - Assuming every IOS XE or NX-OS release enables the same interface and modules.
@@ -76,13 +141,15 @@ For a mixed IOS XE and NX-OS fleet, store platform, release, management owner, a
 - Treating a successful NETCONF or RESTCONF response as proof of service health.
 - Changing a controller-managed value directly and creating configuration drift.
 - Applying a fleet-wide edit before validating one device and reading state back.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
 - Explain the roles of YANG, NETCONF, and RESTCONF.
 - Interpret model hierarchy, keys, containers, and leaf values.
 - Select a controller, NETCONF, RESTCONF, NX-API, or CLI based on platform support and scope.
 - Use device capabilities and release documentation to validate an interface.
 - Confirm configuration changes by reading back model state.
+:::
 
 ## Summary
 - YANG defines structured configuration and state; protocols carry that data.

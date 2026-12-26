@@ -1,12 +1,44 @@
 ---
 id: ccnaauto-l-2.1
 exam: ccna-auto
+exam_version: v1.1
 lang: ja
-title: "APIドキュメントからRESTリクエストを構成する"
-summary: "APIリファレンスから操作、識別子、ヘッダー、応答形式を読み取り、RESTリクエストを作ります。"
+objective_ids:
+- ccnaauto-2.1
+title: APIドキュメントからRESTリクエストを構成する
+summary: APIリファレンスから操作、識別子、ヘッダー、応答形式を読み取り、RESTリクエストを作ります。
+scenario: An operations analyst needs a current device list for a change review. The team has API documentation for Cisco Meraki Dashboard but
+  no approved script yet. The analyst must identify the exact operation, required path value, authentication header, and response format before
+  writing a client.
+sources:
+- url: https://raw.githubusercontent.com/meraki/openapi/fb8015cc0f90d2c687af9ff0a7b2d13a672a4db6/openapi/spec3.json
+  title: Meraki Dashboard API v1.77.0 OpenAPI specification
+  checked: 2026-12-23
+  expect:
+  - /organizations/{organizationId}/devices
+  - getOrganizationDevices
+- url: https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Operate_and_Maintain/How-Tos/How_to_Use_the_Cisco_Meraki_Dashboard_API
+  title: How to use the Cisco Meraki Dashboard API
+  checked: 2026-12-23
+  expect:
+  - 'Authorization: Bearer'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+origin: ai-draft
+status: draft
 ---
-## シナリオ
+:::brief シナリオ
 運用アナリストは変更レビュー用に最新の機器一覧を必要としています。チームにはCisco Meraki DashboardのAPIドキュメントがありますが、承認済みスクリプトはまだありません。クライアントを書く前に、操作、必須パス値、認証ヘッダー、応答形式を特定します。読み取り専用のリクエストで、対象組織を限定します。
+:::
+
+:::predict 変更レビュー担当者は組織88421の機器一覧を必要としています。文書化されたGETパスは /organizations/{organizationId}/devices、認証方式はBearer、応答スキーマは機器配列です。アナリストが最初に検証すべきリクエストはどれですか？
+HTTPSで文書化された `Authorization: Bearer` 資格情報を使い、`GET /organizations/88421/devices` を実行します。その後、仕様に照らして返された機器配列とページングを検証します。
+:::
 
 ## 知っておくこと
 ### APIリファレンスをリクエストの契約として読む
@@ -65,19 +97,21 @@ if not isinstance(devices, list):
 
 結果を変更に使う前に、組織識別子と変更チケットを照合します。スクリプトが正しいベースURLを使い、認証情報に読み取り権限があることを確認します。レビューに必要な情報だけ保存します。リストが空なら、組織と権限が正しいと確認した後に限り、有効な空の結果として記録します。
 
-## よくある誤り
+:::warning よくある誤り
 - `:organizationId` のようなドキュメント上のプレースホルダーをそのまま送る。検証済み識別子に置き換えます。
 - ドキュメント上のパス値をクエリに置いたり、その逆にしたりする。操作定義に従います。
 - クエリ名やAPIバージョンを推測する。現在のAPIリファレンスにある名称と値を使います。
 - 定義のない操作ボディを送る。メソッドとリクエストスキーマに合わせます。
 - HTTP応答をすべて機器一覧として扱う。ステータスとボディの型を検証します。
 - 呼び出し失敗の調査で認証ヘッダーをログに出す。安全なリクエスト情報だけ記録し、認証情報は伏せます。
+:::
 
-## 試験で確認すること
+:::exam-lens 試験で確認すること
 - API操作の説明からメソッド、パス、パス値、クエリ、ヘッダー、ボディを選ぶ。
 - ドキュメント上のプレースホルダーと実際のリクエスト文字列を区別する。
 - 応答スキーマやページング情報から、結果が完全で利用可能か判断する。
 - すべてを同じ方法で再試行せず、エラーごとに次の対応を選ぶ。
+:::
 
 ## まとめ
 - APIリファレンスが操作とリクエスト項目の契約です。

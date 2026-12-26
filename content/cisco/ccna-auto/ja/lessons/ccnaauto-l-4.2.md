@@ -1,12 +1,43 @@
 ---
 id: ccnaauto-l-4.2
 exam: ccna-auto
+exam_version: v1.1
 lang: ja
-title: "テストからデプロイまでの手順を組み立てる"
-summary: "単体テストとDockerイメージの作成をCI/CDに組み込み、検証済みの成果物を本番に移します。"
+objective_ids:
+- ccnaauto-4.4
+- ccnaauto-4.5
+- ccnaauto-4.6
+- ccnaauto-4.7
+title: テストからデプロイまでの手順を組み立てる
+summary: 単体テストとDockerイメージの作成をCI/CDに組み込み、検証済みの成果物を本番に移します。
+scenario: A Python inventory service is ready for a change window. The team must run unit tests, build a container image, and promote the same
+  tested artifact through a CI/CD pipeline.
+sources:
+- url: https://developer.cisco.com/docs/network-automation-delivery-model/cicd/
+  title: CI/CD, Network Automation Delivery Model
+  checked: 2026-12-19
+  expect:
+  - automated test and build system
+  - version control system
+- url: https://developer.cisco.com/codeexchange/github/repo/CiscoTestAutomation/pyats-docker/
+  title: pyATS Dockerfile and Scripts
+  checked: 2026-12-19
+  expect:
+  - Dockerfiles and scripts
+  - specific version of pyATS
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+origin: ai-draft
+status: draft
 ---
-## シナリオ
+:::brief シナリオ
 チームがCisco platformを照会し、変更window向け報告を作るPython inventory serviceを書きました。開発者PCでは動きますが、運用チームには再現可能なreleaseが必要です。pipelineでcodeを試験し、container imageをbuildし、同じartifactを対象環境へ昇格します。
+:::
 
 ## 知っておくこと
 ### CI/CD pipelineは変更を反復可能にする
@@ -54,7 +85,7 @@ rollbackでは既知の正常artifactと設定復旧手順を指定します。i
 ## 実務での手順
 pipelineはreview済みcommitを取得し、Python requirementを固定installし、mock Cisco応答でunit testを行ってrevision tagのimageをbuildします。labで読取専用tokenを使って起動し、inventory reportを確認します。artifactをdigestでregistryへpushします。承認windowでは同じdigestをruntime secretとともにproductionへdeployします。deploy後health checkで動作を確認してからchangeを完了します。
 
-## よくある誤り
+:::warning よくある誤り
 - 開発PCだけで試験しpipelineと同じ環境だと思う。
 - 一つのartifactを昇格せず環境ごとに別imageをbuildする。
 - Dockerfileやbuild contextへ資格情報をコピーする。
@@ -62,13 +93,67 @@ pipelineはreview済みcommitを取得し、Python requirementを固定install�
 - API応答の空、malformed、timeoutを試さず正常pathだけ検証する。
 - 不変digestを記録せずmutable tagを使う。
 - image rollbackで既実行network変更も戻ると考える。
+:::
 
-## 試験で確認すること
+:::exam-lens 試験で確認すること
 - CI/CD pipelineの主なstageとartifactを特定する。
 - 制御入力と意味あるassertionでunit testを構成する。
 - Dockerfile instructionとbuild contextを解釈する。
 - runtime設定と限定accessでlocal Docker imageを使う。
 - 試験済みartifactを昇格しdeploy healthを確認する。
+:::
+
+:::predict レビュー済みのデプロイで、ラッパーは「request accepted」と表示し、終了コード 0 で終了します。シーケンス図にはコントローラーへの POST、202 応答、その後のタスク状態 GET が示されています。ラッパーは GET を実行しません。同僚の一人は HTTP 成功ステータスで構成の有効化が証明されたと言い、別の同僚は 6 分後もデバイス差分が変わらないと指摘します。コントローラーログにはキューに入ったタスク ID がありますが、完了記録はありません。変更完了の判断に使う証拠は何ですか。意見の違いを解消するには何を確認しますか？
+HTTP 202 とキューに入ったタスク ID が示すのは、非同期処理の受付であり、完了ではありません。デバイス差分が変わっていない状態は、タスクが保留中または失敗した可能性と整合しますが、それだけでは原因を特定できません。返されたタスク ID を文書化された状態確認操作でポーリングし、終端状態とコントローラーの詳細を確認してから、デバイスの状態と比較します。タスク結果と観測した構成が一致した場合に限り、完了と報告します。
+:::
+
+## 判断ラボ
+
+```oca-lab
+{
+  "id": "ccnaauto-4-2-async-verify-branch",
+  "type": "branch",
+  "title": "非同期変更を検証する",
+  "start": "response",
+  "nodes": {
+    "response": {
+      "prompt": "コントローラーは HTTP 202 とタスク ID T-884 を返しました。デバイス差分に変化はありません。次に何を確認しますか？",
+      "choices": [
+        {
+          "label": "文書化されたタスク状態確認操作で T-884 をポーリングする",
+          "verdict": "best",
+          "outcome": "タスクの状態を取得",
+          "explain": "応答は処理がキューに入ったことを示すため、タスク状態が不足している完了証拠です。",
+          "next": "result"
+        },
+        {
+          "label": "202 応答を根拠に変更完了とする",
+          "verdict": "avoid",
+          "outcome": "完了は未証明",
+          "explain": "受付はタスクの終端結果ではなく、デバイス差分も変化していません。"
+        }
+      ]
+    },
+    "result": {
+      "prompt": "T-884 は、コントローラーが未対応フィールドを拒否したため失敗と報告しました。変更担当者はどうすべきですか？",
+      "choices": [
+        {
+          "label": "対象モデルを確認してから未対応フィールドだけを削除し、レビュー済みペイロードを改訂する",
+          "verdict": "avoid",
+          "outcome": "レビューが必要",
+          "explain": "根拠のないペイロード編集は意図を変える可能性があります。対応スキーマを確認し、必要なレビューを受けてください。"
+        },
+        {
+          "label": "失敗を記録し、対象モデルに合わせてペイロードを修正して再検証し、レビュー済みの再試行を行う",
+          "verdict": "best",
+          "outcome": "統制された再試行を準備",
+          "explain": "コントローラーが示した明示的な失敗とスキーマの証拠を使い、変更意図を維持できます。"
+        }
+      ]
+    }
+  }
+}
+```
 
 ## まとめ
 - CI/CDは検査を自動化し、既知artifactをrelease stage間で動かします。

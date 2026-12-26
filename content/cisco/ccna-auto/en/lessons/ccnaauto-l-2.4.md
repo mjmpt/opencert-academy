@@ -20,8 +20,59 @@ review: { expert: { by: "", date: "" }, second: { by: "", date: "" } }
 origin: ai-draft
 status: draft
 ---
-## Scenario
+:::brief Scenario
 A network automation job receives different HTTP statuses while reading inventory and submitting a maintenance request. The operator needs to decide whether to correct the request, check access, wait and retry, or investigate the service. A status code narrows the next step, but the API's documentation and response body provide the operation-specific detail.
+:::
+
+:::predict A read request returns 200 with a device array, while a later request returns 429 and a documented error body. Which response should be retried, and how?
+Treat the 200 as a successful read and the 429 as throttling. Retry the latter only after the documented delay or backoff, while preserving request scope and avoiding an immediate retry loop.
+:::
+
+```oca-lab
+{
+  "id": "ccnaauto-2-4-http-response-path",
+  "type": "branch",
+  "title": "HTTP response decision path",
+  "start": "ccnaauto-2-4-http-response-path-start",
+  "nodes": {
+    "ccnaauto-2-4-http-response-path-start": {
+      "prompt": "A maintenance request returns 202 with a task reference. The operator must decide whether to mark the change complete or continue checking state.",
+      "choices": [
+        {
+          "label": "Mark the change complete because 202 is in the success class.",
+          "verdict": "avoid",
+          "outcome": "Avoid this response",
+          "explain": "Acceptance confirms processing began, not that the requested change finished."
+        },
+        {
+          "label": "Follow the documented task reference and verify a final state.",
+          "verdict": "best",
+          "outcome": "Best next step",
+          "explain": "The task resource supplies completion evidence. Keep the change pending until it reports a final result.",
+          "next": "ccnaauto-2-4-http-response-path-followup"
+        }
+      ]
+    },
+    "ccnaauto-2-4-http-response-path-followup": {
+      "prompt": "A separate read then returns 429 with an API error body. What should the client do?",
+      "choices": [
+        {
+          "label": "Apply the documented delay or backoff, then retry within the operation policy.",
+          "verdict": "best",
+          "outcome": "Best next step",
+          "explain": "The 429 is explicit throttling evidence. Respect retry guidance and retain a bounded attempt record."
+        },
+        {
+          "label": "Repeat the request immediately until a 200 appears.",
+          "verdict": "avoid",
+          "outcome": "Avoid this response",
+          "explain": "Immediate retries add load during throttling and can extend the outage."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## What you need to know
 ### Status code classes give a first indication
@@ -83,19 +134,21 @@ For a failed device-list call, use a decision sequence:
 
 If the API returns 202 for a maintenance request, do not report the device as changed. Read the documented task identifier and check its final state. If it returns 204, treat the operation as successful according to the API contract but do not attempt to decode an empty response as JSON. For 400, inspect the error body and compare each field with the request schema.
 
-## Common pitfalls
+:::warning Common pitfalls
 - Treating every 2xx status as completed work. 202 may only mean the request was accepted.
 - Parsing JSON after a 204 with no body. Branch on the documented response before decoding.
 - Confusing 401 authentication failure with 403 authorization denial. Check the credential first, then its permissions.
 - Retrying a 400 response without changing the request. Fix the invalid parameter or format.
 - Retrying 429 immediately. Reduce request pressure and apply the documented delay.
 - Assuming a timeout is an HTTP 5xx response or proof that a write did not happen. Inspect transport details and operation safety.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
 - Classify status codes by success, redirection, client/request problem, or server problem.
 - Distinguish 200, 201, 202, and 204 based on body and completion behavior.
 - Choose a likely next step for 400, 401, 403, 404, 405, 409, 413, 429, and 5xx.
 - Use API-specific response documentation and error details before deciding to retry.
+:::
 
 ## Summary
 - Status codes summarize the result category; the API contract gives operation-specific meaning.

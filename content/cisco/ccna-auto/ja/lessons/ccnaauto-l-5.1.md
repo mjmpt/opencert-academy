@@ -1,12 +1,46 @@
 ---
 id: ccnaauto-l-5.1
 exam: ccna-auto
+exam_version: v1.1
 lang: ja
-title: "インフラの自動化をコードで管理する"
-summary: "構成管理の範囲とテスト方法を決め、Infrastructure as CodeとCiscoの自動化ツールの使い分けを考えます。"
+objective_ids:
+- ccnaauto-5.1
+- ccnaauto-5.2
+- ccnaauto-5.3
+- ccnaauto-5.4
+- ccnaauto-5.5
+- ccnaauto-5.6
+- ccnaauto-5.7
+title: インフラの自動化をコードで管理する
+summary: 構成管理の範囲とテスト方法を決め、Infrastructure as CodeとCiscoの自動化ツールの使い分けを考えます。
+scenario: An engineering team must roll out a routing policy across several sites. It needs to choose controller or device management, simulate
+  and test the change, review infrastructure code, and use the right automation tool for each step.
+sources:
+- url: https://developer.cisco.com/docs/pyats/introduction/
+  title: Cisco pyATS and Genie
+  checked: 2026-12-19
+  expect:
+  - data-driven and reusable testing
+  - YAML-driven test runner engine
+- url: https://developer.cisco.com/docs/network-automation-delivery-model/cicd/
+  title: CI/CD, Network Automation Delivery Model
+  checked: 2026-12-19
+  expect:
+  - automated test and build system
+  - version control system
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+origin: ai-draft
+status: draft
 ---
-## シナリオ
+:::brief シナリオ
 エンジニアチームが複数siteへrouting policyを展開します。controllerかdevice管理か、simulationと試験方法、infrastructure codeのreview、各段階に合うtoolを選ぶ必要があります。
+:::
 
 ## 知っておくこと
 ### Model-driven automationは意図とdevice commandを分離する
@@ -63,7 +97,7 @@ teamはrouting意図とtest入力をversion controlへ保存します。CIでmod
 
 controllerがrouting policyを所有してtask stateを報告できるため、teamはcontroller APIを選びます。controllerに表現されないresourceは別device operationと所有者をchange planに記載します。最終報告はrevision、対象ID、task reference、試験結果、rollback案を保管し、資格情報は含めません。
 
-## よくある誤り
+:::warning よくある誤り
 - 同じ設定をcontrollerとdeviceの両方から所有する。
 - lab simulationでhardwareやscale互換性まで証明されたと思う。
 - 期待stateでなくcommand成功だけを確認するnetwork testを書く。
@@ -72,14 +106,68 @@ controllerがrouting policyを所有してtask stateを報告できるため、t
 - imperativeなAnsible command taskが冪等と思う。
 - 承認済みorchestration toolを使わずPythonで重複実装する。
 - 部分完了と依存を考えず自動rollbackする。
+:::
 
-## 試験で確認すること
+:::exam-lens 試験で確認すること
 - model-driven programmabilityとIaCを説明する。
 - controllerとdevice-level管理を比較する。
 - simulationとnetwork testにおけるCMLとpyATSの役割を選ぶ。
 - infrastructure変更のCI/CD gateを特定する。
 - Ansible、Terraform、NSO、Python API scriptの役割を比較する。
 - 自動化向けCisco API workflowと必要checkを認識する。
+:::
+
+:::predict ネットワーク チームは 24 台のルーターに対する、レビュー済みプレフィックス ポリシー更新を提案しています。ドライラン レポートには、対象 24 台とモデル検証エラー 4 件が記載されています。サービス担当者は、ラボのルーター 1 台で同じテキストが動作したことを理由に、検証を迂回しようとしています。別のレビュー担当者は、ラボのモデル リビジョンが新しく、ソフトウェア リリースも異なると指摘します。展開を適切に制御する方法は何ですか。次の段階へ進む根拠として何が必要ですか？
+単一のラボ結果を根拠に検証を迂回してはいけません。モデル リビジョンとソフトウェア リリースが異なるため、そのラボでは本番対象全体との互換性を証明できません。対応モデルとプラットフォーム バージョンに照らして 4 件の検証エラーを解消し、対象リリース群から代表的なデバイスを試験します。差分をレビューし、事前チェックとロールバック基準に合意した後、範囲を限定した段階で進めます。
+:::
+
+## 判断ラボ
+
+```oca-lab
+{
+  "id": "ccnaauto-5-1-policy-rollout-branch",
+  "type": "branch",
+  "title": "モデルに基づくポリシー展開を段階化する",
+  "start": "validation",
+  "nodes": {
+    "validation": {
+      "prompt": "24 台のルーターを対象とするドライランでモデル エラーが 4 件報告されました。ラボ ルーターはより新しいリリースです。次に何を行いますか？",
+      "choices": [
+        {
+          "label": "各対象のモデルとリリースにエラーを対応付け、代表的な群で検証する",
+          "verdict": "best",
+          "outcome": "互換性の証拠を収集",
+          "explain": "モデル対応の判断基準は、新しいラボだけでなく本番対象のバージョンです。",
+          "next": "cohort"
+        },
+        {
+          "label": "ラボのデバイス 1 台がペイロードを受け付けたため、モデル検証を無効にする",
+          "verdict": "avoid",
+          "outcome": "対象リスクが未解決",
+          "explain": "新しいデバイス 1 台では本番ルーター 24 台で安全に使える根拠になりません。"
+        }
+      ]
+    },
+    "cohort": {
+      "prompt": "代表的なデバイスは検証に合格し、提案差分は承認済みプレフィックス ポリシーと一致しました。統制された次の手順は何ですか？",
+      "choices": [
+        {
+          "label": "24 台すべてに一度に適用し、利用者から問題報告があった場合だけ調べる",
+          "verdict": "avoid",
+          "outcome": "影響範囲が未制限",
+          "explain": "段階的な観測を省き、リリース固有の動作検知も遅らせます。"
+        },
+        {
+          "label": "範囲を限定した最初の段階に適用し、運用状態を検証してから承認済み基準に沿って続行する",
+          "verdict": "best",
+          "outcome": "段階的な展開",
+          "explain": "最初の段階で本番の証拠を得てから、対象を広げられます。"
+        }
+      ]
+    }
+  }
+}
+```
 
 ## まとめ
 - 基盤のdesired stateをreview可能なdataにし、resource ownerを明確にします。

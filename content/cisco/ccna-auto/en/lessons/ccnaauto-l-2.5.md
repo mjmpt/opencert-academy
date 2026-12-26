@@ -20,8 +20,13 @@ review: { expert: { by: "", date: "" }, second: { by: "", date: "" } }
 origin: ai-draft
 status: draft
 ---
-## Scenario
+:::brief Scenario
 An inventory script that worked last week now fails when it requests one device by hostname. The operator has the HTTP status, request parameters, response body, and API reference. The goal is to isolate the failed layer before changing credentials or retry behavior. A disciplined comparison often finds that a filter name or value changed while authentication and connectivity remain healthy.
+:::
+
+:::predict A hostname lookup now returns 400 with a JSON message naming an unsupported query parameter. A separate inventory call using the same host and credential returns 200. What should be checked first?
+Compare the failing query parameter and endpoint version with the API reference, correct the unsupported parameter, and retain the successful call as evidence that connectivity and authentication are functioning.
+:::
 
 ## What you need to know
 ### Start with evidence, not a guess
@@ -73,19 +78,21 @@ curl --silent --show-error --include \
 
 Confirm that the API reference uses `hostname` for this endpoint and that the value is the device hostname expected by that controller. Read the status and error body before changing the credential. If an unfiltered GET succeeds but the filtered request returns 400, focus on the query name, value, and encoding. If it returns an empty list with 200, the request may be valid but the hostname or scope may not match any device. Validate whether an empty result is expected before reporting success.
 
-## Common pitfalls
+:::warning Common pitfalls
 - Changing several request fields at once. Adjust one documented field and compare the result.
 - Treating an empty 200 response as the same as a failed request. Validate whether the filter should match data.
 - Logging tokens to make a request reproducible. Store a sanitized request and keep secrets in a secure environment.
 - Retrying every status. Correct deterministic client errors and only retry transient failures under a bounded policy.
 - Assuming 404 always means the API is unavailable. Check path, version, identifier, and scope.
 - Repeating a timed-out write without checking whether the operation completed. Query state or operation status first.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
 - Use the response code, request, and API documentation together to isolate a likely cause.
 - Separate request syntax, authentication, authorization, scope, rate, server, and transport failures.
 - Choose a safe next diagnostic action rather than changing unrelated settings.
 - Decide whether retry is appropriate and whether a write may already have succeeded.
+:::
 
 ## Summary
 - Capture safe details about the request, response, and environment before troubleshooting.

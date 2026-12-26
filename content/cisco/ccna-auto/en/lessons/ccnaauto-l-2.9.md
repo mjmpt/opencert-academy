@@ -20,8 +20,9 @@ review: { expert: { by: "", date: "" }, second: { by: "", date: "" } }
 origin: ai-draft
 status: draft
 ---
-## Scenario
+:::brief Scenario
 An operations engineer replaces a manual inventory export with a Python script. The first version works from a laptop, but a scheduled run later fails because it uses the wrong controller URL, sends an expired token, or parses an unexpected response as if it were a device list. The team needs a client with explicit configuration, bounded network waits, response validation, and safe diagnostics.
+:::
 
 ## What you need to know
 ### A REST client combines an HTTP request with an API contract
@@ -99,7 +100,69 @@ for device in devices:
 
 The example's `print` emits only a hostname. If operational policy treats hostnames as sensitive, replace it with an approved inventory sink. For multiple pages, use the documented cursor or page fields and stop only when the API indicates completion. For production, handle token acquisition and expiry, 429 backoff, request identifiers, and structured exceptions in reusable functions rather than adding ad hoc code to every operation.
 
-## Common pitfalls
+### Evidence-driven client troubleshooting
+
+A scheduled inventory job reports zero devices even though the controller interface shows several. The first explanation offered is that the controller has no inventory. The evidence does not support that conclusion yet. Check the HTTP status, response content type, JSON shape, and request parameters before interpreting the result. A successful response may wrap records inside a `response` property, while a script that expects a top-level list can accidentally report an empty result. A filter may also be valid syntactically but select no records because the script uses a display name where the API expects an identifier.
+
+Record the method, path, query parameters, status code, request ID, and a redacted response summary. Do not log the token or full authorization header. If the response is 401, investigate token acquisition, expiry, and header placement. If it is 403, authentication may have succeeded but the account may lack permission for the operation. Treating both outcomes as “no devices” destroys useful evidence and can trigger an unsafe downstream action. A 429 calls for honoring rate-limit guidance and bounded backoff. A timeout produces an unknown outcome, especially for writes, and requires a state check before retry.
+
+Pagination is a common source of false completeness. One page of valid records does not establish that the collection is complete. Follow the documented page or cursor fields and stop only when the service indicates there are no more results. Maintain a maximum page count or deadline, detect a repeated cursor, and report partial results separately. If a later page fails, do not label the first page as a full inventory. This distinction matters when a maintenance script uses inventory to decide which devices are in scope.
+
+Use a session with explicit TLS verification and a finite connect and read timeout. Obtain credentials from the approved runtime secret source. Keep base URL, token, and API version in configuration rather than scattering literals through request code. Validate required fields before using a response: a record without the expected device identifier should be rejected or quarantined, not turned into a guessed target. For a state-changing request, use the smallest documented payload and inspect the resulting task or resource state.
+
+A useful client separates transport from decision logic. One function performs a request and returns status, headers needed for pagination, and parsed data. Another validates the expected schema. A third applies the operational policy. This makes it possible to distinguish network failure, authentication failure, schema change, empty inventory, and legitimate partial output. Error messages shown to operators should name the failed operation and request ID while omitting credentials and sensitive device data.
+
+:::predict The controller inventory page shows 18 devices. A Python job receives HTTP 200, parses a JSON object containing a `response` array of 10 records plus a documented next-page cursor, then prints “10 devices, complete.” A teammate suggests that the missing eight prove the API is inconsistent. What should the job do before reporting inventory complete?
+Follow the documented cursor and retrieve subsequent pages until the API indicates there is no next page. Validate the response wrapper and required device identifiers on every page, detect a repeated cursor, and apply a bounded deadline. Report partial inventory if a later request fails. HTTP 200 for the first page proves only that this page request succeeded.
+:::
+
+```oca-lab
+{
+  "id": "ccnaauto-2-9-inventory-cursor-branch",
+  "type": "branch",
+  "title": "Resolve an incomplete controller inventory",
+  "start": "shape",
+  "nodes": {
+    "shape": {
+      "prompt": "The controller shows 18 devices. The Python client got HTTP 200 with a response array of 10 records and a next-page cursor, then logged 10 as complete. Which action is justified?",
+      "choices": [
+        {
+          "label": "Treat the first page as partial, validate each record, follow the cursor under a deadline, and report complete only when no cursor remains.",
+          "next": "failure",
+          "verdict": "best",
+          "outcome": "Pagination is handled as part of the collection contract",
+          "explain": "The cursor is direct evidence that more results exist. Validate identifiers on each page, detect a repeated cursor, and preserve partial status if a later request fails."
+        },
+        {
+          "label": "Remove the cursor handling and accept the ten returned devices because the HTTP status was 200.",
+          "verdict": "avoid",
+          "outcome": "A successful page is mislabeled as a complete inventory",
+          "explain": "HTTP 200 confirms this page request succeeded. The next-page cursor means the collection is not complete, so dependent targeting would omit devices."
+        }
+      ]
+    },
+    "failure": {
+      "prompt": "The next page returns HTTP 429. What should the scheduled job report and do next?",
+      "choices": [
+        {
+          "label": "Keep the inventory marked partial, apply documented bounded rate handling to the failed page, and block writes that require the complete list.",
+          "verdict": "best",
+          "outcome": "The dependency remains visible and safely gated",
+          "explain": "The saved cursor identifies unfinished work. Bounded retry respects service limits, and dependent writes wait until the target set is complete."
+        },
+        {
+          "label": "Retry the full workflow immediately, including any earlier writes, until the endpoint responds.",
+          "verdict": "avoid",
+          "outcome": "Rate pressure and duplicate writes may increase",
+          "explain": "An inventory rate limit does not justify replaying completed state changes. Keep the collection partial and follow the documented rate policy."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Omitting a timeout and leaving a scheduled process stuck indefinitely.
 - Building query strings by concatenating raw input values.
 - Assuming `raise_for_status()` proves a successful response has the expected schema.
@@ -108,13 +171,15 @@ The example's `print` emits only a hostname. If operational policy treats hostna
 - Repeating an uncertain write after a timeout without checking server state.
 - Logging tokens, authorization headers, or full device configuration bodies.
 - Ignoring pagination and reporting only the first page as the full inventory.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
 - Map API documentation to the `requests` method, URL, headers, parameters, and body.
 - Use a session and timeouts for reliable client behavior.
 - Interpret status codes and validate response content separately.
 - Recognize JSON serialization, pagination, rate limiting, and retry concerns.
 - Protect credentials and avoid unsafe assumptions after a timeout.
+:::
 
 ## Summary
 - `requests` implements HTTP; the Cisco API reference defines what the request means.

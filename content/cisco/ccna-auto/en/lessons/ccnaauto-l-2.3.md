@@ -20,8 +20,13 @@ review: { expert: { by: "", date: "" }, second: { by: "", date: "" } }
 origin: ai-draft
 status: draft
 ---
-## Scenario
+:::brief Scenario
 An inventory job now queries many Meraki networks in parallel. It completes in a lab but receives HTTP 429 responses in the production organization where other applications also use the API. The team must reduce contention and still retrieve a complete, trustworthy inventory. The important constraint is shared across applications using the organization, so adding workers can make the failure worse.
+:::
+
+:::predict A Meraki inventory run begins receiving HTTP 429 after parallel workers rise from two to twelve. Another approved application shares the organization limit. What is the safest immediate adjustment?
+Reduce concurrency and coordinate a shared request budget, then honor documented retry guidance with backoff while tracking completed pages so the inventory can resume without omissions.
+:::
 
 ## What you need to know
 ### Rate limits constrain request volume
@@ -84,19 +89,21 @@ for page in documented_pages():
 
 The helper functions must follow the actual endpoint's pagination and response schema. The loop must not quietly skip a page after its retry budget ends. Mark the inventory complete only when the documented terminal condition is reached and every page passes validation. For a write request, use a separate retry policy that accounts for possible duplicate effects.
 
-## Common pitfalls
+:::warning Common pitfalls
 - Increasing parallel workers after a 429. This adds request pressure to the constrained organization budget.
 - Treating a 429 as a permanent authorization failure. Apply the documented rate-limit handling and investigate shared callers.
 - Retrying every error. Correct the request for validation errors and credentials for authentication failures.
 - Reading only the first page and reporting a complete inventory. Follow pagination and record partial failure.
 - Using unbounded retries. Set a limit and report incomplete results clearly.
 - Disabling TLS verification to work around connectivity problems. Fix certificate, hostname, or trust configuration.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
 - Identify shared rate limits, pagination, payload size, concurrency, and permission constraints.
 - Match 400, 401, 403, 404, 429, and server failures to likely next steps.
 - Choose bounded retries and backoff only for conditions that may recover.
 - Protect completeness by tracking pages and marking partial results as incomplete.
+:::
 
 ## Summary
 - API limits can be shared across applications and may constrain burst and steady request rates.

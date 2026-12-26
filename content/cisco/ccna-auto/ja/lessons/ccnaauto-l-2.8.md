@@ -1,12 +1,40 @@
 ---
 id: ccnaauto-l-2.8
 exam: ccna-auto
+exam_version: v1.1
 lang: ja
-title: "REST、RPC、同期、非同期APIを比較する"
-summary: "APIのインターフェイス形式と処理完了の方式を区別します。"
+objective_ids:
+- ccnaauto-2.8
+title: REST、RPC、同期、非同期APIを比較する
+summary: APIのインターフェイス形式と処理完了の方式を区別します。
+scenario: An automation team must choose how to integrate a portal with a network controller. Some operations read a resource, some invoke an
+  action, and a configuration task may take longer than one client connection should remain open.
+sources:
+- url: https://developer.cisco.com/docs/catalyst-center/api-quick-start/
+  title: API Quick Start, Cisco Catalyst Center
+  checked: 2026-12-19
+  expect:
+  - task-based response architecture
+  - GET requests are in JSON format
+- url: https://developer.cisco.com/docs/webex-meetings/xml-to-rest-migration-guide/
+  title: Webex Meetings XML to REST Migration Guide
+  checked: 2026-12-19
+  expect:
+  - Webex REST APIs
+  - Webhooks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+origin: ai-draft
+status: draft
 ---
-## シナリオ
+:::brief シナリオ
 運用ポータルをネットワークコントローラーに接続します。機器情報を読み取る操作、コントローラーにテンプレートを展開させる操作、コラボレーションイベントをサービスデスクへ通知する処理があります。それぞれ適した連携パターンが異なります。長時間かかる処理のためにブラウザー要求を開いたままにする必要もありません。
+:::
 
 ## 知っておくこと
 ### RESTはリソースと表現を扱う
@@ -55,7 +83,11 @@ Catalyst CenterはPUT、POST、DELETE要求についてtask-based response archi
 
 利用者向けの機器一覧画面なら、応答が画面の遅延上限に収まる場合に同期 `GET` が適します。インベントリ全体の出力に数分かかるなら、export jobを開始し、進行状況を表示します。新しいメッセージの通知には、更新を繰り返し問い合わせる代わりにwebhookを使えます。通知漏れに備え、文書化された一覧操作による定期照合などの復旧手順も用意します。
 
-## よくある誤り
+:::predict portalはテンプレート配備のREST POSTを送り、HTTP 202とtask URLを受信しました。2分後も機器には古いプロファイルが表示されています。ポータル担当者はAPI失敗と考え、自動化担当者は配備完了と主張します。ticketを解決するには何を確認しますか？また、202応答で確認できることは何ですか？
+HTTP 202が示すのは処理受付であり、配備成功ではありません。返されたtask URLを照会し、文書化された終端状態になるまで進行状況を確認します。その後、対象機器とプロファイルのresourceを読み直して設定を検証します。taskが失敗した場合はerror詳細を保存します。成功なのに状態が変わらない場合は、cacheや再送を疑う前に対象機器と適用範囲を確認します。
+:::
+
+:::warning よくある誤り
 - RESTとRPCを転送方式の名前として扱う。インターフェイスのモデルを見ます。
 - すべてのHTTP `POST` が作成処理または安全な再送可能処理だと思う。
 - 非同期要求がtask参照を返しただけなのに完了と報告する。
@@ -63,14 +95,28 @@ Catalyst CenterはPUT、POST、DELETE要求についてtask-based response archi
 - 同期要求のタイムアウトは書き込み失敗を意味すると考える。
 - webhook送信元を認証せず、スキーマも検証せずpayloadを信頼する。
 - REST、RPC、同期、非同期を相互排他的な分類と考える。
+:::
 
-## 試験で確認すること
+:::exam-lens 試験で確認すること
 - リソース指向RESTと手続き指向RPCを区別する。
 - HTTPメソッドとリソースの意味をAPIリファレンスで確認する必要性を説明する。
 - 同期呼び出しの待機と非同期タスクの追跡を説明する。
 - task IDや受付応答を状態確認の合図として解釈する。
 - 文書化されたインターフェイスと処理量に応じ、ポーリングやイベント通知を選ぶ。
 - 重複配信、不明確なタイムアウト、安全な再試行の課題を認識する。
+:::
+
+### チケットの証拠と、考えられる原因
+
+キャンパス運用のチケットには、テンプレート配備要求がHTTP 202を返したのに、アクセスポイントに以前のプロファイルが表示されているとあります。ポータル担当者は、表示が変わらないためコントローラーAPIの失敗だと考えています。一方、自動化担当者は、要求が受理されたため成功したと主張します。どちらも証拠から言える範囲を超えています。HTTP status codeとtask参照が示すのは、コントローラーが処理を受け付けたことです。処理の完了や対象機器の変更までは証明しません。
+
+まずtask IDを保存し、文書化されたtask resourceを照会します。taskが実行中なら、古いプロファイル表示は非同期処理の途中として説明できます。終了状態がvalidation failureなら、payloadまたはpolicy制約を調べます。taskが成功なのにresourceへのGETで古いプロファイルが返る場合は、同じ機器とプロファイル範囲を指定しているか確かめます。ポータルのcacheが古い可能性もありますが、先にAPIの正式な状態を確認します。受付、実行、resourceの観測状態を分ければ、担当者間の見解の違いを解消できます。
+
+別のチケットでは、client timeoutの後に保守記録が重複して作成されました。チームは最初、RESTの信頼性を疑いました。より有力なのは、書き込み結果が不確かな状態です。応答が失われても、server側でPOSTが完了していた可能性があります。応答を受け取れなかったからといって、再試行が安全とは限りません。idempotency key、要求相関ID、または事後照会で最初の要求が記録を作ったか確認します。APIに確認手段がなければ、黙って作成要求を再送せず、照合のため処理を止めます。
+
+イベント通知を処理完了と取り違えることもあります。configuration eventを知らせるwebhookは、元の要求とは別に届きます。callbackは遅延または重複したり、後続eventより後に届いたりする場合があります。event IDを記録し、文書化された署名または送信元を検証します。順序が重要なら、現在の状態を読み直します。webhook handlerは速やかに受領を返して処理をqueueに渡し、長時間のcontroller task中に送信元との接続を開いたままにしません。
+
+連携方式を選ぶときは、呼び出し側が何をいつ知る必要があるかを明確にします。応答時間が限られた機器一覧の取得には同期resource readが適します。所要時間が読めない処理には非同期taskを使います。引数を定めた名前付き操作にはRPCが便利で、RESTはresourceとのやりとりを表します。これらの分類は重なり得ます。RESTのPOSTで非同期taskを開始することもできます。設計はoperation契約、応答の意味、障害復旧方法に基づいて決めます。
 
 ## まとめ
 - RESTはリソースと表現、RPCは名前付き操作を中心にする。

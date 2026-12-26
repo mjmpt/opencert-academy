@@ -20,8 +20,9 @@ review: { expert: { by: "", date: "" }, second: { by: "", date: "" } }
 origin: ai-draft
 status: draft
 ---
-## Scenario
+:::brief Scenario
 An engineer's inventory script has grown into one file that logs in to controllers, parses device records, calculates changes, and writes reports. A second engineer needs to reuse the parsing logic without copying the entire script. The team needs boundaries that make each responsibility understandable and allow it to test the change logic without making network calls.
+:::
 
 ## What you need to know
 ### Functions give a name to a unit of work
@@ -95,19 +96,71 @@ Keep validation in the constructor or a clearly named factory if every `Device` 
 
 Before moving code between files, run the script from the project root and from the actual job entry point. Confirm that imports resolve, required packages exist in the chosen environment, and module names do not collide with standard library modules. Keep a small test that imports the public function used by the job. Refactoring is complete when callers use the shared implementation and the old duplicate logic is removed.
 
-## Common pitfalls
+:::warning Common pitfalls
 - Making a function do retrieval, parsing, decisions, deployment, and reporting. Separate responsibilities so tests can isolate decisions.
 - Returning different types for the same result depending on the input. Define and document the function's output contract.
 - Using global mutable state for credentials or current device. Pass required values explicitly or use a controlled configuration object.
 - Creating a class for every data structure. Prefer a simple dictionary or function when no stateful behavior needs a class.
 - Putting unrelated code into a generic module. Name modules for one responsibility and keep imports understandable.
 - Testing imports only from the author's working directory. Exercise the same entry point and environment used by the scheduler or CI.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
 - Distinguish functions, classes, and modules by the code and state they organize.
 - Recognize when a function improves reuse and testability by isolating a decision.
 - Explain how a module provides a reusable namespace across files.
 - Identify risks from hidden side effects, shared global state, and unnecessary class hierarchies.
+:::
+
+:::predict The inventory script's parser works on a saved controller response, but importing the module also opens a controller session and fails in an offline unit test; what code boundary should be changed?
+Keep parsing in a function or module that accepts the saved record as input, and move controller connection creation behind an explicit workflow boundary. Importing reusable parsing code should not cause network side effects. This separation allows deterministic tests and reuse without copying the whole script.
+:::
+
+```oca-lab
+{
+  "id": "ccnaauto-1-5-inventory-module-boundary",
+  "title": "Choose a safe code boundary for inventory parsing",
+  "type": "branch",
+  "start": "failure",
+  "nodes": {
+    "failure": {
+      "prompt": "A test imports `inventory.py` with a saved record for switch sw-22, but import immediately attempts a controller login. What should the engineer inspect first?",
+      "choices": [
+        {
+          "label": "Add a longer timeout to the unit test controller login",
+          "verdict": "avoid",
+          "outcome": "The test remains coupled to network availability.",
+          "explain": "A timeout does not remove the import-time side effect. Offline tests should exercise parsing from the saved input without opening a session."
+        },
+        {
+          "label": "Find top-level connection calls and identify the parser's inputs and outputs",
+          "verdict": "best",
+          "outcome": "The network side effect and reusable transformation boundary are identified.",
+          "explain": "The observed failure occurs during import, before the parser test runs. Locating connection creation clarifies which behavior belongs in the orchestration layer.",
+          "next": "design"
+        }
+      ]
+    },
+    "design": {
+      "prompt": "The parser only needs the saved device record and returns a normalized object. Where should that responsibility live?",
+      "choices": [
+        {
+          "label": "Keep parsing inside the login routine and duplicate it in each report",
+          "verdict": "avoid",
+          "outcome": "The same logic becomes harder to test and maintain.",
+          "explain": "Copying parser logic across reports allows behavior to drift. It also leaves unit tests dependent on a workflow that performs network access."
+        },
+        {
+          "label": "Put the pure transformation in a reusable module and call it from an explicit collection workflow",
+          "verdict": "best",
+          "outcome": "Parsing can be tested independently and the workflow owns connectivity.",
+          "explain": "The module boundary follows the data transformation. The orchestration code can collect records, invoke the parser, and handle connection errors separately."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 - Functions name reusable operations and can make decisions easy to test.

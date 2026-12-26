@@ -1,12 +1,41 @@
 ---
 id: ccnaauto-l-3.3
 exam: ccna-auto
+exam_version: v1.1
 lang: ja
-title: "コラボレーションとセキュリティplatformを自動化する"
-summary: "WebexやCisco Security APIを安全に使い、通知と現在状態を区別します。"
+objective_ids:
+- ccnaauto-3.4
+- ccnaauto-3.5
+title: コラボレーションとセキュリティplatformを自動化する
+summary: WebexやCisco Security APIを安全に使い、通知と現在状態を区別します。
+scenario: A service workflow creates a Webex space for a change and checks security events before implementation. The engineer must use the right
+  platform API, separate user-facing collaboration actions from security policy, and handle asynchronous event delivery safely.
+sources:
+- url: https://developer.cisco.com/docs/webex-meetings/xml-to-rest-migration-guide/
+  title: Webex Meetings XML to REST Migration Guide
+  checked: 2026-12-19
+  expect:
+  - Webex REST APIs
+  - access token
+- url: https://developer.cisco.com/docs/security-cloud-control/
+  title: Cisco Security Cloud Control API
+  checked: 2026-12-19
+  expect:
+  - single integrated interface
+  - standard HTTP methods
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+origin: ai-draft
+status: draft
 ---
-## シナリオ
+:::brief シナリオ
 予定されたnetwork変更の前に、自動化jobがWebex spaceを作り、変更概要を掲載し、実装前にsecurity eventを確認します。別のsecurity workflowがpolicyまたはincident状態を参照する場合もあります。異なるCisco platformとデータを扱うため、必要な権限だけを取得し、collaboration情報、telemetry、security判断を混ぜない設計が必要です。
+:::
 
 ## 知っておくこと
 ### コラボレーションAPIは会話と利用者のworkflowを支援する
@@ -50,7 +79,11 @@ workflowに必要なデータだけを使います。messageには個人情報�
 
 開発ではsandboxまたはtest tenant資格情報を使います。権限拒否、webhook重複、不正payload、rate制限応答を試します。ログにtoken、機密message、security contentがないことを確認します。自動化提案のpolicy変更は、承認済みworkflowが自動実行を明示していない限り、運用者による承認を必要とします。
 
-## よくある誤り
+:::predict Webexスペースは作成され、実施通知も投稿されました。その後のセキュリティイベント照会はタイムアウトしましたが、コラボレーション操作が成功したため、処理全体を「準備完了」としています。何を記録し、何を未解決のままにしますか？
+Webex操作はリソースIDと要求IDを添えて完了と記録し、セキュリティ照会はタイムアウト後の結果不明として記録します。イベントを審査済みと主張せず、変更票を準備完了にしません。文書化された照会方法でセキュリティプラットフォームの正本状態を確認してから、処理を進めてよいか判断します。
+:::
+
+:::warning よくある誤り
 - 本番Webex統合に個人開発tokenを使う。
 - Webex、ThousandEyes、security製品が共通の権限方式を使うと思う。
 - 宛先を確認せず機密変更情報をspaceへ投稿する。
@@ -58,13 +91,27 @@ workflowに必要なデータだけを使います。messageには個人情報�
 - sourceと文脈を確認せずsecurity eventに基づいて処理する。
 - 同一accountを使う他アプリとの共有rate制限を無視する。
 - timestamp相関を変更とalert間の因果関係と見なす。
+:::
 
-## 試験で確認すること
+:::exam-lens 試験で確認すること
 - Collaborationとsecurity workflowを適切なCisco platform APIに対応させる。
 - resource ID、認可、範囲、応答検証要件を特定する。
 - event通知と現在状態の取得を区別する。
 - 安全なwebhook処理、重複排除、rate制限対応を適用する。
 - IDや権限を共用可能と考えず、platform間の観測を関連付ける。
+:::
+
+### コラボレーション処理とセキュリティ状態を分ける
+
+変更調整担当者は、自動化ジョブにWebexのスペース作成、実施通知の投稿、セキュリティイベントの確認を依頼しました。最初の案では、一つのトークンと一つの汎用的な「成功」フラグで三つの操作を扱っています。この設計では重要な違いが見えません。Webex APIの応答はコラボレーション用リソースの操作を示しますが、セキュリティプラットフォームには独自の認証、リソースモデル、権限があります。メッセージを投稿できても、セキュリティイベントを審査したことや、方針上の判断を下したことにはなりません。
+
+処理を明確な段階に分けます。承認済み変更IDと参加者一覧を確認し、文書化されたWebex操作でスペースを作成するか既存のものを特定します。返された識別子を保存してから、参加者に必要な運用情報だけを含むメッセージを投稿します。別の段階で、文書化された絞り込み条件と権限を使い、セキュリティプラットフォームから対象イベントを照会します。イベントIDと状態が返されたら両方を保持します。APIが返したからといって、機密性の高いイベント情報を広く共有されるスペースへコピーしません。
+
+通知が見つからないとき、スペース作成の失敗が一つの可能性です。そう結論づける前に、応答状態と返されたスペースIDを確認します。作成が成功して投稿でエラーになったなら、失敗箇所はメッセージ操作です。403は権限または範囲、429は要求回数制限を示唆します。タイムアウトでは結果を確定できません。タイムアウト後に投稿を再試行する前に、安全な検索がAPIで可能ならスペースまたは投稿履歴を調べます。できなければ、承認済みの相関IDを使うか、結果不明として担当者へ引き継ぎます。
+
+イベント配信には別の証拠上の課題があります。Webhookは遅延したり重複したりするため、同じイベントを二度受け取っても、対処や告知を重複させてはいけません。文書化された方法で送信元を検証し、識別子を記録し、重複しても同じ結果になる処理にします。本文が通知だけなら、処理を始める前にセキュリティプラットフォームから現在のイベント状態を取得します。配信後に状態が変わっていることがあり、イベントの発生順とシステムが処理する順が異なることもあります。
+
+監査記録は必要な範囲に絞ります。サービス、操作、対象ID、要求ID、応答状態、時刻を保存します。アクセストークンを伏せ、必要性が定義されていない個人情報やセキュリティ情報を保持しません。セキュリティ照会に失敗しても、変更手順が部分状態を許すなら、コラボレーション用スペースだけを作成することはできます。ただし確認未完了と明記し、解除済みと受け取られるメッセージを防ぎます。これは通信結果ではなく、処理方針として決めることです。
 
 ## まとめ
 - Webex APIはcollaboration resourceを管理し、securityとmonitoringは別のデータと操作を提供します。

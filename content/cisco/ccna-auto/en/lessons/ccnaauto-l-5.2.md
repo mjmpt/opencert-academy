@@ -20,8 +20,9 @@ review: { expert: { by: "", date: "" }, second: { by: "", date: "" } }
 origin: ai-draft
 status: draft
 ---
-## Scenario
+:::brief Scenario
 A reviewer is asked to approve a network change package. It contains an Ansible playbook, a Bash script that invokes a test, a NETCONF or RESTCONF payload, a unified diff, and a sequence diagram. Each artifact answers a different question. The reviewer traces target selection, data flow, changes, and failure handling before approving the run.
+:::
 
 ## What you need to know
 ### Interpret an Ansible playbook from inventory to task result
@@ -77,7 +78,7 @@ For an API flow, identify the caller, identity provider, controller, device, and
 ## How it works in practice
 Before approving a VLAN workflow, the reviewer checks that inventory selects the approved lab devices, the playbook uses the intended network module, and the variable value matches the change record. The YANG path identifies the correct interface list entry. The unified diff shows no unrelated site-wide variable change. The sequence diagram includes authentication, a configuration request, task polling, read-back, and an error branch. The Bash wrapper stops when the test fails and does not fall through to the production command.
 
-## Common pitfalls
+:::warning Common pitfalls
 - Reading only task names while ignoring Ansible inventory scope and variable precedence.
 - Assuming every Ansible task is idempotent.
 - Assuming `set -e` handles every Bash failure path.
@@ -86,14 +87,20 @@ Before approving a VLAN workflow, the reviewer checks that inventory selects the
 - Reviewing diff formatting without checking semantic scope.
 - Approving because tests pass without checking their environment and coverage.
 - Treating a sequence diagram's task acceptance as final completion.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
 - Trace common Ansible playbook and Bash workflow behavior.
 - Interpret NETCONF and RESTCONF responses using status, errors, and YANG structure.
 - Identify containers, lists, keys, leaves, types, and configuration state in a model.
 - Read additions, deletions, and context in a unified diff.
 - Explain why code review improves safety and what evidence to inspect.
 - Follow API calls, responses, loops, and branches in a sequence diagram.
+:::
+
+:::predict A change bundle targets group “branch_routers”, runs a configuration task, then calls a REST endpoint. The unified diff shows a new NTP server, while the sequence diagram labels the REST call as “verify”. Logs show the play succeeded but the REST request returned 401. One reviewer says the network change failed; another says configuration may have applied despite verification failure. What must be inspected to distinguish these outcomes?
+The play result and diff indicate the configuration task may have applied, while the 401 establishes that the follow-up API verification was unauthorized. Inspect the task result for the configuration module, then read the device’s operational NTP state through an authorized method. Keep the workflow overall status failed or incomplete until verification succeeds, and fix the verification credential scope separately from the configuration task.
+:::
 
 ## Summary
 - Start workflow review with target scope and effective inputs.

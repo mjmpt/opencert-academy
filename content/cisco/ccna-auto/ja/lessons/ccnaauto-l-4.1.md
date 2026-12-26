@@ -1,12 +1,42 @@
 ---
 id: ccnaauto-l-4.1
 exam: ccna-auto
+exam_version: v1.1
 lang: ja
-title: "アプリケーションの配置先と実行環境を選ぶ"
-summary: "エッジとクラウドの違いを整理し、ベアメタル、仮想マシン、コンテナを比較します。"
+objective_ids:
+- ccnaauto-4.1
+- ccnaauto-4.2
+- ccnaauto-4.3
+title: アプリケーションの配置先と実行環境を選ぶ
+summary: エッジとクラウドの違いを整理し、ベアメタル、仮想マシン、コンテナを比較します。
+scenario: A monitoring application must continue to collect data during a WAN interruption and send only summaries to a central service. The team
+  is comparing edge, private cloud, public cloud, hybrid cloud, virtual machine, bare metal, and container deployments.
+sources:
+- url: https://www.cisco.com/site/us/en/learn/topics/computing/what-is-edge-computing.html
+  title: What Is Edge Computing? Cisco
+  checked: 2026-12-19
+  expect:
+  - Benefits of edge computing
+  - reduces latency
+- url: https://developer.cisco.com/docs/intersight/
+  title: Intersight API Overview
+  checked: 2026-12-19
+  expect:
+  - physical and virtual infrastructure
+  - Cisco UCS
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+origin: ai-draft
+status: draft
 ---
-## シナリオ
+:::brief シナリオ
 監視アプリケーションはWAN停止中もデータ収集を続け、中央serviceへ要約だけを送る必要があります。チームはedge、private cloud、public cloud、hybrid cloudと、virtual machine、bare metal、containerでの展開を比較します。
+:::
 
 ## 知っておくこと
 ### Edge computingはデータ源の近くで処理する
@@ -51,7 +81,7 @@ Imageはpackageされたtemplateです。起動containerはimageから作成さ�
 ## 実務での手順
 遠隔監視では、収集処理と上限付きlocal bufferを拠点に置きます。再接続後はevent timestampと一意key付きの冪等batchを送信し、中央serviceが重複を検出できるようにします。中央dashboardsとfleet管理は選定cloud環境に置けます。collectorがcontainerなら明示volumeにbufferを保存し、必要portだけ公開します。機器hardwareやlocal OS要件で隔離が必要ならVMにします。流行ではなく応答性と停止要件に基づいてedgeを選びます。
 
-## よくある誤り
+:::warning よくある誤り
 - Edge、private、public cloudを互いに排他的な分類と考える。
 - Edgeではcloud接続や中央運用が不要と思う。
 - WAN停止時の挙動を試さず配置モデルを決める。
@@ -59,13 +89,19 @@ Imageはpackageされたtemplateです。起動containerはimageから作成さ�
 - container書き込み層だけに永続dataを置く。
 - VMやcontainerならpatchとsecurity責任がなくなると思う。
 - workloadを測定せず性能目的でbare metalを選ぶ。
+:::
 
-## 試験で確認すること
+:::exam-lens 試験で確認すること
 - local処理がlatencyとWAN依存をどう減らすか説明する。
 - 所有と接続性に基づきprivate、public、hybrid、edgeを比較する。
 - bare metal、VM、containerの分離とpackageの違いを区別する。
 - workload要件に配置形態と場所を対応させる。
 - buffer、永続性、ライフサイクル、復旧の懸念を特定する。
+:::
+
+:::predict 風力発電所のテレメトリー収集装置は、WAN が 3 時間停止している間、測定値をバッファーに蓄積します。サービス担当者は、ダッシュボードがすでに中央のパブリック クラウドにあることを理由に、すべての処理をそこへ移す案を出しています。現地ログではローカル アラームが継続しましたが、クラウドのみを使うプロトタイプでは接続が戻るまでアラームを検知できませんでした。プライベート クラウド チームによると、クラスターはローカル応答目標を満たすには遠すぎます。フィールド デバイスのストレージは限られ、現在のエッジ ホストには永続ディスクと定期パッチ適用の時間枠があります。証拠に合う配置判断は何ですか。また、何を中央に残すべきですか？
+応答時間が重要な収集、アラーム判定、上限付きのバッファーはエッジに置き、ディスク上限と復旧試験を明確にします。WAN 復旧後にサマリーとフリート全体のレポートを中央サービスへ送ります。プロトタイプの結果から、クラウドのみではローカル応答要件を満たせず、プライベート クラスターも提示された遅延目標を満たさないことが分かります。エッジ配置でもパッチ適用と容量管理は必要です。計画したパッチ適用時間枠を維持し、バッファー使用量を監視します。
+:::
 
 ## まとめ
 - Edgeはdata近くで処理し、接続停止中のlocal応答を支援します。

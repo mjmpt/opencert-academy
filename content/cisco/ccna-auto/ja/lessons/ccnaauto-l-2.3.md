@@ -1,12 +1,44 @@
 ---
 id: ccnaauto-l-2.3
 exam: ccna-auto
+exam_version: v1.1
 lang: ja
-title: "APIの制限と障害条件に備える"
-summary: "APIレート制限、ページング、再試行、権限、接続の制約を扱います。"
+objective_ids:
+- ccnaauto-2.3
+title: APIの制限と障害条件に備える
+summary: APIレート制限、ページング、再試行、権限、接続の制約を扱います。
+scenario: An inventory job now queries many Meraki networks in parallel. It completes in a lab but receives HTTP 429 responses in the production
+  organization where other applications also use the API. The team must reduce contention and still retrieve a complete, trustworthy inventory.
+sources:
+- url: https://developer.cisco.com/meraki/api-v1/rate-limit/
+  title: Rate Limit, Meraki Dashboard API v1
+  checked: 2026-12-19
+  expect:
+  - 10 requests per second per organization
+  - shared across all API applications
+- url: https://developer.cisco.com/meraki/api-v1/errors/
+  title: Errors, Meraki Dashboard API v1
+  checked: 2026-12-19
+  expect:
+  - Too Many Requests
+  - exponential backoff
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+origin: ai-draft
+status: draft
 ---
-## シナリオ
+:::brief シナリオ
 インベントリジョブがMerakiの多数のネットワークを並行して照会するようになりました。ラボでは完了しますが、本番組織では他アプリケーションもAPIを使うため、HTTP 429応答が返ります。チームは競合を抑え、完全で信頼できるインベントリを取得する必要があります。組織内の全アプリケーションに制限が共有されるため、ワーカーを増やすと失敗が悪化することがあります。
+:::
+
+:::predict 並列ワーカーを2から12に増やした後、Merakiのインベントリ取得でHTTP 429が発生し始めました。同じ組織の制限を、別の承認済みアプリケーションも共有しています。直ちに行う最も安全な調整は何ですか？
+並列数を下げ、文書化されたレート制限とバックオフに従います。共有上限を超える別の呼び出し元も確認します。
+:::
 
 ## 知っておくこと
 ### レート制限はリクエスト量を制約する
@@ -69,19 +101,21 @@ for page in documented_pages():
 
 ヘルパー関数は実際のエンドポイントのページング方式と応答スキーマに従う必要があります。再試行予算が終わったページを黙って飛ばしてはいけません。文書化された終了条件に達し、全ページを検証したときだけインベントリを完了にします。書き込み要求には重複影響を考慮した別の再試行方針を用意します。
 
-## よくある誤り
+:::warning よくある誤り
 - 429後に並行ワーカーを増やす。制限された組織予算への負荷が上がります。
 - 429を権限エラーと同じように扱う。文書化された制限処理を行い、共有利用者を調べます。
 - すべてのエラーを再試行する。検証エラーは要求を、認証失敗は認証情報を修正します。
 - 最初のページだけ読み、全インベントリと報告する。ページングを最後まで行い、一部失敗を記録します。
 - 回数無制限で再試行する。上限を設け、未完了を明示します。
 - 接続障害を避けるためTLS検証を無効にする。証明書、ホスト名、信頼設定を修正します。
+:::
 
-## 試験で確認すること
+:::exam-lens 試験で確認すること
 - 共有レート制限、ページング、ペイロード量、並行数、権限の制約を特定する。
 - 400、401、403、404、429、サーバー失敗に次の対応を結び付ける。
 - 回復可能な条件だけに制限付き再試行とバックオフを使う。
 - ページ進捗を追跡し、部分結果を未完了として扱う。
+:::
 
 ## まとめ
 - API制限は複数アプリケーション間で共有され、バーストと定常速度を制約する場合があります。

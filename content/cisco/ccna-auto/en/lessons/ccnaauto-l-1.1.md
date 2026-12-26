@@ -28,8 +28,9 @@ review: { expert: { by: "", date: "" }, second: { by: "", date: "" } }
 origin: ai-draft
 status: draft
 ---
-## Scenario
+:::brief Scenario
 A network operations team gets device inventory from three systems. One exports JSON, another YAML, and a legacy controller sends XML. A Python job reads each file, checks required fields, and creates a review report. It must not treat a missing value as an instruction to erase a device setting.
+:::
 
 ## What you need to know
 ### Structured data represents values and relationships
@@ -94,19 +95,25 @@ For network automation, validation should also enforce operational boundaries. A
 
 When a job fails, preserve the original input and report the file name, record identifier, and validation reason. Avoid logging credentials or full payloads if they can contain sensitive values. A useful error says which required field failed and why, while redacting secret fields.
 
-## Common pitfalls
+:::warning Common pitfalls
 - Treating valid syntax as proof that the payload meets the automation schema. Parse first, then validate structure and meaning.
 - Depending on JSON object ordering. Look up fields by key.
 - Leaving YAML identifiers unquoted when they resemble booleans or numbers. Quote values whose string type matters.
 - Searching XML by a local tag name without accounting for namespaces. Use a parser and match the full namespace and path.
 - Converting every value to a string. Preserve booleans, numbers, lists, and null values as their actual types.
 - Applying changes immediately after parsing. Validate against authoritative state and follow the change approval process.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
 - Choose JSON, YAML, or XML based on the interface and the task, not personal preference.
 - Recognize mappings, sequences, nested values, and basic scalar types.
 - Explain why parsing and schema validation are different steps.
 - Read a Python data structure produced from a parsed document.
+:::
+
+:::predict A controller export lists site `harbor-07` with VLAN ID `"210"` as text, while the approved schema requires an integer and the neighboring JSON record uses `210`; what should the validation step report before any device change?
+The parser should preserve the source value long enough to report a type mismatch for `harbor-07`, reject or explicitly normalize it according to the schema, and stop the change workflow until the record passes validation. A syntactically valid JSON document can still violate the data contract.
+:::
 
 ## Summary
 - Structured formats let programs exchange data without relying on visual layout.

@@ -1,12 +1,44 @@
 ---
 id: ccnaauto-l-2.7
 exam: ccna-auto
+exam_version: v1.1
 lang: ja
-title: "Basic、token、API key認証を選ぶ"
-summary: "APIドキュメントに従って認証方式を選び、資格情報を保護します。"
+objective_ids:
+- ccnaauto-2.7
+title: Basic、token、API key認証を選ぶ
+summary: APIドキュメントに従って認証方式を選び、資格情報を保護します。
+scenario: A network automation job can read inventory but fails when it submits a change. The engineer must identify which credential scheme the
+  API expects, send it in the right place, and protect it in a scheduled job.
+sources:
+- url: https://developer.cisco.com/docs/catalyst-center/2-3-7-7/authentication/
+  title: Authentication, Cisco Catalyst Center API
+  checked: 2026-12-19
+  expect:
+  - token-based authentication
+  - X-Auth-Token
+- url: https://developer.cisco.com/docs/thousandeyes/authentication/
+  title: Authentication, ThousandEyes API
+  checked: 2026-12-19
+  expect:
+  - HTTP bearer authentication scheme
+  - Authorization
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+origin: ai-draft
+status: draft
 ---
-## シナリオ
+:::brief シナリオ
 定期実行の変更スクリプトがコントローラーから機器一覧を読み取り、別のサービスからテスト結果を取得します。最初の要求は401で拒否されました。後者は `Authorization` ヘッダーのtokenを受け付けますが、前者はまず短時間有効なtokenを取得する方式です。エンジニアは各APIの認証手順を確認し、資格情報を分けて扱う必要があります。
+:::
+
+:::predict Catalyst CenterのtokenエンドポイントはBasic資格情報を受け付け、X-Auth-Tokenを返します。その値を `Authorization: Bearer` で送ったリソース要求は401になりました。文書化された手順に沿う修正は何ですか？
+取得したtokenはCatalyst Centerのリソース要求で `X-Auth-Token` ヘッダーに入れます。別サービス用のBearer形式は、その方式を文書化しているAPIだけで使います。
+:::
 
 ## 知っておくこと
 ### 認証は呼び出し側を識別する
@@ -79,7 +111,7 @@ result.raise_for_status()
 
 エンドポイントと応答は、利用中のコントローラーリリースに合わせます。この例ではパスワード、token、応答全体を表示しません。本番クライアントではtoken期限切れ、安全な読み取り再試行、ページング、構造化APIエラーも処理します。別サービスでは、そのドキュメントを確認してから認証処理を変更します。
 
-## よくある誤り
+:::warning よくある誤り
 - Base64を暗号化と考える。認証情報をHTTPSで保護します。
 - すべてのCisco製品が同じtokenヘッダーや有効期間を使うと思い込む。
 - 認証成功と変更権限を混同する。
@@ -87,14 +119,16 @@ result.raise_for_status()
 - トラブルシュート中に要求ヘッダーやtoken応答を記録する。
 - 401を何度も再試行し、ロック制御を発生させる。
 - 開発、試験、本番で広範囲な資格情報を使い回す。
+:::
 
-## 試験で確認すること
+:::exam-lens 試験で確認すること
 - APIドキュメントから方式と資格情報の配置場所を特定する。
 - Basic認証にHTTPSが必要な理由を説明する。
 - 最初のBasic認証と後続のカスタムtokenヘッダーを区別する。
 - Bearer形式とtoken保護の必要性を認識する。
 - 安全な保管、最小権限、ローテーション、失効を選択する。
 - 認証の失敗と権限不足を区別する。
+:::
 
 ## まとめ
 - 認証は呼び出し側を識別し、認可は許可される操作を決めます。

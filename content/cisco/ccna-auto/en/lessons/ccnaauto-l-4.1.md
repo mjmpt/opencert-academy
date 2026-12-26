@@ -20,8 +20,9 @@ review: { expert: { by: "", date: "" }, second: { by: "", date: "" } }
 origin: ai-draft
 status: draft
 ---
-## Scenario
+:::brief Scenario
 A monitoring application at a remote facility must keep collecting local sensor data when the WAN is unavailable. It sends summaries to a central dashboard when connectivity returns. The operations team must choose where to run the application and how to package it. The choice affects latency, connectivity, hardware ownership, resilience, and how the team patches and scales the service.
+:::
 
 ## What you need to know
 ### Edge computing places processing near the source
@@ -66,7 +67,7 @@ Test failure behavior, not just normal launch. Disconnect the WAN, restart the h
 ## How it works in practice
 For the remote monitoring application, place acquisition and a bounded local buffer at the site. On reconnection, send idempotent batches with event timestamps and a unique key so the central service can detect duplicates. Keep centralized dashboards and fleet administration in the selected cloud environment. If the collector is a container, persist the buffer on an explicit volume and expose only the required port. If the device hardware or local operating environment requires more isolation, package it in a VM. Select edge placement because response and outage behavior require it, not because containers are fashionable.
 
-## Common pitfalls
+:::warning Common pitfalls
 - Treating edge, private cloud, and public cloud as mutually exclusive labels.
 - Assuming edge eliminates the need for cloud connectivity or central operations.
 - Selecting a deployment model without testing WAN-loss behavior.
@@ -74,13 +75,19 @@ For the remote monitoring application, place acquisition and a bounded local buf
 - Storing persistent data only inside a container's writable layer.
 - Assuming VMs or containers remove patching and security responsibilities.
 - Choosing bare metal for performance without measuring workload requirements.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
 - Explain why local processing can reduce latency and WAN dependence.
 - Compare private, public, hybrid, and edge placement by ownership and connectivity.
 - Distinguish bare metal, VM, and container isolation and packaging.
 - Match workload requirements to a deployment form and location.
 - Identify buffering, persistence, lifecycle, and recovery concerns.
+:::
+
+:::predict A telemetry collector at a wind farm buffers readings during a three-hour WAN outage. Its service owner proposes moving all processing to the central public cloud because the dashboard is already hosted there. Site logs show that local alarms continued, but a cloud-only prototype missed alarms until connectivity returned. The private cloud team says its cluster is too far away to meet the local response target. The field devices have limited storage, and the current edge host has a persistent disk plus scheduled patch windows. Which deployment decision fits the evidence, and what boundary should remain centralized?
+Keep time-sensitive collection, alarm evaluation, and bounded buffering at the edge, with explicit disk limits and recovery tests. Send summaries and fleet-level reporting to the central service when the WAN returns. The prototype demonstrates that cloud-only placement misses the local response requirement, while the private cluster does not meet the stated latency target. Edge placement does not remove patching or capacity duties, so retain the planned patch window and monitor buffer utilization.
+:::
 
 ## Summary
 - Edge places processing near data and can support local response during connectivity loss.
