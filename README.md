@@ -2,11 +2,11 @@
 
 [OpenCert Academy](https://opencertacademy.org/) offers free, multilingual IT certification courses. Choose an exam, follow its objectives through worked examples, and test yourself with timed practice questions. Each lesson and question links to official documentation. You can study without an account and keep your progress on your device.
 
+[![OpenCert Academy catalog in dark mode with study tools and suggested starting points](docs/screenshots/home.png)](https://opencertacademy.org/en/)
+
 **For offline study**, save a course from its page while online. Your browser keeps the course and your progress on this device. Use the website for current courses. GitHub releases contain older versions.
 
 The catalog covers cloud, virtualization, networking, security, AI, software development and business certifications. Every lesson and every practice question is written from public vendor documentation, mapped to the official exam objectives and linked to its sources. No exam dumps, no recalled questions, no paywall for learning.
-
-![Landing page](docs/screenshots/home.png)
 
 ## Why it exists
 
@@ -29,7 +29,7 @@ Open **https://opencertacademy.org/** in any current browser (Chrome, Edge, Fire
 
 ### Learning dashboard
 
-Open **My courses** or choose **Learning dashboard** on a course page. Set an optional exam date, minutes per study day and a weekly goal. The dashboard starts with 30 minutes and five days a week. It estimates the reading pace needed before the exam, using the remaining lesson times. Allow extra time for labs and practice.
+Open **Dashboard** or choose **Learning dashboard** on a course page. Set an optional exam date, minutes per study day and a weekly goal. The dashboard starts with 30 minutes and five days a week. It estimates the reading pace needed before the exam, using the remaining lesson times. Allow extra time for labs and practice.
 
 Today's plan links to unfinished practice, due questions, lessons and labs. The dashboard shows recent scores, results by domain and objective, and outstanding labs. Preparation averages the share of lessons completed, the share of labs completed where available, and the share of the question bank last answered correctly with confidence. It is a study indicator, not an exam score prediction.
 
@@ -115,12 +115,20 @@ Each English lesson follows one depth standard (`docs/content-depth.md`): a real
 
 - **Practice exams** weighted by the vendor's published domain percentages, with a learning mode (check each answer, read why the others are wrong) and an exam mode (timer, flags, question map). Questions the learner saw recently go to the back of the queue.
 - **One question per screen** with keyboard controls, and answers kept if the tab closes.
-- **Progress tracking**: lessons done, a "pick up where you left off" link, simulation history with domain scores, a progress backup file.
+- **Dashboard** with a study plan, course progress and recent practice results.
 - **Certification paths** by level and role, with adjacent skills.
-- **Course catalog** with live search (`/` shortcut) and vendor filter tabs, light and dark themes, one-click copy on lesson code blocks, mobile layout, and full right-to-left support.
+- **Course search** from the top bar with `Ctrl+K`. Filter the catalog by vendor or language.
+- **Lesson tools** for bookmarking a page, taking notes and copying code. Use the course outline to move between lessons.
 
-![Lesson page](docs/screenshots/lesson.png)
-![Course page](docs/screenshots/course.png)
+### Inside Azure Fundamentals
+
+The [AZ-900 course page](https://opencertacademy.org/en/exams/az-900/) shows your next lesson and weekly study goal. You can also start a practice simulation or save the course for offline study.
+
+![Azure Fundamentals course overview with weekly progress and offline study controls](docs/screenshots/course.png)
+
+The [first lesson](https://opencertacademy.org/en/exams/az-900/lessons/az900-l-1.1/) opens with a furniture retailer weighing a move to the cloud after a holiday outage. The course outline shows where this scenario fits in the cloud concepts module.
+
+![Cloud computing lesson with exam objectives, a migration brief and the course outline](docs/screenshots/lesson.png)
 
 ## How course review works
 
