@@ -1,14 +1,43 @@
 ---
 id: ccsp-l-2.6
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-2.6
 lang: de
-title: "Information Rights Management in der Cloud"
-summary: "Wie IRM Dokumente unabhängig von ihrem Speicherort schützt: Ziele wie dauerhafter Schutz, Bereitstellungs- und Zugriffsmodelle, Rechte wie Anzeigen, Bearbeiten, Drucken und Weiterleiten, Ausstellung und Widerruf von Zertifikaten und Schlüsseln sowie Grenzen von IRM."
+title: Information Rights Management in der Cloud
+summary: 'Wie IRM Dokumente unabhängig von ihrem Speicherort schützt: Ziele wie dauerhafter Schutz, Bereitstellungs- und Zugriffsmodelle, Rechte
+  wie Anzeigen, Bearbeiten, Drucken und Weiterleiten, Ausstellung und Widerruf von Zertifikaten und Schlüsseln sowie Grenzen von IRM.'
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/glossary/term/digital_rights_management
+  title: Digital rights management (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - rights
+- url: https://cloudsecurityalliance.org/research/guidance
+  title: CSA Security Guidance
+  checked: 2026-11-24
+  expect:
+  - security guidance
+- url: https://www.rfc-editor.org/rfc/rfc5280
+  title: RFC 5280, X.509 PKI Certificate and CRL Profile
+  checked: 2026-11-24
+  expect:
+  - certificate
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Luft- und Raumfahrtzulieferer teilt Konstruktionszeichnungen über einen Cloud-Dateifreigabedienst mit 30 Unterauftragnehmern. Die Zugriffskontrolle im Dienst greift, solange die Dateien dort bleiben, doch Unterauftragnehmer laden Zeichnungen auf Laptops herunter, leiten sie per E-Mail weiter und drucken sie aus. Endet die Zusammenarbeit mit einem Unterauftragnehmer, hat der Zulieferer keine Möglichkeit zu verhindern, dass der frühere Partner bereits heruntergeladene Dateien öffnet. Die Cloud-Sicherheitsleitung schlägt Information Rights Management vor.
+:::
 
 ## Was Sie wissen müssen
 
@@ -79,8 +108,17 @@ Als sechs Monate später die Zusammenarbeit mit einem Unterauftragnehmer endet, 
 
 IRM wirkt am besten als eine von mehreren Schichten: Die Klassifizierung bestimmt, welche Dateien es benötigen, DLP überwacht ungeschützte sensible Dateien beim Verlassen, das Repository steuert, wer Dateien überhaupt erhält, und Verträge mit Partnern regeln Umgangspflichten und Auditrechte. Sichtbare Wasserzeichen schrecken vom Abfotografieren ab und helfen bei der Rückverfolgung von Lecks.
 
-## Häufige Fehler
+### Ein heruntergeladener Bericht nach Projektabschluss
 
+Ein Finanzteam gibt einem Auftragnehmer einen geschützten Bericht für einen monatlichen Abgleich frei. Vor der Verteilung prüft die verantwortliche Person die der Projektgruppe zugewiesenen Rechte, die zulässigen Aktionen und den Zeitraum, in dem ein Client offline arbeiten darf. Das Team verwendet ein Testkonto, um eine Kopie herunterzuladen und sie in einem unterstützten Anzeigeprogramm zu öffnen.
+
+Bei Projektabschluss entfernt die Administration das Testkonto aus der Gruppe. Ein verbundener Client fordert erneut eine Autorisierung an, während auf einem getrennten Gerät möglicherweise noch eine nutzbare Lizenz vorliegt. Die prüfende Person dokumentiert die Richtlinie, den Zeitpunkt der letzten Autorisierung und das beobachtete Verhalten auf jedem Gerät. Benötigt das Unternehmen ein kürzeres Zugriffsfenster, muss die verantwortliche Person die Offline-Richtlinie anpassen und vor der Verteilung des nächsten Berichts prüfen. Für eine separat exportierte, ungeschützte Kopie ist ein eigener Umgangs- und Entsorgungsprozess erforderlich.
+
+:::predict Ein Berater verlässt ein Projekt. Das Team entzieht den Ordnerzugriff, aber der Berater hat gestern einen geschützten Bericht heruntergeladen. Was sollte die Administration prüfen?
+Die an diesen Bericht gebundene Rechte-Richtlinie und die Gültigkeit eventuell zwischengespeicherter Nutzungslizenzen prüfen. Die betreffende Berechtigung widerrufen, dokumentieren, wann der Offlinezugriff ablaufen sollte, und eine zuvor heruntergeladene Kopie mit einer autorisierten Testidentität prüfen. Der Entzug des Ordnerzugriffs allein belegt nichts über lokale Kopien.
+:::
+
+:::warning Häufige Fehler
 - **Sich allein auf Repository-Berechtigungen verlassen.** Der Schutz endet beim Download. Nutzen Sie IRM für Dateien, die weitergegeben werden.
 - **Lange Offline-Zeiträume.** Der Widerruf verzögert sich um Wochen. Wägen Sie Offline-Zugriff und Widerrufsgeschwindigkeit ab.
 - **Kein Konzept für Partneridentitäten.** Externe Benutzer können Dateien nicht öffnen und umgehen Kontrollen. Planen Sie Föderation oder Konten.
@@ -92,13 +130,14 @@ IRM wirkt am besten als eine von mehreren Schichten: Die Klassifizierung bestimm
 - **Kein Plan für verlorenen Zugriff.** Verlässt ein Eigentümer das Unternehmen, können geschützte Dateien unlesbar werden. Vergeben Sie Superuser- oder Wiederherstellungsrollen unter strenger Kontrolle.
 
 - **Keine Auswertung der Protokolle.** IRM-Protokolle zeigen Missbrauch nur, wenn sie jemand liest. Alarmieren Sie bei ungewöhnlichen Öffnungen und prüfen Sie Zugriffsberichte mit Projekteigentümern.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - IRM-Ziele erklären: dauerhafter Schutz, Rechte, dynamische Richtlinien, Ablauf und Auditierung.
 - Bereitstellungs- und Zugriffsmodelle beschreiben, einschließlich externer Benutzer und Offline-Zugriff.
 - Die Rolle von Schlüsseln, Zertifikaten sowie Lizenzausstellung und -widerruf kennen.
 - Grenzen von IRM und ergänzende Kontrollen erkennen.
+:::
 
 ## Zusammenfassung
 

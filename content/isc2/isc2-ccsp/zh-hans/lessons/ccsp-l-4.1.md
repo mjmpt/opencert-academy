@@ -1,14 +1,47 @@
 ---
 id: ccsp-l-4.1
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-4.1
 lang: zh-hans
-title: "云应用安全培训与意识"
-summary: "如何为云开发人员构建应用安全意识：云开发基础知识、常见误区，以及 OWASP Top 10、ASVS、API Security Top 10、LLM Top 10 和 SANS Top 25 等常见漏洞清单。"
+title: 云应用安全培训与意识
+summary: 如何为云开发人员构建应用安全意识：云开发基础知识、常见误区，以及 OWASP Top 10、ASVS、API Security Top 10、LLM Top 10 和 SANS Top 25 等常见漏洞清单。
+origin: ai-draft
+sources:
+- url: https://owasp.org/www-project-top-ten/
+  title: OWASP Top 10
+  checked: 2026-11-24
+  expect:
+  - web application security risks
+- url: https://owasp.org/www-project-application-security-verification-standard/
+  title: OWASP Application Security Verification Standard
+  checked: 2026-11-24
+  expect:
+  - asvs
+- url: https://owasp.org/API-Security/
+  title: OWASP API Security Project
+  checked: 2026-11-24
+  expect:
+  - api security
+- url: https://genai.owasp.org/llm-top-10/
+  title: OWASP Top 10 for LLM Applications
+  checked: 2026-11-24
+  expect:
+  - llm
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家金融科技公司的开发团队从本地单体架构迁移到了公有云上的微服务架构。六个月内，安全团队发现了以下问题：存储桶 URL 被硬编码且可公开读取、某个 API 在修改 URL 中的 ID 后会返回其他客户的数据、容器镜像中包含密钥，以及一个新上线的聊天机器人可以被诱骗泄露其系统提示词。CISO 要求云安全经理建立一套应用安全意识计划，真正改变开发人员的工作方式，而不仅仅是每年看一次幻灯片。
+:::
 
 ## 核心知识
 
@@ -87,8 +120,57 @@ def get_account(account_id: str, user=Depends(current_user)):
 
 当管理者为培训留出时间并将安全发现视为代码质量的一部分时，安全意识计划才会奏效。将安全目标纳入团队目标、表扬修复成果、避免对发现的漏洞进行指责，才能让开发人员坦诚上报并积极修复问题。
 
-## 常见误区
+:::predict 这家金融科技发现了公共存储桶、跨客户 API 读取和镜像中的机密信息。CISO 应首先优先关注哪种培训信号，团队又应如何证明行为有所改变？
+优先在 API 工作中检查授权，因为观察到的缺陷会在标识符改变时暴露另一位客户的记录。结合面向不同角色的练习和审查提示，要求审查者确认调用方是否有权访问确切对象；相关检查失败时，让流水线反馈指向该练习。存储桶和镜像问题需要分别提供配置与机密信息处理示例，因为一堂通用课程无法教会这三种习惯。按类别跟踪审查和生产环境中的发现，比较连续几个季度的趋势，并检查修复是否引入回归。只有在团队仍会报告发现，且指标反映实际暴露而非压制报告时，数量下降才有意义。
+:::
 
+```oca-lab
+{
+  "id": "ccsp-appsec-training-v1",
+  "type": "branch",
+  "title": "选择培训措施",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "审查发现，调用方更改 ID 后，API 会返回另一位客户的记录。经理应优先采取哪项培训措施？",
+      "choices": [
+        {
+          "label": "重复播放通用的年度安全幻灯片。",
+          "verdict": "avoid",
+          "outcome": "观察到的 API 行为仍未得到处理。",
+          "explain": "通用意识培训没有演练缺失的授权检查。"
+        },
+        {
+          "label": "练习对象级授权，并添加调用方所有权审查检查项。",
+          "verdict": "best",
+          "outcome": "团队将学习与已观察到的暴露相关的具体控制措施。",
+          "explain": "该发现涉及对每个请求对象的访问。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "流水线标记了类似变更。哪种反馈最有助于学习？",
+      "choices": [
+        {
+          "label": "抑制结果，让迭代能够完成。",
+          "verdict": "avoid",
+          "outcome": "这样有风险的变更可以不经审查继续进行。",
+          "explain": "进度压力并不能解决安全要求。"
+        },
+        {
+          "label": "显示简短说明，并链接到相关的安全 API 示例。",
+          "verdict": "best",
+          "outcome": "开发者会及时获得可执行的指导。",
+          "explain": "即时反馈将发现的问题与当前任务联系起来。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见误区
 - **千篇一律的年度幻灯片。** 这无法改变行为习惯。请采用注重实践、基于角色的培训。
 - **只讲 OWASP Top 10。** API、云配置和 AI 风险都需要专门的培训内容。
 - **假设内部服务是可信的。** 每次调用都需要身份验证和授权。
@@ -97,12 +179,13 @@ def get_account(account_id: str, user=Depends(current_user)):
 - **指责开发人员。** 问题会被掩盖起来。请保持鼓励学习的文化。
 
 - **培训内容一成不变。** 攻击技术和公司的技术栈都在演进。请每年结合近期发现的问题和安全事件更新培训内容。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 识别云开发基础知识与常见误区。
 - 了解 OWASP Top 10、ASVS、API Security Top 10、LLM Top 10 和 SANS/CWE Top 25 的用途。
 - 设计包含安全倡导者和度量指标的高效、基于角色的安全意识计划。
+:::
 
 ## 总结
 

@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A government agency decides to build a private cloud for classified-adjacent workloads that cannot go to public providers, and a regional cloud provider wants to expand into a new country. Both need data center designs that are secure and resilient. The agency's CISO asks the cloud security architect to define requirements for the facility, its location, environmental systems and logical separation of tenants, and to explain when it is better to build, lease colocation space or buy from a provider.
+:::
 
 ## What you need to know
 
@@ -90,8 +90,15 @@ For the regional provider, the same structure becomes part of its compliance pro
 
 Customers of colocation and cloud providers cannot inspect every control. Contracts should grant audit rights or access to third-party reports, define incident and change notifications for facility events, and specify maintenance windows. For the most sensitive workloads, customers may require dedicated cages, their own locks and their own camera coverage within the shared facility.
 
-## Common pitfalls
+### Worked example: facility resilience
 
+A service depends on a small on-premises network room that connects to cloud workloads. Its risk review should include access authorization, environmental monitoring, power, connectivity, and recovery arrangements. A second circuit is useful only if its physical path and provider dependencies are sufficiently independent for the event being considered. UPS capacity should cover the intended transition, and generator or failover procedures need assigned operators and recorded results. Water sensors and temperature alerts are meaningful only when someone receives and acts on them. Facility access records should be reviewed against current staff and contractor assignments. The recovery plan names the services that must return first and the dependencies required to restore them. A tabletop can expose unclear decision authority; a controlled technical exercise can verify that the documented sequence works. Capture findings, owners, and due dates so that resilience claims remain tied to evidence.
+
+:::predict A facility has two cloud connections from different carriers. Both cables use one building entrance. Which failure should the continuity exercise cover?
+Model loss of that entrance, identify which services would lose both routes and test the approved alternate path during a controlled window. Require evidence of physical route diversity before counting the connections as independent. Two carrier contracts cannot resolve a shared conduit failure.
+:::
+
+:::warning Common pitfalls
 - **Choosing a site for cost alone.** Natural hazards and jurisdiction matter. Assess location risks.
 - **Two carriers in the same conduit.** One excavator isolates the site. Require diverse physical paths.
 - **Generators never tested under load.** They fail when needed. Test regularly.
@@ -100,13 +107,14 @@ Customers of colocation and cloud providers cannot inspect every control. Contra
 - **No visitor control.** Contractors and visitors become a risk. Escort and log.
 - **Relying on certificates without checking scope.** A facility certificate may not cover the building or services you use. Read the scope and dates.
 - **No same-day removal of physical access.** Former staff keep badges. Tie physical access to HR leaver processes.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Design logical separation: tenant partitioning, access control, management networks.
 - Choose locations and decide between build, colocation and buy.
 - Specify environmental controls (HVAC, fire, water) and multi-vendor connectivity.
 - Design resilient power, cooling and connectivity, and test them.
+:::
 
 ## Summary
 

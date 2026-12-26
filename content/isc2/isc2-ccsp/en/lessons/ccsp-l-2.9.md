@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A health insurer trains a claims-fraud model on five years of claims data in a cloud ML platform, and fine-tunes a language model on customer service transcripts to help agents. The privacy officer asks whether customer data can be extracted from the models, the security team worries that someone could manipulate training data to make fraud invisible, and auditors want to know how models are validated before use. The cloud security manager must design protections for AI datasets and models.
+:::
 
 ## What you need to know
 
@@ -105,21 +105,29 @@ The failed check reveals a bug that had stopped importing confirmed fraud labels
 
 When models support decisions about people (claims, credit, hiring), regulations may require explanations, human review and records. Keep the link between each decision, the model version, its inputs and the human reviewer, and test regularly for unfair outcomes across groups.
 
-## Common pitfalls
+### Worked example: AI service governance
 
+A department proposes a hosted language model to summarize support tickets. Before approval, the service owner records what data enters the model, whether prompts or outputs are retained, who can access them, and whether the provider uses them for additional purposes. The team evaluates the business task and decides whether a smaller data set can achieve it. Names, account numbers, and secrets should not be sent simply because the interface accepts them. Contract terms, regional handling, deletion behavior, and incident responsibilities need review by the appropriate owners. The service should have a named business owner, a technical contact, and a route for reporting unexpected output or exposure. Evaluation should use representative but approved data, with human review for consequential decisions. Monitoring includes changes to provider terms and model behavior. A pilot is bounded by purpose, users, duration, and measurable exit criteria so that a convenient experiment does not become an unmanaged data path.
+
+:::predict A support team removes names before submitting ticket text to an AI service, but attachments contain customer account numbers. What must change before the pilot?
+Exclude the attachments until the team has inventoried and approved their fields. Test the actual request with synthetic tickets, inspect the resulting logs and check provider retention and access terms. A clean text field gives no assurance about files that travel with it.
+:::
+
+:::warning Common pitfalls
 - **Training on raw personal data by default.** Models can memorize and leak it. Minimize and de-identify first.
 - **No lineage.** Poisoned or wrong data cannot be traced. Version datasets and record lineage.
 - **Models stored without integrity controls.** Tampered models can be deployed. Use signed models in registries.
 - **Public endpoints without rate limits.** Extraction and inference attacks become easy. Limit and monitor queries.
 - **Third-party models trusted blindly.** Supply chain risks follow. Verify sources and scan artifacts.
 - **Validation only for accuracy.** Bias and robustness problems remain. Test broadly.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Protect privacy of AI datasets: minimization, de-identification, purpose limitation.
 - Recognize model privacy threats: membership inference, inversion, extraction, memorization.
 - Protect against poisoning and tampering with lineage, validation, registries and signatures.
 - Apply controls across the AI pipeline and validate and verify models before use.
+:::
 
 ## Summary
 

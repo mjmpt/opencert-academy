@@ -1,14 +1,43 @@
 ---
 id: ccsp-l-4.6
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-4.6
 lang: de
-title: "Cloud-Anwendungsarchitektur: ergänzende Sicherheitskomponenten und Kryptographie"
-summary: "Wie Cloud-Anwendungen durch Architektur geschützt werden: Web Application Firewalls, Database Activity Monitoring, XML- und API-Gateways, Kryptographie in Anwendungen, Sandboxing, Anwendungsvirtualisierung und Orchestrierung sowie Microservices- und Serverless-Muster."
+title: 'Cloud-Anwendungsarchitektur: ergänzende Sicherheitskomponenten und Kryptographie'
+summary: 'Wie Cloud-Anwendungen durch Architektur geschützt werden: Web Application Firewalls, Database Activity Monitoring, XML- und API-Gateways,
+  Kryptographie in Anwendungen, Sandboxing, Anwendungsvirtualisierung und Orchestrierung sowie Microservices- und Serverless-Muster.'
+origin: ai-draft
+sources:
+- url: https://owasp.org/www-project-top-ten/
+  title: OWASP Top 10
+  checked: 2026-11-24
+  expect:
+  - web application security risks
+- url: https://csrc.nist.gov/pubs/sp/800/190/final
+  title: NIST SP 800-190, Application Container Security Guide
+  checked: 2026-11-24
+  expect:
+  - container
+- url: https://cloudsecurityalliance.org/research/guidance
+  title: CSA Security Guidance
+  checked: 2026-11-24
+  expect:
+  - security guidance
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Ticketing-Unternehmen zerlegt seinen Monolithen in einer Public Cloud in Microservices: ein Web-Frontend, eine öffentliche API, Dienste für Veranstaltungen, Bestellungen und Zahlungen, eine Serverless-Funktion zur Erzeugung von PDF-Tickets sowie eine verwaltete Datenbank. Während des Design-Reviews fragt der Architekt, welche Sicherheitskomponenten vor und zwischen diese Bausteine gehören, wo Kryptographie eingesetzt wird und wie Dienste voneinander isoliert werden. Die Cloud-Sicherheitsleitung antwortet mit einer Referenzarchitektur.
+:::
 
 ## Was Sie wissen müssen
 
@@ -93,8 +122,57 @@ Jede zusätzliche Komponente erhöht den Betriebsaufwand und die Zahl möglicher
 
 Prüfen Sie, ob die Komponenten tatsächlich schützen: Führen Sie im Staging WAF-Tests mit bekannten Angriffsmustern durch, bestätigen Sie, dass ein Dienst ohne passende Identität vom Mesh abgewiesen wird, und prüfen Sie, ob DAM-Alarme bei simulierten Massenexporten auslösen. Ungetestete Kontrollen erzeugen trügerische Sicherheit.
 
-## Häufige Fehler
+:::predict Die Universität verlangt Passkeys für Mitarbeitende, doch ein Auftragnehmer hat in einer föderierten SaaS-App weiterhin ein lokales Passwort. Außerdem meldet eine Führungskraft, dass ein ausgeschiedener Mitarbeiter über Nacht aktiv blieb. Welches Problem im Identitätslebenszyklus sollte zuerst behoben werden?
+Schließen Sie zuerst den Zugriffsweg der ausgeschiedenen Person, indem die maßgebliche Statusänderung im HR-System die föderierte Identität deaktiviert und aktive Sitzungen innerhalb der vorgeschriebenen Frist widerruft. Prüfen Sie anschließend, ob die SaaS-Anwendung die Deprovisionierung erhält und ob der lokale Passwortzugang deaktiviert oder kontrolliert ist. Das lokale Konto ist ein Umgehungsweg, aber das bekannte Konto der ausgeschiedenen Person stellt bereits ein aktives Zugriffsrisiko dar. Testen Sie den gesamten Ablauf für Eintritt, Wechsel und Austritt mit einer namentlich benannten Anwendungsverantwortlichen Person. Erfassen Sie Zeitstempel vom Quellereignis bis zur Deaktivierung beim Anbieter und prüfen Sie neben Mitarbeitenden auch externe Identitäten. Unterstützt die App keine automatische Deprovisionierung, weisen Sie einer nachverfolgten manuellen Kontrolle eine kurze Frist und eine verantwortliche Person zu und verlangen Sie Nachweise. Behandeln Sie eine erfolgreiche SSO-Anmeldung nicht als Beleg dafür, dass die Entfernung im Lebenszyklus funktioniert.
+:::
 
+```oca-lab
+{
+  "id": "ccsp-identity-decision-v1",
+  "type": "branch",
+  "title": "Zugriffsentscheidung prüfen",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Das HR-Austrittsdatum eines Auftragnehmers ist verstrichen, doch die föderierte SaaS-Anmeldung funktioniert weiterhin. Was ist zuerst zu tun?",
+      "choices": [
+        {
+          "label": "Quellidentität deaktivieren, Sitzungen widerrufen und die Deprovisionierung in der SaaS-App prüfen.",
+          "verdict": "best",
+          "outcome": "Der bekannte Zugriffsweg der ausgeschiedenen Person ist geschlossen und geprüft.",
+          "explain": "Das maßgebliche Lebenszyklusereignis verwenden und anschließend die Entfernung in nachgelagerten Systemen bestätigen.",
+          "next": "second"
+        },
+        {
+          "label": "Bis zur nächsten vierteljährlichen Zugriffsprüfung warten.",
+          "verdict": "avoid",
+          "outcome": "Das Konto bleibt während der Prüfungslücke aktiv.",
+          "explain": "Regelmäßige Prüfungen ersetzen keine zeitnahe Deprovisionierung."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Die SaaS-App kann die Entfernung nicht automatisieren. Welche Kontrolle sollte die verantwortliche Person einrichten?",
+      "choices": [
+        {
+          "label": "Eine zeitnahe manuelle Deaktivierung mit verantwortlicher Person, Frist und Nachweis nachverfolgen.",
+          "verdict": "best",
+          "outcome": "Die Entfernung ist zugeordnet und überprüfbar.",
+          "explain": "Ein zeitlich begrenztes manuelles Verfahren nutzen und die Integration erneut bewerten."
+        },
+        {
+          "label": "Das Konto aktiv lassen, bis der Anbieter die Funktion ergänzt.",
+          "verdict": "avoid",
+          "outcome": "Für die bekannte Lücke gibt es keine Ausgleichskontrolle.",
+          "explain": "Auch dokumentierte Einschränkungen brauchen eine verantwortliche Person und eine Maßnahme."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Häufige Fehler
 - **Die WAF als Ersatz für sicheren Code betrachten.** Sie senkt das Risiko, aber Angreifer umgehen Regeln. Beheben Sie auch den Code.
 - **Unverschlüsseltes HTTP zwischen internen Diensten.** Angreifer im Netzwerk lesen und verändern den Verkehr. Nutzen Sie Mutual TLS.
 - **Eine einzige Identität für alle Dienste.** Eine Kompromittierung breitet sich aus. Geben Sie jedem Dienst eine eigene Identität und eigene Berechtigungen.
@@ -104,12 +182,13 @@ Prüfen Sie, ob die Komponenten tatsächlich schützen: Führen Sie im Staging W
 
 - **Gateways, die vollständige Request-Bodies protokollieren.** Protokolle füllen sich mit Tokens und personenbezogenen Daten. Protokollieren Sie Metadaten und maskieren Sie sensible Felder.
 - **Kein Verantwortlicher für Sicherheitskomponenten.** WAF-Regeln und Mesh-Richtlinien veralten. Benennen Sie Verantwortliche und überprüfen Sie sie regelmäßig.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Kennen Sie Zweck und Platzierung von WAF, API Gateway, XML Gateway, DAM und Service Mesh.
 - Wenden Sie Kryptographie in Anwendungen an: TLS, Verschlüsselung auf Feldebene, Signierung, Schlüsselverwaltung.
 - Nutzen Sie Sandboxing, Sicherheit bei der Container-Orchestrierung sowie Microservices- und Serverless-Muster.
+:::
 
 ## Zusammenfassung
 

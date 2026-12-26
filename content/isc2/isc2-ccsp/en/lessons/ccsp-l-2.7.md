@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A telecom company keeps call records, customer contracts, support recordings and marketing data in several cloud services. Some records are kept forever "just in case", others are deleted after 30 days although tax law requires seven years, and when litigation started last year, the legal team discovered that support recordings had already been deleted by an automatic rule. The new data governance lead asks the cloud security manager to design retention, deletion, archiving and legal hold properly.
+:::
 
 ## What you need to know
 
@@ -107,8 +107,62 @@ In the next dispute, the recordings are preserved even though the two-year lifec
 
 Privacy laws give people a right to erasure in many cases. Deletion requests must reach all copies within legal deadlines, except where retention is legally required or a legal hold applies. Explain backup handling in the privacy notice (data in backups expires on the backup schedule and is not restored into live systems).
 
-## Common pitfalls
+### Worked example: media disposition
 
+A storage device leaves service after holding regulated records. The asset owner first checks the data classification, retention obligations, and whether the device will be reused, returned, or destroyed. The sanitization method must match the medium and the destination. A routine file deletion does not show that residual data is unrecoverable. For a provider managed device, obtain the contractual sanitization evidence and connect it to the asset record. For an internally controlled device, an authorized operator records the method, device identifier, date, and verification result. If the method cannot be verified, keep the device under controlled custody and escalate for an approved alternative. Reuse requires confidence that the prior information is no longer available to the next authorized user. The record should also show who approved the disposition and where the media went. This creates a traceable decision without exposing the data during disposal.
+
+:::predict An archive reaches its scheduled expiry while a legal hold covers several records. How should the storage team handle the disposal request?
+Suspend disposal for the covered records, confirm the hold scope with counsel and preserve the applicable copies and access history. Separate unrelated records for ordinary retention review. Require recorded release of the hold before the protected material enters the destruction queue.
+:::
+
+```oca-lab
+{
+  "id": "ccsp-2-7-review",
+  "type": "branch",
+  "title": "Review an archive disposal request",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A disposal job includes an archive named in a hold. What should the custodian do first?",
+      "choices": [
+        {
+          "label": "Run the job because the retention date has passed.",
+          "verdict": "avoid",
+          "outcome": "Required evidence could be lost.",
+          "explain": "Expiry alone does not release a hold."
+        },
+        {
+          "label": "Pause disposal for that archive and confirm scope with counsel.",
+          "verdict": "best",
+          "outcome": "The relevant records remain available.",
+          "explain": "The hold can override scheduled disposal for material in scope.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Counsel releases the hold. What evidence is needed before closing the disposal ticket?",
+      "choices": [
+        {
+          "label": "Check other obligations, then retain approval and sanitization evidence for eligible media.",
+          "verdict": "best",
+          "outcome": "The disposal decision is traceable.",
+          "explain": "A released hold removes one restriction. Other retention duties and media handling rules still apply."
+        },
+        {
+          "label": "Mark the device destroyed when the hold is lifted.",
+          "verdict": "avoid",
+          "outcome": "The record would claim an action that has not been verified.",
+          "explain": "A legal release provides no evidence of what happened to the media."
+        }
+      ]
+    }
+  },
+  "prompt": "An archive reaches its scheduled expiry while a legal hold covers several records. How should the storage team handle the disposal request?"
+}
+```
+
+:::warning Common pitfalls
 - **Keeping everything forever.** It increases breach impact and violates privacy rules. Set retention per category.
 - **Deleting before legal minimums.** It can break tax or sector rules. Check obligations with legal.
 - **Forgetting backups and replicas.** Deleted data survives elsewhere. Plan their expiry or crypto-erase.
@@ -117,13 +171,14 @@ Privacy laws give people a right to erasure in many cases. Deletion requests mus
 - **No deletion evidence.** You cannot prove compliance. Log deletion jobs.
 
 - **Legal holds applied by email only.** People forget and systems keep deleting. Apply holds technically in each system.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Write retention policies that balance legal requirements and privacy principles.
 - Choose deletion mechanisms, including lifecycle rules and cryptographic erase, and verify them.
 - Design archives that stay intact, readable and retrievable.
 - Implement legal holds that override normal deletion.
+:::
 
 ## Summary
 

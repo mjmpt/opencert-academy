@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Six months after go-live, a retailer's cloud platform shows signs of decay: 30 percent of VMs are behind on patches, a firewall rule opened "temporarily" for a vendor is still there, two database clusters run with a single node because a failed node was never replaced, and administrators connect to production from personal laptops. Operations are stable on the surface, but the security posture is sliding. The cloud security manager must define how infrastructure is operated and maintained securely.
+:::
 
 ## What you need to know
 
@@ -109,8 +109,12 @@ After three months, patch compliance rises from 70 to 96 percent and the vendor 
 
 Routine operations still need change control: standard changes (pre-approved, low risk, such as scaling a group) proceed quickly; normal changes go through review; emergency changes are reviewed afterward. Link changes to tickets and to IaC commits so investigations can see what changed and when.
 
-## Common pitfalls
+:::predict Evidence check: A maintenance ticket proposes a host image update during a low-traffic window. The affected service has a capacity alert, but its rollback image has not been tested. What should the operations lead require before approval?
 
+Hold approval until the team confirms service capacity, tests the rollback path, and records the change owner and maintenance window. The capacity alert matters because a routine image update can still reduce available headroom. The ticket should identify affected guests, monitoring signals, validation steps, and the person authorized to stop or reverse the change. A successful deployment is measured by service health after the change, not by the command completing.
+:::
+
+:::warning Common pitfalls
 - **Temporary rules that never expire.** They accumulate risk. Give every exception an owner and expiry.
 - **Patching by hand.** It falls behind. Automate and prefer image rebuilds.
 - **Degraded clusters left running.** Redundancy is lost silently. Alert and replace promptly.
@@ -119,14 +123,15 @@ Routine operations still need change control: standard changes (pre-approved, lo
 - **No capacity monitoring.** Outages and hidden abuse go unnoticed. Monitor trends.
 
 - **Ignoring runtime and service deprecations in PaaS.** Platforms stop supporting old versions on fixed dates. Track deprecation notices and plan upgrades.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Control local and remote administrative access securely.
 - Maintain secure network configuration and hardened baselines.
 - Run patch management with prioritization, testing, SLAs and exceptions.
 - Keep clustered and standalone hosts and guests available.
 - Monitor performance and capacity, and use IaC with drift detection.
+:::
 
 ## Summary
 

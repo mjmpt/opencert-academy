@@ -1,14 +1,43 @@
 ---
 id: ccsp-l-1.6
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-1.6
 lang: de
-title: "KI und maschinelles Lernen in der Cloud-Sicherheit"
-summary: "Wie KI und ML in der Cloud-Sicherheit eingesetzt werden: Bedrohungserkennung und -analyse, Validierung von Datenquellen, SOAR-Automatisierung, ethische Bedenken und neue regulatorische Anforderungen, mit dem NIST AI Risk Management Framework als Referenz."
+title: KI und maschinelles Lernen in der Cloud-Sicherheit
+summary: 'Wie KI und ML in der Cloud-Sicherheit eingesetzt werden: Bedrohungserkennung und -analyse, Validierung von Datenquellen, SOAR-Automatisierung,
+  ethische Bedenken und neue regulatorische Anforderungen, mit dem NIST AI Risk Management Framework als Referenz.'
+origin: ai-draft
+sources:
+- url: https://www.nist.gov/itl/ai-risk-management-framework
+  title: NIST AI Risk Management Framework
+  checked: 2026-11-24
+  expect:
+  - ai risk management framework
+- url: https://csrc.nist.gov/glossary/term/security_orchestration_automation_and_response
+  title: SOAR (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - orchestration
+- url: https://genai.owasp.org/llm-top-10/
+  title: OWASP Top 10 for Large Language Model Applications
+  checked: 2026-11-24
+  expect:
+  - llm
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Das Security Operations Center einer Privatkundenbank erhält täglich 40.000 Alarme aus seinen Cloud-Umgebungen. Der Anbieter seiner neuen Cloud-Sicherheitsplattform verspricht „KI, die jeden Angriff automatisch erkennt“. Der CISO ist interessiert, aber vorsichtig: Wie zuverlässig ist die KI, aus welchen Daten lernt sie, darf sie eigenständig Maßnahmen ergreifen und was erwarten Regulierungsbehörden beim Einsatz von KI in Sicherheitsentscheidungen? Der Cloud-Sicherheitsmanager muss empfehlen, wie KI verantwortungsvoll im Sicherheitsbetrieb eingeführt werden kann.
+:::
 
 ## Was Sie wissen müssen
 
@@ -67,8 +96,12 @@ Nach dem Pilotbetrieb bearbeiten Analysten 35 Prozent weniger doppelte Alarme, u
 
 Verfolgen Sie die Kennzahlen, auf die es ankommt: Präzision und Recall bei gekennzeichneten Vorfällen, mittlere Triage-Zeit vorher und nachher, Anzahl automatisierter Aktionen, die von Analysten rückgängig gemacht wurden, sowie Feedback der Analysten zu Zusammenfassungen. Besprechen Sie diese monatlich mit dem Anbieter und behalten Sie sich das Recht vor, Funktionen abzuschalten.
 
-## Häufige Fehler
+:::predict Ein Cloud-Dienst meldet eine erfolgreiche Konfigurationsänderung, doch der Zeitstempel im Prüfprotokoll liegt außerhalb des genehmigten Zeitfensters. Was sollte die Leitung prüfen?
 
+Gleichen Sie das Ereignis mit dem Änderungsantrag, der autorisierten Identität, dem Ressourcenzustand und der Zeitquelle des Dienstes ab. Eine Erfolgsmeldung belegt, dass ein Vorgang abgeschlossen wurde, nicht aber, dass er genehmigt oder korrekt war. Bewahren Sie das Ereignis und zugehörige Unterlagen auf, bitten Sie die für die Änderung verantwortliche Person um Bestätigung und befolgen Sie den Störungsprozess, falls sich die Nachweise nicht in Einklang bringen lassen. Legen Sie für wiederkehrende Kontrollen erwartetes Zeitfenster und Ressourcenbereich fest, damit die Überwachung Abweichungen einheitlich erkennt. Halten Sie Entscheidung und Nachweise zusammen, denn Prüfbarkeit verlangt einen Beleg dafür, wer gehandelt hat, was geändert wurde und wie das Unternehmen das Ergebnis bewertet hat.
+:::
+
+:::warning Häufige Fehler
 - **KI-Ausgaben blind vertrauen.** Modelle machen Fehler. Behalten Sie bei folgenreichen Entscheidungen Menschen im Loop.
 - **Ungeprüfte Datenquellen.** Fehlende oder vergiftete Protokolle führen zu falschen Erkennungen. Überwachen Sie Zustand und Integrität der Quellen.
 - **Automatisierung ohne Rollback.** Eine falsche automatische Sperre kann einen Ausfall verursachen. Gestalten Sie Playbooks umkehrbar.
@@ -77,13 +110,14 @@ Verfolgen Sie die Kennzahlen, auf die es ankommt: Präzision und Recall bei geke
 - **Absicherung der KI-Tools vergessen.** Assistenten mit weitreichendem Zugriff werden zu einem neuen Angriffsweg.
 
 - **Modelle ohne Erlaubnis auf Daten trainieren.** Die Nutzung von Kunden- oder Mitarbeiterdaten für das KI-Training kann gegen Datenschutzregeln verstoßen. Prüfen Sie Zweck und Rechtsgrundlage.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Erklären, wie KI und ML die Bedrohungserkennung und -analyse in der Cloud unterstützen und wo ihre Grenzen liegen.
 - Datenquellen, die von KI genutzt werden, validieren und verifizieren.
 - SOAR mit angemessener menschlicher Aufsicht einsetzen.
 - Ethische Bedenken und regulatorische Erwartungen an KI benennen, einschließlich des NIST AI RMF.
+:::
 
 ## Zusammenfassung
 

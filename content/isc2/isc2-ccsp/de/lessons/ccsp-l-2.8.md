@@ -1,14 +1,43 @@
 ---
 id: ccsp-l-2.8
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-2.8
 lang: de
-title: "Auditierbarkeit, Nachvollziehbarkeit und Rechenschaftspflicht bei Datenereignissen"
-summary: "Wie Sie Datenereignisse in der Cloud nachvollziehbar machen: Festlegen von Ereignisquellen und erforderlichen Attributen, Protokollierung, Speicherung und Analyse von Ereignissen, Schutz der Protokollintegrität, Chain of Custody und Nichtabstreitbarkeit."
+title: Auditierbarkeit, Nachvollziehbarkeit und Rechenschaftspflicht bei Datenereignissen
+summary: 'Wie Sie Datenereignisse in der Cloud nachvollziehbar machen: Festlegen von Ereignisquellen und erforderlichen Attributen, Protokollierung,
+  Speicherung und Analyse von Ereignissen, Schutz der Protokollintegrität, Chain of Custody und Nichtabstreitbarkeit.'
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/92/r1/ipd
+  title: NIST SP 800-92 Rev. 1 (draft), Cybersecurity Log Management Planning Guide
+  checked: 2026-11-24
+  expect:
+  - log management
+- url: https://csrc.nist.gov/glossary/term/chain_of_custody
+  title: Chain of custody (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - chain of custody
+- url: https://csrc.nist.gov/glossary/term/non_repudiation
+  title: Non-repudiation (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - non-repudiation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Eine Vermögensverwaltung erfährt, dass ein ehemaliger Mitarbeiter vor seinem Wechsel zu einem Wettbewerber möglicherweise Kundenportfolios heruntergeladen hat. Die Anwälte des Unternehmens wollen genau wissen, worauf wann, von wo und durch wen zugegriffen wurde, und benötigen Beweismittel, die vor Gericht Bestand haben. Die Cloud-Umgebung verfügt zwar über Protokolle, doch manche Dienste protokollieren nur administrative Änderungen, Datei-Downloads aus der Dokumenten-SaaS werden nicht erfasst, und der Protokollspeicher erlaubt Administratoren das Löschen von Einträgen. Der Cloud-Sicherheitsmanager muss eine Protokollierung entwerfen, die Datenereignisse auditierbar und zurechenbar macht.
+:::
 
 ## Was Sie wissen müssen
 
@@ -94,21 +123,29 @@ Abgerufen: 2026-11-19 durch externe Rechtsberatung (schreibgeschützter Link, pr
 
 Detaillierte Protokolle über Benutzeraktivitäten sind selbst personenbezogene Daten. Legen Sie die Zwecke der Protokollierung fest (Sicherheit, Compliance, Untersuchung), beschränken Sie den Zugriff auf Protokolle, maskieren Sie nicht benötigte Inhalte, setzen Sie Aufbewahrungsfristen nach Zweck und informieren Sie Mitarbeitende in Richtlinien. So bleibt die Überwachung rechtmäßig und verhältnismäßig, während die Rechenschaftspflicht gewahrt bleibt.
 
-## Häufige Fehler
+### Praxisbeispiel: Beweismittel handhaben
 
+Eine Administration meldet ein unerwartetes Zugriffsereignis und bittet das Cloudteam, Protokolle zu sichern. Die reagierende Person bestimmt vor der Erfassung den betroffenen Mandanten, Service, Zeitraum und die Protokollquellen. Zeiteinstellungen sind wichtig, weil Identitäts-, Anwendungs- und Anbieterprotokolle unterschiedliche Uhren verwenden können. Originalexporte sind zu sichern, die erfassende Person ist zu dokumentieren und, sofern der genehmigte Prozess dies unterstützt, sind Integritätsprüfwerte zu berechnen. Die Belege werden an einem geschützten Speicherort mit Zugriffsprotokollierung abgelegt. Analysekopien müssen von gesicherten Originalen unterscheidbar sein. Das Team dokumentiert jede Übertragung und den Zugriffsgrund und befolgt anschließend die Aufbewahrungs- und Sperranweisungen. Eine knappe Zeitleiste kann Ereignisse zusammenführen, muss jedoch Verweise auf die zugrunde liegenden Datensätze enthalten, damit eine andere prüfende Person das Ergebnis nachvollziehen kann. Unbeteiligte Kundeninhalte sind nicht zu erfassen, wenn Metadaten oder ein engerer Zeitraum die Frage beantworten. Diese Schritte unterstützen eine zuverlässige Untersuchung und begrenzen zugleich zusätzliche Offenlegung.
+
+:::predict Eine Prüfung zeigt, dass ein Objekt mit einer gemeinsam genutzten Integrationsidentität heruntergeladen wurde. Welche Belege würden die Zuordnung zu einem bestimmten Auftrag stützen?
+Das Objekt-Ereignis anhand von Anforderungskennungen und synchronisierten Zeitstempeln mit der Identitätssitzung, dem Aufruf des Auftrags und dem Zeitfenster abgleichen. Originaldatensätze sichern und Lücken dokumentieren. Falls mehrere Aufträge dieselbe Sitzung genutzt haben könnten, die Mehrdeutigkeit angeben und für künftige Ausführungen eindeutige Identitäten zuweisen.
+:::
+
+:::warning Häufige Fehler
 - **Nur administrative Protokolle.** Lesevorgänge und Downloads bleiben unbemerkt. Aktivieren Sie die Datenzugriffsprotokollierung für sensible Daten.
 - **Protokolle ohne Identität oder Quelle.** Ereignisse lassen sich keiner Person zuordnen. Erfassen Sie Benutzer, Gerät und IP.
 - **Nicht synchronisierte Uhren.** Zeitachsen werden unzuverlässig. Nutzen Sie synchronisierte Zeit und UTC.
 - **Administratoren können Protokolle löschen.** Beweismittel lassen sich vernichten. Nutzen Sie separate Protokollkonten und Write-Once-Aufbewahrung.
 - **Keine Nachweise der Beweismittelkette.** Beweismittel werden vor Gericht angefochten. Dokumentieren Sie jeden Handhabungsschritt.
 - **Niemand prüft die Protokolle.** Missbrauch bleibt unbemerkt. Alarmieren und prüfen Sie regelmäßig.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Ereignisquellen und die erforderlichen Attribute (Identität, IP, Geolokalisierung, Zeit, Objekt) definieren.
 - Erfassung, Speicherung, Integritätsschutz und Analyse von Protokollen entwerfen.
 - Chain of Custody und Nichtabstreitbarkeit für Datenereignisse erklären.
 - Rechenschaftspflicht mit Datenschutz und Verhältnismäßigkeit in Einklang bringen.
+:::
 
 ## Zusammenfassung
 

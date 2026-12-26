@@ -1,14 +1,44 @@
 ---
 id: ccsp-l-6.3
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-6.3
 lang: de
-title: "Audit-Prozesse und -Methoden für die Cloud"
-summary: "Wie Audits sich an Cloud-Umgebungen anpassen: interne und externe Audit-Kontrollen, Herausforderungen für die Nachweisführung bei Virtualisierung und Cloud, SOC-, SSAE- und ISAE-Berichte samt Geltungsbereichsbeschränkungen, Gap-Analyse, Audit-Planung, ISMS, Richtlinien, Stakeholder und stark regulierte Branchen."
+title: Audit-Prozesse und -Methoden für die Cloud
+summary: 'Wie Audits sich an Cloud-Umgebungen anpassen: interne und externe Audit-Kontrollen, Herausforderungen für die Nachweisführung bei Virtualisierung
+  und Cloud, SOC-, SSAE- und ISAE-Berichte samt Geltungsbereichsbeschränkungen, Gap-Analyse, Audit-Planung, ISMS, Richtlinien, Stakeholder und
+  stark regulierte Branchen.'
+origin: ai-draft
+sources:
+- url: https://www.iso.org/standard/27001
+  title: ISO/IEC 27001
+  checked: 2026-11-24
+  expect:
+  - '27001'
+- url: https://cloudsecurityalliance.org/star
+  title: CSA STAR
+  checked: 2026-11-24
+  expect:
+  - star
+- url: https://www.pcisecuritystandards.org/standards/
+  title: PCI Security Standards
+  checked: 2026-11-24
+  expect:
+  - pci dss
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein börsennotiertes Versicherungsunternehmen betreibt die Schadenbearbeitung in der Cloud. Der externe Abschlussprüfer benötigt Sicherheit über die allgemeinen IT-Kontrollen, die interne Revision plant ein Cloud-Sicherheitsaudit, und eine Aufsichtsbehörde fragt, wie das Unternehmen einen Anbieter prüft, den es nicht vor Ort besuchen kann. Der Cloud Security Manager muss dabei helfen, Audits zu planen, die in der Cloud funktionieren: welche Nachweise verwendet werden, wie Anbieterberichte zu lesen sind und wie Lücken geschlossen werden.
+:::
 
 ## Was Sie wissen müssen
 
@@ -81,22 +111,27 @@ Status: umgesetzt für 2 von 3 SaaS-Diensten -> Lücke G-07, verantwortlich: IAM
 
 Statt eines jährlichen Kraftakts sollten Nachweise fortlaufend fließen: Dashboards zum Kontrollstatus, automatisierte Exporte in einem Nachweis-Repository sowie regelmäßige Selbstbewertungen. Prüfer testen dann Stichproben, statt Screenshots hinterherzulaufen.
 
-## Häufige Fehler
+:::predict Nachweis prüfen: Eine prüfende Person erhält einen Kontrollbericht zur Plattform des Anbieters. Der Kunde verwaltet jedoch Identitätsgenehmigungen und Schlüsselrotation. Der Berichtszeitraum endete vor einer kürzlich erfolgten Dienständerung. Welche Nachweise sollte die prüfende Person anfordern?
 
+Umfang, Zeitraum und Ausnahmen des Berichts sowie ergänzende Kundenkontrollen bestätigen. Anschließend Nachweise zu den Verantwortlichkeiten des Kunden und zur kürzlichen Änderung anfordern. Ein Anbieterbericht belegt weder, dass der Kunde seine eigenen Genehmigungen erteilt hat, noch dass eine spätere Änderung im Geltungsbereich blieb. Die Kontrollverantwortlichen im Modell der geteilten Verantwortung abgleichen und datierte Nachweise für die Lücke nach Ende des Berichtszeitraums prüfen. Dokumentieren, welche Schlussfolgerungen belegt sind und wo zusätzliche Zusicherungen erforderlich sind.
+:::
+
+:::warning Häufige Fehler
 - **Sich auf einen Anbieterbericht verlassen, ohne den Geltungsbereich zu lesen.** Ihre Dienste oder Regionen könnten ausgeschlossen sein.
 - **CUECs ignorieren.** Anbieterkontrollen setzen auf Ihren eigenen Kontrollen auf. Setzen Sie diese um.
 - **Nur Stichtagsnachweise sammeln.** Die Cloud verändert sich ständig. Nutzen Sie Nachweise über einen Zeitraum hinweg.
 - **Den falschen Bericht für den Zweck wählen.** Abschlussprüfer benötigen SOC 1; Sicherheitsprüfungen benötigen SOC 2 oder ISO.
 - **Keine Einbindung von Stakeholdern.** Audits geraten ins Stocken. Binden Sie Verantwortliche frühzeitig ein.
 - **Branchenvorschriften vergessen.** Stark regulierte Branchen stellen spezifische Zusatzanforderungen.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Interne und externe Audits sowie deren Nutzung von Cloud-Nachweisen unterscheiden.
 - Herausforderungen für die Nachweisführung bei Virtualisierung und Cloud erläutern.
 - SOC 1, 2, 3, Type I und II, SSAE, ISAE, Geltungsbereichsbeschränkungen und CUECs kennen.
 - Gap-Analysen durchführen und Audits anhand von ISMS und Richtlinien planen.
 - Anforderungen stark regulierter Branchen wie NERC CIP, HIPAA, HITECH und PCI erkennen.
+:::
 
 ## Zusammenfassung
 

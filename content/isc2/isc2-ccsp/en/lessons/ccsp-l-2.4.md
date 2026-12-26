@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 After an acquisition, a healthcare company inherits 40 cloud accounts, 900 storage buckets, 120 databases and three SaaS file-sharing tenants. Nobody knows where patient data is. The privacy officer must report to the regulator within 90 days which systems hold health information, and the CISO wants to apply controls only where they are needed. The cloud security lead must run data discovery across the estate.
+:::
 
 ## What you need to know
 
@@ -96,8 +96,19 @@ The regulator report lists the 18 databases, 41 buckets and SaaS locations with 
 
 Content scanning large estates costs money and time. Prioritize by risk: scan stores with broad access, external sharing, or no owner first; sample large, low-risk stores; and fully scan stores that contain confirmed sensitive data. Measure false positives and tune patterns, especially for identifiers that look like other numbers.
 
-## Common pitfalls
+### Worked example: narrow a customer data extract
 
+A billing team requests a weekly file to reconcile failed payments. The request names the reconciliation purpose but initially asks for the complete customer profile. The privacy lead compares each requested field with that purpose. A transaction reference, amount, timestamp, and status may support reconciliation. A home address, birth date, and support notes do not help resolve the payment state. Removing them lowers exposure while preserving the task.
+
+The lead then checks the destination. A shared folder with broad departmental access is not suitable merely because it is convenient. The file should go to a restricted location where the billing team has named access, and the transfer should use the organization’s approved protection. If a partner receives the file, the agreement and documented instructions must identify permitted use, onward sharing, deletion, and incident reporting. A technical control cannot repair an unclear purpose or an unauthorized recipient.
+
+Before enabling the recurring export, assign an owner and expiration or review date. The owner confirms that the fields remain necessary when the reconciliation process changes. Access logs and a sample export provide evidence that the actual output matches the approved design. If a new field is added, the team repeats the review instead of assuming the old decision covers it. This joins data minimization, access control, and lifecycle governance in one routine workflow.
+
+:::predict A support export contains customer names, account identifiers, and a free-text field; what should the privacy lead require before the export is shared?
+The lead should classify each field, confirm the recipient and purpose, remove fields that are not needed, and use an approved protected transfer with a defined retention period. The free-text field needs particular review because staff may have entered sensitive details that the schema does not identify. Record the decision and verify that access ends when the business need ends.
+:::
+
+:::warning Common pitfalls
 - **Relying on names and tags only.** Sensitive data hides in "temp" and "export" buckets. Inspect content.
 - **Ignoring semi-structured logs.** Personal data in logs spreads widely. Scan log stores.
 - **One-time discovery.** New data appears daily. Make discovery continuous.
@@ -109,13 +120,14 @@ Content scanning large estates costs money and time. Prioritize by risk: scan st
 - **Discovery tools with broad write access.** A compromised scanner could change or delete data. Give discovery read-only access.
 
 - **Ignoring backups and snapshots.** They hold copies of sensitive data that discovery of live stores misses. Include them in scope or rely on their expiry.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish structured, semi-structured and unstructured data and their discovery approaches.
 - Use metadata, content, label and sampling methods appropriately.
 - Record data location for residency and jurisdiction.
 - Turn discovery findings into classification, protection and remediation.
+:::
 
 ## Summary
 

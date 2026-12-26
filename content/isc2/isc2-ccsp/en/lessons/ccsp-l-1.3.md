@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company's auditor asks four questions about its cloud platform: How are encryption keys protected and who can use them? How do you control administrator and service accounts? When you delete a customer's data on shared cloud storage you do not own, how do you prove it is gone? How do you secure the hypervisors and containers your workloads run on? The security lead knows the platform well but must answer in terms a CCSP auditor expects.
+:::
 
 ## What you need to know
 
@@ -109,22 +109,27 @@ Approved by: security-key-admins (two approvers)
 
 Destroying a key before backups expire would make backups unreadable, which may be intended; destroying it too early before a legal hold is lifted would be a compliance failure. Sanitization through key destruction must therefore be coordinated with retention schedules and legal holds.
 
-## Common pitfalls
+:::predict A customer’s backup retention ends after a legal hold is cleared; what must happen before the tenant key is destroyed?
 
+Confirm that the hold is formally released and that the approved retention schedule has expired for every copy, including snapshots and backups. Then verify the deletion scope, obtain the required dual approval, and record the key destruction action and its evidence. Destroying the key earlier may make required records unavailable. Destroying it while an undeleted copy remains may leave an unclear sanitization claim. Key destruction is an effective cryptographic erase only when encryption covered the relevant data and no usable key copy remains. The provider’s media process and the customer’s logical deletion are separate evidence items, so the offboarding record should identify both.
+:::
+
+:::warning Common pitfalls
 - **Same people control keys and data.** Separation of duties is lost. Split key administration from data administration.
 - **Long-lived service credentials in code.** They leak and are rarely rotated. Use workload identities.
 - **Expecting physical destruction of provider disks.** Use cryptographic erase and rely on provider assurance for media.
 - **Logs kept only on ephemeral instances.** They disappear with the instance. Ship logs off immediately.
 - **Mutable servers patched by hand.** Configuration drift grows. Prefer immutable rebuilds.
 - **Treating the hypervisor as the customer's job in managed services.** It is the provider's; verify through assurance.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain key management options, HSMs and key life cycle in cloud contexts.
 - Distinguish user, privileged and service access and their controls.
 - Apply sanitization methods, especially cryptographic erase, in the cloud.
 - Describe network, virtualization, container, ephemeral and serverless security concepts.
 - Identify common cloud threats and hygiene practices such as baselining and immutable architecture.
+:::
 
 ## Summary
 

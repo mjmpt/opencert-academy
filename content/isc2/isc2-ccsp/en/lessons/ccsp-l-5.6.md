@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A growing fintech has security tools in every cloud account but no one watching them consistently. Alerts go to a shared mailbox, two analysts work office hours, firewall and security group changes are not monitored, and the last vulnerability scan was before a major platform rebuild. The board approves a security operations function. The cloud security manager must design the SOC, its monitoring, incident handling and vulnerability management.
+:::
 
 ## What you need to know
 
@@ -105,8 +105,12 @@ In the first quarter, mean time to detect drops from days to under an hour, and 
 
 Measure mean time to detect, mean time to respond, alert volume and false positive rate per use case, coverage of critical log sources, and vulnerability SLA compliance. Use them to tune rules, add use cases and justify investment.
 
-## Common pitfalls
+:::predict Evidence check: The security operations center sees an alert for an unusual change to a production identity policy. The service remains available, and the change ticket has no owner. How should the alert be triaged?
 
+Treat the unowned policy change as a security event requiring prompt validation, even though availability is normal. Correlate the alert with approved change records, identity audit logs, and the responsible service owner. Preserve relevant records according to the incident process and escalate if authorization cannot be established. The SOC should document its decision, assign an incident owner, and check whether monitoring coverage includes the affected control. Service health alone does not determine security severity.
+:::
+
+:::warning Common pitfalls
 - **Alerts to a shared mailbox.** Nobody owns them. Route to a SOC with triage and escalation.
 - **Tools without tuning.** Noise hides real attacks. Tune and retire useless rules.
 - **Not monitoring the controls themselves.** Disabled logging or opened rules go unnoticed. Alert on control changes.
@@ -115,13 +119,14 @@ Measure mean time to detect, mean time to respond, alert volume and false positi
 - **Ignoring honeytokens.** They are cheap, high-fidelity detectors. Deploy them.
 
 - **MDR scope unclear.** Alerts fall between provider and internal team. Agree responsibilities and actions in writing.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Design a SOC model with people, processes and technology.
 - Monitor security controls (firewalls, IDS, IPS, honeypots, security groups) intelligently.
 - Capture and analyze logs with a SIEM and correlation use cases.
 - Run incident management and vulnerability assessments with clear ownership.
+:::
 
 ## Summary
 

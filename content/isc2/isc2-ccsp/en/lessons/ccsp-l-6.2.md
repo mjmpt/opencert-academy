@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A health and fitness app company stores users' workouts, heart-rate data and payment details in a public cloud and uses an analytics SaaS. It expands from Europe to Brazil and the United States. The privacy officer must answer: which data is regulated, which is only protected by contract, which laws apply in each market, what the cloud provider must do as a processor, and whether the new heart-rate insights feature needs a privacy impact assessment.
+:::
 
 ## What you need to know
 
@@ -109,22 +109,73 @@ Residual risk: low (accepted by DPO, 2026-11-20)
 
 Build privacy into systems from the start: collect less, keep it shorter, pseudonymize early, give users controls, and default to the most privacy-protective settings. These choices are easier than retrofitting after a regulator's inquiry.
 
-## Common pitfalls
+:::predict Evidence check: A product team wants to copy customer support records into a new analytics workspace. The records include contact details and free-text notes, and the proposed workspace has a broader user group. What should the privacy reviewer require?
 
+Require the team to state the purpose, data fields, users, retention period, and transfer path before approving the copy. Remove fields that are not needed, restrict access to the approved analytics group, and define deletion and review dates. Assess whether the new use and location fit the original notice and applicable obligations. If the purpose or safeguards are unclear, pause the transfer and complete the privacy impact review. Security controls support privacy, but they do not supply a valid purpose.
+:::
+
+```oca-lab
+{
+  "id": "ccsp-6-2-privacy-review",
+  "type": "branch",
+  "title": "Review a proposed data use",
+  "start": "purpose",
+  "nodes": {
+    "purpose": {
+      "prompt": "A team proposes copying support records to analytics with a larger user group. What should the reviewer establish first?",
+      "choices": [
+        {
+          "label": "Approve because the source system already stores the records.",
+          "verdict": "avoid",
+          "outcome": "The new use remains unassessed.",
+          "explain": "Existing storage does not authorize broader access or purpose."
+        },
+        {
+          "label": "Purpose, needed fields, users, retention, and transfer path.",
+          "verdict": "best",
+          "outcome": "The proposed processing can be assessed in context.",
+          "explain": "These facts define the use and its exposure.",
+          "next": "safeguards"
+        }
+      ]
+    },
+    "safeguards": {
+      "prompt": "The purpose is approved, but free-text notes are not needed for the analysis. What should happen before transfer?",
+      "choices": [
+        {
+          "label": "Exclude unneeded notes and restrict access to the approved group.",
+          "verdict": "best",
+          "outcome": "The transfer is minimized and access is bounded.",
+          "explain": "Data minimization and access control address distinct risks."
+        },
+        {
+          "label": "Copy all fields and rely on the workspace login.",
+          "verdict": "avoid",
+          "outcome": "Unneeded personal data is exposed.",
+          "explain": "Authentication does not reduce unnecessary collection."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating all private data the same.** Regulated and contractual data have different obligations.
 - **No processing agreements with providers.** Required by law in many places. Sign them.
 - **Ignoring jurisdictional differences.** Consent and breach rules vary. Adapt per market.
 - **Sending full personal data to analytics.** Minimize and pseudonymize first.
 - **Skipping the DPIA for health or profiling features.** Regulators expect it. Assess before launch.
 - **Deletion that does not reach processors.** Rights requests stay incomplete. Propagate deletions.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish contractual and regulated private data.
 - Apply privacy principles and data subject rights.
 - Explain controller, processor and sub-processor duties.
 - Compare country-specific privacy laws and transfer rules.
 - Use ISO/IEC 27018 and PIAs or DPIAs.
+:::
 
 ## Summary
 

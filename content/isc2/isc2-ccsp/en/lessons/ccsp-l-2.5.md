@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An engineering firm has discovered where its sensitive data lives. Now it must decide how to protect each dataset: design drawings for defense clients, employee HR records, financial results before publication, and marketing material. Today every team decides on its own, so a public marketing bucket and a bucket with defense drawings have the same settings. The CISO asks for a classification scheme that people can apply and that cloud controls can enforce automatically.
+:::
 
 ## What you need to know
 
@@ -102,8 +102,59 @@ Within a quarter, all 900 buckets carry tags, and the marketing and defense buck
 
 Classifications change: financial results become public after publication, contracts become less sensitive when they expire, and aggregations can become more sensitive than individual records. Define who may change a classification (the owner), require a record of the change, and review classifications periodically.
 
-## Common pitfalls
+:::predict The incident team finds that a shared cloud folder contains personal records and has no current access owner; what should the privacy owner establish first?
+The owner should establish the data scope, lawful business purpose, accountable service owner, and authorized recipient group, then restrict access while those facts are confirmed. The team should preserve relevant evidence, assess notification and contractual duties, and set a review date. A broad policy statement alone does not resolve who may use this specific dataset.
+:::
 
+```oca-lab
+{
+  "id": "ccsp-2-5-privacy-review",
+  "type": "branch",
+  "title": "Review a shared customer dataset",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "A folder contains customer records, and its business owner left the company. What is the first control decision?",
+      "choices": [
+        {
+          "label": "Identify the data, purpose, and accountable replacement owner, then restrict access pending review.",
+          "verdict": "best",
+          "outcome": "The dataset has a controlled owner and a defined review scope.",
+          "explain": "Classification and accountability guide proportionate handling.",
+          "next": "recipient"
+        },
+        {
+          "label": "Keep the existing broad group because the folder is internal.",
+          "verdict": "avoid",
+          "outcome": "Unneeded access remains without accountable approval.",
+          "explain": "Internal location does not establish a valid need to know."
+        }
+      ]
+    },
+    "recipient": {
+      "prompt": "The replacement owner confirms a partner needs four fields for reconciliation, while the folder has twelve. What should the owner approve?",
+      "choices": [
+        {
+          "label": "Provide only the four needed fields through the approved restricted channel and record deletion terms.",
+          "verdict": "best",
+          "outcome": "The transfer matches purpose and recipient controls.",
+          "explain": "Minimization and handling terms limit downstream exposure."
+        },
+        {
+          "label": "Send all twelve fields to avoid a later request.",
+          "verdict": "avoid",
+          "outcome": "The transfer exposes data outside the confirmed purpose.",
+          "explain": "Convenience does not justify unrelated fields."
+        }
+      ]
+    }
+  }
+}
+```
+
+A practical review also distinguishes policy from evidence. The policy may require access reviews, while the evidence shows whether the review happened for this dataset and whether stale access was removed. The owner should retain an approval record, the recipient list, and a dated review outcome. When a provider supplies a control, the customer still checks that the evidence covers the relevant service and period. If a data use changes, the original approval cannot be treated as permanent authorization. Update the purpose, recipients, and retention decision, then communicate the change to affected teams. This keeps privacy requirements connected to routine cloud operations and makes later audits more direct.
+
+:::warning Common pitfalls
 - **Too many levels.** People cannot tell them apart and choose at random. Keep three to five.
 - **Classification without controls.** Labels change nothing. Tie each level to enforced controls.
 - **IT owning classification.** The business knows the impact. Make data owners accountable.
@@ -114,13 +165,14 @@ Classifications change: financial results become public after publication, contr
 - **Classifying only new data.** Old stores keep unknown data. Combine classification with discovery of existing data.
 
 - **Different schemes per business unit.** Controls cannot be automated across the company. Use one scheme and map local categories to it.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Write a classification policy with levels, criteria, roles and controls.
 - Map data to classifications, owners, locations and controls.
 - Apply labels and tags to resources, documents and fields, and enforce them with policy.
 - Manage reclassification and aggregation effects.
+:::
 
 ## Summary
 

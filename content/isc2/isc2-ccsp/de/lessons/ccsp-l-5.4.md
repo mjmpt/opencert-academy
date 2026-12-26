@@ -1,14 +1,44 @@
 ---
 id: ccsp-l-5.4
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-5.4
 lang: de
-title: "Unterstützung digitaler Forensik in der Cloud"
-summary: "Wie forensische Untersuchungen in Cloud-Umgebungen unterstützt werden: Methoden zur forensischen Datenerfassung, Beweismittelmanagement, Erfassung, Sicherung und Aufbewahrung digitaler Beweismittel, Beweismittelkette (Chain of Custody) sowie Herausforderungen durch Mandantenfähigkeit, Rechtsprechung und Zusammenarbeit mit dem Anbieter."
+title: Unterstützung digitaler Forensik in der Cloud
+summary: 'Wie forensische Untersuchungen in Cloud-Umgebungen unterstützt werden: Methoden zur forensischen Datenerfassung, Beweismittelmanagement,
+  Erfassung, Sicherung und Aufbewahrung digitaler Beweismittel, Beweismittelkette (Chain of Custody) sowie Herausforderungen durch Mandantenfähigkeit,
+  Rechtsprechung und Zusammenarbeit mit dem Anbieter.'
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/86/final
+  title: NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response
+  checked: 2026-11-24
+  expect:
+  - forensic
+- url: https://csrc.nist.gov/glossary/term/chain_of_custody
+  title: Chain of custody (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - chain of custody
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: NIST SP 800-61 Rev. 3, Incident Response Recommendations
+  checked: 2026-11-24
+  expect:
+  - incident response
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein E-Commerce-Unternehmen vermutet, dass ein Angreifer auf eine produktive VM zugegriffen, neue Cloud-Zugangsdaten erstellt und Kundendaten in einen externen Storage-Bucket kopiert hat. Möglicherweise werden Strafverfolgungsbehörden eingeschaltet, und die Rechtsabteilung des Unternehmens benötigt Beweismittel, die vor Gericht Bestand haben. Die VMs skalieren automatisch und werden alle paar Stunden ersetzt, Protokolle einiger Dienste werden nur sieben Tage lang aufbewahrt, und der Anbieter gestattet niemandem den Zugriff auf seine physischen Server. Der Cloud Security Manager muss die forensische Reaktion leiten.
+:::
 
 ## Was Sie wissen müssen
 
@@ -81,8 +111,12 @@ Die Untersuchung rekonstruiert den zeitlichen Ablauf von einer Phishing-E-Mail �
 
 Anbieter kooperieren in der Regel über definierte Kanäle: Support-Fälle, Abuse-Meldungen und Verfahren für Strafverfolgungsbehörden. Sie gewähren Kunden nur selten Zugriff auf Protokolle der gemeinsam genutzten Infrastruktur, können Daten jedoch auf Anfrage sichern. Vereinbaren Sie vorab vertraglich, welche Protokolle und welche Unterstützung in welchem Zeitrahmen verfügbar sind, und testen Sie diesen Prozess in einer Übung.
 
-## Häufige Fehler
+:::predict Nachweis prüfen: Ein Anbieter bestätigt einen Fehler bei einem Speicherdienst, der möglicherweise das Konto eines Kunden betrifft. Der Kunde hat einen genehmigten Antrag auf Beweissicherung gestellt, während das Plattformteam eine routinemäßige Bereinigung vorbereitet. Was sollte die Vorfallleitung zuerst tun?
 
+Mit dem Anbieter und der Rechtskontaktperson abstimmen, damit die relevanten Aufzeichnungen und Snapshots gesichert werden, bevor die routinemäßige Bereinigung beginnt. Die Erfassung auf das genehmigte Konto, den festgelegten Zeitraum und die vorgesehenen Nachweisquellen beschränken. Dokumentieren, wer jede Maßnahme genehmigt hat, wann sie erfolgte, wie die Nachweise übertragen wurden und wo das Original geschützt ist. Ein Hash kann helfen zu zeigen, dass eine erfasste Kopie nicht verändert wurde. Er belegt für sich allein jedoch weder die Vollständigkeit noch die rechtliche Genehmigung der Erfassung.
+:::
+
+:::warning Häufige Fehler
 - **Beenden von Instanzen vor der Erfassung.** Flüchtige Beweismittel gehen verloren. Erst isolieren, dann erfassen, danach entscheiden.
 - **Autoscaling ersetzt kompromittierte Hosts.** Beweismittel werden automatisch vernichtet. Setzen Sie die Skalierung für betroffene Gruppen aus.
 - **Kurze Protokollaufbewahrung.** Der Angriff begann vor dem gespeicherten Zeitraum. Bewahren Sie Audit-Protokolle ausreichend lange auf.
@@ -91,13 +125,14 @@ Anbieter kooperieren in der Regel über definierte Kanäle: Support-Fälle, Abus
 - **Ignorieren der Rechtsprechung.** Der Umgang mit Beweismitteln kann gegen Gesetze verstoßen. Ziehen Sie bei grenzüberschreitenden Daten die Rechtsabteilung hinzu.
 - **Keine forensischen Tools vorbereitet.** Einsatzkräfte verlieren Stunden mit dem Einrichten von Konten und Werkzeugen. Bereiten Sie ein forensisches Konto, Rollen und Tools vorab vor und testen Sie diese in Übungen.
 - **Analysten arbeiten an Originalbeweismitteln.** Änderungen lassen sich nicht rückgängig machen. Arbeiten Sie ausschließlich mit geprüften Kopien.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Den forensischen Prozess anwenden: Erfassung, Untersuchung, Analyse und Berichterstattung.
 - Herausforderungen der Cloud-Forensik erläutern: Mandantenfähigkeit, Flüchtigkeit, Rechtsprechung und Abhängigkeit vom Anbieter.
 - Geeignete Erfassungsmethoden für Datenträger, Arbeitsspeicher, Container, Protokolle und SaaS wählen.
 - Integrität der Beweismittel und Beweismittelkette wahren sowie forensische Bereitschaft vorab planen.
+:::
 
 ## Zusammenfassung
 

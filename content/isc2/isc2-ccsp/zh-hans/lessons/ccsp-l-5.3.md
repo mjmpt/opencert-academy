@@ -1,14 +1,42 @@
 ---
 id: ccsp-l-5.3
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-5.3
 lang: zh-hans
-title: "实施运维控制措施与标准"
-summary: "运维标准如何应用于云运维：ITIL 与 ISO/IEC 20000-1 服务管理流程（变更、事件、问题、发布、配置、服务级别、可用性、容量、连续性与信息安全管理），以及 NIST、ISO、COBIT、COSO、CIS Controls 和 HIPAA 等框架。"
+title: 实施运维控制措施与标准
+summary: 运维标准如何应用于云运维：ITIL 与 ISO/IEC 20000-1 服务管理流程（变更、事件、问题、发布、配置、服务级别、可用性、容量、连续性与信息安全管理），以及 NIST、ISO、COBIT、COSO、CIS Controls 和 HIPAA 等框架。
+origin: ai-draft
+sources:
+- url: https://www.iso.org/standard/70636.html
+  title: ISO/IEC 20000-1 Service management
+  checked: 2026-11-24
+  expect:
+  - 20000-1
+- url: https://www.cisecurity.org/controls
+  title: CIS Critical Security Controls
+  checked: 2026-11-24
+  expect:
+  - cis controls
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/final
+  title: NIST SP 800-53 Rev. 5
+  checked: 2026-11-24
+  expect:
+  - security and privacy controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家托管服务提供商为 40 家客户运营云平台。客户要求证明其运维成熟度：如何控制变更、如何处置事件与问题、如何衡量服务级别，以及遵循了哪些框架。部分医疗行业客户询问 HIPAA 相关情况；一家上市公司客户则询问与财务报告相关的控制措施。该服务提供商的安全经理必须证明其运维遵循公认的标准。
+:::
 
 ## 核心知识
 
@@ -83,8 +111,58 @@ HIPAA: 164.312(a)(1) 访问控制, 164.312(d) 身份认证
 
 客户通过实际结果评判运维水平：变更成功率、平均恢复时间、重复发生事件数、SLA 达成率以及审计发现项。应持续跟踪并共享这些指标，并通过持续改进不断提升。
 
-## 常见误区
+:::predict 证据检查：一家托管服务提供商报告了较高的可用性，但其变更成功率已经下降，同一事件也再次发生了两次。安全经理应索取哪些运营证据？
 
+索取相互关联的变更记录、事件时间线、问题复盘，以及重复故障的纠正措施状态。仅看可用性可能掩盖危险的运营偏移，因为用户尚未经历长时间中断。提供商应说明变更是否获批、配置记录是否与已部署资源一致，以及根因分析是否促成了经验证的改进。应将证据映射到相关的服务管理和安全控制，而不是为每个框架分别编造缺乏依据的说法。请提供商在下一个维护窗口演示一项已纠正的变更，并将事件发生率与上一个维护窗口进行比较。
+:::
+
+```oca-lab
+{
+  "id": "ccsp-5-3-service-evidence",
+  "type": "branch",
+  "title": "审查服务证据",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "客户询问提供商的运营控制是否覆盖了重复发生的变更故障。首先审查什么？",
+      "choices": [
+        {
+          "label": "追查变更、事件、问题记录和映射后的控制证据。",
+          "verdict": "best",
+          "outcome": "审查将故障与可追责的流程联系起来。",
+          "explain": "关联记录显示审批、影响、复发情况和纠正措施。",
+          "next": "improve"
+        },
+        {
+          "label": "只把框架名称发给客户，不提供记录。",
+          "verdict": "avoid",
+          "outcome": "客户无法验证控制是否实际运行。",
+          "explain": "框架标签不能证明此次事件得到了妥善处理。"
+        }
+      ]
+    },
+    "improve": {
+      "prompt": "问题复盘中有一项更新变更检查表的行动。怎样才能弥补证据缺口？",
+      "choices": [
+        {
+          "label": "检查表发布后就将行动标记为完成。",
+          "verdict": "avoid",
+          "outcome": "这项行动可能并未改变运营方式。",
+          "explain": "仅仅发布并不能证明已采用或有效。"
+        },
+        {
+          "label": "指定负责人，并在后续变更中验证使用情况和结果。",
+          "verdict": "best",
+          "outcome": "改进工作有负责人跟进。",
+          "explain": "后续抽样可以显示复发风险是否降低。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见误区
 - **安全脱离于变更流程之外。** 高风险变更会趁虚而入。必须在变更管理中纳入安全评审。
 - **关闭事件后不做问题管理。** 同样的故障会反复发生。必须追查根本原因。
 - **CMDB 陈旧过时。** 会遗漏漏洞和依赖关系。应实现自动填充。
@@ -94,13 +172,14 @@ HIPAA: 164.312(a)(1) 访问控制, 164.312(d) 身份认证
 
 - **仅按服务影响划分严重程度。** 静默的数据窃取看似影响不大。必须在严重程度定义中纳入安全影响。
 - **毫无依据地采用多个框架。** 精力会被耗费在无关的证据上。应依据合规义务和受众选择框架。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 阐释 ITIL 与 ISO/IEC 20000-1 流程及其与安全的关联。
 - 识别 NIST、ISO、COBIT、COSO、CIS Controls 和 HIPAA 各自解决的问题。
 - 将安全融入各项服务管理流程。
 - 将控制措施映射到多个框架以高效满足合规要求。
+:::
 
 ## 总结
 

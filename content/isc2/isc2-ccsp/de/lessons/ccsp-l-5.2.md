@@ -1,14 +1,44 @@
 ---
 id: ccsp-l-5.2
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-5.2
 lang: de
-title: "Cloud-Infrastruktur betreiben und warten"
-summary: "Wie Sie Cloud-Infrastruktur im Alltag sicher betreiben: Zugriffskontrollen für lokalen und Fernzugriff, sichere Netzwerkkonfiguration, OS-Härtung und Baselines, Patch-Management, Verfügbarkeit geclusterter und eigenständiger Hosts, Verfügbarkeit des Gastbetriebssystems, Leistungs- und Kapazitätsüberwachung sowie Infrastructure as Code."
+title: Cloud-Infrastruktur betreiben und warten
+summary: 'Wie Sie Cloud-Infrastruktur im Alltag sicher betreiben: Zugriffskontrollen für lokalen und Fernzugriff, sichere Netzwerkkonfiguration,
+  OS-Härtung und Baselines, Patch-Management, Verfügbarkeit geclusterter und eigenständiger Hosts, Verfügbarkeit des Gastbetriebssystems, Leistungs-
+  und Kapazitätsüberwachung sowie Infrastructure as Code.'
+origin: ai-draft
+sources:
+- url: https://www.cisecurity.org/controls
+  title: CIS Critical Security Controls
+  checked: 2026-11-24
+  expect:
+  - cis controls
+- url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  title: NIST SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning
+  checked: 2026-11-24
+  expect:
+  - patch management
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/final
+  title: NIST SP 800-53 Rev. 5
+  checked: 2026-11-24
+  expect:
+  - security and privacy controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Sechs Monate nach dem Produktivstart zeigt die Cloud-Plattform eines Einzelhändlers Verschleißerscheinungen: 30 Prozent der VMs hängen bei Patches hinterher, eine „vorübergehend“ für einen Lieferanten geöffnete Firewall-Regel ist noch immer aktiv, zwei Datenbank-Cluster laufen mit nur einem Knoten, weil ein ausgefallener Knoten nie ersetzt wurde, und Administratoren verbinden sich von privaten Laptops mit der Produktion. Oberflächlich läuft der Betrieb stabil, doch die Sicherheitslage verschlechtert sich. Der Cloud-Sicherheitsmanager muss festlegen, wie die Infrastruktur sicher betrieben und gewartet wird.
+:::
 
 ## Was Sie wissen müssen
 
@@ -89,8 +119,12 @@ Nach drei Monaten steigt die Patch-Konformität von 70 auf 96 Prozent, und die L
 
 Auch Routinearbeiten brauchen Änderungskontrolle: Standardänderungen (vorab genehmigt, geringes Risiko, etwa Skalierung einer Gruppe) laufen zügig durch; normale Änderungen durchlaufen eine Prüfung; Notfalländerungen werden nachträglich geprüft. Verknüpfen Sie Änderungen mit Tickets und IaC-Commits, damit Untersuchungen nachvollziehen können, was wann geändert wurde.
 
-## Häufige Fehler
+:::predict Nachweis prüfen: In einem Wartungsticket wird vorgeschlagen, das Host-Image während eines Zeitfensters mit geringem Datenverkehr zu aktualisieren. Für den betroffenen Dienst gibt es eine Kapazitätswarnung, doch das Rücksetzungsimage wurde nicht getestet. Was sollte die Betriebsleitung vor der Genehmigung verlangen?
 
+Die Genehmigung zurückstellen, bis das Team die Dienstkapazität bestätigt, den Rücksetzungsweg testet und die für die Änderung verantwortliche Person sowie das Wartungsfenster dokumentiert hat. Die Kapazitätswarnung ist wichtig, weil auch eine routinemäßige Image-Aktualisierung die verfügbaren Reserven verringern kann. Im Ticket sollten die betroffenen virtuellen Maschinen, Überwachungssignale, Validierungsschritte und die Person genannt sein, die zum Anhalten oder Rückgängigmachen der Änderung befugt ist. Eine erfolgreiche Bereitstellung wird am Zustand des Dienstes nach der Änderung gemessen, nicht daran, ob der Befehl ausgeführt wurde.
+:::
+
+:::warning Häufige Fehler
 - **Vorübergehende Regeln, die nie ablaufen.** Sie häufen Risiko an. Geben Sie jeder Ausnahme einen Verantwortlichen und ein Ablaufdatum.
 - **Von Hand patchen.** Es fällt zurück. Automatisieren Sie und bevorzugen Sie Image-Neubauten.
 - **Degradierte Cluster weiterlaufen lassen.** Redundanz geht unbemerkt verloren. Alarmieren und zeitnah ersetzen.
@@ -99,14 +133,15 @@ Auch Routinearbeiten brauchen Änderungskontrolle: Standardänderungen (vorab ge
 - **Keine Kapazitätsüberwachung.** Ausfälle und verdeckter Missbrauch bleiben unbemerkt. Überwachen Sie Trends.
 
 - **Abkündigungen von Laufzeiten und Diensten in PaaS ignorieren.** Plattformen beenden die Unterstützung alter Versionen zu festen Terminen. Verfolgen Sie Abkündigungshinweise und planen Sie Upgrades.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Kontrollieren Sie lokalen und administrativen Fernzugriff sicher.
 - Pflegen Sie sichere Netzwerkkonfiguration und gehärtete Baselines.
 - Betreiben Sie Patch-Management mit Priorisierung, Tests, SLAs und Ausnahmen.
 - Halten Sie geclusterte und eigenständige Hosts sowie Gäste verfügbar.
 - Überwachen Sie Leistung und Kapazität und nutzen Sie IaC mit Drift-Erkennung.
+:::
 
 ## Zusammenfassung
 

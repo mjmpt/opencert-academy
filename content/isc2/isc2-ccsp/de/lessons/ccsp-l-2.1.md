@@ -1,14 +1,43 @@
 ---
 id: ccsp-l-2.1
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-2.1
 lang: de
-title: "Cloud-Datenkonzepte: Lebenszyklus, Dispersion und Datenflüsse"
-summary: "Wie sich Daten in der Cloud verhalten: die Phasen des Datenlebenszyklus, Datendispersion über Speicherknoten und Standorte hinweg sowie die Kartierung von Datenflüssen zwischen Diensten, Regionen und Parteien als Grundlage für den Schutz."
+title: 'Cloud-Datenkonzepte: Lebenszyklus, Dispersion und Datenflüsse'
+summary: 'Wie sich Daten in der Cloud verhalten: die Phasen des Datenlebenszyklus, Datendispersion über Speicherknoten und Standorte hinweg sowie
+  die Kartierung von Datenflüssen zwischen Diensten, Regionen und Parteien als Grundlage für den Schutz.'
+origin: ai-draft
+sources:
+- url: https://cloudsecurityalliance.org/research/guidance
+  title: CSA Security Guidance
+  checked: 2026-11-24
+  expect:
+  - security guidance
+- url: https://csrc.nist.gov/pubs/sp/800/144/final
+  title: NIST SP 800-144, Guidelines on Security and Privacy in Public Cloud Computing
+  checked: 2026-11-24
+  expect:
+  - privacy
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/final
+  title: NIST SP 800-53 Rev. 5
+  checked: 2026-11-24
+  expect:
+  - security and privacy controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Marketing-Technologieunternehmen speichert Kundenprofile für europäische Einzelhändler. Eine Datenschutzaufsichtsbehörde fragt einen seiner Kunden, wo die Daten eines bestimmten Käufers gespeichert sind, welche Systeme sie verarbeiten und welche anderen Unternehmen sie erhalten. Den Architekten des Unternehmens fällt die Antwort schwerer als erwartet: Profildaten liegen in einer Datenbank, Kopien befinden sich in einem Data Lake, sind in einem CDN zwischengespeichert, über Zonen repliziert, werden an einen E-Mail-Anbieter und an einen Analysepartner gesendet und in Backups in einer anderen Region aufbewahrt. Die Cloud-Sicherheitsleitung muss die Daten sauber kartieren.
+:::
 
 ## Was Sie wissen müssen
 
@@ -88,8 +117,58 @@ Die Leitung kann die Anfrage der Aufsichtsbehörde nun innerhalb eines Tages mit
 
 Datenkarten veralten, sobald Entwickler neue Funktionen hinzufügen. Verknüpfen Sie Aktualisierungen mit dem Change Management: Jeder neue Datenspeicher, Export oder jede Drittanbieter-Integration erfordert vor der Freigabe eine Aktualisierung des Datenflusses. Automatisierte Discovery-Tools können personenbezogene Daten in unerwarteten Speichern finden und das Team alarmieren.
 
-## Häufige Fehler
+:::predict Die Datenübersicht zeigt E-Mail-Adressen in Anwendungsprotokollen und zwischengespeicherte authentifizierte Profilantworten im CDN. Welche Korrektur sollte zuerst erfolgen?
 
+Beenden Sie die unbeabsichtigten Offenlegungswege: Ändern Sie die Protokollierung so, dass direkte Kennungen maskiert werden, und verhindern Sie, dass das CDN authentifizierte Profilendpunkte zwischenspeichert. Prüfen Sie anschließend Zugriffs- und Cache-Nachweise, um betroffenen Zeitraum und Datensätze zu bestimmen, und ergänzen Sie die Datenübersicht um tatsächliche Kopien und Empfänger. Der Datenbankstandort allein beantwortet die Frage nach der Zuständigkeit nicht vollständig. Protokolle, Caches, Sicherungen, Analyseexporte und Auftragsverarbeiter gehören ebenfalls in die Übersicht. Weisen Sie jedem davon eine verantwortliche Person und eine Aufbewahrungsfrist zu. Verlangen Sie eine Prüfung des Datenflusses, wenn sich ein Dienst oder Ziel ändert. So lassen sich künftige Betroffenenanfragen und die Eingrenzung von Störungen anhand gepflegter Nachweise beantworten. Die Bestandsaufnahme sollte auch die für jedes Abbild zuständige Systemverantwortung benennen. Prüfen Sie beim CDN das Verhalten bei Cache-Leerung und Ablauf, statt anzunehmen, eine Konfigurationsänderung entferne Inhalte sofort. Bei Protokollen ist zu bestätigen, dass die Maskierung greift, bevor Datensätze Analysewerkzeuge erreichen. Bewahren Sie Nachweise dieser Prüfungen zusammen mit der Datenübersicht auf, damit das Reaktionsteam angeben kann, was korrigiert wurde und welcher Zeitraum noch geprüft werden muss.
+:::
+
+```oca-lab
+{
+  "id": "ccsp-211-branch",
+  "type": "branch",
+  "title": "Lücke in der Datenübersicht schließen",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Eine Anfrage einer betroffenen Person geht ein, doch in der Profilübersicht fehlen Protokolle und CDN-Caches. Was sollte die Leitung tun?",
+      "choices": [
+        {
+          "label": "Erfassen Sie Kopien, Datenflüsse, Standorte, Empfänger und Aufbewahrung.",
+          "verdict": "best",
+          "outcome": "Die Übersicht kann nun eine vollständige Antwort und Eingrenzung unterstützen.",
+          "explain": "Eine Sicht, die nur die Datenbank umfasst, übersieht verteilte Kopien und Auftragsverarbeiter.",
+          "next": "second"
+        },
+        {
+          "label": "Beantworten Sie die Anfrage nur anhand des primären Datenbankeintrags.",
+          "verdict": "avoid",
+          "outcome": "In der Antwort könnten weitere Kopien personenbezogener Daten fehlen.",
+          "explain": "Caches, Protokolle, Sicherungen und Exporte gehören zum Datenfluss."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Im nächsten Monat kommt ein neuer Analysepartner hinzu. Wann sollte die Übersicht aktualisiert werden?",
+      "choices": [
+        {
+          "label": "Dokumentieren Sie vor der Freigabe Zweck, Felder, Region, Schutzmaßnahmen und Aufbewahrung.",
+          "verdict": "best",
+          "outcome": "Die Änderung hat eine verantwortliche Person und einen nachvollziehbaren Datenfluss.",
+          "explain": "Änderungsmanagement hält Datenübersichten aktuell."
+        },
+        {
+          "label": "Nach der ersten jährlichen Prüfung.",
+          "verdict": "avoid",
+          "outcome": "In der Zwischenzeit wäre die Übersicht veraltet.",
+          "explain": "Neue Ziele müssen vor Beginn des Datenflusses geprüft werden."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Häufige Fehler
 - **Nur primäre Datenbanken kartieren.** Kopien in Caches, Protokollen, Backups und Analysen werden übersehen.
 - **Dispersion und Replikation ignorieren.** Daten befinden sich möglicherweise an mehr Orten und in mehr Regionen als erwartet.
 - **Keine Vertrauensgrenzen.** Kontrollen fehlen genau dort, wo Daten Ihre Kontrolle verlassen.
@@ -98,13 +177,14 @@ Datenkarten veralten, sobald Entwickler neue Funktionen hinzufügen. Verknüpfen
 - **Annehmen, Löschen sei einfach.** Jede Kopie und jedes Fragment muss abgedeckt sein.
 
 - **Karten, die nur beim Sicherheitsteam liegen.** Entwickler wissen nicht, dass sie existieren, und aktualisieren sie nicht. Machen Sie Data Owner für ihre Einträge verantwortlich.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Die Phasen des Datenlebenszyklus auf Cloud-Daten anwenden.
 - Datendispersion und ihre Auswirkungen auf Standort, Haltbarkeit und Löschung erklären.
 - Datenflüsse, Vertrauensgrenzen und beteiligte Parteien kartieren.
 - Datenkarten für Compliance, Vorfallsreaktion und Aufbewahrung nutzen.
+:::
 
 ## Zusammenfassung
 

@@ -1,14 +1,43 @@
 ---
 id: ccsp-l-5.1
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-5.1
 lang: de
-title: "Physische und logische Cloud-Infrastruktur aufbauen"
-summary: "Wie Sie Cloud-Infrastruktur sicher aufbauen: hardwarespezifische Sicherheit wie TPMs und HSMs, Installation und Konfiguration von Verwaltungswerkzeugen, Härtung virtueller Hardware und des Gastbetriebssystems sowie sichere Netzwerk- und Speicherkonfiguration von Anfang an."
+title: Physische und logische Cloud-Infrastruktur aufbauen
+summary: 'Wie Sie Cloud-Infrastruktur sicher aufbauen: hardwarespezifische Sicherheit wie TPMs und HSMs, Installation und Konfiguration von Verwaltungswerkzeugen,
+  Härtung virtueller Hardware und des Gastbetriebssystems sowie sichere Netzwerk- und Speicherkonfiguration von Anfang an.'
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/125/final
+  title: NIST SP 800-125, Guide to Security for Full Virtualization Technologies
+  checked: 2026-11-24
+  expect:
+  - virtualization
+- url: https://csrc.nist.gov/pubs/fips/140-3/final
+  title: FIPS 140-3
+  checked: 2026-11-24
+  expect:
+  - cryptographic module
+- url: https://www.cisecurity.org/controls
+  title: CIS Critical Security Controls
+  checked: 2026-11-24
+  expect:
+  - cis controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Eine nationale Bank baut eine Private Cloud für das Kernbankgeschäft auf und bringt zugleich neue Workloads in eine Public Cloud. Das Infrastrukturteam muss Server einbauen, die Virtualisierungsplattform installieren, Verwaltungswerkzeuge einrichten und erste VM-Images erstellen, während das Public-Cloud-Team Landing Zones aufbaut. Der CISO möchte Sicherheit vom ersten Server und ersten Konto an eingebaut sehen, nicht erst nach dem Produktivstart. Der Cloud-Sicherheitsarchitekt verfasst die Aufbaustandards.
+:::
 
 ## Was Sie wissen müssen
 
@@ -79,8 +108,11 @@ Prüfen Sie den Aufbau vor dem Produktivgang: Scannen Sie auf fehlende Patches u
 
 Halten Sie die Aufbaudokumentation aktuell: Hardware-Inventar mit Firmware-Versionen, Netzpläne, Image-Versionen und Baselines. Dies beschleunigt Vorfallsreaktion und Audits.
 
-## Häufige Fehler
+:::predict Ein neues Konto verfügt über SSO- und Verschlüsselungsrichtlinien, doch seine Auditprotokolle bleiben im selben Konto gespeichert und Verwaltungsschnittstellen sind aus Mandantennetzen erreichbar. Kann die Landing Zone die Bauprüfung bestehen?
+Nein. Die Leitplanken decken sinnvolle Kontrollen ab, doch die Nachweise zeigen zwei grundlegende Lücken. Protokolle neben den Workloads können von denselben Kontoadministratoren geändert oder gelöscht werden. Die Erreichbarkeit aus Mandantennetzen setzt die Verwaltungsebene Systemen aus, die keine Infrastruktur verwalten sollten. Leiten Sie Auditereignisse an ein separat kontrolliertes zentrales Konto weiter und prüfen Sie Eingang und Aufbewahrung. Beschränken Sie Verwaltungsschnittstellen auf das isolierte Verwaltungsnetz und testen Sie vor dem Produktivbetrieb ihre Erreichbarkeit aus Mandantennetzen. Dokumentieren Sie außerdem die Prüfergebnisse, die Version der Ausgangskonfiguration und alle genehmigten Abweichungen. Eine Checkliste ist allein kein Nachweis: Für jede Kontrolle braucht es eine beobachtbare Konfiguration oder ein Testergebnis. Nehmen Sie das Konto erst dann in den Produktivbetrieb, wenn die Lücken behoben sind oder eine befugte Risikoentscheidung eine begründete Ausnahme dokumentiert.
+:::
 
+:::warning Häufige Fehler
 - **Standardzugangsdaten auf Verwaltungsschnittstellen.** Angreifer finden sie. Ändern oder deaktivieren Sie alle Standardkonten.
 - **Verwaltungsnetze aus Mandantennetzen erreichbar.** Kompromittierungen greifen auf die Steuerungsebene über. Isolieren Sie sie.
 - **Unsignierte oder veraltete Images.** VMs starten verwundbar. Bauen, scannen, signieren und erneuern Sie regelmäßig.
@@ -91,13 +123,14 @@ Halten Sie die Aufbaudokumentation aktuell: Hardware-Inventar mit Firmware-Versi
 - **Dieselben Konten bauen und betreiben Infrastruktur.** Ein kompromittiertes Betriebskonto kann Leitplanken ändern. Trennen Sie Aufbau- und Betriebsidentitäten sowie Pipelines.
 - **Baselines nie aktualisiert.** Neue Versionen bringen neue Einstellungen. Überprüfen Sie Baselines mit jedem größeren Release.
 - **Hardware ohne Prüfung angenommen.** Manipulierte oder gefälschte Geräte gelangen ins Rechenzentrum. Prüfen Sie bei Lieferung.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Nutzen Sie Hardware-Sicherheitsfunktionen: TPM, Secure und Measured Boot, HSMs, Firmware-Sicherheit.
 - Installieren und konfigurieren Sie Verwaltungswerkzeuge sicher.
 - Härten Sie virtuelle Hardware und Gastbetriebssysteme mit Baselines und Golden Images.
 - Bauen Sie sichere Netzwerke, Speicher und Public-Cloud-Landing-Zones von Beginn an auf.
+:::
 
 ## Zusammenfassung
 

@@ -1,14 +1,48 @@
 ---
 id: ccsp-l-4.5
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-4.5
 lang: de
-title: "Einsatz geprüfter sicherer Software: APIs, Lieferkette und Software von Drittanbietern"
-summary: "Wie Sie vertrauenswürdige Software in der Cloud einsetzen: Absicherung von APIs, Lieferkettenmanagement mit Lieferantenbewertung, Integritäts-, Authentizitäts- und Lizenzprüfungen, SBOMs sowie Verwaltung von Drittanbieter- und Open-Source-Software."
+title: 'Einsatz geprüfter sicherer Software: APIs, Lieferkette und Software von Drittanbietern'
+summary: 'Wie Sie vertrauenswürdige Software in der Cloud einsetzen: Absicherung von APIs, Lieferkettenmanagement mit Lieferantenbewertung, Integritäts-,
+  Authentizitäts- und Lizenzprüfungen, SBOMs sowie Verwaltung von Drittanbieter- und Open-Source-Software.'
+origin: ai-draft
+sources:
+- url: https://owasp.org/API-Security/
+  title: OWASP API Security Project
+  checked: 2026-11-24
+  expect:
+  - api security
+- url: https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final
+  title: NIST SP 800-161 Rev. 1, Cybersecurity Supply Chain Risk Management
+  checked: 2026-11-24
+  expect:
+  - supply chain
+- url: https://www.cisa.gov/sbom
+  title: CISA Software Bill of Materials
+  checked: 2026-11-24
+  expect:
+  - software bill of materials
+- url: https://www.rfc-editor.org/rfc/rfc6749
+  title: RFC 6749, The OAuth 2.0 Authorization Framework
+  checked: 2026-11-24
+  expect:
+  - oauth
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Logistik-SaaS-Unternehmen bindet 200 Kundensysteme über APIs an, läuft auf Containern aus öffentlichen Basis-Images, nutzt 1.400 Open-Source-Pakete und verbindet mehrere SaaS-Drittanbieter-Tools (Monitoring, E-Mail, Zahlungen) mit seiner Produktionsumgebung. Ein Lieferkettenangriff auf ein verbreitetes Build-Tool sowie ein durchgesickerter API-Schlüssel eines Partners, mit dem Sendungsdaten abgezogen wurden, haben den Vorstand davon überzeugt, dass „geprüfte sichere Software“ ein festes Programm werden muss. Der Cloud-Sicherheitsmanager entwirft es.
+:::
 
 ## Was Sie wissen müssen
 
@@ -80,8 +114,11 @@ Für kommerzielle Software und SaaS sollten Verträge zeitnahe Schwachstellenben
 
 Verfolgen Sie den Anteil bereitgestellter Images mit geprüfter Signatur, das Alter der ältesten ungepatchten kritischen Abhängigkeit, die Zahl der Komponenten ohne bekannte Maintainer und die Zeit von der Bekanntgabe bis zur Behebung. Diese Kennzahlen zeigen, ob das Programm wirkt.
 
-## Häufige Fehler
+:::predict Ein Cloudteam schlägt eine Schutzmaßnahme vor, die jeden Upload von nicht verwalteten Geräten blockiert, auch bei einem genehmigten Arbeitsablauf im Außendienst. Wie sollte die Sicherheitsverantwortliche den Vorschlag bewerten?
+Bewerten Sie die Schutzmaßnahme anhand der Datenklassifizierung, der Aufgabe der Benutzer und des dokumentierten Ausnahmeverfahrens, bevor Sie sie umfassend aktivieren. Die Sperre kann die Gefährdung senken, aber auch legitime Arbeit verhindern und nicht genehmigte Umgehungen fördern, wenn es für den Außendienst keinen unterstützten Weg gibt. Stellen Sie fest, welche Daten der Arbeitsablauf verarbeitet, ob verwaltete Geräte oder eine genehmigte Alternative verfügbar sind und welche Überwachung Richtlinienverstöße erkennen kann. Erproben Sie die Regel mit repräsentativen Benutzern, prüfen Sie blockierte Ereignisse und bestätigen Sie, dass die Ausnahme eine verantwortliche Person, einen Geltungsbereich und ein Ablaufdatum hat. Behalten Sie den Standardschutz für risikoreiche Daten bei und gewähren Sie nur dann eine eng begrenzte, dokumentierte Ausnahme, wenn der geschäftliche Bedarf belegt ist. Messen Sie sowohl die Abdeckung der Richtlinie als auch die betrieblichen Auswirkungen und passen Sie sie anhand beobachteter Nachweise an.
+:::
 
+:::warning Häufige Fehler
 - **API-Schlüssel als alleinige Authentifizierung.** Sie geraten in Umlauf und laufen nicht ab. Nutzen Sie OAuth-Tokens und Mutual TLS.
 - **Fehlende Prüfungen auf Objektebene.** Aufrufer lesen fremde Daten durch Ändern von IDs. Autorisieren Sie jedes Objekt.
 - **Pakete zur Build-Zeit direkt aus dem Internet laden.** Bösartige oder veränderte Pakete gelangen in Builds. Nutzen Sie Proxies mit Scanning.
@@ -90,12 +127,13 @@ Verfolgen Sie den Anteil bereitgestellter Images mit geprüfter Signatur, das Al
 - **Lizenzen ignorieren.** Rechtliche Verpflichtungen überraschen Sie später. Prüfen Sie Lizenzen in der Pipeline.
 
 - **Einer Signatur vertrauen, ohne den Unterzeichner zu prüfen.** Eine gültige Signatur eines unbekannten Schlüssels beweist nichts. Prüfen Sie gegen Schlüssel, denen Sie für diesen Herausgeber vertrauen.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Sichern Sie APIs mit starker Authentifizierung, Autorisierung auf Objektebene, Validierung, Rate Limiting und Inventar ab.
 - Steuern Sie die Software-Lieferkette: Lieferantenbewertung, Integrität, Authentizität, Lizenzierung und SBOMs.
 - Verwalten Sie Drittanbieter- und Open-Source-Software über Inventare, vertrauenswürdige Repositories und Integrationen nach dem Minimalprinzip.
+:::
 
 ## Zusammenfassung
 

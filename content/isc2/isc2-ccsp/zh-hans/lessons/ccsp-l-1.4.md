@@ -1,14 +1,47 @@
 ---
 id: ccsp-l-1.4
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-1.4
 lang: zh-hans
-title: "安全云计算的设计原则"
-summary: "如何为云进行安全设计：安全数据生命周期、基于云的业务连续性与灾难恢复规划、结合成本效益与 ROI 的业务影响分析、可移植性与锁定等功能性要求、按服务类别划分的职责、设计模式与 DevOps 安全。"
+title: 安全云计算的设计原则
+summary: 如何为云进行安全设计：安全数据生命周期、基于云的业务连续性与灾难恢复规划、结合成本效益与 ROI 的业务影响分析、可移植性与锁定等功能性要求、按服务类别划分的职责、设计模式与 DevOps 安全。
+origin: ai-draft
+sources:
+- url: https://cloudsecurityalliance.org/research/guidance
+  title: CSA Security Guidance
+  checked: 2026-11-24
+  expect:
+  - security guidance
+- url: https://csrc.nist.gov/pubs/sp/800/34/r1/final
+  title: NIST SP 800-34 Rev. 1, Contingency Planning Guide
+  checked: 2026-11-24
+  expect:
+  - contingency planning
+- url: https://csrc.nist.gov/glossary/term/business_impact_analysis
+  title: Business impact analysis (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - business impact analysis
+- url: https://csrc.nist.gov/pubs/sp/800/218/final
+  title: NIST SP 800-218, Secure Software Development Framework
+  checked: 2026-11-24
+  expect:
+  - secure software development framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家保险公司正在公有云上设计全新的理赔平台。项目发起人希望“安全问题留到后期由安全团队处理”。首席信息安全官则坚持将安全融入设计之中：覆盖数据全生命周期的保护、由业务确定的连续性要求、与提供商之间清晰的职责划分，以及面向 DevOps 团队的安全交付实践。云安全架构师必须将这些原则转化为具体的设计决策。
+:::
 
 ## 核心知识
 
@@ -80,8 +113,58 @@ DevSecOps 将安全融入交付全过程：设计阶段开展威胁建模、执�
 查询级审计                              X（启用、审查）
 ```
 
-## 常见误区
+:::predict 理赔平台的 RTO 为一小时，RPO 为十五分钟。选择跨区域复制前，团队应验证什么？
 
+先通过业务影响分析（BIA）确认业务已批准这些目标，再评估拟议的复制和恢复流程能否在真实的区域中断情况下达到目标。仅有复制不能证明能够恢复：团队还需测试基础设施定义、身份服务、密钥、依赖项和最新备份的访问能力。还应检查数据驻留、一致性、故障转移权限以及第二个区域的成本。如果恢复依赖于备用区域无法使用的供应商服务，设计就无法达到目标。记录测试证据以及业务接受剩余风险的条件。为每项恢复依赖指定负责人，并在服务发生重大变化后进行复核。
+:::
+
+```oca-lab
+{
+  "id": "ccsp-141-branch",
+  "type": "branch",
+  "title": "验证恢复目标",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "理赔服务要求 RTO 为一小时、RPO 为十五分钟。团队首先应做什么？",
+      "choices": [
+        {
+          "label": "尚未检查恢复需求就购买第二个区域。",
+          "verdict": "avoid",
+          "outcome": "设计可能造成支出，却无法达到要求的结果。",
+          "explain": "控制措施的选择应以 BIA 和成本效益审查为依据。"
+        },
+        {
+          "label": "通过业务影响分析确认目标和依赖项。",
+          "verdict": "best",
+          "outcome": "恢复设计以获批的业务影响为依据。",
+          "explain": "RTO 和 RPO 必须反映业务优先级和依赖项。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "复制测试达到数据丢失目标，但恢复耗时三小时。应如何改进？",
+      "choices": [
+        {
+          "label": "测试并改进完整的恢复路径，包括身份和密钥。",
+          "verdict": "best",
+          "outcome": "该测试依据两个目标评估服务。",
+          "explain": "必须一并演练恢复依赖项和恢复时长。"
+        },
+        {
+          "label": "因为数据已复制，所以宣布成功。",
+          "verdict": "avoid",
+          "outcome": "一小时的可用性目标仍未达到。",
+          "explain": "复制不能证明服务已恢复。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见误区
 - **设计完成后再补充安全。** 后期整改成本更高且易留漏洞，应将安全融入设计。
 - **忽视销毁阶段。** 数据会残留在备份与导出文件中，必须规划删除与密钥销毁。
 - **未开展 BIA 即设计灾难恢复。** 投入与业务影响不匹配，应始终以 BIA 为起点。
@@ -89,14 +172,15 @@ DevSecOps 将安全融入交付全过程：设计阶段开展威胁建模、执�
 - **以为提供商承担了超出实际范围的职责。** 应为每项服务制定职责矩阵。
 - **DevOps 只求速度而缺少安全门禁。** 漏洞会随交付高速上线，必须在流水线中自动化安全测试。
 - **所有系统采用同一套灾难恢复设计。** 关键系统与次要系统要么同样承担高昂成本，要么同样防护不足，应依据 BIA 结果对系统分级。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 将控制措施应用到云安全数据生命周期的各个阶段。
 - 运用 BIA、CBA 和 ROI 论证业务连续性与灾难恢复设计的合理性。
 - 将可移植性、互操作性与供应商锁定作为功能性要求加以处理。
 - 为 IaaS、PaaS 和 SaaS 划分安全职责。
 - 识别云设计模式来源及 DevOps 安全实践。
+:::
 
 ## 总结
 

@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A national bank builds a private cloud for core banking and also lands new workloads in a public cloud. The infrastructure team has to rack servers, install the virtualization platform, set up management tools and create the first virtual machine images, while the public cloud team creates landing zones. The CISO wants security built in from the first server and the first account, not added after go-live. The cloud security architect writes the build standards.
+:::
 
 ## What you need to know
 
@@ -99,8 +99,11 @@ Before infrastructure goes live, verify the build: scan for missing patches and 
 
 Keep build documentation current: hardware inventory with firmware versions, network diagrams, image versions and baselines. It speeds up incident response and audits.
 
-## Common pitfalls
+:::predict A new account has SSO and encryption policies, but its audit logs stay in the same account and management interfaces are reachable from tenant networks. Can the landing zone pass the build review?
+No. The guardrails cover useful controls, but the evidence shows two foundational gaps. Logs stored beside the workloads may be changed or lost by the same account administrators, and tenant network reachability exposes the management plane to systems that should not administer infrastructure. Route audit events to a separately controlled central account and verify arrival and retention. Restrict management interfaces to the isolated management network and test reachability from tenant networks before production. Also record the review results, the baseline version and any approved deviations. A checklist is not proof by itself: each control needs an observable configuration or test result. Keep the account out of production until the gaps are fixed or an authorized risk decision documents a justified exception.
+:::
 
+:::warning Common pitfalls
 - **Default credentials on management interfaces.** Attackers find them. Change or disable all defaults.
 - **Management networks reachable from tenant networks.** Compromise spreads to the control layer. Isolate them.
 - **Unsigned or outdated images.** VMs start vulnerable. Build, scan, sign and rebuild regularly.
@@ -111,13 +114,14 @@ Keep build documentation current: hardware inventory with firmware versions, net
 - **Same accounts build and operate infrastructure.** A compromised operator account can change guardrails. Separate build and operate identities and pipelines.
 - **Baselines never updated.** New versions bring new settings. Review baselines with each major release.
 - **Hardware received without checks.** Tampered or counterfeit devices enter the data center. Verify on delivery.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Use hardware security features: TPM, secure and measured boot, HSMs, firmware security.
 - Install and configure management tools securely.
 - Harden virtual hardware and guest operating systems with baselines and golden images.
 - Build secure network, storage and public cloud landing zones from the start.
+:::
 
 ## Summary
 

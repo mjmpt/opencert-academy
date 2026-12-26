@@ -1,14 +1,52 @@
 ---
 id: ccsp-l-1.5
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-1.5
 lang: zh-hans
-title: "评估云服务提供商：标准、认证与保证"
-summary: "如何在签约前与合同期内评估云提供商：依据 ISO/IEC 27001、27017、27018 与 SOC 报告等标准进行核验，CSA STAR 与云控制矩阵，以及通用准则与 FIPS 140 等产品认证。"
+title: 评估云服务提供商：标准、认证与保证
+summary: 如何在签约前与合同期内评估云提供商：依据 ISO/IEC 27001、27017、27018 与 SOC 报告等标准进行核验，CSA STAR 与云控制矩阵，以及通用准则与 FIPS 140 等产品认证。
+origin: ai-draft
+sources:
+- url: https://www.iso.org/standard/27001
+  title: ISO/IEC 27001 Information security management systems
+  checked: 2026-11-24
+  expect:
+  - '27001'
+- url: https://www.iso.org/standard/27017
+  title: ISO/IEC 27017:2026, Information security controls based on ISO/IEC 27002 for cloud services
+  checked: 2026-11-27
+  expect:
+  - '27017'
+- url: https://cloudsecurityalliance.org/star
+  title: CSA Security, Trust, Assurance and Risk (STAR)
+  checked: 2026-11-24
+  expect:
+  - star
+- url: https://cloudsecurityalliance.org/research/cloud-controls-matrix
+  title: CSA Cloud Controls Matrix
+  checked: 2026-11-24
+  expect:
+  - cloud controls matrix
+- url: https://csrc.nist.gov/pubs/fips/140-3/final
+  title: FIPS 140-3, Security Requirements for Cryptographic Modules
+  checked: 2026-11-24
+  expect:
+  - cryptographic module
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家制药公司计划采购一套用于临床试验数据的 SaaS 平台，并在超大规模云提供商上托管分析工作负载。采购部门筛选出三家 SaaS 候选供应商。每家供应商的销售演示文稿都宣称具备“银行级安全”且“完全合规”。云安全经理必须依据客观证据对提供商进行评估：哪些认证与报告适用、它们覆盖了哪些范围、未覆盖哪些内容，以及公司在签约后如何持续开展核查。
+:::
 
 ## 核心知识
 
@@ -77,8 +115,12 @@ summary: "如何在签约前与合同期内评估云提供商：依据 ISO/IEC 2
 
 标准问卷（如 CAIQ）有助于节省时间，但其中的答复必须加以核验：针对与您风险最密切的控制措施（加密、提供商员工访问、日志记录、事件响应、数据位置）索要佐证材料。记录未决问题并在签约前逐一跟进；尚未解决的事项应转化为合同条款，或指定风险承担人予以记录接受。
 
-## 常见误区
+:::predict 分析人员发现高严重性警报突然增多，但一个云账户不再发送审计事件。首先应关注什么运营问题？
 
+将遥测缺失视为可见性事件。在信任警报趋势前，先核实采集路径、账户范围、时间戳和权限。恢复数据源或传输路径，保留现有日志，并将受影响时段与其他证据进行对照，例如供应商审计记录和变更工单。在覆盖不完整时，不要把警报变少或变多当成可靠指标。在银行场景中，日志源健康警报应独立于检测模型触发。随后，分析人员可以分流已确认的信号、记录缺口，并判断响应措施是否需要人工批准。运营记录应区分已确认事件和推断，注明证据缺失的时间范围，并写明负责恢复覆盖的人员。这样，事件负责人就能准确说明不确定性，避免把仪表板当作完整证据。运营记录应区分已确认事件和推断，注明证据缺失的时间范围，并写明负责恢复覆盖的人员。这样，事件负责人就能准确说明不确定性，避免把仪表板当作完整证据。
+:::
+
+:::warning 常见误区
 - **毫无证据即轻信“合规”。** 务必索取证书、报告及适用范围声明。
 - **忽视报告覆盖范围。** 您所使用的服务或区域可能并未包含在内。
 - **跳过例外情况与 CUEC。** 您会遗漏既有弱点以及自身应履行的控制义务。
@@ -87,13 +129,14 @@ summary: "如何在签约前与合同期内评估云提供商：依据 ISO/IEC 2
 - **未审查子处理者。** 数据可能会流向您从未评估过的第三方。
 - **仅评估主提供商。** 提供商的子处理者同样处理您的数据，必须审查其清单与保证报告。
 - **提供商关系缺少责任人。** 报告收到了却无人审阅，应指派专人每年审查相关证据。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 选择恰当的评估证据：ISO/IEC 27001、27017、27018，SOC 1、2 与 3，CSA STAR 与 CCM。
 - 审查保证报告的范围、周期、例外情况、CUEC 与子服务组织。
 - 区分产品认证（通用准则、FIPS 140）与提供商鉴证。
 - 规划对提供商的持续评估及合同层面的保证权利。
+:::
 
 ## 总结
 

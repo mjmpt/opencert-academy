@@ -1,14 +1,44 @@
 ---
 id: ccsp-l-6.5
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-6.5
 lang: de
-title: "Auslagerung und Cloud-Vertragsgestaltung"
-summary: "Wie Cloud-Verträge gestaltet und Anbieter gesteuert werden: geschäftliche Anforderungen in SLAs, MSAs und SOWs, Anbieterbewertung, Lock-in und Bestandsfähigkeit, Escrow, Vertragsklauseln zu Prüfrechten, Kennzahlen, Kündigung, Dateneigentum und Sicherheit sowie Lieferkettenmanagement nach ISO/IEC 27036."
+title: Auslagerung und Cloud-Vertragsgestaltung
+summary: 'Wie Cloud-Verträge gestaltet und Anbieter gesteuert werden: geschäftliche Anforderungen in SLAs, MSAs und SOWs, Anbieterbewertung, Lock-in
+  und Bestandsfähigkeit, Escrow, Vertragsklauseln zu Prüfrechten, Kennzahlen, Kündigung, Dateneigentum und Sicherheit sowie Lieferkettenmanagement
+  nach ISO/IEC 27036.'
+origin: ai-draft
+sources:
+- url: https://www.iso.org/standard/82905.html
+  title: ISO/IEC 27036 Supplier relationships
+  checked: 2026-11-24
+  expect:
+  - '27036'
+- url: https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final
+  title: NIST SP 800-161 Rev. 1
+  checked: 2026-11-24
+  expect:
+  - supply chain
+- url: https://cloudsecurityalliance.org/research/cloud-controls-matrix
+  title: CSA Cloud Controls Matrix
+  checked: 2026-11-24
+  expect:
+  - cloud controls matrix
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Eine mittelständische Bank steht kurz davor, einen Fünfjahresvertrag mit einem SaaS-Anbieter für die Kreditvergabe zu unterzeichnen. Die Standardbedingungen des Anbieters bieten 99,5 Prozent Verfügbarkeit „ausgenommen Wartung“, keine Prüfrechte, Datenrückgabe „auf Anfrage“ ohne Formatvorgabe sowie eine Haftungsbegrenzung auf eine Monatsgebühr. Die Einkaufsleitung fragt den Cloud Security Manager, welche Bedingungen die Bank verhandeln muss, wie der Anbieter zu bewerten ist und wie ein Lock-in vermieden werden kann.
+:::
 
 ## Was Sie wissen müssen
 
@@ -81,21 +111,26 @@ binnen 60 Tagen nach Exportbestätigung löschen und ein schriftliches Löschzer
 
 Große Anbieter ändern Standardbedingungen für kleinere Kunden selten, bieten aber häufig Zusatzvereinbarungen für regulierte Branchen, Enterprise-Stufen mit strengeren SLAs sowie Dokumentationen an, die Audit-Anforderungen erfüllen. Wo Bedingungen nicht geändert werden können, erfassen Sie die Lücke als Risiko, ergänzen kompensierende Kontrollen (eigene Backups, kundeneigene Schlüssel, Exit-Tests) und lassen das Risiko auf der passenden Ebene akzeptieren.
 
-## Häufige Fehler
+:::predict Nachweis prüfen: Ein Vertragsentwurf zur Verlängerung verspricht eine zeitnahe Benachrichtigung über Vorfälle, legt aber weder den Mitteilungsweg noch die erforderlichen Angaben oder eine Kontaktperson des Anbieters außerhalb der Geschäftszeiten fest. Was sollte die für den Anbieter verantwortliche Person vor der Verlängerung klären?
 
+Recht, Sicherheit und die für den Dienst verantwortlichen Personen sollen im Vertrag oder einem darin einbezogenen Verfahren den Auslöser der Mitteilung, den Übermittlungsweg, die erforderlichen Fakten, den Eskalationskontakt und den Rhythmus der Aktualisierungen festlegen. Bestätigen, dass die Bedingungen zum Vorfallablauf und zu den Pflichten des Kunden passen. Anschließend prüfen, ob die benannten Kontaktpersonen und Eskalationswege während der Vertragslaufzeit aktuell gehalten werden. Ein allgemeines Versprechen einer zeitnahen Mitteilung lässt sich schwer umsetzen, wenn Teams nicht wissen, wann die Frist beginnt oder wohin die Mitteilung gesendet werden muss.
+:::
+
+:::warning Häufige Fehler
 - **Standardbedingungen ungelesen unterzeichnen.** Wichtige Schutzmechanismen fehlen. Prüfen Sie anhand einer Checkliste.
 - **Verfügbarkeit vage definieren.** Ausnahmen machen das SLA wertlos. Definieren Sie Messung und Ausnahmen.
 - **Kein Prüfrecht vereinbaren.** Aufsichtsbehörden können es verlangen. Verhandeln Sie Prüf- oder Auskunftsrechte.
 - **Datenrückgabe ohne Format oder Frist.** Ein Exit wird unmöglich. Legen Sie beides fest.
 - **Vierte Parteien ignorieren.** Unterauftragsverarbeiter verarbeiten Ihre Daten. Verlangen Sie Offenlegung und Zustimmung.
 - **Kein Exit-Plan.** Lock-in wächst unbemerkt. Dokumentieren und testen Sie den Ausstieg.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - MSA, SOW, SLA und Auftragsverarbeitungsverträge unterscheiden.
 - Anbieter steuern: Bewertung, Lock-in, Bestandsfähigkeit, Escrow.
 - Zentrale Klauseln verhandeln: Prüfrechte, Kennzahlen, Kündigung, Dateneigentum, Sicherheit, Versicherung.
 - Leitlinien zum Lieferkettenmanagement wie ISO/IEC 27036 anwenden.
+:::
 
 ## Zusammenfassung
 

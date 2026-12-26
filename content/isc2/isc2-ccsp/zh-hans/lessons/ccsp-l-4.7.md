@@ -1,14 +1,47 @@
 ---
 id: ccsp-l-4.7
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-4.7
 lang: zh-hans
-title: "云应用的身份与访问管理：联合身份、SSO 与 MFA"
-summary: "如何为云应用设计 IAM：身份提供商以及基于 SAML 和 OpenID Connect 的联合身份、单点登录、包含抗网络钓鱼方式在内的多因素认证，以及云访问安全代理。"
+title: 云应用的身份与访问管理：联合身份、SSO 与 MFA
+summary: 如何为云应用设计 IAM：身份提供商以及基于 SAML 和 OpenID Connect 的联合身份、单点登录、包含抗网络钓鱼方式在内的多因素认证，以及云访问安全代理。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/63/4/final
+  title: NIST SP 800-63-4, Digital Identity Guidelines
+  checked: 2026-11-24
+  expect:
+  - digital identity
+- url: https://www.rfc-editor.org/rfc/rfc6749
+  title: RFC 6749, OAuth 2.0
+  checked: 2026-11-24
+  expect:
+  - oauth
+- url: https://www.rfc-editor.org/rfc/rfc7519
+  title: RFC 7519, JSON Web Token
+  checked: 2026-11-24
+  expect:
+  - json web token
+- url: https://csrc.nist.gov/glossary/term/multi_factor_authentication
+  title: Multi-factor authentication (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - authentication
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一所大学使用 60 个 SaaS 应用、三家云服务商以及自己的学生门户。学生和教职工在许多服务中各自拥有不同的密码，校友账户从未被清理，研究人员在实验室云订阅上共享账户，而且尽管启用了短信验证码，上学期一次网络钓鱼攻击仍然攻陷了 40 个教职工邮箱。新任身份架构师受命设计一套 IAM 方案，实现一人一身份、强身份认证以及 SaaS 使用的可视性。
+:::
 
 ## 核心知识
 
@@ -85,8 +118,11 @@ NIST SP 800-63 定义了身份验证器保证级别（AAL）；较高级别要�
 
 由于 IdP 控制着对一切资源的访问，应将其视为关键基础设施加以保护：仅设置少量管理员并强制使用抗网络钓鱼 MFA 与即时提权、监控配置变更（新建联合信任、修改 MFA 策略）、将应急备用账户离线保存，并制定经过演练的 IdP 中断应对方案。
 
-## 常见误区
+:::predict 安全审查发现身份提供商中新增了联合信任关系，并更改了 MFA 策略，但没有关联的变更记录。响应团队应怎么做？
+将这些事件视为高优先级配置变更，并根据已批准的变更记录及执行变更的管理员进行核实。如果无法迅速确认授权情况，应遵循事件流程，安全地遏制受影响的信任关系或策略，同时保留日志，避免未经审查的变更导致合法用户被锁定。审查该时段的登录和管理活动，评估哪些应用依赖此信任关系，并确认是否需要撤销会话。身份提供商是许多服务的控制点，因此其自身监控、受保护的紧急访问和故障计划都很重要。记录决定、证据和负责人，然后测试告警路由，确保未来的变更能及时通知响应人员。
+:::
 
+:::warning 常见误区
 - **在 SSO 之外保留本地账户。** 它们会绕过 MFA 和取消预配。应在联合应用中禁用本地账户。
 - **将短信作为教职工的主要 MFA 方式。** 它易受网络钓鱼和 SIM 卡劫持攻击。应迁移至抗网络钓鱼方式。
 - **接受令牌时不验证受众和签发方。** 其他应用的令牌会被错误接受。必须验证所有声明。
@@ -95,13 +131,14 @@ NIST SP 800-63 定义了身份验证器保证级别（AAL）；较高级别要�
 - **忽视影子 IT。** 数据会流向未知的 SaaS。应使用 CASB 进行发现与策略管控。
 
 - **长会话不要求重新认证。** 被盗的会话令牌可持续数天有效。应限制会话生存期，并对敏感操作实施增强认证。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 解释身份提供商、联合身份及相关协议（SAML、OIDC、OAuth 2.0、SCIM）。
 - 设计 SSO 并保护 IdP。
 - 选择 MFA 方式并识别抗网络钓鱼选项。
 - 使用 CASB 实现 SaaS 可视化与控制，并管理身份生命周期。
+:::
 
 ## 总结
 

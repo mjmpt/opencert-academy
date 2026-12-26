@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A pharmaceutical company plans to buy a SaaS platform for clinical trial data and to host analytics on a hyperscaler. Procurement has three SaaS candidates. Each vendor's sales deck says "bank-grade security" and "fully compliant". The cloud security manager must evaluate the providers with evidence: which certifications and reports apply, what they cover, what they do not, and how the company keeps checking after signing.
+:::
 
 ## What you need to know
 
@@ -105,8 +105,12 @@ The contract includes yearly report delivery, notification of material changes a
 
 Standard questionnaires (such as the CAIQ) save time, but answers need verification: ask for evidence for the controls that matter most to your risk (encryption, access by provider staff, logging, incident response, data location). Record open questions and follow them up before signing; unresolved items become contract clauses or accepted risks with an owner.
 
-## Common pitfalls
+:::predict Analysts see a sudden increase in high-severity alerts, but one cloud account stopped sending audit events; what is the first operational concern?
 
+Treat the missing telemetry as a visibility incident and verify the collection path, account scope, timestamps, and permissions before trusting the alert trend. Restore the source or route, preserve available logs, and compare the affected interval with other evidence such as provider audit records and change tickets. Do not interpret fewer or more alerts as a reliable measure while coverage is incomplete. In the bank scenario, the log-source health alert should surface independently from the detection model. Analysts can then triage the confirmed signals, document the gap, and decide whether any response action needs human approval. The operations record should distinguish a confirmed event from an inference, note the time range with missing evidence, and name the person responsible for restoring coverage. That record lets the incident lead communicate uncertainty accurately and prevents a dashboard from being treated as complete proof. The operations record should distinguish a confirmed event from an inference, note the time range with missing evidence, and name the person responsible for restoring coverage. That record lets the incident lead communicate uncertainty accurately and prevents a dashboard from being treated as complete proof.
+:::
+
+:::warning Common pitfalls
 - **Accepting "compliant" without evidence.** Ask for certificates, reports and scopes.
 - **Ignoring report scope.** The service or region you use may be excluded.
 - **Skipping exceptions and CUECs.** You miss weaknesses and your own obligations.
@@ -116,13 +120,14 @@ Standard questionnaires (such as the CAIQ) save time, but answers need verificat
 
 - **Evaluating only the main provider.** The provider's subprocessors handle your data too. Review the list and their assurance.
 - **No owner for the provider relationship.** Reports arrive and nobody reads them. Assign an owner who reviews evidence each year.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose appropriate evidence: ISO/IEC 27001, 27017, 27018, SOC 1, 2 and 3, CSA STAR and CCM.
 - Read assurance reports for scope, period, exceptions, CUECs and subservice organizations.
 - Distinguish product certifications (Common Criteria, FIPS 140) from provider attestations.
 - Plan continuous provider evaluation and contractual assurance rights.
+:::
 
 ## Summary
 

@@ -1,14 +1,43 @@
 ---
 id: ccsp-l-3.3
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-3.3
 lang: de
-title: "Analyse von Risiken für Cloud-Infrastruktur und -Plattformen"
-summary: "Wie Cloud-Infrastrukturrisiken bewertet werden: Risikoidentifikation und -analyse, cloudspezifische Schwachstellen, Bedrohungen und Angriffe wie Fehlkonfigurationen, Kontoübernahmen und unsichere APIs sowie Strategien zur Risikobehandlung."
+title: Analyse von Risiken für Cloud-Infrastruktur und -Plattformen
+summary: 'Wie Cloud-Infrastrukturrisiken bewertet werden: Risikoidentifikation und -analyse, cloudspezifische Schwachstellen, Bedrohungen und
+  Angriffe wie Fehlkonfigurationen, Kontoübernahmen und unsichere APIs sowie Strategien zur Risikobehandlung.'
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: NIST SP 800-30 Rev. 1, Guide for Conducting Risk Assessments
+  checked: 2026-11-24
+  expect:
+  - risk assessment
+- url: https://attack.mitre.org/matrices/enterprise/cloud/
+  title: MITRE ATT&CK Cloud Matrix
+  checked: 2026-11-24
+  expect:
+  - cloud
+- url: https://www.first.org/cvss/
+  title: FIRST CVSS
+  checked: 2026-11-24
+  expect:
+  - common vulnerability scoring system
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Der Risikoausschuss eines Online-Händlers verlangt vor der Hauptsaison eine Risikobewertung der Cloud-Plattform. Die vorherige Bewertung war eine Tabelle allgemeiner Risiken aus einer Vorlage. Der neue CISO wünscht eine Bewertung, die genau die cloudspezifischen Bedrohungen identifiziert, die für dieses Unternehmen relevant sind, deren Eintrittswahrscheinlichkeit und Auswirkung abschätzt sowie Maßnahmen mit Verantwortlichen und Kosten empfiehlt. Die Cloud-Security-Leitung muss diese Bewertung durchführen.
+:::
 
 ## Was Sie wissen müssen
 
@@ -81,21 +110,76 @@ Der Ausschuss genehmigt die Minderungsmaßnahmen, schließt eine zusätzliche Cy
 
 Cloud-Umgebungen ändern sich wöchentlich. Aktualisieren Sie das Risikoregister bei größeren Architekturänderungen, neuen Diensten, neuen Bedrohungen (wie einer neu ausgenutzten Schwachstellenklasse) oder Vorfällen, und überprüfen Sie es mindestens vierteljährlich. Verknüpfen Sie Risiken mit den Kontrollen und dem Monitoring, die sie überwachen, damit der Ausschuss sieht, ob das Risiko steigt oder sinkt.
 
-## Häufige Fehler
+### Praxisbeispiel: Risikoentscheidung
 
+Ein Cloud-Risikoeintrag sollte ein plausibles Ereignis im Zusammenhang mit einem bestimmten Wirtschaftsgut und Geschäftsprozess beschreiben. Eine zu weit gefasste Rolle könnte beispielsweise einem regulären Bedienerkonto erlauben, eine Speicherregelung in der Produktionsumgebung zu ändern. Die Bewertung hält die gefährdeten Daten, vorhandene Schutzmaßnahmen, die Begründung der Eintrittswahrscheinlichkeit sowie betriebliche oder regulatorische Auswirkungen fest. Bestätigte Tatsachen müssen von Annahmen unterschieden werden. Ein Schweregrad aus einer technischen Quelle kann in die Analyse einfließen, bestimmt für sich allein aber nicht das Geschäftsrisiko der Organisation. Der Risikoverantwortliche vergleicht Maßnahmenoptionen, schätzt das verbleibende Risiko ein und holt, wenn eine Risikoakzeptanz angemessen ist, die Zustimmung einer entsprechend befugten Person ein. Für Maßnahmen müssen eine Frist und ein Messwert festgelegt werden, anhand dessen sich feststellen lässt, ob die Gefährdung zurückgegangen ist. Nach Architekturänderungen, Vorfällen oder wesentlichen Änderungen beim Anbieter wird das Register erneut geprüft. So wird die Bewertung zu einer Entscheidungsgrundlage für Finanzierung und Rechenschaftspflicht statt zu einer statischen Sammlung allgemeiner Bedrohungen.
+
+:::predict Eine Speicherverwaltungskraft kann eine Zugriffsregel für die Produktionsumgebung ändern, obwohl die Rolle nur Inventarzugriff benötigt. Welches Risiko gehört ins Register?
+Erfassen Sie die Möglichkeit, dass eine unbefugte Änderung der Regel Kundendaten offenlegt. Benennen Sie den betroffenen Geschäftsprozess, die geltenden Genehmigungskontrollen, die plausiblen Auswirkungen und die verantwortliche Person. Prüfen Sie eine enger gefasste Rolle anhand des Inventarablaufs, bewerten Sie anschließend die Gefährdung erneut und dokumentieren Sie, wer ein verbleibendes Risiko genehmigen darf.
+:::
+
+```oca-lab
+{
+  "id": "ccsp-3-3-review",
+  "type": "branch",
+  "title": "Zu weitreichende Speicherberechtigungen behandeln",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Eine Inventarrolle kann eine Speicherregel in der Produktionsumgebung bearbeiten. Welche Maßnahme verringert diese Gefährdung unmittelbar?",
+      "choices": [
+        {
+          "label": "Prüfen Sie eine Rolle mit Lesezugriff anhand der erforderlichen Inventaraufgaben.",
+          "verdict": "best",
+          "outcome": "Die nicht benötigte Berechtigung zum Ändern kann entfernt werden.",
+          "explain": "Ein erfolgreicher Inventartest stützt die Einschränkung des Zugriffs, während die Aufgabe weiterhin ausgeführt werden kann.",
+          "next": "second"
+        },
+        {
+          "label": "Erhöhen Sie den Risikowert und belassen Sie die Berechtigung.",
+          "verdict": "avoid",
+          "outcome": "Die Regel kann weiterhin geändert werden.",
+          "explain": "Ein Wert dokumentiert eine Bewertung, ändert aber nicht die erteilte Zugriffsberechtigung."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Nach der Rollenänderung erlaubt eine Support-Ausnahme weiterhin für begrenzte Zeit Bearbeitungen. Wer sollte entscheiden, ob das verbleibende Risiko tragbar ist?",
+      "choices": [
+        {
+          "label": "Lassen Sie die technische Fachkraft, die den Antrag gestellt hat, den dauerhaften Zugriff genehmigen.",
+          "verdict": "avoid",
+          "outcome": "Der vorübergehende Umfang und die Rechenschaftspflicht gehen verloren.",
+          "explain": "Wer eine Ausnahme beantragt, erhält dadurch nicht die Befugnis, das Risiko zu akzeptieren."
+        },
+        {
+          "label": "Legen Sie Umfang, Ablaufzeitpunkt und Kontrollnachweise der befugten Risikoverantwortlichen vor.",
+          "verdict": "best",
+          "outcome": "Eine klar begrenzte Entscheidung kann dokumentiert werden.",
+          "explain": "Die verantwortliche Person benötigt Angaben zu den verbleibenden Auswirkungen und zur Dauer, um die Ausnahme beurteilen zu können."
+        }
+      ]
+    }
+  },
+  "prompt": "Eine Speicherverwaltungskraft kann eine Zugriffsregel für die Produktionsumgebung ändern, obwohl die Rolle nur Inventarzugriff benötigt. Welches Risiko gehört ins Register?"
+}
+```
+
+:::warning Häufige Fehler
 - **Allgemeine Risikolisten.** Sie verfehlen, was für das Unternehmen zählt. Stützen Sie Risiken auf reale Assets und Bedrohungen.
 - **Management-Ebene und Identitäten ignorieren.** Sie sind die häufigsten Angriffspfade. Bewerten Sie diese zuerst.
 - **CVSS als einziges Maß.** Schweregrad ist nicht gleich Risiko. Beziehen Sie Exposition und geschäftliche Auswirkung ein.
 - **Risiko ohne befugte verantwortliche Person akzeptieren.** Niemand übernimmt Rechenschaft. Dokumentieren Sie, wer akzeptiert hat und warum.
 - **Keine Überprüfung.** Das Register veraltet. Überprüfen Sie es regelmäßig und nach Änderungen.
 - **Versicherung als Ersatz für Kontrollen betrachten.** Eine Versicherung deckt Geld ab, nicht Reputation oder Daten. Kombinieren Sie sie mit Risikominderung.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Durchführen von Risikoidentifikation und -analyse, qualitativ und quantitativ (SLE, ARO, ALE).
 - Erkennen cloudspezifischer Schwachstellen, Bedrohungen und Angriffe.
 - Auswählen der Risikobehandlung: Vermeiden, Mindern, Übertragen oder Teilen, Akzeptieren.
 - Pflegen des Risikoregisters mit Verantwortlichen und regelmäßigen Überprüfungen.
+:::
 
 ## Zusammenfassung
 

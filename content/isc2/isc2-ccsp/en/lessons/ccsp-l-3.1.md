@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional bank's internal audit asks the cloud team to describe the infrastructure behind its new cloud core banking platform: where the physical servers are, how networks are separated, what runs the workloads, who controls the hypervisors, where data is stored and how the cloud console and APIs are protected. The team has deep knowledge of the services they use but has never described the layers end to end. The cloud security lead prepares a layer-by-layer description with security controls and responsibilities.
+:::
 
 ## What you need to know
 
@@ -94,21 +94,76 @@ The audit committee receives a one-page diagram and a responsibility table, with
 
 Many cloud breaches start not with an exploit of infrastructure but with stolen credentials used against the management plane. A single compromised administrator account can disable logging, copy data and delete backups. Treat management plane access like the keys to the data center: few holders, strong authentication, time-limited elevation and complete logging.
 
-## Common pitfalls
+### Worked example: virtualization boundary
 
+A team plans to move a sensitive application from dedicated servers to a shared virtual platform. The architect identifies which controls move to the provider and which remain with the customer. Provider responsibility for the physical host does not remove customer responsibility for guest configuration, identities, data, and network policy. The design review should examine isolation assumptions, administrative access paths, image provenance, patch responsibilities, and recovery dependencies. A workload inventory links each virtual machine to its owner and information classification. Standard images reduce drift, while a controlled exception process handles software that cannot use the baseline. Capacity and availability decisions should include the effects of host maintenance and provider service limits. The team validates recovery using the actual deployment and data dependencies, not only a successful backup job. This shared responsibility map helps prevent gaps where each party expects the other to configure a control.
+
+:::predict A shared virtualization provider maintains the hypervisor. The application owner assumes this also covers guest patching. What evidence should settle the handoff?
+Check the service agreement and responsibility matrix for the specific virtual machine offering. Name an owner for each guest image and running instance, then compare the deployed version with patch evidence. Keep the provider assurance report for the underlying platform as a separate record.
+:::
+
+```oca-lab
+{
+  "id": "ccsp-3-1-review",
+  "type": "branch",
+  "title": "Verify guest maintenance",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A managed hypervisor report is current. The guest operating system has no recent patch record. What should the team review?",
+      "choices": [
+        {
+          "label": "Treat the hypervisor report as proof that all guests are current.",
+          "verdict": "avoid",
+          "outcome": "The guest versions remain unknown.",
+          "explain": "Host maintenance and installed guest packages have separate evidence."
+        },
+        {
+          "label": "Check the guest maintenance assignment and inventory of running images.",
+          "verdict": "best",
+          "outcome": "The missing responsibility can be assigned.",
+          "explain": "The platform assurance report covers the hypervisor layer. Guest maintenance depends on the selected service.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The customer owns guest updates. A replacement image is approved. How should the owner verify completion?",
+      "choices": [
+        {
+          "label": "Compare the running fleet with the approved version and investigate older instances.",
+          "verdict": "best",
+          "outcome": "The review covers deployed workloads.",
+          "explain": "Updating a template does not update every existing guest."
+        },
+        {
+          "label": "Close the ticket when the new template appears in the catalog.",
+          "verdict": "avoid",
+          "outcome": "Old instances could remain in service.",
+          "explain": "Catalog publication proves availability of the replacement only."
+        }
+      ]
+    }
+  },
+  "prompt": "A shared virtualization provider maintains the hypervisor. The application owner assumes this also covers guest patching. What evidence should settle the handoff?"
+}
+```
+
+:::warning Common pitfalls
 - **Assuming the provider secures your virtual network configuration.** Customers configure their own networks in IaaS.
 - **Weak protection of the management plane.** One stolen admin credential compromises everything. Use MFA, JIT and logging.
 - **Treating containers as strong isolation.** They share a kernel. Harden and sandbox where needed.
 - **Ignoring provider assurance for physical layers.** Request and read the reports covering your regions.
 - **Unpatched IaaS images.** The customer patches the OS in IaaS. Automate image updates.
 - **No layer diagram.** Auditors and responders cannot see dependencies. Document the stack.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe physical, network, compute, virtualization, storage and management plane components.
 - Identify security controls and threats for each component.
 - Assign responsibility per layer for IaaS, PaaS and SaaS.
 - Explain why the management plane needs the strongest protection.
+:::
 
 ## Summary
 

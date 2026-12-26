@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A managed service provider runs cloud platforms for 40 clients. Clients ask for proof of mature operations: how changes are controlled, how incidents and problems are handled, how service levels are measured, and which frameworks the provider follows. Some clients are in healthcare and ask about HIPAA; a listed client asks about controls relevant to financial reporting. The provider's security manager must show that operations follow recognized standards.
+:::
 
 ## What you need to know
 
@@ -103,8 +103,37 @@ Evidence: monthly JIT report, MFA policy export
 
 Clients judge operations by outcomes: change success rate, mean time to restore, repeat incidents, SLA attainment and audit findings. Track and share them, and use continual improvement to raise them over time.
 
-## Common pitfalls
+:::predict Evidence check: A managed service provider reports strong availability, but its change success rate has fallen and the same incident has recurred twice. Which operational evidence should the security manager request?
 
+Request the linked change records, incident timelines, problem reviews, and corrective action status for the repeated failure. Availability alone can hide risky operational drift when users have not yet experienced a prolonged outage. The provider should show whether the changes were approved, whether configuration records matched deployed resources, and whether a root cause led to a verified improvement. Map the evidence to the relevant service management and security controls instead of creating a separate unsupported claim for each framework. Ask the provider to demonstrate one corrected change in the next maintenance window and compare the incident rate with the previous window.
+:::
+
+```oca-lab
+{
+  "id": "ccsp-5-3-service-evidence",
+  "type": "branch",
+  "title": "Review service evidence",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "A client asks whether the provider's operational controls cover a repeated change failure. What do you review first?",
+      "choices": [
+        {"label": "Trace the change, incident, problem record, and mapped control evidence.", "verdict": "best", "outcome": "The review connects the failure to accountable processes.", "explain": "Linked records show approval, impact, recurrence, and corrective action.", "next": "improve"},
+        {"label": "Send the client the framework names without records.", "verdict": "avoid", "outcome": "The client cannot verify control operation.", "explain": "A framework label does not demonstrate this event was handled."}
+      ]
+    },
+    "improve": {
+      "prompt": "The problem review has an action to update the change checklist. What closes the evidence gap?",
+      "choices": [
+        {"label": "Mark it complete when the checklist is published.", "verdict": "avoid", "outcome": "The action may not change operations.", "explain": "Publication alone does not show adoption or effectiveness."},
+        {"label": "Assign an owner and verify use and results in later changes.", "verdict": "best", "outcome": "The improvement has accountable follow-up.", "explain": "A later sample can show whether recurrence risk decreased."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Security outside the change process.** Risky changes slip through. Include security review in change management.
 - **Incidents closed without problem management.** The same failure repeats. Find root causes.
 - **Stale CMDB.** Vulnerabilities and dependencies are missed. Populate it automatically.
@@ -114,13 +143,14 @@ Clients judge operations by outcomes: change success rate, mean time to restore,
 
 - **Severity based only on service impact.** A silent data theft looks minor. Include security impact in severity definitions.
 - **Frameworks adopted without a reason.** Effort goes into irrelevant evidence. Choose frameworks by obligations and audience.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain ITIL and ISO/IEC 20000-1 processes and their security relevance.
 - Recognize NIST, ISO, COBIT, COSO, CIS Controls and HIPAA and what each addresses.
 - Integrate security into service management processes.
 - Map controls to multiple frameworks for efficient compliance.
+:::
 
 ## Summary
 

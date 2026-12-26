@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An aerospace supplier shares engineering drawings with 30 subcontractors through a cloud file-sharing service. Access control in the service works while files stay there, but subcontractors download drawings to laptops, forward them by email and print them. When a subcontractor relationship ends, the supplier has no way to stop the former partner from opening files already downloaded. The cloud security lead proposes Information Rights Management.
+:::
 
 ## What you need to know
 
@@ -99,8 +99,17 @@ When a subcontractor relationship ends six months later, revocation takes effect
 
 IRM works best as one layer: classification decides which files need it, DLP watches for unprotected sensitive files leaving, the repository controls who can obtain files in the first place, and contracts with partners define handling obligations and audit rights. Visible watermarks discourage photographing screens and help trace leaks.
 
-## Common pitfalls
+### A downloaded report after project closure
 
+A finance team shares a protected report with a contractor for a monthly reconciliation. Before distribution, the owner checks the rights assigned to the project group, the permitted actions and the period during which a client may work offline. The team uses a test account to download a copy and opens it in a supported viewer.
+
+At project closure the administrator removes the test account from the group. A connected client requests authorization again, while a disconnected device may still hold a usable license. The reviewer records the policy, last authorization time and observed behavior on each device. If the business requires a shorter access window, the owner must adjust the offline policy and verify it before the next report is distributed. A separately exported unprotected copy needs its own handling and disposal procedure.
+
+:::predict A consultant leaves a project. The team removes folder access, but the consultant downloaded a protected report yesterday. What should the administrator check?
+Review the rights policy bound to that report and the validity of any cached use license. Revoke the relevant grant, document when offline access should expire and test a previously downloaded copy with an authorized test identity. Removing folder access alone gives no evidence about local copies.
+:::
+
+:::warning Common pitfalls
 - **Relying only on repository permissions.** Protection ends at download. Use IRM for files that travel.
 - **Long offline periods.** Revocation is delayed for weeks. Balance offline access and revocation speed.
 - **No partner identity plan.** External users cannot open files and work around controls. Plan federation or accounts.
@@ -112,13 +121,14 @@ IRM works best as one layer: classification decides which files need it, DLP wat
 - **No plan for lost access.** If an owner leaves, protected files may become unreadable. Assign super-user or recovery roles with strict control.
 
 - **No logging review.** IRM logs show misuse only if someone reads them. Alert on unusual opens and review access reports with project owners.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain IRM objectives: persistent protection, rights, dynamic policy, expiration and auditing.
 - Describe provisioning and access models, including external users and offline access.
 - Know the role of keys, certificates and license issuance and revocation.
 - Recognize IRM limits and complementary controls.
+:::
 
 ## Summary
 

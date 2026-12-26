@@ -1,14 +1,42 @@
 ---
 id: ccsp-l-4.4
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-4.4
 lang: zh-hans
-title: "云软件保证与验证"
-summary: "如何针对安全性测试云软件：CI/CD 中的功能与非功能测试、安全测试方法（黑盒、白盒、SAST、DAST、IAST、SCA）、质量保证以及滥用案例测试。"
+title: 云软件保证与验证
+summary: 如何针对安全性测试云软件：CI/CD 中的功能与非功能测试、安全测试方法（黑盒、白盒、SAST、DAST、IAST、SCA）、质量保证以及滥用案例测试。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/218/final
+  title: NIST SP 800-218, SSDF
+  checked: 2026-11-24
+  expect:
+  - secure software development framework
+- url: https://csrc.nist.gov/pubs/sp/800/115/final
+  title: NIST SP 800-115, Technical Guide to Information Security Testing and Assessment
+  checked: 2026-11-24
+  expect:
+  - security testing
+- url: https://owasp.org/www-project-application-security-verification-standard/
+  title: OWASP ASVS
+  checked: 2026-11-24
+  expect:
+  - asvs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家电子商务公司每天向生产环境部署 30 次。六个月前进行的最近一次渗透测试发现了一个已在生产环境中存在数周的注入漏洞，而且一家竞争对手还因存在漏洞的开源库遭到了利用。CTO 希望安全测试能够跟上持续交付的节奏，同时又不阻塞每一次发布。云安全经理必须设计这套测试方案。
+:::
 
 ## 核心知识
 
@@ -90,8 +118,11 @@ def test_checkout_rejects_client_side_price():
 
 自动化工具会产生噪音。应指定负责人对规则进行调优、在提供合理依据后抑制已确认的误报，并跟踪趋势。开发人员会信任准确的工具；不准确的工具则会被绕过。
 
-## 常见误区
+:::predict 服务负责人发现，共享管理员账户执行了一项生产变更，但工单没有注明个人，日志也只保留七天。下一项控制决策是什么？
+负责人应要求日常管理使用可追责到个人的身份，并在获批的保留期限内将变更记录保存在中央审计系统。当前记录无法可靠地归属操作人员，也无法支持后续审查。首先关联变更窗口、部署记录和可用的服务提供商日志，以确定变更内容及其是否获批。然后移除日常共享访问，定义受监控的紧急访问路径，并确保日志记录操作者、时间、目标、操作和结果。与事件调查人员一起测试日志检索，并确认存储受到保护，不会被日志所记录活动的同一批管理员篡改。不要声称归属情况超出证据所能证明的范围；记录保留期限缺口和整改负责人。
+:::
 
+:::warning 常见误区
 - **仅靠年度渗透测试。** 漏洞会潜伏数月之久。应增加持续的自动化测试。
 - **只使用 SAST。** 它会漏掉运行时和配置问题。应结合 SAST、DAST、IAST 和 SCA。
 - **忽视开源组件。** 库中的已知漏洞是常见的攻击路径。应使用 SCA。
@@ -100,13 +131,14 @@ def test_checkout_rejects_client_side_price():
 - **缺乏规则调优。** 误报会消耗信任。应持续调优并跟踪结果。
 
 - **只测试应用而不测试基础设施。** 错误配置的存储和权限会绕过安全的代码。也必须扫描模板和运行中的环境。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 在 CI/CD 中结合功能测试与非功能测试。
 - 对比黑盒测试、白盒测试、SAST、DAST、IAST、SCA 和渗透测试。
 - 将质量保证实践和基于严重程度的修复时限应用于安全缺陷。
 - 使用源自威胁模型的滥用案例测试。
+:::
 
 ## 总结
 

@@ -1,14 +1,43 @@
 ---
 id: ccsp-l-4.4
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-4.4
 lang: de
-title: "Cloud-Software-Absicherung und -Validierung"
-summary: "So testen Sie Cloud-Software auf Sicherheit: funktionale und nicht-funktionale Tests in CI/CD, Sicherheitstestmethoden (Black Box, White Box, SAST, DAST, IAST, SCA), Qualitätssicherung und Missbrauchsfalltests."
+title: Cloud-Software-Absicherung und -Validierung
+summary: 'So testen Sie Cloud-Software auf Sicherheit: funktionale und nicht-funktionale Tests in CI/CD, Sicherheitstestmethoden (Black Box, White
+  Box, SAST, DAST, IAST, SCA), Qualitätssicherung und Missbrauchsfalltests.'
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/218/final
+  title: NIST SP 800-218, SSDF
+  checked: 2026-11-24
+  expect:
+  - secure software development framework
+- url: https://csrc.nist.gov/pubs/sp/800/115/final
+  title: NIST SP 800-115, Technical Guide to Information Security Testing and Assessment
+  checked: 2026-11-24
+  expect:
+  - security testing
+- url: https://owasp.org/www-project-application-security-verification-standard/
+  title: OWASP ASVS
+  checked: 2026-11-24
+  expect:
+  - asvs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein E-Commerce-Unternehmen stellt 30-mal täglich Änderungen in der Produktion bereit. Der letzte Penetrationstest vor sechs Monaten deckte eine Injection-Schwachstelle auf, die bereits wochenlang produktiv war, und bei einem Wettbewerber wurde eine verwundbare Open-Source-Bibliothek ausgenutzt. Der CTO möchte Sicherheitstests, die mit Continuous Delivery Schritt halten, ohne jedes Release zu blockieren. Der Cloud-Sicherheitsmanager muss das Testkonzept entwerfen.
+:::
 
 ## Was Sie wissen müssen
 
@@ -90,8 +119,11 @@ Innerhalb von drei Monaten sinkt die mittlere Zeit von der Bekanntgabe einer ver
 
 Automatisierte Werkzeuge erzeugen Rauschen. Benennen Sie Verantwortliche, die Regeln feinabstimmen, bestätigte Fehlalarme mit Begründung unterdrücken und Trends auswerten. Entwickler vertrauen präzisen Werkzeugen; ungenaue werden umgangen.
 
-## Häufige Fehler
+:::predict Die für den Dienst verantwortliche Person stellt fest, dass ein gemeinsam genutztes Administratorkonto eine Änderung in der Produktionsumgebung vorgenommen hat. Im Ticket ist keine Einzelperson genannt und das Protokoll wird nur sieben Tage aufbewahrt. Welche Kontrollentscheidung ist als Nächstes erforderlich?
+Die verantwortliche Person sollte für die routinemäßige Administration individuelle, eindeutig zuordenbare Identitäten verlangen und den Änderungsnachweis im zentralen Auditsystem während der genehmigten Aufbewahrungsfrist sichern. Mit dem aktuellen Nachweis lässt sich die Aktion weder zuverlässig einer Person zuordnen noch später prüfen. Gleichen Sie zuerst das Änderungsfenster, den Bereitstellungsdatensatz und verfügbare Anbieterprotokolle ab, um festzustellen, was geändert wurde und ob die Änderung genehmigt war. Entfernen Sie anschließend den gemeinsam genutzten Routinezugriff, legen Sie einen überwachten Notfallzugang fest und stellen Sie sicher, dass das Protokoll handelnde Person, Zeitpunkt, Ziel, Aktion und Ergebnis erfasst. Prüfen Sie gemeinsam mit den für die Untersuchung von Vorfällen zuständigen Personen, ob sich die Daten abrufen lassen. Stellen Sie sicher, dass der Speicher vor denselben Administratoren geschützt ist, deren Aktivitäten dort protokolliert werden. Behaupten Sie keine Zuordnung, die über die verfügbaren Nachweise hinausgeht. Dokumentieren Sie die Lücke bei der Aufbewahrung und die für ihre Behebung verantwortliche Person.
+:::
 
+:::warning Häufige Fehler
 - **Nur jährliche Penetrationstests.** Schwachstellen bleiben monatelang bestehen. Ergänzen Sie kontinuierliche automatisierte Tests.
 - **Nur SAST.** Es übersieht Laufzeit- und Konfigurationsprobleme. Kombinieren Sie SAST, DAST, IAST und SCA.
 - **Open-Source-Komponenten ignorieren.** Bekannte Schwachstellen in Bibliotheken sind ein häufiger Angriffsweg. Nutzen Sie SCA.
@@ -100,13 +132,14 @@ Automatisierte Werkzeuge erzeugen Rauschen. Benennen Sie Verantwortliche, die Re
 - **Keine Feinabstimmung.** Fehlalarme untergraben das Vertrauen. Stimmen Sie Regeln ab und verfolgen Sie Trends.
 
 - **Die Anwendung testen, aber nicht die Infrastruktur.** Fehlkonfigurierter Speicher und Berechtigungen umgehen sicheren Code. Scannen Sie auch Vorlagen und laufende Umgebungen.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Kombinieren Sie funktionale und nicht-funktionale Tests in CI/CD.
 - Vergleichen Sie Black Box, White Box, SAST, DAST, IAST, SCA und Penetrationstests.
 - Wenden Sie QA-Praktiken und Behebungsfristen nach Schweregrad auf Sicherheitsfehler an.
 - Nutzen Sie Missbrauchsfalltests, die aus Bedrohungsmodellen abgeleitet sind.
+:::
 
 ## Zusammenfassung
 

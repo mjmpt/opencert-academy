@@ -1,14 +1,43 @@
 ---
 id: ccsp-l-4.7b
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-4.7
 lang: de
-title: "Autorisierungsmodelle, Geheimnisse und privilegierter Zugriff in Cloud-Anwendungen"
-summary: "Wie Sie Benutzer und Dienste in Cloud-Anwendungen autorisieren: rollen- und attributbasierte Zugriffskontrolle, Minimalprinzip, Dienstidentitäten und Secrets-Verwaltung, Privileged Access Management sowie Just-in-Time-Zugriff."
+title: Autorisierungsmodelle, Geheimnisse und privilegierter Zugriff in Cloud-Anwendungen
+summary: 'Wie Sie Benutzer und Dienste in Cloud-Anwendungen autorisieren: rollen- und attributbasierte Zugriffskontrolle, Minimalprinzip, Dienstidentitäten
+  und Secrets-Verwaltung, Privileged Access Management sowie Just-in-Time-Zugriff.'
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/210/final
+  title: NIST SP 800-210, General Access Control Guidance for Cloud Systems
+  checked: 2026-11-24
+  expect:
+  - access control
+- url: https://csrc.nist.gov/glossary/term/least_privilege
+  title: Least privilege (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - least privilege
+- url: https://csrc.nist.gov/pubs/sp/800/207/final
+  title: NIST SP 800-207, Zero Trust Architecture
+  checked: 2026-11-24
+  expect:
+  - zero trust
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Die Schadenanwendung eines Versicherers ist über zehn Jahre gewachsen. Sie hat 140 Rollen, viele mit sich überschneidenden Berechtigungen, Support-Mitarbeitende können die Schadensfälle jedes Kunden einsehen, Batch-Jobs laufen mit einem Datenbankkonto mit vollen Rechten, und Cloud-Administratoren behalten dauerhaften Owner-Zugriff „für Notfälle“. Ein Audit stuft übermäßige Zugriffsrechte als hohes Risiko ein. Der Identity-Architekt muss die Autorisierung für Benutzer, Dienste und Administratoren neu gestalten.
+:::
 
 ## Was Sie wissen müssen
 
@@ -88,8 +117,57 @@ Setzen Sie Autorisierung in jedem Dienst durch, nicht nur im Frontend. Übergebe
 
 Verfolgen Sie die Anzahl privilegierter Identitäten, dauerhafte versus JIT-Privilegien, Konten mit seit 90 Tagen ungenutzten Berechtigungen, Geheimnisse jenseits ihrer Rotationsfrist sowie die Zeit bis zum Entzug des Zugriffs bei Ausscheidenden. Berichten Sie Trends an das Risikokomitee.
 
-## Häufige Fehler
+:::predict Supportmitarbeitende sehen derzeit alle Schadensfälle, und Stapelverarbeitungsaufträge nutzen eine Datenbankidentität mit Vollzugriff. Welche Neugestaltung senkt die routinemäßige Gefährdung am stärksten und unmittelbar?
+Ersetzen Sie den weitreichenden Supportzugriff durch eine an einen Vorgang gebundene Regel, die eine Einsicht nur bei einem offenen, passenden Kundenkontakt-Ticket erlaubt. Geben Sie außerdem jedem Stapelverarbeitungsauftrag eine eigene Workload-Identität mit Berechtigungen nur für die erforderlichen Tabellen. Diese Änderungen betreffen zwei unterschiedliche Zugriffswege und sollten getrennt nachverfolgt werden. Für die Vorgangsbedingung braucht es eine klar verantwortliche Person, einen Auditdatensatz und ein Ablaufdatum, sobald das Ticket geschlossen wird. Für die Auftragsidentitäten braucht es ein Inventar, eine geprüfte Zuordnung von Aufträgen zu ihrem Datenbedarf und eine Überprüfung der wirksamen Berechtigungen nach der Bereitstellung. Entfernen Sie das dauerhaft verfügbare Konto mit Vollzugriff erst, wenn bestätigt wurde, dass jeder Auftrag mit seiner eingeschränkten Rolle funktioniert. Behalten Sie für außergewöhnliche Wartungsarbeiten einen überwachten Notfallprozess bei. Messen Sie, wie viele Personen weiterhin umfassenden Zugriff auf Schadensfälle haben und ob abgelehnte Anfragen den erwarteten Grenzen entsprechen.
+:::
 
+```oca-lab
+{
+  "id": "ccsp-access-decision-v1",
+  "type": "branch",
+  "title": "Zugriffsentscheidung prüfen",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Eine Schadenssachbearbeiterin kann Fälle aus allen Regionen einsehen. Welche Änderung sollte die Architektin zuerst prüfen?",
+      "choices": [
+        {
+          "label": "Für jede Schadenssachbearbeiterin eine weitere umfassende Rolle erstellen.",
+          "verdict": "avoid",
+          "outcome": "Der umfassende Zugriff und die Ausweitung der Rollen bleiben bestehen.",
+          "explain": "Eine weitere Rolle allein bildet die Ressourcengrenze nicht ab."
+        },
+        {
+          "label": "Eine Regionsbedingung ergänzen und erlaubte sowie abgelehnte Fälle testen.",
+          "verdict": "best",
+          "outcome": "Der routinemäßige Zugriff wird auf die Region des Schadensfalls begrenzt.",
+          "explain": "Die wirksame Berechtigung anhand realistischer Zuweisungen prüfen.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Der Stapelverarbeitungsauftrag funktioniert weiterhin nur mit seinem Datenbankkonto mit Vollzugriff. Was sollte als Nächstes geschehen?",
+      "choices": [
+        {
+          "label": "Das Konto sofort entfernen, ohne Abhängigkeiten zu prüfen.",
+          "verdict": "avoid",
+          "outcome": "Die Änderung könnte einen ungeprüften Auftrag unterbrechen.",
+          "explain": "Die benötigten Tabellen prüfen, bevor die alte Identität entfernt wird."
+        },
+        {
+          "label": "Eine eigene Workload-Identität pro Auftrag mit Rechten nur für erforderliche Tabellen testen.",
+          "verdict": "best",
+          "outcome": "Der Auftrag erhält eine eingeschränkte und zuordenbare Identität.",
+          "explain": "Den Erfolg des Auftrags bestätigen, bevor der umfassende Zugriff entfernt wird."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Häufige Fehler
 - **Rollenexplosion.** Hunderte Rollen werden unbeherrschbar. Nutzen Sie weniger Rollen mit Attributen.
 - **Autorisierung nur in der Benutzeroberfläche.** APIs bleiben offen. Setzen Sie sie in jedem Dienst durch.
 - **Geteilte Dienstkonten mit weitreichenden Rechten.** Eine Kompromittierung legt alles offen. Eine Identität pro Workload.
@@ -99,13 +177,14 @@ Verfolgen Sie die Anzahl privilegierter Identitäten, dauerhafte versus JIT-Priv
 
 - **Richtlinien verstreut im Code.** Regeln unterscheiden sich zwischen Diensten und lassen sich nicht auditieren. Zentralisieren Sie Richtliniendefinitionen und testen Sie sie.
 - **Kein Bericht über effektiven Zugriff.** Prüfer sehen nicht, wer was lesen darf. Stellen Sie Zugriffsberichte aus der Policy-Engine oder den Werkzeugen bereit.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Vergleichen Sie RBAC, ABAC und beziehungsbasierte Modelle.
 - Wenden Sie Minimalprinzip, Funktionstrennung und Need-to-Know an.
 - Nutzen Sie Workload-Identitäten und Secrets-Verwaltung für Dienste.
 - Implementieren Sie Privileged Access Management mit JIT, getrennten Konten und Break-Glass-Verfahren.
+:::
 
 ## Zusammenfassung
 

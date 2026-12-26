@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company has finished its cloud risk assessment and now must turn the treatments into a control plan for its hybrid environment: an on-premises warehouse server room, two cloud providers and a SaaS ERP. The auditor wants controls mapped to a framework, the operations team wants to know what to implement first, and the CFO wants to see that money goes to the biggest risks. The cloud security lead builds the control plan.
+:::
 
 ## What you need to know
 
@@ -109,22 +109,30 @@ Each control has an owner, an implementation date and evidence (configuration ex
 
 Controls must be checked, not just deployed: percentage of users with phishing-resistant MFA, number of public storage findings, mean time to revoke access for leavers, log source coverage, and alert response times. Report these to the risk committee so the control plan shows real reduction in risk.
 
-## Common pitfalls
+### Worked example: control evidence
 
+A control plan becomes useful when each requirement has an implementation owner and evidence source. For a privileged access control, evidence might include the approved role definition, current membership, elevation approval records, and a periodic review result. A policy document alone does not demonstrate that the production configuration follows it. The team also defines what happens when the control fails, who receives the alert, and how quickly access is removed. Provider inherited controls need evidence within scope for the service and period under review. Shared controls need a clear split: the provider may operate the platform capability while the customer configures its tenant policy. Metrics should measure coverage and operation, such as the portion of privileged users enrolled in the required authentication method and the time to revoke a departed worker. Sampling should be risk based and reproducible. Findings become tracked remediation items with owners and dates, then the next review confirms closure using evidence.
+
+:::predict An audit dashboard reports full privileged account coverage, but temporary support accounts are outside the inventory. What should the control owner verify?
+Reconcile the privileged role assignments with support and emergency account lists. Check approval, authentication and expiry evidence for each omitted identity. Recalculate coverage using the full population and schedule a follow-up check after the missing accounts are enrolled or disabled.
+:::
+
+:::warning Common pitfalls
 - **Controls without a framework mapping.** Audits become long debates. Map controls to standards.
 - **Shared identities and long-lived keys.** Accountability and security suffer. Unique identities, federated, keyless.
 - **Logging without correlation.** Signals stay isolated. Use a SIEM with correlation rules.
 - **Packet captures kept indefinitely.** They contain sensitive data. Retain briefly and protect.
 - **Forgetting on-premises parts of hybrid environments.** A weak server room undermines cloud controls. Include them.
 - **Controls deployed but never measured.** Gaps go unnoticed. Track effectiveness metrics.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Plan physical and environmental controls for on-premises parts of cloud environments.
 - Implement system, storage and communication protection.
 - Design identification, authentication and authorization for cloud environments.
 - Use audit mechanisms: log collection, correlation, packet capture.
 - Map controls to frameworks and prioritize by risk.
+:::
 
 ## Summary
 

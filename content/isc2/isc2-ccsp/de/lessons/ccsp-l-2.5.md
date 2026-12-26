@@ -1,14 +1,43 @@
 ---
 id: ccsp-l-2.5
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-2.5
 lang: de
-title: "Datenklassifizierung: Richtlinien, Mapping und Kennzeichnung"
-summary: "Wie Sie Datenklassifizierung in der Cloud planen und umsetzen: Klassifizierungsrichtlinien und -stufen, Zuordnung von Daten zu Klassifizierungen und Kontrollen, Kennzeichnung und Tagging von Ressourcen und Dokumenten sowie Automatisierung der Durchsetzung."
+title: 'Datenklassifizierung: Richtlinien, Mapping und Kennzeichnung'
+summary: 'Wie Sie Datenklassifizierung in der Cloud planen und umsetzen: Klassifizierungsrichtlinien und -stufen, Zuordnung von Daten zu Klassifizierungen
+  und Kontrollen, Kennzeichnung und Tagging von Ressourcen und Dokumenten sowie Automatisierung der Durchsetzung.'
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/final
+  title: NIST SP 800-53 Rev. 5
+  checked: 2026-11-24
+  expect:
+  - security and privacy controls
+- url: https://cloudsecurityalliance.org/research/cloud-controls-matrix
+  title: CSA Cloud Controls Matrix
+  checked: 2026-11-24
+  expect:
+  - cloud controls matrix
+- url: https://csrc.nist.gov/pubs/sp/800/122/final
+  title: NIST SP 800-122
+  checked: 2026-11-24
+  expect:
+  - personally identifiable information
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Ingenieurbüro hat ermittelt, wo seine sensiblen Daten liegen. Nun muss es entscheiden, wie jeder Datensatz zu schützen ist: Konstruktionszeichnungen für Verteidigungskunden, Personalakten von Mitarbeitenden, Finanzergebnisse vor der Veröffentlichung und Marketingmaterial. Derzeit entscheidet jedes Team selbst, sodass ein öffentlicher Marketing-Bucket und ein Bucket mit Verteidigungszeichnungen dieselben Einstellungen aufweisen. Der CISO fordert ein Klassifizierungsschema, das Mitarbeitende anwenden können und das Cloud-Kontrollen automatisch durchsetzen können.
+:::
 
 ## Was Sie wissen müssen
 
@@ -82,8 +111,59 @@ Innerhalb eines Quartals tragen alle 900 Buckets Tags, und Marketing- sowie Vert
 
 Klassifizierungen ändern sich: Finanzergebnisse werden nach der Veröffentlichung öffentlich, Verträge werden nach Ablauf weniger sensibel, und Aggregationen können sensibler sein als einzelne Datensätze. Legen Sie fest, wer eine Klassifizierung ändern darf (der Eigentümer), verlangen Sie eine Protokollierung der Änderung und überprüfen Sie Klassifizierungen regelmäßig.
 
-## Häufige Fehler
+:::predict Das Vorfallteam stellt fest, dass ein freigegebener Cloud-Ordner personenbezogene Datensätze enthält und keine aktuell zuständige zugriffsverantwortliche Person hat. Was sollte die Datenschutzverantwortliche zuerst festlegen?
+Die Verantwortliche sollte den Datenumfang, den rechtmäßigen Geschäftszweck, die rechenschaftspflichtige Serviceverantwortung und die Gruppe autorisierter Empfänger festlegen. Bis diese Angaben bestätigt sind, sollte der Zugriff eingeschränkt werden. Das Team sollte relevante Belege sichern, Meldepflichten und vertragliche Pflichten bewerten und einen Prüftermin festlegen. Eine allgemeine Richtlinienerklärung klärt nicht, wer diesen konkreten Datensatz verwenden darf.
+:::
 
+```oca-lab
+{
+  "id": "ccsp-2-5-privacy-review",
+  "type": "branch",
+  "title": "Einen freigegebenen Kundendatensatz prüfen",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "Ein Ordner enthält Kundendatensätze, und die geschäftlich verantwortliche Person hat das Unternehmen verlassen. Was ist die erste Entscheidung zur Zugriffskontrolle?",
+      "choices": [
+        {
+          "label": "Daten, Zweck und rechenschaftspflichtige Nachfolgeperson feststellen und den Zugriff bis zum Abschluss der Prüfung einschränken.",
+          "verdict": "best",
+          "outcome": "Der Datensatz hat eine festgelegte verantwortliche Person und einen definierten Prüfungsumfang.",
+          "explain": "Klassifizierung und Verantwortlichkeit bestimmen einen angemessenen Umgang.",
+          "next": "recipient"
+        },
+        {
+          "label": "Die bestehende breite Gruppe beibehalten, weil der Ordner intern ist.",
+          "verdict": "avoid",
+          "outcome": "Nicht erforderlicher Zugriff bleibt ohne Zustimmung einer verantwortlichen Person bestehen.",
+          "explain": "Ein interner Speicherort begründet keinen berechtigten Informationsbedarf."
+        }
+      ]
+    },
+    "recipient": {
+      "prompt": "Die Nachfolgeperson bestätigt, dass ein Partner für den Abgleich vier Felder benötigt, während der Ordner zwölf enthält. Was sollte die verantwortliche Person genehmigen?",
+      "choices": [
+        {
+          "label": "Nur die vier benötigten Felder über den genehmigten geschützten Kanal bereitstellen und die Löschbedingungen dokumentieren.",
+          "verdict": "best",
+          "outcome": "Die Übertragung entspricht dem Zweck und den Kontrollen für Empfänger.",
+          "explain": "Datenminimierung und Nutzungsbedingungen begrenzen die nachgelagerte Offenlegung."
+        },
+        {
+          "label": "Alle zwölf Felder senden, um eine spätere Anfrage zu vermeiden.",
+          "verdict": "avoid",
+          "outcome": "Bei der Übertragung werden Daten außerhalb des bestätigten Zwecks offengelegt.",
+          "explain": "Praktikabilität rechtfertigt keine sachfremden Felder."
+        }
+      ]
+    }
+  }
+}
+```
+
+Eine sorgfältige Prüfung unterscheidet außerdem zwischen Richtlinie und Beleg. Die Richtlinie kann Zugriffsprüfungen vorschreiben. Die Belege zeigen, ob die Prüfung für diesen Datensatz stattgefunden hat und ob veraltete Zugriffsrechte entfernt wurden. Die verantwortliche Person sollte den Genehmigungsnachweis, die Empfängerliste und das datierte Prüfergebnis aufbewahren. Stellt ein Anbieter eine Kontrolle bereit, prüft der Kunde weiterhin, ob der Beleg den relevanten Service und Zeitraum abdeckt. Ändert sich die Datennutzung, darf die ursprüngliche Genehmigung nicht als dauerhafte Erlaubnis gelten. Zweck, Empfänger und Aufbewahrungsentscheidung sind zu aktualisieren, anschließend ist die Änderung den betroffenen Teams mitzuteilen. Dadurch bleiben Datenschutzanforderungen mit dem regulären Cloudbetrieb verbunden und spätere Prüfungen lassen sich direkter durchführen.
+
+:::warning Häufige Fehler
 - **Zu viele Stufen.** Mitarbeitende können sie nicht unterscheiden und wählen zufällig. Bleiben Sie bei drei bis fünf Stufen.
 - **Klassifizierung ohne Kontrollen.** Labels allein verändern nichts. Verknüpfen Sie jede Stufe mit durchgesetzten Kontrollen.
 - **IT als Eigentümer der Klassifizierung.** Die Fachseite kennt die Auswirkungen. Machen Sie Dateneigentümer verantwortlich.
@@ -94,13 +174,14 @@ Klassifizierungen ändern sich: Finanzergebnisse werden nach der Veröffentlichu
 - **Nur neue Daten klassifizieren.** Alte Speicher behalten unbekannte Daten. Verbinden Sie die Klassifizierung mit der Ermittlung bestehender Daten.
 
 - **Unterschiedliche Schemata je Geschäftsbereich.** Kontrollen lassen sich unternehmensweit nicht automatisieren. Nutzen Sie ein einheitliches Schema und ordnen Sie lokale Kategorien diesem zu.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Eine Klassifizierungsrichtlinie mit Stufen, Kriterien, Rollen und Kontrollen erstellen.
 - Daten Klassifizierungen, Eigentümern, Standorten und Kontrollen zuordnen.
 - Labels und Tags auf Ressourcen, Dokumente und Felder anwenden und per Richtlinie durchsetzen.
 - Neuklassifizierung und Aggregationseffekte steuern.
+:::
 
 ## Zusammenfassung
 

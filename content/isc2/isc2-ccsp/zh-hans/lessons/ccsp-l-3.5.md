@@ -1,14 +1,42 @@
 ---
 id: ccsp-l-3.5
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-3.5
 lang: zh-hans
-title: "面向云的业务连续性与灾难恢复规划"
-summary: "如何在云环境中规划 BC 与 DR：策略选项、RTO/RPO 及恢复服务级别等业务需求、制定/实施与测试计划，以及提供商故障场景。"
+title: 面向云的业务连续性与灾难恢复规划
+summary: 如何在云环境中规划 BC 与 DR：策略选项、RTO/RPO 及恢复服务级别等业务需求、制定/实施与测试计划，以及提供商故障场景。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/34/r1/final
+  title: NIST SP 800-34 Rev. 1, Contingency Planning Guide
+  checked: 2026-11-24
+  expect:
+  - contingency planning
+- url: https://csrc.nist.gov/glossary/term/business_impact_analysis
+  title: Business impact analysis (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - business impact analysis
+- url: https://cloudsecurityalliance.org/research/guidance
+  title: CSA Security Guidance
+  checked: 2026-11-24
+  expect:
+  - security guidance
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家物流公司在单一云服务提供商的单一区域运行其路线规划系统。去年的一次区域故障曾导致卡车停运六小时，而一家合作伙伴遭遇的勒索软件攻击表明，拥有管理员权限的攻击者可以删除备份。董事会要求云安全经理制定一份连续性与恢复计划：哪些业务必须保持运行、必须以多快的速度恢复、如果整个提供商不可用会发生什么，以及公司如何确认该计划确实有效。
+:::
 
 ## 核心知识
 
@@ -80,21 +108,25 @@ NIST SP 800-34 描述了应急规划步骤：制定策略、开展业务影响�
 
 连续性同样取决于人员与供应商：值班人员在中断期间能够访问恢复工具、公司聊天服务宕机时的备用沟通渠道、提供商支持的联系方式，以及明确提供商在事件期间义务的合同条款。请将这些内容纳入计划和演练中。
 
-## 常见误区
+:::predict 路由服务达到了区域 RTO，但 DNS 延迟了驱动程序解析，且一项服务缺少机密信息。经理在将故障转移计为成功之前，应要求什么？
+经理应将此次测试视为部分通过，而不能据此证明服务已准备就绪。测得的 48-minute 恢复时间、两分钟数据丢失和 75 % 容量符合既定目标。然而，驱动程序解析延迟和机密信息缺失表明，部分用户和一项依赖无法按时恢复。将这两个缺口记录为整改措施，指定负责人和日期，并在降低 DNS TTL、复制机密信息后重新执行故障转移。下一次演练应从用户侧测量，包括调度访问和路由信息新鲜度。将服务提供商范围的备用方案单独处理，因为区域测试不能证明服务能从服务提供商中断中恢复。
+:::
 
+:::warning 常见误区
 - **没有 BIA 就设定 DR 目标。** 投入与需求不匹配。请从 BIA 开始。
 - **使用生产凭据即可访问备份。** 攻击者会直接删除备份。请隔离账号并锁定备份。
 - **遗漏依赖项。** 身份、DNS、密钥和机密凭据在恢复环境中也必须可用。
 - **计划从未测试。** 真实的 RTO 未知。请测试并记录结果。
 - **忽视提供商级故障。** 关键服务的集中度风险真实存在。请至少规划一个最小降级方案。
 - **计划仅保存在已故障的环境中。** 请确保脱机状态下也能获取计划副本。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 定义 BC 与 DR，并从 BIA 推导出 RTO、RPO、RSL 和 MTD。
 - 选择云恢复策略，并针对可用区、区域、提供商及账号被攻陷场景制定计划。
 - 保护备份与恢复能力。
 - 制定、实施计划并使用恰当的测试类型进行验证。
+:::
 
 ## 总结
 

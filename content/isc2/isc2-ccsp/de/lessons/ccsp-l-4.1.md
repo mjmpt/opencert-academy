@@ -1,14 +1,48 @@
 ---
 id: ccsp-l-4.1
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-4.1
 lang: de
-title: "Schulung und Awareness für Cloud-Anwendungssicherheit"
-summary: "Wie Sie Bewusstsein für Anwendungssicherheit bei Cloud-Entwicklern aufbauen: Grundlagen der Cloud-Entwicklung, häufige Fehler sowie bekannte Schwachstellenlisten wie OWASP Top 10, ASVS, API Security Top 10, LLM Top 10 und SANS Top 25."
+title: Schulung und Awareness für Cloud-Anwendungssicherheit
+summary: 'Wie Sie Bewusstsein für Anwendungssicherheit bei Cloud-Entwicklern aufbauen: Grundlagen der Cloud-Entwicklung, häufige Fehler sowie
+  bekannte Schwachstellenlisten wie OWASP Top 10, ASVS, API Security Top 10, LLM Top 10 und SANS Top 25.'
+origin: ai-draft
+sources:
+- url: https://owasp.org/www-project-top-ten/
+  title: OWASP Top 10
+  checked: 2026-11-24
+  expect:
+  - web application security risks
+- url: https://owasp.org/www-project-application-security-verification-standard/
+  title: OWASP Application Security Verification Standard
+  checked: 2026-11-24
+  expect:
+  - asvs
+- url: https://owasp.org/API-Security/
+  title: OWASP API Security Project
+  checked: 2026-11-24
+  expect:
+  - api security
+- url: https://genai.owasp.org/llm-top-10/
+  title: OWASP Top 10 for LLM Applications
+  checked: 2026-11-24
+  expect:
+  - llm
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Die Entwickler eines Fintech-Unternehmens sind von einem On-Premises-Monolithen auf Microservices in einer Public Cloud umgestiegen. Innerhalb von sechs Monaten fand das Sicherheitsteam Folgendes: eine fest im Code hinterlegte und öffentlich lesbare Storage-Bucket-URL, eine API, die Daten anderer Kunden zurückgab, wenn eine ID in der URL geändert wurde, Secrets in Container-Images sowie einen neuen Chatbot, der dazu gebracht werden konnte, seinen System-Prompt preiszugeben. Der CISO bittet den Cloud-Security-Manager um ein Awareness-Programm für Anwendungssicherheit, das die Arbeitsweise der Entwickler verändert und nicht nur aus einer jährlichen Folienpräsentation besteht.
+:::
 
 ## Was Sie wissen müssen
 
@@ -87,8 +121,57 @@ def get_account(account_id: str, user=Depends(current_user)):
 
 Awareness-Programme funktionieren, wenn Führungskräfte Zeit für Schulungen einräumen und Sicherheitsbefunde als Teil der Qualität behandeln. Nehmen Sie Sicherheitsziele in Teamziele auf, würdigen Sie Behebungen und vermeiden Sie Schuldzuweisungen bei gefundenen Schwachstellen, damit Entwickler Probleme offen melden und beheben.
 
-## Häufige Fehler
+:::predict Das Fintech entdeckte einen öffentlich zugänglichen Bucket, API-Zugriffe auf Daten anderer Kunden und Geheimnisse in Images. Welches Schulungssignal sollte der CISO zuerst priorisieren, und wie sollten Teams belegen, dass sich das Verhalten geändert hat?
+Priorisieren Sie Prüfungen der Berechtigungen bei der API-Entwicklung, weil der beobachtete Fehler Datensätze eines anderen Kunden offenlegte, sobald eine Kennung geändert wurde. Verbinden Sie rollenbezogene Übungen mit einer Prüfungsfrage, ob der Aufrufer genau auf das betreffende Objekt zugreifen darf. Sorgen Sie außerdem dafür, dass die Rückmeldung der Pipeline bei einem einschlägigen Prüfungsfehler auf diese Übung verweist. Für die Befunde zu Bucket und Image sind eigene Beispiele zur Konfiguration und zum Umgang mit Geheimnissen nötig, denn eine allgemeine Lektion vermittelt nicht alle drei Verhaltensweisen. Erfassen Sie Befunde nach Kategorie in Reviews und im Produktivbetrieb, vergleichen Sie die Entwicklung über mehrere Quartale und prüfen Sie Korrekturen auf Rückfälle. Eine niedrigere Anzahl ist nur dann aussagekräftig, wenn Teams weiterhin Befunde melden und die Kennzahl tatsächliche Offenlegung abbildet, statt Meldungen zu unterdrücken.
+:::
 
+```oca-lab
+{
+  "id": "ccsp-appsec-training-v1",
+  "type": "branch",
+  "title": "Schulungsmaßnahme auswählen",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Bei einer Prüfung wird festgestellt, dass eine API den Datensatz eines anderen Kunden zurückgibt, wenn ein Aufrufer eine ID ändert. Welche Schulungsmaßnahme sollte die verantwortliche Person priorisieren?",
+      "choices": [
+        {
+          "label": "Die allgemeine jährliche Präsentation zur Sicherheit erneut zeigen.",
+          "verdict": "avoid",
+          "outcome": "Das beobachtete Verhalten der API bleibt unverändert.",
+          "explain": "Allgemeine Sicherheitsaufklärung übt die fehlende Berechtigungsprüfung nicht ein."
+        },
+        {
+          "label": "Berechtigungen auf Objektebene üben und eine Prüfungsfrage zur Eigentümerschaft durch den Aufrufer ergänzen.",
+          "verdict": "best",
+          "outcome": "Teams lernen die konkrete Schutzmaßnahme kennen, die der beobachteten Offenlegung entgegenwirkt.",
+          "explain": "Der Befund betrifft den Zugriff auf jedes angeforderte Objekt.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Die Pipeline meldet eine ähnliche Änderung. Welche Rückmeldung unterstützt das Lernen am besten?",
+      "choices": [
+        {
+          "label": "Das Ergebnis unterdrücken, damit der Sprint abgeschlossen werden kann.",
+          "verdict": "avoid",
+          "outcome": "Die riskante Änderung kann ohne Prüfung übernommen werden.",
+          "explain": "Zeitdruck löst die Sicherheitsanforderung nicht."
+        },
+        {
+          "label": "Eine kurze Erklärung anzeigen und auf das passende Beispiel für sichere APIs verweisen.",
+          "verdict": "best",
+          "outcome": "Die entwickelnde Person erhält rechtzeitig konkrete Hinweise, mit denen sie handeln kann.",
+          "explain": "Eine sofortige Rückmeldung verbindet den Befund mit der jeweiligen Aufgabe."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Häufige Fehler
 - **Allgemeine jährliche Folienpräsentationen.** Sie ändern kein Verhalten. Nutzen Sie praxisnahe, rollenbasierte Schulungen.
 - **Nur die OWASP Top 10 schulen.** API-, Cloud-Konfigurations- und KI-Risiken benötigen eigene Inhalte.
 - **Annahme, interne Dienste seien vertrauenswürdig.** Jeder Aufruf braucht Authentifizierung und Autorisierung.
@@ -97,12 +180,13 @@ Awareness-Programme funktionieren, wenn Führungskräfte Zeit für Schulungen ei
 - **Schuldzuweisungen an Entwickler.** Probleme werden verborgen. Pflegen Sie eine Lernkultur.
 
 - **Schulungsinhalte, die sich nie ändern.** Angriffstechniken und der Stack des Unternehmens entwickeln sich weiter. Überprüfen Sie die Inhalte jedes Jahr anhand aktueller Befunde und Vorfälle.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Identifizieren von Grundlagen der Cloud-Entwicklung und häufigen Fehlern.
 - Kennen des Zwecks von OWASP Top 10, ASVS, API Security Top 10, LLM Top 10 und SANS/CWE Top 25.
 - Gestalten wirksamer, rollenbasierter Awareness-Programme mit Champions und Kennzahlen.
+:::
 
 ## Zusammenfassung
 

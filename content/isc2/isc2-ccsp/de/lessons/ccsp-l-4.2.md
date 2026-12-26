@@ -1,14 +1,43 @@
 ---
 id: ccsp-l-4.2
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-4.2
 lang: de
-title: "Der sichere Softwareentwicklungslebenszyklus (Secure SDLC)"
-summary: "Wie der sichere SDLC funktioniert: geschäftliche und Sicherheitsanforderungen, Phasen von Planung und Entwurf über Codierung, Tests, Deployment und Wartung, Wasserfall gegenüber agilen und DevOps-Methoden sowie die Einordnung von Sicherheitsaktivitäten."
+title: Der sichere Softwareentwicklungslebenszyklus (Secure SDLC)
+summary: 'Wie der sichere SDLC funktioniert: geschäftliche und Sicherheitsanforderungen, Phasen von Planung und Entwurf über Codierung, Tests,
+  Deployment und Wartung, Wasserfall gegenüber agilen und DevOps-Methoden sowie die Einordnung von Sicherheitsaktivitäten.'
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/218/final
+  title: NIST SP 800-218, Secure Software Development Framework
+  checked: 2026-11-24
+  expect:
+  - secure software development framework
+- url: https://owasp.org/www-project-application-security-verification-standard/
+  title: OWASP ASVS
+  checked: 2026-11-24
+  expect:
+  - asvs
+- url: https://owasp.org/www-community/Threat_Modeling
+  title: OWASP Threat Modeling
+  checked: 2026-11-24
+  expect:
+  - threat model
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Eine Behörde des öffentlichen Sektors beauftragt einen externen Auftragnehmer mit einem Bürgerportal, während das eigene Team interne Cloud-Dienste in Zwei-Wochen-Sprints entwickelt. Der Rechnungshof fragt nach, wie Sicherheit bei beiden Vorhaben in die Softwareentwicklung integriert wird. Der bestehende Standard der Behörde für sichere Entwicklung ist zehn Jahre alt und geht von einem Wasserfallprojekt mit einem einzigen Sicherheitstest vor dem Go-Live aus. Der Cloud-Security-Manager muss einen sicheren SDLC beschreiben, der sowohl für beauftragte als auch für agile Entwicklung funktioniert.
+:::
 
 ## Was Sie wissen müssen
 
@@ -88,8 +117,11 @@ Akzeptanzkriterien:
 
 Fehler, die im Entwurf gefunden werden, lassen sich weitaus günstiger beheben als Fehler, die in der Produktion entdeckt werden, wo Notfall-Releases, Datenbereinigung und mitunter Benachrichtigungen über Datenschutzverletzungen nötig sind. Das ist der Business Case für frühzeitige Investitionen in Bedrohungsmodellierung und automatisierte Prüfungen.
 
-## Häufige Fehler
+:::predict Die Behörde arbeitet in zweiwöchigen Sprints, ihr Auftragnehmer unterliegt jedoch weiterhin einem zehn Jahre alten Wasserfallstandard. Welche Nachweise sollte die Behörde bei der Freigabe verlangen?
+Verlangen Sie Nachweise aus dem gesamten Entwicklungsverlauf: genehmigte Sicherheitsanforderungen mit prüfbaren Abnahmekriterien, ein aktuelles Bedrohungsmodell für geänderte Datenflüsse, Ergebnisse der Peer-Reviews und der Pipeline für Code, Abhängigkeiten, Geheimnisse und Infrastruktur sowie Sicherheitstestergebnisse für das ausgewählte ASVS-Niveau. Der Auftragnehmer sollte die vereinbarten Scanberichte und den Stand der Behebung vorlegen. Die Behörde behält ihren unabhängigen Test vor der Freigabe und die formelle Genehmigung des öffentlichen Portals bei. Ein Abschlussbericht kann fehlende Nachweise zu Entwurf oder Betrieb nicht ersetzen. Die Behörde sollte außerdem sicherstellen, dass kritische Befunde behoben oder vom zuständigen Risikoverantwortlichen formell akzeptiert wurden und dass der Betrieb vor der Bereitstellung eine verantwortliche Person, Überwachung und einen Plan zur Reaktion auf Schwachstellen hat. So erhalten iterativ arbeitende Teams einen Freigabenachweis, ohne vorzugeben, ihre Arbeit sei in aufeinanderfolgenden Phasen erfolgt.
+:::
 
+:::warning Häufige Fehler
 - **Sicherheit erst am Ende.** Späte Befunde verzögern den Start oder werden unbehoben akzeptiert. Bauen Sie Sicherheit ab den Anforderungen ein.
 - **Nicht testbare Sicherheitsanforderungen.** "Muss sicher sein" lässt sich nicht überprüfen. Nutzen Sie konkrete Anforderungen wie ASVS-Punkte.
 - **Agil ohne Sicherheit in der Definition of Done.** Sicherheitsschulden häufen sich an.
@@ -98,13 +130,14 @@ Fehler, die im Entwurf gefunden werden, lassen sich weitaus günstiger beheben a
 - **Außerbetriebnahme vergessen.** Alte Dienste behalten Zugangsdaten und Daten. Legen Sie sie ordnungsgemäß still.
 
 - **Gleiche Prüftiefe für jede Anwendung.** Tools mit niedrigem Risiko erhalten schwere Prozesse und solche mit hohem Risiko zu wenig. Legen Sie die Stufe nach Klassifizierung und Exposition fest.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Übersetzen geschäftlicher Anforderungen in testbare Sicherheitsanforderungen unter Nutzung von Standards wie ASVS.
 - Einordnen von Sicherheitsaktivitäten in jede SDLC-Phase.
 - Vergleichen von Wasserfall-, agilen und DevOps-Ansätzen und Anpassen der Sicherheit an jeden Ansatz.
 - Anwenden von Anforderungen an einen sicheren SDLC auf beauftragte Entwicklung.
+:::
 
 ## Zusammenfassung
 

@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company runs its route planning on one cloud provider in one region. A regional outage last year stopped trucks for six hours, and a ransomware attack at a partner showed that backups can be deleted by attackers with admin access. The board asks the cloud security manager for a continuity and recovery plan: what must keep running, how fast it must come back, what happens if the whole provider is unavailable, and how the company will know the plan works.
+:::
 
 ## What you need to know
 
@@ -100,21 +100,25 @@ Actions: lower TTL to 60 s; replicate secrets; retest in Q1
 
 Continuity also depends on people and suppliers: on-call staff who can reach the tools during an outage, alternate communication channels if the company's chat service is down, contact details for provider support, and contracts that state provider obligations during incidents. Include these in the plan and in exercises.
 
-## Common pitfalls
+:::predict The route service met its regional RTO, but DNS delayed drivers and one service lacked secrets. What should the manager require before counting failover as successful?
+The manager should treat the test as a partial pass, not as proof that the service is ready. The measured 48-minute recovery, two-minute data loss and 75 percent capacity meet the stated targets. However, the delayed driver resolution and missing secrets show that some users and one dependency could not recover on schedule. Record both gaps as corrective actions, assign owners and dates, and rerun the failover after lowering DNS TTL and replicating the secrets. The next exercise should measure from the user side, including dispatch access and route freshness. Keep the provider-wide fallback separate because a regional test does not demonstrate recovery from a provider outage.
+:::
 
+:::warning Common pitfalls
 - **DR targets without a BIA.** Spending does not match need. Start with the BIA.
 - **Backups reachable with production credentials.** Attackers delete them. Separate and lock.
 - **Forgetting dependencies.** Identity, DNS, keys and secrets must also be available in recovery.
 - **Plans never tested.** Real RTO is unknown. Test and record.
 - **Ignoring provider-wide failures.** Concentration risk is real for critical services. Plan at least a minimal fallback.
 - **Plans stored only in the failed environment.** Keep copies accessible offline.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define BC and DR, and derive RTO, RPO, RSL and MTD from the BIA.
 - Choose cloud recovery strategies and plan for zone, region, provider and account compromise scenarios.
 - Protect backups and recovery capability.
 - Create, implement and test plans with appropriate test types.
+:::
 
 ## Summary
 

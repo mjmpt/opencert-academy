@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A bank's enterprise risk committee reviews cloud risk for the first time as a top-ten enterprise risk. Members ask: how risky are our providers, who owns cloud data risks, what must we disclose to regulators and investors, how do we measure cloud risk, and are we within appetite? The cloud security manager prepares the committee pack.
+:::
 
 ## What you need to know
 
@@ -111,22 +111,73 @@ Share of critical services on primary provider   88 %     90 %       Amber
 
 Cloud risk should not live only in the security team's register. Link cloud risks to enterprise risks (operational resilience, data protection, third-party risk), report them in the same format, and use the same appetite statements, so the board sees cloud risk in business terms.
 
-## Common pitfalls
+:::predict Evidence check: A critical cloud provider has a current assurance report, but your service owner reports that an alternate provider cannot accept the workload for several months. What should the risk owner record?
 
+Record the concentration and exit risk, the business impact of the delay, current mitigations, the accountable owner, and a dated treatment decision. The assurance report supports control assessment for its stated scope and period; it does not remove dependency risk or prove that exit is practical. Validate recovery assumptions with the service owner and track actions such as tested export procedures or an approved continuity plan. Report the residual risk at the cadence required by its tier.
+:::
+
+```oca-lab
+{
+  "id": "ccsp-6-4-provider-risk",
+  "type": "branch",
+  "title": "Assess provider dependency",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "A provider assurance report is current, but an alternate cannot take the workload for months. What should the risk owner assess?",
+      "choices": [
+        {
+          "label": "Close the risk because the assurance report is current.",
+          "verdict": "avoid",
+          "outcome": "The dependency remains untreated.",
+          "explain": "Assurance scope does not remove concentration risk."
+        },
+        {
+          "label": "Report scope and period, plus concentration and exit impact.",
+          "verdict": "best",
+          "outcome": "Control assurance and dependency risk are both visible.",
+          "explain": "The report does not prove that workload exit is practical.",
+          "next": "treatment"
+        }
+      ]
+    },
+    "treatment": {
+      "prompt": "The service owner confirms export steps are undocumented. What is a useful treatment action?",
+      "choices": [
+        {
+          "label": "Assign an owner to document and test an approved export plan.",
+          "verdict": "best",
+          "outcome": "Exit readiness becomes measurable.",
+          "explain": "A test can expose practical gaps before a disruption."
+        },
+        {
+          "label": "Record the risk as accepted with no owner or review date.",
+          "verdict": "avoid",
+          "outcome": "No one is accountable for reassessment.",
+          "explain": "Treatment needs ownership and follow-up."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Cloud risk handled only by IT.** Business owners must own risks.
 - **Unclear data roles.** Nobody is accountable. Define owner, controller, custodian, processor and steward.
 - **No appetite statement.** Decisions are inconsistent. Agree appetite with the board.
 - **KRIs without thresholds.** Numbers mean nothing. Set thresholds and actions.
 - **Ignoring concentration risk.** One provider failure affects everything. Measure and plan.
 - **Accepting risks without review.** Conditions change. Review accepted risks regularly.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Assess providers' risk management programs.
 - Distinguish data owner, controller, custodian, processor and steward.
 - Know transparency requirements (breach notification, SOX, GDPR).
 - Apply risk treatment within appetite, using recognized frameworks.
 - Use risk metrics and assess service, vendor, infrastructure and business risk.
+:::
 
 ## Summary
 

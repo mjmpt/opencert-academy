@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A wealth management firm learns that a former employee may have downloaded client portfolios before leaving for a competitor. The firm's lawyers want to know exactly what was accessed, when, from where and by whom, and they need evidence that will hold up in court. The cloud environment has logs, but some services only log administrative changes, file downloads from the document SaaS are not recorded, and log storage lets administrators delete entries. The cloud security manager must design logging that makes data events auditable and accountable.
+:::
 
 ## What you need to know
 
@@ -114,21 +114,29 @@ Accessed: 2026-11-19 by external counsel (read-only link, logged)
 
 Detailed logs of user activity are themselves personal data. Define the purposes of logging (security, compliance, investigation), limit access to logs, mask content that is not needed, set retention by purpose, and inform employees in policies. This keeps monitoring lawful and proportionate while preserving accountability.
 
-## Common pitfalls
+### Worked example: evidence handling
 
+An administrator reports an unexpected access event and asks the cloud team to preserve records. The responder identifies the relevant tenant, service, time range, and log sources before collection. Time settings matter because identity, application, and provider records may use different clocks. Preserve original exports, record who collected them, and calculate integrity checks where the approved process supports them. Store the evidence in a restricted location with access logging. Analysis copies should be distinguishable from preserved originals. The team documents each transfer and the reason for access, then follows the retention and legal hold instructions. A concise timeline can correlate events, but it should retain references to the underlying records so another reviewer can reproduce the conclusion. Avoid collecting unrelated customer content when metadata or a narrower window answers the question. These steps support reliable investigation while limiting additional exposure.
+
+:::predict An audit shows an object download by a shared integration identity. What evidence would support attributing it to a particular job?
+Match the object event to the identity session, job invocation and time window using request identifiers and synchronized timestamps. Preserve the original records and document gaps. If several jobs could have used the same session, report the ambiguity and assign distinct identities for future runs.
+:::
+
+:::warning Common pitfalls
 - **Only administrative logs.** Data reads and downloads go unrecorded. Enable data access logging for sensitive data.
 - **Logs without identity or source.** Events cannot be tied to a person. Capture user, device and IP.
 - **Unsynchronized clocks.** Timelines become unreliable. Use synchronized time and UTC.
 - **Administrators can delete logs.** Evidence can be destroyed. Use separate log accounts and write-once retention.
 - **No custody records.** Evidence is challenged in court. Document every handling step.
 - **Nobody reviews logs.** Misuse continues unnoticed. Alert and review regularly.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define event sources and the attributes events must include (identity, IP, geolocation, time, object).
 - Design logging collection, storage, integrity protection and analysis.
 - Explain chain of custody and non-repudiation for data events.
 - Balance accountability with privacy and proportionality.
+:::
 
 ## Summary
 

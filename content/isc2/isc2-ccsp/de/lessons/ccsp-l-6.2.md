@@ -1,14 +1,48 @@
 ---
 id: ccsp-l-6.2
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-6.2
 lang: de
-title: "Datenschutzfragen in der Cloud"
-summary: "Wie Datenschutz im Cloud Computing greift: vertragliche gegenüber gesetzlich regulierten privaten Daten, länderspezifische Gesetzgebung, Unterschiede zwischen Rechtsräumen, Datenschutzprinzipien und -standards wie ISO/IEC 27018 und DSGVO-Grundsätze sowie Datenschutz-Folgenabschätzungen."
+title: Datenschutzfragen in der Cloud
+summary: 'Wie Datenschutz im Cloud Computing greift: vertragliche gegenüber gesetzlich regulierten privaten Daten, länderspezifische Gesetzgebung,
+  Unterschiede zwischen Rechtsräumen, Datenschutzprinzipien und -standards wie ISO/IEC 27018 und DSGVO-Grundsätze sowie Datenschutz-Folgenabschätzungen.'
+origin: ai-draft
+sources:
+- url: https://commission.europa.eu/law/law-topic/data-protection_en
+  title: Data protection (European Commission)
+  checked: 2026-11-24
+  expect:
+  - data protection
+- url: https://www.iso.org/standard/27018
+  title: ISO/IEC 27018:2025, Guidelines for protection of PII in public clouds acting as PII processors
+  checked: 2026-11-27
+  expect:
+  - '27018'
+- url: https://www.nist.gov/privacy-framework
+  title: NIST Privacy Framework
+  checked: 2026-11-24
+  expect:
+  - privacy framework
+- url: https://csrc.nist.gov/pubs/sp/800/122/final
+  title: NIST SP 800-122
+  checked: 2026-11-24
+  expect:
+  - personally identifiable information
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Unternehmen für eine Gesundheits- und Fitness-App speichert Trainingseinheiten, Herzfrequenzdaten und Zahlungsdetails der Nutzer in einer Public Cloud und nutzt ein Analyse-SaaS. Es expandiert von Europa nach Brasilien und in die Vereinigten Staaten. Der Datenschutzbeauftragte muss klären: Welche Daten sind gesetzlich reguliert, welche nur vertraglich geschützt, welche Gesetze gelten in jedem Markt, was muss der Cloud-Anbieter als Auftragsverarbeiter leisten und ob die neue Funktion zur Auswertung von Herzfrequenzdaten eine Datenschutz-Folgenabschätzung erfordert.
+:::
 
 ## Was Sie wissen müssen
 
@@ -85,22 +119,73 @@ Restrisiko: niedrig (akzeptiert durch DSB, 2026-11-20)
 
 Verankern Sie Datenschutz von Anfang an in Systemen: weniger erheben, kürzer speichern, früh pseudonymisieren, Nutzern Kontrollmöglichkeiten geben und standardmäßig die datenschutzfreundlichsten Einstellungen wählen. Solche Entscheidungen sind einfacher als eine nachträgliche Anpassung nach einer behördlichen Anfrage.
 
-## Häufige Fehler
+:::predict Nachweis prüfen: Ein Produktteam möchte Supportdatensätze von Kunden in einen neuen Analysearbeitsbereich kopieren. Die Datensätze enthalten Kontaktdaten und Freitextnotizen, und der vorgeschlagene Arbeitsbereich hat eine größere Benutzergruppe. Was sollte die Datenschutzprüfung verlangen?
 
+Das Team muss vor der Genehmigung des Kopierens Zweck, Datenfelder, Benutzer, Aufbewahrungsdauer und Übertragungsweg angeben. Nicht benötigte Felder entfernen, den Zugriff auf die genehmigte Analysegruppe beschränken und Lösch- sowie Prüftermine festlegen. Prüfen, ob die neue Nutzung und der Speicherort mit dem ursprünglichen Hinweis und den geltenden Pflichten vereinbar sind. Sind Zweck oder Schutzmaßnahmen unklar, die Übertragung aussetzen und die Datenschutzfolgenprüfung abschließen. Sicherheitskontrollen unterstützen den Datenschutz, begründen aber keinen zulässigen Zweck.
+:::
+
+```oca-lab
+{
+  "id": "ccsp-6-2-privacy-review",
+  "type": "branch",
+  "title": "Eine geplante Datennutzung prüfen",
+  "start": "purpose",
+  "nodes": {
+    "purpose": {
+      "prompt": "Ein Team schlägt vor, Supportdatensätze für Analysen in eine größere Benutzergruppe zu kopieren. Was sollte die prüfende Person zuerst klären?",
+      "choices": [
+        {
+          "label": "Genehmigen, weil das Quellsystem die Datensätze bereits speichert.",
+          "verdict": "avoid",
+          "outcome": "Die neue Nutzung wurde noch nicht bewertet.",
+          "explain": "Die bestehende Speicherung genehmigt weder einen breiteren Zugriff noch einen neuen Zweck."
+        },
+        {
+          "label": "Zweck, erforderliche Felder, Benutzer, Aufbewahrung und Übertragungsweg.",
+          "verdict": "best",
+          "outcome": "Die geplante Verarbeitung kann im jeweiligen Kontext bewertet werden.",
+          "explain": "Diese Angaben legen Nutzung und Gefährdung offen.",
+          "next": "safeguards"
+        }
+      ]
+    },
+    "safeguards": {
+      "prompt": "Der Zweck ist genehmigt, aber Freitextnotizen werden für die Analyse nicht benötigt. Was sollte vor der Übertragung geschehen?",
+      "choices": [
+        {
+          "label": "Nicht benötigte Notizen ausschließen und den Zugriff auf die genehmigte Gruppe beschränken.",
+          "verdict": "best",
+          "outcome": "Die Übertragung wird auf das Nötige begrenzt und der Zugriff eingegrenzt.",
+          "explain": "Datenminimierung und Zugriffskontrolle begegnen unterschiedlichen Risiken."
+        },
+        {
+          "label": "Alle Felder kopieren und sich auf die Anmeldung am Arbeitsbereich verlassen.",
+          "verdict": "avoid",
+          "outcome": "Nicht benötigte personenbezogene Daten werden offengelegt.",
+          "explain": "Anmeldung verringert nicht die unnötige Datenerhebung."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Häufige Fehler
 - **Alle privaten Daten gleich behandeln.** Regulierte und vertragliche Daten begründen unterschiedliche Pflichten.
 - **Keine Auftragsverarbeitungsverträge mit Anbietern.** In vielen Rechtsräumen gesetzlich vorgeschrieben. Schließen Sie diese ab.
 - **Unterschiede zwischen Rechtsräumen ignorieren.** Einwilligungs- und Meldepflichten variieren. Passen Sie sich je Markt an.
 - **Vollständige personenbezogene Daten an die Analyse senden.** Minimieren und pseudonymisieren Sie vorab.
 - **Die DSFA bei Gesundheitsdaten oder Profiling auslassen.** Aufsichtsbehörden erwarten sie. Prüfen Sie vor dem Start.
 - **Löschung erreicht Auftragsverarbeiter nicht.** Betroffenenanträge bleiben unvollständig. Leiten Sie Löschungen weiter.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Vertragliche und gesetzlich regulierte private Daten unterscheiden.
 - Datenschutzprinzipien und Betroffenenrechte anwenden.
 - Pflichten von Verantwortlichen, Auftragsverarbeitern und Unterauftragsverarbeitern erläutern.
 - Länderspezifische Datenschutzgesetze und Übermittlungsregeln vergleichen.
 - ISO/IEC 27018 sowie PIAs bzw. DSFAs einsetzen.
+:::
 
 ## Zusammenfassung
 

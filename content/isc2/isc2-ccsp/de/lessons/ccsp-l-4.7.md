@@ -1,14 +1,48 @@
 ---
 id: ccsp-l-4.7
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-4.7
 lang: de
-title: "Identity und Access Management für Cloud-Anwendungen: Föderation, SSO und MFA"
-summary: "Wie Sie IAM für Cloud-Anwendungen gestalten: Identity Provider und Föderation mit SAML und OpenID Connect, Single Sign-On, Multi-Faktor-Authentifizierung einschließlich phishing-resistenter Verfahren sowie Cloud Access Security Broker."
+title: 'Identity und Access Management für Cloud-Anwendungen: Föderation, SSO und MFA'
+summary: 'Wie Sie IAM für Cloud-Anwendungen gestalten: Identity Provider und Föderation mit SAML und OpenID Connect, Single Sign-On, Multi-Faktor-Authentifizierung
+  einschließlich phishing-resistenter Verfahren sowie Cloud Access Security Broker.'
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/63/4/final
+  title: NIST SP 800-63-4, Digital Identity Guidelines
+  checked: 2026-11-24
+  expect:
+  - digital identity
+- url: https://www.rfc-editor.org/rfc/rfc6749
+  title: RFC 6749, OAuth 2.0
+  checked: 2026-11-24
+  expect:
+  - oauth
+- url: https://www.rfc-editor.org/rfc/rfc7519
+  title: RFC 7519, JSON Web Token
+  checked: 2026-11-24
+  expect:
+  - json web token
+- url: https://csrc.nist.gov/glossary/term/multi_factor_authentication
+  title: Multi-factor authentication (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - authentication
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Eine Universität nutzt 60 SaaS-Anwendungen, drei Cloud-Anbieter und ein eigenes Studierendenportal. Studierende und Beschäftigte haben für viele Dienste separate Passwörter, Alumni-Konten werden nie entfernt, Forschende teilen sich Konten auf Labor-Cloud-Subscriptions, und eine Phishing-Kampagne hat im letzten Semester trotz SMS-Codes 40 Postfächer von Beschäftigten kompromittiert. Der neue Identity-Architekt soll ein IAM entwerfen, das eine Identität pro Person, starke Authentifizierung und Transparenz über die SaaS-Nutzung bietet.
+:::
 
 ## Was Sie wissen müssen
 
@@ -85,8 +119,11 @@ Bei der nächsten Phishing-Kampagne erbeuten Angreifer zwar Zugangsdaten einiger
 
 Da der IdP den Zugriff auf alles steuert, schützen Sie ihn wie kritische Infrastruktur: wenige Administratoren mit phishing-resistenter MFA und Just-in-Time-Rechteerhöhung, Überwachung von Konfigurationsänderungen (neue Föderationsvertrauensstellungen, Änderungen an MFA-Richtlinien), offline aufbewahrte Break-Glass-Konten sowie ein getesteter Plan für IdP-Ausfälle.
 
-## Häufige Fehler
+:::predict Bei einer Sicherheitsprüfung fallen eine neue Verbundvertrauensstellung und eine geänderte MFA-Richtlinie im Identitätsanbieter auf, aber es gibt keinen zugehörigen Änderungsdatensatz. Wie sollte das Reaktionsteam vorgehen?
+Behandeln Sie die Ereignisse als Konfigurationsänderungen mit hoher Priorität und gleichen Sie sie mit einem genehmigten Änderungsdatensatz und den ausführenden Administratoren ab. Lässt sich die Genehmigung nicht zeitnah feststellen, folgen Sie dem Vorfallverfahren, um die betroffene Vertrauensstellung oder Richtlinie sicher einzudämmen. Bewahren Sie Protokolle auf und vermeiden Sie ungeprüfte Änderungen, durch die legitime Benutzer ausgesperrt werden könnten. Prüfen Sie Anmelde- und Administrationsaktivitäten im betreffenden Zeitraum, ermitteln Sie, welche Anwendungen auf der Vertrauensstellung beruhten, und klären Sie, ob Sitzungen widerrufen werden müssen. Der Identitätsanbieter ist ein zentraler Kontrollpunkt für viele Dienste. Daher sind seine eigene Überwachung, ein geschützter Notfallzugang und ein Ausfallplan wichtig. Dokumentieren Sie Entscheidung, Nachweise und verantwortliche Person. Testen Sie anschließend die Weiterleitung von Warnmeldungen, damit künftige Änderungen die Reaktionskräfte rechtzeitig erreichen.
+:::
 
+:::warning Häufige Fehler
 - **Lokale Konten neben SSO.** Sie umgehen MFA und Deprovisionierung. Deaktivieren Sie sie in föderierten Apps.
 - **SMS als Haupt-MFA für Beschäftigte.** Es ist phishbar und anfällig für SIM-Swapping. Wechseln Sie zu phishing-resistenten Verfahren.
 - **Tokens akzeptieren, ohne Audience und Issuer zu prüfen.** Tokens für andere Apps werden angenommen. Validieren Sie alle Claims.
@@ -95,13 +132,14 @@ Da der IdP den Zugriff auf alles steuert, schützen Sie ihn wie kritische Infras
 - **Shadow IT ignorieren.** Daten fließen in unbekannte SaaS-Dienste. Nutzen Sie CASB-Erkennung und -Richtlinien.
 
 - **Lange Sitzungen ohne erneute Authentifizierung.** Ein gestohlenes Sitzungstoken funktioniert tagelang. Begrenzen Sie Sitzungslaufzeiten und verlangen Sie für sensible Aktionen eine erneute Authentifizierung.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Erklären Sie Identity Provider, Föderation und Protokolle (SAML, OIDC, OAuth 2.0, SCIM).
 - Entwerfen Sie SSO und schützen Sie den IdP.
 - Wählen Sie MFA-Verfahren aus und erkennen Sie phishing-resistente Optionen.
 - Nutzen Sie CASBs für Sichtbarkeit und Steuerung von SaaS sowie die Verwaltung des Identitätslebenszyklus.
+:::
 
 ## Zusammenfassung
 

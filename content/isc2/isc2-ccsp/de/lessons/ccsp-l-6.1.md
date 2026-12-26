@@ -1,14 +1,43 @@
 ---
 id: ccsp-l-6.1
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-6.1
 lang: de
-title: "Rechtliche Anforderungen und spezifische Risiken in der Cloud"
-summary: "Wie das Recht die Cloud-Nutzung prägt: widersprüchliche internationale Gesetzgebung, Bewertung cloud-spezifischer Rechtsrisiken, rechtliche Rahmenwerke und Leitlinien, eDiscovery, forensische Anforderungen sowie Datensouveränität."
+title: Rechtliche Anforderungen und spezifische Risiken in der Cloud
+summary: 'Wie das Recht die Cloud-Nutzung prägt: widersprüchliche internationale Gesetzgebung, Bewertung cloud-spezifischer Rechtsrisiken, rechtliche
+  Rahmenwerke und Leitlinien, eDiscovery, forensische Anforderungen sowie Datensouveränität.'
+origin: ai-draft
+sources:
+- url: https://commission.europa.eu/law/law-topic/data-protection_en
+  title: Data protection (European Commission)
+  checked: 2026-11-24
+  expect:
+  - data protection
+- url: https://csrc.nist.gov/pubs/sp/800/144/final
+  title: NIST SP 800-144, Guidelines on Security and Privacy in Public Cloud Computing
+  checked: 2026-11-24
+  expect:
+  - privacy
+- url: https://csrc.nist.gov/pubs/sp/800/86/final
+  title: NIST SP 800-86
+  checked: 2026-11-24
+  expect:
+  - forensic
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein europäisches Maschinenbauunternehmen möchte einen US-amerikanischen SaaS-Anbieter für Produktdaten sowie eine Cloud-Region in Asien für ein neues Werk nutzen. Die Rechtsabteilung äußert drei Bedenken: Ausländische Behörden könnten Zugriff auf die Daten verlangen, für einige Konstruktionen gelten Exportkontrollvorschriften, und ein anhängiges Gerichtsverfahren in einem anderen Land könnte die Herausgabe von Dokumenten aus der Cloud erfordern. Der Cloud Security Manager muss in enger Abstimmung mit der Rechtsabteilung die rechtlichen Risiken und die risikomindernden Kontrollen erläutern.
+:::
 
 ## Was Sie wissen müssen
 
@@ -74,21 +103,26 @@ Sicherheitsfachleute übersetzen rechtliche Anforderungen in Kontrollen und Nach
 
 Gesetze ändern sich häufig. Beauftragen Sie eine zuständige Person damit, Änderungen im Datenschutz-, Lokalisierungs- und KI-Recht in den Ländern zu verfolgen, in denen Sie tätig sind, und prüfen Sie bestehende Cloud-Regelungen, sobald sich Vorgaben ändern.
 
-## Häufige Fehler
+:::predict Nachweis prüfen: Ein Unternehmen speichert einen Supportdatensatz in einer Region, nutzt einen Anbieter in einer anderen und erhält eine rechtliche Anfrage, die über eine dritte Gerichtsbarkeit geleitet wurde. Was sollten die Datenschutz- und Rechtsteams vor einer Antwort klären?
 
+Die Speicherorte des Datensatzes, die Rollen des Anbieters, die geltenden Vertragsbedingungen und die Rechtsgrundlage der Anfrage ermitteln. Die Rechtsberatung soll die Anfrage und mögliche widersprüchliche Pflichten prüfen, bevor Daten offengelegt werden. Entscheidung, Umfang, Genehmigungen und erforderliche Mitteilungen an Kunden oder Aufsichtsbehörden dokumentieren. Eine Regionsangabe allein klärt weder, wer auf einen Datensatz zugreifen kann, noch welches Rechtsverfahren gilt. Die Antwort auf genehmigte Datensätze beschränken und den Entscheidungsverlauf sichern.
+:::
+
+:::warning Häufige Fehler
 - **Annehmen, dass nur ein Recht gilt.** Mehrere Rechtsordnungen können Zuständigkeit beanspruchen. Kartieren Sie diese.
 - **Support-Zugriffe ignorieren.** Lokal gespeicherte Daten können aus dem Ausland durch Support-Personal eingesehen werden. Prüfen und beschränken Sie dies.
 - **Keine Klausel zu behördlichen Anfragen.** Sie erfahren zu spät von Offenlegungen. Verhandeln Sie Benachrichtigungs- und Anfechtungspflichten.
 - **Exportkontrollierte Daten im allgemeinen SaaS speichern.** Der Zugriff durch ausländisches Personal kann gegen Exportvorschriften verstoßen. Isolieren Sie diese Daten.
 - **eDiscovery nicht testen.** Vorlagefristen werden verpasst. Testen Sie Suchläufe und Exporte.
 - **Sicherheit entscheidet Rechtsfragen allein.** Binden Sie die Rechtsabteilung ein.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Widersprüchliche internationale Gesetze und cloud-spezifische Rechtsrisiken erkennen.
 - Rechtliche Rahmenwerke und Leitlinien zur Gestaltung von Cloud-Entscheidungen nutzen.
 - eDiscovery und rechtmäßige forensische Erfassung in der Cloud planen.
 - Kontrollen für Datensouveränität anwenden: Standort, souveräne Angebote, kundeneigene Schlüssel, Verträge.
+:::
 
 ## Zusammenfassung
 

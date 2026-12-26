@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A fintech's developers moved from a monolith on-premises to microservices on a public cloud. In six months, security found: a storage bucket URL hard-coded and publicly readable, an API that returned other customers' data when an ID in the URL was changed, secrets in container images, and a new chatbot that could be tricked into revealing its system prompt. The CISO asks the cloud security manager for an application security awareness program that changes how developers work, not just a yearly slide deck.
+:::
 
 ## What you need to know
 
@@ -111,8 +111,57 @@ def get_account(account_id: str, user=Depends(current_user)):
 
 Awareness programs work when managers give time for training and treat security findings as part of quality. Include security goals in team objectives, celebrate fixes, and avoid blame for found vulnerabilities, so developers report and fix issues openly.
 
-## Common pitfalls
+:::predict The fintech found a public bucket, cross-customer API reads and secrets in images. Which training signal should the CISO prioritize first, and how should teams prove it changed behavior?
+Prioritize authorization checks in API work because the observed flaw exposed another customer's records when an identifier changed. Pair role-specific practice with a review prompt that asks whether the caller is entitled to the exact object, then make the pipeline feedback point to that practice when a relevant check fails. The bucket and image findings need separate configuration and secret-handling examples, since one generic lesson will not teach all three habits. Track findings by category across reviews and production, compare the trend over successive quarters, and inspect fixes for regressions. A lower count is useful only when teams still report findings and the measure reflects actual exposure, not suppressed reporting.
+:::
 
+```oca-lab
+{
+  "id": "ccsp-appsec-training-v1",
+  "type": "branch",
+  "title": "Choose a training response",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A review finds an API returning another customer’s record when a caller changes an ID. Which training action should the manager prioritize?",
+      "choices": [
+        {
+          "label": "Repeat the general annual security slide deck.",
+          "verdict": "avoid",
+          "outcome": "The observed API behavior remains unaddressed.",
+          "explain": "Generic awareness does not rehearse the missing authorization check."
+        },
+        {
+          "label": "Practice object-level authorization and add a review check for caller ownership.",
+          "verdict": "best",
+          "outcome": "Teams learn the specific control behind the observed exposure.",
+          "explain": "The finding concerns access to each requested object.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The pipeline flags a similar change. What feedback best supports learning?",
+      "choices": [
+        {
+          "label": "Suppress the result so the sprint can finish.",
+          "verdict": "avoid",
+          "outcome": "The risky change can proceed without review.",
+          "explain": "Schedule pressure does not resolve the security requirement."
+        },
+        {
+          "label": "Show a short explanation and link to the relevant secure API example.",
+          "verdict": "best",
+          "outcome": "The developer gets timely, actionable guidance.",
+          "explain": "Just-in-time feedback connects the finding with the task."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Generic yearly slides.** They do not change behavior. Use practical, role-based training.
 - **Teaching only the OWASP Top 10.** API, cloud configuration and AI risks need their own content.
 - **Assuming internal services are trusted.** Every call needs authentication and authorization.
@@ -121,12 +170,13 @@ Awareness programs work when managers give time for training and treat security 
 - **Blaming developers.** Issues get hidden. Keep a learning culture.
 
 - **Training content that never changes.** Attack techniques and the company's stack evolve. Review the content every year against recent findings and incidents.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify cloud development basics and common pitfalls.
 - Know the purpose of the OWASP Top 10, ASVS, API Security Top 10, LLM Top 10 and SANS/CWE Top 25.
 - Design effective, role-based awareness programs with champions and metrics.
+:::
 
 ## Summary
 

@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics SaaS company integrates with 200 customer systems through APIs, runs on containers built from public base images, uses 1,400 open-source packages and connects several third-party SaaS tools (monitoring, email, payments) to its production environment. A supply chain attack at a popular build tool, and a partner's leaked API key that was used to pull shipment data, convinced the board that "verified secure software" must become a program. The cloud security manager designs it.
+:::
 
 ## What you need to know
 
@@ -104,8 +104,11 @@ For commercial software and SaaS, contracts should require timely vulnerability 
 
 Track the share of deployed images with verified signatures, the age of the oldest unpatched critical dependency, the number of components without known maintainers, and the time from disclosure to fix. These metrics show whether the program works.
 
-## Common pitfalls
+:::predict A cloud team proposes a control that blocks every upload from unmanaged devices, including an approved field workflow. How should the security manager assess the proposal?
+Assess the control against the data classification, user task and documented exception process before enabling it broadly. The block may reduce exposure, but it can also stop legitimate work and encourage unapproved workarounds if the field workflow has no supported path. Identify what data the workflow handles, whether managed devices or a sanctioned alternative are available, and what monitoring can detect policy violations. Pilot the rule with representative users, review blocked events and confirm the exception has an owner, scope and expiry. Keep the default protection for high-risk data and grant only a narrow, recorded exception when the business need is verified. Measure both policy coverage and operational impact, then adjust using observed evidence.
+:::
 
+:::warning Common pitfalls
 - **API keys as the only authentication.** They leak and do not expire. Use OAuth tokens and mutual TLS.
 - **Missing object-level checks.** Callers read others' data by changing IDs. Authorize every object.
 - **Pulling packages directly from the internet at build time.** Malicious or changed packages enter builds. Use proxies with scanning.
@@ -114,12 +117,13 @@ Track the share of deployed images with verified signatures, the age of the olde
 - **Ignoring licenses.** Legal obligations surprise you later. Check licenses in the pipeline.
 
 - **Trusting a signature without checking the signer.** A valid signature from an unknown key proves nothing. Verify against keys you trust for that publisher.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Secure APIs with strong authentication, object-level authorization, validation, rate limiting and inventory.
 - Manage the software supply chain: vendor assessment, integrity, authenticity, licensing and SBOMs.
 - Manage third-party and open-source software with inventories, trusted repositories and least-privilege integrations.
+:::
 
 ## Summary
 
