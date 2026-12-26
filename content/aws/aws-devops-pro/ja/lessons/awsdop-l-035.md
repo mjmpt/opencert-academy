@@ -1,14 +1,45 @@
 ---
-exam: aws-devops-pro
-lang: ja
 id: awsdop-l-035
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-6-1
+lang: ja
 title: AWSアカウント間の人間向けフェデレーションアクセス
 summary: IAM Identity Center、アクセス許可セット、組織全体のロールセッションを使用して、従業員のアクセスを設計します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain6.html
+  title: DOP-C02 Domain 6 task statements
+  checked: '2026-12-13'
+  expect:
+  - Implement techniques for identity and access management at scale
+  - Identity federation techniques
+- url: https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsets.html
+  title: Create, manage, and delete permission sets
+  checked: '2026-12-13'
+  expect:
+  - Permission sets define the level of access that users and groups have to an AWS account
+  - Each permission set that you create and assign to your user appears as an available role
+- url: https://docs.aws.amazon.com/singlesignon/latest/userguide/assignusers.html
+  title: Assign user or group access to AWS accounts
+  checked: '2026-12-13'
+  expect:
+  - assign access directly to groups rather than to individual users
+  - the policies specified in the permission set are attached to the role
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域物流会社が、AWSアカウントを個別に持つ3つの事業部門を買収しました。エンジニアは現在、長期間有効なIAMユーザーを共有しており、各アカウントのコンソールアクセス許可も少しずつ異なります。プラットフォームチームは、アカウントごとのアクセスを一元的にレビューできる、従業員向けの統一されたサインイン方式を必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -52,22 +83,26 @@ IAMロールの信頼ポリシーは、そのロールを引き受けられる�
 
 四半期ごとのレビューでは、割り当てをエクスポートし、従業員名簿およびアカウント所有者と照合します。ユーザーへの直接割り当て、未使用のアクセス許可セット、現在のチケットに裏付けられていない管理者権限を調査します。広く使われているロールからアクションを削除する前に、ステージングアカウントで権限を縮小したアクセス許可セットをテストします。これにより、アクセス許可の変更を予測しやすくし、共有認証情報を残さずにアプリケーションチームがアクセスを申請できる明確な手順を提供できます。
 
-## よくある落とし穴
+:::predict デプロイ成果物ダイジェストが承認済みリリース記録と異なります。昇格できますか？
+昇格を止め、承認済み記録と照合してprovenance/ダイジェストの不一致を調査します。
+:::
 
+:::warning よくある落とし穴
 - **フェデレーションを認可と混同する。** 認証によってIDが確立されますが、許可されるアクションは引き続きアクセス許可セットとポリシーによって決まります。
 - **デフォルトで広範な管理者ロールを付与する。** タスク別のロールを用意し、チケットを満たす最小限の権限を持つロールを必須にします。
 - **ユーザーを1人ずつ割り当てる。** 可能な限り管理対象グループを使用し、異動や退職時にアクセスが一貫して更新されるようにします。
 - **カスタマー管理ポリシーの前提条件を忘れる。** アクセス許可セットを割り当てる前に、各対象アカウントに一致するポリシーをプロビジョニングします。
 - **信頼ポリシーとアクセス許可ポリシーを混同する。** ロールを引き受けられる主体と、セッションで実行できることは、別々の問題として確認します。
 - **利便性のために共有IAMユーザーを残す。** 人間のユーザーをフェデレーションによる一時セッションに移行し、避けられないレガシー例外を記録します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - アカウント間の従業員アクセスを一元化するには、フェデレーションとIAM Identity Centerを選択します。
 - アクセス許可セットによって、割り当て先アカウントにIAMロールが作成される仕組みを説明します。
 - ID認証、ロールの信頼関係、セッションのアクセス許可を区別します。
 - チームの異動に対応するグループベースの最小権限割り当てを選択します。
 - アカウント内のカスタマー管理ポリシーを事前に準備する必要がある状況を特定します。
+:::
 
 ## まとめ
 

@@ -1,14 +1,44 @@
 ---
-exam: aws-devops-pro
-lang: zh-hans
 id: awsdop-l-019
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-3-2
+lang: zh-hans
 title: 选择能够反映业务负载的扩展信号
 summary: 选择能够反映业务负载的扩展信号。将业务需求应用于指标、容量和运维控制。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html
+  title: Target tracking scaling policies for Amazon EC2 Auto Scaling
+  checked: '2026-12-13'
+  expect:
+  - automatically scales the capacity of your Auto Scaling group based on a target metric value
+  - The metric must be a valid utilization metric
+- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-using-sqs-queue.html
+  title: Scaling based on Amazon SQS
+  checked: '2026-12-13'
+  expect:
+  - backlog per instance
+  - acceptable latency value
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain3.html
+  title: 'Content Domain 3: Resilient Cloud Solutions (AWS Certification)'
+  checked: '2026-12-13'
+  expect:
+  - Implement solutions that are scalable to meet business requirements.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某票务服务达到了 CPU 目标，但在季节性发布期间未能满足响应时间目标。平台团队需要能够反映实际工作量的扩展信号，并设置防护措施，以应对嘈杂指标和下游依赖资源耗尽的问题。
+:::
 
 ## 需要了解的内容
 
@@ -53,19 +83,68 @@ EC2 Auto Scaling 目标跟踪可维持选定的利用率或吞吐量目标。适
 采用分阶段推出。先从接收有代表性合成流量的测试环境开始。如果只有生产环境能进行有效测试，则进行小幅受控扩容，并明确设置回滚阈值。保留之前的策略定义，以便操作人员快速恢复。推出后，检查扩展活动，并将其与延迟、错误和已完成工作量进行关联。如果策略已触发但结果没有改善，应暂停容量变更，并检查瓶颈，然后再提高最大容量。扩展是一种控制回路，因此选择错误的指标可能导致系统反复朝错误方向变化。
 
 
-## 常见误区
+:::predict 发布流量激增期间，CPU 保持在约 38 percent，而 p95 延迟上升，数据库连接池接近上限。团队应提高 Auto Scaling 组的最大值吗？
+暂时不要。证据表明可能是数据库或连接瓶颈，增加 Web 实例可能会提高数据库并发需求。在同一时间段内比较每个目标的请求数、连接饱和度、数据库延迟和已完成事务。如果数据库是限制因素，应在已批准的范围内调整连接池或数据库容量。只有在有代表性的测试表明增加健康实例可以改善服务目标且不会耗尽依赖项后，才提高计算容量上限。
+:::
+```oca-lab
+{
+  "id": "awsdop-019-scaling-branch",
+  "type": "branch",
+  "title": "选择扩展响应",
+  "start": "latency-signal",
+  "nodes": {
+    "latency-signal": {
+      "prompt": "工单流量激增导致 p95 延迟上升，但 CPU 仍然较低，数据库连接接近上限。团队应首先检查什么？",
+      "choices": [
+        {
+          "label": "立即提高组最大值并添加 Web 实例。",
+          "verdict": "avoid",
+          "outcome": "更多实例可能增加已饱和数据库的负载。",
+          "explain": "容量变更应针对实测瓶颈。"
+        },
+        {
+          "label": "关联每个目标的请求负载、数据库连接和延迟。",
+          "verdict": "best",
+          "outcome": "团队检查是计算资源还是下游依赖限制了服务。",
+          "explain": "CPU 较低而连接已饱和，说明盲目扩展存在风险。",
+          "next": "capacity-action"
+        }
+      ]
+    },
+    "capacity-action": {
+      "prompt": "测量结果显示数据库已饱和，而每个 Web 目标的负载仍低于测试过的请求容量。更安全的响应是什么？",
+      "choices": [
+        {
+          "label": "将 Web 容量上限设为无限，以强行降低延迟。",
+          "verdict": "avoid",
+          "outcome": "更多连接可能压垮依赖项。",
+          "explain": "扩展边界必须保护下游容量和预算。"
+        },
+        {
+          "label": "在已批准范围内调整连接或数据库方案，然后重新测量目标。",
+          "verdict": "best",
+          "outcome": "该响应针对受限依赖项，并检查用户可见的恢复情况。",
+          "explain": "仅扩展 Web 层不会增加数据库容量。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常见误区
 - 在策略需要每容量信号时，按总需求进行扩展。
 - 将 CPU 视为用户体验的通用替代指标。
 - 忽视指标发布延迟和实例预热。
 - 设置最大容量时未检查配额或依赖项。
 - 缩减容量时未排空正在进行的工作。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 选择能够表示每容量利用率或吞吐量的指标。
 - 诊断为何添加实例无法改善业务结果。
 - 比较反应式、计划式和基于预测的容量决策。
+:::
 
 ## 总结
 

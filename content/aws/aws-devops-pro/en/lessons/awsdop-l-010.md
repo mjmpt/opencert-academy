@@ -40,11 +40,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A meal delivery company runs a Lambda function that calculates delivery fees. A new release changes how the function handles remote suburbs and adds a lookup to a pricing table. Unit tests pass, and a staging test succeeds, but production traffic includes unusual address formats and bursts at dinner time. The release manager wants to expose only a small share of production requests to the new code, watch an error signal during the change window, and return traffic to the stable version automatically if the signal crosses its threshold.
 
 The function already has published version 42 behind the `live` alias. The release pipeline will publish version 43, then ask CodeDeploy to shift traffic in a canary. The operational goal is to preserve one stable invocation path for callers, measure the candidate under real load, and make the rollback decision independent of a person watching a dashboard. The team must also know what alarm state means and what CodeDeploy does after it detects that state.
+:::
 
 ## What you need to know
 
@@ -109,22 +109,26 @@ The team should agree in advance on what constitutes enough canary evidence. A f
 
 Rollback is a new deployment, so inspect its status and alias routing after the alarm fires. Confirm that the prior version is receiving traffic, that the candidate is no longer receiving the intended production share, and that retries or queued events are not creating a second symptom. Preserve logs, alarm history, and both deployment records for diagnosis. Once the defect is fixed, publish a corrected version and run a new guarded deployment rather than editing the old published version, which cannot be changed.
 
-## Common pitfalls
+:::predict Evidence: During a Lambda canary, the configured alarm enters ALARM before the five-minute interval ends. The deployment group has alarm monitoring and threshold rollback enabled. What should the operator verify next?
+Verify that CodeDeploy stopped progression and started rollback, then inspect the rollback deployment and alias routing to confirm version 42 is serving the intended traffic.
+:::
 
+:::warning Common pitfalls
 - **Routing an alias to `$LATEST`.** Publish both versions first. Weighted routing requires published versions and cannot use `$LATEST`.
 - **Expecting an exact ten percent sample.** The distribution is probabilistic. Use enough traffic and time to interpret the candidate signal.
 - **Adding an alarm but omitting rollback.** Verify that the deployment group has both alarm monitoring and the alarm-threshold rollback condition enabled.
 - **Using an alarm that does not represent candidate health.** Choose a metric and threshold tied to unacceptable service impact, and verify its dimensions and evaluation window.
 - **Allowing a second process to update the alias during CodeDeploy.** Let one deployment controller own traffic weights to avoid conflicting updates.
 - **Treating a stopped deployment as proof of restored service.** Check the rollback deployment and confirm that the alias now routes traffic to the known good version.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose weighted alias routing when a Lambda release needs partial production exposure between published versions.
 - Distinguish canary, linear, and all-at-once traffic patterns by their progression and observation points.
 - Connect CloudWatch alarm state to CodeDeploy stopping and the separately configured automatic rollback behavior.
 - Recognize the alias prerequisites, including two published versions and compatible execution role and dead-letter queue configuration.
 - Account for probabilistic routing and the need for adequate traffic and observation time when evaluating a canary.
+:::
 
 ## Summary
 

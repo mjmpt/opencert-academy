@@ -1,14 +1,45 @@
 ---
-exam: aws-devops-pro
-lang: ko
 id: awsdop-l-035
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-6-1
+lang: ko
 title: AWS 계정 전반의 페더레이션 기반 인력 액세스
 summary: IAM Identity Center, 권한 세트, 조직 전반의 역할 세션을 사용해 인력 액세스를 설계합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain6.html
+  title: DOP-C02 Domain 6 task statements
+  checked: '2026-12-13'
+  expect:
+  - Implement techniques for identity and access management at scale
+  - Identity federation techniques
+- url: https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsets.html
+  title: Create, manage, and delete permission sets
+  checked: '2026-12-13'
+  expect:
+  - Permission sets define the level of access that users and groups have to an AWS account
+  - Each permission set that you create and assign to your user appears as an available role
+- url: https://docs.aws.amazon.com/singlesignon/latest/userguide/assignusers.html
+  title: Assign user or group access to AWS accounts
+  checked: '2026-12-13'
+  expect:
+  - assign access directly to groups rather than to individual users
+  - the policies specified in the permission set are attached to the role
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 지역 물류 회사가 각각 별도의 AWS 계정을 보유한 사업부 세 곳을 인수했습니다. 엔지니어들은 현재 장기간 유효한 IAM 사용자를 공유하고 있으며, 계정마다 콘솔 권한이 조금씩 다릅니다. 플랫폼 팀은 계정별 액세스를 제공하면서 중앙에서 검토할 수 있는 단일 인력 로그인 패턴이 필요합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -52,22 +83,26 @@ IAM 역할 신뢰 정책은 누가 또는 무엇이 역할을 맡을 수 있는�
 
 분기별 검토 중에는 할당 목록을 내보내 인사 명부 및 계정 소유자와 대조합니다. 직접 사용자 할당, 사용되지 않는 권한 세트, 현재 티켓이 없는 관리자 권한 부여를 조사합니다. 널리 사용되는 역할에서 작업을 제거하기 전에 스테이징 계정에서 축소된 권한 세트를 테스트합니다. 이렇게 하면 권한 변경을 예측할 수 있고, 공유 자격 증명을 유지하지 않고도 애플리케이션 팀이 액세스를 요청할 수 있는 명확한 경로를 제공합니다.
 
-## 흔한 함정
+:::predict 배포된 아티팩트 digest가 승인된 릴리스 기록과 다릅니다. 승격해도 될까요?
+승격을 중지하고 승인 기록과 대조해 출처와 digest 불일치를 조사합니다.
+:::
 
+:::warning 흔한 함정
 - **페더레이션을 권한 부여로 취급.** 인증은 ID를 확인하며, 허용되는 작업은 여전히 권한 세트와 정책이 결정합니다.
 - **기본적으로 광범위한 관리자 역할 부여.** 작업별 역할을 제공하고 티켓을 처리할 수 있는 최소 권한의 역할을 요구합니다.
 - **사용자를 한 명씩 할당.** 가능한 경우 관리형 그룹을 사용해 부서 이동과 퇴사 시 액세스가 일관되게 업데이트되도록 합니다.
 - **고객 관리형 정책 필수 구성 요소를 잊음.** 권한 세트를 할당하기 전에 각 대상 계정에 일치하는 정책을 프로비저닝합니다.
 - **신뢰 정책과 권한 정책을 혼동.** 역할을 맡을 수 있는 주체와 세션이 수행할 수 있는 작업을 별도로 검토합니다.
 - **편의를 위해 공유 IAM 사용자를 유지.** 사람은 페더레이션 기반 임시 세션으로 전환하고, 피할 수 없는 레거시 예외는 추적합니다.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 계정 전반의 중앙 집중식 인력 액세스에 페더레이션과 IAM Identity Center를 선택합니다.
 - 권한 세트가 할당된 계정에서 IAM 역할로 생성되는 방식을 설명합니다.
 - ID 인증, 역할 신뢰, 세션 권한을 구분합니다.
 - 팀이 바뀔 때 그룹 기반 최소 권한 할당을 선택합니다.
 - 계정별 고객 관리형 정책을 미리 준비해야 하는 경우를 파악합니다.
+:::
 
 ## 요약
 

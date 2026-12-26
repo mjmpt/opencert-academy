@@ -1,14 +1,44 @@
 ---
-exam: aws-devops-pro
-lang: zh-hans
 id: awsdop-l-011
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-2-1
+lang: zh-hans
 title: 构建可复用的基础设施并管理其生命周期
 summary: 组合已版本化的基础设施组件，审查堆栈变更，并为生命周期任务选择 AWS 配置服务。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain2.html
+  title: DOP-C02 Domain 2 task statements
+  checked: '2026-12-13'
+  expect:
+  - Define cloud infrastructure and reusable components
+  - Composing and deploying IaC templates
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/modules.html
+  title: CloudFormation modules
+  checked: '2026-12-13'
+  expect:
+  - CloudFormation modules
+  - reusable resource configurations
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html
+  title: CloudFormation change sets
+  checked: '2026-12-13'
+  expect:
+  - change sets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域性支付公司拥有六个 AWS 账户，每个团队都构建了自己的 VPC、日志记录和部署角色。安全审查发现，流日志保留期限和公有子网默认设置不一致。平台团队需要提供团队可使用的可复用基础设施，同时确保变更在资源生命周期内可供审查和恢复。
+:::
 
 ## 需要了解的内容
 
@@ -84,22 +114,26 @@ aws cloudformation describe-change-set \
 
 对于共享组件，应建立发布流程。所有者测试新的模块或嵌套模板版本，记录输入和输出，并发布新版本。使用方团队通过代码审查更新其引用。如果之前的更新更改了数据或替换了资源，回滚就不能简单地理解为“使用旧版本”。制定回滚计划之前，应检查资源是否可逆以及保留设置。
 
-## 常见陷阱
+:::predict 变更集拟替换共享日志存储桶，而六个账户正在使用该组件。平台审查人员在执行前应做什么？
+将替换视为数据和连续性风险。检查存储桶的保留与删除策略、使用者引用和拟议替换的详细信息。确认现有日志仍可用，并已使用有代表性的参数测试替换方案。如果变更无法保留所需数据或服务连续性，请修改组件或制定分阶段迁移计划，然后创建并审查绑定到已批准版本的新变更集。
+:::
 
+:::warning 常见陷阱
 - **将模板验证成功视为部署成功的保证。** 验证会检查模板结构，但权限、配额、服务限制和运行时情况仍可能导致失败。
 - **将基线中的所有行为都设为可选。** 不应通过随意设置参数就轻易禁用必需控制措施。
 - **假定变更集能提供完整的安全保证。** 它会预览操作，但无法预测每一种服务端故障。
 - **重构时更改逻辑 ID，却不检查生命周期影响。** 重命名可能导致资源替换，或删除后重新创建。
 - **仅使用 IaC 作为配置控制手段。** 节点状态、应用设置和偏差检测可能需要使用 Systems Manager、AppConfig 或 AWS Config。
 - **发布可变构件。** 经过审查的部署应明确标识所用模板或软件包的确切版本。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 根据所需工作，在 CloudFormation、CDK、SAM、嵌套堆栈、模块和配置服务之间进行选择。
 - 说明可复用组件如何编码标准，同时允许受控输入。
 - 检查变更集操作，并识别资源替换、删除和生命周期风险。
 - 区分资源预置与持续配置强制执行和合规性评估。
 - 保持经过审查的源代码、已部署构件和最终堆栈状态之间的可追溯性。
+:::
 
 ## 总结
 

@@ -1,14 +1,45 @@
 ---
-exam: aws-devops-pro
-lang: ja
 id: awsdop-l-037
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-6-2
+lang: ja
 title: アカウント全体にわたるセキュリティコントロールの自動化
 summary: 委任管理、AWS Config、段階的な修復を使用して、組織全体にセキュリティベースラインを適用します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain6.html
+  title: DOP-C02 Domain 6 task statements
+  checked: '2026-12-13'
+  expect:
+  - Automating the application of security controls in multi-account and multi-Region environments
+  - Combining security controls to apply defense in depth
+- url: https://docs.aws.amazon.com/config/latest/developerguide/remediation.html
+  title: Remediating noncompliant resources with AWS Config
+  checked: '2026-12-13'
+  expect:
+  - AWS Config applies remediation using AWS Systems Manager Automation documents
+  - You can also create and associate custom automation documents
+- url: https://docs.aws.amazon.com/securityhub/latest/userguide/orgs-policies-and-central-config.html
+  title: Declarative policies and central configuration in Security Hub CSPM
+  checked: '2026-12-13'
+  expect:
+  - The two mechanisms are mutually exclusive
+  - move from central configuration to declarative policies
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある医療ソフトウェアプロバイダーは、開発、本番、共有サービスにまたがるAWSアカウントを40個まで増やしました。アカウントごとにセキュリティベースラインが異なり、新しいアカウントでは必要なコントロールが有効になるまで数日稼働してしまうことがあります。セキュリティチームは、コントロールを一元的に割り当て、リソースの準拠状況を示す証拠を取得し、既知の限られた範囲の設定ミスを安全に修正する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -56,22 +87,71 @@ Macieの検出結果が発生した場合、インシデントキューはバケ
 
 リージョンを拡張する際、チームはサービスの利用可否とアカウントのオプトイン状況を確認し、選択したリージョンを設定して、組織ポリシーがそのリージョンを対象にしていることを確認します。次に、Configレコーダーの状態と検出結果の集約を検証します。ホームリージョンのコンソールが緑色でも、リンクされたリージョンや新しく作成されたアカウントに同じコントロールが適用された証明にはなりません。アカウントとリージョンのマトリックスを使い、実際のリソース評価をサンプリングしてください。
 
-## よくある落とし穴
+:::predict 新アカウントには基準設定もConfig 準拠記録もありません。集約機能表示が空なら準拠の証明になりますか？
+いいえ。送信元アカウントで登録、割り当て、記録、ルールデプロイを確認し、次に配信を検証します。
+:::
+```oca-lab
+{
+  "id": "awsdop-37-branch-01",
+  "type": "branch",
+  "title": "アカウント導入を検証する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "新アカウントに割当済み基準設定もConfig データもありません。最初に何をしますか？",
+      "choices": [
+        {
+          "label": "登録と基準設定割り当てを確認し、送信元アカウントで記録/ルールを調べる。",
+          "verdict": "best",
+          "outcome": "導入欠落をその発生元で確認する。",
+          "explain": "集約機能はデータを報告しますが制御をデプロイしません。",
+          "next": "second"
+        },
+        {
+          "label": "集約機能表示が空なので準拠の証拠とみなす。",
+          "verdict": "avoid",
+          "outcome": "観測されていないアカウントには準拠証拠がありません。",
+          "explain": "データ欠落時は情報源側の確認が必要です。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "基準設定が割り当てられ記録が開始しました。集約が動作していることを何で示しますか？",
+      "choices": [
+        {
+          "label": "アカウント/リージョン内の現行ルール評価を対応する集約機能項目に照合する。",
+          "verdict": "best",
+          "outcome": "情報源と報告経路の両方を確認する。",
+          "explain": "特定の評価を照合すれば、新しい証拠が中央表示に届くことを確認できます。"
+        },
+        {
+          "label": "組織内にアカウント名が表示されることを根拠にする。",
+          "verdict": "avoid",
+          "outcome": "準拠報告は未検証のままです。",
+          "explain": "メンバーであることはルール実行や結果集約を示しません。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning よくある落とし穴
 - **セキュリティダッシュボードをコントロールプレーン全体とみなす。** Configの記録、組織への割り当て、リソースの対象範囲をそれぞれ確認します。
 - **影響をテストする前に自動修復を有効にする。** まず手動で対応し、その後、範囲が狭く元に戻せるケースを自動化します。
 - **古いコンプライアンスデータを無視する。** 影響の大きい可能性があるアクションの前に対象を再確認します。
 - **自動化に広範な管理者アクセスを付与する。** ロールの範囲を、ドキュメントに必要なAPI操作に限定します。
 - **Security Hubの管理モデルを混在させる。** 移行手順に従い、レガシーのセントラル設定と宣言型ポリシーが共存すると想定しないでください。
 - **Macieが検出したデータ露出を修正すると想定する。** 検出結果を所有者に送り、検出を明示的なアクセスおよび保護コントロールと組み合わせます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - マルチアカウント組織に対して、アカウントとリージョンを一元管理するコントロールを選択する。
 - Security Hub CSPMの検出結果と、AWS Configの記録および評価を区別する。
 - リスクと予測可能性に基づいて、手動修復または自動修復を選ぶ。
 - Systems Manager AutomationがConfigの修復をどのように実行するかを特定する。
 - ネットワーク、設定、データ検出のコントロールを組み合わせて多層防御を構成する。
+:::
 
 ## まとめ
 

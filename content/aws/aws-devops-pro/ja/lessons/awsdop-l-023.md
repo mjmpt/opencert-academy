@@ -1,14 +1,49 @@
 ---
-exam: aws-devops-pro
-lang: ja
 id: awsdop-l-023
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-4-1
+lang: ja
 title: アカウント間でログとメトリクスを収集してルーティングする
 summary: 運用担当者が必要とするシグナルを中心に、CloudWatch の収集、集約、保持、エクスポートを設計します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain4.html
+  title: DOP-C02 Domain 4 task statements
+  checked: '2026-12-13'
+  expect:
+  - Configure the collection, aggregation, and storage of logs and metrics.
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html
+  title: What is Amazon CloudWatch Logs?
+  checked: '2026-12-13'
+  expect:
+  - centralize the logs from all of your systems
+  - Log retention
+  - Centralize logs across accounts and regions
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Install-CloudWatch-Agent.html
+  title: Collect metrics, logs, and traces using the CloudWatch agent
+  checked: '2026-12-13'
+  expect:
+  - collects metrics, logs, and traces
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Metric-Streams.html
+  title: Use metric streams
+  checked: '2026-12-13'
+  expect:
+  - continually stream CloudWatch metrics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の医療サービス企業は、12 個の AWS アカウントにまたがって患者の予約管理を運用しています。リリース後、サポート担当者は断続的な 5xx 応答を確認しましたが、アプリケーションログは個々の EC2 インスタンスに残ったままで、プラットフォームチームには共有ビューがありません。変更チケットでは、検索可能なログの一元化、ホストのメモリメトリクス、および不要なデータを収集せずにインシデントレビューを支援する保持ポリシーが求められています。
+:::
 
 ## 知っておくべきこと
 
@@ -72,21 +107,25 @@ CloudWatch Logs の一元化では、アカウント間およびリージョン�
 | 継続的なメトリクスのエクスポート | CloudWatch メトリクスストリーム | 送信先への配信と対象メトリクスの選択を検証する |
 | イベントの処理またはルーティング | Logs サブスクリプションフィルター | 送信先、ロール、再試行、スロットリングの容量を確保し、監視する |
 
-## よくある落とし穴
+:::predict 中央ダッシュボードは全12 アカウントのアプリケーションエラーを表示しますが、2 アカウントではEC2 メモリ系列がなく、インシデント確認期間より早くログが期限切れになります。運用担当者はまず何を確認しますか？
+2つの情報源アカウントでCloudWatch エージェントのデプロイ/権限を確認し、中央アカウントへのアクセス経路も検証します。ログ保持期間を承認済み確認期間に設定し、情報源グループで確認します。ダッシュボードでは収集不足や短い保持期間を補えません。
+:::
 
+:::warning よくある落とし穴
 - **基本的な EC2 メトリクスにメモリが含まれると思い込む。** オペレーティングシステムのメトリクスが必要な場合は、エージェントをインストールして設定します。
 - **ログの保持期間をデフォルトのままにする。** 文書化された要件を満たす期間を選び、確認します。
 - **ログサブスクリプションをアーカイブ計画として使う。** イベント処理とは別に、保持と永続ストレージを設計します。
 - **一意の識別子をメトリクスディメンションに追加する。** ディメンションの値を制限し、リクエスト単位の詳細はログやトレースに移します。
 - **新しいメトリクスフィルターで過去のイベントを分析できると思い込む。** 新たに到着するイベントで検証するか、保持されたログに対するクエリで履歴を分析します。
 - **ソース識別情報を保持せずに一元化する。** アカウント、リージョン、サービス、環境の情報を保持し、アラートの担当者が対応できるようにします。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 詳細なホスト測定値やファイル収集が必要な場合は、CloudWatch エージェントを選択します。
 - 生成または配信するデータに基づいて、メトリクスフィルター、メトリクスストリーム、ログサブスクリプションを区別します。
 - デフォルトのライフサイクルを前提とせず、CloudWatch Logs のロググループの保持とアクセスを計画します。
 - マルチアカウントの監視設計で、アカウントとリージョンの集約要件を特定します。
+:::
 
 ## まとめ
 

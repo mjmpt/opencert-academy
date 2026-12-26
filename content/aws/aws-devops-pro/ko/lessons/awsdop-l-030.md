@@ -1,14 +1,45 @@
 ---
-exam: aws-devops-pro
-lang: ko
 id: awsdop-l-030
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-5-1
+lang: ko
 title: 서비스 이벤트와 인시던트 대응 워크플로 연계
 summary: AWS Health 및 감사 이벤트를 명확한 책임 주체와 증거가 있는 대응 프로세스로 라우팅합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain5.html
+  title: DOP-C02 Domain 5 task statements (AWS)
+  checked: '2026-12-13'
+  expect:
+  - Integrating AWS event sources
+  - event-driven architectures
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/incident-manager.html
+  title: AWS Systems Manager Incident Manager (AWS)
+  checked: '2026-12-13'
+  expect:
+  - will no longer be open to new customers starting November 7, 2025
+  - response plans
+- url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html
+  title: What Is Amazon EventBridge? (AWS)
+  checked: '2026-12-13'
+  expect:
+  - AWS services
+  - zero or more targets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 미디어 회사가 AWS 서비스 문제가 프로덕션 리전에 영향을 미칠 수 있다는 알림을 받습니다. 거의 동시에 배포 역할이 여러 API 호출을 수행하고 애플리케이션에서 오류가 발생하기 시작합니다. 대응 담당자는 제공업체 측 이벤트와 계정에서 발생한 변경을 구분하고, 증거를 보존하며, 모든 알림을 고객 영향의 증거로 간주하지 않고 서비스 소유자에게 알려야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -61,21 +92,25 @@ AWS Systems Manager Incident Manager는 대응 계획, 연락, 런북, 채팅 �
 | CloudWatch 지표 또는 로그 | 측정된 운영 증상 | 증상의 전체 원인 |
 | 애플리케이션 트레이스 | 요청 경로 및 종속성 처리 시간 | 제공업체 전체의 서비스 상태 |
 
-## 흔한 실수
+:::predict AWS Health에서 리전 서비스 문제 가능성을 보고하고 CloudTrail에는 오류가 증가하기 몇 분 전에 배포 역할이 로드 밸런서 설정을 변경한 기록이 있습니다. 사고 라우팅에서 대응자에게 무엇을 알려야 할까요?
+두 기록을 소스 식별자와 시간 정보와 함께 전달한 다음 Health 이벤트 범위를 영향받은 리소스와 비교하고 API 변경을 애플리케이션 지표 및 로그와 연관 분석합니다. 어느 한 기록만으로도 근본 원인이 입증되지는 않습니다. 결합된 증거를 바탕으로 범위가 제한된 대응을 선택합니다.
+:::
 
+:::warning 흔한 실수
 - **Health 알림을 영향의 증거로 간주.** 범위를 계정, 리전 및 리소스와 대조합니다.
 - **CloudTrail을 애플리케이션 로깅으로 간주.** 서비스 지표 및 애플리케이션 증거와 연계합니다.
 - **모든 이벤트에 대해 호출.** 수집과 심각도 및 에스컬레이션 정책을 분리합니다.
 - **모든 계정에서 대응 서비스를 사용할 수 있다고 가정.** 현재 등록 상태와 서비스 가용성을 확인합니다.
 - **가장 최근 변경을 자동으로 롤백.** 증거를 검증하고 안전한 승인 경계를 유지합니다.
 - **정규화 과정에서 소스 식별자를 버림.** 조사 담당자가 원본 기록을 찾을 수 있도록 참조 정보를 보존합니다.
+:::
 
-## 시험 중점
-
+:::exam-lens 시험 중점
 - AWS Health, CloudTrail, 애플리케이션 이벤트 및 CloudWatch 신호를 구분합니다.
 - 선택된 이벤트를 EventBridge를 통해 알림 및 처리 대상으로 라우팅합니다.
 - 증거, 책임 주체 및 확인 내역을 보존하는 인시던트 워크플로를 구축합니다.
 - 운영 설계를 선택할 때 서비스 가용성 제약을 고려합니다.
+:::
 
 ## 요약
 

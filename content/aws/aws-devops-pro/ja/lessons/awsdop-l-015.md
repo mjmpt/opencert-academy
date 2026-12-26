@@ -1,14 +1,47 @@
 ---
-exam: aws-devops-pro
-lang: ja
 id: awsdop-l-015
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-2-3
+lang: ja
 title: 管理対象フリート全体のインベントリと望ましい状態
 summary: Systems Manager Inventory と State Manager を使用して、フリートの構成を把握し、承認済みの設定を維持します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain2.html
+  title: 'Content Domain 2: Configuration Management and IaC'
+  checked: '2026-12-13'
+  expect:
+  - Automating system inventory, configuration, and patch management
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-inventory.html
+  title: AWS Systems Manager Inventory
+  checked: '2026-12-13'
+  expect:
+  - The shortest collection interval is every 30 minutes
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-state.html
+  title: AWS Systems Manager State Manager
+  checked: '2026-12-13'
+  expect:
+  - State Manager is a secure and scalable configuration management service
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html
+  title: AWS Systems Manager Patch Manager
+  checked: '2026-12-13'
+  expect:
+  - Using patch policies is the recommended method for configuring your patching operations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 地域の医療ソフトウェアプロバイダーは、開発、ステージング、本番の各アカウントに280台のEC2インスタンスを保有しています。四半期監査で、エージェントのバージョンにばらつきがあること、複数のホストでエンドポイント保護が欠落していること、変更時間枠の数日後にパッチ記録が届くことが判明しました。運用担当者は現在、踏み台ホストから個別のシェルスクリプトを実行しています。プラットフォームチームは、広範な対話型アクセスを付与せずに、ノードのインベントリを取得し、承認済みの構成を維持するための、再現可能で一元的に可視化できる方法を必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -54,22 +87,26 @@ State Manager と Maintenance Windows はどちらもノードの操作を調整
 
 役立つ運用記録には、関連付けID、ドキュメントバージョン、ターゲット式、スケジュール、実行ステータス、変更チケットを含めます。監査用には、コンプライアンスビューと、パッチベースラインを承認した記録を保持します。シークレット値やインスタンスの完全な状態をチケットにコピーしないでください。サービスアクセスには IAM ロールを使用し、対象ノード、ドキュメント、出力先に権限を限定します。
 
-## よくある落とし穴
+:::predict 四半期の全インスタンス確認で複数管理対象インスタンスに必須監視エージェントがなく、全インスタンスの一部しか台帳情報が最新でないと分かりました。目標状態を全体に強制する前に運用担当者は何をすべきですか？
+まず管理対象インスタンスを特定し、台帳不足が関連付け欠落、アクセス、報告書遅延のどれかを確認します。既知のインスタンス群を台帳と準拠記録に照合し、代表的な非本番グループで状態 Manager 関連付けをテストします。意図したエージェントバージョンをinstall/維持し、失敗が見えることを確認します。欠落記録を説明でき、失敗インスタンスへの安全な対応が用意されてから拡大します。
+:::
 
+:::warning よくある落とし穴
 - **Inventory をリアルタイムのテレメトリとして扱う。** メタデータの把握に使い、収集とレポートの遅延を考慮します。
 - **本番のすべてのノードをすぐに対象にする。** カナリア対象グループで検証してから、明示的なゲートを設けて拡大します。
 - **関連付けは次のスケジュールでのみ実行されると思い込む。** デフォルトでは作成時に直ちに実行されます。必要に応じて遅延動作を設定します。
 - **時間が決まったすべての操作に State Manager を使う。** 指定された期間内にタスクを実行する必要がある場合は、Maintenance Window を優先します。
 - **不足しているパッチとパッチのインストールを混同する。** 実行をスキャンのみにするかインストールも行うかを決め、先にベースラインを確認します。
 - **コマンドの完了をサービス健全性の証拠とみなす。** アプリケーションの指標を別途確認し、悪化した場合はロールアウトを停止します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Inventory、State Manager、Patch Manager、Run Command、Automation をそれぞれの運用上の役割に対応付ける。
 - 大規模なマネージドノードフリートに対して、タグベースのターゲットと段階的な変更を設計する。
 - 繰り返し適用する望ましい状態の強制と、スケジュールされたメンテナンスタスクの違いを説明する。
 - Inventory は収集間隔のあるメタデータであり、即時のモニタリングではないと理解する。
 - 安全な自動化設計に、権限、コンプライアンスの証跡、カナリアゲートを含める。
+:::
 
 ## まとめ
 

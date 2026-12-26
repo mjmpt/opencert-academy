@@ -1,16 +1,52 @@
 ---
-exam: aws-devops-pro
-lang: ja
 id: awsdop-l-009
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-3
+lang: ja
 title: Amazon ECRでコンテナリリースを保護する
 summary: ライフサイクルによる期限切れをプレビューし、不変のロールバックタグを保持して、クロスリージョンでイメージが利用可能であることを証明します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AmazonECR/latest/userguide/LifecyclePolicies.html
+  title: Automate the cleanup of images by using lifecycle policies in Amazon ECR
+  checked: '2026-12-13'
+  expect:
+  - use the lifecycle policy preview to confirm which images the lifecycle policy expires
+  - action is captured as an event in AWS CloudTrail
+- url: https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-tag-mutability.html
+  title: Preventing image tags from being overwritten in Amazon ECR
+  checked: '2026-12-13'
+  expect:
+  - ImageTagAlreadyExistsException
+  - prevent image tags from being overwritten
+- url: https://docs.aws.amazon.com/AmazonECR/latest/userguide/replication.html
+  title: Private image replication in Amazon ECR
+  checked: '2026-12-13'
+  expect:
+  - majority of images replicate in less than 30 minutes
+  - Repository settings aren't replicated by default
+- url: https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-info.html
+  title: Viewing image details in Amazon ECR
+  checked: '2026-12-13'
+  expect:
+  - replication status
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域決済会社のリリースチームには、トランザクションAPIの変更ウィンドウがあります。このサービスは、Amazon ECR内のコンテナイメージから実行されます。チームは平日に候補をプッシュし、デプロイマニフェストでは人が読みやすいリリースタグを使用し、本番イメージを復旧用リージョンにレプリケートしています。以前のインシデントでは、エンジニアが同じリリースタグに再ビルドしたイメージをプッシュしました。ダイジェストが変わったため、ロールバック手順では承認済みのイメージを特定できなくなりました。また別件では、クリーンアップルールによって、復旧チームがまだ使用する想定だった古いイメージが期限切れになりました。
 
 運用マネージャーは、次のリリースを承認する前に、クリーンアップポリシーで削除されるイメージ、承認済みタグを置き換えられるかどうか、既知の正常なイメージが復旧用リージョンに存在するかどうかの証拠を求めています。チームはイメージの保持をリリース安全性の一部として扱う必要があります。2つのリージョンにリポジトリが存在するだけでは十分な証拠にならず、安定して見えるタグが必ずしも不変であるとは限りません。
+:::
 
 ## 知っておくべきこと
 
@@ -79,22 +115,72 @@ aws ecr describe-images \
 
 次のクリーンアッププレビューで古いロールバックイメージが選択された場合、チームはサポート期間と復旧期間が終了しているかどうかを評価します。終了していない場合は、クリーンアップアクションの前にポリシーを改訂するか、意図的に保持するリリースリポジトリにイメージを移します。チームは結果を記録し、ルールのプレビュー証拠を削除しません。イメージを削除する必要がある場合、変更責任者は削除レプリケーションが有効かどうかも確認し、復旧用コピーへの影響を評価します。この手順により、クリーンアップがロールバック計画をひそかに損なうことを防げます。
 
-## よくある落とし穴
+:::predict 証拠: ライフサイクルプレビューは現在サポート中のロールバックリリースが使うダイジェストを削除対象に選びましたが、似たタグ名はリポジトリに残っています。チームはポリシーを適用すべきですか？
+いいえ。ダイジェストをリリース IDとして扱い、保持ルールを見直します。サポート対象のロールバック成果物が残るまで再プレビューします。
+:::
 
+```oca-lab
+{
+  "id": "awsdop-009-branch",
+  "type": "branch",
+  "title": "次のリリース制御を選ぶ",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "ライフサイクルプレビューで稼働中ロールバックリリースを支えるダイジェストが選ばれました。確認担当者はどうすべきですか？",
+      "choices": [
+        {
+          "label": "タグがリポジトリに表示されているのでルールを適用する。",
+          "verdict": "avoid",
+          "outcome": "見慣れたタグがあっても選択イメージが期限切れになる可能性がある。",
+          "explain": "イメージ IDとプレビュー処理を確認する。"
+        },
+        {
+          "label": "サポート対象ダイジェストが保持されるまでルールを見直してプレビューを再実行する。",
+          "verdict": "best",
+          "outcome": "後処理計画で必要な復旧内容を保全する。",
+          "explain": "適用前にプレビューで正確な影響を確認できる。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "保持イメージはプライマリリージョンにありますが、復旧複製はまだ確認できません。復旧デプロイは準備済みですか？",
+      "choices": [
+        {
+          "label": "ソース送信成功で複製も準備済みと仮定する。",
+          "verdict": "avoid",
+          "outcome": "宛先イメージは未検証です。",
+          "explain": "ソース結果は宛先可用性を証明しません。"
+        },
+        {
+          "label": "一致する宛先ダイジェストとリポジトリ制御を待って検証する。",
+          "verdict": "best",
+          "outcome": "確認済み宛先証拠に基づく復旧経路になる。",
+          "explain": "複製は非同期で、設定は別途確認が必要です。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **プレビューせずにポリシーを適用する。** ライフサイクルプレビューを実行し、現在のリリースとロールバックに必要な個々のダイジェストを確認します。
 - **見慣れたタグを恒久的なものとして扱う。** タグの可変性を確認してダイジェストを記録します。可変ラベルは、後で別の内容を指す可能性があります。
 - **不変性によって削除も防げると思い込む。** 有効な設定の下で既存タグの上書きは防ぎますが、利用可能性は引き続き保持とアクセス許可によって決まります。
 - **ソースへのプッシュを災害復旧の証明として使う。** ターゲットリージョンで同じダイジェストを確認し、レプリケーションの証拠を得てから依存します。
 - **リポジトリのコントロールもイメージとともにレプリケートされると思い込む。** 宛先のタグの可変性、暗号化、アクセス許可、ライフサイクルポリシーを個別に、または設定済みの作成テンプレートを通じて検証します。
 - **削除レプリケーションを無視する。** クリーンアップや手動削除の前にレプリケーションルールを確認します。削除レプリケーションが有効だと、宛先のコピーも削除される可能性があります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 必要なアーティファクトを期限切れまたはアーカイブにする可能性があるルールを適用する前の検証手順として、ライフサイクルポリシーのプレビューを選びます。
 - 可変の利便性タグと不変のリリースタグを区別し、正確な内容の識別にはイメージダイジェストを使用します。
 - クリーンアップによってサポート期間中のリリースが削除されないよう、ロールバック期間に合わせて保持を設計します。
 - クロスリージョンレプリケーションは非同期であることを認識し、プッシュの成功から準備完了を推測せず、宛先イメージを検証します。
 - 宛先のガバナンスは別途管理する必要があることと、レプリケートされた削除が復旧用アーティファクトに及ぼす可能性のある影響を考慮します。
+:::
 
 ## まとめ
 

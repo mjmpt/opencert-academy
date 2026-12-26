@@ -1,14 +1,47 @@
 ---
-exam: aws-devops-pro
-lang: ko
 id: awsdop-l-026
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-4-2
+lang: ko
 title: 비정상 동작을 감지하고 텔레메트리 증거를 검증합니다
 summary: 이상 탐지 밴드, 경보, 로그 쿼리를 함께 사용하면서 데이터가 결론을 뒷받침하는지 확인합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain4.html
+  title: DOP-C02 Domain 4 task statements
+  checked: '2026-12-13'
+  expect:
+  - Audit
+  - monitor
+  - and analyze logs and metrics to detect issues.
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Anomaly_Detection.html
+  title: Using CloudWatch anomaly detection
+  checked: '2026-12-13'
+  expect:
+  - continuously analyze metrics of systems and applications
+  - determine normal baselines
+  - expected range of values
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html
+  title: Analyzing log data with CloudWatch Logs Insights
+  checked: '2026-12-13'
+  expect:
+  - purpose-built Logs Insights query language
+  - Logs Insights QL
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 미디어 회사에서 평일 오후마다 이미지 처리 지연 시간이 서서히 증가하는 현상이 나타납니다. 해당 시간대에는 기준선이 이미 더 높기 때문에 고정 경보 임계값이 작동하지 않았지만, 지원 대기열에서는 지연이 커지고 있습니다. 운영 엔지니어는 동작이 정상 패턴에서 벗어나는 시점을 파악하고, 스토리지 팀에 호출하기 전에 로그에서 영향을 받은 작업 유형을 확인해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -58,21 +91,25 @@ fields @timestamp, jobClass, result, release, durationMs
 
 인시던트를 종료하기 전에 엔지니어는 이벤트 내내 로그가 계속 유입되었는지 확인합니다. 한 로그 스트림에 공백이 있으면 에이전트 상태와 수집 권한을 확인합니다. 팀은 쿼리, 대시보드 기간, 경보 상태 변경, 영향을 받은 리전, 릴리스 식별자를 기록합니다. 후속 작업에서는 지연 시간 지표에 제한된 작업 클래스 차원을 추가하고 해당 스키마 변경의 담당자를 지정합니다.
 
-## 흔히 발생하는 문제
+:::predict 평일 오후 지연 시간 지표가 이상 범위를 넘었지만 예정된 캠페인 동안 요청량도 두 배가 되었고 오류율은 변하지 않았습니다. 당직 엔지니어가 스토리지 팀에 호출해야 할까요?
+이상 징후만으로는 호출하지 않습니다. 워크로드 유형과 릴리스별 지연 시간을 비교하고 대기열 나이와 스토리지 신호를 살펴보며 캠페인 상황을 확인합니다. 연관 분석된 증거가 스토리지를 가리킬 때만 에스컬레이션합니다. 모델은 편차를 표시할 뿐 원인이나 비즈니스 영향을 판단하지 않습니다.
+:::
 
+:::warning 흔히 발생하는 문제
 - **이상 탐지를 비즈니스 규칙으로 취급합니다.** 이례적인 지표를 서비스 목표 및 릴리스 맥락과 비교해 검증합니다.
 - **반복되는 경보를 잠재우려고 정적 임계값을 높입니다.** 기준선 모델이나 정규화된 지표가 워크로드에 더 적합한지 확인합니다.
 - **경보가 근본 원인을 설명한다고 가정합니다.** 로그, 추적 데이터, 감사 증거를 사용해 가능한 원인을 검증합니다.
 - **빈 쿼리를 이벤트가 없다는 증거로 해석합니다.** 그룹, 시간 범위, 스키마, 계정, 리전, 액세스를 확인합니다.
 - **분포 맥락 없이 평균을 비교합니다.** 소수의 항목이 영향을 줄 수 있는 경우 꼬리 지연 시간이나 클래스별 동작을 확인합니다.
 - **누락된 지표 값을 무시합니다.** 공백을 해석하기 전에 수집 및 전달 상태를 확인합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 알려진 운영 임계값과 학습된 예상 범위를 구별합니다.
 - 이상 탐지를 조사를 위한 신호로 사용하고, 장애의 증거로 간주하지 않습니다.
 - 관련 시간 범위의 로그 필드를 분석해 텔레메트리 가설을 검증합니다.
 - 워크로드가 정상이라고 결론 내리기 전에 수집 공백과 지표 차원을 확인합니다.
+:::
 
 ## 요약
 

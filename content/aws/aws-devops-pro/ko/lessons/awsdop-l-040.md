@@ -1,14 +1,51 @@
 ---
-exam: aws-devops-pro
-lang: ko
 id: awsdop-l-040
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-6-3
+lang: ko
 title: 보안 탐지 결과와 감사 추적을 운영화하기
 summary: 보안 탐지 결과와 감사 추적을 운영화합니다. 감사 범위, 탐지 결과 및 조사 워크플로를 다룹니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain6.html
+  title: 'Content Domain 6: Security and Compliance'
+  checked: '2026-12-13'
+  expect:
+  - Implement security monitoring and auditing solutions
+  - Analyzing logs, metrics, and security findings
+- url: https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_findings_eventbridge.html
+  title: Processing GuardDuty findings with Amazon EventBridge
+  checked: '2026-12-13'
+  expect:
+  - create an EventBridge rule for GuardDuty findings
+  - automatically archived with Suppression rules
+- url: https://docs.aws.amazon.com/guardduty/latest/ug/findings_suppression-rule.html
+  title: Suppression rules in GuardDuty
+  checked: '2026-12-13'
+  expect:
+  - not sent to AWS Security Hub CSPM
+  - Suppressed findings are not sent to AWS Security Hub CSPM, Amazon Simple Storage Service, Amazon Detective, or Amazon EventBridge
+- url: https://docs.aws.amazon.com/config/latest/developerguide/config-concepts.html
+  title: AWS Config terminology and concepts
+  checked: '2026-12-13'
+  expect:
+  - read-only view into the source accounts
+  - read-only view
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 지역 결제 플랫폼에서 IAM 정책을 변경하고 관리 엔드포인트를 노출한 배포 이후 보안 탐지 결과가 반복해서 발생합니다. 당직 팀은 여러 계정에서 알림을 확인하지만 어떤 알림에 조치가 필요한지 판단할 수 없습니다. 감사 담당자는 구성 및 API 기록에 대한 증거가 필요합니다. 이 단원에서는 탐지 결과를 통제된 워크플로로 전환하여 유효한 신호를 보존하고, 증거를 연관 분석하며, 대응 권한을 제한하는 방법을 살펴봅니다.
+:::
 
 ## 알아야 할 내용
 
@@ -78,20 +115,24 @@ CloudTrail은 어떤 API 요청이 기록되었고 누가 수행했는지 답합
 | 조사 | CloudTrail 이벤트 및 Config 기록 | 확인된 활동 및 리소스 변경 사항 |
 | 격리 | 승인된 런북 및 범위가 제한된 대응 역할 | 수행한 되돌릴 수 있는 조치와 승인자 |
 
-## 흔한 실수
+:::predict 광범위한 억제 후 케이스 대기열에서는 탐지 결과가 사라졌지만 보관소에는 남아 있습니다. 무엇을 확인해야 할까요?
+억제 규칙이 해당 결과와 일치하는지 확인합니다. 억제된 결과는 EventBridge에 전달되지 않으므로 규칙을 변경하기 전에 소비자를 검토합니다.
+:::
 
+:::warning 흔한 실수
 - 검증되지 않은 탐지 결과를 근거로 리소스를 자동 격리합니다. 먼저 계정, 리전, 리소스 및 영향을 확인하세요.
 - 모니터링 역할을 격리에 재사용합니다. 대응 자동화에는 런북에 필요한 작업만 허용하세요.
 - 심각도가 비즈니스 우선순위 전체를 나타낸다고 간주합니다. 분류에 워크로드 소유권과 노출 맥락을 추가하세요.
 - 이벤트 식별자와 조사 쿼리를 저장하지 않고 사례를 종료합니다. 두 번째 대응 담당자가 결론을 재현할 수 있도록 세부 정보를 충분히 보존하세요.
 - 이벤트 전달 성공만 테스트합니다. 비프로덕션 테스트에 중복 및 형식이 잘못된 페이로드를 포함하세요.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - GuardDuty 탐지 결과를 EventBridge를 통해 담당자가 지정된 알림 또는 사례 대상으로 전달합니다.
 - 분류 중 계정, 리전, 탐지 결과, 리소스 및 타임스탬프 식별자를 보존합니다.
 - 수정 조치 전에 탐지 결과를 CloudTrail 활동 및 AWS Config 기록과 연관 분석합니다.
 - 자동 대응 권한 범위를 제한하고 영향 범위가 넓거나 되돌릴 수 없는 조치에는 승인을 요구합니다.
+:::
 
 ## 요약
 

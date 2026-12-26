@@ -1,14 +1,44 @@
 ---
-exam: aws-devops-pro
-lang: ja
 id: awsdop-l-020
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-3-2
+lang: ja
 title: 疎結合、サーバーレス、コンテナのワークロードをスケーリングする
 summary: 疎結合、サーバーレス、コンテナのワークロードをスケーリングする。ビジネス要件をメトリクス、キャパシティ、運用上の制御に反映します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html
+  title: Understanding Lambda function scaling
+  checked: '2026-12-13'
+  expect:
+  - concurrency scaling rate
+  - 1,000 execution environment instances every 10 seconds
+- url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-auto-scaling.html
+  title: Service auto scaling
+  checked: '2026-12-13'
+  expect:
+  - Amazon ECS service auto scaling
+  - target tracking scaling policies
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain3.html
+  title: 'Content Domain 3: Resilient Cloud Solutions (AWS Certification)'
+  checked: '2026-12-13'
+  expect:
+  - Implement solutions that are scalable to meet business requirements.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるメディア企業では、顧客が画像をアップロードするたびに、画像処理の負荷が短時間急増します。現在のWebサーバーはアップロード処理の中で画像を処理するため、アップロード要求がタイムアウトし、ワーカーのキャパシティがWebトラフィックに左右されています。再設計では、負荷の急増を吸収し、共有依存先を保護する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -56,19 +86,23 @@ AWS Lambdaは、イベント需要に応じて実行環境をスケーリング�
 
 繰り返し失敗する作業には、別のシグナルを用意します。デッドレターキューの増加は、入力の無効、コードのリグレッション、または下流サービスの停止を示している場合があります。代表的なメッセージを調査する担当者を決め、失敗を再現するのに十分なコンテキストを保持し、承認済みの保持ポリシーに従ってメッセージを修正、再生、または破棄するかを定義します。件数だけのアラートでは、古いメッセージが1件だけある場合を見逃すことがあるため、件数に経過時間と正常処理率を組み合わせます。これらのシグナルを使うと、通常の負荷急増と、処理が進まなくなったキューを見分けやすくなります。
 
-## よくある落とし穴
+:::predict アップロード通信量は5分間2倍になり、イメージキューは伸びますが最古メッセージの経過時間はサービス上限8分未満です。データベースが接続上限に近くワーカーエラーも増えています。キューを速く減らすためワーカー並行度を上げるべきですか？
+いいえ。まずデータベースを保護し、エラー原因が接続圧迫、メッセージ内容、別依存先のどれかを調べます。並行度をテスト済み下流上限内に保ち、キュー経過時間と成功処理率を監視します。処理が期限に近づく場合は承認済み逆圧または呼び出し元応答を使います。容量または接続処理を修正後、制御された急増テストを行い、失敗反復や作業損失なくキューが解消するか確認します。見えるキューが減っても依存先を傷めたりジョブを失敗させたりすれば成功ではありません。
+:::
 
+:::warning よくある落とし穴
 - キューを導入すればキャパシティ計画が不要になると考える。
 - データベースやパートナーの上限を超えて同時実行数を増やす。
 - Lambdaやコンテナにはクォータがないと考える。
 - 再試行、重複配信、ポイズンメッセージを見落とす。
 - データ戦略と書き込み戦略を定めずに複数のリージョンへ展開する。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - EC2、ECS、Lambda、キュー、キャッシュのパターンをワークロードの動作に対応付ける。
 - 同時実行数、クォータ、下流保護に関する懸念を特定する。
 - リージョン間の分散にはデータ設計も必要となるケースを見極める。
+:::
 
 ## まとめ
 

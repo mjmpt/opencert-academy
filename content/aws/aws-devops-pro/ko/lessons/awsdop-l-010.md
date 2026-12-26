@@ -1,16 +1,50 @@
 ---
-exam: aws-devops-pro
-lang: ko
 id: awsdop-l-010
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-4
+lang: ko
 title: 가드가 적용된 카나리 배포로 Lambda 버전 승격
 summary: 가중치 별칭, CodeDeploy 트래픽 전환, CloudWatch 경보, 자동 롤백을 사용해 릴리스 위험을 제한합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/us_en/lambda/latest/dg/configuring-alias-routing.html
+  title: Implement Lambda canary deployments using a weighted alias
+  checked: '2026-12-13'
+  expect:
+  - You can use a weighted alias to split traffic between two different versions
+  - Both versions must be published
+  - The weighted alias routing configuration is the underlying capability
+- url: https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html
+  title: Working with deployment configurations in CodeDeploy
+  checked: '2026-12-13'
+  expect:
+  - CodeDeployDefault.LambdaCanary10Percent5Minutes
+  - Shifts 10 percent of traffic in the first increment
+  - The remaining 90 percent is deployed five minutes later
+- url: https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-groups-configure-advanced-options.html
+  title: Configure advanced options for a deployment group
+  checked: '2026-12-13'
+  expect:
+  - You can create an alarm for errors in a Lambda function
+  - Roll back when alarm thresholds are met
+  - CodeDeploy will redeploy the last known good revision
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 음식 배달 회사가 배달 요금을 계산하는 Lambda 함수를 운영합니다. 새 릴리스는 교외 지역 처리 방식을 변경하고 요금표 조회 기능을 추가합니다. 단위 테스트는 통과했고 스테이징 테스트도 성공했지만, 프로덕션 트래픽에는 비정형 주소 형식과 저녁 식사 시간대의 급증이 포함됩니다. 릴리스 관리자는 프로덕션 요청 중 일부만 새 코드에 노출하고, 변경 시간 동안 오류 신호를 살펴보며, 신호가 임계값을 넘으면 안정 버전으로 트래픽을 자동으로 되돌리려고 합니다.
 
 이 함수에는 이미 `live` 별칭 뒤에 게시된 버전 42가 있습니다. 릴리스 파이프라인은 버전 43을 게시한 다음 CodeDeploy에 카나리 방식으로 트래픽을 전환하도록 요청합니다. 운영 목표는 호출자가 사용할 안정적인 호출 경로 하나를 유지하고, 실제 부하에서 후보 버전을 측정하며, 대시보드를 지켜보는 사람과 무관하게 롤백을 결정하는 것입니다. 또한 팀은 경보 상태가 무엇을 의미하는지, CodeDeploy가 해당 상태를 감지한 후 어떤 작업을 하는지 알아야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -75,22 +109,26 @@ aws lambda get-alias \
 
 롤백은 새 배포이므로 경보가 발생한 후 상태와 별칭 라우팅을 확인하세요. 이전 버전이 트래픽을 받고 있는지, 후보 버전이 의도한 프로덕션 트래픽 비율을 더 이상 받지 않는지, 재시도나 대기열 이벤트가 두 번째 증상을 만들고 있지 않은지 확인합니다. 진단을 위해 로그, 경보 기록, 두 배포 레코드를 모두 보존하세요. 결함을 수정한 뒤에는 변경할 수 없는 기존 게시 버전을 편집하지 말고, 수정된 버전을 게시해 새 가드 배포를 실행하세요.
 
-## 흔한 문제
+:::predict 증거: Lambda 카나리 중 다섯 분 간격이 끝나기 전에 설정된 경보가 ALARM 상태가 됩니다. 배포 그룹에서 경보 모니터링과 임계값 롤백이 활성화되어 있습니다. 운영자는 다음으로 무엇을 확인해야 할까요?
+CodeDeploy가 진행을 중단하고 롤백을 시작했는지 확인한 다음, 롤백 배포와 별칭 라우팅을 점검해 버전 42가 의도한 트래픽을 처리하는지 확인합니다.
+:::
 
+:::warning 흔한 문제
 - **별칭을 `$LATEST`으로 라우팅하는 경우.** 먼저 두 버전을 모두 게시하세요. 가중치 라우팅에는 게시된 버전이 필요하며 `$LATEST`은 사용할 수 없습니다.
 - **정확히 10퍼센트가 표본으로 들어올 것이라 기대하는 경우.** 분포는 확률적입니다. 후보 신호를 해석할 수 있도록 충분한 트래픽과 시간을 확보하세요.
 - **경보를 추가하고 롤백을 빠뜨리는 경우.** 배포 그룹에서 경보 모니터링과 경보 임계값 롤백 조건이 모두 활성화되어 있는지 확인하세요.
 - **후보 버전의 상태를 나타내지 않는 경보를 사용하는 경우.** 허용할 수 없는 서비스 영향과 연결된 지표 및 임계값을 선택하고 차원과 평가 기간을 확인하세요.
 - **CodeDeploy가 트래픽을 전환하는 동안 다른 프로세스가 별칭을 업데이트하도록 허용하는 경우.** 충돌하는 업데이트를 피하려면 하나의 배포 컨트롤러가 가중치를 관리하도록 하세요.
 - **중지된 배포를 서비스 복구의 증거로 간주하는 경우.** 롤백 배포를 확인하고 별칭이 이제 정상 버전으로 트래픽을 라우팅하는지 검증하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - Lambda 릴리스에서 게시된 버전 사이에 프로덕션 트래픽을 일부만 노출해야 할 때 가중치 별칭 라우팅을 선택합니다.
 - 트래픽 진행 방식과 관찰 지점을 기준으로 카나리, 선형, 한 번에 모두 배포를 구분합니다.
 - CloudWatch 경보 상태에 따라 CodeDeploy가 중지되는 동작과 별도로 구성되는 자동 롤백 동작을 연결해서 이해합니다.
 - 게시된 버전 두 개와 호환되는 실행 역할 및 배달 못한 편지 대기열 구성을 포함한 별칭의 전제 조건을 파악합니다.
 - 카나리를 평가할 때 확률적 라우팅과 충분한 트래픽 및 관찰 시간이 필요하다는 점을 고려합니다.
+:::
 
 ## 요약
 

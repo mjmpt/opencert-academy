@@ -1,14 +1,54 @@
 ---
-exam: aws-devops-pro
-lang: ja
 id: awsdop-l-022
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-3-3
+lang: ja
 title: 復旧手順を自動化し、その有効性を検証する
 summary: 復旧手順を自動化し、その有効性を検証する。ビジネス要件を指標、容量、運用管理策に適用します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/managing-backup-restore.html
+  title: Backing up and restoring your Amazon RDS DB instance
+  checked: '2026-12-13'
+  expect:
+  - Amazon RDS creates a new instance
+- url: https://docs.aws.amazon.com/aws-backup/latest/devguide/restore-testing.html
+  title: Restore testing with AWS Backup
+  checked: '2026-12-13'
+  expect:
+  - automated and periodic evaluation of restore viability
+  - monitors the time taken to complete the restore
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html
+  title: Replicating objects within and across Regions
+  checked: '2026-12-13'
+  expect:
+  - doesn't replicate any objects that existed in the bucket before you set up replication
+- url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-types.html
+  title: Active-active and active-passive failover
+  checked: '2026-12-13'
+  expect:
+  - active-passive failover
+  - stop including it when responding to queries
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain3.html
+  title: 'Content Domain 3: Resilient Cloud Solutions (AWS Certification)'
+  checked: '2026-12-13'
+  expect:
+  - Implement automated recovery processes to meet RTO and RPO requirements.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるリージョンサービスには復旧手順書がありますが、直近の演習は、バックアップロールでは暗号化されたスナップショットを復元できないとチームが気付いた時点で終了しました。運用責任者は、繰り返し実行できる復元、完了時間の測定、トラフィックを切り替える前の安全な検証を求めています。
+:::
 
 ## 知っておくべきこと
 
@@ -59,19 +99,69 @@ S3レプリケーションのテストでは、非同期の動作を考慮する
 
 バックアップ作成のアクセス権とは別に、復元のアクセス権を確認します。バックアップ担当者は復旧ポイントを作成できても、保護されたコピーを削除する権限はない場合があります。一方、復旧ロールには選択したポイントを取得して復号する権限が必要です。実際の復旧手順を使って、これらのロールをテストします。アクセスに失敗した場合、演習によって、原因がロール、リソースポリシー、キーポリシー、アカウント境界のどれにあるかを特定します。原因を解決して該当の手順を再実行し、次回の復旧で文書化されていない緊急アクセスに頼らないようにします。
 
-## よくある落とし穴
+:::predict 復元テストは完了しましたが、アプリケーションロールは復元した暗号化データベースを読めず、利用可能サービスまでの時間も記録されませんでした。復旧テストは成功ですか？
+いいえ。復旧目標に対してテスト未完了と記録します。隔離された復旧環境でテストロールとキーアクセスを修正・検証し、経過時間を測りながら復元とアプリケーション確認を再実行します。テスト後処理はタグ付きテストリソースに限定します。
+:::
 
+```oca-lab
+{
+  "id": "awsdop-022-branch",
+  "type": "branch",
+  "title": "復元を検証する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "復旧演習ではデータベース復元成功と報告されましたがアプリケーション確認は失敗し、計測タイマーは復元完了時点で止まりました。次の安全な手順は何ですか？",
+      "choices": [
+        {
+          "label": "復元 APIが成功したのでチケットを終了する。",
+          "verdict": "avoid",
+          "outcome": "アプリケーションの復旧は未検証のままです。",
+          "explain": "データベースは復元しましたがアプリケーションテストは失敗し、計測も早く止まりすぎました。"
+        },
+        {
+          "label": "隔離テストで復元ロールと暗号化キーアクセスを確認後に再実行し、アプリケーション準備完了まで測定する。",
+          "verdict": "best",
+          "outcome": "測定時間にアプリケーション準備も含まれる。",
+          "explain": "隔離環境でアクセスと復元依存先を確認し、サービス利用可能まで測定する。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "再テストではアプリケーション準備に合格しましたが、経過時間は復旧目標を超えています。報告書には何を記すべきですか？",
+      "choices": [
+        {
+          "label": "復元が完了したので目標達成と記録する。",
+          "verdict": "avoid",
+          "outcome": "復旧目標は未達のままです。",
+          "explain": "目標時間を超えた完了は、データが使えても目標未達です。"
+        },
+        {
+          "label": "測定不足を記録し、目標達成を主張する前にテスト済み改善を割り当てる。",
+          "verdict": "best",
+          "outcome": "報告書が復旧性能を正確に示す。",
+          "explain": "超過時間から担当者は具体的な復旧手順を改善し再テストできます。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - バックアップの完了を、復旧可能である証拠として扱う。
 - アプリケーションとデータの整合性を検証せずに復元をテストする。
 - 宣言されたインシデントからサービスが使用可能になるまでの時間を測定しない。
 - テストのクリーンアップで本番リソースが対象になる可能性を残す。
 - 復旧リージョンの設定を現在のリリースから乖離させる。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 範囲を限定した権限と判断の制御を用いて、繰り返し可能な復旧手順を自動化する。
 - 完了したバックアップと、検証済みの復元を区別する。
 - 復旧演習で目標を測定し、設定の差異を修正する。
+:::
 
 ## まとめ
 

@@ -1,13 +1,42 @@
 ---
-exam: aws-devops-pro
-lang: zh-hans
 id: awsdop-l-034
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-5-3
+lang: zh-hans
 title: 追踪日志和依赖项中的应用程序故障
 summary: 关联日志、指标、部署历史记录和依赖项运行状况，以隔离应用程序故障。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain5.html
+  title: DOP-C02 Domain 5 task statements
+  checked: '2026-12-13'
+  expect:
+  - Troubleshoot system and application failures
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+  title: What is Amazon CloudWatch?
+  checked: '2026-12-13'
+  expect:
+  - Collect, store, and query logs
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html
+  title: Analyzing log data with CloudWatch Logs Insights
+  checked: '2026-12-13'
+  expect:
+  - CloudWatch Logs Insights
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
+:::brief 场景
 订阅服务在一次部署后开始间歇性返回 HTTP 5xx 响应。CPU 和实例状态保持正常，因此基础设施团队起初没有发现明显的主机故障。事件负责人必须利用时间戳、请求标识符、指标和依赖项运行状况，在决定是否回滚之前隔离故障组件。
+:::
 
 ## 需要了解的内容
 
@@ -61,21 +90,70 @@ fields @timestamp, requestId, version, level, dependency, error
 
 遥测数据的访问应采用与生产数据访问相同的谨慎措施。根据团队需要限制日志组权限，避免将完整记录导出到公开问题跟踪系统，并在收集时对非运行所需的敏感字段进行编辑。如果有用的关联字段本身也属于敏感信息，请使用稳定的不透明标识符，而不要记录其底层值。
 
-## 常见陷阱
+:::predict 发布后 5xx 响应上升；主机检查正常，依赖项超时增加。负责人应调查什么？
+先将失败请求 ID 和时间戳与依赖项超时关联，再判断是否应归咎于健康机群。
+:::
+```oca-lab
+{
+  "id": "awsdop-34-branch-01",
+  "type": "branch",
+  "title": "追踪发布错误",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "发布后出现 5xx 响应，主机检查正常且依赖项超时。负责人应关联什么？",
+      "choices": [
+        {
+          "label": "将失败请求 ID 和时间与依赖项超时指标进行比较。",
+          "verdict": "best",
+          "outcome": "证据可以定位故障路径。",
+          "explain": "请求和依赖项时间线可以关联症状。",
+          "next": "second"
+        },
+        {
+          "label": "立即重启整个机群。",
+          "verdict": "avoid",
+          "outcome": "全面重启会增加中断，却无法定位原因。",
+          "explain": "主机检查正常，应优先针对性调查依赖项。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "超时激增仅限于新版本。事件负责人接下来应比较什么？",
+      "choices": [
+        {
+          "label": "比较新旧依赖项设置，并检查约定的回滚条件。",
+          "verdict": "best",
+          "outcome": "团队可以针对特定版本故障采取行动。",
+          "explain": "版本差异有助于区分客户端配置变更与影响所有调用方的依赖项中断。"
+        },
+        {
+          "label": "增加所有超时时间并宣布发布健康。",
+          "verdict": "avoid",
+          "outcome": "请求可能会被阻塞更长时间。",
+          "explain": "延长等待可能掩盖错误，同时增加端到端延迟。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常见陷阱
 - **把部署视为原因已证实。** 比较不同版本，并收集能够区分原因的测试结果。
 - **孤立地查看一条错误日志。** 跨层关联请求 ID 和时间戳。
 - **忽略成功流量。** 比较失败和成功的请求路径以找出差异。
 - **为图方便而记录敏感数据。** 记录标识符和错误上下文，不要记录机密或载荷。
 - **对每种依赖项错误都重试。** 检查重试是否会加重负载，以及错误是否为暂时性错误。
 - **根据主机指标宣布恢复。** 验证面向用户的请求路径和积压工作情况。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 在故障隔离期间综合使用指标、日志、跟踪和部署事件。
 - 跨服务和依赖项边界追踪请求。
 - 选择能够缩小假设范围且不会暴露敏感数据的查询。
 - 在更改运行中的服务之前评估回滚和重试行为。
+:::
 
 ## 总结
 

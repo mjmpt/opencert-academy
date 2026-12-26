@@ -1,14 +1,51 @@
 ---
-exam: aws-devops-pro
-lang: zh-hans
 id: awsdop-l-039
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-6-3
+lang: zh-hans
 title: 跨账户安全监控
 summary: 跨账户安全监控。涵盖审计覆盖范围、安全发现和调查工作流。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain6.html
+  title: 'Content Domain 6: Security and Compliance'
+  checked: '2026-12-13'
+  expect:
+  - Implement security monitoring and auditing solutions
+  - Configuring alerting based on unexpected or anomalous security events
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.html
+  title: CloudTrail concepts
+  checked: '2026-12-13'
+  expect:
+  - same Amazon S3 bucket, CloudWatch Logs, and Amazon EventBridge
+  - uniform event logging strategy for your organization
+- url: https://docs.aws.amazon.com/config/latest/developerguide/config-concepts.html
+  title: AWS Config terminology and concepts
+  checked: '2026-12-13'
+  expect:
+  - An aggregator collects AWS Config configuration and compliance data
+  - Aggregators provide a read-only view
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-enabling.html
+  title: Enabling log file integrity validation for CloudTrail
+  checked: '2026-12-13'
+  expect:
+  - starts delivering digest files
+  - CloudTrail starts delivering digest files
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家医疗软件公司已从四个 AWS 账户扩展到三十个。在一次审计中，响应人员发现每个账户保留 API 活动记录的方式各不相同，而且一个生产环境区域没有经过集中审查的跟踪记录。安全负责人需要能够覆盖账户变更的证据，以及一条从检测到调查的实用路径。本课将构建一种监控设计，明确责任归属、覆盖检查和响应证据。
+:::
 
 ## 你需要了解的内容
 
@@ -78,20 +115,69 @@ GuardDuty 可识别受支持的威胁和异常活动，并提供包含受影响�
 | GuardDuty | 基于受支持信号生成的安全发现 | 优先调查可疑活动 |
 | EventBridge | 匹配的服务事件 | 将安全发现路由到案件系统或通知目标 |
 
-## 常见问题
+:::predict 跟踪证据覆盖 29 个已列出的 30 个账户，并漏掉一个生产区域。覆盖完整吗？
+不完整。验证缺失账户和区域的配置与交付，并保留一个无害的测试事件。
+:::
+```oca-lab
+{
+  "id": "awsdop-39-branch-01",
+  "type": "branch",
+  "title": "检查 CloudTrail 覆盖范围",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "预期跟踪覆盖 30 个账户和所有生产区域，但交付证据只覆盖 29 个。下一步是什么？",
+      "choices": [
+        {
+          "label": "找出缺失的账户和区域，验证交付并运行无害的覆盖检查。",
+          "verdict": "best",
+          "outcome": "该缺口变成可测试的工作项。",
+          "explain": "将观测到的交付与库存进行比较，并验证缺失路径。",
+          "next": "second"
+        },
+        {
+          "label": "因为大多数账户都在交付，所以标记跟踪已完成。",
+          "verdict": "avoid",
+          "outcome": "未验证账户的证据仍不完整。",
+          "explain": "每个必需账户和区域都需要证据。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "在缺失区域生成一个只读管理事件。什么能证明预期跟踪已交付该事件？",
+      "choices": [
+        {
+          "label": "在配置的目标位置查找匹配的事件 ID、账户和区域。",
+          "verdict": "best",
+          "outcome": "团队验证了之前缺失的交付路径。",
+          "explain": "事件身份将受控操作与必需目标位置的记录关联起来。"
+        },
+        {
+          "label": "使用同一账户中另一个区域的成功交付记录。",
+          "verdict": "avoid",
+          "outcome": "区域覆盖缺口仍未关闭。",
+          "explain": "另一个区域的证据无法证明特定测试事件已到达存储位置。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常见问题
 - 将无法传送的跟踪记录视为覆盖完整。验证状态和目标位置权限。
 - 假设多区域跟踪记录会自动包含所有选择加入的区域。检查账户的区域启用情况。
 - 将 Config 聚合误认为能够部署规则或更改源资源。应单独部署控制措施。
 - 在未检查下游 EventBridge 使用者的情况下抑制某类安全发现。抑制可能会停止传送。
 - 将摘要文件传送视为文件已验证的证明。运行验证流程并保留其结果。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 使用 CloudTrail 记录 API 活动，使用 Config 记录资源状态，使用 GuardDuty 获取受支持的威胁安全发现。
 - 设计组织范围的收集方案，并明确检查账户、区域、事件选择器和目标位置。
 - 使用 EventBridge 路由安全发现，并保留足够的标识符供响应人员调查。
 - 将安全发现与 API 事件和配置历史记录关联起来，并记录遥测缺口。
+:::
 
 ## 总结
 

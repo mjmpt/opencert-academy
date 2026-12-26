@@ -1,14 +1,49 @@
 ---
-exam: aws-devops-pro
-lang: ja
 id: awsdop-l-024
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-4-2
+lang: ja
 title: テレメトリーを分析して運用上の問題を特定する
 summary: メトリクス、ログ、監査記録、設定の証拠を関連付けて、サービスの問題を検出し調査します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain4.html
+  title: DOP-C02 Domain 4 task statements
+  checked: '2026-12-13'
+  expect:
+  - Audit, monitor, and analyze logs and metrics to detect issues.
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+  title: What is Amazon CloudWatch?
+  checked: '2026-12-13'
+  expect:
+  - alarms that continuously monitor CloudWatch metrics
+  - CloudWatch Logs Insights
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html
+  title: Creating metrics from log events using filters
+  checked: '2026-12-13'
+  expect:
+  - turn log data into numerical CloudWatch metrics
+  - Filters do not retroactively filter data
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html
+  title: What is Amazon CloudWatch Logs?
+  checked: '2026-12-13'
+  expect:
+  - querying your logs with a powerful query language
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ソフトウェア会社で、リリース直後にチェックアウトの失敗が急増しました。ダッシュボードでは CPU 使用率は正常ですが、顧客からエラーが報告され、問題が 1 つのリージョンに限られるのか、最近の API 変更に関連するのかをチームは判断できません。運用責任者は、メトリクス、ログ、監査イベントを関連付ける再現可能な方法を必要としています。そのうえで、実際のサービスの性能低下と不完全なテレメトリー信号を区別する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -63,21 +98,71 @@ fields @timestamp, requestId, route, status, release
 | AWS Config | リソース設定がルールまたは記録された状態と一致するか | アプリケーションのリクエストがどう動作したか |
 | AWS X-Ray トレース | 計装されたサービスのどの区間がレイテンシーまたはエラーに寄与したか | トレースされなかったリクエストの動作 |
 
-## よくある落とし穴
+:::predict リリース 8.4後に予約 5xx応答が倍増しましたがCPUは横ばいです。Logs Insightsは1 アカウントに一致記録を返しません。次の証拠確認は何ですか？
+まずそのアカウントのクエリ時間範囲、アカウント/リージョン、ロググループ、項目名、取り込み状態、権限を確認します。次にリリース時刻をリクエストエラーと依存先テレメトリに照合します。CPUが平坦でもアプリケーションまたは下流失敗は否定できません。
+:::
 
+```oca-lab
+{
+  "id": "awsdop-024-branch",
+  "type": "branch",
+  "title": "テレメトリをトリアージする",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "リリース後に5xx アラームが増え、CPUは安定していますが、あるアカウントのクエリは行を返しません。何を最初に確認しますか？",
+      "choices": [
+        {
+          "label": "CPUが安定しているのでサービス正常と宣言する。",
+          "verdict": "avoid",
+          "outcome": "顧客エラーの原因が分からないままです。",
+          "explain": "通常のCPU使用率では依存先失敗やログ収集欠落を否定できません。"
+        },
+        {
+          "label": "アカウント、リージョン、ロググループ、クエリ期間、取り込み、スキーマ、アクセスを確認し、リリース/依存先信号と照合する。",
+          "verdict": "best",
+          "outcome": "記録欠落と検索結果0件を区別できる。",
+          "explain": "ログイベント不在を正常の証拠とみなす前にクエリ/取り込み経路を検証します。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "クエリが記録を返し、エラーはリリース 8.4後に始まったと確認しました。エスカレーションの根拠に何を使いますか？",
+      "choices": [
+        {
+          "label": "原因を特定する前にエラー記録を依存先/リリース証拠と相関させる。",
+          "verdict": "best",
+          "outcome": "裏付け証拠に基づいて上位対応へ進む。",
+          "explain": "エラー時刻とリクエスト IDを依存先指標に照合し、失敗経路を絞る。"
+        },
+        {
+          "label": "リリース時刻だけを根拠にストレージ担当へ呼び出し通知を送る。",
+          "verdict": "avoid",
+          "outcome": "時刻の一致だけでは根本原因を特定できません。",
+          "explain": "同時期の変更だけではストレージ失敗とは分かりません。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **CPU グラフが正常であることを、健全性の証明として扱う。** サービスレベルのエラー、レイテンシー、依存先、ログを確認してください。
 - **空のクエリ結果を、失敗がなかったことの証明とみなす。** ロググループ、時間範囲、スキーマ、取り込み、権限を確認してください。
 - **CloudTrail をアプリケーションログとして使う。** AWS API アクティビティの確認に使い、アプリケーションの証拠と関連付けてください。
 - **アラームを根本原因として扱う。** アラームは状態を特定するものです。関連する証拠を使って説明してください。
 - **条件の異なる期間やリージョンを比較する。** 違いを解釈する前に、トラフィック、リリースバージョン、サンプリングを考慮してください。
 - **アクセスを検証せずに一元化ダッシュボードを構築する。** モニタリングアカウントがリンクされ、ソースのテレメトリーを参照する権限を持つことを確認してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - CloudWatch メトリクスとアラームを、運用上のしきい値または変化するベースラインに対応させる。
 - Logs Insights または分析サービスを使って、イベントレベルの証拠を分析する。
 - CloudTrail による API 監査と、AWS Config による準拠評価およびアプリケーションログを区別する。
 - アカウント、リージョン、リソース、デプロイの証拠を関連付け、運用上の問題を特定する。
+:::
 
 ## まとめ
 

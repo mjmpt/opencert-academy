@@ -1,14 +1,39 @@
 ---
-exam: aws-devops-pro
-lang: zh-hans
 id: awsdop-l-027
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-4-3
+lang: zh-hans
 title: 跨账户路由运维事件
 summary: 设计 EventBridge 路由，将事件生产者与运维使用者分离。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain4.html
+  title: DOP-C02 Domain 4 task statements (AWS)
+  checked: '2026-12-13'
+  expect:
+  - Automate monitoring and event management of complex environments
+  - Event-driven, asynchronous design patterns
+- url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html
+  title: What Is Amazon EventBridge? (AWS)
+  checked: '2026-12-13'
+  expect:
+  - loosely-coupled software systems
+  - zero or more targets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某零售平台在六个 AWS 账户中运行订单服务。每个团队都创建了自己的告警 Lambda，因此必须反复复制和更新事件规则。运维组需要一条统一管理的事件路径，既能通知响应人员，也能创建工作项，同时不让应用团队相互依赖。
+:::
 
 ## 需要了解的内容
 
@@ -65,21 +90,71 @@ EventBridge Pipes 适用于另一种场景。管道将一个源连接到一个�
 | 交付前筛选和转换 | 规则模式和目标输入转换 | 筛选、丰富和转换 |
 | 集中接收跨账户事件 | 常见的事件总线设计 | 可以将总线设为目标 |
 
-## 常见问题
+:::predict 工作负载账户向运维事件总线发布部署事件，规则也匹配成功，但工单目标没有新任务。操作员应从哪里开始调查？
+将目标交付状态和权限与事件模式分别检查。核查目标角色或资源策略、失败调用记录以及配置的死信目标。规则成功匹配只表明符合路由条件，并不代表工单系统已处理完成。
+:::
 
+```oca-lab
+{
+  "id": "awsdop-027-branch",
+  "type": "branch",
+  "title": "事件交付",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "EventBridge 规则匹配了部署事件，但运维目标报告没有已完成的任务项。负责人应检查什么？",
+      "choices": [
+        {
+          "label": "扩大事件模式，使其匹配更多部署事件。",
+          "verdict": "avoid",
+          "outcome": "更多事件可能会匹配，但未必能到达目标。",
+          "explain": "已观察到的事件已经匹配。扩大规则范围仍无法解决权限和交付失败问题。"
+        },
+        {
+          "label": "检查目标权限和交付失败情况，然后查看配置的失败目标及下游完成状态。",
+          "verdict": "best",
+          "outcome": "操作员可以确定交付在哪个环节停止。",
+          "explain": "匹配表示选中了事件。目标权限和失败记录才能说明调用是否成功。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "目标调用现在成功，但工单系统仍没有任务项。负责人接下来应检查什么？",
+      "choices": [
+        {
+          "label": "将下游确认和完成状态与目标调用分别检查。",
+          "verdict": "best",
+          "outcome": "故障范围已定位到下游处理。",
+          "explain": "确认回执和生成的工单可以表明接收系统是否完成处理。"
+        },
+        {
+          "label": "将调用成功视为工单已创建的证明。",
+          "verdict": "avoid",
+          "outcome": "调用成功并不能确认下游已完成处理。",
+          "explain": "目标可以接受请求，但工单创建步骤仍可能失败。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见问题
 - **将规则匹配视为处理成功。** 应分别跟踪目标故障和下游完成情况。
 - **授予过于宽泛的发布权限。** 将总线策略限制为所需账户和事件类别。
 - **假设示例负载适用于所有情况。** 捕获并测试来自对应服务和区域的实际事件。
 - **将每个事件都发送到寻呼渠道。** 筛选可采取行动的情况，并将常规记录路由到其他位置。
 - **忽略重复事件。** 使使用者具备幂等性，或根据稳定的事件标识符去重。
 - **让交付失败无人负责。** 对死信队列配置告警，并定义重新处理流程。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 多对多路由应选择总线，点对点集成应选择管道。
 - 说明事件模式如何筛选事件，以及目标如何执行下游工作。
 - 指出事件总线和目的地各自所需的权限。
 - 设计包含重试、可靠缓冲和可观测故障的异步处理。
+:::
 
 ## 总结
 

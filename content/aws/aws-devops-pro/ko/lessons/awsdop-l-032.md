@@ -1,13 +1,43 @@
 ---
-exam: aws-devops-pro
-lang: ko
 id: awsdop-l-032
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-5-2
+lang: ko
 title: EC2 자동 복구 선택 및 진단
 summary: EC2 상태 신호를 적절한 복구 작업과 연결하고 실패 원인을 조사합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain5.html
+  title: DOP-C02 Domain 5 task statements
+  checked: '2026-12-13'
+  expect:
+  - Implement configuration changes in response to events
+- url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/cloudwatch-recovery.html
+  title: Configure CloudWatch action based recovery on an EC2 instance
+  checked: '2026-12-13'
+  expect:
+  - StatusCheckFailed_System
+  - instance is in the running state
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-actions.html
+  title: CloudWatch alarm actions
+  checked: '2026-12-13'
+  expect:
+  - actions happen only on state transitions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
+:::brief 시나리오
 미디어 회사가 호스트 문제 중에도 인스턴스 ID와 네트워크 ID를 유지해야 하는 상태 저장 보고 인스턴스를 운영합니다. 유지 관리 검토 중 운영자는 일반 CPU 지표를 감시하고 호스트가 바쁠 때마다 복구를 시도하는 경보를 발견합니다. 실제 신호에 맞는 응답을 구성하려면 호스트 장애와 게스트 운영 체제 장애를 구분해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -56,21 +86,70 @@ aws ec2 describe-instance-status \
 
 복구 목표와 작업이 보존하거나 잃게 되는 항목을 문서화합니다. 복구는 AWS에 명시된 인스턴스 ID와 주소를 유지하지만, 메모리 내 데이터는 손실됩니다. 상태 저장 워크로드의 경우 영구 스토리지와 애플리케이션 복구 절차가 이 결과를 고려하는지 확인합니다. 워크로드가 Auto Scaling 그룹에 있다면 대체 동작이 이미 제공되는지, 개별 복구 작업이 플릿 설계와 충돌하는지 검토합니다.
 
-## 흔한 함정
+:::predict 인스턴스의 ID를 유지해야 합니다. 시스템 상태는 비정상이고 인스턴스 상태는 정상입니다. 어떤 신호가 복구를 시작해야 할까요?
+시스템 상태 확인 실패를 사용합니다. CPU 부하만으로는 호스트 장애를 입증할 수 없습니다.
+:::
+```oca-lab
+{
+  "id": "awsdop-32-branch-01",
+  "type": "branch",
+  "title": "EC2 복구 확인",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "호스트 문제 중에도 인스턴스 ID를 유지해야 합니다. 어떤 신호가 복구에 적합할까요?",
+      "choices": [
+        {
+          "label": "CPU 부하를 기준으로 복구를 시작합니다.",
+          "verdict": "avoid",
+          "outcome": "정상 호스트가 사용량이 많은 시간에 재시작될 수 있습니다.",
+          "explain": "CPU 부하는 호스트 상태가 나쁘다는 증거가 아닙니다."
+        },
+        {
+          "label": "시스템 상태 확인 실패를 사용합니다.",
+          "verdict": "best",
+          "outcome": "호스트 신호에 따라 복구하고 인스턴스 ID를 유지합니다.",
+          "explain": "시스템 상태가 해당 호스트 신호입니다.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "복구 후 시스템 확인이 통과했습니다. 운영자는 애플리케이션이 복구되었는지 어떻게 검증해야 할까요?",
+      "choices": [
+        {
+          "label": "CPU 그래프가 정상으로 돌아오면 티켓을 닫습니다.",
+          "verdict": "avoid",
+          "outcome": "워크로드를 여전히 사용할 수 없을 수 있습니다.",
+          "explain": "CPU 사용량만으로는 의도한 인스턴스가 요청을 처리하고 있음을 입증할 수 없습니다."
+        },
+        {
+          "label": "인스턴스 ID가 원래 값과 일치하는지 확인하고 애플리케이션 상태 점검을 실행합니다.",
+          "verdict": "best",
+          "outcome": "ID와 서비스 동작을 모두 검증했습니다.",
+          "explain": "호스트 상태가 정상이더라도 애플리케이션이 시작되지 않았을 수 있습니다."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 흔한 함정
 - **호스트 복구에 `StatusCheckFailed_Instance` 사용.** 호스트 수준 복구에는 시스템 상태 지표를 선택합니다.
 - **CPU 포화를 호스트 장애의 증거로 간주.** 워크로드 압박과 애플리케이션 지표를 별도로 조사합니다.
 - **복구를 보장된 것으로 가정.** 지원 여부, 실행 상태, 서비스 이벤트, 용량, 시도 한도를 확인합니다.
 - **실행 중인 인스턴스를 정상 서비스로 간주.** 복구 후 애플리케이션 엔드포인트와 종속 서비스를 확인합니다.
 - **누락된 지표를 실패한 확인으로 취급.** 데이터 공백이 위험한 작업을 트리거하지 않도록 누락 데이터 동작을 구성합니다.
 - **메모리 손실을 무시.** 호스트 마이그레이션과 재부팅 중 휘발성 애플리케이션 상태에 대비합니다.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 시스템 상태 지표를 EC2 복구 작업과 연결합니다.
 - 호스트, 게스트, 스토리지, 애플리케이션 장애를 구분합니다.
 - 적격성 제약과 자동 복구의 한계를 파악합니다.
 - 인프라 작업 완료 후 서비스 상태를 확인합니다.
+:::
 
 ## 요약
 

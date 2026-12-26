@@ -35,8 +35,9 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A media company runs a stateful reporting instance that must retain its instance ID and network identity during host trouble. During a maintenance review, operators discover that an alarm watches a generic CPU metric and attempts recovery whenever the host is busy. They need to distinguish host impairment from guest operating system failure and configure a response that matches the actual signal.
+:::
 
 ## What you need to know
 
@@ -85,21 +86,70 @@ A test plan should confirm the metric namespace, instance dimension, threshold, 
 
 Document the recovery objective and what the action preserves or loses. Recovery keeps the instance identity and addresses stated by AWS, but in-memory data is lost. For a stateful workload, confirm that durable storage and application recovery procedures address that consequence. If the workload is in an Auto Scaling group, consider whether replacement behavior is already provided and whether an individual recovery action conflicts with the fleet design.
 
-## Common pitfalls
+:::predict The instance must retain identity; system status is impaired and instance status healthy. Which signal should trigger recovery?
+Use system status check failure. CPU pressure does not establish a host failure.
+:::
+```oca-lab
+{
+  "id": "awsdop-32-branch-01",
+  "type": "branch",
+  "title": "Check EC2 recovery",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The instance must retain identity during host trouble. What signal fits recovery?",
+      "choices": [
+        {
+          "label": "Trigger recovery on CPU load.",
+          "verdict": "avoid",
+          "outcome": "A healthy host may restart during busy periods.",
+          "explain": "CPU pressure is not proof of host impairment."
+        },
+        {
+          "label": "Use system status check failure.",
+          "verdict": "best",
+          "outcome": "Recovery follows the host signal and preserves instance identity.",
+          "explain": "System status is the matching host signal.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The system check passes after recovery. How should the operator verify that the application is back?",
+      "choices": [
+        {
+          "label": "Close the ticket when the CPU graph returns to normal.",
+          "verdict": "avoid",
+          "outcome": "The workload may still be unavailable.",
+          "explain": "CPU usage alone cannot demonstrate that the expected instance is serving requests."
+        },
+        {
+          "label": "Match the instance ID to the original and run the application health check.",
+          "verdict": "best",
+          "outcome": "Both identity and service behavior are verified.",
+          "explain": "A healthy host can still run an application that failed to start."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - **Using `StatusCheckFailed_Instance` for host recovery.** Select the system status metric for host-level recovery.
 - **Using CPU saturation as evidence of host failure.** Investigate workload pressure and application metrics separately.
 - **Assuming recovery is guaranteed.** Verify support, running state, service events, capacity, and attempt limits.
 - **Treating a running instance as a healthy service.** Confirm application endpoints and dependencies after recovery.
 - **Treating missing metrics as a failed check.** Configure missing data behavior so gaps do not trigger risky actions.
 - **Ignoring memory loss.** Plan for volatile application state during a host migration and reboot.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match the system status metric to EC2 recovery actions.
 - Distinguish host, guest, storage, and application failures.
 - Recognize eligibility constraints and the limits of automated recovery.
 - Verify service health after an infrastructure action completes.
+:::
 
 ## Summary
 

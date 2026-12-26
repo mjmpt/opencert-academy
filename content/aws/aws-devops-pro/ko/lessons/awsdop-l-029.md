@@ -1,14 +1,39 @@
 ---
-exam: aws-devops-pro
-lang: ko
 id: awsdop-l-029
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-5-1
+lang: ko
 title: 인시던트 신호를 위한 이벤트 처리 경로 구축
 summary: AWS 이벤트 소스를 선택하고 큐, 토픽, 스트림, 함수를 구성해 안정적인 워크플로를 만듭니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain5.html
+  title: DOP-C02 Domain 5 task statements (AWS)
+  checked: '2026-12-13'
+  expect:
+  - AWS services that generate, capture, and process events
+  - Building event processing workflows
+- url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html
+  title: What Is Amazon EventBridge? (AWS)
+  checked: '2026-12-13'
+  expect:
+  - ingest, filter, transform, and deliver events
+  - event buses and pipes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 관리형 호스팅 공급자가 여러 사업 부문의 서비스를 운영합니다. AWS Health 알림, 배포 실패, 애플리케이션 이벤트가 현재 각각 다른 채널로 들어오며, 대응 담당자는 어떤 이벤트에 즉각 대응해야 하는지 파악할 수 없습니다. 플랫폼 팀은 조사할 수 있도록 원본 이벤트를 보존하고 일반 이벤트가 온콜 담당자를 압도하지 않게 하면서 공통 수집 경로를 마련해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -61,21 +86,71 @@ Lambda는 서버를 관리하지 않고도 이벤트를 처리할 수 있지만,
 | Kinesis Data Streams | 독립적인 소비자에게 보존된 스트림이 필요한 경우 | 샤드 용량, 순서 보장 범위, 지연 |
 | Step Functions | 응답에 관찰 가능한 여러 단계가 있는 경우 | 상태 전환, 시간 제한, 복구 |
 
-## 흔히 발생하는 문제
+:::predict 두 사고 소비자가 각각 모든 배포 이벤트를 처리해야 하지만 현재 설계에서는 둘 다 표준 SQS 대기열 하나를 사용해 메시지를 번갈아 받습니다. 어떤 메시징 변경이 적절할까요?
+각 소비자에게 별도의 전달 경로를 제공하는 팬아웃 설계를 사용합니다. 예를 들어 SNS 주제에 소비자별 대기열 구독을 설정합니다. 공유 표준 대기열은 각 소비자에 복사본을 제공하는 대신 작업을 소비자 간에 분배합니다. 재시도를 멱등하게 처리할 수 있도록 이벤트 ID를 보존합니다.
+:::
 
+```oca-lab
+{
+  "id": "awsdop-029-branch",
+  "type": "branch",
+  "title": "소비자 전달",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "두 팀 모두 모든 사고 이벤트가 필요하지만 현재 표준 대기열 하나를 읽으며 번갈아 기록을 받습니다. 적절한 설계는 무엇인가요?",
+      "choices": [
+        {
+          "label": "같은 대기열을 읽는 소비자 수를 늘립니다.",
+          "verdict": "avoid",
+          "outcome": "소비자들은 여전히 메시지를 서로 나누어 받습니다.",
+          "explain": "대기열 하나에 소비자를 추가하면 메시지가 소비자 사이에 분배됩니다. 각 팀에는 별도의 전달 경로가 필요합니다."
+        },
+        {
+          "label": "소비자별 대기열을 연결한 주제처럼 각 팀에 독립 구독 경로를 제공하고 안정적인 이벤트 ID를 보존합니다.",
+          "verdict": "best",
+          "outcome": "각 팀이 독립된 복사본을 받습니다.",
+          "explain": "별도 구독을 사용하면 한 팀이 다른 팀의 복사본을 가져가지 않고 각자 이벤트를 처리하고 재시도할 수 있습니다.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "각 대기열이 복사본을 받지만 한 소비자가 실패한 기록을 재시도합니다. 워크플로에서 무엇을 보존해야 할까요?",
+      "choices": [
+        {
+          "label": "재시도를 안전하게 처리하도록 안정적인 이벤트 식별자와 멱등 처리를 사용합니다.",
+          "verdict": "best",
+          "outcome": "중복 전달을 안전하게 식별할 수 있습니다.",
+          "explain": "완료된 이벤트 식별자를 추적하면 각 소비자가 부수 효과를 반복하지 않을 수 있습니다."
+        },
+        {
+          "label": "처리 전에 이벤트 식별자를 제거합니다.",
+          "verdict": "avoid",
+          "outcome": "재시도로 부수 효과가 반복될 수 있습니다.",
+          "explain": "안정적인 식별자가 없으면 소비자가 이전 이벤트의 재시도를 안정적으로 인식할 수 없습니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔히 발생하는 문제
 - **CloudTrail을 애플리케이션 텔레메트리로 사용.** API 감사 레코드는 모든 비즈니스 작업의 결과를 설명하지 않습니다.
 - **표준 큐를 브로드캐스트로 취급.** 소비자끼리 메시지를 받으려고 경쟁합니다. 각 소비자에게 사본이 필요한 경우 팬아웃 설계를 사용하세요.
 - **단순한 백로그에 스트림을 선택.** 순서, 재생, 소비자 요구 사항에 서비스를 맞추세요.
 - **부분 완료 무시.** 부작용을 기록하고 재시도에 멱등성을 적용하세요.
 - **조사 컨텍스트를 변환 과정에서 제거.** 소스 식별자와 보호된 감사 참조를 보존하세요.
 - **규칙이 전달을 보장한다고 가정.** 대상 실패와 소비자 백로그를 각각 모니터링하세요.
+:::
 
-## 시험 중점 사항
-
+:::exam-lens 시험 중점 사항
 - 이벤트 소스, 라우터, 버퍼, 스트림, 워크플로 오케스트레이터를 구분합니다.
 - 전달 및 처리 요구 사항에 따라 SNS, SQS, Kinesis, Lambda 또는 Step Functions를 선택합니다.
 - 팬아웃, 버퍼링, 독립적인 소비자 간의 장단점을 설명합니다.
 - 설계에 액세스 제어, 재시도 동작, 데드레터 처리, 관측 가능성을 포함합니다.
+:::
 
 ## 요약
 

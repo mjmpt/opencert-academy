@@ -1,14 +1,51 @@
 ---
-exam: aws-devops-pro
-lang: ja
 id: awsdop-l-039
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-6-3
+lang: ja
 title: アカウント間のセキュリティ監視
 summary: アカウント間のセキュリティ監視。監査の網羅性、検出結果、調査ワークフローを扱います。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain6.html
+  title: 'Content Domain 6: Security and Compliance'
+  checked: '2026-12-13'
+  expect:
+  - Implement security monitoring and auditing solutions
+  - Configuring alerting based on unexpected or anomalous security events
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.html
+  title: CloudTrail concepts
+  checked: '2026-12-13'
+  expect:
+  - same Amazon S3 bucket, CloudWatch Logs, and Amazon EventBridge
+  - uniform event logging strategy for your organization
+- url: https://docs.aws.amazon.com/config/latest/developerguide/config-concepts.html
+  title: AWS Config terminology and concepts
+  checked: '2026-12-13'
+  expect:
+  - An aggregator collects AWS Config configuration and compliance data
+  - Aggregators provide a read-only view
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-enabling.html
+  title: Enabling log file integrity validation for CloudTrail
+  checked: '2026-12-13'
+  expect:
+  - starts delivering digest files
+  - CloudTrail starts delivering digest files
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある医療ソフトウェア企業は、AWSアカウントを4つから30個に増やしました。監査中、対応担当者は、各アカウントでAPIアクティビティの保持方法が異なり、本番環境の1つのリージョンでは一元的にレビューされた証跡がないことを発見しました。セキュリティ責任者は、アカウントの変更を網羅する証跡と、検出から調査へ進む実用的な手順を必要としています。このレッスンでは、責任の所在、網羅性の確認、対応証跡を明確にした監視設計を構築します。
+:::
 
 ## 知っておくべきこと
 
@@ -78,20 +115,69 @@ GuardDutyは、サポート対象の脅威や異常なアクティビティを�
 | GuardDuty | サポート対象のシグナルに基づくセキュリティ検出結果 | 調査対象となる不審なアクティビティの優先順位を決める |
 | EventBridge | 条件に一致するサービスイベント | 検出結果をケース管理先または通知先に振り分ける |
 
-## よくある落とし穴
+:::predict 証跡証拠は一覧の30 アカウント中29を網羅しますが本番リージョンを1つ見落としています。網羅率は完全ですか？
+いいえ。欠落アカウント/リージョンの設定と配信を確認し、無害なテストイベントを保持します。
+:::
+```oca-lab
+{
+  "id": "awsdop-39-branch-01",
+  "type": "branch",
+  "title": "CloudTrail 網羅率を確認する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "想定証跡網羅率は30 アカウントと全本番リージョンですが、配信証拠は29だけです。次に何をしますか？",
+      "choices": [
+        {
+          "label": "欠落アカウント/リージョンを特定し配信を確認して、無害な網羅率確認を実施する。",
+          "verdict": "best",
+          "outcome": "欠落を検証可能な作業項目にする。",
+          "explain": "観測配信を台帳と比較し欠落経路を検証する。",
+          "next": "second"
+        },
+        {
+          "label": "大半のアカウントから配信されるので証跡完了とする。",
+          "verdict": "avoid",
+          "outcome": "未検証アカウントの証拠が欠けたままです。",
+          "explain": "必須アカウント/リージョンすべてに証拠が必要です。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "欠落リージョンで読み取り専用管理イベントを生成しました。期待証跡が配信した証拠をどう確認しますか？",
+      "choices": [
+        {
+          "label": "設定済み送信先で一致するイベントID、アカウント、リージョンを見つける。",
+          "verdict": "best",
+          "outcome": "以前欠けていた配信経路を検証する。",
+          "explain": "イベントIDで管理された操作と必須送信先内の記録を結び付けます。"
+        },
+        {
+          "label": "同じアカウントの別リージョンで成功した配信を使う。",
+          "verdict": "avoid",
+          "outcome": "リージョン網羅率欠落が未解決のままです。",
+          "explain": "別リージョンの証拠では特定テストイベントがストレージに届いたと示せません。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning よくある落とし穴
 - 配信できないトレイルを完全な網羅性があるものとして扱う。ステータスと保存先の権限を確認します。
 - マルチリージョンのトレイルにすべてのオプトインリージョンが自動的に含まれると思い込む。アカウントでリージョンが有効になっているか確認します。
 - Configアグリゲーションでルールをデプロイしたり、ソースリソースを変更したりできるかのように扱う。コントロールは別途デプロイします。
 - 下流のEventBridgeコンシューマーを確認せず、検出結果の分類を抑制する。抑制によって配信が停止する可能性があります。
 - ダイジェストの配信をファイル検証の証明として扱う。検証手順を実行し、その結果を保持します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - APIアクティビティにはCloudTrail、記録されたリソース状態にはConfig、サポート対象の脅威検出にはGuardDutyを選びます。
 - アカウント、リージョン、イベントセレクター、保存先を明示して、組織全体の収集を設計します。
 - EventBridgeで検出結果を振り分け、対応担当者が調査できるだけの識別情報を保持します。
 - 検出結果をAPIイベントおよび構成履歴と関連付け、テレメトリの欠落を文書化します。
+:::
 
 ## 要約
 

@@ -1,14 +1,51 @@
 ---
-exam: aws-devops-pro
-lang: ko
 id: awsdop-l-012
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-2-2
+lang: ko
 title: 대규모로 안전한 계정 온보딩 자동화
 summary: Organizations, Control Tower, IAM, SCP, StackSets를 결합해 계정을 온보딩하고 검토된 기준 구성을 배포합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain2.html
+  title: DOP-C02 Domain 2 task statements
+  checked: '2026-12-13'
+  expect:
+  - Deploy automation to create, onboard, and secure AWS accounts
+  - Applying IAM solutions for multi-account
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html
+  title: CloudFormation StackSets concepts
+  checked: '2026-12-13'
+  expect:
+  - service-managed permissions
+  - automatic deployments to accounts
+- url: https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html
+  title: What Is AWS Control Tower?
+  checked: '2026-12-13'
+  expect:
+  - set up and govern an AWS multi-account environment
+  - Account Factory
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+  title: Service control policies
+  checked: '2026-12-13'
+  expect:
+  - SCPs do not grant permissions
+  - maximum available permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 소프트웨어 회사가 기존 AWS 계정과 서로 다른 운영 방식을 보유한 세 개 사업부를 인수했습니다. 중앙 클라우드 팀은 새 계정을 일관되게 온보딩하고, 두 개 리전에 기준 제어를 적용하며, 자동화에 광범위한 영구 액세스 권한을 부여하지 않아야 합니다. 설계에서는 계정 거버넌스와 계정에 리소스를 배포하는 작업을 구분해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -51,35 +88,84 @@ StackSet은 리전별로 존재합니다. 운영자는 StackSet 정의가 어느
 배포 계획은 운영 측면에서 다음과 같이 표현할 수 있습니다.
 
 ```text
-1. Select the approved OU and pilot accounts.
-2. Confirm target Regions and StackSet administrator Region.
-3. Review template version, parameters, and required service roles.
-4. Start the StackSet operation with conservative concurrency.
-5. Inspect operation status and each failed stack instance.
-6. Correct permission, quota, or template causes in the pilot.
-7. Expand to the next account cohort and record the result.
+1. 승인된 OU와 파일럿 계정을 선택합니다.
+2. 대상 리전과 StackSet 관리자 리전을 확인합니다.
+3. 템플릿 버전, 파라미터, 필요한 서비스 역할을 검토합니다.
+4. 동시 실행 수를 보수적으로 설정해 StackSet 작업을 시작합니다.
+5. 작업 상태와 실패한 각 스택 인스턴스를 확인합니다.
+6. 파일럿에서 권한, 할당량 또는 템플릿 문제를 수정합니다.
+7. 다음 계정 그룹으로 확장하고 결과를 기록합니다.
 ```
 
 새 사업부에서 계정을 요청하면 워크플로는 멱등성을 갖추어야 합니다. 계정이 이미 있는지 확인하고, 조직 소속과 OU를 확인하며, 현재 기준 구성 상태를 원하는 상태와 비교합니다. 이전 실행에서 계정을 생성했지만 StackSet 등록 전에 실패했다면, 재시도는 알려진 상태부터 계속합니다. 상속된 SCP와 제어 항목의 영향을 먼저 확인하지 않은 채 정책을 적용하기 위한 목적으로 검증되지 않은 계정을 프로덕션 OU에 바로 배치하지 않습니다.
 
 SCP 변경은 단계적으로 검증해야 합니다. AWS는 검토되지 않은 SCP를 조직 루트에 연결하기 전에 테스트할 것을 권장합니다. 테스트 OU를 만들고, 소수의 계정을 이동한 뒤, 서비스 사용량과 CloudTrail 활동을 살펴봅니다. 필요한 배포, 로깅, 복구 및 지원 워크플로가 계속 작동하는지 확인합니다. 문서화된 복구 경로를 마련하고, SCP의 허용 규칙은 IAM이 부여하지 않은 액세스 권한을 만들지 않는다는 점을 기억합니다.
 
-## 일반적인 실수
+:::predict 온보딩 워크플로에서 계정을 만들고 파일럿 OU에 배치했지만 StackSet 작업에서 한 리전의 인스턴스가 실패로 표시됩니다. 워크플로에서 계정을 준비 완료로 표시해야 할까요?
+아니요. 계정을 온보딩 미완료 상태로 유지합니다. 실패한 스택 인스턴스와 작업 상태를 조사한 뒤 대상 역할 권한, 리전별 서비스 제약, 템플릿 파라미터를 확인합니다. 원인을 수정하고 기존 계정과 승인된 OU에 배포를 다시 시도합니다. 의도한 모든 리전에서 필요한 제어, 액세스, 로깅, 기준 리소스를 검증한 후에만 온보딩을 완료로 표시합니다.
+:::
+```oca-lab
+{
+  "id": "awsdop-012-onboard-branch",
+  "type": "branch",
+  "title": "미완료 계정 온보딩 해결",
+  "start": "failure-review",
+  "nodes": {
+    "failure-review": {
+      "prompt": "새 계정이 승인된 파일럿 OU에 있지만 두 번째 리전에서 StackSet 인스턴스가 실패했습니다. 다음으로 안전한 단계는 무엇인가요?",
+      "choices": [
+        {
+          "label": "실패한 인스턴스와 작업 세부 정보를 조사합니다.",
+          "verdict": "best",
+          "outcome": "원인을 파악하는 동안 온보딩 기록을 미완료 상태로 유지합니다.",
+          "explain": "인스턴스 실패는 리전 권한, 할당량 또는 템플릿 문제를 나타낼 수 있습니다.",
+          "next": "retry-check"
+        },
+        {
+          "label": "첫 번째 리전에서 성공했으므로 계정을 준비 완료로 표시합니다.",
+          "verdict": "avoid",
+          "outcome": "준비 완료 기록이 리전 기준 구성의 누락을 숨깁니다.",
+          "explain": "워크로드가 계정에 의존하기 전에 승인된 롤아웃 범위를 충족해야 합니다."
+        }
+      ]
+    },
+    "retry-check": {
+      "prompt": "실패 원인은 대상 역할 권한 누락이었고 이제 수정되었습니다. 팀은 어떻게 진행해야 할까요?",
+      "choices": [
+        {
+          "label": "계정을 하나 더 만들고 실패한 인스턴스는 방치합니다.",
+          "verdict": "avoid",
+          "outcome": "조직에 불필요한 계정이 추가되고 배포 상태는 해결되지 않은 채 남습니다.",
+          "explain": "권한 문제가 해결되었으므로 기존 온보딩을 조정하고 완료해야 합니다."
+        },
+        {
+          "label": "기존 계정에 대해 검토된 StackSet 작업을 다시 실행하고 두 리전을 모두 확인합니다.",
+          "verdict": "best",
+          "outcome": "같은 계정에서 기록된 재시도로 기준 구성을 완료할 수 있습니다.",
+          "explain": "관측된 상태에서 재시도하면 중복 계정 생성을 방지하고 전체 범위를 확인할 수 있습니다."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 일반적인 실수
 - **SCP를 액세스 권한 부여에 사용하는 것.** SCP는 최대 권한만 제한하며, 권한 부여는 여전히 IAM 및 리소스 정책에서 이루어집니다.
 - **첫 StackSet 작업에서 모든 계정과 리전을 대상으로 지정하는 것.** 먼저 시범 적용하고 스택 인스턴스 결과를 확인한 뒤 범위를 넓힙니다.
 - **Control Tower가 모든 레거시 계정을 자동으로 규정 준수 상태로 만든다고 가정하는 것.** 등록 및 수정은 명시적으로 수행해야 하는 운영 작업입니다.
 - **역할 신뢰와 역할 권한을 혼동하는 것.** 호출자가 역할을 맡을 수 있는지, 대상 역할의 신뢰 및 권한이 올바른지 모두 확인해야 합니다.
 - **관리 계정에서 정기적인 작업을 수행하는 것.** 관리 계정은 조직 수준 관리에 집중하고, 지원되는 경우 위임된 관리를 사용합니다.
 - **상태를 확인하지 않고 계정 생성을 재시도하는 것.** 온보딩을 멱등성 있게 만들고 확인된 계정 및 기준 구성 상태부터 이어서 실행합니다.
+:::
 
-## 시험 중점 사항
-
+:::exam-lens 시험 중점 사항
 - 작업이 계정 거버넌스, 프로비저닝, 권한 부여 또는 리소스 배포 중 무엇에 관한지에 따라 Organizations, Control Tower, SCP, IAM 역할 또는 StackSets를 선택합니다.
 - 서비스 관리형 StackSets가 Organizations를 사용하는 방식과 자동 배포가 새로 추가된 계정에 미치는 영향을 설명합니다.
 - 작업을 모니터링하면서 단계적으로 다중 계정 및 다중 리전 배포를 계획합니다.
 - 권한 경계와 IAM 권한 부여 및 역할 신뢰 관계를 구분합니다.
 - 일부 단계만 완료된 경우를 처리할 수 있는 복구 가능한 계정 온보딩 순서를 구성합니다.
+:::
 
 ## 요약
 

@@ -1,14 +1,39 @@
 ---
-exam: aws-devops-pro
-lang: ko
 id: awsdop-l-027
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-4-3
+lang: ko
 title: 계정 간 운영 이벤트 라우팅
 summary: 이벤트 생산자와 운영 소비자를 분리하는 EventBridge 라우팅을 설계합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain4.html
+  title: DOP-C02 Domain 4 task statements (AWS)
+  checked: '2026-12-13'
+  expect:
+  - Automate monitoring and event management of complex environments
+  - Event-driven, asynchronous design patterns
+- url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html
+  title: What Is Amazon EventBridge? (AWS)
+  checked: '2026-12-13'
+  expect:
+  - loosely-coupled software systems
+  - zero or more targets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 소매 플랫폼이 여섯 개의 AWS 계정에서 주문 서비스를 운영합니다. 각 팀이 자체 알림 Lambda를 만들었기 때문에, 인시던트 규칙을 반복해서 복사하고 업데이트해야 합니다. 운영 그룹은 애플리케이션 팀끼리 서로 의존하지 않으면서 대응 담당자에게 알리고 작업 항목을 열 수 있는 관리형 이벤트 경로 하나가 필요합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -65,21 +90,71 @@ EventBridge Pipes는 다른 형태의 요구를 해결합니다. 파이프는 �
 | 전달 전에 필터링 및 변환 | 규칙 패턴과 대상 입력 변환 | 필터링, 보강, 변환 |
 | 중앙에서 계정 간 이벤트 수신 | 일반적인 이벤트 버스 설계 | 버스를 대상으로 지정해 전달 가능 |
 
-## 흔한 문제
+:::predict 워크로드 계정에서 배포 이벤트를 운영 버스로 게시하고 규칙이 일치하지만 티켓 대상에 새 작업 항목이 없습니다. 운영자는 어디를 조사해야 할까요?
+이벤트 패턴과 별개로 대상 전달 상태와 권한을 확인합니다. 대상 역할 또는 리소스 정책, 호출 실패 기록, 설정된 배달 못한 편지 대상을 점검합니다. 규칙이 성공적으로 일치하면 라우팅 대상이 될 수 있음을 뜻할 뿐 티켓 시스템에서 작업이 완료되었음을 뜻하지는 않습니다.
+:::
 
+```oca-lab
+{
+  "id": "awsdop-027-branch",
+  "type": "branch",
+  "title": "이벤트 전달",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "EventBridge 규칙이 배포 이벤트와 일치하지만 운영 대상에 완료된 작업 항목이 없습니다. 담당자는 무엇을 확인해야 할까요?",
+      "choices": [
+        {
+          "label": "더 많은 배포 이벤트와 일치하도록 이벤트 패턴을 넓힙니다.",
+          "verdict": "avoid",
+          "outcome": "대상에 도달하지 않은 채 더 많은 이벤트가 일치할 수 있습니다.",
+          "explain": "관측된 이벤트는 이미 일치했습니다. 규칙을 확장해도 권한 및 전달 실패는 해결되지 않습니다."
+        },
+        {
+          "label": "대상 권한과 전달 실패를 확인한 다음 설정된 실패 대상과 다운스트림 완료 여부를 검토합니다.",
+          "verdict": "best",
+          "outcome": "운영자는 전달이 중단된 지점을 찾을 수 있습니다.",
+          "explain": "이벤트 일치는 선택 여부를 확인합니다. 대상 권한과 실패 기록은 호출 성공 여부를 확인합니다.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "이제 대상 호출은 성공하지만 티켓 시스템에 여전히 작업 항목이 없습니다. 담당자는 다음에 무엇을 확인해야 할까요?",
+      "choices": [
+        {
+          "label": "대상 호출과 별개로 다운스트림 확인 응답과 완료 여부를 점검합니다.",
+          "verdict": "best",
+          "outcome": "공백이 다운스트림 처리로 좁혀졌습니다.",
+          "explain": "확인 응답과 생성된 티켓을 통해 수신 시스템의 작업 완료 여부를 파악할 수 있습니다."
+        },
+        {
+          "label": "호출 성공을 티켓 생성의 증거로 간주합니다.",
+          "verdict": "avoid",
+          "outcome": "호출 성공은 다운스트림 완료를 확인하지 않습니다.",
+          "explain": "대상이 요청을 수락해도 티켓 생성 단계가 실패할 수 있습니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 문제
 - **규칙 일치를 성공적인 처리로 간주.** 대상 실패와 다운스트림 완료를 각각 추적합니다.
 - **광범위한 게시 권한 부여.** 버스 정책을 필요한 계정과 이벤트 클래스로 제한합니다.
 - **예시 페이로드가 모든 경우에 적용된다고 가정.** 서비스와 리전에서 실제 이벤트를 수집하고 테스트합니다.
 - **모든 이벤트를 호출 알림으로 전송.** 조치가 필요한 조건만 필터링하고 일반 레코드는 다른 곳으로 라우팅합니다.
 - **중복 무시.** 소비자를 멱등성 있게 만들거나 안정적인 이벤트 식별자로 중복을 제거합니다.
 - **실패한 전달의 담당자 미지정.** 데드 레터 큐에 경보를 설정하고 재생 절차를 정의합니다.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 다대다 라우팅에는 버스를, 지점 간 통합에는 파이프를 선택합니다.
 - 이벤트 패턴이 이벤트를 선택하고 대상이 다운스트림 작업을 수행하는 방식을 설명합니다.
 - 이벤트 버스와 대상 모두에 필요한 권한을 파악합니다.
 - 재시도, 지속성 있는 버퍼링, 관찰 가능한 실패를 포함해 비동기 처리를 설계합니다.
+:::
 
 ## 요약
 

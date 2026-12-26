@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A ticketing service meets its CPU target but misses response-time objectives during a seasonal release. The platform team needs scaling signals that reflect actual work, with guardrails against noisy metrics and exhausted downstream dependencies.
+:::
 
 ## What you need to know
 
@@ -84,19 +84,68 @@ Before enabling a new policy, confirm the metric namespace, dimensions, unit, pe
 Use a staged rollout. Begin with a test environment that receives representative synthetic traffic. If production is the only valid test, use a small controlled increase and an explicit rollback threshold. Keep the prior policy definition so the operator can restore it quickly. After rollout, inspect scale activities and correlate them with latency, errors, and completed work. If the policy fires but outcomes do not improve, pause capacity changes and inspect the bottleneck before raising the maximum. Scaling is a control loop, so an incorrectly chosen metric can repeatedly move the system in the wrong direction.
 
 
-## Common pitfalls
+:::predict During a release surge, CPU stays near 38 percent while p95 latency rises and the database connection pool approaches its limit. Should the team increase the Auto Scaling group maximum?
+Not yet. The evidence points to a possible database or connection bottleneck, and adding web instances could increase concurrent database demand. Compare requests per target, connection saturation, database latency, and completed transactions over the same interval. If the database is the constraint, address pooling or database capacity within its approved limits. Raise the compute maximum only after a representative test shows that additional healthy instances improve the service objective without exhausting dependencies.
+:::
+```oca-lab
+{
+  "id": "awsdop-019-scaling-branch",
+  "type": "branch",
+  "title": "Choose a scaling response",
+  "start": "latency-signal",
+  "nodes": {
+    "latency-signal": {
+      "prompt": "A ticket surge raises p95 latency, but CPU remains low and database connections approach their limit. What should the team inspect first?",
+      "choices": [
+        {
+          "label": "Immediately increase the group maximum and add web instances.",
+          "verdict": "avoid",
+          "outcome": "More instances may increase demand on the saturated database.",
+          "explain": "Capacity changes should address the measured bottleneck."
+        },
+        {
+          "label": "Correlate per-target request load with database connections and latency.",
+          "verdict": "best",
+          "outcome": "The team checks whether compute or a downstream dependency limits service.",
+          "explain": "Low CPU and saturated connections make indiscriminate scale-out risky.",
+          "next": "capacity-action"
+        }
+      ]
+    },
+    "capacity-action": {
+      "prompt": "Measurements show the database is saturated while each web target remains below its tested request capacity. What is the safer response?",
+      "choices": [
+        {
+          "label": "Set an unbounded web capacity maximum to force latency down.",
+          "verdict": "avoid",
+          "outcome": "The dependency can receive more connections and fail further.",
+          "explain": "Scaling bounds must protect downstream capacity and budget."
+        },
+        {
+          "label": "Adjust the connection or database plan within approved limits, then remeasure the objective.",
+          "verdict": "best",
+          "outcome": "The response targets the constrained dependency and checks user-visible recovery.",
+          "explain": "Scaling the web tier alone does not increase database capacity."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Scaling on total demand when the policy needs a per-capacity signal.
 - Treating CPU as a universal proxy for user experience.
 - Ignoring metric publication delay and instance warmup.
 - Setting maximum capacity without checking quotas or dependencies.
 - Scaling in without draining active work.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose a metric that represents per-capacity utilization or throughput.
 - Diagnose why added instances do not improve the business outcome.
 - Compare reactive, scheduled, and forecast-based capacity decisions.
+:::
 
 ## Summary
 

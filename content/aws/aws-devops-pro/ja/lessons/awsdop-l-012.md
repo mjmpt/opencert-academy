@@ -1,14 +1,51 @@
 ---
-exam: aws-devops-pro
-lang: ja
 id: awsdop-l-012
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-2-2
+lang: ja
 title: 大規模なアカウントのセキュアなオンボーディングを自動化する
 summary: Organizations、Control Tower、IAM、SCP、StackSetsを組み合わせて、アカウントをオンボーディングし、レビュー済みのベースラインを配布します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain2.html
+  title: DOP-C02 Domain 2 task statements
+  checked: '2026-12-13'
+  expect:
+  - Deploy automation to create, onboard, and secure AWS accounts
+  - Applying IAM solutions for multi-account
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html
+  title: CloudFormation StackSets concepts
+  checked: '2026-12-13'
+  expect:
+  - service-managed permissions
+  - automatic deployments to accounts
+- url: https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html
+  title: What Is AWS Control Tower?
+  checked: '2026-12-13'
+  expect:
+  - set up and govern an AWS multi-account environment
+  - Account Factory
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+  title: Service control policies
+  checked: '2026-12-13'
+  expect:
+  - SCPs do not grant permissions
+  - maximum available permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるソフトウェア企業が3つの事業部門を買収しました。それぞれに既存のAWSアカウントがあり、運用方法も異なります。中央のクラウドチームは、新しいアカウントを一貫した方法でオンボーディングし、2つのリージョンにベースラインのコントロールを適用するとともに、自動化に広範な永続的アクセスを与えないようにする必要があります。また、アカウントのガバナンスと、アカウント内へのリソースのデプロイを区別できる設計が求められます。
+:::
 
 ## 知っておくべきこと
 
@@ -51,35 +88,84 @@ StackSetはリージョン単位です。オペレーターは、StackSet定義�
 展開計画は、運用上、次のように表せます。
 
 ```text
-1. Select the approved OU and pilot accounts.
-2. Confirm target Regions and StackSet administrator Region.
-3. Review template version, parameters, and required service roles.
-4. Start the StackSet operation with conservative concurrency.
-5. Inspect operation status and each failed stack instance.
-6. Correct permission, quota, or template causes in the pilot.
-7. Expand to the next account cohort and record the result.
+1. 承認済みOUと試行 アカウントを選択する。
+2. 対象リージョンとStackSet 管理者 リージョンを確認する。
+3. テンプレート バージョン、パラメーター、必須サービス ロールを確認する。
+4. 保守的な並行度でStackSet操作を開始する。
+5. 操作状態と失敗した各スタック インスタンスを確認する。
+6. 試行内で権限、クォータ、テンプレート原因を修正する。
+7. 次のアカウント グループへ拡大し結果を記録する。
 ```
 
 新しい事業部門からアカウントの申請があった場合、ワークフローは冪等に動作する必要があります。アカウントがすでに存在するかを確認し、組織への所属とOUを確かめ、現在のベースラインの状態を望ましい状態と比較します。前回の実行でアカウントは作成されたものの、StackSetへの登録前に失敗した場合、再試行ではその確認済み状態から続行します。継承されるSCPやコントロールの影響を確認せず、ポリシーを適用することだけを目的に未検証のアカウントを本番OUへ直接配置することは避けます。
 
 SCPの変更は段階的に検証する必要があります。AWSは、レビューしていないSCPを組織のルートにアタッチするのではなく、テストすることを推奨しています。テスト用OUを作成して少数のアカウントを移動し、サービスの使用状況とCloudTrailのアクティビティを調べます。必要なデプロイ、ログ記録、復旧、サポートのワークフローが引き続き機能することを確認します。文書化された復旧手順を用意し、SCPの許可によってIAMが付与していないアクセスが生じるわけではないことを覚えておきます。
 
-## よくある落とし穴
+:::predict オンボーディングワークフローはアカウントを作り試行 OUに配置しましたが、StackSet操作では1リージョンのインスタンスが失敗しました。ワークフローはアカウントを準備完了としてよいですか？
+いいえ。不完全なオンボーディング状態を保ちます。失敗したスタックインスタンスと操作状態を確認し、ターゲットロール権限、リージョン別サービス制約、テンプレートパラメーターを調べます。原因を直して既存アカウントと承認済みOUへのデプロイを再試行します。対象リージョンすべてで必須制御、アクセス、ログ記録、基準設定資源を確認してから完了にします。
+:::
+```oca-lab
+{
+  "id": "awsdop-012-onboard-branch",
+  "type": "branch",
+  "title": "未完了のアカウント導入を解消する",
+  "start": "failure-review",
+  "nodes": {
+    "failure-review": {
+      "prompt": "新アカウントは承認済み試行 OU内ですが、2番目のリージョンでStackSet インスタンスが失敗しました。次の安全な手順は何ですか？",
+      "choices": [
+        {
+          "label": "失敗インスタンスと操作詳細を確認する。",
+          "verdict": "best",
+          "outcome": "原因を特定する間、導入記録は未完了のままにする。",
+          "explain": "インスタンス失敗はリージョン権限、クォータ、テンプレート問題を示す場合があります。",
+          "next": "retry-check"
+        },
+        {
+          "label": "最初のリージョンが成功したのでアカウントを準備完了にする。",
+          "verdict": "avoid",
+          "outcome": "準備状況の記録がリージョン基準設定欠落を隠す。",
+          "explain": "ワークロードが依存する前に、承認済み展開範囲の要件を満たす必要があります。"
+        }
+      ]
+    },
+    "retry-check": {
+      "prompt": "原因はターゲットロール権限の不足で、現在は修正済みです。チームはどう進めますか？",
+      "choices": [
+        {
+          "label": "別アカウントを作成し、失敗インスタンスを放棄する。",
+          "verdict": "avoid",
+          "outcome": "組織に不要なアカウントと未解決デプロイ状態が増える。",
+          "explain": "権限問題は修正済みなので、既存導入を照合して完了させる。"
+        },
+        {
+          "label": "既存アカウントに確認済みStackSet操作を再試行し、両リージョンを確認する。",
+          "verdict": "best",
+          "outcome": "再試行を記録し、同じアカウントの基準設定を完了できる。",
+          "explain": "観測済み状態から再試行すれば重複作成を避け、全範囲を確認できます。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning よくある落とし穴
 - **SCPをアクセス許可として使う。** SCPは最大権限を制限するだけであり、権限の付与は引き続きIAMポリシーやリソースポリシーによって行われます。
 - **最初のStackSetオペレーションで、すべてのアカウントとリージョンを対象にする。** まず試験導入し、スタックインスタンスの結果を確認してから範囲を広げます。
 - **Control Towerによってすべてのレガシーアカウントが自動的に準拠すると想定する。** 登録と修復は、明示的に行う運用作業です。
 - **ロールの信頼とロールの権限を混同する。** 呼び出し元がロールを引き受ける権限と、対象ロールの信頼および権限の両方を整合させる必要があります。
 - **日常的な操作を管理アカウントに置く。** 管理アカウントは組織レベルの管理に専念させ、対応サービスでは委任管理を使います。
 - **状態を確認せずにアカウント作成を再試行する。** オンボーディングを冪等にし、確認済みのアカウントとベースラインの状態から再開します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - タスクがアカウントのガバナンス、プロビジョニング、認可、リソース展開のどれに関するものかに応じて、Organizations、Control Tower、SCP、IAMロール、StackSetsを選択する。
 - サービス管理型StackSetsがOrganizationsをどのように利用するか、自動デプロイが新規追加アカウントにどう影響するかを説明する。
 - オペレーションを監視しながら、段階的なマルチアカウントおよびマルチリージョンのデプロイを計画する。
 - 権限境界、IAMによる権限付与、ロールの信頼関係を区別する。
 - 一部だけ完了した状態に対処できる、復旧可能なアカウントオンボーディングの流れを構築する。
+:::
 
 ## まとめ
 

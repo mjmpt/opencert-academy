@@ -1,14 +1,39 @@
 ---
-exam: aws-devops-pro
-lang: ko
 id: awsdop-l-002
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-1
+lang: ko
 title: 범위가 지정된 액세스로 반복 가능한 파이프라인 구축
 summary: 소스나 로그에 자격 증명을 넣지 않고 빌드 작업, 빌드 사양 및 비밀 정보 액세스를 구성합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain1.html
+  title: 'Content Domain 1: SDLC Automation'
+  checked: '2026-12-13'
+  expect:
+  - Setting up build processes
+  - Managing build and deployment secrets
+- url: https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html
+  title: Build specification reference for CodeBuild
+  checked: '2026-12-13'
+  expect:
+  - A buildspec is a collection of build commands
+  - We strongly discourage the storing of sensitive values in environment variables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 의료 소프트웨어 팀에는 서비스를 컴파일하고 마이그레이션 번들을 패키징하기 위해 CodeBuild를 호출하는 CodePipeline이 있습니다. 한 엔지니어의 워크스테이션에서는 빌드가 작동하지만 관리형 환경에서는 간헐적으로 실패합니다. 또한 빌드 사양에는 문제 해결 과정에서 복사한 임시 데이터베이스 암호가 들어 있습니다. 릴리스 관리자는 결정론적인 빌드 단계와 필요한 경우에만 빌드가 자격 증명을 가져올 수 있는 안전한 방법을 필요로 합니다.
+:::
 
 ## 알아야 할 사항
 
@@ -66,20 +91,74 @@ artifacts:
 
 릴리스 보증을 위해 소스 리비전, 프로젝트 이미지, 빌드 식별자, 테스트 보고서 및 아티팩트 식별자를 기록하세요. 개발자 셸에서는 통과했지만 CodeBuild에서는 실패하는 패키지는 환경이 서로 다르다는 증거입니다. 런타임 버전, 환경 변수, 네트워크 액세스 및 종속 항목 확인 과정을 비교하세요. 문서화되지 않은 수동 단계를 추가하는 대신 선언된 빌드 환경을 수정하세요. 이렇게 하면 이후 빌드를 더 예측하기 쉬워지고 사고 조사도 개선됩니다.
 
-## 흔히 발생하는 문제
+:::predict 증거: 개발자가 buildspec 환경 변수에 토큰을 추가한 후 CodeBuild 프로젝트가 실패합니다. 빌드 로그에는 토큰이 없지만 값이 일반 구성으로 저장되어 있습니다. 이 값을 그대로 두어도 안전할까요?
+아니요. 일반 환경 구성에서 제거하고 노출되었을 가능성이 있다면 교체합니다. 범위가 제한된 프로젝트 액세스를 사용해 승인된 보안 암호 저장소에서 값을 가져옵니다.
+:::
 
+```oca-lab
+{
+  "id": "awsdop-002-branch",
+  "type": "branch",
+  "title": "다음 릴리스 제어를 선택하세요",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "빌드 역할이 보안 암호를 읽을 수 있지만 빌드 로그에 환경 변수를 출력하는 명령이 있습니다. 다음 조치는 무엇인가요?",
+      "choices": [
+        {
+          "label": "프로젝트가 비공개이므로 명령을 유지합니다.",
+          "verdict": "avoid",
+          "outcome": "자격 증명이 보존된 로그에 남을 수 있습니다.",
+          "explain": "프로젝트가 비공개여도 로그 출력은 보안 암호를 전달하기에 적절한 채널이 아닙니다."
+        },
+        {
+          "label": "출력 명령을 제거하고 노출된 값을 교체하며 보안 암호 액세스를 프로젝트 역할로 제한합니다.",
+          "verdict": "best",
+          "outcome": "자격 증명이 더 이상 출력되지 않으며 액세스 범위가 제한됩니다.",
+          "explain": "빌드가 의도적으로 로그에 기록한 값은 보안 암호 저장소로 보호되지 않습니다.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "빌드에는 스테이징 아티팩트 하나를 게시할 권한도 필요합니다. 소유자가 어떤 범위를 부여해야 할까요?",
+      "choices": [
+        {
+          "label": "프로젝트 역할에 스테이징 아티팩트 위치와 필요한 작업에 한해서만 액세스 권한을 부여합니다.",
+          "verdict": "best",
+          "outcome": "빌드가 무관한 액세스 없이 출력을 게시할 수 있습니다.",
+          "explain": "역할은 작업 책임 범위와 일치해야 합니다."
+        },
+        {
+          "label": "향후 빌드가 실패하지 않도록 관리자 액세스 권한을 부여합니다.",
+          "verdict": "avoid",
+          "outcome": "빌드 ID에 무관한 권한이 추가됩니다.",
+          "explain": "편리하다는 이유로 광범위한 권한을 부여해서는 안 됩니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+### 범위가 제한된 빌드 보안 암호
+
+패키징 빌드에는 비공개 종속성 레지스트리에 대한 읽기 권한이 필요합니다. 프로젝트는 전용 서비스 역할을 사용하고 런타임에 구성된 보안 암호 저장소에서 자격 증명을 가져옵니다. 해당 역할은 그 보안 암호 하나만 읽을 수 있고 별도의 배포 역할은 스테이징 서비스만 업데이트할 수 있습니다. buildspec에는 보안 암호 참조가 지정되고 패키지 명령이 실행되지만 값은 출력하거나 소스 제어에 넣지 않습니다. 구성이 보호되어 있어도 셸 추적이나 진단 출력으로 값이 드러날 수 있으므로 실행 실패 후 프로젝트 소유자가 빌드 로그와 환경 설정을 검토합니다. 자격 증명이 교체되면 중앙 저장소의 값만 바뀌고 빌드 정의는 그대로 유지됩니다. 이렇게 하면 자격 증명 수명 주기를 애플리케이션 리비전과 분리하고 빌드 ID가 손상될 때의 영향을 제한할 수 있습니다.
+
+:::warning 흔히 발생하는 문제
 - **빌드 사양 YAML에 자격 증명을 넣는 경우.** 민감한 값은 비밀 정보 서비스에 저장하고 범위가 지정된 역할 권한을 통해 참조하세요.
 - **마스킹이 모든 유출을 막는다고 가정하는 경우.** 변환되거나 연결된 값은 저장된 비밀 정보 문자열과 일치하지 않을 수 있습니다.
 - **빌드 역할에 배포 관리자 액세스 권한을 부여하는 경우.** 역할을 분리하고 필요한 게시 또는 검색 권한만 부여하세요.
 - **빌드 재정의 값을 무시하는 경우.** 빌드 시작 값이 프로젝트 및 빌드 사양 값을 재정의할 수 있습니다.
 - **생성되지 않는 아티팩트를 선언하는 경우.** 출력 경로와 다운스트림 작업의 입력 이름을 확인하세요.
+:::
 
-## 시험 중점 사항
-
+:::exam-lens 시험 중점 사항
 - CodeBuild가 빌드 사양을 사용하고 아티팩트 또는 보고서를 생성하는 방식을 설명합니다.
 - 파이프라인 오케스트레이션 권한과 빌드 시간 권한을 구분합니다.
 - 민감한 값에 Parameter Store 또는 Secrets Manager 참조를 선택합니다.
 - 프로젝트 설정과 리포지토리 지침 사이의 구성 드리프트를 진단합니다.
+:::
 
 ## 요약
 

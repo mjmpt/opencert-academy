@@ -1,14 +1,46 @@
 ---
-exam: aws-devops-pro
-lang: ko
 id: awsdop-l-025
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-4-1
+lang: ko
 title: 플릿 운영을 위한 사용자 지정 지표 집계
 summary: 유용한 애플리케이션 지표를 게시하고, 차원을 유지하며, 선택한 신호를 스트리밍하여 중앙에서 분석합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain4.html
+  title: DOP-C02 Domain 4 task statements
+  checked: '2026-12-13'
+  expect:
+  - Configure the collection
+  - aggregation
+  - and storage of logs and metrics.
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Embedded_Metric_Format.html
+  title: Embedding metrics within logs
+  checked: '2026-12-13'
+  expect:
+  - asynchronously in the form of logs written to CloudWatch Logs
+  - automatically extracts the custom metrics
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Metric-Streams.html
+  title: Use metric streams
+  checked: '2026-12-13'
+  expect:
+  - continually stream CloudWatch metrics to a destination of your choice
+  - Amazon Data Firehose
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 전국 배송 회사가 세 개의 AWS 리전과 아홉 개의 워크로드 계정에서 결제 API를 운영합니다. 각 팀은 로그를 내보내지만, 리더십은 파일을 복사하고 일회성 스크립트를 작성하지 않고서는 리전 간 배차 실패를 비교할 수 없습니다. 운영 티켓에는 공통 지표 스키마, 계정 인식 대시보드, 회사 데이터 레이크로 보내는 피드가 요청되어 있습니다.
+:::
 
 ## 알아야 할 내용
 
@@ -71,21 +103,25 @@ CloudWatch는 표준 서비스 지표와 사용자 지정 지표를 허용합니
 
 스키마를 확장하기 전에 검토자는 제안된 차원을 기존 지표 시계열과 비교합니다. 새 차원은 시계열 수를 늘릴 수 있습니다. 변경 티켓에는 각 차원의 범위를 제한한 이유와 내보낸 데이터를 다운스트림에서 보관하는 기간을 기록합니다. 이렇게 하면 중앙 대시보드의 유용성을 유지하면서 로그 저장소를 통해 자세한 이벤트를 조사할 수 있습니다.
 
-## 일반적인 실수
+:::predict 새 EMF 이벤트에서 고유 요청 ID를 지표 차원으로 사용해 대시보드에 수천 개의 개별 시계열이 표시됩니다. 팀은 무엇을 변경해야 할까요?
+요청 ID를 지표 차원에서 제거하고 구조화된 로그 필드로 보존합니다. 유용한 집계를 위해 서비스, 리전, 결과처럼 범위가 제한된 차원은 유지합니다. 새 이벤트에서 의도한 지표가 추출되고 로그에서 요청 단위 조사가 가능한지 검증합니다.
+:::
 
+:::warning 일반적인 실수
 - **요청 식별자를 차원에 넣기.** 요청별 세부 정보는 로그에 보관하고 지표에는 범위가 제한된 범주를 사용하세요.
 - **리전 간 이름을 일관되지 않게 사용하기.** 공유 스키마를 게시하고 플릿에 배포하기 전에 테스트하세요.
 - **비동기 추출이 즉시 이루어진다고 가정하기.** 누락된 데이터 포인트를 진단할 때 원시 이벤트를 확인하고 추출 경로에 필요한 시간을 고려하세요.
 - **급증하는 실패에 평균을 사용하기.** 운영상의 질문에 맞는 합계, 비율 또는 백분위수를 살펴보세요.
 - **대시보드를 데이터 수집으로 간주하기.** 모든 소스가 온보딩되었고 데이터를 게시하거나 공유할 권한이 있는지 확인하세요.
 - **지표 스트림을 영구적인 이벤트 아카이브로 가정하기.** 이벤트 수준의 기록이 필요하면 로그 저장소와 보존 기간을 별도로 선택하세요.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 필요한 신호와 대상에 맞춰 EMF, 사용자 지정 지표, 지표 스트림, 로그 구독을 선택합니다.
 - 요청 수준의 카디널리티를 만들지 않으면서 유용한 집계를 지원하는 범위가 제한된 차원을 선택합니다.
 - 중앙 집중식 보기에서 계정 및 리전 맥락을 유지합니다.
 - 지표 추출과 다운스트림 전달을 별개의 운영 경로로 검증합니다.
+:::
 
 ## 요약
 

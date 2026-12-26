@@ -1,14 +1,39 @@
 ---
-exam: aws-devops-pro
-lang: zh-hans
 id: awsdop-l-001
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-1
+lang: zh-hans
 title: 围绕受控源代码变更设计流水线
 summary: 将有版本控制的源代码、构建操作和环境阶段连接成可重复的交付路径。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain1.html
+  title: 'Content Domain 1: SDLC Automation'
+  checked: '2026-12-13'
+  expect:
+  - Implement CI/CD pipelines
+  - Using version control to integrate pipelines with application environments
+- url: https://docs.aws.amazon.com/codepipeline/latest/userguide/pipeline-types.html
+  title: Pipeline types
+  checked: '2026-12-13'
+  expect:
+  - V2 type pipelines have the same structure as a V1 type
+  - additional parameters for release safety and trigger configuration
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家地区性保险公司从共享存储库发布理赔 API。开发人员目前在笔记本电脑上构建，并将软件包复制到单独的测试账户和生产账户中。曾有一次生产补丁绕过了审查，团队也无法确定当前运行的软件包由哪个源代码修订版本创建。平台负责人需要一条能够追踪源代码修订版本、构建输出和环境晋级情况的流水线。
+:::
 
 ## 需要了解的内容
 
@@ -45,20 +70,28 @@ CodePipeline V1 和 V2 的功能与定价特点有所不同。AWS 说明，V2 �
 
 变更流水线定义时，应在审查 YAML 或 JSON 结构的同时检查权限和触发范围。即使未改动应用程序代码，新增生产操作的变更也会产生运营影响。应对流水线配置进行变更审查，并在风险较低的环境中测试新路径。记录流水线的所有者、信任的分支、晋级的构件以及回滚流程。这些文档有助于其他操作人员在事件期间响应，而无需猜测发布是如何构建的。
 
-## 常见陷阱
+### 受控的晋级记录
 
+索赔 API 团队审查后收到修订版 `8f31c2a`。其拉取请求检查通过，因此发布流水线构建一个软件包，并记录提交和构建标识符。测试操作将该软件包部署到预发布环境，并对索赔 API 运行契约检查。生产阶段使用同一构件，而不是从分支重新构建。审批前，审查人员检查目标账户、变更窗口、测试结果和部署角色。如果部署未通过健康检查，操作员可以识别确切构件并回到上一个已批准版本。证据关联了源代码、构建、测试和晋级过程，不依赖会变动的分支名称。
+
+:::predict 证据：拉取请求更改了构建定义并扩大了生产部署操作的范围。源代码修订已审查，但流水线配置尚未在较低风险环境中演练。是否应直接将发布推进到生产环境？
+不应。先在较低风险目标上运行已更改的流水线路径，检查其操作权限和触发范围，并且只有在记录了已测试的构件和修订后才晋级。
+:::
+
+:::warning 常见陷阱
 - **在每个账户中单独构建。** 构建输出可能不同。在可行时，应只构建一次，然后晋级已标识的构件。
 - **将分支名称视为不可变的发布标识。** 分支会移动。应记录源代码修订版本和构建标识符。
 - **向流水线授予广泛的管理员权限。** 应将服务角色限定为流水线所需的操作、构件和目标资源。
 - **添加缺少有用上下文的人工审批。** 应提供变更、目标、验证结果和修订版本，以便进行知情审批。
 - **假设操作成功就能保证服务健康。** 应为应用程序定义有意义的测试和部署后检查。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 追踪源代码修订版本经过源代码、构建和部署操作的过程。
 - 选择符合环境和访问要求的阶段边界。
 - 区分流水线结构与触发器及发布安全配置。
 - 确定每项操作所需的角色和构件权限。
+:::
 
 ## 总结
 

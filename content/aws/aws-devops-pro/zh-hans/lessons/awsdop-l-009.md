@@ -1,16 +1,52 @@
 ---
-exam: aws-devops-pro
-lang: zh-hans
 id: awsdop-l-009
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-3
+lang: zh-hans
 title: 保护 Amazon ECR 中的容器发布
 summary: 预览生命周期过期结果，保留不可变的回滚标签，并验证跨区域映像可用性。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AmazonECR/latest/userguide/LifecyclePolicies.html
+  title: Automate the cleanup of images by using lifecycle policies in Amazon ECR
+  checked: '2026-12-13'
+  expect:
+  - use the lifecycle policy preview to confirm which images the lifecycle policy expires
+  - action is captured as an event in AWS CloudTrail
+- url: https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-tag-mutability.html
+  title: Preventing image tags from being overwritten in Amazon ECR
+  checked: '2026-12-13'
+  expect:
+  - ImageTagAlreadyExistsException
+  - prevent image tags from being overwritten
+- url: https://docs.aws.amazon.com/AmazonECR/latest/userguide/replication.html
+  title: Private image replication in Amazon ECR
+  checked: '2026-12-13'
+  expect:
+  - majority of images replicate in less than 30 minutes
+  - Repository settings aren't replicated by default
+- url: https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-info.html
+  title: Viewing image details in Amazon ECR
+  checked: '2026-12-13'
+  expect:
+  - replication status
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域性支付公司的发布团队为其交易 API 安排了变更窗口。该服务使用 Amazon ECR 中的容器映像运行。团队每个工作日都会推送一个候选版本，在部署清单中使用便于人工识别的发布标签，并将生产映像复制到恢复区域。此前发生过一次事故：一名工程师将重新构建的映像推送到同一个发布标签上。映像摘要因此发生变化，回滚流程也就无法再识别已通过审批的映像。另外，一条清理规则过期删除了恢复团队仍打算使用的旧映像。
 
 运营经理要求在批准下一次发布前提供证据：清理策略会删除哪些映像、已批准的标签能否被替换，以及已知正常的映像是否存在于恢复区域。团队需要将映像保留视为发布安全的一部分。映像在两个区域都存在并不足以作为证据，看起来稳定的标签也不一定不可变。
+:::
 
 ## 需要了解的内容
 
@@ -79,22 +115,72 @@ aws ecr describe-images \
 
 如果下一次清理预览选中了较旧的回滚映像，团队会评估支持窗口和恢复窗口是否已结束。如果尚未结束，就修订策略，或者在清理操作前将映像移入有意保留发布映像的存储库。团队会记录处理结果，而不会删除规则预览证据。如果必须删除映像，变更负责人还会检查是否启用了删除复制，并评估对恢复副本的影响。按此顺序处理，可以避免清理操作悄然破坏回滚计划。
 
-## 常见陷阱
+:::predict 证据：生命周期预览选中了当前受支持回滚版本所用的摘要，而存储库中仍有一个名称相似的标签。团队应应用该策略吗？
+不应。将摘要视为发布标识，修改保留规则并再次预览，直到受支持的回滚构件得到保留。
+:::
 
+```oca-lab
+{
+  "id": "awsdop-009-branch",
+  "type": "branch",
+  "title": "选择下一项发布控制",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "生命周期预览将一个摘要标记为仍支持活动回滚发布。审查人员应如何处理？",
+      "choices": [
+        {
+          "label": "因为标签仍出现在存储库中，所以应用该规则。",
+          "verdict": "avoid",
+          "outcome": "即使标签看起来熟悉，选定的镜像仍可能到期。",
+          "explain": "检查镜像标识和预览操作。"
+        },
+        {
+          "label": "修改规则并再次预览，直到受支持的摘要得到保留。",
+          "verdict": "best",
+          "outcome": "清理计划保留了恢复所需的内容。",
+          "explain": "预览会在应用之前显示确切影响。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "保留的镜像已存在于主区域，但恢复副本尚不可见。恢复部署已就绪吗？",
+      "choices": [
+        {
+          "label": "假设源推送成功就证明副本已就绪。",
+          "verdict": "avoid",
+          "outcome": "尚未验证目标镜像。",
+          "explain": "源端结果无法证明目标端可用。"
+        },
+        {
+          "label": "等待并验证匹配的目标摘要及其存储库控制。",
+          "verdict": "best",
+          "outcome": "恢复路径基于已确认的目标端证据。",
+          "explain": "复制是异步的，设置也需要单独审查。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见陷阱
 - **未预览策略就直接应用。** 运行生命周期预览，并检查当前发布和回滚发布所需的各个摘要。
 - **把熟悉的标签当作永久标识。** 验证标签可变性并记录摘要；可变标签之后可能指向不同内容。
 - **认为不可变性可以防止删除。** 在当前设置下，它会阻止覆盖现有标签，但可用性仍由保留策略和权限控制。
 - **把源端推送当作灾难恢复证据。** 检查目标区域中是否存在相同摘要，并在依赖该映像前等待复制证据。
 - **认为存储库控制设置会随映像一起复制。** 应单独验证目标端的标签可变性、加密、权限和生命周期策略，或通过已配置的创建模板进行验证。
 - **忽略删除复制。** 清理或手动删除前检查复制规则，因为启用删除复制也可能删除目标端副本。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 对可能过期删除或归档所需构件的规则，应选择生命周期策略预览作为应用前的验证步骤。
 - 区分方便使用的可变标签和不可变发布标签，并使用映像摘要标识精确内容。
 - 根据回滚窗口设计保留策略，避免清理操作删除仍受支持的发布版本。
 - 认识到跨区域复制是异步的，并验证目标映像，而不是根据推送成功推断目标已准备就绪。
 - 考虑目标端独立的治理配置，以及复制删除操作可能对恢复构件造成的影响。
+:::
 
 ## 总结
 

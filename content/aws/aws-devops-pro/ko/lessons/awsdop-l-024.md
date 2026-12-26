@@ -1,14 +1,49 @@
 ---
-exam: aws-devops-pro
-lang: ko
 id: awsdop-l-024
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-4-2
+lang: ko
 title: 운영 문제를 분리하기 위해 텔레메트리 분석
 summary: 메트릭, 로그, 감사 기록 및 구성 증거를 연관 지어 서비스 문제를 감지하고 조사합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain4.html
+  title: DOP-C02 Domain 4 task statements
+  checked: '2026-12-13'
+  expect:
+  - Audit, monitor, and analyze logs and metrics to detect issues.
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+  title: What is Amazon CloudWatch?
+  checked: '2026-12-13'
+  expect:
+  - alarms that continuously monitor CloudWatch metrics
+  - CloudWatch Logs Insights
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html
+  title: Creating metrics from log events using filters
+  checked: '2026-12-13'
+  expect:
+  - turn log data into numerical CloudWatch metrics
+  - Filters do not retroactively filter data
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html
+  title: What is Amazon CloudWatch Logs?
+  checked: '2026-12-13'
+  expect:
+  - querying your logs with a powerful query language
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 소프트웨어 회사에서 릴리스 직후 체크아웃 실패가 급증합니다. 대시보드에는 CPU 사용률이 정상으로 표시되지만, 고객은 오류를 보고하고 팀은 문제가 한 리전에 국한된 것인지 최근 API 변경과 관련된 것인지 판단할 수 없습니다. 운영 책임자는 메트릭, 로그, 감사 이벤트를 연관 짓고 실제 서비스 성능 저하와 불완전한 텔레메트리 신호를 구별할 수 있는 반복 가능한 방법이 필요합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -63,21 +98,71 @@ fields @timestamp, requestId, route, status, release
 | AWS Config | 리소스 구성이 규칙 또는 기록된 상태와 일치하나요? | 애플리케이션 요청에서 어떤 일이 발생했는지 |
 | AWS X-Ray 트레이스 | 계측된 서비스 구간 중 지연 시간 또는 오류에 기여한 것은 무엇인가요? | 트레이스되지 않은 요청의 동작 |
 
-## 흔히 발생하는 문제
+:::predict 릴리스 8.4 이후 예약 5xx 응답이 두 배로 늘었지만 CPU는 변하지 않았고 Logs Insights에서 한 계정의 일치하는 기록이 반환되지 않습니다. 다음 증거 확인은 무엇인가요?
+먼저 해당 계정의 쿼리 시간 범위, 계정과 리전, 로그 그룹, 필드 이름, 수집 상태, 권한을 확인합니다. 그다음 릴리스 시간과 요청 오류 및 종속 서비스 원격 측정을 연관 분석합니다. CPU가 변하지 않았다고 해서 애플리케이션 또는 다운스트림 장애를 배제할 수는 없습니다.
+:::
 
+```oca-lab
+{
+  "id": "awsdop-024-branch",
+  "type": "branch",
+  "title": "원격 측정 데이터 분류",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "릴리스 후 5xx 경보가 증가합니다. CPU는 안정적이고 한 계정의 쿼리는 행을 반환하지 않습니다. 먼저 무엇을 확인해야 할까요?",
+      "choices": [
+        {
+          "label": "CPU가 안정적이므로 서비스가 정상이라고 선언합니다.",
+          "verdict": "avoid",
+          "outcome": "고객 오류의 원인이 여전히 설명되지 않았습니다.",
+          "explain": "CPU 사용률이 정상이어도 종속 서비스 장애나 로그 수집 누락을 배제할 수 없습니다."
+        },
+        {
+          "label": "계정, 리전, 로그 그룹, 쿼리 구간, 수집, 스키마, 액세스를 확인한 뒤 릴리스 및 종속 서비스 신호와 연관 분석합니다.",
+          "verdict": "best",
+          "outcome": "대응자는 기록 누락과 빈 결과를 구분할 수 있습니다.",
+          "explain": "로그 이벤트가 없다는 것을 정상 상태의 증거로 해석하기 전에 쿼리와 수집 경로를 검증합니다.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "이제 쿼리에서 기록이 반환되며 오류가 릴리스 8.4 이후 시작된 것이 확인되었습니다. 어떤 증거를 기준으로 에스컬레이션해야 할까요?",
+      "choices": [
+        {
+          "label": "원인을 지목하기 전에 오류 기록을 종속 서비스 및 릴리스 증거와 연관 분석합니다.",
+          "verdict": "best",
+          "outcome": "상호 보강되는 증거를 바탕으로 에스컬레이션합니다.",
+          "explain": "오류 시간과 요청 식별자를 종속 서비스 지표와 대조하면 장애 경로를 좁힐 수 있습니다."
+        },
+        {
+          "label": "릴리스 시점이 겹친다는 이유만으로 스토리지 팀에 호출합니다.",
+          "verdict": "avoid",
+          "outcome": "시간이 일치한다는 것만으로 근본 원인을 확인할 수는 없습니다.",
+          "explain": "시점이 겹치는 변경만으로 스토리지 장애를 특정할 수는 없습니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔히 발생하는 문제
 - **정상적인 CPU 차트를 서비스가 정상이라는 증거로 취급합니다.** 서비스 수준 오류, 지연 시간, 종속 서비스, 로그를 확인합니다.
 - **쿼리 결과가 비어 있으면 실패가 발생하지 않았다고 가정합니다.** 로그 그룹, 시간 범위, 스키마, 수집 여부, 권한을 확인합니다.
 - **CloudTrail을 애플리케이션 로그처럼 사용합니다.** AWS API 활동에 사용하고 애플리케이션 증거와 연관 짓습니다.
 - **경보를 근본 원인으로 취급합니다.** 경보는 조건을 식별합니다. 관련 증거를 사용해 원인을 설명합니다.
 - **서로 다른 기간이나 리전을 비교합니다.** 차이를 해석하기 전에 트래픽, 릴리스 버전, 샘플링을 고려합니다.
 - **액세스 검증 없이 중앙 대시보드를 만듭니다.** 모니터링 계정이 연결되어 있고 소스 텔레메트리를 볼 권한이 있는지 확인합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - CloudWatch 메트릭과 경보를 운영 임계값이나 변하는 기준선에 맞춥니다.
 - Logs Insights 또는 분석 서비스를 사용해 이벤트 수준의 증거를 분석합니다.
 - CloudTrail API 감사를 AWS Config 규정 준수 평가 및 애플리케이션 로그와 구별합니다.
 - 계정, 리전, 리소스, 배포 증거를 연관 지어 운영 문제를 분리합니다.
+:::
 
 ## 요약
 

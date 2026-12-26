@@ -1,14 +1,47 @@
 ---
-exam: aws-devops-pro
-lang: ja
 id: awsdop-l-017
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-3-1
+lang: ja
 title: アプリケーションとデータベースのクロスAZ可用性
 summary: 設計を事業の復旧要件に合わせながら、アプリケーションとデータベースの経路におけるゾーン単一障害点を取り除きます。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain3.html
+  title: 'Content Domain 3: Resilient Cloud Solutions'
+  checked: '2026-12-13'
+  expect:
+  - Configuring applications and related services to support multiple Availability Zones and AWS Regions
+- url: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html
+  title: What is an Application Load Balancer?
+  checked: '2026-12-13'
+  expect:
+  - Elastic Load Balancing automatically distributes your incoming traffic across multiple targets
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html
+  title: Configuring and managing a Multi-AZ deployment for Amazon RDS
+  checked: '2026-12-13'
+  expect:
+  - A Multi-AZ DB instance deployment has one standby DB instance that provides failover support, but doesn’t serve read traffic
+- url: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html
+  title: Health checks for Application Load Balancer target groups
+  checked: '2026-12-13'
+  expect:
+  - If a target group contains only unhealthy registered targets, the load balancer routes requests to all those targets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある全国規模の小売業者は、Amazon RDSデータベースをバックエンドとするチェックアウトAPIを運用しています。1つのアベイラビリティーゾーンでメンテナンスが発生した際、そのゾーンのアプリケーション層とデータベースエンドポイントが単一AZコンポーネントとして扱われていたため、顧客にエラーが発生します。サービスオーナーは、ゾーン障害に対する4時間の目標復旧時間を満たし、個々のアプリケーションホストが異常になった場合でも通常のトラフィックを利用可能に保つ必要があります。事業影響分析では、現時点で完全なマルチリージョン設計は求められていません。
+:::
 
 ## 知っておくべきこと
 
@@ -54,22 +87,71 @@ ALBターゲットグループは、プロセスが対象のリクエスト種�
 
 承認前に、オーナーは稼働を継続するゾーンのクォータ、サブネット、セキュリティグループ、ルーティング、依存先を確認します。必要なデータベース、ファイル共有、または外部への依存先が1つのゾーンに結び付いたままなら、コンピューティングインスタンスだけが複数ゾーンにまたがっていても、設計に耐障害性はありません。どの制御が自動で、どれに運用担当者の操作が必要なのかを文書化してください。この区別によって、復旧時間の見積もりを実態に即したものにできます。
 
-## よくある落とし穴
+:::predict アプリケーション負荷分散装置は両Availability ゾーンで正常なターゲットを報告しますが、計画保守中のRDS データベースは単一Availability ゾーン設定です。正常なターゲット数は明示されたゾーン復旧目標を満たしますか？
+いいえ。ターゲット健全性はアプリケーションエンドポイントを示し、データベース可用性ではありません。復旧目標とデータベースデプロイ/フェイルオーバー挙動を照合し、フェイルオーバー後にデータベースエンドポイント経由でアプリケーションが再接続するかテストします。保守演習中の接続再試行とend-to-end リクエスト健全性を確認します。完全なリクエストパスが可用、または合意時間内に復旧した場合に限り、サービス担当者は復旧目標達成と数えます。
+:::
+```oca-lab
+{
+  "id": "awsdop-017-zonal-branch",
+  "type": "branch",
+  "title": "ゾーン単位のサービス復旧を検証する",
+  "start": "health-signal",
+  "nodes": {
+    "health-signal": {
+      "prompt": "ゾーン保守中に負荷分散装置ターゲットは正常ですが、データベースエンドポイントが利用不可になるとチェックアウトリクエストが失敗します。運用担当者は何を結論しますか？",
+      "choices": [
+        {
+          "label": "負荷分散装置に正常なターゲットがあるので復旧成功と宣言する。",
+          "verdict": "avoid",
+          "outcome": "顧客向けの失敗が可用性評価から除外されてしまう。",
+          "explain": "サービス目標はターゲット状態だけでなく完了したリクエストに関するものです。"
+        },
+        {
+          "label": "ターゲット健全性信号はデータベース経路が利用可能な証明ではありません。",
+          "verdict": "best",
+          "outcome": "復旧確認にチェックアウトへ影響する依存先も含まれる。",
+          "explain": "正常なアプリケーションターゲットでもデータベース不可なら失敗し得ます。",
+          "next": "recovery-test"
+        }
+      ]
+    },
+    "recovery-test": {
+      "prompt": "データベースにはMulti-AZ フェイルオーバー設定があります。演習中にサービス担当者はどの証拠を集めますか？",
+      "choices": [
+        {
+          "label": "end-to-end リクエストの復旧を測り、クライアントがデータベースエンドポイント経由で再接続することを確認する。",
+          "verdict": "best",
+          "outcome": "演習でアプリケーションとデータベースの復旧経路を測定する。",
+          "explain": "フェイルオーバー設定を実際に観測するサービス挙動で検証する必要があります。"
+        },
+        {
+          "label": "待機系データベースが存在することだけを記録する。",
+          "verdict": "avoid",
+          "outcome": "チェックアウトが時間内に復旧したか記録から分からない。",
+          "explain": "待機系設定だけでは復旧目標を実証できません。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning よくある落とし穴
 - **ロードバランサーをアプリケーションの冗長化とみなす。** 独立したゾーンに正常なターゲットがあり、アプリケーションがホストローカルの状態に依存しないことを確認します。
 - **Multi-AZのスタンバイ容量が読み取りを処理すると想定する。** RDSのデプロイタイプとリーダーの動作を確認します。
 - **稼働を継続するゾーンの容量を見落とす。** 1つのゾーンをサービスから外した後のピーク負荷をテストします。
 - **プロセスの稼働確認だけを行うエンドポイントを使う。** ヘルスチェックでターゲットがリクエストを処理できるかを確認します。
 - **Multi-AZがリージョン障害をカバーすると想定する。** アーキテクチャを事業要件の障害境界に合わせます。
 - **全ターゲットが異常な場合のヘルスチェックをトラフィック隔離とみなす。** 登録済みターゲットがすべて異常な場合、ALBはフェイルオープンします。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 示された復旧要件と可用性要件を障害境界に置き換える。
 - コンピューティング、データ、ネットワークの依存関係における単一障害点を特定する。
 - RDS Multi-AZ DBインスタンスとMulti-AZ DBクラスターの動作の違いを見分ける。
 - 意味のあるターゲットヘルスチェックを使用して、AZをまたぐロードバランシングを構成する。
 - リージョンレベルの設計が必要となる状況と、それによって運用面に加わる要素を認識する。
+:::
 
 ## まとめ
 

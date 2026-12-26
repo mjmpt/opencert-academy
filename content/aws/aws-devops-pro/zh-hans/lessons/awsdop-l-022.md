@@ -1,14 +1,54 @@
 ---
-exam: aws-devops-pro
-lang: zh-hans
 id: awsdop-l-022
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-3-3
+lang: zh-hans
 title: 自动化并验证恢复流程
 summary: 自动化并验证恢复流程。将业务需求落实为指标、容量和运营控制。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/managing-backup-restore.html
+  title: Backing up and restoring your Amazon RDS DB instance
+  checked: '2026-12-13'
+  expect:
+  - Amazon RDS creates a new instance
+- url: https://docs.aws.amazon.com/aws-backup/latest/devguide/restore-testing.html
+  title: Restore testing with AWS Backup
+  checked: '2026-12-13'
+  expect:
+  - automated and periodic evaluation of restore viability
+  - monitors the time taken to complete the restore
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html
+  title: Replicating objects within and across Regions
+  checked: '2026-12-13'
+  expect:
+  - doesn't replicate any objects that existed in the bucket before you set up replication
+- url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-types.html
+  title: Active-active and active-passive failover
+  checked: '2026-12-13'
+  expect:
+  - active-passive failover
+  - stop including it when responding to queries
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain3.html
+  title: 'Content Domain 3: Resilient Cloud Solutions (AWS Certification)'
+  checked: '2026-12-13'
+  expect:
+  - Implement automated recovery processes to meet RTO and RPO requirements.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某区域服务有一份记录完善的恢复运行手册，但上一次演练在团队发现备份角色无法还原加密快照时就结束了。运维负责人希望实现可重复的还原、测量完成时间，并在切换任何流量之前进行安全验证。
+:::
 
 ## 你需要了解的内容
 
@@ -59,19 +99,69 @@ S3 复制测试必须考虑异步行为。检查有代表性的对象的复制�
 
 分别审查还原访问权限和备份创建访问权限。备份操作员可能可以创建恢复点，但无权删除受保护副本；恢复角色则需要具备检索和解密所选恢复点的权限。使用实际恢复流程测试这些角色。如果访问失败，演练应确定问题是角色缺失、资源策略、密钥策略还是账户边界导致的。解决原因并重新执行该步骤，确保下一次恢复不依赖未记录的紧急访问权限。
 
-## 常见陷阱
+:::predict 恢复测试已完成，但应用角色无法读取恢复后的加密数据库，也没有人记录服务可用时间。这算一次成功的恢复测试吗？
+不算。应将测试记录为未完成恢复目标验证。在隔离的恢复环境中修复并验证测试角色和密钥访问权限，然后重复恢复和应用检查，同时测量耗时。测试清理范围应仅限带标签的测试资源。
+:::
 
+```oca-lab
+{
+  "id": "awsdop-022-branch",
+  "type": "branch",
+  "title": "恢复验证",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "恢复演练报告数据库已成功恢复，但应用检查失败，计时器在恢复完成时就停止了。下一步安全操作是什么？",
+      "choices": [
+        {
+          "label": "因为恢复 API 成功，所以关闭工单。",
+          "verdict": "avoid",
+          "outcome": "应用恢复情况仍未验证。",
+          "explain": "数据库已恢复，但应用测试失败。计时也过早停止了。"
+        },
+        {
+          "label": "验证恢复角色和加密密钥访问后，在隔离环境中重新测试，并将测量持续到应用就绪。",
+          "verdict": "best",
+          "outcome": "实测时间包含应用就绪所需时间。",
+          "explain": "在隔离环境中检查访问和恢复依赖项，然后持续测量直到服务可用。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "重复测试现在通过了应用就绪检查，但耗时仍超过恢复目标。报告应说明什么？",
+      "choices": [
+        {
+          "label": "因为恢复已完成，所以标记目标达成。",
+          "verdict": "avoid",
+          "outcome": "恢复目标仍未得到证明。",
+          "explain": "即使数据可用，超过目标才完成仍意味着目标未达成。"
+        },
+        {
+          "label": "记录实测差距，并在声称达成目标前分配一项经过测试的改进措施。",
+          "verdict": "best",
+          "outcome": "报告准确反映恢复表现。",
+          "explain": "实测超时为负责人指出了一个需要改进和重新测试的具体恢复步骤。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见陷阱
 - 将备份完成视为可恢复性的证明。
 - 测试还原时未验证应用程序和数据完整性。
 - 未测量从事件声明到服务可用所需的时间。
 - 允许测试清理流程以生产资源为目标。
 - 任由恢复区域配置偏离当前版本。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 使用有边界的权限和决策控制自动执行可重复的恢复步骤。
 - 区分已完成的备份与经过验证的还原。
 - 使用恢复演练衡量目标并纠正配置漂移。
+:::
 
 ## 总结
 

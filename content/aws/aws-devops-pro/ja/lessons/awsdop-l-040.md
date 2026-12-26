@@ -1,14 +1,51 @@
 ---
-exam: aws-devops-pro
-lang: ja
 id: awsdop-l-040
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-6-3
+lang: ja
 title: セキュリティ検出結果と監査証跡を運用に組み込む
 summary: セキュリティ検出結果と監査証跡を運用に組み込みます。監査範囲、検出結果、調査ワークフローを扱います。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain6.html
+  title: 'Content Domain 6: Security and Compliance'
+  checked: '2026-12-13'
+  expect:
+  - Implement security monitoring and auditing solutions
+  - Analyzing logs, metrics, and security findings
+- url: https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_findings_eventbridge.html
+  title: Processing GuardDuty findings with Amazon EventBridge
+  checked: '2026-12-13'
+  expect:
+  - create an EventBridge rule for GuardDuty findings
+  - automatically archived with Suppression rules
+- url: https://docs.aws.amazon.com/guardduty/latest/ug/findings_suppression-rule.html
+  title: Suppression rules in GuardDuty
+  checked: '2026-12-13'
+  expect:
+  - not sent to AWS Security Hub CSPM
+  - Suppressed findings are not sent to AWS Security Hub CSPM, Amazon Simple Storage Service, Amazon Detective, or Amazon EventBridge
+- url: https://docs.aws.amazon.com/config/latest/developerguide/config-concepts.html
+  title: AWS Config terminology and concepts
+  checked: '2026-12-13'
+  expect:
+  - read-only view into the source accounts
+  - read-only view
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域決済プラットフォームで、デプロイによって IAM ポリシーが変更され、管理用エンドポイントが公開された後、セキュリティ検出結果が繰り返し発生しています。オンコールチームは複数のアカウントでアラートを確認しますが、どれが対応を要するのか判断できません。一方、監査担当者は設定と API 履歴の証拠を必要としています。このレッスンでは、シグナルを維持し、証拠を関連付け、対応権限を制限する管理されたワークフローに検出結果を組み込みます。
+:::
 
 ## 知っておくべきこと
 
@@ -78,20 +115,24 @@ CloudTrail では、どの API リクエストが誰によって記録された�
 | 調査 | CloudTrail イベントと Config の履歴 | どのアクティビティとリソース変更が確認されたか |
 | 封じ込め | 承認済みランブックと範囲を限定した対応ロール | どの可逆操作を実施し、誰が承認したか |
 
-## よくある落とし穴
+:::predict 広範な抑止後、検出事項はケースキューにありませんがアーカイブには残っています。何を確認しますか？
+抑止条件に一致するか確認します。抑止検出事項はEventBridgeへ届かないため、ルール変更前に利用側を確認します。
+:::
 
+:::warning よくある落とし穴
 - 未検証の検出結果に基づいてリソースを自動的に隔離する。まずアカウント、リージョン、リソース、影響を確認します。
 - 監視ロールを封じ込めにも再利用する。対応自動化には、ランブックで必要とする操作だけを許可します。
 - 重大度を業務上の優先度そのものとして扱う。トリアージにワークロードの所有者と公開状況の背景を加えます。
 - イベント ID と調査クエリを保存せずにケースをクローズする。別の対応担当者が結論を再現できるだけの詳細を保持します。
 - イベント配信の成功時だけをテストする。本番以外のテストに重複ペイロードと不正な形式のペイロードも含めます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - GuardDuty の検出結果を EventBridge 経由で、担当者が決まっている通知先またはケース管理先にルーティングする。
 - トリアージ中にアカウント、リージョン、検出結果、リソース、タイムスタンプの識別情報を保持する。
 - 修復の前に、検出結果を CloudTrail のアクティビティおよび AWS Config の履歴と関連付ける。
 - 自動対応の権限範囲を限定し、影響範囲が広い操作や不可逆な操作には承認を必須にする。
+:::
 
 ## まとめ
 

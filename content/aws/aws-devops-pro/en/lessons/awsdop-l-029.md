@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A managed hosting provider operates services for several business units. AWS Health notices, deployment failures, and application events currently arrive in separate channels, and responders cannot tell which events require immediate attention. The platform team needs a common intake path while preserving the original event for investigation and preventing routine events from overwhelming the on-call rotation.
+:::
 
 ## What you need to know
 
@@ -86,21 +86,71 @@ For incident routing, severity should come from a documented mapping. A service 
 | Kinesis Data Streams | Independent consumers need a retained stream | Shard capacity, ordering scope, and lag |
 | Step Functions | A response has multiple observable stages | State transitions, timeouts, and recovery |
 
-## Common pitfalls
+:::predict Two incident consumers must each process every deployment event, but the current design sends both to one standard SQS queue and they alternate messages. Which messaging change fits?
+Use a fan-out design that gives each consumer its own delivery path, such as an SNS topic with a separate queue subscription per consumer. A shared standard queue distributes work among consumers instead of giving each a copy. Preserve event IDs so retries can be handled idempotently.
+:::
 
+```oca-lab
+{
+  "id": "awsdop-029-branch",
+  "type": "branch",
+  "title": "Consumer delivery",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Two teams each need every incident event, but both currently read from one standard queue and receive alternating records. What is the appropriate design?",
+      "choices": [
+        {
+          "label": "Increase the number of readers on the same queue.",
+          "verdict": "avoid",
+          "outcome": "Readers still compete for each message.",
+          "explain": "Adding readers to one queue distributes messages among consumers. Each team needs a separate delivery path."
+        },
+        {
+          "label": "Give each team an independent subscription path, such as a topic with one queue per consumer, and preserve stable event IDs.",
+          "verdict": "best",
+          "outcome": "Each team receives an independent copy.",
+          "explain": "Separate subscriptions let each team process and retry events without consuming another team’s copy.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Each queue receives a copy, but one consumer retries a failed record. What should the workflow preserve?",
+      "choices": [
+        {
+          "label": "Use stable event identifiers and idempotent processing to make retries safe.",
+          "verdict": "best",
+          "outcome": "Duplicate delivery can be recognized safely.",
+          "explain": "Tracking completed event identifiers lets each consumer avoid repeating a side effect."
+        },
+        {
+          "label": "Drop the event identifier before processing.",
+          "verdict": "avoid",
+          "outcome": "Retries can repeat side effects.",
+          "explain": "Without a stable identifier the consumer cannot reliably recognize retries of a prior event."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Using CloudTrail as application telemetry.** API audit records do not explain every business operation outcome.
 - **Treating a standard queue as broadcast.** Consumers compete; use a fan-out design when each consumer needs a copy.
 - **Selecting a stream for a simple backlog.** Match the service to ordering, replay, and consumer requirements.
 - **Ignoring partial completion.** Record side effects and make retries idempotent.
 - **Transforming away investigation context.** Preserve source identifiers and a protected audit reference.
 - **Assuming the rule proves delivery.** Monitor target failures and consumer backlog independently.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish event sources, routers, buffers, streams, and workflow orchestrators.
 - Select SNS, SQS, Kinesis, Lambda, or Step Functions from delivery and processing needs.
 - Explain fan-out, buffering, and independent-consumer tradeoffs.
 - Include access control, retry behavior, dead-letter handling, and observability in a design.
+:::
 
 ## Summary
 

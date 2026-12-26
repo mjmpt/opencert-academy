@@ -1,14 +1,46 @@
 ---
-exam: aws-devops-pro
-lang: zh-hans
 id: awsdop-l-006
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-2
+lang: zh-hans
 title: 让测试门禁在负载和故障情况下保持可靠
 summary: 使用退出状态、范围受限的规模测试和遵循最小权限原则的 AWS 测试集成。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain1.html
+  title: 'Content Domain 1: SDLC Automation'
+  checked: '2026-12-13'
+  expect:
+  - running load/stress tests
+  - measuring application health based on application exit codes
+  - invoking AWS services in a pipeline for testing
+- url: https://docs.aws.amazon.com/codepipeline/latest/userguide/action-reference-CodeBuild.html
+  title: AWS CodeBuild build and test action reference
+  checked: '2026-12-13'
+  expect:
+  - run builds and tests as part of your pipeline
+  - strongly discourage the use of environment variables to store sensitive values
+- url: https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html
+  title: Build specification reference for CodeBuild
+  checked: '2026-12-13'
+  expect:
+  - strongly discourage the storing of sensitive values
+  - secrets-manager
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家物流公司将路由服务部署到多个 AWS 账户。单元测试通过了，但在首个季节性流量高峰期间，服务因下游队列策略配置错误而发生故障。团队添加了一项调用 AWS API 的暂存测试和一项范围受限的负载测试，但第一个版本使用了权限过于宽泛的角色，并且即使 shell 管道掩盖了测试进程的退出代码，也会报告成功。发布负责人需要一个安全的门禁，既能衡量正确的行为，也能在必需检查失败时阻止发布。
+:::
 
 ## 需要了解的内容
 
@@ -72,22 +104,30 @@ phases:
 | 安全扫描 | 与定义策略相符的发现状态 | 版本化规则和例外审查 |
 | 清理 | 运行后剩余的资源 | 唯一运行标签和范围严格受限的删除操作 |
 
-## 常见陷阱
+### 范围受控的服务测试
 
+团队在专用预发布账户中验证新的队列使用者。测试计划规定了固定时长、目标消息速率和约定的停止条件。CodeBuild 角色只能向测试队列发布消息，并读取运行所需的指标。脚本将观测到的处理时间和错误数量与验收限制进行比较；如果任一限制超出或数据不完整，就返回非零退出状态。操作员确认测试在计划边界处停止，并且预发布队列在下一次运行前已清空。这样可以形成清晰的关卡结果，同时避免无界流量影响共享服务。如果缺少某项指标，测试会报告结论不充分的失败，而不是将缺失数据视为服务健康。运行记录包含安全重现检查所需的配置和观测值。
+
+:::predict 证据：共享预发布账户中的负载测试产生的流量超过已批准的时间窗口，测试进程仍以状态零退出。流水线应将关卡标记为健康吗？
+不应。在已批准的边界内停止，验证预期负载和服务健康信号；如果测试无法确认验收标准是否满足，就返回失败状态。
+:::
+
+:::warning 常见陷阱
 - **未测试失败行为就相信绿色构建。** 故意触发受控断言失败，并验证流水线会阻止晋级。
 - **包装脚本掩盖测试退出代码。** 在诊断后保留并返回测试进程状态。
 - **在缺乏控制的情况下对生产环境运行负载测试。** 使用受控目标、工作负载、阈值和停止条件。
 - **向集成测试授予管理员角色。** 将角色权限限制到专用的非生产资源。
 - **因为日志声称会屏蔽密钥就打印密钥。** 避免在命令输出中出现密钥值，也不要在日志中输出转换后的值。
 - **在并发执行之间共享可变测试资源。** 使用唯一运行标识和隔离的固定测试数据。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 说明应用退出代码如何影响流水线测试健康状态和晋级。
 - 为负载、压力、基准测试和大规模应用测试选择合适的位置。
 - 识别测试调用 AWS 服务时所需的控制措施。
 - 了解为什么明文凭证和权限宽泛的构建角色不是良好的测试设计。
 - 区分真实的服务健康结果和测试生成器成功完成。
+:::
 
 ## 总结
 

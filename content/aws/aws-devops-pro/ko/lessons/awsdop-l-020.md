@@ -1,14 +1,44 @@
 ---
-exam: aws-devops-pro
-lang: ko
 id: awsdop-l-020
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-3-2
+lang: ko
 title: 결합도가 낮은, 서버리스 및 컨테이너 워크로드 확장
 summary: 결합도가 낮은, 서버리스 및 컨테이너 워크로드를 확장합니다. 비즈니스 요구 사항을 지표, 용량 및 운영 제어에 적용합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html
+  title: Understanding Lambda function scaling
+  checked: '2026-12-13'
+  expect:
+  - concurrency scaling rate
+  - 1,000 execution environment instances every 10 seconds
+- url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-auto-scaling.html
+  title: Service auto scaling
+  checked: '2026-12-13'
+  expect:
+  - Amazon ECS service auto scaling
+  - target tracking scaling policies
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain3.html
+  title: 'Content Domain 3: Resilient Cloud Solutions (AWS Certification)'
+  checked: '2026-12-13'
+  expect:
+  - Implement solutions that are scalable to meet business requirements.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 미디어 회사는 고객이 이미지를 업로드할 때마다 이미지 처리 작업이 짧은 시간 동안 급증하는 현상을 겪습니다. 현재 웹 서버는 업로드 요청을 처리하는 동안 이미지도 함께 처리하므로 업로드 요청이 시간 초과되고, 작업자 용량이 웹 트래픽에 종속됩니다. 재설계에서는 급증을 흡수하고 공유 종속성을 보호해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -57,19 +87,23 @@ AWS Lambda는 이벤트 수요에 대응해 실행 환경을 확장합니다. �
 
 반복해서 실패하는 작업에는 별도의 신호를 둡니다. 배달 못한 편지 큐가 증가하면 잘못된 입력, 코드 회귀 또는 다운스트림 중단을 나타낼 수 있습니다. 대표 메시지를 조사할 담당자를 지정하고, 실패를 재현하는 데 충분한 컨텍스트를 보존하며, 승인된 보존 정책에 따라 메시지를 수정, 재생 또는 폐기할지 정의합니다. 개수만 경보로 설정하면 오래된 메시지 하나를 놓칠 수 있으므로 개수에 대기 시간 및 성공적인 처리율을 결합합니다. 이러한 신호를 통해 일반적인 급증과 더 이상 진행되지 않는 큐를 구분할 수 있습니다.
 
-## 일반적인 실수
+:::predict 업로드 트래픽이 다섯 분 동안 두 배로 늘고 이미지 대기열이 증가하지만 가장 오래된 메시지의 나이는 서비스 제한인 여덟 분보다 낮습니다. 데이터베이스 연결 한계가 가까워져 작업자 오류도 늘고 있습니다. 대기열을 더 빨리 비우기 위해 팀이 작업자 동시성을 높여야 할까요?
+아니요. 먼저 데이터베이스를 보호하고 오류 원인이 연결 압박, 메시지 콘텐츠 또는 다른 종속 서비스 중 무엇인지 파악합니다. 동시성은 테스트된 다운스트림 한도 내에서 유지하고 대기열 메시지 나이와 성공적인 완료율을 모니터링합니다. 작업이 나이 제한에 가까워지면 승인된 백프레셔 또는 호출자 대응을 사용합니다. 용량이나 연결 처리를 수정한 후 통제된 급증 테스트를 실행하고 반복 실패나 작업 손실 없이 대기열이 비워지는지 확인합니다. 처리로 종속 서비스가 손상되거나 작업이 실패한다면 화면에 보이는 대기열이 줄어도 성공한 것이 아닙니다.
+:::
 
+:::warning 일반적인 실수
 - 큐를 사용하면 용량 계획이 필요 없다고 가정합니다.
 - 데이터베이스나 파트너의 한도를 넘도록 동시성을 높입니다.
 - Lambda나 컨테이너에 할당량이 없다고 간주합니다.
 - 재시도, 중복 전달 또는 독성 메시지를 무시합니다.
 - 데이터 및 쓰기 전략 없이 여러 리전을 배포합니다.
+:::
 
-## 시험 중점 사항
-
+:::exam-lens 시험 중점 사항
 - 워크로드 동작에 맞는 EC2, ECS, Lambda, 큐 및 캐시 패턴을 선택합니다.
 - 동시성, 할당량 및 다운스트림 보호 관련 사항을 파악합니다.
 - 리전 분산에 데이터 설계도 필요한 경우를 인식합니다.
+:::
 
 ## 요약
 

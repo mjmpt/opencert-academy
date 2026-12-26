@@ -1,14 +1,47 @@
 ---
-exam: aws-devops-pro
-lang: zh-hans
 id: awsdop-l-018
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-3-1
+lang: zh-hans
 title: 区域恢复模式与经过测试的故障切换
 summary: 根据明确的 RTO、RPO、数据就绪状态和流量切换要求，选择并验证恢复模式。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain3.html
+  title: 'Content Domain 3: Resilient Cloud Solutions'
+  checked: '2026-12-13'
+  expect:
+  - Testing failover of Multi-AZ and multi-Region workloads
+- url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html
+  title: Creating Amazon Route 53 health checks
+  checked: '2026-12-13'
+  expect:
+  - Route 53 routes your traffic from an unhealthy resource to a healthy resource
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html
+  title: Configuring and managing a Multi-AZ deployment for Amazon RDS
+  checked: '2026-12-13'
+  expect:
+  - A Multi-AZ DB cluster deployment has standby DB instances that provide failover support and can also serve read traffic
+- url: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html
+  title: What is an Application Load Balancer?
+  checked: '2026-12-13'
+  expect:
+  - A load balancer serves as the single point of contact for clients
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一项金融分析服务在一个 AWS 区域运行，为多个国家的客户提供服务。其业务影响分析指出，发生完整的区域故障时，已提交的数据丢失不得超过十五分钟，客户流量应在两小时内恢复。当前系统在另一个区域设有一套温备应用堆栈，但没有人测试过数据库提升、DNS 行为，也没有确认次要环境是否有足够的容量。架构团队必须决定如何验证恢复模型，并避免将高可用性与灾难恢复混为一谈。
+:::
 
 ## 你需要了解的内容
 
@@ -53,22 +86,26 @@ DNS 切换不会立即改变每个客户端的连接。解析器和客户端可�
 
 团队还会单独测试故障恢复。故障恢复可能需要将较新的数据复制回去、更改写入器角色、排空流量并监控错误。如果主区域看起来重新可访问，就自动反向切换，这并不安全。恢复负责人会决定原环境何时足够安全且数据足够新，可以恢复生产服务。
 
-## 常见陷阱
+:::predict 辅助区域有一个热运行的应用堆栈，但最近一次恢复演练耗时三小时，恢复的数据也比规定的十五分钟上限更旧。当前设计符合业务目标吗？
+不符合。实测恢复时间同时超过了两小时的服务恢复目标和最大数据丢失间隔。找出差距来自备份频率、复制延迟、容量启动、依赖项还是运行手册。更新恢复模式或操作流程，然后再次进行计时演练，测量已提交数据的时效和客户可见的服务恢复情况。仅靠 DNS 配置无法让尚未就绪的应用或过期数据满足任何一个目标。
+:::
 
+:::warning 常见陷阱
 - **只把 RTO 和 RPO 当作标签。** 在演练中衡量端到端恢复时间和实际数据时效。
 - **假定温备模式必然满足目标。** 验证其容量、数据新鲜度和提升步骤。
 - **在数据服务就绪前切换 DNS。** 在更改路由前设置数据库和应用程序就绪关卡。
 - **在故障切换期间依赖主区域资源。** 复制次要区域所需的构件、密钥和运维依赖项。
 - **忘记解析器和连接缓存。** 测量客户端可见的流量迁移情况，不要假定 DNS 会立即收敛。
 - **主区域恢复后自动执行故障恢复。** 先协调数据，再授权受控的返回流程。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 将 RTO 和 RPO 解读为可衡量的恢复要求。
 - 比较备份与恢复、极简运行、温备和主动-主动模式。
 - 识别可能导致次要区域在中断期间无法使用的依赖项。
 - 在流量故障切换前完成运行状况验证和数据就绪检查。
 - 将故障恢复和恢复测试视为运维计划的明确组成部分。
+:::
 
 ## 总结
 

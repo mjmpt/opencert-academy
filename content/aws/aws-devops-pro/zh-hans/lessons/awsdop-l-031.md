@@ -1,13 +1,38 @@
 ---
-exam: aws-devops-pro
-lang: zh-hans
 id: awsdop-l-031
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-5-2
+lang: zh-hans
 title: 通过受控的基础设施变更响应事件
 summary: 利用事件上下文、范围受限的权限和有界的 Automation 安全地变更基础设施。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain5.html
+  title: DOP-C02 Domain 5 task statements
+  checked: '2026-12-13'
+  expect:
+  - Implement configuration changes in response to events
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-troubleshooting.html
+  title: Troubleshooting Systems Manager Automation
+  checked: '2026-12-13'
+  expect:
+  - get-automation-execution
+  - FailureMessage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
+:::brief 场景
 某区域支付团队收到警报，指出一组工作节点已达到获批的磁盘阈值。服务所有者批准了一项范围严格受限的修复措施，用于扩展数据卷并记录操作。现有响应脚本有时会运行两次，偶尔还会针对错误的环境，因此团队需要一条受控的事件处理路径，并能够清楚查看执行证据。
+:::
 
 ## 需要了解的内容
 
@@ -43,12 +68,12 @@ summary: 利用事件上下文、范围受限的权限和有界的 Automation �
 安全的运行手册步骤在概念上如下：
 
 ```text
-1. Read the instance and attached volume metadata.
-2. Assert account, Region, environment tag, and volume identity.
-3. Compare current capacity with the approved target.
-4. If current capacity is lower, request the increase.
-5. Wait for the volume modification state to settle.
-6. Record the execution result and notify the service owner.
+1. 读取实例和附加卷的元数据。
+2. 验证账户、区域、环境标签和卷标识。
+3. 将当前容量与已批准目标进行比较。
+4. 如果当前容量较低，则请求增加容量。
+5. 等待卷修改状态稳定。
+6. 记录执行结果并通知服务负责人。
 ```
 
 此步骤序列是设计草图，并非可直接粘贴使用的运行手册。确切的 Automation 操作架构和 API 参数必须与所选 AWS 文档和服务 API 相匹配。将获批的目标值放在经过验证的参数或受控配置中，不要从任意事件描述中获取。为运行手册指定执行角色，并按照部署文档将其信任策略限制为 Systems Manager 服务。
@@ -62,21 +87,25 @@ summary: 利用事件上下文、范围受限的权限和有界的 Automation �
 
 如果服务支持干运行或预览步骤，请使用该步骤。如果不支持，应先执行只读检查并限制符合条件的目标。假设条件不成立时，运行手册应停止，而不是尝试范围越来越大的操作。对于表明生产环境发生中断的事件，与立即修改基础设施相比，创建包含诊断信息的 OpsItem 可能更安全。
 
-## 常见问题
+:::predict 磁盘告警包含已批准的账户、区域、环境标签和卷标识符，但交付日志显示同一事件出现了两次。在扩展存储之前，响应工作流应做什么？
+根据允许列表验证资源，并使用幂等键或执行记录，防止重复事件重复执行变更；然后记录结果。
+:::
 
+:::warning 常见问题
 - **只根据宽泛的事件来源进行匹配。** 添加账户、Region、资源和状态条件，避免无关事件调用目标。
 - **假设启动角色会执行所有步骤。** 同时检查启动 Automation 的权限和执行角色的权限。
 - **将事件文本用作操作参数而不加验证。** 根据受控来源验证资源 ID 和获批值。
 - **忽略重复投递。** 确保操作具有幂等性，并防止并发的重复执行。
 - **因遥测数据缺失而采取破坏性响应。** 区别处理缺失数据，并在执行高影响操作前要求有明确证据。
 - **跳过审计记录。** 将事件和 Automation 执行详情与事件记录一并保存。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分事件检测、匹配和修复操作。
 - 当响应需要一系列可审计的 AWS 操作时，选择 Automation。
 - 限制运行手册输入和所承担执行角色的权限。
 - 设计能够承受重试且不会重复造成有害变更的响应。
+:::
 
 ## 总结
 

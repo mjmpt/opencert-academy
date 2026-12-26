@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company receives a notice that an AWS service issue may affect a production Region. At nearly the same time, a deployment role makes several API calls and the application begins returning errors. Responders need to distinguish a provider-side event from a change made in the account, preserve evidence, and notify the service owner without treating every notice as proof of customer impact.
+:::
 
 ## What you need to know
 
@@ -92,21 +92,25 @@ After recovery, compare detection time, notification time, acknowledgement time,
 | CloudWatch metric or log | Measured operational symptoms | The complete cause of a symptom |
 | Application trace | Request path and dependency timing | Provider-wide service health |
 
-## Common pitfalls
+:::predict AWS Health reports a possible regional service issue while CloudTrail shows a deployment role changed a load balancer setting minutes before errors rose. What should incident routing tell responders?
+Route both records with their source identifiers and timestamps, then compare the Health event scope with affected resources and correlate the API change with application metrics and logs. Neither record alone proves root cause. Use the combined evidence to choose a bounded response.
+:::
 
+:::warning Common pitfalls
 - **Treating a Health notice as proof of impact.** Match its scope to the account, Region, and resources.
 - **Treating CloudTrail as application logging.** Correlate it with service metrics and application evidence.
 - **Paging on every event.** Separate collection from severity and escalation policy.
 - **Assuming a response service is available to every account.** Check current enrollment and service availability.
 - **Automatically rolling back the newest change.** Validate evidence and preserve a safe approval boundary.
 - **Discarding source identifiers during normalization.** Keep references that let investigators find original records.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish AWS Health, CloudTrail, application events, and CloudWatch signals.
 - Route selected events through EventBridge to notification and processing targets.
 - Build an incident workflow that preserves evidence, ownership, and acknowledgement.
 - Account for service availability constraints when choosing an operational design.
+:::
 
 ## Summary
 

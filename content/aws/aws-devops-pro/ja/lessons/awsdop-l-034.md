@@ -1,13 +1,42 @@
 ---
-exam: aws-devops-pro
-lang: ja
 id: awsdop-l-034
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-5-3
+lang: ja
 title: ログと依存関係をたどってアプリケーション障害を追跡する
 summary: ログ、メトリクス、デプロイ履歴、依存関係の健全性を相関させ、アプリケーション障害の原因を特定します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain5.html
+  title: DOP-C02 Domain 5 task statements
+  checked: '2026-12-13'
+  expect:
+  - Troubleshoot system and application failures
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+  title: What is Amazon CloudWatch?
+  checked: '2026-12-13'
+  expect:
+  - Collect, store, and query logs
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html
+  title: Analyzing log data with CloudWatch Logs Insights
+  checked: '2026-12-13'
+  expect:
+  - CloudWatch Logs Insights
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
+:::brief シナリオ
 サブスクリプションサービスが、デプロイ後に断続的なHTTP 5xx応答を返し始めました。CPUとインスタンスのステータスは正常なため、インフラストラクチャチームは当初、ホストの明らかな障害を見つけられません。インシデントリードは、ロールバックを決める前に、タイムスタンプ、リクエスト識別子、メトリクス、依存関係の健全性を使って障害コンポーネントを特定する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -61,21 +90,70 @@ fields @timestamp, requestId, version, level, dependency, error
 
 テレメトリへのアクセスにも、本番データと同様の注意が必要です。チームの必要に応じてロググループの権限を制限し、完全なレコードを公開の課題管理システムにエクスポートすることを避け、運用上不要な機密フィールドは収集時にマスキングします。ポリシーで定められた保持期間を過ぎたら、インシデント関連の記録を削除します。有用な相関フィールド自体が機密情報である場合は、元の値を記録する代わりに、安定した不透明な識別子を使います。
 
-## よくある落とし穴
+:::predict リリース後に5xx応答が発生します。ホスト確認は正常ですが依存先タイムアウトが増えました。責任者は何を調査すべきですか？
+正常な全インスタンスを責める前に、失敗リクエストIDとタイムスタンプを依存先タイムアウトに照合します。
+:::
+```oca-lab
+{
+  "id": "awsdop-34-branch-01",
+  "type": "branch",
+  "title": "リリース後のエラーを追跡する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "ホスト確認正常、依存先タイムアウトがあるリリース後に5xx応答が発生しました。責任者は何を照合しますか？",
+      "choices": [
+        {
+          "label": "失敗リクエストIDと時刻を依存先タイムアウト指標に比較する。",
+          "verdict": "best",
+          "outcome": "証拠で失敗経路を絞り込める。",
+          "explain": "リクエストと依存先の時系列が症状を結び付けます。",
+          "next": "second"
+        },
+        {
+          "label": "全インスタンス全体を直ちに再起動する。",
+          "verdict": "avoid",
+          "outcome": "広範な再起動は原因特定なしに停止影響を加える。",
+          "explain": "ホスト確認正常なら依存先を絞って調べるべきです。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "タイムアウト急増は新リリースだけに限られます。インシデント責任者は次に何を比較すべきですか？",
+      "choices": [
+        {
+          "label": "旧/新依存先設定を比較し合意済みロールバック基準を確認する。",
+          "verdict": "best",
+          "outcome": "バージョン固有の失敗に基づき対応できる。",
+          "explain": "バージョン差で、クライアント設定変更か全呼び出し元に影響する依存先停止かを区別できます。"
+        },
+        {
+          "label": "すべてのタイムアウトを増やしリリース正常と宣言する。",
+          "verdict": "avoid",
+          "outcome": "リクエストがより長く停止する可能性がある。",
+          "explain": "待ち時間を延ばすとエラーを隠し、end-to-end遅延を増やすおそれがあります。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning よくある落とし穴
 - **デプロイを原因の証明とみなす。** バージョンを比較し、違いを見分けるテストを行います。
 - **エラーログを1つだけ見て判断する。** レイヤー間でリクエストIDとタイムスタンプを相関させます。
 - **成功したトラフィックを無視する。** 失敗経路と成功経路を比較して違いを特定します。
 - **手軽さを優先して機密データを記録する。** シークレットやペイロードではなく、識別子とエラーのコンテキストを記録します。
 - **依存関係のエラーすべてにリトライする。** リトライで負荷が増幅するか、エラーが一時的なものかを確認します。
 - **ホストメトリクスだけで復旧を宣言する。** ユーザー向けのリクエスト経路とバックログの挙動を確認します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 障害の切り分けでは、メトリクス、ログ、トレース、デプロイイベントを組み合わせます。
 - サービスと依存関係の境界を通してリクエストを追跡します。
 - 機密データを漏らさずに仮説を絞り込むクエリを選びます。
 - ライブサービスを変更する前に、ロールバックとリトライの挙動を評価します。
+:::
 
 ## まとめ
 

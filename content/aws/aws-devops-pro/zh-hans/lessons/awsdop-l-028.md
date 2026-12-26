@@ -1,14 +1,39 @@
 ---
-exam: aws-devops-pro
-lang: zh-hans
 id: awsdop-l-028
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-4-3
+lang: zh-hans
 title: 将信号转化为有界的运维响应
 summary: 将告警和运行状况信号连接到安全的通知、扩缩容和修复操作。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain4.html
+  title: DOP-C02 Domain 4 task statements (AWS)
+  checked: '2026-12-13'
+  expect:
+  - Alert notification and action capabilities
+  - Configuring health checks
+- url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html
+  title: What Is Amazon EventBridge? (AWS)
+  checked: '2026-12-13'
+  expect:
+  - filter, transform, and deliver events
+  - EventBridge Scheduler
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某订阅服务在合作伙伴导入数据期间会定期出现延迟峰值。值班工程师会收到多个互不相关的告警，而服务有时会在峰值消退后才进行扩缩容。可靠性团队希望响应能够关联到有意义的信号，并对可能中断客户流量的操作进行人工审核。
+:::
 
 ## 你需要了解的内容
 
@@ -55,21 +80,25 @@ CloudWatch 控制面板可以将触发指标、相关错误、容量和操作状
 | 负载均衡器健康检查 | 确定目标是否符合路由条件 | 错误的检查可能移除健康目标 |
 | AWS Config 规则 | 资源配置合规性 | 检测和修复是不同的步骤 |
 
-## 常见问题
+:::predict 合作方导入后，队列年龄告警触发并且扩展操作提高了期望容量，但新实例仍不健康。响应工作流应如何处理？
+在配置的上限处暂停进一步扩容，并将告警和健康证据通知操作员。检查工作负载是否能使用新增容量，以及目标健康检查失败的原因。不要把期望容量视为服务已就绪的证明。
+:::
 
+:::warning 常见问题
 - **仅根据较弱的代理指标进行扩缩容。** 确认该指标与需求和有效容量相关。
 - **允许容量无限增长。** 设置服务和成本限制，并监控实际健康容量。
 - **让探测依赖每个后端。** 共享依赖项的问题可能导致整个实例组被移除。
 - **将合规性检测视为修复。** 单独配置、限定范围并测试修复操作。
 - **在没有防护措施的情况下自动执行高影响变更。** 验证前置条件，并要求审核可能产生广泛影响的操作。
 - **忽略遥测数据不足。** 确定缺失数据应触发呼叫、保持状态还是启动调查。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 将指标状况与告警匹配，将离散事件与事件路由匹配。
 - 根据故障模式选择扩缩容、通知、健康检查或修复操作。
 - 将检测与纠正自动化分开，并考虑权限。
 - 限定自动操作的范围，并使其结果可观测。
+:::
 
 ## 总结
 

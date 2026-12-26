@@ -44,9 +44,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company acquired three business units, each with existing AWS accounts and different operating practices. The central cloud team must onboard new accounts consistently, apply baseline controls in two Regions, and avoid giving the automation broad permanent access. The design must distinguish account governance from deploying resources into accounts.
+:::
 
 ## What you need to know
 
@@ -102,22 +102,71 @@ When a new business unit requests an account, the workflow should be idempotent.
 
 SCP changes need staged validation. AWS recommends testing rather than attaching an unreviewed SCP to the organization root. Create a test OU, move a small number of accounts, and examine service usage and CloudTrail activity. Confirm that required deployment, logging, recovery, and support workflows still function. Keep a documented recovery path, and remember that an SCP allow does not create access that IAM has not granted.
 
-## Common pitfalls
+:::predict The onboarding workflow created an account and placed it in the pilot OU, but the StackSet operation reports a failed instance in one Region. Should the workflow mark the account ready?
+No. Keep the account in an incomplete onboarding state. Inspect the failed stack instance and its operation status, then check target role permissions, regional service constraints, and template parameters. Repair the cause and retry the deployment against the existing account and approved OU. Mark onboarding complete only after required controls, access, logging, and baseline resources are verified across the intended Regions.
+:::
+```oca-lab
+{
+  "id": "awsdop-012-onboard-branch",
+  "type": "branch",
+  "title": "Resolve an incomplete account onboarding",
+  "start": "failure-review",
+  "nodes": {
+    "failure-review": {
+      "prompt": "A new account is in the approved pilot OU, but its StackSet instance failed in the second Region. What is the next safe step?",
+      "choices": [
+        {
+          "label": "Inspect the failed instance and its operation details.",
+          "verdict": "best",
+          "outcome": "The onboarding record stays incomplete while the cause is identified.",
+          "explain": "A failed instance can reflect a regional permission, quota, or template issue.",
+          "next": "retry-check"
+        },
+        {
+          "label": "Mark the account ready because the first Region succeeded.",
+          "verdict": "avoid",
+          "outcome": "The readiness record hides a missing regional baseline.",
+          "explain": "The account must meet the approved rollout scope before workloads rely on it."
+        }
+      ]
+    },
+    "retry-check": {
+      "prompt": "The failure was a missing target role permission, now corrected. How should the team proceed?",
+      "choices": [
+        {
+          "label": "Create another account and abandon the failed instance.",
+          "verdict": "avoid",
+          "outcome": "The organization gains an unnecessary account and unresolved deployment state.",
+          "explain": "The permission issue is fixed, so the existing onboarding should be reconciled."
+        },
+        {
+          "label": "Retry the reviewed StackSet operation for the existing account and verify both Regions.",
+          "verdict": "best",
+          "outcome": "The same account can complete its baseline with a recorded retry.",
+          "explain": "Retrying from observed state avoids duplicate account creation and confirms the full scope."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - **Using an SCP as an access grant.** It only limits maximum permissions; IAM and resource policies still provide grants.
 - **Targeting every account and Region on the first StackSet operation.** Pilot first and expand after checking stack instance results.
 - **Assuming Control Tower automatically makes every legacy account compliant.** Enrollment and remediation are explicit operational work.
 - **Confusing role trust with role permissions.** Both the caller’s ability to assume and the target role’s trust and permissions must align.
 - **Putting routine operations in the management account.** Keep it focused on organization-level administration and use delegated administration where supported.
 - **Retrying account creation without checking state.** Make onboarding idempotent and resume from observed account and baseline status.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select Organizations, Control Tower, SCPs, IAM roles, or StackSets according to whether the task concerns account governance, provisioning, authorization, or resource rollout.
 - Explain how service-managed StackSets use Organizations and how automatic deployment affects newly added accounts.
 - Plan a staged multi-account and multi-Region deployment with operation monitoring.
 - Distinguish permission boundaries from IAM grants and role trust relationships.
 - Build a recoverable account onboarding sequence that handles partial completion.
+:::
 
 ## Summary
 

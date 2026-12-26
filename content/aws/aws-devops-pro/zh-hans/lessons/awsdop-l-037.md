@@ -1,14 +1,45 @@
 ---
-exam: aws-devops-pro
-lang: zh-hans
 id: awsdop-l-037
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-6-2
+lang: zh-hans
 title: 跨账户自动化安全控制
 summary: 通过委派管理、AWS Config 和分阶段修复，在整个组织范围内应用安全基准。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain6.html
+  title: DOP-C02 Domain 6 task statements
+  checked: '2026-12-13'
+  expect:
+  - Automating the application of security controls in multi-account and multi-Region environments
+  - Combining security controls to apply defense in depth
+- url: https://docs.aws.amazon.com/config/latest/developerguide/remediation.html
+  title: Remediating noncompliant resources with AWS Config
+  checked: '2026-12-13'
+  expect:
+  - AWS Config applies remediation using AWS Systems Manager Automation documents
+  - You can also create and associate custom automation documents
+- url: https://docs.aws.amazon.com/securityhub/latest/userguide/orgs-policies-and-central-config.html
+  title: Declarative policies and central configuration in Security Hub CSPM
+  checked: '2026-12-13'
+  expect:
+  - The two mechanisms are mutually exclusive
+  - move from central configuration to declarative policies
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家医疗软件提供商已发展到拥有 40 个 AWS 账户，涵盖开发、生产和共享服务。每个账户都有不同的安全基准，新账户有时会在启用必需控制措施之前运行数天。安全团队需要集中分配控制措施、获取资源合规性证据，并安全地纠正一小部分已知错误配置。
+:::
 
 ## 你需要了解的内容
 
@@ -56,22 +87,71 @@ AWS Config 规则会根据期望条件评估配置。规则可以由 AWS 管理�
 
 扩展到新区域时，团队会验证服务可用性和账户启用状态，配置所选区域，并确认组织策略涵盖该区域。随后团队验证 Config 记录器状态和发现结果聚合情况。主区域控制台显示绿色状态，并不足以证明关联区域和新建账户已获得相同控制措施。应使用账户和区域矩阵，然后抽样检查实际资源评估结果。
 
-## 常见陷阱
+:::predict 新账户缺少基线和 Config 合规记录。聚合器视图为空能证明合规吗？
+不能。检查源账户中的注册、分配、记录和规则部署，然后验证交付。
+:::
+```oca-lab
+{
+  "id": "awsdop-37-branch-01",
+  "type": "branch",
+  "title": "验证账户入驻",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "新账户没有分配基线或 Config 数据。首先做什么？",
+      "choices": [
+        {
+          "label": "确认注册和基线分配，然后检查源账户中的记录和规则。",
+          "verdict": "best",
+          "outcome": "从源头检查入驻缺口。",
+          "explain": "聚合器会报告数据，但不会部署控制。",
+          "next": "second"
+        },
+        {
+          "label": "将聚合器视图为空视为合规证明。",
+          "verdict": "avoid",
+          "outcome": "未观测到账户，就没有合规证据。",
+          "explain": "数据缺失时应检查源端。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "基线已分配，记录也已开始。什么能证明聚合正常工作？",
+      "choices": [
+        {
+          "label": "将账户和区域中最新规则评估与相应聚合器条目进行匹配。",
+          "verdict": "best",
+          "outcome": "操作员验证了源端及其报告路径。",
+          "explain": "匹配特定评估结果可以确认新证据到达中央视图。"
+        },
+        {
+          "label": "依赖组织中出现账户名称这一事实。",
+          "verdict": "avoid",
+          "outcome": "合规报告仍未验证。",
+          "explain": "账户隶属关系不能证明规则已运行或结果已聚合。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常见陷阱
 - **把安全控制面板当作整个控制平面。** 应分别验证 Config 记录、组织分配和资源覆盖范围。
 - **未经测试后果就启用自动修复。** 先采用手动修复，然后再自动化范围狭窄且可逆的情况。
 - **忽略过时的合规性数据。** 对可能造成中断的操作，应在执行前重新检查目标。
 - **向自动化授予广泛的管理员访问权限。** 将其角色限制在文档所需的 API 操作范围内。
 - **混用 Security Hub 管理模式。** 遵循迁移路径，不要假设旧版集中配置和声明式策略可以共存。
 - **假设 Macie 会修复检测到的数据暴露。** 将发现结果转交给负责人，并将数据发现与明确的访问和保护控制结合起来。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 为多账户组织选择集中式账户和区域控制措施。
 - 区分 Security Hub CSPM 发现结果与 AWS Config 记录和评估。
 - 根据风险和可预测性选择手动或自动修复。
 - 识别 Systems Manager Automation 如何执行 Config 修复。
 - 将网络、配置和数据发现控制结合起来，实现深度防御。
+:::
 
 ## 总结
 

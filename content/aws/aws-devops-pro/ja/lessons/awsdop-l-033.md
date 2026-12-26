@@ -1,13 +1,43 @@
 ---
-exam: aws-devops-pro
-lang: ja
 id: awsdop-l-033
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-5-3
+lang: ja
 title: EC2の到達性を障害レイヤーごとに診断する
 summary: ホスト、インスタンス、アプリケーションの症状を切り分け、インスタンスを変更する前に証拠を収集します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain5.html
+  title: DOP-C02 Domain 5 task statements
+  checked: '2026-12-13'
+  expect:
+  - Troubleshoot system and application failures
+- url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html
+  title: Status checks for Amazon EC2 instances
+  checked: '2026-12-13'
+  expect:
+  - system status checks
+  - instance status checks
+- url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-console.html
+  title: EC2 instance console
+  checked: '2026-12-13'
+  expect:
+  - serial console
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
+:::brief シナリオ
 ある物流会社から、リリース直後にLinuxアプリケーションホストがリクエストを受け付けなくなったとの報告がありました。EC2コンソールではインスタンスは引き続き実行中ですが、ヘルスダッシュボードには障害が表示されています。運用エンジニアは、再起動によって診断の証拠が失われる前に、障害がAWSホスト、ゲストOS、ネットワーク経路、アプリケーションのどこにあるかを特定する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -60,21 +90,25 @@ aws ec2 describe-instance-status \
 
 ヘルスチェックを変更した後は、ターゲットが安定しているか判断できるだけのリクエストを観察します。永続的な障害を隠すために、ターゲットの登録解除と登録を繰り返すことは避けてください。トラフィックを移行する場合は、残りのキャパシティで負荷を処理できることを確認します。影響を受けたアベイラビリティーゾーンとターゲットの状態を記録し、インシデントレビューで局所的なネットワークやデプロイのパターンを特定できるようにします。
 
-## よくある落とし穴
+:::predict 依存先は正常なのに、1つのサービスでデプロイ後に遅延が増えます。ロールバックは何を根拠に判断しますか？
+デプロイ時刻をリクエスト遅延/エラーと照合し、変更バージョンが回帰を起こしたことを確認します。
+:::
 
+:::warning よくある落とし穴
 - **実行中と正常を同一視する。** インスタンスの到達性とアプリケーションの動作を別々に確認します。
 - **すべてのステータス障害を同じように扱う。** 失敗したレイヤーに応じて調査内容を決めます。
 - **証拠を収集する前に再起動する。** 可能な場合は、ログ、ステータス、変更のコンテキストを記録します。
 - **コンソール出力が完全だと仮定する。** 他のログと併用し、証拠の1つとして扱います。
 - **条件の異なるホストを比較する。** 同じ役割とトラフィック経路を持つ正常なピアを選びます。
 - **EC2の復旧確認で終える。** 対処後にアプリケーションと依存関係を確認します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - AWSホスト、ゲスト、ストレージ、ネットワーク、アプリケーションの症状を切り分けます。
 - 失敗したレイヤーに合った証拠の収集先を選びます。
 - 直近の変更を評価し、同等のリソースと比較します。
 - インスタンスレベルの操作後にサービスの復旧を確認します。
+:::
 
 ## まとめ
 

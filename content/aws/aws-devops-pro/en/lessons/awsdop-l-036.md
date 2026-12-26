@@ -43,9 +43,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company lets application teams create deployment roles in their own AWS accounts. A review finds that one team created a role with broad permissions and placed a database password in an environment file. The cloud security team needs a delegated role ceiling and a credential process that does not expose a static password in source control.
+:::
 
 ## What you need to know
 
@@ -91,22 +91,26 @@ The rotation workflow is tested against a staging database. The test verifies th
 
 If the team later needs a new API action, it updates the role policy in code, checks whether the boundary allows the action, and submits the change for security review. If the request fails despite the identity allow, it inspects the boundary, SCP hierarchy, resource policy, and explicit denies. This order prevents an operator from responding to a denied request by attaching administrator access without identifying which policy layer blocked it.
 
-## Common pitfalls
+:::predict Only the canary version shows more errors, baseline is healthy, and the alarm period completed. What next?
+Apply the configured stop or rollback condition, preserve metrics and deployment IDs, then verify recovery.
+:::
 
+:::warning Common pitfalls
 - **Using an SCP as an allow policy.** SCPs define organization limits; add a separate identity or resource policy grant.
 - **Assuming a boundary grants permissions.** Confirm both the identity allow and the boundary ceiling.
 - **Ignoring parent OUs.** Evaluate all inherited organization policies, not just the account attachment.
 - **Reusing a developer's key in a workload.** Attach a narrowly scoped role and use temporary credentials.
 - **Rotating only the secret store value.** The target database or service must accept the new credential too.
 - **Selecting a customer KMS key without permissions review.** Confirm key policy and IAM permissions for secret operations.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish identity policy grants, permissions boundaries, SCPs, and resource policies.
 - Choose boundaries to constrain delegated IAM role creation.
 - Identify the limits of SCPs and their member-account scope.
 - Select role-based temporary credentials for AWS workloads.
 - Describe the components needed for safe automated secret rotation.
+:::
 
 ## Summary
 

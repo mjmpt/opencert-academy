@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company deploys a routing service to several AWS accounts. Unit tests pass, but the service fails under the first seasonal traffic spike because a downstream queue policy is wrong. The team adds a staging test that invokes AWS APIs and a bounded load test, but its first version uses a broad role and reports success even when a shell pipeline masks the test process exit code. The release owner needs a safe gate that measures the right behavior and fails closed on required checks.
+:::
 
 ## What you need to know
 
@@ -104,22 +104,30 @@ Record the source revision, artifact, environment, workload, and result so opera
 | Security scan | Finding status against defined policy | Versioned rules and review of exceptions |
 | Cleanup | Resources remaining after a run | Unique run tags and narrowly scoped deletion |
 
-## Common pitfalls
+### A bounded service test
 
+A team validates a new queue consumer in a dedicated staging account. The test plan sets a fixed duration, a target message rate, and an agreed stop condition. The CodeBuild role can publish only to the test queue and read the metrics required for the run. The script compares observed processing time and error counts with the acceptance limits, then returns a nonzero exit status if either limit is exceeded or the data is incomplete. Operators confirm the test stopped at the planned boundary and that the staging queue drained before another run. This produces a clear gate result while protecting shared services from unbounded traffic. If a metric is missing, the test reports an inconclusive failure rather than treating missing data as a healthy service. The run record includes the configuration and observed values needed to reproduce the check safely.
+
+:::predict Evidence: A load test in the shared staging account is generating traffic beyond its approved window, and the test process still exits with status zero. Should the pipeline mark the gate healthy?
+No. Stop within the approved bounds, verify the expected load and service health signals, and return a failing status when the test cannot establish its acceptance criteria.
+:::
+
+:::warning Common pitfalls
 - **Trusting a green build without testing failure behavior.** Force a controlled failing assertion and verify the pipeline blocks promotion.
 - **Masking the test exit code in a wrapper.** Preserve and return the test process status after diagnostics.
 - **Running load tests against production without controls.** Use a controlled target, workload, threshold, and stop condition.
 - **Giving an integration test an administrator role.** Scope the role to dedicated nonproduction resources.
 - **Printing secrets because logs claim to mask them.** Keep secret values out of command output and avoid transformed values in logs.
 - **Sharing mutable test resources across concurrent executions.** Use unique run identifiers and isolated fixtures.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how application exit codes affect pipeline test health and promotion.
 - Choose an appropriate place for load, stress, benchmarking, and application-at-scale tests.
 - Identify the controls needed when tests invoke AWS services.
 - Recognize why plaintext credentials and broad build roles are poor test designs.
 - Distinguish a real service health result from a test generator’s successful completion.
+:::
 
 ## Summary
 

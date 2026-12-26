@@ -1,14 +1,39 @@
 ---
-exam: aws-devops-pro
-lang: ja
 id: awsdop-l-029
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-5-1
+lang: ja
 title: インシデントシグナルのイベント処理経路を構築する
 summary: AWSのイベントソースを選択し、キュー、トピック、ストリーム、関数を組み合わせて信頼性の高いワークフローを構成します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain5.html
+  title: DOP-C02 Domain 5 task statements (AWS)
+  checked: '2026-12-13'
+  expect:
+  - AWS services that generate, capture, and process events
+  - Building event processing workflows
+- url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html
+  title: What Is Amazon EventBridge? (AWS)
+  checked: '2026-12-13'
+  expect:
+  - ingest, filter, transform, and deliver events
+  - event buses and pipes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 マネージドホスティングプロバイダーが、複数の事業部門向けにサービスを運用しています。AWS Healthの通知、デプロイの失敗、アプリケーションイベントは現在、それぞれ別のチャネルに届いており、対応担当者はどのイベントに直ちに注意を払う必要があるのか判断できません。プラットフォームチームは、調査用に元のイベントを保持し、定常的なイベントでオンコール担当者の負担が過剰にならないようにしながら、共通の受け入れ経路を必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -61,21 +86,71 @@ Lambdaはサーバーを管理せずにイベントを処理できますが、�
 | Kinesis Data Streams | 独立したコンシューマーに保持されるストリームが必要 | シャード容量、順序の適用範囲、遅延 |
 | Step Functions | 対応に複数の可視化された段階がある | 状態遷移、タイムアウト、復旧 |
 
-## よくある落とし穴
+:::predict 2つのインシデント利用側が各デプロイイベントをすべて処理する必要がありますが、現在は両方を1つの標準 SQS キューへ送りメッセージを交互に取得します。どのメッセージング変更が適切ですか？
+各利用側に独立した配送経路を与えるfan-out設計を使います。例えばSNS トピックに利用側別のキュー購読を設けます。共有標準キューは各利用側にコピーを渡さず作業を分配します。再試行を冪等に扱うためイベント IDを保持します。
+:::
 
+```oca-lab
+{
+  "id": "awsdop-029-branch",
+  "type": "branch",
+  "title": "利用側への配送",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "2 チームが各インシデントイベントを必要としていますが、今は1つの標準キューを読み交互の記録を受け取ります。適切な設計は何ですか？",
+      "choices": [
+        {
+          "label": "同じキューの読み取り側数を増やす。",
+          "verdict": "avoid",
+          "outcome": "読み取り側同士が引き続き各メッセージを取り合う。",
+          "explain": "1 キューへの読み取り側追加ではメッセージが利用側間に分配されます。各チームには別配送経路が必要です。"
+        },
+        {
+          "label": "各チームに独立購読経路を与える。例: 利用側ごとにトピックとキューを1つずつ設け、安定したイベント IDを保持する。",
+          "verdict": "best",
+          "outcome": "各チームが独立コピーを受け取る。",
+          "explain": "別購読なら他チームのコピーを消費せず処理/再試行できます。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "各キューはコピーを受け取りますが、1 利用側は失敗記録を再試行します。ワークフローで何を保持すべきですか？",
+      "choices": [
+        {
+          "label": "安定したイベント IDと冪等処理で再試行を安全にする。",
+          "verdict": "best",
+          "outcome": "重複配送を安全に識別できる。",
+          "explain": "完了済みイベント IDを追跡すれば利用側は副作用の繰り返しを避けます。"
+        },
+        {
+          "label": "処理前にイベント IDを破棄する。",
+          "verdict": "avoid",
+          "outcome": "再試行によって副作用が繰り返され得る。",
+          "explain": "安定IDがなければ以前のイベント再試行を確実に識別できません。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **CloudTrailをアプリケーションのテレメトリとして使う。** API監査レコードでは、あらゆる業務処理の結果を説明できません。
 - **標準キューをブロードキャストとして扱う。** コンシューマーはメッセージの受信を競い合います。各コンシューマーがコピーを必要とする場合は、ファンアウト設計を使います。
 - **単純なバックログにストリームを選ぶ。** 順序、再生、コンシューマーの要件にサービスを合わせます。
 - **部分的な完了を無視する。** 副作用を記録し、再試行を冪等にします。
 - **調査に必要なコンテキストを変換で失う。** ソース識別子と保護された監査参照情報を保持します。
 - **ルールが配信を保証すると考える。** ターゲットの障害とコンシューマーのバックログを個別に監視します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - イベントソース、ルーター、バッファー、ストリーム、ワークフローオーケストレーターを区別する。
 - 配信と処理のニーズからSNS、SQS、Kinesis、Lambda、Step Functionsを選択する。
 - ファンアウト、バッファリング、独立したコンシューマーに関するトレードオフを説明する。
 - 設計にアクセス制御、再試行の動作、デッドレター処理、可観測性を含める。
+:::
 
 ## まとめ
 

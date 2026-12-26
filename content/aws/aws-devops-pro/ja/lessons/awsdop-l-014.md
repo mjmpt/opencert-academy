@@ -1,14 +1,46 @@
 ---
-exam: aws-devops-pro
-lang: ja
 id: awsdop-l-014
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-2-2
+lang: ja
 title: Organizations と StackSets でアカウントのベースラインを展開する
 summary: アカウントガバナンスと制御された StackSet デプロイを組み合わせ、AWS 組織全体に一貫したコントロールをプロビジョニングします。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html
+  title: StackSets concepts (AWS CloudFormation)
+  checked: '2026-12-13'
+  expect:
+  - service-managed permissions
+  - automatic deployments to accounts
+  - operation preferences
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+  title: Service control policies (AWS Organizations)
+  checked: '2026-12-13'
+  expect:
+  - SCPs do not grant permissions
+  - maximum available permissions
+- url: https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html
+  title: What is AWS Control Tower (AWS Control Tower)
+  checked: '2026-12-13'
+  expect:
+  - set up and govern an AWS multi-account environment
+  - Account Factory
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 全国規模の物流会社は、複数のリージョンに開発、ステージング、本番用の AWS アカウントを個別に持っています。新しいアカウントには、ログ記録用バケットポリシー、ベースラインアラーム、承認済みの構成ルールを設定する必要があります。一方、中央チームは、組織ポリシーに違反するアクションを制限します。チームは、各ベースラインを手作業で再構築することなく、再現性のあるオンボーディングと安全な展開コントロールを必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -54,34 +86,83 @@ StackSet のオペレーション設定では、スタック操作を同時に�
 簡略化した展開記録には、意図したコントロールを記録できます。
 
 ```text
-Account request approved
-  -> Provision or enroll account in the correct organizational unit
-  -> Confirm organization guardrails and required identity roles
-  -> Deploy baseline StackSet to selected Regions
-  -> Review every target stack instance and its status
-  -> Confirm audit evidence before workload handoff
+アカウント申請を承認
+  -> 正しい組織 単位にアカウントを作成または登録
+  -> 組織ガードレールと必須ID ロールを確認
+  -> 選択リージョンへ基準設定 StackSetを展開
+  -> 対象スタック インスタンスと状態をすべて確認
+  -> ワークロードを引き渡す前に監査証拠を確認
 ```
 
 これは一連の確認手順であり、単一の AWS コマンドではありません。具体的な API とコンソールの手順は、Control Tower と独立した Organizations プロセスのどちらがアカウントの払い出しを担うかによって異なります。オペレーターがガバナンスされていない経路でアカウントをプロビジョニングしないよう、その担当を記録してください。変更記録には、StackSet テンプレートのリビジョン、オペレーション ID、対象リスト、例外、完了結果を残します。
 
 新しいアカウントにベースラインが適用されない場合は、まず組織上の配置、StackSet の対象設定、権限モデル、オペレーション履歴を確認します。その組織単位に自動デプロイが適用されるか、該当するリージョンが選択されているかを調べます。スタックインスタンスが失敗した場合は、再試行する前にイベントと権限を診断します。アカウント作成が成功したからといって、すべての StackSet リソースが正常にデプロイされたと想定しないでください。
 
-## よくある落とし穴
+:::predict StackSet 基準設定は3リージョンの新本番 OUを対象にし、最初の試行操作では1リージョンが失敗、他は成功しました。チームは展開を拡大すべきですか？
+拡大を止め、失敗したアカウントとリージョンインスタンスを調べます。操作状態、ターゲットロールアクセス、リージョン固有サービス制約、テンプレート入力を確認します。原因を修正する間は試行範囲と承認ポリシーを変えず、再試行後に必要な各アカウント/リージョンの基準設定を検証します。多数の成功は展開完了や失敗グループを飛ばしてよい証明ではありません。
+:::
+```oca-lab
+{
+  "id": "awsdop-014-stackset-branch",
+  "type": "branch",
+  "title": "リージョン基準設定展開を制御する",
+  "start": "pilot-result",
+  "nodes": {
+    "pilot-result": {
+      "prompt": "試行 StackSet操作は2リージョンで成功し、1アカウントの第3リージョンで失敗しました。運用担当者は次に何をすべきですか？",
+      "choices": [
+        {
+          "label": "大半のインスタンスが成功したので全本番アカウントを追加する。",
+          "verdict": "avoid",
+          "outcome": "同じ未解決失敗が本番 OU全体に広がり得る。",
+          "explain": "部分的成功は対象全体の準備完了を示す証拠ではありません。"
+        },
+        {
+          "label": "展開を保留し、失敗したアカウント/リージョンインスタンスを確認する。",
+          "verdict": "best",
+          "outcome": "デプロイを既知の試行範囲に限定する。",
+          "explain": "失敗は後続アカウントにも影響する権限またはリージョン制約を示す可能性があります。",
+          "next": "scope-decision"
+        }
+      ]
+    },
+    "scope-decision": {
+      "prompt": "失敗インスタンスには承認済みターゲットロール権限がありません。ロール修正後、妥当な展開判断は何ですか？",
+      "choices": [
+        {
+          "label": "試行を再試行し、必要な全リージョンを検証後、確認済みグループ単位で拡大する。",
+          "verdict": "best",
+          "outcome": "検証済み基準設定網羅率と記録された変更後に拡大する。",
+          "explain": "小さなグループなら全組織に影響する前に失敗を見つけられる。"
+        },
+        {
+          "label": "並行度を上げ、失敗インスタンスを無視する。",
+          "verdict": "avoid",
+          "outcome": "基準設定欠落が残る間に、より多くのアカウントが展開にさらされる。",
+          "explain": "並行度を上げてもターゲットロール権限問題は解決しません。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning よくある落とし穴
 - **SCP を許可ポリシーとして扱う。** SCP は権限の範囲を制限するだけです。アクセスは引き続きアイデンティティポリシーやほかのコントロールによって決まります。
 - **新しいメンバーアカウントすべてにデプロイ済みリソースが自動的に継承されると思い込む。** StackSet の対象と自動デプロイ設定を確認してください。
 - **セルフマネージド権限とサービスマネージド権限を同じように扱う。** ロールと Organizations の連携に合うモデルを選択してください。
 - **すべてのアカウントに一度にベースラインをデプロイする。** 限定した組織単位でテストし、オペレーションステータスを確認してください。
 - **StackSet オペレーションの成功ステータスを、すべてのインスタンスが正常である証拠として扱う。** アカウントとリージョンごとの結果を確認してください。
 - **Account Factory がアクセス設計を代替すると想定する。** ロールの信頼関係、アイデンティティポリシー、ネットワーク、ログ記録、ワークロードの所有者を個別に確認してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - アカウントのプロビジョニング、権限のガードレール、リソースデプロイの責任を区別する。
 - SCP がロールに権限を付与しない理由を説明する。
 - 組織と連携したデプロイが必要な場合に、サービスマネージド StackSets 権限を選択する。
 - 組織全体への展開では、自動デプロイとオペレーション設定を意図的に使用する。
 - マルチアカウントオペレーションの後に、対象スタックインスタンスと失敗を確認する。
+:::
 
 ## まとめ
 

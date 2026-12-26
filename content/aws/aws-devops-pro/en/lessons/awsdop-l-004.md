@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional payment company merges application changes several times each day. Its current pipeline runs a slow end-to-end suite before every commit can merge, so developers wait while unrelated shared test accounts are reset. A production defect still escaped because the suite did not test a newly changed authorization branch. The release manager asks for a staged test plan that finds common defects early and reserves scarce environments for checks that need them.
+:::
 
 ## What you need to know
 
@@ -89,21 +89,75 @@ A pull-request test should not receive production credentials merely because a l
 | Load or performance | Does the system meet a workload target? | Release candidate | Representative capacity and controlled traffic |
 | Security or configuration scan | Does code or configuration violate a defined rule? | Early and pre-release | Finding triage and rule maintenance |
 
-## Common pitfalls
+:::predict Evidence: A pull request has a fast unit test and a slower integration test that needs a shared test service. The unit test fails on the proposed revision. Should the pipeline still spend time provisioning the integration environment?
+No. Fail at the fast unit test stage first. Run the integration test after inexpensive checks pass, and preserve its service dependency and cleanup boundary.
+:::
 
+```oca-lab
+{
+  "id": "awsdop-004-branch",
+  "type": "branch",
+  "title": "Choose the next release control",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A unit test fails before an integration stage that provisions a shared endpoint. What should the pipeline do?",
+      "choices": [
+        {
+          "label": "Stop at the failed fast check and report the failing test.",
+          "verdict": "best",
+          "outcome": "The team gets an early result and avoids needless provisioning.",
+          "explain": "Later checks cannot make a failing required unit test acceptable.",
+          "next": "second"
+        },
+        {
+          "label": "Continue to provision the endpoint and ignore the unit result.",
+          "verdict": "avoid",
+          "outcome": "The pipeline spends time while a required gate is already red.",
+          "explain": "Keep required checks as gates."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Unit tests pass, but the integration endpoint returns inconsistent results because test data is shared. What is the next improvement?",
+      "choices": [
+        {
+          "label": "Isolate or reset the test data and rerun the integration check.",
+          "verdict": "best",
+          "outcome": "The result can be tied to a controlled test condition.",
+          "explain": "Shared mutable data makes outcomes hard to interpret."
+        },
+        {
+          "label": "Remove the integration stage because the unit tests passed.",
+          "verdict": "avoid",
+          "outcome": "The real endpoint contract remains unverified.",
+          "explain": "The integration stage covers behavior the unit test does not."
+        }
+      ]
+    }
+  }
+}
+```
+
+### Ordering checks for useful feedback
+
+A service team changes request validation. The pipeline first runs formatting and unit tests that need no external systems. If they pass, it builds the package and runs an integration test against a controlled test endpoint. A later stage deploys to a representative environment and sends a small smoke request. This ordering makes a syntax or logic failure visible before the slower environment is reserved. The integration stage still matters because mocks cannot prove the real endpoint contract. Its result is useful only when the endpoint version, test data, and cleanup are controlled. The team records which failure each stage can detect and keeps the stages independent where possible. A green fast test is an early signal, not a substitute for checks that cover network behavior or deployment configuration.
+
+:::warning Common pitfalls
 - **Putting every test in one long gate.** Split checks by the evidence they provide and the dependencies they need.
 - **Treating a unit suite as proof of integration.** Add a test at the real component boundary for critical interactions.
 - **Running browser tests against shared mutable data.** Give each run isolated records or a disposable environment.
 - **Promoting a newly rebuilt package.** Promote the same identifiable artifact that passed the tests.
 - **Retrying every failure without classification.** Preserve clear failures and investigate flaky infrastructure separately.
 - **Giving pull-request builds broad cloud permissions.** Limit test credentials and resources to the minimum required scope.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select unit, integration, acceptance, UI, security, and performance tests based on the risk each can detect.
 - Place fast feedback near code changes and environment-dependent checks where their dependencies are available.
 - Recognize that a pipeline test must evaluate the revision or artifact that will be promoted.
 - Use isolated and repeatable test environments when a check creates data or infrastructure.
+:::
 
 ## Summary
 

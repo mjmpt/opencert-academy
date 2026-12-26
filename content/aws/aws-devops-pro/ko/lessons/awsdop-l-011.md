@@ -1,14 +1,44 @@
 ---
-exam: aws-devops-pro
-lang: ko
 id: awsdop-l-011
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-2-1
+lang: ko
 title: 재사용 가능한 인프라를 구축하고 수명 주기를 관리합니다
 summary: 버전이 지정된 인프라 구성 요소를 조합하고, 스택 변경 사항을 검토하며, 수명 주기 작업에 적합한 AWS 구성 서비스를 선택합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain2.html
+  title: DOP-C02 Domain 2 task statements
+  checked: '2026-12-13'
+  expect:
+  - Define cloud infrastructure and reusable components
+  - Composing and deploying IaC templates
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/modules.html
+  title: CloudFormation modules
+  checked: '2026-12-13'
+  expect:
+  - CloudFormation modules
+  - reusable resource configurations
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html
+  title: CloudFormation change sets
+  checked: '2026-12-13'
+  expect:
+  - change sets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 지역 결제 회사에는 AWS 계정이 6개 있으며 각 팀이 자체 VPC, 로깅 및 배포 역할을 구축했습니다. 보안 검토 결과 VPC 흐름 로그 보존 기간과 퍼블릭 서브넷 기본 설정이 일관되지 않은 것으로 나타났습니다. 플랫폼 팀은 각 팀이 사용할 수 있는 재사용 가능한 인프라를 마련하고, 리소스 수명 주기 전반에 걸쳐 변경 사항을 검토하고 복구할 수 있도록 해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -84,22 +114,26 @@ aws cloudformation describe-change-set \
 
 공유 구성 요소에는 릴리스 절차를 마련하세요. 소유자는 새 모듈 또는 중첩 템플릿 버전을 테스트하고, 입력과 출력을 문서화한 다음 새 버전을 게시합니다. 소비자 팀은 코드 검토를 통해 참조 버전을 업데이트합니다. 이전 업데이트가 데이터를 변경했거나 리소스를 교체했다면 롤백은 단순히 “이전 버전을 사용”하는 것만으로 끝나지 않습니다. 롤백 계획을 세우기 전에 리소스의 되돌리기 가능성과 보존 설정을 확인하세요.
 
-## 흔히 발생하는 문제
+:::predict 변경 세트가 공유 로깅 버킷 교체를 제안하며, 여섯 계정이 해당 구성 요소를 사용하고 있습니다. 실행 전에 플랫폼 검토자는 무엇을 해야 할까요?
+교체를 데이터 및 연속성 위험으로 다룹니다. 버킷 보존 및 삭제 정책, 소비자 참조, 제안된 교체 세부 정보를 확인합니다. 기존 로그를 계속 사용할 수 있고 대표 파라미터로 교체 항목을 테스트했는지 확인합니다. 변경으로 필요한 데이터를 보존하거나 서비스를 계속 제공할 수 없다면 구성 요소를 수정하거나 단계적 마이그레이션을 계획하고, 승인된 버전에 연결된 새 변경 세트를 만든 뒤 검토합니다.
+:::
 
+:::warning 흔히 발생하는 문제
 - **템플릿 검증 성공을 배포 성공 보장으로 간주합니다.** 검증은 템플릿 구조를 확인할 뿐입니다. 권한, 할당량, 서비스 제약 조건 및 런타임 조건으로 인해 여전히 실패할 수 있습니다.
 - **모든 기준 동작을 선택 사항으로 만듭니다.** 필수 제어를 간단한 매개변수 조작으로 쉽게 비활성화할 수 없어야 합니다.
 - **변경 세트를 완전한 안전성 증명으로 간주합니다.** 변경 세트는 작업을 미리 보여 주지만 모든 서비스 측 실패를 예측할 수는 없습니다.
 - **수명 주기 영향을 확인하지 않고 리팩터링 중 논리적 ID를 변경합니다.** 이름을 바꾸면 리소스가 교체되거나 제거된 후 다시 생성될 수 있습니다.
 - **IaC만 구성 제어에 사용합니다.** 노드 상태, 애플리케이션 설정 및 드리프트 탐지에는 Systems Manager, AppConfig 또는 AWS Config가 필요할 수 있습니다.
 - **변경 가능한 아티팩트를 승격합니다.** 검토된 배포에서는 사용된 정확한 템플릿 또는 패키지 버전을 식별할 수 있어야 합니다.
+:::
 
-## 시험 핵심 사항
-
+:::exam-lens 시험 핵심 사항
 - 필요한 작업에 따라 CloudFormation, CDK, SAM, 중첩 스택, 모듈 및 구성 서비스 중에서 선택합니다.
 - 재사용 가능한 구성 요소가 표준을 인코딩하면서 제어된 입력을 허용하는 방식을 설명합니다.
 - 변경 세트의 작업을 검사하고 교체, 삭제 및 수명 주기 위험을 식별합니다.
 - 프로비저닝과 지속적인 구성 적용 및 규정 준수 평가를 구분합니다.
 - 검토된 소스, 배포된 아티팩트 및 결과 스택 상태 간의 추적 가능성을 유지합니다.
+:::
 
 ## 요약
 

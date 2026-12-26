@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health analytics company publishes a signed command-line collector used by its EC2 fleet. A recent pipeline rebuild produced a different package from the one approved in review, and an operator could not determine which copy reached production. The release team needs a traceable artifact path, bounded access, and a retention policy that supports rollback without treating an object store as a build system.
+:::
 
 ## What you need to know
 
@@ -94,22 +94,76 @@ The values above are illustrative. Do not copy fake identifiers into a real chan
 
 When a release is withdrawn, stop new deployments, identify fleets running its immutable identifier, and select a known-good retained artifact. Preserve the incident record and avoid deleting the suspect output until investigation and retention rules permit it. If the package contains a security defect, blocking its future use and preserving evidence are separate tasks. Updating a mutable tag alone may not affect already-running workloads or deployments pinned to a digest.
 
-## Common pitfalls
+:::predict Evidence: A deployment ticket names a release tag, but the artifact store has a newer object version under that same key. Which record should the approver use to identify the tested package?
+Use the recorded immutable artifact identity and build provenance, including the object version or digest where available. Confirm that the retained package is the one validated by the pipeline.
+:::
 
+```oca-lab
+{
+  "id": "awsdop-007-branch",
+  "type": "branch",
+  "title": "Choose the next release control",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A release record names an artifact key, but the bucket has multiple object versions. What should the approver verify?",
+      "choices": [
+        {
+          "label": "Use the latest object version without checking build evidence.",
+          "verdict": "avoid",
+          "outcome": "The selected package may not be the tested output.",
+          "explain": "Newest does not establish provenance."
+        },
+        {
+          "label": "Match the recorded object version or digest to the tested build.",
+          "verdict": "best",
+          "outcome": "The approved artifact is identified precisely.",
+          "explain": "A key alone can refer to changing content.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The tested artifact is identified, but its retention expires before the rollback window ends. What should the owner change?",
+      "choices": [
+        {
+          "label": "Adjust retention and verify the artifact remains available through the rollback period.",
+          "verdict": "best",
+          "outcome": "Recovery can use the tested package when needed.",
+          "explain": "Retention must cover operational support needs."
+        },
+        {
+          "label": "Keep the expiry and plan to rebuild the old revision later.",
+          "verdict": "avoid",
+          "outcome": "The rebuilt output may not be the same artifact.",
+          "explain": "Preserve the exact tested output when rollback depends on it."
+        }
+      ]
+    }
+  }
+}
+```
+
+### A release artifact record
+
+A build produces a deployment bundle from commit `c41a772`. The pipeline stores the bundle in its artifact bucket and records its build identifier and object version with the test result. Staging and production actions consume that same object. The artifact bucket has versioning enabled, and access is limited to the pipeline and authorized deployment roles. Before cleanup, the owner checks the retention window against the rollback policy and confirms the release object remains available. If an operator needs to restore a prior release, the record identifies the exact object version rather than asking them to infer it from a mutable filename. This chain makes the artifact usable as deployment input and evidence of what was tested. Separate environment configuration can vary, but the package identity remains stable across promotion.
+
+:::warning Common pitfalls
 - **Rebuilding for production.** Promote the tested output and preserve its build identity.
 - **Treating a checksum as a signature.** Protect the expected digest and establish who produced it.
 - **Assuming versioning makes data immutable.** Review deletion permissions and retention controls.
 - **Using `latest` as release evidence.** Deploy an immutable version or digest.
 - **Giving runtime identities repository write access.** Separate publisher and consumer roles.
 - **Expiring noncurrent versions before the rollback window ends.** Test lifecycle rules against recovery requirements.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match artifact type to a repository or build service suited to its consumers.
 - Explain how pipeline artifacts differ from source inputs and why bucket ownership matters.
 - Select identity permissions that separate artifact publication from consumption.
 - Recognize that versioning aids recovery but does not itself enforce trusted provenance or permanent retention.
 - Connect lifecycle policy to rollback, audit, and storage requirements.
+:::
 
 ## Summary
 

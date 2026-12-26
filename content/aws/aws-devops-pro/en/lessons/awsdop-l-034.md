@@ -34,8 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A subscription service begins returning intermittent HTTP 5xx responses after a deployment. CPU and instance status remain normal, so the infrastructure team initially sees no obvious host fault. The incident lead must use timestamps, request identifiers, metrics, and dependency health to isolate the failing component before deciding whether to roll back.
+:::
 
 ## What you need to know
 
@@ -89,21 +90,70 @@ Set a narrow time range before running a broad query across a large log group. B
 
 Access to telemetry should follow the same care as access to production data. Restrict log group permissions by team need, avoid exporting complete records to public issue trackers, and use redaction at collection when sensitive fields are not operationally necessary. Keep incident artifacts only for the retention period required by policy. If a useful correlation field is itself sensitive, use a stable opaque identifier instead of recording the underlying value.
 
-## Common pitfalls
+:::predict 5xx responses follow a release; host checks are normal and dependency timeouts rise. What should the lead investigate?
+Correlate failed request IDs and timestamps with dependency timeouts before blaming the healthy fleet.
+:::
+```oca-lab
+{
+  "id": "awsdop-34-branch-01",
+  "type": "branch",
+  "title": "Trace release errors",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "5xx responses follow a release with normal host checks and dependency timeouts. What should the lead correlate?",
+      "choices": [
+        {
+          "label": "Compare failed request IDs and times with dependency timeout metrics.",
+          "verdict": "best",
+          "outcome": "The evidence can localize the failing path.",
+          "explain": "Request and dependency timelines connect symptoms.",
+          "next": "second"
+        },
+        {
+          "label": "Restart the whole fleet immediately.",
+          "verdict": "avoid",
+          "outcome": "A broad restart adds disruption without locating cause.",
+          "explain": "Normal host checks favor focused dependency investigation."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The timeout spike is limited to the new release. What should the incident lead compare next?",
+      "choices": [
+        {
+          "label": "Compare the old and new dependency settings and check the agreed rollback criteria.",
+          "verdict": "best",
+          "outcome": "The team can act on a version-specific failure.",
+          "explain": "The version split helps distinguish a client configuration change from a dependency outage affecting all callers."
+        },
+        {
+          "label": "Increase every timeout and declare the release healthy.",
+          "verdict": "avoid",
+          "outcome": "Requests could remain blocked longer.",
+          "explain": "A longer wait can conceal errors while increasing end-to-end latency."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - **Treating a deployment as proof of cause.** Compare versions and gather a discriminating test.
 - **Reading one error log in isolation.** Correlate request IDs and timestamps across layers.
 - **Ignoring successful traffic.** Compare failure and success paths to identify differences.
 - **Logging sensitive data for convenience.** Record identifiers and error context, not secrets or payloads.
 - **Retrying every dependency error.** Check whether retries amplify load and whether the error is transient.
 - **Declaring recovery from host metrics.** Verify the user-facing request path and backlog behavior.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Combine metrics, logs, traces, and deployment events during fault isolation.
 - Follow a request through service and dependency boundaries.
 - Choose queries that narrow a hypothesis without exposing sensitive data.
 - Evaluate rollback and retry behavior before changing a live service.
+:::
 
 ## Summary
 

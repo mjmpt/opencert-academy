@@ -39,9 +39,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A national logistics company has separate AWS accounts for development, staging, and production in several Regions. Each new account must receive a logging bucket policy, baseline alarms, and approved configuration rules, while a central team restricts actions that violate organization policy. The team needs repeatable onboarding and safe rollout controls without manually rebuilding each baseline.
+:::
 
 ## What you need to know
 
@@ -99,22 +99,71 @@ This is a sequence of checks, not a single AWS command. The exact APIs and conso
 
 If a new account is not receiving the baseline, first verify organizational placement, StackSet target configuration, permission model, and operation history. Check whether automatic deployment applies to that organizational unit and whether the relevant Region is selected. If a stack instance failed, diagnose its event and permissions before retrying. Do not assume that a successful account creation means that every StackSet resource deployed successfully.
 
-## Common pitfalls
+:::predict A StackSet baseline targets a new production OU in three Regions, and the first pilot operation shows failures in one Region while the others succeed. Should the team expand the rollout?
+Pause expansion and inspect the failed account and Region instances. Confirm operation status, target role access, Region-specific service constraints, and the template inputs. Keep the pilot scope and approved policy unchanged while fixing the cause, then retry and verify the baseline in every required account and Region. A successful majority does not establish that the rollout is complete or that the failed cohort is safe to skip.
+:::
+```oca-lab
+{
+  "id": "awsdop-014-stackset-branch",
+  "type": "branch",
+  "title": "Control a regional baseline rollout",
+  "start": "pilot-result",
+  "nodes": {
+    "pilot-result": {
+      "prompt": "The pilot StackSet operation succeeds in two Regions and fails in the third for one account. What should the operator do next?",
+      "choices": [
+        {
+          "label": "Add every production account because most instances succeeded.",
+          "verdict": "avoid",
+          "outcome": "The same unresolved failure can spread across the production OU.",
+          "explain": "Partial success is not evidence that the full target scope is ready."
+        },
+        {
+          "label": "Hold the rollout and inspect the failed account and Region instance.",
+          "verdict": "best",
+          "outcome": "The deployment remains limited to the known pilot scope.",
+          "explain": "The failure may reveal a permission or regional constraint that affects later accounts.",
+          "next": "scope-decision"
+        }
+      ]
+    },
+    "scope-decision": {
+      "prompt": "The failed instance lacks an approved target role permission. After the role is corrected, what is the sound rollout decision?",
+      "choices": [
+        {
+          "label": "Retry the pilot, verify all required Regions, then expand by a reviewed cohort.",
+          "verdict": "best",
+          "outcome": "Expansion follows verified baseline coverage and a recorded change.",
+          "explain": "Small cohorts make failures visible before they affect the whole organization."
+        },
+        {
+          "label": "Raise concurrency and ignore the failed instance.",
+          "verdict": "avoid",
+          "outcome": "The missing baseline remains while more accounts are exposed to the rollout.",
+          "explain": "Concurrency does not fix a target role permission problem."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - **Treating an SCP as an allow policy.** It only bounds permissions; identity policies and other controls still determine access.
 - **Assuming every new member account inherits deployed resources automatically.** Verify StackSet targets and automatic deployment settings.
 - **Using self-managed and service-managed permissions interchangeably.** Select the model that fits the role and Organizations integration.
 - **Deploying a baseline to every account at once.** Test in a limited organizational unit and review operation status.
 - **Treating successful StackSet operation status as proof that all instances are healthy.** Inspect account and Region results.
 - **Assuming Account Factory replaces access design.** Verify role trust, identity policies, network, logging, and workload ownership separately.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Separate account provisioning, permission guardrails, and resource deployment responsibilities.
 - Explain why an SCP does not grant permissions to a role.
 - Select service-managed StackSets permissions when organization-integrated deployment is required.
 - Use automatic deployment and operation preferences deliberately for organization-wide rollout.
 - Verify target stack instances and failures after a multi-account operation.
+:::
 
 ## Summary
 

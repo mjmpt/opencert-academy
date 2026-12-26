@@ -1,14 +1,55 @@
 ---
-exam: aws-devops-pro
-lang: ja
 id: awsdop-l-021
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-3-3
+lang: ja
 title: RTO と RPO を復旧設計に落とし込む
 summary: RTO と RPO を復旧設計に落とし込みます。ビジネス要件を指標、キャパシティ、運用管理に適用します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/wellarchitected/2024-06-27/framework/rel-13.html
+  title: REL 13. How do you plan for disaster recovery (DR)?
+  checked: '2026-12-13'
+  expect:
+  - RTO and RPO are your objectives
+  - Automate recovery
+- url: https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-database-disaster-recovery/defining.html
+  title: Defining your disaster recovery strategy
+  checked: '2026-12-13'
+  expect:
+  - Pilot light
+  - Warm standby
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/managing-backup-restore.html
+  title: Backing up and restoring your Amazon RDS DB instance
+  checked: '2026-12-13'
+  expect:
+  - restore your database to any second within your backup retention period
+  - Amazon RDS creates a new instance
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html
+  title: Replicating objects within and across Regions
+  checked: '2026-12-13'
+  expect:
+  - doesn't replicate any objects that existed in the bucket before you set up replication
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain3.html
+  title: 'Content Domain 3: Resilient Cloud Solutions (AWS Certification)'
+  checked: '2026-12-13'
+  expect:
+  - Implement automated recovery processes to meet RTO and RPO requirements.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 給与計算サービスのプロバイダーは、リージョン障害の後にサービスを復旧する必要があります。財務部門は短時間のトランザクション損失を許容しますが、給与計算処理は定められた時間内に再開しなければなりません。プラットフォームチームはバックアップを保有していますが、代替リージョンがどちらの目標も満たせることを示した人はいません。
+:::
 
 ## 知っておくべきこと
 
@@ -57,19 +98,23 @@ RTO を測定可能な手順に分解します。障害の宣言、判断、プ�
 
 顧客への影響を抑えながら、実際の依存関係を明らかにするテスト範囲を選びます。机上演習では判断の責任者と連絡経路を確認でき、非本番環境への復元ではアクセス、暗号化、手順を検証できます。フェイルオーバー演習ではルーティングとアプリケーションの動作をテストできますが、ロールバック計画と演習を中止する明確な時点が必要です。失敗した手順は、担当者と再テスト日を定めた是正作業として記録します。テストに合格しても、その証拠が裏付けるのはテストした構成と範囲に限られます。アーキテクチャや権限に大きな変更があった後は、証拠がまだ有効か判断します。
 
-## よくある落とし穴
+:::predict 代替リージョンには最新のアプリケーション成果物がありますが、直近の復元演習は74分かかり、業務復旧目標は45分です。変更確認では何を結論しますか？
+現行設計は必要RTOを実証できていません。測定した74分を不足として扱い、復元/検証手順のどこに時間がかかるか特定します。範囲を絞った改善をテストし、インシデント宣言から利用可能なサービスまで測定します。バックアップやウォーム環境が存在するだけで準拠と主張しません。
+:::
 
+:::warning よくある落とし穴
 - RTO と RPO を同じ指標として扱う。
 - 実際のワークフロー所要時間を測定せず、復旧方式の名称だけで選ぶ。
 - 非同期レプリカに最新の書き込みが含まれていると思い込む。
 - 復旧リージョンの ID、キー、クォータ、デプロイ成果物を忘れる。
 - DNS の変更がすべてのクライアントに即座に反映されると思い込む。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - RTO と RPO を区別し、ビジネス影響から両方を導き出す。
 - バックアップと復元、パイロットライト、ウォームスタンバイ、アクティブアクティブを比較する。
 - リージョン復旧計画におけるデータレプリケーションとルーティングの制約を特定する。
+:::
 
 ## まとめ
 

@@ -1,14 +1,46 @@
 ---
-exam: aws-devops-pro
-lang: ko
 id: awsdop-l-014
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-2-2
+lang: ko
 title: Organizations와 StackSets로 계정 기준선을 배포합니다
 summary: 계정 거버넌스와 통제된 StackSet 배포를 결합해 AWS 조직 전반에 일관된 제어를 적용합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html
+  title: StackSets concepts (AWS CloudFormation)
+  checked: '2026-12-13'
+  expect:
+  - service-managed permissions
+  - automatic deployments to accounts
+  - operation preferences
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+  title: Service control policies (AWS Organizations)
+  checked: '2026-12-13'
+  expect:
+  - SCPs do not grant permissions
+  - maximum available permissions
+- url: https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html
+  title: What is AWS Control Tower (AWS Control Tower)
+  checked: '2026-12-13'
+  expect:
+  - set up and govern an AWS multi-account environment
+  - Account Factory
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 전국 물류 회사가 여러 리전에 개발, 스테이징, 프로덕션용 AWS 계정을 별도로 운영합니다. 새 계정마다 로깅 버킷 정책, 기준 경보, 승인된 구성 규칙을 적용해야 하며, 중앙 팀은 조직 정책을 위반하는 작업을 제한합니다. 팀은 각 기준선을 수동으로 다시 구축하지 않고 반복 가능한 온보딩과 안전한 배포 제어를 구현해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -54,34 +86,83 @@ StackSet 작업 기본 설정은 스택 작업을 동시에 수행할 수 있는
 간략한 배포 기록에는 의도한 제어를 다음과 같이 기록할 수 있습니다.
 
 ```text
-Account request approved
-  -> Provision or enroll account in the correct organizational unit
-  -> Confirm organization guardrails and required identity roles
-  -> Deploy baseline StackSet to selected Regions
-  -> Review every target stack instance and its status
-  -> Confirm audit evidence before workload handoff
+계정 요청 승인
+  -> 올바른 조직 단위에 계정을 프로비저닝하거나 등록
+  -> 조직 가드레일과 필요한 자격 증명 역할 확인
+  -> 선택한 리전에 기준 StackSet 배포
+  -> 모든 대상 스택 인스턴스와 상태 검토
+  -> 워크로드 인계 전에 감사 증거 확인
 ```
 
 이는 단일 AWS 명령이 아니라 일련의 확인 절차입니다. 정확한 API와 콘솔 경로는 Control Tower가 계정 발급을 담당하는지, 별도의 Organizations 프로세스가 담당하는지에 따라 달라집니다. 운영자가 관리되지 않는 경로로 계정을 프로비저닝하지 않도록 담당 주체를 기록하세요. 변경 기록에는 StackSet 템플릿 리비전, 작업 식별자, 대상 목록, 예외 및 완료 결과를 보관하세요.
 
 새 계정에 기준선이 적용되지 않으면 먼저 조직 내 배치, StackSet 대상 구성, 권한 모델 및 작업 이력을 확인합니다. 해당 조직 단위에 자동 배포가 적용되는지, 관련 리전이 선택되었는지 확인합니다. 스택 인스턴스가 실패했다면 재시도하기 전에 이벤트와 권한을 진단합니다. 계정 생성에 성공했다고 해서 모든 StackSet 리소스가 성공적으로 배포되었다고 가정하지 마세요.
 
-## 흔한 문제
+:::predict StackSet 기준 구성이 세 리전의 새 프로덕션 OU를 대상으로 하며, 첫 파일럿 작업에서 두 리전은 성공하고 한 리전은 실패합니다. 팀은 롤아웃을 확장해야 할까요?
+확장을 멈추고 실패한 계정 및 리전 인스턴스를 조사합니다. 작업 상태, 대상 역할 액세스, 리전별 서비스 제약, 템플릿 입력을 확인합니다. 원인을 수정하는 동안 파일럿 범위와 승인된 정책은 그대로 유지한 다음 재시도하고 필요한 모든 계정과 리전에서 기준 구성을 검증합니다. 대부분이 성공했다고 롤아웃이 완료되었거나 실패한 그룹을 건너뛰어도 안전하다는 뜻은 아닙니다.
+:::
+```oca-lab
+{
+  "id": "awsdop-014-stackset-branch",
+  "type": "branch",
+  "title": "리전별 기준 구성 롤아웃 제어",
+  "start": "pilot-result",
+  "nodes": {
+    "pilot-result": {
+      "prompt": "파일럿 StackSet 작업이 두 리전에서는 성공하고 한 계정의 세 번째 리전에서는 실패합니다. 운영자는 다음에 무엇을 해야 할까요?",
+      "choices": [
+        {
+          "label": "대부분 인스턴스가 성공했으므로 모든 프로덕션 계정을 추가합니다.",
+          "verdict": "avoid",
+          "outcome": "같은 미해결 장애가 프로덕션 OU 전체로 번질 수 있습니다.",
+          "explain": "일부 성공은 전체 대상 범위가 준비되었다는 증거가 아닙니다."
+        },
+        {
+          "label": "롤아웃을 보류하고 실패한 계정과 리전 인스턴스를 조사합니다.",
+          "verdict": "best",
+          "outcome": "배포를 알려진 파일럿 범위로 제한합니다.",
+          "explain": "실패에서 이후 계정에도 영향을 주는 권한 또는 리전 제약이 드러날 수 있습니다.",
+          "next": "scope-decision"
+        }
+      ]
+    },
+    "scope-decision": {
+      "prompt": "실패한 인스턴스에 승인된 대상 역할 권한이 없습니다. 역할을 수정한 뒤 적절한 롤아웃 결정은 무엇인가요?",
+      "choices": [
+        {
+          "label": "파일럿을 다시 실행하고 필요한 모든 리전을 검증한 다음 검토된 그룹 단위로 확장합니다.",
+          "verdict": "best",
+          "outcome": "기준 구성 범위가 검증되고 변경이 기록된 후 확장합니다.",
+          "explain": "작은 그룹으로 진행하면 장애가 조직 전체에 영향을 미치기 전에 발견할 수 있습니다."
+        },
+        {
+          "label": "동시 실행 수를 늘리고 실패한 인스턴스는 무시합니다.",
+          "verdict": "avoid",
+          "outcome": "기준 구성 누락이 해결되지 않은 채 더 많은 계정이 롤아웃에 노출됩니다.",
+          "explain": "동시 실행 수를 늘려도 대상 역할 권한 문제는 해결되지 않습니다."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 흔한 문제
 - **SCP를 허용 정책으로 취급합니다.** SCP는 권한 범위만 제한하며, 액세스는 여전히 자격 증명 정책과 다른 제어에 따라 결정됩니다.
 - **모든 새 멤버 계정에 배포된 리소스가 자동으로 상속된다고 가정합니다.** StackSet 대상 및 자동 배포 설정을 확인하세요.
 - **자체 관리형 권한과 서비스 관리형 권한을 서로 바꿔 쓸 수 있다고 생각합니다.** 역할 및 Organizations 통합에 적합한 모델을 선택하세요.
 - **모든 계정에 한 번에 기준선을 배포합니다.** 제한된 조직 단위에서 테스트하고 작업 상태를 검토하세요.
 - **StackSet 작업 상태가 성공이면 모든 인스턴스가 정상이라고 간주합니다.** 계정 및 리전별 결과를 확인하세요.
 - **Account Factory가 액세스 설계를 대체한다고 가정합니다.** 역할 신뢰, 자격 증명 정책, 네트워크, 로깅 및 워크로드 소유권을 별도로 확인하세요.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 계정 프로비저닝, 권한 보호 장치 및 리소스 배포의 책임을 구분합니다.
 - SCP가 역할에 권한을 부여하지 않는 이유를 설명합니다.
 - 조직 통합 배포가 필요한 경우 서비스 관리형 StackSets 권한을 선택합니다.
 - 조직 전체 배포를 위해 자동 배포와 작업 기본 설정을 신중하게 사용합니다.
 - 다중 계정 작업 후 대상 스택 인스턴스와 실패 항목을 확인합니다.
+:::
 
 ## 요약
 

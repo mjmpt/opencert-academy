@@ -1,14 +1,46 @@
 ---
-exam: aws-devops-pro
-lang: zh-hans
 id: awsdop-l-014
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-2-2
+lang: zh-hans
 title: 使用 Organizations 和 StackSets 推出账户基线
 summary: 将账户治理与受控的 StackSet 部署相结合，以便在 AWS 组织中配置一致的控制措施。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html
+  title: StackSets concepts (AWS CloudFormation)
+  checked: '2026-12-13'
+  expect:
+  - service-managed permissions
+  - automatic deployments to accounts
+  - operation preferences
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+  title: Service control policies (AWS Organizations)
+  checked: '2026-12-13'
+  expect:
+  - SCPs do not grant permissions
+  - maximum available permissions
+- url: https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html
+  title: What is AWS Control Tower (AWS Control Tower)
+  checked: '2026-12-13'
+  expect:
+  - set up and govern an AWS multi-account environment
+  - Account Factory
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家全国性物流公司在多个区域中为开发、暂存和生产环境分别设置了 AWS 账户。每个新账户都必须获得日志记录存储桶策略、基线警报和已批准的配置规则，同时由中央团队限制违反组织策略的操作。团队需要可重复的账户接入流程和安全的推出控制，无需手动重建每个基线。
+:::
 
 ## 需要了解的内容
 
@@ -54,34 +86,83 @@ StackSet 操作首选项控制推出行为，包括可并发执行堆栈操作�
 简化的推出记录可以记录预期的控制措施：
 
 ```text
-Account request approved
-  -> Provision or enroll account in the correct organizational unit
-  -> Confirm organization guardrails and required identity roles
-  -> Deploy baseline StackSet to selected Regions
-  -> Review every target stack instance and its status
-  -> Confirm audit evidence before workload handoff
+账户申请已批准
+  -> 在正确的组织单位中配置或纳管账户
+  -> 确认组织防护措施和所需身份角色
+  -> 将基线 StackSet 部署到选定区域
+  -> 审查每个目标堆栈实例及其状态
+  -> 在工作负载交接前确认审计证据
 ```
 
 这是一系列检查，并非单个 AWS 命令。具体 API 和控制台路径取决于由 Control Tower 还是单独的 Organizations 流程负责账户创建。记录这一职责归属，避免操作员通过不受治理的路径配置账户。将 StackSet 模板修订版本、操作标识符、目标列表、例外情况和完成结果记录在变更记录中。
 
 如果新账户未收到基线，请先验证组织位置、StackSet 目标配置、权限模型和操作历史记录。检查自动部署是否适用于该组织单位，以及是否选择了相关区域。如果堆栈实例失败，应先根据其事件和权限进行诊断，然后再重试。不要认为账户创建成功就意味着所有 StackSet 资源均已成功部署。
 
-## 常见陷阱
+:::predict 一个 StackSet 基线面向三个区域中的新生产 OU，首次试点操作在一个区域失败，其他区域成功。团队应扩大发布范围吗？
+暂停扩展并检查失败的账户和区域实例。确认操作状态、目标角色访问权限、区域特定的服务限制和模板输入。修复原因期间，保持试点范围和已批准策略不变，然后重试并验证每个所需账户和区域的基线。多数成功并不能证明发布已完成，也不能证明可以安全跳过失败的批次。
+:::
+```oca-lab
+{
+  "id": "awsdop-014-stackset-branch",
+  "type": "branch",
+  "title": "控制区域基线发布",
+  "start": "pilot-result",
+  "nodes": {
+    "pilot-result": {
+      "prompt": "试点 StackSet 操作在两个区域成功，在第三个区域对一个账户失败。操作员下一步应做什么？",
+      "choices": [
+        {
+          "label": "因为大多数实例成功，所以添加所有生产账户。",
+          "verdict": "avoid",
+          "outcome": "同一未解决故障可能扩散到整个生产 OU。",
+          "explain": "部分成功并不能证明完整目标范围已就绪。"
+        },
+        {
+          "label": "暂停发布并检查失败的账户和区域实例。",
+          "verdict": "best",
+          "outcome": "部署仍限制在已知的试点范围内。",
+          "explain": "该故障可能揭示会影响后续账户的权限或区域限制。",
+          "next": "scope-decision"
+        }
+      ]
+    },
+    "scope-decision": {
+      "prompt": "失败实例缺少已批准的目标角色权限。修正角色后，合理的发布决策是什么？",
+      "choices": [
+        {
+          "label": "重试试点，验证所有必需区域，然后按经过审查的批次扩展。",
+          "verdict": "best",
+          "outcome": "只有在基线覆盖经过验证并记录变更后才扩展。",
+          "explain": "小批次能在故障影响整个组织之前使其显现。"
+        },
+        {
+          "label": "提高并发度并忽略失败实例。",
+          "verdict": "avoid",
+          "outcome": "缺失的基线仍未解决，同时更多账户暴露于发布变更。",
+          "explain": "并发度无法修复目标角色权限问题。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常见陷阱
 - **将 SCP 当作允许策略。** 它只限定权限；身份策略和其他控制仍决定访问权限。
 - **假设每个新成员账户都会自动继承已部署的资源。** 请验证 StackSet 目标和自动部署设置。
 - **混用自我管理权限和服务托管权限。** 选择符合角色设计和 Organizations 集成要求的模型。
 - **一次性向所有账户部署基线。** 先在有限的组织单位中测试并检查操作状态。
 - **将 StackSet 操作状态成功视为所有实例均正常的证明。** 请检查账户和区域的结果。
 - **假设 Account Factory 会取代访问设计。** 请分别验证角色信任、身份策略、网络、日志记录和工作负载所有权。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分账户配置、权限防护和资源部署的职责。
 - 说明 SCP 为什么不会向角色授予权限。
 - 在需要与组织集成部署时，选择 StackSets 服务托管权限。
 - 有意使用自动部署和操作首选项进行组织范围的推出。
 - 在多账户操作后验证目标堆栈实例和失败项。
+:::
 
 ## 总结
 

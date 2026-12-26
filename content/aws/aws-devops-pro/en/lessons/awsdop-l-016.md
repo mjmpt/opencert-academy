@@ -40,9 +40,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company runs a dispatch service on EC2 in three AWS Regions. After a security update, a team discovers that some servers run an old monitoring agent and others missed a configuration change. The existing automation sends one command to every instance at once, has no durable compliance view, and gives operators no clear way to stop after a regional canary fails. The operations lead needs a controlled automation design that can scale without turning a routine correction into a fleet outage.
+:::
 
 ## What you need to know
 
@@ -90,22 +90,26 @@ For a broader rollout, the team uses separate execution roles for development an
 
 A useful test plan covers duplicate events, an offline node, a malformed parameter, a node with insufficient disk, a failed canary alarm, and a partial Region outage. In each case, the expected behavior is explicit: do not expand after a failed gate, do not claim fleet completion while targets remain unresolved, and do not silently repeat a non-idempotent step. This makes the automation predictable under the conditions that matter most.
 
-## Common pitfalls
+:::predict A Systems Manager command has started across three Regions, but the first cohort reports a spike in application errors after the configuration change. Should the orchestration continue to the remaining fleet?
+Stop or pause the rollout at the configured control point and preserve the command and target status for review. Compare failures by Region and instance cohort, check the change against the approved configuration, and verify service health before deciding whether to roll back or correct the change. Resume only after a limited cohort demonstrates the intended state without the error increase. A command reaching many nodes is not proof that the resulting service state is healthy.
+:::
 
+:::warning Common pitfalls
 - **Sending a fleet-wide command from a single trigger.** Add target validation, staged cohorts, bounded concurrency, and a stop condition.
 - **Treating an AWS API success as business success.** Verify service-level health after the infrastructure action.
 - **Ignoring duplicate or delayed events.** Make event-driven steps idempotent and record execution identifiers.
 - **Using tags without ownership.** Define who maintains target tags and alert on missing or conflicting values.
 - **Giving a runbook broad administrator access.** Scope the execution role to required actions and resources.
 - **Reporting a partial run as complete.** Reconcile failed and unreachable targets before closing the change.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Design automation with a clear trigger, orchestrator, bounded action, and evidence trail.
 - Use Inventory, State Manager, and Patch Manager as feedback and remediation components.
 - Plan for retries, duplicate events, offline nodes, partial failure, and safe stop conditions.
 - Use separate account and Region permissions for fleet operations.
 - Distinguish technical execution status from compliance and application health.
+:::
 
 ## Summary
 

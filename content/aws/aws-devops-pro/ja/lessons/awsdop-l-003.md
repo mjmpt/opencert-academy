@@ -1,14 +1,45 @@
 ---
-exam: aws-devops-pro
-lang: ja
 id: awsdop-l-003
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-1
+lang: ja
 title: アカウントとリージョン間でリリースを昇格する
 summary: 環境へのデリバリーに向けて、パイプラインのアイデンティティ、アーティファクトへのアクセス、ターゲットアカウントのロールを調整します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain1.html
+  title: 'Content Domain 1: SDLC Automation'
+  checked: '2026-12-13'
+  expect:
+  - Pipeline deployment patterns for single- and multi-account environments
+  - Configuring code, image, and artifact repositories
+- url: https://docs.aws.amazon.com/codepipeline/latest/userguide/pipelines-create-cross-account.html
+  title: Create a pipeline in CodePipeline that uses resources from another AWS account
+  checked: '2026-12-13'
+  expect:
+  - create an AWS Key Management Service (AWS KMS) key to use
+  - must configure your actions so that they can still access artifacts
+- url: https://docs.aws.amazon.com/codepipeline/latest/userguide/actions-create-cross-region.html
+  title: Add a cross-region action in CodePipeline
+  checked: '2026-12-13'
+  expect:
+  - one artifact bucket per Region
+  - CodePipeline handles the copying of artifacts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるソフトウェア会社は、共有ツールアカウントと、開発、ステージング、本番用の別々のアカウントを運用しています。リリースパイプラインは開発環境にはデプロイできますが、本番アクションがパッケージを読み取ろうとすると失敗します。チームはターゲットアカウントに IAM ロールを作成しましたが、アーティファクトの暗号化や信頼関係には対処していません。リリース責任者は、アーティファクトへのアクセスとデプロイ権限を監査可能な状態に保つ、明示的なクロスアカウント経路を必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -47,20 +78,28 @@ summary: 環境へのデリバリーに向けて、パイプラインのアイ�
 
 ポリシー更新によって障害が起きたときは、手早い修正として広範なマネージドポリシーをアタッチしないでください。拒否された API 呼び出しと、それを行ったプリンシパルを特定します。拒否の原因がアイデンティティポリシー、リソースポリシー、アクセス許可境界、組織の制御、キーポリシーのどれかを確認します。必要な権限を限定して記録し、下位環境でテストしたうえで、一時的な診断用権限を削除します。これにより、作業を調整するパイプラインと、デプロイを実行するアプリケーションロールの分離を保てます。最小権限モデルを適切に文書化しておけば、各アカウントの所有者が信頼チェーンの担当箇所を確認できるため、後のインシデント対応を迅速化できます。
 
-## よくある落とし穴
+### アカウント間リリースの引き継ぎ
 
+プラットフォームアカウントがパイプラインと成果物保管先を管理し、ステージングアカウントがデプロイ先を管理します。パイプライン処理は必要なパイプライン IDを信頼するステージング内ロールを引き受けます。成果物は暗号化されているため、チームは実行前に対象ロールの成果物場所へのアクセスとKMS キーのポリシーを確認します。別リージョンの処理では、そのリージョン用バケットがあり、必要成果物をそこへ複製できます。変更記録にはソースリビジョン、成果物、送信先アカウント、リージョン、ロールを記載します。処理失敗時は成果物複製、キーアクセス、ロール引受け、対象サービス権限の境界を個別に調べます。引き継ぎのどこか1箇所が欠けただけで全権限を広げるのを避けられます。
+
+:::predict 証拠: リージョン間デプロイ処理の準備はできていますが、成果物バケットと暗号化キーの権限はパイプラインアカウントにしか設定されていません。対象処理は成果物を確実に利用できますか？
+いいえ。デプロイ前に処理ロールと対象アカウント向けのリージョン別成果物複製、バケットアクセス、KMS キー権限を確認します。
+:::
+
+:::warning よくある落とし穴
 - **ロール引き受けの片側だけを設定する。** 呼び出し元に権限が必要であり、ターゲットロールにも一致する信頼ポリシーが必要です。
 - **KMS アクセスを省いて S3 アクセスだけを許可する。** 暗号化されたオブジェクトには、バケット権限とともに適切なキー権限も必要です。
 - **不要にアカウント全体を信頼する。** 信頼の範囲をパイプラインロールと意図したアクションに限定します。
 - **クロスアカウント設定とクロスリージョン設定を混同する。** アカウントロールとリージョナルアーティファクトストアは別々の問題を解決します。
 - **パイプライン以外の2つのアカウント間でアーティファクトを直接受け渡す。** CodePipeline のアーティファクト制約の範囲内で受け渡しを設計します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - クロスアカウントアクションに必要なロールとポリシーを特定する。
 - S3 バケット権限と KMS キー権限を通じてアーティファクトの読み取りを追跡する。
 - クロスアカウントのロール設定とクロスリージョンのアーティファクトストアを区別する。
 - 信頼、アクション権限、アーティファクトアクセスの失敗を個別に診断する。
+:::
 
 ## まとめ
 

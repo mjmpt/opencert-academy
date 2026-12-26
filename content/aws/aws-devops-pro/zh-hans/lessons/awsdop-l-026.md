@@ -1,14 +1,47 @@
 ---
-exam: aws-devops-pro
-lang: zh-hans
 id: awsdop-l-026
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-4-2
+lang: zh-hans
 title: 检测异常行为并验证遥测证据
 summary: 结合异常检测区间、告警和日志查询，同时检查数据是否支持结论。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain4.html
+  title: DOP-C02 Domain 4 task statements
+  checked: '2026-12-13'
+  expect:
+  - Audit
+  - monitor
+  - and analyze logs and metrics to detect issues.
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Anomaly_Detection.html
+  title: Using CloudWatch anomaly detection
+  checked: '2026-12-13'
+  expect:
+  - continuously analyze metrics of systems and applications
+  - determine normal baselines
+  - expected range of values
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html
+  title: Analyzing log data with CloudWatch Logs Insights
+  checked: '2026-12-13'
+  expect:
+  - purpose-built Logs Insights query language
+  - Logs Insights QL
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家媒体公司发现，每个工作日的下午，图像处理延迟都会缓慢上升。由于该时段的基线本来就较高，固定告警阈值一直没有触发，但支持队列中的延迟却在不断增加。运维工程师需要确定行为何时偏离正常模式，并在通知存储团队之前，通过日志核实受影响的作业类型。
+:::
 
 ## 需要了解的内容
 
@@ -58,21 +91,25 @@ fields @timestamp, jobClass, result, release, durationMs
 
 在关闭事件之前，工程师会确认整个事件期间日志是否持续到达。如果某个日志流出现缺口，团队会检查代理程序状态和日志摄取权限。团队会记录查询、控制面板周期、告警状态变化、受影响的区域和版本标识符。后续任务会为延迟指标添加范围有限的作业类别维度，并指定架构变更负责人。
 
-## 常见误区
+:::predict 工作日下午的延迟指标升至异常带以上，但计划中的活动也使请求量翻倍，错误率没有变化。值班工程师应该呼叫存储团队吗？
+不能仅凭异常信号呼叫。按工作负载类别和发布版本比较延迟，检查队列等待时间和存储信号，并确认活动背景。只有相关证据指向存储问题时才升级；模型标记的是偏差，并非原因或业务影响。
+:::
 
+:::warning 常见误区
 - **将异常检测当作业务规则。** 根据服务目标和版本背景验证指标异常情况。
 - **为了消除重复告警而调高静态阈值。** 检查基线模型或更合适的标准化指标是否适用于该工作负载。
 - **认为告警能说明根本原因。** 使用日志、跟踪记录和审计证据验证可能的原因。
 - **将空查询结果视为没有事件的证明。** 确认日志组、时间范围、架构、账户、区域和访问权限。
 - **脱离分布情况比较平均值。** 如果少数类别也可能造成影响，请检查长尾延迟或特定类别的行为。
 - **忽略缺失的指标数据点。** 在解释数据缺口之前，先验证数据采集和传送是否正常。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分已知的运维阈值和学习得出的预期范围。
 - 将异常检测用作调查信号，而不是故障证明。
 - 在相关时间范围内分析日志字段，以验证遥测假设。
 - 在断定工作负载正常之前，检查数据采集缺口和指标维度。
+:::
 
 ## 总结
 

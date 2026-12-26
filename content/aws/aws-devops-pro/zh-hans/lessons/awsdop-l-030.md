@@ -1,14 +1,45 @@
 ---
-exam: aws-devops-pro
-lang: zh-hans
 id: awsdop-l-030
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-5-1
+lang: zh-hans
 title: 将服务事件与事件响应工作流关联起来
 summary: 将 AWS Health 和审计事件路由到权责明确且有证据记录的响应流程中。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain5.html
+  title: DOP-C02 Domain 5 task statements (AWS)
+  checked: '2026-12-13'
+  expect:
+  - Integrating AWS event sources
+  - event-driven architectures
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/incident-manager.html
+  title: AWS Systems Manager Incident Manager (AWS)
+  checked: '2026-12-13'
+  expect:
+  - will no longer be open to new customers starting November 7, 2025
+  - response plans
+- url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html
+  title: What Is Amazon EventBridge? (AWS)
+  checked: '2026-12-13'
+  expect:
+  - AWS services
+  - zero or more targets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家媒体公司收到通知，称 AWS 服务问题可能影响某个生产环境区域。几乎同时，一个部署角色发出了多个 API 调用，应用程序开始返回错误。响应人员需要区分提供商侧事件与账户内的变更，保留证据，并通知服务负责人，同时避免把每条通知都当作客户已受影响的证明。
+:::
 
 ## 需要了解的内容
 
@@ -61,21 +92,25 @@ AWS Systems Manager Incident Manager 将响应计划、响应人员联络、运�
 | CloudWatch 指标或日志 | 已测量的运营症状 | 症状的完整原因 |
 | 应用程序跟踪 | 请求路径和依赖项耗时 | 提供商范围内的服务运行状况 |
 
-## 常见陷阱
+:::predict AWS Health 报告可能存在区域服务问题，而 CloudTrail 显示部署角色在错误上升前几分钟更改了负载均衡器设置。事件路由应告诉响应人员什么？
+携带两个记录的来源标识符和时间戳进行路由，然后将 Health 事件范围与受影响资源进行比较，并将 API 变更与应用指标和日志关联起来。单条记录都不足以证明根本原因。使用合并后的证据选择范围受控的响应。
+:::
 
+:::warning 常见陷阱
 - **将 Health 通知视为影响已发生的证明。** 将其范围与账户、区域和资源进行匹配。
 - **将 CloudTrail 当作应用程序日志。** 将其与服务指标和应用程序证据关联起来。
 - **每个事件都触发分页通知。** 将事件收集与严重性和升级策略分开。
 - **假设每个账户都能使用某项响应服务。** 检查当前注册资格和服务可用性。
 - **自动回滚最新变更。** 验证证据并保留安全的审批边界。
 - **规范化时丢弃源标识符。** 保留可供调查人员查找原始记录的引用。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分 AWS Health、CloudTrail、应用程序事件和 CloudWatch 信号。
 - 通过 EventBridge 将选定事件路由到通知和处理目标。
 - 构建能够保留证据、负责人信息和确认记录的事件响应工作流。
 - 选择运营设计时考虑服务可用性限制。
+:::
 
 ## 总结
 

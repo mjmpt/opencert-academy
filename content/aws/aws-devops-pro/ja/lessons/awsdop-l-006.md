@@ -1,14 +1,46 @@
 ---
-exam: aws-devops-pro
-lang: ja
 id: awsdop-l-006
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-2
+lang: ja
 title: 負荷や障害が発生してもテストゲートの信頼性を保つ
 summary: 終了ステータス、範囲を限定したスケールテスト、最小権限のAWSテスト統合を使用します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain1.html
+  title: 'Content Domain 1: SDLC Automation'
+  checked: '2026-12-13'
+  expect:
+  - running load/stress tests
+  - measuring application health based on application exit codes
+  - invoking AWS services in a pipeline for testing
+- url: https://docs.aws.amazon.com/codepipeline/latest/userguide/action-reference-CodeBuild.html
+  title: AWS CodeBuild build and test action reference
+  checked: '2026-12-13'
+  expect:
+  - run builds and tests as part of your pipeline
+  - strongly discourage the use of environment variables to store sensitive values
+- url: https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html
+  title: Build specification reference for CodeBuild
+  checked: '2026-12-13'
+  expect:
+  - strongly discourage the storing of sensitive values
+  - secrets-manager
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある物流会社は、複数のAWSアカウントにルーティングサービスをデプロイしています。ユニットテストは成功しますが、下流キューのポリシーが誤っていたため、最初の季節的なトラフィック急増時にサービスが停止します。チームはAWS APIを呼び出すステージングテストと、範囲を限定した負荷テストを追加しますが、最初のバージョンでは広範な権限を持つロールを使用し、シェルパイプラインによってテストプロセスの終了コードが隠されても成功と報告されます。リリース責任者は、適切な動作を測定し、必須チェックに失敗した場合は確実に停止する安全なゲートを必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -72,22 +104,30 @@ AWS統合テストを有効にする前に、アイデンティティと接続�
 | セキュリティスキャン | 定義済みポリシーに照らした検出結果のステータス | バージョン管理されたルールと例外のレビュー |
 | クリーンアップ | 実行後に残ったリソース | 一意の実行タグと範囲を限定した削除 |
 
-## よくある落とし穴
+### 範囲を限定したサービステスト
 
+チームは専用ステージングアカウントで新しいキュー利用側を検証します。テスト計画には固定時間、目標メッセージ頻度、合意済み停止条件を定めます。CodeBuild ロールはテストキューへの公開と実行に必要な指標の読み取りだけ許可されます。スクリプトは観測処理時間/error件数を合格上限と比較し、どちらか超過またはデータ不完全ならゼロ以外終了状態を返します。運用担当者はテストが計画した境界で止まり、次実行前にステージングキューが空になることを確認します。これで判定条件結果を明確にしつつ共有サービスを無制限通信量から守れます。指標欠落時は不在データをサービス正常とみなさず、テストを判定不能として失敗報告します。実行記録には安全に検査を再現するための設定と観測値を含めます。
+
+:::predict 証拠: 共有ステージングアカウントで負荷テストが承認時間帯を超えて通信量を生成し、テストプロセスは状態ゼロで終了しました。パイプラインは判定条件を正常と記録すべきですか？
+いいえ。承認範囲内で停止し、想定負荷とサービス健全性信号を検証します。テストが合格基準を確認できない場合は失敗状態を返します。
+:::
+
+:::warning よくある落とし穴
 - **失敗時の動作をテストせず、ビルドの成功を信頼する。** 管理された失敗アサーションを強制し、パイプラインが昇格を止めることを確認します。
 - **ラッパーでテストの終了コードを隠す。** 診断の後もテストプロセスのステータスを保持して返します。
 - **制御なしに本番環境で負荷テストを実行する。** 管理された接続先、ワークロード、しきい値、停止条件を使用します。
 - **統合テストに管理者ロールを付与する。** ロールの範囲を専用の本番以外のリソースに限定します。
 - **ログでマスキングされるという理由でシークレットを出力する。** シークレット値をコマンド出力に含めず、ログで変換後の値を使わないようにします。
 - **並行実行の間で変更可能なテストリソースを共有する。** 一意の実行IDと分離されたフィクスチャを使用します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - アプリケーションの終了コードが、パイプラインのテスト健全性と昇格にどう影響するかを説明する。
 - 負荷テスト、ストレステスト、ベンチマーク、大規模なアプリケーションテストに適した場所を選ぶ。
 - テストからAWSサービスを呼び出す場合に必要な制御を特定する。
 - プレーンテキストの認証情報と広範な権限を持つビルドロールが不適切なテスト設計である理由を理解する。
 - 実際のサービス健全性の結果と、テスト生成ツールが正常に完了したことを区別する。
+:::
 
 ## まとめ
 

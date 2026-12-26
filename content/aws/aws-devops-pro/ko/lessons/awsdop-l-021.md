@@ -1,14 +1,55 @@
 ---
-exam: aws-devops-pro
-lang: ko
 id: awsdop-l-021
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-3-3
+lang: ko
 title: RTO와 RPO를 복구 설계에 반영
 summary: RTO와 RPO를 복구 설계에 반영합니다. 비즈니스 요구 사항을 지표, 용량 및 운영 제어에 적용합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/wellarchitected/2024-06-27/framework/rel-13.html
+  title: REL 13. How do you plan for disaster recovery (DR)?
+  checked: '2026-12-13'
+  expect:
+  - RTO and RPO are your objectives
+  - Automate recovery
+- url: https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-database-disaster-recovery/defining.html
+  title: Defining your disaster recovery strategy
+  checked: '2026-12-13'
+  expect:
+  - Pilot light
+  - Warm standby
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/managing-backup-restore.html
+  title: Backing up and restoring your Amazon RDS DB instance
+  checked: '2026-12-13'
+  expect:
+  - restore your database to any second within your backup retention period
+  - Amazon RDS creates a new instance
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html
+  title: Replicating objects within and across Regions
+  checked: '2026-12-13'
+  expect:
+  - doesn't replicate any objects that existed in the bucket before you set up replication
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain3.html
+  title: 'Content Domain 3: Resilient Cloud Solutions (AWS Certification)'
+  checked: '2026-12-13'
+  expect:
+  - Implement automated recovery processes to meet RTO and RPO requirements.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 급여 서비스 제공업체는 리전 장애 후 서비스를 복구해야 합니다. 재무팀은 짧은 기간의 트랜잭션 손실을 허용하지만, 정해진 시간 내에 급여 처리가 재개되어야 합니다. 플랫폼 팀은 백업을 보유하고 있지만, 대체 리전이 두 가지 목표 중 어느 하나라도 충족할 수 있음을 입증한 사람은 없습니다.
+:::
 
 ## 알아야 할 내용
 
@@ -57,19 +98,23 @@ RTO를 측정 가능한 단계로 나눕니다. 선언, 결정, 프로비저닝 
 
 고객 영향을 제어하면서 실제 종속성을 드러내는 테스트 범위를 선택합니다. 테이블톱 연습은 의사 결정 책임자와 연락 경로를 검증할 수 있고, 비프로덕션 복원은 액세스, 암호화 및 절차 단계를 검증할 수 있습니다. 장애 조치 연습은 라우팅과 애플리케이션 동작을 테스트할 수 있지만, 롤백 계획과 연습을 중단할 명확한 시점이 필요합니다. 실패한 단계는 담당자와 재테스트 날짜가 있는 시정 작업으로 기록합니다. 테스트 통과는 테스트한 구성과 범위만 뒷받침합니다. 아키텍처 또는 권한이 크게 변경된 후에는 기존 증거가 여전히 유효한지 결정합니다.
 
-## 일반적인 실수
+:::predict 대체 리전에 최신 애플리케이션 아티팩트가 있지만 최근 복원 연습에는 74분이 걸렸고 비즈니스 복구 목표는 45분입니다. 변경 검토에서 어떤 결론을 내려야 할까요?
+현재 설계는 필요한 RTO를 입증하지 못했습니다. 측정된 74분을 격차로 보고 어떤 복원 및 검증 단계에 시간이 걸리는지 파악한 뒤 범위가 정해진 개선을 테스트하고 사고 선언부터 서비스 사용 가능 시점까지 측정합니다. 백업이나 웜 환경이 있다는 이유로 준수를 주장하지 않습니다.
+:::
 
+:::warning 일반적인 실수
 - RTO와 RPO를 서로 바꿔 쓸 수 있는 지표로 취급합니다.
 - 실제 워크플로 시간을 측정하지 않고 복구 패턴 명칭만 선택합니다.
 - 비동기 복제본에 최신 쓰기 데이터가 들어 있다고 가정합니다.
 - 복구 리전의 자격 증명, 키, 할당량 및 배포 아티팩트를 빠뜨립니다.
 - DNS 변경이 모든 클라이언트에 즉시 적용된다고 가정합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - RTO와 RPO를 구분하고 비즈니스 영향을 바탕으로 두 목표를 도출합니다.
 - 백업 및 복원, 파일럿 라이트, 웜 스탠바이 및 액티브-액티브를 비교합니다.
 - 리전 복구 계획에서 데이터 복제 및 라우팅 제약을 식별합니다.
+:::
 
 ## 요약
 

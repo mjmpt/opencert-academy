@@ -1,14 +1,46 @@
 ---
-exam: aws-devops-pro
-lang: ja
 id: awsdop-l-025
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-4-1
+lang: ja
 title: フリート運用向けのカスタムメトリクスを集約する
 summary: 有用なアプリケーションメトリクスを発行し、ディメンションを保持して、選択したシグナルを一元分析用にストリーミングします。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain4.html
+  title: DOP-C02 Domain 4 task statements
+  checked: '2026-12-13'
+  expect:
+  - Configure the collection
+  - aggregation
+  - and storage of logs and metrics.
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Embedded_Metric_Format.html
+  title: Embedding metrics within logs
+  checked: '2026-12-13'
+  expect:
+  - asynchronously in the form of logs written to CloudWatch Logs
+  - automatically extracts the custom metrics
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Metric-Streams.html
+  title: Use metric streams
+  checked: '2026-12-13'
+  expect:
+  - continually stream CloudWatch metrics to a destination of your choice
+  - Amazon Data Firehose
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある全国規模の配送会社は、3つの AWS リージョンと9つのワークロードアカウントでチェックアウト API を運用しています。各チームはログを出力していますが、ファイルをコピーして一度限りのスクリプトを作成しなければ、リージョン間で配送失敗を比較できません。運用チケットでは、共通のメトリクススキーマ、アカウントを考慮したダッシュボード、会社のデータレイクへのフィードが求められています。
+:::
 
 ## 知っておくべきこと
 
@@ -71,21 +103,25 @@ EMF は、アプリケーションがすでに構造化ログを書き込み、�
 
 スキーマを拡張する前に、レビュー担当者は提案されたディメンションを既存のメトリクス系列と比較します。新しいディメンションによって時系列の数が増えることがあります。変更チケットには、各ディメンションの値の範囲が限られている理由と、エクスポートされたデータを下流で保持する期間を記録します。これにより、ログストアで詳細なイベント調査を可能にしながら、中央のダッシュボードを有用に保てます。
 
-## よくある落とし穴
+:::predict 新しいEMFイベントで、リクエストごとに異なるIDをメトリクスのディメンションに指定したところ、ダッシュボードに数千もの時系列が表示されました。何を変更すべきですか？
+リクエストIDをメトリクスのディメンションから外し、構造化ログのフィールドに残します。集計にはサービス、リージョン、処理結果など、値の種類が限られるディメンションを使用します。新しいイベントから意図したメトリクスが抽出されることと、ログで個々のリクエストを追跡できることを確認します。
+:::
 
+:::warning よくある落とし穴
 - **リクエスト識別子をディメンションに入れる。** リクエストごとの詳細はログに保持し、メトリクスでは範囲の限られたカテゴリを使用します。
 - **リージョン間で一貫しない名前を使う。** 共有スキーマを公開し、フリート全体に展開する前にテストします。
 - **非同期の抽出が即時に行われると思い込む。** データポイントの欠落を診断する前に、生イベントを検証し、抽出経路に時間を見込みます。
 - **急増する失敗に平均値を使う。** 運用上の問いに合った合計、率、またはパーセンタイルを確認します。
 - **ダッシュボードがデータ収集も行うと考える。** すべてのソースがオンボーディングされ、データを発行または共有する権限を持つことを確認します。
 - **メトリクスストリームを永続的なイベントアーカイブと見なす。** イベントレベルの履歴が必要な場合は、ログの保存先と保持期間を別途選びます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 必要なシグナルと宛先に応じて、EMF、カスタムメトリクス、メトリクスストリーム、ログサブスクリプションを使い分ける。
 - リクエスト単位のカーディナリティを避けながら、有用な集約を支える範囲の限られたディメンションを選ぶ。
 - 一元化されたビューでアカウントとリージョンのコンテキストを保持する。
 - メトリクス抽出と下流への配信を、別個の運用経路として検証する。
+:::
 
 ## まとめ
 

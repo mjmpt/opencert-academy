@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional logistics company has acquired three business units, each with separate AWS accounts. Engineers currently share long-lived IAM users, and each account has slightly different console permissions. The platform team needs one workforce sign-in pattern with account-specific access that can be reviewed centrally.
+:::
 
 ## What you need to know
 
@@ -83,22 +83,26 @@ When a staff member changes teams, update the directory group and check all rema
 
 During quarterly review, export assignments and compare them to the personnel roster and account owners. Investigate direct user assignments, unused permission sets, and administrator grants that lack a current ticket. Test a reduced permission set in a staging account before removing actions from a widely used role. This makes permission changes predictable and gives application teams a clear path to request access without preserving shared credentials.
 
-## Common pitfalls
+:::predict The deployed artifact digest differs from the approved release record. Can it be promoted?
+Stop promotion and investigate the provenance and digest mismatch against the approved record.
+:::
 
+:::warning Common pitfalls
 - **Treating federation as authorization.** Authentication establishes identity; permission sets and policies still determine allowed actions.
 - **Granting a broad administrator role by default.** Offer task-specific roles and require the least powerful role that meets the ticket.
 - **Assigning users one at a time.** Use managed groups where possible so transfers and departures update access consistently.
 - **Forgetting customer managed policy prerequisites.** Provision matching policies in each target account before assigning the permission set.
 - **Confusing the trust policy with the permissions policy.** Review who may assume a role and what the session may do as separate questions.
 - **Leaving shared IAM users for convenience.** Move humans to federated temporary sessions and track any unavoidable legacy exception.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select federation and IAM Identity Center for centralized workforce access across accounts.
 - Explain how a permission set results in an IAM role in an assigned account.
 - Distinguish identity authentication, role trust, and session permissions.
 - Choose group-based, least-privilege assignments for changing teams.
 - Identify when account-local customer managed policies must be prepared.
+:::
 
 ## Summary
 

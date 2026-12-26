@@ -1,14 +1,47 @@
 ---
-exam: aws-devops-pro
-lang: ja
 id: awsdop-l-018
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-3-1
+lang: ja
 title: リージョン復旧パターンとフェイルオーバーのテスト
 summary: 明確なRTO、RPO、データ準備状況、トラフィック切り替え要件に照らして復旧パターンを選択し、検証します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain3.html
+  title: 'Content Domain 3: Resilient Cloud Solutions'
+  checked: '2026-12-13'
+  expect:
+  - Testing failover of Multi-AZ and multi-Region workloads
+- url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html
+  title: Creating Amazon Route 53 health checks
+  checked: '2026-12-13'
+  expect:
+  - Route 53 routes your traffic from an unhealthy resource to a healthy resource
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html
+  title: Configuring and managing a Multi-AZ deployment for Amazon RDS
+  checked: '2026-12-13'
+  expect:
+  - A Multi-AZ DB cluster deployment has standby DB instances that provide failover support and can also serve read traffic
+- url: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html
+  title: What is an Application Load Balancer?
+  checked: '2026-12-13'
+  expect:
+  - A load balancer serves as the single point of contact for clients
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある金融分析サービスは、1つのAWSリージョンで稼働し、複数の国の顧客にサービスを提供しています。ビジネス影響分析では、リージョン全体の障害が発生しても、コミット済みデータの損失を15分以内に抑え、顧客トラフィックを2時間以内に復旧する必要があるとされています。現在のシステムには別のリージョンにウォームアプリケーションスタックがありますが、データベースの昇格、DNSの動作、セカンダリ環境に十分な容量があるかどうかは、誰もテストしていません。アーキテクチャチームは、復旧モデルを検証する方法を決め、高可用性と災害復旧を混同しないようにする必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -53,22 +86,26 @@ DNSを切り替えても、すべてのクライアントの接続が即座に�
 
 チームはフェイルバックも別途テストします。フェイルバックでは、新しいデータの逆方向へのコピー、書き込みノードの役割変更、トラフィックのドレイン、エラーの監視が必要になる場合があります。プライマリリージョンが再び到達可能になっただけで自動的に切り戻すべきではありません。復旧責任者が、元の環境が安全で、本番運用を再開するのに十分な最新状態かどうかを判断します。
 
-## よくある落とし穴
+:::predict セカンダリリージョンにウォームアプリケーションスタックがありますが、直近の復元演習は3時間かかり、復元データは定めた15分以内より古いものでした。現行設計は業務目標内ですか？
+いいえ。観測した復旧時間はサービス復元目標の2時間と最大データ損失間隔の両方を超えます。不足がバックアップ頻度、レプリケーション遅延、容量起動、依存先、運用手順書のどこから生じるか特定します。復旧方式または運用手順を更新し、確定データの経過時間と顧客から見えるサービス復元を測る時間付き演習を再実施します。DNS設定だけでは準備不足のアプリケーションや古いデータをどちらの目標にも適合させられません。
+:::
 
+:::warning よくある落とし穴
 - **RTOとRPOをラベルとしてしか使わない。** 演習で、エンドツーエンドの復旧時間と実際のデータの古さを測定します。
 - **ウォームスタンバイなら定義上、目標を満たすと思い込む。** 容量、データの鮮度、昇格手順を検証します。
 - **データサービスの準備が整う前にDNSを切り替える。** ルーティング変更の前に、データベースとアプリケーションの準備完了を判定する段階を設けます。
 - **フェイルオーバー時にプライマリリージョンのリソースに依存する。** セカンダリに必要なアーティファクト、シークレット、運用上の依存関係を複製します。
 - **リゾルバーと接続のキャッシュを忘れる。** DNSが即座に収束すると仮定せず、クライアントから見たトラフィック移動を測定します。
 - **プライマリが復旧したら自動的にフェイルバックする。** データを調整し、制御された復帰手順を承認します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - RTOとRPOを、測定可能な復旧要件として解釈する。
 - バックアップと復元、パイロットライト、ウォームスタンバイ、アクティブアクティブのパターンを比較する。
 - 障害時にセカンダリリージョンを使用不能にする可能性のある依存関係を特定する。
 - トラフィックのフェイルオーバーより前に、ヘルス検証とデータ準備を行う。
 - フェイルバックと復旧テストを、運用計画の明示的な要素として扱う。
+:::
 
 ## まとめ
 

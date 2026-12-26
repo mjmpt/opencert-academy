@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional insurance company releases a claims API from a shared repository. Developers currently build from laptops and copy packages into separate test and production accounts. A production patch once bypassed review, and the team cannot tell which source revision created the running package. The platform lead needs a pipeline that makes source revision, build output, and environment promotion traceable.
+:::
 
 ## What you need to know
 
@@ -70,20 +70,28 @@ The pipeline owner should also distinguish a pipeline execution from a release a
 
 For a change to pipeline definition, review permissions and trigger scope alongside the YAML or JSON structure. A change that adds a production action has operational consequences even if application code is untouched. Use change review for pipeline configuration, and test a new path in a lower-risk environment. Record who owns the pipeline, which branch it trusts, what artifact it promotes, and the rollback procedure. This documentation helps another operator respond during an incident without guessing how a release was assembled.
 
-## Common pitfalls
+### A controlled promotion record
 
+The claims API team receives revision `8f31c2a` after review. Its pull request checks pass, so the release pipeline builds one package and records the commit and build identifier. The test action deploys that package to staging and runs a contract check against the claims API. The production stage consumes the same artifact rather than rebuilding from the branch. Before approval, the reviewer checks the target account, change window, test result, and deployment role. If the deployment fails its health check, the operator can identify the exact artifact and return to the last approved release. The evidence connects source, build, test, and promotion without relying on a moving branch name.
+
+:::predict Evidence: A pull request changes the build definition and widens a production deployment action. The source revision is reviewed, but the pipeline configuration has not been exercised in a lower environment. Should the release proceed directly to production?
+No. Run the changed pipeline path against a lower-risk target, inspect its action permissions and trigger scope, and promote only after the tested artifact and revision are recorded.
+:::
+
+:::warning Common pitfalls
 - **Building separately in each account.** The outputs can differ. Build once, then promote the identified artifact where feasible.
 - **Treating a branch name as an immutable release identity.** Branches move. Record the source revision and build identifier.
 - **Giving the pipeline broad administrator permissions.** Scope service roles to actions, artifacts, and target resources that the pipeline requires.
 - **Adding a manual approval without useful context.** Present the change, target, validation, and revision so approval is informed.
 - **Assuming successful actions guarantee service health.** Define meaningful tests and post-deployment checks for the application.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace the source revision through source, build, and deployment actions.
 - Choose stage boundaries that match environment and access requirements.
 - Distinguish pipeline structure from trigger and release-safety configuration.
 - Identify the role and artifact permissions needed for each action.
+:::
 
 ## Summary
 

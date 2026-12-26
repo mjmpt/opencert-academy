@@ -1,14 +1,42 @@
 ---
-exam: aws-devops-pro
-lang: zh-hans
 id: awsdop-l-007
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-3
+lang: zh-hans
 title: 创建并管理发布制品
 summary: 一次构建，记录来源信息，控制访问权限，并保留可部署的输出以便恢复。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain1.html
+  title: 'DOP-C02 Domain 1: SDLC Automation'
+  checked: '2026-12-13'
+  expect:
+  - Build and manage artifacts
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html
+  title: Retaining multiple versions of objects with S3 Versioning
+  checked: '2026-12-13'
+  expect:
+  - preserve, retrieve, and restore every version
+- url: https://docs.aws.amazon.com/codepipeline/latest/userguide/tutorials-simple-s3.html
+  title: 'Tutorial: Create a simple pipeline (S3 bucket)'
+  checked: '2026-12-13'
+  expect:
+  - an S3 artifact bucket provided by the customer
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域性健康数据分析公司发布了一个已签名的命令行采集器，供其 EC2 实例集群使用。最近一次流水线重新构建生成的程序包与审核批准的程序包不同，运维人员也无法确定生产环境实际使用的是哪一份副本。发布团队需要一条可追溯的制品路径、受限的访问权限，以及支持回滚的保留策略，同时不能把对象存储当成构建系统。
+:::
 
 ## 你需要了解的内容
 
@@ -66,22 +94,76 @@ test_evidence: pipeline execution 71...
 
 撤回发布时，应停止新的部署，确定正在运行其不可变标识的实例集群，并选择已知良好且仍保留的制品。保留事件记录，在调查和保留规则允许之前不要删除可疑输出。如果程序包存在安全缺陷，阻止其今后使用和保留证据是两项独立任务。仅更新可变标签可能不会影响已经运行的工作负载或固定到摘要的部署。
 
-## 常见误区
+:::predict 证据：部署工单写了发布标签，但构件存储中同一键下有更新的对象版本。审批人员应使用哪条记录来识别经过测试的软件包？
+使用记录的不可变构件标识和构建来源信息，包括对象版本或摘要（如有）。确认保留的软件包就是流水线验证过的那个。
+:::
 
+```oca-lab
+{
+  "id": "awsdop-007-branch",
+  "type": "branch",
+  "title": "选择下一项发布控制",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "发布记录写了构件键，但存储桶中存在多个对象版本。审批人员应验证什么？",
+      "choices": [
+        {
+          "label": "不检查构建证据，直接使用最新对象版本。",
+          "verdict": "avoid",
+          "outcome": "选中的软件包可能不是经过测试的输出。",
+          "explain": "最新并不能证明来源。"
+        },
+        {
+          "label": "将记录的对象版本或摘要与经过测试的构建进行匹配。",
+          "verdict": "best",
+          "outcome": "已批准的构件得到精确标识。",
+          "explain": "单个键可能指向不断变化的内容。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "经过测试的构件已被标识，但其保留期在回滚窗口结束前就会到期。负责人应更改什么？",
+      "choices": [
+        {
+          "label": "调整保留期，并确认构件在整个回滚期间都可用。",
+          "verdict": "best",
+          "outcome": "需要时可以使用经过测试的软件包进行恢复。",
+          "explain": "保留期必须覆盖运维支持需求。"
+        },
+        {
+          "label": "保持到期时间不变，并计划稍后重新构建旧修订版。",
+          "verdict": "avoid",
+          "outcome": "重新构建的输出可能不是同一个构件。",
+          "explain": "回滚依赖精确构件时，应保留经过测试的确切输出。"
+        }
+      ]
+    }
+  }
+}
+```
+
+### 发布构件记录
+
+构建从提交 `c41a772` 生成部署包。流水线将该软件包存储在构件存储桶中，并将构建标识符和对象版本与测试结果一同记录。预发布和生产操作都使用同一个对象。构件存储桶已启用版本控制，访问权限仅授予流水线和经授权的部署角色。清理前，负责人根据回滚策略检查保留期限，并确认发布对象仍然可用。如果操作员需要恢复先前的版本，记录会指出确切对象版本，而不是要求其从可变文件名推断。这条链路使构件既能作为部署输入，也能证明测试过的内容。不同环境的配置可以变化，但晋级过程中的软件包标识保持稳定。
+
+:::warning 常见误区
 - **为生产环境重新构建。** 推进已测试的输出，并保留其构建标识。
 - **把校验和当作签名。** 保护预期摘要，并确认其生成者的身份。
 - **认为版本控制能使数据不可变。** 审核删除权限和保留控制措施。
 - **使用 `latest` 作为发布证据。** 部署不可变版本或摘要。
 - **向运行时身份授予存储库写入权限。** 分离发布者角色和使用者角色。
 - **在回滚窗口结束前过期非当前版本。** 根据恢复要求测试生命周期规则。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 将制品类型与适合其使用者的存储库或构建服务相匹配。
 - 说明流水线制品与源输入的区别，以及存储桶所有权为何重要。
 - 选择能够分离制品发布和使用权限的身份权限。
 - 认识到版本控制有助于恢复，但本身不会强制建立可信来源或永久保留。
 - 将生命周期策略与回滚、审计和存储要求联系起来。
+:::
 
 ## 总结
 

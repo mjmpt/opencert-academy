@@ -1,14 +1,51 @@
 ---
-exam: aws-devops-pro
-lang: ko
 id: awsdop-l-039
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-6-3
+lang: ko
 title: 계정 간 보안 모니터링
 summary: 계정 간 보안 모니터링. 감사 범위, 탐지 결과, 조사 워크플로를 다룹니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain6.html
+  title: 'Content Domain 6: Security and Compliance'
+  checked: '2026-12-13'
+  expect:
+  - Implement security monitoring and auditing solutions
+  - Configuring alerting based on unexpected or anomalous security events
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.html
+  title: CloudTrail concepts
+  checked: '2026-12-13'
+  expect:
+  - same Amazon S3 bucket, CloudWatch Logs, and Amazon EventBridge
+  - uniform event logging strategy for your organization
+- url: https://docs.aws.amazon.com/config/latest/developerguide/config-concepts.html
+  title: AWS Config terminology and concepts
+  checked: '2026-12-13'
+  expect:
+  - An aggregator collects AWS Config configuration and compliance data
+  - Aggregators provide a read-only view
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-enabling.html
+  title: Enabling log file integrity validation for CloudTrail
+  checked: '2026-12-13'
+  expect:
+  - starts delivering digest files
+  - CloudTrail starts delivering digest files
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 의료 소프트웨어 회사가 AWS 계정 4개에서 30개로 성장했습니다. 감사 중 대응 담당자는 각 계정에서 API 활동을 서로 다르게 보존해 왔으며, 프로덕션 리전 하나에는 중앙에서 검토하는 추적 기록이 없다는 사실을 발견합니다. 보안 책임자는 계정 변경 사항을 포괄하는 증거와 탐지에서 조사로 이어지는 실용적인 경로가 필요합니다. 이 단원에서는 명확한 소유권, 범위 확인, 대응 증거를 갖춘 모니터링 설계를 만듭니다.
+:::
 
 ## 알아야 할 내용
 
@@ -78,20 +115,69 @@ GuardDuty는 지원되는 위협과 비정상 활동을 식별하고, 영향을 
 | GuardDuty | 지원되는 신호에서 생성된 보안 탐지 결과 | 의심스러운 활동의 조사 우선순위 지정 |
 | EventBridge | 조건에 일치하는 서비스 이벤트 | 탐지 결과를 사례 또는 알림 대상으로 전달 |
 
-## 흔한 문제
+:::predict Trail 증거는 등록된 계정 30개 중 29개를 포함하고 프로덕션 리전 하나를 놓쳤습니다. 커버리지가 완전한가요?
+아니요. 누락된 계정과 리전의 구성 및 전달을 검증하고 무해한 테스트 이벤트를 보존합니다.
+:::
+```oca-lab
+{
+  "id": "awsdop-39-branch-01",
+  "type": "branch",
+  "title": "CloudTrail 커버리지 확인",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "예상 Trail 커버리지는 계정 30개와 모든 프로덕션 리전이지만 전달 증거는 29개 계정만 포함합니다. 다음에 무엇을 해야 할까요?",
+      "choices": [
+        {
+          "label": "누락된 계정과 리전을 찾아 전달을 검증하고 무해한 커버리지 확인을 실행합니다.",
+          "verdict": "best",
+          "outcome": "공백을 테스트 가능한 작업 항목으로 전환합니다.",
+          "explain": "관측된 전달을 인벤토리와 비교하고 누락된 경로를 검증합니다.",
+          "next": "second"
+        },
+        {
+          "label": "대부분 계정에서 전달되므로 Trail을 완료로 표시합니다.",
+          "verdict": "avoid",
+          "outcome": "검증되지 않은 계정의 증거는 여전히 불완전합니다.",
+          "explain": "필요한 모든 계정과 리전에 증거가 있어야 합니다."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "누락된 리전에서 읽기 전용 관리 이벤트를 생성했습니다. 예상한 Trail이 이를 전달했음을 무엇으로 입증할 수 있을까요?",
+      "choices": [
+        {
+          "label": "설정된 대상에서 일치하는 이벤트 ID, 계정, 리전을 찾습니다.",
+          "verdict": "best",
+          "outcome": "팀이 이전에 누락된 전달 경로를 검증합니다.",
+          "explain": "이벤트 ID를 통해 통제된 작업과 필요한 대상의 기록을 연결할 수 있습니다."
+        },
+        {
+          "label": "같은 계정의 다른 리전에서 성공적으로 전달된 기록을 사용합니다.",
+          "verdict": "avoid",
+          "outcome": "리전 커버리지 공백이 계속 열려 있습니다.",
+          "explain": "다른 리전의 증거로는 특정 테스트 이벤트가 스토리지에 도달했음을 입증할 수 없습니다."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 흔한 문제
 - 전송할 수 없는 추적을 완전한 범위로 취급합니다. 상태와 대상 권한을 확인합니다.
 - 다중 리전 추적에 모든 선택적 리전이 자동으로 포함된다고 가정합니다. 계정의 리전 활성화 상태를 확인합니다.
 - Config 애그리게이션을 사용해 규칙을 배포하거나 소스 리소스를 변경할 수 있다고 간주합니다. 제어 기능은 별도로 배포합니다.
 - 다운스트림 EventBridge 소비자를 확인하지 않고 탐지 결과 유형을 억제합니다. 억제로 인해 전달이 중단될 수 있습니다.
 - 다이제스트 전송을 파일 검증의 증거로 취급합니다. 검증 절차를 실행하고 결과를 보존합니다.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - API 활동에는 CloudTrail, 기록된 리소스 상태에는 Config, 지원되는 위협 탐지 결과에는 GuardDuty를 선택합니다.
 - 계정, 리전, 이벤트 선택기, 대상을 명시적으로 확인해 조직 전체 수집을 설계합니다.
 - EventBridge로 탐지 결과를 전달하고 대응 담당자가 조사하는 데 필요한 식별자를 보존합니다.
 - 탐지 결과를 API 이벤트 및 구성 기록과 상호 연관시키고 원격 측정 누락을 문서화합니다.
+:::
 
 ## 요약
 

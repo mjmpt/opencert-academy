@@ -1,14 +1,49 @@
 ---
-exam: aws-devops-pro
-lang: zh-hans
 id: awsdop-l-023
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-4-1
+lang: zh-hans
 title: 跨账户收集和路由日志与指标
 summary: 围绕运维人员需要的信号，设计 CloudWatch 的收集、集中化、保留和导出。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain4.html
+  title: DOP-C02 Domain 4 task statements
+  checked: '2026-12-13'
+  expect:
+  - Configure the collection, aggregation, and storage of logs and metrics.
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html
+  title: What is Amazon CloudWatch Logs?
+  checked: '2026-12-13'
+  expect:
+  - centralize the logs from all of your systems
+  - Log retention
+  - Centralize logs across accounts and regions
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Install-CloudWatch-Agent.html
+  title: Collect metrics, logs, and traces using the CloudWatch agent
+  checked: '2026-12-13'
+  expect:
+  - collects metrics, logs, and traces
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Metric-Streams.html
+  title: Use metric streams
+  checked: '2026-12-13'
+  expect:
+  - continually stream CloudWatch metrics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域性医疗服务公司在十二个 AWS 账户中运行患者预约服务。一次发布后，支持团队发现间歇性 5xx 响应，但应用日志仍留在各个 EC2 实例上，平台团队也没有共享视图。变更工单要求提供可搜索的集中式日志、主机内存指标，以及支持事件审查且不会收集不必要数据的保留策略。
+:::
 
 ## 需要了解的内容
 
@@ -72,21 +107,25 @@ CloudWatch Logs 集中化可以将日志跨账户和区域复制到一个中央�
 | 持续导出指标 | CloudWatch 指标流 | 验证目的地交付和所含指标的选择 |
 | 事件处理或路由 | Logs 订阅筛选器 | 规划并监控目的地、角色、重试和限流 |
 
-## 常见问题
+:::predict 中央仪表板显示来自所有十二个账户的应用错误，但其中两个账户缺少 EC2 内存指标序列，而且日志会在事件审查窗口结束前过期。操作员首先应验证什么？
+检查两个源账户中的 CloudWatch agent 部署和权限，然后验证中央账户的访问路径。将日志保留期设置为已批准的审查期限，并在源日志组中确认。仪表板无法弥补采集缺失或保留期过短。
+:::
 
+:::warning 常见问题
 - **假定 EC2 基本指标包含内存数据。** 需要操作系统指标时，应安装并配置代理。
 - **让日志保留期保持默认值。** 应选择并验证符合已记录需求的保留期。
 - **将日志订阅用作归档方案。** 应将保留和持久存储设计与事件处理分开规划。
 - **将唯一标识符添加为指标维度。** 应限制维度取值范围，并将每个请求的详细信息移到日志或跟踪数据中。
 - **期望新建的指标筛选器分析旧事件。** 应使用新到达的事件进行验证，或查询保留的日志以开展历史分析。
 - **集中日志时不保留来源身份。** 应保留账户、区域、服务和环境上下文，以便告警对应到可采取行动的负责人。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 需要详细主机测量数据或文件收集时，选择 CloudWatch 代理。
 - 根据指标筛选器、指标流和日志订阅所生成或交付的数据，区分它们的用途。
 - 为 CloudWatch Logs 日志组规划保留期和访问权限，而不要假定存在默认生命周期。
 - 在多账户监控设计中识别账户和区域聚合需求。
+:::
 
 ## 总结
 

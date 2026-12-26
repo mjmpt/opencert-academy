@@ -1,16 +1,52 @@
 ---
-exam: aws-devops-pro
-lang: ko
 id: awsdop-l-009
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-3
+lang: ko
 title: Amazon ECR에서 컨테이너 릴리스 보호
 summary: 수명 주기 만료를 미리 확인하고, 변경 불가능한 롤백 태그를 보존하며, 리전 간 이미지 가용성을 입증합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AmazonECR/latest/userguide/LifecyclePolicies.html
+  title: Automate the cleanup of images by using lifecycle policies in Amazon ECR
+  checked: '2026-12-13'
+  expect:
+  - use the lifecycle policy preview to confirm which images the lifecycle policy expires
+  - action is captured as an event in AWS CloudTrail
+- url: https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-tag-mutability.html
+  title: Preventing image tags from being overwritten in Amazon ECR
+  checked: '2026-12-13'
+  expect:
+  - ImageTagAlreadyExistsException
+  - prevent image tags from being overwritten
+- url: https://docs.aws.amazon.com/AmazonECR/latest/userguide/replication.html
+  title: Private image replication in Amazon ECR
+  checked: '2026-12-13'
+  expect:
+  - majority of images replicate in less than 30 minutes
+  - Repository settings aren't replicated by default
+- url: https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-info.html
+  title: Viewing image details in Amazon ECR
+  checked: '2026-12-13'
+  expect:
+  - replication status
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 지역 결제 회사의 릴리스 팀은 트랜잭션 API의 변경 작업 시간을 확보했습니다. 서비스는 Amazon ECR의 컨테이너 이미지로 실행됩니다. 팀은 평일마다 후보 이미지를 푸시하고, 배포 매니페스트에 사람이 읽기 쉬운 릴리스 태그를 사용하며, 프로덕션 이미지를 복구 리전에 복제합니다. 이전 사고에서 한 엔지니어가 동일한 릴리스 태그로 다시 빌드한 이미지를 푸시했습니다. 다이제스트가 바뀌어 롤백 절차로는 승인된 이미지를 더 이상 식별할 수 없었습니다. 별도로, 정리 규칙이 복구 팀에서 계속 사용할 것으로 예상한 오래된 이미지를 만료시켰습니다.
 
 운영 관리자는 다음 릴리스를 승인하기 전에 증거를 요청합니다. 정리 정책이 어떤 이미지를 제거할지, 승인된 태그를 교체할 수 있는지, 그리고 정상 작동이 확인된 이미지가 복구 리전에 있는지 확인해야 합니다. 팀은 이미지 보존을 릴리스 안전의 일부로 다뤄야 합니다. 두 리전에 리포지토리가 있다는 사실만으로는 충분한 증거가 되지 않으며, 안정적으로 보이는 태그라고 해서 반드시 변경 불가능한 것은 아닙니다.
+:::
 
 ## 알아야 할 내용
 
@@ -79,22 +115,72 @@ aws ecr describe-images \
 
 다음 정리 미리 보기에서 오래된 롤백 이미지가 선택되면 팀은 지원 및 복구 기간이 끝났는지 평가합니다. 아직 끝나지 않았다면 정책을 수정하거나 정리 작업 전에 해당 이미지를 의도적으로 보존하는 릴리스 리포지토리로 이동합니다. 팀은 규칙의 미리 보기 증거를 제거하는 대신 결과를 기록합니다. 이미지를 삭제해야 하는 경우 변경 담당자는 삭제 복제가 활성화되어 있는지도 확인하고 복구 사본에 미치는 영향을 평가합니다. 이 순서를 따르면 정리 작업이 롤백 계획을 조용히 무력화하지 않습니다.
 
-## 흔히 발생하는 문제
+:::predict 증거: 수명 주기 미리 보기에서 현재 지원되는 롤백 릴리스가 사용하는 digest가 선택되지만, 비슷한 이름의 태그는 저장소에 남아 있습니다. 팀은 정책을 적용해야 할까요?
+아니요. digest를 릴리스 식별자로 보고 보존 규칙을 수정한 뒤, 지원되는 롤백 아티팩트가 보존될 때까지 다시 미리 봅니다.
+:::
 
+```oca-lab
+{
+  "id": "awsdop-009-branch",
+  "type": "branch",
+  "title": "다음 릴리스 제어를 선택하세요",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "수명 주기 미리 보기에서 활성 롤백 릴리스를 지원하는 digest가 표시됩니다. 검토자는 무엇을 해야 할까요?",
+      "choices": [
+        {
+          "label": "태그가 저장소에 계속 표시되므로 규칙을 적용합니다.",
+          "verdict": "avoid",
+          "outcome": "익숙한 태그가 있어도 선택된 이미지는 만료될 수 있습니다.",
+          "explain": "이미지 식별자와 미리 보기 작업을 검토합니다."
+        },
+        {
+          "label": "지원되는 digest가 보존될 때까지 규칙을 수정하고 다시 미리 봅니다.",
+          "verdict": "best",
+          "outcome": "정리 계획이 필요한 복구 콘텐츠를 보존합니다.",
+          "explain": "미리 보기를 통해 적용 전에 정확한 영향을 확인할 수 있습니다.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "보존된 이미지가 기본 리전에 있지만 복구 사본은 아직 보이지 않습니다. 복구 배포를 시작할 준비가 되었나요?",
+      "choices": [
+        {
+          "label": "소스 푸시 성공이 사본 준비 완료를 입증한다고 가정합니다.",
+          "verdict": "avoid",
+          "outcome": "대상 이미지가 검증되지 않았습니다.",
+          "explain": "소스의 결과만으로 대상에서 사용 가능하다고 입증되지는 않습니다."
+        },
+        {
+          "label": "일치하는 대상 digest와 저장소 제어를 기다린 후 검증합니다.",
+          "verdict": "best",
+          "outcome": "복구 경로가 확인된 대상 증거를 기반으로 합니다.",
+          "explain": "복제는 비동기식이며 설정을 별도로 검토해야 합니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔히 발생하는 문제
 - **미리 보기 없이 정책 적용.** 수명 주기 미리 보기를 실행하고 현재 릴리스와 롤백을 지원하는 개별 다이제스트를 확인하세요.
 - **익숙한 태그를 영구적인 것으로 취급.** 태그 변경 가능성을 확인하고 다이제스트를 기록하세요. 변경 가능한 레이블은 나중에 다른 콘텐츠를 가리킬 수 있습니다.
 - **변경 불가능성이 삭제를 막는다고 가정.** 활성 설정에 따라 기존 태그 덮어쓰기를 차단하지만, 가용성은 여전히 보존 및 권한에 달려 있습니다.
 - **소스 푸시를 재해 복구의 증거로 사용.** 대상 리전에서 동일한 다이제스트를 확인하고 복제 증거가 마련될 때까지 이를 신뢰하지 마세요.
 - **리포지토리 제어도 이미지와 함께 복제된다고 예상.** 대상 태그 변경 가능성, 암호화, 권한 및 수명 주기 정책을 별도로 또는 구성된 생성 템플릿을 통해 검증하세요.
 - **삭제 복제를 무시.** 정리 또는 수동 삭제 전에 복제 규칙을 확인하세요. 삭제 복제가 활성화되어 있으면 대상 사본도 제거될 수 있습니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 필수 아티팩트를 만료 또는 아카이브할 수 있는 규칙을 적용하기 전에 검증 단계로 수명 주기 정책 미리 보기를 선택합니다.
 - 편의를 위한 변경 가능 태그와 변경 불가능한 릴리스 태그를 구분하고 이미지 콘텐츠의 정확한 식별에는 이미지 다이제스트를 사용합니다.
 - 정리 작업이 아직 지원되는 릴리스를 제거하지 않도록 롤백 기간에 맞춰 보존 정책을 설계합니다.
 - 리전 간 복제는 비동기적으로 이루어지므로 푸시 성공을 근거로 준비 상태를 추정하지 말고 대상 이미지를 확인합니다.
 - 별도의 대상 거버넌스와 복제된 삭제가 복구 아티팩트에 미칠 수 있는 영향을 고려합니다.
+:::
 
 ## 요약
 

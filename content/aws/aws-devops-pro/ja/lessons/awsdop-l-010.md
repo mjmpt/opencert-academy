@@ -1,16 +1,50 @@
 ---
-exam: aws-devops-pro
-lang: ja
 id: awsdop-l-010
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-4
+lang: ja
 title: ガード付きカナリアでLambdaのバージョンを昇格する
 summary: 重み付きエイリアス、CodeDeployのトラフィックシフト、CloudWatchアラーム、自動ロールバックを使用して、リリースのリスクを抑えます。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/us_en/lambda/latest/dg/configuring-alias-routing.html
+  title: Implement Lambda canary deployments using a weighted alias
+  checked: '2026-12-13'
+  expect:
+  - You can use a weighted alias to split traffic between two different versions
+  - Both versions must be published
+  - The weighted alias routing configuration is the underlying capability
+- url: https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html
+  title: Working with deployment configurations in CodeDeploy
+  checked: '2026-12-13'
+  expect:
+  - CodeDeployDefault.LambdaCanary10Percent5Minutes
+  - Shifts 10 percent of traffic in the first increment
+  - The remaining 90 percent is deployed five minutes later
+- url: https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-groups-configure-advanced-options.html
+  title: Configure advanced options for a deployment group
+  checked: '2026-12-13'
+  expect:
+  - You can create an alarm for errors in a Lambda function
+  - Roll back when alarm thresholds are met
+  - CodeDeploy will redeploy the last known good revision
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるフードデリバリー会社は、配送料を計算するLambda関数を運用しています。新しいリリースでは、関数が郊外地域を処理する方法を変更し、料金テーブルの参照を追加します。ユニットテストは合格し、ステージングテストも成功しましたが、本番トラフィックには珍しい住所形式や、夕食時の急増が含まれます。リリースマネージャーは、本番リクエストの一部だけを新しいコードに送って変更時間帯のエラーシグナルを監視し、シグナルがしきい値を超えた場合にはトラフィックを安定バージョンへ自動的に戻したいと考えています。
 
 この関数では、すでに公開済みのバージョン42が`live`エイリアスの背後で稼働しています。リリースパイプラインはバージョン43を公開し、CodeDeployにカナリア方式でトラフィックをシフトするよう依頼します。運用上の目標は、呼び出し元に対して安定した呼び出し経路を1つ維持し、実際の負荷で候補を測定し、ダッシュボードを監視する人に依存せずロールバックを判断できるようにすることです。またチームは、アラーム状態が何を意味し、その状態を検知した後にCodeDeployがどう動作するかも把握する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -75,22 +109,26 @@ aws lambda get-alias \
 
 ロールバックは新しいデプロイとして実行されるため、アラームが作動した後にそのステータスとエイリアスのルーティングを確認してください。以前のバージョンにトラフィックが届いていること、候補が意図した本番トラフィックを受け取らなくなったこと、再試行やキューに残ったイベントが別の症状を起こしていないことを確認します。原因を調査できるよう、ログ、アラーム履歴、両方のデプロイ記録を保存します。欠陥を修正したら、変更できない古い公開済みバージョンを編集するのではなく、修正済みバージョンを公開して新しいガード付きデプロイを実行してください。
 
-## よくある落とし穴
+:::predict 証拠: Lambda カナリア中、5分間隔が終わる前に設定アラームがアラーム状態になりました。デプロイグループではアラーム監視としきい値ロールバックが有効です。運用担当者は次に何を確認しますか？
+CodeDeployが進行を停止してロールバックを開始したか確認します。次にロールバックデプロイとエイリアス振り分けを調べ、バージョン 42が意図した通信を処理していることを確認します。
+:::
 
+:::warning よくある落とし穴
 - **エイリアスを`$LATEST`にルーティングする。** 先に両方のバージョンを公開してください。重み付きルーティングには公開済みバージョンが必要で、`$LATEST`は使用できません。
 - **正確に10%のサンプルになると思い込む。** 分布は確率的です。候補のシグナルを評価できるだけのトラフィックと時間を確保してください。
 - **アラームを追加してロールバックを設定し忘れる。** デプロイグループでアラーム監視と、アラームしきい値のロールバック条件の両方が有効になっていることを確認してください。
 - **候補の健全性を表さないアラームを使う。** 許容できないサービスへの影響に関連するメトリクスとしきい値を選び、ディメンションと評価期間を確認してください。
 - **CodeDeployの実行中に別のプロセスがエイリアスを更新する。** 重みの更新が競合しないよう、1つのデプロイコントローラーにトラフィックの重みを管理させてください。
 - **デプロイの停止をサービス復旧の証拠とみなす。** ロールバックデプロイを確認し、エイリアスが正常確認済みバージョンへトラフィックをルーティングしていることを検証してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Lambdaリリースで公開済みバージョン間の部分的な本番公開が必要な場合は、重み付きエイリアスルーティングを選択する。
 - トラフィックの進行方法と観察ポイントから、カナリア、リニア、全トラフィック一括の各方式を区別する。
 - CloudWatchアラームの状態を、CodeDeployによる停止と、別途設定する自動ロールバックの動作に関連付ける。
 - 公開済みバージョンが2つ必要であること、実行ロールとデッドレターキューの設定に互換性が必要であることなど、エイリアスの前提条件を理解する。
 - カナリアを評価する際は、確率的なルーティングと、十分なトラフィックおよび観察時間の必要性を考慮する。
+:::
 
 ## まとめ
 

@@ -47,9 +47,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional service has a documented recovery runbook, but its last exercise ended when the team discovered that the backup role could not restore encrypted snapshots. The operations lead wants repeatable restoration, measured completion time, and safe validation before any traffic switch.
+:::
 
 ## What you need to know
 
@@ -100,19 +100,69 @@ A restore can create a new resource with different identifiers, endpoints, or ac
 
 Review restore access separately from backup creation access. A backup operator may be able to create recovery points without being allowed to delete protected copies, while the recovery role needs permission to retrieve and decrypt the selected point. Test these roles using the actual recovery procedure. If access fails, the exercise should identify whether the issue is a missing role, resource policy, key policy, or account boundary. Resolve the cause and repeat the step so the next recovery does not depend on undocumented emergency access.
 
-## Common pitfalls
+:::predict The restore test completed, but the application role could not read the restored encrypted database and no one recorded time to usable service. Is this a successful recovery test?
+No. Record the test as incomplete for recovery objectives. Repair and verify the test role and key access in the isolated recovery environment, then repeat the restore and application checks while measuring elapsed time. Keep test cleanup scoped to tagged test resources.
+:::
 
+```oca-lab
+{
+  "id": "awsdop-022-branch",
+  "type": "branch",
+  "title": "Restore validation",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A recovery exercise reports a successful database restore, but the application check failed and the timer stopped at restore completion. What is the next safe step?",
+      "choices": [
+        {
+          "label": "Close the ticket because the restore API succeeded.",
+          "verdict": "avoid",
+          "outcome": "Application recovery remains unverified.",
+          "explain": "The database was restored but the application test failed. The timer also stopped too early."
+        },
+        {
+          "label": "Repeat the isolated test after verifying restore-role and encryption-key access, and measure through application readiness.",
+          "verdict": "best",
+          "outcome": "The measured interval includes application readiness.",
+          "explain": "Check access and restore dependencies in isolation, then measure until the service is usable.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The repeat test now passes application readiness, but elapsed time remains above the recovery objective. What should the report state?",
+      "choices": [
+        {
+          "label": "Mark the objective achieved because the restore completed.",
+          "verdict": "avoid",
+          "outcome": "The recovery target remains unproven.",
+          "explain": "Completion after the target is a missed objective even when the data is usable."
+        },
+        {
+          "label": "Record the measured gap and assign a tested improvement before claiming the objective is met.",
+          "verdict": "best",
+          "outcome": "The report accurately shows recovery performance.",
+          "explain": "The measured overrun gives the owner a specific recovery step to improve and retest."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Treating backup completion as proof of recoverability.
 - Testing restore without validating application and data integrity.
 - Failing to measure time from declared incident to usable service.
 - Allowing test cleanup to target production resources.
 - Leaving recovery-region configuration to drift from current releases.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Automate repeatable recovery steps with bounded permissions and decision controls.
 - Distinguish a completed backup from a validated restore.
 - Use recovery exercises to measure objectives and correct drift.
+:::
 
 ## Summary
 

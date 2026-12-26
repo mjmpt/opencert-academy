@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company operates a shared tooling account and separate development, staging, and production accounts. A release pipeline can deploy to development but fails when its production action tries to read the package. The teams have created an IAM role in the target account, but have not addressed artifact encryption or the trust relationship. The release owner needs an explicit cross-account path that keeps artifact access and deployment authority auditable.
+:::
 
 ## What you need to know
 
@@ -78,20 +78,28 @@ A release record should also make promotion decisions explainable after the depl
 
 When a policy update causes a failure, avoid attaching a broad managed policy as a quick fix. Identify the denied API call and the principal that made it. Check whether the deny is from an identity policy, resource policy, permission boundary, organization control, or key policy. Record the narrow permission required, test it in a lower environment, and remove temporary diagnostic grants. This preserves separation between a pipeline that coordinates work and the application roles that execute deployments. A well-documented least-privilege model shortens later incident response because each account owner can verify their part of the trust chain.
 
-## Common pitfalls
+### A cross-account release handoff
 
+A platform account owns the pipeline and artifact store. A staging account owns the deployment target. The pipeline action assumes a role in staging that is trusted for the required pipeline identity. The artifact remains encrypted, so the team verifies both the target role’s access to the artifact location and the KMS key policy before execution. For an action in another Region, the pipeline also has a bucket for that Region and can copy the required artifact there. The change record names the source revision, artifact, destination account, Region, and role. A failed action is investigated by checking these boundaries separately: artifact copy, key access, role assumption, then target service permissions. This avoids broadening every permission when one link in the handoff is missing.
+
+:::predict Evidence: A cross-Region deployment action is ready, but its artifact bucket and encryption key permissions were configured only in the pipeline account. Can the target action reliably consume the artifact?
+No. Confirm the regional artifact copy, bucket access, and KMS key permissions for the action role and target account before deployment.
+:::
+
+:::warning Common pitfalls
 - **Configuring only one side of role assumption.** The caller needs permission, and the target role needs a matching trust policy.
 - **Granting S3 access but omitting KMS access.** Encrypted objects require compatible key permissions as well as bucket permissions.
 - **Trusting an entire account unnecessarily.** Scope trust to the pipeline role and intended actions.
 - **Confusing cross-account with cross-Region setup.** Account roles and regional artifact stores solve different problems.
 - **Passing artifacts directly between two non-pipeline accounts.** Design the handoff within CodePipeline's artifact constraints.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the roles and policies needed for a cross-account action.
 - Trace artifact reads through S3 bucket permissions and KMS key permissions.
 - Distinguish cross-account role setup from cross-Region artifact stores.
 - Diagnose trust, action permission, and artifact access failures separately.
+:::
 
 ## Summary
 
