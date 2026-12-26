@@ -105,22 +105,53 @@ Export ファイルでは、チームはストレージサービスが対応す�
 - 認証情報ライフサイクルにローテーション、logging、復旧を含める。
 :::
 
-:::predict address serviceのcredential rotation後、配送アプリケーションが失敗します。新しいinstanceは認証エラーを報告しますが、古いinstanceは動作します。別のexportチームは同じAPI keyでarchive fileを暗号化すべきか尋ねています。リスクを抑えて原因を区別する証拠と次の管理作業は何ですか？
-oldとnewのinstanceが使ったsecret version、providerの認証結果、期待するruntime identityのaccess logを比較し、secret値は表示しません。承認済みのversion手順で復旧し、archive encryptionはAPI credentialと分けて判断します。CMEKが必要なら、先にpermissionと復旧を検証します。
+:::predict アドレス サービスの認証情報をローテーションした後、配送アプリケーションが失敗します。新しいインスタンスは認証エラーを報告しますが、古いインスタンスは動作します。別のエクスポート チームは、同じ API key でアーカイブ ファイルを暗号化すべきか尋ねています。リスクを抑えて原因を区別する証拠と次の管理作業は何ですか？
+古いインスタンスと新しいインスタンスが使った Secret のバージョン、プロバイダーの認証結果、想定される実行時 ID のアクセスログを比較し、Secret の値は表示しません。承認済みのバージョン手順で復旧し、アーカイブ暗号化は API 認証情報と分けて判断します。CMEK が必要なら、先に権限と復旧を検証します。
 :::
 
 ```oca-lab
 {
-  "id": "gcppcd-secret-branch", "type": "branch", "title": "管理上の対応を選ぶ: secret",
-  "prompt": "secret rotation後、新しいアプリケーションinstanceは失敗し、古いinstanceは動作します。providerは一部の呼び出しを拒否し、secret値をログへ出せません。",
+  "id": "gcppcd-secret-branch",
+  "type": "branch",
+  "title": "Secret のローテーションを安全に進める",
+  "prompt": "Secret のローテーション後、新しいアプリケーション インスタンスは失敗し、古いインスタンスは動作します。プロバイダーは一部の呼び出しを拒否しており、Secret の値をログに出すことはできません。",
   "start": "triage",
   "nodes": {
-    "triage": {"prompt": "古いversionの利用とIAMアクセス不足を区別する証拠は何ですか？", "choices": [
-      {"label": "参照したversion IDとSecret Manager認可エラーを調べ、provider応答と照合する。", "next": "action", "verdict": "best", "outcome": "version IDと認可記録を確認すると、providerへの呼び出し前に新instanceが意図したsecretを取得できたか分かります。", "explain": "version metadataとエラー境界から取得失敗と下流credential拒否を区別します。"},
-      {"label": "各instanceのsecret payloadをdebug logへ出力する。", "verdict": "avoid", "outcome": "secret値がログに漏れる一方で、取得時とprovider呼び出し時のどちらで失敗したかは不明なままです。", "explain": "credentialを露出し、永続的な証拠としても不適切です。"}]},
-    "action": {"prompt": "新credentialが有効でアクセス可能と確認できました。安全にrotationを完了するには？", "choices": [
-      {"label": "全consumerが新versionを使うことと成功呼び出しを確認後、rotation計画に従い旧versionを無効化する。", "verdict": "best", "outcome": "consumerで新versionの利用成功を確認してから旧versionを無効化すれば、rotationの影響を管理できます。", "explain": "consumerの証拠で影響を抑え、制御されたrollback期間を維持できます。"},
-      {"label": "残りのinstanceを再起動する前に旧versionをすべて削除する。", "verdict": "avoid", "outcome": "移行を確認する前に旧versionを削除すると、それを使い続けているinstanceがcredentialを失います。", "explain": "未確認consumerが旧versionに依存していると、回避可能な停止を招きます。"}]}
+    "triage": {
+      "prompt": "古いバージョンの利用と IAM アクセス不足を区別する証拠は何ですか？",
+      "choices": [
+        {
+          "label": "参照したバージョン ID と Secret Manager の認可エラーを調べ、プロバイダーの応答と照合する。",
+          "next": "action",
+          "verdict": "best",
+          "outcome": "バージョン ID と認可記録を確認すると、プロバイダーへの呼び出し前に新しいインスタンスが意図した Secret を取得できたか分かります。",
+          "explain": "バージョンのメタデータとエラー境界から、取得失敗と下流の認証情報拒否を区別します。"
+        },
+        {
+          "label": "各インスタンスの Secret ペイロードを debug log に出力する。",
+          "verdict": "avoid",
+          "outcome": "Secret の値がログに漏れる一方で、取得時とプロバイダー呼び出し時のどちらで失敗したかは不明なままです。",
+          "explain": "認証情報を露出させ、永続的な証拠としても不適切です。"
+        }
+      ]
+    },
+    "action": {
+      "prompt": "新しい認証情報が有効で、アクセス可能だと確認できました。安全にローテーションを完了するにはどうしますか？",
+      "choices": [
+        {
+          "label": "全 コンシューマー が新しいバージョンを使うことと呼び出しの成功を確認してから、ローテーション計画に従って旧バージョンを無効化する。",
+          "verdict": "best",
+          "outcome": "コンシューマー が新しいバージョンを正常に使うことを確認してから旧バージョンを無効化すれば、ローテーションの影響を管理できます。",
+          "explain": "コンシューマー の証拠によって影響を抑え、制御されたロールバック期間を維持できます。"
+        },
+        {
+          "label": "残りのインスタンスを再起動する前に、旧バージョンをすべて削除する。",
+          "verdict": "avoid",
+          "outcome": "移行を確認する前に旧バージョンを削除すると、それを使い続けているインスタンスが認証情報を失います。",
+          "explain": "未確認の コンシューマー が旧バージョンに依存していると、回避できるはずの停止を招きます。"
+        }
+      ]
+    }
   }
 }
 ```
@@ -129,7 +160,7 @@ oldとnewのinstanceが使ったsecret version、providerの認証結果、期�
 
 観測結果はversionの適用状況またはcredentialの有効性を示唆し、Cloud KMS障害とは限りません。各instanceが取得したsecret version、providerが新credentialを受理したか、access logに想定runtime identityがあるかを確認します。Secret Managerはsecret payloadのversionを管理し、Cloud KMSは暗号鍵と操作を管理します。用途は異なります。
 
-新instanceにsecretアクセス権がない可能性もあります。secret値を出力せず、IAMとaccess errorを第三者の認証応答とは別に確認します。rollout時刻とcache期間を調べ、承認済みversion手順で復旧します。アプリケーションkeyをarchive fileの暗号鍵に転用しません。顧客が鍵のライフサイクルを制御すべきかに基づき暗号化方式を選びます。CMEKを選ぶ場合はservice identity権限、rotation動作、復旧を展開前に試験します。consumer確認まで旧versionを保持し、payloadをログへ出しません。
+新instanceにsecretアクセス権がない可能性もあります。secret値を出力せず、IAMとaccess errorを第三者の認証応答とは別に確認します。rollout時刻とcache期間を調べ、承認済みversion手順で復旧します。アプリケーションkeyをarchive fileの暗号鍵に転用しません。顧客が鍵のライフサイクルを制御すべきかに基づき暗号化方式を選びます。CMEKを選ぶ場合はservice identity権限、rotation動作、復旧を展開前に試験します。コンシューマー確認まで旧versionを保持し、payloadをログへ出しません。
 
 ## まとめ
 
