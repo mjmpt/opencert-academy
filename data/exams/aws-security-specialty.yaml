@@ -21,7 +21,7 @@ exams:
     price_usd: "300 (AWS certification page checked 2026-12-12)"
     retirement: "AWS states the Simplified Chinese, Latin American Spanish, and Brazilian Portuguese versions retire after 2026-12-31. The English, Japanese, and Korean versions have no retirement date stated on the page checked."
     level: expert
-    checked: 2026-12-13
+    checked: 2026-12-26
     notes: "Intended for candidates with an equivalent of 3 to 5 years securing cloud solutions. The exam has 50 scored and 15 unscored questions, and the unscored items are not identified. Passing is 750 on a 100 to 1,000 scaled score."
     sources:
       - https://aws.amazon.com/certification/certified-security-specialty/

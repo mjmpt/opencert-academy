@@ -4,7 +4,7 @@ exam: cka
 exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
 objective_ids: [cka-4.2]
 lang: ja
-title: "Volume type、access mode、reclaim policy"
+title: "ボリュームの種類、アクセスモード、回収ポリシーを選ぶ"
 summary: "access mode、reclaim policy、data安全性への影響を考慮してvolume typeを正しく設定します。"
 origin: ai-draft
 sources:

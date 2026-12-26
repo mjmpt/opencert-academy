@@ -320,6 +320,7 @@ exams:
           - { id: a85-5.4, name: Compare results to baseline }
 
   - id: ccna-v2
+    checked: 2026-12-26
     archetype: net-sec
     vendor: Cisco
     name: "Implementing and Administering Cisco Solutions (200-301 CCNA) v2.0"

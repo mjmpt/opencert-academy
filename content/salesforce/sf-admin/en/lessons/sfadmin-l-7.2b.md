@@ -113,7 +113,9 @@ Once a classic Approval Process is **Active**, Salesforce locks its step structu
 :::
 
 :::predict A sales rep submits an Opportunity for a 20% discount approval, and immediately realizes they accidentally entered the wrong customer email. They want to withdraw the request and fix it. Which option must the admin enable inside the Approval Process?
-Allow **Submitters to recall approval requests** (and define **Recall Actions** that remove the record lock and reset the status field back to `Draft`). Without submitter recall, a user with the **Approval Admin** permission can recall any in-progress request; ordinary submitters cannot use the submitter recall option.
+In a **Classic Approval Process**, enable **Allow submitters to recall approval requests** if the sales rep needs to withdraw a request. Configure Recall Actions to remove the record lock and reset its status to `Draft`. Test with the original submitter.
+
+A **Flow Approval Process** has different controls. The Approval Admin system permission allows recall of any in-progress approval. The **Recall Approval Submission** flow action checks the submitter and accepts submissions in `In Progress` or `Suspended` status.
 :::
 
 ## Test every branch with a sandbox rep and approver

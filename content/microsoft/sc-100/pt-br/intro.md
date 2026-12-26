@@ -21,11 +21,13 @@ status: draft
 sources:
   - url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-100
     title: "Guia de estudo para o exame SC-100: Microsoft Cybersecurity Architect (Microsoft Learn)"
-    checked: 2026-12-18
+    checked: 2026-12-26
     expect: ["skills measured", "cybersecurity architect"]
   - url: https://learn.microsoft.com/en-us/credentials/certifications/cybersecurity-architect-expert/
     title: "Microsoft Certified: Cybersecurity Architect Expert (Microsoft Learn)"
-    checked: 2026-12-18
+    checked: 2026-12-26
     expect: ["cybersecurity architect"]
 ---
+Este curso segue o conteúdo de outubro de 2026. A Microsoft anunciou uma atualização do exame em inglês para 19 de janeiro de 2027. Consulte o guia de estudos conforme a data e o idioma da sua prova.
+
 As lições seguem os quatro grupos funcionais e os quatorze objetivos do guia de estudo do SC-100. Cada lição parte de um problema de arquitetura corporativa, compara arquiteturas de referência e controles de plataforma da Microsoft e percorre implementações práticas em política, Bicep, CLI ou KQL. A Microsoft não publica um número exato de questões para este exame, então o banco de questões usa uma estimativa de 50 questões em 100 minutos.

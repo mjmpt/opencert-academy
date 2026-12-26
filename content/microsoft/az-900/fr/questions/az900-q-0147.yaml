@@ -11,6 +11,6 @@ options:
 explanation:
   correct: "La lignée (lineage) dans Purview montre d'où viennent les données et comment elles se déplacent."
   wrong:
-    a: "Estimations de coût."
-    b: "Sans rapport."
-    c: "Defender for Cloud."
+    a: "La calculatrice estime le coût de l’utilisation prévue."
+    b: "Les verrous limitent la modification ou la suppression des ressources Azure."
+    c: "Le score de sécurité dans Defender for Cloud résume la posture de sécurité."

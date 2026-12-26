@@ -135,9 +135,9 @@ Po5       HYP-HOST-3        connected    trunk  a-full a-2000
 ### Hypervisor trunk、IoT の分離、未使用ポートの管理
 
 - **Hypervisor NIC teaming と `portfast trunk`**: 20 台の VM を持つ ESXi/KVM ホストは、1 本の物理ポートから 20 個の仮想 MAC を送信します。既定の `maximum 1` で `switchport port-security` を有効にすると、2 台目の VM の起動時に `err-disabled` となります。`switchport mode trunk` と `spanning-tree portfast trunk` を組み合わせます。運用中の trunk では通常の `portfast` ではなく `trunk` を指定します。ホストの再起動後すぐリンクを復旧させ、静的 teaming (`no channel-group`) または 802.3ad LACP (`channel-group 5 mode active`) を Catalyst と hypervisor vSwitch の両側で一致させます。
-+- **IoT 分離と storm control**: 輸液ポンプ、badge reader、HVAC controller は更新できない OS を使い、探索用の broadcast を多く送る場合があります。専用 VLAN と `switchport port-security maximum 1`、`violation restrict`、`storm-control broadcast level 5.00` を使い、SVI ACL では臨床サーバーの必要な IP と TCP/UDP port だけ許可します。`restrict` は未許可 MAC を破棄して syslog/SNMP counter を増やします。生命安全機器を完全に遮断する必要があるポリシーの場合を除き、いきなり shutdown しないようにします。
-+- **未使用ポートの隔離**: 未使用の壁ジャックは `switchport mode access` とし、隔離された parking VLAN (例: `999`、VLAN `1` ではない) に割り当てて shutdown します。
-+- **FlexConnect AP trunk の Native VLAN**: AP 管理トラフィックがタグなしで VLAN `50` を使う場合、Catalyst の `switchport trunk native vlan 50` と WLC 側の FlexConnect VLAN map を一致させます。スイッチが既定の VLAN `1`、AP が `50` を期待すると、初回起動に成功しても設定を取得した直後に WLC から切断されます。
+- **IoT 分離と storm control**: 輸液ポンプ、badge reader、HVAC controller は更新できない OS を使い、探索用の broadcast を多く送る場合があります。専用 VLAN と `switchport port-security maximum 1`、`violation restrict`、`storm-control broadcast level 5.00` を使い、SVI ACL では臨床サーバーの必要な IP と TCP/UDP port だけ許可します。`restrict` は未許可 MAC を破棄して syslog/SNMP counter を増やします。生命安全機器を完全に遮断する必要があるポリシーの場合を除き、いきなり shutdown しないようにします。
+- **未使用ポートの隔離**: 未使用の壁ジャックは `switchport mode access` とし、隔離された parking VLAN (例: `999`、VLAN `1` ではない) に割り当てて shutdown します。
+- **FlexConnect AP trunk の Native VLAN**: AP 管理トラフィックがタグなしで VLAN `50` を使う場合、Catalyst の `switchport trunk native vlan 50` と WLC 側の FlexConnect VLAN map を一致させます。スイッチが既定の VLAN `1`、AP が `50` を期待すると、初回起動に成功しても設定を取得した直後に WLC から切断されます。
 
 ### 変更時間帯の確認と試験の選択肢
 

@@ -12,6 +12,6 @@ answer: [d]
 explanation:
   correct: "Purview의 계보는 데이터의 출처와 이동 경로를 보여줍니다."
   wrong:
-    a: "비용 추정 도구입니다."
-    b: "관련이 없습니다."
-    c: "Defender for Cloud의 기능입니다."
+    a: "가격 계산기는 예정된 사용량에 따른 비용을 추정합니다."
+    b: "리소스 잠금은 Azure 리소스의 변경이나 삭제를 제한합니다."
+    c: "Defender for Cloud의 보안 점수는 환경의 보안 상태를 요약합니다."

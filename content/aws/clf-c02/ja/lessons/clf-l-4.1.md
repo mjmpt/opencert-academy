@@ -4,7 +4,7 @@ exam: clf-c02
 exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
 objective_ids: [clf-4.1]
 lang: ja
-title: "AWS pricing model: On-Demand、Savings Plans、Spot、capacity"
+title: "AWS の料金モデルとキャパシティ。オンデマンド、Savings Plans、スポット"
 summary: "workload に応じた購入 option、commitment の残余費用、Spot interruption、tenancy と license requirement を評価します。"
 origin: ai-draft
 sources:

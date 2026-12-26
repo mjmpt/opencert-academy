@@ -20,10 +20,10 @@ sources:
     title: "Set Your Internal Organization-Wide Sharing Defaults (Salesforce Help)"
     checked: 2026-12-23
     expect: ["Sharing Settings", "Organization-Wide Defaults", "Grant Access Using Hierarchies"]
-  - url: https://help.salesforce.com/s/articleView?id=sf.security_controlling_access_using_hierarchies.htm&language=en_US&type=5
+  - url: https://help.salesforce.com/s/articleView?id=xcloud.shr_controlling_access_using_the_role_hierarchy.htm&language=en_US&type=5
     title: "Controlling Access Using the Role Hierarchy (Salesforce Help)"
-    checked: 2026-12-23
-    expect: ["role hierarchy", "Sharing Settings", "custom objects"]
+    checked: 2026-12-26
+    expect: ["role hierarchy", "custom objects"]
   - url: https://help.salesforce.com/s/articleView?id=platform.creating_and_editing_groups.htm&language=en_US&type=5
     title: "Create and Edit Public Groups (Salesforce Help)"
     checked: 2026-12-23
@@ -80,7 +80,7 @@ OWDの基本は、Org内のどのユーザーにも許可してよい範囲の�
 
 ## Role Hierarchyで縦方向にアクセスを広げる
 
-**Role Hierarchy**は人事組織図ではなく、**データアクセスの必要性**を表します。階層上のユーザーは、下位ユーザーが所有する、または共有された標準オブジェクトのレコードにRead/Editでアクセスできます。カスタムオブジェクトでは、**Grant Access Using Hierarchies**を有効にするかどうかを制御できます。
+**Role Hierarchy** はレコードへのアクセスが必要な関係を表します。上位ロールのユーザーは下位ロールのユーザーが所有するレコードや共有されたレコードへのアクセスを継承できます。参照のみの共有だけでは編集できません。レコードのアクセスレベルと、オブジェクトおよび項目の権限を確認します。
 
 **RoleはオブジェクトCRUD権限を付与しません**。Role Hierarchy最上位のVPも、Opportunityを閲覧するにはProfileまたはPermission SetでOpportunityの`Read`が必要です。Role Hierarchyは「どの行へ届くか」を制御し、ProfileとPermission Setは「どのオブジェクト・項目に何ができるか」を制御します。
 

@@ -4,7 +4,7 @@ exam: clf-c02
 exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
 objective_ids: [clf-3.2]
 lang: ja
-title: "AWS global infrastructure: Region、Availability Zone、Edge Location"
+title: "AWS のリージョン、アベイラビリティーゾーン、エッジロケーションの役割"
 summary: "Region の選び方、AZ ID による物理配置確認、Multi-AZ の回復性、Edge Location・Local Zones・Wavelength・Outposts の使い分けを解説します。"
 origin: ai-draft
 sources:

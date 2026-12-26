@@ -11,6 +11,6 @@ options:
 explanation:
   correct: "Die Datenherkunft in Purview zeigt, woher Daten stammen und wie sie sich bewegen."
   wrong:
-    a: "Kostenschätzungen."
-    b: "Unrelevant."
-    c: "Defender for Cloud."
+    a: "Der Preisrechner schätzt die Kosten der geplanten Nutzung."
+    b: "Ressourcensperren beschränken Änderungen oder das Löschen von Azure-Ressourcen."
+    c: "Die Sicherheitsbewertung in Defender for Cloud fasst den Sicherheitsstatus zusammen."

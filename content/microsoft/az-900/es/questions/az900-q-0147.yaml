@@ -11,6 +11,6 @@ options:
 explanation:
   correct: "El linaje en Purview muestra de dónde vienen los datos y cómo se mueven."
   wrong:
-    a: "Estimaciones de costos."
-    b: "No tiene relación."
-    c: "Es de Defender for Cloud."
+    a: "La calculadora de precios estima el costo del uso previsto."
+    b: "Los bloqueos limitan la modificación o eliminación de recursos de Azure."
+    c: "La puntuación segura de Defender for Cloud resume la postura de seguridad."

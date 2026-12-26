@@ -11,6 +11,6 @@ options:
 explanation:
   correct: "Lineage di Purview menunjukkan dari mana data berasal dan bagaimana data tersebut berpindah."
   wrong:
-    a: "Estimasi biaya."
-    b: "Tidak terkait."
-    c: "Defender for Cloud."
+    a: "Kalkulator harga memperkirakan biaya penggunaan yang direncanakan."
+    b: "Kunci sumber daya membatasi perubahan atau penghapusan sumber daya Azure."
+    c: "Skor keamanan di Defender for Cloud merangkum kondisi keamanan."

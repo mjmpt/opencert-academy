@@ -1,7 +1,7 @@
 id: az900-q-0012
 exam: az-900
 lang: it
-scenario: "Un servizio meteorologico archivia immagini radar in Azure Storage. I dati devono sopravvivere a un'interruzione a livello di intera area geografica e uno strumento di reportistica in un'altra area deve poter leggere le immagini in qualsiasi momento, senza attendere un failover."
+scenario: "Un servizio meteo salva immagini radar in Azure Storage. In caso di interruzione regionale, lo strumento di report deve poter leggere le immagini da una seconda area senza attendere il failover. È accettabile un breve ritardo di replica."
 question: "Quale opzione di ridondanza soddisfa entrambe le esigenze?"
 options:
   - { id: a, text: "Geo-redundant storage (GRS)" }
@@ -9,8 +9,8 @@ options:
   - { id: c, text: "Zone-redundant storage (ZRS)" }
   - { id: d, text: "Read-access geo-redundant storage (RA-GRS)" }
 explanation:
-  correct: "RA-GRS copia i dati in un'area secondaria, quindi sopravvive a un'interruzione regionale e consente letture dall'area secondaria in qualsiasi momento."
+  correct: "RA-GRS consente la lettura dall’endpoint secondario prima del failover. La replica geografica è asincrona, quindi le immagini più recenti potrebbero ancora mancare."
   wrong:
     a: "GRS si replicherà in un'area secondaria, ma l'area secondaria può essere letta solo dopo un failover."
-    b: LRS mantiene tutte le copie in un unico datacenter, quindi un'interruzione regionale le elimina tutte.
+    b: "LRS conserva tutte le copie in un solo data center e non offre una seconda area."
     c: ZRS distribuisce le copie solo tra le zone di una singola area.

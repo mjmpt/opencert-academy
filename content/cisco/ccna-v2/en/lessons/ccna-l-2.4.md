@@ -41,7 +41,7 @@ At 08:40 a Finance analyst cannot reach the ERP server and no maintenance ticket
 | **L2 VLANs, Trunks & STP** | `show vlan brief`, `show interfaces trunk`, `show spanning-tree vlan <id>` | VLAN existence, allowed/forwarding trunks, STP root & blocked ports |
 | **L2 MAC Learning** | `show mac address-table [interface <id> \| address <mac>]` | Exact port learning the host's MAC (or MAC flapping loops) |
 | **L2/L3 ARP Binding** | `show ip arp [<ip> \| vlan <id>]` | Whether the gateway resolved the host's IP to its MAC |
-| **L3 Routing & Neighbors** | `show ip interface brief`, `show ip route [<ip>]`, `show cdp/lldp neighbors`, `show ip ospf neighbor` | SVI/routed-port health, best longest-prefix route, protocol adjacencies |
+| **L3 Routing & Neighbors** | `show ip interface brief`, `show ip route [<ip>]`, `show cdp neighbors`, `show lldp neighbors`, `show ip ospf neighbor` | SVI/routed-port health, best longest-prefix route, protocol adjacencies |
 | **Control Plane & Logs** | `show logging`, `show processes cpu sorted`, `show running-config \| section ...` | Overnight state changes, err-disable reasons, config edits, CPU spikes |
 
 Cut hundreds of lines down to exact evidence with **IOS pipe modifiers**:
@@ -59,7 +59,7 @@ Cut hundreds of lines down to exact evidence with **IOS pipe modifiers**:
 Every syslog entry follows **`Timestamp : %FACILITY-SEVERITY-MNEMONIC: Message text`**:
 - **Facility (`PM`, `LINK`, `SPANTREE`, `SW_MATM`, `OSPF`, `SYS`)**: IOS subsystem generating the alert.
 - **Severity (`0` to `7`)**: lower number = higher urgency (`0` Emergencies, `1` Alerts, `2` Critical, `3` Errors, `4` Warnings, `5` Notifications, `6` Informational, `7` Debugging).
-- **Mnemonic**: concise event code (`%SW_MATM-4-MACFLAP_NOTIF` = Layer 2 loop/MAC flapping; `%SYS-5-CONFIG_I` = configuration change + username; `%SPANTREE-2-BLOCK_BPDUGUARD` = BPDU Guard port shutdown).
+- **Mnemonic**: concise event code (`%SW_MATM-4-MACFLAP_NOTIF` = MAC movement within a VLAN; `%SYS-5-CONFIG_I` = configuration change; `%SPANTREE-2-BLOCK_BPDUGUARD` = BPDU Guard port shutdown).
 
 Make logs usable before an incident hits by synchronizing NTP (`ntp server 10.10.10.1`), enabling dated millisecond timestamps (`service timestamps log datetime msec`), buffering locally (`logging buffered 32768 informational`), and forwarding to a central collector (`logging host 10.10.10.60`, `logging trap informational`). Over SSH, toggle live console alerts temporarily with `terminal monitor` (and disable with `terminal no monitor` before disconnecting).
 
@@ -145,7 +145,7 @@ Before declaring the `SW-FIN` incident resolved, verify four states in order: `s
 `Nov 23 09:04:11.004: %SW_MATM-4-MACFLAP_NOTIF: Host 0050.56a1.1122 in vlan 20 is flapping between port Gi1/0/3 and port Gi1/0/19`
 
 :::predict Decode this syslog message before checking: what subsystem, severity level, and fault occurred?
-Facility = **`SW_MATM`** (switch MAC address table manager), Severity = **`4` (Warning)**, Mnemonic = **`MACFLAP_NOTIF`**. The same MAC address is rapidly alternating between two different switch ports, which is the classic signature of a **Layer 2 switching loop** (or a misconfigured NIC team / duplicate MAC).
+Facility = **`SW_MATM`** (switch MAC address table manager), Severity = **`4` (Warning)**, Mnemonic = **`MACFLAP_NOTIF`**. The switch learned the same source MAC on two ports in VLAN 20. Check what connects to each port. A wireless client roaming between access points or a failover can move a MAC. If many addresses alternate repeatedly between these ports, inspect cabling and spanning tree for a loop.
 :::
 
 :::warning Common IOS XE troubleshooting and logging pitfalls

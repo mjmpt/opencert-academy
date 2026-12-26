@@ -64,3 +64,44 @@ func TestFreshness(t *testing.T) {
 		t.Errorf("report lacks the change:\n%s", md)
 	}
 }
+
+func TestFreshnessCalendarDates(t *testing.T) {
+	lib := &Library{Registry: Registry{Exams: []Exam{{ID: "test", Retirement: "2026-12-31", VersionNotes: "2026-12-31 and 2026-12-25"}}}}
+	rep, err := lib.Freshness(context.Background(), http.DefaultClient, t.TempDir(), time.Date(2026, 12, 26, 18, 0, 0, 0, time.UTC))
+	if err != nil || len(rep.Findings) != 1 || !strings.Contains(rep.Findings[0].What, "5 days away") {
+		t.Fatalf("date findings %+v, %v", rep, err)
+	}
+}
+
+func TestFreshnessPDFContent(t *testing.T) {
+	body := "%PDF-1.7\x00\xff"
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { w.Write([]byte(body)) }))
+	defer server.Close()
+	dir := t.TempDir()
+	check := func(path string) *Finding {
+		f, _, err := comparePage(context.Background(), server.Client(), dir, "example", server.URL+path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return f
+	}
+	if check("/download") != nil || check("/download") != nil {
+		t.Fatal("unexpected PDF change")
+	}
+	body += "new"
+	if f := check("/download"); f == nil || f.Level != "high" || len(f.Added) > 0 {
+		t.Fatalf("expected PDF change without binary excerpts: %+v", f)
+	}
+	body = "HTML viewer"
+	if f := check("/guide.pdf"); f == nil || f.Level != "medium" {
+		t.Fatalf("viewer mistaken for a PDF: %+v", f)
+	}
+}
+
+func TestFreshnessTruncatesAtCharacterBoundary(t *testing.T) {
+	s := strings.Repeat("a", 299) + "日本語"
+	got := sentences(s + ". " + s)
+	if len(got) != 1 || got[0] != strings.Repeat("a", 299)+"..." {
+		t.Fatal(got)
+	}
+}

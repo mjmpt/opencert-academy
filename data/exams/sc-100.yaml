@@ -1,7 +1,7 @@
 # Microsoft Cybersecurity Architect Expert, exam SC-100.
 # Facts verified on Microsoft Learn on 2026-12-18 from the exam page and SC-100 study guide.
 # Study guide notes skills measured as of October 21, 2026.
-checked: 2026-12-18
+checked: 2026-12-26
 
 exams:
   - id: sc-100
@@ -10,6 +10,7 @@ exams:
     code: SC-100
     version: "skills measured as of October 21, 2026"
     target_for_content: true
+    version_notes: "Microsoft announced an English exam update for 2027-01-19. This course covers the October 2026 outline."
     exam_languages: [en, ja, zh-Hans, ko, de, fr, es, pt-BR, zh-Hant, it]
     language_notes: "Languages as listed on the SC-100 exam page on 2026-12-18. Localized versions follow English updates by about eight weeks."
     question_count: not stated

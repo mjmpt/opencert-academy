@@ -8,6 +8,7 @@ exams:
     code: 200-201
     version: "v1.2 (200-201 CCNACBR)"
     target_for_content: true
+    checked: 2026-12-26
     version_notes: "Cisco renamed the exam from 200-201 CBROPS to 200-201 CCNACBR and the certification from Cisco Certified CyberOps Associate to CCNA Cybersecurity. Exam number 200-201 and topics v1.2 are unchanged; the topics PDF is dated 2025-07-02. Registry id stays cbrops."
     exam_languages: [en]
     question_count: not stated

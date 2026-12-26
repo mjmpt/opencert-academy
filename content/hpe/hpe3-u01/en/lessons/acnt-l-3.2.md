@@ -20,9 +20,9 @@ sources:
     title: "RFC 3411, SNMP Management Framework (IETF)"
     checked: 2026-12-09
     expect: ["SNMP"]
-  - url: https://arubanetworking.hpe.com/techdocs/AOS-CX/10.17.1000/HTML/CLI_10000/GUID-468084D6-7FFD-4423-8F01-D5ACC6DE980F.html
-    title: "show interface (AOS-CX CLI Reference, HPE Aruba Networking)"
-    checked: 2026-12-12
+  - url: https://arubanetworking.hpe.com/techdocs/AOS-CX/10.17/HTML/fundamentals_8400/Content/Chp_IfaceCfg/Iface_cmds/sho-int-10.htm
+    title: "show interface (AOS-CX 10.17 Fundamentals Guide, HPE Aruba Networking)"
+    checked: 2026-12-26
     expect: ["Shows active configurations"]
   - url: https://arubanetworking.hpe.com/techdocs/AOS-CX/10.16/HTML/fundamentals_8100-83xx-93xx-100xx/Content/Chp_Dev_disc/LLDP_cmds/sho-lld-nei-inf-10.htm
     title: "show lldp neighbor-info (HPE AOS-CX Fundamentals Guide)"

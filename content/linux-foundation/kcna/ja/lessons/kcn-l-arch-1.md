@@ -5,7 +5,7 @@ exam_version: Updated KCNA domains and competencies, effective no earlier than 2
 objective_ids:
 - kcn-arch-1
 lang: ja
-title: Observability signals and telemetry pipelines
+title: オブザーバビリティのシグナルとテレメトリの収集経路
 summary: メトリクス、ログ、トレースを選んでクラウドネイティブサービスの動作を診断し、Kubernetesのリソースメトリクスの役割を理解します。
 origin: ai-draft
 sources:

@@ -23,6 +23,18 @@ sources:
     title: "RFC 4443, ICMPv6"
     checked: 2026-11-23
     expect: ["Internet Control Message Protocol"]
+  - url: https://www.rfc-editor.org/rfc/rfc1191
+    title: "RFC 1191, Path MTU Discovery"
+    checked: 2026-12-26
+    expect: ["Path MTU Discovery"]
+  - url: https://www.rfc-editor.org/rfc/rfc4861
+    title: "RFC 4861, Neighbor Discovery for IP version 6"
+    checked: 2026-12-26
+    expect: ["Neighbor Discovery"]
+  - url: https://www.rfc-editor.org/rfc/rfc9293
+    title: "RFC 9293, Transmission Control Protocol"
+    checked: 2026-12-26
+    expect: ["Maximum Segment Size"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -30,7 +42,7 @@ status: draft
 ---
 
 :::brief Post-Change Incident: Branch Router Pings HQ Server, Yet Every Branch User Fails
-Following an overnight routing adjustment, `BR1` pings HQ payroll server `10.100.5.20` with 100% success, yet no laptop on the branch LAN (`192.168.40.0/24`) can reach it. Separately, a VPN tunnel passes small pings cleanly while large SMB file transfers hang indefinitely. Mastering **extended `ping`**, **DF-bit MTU probing**, and **TTL-driven `traceroute`** isolates asymmetric return-route failures and Path MTU blackholes within two minutes.
+After a routing change, BR1 can ping the payroll server at `10.100.5.20`. Laptops on the branch LAN (`192.168.40.0/24`) cannot reach it. A second ticket reports that small pings cross a VPN tunnel while large file transfers stall. Start by choosing the source address that represents each ticket. Then vary one parameter at a time.
 :::
 
 ## ICMP ping symbols and what a reply truly proves
@@ -39,15 +51,11 @@ Following an overnight routing adjustment, `BR1` pings HQ payroll server `10.100
 
 ```text
 Symbol  Meaning
-------  --------------------------------------------------------------
-  !     Echo Reply received (round-trip L3 connectivity succeeded)
-  .     Timeout (packet dropped silently or ICMP blocked by firewall)
-  U     ICMP Destination Unreachable returned by an intermediate router
-  N     Network Unreachable
-  P     Protocol / Port Unreachable
-  M     Could not fragment (DF bit set and packet exceeds link MTU)
-  &     TTL exceeded in transit (often a routing loop)
-  ?     Unknown packet type
+  !     Echo Reply received
+  .     No reply before the timeout
+  U     ICMP Destination Unreachable received
+  M     Fragmentation required but DF set
+  &     TTL expired in transit
 ```
 
 A successful ping proves **bidirectional Layer 3 routing** between that **specific source IP** and destination IP, plus that ICMP is permitted along the path. It does **not** guarantee that TCP 443 or an application daemon is listening.
@@ -62,7 +70,7 @@ Running plain `ping 10.100.5.20` from a router automatically sources packets fro
 |---|---|---|
 | **Source IP / interface** | `ping 10.100.5.20 source 192.168.40.1` | Does return routing, NAT, and ACL policy work for the **LAN subnet**? |
 | **Repeat count** | `ping 10.100.5.20 repeat 100` | Is there intermittent 2% packet loss hidden by 5 probes? |
-| **Datagram size + DF bit** | `ping 10.100.5.20 size 1500 df-bit` | What is the exact **Path MTU** without router fragmentation? |
+| **Datagram size + DF bit** | `ping 10.100.5.20 size 1500 df-bit` | Can a 1500-byte IPv4 datagram cross this path without fragmentation? |
 | **Sweep range** | Interactive `Sweep range of sizes: y` | Pinpoints the exact byte threshold where a GRE/IPsec tunnel drops frames |
 
 ## How `traceroute` maps each hop using IP TTL
@@ -73,14 +81,14 @@ Running plain `ping 10.100.5.20` from a router automatically sources packets fro
 
 | `traceroute` clue | Operational meaning |
 |---|---|
-| `* * *` on hop 2, replies resume on hop 3 | Hop 2 filters ICMP Time Exceeded; **NOT** a broken link |
+| `* * *` at hop 2, replies resume at hop 3 | No timely reply from hop 2. Later probes reached a router farther along the path. |
 | Same pair of router IPs alternating repeatedly | **Layer 3 routing loop** |
 | Stops at hop 3 with `H` or `N` unreachable code | Hop 3 actively rejected the packet (no route or ACL block) |
-| Latency jumps permanently from 12 ms to 140 ms at hop 4 | WAN congestion or long-haul geographic link starting at hop 4 |
+| RTT jumps from 12 ms to 140 ms at hop 4 | Compare several traces and the final RTT. Reply processing and the return path also affect the measurement. |
 
 ## Diagnosing both branch incidents from `BR1`
 
-### 1. Proving the missing HQ return route
+### 1. Check the route back to the branch
 
 ```text
 BR1# ping 10.100.5.20
@@ -97,9 +105,9 @@ BR1# traceroute 10.100.5.20 source 192.168.40.1
   4  *  *  *
 ```
 
-Hop 3 (`HQ-R1` `10.100.0.1`) is the last router answering. Checking `HQ-R1# show ip route 192.168.40.0` immediately returns `% Network not in table`, confirming the missing return route to the branch LAN.
+HQ-R1 at hop 3 replied to the LAN source. Its reply already demonstrates a way back to that address. Check the payroll server’s default gateway and the route from that gateway to `192.168.40.1`. In this ticket, the server uses a different gateway from HQ-R1. A route lookup on the server’s gateway finds no matching branch route or default. Confirm the expected next hop with the routing team before changing it.
 
-### 2. Exposing a GRE/IPsec tunnel MTU blackhole
+### 2. Narrow down the tunnel MTU
 
 ```text
 BR1# ping 10.100.5.20 size 1500 df-bit
@@ -108,26 +116,27 @@ MMMMM
 Success rate is 0 percent (0/5)
 ```
 
-Receiving `M` proves a router along the path needs to fragment the 1500-byte frame over a lower-MTU tunnel (e.g., 1400 bytes) yet cannot because the **Don't Fragment (DF)** bit is set. Lowering the test size until probes succeed (for example `1400` succeeds, `1420` returns `M`) measures the exact Path MTU, which you remediate with tunnel `ip mtu 1400` and **`ip tcp adjust-mss 1360`**.
+An `M` means the datagram needed fragmentation while DF prevented it. A successful 1400-byte test and an `M` at 1420 narrow the path MTU to **1400 through 1419 bytes** on a stable path. Keep the source, destination and route fixed. Try 1410, then narrow the interval until consecutive sizes give different results. A timeout alone cannot establish this boundary.
+
+If 1400 succeeds repeatedly and 1401 requires fragmentation, record 1400 as the measured limit. For IPv4 with 20-byte IP and TCP headers, that leaves 1360 bytes of TCP data. An MSS adjustment affects new TCP connections. It cannot change the size of an ICMP probe or repair a missing route.
 
 ### Asymmetric routing, IPv6 traceroute, and TCP vs ICMP blind spots
 
-Two subtleties separate junior guesswork from fast root-cause isolation with `ping` and `traceroute`:
 - **Asymmetric routing and stateful firewalls**: if `BR1` sends traffic to `HQ` over fiber (`Gi0/0/0`) while `HQ` returns packets through a backup tunnel (`Tu1`), plain `ping` may succeed if routers forward statelessly, yet an inline stateful firewall drops the return TCP `SYN-ACK` because it never saw the outbound `SYN`. Running `traceroute 10.100.5.20 source 192.168.40.1` from `BR1` AND running `traceroute 192.168.40.50 source 10.100.5.20` from the HQ side exposes asymmetric hops immediately.
-- **IPv6 ICMPv6 and link-local pings**: IPv6 has no separate ARP; `ping 2001:db8:acad:10::50` relies on ICMPv6 Neighbor Solicitation (`FF02::1:FF00:0050`). When pinging a directly connected router's **`FE80::` link-local address**, IOS XE prompts for `Output Interface:` because `FE80::/10` is valid on every interface. Moreover, **never block all ICMPv6** at edge ACLs: blocking ICMPv6 Type 2 (`Packet Too Big`) breaks IPv6 Path MTU Discovery completely because IPv6 routers **never fragment packets in transit**.
-- **Testing L4 reachability when ICMP is blocked**: if a server firewall drops ICMP Echo (`. . . . .`), `ping` proves nothing about port 443. Verify ARP/ND first (`show ip arp`), verify routing (`show ip route <dest>`), or test from the router/server with `telnet <ip> 443` / `curl` / `Test-NetConnection` to prove TCP three-way handshake completion.
+- **IPv6 neighbors**. On Ethernet, resolve the next hop using Neighbor Discovery. For an on-link destination this is the destination itself. For a remote server it is usually a router. A cached entry can avoid a new solicitation. Specify the outgoing interface for a link-local address. IPv6 routers cannot fragment transit traffic, so ICMPv6 Packet Too Big messages matter for path MTU discovery.
+- **Testing L4 reachability when ICMP is blocked**: if a server firewall drops ICMP Echo (`. . . . .`), `ping` proves nothing about port 443. Check the next hop with `show ip arp` for IPv4 or `show ipv6 neighbors` for IPv6, verify routing (`show ip route <dest>`), or test from the router/server with `telnet <ip> 443` / `curl` / `Test-NetConnection` to prove TCP three-way handshake completion.
 
 ### Change-window verification and exam-option differentiation
 
-After adding the missing HQ return route for `192.168.40.0/24` and setting `ip tcp adjust-mss 1360` on the GRE tunnel, validate from `BR1` using both `ping 10.100.5.20 source 192.168.40.1 repeat 20` (expect 100% `!`) and `ping 10.100.5.20 size 1400 df-bit` (expect `!`), then run `traceroute 10.100.5.20 source 192.168.40.1` to confirm the final hop answers and no `* * *` stalls remain past hop 3. On CCNA exam questions, discard choices that blame hop 2 for printing `* * *` when hops 3 and 4 respond cleanly, that claim a passing plain `ping` proves an application port (TCP 443) is open, or that test Path MTU without `df-bit`.
+After the approved route change, repeat the LAN-sourced test and check payroll access from a branch laptop. For the tunnel ticket, repeat the DF tests and start a fresh file transfer. Record both outcomes. If a probe returns an explicit fragmentation error, feedback is reaching the sender. A path MTU black hole is a different symptom. Oversized packets disappear and the sender receives no usable feedback.
 
 :::predict Diagnose before checking: why does `traceroute` show `* * *` at hop 2 yet reach hop 5 cleanly in 24 ms?
-Hop 2 is typically a security firewall or hardened core router configured **not to generate ICMP Time Exceeded** messages (or rate-limiting them). Because hops 3, 4, and 5 all respond normally with low latency, **hop 2 is forwarding user traffic cleanly** and is not dropping packets.
+The later replies show that some probes made it past hop 2. The router might limit ICMP replies, or a reply could be delayed or filtered. Test the application from the affected laptop before ruling out intermittent loss.
 :::
 
 :::warning Common `ping` and `traceroute` pitfalls on CCNA 200-301 v2.0
 - **Testing only with plain `ping` from a router**: defaults to the router's egress WAN IP and hides missing return routes or ACL blocks affecting the user LAN subnet.
-- **Testing Path MTU without `df-bit`**: routers silently fragment large pings, hiding the exact MTU mismatch that stalls real TCP sessions (which set DF by default).
+- **Testing without DF**. A router may fragment a large IPv4 datagram. The reply then tells you little about the largest unfragmented size.
 - **Declaring a router dead because it prints `* * *` mid-traceroute**: inspect whether later hops still answer before suspecting packet loss.
 - **Assuming failed `ping` proves the server is offline**: host firewalls frequently drop ICMP Echo while permitting TCP 443/22.
 - **Forgetting IOS abort shortcut**: press **Ctrl+Shift+6** (`^^`) to cancel a hung DNS lookup or long `traceroute`.

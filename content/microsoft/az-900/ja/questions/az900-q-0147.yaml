@@ -11,6 +11,6 @@ options:
 explanation:
   correct: "Purviewのリネージは、データの出所と移動経路を示します。"
   wrong:
-    a: "コスト見積もりです。"
-    b: "関係ありません。"
-    c: "Defender for Cloudの機能です。"
+    a: "料金計算ツールは予定している使用量からコストを見積もります。"
+    b: "リソースロックは Azure リソースの変更や削除を制限します。"
+    c: "Defender for Cloud のセキュリティスコアは環境のセキュリティ状態を示します。"

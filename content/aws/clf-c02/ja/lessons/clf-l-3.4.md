@@ -4,7 +4,7 @@ exam: clf-c02
 exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
 objective_ids: [clf-3.4]
 lang: ja
-title: "AWS database: RDS、Aurora、DynamoDB、purpose-built engine"
+title: "用途に合わせて RDS、Aurora、DynamoDB などのデータベースを選ぶ"
 summary: "managed と self-managed database、relational と NoSQL、read replica と Multi-AZ failover、AWS DMS migration を使い分けます。"
 origin: ai-draft
 sources:
