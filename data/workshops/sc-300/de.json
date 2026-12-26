@@ -1,0 +1,137 @@
+[
+  [
+    "Gastkonto wiederherstellen",
+    "Eine Partnerperson hat den Arbeitgeber gewechselt und kann die E-Mail-Adresse eines bestehenden Gastkontos nicht mehr verwenden. Das aktuelle Objekt, seine Gruppenmitgliedschaften und der Anwendungszugriff sollen erhalten bleiben, während eine neue Einladung versendet wird.",
+    [
+      [
+        "sc300-q-0010",
+        "Einladung für Gastkonto erneuern",
+        "Gast löschen und neue Adresse einladen",
+        "Redemption-Status zurücksetzen und neue Einladung senden",
+        "Vor der Einladung alle Gruppenmitgliedschaften entfernen",
+        "Behalten Sie das vorhandene Gastobjekt und erneuern Sie dessen Einladungslink.",
+        "Durch das Zurücksetzen des Redemption-Status bleiben die Objekt-ID des Gastkontos, Mitgliedschaften und Berechtigungen erhalten. Eine neue Einladung ist anschließend möglich."
+      ]
+    ]
+  ],
+  [
+    "Verzeichnisansicht für Gäste einschränken",
+    "Ein Compliance-Ticket meldet, dass B2B-Gäste Verzeichniseinträge außerhalb ihrer eigenen Profile durchsuchen können. Legen Sie die Tenant-Option so fest, dass Gäste keine anderen Benutzer, Gruppen oder Mitgliedschaften auflisten können.",
+    [
+      [
+        "sc300-q-0009",
+        "Zugriffsbeschränkung für Gastbenutzer",
+        "Gäste können alle Benutzer lesen",
+        "Gäste können nur auf Eigenschaften und Mitgliedschaften ihres eigenen Objekts zugreifen",
+        "Gäste können Benutzer, aber keine Gruppen auflisten",
+        "Wählen Sie die restriktivste Option für die Verzeichnissichtbarkeit.",
+        "Wenn der Gastzugriff auf eigene Eigenschaften und Mitgliedschaften beschränkt wird, ist das Auflisten des Verzeichnisses nicht möglich."
+      ]
+    ]
+  ],
+  [
+    "Gelöschtes Mitarbeiterkonto wiederherstellen",
+    "Ein Administrator hat vor weniger als zwei Wochen ein reines Cloud-Mitarbeiterkonto gelöscht und nicht endgültig entfernt. Stellen Sie das ursprüngliche Konto wieder her, damit die Person dieselbe Identität und die meisten Mitgliedschaften behält.",
+    [
+      [
+        "sc300-q-0005",
+        "Gelöschten Benutzer wiederherstellen",
+        "Ersatzkonto mit demselben Namen erstellen",
+        "Soft-gelöschten Benutzer innerhalb von 30 Tagen wiederherstellen",
+        "Warten, bis das gelöschte Objekt endgültig entfernt wird",
+        "Stellen Sie das vorhandene Objekt wieder her, bevor dessen Aufbewahrungszeitraum endet.",
+        "Ein soft-gelöschter Benutzer kann 30 Tage lang mit seiner ursprünglichen Object ID und den meisten Mitgliedschaften wiederhergestellt werden."
+      ]
+    ]
+  ],
+  [
+    "Vertrauenswürdige Shared Channels vorbereiten",
+    "Zwei Partner-Tenants richten Teams Shared Channels ohne Gastobjekte ein. Außerdem benötigen sie eine automatische Bereitstellung für den Benutzerlebenszyklus und keine Zustimmungsaufforderung bei Einladungen. Aktivieren Sie die erforderlichen tenantübergreifenden Einstellungen.",
+    [
+      [
+        "sc300-q-0011",
+        "B2B direct connect",
+        "Nur eingehenden Zugriff aktivieren",
+        "B2B direct connect für eingehenden und ausgehenden Zugriff aktivieren",
+        "Für jeden Shared-Channel-Benutzer ein Gastkonto erstellen",
+        "Für Shared Channels müssen eingehende und ausgehende Einstellungen übereinstimmen.",
+        "B2B direct connect unterstützt Shared Channels ohne Gastobjekte und muss in beide Richtungen aktiviert sein."
+      ],
+      [
+        "sc300-q-0012",
+        "Tenantübergreifende Benutzerbereitstellung",
+        "Gastkonten in beiden Tenants manuell erstellen",
+        "Cross-tenant synchronization aktivieren und Einladungen in eingehenden und ausgehenden Einstellungen automatisch einlösen",
+        "Einlösung von Einladungen nur im Quell-Tenant aktivieren",
+        "Nutzen Sie Synchronisierung für Lebenszyklusänderungen und konfigurieren Sie automatische Einlösung auf beiden Seiten.",
+        "Cross-tenant synchronization stellt Benutzer bereit und aktualisiert sie. Die automatische Einlösung in beide Richtungen unterdrückt Zustimmungsaufforderungen."
+      ]
+    ]
+  ],
+  [
+    "App und Zustimmungsweg eingrenzen",
+    "Ein Mitarbeiterportal wird von Beschäftigten und B2B-Gästen genutzt, die bereits Gastkonten im Tenant haben. Benutzer sollen selbst nur grundlegenden Berechtigungen verifizierter Herausgeber zustimmen können. Andere Anfragen sollen an einen prüfbaren Administratorworkflow gehen.",
+    [
+      [
+        "sc300-q-0041",
+        "Zielgruppe der App-Registrierung",
+        "Konten bei beliebigen Identitätsanbietern",
+        "Nur Konten in diesem Organisationsverzeichnis",
+        "Nur persönliche Microsoft-Konten",
+        "Bestehende B2B-Gäste melden sich über Gastobjekte im Host-Tenant an.",
+        "B2B-Gäste verwenden Gastkonten im Host-Tenant. Daher sollte die App mandantenspezifisch sein."
+      ],
+      [
+        "sc300-q-0039",
+        "Benutzerzustimmung und Prüfung",
+        "Zustimmung zu jeder App und Berechtigung zulassen",
+        "Verifizierte Herausgeber und Berechtigungen mit geringem Risiko zulassen, mit Administratorzustimmungsworkflow",
+        "Benutzerzustimmung deaktivieren und keinen Anforderungsworkflow bereitstellen",
+        "Erlauben Sie Selbstzustimmung für geringes Risiko und leiten Sie andere Anfragen zur Prüfung weiter.",
+        "Wenn die Zustimmung auf verifizierte Herausgeber und Berechtigungen mit geringem Umfang beschränkt ist, werden andere Anfragen an den Administratorworkflow weitergeleitet."
+      ]
+    ]
+  ],
+  [
+    "Partnerzugriff von der Einladung bis zur Prüfung absichern",
+    "Die Kontakt-E-Mail-Adresse einer Partnerperson hat sich während einer vierteljährlichen Zugriffsprüfung geändert. Erneuern Sie die Einladung, verlangen Sie von Beratern die Zustimmung zur aktuellen NDA und prüfen Sie den Anwendungszugriff mit Hinweisen auf Inaktivität. Abgelehnte Benutzer müssen nach der Prüfung den App-Zugriff verlieren.",
+    [
+      [
+        "sc300-q-0040",
+        "My Apps-Sammlung",
+        "App zu Finance Apps hinzufügen, um Benutzern Berechtigungen zu erteilen",
+        "Sammlung zum Organisieren von Kacheln für Benutzer verwenden, die bereits Zugriff auf die App haben",
+        "App zur Sammlung hinzufügen und keinen Benutzern zuweisen",
+        "Halten Sie die Darstellung getrennt von der Zugriffszuweisung.",
+        "App-Sammlungen organisieren Kacheln für Benutzer, die bereits zum Zugriff auf eine App berechtigt sind. Das Hinzufügen einer App erteilt keine Berechtigungen."
+      ],
+      [
+        "sc300-q-0055",
+        "Entscheidungshilfe für inaktive Benutzer",
+        "Anmeldeinaktivitätshinweise deaktivieren",
+        "Entscheidungshilfe No sign-in within 30 days aktivieren",
+        "Bei keiner kürzlichen Anmeldung eine Genehmigung vorschlagen",
+        "Konfigurieren Sie die Entscheidungshilfe für den angegebenen Inaktivitätszeitraum.",
+        "Die Entscheidungshilfe zeigt automatisierte Empfehlungen zum Genehmigen oder Ablehnen auf Grundlage der Anmeldeinaktivität an."
+      ],
+      [
+        "sc300-q-0056",
+        "Zuweisungsanforderung für Enterprise-App",
+        "Assignment required? auf No setzen",
+        "Assignment required? auf Yes setzen",
+        "Allen Tenant-Benutzern unabhängig von einer Zuweisung die Anmeldung erlauben",
+        "Prüfen Sie, ob die App ihre Zuweisungen unter Users and groups bei der Anmeldung erzwingt.",
+        "Wenn Assignment required? auf No gesetzt ist, können Benutzer weiterhin Tokens erhalten, nachdem sie aus der App-Zuweisung entfernt wurden."
+      ],
+      [
+        "sc300-q-0054",
+        "Entfernen synchronisierter Gruppenmitglieder",
+        "Warten, bis Entra die synchronisierten Mitglieder automatisch entfernt",
+        "Abgelehnte Mitgliedschaften in der lokalen AD DS entfernen",
+        "Die synchronisierte Gruppe während der Prüfung in eine Cloudgruppe umwandeln",
+        "Ändern Sie die Mitgliedschaft in dem Verzeichnis, das die synchronisierte Gruppe verwaltet.",
+        "Die lokale AD DS ist für synchronisierte Gruppen maßgeblich. Entra-Prüfungen können Entfernungen daher nicht automatisch zurückschreiben."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "Restore the loop-protected desk port",
+    "A classroom port is down after loop protection detected a return path. Keep the protective control in place while restoring only the affected endpoint connection.",
+    [
+      [
+        "a86-q-0071",
+        "Desk port loop state",
+        "Leave the port disabled without checking the loop",
+        "Remove the loop source, then restore and verify the port",
+        "Disable loop protection across the switch",
+        "Treat the down reason as evidence and remove the cause first.",
+        "The brief down reason names loop detection as the cause. Loop protection disabled the port when its probe returned, which is the designed protective action."
+      ]
+    ]
+  ],
+  [
+    "Repair the slow copper link",
+    "A classroom link negotiates at 100 Mbps half duplex and errors rise under load. Accept only if the physical link can support the designed Gigabit service.",
+    [
+      [
+        "a86-q-0074",
+        "Link negotiation and plant",
+        "Force 100 Mbps half duplex",
+        "Restore auto negotiation and repair the cable plant",
+        "Ignore errors because link is up",
+        "Use the speed and error pattern to inspect the physical path.",
+        "Wrong negotiated speed and duplex with climbing errors is a Layer 1 plant or negotiation fault. Auto negotiation at both ends plus plant repair is the cure."
+      ]
+    ]
+  ],
+  [
+    "Separate ICMP from the application fault",
+    "A host cannot ping a server, but its TCP application connection succeeds. Close the ticket with evidence that explains both results.",
+    [
+      [
+        "a86-q-0079",
+        "Incident conclusion",
+        "Declare the server unreachable from ping alone",
+        "Record ICMP failure while confirming the TCP service works",
+        "Change VLAN membership without checking the service",
+        "Compare the protocol tested by ping with the working application flow.",
+        "Ping tests ICMP only. Policy can deny ICMP while permitting the TCP service flow, so the application success carries the stronger service evidence."
+      ]
+    ]
+  ],
+  [
+    "Form the redundant uplink",
+    "Two switches need a resilient two-link uplink carrying VLANs 20 and 99, with VLAN 99 untagged. Apply the policy to the logical aggregate.",
+    [
+      [
+        "a86-q-0064",
+        "LAG negotiation mode",
+        "Both members passive",
+        "LACP active on the logical LAG",
+        "Static unrelated links",
+        "Ensure negotiation starts and configure the aggregate as one interface.",
+        "LAG policy lives on the lag interface: trunk native, allowed list and LACP mode active, with physical ports joining through the lag member command."
+      ],
+      [
+        "a86-q-0065",
+        "Uplink identity check",
+        "Trust the old patch record",
+        "Confirm LLDP chassis and port at each end",
+        "Assume matching labels prove the path",
+        "Verify the connected neighbour before closing the recabling ticket.",
+        "LLDP neighbour information reports directly connected chassis and port identity, exposing swapped uplinks that configuration review cannot see."
+      ]
+    ]
+  ],
+  [
+    "Roll out fleet capacity changes",
+    "A new firmware release and capacity review affect several closets. Stage the release safely and open work before sustained resource pressure causes an outage.",
+    [
+      [
+        "a86-q-0085",
+        "Firmware rollout",
+        "Upgrade all switches at once",
+        "Pilot one switch with checkpoints and rollback ready",
+        "Start fleet rollout without a validation step",
+        "Limit first exposure and define how to recover within the window.",
+        "Staged patching with checkpoints and validation on one switch first proves the release before fleet exposure, with rollback ready within the window."
+      ],
+      [
+        "a86-q-0086",
+        "Capacity ticket trigger",
+        "Wait for PoE denials or a failed uplink",
+        "Open capacity work from sustained allocation and peak use",
+        "Use only a quiet-period sample",
+        "Act on repeated measured pressure before service is denied.",
+        "Threshold based administration tickets capacity work from measured allocation and peak utilisation, before denials and saturation become user outages."
+      ]
+    ]
+  ],
+  [
+    "Commission a routed lab VLAN",
+    "A new lab subnet needs local gateway service, matching DHCP leases, and routes to the data centre and internet. Accept only if hosts get valid addresses and both paths use the core.",
+    [
+      [
+        "a86-q-0066",
+        "Lab VLAN gateway SVI",
+        "VLAN exists with no interface address",
+        "Assign the planned gateway address to the VLAN interface",
+        "Put the gateway address on an unrelated access port",
+        "Local switching alone does not provide a routed exit.",
+        "The SVI supplies the gateway address inside the VLAN. Without interface vlan addressing, members switch locally and have no routed exit."
+      ],
+      [
+        "a86-q-0069",
+        "DHCP scope subnet",
+        "Offer the previous subnet range",
+        "Offer addresses from the new SVI subnet",
+        "Offer addresses from an unrelated VLAN",
+        "Make the service scope match the gateway network.",
+        "Addressing service must match the SVI subnet. A scope offering the old range sends hosts into the wrong subnet or nowhere, despite correct switching and gateway addressing."
+      ],
+      [
+        "a86-q-0068",
+        "Data centre summary route (core 10.10.0.2)",
+        "Route 172.16.0.0/16 via the disconnected router",
+        "Route 172.16.0.0/16 via 10.10.0.2",
+        "Route 10.10.0.2/32 via 172.16.0.0",
+        "Enter the destination prefix first and the reachable core next hop.",
+        "CX static route syntax names the prefix first and the next hop second, for both the default /0 route and the 172.16 summary through the core neighbour."
+      ],
+      [
+        "a86-q-0083",
+        "Change inventory record",
+        "Leave the old serial, address, and firmware",
+        "Record the new serial, address, and firmware",
+        "Record only the closet name",
+        "Update the operational record while the change details are available.",
+        "Records are infrastructure when updated per change. Stale inventory directly causes wrong addressing and monitoring actions later."
+      ]
+    ]
+  ]
+]

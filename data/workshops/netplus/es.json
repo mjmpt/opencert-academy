@@ -1,0 +1,137 @@
+[
+  [
+    "Corregir la puerta de enlace de la sucursal",
+    "Una sucursal puede acceder a las impresoras locales, pero no a la sede central. Restaure la ruta aprobada más sencilla y verifique el recorrido del enlace.",
+    [
+      [
+        "netp-q-0105",
+        "Puerta de enlace predeterminada de la sucursal",
+        "Sin configurar",
+        "Dirección del router configurado en la subred de la sucursal",
+        "Dirección de un servidor DNS público",
+        "La conectividad local sugiere revisar la ruta de salida de la subred.",
+        "Una puerta de enlace correcta permite que el tráfico salga de la subred local."
+      ]
+    ]
+  ],
+  [
+    "Reparar la concesión DHCP de la nueva VLAN",
+    "Los clientes de una VLAN nueva se asignan direcciones por sí mismos aunque exista el ámbito DHCP. Restaure la entrega de direcciones a través del límite de enrutamiento.",
+    [
+      [
+        "netp-q-0072",
+        "Reenvío DHCP de la VLAN",
+        "No hay relay configurado",
+        "El relay reenvía las solicitudes al servidor DHCP",
+        "Se trasladó el servidor DHCP a la VLAN de invitados",
+        "Las difusiones DHCP no atraviesan routers sin un relay.",
+        "Un relay reenvía la solicitud al servidor a través del límite de enrutamiento."
+      ]
+    ]
+  ],
+  [
+    "Restaurar el acceso mediante nombres",
+    "Los usuarios acceden a la aplicación por IP, pero no mediante el nombre del servicio. Restaure la resolución de nombres y verifique la fuente de hora del servidor.",
+    [
+      [
+        "netp-q-0103",
+        "Servidor DNS del cliente",
+        "Dirección inaccesible",
+        "Resolvedor DNS corporativo accesible",
+        "Dirección de la puerta de enlace predeterminada",
+        "El acceso por IP funciona, así que revise la resolución de nombres.",
+        "Si la conectividad IP funciona y fallan los nombres, el problema apunta a DNS."
+      ]
+    ]
+  ],
+  [
+    "Cambiar la ruta principal de forma segura",
+    "Es necesario corregir una ruta durante el horario laboral. Mantenga los pasos de aprobación y recuperación, y prepare un mapa de red útil para quienes revisan el cambio.",
+    [
+      [
+        "netp-q-0059",
+        "Proceso de cambio de ruta principal",
+        "Editar el sistema activo sin revisión",
+        "Aprobar, programar, probar y preparar la reversión",
+        "Pedir a un compañero que observe después del cambio",
+        "Planifique y apruebe el cambio antes de tocar producción.",
+        "La gestión de cambios incluye una ventana de mantenimiento y un plan de reversión."
+      ],
+      [
+        "netp-q-0060",
+        "Registro de cambios de red",
+        "Solo distribución física de los racks",
+        "Diagrama lógico con VLAN, subredes y rutas",
+        "Lista de números de contacto del personal",
+        "Muestre las rutas afectadas por el cambio.",
+        "Los diagramas lógicos muestran el enrutamiento y los flujos de tráfico."
+      ]
+    ]
+  ],
+  [
+    "Proteger la administración de la sucursal",
+    "El equipo de red necesita administrar los routers de forma controlada y disponer de acceso de consola resiliente durante una interrupción de producción.",
+    [
+      [
+        "netp-q-0082",
+        "Autorización de comandos del router",
+        "Cuenta de administrador local compartida sin registros",
+        "Autorización y registro por comando mediante TACACS+",
+        "Inicio de sesión en el portal de Wi-Fi para invitados",
+        "Use un control que pueda autorizar y registrar cada comando.",
+        "TACACS+ admite autorización y registro por comando."
+      ],
+      [
+        "netp-q-0078",
+        "Ruta de acceso a la consola",
+        "Solo VLAN de producción",
+        "Ruta de administración fuera de banda independiente",
+        "Reenvío de puertos desde Internet público",
+        "Mantenga disponible una ruta independiente durante un fallo de la red de producción.",
+        "La administración fuera de banda sigue disponible durante las interrupciones de producción."
+      ]
+    ]
+  ],
+  [
+    "Preparar la ventana de recuperación de la sucursal",
+    "Tras una interrupción, aísle a los invitados de una sucursal. El negocio acepta perder como máximo una hora de pedidos. Pruebe la restauración de los servicios y confirme la recuperación antes de cerrar el ticket.",
+    [
+      [
+        "netp-q-0084",
+        "Ubicación de la red de invitados",
+        "La misma VLAN que Finanzas",
+        "VLAN de invitados separada con reglas de firewall",
+        "VLAN de servidores sin reglas",
+        "Aísle los dispositivos de invitados de los sistemas del negocio.",
+        "La segmentación limita el alcance y contiene los incidentes."
+      ],
+      [
+        "netp-q-0068",
+        "Intervalo de replicación de datos de pedidos (RPO ≤ 1 h)",
+        "Cada 4 horas",
+        "Cada 1 hora",
+        "Una vez al día",
+        "Ajuste la frecuencia de replicación al período de pérdida de datos aceptado.",
+        "El RPO es la pérdida máxima de datos aceptable, expresada como tiempo."
+      ],
+      [
+        "netp-q-0071",
+        "Tipo de ejercicio de recuperación",
+        "Ejecutar una conmutación por error real en producción",
+        "Ejercicio de simulación guiada",
+        "Desactivar el router de la sucursal",
+        "Elija un ejercicio que no cambie los sistemas de producción.",
+        "Una simulación guiada comprueba el plan sin afectar los sistemas."
+      ],
+      [
+        "netp-q-0098",
+        "Cierre del ticket del incidente",
+        "Cerrar después de aplicar una corrección",
+        "Verificar el servicio, prevenir la recurrencia y documentar",
+        "Cerrar cuando se programe el cambio",
+        "Confirme el resultado y registre lo ocurrido.",
+        "La verificación y la documentación completan el proceso de resolución de problemas."
+      ]
+    ]
+  ]
+]

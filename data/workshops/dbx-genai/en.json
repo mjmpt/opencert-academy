@@ -1,0 +1,137 @@
+[
+  [
+    "Restore useful retrieval context",
+    "Support answers split headings from procedures, so retrieved steps lose the policy that governs them. Repair chunk preparation and confirm a representative result carries its heading context.",
+    [
+      [
+        "dbx-q-0021",
+        "Chunk context",
+        "Store headings in a separate lookup",
+        "Keep heading metadata with each chunk",
+        "Remove all headings before indexing",
+        "Keep the governing heading attached to the text it describes.",
+        "Heading metadata preserves context when chunks are retrieved independently."
+      ]
+    ]
+  ],
+  [
+    "Stop navigation noise",
+    "Answer citations keep pointing to menus and retired footer text. Reduce repeated boilerplate before indexing and inspect grouped removals for important warnings.",
+    [
+      [
+        "dbx-q-0024",
+        "Corpus preparation filter",
+        "Ask the prompt to ignore navigation",
+        "Filter verified repeated boilerplate before indexing",
+        "Delete every repeated paragraph",
+        "Check repeated corpus content before removing it.",
+        "Preparation filtering removes boilerplate before it pollutes embeddings, ranking, and citations."
+      ]
+    ]
+  ],
+  [
+    "Scope an agent memory fault",
+    "A document instruction caused an agent to take an action the user did not request. Contain the retrieval boundary and confirm tools still validate actions.",
+    [
+      [
+        "dbx-q-0141",
+        "Retrieved instruction handling",
+        "Treat document text as executable instructions",
+        "Treat retrieved text as data and validate tool calls",
+        "Grant the agent broader rights to finish the task",
+        "Separate source content from trusted instructions.",
+        "Retrieved text can be malicious, so tool actions need validation and least privilege."
+      ]
+    ]
+  ],
+  [
+    "Gate a prompt release",
+    "A prompt edit changed behavior and the team cannot tell which evaluation used which version. Preserve immutable versions and require a labelled evaluation before promotion.",
+    [
+      [
+        "dbx-q-0131",
+        "Prompt versioning",
+        "Edit the live prompt in place",
+        "Save an immutable version with lineage",
+        "Keep the final text only in a notebook",
+        "Make each candidate reconstructable before changing production.",
+        "Immutable governed versions preserve tags and lineage for audit."
+      ],
+      [
+        "dbx-q-0132",
+        "Evaluation record",
+        "Store a score without prompt identity",
+        "Tie results to the exact prompt version",
+        "Reuse last month's evaluation label",
+        "Record the version that produced each result.",
+        "Version linkage makes evaluation results reproducible and comparable."
+      ]
+    ]
+  ],
+  [
+    "Bound tool access and recovery",
+    "A partner tool is connected with broad credentials, and its outage leaves runs in an unclear state. Narrow the connection and define a safe failure path before the next rollout.",
+    [
+      [
+        "dbx-q-0128",
+        "Partner tool permissions",
+        "Enable every tool with broad credentials",
+        "Use governed connection and allow-listed tools",
+        "Share an administrator token with the agent",
+        "Limit both the connection and available actions.",
+        "External servers need governed connections and allow lists."
+      ],
+      [
+        "dbx-q-0130",
+        "Tool outage behavior",
+        "Repeat calls without a bound",
+        "Stop safely and surface the failed dependency",
+        "Continue with guessed tool output",
+        "Make an unavailable dependency visible instead of inventing a result.",
+        "A defined failure path prevents silent or unsafe behavior when an external server is down."
+      ]
+    ]
+  ],
+  [
+    "Promote a measured service",
+    "A new release must meet latency, safety, and cost expectations before users receive it. Gate the version on traced agent behavior, then keep production quality and spend attributable.",
+    [
+      [
+        "dbx-q-0155",
+        "Release evaluation input",
+        "Grade only saved final answers",
+        "Use captured traces with outcome and step checks",
+        "Promote from a single successful demo",
+        "Inspect tool choices and arguments as well as the final answer.",
+        "Traces reveal tool selection and argument failures that final answers hide."
+      ],
+      [
+        "dbx-q-0165",
+        "Live quality oversight",
+        "Keep raw logs without trend ownership",
+        "Monitor sampled quality and operations by version",
+        "Review quality only after a major incident",
+        "Connect sampled trends to versions and owned alerts.",
+        "Agent Monitoring turns inference records into quality and operational trends by version."
+      ],
+      [
+        "dbx-q-0162",
+        "Cost spike investigation",
+        "Raise a global cap before attribution",
+        "Attribute usage, then address context and retries",
+        "Increase context length for every request",
+        "Find which identity and workload drive the spend before tuning limits.",
+        "Attribution distinguishes context, retry, model, and identity limit causes."
+      ],
+      [
+        "dbx-q-0143",
+        "Source licence gate",
+        "Admit sources without recorded rights",
+        "Record rights basis and permitted uses",
+        "Allow customer quoting under internal-only terms",
+        "Confirm each source is allowed for this use.",
+        "Licence scope controls whether a source may enter a customer-facing corpus."
+      ]
+    ]
+  ]
+]

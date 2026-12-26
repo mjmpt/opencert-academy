@@ -1,0 +1,137 @@
+[
+  [
+    "修復推論映像檔提取失敗",
+    "Container App 修訂版本無法提取私有推論映像檔。工作負載使用 managed identity，registry 使用 RBAC Registry Permissions。請設定身分識別權限，讓修訂版本無須儲存 registry 密碼即可啟動。",
+    [
+      [
+        "ai200-q-0002",
+        "工作負載映像檔提取角色",
+        "在 registry 上授予 Contributor",
+        "將 AcrPull 指派給工作負載 managed identity",
+        "將 registry 管理員密碼儲存在 app setting",
+        "確認應用程式用哪個身分識別提取映像檔",
+        "AcrPull 可透過 RBAC Registry Permissions，讓 managed identity 無密碼提取映像檔。"
+      ]
+    ]
+  ],
+  [
+    "修正 AKS Service 端點",
+    "Pods 狀態為 Ready，但透過 ClusterIP Service 傳送的要求失敗，且端點清單是空的。請修正 selector 欄位，讓流量送達預期的 pods。",
+    [
+      [
+        "ai200-q-0012",
+        "Service pod selector",
+        "app: embedding-api",
+        "符合 Ready 工作負載 pods 上的 labels",
+        "選取 namespace 中的每個 pod",
+        "比較 Service selector 與 pod labels",
+        "Service 會為 labels 符合 selector 的 Ready pods 建立端點。"
+      ]
+    ]
+  ],
+  [
+    "避免模型過早重新啟動",
+    "模型 pod 需要 45 秒載入權重，但 Kubernetes 在初始化完成前就重新啟動它。請更新探查行為，讓啟動程序完成後再交由健康檢查接手。",
+    [
+      [
+        "ai200-q-0011",
+        "模型容器探查設定",
+        "從程序啟動時就使用 liveness 檢查",
+        "為緩慢的初始化程序新增 startupProbe",
+        "永久停用所有健康探查",
+        "保護初始化流程，同時保留後續健康檢查",
+        "startup probe 會延後 liveness 與 readiness 檢查，直到啟動成功。"
+      ]
+    ]
+  ],
+  [
+    "維持 Service Bus worker 的可靠性",
+    "PDF 處理 worker 處理工作所需時間超過佇列鎖定期限，且必須保留同一文件更新工作的順序。請設定兩項訊息處理控制，以符合這些需求。",
+    [
+      [
+        "ai200-q-0035",
+        "長時間處理的鎖定",
+        "使用固定 60 秒鎖定，過期時重試",
+        "使用 PeekLock 搭配 AutoLockRenewer",
+        "處理前使用 ReceiveAndDelete",
+        "選擇保留訊息並續租鎖定的模式",
+        "AutoLockRenewer 會在長時間處理完成前延長訊息鎖定。"
+      ],
+      [
+        "ai200-q-0037",
+        "每份文件的處理順序",
+        "讓所有 worker 依佇列抵達順序處理全部訊息",
+        "以 document_id 設定 session_id 並處理各個 sessions",
+        "為每份文件設定相同的單一全域 session",
+        "以各文件識別碼作為排序範圍",
+        "Sessions 會保留同一 session 內的 FIFO 順序，不同 sessions 則可平行處理。"
+      ]
+    ]
+  ],
+  [
+    "強化密碼輪替流程",
+    "AI worker 會讀取正式環境的 secret，自動化 function 則輪替雙槽憑證。請設定 secret 存取與輪替方式，讓工作者重新整理憑證時目前作用中的槽仍有效。",
+    [
+      [
+        "ai200-q-0048",
+        "Worker secret 讀取角色",
+        "在 Key Vault 上授予 Contributor",
+        "將 Key Vault Secrets User 授予工作負載身分識別",
+        "將訂用帳戶 Owner 授予工作負載身分識別",
+        "使用讀取 secret 值所需的最低權限資料角色",
+        "Key Vault Secrets User 會授予讀取 secret 值的資料平面權限。"
+      ],
+      [
+        "ai200-q-0052",
+        "憑證槽輪替",
+        "先重新產生作用中的憑證槽",
+        "重新產生非作用中的槽，並讓 worker 重新整理",
+        "在所有 worker 重新啟動前停用兩個槽",
+        "在轉換期間維持目前憑證有效",
+        "更新非作用中的槽，可讓使用快取的 worker 逐步轉換，同時不中斷作用中的憑證。"
+      ]
+    ]
+  ],
+  [
+    "營運具追蹤能力的文件處理流程",
+    "新的擷取服務會儲存文件區塊並處理佇列訊息，且必須為 on-call 人員提供實用的失敗訊號。啟用流程前，請設定儲存、訊息傳遞與監控的四項連動控制。",
+    [
+      [
+        "ai200-q-0015",
+        "已知文件查詢",
+        "每個已知 ID 都執行跨分割區 SQL 查詢",
+        "使用 read_item 搭配文件 ID 與 partition key",
+        "掃描 container 以尋找相符文字",
+        "使用已知的 key 值直接讀取",
+        "指定項目 ID 與 partition key 的 point read 不需要執行 SQL 查詢。"
+      ],
+      [
+        "ai200-q-0036",
+        "格式錯誤訊息處理",
+        "重試無效 payload，直到達到 MaxDeliveryCount",
+        "將訊息移至 dead-letter queue，並附上診斷中繼資料",
+        "刪除訊息但不記錄原因",
+        "將無法處理的 payload 連同背景資訊送至 dead-letter queue",
+        "將 poison message 移至 dead-letter queue 可避免重複處理，並保留診斷中繼資料。"
+      ],
+      [
+        "ai200-q-0055",
+        "Python 服務追蹤",
+        "為每個要求新增自訂 print statements",
+        "設定 Azure Monitor OpenTelemetry Distro",
+        "將 spans 傳送到無關的本機檔案",
+        "使用 Azure Monitor 的標準 OpenTelemetry 整合",
+        "Azure Monitor OpenTelemetry Distro 是 Application Insights 的標準 Python 整合。"
+      ],
+      [
+        "ai200-q-0060",
+        "Dead-letter 通知",
+        "每天手動檢查佇列一次",
+        "使用 metric alert 與 Action Group 傳送通知",
+        "只用 percentile log query 查詢數值型佇列計數器",
+        "監視平台 metric 並轉送通知",
+        "Metric alerts 會評估平台計數器，Action Groups 則會傳送電子郵件或 webhook 通知。"
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "Missing data mount",
+    "A data partition is mounted during maintenance, but the application loses it after a reboot. Make the mount persistent using the verified filesystem identity.",
+    [
+      [
+        "linux-q-0010",
+        "persistent mount source (UUID 8c1f-2a90)",
+        "/dev/sdb1",
+        "UUID=8c1f-2a90",
+        "/dev/sdc1",
+        "Use a stable filesystem identifier rather than detection order.",
+        "An fstab entry applies the mount at boot."
+      ]
+    ]
+  ],
+  [
+    "Remote service timeout",
+    "The health check passes on the host. A firewall already filters client traffic. Bind the IPv4 listener to all local interfaces so approved remote clients can connect.",
+    [
+      [
+        "linux-q-0013",
+        "service bind address",
+        "127.0.0.1",
+        "0.0.0.0",
+        "127.0.1.1",
+        "Check whether the listener accepts connections beyond the local host.",
+        "A loopback bind serves only local clients."
+      ]
+    ]
+  ],
+  [
+    "Service restart loop",
+    "A service is enabled at boot but fails shortly after starting. Set the unit to run under a dedicated account and use a stable executable path.",
+    [
+      [
+        "linux-q-0045",
+        "service runtime state",
+        "enabled and inactive",
+        "enabled and active",
+        "disabled and active",
+        "Boot enablement does not show whether the service is currently healthy.",
+        "Enablement and activity are separate states and both need checking."
+      ]
+    ]
+  ],
+  [
+    "Safe account update",
+    "A returning builder needs access to one group while retaining existing supplementary groups. Keep the account intact and confirm the final membership.",
+    [
+      [
+        "linux-q-0035",
+        "supplementary group update",
+        "usermod -G docker builder",
+        "usermod -aG docker builder",
+        "usermod -G docker,ops builder",
+        "The update must add a supplementary group without replacing the current list.",
+        "The append flag adds the group while keeping existing supplementary groups."
+      ],
+      [
+        "linux-q-0034",
+        "temporary account lock",
+        "userdel builder",
+        "passwd -l builder",
+        "usermod -L -r builder",
+        "Choose the reversible action that disables password login and preserves files.",
+        "Password locking disables password login without deleting the account home."
+      ]
+    ]
+  ],
+  [
+    "Persistent package service setting",
+    "A vendor package update must not erase the local service override. Set the local value in the supported override location and reload systemd definitions.",
+    [
+      [
+        "linux-q-0048",
+        "unit override location",
+        "edit /lib/systemd/system/agent.service",
+        "create a systemd drop-in override",
+        "append to the vendor unit file",
+        "Keep local configuration separate from the packaged unit.",
+        "Drop-ins override packaged units and survive package updates."
+      ],
+      [
+        "linux-q-0046",
+        "unit definition refresh",
+        "systemctl restart agent",
+        "systemctl daemon-reload",
+        "systemctl enable agent",
+        "Make systemd reread the edited unit definition before starting it.",
+        "daemon-reload makes systemd reread unit files after edits."
+      ]
+    ]
+  ],
+  [
+    "Recoverable service release",
+    "Deploy a fixed service image with persistent data, then prove a node failure will not erase the backup evidence. Acceptance requires a usable rollback point and an off-host copy.",
+    [
+      [
+        "linux-q-0050",
+        "container image reference",
+        "checkout:latest",
+        "checkout:2.4.1",
+        "checkout:stable",
+        "Select a release reference that does not move during rollback.",
+        "A pinned version tag makes deployment and rollback more reproducible."
+      ],
+      [
+        "linux-q-0049",
+        "application data location",
+        "container writable layer",
+        "persistent volume",
+        "temporary container filesystem",
+        "Keep required output outside the disposable container layer.",
+        "Volumes and bind mounts persist data when a container is recreated."
+      ],
+      [
+        "linux-q-0024",
+        "restore verification",
+        "check archive size only",
+        "restore to scratch and verify files",
+        "rerun backup and trust exit status",
+        "Test recovery by reading restored data from an isolated location.",
+        "Scratch restores prove recoverability, and off-host copies survive host failure."
+      ],
+      [
+        "linux-q-0023",
+        "backup retention method",
+        "rsync mirror with deletions",
+        "dated backup copies or snapshots",
+        "single live sync directory",
+        "A mirror repeats current deletions, so preserve earlier points in time.",
+        "Dated copies or snapshots retain prior states after source deletion."
+      ]
+    ]
+  ]
+]

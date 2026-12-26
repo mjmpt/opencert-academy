@@ -1,0 +1,137 @@
+[
+  [
+    "Störung bei der Rechnungsaufnahme",
+    "Nach einer Bereitstellung liefert die Rechnungswarteschlange uneinheitliche Feldnamen. Stelle den Vertrag mit festen Feldern vor dem morgendlichen Stapellauf wieder her.",
+    [
+      [
+        "ai103-q-0004",
+        "Ausgabe des Rechnungsanalysators",
+        "Freitext-Zusammenfassung",
+        "Strukturierte JSON-Felder",
+        "Bildbeschreibungen",
+        "Prüfe, ob die Workload eine feste Feldmenge benötigt.",
+        "Ein Analysator zur Extraktion von Dokumentfeldern gibt angeforderte Rechnungswerte als strukturiertes JSON zurück."
+      ]
+    ]
+  ],
+  [
+    "429-Wiederholungssturm",
+    "Ein Client wiederholt jede fehlgeschlagene Anforderung sofort und erhält wiederholt 429-Antworten. Passe sein Warteverhalten an, damit sich der Dienst erholen kann.",
+    [
+      [
+        "ai103-q-0009",
+        "Wartezeit bei 429",
+        "Sofort erneut versuchen",
+        "Auf retry-after-ms warten",
+        "Immer 5 Sekunden warten",
+        "Nutze die Serverantwort, um den Zeitpunkt des nächsten Versuchs festzulegen.",
+        "Der Header retry-after-ms teilt dem Client mit, wie lange er vor dem nächsten Versuch warten soll."
+      ]
+    ]
+  ],
+  [
+    "Lücke im Suchprotokoll",
+    "Das Supportteam muss Azure AI Search-Anforderungen untersuchen, aber seine Log-Analytics-Abfrage ist leer. Stelle die Weiterleitung der Ressourcenprotokolle wieder her und lege das Abfrageziel fest.",
+    [
+      [
+        "ai103-q-0013",
+        "Ziel für Suchdiagnose",
+        "Keine Diagnoseeinstellung",
+        "Log-Analytics-Arbeitsbereich",
+        "Nur Application Insights",
+        "Protokolle benötigen ein festgelegtes Ziel, bevor eine Abfrage sie finden kann.",
+        "Eine Diagnoseeinstellung sendet Ressourcenprotokolle an ein Ziel wie Log Analytics."
+      ]
+    ]
+  ],
+  [
+    "Kontrollierte Agentfreigabe",
+    "Eine Release-Pipeline veröffentlicht einen Prompt-Agenten und soll sich ohne gespeichertes Repository-Geheimnis authentifizieren. Sorge dafür, dass jede veröffentlichte Definitionsversion nachvollziehbar bleibt.",
+    [
+      [
+        "ai103-q-0008",
+        "Azure-Anmeldung des Workflows",
+        "Client secret im Repository",
+        "OpenID Connect",
+        "Personal Access Token",
+        "Nutze den Identitätsverbund des Workflows.",
+        "OpenID Connect ermöglicht dem Workflow die Anmeldung bei Azure, ohne ein langlebiges Geheimnis zu speichern."
+      ],
+      [
+        "ai103-q-0007",
+        "Agentaktualisierung",
+        "Aktuelle Definition überschreiben",
+        "create_version mit name und definition",
+        "Zweiten Agentennamen erstellen",
+        "Wähle den Vorgang, der eine neue Version bewahrt.",
+        "create_version speichert eine Agentdefinition als neue Version."
+      ]
+    ]
+  ],
+  [
+    "Privates Agentnetzwerk",
+    "Ein reguliertes Team bereitet einen Agentendienst für die interne Nutzung vor. Halte eingehenden Zugriff privat und stelle sicher, dass ausgehender Agentverkehr das genehmigte virtuelle Netzwerk nutzt.",
+    [
+      [
+        "ai103-q-0014",
+        "Öffentlicher Netzwerkzugriff",
+        "Aktiviert",
+        "Deaktiviert",
+        "Mit ausgewählten Netzwerken aktiviert",
+        "Lege zuerst die Grenze für eingehenden Zugriff fest.",
+        "Wenn der öffentliche Netzwerkzugriff deaktiviert wird, entfällt der öffentliche eingehende Zugriff auf die Ressource."
+      ],
+      [
+        "ai103-q-0005",
+        "Umfang der Promptverarbeitung",
+        "Globale Bereitstellung",
+        "Data-Zone-Bereitstellung",
+        "Data-Zone-Bereitstellung in einer anderen Zone",
+        "Lege die im Review geforderte Verarbeitungsgrenze fest.",
+        "Bei Data-Zone-Bereitstellungen bleibt die Verarbeitung innerhalb der ausgewählten Zone."
+      ]
+    ]
+  ],
+  [
+    "Einführung des Richtlinienassistenten",
+    "Ein Richtlinienassistent durchsucht eine häufig aktualisierte Dokumentensammlung und kann ein Remotetool aufrufen. Beschränke den Abruf auf den verwalteten Korpus und verlange eine menschliche Freigabe vor dem Toolaufruf.",
+    [
+      [
+        "ai103-q-0025",
+        "Quelle für den Richtlinienabruf",
+        "Kleine integrierte Dateisammlung",
+        "Azure AI Search",
+        "Öffentliche Websuche",
+        "Berücksichtige Größe des Korpus, Berechtigungen und Aktualisierungshäufigkeit.",
+        "Azure AI Search eignet sich für große, zugriffsgeschützte Inhalte, die häufig geändert werden."
+      ],
+      [
+        "ai103-q-0018",
+        "Freigabe des Erstattungstools",
+        "Toolaufrufe automatisch ausführen",
+        "always_require",
+        "Tool niemals verfügbar machen",
+        "Halte die Freigabeanforderung in der Toolkonfiguration ausdrücklich fest.",
+        "always_require hält den Aufruf an, bis eine Person antwortet."
+      ],
+      [
+        "ai103-q-0026",
+        "Umfang des Benutzerspeichers",
+        "Gemeinsamer Anwendungsbereich",
+        "Bereich pro Benutzer-ID",
+        "Globaler Sitzungsbereich",
+        "Ordne gespeicherte Einstellungen der Identität zu, der sie gehören.",
+        "Ein Bereich pro Benutzer-ID verhindert, dass die Erinnerungen eines Benutzers an andere zurückgegeben werden."
+      ],
+      [
+        "ai103-q-0027",
+        "Ablauf der Entwurfsprüfung",
+        "Prüfer, dann Verfasser",
+        "Entwurf, dann Prüfung in sequenzieller Orchestrierung",
+        "Alle Agenten parallel ausführen",
+        "Bewahre die erforderliche Übergabereihenfolge im Workflow.",
+        "Sequenzielle Orchestrierung übergibt die Arbeit in fester Reihenfolge von einem Agenten an den nächsten."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "Refresh the runtime",
+    "A notebook owner changes the workspace default Environment before a scheduled data check. The next run still uses old libraries. Make the run pick up the approved environment.",
+    [
+      [
+        "dp700-q-0001",
+        "Notebook session",
+        "Reuse existing Spark session",
+        "Start a new session using Workspace default",
+        "Pin the old Environment",
+        "Check whether an active session can inherit a changed default.",
+        "A new session using Workspace default picks up the workspace setting."
+      ]
+    ]
+  ],
+  [
+    "Restore SQL access",
+    "An analyst can query a curated Lakehouse table through its SQL endpoint, but cannot open the raw files in a notebook. Keep the access SQL-only while allowing the needed query.",
+    [
+      [
+        "dp700-q-0014",
+        "OneLake ReadAll",
+        "Enabled",
+        "Disabled",
+        "Grant ReadAll to the analyst",
+        "Keep direct file access separate from SQL endpoint access.",
+        "ReadData permits SQL endpoint queries while leaving ReadAll unchecked avoids direct file reads."
+      ]
+    ]
+  ],
+  [
+    "Stop retrying a fixed schema error",
+    "A nightly copy fails because the source renamed a field and the target mapping no longer matches. The pipeline wastes capacity retrying the same failure. Correct the response.",
+    [
+      [
+        "dp700-q-0047",
+        "Copy activity retry policy",
+        "Retry UserError ten times",
+        "Fix the mapping and reserve bounded retries for transient errors",
+        "Retry UserError once every minute",
+        "A missing column will not appear after a delay.",
+        "Correcting the mapping fixes the deterministic error; bounded retries suit transient failures."
+      ]
+    ]
+  ],
+  [
+    "Separate cloud refresh from gateway risk",
+    "A cloud dataflow refresh now fails when a local gateway restarts because one query reads an on-premises lookup. Keep the cloud refresh independent and retain the local extraction.",
+    [
+      [
+        "dp700-q-0048",
+        "Dataflow layout",
+        "Keep cloud and on-prem queries in one dataflow",
+        "Move on-prem extraction to a separate dataflow",
+        "Route all cloud queries through the gateway",
+        "Isolate the query that depends on the local gateway.",
+        "A separate on-premises dataflow prevents its gateway outage from blocking cloud queries."
+      ],
+      [
+        "dp700-q-0049",
+        "Failed refresh diagnostics",
+        "Discard run details",
+        "Download Mashup engine logs from Recent runs",
+        "Increase retry count to 20",
+        "Capture the engine trace while the failed run remains available.",
+        "Recent runs provides detailed Mashup logs during the retention window."
+      ]
+    ]
+  ],
+  [
+    "Promote definitions safely",
+    "Development changes to a Warehouse and Lakehouse must move through Test without replacing production rows. Reuse shared environment settings and verify the production binding.",
+    [
+      [
+        "dp700-q-0010",
+        "Deployment pipeline data behavior",
+        "Copy Development table rows into Test",
+        "Promote definitions without copying OneLake table data",
+        "Merge Development rows into Production",
+        "Promote item definitions while keeping each stage's underlying data separate.",
+        "Deployment pipelines promote definitions and schemas without copying OneLake table data."
+      ],
+      [
+        "dp700-q-0011",
+        "Environment configuration",
+        "Edit each item's endpoint and Lakehouse name",
+        "Use workspace value sets in a variable library",
+        "Hard-code Production values in Development",
+        "Centralize the values that differ by workspace.",
+        "Selecting each workspace value set resolves environment values for referencing items."
+      ]
+    ]
+  ],
+  [
+    "Stabilize the streaming analytics path",
+    "A device firmware update changes a JSON field name. The live table now has null readings, operators need sustained threshold alerts, and dashboards are slow from tiny files. Restore the full operational path.",
+    [
+      [
+        "dp700-q-0052",
+        "Eventhouse JSON mapping",
+        "Keep mapping to readingKwh",
+        "Map energyKwh to the destination column",
+        "Drop the destination column",
+        "Compare the incoming property name with the configured JSON path.",
+        "Updating the ingestion mapping restores extraction from the renamed field."
+      ],
+      [
+        "dp700-q-0020",
+        "Pipeline trigger",
+        "Poll storage every 10 minutes",
+        "Trigger on matching file creation events",
+        "Run once each day at noon",
+        "Respond to the arrival event instead of checking when nothing has arrived.",
+        "An event trigger runs on matching file creation and avoids idle polling."
+      ],
+      [
+        "dp700-q-0054",
+        "Delta file maintenance",
+        "Leave small files uncompacted",
+        "Run OPTIMIZE and add VORDER for serving tables",
+        "Run VACUUM every hour",
+        "Compact small files and tune the read-heavy serving layer.",
+        "OPTIMIZE compacts files, and VORDER improves read-oriented layout."
+      ],
+      [
+        "dp700-q-0057",
+        "Fact and dimension join",
+        "Shuffle both tables and use row-by-row Python UDF",
+        "Broadcast the small dimension and use native Spark SQL functions",
+        "Broadcast the large fact table and keep the UDF",
+        "Reduce the large-side shuffle and avoid Python serialization per row.",
+        "Broadcasting a small dimension avoids shuffling the fact, and native functions run without Python row-by-row overhead."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "Choose the right cluster view",
+    "A platform ticket asks for a VM health review and a view of resources across several clusters. Identify the management scope before changing anything.",
+    [
+      [
+        "nca-q-0002",
+        "VM health review",
+        "AHV host console",
+        "Prism",
+        "Foundation",
+        "Choose the platform management experience.",
+        "Prism provides management controls and visibility for Nutanix infrastructure."
+      ]
+    ]
+  ],
+  [
+    "Prepare the maintenance window",
+    "An existing cluster is scheduled for a software and firmware maintenance window. Build a plan that respects dependencies and current health findings.",
+    [
+      [
+        "nca-q-0007",
+        "Update planning tool",
+        "Foundation",
+        "Life Cycle Manager",
+        "Nutanix Move",
+        "Select the tool for supported component updates.",
+        "Life Cycle Manager inventories components and coordinates supported updates and dependencies."
+      ]
+    ]
+  ],
+  [
+    "Investigate the slow build VM",
+    "A build VM is slow, but metrics show storage latency and no sustained CPU pressure. The owner asks for more vCPUs. Find the evidence-based first action.",
+    [
+      [
+        "nca-q-0011",
+        "First diagnostic",
+        "Double vCPUs immediately",
+        "Investigate storage path and compare metrics",
+        "Move the VM to an unrelated cluster",
+        "Follow the measured symptom before adjusting resources.",
+        "Storage latency is the observed issue, so investigate that path before changing CPU allocation."
+      ]
+    ]
+  ],
+  [
+    "Restore the approved application path",
+    "A production VM is attached to the test network and cannot reach its approved application service. Correct its placement and verify policy allows only the required communication.",
+    [
+      [
+        "nca-q-0013",
+        "VM network attachment",
+        "test network",
+        "approved application network",
+        "production management network",
+        "Use the network named by the approved design.",
+        "The VM must attach to the intended network for the requested service."
+      ],
+      [
+        "nca-q-0015",
+        "Tier access policy",
+        "allow all networks",
+        "separate tiers with scoped service access",
+        "deny all traffic including required service",
+        "Preserve isolation while allowing the documented service path.",
+        "Separate networks and scoped policy isolate tiers and permit only their required services."
+      ]
+    ]
+  ],
+  [
+    "Recover host service safely",
+    "A host maintenance request is blocked by insufficient capacity. Once capacity is addressed and maintenance completes, verify the workloads and their paths before closing the ticket.",
+    [
+      [
+        "nca-q-0025",
+        "Maintenance transition",
+        "bypass the capacity check",
+        "investigate cluster state and workload movement",
+        "force host power off",
+        "Treat the failed transition as evidence about a constraint.",
+        "AHV maintenance requires checking cluster state and workload movement; bypassing the constraint risks service."
+      ],
+      [
+        "nca-q-0027",
+        "Return to service validation",
+        "close when host state is normal",
+        "check workloads, alerts, paths, and owner confirmation",
+        "assume every VM recovered",
+        "Host health alone does not confirm application recovery.",
+        "Representative workload and service checks verify the user-facing result."
+      ]
+    ]
+  ],
+  [
+    "Complete a controlled update",
+    "A production cluster needs an approved AOS patch. Refresh stale inventory, keep the execution plan within scope, and validate the application after the task completes.",
+    [
+      [
+        "nca-q-0047",
+        "Inventory freshness",
+        "apply the old plan",
+        "refresh inventory and validate current target",
+        "skip inventory and select all components",
+        "Account for changes made since the original inventory.",
+        "A current inventory is needed to validate the update plan against the present state."
+      ],
+      [
+        "nca-q-0046",
+        "Execution scope",
+        "all proposed components",
+        "approved AOS patch and required dependencies",
+        "unrelated firmware components",
+        "Compare the plan with the authorized change.",
+        "The execution set must match the approved scope and supported dependency order."
+      ],
+      [
+        "nca-q-0048",
+        "Application signoff",
+        "close on task completion",
+        "keep service validation open for owner check",
+        "mark service healthy without checking",
+        "Separate update status from application behavior.",
+        "A completed update task does not confirm that the application works as expected."
+      ],
+      [
+        "nca-q-0049",
+        "Target health scope",
+        "use staging health results",
+        "check the production cluster being changed",
+        "skip target checks",
+        "Confirm the health result belongs to the actual change target.",
+        "Health results apply to the cluster that was checked, so assess production before proceeding."
+      ]
+    ]
+  ]
+]

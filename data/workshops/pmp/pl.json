@@ -1,0 +1,137 @@
+[
+  [
+    "Prawo do podejmowania decyzji o wydaniu",
+    "Wydanie jest opóźnione, ponieważ zespół operacyjny i programistyczny zakładają, że druga strona zatwierdziła okno wdrożeniowe. Zaktualizuj zapis odpowiedzialności, aby w kolejnym oknie jedna osoba podejmowała decyzję i odnotowano przekazanie zadania.",
+    [
+      [
+        "pmp-q-0010",
+        "Osoba zatwierdzająca okno wdrożeniowe",
+        "Zespół operacyjny i programistyczny zatwierdzają je wspólnie",
+        "Wskaż jedną osobę odpowiedzialną za zatwierdzenie wydania i odnotuj przekazanie zadania",
+        "Pozostaw zatwierdzenie osobie, która akurat będzie dostępna",
+        "Ustal, gdzie doszło do nieudanego przekazania, a następnie przypisz prawo do podjęcia decyzji",
+        "Przypisanie prawa do decyzji konkretnej osobie usuwa lukę, która doprowadziła do sprzecznych zatwierdzeń."
+      ]
+    ]
+  ],
+  [
+    "Uporządkuj kolejkę zatwierdzeń",
+    "Zgłoszenie dotyczące uruchomienia czeka na trzy osoby, z których każda uważa, że za końcowy przegląd odpowiada ktoś inny. Ustaw pole roli tak, aby zatwierdzenie mogło przebiegać przy jasnym podziale odpowiedzialności.",
+    [
+      [
+        "pmp-q-0023",
+        "Osoba odpowiedzialna za końcową decyzję o wydaniu",
+        "Właściciel produktu, tester i kierownik wydania wspólnie zatwierdzają wydanie",
+        "Przypisz decyzję o wydaniu jednej wskazanej osobie",
+        "Usuń końcowy etap zatwierdzenia",
+        "Oddziel osobę podejmującą decyzję od osób przekazujących uwagi",
+        "Jasny podział ról zapobiega powielaniu zatwierdzeń i wskazuje jedną osobę odpowiedzialną za decyzję."
+      ]
+    ]
+  ],
+  [
+    "Zmień klasyfikację opóźnienia dostawcy",
+    "Dostawca nie dotrzymał uzgodnionego terminu, a zespół traci rezerwę harmonogramu. Zaktualizuj pole śledzenia, aby zespół zajął się bieżącym wpływem i przypisał osobę odpowiedzialną za reakcję.",
+    [
+      [
+        "pmp-q-0188",
+        "Status dostawy od dostawcy",
+        "Przyszłe ryzyko: dostawa może się opóźnić",
+        "Aktywny problem: dostawa jest opóźniona i wpływa na harmonogram",
+        "Zamknij ryzyko, ponieważ dostawca podał nowy szacowany termin",
+        "Ustal, czy zdarzenie już wystąpiło",
+        "Niedotrzymany termin to bieżący problem, więc zespół może rozwiązać jego rzeczywisty wpływ."
+      ]
+    ]
+  ],
+  [
+    "Przebuduj przegląd ryzyk",
+    "Lista ryzyk w projekcie stale rośnie, ale zespoły omawiają je dopiero wtedy, gdy problem staje się widoczny. Ustaw dwa mechanizmy kontroli, aby właściciele regularnie przeglądali ekspozycję na ryzyko i aktualizowali reakcje.",
+    [
+      [
+        "pmp-q-0193",
+        "Częstotliwość przeglądu ryzyk",
+        "Omawiaj ryzyka dopiero po wystąpieniu incydentu",
+        "Ustal regularną częstotliwość przeglądów w podejściu do zarządzania ryzykiem",
+        "Przejrzyj rejestr raz, na początku projektu",
+        "Wybierz powtarzalny harmonogram obowiązujący przez cały czas realizacji",
+        "Ustalona częstotliwość sprawia, że przegląd ryzyk nie zależy od pamięci ani od wystąpienia incydentu."
+      ],
+      [
+        "pmp-q-0197",
+        "Utrzymanie rejestru",
+        "Pozostaw rejestr zainicjowany na początku projektu bez zmian",
+        "Aktualizuj ryzyka, sygnały ostrzegawcze, właścicieli i reakcje wraz ze zmianą warunków",
+        "Zastąp rejestr listą zakończonych incydentów",
+        "Zadbaj, aby zapis odzwierciedlał bieżącą ekspozycję, a nie tylko plan początkowy",
+        "Aktualizowany rejestr wspiera monitorowanie i kontrolę w miarę zmian projektu."
+      ]
+    ]
+  ],
+  [
+    "Sfinansuj skuteczniejszą reakcję",
+    "Dwa zagrożenia konkurują o ograniczone środki na reakcję. Zespół nadaje priorytet temu, które jest bardziej prawdopodobne, bez porównania ekspozycji. Zapisz obliczenie i określ, jak ustalana jest kolejność reakcji.",
+    [
+      [
+        "pmp-q-0195",
+        "Wartość oczekiwana zagrożenia A",
+        "0.3 x $200,000 = $45,000",
+        "0.3 x $200,000 = $60,000",
+        "0.3 x $200,000 = $200,000",
+        "Pomnóż prawdopodobieństwo przez wpływ dla każdego zagrożenia",
+        "Oczekiwana wartość pieniężna uwzględnia zarówno prawdopodobieństwo, jak i wpływ, co daje dla zagrożenia A wartość $60,000."
+      ],
+      [
+        "pmp-q-0194",
+        "Zasada ustalania priorytetu reakcji",
+        "Sfinansuj zagrożenie o najwyższym prawdopodobieństwie",
+        "Nadaj priorytet przeanalizowanej ekspozycji, uwzględniając prawdopodobieństwo i wpływ",
+        "Podziel środki po równo między wszystkie wymienione zagrożenia",
+        "Porównaj zagrożenia na podstawie analizy ekspozycji",
+        "Priorytetyzacja przeanalizowanej ekspozycji kieruje działania zaradcze na większe ryzyko."
+      ]
+    ]
+  ],
+  [
+    "Dostosuj wdrożenie na oddziale",
+    "Wdrożenie systemu szpitalnego zmieni wprowadzanie danych na nocnej zmianie, a nowe przepisy wpływają na zakres dostaw w przyszłym kwartale. Ustaw cztery mechanizmy kontroli projektu, aby plan zmian uwzględniał ludzi i bieżące zobowiązania przed rozpoczęciem prac.",
+    [
+      [
+        "pmp-q-0207",
+        "Informacje o gotowości oddziału",
+        "Zaplanować terminy szkoleń bez oceny kultury oddziału ani obciążenia pracą",
+        "Ocenić kulturę oddziału i wpływ na przebieg pracy",
+        "Założyć, że ten sam plan gotowości pasuje do każdego działu",
+        "Najpierw ustalić, jak zmiana wpłynie na osoby wykonujące pracę",
+        "Ocena kultury i wpływu ujawnia działania wspierające, które trzeba uwzględnić w planie wdrożenia."
+      ],
+      [
+        "pmp-q-0208",
+        "Działanie dotyczące wpływu na nocną zmianę",
+        "Odnotować dodatkowe wprowadzanie danych i nie podejmować działań",
+        "Dodać zaplanowaną reakcję na ocenione obciążenie nocnej zmiany",
+        "Przenieść wprowadzanie danych na nocnej zmianie do nieprzypisanego zespołu",
+        "Przełożyć ustalony wpływ na konkretne zaplanowane działanie",
+        "Ocena wpływu musi prowadzić do działań odpowiadających na zidentyfikowane obciążenie."
+      ],
+      [
+        "pmp-q-0213",
+        "Przegląd zmian regulacyjnych",
+        "Pozostawić backlog bez zmian do zakończenia bieżących prac",
+        "Zbadać zmianę i określić jej priorytetowy wpływ na backlog",
+        "Przyjąć każdą ogłoszoną zmianę bez oceny jej wpływu na projekt",
+        "Ocenić, co się zmieniło, i ustalić wpływ na zaplanowane prace",
+        "Przegląd zmian zewnętrznych i ustalenie ich wpływu na backlog pomagają utrzymać aktualność projektu."
+      ],
+      [
+        "pmp-q-0030",
+        "Plan komunikacji z interesariuszami",
+        "Wysyłać identyczne informacje wszystkim grupom według jednego harmonogramu",
+        "Dostosować kanał i termin do potrzeb ustalonych dla każdej grupy",
+        "Wysyłać informacje tylko grupie o największym wpływie",
+        "Na podstawie analizy interesariuszy wybrać sposób komunikacji",
+        "Dostosowana komunikacja odpowiada potrzebom interesariuszy w zakresie informacji i terminu."
+      ]
+    ]
+  ]
+]

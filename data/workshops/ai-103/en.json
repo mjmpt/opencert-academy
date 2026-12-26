@@ -1,0 +1,137 @@
+[
+  [
+    "Invoice intake outage",
+    "The invoice queue now returns inconsistent field names after a deployment. Restore the fixed-field response contract before the morning batch.",
+    [
+      [
+        "ai103-q-0004",
+        "Invoice analyzer output",
+        "Free-form text summary",
+        "Structured JSON fields",
+        "Image captions",
+        "Check whether the workload needs a fixed set of fields.",
+        "A document field extraction analyzer returns requested invoice values as structured JSON."
+      ]
+    ]
+  ],
+  [
+    "429 retry storm",
+    "A client retries every failed request immediately and is receiving repeated 429 responses. Adjust its backoff behavior so the service can recover.",
+    [
+      [
+        "ai103-q-0009",
+        "429 retry delay",
+        "Retry immediately",
+        "Wait for retry-after-ms",
+        "Wait a fixed 5 seconds",
+        "Use the server's response to choose the next attempt time.",
+        "The retry-after-ms header tells the client how long to wait before retrying."
+      ]
+    ]
+  ],
+  [
+    "Search log gap",
+    "The support team needs to investigate Azure AI Search requests, but its Log Analytics query is empty. Restore the resource log route and keep the query destination clear.",
+    [
+      [
+        "ai103-q-0013",
+        "Search diagnostic destination",
+        "No diagnostic setting",
+        "Log Analytics workspace",
+        "Application Insights only",
+        "Logs need an explicit destination before a query can find them.",
+        "A diagnostic setting sends resource logs to a destination such as Log Analytics."
+      ]
+    ]
+  ],
+  [
+    "Controlled agent release",
+    "A release pipeline publishes a prompt agent and should authenticate without a saved repository secret. Keep each published definition version traceable.",
+    [
+      [
+        "ai103-q-0008",
+        "Workflow Azure sign-in",
+        "Repository client secret",
+        "OpenID Connect",
+        "Personal access token",
+        "Use the workflow identity federation path.",
+        "OpenID Connect lets the workflow sign in to Azure without storing a long-lived secret."
+      ],
+      [
+        "ai103-q-0007",
+        "Agent update operation",
+        "Overwrite current definition",
+        "create_version with name and definition",
+        "Create a second agent name",
+        "Choose the operation intended to preserve a new version.",
+        "create_version records an agent definition as a new version."
+      ]
+    ]
+  ],
+  [
+    "Private agent network",
+    "A regulated team is preparing an agent service for internal use. Keep inbound access private and ensure agent outbound traffic uses the approved virtual network.",
+    [
+      [
+        "ai103-q-0014",
+        "Public network access",
+        "Enabled",
+        "Disabled",
+        "Enabled with selected networks",
+        "Set the inbound boundary first.",
+        "Disabling public network access removes public inbound access to the resource."
+      ],
+      [
+        "ai103-q-0005",
+        "Prompt processing scope",
+        "Global deployment",
+        "Data Zone deployment",
+        "Data Zone in a different zone",
+        "Set the processing boundary required by the review.",
+        "Data Zone deployment types keep processing inside the selected zone."
+      ]
+    ]
+  ],
+  [
+    "Policy assistant rollout",
+    "A policy assistant searches a frequently updated document collection and can call a remote tool. Limit its retrieval to the managed corpus and require a person before the tool runs.",
+    [
+      [
+        "ai103-q-0025",
+        "Policy retrieval source",
+        "Small built-in file set",
+        "Azure AI Search",
+        "Public web search",
+        "Consider corpus size, permissions, and update frequency.",
+        "Azure AI Search suits large, permissioned content that changes frequently."
+      ],
+      [
+        "ai103-q-0018",
+        "Refund tool approval",
+        "Run tool calls automatically",
+        "always_require",
+        "Never expose the tool",
+        "Keep the approval gate explicit in the tool configuration.",
+        "always_require pauses the call until a person responds."
+      ],
+      [
+        "ai103-q-0026",
+        "User memory scope",
+        "Shared application scope",
+        "Per-user ID scope",
+        "Per-session global scope",
+        "Bind stored preferences to the identity that owns them.",
+        "A user ID scope prevents one user's memories from being returned to another."
+      ],
+      [
+        "ai103-q-0027",
+        "Draft review sequence",
+        "Reviewer then drafter",
+        "Draft then review in sequential orchestration",
+        "Run all agents in parallel",
+        "Preserve the required handoff order through the workflow.",
+        "Sequential orchestration passes work from one agent to the next in a fixed order."
+      ]
+    ]
+  ]
+]

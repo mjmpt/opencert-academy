@@ -1,0 +1,137 @@
+[
+  [
+    "Weiterleitung wiederherstellen",
+    "Nach einem Neustart des Gateways wurde eine temporäre Einstellung gelöscht. Stellen Sie die IPv4-Weiterleitung wieder her und prüfen Sie, ob der Wert einen Neustart übersteht.",
+    [
+      [
+        "lfcs-q-0001",
+        "Dauerhafter sysctl-Schlüssel",
+        "nur zur Laufzeit",
+        "sysctl.d-Datei, die beim Systemstart geladen wird",
+        "Shell-Alias",
+        "Tragen Sie die Einstellung in eine beim Systemstart gelesene Konfigurationsdatei ein.",
+        "systemd-sysctl lädt die Konfiguration aus sysctl.d beim Systemstart."
+      ]
+    ]
+  ],
+  [
+    "Dienstbereitschaft prüfen",
+    "Während eines Change-Fensters wird eine Datenbank-Unit als fehlgeschlagen gemeldet. Ermitteln Sie ihren aktuellen Status und den jüngsten Diagnosekontext.",
+    [
+      [
+        "lfcs-q-0004",
+        "Unit untersuchen",
+        "list-unit-files",
+        "systemctl status database.service",
+        "Dienst neu starten",
+        "Untersuchen Sie die Unit, bevor Sie Änderungen vornehmen.",
+        "status zeigt den aktuellen Zustand und den jüngsten Diagnosekontext."
+      ]
+    ]
+  ],
+  [
+    "Getestetes Paket beibehalten",
+    "Ein Update des Datenbank-Clients muss auf Kompatibilitätstests warten. Verhindern Sie, dass die reguläre Paketauswahl das Paket ändert.",
+    [
+      [
+        "lfcs-q-0008",
+        "Paketauswahl",
+        "neueste Version installieren",
+        "apt-mark hold database-client",
+        "Paket entfernen",
+        "Setzen Sie nur das benannte Paket auf hold und notieren Sie einen Prüftermin.",
+        "Ein hold verhindert, dass APT das Paket regulär verarbeitet."
+      ]
+    ]
+  ],
+  [
+    "Gast registrieren",
+    "Eine geprüfte Gastdefinition muss auch im ausgeschalteten Zustand im Inventar bleiben. Starten Sie den Gast während dieses Tickets nicht.",
+    [
+      [
+        "lfcs-q-0017",
+        "Domain-Definition",
+        "virsh create guest.xml",
+        "virsh define guest.xml",
+        "virsh start guest.xml",
+        "Registrieren Sie die Definition, ohne den Gast zu starten.",
+        "define erstellt eine persistente Domain-Definition unabhängig vom Start des Gasts."
+      ],
+      [
+        "lfcs-q-0018",
+        "Geordnetes Herunterfahren für Wartung",
+        "Gast zerstören",
+        "virsh shutdown guest",
+        "Host neu starten",
+        "Fordern Sie zuerst ein geordnetes Herunterfahren des Gasts an.",
+        "shutdown verwendet unterstützte Mechanismen im Gast, sofern dieser reagiert."
+      ]
+    ]
+  ],
+  [
+    "Verschobenen Web-Verzeichnisbaum schützen",
+    "Nach dem Verschieben eines Document Roots verweigert SELinux den Lesezugriff, obwohl die Unix-Berechtigungen korrekt aussehen. Machen Sie die Label-Zuordnung dauerhaft und korrigieren Sie vorhandene Labels.",
+    [
+      [
+        "lfcs-q-0022",
+        "Pfad-Label-Zuordnung",
+        "nur temporäres chcon",
+        "semanage fcontext-Regel",
+        "chmod 777 auf den Verzeichnisbaum",
+        "Hinterlegen Sie die gewünschte Pfadzuordnung in der Policy.",
+        "Eine File-Context-Regel speichert die Zuordnung für den Pfad dauerhaft."
+      ],
+      [
+        "lfcs-q-0023",
+        "Labels anwenden",
+        "Dateien berühren",
+        "restorecon auf den Document Tree anwenden",
+        "SELinux deaktivieren",
+        "Wenden Sie die Policy-Labels auf vorhandene Dateien an.",
+        "restorecon weist das in der Policy definierte Label zu."
+      ]
+    ]
+  ],
+  [
+    "Service-Host wiederherstellen",
+    "Auf einem Service-Host ist eine Unit fehlgeschlagen, ein verschobener Web-Verzeichnisbaum verursacht Label-Verweigerungen, ein Gast wartet auf sein Wartungsfenster und beim Schreiben in ein Archiv tritt ein Fehler auf. Erstellen Sie einen sicheren Wiederherstellungsplan.",
+    [
+      [
+        "lfcs-q-0006",
+        "Bereitschaftssignal",
+        "nur aktiver Unit-Status",
+        "Application-Listener oder Health Check",
+        "Anzahl der Neustarts",
+        "Prüfen Sie das Verhalten, das Clients tatsächlich sehen.",
+        "Ein aktiver Unit-Status belegt allein weder einen Application-Listener noch einen fehlerfreien Dienst."
+      ],
+      [
+        "lfcs-q-0007",
+        "Paketkorrektur anwenden",
+        "nur apt update",
+        "apt upgrade nach Prüfung der Transaktion",
+        "Paketindex entfernen",
+        "Prüfen und installieren Sie geeignete Updates.",
+        "apt upgrade installiert geeignete Upgrades nach der Aktualisierung des Index."
+      ],
+      [
+        "lfcs-q-0009",
+        "Repository-Prüfung",
+        "Quellen nicht untersuchen",
+        "repolist und repoquery vor dem Upgrade",
+        "alle Repositories aktivieren",
+        "Untersuchen Sie aktivierte Quellen und verfügbare Paketmetadaten.",
+        "Die Prüfung von Repositories und Paketen geht einer kontrollierten Transaktion voraus."
+      ],
+      [
+        "lfcs-q-0082",
+        "Archivkapazität prüfen",
+        "nur das Root-Dateisystem untersuchen",
+        "df auf /srv/archive",
+        "zuerst alte Dateien löschen",
+        "Prüfen Sie das Dateisystem, auf dem sich der fehlerhafte Pfad befindet.",
+        "df meldet die Kapazität des Dateisystems, auf dem der angegebene Pfad liegt."
+      ]
+    ]
+  ]
+]

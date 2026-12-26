@@ -1,0 +1,137 @@
+[
+  [
+    "Reconcile the replica gap",
+    "A Deployment requests five replicas, but three remain Pending. Find the next configuration decision that reflects the capacity constraint.",
+    [
+      [
+        "cnpa-q-0003",
+        "Replica target",
+        "Five replicas despite unavailable capacity",
+        "Set a feasible target after checking schedulable capacity",
+        "Remove readiness probes",
+        "Controllers cannot create Pods when cluster capacity is insufficient.",
+        "A controller works toward desired state within available cluster capacity."
+      ]
+    ]
+  ],
+  [
+    "Keep the outage fix",
+    "An emergency replica change restored checkout, but the repository still declares the old count. Make the approved state durable.",
+    [
+      [
+        "cnpa-q-0004",
+        "Authoritative replica value",
+        "Live edit only",
+        "Update the approved Git configuration",
+        "Disable repository reconciliation",
+        "Put the lasting decision in the source used by the sync controller.",
+        "The synchronization controller treats its configured source as authoritative."
+      ]
+    ]
+  ],
+  [
+    "Repair the release review",
+    "A release passed its pipeline but caused an outage because a required setting was not covered. Set the follow-up review approach.",
+    [
+      [
+        "cnpa-q-0008",
+        "Incident review",
+        "Assign individual blame",
+        "Review system conditions and track recurrence fixes",
+        "Close review after service restoration",
+        "Use the review to identify conditions and concrete prevention work.",
+        "A blameless review examines events and tracks changes that reduce recurrence."
+      ]
+    ]
+  ],
+  [
+    "Make delivery observable",
+    "The platform team wants a clear production signal and a controlled configuration sync path. Add useful latency visibility and select the intended Flux source directory.",
+    [
+      [
+        "cnpa-q-0025",
+        "Latency measure",
+        "Average only",
+        "Latency distribution metric",
+        "Pod restart count only",
+        "Choose a measure that can reveal slow request tails.",
+        "A distribution supports trend analysis and can show slow tails."
+      ],
+      [
+        "cnpa-q-0060",
+        "Flux Kustomization path",
+        "Repository root by assumption",
+        "Production directory path",
+        "Every directory in source",
+        "Set the directory the Kustomization should build and reconcile.",
+        "The spec path selects the directory in the source artifact."
+      ]
+    ]
+  ],
+  [
+    "Build a safe service portal",
+    "A portal should create a standard repository and give teams a durable ownership record. Keep the workflow repeatable and metadata maintained by its owning team.",
+    [
+      [
+        "cnpa-q-0090",
+        "Repository workflow",
+        "Manual ticket to platform",
+        "Parameterized Software Template",
+        "Portal page with no backend steps",
+        "Use guided inputs and backend steps for repository creation and registration.",
+        "Software Templates provide a wizard and execute backend publishing steps."
+      ],
+      [
+        "cnpa-q-0082",
+        "Catalog owner metadata",
+        "Platform operator edits it for every team",
+        "Owning team updates metadata in Git",
+        "Leave owner empty until incident",
+        "Keep the service ownership record in the team's normal workflow.",
+        "Team maintained metadata keeps ownership close to the software owner."
+      ]
+    ]
+  ],
+  [
+    "Launch a governed database path",
+    "Teams need a portal request for a database that creates cloud resources while preserving platform control. Validate controller behavior and measure completed self service rather than visits.",
+    [
+      [
+        "cnpa-q-0074",
+        "Database platform contract",
+        "Expose provider account and encryption fields",
+        "Composite resource with platform controlled Composition",
+        "One unstructured text field",
+        "Expose the request contract while controlling lower-level resource choices.",
+        "A composite resource and Composition can create multiple resources for a platform contract."
+      ],
+      [
+        "cnpa-q-0077",
+        "Database reconciliation",
+        "CRD only",
+        "Install a controller that watches and reconciles instances",
+        "Assume API acceptance creates the database",
+        "Provide the component that implements behavior for the registered API kind.",
+        "A controller watches custom resources and reconciles their desired state."
+      ],
+      [
+        "cnpa-q-0097",
+        "Self service outcome",
+        "Portal visits",
+        "Successful task completion without manual handoff",
+        "Template page views",
+        "Measure whether teams finish the intended task independently.",
+        "Successful completion shows whether users can complete the intended task without the former handoff."
+      ],
+      [
+        "cnpa-q-0020",
+        "Ownership safeguard",
+        "Skip required ownership labels",
+        "Require and verify ownership labels",
+        "Count faster provisioning as the only outcome",
+        "Include the control gap in the platform outcome review.",
+        "Platform outcomes include safety, and missing ownership labels show a control gap."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "Restore scheduled refresh",
+    "A published report is stale each morning even though refresh works on the analyst laptop. Its source is an on-premises SQL Server. Restore the service refresh path.",
+    [
+      [
+        "pl300-q-0001",
+        "Refresh connectivity",
+        "No gateway configured",
+        "Configure an on-premises data gateway",
+        "Point the service at the analyst's local path",
+        "The service needs a reachable relay into the company network.",
+        "A gateway inside the network relays refresh traffic to the local SQL Server."
+      ]
+    ]
+  ],
+  [
+    "Keep the live fact table",
+    "A sales model must show current transactions from a very large fact table while keeping product lookups quick. Set storage modes to match those needs.",
+    [
+      [
+        "pl300-q-0009",
+        "Model storage design",
+        "Import the entire model",
+        "Use a composite model with live fact and imported dimensions",
+        "Use DirectQuery for every table",
+        "Choose storage mode per table to balance scale and interaction speed.",
+        "Composite models allow different storage modes per table, keeping the huge fact live while importing small dimensions."
+      ]
+    ]
+  ],
+  [
+    "Fix the customer merge",
+    "Order totals grew after a customer lookup merge. Profiling shows repeated customer keys in the lookup extract. Correct the data preparation before refresh.",
+    [
+      [
+        "pl300-q-0012",
+        "Customer lookup key handling",
+        "Keep all repeated customer keys",
+        "Deduplicate on the full customer key",
+        "Remove all customer rows with a repeated city",
+        "A dimension lookup needs one row per key before expansion.",
+        "Deduplicating the full key restores the one-row-per-member expectation."
+      ]
+    ]
+  ],
+  [
+    "Build a reliable order model",
+    "Daily files must feed one order table, retain unmatched orders for review, and support chronological reporting. Set the ingestion and model behaviors.",
+    [
+      [
+        "pl300-q-0019",
+        "Daily file combination",
+        "Merge files side by side",
+        "Append same-shape files",
+        "Keep only the latest file",
+        "These exports represent more rows of the same table.",
+        "Appending stacks same-shape files into one Orders table."
+      ],
+      [
+        "pl300-q-0020",
+        "Customer lookup join",
+        "Inner join",
+        "Left outer join",
+        "Right anti join",
+        "Keep each order even when its customer has no lookup match.",
+        "A left outer join retains every order and leaves unmatched lookup values visible."
+      ]
+    ]
+  ],
+  [
+    "Release the finance report safely",
+    "A report is moving from Test to Production. It must use the production database, and territory managers must only see their own rows after promotion.",
+    [
+      [
+        "pl300-q-0083",
+        "Production source binding",
+        "Keep the Test database binding",
+        "Set a Production deployment rule for the source",
+        "Edit the report directly in Production",
+        "Swap the environment binding at the stage gate.",
+        "Deployment rules change environment values while the report definition promotes unchanged."
+      ],
+      [
+        "pl300-q-0085",
+        "Territory row access",
+        "No row filter",
+        "Assign a DAX RLS role to territory managers",
+        "Hide the Region slicer",
+        "Enforce the territory restriction in the model for every query.",
+        "RLS roles apply filters that restrict visible rows for assigned members."
+      ]
+    ]
+  ],
+  [
+    "Deliver a guided, trusted report",
+    "Executives need a concise overview, a saved regional presentation, and a customer detail page. Ensure users can navigate the published report and trust its governed source.",
+    [
+      [
+        "pl300-q-0061",
+        "Regional presentation state",
+        "Duplicate the page for each region",
+        "Save regional states as bookmarks",
+        "Use a tooltip for each region",
+        "Save the filter state so one page can present both views.",
+        "Bookmarks store page state and let the same page present saved filters."
+      ],
+      [
+        "pl300-q-0063",
+        "Customer detail navigation",
+        "Page navigation only",
+        "Drillthrough filtered by customer",
+        "Clear all filters on navigation",
+        "Carry the selected customer into the detail page context.",
+        "Drillthrough carries the clicked customer filter to the detail page."
+      ],
+      [
+        "pl300-q-0070",
+        "Sales target line",
+        "Create a new model measure only for the line",
+        "Add a constant reference line in Analytics",
+        "Use a page tooltip",
+        "A visual target can be added without changing the model.",
+        "Analytics reference lines add visual targets without model changes."
+      ],
+      [
+        "pl300-q-0090",
+        "Governed report trust",
+        "Leave competing stale copies unreviewed",
+        "Certify the governed model and retire stale copies by usage",
+        "Mark every report as certified",
+        "Give users a clear trusted source and remove outdated alternatives.",
+        "Certification guides users to trusted content, and usage-based retirement removes stale competitors."
+      ]
+    ]
+  ]
+]

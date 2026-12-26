@@ -1,0 +1,137 @@
+[
+  [
+    "Recuperar la cuenta de invitado",
+    "Un partner cambió de empresa y ya no puede usar la dirección de correo asociada a una cuenta de invitado existente. Conserva el objeto actual, sus pertenencias a grupos y el acceso a aplicaciones mientras envías una invitación nueva.",
+    [
+      [
+        "sc300-q-0010",
+        "Recuperación de invitación de invitado",
+        "Eliminar al invitado e invitar a la nueva dirección",
+        "Restablecer el estado de canje y enviar una invitación nueva",
+        "Quitar todas las pertenencias a grupos antes de invitar",
+        "Conserva el objeto de invitado existente y actualiza su vínculo de canje.",
+        "Al restablecer el estado de canje se conservan el ID del objeto de invitado, las pertenencias y los permisos, y se permite una invitación nueva."
+      ]
+    ]
+  ],
+  [
+    "Cerrar la vista del directorio para invitados",
+    "Un ticket de cumplimiento informa que los invitados B2B pueden explorar entradas del directorio además de sus propios perfiles. Configura la opción del tenant para que un invitado no pueda enumerar otros usuarios, grupos ni pertenencias.",
+    [
+      [
+        "sc300-q-0009",
+        "Restricción de acceso de usuarios invitados",
+        "Los invitados pueden leer todos los usuarios",
+        "Los invitados solo pueden acceder a las propiedades y pertenencias de su propio objeto",
+        "Los invitados pueden enumerar usuarios, pero no grupos",
+        "Elige la opción más restrictiva de visibilidad del directorio.",
+        "Limitar el acceso de invitados a sus propias propiedades y pertenencias bloquea la enumeración del directorio."
+      ]
+    ]
+  ],
+  [
+    "Restaurar a un empleado eliminado",
+    "Un administrador eliminó hace menos de dos semanas una cuenta de empleado solo en la nube y no la purgó. Restaura la cuenta original para que el empleado conserve la misma identidad y la mayoría de sus pertenencias.",
+    [
+      [
+        "sc300-q-0005",
+        "Recuperación de usuario eliminado",
+        "Crear una cuenta de reemplazo con el mismo nombre",
+        "Restaurar el usuario eliminado temporalmente dentro de 30 días",
+        "Esperar a que se purgue el objeto eliminado",
+        "Recupera el objeto existente antes de que termine el periodo de retención.",
+        "Un usuario eliminado temporalmente se puede recuperar durante 30 días con su Object ID original y la mayoría de sus pertenencias."
+      ]
+    ]
+  ],
+  [
+    "Preparar canales compartidos de confianza",
+    "Dos tenants partner están configurando canales compartidos de Teams sin objetos de invitado. También necesitan aprovisionamiento automático del ciclo de vida de usuarios y evitar el aviso de consentimiento de invitación. Habilita la configuración entre tenants necesaria.",
+    [
+      [
+        "sc300-q-0011",
+        "B2B direct connect",
+        "Habilitar acceso entrante solamente",
+        "Habilitar B2B direct connect para acceso entrante y saliente",
+        "Crear cuentas de invitado para cada usuario de canal compartido",
+        "La confianza para canales compartidos requiere que coincidan la configuración entrante y la saliente.",
+        "B2B direct connect admite canales compartidos sin objetos de invitado y debe habilitarse en ambas direcciones."
+      ],
+      [
+        "sc300-q-0012",
+        "Aprovisionamiento de usuarios entre tenants",
+        "Crear cuentas de invitado manualmente en ambos tenants",
+        "Habilitar la sincronización entre tenants y canjear automáticamente las invitaciones en la configuración entrante y saliente",
+        "Habilitar el canje de invitaciones solo en el tenant de origen",
+        "Usa la sincronización para actualizar el ciclo de vida y configura el canje automático en ambos lados.",
+        "La sincronización entre tenants aprovisiona y actualiza usuarios, mientras que el canje automático en ambas direcciones elimina los avisos de consentimiento."
+      ]
+    ]
+  ],
+  [
+    "Delimitar la aplicación y su ruta de consentimiento",
+    "Un portal de empleados sirve a trabajadores e invitados B2B que ya tienen cuentas de invitado en el tenant. Permite que los usuarios den consentimiento por sí mismos solo a permisos básicos de publicadores verificados y envía las demás solicitudes a un workflow de administrador auditable.",
+    [
+      [
+        "sc300-q-0041",
+        "Audiencia del registro de aplicación",
+        "Cuentas en cualquier proveedor de identidad",
+        "Cuentas solo en este directorio organizativo",
+        "Solo cuentas Microsoft personales",
+        "Los invitados B2B existentes inician sesión mediante objetos de invitado en el tenant host.",
+        "Los invitados B2B usan cuentas de invitado en el tenant host, por lo que la aplicación debe ser de un solo tenant."
+      ],
+      [
+        "sc300-q-0039",
+        "Consentimiento y revisión de usuarios",
+        "Permitir consentimiento para todas las aplicaciones y permisos",
+        "Permitir publicadores verificados y permisos de bajo riesgo, con workflow de consentimiento de administrador",
+        "Deshabilitar el consentimiento de usuario y no ofrecer workflow de solicitud",
+        "Mantén el consentimiento propio de bajo riesgo y dirige las demás solicitudes a revisión.",
+        "Limitar el consentimiento a publicadores verificados y permisos de bajo riesgo dirige las demás solicitudes al workflow de administrador."
+      ]
+    ]
+  ],
+  [
+    "Reforzar el acceso de partners desde la invitación hasta la revisión",
+    "El correo de contacto de un partner cambió durante una revisión trimestral de acceso. Actualiza la invitación, exige que los consultores acepten el NDA vigente y revisa el acceso a aplicaciones con sugerencias por inactividad. Asegúrate de que los usuarios denegados pierdan el acceso a la aplicación tras la revisión.",
+    [
+      [
+        "sc300-q-0040",
+        "Colección de My Apps",
+        "Agregar la aplicación a Finance Apps para conceder permisos a los usuarios",
+        "Usar la colección para organizar mosaicos de usuarios que ya tienen autorización para acceder a la aplicación",
+        "Agregar la aplicación a la colección sin asignar usuarios",
+        "Mantén separada la presentación de la asignación de acceso.",
+        "Las colecciones de aplicaciones organizan mosaicos para usuarios que ya tienen autorización para acceder a una aplicación. Agregar una aplicación no concede permisos."
+      ],
+      [
+        "sc300-q-0055",
+        "Ayudante de decisión para usuarios inactivos",
+        "Desactivar las sugerencias de inactividad de inicio de sesión",
+        "Habilitar el ayudante de decisión No sign-in within 30 days",
+        "Sugerir aprobación cuando no haya un inicio de sesión reciente",
+        "Configura el ayudante para el periodo de inactividad indicado.",
+        "El ayudante de decisión muestra recomendaciones automatizadas de Approve o Deny según la inactividad de inicio de sesión."
+      ],
+      [
+        "sc300-q-0056",
+        "Requisito de asignación de aplicación empresarial",
+        "Establecer Assignment required? en No",
+        "Establecer Assignment required? en Yes",
+        "Permitir iniciar sesión a cualquier usuario del tenant, sin importar la asignación",
+        "Comprueba si la aplicación aplica sus asignaciones de Users and groups al iniciar sesión.",
+        "Con Assignment required? establecido en No, los usuarios aún pueden recibir tokens después de quitarlos de la lista de asignación de la aplicación."
+      ],
+      [
+        "sc300-q-0054",
+        "Eliminación de grupo sincronizado",
+        "Esperar a que Entra auto-apply quite los miembros sincronizados",
+        "Quitar las pertenencias denegadas en AD DS local",
+        "Convertir el grupo sincronizado en grupo de nube durante la revisión",
+        "Realiza el cambio de pertenencia en el directorio que administra el grupo sincronizado.",
+        "AD DS local es la autoridad para los grupos sincronizados, por lo que las revisiones de Entra no pueden devolver automáticamente las eliminaciones."
+      ]
+    ]
+  ]
+]

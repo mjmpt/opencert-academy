@@ -1,0 +1,137 @@
+[
+  [
+    "Puntuación nocturna",
+    "Un comercio minorista necesita las puntuaciones de todo el archivo de clientes a primera hora de la mañana y no quiere un endpoint de inferencia siempre activo. Configure una ejecución de bajo costo.",
+    [
+      [
+        "aif-q-0001",
+        "Modo de ejecución",
+        "Endpoint persistente",
+        "Transformación por lotes",
+        "Notebook interactivo",
+        "Elija el procesamiento sin conexión para un conjunto de datos que no requiere una respuesta inmediata.",
+        "La transformación por lotes puntúa un conjunto de datos sin mantener un endpoint persistente."
+      ]
+    ]
+  ],
+  [
+    "Respuestas de soporte fundamentadas",
+    "Los procedimientos internos cambian cada mes. El personal necesita respuestas actualizadas con referencias a las fuentes, y el asistente debe evitar afirmaciones sin respaldo.",
+    [
+      [
+        "aif-q-0018",
+        "Fuente de conocimiento",
+        "Texto estático en el prompt",
+        "RAG con una Knowledge Base de Bedrock",
+        "Ajustar el modelo con el manual del año pasado",
+        "Recupere pasajes actualizados cuando llegue cada pregunta.",
+        "RAG puede usar documentos actuales y devolver citas."
+      ]
+    ]
+  ],
+  [
+    "Controlar la llamada a la herramienta",
+    "Un asistente de soporte puede emitir reembolsos mediante una herramienta. Un intento de prompt injection demuestra que el texto del usuario puede solicitar una acción no autorizada. Añada un control externo.",
+    [
+      [
+        "aif-q-0023",
+        "Aprobación de acciones",
+        "Permitir que el modelo apruebe cada reembolso",
+        "Exigir una aprobación y acceso de mínimo privilegio a la herramienta",
+        "Dar permisos de administrador a la herramienta",
+        "Restrinja la acción fuera de la respuesta del modelo.",
+        "La aprobación y el mínimo privilegio limitan el daño de un prompt injection."
+      ]
+    ]
+  ],
+  [
+    "Endpoint privado para el asistente",
+    "Una aplicación alojada en una VPC llama a un servicio de modelos fundacionales. La política de red prohíbe el tráfico por Internet pública y las llamadas repetidas envían el mismo prefijo de instrucciones extenso.",
+    [
+      [
+        "aif-q-0075",
+        "Conectividad del servicio",
+        "Ruta por Internet pública",
+        "Endpoint de interfaz de AWS PrivateLink",
+        "Lista de permitidos de IP públicas",
+        "Use conectividad privada con el servicio desde la VPC.",
+        "PrivateLink permite acceder a los servicios compatibles sin tráfico por Internet pública."
+      ],
+      [
+        "aif-q-0059",
+        "Prefijo de prompt repetido",
+        "Enviar el prefijo completo en cada solicitud",
+        "Usar el almacenamiento en caché de prompts para el prefijo estable",
+        "Mover la pregunta del usuario al prefijo almacenado en caché",
+        "Mantenga el contenido estable del prompt reutilizable entre llamadas.",
+        "El almacenamiento en caché de prompts puede reducir la latencia y el costo de tokens de entrada."
+      ]
+    ]
+  ],
+  [
+    "Revisar la versión del modelo",
+    "Un equipo regulado prepara una versión de un modelo. Necesita un registro de gobernanza duradero y una decisión que sopese la explicabilidad frente a una pequeña mejora de calidad.",
+    [
+      [
+        "aif-q-0072",
+        "Registro del modelo",
+        "Conservar solo el nombre del endpoint",
+        "Guardar el propósito y las aprobaciones en una Model Card",
+        "Registrar solo la fecha de entrenamiento",
+        "Use un único registro para el propósito, el entrenamiento, la evaluación, los riesgos y las aprobaciones.",
+        "Las Model Cards recogen la información necesaria para la gobernanza."
+      ],
+      [
+        "aif-q-0074",
+        "Modelo de decisión",
+        "Elegir el modelo opaco por cualquier mejora de precisión",
+        "Preferir el modelo transparente cuando la mejora de rendimiento sea pequeña",
+        "Omitir las pruebas de equidad porque se puntuaron ambos modelos",
+        "Incluya la explicabilidad en la decisión para el uso regulado.",
+        "Una pequeña mejora de rendimiento quizá no justifique una menor interpretabilidad."
+      ]
+    ]
+  ],
+  [
+    "Asistente documental seguro",
+    "Un servicio responde a partir de una colección de documentos y puede devolver datos confidenciales de clientes. Prepare los controles de recuperación y respuesta, y añada un registro de supervisión para las configuraciones de los recursos.",
+    [
+      [
+        "aif-q-0057",
+        "Fuente de las respuestas",
+        "Responder solo con la memoria del modelo",
+        "Usar pasajes recuperados actuales con citas",
+        "Pegar cada manual en todas las solicitudes",
+        "Base las respuestas en material fuente actualizado.",
+        "RAG recupera pasajes actuales y puede devolver citas."
+      ],
+      [
+        "aif-q-0069",
+        "Salida confidencial",
+        "Permitir números de teléfono en las respuestas",
+        "Enmascarar los números de teléfono con un filtro de información confidencial",
+        "Bloquear toda recuperación de documentos",
+        "Use un filtro de guardrails para ocultar valores confidenciales.",
+        "Los guardrails pueden enmascarar información de identificación personal."
+      ],
+      [
+        "aif-q-0078",
+        "Historial de configuración",
+        "Conservar solo el estado más reciente del bucket",
+        "Usar AWS Config para registrar configuraciones y evaluar reglas",
+        "Confiar en una captura de pantalla mensual",
+        "Conserve evidencia de configuración fechada y señale los cambios.",
+        "AWS Config registra el estado de los recursos a lo largo del tiempo y evalúa el cumplimiento."
+      ],
+      [
+        "aif-q-0031",
+        "Evidencia de la versión",
+        "Omitir la documentación del modelo después del despliegue",
+        "Mantener una Model Card con los riesgos y detalles de evaluación",
+        "Guardar solo los prompts de los usuarios",
+        "Conserve el uso previsto y la evidencia de evaluación junto al modelo.",
+        "Una Model Card documenta el propósito, la evaluación y los riesgos."
+      ]
+    ]
+  ]
+]

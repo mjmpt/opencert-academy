@@ -1,0 +1,137 @@
+[
+  [
+    "Corregir el acceso de la instancia",
+    "Un servicio en una instancia EC2 privada debe leer únicamente el bucket de S3 de su equipo. Elimine las credenciales almacenadas y compruebe que la aplicación pueda leer sus objetos.",
+    [
+      [
+        "saa-q-0001",
+        "Origen de credenciales de la instancia",
+        "Clave de acceso estática en la configuración",
+        "Rol de instancia con una política limitada al bucket",
+        "Claves de administrador de la cuenta",
+        "Compruebe cómo obtiene credenciales temporales la instancia.",
+        "El rol de instancia proporciona credenciales temporales rotativas sin almacenar claves en el host."
+      ]
+    ]
+  ],
+  [
+    "Entrada al nivel web",
+    "Una revisión de cambios detectó que las instancias web aceptan tráfico directo de Internet. Mantenga la aplicación accesible únicamente a través de su load balancer.",
+    [
+      [
+        "saa-q-0005",
+        "Origen entrante de la instancia",
+        "0.0.0.0/0 en el puerto de la aplicación",
+        "Security group del load balancer en el puerto de la aplicación",
+        "CIDR de la VPC en el puerto de la aplicación",
+        "Use una identidad para el origen de tráfico aprobado que se mantenga aunque cambien las direcciones.",
+        "Una referencia a un security group limita el tráfico entrante de la instancia al que procede del grupo del load balancer."
+      ]
+    ]
+  ],
+  [
+    "Corregir la retención de registros",
+    "Un bucket de registros debe impedir modificaciones y eliminaciones durante siete años, incluso por parte de administradores. Corrija el control de retención antes de cargar los datos.",
+    [
+      [
+        "saa-q-0011",
+        "Modo de retención de objetos",
+        "Modo Governance durante un año",
+        "Modo Compliance durante siete años",
+        "Sin retención, con versionado",
+        "Elija el modo que no se pueda eludir durante el período de retención.",
+        "El modo Compliance de Object Lock impide sobrescribir y eliminar objetos hasta que venza la retención."
+      ]
+    ]
+  ],
+  [
+    "Cambio en la aplicación web privada",
+    "Un nivel web privado necesita proteger las credenciales de la base de datos y filtrar solicitudes en el punto de entrada público. Aplique ambos controles.",
+    [
+      [
+        "saa-q-0007",
+        "Almacenamiento de credenciales de la base de datos",
+        "Contraseña en el código fuente",
+        "Secrets Manager con rotación automática",
+        "Valor de Parameter Store en texto sin cifrar",
+        "Use un servicio que pueda rotar la credencial de la base de datos y permita que la aplicación la recupere mediante un rol.",
+        "Secrets Manager admite la rotación administrada de credenciales y su recuperación mediante IAM."
+      ],
+      [
+        "saa-q-0006",
+        "Defensa contra solicitudes HTTP",
+        "Regla de security group para patrones SQL",
+        "Reglas administradas de AWS WAF contra la inyección SQL",
+        "Regla de permiso de Network ACL para tráfico web",
+        "Filtre el contenido de las solicitudes HTTP en el borde de la aplicación.",
+        "WAF inspecciona las solicitudes HTTP y sus reglas administradas pueden bloquear intentos de inyección SQL."
+      ]
+    ]
+  ],
+  [
+    "Actualizar la recuperación regional",
+    "Un servicio de producción debe recuperarse en otra Region en decenas de minutos. Mantenga lista una copia operativa más pequeña y dirija el tráfico solo cuando falle la comprobación de estado del entorno principal.",
+    [
+      [
+        "saa-q-0019",
+        "Capacidad de recuperación",
+        "Solo una copia de seguridad, restaurar tras la interrupción",
+        "Entorno warm standby reducido en otra Region",
+        "Capacidad duplicada completa siempre en ejecución",
+        "Adapte el objetivo de recuperación a un entorno activo, pero reducido.",
+        "Warm standby reduce el tiempo de recuperación al mantener lista una copia funcional que se puede ampliar."
+      ],
+      [
+        "saa-q-0020",
+        "Política de conmutación por error de DNS",
+        "Enrutamiento ponderado a ambas Regions",
+        "Enrutamiento de conmutación por error con comprobación del estado principal",
+        "Enrutamiento simple solo al entorno de reserva",
+        "Envíe el tráfico normal al entorno principal en buen estado y use el secundario si falla la comprobación de estado.",
+        "El enrutamiento de conmutación por error dirige a los usuarios al secundario cuando falla la comprobación de estado del principal."
+      ]
+    ]
+  ],
+  [
+    "Resiliencia de la plataforma de pedidos",
+    "Un servicio de pedidos debe absorber retrasos de pago, mantener el procesamiento independiente de los servicios posteriores y conservar la disponibilidad de la base de datos ante el fallo de una Availability Zone. Configure el flujo y la base de datos.",
+    [
+      [
+        "saa-q-0014",
+        "Transferencia del pedido",
+        "Solo una llamada síncrona directa",
+        "Cola entre el productor de pedidos y el worker de pagos",
+        "Descartar la solicitud cuando el worker esté ocupado",
+        "Almacene temporalmente el trabajo para que un consumidor lento no pierda los pedidos entrantes.",
+        "Una cola conserva los mensajes hasta que los workers puedan procesarlos."
+      ],
+      [
+        "saa-q-0015",
+        "Distribución de eventos de pedidos",
+        "Un endpoint compartido por los consumidores",
+        "Distribución de SNS a colas SQS independientes",
+        "Una sola cola consumida por un servicio",
+        "Asigne a cada servicio posterior su propia suscripción y búfer.",
+        "La distribución de SNS con colas SQS permite que los servicios procesen sus propias copias de eventos de forma independiente."
+      ],
+      [
+        "saa-q-0018",
+        "Disponibilidad de la base de datos",
+        "Instancia de RDS en una sola AZ",
+        "Implementación de RDS Multi-AZ",
+        "Read replica en la misma AZ",
+        "Seleccione la implementación que tenga una instancia en espera y conmutación automática entre AZ.",
+        "Multi-AZ mantiene una instancia en espera en otra AZ y permite la conmutación automática por error."
+      ],
+      [
+        "saa-q-0045",
+        "Ruta privada a S3",
+        "Tráfico de S3 a través de una NAT gateway",
+        "Gateway endpoint para S3",
+        "Ruta pública a través de una internet gateway",
+        "Mantenga el tráfico de S3 de la subred privada en la red de AWS, sin procesarlo mediante NAT.",
+        "Un gateway endpoint dirige el tráfico de S3 sin cargos de procesamiento de NAT gateway."
+      ]
+    ]
+  ]
+]

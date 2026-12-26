@@ -1,0 +1,137 @@
+[
+  [
+    "Replica count keeps reverting",
+    "A clinic scheduling service is changed during an incident, then returns to its repository value. Identify the owner of the field and restore a stable operating path.",
+    [
+      [
+        "cgoa-q-0001",
+        "Replica field owner",
+        "Operator console",
+        "Git declaration managed by the controller",
+        "Manual change window",
+        "Find the source that the controller compares against.",
+        "A controller managing the replica field can reapply the declared value from Git."
+      ]
+    ]
+  ],
+  [
+    "New revision, old workload",
+    "A new repository revision is visible, but the application still runs the prior image. Fix the configured build location and confirm the next reconcile.",
+    [
+      [
+        "cgoa-q-0002",
+        "Build path",
+        "Old or missing directory",
+        "Path containing the application manifests",
+        "Repository root with no manifests",
+        "The revision arrived, so inspect what the build step reads.",
+        "The controller obtained the revision but cannot build from the configured path; correcting the path allows the next reconcile to proceed."
+      ]
+    ]
+  ],
+  [
+    "Live-only config change",
+    "An Argo CD application reports a cluster-only ConfigMap edit. Automated sync is on, and the team wants drift corrected without a new commit.",
+    [
+      [
+        "cgoa-q-0003",
+        "Self-heal",
+        "Off",
+        "On",
+        "Pause automated sync",
+        "Look for the control that responds when Git has not changed.",
+        "Self-heal lets Argo CD attempt to correct live-only resource changes."
+      ]
+    ]
+  ],
+  [
+    "Make service recovery repeatable",
+    "A rebuilt cluster must restore the order API and its route from reviewed files. Declare both objects and ensure the route selects the intended workload.",
+    [
+      [
+        "cgoa-q-0006",
+        "Service declaration",
+        "Manually created cluster-only Service",
+        "Service declared in the repository",
+        "NodePort created by an operator after each rebuild",
+        "The route must be represented in the same managed source as the workload.",
+        "A declared Service is restored by reconciliation instead of disappearing with the cluster."
+      ],
+      [
+        "cgoa-q-0009",
+        "Selector change source",
+        "Temporary live-only selector edit",
+        "Update the reviewed repository declaration",
+        "Disable reconciliation",
+        "Resolve the difference in the source the controller watches.",
+        "The declared target and observed workload differ; investigate ownership and resolve the intended change in the watched source."
+      ]
+    ]
+  ],
+  [
+    "Resolve competing replica writers",
+    "A production deployment alternates between two replica counts. Align the controller and autoscaler so each field has a clear owner, then investigate why requested capacity is not ready.",
+    [
+      [
+        "cgoa-q-0010",
+        "Replica field ownership",
+        "Git and autoscaler both write replicas",
+        "One agreed owner with declarations aligned",
+        "Add another controller to enforce the Git value",
+        "Stop the two writers from undoing each other's changes.",
+        "A single aligned ownership model prevents controllers from continually overwriting the same field."
+      ],
+      [
+        "cgoa-q-0008",
+        "Capacity shortfall response",
+        "Report success because the revision was processed",
+        "Investigate cluster capacity and observed state",
+        "Increase replicas in the live cluster only",
+        "Compare the requested target with what became ready.",
+        "Processed desired state can still remain unmet when the cluster lacks capacity."
+      ]
+    ]
+  ],
+  [
+    "Recover a blocked production rollout",
+    "A reviewed change specifies four portal replicas. Restore the source path, keep the declared target and investigate why the observed capacity is low.",
+    [
+      [
+        "cgoa-q-0011",
+        "Source authentication",
+        "Rotated deploy key no longer authorized",
+        "Restore authorized repository access",
+        "Point the source at an unreviewed branch",
+        "The controller cannot act on a revision it cannot fetch.",
+        "Restored authorization lets the source stage retrieve the new revision for verification."
+      ],
+      [
+        "cgoa-q-0021",
+        "Management model",
+        "Runbook commands that operators must repeat",
+        "Manifest describing approved replica and image targets",
+        "A YAML script with ordered imperative commands",
+        "Keep approved properties in a form the reconciler can compare.",
+        "Declarative manifests record intended properties so a reconciler can compare actual state with the target."
+      ],
+      [
+        "cgoa-q-0005",
+        "Requested replica state (replicas = 4)",
+        "Two replicas",
+        "Four replicas",
+        "Three replicas",
+        "Use the approved target value and verify observed state separately.",
+        "Desired configuration records the target, while status confirms what the controller achieved."
+      ],
+      [
+        "cgoa-q-0004",
+        "Readiness investigation",
+        "Change the repository revision again",
+        "Inspect workload health and dependencies",
+        "Assume ready because apply succeeded",
+        "Source and build already match, so move to the remaining stage.",
+        "Readiness depends on reconciliation and configured health checks, so investigate the unhealthy workload and its dependencies."
+      ]
+    ]
+  ]
+]

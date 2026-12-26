@@ -1,0 +1,137 @@
+[
+  [
+    "Öffentlichen Bucketzugriff eindämmen",
+    "Bei einer Prüfung wurde festgestellt, dass Kundendateien aus dem Internet lesbar waren, nachdem ein Team einen Bucket für die schnelle Freigabe erstellt hatte. Unterbinden Sie die Offenlegung auf Organisationsebene.",
+    [
+      [
+        "ccsp-q-0063",
+        "Schutzvorgabe für Speicherzugriff",
+        "Projektteams dürfen öffentlichen Zugriff erlauben",
+        "Organisationsweite Verhinderung öffentlichen Zugriffs",
+        "Nur monatlicher Bericht",
+        "Setzen Sie eine Kontrolle ein, die die riskante Einstellung auch bei einer Fehlkonfiguration durch ein Team blockiert.",
+        "Organisationsweite Vorgaben verhindern öffentliche Offenlegung trotz einzelner Bucket-Fehler."
+      ]
+    ]
+  ],
+  [
+    "Regionale Kopie korrigieren",
+    "Ein Vertrag beschränkt Kundendaten auf genehmigte Standorte in der EU, doch die Replikation sendet eine Kopie an einen anderen Ort. Stellen Sie die zulässige Standortgrenze wieder her.",
+    [
+      [
+        "ccsp-q-0064",
+        "Replikationsziel",
+        "Nicht genehmigte globale Region",
+        "Nur genehmigte EU-Region",
+        "Beliebige Provider-Region",
+        "Prüfen Sie jede Replik anhand der Anforderungen an den Speicherort.",
+        "Regionseinschränkungen und Standortregeln halten Speicherkopien an zulässigen Orten."
+      ]
+    ]
+  ],
+  [
+    "Wiederherstellung einüben",
+    "Ein neuer Wiederherstellungsplan wurde noch nicht geübt. Die Mitarbeitenden sollen ihre Rollen kennenlernen, ohne die Produktion zu gefährden.",
+    [
+      [
+        "ccsp-q-0099",
+        "Erste Wiederherstellungsübung",
+        "Live-Failover der Produktion",
+        "Tabletop-Übung",
+        "Angekündigter destruktiver Test",
+        "Beginnen Sie mit einer Besprechungsübung, die keine Systeme verändert.",
+        "Bei einer Tabletop-Übung können Teilnehmende ihre Rollen durchgehen, ohne die Produktion zu beeinträchtigen."
+      ]
+    ]
+  ],
+  [
+    "Beweise sichern",
+    "Eine ermittelnde Person muss Beweise von einer laufenden, kompromittierten VM sichern, die durch Automatisierung ersetzt werden könnte. Erfassen Sie die Beweise in einer nachvollziehbaren Reihenfolge.",
+    [
+      [
+        "ccsp-q-0130",
+        "Erste Beweiserfassung",
+        "Ausschalten und Datenträgerabbild erstellen",
+        "Zuerst flüchtigen Arbeitsspeicher und Zustand erfassen",
+        "VM löschen und Abrechnungsprotokolle prüfen",
+        "Sichern Sie zuerst die Beweise, die bei einer Änderung des Systems am ehesten verloren gehen.",
+        "Flüchtige Daten gehen bei einer Änderung oder beim Anhalten des Systems verloren. Erfassen Sie sie daher zuerst."
+      ],
+      [
+        "ccsp-q-0132",
+        "Dokumentation der Beweismittelhandhabung",
+        "Keine Dokumentation, wenn der Hash übereinstimmt",
+        "Hash und Chain of Custody",
+        "Snapshot ohne Nachverfolgung per E-Mail senden",
+        "Integrität und Verlauf der Handhabung beantworten unterschiedliche Fragen.",
+        "Hashes zeigen, dass Beweise unverändert sind. Die Chain of Custody dokumentiert, wer sie wann gehandhabt hat."
+      ]
+    ]
+  ],
+  [
+    "Sicherere Anwendungsbereitstellung",
+    "Eine Änderung an einer Produktionsvorlage hat einen Administrationsport offengelegt. Bei einer Codeprüfung wurde außerdem SQL entdeckt, das aus Benutzereingaben zusammengesetzt wird. Ergänzen Sie Prüfungen vor dem nächsten Release.",
+    [
+      [
+        "ccsp-q-0109",
+        "Prüfschritt für Vorlagen",
+        "Vorlage direkt bereitstellen",
+        "Infrastructure Code prüfen und scannen",
+        "Änderungsverlauf deaktivieren",
+        "Behandeln Sie Infrastrukturvorlagen als Code, bevor sie in die Produktion gelangen.",
+        "Prüfung und Scans können unsichere Infrastrukturänderungen vor der Bereitstellung erkennen."
+      ],
+      [
+        "ccsp-q-0108",
+        "Erstellung von Datenbankabfragen",
+        "Benutzereingaben verketten",
+        "Parametrisierte Abfrage",
+        "Nur Anführungszeichen manuell maskieren",
+        "Halten Sie Eingabewerte getrennt von der Struktur der SQL-Anweisung.",
+        "Parametrisierte Abfragen trennen Daten vom Code und verhindern SQL-Injection."
+      ]
+    ]
+  ],
+  [
+    "Ausfallsicheren und nachvollziehbaren Cloud-Dienst betreiben",
+    "Ein kritischer Dienst benötigt bei Ausfall einer Zone nahezu keinen Datenverlust und für größere Vorfälle eine getestete Wiederherstellungsregion. Schützen Sie den internen Datenverkehr und bewahren Sie aussagekräftige Belege auf.",
+    [
+      [
+        "ccsp-q-0052",
+        "Replikationsmodus",
+        "Asynchrone tägliche Kopie",
+        "Synchrone Zonenreplikation",
+        "Nur eine Zone",
+        "Nahezu kein Datenverlust setzt voraus, dass Schreibvorgänge am Wiederherstellungsort vorhanden sind.",
+        "Synchrone Replikation hält den Wiederherstellungspunkt nahe null und ermöglicht eine kurze Wiederherstellungszeit."
+      ],
+      [
+        "ccsp-q-0118",
+        "Transport zwischen Diensten",
+        "Unverschlüsseltes HTTP",
+        "Mutual TLS",
+        "Nicht authentifiziertes gemeinsames Netzwerk",
+        "Schützen Sie den Datenverkehr und prüfen Sie beide Dienstendpunkte.",
+        "Mutual TLS verschlüsselt den Datenverkehr und authentifiziert beide Dienste."
+      ],
+      [
+        "ccsp-q-0136",
+        "Ansicht der Erkennungsdaten",
+        "Nur Provider-Protokolle",
+        "Korrelierte Provider-, Firewall- und Endpunktprotokolle",
+        "Getrennte, ungeprüfte Protokolldateien",
+        "Für einen mehrstufigen Vorfall müssen Signale aus mehreren Quellen gemeinsam ausgewertet werden.",
+        "Die Korrelation mehrerer Quellen kann Angriffsschritte sichtbar machen, die eine einzelne Quelle übersieht."
+      ],
+      [
+        "ccsp-q-0100",
+        "Bereitschaft der Wiederherstellungsregion",
+        "Verfügbare Kapazität voraussetzen",
+        "Kontingent bestätigen und Failover testen",
+        "Bei einem Ausfall erst prüfen",
+        "Ein Wiederherstellungsplan muss belegen, dass die Region die benötigte Arbeitslast starten kann.",
+        "Kontingentprüfungen und regelmäßige Failover-Tests decken Kapazitätslücken vor einem Ausfall auf."
+      ]
+    ]
+  ]
+]

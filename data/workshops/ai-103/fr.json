@@ -1,0 +1,137 @@
+[
+  [
+    "Panne de la réception des factures",
+    "Après un déploiement, la file d’attente des factures renvoie des noms de champs incohérents. Rétablissez le contrat de réponse à champs fixes avant le traitement du matin.",
+    [
+      [
+        "ai103-q-0004",
+        "Sortie de l’analyseur de factures",
+        "Résumé en texte libre",
+        "Champs JSON structurés",
+        "Légendes d’images",
+        "Vérifiez si la charge de travail exige un ensemble fixe de champs.",
+        "Un analyseur d’extraction de champs de documents renvoie les valeurs de facture demandées sous forme de JSON structuré."
+      ]
+    ]
+  ],
+  [
+    "Tempête de nouvelles tentatives 429",
+    "Un client réessaie immédiatement chaque requête en échec et reçoit à répétition des réponses 429. Ajustez son délai de reprise pour permettre au service de récupérer.",
+    [
+      [
+        "ai103-q-0009",
+        "Délai avant une nouvelle tentative 429",
+        "Réessayer immédiatement",
+        "Attendre retry-after-ms",
+        "Attendre 5 secondes fixes",
+        "Appuyez-vous sur la réponse du serveur pour choisir l’heure de la prochaine tentative.",
+        "L’en-tête retry-after-ms indique au client combien de temps attendre avant de réessayer."
+      ]
+    ]
+  ],
+  [
+    "Absence de journaux de recherche",
+    "L’équipe d’assistance doit examiner les requêtes Azure AI Search, mais sa requête Log Analytics ne renvoie rien. Rétablissez l’acheminement des journaux de la ressource et définissez clairement leur destination.",
+    [
+      [
+        "ai103-q-0013",
+        "Destination des diagnostics Search",
+        "Aucun paramètre de diagnostic",
+        "Espace de travail Log Analytics",
+        "Application Insights uniquement",
+        "Les journaux doivent avoir une destination explicite pour être accessibles dans une requête.",
+        "Un paramètre de diagnostic envoie les journaux de ressources vers une destination comme Log Analytics."
+      ]
+    ]
+  ],
+  [
+    "Publication contrôlée d’un agent",
+    "Un pipeline de publication déploie un agent de prompt et doit s’authentifier sans secret enregistré dans le dépôt. Assurez la traçabilité de chaque version publiée de la définition.",
+    [
+      [
+        "ai103-q-0008",
+        "Connexion Azure du workflow",
+        "Secret client du dépôt",
+        "OpenID Connect",
+        "Jeton d’accès personnel",
+        "Utilisez la fédération d’identité du workflow.",
+        "OpenID Connect permet au workflow de se connecter à Azure sans stocker de secret à longue durée de vie."
+      ],
+      [
+        "ai103-q-0007",
+        "Opération de mise à jour de l’agent",
+        "Remplacer la définition actuelle",
+        "create_version with name and definition",
+        "Créer un deuxième nom d’agent",
+        "Choisissez l’opération conçue pour conserver une nouvelle version.",
+        "create_version enregistre une définition d’agent comme nouvelle version."
+      ]
+    ]
+  ],
+  [
+    "Réseau privé de l’agent",
+    "Une équipe soumise à des exigences réglementaires prépare un service d’agents à usage interne. Gardez l’accès entrant privé et faites passer le trafic sortant de l’agent par le réseau virtuel approuvé.",
+    [
+      [
+        "ai103-q-0014",
+        "Accès réseau public",
+        "Activé",
+        "Désactivé",
+        "Activé avec réseaux sélectionnés",
+        "Définissez d’abord la limite d’accès entrant.",
+        "La désactivation de l’accès réseau public supprime l’accès entrant public à la ressource."
+      ],
+      [
+        "ai103-q-0005",
+        "Portée du traitement des prompts",
+        "Déploiement global",
+        "Déploiement Data Zone",
+        "Data Zone dans une autre zone",
+        "Définissez la limite de traitement exigée par l’examen.",
+        "Les types de déploiement Data Zone maintiennent le traitement dans la zone sélectionnée."
+      ]
+    ]
+  ],
+  [
+    "Déploiement de l’assistant de stratégie",
+    "Un assistant de stratégie recherche dans une collection de documents fréquemment mise à jour et peut appeler un outil distant. Limitez la recherche au corpus géré et exigez l’intervention d’une personne avant l’exécution de l’outil.",
+    [
+      [
+        "ai103-q-0025",
+        "Source de recherche de stratégie",
+        "Petit ensemble de fichiers intégré",
+        "Azure AI Search",
+        "Recherche sur le Web public",
+        "Tenez compte du volume du corpus, des autorisations et de la fréquence des mises à jour.",
+        "Azure AI Search convient aux contenus volumineux, soumis à des autorisations et fréquemment modifiés."
+      ],
+      [
+        "ai103-q-0018",
+        "Approbation de l’outil de remboursement",
+        "Exécuter automatiquement les appels d’outil",
+        "always_require",
+        "Ne jamais exposer l’outil",
+        "Gardez la validation explicite dans la configuration de l’outil.",
+        "always_require suspend l’appel jusqu’à la réponse d’une personne."
+      ],
+      [
+        "ai103-q-0026",
+        "Portée de la mémoire utilisateur",
+        "Portée partagée de l’application",
+        "Portée par ID utilisateur",
+        "Portée globale par session",
+        "Associez les préférences enregistrées à l’identité de leur propriétaire.",
+        "Une portée par ID utilisateur empêche de renvoyer à une personne les mémoires d’une autre."
+      ],
+      [
+        "ai103-q-0027",
+        "Séquence de révision du brouillon",
+        "Réviseur puis rédacteur",
+        "Rédaction puis révision en orchestration séquentielle",
+        "Exécuter tous les agents en parallèle",
+        "Respectez l’ordre de transfert requis dans le workflow.",
+        "L’orchestration séquentielle transmet le travail d’un agent au suivant dans un ordre fixe."
+      ]
+    ]
+  ]
+]

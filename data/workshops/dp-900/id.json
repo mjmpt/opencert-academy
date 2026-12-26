@@ -1,0 +1,137 @@
+[
+  [
+    "Lindungi penulisan pembayaran",
+    "Layanan pembayaran harus menyelesaikan setiap transfer secara utuh atau membatalkannya jika salah satu langkah gagal. Sesuaikan workload agar transaksi andal dengan latensi rendah.",
+    [
+      [
+        "dp900-q-0011",
+        "Pola workload pembayaran",
+        "Gunakan kueri OLAP untuk setiap transfer",
+        "Gunakan sistem OLTP dengan transaksi ACID",
+        "Simpan setiap transfer sebagai file lake yang belum divalidasi",
+        "Pertimbangkan jaminan yang dibutuhkan untuk setiap pembayaran.",
+        "Sistem OLTP menangani transaksi harian dengan latensi rendah dan jaminan ACID."
+      ]
+    ]
+  ],
+  [
+    "Kurangi pengulangan data pelanggan",
+    "Staf help desk harus memperbarui alamat perusahaan di ratusan baris tiket lama setiap kali perusahaan pindah. Ubah desain data untuk mengurangi nilai berulang dan pembaruan yang tidak konsisten.",
+    [
+      [
+        "dp900-q-0021",
+        "Desain alamat perusahaan",
+        "Salin alamat ke setiap baris tiket",
+        "Simpan detail perusahaan dalam tabel terkait dan referensikan perusahaan tersebut",
+        "Simpan satu alamat di judul laporan",
+        "Pisahkan atribut perusahaan dari catatan tiket yang berulang.",
+        "Normalisasi mengurangi duplikasi dan mencegah pembaruan yang tidak konsisten antarbaris."
+      ]
+    ]
+  ],
+  [
+    "Pilih tier arsip yang tepat",
+    "Tim kepatuhan menyimpan file pajak selama bertahun-tahun dan jarang mengambilnya kembali. Auditor dapat menunggu beberapa jam hingga file yang diminta tersedia kembali secara online.",
+    [
+      [
+        "dp900-q-0033",
+        "Tier blob jangka panjang",
+        "Tier Hot",
+        "Tier Archive",
+        "Tier Premium SSD",
+        "Tim menerima waktu pemulihan beberapa jam demi biaya penyimpanan yang rendah.",
+        "Archive adalah tier offline untuk data yang jarang diakses dengan latensi sekitar beberapa jam."
+      ]
+    ]
+  ],
+  [
+    "Bangun lakehouse terkurasi",
+    "Engineer menerima ekstrak CSV dan JSON, lalu perlu menerbitkan tabel analitik terkurasi di Fabric. Simpan salinan mentah terlebih dahulu, lalu olah data untuk kebutuhan engineering dan BI.",
+    [
+      [
+        "dp900-q-0040",
+        "Urutan pemuatan pipeline",
+        "Transformasikan semua data di server terpisah sebelum memuatnya",
+        "Muat data mentah ke target terlebih dahulu, lalu transformasikan dengan komputasi target",
+        "Buang file mentah setelah hanya menyalin total laporan",
+        "Pilih pola yang memuat data ke target sebelum memprosesnya di sana.",
+        "ELT memuat data mentah ke penyimpanan target terlebih dahulu, lalu mentransformasikannya menggunakan komputasi target."
+      ],
+      [
+        "dp900-q-0042",
+        "Tabel lakehouse bersama",
+        "Simpan salinan terpisah untuk pengguna Spark dan SQL",
+        "Simpan tabel Delta sekali di OneLake untuk akses Spark dan T-SQL hanya-baca",
+        "Ekspor setiap tabel menjadi CSV sebelum analis dapat menguerinya",
+        "Sediakan satu salinan tabel melalui jalur engineering dan analitik yang didukung.",
+        "Lakehouse Fabric menyimpan data sekali dalam format Delta untuk Spark dan endpoint T-SQL hanya-baca."
+      ]
+    ]
+  ],
+  [
+    "Pisahkan pesanan dari pelaporan",
+    "Retailer online membutuhkan pembaruan pesanan yang cepat dan tampilan profitabilitas terpisah untuk beberapa tahun. Tetapkan pola operasional dan analitik, lalu tentukan cara model laporan mencatat penjualan dan detail produk.",
+    [
+      [
+        "dp900-q-0013",
+        "Struktur database pesanan",
+        "Ulangi alamat pelanggan pada setiap baris pesanan",
+        "Normalisasikan atribut entitas agar setiap atribut disimpan satu kali",
+        "Masukkan semua pesanan ke satu field teks bebas",
+        "Kurangi detail entitas yang berulang dalam desain transaksional.",
+        "Normalisasi menyimpan setiap atribut entitas satu kali dan mengurangi anomali pembaruan."
+      ],
+      [
+        "dp900-q-0012",
+        "Analisis profitabilitas historis",
+        "Jalankan agregasi tren besar pada alur kerja pesanan aktif",
+        "Gunakan sistem OLAP untuk agregasi historis yang banyak dibaca",
+        "Gunakan penyimpanan key-value untuk laporan terkelompok beberapa tahun",
+        "Pilih pola yang dirancang untuk analisis historis yang kompleks.",
+        "Sistem OLAP mendukung kueri tren historis dan agregasi yang banyak dibaca."
+      ]
+    ]
+  ],
+  [
+    "Sajikan tampilan penjualan langsung yang andal",
+    "Retailer ingin memantau peristiwa penjualan yang masuk dan memberi pemimpin tampilan kinerja produk yang jelas. Konfigurasikan penerimaan peristiwa, pemrosesan stream, grain model, dan visual tren waktu.",
+    [
+      [
+        "dp900-q-0049",
+        "Penerimaan peristiwa streaming",
+        "Gunakan Stream Analytics sebagai buffer penerimaan peristiwa",
+        "Gunakan Event Hubs untuk menerima dan menyangga peristiwa streaming",
+        "Gunakan Power BI Desktop untuk menerima peristiwa dari producer",
+        "Pisahkan penerimaan stream peristiwa dari analisisnya.",
+        "Event Hubs menerima dan menyangga peristiwa streaming, sedangkan Stream Analytics memprosesnya."
+      ],
+      [
+        "dp900-q-0032",
+        "Retensi laporan terkini",
+        "Simpan laporan yang jarang diakses di Hot selama seluruh masa retensi",
+        "Pindahkan laporan ke Cold saat jarang diakses tetapi masih perlu diambil dengan cepat",
+        "Pindahkan laporan ke Archive saat auditor memerlukan pembacaan online seketika",
+        "Pilih tier online untuk pembacaan yang jarang tetapi tetap membutuhkan akses cepat.",
+        "Cold adalah tier online untuk data yang jarang diakses tetapi tetap perlu diambil dengan cepat."
+      ],
+      [
+        "dp900-q-0051",
+        "Grain model penjualan",
+        "Masukkan deskripsi produk dan jumlah pesanan ke satu kolom teks berulang",
+        "Gunakan fact table penjualan dengan measure dan dimension key, serta product dimension",
+        "Gunakan product dimension sebagai satu-satunya tabel untuk peristiwa penjualan",
+        "Pisahkan peristiwa yang dapat diukur dari atribut produk yang bersifat deskriptif.",
+        "Fact table mencatat peristiwa numerik dengan dimension key, sedangkan dimension menjelaskan entitas."
+      ],
+      [
+        "dp900-q-0052",
+        "Visual tren bulanan",
+        "Gunakan waterfall chart untuk menunjukkan posisi tiap bulan",
+        "Gunakan line chart untuk rangkaian pendapatan bulanan yang berkesinambungan",
+        "Gunakan visual key influencer untuk rangkaian waktu",
+        "Pilih visual yang memudahkan pengamatan perubahan dari waktu ke waktu.",
+        "Line chart menonjolkan nilai berkesinambungan dan tren sepanjang waktu."
+      ]
+    ]
+  ]
+]

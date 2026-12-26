@@ -1,0 +1,137 @@
+[
+  [
+    "Close the emergency change",
+    "An outage fix restored the cloud service, but the review packet is missing key details. Complete the record so the next audit can trace the action and approval.",
+    [
+      [
+        "securityx-q-0002",
+        "Emergency change record",
+        "Change details and approver left blank",
+        "Record the change, authorizer, impact, and follow-up review",
+        "Mark the incident resolved with no change record",
+        "Start with what a reviewer must reconstruct.",
+        "The expedited path still needs traceable authorization, impact, and review evidence."
+      ]
+    ]
+  ],
+  [
+    "Recover without production identity",
+    "During a recovery exercise, the backup console is unreachable because production identity is down. Set the recovery access approach and confirm it is ready for the next exercise.",
+    [
+      [
+        "securityx-q-0006",
+        "Backup console recovery access",
+        "Production identity only",
+        "Document and test a separately controlled access path",
+        "Use the production identity service from another region",
+        "Check whether the failed dependency is still required.",
+        "A separate tested access path avoids depending on the failed identity service."
+      ]
+    ]
+  ],
+  [
+    "Limit the claims assistant",
+    "A claims pilot should draft summaries for representatives. Review its access and handling decision so the assistant cannot make customer-impacting changes on its own.",
+    [
+      [
+        "securityx-q-0014",
+        "Claim record permission",
+        "Read and update all claims",
+        "Read only the minimum claim records needed",
+        "Read all records and change claim status",
+        "Match permissions to the approved task.",
+        "Minimum read access supports drafting without granting consequential actions."
+      ]
+    ]
+  ],
+  [
+    "Scope the partner integration",
+    "A partner integration sends status updates for one service. Prepare its access and certificate renewal record for the change board.",
+    [
+      [
+        "securityx-q-0027",
+        "OAuth permission scope",
+        "Read and write across claims resources",
+        "Allow only status updates for the named service",
+        "Allow read access to every claims resource",
+        "Tie the grant to the integration's stated purpose.",
+        "A narrow permission limits the integration's blast radius."
+      ],
+      [
+        "securityx-q-0028",
+        "Certificate inventory fields",
+        "Owner and certificate purpose unknown",
+        "Name an owner and confirm client or server identity",
+        "Renew as a server certificate with no owner",
+        "Resolve the missing facts before renewal.",
+        "Known purpose and ownership support correct issuance and accountable renewal."
+      ]
+    ]
+  ],
+  [
+    "Keep the SIEM signal useful",
+    "A collector may pause during an indexer upgrade, and approved staging scans create noisy alerts. Tune collection and the exception so real activity remains visible.",
+    [
+      [
+        "securityx-q-0085",
+        "Collector pause handling",
+        "Discard events when the indexer is unavailable",
+        "Buffer events on disk and alert on parse failures",
+        "Hold events in memory without a failure alert",
+        "Plan for both a slow destination and a schema problem.",
+        "Disk buffering limits loss, while a monitored dead-letter queue exposes parsing failures."
+      ],
+      [
+        "securityx-q-0086",
+        "Scanner alert exception",
+        "Permanently allowlist all administrators",
+        "Use an owned exception with approved scope and expiry",
+        "Suppress all role-change alerts during business hours",
+        "Keep the exception narrower than the detection rule.",
+        "A bounded exception reduces known noise while preserving detection of misuse."
+      ]
+    ]
+  ],
+  [
+    "Patch and preserve the incident",
+    "A library update is scheduled for a fleet that may still run old images. The team also has two quarantined hosts under investigation. Set the remediation checks and evidence handling before service returns.",
+    [
+      [
+        "securityx-q-0095",
+        "Fleet patch verification",
+        "Close tickets after package install",
+        "Restart services, rebuild images, and rescan the fleet",
+        "Rescan one sample host after package install",
+        "Check what running processes and replacement nodes use.",
+        "Restarting and rebuilding removes stale libraries and prevents unpatched replacements."
+      ],
+      [
+        "securityx-q-0030",
+        "Audit log storage",
+        "Keep workload data and audit logs in one admin account",
+        "Store immutable audit logs in a separate security account",
+        "Copy audit logs to another bucket in the workload account",
+        "Separate the evidence from the team that could alter it.",
+        "A separate security account protects audit evidence from workload administrators."
+      ],
+      [
+        "securityx-q-0103",
+        "Collection order",
+        "Reboot before collecting host state",
+        "Capture memory and runtime state before disk evidence",
+        "Copy disk volumes before recording running processes",
+        "Begin with evidence that disappears first.",
+        "Volatile artifacts can be lost on reboot, so collect them before durable data."
+      ],
+      [
+        "securityx-q-0104",
+        "Evidence transfer record",
+        "Send the export by email without a hash",
+        "Hash at collection and log each UTC transfer",
+        "Hash only after forensic review",
+        "Make integrity verifiable from the first handoff.",
+        "Immediate hashes and transfer logs help establish an unbroken chain of custody."
+      ]
+    ]
+  ]
+]

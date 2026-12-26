@@ -1,0 +1,137 @@
+[
+  [
+    "Batch scoring keeps its training contract",
+    "A daily customer batch must use the exact category mapping learned during training. Accept only if unseen rows pass through the same fitted stages.",
+    [
+      [
+        "dbmlp-q-0002",
+        "Scoring pipeline artifact",
+        "Unfitted Pipeline",
+        "Fitted PipelineModel",
+        "New StringIndexer",
+        "Use the saved object that contains learned stage state.",
+        "The fitted PipelineModel preserves the training mappings and classifier for consistent transformation."
+      ]
+    ]
+  ],
+  [
+    "Trial records stay comparable",
+    "The team is tuning a churn model across distributed workers. Accept only if each trial is inspectable and linked to one tuning effort.",
+    [
+      [
+        "dbmlp-q-0004",
+        "Trial run structure",
+        "Independent top-level runs",
+        "Nested child runs under one parent",
+        "One shared run overwritten each trial",
+        "Keep a parent record while retaining trial-level results.",
+        "Nested MLflow runs associate individual trial metrics and parameters with one parent tuning run."
+      ]
+    ]
+  ],
+  [
+    "Rebuild the reviewed release",
+    "An analyst must reproduce a candidate and inspect its evaluation chart. Accept only if the run has inputs, measurements, and the chart.",
+    [
+      [
+        "dbmlp-q-0005",
+        "Run record contents",
+        "Metrics only",
+        "Parameters, metrics, and chart artifact",
+        "Chart embedded only in notebook output",
+        "Store the values and the file needed to review the run.",
+        "MLflow runs record parameters and metrics and store files such as charts as artifacts."
+      ]
+    ]
+  ],
+  [
+    "Protect labels from future data",
+    "A churn label is fixed at 10:00 and activity updates arrive before and after it. Accept only if training uses information available at label time.",
+    [
+      [
+        "dbmlp-q-0006",
+        "Feature lookup cutoff",
+        "Latest value regardless of time",
+        "Latest matching value before 10:00",
+        "First value after 10:00",
+        "Set the lookup to the observation timestamp.",
+        "Point-in-time joins select the latest matching feature value before the label timestamp and avoid future-data leakage."
+      ],
+      [
+        "dbmlp-q-0018",
+        "Drift comparison reference",
+        "Previous week's distribution",
+        "Approved baseline distribution",
+        "Latest candidate distribution",
+        "Choose the reference the team approved for comparison.",
+        "A baseline lets drift metrics compare current data with the selected reference distribution."
+      ]
+    ]
+  ],
+  [
+    "Gate a model refresh",
+    "A quality monitor triggers retraining and produces a candidate. The release must keep the current model if the candidate is worse.",
+    [
+      [
+        "dbmlp-q-0016",
+        "Promotion decision",
+        "Promote every completed retrain",
+        "Evaluate candidate and require a passing promotion gate",
+        "Replace current model before evaluation",
+        "Separate the retrain trigger from the release decision.",
+        "A monitoring signal can trigger a retraining workflow, but candidate evaluation and a promotion gate should decide whether it replaces the current model."
+      ],
+      [
+        "dbmlp-q-0019",
+        "Monitoring slices and alert",
+        "Aggregate metrics only",
+        "Metrics by loan channel with threshold alert",
+        "One alert for every raw request",
+        "Set the monitored subset and an actionable condition.",
+        "Monitoring can compute metrics for specified slices, and alerts can notify stakeholders when selected metrics meet a condition."
+      ]
+    ]
+  ],
+  [
+    "Canary with a recoverable endpoint",
+    "A custom Python predictor is ready for limited production traffic while the current version remains available. Accept only if clients can query it and traffic stays controlled.",
+    [
+      [
+        "dbmlp-q-0022",
+        "Custom model packaging",
+        "Notebook-only Python object",
+        "MLflow PyFunc model in Unity Catalog",
+        "Unregistered local pickle",
+        "Package the custom predictor for governed serving.",
+        "A custom model can be packaged as an MLflow PyFunc model, governed in Unity Catalog, and queried through Model Serving."
+      ],
+      [
+        "dbmlp-q-0021",
+        "Served entity traffic share",
+        "New version receives 100%",
+        "New version receives 5%, current version 95%",
+        "Both versions receive 50%",
+        "Keep the rollout small while preserving the existing route.",
+        "An endpoint can host multiple custom model served entities and assign a traffic percentage to each for a gradual rollout."
+      ],
+      [
+        "dbmlp-q-0020",
+        "Endpoint health review",
+        "Request count only",
+        "Latency, request rate, and error rate",
+        "Model accuracy only",
+        "Check service behavior across load, delay, and failures.",
+        "Serving endpoint metrics expose latency, request rate, and error rate for diagnosing endpoint health."
+      ],
+      [
+        "dbmlp-q-0015",
+        "Environment deployment definition",
+        "Manual endpoint edits in each workspace",
+        "Source-controlled bundle with separate targets",
+        "One copied production config",
+        "Keep the definition reviewed and target-aware.",
+        "A bundle describes the endpoint as configuration and can deploy the same project definition to separate targets."
+      ]
+    ]
+  ]
+]

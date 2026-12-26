@@ -1,0 +1,137 @@
+[
+  [
+    "Stream consumers diverge",
+    "Two teams report missed or duplicated purchase events. Restore independent reads and prevent retry duplicates.",
+    [
+      [
+        "awsdeng-q-0001",
+        "Consumer pattern",
+        "Single queue shared by both applications",
+        "Kinesis stream with independent application consumers",
+        "One consumer writes records to a local file",
+        "Give each application its own stream position.",
+        "Kinesis Data Streams supports independent consuming applications."
+      ]
+    ]
+  ],
+  [
+    "Retry duplicates",
+    "A timed-out ingestion request is retried and creates duplicate business rows. Preserve retries and make the target safe.",
+    [
+      [
+        "awsdeng-q-0002",
+        "Deduplication key",
+        "Random key generated on every attempt",
+        "Stable business event key with idempotent write",
+        "Timestamp rounded to the minute",
+        "Keep the same identity when the same event is retried.",
+        "A stable key lets the destination reject repeated business effects."
+      ]
+    ]
+  ],
+  [
+    "Small archive files",
+    "The S3 archive contains too many tiny objects. The team accepts modest delivery delay for larger files.",
+    [
+      [
+        "awsdeng-q-0005",
+        "Delivery buffer",
+        "Minimum buffer with immediate flush",
+        "Increase buffering interval and size within accepted latency",
+        "Disable buffering",
+        "Trade a measured amount of latency for fewer objects.",
+        "Buffer settings aggregate records before delivery."
+      ]
+    ]
+  ],
+  [
+    "Bookmark state missing",
+    "A scheduled Glue script reads the same source rows every run. Make bookmark state persist across runs.",
+    [
+      [
+        "awsdeng-q-0009",
+        "Bookmark lifecycle",
+        "Enable bookmark option only",
+        "Call job.init before processing and job.commit after success",
+        "Reset the bookmark at every run",
+        "Find the script calls that load and save state.",
+        "The documented calls retrieve bookmark state and commit its changes."
+      ],
+      [
+        "awsdeng-q-0006",
+        "Source bookmark",
+        "No bookmark state tracking",
+        "Enable Glue job bookmarks for the supported S3 source",
+        "Bookmark every target file manually",
+        "Track processed source state across scheduled runs.",
+        "Glue bookmarks track processed state for supported sources."
+      ]
+    ]
+  ],
+  [
+    "Ordered quality gate",
+    "A batch must transform, validate, then notify only when output is valid. Build a controlled workflow.",
+    [
+      [
+        "awsdeng-q-0011",
+        "Workflow order",
+        "Notify before validation",
+        "Transform, validate, then branch to notification only on valid output",
+        "Run all states in parallel",
+        "Make the dependency sequence explicit.",
+        "Sequential states preserve order and a branch can divert invalid output."
+      ],
+      [
+        "awsdeng-q-0013",
+        "Failure handling",
+        "Retry every failure forever",
+        "Bound retries for transient errors and expose malformed input failure",
+        "Ignore task errors and notify anyway",
+        "Distinguish temporary service faults from bad records.",
+        "Retries help transient outages, while a visible failure path surfaces malformed input."
+      ]
+    ]
+  ],
+  [
+    "Daily batch completion",
+    "A daily source event starts a two-job transform. Keep the batch date aligned and avoid duplicate marker writes.",
+    [
+      [
+        "awsdeng-q-0015",
+        "Batch identity",
+        "Use current time as each retry input",
+        "Use the source object key as batch input",
+        "Use a random execution identifier",
+        "Select an input that stays stable across duplicate events.",
+        "The object key identifies the batch across repeated event delivery."
+      ],
+      [
+        "awsdeng-q-0012",
+        "Join condition",
+        "Start final job after either job succeeds",
+        "Wait for both jobs and pass the same batch date",
+        "Wait a fixed delay then start final job",
+        "Require both outputs from the same batch before continuing.",
+        "A dependency on both successful runs aligns the final job inputs."
+      ],
+      [
+        "awsdeng-q-0007",
+        "Target replacement",
+        "Append rebuilt historical rows to live output",
+        "Control target replacement or deduplication separately from bookmark state",
+        "Assume rewinding bookmarks deletes target files",
+        "Treat source progress and target cleanup as separate controls.",
+        "Bookmarks track source state and do not clean target files."
+      ],
+      [
+        "awsdeng-q-0022",
+        "Operational lookup store",
+        "Use a warehouse for each application transaction",
+        "Use DynamoDB for key-oriented operational access",
+        "Use S3 object listing for each lookup",
+        "Choose a store that matches frequent key-based reads.",
+        "DynamoDB supports operational access with consistent performance when key design fits the query."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "空のServiceを修復する",
+    "customer portalのDeploymentはReadyですが、templateを編集した後、Serviceにendpointがありません。selectorの対応関係を復元し、backendの集合を確認します。",
+    [
+      [
+        "kcn-q-0002",
+        "Service selector",
+        "app=portal-old",
+        "app=portal",
+        "app=portal-canary",
+        "Service selectorを現在のPod templateのlabelと照合します。",
+        "ServiceはPodのlabelがselectorと一致する場合に限り、そのPodを選択します。"
+      ]
+    ]
+  ],
+  [
+    "スケジュールされないworkerを解決する",
+    "batch PodがPendingのままで、割り当て先nodeがありません。イベントにはCPU requestと必須の配置labelが示されています。スケジューリング条件を修正します。",
+    [
+      [
+        "kcn-q-0005",
+        "Podのスケジューリング条件",
+        "CPU request 8 cores、必須条件 zone=archive",
+        "対象nodeの容量に合わせてCPU requestと必須labelを調整する",
+        "配置条件をすべて削除し、過大なrequestを残す",
+        "対象nodeの容量と配置ルールの両方を確認します。",
+        "スケジューリングには、requestと配置条件を満たすnodeが必要です。"
+      ]
+    ]
+  ],
+  [
+    "元に戻るimage変更を修正する",
+    "稼働中のPodで手動変更したimageが、Podの置き換え後に元に戻ります。workload controllerを通じて変更を永続化します。",
+    [
+      [
+        "kcn-q-0003",
+        "image変更箇所",
+        "稼働中のPodだけを編集する",
+        "DeploymentのPod templateを更新する",
+        "Service selectorを新しいimageに変更する",
+        "置き換え用Podを作成する宣言済みtemplateを探します。",
+        "Deployment templateが、置き換え用Podの望ましい状態を定義します。"
+      ]
+    ]
+  ],
+  [
+    "段階的なrolloutを安定させる",
+    "チームはstateless APIの制御されたrolloutを準備しています。更新中にreplicaを1つ停止でき、追加Podを1つ作成できるようにし、artifactは固定します。",
+    [
+      [
+        "kcn-q-0050",
+        "RollingUpdateの上限",
+        "maxUnavailable 2、maxSurge 0",
+        "maxUnavailable 1、maxSurge 1",
+        "maxUnavailable 0、maxSurge 0",
+        "停止1つ、追加1つという許容数を2つの上限に設定します。",
+        "この値ならreplicaを1つ停止し、Podを1つ追加できます。"
+      ],
+      [
+        "kcn-q-0048",
+        "container image参照",
+        "api:latest",
+        "api@sha256:4f2c8a9d4f2c8a9d4f2c8a9d4f2c8a9d4f2c8a9d4f2c8a9d4f2c8a9d4f2c8a9d",
+        "api:current",
+        "レビュー済みartifactには、変更されないcontent参照を使います。",
+        "digestは移動するtagよりも正確にimageの内容を識別します。"
+      ]
+    ]
+  ],
+  [
+    "storage workerを復旧する",
+    "storage変更後、data workerが起動前の段階で停止しています。Podの情報をstorage配置に反映させ、調査中は既存データを保持します。",
+    [
+      [
+        "kcn-q-0044",
+        "storageのbinding mode",
+        "Immediate",
+        "WaitForFirstConsumer",
+        "Retain",
+        "スケジューリング情報を使って、storageのprovisioningまたはbinding先を決めます。",
+        "WaitForFirstConsumerでは、topologyを配置に反映できます。"
+      ],
+      [
+        "kcn-q-0047",
+        "backing storageのreclaim policy",
+        "Delete",
+        "Retain",
+        "Recycle",
+        "意図的な復旧または再利用に備えてstorageを残すpolicyを選びます。",
+        "Retainはbacking storageを保持します。削除前に所有者を確認してください。"
+      ]
+    ]
+  ],
+  [
+    "レポートサービスを開始する",
+    "レポートサービスの限定公開を準備しています。設定を宣言的に管理し、APIの境界を保護し、Serviceからアプリケーションのlistenerに到達できるようにします。",
+    [
+      [
+        "kcn-q-0049",
+        "workloadの変更方法",
+        "稼働中のPodを手作業で編集する",
+        "宣言したworkload設定をapplyする",
+        "Deploymentを管理対象外のPodに置き換える",
+        "意図するobject設定をresource宣言に記録します。",
+        "宣言的なapplyにより、API objectを指定した状態に近づけます。"
+      ],
+      [
+        "kcn-q-0035",
+        "読み取り専用のAPI権限",
+        "すべてのsecretにget、list、updateを許可する",
+        "configmap report-settingsにgetを許可する",
+        "すべてのnamespaceの全configmapにgetを許可する",
+        "resource、verb、object名でruleの範囲を限定します。",
+        "範囲を絞ったruleなら、指定したConfigMapに対するget操作だけを許可できます。"
+      ],
+      [
+        "kcn-q-0057",
+        "Serviceのbackend port",
+        "アプリケーションが8081でlistenしているのにtargetPort 8080を指定する",
+        "アプリケーションlistenerと一致するtargetPortを指定する",
+        "Service port番号だけに合わせてtargetPortを指定する",
+        "targetPortを、containerがtrafficを受け付けるportと照合します。",
+        "Serviceはbackend PodのtargetPortに転送します。その値はlistenerと一致する必要があります。"
+      ],
+      [
+        "kcn-q-0039",
+        "readiness probeの効果",
+        "readiness失敗でcontainerを再起動する",
+        "readiness失敗でPodをService trafficから外す",
+        "readiness失敗でDeploymentを削除する",
+        "trafficを受け付ける条件とprocessの再起動動作を区別します。",
+        "readinessはPodがService trafficを受け取るかどうかを制御します。"
+      ]
+    ]
+  ]
+]

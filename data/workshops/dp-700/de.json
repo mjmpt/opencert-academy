@@ -1,0 +1,137 @@
+[
+  [
+    "Runtime aktualisieren",
+    "Der Besitzer eines Notebooks ändert vor einer geplanten Datenprüfung die Standard-Environment des Workspace. Beim nächsten Lauf werden weiterhin die alten Bibliotheken verwendet. Sorgen Sie dafür, dass der Lauf die genehmigte Environment übernimmt.",
+    [
+      [
+        "dp700-q-0001",
+        "Notebook-Sitzung",
+        "Vorhandene Spark-Sitzung wiederverwenden",
+        "Neue Sitzung mit der Workspace-Standardeinstellung starten",
+        "Alte Environment festlegen",
+        "Prüfen Sie, ob eine aktive Sitzung einen geänderten Standard übernehmen kann.",
+        "Eine neue Sitzung mit der Workspace-Standardeinstellung übernimmt die Workspace-Konfiguration."
+      ]
+    ]
+  ],
+  [
+    "SQL-Zugriff wiederherstellen",
+    "Ein Analyst kann über den SQL-Endpunkt einer Lakehouse-Tabelle kuratierte Daten abfragen, aber die Rohdateien nicht in einem Notebook öffnen. Behalten Sie den reinen SQL-Zugriff bei und ermöglichen Sie die benötigte Abfrage.",
+    [
+      [
+        "dp700-q-0014",
+        "OneLake ReadAll",
+        "Aktiviert",
+        "Deaktiviert",
+        "Dem Analysten ReadAll gewähren",
+        "Trennen Sie den direkten Dateizugriff vom Zugriff über den SQL-Endpunkt.",
+        "ReadData erlaubt Abfragen über den SQL-Endpunkt. Wenn ReadAll deaktiviert bleibt, ist kein direkter Dateizugriff möglich."
+      ]
+    ]
+  ],
+  [
+    "Wiederholungen bei festem Schemafehler stoppen",
+    "Ein nächtlicher Kopiervorgang schlägt fehl, weil die Quelle ein Feld umbenannt hat und die Zielzuordnung nicht mehr passt. Die Pipeline verschwendet Kapazität mit Wiederholungen desselben Fehlers. Korrigieren Sie das Verhalten.",
+    [
+      [
+        "dp700-q-0047",
+        "Wiederholungsrichtlinie der Copy-Aktivität",
+        "UserError zehnmal wiederholen",
+        "Zuordnung korrigieren und begrenzte Wiederholungen für vorübergehende Fehler vorsehen",
+        "UserError einmal pro Minute wiederholen",
+        "Eine fehlende Spalte erscheint nicht, wenn man wartet.",
+        "Die Korrektur der Zuordnung behebt den deterministischen Fehler. Begrenzte Wiederholungen eignen sich für vorübergehende Fehler."
+      ]
+    ]
+  ],
+  [
+    "Cloud-Aktualisierung von Gateway-Risiko trennen",
+    "Die Aktualisierung eines Cloud-Dataflows schlägt jetzt fehl, wenn ein lokales Gateway neu startet, weil eine Abfrage eine lokale Lookup-Tabelle verwendet. Halten Sie die Cloud-Aktualisierung unabhängig und behalten Sie die lokale Extraktion bei.",
+    [
+      [
+        "dp700-q-0048",
+        "Dataflow-Aufbau",
+        "Cloud- und On-Premises-Abfragen in einem Dataflow belassen",
+        "On-Premises-Extraktion in einen separaten Dataflow verschieben",
+        "Alle Cloud-Abfragen über das Gateway leiten",
+        "Isolieren Sie die Abfrage, die vom lokalen Gateway abhängt.",
+        "Ein separater On-Premises-Dataflow verhindert, dass ein Gateway-Ausfall Cloud-Abfragen blockiert."
+      ],
+      [
+        "dp700-q-0049",
+        "Diagnose fehlgeschlagener Aktualisierungen",
+        "Ausführungsdetails verwerfen",
+        "Mashup-Engine-Protokolle aus den letzten Ausführungen herunterladen",
+        "Wiederholungsanzahl auf 20 erhöhen",
+        "Sichern Sie den Engine-Trace, solange die fehlgeschlagene Ausführung verfügbar ist.",
+        "Die letzten Ausführungen stellen detaillierte Mashup-Protokolle während des Aufbewahrungszeitraums bereit."
+      ]
+    ]
+  ],
+  [
+    "Definitionen sicher bereitstellen",
+    "Entwicklungsänderungen an einem Warehouse und Lakehouse müssen über Test bereitgestellt werden, ohne Produktionszeilen zu ersetzen. Verwenden Sie gemeinsame Umgebungseinstellungen erneut und prüfen Sie die Produktionsbindung.",
+    [
+      [
+        "dp700-q-0010",
+        "Datenverhalten der Deployment Pipeline",
+        "Tabellenzeilen aus Development nach Test kopieren",
+        "Definitionen bereitstellen, ohne OneLake-Tabellendaten zu kopieren",
+        "Development-Zeilen mit Production zusammenführen",
+        "Stellen Sie Elementdefinitionen bereit und halten Sie die zugrunde liegenden Daten der einzelnen Stufen getrennt.",
+        "Deployment Pipelines stellen Definitionen und Schemas bereit, ohne OneLake-Tabellendaten zu kopieren."
+      ],
+      [
+        "dp700-q-0011",
+        "Umgebungskonfiguration",
+        "Endpunkt und Lakehouse-Namen jedes Elements bearbeiten",
+        "Workspace-Wertesätze in einer Variablenbibliothek verwenden",
+        "Production-Werte in Development fest codieren",
+        "Zentralisieren Sie Werte, die sich je Workspace unterscheiden.",
+        "Die Auswahl des Wertesatzes für den jeweiligen Workspace löst Umgebungswerte für referenzierende Elemente auf."
+      ]
+    ]
+  ],
+  [
+    "Streaming-Analytics-Pfad stabilisieren",
+    "Ein Firmware-Update eines Geräts ändert den Namen eines JSON-Felds. Die Live-Tabelle enthält nun Nullwerte, Betreiber benötigen fortlaufende Schwellenwertwarnungen und kleine Dateien bremsen Dashboards. Stellen Sie den vollständigen Betriebsablauf wieder her.",
+    [
+      [
+        "dp700-q-0052",
+        "Eventhouse-JSON-Zuordnung",
+        "Zuordnung zu readingKwh beibehalten",
+        "energyKwh der Zielspalte zuordnen",
+        "Zielspalte entfernen",
+        "Vergleichen Sie den Namen der eingehenden Eigenschaft mit dem konfigurierten JSON-Pfad.",
+        "Durch Aktualisieren der Ingestion-Zuordnung werden die Daten aus dem umbenannten Feld wieder extrahiert."
+      ],
+      [
+        "dp700-q-0020",
+        "Pipeline-Trigger",
+        "Storage alle 10 Minuten abfragen",
+        "Bei passenden Ereignissen zur Dateierstellung auslösen",
+        "Einmal täglich um 12 Uhr ausführen",
+        "Reagieren Sie auf das Eintreffen der Datei, statt ohne neue Daten regelmäßig zu prüfen.",
+        "Ein Ereignis-Trigger startet bei passenden Ereignissen zur Dateierstellung und vermeidet Leerlaufabfragen."
+      ],
+      [
+        "dp700-q-0054",
+        "Wartung von Delta-Dateien",
+        "Kleine Dateien unverdichtet lassen",
+        "OPTIMIZE ausführen und VORDER für Serving-Tabellen hinzufügen",
+        "VACUUM stündlich ausführen",
+        "Verdichten Sie kleine Dateien und optimieren Sie die leseintensive Serving-Schicht.",
+        "OPTIMIZE verdichtet Dateien. VORDER verbessert das lesefreundliche Layout."
+      ],
+      [
+        "dp700-q-0057",
+        "Join von Fakt- und Dimensionstabelle",
+        "Beide Tabellen shuffeln und eine Python-UDF zeilenweise verwenden",
+        "Kleine Dimension broadcasten und native Spark-SQL-Funktionen verwenden",
+        "Große Faktentabelle broadcasten und die UDF beibehalten",
+        "Verringern Sie den Shuffle auf der großen Seite und vermeiden Sie Python-Serialisierung pro Zeile.",
+        "Das Broadcasten einer kleinen Dimension vermeidet das Shuffeln der Faktentabelle. Native Funktionen laufen ohne zeilenweisen Python-Overhead."
+      ]
+    ]
+  ]
+]

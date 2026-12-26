@@ -1,0 +1,137 @@
+[
+  [
+    "Project access repair",
+    "A new project is ready for a deployment, but the engineer receives an API disabled error. Restore the required service and confirm the project target.",
+    [
+      [
+        "ace-q-0002",
+        "Enabled service",
+        "storage.googleapis.com",
+        "compute.googleapis.com",
+        "bigquery.googleapis.com",
+        "Check which service the failed command needs.",
+        "Enabling the Compute Engine API in this project makes its VM commands available."
+      ]
+    ]
+  ],
+  [
+    "Private update path",
+    "A private VM cannot download operating system updates. Keep inbound access closed while restoring outbound access.",
+    [
+      [
+        "ace-q-0016",
+        "Subnet egress",
+        "No NAT gateway",
+        "Cloud NAT for the subnet",
+        "External IP on each VM",
+        "The VM needs initiated outbound connections, not a public address.",
+        "Cloud NAT lets private VMs reach the internet without accepting unsolicited inbound connections."
+      ]
+    ]
+  ],
+  [
+    "Guest metrics visibility",
+    "The monitoring dashboard has CPU data but no guest memory or disk metrics. Restore collection on the affected VM.",
+    [
+      [
+        "ace-q-0035",
+        "Guest metrics collector",
+        "No guest agent",
+        "Ops Agent installed",
+        "Cloud Monitoring disabled",
+        "Hypervisor metrics do not include guest operating system details.",
+        "The Ops Agent collects memory and disk usage from inside the guest OS."
+      ]
+    ]
+  ],
+  [
+    "Safe revision rollout",
+    "A service team plans a controlled release and needs an immediate rollback path. Configure a small initial exposure and keep the prior revision available.",
+    [
+      [
+        "ace-q-0025",
+        "New revision traffic",
+        "100 percent",
+        "10 percent",
+        "0 percent",
+        "Send only a limited share to the new revision first.",
+        "Cloud Run traffic splitting exposes the new revision to a measured share and supports moving traffic back."
+      ],
+      [
+        "ace-q-0023",
+        "Unavailable capacity",
+        "One instance",
+        "Zero instances",
+        "All instances",
+        "Preserve current serving capacity while replacements start.",
+        "A rolling update with max unavailable zero and surge maintains capacity during replacement."
+      ]
+    ]
+  ],
+  [
+    "Central audit pipeline",
+    "Security needs project change records in one analytics destination. Configure collection centrally and preserve the right event class.",
+    [
+      [
+        "ace-q-0036",
+        "Log routing scope",
+        "Sink in one project",
+        "Aggregated sink for child projects",
+        "Sink in each VM",
+        "The requirement covers many projects under one hierarchy.",
+        "An aggregated sink routes logs from child projects to a central destination."
+      ],
+      [
+        "ace-q-0037",
+        "IAM change event source",
+        "VPC Flow logs",
+        "Admin Activity audit logs",
+        "Guest OS syslog",
+        "Look for records of configuration changes to IAM policy.",
+        "Admin Activity audit logs record IAM policy changes and are always enabled."
+      ]
+    ]
+  ],
+  [
+    "Production foundation",
+    "Prepare a production app across regions with controlled networking and workload identity. The review requires private VM egress, predictable address planning, and keyless service access.",
+    [
+      [
+        "ace-q-0020",
+        "VPC creation mode",
+        "Auto mode",
+        "Custom mode",
+        "Default network",
+        "Choose ranges deliberately to avoid existing network overlap.",
+        "Custom mode lets the team plan subnet ranges and regions."
+      ],
+      [
+        "ace-q-0052",
+        "Private VM egress",
+        "External IP per VM",
+        "Cloud NAT",
+        "No internet route",
+        "Allow updates to start from private instances without opening inbound paths.",
+        "Cloud NAT provides outbound internet access without external VM addresses."
+      ],
+      [
+        "ace-q-0041",
+        "External CI credential",
+        "Long-lived service account key",
+        "Workload Identity Federation",
+        "Shared user password",
+        "Let the outside pipeline prove its identity without a stored key file.",
+        "Federation exchanges external workload tokens for short-lived Google Cloud credentials."
+      ],
+      [
+        "ace-q-0043",
+        "Service runtime identity",
+        "Project Editor service account",
+        "Dedicated bucket-reader service account",
+        "Personal owner account",
+        "Grant only the storage access the service needs.",
+        "A dedicated least-privilege service account supplies short-lived credentials to Cloud Run."
+      ]
+    ]
+  ]
+]

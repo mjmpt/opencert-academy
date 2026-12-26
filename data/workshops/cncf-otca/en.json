@@ -1,0 +1,137 @@
+[
+  [
+    "Trace the checkout delay",
+    "A checkout alert shows rising latency after a release. Identify where one slow request spends its time.",
+    [
+      [
+        "otca-q-0002",
+        "Request signal",
+        "Metric only",
+        "Trace with timed spans",
+        "Profile snapshot",
+        "Open one slow request and follow its operation path.",
+        "Timed spans show which operation consumed time in that request."
+      ]
+    ]
+  ],
+  [
+    "Restore payment span context",
+    "Payment authorization appears as a separate trace root. Keep it connected to the incoming checkout request.",
+    [
+      [
+        "otca-q-0011",
+        "Span start context",
+        "Empty context",
+        "Active request context",
+        "New root context",
+        "Inspect the context passed when the authorization span starts.",
+        "Starting from the active context makes the authorization span a child of the request."
+      ]
+    ]
+  ],
+  [
+    "Fix collector wiring",
+    "A Collector starts with an OTLP receiver and exporter, but the backend stays empty. Correct the missing pipeline connection.",
+    [
+      [
+        "otca-q-0045",
+        "Trace pipeline",
+        "No service pipeline",
+        "Pipeline references receiver and exporter",
+        "Exporter listed under receiver",
+        "Check which section enables and connects components.",
+        "The service pipeline wires enabled components into a telemetry path."
+      ]
+    ]
+  ],
+  [
+    "Tune request telemetry",
+    "The payment team needs useful aggregate outcomes and a lower export burden during bursts. Keep metric grouping bounded and batch finished spans.",
+    [
+      [
+        "otca-q-0012",
+        "Authorization metric outcome",
+        "Account ID",
+        "Small outcome set",
+        "Raw request payload",
+        "Choose a bounded outcome value for grouping attempts.",
+        "A small result set supports useful aggregates without unbounded dimensions."
+      ],
+      [
+        "otca-q-0033",
+        "Span export mode",
+        "Export each span synchronously",
+        "Batch processor",
+        "Disable span export",
+        "Group completed spans before export to reduce per-span work.",
+        "Batching reduces per-span export overhead, while queue health still needs monitoring."
+      ]
+    ]
+  ],
+  [
+    "Complete signal export",
+    "A service migration leaves metric and log data missing at the shared Collector. Configure both signal paths and correct the service identity.",
+    [
+      [
+        "otca-q-0028",
+        "Declarative signal providers",
+        "Trace exporter only",
+        "Trace, metric, and log providers configured",
+        "One shared log provider",
+        "Check each signal's provider in the configuration model.",
+        "Each signal needs its own configured provider path."
+      ],
+      [
+        "otca-q-0025",
+        "Service identity source",
+        "Conflicting resource attribute only",
+        "OTEL_SERVICE_NAME",
+        "Host name as service identity",
+        "Resolve the competing service name inputs.",
+        "The dedicated service name variable takes precedence over the resource attribute."
+      ]
+    ]
+  ],
+  [
+    "Harden the telemetry path",
+    "A service is moving behind a shared Collector gateway. Keep request context across the hop and prevent sensitive baggage from leaving the service.",
+    [
+      [
+        "otca-q-0038",
+        "Trace propagation format",
+        "Custom account header",
+        "W3C Trace Context",
+        "No propagation",
+        "Use the standard trace context headers for the proxy hop.",
+        "W3C Trace Context carries trace and parent identifiers through the request."
+      ],
+      [
+        "otca-q-0062",
+        "Outbound baggage",
+        "Forward internal customer identifiers",
+        "Remove sensitive baggage before third-party export",
+        "Copy baggage into metric labels",
+        "Review baggage before sending context outside the service boundary.",
+        "Removing sensitive baggage avoids exposing internal identifiers to a third party."
+      ],
+      [
+        "otca-q-0049",
+        "Collector deployment tier",
+        "Application exports directly to backend",
+        "Gateway Collector for shared processing and export",
+        "One separately configured agent per application",
+        "Place shared processing and credential ownership at the gateway tier.",
+        "A gateway provides a shared processing and export tier."
+      ],
+      [
+        "otca-q-0047",
+        "Release validation",
+        "Deploy YAML before checking it",
+        "Validate the Collector configuration before deployment",
+        "Check only backend connectivity",
+        "Validate the configuration syntax before the environment rollout.",
+        "Configuration validation catches errors before deployment."
+      ]
+    ]
+  ]
+]

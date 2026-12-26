@@ -1,0 +1,137 @@
+[
+  [
+    "Protect the Routing Engine",
+    "A router is receiving unwanted traffic addressed to itself. Apply the existing protection filter where host-bound traffic enters the Routing Engine.",
+    [
+      [
+        "jn-q-0031",
+        "Filter attachment",
+        "Input on transit interface",
+        "Input on lo0",
+        "Output on lo0",
+        "Choose the interface used to filter traffic destined for the Routing Engine.",
+        "An input filter on lo0 filters traffic to the Routing Engine."
+      ]
+    ]
+  ],
+  [
+    "Restore OSPF reachability",
+    "After a protection filter change, OSPF neighbors drop. Adjust the filter so required control traffic can pass before the final discard.",
+    [
+      [
+        "jn-q-0032",
+        "OSPF term",
+        "Final discard only",
+        "Accept OSPF before discard",
+        "Discard OSPF explicitly",
+        "Check whether the filter allows routing control traffic.",
+        "The filter must accept needed OSPF traffic before a final discard term."
+      ]
+    ]
+  ],
+  [
+    "Safely undo a candidate change",
+    "A candidate configuration contains a bad edit. Restore a prior candidate and make sure the team understands when it affects the device.",
+    [
+      [
+        "jn-q-0045",
+        "Rollback action",
+        "Assume rollback changes active config",
+        "Load prior candidate then commit",
+        "Restart the router",
+        "Check what rollback changes and what activates it.",
+        "Rollback replaces the candidate and takes effect only when committed."
+      ]
+    ]
+  ],
+  [
+    "Build a tagged branch link",
+    "A branch link must carry two VLANs as separate Layer 3 units. Configure tagging and assign each unit its VLAN identifier.",
+    [
+      [
+        "jn-q-0052",
+        "Interface tagging",
+        "No VLAN tagging",
+        "Enable vlan-tagging",
+        "Set family inet only",
+        "Enable 802.1Q tagging on the physical interface.",
+        "VLAN tagging allows each unit to have its own vlan-id and address."
+      ],
+      [
+        "jn-q-0053",
+        "IPv6 family",
+        "Place IPv6 address on physical interface",
+        "Place address under unit family inet6",
+        "Create separate interface for IPv6",
+        "Keep the address under the logical unit.",
+        "A unit can carry IPv4 and IPv6 under inet and inet6 families."
+      ]
+    ]
+  ],
+  [
+    "Make remote access resilient",
+    "A router uses centralized authentication. Set the method order so local credentials remain available if the primary service cannot answer.",
+    [
+      [
+        "jn-q-0050",
+        "Authentication order",
+        "password then tacplus",
+        "tacplus then password",
+        "tacplus only",
+        "Set the preferred authentication method first and the fallback second.",
+        "Junos tries authentication methods in the configured order."
+      ],
+      [
+        "jn-q-0055",
+        "Confirmed commit",
+        "Leave confirmed change unconfirmed",
+        "Confirm with another commit in the window",
+        "Wait for automatic rollback",
+        "After successful validation, complete the confirmation step.",
+        "Without another commit inside the window, Junos restores the prior configuration."
+      ]
+    ]
+  ],
+  [
+    "Controlled routing change",
+    "During a maintenance window, add a backup route and protect the Routing Engine while preserving the existing catch-all filter behavior. Validate routing and filter order before closing the change.",
+    [
+      [
+        "jn-q-0072",
+        "Backup route preference (OSPF + BGP)",
+        "Preference 5",
+        "Preference 180",
+        "Preference 10",
+        "Choose a value higher than OSPF and BGP so the static route stays a backup.",
+        "A higher preference places the static route behind OSPF and BGP."
+      ],
+      [
+        "jn-q-0073",
+        "OSPF export",
+        "Expect static routes to export by default",
+        "Apply an export policy under OSPF",
+        "Remove static routes",
+        "Check how Junos handles routes from other sources by default.",
+        "OSPF default export rejects routes from other sources, so static routes need an export policy."
+      ],
+      [
+        "jn-q-0078",
+        "BGP filter term order",
+        "Append after catch-all",
+        "Insert before catch-all",
+        "Replace the whole filter",
+        "Place the specific match before the existing catch-all term.",
+        "A term after the catch-all cannot match the BGP traffic."
+      ],
+      [
+        "jn-q-0041",
+        "Unwanted host traffic",
+        "Permit all interface traffic to RE",
+        "Filter lo0 input before control traffic is displaced",
+        "Apply filter to transit output",
+        "Protect the rate-limited host-bound path with an lo0 filter.",
+        "A flood can crowd out legitimate control traffic, so unwanted traffic should be dropped first."
+      ]
+    ]
+  ]
+]

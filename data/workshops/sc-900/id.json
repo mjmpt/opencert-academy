@@ -1,0 +1,137 @@
+[
+  [
+    "Pemulihan pilot tanpa kata sandi",
+    "Pilot staf dimulai hari Senin setelah beberapa pengguna melaporkan permintaan masuk berulang. Pulihkan perilaku akses tanpa kata sandi yang telah disepakati sebelum giliran kerja berikutnya.",
+    [
+      [
+        "sc900-q-0009",
+        "Metode masuk karyawan",
+        "Kata sandi dan kode SMS",
+        "Passkey",
+        "Kata sandi bersama di vault tim",
+        "Pilih metode yang menghapus kata sandi dan tahan terhadap phishing.",
+        "Passkey memungkinkan masuk tanpa kata sandi dan tahan terhadap phishing."
+      ]
+    ]
+  ],
+  [
+    "Rahasia aplikasi web terekspos",
+    "Tinjauan rilis menemukan kredensial aplikasi di pengaturan deployment. Pastikan aplikasi tetap terhubung ke penyimpanan rahasianya tanpa menyimpan kredensial dalam konfigurasi rilis.",
+    [
+      [
+        "sc900-q-0007",
+        "Autentikasi aplikasi ke Key Vault",
+        "Kredensial connection string",
+        "Managed identity",
+        "Kata sandi administrator bersama",
+        "Gunakan identitas workload yang disediakan untuk resource Azure.",
+        "Managed identity memperoleh token tanpa menyimpan rahasia di aplikasi."
+      ]
+    ]
+  ],
+  [
+    "Kebijakan akses belum ditinjau",
+    "Aturan akses baru dijadwalkan untuk pagi yang sibuk. Pimpinan keamanan perlu memeriksa dampaknya pada proses masuk yang sebenarnya sebelum pengguna terdampak.",
+    [
+      [
+        "sc900-q-0013",
+        "Status kebijakan Conditional Access",
+        "Aktif",
+        "Hanya laporan",
+        "Nonaktif",
+        "Pilih mode yang mencatat hasil evaluasi tanpa menerapkan kontrol pemberian akses.",
+        "Mode Hanya laporan mengevaluasi kebijakan dan mencatat hasil tanpa memberlakukannya."
+      ]
+    ]
+  ],
+  [
+    "Penataan ulang peran istimewa",
+    "Audit menemukan bahwa administrator terus memiliki akses Global Administrator tetap. Ubah proses aktivasi agar setiap orang hanya meminta akses yang diperlukan untuk tugas yang disetujui.",
+    [
+      [
+        "sc900-q-0015",
+        "Aktivasi Global Administrator",
+        "Penetapan aktif permanen",
+        "Aktivasi dengan persetujuan dan batas waktu",
+        "Penetapan eligible permanen tanpa kontrol aktivasi",
+        "Jadikan peningkatan hak akses sementara dan bergantung pada persetujuan.",
+        "PIM mendukung aktivasi just-in-time dengan persetujuan dan batas waktu."
+      ],
+      [
+        "sc900-q-0016",
+        "Tinjauan keanggotaan grup proyek",
+        "Pertahankan semua anggota tanpa batas waktu",
+        "Jalankan tinjauan akses berkala",
+        "Segera hapus semua anggota",
+        "Minta pemilik grup mengesahkan kembali siapa yang masih memerlukan keanggotaan.",
+        "Tinjauan akses memungkinkan peninjau mengonfirmasi keanggotaan dan menghapus akses yang ditolak atau tidak ditinjau."
+      ]
+    ]
+  ],
+  [
+    "Lindungi tier web publik",
+    "Layanan web menerima upaya eksploitasi dan administrator masih terhubung langsung ke virtual machine melalui alamat publik. Terapkan perlindungan yang terdokumentasi sebelum jendela perubahan berikutnya.",
+    [
+      [
+        "sc900-q-0018",
+        "Pemeriksaan eksploitasi HTTP",
+        "Izinkan permintaan tanpa pemeriksaan",
+        "Web Application Firewall",
+        "Hanya network security group",
+        "Pilih kontrol yang memeriksa permintaan web untuk mendeteksi eksploitasi umum.",
+        "WAF memeriksa trafik HTTP dan dapat memblokir serangan umum seperti SQL injection."
+      ],
+      [
+        "sc900-q-0019",
+        "Jalur akses administrator ke VM",
+        "RDP ke setiap alamat VM publik",
+        "Azure Bastion",
+        "Buka SSH dan RDP ke internet",
+        "Sediakan akses jarak jauh melalui portal tanpa alamat VM publik.",
+        "Azure Bastion menyediakan akses RDP dan SSH tanpa mengekspos VM ke publik."
+      ]
+    ]
+  ],
+  [
+    "Penanganan insiden file sensitif",
+    "Seorang karyawan yang akan keluar mungkin telah menyalin file sensitif, dan perintah penahanan hukum untuk pesan proyek telah diterima. Koordinasikan investigasi dan simpan bukti yang diwajibkan.",
+    [
+      [
+        "sc900-q-0026",
+        "Respons terhadap peringatan berkeparahan tinggi",
+        "Kirim email untuk setiap peringatan",
+        "Jalankan playbook respons pada peringatan terpilih",
+        "Nonaktifkan semua akun untuk setiap peringatan",
+        "Pilih alur kerja respons otomatis untuk peringatan yang cocok.",
+        "Orkestrasi dan respons keamanan dapat menjalankan playbook saat peringatan muncul."
+      ],
+      [
+        "sc900-q-0043",
+        "Penyimpanan pesan proyek",
+        "Cari dan ekspor tanpa menyimpan konten",
+        "Buat penahanan eDiscovery",
+        "Hapus pesan yang cocok setelah diekspor",
+        "Simpan konten yang relevan sebelum mengumpulkannya.",
+        "Penahanan eDiscovery menyimpan konten sementara pencarian mengumpulkan materi untuk ditinjau dan diekspor."
+      ],
+      [
+        "sc900-q-0039",
+        "Penanganan email sensitif",
+        "Izinkan pengiriman tanpa pemberitahuan",
+        "Kebijakan DLP memblokir atau memberi peringatan saat data terdeteksi",
+        "Teruskan pesan ke kotak surat pribadi",
+        "Terapkan respons kebijakan saat data sensitif terdeteksi.",
+        "DLP dapat memblokir, memberi peringatan, atau mengizinkan penggantian keputusan dengan alasan."
+      ],
+      [
+        "sc900-q-0044",
+        "Investigasi akses SharePoint",
+        "Andalkan ingatan staf",
+        "Tinjau catatan audit terpadu",
+        "Nonaktifkan semua pengumpulan audit",
+        "Periksa aktivitas pengguna dan administrator yang tercatat selama periode tersebut.",
+        "Log audit mencatat aktivitas seperti akses dan unduhan file."
+      ]
+    ]
+  ]
+]

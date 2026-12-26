@@ -1,0 +1,137 @@
+[
+  [
+    "Falha na entrada de faturas",
+    "A fila de faturas agora retorna nomes de campos inconsistentes após uma implantação. Restaure o contrato de resposta com campos fixos antes do processamento em lote da manhã.",
+    [
+      [
+        "ai103-q-0004",
+        "Saída do analisador de faturas",
+        "Resumo em texto livre",
+        "Campos JSON estruturados",
+        "Legendas de imagens",
+        "Verifique se a carga de trabalho precisa de um conjunto fixo de campos.",
+        "Um analisador de extração de campos de documentos retorna os valores solicitados da fatura como JSON estruturado."
+      ]
+    ]
+  ],
+  [
+    "Tempestade de novas tentativas 429",
+    "Um cliente repete imediatamente cada solicitação com falha e recebe respostas 429 repetidas. Ajuste o comportamento de espera para que o serviço possa se recuperar.",
+    [
+      [
+        "ai103-q-0009",
+        "Atraso para nova tentativa 429",
+        "Tentar novamente imediatamente",
+        "Aguardar retry-after-ms",
+        "Aguardar 5 segundos fixos",
+        "Use a resposta do servidor para escolher quando fazer a próxima tentativa.",
+        "O cabeçalho retry-after-ms informa ao cliente quanto tempo deve aguardar antes de tentar novamente."
+      ]
+    ]
+  ],
+  [
+    "Lacuna nos logs de pesquisa",
+    "A equipe de suporte precisa investigar solicitações do Azure AI Search, mas sua consulta do Log Analytics não retorna resultados. Restaure a rota de logs do recurso e mantenha claro o destino da consulta.",
+    [
+      [
+        "ai103-q-0013",
+        "Destino de diagnóstico do Search",
+        "Nenhuma configuração de diagnóstico",
+        "Workspace do Log Analytics",
+        "Somente Application Insights",
+        "Os logs precisam de um destino explícito para que uma consulta possa encontrá-los.",
+        "Uma configuração de diagnóstico envia os logs do recurso a um destino, como o Log Analytics."
+      ]
+    ]
+  ],
+  [
+    "Lançamento controlado do agente",
+    "Um pipeline de lançamento publica um agente de prompt e deve autenticar sem um segredo salvo no repositório. Mantenha rastreável cada versão publicada da definição.",
+    [
+      [
+        "ai103-q-0008",
+        "Entrada do workflow no Azure",
+        "Segredo de cliente do repositório",
+        "OpenID Connect",
+        "Personal access token",
+        "Use a federação de identidade do workflow.",
+        "O OpenID Connect permite que o workflow entre no Azure sem armazenar um segredo de longa duração."
+      ],
+      [
+        "ai103-q-0007",
+        "Operação de atualização do agente",
+        "Substituir a definição atual",
+        "create_version com name e definition",
+        "Criar um segundo nome de agente",
+        "Escolha a operação destinada a preservar uma nova versão.",
+        "create_version registra uma definição de agente como uma nova versão."
+      ]
+    ]
+  ],
+  [
+    "Rede privada do agente",
+    "Uma equipe regulada está preparando um serviço de agente para uso interno. Mantenha o acesso de entrada privado e garanta que o tráfego de saída do agente use a rede virtual aprovada.",
+    [
+      [
+        "ai103-q-0014",
+        "Acesso à rede pública",
+        "Habilitado",
+        "Desabilitado",
+        "Habilitado com redes selecionadas",
+        "Defina primeiro o limite de entrada.",
+        "Desabilitar o acesso à rede pública remove o acesso público de entrada ao recurso."
+      ],
+      [
+        "ai103-q-0005",
+        "Escopo de processamento do prompt",
+        "Implantação Global",
+        "Implantação Data Zone",
+        "Data Zone em uma zona diferente",
+        "Defina o limite de processamento exigido pela revisão.",
+        "Os tipos de implantação Data Zone mantêm o processamento dentro da zona selecionada."
+      ]
+    ]
+  ],
+  [
+    "Implantação do assistente de políticas",
+    "Um assistente de políticas pesquisa uma coleção de documentos atualizada com frequência e pode chamar uma ferramenta remota. Limite a recuperação ao corpus gerenciado e exija a aprovação de uma pessoa antes da execução da ferramenta.",
+    [
+      [
+        "ai103-q-0025",
+        "Fonte de recuperação de políticas",
+        "Pequeno conjunto de arquivos integrado",
+        "Azure AI Search",
+        "Pesquisa na Web pública",
+        "Considere o tamanho do corpus, as permissões e a frequência de atualização.",
+        "O Azure AI Search atende a conteúdo grande, com permissões e atualizado com frequência."
+      ],
+      [
+        "ai103-q-0018",
+        "Aprovação da ferramenta de reembolso",
+        "Executar chamadas de ferramenta automaticamente",
+        "always_require",
+        "Nunca expor a ferramenta",
+        "Mantenha explícita a etapa de aprovação na configuração da ferramenta.",
+        "always_require pausa a chamada até que uma pessoa responda."
+      ],
+      [
+        "ai103-q-0026",
+        "Escopo da memória do usuário",
+        "Escopo compartilhado do aplicativo",
+        "Escopo de ID por usuário",
+        "Escopo global por sessão",
+        "Associe as preferências armazenadas à identidade que pertence a elas.",
+        "Um escopo de ID de usuário impede que as memórias de uma pessoa sejam retornadas a outra."
+      ],
+      [
+        "ai103-q-0027",
+        "Sequência de revisão do rascunho",
+        "Revisor e depois redator",
+        "Rascunho e depois revisão em orquestração sequencial",
+        "Executar todos os agentes em paralelo",
+        "Preserve a ordem de transferência exigida pelo workflow.",
+        "A orquestração sequencial passa o trabalho de um agente para o seguinte em uma ordem fixa."
+      ]
+    ]
+  ]
+]

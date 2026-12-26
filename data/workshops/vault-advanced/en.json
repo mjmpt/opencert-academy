@@ -1,0 +1,137 @@
+[
+  [
+    "Standby read path",
+    "A regional client reads shared KV data through a Vault performance standby. Confirm the request can be served during a brief primary link issue.",
+    [
+      [
+        "vaultadv-q-0058",
+        "Read handling",
+        "Forward all reads to the active node",
+        "Serve read only requests locally on the performance standby",
+        "Reject every request at the standby",
+        "Keep shared data reads on the standby when supported.",
+        "Performance standbys can handle read only requests locally."
+      ]
+    ]
+  ],
+  [
+    "KV listing denial",
+    "A service reads one KV v2 secret successfully, but the console cannot list sibling keys. Correct only the path capability needed for key discovery.",
+    [
+      [
+        "vaultadv-q-0072",
+        "List policy path",
+        "kv/data/apps/payments",
+        "kv/metadata/apps/payments",
+        "kv/apps/payments",
+        "Use the KV v2 metadata route for listing keys.",
+        "KV v2 listing uses the metadata route and requires list capability there."
+      ]
+    ]
+  ],
+  [
+    "Agent token sink",
+    "A Linux service authenticates with AppRole and writes a token for its dedicated process. Audit finds the sink readable by every local account.",
+    [
+      [
+        "vaultadv-q-0083",
+        "Sink location",
+        "World readable shared directory",
+        "Protected directory readable by the service account",
+        "Public temporary directory",
+        "Restrict the token file path to the workload's required local readers.",
+        "A protected workload path reduces local exposure of the credential."
+      ]
+    ]
+  ],
+  [
+    "Regional replication filter",
+    "A new performance secondary may receive only approved mounts. The operator has its reported secondary ID and needs an explicit allow filter.",
+    [
+      [
+        "vaultadv-q-0064",
+        "Filter mode",
+        "Deny mode with no exclusions",
+        "Allow mode with approved paths",
+        "Allow every path by default",
+        "Choose allow mode and list only the approved paths.",
+        "Allow mode replicates only paths in the list."
+      ],
+      [
+        "vaultadv-q-0066",
+        "Filter target",
+        "Primary cluster name",
+        "Unique secondary ID from replication status",
+        "Mount accessor",
+        "Address the filter to the secondary's reported unique ID.",
+        "The paths filter endpoint requires the secondary ID."
+      ]
+    ]
+  ],
+  [
+    "Identity access review",
+    "LDAP and OIDC logins should resolve to one person while group membership changes remain controlled. Review the identity mapping and the support role.",
+    [
+      [
+        "vaultadv-q-0067",
+        "Identity mapping",
+        "Separate unrelated entities for each login",
+        "One entity with an alias for each auth backend identity",
+        "One shared alias name without mount context",
+        "Connect each backend identity to the same entity with its own alias.",
+        "Entities consolidate identities and aliases link backend logins."
+      ],
+      [
+        "vaultadv-q-0069",
+        "Membership authority",
+        "Allow support operators to edit privileged group membership",
+        "Restrict group membership changes to trusted administrators",
+        "Grant support operators all secret data policies",
+        "Limit who can add identities to groups that carry privileged policies.",
+        "A group membership editor could add their own entity to a more privileged group."
+      ]
+    ]
+  ],
+  [
+    "Resilient regional service",
+    "A new secondary serves local reads while the primary remains write authority. The team must preserve a clean onboarding, scope replicated data, and keep client actions safe through a link interruption.",
+    [
+      [
+        "vaultadv-q-0061",
+        "Replication role",
+        "Create a second primary for local writes",
+        "Connect a primary to a client serving performance secondary",
+        "Use an HA standby in the same cluster",
+        "Set the western cluster as a performance secondary for regional reads.",
+        "Performance replication provides a separate client serving secondary."
+      ],
+      [
+        "vaultadv-q-0062",
+        "Secondary preparation",
+        "Enable replication over existing test data",
+        "Back up required records, then enable replication on the clean secondary",
+        "Skip preparation because enabling replication preserves existing data",
+        "Back up anything required before enabling replication because existing secondary data is deleted.",
+        "Enabling performance replication on a secondary deletes its existing data."
+      ],
+      [
+        "vaultadv-q-0063",
+        "Disconnected behavior",
+        "Allow writes to replicated data locally",
+        "Serve last replicated reads and forward writes when connected",
+        "Promote the secondary automatically on any disconnect",
+        "Treat disconnected replicated data as read only until the primary is reachable.",
+        "A secondary can serve replicated reads, while writes require forwarding to the primary."
+      ],
+      [
+        "vaultadv-q-0080",
+        "Client namespace",
+        "Send the request relative to the wrong parent namespace",
+        "Select the child namespace with X-Vault-Namespace",
+        "Rename the mount to include a region prefix",
+        "Set the request namespace context explicitly for the tenant.",
+        "Selecting namespace context makes relative API paths resolve beneath the intended namespace."
+      ]
+    ]
+  ]
+]

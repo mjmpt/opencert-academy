@@ -1,0 +1,137 @@
+[
+  [
+    "APIアクセス権の確認",
+    "RoleBindingの変更後、広範なグループがすべてのSecretを読み取れる状態です。許可対象を承認済みの名前付きSecretに絞り、このnamespace内だけで確認してください。",
+    [
+      [
+        "cka-q-0003",
+        "Secretの読み取りverb",
+        "*",
+        "get",
+        "list",
+        "チケットで必要とされている最小限の操作を選んでください。",
+        "resourceNames制約と名前を指定したverbを組み合わせると、承認済みSecretだけにアクセスを制限できます。"
+      ]
+    ]
+  ],
+  [
+    "ロールアウト中の可用性インシデント",
+    "顧客向けDeploymentでは、イメージ更新中も少なくとも3つのPodを利用可能にする必要があります。メンテナンス時間帯の前にロールアウトの制御値を設定してください。",
+    [
+      [
+        "cka-q-0025",
+        "利用不可にできるPodの最大数 (replicas = 3 · maxSurge = 1)",
+        "1",
+        "0",
+        "100%",
+        "置き換え用PodがReadyになってから、既存Podを終了させてください。",
+        "maxUnavailableを0にすると、surge PodがReadyになるまで現在の容量をすべて維持できます。"
+      ]
+    ]
+  ],
+  [
+    "Service依存先の障害",
+    "データベースの依存先が停止していますが、アプリケーションのプロセスは復旧まで稼働させます。依存先の確認に合格するまで、新しいServiceトラフィックを送らないようにしてください。",
+    [
+      [
+        "cka-q-0038",
+        "依存先のprobe",
+        "Liveness",
+        "Readiness",
+        "Startup",
+        "コンテナを再起動せず、endpointの対象可否を変更するprobeを選んでください。",
+        "Readinessに失敗すると、Podは稼働を続けたままServiceのendpointから外れます。"
+      ]
+    ]
+  ],
+  [
+    "Configのロールアウト自動化",
+    "GitOpsがConfigMapを更新しても、Podは古い設定を使い続けています。設定変更と同時にworkload templateを変更し、ロールアウト中の可用性も維持してください。",
+    [
+      [
+        "cka-q-0031",
+        "Pod templateの設定マーカー",
+        "checksum annotationなし",
+        "ConfigMap由来のchecksum annotation",
+        "固定値のannotation",
+        "Pod template内の値が変わると、Deploymentのロールアウトを開始できます。",
+        "template checksumはConfigMapの変更に応じて変わり、Podの再起動を引き起こします。"
+      ],
+      [
+        "cka-q-0034",
+        "CPU metricの前提条件",
+        "container CPU requestsなし",
+        "container CPU requestsを設定",
+        "CPU limitsのみ設定",
+        "CPU使用率の計算には、metricに加えて割り当て量の基準が必要です。",
+        "CPU requestsが使用率の割合を計算する際の分母になります。"
+      ]
+    ]
+  ],
+  [
+    "Network policyからの復旧",
+    "default egress isolation を適用した後、アプリケーション Pod からクラスタ DNS に UDP クエリを送信できるようにし、それ以外の外向き通信は引き続き遮断してください。",
+    [
+      [
+        "cka-q-0050",
+        "Ingress policyの許可ルール",
+        "選択Podにルールなし",
+        "承認済みpeerとportだけを追加",
+        "すべてのingressを許可",
+        "選択Podのingressルールが空だと、受信トラフィックが隔離されます。",
+        "承認済みルールを明示すると、必要な受信経路だけを復旧できます。"
+      ],
+      [
+        "cka-q-0051",
+        "DNSのegress port",
+        "TCP 443",
+        "UDP 53",
+        "TCP 80",
+        "Cluster DNSはWebアプリケーションのportではなく、DNS serviceのportを使用します。",
+        "UDP port 53を許可すると、egress isolation中も必要なDNS queryを通せます。"
+      ]
+    ]
+  ],
+  [
+    "変更時間帯のService復旧",
+    "変更時間帯にDNS lookupがtimeoutし、endpointが存在するServiceにも到達できません。独立した設定を確認し、network pluginに障害があるnodeへの配置を止めてください。",
+    [
+      [
+        "cka-q-0066",
+        "Cluster resolver",
+        "アプリケーションcontainerのresolverのみ",
+        "kube-systemのCoreDNS",
+        "Node local cacheのみ",
+        "cluster全体のtimeoutなら、共有resolver serviceを確認します。",
+        "CoreDNSはServiceのcluster内名前解決を提供します。"
+      ],
+      [
+        "cka-q-0056",
+        "Serviceのtarget port (Pod :8080)",
+        "80",
+        "8080",
+        "443",
+        "Serviceのportと、Podが実際にlistenするportを照合してください。",
+        "targetPortを8080にすると、Serviceのトラフィックがlisten中のcontainer portに転送されます。"
+      ],
+      [
+        "cka-q-0049",
+        "Network経路の確認",
+        "ClusterIPのみ",
+        "Pod IPとClusterIPを確認",
+        "DNS lookupのみ",
+        "Pod networkの到達性とService転送の層を分けて確認してください。",
+        "Pod IPの確認ではCNI routingを検証し、ClusterIPの確認ではService転送も含めて検証します。"
+      ],
+      [
+        "cka-q-0084",
+        "障害nodeのscheduling状態",
+        "Schedulable",
+        "Cordoned",
+        "Drained and deleted",
+        "修復中のnodeに新しいworkloadが配置されないようにしてください。",
+        "Cordoningすると、調査中の障害nodeへの新しいschedulingを防げます。"
+      ]
+    ]
+  ]
+]

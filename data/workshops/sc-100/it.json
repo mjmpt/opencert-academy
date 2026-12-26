@@ -1,0 +1,137 @@
+[
+  [
+    "Proteggere il vault di ripristino",
+    "Una richiesta di modifica propone impostazioni di ripristino più sicure per i carichi di lavoro di produzione. Conservare i punti di ripristino in caso di compromissione di un account con privilegi.",
+    [
+      [
+        "sc100-q-0002",
+        "Immutabilità del vault",
+        "Abilitata senza blocco",
+        "Bloccata",
+        "Disabilitata",
+        "Verificare quale stato impedisce di ridurre il periodo di conservazione.",
+        "Un vault immutabile bloccato impedisce di modificare la conservazione e di eliminare i punti di ripristino."
+      ]
+    ]
+  ],
+  [
+    "Bloccare gli IP pubblici in Corp",
+    "Si sta aggiungendo una nuova sottoscrizione Corp. Il controllo deve applicarsi alle sottoscrizioni future e rifiutare la creazione di IP pubblici durante il deployment.",
+    [
+      [
+        "sc100-q-0011",
+        "Effetto della policy",
+        "Audit",
+        "Deny",
+        "Append",
+        "Scegliere l'effetto che rifiuta un deployment non conforme.",
+        "Una policy Deny ereditata dal management group Corp blocca la creazione di IP pubblici."
+      ]
+    ]
+  ],
+  [
+    "Instradare l'arricchimento degli incidenti",
+    "Prima che un analista esamini una richiesta di blocco del firewall, un incidente ad alta gravità deve avere un responsabile e informazioni di threat intelligence.",
+    [
+      [
+        "sc100-q-0016",
+        "Workflow dell'incidente",
+        "Solo playbook",
+        "Regola di automazione, poi playbook",
+        "Query di workbook",
+        "Separare gli aggiornamenti rapidi dell'incidente dall'arricchimento esterno e dall'approvazione.",
+        "Le regole di automazione gestiscono l'assegnazione e i tag, mentre un playbook Logic Apps può arricchire l'incidente e richiedere un'approvazione."
+      ]
+    ]
+  ],
+  [
+    "Preparare il ripristino con privilegi",
+    "Il team del tenant sta eliminando gli accessi amministrativi permanenti. Deve comunque poter ripristinare il servizio durante un'interruzione di Conditional Access.",
+    [
+      [
+        "sc100-q-0023",
+        "Assegnazione amministratore",
+        "Assegnazione attiva permanente",
+        "Assegnazione idonea PIM",
+        "Nessun account di emergenza",
+        "Usare privilegi just-in-time mantenendo una procedura di emergenza verificata.",
+        "Le assegnazioni idonee PIM riducono gli accessi permanenti e due account di emergenza solo cloud consentono il ripristino."
+      ],
+      [
+        "sc100-q-0025",
+        "Workstation amministrativa",
+        "Laptop standard con VM di amministrazione",
+        "PAW dedicata e protetta con WDAC",
+        "Chiosco condiviso con portale amministrativo",
+        "Mantenere il computer host allo stesso livello di attendibilità o a uno superiore rispetto alla sessione amministrativa.",
+        "L'amministrazione Tier 0 richiede hardware PAW dedicato e protetto, non un host con un livello di attendibilità inferiore."
+      ]
+    ]
+  ],
+  [
+    "Proteggere il deployment UE",
+    "Un team soggetto a normative deve limitare i deployment alle aree UE e garantire che i nuovi vault inviino eventi di audit al monitoraggio centrale.",
+    [
+      [
+        "sc100-q-0028",
+        "Controllo delle aree",
+        "Audit per le aree esterne all'UE",
+        "Deny per le aree esterne all'UE",
+        "DeployIfNotExists per le aree esterne all'UE",
+        "Usare un controllo in fase di ammissione che interrompa il deployment.",
+        "Deny blocca i deployment fuori dall'UE quando vengono inviate le risorse."
+      ],
+      [
+        "sc100-q-0029",
+        "Baseline guest",
+        "Solo Audit",
+        "Audit e applicazione di Machine Configuration",
+        "Disabilitare Azure Policy",
+        "Usare la funzionalità che valuta le impostazioni nei guest Windows e Linux.",
+        "Machine Configuration estende Azure Policy per verificare e applicare le baseline del sistema operativo guest."
+      ]
+    ]
+  ],
+  [
+    "Proteggere il servizio pubblico",
+    "Un portale clienti è esposto tramite Front Door. Il team deve impedire l'accesso diretto all'origine e consentire l'accesso allo storage solo tramite percorsi di rete privati.",
+    [
+      [
+        "sc100-q-0040",
+        "Traffico in ingresso all'origine",
+        "Consentire tutto il traffico dei servizi Azure",
+        "Consentire il service tag del backend Front Door e convalidare FDID del tenant",
+        "Consentire qualsiasi service tag del backend Front Door",
+        "Limitare sia il percorso del servizio sia l'identità del tenant.",
+        "Il service tag del backend insieme all'header FDID specifico del tenant impedisce l'aggiramento diretto e tra tenant di Front Door."
+      ],
+      [
+        "sc100-q-0045",
+        "Accesso allo storage",
+        "Endpoint pubblico con allowlist estesa",
+        "Private Endpoint nella VNet del carico di lavoro",
+        "Service endpoint per ogni account di storage",
+        "Scegliere un indirizzo privato associato a questa risorsa di storage.",
+        "Un Private Endpoint associa un IP privato della VNet alla specifica risorsa di storage e ne limita l'accessibilità esterna."
+      ],
+      [
+        "sc100-q-0031",
+        "Piano di sicurezza",
+        "Solo CSPM fondamentale",
+        "Defender CSPM",
+        "Antivirus endpoint",
+        "Il requisito include scansioni agentless e analisi dei percorsi di attacco.",
+        "Defender CSPM aggiunge scansione agentless, percorsi di attacco e funzionalità di sicurezza basate sui dati."
+      ],
+      [
+        "sc100-q-0020",
+        "Revoca della sessione",
+        "Attendere la scadenza del token",
+        "Continuous Access Evaluation",
+        "Aumentare la durata del token",
+        "Scegliere il controllo che reagisce agli eventi critici dell'account.",
+        "Continuous Access Evaluation può reagire agli eventi di reimpostazione della password e disabilitazione dell'account."
+      ]
+    ]
+  ]
+]

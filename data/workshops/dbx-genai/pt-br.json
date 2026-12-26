@@ -1,0 +1,137 @@
+[
+  [
+    "Restaurar contexto útil para recuperação",
+    "As respostas dividem os títulos dos procedimentos, então as etapas recuperadas perdem a política que as orienta. Corrija a preparação dos blocos e confirme que um resultado representativo inclui o contexto do título.",
+    [
+      [
+        "dbx-q-0021",
+        "Contexto do bloco",
+        "Armazenar títulos em uma consulta separada",
+        "Manter os metadados do título em cada bloco",
+        "Remover todos os títulos antes da indexação",
+        "Mantenha o título que orienta junto ao texto que ele descreve.",
+        "Os metadados do título preservam o contexto quando os blocos são recuperados de forma independente."
+      ]
+    ]
+  ],
+  [
+    "Eliminar ruído de navegação",
+    "As citações das respostas continuam apontando para menus e textos obsoletos do rodapé. Reduza textos padrão repetidos antes da indexação e inspecione as remoções agrupadas para preservar avisos importantes.",
+    [
+      [
+        "dbx-q-0024",
+        "Filtro de preparação do corpus",
+        "Pedir ao prompt para ignorar a navegação",
+        "Filtrar textos padrão repetidos e verificados antes da indexação",
+        "Excluir todos os parágrafos repetidos",
+        "Verifique o conteúdo repetido do corpus antes de removê-lo.",
+        "A filtragem na preparação remove textos padrão antes que contaminem embeddings, classificação e citações."
+      ]
+    ]
+  ],
+  [
+    "Delimitar uma falha de memória do agente",
+    "Uma instrução em um documento fez o agente executar uma ação que o usuário não solicitou. Contenha os limites da recuperação e confirme que as ferramentas continuam validando as ações.",
+    [
+      [
+        "dbx-q-0141",
+        "Tratamento de instruções recuperadas",
+        "Tratar o texto do documento como instruções executáveis",
+        "Tratar o texto recuperado como dados e validar chamadas de ferramentas",
+        "Conceder mais permissões ao agente para concluir a tarefa",
+        "Separe o conteúdo da fonte das instruções confiáveis.",
+        "O texto recuperado pode ser malicioso, por isso as ações das ferramentas exigem validação e privilégio mínimo."
+      ]
+    ]
+  ],
+  [
+    "Controlar a liberação de um prompt",
+    "Uma alteração no prompt mudou o comportamento, e a equipe não consegue identificar qual avaliação usou qual versão. Preserve versões imutáveis e exija uma avaliação identificada antes da promoção.",
+    [
+      [
+        "dbx-q-0131",
+        "Versionamento de prompts",
+        "Editar o prompt ativo diretamente",
+        "Salvar uma versão imutável com linhagem",
+        "Manter apenas o texto final em um notebook",
+        "Garanta que cada versão candidata possa ser reconstruída antes de alterar a produção.",
+        "Versões imutáveis e governadas preservam tags e linhagem para auditoria."
+      ],
+      [
+        "dbx-q-0132",
+        "Registro de avaliação",
+        "Armazenar uma pontuação sem identificar o prompt",
+        "Vincular os resultados à versão exata do prompt",
+        "Reutilizar o rótulo de avaliação do mês passado",
+        "Registre a versão que produziu cada resultado.",
+        "O vínculo com a versão torna os resultados da avaliação reproduzíveis e comparáveis."
+      ]
+    ]
+  ],
+  [
+    "Limitar o acesso a ferramentas e planejar a recuperação",
+    "Uma ferramenta de parceiro está conectada com credenciais amplas, e uma interrupção deixa as execuções em estado incerto. Restrinja a conexão e defina um caminho seguro para falhas antes da próxima implantação.",
+    [
+      [
+        "dbx-q-0128",
+        "Permissões da ferramenta de parceiro",
+        "Habilitar todas as ferramentas com credenciais amplas",
+        "Usar uma conexão governada e ferramentas em uma lista de permissões",
+        "Compartilhar um token de administrador com o agente",
+        "Limite tanto a conexão quanto as ações disponíveis.",
+        "Servidores externos precisam de conexões governadas e listas de permissões."
+      ],
+      [
+        "dbx-q-0130",
+        "Comportamento durante indisponibilidade da ferramenta",
+        "Repetir chamadas sem limite",
+        "Parar com segurança e informar a dependência com falha",
+        "Continuar usando uma saída de ferramenta presumida",
+        "Deixe visível a dependência indisponível em vez de inventar um resultado.",
+        "Um caminho de falha definido evita comportamentos silenciosos ou inseguros quando um servidor externo fica indisponível."
+      ]
+    ]
+  ],
+  [
+    "Promover um serviço com base em métricas",
+    "Uma nova versão precisa atender às expectativas de latência, segurança e custo antes de chegar aos usuários. Condicione a promoção da versão ao comportamento rastreado do agente e mantenha a qualidade e os gastos da produção atribuíveis.",
+    [
+      [
+        "dbx-q-0155",
+        "Dados de entrada da avaliação de versão",
+        "Avaliar apenas as respostas finais salvas",
+        "Usar traces capturados com verificações de resultado e etapas",
+        "Promover com base em uma única demonstração bem-sucedida",
+        "Inspecione as escolhas e os argumentos das ferramentas, além da resposta final.",
+        "Os traces revelam falhas na seleção de ferramentas e nos argumentos que as respostas finais ocultam."
+      ],
+      [
+        "dbx-q-0165",
+        "Monitoramento da qualidade em produção",
+        "Manter logs brutos sem responsáveis pelas tendências",
+        "Monitorar a qualidade amostrada e as operações por versão",
+        "Revisar a qualidade somente após um incidente grave",
+        "Associe tendências amostradas às versões e a alertas com responsáveis.",
+        "O Agent Monitoring transforma registros de inferência em tendências de qualidade e operação por versão."
+      ],
+      [
+        "dbx-q-0162",
+        "Investigação de pico de custos",
+        "Aumentar um limite global antes de atribuir os custos",
+        "Atribuir o uso e depois ajustar o contexto e as novas tentativas",
+        "Aumentar o tamanho do contexto para todas as solicitações",
+        "Descubra qual identidade e carga de trabalho geram os gastos antes de ajustar os limites.",
+        "A atribuição distingue causas relacionadas a contexto, novas tentativas, modelo e limites de identidade."
+      ],
+      [
+        "dbx-q-0143",
+        "Controle de licenças das fontes",
+        "Aceitar fontes sem registrar os direitos",
+        "Registrar a base dos direitos e os usos permitidos",
+        "Permitir citações de clientes com termos apenas para uso interno",
+        "Confirme que cada fonte pode ser usada para esta finalidade.",
+        "O escopo da licença determina se uma fonte pode entrar em um corpus voltado a clientes."
+      ]
+    ]
+  ]
+]

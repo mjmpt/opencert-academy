@@ -1,0 +1,137 @@
+[
+  [
+    "Health check misses the app",
+    "A deploy left every web target unhealthy. Restore the service check and confirm the configured endpoint is reachable.",
+    [
+      [
+        "soa-q-0009",
+        "Target health check port (HTTP :8080/health)",
+        "80",
+        "8080",
+        "443",
+        "Match the listener used by the application.",
+        "The health check must reach the port where the service listens."
+      ]
+    ]
+  ],
+  [
+    "Bootstrap replacement loop",
+    "New workers are replaced while their startup script is still running. Give normal startup time to finish and stop the replacement cycle.",
+    [
+      [
+        "soa-q-0010",
+        "Health check grace period (bootstrap 6 min)",
+        "2 minutes",
+        "8 minutes",
+        "0 minutes",
+        "Startup takes six minutes, so allow a little more time.",
+        "The grace period lets an instance finish starting before health checks can trigger replacement."
+      ]
+    ]
+  ],
+  [
+    "Quiet overnight alarm",
+    "A scheduled batch job is silent overnight, but its alarm pages the on-call team during that quiet period. Keep the alarm from treating silence as a breach.",
+    [
+      [
+        "soa-q-0002",
+        "Alarm missing-data treatment",
+        "Treat missing data as breaching",
+        "Treat missing data as not breaching",
+        "Treat missing data as missing",
+        "The metric is expected to be absent when the job is not scheduled.",
+        "Missing-data treatment controls evaluation when no points arrive, avoiding a false page during expected quiet hours."
+      ]
+    ]
+  ],
+  [
+    "Review the database recovery plan",
+    "A production database needs failover and a shared backup schedule. Set the availability model and assign a policy that covers the database.",
+    [
+      [
+        "soa-q-0028",
+        "Database deployment",
+        "Single-AZ DB instance",
+        "Multi-AZ DB instance deployment",
+        "Read replica only",
+        "Choose the option that provides a standby for failover.",
+        "A Multi-AZ DB instance deployment uses a standby for automatic failover."
+      ],
+      [
+        "soa-q-0035",
+        "Backup schedule owner",
+        "Separate manual snapshots",
+        "AWS Backup backup plan",
+        "CloudWatch alarm",
+        "Use the service that groups schedule and retention rules for assigned resources.",
+        "A backup plan centralizes schedule and retention for the resources assigned to it."
+      ]
+    ]
+  ],
+  [
+    "Prepare the stack change window",
+    "A production stack update adds a subnet and changes a launch template. Protect the secret and expose replacements for review before execution.",
+    [
+      [
+        "soa-q-0042",
+        "Stack update review",
+        "Update stack immediately",
+        "Create and review a change set",
+        "Run drift detection only",
+        "Inspect the proposed resource actions before applying the update.",
+        "A change set lists planned stack changes, including replacements, before execution."
+      ],
+      [
+        "soa-q-0043",
+        "Database password storage",
+        "Plaintext template parameter",
+        "Parameter Store SecureString",
+        "Unencrypted stack output",
+        "Keep the value outside the template and encrypted at rest.",
+        "A SecureString is encrypted with KMS and can be retrieved at deployment time without placing the secret in the template."
+      ]
+    ]
+  ],
+  [
+    "Controlled patch and scale-out rollout",
+    "A change board approves a Sunday patch window for the worker fleet. During the rollout, scale-out must use the approved launch settings and wait for startup before judging health.",
+    [
+      [
+        "soa-q-0050",
+        "Patch execution schedule",
+        "Run immediately",
+        "Systems Manager Maintenance Window",
+        "Run only from an operator shell",
+        "Bind the patch task to the approved recurring window.",
+        "A Maintenance Window schedules registered tasks for the approved period."
+      ],
+      [
+        "soa-q-0047",
+        "Instance launch configuration",
+        "Console edits on each instance",
+        "Versioned launch template",
+        "One fixed instance with manual changes",
+        "Store repeatable launch settings in a versioned resource.",
+        "A launch template keeps instance launch settings consistent and supports versions."
+      ],
+      [
+        "soa-q-0011",
+        "Host failure alarm signal",
+        "Instance status check",
+        "System status check",
+        "Application log count",
+        "The fault is on the underlying host, so choose the host-level signal.",
+        "A system status check monitors the AWS systems hosting the instance and exposes host-layer failures."
+      ],
+      [
+        "soa-q-0021",
+        "Worker scaling policy",
+        "Fixed capacity with manual edits",
+        "Target tracking at 50 percent average CPU",
+        "Edit generated alarm thresholds directly",
+        "Use a policy that adjusts capacity toward a metric target.",
+        "Target tracking adjusts group capacity toward its target and manages its CloudWatch alarms."
+      ]
+    ]
+  ]
+]

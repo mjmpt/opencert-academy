@@ -1,0 +1,137 @@
+[
+  [
+    "Decisões de autorização da liberação",
+    "Uma liberação foi adiada porque operações e desenvolvimento presumiram que a outra equipe havia aprovado a janela. Atualize o registro de responsabilidades para que a próxima janela tenha uma única pessoa responsável pela decisão e uma transferência registrada.",
+    [
+      [
+        "pmp-q-0010",
+        "Responsável pela aprovação da janela de liberação",
+        "Operações e desenvolvimento aprovam juntos",
+        "Indique uma única pessoa responsável pela aprovação da liberação e registre a transferência",
+        "Deixe a aprovação para quem estiver disponível",
+        "Identifique onde começou a falha na transferência e atribua o direito de decisão",
+        "Um direito de decisão atribuído a uma pessoa elimina a lacuna que causou aprovações conflitantes."
+      ]
+    ]
+  ],
+  [
+    "Desembarace a fila de aprovações",
+    "Um ticket de lançamento aguarda três pessoas, e cada uma acredita que outra é responsável pela revisão final. Defina o campo de função para que a aprovação avance com responsabilidade clara.",
+    [
+      [
+        "pmp-q-0023",
+        "Responsável pela decisão final da liberação",
+        "Product owner, testador e release manager compartilham a aprovação",
+        "Atribua a decisão de liberação a uma única pessoa identificada",
+        "Remova a etapa de aprovação final",
+        "Separe quem decide de quem fornece informações",
+        "Funções claras evitam aprovações duplicadas e deixam uma pessoa responsável pela decisão."
+      ]
+    ]
+  ],
+  [
+    "Reclassifique o atraso do fornecedor",
+    "O fornecedor não cumpriu a data de entrega acordada e a equipe está perdendo a folga do cronograma. Atualize o campo de acompanhamento para que a equipe trate o impacto atual e atribua um responsável pela resposta.",
+    [
+      [
+        "pmp-q-0188",
+        "Status da entrega do fornecedor",
+        "Risco futuro: a entrega pode atrasar",
+        "Problema ativo: a entrega está atrasada e afeta o cronograma",
+        "Feche o risco porque o fornecedor informou uma nova previsão",
+        "Decida se o evento já aconteceu",
+        "Uma data não cumprida é um problema atual, permitindo que a equipe resolva seu impacto real."
+      ]
+    ]
+  ],
+  [
+    "Reestruture a revisão de riscos",
+    "Um projeto tem uma lista crescente de riscos, mas as equipes só os discutem quando um problema fica visível. Defina os dois controles para que os responsáveis revisem a exposição regularmente e mantenham as respostas atualizadas.",
+    [
+      [
+        "pmp-q-0193",
+        "Frequência da revisão de riscos",
+        "Discuta os riscos somente após um incidente",
+        "Defina revisões recorrentes na abordagem de gerenciamento de riscos",
+        "Revise o registro uma única vez no início do projeto",
+        "Escolha uma frequência repetível que continue durante a entrega",
+        "Uma frequência definida evita que a revisão de riscos dependa da memória ou de incidentes."
+      ],
+      [
+        "pmp-q-0197",
+        "Manutenção do registro",
+        "Mantenha inalterado o registro de iniciação",
+        "Atualize riscos, gatilhos, responsáveis e respostas conforme as condições mudarem",
+        "Substitua o registro por uma lista de incidentes concluídos",
+        "Faça o registro refletir a exposição atual, não apenas o plano inicial",
+        "Um registro atualizado dá suporte ao monitoramento e controle conforme o projeto muda."
+      ]
+    ]
+  ],
+  [
+    "Financie a resposta mais forte",
+    "Duas ameaças disputam recursos limitados para resposta. A equipe prioriza a mais provável sem comparar a exposição. Registre o cálculo e defina como escolher a ordem das respostas.",
+    [
+      [
+        "pmp-q-0195",
+        "Valor monetário esperado da ameaça A",
+        "0.3 x $200,000 = $45,000",
+        "0.3 x $200,000 = $60,000",
+        "0.3 x $200,000 = $200,000",
+        "Multiplique a probabilidade pelo impacto de cada ameaça",
+        "O valor monetário esperado compara probabilidade e impacto, colocando a ameaça A em $60,000."
+      ],
+      [
+        "pmp-q-0194",
+        "Regra de prioridade das respostas",
+        "Financie a ameaça com maior probabilidade",
+        "Priorize a exposição analisada, incluindo probabilidade e impacto",
+        "Divida os recursos igualmente entre todas as ameaças listadas",
+        "Use a análise de exposição para comparar as ameaças",
+        "Priorizar a exposição analisada direciona o esforço de resposta ao maior risco."
+      ]
+    ]
+  ],
+  [
+    "Adapte a implantação nas enfermarias",
+    "A implantação em um sistema hospitalar mudará a entrada de dados no turno da noite, e uma nova norma afeta as entregas do próximo trimestre. Defina quatro controles para que o plano considere as pessoas e as obrigações atuais antes do início do trabalho.",
+    [
+      [
+        "pmp-q-0207",
+        "Contribuição para a prontidão da enfermaria",
+        "Planeje as datas de treinamento sem avaliar a cultura ou a carga de trabalho da enfermaria",
+        "Avalie a cultura da enfermaria e o impacto no fluxo de trabalho",
+        "Presuma que o mesmo plano serve para todos os departamentos",
+        "Comece entendendo como a mudança afeta as pessoas que executam o trabalho",
+        "A avaliação da cultura e do impacto revela as ações de apoio necessárias."
+      ],
+      [
+        "pmp-q-0208",
+        "Ação para o impacto no turno da noite",
+        "Registre o trabalho adicional de entrada de dados e não faça nada",
+        "Inclua uma resposta planejada para a carga de trabalho avaliada no turno da noite",
+        "Transfira a entrada de dados do turno da noite para uma equipe sem responsável",
+        "Transforme a constatação do impacto em uma ação planejada específica",
+        "A avaliação do impacto deve levar a ações que tratem a carga identificada."
+      ],
+      [
+        "pmp-q-0213",
+        "Revisão de mudanças regulatórias",
+        "Mantenha o backlog como está até a conclusão do trabalho atual",
+        "Analise a mudança e priorize seu efeito no backlog",
+        "Adote toda mudança anunciada sem avaliar o impacto no projeto",
+        "Avalie o que mudou e classifique o efeito no trabalho planejado",
+        "Revisar mudanças externas e priorizar seu impacto no backlog mantém o projeto relevante."
+      ],
+      [
+        "pmp-q-0030",
+        "Plano de atualização das partes interessadas",
+        "Envie atualizações idênticas a todos os grupos na mesma frequência",
+        "Adapte o canal e o horário às necessidades analisadas de cada grupo",
+        "Envie atualizações somente ao grupo com maior poder",
+        "Use a análise das partes interessadas para escolher a abordagem de comunicação",
+        "A comunicação personalizada ajusta as informações e o horário às necessidades das partes interessadas."
+      ]
+    ]
+  ]
+]

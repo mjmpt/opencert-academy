@@ -1,0 +1,137 @@
+[
+  [
+    "Hacer justa la evaluación de contratación",
+    "Un equipo de selección detectó que su asistente clasifica de forma distinta a candidatos similares según el grupo al que pertenecen. Ajusta el proceso de evaluación para que se pueda revisar y cuestionar la próxima versión.",
+    [
+      [
+        "ai901-q-0031",
+        "Regla de comparación de candidatos",
+        "Comparar candidatos según su pertenencia a un grupo",
+        "Comparar candidatos con los mismos criterios relacionados con el puesto",
+        "Comparar candidatos según las preferencias del reclutador",
+        "Empieza por definir qué debe mantenerse constante entre postulantes similares.",
+        "Usar los mismos criterios relacionados con el puesto ayuda a evitar diferencias basadas en grupos entre candidatos similares."
+      ]
+    ]
+  ],
+  [
+    "Restablecer los límites del asistente de soporte",
+    "Un asistente de una tienda empezó a responder preguntas sobre la competencia e inventar condiciones de garantía. Define las reglas de conversación antes de que el personal vuelva a abrir el canal de servicio.",
+    [
+      [
+        "ai901-q-0046",
+        "Alcance del asistente y respuesta alternativa",
+        "Responder cualquier pregunta sobre ventas minoristas y completar la información faltante según el contexto",
+        "Responder solo preguntas sobre la tienda con datos aprobados y proporcionar el número de soporte cuando no sepa la respuesta",
+        "Responder preguntas sobre la tienda y suponer las condiciones probables de la garantía",
+        "Define la función, los datos permitidos y qué hacer cuando falta información.",
+        "Un mensaje de sistema específico que indique el alcance, los datos y una respuesta alternativa reduce las respuestas sin respaldo."
+      ]
+    ]
+  ],
+  [
+    "Clasificar fotos de inspección inciertas",
+    "Los inspectores revisan equipos mediante fotos cargadas, pero la mala iluminación puede provocar conjeturas expresadas con seguridad. Define las opciones de respuesta y el proceso de revisión para las imágenes poco claras.",
+    [
+      [
+        "ai901-q-0052",
+        "Respuesta ante imágenes poco claras",
+        "Exigir un resultado aprobado o rechazado para cada foto",
+        "Permitir un resultado poco claro cuando no se vea la evidencia",
+        "Marcar como aprobada toda foto con poca luz",
+        "Ofrece al modelo una opción segura cuando la foto no muestra suficiente información.",
+        "Una opción explícita para indicar que algo no está claro reduce las conjeturas forzadas ante imágenes deficientes."
+      ]
+    ]
+  ],
+  [
+    "Vincular el agente al manual de servicio",
+    "Un equipo de soporte técnico va a implementar un agente que responde a partir de un manual de reparación extenso y consulta el estado de las reparaciones en tiempo real. Configura ambas fuentes para que las respuestas tengan fundamento y estén actualizadas.",
+    [
+      [
+        "ai901-q-0048",
+        "Fuente de respuestas del manual",
+        "Usar solo el conocimiento general del modelo",
+        "Usar la búsqueda de archivos en el manual de servicio cargado",
+        "Buscar en registros de chats de clientes que no guardan relación",
+        "Elige la fuente que puede recuperar pasajes pertinentes del manual.",
+        "La búsqueda de archivos fundamenta las respuestas en el manual de servicio cargado."
+      ],
+      [
+        "ai901-q-0019",
+        "Consulta del estado de reparación",
+        "Pedir al agente que calcule el estado a partir del manual",
+        "Conectar una herramienta que consulte el estado de reparación en el sistema de la tienda",
+        "Usar un estado fijo copiado en el mensaje de sistema",
+        "El estado cambia en tiempo real, así que el agente necesita una acción que pueda consultarlo.",
+        "Una herramienta del agente puede recuperar datos actuales de reparación desde otro sistema."
+      ]
+    ]
+  ],
+  [
+    "Preparar una línea de soporte por voz",
+    "Una línea de soporte debe aceptar preguntas habladas y responder oralmente con turnos de conversación naturales. La revisión de lanzamiento también exige que quienes llamen oigan nombres de productos claros y pausas en las indicaciones del menú.",
+    [
+      [
+        "ai901-q-0050",
+        "Modelo para conversaciones habladas",
+        "Usar un modelo solo de texto y descartar el audio de quien llama",
+        "Usar un modelo multimodal con capacidad de audio para recibir voz y generar respuestas habladas",
+        "Transcribir cada llamada durante la noche antes de responder",
+        "La interacción requerida es una conversación hablada directa.",
+        "Un modelo con capacidad de audio puede recibir solicitudes habladas y responder con voz."
+      ],
+      [
+        "ai901-q-0043",
+        "Controles de pronunciación del menú",
+        "Aumentar la temperatura para mejorar la pronunciación",
+        "Usar SSML para definir la pronunciación y las pausas",
+        "Agregar pausas insertando espacios aleatorios en la transcripción",
+        "Mantén la pronunciación y los tiempos en el marcado de voz.",
+        "SSML controla la pronunciación y las pausas en la salida hablada."
+      ]
+    ]
+  ],
+  [
+    "Enrutar reclamaciones escaneadas de forma segura",
+    "El equipo de reclamaciones quiere extraer datos de formularios de socios y convertirlos en registros estructurados, pero los escaneos borrosos han causado errores en los totales. Configura la extracción y la transferencia para evitar que los valores incorrectos se incorporen automáticamente al sistema de reclamaciones.",
+    [
+      [
+        "ai901-q-0028",
+        "Esquema de extracción de reclamaciones",
+        "Devolver un párrafo sin estructura para cada formulario",
+        "Definir campos con nombre y tipo para el número de reclamación, el número de póliza y el importe total",
+        "Extraer solo el primer número de cada página",
+        "Asigna los campos que necesita el sistema de reclamaciones y establece un tipo para cada uno.",
+        "Un esquema de campos con nombre y tipo permite extraer datos estructurados de distintos diseños."
+      ],
+      [
+        "ai901-q-0030",
+        "Gestión de resultados con poca confianza",
+        "Enviar cada importe extraído directamente al sistema de reclamaciones",
+        "Enviar los resultados con poca confianza a una persona para validarlos antes de registrarlos",
+        "Reemplazar los importes con poca confianza por cero y enviarlos",
+        "Mantén los valores inciertos fuera del sistema hasta que alguien los revise.",
+        "La validación humana de resultados de extracción con poca confianza evita que entren datos incorrectos en los sistemas empresariales."
+      ],
+      [
+        "ai901-q-0014",
+        "Tipos de entrada de reclamaciones compatibles",
+        "Aceptar solo documentos y descartar fotos, audio y video",
+        "Aceptar documentos, imágenes, audio y video mediante un esquema definido",
+        "Aceptar cada carga como texto sin formato y sin campos de esquema",
+        "Ajusta los tipos de entrada a los formatos indicados en la evidencia.",
+        "Content Understanding puede extraer campos estructurados de documentos, imágenes, audio y video mediante esquemas."
+      ],
+      [
+        "ai901-q-0045",
+        "Asignación de campos de factura",
+        "Guardar cada PDF como un archivo adjunto sin indexar",
+        "Extraer los totales de facturas, los números de reclamación y las fechas como campos estructurados",
+        "Conservar solo la primera fecha encontrada en el archivo cargado",
+        "Nombra los tres valores que necesita el flujo de trabajo de reclamaciones.",
+        "La extracción convierte documentos sin estructura en campos estructurados."
+      ]
+    ]
+  ]
+]

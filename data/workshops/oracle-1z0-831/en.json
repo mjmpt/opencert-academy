@@ -1,0 +1,137 @@
+[
+  [
+    "Byte total overflow",
+    "A payroll import silently records an incorrect total after a maintenance patch. Correct the storage decision and acceptance requires a value that does not wrap at the byte boundary.",
+    [
+      [
+        "j25-q-0001",
+        "Wage storage type",
+        "byte",
+        "int",
+        "short",
+        "Use a type whose range includes the resulting total.",
+        "A byte ends at 127, while int can hold this total without wrapping."
+      ]
+    ]
+  ],
+  [
+    "Nullable price crash",
+    "A billing batch stops when an optional price is missing. Keep the missing value safe and let the job continue through validation.",
+    [
+      [
+        "j25-q-0003",
+        "Price conversion",
+        "Unbox Integer without a null check",
+        "Check for null before unboxing",
+        "Compare boxed references with ==",
+        "Find the point where a nullable wrapper becomes a primitive.",
+        "Unboxing null throws NullPointerException, so validate before conversion."
+      ]
+    ]
+  ],
+  [
+    "Date boundary defect",
+    "A booking tool accepts a calendar date that does not exist and then miscalculates the renewal. Reject invalid input at the point where the date is created.",
+    [
+      [
+        "j25-q-0011",
+        "Date construction",
+        "Store year, month, day without validation",
+        "Use LocalDate.of(year, month, day)",
+        "Add 30 days to a parsed string",
+        "Choose the date API that checks month length.",
+        "LocalDate.of validates the actual calendar date and rejects February 30."
+      ]
+    ]
+  ],
+  [
+    "Member records",
+    "A library system must keep loan counts separate for each member and preserve a stable value snapshot. Update the class design and acceptance requires independent counts and record components for the snapshot.",
+    [
+      [
+        "j25-q-0019",
+        "Loan count field",
+        "static int loanCount",
+        "int loanCount",
+        "static final int loanCount",
+        "Ask whether the value belongs to the class or one member object.",
+        "An instance field gives each member object its own count."
+      ],
+      [
+        "j25-q-0020",
+        "Snapshot components",
+        "Loose fields outside the record header",
+        "memberId, bookId, days in the record header",
+        "One shared static component",
+        "The component list defines the record's generated data contract.",
+        "Record components supply construction, access, equality, and printing data."
+      ]
+    ]
+  ],
+  [
+    "Safe report output",
+    "A report builder processes a large set of warning lines before sending one result to a ticket. Reduce repeated copying and keep the final value as a String.",
+    [
+      [
+        "j25-q-0005",
+        "Loop accumulator",
+        "Repeated String concatenation",
+        "StringBuilder append in the loop",
+        "Recreate the full String for each line",
+        "Choose the mutable buffer intended for repeated appends.",
+        "StringBuilder reuses one buffer and produces the final String once."
+      ],
+      [
+        "j25-q-0007",
+        "Replacement assignment",
+        "Discard text.replace result",
+        "Assign text.replace result",
+        "Change the String field in place",
+        "String transformations return a value. Decide where that value goes.",
+        "String is immutable, so the returned replacement must be retained."
+      ]
+    ]
+  ],
+  [
+    "Bounded report worker",
+    "A report worker can buffer at most two pending records. Keep counts in a shared ConcurrentHashMap and ensure the log writer is closed even when processing fails.",
+    [
+      [
+        "j25-q-0072",
+        "Queue capacity (capacity = 2)",
+        "Unbounded queue",
+        "Bounded queue with capacity 2",
+        "Queue with capacity 2000",
+        "Set the buffer limit to the stated tolerance.",
+        "A bounded blocking queue applies backpressure when its two slots are full."
+      ],
+      [
+        "j25-q-0071",
+        "Concurrent count update (ConcurrentHashMap)",
+        "map.put(name, map.get(name) + 1)",
+        "map.merge(name, 1, Integer::sum)",
+        "Replace the map with an unsynchronized HashMap",
+        "Use one map operation to read and update the current mapping.",
+        "merge performs the count update atomically for the mapping."
+      ],
+      [
+        "j25-q-0076",
+        "Log writer lifecycle",
+        "Close only on the success path",
+        "Use try-with-resources",
+        "Leave the writer open for process exit",
+        "Consider what must happen when an exception leaves the block.",
+        "Try-with-resources closes and flushes the buffered writer on every exit path."
+      ],
+      [
+        "j25-q-0077",
+        "Diagnostic stream",
+        "System.out",
+        "System.err",
+        "Append diagnostics to report records",
+        "Keep machine-readable output separate from operator messages.",
+        "System.err carries diagnostics while System.out remains clean data output."
+      ]
+    ]
+  ]
+]

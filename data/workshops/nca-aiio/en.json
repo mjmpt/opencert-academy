@@ -1,0 +1,137 @@
+[
+  [
+    "GPU Missing in Container",
+    "A training container starts after a node rebuild but sees no devices. Restore visibility before changing framework code.",
+    [
+      [
+        "aiio-q-0003",
+        "GPU runtime access",
+        "Start container without GPU runtime injection",
+        "Enable GPU runtime injection with compatible host driver and image libraries",
+        "Upgrade framework before checking device access",
+        "Verify the host and container device path first.",
+        "Container GPU visibility depends on runtime injection and compatible driver and image libraries."
+      ]
+    ]
+  ],
+  [
+    "Training OOM at Optimizer Step",
+    "A job loads its model, then runs out of memory when the optimizer starts. Adjust the capacity estimate before the next run.",
+    [
+      [
+        "aiio-q-0005",
+        "Training memory estimate",
+        "Model weights only",
+        "Weights, gradients, optimizer state, and activations",
+        "Weights and checkpoint files only",
+        "Count state created during training steps.",
+        "Training memory includes more than model parameters, including optimizer state and activations."
+      ]
+    ]
+  ],
+  [
+    "Edge Inspection Placement",
+    "A factory inspection model misses its line side response target while training data arrives centrally. Set placement to meet the response and link limits.",
+    [
+      [
+        "aiio-q-0014",
+        "Inference placement",
+        "Run inference only in the central training cluster",
+        "Run inference near the production line and keep training central",
+        "Move training and inference to the line side",
+        "Separate where training data is governed from where fast decisions run.",
+        "Latency and link constraints can place inference at the edge while training stays centralized."
+      ]
+    ]
+  ],
+  [
+    "Node Acceptance Evidence",
+    "A new node type is ready for acceptance. Require proof that the integrated system can sustain a representative training workload.",
+    [
+      [
+        "aiio-q-0027",
+        "Acceptance test",
+        "Confirm device count and rack photos",
+        "Run a representative job with planned data and checkpoint writes",
+        "Accept after a short idle device check",
+        "Exercise the node under the planned workload.",
+        "A representative sustained job tests the integrated node and checkpoint behavior."
+      ],
+      [
+        "aiio-q-0026",
+        "Memory fit check",
+        "Approve using parameter size alone",
+        "Estimate full training state before placement",
+        "Check checkpoint size only",
+        "Include memory used during optimization.",
+        "The full training state determines whether the job fits device memory."
+      ]
+    ]
+  ],
+  [
+    "Training Cluster Capacity Plan",
+    "A cluster must support a steady training program and short experimental bursts. Keep collective traffic and device allocation within the planned capacity.",
+    [
+      [
+        "aiio-q-0028",
+        "Scale-up bottleneck",
+        "Add nodes without checking fabric",
+        "Plan fabric capacity and locality for collectives",
+        "Increase device count on the same constrained links",
+        "Look at the work dominating each step.",
+        "Collective dominated jobs need fabric capacity and locality, not device count alone."
+      ],
+      [
+        "aiio-q-0038",
+        "Device allocation policy",
+        "Let jobs claim devices without quotas",
+        "Configure scheduling policy with quotas and placement",
+        "Allocate devices by manual ticket order only",
+        "Define how requests receive and share devices.",
+        "Scheduling policy allocates devices, enforces quotas, and places gangs."
+      ]
+    ]
+  ],
+  [
+    "Production Model Promotion",
+    "Prepare a candidate model for production after a data update. Promotion must identify the exact checkpoint, pass evaluation, and expose live behavior changes to operators.",
+    [
+      [
+        "aiio-q-0019",
+        "Promotion record",
+        "Copy checkpoint manually with no dataset record",
+        "Pass a versioned artifact and evaluation record between stages",
+        "Promote the newest checkpoint by file time",
+        "Keep the candidate identity attached to its evidence.",
+        "Each stage should hand off a versioned artifact, and promotion requires evaluation of that checkpoint."
+      ],
+      [
+        "aiio-q-0021",
+        "Candidate gate",
+        "Promote before held-out evaluation",
+        "Require held-out evaluation before replacement",
+        "Evaluate a different checkpoint after promotion",
+        "Evaluate the candidate that will actually be promoted.",
+        "Held-out evaluation decides whether the exact candidate may replace production."
+      ],
+      [
+        "aiio-q-0020",
+        "Live monitoring",
+        "Monitor server uptime only",
+        "Monitor inputs, outputs, latency, and cost for the live version",
+        "Monitor training loss only",
+        "Include signals from the deployed model behavior.",
+        "Model monitoring watches live inputs, outputs, latency, and cost."
+      ],
+      [
+        "aiio-q-0055",
+        "Incident correlation",
+        "Keep facility, platform, and model alerts in separate unlinked views",
+        "Join signals with correlation keys and named owners",
+        "Route every alert to one queue without context",
+        "Give responders a shared way to connect symptoms.",
+        "Correlation keys and owners turn separate layer signals into one incident workflow."
+      ]
+    ]
+  ]
+]

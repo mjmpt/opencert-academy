@@ -1,0 +1,137 @@
+[
+  [
+    "Incident mit hoher Schwere weiterleiten",
+    "Die SOC-Leitung möchte bei Erstellung eines Incidents mit hoher Schwere eine Benachrichtigung an das Bereitschaftspostfach erhalten. Routinemäßige Arbeit mit niedriger Schwere soll dieses Postfach nicht erreichen.",
+    [
+      [
+        "sc200-q-0001",
+        "Benachrichtigungsbedingung",
+        "Alle Alerts unabhängig vom Schweregrad",
+        "Neuer Incident mit Schweregrad Hoch",
+        "Nur gelöste Incidents",
+        "Wählen Sie eine Bedingung, die Erstellung und Schweregrad berücksichtigt.",
+        "E-Mail-Benachrichtigungsregeln in Defender XDR können neue Incidents nach Schweregrad filtern."
+      ]
+    ]
+  ],
+  [
+    "Bekannten harmlosen Alert unterdrücken",
+    "Eine bekannte harmlose App löst täglich denselben Alert auf einer festen Gerätegruppe aus. Die wiederholte Triage soll reduziert werden, andere Erkennungen müssen erhalten bleiben.",
+    [
+      [
+        "sc200-q-0002",
+        "Alert-Anpassung",
+        "Erkennung auf allen Geräten deaktivieren",
+        "Passende Alerts mit einer präzisen Bedingung anpassen",
+        "Alle Alerts im Tenant unterdrücken",
+        "Beschränken Sie die Änderung auf die bekannte Übereinstimmung.",
+        "Eine Alert-Tuning-Regel kann passende Alerts ausblenden oder lösen, ohne andere Erkennungen zu beeinflussen."
+      ]
+    ]
+  ],
+  [
+    "Regel zur Angriffsflächenreduzierung testen",
+    "Eine vorgeschlagene Regel zum Blockieren von Office-Unterprozessen könnte ein Geschäftsmakro beeinträchtigen. Das Endpoint-Team benötigt vor der Durchsetzung der Regel Daten zu den Auswirkungen.",
+    [
+      [
+        "sc200-q-0003",
+        "Regelmodus",
+        "Sofort blockieren",
+        "Audit",
+        "Deaktiviert",
+        "Wählen Sie den Modus, der mögliche Blockierungen protokolliert.",
+        "Der Audit-Modus protokolliert, was die Regel blockieren würde. So kann das Team Auswirkungen und Ausnahmen prüfen."
+      ]
+    ]
+  ],
+  [
+    "Incident-Übergabe automatisieren",
+    "Für einen Phishing-Incident werden eine zuständige Person aus dem Identity-Team und eine Teams-Benachrichtigung benötigt. Das Ticket verlangt Zuweisung und Kennzeichnung bei Erstellung, anschließend Connector-Aktionen über einen Workflow.",
+    [
+      [
+        "sc200-q-0007",
+        "Incident-Zuweisung",
+        "Workbook bearbeitet den Incident später manuell",
+        "Automation rule weist die zuständige Person im Identity-Team zu und fügt ein Tag hinzu",
+        "Playbook ändert bedingungslos die zuständige Person für jeden Alert",
+        "Nutzen Sie die Incident-Funktion für übliche Änderungen an Zuständigkeit und Tags.",
+        "Automation rules können bei der Erstellung eines Incidents Zuständige zuweisen und Tags hinzufügen."
+      ],
+      [
+        "sc200-q-0008",
+        "Externer Benachrichtigungsworkflow",
+        "Gespeicherte KQL-Abfrage ohne Workflow-Aktion",
+        "Logic Apps Playbook, ausgelöst durch eine Automation rule",
+        "Nur E-Mail-Benachrichtigungsregel",
+        "Wählen Sie den Workflow, der Teams und Drittanbieter-Connectoren nutzen kann.",
+        "Sentinel-Playbooks sind Logic Apps-Workflows, die Automation rules auslösen können."
+      ]
+    ]
+  ],
+  [
+    "Ausgewählte Netzwerk- und Serverereignisse erfassen",
+    "Eine Firewall sendet CEF ausschließlich über syslog. Domänencontroller benötigen eine ausgewählte Gruppe von Sicherheitsereignissen in Sentinel. Die Erfassung soll über unterstützte Pfade verwaltet werden.",
+    [
+      [
+        "sc200-q-0018",
+        "CEF-Erfassungspfad",
+        "Endpoint-Agent auf dem Firewallgerät installieren",
+        "Linux-Forwarder mit Azure Monitor Agent, der CEF und syslog empfängt",
+        "CEF direkt an ein Workbook senden",
+        "Nutzen Sie einen Forwarder, der den Datenstrom des Geräts empfängt und an den Workspace sendet.",
+        "CEF über AMA verwendet einen Linux-Forwarder mit Azure Monitor Agent, um CEF und syslog zu empfangen und weiterzuleiten."
+      ],
+      [
+        "sc200-q-0016",
+        "Auswahl von Domänencontrollerereignissen",
+        "Alle Windows-Ereignisse ungefiltert erfassen",
+        "AMA-Datenerfassungsregel mit ausgewählten Ereignis-IDs",
+        "Workbook-Abfrage als Erfassungskonfiguration nutzen",
+        "Legen Sie die Ereignisauswahl dort fest, wo AMA die Daten erfasst.",
+        "AMA-Datenerfassungsregeln können Windows-Ereignisse mit XPath-Abfragen auswählen."
+      ]
+    ]
+  ],
+  [
+    "Endpoint-Untersuchung koordinieren",
+    "Ein bestätigter Einbruch umfasst einen verdächtigen Prozess auf einem Gerät und ein zugehöriges Anmeldemuster. Das Response-Team benötigt ein isoliertes Endpoint, eine genehmigte Prüfung der Behebungsmaßnahme und eine Hunt-Abfrage, um ähnliche Aktivitäten zu finden.",
+    [
+      [
+        "sc200-q-0040",
+        "Netzwerkisolation des Geräts",
+        "Während der Datensammlung alle Netzwerkverbindungen offen lassen",
+        "Betroffenes Gerät isolieren und Verbindung zum Defender-Dienst beibehalten",
+        "Gerät ausschalten und den Fernzugriff für die Untersuchung verlieren",
+        "Begrenzen Sie externe Kommunikation und erhalten Sie den Response-Kanal.",
+        "Die Geräteisolierung trennt Netzwerkverbindungen mit Ausnahme der Verbindung zum Defender for Endpoint-Dienst. So bleiben Untersuchung und Reaktion möglich."
+      ],
+      [
+        "sc200-q-0044",
+        "Prüfung automatisierter Behebung",
+        "Annehmen, dass die ausstehende Aktion bereits abgeschlossen ist",
+        "Ausstehende Aktion im Action center prüfen und genehmigen oder ablehnen",
+        "Untersuchungsdatensatz löschen",
+        "Lassen Sie den vorgeschlagenen Behebungsschritt sichtbar, damit eine zuständige Person entscheiden kann.",
+        "Ausstehende Behebungsaktionen aus automatisierten Untersuchungen werden im Action center genehmigt oder abgelehnt."
+      ],
+      [
+        "sc200-q-0035",
+        "Incident-Umfang über Sicherheitsbereiche hinweg",
+        "Jeden Alert ohne Prüfung des Incidents als unabhängig behandeln",
+        "Den korrelierten Defender XDR-Incident zur Prüfung betroffener Entitäten verwenden",
+        "Nur das Postfach durchsuchen und den Endpoint-Alert schließen",
+        "Beginnen Sie mit dem Datensatz, der Alerts aus verschiedenen Sicherheitsbereichen verknüpft.",
+        "Defender XDR korreliert Alerts aus verschiedenen Bereichen in einem Incident für Untersuchung und Eindämmung."
+      ],
+      [
+        "sc200-q-0055",
+        "Ähnliche Prozessaktivitäten suchen",
+        "EmailAttachmentInfo nach der Prozessbefehlszeile abfragen",
+        "DeviceProcessEvents nach certutil.exe abfragen und Befehlszeilen prüfen",
+        "Nur die Geräteinventartabelle prüfen",
+        "Nutzen Sie Prozesstelemetrie und grenzen Sie die Suche auf die ausführbare Datei und ihre Argumente ein.",
+        "Geräteprozessereignisse enthalten Befehlszeilen, die certutil-Downloadaktivitäten erkennen lassen können."
+      ]
+    ]
+  ]
+]

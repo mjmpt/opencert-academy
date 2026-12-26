@@ -1,0 +1,137 @@
+[
+  [
+    "Files domain join check",
+    "A new SMB file server is ready for its first pilot. Fix the time prerequisite so domain authentication can be checked before migration.",
+    [
+      [
+        "ncpus-q-0004",
+        "Time source alignment",
+        "CVM, FSVM, and domain controllers use separate unsynchronized clocks",
+        "CVMs, FSVMs, and Active Directory domain controllers use consistent NTP time",
+        "Only the FSVMs use consistent NTP time",
+        "Check which systems participate in Kerberos domain join.",
+        "Consistent time supports Kerberos authentication during domain join and SMB access."
+      ]
+    ]
+  ],
+  [
+    "Objects client trust",
+    "A backup client rejects the new Objects endpoint during a pilot. Set the certificate choice to meet its HTTPS trust check.",
+    [
+      [
+        "ncpus-q-0012",
+        "HTTPS certificate",
+        "Keep the default self-signed certificate",
+        "Install a CA-signed certificate matching the FQDN",
+        "Install a CA-signed certificate for a different hostname",
+        "Match the certificate identity to the endpoint clients use.",
+        "A trusted certificate matching the FQDN avoids common client rejection of self-signed certificates."
+      ]
+    ]
+  ],
+  [
+    "Files upgrade readiness",
+    "A maintenance ticket proposes a Files update after Prism reports a newer release. Set the pre-upgrade gate before the window is approved.",
+    [
+      [
+        "ncpus-q-0014",
+        "Pre-upgrade checks",
+        "Start the upgrade without health or compatibility review",
+        "Verify version compatibility and resolve critical NCC alerts",
+        "Check compatibility but leave critical NCC alerts unresolved",
+        "Review both release compatibility and current cluster health.",
+        "Compatibility checks and resolved critical health alerts reduce upgrade risk."
+      ]
+    ]
+  ],
+  [
+    "Objects network allocation",
+    "A team is preparing an Objects deployment for S3 clients. Select a network pool for the clients and load balancer, then confirm where metadata belongs.",
+    [
+      [
+        "ncpus-q-0009",
+        "Client and load balancer pool",
+        "Internal storage network pool",
+        "Public network pool",
+        "CVM management network pool",
+        "Identify the traffic that S3 clients and the load balancer use.",
+        "Objects uses a public pool for S3 client and load balancer traffic."
+      ],
+      [
+        "ncpus-q-0008",
+        "Objects metadata placement",
+        "External SQL database tracks every object",
+        "Metadata stays with each object",
+        "Metadata lives only in a separate SQL database",
+        "Check whether the design needs an external metadata database.",
+        "Objects keeps metadata with the object and does not need an external database."
+      ]
+    ]
+  ],
+  [
+    "NUS backup capacity plan",
+    "A hybrid cluster will host backup and archive data with Files and Objects. Set the license mode and per-node workload limit in the design ticket.",
+    [
+      [
+        "ncpus-q-0003",
+        "NUS offering",
+        "NUS STARTER on an all-flash cluster",
+        "NUS STARTER on a hybrid cluster",
+        "NUS PRO on a hybrid cluster",
+        "Match the offering to the stated lower-cost capacity workload.",
+        "NUS STARTER is described for hybrid capacity workloads such as backup and archive."
+      ],
+      [
+        "ncpus-q-0001",
+        "User or application VMs per dedicated NUS node",
+        "Two VMs",
+        "One VM",
+        "No user or application VMs",
+        "Apply the dedicated mode limit only to user or application VMs.",
+        "Dedicated NUS mode allows a maximum of one user or application VM per node."
+      ]
+    ]
+  ],
+  [
+    "Multi-site Objects service handoff",
+    "A team is preparing a multi-site S3 namespace and a user migration from Files. Set the namespace design and the readiness evidence required before the handoff.",
+    [
+      [
+        "ncpus-q-0010",
+        "Objects namespace design",
+        "Separate namespace on each cluster",
+        "Single namespace across multiple clusters",
+        "Single namespace on one cluster only",
+        "Use the cross-cluster requirement to choose the namespace design.",
+        "Objects can span multiple clusters to present a single namespace."
+      ],
+      [
+        "ncpus-q-0006",
+        "Files migration readiness evidence",
+        "Successful deployment task only",
+        "Healthy FSVMs, DNS resolution, AD registration, and pilot read/write",
+        "Healthy FSVMs and a successful login only",
+        "Choose checks that cover service health, naming, directory registration, and data access.",
+        "Those checks verify that the deployed file service is ready for migration."
+      ],
+      [
+        "ncpus-q-0031",
+        "Backup object retention",
+        "Allow users to overwrite or delete retained audit objects",
+        "Apply a WORM retention period for the required duration",
+        "Apply lifecycle expiry before the retention period ends",
+        "Confirm whether retained audit objects must resist early changes.",
+        "WORM prevents overwrite and deletion until the configured retention period expires."
+      ],
+      [
+        "ncpus-q-0018",
+        "Post-change service validation",
+        "Close ticket when progress reaches 100 percent",
+        "Test SMB mount and S3 list, PUT, and GET, then record versions",
+        "Check only the Prism progress bar",
+        "Require real protocol operations before closing the change.",
+        "Protocol tests confirm service behavior after an upgrade or deployment."
+      ]
+    ]
+  ]
+]

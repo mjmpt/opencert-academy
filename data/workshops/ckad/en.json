@@ -1,0 +1,137 @@
+[
+  [
+    "Registry pull failure",
+    "A new Pod enters ImagePullBackOff after the registry migration. The image is available from the release registry, and the team needs a specific cause before changing credentials.",
+    [
+      [
+        "ckad-q-0002",
+        "First diagnostic source",
+        "Application container logs",
+        "Pod events",
+        "Node CPU metrics",
+        "The application has not started yet, so inspect the image pull attempt.",
+        "Pod events distinguish missing images, authorization failures, and connectivity problems before startup."
+      ]
+    ]
+  ],
+  [
+    "Missing node agent",
+    "The monitoring agent runs on most workers, but one eligible pool has no agent Pod. Restore coverage for all matching nodes, including future additions.",
+    [
+      [
+        "ckad-q-0006",
+        "Agent workload controller",
+        "Deployment",
+        "DaemonSet",
+        "CronJob",
+        "The requirement is one continuously maintained Pod per eligible node.",
+        "A DaemonSet maintains Pods on nodes that match its placement requirements."
+      ]
+    ]
+  ],
+  [
+    "Worker readiness incident",
+    "An object store outage should pause new work for a worker while the process remains available to recover. Configure the health behavior to match that requirement.",
+    [
+      [
+        "ckad-q-0029",
+        "Object store health signal",
+        "Liveness probe",
+        "Readiness probe",
+        "Startup probe",
+        "Choose the signal that controls whether the instance receives work.",
+        "Readiness removes an unhealthy worker from service until connectivity returns."
+      ]
+    ]
+  ],
+  [
+    "Safe chart release",
+    "A chart is approved for the first QA install. Pin the version and create the namespace. Separately, review the Kustomize overlay without changing QA.",
+    [
+      [
+        "ckad-q-0019",
+        "Release operation",
+        "helm upgrade",
+        "helm install",
+        "helm rollback",
+        "There is no existing release to update or restore.",
+        "Install creates a new Helm release from the approved chart."
+      ],
+      [
+        "ckad-q-0022",
+        "Kustomize overlay review",
+        "Apply directly to cluster",
+        "Render manifests locally",
+        "Inspect chart name only",
+        "Review the generated resources without changing QA.",
+        "Local rendering prints the transformed manifests without touching the cluster."
+      ]
+    ]
+  ],
+  [
+    "Production overlay rollout",
+    "Test and production share base manifests, but production needs four replicas. Keep the change isolated to the production overlay and confirm its rollout has enough capacity to proceed.",
+    [
+      [
+        "ckad-q-0023",
+        "Production replica setting",
+        "1",
+        "4",
+        "2",
+        "Place the environment-specific replica count in the production overlay.",
+        "A targeted overlay preserves shared resources while setting production to four replicas."
+      ],
+      [
+        "ckad-q-0018",
+        "Maximum unavailable replicas",
+        "0",
+        "1",
+        "100%",
+        "The new Pods cannot schedule during surge, so permit a limited reduction in available replicas.",
+        "Increasing maxUnavailable to one can free capacity for rollout progress while limiting disruption."
+      ]
+    ]
+  ],
+  [
+    "Payments release handoff",
+    "A new payments revision needs a health gate before traffic shifts, and the API process must recover from persistent handler deadlock. Use separate controls for rollout completion and process health, then preserve the existing stable service path during the change.",
+    [
+      [
+        "ckad-q-0016",
+        "Rollout gate",
+        "Start next step immediately",
+        "Wait for rollout status",
+        "Check chart package result only",
+        "Wait on the Deployment condition before advancing the release ticket.",
+        "Rollout status waits for the Deployment to complete or report a progress failure."
+      ],
+      [
+        "ckad-q-0030",
+        "Persistent handler failure action",
+        "Readiness failure only",
+        "Liveness failure after threshold",
+        "Startup probe success",
+        "The handler is deadlocked, so the process needs a restart after sustained failure.",
+        "A failing liveness check restarts the container after its configured threshold."
+      ],
+      [
+        "ckad-q-0013",
+        "Traffic cutover method",
+        "Replace the only production version immediately",
+        "Validate green Pods, then switch the Service selector",
+        "Send requests randomly by replica count",
+        "Keep the current version available until the candidate passes validation.",
+        "Blue-green deployment switches the active Service selector after candidate validation."
+      ],
+      [
+        "ckad-q-0001",
+        "Production image reference",
+        "Movable release tag",
+        "Digest of the staged image",
+        "Latest tag in the registry",
+        "Promote the exact bytes that passed staging.",
+        "A digest identifies the image content that passed staging."
+      ]
+    ]
+  ]
+]

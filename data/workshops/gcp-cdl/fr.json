@@ -1,0 +1,137 @@
+[
+  [
+    "Maintenir la disponibilité du service",
+    "Un portail client doit continuer à fonctionner en cas de perte d’une zone dans sa région. Définissez l’architecture de déploiement en conséquence.",
+    [
+      [
+        "cdl-q-0005",
+        "Emplacement du portail",
+        "Une seule zone",
+        "Instances réparties sur plusieurs zones",
+        "Une seule instance dans une région éloignée",
+        "Quel déploiement résiste à la panne d’une seule zone ?",
+        "Les zones sont des emplacements distincts au sein d’une région. Répartir les instances entre les zones permet donc à l’application de continuer à fonctionner."
+      ]
+    ]
+  ],
+  [
+    "Maîtriser le budget mensuel",
+    "L’équipe Finance veut être avertie tôt d’un dépassement probable et appliquer une politique de manière uniforme à tous les projets de son service.",
+    [
+      [
+        "cdl-q-0039",
+        "Alerte de dépenses",
+        "Alerte uniquement après la fin du mois",
+        "Seuils d’alerte budgétaire pour les dépenses réelles et prévisionnelles",
+        "Envoyer un tableur par e-mail une fois par trimestre",
+        "Comment l’équipe Finance peut-elle recevoir une alerte avant la facture finale ?",
+        "Les budgets peuvent déclencher une alerte lorsque les dépenses réelles ou prévisionnelles franchissent les seuils configurés."
+      ]
+    ]
+  ],
+  [
+    "Analyser le délai de paiement",
+    "Les clients signalent un paiement lent sur plusieurs services. Donnez à l’équipe d’incident un moyen de repérer le segment qui ralentit la requête.",
+    [
+      [
+        "cdl-q-0042",
+        "Analyse de la requête",
+        "Comparer les totaux mensuels de CPU",
+        "Suivre la requête de bout en bout avec Cloud Trace",
+        "Redémarrer tous les services",
+        "Quel outil suit une requête dans toute la chaîne de services ?",
+        "Cloud Trace montre la latence de chaque requête à travers les services."
+      ]
+    ]
+  ],
+  [
+    "Choisir la capacité de calcul adaptée",
+    "Une équipe exploite une petite API de conteneurs avec des périodes creuses et un traitement d’analyse nocturne qui peut être relancé. Faites correspondre chaque charge de travail à son besoin opérationnel.",
+    [
+      [
+        "cdl-q-0026",
+        "Capacité du traitement nocturne",
+        "VM à la demande maintenue en fonctionnement",
+        "Spot VM pour un traitement pouvant être relancé",
+        "Instance dédiée toujours active",
+        "Quelle capacité moins coûteuse convient à un travail qui peut redémarrer ?",
+        "Les Spot VM utilisent la capacité disponible à prix réduit et peuvent être récupérées."
+      ],
+      [
+        "cdl-q-0038",
+        "Portée de la politique du service",
+        "Définir la politique séparément dans chaque projet",
+        "Définir la politique sur le dossier Finance",
+        "Appliquer la politique à un seul utilisateur",
+        "Quel niveau de la hiérarchie transmet la politique à tous les projets enfants ?",
+        "Les projets et ressources situés sous un dossier héritent des politiques de ce dossier."
+      ]
+    ]
+  ],
+  [
+    "Mettre en place des contrôles de données fiables",
+    "Les analystes ont besoin de définitions de métriques partagées et d’une piste d’audit claire pour les changements administratifs.",
+    [
+      [
+        "cdl-q-0069",
+        "Constats de sécurité",
+        "Examiner chaque projet manuellement",
+        "Utiliser les constats de Security Command Center",
+        "Attendre l’audit annuel",
+        "Quel outil aide à détecter et à classer les erreurs de configuration entre les projets ?",
+        "Security Command Center détecte et hiérarchise les risques de sécurité dans l’environnement."
+      ],
+      [
+        "cdl-q-0028",
+        "Environnement d’exécution de l’API",
+        "VM gérée toujours active",
+        "Service Cloud Run",
+        "Cluster autogéré",
+        "Quelle option peut exécuter un conteneur et ramener sa capacité à zéro ?",
+        "Cloud Run exécute des conteneurs sans serveur et peut ramener la capacité à zéro lorsqu’ils sont inactifs."
+      ]
+    ]
+  ],
+  [
+    "Lancer une API partenaire gouvernée",
+    "Une équipe va exposer des prévisions à des partenaires, protéger le backend contre les pics et mesurer la fiabilité par rapport à une cible interne.",
+    [
+      [
+        "cdl-q-0031",
+        "Gestion de l’API partenaire",
+        "Publier un point de terminaison sans contrôle du trafic",
+        "Apigee avec quotas et gestion du trafic",
+        "Partager les identifiants du backend avec les partenaires",
+        "Quel service gère l’accès à l’API et contrôle l’utilisation par les partenaires ?",
+        "Apigee sécurise, publie, surveille et gère l’utilisation des API."
+      ],
+      [
+        "cdl-q-0065",
+        "Contrôle des pics",
+        "Autoriser un nombre illimité d’appels par application",
+        "Appliquer des limites de trafic par application",
+        "Augmenter uniquement le délai d’attente du backend",
+        "Quel contrôle limite les pics d’appels avant qu’ils ne surchargent le backend ?",
+        "Les politiques de gestion du trafic limitent les appels par application et atténuent les pics."
+      ],
+      [
+        "cdl-q-0073",
+        "Cible de fiabilité",
+        "Contrat SLA avec crédits de service",
+        "Cible SLO pour le SLI sur 30 jours",
+        "Capture d’écran quotidienne de la disponibilité",
+        "Quelle mesure représente la cible interne de l’équipe sur une période ?",
+        "Un SLO est la valeur cible d’un SLI sur une période donnée."
+      ],
+      [
+        "cdl-q-0068",
+        "Piste d’audit des administrateurs",
+        "Journal de débogage de l’application uniquement",
+        "Cloud Audit Logs pour l’activité administrative",
+        "Souvenir mensuel du propriétaire",
+        "Où les enquêteurs peuvent-ils vérifier qui a effectué un changement administratif et à quel moment ?",
+        "Les journaux d’audit Admin Activity fournissent des preuves des actions administratives."
+      ]
+    ]
+  ]
+]

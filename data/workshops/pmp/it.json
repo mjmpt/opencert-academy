@@ -1,0 +1,137 @@
+[
+  [
+    "Diritti decisionali sul rilascio",
+    "Il rilascio è in ritardo perché operations e sviluppo pensano entrambi che l'altra parte abbia approvato la finestra. Aggiorna il registro delle responsabilità affinché la prossima finestra abbia un unico referente decisionale e un passaggio di consegne documentato.",
+    [
+      [
+        "pmp-q-0010",
+        "Approvatore della finestra di rilascio",
+        "Operations e sviluppo approvano entrambi",
+        "Indica un unico responsabile dell'approvazione del rilascio e registra il passaggio di consegne",
+        "Lascia l'approvazione alla persona disponibile",
+        "Ricostruisci dove è iniziato il mancato passaggio di consegne, poi assegna il diritto decisionale",
+        "Un diritto decisionale assegnato a una persona precisa risolve la lacuna che ha causato approvazioni in conflitto."
+      ]
+    ]
+  ],
+  [
+    "Sbloccare la coda delle approvazioni",
+    "Un ticket di lancio è in attesa di tre persone, convinte ciascuna che la revisione finale spetti a qualcun altro. Imposta il campo del ruolo per consentire l'approvazione con responsabilità chiare.",
+    [
+      [
+        "pmp-q-0023",
+        "Responsabile della decisione finale sul rilascio",
+        "Product owner, tester e release manager condividono l'approvazione",
+        "Assegna la decisione sul rilascio a un unico responsabile nominato",
+        "Rimuovi il passaggio di approvazione finale",
+        "Distingui il responsabile della decisione dalle persone che forniscono contributi",
+        "Ruoli chiari evitano approvazioni duplicate e individuano un solo responsabile della decisione."
+      ]
+    ]
+  ],
+  [
+    "Riclassificare il ritardo del fornitore",
+    "Il fornitore non ha rispettato la data di consegna concordata e il margine di pianificazione del team si sta riducendo. Aggiorna il campo di monitoraggio affinché il team gestisca l'impatto attuale e assegni un responsabile della risposta.",
+    [
+      [
+        "pmp-q-0188",
+        "Stato della consegna del fornitore",
+        "Rischio futuro: la consegna potrebbe essere in ritardo",
+        "Problema attivo: la consegna è in ritardo e incide sulla pianificazione",
+        "Chiudi il rischio perché il fornitore ha fornito una nuova stima",
+        "Decidi se l'evento si è già verificato",
+        "Una data mancata è un problema attuale, quindi il team può affrontarne l'impatto effettivo."
+      ]
+    ]
+  ],
+  [
+    "Riorganizzare la revisione dei rischi",
+    "Un progetto ha un elenco di rischi in crescita, ma i team ne parlano solo quando emerge un problema. Imposta i due controlli affinché i responsabili riesaminino regolarmente l'esposizione e mantengano aggiornate le risposte.",
+    [
+      [
+        "pmp-q-0193",
+        "Frequenza di revisione dei rischi",
+        "Discuti i rischi solo dopo un incidente",
+        "Imposta una frequenza ricorrente di revisione nell'approccio alla gestione dei rischi",
+        "Rivedi il registro una sola volta all'avvio del progetto",
+        "Scegli una cadenza ripetibile che prosegua durante la realizzazione",
+        "Una cadenza definita evita che la revisione dei rischi dipenda dalla memoria o dagli incidenti."
+      ],
+      [
+        "pmp-q-0197",
+        "Manutenzione del registro",
+        "Mantieni invariato il registro iniziale",
+        "Aggiorna rischi, segnali, responsabili e risposte al variare delle condizioni",
+        "Sostituisci il registro con un elenco di incidenti conclusi",
+        "Fai sì che il registro rifletta l'esposizione attuale, non solo il piano iniziale",
+        "Un registro aggiornato supporta monitoraggio e controllo mentre il progetto cambia."
+      ]
+    ]
+  ],
+  [
+    "Finanziare la risposta più efficace",
+    "Due minacce competono per fondi limitati destinati alle risposte. Il team sta dando priorità a quella più probabile senza confrontare l'esposizione. Registra il calcolo e imposta il criterio per scegliere l'ordine delle risposte.",
+    [
+      [
+        "pmp-q-0195",
+        "Valore monetario atteso della minaccia A",
+        "0.3 x $200,000 = $45,000",
+        "0.3 x $200,000 = $60,000",
+        "0.3 x $200,000 = $200,000",
+        "Moltiplica la probabilità per l'impatto di ciascuna minaccia",
+        "Il valore monetario atteso confronta probabilità e impatto, assegnando alla minaccia A un valore di $60,000."
+      ],
+      [
+        "pmp-q-0194",
+        "Criterio di priorità delle risposte",
+        "Finanzia la minaccia con la probabilità più alta",
+        "Dai priorità all'esposizione analizzata, includendo probabilità e impatto",
+        "Dividi i fondi in parti uguali tra tutte le minacce elencate",
+        "Usa l'analisi dell'esposizione per confrontare le minacce",
+        "Dare priorità all'esposizione analizzata indirizza gli sforzi di risposta verso il rischio maggiore."
+      ]
+    ]
+  ],
+  [
+    "Adattare l'introduzione nei reparti",
+    "L'introduzione di un sistema ospedaliero cambierà l'inserimento dei dati nel turno notturno, e una nuova norma incide sui risultati previsti per il prossimo trimestre. Imposta quattro controlli di progetto affinché il piano di modifica consideri le persone e gli obblighi attuali prima di procedere.",
+    [
+      [
+        "pmp-q-0207",
+        "Contributo sulla preparazione del reparto",
+        "Pianifica la formazione senza valutare la cultura o il carico di lavoro del reparto",
+        "Valuta la cultura del reparto e l'impatto sul flusso di lavoro",
+        "Presumi che lo stesso piano di preparazione vada bene per ogni reparto",
+        "Inizia a capire in che modo la modifica incide sulle persone che svolgono il lavoro",
+        "La valutazione della cultura e dell'impatto individua le azioni di supporto da includere nel piano di introduzione."
+      ],
+      [
+        "pmp-q-0208",
+        "Azione per l'impatto sul turno notturno",
+        "Registra il lavoro aggiuntivo di inserimento dati senza intervenire",
+        "Aggiungi una risposta pianificata al carico di lavoro valutato del turno notturno",
+        "Assegna l'inserimento dati del turno notturno a un team senza responsabile",
+        "Trasforma il risultato della valutazione dell'impatto in un'azione pianificata specifica",
+        "La valutazione dell'impatto deve portare ad azioni che affrontino il carico individuato."
+      ],
+      [
+        "pmp-q-0213",
+        "Revisione delle modifiche normative",
+        "Mantieni il backlog così com'è fino al completamento del lavoro corrente",
+        "Esamina la modifica e dai priorità al suo effetto sul backlog",
+        "Adotta ogni modifica annunciata senza valutarne l'impatto sul progetto",
+        "Valuta cosa è cambiato e assegna una priorità all'effetto sul lavoro pianificato",
+        "Esaminare le modifiche esterne e dare priorità al loro impatto sul backlog mantiene il progetto pertinente."
+      ],
+      [
+        "pmp-q-0030",
+        "Piano di aggiornamento degli stakeholder",
+        "Invia a ogni gruppo gli stessi aggiornamenti con la stessa cadenza",
+        "Adatta canale e tempistiche alle esigenze analizzate di ciascun gruppo",
+        "Invia aggiornamenti solo al gruppo con maggiore potere",
+        "Usa l'analisi degli stakeholder per scegliere l'approccio alla comunicazione",
+        "Una comunicazione su misura allinea contenuti e tempistiche alle esigenze degli stakeholder."
+      ]
+    ]
+  ]
+]

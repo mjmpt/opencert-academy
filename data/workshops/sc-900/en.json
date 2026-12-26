@@ -1,0 +1,137 @@
+[
+  [
+    "Passwordless pilot reset",
+    "A staff pilot starts Monday after several users report repeated sign-in prompts. Restore the agreed passwordless and access behavior before the next shift.",
+    [
+      [
+        "sc900-q-0009",
+        "Employee sign-in method",
+        "Password plus SMS code",
+        "Passkey",
+        "Shared password in a team vault",
+        "Choose a method that removes passwords and resists phishing.",
+        "A passkey provides passwordless, phishing-resistant sign-in."
+      ]
+    ]
+  ],
+  [
+    "Web app secret exposure",
+    "A release review found an application credential in its deployment settings. Keep the app connected to its secret store without leaving credentials in the release configuration.",
+    [
+      [
+        "sc900-q-0007",
+        "App authentication to Key Vault",
+        "Connection string credential",
+        "Managed identity",
+        "Shared administrator password",
+        "Use the workload identity provided for the Azure resource.",
+        "A managed identity obtains tokens without storing a secret in the app."
+      ]
+    ]
+  ],
+  [
+    "Unreviewed access policy",
+    "A new access rule is scheduled for a busy morning. The security lead needs to inspect its effect on real sign-ins before users are affected.",
+    [
+      [
+        "sc900-q-0013",
+        "Conditional Access policy state",
+        "On",
+        "Report-only",
+        "Off",
+        "Pick the mode that records evaluation results without applying the grant controls.",
+        "Report-only evaluates the policy and logs results without enforcing it."
+      ]
+    ]
+  ],
+  [
+    "Privileged role cleanup",
+    "An audit found that administrators keep standing Global Administrator access. Change the activation process so each person requests only the access needed for an approved task.",
+    [
+      [
+        "sc900-q-0015",
+        "Global Administrator activation",
+        "Permanent active assignment",
+        "Approval-based, time-limited activation",
+        "Permanent eligible assignment with no activation controls",
+        "Make elevation temporary and subject to approval.",
+        "PIM supports just-in-time activation with approval and a time limit."
+      ],
+      [
+        "sc900-q-0016",
+        "Project group membership review",
+        "Keep all members indefinitely",
+        "Run a recurring access review",
+        "Remove every member immediately",
+        "Have an owner recertify who still needs membership.",
+        "Access reviews let reviewers confirm memberships and remove denied or unreviewed access."
+      ]
+    ]
+  ],
+  [
+    "Protect the public web tier",
+    "A web service is receiving exploit attempts and administrators still connect directly to virtual machines over public addresses. Apply the documented protections before the next change window.",
+    [
+      [
+        "sc900-q-0018",
+        "HTTP exploit inspection",
+        "Allow requests without inspection",
+        "Web Application Firewall",
+        "Network security group only",
+        "Choose the control that inspects web requests for common exploits.",
+        "A WAF inspects HTTP traffic and can block common attacks such as SQL injection."
+      ],
+      [
+        "sc900-q-0019",
+        "Administrator VM access path",
+        "RDP to each public VM address",
+        "Azure Bastion",
+        "Open SSH and RDP to the internet",
+        "Provide portal-based remote access without public VM addresses.",
+        "Azure Bastion provides RDP and SSH access without exposing the VMs publicly."
+      ]
+    ]
+  ],
+  [
+    "Sensitive file response",
+    "A departing employee may have copied sensitive files, and a legal hold has arrived for project messages. Coordinate the investigation and preserve required evidence.",
+    [
+      [
+        "sc900-q-0026",
+        "High-severity alert response",
+        "Send an email for every alert",
+        "Run a response playbook on selected alerts",
+        "Disable every account on any alert",
+        "Choose an automated response workflow for matching alerts.",
+        "Security orchestration and response can run playbooks when alerts occur."
+      ],
+      [
+        "sc900-q-0043",
+        "Project message preservation",
+        "Search and export without preserving content",
+        "Create an eDiscovery hold",
+        "Delete matching messages after export",
+        "Preserve the relevant content before collecting it.",
+        "An eDiscovery hold preserves content while searches collect material for review and export."
+      ],
+      [
+        "sc900-q-0039",
+        "Sensitive email handling",
+        "Allow delivery with no notice",
+        "DLP policy blocks or warns on detected data",
+        "Forward the message to a personal mailbox",
+        "Apply a policy response when the sensitive data is detected.",
+        "DLP can block, warn, or allow an override with justification."
+      ],
+      [
+        "sc900-q-0044",
+        "SharePoint access investigation",
+        "Rely on staff recollection",
+        "Review unified audit records",
+        "Disable all audit collection",
+        "Check recorded user and administrator activity for the time period.",
+        "The audit log records activities such as file access and downloads."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "Check the unfamiliar import",
+    "A pull request adds a helper package that the build cannot resolve. Identify a safe review step before merging the change.",
+    [
+      [
+        "ghc-q-0001",
+        "Dependency check",
+        "Accept the import because the code looks valid",
+        "Verify the package and API in the configured registry",
+        "Disable dependency checks",
+        "Check whether the package exists before trusting the suggestion.",
+        "Generated code can name packages or methods that do not exist."
+      ]
+    ]
+  ],
+  [
+    "Restore human approval",
+    "A pull request has a Copilot code review comment, but the protected branch still requires approval. Meet the branch rule with the required human decision.",
+    [
+      [
+        "ghc-q-0006",
+        "Required review",
+        "Count the Copilot comment review as approval",
+        "Request an eligible human approval",
+        "Remove the branch review requirement",
+        "Check what review state the automated review submits.",
+        "Copilot code review submits a Comment review by default, which does not satisfy required approvals."
+      ]
+    ]
+  ],
+  [
+    "Validate generated tests",
+    "Copilot proposes a tax calculation and matching unit tests. QA found a bracket boundary error even though the generated tests pass. Establish what the tests should assert.",
+    [
+      [
+        "ghc-q-0007",
+        "Tax boundary assertions",
+        "Keep generated assertions without review",
+        "Check assertions against approved tax requirements",
+        "Increase test count without checking expected values",
+        "Verify expected outcomes independently of the generated implementation.",
+        "Tests generated from the same ambiguous specification can preserve the same mistake."
+      ]
+    ]
+  ],
+  [
+    "Protect a codebase change",
+    "A developer wants Copilot to plan an implementation across the repository, then make changes only after review. Keep exploration read only and require normal merge controls.",
+    [
+      [
+        "ghc-q-0010",
+        "Planning mode",
+        "Agent mode with automatic edits",
+        "Plan mode",
+        "Inline completion",
+        "Use the mode that inspects and proposes without modifying files.",
+        "Plan mode provides a structured plan without editing until approved."
+      ],
+      [
+        "ghc-q-0008",
+        "Merge approval",
+        "Allow direct merge without a human review",
+        "Require human review through branch rules",
+        "Treat custom instructions as approval",
+        "Keep the existing human review gate on the pull request.",
+        "Branch rulesets enforce human review even when AI helped create the change."
+      ]
+    ]
+  ],
+  [
+    "Make the CLI run controlled",
+    "A CI job summarizes commits and must finish without waiting for a developer. Keep output clean and restrict available tools to the task.",
+    [
+      [
+        "ghc-q-0016",
+        "Prompt execution",
+        "Interactive session",
+        "Use -p with -s and --no-ask-user",
+        "Pipe input while also passing -p",
+        "Select noninteractive execution and suppress session metadata.",
+        "Programmatic runs can avoid prompts and banner output with the documented flags."
+      ],
+      [
+        "ghc-q-0018",
+        "Tool access",
+        "Allow every tool",
+        "Grant only the needed tool with --allow-tool",
+        "Allow unrestricted shell access",
+        "Limit the run to the capability the summary needs.",
+        "Narrow tool grants reduce the actions available to automation."
+      ]
+    ]
+  ],
+  [
+    "Modernize behind a verified path",
+    "A team is replacing a legacy service while feature work continues on main. Keep each migration reviewable, preserve behavior, and use independent validation before release.",
+    [
+      [
+        "ghc-q-0046",
+        "Migration plan",
+        "Replace the whole application in one untracked branch",
+        "Track incremental work in REWRITE_PLAN.md",
+        "Redesign every interface before translation",
+        "Break the work into pieces that can be reviewed and released.",
+        "An incremental plan lets feature work continue while migration proceeds."
+      ],
+      [
+        "ghc-q-0048",
+        "Behavior contract",
+        "Translate only the happy path",
+        "Preserve validation, behavior, and outputs",
+        "Change outputs to match the new language style",
+        "Write down the compatibility requirements before translating.",
+        "Matching behavior and defensive checks makes the translation safer."
+      ],
+      [
+        "ghc-q-0005",
+        "Deterministic checks",
+        "Ask the same chat to certify its own code",
+        "Compile, run tests, and run static and dependency analysis",
+        "Merge after a plausible explanation",
+        "Start with repeatable checks that do not rely on the generation conversation.",
+        "Functional checks and dedicated analysis tools provide deterministic validation."
+      ],
+      [
+        "ghc-q-0002",
+        "Pull request control",
+        "Merge without human review",
+        "Require human review through branch rules",
+        "Treat custom instructions as an approval",
+        "Keep a person accountable for the change that ships.",
+        "Branch rules enforce human review and retain accountability."
+      ]
+    ]
+  ]
+]

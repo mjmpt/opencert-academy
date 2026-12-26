@@ -1,0 +1,137 @@
+[
+  [
+    "Scale the holiday portal",
+    "December traffic overwhelms fixed servers, while the same capacity sits idle for most of the year. Set the web tier to scale with demand.",
+    [
+      [
+        "sap-q-0001",
+        "Web tier capacity",
+        "Fixed servers sized for peak",
+        "Stateless tier behind load balancer with elastic capacity",
+        "Single oversized server",
+        "What can grow for the peak and contract after it?",
+        "Elastic stateless tiers scale for peaks and contract afterward."
+      ]
+    ]
+  ],
+  [
+    "Restore regional service",
+    "The portal must survive a zone outage and meet a tested recovery target in a second region without permanently duplicating production.",
+    [
+      [
+        "sap-q-0003",
+        "Zone resilience",
+        "Single zone deployment",
+        "Multi AZ placement",
+        "Manual rebuild in the failed zone",
+        "Which design handles a zone failure without manual rebuild?",
+        "Multi AZ placement handles a zone failure; tested templates and backups support timed regional rebuild."
+      ]
+    ]
+  ],
+  [
+    "Find the missing alarms",
+    "An outage review found no alert, a risky manual change, and no learning review. Assign the operating model to close these gaps.",
+    [
+      [
+        "sap-q-0002",
+        "Incident improvement owner",
+        "Cost Optimization",
+        "Operational Excellence",
+        "Sustainability",
+        "Which pillar owns monitoring, reversible changes, and learning from incidents?",
+        "Operational Excellence covers monitoring, small reversible changes, and learning from operational events."
+      ]
+    ]
+  ],
+  [
+    "Test payment recovery",
+    "Nightly restores take nine hours. Payment processing must recover in four hours with at most fifteen minutes of data loss. Plan the standby and prove it meets both limits.",
+    [
+      [
+        "sap-q-0086",
+        "Recovery strategy",
+        "Keep the nightly backup only",
+        "Maintain a warm standby with replicated data",
+        "Take weekly snapshots instead",
+        "Compare the backup interval to the acceptable loss.",
+        "A nightly backup alone leaves a gap longer than the permitted fifteen minutes."
+      ],
+      [
+        "sap-q-0087",
+        "Recovery runbook",
+        "Estimate recovery from a diagram",
+        "Measure replication lag and time a promotion test",
+        "Check only that snapshots exist",
+        "Test both recovery objectives.",
+        "Measured lag and a timed failover give evidence for both limits."
+      ]
+    ]
+  ],
+  [
+    "Protect invoice processing",
+    "An application extracts fields from scanned invoices. Only the application tier may reach its database. Send uncertain results to an accountant.",
+    [
+      [
+        "sap-q-0028",
+        "Database inbound rule",
+        "Accept any VPC source",
+        "Allow the application security group on the database port",
+        "Allow the whole internet on the database port",
+        "Limit the source to the intended tier.",
+        "Referencing the application security group limits database connections to the intended tier."
+      ],
+      [
+        "sap-q-0006",
+        "Invoice extraction",
+        "Manual entry for every invoice",
+        "Extract key fields and route low confidence items for review",
+        "Accept every extracted field without review",
+        "How can the team reduce typing and catch uncertain values?",
+        "Document extraction returns structured fields, and confidence based review flags uncertain values."
+      ]
+    ]
+  ],
+  [
+    "Modernize order intake",
+    "A change must remove duplicate order processing, keep web instances replaceable, and expose service health during a staged rollout.",
+    [
+      [
+        "sap-q-0004",
+        "Order intake",
+        "Direct polling with no deduplication",
+        "Queue with idempotent consumer and dead letter queue",
+        "Single synchronous chain with shared retry",
+        "What design handles redelivery and isolates repeated failures?",
+        "A queue decouples intake, idempotency makes redelivery safe, and a dead letter queue isolates repeated failures."
+      ],
+      [
+        "sap-q-0005",
+        "Session and upload storage",
+        "Instance local disks",
+        "Shared session store and object storage",
+        "One permanent web server disk",
+        "What lets any healthy instance serve a returning user?",
+        "Shared session data and object storage let instances remain stateless and replaceable."
+      ],
+      [
+        "sap-q-0108",
+        "Service visibility",
+        "Host CPU chart only",
+        "Distributed request tracing",
+        "Weekly aggregate traffic count",
+        "How can the team locate the service adding request delay?",
+        "Distributed tracing shows latency across services for each request."
+      ],
+      [
+        "sap-q-0092",
+        "Change method",
+        "Large irreversible release",
+        "Small reversible changes",
+        "Manual edits with no review",
+        "Which operating practice limits change impact and supports learning?",
+        "Small reversible changes reduce operational risk and support improvement."
+      ]
+    ]
+  ]
+]

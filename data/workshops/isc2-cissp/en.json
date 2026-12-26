@@ -1,0 +1,137 @@
+[
+  [
+    "Set the continuity recovery target",
+    "Order processing becomes unacceptable after eight hours offline. Set a recovery target that leaves time for validation.",
+    [
+      [
+        "cissp-q-0014",
+        "Order processing RTO",
+        "8 hours",
+        "6 hours",
+        "12 hours",
+        "The recovery target must finish before the maximum tolerable downtime.",
+        "An RTO shorter than the eight hour MTD leaves time before severe impact."
+      ]
+    ]
+  ],
+  [
+    "Approve payroll access",
+    "Finance requests payroll access for a new analyst. Keep the business owner accountable for approval.",
+    [
+      [
+        "cissp-q-0030",
+        "Payroll access approval",
+        "IT administrator approves alone",
+        "Payroll data owner approves",
+        "Analyst self-approves",
+        "Identify the role accountable for the information.",
+        "The information owner approves access and IT implements it."
+      ]
+    ]
+  ],
+  [
+    "Respond to an unsupported controller",
+    "A plant controller cannot be replaced for 18 months. Reduce exposure and document the remaining risk.",
+    [
+      [
+        "cissp-q-0033",
+        "Controller network placement",
+        "Flat corporate network",
+        "Isolated segment with compensating controls",
+        "Direct internet access for vendor updates",
+        "Limit reachable systems while the replacement is planned.",
+        "Isolation and compensating controls reduce exposure of unsupported systems."
+      ]
+    ]
+  ],
+  [
+    "Release a new payment service",
+    "Assessment found moderate issues in a new payment system. Route the residual risk to the accountable decision maker.",
+    [
+      [
+        "cissp-q-0042",
+        "Authorization decision",
+        "Development lead accepts risk",
+        "Authorizing official accepts residual risk",
+        "Vendor grants production approval",
+        "The decision must come from the role authorized to accept organizational risk.",
+        "The authorizing official accepts residual risk and grants authorization to operate."
+      ],
+      [
+        "cissp-q-0037",
+        "Payment authorization outage behavior",
+        "Allow transactions when authorization is unavailable",
+        "Deny transactions when authorization is unavailable",
+        "Retry using a shared administrator account",
+        "Fail in the direction that protects the asset.",
+        "Failing closed prevents unapproved payment access during an outage."
+      ]
+    ]
+  ],
+  [
+    "Protect partner contract files",
+    "A team shares sensitive contracts with a partner. Keep restrictions attached after delivery and ensure laptops start from an approved state.",
+    [
+      [
+        "cissp-q-0036",
+        "Partner file usage controls",
+        "No restrictions after download",
+        "Block printing and expire access after 30 days",
+        "Allow forwarding without limits",
+        "Keep usage rules with the document outside your environment.",
+        "DRM can keep usage rights attached wherever a file goes."
+      ],
+      [
+        "cissp-q-0029",
+        "New laptop enrollment state",
+        "Default reseller setup",
+        "Secure baseline and management enrollment",
+        "Local admin account shared by the team",
+        "Establish control before the device handles company data.",
+        "Assets should enter service from a secure baseline and be enrolled."
+      ]
+    ]
+  ],
+  [
+    "Retire the old order platform",
+    "A replacement order platform passed technical checks. Confirm business fit, then retire the old system without leaving data or access behind.",
+    [
+      [
+        "cissp-q-0056",
+        "Business acceptance gate",
+        "Skip user acceptance after specification tests",
+        "Have users validate business needs",
+        "Repeat specification testing only",
+        "Technical conformance does not establish that the system meets business needs.",
+        "Validation checks that the system is the right one for users."
+      ],
+      [
+        "cissp-q-0055",
+        "Retirement checklist",
+        "Power off hardware only",
+        "Address data, access, and media",
+        "Keep old accounts active for reference",
+        "Treat retirement as a security lifecycle step.",
+        "Secure retirement covers data, access, and media."
+      ],
+      [
+        "cissp-q-0038",
+        "Replacement access model",
+        "Trust requests from office networks",
+        "Authenticate and authorize each request",
+        "Trust any device on the VPN",
+        "Network location alone should not establish trust.",
+        "Zero trust evaluates each request regardless of location."
+      ],
+      [
+        "cissp-q-0013",
+        "Continuity planning starting point",
+        "Buy recovery hardware first",
+        "Conduct a business impact analysis",
+        "Copy the old system design unchanged",
+        "Start by finding critical functions and their time limits.",
+        "The BIA drives later continuity choices."
+      ]
+    ]
+  ]
+]

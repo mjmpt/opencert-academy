@@ -1,0 +1,899 @@
+{
+  "routes": {
+    "cloud-admin": [
+      [
+        "az-900",
+        "clf-c02",
+        "gcp-cdl"
+      ],
+      [
+        "az-104",
+        "soa-c03",
+        "gcp-ace"
+      ],
+      [
+        "az-700",
+        "google-cloud-network-engineer",
+        "aws-security-specialty"
+      ]
+    ],
+    "cloud-architect": [
+      [
+        "az-900",
+        "clf-c02",
+        "gcp-cdl"
+      ],
+      [
+        "az-104",
+        "saa-c03",
+        "gcp-ace"
+      ],
+      [
+        "az-305",
+        "sap-c03",
+        "gcp-pca"
+      ],
+      [
+        "isc2-ccsp",
+        "sc-100"
+      ]
+    ],
+    "network-admin": [
+      [
+        "ccst-net",
+        "hpe3-u01",
+        "netplus"
+      ],
+      [
+        "ccna-v2",
+        "jncia-junos",
+        "hpe6-a85",
+        "hpe6-a86"
+      ],
+      [
+        "jncis-ent",
+        "jncia-mistai",
+        "encor"
+      ]
+    ],
+    "network-engineer": [
+      [
+        "netplus",
+        "ccna-v2",
+        "jncia-junos"
+      ],
+      [
+        "encor",
+        "jncis-ent",
+        "hpe6-a86"
+      ],
+      [
+        "ccna-auto",
+        "jncia-devops",
+        "juniper-jncis-sec"
+      ],
+      [
+        "google-cloud-network-engineer",
+        "az-700",
+        "cilium-cca"
+      ]
+    ],
+    "security-analyst": [
+      [
+        "isc2-cc",
+        "sc-900",
+        "secplus-v8"
+      ],
+      [
+        "cbrops",
+        "sc-200",
+        "cysa"
+      ],
+      [
+        "isc2-sscp",
+        "pentestplus",
+        "securityx"
+      ]
+    ],
+    "security-engineer": [
+      [
+        "isc2-cc",
+        "sc-900",
+        "secplus-v8"
+      ],
+      [
+        "sc-300",
+        "vault-associate",
+        "isc2-sscp"
+      ],
+      [
+        "sc-500",
+        "gcp-pcse",
+        "aws-security-specialty",
+        "cks"
+      ],
+      [
+        "vault-advanced",
+        "securityx",
+        "isc2-ccsp"
+      ]
+    ],
+    "security-architect": [
+      [
+        "sc-900",
+        "isc2-cc"
+      ],
+      [
+        "sc-300",
+        "sc-500"
+      ],
+      [
+        "isc2-ccsp",
+        "isc2-cissp",
+        "isc2-cgrc"
+      ],
+      [
+        "sc-100",
+        "securityx"
+      ]
+    ],
+    "linux-admin": [
+      [
+        "aplus",
+        "netplus"
+      ],
+      [
+        "linuxplus",
+        "lfcs",
+        "rhcsa"
+      ],
+      [
+        "pcep",
+        "lpi-devops-200"
+      ],
+      [
+        "terraform-004",
+        "cka"
+      ]
+    ],
+    "systems-admin": [
+      [
+        "aplus",
+        "az-900"
+      ],
+      [
+        "linuxplus",
+        "rhcsa",
+        "az-802"
+      ],
+      [
+        "az-104",
+        "snow-csa",
+        "ab-900"
+      ],
+      [
+        "vmware-vvf-admin",
+        "nutanix-nca"
+      ]
+    ],
+    "virtualization": [
+      [
+        "aplus",
+        "az-900"
+      ],
+      [
+        "vmware-vvf-admin",
+        "nutanix-nca"
+      ],
+      [
+        "nutanix-ncp-mci",
+        "nutanix-ncp-us",
+        "vmware-vcf-admin"
+      ],
+      [
+        "vmware-vcf-architect"
+      ]
+    ],
+    "devops": [
+      [
+        "github-foundations",
+        "linuxplus"
+      ],
+      [
+        "github-actions",
+        "terraform-004",
+        "lpi-devops-200"
+      ],
+      [
+        "gitops-cgoa",
+        "cka",
+        "cncf-otca",
+        "pca-prom"
+      ],
+      [
+        "aws-devops-pro",
+        "google-cloud-devops-pro",
+        "terraform-advanced"
+      ]
+    ],
+    "platform": [
+      [
+        "kcna",
+        "kubernetes-kcsa"
+      ],
+      [
+        "cnpa",
+        "cba",
+        "ckad",
+        "cka"
+      ],
+      [
+        "kca",
+        "istio-ica",
+        "cilium-cca",
+        "gitops-cgoa"
+      ],
+      [
+        "cnpe",
+        "cks"
+      ]
+    ],
+    "developer": [
+      [
+        "pcep",
+        "jse",
+        "cpe",
+        "oracle-1z0-811",
+        "lpi-web"
+      ],
+      [
+        "pcap",
+        "jsa",
+        "cpa",
+        "oracle-1z0-831",
+        "python-pcet"
+      ],
+      [
+        "python-pcpp1",
+        "github-copilot",
+        "github-actions",
+        "redis-associate"
+      ],
+      [
+        "dva-c03",
+        "gcp-pcd",
+        "ai-200"
+      ]
+    ],
+    "data-analyst": [
+      [
+        "dp-900",
+        "google-data-practitioner"
+      ],
+      [
+        "pl-900",
+        "pl-300"
+      ],
+      [
+        "dp-700",
+        "databricks-data-engineer-associate"
+      ]
+    ],
+    "data-engineer": [
+      [
+        "dp-900",
+        "google-data-practitioner"
+      ],
+      [
+        "databricks-data-engineer-associate",
+        "aws-data-engineer",
+        "dp-700"
+      ],
+      [
+        "gcp-pde",
+        "gcp-pcdb",
+        "databricks-machine-learning-professional"
+      ]
+    ],
+    "ai-engineer": [
+      [
+        "ai-901",
+        "aif-c01",
+        "gcp-gail",
+        "nca-genl"
+      ],
+      [
+        "ai-103",
+        "nca-aiio",
+        "dbx-genai"
+      ],
+      [
+        "ai-300",
+        "gcp-pmle",
+        "aip-c01",
+        "databricks-machine-learning-professional"
+      ],
+      [
+        "secaiplus"
+      ]
+    ],
+    "service-manager": [
+      [
+        "itil5f"
+      ],
+      [
+        "ab-900",
+        "snow-csa",
+        "sf-admin",
+        "cts4fi"
+      ],
+      [
+        "github-admin",
+        "isc2-cgrc",
+        "pmp"
+      ]
+    ],
+    "project-manager": [
+      [
+        "psm-i",
+        "itil5f"
+      ],
+      [
+        "pl-900",
+        "github-foundations"
+      ],
+      [
+        "pmp"
+      ]
+    ]
+  },
+  "skills": {
+    "ab-900": [
+      "service",
+      "identity",
+      "governance"
+    ],
+    "ai-103": [
+      "ai",
+      "software",
+      "cloud"
+    ],
+    "ai-200": [
+      "ai",
+      "software",
+      "cloud"
+    ],
+    "ai-300": [
+      "ai",
+      "delivery",
+      "monitoring"
+    ],
+    "ai-901": [
+      "ai",
+      "data"
+    ],
+    "aif-c01": [
+      "ai",
+      "data"
+    ],
+    "aip-c01": [
+      "ai",
+      "data"
+    ],
+    "aplus": [
+      "operations",
+      "network",
+      "windows"
+    ],
+    "aws-data-engineer": [
+      "cloud",
+      "data",
+      "storage"
+    ],
+    "aws-devops-pro": [
+      "cloud",
+      "delivery",
+      "automation",
+      "monitoring"
+    ],
+    "aws-security-specialty": [
+      "cloud",
+      "architecture",
+      "operations",
+      "security"
+    ],
+    "az-104": [
+      "cloud",
+      "operations",
+      "monitoring"
+    ],
+    "az-305": [
+      "cloud",
+      "architecture",
+      "security"
+    ],
+    "az-700": [
+      "cloud",
+      "architecture",
+      "operations",
+      "network"
+    ],
+    "az-802": [
+      "cloud",
+      "architecture",
+      "operations",
+      "windows"
+    ],
+    "az-900": [
+      "cloud",
+      "architecture",
+      "operations"
+    ],
+    "cba": [
+      "software",
+      "delivery",
+      "service"
+    ],
+    "cbrops": [
+      "security",
+      "monitoring",
+      "network"
+    ],
+    "ccna-auto": [
+      "network",
+      "automation"
+    ],
+    "ccna-v2": [
+      "network",
+      "operations"
+    ],
+    "ccst-net": [
+      "network",
+      "operations"
+    ],
+    "cilium-cca": [
+      "network",
+      "containers",
+      "security"
+    ],
+    "cka": [
+      "containers",
+      "automation"
+    ],
+    "ckad": [
+      "containers",
+      "delivery"
+    ],
+    "cks": [
+      "security",
+      "identity"
+    ],
+    "clf-c02": [
+      "cloud",
+      "architecture",
+      "operations"
+    ],
+    "cncf-otca": [
+      "monitoring",
+      "operations"
+    ],
+    "cnpa": [
+      "containers",
+      "delivery"
+    ],
+    "cnpe": [
+      "containers",
+      "delivery"
+    ],
+    "cpa": [
+      "software",
+      "testing"
+    ],
+    "cpe": [
+      "software",
+      "testing"
+    ],
+    "cts4fi": [
+      "service",
+      "operations"
+    ],
+    "cysa": [
+      "security",
+      "monitoring",
+      "network"
+    ],
+    "databricks-data-engineer-associate": [
+      "data",
+      "automation"
+    ],
+    "databricks-machine-learning-professional": [
+      "ai",
+      "data"
+    ],
+    "dbx-genai": [
+      "ai",
+      "data"
+    ],
+    "dp-700": [
+      "data",
+      "automation"
+    ],
+    "dp-900": [
+      "data",
+      "storage"
+    ],
+    "dva-c03": [
+      "cloud",
+      "software",
+      "delivery"
+    ],
+    "encor": [
+      "network",
+      "operations"
+    ],
+    "gcp-ace": [
+      "cloud",
+      "operations",
+      "monitoring"
+    ],
+    "gcp-cdl": [
+      "cloud",
+      "architecture",
+      "operations"
+    ],
+    "gcp-gail": [
+      "ai",
+      "data"
+    ],
+    "gcp-pca": [
+      "cloud",
+      "architecture",
+      "security"
+    ],
+    "gcp-pcd": [
+      "cloud",
+      "software",
+      "delivery"
+    ],
+    "gcp-pcdb": [
+      "cloud",
+      "data",
+      "storage"
+    ],
+    "gcp-pcse": [
+      "security",
+      "identity",
+      "cloud"
+    ],
+    "gcp-pde": [
+      "cloud",
+      "data",
+      "storage"
+    ],
+    "gcp-pmle": [
+      "cloud",
+      "architecture",
+      "operations",
+      "ai"
+    ],
+    "github-actions": [
+      "delivery",
+      "automation",
+      "software"
+    ],
+    "github-admin": [
+      "governance",
+      "identity",
+      "software"
+    ],
+    "github-copilot": [
+      "software",
+      "delivery"
+    ],
+    "github-foundations": [
+      "software",
+      "delivery"
+    ],
+    "gitops-cgoa": [
+      "containers",
+      "delivery"
+    ],
+    "google-cloud-devops-pro": [
+      "cloud",
+      "delivery",
+      "automation",
+      "monitoring"
+    ],
+    "google-cloud-network-engineer": [
+      "network",
+      "operations"
+    ],
+    "google-data-practitioner": [
+      "data",
+      "storage"
+    ],
+    "hpe3-u01": [
+      "network",
+      "operations"
+    ],
+    "hpe6-a85": [
+      "network",
+      "operations"
+    ],
+    "hpe6-a86": [
+      "network",
+      "operations"
+    ],
+    "isc2-cc": [
+      "security",
+      "governance"
+    ],
+    "isc2-ccsp": [
+      "security",
+      "governance",
+      "cloud"
+    ],
+    "isc2-cgrc": [
+      "security",
+      "governance"
+    ],
+    "isc2-cissp": [
+      "security",
+      "governance"
+    ],
+    "isc2-sscp": [
+      "security",
+      "identity"
+    ],
+    "istio-ica": [
+      "network",
+      "containers",
+      "security"
+    ],
+    "itil5f": [
+      "service",
+      "leadership"
+    ],
+    "jncia-devops": [
+      "network",
+      "automation"
+    ],
+    "jncia-junos": [
+      "network",
+      "operations"
+    ],
+    "jncia-mistai": [
+      "network",
+      "operations"
+    ],
+    "jncis-ent": [
+      "network",
+      "operations"
+    ],
+    "jsa": [
+      "software",
+      "testing"
+    ],
+    "jse": [
+      "software",
+      "testing"
+    ],
+    "juniper-jncis-sec": [
+      "network",
+      "security",
+      "identity"
+    ],
+    "kca": [
+      "security",
+      "identity",
+      "containers",
+      "automation"
+    ],
+    "kcna": [
+      "containers",
+      "automation"
+    ],
+    "kubernetes-kcsa": [
+      "security",
+      "identity",
+      "containers",
+      "automation"
+    ],
+    "lfcs": [
+      "linux",
+      "operations"
+    ],
+    "linuxplus": [
+      "linux",
+      "operations"
+    ],
+    "lpi-devops-200": [
+      "delivery",
+      "automation",
+      "software"
+    ],
+    "lpi-web": [
+      "software",
+      "testing"
+    ],
+    "nca-aiio": [
+      "ai",
+      "operations",
+      "monitoring"
+    ],
+    "nca-genl": [
+      "ai",
+      "data"
+    ],
+    "netplus": [
+      "network",
+      "operations"
+    ],
+    "nutanix-nca": [
+      "virtualization",
+      "storage",
+      "operations"
+    ],
+    "nutanix-ncp-mci": [
+      "virtualization",
+      "storage",
+      "operations"
+    ],
+    "nutanix-ncp-us": [
+      "virtualization",
+      "storage",
+      "operations"
+    ],
+    "oracle-1z0-811": [
+      "software",
+      "testing"
+    ],
+    "oracle-1z0-831": [
+      "software",
+      "testing"
+    ],
+    "pca-prom": [
+      "monitoring",
+      "operations"
+    ],
+    "pcap": [
+      "software",
+      "testing"
+    ],
+    "pcep": [
+      "software",
+      "testing"
+    ],
+    "pentestplus": [
+      "security",
+      "governance"
+    ],
+    "pl-300": [
+      "data",
+      "storage"
+    ],
+    "pl-900": [
+      "data",
+      "automation"
+    ],
+    "pmp": [
+      "service",
+      "leadership"
+    ],
+    "psm-i": [
+      "service",
+      "leadership"
+    ],
+    "python-pcet": [
+      "software",
+      "testing"
+    ],
+    "python-pcpp1": [
+      "software",
+      "testing"
+    ],
+    "redis-associate": [
+      "data",
+      "software",
+      "storage"
+    ],
+    "rhcsa": [
+      "linux",
+      "operations"
+    ],
+    "saa-c03": [
+      "cloud",
+      "architecture",
+      "operations"
+    ],
+    "sap-c03": [
+      "cloud",
+      "architecture",
+      "security"
+    ],
+    "sc-100": [
+      "security",
+      "architecture",
+      "cloud"
+    ],
+    "sc-200": [
+      "security",
+      "monitoring",
+      "network"
+    ],
+    "sc-300": [
+      "security",
+      "identity"
+    ],
+    "sc-500": [
+      "security",
+      "identity",
+      "cloud"
+    ],
+    "sc-900": [
+      "security",
+      "identity"
+    ],
+    "secaiplus": [
+      "ai",
+      "security",
+      "governance"
+    ],
+    "secplus-v8": [
+      "security",
+      "identity"
+    ],
+    "securityx": [
+      "security",
+      "governance"
+    ],
+    "sf-admin": [
+      "service",
+      "operations"
+    ],
+    "snow-csa": [
+      "service",
+      "operations"
+    ],
+    "soa-c03": [
+      "cloud",
+      "operations",
+      "monitoring"
+    ],
+    "terraform-004": [
+      "cloud",
+      "automation",
+      "architecture"
+    ],
+    "terraform-advanced": [
+      "cloud",
+      "automation",
+      "architecture"
+    ],
+    "vault-advanced": [
+      "security",
+      "identity",
+      "automation"
+    ],
+    "vault-associate": [
+      "security",
+      "identity",
+      "automation"
+    ],
+    "vmware-vcf-admin": [
+      "virtualization",
+      "storage",
+      "operations"
+    ],
+    "vmware-vcf-architect": [
+      "virtualization",
+      "architecture",
+      "storage"
+    ],
+    "vmware-vvf-admin": [
+      "virtualization",
+      "storage",
+      "operations"
+    ]
+  }
+}

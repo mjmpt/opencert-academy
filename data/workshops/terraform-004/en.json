@@ -1,0 +1,137 @@
+[
+  [
+    "Stale change review",
+    "A network change was reviewed yesterday, then the platform team edited the live firewall. Reconcile the proposal before the window is approved.",
+    [
+      [
+        "tf-q-0031",
+        "Review input",
+        "Yesterday's speculative plan",
+        "A fresh plan against current remote state",
+        "Apply the old plan unchanged",
+        "Check whether remote objects changed after the preview.",
+        "A speculative plan is only a preview. Replanning includes current remote changes."
+      ]
+    ]
+  ],
+  [
+    "Nested format gate",
+    "CI must reject formatting drift anywhere in the repository. Keep the validation run read only.",
+    [
+      [
+        "tf-q-0040",
+        "Format command",
+        "terraform fmt -check",
+        "terraform fmt -check -recursive",
+        "terraform fmt -recursive",
+        "Include nested module directories and use check mode.",
+        "Recursive check mode finds nested drift without rewriting files."
+      ]
+    ]
+  ],
+  [
+    "Unexpected endpoint replacement",
+    "A database module update proposes replacing a production instance. The change board needs the reason understood before approval.",
+    [
+      [
+        "tf-q-0005",
+        "Review action",
+        "Approve replacement from the summary",
+        "Inspect the replacement cause and lifecycle impact",
+        "Delete the lock file and retry",
+        "Trace the replacement to the module change and assess outage or data loss risk.",
+        "A replacement can interrupt service or lose data, so its cause and lifecycle need review."
+      ]
+    ]
+  ],
+  [
+    "Shared subnet handoff",
+    "A network module creates subnets for several environments. The service module must receive the matching subnet identity in each environment.",
+    [
+      [
+        "tf-q-0068",
+        "Module wiring",
+        "Service module uses a copied subnet ID",
+        "Service module receives the network module output",
+        "Service module reads a shell variable",
+        "Pass the network module's declared output through the service module input.",
+        "A module output provides a stable interface for values produced by another module."
+      ],
+      [
+        "tf-q-0075",
+        "Instance selection",
+        "Create only one service instance",
+        "Use matching environment keys for network and service modules",
+        "Use separate positional counts",
+        "Keep both module instance maps keyed by the same environment names.",
+        "Shared keys let each service instance use its corresponding network instance."
+      ]
+    ]
+  ],
+  [
+    "Safe remote recovery",
+    "A runner stopped during a database rollout. The database exists, but the team cannot tell whether active state tracks it. Restore a trustworthy plan before any retry.",
+    [
+      [
+        "tf-q-0019",
+        "Recovery check",
+        "Run apply again immediately",
+        "Verify backend and workspace, inspect object and state, then plan recovery",
+        "Remove the state file and recreate",
+        "Confirm the selected state context and inspect the remote object before choosing supported recovery.",
+        "Inspection avoids duplicate creation and supports a deliberate recovery such as import."
+      ],
+      [
+        "tf-q-0024",
+        "Retry gate",
+        "Retry the whole apply without review",
+        "Inspect state and remote objects, then create a fresh plan",
+        "Assume failed apply rolled back all operations",
+        "Check what completed before planning the remaining work.",
+        "Apply can partially succeed, so a fresh plan reflects actual state."
+      ]
+    ]
+  ],
+  [
+    "Reviewed network rollout",
+    "A platform change adds a shared network and dependent service rules across environments. Reviewers require the exact reviewed operations and clear dependency ordering before execution.",
+    [
+      [
+        "tf-q-0032",
+        "Execution input",
+        "Run apply with no saved plan",
+        "Apply the reviewed saved plan file",
+        "Run validate as the deployment step",
+        "Pass the saved plan that the change board reviewed.",
+        "Applying the saved plan executes the recorded operations."
+      ],
+      [
+        "tf-q-0060",
+        "Module dependency",
+        "Rely on file order",
+        "Declare an explicit dependency on the network policy",
+        "Add a comment naming the policy",
+        "Declare the relationship when no argument reference creates it.",
+        "An explicit dependency orders operations when data references cannot express the relationship."
+      ],
+      [
+        "tf-q-0052",
+        "Subnet inputs",
+        "One untyped string per subnet",
+        "Map stable subnet names to objects containing CIDR and tags",
+        "One list of CIDRs with tags kept in notes",
+        "Group each subnet's required values in an object under its stable name.",
+        "A map of objects keeps related subnet inputs together and addressable by name."
+      ],
+      [
+        "tf-q-0067",
+        "Credential handling",
+        "Mark the password sensitive and rely on that for storage protection",
+        "Protect state storage and access separately from display redaction",
+        "Put the password in a committed variable file",
+        "Treat sensitive marking as output redaction and secure retained state separately.",
+        "Sensitive marking does not encrypt state, so backend protection remains necessary."
+      ]
+    ]
+  ]
+]

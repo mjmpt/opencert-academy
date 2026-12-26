@@ -1,0 +1,137 @@
+[
+  [
+    "カタログのルートを復旧する",
+    "ルートを編集した後、カタログのエンドポイントが応答しなくなりました。有効なサービス宛先に戻し、設定したルートがその宛先に到達することを確認します。",
+    [
+      [
+        "ica-q-0021",
+        "VirtualServiceの宛先",
+        "catalog-v2.shop.svc.cluster.local",
+        "catalog.shop.svc.cluster.local",
+        "catalog-gateway.istio-system.svc.cluster.local",
+        "エッジリスナーの後で、どのオブジェクトがKubernetes Serviceを選択するか確認します。",
+        "VirtualServiceはルートをgatewayに結び付け、サービス宛先を選択します。"
+      ]
+    ]
+  ],
+  [
+    "テスト用namespaceを登録する",
+    "新しいテストnamespaceにはambientコンポーネントがインストール済みですが、ワークロードはambient data planeに参加していません。namespaceを登録し、意図したLayer 4の基本構成を確認します。",
+    [
+      [
+        "ica-q-0007",
+        "namespace登録ラベル",
+        "istio-injection=enabled",
+        "istio.io/dataplane-mode=ambient",
+        "istio.io/rev=stable",
+        "ambientワークロード向けに記載されたnamespace選択方法を使います。",
+        "ambientラベルにより、namespace内のワークロードをambient modeに明示的に登録できます。"
+      ]
+    ]
+  ],
+  [
+    "不足しているルートを見つける",
+    "あるクライアントだけinventoryへのルートがルートテーブルにありません。他のクライアントは正常です。共有設定を変更する前に、影響を受けたproxyに設定済みのルートを調べます。",
+    [
+      [
+        "ica-q-0069",
+        "proxyの確認コマンド",
+        "istioctl proxy-config clusters",
+        "istioctl proxy-config routes",
+        "istioctl proxy-status",
+        "HTTP routeエントリを含むproxyの情報を確認します。",
+        "routes表示では、対象のEnvoyに一致するルートがあるか確認できます。"
+      ]
+    ]
+  ],
+  [
+    "control planeのインストールを計画する",
+    "プラットフォームチームは新しいnamespaceへのHelmベースのインストールを準備しています。まず基盤を整え、その後control planeのreleaseがReadyになるまで待ちます。",
+    [
+      [
+        "ica-q-0003",
+        "最初のHelm release",
+        "istiod",
+        "istio-base",
+        "istio-cni",
+        "共有リソースとCRDを提供するchartから始めます。",
+        "base chartは、後続のIstioコンポーネントに必要なリソースを提供します。"
+      ],
+      [
+        "ica-q-0004",
+        "control planeのrelease",
+        "readiness waitなしでistio-baseをインストールする",
+        "Helm waitを有効にしてistiodをインストールする",
+        "Helm waitを有効にしてztunnelをインストールする",
+        "base releaseの後にdiscovery chartをインストールし、Readyになるまで待ちます。",
+        "discovery chartがistiod releaseをインストールし、Helm waitがReady状態を確認します。"
+      ]
+    ]
+  ],
+  [
+    "小規模なcanaryを移行する",
+    "チームはアップグレードを完了する前に、小規模なワークロード群で新しいcontrol planeを評価したいと考えています。移行中も既存のcontrol planeを利用可能にします。",
+    [
+      [
+        "ica-q-0016",
+        "アップグレード戦略",
+        "現在のcontrol planeをその場で置き換える",
+        "現在のものと並行してcanary control planeを稼働させる",
+        "テスト前に現在のcontrol planeを削除する",
+        "選択したワークロードで新しいversionを先に試せる方法を選びます。",
+        "canaryは評価のため、既存のcontrol planeと並行して稼働します。"
+      ],
+      [
+        "ica-q-0017",
+        "ワークロードproxyの移行",
+        "namespace labelだけ変更し、既存のPodは稼働させたままにする",
+        "選択したrevisionを使うよう、文書化された手順でワークロードを再起動する",
+        "ワークロードを再起動する前に古いcontrol planeを削除する",
+        "既存のPodは再作成されるまでproxyとの関連付けを維持します。",
+        "ワークロードを再起動すると、新しいPodが選択したrevisionを使います。"
+      ]
+    ]
+  ],
+  [
+    "決済サービスを公開する",
+    "決済サービスをambient modeに移行し、HTTP authorizationと段階的なversion rolloutを行います。アプリケーションPodにsidecarを追加せず、安定した処理能力を維持します。",
+    [
+      [
+        "ica-q-0006",
+        "Layer 7 ambientコンポーネント",
+        "すべてのアプリケーションPodにsidecarを追加する",
+        "Layer 7機能向けにwaypointを関連付ける",
+        "HTTP authorizationにztunnelだけを使う",
+        "アプリケーションPodの外でLayer 7 trafficを処理するambientコンポーネントを選びます。",
+        "waypointはPodの外でambientワークロードにLayer 7機能を提供します。"
+      ],
+      [
+        "ica-q-0026",
+        "canary subsetの参照",
+        "対応する宣言なしでcanary-blue subsetにルートする",
+        "workload labelで宣言されたsubsetにルートする",
+        "stable subsetにルートしながらcanary labelを選択する",
+        "ルート名とDestinationRuleの宣言を一致させます。",
+        "ルートのsubsetは、候補Podを識別するselectorを持つ宣言済みsubsetと一致する必要があります。"
+      ],
+      [
+        "ica-q-0028",
+        "stableとcanaryのweight (canary ≤ 10%, > 0%)",
+        "stable 0、canary 100",
+        "stable 90、canary 10",
+        "stable 10、canary 90",
+        "候補側の初期割合を小さくし、通信の大半をstableに残します。",
+        "weight付き宛先でリクエストの相対的な配分を指定できます。"
+      ],
+      [
+        "ica-q-0035",
+        "ルートルールの順序",
+        "canary固有のmatchより先に広いcatch-allを置く",
+        "stable fallbackより先にcanary固有のmatchを置く",
+        "すべての固有matchより先にstable fallbackだけを置く",
+        "IstioはHTTP route ruleを順番に評価します。",
+        "固有ルールを先に置くと、広いmatchがリクエストを先に取り込むのを防げます。"
+      ]
+    ]
+  ]
+]

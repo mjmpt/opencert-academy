@@ -1,0 +1,137 @@
+[
+  [
+    "Restaurar a atualização agendada",
+    "Um relatório publicado fica desatualizado todas as manhãs, embora a atualização funcione no laptop do analista. A origem é um SQL Server local. Restaure o caminho de atualização do serviço.",
+    [
+      [
+        "pl300-q-0001",
+        "Conectividade da atualização",
+        "Nenhum gateway configurado",
+        "Configurar um gateway de dados local",
+        "Apontar o serviço para o caminho local do analista",
+        "O serviço precisa de um intermediário acessível para entrar na rede da empresa.",
+        "Um gateway dentro da rede encaminha o tráfego de atualização para o SQL Server local."
+      ]
+    ]
+  ],
+  [
+    "Manter a tabela fato em tempo real",
+    "Um modelo de vendas precisa mostrar transações atuais de uma tabela fato muito grande e manter rápidas as consultas de produtos. Configure os modos de armazenamento para atender a essas necessidades.",
+    [
+      [
+        "pl300-q-0009",
+        "Projeto de armazenamento do modelo",
+        "Importar o modelo inteiro",
+        "Usar um modelo composto com fato em tempo real e dimensões importadas",
+        "Usar DirectQuery para todas as tabelas",
+        "Escolha o modo de armazenamento por tabela para equilibrar escala e velocidade de interação.",
+        "Modelos compostos permitem modos de armazenamento diferentes por tabela, mantendo a fato enorme em tempo real e importando dimensões pequenas."
+      ]
+    ]
+  ],
+  [
+    "Corrigir a mesclagem de clientes",
+    "Os totais dos pedidos aumentaram após a mesclagem de uma consulta de clientes. A criação de perfil encontrou chaves de cliente repetidas na extração de consulta. Corrija a preparação dos dados antes da atualização.",
+    [
+      [
+        "pl300-q-0012",
+        "Tratamento da chave de consulta de clientes",
+        "Manter todas as chaves de cliente repetidas",
+        "Remover duplicatas usando a chave completa do cliente",
+        "Remover todas as linhas de clientes com cidade repetida",
+        "Uma consulta de dimensão precisa ter uma linha por chave antes da expansão.",
+        "Remover duplicatas pela chave completa restaura a expectativa de uma linha por membro."
+      ]
+    ]
+  ],
+  [
+    "Criar um modelo confiável de pedidos",
+    "Arquivos diários precisam alimentar uma única tabela de pedidos, manter pedidos sem correspondência para análise e permitir relatórios cronológicos. Configure a ingestão e o comportamento do modelo.",
+    [
+      [
+        "pl300-q-0019",
+        "Combinação de arquivos diários",
+        "Mesclar arquivos lado a lado",
+        "Acrescentar arquivos com o mesmo formato",
+        "Manter somente o arquivo mais recente",
+        "Essas exportações representam mais linhas da mesma tabela.",
+        "Acrescentar empilha arquivos com o mesmo formato em uma única tabela Orders."
+      ],
+      [
+        "pl300-q-0020",
+        "Junção da consulta de clientes",
+        "Inner join",
+        "Left outer join",
+        "Right anti join",
+        "Mantenha cada pedido mesmo quando não houver correspondência na consulta de clientes.",
+        "Uma left outer join mantém todos os pedidos e deixa visíveis os valores de consulta sem correspondência."
+      ]
+    ]
+  ],
+  [
+    "Publicar o relatório financeiro com segurança",
+    "Um relatório está sendo movido de Test para Production. Ele precisa usar o banco de dados de produção, e os gerentes de território só podem ver suas próprias linhas após a promoção.",
+    [
+      [
+        "pl300-q-0083",
+        "Vinculação da origem de produção",
+        "Manter a vinculação ao banco de dados de Test",
+        "Definir uma regra de implantação de Production para a origem",
+        "Editar o relatório diretamente em Production",
+        "Troque a vinculação do ambiente na etapa de aprovação.",
+        "As regras de implantação alteram os valores do ambiente enquanto a definição do relatório é promovida sem alterações."
+      ],
+      [
+        "pl300-q-0085",
+        "Acesso às linhas por território",
+        "Sem filtro de linhas",
+        "Atribuir uma função RLS em DAX aos gerentes de território",
+        "Ocultar a segmentação de Região",
+        "Aplique a restrição de território no modelo para todas as consultas.",
+        "As funções RLS aplicam filtros que restringem as linhas visíveis aos membros atribuídos."
+      ]
+    ]
+  ],
+  [
+    "Entregar um relatório guiado e confiável",
+    "Executivos precisam de uma visão geral concisa, uma apresentação regional salva e uma página de detalhes de clientes. Permita a navegação no relatório publicado e assegure a confiança na origem governada.",
+    [
+      [
+        "pl300-q-0061",
+        "Estado da apresentação regional",
+        "Duplicar a página para cada região",
+        "Salvar estados regionais como favoritos",
+        "Usar uma dica de ferramenta para cada região",
+        "Salve o estado dos filtros para que uma página possa apresentar as duas visualizações.",
+        "Favoritos armazenam o estado da página e permitem que a mesma página apresente filtros salvos."
+      ],
+      [
+        "pl300-q-0063",
+        "Navegação para detalhes do cliente",
+        "Somente navegação entre páginas",
+        "Drillthrough filtrado pelo cliente",
+        "Limpar todos os filtros na navegação",
+        "Leve o cliente selecionado para o contexto da página de detalhes.",
+        "Drillthrough leva o filtro do cliente selecionado para a página de detalhes."
+      ],
+      [
+        "pl300-q-0070",
+        "Linha de meta de vendas",
+        "Criar uma nova medida do modelo somente para a linha",
+        "Adicionar uma linha de referência constante em Analytics",
+        "Usar uma dica de ferramenta da página",
+        "Uma meta visual pode ser adicionada sem alterar o modelo.",
+        "Linhas de referência de Analytics adicionam metas visuais sem mudanças no modelo."
+      ],
+      [
+        "pl300-q-0090",
+        "Confiança em relatórios governados",
+        "Deixar cópias desatualizadas concorrentes sem revisão",
+        "Certificar o modelo governado e retirar cópias desatualizadas com base no uso",
+        "Marcar todos os relatórios como certificados",
+        "Ofereça aos usuários uma origem confiável clara e remova alternativas desatualizadas.",
+        "A certificação orienta os usuários ao conteúdo confiável, e a retirada baseada no uso remove alternativas obsoletas."
+      ]
+    ]
+  ]
+]

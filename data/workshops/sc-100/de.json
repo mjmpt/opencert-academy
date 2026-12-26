@@ -1,0 +1,137 @@
+[
+  [
+    "Recovery-Tresor schützen",
+    "Ein Änderungsantrag schlägt sicherere Recovery-Einstellungen für Produktionsworkloads vor. Recovery-Punkte sollen erhalten bleiben, falls ein privilegiertes Konto kompromittiert wird.",
+    [
+      [
+        "sc100-q-0002",
+        "Unveränderlichkeit des Tresors",
+        "Ohne Sperre aktiviert",
+        "Gesperrt",
+        "Deaktiviert",
+        "Prüfen Sie, welcher Zustand verhindert, dass die Aufbewahrung verkürzt wird.",
+        "Ein gesperrter, unveränderlicher Tresor verhindert Änderungen an der Aufbewahrungsdauer und das Löschen von Recovery-Punkten."
+      ]
+    ]
+  ],
+  [
+    "Öffentliche IP-Adressen in Corp blockieren",
+    "Ein neues Corp-Abonnement wird eingerichtet. Die Richtlinie muss für künftige Abonnements gelten und die Erstellung öffentlicher IP-Adressen bei der Bereitstellung ablehnen.",
+    [
+      [
+        "sc100-q-0011",
+        "Policy-Effekt",
+        "Audit",
+        "Deny",
+        "Append",
+        "Wählen Sie den Effekt, der eine nicht konforme Bereitstellung ablehnt.",
+        "Eine von der Corp-Verwaltungsgruppe geerbte Deny-Richtlinie blockiert die Erstellung öffentlicher IP-Adressen."
+      ]
+    ]
+  ],
+  [
+    "Incident-Anreicherung weiterleiten",
+    "Für einen Incident mit hoher Schwere werden vor der Prüfung eines Firewall-Blockantrags eine zuständige Person und Kontext aus Threat Intelligence benötigt.",
+    [
+      [
+        "sc100-q-0016",
+        "Incident-Workflow",
+        "Nur Playbook",
+        "Automation rule, danach Playbook",
+        "Workbook-Abfrage",
+        "Trennen Sie schnelle Incident-Aktualisierungen von externer Anreicherung und Genehmigung.",
+        "Automation rules übernehmen Zuweisung und Kennzeichnung. Ein Logic Apps Playbook kann den Incident anreichern und eine Genehmigung anfordern."
+      ]
+    ]
+  ],
+  [
+    "Privilegierte Wiederherstellung vorbereiten",
+    "Das Tenant-Team entfernt dauerhaft aktive Administratorzugriffe. Bei einem Ausfall von Conditional Access muss der Dienst trotzdem wiederhergestellt werden können.",
+    [
+      [
+        "sc100-q-0023",
+        "Administratorzuweisung",
+        "Dauerhaft aktive Zuweisung",
+        "PIM-Zuweisung als berechtigt",
+        "Keine Notfallkonten",
+        "Nutzen Sie Just-in-Time-Berechtigungen und behalten Sie einen getesteten Notfallzugang.",
+        "PIM-Zuweisungen als berechtigt verringern dauerhaft aktive Zugriffe. Zwei reine Cloud-Notfallkonten ermöglichen die Wiederherstellung."
+      ],
+      [
+        "sc100-q-0025",
+        "Administratorarbeitsplatz",
+        "Standardlaptop mit Administrator-VM",
+        "Dedizierter gehärteter PAW mit WDAC",
+        "Gemeinsam genutzter Kiosk mit Administratorportal",
+        "Der Host muss mindestens dasselbe Vertrauensniveau wie die Administratorsitzung haben.",
+        "Für die Tier-0-Verwaltung ist dedizierte, gehärtete PAW-Hardware erforderlich. Ein Host mit niedrigerem Vertrauensniveau genügt nicht."
+      ]
+    ]
+  ],
+  [
+    "EU-Bereitstellung absichern",
+    "Ein reguliertes Team muss Bereitstellungen auf EU-Regionen beschränken und sicherstellen, dass neue Tresore Audit-Ereignisse an die zentrale Überwachung senden.",
+    [
+      [
+        "sc100-q-0028",
+        "Regionskontrolle",
+        "Audit für Standorte außerhalb der EU",
+        "Deny für Standorte außerhalb der EU",
+        "DeployIfNotExists für Standorte außerhalb der EU",
+        "Nutzen Sie eine Zulassungskontrolle, die die Bereitstellung stoppt.",
+        "Deny blockiert Bereitstellungen außerhalb der EU, beim Einreichen von Ressourcen."
+      ],
+      [
+        "sc100-q-0029",
+        "Gast-Baseline",
+        "Nur Audit",
+        "Machine Configuration: Audit und Erzwingen",
+        "Azure Policy deaktivieren",
+        "Nutzen Sie die Funktion, die Einstellungen innerhalb von Windows- und Linux-Gastsystemen auswertet.",
+        "Machine Configuration erweitert Azure Policy, um Baselines des Gastbetriebssystems zu prüfen und durchzusetzen."
+      ]
+    ]
+  ],
+  [
+    "Öffentlichen Dienst absichern",
+    "Ein Kundenportal ist über Front Door erreichbar. Das Team muss direkten Zugriff auf den Origin verhindern und Storage ausschließlich über private Netzwerkpfade erreichbar machen.",
+    [
+      [
+        "sc100-q-0040",
+        "Eingehender Origin-Zugriff",
+        "Gesamten Azure-Dienstverkehr zulassen",
+        "Front Door-Backend-Tag zulassen und tenantbezogene FDID prüfen",
+        "Beliebiges Front Door-Backend-Tag zulassen",
+        "Beschränken Sie sowohl den Dienstpfad als auch die Tenant-Identität.",
+        "Das Backend-Service-Tag zusammen mit dem tenantbezogenen FDID-Header verhindert direkte und tenantübergreifende Umgehungen von Front Door."
+      ],
+      [
+        "sc100-q-0045",
+        "Storage-Zugriff",
+        "Öffentlicher Endpunkt mit breiter Allowlist",
+        "Private Endpoint im Workload-VNet",
+        "Service Endpoint für jedes Storage-Konto",
+        "Wählen Sie eine private Adresse, die an diese Storage-Ressource gebunden ist.",
+        "Ein Private Endpoint ordnet der konkreten Storage-Ressource eine private VNet-IP-Adresse zu und begrenzt die externe Erreichbarkeit."
+      ],
+      [
+        "sc100-q-0031",
+        "Plan für Sicherheitsstatus",
+        "Nur Foundational CSPM",
+        "Defender CSPM",
+        "Endpoint-Antivirus",
+        "Die Anforderung umfasst agentenlose Scans und die Analyse von Angriffspfaden.",
+        "Defender CSPM ergänzt agentenlose Scans, Angriffspfade und datengestützte Funktionen für den Sicherheitsstatus."
+      ],
+      [
+        "sc100-q-0020",
+        "Sitzungen widerrufen",
+        "Auf den Ablauf des Tokens warten",
+        "Continuous Access Evaluation",
+        "Tokenlaufzeit verlängern",
+        "Wählen Sie die Kontrolle, die auf kritische Kontoereignisse reagiert.",
+        "Continuous Access Evaluation kann auf Ereignisse wie das Zurücksetzen eines Kennworts und die Deaktivierung eines Kontos reagieren."
+      ]
+    ]
+  ]
+]

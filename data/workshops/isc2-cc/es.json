@@ -1,0 +1,137 @@
+[
+  [
+    "Restablecer el servicio de reservas",
+    "Un fallo de almacenamiento interrumpió la recuperación de las reservas. Restablece el servicio dentro de la ventana de recuperación aprobada y conserva disponibles los registros recientes.",
+    [
+      [
+        "cc-q-0016",
+        "Intervalo de replicación de reservas (RPO ≤ 15 min)",
+        "Cada 24 horas",
+        "Cada 15 minutos",
+        "Cada 4 horas",
+        "Compara el intervalo con la ventana de pérdida de datos aceptada.",
+        "La replicación cada 15 minutos mantiene la posible pérdida de datos dentro del RPO de 15 minutos."
+      ]
+    ]
+  ],
+  [
+    "Revisar el acceso al servidor",
+    "Una persona empleada pasó al área de marketing, pero aún puede abrir los registros de reclamaciones. Retira el acceso que ya no necesita y conserva la claridad de los permisos por función.",
+    [
+      [
+        "cc-q-0025",
+        "Pertenencia al grupo de reclamaciones",
+        "Mantener el grupo de analistas de reclamaciones",
+        "Quitar el grupo de analistas de reclamaciones",
+        "Añadir marketing al grupo de reclamaciones",
+        "Comprueba qué permisos siguen correspondiendo a las tareas actuales de la persona.",
+        "Quitar el grupo anterior evita la acumulación de privilegios después del cambio de puesto."
+      ]
+    ]
+  ],
+  [
+    "Contener el cifrado de una unidad compartida",
+    "Aparecen notas de rescate en una unidad compartida. Detén primero la propagación y conserva una vía para investigar.",
+    [
+      [
+        "cc-q-0046",
+        "Estado de red del equipo afectado",
+        "Conectado a la LAN de la oficina",
+        "Aislado de la red",
+        "Reiniciado y conectado de nuevo",
+        "Elige la medida de contención inmediata antes de la limpieza.",
+        "El aislamiento limita la propagación mientras el equipo de respuesta investiga."
+      ]
+    ]
+  ],
+  [
+    "Preparar un cambio de firewall controlado",
+    "Un portal público de reservas necesita una nueva ruta hacia un servicio de base de datos. Aprueba tanto el límite de red como el proceso de cambio.",
+    [
+      [
+        "cc-q-0035",
+        "Zona de red del portal",
+        "VLAN interna de usuarios",
+        "DMZ",
+        "Subred de base de datos",
+        "Mantén el servidor expuesto a Internet separado de los sistemas internos.",
+        "Una DMZ sitúa los servicios públicos tras un límite que los separa de las zonas internas."
+      ],
+      [
+        "cc-q-0045",
+        "Flujo de reglas de producción",
+        "Aplicar de inmediato",
+        "Revisar, aprobar, programar, probar y documentar la reversión",
+        "Pedir a quien opera que avise al equipo después",
+        "Haz que el cambio se pueda revisar y revertir antes de aplicarlo.",
+        "Un plan de reversión y la aprobación reducen el impacto de un cambio de producción fallido."
+      ]
+    ]
+  ],
+  [
+    "Reforzar los controles de pagos a proveedores",
+    "Una auditoría detectó que una cuenta puede crear proveedores y aprobar sus pagos. Separa las funciones y permite asignar los permisos por rol de forma repetible.",
+    [
+      [
+        "cc-q-0028",
+        "Registro de proveedores y aprobación de pagos",
+        "La misma persona puede realizar ambas tareas",
+        "Separar el registro de proveedores de la aprobación de pagos",
+        "Permitir ambas tareas si el proveedor es nuevo",
+        "Separa los pasos para que una persona no pueda completar toda la transacción.",
+        "La separación de funciones reduce la posibilidad de fraude no detectado."
+      ],
+      [
+        "cc-q-0030",
+        "Asignación de permisos de pago",
+        "Conceder permisos directamente a cada usuario",
+        "Asignar permisos a los roles del puesto",
+        "Compartir una cuenta de finanzas",
+        "Usa un rol reutilizable que corresponda a las responsabilidades laborales aprobadas.",
+        "RBAC asigna permisos a roles y asigna usuarios a esos roles."
+      ]
+    ]
+  ],
+  [
+    "Reforzar la puesta en marcha de una sucursal",
+    "Una sucursal vuelve a abrir después de un incidente de ransomware. Inventaría los activos, aísla los dispositivos frágiles y cierra la brecha de parches antes de reanudar el servicio.",
+    [
+      [
+        "cc-q-0049",
+        "Registro de activos cloud y SaaS",
+        "Incluir solo los portátiles propiedad de la empresa",
+        "Incluir suscripciones y servicios SaaS",
+        "Registrar solo sistemas con servidores locales",
+        "Empieza con una visión completa de lo que utiliza la organización.",
+        "El inventario debe incluir activos cloud y SaaS para respaldar su protección."
+      ],
+      [
+        "cc-q-0037",
+        "Red de cámaras y cerraduras",
+        "Subred compartida del personal",
+        "Segmento IoT aislado",
+        "Wi-Fi público para invitados",
+        "Limita a qué recursos pueden acceder estos dispositivos difíciles de actualizar.",
+        "El aislamiento de IoT limita los daños si un dispositivo se ve comprometido."
+      ],
+      [
+        "cc-q-0043",
+        "Gestión de parches del servidor",
+        "Posponer las correcciones del proveedor hasta la renovación anual",
+        "Priorizar, probar y aplicar las correcciones del proveedor según el calendario",
+        "Aplicar parches solo después de confirmar un exploit",
+        "Usa un proceso repetible que cierre pronto las vulnerabilidades conocidas.",
+        "La gestión de parches registra y aplica las correcciones del proveedor dentro de los plazos acordados."
+      ],
+      [
+        "cc-q-0017",
+        "Diseño de copias de seguridad del servidor de archivos",
+        "Confiar solo en RAID",
+        "Mantener copias de seguridad protegidas por separado",
+        "Duplicar únicamente el mismo volumen",
+        "Ten en cuenta la eliminación y el ransomware, no solo los fallos de disco.",
+        "RAID no protege frente a datos eliminados, dañados o cifrados."
+      ]
+    ]
+  ]
+]

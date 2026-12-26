@@ -1,0 +1,137 @@
+[
+  [
+    "Prüfung eines öffentlichen Buckets",
+    "Ein Kunden-Bucket mit Dateien ist bereit für eine Prüfung, doch seine Zugriffseinstellungen wurden noch nicht kontrolliert. Legen Sie eine klare Verantwortungsgrenze fest, bevor Sie den Prüfdatensatz teilen.",
+    [
+      [
+        "clf-q-0060",
+        "Entscheidung über öffentlichen Zugriff",
+        "Bucket-Zugriff als von AWS verwaltet behandeln",
+        "Der Kunde konfiguriert Bucket-Richtlinie und Block Public Access",
+        "Öffentlichen Lesezugriff zur Vereinfachung der Prüfung gewähren",
+        "Prüfen Sie die kundengesteuerten Einstellungen, die festlegen, wer die Daten lesen darf.",
+        "Bucket-Richtlinien und Block Public Access werden vom Kunden konfiguriert. Der Datenzugriff bleibt in der Verantwortung des Kunden."
+      ]
+    ]
+  ],
+  [
+    "Unerwarteter Zugriff einer Instance",
+    "Eine EC2-Instance stellt Verbindungen zu einer bekannten schädlichen Adresse her. Das Reaktionsteam benötigt einen Dienst, der verfügbare Sicherheitssignale analysiert und einen Befund meldet.",
+    [
+      [
+        "clf-q-0022",
+        "Dienst zur Bedrohungserkennung",
+        "AWS Budgets",
+        "Amazon GuardDuty",
+        "AWS Pricing Calculator",
+        "Wählen Sie den Dienst, der Sicherheitsprotokolle auf verdächtige Aktivitäten analysiert.",
+        "GuardDuty analysiert Quellen wie CloudTrail, VPC-Flow-Logs und DNS-Logs auf Bedrohungen."
+      ]
+    ]
+  ],
+  [
+    "Patchpfad für private Server",
+    "Private Anwendungsserver benötigen Betriebssystemaktualisierungen, sollen aber keine eingehenden Internetverbindungen annehmen. Korrigieren Sie den Netzwerkpfad während des Wartungsfensters.",
+    [
+      [
+        "clf-q-0036",
+        "Ausgehender Zugriff aus einem privaten Subnetz",
+        "Den Servern öffentliche IP-Adressen zuweisen",
+        "Ausgehende Verbindungen über ein NAT-Gateway leiten",
+        "Eingehende Verbindungen aus dem Internet öffnen",
+        "Ermöglichen Sie privaten Instances, ausgehende Verbindungen zu starten, ohne sie aus dem Internet erreichbar zu machen.",
+        "Ein NAT-Gateway ermöglicht privaten Instances ausgehende Verbindungen, ohne sie aus dem Internet erreichbar zu machen."
+      ]
+    ]
+  ],
+  [
+    "Wiederherstellbare Servicebereitstellung",
+    "Ein Team bereitet einen Webdienst für regelmäßige Bereitstellungen vor. Die Infrastruktur muss wiederholbar sein, und die Kapazität soll auf wechselnde Last und fehlgeschlagene Zustandsprüfungen reagieren.",
+    [
+      [
+        "clf-q-0024",
+        "Infrastruktur-Build dokumentieren",
+        "Jeden Stack manuell in der Konsole erstellen",
+        "Eine CloudFormation-Vorlage versionieren",
+        "Eine nicht nachverfolgte Liste von Konsolenklicks führen",
+        "Stellen Sie den wiederholbaren Build als geprüften Infrastrukturcode dar.",
+        "CloudFormation-Vorlagen können identische Stacks erstellen und wie Code geprüft und versioniert werden."
+      ],
+      [
+        "clf-q-0071",
+        "Kapazitätssteuerung der Webebene",
+        "Eine feste Instance-Anzahl ohne Zustandsprüfungen beibehalten",
+        "Eine Auto Scaling-Gruppe mit Zustandsprüfungen und Skalierungsrichtlinien verwenden",
+        "Nach jeder Warnung manuell Instances hinzufügen",
+        "Konfigurieren Sie die Gruppe so, dass sie gesunde Kapazität aufrechterhält und nach Richtlinie skaliert.",
+        "Eine Auto Scaling-Gruppe hält gesunde Instances bereit und skaliert sie anhand von Richtlinien."
+      ]
+    ]
+  ],
+  [
+    "Datendienst und Dateizugriff",
+    "Das Produktteam benötigt eine verwaltete relationale Datenbank und ein gemeinsames Dateisystem für Linux-Server in mehreren Zonen. Stimmen Sie die Dienstauswahl auf diese Workload-Anforderungen ab.",
+    [
+      [
+        "clf-q-0033",
+        "SQL Server-Betrieb",
+        "Patches und Sicherungen vollständig auf EC2 verwalten",
+        "Amazon RDS für SQL Server verwenden",
+        "Die relationale Datenbank durch einen Key-Value-Speicher ersetzen",
+        "Wählen Sie einen verwalteten relationalen Dienst, der die bestehende Engine unterstützt.",
+        "RDS unterstützt SQL Server und übernimmt regelmäßige Patches, Sicherungen und ein Multi-AZ-Standby."
+      ],
+      [
+        "clf-q-0039",
+        "Gemeinsamer Dateispeicher für Linux",
+        "Lokaler Instance-Speicher auf einem Server",
+        "Amazon EFS, eingebunden von den Linux-Instances",
+        "Getrennte lokale Dateien auf jedem Server",
+        "Verwenden Sie gemeinsamen Speicher, den mehrere Linux-Instances zonenübergreifend einbinden können.",
+        "EFS ist ein gemeinsames Dateisystem, das viele Linux-Instances in mehreren Availability Zones einbinden können."
+      ]
+    ]
+  ],
+  [
+    "Steuerungen für den Starttag",
+    "Der Start rückt näher. Das Team muss benötigte Kapazität reservieren, prognostizierte Kosten beobachten und Änderungen nachvollziehbar protokollieren. Richten Sie vor dem Ereignis Planungs- und Kontrollmaßnahmen ein.",
+    [
+      [
+        "clf-q-0081",
+        "Instance-Kapazität für zwei Tage",
+        "Savings Plan mit einer Laufzeit von einem Jahr",
+        "On-Demand Capacity Reservation in der benötigten Availability Zone",
+        "Spot-Kapazität ohne Planung für Unterbrechungen",
+        "Reservieren Sie den benötigten Typ und die Zone für das kurze Ereignis, ohne eine langfristige Bindung einzugehen.",
+        "On-Demand Capacity Reservations halten Kapazität in einer bestimmten Availability Zone für eine beliebige Dauer vor."
+      ],
+      [
+        "clf-q-0049",
+        "Benachrichtigung zu prognostizierten Kosten",
+        "Erst nach Schließung des Kontos warnen",
+        "AWS Budget-Warnung bei einem Prognoseschwellenwert",
+        "Kostenbenachrichtigungen deaktivieren",
+        "Legen Sie eine Warnung für den Prognosebetrag und den Schwellenwert des Teams fest.",
+        "AWS Budgets kann warnen, wenn tatsächliche oder prognostizierte Kosten einen konfigurierten Schwellenwert überschreiten."
+      ],
+      [
+        "clf-q-0016",
+        "Untersuchung einer API-Änderung",
+        "Auf den Terminalverlauf einer einzelnen Instance vertrauen",
+        "CloudTrail-Ereignisidentität und Quelldetails prüfen",
+        "Die Ereignisaufzeichnung während des Starts deaktivieren",
+        "Verwenden Sie den API-Datensatz mit Angaben zu Identität und Quelle.",
+        "CloudTrail zeichnet API-Aufrufe mit Identität, Zeitpunkt, Quell-IP und Parametern auf."
+      ],
+      [
+        "clf-q-0062",
+        "Nachverfolgung der Volume-Verschlüsselung",
+        "Volumes einmal manuell prüfen",
+        "AWS Config-Verlauf und eine Verschlüsselungsregel verwenden",
+        "Davon ausgehen, dass jedes neue Volume verschlüsselt ist",
+        "Verfolgen Sie Konfigurationsänderungen und bewerten Sie den erforderlichen Zustand.",
+        "AWS Config zeichnet den Konfigurationsverlauf auf und bewertet Ressourcen anhand von Regeln, etwa für verschlüsselte Volumes."
+      ]
+    ]
+  ]
+]

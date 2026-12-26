@@ -1,0 +1,137 @@
+[
+  [
+    "Residual risk sign-off",
+    "A hospital portal is ready for launch, but one control remains open. Record who owns the patient data risk and route any decision above the local limit to the right level.",
+    [
+      [
+        "cgrc-q-0001",
+        "Risk owner",
+        "Vendor contract",
+        "Organization data owner",
+        "Vendor account manager",
+        "Check who remains accountable when a supplier performs the work.",
+        "A contract assigns tasks and remedies, while the organization retains accountability for its data."
+      ]
+    ]
+  ],
+  [
+    "Exception record repair",
+    "An audit finds an old exception still in use. Make its current exposure owned and bounded, with a clear end point.",
+    [
+      [
+        "cgrc-q-0011",
+        "Expiry",
+        "No expiry",
+        "Set review and expiry date",
+        "Leave open until convenient",
+        "An exception needs a point when continued use is reconsidered.",
+        "An expiry prevents a temporary risk decision from becoming permanent by default."
+      ]
+    ]
+  ],
+  [
+    "Control evidence handoff",
+    "A review is due for the account control. The control runs, but the audit team cannot retrieve proof. Assign the missing work clearly.",
+    [
+      [
+        "cgrc-q-0013",
+        "Evidence duty",
+        "Control owner only",
+        "Named evidence owner",
+        "External auditor",
+        "Separate operating the control from keeping period evidence retrievable.",
+        "Control ownership and evidence ownership are distinct duties."
+      ]
+    ]
+  ],
+  [
+    "Scope and data flow update",
+    "A claims platform sends nightly extracts to a shared server. Update the assessment record so the flow can be evaluated and protected.",
+    [
+      [
+        "cgrc-q-0022",
+        "System description",
+        "Application box only",
+        "Document components, boundaries and flows",
+        "Exclude the shared server",
+        "Make the assessment boundary and its connections explicit.",
+        "Assessment planning needs a scoped description of components and interconnections."
+      ],
+      [
+        "cgrc-q-0023",
+        "Export path",
+        "Omit from description",
+        "Record the sensitive data flow",
+        "Treat it as internal and out of scope",
+        "Trace where the extract travels and where protection is needed.",
+        "A hidden flow can bypass controls and assessment even on a shared server."
+      ]
+    ]
+  ],
+  [
+    "Correct the control crosswalk",
+    "A product team maps a requirement to a catalog control, but testing finds part of the requirement uncovered. Record the gap and how it will be tested.",
+    [
+      [
+        "cgrc-q-0017",
+        "Coverage status",
+        "Full coverage",
+        "Partial coverage with delta test",
+        "Equivalent by default",
+        "Compare each requirement element with actual tested coverage.",
+        "A crosswalk shows overlap, and a delta test covers the uncovered elements."
+      ],
+      [
+        "cgrc-q-0034",
+        "Parameter",
+        "Appropriate setting",
+        "Testable value with owner",
+        "No value required",
+        "Make the control value observable and assign someone to maintain it.",
+        "A measurable parameter with an owner can be tested and assessed."
+      ]
+    ]
+  ],
+  [
+    "Retire the admissions platform",
+    "The legacy service is powered off, but records, copies and old access remain. Close the lifecycle with a verified disposition plan.",
+    [
+      [
+        "cgrc-q-0155",
+        "Retirement phase",
+        "Power off only",
+        "Disposition, revoke access, close records",
+        "Keep accounts active for convenience",
+        "Check what persists after the server stops running.",
+        "Retirement includes disposition, revocation and formal closure."
+      ],
+      [
+        "cgrc-q-0026",
+        "Component disposition",
+        "No owner assigned",
+        "Name an owner for each component",
+        "Assume the hosting team owns all systems",
+        "List a responsible owner for every production component.",
+        "Ownership makes maintenance and evidence duties assignable."
+      ],
+      [
+        "cgrc-q-0012",
+        "Closure follow-up",
+        "Report counts only",
+        "Assign corrective actions to owners",
+        "Close findings without tracking",
+        "Check whether findings lead to owned remediation.",
+        "Metrics matter when they trigger owned corrective action."
+      ],
+      [
+        "cgrc-q-0158",
+        "Trust revocation",
+        "Leave partner keys enabled",
+        "Verify and revoke accounts and keys",
+        "Wait for the next access review",
+        "Check directory accounts and partner trust against authoritative records.",
+        "Revoking all trust elements prevents access from surviving retirement."
+      ]
+    ]
+  ]
+]

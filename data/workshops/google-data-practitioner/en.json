@@ -1,0 +1,137 @@
+[
+  [
+    "Morning export stalled",
+    "A retailer's scheduled SaaS export no longer appears in the reporting table. Restore the supported source path and confirm the next scheduled load is queryable.",
+    [
+      [
+        "gdp-q-0001",
+        "Transfer method",
+        "Custom streaming pipeline",
+        "Managed transfer service",
+        "External table",
+        "Check whether the source is supported and the need is scheduled ingestion.",
+        "The managed transfer service supports scheduled inbound transfers for supported sources."
+      ]
+    ]
+  ],
+  [
+    "Orders counted twice",
+    "A weekly order report is inflated because each completed order has several event rows. Make the count reflect completed orders in the reporting week.",
+    [
+      [
+        "gdp-q-0015",
+        "Order count expression",
+        "COUNT(order_id)",
+        "COUNT(DISTINCT order_id)",
+        "COUNT(DISTINCT customer_id)",
+        "Keep the stable order identifier and count it once after filtering to completion events.",
+        "Distinct order IDs prevent repeated completion events from inflating the weekly count."
+      ]
+    ]
+  ],
+  [
+    "Access survives role removal",
+    "An analyst can still read one object after their bucket role was removed. Close the remaining access path and confirm the bucket's current access model.",
+    [
+      [
+        "gdp-q-0050",
+        "Object access source",
+        "Keep object ACL grant",
+        "Remove object ACL grant",
+        "Add public access prevention exception",
+        "Inspect ACLs as well as IAM when fine-grained access is enabled.",
+        "In fine-grained mode, an object ACL can continue to grant access after an IAM role is removed."
+      ]
+    ]
+  ],
+  [
+    "Curated dataset rollout",
+    "A team is loading approved records into a restricted dataset for analysts. Set the access boundary and schedule the SQL model workflow with visible run status.",
+    [
+      [
+        "gdp-q-0049",
+        "Analyst data scope",
+        "Project-wide data access",
+        "Curated dataset access",
+        "Public linked dataset",
+        "Grant dataset scope for the curated data and only the job permission needed to query.",
+        "Dataset-scoped access limits browsing to the approved data while the query job permission supports execution."
+      ],
+      [
+        "gdp-q-0046",
+        "Workflow scheduling source",
+        "Schedule each SQL statement separately",
+        "Schedule workflow actions from a release configuration",
+        "Run all actions manually",
+        "Use the release configuration to select workflow actions and schedule their execution.",
+        "Dataform workflow configurations schedule selected actions and expose execution status."
+      ]
+    ]
+  ],
+  [
+    "Recoverable archive policy",
+    "A records team stores long-lived reports and needs a controlled transition and recovery plan. Configure the target storage class, account for current objects, and verify recovery rather than trusting job status.",
+    [
+      [
+        "gdp-q-0057",
+        "Existing object transition",
+        "Assume default change updates old objects",
+        "Add an explicit transition for existing objects",
+        "Rewrite the bucket location",
+        "A default class change applies to new objects, so plan a transition for objects already stored.",
+        "Changing the default does not change existing objects; explicit transitions are needed."
+      ],
+      [
+        "gdp-q-0064",
+        "Recovery evidence",
+        "Backup job success only",
+        "Restore test with application validation",
+        "Object count after backup",
+        "Restore data in a test and check the application behavior against the recovery need.",
+        "A successful backup capture does not prove that the service can be restored and validated."
+      ]
+    ]
+  ],
+  [
+    "Regional analytics recovery",
+    "A clinic needs a regional analytics design with sensitive fields. Use approved warehouse transformations. At most 12 hours of data may be lost and service must return within four hours.",
+    [
+      [
+        "gdp-q-0040",
+        "SQL transformation executor",
+        "Dataform executes the relational logic",
+        "BigQuery SQL executes the relational logic",
+        "Dataflow executes every warehouse SQL model",
+        "Separate the component that executes SQL from the tool that organizes its actions and dependencies.",
+        "BigQuery SQL performs the relational transformation, while Dataform can organize SQL actions and dependencies."
+      ],
+      [
+        "gdp-q-0065",
+        "Bucket recovery location",
+        "Single region only",
+        "Dual-region or multi-region location",
+        "Move objects to a new path after outage",
+        "Choose a location with cross-region redundancy that keeps the existing object paths usable.",
+        "Dual-region and multi-region locations offer cross-region redundancy, while replication remains asynchronous."
+      ],
+      [
+        "gdp-q-0063",
+        "Recovery objectives (RPO ≤ 12 h · RTO ≤ 4 h)",
+        "RPO 4 hours, RTO 12 hours",
+        "RPO 12 hours, RTO 4 hours",
+        "RPO and RTO both 12 hours",
+        "Record acceptable data loss separately from the time to restore service.",
+        "RPO describes acceptable data loss, while RTO describes restoration time."
+      ],
+      [
+        "gdp-q-0052",
+        "Scheduled job identity",
+        "Use a staff owner account",
+        "Dedicated workload identity with required data permissions",
+        "Grant bucket policy administration",
+        "Give automation its own identity and only the permissions needed to write to the dataset.",
+        "A dedicated workload identity with limited data permissions separates automation from a person and limits exposure."
+      ]
+    ]
+  ]
+]

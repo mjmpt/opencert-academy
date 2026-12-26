@@ -1,0 +1,137 @@
+[
+  [
+    "Open the posting window",
+    "A new company code is ready for its first test document, but the posting period check rejects the date. Prepare the required period control.",
+    [
+      [
+        "cts4fi-q-0007",
+        "Period readiness",
+        "Assign a period variant but leave the current period closed",
+        "Assign the period variant and open the current period for relevant account types",
+        "Open all periods for every account type",
+        "Check both the structural assignment and whether the target period is open.",
+        "A new code needs its period variant assigned and the current period open for the posting to succeed."
+      ]
+    ]
+  ],
+  [
+    "Separate document numbering",
+    "A finance change adds a travel document type. Keep document identities unique and make the travel entry rule clear.",
+    [
+      [
+        "cts4fi-q-0014",
+        "Number intervals",
+        "Allow the new type to share an overlapping interval",
+        "Assign a non-overlapping number interval",
+        "Reuse another type's interval and prefix the display only",
+        "Document types must not be able to propose the same number.",
+        "Non-overlapping intervals prevent different types from creating duplicate document numbers."
+      ]
+    ]
+  ],
+  [
+    "Hold the suspected duplicate",
+    "AP receives a second copy of an invoice while the first is being checked. Prevent payment while the team investigates.",
+    [
+      [
+        "cts4fi-q-0027",
+        "Payment proposal eligibility",
+        "Leave the item unblocked",
+        "Set a payment block on the item",
+        "Clear the item before checking the duplicate",
+        "Use the control that keeps an open item out of payment proposals.",
+        "A payment block excludes the item from payment proposals during investigation."
+      ]
+    ]
+  ],
+  [
+    "Run the valuation close",
+    "The quarter end team needs a reviewed receivable allowance to reach the ledger with a controlled reversal date. Set the run and transfer decisions.",
+    [
+      [
+        "cts4fi-q-0040",
+        "Post valuation result",
+        "Run calculation only and close the period",
+        "Review the proposal, then transfer it to generate adjustment postings",
+        "Manually edit customer balances after calculation",
+        "A calculation proposal and a ledger posting are separate steps.",
+        "Transfer generates the adjustment postings after the proposal is reviewed."
+      ],
+      [
+        "cts4fi-q-0043",
+        "Reversal date",
+        "Reverse on the key date",
+        "Set reversal for the next day",
+        "Do not schedule a reversal",
+        "The adjustment should support key date reporting and then clear from the following day.",
+        "Next day reversal preserves the key date valuation while cleaning up the temporary adjustment."
+      ]
+    ]
+  ],
+  [
+    "Complete the asset readiness review",
+    "A new machine class is being prepared for capitalization. Confirm its posting setup and inspect planned depreciation before ledger impact.",
+    [
+      [
+        "cts4fi-q-0074",
+        "Asset class defaults",
+        "Create the class without account determination relevance",
+        "Set the class defaults for grouping, screen layout, depreciation keys, and account determination relevance",
+        "Copy unrelated defaults and skip review",
+        "Asset masters inherit key grouping and depreciation defaults from their class.",
+        "Asset class defaults guide master creation and determine posting relevance."
+      ],
+      [
+        "cts4fi-q-0080",
+        "Depreciation preview",
+        "Post the depreciation run before review",
+        "Run planned depreciation for review before posting",
+        "Change useful lives until the ledger amount looks right",
+        "Choose the run mode that calculates values without ledger effects.",
+        "A planned run can be reviewed and repeated without posting to the ledger."
+      ]
+    ]
+  ],
+  [
+    "Close the machine project",
+    "A production hall project is ready for finance close. Settle costs only when completion evidence exists, finish valuation work, then control the year end posting window.",
+    [
+      [
+        "cts4fi-q-0094",
+        "Settlement timing",
+        "Settle the unfinished hall into the building asset now",
+        "Settle to the building asset after completion evidence exists",
+        "Leave the project permanently as an asset under construction",
+        "Settlement timing affects when depreciation starts and how the balance is classified.",
+        "Waiting for completion evidence prevents depreciation from starting on an asset that is not ready."
+      ],
+      [
+        "cts4fi-q-0077",
+        "Asset posting accounts",
+        "Skip account determination until the first acquisition",
+        "Assign balance sheet, depreciation, and gain or loss accounts for the asset class and transaction",
+        "Post directly to a reconciliation account",
+        "Trace which accounts asset transactions need before the first posting.",
+        "Account determination routes asset transactions into the correct FI accounts."
+      ],
+      [
+        "cts4fi-q-0101",
+        "Period close sequence",
+        "Lock periods before transferring valuation proposals",
+        "Complete subledger work and valuation transfers before period locks",
+        "Lock ordinary periods and postpone reconciliation",
+        "Keep correction and valuation work possible before applying posting locks.",
+        "Completing subledger and valuation work before locks avoids freezing known errors into the ledger."
+      ],
+      [
+        "cts4fi-q-0103",
+        "Year end adjustment access",
+        "Reopen ordinary periods for all users",
+        "Use authorised special periods for documented year end adjustments",
+        "Post the adjustment into a prior ordinary period without authorization",
+        "Preserve ordinary period closure while reserving a controlled year end route.",
+        "Special periods support authorised closing adjustments without broadly reopening ordinary periods."
+      ]
+    ]
+  ]
+]

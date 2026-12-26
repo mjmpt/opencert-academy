@@ -1,0 +1,137 @@
+[
+  [
+    "Falta la clave del perfil",
+    "Un formulario de soporte guarda un campo de usuario cuya etiqueta contiene un espacio. Restaura la lectura para que el perfil exportado muestre el valor guardado.",
+    [
+      [
+        "jsa-q-0002",
+        "Lectura del campo del perfil",
+        "profile.full name",
+        "profile[\"full name\"]",
+        "profile.name",
+        "Usa la clave de texto exacta entre corchetes cuando no sea un identificador válido.",
+        "El acceso entre corchetes lee la propiedad guardada con esa clave de texto exacta."
+      ]
+    ]
+  ],
+  [
+    "Los cambios del borrador afectan la copia guardada",
+    "Al editar un ticket, se cambia una etiqueta anidada del borrador y también se modifica inesperadamente la versión guardada. Crea una copia guardada independiente antes de la siguiente edición.",
+    [
+      [
+        "jsa-q-0008",
+        "Método para copiar una instantánea",
+        "Object.assign({}, draft)",
+        "structuredClone(draft)",
+        "JSON.stringify(draft)",
+        "Una copia superficial sigue compartiendo objetos anidados. Elige una copia que duplique de forma recursiva los datos anidados compatibles.",
+        "structuredClone copia recursivamente los objetos y arreglos anidados, por lo que la copia es independiente."
+      ]
+    ]
+  ],
+  [
+    "La página de error de fetch se trata como datos",
+    "Una página de estado muestra el cuerpo de una respuesta después de que el servicio devuelve HTTP 404. Mantén el manejo normal de datos cuando la solicitud tenga éxito y muestra un error si el estado HTTP indica un fallo.",
+    [
+      [
+        "jsa-q-0059",
+        "Comprobación de la respuesta HTTP",
+        "Suponer que fetch rechaza con 404",
+        "Comprobar response.ok antes de usar el cuerpo",
+        "Reintentar cada cuerpo de respuesta como si fuera un éxito",
+        "Los errores de red rechazan la promesa, pero un estado HTTP de error no impide que fetch la resuelva.",
+        "fetch se resuelve con estados HTTP de error, así que el código debe comprobar el estado de la respuesta."
+      ]
+    ]
+  ],
+  [
+    "Comportamiento de la clase Ticket",
+    "Un registro de ticket necesita un estado predeterminado y un contador compartido entre todas las instancias. Configura por separado la inicialización de cada instancia y el seguimiento a nivel de clase.",
+    [
+      [
+        "jsa-q-0018",
+        "Estado inicial del ticket",
+        "status se asigna solo en la primera llamada",
+        "public status = \"open\"",
+        "static status = \"open\"",
+        "Asigna a cada instancia nueva su valor predeterminado con una declaración de campo public.",
+        "Una declaración de campo public inicializa el campo en cada instancia nueva."
+      ],
+      [
+        "jsa-q-0019",
+        "Recuento compartido de tickets",
+        "count en cada instancia",
+        "static count en la clase",
+        "count heredado de un objeto prototipo",
+        "Guarda el valor compartido en la clase y accede a él mediante el nombre de la clase.",
+        "Los miembros static pertenecen a la clase y se invocan mediante su nombre."
+      ]
+    ]
+  ],
+  [
+    "Actualización segura del registro",
+    "Copia el perfil de una persona del equipo y cambia el campo region de nivel superior. Deja intacto el objeto address anidado y rechaza la configuración JSON mal formada.",
+    [
+      [
+        "jsa-q-0007",
+        "Estrategia para copiar el perfil",
+        "Hacer una copia superficial y luego editar la dirección anidada",
+        "Usar una copia superficial y dejar intacta la dirección anidada",
+        "Asignar la referencia al perfil original",
+        "Una copia superficial comparte referencias anidadas. Decide si debes editar o aislar ese valor anidado.",
+        "Una copia superficial copia referencias un nivel hacia abajo, así que ambos objetos apuntan a la misma dirección anidada."
+      ],
+      [
+        "jsa-q-0035",
+        "Comportamiento al analizar la configuración",
+        "Aceptar comas finales sin avisar",
+        "Usar JSON.parse y gestionar su error",
+        "Quitar toda la puntuación antes de cargar",
+        "Analiza la configuración como JSON y gestiona el error del analizador si el texto está mal formado.",
+        "JSON.parse valida el texto y lanza un error si la entrada está mal formada."
+      ]
+    ]
+  ],
+  [
+    "Flujo fiable de notificaciones de tickets",
+    "Una página de tickets necesita actualizar el estado de forma asíncrona, usar una función callback que conserve su objeto receptor, limpiar la carga de forma concisa y tener una función auxiliar local para obtener IDs de ticket únicos. Configura el flujo para que los errores sigan visibles y los objetos integrados compartidos no se modifiquen.",
+    [
+      [
+        "jsa-q-0057",
+        "Seguimiento del estado de actualización",
+        "Seguir solo el éxito o el fallo",
+        "Seguir pending, fulfilled o rejected",
+        "Marcar como fulfilled todos los valores devueltos",
+        "Representa la operación asíncrona como pending hasta que se resuelva o se rechace.",
+        "Estos son los tres estados de una promesa según la terminología de la especificación que usa MDN."
+      ],
+      [
+        "jsa-q-0051",
+        "Vinculación del callback de notificación",
+        "Pasar directamente el método separado del objeto",
+        "Pasar method.bind(ticketPanel)",
+        "Copiar el método a una variable global",
+        "Vincula el receptor antes de pasar el método como callback.",
+        "bind devuelve una función cuyo this queda fijado al objeto indicado."
+      ],
+      [
+        "jsa-q-0058",
+        "Limpieza del indicador de carga",
+        "Ocultar el indicador solo en la rama de éxito",
+        "Usar finally para la limpieza",
+        "Ocultar el indicador antes de esperar la solicitud",
+        "Coloca la limpieza en un paso final que se ejecute tanto si la promesa se resuelve como si se rechaza.",
+        "finally se ejecuta después de la resolución o el rechazo y sirve para limpiar."
+      ],
+      [
+        "jsa-q-0042",
+        "Ubicación de la función auxiliar para IDs únicos",
+        "Añadir la función auxiliar a Array.prototype",
+        "Usar una función auxiliar local",
+        "Reemplazar el comportamiento integrado de Set",
+        "Mantén la función auxiliar en el ámbito local para no cambiar los arreglos en la página ni en sus bibliotecas.",
+        "La composición y las funciones auxiliares mantienen la extensión dentro del proyecto."
+      ]
+    ]
+  ]
+]

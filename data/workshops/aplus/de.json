@@ -1,0 +1,137 @@
+[
+  [
+    "Angeschwollenes Laptop sichern",
+    "Eine Person meldet ein angehobenes Touchpad und Gehäuse. Legen Sie die sofortige Maßnahme fest.",
+    [
+      [
+        "aplus-q-0001",
+        "Zustand des Akkus",
+        "Gehäuse flach drücken",
+        "Nutzung beenden und Gerät isolieren",
+        "weiter aufladen",
+        "Behandeln Sie die Schwellung als Akkugefahr.",
+        "Ein aufgeblähter Lithium-Ionen-Akku stellt eine Brandgefahr dar."
+      ]
+    ]
+  ],
+  [
+    "Domänenerkennung reparieren",
+    "Eine Workstation kann ihren Domain Controller nicht finden. Als DNS-Server ist ein öffentlicher Resolver konfiguriert.",
+    [
+      [
+        "aplus-q-0100",
+        "DNS-Server",
+        "8.8.8.8",
+        "internes DNS, das Domain Controller findet",
+        "öffentliches DNS des Routers",
+        "Verweisen Sie den Client auf den DNS-Dienst der Domäne.",
+        "Domain-Clients benötigen DNS, das Domain Controller finden kann."
+      ]
+    ]
+  ],
+  [
+    "Dateiverschlüsselung eindämmen",
+    "Auf einem PC wird eine Lösegeldforderung angezeigt. Dateien auf einer verbundenen Freigabe werden umbenannt. Wählen Sie die erste Reaktion.",
+    [
+      [
+        "aplus-q-0152",
+        "Eindämmung",
+        "Netzwerk für Scans verbunden lassen",
+        "Verbindung zum Netzwerk trennen",
+        "neu starten und Anmeldung erneut versuchen",
+        "Unterbinden Sie zuerst den Zugriff auf andere Systeme.",
+        "Durch das Trennen der Netzwerkverbindung wird weitere Verschlüsselung begrenzt."
+      ]
+    ]
+  ],
+  [
+    "Zugriff sicher regeln",
+    "Eine Teamfreigabe erlaubt weitreichenden Zugriff, die NTFS-Berechtigungen sind jedoch enger gefasst. Legen Sie den vorgesehenen Berechtigungsansatz fest und prüfen Sie den Benutzerzugriff.",
+    [
+      [
+        "aplus-q-0102",
+        "Freigabeberechtigung",
+        "Everyone mit Full Control",
+        "rollenbasierter Zugriff auf die Freigabe",
+        "alle Freigabeberechtigungen entfernen",
+        "Vermeiden Sie eine pauschale Freigabe.",
+        "Der effektive Netzwerkzugriff entspricht dem engeren Ergebnis aus Freigabe- und NTFS-Berechtigungen."
+      ],
+      [
+        "aplus-q-0120",
+        "Ordnerzugriff",
+        "zur Vereinfachung auf alle Finanzordner zugreifen",
+        "nur den für die Aufgabe benötigten Zugriff gewähren",
+        "gemeinsames Administratorkonto",
+        "Gewähren Sie nur den für die Aufgabe erforderlichen Zugriff.",
+        "Benutzer sollten nur den Zugriff erhalten, den sie für ihre Arbeit benötigen."
+      ]
+    ]
+  ],
+  [
+    "Kontrolliertes Update planen",
+    "Ein Business-Laptop benötigt eine unterstützte Betriebssystemänderung. Die Person muss ihre Daten behalten. Wählen Sie Bereitstellung und Sicherungsmaßnahmen.",
+    [
+      [
+        "aplus-q-0110",
+        "Upgrade-Methode",
+        "Neuinstallation ohne Sicherung",
+        "In-Place-Upgrade nach Bereitschaftsprüfung",
+        "auf Werkseinstellungen zurücksetzen",
+        "Wählen Sie die Methode, bei der Apps, Einstellungen und Dateien erhalten bleiben.",
+        "Bei In-Place-Upgrades bleiben Apps, Einstellungen und Dateien erhalten."
+      ],
+      [
+        "aplus-q-0164",
+        "Rollback",
+        "keine Wiederherstellungsmaßnahme",
+        "dokumentierter Rollback auf den vorherigen Zustand",
+        "fehlgeschlagenes Update wiederholen",
+        "Legen Sie fest, wie der vorherige Zustand wiederhergestellt wird.",
+        "Ein Rollback-Plan führt das System auf seinen vorherigen Zustand zurück."
+      ]
+    ]
+  ],
+  [
+    "Sichere Wiederherstellung im Büro planen",
+    "Eine Person meldet verdächtige Kontoaktivitäten, während eine Workstation die Domäne nicht erreichen kann. Außerdem benötigt das Büro einen kontrollierten Update-Plan, bei dem Benutzerdaten wiederhergestellt werden können.",
+    [
+      [
+        "aplus-q-0151",
+        "Kontoreaktion",
+        "Weiterleitungsregel ignorieren",
+        "als Kompromittierung behandeln und untersuchen",
+        "Postfach sofort löschen",
+        "Sichern Sie Beweise und untersuchen Sie die unerwartete Regel.",
+        "Unerwartete E-Mails und Weiterleitungen weisen auf eine Konto-Kompromittierung hin."
+      ],
+      [
+        "aplus-q-0101",
+        "Netzwerkprofil",
+        "Public-Profil",
+        "Private-Profil für das vertrauenswürdige Büronetzwerk",
+        "Firewall ausschalten",
+        "Verwenden Sie das Profil, das genehmigte lokale Erkennung ermöglicht.",
+        "Bei Public-Profilen sind Erkennung und Freigabe deaktiviert."
+      ],
+      [
+        "aplus-q-0103",
+        "Upgrade-Bereitschaft",
+        "ohne Prüfung bereitstellen",
+        "Hardware- und Anwendungsanforderungen prüfen",
+        "annehmen, dass alle Geräte identisch sind",
+        "Prüfen Sie die Geräteanforderungen vor dem Rollout.",
+        "Systemanforderungen sollten vor der Bereitstellung geprüft werden."
+      ],
+      [
+        "aplus-q-0165",
+        "Dringende Patch-Änderung",
+        "bis zum nächsten regulären Zyklus warten",
+        "Notfalländerung dokumentieren und prüfen",
+        "Patch ohne Protokollierung installieren",
+        "Handeln Sie schnell und führen Sie zugleich Änderungsprotokolle und eine Prüfung durch.",
+        "Auch Notfalländerungen müssen dokumentiert und geprüft werden."
+      ]
+    ]
+  ]
+]

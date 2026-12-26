@@ -1,0 +1,137 @@
+[
+  [
+    "Split the command evidence",
+    "An incident ticket needs standard output in run.log and standard error in error.log. Keep each stream available after the command completes.",
+    [
+      [
+        "rhcsa-q-0001",
+        "shell output and error files (stdout → run.log · stderr → error.log)",
+        "command > run.log 2>&1",
+        "command > run.log 2> error.log",
+        "command 2> run.log > error.log",
+        "Check which file descriptor each operator redirects.",
+        "The > operator writes standard output to run.log and 2> writes standard error to error.log."
+      ]
+    ]
+  ],
+  [
+    "Verify the rebuilt host",
+    "A rebuilt server presents a changed SSH fingerprint during the maintenance window. The ticket requires a trusted identity check before reconnecting.",
+    [
+      [
+        "rhcsa-q-0005",
+        "changed SSH host key",
+        "Accept the new key because the rebuild was scheduled",
+        "Verify the fingerprint through a trusted channel",
+        "Disable host key checking for this connection",
+        "A scheduled rebuild does not prove which host answered.",
+        "A trusted fingerprint check distinguishes the rebuilt host from an impostor."
+      ]
+    ]
+  ],
+  [
+    "Restore the package state",
+    "After a package installation, the change record needs proof of the installed version. A separate cleanup ticket also reports an unused runtime.",
+    [
+      [
+        "rhcsa-q-0019",
+        "installed package verification",
+        "Use the installer output as proof",
+        "Query the installed RPM package state",
+        "Check only the package repository metadata",
+        "Verify the resulting system state independently.",
+        "An RPM query reports the installed package and version."
+      ]
+    ]
+  ],
+  [
+    "Fix group access safely",
+    "Operations staff can see a file name but cannot open the file in a shared directory. Keep the existing file permissions and repair the missing access needed to reach it.",
+    [
+      [
+        "rhcsa-q-0015",
+        "directory traversal permission",
+        "Remove read permission from the directory",
+        "Grant execute permission on the directory to ops",
+        "Grant write permission on the file to ops",
+        "Directory access controls whether a named file can be reached.",
+        "Execute permission allows traversal to files in the directory."
+      ],
+      [
+        "rhcsa-q-0023",
+        "runtime cleanup decision",
+        "Remove all runtimes with the application",
+        "Check dependencies, then remove the unused runtime separately",
+        "Leave the runtime removal implicit in application removal",
+        "Treat the application and runtime as separate installed objects.",
+        "A dependency check supports a deliberate second removal step."
+      ]
+    ]
+  ],
+  [
+    "Schedule and preserve incident evidence",
+    "A host needs a planned overnight shutdown with a warning to logged-in users. The incident record also needs journal entries from before the reboot.",
+    [
+      [
+        "rhcsa-q-0029",
+        "scheduled shutdown",
+        "shutdown -h now",
+        "shutdown -h +15",
+        "reboot -f",
+        "Choose a delayed transition that warns users and can be canceled.",
+        "shutdown -h +15 schedules poweroff and warns logged-in users."
+      ],
+      [
+        "rhcsa-q-0037",
+        "journal persistence",
+        "Keep journal only under /run",
+        "Enable disk-backed journal storage under /var/log/journal",
+        "Clear the journal before the reboot",
+        "Select storage that remains after the system restarts.",
+        "Disk-backed journal storage preserves entries across reboots."
+      ]
+    ]
+  ],
+  [
+    "Recover the service and its history",
+    "A login fault is being investigated during business hours, and a previous boot contains useful evidence. Plan the recovery action with its service impact understood, then make the prior boot journal available.",
+    [
+      [
+        "rhcsa-q-0008",
+        "rescue target transition",
+        "Isolate rescue.target without notifying users",
+        "Schedule a change window before isolating rescue.target",
+        "Run isolate rescue.target as a harmless read-only check",
+        "Isolating a target changes active units immediately.",
+        "Rescue isolation stops units outside the target and can disrupt sessions."
+      ],
+      [
+        "rhcsa-q-0040",
+        "previous boot journal selection",
+        "journalctl -b 0",
+        "journalctl -b -1",
+        "journalctl --since today",
+        "Use the boot selector for the boot before the current one.",
+        "The -b -1 selector reads the previous boot when storage is persistent."
+      ],
+      [
+        "rhcsa-q-0003",
+        "pipeline failure diagnosis",
+        "Assume wc success proves every earlier stage succeeded",
+        "Check each pipeline stage when the final count is zero",
+        "Replace the input with an empty file",
+        "A successful last command does not prove earlier pipeline stages worked.",
+        "The pipeline status normally reflects the last command, so inspect intermediate failures."
+      ],
+      [
+        "rhcsa-q-0010",
+        "hard link after package replacement",
+        "Assume the hard link follows the original pathname",
+        "Check the hard link content because replacement can leave its old inode",
+        "Remove the hard link to restore the replaced file",
+        "A hard link refers to an inode rather than tracking a pathname.",
+        "Package replacement can create a new inode while the hard link retains the old content."
+      ]
+    ]
+  ]
+]

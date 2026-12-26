@@ -1,0 +1,137 @@
+[
+  [
+    "Nightly scoring",
+    "A retailer needs next morning scores for a full customer file and wants no always-on inference endpoint. Configure a cost-conscious run.",
+    [
+      [
+        "aif-q-0001",
+        "Run mode",
+        "Persistent endpoint",
+        "Batch transform",
+        "Interactive notebook",
+        "Choose offline processing for a dataset with no immediate response need.",
+        "Batch transform scores a dataset without a persistent endpoint."
+      ]
+    ]
+  ],
+  [
+    "Grounded support answers",
+    "Internal procedures change monthly. Staff need current answers with source references, and the assistant should avoid unsupported claims.",
+    [
+      [
+        "aif-q-0018",
+        "Knowledge source",
+        "Static prompt copy",
+        "RAG with a Bedrock Knowledge Base",
+        "Fine-tune on last year's manual",
+        "Retrieve current passages when each question arrives.",
+        "RAG can use current documents and return citations."
+      ]
+    ]
+  ],
+  [
+    "Control the tool call",
+    "A support assistant can issue refunds through a tool. A prompt injection attempt shows that user text can request an unauthorized action. Add an external control.",
+    [
+      [
+        "aif-q-0023",
+        "Action approval",
+        "Let the model approve every refund",
+        "Require an approval step and least-privilege tool access",
+        "Give the tool administrator permissions",
+        "Constrain the action outside the model's response.",
+        "Approval and least privilege limit harm from prompt injection."
+      ]
+    ]
+  ],
+  [
+    "Private assistant endpoint",
+    "A VPC-hosted application calls a foundation model service. The network policy forbids public internet transit, and repeated calls send the same large instruction prefix.",
+    [
+      [
+        "aif-q-0075",
+        "Service connectivity",
+        "Public internet route",
+        "AWS PrivateLink interface endpoint",
+        "Public IP allowlist",
+        "Use private service connectivity from the VPC.",
+        "PrivateLink reaches supported services without public internet transit."
+      ],
+      [
+        "aif-q-0059",
+        "Repeated prompt prefix",
+        "Send the full prefix on every request",
+        "Use prompt caching for the stable prefix",
+        "Move the user question into the cached prefix",
+        "Keep stable prompt content reusable across calls.",
+        "Prompt caching can reduce latency and input token cost."
+      ]
+    ]
+  ],
+  [
+    "Review the model release",
+    "A regulated team is preparing a model release. It needs a durable governance record and a decision that weighs explainability against a small quality gain.",
+    [
+      [
+        "aif-q-0072",
+        "Model record",
+        "Keep only an endpoint name",
+        "Store purpose and approvals in a Model Card",
+        "Record only the training date",
+        "Use one record for purpose, training, evaluation, risk, and approvals.",
+        "Model Cards capture the information needed for governance."
+      ],
+      [
+        "aif-q-0074",
+        "Decision model",
+        "Choose the opaque model for any accuracy gain",
+        "Prefer the transparent model when the performance gain is small",
+        "Skip fairness testing because both models were scored",
+        "Make explainability part of the decision for regulated use.",
+        "A small performance gain may not justify reduced interpretability."
+      ]
+    ]
+  ],
+  [
+    "Safe document assistant",
+    "A service answers from a document collection and can return sensitive customer data. Prepare its retrieval and response controls, then add a monitoring trail for resource configurations.",
+    [
+      [
+        "aif-q-0057",
+        "Answer source",
+        "Answer only from model memory",
+        "Use current retrieved passages with citations",
+        "Paste every manual into each request",
+        "Ground answers in current source material.",
+        "RAG retrieves current passages and can return citations."
+      ],
+      [
+        "aif-q-0069",
+        "Sensitive output",
+        "Allow phone numbers in responses",
+        "Mask phone numbers with a sensitive information filter",
+        "Block all document retrieval",
+        "Use a guardrail filter to redact sensitive values.",
+        "Guardrails can mask personally identifiable information."
+      ],
+      [
+        "aif-q-0078",
+        "Configuration history",
+        "Keep only the latest bucket state",
+        "Use AWS Config to record configurations and evaluate rules",
+        "Rely on a monthly screenshot",
+        "Keep dated configuration evidence and flag changes.",
+        "AWS Config records resource state over time and evaluates compliance."
+      ],
+      [
+        "aif-q-0031",
+        "Release evidence",
+        "Skip model documentation after deployment",
+        "Maintain a Model Card with risk and evaluation details",
+        "Save only user prompts",
+        "Keep intended use and evaluation evidence with the model.",
+        "A Model Card documents purpose, evaluation, and risk."
+      ]
+    ]
+  ]
+]

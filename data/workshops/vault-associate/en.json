@@ -1,0 +1,137 @@
+[
+  [
+    "The runner can sign in but cannot read",
+    "A deployment runner completes AppRole login, then gets permission denied on its KV v2 request. Restore the intended report access and keep the grant limited to the requested path.",
+    [
+      [
+        "vault-q-0024",
+        "Application policy path",
+        "kv-app/data/billing/*",
+        "kv-apps/data/billing/*",
+        "kv-apps/metadata/billing/*",
+        "Compare the policy prefix with the actual engine mount and the KV v2 data endpoint.",
+        "The policy path must include the actual mount name and data prefix so it matches the request."
+      ]
+    ]
+  ],
+  [
+    "Workload assertion rejected",
+    "A build runner presents an assertion from https://issuer.example but login fails after a configuration change. Restore issuer validation while retaining claim checks.",
+    [
+      [
+        "vault-q-0004",
+        "Expected JWT issuer (iss = https://issuer.example)",
+        "https://old-issuer.example",
+        "https://issuer.example",
+        "https://any-issuer.example",
+        "Check which issuer signed the runner assertion before loosening role constraints.",
+        "Configuring the expected issuer lets Vault validate the signed assertion against the intended workload source."
+      ]
+    ]
+  ],
+  [
+    "Two identities, one employee",
+    "An employee signs in through LDAP and later through OIDC. The access review needs both verified logins associated with one person, with neither alias discarded.",
+    [
+      [
+        "vault-q-0010",
+        "Identity mapping",
+        "Create two unrelated entities",
+        "Link both auth aliases to one entity",
+        "Replace both aliases with a shared policy name",
+        "Keep the auth identities and the shared person record as separate concepts.",
+        "An entity can associate aliases from multiple auth methods while preserving their distinct login sources."
+      ]
+    ]
+  ],
+  [
+    "Separate the application grants",
+    "An ingestion job writes its own subtree and a reporting job reads a separate subtree. Split their policies so each token receives only its job's required access.",
+    [
+      [
+        "vault-q-0029",
+        "Ingestion policy boundary",
+        "One shared mount-wide read and write grant",
+        "Dedicated write grant for the ingestion subtree",
+        "Read and delete grant for the reporting subtree",
+        "Start by matching the ingestion token's operations to its own subtree.",
+        "A dedicated policy constrains ingestion to its write responsibility and avoids bundling unrelated reporting access."
+      ],
+      [
+        "vault-q-0028",
+        "Reporting policy capability",
+        "Read and list across the mount",
+        "Read the known report path",
+        "Update and delete the report path",
+        "The reporting process reads a known value and does not enumerate keys.",
+        "Read access to the known path matches the stated need without adding listing or modification rights."
+      ]
+    ]
+  ],
+  [
+    "Retire the exposed service credential",
+    "An incident responder has the accessor for one compromised service token. Contain that credential without exposing its token ID or disturbing other service sessions.",
+    [
+      [
+        "vault-q-0041",
+        "Containment target",
+        "Revoke every token issued by the role",
+        "Revoke the identified token by accessor",
+        "Revoke the responder's current token",
+        "Use the recorded accessor to target the credential in the incident record.",
+        "Revoking by the verified accessor invalidates the identified token without handling its secret ID."
+      ],
+      [
+        "vault-q-0040",
+        "Metadata lookup input",
+        "Paste the token ID into the incident ticket",
+        "Look up metadata using the accessor",
+        "Look up the accessor as a new token",
+        "Choose the identifier intended for permitted metadata lookup.",
+        "An accessor supports token metadata lookup without revealing or presenting the token ID."
+      ]
+    ]
+  ],
+  [
+    "Restore the service before the next run",
+    "A maintenance job outlasts its current token, and the next deployment will issue a short-lived child credential. Set a viable lifecycle for the job and preserve parent revocation at closeout.",
+    [
+      [
+        "vault-q-0045",
+        "Maintenance job credential",
+        "Nonrenewable token with 30 minute TTL",
+        "Renewable credential or reauthentication before expiry",
+        "Batch token with 30 minute TTL and no retry",
+        "Compare the job's 90 minute duration with the effective TTL and renewal path.",
+        "The job needs a valid way to remain authenticated past the current 30 minute lifetime."
+      ],
+      [
+        "vault-q-0046",
+        "Deployment child relationship",
+        "Create an orphan child token",
+        "Keep the child attached to its parent",
+        "Use the parent token directly for the job",
+        "The ticket requires closeout revocation to stop the deployment child too.",
+        "A normal child keeps its parent relationship, so revoking the parent also revokes descendants."
+      ],
+      [
+        "vault-q-0052",
+        "Issued database credential handle",
+        "Use the username as the lease identifier",
+        "Track the returned lease ID",
+        "Use the Vault token accessor as the lease identifier",
+        "Use the response field that identifies this specific leased issuance.",
+        "The lease ID is the lifecycle handle used to renew or revoke that issuance."
+      ],
+      [
+        "vault-q-0062",
+        "Application record storage",
+        "Assume Vault stores the submitted database records",
+        "Keep records in the application database",
+        "Store plaintext in the Transit key configuration",
+        "Identify which system remains the record store in the approved design.",
+        "Transit performs cryptographic operations on caller data, while the caller remains responsible for record storage."
+      ]
+    ]
+  ]
+]

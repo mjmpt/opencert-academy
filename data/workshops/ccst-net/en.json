@@ -1,0 +1,137 @@
+[
+  [
+    "DHCP recovery",
+    "A laptop cannot reach office services after moving desks. Restore automatic addressing and confirm it receives a routable lease.",
+    [
+      [
+        "ccst-q-0013",
+        "IPv4 address",
+        "169.254.12.8",
+        "DHCP assigned office address",
+        "Static 0.0.0.0/0",
+        "A 169.254 address signals a local fallback, so inspect lease assignment first.",
+        "A link local fallback appears when IPv4 DHCP assignment fails."
+      ]
+    ]
+  ],
+  [
+    "Voice call quality",
+    "A desk phone has choppy calls while nearby users report normal data access. Identify the delay pattern and collect a useful comparison.",
+    [
+      [
+        "ccst-q-0005",
+        "Call symptom classification",
+        "Low throughput",
+        "High jitter",
+        "High bandwidth",
+        "Compare the changing delay values, not the bulk transfer rate.",
+        "Variable delay is jitter and can harm voice even when throughput is high."
+      ]
+    ]
+  ],
+  [
+    "Secure device transfer",
+    "A technician must move switch configuration files to a server. Select a transport that protects credentials and file contents.",
+    [
+      [
+        "ccst-q-0015",
+        "File transfer method",
+        "FTP on TCP 21",
+        "SFTP over SSH on TCP 22",
+        "TFTP on UDP 69",
+        "Use the approved file method carried inside an encrypted remote administration protocol.",
+        "SFTP runs over SSH and encrypts credentials and file data."
+      ]
+    ]
+  ],
+  [
+    "Branch subnet remediation",
+    "Two sites need routed VPN access and the support subnet needs room for sixty hosts. Fix overlapping addressing and choose a suitable mask.",
+    [
+      [
+        "ccst-q-0018",
+        "Branch A LAN (B = 192.168.1.0/24)",
+        "192.168.1.0/24",
+        "10.20.1.0/24",
+        "192.168.1.0/24 at both sites",
+        "Give each routed site a unique subnet so VPN routes are unambiguous.",
+        "Identical routed subnets at two sites create ambiguity, so numbering must be unique."
+      ],
+      [
+        "ccst-q-0020",
+        "Support subnet mask",
+        "255.255.255.224",
+        "255.255.255.192",
+        "255.255.255.0",
+        "Six host bits provide 62 usable addresses, enough for the stated need.",
+        "A /26 mask is 255.255.255.192 and provides 62 usable hosts."
+      ]
+    ]
+  ],
+  [
+    "Switch access review",
+    "A moved workstation lands on a printer VLAN and a remote admin still uses an exposed cleartext session. Correct both access settings.",
+    [
+      [
+        "ccst-q-0051",
+        "Workstation port VLAN",
+        "Printer VLAN",
+        "User data VLAN",
+        "Trunk with all VLANs",
+        "Place the workstation in the broadcast and addressing scope intended for users.",
+        "Wrong VLAN membership gives the PC the wrong scope and separates it from user resources."
+      ],
+      [
+        "ccst-q-0061",
+        "Remote switch administration",
+        "Telnet",
+        "SSH",
+        "HTTP console",
+        "Choose encrypted authenticated command access for production administration.",
+        "SSH provides encrypted authenticated command access."
+      ]
+    ]
+  ],
+  [
+    "Office outage investigation",
+    "During a service incident, users cannot reach a share by name, and the network team needs reproducible evidence before making changes. Set the diagnostic and evidence workflow.",
+    [
+      [
+        "ccst-q-0058",
+        "Name resolution test",
+        "Treat numeric ping success as proof DNS works",
+        "Compare name lookup with numeric address access",
+        "Change firewall rules immediately",
+        "If numeric access works but the name fails, test resolution as a separate step.",
+        "Numeric reachability with name failure isolates name resolution."
+      ],
+      [
+        "ccst-q-0057",
+        "Capture handoff",
+        "Unsaved live capture on the technician laptop",
+        "Saved capture with context for peer review",
+        "Screenshot of one packet only",
+        "Preserve the capture and incident context so another analyst can refilter it.",
+        "Saved evidence can be reopened and independently checked."
+      ],
+      [
+        "ccst-q-0054",
+        "Change method",
+        "Change cable, IP, and permission together",
+        "Change one variable and retest",
+        "Apply all suspected fixes before recording results",
+        "Keep each test attributable by changing one variable at a time.",
+        "Changing one variable at a time shows which action affected service."
+      ],
+      [
+        "ccst-q-0069",
+        "Firewall escalation detail",
+        "Report only that the app is blocked",
+        "Provide source, destination, protocol, port, and relevant log evidence",
+        "Ask for a broad allow rule",
+        "Give the firewall administrator the exact flow and evidence needed to find the decisive rule.",
+        "Precise flow details and logs identify the relevant firewall decision."
+      ]
+    ]
+  ]
+]

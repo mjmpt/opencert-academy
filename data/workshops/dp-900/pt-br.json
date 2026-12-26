@@ -1,0 +1,137 @@
+[
+  [
+    "Proteja as gravações de pagamentos",
+    "Um serviço de pagamentos deve concluir cada transferência por inteiro ou revertê-la se uma etapa falhar. Ajuste a carga de trabalho para ter transações confiáveis e de baixa latência.",
+    [
+      [
+        "dp900-q-0011",
+        "Padrão da carga de trabalho de pagamentos",
+        "Use consultas OLAP para cada transferência",
+        "Use um sistema OLTP com transações ACID",
+        "Armazene cada transferência como um arquivo de lake sem validação",
+        "Considere as garantias necessárias para cada pagamento individual.",
+        "Sistemas OLTP lidam com transações cotidianas de baixa latência e garantias ACID."
+      ]
+    ]
+  ],
+  [
+    "Reduza a repetição de dados de clientes",
+    "A equipe de suporte precisa atualizar o endereço de uma empresa em centenas de linhas antigas de chamados após cada mudança. Altere o modelo de dados para reduzir valores repetidos e atualizações inconsistentes.",
+    [
+      [
+        "dp900-q-0021",
+        "Modelo de endereço da empresa",
+        "Copie o endereço para cada linha de chamado",
+        "Armazene os dados da empresa em uma tabela relacionada e faça referência à empresa",
+        "Armazene um endereço no título de um relatório",
+        "Separe o atributo da empresa dos registros repetidos de chamados.",
+        "A normalização reduz a duplicação e evita atualizações inconsistentes entre linhas."
+      ]
+    ]
+  ],
+  [
+    "Escolha a camada de arquivo correta",
+    "Uma equipe de conformidade mantém arquivos fiscais por anos e raramente os recupera. Os auditores podem esperar várias horas até que um arquivo solicitado volte a ficar online.",
+    [
+      [
+        "dp900-q-0033",
+        "Camada de blob para longo prazo",
+        "Camada Hot",
+        "Camada Archive",
+        "Camada Premium SSD",
+        "A equipe aceita horas de restauração em troca de baixo custo de armazenamento.",
+        "Archive é uma camada offline para dados acessados raramente, com latência na ordem de horas."
+      ]
+    ]
+  ],
+  [
+    "Crie o lakehouse curado",
+    "Engenheiros recebem extrações CSV e JSON e precisam publicar tabelas analíticas curadas no Fabric. Preserve primeiro uma cópia bruta e depois prepare os dados para engenharia e BI.",
+    [
+      [
+        "dp900-q-0040",
+        "Sequência de carregamento do pipeline",
+        "Transforme tudo em um servidor separado antes de carregar",
+        "Carregue primeiro os dados brutos no destino e depois transforme-os usando a computação dele",
+        "Descarte os arquivos brutos após copiar somente os totais do relatório",
+        "Escolha o padrão que carrega os dados no destino antes de processá-los ali.",
+        "ELT carrega primeiro os dados brutos no armazenamento de destino e os transforma usando a computação do destino."
+      ],
+      [
+        "dp900-q-0042",
+        "Tabelas compartilhadas do lakehouse",
+        "Mantenha cópias separadas para usuários de Spark e SQL",
+        "Armazene as tabelas Delta uma vez no OneLake para Spark e acesso T-SQL somente leitura",
+        "Exporte cada tabela para CSV antes que os analistas possam consultá-la",
+        "Mantenha uma única cópia de cada tabela disponível pelos caminhos compatíveis de engenharia e análise.",
+        "Um lakehouse do Fabric armazena os dados uma vez no formato Delta para Spark e um endpoint T-SQL somente leitura."
+      ]
+    ]
+  ],
+  [
+    "Separe os pedidos dos relatórios",
+    "Um varejista online precisa de atualizações rápidas de pedidos e de uma visão de lucratividade separada que abranja vários anos. Defina os padrões operacional e analítico e, em seguida, especifique como o modelo de relatório registra vendas e detalhes de produtos.",
+    [
+      [
+        "dp900-q-0013",
+        "Estrutura do banco de dados de pedidos",
+        "Repita os endereços dos clientes em cada linha de pedido",
+        "Normalize os atributos das entidades para armazenar cada um uma única vez",
+        "Coloque todos os pedidos em um único campo de texto livre",
+        "Reduza detalhes repetidos de entidades no modelo transacional.",
+        "A normalização armazena cada atributo de entidade uma única vez e reduz anomalias de atualização."
+      ],
+      [
+        "dp900-q-0012",
+        "Análise histórica de lucratividade",
+        "Execute grandes agregações de tendências no fluxo de pedidos ativo",
+        "Use um sistema OLAP para agregações históricas com muitas leituras",
+        "Use um armazenamento de chave-valor para relatórios agrupados de vários anos",
+        "Escolha o padrão criado para análises históricas complexas.",
+        "Sistemas OLAP oferecem suporte a consultas de tendências históricas e agregações com muitas leituras."
+      ]
+    ]
+  ],
+  [
+    "Forneça uma visão confiável das vendas ao vivo",
+    "Um varejista quer monitorar eventos de vendas recebidos e oferecer aos líderes uma visão clara do desempenho dos produtos. Configure a ingestão de eventos, o processamento de fluxo, a granularidade do modelo e uma visualização de tendência temporal.",
+    [
+      [
+        "dp900-q-0049",
+        "Entrada de eventos de streaming",
+        "Use o Stream Analytics como buffer de ingestão de eventos",
+        "Use o Event Hubs para ingerir e armazenar temporariamente eventos de streaming",
+        "Use o Power BI Desktop para receber eventos dos produtores",
+        "Separe o recebimento do fluxo de eventos da análise dele.",
+        "O Event Hubs ingere e armazena temporariamente eventos de streaming, enquanto o Stream Analytics os processa."
+      ],
+      [
+        "dp900-q-0032",
+        "Retenção de relatórios recentes",
+        "Mantenha relatórios raramente acessados em Hot durante todo o período de retenção",
+        "Mova relatórios para Cold quando forem raramente acessados, mas ainda precisarem de recuperação rápida",
+        "Mova relatórios para Archive enquanto os auditores precisarem de leitura online imediata",
+        "Escolha a camada online para leituras infrequentes que ainda exigem acesso rápido.",
+        "Cold é uma camada online para dados raramente acessados que ainda precisam de recuperação rápida."
+      ],
+      [
+        "dp900-q-0051",
+        "Granularidade do modelo de vendas",
+        "Coloque descrições de produtos e quantidades de pedidos em uma coluna de texto repetida",
+        "Use uma tabela fato de vendas com medidas e chaves de dimensão, além de uma dimensão de produto",
+        "Use uma dimensão de produto como única tabela para eventos de vendas",
+        "Separe eventos mensuráveis dos atributos descritivos de produtos.",
+        "Tabelas fato registram eventos numéricos com chaves de dimensão, enquanto dimensões descrevem entidades."
+      ],
+      [
+        "dp900-q-0052",
+        "Visualização de tendência mensal",
+        "Use um gráfico de cascata para mostrar a posição de cada mês",
+        "Use um gráfico de linhas para a série contínua de receita mensal",
+        "Use um visual de principais influenciadores para a série temporal",
+        "Escolha o visual que facilita acompanhar a evolução ao longo do tempo.",
+        "Gráficos de linhas destacam valores contínuos e tendências ao longo do tempo."
+      ]
+    ]
+  ]
+]

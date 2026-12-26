@@ -1,0 +1,137 @@
+[
+  [
+    "Production policy scope",
+    "A regulated service needs a location rule while a sandbox stays flexible. Set the hierarchy boundary and verify which projects inherit it.",
+    [
+      [
+        "gcd-q-0001",
+        "Policy parent",
+        "Organization root",
+        "Production folder",
+        "Sandbox project",
+        "Keep the control limited to regulated workloads.",
+        "A production folder applies the policy to its descendant projects."
+      ]
+    ]
+  ],
+  [
+    "Release identity incident",
+    "A build cannot access its required deployment resource after a pipeline change. Identify the execution identity and restore least privilege.",
+    [
+      [
+        "gcd-q-0024",
+        "Build execution identity",
+        "Developer personal account",
+        "Build service account",
+        "Shared owner account",
+        "Check which identity actually runs the build.",
+        "The build service account is the principal whose permissions need review."
+      ]
+    ]
+  ],
+  [
+    "Error budget response",
+    "The service is near its reliability objective and a release is queued. Choose a release decision that responds to the remaining budget.",
+    [
+      [
+        "gcd-q-0040",
+        "Release decision",
+        "Ignore budget until month end",
+        "Use remaining error budget to guide release risk",
+        "Ship every queued change",
+        "Tie release risk to the reliability signal.",
+        "The error budget informs whether more change risk is acceptable."
+      ]
+    ]
+  ],
+  [
+    "Controlled production rollout",
+    "A tested release must move through a production target with an auditable gate. Configure staged deployment and a rollback path.",
+    [
+      [
+        "gcd-q-0010",
+        "Production promotion",
+        "Deploy directly from build",
+        "Promote through controlled target stages",
+        "Use an untracked manual copy",
+        "Keep the production step reviewable.",
+        "A controlled rollout stages promotion through the delivery workflow."
+      ],
+      [
+        "gcd-q-0048",
+        "Recovery action",
+        "Edit live resources by hand",
+        "Roll back target through delivery workflow",
+        "Rebuild an unknown prior release",
+        "Restore a known release through its workflow.",
+        "The delivery workflow returns the target to a recorded release."
+      ]
+    ]
+  ],
+  [
+    "Useful latency dashboard",
+    "A cross-service dashboard has noisy latency charts and too many unique series. Reduce cardinality while preserving a useful service comparison.",
+    [
+      [
+        "gcd-q-0049",
+        "Latency labels",
+        "Raw user and request IDs",
+        "Bounded route and service labels",
+        "Full URL with query strings",
+        "Find labels that vary without limit.",
+        "Bounded labels preserve comparisons without creating a series per request."
+      ],
+      [
+        "gcd-q-0057",
+        "Investigation dashboard",
+        "Single host detail page",
+        "Cross-service dashboard",
+        "Static build log",
+        "Follow the request across service boundaries.",
+        "A cross-service view supports investigation across dependent services."
+      ]
+    ]
+  ],
+  [
+    "Auditable delivery path",
+    "A repository change must build, pass a deployment gate, and produce evidence for an audit. Link the event, authorization, and verification signals.",
+    [
+      [
+        "gcd-q-0021",
+        "Repository trigger",
+        "Manual local shell",
+        "Cloud Build trigger tied to repository event",
+        "Unfiltered nightly rebuild",
+        "Connect the source event to the configured build.",
+        "A Cloud Build trigger starts the intended configuration from repository events."
+      ],
+      [
+        "gcd-q-0034",
+        "Promotion gate",
+        "Promote on build completion alone",
+        "Require checks before authorizing promotion",
+        "Skip checks for tagged commits",
+        "Decide what must pass before production.",
+        "A promotion gate prevents an unverified build from advancing."
+      ],
+      [
+        "gcd-q-0025",
+        "Audit evidence",
+        "Developer chat message",
+        "Deployment verification evidence",
+        "Build duration alone",
+        "Use evidence about the deployed outcome.",
+        "Deployment verification evidence supports an audit of the release claim."
+      ],
+      [
+        "gcd-q-0037",
+        "User outcome SLI",
+        "CPU utilization",
+        "Successful user requests",
+        "Number of commits",
+        "Measure the outcome customers experience.",
+        "A user request success measure directly reflects the stated service outcome."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "Repair the empty Service",
+    "A customer portal Deployment is Ready, but its Service has no endpoints after a template edit. Restore the selector relationship and verify the backend set.",
+    [
+      [
+        "kcn-q-0002",
+        "Service selector",
+        "app=portal-old",
+        "app=portal",
+        "app=portal-canary",
+        "Compare the Service selector with labels on the current Pod template.",
+        "A Service selects Pods only when their labels match its selector."
+      ]
+    ]
+  ],
+  [
+    "Resolve the unscheduled worker",
+    "A batch Pod stays Pending and has no assigned node. The event names a CPU request and a required placement label, so correct the scheduling inputs.",
+    [
+      [
+        "kcn-q-0005",
+        "Pod scheduling constraints",
+        "CPU request 8 cores and required zone=archive",
+        "Fit the CPU request and required labels to eligible node capacity",
+        "Remove all placement requirements and keep the oversized request",
+        "Compare both requested resources and placement rules with eligible nodes.",
+        "Scheduling needs a node that satisfies the requests and placement constraints."
+      ]
+    ]
+  ],
+  [
+    "Fix the returning image change",
+    "A manual image edit on a live Pod disappears after replacement. Make the repair durable through the workload controller.",
+    [
+      [
+        "kcn-q-0003",
+        "Image change location",
+        "Edit only the running Pod",
+        "Update the Deployment Pod template",
+        "Patch the Service selector to the new image",
+        "Find the declared template that creates replacement Pods.",
+        "The Deployment template is the desired source for replacement Pods."
+      ]
+    ]
+  ],
+  [
+    "Stabilize the staged rollout",
+    "A team is preparing a controlled rollout for a stateless API. Allow one replica to be unavailable and one extra Pod during the update, while keeping the artifact fixed.",
+    [
+      [
+        "kcn-q-0050",
+        "RollingUpdate limits",
+        "maxUnavailable 2, maxSurge 0",
+        "maxUnavailable 1, maxSurge 1",
+        "maxUnavailable 0, maxSurge 0",
+        "Set the two limits to the stated one-down and one-extra allowance.",
+        "These values allow one unavailable replica and one additional Pod."
+      ],
+      [
+        "kcn-q-0048",
+        "Container image reference",
+        "api:latest",
+        "api@sha256:4f2c8a9d4f2c8a9d4f2c8a9d4f2c8a9d4f2c8a9d4f2c8a9d4f2c8a9d4f2c8a9d",
+        "api:current",
+        "Use an immutable content reference for the reviewed artifact.",
+        "A digest identifies the image content more precisely than a movable tag."
+      ]
+    ]
+  ],
+  [
+    "Restore the storage worker",
+    "A data worker is stuck before startup after a storage change. Keep storage placement informed by the Pod, then preserve existing backing data during investigation.",
+    [
+      [
+        "kcn-q-0044",
+        "Storage binding mode",
+        "Immediate",
+        "WaitForFirstConsumer",
+        "Retain",
+        "Let scheduling context inform where storage is provisioned or bound.",
+        "WaitForFirstConsumer allows topology to influence placement."
+      ],
+      [
+        "kcn-q-0047",
+        "Backing storage reclaim policy",
+        "Delete",
+        "Retain",
+        "Recycle",
+        "Choose the policy that leaves storage for deliberate recovery or reuse.",
+        "Retain preserves backing storage and calls for ownership review before cleanup."
+      ]
+    ]
+  ],
+  [
+    "Launch the reporting service",
+    "A reporting service is being prepared for a limited launch. Keep its configuration declarative, protect the API boundary, and ensure the Service reaches the application listener.",
+    [
+      [
+        "kcn-q-0049",
+        "Workload change method",
+        "Edit live Pods by hand",
+        "Apply the declared workload configuration",
+        "Replace the Deployment with an unmanaged Pod",
+        "Record the intended object configuration in the resource declaration.",
+        "Declarative apply moves the API object toward the supplied state."
+      ],
+      [
+        "kcn-q-0035",
+        "Read-only API permission",
+        "Allow get, list, and update on all secrets",
+        "Allow get on configmap report-settings",
+        "Allow get on every configmap in every namespace",
+        "Limit the rule by resource, verb, and object name.",
+        "A narrowly scoped rule limits access to the named ConfigMap and get operation."
+      ],
+      [
+        "kcn-q-0057",
+        "Service backend port",
+        "targetPort 8080 when the app listens on 8081",
+        "targetPort matching the application listener",
+        "targetPort matching the Service port number only",
+        "Compare targetPort with the port where the container accepts traffic.",
+        "The Service forwards to targetPort on backend Pods, which must match the listener."
+      ],
+      [
+        "kcn-q-0039",
+        "Readiness probe effect",
+        "Failed readiness restarts the container",
+        "Failed readiness removes the Pod from Service traffic",
+        "Failed readiness deletes the Deployment",
+        "Separate traffic eligibility from process restart behavior.",
+        "Readiness controls whether a Pod should receive Service traffic."
+      ]
+    ]
+  ]
+]

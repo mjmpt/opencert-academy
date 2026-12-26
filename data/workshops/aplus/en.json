@@ -1,0 +1,137 @@
+[
+  [
+    "Protect the swollen laptop",
+    "A user reports a raised touchpad and case. Set the immediate handling decision.",
+    [
+      [
+        "aplus-q-0001",
+        "Battery condition",
+        "press case flat",
+        "stop use and isolate the device",
+        "continue charging",
+        "Treat the swelling as a battery hazard.",
+        "A swollen lithium-ion battery is a fire risk."
+      ]
+    ]
+  ],
+  [
+    "Repair domain discovery",
+    "A workstation cannot locate its domain controller. Its configured DNS server is a public resolver.",
+    [
+      [
+        "aplus-q-0100",
+        "DNS server",
+        "8.8.8.8",
+        "internal DNS that locates domain controllers",
+        "router public DNS",
+        "Point the client to its domain DNS service.",
+        "Domain clients need DNS that can locate domain controllers."
+      ]
+    ]
+  ],
+  [
+    "Contain file encryption",
+    "A PC displays a ransom note and files on a mapped share are being renamed. Choose the first response.",
+    [
+      [
+        "aplus-q-0152",
+        "Containment",
+        "keep network connected for scans",
+        "disconnect from network",
+        "restart and retry login",
+        "Stop access to other systems first.",
+        "Disconnecting limits further encryption."
+      ]
+    ]
+  ],
+  [
+    "Fix safe access",
+    "A staff share grants broad share access, but NTFS permissions are narrower. Set the intended permission approach and validate user access.",
+    [
+      [
+        "aplus-q-0102",
+        "Share permission",
+        "Everyone Full Control",
+        "role-based share access",
+        "remove all share permissions",
+        "Avoid a broad share grant.",
+        "Effective network access is the more restrictive share and NTFS result."
+      ],
+      [
+        "aplus-q-0120",
+        "Folder access",
+        "all finance folders for convenience",
+        "only access needed for the job",
+        "shared admin account",
+        "Grant only the required job access.",
+        "Users should have only the access their job needs."
+      ]
+    ]
+  ],
+  [
+    "Plan a controlled update",
+    "A business laptop needs a supported OS change and the user must keep data. Choose deployment and backup safeguards.",
+    [
+      [
+        "aplus-q-0110",
+        "Upgrade method",
+        "clean install without backup",
+        "in-place upgrade after readiness check",
+        "factory reset",
+        "Use the method that retains apps, settings, and files.",
+        "In-place upgrades keep apps, settings, and files."
+      ],
+      [
+        "aplus-q-0164",
+        "Rollback",
+        "no recovery step",
+        "documented rollback to prior state",
+        "repeat failed update",
+        "Define how to return to the previous state.",
+        "A rollback plan returns the system to its prior state."
+      ]
+    ]
+  ],
+  [
+    "Secure the office recovery",
+    "A user reports suspicious account activity while a workstation cannot reach the domain. The office also needs a controlled update plan with recoverable user data.",
+    [
+      [
+        "aplus-q-0151",
+        "Account response",
+        "ignore forwarding rule",
+        "treat as compromise and investigate",
+        "delete mailbox immediately",
+        "Preserve evidence and address the unexpected rule.",
+        "Unexpected mail and forwarding indicate account compromise."
+      ],
+      [
+        "aplus-q-0101",
+        "Network profile",
+        "Public profile",
+        "Private profile for the trusted office network",
+        "turn off firewall",
+        "Use the profile that enables approved local discovery.",
+        "Public profiles turn off discovery and sharing."
+      ],
+      [
+        "aplus-q-0103",
+        "Upgrade readiness",
+        "deploy without checking",
+        "check hardware and application requirements",
+        "assume all devices match",
+        "Check device requirements before rollout.",
+        "System requirements should be checked before deployment."
+      ],
+      [
+        "aplus-q-0165",
+        "Urgent patch change",
+        "wait for next routine cycle",
+        "document and review emergency change",
+        "patch without recording",
+        "Move quickly while retaining change records and review.",
+        "Emergency changes still need documentation and review."
+      ]
+    ]
+  ]
+]

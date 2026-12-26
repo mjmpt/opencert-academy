@@ -1,0 +1,137 @@
+[
+  [
+    "Fix the handover",
+    "A hospital's new handover service passes technical checks, but staff keep paper notes and lose time at each bedside. Restore adoption before the next ward rollout.",
+    [
+      [
+        "itil-q-0020",
+        "Improvement focus",
+        "Add more device features",
+        "Review shared login and workflow burden",
+        "Close the rollout because software passed tests",
+        "Check people and process effects alongside the technology.",
+        "The four dimensions show why working technology can still miss outcomes."
+      ]
+    ]
+  ],
+  [
+    "Restore the service loop",
+    "A live enrollment service is harming the outcome it was designed to improve. The service owner must route the evidence to the right lifecycle activity.",
+    [
+      [
+        "itil-q-0026",
+        "Lifecycle response",
+        "Keep operating until annual review",
+        "Return feedback to discovery and design",
+        "Treat operation as the final lifecycle stage",
+        "Use live feedback to revisit the offering.",
+        "Lifecycle activities iterate when operating evidence shows a problem."
+      ]
+    ]
+  ],
+  [
+    "Escalate supplier risk",
+    "A supplier incident breaches two contracts. Teams waited because nobody knew who could decide or when to escalate. Set a clear control before the next review.",
+    [
+      [
+        "itil-q-0049",
+        "Decision control",
+        "Add another status dashboard",
+        "Define decision owners and escalation thresholds",
+        "Ask each team to decide independently",
+        "Make authority and escalation conditions explicit.",
+        "Governance defines who decides and when issues escalate."
+      ]
+    ]
+  ],
+  [
+    "Prepare a safe transition",
+    "A tested service is approaching go-live. Readiness review finds support staff untrained and rollback untested. The board needs evidence before it accepts the release.",
+    [
+      [
+        "itil-q-0035",
+        "Readiness decision",
+        "Proceed because build tests passed",
+        "Hold transition until training and rollback are ready",
+        "Skip readiness checks and monitor incidents",
+        "Check whether live support can safely take over.",
+        "Transition checks catch readiness and rollback risks."
+      ],
+      [
+        "itil-q-0061",
+        "Service measures",
+        "Record only completed tasks",
+        "Set a baseline and target outcome measure",
+        "Use the supplier benchmark as proof of success",
+        "Measure the outcome before judging the change.",
+        "Improvement needs live results compared with a baseline."
+      ]
+    ]
+  ],
+  [
+    "Unblock AI operations",
+    "An operations copilot predicts faults and can restart services. Its predictions sometimes fail and restarts can loop. Define safe operating conditions and a way to learn from results.",
+    [
+      [
+        "itil-q-0071",
+        "Automation guardrail",
+        "Keep full automation without review",
+        "Set thresholds, sampled review, audit, and override ownership",
+        "Disable all monitoring",
+        "Match oversight to the impact of an incorrect action.",
+        "Guardrails and override ownership limit risky automated actions."
+      ],
+      [
+        "itil-q-0072",
+        "AI decision rights",
+        "Approve every prompt change centrally",
+        "Set risk policies, owners, and evidence requirements",
+        "Let each team use AI without a register",
+        "Use clear accountability and risk based control.",
+        "AI governance directs and controls use through policy and evidence."
+      ]
+    ]
+  ],
+  [
+    "Improve the enrollment stream",
+    "Enrollment complaints rise while a team maps the service and considers an AI drafting assistant. Establish measurable flow, keep the rollout governed, and verify whether the change improves consumer outcomes.",
+    [
+      [
+        "itil-q-0066",
+        "Flow map",
+        "List steps without timings or queues",
+        "Record wait time, work time, owners, and failures",
+        "Choose priorities by workshop vote",
+        "Measure flow to locate constraints.",
+        "A useful map exposes where time accumulates and where to act."
+      ],
+      [
+        "itil-q-0073",
+        "AI capability",
+        "Widen use because tooling is ready",
+        "Fix weak data rules and sampled accuracy checks first",
+        "Buy a larger model before assessing capability",
+        "Address the weakest capability before expanding risk.",
+        "Capability assessment should guide safe expansion."
+      ],
+      [
+        "itil-q-0062",
+        "Improvement proof",
+        "Count completed actions only",
+        "Compare live outcomes with a baseline and target",
+        "Declare success when the project closes",
+        "Use measured results to determine whether improvement occurred.",
+        "Completed actions do not prove that consumer outcomes improved."
+      ],
+      [
+        "itil-q-0036",
+        "Lifecycle ownership",
+        "End ownership at delivery",
+        "Continue operate, deliver, and support with improvement feedback",
+        "Retire support once transition passes",
+        "Keep ownership and feedback after go-live.",
+        "Live service evidence feeds continual improvement and future redesign."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "Zahlungsvorgänge zuverlässig speichern",
+    "Ein Zahlungsdienst muss jede Überweisung vollständig bestätigen oder bei einem fehlgeschlagenen Schritt zurücksetzen. Richten Sie die Arbeitslast auf zuverlässige Transaktionen mit geringer Latenz aus.",
+    [
+      [
+        "dp900-q-0011",
+        "Muster für Zahlungsarbeitslasten",
+        "Für jede Überweisung OLAP-Abfragen verwenden",
+        "Ein OLTP-System mit ACID-Transaktionen verwenden",
+        "Jede Überweisung als ungeprüfte Lake-Datei speichern",
+        "Überlegen Sie, welche Garantien für jede einzelne Zahlung erforderlich sind.",
+        "OLTP-Systeme verarbeiten alltägliche Transaktionen mit geringer Latenz und ACID-Garantien."
+      ]
+    ]
+  ],
+  [
+    "Wiederholte Kundendaten reduzieren",
+    "Mitarbeiter des Helpdesks müssen nach jedem Umzug die Firmenadresse in Hunderten alten Ticketzeilen aktualisieren. Ändern Sie den Datenentwurf, um doppelte Werte und widersprüchliche Aktualisierungen zu verringern.",
+    [
+      [
+        "dp900-q-0021",
+        "Entwurf der Firmenadresse",
+        "Die Adresse in jede Ticketzeile kopieren",
+        "Firmendaten in einer verknüpften Tabelle speichern und auf das Unternehmen verweisen",
+        "Eine Adresse in einem Berichtstitel speichern",
+        "Trennen Sie Firmenattribute von wiederholten Ticketdatensätzen.",
+        "Normalisierung verringert Duplikate und verhindert widersprüchliche Aktualisierungen in den Zeilen."
+      ]
+    ]
+  ],
+  [
+    "Die passende Archivebene auswählen",
+    "Ein Compliance-Team bewahrt Steuerdateien über Jahre auf und ruft sie nur selten ab. Prüfer können mehrere Stunden warten, bis eine angeforderte Datei wieder online verfügbar ist.",
+    [
+      [
+        "dp900-q-0033",
+        "Langfristige Blob-Ebene",
+        "Hot-Ebene",
+        "Archive-Ebene",
+        "Premium SSD-Ebene",
+        "Das Team akzeptiert eine Wiederherstellungszeit von mehreren Stunden im Gegenzug für geringe Speicherkosten.",
+        "Archive ist eine Offlineebene für selten abgerufene Daten mit Latenzen im Stundenbereich."
+      ]
+    ]
+  ],
+  [
+    "Das kuratierte Lakehouse aufbauen",
+    "Techniker erhalten CSV- und JSON-Exporte und müssen kuratierte Analysetabellen in Fabric veröffentlichen. Bewahren Sie zuerst eine Rohkopie auf und bereiten Sie die Daten dann für Engineering und BI auf.",
+    [
+      [
+        "dp900-q-0040",
+        "Reihenfolge beim Laden in der Pipeline",
+        "Vor dem Laden alle Daten auf einem separaten Server transformieren",
+        "Rohdaten zuerst ins Ziel laden und anschließend mit dessen Compute transformieren",
+        "Rohdateien löschen und nur Berichtssummen kopieren",
+        "Wählen Sie das Muster, bei dem die Daten vor der Verarbeitung im Ziel geladen werden.",
+        "Bei ELT werden Rohdaten zuerst in den Zieldatenspeicher geladen und anschließend mit dessen Compute transformiert."
+      ],
+      [
+        "dp900-q-0042",
+        "Gemeinsam genutzte Lakehouse-Tabellen",
+        "Getrennte Kopien für Spark- und SQL-Benutzer aufbewahren",
+        "Delta-Tabellen einmal in OneLake speichern und Spark sowie schreibgeschütztem T-SQL-Zugriff bereitstellen",
+        "Jede Tabelle vor der Abfrage durch Analysten als CSV exportieren",
+        "Stellen Sie eine Tabellenkopie über die unterstützten Engineering- und Analysewege bereit.",
+        "Ein Fabric-Lakehouse speichert Daten einmal im Delta-Format für Spark und einen schreibgeschützten T-SQL-Endpunkt."
+      ]
+    ]
+  ],
+  [
+    "Bestellungen und Berichte getrennt verarbeiten",
+    "Ein Onlinehändler benötigt schnelle Bestellungsaktualisierungen und eine separate mehrjährige Rentabilitätsansicht. Legen Sie die operativen und analytischen Muster fest und definieren Sie dann, wie das Berichtsmodell Verkäufe und Produktdetails erfasst.",
+    [
+      [
+        "dp900-q-0013",
+        "Struktur der Bestelldatenbank",
+        "Kundenadressen in jeder Bestellposition wiederholen",
+        "Entitätsattribute normalisieren, sodass jedes einmal gespeichert wird",
+        "Alle Bestellungen in einem Freitextfeld ablegen",
+        "Verringern Sie wiederholte Entitätsdetails im Transaktionsentwurf.",
+        "Bei der Normalisierung wird jedes Entitätsattribut einmal gespeichert und die Gefahr von Aktualisierungsanomalien sinkt."
+      ],
+      [
+        "dp900-q-0012",
+        "Historische Rentabilität analysieren",
+        "Große Trendaggregation direkt auf der Live-Bestellungsarbeitslast ausführen",
+        "Ein OLAP-System für historische, leseintensive Aggregationen verwenden",
+        "Für mehrjährige gruppierte Berichte einen Key-Value-Speicher verwenden",
+        "Wählen Sie das Muster für komplexe historische Analysen.",
+        "OLAP-Systeme unterstützen historische Trendabfragen und leseintensive Aggregationen."
+      ]
+    ]
+  ],
+  [
+    "Eine zuverlässige Live-Verkaufsansicht bereitstellen",
+    "Ein Händler möchte eingehende Verkaufsereignisse überwachen und Führungskräften eine klare Sicht auf die Produktleistung geben. Richten Sie Ereignisaufnahme und Streamverarbeitung, die Granularität des Modells und eine Zeitreihenvisualisierung ein.",
+    [
+      [
+        "dp900-q-0049",
+        "Streamingereignisse aufnehmen",
+        "Stream Analytics als Puffer für die Ereignisaufnahme verwenden",
+        "Event Hubs zum Aufnehmen und Puffern von Streamingereignissen verwenden",
+        "Power BI Desktop zum Empfang von Producer-Ereignissen verwenden",
+        "Trennen Sie den Empfang des Ereignisstroms von seiner Analyse.",
+        "Event Hubs nimmt Streamingereignisse auf und puffert sie, während Stream Analytics sie verarbeitet."
+      ],
+      [
+        "dp900-q-0032",
+        "Speicherebene für aktuelle Berichte",
+        "Selten abgerufene Berichte während der gesamten Aufbewahrungszeit in Hot speichern",
+        "Berichte nach seltenem Zugriff nach Cold verschieben, wenn ein schneller Abruf weiterhin erforderlich ist",
+        "Berichte nach Archive verschieben, obwohl Prüfer sofortigen Onlinezugriff benötigen",
+        "Wählen Sie die Onlineebene für seltene Lesezugriffe mit weiterhin schnellem Zugriff.",
+        "Cold ist eine Onlineebene für selten abgerufene Daten, die dennoch schnell verfügbar sein müssen."
+      ],
+      [
+        "dp900-q-0051",
+        "Granularität des Verkaufsmodells",
+        "Produktbeschreibungen und Bestellmengen in einer wiederholten Textspalte ablegen",
+        "Eine Verkauf-Faktentabelle mit Kennzahlen und Dimensionsschlüsseln sowie eine Produktdimension verwenden",
+        "Nur eine Produktdimension als Tabelle für Verkaufsereignisse verwenden",
+        "Trennen Sie messbare Ereignisse von beschreibenden Produktattributen.",
+        "Faktentabellen erfassen numerische Ereignisse mit Dimensionsschlüsseln. Dimensionen beschreiben Entitäten."
+      ],
+      [
+        "dp900-q-0052",
+        "Visualisierung des Monatstrends",
+        "Ein Wasserfalldiagramm verwenden, um die Position jedes Monats darzustellen",
+        "Ein Liniendiagramm für die fortlaufende monatliche Umsatzreihe verwenden",
+        "Eine Key Influencers-Visualisierung für die Zeitreihe verwenden",
+        "Wählen Sie die Visualisierung, mit der Veränderungen im Zeitverlauf leicht erkennbar sind.",
+        "Liniendiagramme machen fortlaufende Werte und Trends im Zeitverlauf sichtbar."
+      ]
+    ]
+  ]
+]

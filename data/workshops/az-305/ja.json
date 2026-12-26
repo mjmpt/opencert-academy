@@ -1,0 +1,137 @@
+[
+  [
+    "SIEM にログが届かない",
+    "セキュリティ チームは SIEM でリソース ログを確認できず、運用チームは直近 30 日分を Azure でクエリする必要があります。両方の送信先を復旧し、同じ診断ログが各チームに届くことを確認してください。",
+    [
+      [
+        "az305-q-0002",
+        "診断設定の送信先",
+        "Log Analytics workspace のみ",
+        "Event Hub と Log Analytics workspace",
+        "Storage account のみ",
+        "外部の consumer に event を配信できる送信先を確認してください。",
+        "Event Hub はログを SIEM に配信し、Log Analytics は Azure でのトラブルシューティング用にログを保持します。"
+      ]
+    ]
+  ],
+  [
+    "Owner アクセスの有効期限がない",
+    "本番変更のために一時的な Owner アクセスが必要ですが、現在の割り当ては作業終了後も有効なままです。承認と監査記録を伴い、4 時間で期限が切れるアクセスを設定してください。",
+    [
+      [
+        "az305-q-0008",
+        "本番環境の Owner 割り当て",
+        "永続的な有効割り当て",
+        "承認付きで 4 時間有効化する Eligible PIM 割り当て",
+        "パスワードを定期変更する共有管理アカウント",
+        "作業が承認された場合に限り、ロールを有効化できるようにしてください。",
+        "PIM を使うと、管理者を記録しながら、特権アクセスを期限付きかつ承認制にできます。"
+      ]
+    ]
+  ],
+  [
+    "Cost center tag が付いていない",
+    "CostCenter tag が設定されていない新規リソースがあり、finance report に反映されません。デプロイ時に tag を適用し、tag に基づくコスト レポートを維持してください。",
+    [
+      [
+        "az305-q-0012",
+        "CostCenter tag のガバナンス",
+        "各チームに任意で tag を追加するよう依頼する",
+        "Policy で CostCenter を必須または継承にし、tag でコストをグループ化する",
+        "各 resource group に resource lock を作成する",
+        "リソースの作成時にそのプロパティを評価する制御を使ってください。",
+        "Azure Policy で tag を必須にするか継承させ、Cost Management でその tag によって支出をグループ化できます。"
+      ]
+    ]
+  ],
+  [
+    "アイドル状態のデータベース コスト",
+    "開発用データベースが、夜間に誰も使っていない間も課金されています。日中にすぐ使える状態を保ちながら、アイドル時の compute コストを減らしてください。また、別の書き込み集中箇所は partition 間に分散してください。",
+    [
+      [
+        "az305-q-0018",
+        "開発用 SQL compute tier",
+        "Provisioned General Purpose",
+        "auto-pause 付き Serverless compute",
+        "Provisioned Business Critical",
+        "需要がなくなったときに pause できる compute 選択肢を検討してください。",
+        "Serverless compute は auto-pause に対応し、pause 中は storage に対して課金されます。"
+      ],
+      [
+        "az305-q-0022",
+        "Cosmos DB partition key",
+        "一部の高頻度ユーザーに偏った userId",
+        "アクセスが均等な高カーディナリティ key",
+        "userId はそのままで consistency を強化する",
+        "consistency の変更では、partition key 間の書き込み分散は変わりません。",
+        "値の種類が多く利用頻度も均等な key を使うと、負荷を分散して hot partition を減らせます。"
+      ]
+    ]
+  ],
+  [
+    "リージョン復旧と安定した SQL 接続",
+    "リージョン障害の訓練で、VM の復旧手順が手動であり、SQL の failover 後にアプリケーションの接続先が変わることがわかりました。順序を定めた VM 復旧を設定し、安定したデータベース endpoint を維持してください。",
+    [
+      [
+        "az305-q-0032",
+        "VM のリージョン復旧オーケストレーション",
+        "Azure Backup で復元後、手動で起動する",
+        "Site Recovery recovery plan で手順を指定する",
+        "プライマリ リージョンの availability zone",
+        "VM を複製し、復旧操作を順序付けできるサービスを使ってください。",
+        "Site Recovery recovery plan ではリージョン間の VM failover の順序を定め、script または手動手順を設定できます。"
+      ],
+      [
+        "az305-q-0037",
+        "SQL のリージョン間接続",
+        "Read scale-out endpoint",
+        "Failover group listener endpoint",
+        "Zone-redundant primary のみ",
+        "primary となるリージョンに追従する listener が必要です。",
+        "Failover group は、failover 後の primary に追従する listener endpoint を提供します。"
+      ]
+    ]
+  ],
+  [
+    "プライベートな event 処理基盤",
+    "チームが blob trigger の function をプライベート ネットワークに移し、パートナー API アクセスを標準化しています。function はゼロまでスケールできる状態を保ち、データ サービスをプライベートに公開し、API 制御を 1 つの管理 gateway に集約してください。",
+    [
+      [
+        "az305-q-0045",
+        "Function のホスティング プラン",
+        "Dedicated App Service plan",
+        "VNet integration を備えた Flex Consumption",
+        "VNet integration のない Consumption",
+        "event 駆動でゼロまでスケールする要件を保ち、プライベート ネットワークに対応してください。",
+        "Flex Consumption は VNet integration と event 駆動のゼロスケールに対応します。"
+      ],
+      [
+        "az305-q-0058",
+        "Storage と SQL のネットワーク アクセス",
+        "service endpoint を使う public endpoint",
+        "Private endpoint、private DNS、public access 無効",
+        "PaaS リソース上の NSG rule",
+        "プライベート IP の名前解決が必要で、public access を無効にする必要があります。",
+        "Private endpoint はプライベート IP を提供します。private DNS と public access の無効化により、通信をプライベート経路に保てます。"
+      ],
+      [
+        "az305-q-0048",
+        "パートナー API gateway",
+        "Application Gateway のみ",
+        "Azure API Management",
+        "Azure Load Balancer",
+        "基本的な routing を超えて、API version と developer portal が必要です。",
+        "API Management は API gateway policy、version、product、developer portal を提供します。"
+      ],
+      [
+        "az305-q-0026",
+        "夜間のデータ移動",
+        "Azure Event Grid",
+        "self-hosted integration runtime を使う Azure Data Factory pipeline",
+        "Azure Service Bus",
+        "オンプレミスと cloud の両方からデータをコピーして変換する必要があります。",
+        "Data Factory pipeline はコピーと変換の処理をスケジュールでき、self-hosted integration runtime を通じてオンプレミスのデータ ソースにも接続できます。"
+      ]
+    ]
+  ]
+]

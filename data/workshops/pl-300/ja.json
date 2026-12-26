@@ -1,0 +1,137 @@
+[
+  [
+    "スケジュール refresh を復旧する",
+    "公開済み report は、アナリストの laptop では refresh が成功するのに、毎朝データが古いままです。source はオンプレミスの SQL Server です。service からの refresh 経路を復旧してください。",
+    [
+      [
+        "pl300-q-0001",
+        "Refresh の接続",
+        "gateway が未設定",
+        "オンプレミス data gateway を構成する",
+        "service の接続先をアナリストのローカル path にする",
+        "service から社内 network へ到達できる中継手段が必要です。",
+        "network 内の gateway が refresh traffic をローカル SQL Server に中継します。"
+      ]
+    ]
+  ],
+  [
+    "live fact table を維持する",
+    "営業 model では、非常に大きな fact table の最新 transaction を表示しながら、product lookup をすばやく行う必要があります。要件に合わせて storage mode を設定してください。",
+    [
+      [
+        "pl300-q-0009",
+        "Model の storage 設計",
+        "model 全体を Import する",
+        "live fact と Import した dimension を使う composite model にする",
+        "すべての table に DirectQuery を使う",
+        "規模と操作速度のバランスを取るため、table ごとに storage mode を選んでください。",
+        "composite model では table ごとに異なる storage mode を使えます。大きな fact は live のまま、小さな dimension は Import できます。"
+      ]
+    ]
+  ],
+  [
+    "customer の merge を修正する",
+    "customer lookup の merge 後に order total が増えました。profile の結果、lookup extract に同じ customer key が複数あることが分かりました。refresh の前に data preparation を修正してください。",
+    [
+      [
+        "pl300-q-0012",
+        "Customer lookup key の処理",
+        "重複した customer key をすべて残す",
+        "customer key 全体を基準に重複を除去する",
+        "city が重複する customer row をすべて削除する",
+        "展開する前に、dimension lookup の各 key を 1 行にしてください。",
+        "key 全体を基準に重複を除去すると、member ごとに 1 行という前提に戻せます。"
+      ]
+    ]
+  ],
+  [
+    "信頼できる order model を作る",
+    "日次 file を 1 つの order table に取り込み、lookup に一致しない order も確認用に残し、時系列の report に使えるようにします。取り込みと model の動作を設定してください。",
+    [
+      [
+        "pl300-q-0019",
+        "日次 file の結合",
+        "file を横に merge する",
+        "同じ schema の file を append する",
+        "最新 file だけを残す",
+        "これらの export は同じ table の行を追加するものです。",
+        "append は同じ schema の file の行を積み重ね、1 つの Orders table にまとめます。"
+      ],
+      [
+        "pl300-q-0020",
+        "Customer lookup の join",
+        "Inner join",
+        "Left outer join",
+        "Right anti join",
+        "customer の lookup に一致しなくても、各 order を残してください。",
+        "Left outer join はすべての order を残し、一致しない lookup 値を確認できる状態にします。"
+      ]
+    ]
+  ],
+  [
+    "finance report を安全にリリースする",
+    "report を Test から Production に移します。Production database を使い、昇格後は territory manager に自分の行だけを表示する必要があります。",
+    [
+      [
+        "pl300-q-0083",
+        "Production source の binding",
+        "Test database の binding を維持する",
+        "source に Production の deployment rule を設定する",
+        "Production で report を直接編集する",
+        "stage gate で環境 binding を切り替えてください。",
+        "deployment rule は環境値を変更し、report 定義はそのまま昇格します。"
+      ],
+      [
+        "pl300-q-0085",
+        "Territory ごとの row access",
+        "row filter を設定しない",
+        "territory manager に DAX RLS role を割り当てる",
+        "Region slicer を非表示にする",
+        "すべての query で適用されるよう、model 内で territory の制限を行ってください。",
+        "RLS role は割り当てられた member に filter を適用し、表示できる row を制限します。"
+      ]
+    ]
+  ],
+  [
+    "案内が分かりやすく信頼できる report を提供する",
+    "経営層には簡潔な概要、保存済みの地域別表示、customer 詳細 page が必要です。公開済み report 内を移動でき、管理された source を信頼できるようにしてください。",
+    [
+      [
+        "pl300-q-0061",
+        "地域別の表示状態",
+        "地域ごとに page を複製する",
+        "地域ごとの状態を bookmark として保存する",
+        "各地域に tooltip を使う",
+        "filter state を保存して、1 つの page で両方の表示を使ってください。",
+        "bookmark は page state を保存し、同じ page で保存済み filter を表示できます。"
+      ],
+      [
+        "pl300-q-0063",
+        "Customer 詳細への移動",
+        "page navigation のみ",
+        "customer で filter する drillthrough",
+        "移動時にすべての filter を解除する",
+        "選択した customer を詳細 page の context に引き継いでください。",
+        "drillthrough はクリックした customer の filter を詳細 page に引き継ぎます。"
+      ],
+      [
+        "pl300-q-0070",
+        "Sales target line",
+        "line 専用の新しい model measure を作成する",
+        "Analytics で定数の reference line を追加する",
+        "page tooltip を使う",
+        "model を変更せずに visual の target を追加できます。",
+        "Analytics の reference line は model を変更せずに visual target を追加します。"
+      ],
+      [
+        "pl300-q-0090",
+        "管理対象 report の信頼性",
+        "古くなった競合 copy を確認せずに残す",
+        "管理対象 model を certify し、利用状況を基に古い copy を廃止する",
+        "すべての report を certified にする",
+        "信頼できる source を利用者に示し、古い選択肢を整理してください。",
+        "certification は信頼できる content へ利用者を導き、利用状況に基づく廃止で古い競合を取り除けます。"
+      ]
+    ]
+  ]
+]

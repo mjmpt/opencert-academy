@@ -1,0 +1,137 @@
+[
+  [
+    "Guard the reading check",
+    "A telemetry worker rejects empty records before calculating a ratio. Keep the guard safe for every input.",
+    [
+      [
+        "cpa-q-0005",
+        "Zero denominator guard",
+        "value != 0 || total / value > 2",
+        "value != 0 && total / value > 2",
+        "value == 0 && total / value > 2",
+        "Check which operator skips the right side when the left test fails.",
+        "Logical AND skips the division when value is zero."
+      ]
+    ]
+  ],
+  [
+    "Repair the calibration loop",
+    "A technician applies an offset to each stored reading before saving the batch. The stored values must change.",
+    [
+      [
+        "cpa-q-0021",
+        "Loop variable",
+        "for (auto reading : readings)",
+        "for (auto& reading : readings)",
+        "for (const auto& reading : readings)",
+        "Look at whether each loop variable aliases an element or copies it.",
+        "A reference loop variable updates each element in the readings vector."
+      ]
+    ]
+  ],
+  [
+    "Keep the retry count",
+    "A report calls a tally helper for two retry events. The count must continue across calls.",
+    [
+      [
+        "cpa-q-0029",
+        "Counter storage",
+        "int count = 0;",
+        "static int count = 0;",
+        "const int count = 0;",
+        "Choose storage whose initialization lasts beyond one function call.",
+        "A block scope static is initialized once and retains its value across calls."
+      ]
+    ]
+  ],
+  [
+    "Make the status reporter reliable",
+    "A scheduled report assigns a band. Its void output function must print \"empty\" and exit early when there are no rows. The caller must continue.",
+    [
+      [
+        "cpa-q-0031",
+        "Band selection",
+        "if (reading > 50) level = 3; if (reading > 20) level = 2; else level = 1;",
+        "if (reading > 50) level = 3; else if (reading > 20) level = 2; else level = 1;",
+        "if (reading > 50) level = 3; else if (reading > 20) level = 1; else level = 2;",
+        "Ensure only one matching range assigns the result.",
+        "An else-if chain stops after the first matching condition and assigns one band."
+      ],
+      [
+        "cpa-q-0040",
+        "Empty report return",
+        "if (rows == 0) return \"empty\";",
+        "if (rows == 0) { std::cout << \"empty\"; return; }",
+        "if (rows == 0) return; std::cout << \"empty\";",
+        "Check the function return type and the required output before the early exit.",
+        "A void function can print the empty status and then return without a value."
+      ]
+    ]
+  ],
+  [
+    "Harden the report pipeline",
+    "A change request adds a numeric conversion and a reusable value reader. Keep the caller's data intact and make the conversion explicit.",
+    [
+      [
+        "cpa-q-0050",
+        "Reader parameter",
+        "int readValue(double input)",
+        "double readValue(double input)",
+        "void readValue(double input)",
+        "Match the declared parameter type to the precision the caller supplies.",
+        "A double parameter preserves the fractional input instead of truncating it to int."
+      ],
+      [
+        "cpa-q-0060",
+        "Pointer update contract",
+        "void attach(Device* device) { device = backup; }",
+        "void attach(Device*& device) { device = backup; }",
+        "void attach(const Device* device) { device = backup; }",
+        "A copied pointer address cannot reseat the caller's pointer variable.",
+        "A reference to a pointer lets the function assign the caller's pointer itself."
+      ]
+    ]
+  ],
+  [
+    "Review the service ownership change",
+    "A service interface now owns dynamically allocated reports and routes cleanup through a base handle. Make copying safe and cleanup complete.",
+    [
+      [
+        "cpa-q-0087",
+        "Public service contract",
+        "Expose each report's storage fields to callers",
+        "Expose required operations and hide report representations",
+        "Require callers to inspect each report's concrete fields",
+        "Separate the operations callers need from the internal representation.",
+        "An abstract interface lets callers depend on promised operations while implementations vary."
+      ],
+      [
+        "cpa-q-0094",
+        "Buffer copy behavior",
+        "Copy the owning pointer as-is",
+        "Deep-copy the owned buffer or disable copying",
+        "Copy the pointer and clear the source",
+        "Consider what happens when two objects release the same allocation.",
+        "Deep copying or disabling copies prevents two owners from deleting the same storage."
+      ],
+      [
+        "cpa-q-0107",
+        "Base cleanup",
+        "~Report() {}",
+        "virtual ~Report() = default;",
+        "static ~Report() {}",
+        "Cleanup starts through a base pointer, so check which destructor is dispatched.",
+        "A virtual base destructor runs the derived cleanup before the base cleanup."
+      ],
+      [
+        "cpa-q-0070",
+        "Shared integer limit of 40",
+        "#define LIMIT 4\nint base = LIMIT;",
+        "#define LIMIT 40\nint base = LIMIT;",
+        "#define LIMIT \"40\"\nint base = LIMIT;",
+        "Keep the reusable definition as a literal with the expected numeric type.",
+        "Textual replacement inserts the integer literal 40 into the initialization."
+      ]
+    ]
+  ]
+]

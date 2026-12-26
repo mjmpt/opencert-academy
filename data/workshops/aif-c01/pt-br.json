@@ -1,0 +1,137 @@
+[
+  [
+    "Pontuação noturna",
+    "Uma varejista precisa das pontuações na manhã seguinte para um arquivo completo de clientes e não quer um endpoint de inferência sempre ativo. Configure uma execução econômica.",
+    [
+      [
+        "aif-q-0001",
+        "Modo de execução",
+        "Endpoint persistente",
+        "Batch transform",
+        "Notebook interativo",
+        "Escolha o processamento offline para um conjunto de dados sem necessidade de resposta imediata.",
+        "Batch transform pontua um conjunto de dados sem um endpoint persistente."
+      ]
+    ]
+  ],
+  [
+    "Respostas de suporte fundamentadas",
+    "Os procedimentos internos mudam todo mês. A equipe precisa de respostas atualizadas com referências às fontes, e o assistente deve evitar afirmações sem respaldo.",
+    [
+      [
+        "aif-q-0018",
+        "Fonte de conhecimento",
+        "Cópia estática no prompt",
+        "RAG com uma Knowledge Base do Bedrock",
+        "Ajustar o modelo com o manual do ano passado",
+        "Recupere trechos atualizados quando cada pergunta chegar.",
+        "RAG pode usar documentos atuais e retornar citações."
+      ]
+    ]
+  ],
+  [
+    "Controle da chamada de ferramenta",
+    "Um assistente de suporte pode emitir reembolsos por meio de uma ferramenta. Uma tentativa de prompt injection mostra que o texto do usuário pode solicitar uma ação não autorizada. Adicione um controle externo.",
+    [
+      [
+        "aif-q-0023",
+        "Aprovação da ação",
+        "Deixar o modelo aprovar todos os reembolsos",
+        "Exigir uma etapa de aprovação e acesso à ferramenta com privilégio mínimo",
+        "Dar permissões de administrador à ferramenta",
+        "Restrinja a ação fora da resposta do modelo.",
+        "A aprovação e o privilégio mínimo limitam os danos de prompt injection."
+      ]
+    ]
+  ],
+  [
+    "Endpoint privado para assistente",
+    "Um aplicativo hospedado em uma VPC chama um serviço de foundation model. A política de rede proíbe o tráfego pela internet pública, e chamadas repetidas enviam o mesmo prefixo de instruções extenso.",
+    [
+      [
+        "aif-q-0075",
+        "Conectividade do serviço",
+        "Rota pela internet pública",
+        "Endpoint de interface do AWS PrivateLink",
+        "Lista de permissões de IP público",
+        "Use conectividade privada com o serviço a partir da VPC.",
+        "PrivateLink acessa serviços compatíveis sem tráfego pela internet pública."
+      ],
+      [
+        "aif-q-0059",
+        "Prefixo de prompt repetido",
+        "Enviar o prefixo completo em cada solicitação",
+        "Usar prompt caching para o prefixo estável",
+        "Mover a pergunta do usuário para o prefixo em cache",
+        "Mantenha o conteúdo estável do prompt reutilizável entre chamadas.",
+        "Prompt caching pode reduzir a latência e o custo de tokens de entrada."
+      ]
+    ]
+  ],
+  [
+    "Revisão da liberação do modelo",
+    "Uma equipe regulada está preparando a liberação de um modelo. Ela precisa de um registro de governança durável e de uma decisão que pondere a explicabilidade diante de um pequeno ganho de qualidade.",
+    [
+      [
+        "aif-q-0072",
+        "Registro do modelo",
+        "Manter apenas o nome do endpoint",
+        "Armazenar finalidade e aprovações em um Model Card",
+        "Registrar apenas a data de treinamento",
+        "Use um registro para finalidade, treinamento, avaliação, risco e aprovações.",
+        "Model Cards registram as informações necessárias para a governança."
+      ],
+      [
+        "aif-q-0074",
+        "Modelo de decisão",
+        "Escolher o modelo opaco por qualquer ganho de precisão",
+        "Preferir o modelo transparente quando o ganho de desempenho for pequeno",
+        "Ignorar testes de imparcialidade porque os dois modelos foram avaliados",
+        "Inclua a explicabilidade na decisão para uso regulado.",
+        "Um pequeno ganho de desempenho pode não justificar menor interpretabilidade."
+      ]
+    ]
+  ],
+  [
+    "Assistente seguro para documentos",
+    "Um serviço responde com base em uma coleção de documentos e pode retornar dados confidenciais de clientes. Prepare os controles de recuperação e resposta, depois adicione um registro de monitoramento das configurações dos recursos.",
+    [
+      [
+        "aif-q-0057",
+        "Fonte da resposta",
+        "Responder somente com a memória do modelo",
+        "Usar trechos atuais recuperados com citações",
+        "Colar cada manual em toda solicitação",
+        "Fundamente as respostas em material de origem atual.",
+        "RAG recupera trechos atuais e pode retornar citações."
+      ],
+      [
+        "aif-q-0069",
+        "Saída confidencial",
+        "Permitir números de telefone nas respostas",
+        "Mascarar números de telefone com um filtro de informações confidenciais",
+        "Bloquear toda recuperação de documentos",
+        "Use um filtro de guardrail para ocultar valores confidenciais.",
+        "Guardrails podem mascarar informações de identificação pessoal."
+      ],
+      [
+        "aif-q-0078",
+        "Histórico de configuração",
+        "Manter somente o estado mais recente do bucket",
+        "Usar AWS Config para registrar configurações e avaliar regras",
+        "Confiar em uma captura de tela mensal",
+        "Mantenha evidências de configuração com data e sinalize alterações.",
+        "AWS Config registra o estado dos recursos ao longo do tempo e avalia a conformidade."
+      ],
+      [
+        "aif-q-0031",
+        "Evidências da liberação",
+        "Ignorar a documentação do modelo após a implantação",
+        "Manter um Model Card com detalhes de risco e avaliação",
+        "Salvar somente os prompts dos usuários",
+        "Mantenha o uso pretendido e as evidências de avaliação junto ao modelo.",
+        "Um Model Card documenta a finalidade, a avaliação e os riscos."
+      ]
+    ]
+  ]
+]

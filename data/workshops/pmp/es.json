@@ -1,0 +1,137 @@
+[
+  [
+    "Definir quién aprueba la versión",
+    "Una versión se retrasa porque operaciones y desarrollo suponen que la otra parte aprobó la ventana. Actualiza el registro de responsabilidades para que la próxima ventana tenga una sola persona responsable de la decisión y una transferencia documentada.",
+    [
+      [
+        "pmp-q-0010",
+        "Aprobador de la ventana de versión",
+        "Operaciones y desarrollo aprueban por igual",
+        "Designar a una persona responsable de aprobar la versión y documentar la transferencia",
+        "Dejar la aprobación en manos de quien esté disponible",
+        "Rastrear dónde comenzó la transferencia fallida y asignar el derecho de decisión",
+        "Asignar claramente el derecho de decisión resuelve la brecha que causó las aprobaciones contradictorias."
+      ]
+    ]
+  ],
+  [
+    "Desatascar la cola de aprobaciones",
+    "Un ticket de lanzamiento espera a tres personas, y cada una cree que otra es responsable de la revisión final. Configura el campo del rol para que la aprobación avance con responsabilidades claras.",
+    [
+      [
+        "pmp-q-0023",
+        "Responsable de la decisión final de la versión",
+        "El propietario del producto, el tester y el release manager comparten la aprobación",
+        "Asignar la decisión de la versión a una sola persona responsable",
+        "Eliminar el paso de aprobación final",
+        "Separar a quien decide de quienes aportan información",
+        "Los roles claros evitan aprobaciones duplicadas y dejan a una sola persona responsable de decidir."
+      ]
+    ]
+  ],
+  [
+    "Reclasificar el retraso del proveedor",
+    "El proveedor no cumplió una fecha de entrega acordada y el equipo está perdiendo margen en el cronograma. Actualiza el campo de seguimiento para que el equipo atienda el impacto actual y asigne a alguien responsable de la respuesta.",
+    [
+      [
+        "pmp-q-0188",
+        "Estado de entrega del proveedor",
+        "Riesgo futuro: la entrega podría retrasarse",
+        "Problema activo: la entrega está retrasada y afecta el cronograma",
+        "Cerrar el riesgo porque el proveedor dio una nueva estimación",
+        "Determinar si el evento ya ocurrió",
+        "Una fecha incumplida es un problema actual, así que el equipo puede resolver su impacto real."
+      ]
+    ]
+  ],
+  [
+    "Reorganizar la revisión de riesgos",
+    "Un proyecto acumula riesgos, pero los equipos solo los comentan cuando surge un problema visible. Configura los dos controles para que los responsables revisen periódicamente la exposición y mantengan actualizadas las respuestas.",
+    [
+      [
+        "pmp-q-0193",
+        "Frecuencia de revisión de riesgos",
+        "Hablar de los riesgos solo después de un incidente",
+        "Establecer una frecuencia de revisión recurrente en el enfoque de gestión de riesgos",
+        "Revisar el registro una sola vez al inicio del proyecto",
+        "Elegir un calendario repetible que continúe durante la ejecución",
+        "Una frecuencia definida evita que la revisión de riesgos dependa de la memoria o de que ocurra un incidente."
+      ],
+      [
+        "pmp-q-0197",
+        "Mantenimiento del registro",
+        "Mantener sin cambios el registro inicial",
+        "Actualizar riesgos, desencadenantes, responsables y respuestas cuando cambien las condiciones",
+        "Sustituir el registro por una lista de incidentes ya resueltos",
+        "Hacer que el registro refleje la exposición actual, no solo el plan inicial",
+        "Un registro actualizado facilita el seguimiento y control a medida que cambia el proyecto."
+      ]
+    ]
+  ],
+  [
+    "Financiar la respuesta más sólida",
+    "Dos amenazas compiten por fondos de respuesta limitados. El equipo prioriza la más probable sin comparar la exposición. Registra el cálculo y define cómo se ordenarán las respuestas.",
+    [
+      [
+        "pmp-q-0195",
+        "Valor monetario esperado de la amenaza A",
+        "0.3 x $200,000 = $45,000",
+        "0.3 x $200,000 = $60,000",
+        "0.3 x $200,000 = $200,000",
+        "Multiplicar la probabilidad por el impacto de cada amenaza",
+        "El valor monetario esperado compara la probabilidad y el impacto, por lo que la amenaza A alcanza $60,000."
+      ],
+      [
+        "pmp-q-0194",
+        "Regla de prioridad de respuesta",
+        "Financiar la amenaza con mayor probabilidad",
+        "Priorizar la exposición analizada, incluida la probabilidad y el impacto",
+        "Repartir los fondos por igual entre todas las amenazas registradas",
+        "Usar el análisis de exposición para comparar las amenazas",
+        "Priorizar la exposición analizada dirige los esfuerzos de respuesta al riesgo mayor."
+      ]
+    ]
+  ],
+  [
+    "Adaptar el despliegue en las salas",
+    "El despliegue de un sistema hospitalario cambiará el registro de datos del turno nocturno, y una nueva regulación afecta los entregables del próximo trimestre. Configura cuatro controles del proyecto para que el plan de cambios considere a las personas y las obligaciones vigentes antes de iniciar el trabajo.",
+    [
+      [
+        "pmp-q-0207",
+        "Aportes sobre la preparación de las salas",
+        "Planificar fechas de capacitación sin evaluar la cultura ni la carga de trabajo de las salas",
+        "Evaluar la cultura de las salas y el impacto en el flujo de trabajo",
+        "Suponer que el mismo plan de preparación sirve para todos los departamentos",
+        "Empezar por entender cómo afecta el cambio a quienes realizan el trabajo",
+        "La evaluación de la cultura y del impacto revela acciones de apoyo que debe incluir el plan de despliegue."
+      ],
+      [
+        "pmp-q-0208",
+        "Acción ante el impacto en el turno nocturno",
+        "Registrar el trabajo adicional de captura y no hacer nada",
+        "Añadir una respuesta planificada para la carga de trabajo evaluada del turno nocturno",
+        "Asignar la captura de datos del turno nocturno a un equipo sin responsable",
+        "Convertir el hallazgo del impacto en una acción planificada concreta",
+        "La evaluación del impacto debe generar acciones que atiendan la carga identificada."
+      ],
+      [
+        "pmp-q-0213",
+        "Revisión de cambios regulatorios",
+        "Mantener la lista de trabajo sin cambios hasta terminar las tareas actuales",
+        "Analizar el cambio y priorizar su efecto en la lista de trabajo",
+        "Adoptar cada cambio anunciado sin evaluar su impacto en el proyecto",
+        "Evaluar qué cambió y clasificar su efecto en el trabajo planificado",
+        "Revisar los cambios externos y priorizar su impacto en la lista de trabajo mantiene la relevancia del proyecto."
+      ],
+      [
+        "pmp-q-0030",
+        "Plan de comunicación con las partes interesadas",
+        "Enviar actualizaciones idénticas a todos los grupos según el mismo calendario",
+        "Adaptar el canal y el momento a las necesidades analizadas de cada grupo",
+        "Enviar actualizaciones solo al grupo con mayor poder",
+        "Usar el análisis de las partes interesadas para elegir el enfoque de comunicación",
+        "La comunicación adaptada ajusta la información y el momento a las necesidades de las partes interesadas."
+      ]
+    ]
+  ]
+]

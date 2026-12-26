@@ -1,0 +1,137 @@
+[
+  [
+    "Protect payment writes",
+    "A payment service must commit each transfer completely or roll it back if a step fails. Tune the workload for reliable, low-latency transactions.",
+    [
+      [
+        "dp900-q-0011",
+        "Payment workload pattern",
+        "Use OLAP queries for each transfer",
+        "Use an OLTP system with ACID transactions",
+        "Store each transfer as an unvalidated lake file",
+        "Think about the guarantees needed for each individual payment.",
+        "OLTP systems handle day-to-day transactions with low latency and ACID guarantees."
+      ]
+    ]
+  ],
+  [
+    "Reduce repeated customer data",
+    "Help desk staff must update a company's address in hundreds of old ticket rows after each move. Change the data design to reduce repeated values and inconsistent updates.",
+    [
+      [
+        "dp900-q-0021",
+        "Company address design",
+        "Copy the address into every ticket row",
+        "Store company details in a related table and reference the company",
+        "Store one address in a report title",
+        "Separate the company attribute from repeated ticket records.",
+        "Normalization reduces duplication and prevents inconsistent updates across rows."
+      ]
+    ]
+  ],
+  [
+    "Choose the right archive tier",
+    "A compliance team retains tax files for years and rarely retrieves them. Auditors can wait several hours for a requested file to return online.",
+    [
+      [
+        "dp900-q-0033",
+        "Long-term blob tier",
+        "Hot tier",
+        "Archive tier",
+        "Premium SSD tier",
+        "The team accepts hours of restore time in exchange for low storage cost.",
+        "Archive is an offline tier for rarely accessed data with latency on the order of hours."
+      ]
+    ]
+  ],
+  [
+    "Build the curated lakehouse",
+    "Engineers receive CSV and JSON extracts and need to publish curated analytical tables in Fabric. Preserve a raw copy first, then shape data for both engineering and BI use.",
+    [
+      [
+        "dp900-q-0040",
+        "Pipeline load sequence",
+        "Transform everything on a separate server before loading",
+        "Load raw data to the target first, then transform with its compute",
+        "Discard raw files after copying only report totals",
+        "Choose the pattern that loads into the target before processing there.",
+        "ELT loads raw data into the target store first and transforms it using target compute."
+      ],
+      [
+        "dp900-q-0042",
+        "Shared lakehouse tables",
+        "Keep separate copies for Spark and SQL users",
+        "Store Delta tables once in OneLake for Spark and read-only T-SQL access",
+        "Export each table to a CSV before analysts can query it",
+        "Keep one table copy available through the supported engineering and analytics paths.",
+        "A Fabric lakehouse stores data once in Delta format for Spark and a read-only T-SQL endpoint."
+      ]
+    ]
+  ],
+  [
+    "Separate orders from reporting",
+    "An online retailer needs fast order updates and a separate multi-year profitability view. Set the operational and analytical patterns, then define how the report model records sales and product details.",
+    [
+      [
+        "dp900-q-0013",
+        "Order database structure",
+        "Repeat customer addresses on every order line",
+        "Normalize entity attributes so each is stored once",
+        "Put all orders in one free-form text field",
+        "Reduce repeated entity details in the transactional design.",
+        "Normalization stores each entity attribute once and reduces update anomalies."
+      ],
+      [
+        "dp900-q-0012",
+        "Historical profitability analysis",
+        "Run large trend aggregations against the live order workflow",
+        "Use an OLAP system for historical read-heavy aggregations",
+        "Use a key-value store for multi-year grouped reports",
+        "Choose the pattern built for complex historical analysis.",
+        "OLAP systems support historical trend queries and read-heavy aggregations."
+      ]
+    ]
+  ],
+  [
+    "Deliver a reliable live sales view",
+    "A retailer wants to monitor incoming sales events and give leaders a clear view of product performance. Configure event ingestion, stream processing, the model grain, and a time trend visual.",
+    [
+      [
+        "dp900-q-0049",
+        "Streaming event intake",
+        "Use Stream Analytics as the event ingestion buffer",
+        "Use Event Hubs to ingest and buffer streaming events",
+        "Use Power BI Desktop to receive producer events",
+        "Separate receiving the event stream from analyzing it.",
+        "Event Hubs ingests and buffers streaming events, while Stream Analytics processes them."
+      ],
+      [
+        "dp900-q-0032",
+        "Recent report retention",
+        "Keep rarely accessed reports in Hot for the full retention period",
+        "Move reports to Cold when they become rarely accessed but still need fast retrieval",
+        "Move reports to Archive while auditors need immediate online reads",
+        "Choose the online tier for infrequent reads that still need quick access.",
+        "Cold is an online tier for rarely accessed data that still needs fast retrieval."
+      ],
+      [
+        "dp900-q-0051",
+        "Sales model grain",
+        "Put product descriptions and order quantities in one repeated text column",
+        "Use a sales fact table with measures and dimension keys, plus a product dimension",
+        "Use a product dimension as the only table for sales events",
+        "Separate measurable events from descriptive product attributes.",
+        "Fact tables record numeric events with dimension keys, while dimensions describe entities."
+      ],
+      [
+        "dp900-q-0052",
+        "Monthly trend visual",
+        "Use a waterfall chart to show each month's position",
+        "Use a line chart for the continuous monthly revenue series",
+        "Use a key influencer visual for the time series",
+        "Pick the visual that makes movement over time easy to see.",
+        "Line charts highlight continuous values and trends over time."
+      ]
+    ]
+  ]
+]

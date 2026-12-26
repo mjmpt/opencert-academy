@@ -1,0 +1,137 @@
+[
+  [
+    "Retirar el rol de exportación obsoleto",
+    "El equipo de facturación informa que un rol de proyecto anterior aún permite consultar las exportaciones de nómina. Elimina el acceso obsoleto y conserva el acceso al trabajo con facturas.",
+    [
+      [
+        "sscp-q-0008",
+        "Acceso del auxiliar de facturas",
+        "Consulta de facturas y exportación de nómina",
+        "Consulta de facturas",
+        "Consulta de nómina",
+        "Compara cada permiso con las tareas actuales del auxiliar.",
+        "Quitar los permisos obsoletos mantiene el acceso alineado con el trabajo actual."
+      ]
+    ]
+  ],
+  [
+    "Completar el registro de emergencia del firewall",
+    "Una regla de emergencia restableció un servicio durante una interrupción, pero el ticket no tiene responsable ni fecha de revisión. Registra la excepción para que el siguiente turno pueda gestionarla.",
+    [
+      [
+        "sscp-q-0014",
+        "Registro del cambio de emergencia",
+        "Regla agregada sin registro de seguimiento",
+        "Registrar el alcance, el responsable, la evaluación y la actualización de la baseline",
+        "Cerrar el ticket con una nota genérica de éxito",
+        "La solución urgente también necesita un registro trazable cuando se restablezca el servicio.",
+        "Un registro retrospectivo oportuno ayuda a los revisores a evaluar y retirar reglas sin explicación."
+      ]
+    ]
+  ],
+  [
+    "Cerrar la cuenta del contratista que se va",
+    "Pasó la fecha de finalización de un contratista, pero su identidad sigue activa en el directorio. Realiza la baja a tiempo y de forma auditable.",
+    [
+      [
+        "sscp-q-0044",
+        "Acción para la cuenta de una persona que se va",
+        "Esperar a que el gerente se acuerde",
+        "Desactivar a partir del evento oficial de salida",
+        "Mantener la cuenta activa hasta la siguiente revisión trimestral",
+        "Usa el evento que indica de forma fiable el cambio laboral.",
+        "Una fuente oficial elimina la dependencia de la memoria durante el proceso de desactivación."
+      ]
+    ]
+  ],
+  [
+    "Preparar la recuperación del servicio",
+    "Se está recuperando un servicio de archivos tras una posible intrusión. El equipo necesita un orden de restauración seguro y una persona responsable de la decisión antes de que vuelvan los usuarios.",
+    [
+      [
+        "sscp-q-0072",
+        "Origen de la copia de seguridad",
+        "Réplica más reciente del entorno afectado",
+        "Copia de seguridad limpia y verificada anterior a la intrusión",
+        "Copia no verificada del host afectado",
+        "Elige una copia que el incidente no pudiera haber alterado.",
+        "Una copia limpia anterior a la intrusión reduce el riesgo de restaurar mecanismos de persistencia."
+      ],
+      [
+        "sscp-q-0077",
+        "Objetivo de punto de recuperación",
+        "Aceptar datos del día anterior",
+        "Definir la antigüedad de datos permitida según la tolerancia del negocio",
+        "Aceptar datos de la semana anterior",
+        "Define la antigüedad de datos tolerable antes de elegir el punto de restauración.",
+        "El objetivo de punto de recuperación define la antigüedad de datos tolerable."
+      ]
+    ]
+  ],
+  [
+    "Reforzar la ruta de acceso remoto",
+    "Los administradores necesitan acceso remoto a un servidor sensible durante una ventana de mantenimiento. Limita la ruta y permite atribuir cada sesión a una persona.",
+    [
+      [
+        "sscp-q-0111",
+        "Ruta de entrada administrativa",
+        "Acceso VPN directo a todos los servidores",
+        "Jump host con factores sólidos y sesiones registradas",
+        "Cuenta administrativa compartida a través de un bastion",
+        "Coloca un punto de control entre los usuarios remotos y los servidores.",
+        "Un jump host protegido y las sesiones registradas limitan y permiten rastrear la administración."
+      ],
+      [
+        "sscp-q-0109",
+        "Autorización del túnel",
+        "Toda la red interna para cada usuario",
+        "Acceso limitado al usuario, dispositivo y aplicación",
+        "Todas las subredes de servidores para dispositivos administrados",
+        "Concede acceso solo a los destinos necesarios para la tarea asignada.",
+        "La autorización limitada reduce el alcance de una sesión remota."
+      ]
+    ]
+  ],
+  [
+    "Restablecer de forma segura el servicio de la clínica",
+    "Una clínica restablece un servicio de programación de citas tras un incidente. El cambio debe proteger la evidencia, usar una copia de recuperación confiable y limitar las rutas de red restauradas.",
+    [
+      [
+        "sscp-q-0069",
+        "Acción de la persona responsable del incidente",
+        "Restaurar el servicio antes de recopilar logs",
+        "Contener la propagación y conservar logs e imágenes",
+        "Pedir a cada equipo que elimine los archivos sospechosos",
+        "Conserva la evidencia útil antes de que cambien los sistemas o archivos.",
+        "La evidencia conservada ayuda al equipo de respuesta a determinar el alcance y la causa real."
+      ],
+      [
+        "sscp-q-0078",
+        "Copia de recuperación",
+        "Réplica rápida que permaneció conectada a producción",
+        "Copia limpia y aislada con restauración verificada",
+        "Réplica más reciente, sin importar si está aislada",
+        "La replicación puede propagar los daños junto con los datos válidos.",
+        "Una copia limpia y aislada evita propagar la intrusión de producción."
+      ],
+      [
+        "sscp-q-0105",
+        "Segmentación del servicio restaurado",
+        "Permitir que cualquier subred de la clínica acceda al servicio",
+        "Denegar por defecto y permitir solo las rutas de servicio necesarias",
+        "Monitorizar una red plana y revisar las alertas después",
+        "Elimina las rutas innecesarias antes de que los usuarios se vuelvan a conectar.",
+        "La segmentación bloquea las rutas innecesarias en vez de limitarse a observarlas."
+      ],
+      [
+        "sscp-q-0079",
+        "Aprobación para volver al servicio",
+        "Reanudar cuando responda el primer servidor",
+        "Una autoridad designada verifica la evidencia de restauración frente a los objetivos",
+        "Reanudar cuando el proveedor confirme que el software se inicia",
+        "La preparación requiere evidencia vinculada a los objetivos de recuperación.",
+        "Una autoridad designada comprueba la recuperación probada frente a los objetivos antes de reanudar el servicio."
+      ]
+    ]
+  ]
+]

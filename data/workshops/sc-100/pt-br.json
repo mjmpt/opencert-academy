@@ -1,0 +1,137 @@
+[
+  [
+    "Proteja o cofre de recuperação",
+    "Uma solicitação de mudança propõe configurações de recuperação mais seguras para cargas de trabalho de produção. Preserve os pontos de recuperação caso uma conta privilegiada seja comprometida.",
+    [
+      [
+        "sc100-q-0002",
+        "Imutabilidade do cofre",
+        "Desbloqueado",
+        "Bloqueado",
+        "Desabilitado",
+        "Verifique qual estado impede a redução do período de retenção.",
+        "Um cofre imutável bloqueado impede alterações na retenção e a exclusão de pontos de recuperação."
+      ]
+    ]
+  ],
+  [
+    "Bloqueie IPs públicos na Corp",
+    "Uma nova assinatura Corp está sendo integrada. O controle deve se aplicar a assinaturas futuras e rejeitar a criação de IPs públicos durante a implantação.",
+    [
+      [
+        "sc100-q-0011",
+        "Efeito da Policy",
+        "Audit",
+        "Deny",
+        "Append",
+        "Escolha o efeito que rejeita uma implantação em desacordo.",
+        "Uma Policy Deny herdada do grupo de gerenciamento Corp bloqueia a criação de IPs públicos."
+      ]
+    ]
+  ],
+  [
+    "Encaminhe o enriquecimento do incidente",
+    "Um incidente de alta gravidade precisa de um responsável e de contexto de inteligência contra ameaças antes que um analista revise uma solicitação para bloquear o firewall.",
+    [
+      [
+        "sc100-q-0016",
+        "Fluxo do incidente",
+        "Somente playbook",
+        "Regra de automação e depois playbook",
+        "Consulta de workbook",
+        "Separe as atualizações rápidas do incidente do enriquecimento externo e da aprovação.",
+        "As regras de automação cuidam da atribuição e das marcações, enquanto um playbook do Logic Apps pode enriquecer os dados e solicitar aprovação."
+      ]
+    ]
+  ],
+  [
+    "Prepare a recuperação privilegiada",
+    "A equipe do tenant está removendo o acesso administrativo permanente. Ainda assim, ela precisa recuperar o serviço durante uma indisponibilidade do Conditional Access.",
+    [
+      [
+        "sc100-q-0023",
+        "Atribuição de administrador",
+        "Atribuição ativa permanente",
+        "Atribuição elegível no PIM",
+        "Sem contas de emergência",
+        "Use privilégios just-in-time e mantenha uma rota de emergência testada.",
+        "As atribuições elegíveis no PIM reduzem o acesso permanente, e duas contas de emergência somente na nuvem permitem a recuperação."
+      ],
+      [
+        "sc100-q-0025",
+        "Estação de trabalho administrativa",
+        "Notebook padrão com VM administrativa",
+        "PAW dedicada e protegida com WDAC",
+        "Quiosque compartilhado com portal administrativo",
+        "Mantenha o host no mesmo nível de confiança ou em nível superior ao da sessão administrativa.",
+        "A administração do Tier 0 exige hardware PAW dedicado e protegido, em vez de um host com menor nível de confiança."
+      ]
+    ]
+  ],
+  [
+    "Proteja a implantação na UE",
+    "Uma equipe regulamentada precisa restringir implantações às regiões da UE e garantir que novos cofres enviem eventos de auditoria ao monitoramento central.",
+    [
+      [
+        "sc100-q-0028",
+        "Controle de região",
+        "Audit fora das regiões da UE",
+        "Deny fora das regiões da UE",
+        "DeployIfNotExists fora das regiões da UE",
+        "Use um controle de admissão que interrompa a implantação.",
+        "Deny bloqueia implantações fora da UE quando os recursos são enviados."
+      ],
+      [
+        "sc100-q-0029",
+        "Baseline de convidados",
+        "Somente Audit",
+        "Auditoria e aplicação com Machine Configuration",
+        "Desabilitar Azure Policy",
+        "Use o recurso que avalia configurações dentro de convidados Windows e Linux.",
+        "Machine Configuration amplia o Azure Policy para auditar e aplicar baselines do sistema operacional convidado."
+      ]
+    ]
+  ],
+  [
+    "Proteja o serviço público",
+    "Um portal de clientes é exposto pelo Front Door. A equipe precisa impedir o acesso direto à origem e manter o armazenamento acessível somente por caminhos de rede privada.",
+    [
+      [
+        "sc100-q-0040",
+        "Entrada na origem",
+        "Permitir todo o tráfego de serviços do Azure",
+        "Permitir a tag de backend do Front Door e validar o FDID do tenant",
+        "Permitir qualquer tag de backend do Front Door",
+        "Restrinja o caminho do serviço e a identidade do tenant.",
+        "A service tag de backend junto com o cabeçalho FDID específico do tenant impede desvios diretos e entre tenants do Front Door."
+      ],
+      [
+        "sc100-q-0045",
+        "Acesso ao armazenamento",
+        "Endpoint público com lista de permissões ampla",
+        "Private Endpoint na VNet da carga de trabalho",
+        "Service endpoint para cada conta de armazenamento",
+        "Escolha um endereço privado vinculado a esse recurso de armazenamento.",
+        "Um Private Endpoint associa um IP privado da VNet ao recurso de armazenamento específico e limita a acessibilidade externa."
+      ],
+      [
+        "sc100-q-0031",
+        "Plano de postura",
+        "Somente CSPM fundamental",
+        "Defender CSPM",
+        "Antivírus de endpoint",
+        "O requisito inclui verificações sem agente e análise de caminhos de ataque.",
+        "O Defender CSPM adiciona verificação sem agente, caminhos de ataque e recursos de postura com reconhecimento de dados."
+      ],
+      [
+        "sc100-q-0020",
+        "Revogação de sessão",
+        "Aguardar a expiração do token",
+        "Continuous Access Evaluation",
+        "Aumentar o tempo de vida do token",
+        "Escolha o controle que reage a eventos críticos da conta.",
+        "O Continuous Access Evaluation pode responder a eventos de redefinição de senha e desabilitação de conta."
+      ]
+    ]
+  ]
+]

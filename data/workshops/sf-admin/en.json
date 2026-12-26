@@ -1,0 +1,137 @@
+[
+  [
+    "Normalize pipeline totals",
+    "Finance sees mixed currencies summed in a pipeline report. Set the org's currency handling so the totals can be compared consistently.",
+    [
+      [
+        "sfadmin-q-0001",
+        "Currency handling",
+        "Sum euro and dollar amounts as entered",
+        "Convert amounts using the configured currency rates",
+        "Format every amount with the same symbol",
+        "Separate value conversion from how a number looks.",
+        "Currency conversion makes amounts comparable before totals are calculated."
+      ]
+    ]
+  ],
+  [
+    "Restore the missing list",
+    "A shared pipeline view lost most rows after stage cleanup. Inspect its filter and restore the intended stages without broadening it to every opportunity.",
+    [
+      [
+        "sfadmin-q-0007",
+        "Opportunity stage filter",
+        "Filter on a retired stage value",
+        "Use the current agreed stage values",
+        "Remove all stage criteria",
+        "Compare the saved filter with current picklist values.",
+        "A current filter value returns the intended records while retaining the view's scope."
+      ]
+    ]
+  ],
+  [
+    "Route the executive home",
+    "Executives open the sales app and see a blank landing page, while sales reps see their dashboard. Set the page delivery for the affected audience.",
+    [
+      [
+        "sfadmin-q-0008",
+        "Home page assignment",
+        "Assign only to the sales profile",
+        "Assign the executive page to the sales app and executive profile",
+        "Activate the page without an audience assignment",
+        "Check the app and profile together.",
+        "Page assignment determines which app and profile receive the homepage."
+      ]
+    ]
+  ],
+  [
+    "Build a reliable equipment record",
+    "The asset team is creating a borrower tracking object. Configure the due date and condition fields so staff can report on valid dates and consistent condition values.",
+    [
+      [
+        "sfadmin-q-0011",
+        "Due date field type",
+        "Text",
+        "Date",
+        "Long text area",
+        "Choose a type that supports date comparisons.",
+        "A date field validates entries and supports date filters and grouping."
+      ],
+      [
+        "sfadmin-q-0014",
+        "Condition field type",
+        "Free text",
+        "Picklist with governed condition values",
+        "Number",
+        "Think about how reports should group entries.",
+        "A picklist keeps equivalent conditions under one value."
+      ]
+    ]
+  ],
+  [
+    "Make service response measurable",
+    "A support contract covers weekdays only, but the first response timer counts Saturday. Configure the timer's calendar and warning so agents can act before a breach.",
+    [
+      [
+        "sfadmin-q-0038",
+        "Milestone business hours",
+        "24 by 7 calendar",
+        "Monday to Friday contract calendar",
+        "Calendar of the case owner's locale",
+        "Use the hours promised by the contract.",
+        "The correct calendar counts only hours covered by the support agreement."
+      ],
+      [
+        "sfadmin-q-0037",
+        "Milestone warning",
+        "No warning before breach",
+        "Warn the owner before the target is missed",
+        "Notify only after the monthly report",
+        "Give the owner time to respond while the target is still open.",
+        "A warning makes approaching breaches visible for timely action."
+      ]
+    ]
+  ],
+  [
+    "Launch a controlled customer agent",
+    "A portal agent will answer order questions using approved support content. Limit its scope and match existing customer accounts by legacy key when refreshing data.",
+    [
+      [
+        "sfadmin-q-0077",
+        "Order topic name",
+        "Internal fulfillment escalation team",
+        "Customer phrasing for order status",
+        "General automation",
+        "Name the intent the requester would recognize.",
+        "Customer language helps classify the intended request."
+      ],
+      [
+        "sfadmin-q-0079",
+        "Initial channel",
+        "Every public and private channel",
+        "Identified customer portal",
+        "Anonymous public chat",
+        "Start where identity and access can be designed together.",
+        "A known portal channel supports clear identity, data access, and handoff design."
+      ],
+      [
+        "sfadmin-q-0084",
+        "Contract question behavior",
+        "Generate an answer from partial context",
+        "Refuse and escalate the question",
+        "Return the closest order status answer",
+        "Test what happens outside the included topics.",
+        "Explicit refusal and escalation prevent improvised contract answers."
+      ],
+      [
+        "sfadmin-q-0055",
+        "Account reload matching",
+        "Insert every row as new",
+        "Upsert using the legacy key as External ID",
+        "Match on a nonunique account name",
+        "Use a stable identifier from the previous system.",
+        "An External ID lets the upsert match a source row to an existing account."
+      ]
+    ]
+  ]
+]

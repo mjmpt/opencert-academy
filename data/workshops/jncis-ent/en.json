@@ -1,0 +1,137 @@
+[
+  [
+    "Locate the silent host",
+    "Two users on one switch cannot reach each other, and neither source appears in the MAC table. Find the first fault domain before changing VLANs.",
+    [
+      [
+        "jncis-q-0003",
+        "Host access port physical state",
+        "Keep raising MAC aging time",
+        "Inspect and correct cable or interface errors",
+        "Add a static MAC entry",
+        "Start with the ingress counters and link path.",
+        "Frames with FCS errors are dropped before source learning, so investigate cabling, optics, or duplex before table changes."
+      ]
+    ]
+  ],
+  [
+    "Restore phone and PC VLANs",
+    "A desk phone works, but its attached PC lands in the voice subnet. Restore data and voice separation and verify both endpoints.",
+    [
+      [
+        "jncis-q-0006",
+        "Access port data VLAN",
+        "Make the port a trunk with every VLAN allowed",
+        "Assign the port to the staff VLAN for untagged PC traffic",
+        "Assign the data port to the voice VLAN",
+        "Keep PC frames untagged in the staff VLAN.",
+        "An access port carries untagged PC data, while the voice VLAN feature lets the phone tag voice traffic separately."
+      ]
+    ]
+  ],
+  [
+    "Repair the uplink VLAN",
+    "A new staff VLAN works on the closet switch but not across its uplink. Fix the carry list and confirm the remote host learns.",
+    [
+      [
+        "jncis-q-0013",
+        "Uplink trunk VLAN membership",
+        "Change the remote host to a static MAC",
+        "Add the staff VLAN to the trunk carry list",
+        "Set the uplink as an access port in staff",
+        "Check the trunk's allowed VLAN list.",
+        "A VLAN absent from trunk membership is not forwarded across the link."
+      ]
+    ]
+  ],
+  [
+    "Protect the closet edge",
+    "A closet switch must remain root for the staff spanning tree, and its host-facing edge ports must shut down if a switch is connected accidentally.",
+    [
+      [
+        "jncis-q-0016",
+        "Root bridge priority",
+        "Leave default priority and lower its MAC address",
+        "Set the intended root priority to 4096",
+        "Set the intended root priority to 8192",
+        "Use a lower priority value on the intended root.",
+        "Bridge ID compares priority first, and the lowest priority value wins regardless of MAC."
+      ],
+      [
+        "jncis-q-0026",
+        "Edge port BPDU response",
+        "Enable root protection on every host port",
+        "Enable bpdu-block-on-edge",
+        "Disable edge mode to ignore BPDUs",
+        "Choose the edge-specific BPDU block behavior.",
+        "bpdu-block-on-edge disables an edge port when it receives a BPDU."
+      ]
+    ]
+  ],
+  [
+    "Contain a loop and rogue host",
+    "A patching error creates a possible Layer 2 loop, while one access port reports excess source MACs. Restore containment and leave evidence for review.",
+    [
+      [
+        "jncis-q-0025",
+        "Loop detection on redundant port",
+        "Enable root protection only",
+        "Enable loop protection",
+        "Disable spanning tree",
+        "Use the feature that detects returned local BPDUs.",
+        "Loop protection watches for the switch's own BPDUs returning on the same port and disables the affected port."
+      ],
+      [
+        "jncis-q-0027",
+        "MAC limit violation action",
+        "Shutdown the whole VLAN silently",
+        "Drop and log excess source MACs",
+        "Accept excess MACs and clear the table",
+        "Keep allowed entries and record the violation.",
+        "Drop-and-log contains excess sources while making the violation visible in counters and logs."
+      ]
+    ]
+  ],
+  [
+    "Secure and verify a new access segment",
+    "A new user VLAN needs routed access, DHCP protection, and a verified uplink. Keep server-facing trust narrow and prove each layer after a test lease.",
+    [
+      [
+        "jncis-q-0009",
+        "Inter-VLAN gateway",
+        "Rely on Layer 2 switching between VLANs",
+        "Configure a routed IRB for each VLAN",
+        "Put both VLANs in one broadcast domain",
+        "Give each VLAN a routed interface for traffic between them.",
+        "Inter-VLAN traffic requires a routed interface in each VLAN, such as an IRB on the switch."
+      ],
+      [
+        "jncis-q-0032",
+        "DHCP snooping trust",
+        "Trust every access port",
+        "Trust only the interface toward the legitimate DHCP server",
+        "Mark the server-facing interface untrusted",
+        "Keep client-facing ports untrusted so offers are dropped there.",
+        "DHCP snooping drops server offers from untrusted ports and learns bindings from legitimate leases through trusted ports."
+      ],
+      [
+        "jncis-q-0014",
+        "Post-change operational proof",
+        "Treat a successful commit as proof of forwarding",
+        "Check VLAN state, interface state, and MAC learning after host traffic",
+        "Check only the configuration diff",
+        "Verify the live VLAN, link, and learned MAC layers separately.",
+        "Committed intent is not running proof; operational VLAN, interface, and MAC views confirm the result."
+      ],
+      [
+        "jncis-q-0033",
+        "Dynamic ARP inspection validation",
+        "Allow ARP without checking bindings",
+        "Validate ARP against snooping bindings",
+        "Validate ARP against the spanning-tree root",
+        "DAI needs the learned DHCP binding to check the claim.",
+        "DAI drops and counts ARP claims that do not match the bound MAC, IP, VLAN, and port."
+      ]
+    ]
+  ]
+]

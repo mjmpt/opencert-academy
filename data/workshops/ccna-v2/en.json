@@ -1,0 +1,137 @@
+[
+  [
+    "Wrong gateway subnet",
+    "A workstation can reach local peers but cannot leave its VLAN after a subnet change. Correct the host side of the change ticket.",
+    [
+      [
+        "ccna-q-0005",
+        "Host gateway (PC 192.168.10.70/26 · SVI 192.168.10.65)",
+        "192.168.10.1",
+        "192.168.10.65",
+        "192.168.10.127",
+        "Compare the gateway with the host's /26 subnet.",
+        "The host is in 192.168.10.64/26, so its gateway must be in that subnet."
+      ]
+    ]
+  ],
+  [
+    "Silent DHCP relay",
+    "Clients in a new VLAN receive no leases. The server is reachable from the switch, but it is in another subnet.",
+    [
+      [
+        "ccna-q-0014",
+        "VLAN relay target",
+        "No relay configured",
+        "Forward DHCP requests to the server with the VLAN SVI relay",
+        "Set the server as the client default gateway",
+        "Forward the client broadcast toward the remote server.",
+        "The relay forwards the DHCP broadcast as unicast to a server in another subnet."
+      ]
+    ]
+  ],
+  [
+    "Telnet still enabled",
+    "An access review finds router VTY lines accept Telnet. Restrict remote management to the approved encrypted protocol.",
+    [
+      [
+        "ccna-q-0098",
+        "VTY transport",
+        "Telnet and SSH",
+        "SSH only",
+        "Telnet only",
+        "Limit incoming VTY sessions to the secure management protocol.",
+        "The SSH-only VTY setting refuses Telnet sessions."
+      ]
+    ]
+  ],
+  [
+    "Branch failover route",
+    "A branch uses OSPF as its primary path and a static backup through LTE. Set the backup preference and confirm the default route behavior.",
+    [
+      [
+        "ccna-q-0091",
+        "Backup route preference",
+        "Administrative distance 100",
+        "Administrative distance 120",
+        "Administrative distance 1",
+        "Keep the backup less preferred than the OSPF route.",
+        "A floating static route must have an AD higher than OSPF's 110."
+      ],
+      [
+        "ccna-q-0089",
+        "Missing route behavior",
+        "Forward through an assumed gateway",
+        "Use a configured default route or discard unmatched traffic",
+        "Send unmatched traffic to the last next hop",
+        "Make the fallback explicit when no route matches.",
+        "Without a matching route or gateway of last resort, the router discards the packet."
+      ]
+    ]
+  ],
+  [
+    "Safer configuration recovery",
+    "A saved configuration is proposed for a rollback after an ACL change. Set the restore method and verify the image before installation.",
+    [
+      [
+        "ccna-q-0100",
+        "Restore method",
+        "Merge the file into running-config",
+        "Replace running configuration to match the saved file",
+        "Append the saved file to startup-config",
+        "Choose a method that removes lines absent from the saved state.",
+        "A merge does not remove lines missing from the file, while replace makes the running configuration match."
+      ],
+      [
+        "ccna-q-0040",
+        "Image integrity check",
+        "Install the copied image immediately",
+        "Verify its hash against the vendor-published value",
+        "Compare only the file name",
+        "Check that the copied file matches its published integrity value.",
+        "Hash verification checks whether the file matches the vendor-published value."
+      ]
+    ]
+  ],
+  [
+    "Branch access and automation project",
+    "A branch rollout updates VLAN intent, protects management access, limits a user flow, and records the change for review. Configure these linked safeguards across automation and network operations.",
+    [
+      [
+        "ccna-q-0118",
+        "Desired-state rollout",
+        "Apply every file on every run",
+        "Use versioned desired state and make repeat runs idempotent",
+        "Edit each device by hand without recording intent",
+        "Keep the approved desired state in version control and avoid needless repeat changes.",
+        "Declarative idempotent automation changes only what differs from the desired state."
+      ],
+      [
+        "ccna-q-0117",
+        "Prompt data handling",
+        "Send raw confidential device output",
+        "Mask confidential identifiers while preserving useful structure",
+        "Remove all output, including the needed fields",
+        "Keep the diagnostic shape while hiding confidential values.",
+        "Masking removes confidential identifiers while retaining useful structure."
+      ],
+      [
+        "ccna-q-0112",
+        "Host-facing IPv6 ports",
+        "Allow router advertisements from any host port",
+        "Block router advertisements on host-facing ports",
+        "Block advertisements on real router uplinks",
+        "Allow advertisements only from real routers.",
+        "RA guard blocks advertisements on host-facing ports and allows them from real routers."
+      ],
+      [
+        "ccna-q-0110",
+        "ACL ordering",
+        "Put a broad permit before the specific deny",
+        "Place the specific deny before the broad permit",
+        "Remove the specific deny and rely on logging",
+        "Use first-match order so the specific restriction is evaluated first.",
+        "ACLs use first match, so the broad permit must follow the specific deny."
+      ]
+    ]
+  ]
+]

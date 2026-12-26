@@ -1,0 +1,137 @@
+[
+  [
+    "Resolver um nome privado",
+    "A migração do banco de dados foi concluída, mas a VM do aplicativo ainda não obtém um endereço privado para o nome do banco. Restaure a resolução privada e confirme que a VM consegue consultá-lo.",
+    [
+      [
+        "az700-q-0005",
+        "Vínculo da zona DNS privada",
+        "Sem vínculo com app-vnet",
+        "Vincular app-vnet e manter o registro A do banco de dados",
+        "Vincular somente a VNet de teste não relacionada",
+        "Verifique quais VNets podem usar a zona.",
+        "Uma VNet vinculada pode resolver registros na zona privada quando o registro existe."
+      ]
+    ]
+  ],
+  [
+    "Restaurar a rota de inspeção",
+    "Após recriar uma sub-rede, o tráfego de saída ignora o appliance de inspeção. Restaure a rota padrão pretendida e verifique as rotas efetivas da VM.",
+    [
+      [
+        "az700-q-0010",
+        "Associação da tabela de rotas",
+        "Não associada à sub-rede de cargas de trabalho",
+        "Associar à sub-rede de cargas de trabalho",
+        "Associar à sub-rede do banco de dados",
+        "Uma tabela de rotas não afeta uma sub-rede até ser associada a ela.",
+        "A associação aplica a UDR à sub-rede de cargas de trabalho, e as rotas efetivas confirmam o resultado."
+      ]
+    ]
+  ],
+  [
+    "Corrigir a verificação do back-end",
+    "Todos os back-ends da API aparecem como não íntegros após uma versão do serviço. O serviço escuta em HTTPS 8443 e informa prontidão em `/ready`. Configure a verificação para corresponder ao serviço.",
+    [
+      [
+        "az700-q-0038",
+        "Protocolo, porta e caminho da verificação",
+        "HTTP, 80, /",
+        "HTTPS, 8443, /ready",
+        "HTTPS, 443, /health",
+        "Use o listener do back-end e o endpoint de prontidão real.",
+        "Uma verificação na porta HTTPS e no caminho de prontidão corretos pode informar a integridade do back-end com precisão."
+      ]
+    ]
+  ],
+  [
+    "Preparar uma migração web segura",
+    "Mova o tráfego da loja virtual gradualmente para o Azure, mantendo o endpoint legado disponível para reversão. Configure o direcionamento DNS e o comportamento de integridade para uma migração controlada.",
+    [
+      [
+        "az700-q-0034",
+        "Método de roteamento do Traffic Manager",
+        "Prioridade",
+        "Com ponderação",
+        "Desempenho",
+        "Escolha o método que permite que os dois endpoints íntegros recebam parcelas controladas do tráfego.",
+        "O roteamento com ponderação permite mudanças graduais nas respostas DNS entre endpoints disponíveis."
+      ],
+      [
+        "az700-q-0036",
+        "Monitoramento do endpoint primário",
+        "Nenhum monitoramento configurado",
+        "Habilitar o monitoramento do endpoint",
+        "Desabilitar o monitoramento e reduzir o TTL",
+        "O serviço precisa de um sinal de integridade para deixar de retornar um primário com falha.",
+        "O monitoramento detecta falhas no endpoint, enquanto o cache DNS ainda pode atrasar as mudanças nos clientes."
+      ]
+    ]
+  ],
+  [
+    "Publicar um serviço privado para um parceiro",
+    "Uma equipe de plataforma expõe um serviço interno a uma VNet de parceiro sem peering. O provedor precisa aprovar a conexão, e o parceiro precisa acessá-lo de forma privada.",
+    [
+      [
+        "az700-q-0045",
+        "Frontend do provedor",
+        "Public Load Balancer",
+        "Standard Load Balancer",
+        "Basic Load Balancer",
+        "Verifique qual tipo de frontend oferece suporte a um serviço Private Link.",
+        "O serviço Private Link expõe um serviço do provedor por trás de um Standard Load Balancer."
+      ],
+      [
+        "az700-q-0046",
+        "Estado da conexão do consumidor",
+        "Aguardando aprovação",
+        "Aprovada",
+        "Rejeitada",
+        "Uma conexão criada não pode ser usada enquanto aguarda uma ação do provedor.",
+        "A aprovação do provedor ativa uma conexão que exige aprovação manual."
+      ]
+    ]
+  ],
+  [
+    "Proteger o caminho do serviço",
+    "Um aplicativo público usa Front Door e um gateway regional para duas origens. Mantenha os arquivos estáticos responsivos, proteja os dados de contas e impeça o acesso direto que contorne o ponto de entrada pretendido.",
+    [
+      [
+        "az700-q-0043",
+        "Cache de API autenticada",
+        "Armazenar em cache as respostas da API de contas",
+        "Desabilitar o cache para a rota de API autenticada",
+        "Armazenar respostas da API em cache por 24 horas",
+        "Não compartilhe respostas que dependem de um usuário conectado.",
+        "Separe as rotas estáticas e dinâmicas e evite armazenar endpoints de API autenticados em cache."
+      ],
+      [
+        "az700-q-0059",
+        "Acesso público à origem",
+        "O listener público direto continua aberto",
+        "Restringir o acesso à origem ao caminho pretendido pelo Front Door",
+        "Adicionar um segundo listener público",
+        "Teste se os clientes conseguem contornar o caminho de borda pretendido.",
+        "Restringir o acesso direto à origem impede que contornem o caminho de aplicação planejado."
+      ],
+      [
+        "az700-q-0058",
+        "Modo de avaliação do WAF",
+        "Prevenção durante o ajuste inicial",
+        "Detecção durante a avaliação",
+        "Desabilitado durante a avaliação",
+        "Comece observando as correspondências enquanto as solicitações legítimas continuam.",
+        "A detecção registra as solicitações correspondentes e permite que continuem."
+      ],
+      [
+        "az700-q-0041",
+        "Padrões de rota do Front Door",
+        "/api/* somente",
+        "/catalog/* para storage e /api/* para o aplicativo",
+        "/* para a origem de storage",
+        "Associe cada família de caminhos ao grupo de origens pretendido.",
+        "Os padrões de caminho permitem que uma rota envie solicitações de catálogo e API para origens separadas."
+      ]
+    ]
+  ]
+]

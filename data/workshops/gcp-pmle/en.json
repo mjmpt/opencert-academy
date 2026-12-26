@@ -1,0 +1,137 @@
+[
+  [
+    "Campaign model review",
+    "The campaign analyst needs a quality estimate from records not used to fit the churn model. Accept only a reviewed evaluation result tied to the candidate.",
+    [
+      [
+        "pmle-q-0001",
+        "Evaluation split",
+        "Training rows",
+        "Later held out rows",
+        "Random duplicate rows",
+        "Check whether any scored row trained the model.",
+        "Held out rows estimate performance on data the model did not fit."
+      ]
+    ]
+  ],
+  [
+    "Feature leak incident",
+    "A churn score jumps after a new field was added. Find the field timing issue and restore a prediction-time safe input set.",
+    [
+      [
+        "pmle-q-0002",
+        "Cancellation reason feature",
+        "Include in training",
+        "Exclude from training",
+        "Fill missing with zero",
+        "Ask when this value becomes known.",
+        "A post-cancellation value is unavailable when predicting churn."
+      ]
+    ]
+  ],
+  [
+    "Rare default alert",
+    "The lending team reports high accuracy but misses most defaults. Set the review metric to expose the costly class failure.",
+    [
+      [
+        "pmle-q-0015",
+        "Primary review metric",
+        "Overall accuracy",
+        "Default recall",
+        "Training loss",
+        "Focus on the rare positive class.",
+        "Recall shows how many actual defaults the model catches."
+      ]
+    ]
+  ],
+  [
+    "Reproducible candidate run",
+    "The team must compare a candidate fairly and keep a rollback artefact. Record its evaluation basis and preserve the selected version.",
+    [
+      [
+        "pmle-q-0026",
+        "Candidate comparison data",
+        "Each run uses its own split",
+        "Same held out rows and threshold",
+        "Compare training scores only",
+        "Make the comparison conditions match.",
+        "Identical evaluation data and thresholds make the run results comparable."
+      ],
+      [
+        "pmle-q-0027",
+        "Promotion artefact",
+        "Notebook output path",
+        "Registered tested version",
+        "Latest overwritten model",
+        "Keep the tested identity stable.",
+        "A registered version supports controlled promotion and rollback."
+      ]
+    ]
+  ],
+  [
+    "Batch scoring release",
+    "Finance needs an overnight score of stored quotes. Prepare the scoring mode and verification for the morning handoff.",
+    [
+      [
+        "pmle-q-0031",
+        "Scoring mode",
+        "Online endpoint",
+        "Batch prediction",
+        "Notebook cell loop",
+        "Is there an interactive caller?",
+        "Batch prediction fits stored rows with a later consumer."
+      ],
+      [
+        "pmle-q-0049",
+        "Output handling",
+        "Overwrite source table without checks",
+        "Versioned output plus count and distribution checks",
+        "Return only a sample",
+        "Make the result reviewable before consumption.",
+        "Versioned outputs and checks expose incomplete or shifted scoring results."
+      ]
+    ]
+  ],
+  [
+    "Safe model promotion",
+    "A new model will serve a real time feature after an evaluation gate. Connect reproducible training, controlled rollout, and monitoring across the release.",
+    [
+      [
+        "pmle-q-0024",
+        "Run record",
+        "Model name only",
+        "Data IDs, parameters, metrics, artefacts",
+        "Notebook screenshot",
+        "List what another operator needs to reproduce it.",
+        "Run records make the candidate auditable and reproducible."
+      ],
+      [
+        "pmle-q-0037",
+        "Tuning target",
+        "Training loss only",
+        "Held out decision metric",
+        "Random metric per trial",
+        "Use the metric that governs the decision.",
+        "Held out decision metrics guide useful tuning while untouched data guards against search overfit."
+      ],
+      [
+        "pmle-q-0048",
+        "Rollout pattern",
+        "Replace all traffic immediately",
+        "Gradual traffic shift with evaluation gate",
+        "Promote before evaluation",
+        "Limit exposure while checking outcomes.",
+        "A gated gradual rollout reveals problems before full adoption."
+      ],
+      [
+        "pmle-q-0075",
+        "Monitor extension",
+        "Track request count only",
+        "Track feature and prediction behaviour shift",
+        "Disable monitoring after launch",
+        "Look for input and output changes over time.",
+        "Drift monitoring can flag behaviour changes that basic availability metrics miss."
+      ]
+    ]
+  ]
+]

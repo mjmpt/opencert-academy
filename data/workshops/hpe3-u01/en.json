@@ -1,0 +1,137 @@
+[
+  [
+    "Name lookup fails at the office",
+    "Staff can reach a service by IP address but not by its full name. Restore name resolution and verify with a lookup before changing the working path.",
+    [
+      [
+        "acnt-q-0026",
+        "Name resolution",
+        "DNS lookup failing",
+        "Successful DNS answer for the service name",
+        "Change the office subnet mask",
+        "The numeric address already works, so isolate the name step.",
+        "A working IP path with failed names points to DNS resolution; a lookup test confirms it."
+      ]
+    ]
+  ],
+  [
+    "Restore staff traffic across the uplink",
+    "Staff devices remain in VLAN 20, but lose access after an uplink change. Correct the switch to switch path and confirm the VLAN is carried end to end.",
+    [
+      [
+        "acnt-q-0047",
+        "Trunk VLAN handling",
+        "Treat every VLAN frame as untagged",
+        "Carry VLAN IDs on the trunk, with native VLAN traffic untagged",
+        "Tag the native VLAN and leave others untagged",
+        "Keep the VLAN identity intact across the shared link.",
+        "An 802.1Q trunk tags frames so the receiver places them in the correct broadcast domain, with native VLAN traffic as the untagged exception."
+      ]
+    ]
+  ],
+  [
+    "Repair the branch default route",
+    "A laptop reaches local printers but cannot reach internet sites. Set a reachable gateway for the laptop's subnet and verify off subnet traffic.",
+    [
+      [
+        "acnt-q-0055",
+        "Default gateway",
+        "Empty",
+        "Address of the local subnet router",
+        "DNS server address",
+        "Remote destinations need a next hop beyond the local network.",
+        "The default gateway forwards traffic for destinations outside the host subnet."
+      ]
+    ]
+  ],
+  [
+    "Correct the routed VLAN gateways",
+    "A site upgrade must restore traffic between staff and server VLANs. Set an on subnet gateway for the client and bring up the routed interface for the server VLAN.",
+    [
+      [
+        "acnt-q-0057",
+        "Client default gateway",
+        "192.168.20.1 for host 192.168.10.20/24",
+        "Gateway inside 192.168.10.0/24",
+        "203.0.113.1",
+        "A host must reach its next hop on the local link.",
+        "A gateway outside the host subnet cannot be reached with normal on link framing."
+      ],
+      [
+        "acnt-q-0063",
+        "Inter VLAN routing evidence",
+        "No active routed gateway for VLAN 30",
+        "Check routed interface state and addressing",
+        "Change the switch port speed",
+        "The trunks work and local gateway pings pass, so inspect layer 3.",
+        "Inter VLAN forwarding requires a router or multilayer switch gateway for each VLAN."
+      ]
+    ]
+  ],
+  [
+    "Prepare an access point for management",
+    "A branch AP serves local clients but remains absent from the central console. Fix the platform path and assign the approved site context before acceptance.",
+    [
+      [
+        "acnt-q-0088",
+        "Managed device state",
+        "Local SSID works, AP absent from console",
+        "Resolve DNS, confirm outbound reachability, claim, and assign site",
+        "Raise client transmit power",
+        "Local client service and central management use separate paths.",
+        "The management path requires DNS, outbound reachability, claiming, and site assignment."
+      ],
+      [
+        "acnt-q-0090",
+        "Management name resolution",
+        "Platform hostname unresolved",
+        "DNS resolution and permitted outbound access",
+        "Increase client Wi-Fi transmit power",
+        "Local service is working, so trace the separate management path.",
+        "The device has local addressing, so platform name resolution and permitted outbound reachability are the next management checks."
+      ]
+    ]
+  ],
+  [
+    "Bring up a managed staff WLAN",
+    "A new branch needs an approved staff WLAN before opening. Complete the management acceptance path, then set the WLAN identity and security and verify a client can join.",
+    [
+      [
+        "acnt-q-0089",
+        "Management acceptance",
+        "Skip platform reachability and claim the AP later",
+        "Verify addressing, DNS, platform reachability, time, claim, and synced status",
+        "Activate the WLAN before checking management",
+        "Follow the dependencies from local network to managed state.",
+        "Acceptance checks the management path in order before relying on the managed device."
+      ],
+      [
+        "acnt-q-0091",
+        "Deployment order",
+        "Choose SSID before claim, site, or security",
+        "Set identity, site, and device context before WLAN choices",
+        "Activate the WLAN before assigning a site",
+        "Put the device and site context in place before configuring wireless service.",
+        "Staged deployment establishes identity and site context before wireless and security decisions."
+      ],
+      [
+        "acnt-q-0092",
+        "WLAN activation review",
+        "Activate with VLAN and addressing unchecked",
+        "Review SSID, security, VLAN, and addressing, then test a client",
+        "Set SSID only and skip client verification",
+        "Check the combined settings before handing the network to users.",
+        "Reviewing wizard choices and verifying on a real client confirms the combined result."
+      ],
+      [
+        "acnt-q-0048",
+        "Staff VLAN on uplink (SSID → VLAN 20)",
+        "VLAN 20 missing",
+        "VLAN 20 allowed",
+        "VLAN 30 only",
+        "Access port membership alone does not prove the uplink path.",
+        "The trunk must carry VLAN 20 as well as the access ports assigning it."
+      ]
+    ]
+  ]
+]

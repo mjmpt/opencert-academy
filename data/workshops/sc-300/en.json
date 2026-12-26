@@ -1,0 +1,137 @@
+[
+  [
+    "Recover the guest account",
+    "A partner changed employers and can no longer use the email address on an existing guest account. Keep the current object, its group memberships, and application access while issuing a fresh invitation.",
+    [
+      [
+        "sc300-q-0010",
+        "Guest invitation recovery",
+        "Delete the guest and invite the new address",
+        "Reset redemption status and send a new invitation",
+        "Remove all group memberships before inviting",
+        "Keep the existing guest object and refresh its redemption link.",
+        "Resetting redemption status preserves the guest object ID, memberships, and permissions while allowing a new invitation."
+      ]
+    ]
+  ],
+  [
+    "Close the guest directory view",
+    "A compliance ticket reports that B2B guests can browse directory entries beyond their own profiles. Set the tenant option so a guest cannot enumerate other users, groups, or memberships.",
+    [
+      [
+        "sc300-q-0009",
+        "Guest user access restriction",
+        "Guests can read all users",
+        "Guests can access only their own object properties and memberships",
+        "Guests can list users but not groups",
+        "Choose the most restrictive directory visibility option.",
+        "Restricting guest access to their own properties and memberships blocks directory enumeration."
+      ]
+    ]
+  ],
+  [
+    "Restore a deleted employee",
+    "An administrator deleted a cloud-only employee account less than two weeks ago and did not purge it. Restore the original account so the employee retains the same identity and most memberships.",
+    [
+      [
+        "sc300-q-0005",
+        "Deleted user recovery",
+        "Create a replacement account with the same name",
+        "Restore the soft-deleted user within 30 days",
+        "Wait for the deleted object to be purged",
+        "Recover the existing object before its retention window ends.",
+        "A soft-deleted user remains recoverable for 30 days with its original Object ID and most memberships."
+      ]
+    ]
+  ],
+  [
+    "Prepare trusted shared channels",
+    "Two partner tenants are setting up Teams shared channels without guest objects. They also need automatic user lifecycle provisioning and no invitation consent prompt. Enable the required cross-tenant settings.",
+    [
+      [
+        "sc300-q-0011",
+        "B2B direct connect",
+        "Enable inbound access only",
+        "Enable B2B direct connect for inbound and outbound access",
+        "Create guest accounts for every shared-channel user",
+        "Shared-channel trust requires matching inbound and outbound settings.",
+        "B2B direct connect supports shared channels without guest objects and must be enabled in both directions."
+      ],
+      [
+        "sc300-q-0012",
+        "Cross-tenant user provisioning",
+        "Create guest accounts manually in both tenants",
+        "Enable cross-tenant synchronization and automatically redeem invitations in inbound and outbound settings",
+        "Enable invitation redemption in the source tenant only",
+        "Use synchronization for lifecycle updates, with automatic redemption configured on both sides.",
+        "Cross-tenant synchronization provisions and updates users, while automatic redemption in both directions suppresses consent prompts."
+      ]
+    ]
+  ],
+  [
+    "Scope the app and its consent path",
+    "A workforce portal serves employees and B2B guests who already have guest accounts in the tenant. Let users self-consent only to basic permissions from verified publishers, and send other requests to an auditable administrator workflow.",
+    [
+      [
+        "sc300-q-0041",
+        "App registration audience",
+        "Accounts in any identity provider",
+        "Accounts in this organizational directory only",
+        "Personal Microsoft accounts only",
+        "Existing B2B guests sign in through guest objects in the host tenant.",
+        "B2B guests use guest accounts in the host tenant, so the app should be single tenant."
+      ],
+      [
+        "sc300-q-0039",
+        "User consent and review",
+        "Allow consent to every app and permission",
+        "Allow verified publishers and low-risk permissions, with admin consent workflow",
+        "Disable user consent and leave no request workflow",
+        "Keep low-risk self-consent and route other requests for review.",
+        "Restricting consent to verified publishers and low permissions routes other requests to the admin workflow."
+      ]
+    ]
+  ],
+  [
+    "Harden partner access from invite to review",
+    "A partner's contact email changed during a quarterly access review. Refresh the invitation, require consultants to accept the current NDA, and review application access with inactivity suggestions. Ensure denied users lose app access after the review.",
+    [
+      [
+        "sc300-q-0040",
+        "My Apps collection",
+        "Add the app to Finance Apps to grant users permission",
+        "Use the collection to organize tiles for users already authorized to access the app",
+        "Add the app to the collection and assign no users",
+        "Keep presentation separate from access assignment.",
+        "Application collections organize tiles for users already authorized to access an app. Adding an app does not grant permissions."
+      ],
+      [
+        "sc300-q-0055",
+        "Inactive user decision helper",
+        "Turn off sign-in inactivity suggestions",
+        "Enable the No sign-in within 30 days decision helper",
+        "Suggest approval when there is no recent sign-in",
+        "Configure the helper for the stated inactivity period.",
+        "The decision helper surfaces automated Approve or Deny recommendations based on sign-in inactivity."
+      ],
+      [
+        "sc300-q-0056",
+        "Enterprise app assignment requirement",
+        "Set Assignment required? to No",
+        "Set Assignment required? to Yes",
+        "Allow any tenant user to sign in regardless of assignment",
+        "Check whether the app enforces its Users and groups assignments at sign-in.",
+        "With Assignment required? set to No, users can still receive tokens after removal from the app assignment list."
+      ],
+      [
+        "sc300-q-0054",
+        "Synced group removal",
+        "Wait for Entra auto-apply to remove the synced members",
+        "Remove denied memberships in on-premises AD DS",
+        "Convert the synced group to a cloud group during the review",
+        "Make the membership change in the directory that owns the synced group.",
+        "On-premises AD DS is authoritative for synced groups, so Entra reviews cannot write removals back automatically."
+      ]
+    ]
+  ]
+]

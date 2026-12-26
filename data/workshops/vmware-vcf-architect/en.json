@@ -1,0 +1,137 @@
+[
+  [
+    "Firmware gate before upgrade",
+    "A VCF 5.2 site has older NIC firmware and a fixed upgrade window. Set the first architecture gate before committing the change plan.",
+    [
+      [
+        "vcfarch-q-0041",
+        "Upgrade readiness gate",
+        "Schedule the upgrade before checking compatibility",
+        "Verify hardware and firmware against VCF 9.0",
+        "Check only server model names",
+        "Check the full host and firmware combination against the target release.",
+        "Compatibility checks before the window identify unsupported components and firmware gaps."
+      ]
+    ]
+  ],
+  [
+    "Protect a rack failure",
+    "A production cluster must stay available through a rack or top-of-rack switch outage. Set the fault boundary in the design.",
+    [
+      [
+        "vcfarch-q-0045",
+        "vSAN fault domain placement",
+        "Place all hosts in one fault domain",
+        "Align fault domains to physical racks",
+        "Spread hosts by VM name only",
+        "Model the physical failure boundary that can remove several hosts at once.",
+        "Rack-aligned fault domains place data and witnesses across separate rack failure boundaries."
+      ]
+    ]
+  ],
+  [
+    "Phase the legacy network move",
+    "Clinical workloads cannot take a coordinated network cutover. Choose a migration approach that lets existing segments remain in service during staged adoption.",
+    [
+      [
+        "vcfarch-q-0037",
+        "Initial network design",
+        "Require immediate IP renumbering",
+        "Retain existing VDS VLAN networks",
+        "Replace every network before onboarding",
+        "Keep the supported existing network model while introducing changes selectively.",
+        "VCF 9.0 remains compatible with existing vSphere VDS VLAN-based networking."
+      ]
+    ]
+  ],
+  [
+    "Size and isolate storage",
+    "A new analytics cluster needs predictable ingest and separate storage paths. Set sizing expectations and apply traffic separation only to the supported cluster design.",
+    [
+      [
+        "vcfarch-q-0043",
+        "ESA deduplication sizing",
+        "Assume inline space recovery before writes",
+        "Reserve headroom for writes before post-processing",
+        "Size only from the deduplication ratio",
+        "Plan for incoming data before background savings are realized.",
+        "Global deduplication is post-processing, so physical sizing needs write headroom."
+      ],
+      [
+        "vcfarch-q-0053",
+        "Storage traffic separation",
+        "Enable it on vSAN HCI",
+        "Use a dedicated vSAN storage cluster",
+        "Put storage and management on one path",
+        "Match the feature to the cluster type where it is supported.",
+        "VCF 9.0 supports this traffic separation for dedicated vSAN storage clusters, not vSAN HCI."
+      ]
+    ]
+  ],
+  [
+    "Set the shared service boundary",
+    "Three business units need isolated networks and self-service catalogs. Preserve current VLAN workloads while defining how new tenants receive isolated networks and governed content.",
+    [
+      [
+        "vcfarch-q-0038",
+        "New tenant network model",
+        "Manual switch-port requests for each subnet",
+        "Policy-driven isolated virtual networks",
+        "One shared flat network",
+        "Choose a repeatable isolation boundary that does not depend on per-request switch changes.",
+        "Policy-driven virtual networks provide isolated tenant networks under centralized control."
+      ],
+      [
+        "vcfarch-q-0067",
+        "Approved image distribution",
+        "Separate unmanaged folders per team",
+        "Governed Content Hub and content libraries",
+        "Allow teams to upload unreviewed templates",
+        "Give teams a common approved source with version control.",
+        "Content Hub and content libraries distribute approved, version-controlled templates consistently."
+      ]
+    ]
+  ],
+  [
+    "Brownfield platform design review",
+    "A company will onboard an existing vSphere environment, refresh hosts in stages, and support production services across multiple racks. Set a coherent onboarding, resilience, operations, and acceptance plan.",
+    [
+      [
+        "vcfarch-q-0028",
+        "Private cloud service model",
+        "Keep provisioning ticket-driven",
+        "Use self-service catalogs with governed operations",
+        "Allow unmanaged infrastructure requests",
+        "Set the platform direction around governed self-service and integrated operations.",
+        "VCF 9.0 combines core virtualization with self-service through VCF Automation and monitoring and governance through VCF Operations."
+      ],
+      [
+        "vcfarch-q-0048",
+        "Host refresh sequence",
+        "Retire old hosts before adding capacity",
+        "Commission new hosts before decommissioning old",
+        "Remove all hosts in one window",
+        "Restore capacity before removing the aging hosts.",
+        "Commission-first sequencing keeps new capacity available before older hosts leave."
+      ],
+      [
+        "vcfarch-q-0050",
+        "Incident operations view",
+        "Separate uncorrelated network and compute tools",
+        "Correlate network metrics in VCF Operations",
+        "Use only periodic spreadsheet reviews",
+        "Bring network context beside the compute and storage signals.",
+        "Network metrics and properties in VCF Operations support unified troubleshooting."
+      ],
+      [
+        "vcfarch-q-0070",
+        "Production admission check",
+        "Move workloads before benchmarking",
+        "Benchmark the new cluster before production",
+        "Accept based on rack completion only",
+        "Establish performance evidence before workload onboarding.",
+        "VCF Operations holistic vSAN views support benchmarking before production use."
+      ]
+    ]
+  ]
+]

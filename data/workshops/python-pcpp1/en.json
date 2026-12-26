@@ -1,0 +1,137 @@
+[
+  [
+    "Keep device states separate",
+    "An asset import creates two devices, but changing one status changes both records. Correct the model so each imported device keeps its own state.",
+    [
+      [
+        "pcpp1-q-0001",
+        "Status storage",
+        "Store status in a class attribute",
+        "Store status on each instance",
+        "Store status in a shared module list",
+        "Each object needs an independent value.",
+        "An instance attribute belongs to one object, so updates stay independent."
+      ]
+    ]
+  ],
+  [
+    "Restore the base setup",
+    "A monitoring subclass records its region but loses the endpoint validated by its base class. Preserve both initialization steps.",
+    [
+      [
+        "pcpp1-q-0008",
+        "Base initializer",
+        "Replace the base initializer entirely",
+        "Call super().__init__(endpoint)",
+        "Call the base initializer after constructing the object",
+        "The child initializer replaces inherited lookup unless it calls the next initializer.",
+        "super().__init__ runs the base setup and stores the validated endpoint."
+      ]
+    ]
+  ],
+  [
+    "Check the health transaction",
+    "A monitoring script marks a service healthy as soon as a socket connects. Update the acceptance decision so it reflects whether the service completed the requested operation.",
+    [
+      [
+        "pcpp1-q-0057",
+        "Health criterion",
+        "Treat TCP connection success as a healthy transaction",
+        "Send a protocol-valid request and check its response",
+        "Treat hostname resolution as a healthy transaction",
+        "Transport reachability does not confirm the application operation.",
+        "A checked protocol response provides evidence that the transaction worked."
+      ]
+    ]
+  ],
+  [
+    "Make the request bounded",
+    "A scheduled status client can hang and can also send only part of its request. Set the client behavior to finish sending fully or report a bounded failure.",
+    [
+      [
+        "pcpp1-q-0058",
+        "Request send",
+        "Call send once and ignore its return value",
+        "Use sendall for the request bytes",
+        "Retry send with a new connection after every byte",
+        "TCP send may accept fewer bytes than supplied.",
+        "sendall continues until all bytes are sent or an error occurs."
+      ],
+      [
+        "pcpp1-q-0060",
+        "Wait limit",
+        "Use no socket timeout",
+        "Set a finite socket timeout",
+        "Set the timeout to an unlimited value",
+        "The diagnostic needs a defined maximum wait.",
+        "A finite timeout bounds blocking operations and lets the client report failure."
+      ]
+    ]
+  ],
+  [
+    "Protect the batch import",
+    "A work order import can fail on a later row, and operator supplied serials are used in a lookup. Configure both operations so the batch is atomic and values remain data.",
+    [
+      [
+        "pcpp1-q-0067",
+        "Batch transaction",
+        "Commit each update as it is processed",
+        "Use the connection context for the batch",
+        "Catch the error and keep earlier updates",
+        "The business rule requires all updates to succeed together.",
+        "The connection context commits on success and rolls back an active transaction when an exception escapes."
+      ],
+      [
+        "pcpp1-q-0068",
+        "Serial lookup",
+        "Concatenate the serial into SQL text",
+        "Bind the serial as a SQL parameter",
+        "Remove quote characters from the serial before concatenating",
+        "Keep operator input separate from SQL syntax.",
+        "A bound parameter passes the serial value as data without manual SQL quoting."
+      ]
+    ]
+  ],
+  [
+    "Release the inventory feed",
+    "Prepare an inventory import that reads a documented endpoint, validates its response shape, and loads required settings. Review the change with bounded network waits and an all-or-nothing database update.",
+    [
+      [
+        "pcpp1-q-0055",
+        "Endpoint retrieval",
+        "Use urllib.request without a timeout",
+        "Use urllib.request with an explicit timeout",
+        "Use a raw socket and build HTTP framing manually",
+        "The job needs URL retrieval with a bounded wait.",
+        "urllib.request handles HTTP request behavior and the timeout bounds blocking."
+      ],
+      [
+        "pcpp1-q-0063",
+        "JSON shape",
+        "Assume parsed JSON always contains a devices key",
+        "Check for an object with a devices list",
+        "Convert every parsed list to a dictionary by position",
+        "Valid JSON syntax does not guarantee the expected application schema.",
+        "Both the top-level type and the required devices list must match the import contract."
+      ],
+      [
+        "pcpp1-q-0072",
+        "Required retry setting",
+        "Use get with a silent default",
+        "Use getint and enforce the one through five range",
+        "Read the raw string and accept any value",
+        "Invalid required configuration must fail startup.",
+        "getint converts the value and a range check enforces the application limit."
+      ],
+      [
+        "pcpp1-q-0069",
+        "Row processing",
+        "Load every database row into a second full list",
+        "Iterate the cursor one row at a time",
+        "Read only the first row and report success",
+        "The report needs only the current row during processing.",
+        "Cursor iteration processes rows without holding a second complete result list."
+      ]
+    ]
+  ]
+]

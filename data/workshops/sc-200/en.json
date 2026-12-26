@@ -1,0 +1,137 @@
+[
+  [
+    "Route a high severity incident",
+    "The SOC lead wants the on-call mailbox notified when a high severity incident is created. Keep routine low severity work out of that mailbox.",
+    [
+      [
+        "sc200-q-0001",
+        "Notification condition",
+        "All alerts regardless of severity",
+        "New incident with severity High",
+        "Resolved incidents only",
+        "Choose a condition that matches creation and severity.",
+        "Defender XDR email notification rules can filter new incidents by severity."
+      ]
+    ]
+  ],
+  [
+    "Quiet a known benign alert",
+    "A known benign app produces the same alert on a fixed device group each day. Reduce repeat triage while preserving other detections.",
+    [
+      [
+        "sc200-q-0002",
+        "Alert tuning action",
+        "Disable the detection for every device",
+        "Tune matching alerts with a precise condition",
+        "Suppress every alert in the tenant",
+        "Limit the change to the known match.",
+        "An alert tuning rule can hide or resolve matching alerts without affecting unrelated detections."
+      ]
+    ]
+  ],
+  [
+    "Pilot an attack surface reduction rule",
+    "A proposed Office child process block may affect a business macro. The endpoint team needs impact data before enforcing the rule.",
+    [
+      [
+        "sc200-q-0003",
+        "Rule mode",
+        "Block immediately",
+        "Audit",
+        "Disabled",
+        "Pick the mode that records would-be blocks.",
+        "Audit mode logs what the rule would block so the team can review impact and exclusions."
+      ]
+    ]
+  ],
+  [
+    "Automate incident handoff",
+    "A phishing incident needs an identity team owner and a Teams notification. The ticket requires assignment and tagging at creation, then connector actions through a workflow.",
+    [
+      [
+        "sc200-q-0007",
+        "Incident assignment",
+        "Workbook manually edits the incident later",
+        "Automation rule assigns the identity team owner and adds a tag",
+        "Playbook changes every alert owner without a condition",
+        "Use the incident feature for standard owner and tag changes.",
+        "Automation rules can assign owners and add tags when an incident is created."
+      ],
+      [
+        "sc200-q-0008",
+        "External notification workflow",
+        "Saved KQL query with no workflow action",
+        "Logic Apps playbook called by an automation rule",
+        "Email notification rule only",
+        "Select the workflow that can use Teams and third-party connectors.",
+        "Sentinel playbooks are Logic Apps workflows that automation rules can trigger."
+      ]
+    ]
+  ],
+  [
+    "Collect selected network and server events",
+    "A firewall only sends CEF over syslog, and domain controllers need a selected set of security events in Sentinel. Keep ingestion managed through supported collection paths.",
+    [
+      [
+        "sc200-q-0018",
+        "CEF collection path",
+        "Install an endpoint agent on the firewall appliance",
+        "Linux forwarder with Azure Monitor Agent receiving CEF and syslog",
+        "Send CEF directly to a workbook",
+        "Use a forwarder that can receive the appliance stream and send it to the workspace.",
+        "CEF via AMA uses a Linux forwarder with Azure Monitor Agent to receive and forward CEF and syslog."
+      ],
+      [
+        "sc200-q-0016",
+        "Domain controller event selection",
+        "Collect every Windows event with no filter",
+        "AMA data collection rule with selected event IDs",
+        "Use a workbook query as the collection configuration",
+        "Set event selection where AMA gathers the data.",
+        "AMA data collection rules can select Windows events by using XPath queries."
+      ]
+    ]
+  ],
+  [
+    "Coordinate an endpoint investigation",
+    "A confirmed intrusion involves a suspicious process on one device and a related sign-in pattern. The response team needs a contained endpoint, an approved review of remediation, and a hunt query to check for similar activity.",
+    [
+      [
+        "sc200-q-0040",
+        "Device network containment",
+        "Leave all network connections open during collection",
+        "Isolate the affected device while retaining Defender service connectivity",
+        "Turn off the device and lose remote investigation access",
+        "Contain external communication while preserving the response channel.",
+        "Device isolation cuts network connections except to the Defender for Endpoint service, allowing investigation and response."
+      ],
+      [
+        "sc200-q-0044",
+        "Automated remediation review",
+        "Assume the pending action already completed",
+        "Review and approve or reject the pending action in Action center",
+        "Delete the investigation record",
+        "Keep the proposed remediation visible for a responder decision.",
+        "Pending remediation actions from automated investigations are approved or rejected in the Action center."
+      ],
+      [
+        "sc200-q-0035",
+        "Cross-domain incident scope",
+        "Treat each alert as unrelated without checking the incident",
+        "Use the correlated Defender XDR incident to review affected entities",
+        "Search only the mailbox and close the endpoint alert",
+        "Start with the record that links alerts across security domains.",
+        "Defender XDR correlates alerts across domains into one incident for investigation and containment."
+      ],
+      [
+        "sc200-q-0055",
+        "Similar process activity hunt",
+        "Query EmailAttachmentInfo for the process command line",
+        "Query DeviceProcessEvents for certutil.exe and inspect command lines",
+        "Review only the device inventory table",
+        "Use process telemetry and narrow the search to the executable and its arguments.",
+        "Device process events include command lines that can reveal certutil download activity."
+      ]
+    ]
+  ]
+]

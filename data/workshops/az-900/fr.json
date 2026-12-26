@@ -1,0 +1,137 @@
+[
+  [
+    "Rétablir le réseau de production",
+    "Un réseau virtuel de production a été supprimé pendant le nettoyage, provoquant une panne. Configurez une protection contre la suppression qui permet toujours à l’équipe réseau d’effectuer les changements approuvés.",
+    [
+      [
+        "az900-q-0016",
+        "Verrouillage du réseau de production",
+        "Aucun verrou sur le réseau de production",
+        "Verrou CanNotDelete",
+        "Verrou ReadOnly",
+        "Choisissez la protection qui bloque la suppression tout en autorisant les modifications.",
+        "CanNotDelete bloque la suppression, mais les utilisateurs autorisés peuvent toujours modifier la ressource."
+      ]
+    ]
+  ],
+  [
+    "Limiter le rôle du prestataire",
+    "Un prestataire doit ajuster les machines virtuelles de l’entrepôt pour un projet de courte durée. Définissez la portée de l’accès afin que le travail ne puisse pas atteindre les autres ressources de l’abonnement.",
+    [
+      [
+        "az900-q-0014",
+        "Portée du rôle du prestataire",
+        "Portée de l’abonnement",
+        "Portée du groupe de ressources rg-warehouse",
+        "Portée de la racine du tenant",
+        "Définissez la limite au niveau du groupe qui contient les machines virtuelles de l’entrepôt.",
+        "Un rôle attribué à un groupe de ressources s’applique uniquement à ce groupe et à ses ressources."
+      ]
+    ]
+  ],
+  [
+    "Imposer les régions autorisées",
+    "Une équipe logicielle doit limiter les nouvelles ressources aux régions de l’UE approuvées. Une démonstration récente a utilisé une région des États-Unis. Bloquez donc les nouveaux déploiements en dehors de la liste autorisée.",
+    [
+      [
+        "az900-q-0017",
+        "Application des régions",
+        "Auditer les ressources en dehors de l’UE",
+        "Refuser la création en dehors des régions de l’UE autorisées",
+        "Ajouter une balise aux ressources situées hors de l’UE après le déploiement",
+        "Choisissez l’effet de stratégie qui empêche une demande de création non conforme.",
+        "Une règle Azure Policy sur l’emplacement avec l’effet deny rejette les demandes de création en dehors des régions autorisées."
+      ]
+    ]
+  ],
+  [
+    "Maintenir la disponibilité du site de lancement",
+    "Un site de gestion des tickets doit absorber un pic soudain de trafic et résister à une panne de centre de données sans quitter sa région. Définissez la mise à l’échelle du calcul et le placement des ressources.",
+    [
+      [
+        "az900-q-0011",
+        "Mise à l’échelle des instances de VM",
+        "Conserver un nombre fixe de VM et redimensionner chacune manuellement",
+        "Utiliser un Virtual Machine Scale Set pour ajouter ou supprimer des instances selon la demande",
+        "Déplacer une VM vers une taille supérieure uniquement après la panne",
+        "L’exigence consiste à modifier le nombre d’instances lorsque la charge varie.",
+        "Les Virtual Machine Scale Sets peuvent augmenter ou réduire automatiquement le nombre d’instances selon la demande."
+      ],
+      [
+        "az900-q-0007",
+        "Placement des pannes de centre de données",
+        "Placer les deux VM web dans une seule zone de disponibilité",
+        "Placer les VM web dans des zones de disponibilité distinctes de la région",
+        "Placer les deux VM web dans le même centre de données",
+        "Choisissez un placement utilisant des installations de centre de données indépendantes dans la région.",
+        "Les zones de disponibilité sont des emplacements distincts d’une région, dotés d’une alimentation, d’un refroidissement et d’un réseau indépendants."
+      ]
+    ]
+  ],
+  [
+    "Connecter la base de données privée",
+    "Des VM d’un réseau virtuel doivent accéder à une base de données managée sans passer par une adresse IP publique. Pendant la fenêtre de changement, les ingénieurs ont aussi besoin d’un accès contrôlé en ligne de commande depuis un ordinateur portable emprunté.",
+    [
+      [
+        "az900-q-0025",
+        "Chemin réseau de la base de données",
+        "Activer le point de terminaison public de la base de données pour les VM",
+        "Utiliser un point de terminaison privé avec une adresse IP privée dans le réseau virtuel",
+        "Placer le mot de passe de la base de données dans un script de démarrage de VM",
+        "Gardez le service accessible au moyen de l’espace d’adresses du réseau virtuel.",
+        "Un point de terminaison privé attribue à la base de données une adresse IP privée dans le réseau virtuel."
+      ],
+      [
+        "az900-q-0153",
+        "Shell d’administration temporaire",
+        "Installer Azure CLI sur l’ordinateur portable emprunté",
+        "Utiliser Cloud Shell dans le navigateur",
+        "Partager la session shell locale d’un collègue",
+        "Utilisez l’option dans le navigateur qui fournit déjà les outils Azure.",
+        "Cloud Shell fournit dans le navigateur un shell avec Azure CLI ou PowerShell prêt à l’emploi et authentifié."
+      ]
+    ]
+  ],
+  [
+    "Déplacer et gouverner l’archive d’audit",
+    "Un cabinet d’avocats doit déplacer une grande archive via une liaison lente, la conserver à faible coût et recevoir une alerte avant que les dépenses mensuelles n’atteignent leur limite. Configurez le transfert, le niveau de stockage et le signal de dépense.",
+    [
+      [
+        "az900-q-0123",
+        "Transfert d’archive volumineuse",
+        "Téléverser les 70 To via la liaison Internet quotidienne",
+        "Utiliser Azure Data Box pour le transfert hors ligne volumineux",
+        "Envoyer les fichiers par courrier électronique à l’administrateur du stockage",
+        "Choisissez la méthode de transfert conçue pour les grands jeux de données et une capacité réseau limitée.",
+        "Data Box expédie un appareil physique pour déplacer de grandes quantités de données hors ligne."
+      ],
+      [
+        "az900-q-0116",
+        "Niveau d’archive rarement consultée",
+        "Niveau Hot",
+        "Niveau Archive",
+        "Premium SSD",
+        "Les dossiers sont rarement consultés et peuvent tolérer un délai de réhydratation.",
+        "Le niveau Archive offre le coût de stockage le plus bas pour les données rarement consultées et nécessite une réhydratation."
+      ],
+      [
+        "az900-q-0143",
+        "Alerte de seuil de dépenses",
+        "Créer un verrou de ressource au seuil choisi",
+        "Créer une alerte de budget Cost Management au seuil choisi",
+        "Attendre la facture mensuelle avant de vérifier les dépenses",
+        "Sélectionnez le contrôle qui envoie une alerte lorsque les dépenses atteignent un montant configuré.",
+        "Les budgets de Cost Management déclenchent des alertes aux seuils que vous définissez."
+      ],
+      [
+        "az900-q-0145",
+        "Regroupement des coûts par service",
+        "Supposer que les balises du groupe de ressources apparaissent automatiquement sur chaque VM",
+        "Utiliser Azure Policy pour ajouter ou hériter de la balise requise",
+        "Inscrire les noms des services uniquement dans les noms d’affichage des VM",
+        "Les balises de ressource ont besoin d’un mécanisme explicite pour atteindre les ressources enfants.",
+        "Les balises ne sont pas héritées par défaut. Azure Policy peut les ajouter ou les faire hériter."
+      ]
+    ]
+  ]
+]

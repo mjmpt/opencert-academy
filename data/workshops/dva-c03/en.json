@@ -1,0 +1,137 @@
+[
+  [
+    "Queue the label work",
+    "Checkout times out while the shipping service is slow. Let checkout accept work and let the label team process it later.",
+    [
+      [
+        "dva3-q-0004",
+        "Checkout handoff",
+        "Synchronous label API call",
+        "Queue message for label worker",
+        "Wait for label API response",
+        "What can accept work while the dependency is slow?",
+        "A queue decouples checkout from label creation, so a slow service does not hold the customer request."
+      ]
+    ]
+  ],
+  [
+    "Stop duplicate charges",
+    "A queue consumer takes up to 90 seconds to process a message. Reduce concurrent processing by keeping the message hidden throughout that period.",
+    [
+      [
+        "dva3-q-0005",
+        "Visibility timeout",
+        "30 seconds",
+        "120 seconds",
+        "5 seconds",
+        "Compare this value with the 90 second processing time.",
+        "The message remains hidden longer than processing, reducing concurrent duplicate delivery."
+      ]
+    ]
+  ],
+  [
+    "Protect private model calls",
+    "A claims function in private subnets must invoke its approved model without sending traffic through public internet routing.",
+    [
+      [
+        "dva3-q-0001",
+        "Model network path",
+        "Public internet gateway route",
+        "Bedrock interface endpoint",
+        "NAT gateway route",
+        "Keep the service call inside the VPC path.",
+        "An interface endpoint provides private connectivity to supported Bedrock APIs without an internet gateway or NAT."
+      ]
+    ]
+  ],
+  [
+    "Bound the retries",
+    "An inventory worker retries whole batches when one message fails. Limit reprocessing and protect simultaneous stock changes from lost updates.",
+    [
+      [
+        "dva3-q-0016",
+        "Batch failure response",
+        "Mark every message failed",
+        "Return only failed message IDs",
+        "Acknowledge the failed message",
+        "Which response prevents successful batch items from running again?",
+        "ReportBatchItemFailures identifies only failed messages so successful items are not retried."
+      ],
+      [
+        "dva3-q-0022",
+        "Stock update rule",
+        "Unconditional set to requested count",
+        "Conditional update against current count",
+        "Read then overwrite without a condition",
+        "Which write can detect a competing update?",
+        "A condition or atomic update prevents one client from silently overwriting another."
+      ]
+    ]
+  ],
+  [
+    "Keep the API boundary",
+    "A storage API must record key use for audits and spread retries when a database throttles the client.",
+    [
+      [
+        "dva3-q-0036",
+        "Object encryption audit",
+        "SSE-S3 only",
+        "SSE-KMS with customer managed key",
+        "Plaintext with application logs",
+        "Which choice gives key control and a record of key use?",
+        "SSE-KMS with a customer managed key supports key policy control and CloudTrail key use records."
+      ],
+      [
+        "dva3-q-0007",
+        "SDK retry mode",
+        "No retries",
+        "Standard retry with exponential backoff and jitter",
+        "Immediate fixed retries",
+        "How can retry attempts avoid syncing together?",
+        "Exponential backoff with jitter spreads retry load; SDK standard and adaptive modes provide it."
+      ]
+    ]
+  ],
+  [
+    "Recover the order workflow",
+    "Recover failed orders, keep database calls off the public internet and avoid logging sensitive model inputs.",
+    [
+      [
+        "dva3-q-0008",
+        "Order orchestration",
+        "One long synchronous handler",
+        "Step Functions state machine",
+        "Untracked client side sequence",
+        "Where can each step and retry be observed?",
+        "A state machine models step retries and compensation and exposes execution history."
+      ],
+      [
+        "dva3-q-0015",
+        "DynamoDB path from VPC",
+        "Public route through NAT",
+        "DynamoDB gateway endpoint",
+        "Public route through internet gateway",
+        "Can this database traffic stay private without NAT?",
+        "A gateway endpoint keeps DynamoDB traffic private and avoids NAT charges."
+      ],
+      [
+        "dva3-q-0018",
+        "Bad stream record handling",
+        "Retry the whole shard forever",
+        "Bisect batch with retry limit and failure destination",
+        "Skip the entire batch immediately",
+        "How can the failing record be isolated while progress continues?",
+        "Bisecting isolates a bad record, retry limits bound attempts, and a destination preserves skipped records."
+      ],
+      [
+        "dva3-q-0003",
+        "Invocation payload logging",
+        "Store all prompts and responses",
+        "Log operational metadata only",
+        "Disable all diagnostic logging",
+        "Keep routine diagnostics while avoiding unapproved customer payload storage.",
+        "Metadata supports routine troubleshooting without retaining raw claim content."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "Resolve a private name",
+    "A database move is complete, but the application VM still gets no private address for the database name. Restore private resolution and confirm the VM can query it.",
+    [
+      [
+        "az700-q-0005",
+        "Private DNS zone link",
+        "No link to app-vnet",
+        "Link app-vnet and retain the database A record",
+        "Link only the unrelated test VNet",
+        "Check which VNets can use the zone.",
+        "A linked VNet can resolve records in the private zone when the record exists."
+      ]
+    ]
+  ],
+  [
+    "Restore the inspection route",
+    "After a subnet rebuild, outbound traffic skips the inspection appliance. Restore the intended default route and verify the VM effective routes.",
+    [
+      [
+        "az700-q-0010",
+        "Route table association",
+        "Unassociated with workload subnet",
+        "Associate with workload subnet",
+        "Associate with the database subnet",
+        "A route table has no effect on a subnet until it is associated.",
+        "Association applies the UDR to the workload subnet, and effective routes confirm the result."
+      ]
+    ]
+  ],
+  [
+    "Repair the backend probe",
+    "Every API backend is marked unhealthy after a service release. The service listens on HTTPS 8443 and reports readiness at `/ready`. Make the probe match the service.",
+    [
+      [
+        "az700-q-0038",
+        "Probe protocol, port, path",
+        "HTTP, 80, /",
+        "HTTPS, 8443, /ready",
+        "HTTPS, 443, /health",
+        "Use the backend listener and its actual readiness endpoint.",
+        "A probe to the correct HTTPS port and readiness path can report backend health accurately."
+      ]
+    ]
+  ],
+  [
+    "Stage a safe web migration",
+    "Move storefront traffic gradually to Azure while keeping the legacy endpoint available for rollback. Set the DNS steering and health behavior for a measured rollout.",
+    [
+      [
+        "az700-q-0034",
+        "Traffic Manager routing method",
+        "Priority",
+        "Weighted",
+        "Performance",
+        "Pick the method that lets both healthy endpoints receive controlled shares.",
+        "Weighted routing supports gradual DNS answer shifts between available endpoints."
+      ],
+      [
+        "az700-q-0036",
+        "Primary endpoint monitor",
+        "No monitoring configured",
+        "Enable endpoint monitoring",
+        "Disable monitoring and lower TTL",
+        "The service needs a health signal before it can stop returning a failed primary.",
+        "Monitoring detects endpoint failure, while DNS caching can still delay client changes."
+      ]
+    ]
+  ],
+  [
+    "Publish a private partner service",
+    "A platform team exposes an internal service to a partner VNet without peering. The provider must approve the connection and the partner must reach it privately.",
+    [
+      [
+        "az700-q-0045",
+        "Provider frontend",
+        "Public Load Balancer",
+        "Standard Load Balancer",
+        "Basic Load Balancer",
+        "Check which frontend type supports a Private Link service.",
+        "Private Link service exposes a provider service behind a Standard Load Balancer."
+      ],
+      [
+        "az700-q-0046",
+        "Consumer connection state",
+        "Pending approval",
+        "Approved",
+        "Rejected",
+        "A created connection is not usable while it awaits provider action.",
+        "Provider approval activates a connection that requires manual approval."
+      ]
+    ]
+  ],
+  [
+    "Protect the service path",
+    "A public application uses Front Door and a regional gateway for two origins. Keep static files responsive, protect account data, and prevent direct access around the intended entry point.",
+    [
+      [
+        "az700-q-0043",
+        "Authenticated API caching",
+        "Cache account API responses",
+        "Disable caching for authenticated API route",
+        "Cache API responses for 24 hours",
+        "Do not share responses that depend on a signed-in user.",
+        "Separate static and dynamic routes and avoid caching authenticated API endpoints."
+      ],
+      [
+        "az700-q-0059",
+        "Origin public access",
+        "Direct public listener remains open",
+        "Restrict origin access to the intended Front Door path",
+        "Add a second public listener",
+        "Test whether clients can bypass the intended edge path.",
+        "Restricting direct origin access prevents bypass of the planned enforcement path."
+      ],
+      [
+        "az700-q-0058",
+        "WAF evaluation mode",
+        "Prevention during initial tuning",
+        "Detection during evaluation",
+        "Disabled during evaluation",
+        "Start by observing matches while legitimate requests continue.",
+        "Detection logs matched requests and allows them to continue."
+      ],
+      [
+        "az700-q-0041",
+        "Front Door route patterns",
+        "/api/* only",
+        "/catalog/* to storage and /api/* to app",
+        "/* to storage origin",
+        "Map each path family to its intended origin group.",
+        "Path patterns let a route send catalog and API requests to separate origins."
+      ]
+    ]
+  ]
+]

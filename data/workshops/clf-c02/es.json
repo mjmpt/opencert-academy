@@ -1,0 +1,137 @@
+[
+  [
+    "Revisión de bucket público",
+    "Un bucket de archivos de clientes está listo para una auditoría, pero aún no se revisaron sus ajustes de acceso. Define claramente quién es responsable antes de compartir el registro de auditoría.",
+    [
+      [
+        "clf-q-0060",
+        "Decisión sobre acceso público",
+        "Considerar el acceso al bucket como administrado por AWS",
+        "El cliente configura la política del bucket y Block Public Access",
+        "Conceder lectura pública para simplificar la auditoría",
+        "Revisa los ajustes controlados por el cliente que determinan quién puede leer los datos.",
+        "Las políticas del bucket y Block Public Access son configuraciones del cliente, y este sigue siendo responsable del acceso a los datos."
+      ]
+    ]
+  ],
+  [
+    "Acceso inesperado a una instancia",
+    "Una instancia EC2 se conecta a una dirección maliciosa conocida. El equipo de respuesta necesita un servicio que analice las señales de seguridad disponibles y genere un hallazgo.",
+    [
+      [
+        "clf-q-0022",
+        "Servicio de detección de amenazas",
+        "AWS Budgets",
+        "Amazon GuardDuty",
+        "AWS Pricing Calculator",
+        "Elige el servicio que analiza registros de seguridad en busca de actividad sospechosa.",
+        "GuardDuty analiza fuentes como CloudTrail, registros de flujo de VPC y registros DNS para detectar amenazas."
+      ]
+    ]
+  ],
+  [
+    "Ruta de actualización para servidores privados",
+    "Los servidores privados de aplicaciones necesitan actualizaciones del sistema operativo, pero no deben aceptar conexiones entrantes desde Internet. Corrige la ruta de red durante la ventana de mantenimiento.",
+    [
+      [
+        "clf-q-0036",
+        "Acceso saliente desde una subnet privada",
+        "Asignar direcciones IP públicas a los servidores",
+        "Enrutar las conexiones salientes mediante una NAT gateway",
+        "Abrir conexiones entrantes desde Internet",
+        "Permite que las instancias privadas inicien conexiones salientes sin quedar accesibles desde Internet.",
+        "Una NAT gateway permite que las instancias privadas inicien conexiones salientes sin exponerlas a Internet."
+      ]
+    ]
+  ],
+  [
+    "Implementación de servicio recuperable",
+    "Un equipo prepara un servicio web para implementaciones rutinarias. Necesita infraestructura repetible y capacidad que responda a cambios de carga y fallos en las comprobaciones de estado.",
+    [
+      [
+        "clf-q-0024",
+        "Registro de construcción de infraestructura",
+        "Crear cada stack manualmente en la consola",
+        "Versionar una plantilla de CloudFormation",
+        "Mantener una lista sin seguimiento de clics en la consola",
+        "Representa la construcción repetible como código de infraestructura revisado.",
+        "Las plantillas de CloudFormation pueden crear stacks idénticos y revisarse y versionarse como código."
+      ],
+      [
+        "clf-q-0071",
+        "Control de capacidad del nivel web",
+        "Mantener un número fijo de instancias sin comprobaciones de estado",
+        "Usar un grupo de Auto Scaling con comprobaciones de estado y políticas de escalado",
+        "Añadir instancias manualmente después de cada alerta",
+        "Configura el grupo para mantener capacidad en buen estado y escalar según una política.",
+        "Un grupo de Auto Scaling mantiene instancias en buen estado y las escala mediante políticas."
+      ]
+    ]
+  ],
+  [
+    "Servicio de datos y acceso a archivos",
+    "El equipo de producto necesita una base de datos relacional administrada y un sistema de archivos compartido para servidores Linux en varias zonas. Alinea los servicios con esas necesidades.",
+    [
+      [
+        "clf-q-0033",
+        "Operaciones de SQL Server",
+        "Mantener todos los parches y copias de seguridad en EC2",
+        "Usar Amazon RDS para SQL Server",
+        "Sustituir la base de datos relacional por un almacén clave-valor",
+        "Elige un servicio relacional administrado que admita el motor existente.",
+        "RDS admite SQL Server y gestiona parches rutinarios, copias de seguridad y una instancia en espera Multi-AZ."
+      ],
+      [
+        "clf-q-0039",
+        "Almacenamiento compartido de archivos Linux",
+        "Almacén de instancias local en un servidor",
+        "Amazon EFS montado por las instancias Linux",
+        "Archivos locales separados en cada servidor",
+        "Usa almacenamiento compartido que varias instancias Linux puedan montar en distintas zonas.",
+        "EFS es un sistema de archivos compartido que pueden montar muchas instancias Linux en varias Availability Zones."
+      ]
+    ]
+  ],
+  [
+    "Controles para el día del lanzamiento",
+    "Se acerca un lanzamiento y el equipo debe reservar la capacidad necesaria, vigilar el gasto previsto y conservar un registro útil de los cambios. Configura la planificación y supervisión antes del evento.",
+    [
+      [
+        "clf-q-0081",
+        "Capacidad de instancias por dos días",
+        "Compromiso de Savings Plan por un año",
+        "On-Demand Capacity Reservation en la Availability Zone necesaria",
+        "Capacidad Spot sin planificar interrupciones",
+        "Reserva el tipo de instancia y la zona necesarios para el evento breve, sin un compromiso largo.",
+        "On-Demand Capacity Reservations reservan capacidad en una Availability Zone específica durante cualquier periodo."
+      ],
+      [
+        "clf-q-0049",
+        "Notificación de gasto previsto",
+        "Alertar solo después de cerrar la cuenta",
+        "Alerta de umbral previsto de AWS Budgets",
+        "Deshabilitar las notificaciones de costos",
+        "Configura una alerta para el importe previsto y el umbral del equipo.",
+        "AWS Budgets puede alertar cuando el costo real o previsto supera un umbral configurado."
+      ],
+      [
+        "clf-q-0016",
+        "Investigación de cambios de API",
+        "Confiar en el historial de terminal de una instancia",
+        "Revisar la identidad y los datos de origen del evento de CloudTrail",
+        "Desactivar el registro de eventos durante el lanzamiento",
+        "Usa el registro de API que incluye información de identidad y origen.",
+        "CloudTrail registra llamadas a la API con identidad, hora, IP de origen y parámetros."
+      ],
+      [
+        "clf-q-0062",
+        "Seguimiento del cifrado de volúmenes",
+        "Revisar los volúmenes manualmente una vez",
+        "Usar el historial de AWS Config y una regla de cifrado",
+        "Suponer que todo volumen nuevo está cifrado",
+        "Registra los cambios de configuración y evalúa el estado requerido.",
+        "AWS Config registra el historial de configuración y evalúa recursos con reglas como la de volúmenes cifrados."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "Faire Einstellungsprüfungen durchführen",
+    "Ein Recruiting-Team hat festgestellt, dass sein Assistent ähnliche Bewerber je nach Gruppe unterschiedlich einstuft. Passen Sie den Prüfprozess so an, dass die nächste Version überprüft und hinterfragt werden kann.",
+    [
+      [
+        "ai901-q-0031",
+        "Regel für den Bewerbervergleich",
+        "Bewerber anhand ihrer Gruppenzugehörigkeit vergleichen",
+        "Bewerber anhand derselben berufsbezogenen Kriterien vergleichen",
+        "Bewerber anhand der Präferenz des Recruiters vergleichen",
+        "Legen Sie zuerst fest, was bei vergleichbaren Bewerbern gleich bleiben muss.",
+        "Dieselben berufsbezogenen Kriterien helfen, gruppenbezogene Unterschiede bei vergleichbaren Bewerbern zu vermeiden."
+      ]
+    ]
+  ],
+  [
+    "Grenzen des Support-Assistenten wiederherstellen",
+    "Ein Shop-Assistent beantwortet inzwischen Fragen zu Mitbewerbern und erfindet Garantiebedingungen. Legen Sie seine Gesprächsregeln fest, bevor das Team den Servicekanal wieder öffnet.",
+    [
+      [
+        "ai901-q-0046",
+        "Umfang und Ausweichverhalten des Assistenten",
+        "Alle Fragen zum Einzelhandel beantworten und Lücken aus dem Kontext ergänzen",
+        "Nur Fragen zum Shop anhand freigegebener Fakten beantworten und bei Unsicherheit die Supportnummer nennen",
+        "Fragen zum Shop beantworten und wahrscheinliche Garantiebedingungen erraten",
+        "Definieren Sie die Rolle, die zulässigen Fakten und das Vorgehen bei fehlenden Informationen.",
+        "Eine konkrete Systemnachricht mit Umfang, Fakten und Ausweichverhalten verringert unbelegte Antworten."
+      ]
+    ]
+  ],
+  [
+    "Unsichere Fotoprüfungen richtig einstufen",
+    "Prüfer kontrollieren Geräte anhand hochgeladener Fotos. Bei schlechtem Licht kann das System jedoch selbstbewusst raten. Legen Sie Antwortmöglichkeiten und Prüfweg für unklare Bilder fest.",
+    [
+      [
+        "ai901-q-0052",
+        "Antwort bei unklarem Bild",
+        "Für jedes Foto zwingend bestanden oder nicht bestanden angeben",
+        "Ein unklares Ergebnis zulassen, wenn die Belege nicht sichtbar sind",
+        "Jedes Foto bei schwachem Licht als bestanden einstufen",
+        "Geben Sie dem Modell eine sichere Möglichkeit, wenn das Foto nicht genug zeigt.",
+        "Eine ausdrückliche Option für unklare Fälle verringert erzwungene Vermutungen bei schlechten Bildern."
+      ]
+    ]
+  ],
+  [
+    "Den Agenten auf das Servicehandbuch stützen",
+    "Ein Service Desk führt einen Agenten ein, der Antworten aus einem umfangreichen Reparaturhandbuch liefert und den aktuellen Reparaturstatus abfragt. Richten Sie beide Quellen so ein, dass die Antworten belegt und aktuell sind.",
+    [
+      [
+        "ai901-q-0048",
+        "Quelle für Antworten aus dem Handbuch",
+        "Nur das allgemeine Wissen des Modells verwenden",
+        "File Search für das hochgeladene Servicehandbuch verwenden",
+        "Nicht zusammenhängende Kundenchats durchsuchen",
+        "Wählen Sie die Quelle, die passende Abschnitte aus dem Handbuch abrufen kann.",
+        "File Search stützt Antworten auf das hochgeladene Servicehandbuch."
+      ],
+      [
+        "ai901-q-0019",
+        "Reparaturstatus abfragen",
+        "Den Agenten bitten, den Status anhand des Handbuchs zu schätzen",
+        "Ein Tool anbinden, das den Reparaturstatus aus dem Shopsystem abruft",
+        "Einen festen Status in der Systemnachricht hinterlegen",
+        "Der Live-Status ändert sich. Der Agent braucht daher eine Aktion, die ihn abrufen kann.",
+        "Ein Agent-Tool kann aktuelle Reparaturdaten aus einem anderen System abrufen."
+      ]
+    ]
+  ],
+  [
+    "Eine Sprach-Supportleitung vorbereiten",
+    "Eine Supportleitung soll gesprochene Fragen annehmen und mit natürlichem Sprecherwechsel gesprochene Antworten ausgeben. Bei der Einführungsprüfung müssen außerdem Produktnamen klar verständlich sein und Menüansagen passende Pausen enthalten.",
+    [
+      [
+        "ai901-q-0050",
+        "Modell für gesprochene Gespräche",
+        "Ein reines Textmodell verwenden und das Audio des Anrufers verwerfen",
+        "Ein multimodales, audiofähiges Modell für Spracheingabe und Sprachausgabe verwenden",
+        "Jeden Anruf über Nacht transkribieren und erst danach antworten",
+        "Gewünscht ist ein direktes Gespräch per Sprache.",
+        "Ein audiofähiges Modell kann gesprochene Eingaben annehmen und mit Sprache antworten."
+      ],
+      [
+        "ai901-q-0043",
+        "Aussprache im Menü steuern",
+        "Die Temperatur erhöhen, um die Aussprache zu verbessern",
+        "SSML verwenden, um Aussprache und Pausen festzulegen",
+        "Pausen durch zufällige Leerzeichen im Transkript einfügen",
+        "Legen Sie Aussprache und Timing in Speech-Markup fest.",
+        "SSML steuert Aussprache und Pausen in der Sprachausgabe."
+      ]
+    ]
+  ],
+  [
+    "Gescannten Schadenmeldungen sicher verarbeiten",
+    "Das Schaden-Team möchte Partnerformulare in strukturierte Datensätze umwandeln. Unscharfe Scans haben jedoch zu falschen Summen geführt. Richten Sie Extraktion und Übergabe so ein, dass fehlerhafte Werte nicht automatisch ins Schadensystem gelangen.",
+    [
+      [
+        "ai901-q-0028",
+        "Schema für die Schadenextraktion",
+        "Für jedes Formular einen unstrukturierten Absatz ausgeben",
+        "Benannte Felder mit Datentypen für Schadennummer, Policennummer und Gesamtbetrag definieren",
+        "Nur die erste Zahl auf jeder Seite extrahieren",
+        "Ordnen Sie die benötigten Felder des Schadensystems zu und weisen Sie jedem einen Datentyp zu.",
+        "Ein Schema mit benannten Feldern und Datentypen ermöglicht strukturierte Extraktion über verschiedene Layouts hinweg."
+      ],
+      [
+        "ai901-q-0030",
+        "Ergebnisse mit geringer Konfidenz behandeln",
+        "Jeden extrahierten Betrag direkt ins Schadensystem übertragen",
+        "Ergebnisse mit geringer Konfidenz vor der Erfassung zur menschlichen Prüfung weiterleiten",
+        "Beträge mit geringer Konfidenz durch null ersetzen und übermitteln",
+        "Unsichere Werte erst nach einer Prüfung ins System übernehmen.",
+        "Die menschliche Prüfung von Extraktionsergebnissen mit geringer Konfidenz verhindert, dass fehlerhafte Daten in Geschäftssysteme gelangen."
+      ],
+      [
+        "ai901-q-0014",
+        "Unterstützte Eingabetypen für Schadenmeldungen",
+        "Nur Dokumente annehmen und Fotos, Audio und Video verwerfen",
+        "Dokumente, Bilder, Audio und Video anhand eines definierten Schemas annehmen",
+        "Jeden Upload ohne Schemafelder als Klartext annehmen",
+        "Stimmen Sie die Eingabetypen mit den in den Belegen genannten Formaten ab.",
+        "Content Understanding kann anhand von Schemas strukturierte Felder aus Dokumenten, Bildern, Audio und Video extrahieren."
+      ],
+      [
+        "ai901-q-0045",
+        "Rechnungsfelder zuordnen",
+        "Jede PDF als nicht indizierten Anhang speichern",
+        "Rechnungssummen, Schadennummern und Datumsangaben als strukturierte Felder extrahieren",
+        "Nur das erste im Upload gefundene Datum behalten",
+        "Benennen Sie die drei Werte, die der Schadenprozess benötigt.",
+        "Durch Extraktion werden unstrukturierte Dokumente in strukturierte Felder umgewandelt."
+      ]
+    ]
+  ]
+]

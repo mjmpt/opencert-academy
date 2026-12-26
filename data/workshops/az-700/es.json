@@ -1,0 +1,137 @@
+[
+  [
+    "Resolver un nombre privado",
+    "La migración de la base de datos terminó, pero la VM de la aplicación sigue sin obtener una dirección privada para el nombre de la base de datos. Restaura la resolución privada y confirma que la VM pueda consultarla.",
+    [
+      [
+        "az700-q-0005",
+        "Vínculo de zona DNS privada",
+        "Sin vínculo a app-vnet",
+        "Vincular app-vnet y conservar el registro A de la base de datos",
+        "Vincular solo la VNet de pruebas no relacionada",
+        "Comprobar qué VNets pueden usar la zona.",
+        "Una VNet vinculada puede resolver registros de la zona privada cuando el registro existe."
+      ]
+    ]
+  ],
+  [
+    "Restaurar la ruta de inspección",
+    "Después de reconstruir una subnet, el tráfico saliente omite el dispositivo de inspección. Restaura la ruta predeterminada prevista y verifica las rutas efectivas de la VM.",
+    [
+      [
+        "az700-q-0010",
+        "Asociación de la tabla de rutas",
+        "Sin asociar a la subnet de la carga de trabajo",
+        "Asociar a la subnet de la carga de trabajo",
+        "Asociar a la subnet de la base de datos",
+        "Una tabla de rutas no tiene efecto en una subnet hasta que se asocia.",
+        "La asociación aplica la UDR a la subnet de la carga de trabajo, y las rutas efectivas confirman el resultado."
+      ]
+    ]
+  ],
+  [
+    "Corregir la probe del backend",
+    "Todos los backends de API aparecen como no saludables después de una versión del servicio. El servicio escucha por HTTPS en 8443 y comunica su disponibilidad en `/ready`. Haz que la probe coincida con el servicio.",
+    [
+      [
+        "az700-q-0038",
+        "Protocolo, puerto y ruta de la probe",
+        "HTTP, 80, /",
+        "HTTPS, 8443, /ready",
+        "HTTPS, 443, /health",
+        "Usar el listener del backend y su endpoint real de disponibilidad.",
+        "Una probe al puerto HTTPS y a la ruta de disponibilidad correctos puede informar con precisión el estado del backend."
+      ]
+    ]
+  ],
+  [
+    "Preparar una migración web segura",
+    "Traslada gradualmente el tráfico de la tienda a Azure y mantén disponible el endpoint heredado para poder revertir el cambio. Configura el direccionamiento DNS y el estado de salud para un despliegue controlado.",
+    [
+      [
+        "az700-q-0034",
+        "Método de enrutamiento de Traffic Manager",
+        "Priority",
+        "Weighted",
+        "Performance",
+        "Elegir el método que permite que ambos endpoints saludables reciban partes controladas del tráfico.",
+        "El enrutamiento Weighted permite desplazar gradualmente las respuestas DNS entre los endpoints disponibles."
+      ],
+      [
+        "az700-q-0036",
+        "Supervisión del endpoint principal",
+        "Sin supervisión configurada",
+        "Habilitar la supervisión del endpoint",
+        "Deshabilitar la supervisión y reducir el TTL",
+        "El servicio necesita una señal de estado antes de dejar de devolver un endpoint principal que ha fallado.",
+        "La supervisión detecta fallos del endpoint, mientras que la caché DNS aún puede retrasar los cambios para los clientes."
+      ]
+    ]
+  ],
+  [
+    "Publicar un servicio privado para un partner",
+    "Un equipo de plataforma expone un servicio interno a la VNet de un partner sin peering. El proveedor debe aprobar la conexión y el partner debe poder acceder de forma privada.",
+    [
+      [
+        "az700-q-0045",
+        "Frontend del proveedor",
+        "Public Load Balancer",
+        "Standard Load Balancer",
+        "Basic Load Balancer",
+        "Comprobar qué tipo de frontend admite un servicio Private Link.",
+        "El servicio Private Link expone un servicio del proveedor detrás de un Standard Load Balancer."
+      ],
+      [
+        "az700-q-0046",
+        "Estado de conexión del consumidor",
+        "Pendiente de aprobación",
+        "Aprobada",
+        "Rechazada",
+        "Una conexión creada no se puede usar mientras espera la acción del proveedor.",
+        "La aprobación del proveedor activa una conexión que requiere aprobación manual."
+      ]
+    ]
+  ],
+  [
+    "Proteger la ruta del servicio",
+    "Una aplicación pública usa Front Door y una gateway regional para dos orígenes. Mantén ágiles los archivos estáticos, protege los datos de las cuentas e impide el acceso directo que evite el punto de entrada previsto.",
+    [
+      [
+        "az700-q-0043",
+        "Caché de API autenticada",
+        "Guardar en caché las respuestas de la API de cuentas",
+        "Deshabilitar la caché para la ruta de API autenticada",
+        "Guardar las respuestas de API en caché durante 24 horas",
+        "No compartir respuestas que dependen de un usuario con sesión iniciada.",
+        "Separar las rutas estáticas y dinámicas, y evitar guardar en caché los endpoints de API autenticados."
+      ],
+      [
+        "az700-q-0059",
+        "Acceso público al origen",
+        "El listener público directo sigue abierto",
+        "Restringir el acceso al origen a la ruta prevista de Front Door",
+        "Agregar un segundo listener público",
+        "Comprobar si los clientes pueden omitir la ruta prevista a través del edge.",
+        "Restringir el acceso directo al origen impide eludir la ruta de aplicación de controles prevista."
+      ],
+      [
+        "az700-q-0058",
+        "Modo de evaluación de WAF",
+        "Prevención durante el ajuste inicial",
+        "Detección durante la evaluación",
+        "Deshabilitado durante la evaluación",
+        "Empezar observando las coincidencias mientras las solicitudes legítimas siguen su curso.",
+        "El modo de detección registra las solicitudes coincidentes y permite que continúen."
+      ],
+      [
+        "az700-q-0041",
+        "Patrones de ruta de Front Door",
+        "/api/* solamente",
+        "/catalog/* al almacenamiento y /api/* a la aplicación",
+        "/* al origen de almacenamiento",
+        "Asignar cada familia de rutas al grupo de orígenes que le corresponde.",
+        "Los patrones de ruta permiten enviar las solicitudes del catálogo y de la API a orígenes distintos."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "Release decision rights",
+    "A release is delayed after operations and development each assume the other approved the window. Update the ownership record so the next window has one accountable decision maker and a recorded handoff.",
+    [
+      [
+        "pmp-q-0010",
+        "Release window approver",
+        "Operations and development both approve",
+        "Name one accountable release approver and record the handoff",
+        "Leave approval to whoever is available",
+        "Trace where the failed handoff began, then assign the decision right",
+        "A named decision right closes the gap that caused the conflicting approvals."
+      ]
+    ]
+  ],
+  [
+    "Untangle the approval queue",
+    "A launch ticket is waiting on three people who each believe someone else owns the final review. Set the role field so approval can proceed with clear accountability.",
+    [
+      [
+        "pmp-q-0023",
+        "Final release decision owner",
+        "Product owner, tester, and release manager share approval",
+        "Assign the release decision to one named owner",
+        "Remove the final approval step",
+        "Separate the decision owner from people who provide input",
+        "Clear roles prevent duplicate approval and leave one accountable decision maker."
+      ]
+    ]
+  ],
+  [
+    "Reclassify the supplier delay",
+    "The supplier missed a committed delivery date and the team is losing schedule float. Update the tracking field so the team works the current impact and assigns a response owner.",
+    [
+      [
+        "pmp-q-0188",
+        "Supplier delivery status",
+        "Future risk: delivery may be late",
+        "Active issue: delivery is late and affecting the schedule",
+        "Close the risk because the supplier gave a new estimate",
+        "Decide whether the event has happened yet",
+        "A missed date is a current issue, so the team can resolve its actual impact."
+      ]
+    ]
+  ],
+  [
+    "Rebuild the risk review",
+    "A project has a growing risk list, but teams discuss it only when a problem becomes visible. Set the two controls so owners review exposure regularly and keep responses current.",
+    [
+      [
+        "pmp-q-0193",
+        "Risk review cadence",
+        "Discuss risks only after an incident",
+        "Set a recurring review cadence in the risk management approach",
+        "Review the register once at project kickoff",
+        "Choose a repeatable schedule that continues during delivery",
+        "A defined cadence keeps risk review from relying on memory or incidents."
+      ],
+      [
+        "pmp-q-0197",
+        "Register maintenance",
+        "Keep the initiation register unchanged",
+        "Update risks, triggers, owners, and responses as conditions change",
+        "Replace the register with a list of completed incidents",
+        "Make the record reflect current exposure, not only the starting plan",
+        "A maintained register supports monitoring and control as the project changes."
+      ]
+    ]
+  ],
+  [
+    "Fund the stronger response",
+    "Two threats compete for limited response funding. The team is prioritizing the more likely one without comparing exposure. Record the calculation and set how the response order is chosen.",
+    [
+      [
+        "pmp-q-0195",
+        "Threat A expected value",
+        "0.3 x $200,000 = $45,000",
+        "0.3 x $200,000 = $60,000",
+        "0.3 x $200,000 = $200,000",
+        "Multiply probability by impact for each threat",
+        "Expected monetary value compares both probability and impact, putting Threat A at $60,000."
+      ],
+      [
+        "pmp-q-0194",
+        "Response priority rule",
+        "Fund the threat with the highest probability",
+        "Prioritize analyzed exposure, including probability and impact",
+        "Split funding evenly across all listed threats",
+        "Use the exposure analysis to compare the threats",
+        "Prioritizing analyzed exposure directs response effort to the greater risk."
+      ]
+    ]
+  ],
+  [
+    "Adapt the ward rollout",
+    "A hospital system rollout will change night shift data entry, and a new regulation affects next quarter's deliverables. Set four project controls so the change plan reflects people and current obligations before work proceeds.",
+    [
+      [
+        "pmp-q-0207",
+        "Ward readiness input",
+        "Plan training dates without assessing ward culture or workload",
+        "Assess ward culture and evaluate the workflow impact",
+        "Assume the same readiness plan fits every department",
+        "Start by learning how the change affects the people doing the work",
+        "Culture and impact assessment reveal support actions the rollout plan must include."
+      ],
+      [
+        "pmp-q-0208",
+        "Night shift impact action",
+        "Record the extra entry work and take no action",
+        "Add a planned response for the assessed night shift workload",
+        "Move the night shift data entry to an unassigned team",
+        "Turn the impact finding into a specific planned action",
+        "Impact evaluation must lead to actions that address the identified burden."
+      ],
+      [
+        "pmp-q-0213",
+        "Regulatory change review",
+        "Keep the backlog as written until current work finishes",
+        "Survey the change and prioritize its effect on the backlog",
+        "Adopt every announced change without assessing project impact",
+        "Assess what changed and rank the effect on planned work",
+        "Reviewing external changes and prioritizing their backlog impact protects project relevance."
+      ],
+      [
+        "pmp-q-0030",
+        "Stakeholder update plan",
+        "Send identical updates on one schedule to every group",
+        "Tailor channel and timing to each group’s analyzed needs",
+        "Send updates only to the highest-power group",
+        "Use the stakeholder analysis to choose the communication approach",
+        "Tailored communication matches the information and timing to stakeholder needs."
+      ]
+    ]
+  ]
+]

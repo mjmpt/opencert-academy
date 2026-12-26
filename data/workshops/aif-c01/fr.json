@@ -1,0 +1,137 @@
+[
+  [
+    "Évaluation nocturne",
+    "Un détaillant a besoin de scores le lendemain matin pour un fichier client complet, sans point de terminaison d’inférence toujours actif. Configurez une exécution économique.",
+    [
+      [
+        "aif-q-0001",
+        "Mode d’exécution",
+        "Point de terminaison persistant",
+        "Batch transform",
+        "Notebook interactif",
+        "Choisissez le traitement hors ligne pour un jeu de données qui ne nécessite pas de réponse immédiate.",
+        "Batch transform évalue un jeu de données sans point de terminaison persistant."
+      ]
+    ]
+  ],
+  [
+    "Réponses d’assistance fondées sur les sources",
+    "Les procédures internes changent chaque mois. Le personnel a besoin de réponses à jour avec des références aux sources, et l’assistant doit éviter les affirmations non étayées.",
+    [
+      [
+        "aif-q-0018",
+        "Source de connaissances",
+        "Copie statique dans le prompt",
+        "RAG avec une base de connaissances Bedrock",
+        "Affiner le modèle sur le manuel de l’année dernière",
+        "Récupérez des passages à jour à l’arrivée de chaque question.",
+        "RAG peut utiliser des documents à jour et fournir des citations."
+      ]
+    ]
+  ],
+  [
+    "Contrôler l’appel d’outil",
+    "Un assistant d’assistance peut émettre des remboursements à l’aide d’un outil. Une tentative d’injection de prompt montre que le texte utilisateur peut demander une action non autorisée. Ajoutez un contrôle externe.",
+    [
+      [
+        "aif-q-0023",
+        "Approbation de l’action",
+        "Laisser le modèle approuver chaque remboursement",
+        "Exiger une étape d’approbation et un accès à l’outil selon le principe du moindre privilège",
+        "Accorder à l’outil des autorisations d’administrateur",
+        "Limitez l’action en dehors de la réponse du modèle.",
+        "L’approbation et le moindre privilège limitent les dommages causés par l’injection de prompt."
+      ]
+    ]
+  ],
+  [
+    "Point de terminaison privé de l’assistant",
+    "Une application hébergée dans un VPC appelle un service de modèles de fondation. La stratégie réseau interdit le transit par l’Internet public, et des appels répétés envoient le même préfixe d’instructions volumineux.",
+    [
+      [
+        "aif-q-0075",
+        "Connectivité au service",
+        "Route par l’Internet public",
+        "Point de terminaison d’interface AWS PrivateLink",
+        "Liste d’autorisation d’adresses IP publiques",
+        "Utilisez une connectivité privée au service depuis le VPC.",
+        "PrivateLink accède aux services pris en charge sans transit par l’Internet public."
+      ],
+      [
+        "aif-q-0059",
+        "Préfixe de prompt répété",
+        "Envoyer le préfixe complet à chaque requête",
+        "Utiliser la mise en cache des prompts pour le préfixe stable",
+        "Déplacer la question utilisateur dans le préfixe mis en cache",
+        "Gardez le contenu stable du prompt réutilisable entre les appels.",
+        "La mise en cache des prompts peut réduire la latence et le coût des tokens d’entrée."
+      ]
+    ]
+  ],
+  [
+    "Examiner la mise en production du modèle",
+    "Une équipe réglementée prépare la mise en production d’un modèle. Elle a besoin d’un dossier de gouvernance durable et d’une décision qui mette en balance l’explicabilité et un faible gain de qualité.",
+    [
+      [
+        "aif-q-0072",
+        "Dossier du modèle",
+        "Ne conserver qu’un nom de point de terminaison",
+        "Consigner l’objectif et les approbations dans une Model Card",
+        "Consigner uniquement la date d’entraînement",
+        "Utilisez un seul dossier pour l’objectif, l’entraînement, l’évaluation, les risques et les approbations.",
+        "Les Model Cards rassemblent les informations nécessaires à la gouvernance."
+      ],
+      [
+        "aif-q-0074",
+        "Modèle de décision",
+        "Choisir le modèle opaque pour tout gain de précision",
+        "Privilégier le modèle transparent lorsque le gain de performance est faible",
+        "Ignorer les tests d’équité puisque les deux modèles ont été évalués",
+        "Intégrez l’explicabilité à la décision pour un usage réglementé.",
+        "Un faible gain de performance peut ne pas justifier une interprétabilité réduite."
+      ]
+    ]
+  ],
+  [
+    "Assistant documentaire sûr",
+    "Un service répond à partir d’une collection de documents et peut renvoyer des données client sensibles. Préparez ses contrôles de récupération et de réponse, puis ajoutez une trace de surveillance des configurations de ressources.",
+    [
+      [
+        "aif-q-0057",
+        "Source des réponses",
+        "Répondre uniquement à partir de la mémoire du modèle",
+        "Utiliser les passages récupérés à jour avec des citations",
+        "Coller chaque manuel dans chaque requête",
+        "Ancrez les réponses dans des sources à jour.",
+        "RAG récupère des passages à jour et peut fournir des citations."
+      ],
+      [
+        "aif-q-0069",
+        "Sortie sensible",
+        "Autoriser les numéros de téléphone dans les réponses",
+        "Masquer les numéros de téléphone avec un filtre d’informations sensibles",
+        "Bloquer toute récupération de document",
+        "Utilisez un filtre de garde-fous pour masquer les valeurs sensibles.",
+        "Les garde-fous peuvent masquer les informations personnelles identifiables."
+      ],
+      [
+        "aif-q-0078",
+        "Historique des configurations",
+        "Ne conserver que l’état actuel du bucket",
+        "Utiliser AWS Config pour enregistrer les configurations et évaluer les règles",
+        "S’en remettre à une capture d’écran mensuelle",
+        "Conservez des preuves de configuration datées et signalez les changements.",
+        "AWS Config enregistre l’état des ressources dans le temps et évalue la conformité."
+      ],
+      [
+        "aif-q-0031",
+        "Preuves de mise en production",
+        "Ignorer la documentation du modèle après le déploiement",
+        "Tenir à jour une Model Card avec les détails sur les risques et l’évaluation",
+        "Enregistrer uniquement les prompts utilisateur",
+        "Conservez l’usage prévu et les preuves d’évaluation avec le modèle.",
+        "Une Model Card documente l’objectif, l’évaluation et les risques."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "Restore the booking service",
+    "A storage failure interrupted booking recovery. Restore service within the approved recovery window and keep recent records available.",
+    [
+      [
+        "cc-q-0016",
+        "Booking replication interval (RPO ≤ 15 min)",
+        "Every 24 hours",
+        "Every 15 minutes",
+        "Every 4 hours",
+        "Compare the interval with the accepted data loss window.",
+        "Replication every 15 minutes keeps potential data loss within the 15 minute RPO."
+      ]
+    ]
+  ],
+  [
+    "Review the server access",
+    "An employee moved to marketing but can still open claims records. Remove unneeded access while keeping role access clear.",
+    [
+      [
+        "cc-q-0025",
+        "Claims folder membership",
+        "Retain claims analyst group",
+        "Remove claims analyst group",
+        "Add marketing to claims group",
+        "Check which permissions still match the employee’s current duties.",
+        "Removing the old group prevents privilege creep after the role change."
+      ]
+    ]
+  ],
+  [
+    "Contain shared drive encryption",
+    "Ransom notes appear on a shared drive. Stop spread first and preserve a path to investigate.",
+    [
+      [
+        "cc-q-0046",
+        "Affected workstation network state",
+        "Connected to office LAN",
+        "Isolated from network",
+        "Rebooted and reconnected",
+        "Choose the immediate containment step before cleanup.",
+        "Isolation limits further spread while responders investigate."
+      ]
+    ]
+  ],
+  [
+    "Prepare a controlled firewall change",
+    "A public booking portal needs a new path to a database service. Approve both the boundary and the change process.",
+    [
+      [
+        "cc-q-0035",
+        "Portal network zone",
+        "Internal user VLAN",
+        "DMZ",
+        "Database subnet",
+        "Keep the internet-facing server separate from internal systems.",
+        "A DMZ places public services behind a boundary from internal zones."
+      ],
+      [
+        "cc-q-0045",
+        "Production rule workflow",
+        "Apply immediately",
+        "Review, approve, schedule, test, document rollback",
+        "Ask the operator to notify the team afterward",
+        "Make the change reviewable and recoverable before applying it.",
+        "A rollback plan and approval reduce the impact of a failed production change."
+      ]
+    ]
+  ],
+  [
+    "Rebuild supplier payment controls",
+    "An audit found one account can create suppliers and approve their payments. Split duties and make role access repeatable.",
+    [
+      [
+        "cc-q-0028",
+        "Supplier setup and payment approval",
+        "Same person may do both",
+        "Separate supplier setup from payment approval",
+        "Allow both if the supplier is new",
+        "Separate the steps so one person cannot complete the full transaction.",
+        "Separation of duties reduces the chance of undetected fraud."
+      ],
+      [
+        "cc-q-0030",
+        "Payment permissions assignment",
+        "Grant permissions directly to each user",
+        "Assign permissions to job roles",
+        "Share one finance account",
+        "Use a reusable role that matches the approved job responsibilities.",
+        "RBAC assigns permissions to roles and users to those roles."
+      ]
+    ]
+  ],
+  [
+    "Harden a branch office rollout",
+    "A branch is reopening after a ransomware event. Inventory assets, isolate fragile devices, and close the patch gap before service resumes.",
+    [
+      [
+        "cc-q-0049",
+        "Cloud and SaaS asset register",
+        "List only company-owned laptops",
+        "Include subscriptions and SaaS services",
+        "Track only systems with local servers",
+        "Start with a complete view of what the organization uses.",
+        "Inventory must include cloud and SaaS assets to support protection."
+      ],
+      [
+        "cc-q-0037",
+        "Camera and door lock network",
+        "Shared staff subnet",
+        "Isolated IoT segment",
+        "Public guest Wi-Fi",
+        "Limit what these hard-to-update devices can reach.",
+        "IoT isolation limits damage if a device is compromised."
+      ],
+      [
+        "cc-q-0043",
+        "Server patch handling",
+        "Defer vendor fixes until annual refresh",
+        "Prioritize, test, and apply vendor fixes on schedule",
+        "Patch only after a confirmed exploit",
+        "Use a repeatable process that closes known weaknesses promptly.",
+        "Patch management tracks and applies vendor fixes within agreed times."
+      ],
+      [
+        "cc-q-0017",
+        "Backup design for file server",
+        "Rely on RAID only",
+        "Keep separate protected backups",
+        "Mirror the same volume only",
+        "Consider deletion and ransomware, not just disk failure.",
+        "RAID does not protect against deleted, corrupted, or encrypted data."
+      ]
+    ]
+  ]
+]

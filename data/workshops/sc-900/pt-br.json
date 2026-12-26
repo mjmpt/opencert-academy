@@ -1,0 +1,137 @@
+[
+  [
+    "Redefinição do piloto sem senha",
+    "Um piloto com a equipe começa na segunda-feira, depois que vários usuários relatam solicitações repetidas de entrada. Restabeleça o comportamento combinado de acesso sem senha antes do próximo turno.",
+    [
+      [
+        "sc900-q-0009",
+        "Método de entrada do funcionário",
+        "Senha e código por SMS",
+        "Passkey",
+        "Senha compartilhada em um cofre da equipe",
+        "Escolha um método que elimine senhas e resista a phishing.",
+        "Uma passkey permite entrada sem senha e resistente a phishing."
+      ]
+    ]
+  ],
+  [
+    "Exposição de segredo do aplicativo",
+    "Uma revisão de versão encontrou uma credencial do aplicativo nas configurações de implantação. Mantenha a conexão do aplicativo com o repositório de segredos sem deixar credenciais na configuração da versão.",
+    [
+      [
+        "sc900-q-0007",
+        "Autenticação do aplicativo no Key Vault",
+        "Credencial de connection string",
+        "Managed identity",
+        "Senha compartilhada de administrador",
+        "Use a identidade da carga de trabalho fornecida para o recurso do Azure.",
+        "Uma managed identity obtém tokens sem armazenar um segredo no aplicativo."
+      ]
+    ]
+  ],
+  [
+    "Política de acesso ainda não revisada",
+    "Uma nova regra de acesso está programada para uma manhã movimentada. A liderança de segurança precisa avaliar o efeito dela em entradas reais antes que os usuários sejam afetados.",
+    [
+      [
+        "sc900-q-0013",
+        "Estado da política de Conditional Access",
+        "Ativada",
+        "Somente relatório",
+        "Desativada",
+        "Escolha o modo que registra os resultados da avaliação sem aplicar os controles de concessão.",
+        "O modo Somente relatório avalia a política e registra os resultados sem aplicá-la."
+      ]
+    ]
+  ],
+  [
+    "Revisão de funções privilegiadas",
+    "Uma auditoria constatou que administradores mantêm acesso permanente de Global Administrator. Altere o processo de ativação para que cada pessoa solicite somente o acesso necessário a uma tarefa aprovada.",
+    [
+      [
+        "sc900-q-0015",
+        "Ativação de Global Administrator",
+        "Atribuição ativa permanente",
+        "Ativação temporária sujeita a aprovação",
+        "Atribuição elegível permanente sem controles de ativação",
+        "Faça com que a elevação seja temporária e dependa de aprovação.",
+        "O PIM oferece ativação just-in-time com aprovação e limite de tempo."
+      ],
+      [
+        "sc900-q-0016",
+        "Revisão de membros do grupo do projeto",
+        "Manter todos os membros indefinidamente",
+        "Executar uma revisão de acesso recorrente",
+        "Remover todos os membros imediatamente",
+        "Peça a um proprietário que recertifique quem ainda precisa ser membro.",
+        "As revisões de acesso permitem confirmar associações e remover acessos negados ou não revisados."
+      ]
+    ]
+  ],
+  [
+    "Proteção da camada web pública",
+    "Um serviço web está recebendo tentativas de exploração, e administradores ainda se conectam diretamente a máquinas virtuais por endereços públicos. Aplique as proteções documentadas antes da próxima janela de mudança.",
+    [
+      [
+        "sc900-q-0018",
+        "Inspeção de explorações HTTP",
+        "Permitir solicitações sem inspeção",
+        "Web Application Firewall",
+        "Somente grupo de segurança de rede",
+        "Escolha o controle que inspeciona solicitações web em busca de explorações comuns.",
+        "Um WAF inspeciona tráfego HTTP e pode bloquear ataques comuns, como SQL injection."
+      ],
+      [
+        "sc900-q-0019",
+        "Caminho de acesso administrativo à VM",
+        "RDP para o endereço público de cada VM",
+        "Azure Bastion",
+        "Abrir SSH e RDP para a internet",
+        "Ofereça acesso remoto pelo portal sem endereços públicos nas VMs.",
+        "O Azure Bastion oferece acesso por RDP e SSH sem expor as VMs publicamente."
+      ]
+    ]
+  ],
+  [
+    "Resposta a arquivos confidenciais",
+    "Um funcionário que está saindo pode ter copiado arquivos confidenciais, e chegou uma ordem de preservação legal para mensagens do projeto. Coordene a investigação e preserve as evidências necessárias.",
+    [
+      [
+        "sc900-q-0026",
+        "Resposta a alerta de alta gravidade",
+        "Enviar um e-mail para cada alerta",
+        "Executar um playbook de resposta em alertas selecionados",
+        "Desativar todas as contas diante de qualquer alerta",
+        "Escolha um fluxo automatizado de resposta para alertas correspondentes.",
+        "A orquestração e resposta de segurança pode executar playbooks quando ocorrem alertas."
+      ],
+      [
+        "sc900-q-0043",
+        "Preservação de mensagens do projeto",
+        "Pesquisar e exportar sem preservar o conteúdo",
+        "Criar uma retenção de eDiscovery",
+        "Excluir mensagens correspondentes após a exportação",
+        "Preserve o conteúdo relevante antes de coletá-lo.",
+        "Uma retenção de eDiscovery preserva o conteúdo enquanto as pesquisas coletam material para revisão e exportação."
+      ],
+      [
+        "sc900-q-0039",
+        "Tratamento de e-mail confidencial",
+        "Permitir a entrega sem aviso",
+        "A política de DLP bloqueia ou avisa quando detecta dados",
+        "Encaminhar a mensagem para uma caixa de e-mail pessoal",
+        "Aplique uma resposta de política quando os dados confidenciais forem detectados.",
+        "A DLP pode bloquear, avisar ou permitir uma substituição com justificativa."
+      ],
+      [
+        "sc900-q-0044",
+        "Investigação de acesso ao SharePoint",
+        "Confiar na lembrança da equipe",
+        "Revisar registros de auditoria unificados",
+        "Desativar toda a coleta de auditoria",
+        "Verifique a atividade registrada de usuários e administradores no período.",
+        "O log de auditoria registra atividades como acesso e download de arquivos."
+      ]
+    ]
+  ]
+]

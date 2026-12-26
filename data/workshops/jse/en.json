@@ -1,0 +1,137 @@
+[
+  [
+    "Page script runs too early",
+    "A booking page's header script runs before the page elements exist. Adjust loading so the existing script can find the complete document.",
+    [
+      [
+        "jse-q-0004",
+        "Script loading mode",
+        "async script in the head",
+        "defer script in the head",
+        "inline script before the page markup",
+        "Choose the mode that allows download during parsing but waits for document parsing to finish.",
+        "A deferred script downloads while HTML is parsed and runs after the document is parsed, in order."
+      ]
+    ]
+  ],
+  [
+    "Seat count became text",
+    "A form accepts a seat quantity and the total shows 1015 instead of 25. Correct the conversion before addition and keep strict comparisons in the validation path.",
+    [
+      [
+        "jse-q-0020",
+        "Price conversion",
+        "Add the text price directly",
+        "Convert the price with Number before adding",
+        "Convert the tax to a string first",
+        "Convert the text to a number before adding so plus performs numeric addition.",
+        "When either operand is a string, plus joins text. Converting first gives the numeric total."
+      ]
+    ]
+  ],
+  [
+    "Cancellation crashes support form",
+    "A support form throws after a user cancels the name prompt. Keep cancellation distinct from entered text and route confirmation through a yes or no dialog.",
+    [
+      [
+        "jse-q-0030",
+        "Cancelled name result",
+        "Treat Cancel as an empty string",
+        "Handle null as cancellation",
+        "Convert null to the text \"null\"",
+        "Check for null before using the prompt result as entered text.",
+        "prompt returns null when the user cancels or closes the dialog."
+      ]
+    ]
+  ],
+  [
+    "Stable ticket form defaults",
+    "A ticket form accepts optional quantity and topic values. Preserve a valid zero quantity, then route the topic using the value's actual type.",
+    [
+      [
+        "jse-q-0026",
+        "Quantity fallback",
+        "quantity || defaultQuantity",
+        "quantity ?? defaultQuantity",
+        "Always replace quantity with the default",
+        "Use a fallback that replaces only null or undefined so zero remains a valid value.",
+        "The nullish coalescing operator keeps zero and replaces only null or undefined."
+      ],
+      [
+        "jse-q-0035",
+        "Topic routing comparison",
+        "Loose equality in switch cases",
+        "Match the input string to the string case",
+        "Compare using truthy condition only",
+        "A switch uses strict equality, so align the case value with the input type.",
+        "Switch compares with strict equality, so a text value does not match a numeric case."
+      ]
+    ]
+  ],
+  [
+    "Safe seat total update",
+    "The seat total loop skips entries and a failed calculation returns NaN without a clear support response. Correct the iteration boundary and report the error type for triage.",
+    [
+      [
+        "jse-q-0040",
+        "Loop upper boundary",
+        "i <= list.length",
+        "i < list.length",
+        "i < list.length minus one",
+        "Stop before the length index because the final valid index is one less than the length.",
+        "Using <= runs one extra pass and reads an undefined array position, producing NaN."
+      ],
+      [
+        "jse-q-0068",
+        "Error classification field",
+        "error.message only",
+        "error.name",
+        "error.stack only",
+        "Use the error name to distinguish types such as TypeError.",
+        "The name property holds the error type and can guide different handling."
+      ]
+    ]
+  ],
+  [
+    "Reliable booking intake",
+    "A booking intake flow must load after the page is ready, accept a seat quantity, validate a topic, and always clear its busy indicator after the request. Set each behavior so cancellation and HTTP or runtime failures remain diagnosable.",
+    [
+      [
+        "jse-q-0001",
+        "Execution model note",
+        "Claim the browser requires a separate compile step",
+        "Describe JavaScript as interpreted with engines using JIT compilation",
+        "Claim every engine executes source without optimization",
+        "Use the documented description and account for modern engine optimization.",
+        "JavaScript is described as interpreted, and most modern engines use just-in-time compilation to improve performance."
+      ],
+      [
+        "jse-q-0031",
+        "Prompt quantity conversion",
+        "Add prompt result directly",
+        "Convert prompt result with Number before arithmetic",
+        "Use String on the prompt result",
+        "Prompt returns text, so convert the entered digits before adding a numeric value.",
+        "The prompt result is a string, and converting first avoids text concatenation."
+      ],
+      [
+        "jse-q-0036",
+        "Support topic fall-through",
+        "Allow a case to continue into the next branch",
+        "Add break after each case that must stop",
+        "Remove all break statements",
+        "Check each matching branch and stop when one topic should route to only one team.",
+        "Without break, execution falls through into the next case and adds its behavior."
+      ],
+      [
+        "jse-q-0067",
+        "Busy indicator cleanup",
+        "Clear only after successful return",
+        "Clear in finally after try and catch",
+        "Clear before starting the request",
+        "Place cleanup in finally so it runs before the function returns after a caught failure.",
+        "The finally block runs after catch and before the function gives its value back."
+      ]
+    ]
+  ]
+]

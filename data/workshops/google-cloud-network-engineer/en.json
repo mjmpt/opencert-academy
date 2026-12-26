@@ -1,0 +1,137 @@
+[
+  [
+    "Regional subnet outage",
+    "A second region cannot host its workloads because the proposed subnet plan treats the network as regional. Correct the resource scope.",
+    [
+      [
+        "gcpnet-q-0001",
+        "VPC and subnet scope",
+        "Regional VPC with global subnet",
+        "Global VPC with regional subnet",
+        "Global VPC and global subnet",
+        "Separate network scope from workload placement.",
+        "VPC networks are global while their subnets are regional."
+      ]
+    ]
+  ],
+  [
+    "Route overlap incident",
+    "A new subnet cannot be added because its range conflicts with an existing allocation. Set the review step that prevents another collision.",
+    [
+      [
+        "gcpnet-q-0019",
+        "Address plan check",
+        "Check only local subnet names",
+        "Check all connected ranges for overlap",
+        "Reuse the conflicting prefix",
+        "Review ranges across connected networks.",
+        "Overlapping ranges create ambiguous reachability across connected environments."
+      ]
+    ]
+  ],
+  [
+    "Branch route missing",
+    "The VPN tunnel and BGP session are up, but a branch cannot reach a new subnet. Select the first route exchange check.",
+    [
+      [
+        "gcpnet-q-0057",
+        "BGP prefix check",
+        "Restart the tunnel first",
+        "Verify the subnet prefix is advertised and installed",
+        "Add a default route at the branch",
+        "Inspect the specific missing destination.",
+        "An established BGP session does not prove the required prefix is exchanged."
+      ]
+    ]
+  ],
+  [
+    "Private workload egress",
+    "Private build VMs need public repository access without external addresses. Set the egress service and protect capacity for allowlisted traffic.",
+    [
+      [
+        "gcpnet-q-0067",
+        "Outbound connectivity",
+        "External IPv4 on each VM",
+        "Regional Public NAT for the subnet",
+        "Inbound forwarding rule",
+        "Keep the VMs private while allowing outbound flows.",
+        "Public NAT supports outbound IPv4 for resources without external addresses."
+      ],
+      [
+        "gcpnet-q-0068",
+        "NAT address allocation",
+        "Automatic allocation with allowlist promise",
+        "Manual address pool sized for concurrency",
+        "One address regardless of load",
+        "Make the source addresses predictable and sufficient.",
+        "A manual NAT pool supports allowlisting, with capacity sized to avoid drops."
+      ]
+    ]
+  ],
+  [
+    "Safe backend replacement",
+    "A load balancer backend is being replaced during business hours. Preserve active sessions and require readiness before shifting traffic.",
+    [
+      [
+        "gcpnet-q-0055",
+        "Connection drain interval",
+        "Remove backend immediately",
+        "Allow existing connections for a bounded interval",
+        "Keep backend forever",
+        "Give current sessions time to finish.",
+        "Connection draining lets existing connections continue during backend removal."
+      ],
+      [
+        "gcpnet-q-0056",
+        "Replacement readiness",
+        "Remove old backend before probing",
+        "Pass health checks before removing old capacity",
+        "Send traffic to every new instance immediately",
+        "Require evidence that replacement capacity is ready.",
+        "Health checks before removal preserve service capacity during rollout."
+      ]
+    ]
+  ],
+  [
+    "Protected service launch",
+    "A public application and private admin workers need layered ingress and egress controls. Link policy attachment, private outbound access, inspection routing, and traffic validation.",
+    [
+      [
+        "gcpnet-q-0061",
+        "Application policy attachment",
+        "Create policy without backend association",
+        "Associate policy with each relevant backend service",
+        "Attach only to an unrelated backend",
+        "Trace the public request to its serving backend.",
+        "The backend association puts the policy on the application request path."
+      ],
+      [
+        "gcpnet-q-0069",
+        "Worker web egress",
+        "Public NAT as the only destination control",
+        "Secure Web Proxy with direct bypass blocked",
+        "Unrestricted default route",
+        "Control the web request path and prevent direct exits.",
+        "Secure Web Proxy evaluates outbound web requests when clients and network controls prevent bypass."
+      ],
+      [
+        "gcpnet-q-0070",
+        "Inspection next hop",
+        "External proxy endpoint",
+        "Internal passthrough Network Load Balancer",
+        "Default internet gateway",
+        "Choose the supported next hop for selected flows.",
+        "Policy based routing can direct matching traffic to an internal passthrough load balancer."
+      ],
+      [
+        "gcpnet-q-0058",
+        "Path validation",
+        "Guess from route names",
+        "Connectivity Tests for the defined flow",
+        "Disable firewall logging",
+        "Simulate the expected forwarding path.",
+        "Connectivity Tests evaluates the expected path through supported resources."
+      ]
+    ]
+  ]
+]

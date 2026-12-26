@@ -1,0 +1,137 @@
+[
+  [
+    "Route triage",
+    "A support assistant now spends too much on routine routing. Keep complex analysis available while reducing unnecessary inference cost.",
+    [
+      [
+        "aip-q-0007",
+        "Routing policy",
+        "One expensive model for every English request",
+        "Intelligent prompt routing between two same-family models",
+        "Route every request to the smaller model",
+        "Compare request complexity before changing the model ID.",
+        "Routing uses predicted response quality to select between same-family models per request."
+      ]
+    ]
+  ],
+  [
+    "Weekly policy answers",
+    "Compliance manuals change weekly, but the prototype answers from stale model knowledge. Keep answers current without a capacity reservation.",
+    [
+      [
+        "aip-q-0002",
+        "Knowledge approach",
+        "Fine-tune monthly on manual snapshots",
+        "Retrieve current passages at query time with RAG",
+        "Keep a fixed prompt and Provisioned Throughput",
+        "Check whether source facts change more often than model weights.",
+        "RAG adds current retrieved passages without retraining, and on-demand calls avoid early capacity commitments."
+      ]
+    ]
+  ],
+  [
+    "Private inference path",
+    "A private Lambda cannot reach either Bedrock runtime endpoint. Restore calls without changing application hostnames.",
+    [
+      [
+        "aip-q-0042",
+        "Runtime endpoint",
+        "One interface endpoint with private DNS disabled",
+        "Separate runtime and agent-runtime endpoints with private DNS enabled",
+        "Public endpoints through a NAT gateway",
+        "Match each hostname to its service endpoint.",
+        "Private DNS sends standard Regional hostnames through the matching VPC endpoints."
+      ]
+    ]
+  ],
+  [
+    "Reliable model swap",
+    "A release needs a reversible model change and a stable flow endpoint. Keep the existing workflow usable.",
+    [
+      [
+        "aip-q-0009",
+        "Model selection",
+        "Model ID compiled into application",
+        "AppConfig invocation configuration with alarm rollback",
+        "Manual model ID edit on each Lambda",
+        "Separate rollout control from application deployment.",
+        "AppConfig can switch invocation configurations and roll back on alarms."
+      ],
+      [
+        "aip-q-0052",
+        "Flow routing",
+        "Clients call a mutable flow draft",
+        "Publish immutable versions and route clients through an alias",
+        "Edit the flow directly for every rollback",
+        "Put a stable routing name between clients and versions.",
+        "Changing alias routing supports safe rollout and rollback without client changes."
+      ]
+    ]
+  ],
+  [
+    "Grounded claim extraction",
+    "A claims team needs grounded fields from scans and a strict JSON result. Choose a managed extraction path and schema guard.",
+    [
+      [
+        "aip-q-0013",
+        "Extraction service",
+        "Custom OCR scripts per file type",
+        "Bedrock Data Automation with a custom blueprint",
+        "Plain text prompt over raw files",
+        "Choose the path that returns structured fields with grounding.",
+        "Data Automation supports structured blueprint output with visual grounding and confidence."
+      ],
+      [
+        "aip-q-0014",
+        "JSON object schema",
+        "Objects allow unspecified extra properties",
+        "Set additionalProperties to false on every object",
+        "Remove the JSON schema output format",
+        "Check the schema rule that makes output shape explicit.",
+        "Structured outputs require additionalProperties false for all objects."
+      ]
+    ]
+  ],
+  [
+    "Incident knowledge release",
+    "A support team refreshes incident retrieval and its private assistant path. Keep file updates narrow, retrieval useful, and runtime calls inside the VPC.",
+    [
+      [
+        "aip-q-0020",
+        "Document update",
+        "Full data source sync for each changed file",
+        "Directly ingest changed files into the Knowledge Base",
+        "Copy every object to a new bucket",
+        "Limit the update to the changed documents.",
+        "Direct ingestion updates individual files without a full sync."
+      ],
+      [
+        "aip-q-0022",
+        "Chunking strategy",
+        "Fixed chunks only, return the matched fragment",
+        "Hierarchical chunks, search children and return parent context",
+        "Model-based chunking that adds an FM call",
+        "Keep precise matching while supplying surrounding context.",
+        "Hierarchical chunking returns broader parent context without extra chunking FM cost."
+      ],
+      [
+        "aip-q-0029",
+        "Flow release",
+        "Clients call a mutable flow draft",
+        "Publish immutable versions and route clients through an alias",
+        "Edit the flow directly for every rollback",
+        "Put a stable routing name between clients and versions.",
+        "Changing alias routing supports safe rollout and rollback without client changes."
+      ],
+      [
+        "aip-q-0043",
+        "Job completion signal",
+        "Poll job status every few seconds",
+        "Route job state changes through EventBridge",
+        "Wait a fixed delay then assume success",
+        "Use a state change event to trigger the next step.",
+        "Bedrock emits job state changes through EventBridge, avoiding polling loops."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "誤ったデフォルトゲートウェイのサブネット",
+    "サブネット変更後、端末は同じLAN内の機器には接続できますが、VLANの外へ通信できません。チケットの端末側設定を修正します。",
+    [
+      [
+        "ccna-q-0005",
+        "端末のデフォルトゲートウェイ (PC 192.168.10.70/26 · SVI 192.168.10.65)",
+        "192.168.10.1",
+        "192.168.10.65",
+        "192.168.10.127",
+        "ゲートウェイが端末の/26サブネット内にあるか確認します。",
+        "端末は192.168.10.64/26に属するため、ゲートウェイも同じサブネット内である必要があります。"
+      ]
+    ]
+  ],
+  [
+    "DHCP relayが動作しない",
+    "新しいVLANのclientにleaseが割り当てられません。switchからserverには到達できますが、serverは別のサブネットにあります。",
+    [
+      [
+        "ccna-q-0014",
+        "VLANのrelay先",
+        "relayが設定されていない",
+        "VLANのSVI relayでDHCP要求をserverへ転送する",
+        "serverをclientのデフォルトゲートウェイにする",
+        "clientのbroadcastを別サブネットのserverへ転送します。",
+        "relayはDHCP broadcastを別サブネットにあるserverへunicastで転送します。"
+      ]
+    ]
+  ],
+  [
+    "Telnetが有効なまま",
+    "アクセスレビューで、routerのVTY lineがTelnet接続を受け付けることが分かりました。承認された暗号化プロトコルだけにリモート管理を制限します。",
+    [
+      [
+        "ccna-q-0098",
+        "VTYのtransport",
+        "TelnetとSSH",
+        "SSHのみ",
+        "Telnetのみ",
+        "安全な管理プロトコルだけでVTY sessionを受け付けます。",
+        "SSHのみを許可するVTY設定ではTelnet sessionは拒否されます。"
+      ]
+    ]
+  ],
+  [
+    "ブランチの経路切り替え",
+    "ブランチではOSPFを主経路とし、LTE経由のstatic routeをバックアップに使います。バックアップの優先度を設定し、デフォルト経路の動作を確認します。",
+    [
+      [
+        "ccna-q-0091",
+        "バックアップ経路の優先度",
+        "Administrative distance 100",
+        "Administrative distance 120",
+        "Administrative distance 1",
+        "バックアップをOSPF経路より低い優先度にします。",
+        "floating static routeのADは、OSPFの110より大きくする必要があります。"
+      ],
+      [
+        "ccna-q-0089",
+        "経路がない場合の動作",
+        "想定したgatewayへ転送する",
+        "設定済みのdefault routeを使うか、一致しない通信を破棄する",
+        "最後に使ったnext hopへ未一致の通信を送る",
+        "一致する経路がない場合のfallbackを明示します。",
+        "一致する経路もgateway of last resortもなければ、routerはpacketを破棄します。"
+      ]
+    ]
+  ],
+  [
+    "安全な設定復旧",
+    "ACL変更後のrollbackに、保存済みconfigurationを使う案が出ています。復元方法を選び、インストール前にimageを検証します。",
+    [
+      [
+        "ccna-q-0100",
+        "復元方法",
+        "ファイルをrunning-configへmergeする",
+        "保存ファイルと一致するようrunning configurationを置き換える",
+        "保存ファイルをstartup-configへ追加する",
+        "保存状態に存在しない行を削除できる方法を選びます。",
+        "mergeではファイルにない行は削除されません。replaceではrunning configurationが保存ファイルと一致します。"
+      ],
+      [
+        "ccna-q-0040",
+        "imageの整合性確認",
+        "コピーしたimageをすぐにインストールする",
+        "vendorが公開した値とhashを照合する",
+        "ファイル名だけを比較する",
+        "コピーしたファイルが公開済みの整合性値と一致するか確認します。",
+        "hashを検証すると、ファイルがvendor公開値と一致するか確認できます。"
+      ]
+    ]
+  ],
+  [
+    "ブランチアクセスと自動化プロジェクト",
+    "ブランチ展開でVLANの意図を反映し、管理アクセスを保護し、ユーザー通信を制限し、レビュー用に変更を記録します。自動化とネットワーク運用にまたがる保護策を設定します。",
+    [
+      [
+        "ccna-q-0118",
+        "desired stateの展開",
+        "毎回すべてのファイルを適用する",
+        "version管理されたdesired stateを使い、再実行をidempotentにする",
+        "意図を記録せず各deviceを手作業で編集する",
+        "承認済みのdesired stateをversion controlで管理し、不要な再変更を避けます。",
+        "宣言型のidempotentな自動化では、desired stateと異なる部分だけを変更します。"
+      ],
+      [
+        "ccna-q-0117",
+        "promptデータの取り扱い",
+        "機密性のあるdevice出力をそのまま送信する",
+        "役立つ構造を保ちながら機密識別子をマスクする",
+        "必要なfieldも含めて出力をすべて削除する",
+        "診断に必要な形を保ち、機密値を隠します。",
+        "マスキングでは有用な構造を残したまま機密識別子を除去します。"
+      ],
+      [
+        "ccna-q-0112",
+        "host接続ポートのIPv6",
+        "すべてのhost portからrouter advertisementを許可する",
+        "host接続ポートでrouter advertisementを遮断する",
+        "実際のrouter uplinkでadvertisementを遮断する",
+        "実際のrouterからのadvertisementだけを許可します。",
+        "RA guardはhost接続ポートのadvertisementを遮断し、実際のrouterからのものは許可します。"
+      ],
+      [
+        "ccna-q-0110",
+        "ACLの順序",
+        "具体的なdenyより前に広範囲のpermitを置く",
+        "広範囲のpermitより前に具体的なdenyを置く",
+        "具体的なdenyを削除し、loggingに頼る",
+        "first match方式で具体的な制限を先に評価します。",
+        "ACLはfirst matchで処理されるため、広範囲のpermitより先に具体的なdenyが必要です。"
+      ]
+    ]
+  ]
+]

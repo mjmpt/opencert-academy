@@ -1,0 +1,137 @@
+[
+  [
+    "Acheminer un incident de gravité élevée",
+    "La responsable du SOC souhaite avertir la boîte aux lettres d’astreinte lorsqu’un incident de gravité élevée est créé. Gardez les tâches courantes de faible gravité hors de cette boîte.",
+    [
+      [
+        "sc200-q-0001",
+        "Condition de notification",
+        "Toutes les alertes, quelle que soit leur gravité",
+        "Nouvel incident de gravité High",
+        "Incidents résolus uniquement",
+        "Choisissez une condition correspondant à la création et à la gravité.",
+        "Les règles de notification par e-mail de Defender XDR peuvent filtrer les nouveaux incidents selon leur gravité."
+      ]
+    ]
+  ],
+  [
+    "Réduire le bruit d’une alerte bénigne connue",
+    "Une application connue comme bénigne génère chaque jour la même alerte sur un groupe fixe d’appareils. Réduisez les triages répétés tout en conservant les autres détections.",
+    [
+      [
+        "sc200-q-0002",
+        "Action de réglage des alertes",
+        "Désactiver la détection sur tous les appareils",
+        "Ajuster les alertes correspondantes avec une condition précise",
+        "Supprimer toutes les alertes du tenant",
+        "Limitez la modification à la correspondance connue.",
+        "Une règle de réglage des alertes peut masquer ou résoudre les alertes correspondantes sans toucher aux détections sans rapport."
+      ]
+    ]
+  ],
+  [
+    "Tester une règle de réduction de la surface d’attaque",
+    "Une règle proposée pour bloquer les processus enfants d’Office pourrait affecter une macro métier. L’équipe des terminaux a besoin de données d’impact avant d’appliquer la règle.",
+    [
+      [
+        "sc200-q-0003",
+        "Mode de la règle",
+        "Bloquer immédiatement",
+        "Audit",
+        "Désactivée",
+        "Choisissez le mode qui enregistre les blocages potentiels.",
+        "Le mode Audit consigne ce que la règle aurait bloqué afin que l’équipe puisse examiner l’impact et les exclusions."
+      ]
+    ]
+  ],
+  [
+    "Automatiser le transfert d’incident",
+    "Un incident d’hameçonnage nécessite l’attribution à un responsable de l’équipe Identité et une notification Teams. Le ticket exige l’attribution et l’étiquetage à la création, puis des actions de connecteur via un flux de travail.",
+    [
+      [
+        "sc200-q-0007",
+        "Attribution de l’incident",
+        "Le workbook modifie manuellement l’incident plus tard",
+        "La règle d’automatisation attribue le responsable de l’équipe Identité et ajoute une étiquette",
+        "Le playbook change le responsable de chaque alerte sans condition",
+        "Utilisez la fonctionnalité d’incident pour modifier les responsables et les étiquettes de façon standard.",
+        "Les règles d’automatisation peuvent attribuer des responsables et ajouter des étiquettes à la création d’un incident."
+      ],
+      [
+        "sc200-q-0008",
+        "Flux de notification externe",
+        "Requête KQL enregistrée sans action de flux",
+        "Playbook Logic Apps déclenché par une règle d’automatisation",
+        "Règle de notification par e-mail uniquement",
+        "Choisissez le flux de travail qui peut utiliser Teams et des connecteurs tiers.",
+        "Les playbooks Sentinel sont des flux Logic Apps que les règles d’automatisation peuvent déclencher."
+      ]
+    ]
+  ],
+  [
+    "Collecter certains événements réseau et serveur",
+    "Un pare-feu envoie uniquement CEF via syslog, et les contrôleurs de domaine doivent transmettre un ensemble choisi d’événements de sécurité à Sentinel. Maintenez l’ingestion via des chemins de collecte pris en charge.",
+    [
+      [
+        "sc200-q-0018",
+        "Chemin de collecte CEF",
+        "Installer un agent de point de terminaison sur l’appliance de pare-feu",
+        "Redirecteur Linux avec Azure Monitor Agent recevant CEF et syslog",
+        "Envoyer CEF directement à un workbook",
+        "Utilisez un redirecteur capable de recevoir le flux de l’appliance et de l’envoyer à l’espace de travail.",
+        "CEF via AMA utilise un redirecteur Linux avec Azure Monitor Agent pour recevoir et transférer CEF et syslog."
+      ],
+      [
+        "sc200-q-0016",
+        "Sélection des événements du contrôleur de domaine",
+        "Collecter tous les événements Windows sans filtre",
+        "Règle de collecte de données AMA avec identifiants d’événement sélectionnés",
+        "Utiliser une requête workbook comme configuration de collecte",
+        "Définissez la sélection des événements là où AMA collecte les données.",
+        "Les règles de collecte de données AMA peuvent sélectionner les événements Windows à l’aide de requêtes XPath."
+      ]
+    ]
+  ],
+  [
+    "Coordonner une enquête sur un terminal",
+    "Une intrusion confirmée implique un processus suspect sur un appareil et un schéma de connexion associé. L’équipe d’intervention a besoin d’un terminal isolé, d’un examen approuvé de la remédiation et d’une requête de chasse pour rechercher une activité similaire.",
+    [
+      [
+        "sc200-q-0040",
+        "Confinement réseau de l’appareil",
+        "Laisser toutes les connexions réseau ouvertes pendant la collecte",
+        "Isoler l’appareil concerné tout en conservant la connectivité au service Defender",
+        "Éteindre l’appareil et perdre l’accès à l’enquête à distance",
+        "Limitez les communications externes tout en préservant le canal d’intervention.",
+        "L’isolation de l’appareil coupe les connexions réseau, sauf vers le service Defender for Endpoint, ce qui permet l’enquête et l’intervention."
+      ],
+      [
+        "sc200-q-0044",
+        "Examen de la remédiation automatisée",
+        "Considérer que l’action en attente est déjà terminée",
+        "Examiner et approuver ou rejeter l’action en attente dans Action center",
+        "Supprimer l’enregistrement de l’enquête",
+        "Laissez la remédiation proposée visible pour qu’un intervenant puisse décider.",
+        "Les actions de remédiation en attente issues des enquêtes automatisées sont approuvées ou rejetées dans Action center."
+      ],
+      [
+        "sc200-q-0035",
+        "Portée inter-domaines de l’incident",
+        "Traiter chaque alerte comme indépendante sans vérifier l’incident",
+        "Examiner les entités touchées dans l’incident Defender XDR corrélé",
+        "Rechercher uniquement dans la boîte aux lettres et fermer l’alerte du terminal",
+        "Commencez par l’enregistrement qui relie les alertes entre domaines de sécurité.",
+        "Defender XDR corrèle les alertes entre domaines dans un incident unique pour l’enquête et le confinement."
+      ],
+      [
+        "sc200-q-0055",
+        "Recherche d’activité de processus similaire",
+        "Interroger EmailAttachmentInfo pour obtenir la ligne de commande du processus",
+        "Interroger DeviceProcessEvents pour certutil.exe et examiner les lignes de commande",
+        "Examiner uniquement la table d’inventaire des appareils",
+        "Utilisez la télémétrie des processus et ciblez l’exécutable et ses arguments.",
+        "Les événements de processus d’appareil incluent les lignes de commande, qui peuvent révéler une activité de téléchargement par certutil."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "Rendere equa la valutazione delle candidature",
+    "Un team di selezione ha rilevato che il suo assistente ordina in modo diverso candidati simili in base al gruppo di appartenenza. Modifica il processo di valutazione affinché la prossima versione possa essere verificata e contestata.",
+    [
+      [
+        "ai901-q-0031",
+        "Regola di confronto dei candidati",
+        "Confrontare i candidati in base al gruppo di appartenenza",
+        "Confrontare i candidati usando gli stessi criteri pertinenti al ruolo",
+        "Confrontare i candidati in base alle preferenze del recruiter",
+        "Individua ciò che deve rimanere coerente per candidati simili.",
+        "Gli stessi criteri pertinenti al ruolo aiutano a evitare differenze basate sul gruppo tra candidati simili."
+      ]
+    ]
+  ],
+  [
+    "Ripristinare i limiti dell’assistente di supporto",
+    "Un assistente del negozio ha iniziato a rispondere a domande sui concorrenti e a inventare condizioni di garanzia. Definisci le regole della conversazione prima che il personale riapra il canale di assistenza.",
+    [
+      [
+        "ai901-q-0046",
+        "Ambito e risposta alternativa dell’assistente",
+        "Rispondere a qualsiasi domanda sul commercio al dettaglio e colmare le lacune usando il contesto",
+        "Rispondere solo a domande sul negozio usando informazioni approvate, quindi fornire il numero dell’assistenza in caso di dubbio",
+        "Rispondere alle domande sul negozio e ipotizzare le probabili condizioni di garanzia",
+        "Definisci il ruolo, le informazioni consentite e cosa fare quando mancano dati.",
+        "Un messaggio di sistema preciso che definisce ambito, informazioni e risposta alternativa riduce le risposte prive di fondamento."
+      ]
+    ]
+  ],
+  [
+    "Gestire le verifiche fotografiche incerte",
+    "Gli ispettori controllano le attrezzature tramite foto caricate, ma una luce scarsa può portare a ipotesi espresse con sicurezza. Definisci le risposte possibili e il percorso di revisione per le immagini poco chiare.",
+    [
+      [
+        "ai901-q-0052",
+        "Risposta per immagini poco chiare",
+        "Richiedere un esito positivo o negativo per ogni foto",
+        "Consentire un esito incerto quando gli elementi non sono visibili",
+        "Contrassegnare come superata ogni foto con poca luce",
+        "Fornisci al modello un’opzione sicura quando la foto non mostra elementi sufficienti.",
+        "Un’opzione esplicita per l’esito incerto riduce le ipotesi forzate su immagini di scarsa qualità."
+      ]
+    ]
+  ],
+  [
+    "Ancorare l’agente al manuale di assistenza",
+    "Un service desk sta distribuendo un agente che risponde consultando un lungo manuale di riparazione e verifica lo stato aggiornato delle riparazioni. Configura entrambe le fonti affinché le risposte siano documentate e aggiornate.",
+    [
+      [
+        "ai901-q-0048",
+        "Fonte per le risposte dal manuale",
+        "Usare solo le conoscenze generali del modello",
+        "Usare la ricerca nei file sul manuale di assistenza caricato",
+        "Cercare nei registri di chat non pertinenti dei clienti",
+        "Scegli la fonte che può recuperare i passaggi pertinenti del manuale.",
+        "La ricerca nei file basa le risposte sul manuale di assistenza caricato."
+      ],
+      [
+        "ai901-q-0019",
+        "Ricerca dello stato della riparazione",
+        "Chiedere all’agente di stimare lo stato usando il manuale",
+        "Collegare uno strumento che recupera lo stato della riparazione dal sistema del negozio",
+        "Usare uno stato fisso copiato nel messaggio di sistema",
+        "Lo stato cambia in tempo reale, quindi l’agente ha bisogno di un’azione che possa recuperarlo.",
+        "Uno strumento dell’agente può recuperare i dati aggiornati sulle riparazioni da un altro sistema."
+      ]
+    ]
+  ],
+  [
+    "Preparare una linea di assistenza vocale",
+    "Una linea di assistenza deve accettare domande vocali e restituire risposte vocali con alternanza naturale dei turni. La revisione prima del lancio richiede inoltre che i chiamanti sentano nomi di prodotto chiari e pause nelle indicazioni del menu.",
+    [
+      [
+        "ai901-q-0050",
+        "Modello per conversazioni vocali",
+        "Usare un modello solo testuale e ignorare l’audio del chiamante",
+        "Usare un modello multimodale con supporto audio per input vocale e output parlato",
+        "Trascrivere ogni chiamata durante la notte prima di rispondere",
+        "L’interazione richiesta è una conversazione vocale diretta.",
+        "Un modello con supporto audio può ricevere richieste vocali e rispondere a voce."
+      ],
+      [
+        "ai901-q-0043",
+        "Controlli di pronuncia del menu",
+        "Aumentare temperature per migliorare la pronuncia",
+        "Usare SSML per impostare pronuncia e pause",
+        "Aggiungere pause inserendo spazi casuali nella trascrizione",
+        "Imposta pronuncia e tempi nel markup vocale.",
+        "SSML controlla la pronuncia e le pause nell’output vocale."
+      ]
+    ]
+  ],
+  [
+    "Instradare in sicurezza i sinistri acquisiti",
+    "Il team sinistri vuole estrarre i moduli dei partner in record strutturati, ma le scansioni sfocate hanno prodotto totali errati. Configura l’estrazione e il passaggio di consegne affinché i valori errati non entrino automaticamente nel sistema sinistri.",
+    [
+      [
+        "ai901-q-0028",
+        "Schema di estrazione dei sinistri",
+        "Restituire un paragrafo non strutturato per ogni modulo",
+        "Definire campi denominati e tipizzati per numero del sinistro, numero di polizza e importo totale",
+        "Estrarre solo il primo numero di ogni pagina",
+        "Mappa i campi richiesti dal sistema sinistri e assegna un tipo a ciascuno.",
+        "Uno schema con campi denominati e tipizzati supporta l’estrazione strutturata da layout diversi."
+      ],
+      [
+        "ai901-q-0030",
+        "Gestione dei risultati con bassa affidabilità",
+        "Inviare ogni importo estratto direttamente al sistema sinistri",
+        "Inviare i risultati con bassa affidabilità alla convalida umana prima dell’inserimento",
+        "Sostituire con zero gli importi poco affidabili e inviarli",
+        "Escludi dal sistema i valori incerti finché qualcuno non li verifica.",
+        "La convalida umana dei risultati estratti con bassa affidabilità impedisce ai dati errati di entrare nei sistemi aziendali."
+      ],
+      [
+        "ai901-q-0014",
+        "Tipi di input supportati per i sinistri",
+        "Accettare solo documenti e ignorare foto, audio e video",
+        "Accettare documenti, immagini, audio e video tramite uno schema definito",
+        "Accettare ogni caricamento come testo normale senza campi dello schema",
+        "Abbina i tipi di acquisizione ai formati indicati negli elementi disponibili.",
+        "Content Understanding può estrarre campi strutturati da documenti, immagini, audio e video usando schemi."
+      ],
+      [
+        "ai901-q-0045",
+        "Mappatura dei campi della fattura",
+        "Archiviare ogni PDF come allegato non indicizzato",
+        "Estrarre totali delle fatture, numeri dei sinistri e date come campi strutturati",
+        "Conservare solo la prima data trovata nel caricamento",
+        "Indica i tre valori richiesti dal flusso di lavoro dei sinistri.",
+        "L’estrazione converte documenti non strutturati in campi strutturati."
+      ]
+    ]
+  ]
+]

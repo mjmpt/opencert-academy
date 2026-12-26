@@ -1,0 +1,137 @@
+[
+  [
+    "Tag intake is duplicating",
+    "A dispatch change added retry handling, but repeated assignment events now inflate tag counts. Keep membership unique and make the support check direct.",
+    [
+      [
+        "redis-q-0001",
+        "equipment tags structure",
+        "Redis List",
+        "Redis Set",
+        "Redis String",
+        "Use the structure that enforces unique members.",
+        "A Set stores each tag once and supports membership checks."
+      ]
+    ]
+  ],
+  [
+    "Oldest ticket is skipped",
+    "After a queue refactor, the morning worker processes the newest ticket first. Restore arrival order while keeping enqueue and dequeue operations at opposite ends.",
+    [
+      [
+        "redis-q-0019",
+        "ticket enqueue and dequeue",
+        "LPUSH, RPOP",
+        "RPUSH, LPOP",
+        "RPUSH, RPOP",
+        "Trace which end receives each new ticket, then choose the opposite end for removal.",
+        "RPUSH appends at the right and LPOP removes the oldest item from the left."
+      ]
+    ]
+  ],
+  [
+    "Profile read fails after deploy",
+    "A customer profile endpoint now returns a wrong-type error. Restore reliable reads without deleting data until the writer and stored type are understood.",
+    [
+      [
+        "redis-q-0005",
+        "profile key diagnosis",
+        "Delete the key immediately",
+        "Inspect TYPE and trace the writer",
+        "Retry HGET until it works",
+        "Check the stored type and identify which code path writes this key.",
+        "The type and writer evidence show whether the reader assumption or producer needs correction."
+      ]
+    ]
+  ],
+  [
+    "Device status rollout",
+    "Two service versions overlap during a device portal rollout. Change status without losing model, and make Python reads return strings for the maintenance check.",
+    [
+      [
+        "redis-q-0008",
+        "device hash update and response decoding",
+        "Replace the whole key with status, decode_responses=False",
+        "HSET status only, decode_responses=True",
+        "HSET status and model as null, decode_responses=True",
+        "Keep the update narrow, then set the client response mode.",
+        "HSET changes supplied fields while preserving model, and response decoding returns strings."
+      ],
+      [
+        "redis-q-0009",
+        "clinic phone and change counter",
+        "HSET phone and replace the counter from a client read",
+        "HSET phone and HINCRBY contact_changes 1",
+        "Replace the whole hash with phone and counter",
+        "Use one narrow field update and increment the counter on the server.",
+        "The phone update leaves region_code intact, and HINCRBY increments safely."
+      ]
+    ]
+  ],
+  [
+    "Usage counter race",
+    "Billing workers lose increments during a busy period. Replace the client-side read and write with a server-side operation, then set the contract status without overwriting fields added by another service.",
+    [
+      [
+        "redis-q-0010",
+        "usage counter update",
+        "HGET, add one in Python, HSET",
+        "HINCRBY usage count 1",
+        "HSET usage count to cached value plus one",
+        "Let Redis perform the increment as one command.",
+        "HINCRBY avoids the read-modify-write race."
+      ],
+      [
+        "redis-q-0015",
+        "contract status update",
+        "Replace the full JSON document",
+        "JSON.SET at the status path",
+        "Delete optional fields, then replace the document",
+        "Target only the nested status property.",
+        "A path write preserves unrelated root fields."
+      ]
+    ]
+  ],
+  [
+    "Dispatch and cache reliability",
+    "A maintenance release must keep queued tickets in order and reduce repeated catalog reads. Configure enqueue and dequeue behavior, then add a cache-aside read path and a safe short-lived lock release.",
+    [
+      [
+        "redis-q-0003",
+        "maintenance job queue",
+        "LPUSH and LPOP",
+        "LPUSH and RPOP",
+        "RPUSH and RPOP",
+        "Follow the requested oldest-first behavior from insertion through removal.",
+        "With LPUSH at the left, RPOP removes the oldest item."
+      ],
+      [
+        "redis-q-0029",
+        "product read path",
+        "Read Redis only and fail on miss",
+        "Read Redis, load primary on miss, cache valid result",
+        "Query primary on every request and ignore Redis",
+        "Define the miss path before the hit path is considered complete.",
+        "Cache-aside falls back to the authoritative database and stores the loaded value."
+      ],
+      [
+        "redis-q-0023",
+        "leaderboard response order",
+        "zrange ranks 0 through 10",
+        "zrevrange ranks 0 through 9 with scores",
+        "zrevrange ranks 0 through 10 without scores",
+        "Remember that rank endpoints are inclusive and select descending order.",
+        "Ranks zero through nine return ten highest-scoring members with their scores."
+      ],
+      [
+        "redis-q-0037",
+        "loader lock release",
+        "DEL lock key unconditionally",
+        "Compare token and delete atomically",
+        "Delete lock after checking token in Python",
+        "Make ownership check and deletion one atomic operation.",
+        "Compare-and-delete prevents an expired former owner from deleting a newer lock."
+      ]
+    ]
+  ]
+]

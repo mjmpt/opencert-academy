@@ -1,0 +1,137 @@
+[
+  [
+    "Datos de solicitud incoherentes",
+    "Dos equipos registraron el mismo transportista con grafías distintas. Corrige el diseño de datos de la solicitud antes de volver a generar el informe semanal.",
+    [
+      [
+        "pl900-q-0018",
+        "Campo de transportista del envío",
+        "Nombre del transportista en texto libre",
+        "Búsqueda en la tabla Carrier",
+        "Texto calculado copiado del último envío",
+        "Asocia cada envío con un registro de transportista mantenido.",
+        "Una búsqueda vincula cada envío con la fila autorizada de Carrier."
+      ]
+    ]
+  ],
+  [
+    "Ejecución de aprobación interrumpida",
+    "Un departamento informa que su automatización de aprobaciones dejó de actualizar el registro de solicitud. Busca dónde inspeccionar primero y restablece una ejecución fiable.",
+    [
+      [
+        "pl900-q-0023",
+        "Vista para solucionar problemas del flujo",
+        "Diseño de pantalla de la aplicación",
+        "Historial de ejecuciones del flujo",
+        "Relación de tablas de Dataverse",
+        "Inspecciona las ejecuciones y los detalles de sus errores.",
+        "El historial muestra los resultados y errores de cada ejecución para facilitar la solución de problemas."
+      ]
+    ]
+  ],
+  [
+    "Combinación insegura de conectores",
+    "Una persona creadora quiere combinar un conector empresarial de confianza con un servicio externo no aprobado. Configura el control del entorno que rige esta ruta de datos.",
+    [
+      [
+        "pl900-q-0006",
+        "Control de combinación de conectores",
+        "Asignación de roles del entorno",
+        "Política de prevención de pérdida de datos",
+        "Regla de visibilidad de pantalla de Canvas",
+        "Elige la política que controla qué conectores se pueden combinar.",
+        "Una política DLP rige las combinaciones de conectores y el movimiento de datos dentro de su alcance."
+      ]
+    ]
+  ],
+  [
+    "Separar el trabajo de producción",
+    "Una edición de prueba del equipo interrumpió el procesamiento de facturas en vivo. Prepara un ciclo de vida más seguro para el próximo cambio de aplicación y confirma quién puede usar los datos.",
+    [
+      [
+        "pl900-q-0021",
+        "Área de pruebas para makers",
+        "Entorno predeterminado usado para facturas en vivo",
+        "Entorno de desarrollo dedicado",
+        "Entorno de producción compartido con todos los makers",
+        "Separa los experimentos de la carga de trabajo activa.",
+        "Los entornos dedicados aíslan recursos, datos y acceso según la etapa del ciclo de vida."
+      ],
+      [
+        "pl900-q-0005",
+        "Acceso a registros de Dataverse",
+        "Solo permiso de maker de la aplicación",
+        "Rol de seguridad de Dataverse con el acceso a datos necesario",
+        "Global administrator para cada usuario de la aplicación",
+        "Concede acceso a los datos en la capa de seguridad de datos y con el alcance adecuado.",
+        "Los permisos para crear aplicaciones y el acceso a registros de Dataverse son distintos."
+      ]
+    ]
+  ],
+  [
+    "Aplicación de servicio de campo y alerta",
+    "El personal del almacén necesita un flujo de trabajo móvil adaptado, y una inspección fallida debe avisar al equipo de servicio. Configura la aplicación y la respuesta al evento para el piloto.",
+    [
+      [
+        "pl900-q-0007",
+        "Interfaz de inspección del almacén",
+        "Aplicación model-driven con formularios fijos",
+        "Aplicación Canvas con pantallas adaptadas",
+        "Sitio público de Power Pages",
+        "Elige el tipo de aplicación que permite definir la secuencia de pantallas.",
+        "Las aplicaciones Canvas permiten adaptar pantallas y controles a un flujo de trabajo."
+      ],
+      [
+        "pl900-q-0001",
+        "Seguimiento de inspección fallida",
+        "Flujo en la nube programado",
+        "Acción de seguimiento de Power Automate",
+        "Tema de formulario de Power Pages",
+        "Usa la automatización para ejecutar el seguimiento después del evento de inspección.",
+        "Power Automate puede ejecutar la acción de seguimiento cuando la interfaz de la tarea envía datos."
+      ]
+    ]
+  ],
+  [
+    "Publicación del agente de soporte de políticas",
+    "El personal necesita orientación vigente sobre permisos, y la persona propietaria prepara una actualización del agente. Basa las respuestas en material aprobado y comprueba su comportamiento antes de publicar.",
+    [
+      [
+        "pl900-q-0011",
+        "Fundamentación en la política de permisos",
+        "Historial de chat sin revisar",
+        "Fuente de conocimiento aprobada sobre políticas",
+        "Notas personales del maker",
+        "Selecciona contenido autorizado que el agente pueda consultar.",
+        "Las fuentes de conocimiento permiten al agente consultar documentos seleccionados y contenido de la organización."
+      ],
+      [
+        "pl900-q-0012",
+        "Comprobación de respuestas tras la actualización",
+        "Publicar sin evaluación",
+        "Actualizar el conocimiento y evaluar las respuestas",
+        "Aumentar solo el volumen de sesiones",
+        "Comprueba el comportamiento después de actualizar la fuente de políticas.",
+        "Las personas propietarias deben mantener el conocimiento vigente y evaluar las respuestas tras cambios en las fuentes."
+      ],
+      [
+        "pl900-q-0049",
+        "Hacer visible la actualización",
+        "Guardar solo el borrador",
+        "Publicar el agente actualizado",
+        "Cambiar el nombre del canal de Teams",
+        "Asegura que la versión revisada del agente llegue al canal de usuarios.",
+        "Los canales publicados muestran las actualizaciones después de volver a publicar el agente."
+      ],
+      [
+        "pl900-q-0014",
+        "Conexión del agente a servicios",
+        "Integración HTTP personalizada para cada servicio",
+        "Conectores compatibles con los servicios configurados",
+        "Credenciales compartidas del maker en cada acción",
+        "Usa el puente de servicio compatible con las conexiones necesarias.",
+        "Los conectores permiten que aplicaciones y flujos usen desencadenadores y acciones compatibles de servicios como SharePoint y Teams."
+      ]
+    ]
+  ]
+]

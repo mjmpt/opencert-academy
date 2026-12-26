@@ -1,0 +1,137 @@
+[
+  [
+    "Billing VM identity cleanup",
+    "A billing VM uses a project-wide identity. Reduce its access to the workload permissions approved in the ticket.",
+    [
+      [
+        "pcse-q-0006",
+        "VM identity",
+        "Default service account with Editor",
+        "Dedicated user-managed service account with scoped permissions",
+        "Shared human administrator account",
+        "Start by separating the workload identity from broad project access.",
+        "A dedicated service account can be scoped to the workload and attached to its VM."
+      ]
+    ]
+  ],
+  [
+    "Staging bucket access",
+    "An analyst needs to read objects in one staging bucket. Keep the financial buckets out of scope.",
+    [
+      [
+        "pcse-q-0016",
+        "Bucket role binding",
+        "Project Editor",
+        "Object Viewer on staging bucket",
+        "Object Admin on all project buckets",
+        "Keep both the role and resource boundary narrow.",
+        "The bucket-level read role limits access to the staging bucket."
+      ]
+    ]
+  ],
+  [
+    "Contractor sign-in boundary",
+    "A partner workforce needs console access through its existing identity provider. Avoid creating internal accounts for each contractor.",
+    [
+      [
+        "pcse-q-0004",
+        "External workforce access",
+        "Create Cloud Identity account for every partner",
+        "Use Workforce Identity Federation with external IdP",
+        "Share one super administrator account",
+        "Choose the identity path intended for external human users.",
+        "Workforce Identity Federation supports external users without Cloud Identity accounts."
+      ]
+    ]
+  ],
+  [
+    "Emergency admin access",
+    "Production engineers need occasional emergency privileges with review. Remove broad standing access and group resources by environment.",
+    [
+      [
+        "pcse-q-0020",
+        "Privileged access",
+        "Standing Editor for all engineers",
+        "Approval-gated time-bound PAM grants",
+        "Permanent Owner role for each engineer",
+        "Make privileged access temporary and approved.",
+        "PAM supports just-in-time grants instead of standing high privilege."
+      ],
+      [
+        "pcse-q-0021",
+        "Resource organization",
+        "Mix production and sandbox projects in one folder",
+        "Separate projects into environment folders",
+        "Put every project in a personal folder",
+        "Set the hierarchy so controls can inherit by environment.",
+        "Folders group projects so IAM and organization policies can inherit cleanly."
+      ]
+    ]
+  ],
+  [
+    "Phishing-resistant production access",
+    "Billing administrators must use phishing-resistant verification, and production access requires a compliant managed device. Apply both checks to the target group.",
+    [
+      [
+        "pcse-q-0011",
+        "Second factor",
+        "SMS code only",
+        "Enforce FIDO security keys for the administrator group",
+        "Disable second-step verification",
+        "Select a method with origin-bound verification.",
+        "FIDO security keys resist phishing through cryptographic origin binding."
+      ],
+      [
+        "pcse-q-0012",
+        "Device access condition",
+        "Allow any valid account from any device",
+        "Require managed device posture through an access level",
+        "Require a static password only",
+        "Include device state in the access decision.",
+        "Access levels can evaluate device attributes and security posture."
+      ]
+    ]
+  ],
+  [
+    "Central audit evidence",
+    "Regulators need data-read evidence from every project and a protected seven-year retention period. Configure collection and retention before the audit begins.",
+    [
+      [
+        "pcse-q-0061",
+        "Data read events",
+        "Admin Activity logs only",
+        "Enable Data Access audit logs for required services",
+        "Disable audit logging to reduce volume",
+        "Check which log category records user data access.",
+        "Data Access logs capture user-driven reads and writes."
+      ],
+      [
+        "pcse-q-0062",
+        "Organization collection",
+        "Project sink in each workload",
+        "Aggregated organization sink to central logging project",
+        "Send logs to a developer workstation",
+        "Collect child project events from the organization level.",
+        "An aggregated organization sink collects logs from child resources centrally."
+      ],
+      [
+        "pcse-q-0067",
+        "Support access record",
+        "No record of support access reason",
+        "Enable Access Transparency logging",
+        "Store support notes only in a local ticket",
+        "Capture the access event and its reason centrally.",
+        "Access Transparency records when Google personnel access customer data and why."
+      ],
+      [
+        "pcse-q-0068",
+        "Support access approval",
+        "Review support access after it occurs",
+        "Require customer approval before support access",
+        "Allow access without a recorded request",
+        "Set the approval point before access.",
+        "Access Approval requires explicit customer authorization before access."
+      ]
+    ]
+  ]
+]

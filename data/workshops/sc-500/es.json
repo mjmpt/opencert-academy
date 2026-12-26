@@ -1,0 +1,137 @@
+[
+  [
+    "Activación de administrador",
+    "Una revisión de acceso privilegiado detectó acceso de administrador permanente. Exige acceso elegible y verificación sólida al activarlo.",
+    [
+      [
+        "sc500-q-0001",
+        "Tipo de asignación",
+        "Administrador global permanente",
+        "Asignación elegible de PIM + Conditional Access authentication context (FIDO2 MFA)",
+        "Asignación activa de PIM",
+        "Usa acceso just-in-time para la administración habitual.",
+        "Las asignaciones elegibles eliminan los privilegios permanentes."
+      ]
+    ]
+  ],
+  [
+    "Consentimiento inesperado",
+    "Un empleado aprobó una aplicación no verificada. Contén su acceso en el tenant y conserva la posibilidad de revisar la concesión.",
+    [
+      [
+        "sc500-q-0002",
+        "Control de aplicaciones del tenant",
+        "Dejar habilitada la entidad de servicio",
+        "Deshabilitar la entidad de servicio y quitar las concesiones OAuth",
+        "Eliminar el buzón del usuario",
+        "Actúa sobre la entidad de servicio del tenant y sus concesiones.",
+        "Deshabilitar la aplicación y quitar las concesiones revoca su acceso delegado."
+      ]
+    ]
+  ],
+  [
+    "Firewall de almacenamiento",
+    "Una VM de la misma región recibe respuestas 403 de una cuenta de almacenamiento. Restablece la ruta privada necesaria para la carga de trabajo sin abrir todas las redes.",
+    [
+      [
+        "sc500-q-0017",
+        "Excepción de red",
+        "Permitir solo la IP pública de la VM",
+        "Agregar una regla de subred de VNet o un Private Endpoint",
+        "Establecer la acción predeterminada en Allow",
+        "El tráfico de la misma región puede usar direcciones IP internas de Azure.",
+        "Una regla de VNet o un private endpoint proporciona el acceso de red previsto."
+      ]
+    ]
+  ],
+  [
+    "Proteger archivos cargados",
+    "Un servicio de recepción de documentos analiza las cargas. Los lectores de back office solo deben recibir archivos limpios, mientras el equipo de seguridad conserva los eventos de análisis.",
+    [
+      [
+        "sc500-q-0018",
+        "Autorización de lectura",
+        "Permitir lecturas hasta que llegue una alerta",
+        "Usar etiquetas de análisis con cuarentena de Event Grid y una condición de lectura ABAC",
+        "Eliminar inmediatamente todas las cargas",
+        "Haz que la decisión de lectura dependa del resultado del análisis.",
+        "La etiqueta y la condición ABAC pueden bloquear lecturas hasta que el resultado sea limpio."
+      ],
+      [
+        "sc500-q-0019",
+        "Política de claves compartidas",
+        "Permitir claves de cuenta para aplicaciones heredadas",
+        "Deshabilitar el acceso con Shared Key",
+        "Rotar la clave de cuenta cada semana",
+        "Alinea la autenticación del almacenamiento con el requisito de usar solo Entra.",
+        "Al deshabilitar Shared Key se rechazan las solicitudes autorizadas con claves."
+      ]
+    ]
+  ],
+  [
+    "Reforzar la ruta de administración",
+    "Un cambio de suscripción debe limitar el acceso remoto entrante y permitir una implementación segura. Confirma la regla de red efectiva antes de declarar listo el cambio.",
+    [
+      [
+        "sc500-q-0026",
+        "Control de red central",
+        "Depender del NSG de cada subred",
+        "Aplicar una regla Deny de administración de seguridad de AVNM",
+        "Agregar una regla Allow a un NSG local",
+        "Usa un control que se evalúa antes que las reglas locales de NSG.",
+        "Las reglas de administración de seguridad de AVNM pueden denegar tráfico pese a las reglas Allow de NSG locales."
+      ],
+      [
+        "sc500-q-0004",
+        "Despliegue de política",
+        "Aplicarla de inmediato a todos los administradores",
+        "Usar report-only y excluir las cuentas de emergencia",
+        "Excluir permanentemente a todos los administradores",
+        "Mide el impacto antes de aplicar y conserva el acceso de emergencia.",
+        "Report-only registra el impacto sin bloquear los inicios de sesión."
+      ]
+    ]
+  ],
+  [
+    "Asegurar la publicación del servicio",
+    "Una publicación agrega una nueva carga de trabajo web y un vault de backup de producción. Configura controles que reduzcan la exposición y protejan los datos de recuperación, y luego verifica la política de red efectiva.",
+    [
+      [
+        "sc500-q-0044",
+        "Nivel del registro",
+        "Basic",
+        "Premium",
+        "Standard",
+        "Elige un nivel compatible con private link y claves administradas por el cliente.",
+        "ACR Premium admite Private Link y claves administradas por el cliente."
+      ],
+      [
+        "sc500-q-0012",
+        "Control de eliminación de backups",
+        "Sin bloqueo de vault",
+        "Bloqueo CanNotDelete",
+        "Bloqueo ReadOnly que impide actualizaciones de política",
+        "Impide la eliminación y permite las actualizaciones operativas habituales.",
+        "CanNotDelete bloquea la eliminación y permite escrituras operativas."
+      ],
+      [
+        "sc500-q-0027",
+        "Diagnóstico de tráfico",
+        "Comprobar solo la regla de subred",
+        "Ejecutar IP flow verify para la NIC de la VM y la quíntupla",
+        "Abrir temporalmente el acceso entrante",
+        "Identifica la regla ganadora para el paquete específico.",
+        "IP flow verify informa la regla Allow o Deny coincidente."
+      ],
+      [
+        "sc500-q-0013",
+        "Revisión del despliegue",
+        "Analizar las plantillas después del despliegue",
+        "Analizar IaC en la pull request con DevOps Security",
+        "Depender de una revisión manual después de la publicación",
+        "Detecta plantillas inseguras antes del despliegue.",
+        "DevOps Security puede analizar IaC en el pipeline antes del despliegue."
+      ]
+    ]
+  ]
+]

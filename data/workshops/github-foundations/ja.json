@@ -1,0 +1,137 @@
+[
+  [
+    "変更内容とリリースを特定する",
+    "設定を編集した後に reminder の障害が始まりました。サービス所有者は、原因となった変更を特定し、どのリリースが本番環境に届いたか確認する必要があります。",
+    [
+      [
+        "ghf-q-0003",
+        "インシデントの証拠",
+        "両方の事実を証明するため repository の履歴だけを使う",
+        "repository の履歴と deployment records を照合する",
+        "最新の commit をデプロイ済みの証拠とする",
+        "何が変更されたかと、何がデプロイされたかを分けて確認します。",
+        "repository の履歴からソースの変更を特定でき、deployment records からリリース済みの内容を確認できます。"
+      ]
+    ]
+  ],
+  [
+    "記録済みの修正を共有する",
+    "エンジニアがローカルで commit を作成しましたが、reviewer はホスト上の project で提案された変更を確認できません。記録された作業をレビューできるようにしてください。",
+    [
+      [
+        "ghf-q-0004",
+        "remote の更新",
+        "共有せずにもう一度 commit する",
+        "commit を remote repository に push する",
+        "ローカル branch を作り、そこで止める",
+        "保存済みの commit をホスト上の remote に送ります。",
+        "push はローカルの commit を remote repository に転送します。"
+      ]
+    ]
+  ],
+  [
+    "デプロイ変更のレビューを割り当てる",
+    "pull request で `/deploy/` 以下のファイルが変更されました。project の紹介文は変更せず、platform team にレビューを依頼する必要があります。",
+    [
+      [
+        "ghf-q-0023",
+        "path の所有者",
+        "platform team を README に追加する",
+        "CODEOWNERS で /deploy/ を platform team に割り当てる",
+        "team を LICENSE に記載する",
+        "path と reviewer の対応を定義するファイルを選びます。",
+        "CODEOWNERS で一致する path の owner にレビューを依頼できます。"
+      ]
+    ]
+  ],
+  [
+    "管理された修正を準備する",
+    "maintainer が小さな deployment script の修正を行いますが、default branch に入れる準備はできていません。チームでは、統合前にレビューとチェックの合格を求めています。",
+    [
+      [
+        "ghf-q-0013",
+        "作業の分離",
+        "default branch を直接編集する",
+        "提案する作業用の branch を作る",
+        "新しい organization を作る",
+        "提案中の変更を別の開発ラインに置きます。",
+        "branch は提案する作業を分けて進める場所になります。"
+      ],
+      [
+        "ghf-q-0015",
+        "マージのゲート",
+        "必須チェックが失敗していてもマージする",
+        "承認とチェックの合格を必須にする",
+        "設定済みの要件をすべて削除する",
+        "統合する前に repository で設定された要件を満たします。",
+        "ルールで承認とチェックを必須にできます。設定済みの要件をすべて満たす必要があります。"
+      ]
+    ]
+  ],
+  [
+    "再利用できる service repository を作る",
+    "6つのチームが、それぞれ独立した service に同じ starter files を必要としています。後から各 repository の履歴が結び付かないように、共通の scaffold から新しい repository を作成してください。",
+    [
+      [
+        "ghf-q-0025",
+        "starter files",
+        "各 service の scaffold を fork する",
+        "template repository から各 service を作成する",
+        "1つの共有 repository に branch を作る",
+        "starter structure を独立した project にコピーする仕組みを選びます。",
+        "template repository から作成した repository には starter files が含まれ、履歴は元の repository と別になります。"
+      ],
+      [
+        "ghf-q-0108",
+        "scaffold の継続的な更新",
+        "作成した repository に template の履歴が自動でマージされると考える",
+        "作成した各 repository を独立したものとして扱う",
+        "今後の template の変更を同期するため branch を使う",
+        "後から scaffold の更新がどう届くか、チームの期待を定めます。",
+        "template から作成した repository に、template の履歴変更が継続してマージされることはありません。"
+      ]
+    ]
+  ],
+  [
+    "報告を整理して修正を提案する",
+    "利用者から public project の再現可能な不具合が報告されました。コードの write access を付与せずに報告を整理し、upstream のレビューに向けて対象を絞った修正を準備してください。",
+    [
+      [
+        "ghf-q-0088",
+        "issue access",
+        "issue の整理にコードの write access を付与する",
+        "issue と pull request の管理に Triage access を使う",
+        "すべての editor に repository を公開する",
+        "対応者に必要な issue 管理機能を与えます。",
+        "Triage ではコードの write access を与えずに issue と pull request を管理できます。"
+      ],
+      [
+        "ghf-q-0096",
+        "contribution の手順",
+        "upstream の default branch に直接 push する",
+        "ガイドラインを確認し、fork で対象を絞った変更を作成して検証する",
+        "変更を作る前に pull request を開く",
+        "project の contribution 手順に従い、分離した作業場所で進めます。",
+        "fork で対象を絞った変更を検証すれば、pull request で upstream に提案できます。"
+      ],
+      [
+        "ghf-q-0018",
+        "issue への引き継ぎ",
+        "関連する報告にリンクせず pull request を提出する",
+        "pull request を要約し、関連する issue にリンクする",
+        "修正を記録せず issue を閉じる",
+        "実装の提案を、対応する報告に結び付けます。",
+        "明確な要約と issue へのリンクがあると、関係者が引き継ぎ内容を確認しやすくなります。"
+      ],
+      [
+        "ghf-q-0006",
+        "レビューの状態",
+        "提案を開いた時点でデプロイ済みと扱う",
+        "設定済みのチェックとチームの判断を待つ",
+        "pull request を開けばデプロイが実行されると考える",
+        "提案、検証、デプロイを別々の project 判断として扱います。",
+        "pull request は変更を提案して話し合う場です。チェックとデプロイは設定やチームの判断に応じて実行されます。"
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "Role assignment failure",
+    "A deployment operator can update resources but cannot grant a teammate the required access. Set a role that permits the needed administration while preserving the boundary in the ticket.",
+    [
+      [
+        "az104-q-0005",
+        "Operator role",
+        "Contributor",
+        "User Access Administrator",
+        "Reader",
+        "Check whether the task includes creating role assignments.",
+        "Contributor manages resources but cannot assign roles."
+      ]
+    ]
+  ],
+  [
+    "Unexpected resource deletion",
+    "A production resource group lost a protected resource during routine cleanup. Prevent deletion while allowing normal reads and updates.",
+    [
+      [
+        "az104-q-0009",
+        "Resource lock",
+        "No lock",
+        "CanNotDelete",
+        "ReadOnly",
+        "Choose a lock that blocks removal but permits changes.",
+        "CanNotDelete blocks deletion while allowing reads and modifications."
+      ]
+    ]
+  ],
+  [
+    "Missing cost labels",
+    "New resources arrive without the finance tag, so reports miss their cost center. Apply the required value to future resources in the governed scope.",
+    [
+      [
+        "az104-q-0010",
+        "CostCenter tag enforcement",
+        "No policy",
+        "Modify policy to inherit tag",
+        "Audit only",
+        "Select an enforcement action that supplies the missing tag.",
+        "Azure Policy can use Modify to inherit a tag for resources."
+      ]
+    ]
+  ],
+  [
+    "Controlled blob access",
+    "A partner needs temporary read access to one blob. Configure a limited grant and make later revocation manageable.",
+    [
+      [
+        "az104-q-0013",
+        "Partner access method",
+        "Account key",
+        "Read-only SAS for the blob",
+        "Storage account owner",
+        "Limit the grant to the required resource and permission.",
+        "A SAS grants limited permissions on specific resources for a defined time."
+      ],
+      [
+        "az104-q-0014",
+        "SAS revocation control",
+        "SAS signed only by account key",
+        "Service SAS tied to stored access policy",
+        "Public container access",
+        "Pick the option that lets an administrator revoke the grant through policy.",
+        "Changing or deleting the stored access policy can revoke its service SAS."
+      ]
+    ]
+  ],
+  [
+    "Regional storage recovery",
+    "A storage account must retain readable data after a regional outage. Set replication for secondary reads and keep prior blob content recoverable after overwrites.",
+    [
+      [
+        "az104-q-0017",
+        "Storage redundancy",
+        "LRS",
+        "RA-GRS",
+        "ZRS",
+        "Choose redundancy that includes a readable secondary region.",
+        "Read-access geo-redundant options replicate to a paired region and allow secondary reads."
+      ],
+      [
+        "az104-q-0023",
+        "Blob overwrite recovery",
+        "Versioning disabled",
+        "Blob versioning enabled",
+        "Archive tier only",
+        "Enable the feature that preserves earlier content when a blob is overwritten.",
+        "Blob versioning keeps previous versions automatically after overwrites."
+      ]
+    ]
+  ],
+  [
+    "Retention and deployment handoff",
+    "A team is standardizing storage retention and repeatable infrastructure deployment. Move old blobs by age, and ensure the deployment template supplies environment-specific values without removing unrelated resources.",
+    [
+      [
+        "az104-q-0022",
+        "Blob lifecycle rule",
+        "Move all blobs immediately",
+        "Move tiers and delete by age",
+        "Delete on upload",
+        "Use age-based lifecycle actions for retention.",
+        "Lifecycle rules move blobs between tiers and delete them based on age."
+      ],
+      [
+        "az104-q-0025",
+        "Template deployment mode",
+        "Complete",
+        "Incremental",
+        "Validation only",
+        "Avoid deleting resources omitted from the template.",
+        "Incremental mode applies the template without deleting unrelated group resources."
+      ],
+      [
+        "az104-q-0027",
+        "Deployment parameters",
+        "Hard-code every environment value",
+        "Parameters supplied at deployment",
+        "Use resource names as values",
+        "Keep values that change between environments outside the template body.",
+        "Parameters supply values that change per deployment."
+      ],
+      [
+        "az104-q-0028",
+        "Availability placement",
+        "All instances in one zone",
+        "Spread instances across availability zones",
+        "Place instances in separate regions",
+        "Choose separate datacenters within the same region for zone failure resilience.",
+        "Availability zones are physically separate datacenters within a region."
+      ]
+    ]
+  ]
+]

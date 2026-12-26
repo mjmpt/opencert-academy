@@ -1,0 +1,137 @@
+[
+  [
+    "Profile key missing",
+    "A support form stores a user field whose label contains a space. Restore the read path so the exported profile shows the saved value.",
+    [
+      [
+        "jsa-q-0002",
+        "Profile field read",
+        "profile.full name",
+        "profile[\"full name\"]",
+        "profile.name",
+        "Use the exact string key with bracket access when the key is not an identifier.",
+        "Bracket access reads the property stored under that exact string key."
+      ]
+    ]
+  ],
+  [
+    "Draft edits leak into saved copy",
+    "A ticket editor changes a nested tag in a draft and unexpectedly alters the saved version. Make the saved snapshot independent before the next edit.",
+    [
+      [
+        "jsa-q-0008",
+        "Snapshot copy method",
+        "Object.assign({}, draft)",
+        "structuredClone(draft)",
+        "JSON.stringify(draft)",
+        "A shallow copy still shares nested objects. Choose a copy that recursively duplicates supported nested data.",
+        "structuredClone copies nested objects and arrays recursively, so the copy is independent."
+      ]
+    ]
+  ],
+  [
+    "Fetch error page treated as data",
+    "A status page renders a response body after the service returns HTTP 404. Keep normal data handling for success and surface an error for unsuccessful HTTP status.",
+    [
+      [
+        "jsa-q-0059",
+        "HTTP response check",
+        "Assume fetch rejects on 404",
+        "Check response.ok before using the body",
+        "Retry every response body as success",
+        "Network errors reject, but an HTTP error status still resolves the fetch promise.",
+        "Fetch resolves for HTTP error statuses, so the caller must check the response status."
+      ]
+    ]
+  ],
+  [
+    "Ticket class behavior",
+    "A ticket record needs a default status and a shared count across all ticket instances. Set instance initialization and class-wide tracking separately.",
+    [
+      [
+        "jsa-q-0018",
+        "Initial ticket status",
+        "status is assigned only in the first caller",
+        "public status = \"open\"",
+        "static status = \"open\"",
+        "Give each new instance its default with a public field declaration.",
+        "A public field declaration initializes the field for each new instance."
+      ],
+      [
+        "jsa-q-0019",
+        "Shared ticket count",
+        "count on each instance",
+        "static count on the class",
+        "count inherited from a prototype object",
+        "Keep a shared value on the class and access it through the class name.",
+        "Static members belong to the class and are called through the class name."
+      ]
+    ]
+  ],
+  [
+    "Safe record update",
+    "Copy a staff profile and change its top-level region field. Leave the nested address object untouched and reject malformed JSON settings.",
+    [
+      [
+        "jsa-q-0007",
+        "Profile copy strategy",
+        "Shallow copy then edit nested address",
+        "Use shallow copy and leave nested address untouched",
+        "Assign the original profile reference",
+        "A shallow copy shares nested references, so decide whether to edit or isolate the nested value.",
+        "A shallow copy copies references one level down, so both objects point at the same nested address."
+      ],
+      [
+        "jsa-q-0035",
+        "Settings parse behavior",
+        "Accept trailing commas silently",
+        "Use JSON.parse and handle its error",
+        "Strip all punctuation before loading",
+        "Parse the settings as JSON and handle the parser error when the text is malformed.",
+        "JSON.parse validates the text and throws on malformed input."
+      ]
+    ]
+  ],
+  [
+    "Reliable ticket notification flow",
+    "A ticket page needs an async status refresh, a callback that retains its receiver, a concise loading cleanup, and a local helper for unique ticket IDs. Configure the flow so errors remain visible and shared built-ins stay untouched.",
+    [
+      [
+        "jsa-q-0057",
+        "Refresh state tracking",
+        "Track only success or failure",
+        "Track pending, fulfilled, or rejected",
+        "Mark every returned value fulfilled",
+        "Represent the async operation as pending until it fulfills or rejects.",
+        "Those are the three promise states in the specification language used by MDN."
+      ],
+      [
+        "jsa-q-0051",
+        "Notification callback binding",
+        "Pass detached method directly",
+        "Pass method.bind(ticketPanel)",
+        "Copy method to a global variable",
+        "Bind the receiver before passing the method as a callback.",
+        "bind returns a function whose this is fixed to the given object."
+      ],
+      [
+        "jsa-q-0058",
+        "Spinner cleanup",
+        "Hide spinner only in the success branch",
+        "Use finally for cleanup",
+        "Hide spinner before awaiting the request",
+        "Place cleanup in a final step that runs after fulfillment or rejection.",
+        "finally runs after fulfillment or rejection and is used for cleanup."
+      ],
+      [
+        "jsa-q-0042",
+        "Unique ID helper placement",
+        "Add helper to Array.prototype",
+        "Use a local helper function",
+        "Replace the built-in Set behavior",
+        "Keep the helper local to avoid changing arrays across the page or its libraries.",
+        "Composition and helper functions keep the extension local to the project."
+      ]
+    ]
+  ]
+]

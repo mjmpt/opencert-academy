@@ -1,0 +1,137 @@
+[
+  [
+    "Repository access after sign-in",
+    "A developer signs in through the identity provider but cannot open the release repository. Restore the access path and confirm the member's effective role.",
+    [
+      [
+        "ghadmin-q-0003",
+        "Access review",
+        "Authentication only",
+        "Check organization membership and repository role",
+        "Reset the identity provider password",
+        "Start with what the successful sign-in proves.",
+        "Sign-in confirms identity, while membership and repository permissions authorize access."
+      ]
+    ]
+  ],
+  [
+    "Authorize the command line",
+    "A maintainer can browse a private repository but an HTTPS Git request with a fine-grained token is denied. Keep the existing read-only role and make the credential usable.",
+    [
+      [
+        "ghadmin-q-0013",
+        "Token SSO state",
+        "Not authorized for organization SSO",
+        "Authorize token for organization SSO",
+        "Grant repository administrator role",
+        "The browser and Git credential use separate authorization paths.",
+        "SAML organizations may require explicit SSO authorization for Git and API credentials."
+      ]
+    ]
+  ],
+  [
+    "Preview a branch rule",
+    "A repository owner wants to see which current changes a proposed branch rule would block. Collect findings before the rule begins enforcing.",
+    [
+      [
+        "ghadmin-q-0025",
+        "Ruleset mode",
+        "Disabled",
+        "Evaluate",
+        "Active",
+        "Choose a mode that observes behavior without stopping it.",
+        "Evaluate reports would-be violations in Rule Insights without enforcing the rule."
+      ]
+    ]
+  ],
+  [
+    "Set up a safer release path",
+    "The team is standardizing pull request checks for a sensitive repository. Make review and test evidence required before merge, and fix the workflow reference policy.",
+    [
+      [
+        "ghadmin-q-0034",
+        "Contributor workflow",
+        "Commit directly to the default branch",
+        "Work on a branch and open a pull request",
+        "Push each change to the default branch and review afterward",
+        "Keep proposed work isolated until review.",
+        "A branch protects the default branch while the pull request provides a review point."
+      ],
+      [
+        "ghadmin-q-0035",
+        "Merge readiness",
+        "Approval received, tests still running",
+        "Required approval and checks passed",
+        "Checks passed but required review is missing",
+        "Treat every required gate as a separate condition.",
+        "The change is ready only when required review and successful checks are both present."
+      ]
+    ]
+  ],
+  [
+    "Narrow access and pin automation",
+    "An organization is reviewing repository duties and approved release automation. Give the issue coordinator only the needed role, then make the workflow reference reproducible.",
+    [
+      [
+        "ghadmin-q-0016",
+        "Issue coordinator role",
+        "Write",
+        "Triage",
+        "Admin",
+        "The coordinator needs issue work without code changes.",
+        "Triage supports issue and pull request management without granting code push access."
+      ],
+      [
+        "ghadmin-q-0038",
+        "Third-party action reference",
+        "main",
+        "Full-length commit SHA",
+        "Latest release tag",
+        "Use the immutable identifier for the reviewed revision.",
+        "A full-length commit SHA pins the action to the exact reviewed code version."
+      ]
+    ]
+  ],
+  [
+    "Prepare an enterprise access review",
+    "Before a policy review, the enterprise team must establish who has access, preserve a hidden response roster, and decide whether a security setting can be enabled by the right role. Record current state before changing policy.",
+    [
+      [
+        "ghadmin-q-0022",
+        "Current repository access evidence",
+        "Enterprise audit log search",
+        "Repository access view",
+        "Git event export",
+        "Use the view that describes access now.",
+        "The repository access view shows current people, teams, and roles."
+      ],
+      [
+        "ghadmin-q-0019",
+        "Incident response team structure",
+        "Nested under the broad platform team",
+        "Independent secret team",
+        "Nested under the analytics team",
+        "Consider inherited permissions and visibility together.",
+        "A secret team cannot be nested, and keeping it independent avoids parent permission inheritance."
+      ],
+      [
+        "ghadmin-q-0051",
+        "Security feature enablement",
+        "Repository administrator only",
+        "Organization owner or security manager",
+        "Any repository collaborator",
+        "Check which role retains authority under the policy.",
+        "The documented policy can restrict repository administrators while organization owners and security managers retain enablement authority."
+      ],
+      [
+        "ghadmin-q-0050",
+        "Enterprise policy rollout",
+        "Enable immediately without reviewing organization settings",
+        "Review current organization configurations first",
+        "Ask each repository admin to opt in",
+        "Find the affected settings before enforcing a central rule.",
+        "Reviewing existing configurations helps identify the impact of enterprise policy enforcement."
+      ]
+    ]
+  ]
+]

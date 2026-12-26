@@ -1,0 +1,137 @@
+[
+  [
+    "Risolvi un nome privato",
+    "La migrazione del database è completata, ma la VM dell’applicazione non ottiene ancora un indirizzo privato per il nome del database. Ripristina la risoluzione privata e verifica che la VM possa eseguire query.",
+    [
+      [
+        "az700-q-0005",
+        "Collegamento della zona DNS privata",
+        "Nessun collegamento ad app-vnet",
+        "Collega app-vnet e mantieni il record A del database",
+        "Collega solo la VNet di test non pertinente",
+        "Verifica quali VNet possono usare la zona.",
+        "Una VNet collegata può risolvere i record della zona privata, se il record esiste."
+      ]
+    ]
+  ],
+  [
+    "Ripristina la route di ispezione",
+    "Dopo la ricostruzione di una subnet, il traffico in uscita evita l’appliance di ispezione. Ripristina la route predefinita prevista e verifica le route effettive della VM.",
+    [
+      [
+        "az700-q-0010",
+        "Associazione della route table",
+        "Non associata alla subnet del workload",
+        "Associa alla subnet del workload",
+        "Associa alla subnet del database",
+        "Una route table non ha effetto su una subnet finché non viene associata.",
+        "L’associazione applica la UDR alla subnet del workload e le route effettive ne confermano il risultato."
+      ]
+    ]
+  ],
+  [
+    "Correggi il probe del backend",
+    "Dopo il rilascio di un servizio, tutti i backend API risultano non integri. Il servizio è in ascolto su HTTPS 8443 e segnala la disponibilità in `/ready`. Configura il probe in base al servizio.",
+    [
+      [
+        "az700-q-0038",
+        "Protocollo, porta e percorso del probe",
+        "HTTP, 80, /",
+        "HTTPS, 8443, /ready",
+        "HTTPS, 443, /health",
+        "Usa il listener del backend e il relativo endpoint effettivo di disponibilità.",
+        "Un probe sulla porta HTTPS e sul percorso di disponibilità corretti può segnalare con precisione lo stato del backend."
+      ]
+    ]
+  ],
+  [
+    "Prepara una migrazione web sicura",
+    "Sposta gradualmente su Azure il traffico del negozio online, mantenendo disponibile l’endpoint legacy per il rollback. Configura l’instradamento DNS e il controllo dello stato per un rilascio graduale.",
+    [
+      [
+        "az700-q-0034",
+        "Metodo di routing di Traffic Manager",
+        "Priorità",
+        "Ponderato",
+        "Prestazioni",
+        "Scegli il metodo che assegna quote controllate a entrambi gli endpoint integri.",
+        "Il routing ponderato consente di spostare gradualmente le risposte DNS tra gli endpoint disponibili."
+      ],
+      [
+        "az700-q-0036",
+        "Monitoraggio dell’endpoint primario",
+        "Nessun monitoraggio configurato",
+        "Abilita il monitoraggio dell’endpoint",
+        "Disabilita il monitoraggio e riduci il TTL",
+        "Il servizio deve rilevare lo stato di salute prima di smettere di restituire un endpoint primario non funzionante.",
+        "Il monitoraggio rileva i guasti degli endpoint, mentre la cache DNS può comunque ritardare gli aggiornamenti sui client."
+      ]
+    ]
+  ],
+  [
+    "Pubblica un servizio privato per un partner",
+    "Un team di piattaforma espone un servizio interno a una VNet partner senza peering. Il provider deve approvare la connessione e il partner deve raggiungere il servizio privatamente.",
+    [
+      [
+        "az700-q-0045",
+        "Frontend del provider",
+        "Load Balancer pubblico",
+        "Standard Load Balancer",
+        "Basic Load Balancer",
+        "Verifica quale tipo di frontend supporta un servizio Private Link.",
+        "Un servizio Private Link espone un servizio del provider dietro uno Standard Load Balancer."
+      ],
+      [
+        "az700-q-0046",
+        "Stato della connessione del consumer",
+        "In attesa di approvazione",
+        "Approvata",
+        "Rifiutata",
+        "Una connessione creata non è utilizzabile finché attende l’intervento del provider.",
+        "L’approvazione del provider attiva una connessione che richiede approvazione manuale."
+      ]
+    ]
+  ],
+  [
+    "Proteggi il percorso del servizio",
+    "Un’applicazione pubblica usa Front Door e un gateway regionale per due origini. Mantieni reattivi i file statici, proteggi i dati degli account e impedisci l’accesso diretto che aggira il punto di ingresso previsto.",
+    [
+      [
+        "az700-q-0043",
+        "Memorizzazione nella cache delle API autenticate",
+        "Memorizza nella cache le risposte delle API degli account",
+        "Disabilita la cache per la route API autenticata",
+        "Memorizza nella cache le risposte API per 24 ore",
+        "Non condividere risposte che dipendono da un utente autenticato.",
+        "Separa le route statiche e dinamiche ed evita la cache degli endpoint API autenticati."
+      ],
+      [
+        "az700-q-0059",
+        "Accesso pubblico all’origine",
+        "Il listener pubblico diretto resta aperto",
+        "Limita l’accesso all’origine al percorso Front Door previsto",
+        "Aggiungi un secondo listener pubblico",
+        "Verifica se i client possono aggirare il percorso edge previsto.",
+        "Limitare l’accesso diretto all’origine impedisce di aggirare il percorso di applicazione previsto."
+      ],
+      [
+        "az700-q-0058",
+        "Modalità di valutazione WAF",
+        "Prevenzione durante la configurazione iniziale",
+        "Rilevamento durante la valutazione",
+        "Disabilitata durante la valutazione",
+        "Inizia osservando le corrispondenze, lasciando passare le richieste legittime.",
+        "La modalità di rilevamento registra le richieste corrispondenti e le lascia proseguire."
+      ],
+      [
+        "az700-q-0041",
+        "Pattern delle route Front Door",
+        "Solo /api/*",
+        "/catalog/* verso storage e /api/* verso l’app",
+        "/* verso l’origine storage",
+        "Associa ogni famiglia di percorsi al gruppo di origini previsto.",
+        "I pattern dei percorsi permettono a una route di inviare le richieste del catalogo e delle API a origini separate."
+      ]
+    ]
+  ]
+]

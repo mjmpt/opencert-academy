@@ -1,0 +1,137 @@
+[
+  [
+    "Correção do acesso da instância",
+    "Um serviço em uma instância EC2 privada precisa ler somente o bucket S3 da equipe. Remova as credenciais armazenadas e confirme que o aplicativo consegue ler os objetos.",
+    [
+      [
+        "saa-q-0001",
+        "Origem das credenciais da instância",
+        "Chave de acesso estática na configuração",
+        "Função da instância com política restrita ao bucket",
+        "Chaves de administrador da conta",
+        "Verifique como a instância pode obter credenciais temporárias.",
+        "A função da instância fornece credenciais temporárias rotativas sem armazenar chaves no host."
+      ]
+    ]
+  ],
+  [
+    "Entrada na camada web",
+    "Uma revisão de mudança constatou que as instâncias web aceitam tráfego direto da internet. Mantenha o aplicativo acessível somente pelo load balancer.",
+    [
+      [
+        "saa-q-0005",
+        "Origem de entrada da instância",
+        "0.0.0.0/0 na porta do aplicativo",
+        "Security group do load balancer na porta do aplicativo",
+        "CIDR da VPC na porta do aplicativo",
+        "Use uma identidade para a origem de tráfego aprovada que continue válida quando os endereços mudarem.",
+        "Uma referência ao security group limita o tráfego de entrada da instância ao grupo do load balancer."
+      ]
+    ]
+  ],
+  [
+    "Correção da retenção de logs",
+    "Um bucket de registros precisa impedir alterações e exclusões por sete anos, inclusive por administradores. Corrija o controle de retenção antes do upload.",
+    [
+      [
+        "saa-q-0011",
+        "Modo de retenção de objetos",
+        "Modo Governance por um ano",
+        "Modo Compliance por sete anos",
+        "Sem retenção, com versionamento",
+        "Escolha o modo que não pode ser contornado durante o período de retenção.",
+        "O modo Compliance do Object Lock impede a substituição e a exclusão até o fim da retenção."
+      ]
+    ]
+  ],
+  [
+    "Mudança no aplicativo web privado",
+    "Uma camada web privada precisa de credenciais de banco de dados protegidas e filtragem de requisições no ponto de entrada público. Aplique os dois controles.",
+    [
+      [
+        "saa-q-0007",
+        "Armazenamento de credenciais do banco de dados",
+        "Senha no código-fonte",
+        "Secrets Manager com rotação automática",
+        "Valor em texto simples no Parameter Store",
+        "Use um serviço que possa rotacionar a credencial do banco e permita que o aplicativo a obtenha por meio de uma função.",
+        "O Secrets Manager oferece rotação gerenciada de credenciais e recuperação baseada em IAM."
+      ],
+      [
+        "saa-q-0006",
+        "Proteção de requisições HTTP",
+        "Regra de security group para padrões SQL",
+        "Regras gerenciadas do AWS WAF contra SQL injection",
+        "Regra de permissão de Network ACL para tráfego web",
+        "Filtre o conteúdo das requisições HTTP na borda do aplicativo.",
+        "O WAF inspeciona requisições HTTP e regras gerenciadas podem bloquear tentativas de SQL injection."
+      ]
+    ]
+  ],
+  [
+    "Atualização da recuperação regional",
+    "Um serviço de produção precisa se recuperar em outra Region em dezenas de minutos. Mantenha uma cópia funcional menor pronta e direcione o tráfego somente após a falha de integridade da primária.",
+    [
+      [
+        "saa-q-0019",
+        "Capacidade de recuperação",
+        "Somente backup, com restauração após a interrupção",
+        "Warm standby reduzido em outra Region",
+        "Capacidade duplicada completa sempre em execução",
+        "Associe o objetivo de recuperação a um ambiente reduzido, mas em execução.",
+        "O warm standby reduz o tempo de recuperação ao manter uma cópia funcional pronta para expansão."
+      ],
+      [
+        "saa-q-0020",
+        "Política de failover do DNS",
+        "Roteamento ponderado para as duas Regions",
+        "Roteamento de failover com verificação de integridade da primária",
+        "Roteamento simples somente para a standby",
+        "Envie o tráfego normal para a primária íntegra e use a secundária quando as verificações de integridade falharem.",
+        "O roteamento de failover direciona os usuários à secundária quando a verificação de integridade da primária falha."
+      ]
+    ]
+  ],
+  [
+    "Resiliência da plataforma de pedidos",
+    "Um serviço de pedidos precisa absorver atrasos de pagamento, manter o processamento downstream independente e manter o banco de dados disponível durante a falha de uma Availability Zone. Configure o fluxo e o banco de dados.",
+    [
+      [
+        "saa-q-0014",
+        "Encaminhamento do pedido",
+        "Somente chamada síncrona direta",
+        "Fila entre o produtor de pedidos e o worker de pagamento",
+        "Descartar a solicitação quando o worker estiver ocupado",
+        "Armazene o trabalho em buffer para que um consumidor lento não cause perda dos pedidos recebidos.",
+        "Uma fila mantém mensagens até que os workers possam processá-las."
+      ],
+      [
+        "saa-q-0015",
+        "Distribuição de eventos de pedidos",
+        "Um endpoint de consumidor compartilhado",
+        "Fan-out de SNS para filas SQS separadas",
+        "Uma única fila consumida por um serviço",
+        "Forneça a cada serviço downstream sua própria assinatura e buffer.",
+        "O fan-out de SNS com filas SQS permite que os serviços processem suas cópias de eventos de forma independente."
+      ],
+      [
+        "saa-q-0018",
+        "Disponibilidade do banco de dados",
+        "Instância RDS em uma única AZ",
+        "Implantação RDS Multi-AZ",
+        "Read replica na mesma AZ",
+        "Selecione a implantação com uma standby e failover automático entre AZs.",
+        "O Multi-AZ mantém uma standby em outra AZ e oferece suporte a failover automático."
+      ],
+      [
+        "saa-q-0045",
+        "Rota privada para S3",
+        "Tráfego S3 por um NAT gateway",
+        "Gateway endpoint para S3",
+        "Rota pública por um internet gateway",
+        "Mantenha o tráfego S3 da subnet privada na rede AWS e fora do processamento do NAT.",
+        "Um gateway endpoint encaminha o tráfego S3 sem cobranças de processamento do NAT gateway."
+      ]
+    ]
+  ]
+]

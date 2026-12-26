@@ -1,0 +1,137 @@
+[
+  [
+    "Fix the branch gateway",
+    "A branch can reach local printers but not headquarters. Restore the simplest approved route and verify the link path.",
+    [
+      [
+        "netp-q-0105",
+        "Branch default gateway",
+        "Unset",
+        "Configured router address on branch subnet",
+        "Public DNS server address",
+        "Local reachability suggests checking the path out of the subnet.",
+        "A correct gateway lets traffic leave the local subnet."
+      ]
+    ]
+  ],
+  [
+    "Repair the new VLAN lease",
+    "Clients in a new VLAN self-assign addresses although the DHCP scope exists. Restore address delivery across the routed boundary.",
+    [
+      [
+        "netp-q-0072",
+        "VLAN DHCP forwarding",
+        "No relay configured",
+        "Relay forwards requests to DHCP server",
+        "DHCP server moved into the guest VLAN",
+        "DHCP broadcasts do not cross routers without a relay.",
+        "A relay forwards the request to the server across the routed boundary."
+      ]
+    ]
+  ],
+  [
+    "Restore name based access",
+    "Users reach the application by IP but not by its service name. Restore name resolution and verify the server clock source.",
+    [
+      [
+        "netp-q-0103",
+        "Client DNS server",
+        "Unreachable address",
+        "Reachable company DNS resolver",
+        "Default gateway address",
+        "IP access works, so focus on name resolution.",
+        "Working IP connectivity with failed names points to DNS."
+      ]
+    ]
+  ],
+  [
+    "Change the core route safely",
+    "A route needs correction during business hours. Preserve approval and recovery steps, then make the network map usable for reviewers.",
+    [
+      [
+        "netp-q-0059",
+        "Core route change process",
+        "Edit live without review",
+        "Approve, schedule, test, and prepare rollback",
+        "Ask a peer to watch after the edit",
+        "Plan and approve the change before touching production.",
+        "Change management includes a window and rollback plan."
+      ],
+      [
+        "netp-q-0060",
+        "Network change record",
+        "Physical rack layout only",
+        "Logical diagram with VLANs, subnets, and routes",
+        "List of staff contact numbers",
+        "Show the paths affected by the route change.",
+        "Logical diagrams show routing and traffic flows."
+      ]
+    ]
+  ],
+  [
+    "Secure branch administration",
+    "The network team needs controlled router administration and resilient console access during a production outage.",
+    [
+      [
+        "netp-q-0082",
+        "Router command authorization",
+        "Shared local admin with no records",
+        "TACACS+ per-command authorization and accounting",
+        "Guest Wi-Fi portal login",
+        "Use a control that can authorize and record individual commands.",
+        "TACACS+ supports per-command authorization and accounting."
+      ],
+      [
+        "netp-q-0078",
+        "Console access path",
+        "Production VLAN only",
+        "Separate out-of-band management path",
+        "Public internet port forwarding",
+        "Keep an independent route available during production network failure.",
+        "Out-of-band management survives production outages."
+      ]
+    ]
+  ],
+  [
+    "Prepare the branch recovery window",
+    "Isolate guests at a branch after an outage. The business accepts at most one hour of lost orders. Test restoring services and confirm recovery before closing the ticket.",
+    [
+      [
+        "netp-q-0084",
+        "Guest network placement",
+        "Same VLAN as finance",
+        "Separate guest VLAN with firewall rules",
+        "Server VLAN with no rules",
+        "Contain guest devices from business systems.",
+        "Segmentation limits reach and contains compromise."
+      ],
+      [
+        "netp-q-0068",
+        "Order data replication interval (RPO ≤ 1 h)",
+        "Every 4 hours",
+        "Every 1 hour",
+        "Once each day",
+        "Match replication frequency to the accepted data loss window.",
+        "The RPO is the maximum acceptable data loss measured in time."
+      ],
+      [
+        "netp-q-0071",
+        "Recovery exercise type",
+        "Run a live failover against production",
+        "Tabletop walkthrough",
+        "Disable the branch router",
+        "Choose an exercise that does not change production systems.",
+        "A tabletop checks the plan without system impact."
+      ],
+      [
+        "netp-q-0098",
+        "Incident ticket closure",
+        "Close after applying a fix",
+        "Verify service, prevent recurrence, and document",
+        "Close when the change is scheduled",
+        "Confirm the result and record what happened.",
+        "Verification and documentation complete the troubleshooting process."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "Reconnect pricing traffic",
+    "Pricing Pods are Ready after a rollout. Their only application label is app.kubernetes.io/name=pricing. Correct the Service selector so it picks up these Pods.",
+    [
+      [
+        "cnpe-q-0001",
+        "Service selector",
+        "app=pricing-v1",
+        "app.kubernetes.io/name=pricing",
+        "app=pricing",
+        "Match the selector to the label now present on ready Pods.",
+        "Matching selectors let the Service populate endpoints for the ready Pods."
+      ]
+    ]
+  ],
+  [
+    "Preserve released test storage",
+    "A test claim is deleted during cleanup and its backing volume disappears. Set the reclaim behavior for future released volumes.",
+    [
+      [
+        "cnpe-q-0002",
+        "StorageClass reclaim policy",
+        "Delete",
+        "Retain",
+        "Recycle",
+        "Choose the behavior that leaves released storage for administrator review.",
+        "Retain leaves backing storage for manual handling after claim release."
+      ]
+    ]
+  ],
+  [
+    "Hold unhealthy API traffic",
+    "The catalog process is running, but its readiness check fails while inventory is unavailable. Set the immediate traffic behavior while responders investigate.",
+    [
+      [
+        "cnpe-q-0039",
+        "Readiness failure effect",
+        "Restart the container",
+        "Remove the Pod from ready service backends",
+        "Mark the Pod ready",
+        "Use readiness to control whether the Pod should receive traffic.",
+        "A failed readiness check reduces available backends without requiring a restart."
+      ]
+    ]
+  ],
+  [
+    "Promote one verified artifact",
+    "A candidate image has passed scanning, but the registry tag can move. The GitOps sync reports success while new Pods fail readiness. Preserve artifact identity and gate promotion on health.",
+    [
+      [
+        "cnpe-q-0013",
+        "Deployment image reference",
+        "payments:stable",
+        "Scanned image digest",
+        "payments:latest",
+        "Promote the exact content that passed scanning.",
+        "A digest identifies the image content that the pipeline scanned."
+      ],
+      [
+        "cnpe-q-0014",
+        "Promotion condition",
+        "Sync status only",
+        "Ready Pods and passing service check",
+        "Image pull completed",
+        "Check runtime health after resource reconciliation before promotion.",
+        "Synchronization alone does not establish that Pods or the service are healthy."
+      ]
+    ]
+  ],
+  [
+    "Constrain the platform request",
+    "Teams request cache tiers through Git, but unsupported values must be rejected and accepted requests need a controller to provision resources.",
+    [
+      [
+        "cnpe-q-0019",
+        "Cache tier schema",
+        "Free-form string",
+        "Enum of approved tier names",
+        "Unvalidated annotation",
+        "Constrain the field to the approved choices in the CRD schema.",
+        "An OpenAPI enum lets the API server reject unsupported values."
+      ],
+      [
+        "cnpe-q-0020",
+        "Provisioning behavior",
+        "CRD only",
+        "Controller watches and reconciles custom resources",
+        "Admission schema creates the database",
+        "Add the component that performs work for accepted custom resources.",
+        "A custom controller observes resources, performs work, and can update status."
+      ]
+    ]
+  ],
+  [
+    "Release a protected canary",
+    "A new billing version should receive staged traffic only after validation. Restrict its endpoint to the intended identity, and hold exposure if regional evidence is inconclusive.",
+    [
+      [
+        "cnpe-q-0017",
+        "Candidate traffic",
+        "Send all traffic to candidate",
+        "Send a subset and increase after evaluation",
+        "Switch traffic without observation",
+        "Expose a small share first and increase only after evaluation.",
+        "Canary delivery sends a subset to the new version and can increase exposure after evaluation."
+      ],
+      [
+        "cnpe-q-0041",
+        "Summary endpoint access",
+        "Any meshed workload",
+        "Reports service account on the summary route",
+        "Unauthenticated network source",
+        "Match the authenticated principal and intended HTTP operation.",
+        "AuthorizationPolicy can limit access using the mTLS principal and route."
+      ],
+      [
+        "cnpe-q-0018",
+        "Inconclusive regional analysis",
+        "Increase candidate exposure",
+        "Hold rollout and check sample size and telemetry",
+        "Treat missing result as zero errors",
+        "Do not promote on evidence that cannot establish candidate safety.",
+        "An inconclusive signal cannot establish safety, so holding allows evidence checks."
+      ],
+      [
+        "cnpe-q-0049",
+        "Replica policy enforcement",
+        "Policy definition only",
+        "Policy plus matching binding",
+        "Client side warning only",
+        "Attach the binding that scopes and activates validation for matching requests.",
+        "The binding connects the policy to requests and provides scope and actions."
+      ]
+    ]
+  ]
+]

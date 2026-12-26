@@ -1,0 +1,137 @@
+[
+  [
+    "Assessment evidence gap",
+    "A benchmark report marks a kubelet control as failed, but the scanner could not read the node configuration file. Confirm the control from the correct source before filing a finding.",
+    [
+      [
+        "cks-q-0005",
+        "Unreadable check disposition",
+        "Record as failed",
+        "Mark evidence unavailable and inspect the node setting",
+        "Mark as passed",
+        "A check without readable evidence cannot establish either compliance or failure.",
+        "The administrator must inspect the correct configuration source before assigning a disposition."
+      ]
+    ]
+  ],
+  [
+    "Stale Secret permission",
+    "A billing reader group can still read Secrets after a narrower ConfigMap grant was added. Remove the effective credential exposure and verify the resulting access.",
+    [
+      [
+        "cks-q-0018",
+        "Existing Secret grant",
+        "Leave the older grant in place",
+        "Remove or amend the older Secret permission",
+        "Add another ConfigMap RoleBinding",
+        "RBAC grants combine, so a new narrow grant does not cancel the old one.",
+        "Changing the older grant removes the additive Secret permission; verify effective access afterward."
+      ]
+    ]
+  ],
+  [
+    "Restricted admission rejection",
+    "A payments rollout is rejected because an init container allows privilege escalation. Restore compliance while preserving the approved init container behavior.",
+    [
+      [
+        "cks-q-0041",
+        "Init container privilege escalation",
+        "Allowed",
+        "Disallowed",
+        "Unspecified with container override",
+        "The Restricted policy checks init containers as well as regular containers.",
+        "Restricted requires privilege escalation to be disallowed for Linux init containers."
+      ]
+    ]
+  ],
+  [
+    "Namespace policy migration",
+    "A namespace still has workloads that violate Restricted policy. Give owners a remediation window, then prepare the namespace for enforcement after compatibility work is complete.",
+    [
+      [
+        "cks-q-0040",
+        "Initial policy action",
+        "Enforce",
+        "Warn",
+        "Privileged",
+        "Report violations while allowing the current release to proceed.",
+        "Warn reports violations and audit records them while allowing requests."
+      ],
+      [
+        "cks-q-0042",
+        "Approved workload user",
+        "No runAsNonRoot setting",
+        "Pod runAsNonRoot true",
+        "Run as root",
+        "Use the approved non-root identity already owning the mounted data.",
+        "A Pod-level runAsNonRoot true satisfies the policy when the approved image runs as a non-root UID."
+      ]
+    ]
+  ],
+  [
+    "Release artifact verification",
+    "A production image is signed, but its identity does not match the release system and the manifest still uses a movable tag. Stop the release until the verified artifact and deployed reference agree.",
+    [
+      [
+        "cks-q-0060",
+        "Expected signer identity",
+        "Accept any certificate identity",
+        "Require the release system identity and issuer",
+        "Skip identity checks when a signature exists",
+        "A signature alone does not establish that the expected release system signed it.",
+        "Constraining identity and issuer rejects signatures from an unfamiliar signer."
+      ],
+      [
+        "cks-q-0059",
+        "Pod image reference",
+        "Movable release tag",
+        "Verified image digest",
+        "Latest tag",
+        "Use the immutable content reference that the signature check covered.",
+        "A digest fixes the Pod reference to the exact image content that was verified."
+      ]
+    ]
+  ],
+  [
+    "Audit trail recovery project",
+    "A RoleBinding change was missing from central records, and audit events disappear when the control-plane Pod is replaced. Capture the required request details in order and retain them beyond the Pod lifecycle.",
+    [
+      [
+        "cks-q-0077",
+        "Pod change audit rule order",
+        "Broad metadata catch-all first",
+        "Specific Pod change rule before catch-all",
+        "Catch-all rule only",
+        "Audit policy uses the first matching rule, so place the detailed case first.",
+        "The first matching audit rule sets the recorded level."
+      ],
+      [
+        "cks-q-0076",
+        "RoleBinding change detail",
+        "None",
+        "Metadata level",
+        "Request and response bodies",
+        "Record actor and request context without storing request or response content.",
+        "Metadata level records requester and request context without bodies."
+      ],
+      [
+        "cks-q-0078",
+        "Audit event destination",
+        "Container filesystem only",
+        "Storage that survives Pod replacement",
+        "Temporary emptyDir",
+        "Choose a destination whose lifecycle is independent of the audit Pod.",
+        "A durable backend preserves records after the control-plane Pod is replaced."
+      ],
+      [
+        "cks-q-0016",
+        "Audit reviewer permissions",
+        "Wildcard verbs and resources",
+        "Read Pods and pods/log in the audit namespace",
+        "Update Deployments and read Secrets",
+        "Give reviewers only the access needed to inspect Pods and their logs.",
+        "A namespaced RoleBinding can grant explicit read verbs for Pods and the separate pods/log resource."
+      ]
+    ]
+  ]
+]

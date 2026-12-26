@@ -1,0 +1,137 @@
+[
+  [
+    "Corrigir o gateway da filial",
+    "Uma filial alcança as impressoras locais, mas não consegue acessar a matriz. Restaure a rota aprovada mais simples e verifique o caminho do enlace.",
+    [
+      [
+        "netp-q-0105",
+        "Gateway padrão da filial",
+        "Não configurado",
+        "Endereço configurado do roteador na sub-rede da filial",
+        "Endereço de servidor DNS público",
+        "O acesso local funciona, então verifique o caminho para fora da sub-rede.",
+        "Um gateway correto permite que o tráfego saia da sub-rede local."
+      ]
+    ]
+  ],
+  [
+    "Corrigir a concessão da nova VLAN",
+    "Os clientes de uma nova VLAN atribuem endereços a si mesmos, embora o escopo DHCP exista. Restabeleça a entrega de endereços através do limite roteado.",
+    [
+      [
+        "netp-q-0072",
+        "Encaminhamento DHCP da VLAN",
+        "Nenhum relay configurado",
+        "O relay encaminha solicitações ao servidor DHCP",
+        "Servidor DHCP movido para a VLAN de convidados",
+        "Sem um relay, broadcasts DHCP não atravessam roteadores.",
+        "Um relay encaminha a solicitação ao servidor através do limite roteado."
+      ]
+    ]
+  ],
+  [
+    "Restaurar o acesso por nome",
+    "Os usuários acessam o aplicativo pelo IP, mas não pelo nome do serviço. Restabeleça a resolução de nomes e verifique a fonte de horário do servidor.",
+    [
+      [
+        "netp-q-0103",
+        "Servidor DNS do cliente",
+        "Endereço inacessível",
+        "Resolvedor DNS acessível da empresa",
+        "Endereço do gateway padrão",
+        "O acesso por IP funciona, então concentre-se na resolução de nomes.",
+        "A conectividade por IP funciona, mas nomes não resolvem. Isso indica um problema de DNS."
+      ]
+    ]
+  ],
+  [
+    "Alterar a rota do núcleo com segurança",
+    "Uma rota precisa ser corrigida durante o horário comercial. Preserve as etapas de aprovação e recuperação e deixe o mapa de rede útil para os revisores.",
+    [
+      [
+        "netp-q-0059",
+        "Processo de alteração da rota do núcleo",
+        "Editar em produção sem revisão",
+        "Aprovar, agendar, testar e preparar a reversão",
+        "Pedir a um colega que monitore após a edição",
+        "Planeje e aprove a alteração antes de mexer na produção.",
+        "O gerenciamento de mudanças inclui uma janela e um plano de reversão."
+      ],
+      [
+        "netp-q-0060",
+        "Registro de alteração de rede",
+        "Somente o layout físico dos racks",
+        "Diagrama lógico com VLANs, sub-redes e rotas",
+        "Lista de telefones da equipe",
+        "Mostre os caminhos afetados pela alteração de rota.",
+        "Diagramas lógicos mostram o roteamento e os fluxos de tráfego."
+      ]
+    ]
+  ],
+  [
+    "Proteger a administração da filial",
+    "A equipe de rede precisa de administração controlada do roteador e acesso resiliente ao console durante uma interrupção da produção.",
+    [
+      [
+        "netp-q-0082",
+        "Autorização de comandos do roteador",
+        "Conta admin local compartilhada sem registros",
+        "Autorização e contabilização por comando com TACACS+",
+        "Login no portal de Wi-Fi para convidados",
+        "Use um controle que autorize e registre comandos individuais.",
+        "TACACS+ oferece autorização e contabilização por comando."
+      ],
+      [
+        "netp-q-0078",
+        "Caminho de acesso ao console",
+        "Somente VLAN de produção",
+        "Caminho de gerenciamento out-of-band separado",
+        "Encaminhamento de portas pela internet pública",
+        "Mantenha uma rota independente disponível durante uma falha na rede de produção.",
+        "O gerenciamento out-of-band continua disponível durante interrupções na produção."
+      ]
+    ]
+  ],
+  [
+    "Preparar a janela de recuperação da filial",
+    "Após uma interrupção, isole os convidados na filial. A empresa aceita perder no máximo uma hora de pedidos. Teste a restauração dos serviços e confirme a recuperação antes de fechar o chamado.",
+    [
+      [
+        "netp-q-0084",
+        "Posicionamento da rede de convidados",
+        "Mesma VLAN do financeiro",
+        "VLAN de convidados separada com regras de firewall",
+        "VLAN de servidores sem regras",
+        "Isole os dispositivos de convidados dos sistemas empresariais.",
+        "A segmentação limita o alcance e contém comprometimentos."
+      ],
+      [
+        "netp-q-0068",
+        "Intervalo de replicação dos dados de pedidos (RPO ≤ 1 h)",
+        "A cada 4 horas",
+        "A cada 1 hora",
+        "Uma vez por dia",
+        "Ajuste a frequência de replicação à janela de perda de dados aceita.",
+        "O RPO é a perda máxima de dados aceitável, medida em tempo."
+      ],
+      [
+        "netp-q-0071",
+        "Tipo de exercício de recuperação",
+        "Executar failover ao vivo contra a produção",
+        "Exercício de mesa",
+        "Desativar o roteador da filial",
+        "Escolha um exercício que não altere os sistemas de produção.",
+        "Um exercício de mesa verifica o plano sem afetar os sistemas."
+      ],
+      [
+        "netp-q-0098",
+        "Fechamento do chamado de incidente",
+        "Fechar após aplicar uma correção",
+        "Verificar o serviço, evitar recorrência e documentar",
+        "Fechar quando a mudança for agendada",
+        "Confirme o resultado e registre o que aconteceu.",
+        "A verificação e a documentação concluem o processo de solução de problemas."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "Trace the missing catalogue item",
+    "Staff search for a part that appears in the database, but the page returns no result. Restore the matching result and keep the page layout unchanged.",
+    [
+      [
+        "lpiweb-q-0005",
+        "Application filter",
+        "exclude matching active parts",
+        "include matching active parts",
+        "return every database row",
+        "Check the query filters against the record's active state.",
+        "The application query and business filters determine which stored records appear in the response."
+      ]
+    ]
+  ],
+  [
+    "Repair the schedule cache check",
+    "A clinic schedule page is sometimes stale after a change. Let the browser keep its private copy while requiring validation before reuse.",
+    [
+      [
+        "lpiweb-q-0011",
+        "Cache-Control",
+        "public, max-age=3600",
+        "private, no-cache",
+        "no-store",
+        "Separate who may store the response from whether reuse needs validation.",
+        "Private limits the cache to the user, and no-cache requires revalidation before reuse."
+      ]
+    ]
+  ],
+  [
+    "Restore keyboard focus",
+    "A service portal refresh removed the visible keyboard focus from appointment links. Restore a clear focus cue without changing the resting link style.",
+    [
+      [
+        "lpiweb-q-0030",
+        "Link focus outline",
+        "outline: none",
+        "visible outline on :focus",
+        "hide link text on :focus",
+        "Keep a visual indicator for the active keyboard target.",
+        "A visible focus treatment lets keyboard users identify their current link."
+      ]
+    ]
+  ],
+  [
+    "Harden the appointment request",
+    "The clinic is updating its appointment request form before a rollout. Keep the contact field identifiable and enforce the required value when requests reach the server.",
+    [
+      [
+        "lpiweb-q-0025",
+        "Contact field association",
+        "label without for and input without id",
+        "label for=email matched to input id=email",
+        "placeholder text only",
+        "Associate persistent visible text with the control.",
+        "A matching label and input id expose the field purpose before and after entry."
+      ],
+      [
+        "lpiweb-q-0027",
+        "Required contact validation",
+        "HTML required attribute only",
+        "server rejects a missing contact value",
+        "accept missing value and fill a default",
+        "Assume a client can send a request without the form page.",
+        "Server-side validation protects the business rule for every request path."
+      ]
+    ]
+  ],
+  [
+    "Fix the dashboard release layout",
+    "A dashboard release must fit ticket cards on phones and keep the status badge in its card. Preserve readable spacing and prevent the badge from covering the title.",
+    [
+      [
+        "lpiweb-q-0037",
+        "Ticket card sizing (320px)",
+        "content-box with 320px width and padding",
+        "border-box with 320px width",
+        "320% width",
+        "Include padding and border in the declared card width.",
+        "Border-box keeps the card's outer width within the available row."
+      ],
+      [
+        "lpiweb-q-0038",
+        "Badge containing block",
+        "static card with absolute badge",
+        "positioned card with title space reserved",
+        "fixed badge over the viewport",
+        "Anchor the badge to the card and allocate room for the title.",
+        "The positioned card contains the absolute badge, while reserved title space prevents overlap."
+      ]
+    ]
+  ],
+  [
+    "Ship a safe equipment lookup",
+    "The team is releasing an equipment lookup page backed by a Node service. The browser should show the returned status safely, and the server must bind search input as data rather than SQL text.",
+    [
+      [
+        "lpiweb-q-0050",
+        "Status rendering",
+        "innerHTML with returned status",
+        "textContent with returned status",
+        "document.write with returned status",
+        "Use the DOM operation that treats the value as text.",
+        "textContent inserts the status without parsing it as markup."
+      ],
+      [
+        "lpiweb-q-0059",
+        "Search SQL input",
+        "concatenate visitor input into SQL",
+        "bind visitor input as a prepared statement value",
+        "remove the WHERE clause",
+        "Keep the visitor value separate from the SQL expression.",
+        "A prepared statement binds input as a value and prevents it from changing SQL structure."
+      ],
+      [
+        "lpiweb-q-0056",
+        "Form body parsing",
+        "route runs before URL-encoded parser",
+        "URL-encoded parser runs before route",
+        "disable request body parsing",
+        "Check middleware order before reading req.body.",
+        "The parser must populate req.body before the route reads submitted fields."
+      ],
+      [
+        "lpiweb-q-0057",
+        "Rendered summary output",
+        "unescaped EJS output",
+        "escaped EJS output",
+        "place summary in a script block",
+        "Render submitted text as text, not template markup.",
+        "Escaped EJS output prevents user-entered markup from being interpreted by the page."
+      ]
+    ]
+  ]
+]

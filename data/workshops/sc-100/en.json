@@ -1,0 +1,137 @@
+[
+  [
+    "Protect the recovery vault",
+    "A change ticket proposes safer recovery settings for production workloads. Preserve recovery points if a privileged account is compromised.",
+    [
+      [
+        "sc100-q-0002",
+        "Vault immutability",
+        "Enabled without a lock",
+        "Locked",
+        "Disabled",
+        "Check which state prevents retention from being reduced.",
+        "A locked immutable vault prevents retention changes and deletion of recovery points."
+      ]
+    ]
+  ],
+  [
+    "Block public IPs in Corp",
+    "A new Corp subscription is being onboarded. The control must apply to future subscriptions and reject public IP creation at deployment.",
+    [
+      [
+        "sc100-q-0011",
+        "Policy effect",
+        "Audit",
+        "Deny",
+        "Append",
+        "Choose the effect that rejects a noncompliant deployment.",
+        "A Deny policy inherited from the Corp management group blocks public IP creation."
+      ]
+    ]
+  ],
+  [
+    "Route incident enrichment",
+    "A high severity incident needs an owner and threat intelligence context before an analyst reviews a firewall block request.",
+    [
+      [
+        "sc100-q-0016",
+        "Incident workflow",
+        "Playbook only",
+        "Automation rule then playbook",
+        "Workbook query",
+        "Separate quick incident updates from external enrichment and approval.",
+        "Automation rules handle assignment and tagging, while a Logic Apps playbook can enrich and request approval."
+      ]
+    ]
+  ],
+  [
+    "Prepare privileged recovery",
+    "The tenant team is removing standing admin access. It must still recover service during a Conditional Access outage.",
+    [
+      [
+        "sc100-q-0023",
+        "Admin assignment",
+        "Permanent active assignment",
+        "PIM eligible assignment",
+        "No emergency accounts",
+        "Use just-in-time privilege while retaining a tested emergency route.",
+        "PIM eligible assignments reduce standing access, and two cloud-only emergency accounts support recovery."
+      ],
+      [
+        "sc100-q-0025",
+        "Admin workstation",
+        "Standard laptop with admin VM",
+        "Dedicated hardened PAW with WDAC",
+        "Shared kiosk with admin portal",
+        "Keep the host at the same or higher trust level than its admin session.",
+        "Tier 0 administration requires dedicated hardened PAW hardware rather than a lower-trust host."
+      ]
+    ]
+  ],
+  [
+    "Guard the EU deployment",
+    "A regulated team needs to restrict deployments to EU regions and ensure new vaults send audit events to central monitoring.",
+    [
+      [
+        "sc100-q-0028",
+        "Region control",
+        "Audit outside EU locations",
+        "Deny outside EU locations",
+        "DeployIfNotExists outside EU locations",
+        "Use an admission control that stops the deployment.",
+        "Deny blocks non-EU deployments when resources are submitted."
+      ],
+      [
+        "sc100-q-0029",
+        "Guest baseline",
+        "Audit only",
+        "Machine Configuration audit and enforce",
+        "Disable Azure Policy",
+        "Use the feature that evaluates settings inside Windows and Linux guests.",
+        "Machine Configuration extends Azure Policy to audit and enforce guest OS baselines."
+      ]
+    ]
+  ],
+  [
+    "Harden the public service",
+    "A customer portal is exposed through Front Door. The team must prevent direct origin access and keep storage reachable only through private network paths.",
+    [
+      [
+        "sc100-q-0040",
+        "Origin ingress",
+        "Allow all Azure service traffic",
+        "Allow Front Door backend tag and validate tenant FDID",
+        "Allow any Front Door backend tag",
+        "Restrict both the service path and the tenant identity.",
+        "The backend service tag plus the tenant-specific FDID header prevents direct and cross-tenant Front Door bypass."
+      ],
+      [
+        "sc100-q-0045",
+        "Storage access",
+        "Public endpoint with broad allowlist",
+        "Private Endpoint in the workload VNet",
+        "Service endpoint for every storage account",
+        "Choose a private address tied to this storage resource.",
+        "A Private Endpoint maps a private VNet IP to the specific storage resource and limits external reachability."
+      ],
+      [
+        "sc100-q-0031",
+        "Posture plan",
+        "Foundational CSPM only",
+        "Defender CSPM",
+        "Endpoint antivirus",
+        "The requirement includes agentless scans and attack path analysis.",
+        "Defender CSPM adds agentless scanning, attack paths, and data-aware posture capabilities."
+      ],
+      [
+        "sc100-q-0020",
+        "Session revocation",
+        "Wait for token expiry",
+        "Continuous Access Evaluation",
+        "Increase token lifetime",
+        "Choose the control that reacts to critical account events.",
+        "Continuous Access Evaluation can respond to password reset and account disablement events."
+      ]
+    ]
+  ]
+]

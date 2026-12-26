@@ -35,6 +35,20 @@ Today's plan links to unfinished practice, due questions, lessons and labs. The 
 
 Schedules and lab completions stay in your browser and travel with new progress backups. Earlier backups still load. To include lab completions from an earlier version, create a fresh backup on the device where you completed them. Save a course again while online to update an older offline copy.
 
+### Career roadmaps
+
+Open **Paths** and choose one of 18 career goals. Pick a starting stage and a course at each step. The planner uses saved lessons and shared skills to suggest a next course. Compare two certifications for reading time, progress, skill overlap and vendor requirements. Shared skills never mark another course complete. Save one roadmap on this device and return to it from **My courses**.
+
+### Practical projects
+
+Each current course has three troubleshooting tickets, two advanced changes and a final project. Choose repairs for the simulated settings and test the result. A hint and a related lesson are available before the solution. If you view the solution, reset the project and complete it independently to record completion. These exercises simulate decisions in the browser. They do not execute commands or change a real environment.
+
+Project completions and the saved roadmap travel with your progress backup. Projects count toward study activity. They do not change the preparation formula. Save a course again to refresh its offline materials. The planner works offline with a saved course. Save each additional course you want to open offline.
+
+### Course quality and coverage
+
+On **Paths**, expand **Course quality and coverage** to search the catalog. The coverage column counts objectives with both a lesson and a question. Open a course for its objective table, recorded reviews, source links and registry date. A missing lab may be appropriate for a conceptual objective. A registry check does not verify each lesson or answer. Translated editions show structural matches to English. A match does not establish translation accuracy.
+
 ### Personalized practice
 
 Open a course and choose **Personalized practice** in the practice section. Start with a short assessment or choose a domain, objective and question count. Recommended review puts due questions first, then unseen questions from weaker objectives, followed by other unseen questions. You can also practice only your mistakes or browse the mistake notebook for explanations and related lessons.

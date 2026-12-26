@@ -1,0 +1,137 @@
+[
+  [
+    "Restore a store overlay",
+    "A pilot store cannot join the existing overlay after a firewall change. Restore controller reachability and confirm that the edge can form its tunnels.",
+    [
+      [
+        "encor-q-0008",
+        "Store control transport",
+        "blocked",
+        "permitted to controllers",
+        "open all inbound ports",
+        "Check the required overlay control path.",
+        "A blocked control transport prevents a new edge from joining."
+      ]
+    ]
+  ],
+  [
+    "Correct the voice trust boundary",
+    "During congestion, a contractor laptop marks backup traffic as voice. Limit priority treatment to trusted phone traffic.",
+    [
+      [
+        "encor-q-0017",
+        "User port QoS trust",
+        "trust all DSCP markings",
+        "reset untrusted markings",
+        "trust every connected endpoint",
+        "Start at the access port where the marking enters.",
+        "Resetting untrusted markings stops endpoints claiming voice priority."
+      ]
+    ]
+  ],
+  [
+    "Repair the interbuilding path",
+    "Warehouse printer discovery fails across a routed link, though direct print jobs work. Keep the routed design and restore local discovery expectations.",
+    [
+      [
+        "encor-q-0002",
+        "Printer discovery method",
+        "stretch printer VLAN across WAN",
+        "use a local discovery relay or service",
+        "bridge all site VLANs",
+        "Check whether the traffic is a Layer 2 broadcast.",
+        "Routers do not forward Layer 2 broadcasts between IP networks."
+      ]
+    ]
+  ],
+  [
+    "Stage a resilient store overlay",
+    "Prepare application paths for payment and bulk update traffic. Keep segment isolation while selecting paths by measured quality.",
+    [
+      [
+        "encor-q-0007",
+        "Payment path policy",
+        "always use lowest cost link",
+        "prefer measured acceptable tunnel",
+        "pin to failed primary",
+        "Use application requirements and current tunnel measurements.",
+        "Application aware routing can select a suitable surviving transport."
+      ],
+      [
+        "encor-q-0009",
+        "Segment route sharing",
+        "merge all routes",
+        "separate routing spaces",
+        "share guest routes with payment",
+        "Keep each segment’s forwarding table independent.",
+        "Separate routing spaces preserve isolation over shared transports."
+      ]
+    ]
+  ],
+  [
+    "Apply campus voice policy",
+    "A voice policy is defined but congestion behavior is unchanged. Attach it where traffic exits and give voice bounded low latency service.",
+    [
+      [
+        "encor-q-0016",
+        "Voice policy attachment",
+        "no interface attachment",
+        "apply outbound on congested interface",
+        "apply inbound on unused interface",
+        "Find where packets encounter the bottleneck.",
+        "A policy map acts only when a service policy applies it."
+      ],
+      [
+        "encor-q-0019",
+        "Voice queue treatment",
+        "ordinary bandwidth share only",
+        "priority queue with policer",
+        "unlimited priority queue",
+        "Classification needs a queueing action at the bottleneck.",
+        "Priority treatment serves voice promptly and the policer guards other classes."
+      ]
+    ]
+  ],
+  [
+    "Modernize the campus edge",
+    "A campus migration must keep legacy services reachable while new endpoints move between fabric sites. Preserve a clear routed boundary and identity based policy.",
+    [
+      [
+        "encor-q-0013",
+        "Legacy network connection",
+        "extend every legacy VLAN everywhere",
+        "connect through fabric border",
+        "attach legacy servers as endpoints without migration",
+        "Choose the routed meeting point between traditional and fabric networks.",
+        "Border nodes connect traditional networks to fabric virtual networks."
+      ],
+      [
+        "encor-q-0012",
+        "Moving user access policy",
+        "rewrite policy for every port",
+        "match user group with SGT",
+        "use only physical switch location",
+        "Use group identity so policy follows a moving endpoint.",
+        "SGTs let policy match identity groups across locations."
+      ],
+      [
+        "encor-q-0039",
+        "VLAN transport across trunk",
+        "allow only on one end",
+        "allow required VLAN on both ends",
+        "remove VLAN locally",
+        "Check the allowed list at each trunk endpoint.",
+        "The VLAN must pass both trunk allowed lists."
+      ],
+      [
+        "encor-q-0038",
+        "Fabric reachability exchange",
+        "use VNI as the control plane",
+        "EVPN advertises MAC and IP reachability",
+        "flood every destination between sites",
+        "Separate VXLAN data forwarding from reachability advertisement.",
+        "EVPN supplies reachability while VXLAN carries segmented traffic."
+      ]
+    ]
+  ]
+]

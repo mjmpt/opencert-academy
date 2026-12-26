@@ -1,0 +1,137 @@
+[
+  [
+    "Restablecer la incorporación a la nube",
+    "Un switch de reemplazo tiene una dirección y resuelve el nombre de la plataforma de administración, pero la incorporación se detiene al validar el certificado. Acepta el cambio solo si se puede completar el registro seguro.",
+    [
+      [
+        "a85-q-0009",
+        "Origen de hora del switch",
+        "Reloj manual en la hora de arranque",
+        "Sincronización horaria funcional antes de TLS",
+        "Desactivar la validación del certificado",
+        "Comprueba si el dispositivo puede validar las fechas del certificado.",
+        "La validación del certificado TLS falla si el reloj del dispositivo está desajustado."
+      ]
+    ]
+  ],
+  [
+    "Corregir el rol del personal",
+    "El personal se autentica en la red cableada, pero termina en el rol de invitados. Acepta el cambio solo si el resultado de autenticación asigna el acceso previsto para el personal.",
+    [
+      [
+        "a85-q-0026",
+        "Política de roles de RADIUS",
+        "Se devuelve el rol de invitados para cada inicio de sesión del personal",
+        "La política de autenticación devuelve el rol del personal",
+        "Permitir que todos los usuarios tengan el rol predeterminado",
+        "Sigue la decisión de asignación del rol hasta la política de autenticación.",
+        "El rol lo asigna la política del servidor de autenticación. Una regla o un atributo incorrectos asignan un rol equivocado."
+      ]
+    ]
+  ],
+  [
+    "Restablecer la ruta de la VLAN que falta",
+    "Los clientes de la VLAN 45 en el segundo piso no reciben una dirección, mientras que los del primer piso sí. Acepta el cambio solo si la VLAN puede llegar a su gateway y al servicio DHCP.",
+    [
+      [
+        "a85-q-0067",
+        "VLAN permitidas en el uplink del segundo piso",
+        "La lista de VLAN permitidas excluye la VLAN 45",
+        "La lista de VLAN permitidas incluye la VLAN 45",
+        "Quitar todas las VLAN del trunk",
+        "Compara la ruta afectada con la del piso que funciona.",
+        "Si faltan VLAN en los trunks, los dispositivos pierden acceso al gateway y a DHCP."
+      ]
+    ]
+  ],
+  [
+    "Actualizar el core redundante",
+    "Un par de core redundante necesita un cambio de firmware durante el día. Mantén el servicio disponible y usa una versión de destino compatible.",
+    [
+      [
+        "a85-q-0016",
+        "Secuencia de actualización",
+        "Actualizar ambos miembros a la vez",
+        "Actualizar y verificar un miembro a la vez",
+        "Desactivar ambos miembros antes de la actualización",
+        "Mantén un miembro reenviando tráfico en cada paso.",
+        "Actualizar los miembros redundantes de uno en uno mantiene la red disponible."
+      ],
+      [
+        "a85-q-0017",
+        "Revisión de la versión de destino",
+        "Elegir la versión más nueva solo por su número",
+        "Leer las notas de versión y la ruta de actualización requerida",
+        "Pasar directamente a una imagen no verificada",
+        "Comprueba primero las correcciones, los problemas conocidos y los requisitos de la ruta.",
+        "Las notas de versión describen correcciones, problemas conocidos y rutas de actualización requeridas."
+      ]
+    ]
+  ],
+  [
+    "Ajustar el auditorio con alta densidad",
+    "Un auditorio lleno tiene un uso elevado de los canales y los clientes funcionan lentamente. Mantén el modelo de seguridad aprobado y reduce la contención del tiempo de aire.",
+    [
+      [
+        "a85-q-0030",
+        "Ancho del canal de 5 GHz",
+        "80 MHz",
+        "Ancho de canal menor",
+        "El canal más ancho disponible",
+        "Ofrece más opciones sin solapamiento a los access points cercanos.",
+        "Menos SSID reducen la sobrecarga de beacons y los canales más estrechos permiten más canales sin solapamiento en zonas densas."
+      ],
+      [
+        "a85-q-0031",
+        "Seguridad de la red de 6 GHz",
+        "WPA2 Personal",
+        "WPA3 o Enhanced Open",
+        "Red abierta sin OWE",
+        "Usa un modo de seguridad compatible con 6 GHz.",
+        "El funcionamiento en 6 GHz requiere seguridad WPA3 o Enhanced Open (OWE) para redes abiertas."
+      ]
+    ]
+  ],
+  [
+    "Poner en servicio el nuevo segmento del laboratorio",
+    "Los instrumentos nuevos de la VLAN 45 necesitan direcciones de un servidor DHCP en otra subred. Una carga de 486 W supera el presupuesto de 370 W. Restablece el servicio de forma segura y valida con carga máxima.",
+    [
+      [
+        "a85-q-0068",
+        "Servicio DHCP remoto",
+        "No hay relay en el gateway",
+        "Configurar DHCP relay en el gateway de la VLAN 45",
+        "Cambiar solo la VLAN de administración",
+        "¿Cómo llegará una difusión DHCP local al servidor remoto?",
+        "El relay del gateway reenvía las solicitudes DHCP al servidor remoto."
+      ],
+      [
+        "a85-q-0069",
+        "Respuesta ante el problema de PoE",
+        "Esperar tres días a que llegue la nueva fuente de alimentación",
+        "Restablecer el servicio ahora y programar la solución permanente de alimentación",
+        "Cerrar el incidente sin programar una corrección de capacidad",
+        "Mantén a los usuarios conectados con una solución temporal segura y registra la reparación permanente.",
+        "Usa una solución temporal para el servicio mientras programas la corrección permanente de alimentación."
+      ],
+      [
+        "a85-q-0005",
+        "Plan de capacidad PoE",
+        "Planificar 370 W para una carga de 486 W",
+        "Aumentar el presupuesto disponible o reducir la carga alimentada por debajo de 370 W",
+        "Suponer que la demanda máxima se mantendrá por debajo de 300 W",
+        "Suma la demanda del AP y del teléfono antes de aprobar el armario.",
+        "12 x 25.5 W = 306 W más 30 x 6 W = 180 W, para un total aproximado de 486 W, por encima de 370 W. El LLD debe resolverlo."
+      ],
+      [
+        "a85-q-0070",
+        "Momento de validación posterior al cambio",
+        "Validar solo durante la baja actividad de la mañana",
+        "Validar durante las condiciones de máxima actividad por la tarde",
+        "Cerrar después de aplicar la configuración",
+        "Reproduce las condiciones que dejaron al descubierto el fallo.",
+        "Valida bajo las condiciones que causaron el problema."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "Restaurar la actualización programada",
+    "Un informe publicado aparece desactualizado cada mañana, aunque la actualización funciona en el portátil de la analista. El origen es SQL Server local. Restaura la ruta de actualización del servicio.",
+    [
+      [
+        "pl300-q-0001",
+        "Conectividad de actualización",
+        "No hay ninguna gateway configurada",
+        "Configurar una on-premises data gateway",
+        "Indicar al servicio la ruta local de la analista",
+        "El servicio necesita un relé accesible hacia la red de la empresa.",
+        "Una gateway dentro de la red retransmite el tráfico de actualización al SQL Server local."
+      ]
+    ]
+  ],
+  [
+    "Mantener activa la tabla de hechos",
+    "Un modelo de ventas debe mostrar las transacciones actuales de una tabla de hechos muy grande y mantener ágiles las búsquedas de productos. Configura los modos de almacenamiento para satisfacer esas necesidades.",
+    [
+      [
+        "pl300-q-0009",
+        "Diseño de almacenamiento del modelo",
+        "Importar todo el modelo",
+        "Usar un modelo compuesto con la tabla de hechos en vivo y dimensiones importadas",
+        "Usar DirectQuery para todas las tablas",
+        "Elige el modo de almacenamiento para cada tabla a fin de equilibrar la escala y la rapidez de interacción.",
+        "Los modelos compuestos permiten distintos modos de almacenamiento por tabla. Así, la tabla de hechos grande permanece en vivo y se importan las dimensiones pequeñas."
+      ]
+    ]
+  ],
+  [
+    "Corregir la combinación de clientes",
+    "Los totales de pedidos aumentaron después de combinar una búsqueda de clientes. El análisis de perfiles muestra claves de cliente repetidas en la extracción de búsqueda. Corrige la preparación de datos antes de la actualización.",
+    [
+      [
+        "pl300-q-0012",
+        "Tratamiento de claves en la búsqueda de clientes",
+        "Conservar todas las claves de cliente repetidas",
+        "Quitar duplicados según la clave completa del cliente",
+        "Eliminar todas las filas de clientes que tengan una ciudad repetida",
+        "La búsqueda de una dimensión necesita una fila por clave antes de expandirse.",
+        "Quitar los duplicados según la clave completa restablece la expectativa de una fila por miembro."
+      ]
+    ]
+  ],
+  [
+    "Crear un modelo de pedidos fiable",
+    "Los archivos diarios deben alimentar una sola tabla de pedidos, conservar los pedidos sin coincidencia para revisarlos y permitir informes cronológicos. Configura la ingesta y el comportamiento del modelo.",
+    [
+      [
+        "pl300-q-0019",
+        "Combinación de archivos diarios",
+        "Combinar los archivos uno al lado del otro",
+        "Anexar archivos con la misma estructura",
+        "Conservar solo el archivo más reciente",
+        "Estas exportaciones representan más filas de la misma tabla.",
+        "Anexar apila los archivos con la misma estructura en una sola tabla Orders."
+      ],
+      [
+        "pl300-q-0020",
+        "Unión de búsqueda de clientes",
+        "Unión interna",
+        "Unión externa izquierda",
+        "Antiunión derecha",
+        "Conserva cada pedido aunque no haya una coincidencia de búsqueda para su cliente.",
+        "Una unión externa izquierda conserva todos los pedidos y deja visibles los valores de búsqueda sin coincidencia."
+      ]
+    ]
+  ],
+  [
+    "Publicar el informe financiero de forma segura",
+    "Un informe pasa de Test a Production. Debe usar la base de datos de producción, y los responsables de territorio solo deben ver sus propias filas después de la promoción.",
+    [
+      [
+        "pl300-q-0083",
+        "Vinculación del origen de producción",
+        "Mantener la vinculación a la base de datos de Test",
+        "Establecer una regla de implementación de Production para el origen",
+        "Editar el informe directamente en Production",
+        "Cambia la vinculación del entorno en el punto de control de la etapa.",
+        "Las reglas de implementación cambian los valores del entorno mientras la definición del informe se promueve sin cambios."
+      ],
+      [
+        "pl300-q-0085",
+        "Acceso a las filas por territorio",
+        "Sin filtro de filas",
+        "Asignar un rol DAX de RLS a los responsables de territorio",
+        "Ocultar el slicer Region",
+        "Aplica la restricción territorial en el modelo a todas las consultas.",
+        "Los roles de RLS aplican filtros que restringen las filas visibles para los miembros asignados."
+      ]
+    ]
+  ],
+  [
+    "Entregar un informe guiado y fiable",
+    "La dirección necesita un resumen conciso, una presentación regional guardada y una página con detalles de clientes. Asegúrate de que los usuarios puedan navegar por el informe publicado y confiar en su origen gobernado.",
+    [
+      [
+        "pl300-q-0061",
+        "Estado de presentación regional",
+        "Duplicar la página para cada región",
+        "Guardar los estados regionales como bookmarks",
+        "Usar un tooltip para cada región",
+        "Guarda el estado de los filtros para que una página pueda mostrar ambas vistas.",
+        "Los bookmarks guardan el estado de la página y permiten mostrar filtros guardados en la misma página."
+      ],
+      [
+        "pl300-q-0063",
+        "Navegación a los detalles del cliente",
+        "Solo navegación entre páginas",
+        "Drillthrough filtrado por cliente",
+        "Borrar todos los filtros al navegar",
+        "Transfiere el cliente seleccionado al contexto de la página de detalles.",
+        "Drillthrough transfiere el filtro del cliente seleccionado a la página de detalles."
+      ],
+      [
+        "pl300-q-0070",
+        "Línea de objetivo de ventas",
+        "Crear una medida nueva del modelo solo para la línea",
+        "Agregar una línea de referencia constante en Analytics",
+        "Usar un tooltip de página",
+        "Se puede agregar un objetivo visual sin cambiar el modelo.",
+        "Las líneas de referencia de Analytics agregan objetivos visuales sin modificar el modelo."
+      ],
+      [
+        "pl300-q-0090",
+        "Confianza en el informe gobernado",
+        "Dejar sin revisar las copias obsoletas que compiten con el informe",
+        "Certificar el modelo gobernado y retirar las copias obsoletas según su uso",
+        "Marcar todos los informes como certificados",
+        "Ofrece a los usuarios una fuente fiable y elimina las alternativas desactualizadas.",
+        "La certificación dirige a los usuarios al contenido fiable, y la retirada basada en el uso elimina las alternativas obsoletas."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "Recover the streaming load",
+    "A new JSON field appeared during the overnight stream, and the run stopped after updating its schema. Restore processing and confirm the next write can accept the new field.",
+    [
+      [
+        "dbde-q-0013",
+        "Stream recovery action",
+        "Keep retrying the stopped run",
+        "Restart with the updated schema",
+        "Delete the schema location",
+        "The schema update completed before the stream stopped.",
+        "In addNewColumns mode, Auto Loader updates the schema and stops so a restart can resume with it."
+      ]
+    ]
+  ],
+  [
+    "Govern a partner connection",
+    "A production source connection is ready, but pipeline authors should not receive its credential. Set the access boundary and verify the governed destination path.",
+    [
+      [
+        "dbde-q-0016",
+        "Connection use grant",
+        "Give pipeline authors the stored secret",
+        "Grant USE CONNECTION",
+        "Put credentials in each notebook",
+        "Separate permission to use the connection from access to its authentication details.",
+        "The governed connection stores authentication details while USE CONNECTION allows pipeline creation."
+      ]
+    ]
+  ],
+  [
+    "Protect a transactional source",
+    "The nightly extraction is affecting operational database users. Reduce the amount of work sent to the source and keep the extraction boundary reviewable.",
+    [
+      [
+        "dbde-q-0020",
+        "Extraction predicate",
+        "Read the full source table each run",
+        "Use a bounded date range",
+        "Run an unbounded query in parallel",
+        "Limit the source query to the rows needed for this load.",
+        "A bounded extraction reduces source work and transferred rows."
+      ]
+    ]
+  ],
+  [
+    "Repair the evolving JSON pipeline",
+    "New optional fields arrive several times a quarter, and the source population is growing quickly. Configure scalable discovery, then align the destination schema before publishing.",
+    [
+      [
+        "dbde-q-0023",
+        "File discovery method",
+        "COPY INTO for millions of files",
+        "Auto Loader with schema tracking",
+        "One manual listing per run",
+        "Choose the ingestion approach designed for very large file populations.",
+        "Auto Loader supports large file discovery and schema evolution."
+      ],
+      [
+        "dbde-q-0026",
+        "Delta target schema",
+        "Assume source schema changes update Delta automatically",
+        "Enable or apply target schema evolution",
+        "Drop every newly detected field",
+        "The source schema and target table schema are separate.",
+        "Delta must also accept the added column before the write can succeed."
+      ]
+    ]
+  ],
+  [
+    "Make Silver data trustworthy",
+    "A nightly order feed includes invalid quantity strings and valid negative returns. Keep valid return meaning, while making malformed values visible to the data owner.",
+    [
+      [
+        "dbde-q-0028",
+        "Malformed quantity handling",
+        "Cast invalid values to null and discard them",
+        "Route invalid casts to a traceable reject path",
+        "Convert every malformed value to zero",
+        "Preserve the rejected record so the owner can review it.",
+        "A reject path preserves malformed records for inspection without silently changing valid returns."
+      ],
+      [
+        "dbde-q-0029",
+        "Negative return quantities",
+        "Take the absolute value",
+        "Keep confirmed negative return values",
+        "Reject all negative quantities",
+        "Follow the approved business meaning of the source values.",
+        "Negative quantities represent valid returns and must not be changed or discarded."
+      ]
+    ]
+  ],
+  [
+    "Release the production bundle",
+    "A validated dev bundle is ready for a production change window. Require explicit target selection at both gates and block deployment if validation fails.",
+    [
+      [
+        "dbde-q-0070",
+        "Pre-deploy gate",
+        "Deploy before validation",
+        "Run bundle validate for the selected target",
+        "Skip validation when dev passed",
+        "Validate the configuration and identity before deployment.",
+        "bundle validate checks configuration and reports the selected target and workspace identity."
+      ],
+      [
+        "dbde-q-0071",
+        "Deployment target",
+        "Rely on the dev default",
+        "Pass prod explicitly to validate and deploy",
+        "Validate prod then deploy without a target",
+        "Use the same explicit target in both commands.",
+        "Explicit matching targets prevent a dev default from receiving a production release."
+      ],
+      [
+        "dbde-q-0003",
+        "Table access diagnosis",
+        "Change storage paths first",
+        "Inspect Unity Catalog identity and grants",
+        "Restart the terminated job cluster",
+        "The storage and Delta state are available, so focus on authorization.",
+        "Unity Catalog grants govern access when storage is reachable and the error is authorization."
+      ],
+      [
+        "dbde-q-0010",
+        "Retry source paths",
+        "Rename already loaded files",
+        "Retry with the original source paths",
+        "Copy files to a new prefix before retry",
+        "Keep the delivery identity stable across the retry.",
+        "COPY INTO skips files already loaded when retries use the same source paths."
+      ]
+    ]
+  ]
+]

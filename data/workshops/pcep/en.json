@@ -1,0 +1,137 @@
+[
+  [
+    "Fix the threshold branch",
+    "A grading tool marks high scores as ordinary passes. Reorder the checks so each score receives its intended result.",
+    [
+      [
+        "pcep-q-0037",
+        "Branch order",
+        "Check score >= 50 before score >= 90",
+        "Check score >= 90 before score >= 50",
+        "Use two separate if statements",
+        "A high score also satisfies the lower threshold.",
+        "The more specific threshold must be checked first."
+      ]
+    ]
+  ],
+  [
+    "Stop the stuck counter",
+    "A cleanup script hangs while waiting for a retry count to expire. Repair the loop so it reaches a clear stopping condition.",
+    [
+      [
+        "pcep-q-0045",
+        "Loop progress",
+        "Keep the counter unchanged inside the loop",
+        "Update the counter on each pass",
+        "Set the condition to always be true",
+        "Check whether each pass changes the value used by the condition.",
+        "Updating the counter lets the condition eventually become false."
+      ]
+    ]
+  ],
+  [
+    "Keep the input numeric",
+    "An operator enters a retry count, but the report shows repeated digits instead of a doubled number. Correct the value before arithmetic.",
+    [
+      [
+        "pcep-q-0029",
+        "Input conversion",
+        "Keep the input as text and multiply by two",
+        "Convert the input to int before multiplying",
+        "Convert the input to str before multiplying",
+        "input returns text even when the operator types digits.",
+        "Converting to int makes multiplication numeric instead of string repetition."
+      ]
+    ]
+  ],
+  [
+    "Repair the file rotation",
+    "A report writer must replace an old snapshot, then a CSV reader must calculate capacity from a field. Set both operations to preserve the intended data meaning.",
+    [
+      [
+        "pcep-q-0133",
+        "Snapshot mode",
+        "Open in append mode",
+        "Open in write mode",
+        "Open in read mode",
+        "This report replaces the prior snapshot.",
+        "Write mode replaces existing content and creates a missing file."
+      ],
+      [
+        "pcep-q-0137",
+        "Capacity field",
+        "Add 1 to row[1] directly",
+        "Convert row[1] to int before adding",
+        "Convert row[1] to float text before adding",
+        "CSV reader fields arrive as strings.",
+        "Converting the field to int allows numeric calculation."
+      ]
+    ]
+  ],
+  [
+    "Make the test run repeatable",
+    "A maintenance simulation uses random cases and a summary function. Configure the sample run for repeatable review and keep the returned values available to the caller.",
+    [
+      [
+        "pcep-q-0149",
+        "Random seed",
+        "Choose a new seed on every run",
+        "Set the same seed before each test run",
+        "Remove seeding and assume the sequence repeats",
+        "The test needs the same sequence on repeated runs.",
+        "Using the same seed produces the same pseudorandom sequence."
+      ],
+      [
+        "pcep-q-0105",
+        "Summary result",
+        "Assign the printed value to the caller",
+        "Return the computed value from the function",
+        "Print the value and rely on the caller to receive it",
+        "The caller needs a value to store and use.",
+        "A return statement supplies the result to the caller."
+      ]
+    ]
+  ],
+  [
+    "Release the inventory report",
+    "Prepare a report change that reads asset rows, calculates a capacity total, and handles bad input without hiding the failure. Keep the output check tied to a known expected result.",
+    [
+      [
+        "pcep-q-0139",
+        "CSV file opening",
+        "Open the file with the default newline handling",
+        "Open the file with newline set to an empty string",
+        "Open the file in binary mode",
+        "Use the CSV module's recommended text file opening option.",
+        "The CSV documentation recommends newline set to an empty string."
+      ],
+      [
+        "pcep-q-0136",
+        "Row structure",
+        "Treat each CSV row as one string",
+        "Read each CSV row as a list of strings",
+        "Read each CSV row as a dictionary automatically",
+        "Inspect the values produced by csv.reader.",
+        "csv.reader yields each row as a list of strings."
+      ],
+      [
+        "pcep-q-0127",
+        "Invalid count handling",
+        "Catch IndexError around int conversion",
+        "Catch ValueError around int conversion",
+        "Catch SyntaxError around int conversion",
+        "Bad numeric text raises a conversion error.",
+        "int on invalid text raises ValueError, which this handler can catch."
+      ],
+      [
+        "pcep-q-0002",
+        "Expected total",
+        "Assert that the result is truthy",
+        "Compare the result with the known expected value",
+        "Print the result without checking it",
+        "A successful run needs a specific acceptance value.",
+        "Comparing against the known result detects incorrect calculations."
+      ]
+    ]
+  ]
+]

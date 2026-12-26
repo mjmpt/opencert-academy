@@ -1,0 +1,137 @@
+[
+  [
+    "Pulihkan jaringan produksi",
+    "Virtual network produksi terhapus saat pembersihan dan menyebabkan gangguan layanan. Atur perlindungan penghapusan yang tetap mengizinkan tim jaringan melakukan perubahan yang disetujui.",
+    [
+      [
+        "az900-q-0016",
+        "Kunci jaringan produksi",
+        "Tidak ada kunci pada jaringan produksi",
+        "Kunci CanNotDelete",
+        "Kunci ReadOnly",
+        "Pilih perlindungan yang memblokir penghapusan tetapi tetap mengizinkan pengeditan.",
+        "CanNotDelete memblokir penghapusan, sementara pengguna berwenang masih dapat mengubah resource."
+      ]
+    ]
+  ],
+  [
+    "Batasi peran kontraktor",
+    "Kontraktor perlu menyesuaikan virtual machine gudang untuk proyek singkat. Batasi cakupan akses agar pekerjaannya tidak menjangkau resource lain dalam subscription.",
+    [
+      [
+        "az900-q-0014",
+        "Cakupan peran kontraktor",
+        "Cakupan subscription",
+        "Cakupan resource group rg-warehouse",
+        "Cakupan root tenant",
+        "Tetapkan batas pada grup yang berisi VM gudang.",
+        "Peran yang ditetapkan pada resource group hanya berlaku untuk grup tersebut dan resource di dalamnya."
+      ]
+    ]
+  ],
+  [
+    "Terapkan wilayah yang diizinkan",
+    "Tim perangkat lunak harus menjaga agar resource baru hanya dibuat di wilayah EU yang disetujui. Demo baru-baru ini menggunakan wilayah US, jadi blokir deployment baru di luar daftar yang diizinkan.",
+    [
+      [
+        "az900-q-0017",
+        "Penerapan batas lokasi",
+        "Audit resource di luar EU",
+        "Tolak pembuatan di luar wilayah EU yang diizinkan",
+        "Beri tag pada resource di luar EU setelah deployment",
+        "Pilih efek policy yang mencegah permintaan pembuatan yang tidak patuh.",
+        "Aturan lokasi Azure Policy dengan efek deny menolak permintaan pembuatan di luar wilayah yang diizinkan."
+      ]
+    ]
+  ],
+  [
+    "Jaga ketersediaan situs peluncuran",
+    "Situs tiket harus menangani lonjakan trafik mendadak dan tetap berjalan saat datacenter mengalami gangguan tanpa keluar dari wilayahnya. Atur penskalaan komputasi dan penempatannya.",
+    [
+      [
+        "az900-q-0011",
+        "Penskalaan instance VM",
+        "Pertahankan jumlah VM tetap dan ubah ukuran tiap VM secara manual",
+        "Gunakan Virtual Machine Scale Set untuk menambah atau mengurangi instance sesuai permintaan",
+        "Pindahkan satu VM ke ukuran lebih besar hanya setelah gangguan",
+        "Kebutuhannya adalah mengubah jumlah instance saat beban berubah.",
+        "Virtual Machine Scale Sets dapat otomatis menambah atau mengurangi jumlah instance sesuai permintaan."
+      ],
+      [
+        "az900-q-0007",
+        "Penempatan untuk ketahanan datacenter",
+        "Tempatkan kedua web VM dalam satu availability zone",
+        "Tempatkan web VM di availability zone terpisah dalam wilayah yang sama",
+        "Tempatkan kedua web VM di datacenter yang sama",
+        "Pilih penempatan dengan fasilitas datacenter independen di dalam wilayah.",
+        "Availability zone adalah lokasi terpisah dalam satu wilayah dengan daya, pendinginan, dan jaringan yang independen."
+      ]
+    ]
+  ],
+  [
+    "Hubungkan database privat",
+    "VM di virtual network perlu mengakses database terkelola tanpa jalur IP publik. Engineer juga memerlukan akses command-line yang terkendali dari laptop pinjaman selama jendela perubahan.",
+    [
+      [
+        "az900-q-0025",
+        "Jalur jaringan database",
+        "Aktifkan endpoint publik database untuk VM",
+        "Gunakan private endpoint dengan IP privat di virtual network",
+        "Simpan kata sandi database dalam skrip startup VM",
+        "Pastikan layanan dapat dijangkau melalui ruang alamat virtual network.",
+        "Private endpoint memberikan IP privat kepada database di dalam virtual network."
+      ],
+      [
+        "az900-q-0153",
+        "Shell admin sementara",
+        "Instal Azure CLI di laptop pinjaman",
+        "Gunakan Cloud Shell di browser",
+        "Bagikan sesi shell lokal rekan kerja",
+        "Gunakan opsi berbasis browser yang sudah menyediakan tool Azure.",
+        "Cloud Shell menyediakan shell browser dengan Azure CLI atau PowerShell yang siap digunakan dan sudah diautentikasi."
+      ]
+    ]
+  ],
+  [
+    "Pindahkan dan kelola arsip audit",
+    "Firma hukum harus memindahkan arsip besar melalui koneksi lambat, menyimpannya dengan biaya rendah, dan mengirim peringatan sebelum pengeluaran bulanan mencapai batas. Konfigurasikan transfer, tier penyimpanan, dan sinyal pengeluaran.",
+    [
+      [
+        "az900-q-0123",
+        "Transfer arsip massal",
+        "Unggah seluruh 70 TB melalui koneksi internet harian",
+        "Gunakan Azure Data Box untuk transfer offline berskala besar",
+        "Kirim file melalui email kepada administrator penyimpanan",
+        "Pilih metode transfer yang dirancang untuk dataset besar dan kapasitas jaringan terbatas.",
+        "Data Box mengirim perangkat fisik untuk memindahkan data dalam jumlah besar secara offline."
+      ],
+      [
+        "az900-q-0116",
+        "Tier arsip yang jarang dibaca",
+        "Tier Hot",
+        "Tier Archive",
+        "Premium SSD",
+        "Catatan jarang dibaca dan dapat menunggu proses rehidrasi.",
+        "Archive memiliki biaya penyimpanan terendah untuk data yang jarang dibaca dan memerlukan rehidrasi."
+      ],
+      [
+        "az900-q-0143",
+        "Peringatan ambang pengeluaran",
+        "Buat resource lock pada ambang yang dipilih",
+        "Buat peringatan budget Cost Management pada ambang yang dipilih",
+        "Tunggu tagihan bulanan sebelum memeriksa pengeluaran",
+        "Pilih kontrol yang mengirim peringatan saat pengeluaran mencapai jumlah yang dikonfigurasi.",
+        "Budget di Cost Management mengirim peringatan pada ambang yang Anda tetapkan."
+      ],
+      [
+        "az900-q-0145",
+        "Pengelompokan biaya departemen",
+        "Anggap tag resource group otomatis muncul pada setiap VM",
+        "Gunakan Azure Policy untuk menambahkan atau mewariskan tag yang diperlukan",
+        "Cantumkan nama departemen hanya pada nama tampilan VM",
+        "Tag resource memerlukan cara eksplisit agar diterapkan ke resource turunan.",
+        "Tag tidak diwariskan secara default. Azure Policy dapat menambahkan atau mewariskannya."
+      ]
+    ]
+  ]
+]

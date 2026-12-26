@@ -1,0 +1,137 @@
+[
+  [
+    "Release evidence gap",
+    "A claims change is queued for release after the feature demo. The ticket requires quality evidence and an accurate release record.",
+    [
+      [
+        "psmi-q-0001",
+        "Release record status (QA 0/3)",
+        "Done, checks pending",
+        "Not Done, checks pending",
+        "Done, evidence attached",
+        "Show what quality state the record must represent.",
+        "Only work meeting the Definition of Done belongs in the Increment."
+      ]
+    ]
+  ],
+  [
+    "Sprint plan drift",
+    "A new compliance constraint makes one selected item too large, while the Sprint Goal still serves the team. Update the plan and keep the goal achievable.",
+    [
+      [
+        "psmi-q-0014",
+        "Oversized item handling",
+        "Keep scope fixed and omit the constraint",
+        "Negotiate scope with the Product Owner",
+        "Replace the Sprint Goal without discussion",
+        "Protect the goal while adapting the work.",
+        "Developers can negotiate Sprint Backlog scope with the Product Owner as more is learned."
+      ]
+    ]
+  ],
+  [
+    "Blocked test access",
+    "The team cannot reach its required test environment because an account approval is stalled. Record the impediment and assign the next response.",
+    [
+      [
+        "psmi-q-0021",
+        "Impediment response",
+        "Wait silently for the approval",
+        "Ask the Scrum Master to help remove the access blockage",
+        "Mark the test complete without access",
+        "Make the external blocker visible and seek help removing it.",
+        "Helping cause impediments to be removed is part of the Scrum Master's service to the team."
+      ]
+    ]
+  ],
+  [
+    "Shared release decision",
+    "A supplier and internal team contribute to one product increment. Set the quality gate and the release handling for a verified increment before the scheduled review.",
+    [
+      [
+        "psmi-q-0035",
+        "Shared quality rule",
+        "Each team uses its own Definition of Done",
+        "Both teams use the same mutually defined Definition of Done",
+        "Supplier work needs no shared quality rule",
+        "One product needs one shared minimum quality meaning.",
+        "Teams working on one product mutually define and comply with the same Definition of Done."
+      ],
+      [
+        "psmi-q-0043",
+        "Release timing",
+        "Hold every Done Increment until Sprint Review",
+        "Release a Done Increment when appropriate before Sprint Review",
+        "Release work before it meets the Definition of Done",
+        "Check quality first, then decide whether release timing is appropriate.",
+        "A Done Increment may be delivered before the Sprint ends, and Sprint Review is not a release prerequisite."
+      ]
+    ]
+  ],
+  [
+    "Forecast reset",
+    "Two Developers are reassigned during a release forecast period. Update the forecast notes and describe the next executive update.",
+    [
+      [
+        "psmi-q-0075",
+        "Staffing assumption",
+        "Keep the original stable-team assumption",
+        "Use current staffing information and explain the forecast change",
+        "Add the removed capacity to completed work",
+        "Use current capacity so readers can understand the changed forecast.",
+        "A staffing change alters the forecast assumption and should be communicated."
+      ],
+      [
+        "psmi-q-0073",
+        "Forecast presentation",
+        "Publish a single date with no assumptions",
+        "Show scenarios, assumptions, and the decision the forecast supports",
+        "Promise all candidate scope on the original date",
+        "Make uncertainty and the decision context visible to executives.",
+        "Scenarios and assumptions help executives use a forecast appropriately."
+      ]
+    ]
+  ],
+  [
+    "Appointment improvement project",
+    "A patient portal team is deciding whether a reminder change reduced missed appointments. Set the evidence review, backlog response, release quality, and next experiment.",
+    [
+      [
+        "psmi-q-0076",
+        "Outcome measure",
+        "Weekly login count",
+        "Change in missed appointments",
+        "Number of dashboard views",
+        "Measure the outcome named in the Product Goal.",
+        "Usage alone does not show whether the product goal was met."
+      ],
+      [
+        "psmi-q-0078",
+        "Evidence interpretation",
+        "Claim the reminder caused any change",
+        "Compare the outcome and inspect relevant context",
+        "Ignore the outcome until the next quarter",
+        "Check the goal measure and context before attributing cause.",
+        "Related context can affect the outcome, so inspect it before asserting causation."
+      ],
+      [
+        "psmi-q-0042",
+        "Release quality",
+        "Treat requested behavior as sufficient",
+        "Require the change to meet the Definition of Done",
+        "Release after a demo even with required checks open",
+        "A release candidate must meet the team's quality state.",
+        "Work is not part of an Increment until it meets the Definition of Done."
+      ],
+      [
+        "psmi-q-0080",
+        "Next learning step",
+        "Expand rollout without further evidence",
+        "Use a small prototype to test patient understanding",
+        "Close the backlog item as proven",
+        "Run a limited test that informs the next backlog choice.",
+        "A small prototype can provide useful evidence at limited cost."
+      ]
+    ]
+  ]
+]

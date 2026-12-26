@@ -1,0 +1,137 @@
+[
+  [
+    "Log assenti dal SIEM",
+    "Il team di sicurezza non riesce a visualizzare i log delle risorse nel SIEM, mentre il team operativo deve continuare a eseguire query Azure sui dati degli ultimi 30 giorni. Ripristina entrambe le destinazioni e verifica che lo stesso flusso diagnostico raggiunga entrambi i team.",
+    [
+      [
+        "az305-q-0002",
+        "Destinazioni delle impostazioni di diagnostica",
+        "Solo area di lavoro Log Analytics",
+        "Event Hub e area di lavoro Log Analytics",
+        "Solo account di archiviazione",
+        "Verifica quale destinazione inoltra gli eventi a un consumer esterno.",
+        "Event Hub inoltra i log al SIEM, mentre Log Analytics li mantiene disponibili per la risoluzione dei problemi in Azure."
+      ]
+    ]
+  ],
+  [
+    "L'accesso Owner non scade mai",
+    "Una modifica in produzione richiede temporaneamente l'accesso Owner, ma l'assegnazione attuale resta attiva anche dopo la fine del lavoro. Configura l'accesso approvato con traccia di audit e un limite di quattro ore.",
+    [
+      [
+        "az305-q-0008",
+        "Assegnazione Owner per la produzione",
+        "Assegnazione attiva permanente",
+        "Assegnazione PIM idonea con approvazione e attivazione di quattro ore",
+        "Account amministratore condiviso con rotazione della password",
+        "Rendi il ruolo attivabile solo quando il lavoro è approvato.",
+        "PIM rende l'accesso privilegiato limitato nel tempo, soggetto ad approvazione e attribuibile a un amministratore."
+      ]
+    ]
+  ],
+  [
+    "Tag del centro di costo assenti",
+    "Un report finanziario omette diverse nuove risorse perché i relativi tag CostCenter non sono mai stati applicati. Applica il tag durante la distribuzione e conserva i report dei costi basati sui tag.",
+    [
+      [
+        "az305-q-0012",
+        "Gestione del tag CostCenter",
+        "Chiedere ai team di aggiungere volontariamente i tag",
+        "La policy richiede o eredita CostCenter e i costi vengono raggruppati per tag",
+        "Creare un blocco delle risorse su ogni gruppo di risorse",
+        "Usa un controllo che valuti le proprietà delle risorse al momento della creazione.",
+        "Azure Policy può richiedere o ereditare il tag, mentre Cost Management può raggruppare la spesa in base a quel tag."
+      ]
+    ]
+  ],
+  [
+    "Costo del database inattivo",
+    "Un database di sviluppo viene addebitato durante la notte anche quando nessuno lo usa. Riduci il costo delle risorse di calcolo inattive mantenendo il database pronto per l'uso diurno e distribuisci un collo di bottiglia di scrittura separato su più partizioni.",
+    [
+      [
+        "az305-q-0018",
+        "Livello di calcolo SQL per lo sviluppo",
+        "General Purpose con risorse di calcolo allocate",
+        "Risorse di calcolo Serverless con sospensione automatica",
+        "Business Critical con risorse di calcolo allocate",
+        "Cerca un'opzione di calcolo che possa sospendersi quando termina la richiesta.",
+        "Le risorse di calcolo Serverless possono sospendersi automaticamente e, durante la sospensione, vengono addebitati i costi di archiviazione."
+      ],
+      [
+        "az305-q-0022",
+        "Chiave di partizione Cosmos DB",
+        "userId con pochi utenti ad alto volume",
+        "Chiave ad alta cardinalità con accessi bilanciati",
+        "Consistenza forte mantenendo userId invariato",
+        "Una modifica della consistenza non ridistribuisce le scritture tra le chiavi di partizione.",
+        "Una chiave con molti valori usati in modo uniforme riduce le partizioni sovraccariche distribuendo il carico."
+      ]
+    ]
+  ],
+  [
+    "Ripristino regionale e accesso SQL stabile",
+    "Un'esercitazione per un'interruzione regionale ha rilevato che il ripristino delle VM è manuale e che la connessione dell'applicazione cambia dopo il failover SQL. Definisci il ripristino ordinato delle VM e mantieni stabile l'endpoint del database.",
+    [
+      [
+        "az305-q-0032",
+        "Orchestrazione del ripristino regionale delle VM",
+        "Ripristino con Azure Backup e avvio manuale",
+        "Piano di ripristino Site Recovery con passaggi ordinati",
+        "Zone di disponibilità nella regione primaria",
+        "Usa il servizio che replica le VM e può sequenziare le azioni di ripristino.",
+        "Un piano di ripristino Site Recovery ordina il failover regionale delle VM e supporta script o passaggi manuali."
+      ],
+      [
+        "az305-q-0037",
+        "Connessione SQL tra aree geografiche",
+        "Endpoint di read scale-out",
+        "Endpoint listener del failover group",
+        "Solo database primario con ridondanza di zona",
+        "Il client richiede un listener che segua la regione attualmente primaria.",
+        "Un failover group fornisce un endpoint listener che segue il database primario dopo il failover."
+      ]
+    ]
+  ],
+  [
+    "Piattaforma privata di elaborazione degli eventi",
+    "Un team sta trasferendo una funzione attivata da blob in una rete privata e standardizzando l'accesso API dei partner. Mantieni la funzione in grado di scalare fino a zero, rendi privati i servizi dati e gestisci i controlli API tramite un unico gateway gestito.",
+    [
+      [
+        "az305-q-0045",
+        "Piano di hosting della funzione",
+        "Piano App Service dedicato",
+        "Flex Consumption con integrazione VNet",
+        "Consumption senza integrazione VNet",
+        "Soddisfa il requisito di rete privata mantenendo la scalabilità a zero basata sugli eventi.",
+        "Flex Consumption supporta l'integrazione VNet e la scalabilità a zero basata sugli eventi."
+      ],
+      [
+        "az305-q-0058",
+        "Accesso di rete a Storage e SQL",
+        "Endpoint pubblici con service endpoint",
+        "Private endpoint, DNS privato, accesso pubblico disabilitato",
+        "Regole NSG sulle risorse PaaS",
+        "Gli indirizzi privati richiedono la risoluzione dei nomi e l'accesso pubblico deve essere disattivato.",
+        "I private endpoint forniscono indirizzi IP privati, mentre il DNS privato e l'accesso pubblico disabilitato mantengono il traffico sui percorsi privati."
+      ],
+      [
+        "az305-q-0048",
+        "Gateway API per i partner",
+        "Solo Application Gateway",
+        "Azure API Management",
+        "Azure Load Balancer",
+        "Il requisito include versioni API e un portale per sviluppatori, oltre all'instradamento di base.",
+        "API Management offre policy per API gateway, versioni, prodotti e un portale per sviluppatori."
+      ],
+      [
+        "az305-q-0026",
+        "Trasferimento dati notturno",
+        "Azure Event Grid",
+        "Pipeline Azure Data Factory con self-hosted integration runtime",
+        "Azure Service Bus",
+        "Il workflow deve copiare e trasformare dati da origini locali e cloud.",
+        "Le pipeline Data Factory pianificano operazioni di copia e trasformazione e possono collegarsi a origini locali tramite un self-hosted integration runtime."
+      ]
+    ]
+  ]
+]

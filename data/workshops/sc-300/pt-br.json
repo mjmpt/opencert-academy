@@ -1,0 +1,137 @@
+[
+  [
+    "Recupere a conta de convidado",
+    "Um parceiro mudou de empresa e não consegue mais usar o endereço de email associado a uma conta de convidado existente. Mantenha o objeto atual, as associações a grupos e o acesso a aplicativos enquanto envia um novo convite.",
+    [
+      [
+        "sc300-q-0010",
+        "Recuperação de convite de convidado",
+        "Excluir o convidado e convidar o novo endereço",
+        "Redefinir o status de resgate e enviar um novo convite",
+        "Remover todas as associações a grupos antes de convidar",
+        "Mantenha o objeto de convidado existente e atualize o link de resgate.",
+        "Redefinir o status de resgate preserva o ID do objeto de convidado, as associações e as permissões, permitindo um novo convite."
+      ]
+    ]
+  ],
+  [
+    "Restrinja a visualização do diretório por convidados",
+    "Um chamado de conformidade informa que convidados B2B podem navegar pelas entradas do diretório além dos próprios perfis. Defina a opção do tenant para impedir que um convidado enumere outros usuários, grupos ou associações.",
+    [
+      [
+        "sc300-q-0009",
+        "Restrição de acesso de usuário convidado",
+        "Convidados podem ler todos os usuários",
+        "Convidados podem acessar somente as propriedades e associações do próprio objeto",
+        "Convidados podem listar usuários, mas não grupos",
+        "Escolha a opção de visibilidade do diretório mais restritiva.",
+        "Restringir o acesso de convidados às próprias propriedades e associações bloqueia a enumeração do diretório."
+      ]
+    ]
+  ],
+  [
+    "Restaure um funcionário excluído",
+    "Um administrador excluiu uma conta de funcionário somente na nuvem há menos de duas semanas e não a removeu permanentemente. Restaure a conta original para que o funcionário mantenha a mesma identidade e a maioria das associações.",
+    [
+      [
+        "sc300-q-0005",
+        "Recuperação de usuário excluído",
+        "Criar uma conta substituta com o mesmo nome",
+        "Restaurar o usuário excluído temporariamente em até 30 dias",
+        "Aguardar a remoção permanente do objeto excluído",
+        "Recupere o objeto existente antes que o período de retenção termine.",
+        "Um usuário excluído temporariamente pode ser recuperado por 30 dias, com o Object ID original e a maioria das associações."
+      ]
+    ]
+  ],
+  [
+    "Prepare canais compartilhados confiáveis",
+    "Dois tenants parceiros estão configurando canais compartilhados do Teams sem objetos de convidado. Eles também precisam de provisionamento automático do ciclo de vida do usuário e de nenhuma solicitação de consentimento ao convidar. Habilite as configurações necessárias entre tenants.",
+    [
+      [
+        "sc300-q-0011",
+        "B2B direct connect",
+        "Habilitar somente o acesso de entrada",
+        "Habilitar B2B direct connect para acesso de entrada e saída",
+        "Criar contas de convidado para cada usuário de canal compartilhado",
+        "A confiança para canais compartilhados exige configurações de entrada e saída correspondentes.",
+        "B2B direct connect oferece suporte a canais compartilhados sem objetos de convidado e precisa estar habilitado nas duas direções."
+      ],
+      [
+        "sc300-q-0012",
+        "Provisionamento de usuários entre tenants",
+        "Criar manualmente contas de convidado nos dois tenants",
+        "Habilitar sincronização entre tenants e resgatar convites automaticamente nas configurações de entrada e saída",
+        "Habilitar o resgate de convites somente no tenant de origem",
+        "Use a sincronização para atualizações do ciclo de vida e configure o resgate automático nos dois lados.",
+        "A sincronização entre tenants provisiona e atualiza usuários, enquanto o resgate automático nas duas direções elimina solicitações de consentimento."
+      ]
+    ]
+  ],
+  [
+    "Defina o escopo do aplicativo e o caminho de consentimento",
+    "Um portal corporativo atende funcionários e convidados B2B que já têm contas de convidado no tenant. Permita que usuários consintam por conta própria somente com permissões básicas de publishers verificados e encaminhe outras solicitações a um fluxo administrativo auditável.",
+    [
+      [
+        "sc300-q-0041",
+        "Público-alvo do registro do aplicativo",
+        "Contas em qualquer provedor de identidade",
+        "Contas somente neste diretório organizacional",
+        "Somente contas Microsoft pessoais",
+        "Convidados B2B entram usando objetos de convidado no tenant host.",
+        "Convidados B2B usam contas de convidado no tenant host, portanto o aplicativo deve ser de tenant único."
+      ],
+      [
+        "sc300-q-0039",
+        "Consentimento e revisão do usuário",
+        "Permitir consentimento para qualquer aplicativo e permissão",
+        "Permitir publishers verificados e permissões de baixo risco, com fluxo de consentimento do administrador",
+        "Desabilitar o consentimento do usuário e não oferecer fluxo de solicitação",
+        "Mantenha o consentimento autônomo de baixo risco e encaminhe outras solicitações para revisão.",
+        "Restringir o consentimento a publishers verificados e permissões de baixo risco encaminha outras solicitações ao fluxo administrativo."
+      ]
+    ]
+  ],
+  [
+    "Proteja o acesso do parceiro, do convite à revisão",
+    "O email de contato de um parceiro mudou durante uma revisão trimestral de acesso. Atualize o convite, exija que consultores aceitem o NDA vigente e revise o acesso a aplicativos com sugestões de inatividade. Garanta que usuários reprovados percam o acesso ao aplicativo após a revisão.",
+    [
+      [
+        "sc300-q-0040",
+        "Coleção My Apps",
+        "Adicionar o aplicativo a Finance Apps para conceder permissão aos usuários",
+        "Usar a coleção para organizar blocos de usuários já autorizados a acessar o aplicativo",
+        "Adicionar o aplicativo à coleção sem atribuir usuários",
+        "Mantenha a apresentação separada da atribuição de acesso.",
+        "Coleções de aplicativos organizam blocos para usuários já autorizados a acessar um aplicativo. Adicionar um aplicativo não concede permissões."
+      ],
+      [
+        "sc300-q-0055",
+        "Auxiliar de decisão para usuário inativo",
+        "Desativar sugestões de inatividade de entrada",
+        "Habilitar o auxiliar de decisão No sign-in within 30 days",
+        "Sugerir aprovação quando não houver entrada recente",
+        "Configure o auxiliar para o período de inatividade indicado.",
+        "O auxiliar de decisão apresenta recomendações automáticas de aprovação ou negação com base na inatividade de entrada."
+      ],
+      [
+        "sc300-q-0056",
+        "Exigência de atribuição de aplicativo empresarial",
+        "Definir Assignment required? como No",
+        "Definir Assignment required? como Yes",
+        "Permitir que qualquer usuário do tenant entre, independentemente da atribuição",
+        "Verifique se o aplicativo exige as atribuições de Users and groups no momento da entrada.",
+        "Com Assignment required? definido como No, os usuários ainda podem receber tokens depois de serem removidos da lista de atribuições do aplicativo."
+      ],
+      [
+        "sc300-q-0054",
+        "Remoção de grupo sincronizado",
+        "Aguardar a remoção automática dos membros sincronizados pelo Entra",
+        "Remover as associações negadas no AD DS local",
+        "Converter o grupo sincronizado em grupo na nuvem durante a revisão",
+        "Faça a alteração de associação no diretório que controla o grupo sincronizado.",
+        "O AD DS local é a autoridade dos grupos sincronizados, portanto as revisões do Entra não podem gravar remoções de volta automaticamente."
+      ]
+    ]
+  ]
+]

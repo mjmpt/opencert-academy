@@ -1,0 +1,137 @@
+[
+  [
+    "Recuperação do DHCP",
+    "Um laptop não consegue acessar os serviços do escritório depois de mudar de mesa. Restaure o endereçamento automático e confirme que ele recebe uma concessão roteável.",
+    [
+      [
+        "ccst-q-0013",
+        "Endereço IPv4",
+        "169.254.12.8",
+        "Endereço do escritório atribuído por DHCP",
+        "0.0.0.0/0 estático",
+        "Um endereço 169.254 indica um fallback local. Primeiro, verifique a atribuição da concessão.",
+        "Um endereço link-local de fallback aparece quando a atribuição IPv4 por DHCP falha."
+      ]
+    ]
+  ],
+  [
+    "Qualidade de chamadas de voz",
+    "Um telefone de mesa apresenta chamadas com cortes, enquanto usuários próximos relatam acesso normal aos dados. Identifique o padrão de atraso e colete uma comparação útil.",
+    [
+      [
+        "ccst-q-0005",
+        "Classificação do sintoma da chamada",
+        "Baixo throughput",
+        "Jitter alto",
+        "Largura de banda alta",
+        "Compare a variação dos valores de atraso, não a taxa de transferência em massa.",
+        "A variação do atraso é jitter e pode prejudicar a voz mesmo quando o throughput é alto."
+      ]
+    ]
+  ],
+  [
+    "Transferência segura de dispositivos",
+    "Um técnico precisa transferir arquivos de configuração de um switch para um servidor. Escolha um transporte que proteja as credenciais e o conteúdo dos arquivos.",
+    [
+      [
+        "ccst-q-0015",
+        "Método de transferência de arquivos",
+        "FTP na TCP 21",
+        "SFTP sobre SSH na TCP 22",
+        "TFTP na UDP 69",
+        "Use o método de transferência aprovado dentro de um protocolo criptografado de administração remota.",
+        "SFTP funciona sobre SSH e criptografa as credenciais e os dados dos arquivos."
+      ]
+    ]
+  ],
+  [
+    "Correção da subnet da filial",
+    "Dois sites precisam de acesso VPN roteado e a subnet de suporte precisa acomodar sessenta hosts. Corrija a sobreposição de endereços e escolha uma máscara adequada.",
+    [
+      [
+        "ccst-q-0018",
+        "LAN da filial A (B = 192.168.1.0/24)",
+        "192.168.1.0/24",
+        "10.20.1.0/24",
+        "192.168.1.0/24 nos dois sites",
+        "Atribua uma subnet exclusiva a cada site roteado para que as rotas da VPN não sejam ambíguas.",
+        "Subnets roteadas idênticas em dois sites geram ambiguidade, então a numeração deve ser exclusiva."
+      ],
+      [
+        "ccst-q-0020",
+        "Máscara da subnet de suporte",
+        "255.255.255.224",
+        "255.255.255.192",
+        "255.255.255.0",
+        "Seis bits de host fornecem 62 endereços utilizáveis, o suficiente para a necessidade informada.",
+        "Uma máscara /26 é 255.255.255.192 e fornece 62 hosts utilizáveis."
+      ]
+    ]
+  ],
+  [
+    "Revisão de acesso ao switch",
+    "Uma estação de trabalho transferida foi conectada a uma VLAN de impressoras e um administrador remoto ainda usa uma sessão exposta em texto simples. Corrija as duas configurações de acesso.",
+    [
+      [
+        "ccst-q-0051",
+        "VLAN da porta da estação de trabalho",
+        "VLAN de impressoras",
+        "VLAN de dados de usuários",
+        "Trunk com todas as VLANs",
+        "Coloque a estação de trabalho no domínio de broadcast e no escopo de endereçamento destinado aos usuários.",
+        "A associação à VLAN errada atribui à estação o escopo incorreto e a separa dos recursos dos usuários."
+      ],
+      [
+        "ccst-q-0061",
+        "Administração remota do switch",
+        "Telnet",
+        "SSH",
+        "Console HTTP",
+        "Escolha acesso autenticado e criptografado por comandos para a administração de produção.",
+        "SSH fornece acesso autenticado e criptografado por comandos."
+      ]
+    ]
+  ],
+  [
+    "Investigação de interrupção no escritório",
+    "Durante um incidente de serviço, os usuários não conseguem acessar um compartilhamento pelo nome e a equipe de rede precisa de evidências reproduzíveis antes de fazer mudanças. Defina o diagnóstico e o fluxo de evidências.",
+    [
+      [
+        "ccst-q-0058",
+        "Teste de resolução de nomes",
+        "Tratar o sucesso de ping numérico como prova de que o DNS funciona",
+        "Comparar a consulta de nome com o acesso pelo endereço numérico",
+        "Alterar imediatamente as regras do firewall",
+        "Se o acesso numérico funcionar, mas o nome falhar, teste a resolução como uma etapa separada.",
+        "Alcançar o endereço numérico enquanto o nome falha isola o problema de resolução de nomes."
+      ],
+      [
+        "ccst-q-0057",
+        "Entrega da captura",
+        "Captura ativa não salva no laptop do técnico",
+        "Captura salva com contexto para revisão por um colega",
+        "Captura de tela de apenas um pacote",
+        "Preserve a captura e o contexto do incidente para que outro analista possa aplicar filtros novamente.",
+        "Uma evidência salva pode ser reaberta e verificada de forma independente."
+      ],
+      [
+        "ccst-q-0054",
+        "Método de mudança",
+        "Alterar cabo, IP e permissão em conjunto",
+        "Alterar uma variável e testar novamente",
+        "Aplicar todas as correções suspeitas antes de registrar os resultados",
+        "Mantenha cada teste atribuível, alterando uma variável por vez.",
+        "Alterar uma variável por vez mostra qual ação afetou o serviço."
+      ],
+      [
+        "ccst-q-0069",
+        "Detalhes para escalonamento do firewall",
+        "Informar apenas que o aplicativo está bloqueado",
+        "Fornecer origem, destino, protocolo, porta e evidências relevantes dos logs",
+        "Solicitar uma regra ampla de permissão",
+        "Forneça ao administrador do firewall o fluxo exato e as evidências necessárias para localizar a regra decisiva.",
+        "Detalhes precisos do fluxo e dos logs identificam a decisão relevante do firewall."
+      ]
+    ]
+  ]
+]

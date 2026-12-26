@@ -109,6 +109,34 @@ func (p *Page) StaticCSP() string { return staticCSP }
 
 // staticKeys are the shared labels in each browser dictionary.
 var staticKeys = []string{
+	"nav.exams", "quality.title", "quality.checked", "quality.review", "quality.last",
+	"quality.reviewNote", "quality.match", "quality.languages", "quality.official",
+	"quality.unknown", "quality.retire", "quality.lesson", "quality.question",
+	"quality.lab", "quality.gap", "quality.note", "quality.name",
+	"quality.version", "quality.coverage", "quality.fresh", "quality.stale",
+	"quality.empty", "road.title", "road.intro", "road.role",
+	"road.stage", "road.recommend", "road.why", "road.choice",
+	"road.compare", "road.compareWith", "road.shared", "road.overlap",
+	"road.none", "road.skills", "road.work", "road.progress",
+	"road.prereq", "road.vendor", "road.saved", "road.save",
+	"road.current", "road.complete", "road.start", "road.track",
+	"road.level", "road.course", "road.cloud-admin", "road.cloud-architect",
+	"road.network-admin", "road.network-engineer", "road.security-analyst", "road.security-engineer",
+	"road.security-architect", "road.linux-admin", "road.systems-admin", "road.virtualization",
+	"road.devops", "road.platform", "road.developer", "road.data-analyst",
+	"road.data-engineer", "road.ai-engineer", "road.service-manager", "road.project-manager",
+	"skill.cloud", "skill.network", "skill.security", "skill.identity",
+	"skill.storage", "skill.governance", "skill.architecture", "skill.operations",
+	"skill.automation", "skill.linux", "skill.windows", "skill.software",
+	"skill.data", "skill.ai", "skill.monitoring", "skill.delivery",
+	"skill.leadership", "skill.service", "skill.virtualization", "skill.containers",
+	"skill.testing", "work.title", "work.intro", "work.incident",
+	"work.challenge", "work.capstone", "work.check", "work.reset",
+	"work.hint", "work.more", "work.solution", "work.retry",
+	"work.fixed", "work.success", "work.start", "work.progress",
+	"work.evidence", "work.coached", "work.initial", "work.setting",
+	"work.next", "work.continue", "work.saved", "work.hints",
+	"work.try", "work.go",
 	"dash.title", "dash.choose", "dash.today", "dash.prep",
 	"dash.formula", "dash.lessons", "dash.labs", "dash.confident",
 	"dash.remaining", "dash.plan", "dash.date", "dash.minutes",
@@ -277,6 +305,8 @@ type staticExam struct {
 }
 
 type staticQuestionFile struct {
+	Projects  []content.Project      `json:"projects,omitempty"`
+	Quality   content.Quality        `json:"quality"`
 	Exam      staticExam             `json:"exam"`
 	Lessons   map[string][2]string   `json:"lessons"`
 	Study     map[string]staticStudy `json:"study"`
@@ -334,20 +364,30 @@ func objectiveLessonLinks(lib *content.Library, exam, lang, base string) map[str
 	return links
 }
 
+type coverageSummary struct {
+	Checked    string `json:"checked"`
+	Objectives int    `json:"objectives"`
+	Covered    int    `json:"covered"`
+	Questions  int    `json:"questions"`
+	Projects   int    `json:"projects"`
+}
+
 // staticCourse is one course in a course index (data/c/<lang>.json): what
 // static.js needs for "My courses", the resume link and offline saving.
 type staticCourse struct {
-	Labs    []string    `json:"labs,omitempty"`
-	Name    string      `json:"n"`
-	Vendor  string      `json:"v"`
-	Level   string      `json:"lv"`
-	Href    string      `json:"h"`
-	Lessons [][3]string `json:"l"` // id, title, page
-	Langs   []string    `json:"langs"`
-	Outline string      `json:"outline,omitempty"`
-	UI      string      `json:"ui,omitempty"`
-	QSrc    string      `json:"q,omitempty"` // question file
-	Assets  []string    `json:"assets,omitempty"`
+	Coverage coverageSummary `json:"coverage"`
+	Minutes  int             `json:"minutes"`
+	Labs     []string        `json:"labs,omitempty"`
+	Name     string          `json:"n"`
+	Vendor   string          `json:"v"`
+	Level    string          `json:"lv"`
+	Href     string          `json:"h"`
+	Lessons  [][3]string     `json:"l"` // id, title, page
+	Langs    []string        `json:"langs"`
+	Outline  string          `json:"outline,omitempty"`
+	UI       string          `json:"ui,omitempty"`
+	QSrc     string          `json:"q,omitempty"` // question file
+	Assets   []string        `json:"assets,omitempty"`
 }
 
 var (
@@ -435,6 +475,15 @@ func (s *Server) Export(out, base string, logf func(string, ...any)) (ExportResu
 		return write(strings.TrimPrefix(p, "/")+"index.html", b)
 	}
 
+	if s.lib.Paths != nil {
+		roads, err := s.lib.Roadmaps()
+		if err != nil {
+			return res, err
+		}
+		if err := writeJSON("data/roadmaps.json", roads); err != nil {
+			return res, err
+		}
+	}
 	// Pages, language by language.
 	for _, l := range i18n.Supported {
 		list := []string{"/", "/about/", "/privacy/", "/terms/", "/search/", "/paths/", "/my/", "/progress/"}
@@ -494,6 +543,9 @@ func (s *Server) Export(out, base string, logf func(string, ...any)) (ExportResu
 		}
 	}
 
+	// Reuse each native report for the catalog. A fallback route points to
+	// exactly the same edition as its question file.
+	summaries := map[string]coverageSummary{}
 	// Question files: one per exam and course language.
 	for i := range s.lib.Registry.Exams {
 		e := &s.lib.Registry.Exams[i]
@@ -508,8 +560,20 @@ func (s *Server) Export(out, base string, logf func(string, ...any)) (ExportResu
 		if !native["en"][e.ID] {
 			langs = append(langs, "en")
 		}
+		var original []content.Project
 		for _, l := range langs {
-			f := staticQuestionFile{Exam: head, Lessons: objectiveLessonLinks(s.lib, e.ID, l, base), Study: courseStudy(s.lib, e.ID, l)}
+			f := staticQuestionFile{Exam: head, Quality: content.CourseQuality(s.lib, e.ID, l), Lessons: objectiveLessonLinks(s.lib, e.ID, l, base), Study: courseStudy(s.lib, e.ID, l)}
+			if s.lib.Paths != nil && s.lib.Paths.ForExam(e.ID) != nil {
+				projects, err := s.lib.ProjectSet(e.ID, l, original)
+				if err != nil {
+					return res, err
+				}
+				if l == "en" {
+					original = projects
+				}
+				f.Projects = projects
+				f.Quality.MapProjects(s.lib, l, projects)
+			}
 			for _, d := range e.Domains {
 				f.Exam.Domains = append(f.Exam.Domains, staticDomain{ID: d.ID, Name: s.lib.DomainName(e.ID, l, d.ID, d.Name), Weight: d.WeightValue()})
 			}
@@ -537,6 +601,13 @@ func (s *Server) Export(out, base string, logf func(string, ...any)) (ExportResu
 				f.Questions = append(f.Questions, sq)
 			}
 			rel := "data/q/" + l + "/" + e.ID + ".json"
+			summary := coverageSummary{Checked: f.Quality.Checked, Objectives: len(f.Quality.Objectives), Questions: f.Quality.Questions, Projects: len(f.Projects)}
+			for _, o := range f.Quality.Objectives {
+				if o.Lessons > 0 && o.Questions > 0 {
+					summary.Covered++
+				}
+			}
+			summaries[base+"/"+rel] = summary
 			links["/"+rel] = true
 			if err := writeJSON(rel, f); err != nil {
 				return res, err
@@ -554,7 +625,7 @@ func (s *Server) Export(out, base string, logf func(string, ...any)) (ExportResu
 				continue
 			}
 			info := s.courseInfo(e.ID, l)
-			sc := staticCourse{Name: e.Name, Vendor: e.Vendor, Level: info.Level, Href: base + "/" + l + "/exams/" + e.ID + "/",
+			sc := staticCourse{Minutes: c.Minutes, Name: e.Name, Vendor: e.Vendor, Level: info.Level, Href: base + "/" + l + "/exams/" + e.ID + "/",
 				Langs: s.lib.ActiveCourseLangs(e.ID)}
 			hasInteractive := false
 			for _, ls := range c.Lessons {
@@ -578,6 +649,7 @@ func (s *Server) Export(out, base string, logf func(string, ...any)) (ExportResu
 					ql = l
 				}
 				sc.QSrc = base + "/data/q/" + ql + "/" + e.ID + ".json"
+				sc.Coverage = summaries[sc.QSrc]
 			}
 			nativeLang := l
 			if !native[l][e.ID] {

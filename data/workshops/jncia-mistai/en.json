@@ -1,0 +1,137 @@
+[
+  [
+    "AP reboot during outage",
+    "A store AP rebooted during a WAN outage and lost its site settings. Restore service through the power event, then confirm a returning client can join.",
+    [
+      [
+        "mist-q-0003",
+        "Site AP Config Persistence",
+        "Disabled",
+        "Enabled",
+        "Enabled only on the organization",
+        "Check what the AP must retain locally.",
+        "Site-level persistence lets the AP keep its full configuration through a power failure and serve clients without cloud access."
+      ]
+    ]
+  ],
+  [
+    "AP missing from inventory",
+    "A newly delivered AP is claimed by a different organization and cannot be assigned to your site. Resolve ownership before the change window closes.",
+    [
+      [
+        "mist-q-0014",
+        "Previous organization release",
+        "Reset the AP again",
+        "Release it from the previous organization inventory",
+        "Assign it to a site in the new organization",
+        "A reset does not clear cloud ownership.",
+        "The previous organization must release a claimed AP from its inventory, or Mist Support must verify ownership."
+      ]
+    ]
+  ],
+  [
+    "Alert email not arriving",
+    "The operations team sees alerts in Mist but receives no email. Enable delivery for the on-call admin and verify the alert subscription.",
+    [
+      [
+        "mist-q-0051",
+        "Admin email notifications",
+        "Rely on template membership",
+        "Enable email notifications in My Account",
+        "Enable only browser notifications",
+        "Check the individual account preference.",
+        "Each administrator must enable email notifications in My Account to receive alert emails."
+      ]
+    ]
+  ],
+  [
+    "Provision new switch sites",
+    "A rollout needs one switch template for shared RADIUS and VLAN settings, with a site exception and a per-switch port fix. Keep the exception hierarchy predictable.",
+    [
+      [
+        "mist-q-0017",
+        "Structured setting scope",
+        "Switch, then site, then global template",
+        "Global template, then site, then switch",
+        "Site only, with no switch override",
+        "Start at the broadest structured setting.",
+        "Structured switch settings follow global organization, site, then individual switch overrides."
+      ],
+      [
+        "mist-q-0025",
+        "Unassigned AP site assignment",
+        "Match any unclaimed AP by serial number",
+        "Match claimed APs using AP name, LLDP name, or subnet",
+        "Assign only after the AP is manually named in the portal",
+        "Use a supported attribute on a claimed unassigned AP.",
+        "Auto-provisioning evaluates supported AP attributes against pre-created sites."
+      ]
+    ]
+  ],
+  [
+    "Tune roaming without disruption",
+    "A campus reports sticky clients after an SSID change. Keep assisted roaming enabled and use a separate WLAN option to handle gateway loss.",
+    [
+      [
+        "mist-q-0029",
+        "802.11r WLAN setting",
+        "Disable 802.11k and 802.11v by default",
+        "Enable 802.11r on the WLAN when clients support it",
+        "Force the infrastructure to choose every client roam",
+        "Choose the per-WLAN fast-transition control.",
+        "802.11k and 802.11v are enabled by default, while 802.11r can be enabled per WLAN."
+      ],
+      [
+        "mist-q-0032",
+        "WLAN gateway failure behavior",
+        "Keep the WLAN active and force clients to reconnect every minute",
+        "Disable the WLAN when its default gateway is unreachable",
+        "Disable all site radios when one gateway probe fails",
+        "Use the WLAN-level failure option for the gateway condition.",
+        "Mist provides per-WLAN options to disable service when the AP default gateway is unreachable."
+      ]
+    ]
+  ],
+  [
+    "Restore branch access assurance",
+    "A branch must keep cached client authentication during a WAN interruption and maintain an orderly return to cloud service. Validate survivability and the authentication path.",
+    [
+      [
+        "mist-q-0045",
+        "Site survivability host",
+        "Enable survivability only in the cloud portal",
+        "Enable survivability on an on-site Mist Edge",
+        "Cache every client whether it authenticated before or not",
+        "Place the survivability function at the branch.",
+        "Access Assurance Site Survivability runs on Mist Edge and caches clients that authenticated in the configured past period."
+      ],
+      [
+        "mist-q-0040",
+        "Mist-managed authentication transport",
+        "Send authentication requests in cleartext UDP 1812 to the cloud",
+        "Use outbound RadSec over TCP 2083",
+        "Tunnel requests over TCP 443 through the AP management session",
+        "Select the documented encrypted authentication channel.",
+        "Mist-managed APs and EX switches send authentication requests through a TLS-encrypted RadSec tunnel on TCP 2083."
+      ],
+      [
+        "mist-q-0013",
+        "AP cloud access rule",
+        "Allow inbound TCP 443 from the internet to each AP",
+        "Allow outbound TCP 443, DNS, DHCP, and NTP as required",
+        "Permit only UDP 1812 and block DNS",
+        "Check the AP's outbound cloud dependencies.",
+        "APs need outbound TCP 443 plus DNS, initial DHCP, and NTP services to reach Mist."
+      ],
+      [
+        "mist-q-0008",
+        "Branch operator role",
+        "Organization-wide Helpdesk with write access",
+        "Site-scoped Network Admin",
+        "Installer role for ongoing site configuration",
+        "Limit write access to the authorized site group.",
+        "A scoped Network Admin can read and write allowed sites but cannot change organization-level settings."
+      ]
+    ]
+  ]
+]

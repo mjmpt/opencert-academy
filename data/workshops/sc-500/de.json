@@ -1,0 +1,137 @@
+[
+  [
+    "Adminaktivierung",
+    "Bei einer Überprüfung privilegierter Zugriffe wurde dauerhaft zugewiesener Adminzugriff festgestellt. Verlangen Sie eine berechtigte Zuweisung und eine starke Verifizierung bei der Aktivierung.",
+    [
+      [
+        "sc500-q-0001",
+        "Zuweisungstyp",
+        "Dauerhafter Global Administrator",
+        "Für PIM berechtigte Zuweisung + Conditional Access authentication context (FIDO2 MFA)",
+        "Aktive PIM-Zuweisung",
+        "Verwenden Sie für die reguläre Administration zeitlich begrenzten Zugriff.",
+        "Berechtigte Zuweisungen vermeiden dauerhaft bestehende Privilegien."
+      ]
+    ]
+  ],
+  [
+    "Unerwartete Zustimmung",
+    "Ein Mitarbeiter hat einer nicht verifizierten App zugestimmt. Begrenzen Sie ihren Zugriff im Tenant und erhalten Sie die Möglichkeit, die Berechtigung zu überprüfen.",
+    [
+      [
+        "sc500-q-0002",
+        "App-Kontrolle im Tenant",
+        "Service Principal aktiviert lassen",
+        "Service Principal deaktivieren und OAuth-Berechtigungen entfernen",
+        "Postfach des Benutzers löschen",
+        "Bearbeiten Sie den Service Principal des Tenants und dessen Berechtigungen.",
+        "Durch Deaktivieren der App und Entfernen der Berechtigungen wird ihr delegierter Zugriff widerrufen."
+      ]
+    ]
+  ],
+  [
+    "Storage-Firewall",
+    "Eine VM in derselben Region erhält 403-Antworten von einem Storage Account. Stellen Sie den erforderlichen privaten Pfad für die Workload wieder her, ohne alle Netzwerke freizugeben.",
+    [
+      [
+        "sc500-q-0017",
+        "Netzwerkausnahme",
+        "Nur die öffentliche IP-Adresse der VM zulassen",
+        "Eine VNet-Subnetzregel oder einen Private Endpoint hinzufügen",
+        "Standardaktion auf Allow setzen",
+        "Datenverkehr innerhalb derselben Region kann interne Azure-IP-Adressen verwenden.",
+        "Eine VNet-Regel oder ein Private Endpoint ermöglicht den vorgesehenen Netzwerkzugriff."
+      ]
+    ]
+  ],
+  [
+    "Hochgeladene Dateien schützen",
+    "Ein Dokumenteneingangsdienst scannt hochgeladene Dateien. Backoffice-Benutzer dürfen nur bereinigte Dateien erhalten, während das Sicherheitsteam die Scanereignisse aufbewahrt.",
+    [
+      [
+        "sc500-q-0018",
+        "Leseberechtigung",
+        "Lesen bis zum Eingang einer Warnung zulassen",
+        "Scan-Tags mit Event-Grid-Quarantäne und einer ABAC-Lesebedingung verwenden",
+        "Jeden Upload sofort löschen",
+        "Machen Sie die Leseentscheidung vom Scanergebnis abhängig.",
+        "Das Tag und die ABAC-Bedingung können Lesezugriffe bis zu einem unbedenklichen Scanergebnis blockieren."
+      ],
+      [
+        "sc500-q-0019",
+        "Richtlinie für gemeinsam verwendete Schlüssel",
+        "Kontoschlüssel für Legacy-Apps zulassen",
+        "Shared-Key-Zugriff deaktivieren",
+        "Kontoschlüssel wöchentlich wechseln",
+        "Richten Sie die Storage-Authentifizierung an der Vorgabe aus, ausschließlich Entra zu verwenden.",
+        "Bei deaktiviertem Shared Key werden mit Schlüsseln autorisierte Anforderungen abgelehnt."
+      ]
+    ]
+  ],
+  [
+    "Adminzugriff absichern",
+    "Eine Abonnementänderung muss eingehenden Fernzugriff einschränken und eine sichere Einführung gewährleisten. Bestätigen Sie die wirksame Netzwerkregel, bevor Sie die Änderung als bereit erklären.",
+    [
+      [
+        "sc500-q-0026",
+        "Zentrale Netzwerkkontrolle",
+        "Auf die NSG jedes Subnetzes vertrauen",
+        "Eine AVNM-Sicherheitsadministratorregel vom Typ Deny anwenden",
+        "Eine lokale NSG-Regel vom Typ Allow hinzufügen",
+        "Verwenden Sie eine Kontrolle, die vor lokalen NSG-Regeln ausgewertet wird.",
+        "AVNM-Sicherheitsadministratorregeln können Datenverkehr trotz lokaler NSG-Allow-Regeln ablehnen."
+      ],
+      [
+        "sc500-q-0004",
+        "Einführung der Richtlinie",
+        "Sofort für alle Administratoren erzwingen",
+        "Report-only verwenden und Notfallkonten ausschließen",
+        "Alle Administratoren dauerhaft ausschließen",
+        "Ermitteln Sie die Auswirkungen vor der Erzwingung und erhalten Sie den Notfallzugriff.",
+        "Report-only protokolliert die Auswirkungen, ohne Anmeldungen zu blockieren."
+      ]
+    ]
+  ],
+  [
+    "Sichere Servicebereitstellung",
+    "Bei einer Veröffentlichung kommen eine neue Web-Workload und ein Backup Vault für die Produktion hinzu. Richten Sie Kontrollen ein, die die Angriffsfläche verringern und Wiederherstellungsdaten schützen. Prüfen Sie anschließend die wirksame Netzwerkrichtlinie.",
+    [
+      [
+        "sc500-q-0044",
+        "Registry-Tarif",
+        "Basic",
+        "Premium",
+        "Standard",
+        "Wählen Sie einen Tarif mit Unterstützung für Private Link und kundenseitig verwaltete Schlüssel.",
+        "ACR Premium unterstützt Private Link und kundenseitig verwaltete Schlüssel."
+      ],
+      [
+        "sc500-q-0012",
+        "Löschschutz für Backups",
+        "Keine Vault-Sperre",
+        "CanNotDelete-Sperre",
+        "ReadOnly-Sperre, die Richtlinienaktualisierungen blockiert",
+        "Verhindern Sie das Löschen und erlauben Sie zugleich reguläre betriebliche Aktualisierungen.",
+        "CanNotDelete verhindert das Löschen und erlaubt betriebliche Schreibvorgänge."
+      ],
+      [
+        "sc500-q-0027",
+        "Datenverkehr diagnostizieren",
+        "Nur die Subnetzregel prüfen",
+        "IP flow verify für die VM-NIC und das Five-Tuple ausführen",
+        "Eingehenden Zugriff vorübergehend öffnen",
+        "Ermitteln Sie die maßgebliche Regel für das konkrete Paket.",
+        "IP flow verify meldet die zutreffende Allow- oder Deny-Regel."
+      ],
+      [
+        "sc500-q-0013",
+        "Bereitstellung prüfen",
+        "Vorlagen nach der Bereitstellung scannen",
+        "IaC im Pull Request mit DevOps Security scannen",
+        "Auf manuelle Prüfung nach der Veröffentlichung vertrauen",
+        "Erkennen Sie unsichere Vorlagen vor der Bereitstellung.",
+        "DevOps Security kann IaC vor der Bereitstellung in der Pipeline scannen."
+      ]
+    ]
+  ]
+]

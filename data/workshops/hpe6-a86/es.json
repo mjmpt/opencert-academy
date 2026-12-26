@@ -1,0 +1,137 @@
+[
+  [
+    "Restablecer el puerto de escritorio protegido contra bucles",
+    "Un puerto de aula está inactivo después de que la protección contra bucles detectó una ruta de retorno. Mantén activa la protección y restablece solo la conexión del endpoint afectado.",
+    [
+      [
+        "a86-q-0071",
+        "Estado de bucle del puerto de escritorio",
+        "Dejar el puerto desactivado sin comprobar el bucle",
+        "Eliminar el origen del bucle y luego restablecer y verificar el puerto",
+        "Desactivar la protección contra bucles en todo el switch",
+        "Toma el motivo de la desconexión como evidencia y elimina primero la causa.",
+        "El motivo de la desconexión indica detección de bucle. La protección desactivó el puerto cuando regresó su sonda, que es la acción protectora prevista."
+      ]
+    ]
+  ],
+  [
+    "Reparar el enlace de cobre lento",
+    "Un enlace de aula negocia a 100 Mbps half duplex y los errores aumentan con la carga. Acepta el cambio solo si el enlace físico puede admitir el servicio Gigabit diseñado.",
+    [
+      [
+        "a86-q-0074",
+        "Negociación del enlace y cableado",
+        "Forzar 100 Mbps half duplex",
+        "Restablecer la autonegociación y reparar el cableado",
+        "Ignorar los errores porque el enlace está activo",
+        "Usa la velocidad y el patrón de errores para inspeccionar la ruta física.",
+        "Una velocidad o un dúplex negociados incorrectamente junto con errores crecientes indican un fallo de negociación o de capa física. La solución es la autonegociación en ambos extremos y reparar el cableado."
+      ]
+    ]
+  ],
+  [
+    "Distinguir ICMP del fallo de la aplicación",
+    "Un host no puede hacer ping a un servidor, pero su conexión TCP con la aplicación funciona. Cierra el ticket con evidencia que explique ambos resultados.",
+    [
+      [
+        "a86-q-0079",
+        "Conclusión del incidente",
+        "Declarar que no se puede acceder al servidor basándose solo en ping",
+        "Registrar el fallo de ICMP y confirmar que el servicio TCP funciona",
+        "Cambiar la pertenencia a VLAN sin comprobar el servicio",
+        "Compara el protocolo que prueba ping con el flujo de aplicación que funciona.",
+        "Ping prueba solo ICMP. Una política puede denegar ICMP y permitir el flujo del servicio TCP, por lo que el éxito de la aplicación aporta evidencia más sólida sobre el servicio."
+      ]
+    ]
+  ],
+  [
+    "Crear el uplink redundante",
+    "Dos switches necesitan un uplink resiliente de dos enlaces que transporte las VLAN 20 y 99, con la VLAN 99 sin etiquetar. Aplica la política al agregado lógico.",
+    [
+      [
+        "a86-q-0064",
+        "Modo de negociación de LAG",
+        "Ambos miembros en modo pasivo",
+        "LACP activo en el LAG lógico",
+        "Enlaces estáticos no relacionados",
+        "Asegúrate de que la negociación se inicie y configura el agregado como una sola interfaz.",
+        "La política del LAG se configura en la interfaz lag: trunk nativo, lista de VLAN permitidas y modo LACP activo. Los puertos físicos se agregan con el comando lag member."
+      ],
+      [
+        "a86-q-0065",
+        "Comprobación de identidad del uplink",
+        "Confiar en el registro antiguo de conexiones",
+        "Confirmar el chasis y el puerto LLDP en cada extremo",
+        "Suponer que las etiquetas coincidentes demuestran la ruta",
+        "Verifica el vecino conectado antes de cerrar el ticket de recableado.",
+        "La información de vecinos LLDP muestra la identidad del chasis y el puerto conectados directamente. Así revela uplinks intercambiados que no se detectan al revisar la configuración."
+      ]
+    ]
+  ],
+  [
+    "Implementar cambios de capacidad en la flota",
+    "Una nueva versión de firmware y una revisión de capacidad afectan a varios armarios. Implementa la versión por etapas y abre trabajo antes de que la presión sostenida sobre los recursos cause una interrupción.",
+    [
+      [
+        "a86-q-0085",
+        "Implementación del firmware",
+        "Actualizar todos los switches a la vez",
+        "Probar un switch con puntos de control y rollback preparado",
+        "Iniciar la implementación en toda la flota sin un paso de validación",
+        "Limita la primera exposición y define cómo recuperarte dentro de la ventana.",
+        "La actualización por etapas, con puntos de control y validación primero en un switch, permite comprobar la versión antes de implementarla en toda la flota, con rollback preparado dentro de la ventana."
+      ],
+      [
+        "a86-q-0086",
+        "Activador del ticket de capacidad",
+        "Esperar a que se deniegue PoE o falle un uplink",
+        "Abrir trabajo de capacidad ante asignación sostenida y uso máximo",
+        "Usar solo una medición en un periodo tranquilo",
+        "Actúa ante la presión medida repetidamente antes de que se deniegue el servicio.",
+        "La administración basada en umbrales abre trabajo de capacidad a partir de la asignación medida y el uso máximo, antes de que las denegaciones y la saturación provoquen interrupciones para los usuarios."
+      ]
+    ]
+  ],
+  [
+    "Poner en servicio una VLAN enrutada del laboratorio",
+    "Una nueva subred del laboratorio necesita servicio de gateway local, concesiones DHCP coincidentes y rutas al centro de datos e internet. Acepta el cambio solo si los hosts reciben direcciones válidas y ambas rutas pasan por el core.",
+    [
+      [
+        "a86-q-0066",
+        "SVI del gateway de la VLAN del laboratorio",
+        "La VLAN existe, pero no tiene dirección de interfaz",
+        "Asignar la dirección de gateway prevista a la interfaz de la VLAN",
+        "Colocar la dirección de gateway en un puerto access no relacionado",
+        "El switching local por sí solo no proporciona una salida enrutada.",
+        "El SVI proporciona la dirección de gateway dentro de la VLAN. Sin una dirección en interface vlan, los miembros se comunican localmente y no tienen salida enrutada."
+      ],
+      [
+        "a86-q-0069",
+        "Subred del scope DHCP",
+        "Ofrecer el rango de la subred anterior",
+        "Ofrecer direcciones de la nueva subred del SVI",
+        "Ofrecer direcciones de una VLAN no relacionada",
+        "Haz que el scope del servicio coincida con la red del gateway.",
+        "El servicio de direccionamiento debe coincidir con la subred del SVI. Un scope que ofrece el rango anterior asigna hosts a la subred equivocada o a ninguna, aunque el switching y el gateway estén bien configurados."
+      ],
+      [
+        "a86-q-0068",
+        "Ruta resumen al centro de datos (core 10.10.0.2)",
+        "Enrutar 172.16.0.0/16 a través del router desconectado",
+        "Enrutar 172.16.0.0/16 a través de 10.10.0.2",
+        "Enrutar 10.10.0.2/32 a través de 172.16.0.0",
+        "Introduce primero el prefijo de destino y después el siguiente salto del core que sea alcanzable.",
+        "La sintaxis de ruta estática de CX indica primero el prefijo y luego el siguiente salto, tanto para la ruta predeterminada /0 como para el resumen 172.16 a través del vecino del core."
+      ],
+      [
+        "a86-q-0083",
+        "Registro del inventario de cambios",
+        "Dejar el número de serie, la dirección y el firmware anteriores",
+        "Registrar el nuevo número de serie, la dirección y el firmware",
+        "Registrar solo el nombre del armario",
+        "Actualiza el registro operativo mientras los detalles del cambio están disponibles.",
+        "Los registros forman parte de la infraestructura cuando se actualizan con cada cambio. Un inventario desactualizado causa después acciones incorrectas de direccionamiento y monitorización."
+      ]
+    ]
+  ]
+]

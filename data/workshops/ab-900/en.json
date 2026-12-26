@@ -1,0 +1,137 @@
+[
+  [
+    "Restore the project Team",
+    "A new analyst has a Microsoft 365 license but cannot open the project Team. The site owner confirms the analyst is missing from its membership group. Set the access record so the analyst gets approved project access.",
+    [
+      [
+        "ab900-q-0028",
+        "Project Team membership",
+        "License assignment only",
+        "Add the analyst to the owner approved membership group",
+        "Grant tenant administrator access",
+        "Separate product entitlement from permission to this resource",
+        "The license enables eligible services, while approved membership grants access to this Team."
+      ]
+    ]
+  ],
+  [
+    "Find the blocked sign-in reason",
+    "A user says an MFA prompt was followed by a blocked sign-in. Before changing policy, set the investigation view to show the result for this attempt.",
+    [
+      [
+        "ab900-q-0034",
+        "Sign-in investigation source",
+        "User's license page",
+        "Microsoft Entra sign-in event with Conditional Access details",
+        "SharePoint site membership report",
+        "Open the record for the specific authentication attempt",
+        "The sign-in event shows authentication and Conditional Access details for that attempt."
+      ]
+    ]
+  ],
+  [
+    "Correct the document handling plan",
+    "A records owner needs a confidential document kept under an approved schedule. The current record uses one control for both needs. Set the handling and retention fields independently.",
+    [
+      [
+        "ab900-q-0037",
+        "Confidentiality handling",
+        "No label, rely on folder name",
+        "Apply the approved sensitivity label",
+        "Set the retention period as the sensitivity label",
+        "Use the control that communicates handling",
+        "A sensitivity label communicates how the document should be handled."
+      ]
+    ]
+  ],
+  [
+    "Tune the sharing alert",
+    "A DLP rule flags reports shared with approved auditors. The owner wants fewer incorrect matches while retaining oversight. Update the two rule review fields before the next policy evaluation.",
+    [
+      [
+        "ab900-q-0012",
+        "DLP scope review",
+        "Keep all current matches without review",
+        "Review rule conditions and business context, then tune scope",
+        "Disable the policy for all external sharing",
+        "Check why the approved share matched before adjusting the rule",
+        "Reviewing conditions and context can reduce false matches without removing oversight."
+      ],
+      [
+        "ab900-q-0017",
+        "Alert disposition",
+        "Treat every match as a confirmed violation",
+        "Assess the alert context under the configured response workflow",
+        "Delete the alert because the user disputes it",
+        "Treat the alert as a match to investigate, not a final finding",
+        "A DLP alert records a rule match and requires contextual review."
+      ]
+    ]
+  ],
+  [
+    "Prepare a managed policy agent",
+    "A team wants an agent that answers from current internal instructions. Before it is shared, set its ownership and validate it with users who have different source permissions.",
+    [
+      [
+        "ab900-q-0048",
+        "Agent knowledge and ownership",
+        "Use an unowned copy of all company files",
+        "Use approved knowledge with a named owner and change review",
+        "Allow the agent author to add any source without review",
+        "Set an accountable owner and controlled knowledge source",
+        "A managed agent needs approved knowledge, ownership, intended users, and review of changes."
+      ],
+      [
+        "ab900-q-0052",
+        "Pre-deployment access test",
+        "Test only as the author with full source access",
+        "Test with representative users who have different source permissions",
+        "Skip user testing and infer access from the prompt",
+        "Include users with different permissions in the test",
+        "Representative testing checks answer quality and source access boundaries."
+      ]
+    ]
+  ],
+  [
+    "Approve a scoped agent rollout",
+    "A department requests an agent for policy answers and expects routine use. The approval packet lacks audience boundaries and adoption evidence. Complete four review settings across governance and usage before the change window.",
+    [
+      [
+        "ab900-q-0041",
+        "Data protection review",
+        "Treat DLP, labels, and audit as interchangeable controls",
+        "Use each control for its purpose and retain permission review",
+        "Rely on permissions alone for every data risk",
+        "Match each control to its purpose and review resource access",
+        "DLP, sensitivity labels, audit, and permissions have different purposes and scopes."
+      ],
+      [
+        "ab900-q-0026",
+        "Connected source access",
+        "Assume opening the agent grants library access",
+        "Review user permissions and the configured connection scope",
+        "Make the source library open to all users",
+        "Check access to the agent and its source separately",
+        "Agent availability and permission to source content are separate checks."
+      ],
+      [
+        "ab900-q-0023",
+        "Adoption measurement",
+        "Count assigned licenses as active use",
+        "Review the Copilot usage report for activity and app usage",
+        "Use agent approval requests as usage totals",
+        "Choose a report that records activity, not entitlement",
+        "The usage report provides adoption and app activity metrics for enabled users."
+      ],
+      [
+        "ab900-q-0027",
+        "Agent analytics location",
+        "Use one admin center for all governance and consumption views",
+        "Use Microsoft 365 admin center for governance and Power Platform for consumption analytics",
+        "Use sign-in logs for agent capacity and governance",
+        "Route each question to the admin view that owns that data",
+        "Governance and consumption analytics are available in their respective admin centers."
+      ]
+    ]
+  ]
+]

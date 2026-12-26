@@ -1,0 +1,137 @@
+[
+  [
+    "Correct the cluster time source",
+    "A new cluster shows authentication errors and inconsistent event times. Restore a shared time basis before onboarding workloads.",
+    [
+      [
+        "ncpmci-q-0003",
+        "Host and CVM time source",
+        "independent unsynchronized clocks",
+        "accurate NTP synchronization across hosts and CVMs",
+        "local time set once during deployment",
+        "Check whether every cluster component follows a common time source.",
+        "Accurate NTP synchronization supports authentication and consistent event logging."
+      ]
+    ]
+  ],
+  [
+    "Restore VM connectivity after migration",
+    "A VM works on one host but loses network access after live migration. Find the shared network configuration that must be present across the cluster.",
+    [
+      [
+        "ncpmci-q-0016",
+        "VM VLAN trunking",
+        "VLAN trunked only on Host 1",
+        "same VM VLAN trunked on every host uplink",
+        "remove the VLAN from all host uplinks",
+        "Compare the source and destination host uplink configuration.",
+        "Consistent VLAN trunking lets the VM retain connectivity after moving between hosts."
+      ]
+    ]
+  ],
+  [
+    "Protect the maintenance window",
+    "An RF2 cluster already has one node offline for repair. A second node is proposed for hardware service. Set the safe decision gate.",
+    [
+      [
+        "ncpmci-q-0088",
+        "Second node service",
+        "power off the second node now",
+        "wait until Data Resiliency is OK",
+        "disable resiliency checks",
+        "Check whether the cluster has recovered its redundancy first.",
+        "RF2 tolerates one node failure at a time, so a second outage before resiliency returns risks data access."
+      ]
+    ]
+  ],
+  [
+    "Prepare Prism Central access",
+    "A production estate is deploying scale-out Prism Central and connecting directory-based administration. Keep access available if the directory service is down and avoid a single-host management failure.",
+    [
+      [
+        "ncpmci-q-0010",
+        "Emergency administrator",
+        "directory-only administrator",
+        "vaulted local break-glass administrator",
+        "shared untracked account",
+        "Plan for the directory service being unavailable.",
+        "A vaulted local admin account preserves emergency Prism Central access when external authentication is down."
+      ],
+      [
+        "ncpmci-q-0011",
+        "Prism Central VM placement",
+        "all VMs on one host",
+        "place VMs on distinct hosts",
+        "place VMs on the same host as one replica",
+        "Check whether one host failure could remove the whole management plane.",
+        "Separate hosts reduce the chance that one hardware failure takes down all scale-out Prism Central VMs."
+      ]
+    ]
+  ],
+  [
+    "Stage a safe Flow policy rollout",
+    "A production application needs controlled traffic rules, but its backup agent ports are not documented. Observe current flows, then prevent development and production tiers from talking to each other.",
+    [
+      [
+        "ncpmci-q-0056",
+        "Application policy mode",
+        "Enforce mode immediately",
+        "Monitor mode while refining rules",
+        "disable policy permanently",
+        "Use a mode that records flows without dropping them.",
+        "Monitor mode helps operators refine rules safely before enforcement."
+      ],
+      [
+        "ncpmci-q-0058",
+        "Tier isolation",
+        "allow Development to Production",
+        "isolate Development and Production categories",
+        "allow all east-west traffic",
+        "Express the boundary using the two workload categories.",
+        "An Isolation Policy blocks communication between the specified category groups."
+      ]
+    ]
+  ],
+  [
+    "Recover management and workloads",
+    "Plan recovery after a cluster outage. Web depends on middleware, which needs the database. Back up management metadata off the cluster and preserve aligned application data.",
+    [
+      [
+        "ncpmci-q-0063",
+        "Prism Central backup target",
+        "snapshot on the same hosting cluster",
+        "backup to separate PE cluster or S3 object store",
+        "no backup because workloads have DR",
+        "Keep management backup outside the cluster failure domain.",
+        "An off-cluster backup avoids losing Prism Central and its backup in one cluster failure."
+      ],
+      [
+        "ncpmci-q-0070",
+        "Recovery startup order",
+        "start web before database",
+        "start database, middleware, then web in stages",
+        "start every tier at once",
+        "Follow application dependencies during recovery.",
+        "Ordered stages and delays standardize service startup after failover."
+      ],
+      [
+        "ncpmci-q-0069",
+        "Application snapshot grouping",
+        "snapshot each VM and volume separately",
+        "group related VMs and Volume Groups in a Consistency Group",
+        "snapshot only the web VM",
+        "Keep the related components at one point in time.",
+        "A Consistency Group aligns snapshots for its related VMs and Volume Groups."
+      ],
+      [
+        "ncpmci-q-0086",
+        "Post-recovery platform updates",
+        "update components in an unplanned order",
+        "use LCM dependency ordering and pre-upgrade health checks",
+        "skip health checks and update all hosts at once",
+        "Keep maintenance sequencing coordinated after service recovery.",
+        "LCM coordinates dependencies, pre-upgrade checks, and rolling updates."
+      ]
+    ]
+  ]
+]
