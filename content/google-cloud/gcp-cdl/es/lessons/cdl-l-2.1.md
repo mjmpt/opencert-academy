@@ -97,15 +97,15 @@ Igualmente decisiva es la **apertura e interoperabilidad**. Los **silos de datos
 ## Resolver el conflicto de "ventas totales" en la cadena de supermercados
 
 ```text
-Stage        Grocery chain implementation                    Platform / tool
+Etapa       Implementación en la cadena de tiendas              Plataforma / herramienta
 -----------  ----------------------------------------------  ----------------------
-Genesis      POS checkout scan, app tap, truck GPS ping      Store systems, sensors
-Collection   Real-time event ingestion per store             Streaming pipeline
-Processing   Deduplicate receipts, normalize tax/currency    Managed ETL jobs
-Storage      Raw JSON/files -> lake; curated -> warehouse    Cloud Storage, BigQuery
-Analysis     Single executive dashboard + demand forecast    Looker, BigQuery ML
-Activation   Automated bread reorder + personalized coupon   Inventory & app APIs
-Governance   1 owner for "total sales", quality SLAs, RBAC   Knowledge Catalog
+Inicio      Escaneo en caja POS, toque en la app, señal GPS del camión Sistemas de tienda, sensores
+Recopilación Ingesta de eventos en tiempo real por tienda       Canalización de streaming
+Procesamiento Deduplicar recibos, normalizar impuestos/moneda   Trabajos ETL administrados
+Almacenamiento JSON/archivos sin procesar -> lake; seleccionados -> almacén Cloud Storage, BigQuery
+Análisis    Un panel ejecutivo + pronóstico de demanda           Looker, BigQuery ML
+Activación  Reposición automática de pan + cupón personalizado   APIs de inventario y app
+Gobernanza  1 responsable de "ventas totales", SLA de calidad, RBAC Knowledge Catalog
 ```
 
 Los equipos de gobernanza aplican controles automáticos antes de publicar cifras: cero IDs de tienda faltantes, cero recibos duplicados y retraso máximo de ingestión de 15 minutos. Esos mismos controles protegen a los modelos de IA frente a señales distorsionadas.

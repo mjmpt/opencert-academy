@@ -70,18 +70,18 @@ As solicitações de um comprador em Madri entram na rede do Google por um ponto
 
 ```text
 1. DNS (Cloud DNS):
-   shop.example.com  A  ->  single global static external IP address
+   shop.example.com  A  ->  um único endereço IP externo estático global
 
-2. Routing (Global external Application Load Balancer):
-   Backend 1: southamerica-east1 (managed instance group across zones a, b, c)
-   Backend 2: europe-southwest1  (managed instance group across zones a, b, c)
-   Policy: prefer nearby healthy regional backends with available capacity
+2. Roteamento (Global external Application Load Balancer):
+   Backend 1: southamerica-east1 (grupo gerenciado de instâncias nas zonas a, b, c)
+   Backend 2: europe-southwest1  (grupo gerenciado de instâncias nas zonas a, b, c)
+   Política: priorizar backends regionais saudáveis próximos com capacidade disponível
 
-3. Edge caching (Cloud CDN):
-   Cache product images, CSS, JS, and fonts at nearby edge PoPs
+3. Cache de borda (Cloud CDN):
+   Armazenar imagens de produtos, CSS, JS e fontes em PoPs de borda próximos
 
-4. Data layer:
-   Catalog replicated across both regions; global orders on multi-region DB
+4. Camada de dados:
+   Catálogo replicado nas duas regiões; pedidos globais em um banco de dados multirregional
 ```
 
 Evite pontos únicos de falha em uma única zona e prefira **IPs estáticos** ligados a balanceadores gerenciados. Conecte escritórios à VPC via **Cloud VPN** ou **Cloud Interconnect**, e teste failovers drenando uma zona trimestralmente.

@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A co-working space has complaints that Wi-Fi is "slow and drops" on the upper floor. A site survey shows the access points run only on 2.4 GHz, all on channel 6, at full power. Thirty laptops and dozens of phones fight for airtime, and a neighbor's network is also on channel 6. The manager asks whether buying "Wi-Fi 7" access points will fix it. You need to explain the standards, bands and channels before anyone spends money.
+:::
 
 ## What you need to know
 
@@ -102,20 +102,30 @@ C:\> netsh wlan show interfaces
 
 After the change, ask the same users to test from the same desks at a busy time of day, and record signal, channel and speed results in the ticket so you can compare them with the original survey.
 
-## Common pitfalls
+### Run a controlled check during the busy hour
 
+At 08:00 a technician stands beside the upstairs access point and records a strong signal. The complaints start at 12:30 when the meeting rooms fill up. Before ordering hardware, repeat the test from the desk where calls drop. Use the same laptop, meeting application and destination. Record the associated access point, band, channel and time for each run. Confirm that the installed radios support the proposed bands before attempting the change.
+
+:::predict A wired call stays clear at lunch. A nearby wireless laptop shows a strong signal but the call breaks up. What should the technician measure next?
+Check how busy the channel is during the call and whether frames need repeated transmission. The client can hear its access point clearly and still spend much of the call waiting for other devices to finish. A quiet morning test misses that condition.
+:::
+
+Change one setting in the pilot area and repeat the lunchtime route. Keep the wired call as a comparison. If both calls now fail together, investigate the shared path before attributing the result to radio settings.
+
+:::warning Common pitfalls
 - **Overlapping 2.4 GHz channels.** Use only 1, 6 and 11 for 20 MHz channels.
 - **Maximum transmit power everywhere.** It increases interference and sticky clients.
 - **Expecting new APs to fix old clients.** Clients limit what you get.
 - **Using 160 MHz channels in a crowded building.** Fewer channels mean more contention.
 - **Forgetting DFS channel changes.** Radar detection can move an AP off a channel, briefly dropping clients.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare 802.11 standards and their bands, and match Wi-Fi generation names.
 - Explain 2.4, 5 and 6 GHz trade-offs and non-overlapping channels.
 - Choose channel width and placement to reduce interference.
 - Identify Bluetooth, NFC, RFID and other short-range protocols and their uses.
+:::
 
 ## Summary
 

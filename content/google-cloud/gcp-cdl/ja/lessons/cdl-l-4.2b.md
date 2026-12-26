@@ -74,22 +74,22 @@ AlloyDB Omniはdownload可能なdatabase softwareですが、全てのOS、hardw
 ## 欧州銀行のtarget architecture
 
 ```text
-Mobile banking services (independent weekly releases):
-  accounts-svc       -> GKE (Google Cloud)       weekly CI/CD deployments
-  payments-svc       -> GKE (Google Cloud)       auto-scales on payday peaks
-  notifications-svc  -> Cloud Run                scales to zero overnight
+モバイルバンキングサービス（週次で個別にリリース）:
+  accounts-svc       -> GKE (Google Cloud)       CI/CDで週次デプロイ
+  payments-svc       -> GKE (Google Cloud)       給与日ピーク時に自動スケール
+  notifications-svc  -> Cloud Run                夜間はゼロまでスケール
 
-Regulated core customer database (must remain on premises in country):
-  AlloyDB Omni inside domestic datacenter
-  On-prem Kubernetes nodes managed under the same GKE Enterprise fleet
+規制対象の中核顧客database（国内のオンプレミスに保持）:
+  国内data center内のAlloyDB Omni
+  同じGKE Enterprise fleetで管理するオンプレミスKubernetes node
 
-Acquired card business (resides in another public cloud):
-  Raw logs stay inside existing cloud object storage
-  BigQuery Omni queries source objects in their supported AWS region
+買収したcard事業（別のpublic cloud上）:
+  raw logは既存cloudのobject storage内に保持
+  BigQuery Omniで対応するAWS region内のsource objectをquery
 
-Unified executive reporting:
-  Looker semantic model spanning BigQuery, BigQuery Omni, and AlloyDB Omni
-  Single canonical definition of "active customer" across every business unit
+経営reportを統合:
+  BigQuery、BigQuery Omni、AlloyDB OmniをまたぐLooker semantic model
+  全事業部で共通の「active customer」の正式な定義
 ```
 
 共通CI/CD guardrailとGKE Enterprise fleetをcentral platform teamが運営します。product squadは異なるcloud toolchainを個別に作り込まず、週次featureをreleaseできます。regulated recordは国内に残し、取得可能な集計結果を分析に使います。

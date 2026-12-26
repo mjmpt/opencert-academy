@@ -91,18 +91,18 @@ Seleccionar una región equilibra cuatro criterios de negocio simultáneamente, 
 
 ```text
 1. DNS (Cloud DNS):
-   shop.example.com  A  ->  single global static external IP address
+   shop.example.com  A  ->  una única dirección IP externa estática global
 
-2. Routing (Global external Application Load Balancer):
-   Backend 1: southamerica-east1 (managed instance group across zones a, b, c)
-   Backend 2: europe-southwest1  (managed instance group across zones a, b, c)
-   Policy: prefer nearby healthy regional backends with available capacity
+2. Enrutamiento (Global external Application Load Balancer):
+   Backend 1: southamerica-east1 (grupo de instancias administrado en las zonas a, b, c)
+   Backend 2: europe-southwest1  (grupo de instancias administrado en las zonas a, b, c)
+   Política: preferir backends regionales saludables cercanos que tengan capacidad disponible
 
-3. Edge caching (Cloud CDN):
-   Cache product images, CSS, JS, and fonts at nearby edge PoPs
+3. Almacenamiento en caché perimetral (Cloud CDN):
+   Almacenar imágenes de productos, CSS, JS y fuentes en PoP perimetrales cercanos
 
-4. Data layer:
-   Catalog replicated across both regions; global orders on multi-region DB
+4. Capa de datos:
+   Catálogo replicado en ambas regiones; pedidos globales en una base de datos multirregional
 ```
 
 Durante la operación normal, los compradores de Madrid consumen cachés perimetrales y servidores locales en milisegundos. Si falla la zona `europe-southwest1-a` durante la venta, las zonas `b` y `c` absorben la carga sin problemas. Si toda la región de Madrid sufre una interrupción grave, el balanceador global redirige limpiamente hacia São Paulo para mantener los cobros en línea. La empresa obtuvo alcance global y alta disponibilidad en minutos sin comprar centros de datos en el extranjero.

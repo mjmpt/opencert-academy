@@ -52,20 +52,20 @@ Ferramentas do **Google Cloud Observability**: **Cloud Monitoring** (métricas e
 Os quatro **golden signals** são: **latência**, **tráfico**, **erro** e **saturação**. Em **SRE**: **SLI** mede o desempenho, **SLO** define a meta interna (gerando o **error budget**) e **SLA** é o contrato externo com consequências financeiras.
 
 ```text
-Service: order-api
-  SLI:  Eligible order requests returning HTTP 2xx in < 500 ms / all eligible order requests
-  SLO:  At least 99.9% meet that indicator over the latest 30 days
-  SLA:  At least 99.5% meet the same indicator over 30 days
+Serviço: order-api
+  SLI:  Solicitações elegíveis de pedidos com resposta HTTP 2xx em < 500 ms / todas as solicitações elegíveis de pedidos
+  SLO:  Pelo menos 99.9% atendem a esse indicador nos últimos 30 dias
+  SLA:  Pelo menos 99.5% atendem ao mesmo indicador em 30 dias
 
-Golden signal alerting (Cloud Monitoring):
-  Latency    p95 > 800 ms for 5 min     -> page on-call
-  Errors     5xx > 1% for 5 min         -> page on-call
-  Traffic    drop > 50% vs. last week   -> page on-call (possible upstream outage)
-  Saturation CPU > 85% or deep queue    -> ticket for scaling review
+Alertas dos golden signals (Cloud Monitoring):
+  Latência   p95 > 800 ms por 5 min      -> acionar plantonista
+  Erros      5xx > 1% por 5 min          -> acionar plantonista
+  Tráfego    queda > 50% vs. semana passada -> acionar plantonista (possível falha upstream)
+  Saturação  CPU > 85% ou fila profunda  -> abrir chamado para revisar o escalonamento
 
-Resilience:
-  3-zone load-balanced deployment with autoscaling; standby DB + tested daily backups
-  Blameless post-incident review within 48 hours of every page
+Resiliência:
+  Implantação balanceada em 3 zonas com escalonamento automático; banco em espera + backups diários testados
+  Revisão sem culpa após o incidente em até 48 horas de cada acionamento
 ```
 
 

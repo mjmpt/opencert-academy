@@ -97,20 +97,20 @@ Asegúrese además de capacitar a nuevos ingenieros en la lectura de **Cloud Mon
 ## Reconstrucción de observabilidad para `order-api`
 
 ```text
-Service: order-api
-  SLI:  Eligible order requests returning HTTP 2xx in < 500 ms / all eligible order requests
-  SLO:  At least 99.9% meet that indicator over the latest 30 days
-  SLA:  At least 99.5% meet the same indicator over 30 days
+Servicio: order-api
+  SLI:  Solicitudes de pedido aptas que devuelven HTTP 2xx en < 500 ms / todas las solicitudes de pedido aptas
+  SLO:  Al menos el 99.9% cumple ese indicador durante los últimos 30 días
+  SLA:  Al menos el 99.5% cumple el mismo indicador durante 30 días
 
-Golden signal alerting (Cloud Monitoring):
-  Latency    p95 > 800 ms for 5 min     -> page on-call
-  Errors     5xx > 1% for 5 min         -> page on-call
-  Traffic    drop > 50% vs. last week   -> page on-call (possible upstream outage)
-  Saturation CPU > 85% or deep queue    -> ticket for scaling review
+Alertas de señales doradas (Cloud Monitoring):
+  Latencia    p95 > 800 ms durante 5 min     -> avisar al ingeniero de guardia
+  Errores     5xx > 1% durante 5 min         -> avisar al ingeniero de guardia
+  Tráfico     caída > 50% frente a la semana pasada -> avisar al ingeniero de guardia (posible interrupción aguas arriba)
+  Saturación  CPU > 85% o cola profunda      -> ticket para revisar el escalado
 
-Resilience:
-  3-zone load-balanced deployment with autoscaling; standby DB + tested daily backups
-  Blameless post-incident review within 48 hours of every page
+Resiliencia:
+  Implementación balanceada en 3 zonas con escalado automático; base de datos en espera + copias de seguridad diarias probadas
+  Revisión del incidente sin buscar culpables dentro de las 48 horas de cada alerta
 ```
 
 Un mes después aumenta la latencia de pago. **Cloud Trace** señala al proveedor lento y la persona de guardia cambia al proveedor de respaldo. El incidente dura ocho minutos y añade 800 pedidos lentos o fallidos. En la ventana de 30 días hay dos millones de solicitudes elegibles. El SLO del 99,9 % permite que 2.000 incumplan el indicador. Ya había 1.000, de modo que quedan 200 de margen. Registre tanto la duración del incidente como los pedidos afectados. Este presupuesto se calcula con el número de solicitudes.

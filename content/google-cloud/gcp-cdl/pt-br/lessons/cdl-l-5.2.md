@@ -93,10 +93,10 @@ O Google combina datacenters próprios e chips **Titan** com defesa nas cinco ca
 - **Gemini in Google SecOps**, **AI Protection** e **Model Armor**: aceleram triagem e protegem prompts/saídas de IA.
 
 ```text
-Monday   SCC flags a new public test bucket within minutes; owner fixes same day
-Tuesday  Red-team prompt asks patient bot for other records; Model Armor blocks it
-Friday   Google SecOps condenses 4,000 raw alerts into 12 correlated cases;
-         Gemini summarizes each case so all 3 engineers review before lunch
+Segunda-feira  SCC sinaliza um novo bucket de teste público em minutos; responsável corrige no mesmo dia
+Terça-feira  Prompt de equipe de ataque pede ao bot de pacientes outros registros; Model Armor bloqueia
+Sexta-feira  Google SecOps reduz 4,000 alertas brutos a 12 casos correlacionados;
+         Gemini resume cada caso para que os 3 engenheiros revisem antes do almoço
 ```
 
 

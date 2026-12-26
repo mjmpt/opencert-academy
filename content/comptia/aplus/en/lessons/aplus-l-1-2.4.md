@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A new IT coordinator at a school inherits a small server room and a spreadsheet that lists "DC01, FS01, PRN01, a Linux box called 'logs', a proxy, a load balancer for the website, and an old PC that runs the bell system". The head teacher wants to know what each one does, which ones are critical, and whether the bell PC running Windows 7 is a problem. Knowing what each service does helps you document, protect and troubleshoot them.
+:::
 
 ## What you need to know
 
@@ -105,20 +105,30 @@ For the Windows 7 bell PC: confirm with the vendor whether a supported version e
 
 Keep this inventory in the documentation system, not in one person's spreadsheet, and review it at least once a year or after any major change to the server room.
 
-## Common pitfalls
+### Reconstruct the school’s morning incident
 
+At 08:05 a teacher reports that the class folder will not open. A colleague suggests restarting DC01 because its address appears twice in the diagnostic output. Separate the observations first. The client obtained a lease at 08:01. The name lookup returned the address of FS01. Neither observation includes an attempt to open the class folder. Record when the lookup ran and which client produced it.
+
+:::predict Another teacher opens the same folder from an adjacent desk. Which comparison would help before restarting a shared service?
+Ask the affected teacher to sign in on a known working workstation and open the same folder. Have the teacher enter their own credentials. If the failure follows the account, check the assigned access with the folder owner. If it stays with the first workstation, compare its saved path and current network settings with the working one.
+:::
+
+Add the affected group, service owner and test result to the inventory. This gives the next shift a way to distinguish a single access request from a wider file service outage.
+
+:::warning Common pitfalls
 - **Running DHCP on two devices in the same subnet by accident.** Clients get wrong gateways; a home router plugged into the office is a common cause.
 - **Ignoring time sync.** Clock drift breaks Kerberos and makes logs useless.
 - **Leaving IoT devices on the main network.** One compromised camera can reach everything.
 - **Treating a load balancer as a backup.** It spreads load; it does not protect data.
 - **Forgetting logs.** Without a syslog server, device logs roll over and vanish.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe what DNS, DHCP, file, print, mail, web, directory, AAA, syslog and database servers do.
 - Explain UTM, spam gateways, load balancers and proxy servers.
 - Identify legacy, embedded, SCADA and IoT systems and how to reduce their risk.
 - Recognize symptoms when a core service fails.
+:::
 
 ## Summary
 

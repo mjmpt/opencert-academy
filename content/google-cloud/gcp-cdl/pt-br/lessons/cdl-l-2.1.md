@@ -89,15 +89,15 @@ Comece sempre pequeno: escolha um único indicador crítico (como "vendas totais
 Tecnologia sozinha nunca resolve relatórios conflitantes porque **silos costumam refletir o organograma**, não limites de software. Designar um único dono para "vendas totais", aplicar checagens automáticas (zero IDs ausentes, zero recibos duplicados, atraso máximo de 15 minutos) e centralizar métricas no **Knowledge Catalog** garante confiança tanto para executivos quanto para modelos de IA.
 
 ```text
-Stage        Grocery chain implementation                    Platform / tool
+Etapa        Implementação na rede de supermercados           Plataforma / ferramenta
 -----------  ----------------------------------------------  ----------------------
-Genesis      POS checkout scan, app tap, truck GPS ping      Store systems, sensors
-Collection   Real-time event ingestion per store             Streaming pipeline
-Processing   Deduplicate receipts, normalize tax/currency    Managed ETL jobs
-Storage      Raw JSON/files -> lake; curated -> warehouse    Cloud Storage, BigQuery
-Analysis     Single executive dashboard + demand forecast    Looker, BigQuery ML
-Activation   Automated bread reorder + personalized coupon   Inventory & app APIs
-Governance   1 owner for "total sales", quality SLAs, RBAC   Knowledge Catalog
+Gênese       Leitura no caixa POS, toque no app, GPS do caminhão Sistemas da loja, sensores
+Coleta       Ingestão de eventos em tempo real por loja       Pipeline de streaming
+Processamento Remover recibos duplicados, padronizar imposto/moeda Tarefas ETL gerenciadas
+Armazenamento JSON/arquivos brutos -> lake; curados -> warehouse Cloud Storage, BigQuery
+Análise      Painel executivo único + previsão de demanda     Looker, BigQuery ML
+Ativação     Reposição automática de pão + cupom personalizado APIs de estoque e do app
+Governança   1 responsável por "vendas totais", SLAs de qualidade, RBAC Knowledge Catalog
 ```
 
 :::predict Uma varejista cria um data lake e envia gráficos PDF semanais, mas faltas na prateleira continuam iguais. Qual etapa falta?

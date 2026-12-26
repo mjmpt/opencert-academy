@@ -103,21 +103,21 @@ Recuerde también probar la conmutación por error entre enlaces **Cloud Interco
 ## Diseño de la landing zone para la aseguradora alemana
 
 ```text
-Connectivity:
-  HQ datacenter   -> Partner Interconnect (redundant dual links to europe-west3)
-  Branch offices  -> Cloud VPN (IPsec failover path)
+Conectividad:
+  Centro de datos de la sede -> Partner Interconnect (dos enlaces redundantes a europe-west3)
+  Oficinas sucursales -> Cloud VPN (ruta de conmutación por error IPsec)
 
-Perimeter & networking:
-  1 global VPC; regional subnets strictly inside europe-west3 and europe-west4
-  Ingress firewall: deny all except HTTPS 443 from load balancer ranges
-  Public portal:    Application Load Balancer + Cloud Armor (DDoS + WAF)
-  TLS certs:        Certificate Manager with automated renewal
+Perímetro y redes:
+  1 VPC global; subredes regionales estrictamente dentro de europe-west3 y europe-west4
+  Firewall de entrada: denegar todo excepto HTTPS 443 desde rangos del balanceador de carga
+  Portal público: Application Load Balancer + Cloud Armor (DDoS + WAF)
+  Certificados TLS: Certificate Manager con renovación automática
 
-Workforce & data:
-  Adjuster app:     Identity-Aware Proxy (managed devices + claims-adjusters group)
-  Non-prod data:    Sensitive Data Protection masks real policyholder PII
-  Audit & EU zone:  Cloud Logging (1-year archive) + Assured Workloads EU boundary
-                    ISO 27001 / SOC 2 reports pulled from Compliance Reports Manager
+Personal y datos:
+  App de peritos: Identity-Aware Proxy (dispositivos administrados + grupo claims-adjusters)
+  Datos no productivos: Sensitive Data Protection enmascara la información personal identificable real de los asegurados
+  Auditoría y zona UE: Cloud Logging (archivo de 1 año) + límite de Assured Workloads para la UE
+                    Informes ISO 27001 / SOC 2 obtenidos de Compliance Reports Manager
 ```
 
 Configure alertas automáticas en **Cloud Monitoring** y **SCC** ante reglas `0.0.0.0/0`, desactivaciones de **Cloud Armor** o cambios en **Sensitive Data Protection**, y revise cada trimestre métricas de capacidad VPN/Interconnect junto con reportes actualizados de cumplimiento.

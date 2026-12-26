@@ -159,19 +159,19 @@ Recuerde además la separación clara entre **autenticación** (verificar identi
 ## Cierre de los tres hallazgos de auditoría
 
 ```text
-Finding 1 (12 Owners on prod):
-  Remove individual roles/owner bindings
-  Bind group:eng-prod-viewers -> roles/cloudsql.viewer
-  Bind group:eng-oncall       -> narrow predefined Cloud SQL/Run ops roles
-  Keep 1 break-glass Owner account locked behind FIDO2 security keys + alert
+Hallazgo 1 (12 propietarios en producción):
+  Eliminar las vinculaciones individuales de roles/owner
+  Vincular group:eng-prod-viewers -> roles/cloudsql.viewer
+  Vincular group:eng-oncall       -> roles operativos predefinidos y acotados de Cloud SQL/Run
+  Mantener 1 cuenta Owner de emergencia protegida con llaves de seguridad FIDO2 + alerta
 
-Finding 2 (Ex-contractors active):
-  Disable departed accounts immediately; link HR offboarding to group removal
-  Enforce 2-step verification organization-wide
+Hallazgo 2 (Excontratistas activos):
+  Inhabilitar de inmediato las cuentas de quienes se fueron; vincular la baja de RR. HH. con la eliminación del grupo
+  Aplicar verificación en 2 pasos en toda la organización
 
-Finding 3 (Missing backup deletion trail):
-  Query Admin Activity logs -> principal, IP, and timestamp found in < 2 minutes
-  Enable Data Access audit logs on production databases + quarterly access review
+Hallazgo 3 (Falta el rastro de eliminación de copias de seguridad):
+  Consultar los registros de Admin Activity -> se encuentran principal, IP y marca de tiempo en < 2 minutos
+  Habilitar registros de auditoría de Data Access en bases de datos de producción + revisión trimestral de acceso
 ```
 
 El [rol Cloud SQL Viewer](https://docs.cloud.google.com/iam/docs/roles-permissions/cloudsql) permite al grupo consultar la configuración de las instancias. No incluye `cloudsql.instances.connect` ni `cloudsql.instances.login`. Apruebe por separado la conexión, el inicio de sesión y los privilegios de SQL.

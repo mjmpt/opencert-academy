@@ -128,15 +128,15 @@ Crédito das capturas ([Google BigQuery documentation](https://docs.cloud.google
 ## Justificativa executiva por sistema
 
 ```text
-System                 Product picked         One-line business justification
+Sistema                Produto escolhido      Justificativa de negócio em uma linha
 ---------------------  ---------------------  ----------------------------------------------------
-Worldwide bookings     Spanner                Scales globally without splitting DBs by country
-Mobile itinerary app   Firestore              Syncs seamlessly offline when travelers board flights
-Flight telemetry feed  Bigtable               Ingests billions of sensor rows with ms reads
-Finance (PostgreSQL)   AlloyDB for PostgreSQL Keeps PostgreSQL skills with faster live reporting
-Regional back-office   Cloud SQL (MySQL)      Lowest friction, fully managed, zero OS patching
-10-year BI warehouse   BigQuery               One serverless SQL hub for finance and marketing
-Documents & images     Cloud Storage          Durable, low-cost object storage for any file size
+Reservas mundiais      Spanner                Escala global sem dividir bancos por país
+App móvel de itinerário Firestore              Sincroniza facilmente offline quando viajantes embarcam
+Telemetria de voos     Bigtable               Ingere bilhões de linhas de sensores com leituras em ms
+Financeiro (PostgreSQL) AlloyDB for PostgreSQL Mantém as habilidades em PostgreSQL e acelera relatórios ao vivo
+Back-office regional   Cloud SQL (MySQL)      Menor atrito, totalmente gerenciado, sem patches de SO
+Data warehouse de BI de 10 anos BigQuery       Um hub SQL serverless para finanças e marketing
+Documentos e imagens   Cloud Storage          Armazenamento de objetos durável e econômico para arquivos de qualquer tamanho
 ```
 
 Separe sempre arquivos grandes no **Cloud Storage** e análises pesadas no **BigQuery** para nunca atrasar transações ativas. Documente tamanho, TPS de pico, downtime aceitável e motor antes de migrar.

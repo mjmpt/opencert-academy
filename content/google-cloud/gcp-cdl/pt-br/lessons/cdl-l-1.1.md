@@ -87,22 +87,22 @@ Quando executivos comparam grandes provedores, a guia do exame Cloud Digital Lea
 ## Memorando executivo para cada público
 
 ```text
-Board memo: datacenter lease decision (18-month phased plan)
+Memorando à diretoria: decisão sobre o contrato do datacenter (plano faseado de 18 meses)
 
-Goal 1: Launch mobile photo-claims app in 6 months
-  Cloud benefit: agility and speed (managed services, zero hardware wait)
-Goal 2: Absorb sudden post-storm claims spikes smoothly
-  Cloud benefit: scalability (elastic auto-scaling, scale back post-event)
-Goal 3: Automate damage triage with human-in-the-loop review
-  Cloud benefit: data-driven insights and Google Cloud AI models
-Goal 4: Eliminate 5-year hardware refresh spikes
-  Cloud benefit: cost-effectiveness (consumption pricing, CapEx to OpEx)
+Meta 1: Lançar o app móvel de sinistros com fotos em 6 meses
+  Benefício da nuvem: agilidade e velocidade (serviços gerenciados, sem espera por hardware)
+Meta 2: Absorver sem interrupções picos repentinos de sinistros após tempestades
+  Benefício da nuvem: escalabilidade (escalonamento automático elástico, redução após o evento)
+Meta 3: Automatizar a triagem de danos com revisão humana no processo
+  Benefício da nuvem: insights orientados por dados e modelos de IA do Google Cloud
+Meta 4: Eliminar picos de renovação de hardware a cada 5 anos
+  Benefício da nuvem: custo-benefício (preços por consumo, de CapEx para OpEx)
 
-Hurdles and assigned owners:
-  Skills gap        -> HR + IT: role-based training and certification tracks
-  Legacy mainframe  -> Architecture: retain temporarily; reassess in Year 2
-  Cost governance   -> Finance + FinOps: budgets, labels, and alerts Day 1
-  Data residency    -> Legal: approve target regions prior to data copy
+Obstáculos e responsáveis designados:
+  Lacuna de habilidades       -> RH + TI: trilhas de treinamento por função e certificação
+  Mainframe legado            -> Arquitetura: manter temporariamente; reavaliar no Ano 2
+  Governança de custos        -> Finanças + FinOps: orçamentos, labels e alertas desde o Dia 1
+  Residência de dados         -> Jurídico: aprovar regiões-alvo antes de copiar os dados
 ```
 
 O **CFO** prioriza previsibilidade OpEx; o **líder de sinistros** busca liquidação mais rápida; o **CISO** valoriza criptografia padrão, logs de auditoria e IAM centralizado. Vincule cada proposta a métricas claras de negócio e revisões trimestralmente acompanhadas.

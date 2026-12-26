@@ -59,21 +59,21 @@ Uma seguradora precisa conectar a matriz com alta largura de banda privada, prot
 - Confiança apoiada em **auditorias de terceiros**, **Compliance Reports Manager**, **Transparency Reports**, **residência de dados** (**Assured Workloads**) e **soberania digital**.
 
 ```text
-Connectivity:
-  HQ datacenter   -> Partner Interconnect (redundant dual links to europe-west3)
-  Branch offices  -> Cloud VPN (IPsec failover path)
+Conectividade:
+  Datacenter da matriz -> Partner Interconnect (dois links redundantes para europe-west3)
+  Filiais               -> Cloud VPN (caminho de contingência IPsec)
 
-Perimeter & networking:
-  1 global VPC; regional subnets strictly inside europe-west3 and europe-west4
-  Ingress firewall: deny all except HTTPS 443 from load balancer ranges
-  Public portal:    Application Load Balancer + Cloud Armor (DDoS + WAF)
-  TLS certs:        Certificate Manager with automated renewal
+Perímetro e rede:
+  1 VPC global; sub-redes regionais somente em europe-west3 e europe-west4
+  Firewall de entrada: negar tudo, exceto HTTPS 443 das faixas do balanceador de carga
+  Portal público:    Application Load Balancer + Cloud Armor (DDoS + WAF)
+  Certificados TLS: Certificate Manager com renovação automática
 
-Workforce & data:
-  Adjuster app:     Identity-Aware Proxy (managed devices + claims-adjusters group)
-  Non-prod data:    Sensitive Data Protection masks real policyholder PII
-  Audit & EU zone:  Cloud Logging (1-year archive) + Assured Workloads EU boundary
-                    ISO 27001 / SOC 2 reports pulled from Compliance Reports Manager
+Equipe e dados:
+  App de reguladores: Identity-Aware Proxy (dispositivos gerenciados + grupo claims-adjusters)
+  Dados não prod.: Sensitive Data Protection mascara PII real dos segurados
+  Auditoria e UE:   Cloud Logging (arquivo de 1 ano) + limite da UE do Assured Workloads
+                    Relatórios ISO 27001 / SOC 2 obtidos no Compliance Reports Manager
 ```
 
 
