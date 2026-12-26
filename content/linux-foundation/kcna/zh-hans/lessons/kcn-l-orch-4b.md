@@ -1,14 +1,41 @@
 ---
 id: kcn-l-orch-4b
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-orch-4
 lang: zh-hans
 title: CSI 卷与存储生命周期
 summary: 选择持久卷或临时卷，并诊断从 PVC 到挂载的 CSI 路径。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/storage/volumes/
+  title: Volumes
+  expect:
+  - Container storage interface
+  - emptyDir
+  - persistentVolumeClaim
+  checked: '2026-12-12'
+- url: https://kubernetes.io/docs/concepts/storage/ephemeral-volumes/
+  title: Ephemeral Volumes
+  expect:
+  - generic ephemeral volumes
+  - Pod lifecycle
+  - volumeClaimTemplate
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一个媒体处理团队运行着需要临时转码文件暂存空间的工作进程，以及一个必须在工作进程更换后仍然保留作业元数据的独立目录。一次集群升级期间，一个工作进程启动了，但持久挂载没有出现。团队重试作业前，运维人员必须区分这是 Pod 卷生命周期问题，还是 CSI 配置或节点挂载问题。
+:::
 
 ## 需要了解的内容
 
@@ -92,22 +119,26 @@ spec:
 | Pod 中的 PVC | 独立的声明生命周期 | 持久应用数据 | 回收策略、备份和还原 |
 | StatefulSet 声明模板 | 每个副本的稳定声明 | 使用独立数据的有状态副本 | 应用复制和保留的声明 |
 
-## 常见陷阱
-
+:::warning 常见陷阱
 - **将持久记录放入 `emptyDir`。** 它会跟随节点上的 Pod，Pod 离开该节点时数据会被清除。需要在 Pod 生命周期结束后仍保留的数据应使用持久声明。
 - **假设 CSI 驱动程序支持所有功能。** 请确认已安装的版本支持所需的配置、拓扑、扩展或快照行为。
 - **将通用临时声明视同 `emptyDir`。** 它涉及声明和配置器路径，因此应检查其 PVC 和后端行为。
 - **为独立副本使用一个共享卷。** 请确认访问能力和应用一致性要求；每副本单独声明可能才是正确设计。
 - **未收集事件就删除存储对象。** 先保留状态和日志，然后遵循已记录的恢复流程。
 - **将快照称为经过测试的备份。** 请使用实际恢复流程还原快照，并检查应用完整性。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 根据工作负载所需的数据生命周期匹配卷类型。
 - 识别 `emptyDir`、通用临时声明和持久声明各自不同的生命周期。
 - 理解 CSI 驱动程序如何将 Kubernetes 存储对象连接到配置器和节点。
 - 按顺序诊断故障：声明、调度、挂载到节点或文件系统挂载，然后检查应用权限。
 - 识别 StatefulSet 声明模板的作用，同时不要假设它提供应用复制功能。
+:::
+
+:::predict 节点替换后，工作进程可以挂载其 `emptyDir` 暂存路径，但看不到上一次运行的临时文件。单独的 PVC 状态为 Bound 且已挂载，作业元数据也仍在其中。哪种解释最符合数据可用性的差异？
+`emptyDir` 内容与节点上的 Pod 绑定；Pod 被移除或在另一个节点上替换后，原内容不会保留。Bound PVC 是独立的持久声明，因此其中的元数据仍可用。声明已成功挂载时，CSI 故障与观察结果较不吻合。
+:::
 
 ## 总结
 

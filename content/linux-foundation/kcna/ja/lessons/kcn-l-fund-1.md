@@ -1,14 +1,41 @@
 ---
 id: kcn-l-fund-1
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-fund-1
 lang: ja
 title: Kubernetesオブジェクトは望ましいアプリケーション状態を記述する
 summary: Deploymentのレプリカ数は要求された状態であり、statusはコントローラーの進捗を示す証拠です。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/overview/working-with-objects/
+  title: Working with Kubernetes Objects
+  checked: '2026-12-12'
+  expect:
+  - Kubernetes objects
+  - desired state
+  - spec
+- url: https://kubernetes.io/docs/concepts/overview/what-is-kubernetes/
+  title: What is Kubernetes?
+  checked: '2026-12-12'
+  expect:
+  - Kubernetes is a
+  - declarative configuration
+  - declarative configuration
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の医療提供者が、予約サービスを手動管理の仮想マシンからKubernetesへ移行しています。最初のデプロイ中、オペレーターが稼働中のPodを手作業で変更しましたが、次のロールアウトでそのPodが置き換えられ、修正が失われました。プラットフォームチームは、実行すべき状態を確実に記述し、その状態を維持するKubernetesコンポーネントを理解する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -116,20 +143,71 @@ Serviceは、エンドポイントが検出された後にのみ、選択され�
 | ラベル | 検索可能なオブジェクト属性 | `kubectl get --show-labels` |
 | Selector | オブジェクト間の所属ルール | selectorとラベルを比較し、endpointsを確認 |
 
-## よくある落とし穴
+```oca-lab
+{
+  "id": "kcna-fund1-appointment-state-branch",
+  "type": "branch",
+  "title": "予約システムのDeployment状態をたどる",
+  "prompt": "手作業で編集したPodとコントローラーの意図を区別し、ロールアウトの進行を確認します。",
+  "start": "template",
+  "nodes": {
+    "template": {
+      "prompt": "手作業で編集したPodのイメージが調整後に元に戻りました。意図したイメージを維持するには、どの定義を変更すべきですか。",
+      "choices": [
+        {
+          "label": "承認済みの宣言的な変更を通じてDeploymentテンプレートを確認、更新し、その後ロールアウトを観察する。",
+          "verdict": "best",
+          "next": "health",
+          "outcome": "永続するワークロード仕様を変更対象にする",
+          "explain": "コントローラーはDeploymentテンプレートからPodを作成します。個々のPodを編集しても希望テンプレートは更新されず、Podの置き換え時に変更が失われることがあります。"
+        },
+        {
+          "label": "現在の各Podを再度編集し、その変更が調整後も残ることを期待する。",
+          "verdict": "avoid",
+          "outcome": "Pod単体への変更は置き換えで失われる可能性がある",
+          "explain": "管理対象のPodはコントローラー仕様から再作成されることがあります。手作業で繰り返し編集しても、永続する希望状態にはなりません。"
+        }
+      ]
+    },
+    "health": {
+      "prompt": "Deploymentは3つのレプリカを要求していますが、Readyなのは2つだけです。正常なロールアウトと報告する前に、どの証拠が必要ですか。",
+      "choices": [
+        {
+          "label": "ロールアウト状態、現在のReplicaSet、すべてのPodの状態とイベント、意図したリビジョンを確認し、3つのレプリカがReadyになるまで観察する。",
+          "verdict": "best",
+          "outcome": "観測されたコントローラーの進行に基づいて正常性を報告する",
+          "explain": "要求数は希望状態です。Podのreadinessとリビジョン状態から、コントローラーがその状態に到達したか、どこで進行が止まっているかを確認できます。"
+        },
+        {
+          "label": "Deploymentのspecにレプリカ数3とあるため、成功と報告する。",
+          "verdict": "avoid",
+          "outcome": "要求された状態を観測された正常性と取り違える",
+          "explain": "specは意図を記録し、statusとPodの状態は観測された進行を記録します。Readyなレプリカが2つでは、要求された3つを満たしません。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning よくある落とし穴
 - **コントローラーが所有するPodを最終修正として編集する。** 所有するワークロードのtemplateを変更してください。
 - **APIによる受理を準備完了とみなす。** conditions、ロールアウトstatus、イベントを確認してください。
 - **namespaceだけでネットワークやアクセスが分離されると思い込む。** 該当するポリシーを別途設定してください。
 - **selectorを確認せずにラベルを変更する。** ロールアウト前にServiceなどの利用側を確認してください。
 - **アノテーションとラベルを混同する。** selectorが照合するのはラベルであり、任意のアノテーション値ではありません。
+:::
 
-## 試験のポイント
+:::predict 予約プラットフォームの稼働中Podを手作業で編集しましたが、その後の調整でDeploymentテンプレートに記録されたイメージに戻りました。チケットには希望レプリカ数が3で、ReadyなPodは2つだけとあります。オペレーターは何を望ましい状態として扱うべきですか。また、ロールアウトを正常と判断するには、ほかにどの証拠が必要ですか。
+Deploymentに宣言されたテンプレートとレプリカ設定を望ましい状態として扱い、稼働中のDeployment、ReplicaSet、Podの条件、ロールアウト状態と照合します。手作業によるPodの編集は個別のインスタンスを変更しただけで、コントローラーが保持するテンプレートは変わらないため、調整によってその変更が置き換えられました。希望レプリカ数が3でも、利用可能なレプリカが3つある証拠にはなりません。3つ目がReadyでない理由を調べ、成功と報告する前にコントローラーが意図したリビジョンを認識したことを確認します。
+:::
 
+:::exam-lens 試験のポイント
 - spec、status、metadata、コントローラーの調整ループを説明する。
 - 変更にレビューと再現性が必要な場合に、宣言的なマニフェストを選ぶ。
 - Podを編集または削除する前に、所有関係をたどる。
 - ラベルとselectorを使って、オブジェクト間の関係とServiceのバックエンドを説明する。
+:::
 
 ## まとめ
 

@@ -1,14 +1,41 @@
 ---
-id: kcn-l-arch-3b
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-arch-3
 lang: zh-hans
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/community/
+  title: Kubernetes Community
+  expect:
+  - Join the Kubernetes community
+  - Develop and Contribute
+  - Contribution Guidelines
+  checked: '2026-12-12'
+- url: https://kubernetes.io/community/code-of-conduct/
+  title: Kubernetes Code of Conduct
+  expect:
+  - Kubernetes Code of Conduct
+  - respect all people who participate or contribute
+  - open and welcoming community
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: kcn-l-arch-3b
 title: 项目治理与生态系统管理
 summary: 评估项目治理和维护证据，并区分社区协作与运营支持。
 ---
 
-## 场景
-
+:::brief 场景
 某公共部门平台团队正在决定是否采用一个由社区项目维护的 Kubernetes 生态系统组件。采购组看到 CNCF 项目标识，便认为基金会会提供支持，并保证统一的发布策略。平台负责人必须说明项目管理意味着什么、如何评估协作健康状况，以及如何明确运营责任。
+:::
 
 ## 您需要了解的内容
 
@@ -66,22 +93,73 @@ summary: 评估项目治理和维护证据，并区分社区协作与运营支�
 
 正式用于生产之前，团队会在资产清单中记录所选版本、来源、许可证、负责人和升级计划。团队还会设定审查日期和退出条件。如果维护者停止发布版本，或者某个依赖项无法满足组织的安全需求，团队就能在故障迫使其决策之前重新评估。这个流程能将社区项目纳入受管理的依赖项，同时不暗示基金会负责运营团队的服务。
 
-## 常见误区
-
+:::warning 常见误区
 - 把基金会关联当作质量保证。请在实际合同中确认支持责任。
 - 把星标数、下载量或会议曝光度当作完整的健康状况评估。请检查维护、发布、安全处理和适用性。
 - 认为 Kubernetes SIG 与 CNCF 项目治理可以互换。请阅读相关项目自己的文档。
 - 在时间紧迫的事件响应中依赖上游论坛。需要明确承诺时，应维护有明确约定的升级处理渠道。
 - 采用组件时不记录版本和依赖项。请维护资产清单，以便评估安全公告。
 - 认为拉取请求获批就代表修复已经部署。请跟踪发布版本，在本地测试，并规划推出步骤。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分基金会的职责与单个项目的技术治理。
 - 说明 SIG 和其他社区组织如何帮助参与者了解协作方式和所有权归属。
 - 根据维护、发布、安全和治理证据评估项目是否适用。
 - 区分公开的上游协作、合同支持和本地生产责任。
 - 认识到依赖项资产清单和维护退出计划的重要性。
+:::
+
+:::predict 平台团队发现，项目公开问题跟踪器中有一项尚未回复且影响生产的问题；供应商合同列出了 24 小时升级处理渠道。团队持有本地日志和安全的最简复现。事件响应应使用哪个渠道？
+
+使用合同约定的升级处理渠道获得有时限的生产响应；情况适当时，再通过项目文档指定的渠道分享已清理敏感信息的复现材料。公开协作可以帮助改进项目，但不能替代合同响应承诺。
+:::
+
+```oca-lab
+{
+  "id": "kcna-arch3b-community-escalation",
+  "title": "转交生产问题并提交上游报告",
+  "type": "branch",
+  "start": "incident",
+  "nodes": {
+    "incident": {
+      "prompt": "变更窗口期间，生产环境中的 controller 出现故障。支持合同提供了指定升级处理渠道，并且已有经过清理的最简复现。首先应采取什么行动？",
+      "choices": [
+        {
+          "label": "公开发布完整生产日志和配置，然后等待社区回复。",
+          "verdict": "avoid",
+          "outcome": "敏感信息可能泄露，合同中的响应承诺也没有得到使用。",
+          "explain": "公开讨论不是有时限的合同升级处理渠道，生产记录也必须先清理敏感信息。"
+        },
+        {
+          "label": "通过合同约定的支持升级渠道提交影响、时间线、版本和已清理敏感信息的证据。",
+          "verdict": "best",
+          "outcome": "事件进入具有明确响应承诺的处理渠道。",
+          "explain": "合同渠道适合处理运维响应；简洁证据有助于分诊。",
+          "next": "upstream"
+        }
+      ]
+    },
+    "upstream": {
+      "prompt": "服务稳定后，团队确认了一个可复现且可能影响其他用户的行为。应如何贡献？",
+      "choices": [
+        {
+          "label": "要求立即修复，并指名某位维护者承担责任。",
+          "verdict": "avoid",
+          "outcome": "报告几乎没有诊断价值，也不符合尊重协作的原则。",
+          "explain": "有用的问题报告应说明证据和影响；针对个人提出要求既不能确定责任归属，也不能形成发布承诺。"
+        },
+        {
+          "label": "按照项目文档指定的渠道提交聚焦的问题报告，包含版本、最简复现、实际与预期行为，且不含机密数据。",
+          "verdict": "best",
+          "outcome": "上游维护者收到可采取行动且安全的证据。",
+          "explain": "范围明确的复现和清晰的影响有助于维护者评估问题，同时遵守项目行为准则并保护隐私。"
+        }
+      ]
+    }
+  }
+}
+```
 
 ## 总结
 

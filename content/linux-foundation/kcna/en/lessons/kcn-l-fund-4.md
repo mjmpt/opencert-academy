@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company deploys a payment API from a container image built in its CI pipeline. A node replacement triggers a burst of image pulls, and one Pod remains in `ImagePullBackOff`. Another engineer proposes baking configuration secrets into a new image so that every replica starts identically. The incident review needs a clear model of images, containers, registries, and Pod-level configuration before changing the deployment process.
+:::
 
 ## What you need to know
 
@@ -124,20 +124,24 @@ The image should also have a deliberate base-image and update process. Container
 
 Keep configuration ownership clear. Non-secret values can be managed as ConfigMaps and changed through reviewed manifests. Sensitive values need narrower access and an appropriate rotation process. Avoid treating a Secret object as a complete secret-management strategy. A compromised identity with permission to read the object can still retrieve its contents.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Putting credentials in an image.** Image layers can persist and be copied. Inject credentials at runtime with appropriate controls.
 - **Using a mutable tag for a reproducible release.** Prefer a digest when the exact artifact matters.
 - **Treating `ImagePullBackOff` as an application crash.** Check pull events and registry access before inspecting process behavior.
 - **Assuming containers in different Pods share localhost or files.** They have separate Pod contexts and need explicit communication or storage.
 - **Persisting application state only in the writable layer.** Container replacement can discard that state; use an appropriate volume or service.
+:::
 
-## Exam focus
+:::predict After a scheduled rollout, one replica is Pending and two are Ready. The scheduler event reports that the requested memory cannot fit on any eligible node, while a node has lower observed usage than its allocatable total. Which values explain the discrepancy?
+Compare the Pod’s effective memory request with each eligible node’s allocatable memory and already scheduled requests, then check placement constraints. Scheduling uses declared requests and allocatable capacity, not a momentary usage graph. Reduce the request only if measurements and the application owner justify it, or add suitable capacity.
+:::
 
+:::exam-lens Exam focus
 - Explain the distinction among an image, registry, runtime, container, and Pod.
 - Relate image pull policy and image references to artifact availability.
 - Separate image retrieval failures from process startup failures.
 - Identify when Pod-level shared networking or volumes support a sidecar design.
+:::
 
 ## Summary
 

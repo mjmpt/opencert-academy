@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional hospital group runs a Kubernetes distribution and depends on several upstream projects. During an upgrade, its team finds a behavior change that affects a controller it relies on. The platform lead needs to identify the right community channel, provide a reproducible report, and decide whether the organization should contribute a fix or work around the issue.
+:::
 
 ## What you need to know
 
@@ -94,22 +94,27 @@ While review continues, the operations team assesses risk. It confirms that a ro
 
 This process preserves two records. The public project issue documents the general defect and proposed fix. The organization's incident record documents local impact, decisions, approvals, and recovery. Public collaboration does not replace internal change control, and internal incident management does not give maintainers the evidence they need to reproduce a defect.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Posting a vague report such as “the controller is broken.” Include versions, a minimal reproduction, and actual versus expected behavior.
 - Opening a public vulnerability issue. Follow the project's security policy so details reach responders privately first.
 - Treating a SIG or working group as a guaranteed support desk. Use a contractual provider when the organization needs a response commitment.
 - Assuming CNCF projects share one governance model. Read the specific project's current documentation.
 - Sending production logs without review. Remove credentials, tokens, personal data, and unrelated customer details.
 - Waiting for an upstream patch before mitigating a live outage. Use an approved local workaround while tracking the public fix.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify community channels by the kind of work: defect, question, security report, or cross-project design.
 - Explain how SIGs and working groups coordinate Kubernetes community work.
 - Recognize that contributions include testing, documentation, triage, and review as well as code.
 - Distinguish open source collaboration from a vendor's contractual support commitment.
 - Separate upstream project governance from an operator's local production responsibilities.
+:::
+
+:::predict A contributor has a Kubernetes documentation correction: the page gives a command whose current output differs from the documented example, and the reproduction uses only a disposable local cluster with no customer details. Which contribution channel and evidence should they prepare?
+
+Use the documented Kubernetes contribution path for the affected documentation area and include the page location, exact command, relevant output, and a concise proposed correction. Keep the report respectful and free of private environment data.
+:::
 
 ## Summary
 

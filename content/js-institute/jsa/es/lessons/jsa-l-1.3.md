@@ -1,14 +1,44 @@
 ---
 id: jsa-l-1.3
 exam: jsa
+exam_version: 'syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)'
+objective_ids:
+- jsa-1.3
 lang: es
-title: "Métodos, contexto this y llamadas según el receptor"
-summary: "Defina métodos de objeto, explique cómo se enlaza this al llamar y prediga los resultados cuando los métodos se extraen o se llaman sin receptor."
+title: Métodos, contexto this y llamadas según el receptor
+summary: Defina métodos de objeto, explique cómo se enlaza this al llamar y prediga los resultados cuando los métodos se extraen o se llaman sin
+  receptor.
+origin: ai-draft
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object
+  title: Object (MDN)
+  checked: 2026-12-09
+  expect:
+  - Object
+  - properties
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions
+  title: Arrow functions (MDN)
+  checked: 2026-12-09
+  expect:
+  - arrow functions
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/bind
+  title: Function.prototype.bind() (MDN)
+  checked: 2026-12-09
+  expect:
+  - bind()
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un objeto contador expone un método increment que actualiza su campo count mediante this. Llamado como counter.increment(), el script funciona. Un manejador de botón recibe después la función extraída y la llama sin receptor, y la actualización del conteo falla. Un segundo ejemplo toma prestado el mismo método en otro objeto con call, y el resultado sorprende al equipo porque el método prestado actualiza el receptor nuevo. El ticket pide una explicación única de definición de métodos, enlace del receptor y extracción, aplicable a cada sitio de llamada.
+:::
 
 ## Lo que necesita saber
 
@@ -61,20 +91,51 @@ console.log(other.count);
 
 La primera llamada pone this en counter y lleva count a 1. La extracción sola perdería ese receptor, así que extracted.call(counter) suministra counter explícitamente y cuenta llega a 2. Tomar el método prestado con call(other) actualiza después el segundo objeto a 11, lo que prueba que el cuerpo sigue al receptor que suministre la llamada. Ninguna línea cambia la función guardada, y aun así ocurren tres resultados de receptor distintos: esa es la lección central. Los escenarios del examen presentan exactamente estas formas y preguntan qué contiene un campo después, así que trazar el receptor en cada llamada resuelve la pregunta sin adivinar desde la definición.
 
-## Errores comunes
 
+### Diagnóstico práctico: la llamada extraída actualiza el receptor equivocado
+
+Un contador funciona cuando se llama a counter.increment(), pero un callback recibe la función extraída y la ejecuta después. El cuerpo de la función lee y escribe this.count; la extracción copió la referencia a la función, pero no el receptor counter. En modo estricto, una llamada extraída simple tiene this como undefined y falla al acceder al campo. Si el callback se vincula deliberadamente a otro objeto, el método actualiza ese receptor suministrado.
+
+El ejemplo usa call en ambas invocaciones para que la salida sea determinista y no dependa de la sustitución global del modo no estricto. El primer receptor explícito cambia el contador de 0 a 1. La llamada prestada cambia el otro objeto de 10 a 11 y deja intacto el contador original. Si un callback de evento siempre debe usar el contador original, cree una función vinculada o un callback flecha en un contexto que ya tenga el receptor deseado. No suponga que la función sigue ligada a su propiedad original después de extraerla.
+
+En el punto de llamada, identifique la expresión situada antes del nombre de la función y pregunte qué receptor suministra. Una llamada de método proporciona el objeto anterior al punto, call proporciona su primer argumento y una llamada simple en modo estricto no proporciona receptor. Añada una prueba del callback que lo ejecute por la ruta real del evento y compruebe ambos objetos. Así se verifica el comportamiento en el límite donde ocurre el incidente.
+
+```js
+const counter = {
+  count: 0,
+  increment() { this.count++; }
+};
+const extracted = counter.increment;
+extracted.call(counter);
+const other = { count: 10 };
+extracted.call(other);
+console.log(counter.count, other.count);
+```
+
+```text
+1 11
+```
+
+Cuando la función cruza el límite de un evento, decida si la API debe recibir una función vinculada o un envoltorio pequeño que llame al método. Una función vinculada fija su receptor al llamar a bind; un envoltorio también puede controlar qué argumentos del evento se reenvían. Pruebe la ruta real de registro y eliminación del callback, ya que cada API puede exigir la misma identidad de función para limpiar el registro. Una llamada directa correcta no demuestra por sí sola que el ciclo de vida del callback sea correcto.
+
+:::predict Evidencia: se invoca un callback increment extraído con call(other) y other.count pasa de 10 a 11. ¿Qué objeto actualiza el cuerpo del método?
+Actualiza el receptor que se proporciona a call, en este caso other. La extracción no conserva el receptor original; use bind o proporcione explícitamente el receptor esperado.
+:::
+
+:::warning Errores comunes
 - **Suponer que this queda fijo al definir.** Las funciones ordinarias reciben this en cada llamada; la expresión de llamada decide el receptor.
 - **Extraer métodos a callbacks sin bind.** Se pierde el receptor y las lecturas de campos fallan o apuntan al objeto equivocado.
 - **Usar funciones flecha como métodos con receptor variable.** Las flechas capturan el receptor envolvente e ignoran contextos posteriores de llamada.
 - **Esperar ayuda de la sustitución global en modo descuidado.** Oculta la pérdida del receptor escribiendo en el objeto global en lugar de fallar con claridad.
 - **Olvidar que call suministra el receptor explícitamente.** Los métodos prestados actualizan el objeto suministrado, no aquel junto al que se escribieron.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Prediga this en llamadas a método, llamadas simples, llamadas extraídas e invocaciones con call o apply.
 - Explique por qué extraer un método rompe el acceso a campos que depende del receptor.
 - Contraste el enlace this de métodos ordinarios con la captura léxica de las funciones flecha.
 - Indique el resultado en modo estricto cuando se llama sin receptor a una función dependiente del receptor.
+:::
 
 ## Resumen
 

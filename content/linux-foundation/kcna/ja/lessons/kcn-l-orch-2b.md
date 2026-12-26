@@ -1,14 +1,48 @@
 ---
 id: kcn-l-orch-2b
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-orch-2
 lang: ja
 title: PodのAdmission Policyと最小権限アクセス
 summary: Pod Security Admissionを段階的に導入し、実際のワークロードに必要な範囲にRBACの権限付与を限定します。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/security/pod-security-admission/
+  title: Pod Security Admission
+  expect:
+  - Pod Security Standards
+  - enforce
+  - warn
+  checked: '2026-12-12'
+- url: https://kubernetes.io/docs/concepts/security/pod-security-standards/
+  title: Pod Security Standards
+  expect:
+  - Privileged
+  - Baseline
+  - Restricted
+  checked: '2026-12-12'
+- url: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+  title: RBAC Authorization
+  expect:
+  - RoleBinding
+  - ClusterRoleBinding
+  - resourceNames
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 医療ネットワークが、ベンダー管理のレポート用ワークロードを共有クラスターに導入しようとしています。セキュリティレビューで、namespaceがhost networkingを使うPodを許可していることが分かりました。一方、ベンダーは設定を調べるためにクラスター全体の読み取りアクセスを求めています。プラットフォームチームは、Pod Security Admissionの導入モードを選び、API権限が本当に必要かを判断しなければなりません。
+:::
 
 ## 知っておくべきこと
 
@@ -114,22 +148,26 @@ kubectl get namespace vendor-reports --show-labels
 | ClusterRoleとRoleBinding | 再利用可能な権限定義で、適用範囲はnamespace内に限定される | 選択したnamespaceに共通のnamespace内ルールを適用する |
 | ClusterRoleBinding | クラスター全体に及ぶ権限付与 | subjectが本当にクラスター全体の権限を必要とする場合に限り使用する |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **ワークロードを把握せずにRestrictedへ直接切り替える。** 監査と警告の結果を確認し、テンプレートを修正してから、意図的に強制してください。
 - **auditやwarnがリクエストを拒否すると考える。** ポリシーに違反するPodリクエストを拒否するのは、enforceモードだけです。
 - **ClusterRoleはどの使い方でも自動的にクラスター全体に適用されると考える。** RoleBindingを使えば、権限を1つのnamespaceに限定できます。
 - **namespace内のアプリケーション要件にClusterRoleBindingを使う。** ワークフローに適した、最も狭いBindingの適用範囲を選んでください。
 - **ライブラリがAPIの検出に対応しているという理由でAPIアクセスを付与する。** アプリケーションが実際にどの呼び出しを行うか確認してください。
 - **listやwatchの動作をテストせずに`resourceNames`ルールをコピーする。** 名前による制限は、対応するverbとリクエストのselectorに依存します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Privileged、Baseline、Restrictedの違いを概要レベルで比較する。
 - namespaceの`enforce`、`audit`、`warn`ラベルの効果を特定する。
 - RoleBindingが、参照するClusterRoleの適用範囲にどう影響するか説明する。
 - 最小権限を実現するRBACリソース、verb、subject、Bindingの適用範囲を選ぶ。
 - PodのAdmission、API認可、ネットワークの強制が、それぞれ異なる問題に対処することを理解する。
+:::
+
+:::predict hostPath mountを含むため、deployment requestがPod Security Admissionのenforcementメッセージで拒否されました。同じServiceAccountにはnamespace内でPodを作成する権限があり、そのRoleBindingにはnamespace labelを更新する権限がありません。どの制御がリクエストを拒否しましたか。また、是正策を決める際にどの証拠を確認すべきですか？
+namespaceのenforcement profileが要求されたフィールドを許可しないため、admission時にPod Security AdmissionがPodを拒否しました。RBACはcreateリクエストがadmissionへ進むことを許可していました。承認済みのvolumeをワークロードで使えるか、namespace policyがどう設定されているかを確認してから、管理されたprofile変更を検討します。RBAC権限を追加してもPod security違反は解決しません。
+:::
 
 ## まとめ
 

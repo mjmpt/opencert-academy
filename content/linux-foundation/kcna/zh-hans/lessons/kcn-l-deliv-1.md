@@ -1,14 +1,41 @@
 ---
 id: kcn-l-deliv-1
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-deliv-1
 lang: zh-hans
 title: 构建可追踪的 Kubernetes 交付路径
 summary: 连接源代码变更、构建的映像、注册表制品、声明式配置和部署证据。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/containers/images/
+  title: Images
+  expect:
+  - image digest
+  - imagePullPolicy
+  - registry
+  checked: '2026-12-12'
+- url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+  title: Deployments
+  expect:
+  - RollingUpdate
+  - maxSurge
+  - desired state
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域支付处理商有一项 Kubernetes 服务，工程师一直从笔记本电脑手动部署该服务。在周五的变更窗口期间，一个团队应用了新映像，另一个团队更新了 ConfigMap，导致无法还原生产环境的版本。平台负责人希望建立一条可重复的应用交付路径，记录变更内容，只构建一次可部署制品，并通过审核和回滚证据将该制品逐步推广到各个环境。
+:::
 
 ## 您需要了解的内容
 
@@ -106,22 +133,27 @@ kubectl describe deployment payments-api -n payments
 
 这些方式可以同时使用。例如，CI 可以构建并发布映像，而 GitOps 控制器负责部署。关键边界在于，构建输出可追踪，部署意图经过审核。不要假定某个具名工具会自动提供安全、审批或回滚控制。这些特性取决于配置和运维实践。
 
-## 常见问题
-
+:::warning 常见问题
 - 为每个环境单独构建不同映像。推广同一个经过测试的制品，只改变确实需要随环境变化的配置。
 - 将可变映像标签当作制品身份的证明。记录摘要或其他不可变的制品标识符。
 - 将注册表密码放在 Dockerfile 或命令历史中。使用构建系统的密钥管理和权限受限的身份。
 - 误以为 Kubernetes 会在部署期间构建源代码。应先构建并发布映像，再由 Pod 引用该映像。
 - 将滚动更新完成视为服务运行正常的证明。控制器状态正常后，还要检查应用行为和服务指标。
 - 授予 CI 身份集群范围的管理员权限。将权限限定在预期的部署目标和操作范围内。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 追踪源代码、构建、映像注册表、清单和运行中工作负载之间的关系。
 - 区分 CI 和 CD 的职责，并确定人工批准可能发生的位置。
 - 说明声明式期望状态和协调机制如何支持可重复交付。
 - 选择能够让发布可重复还原的制品推广和来源信息实践。
 - 认识到 Kubernetes 滚动更新状态成功与应用行为成功是不同的检查。
+:::
+
+:::predict 16:40，发布记录显示映像标签 `api:release-42` 已通过预发布环境，但注册表显示该标签在测试后又被推送了一次，生产清单仍引用该标签。审核者在推广前应要求什么？
+
+要求生产清单和发布记录标明经过测试的确切映像摘要，并核实部署使用该摘要。标签后来被重新指向，预发布证据因此无法证明生产环境将拉取哪个映像。
+:::
 
 ## 总结
 

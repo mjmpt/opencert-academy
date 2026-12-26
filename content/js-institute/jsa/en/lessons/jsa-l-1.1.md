@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A storefront script builds a cart object from form fields. Two fields have fixed names such as quantity and coupon, while one field name arrives from a server configuration key such as `promo-2026` or `tax rate`. The first version uses dot notation everywhere, and it fails to parse for the dynamic names. A later version reads a missing coupon property and prints undefined as if the coupon existed with an empty value. The ticket asks for a corrected snippet that creates, reads, updates, and deletes properties deliberately, and that states when bracket notation is required.
+:::
 
 ## What you need to know
 
@@ -61,7 +61,7 @@ A storefront script builds a cart object from form fields. Two fields have fixed
 
 A useful drill is to write the same cart code twice, once with dot notation only and once with bracket notation for every access, then compare which version survives a change of field names in the source data. The dot version fails at parse time for a hyphenated name, while the bracket version continues to run but becomes harder to read for fixed fields. That contrast explains the professional convention: dots signal fixed fields to a reader, and brackets signal computed access. A second drill focuses on absence. Print a property, test it with the in operator, assign undefined to it, and test again. Observing that enumeration still lists the key after assignment, but not after delete, fixes the distinction between clearing a value and removing a property in memory rather than as a guess.
 
-Work in a fixed order on each exercise: write the smallest runnable example first, predict the output before running it, then change one detail at a time. JavaScript answers often turn on one distinction at a time, such as own property versus inherited property, or a method call versus a extracted function reference. Isolating that distinction in a tiny script prevents a large example from hiding the exact rule the exam is testing, and it gives you a repeatable check you can rerun after every edit.
+
 
 ## How it works in practice
 
@@ -79,20 +79,50 @@ console.log("coupon" in cart, Object.keys(cart));
 
 The quantity update replaces 2 with 3 on the same object, while the bracket assignment creates the hyphenated promo-2026 property that dot notation could not express. Reading cart.discount returns undefined because no own or inherited discount property exists, which is different from a discount deliberately set to undefined. After delete cart.coupon, the in operator reports false for coupon, and Object.keys lists only quantity and the dynamic field. A reviewer can therefore separate three claims: the value changed, the key was created, and the coupon key was removed. Exam options often blur those claims by treating assignment of undefined as deletion, so naming whether the key still exists is the decisive habit.
 
-## Common pitfalls
 
+### Worked diagnostic: a blank coupon is still a present property
+
+A checkout report prints undefined for the coupon field. The source object shows that the coupon was deliberately initialized to undefined while the cart was being assembled. The support script treats that read as proof that no coupon key exists and then omits a required audit line. Those are different states: a missing property and an own property whose value is undefined produce the same read, but membership and enumeration distinguish them.
+
+The synthetic trace uses a fixed quantity field and a computed promo key. It checks the coupon before and after delete, then prints the remaining own keys. The first check is true even though the value is undefined. After deletion it is false, and the key disappears from Object.keys. Keep the code’s decision explicit: use Object.hasOwn when the report asks whether the cart itself supplied a field; use a value comparison only when the question concerns the stored content. Bracket notation is needed for promo-2026 because the key contains a hyphen and is held in a variable.
+
+For the fix, update ordinary fixed names with dot notation and data-driven names with brackets. Add a regression case for absent, false, undefined, and present values so truthiness does not collapse them into one result. If the property is inherited from a prototype, use an own-property check when user-supplied data is required. This keeps cart behavior and audit output aligned.
+
+For a dynamic form, validate the key before assigning it so a typo does not create an unintended field. If deleting a key is part of an update, confirm that no later reader expects an own property with an undefined value. These checks belong near the data boundary, where the script still knows whether the field was supplied, cleared, or removed.
+
+```js
+const cart = { quantity: 2, coupon: undefined };
+const field = "promo-2026";
+cart[field] = "EXTRA5";
+cart.quantity = 3;
+console.log(Object.hasOwn(cart, "coupon"), cart.coupon);
+delete cart.coupon;
+console.log("coupon" in cart, Object.keys(cart).join(","));
+```
+
+```text
+true undefined
+false quantity,promo-2026
+```
+
+:::predict Evidence: reading cart.coupon returns undefined, but Object.hasOwn(cart, "coupon") is true. What does the report need to distinguish?
+The key is present with an undefined value. Use membership to distinguish it from absence, and use delete only when the key itself must be removed.
+:::
+
+:::warning Common pitfalls
 - **Using dot notation for dynamic keys.** A variable name after a dot is treated as a literal property name, so computed fields silently read the wrong property.
 - **Treating undefined as proof of absence.** A present property can hold undefined, so membership tests answer a different question than value reads.
 - **Assigning undefined to delete.** The key remains and still appears during enumeration, which can break later output.
 - **Expecting delete to remove inherited properties.** Delete acts on own properties only, so prototype values can reappear through lookup.
 - **Reading a misspelled fixed field.** The result is undefined rather than an error, so quiet wrong output is a common script fault.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Predict the value read through dot notation and through bracket notation when the key comes from a variable.
 - Distinguish a property set to undefined from a property removed with delete by checking membership and enumeration.
 - Decide whether bracket notation is required for names containing hyphens, spaces, or runtime values.
 - State what delete returns and what it cannot remove from the prototype chain.
+:::
 
 ## Summary
 

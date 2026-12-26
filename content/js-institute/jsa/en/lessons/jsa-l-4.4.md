@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A profile loader must fetch a user, then fetch that user orders, then render totals. A callback version nests three levels deep and handles errors unevenly at each level. A promise version chains handlers, and one failed step now reaches a single catch block while later success handlers are skipped. A cleanup step must run whether the chain succeeds or fails. The ticket asks for promise states, chaining rules, and error propagation through then and catch handlers.
+:::
 
 ## What you need to know
 
@@ -61,8 +61,6 @@ A profile loader must fetch a user, then fetch that user orders, then render tot
 
 Trace a promise chain on paper as a sequence of promise boxes, marking each box pending, fulfilled, or rejected only after its handler runs. Returning a promise from a handler links the next box to that inner promise state, which is the adoption step learners most often omit. A second exercise makes the middle link throw after logging, then records which later handlers run and confirms that catch receives the thrown reason while finally still executes. A third variation returns a recovery value from catch and observes the chain becoming fulfilled again for any following then handlers. Those three traces cover success, failure, and recovery paths that scenario questions rotate through with different domain stories.
 
-Keep a short lab notebook habit for this course: record the snippet, the predicted value, the actual value, and one sentence naming the rule that explains any mismatch. That habit converts surprise output into a named rule, which is exactly the skill scenario questions measure. Revisit mismatches the next day with a fresh snippet built from the rule alone, so the rule is recalled rather than merely recognized on the page.
-
 ## How it works in practice
 
 The chain doubles through a returned promise, logs the fulfilled result, and runs a finally handler after settlement on the success path.
@@ -87,20 +85,28 @@ The first handler receives 2 and returns a promise that fulfils with 6 after its
 
 When asynchronous code misbehaves, reproduce it with the smallest possible delay first. Replace the real network or timer with a short promise that resolves to a known value, and log the order of the synchronous lines and the asynchronous callbacks. Most ordering faults become obvious in that trace, because the synchronous lines always finish before any callback runs. Once the order is understood, widen the delay and confirm that the same chain still produces the same result without depending on timing luck.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+The profile request rejects, but the UI still renders a stale total from a prior user. Trace the promise chain through the rejection and catch handler, then inspect state updates around the chain. A rejection skips later fulfillment handlers until a rejection handler is reached; `finally` runs after settlement but does not convert the failure into success. Clear or mark the displayed state before starting a new request, and only publish the new total from a fulfilled chain. Test both a fulfilled request and a rejected first or second step with a short deterministic promise.
+
+:::predict A profile request rejects, yet the UI shows a previous user's total. What should the chain and state handling be checked for?
+Trace which fulfillment handlers are skipped and where the rejection is caught. `finally` runs after settlement but does not create a success value. Clear or mark old UI state before loading and publish totals only from the current fulfilled result.
+:::
+
+:::warning Common pitfalls
 - **Nesting callbacks for dependent steps without discipline.** Deep nesting scatters error handling and makes ordering hard to review.
 - **Forgetting to return promises inside then handlers.** Without the return, the chain proceeds immediately instead of adopting the inner settlement.
 - **Expecting later then handlers to run after a rejection.** Rejection skips fulfilment handlers until a catch link handles the reason.
 - **Settling a promise more than once in reasoning.** The first resolve or reject wins and later calls are ignored.
 - **Using finally to replace outcomes.** Finally runs cleanup while the settled value or reason normally continues downstream.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace fulfilment through then chains where handlers return values or promises.
 - Predict which handlers skip when a middle link rejects or throws.
 - Recover a rejected chain by returning a value from catch.
 - Run cleanup in finally for both success and failure paths.
+:::
 
 ## Summary
 

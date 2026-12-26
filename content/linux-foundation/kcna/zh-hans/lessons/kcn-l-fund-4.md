@@ -1,14 +1,37 @@
 ---
 id: kcn-l-fund-4
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-fund-4
 lang: zh-hans
 title: 容器化：镜像、容器和 Pod
 summary: 了解镜像如何变成运行中的容器，以及容器边界如何塑造 Pod。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/containers/
+  title: Containers
+  checked: '2026-12-12'
+  expect:
+  - container images
+- url: https://kubernetes.io/docs/concepts/containers/images/
+  title: Images
+  checked: '2026-12-12'
+  expect:
+  - ImagePullBackOff
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家软件公司从 CI 流水线构建的容器镜像部署支付 API。节点替换触发了大量镜像拉取，其中一个 Pod 停留在 `ImagePullBackOff` 状态。另一位工程师建议把配置机密烘焙进新镜像，让每个副本都以相同方式启动。事件复盘需要先明确镜像、容器、镜像仓库和 Pod 级配置的模型，再更改部署流程。
+:::
 
 ## 您需要了解的内容
 
@@ -100,20 +123,24 @@ Pod 卡住时，先运行 `kubectl describe pod <name>` 并查看事件。镜像
 
 明确配置的归属。非机密值可以通过 ConfigMap 管理，并通过经过审查的清单更改。敏感值需要更严格的访问控制和适当的轮换流程。不要把 Secret 对象视为完整的机密管理策略。拥有读取该对象权限的身份一旦遭到入侵，仍然可以获取其中的内容。
 
-## 常见陷阱
-
+:::warning 常见陷阱
 - **将凭据放入镜像。** 镜像层可能会长期保留并被复制。请通过运行时注入凭据，并采用适当的控制措施。
 - **使用可变标签发布可复现版本。** 需要精确制品时，优先使用摘要。
 - **把 `ImagePullBackOff` 当作应用崩溃。** 在检查进程行为前，先查看拉取事件和镜像仓库访问情况。
 - **假设不同 Pod 中的容器共享 localhost 或文件。** 它们拥有独立的 Pod 上下文，需要明确的通信或存储方式。
 - **仅在可写层中保存应用状态。** 替换容器可能会丢弃该状态，请使用适当的卷或服务。
+:::
 
-## 考试重点
+:::predict 一次发布后，一个副本处于 Pending，另外两个副本处于 Ready。调度器事件指出，请求的内存无法放入任何符合条件的节点；但某个节点的观测用量低于其可分配总量。哪些值可以解释这种差异？
+将 Pod 的有效内存请求与每个符合条件节点的可分配内存及已调度请求进行比较，然后检查放置约束。调度依据声明的请求和可分配容量，而不是某一时刻的用量图表。只有在测量结果和应用负责人都支持时才降低请求，否则应增加合适的容量。
+:::
 
+:::exam-lens 考试重点
 - 解释镜像、镜像仓库、运行时、容器和 Pod 之间的区别。
 - 说明镜像拉取策略和镜像引用如何影响制品可用性。
 - 区分镜像获取失败与进程启动失败。
 - 判断 Pod 级共享网络或卷何时适用于 sidecar 设计。
+:::
 
 ## 总结
 

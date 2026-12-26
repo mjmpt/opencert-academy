@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A log validator checks identifiers that must start with a letter and continue with letters, digits, or underscores. A pattern built from user supplied text breaks when the text contains slashes, and a global test in a loop alternates between true and false for the same input. The validator also needs the matched portion and its position, not merely a boolean. The ticket asks for correct pattern construction, flag selection, match extraction, and state handling for global expressions.
+:::
 
 ## What you need to know
 
@@ -61,7 +61,7 @@ A log validator checks identifiers that must start with a letter and continue wi
 
 Write the identifier pattern in stages and test each stage against a small corpus before adding the next element. Start with a single allowed character class, then add the leading letter requirement, then add the repetition quantifier, and finally add anchors. Logging which corpus entries each stage accepts shows exactly which block enforces which rule. A second exercise calls a global test three times on the same valid input and prints lastIndex after each call. Observing the alternating true and false pattern, then fixing it by resetting lastIndex or dropping the global flag for validation, turns a notorious trap into a named mechanism that can be recognised in scenario code on sight.
 
-Test from the caller perspective rather than from the definition perspective. A function may look correct where it is declared yet fail when a caller extracts it, passes it as a callback, or invokes it with a different receiver. Run the same code through a second call path whenever a lesson involves context, inheritance, or asynchronous completion, because those topics are defined by how invocation happens rather than by how text is written.
+When an `exec` loop reaches the end of `a12 b34`, the final call returns null and resets a global expression's `lastIndex`. If another caller reuses the same expression before the loop finishes, that shared state can change the next match position. Keep extraction state local to one operation, and keep boolean validators non-global. A repeated-input test catches both the stale-index defect and accidental cross-request sharing.
 
 ## How it works in practice
 
@@ -80,20 +80,28 @@ while ((match = globalPattern.exec(text)) !== null) {
 
 The identifier test accepts user_42 and rejects 2user because the anchored pattern demands a leading letter before the allowed continuation characters. The exec loop advances through the string by the global lastIndex rule, logging 12 at index 1 and 34 at index 4. Without the global flag the same loop would repeat the first match forever, while a global test in a validation loop would alternate results through leftover lastIndex state. Exam questions probe construction form, anchor meaning, flag effects, and extraction details as separate decisions, and naming lastIndex behaviour settles the loop traps that prose alone misses.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+The same global expression returns false on the second `.test()` call for the same valid identifier. Inspect the regex flags and `lastIndex`; global and sticky expressions are stateful across tests. For a boolean validator, remove the `g` flag or reset `lastIndex` before each test. For extraction, keep the global flag and iterate with `exec`, observing each match and index until it returns null. Do not share one global validator across requests without resetting its state, because the next result can depend on the previous call.
+
+:::predict A global identifier pattern accepts a value once, then rejects the same value on the next `.test()` call. What state should be checked?
+Inspect `lastIndex` and the `g` or `y` flag. Remove stateful flags for boolean validation or reset `lastIndex`; retain global iteration for extraction with `exec` until null. Test repeated calls with the same valid input.
+:::
+
+:::warning Common pitfalls
 - **Building patterns from raw user text without escaping.** Metacharacters in the text become pattern syntax and change matching behaviour.
 - **Using a global expression for repeated validation tests.** lastIndex carryover makes identical inputs alternate between pass and fail.
 - **Forgetting anchors in whole string validation.** An unanchored pattern finds a valid substring inside invalid text.
 - **Expecting dot to match line breaks by default.** Dot excludes line terminators unless the s flag is present.
 - **Counting capture groups without checking parenthesis order.** Result indexes follow opening order, including nested groups.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose literal versus constructor form based on whether the pattern is fixed or computed.
 - Predict test and exec results with anchors, classes, quantifiers, and flags.
 - Explain lastIndex advancement for global and sticky expressions in loops.
 - Extract full matches and capture groups with their indexes from exec results.
+:::
 
 ## Summary
 

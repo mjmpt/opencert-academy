@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional food distributor sees intermittent delays in its order API. The service remains reachable, but operators cannot tell whether requests wait on the application, the database, or a busy node. The platform team needs a monitoring plan that can identify the failing layer and preserve enough context for the next incident.
+:::
 
 ## What you need to know
 
@@ -113,22 +113,27 @@ During the review, the team finds order IDs were added as metric labels. That ch
 
 A practical review asks three questions. Can the team detect a user-visible symptom? Can it move from that symptom to a specific request or event? Can it identify where time or failures accumulated across the service boundary? If a signal does not support one of those decisions, the team should justify its cost and retention before adding it.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Treating `kubectl top` as historical monitoring. It provides resource usage for current investigation and autoscaling paths, not a retained application history. Use a monitoring backend for trends.
 - Using a single average latency. Averages conceal a slow tail. Inspect a distribution and select percentiles that correspond to customer impact.
 - Adding unique identifiers as metric labels. This multiplies time series. Keep high-cardinality values in logs or traces with suitable access controls.
 - Assuming Kubernetes installs a complete observability stack. Kubernetes exposes APIs and telemetry integration points, but collection, storage, dashboards, and alerting require configured components.
 - Treating missing samples as healthy zero values. Check target health and data freshness so collection failures are visible.
 - Expecting traces to be complete without context propagation. Verify instrumentation across service boundaries and understand the sampling policy.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish the roles of metrics, logs, and traces in diagnosing cloud native systems.
 - Recognize that resource metrics such as CPU and memory do not provide full application observability.
 - Explain how instrumentation, collection, storage, and query components fit together.
 - Identify metric cardinality as an operational concern when labels contain unbounded values.
 - Match a user-visible alert to supporting telemetry that can narrow the affected component.
+:::
+
+:::predict At 09:14, the checkout API returns HTTP 503 for 18% of requests, request latency rises from 180 ms to 2.4 s, the affected trace shows a 1.8 s database span, and `kubectl top pods` reports ordinary CPU use; which signal should the on-call engineer inspect next to distinguish database saturation from a slow dependency?
+
+Inspect database connection-pool and query-duration metrics alongside the trace span, then correlate them with database logs for the same interval. Ordinary pod CPU does not rule out a saturated connection pool or slow downstream service.
+:::
 
 ## Summary
 

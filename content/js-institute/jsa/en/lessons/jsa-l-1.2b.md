@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A draft editor copies a document object before making changes, expecting the saved version to stay untouched. The copy is made with a shallow spread, and after editing a nested author object the saved version changes as well. A second attempt copies with JSON serialization, and a function valued field disappears without warning. The ticket requires a clear distinction between shallow and deep copying, a safe choice for nested plain data, and an explanation of what each method cannot copy.
+:::
 
 ## What you need to know
 
@@ -60,7 +60,7 @@ A draft editor copies a document object before making changes, expecting the sav
 
 Practice by drawing the reference graph before and after each copy instead of reading the syntax alone. Draw boxes for the top level object and for each nested object, then draw arrows for each property that points to a nested box. A shallow copy adds a new top level box but reuses the same nested arrows, while a deep copy adds new boxes at every level. Once the drawing habit exists, questions about JSON copying become concrete as well: serialization flattens the graph to text, and parsing rebuilds a new graph with no shared boxes, at the cost of anything text cannot represent. That mental model transfers directly to debugging accidental shared mutation in larger programs.
 
-Prefer reading values through the same operations the exam will use: property access, iteration, explicit method calls on instances, and console output of typeof or Object.keys results. When a result surprises you, narrow the snippet until only one mechanism remains, such as prototype lookup, coercion, or receiver binding. Small experiments with one moving part settle these questions faster than rereading a definition.
+
 
 ## How it works in practice
 
@@ -78,20 +78,109 @@ console.log(saved.author.name, deep.author.name);
 
 After the shallow spread, editing shallow.author.name also changes saved.author.name to Grace because both top level objects reference one author object. The structuredClone copy made afterwards receives its own author object, so setting its name to Lin leaves the saved name at Grace. That pair of outputs is the complete shallow versus deep distinction in miniature. A JSON round trip would also have produced independence for this plain data, yet it would have altered dates into strings and discarded any function valued fields. Exam questions commonly hide the shared nested reference behind an innocent top level copy, so tracing which objects are shared is the reliable solving step.
 
-## Common pitfalls
 
+### Worked diagnostic: the draft changes through a nested reference
+
+An editor saves a document, makes a shallow spread copy, and changes the author name in the copy. The saved document now shows the new name too. The top-level objects are different, but both still reference the same nested author object. The team’s backup check compared only saved !== draft, which establishes top-level identity and says nothing about nested independence.
+
+The example performs the shallow edit first, then uses structuredClone on the resulting plain data and changes the cloned author. The first output shows shared nested state; the second shows the original and deep copy diverging. This method fits supported structured data, but it does not clone functions. JSON round-trip copying is narrower still: functions and undefined properties are lost, dates become strings, and cycles fail serialization. Choose the copying mechanism from the value kinds and the required independence, not from syntax familiarity.
+
+For the document editor, define which fields may be shared. Immutable strings and numbers are safe as copied values, while nested mutable records and arrays need a new container if an edit must not affect the saved version. A regression test should change one nested object and one nested array and verify the source remains unchanged. If custom instances or functions are present, document their handling rather than assuming a general deep-copy operation preserves their behavior.
+
+A clone policy should be attached to the document boundary, not added only at the one editor screen that exposed the bug. Other code may mutate nested arrays, attachments, or author metadata through a different path. State exactly which values are plain data, which are intentionally shared, and which require custom copying. That makes a later schema addition a reviewable change instead of a surprise mutation.
+
+```js
+const saved = { title: "Draft", author: { name: "Ada" } };
+const shallow = { ...saved };
+shallow.author.name = "Grace";
+console.log(saved.author.name, shallow.author.name);
+const deep = structuredClone(saved);
+deep.author.name = "Lin";
+console.log(saved.author.name, deep.author.name);
+```
+
+```text
+Grace Grace
+Grace Lin
+```
+
+:::predict Evidence: after a shallow spread copy, changing draft.author.name also changes saved.author.name although the top-level references differ. What does this show?
+Spread made a shallow copy and kept the nested author reference shared. Use structuredClone for supported nested plain data when independent edits are required.
+:::
+
+```oca-lab
+{
+  "id": "jsa-l-1.2b-nested-clone",
+  "type": "branch",
+  "title": "Protect the saved document from nested edits",
+  "prompt": "Use observed values to distinguish a shallow copy from an independent nested copy.",
+  "start": "copy",
+  "nodes": {
+    "copy": {
+      "prompt": "After a shallow spread copy, changing draft.author.name changes the saved document too. What should the editor use for supported plain nested data?",
+      "choices": [
+        {
+          "label": "Use structuredClone(saved) before editing nested fields, then verify the source remains unchanged.",
+          "verdict": "best",
+          "outcome": "The copied author object is independent from the saved one.",
+          "explain": "Spread creates a new top-level object but keeps nested object references.",
+          "next": "coverage"
+        },
+        {
+          "label": "Assign const draft = saved and treat it as a copy.",
+          "verdict": "avoid",
+          "outcome": "Both variables refer to the same top-level object.",
+          "explain": "Assignment creates an alias and does not clone any level."
+        },
+        {
+          "label": "Use shallow spread again because a second top-level object guarantees nested independence.",
+          "verdict": "avoid",
+          "outcome": "The nested author reference remains shared.",
+          "explain": "Trace references at every mutable level that must diverge."
+        }
+      ]
+    },
+    "coverage": {
+      "prompt": "The deep-copy path works for the document data. What should the regression test cover?",
+      "choices": [
+        {
+          "label": "Edit a nested object and array in the copy and assert both remain unchanged in the saved source.",
+          "verdict": "best",
+          "outcome": "The test checks independence at each required mutable depth.",
+          "explain": "Also document unsupported values such as functions rather than assuming they clone."
+        },
+        {
+          "label": "Compare only draft !== saved.",
+          "verdict": "avoid",
+          "outcome": "Different top-level references can still share nested objects.",
+          "explain": "Test the nested values that the editor changes."
+        },
+        {
+          "label": "Add a function to the document and assume structuredClone preserves it.",
+          "verdict": "avoid",
+          "outcome": "Functions are not supported structured-clone values.",
+          "explain": "Choose and test a policy for unsupported values separately."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Calling alias assignment a clone.** Assigning one object variable to another creates a second name for the same object, changing nothing about independence.
 - **Expecting spread to clone nested objects.** Spread copies references at nested levels, so edits propagate back to the original.
 - **Using JSON copying for rich values.** Functions vanish, dates become strings, and circular structures throw errors.
 - **Ignoring shared arrays inside copied objects.** Arrays are objects, so nested arrays share in shallow copies as well.
 - **Reaching for deep cloning by default.** Many updates need only a shallow copy with explicit replacement of the changed nested object.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Predict whether editing a nested property on a spread copy changes the original object.
 - Choose structuredClone for independent nested plain data and name values it cannot clone.
 - State what a JSON round trip drops, converts, or rejects in copied data.
 - Explain why simple assignment creates an alias rather than a copy.
+:::
 
 ## Summary
 

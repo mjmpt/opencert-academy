@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics team deploys a new inventory API and confirms that every Pod is Ready. Requests from another namespace still time out, while direct requests to a Pod IP work. The platform engineer must determine whether the fault is in Service selection, port mapping, DNS, or network policy before changing application code.
+:::
 
 ## What you need to know
 
@@ -103,21 +103,25 @@ A useful incident record states the caller namespace, name used, Service port, t
 
 When a Service intentionally targets external addresses or has no selector, debugging differs from the selector-based case. Inspect the separately managed endpoints and verify their addresses and ports with the owning team. Do not add a selector merely to make the endpoints command look populated. The object design should match whether the backend is cluster-managed or external.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Checking DNS and stopping there. Name resolution does not test endpoint reachability or application health.
 - Comparing the Service selector only with Deployment labels. Verify the actual Pod labels selected by the Service.
 - Confusing `port` and `targetPort`. Follow the client port to the container listener.
 - Assuming Running Pods are eligible endpoints. Check readiness and endpoint data.
 - Testing from an administrator workstation when the failure comes from a Pod in another namespace. Reproduce from the original network context.
 - Opening broad network access before checking selectors and policy matches. Identify the denied path first.
+:::
 
-## Exam focus
+:::predict The inventory API Pods are Ready and direct Pod IP requests succeed. The Service resolves in DNS, but its EndpointSlice has no addresses after a label cleanup. Which check should come first, and what does the successful DNS lookup establish?
+Compare the Service selector with the current Pod labels and inspect readiness as represented in the EndpointSlice. The empty address list is direct evidence that the Service has no eligible backends. Successful DNS resolution establishes that the Service name can be resolved, but it does not establish that the Service selects Pods or that a request can reach an application listener. Since direct Pod requests work, investigate the Service selection boundary before changing application code or cluster routing.
+:::
 
+:::exam-lens Exam focus
 - Trace a request through DNS, Service selection, target port, and backend Pod.
 - Identify selector and readiness causes for an empty or incomplete endpoint set.
 - Distinguish Service exposure types and understand that ClusterIP is internal.
 - Use client-context tests to separate name resolution from connectivity.
+:::
 
 ## Summary
 

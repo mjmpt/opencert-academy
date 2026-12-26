@@ -1,14 +1,44 @@
 ---
 id: jsa-l-3.4
 exam: jsa
+exam_version: 'syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)'
+objective_ids:
+- jsa-3.4
 lang: es
-title: "Extender objetos incorporados y riesgos implicados"
-summary: "Reconozca los efectos de modificar prototypes de objetos incorporados, sopese la extensión frente a envoltorios locales y evite romper la enumeración y las bibliotecas."
+title: Extender objetos incorporados y riesgos implicados
+summary: Reconozca los efectos de modificar prototypes de objetos incorporados, sopese la extensión frente a envoltorios locales y evite romper
+  la enumeración y las bibliotecas.
+origin: ai-draft
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array
+  title: Array (MDN)
+  checked: 2026-12-09
+  expect:
+  - Array
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/prototype
+  title: Object.prototype (MDN)
+  checked: 2026-12-09
+  expect:
+  - prototype
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object
+  title: Object (MDN)
+  checked: 2026-12-09
+  expect:
+  - Object
+  - properties
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un equipo considera añadir un método auxiliar a todos los arreglos mediante Array.prototype, para que el código de aplicación pueda llamarlo directamente. La propuesta promete comodidad, pero una biblioteca compartida itera después un arreglo con for in y encuentra inesperadamente el nombre del auxiliar. Una segunda propuesta parchea el manejo de trim de String.prototype para una pantalla heredada. La revisión de diseño pregunta cuándo es aceptable extender un incorporado, qué se rompe en enumeración y compatibilidad, y qué alternativas locales logran el mismo resultado con seguridad.
+:::
 
 ## Lo que necesita saber
 
@@ -39,8 +69,6 @@ Un equipo considera añadir un método auxiliar a todos los arreglos mediante Ar
 
 Demuestre la fuga de enumeración en un script de prueba añadiendo un auxiliar enumerable a Array.prototype, recorriendo un arreglo simple con for in y registrando la clave extra. Retire después el auxiliar y repita el bucle para confirmar que la superficie vuelve a ser solo índices. Esa observación de antes y después hace tangible el alcance global, como la prosa no puede. Después reescriba un hipotético sitio de llamada parcheado usando una función auxiliar local y compare los requisitos de importación de ambas versiones. La versión local nombra su dependencia en la frontera del módulo, mientras que la parcheada oculta la dependencia en el orden de mutación global, lo que explica por qué las revisiones prefieren auxiliares explícitos en bases de código mantenibles y por qué las opciones del examen favorecen soluciones locales.
 
-Prefiera leer los valores con las mismas operaciones que usará el examen: acceso a propiedades, iteración, llamadas explícitas a métodos en instancias y salida de consola de typeof o de resultados de Object.keys. Cuando un resultado sorprenda, reduzca el fragmento hasta que quede un solo mecanismo, como búsqueda en el prototype, coerción o enlace del receptor. Los experimentos pequeños con una sola pieza móvil resuelven estas preguntas más rápido que releer una definición.
-
 ## Cómo funciona en la práctica
 
 Una función auxiliar local devuelve el último elemento o null sin tocar Array.prototype, y el bucle for in muestra solo claves de índice porque nada enumerable se añadió al prototype.
@@ -57,20 +85,28 @@ for (const key in values) {
 
 El auxiliar devuelve 3 para el arreglo poblado y null para el vacío, y cubre el caso límite explícitamente en el sitio de llamada. El bucle imprime solo las claves de índice 0, 1 y 2, lo que demuestra la superficie limpia de enumeración que conservan los auxiliares locales. Si lastOrNull se hubiera asignado a Array.prototype por asignación predeterminada, los nombres enumerables de auxiliar podrían filtrarse a bucles así y sorprender a código ajeno que observa el comportamiento de arreglos. Los escenarios del examen piden rechazar el parche de incorporados para auxiliares de aplicación y predecir el daño a la enumeración cuando se describe un parche, así que nombrar alcance, visibilidad y riesgo de colisión da la respuesta completa en cada caso.
 
-## Errores comunes
+### Seguimiento diagnóstico
 
+Un bucle compartido `for...in` empieza a devolver `lastOrNull` después de que una biblioteca agrega ese auxiliar por asignación a `Array.prototype`. Compruebe si la propiedad del prototipo es enumerable y heredada por cada arreglo. Los auxiliares de aplicación deben estar en funciones locales o módulos de utilidades, no en prototipos incorporados. Si una capa de compatibilidad aprobada requiere una extensión, su descriptor y comportamiento ante colisiones deben ser deliberados y probarse entre consumidores. No oculte el síntoma filtrando un nombre en un único bucle; otro código aún puede observar la superficie modificada del prototipo.
+
+:::predict Un bucle `for...in` comienza a devolver `lastOrNull` tras asignarlo a `Array.prototype`. ¿Qué se debe revisar y corregir?
+Compruebe si la propiedad heredada del prototipo es enumerable. Mueva el auxiliar de aplicación al ámbito local o a un módulo, en lugar de modificar el prototipo incorporado; pruebe colisiones en los consumidores y no filtre solo un nombre en un bucle.
+:::
+
+:::warning Errores comunes
 - **Parchear Array.prototype por comodidad de aplicación.** El cambio abarca todo el realm y acopla código ajeno a un auxiliar de un equipo.
 - **Añadir auxiliares enumerables a prototypes compartidos.** Los bucles for in sobre instancias pueden encontrar nombres de auxiliar y romper lógica posterior.
 - **Elegir nombres genéricos para auxiliares.** Las colisiones con bibliotecas o futuros incorporados redirigen llamadas en silencio.
 - **Suponer que parchear cruza fronteras de realm.** Iframes y workers llevan prototypes incorporados separados.
 - **Recurrir a ediciones de prototype antes que a auxiliares locales.** Una función simple importada cubre la mayoría de los casos con alcance explícito y sin riesgo global.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Indique el alcance de todo el realm al añadir propiedades a prototypes incorporados.
 - Prediga el daño a la enumeración de auxiliares enumerables instalados por asignación.
 - Nombre los riesgos de colisión y compatibilidad de modificar una superficie compartida.
 - Elija funciones locales, envoltorios o subclases en lugar de parchear incorporados para auxiliares de aplicación.
+:::
 
 ## Resumen
 

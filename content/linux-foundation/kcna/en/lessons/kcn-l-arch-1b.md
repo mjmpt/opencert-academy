@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company has dashboards for its Kubernetes platform, but teams disagree about whether the dashboards describe customer experience or only cluster activity. During a live event, node CPU remains moderate while viewers report buffering. The operations lead needs a service-level view and a reliable path from an alert to evidence.
+:::
 
 ## What you need to know
 
@@ -100,22 +100,73 @@ The team sees a latency increase beginning after a new release. Traces show that
 
 The team then checks whether its dashboard itself can mislead. The new release changed one label value, and a query filtered only on the previous value. The resulting graph displayed no recent data. An explicit freshness panel and a query review catch this before the next incident. Alert rules now distinguish an empty result from a measured zero, and alert delivery has a periodic synthetic check.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Paging on every resource fluctuation. Relate a supporting metric to service impact and use an appropriate urgency.
 - Defining a success ratio without a denominator. Document the eligible request population and outcome categories.
 - Treating no data as zero. Show freshness and test the scrape, query, and notification paths.
 - Building dashboards around infrastructure alone. Include user-facing service indicators and links to diagnostic detail.
 - Assuming moderate CPU means the application is healthy. Investigate dependency, queue, storage, and network signals when symptoms persist.
 - Collecting unlimited telemetry for completeness. Control labels, redact sensitive fields, and set retention and sampling intentionally.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Relate observability signals to service behavior and operational decisions.
 - Distinguish application symptoms from infrastructure evidence that may help explain them.
 - Recognize that Kubernetes status and resource metrics are only part of an observability design.
 - Understand how dashboards, alerts, and telemetry freshness support troubleshooting.
 - Identify cost, privacy, cardinality, and sampling tradeoffs in telemetry collection.
+:::
+
+```oca-lab
+{
+  "id": "kcna-arch1b-route-triage",
+  "title": "Triage a route-specific alert",
+  "type": "branch",
+  "start": "signal",
+  "nodes": {
+    "signal": {
+      "prompt": "The order API alert shows 12% HTTP 5xx for `/checkout`, normal node CPU, and a rollout at 10:02. What evidence do you collect first?",
+      "choices": [
+        {
+          "label": "Increase every node CPU alert threshold because the CPU alert stayed clear.",
+          "verdict": "avoid",
+          "outcome": "The route regression remains unexplained.",
+          "explain": "Changing an unrelated threshold removes useful visibility and does not test the observed route-specific failure."
+        },
+        {
+          "label": "Compare route-level error and latency metrics across the rollout, then correlate request IDs with logs and traces.",
+          "verdict": "best",
+          "outcome": "The symptom is scoped to a route and has a clear change boundary.",
+          "explain": "Route-level time series tests whether the regression begins with the rollout; matching logs and traces can reveal the failing operation.",
+          "next": "cause"
+        }
+      ]
+    },
+    "cause": {
+      "prompt": "The traces show a new 1.6 second call to the pricing service on failing requests, while other routes remain healthy. What is the next operational step?",
+      "choices": [
+        {
+          "label": "Check pricing-service latency and availability for the same request window, then confirm the rollout’s dependency settings.",
+          "verdict": "best",
+          "outcome": "The team can separate a downstream incident from a changed client configuration.",
+          "explain": "Time-aligned dependency metrics and the deployment diff directly test the trace evidence."
+        },
+        {
+          "label": "Restart all cluster nodes to clear possible stale telemetry.",
+          "verdict": "avoid",
+          "outcome": "The suspected dependency path is not checked and broad disruption is introduced.",
+          "explain": "Node restart evidence is absent; the trace points to a specific downstream call."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict At 10:05, the checkout service error-rate alert fires for 7 minutes, but the node CPU alert stays clear; dashboard evidence shows errors concentrated on one route after a configuration rollout while total request volume is unchanged. What should the service owner compare first?
+
+Compare the affected route’s error and latency metrics before and after the configuration rollout, then inspect correlated request logs and traces for the same route. A node-level CPU signal cannot explain a route-specific regression by itself.
+:::
 
 ## Summary
 

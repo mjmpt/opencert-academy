@@ -1,14 +1,47 @@
 ---
 id: kcn-l-orch-3b
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-orch-3
 lang: zh-hans
 title: 诊断 Kubernetes Service 和集群故障
 summary: 沿着 selector、EndpointSlice、DNS 和集群信号，追踪连接失败的原因。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/
+  title: Debug Services
+  expect:
+  - EndpointSlices
+  - selector
+  - targetPort
+  checked: '2026-12-12'
+- url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  title: Network Policies
+  expect:
+  - ingress
+  - egress
+  - podSelector
+  checked: '2026-12-12'
+- url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
+  title: Debugging Clusters
+  expect:
+  - kubectl get nodes
+  - node controller
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家医院的数据分析团队报告称，一个看起来健康的 API Pod 无法通过集群内的 Service 访问。另一条告警指出，一个节点上的工作负载正变得不可用。平台运维人员必须沿着 Kubernetes 对象追踪流量，区分 selector 或端口不匹配与更广泛的节点或控制平面问题，并在更改路由或重启组件前收集证据。
+:::
 
 ## 需要了解的内容
 
@@ -100,22 +133,26 @@ DNS 查询成功后连接超时，说明排查范围应超出名称解析。运�
 | 一个工作负载在多个健康节点上都故障 | 工作负载模板、应用、共享依赖 | 节点列表健康不能证明应用健康 |
 | 多个命名空间同时出现故障 | 共享集群服务或基础设施依赖 | 托管控制平面的访问可能由服务提供商中介 |
 
-## 常见误区
-
+:::warning 常见误区
 - 认为 Service 对象存在就代表其 selector 正确。应与就绪 Pod 的标签进行比较。
 - 混淆 Service `port` 和 `targetPort`，或假设声明了 containerPort 就会创建监听器。
 - 将 DNS 查询成功视为端到端连接正常的证明。还要继续检查端点、端口、策略和应用行为。
 - 未检查流量方向和 selector 标签，或不了解 CNI 是否实施策略，就编辑 NetworkPolicy。
 - 根据单个应用症状重启节点或控制平面组件。应先确定影响范围并遵循集群流程。
 - 使用与客户端 Pod 路径不同的主机级诊断路径，然后假定结果适用于工作负载。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 沿着 selector、EndpointSlice、Pod 就绪状态和监听端口追踪 Service 流量。
 - 区分 Service 端口与 targetPort，以及 ClusterIP 与 headless Service 的行为。
 - 将 DNS 结果作为一层证据，而非完整的连接测试。
 - 分析 NetworkPolicy 的 selector、方向、对端、端口和实现支持情况。
 - 在判定为集群或节点事件之前，比较各工作负载和节点的故障范围。
+:::
+
+:::predict 客户端报告 `catalog` 偶尔超时。Service 存在且 DNS 解析正常，但 EndpointSlice 中没有就绪端点。Pod 处于 Running 状态，针对 `/ready` 的就绪探针却失败了。同一时间还修改了 NetworkPolicy。应先检查什么来解释 Service 没有后端？
+先查看当前就绪探针结果和应用的 `/ready` 响应。Running 不代表 Pod 可以作为就绪端点接收流量。DNS 成功只确认了名称解析。策略变更可能影响客户端连接，但不能仅据此解释 EndpointSlice 中没有就绪端点。
+:::
 
 ## 总结
 

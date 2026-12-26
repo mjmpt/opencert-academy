@@ -1,14 +1,41 @@
 ---
 id: kcn-l-orch-4b
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-orch-4
 lang: ja
 title: CSIボリュームとストレージのライフサイクル
 summary: 永続ボリュームと一時ボリュームを選択し、要求からマウントまでのCSI経路を診断する。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/storage/volumes/
+  title: Volumes
+  expect:
+  - Container storage interface
+  - emptyDir
+  - persistentVolumeClaim
+  checked: '2026-12-12'
+- url: https://kubernetes.io/docs/concepts/storage/ephemeral-volumes/
+  title: Ephemeral Volumes
+  expect:
+  - generic ephemeral volumes
+  - Pod lifecycle
+  - volumeClaimTemplate
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 メディア処理チームは、トランスコード用の一時ファイルを置くスクラッチ領域と、ワーカーを置き換えても保持する必要があるジョブメタデータ用の別ディレクトリを必要とするワーカーを運用しています。クラスターのアップグレード中、あるワーカーは起動したものの、永続マウントがありません。チームがジョブを再試行する前に、オペレーターはPodのボリュームライフサイクルの問題か、CSIのプロビジョニングまたはノードのマウントの問題かを見分ける必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -92,22 +119,26 @@ StatefulSetでレプリカごとに独自のクレームが必要な場合は、
 | Pod内のPVC | 独立したクレームライフサイクル | 永続的なアプリケーションデータ | 回収ポリシー、バックアップ、復元 |
 | StatefulSetのクレームテンプレート | レプリカごとの安定したクレーム | 個別のデータを持つStatefulレプリカ | アプリケーションのレプリケーションと保持されたクレーム |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **永続記録を`emptyDir`に置く。** `emptyDir`はノード上のPodに従い、Podがノードを離れると消去されます。Podの終了後も保持する必要があるデータには、永続クレームを使用してください。
 - **CSIドライバーがすべての機能を提供すると考える。** インストール済みバージョンが、必要なプロビジョニング、トポロジー、拡張、スナップショットの動作をサポートするか確認してください。
 - **汎用エフェメラルクレームを`emptyDir`と同等に扱う。** クレームとプロビジョナーの経路があるため、PVCとバックエンドの動作を確認してください。
 - **独立したレプリカに1つの共有ボリュームを使用する。** アクセス機能とアプリケーションの整合性要件を確認してください。レプリカごとのクレームが適切な設計の場合があります。
 - **イベントを収集する前にストレージオブジェクトを削除する。** まずステータスとログを保全し、その後、文書化された復旧手順に従ってください。
 - **スナップショットをテスト済みのバックアップとみなす。** 実際の復旧手順を使って復元し、アプリケーションの整合性を確認してください。
+:::
 
-## 試験の重点
-
+:::exam-lens 試験の重点
 - ワークロードに必要なデータ保持期間に応じて、ボリュームタイプを対応付ける。
 - `emptyDir`、汎用エフェメラルクレーム、永続クレームのライフサイクルの違いを認識する。
 - CSIドライバーがKubernetesのストレージオブジェクトをプロビジョナーやノードにどう接続するかを理解する。
 - クレーム、スケジューリング、アタッチまたはマウント、アプリケーションの権限の順に障害を診断する。
 - StatefulSetのクレームテンプレートの役割を理解し、アプリケーションのレプリケーション機能まで提供すると誤認しない。
+:::
+
+:::predict node交換後、workerは`emptyDir`のscratch pathをmountしていますが、前回の実行で作成された一時ファイルが見つかりません。別のPVCはBoundでmount済みで、job metadataもそこにあります。このデータ利用可否の違いを最もよく説明するものは何ですか？
+`emptyDir`の内容はnode上のPodに紐付いており、Podが削除されたり別nodeで置き換えられたりすると保持されません。BoundのPVCは別個の永続claimであり、metadataは利用可能なままです。claimが正常にmountされているため、CSI outageの可能性は低いと考えられます。
+:::
 
 ## まとめ
 

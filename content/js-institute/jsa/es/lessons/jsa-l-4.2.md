@@ -1,14 +1,44 @@
 ---
 id: jsa-l-4.2
 exam: jsa
+exam_version: 'syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)'
+objective_ids:
+- jsa-4.2
 lang: es
-title: "Closures, captura de ámbito y patrones IIFE"
-summary: "Explique el ámbito léxico y los closures sobre variables capturadas, construya factorías de estado privado y reconozca las expresiones de función invocadas inmediatamente."
+title: Closures, captura de ámbito y patrones IIFE
+summary: Explique el ámbito léxico y los closures sobre variables capturadas, construya factorías de estado privado y reconozca las expresiones
+  de función invocadas inmediatamente.
+origin: ai-draft
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Glossary/Closure
+  title: Closure (MDN)
+  checked: 2026-12-09
+  expect:
+  - closure
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions
+  title: Arrow functions (MDN)
+  checked: 2026-12-09
+  expect:
+  - arrow functions
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object
+  title: Object (MDN)
+  checked: 2026-12-09
+  expect:
+  - Object
+  - properties
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una factoría de contadores debe devolver funciones que compartan un conteo oculto por contador creado, pero que nunca lo expongan directamente. Una versión basada en bucle crea manejadores que informan todos del valor final del bucle en lugar del valor en el momento de creación. También se necesita un bloque aislado de inicialización para que variables temporales no se filtren al ámbito circundante del script. El ticket pide reglas de captura de closures, enlace por iteración con let y el patrón IIFE para código de preparación acotado.
+:::
 
 ## Lo que necesita saber
 
@@ -38,7 +68,7 @@ Una factoría de contadores debe devolver funciones que compartan un conteo ocul
 
 Explore la vivacidad de la captura creando un closure sobre una variable let, cambiando la variable tras crearlo y llamando al closure para observar el valor nuevo. Ese experimento pequeño separa la captura por referencia de la copia de valores en una línea de salida. Después construya tres manejadores de bucle con var y otra vez con let, e imprima sus resultados lado a lado para visualizar enlaces compartidos frente a enlaces por iteración. Termine envolviendo un bloque de preparación en una IIFE y confirme que sus variables temporales son inalcanzables fuera mientras sus efectos sobre objetos externos persisten. Esas tres observaciones cubren los temas de closure que rotan las preguntas de escenario: duración, compartición y aislamiento de ámbito para código de preparación.
 
-Mantenga el hábito de llevar un cuaderno breve de laboratorio: registre el fragmento, el valor predicho, el valor real y una frase que nombre la regla que explique cualquier diferencia. Ese hábito convierte una salida sorprendente en una regla con nombre, la habilidad exacta que miden las preguntas de escenario. Revise las diferencias al día siguiente con un fragmento nuevo construido solo desde la regla, para que esta se recuerde en lugar de solo reconocerse en la página.
+Un cierre conserva acceso a su entorno léxico, por lo que `makeCounter(10)` mantiene su propio `count` después de que retorna la factoría. El objeto devuelto expone dos operaciones, no la variable misma. Otra llamada a la factoría crea otro entorno. En el bucle de manejadores, los callbacks se ejecutan después de terminar las iteraciones, así que `let` debe crear un enlace distinto por iteración. Pruebe los valores devueltos después del bucle, no dentro de él, para reproducir el comportamiento diferido.
 
 ## Cómo funciona en la práctica
 
@@ -64,20 +94,88 @@ console.log(handlers.map((h) => h()));
 
 Incrementar el primer contador dos veces mediante sus funciones devueltas mueve su conteo privado de 10 a 12, mientras el segundo contador permanece en cero, porque las llamadas de factoría crean entornos separados. El arreglo de manejadores devuelve 0, 1 y 2, porque let crea un enlace nuevo por iteración y cada closure flecha captura su propio valor. Sustituir let por var colapsaría los tres resultados a 3 mediante un enlace compartido. Las preguntas del examen presentan exactamente esos arreglos de bucle y factoría y piden secuencias impresas, y el análisis de enlaces decide la respuesta antes de que corra cualquier función. Nombrar cuántos enlaces existen es el paso central para resolverlas.
 
-## Errores comunes
+### Seguimiento diagnóstico
 
+Un callback programado dentro de un bucle `var` informa 3 en todos los casos, aunque se esperaban 0, 1 y 2. Compare la declaración del enlace con el valor capturado. Un único enlace `var` se comparte entre iteraciones y conserva el valor final cuando se ejecutan los callbacks; `let` crea un enlace por iteración. Si también falla el valor oculto del contador, compruebe si cada llamada a la factoría crea su propio entorno léxico o captura estado exterior compartido. Mantenga el conteo oculto tras los métodos devueltos y pruebe dos contadores creados por separado.
+
+:::predict Tres callbacks creados en un bucle `var` informan 3, pero se esperaban 0, 1 y 2. ¿Qué debe comprobarse?
+Compruebe si los callbacks capturan un único enlace `var` compartido o un enlace `let` nuevo por iteración. Use enlaces por iteración para esos manejadores. Verifique aparte que cada factoría de contador crea un conteo cerrado independiente.
+:::
+
+```oca-lab
+{
+  "id": "jsa-l-4.2-branch",
+  "type": "branch",
+  "title": "Diagnosticar la captura de cierres en bucles",
+  "prompt": "Usar resultados de callbacks para localizar enlaces compartidos o por iteración.",
+  "trademark": "Ejercicio ilustrativo de JavaScript basado en la especificación ECMAScript. OpenCert Academy es independiente de los organismos que mantienen los estándares de JavaScript.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Los manejadores creados en un bucle `var` sobre 0, 1 y 2 devuelven 3 al llamarlos después. ¿Qué evidencia del enlace lo explica?",
+      "choices": [
+        {
+          "label": "Cada cierre guarda automáticamente una copia del valor actual.",
+          "verdict": "avoid",
+          "outcome": "Los cierres conservan enlaces, no una copia automática de cada valor.",
+          "explain": "Revise la declaración y la vida del enlace."
+        },
+        {
+          "label": "Map cambia el resultado de cada manejador al último número.",
+          "verdict": "avoid",
+          "outcome": "Map invoca cada manejador, pero no reescribe sus resultados.",
+          "explain": "Compruebe qué lee el cierre."
+        },
+        {
+          "label": "Todos los cierres hacen referencia al mismo enlace `var`, cuyo valor final es 3.",
+          "verdict": "best",
+          "outcome": "Los resultados observados coinciden con un único enlace actualizado por el bucle.",
+          "explain": "Un bucle `let` crea un enlace distinto por iteración.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Los callbacks deben informar 0, 1 y 2. ¿Qué cambio debe probarse?",
+      "choices": [
+        {
+          "label": "Use `let` para el índice del bucle y compruebe que las llamadas posteriores devuelven 0, 1 y 2.",
+          "verdict": "best",
+          "outcome": "Los enlaces por iteración conservan cada valor previsto.",
+          "explain": "Pruebe también dos contadores de factoría para confirmar que su estado cerrado es independiente."
+        },
+        {
+          "label": "Conserve `var` y llame a cada manejador solo dentro del bucle.",
+          "verdict": "avoid",
+          "outcome": "Eso evita el uso diferido en vez de corregir el contrato de captura.",
+          "explain": "Use enlaces por iteración para manejadores guardados."
+        },
+        {
+          "label": "Guarde el valor final 3 en una variable global para todos los manejadores.",
+          "verdict": "avoid",
+          "outcome": "Esto conserva el mismo defecto de estado compartido.",
+          "explain": "Dé a cada cierre su propio enlace."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Capturar una variable de bucle var en manejadores.** Un enlace compartido hace que cada manejador lea el valor final del bucle.
 - **Esperar que los closures hagan instantáneas de valores.** Los enlaces capturados permanecen vivos, y escrituras posteriores se ven en llamadas siguientes.
 - **Compartir accidentalmente un entorno de factoría.** Las funciones devueltas juntas comparten estado por diseño y deben agruparse deliberadamente.
 - **Declarar variables de preparación al inicio del script sin aislamiento.** Una IIFE o ámbito de bloque impide que nombres temporales se filtren hacia fuera.
 - **Suponer que las funciones devueltas exponen las variables capturadas.** La privacidad se mantiene hasta que el código devuelve deliberadamente accesores sobre los enlaces capturados.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Prediga resultados de closures para factorías con entornos capturados independientes.
 - Distinga la captura con var y con let en bucles que crean manejadores.
 - Indique que los closures capturan enlaces vivos resueltos léxicamente.
 - Explique el acotamiento con IIFE para código de inicialización aislado.
+:::
 
 ## Resumen
 

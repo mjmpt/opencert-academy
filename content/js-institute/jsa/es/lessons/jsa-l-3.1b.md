@@ -1,14 +1,47 @@
 ---
 id: jsa-l-3.1b
 exam: jsa
+exam_version: 'syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)'
+objective_ids:
+- jsa-3.1
 lang: es
-title: "Arreglos con métodos funcionales, más Sets y Maps"
-summary: "Transforme y agregue arreglos con map, filter y reduce, elimine duplicados con Set y guarde datos por clave con Map en orden de inserción."
+title: Arreglos con métodos funcionales, más Sets y Maps
+summary: Transforme y agregue arreglos con map, filter y reduce, elimine duplicados con Set y guarde datos por clave con Map en orden de inserción.
+origin: ai-draft
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map
+  title: Array.prototype.map() (MDN)
+  checked: 2026-12-09
+  expect:
+  - map()
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce
+  title: Array.prototype.reduce() (MDN)
+  checked: 2026-12-09
+  expect:
+  - reduce()
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set
+  title: Set (MDN)
+  checked: 2026-12-09
+  expect:
+  - Set
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map
+  title: Map (MDN)
+  checked: 2026-12-09
+  expect:
+  - Map
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un informe de ventas debe quedarse solo con facturas pagadas, calcular cada total con impuestos y sumar el resultado. Los bucles anidados funcionan, pero son difíciles de revisar, y una primera reescritura funcional muta el arreglo fuente al filtrar. Una lista separada de clientes contiene duplicados que deben colapsar manteniendo intactos los nombres, y el código de búsqueda escanea repetidamente un arreglo de objetos por identificador. El ticket pide un proceso funcional sobre arreglos, un Set para unicidad y un Map para acceso por clave con iteración predecible.
+:::
 
 ## Lo que necesita saber
 
@@ -40,8 +73,6 @@ Un informe de ventas debe quedarse solo con facturas pagadas, calcular cada tota
 
 Reescriba un informe con bucles anidados dos veces, primero con sentencias separadas de filter, map y reduce, después con las mismas operaciones encadenadas en una expresión. Compare legibilidad y valores intermedios registrando cada etapa en la versión separada. La versión separada revela qué etapa mezclaba el bucle original, normalmente selección y transformación. Un segundo ejercicio construye un Map desde objetos de un arreglo y realiza búsquedas con clave numérica, clave de cadena y clave ausente, registrando por separado los resultados de has y get. Ese contraste entre has y get para valores undefined guardados es una trampa frecuente del examen, y observarlo una vez evita confusiones posteriores en código de validación.
 
-Mantenga el hábito de llevar un cuaderno breve de laboratorio: registre el fragmento, el valor predicho, el valor real y una frase que nombre la regla que explique cualquier diferencia. Ese hábito convierte una salida sorprendente en una regla con nombre, la habilidad exacta que miden las preguntas de escenario. Revise las diferencias al día siguiente con un fragmento nuevo construido solo desde la regla, para que esta se recuerde en lugar de solo reconocerse en la página.
-
 ## Cómo funciona en la práctica
 
 El proceso filtra las facturas pagadas, mapea los importes con impuestos, reduce a un total, deduplica nombres mediante un Set e indexa facturas en un Map por identificador numérico.
@@ -62,20 +93,28 @@ console.log(total, unique, byId.get(3).amount, byId.has(9));
 
 Filtrar conserva los importes 100 y 25, mapear aplica el factor impositivo y produce 120 y 30, y reducir con un cero inicial da 150. Expandir un Set de nombres a un arreglo deduplica manteniendo el orden de primera inserción, y da Ada y Lin. El Map guarda las claves numéricas como números, así que get(3) devuelve la tercera factura mientras una búsqueda con clave de cadena fallaría, y has(9) informa false para el identificador ausente. Las preguntas del examen prueban orden del proceso, efectos del acumulador inicial, porciones de argumentos del callback y la diferencia de rigor de tipos entre claves de Map y claves de objeto en un patrón compacto de escenario.
 
-## Errores comunes
+### Diagnóstico resuelto: el tipo de la clave Map explica una búsqueda sin resultado
 
+La lista de facturas contiene un objeto con `id: 3` numérico y la aplicación crea `new Map(invoices.map((i) => [i.id, i]))`. La búsqueda `byId.get(3)` devuelve la factura, mientras que `byId.get("3")` devuelve `undefined`; Map mantiene separadas las claves numéricas y las de texto. Una comprobación posterior que use solo `get` tampoco puede distinguir una clave ausente de una clave presente cuyo valor almacenado sea `undefined`; use `has` cuando importe la presencia. Para los totales, conserve el orden de la secuencia: filtre las facturas pagadas, transforme sus importes y reduzca con un `0` inicial. Ese acumulador inicial define el resultado de una selección vacía como el cero numérico. Verifique cada etapa con una lista pequeña antes de comparar el agregado final.
+
+:::predict El Map se creó con identificadores de factura numéricos, así que `byId.get(3)` funciona y `byId.get("3")` devuelve undefined. ¿Qué comprobación distingue una clave ausente de una clave presente cuyo valor es undefined?
+Use `byId.has(key)` para comprobar si esa clave con ese tipo está presente. Map trata el número `3` y el texto `"3"` como claves distintas, y `get` por sí solo devuelve `undefined` tanto si falta la clave como si su valor almacenado es undefined. Mantenga el valor inicial de reduce al agregar resultados filtrados.
+:::
+
+:::warning Errores comunes
 - **Mutar el arreglo fuente dentro de callbacks de map o filter.** Los métodos funcionales devuelven arreglos nuevos, y la mutación oculta de la fuente rompe el razonamiento del proceso.
 - **Omitir el valor inicial de reduce.** El primer elemento se vuelve el acumulador, lo que cambia tipos y rompe el manejo de arreglos vacíos.
 - **Usar find para preguntas de alguno o todos.** Cada método responde a una pregunta de cuantificador distinta y devuelve un tipo de resultado distinto.
 - **Esperar que la deduplicación con Set ordene valores.** Los Sets conservan el orden de inserción de la primera aparición, así que la salida sigue el orden de entrada.
 - **Buscar claves numéricas de Map con cadenas.** Las claves de Map conservan su tipo: la clave 3 y la clave "3" son entradas distintas.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Ordene las etapas de filter, map y reduce, y prediga el valor agregado final.
 - Indique el efecto del valor inicial de reduce sobre arreglos vacíos y sobre el tipo del acumulador.
 - Elija find, some o every según la redacción de primero, alguno o todos en un escenario.
 - Deduplique con Set y busque claves tipadas con Map, separando has de get.
+:::
 
 ## Resumen
 

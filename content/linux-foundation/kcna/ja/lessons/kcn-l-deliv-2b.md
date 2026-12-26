@@ -1,14 +1,41 @@
 ---
 id: kcn-l-deliv-2b
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-deliv-2
 lang: ja
 title: Kubernetes Serviceの接続経路をトレースする
 summary: Serviceの選択、エンドポイント、ポートマッピング、DNS、ポリシーを、元のクライアントのコンテキストから調査します。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/
+  title: Debugging Services
+  expect:
+  - kubectl get endpoints
+  - selector
+  - nslookup
+  checked: 2026-12-12
+- url: https://kubernetes.io/docs/concepts/services-networking/service/
+  title: Services
+  expect:
+  - EndpointSlices
+  - targetPort
+  - clusterIP
+  checked: 2026-12-12
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 物流チームが新しい在庫APIをデプロイし、すべてのPodがReadyであることを確認しました。しかし、別のnamespaceからのリクエストはタイムアウトし、Pod IPへの直接リクエストは成功します。プラットフォームエンジニアは、アプリケーションコードを変更する前に、障害がServiceの選択、ポートマッピング、DNS、ネットワークポリシーのどこにあるかを特定する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -77,21 +104,25 @@ kubectl exec -n shipping deploy/shipping-worker -- wget -S -O- http://inventory-
 
 Serviceが外部アドレスを意図的に宛先としている場合や、セレクターを持たない場合は、セレクター方式のケースとはデバッグ方法が異なります。別途管理されているエンドポイントを調べ、担当チームとともにアドレスとポートを確認します。エンドポイントのコマンドに値を表示させるためだけに、セレクターを追加しないでください。バックエンドがクラスターによって管理されるのか、外部にあるのかに合わせて、オブジェクトを設計します。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - DNSを確認しただけで調査を終える。名前解決では、エンドポイントへの到達性やアプリケーションの状態はテストされません。
 - ServiceのセレクターをDeploymentのラベルだけと比較する。Serviceが選択する実際のPodラベルを確認します。
 - `port`と`targetPort`を混同する。クライアントのポートからコンテナのリスナーまでたどります。
 - RunningのPodはエンドポイントとして使用できると思い込む。Ready状態とエンドポイントのデータを確認します。
 - 別のnamespaceにあるPodで障害が起きているのに、管理者のワークステーションからテストする。元のネットワークコンテキストから再現します。
 - セレクターやポリシーの一致を確認する前に、広範なネットワークアクセスを開放する。まず拒否されている経路を特定します。
+:::
 
-## 試験の重点
+:::predict 在庫APIのPodはReadyで、Pod IPへの直接リクエストも成功します。ServiceはDNSで名前解決できますが、ラベル整理後のEndpointSliceにはアドレスがありません。最初にどの確認を行うべきですか。また、DNS名前解決の成功から何が分かりますか。
+まずServiceのselectorと現在のPodラベルを比較し、EndpointSliceに示されたReady状態も確認します。アドレス一覧が空であることは、Serviceに利用可能なバックエンドがない直接的な証拠です。DNS名前解決の成功から分かるのはService名を解決できることだけで、ServiceがPodを選択していることや、リクエストがアプリケーションのリスナーに到達することまでは確認できません。Podへの直接リクエストが成功しているため、アプリケーションコードやクラスターのルーティングを変更する前に、Serviceの選択境界を調べます。
+:::
 
+:::exam-lens 試験の重点
 - DNS、Serviceの選択、target port、バックエンドPodを通るリクエスト経路をたどる。
 - エンドポイントが空または不完全な場合に、セレクターとReady状態に起因する原因を特定する。
 - Serviceの公開方式を区別し、ClusterIPが内部向けであることを理解する。
 - クライアントのコンテキストでテストし、名前解決と接続性を切り分ける。
+:::
 
 ## まとめ
 

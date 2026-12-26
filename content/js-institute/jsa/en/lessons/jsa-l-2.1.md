@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A billing module moves from constructor functions to classes so that validation rules are visible in one declaration. The first draft declares a constructor that sets an account balance, a deposit method, and a field for the account holder. Instances created without new fail at runtime, which the team initially treats as a class defect. A second draft initialises a field both in the constructor and as a class field, and the final value depends on declaration order. The ticket requires a clean class declaration with predictable initialisation timing.
+:::
 
 ## What you need to know
 
@@ -61,8 +61,6 @@ A billing module moves from constructor functions to classes so that validation 
 
 A reliable lab exercise is to declare one class with a field initialiser that logs a line, a constructor that logs another line, and a method that logs a third line. Create an instance, then call the method, and match each log line to its timing phase. Construction logs appear during new before any method call, while the method log appears only at invocation. Next, set the same property from both the field and the constructor and predict the survivor before running the change. That prediction drill covers the most tested ordering trap in class declarations. Finishing with a plain call attempt shows the TypeError that distinguishes class constructors from older function constructors in scenario questions.
 
-Work in a fixed order on each exercise: write the smallest runnable example first, predict the output before running it, then change one detail at a time. JavaScript answers often turn on one distinction at a time, such as own property versus inherited property, or a method call versus a extracted function reference. Isolating that distinction in a tiny script prevents a large example from hiding the exact rule the exam is testing, and it gives you a repeatable check you can rerun after every edit.
-
 ## How it works in practice
 
 The holder field initialises first, the constructor then assigns the supplied holder and balance, and deposit updates the instance through this.
@@ -82,20 +80,28 @@ console.log(acct.deposit(25), acct.holder);
 
 The deposit call returns 75 because the method runs with acct as receiver and adds to its own balance field. The holder read returns Ada, showing that the constructor assignment won over the field initialiser assigned earlier during construction. Reversing that order in the source would change which value survives, which is why field timing belongs in review checklists. Creating an instance without new would throw a TypeError instead of producing a usable object, a protection plain constructor functions lack. Exam scenarios probe declaration order, field initialisation, method receiver behaviour, and the new requirement as separate facts inside one short class.
 
-## Common pitfalls
+### Worked diagnostic: construction order explains the displayed balance
 
+A support report shows an `Account` with a balance different from the class field's default. The constructor receives `50`, assigns it to `this.balance`, and the caller later runs `deposit(25)`. The visible result is `75`, while the holder is the constructor argument `Ada`. Trace the instance in order: the field initializer first creates the own property, the constructor assignment then replaces that value, and the prototype method updates the same instance. This is not a shared prototype balance, because each `new Account(...)` gets its own fields. If a method is extracted and called as a plain function, its receiver can differ; test the call form before blaming the constructor. A useful review records the initial field value, constructor arguments, and the receiver at the method call.
+
+:::predict The trace for `new Account("Ada", 50)` followed by `deposit(25)` prints `75 Ada`, even though the class field starts `holder` as `"unassigned"`. Which construction steps explain the output?
+The field initializer runs during construction, then the constructor assigns `holder` to `"Ada"` and `balance` to `50`. `deposit` later runs with the instance as its receiver and raises its balance to `75`. The constructor assignment is the later holder write.
+:::
+
+:::warning Common pitfalls
 - **Calling a class without new.** Class constructors throw on plain calls, so instance creation requires the new operator.
 - **Setting one field in two places without knowing order.** Field initialisers and constructor assignments run at defined times, and the later effect wins.
 - **Expecting class declarations to hoist like functions.** Classes are in a temporal dead zone before declaration and throw if used early.
 - **Extracting class methods and expecting receiver retention.** Ordinary prototype methods still depend on the call receiver.
 - **Confusing a class value with an instance.** The declaration creates a constructor function, while new creates the data bearing instances.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace field initialisation order relative to constructor assignments for the same property.
 - State that class methods live on the prototype and are non enumerable.
 - Predict the error outcome when a class is called without new.
 - Explain what a default constructor does in a base class and in a derived class.
+:::
 
 ## Summary
 

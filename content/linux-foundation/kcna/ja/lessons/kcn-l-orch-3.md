@@ -1,14 +1,48 @@
 ---
 id: kcn-l-orch-3
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-orch-3
 lang: ja
 title: Kubernetes ワークロード障害の診断
 summary: Pod の状態、イベント、プローブ、コンテナログを使って、クラスターを変更する前にワークロード障害を切り分けます。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/tasks/debug/debug-application/
+  title: Debugging Applications
+  expect:
+  - kubectl describe
+  - kubectl logs
+  - events
+  checked: '2026-12-12'
+- url: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/
+  title: Debug Pods
+  expect:
+  - CrashLoopBackOff
+  - exponential backoff delay
+  - container in the Pod fails to start properly
+  checked: '2026-12-12'
+- url: https://kubernetes.io/docs/tasks/debug/debug-application/debug-init-containers/
+  title: Debug Init Containers
+  expect:
+  - CrashLoopBackOff
+  - Init:CrashLoopBackOff
+  - initContainerStatuses
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 物流会社が、予定されたリリース中に新しい在庫 API をデプロイします。Deployment で利用可能なレプリカ数が目標を下回り、1 つの Pod は繰り返し再起動し、別の Pod は Pending のままです。オンコール担当者は、リソース制限を変更したり、namespace 全体を再起動したりする前に、API から得られる証拠を使って、スケジューリング、起動、ヘルスチェック、アプリケーションの各障害を区別する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -96,22 +130,72 @@ kubectl get pod inventory-api-7c9f8d6b7f-r8v2q -n inventory -o yaml
 | Readiness condition | Kubernetes が現在 Pod を Ready とみなしているかどうか | すべてのユーザーリクエストが成功するかどうか |
 | 再起動回数 | コンテナが繰り返し起動したこと | probe、アプリケーションの終了、node イベントのどれが原因か |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - `Running` を、Pod がリクエストを処理できる証拠とみなすこと。readiness と Service のバックエンド状態を別々に確認します。
 - `CrashLoopBackOff` に対し、前回のログや終了の詳細を記録する前に Pod を削除すること。
 - requests、使用量、終了理由、node 容量を確認せずに、メモリや CPU の limit を引き上げること。
 - rollout を正常に見せるために、失敗しているヘルスチェック用 probe を削除すること。probe が何を確認し、なぜ失敗するのかを調べます。
 - イベントが無期限に保持されると思い込むこと。インシデント中に関連する出力を記録し、長期保持には一元管理された履歴を使います。
 - Secret の値や機密ログ全体をチャットやチケットに貼り付けること。認証情報を伏字にし、必要な証拠だけを残します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Pod phase とコンテナ状態、readiness の違いを見分けます。
 - コントローラーの状態、Pod の詳細、イベント、現在または前回のログを順序立てて使います。
 - startup、liveness、readiness probe がワークロードにどう影響するか説明します。
 - スケジューリング、イメージ、マウント、設定、プロセスの障害が、それぞれ異なる段階で発生することを認識します。
 - 広範囲なクラスター変更ではなく、証拠に合致した限定的な是正措置を選びます。
+:::
+
+```oca-lab
+{
+  "id": "kcna-orch-3-init-config-triage",
+  "type": "branch",
+  "title": "init containerの障害を追跡する",
+  "start": "stage",
+  "nodes": {
+    "stage": {
+      "prompt": "新しいPodは`Init:CrashLoopBackOff`です。init containerは終了コード1で終了し、ログには`/etc/task/input.yaml`がないと記録されています。application containerはまだ起動していません。最初に何を調べますか？",
+      "choices": [
+        {
+          "label": "init containerが想定するパスと、宣言されたvolume mountおよび設定ソースを照合する",
+          "verdict": "best",
+          "next": "source",
+          "outcome": "ファイルソースが存在しないのか、別のパスにマウントされているのかを特定できます。",
+          "explain": "init containerのログとPod phaseから、application起動前の障害箇所を絞り込めます。"
+        },
+        {
+          "label": "application containerのreadiness probeのdelayを延ばす",
+          "verdict": "avoid",
+          "outcome": "applicationの起動前にinit containerが引き続き終了します。",
+          "explain": "readiness probeではinit入力の欠落を修復できません。application containerはまだ実行を開始していません。"
+        }
+      ]
+    },
+    "source": {
+      "prompt": "manifestはConfigMap `task-settings`を`/etc/task/config`にマウントしますが、init commandは`/etc/task/input.yaml`を参照します。ConfigMapのkeyは`settings.yaml`です。証拠に基づく最小の修正は何ですか？",
+      "choices": [
+        {
+          "label": "既存の設定で起動するまでPodを繰り返し削除する",
+          "verdict": "avoid",
+          "outcome": "置き換えられたPodにも同じ不整合な設定が渡され、障害が繰り返されます。",
+          "explain": "再試行しても宣言されたkeyや想定パスは変わりません。"
+        },
+        {
+          "label": "commandまたはitem pathを既存のkeyとmountに合わせ、その後、新しいPodのeventsを確認する",
+          "verdict": "best",
+          "outcome": "宣言されたソースとinit processが一致し、次の起動段階を評価できます。",
+          "explain": "ファイルパスの不一致はmanifestとConfigMapの内容から直接確認できます。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict リリースPodは`Init:CrashLoopBackOff`のままです。eventsではapplication containerが未起動で、init containerがstatus 1で終了し、そのログには必要な設定ファイルがないとあります。古いReplicaSetでは別のreadiness probe failureも記録されています。このリリースで最初に調査すべき証拠はどれですか？
+現在のPodのinit container command、マウントされた設定ソース、init containerのログを調べます。現在の状態から初期化がブロッカーだと分かります。古いReplicaSetのprobe eventは競合するものの古い説明であり、application readiness probeを変更してもファイルの欠落は解消しません。
+:::
 
 ## まとめ
 

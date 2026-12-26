@@ -1,14 +1,43 @@
 ---
 id: jsa-l-3.2b
 exam: jsa
+exam_version: 'syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)'
+objective_ids:
+- jsa-3.2
 lang: es
-title: "Utilidades Math, redondeo y casos numéricos límite"
-summary: "Use correctamente los auxiliares de redondeo y rango de Math, genere valores aleatorios acotados y reconozca el comportamiento de NaN, Infinity y la precisión."
+title: Utilidades Math, redondeo y casos numéricos límite
+summary: Use correctamente los auxiliares de redondeo y rango de Math, genere valores aleatorios acotados y reconozca el comportamiento de NaN,
+  Infinity y la precisión.
+origin: ai-draft
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math
+  title: Math (MDN)
+  checked: 2026-12-09
+  expect:
+  - Math
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number
+  title: Number (MDN)
+  checked: 2026-12-09
+  expect:
+  - Number
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String
+  title: String (MDN)
+  checked: 2026-12-09
+  expect:
+  - String
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un script de precios redondea importes monetarios, acota un porcentaje de descuento a un rango permitido y elige un índice aleatorio de cupón. La primera versión redondea las mitades hacia infinito positivo, donde las notas de revisión de finanzas esperan tratar la mitad alejándose de cero. Un índice aleatorio iguala ocasionalmente la longitud del arreglo y selecciona undefined. Una rutina de búsqueda produce después comparaciones con NaN que nunca coinciden. El ticket pide elecciones precisas de Math, fórmulas aleatorias acotadas y manejo explícito de NaN.
+:::
 
 ## Lo que necesita saber
 
@@ -40,7 +69,7 @@ Un script de precios redondea importes monetarios, acota un porcentaje de descue
 
 Tabule Math.round, Math.floor, Math.ceil y Math.trunc para los valores 1.5, menos 1.5, 1.9 y menos 1.1 antes de ejecutar código. Predecir la tabla expone las reglas de mitad y dirección que difuminan las descripciones en prosa. Después ejecute un bucle que elige índices aleatorios de un arreglo pequeño mil veces y cuenta cualquier selección undefined bajo la fórmula con floor y bajo una fórmula con round. La fórmula con floor no produce ninguna, mientras que la de round produce ocasionalmente el índice fuera de rango. Observar esa distribución una vez fija el razonamiento del límite exclusivo. Una comprobación final formatea un total calculado con toFixed e intenta luego aritmética sobre la cadena formateada, para demostrar por qué el formato permanece en el momento de mostrar en código de producción.
 
-Trabaje en orden fijo en cada ejercicio: escriba primero el ejemplo ejecutable más pequeño, prediga la salida antes de ejecutarlo y cambie un detalle cada vez. Las respuestas de JavaScript suelen depender de una sola distinción, como propiedad propia frente a heredada o llamada a método frente a referencia extraída. Aislarla en un script mínimo evita que un ejemplo grande oculte la regla exacta que examina el examen, y le da una comprobación repetible tras cada edición.
+Para probar el índice sin depender del azar, haga que el selector acepte una fuente aleatoria cuyo valor predeterminado sea `Math.random`. Una fuente de prueba que devuelva 0 selecciona el índice 0; otra que devuelva un valor apenas menor que 1 selecciona el último índice válido. Pruebe el arreglo vacío como contrato separado, porque no existe ningún índice válido. Así se aíslan los límites inclusivo y exclusivo del azar y la regresión puede repetirse sin cambiar el comportamiento de producción.
 
 ## Cómo funciona en la práctica
 
@@ -57,20 +86,28 @@ console.log(typeof pick(coupons), pick(coupons) !== undefined);
 
 Redondear menos uno y medio da menos uno con round, menos dos con floor y menos uno con ceil, lo que prueba que las reglas de dirección difieren más allá del caso familiar de la mitad. El auxiliar de acotamiento limita 120 a 100 componiendo max y min en el orden correcto. Number.isNaN sobre una conversión fallida devuelve true, lo que da a la rama de validación una prueba fiable. El selector aleatorio multiplica por la longitud del arreglo y aplica floor, así que los índices permanecen entre 0 y 2 para un arreglo de tres elementos y nunca seleccionan más allá del final. Los escenarios del examen combinan dirección de redondeo, límites aleatorios exclusivos y propagación de NaN, y cada uno se resuelve nombrando con precisión el contrato del auxiliar.
 
-## Errores comunes
+### Seguimiento diagnóstico
 
+Un selector de cupones devuelve `undefined` de manera intermitente aunque la entrada contiene tres cupones. Revise la fórmula del índice aleatorio y la longitud usada en el momento de seleccionar. `Math.floor(Math.random() * longitud)` queda por debajo de la longitud positiva porque `Math.random()` es menor que 1; multiplicar y redondear directamente puede producir la longitud misma. Compruebe también el arreglo vacío, donde ningún índice es válido, y valide conversiones numéricas con `Number.isNaN` antes de comparar. No intente corregir una comparación con NaN cambiando la fuente aleatoria: son contratos distintos de entrada y límite.
+
+:::predict Un selector de tres cupones devuelve `undefined` a veces. ¿Qué fórmula y casos límite debe revisar?
+Use `Math.floor(Math.random() * arr.length)` para un arreglo no vacío, porque el valor aleatorio es menor que 1. Trate explícitamente el arreglo vacío y valide conversiones numéricas con `Number.isNaN` antes de comparar. No redondee el índice escalado.
+:::
+
+:::warning Errores comunes
 - **Usar round para toda necesidad de redondeo.** Floor, ceil y trunc difieren en negativos y mitades, así que debe elegirse la regla de dirección.
 - **Seleccionar índices aleatorios con round.** Redondear puede producir el propio valor de longitud y seleccionar undefined más allá del final.
 - **Operar con resultados de toFixed.** ToFixed devuelve una cadena, así que una suma posterior concatena salvo conversión deliberada de vuelta.
 - **Comparar valores con NaN directamente.** Todas las comparaciones con NaN son falsas, así que Number.isNaN es la prueba fiable.
 - **Ignorar Infinity por desbordamiento o división por cero.** Formatear e indexar Infinity produce sinsentidos en etapas posteriores.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Prediga resultados de Math.round, floor, ceil y trunc para mitades negativas y fracciones.
 - Construya una expresión de acotamiento con Math.min y Math.max para un porcentaje acotado.
 - Genere un índice entero aleatorio que respete un límite superior exclusivo.
 - Detecte NaN y valores no finitos con Number.isNaN y Number.isFinite.
+:::
 
 ## Resumen
 

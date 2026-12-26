@@ -1,14 +1,41 @@
 ---
 id: kcn-l-fund-1b
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-fund-1
 lang: zh-hans
 title: Kubernetes 架构与组件职责
 summary: 调度器将 Pod 分配给节点；该节点上的 kubelet 管理 Pod 中的容器。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/overview/components/
+  title: Kubernetes Components
+  checked: '2026-12-12'
+  expect:
+  - Control Plane Components
+  - Node Components
+  - kubelet
+- url: https://kubernetes.io/docs/concepts/overview/what-is-kubernetes/
+  title: What is Kubernetes?
+  checked: '2026-12-12'
+  expect:
+  - control plane
+  - worker nodes
+  - container runtime
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家媒体公司报告称，节点维护窗口结束后，新建的 Pod 一直处于 Pending 状态。应用团队怀疑是容器镜像问题，而基础设施团队确认 API server 状态正常。事件负责人需要一份组件职责图，厘清 API 接收请求、调度、节点执行以及网络或存储行为，再决定下一步诊断工作由谁负责。
+:::
 
 ## 你需要了解的内容
 
@@ -86,20 +113,24 @@ kubectl get events -n media-prod --sort-by=.metadata.creationTimestamp
 | 容器运行时 | 创建并运行容器 | Kubernetes 期望状态本身 |
 | etcd | 在自管理控制平面中持久化集群状态 | 应用健康状况 |
 
-## 常见误区
-
+:::warning 常见误区
 - **把 API server 健康当作工作负载健康的证明。** 沿着请求路径逐层检查。
 - **要求调度器修复已经分配给节点的 Pod。** 应查看节点侧事件。
 - **把没有节点分配的 Pod 归咎于运行时。** 先完成放置，再启动容器。
 - **假设每个 Kubernetes 集群都以相同方式使用 kube-proxy。** 了解 Service 的功能，并核实实际实现。
 - **用应用日志解释从未完成调度的对象。** 从事件和条件开始检查。
+:::
 
-## 考试重点
+:::predict 节点维护后，新的媒体 Pods 一直处于 Pending。API server 接受了 Deployment，scheduler 事件指出没有节点满足所请求的 CPU 和内存。镜像团队确认该标签存在。哪个组件的决策最能解释这些证据？接下来应检查什么？
+Scheduler 的放置决策最符合该事件：Pod 尚未分配到节点，因为符合条件的节点容量无法满足其请求。API 对象被接受说明 API server 已存储请求，而镜像标签存在并不能解决调度约束。应与基础设施团队检查资源请求、节点可分配资源、taints 和放置规则。镜像拉取发生在 Pod 分配节点后的启动阶段，因此现有证据不支持先更改镜像标签。
+:::
 
+:::exam-lens 考试重点
 - 识别 API server、调度器、控制器、etcd、kubelet 和运行时的职责。
 - 追踪 Pod 从对象被接受到完成调度并运行的过程。
 - 将 Pending、镜像、挂载和就绪状态症状对应到相关层。
 - 区分控制平面协调、节点执行和应用行为。
+:::
 
 ## 总结
 

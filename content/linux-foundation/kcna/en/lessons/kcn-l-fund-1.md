@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health provider is moving appointment services from manually managed virtual machines to Kubernetes. During the first deployment, an operator changes a running Pod by hand, but the next rollout replaces it and the repair disappears. The platform team needs a reliable way to describe what should run and understand which Kubernetes component keeps that state converged.
+:::
 
 ## What you need to know
 
@@ -144,20 +144,71 @@ The Service is expected to route to selected Pods only after endpoints are disco
 | Labels | Queryable object attributes | `kubectl get --show-labels` |
 | Selector | Membership rule between objects | Compare selector and labels, then inspect endpoints |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Editing a controller-owned Pod as the final fix.** Change the owning workload template instead.
 - **Treating API acceptance as readiness.** Check conditions, rollout status, and events.
 - **Assuming a namespace provides network or access isolation by itself.** Configure the relevant policies separately.
 - **Changing labels without checking selectors.** Inspect Services and other consumers before rollout.
 - **Confusing annotations with labels.** Selectors match labels, not arbitrary annotation values.
+:::
 
-## Exam focus
+:::predict The appointment platform’s live Pod was edited by hand, but a later reconciliation restored the image recorded in the Deployment template. The ticket also shows the desired replica count is three while only two Pods are Ready. What should the operator treat as desired state, and what evidence is still needed before calling the rollout healthy?
+Treat the Deployment’s declared template and replica setting as desired state, then compare them with the live Deployment, ReplicaSet, Pod conditions, and rollout status. The manual Pod edit changed an instance, not the controller’s durable template, so reconciliation replaced that change. A desired count of three does not prove three usable replicas. Inspect why the third is not Ready and confirm the controller has observed the intended revision before reporting success.
+:::
 
+```oca-lab
+{
+  "id": "kcna-fund1-appointment-state-branch",
+  "type": "branch",
+  "title": "Trace the appointment deployment state",
+  "prompt": "Distinguish a hand-edited instance from controller intent, then verify rollout progress.",
+  "start": "template",
+  "nodes": {
+    "template": {
+      "prompt": "A hand-edited Pod image reverted after reconciliation. Which record should be changed to make the intended image durable?",
+      "choices": [
+        {
+          "label": "Review and update the Deployment template through the approved declarative change, then observe its rollout.",
+          "verdict": "best",
+          "next": "health",
+          "outcome": "The durable workload specification becomes the change target",
+          "explain": "The controller creates Pods from the Deployment template. Editing one Pod does not update that desired template and can be lost when the Pod is replaced."
+        },
+        {
+          "label": "Edit each current Pod again and rely on those instance changes to survive reconciliation.",
+          "verdict": "avoid",
+          "outcome": "Instance edits remain vulnerable to replacement",
+          "explain": "Managed Pods can be recreated from the controller specification. A repeated manual edit does not establish durable desired state."
+        }
+      ]
+    },
+    "health": {
+      "prompt": "The Deployment requests three replicas but only two are Ready. What evidence is needed before reporting a healthy rollout?",
+      "choices": [
+        {
+          "label": "Inspect rollout status, the current ReplicaSet, all Pod conditions and events, and the intended revision until three replicas are Ready.",
+          "verdict": "best",
+          "outcome": "Reported health is based on observed controller progress",
+          "explain": "The requested count is desired state. Pod readiness and revision status show whether the controller has reached it and where progress is blocked."
+        },
+        {
+          "label": "Report success because the Deployment spec contains replicas set to three.",
+          "verdict": "avoid",
+          "outcome": "Requested state is mistaken for observed health",
+          "explain": "A spec records intent, while status and Pod conditions record observed progress. Two Ready replicas do not satisfy the requested three."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::exam-lens Exam focus
 - Explain spec, status, metadata, and the controller reconciliation loop.
 - Choose declarative manifests when changes need review and repeatability.
 - Trace ownership before editing or deleting a Pod.
 - Use labels and selectors to explain object relationships and service backends.
+:::
 
 ## Summary
 

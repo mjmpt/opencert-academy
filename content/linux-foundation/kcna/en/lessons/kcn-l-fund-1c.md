@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail analytics team has a Deployment whose Pods are Ready, yet dashboards cannot reach the application after a label cleanup. A second ticket asks where to store a non-secret endpoint setting. The operator must distinguish workload controllers from network-facing objects and choose the right API resource for configuration.
+:::
 
 ## What you need to know
 
@@ -157,21 +157,72 @@ If the EndpointSlice contains no addresses, check Pod readiness and selector lab
 | ConfigMap | Non-confidential settings | Referenced by Pods in the same namespace |
 | Secret | Sensitive configuration representation | Access and storage protection remain necessary |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Using a Pod IP as a permanent endpoint.** Use Service discovery for changing replicas.
 - **Assuming Ready Pods are automatically selected by every Service.** Compare labels and selectors.
 - **Putting passwords in ConfigMaps.** Use Secrets and configure access and storage protections.
 - **Expecting environment variables to refresh in a running process after a ConfigMap update.** Plan a restart or supported reload.
 - **Choosing StatefulSet just because a workload stores data.** Confirm the need for stable identity and storage association.
 - **Confusing a quota rejection with lack of node capacity.** Read the precise error and event.
+:::
 
-## Exam focus
+:::predict The dashboard Deployment has two Ready Pods, but the Service EndpointSlice contains no addresses after a label cleanup. The team also needs a non-secret report mode setting. Which objects should be inspected or used for these two issues?
+Compare the Service selector with labels on the Deployment’s Pods and inspect the EndpointSlice to resolve the missing backend selection. Store the non-secret report mode in a ConfigMap and reference the correct key from the Pod template. Ready status describes the Pods’ health conditions; it does not prove that the Service selects them. A Secret is intended for sensitive values and would add no benefit for a public feature setting.
+:::
 
+```oca-lab
+{
+  "id": "kcna-fund1c-retail-selector-config-branch",
+  "type": "branch",
+  "title": "Restore dashboard discovery and configuration",
+  "prompt": "Resolve the missing Service backends, then place the report setting in the appropriate object.",
+  "start": "selector",
+  "nodes": {
+    "selector": {
+      "prompt": "Two dashboard Pods are Ready, but the EndpointSlice has no addresses after a label cleanup. What is the next check?",
+      "choices": [
+        {
+          "label": "Compare the Service selector with the live Pod labels and inspect EndpointSlice conditions before changing application code.",
+          "next": "setting",
+          "verdict": "best",
+          "outcome": "The empty backend set is traced to the selection relationship",
+          "explain": "Ready Pods do not become Service endpoints unless they match the selector and meet endpoint eligibility. The EndpointSlice confirms the Service currently has no addresses."
+        },
+        {
+          "label": "Replace the Deployment with a StatefulSet because its Pods are not listed as Service endpoints.",
+          "verdict": "avoid",
+          "outcome": "A workload lifecycle change does not address selector evidence",
+          "explain": "Stateful identity does not repair a mismatch between Service selector and Pod labels. Inspect the relationship already implicated by the empty EndpointSlice."
+        }
+      ]
+    },
+    "setting": {
+      "prompt": "The application also needs a non-secret REPORT_MODE value. Where should the operator define it?",
+      "choices": [
+        {
+          "label": "Put REPORT_MODE in a ConfigMap in the Pod's namespace and reference its key from the Pod template.",
+          "verdict": "best",
+          "outcome": "Non-confidential configuration is separated from the image",
+          "explain": "ConfigMaps hold non-secret settings and can be consumed by Pods. Keep the object in the same namespace as the referring workload."
+        },
+        {
+          "label": "Store the public mode value in a Secret and copy its contents into the ticket for convenience.",
+          "verdict": "avoid",
+          "outcome": "The wrong data classification increases handling risk",
+          "explain": "A public feature setting is non-confidential and fits a ConfigMap. Secret values should not be exposed in ticket notes."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::exam-lens Exam focus
 - Select common workload resources based on lifecycle behavior.
 - Explain how Service selectors and ports connect clients to Pods.
 - Distinguish ConfigMaps from Secrets and identify namespace requirements.
 - Relate resource requests and limits to placement and runtime behavior.
+:::
 
 ## Summary
 

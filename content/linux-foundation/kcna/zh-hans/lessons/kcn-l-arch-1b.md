@@ -1,10 +1,41 @@
 ---
-{"id": "kcn-l-arch-1b", "exam": "kcna", "lang": "zh-hans", "title": "服务级可观测性与告警设计", "summary": "构建面向服务的仪表板和告警，然后利用遥测数据调查用户可见的症状。"}
+id: kcn-l-arch-1b
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-arch-1
+lang: zh-hans
+title: 服务级可观测性与告警设计
+summary: 构建面向服务的仪表板和告警，然后利用遥测数据调查用户可见的症状。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/cluster-administration/observability/
+  title: Kubernetes Observability
+  expect:
+  - metrics, logs, and traces
+  - instrumentation
+  - Kubernetes
+  checked: '2026-12-12'
+- url: https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/
+  title: Resource metrics pipeline
+  expect:
+  - Metrics Server
+  - resource metrics
+  - kubectl top
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家媒体公司为其 Kubernetes 平台配置了仪表板，但各团队对这些仪表板描述的是客户体验还是仅仅集群活动意见不一。一次直播活动期间，节点 CPU 使用率保持中等水平，观众却报告视频卡顿。运维负责人需要服务级视图，以及一条从告警到证据的可靠路径。
+:::
 
 ## 需要了解的内容
 
@@ -68,22 +99,73 @@ Investigation links: service logs, representative trace, deployment record
 
 随后，团队检查仪表板本身是否可能产生误导。新发布改变了一个标签值，而查询只筛选此前的值。因此，生成的图表没有显示最新数据。新增的明确数据新鲜度面板和查询审查机制，在下一次事件发生前发现了这个问题。现在，告警规则会区分空查询结果和测量值为零的情况，告警投递也有定期合成检查。
 
-## 常见问题
-
+:::warning 常见问题
 - 对每次资源波动都发出页面告警。将辅助指标与服务影响联系起来，并采用适当的紧急程度。
 - 定义成功比例时没有分母。记录符合条件的请求范围和结果类别。
 - 将无数据视为零。显示数据新鲜度，并测试抓取、查询和通知路径。
 - 只围绕基础设施构建仪表板。加入面向用户的服务指标，以及指向诊断详情的链接。
 - 认为 CPU 使用率中等就代表应用程序健康。症状持续时，调查依赖项、队列、存储和网络信号。
 - 为了完整性而无限收集遥测数据。控制标签、脱敏敏感字段，并有计划地设置保留期限和采样策略。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 将可观测性信号与服务行为和运维决策联系起来。
 - 区分应用程序症状与可能有助于解释症状的基础设施证据。
 - 认识到 Kubernetes 状态和资源指标只是可观测性设计的一部分。
 - 了解仪表板、告警和遥测数据新鲜度如何支持故障排查。
 - 识别遥测采集在成本、隐私、基数和采样方面的权衡。
+:::
+
+:::predict 10:05，checkout 服务的错误率告警持续触发 7 分钟，但节点 CPU 告警没有触发。仪表板显示，在一次配置发布后，错误集中在一个路由上，而总请求量未变。服务负责人应先比较什么？
+
+比较受影响路由在配置发布前后的错误率和延迟指标，然后检查同一路由的关联请求日志与追踪记录。单独的节点级 CPU 信号无法解释特定路由的回归。
+:::
+
+```oca-lab
+{
+  "id": "kcna-arch1b-route-triage",
+  "title": "排查特定路由告警",
+  "type": "branch",
+  "start": "signal",
+  "nodes": {
+    "signal": {
+      "prompt": "order API 告警显示 `/checkout` 路由有 12% 的 HTTP 5xx，节点 CPU 正常，并且 10:02 有一次发布。首先收集什么证据？",
+      "choices": [
+        {
+          "label": "因为 CPU 告警未触发，就提高所有节点 CPU 告警阈值。",
+          "verdict": "avoid",
+          "outcome": "路由回归仍未得到解释。",
+          "explain": "修改无关阈值会降低有用的可见性，也无法检验观察到的特定路由故障。"
+        },
+        {
+          "label": "比较发布前后的路由级错误率和延迟指标，然后用请求 ID 关联日志与追踪。",
+          "verdict": "best",
+          "outcome": "症状已限定到一个路由，并具有明确的变更时间边界。",
+          "explain": "路由级时间序列可检验回归是否从发布时开始；匹配的日志和追踪可能揭示失败操作。",
+          "next": "cause"
+        }
+      ]
+    },
+    "cause": {
+      "prompt": "追踪显示，失败请求新增了一个耗时 1.6 秒的 pricing service 调用，其他路由仍正常。下一步运维操作是什么？",
+      "choices": [
+        {
+          "label": "检查同一请求时段 pricing service 的延迟和可用性，然后核对本次发布中的依赖配置。",
+          "verdict": "best",
+          "outcome": "团队可以区分下游故障与客户端配置变更。",
+          "explain": "按时间对齐的依赖指标和部署差异可直接检验追踪所显示的证据。"
+        },
+        {
+          "label": "重启所有集群节点，以清除可能过期的遥测数据。",
+          "verdict": "avoid",
+          "outcome": "尚未检查疑似依赖路径，却引入了大范围中断。",
+          "explain": "没有节点重启相关证据；追踪指向一个特定下游调用。"
+        }
+      ]
+    }
+  }
+}
+```
 
 ## 总结
 

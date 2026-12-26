@@ -1,14 +1,37 @@
 ---
 id: kcn-l-fund-4b
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-fund-4
 lang: zh-hans
 title: 容器化：生命周期与资源边界
 summary: 通过追踪 Pod 和容器的生命周期，诊断容器启动和重启行为。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/containers/
+  title: Containers
+  checked: '2026-12-12'
+  expect:
+  - container runtime
+- url: https://kubernetes.io/docs/concepts/containers/images/
+  title: Images
+  checked: '2026-12-12'
+  expect:
+  - ImagePullBackOff
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家媒体公司将缩略图处理器迁移到 Kubernetes。在一次滚动更新期间，新 Pod 一直处于 Pending 状态，一个旧 Pod 反复重启，第三个 Pod 报告镜像拉取错误。运维负责人希望用一条命令修复这三种现象。工程师则分别排查调度、镜像获取和进程执行，因为每个阶段都有不同的证据和处理方法。
+:::
 
 ## 需要了解的内容
 
@@ -78,20 +101,71 @@ kubectl logs thumbnailer-7d9c8b7c5f-x2m4p -c worker --previous
 
 探针的时序应以启动观测结果为依据。启动探针可以为缓慢的初始化阶段留出时间，但阈值过长会延迟发现真正卡住的进程。就绪检查应反映 Pod 预期要接受的工作。存活检查应检测无法恢复的本地进程状态，而不是每一种依赖项中断。这些设置会影响用户可见的恢复情况，因此应在受控滚动更新期间验证。
 
-## 常见误区
-
+:::warning 常见误区
 - **通过更改探针来修复调度问题。** 尚未分配节点的 Pod 还没有进入应用探针阶段。
 - **认为缓存的镜像始终可用。** 替换后的节点可能需要从镜像仓库重新拉取镜像。
 - **将 Running 与 Ready 混为一谈。** 进程可能已经存在，但仍无法处理流量或工作。
 - **设置过于激进的存活检查。** 过早重启可能阻止启动较慢的应用恢复。
 - **在没有证据时降低请求。** 这可能掩盖调度压力，却会在 Pod 放置后造成资源争用。
+:::
 
-## 考试重点
+:::predict Deployment 发布后，新建的 Pod 一直处于 Pending。其事件指出拓扑分布约束未满足，而集群在一个可用区有空闲容量，服务副本目前分布在两个可用区。放宽约束前应验证什么？
+检查约束的拓扑键、选择器、符合条件的故障域以及当前匹配 Pod 的分布，然后对照节点标签和调度事件。一个可用区有空闲容量，并不能证明其满足已配置的分布规则。应保留可用性目标，先修正不准确的标签或选择器，再考虑经过记录和批准的策略变更。
+:::
 
+```oca-lab
+{
+  "id": "kcna-fund-4b-spread-review",
+  "type": "branch",
+  "title": "审查拓扑分布调度",
+  "prompt": "拓扑分布约束导致发布停滞。先判断应修正分布证据还是节点标签，再考虑更改策略。",
+  "start": "inspect",
+  "nodes": {
+    "inspect": {
+      "prompt": "调度器报告分布约束未满足。zone-c 中的节点没有 topology.kubernetes.io/zone 标签，而选择器匹配该服务的全部三个副本。首先应做什么？",
+      "choices": [
+        {
+          "label": "核实预期可用区清单，并通过基础设施变更流程恢复准确的节点标签，然后重新评估调度。",
+          "next": "observe",
+          "verdict": "best",
+          "outcome": "故障域证据不完整",
+          "explain": "该约束依赖拓扑故障域信息。修正经核实的节点元数据可以保留可用性策略，并补齐调度器输入。"
+        },
+        {
+          "label": "立即将约束设为 ScheduleAnyway。",
+          "verdict": "avoid",
+          "outcome": "尚未检查故障域数据就削弱了策略",
+          "explain": "更改执行方式可能允许 Pod 放置，却会掩盖不准确的拓扑信息，并削弱预期的分散保证。"
+        }
+      ]
+    },
+    "observe": {
+      "prompt": "标签已修正，Pod 也成功调度。应记录哪些后续证据？",
+      "choices": [
+        {
+          "label": "只记录 Pending 数量已归零。",
+          "verdict": "avoid",
+          "outcome": "队列清空并不能证明放置均衡",
+          "explain": "没有 Pending Pod 也可能同时存在分布不佳或副本未就绪的情况。"
+        },
+        {
+          "label": "在整个发布期间检查各可用区的 Pod 分布、就绪状态和调度器事件。",
+          "verdict": "best",
+          "outcome": "可以观察预期分布和工作负载健康状况",
+          "explain": "调度成功后，还应核对拓扑目标是否达成以及服务是否就绪。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::exam-lens 考试重点
 - 按照 Pod 调度、镜像获取和进程执行的顺序排查。
 - 区分 `ImagePullBackOff` 与反复重启的症状。
 - 区分请求和限制及其运维影响。
 - 说明就绪、存活和启动探针传达的信息。
+:::
 
 ## 总结
 

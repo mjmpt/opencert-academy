@@ -1,14 +1,41 @@
 ---
 id: kcn-l-fund-1
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-fund-1
 lang: zh-hans
 title: Kubernetes 对象描述期望的应用状态
 summary: Deployment 的副本数是请求的状态，而其状态信息反映了控制器的进展。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/overview/working-with-objects/
+  title: Working with Kubernetes Objects
+  checked: '2026-12-12'
+  expect:
+  - Kubernetes objects
+  - desired state
+  - spec
+- url: https://kubernetes.io/docs/concepts/overview/what-is-kubernetes/
+  title: What is Kubernetes?
+  checked: '2026-12-12'
+  expect:
+  - Kubernetes is a
+  - declarative configuration
+  - declarative configuration
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域医疗服务提供商正将预约服务从手动管理的虚拟机迁移到 Kubernetes。首次部署期间，一名操作员手动修改了正在运行的 Pod，但下一次滚动更新将其替换，修复也随之消失。平台团队需要一种可靠的方式来描述应该运行什么，并了解由哪个 Kubernetes 组件负责持续协调并保持该状态。
+:::
 
 ## 您需要了解的内容
 
@@ -116,20 +143,71 @@ kubectl get deployment appointment-api -n clinic-prod -o yaml
 | Labels | 可查询的对象属性 | `kubectl get --show-labels` |
 | Selector | 对象之间的成员关系规则 | 比较 selector 和 labels，然后检查 endpoints |
 
-## 常见问题
+```oca-lab
+{
+  "id": "kcna-fund1-appointment-state-branch",
+  "type": "branch",
+  "title": "追踪预约服务 Deployment 的状态",
+  "prompt": "区分手动修改的实例与控制器意图，然后验证滚动更新进度。",
+  "start": "template",
+  "nodes": {
+    "template": {
+      "prompt": "手动修改的 Pod 镜像在协调后恢复了。要让预期镜像配置持久生效，应修改哪条记录？",
+      "choices": [
+        {
+          "label": "通过获批的声明式变更审查并更新 Deployment 模板，然后观察滚动更新。",
+          "verdict": "best",
+          "next": "health",
+          "outcome": "将持久的工作负载规范作为变更目标",
+          "explain": "控制器根据 Deployment 模板创建 Pod。修改单个 Pod 不会更新期望状态模板，而且 Pod 被替换时该修改可能丢失。"
+        },
+        {
+          "label": "再次修改当前的每个 Pod，并依赖这些实例变更在协调后保留。",
+          "verdict": "avoid",
+          "outcome": "实例修改仍可能因替换而丢失",
+          "explain": "受管理的 Pod 可能会根据控制器规范重新创建。重复手动修改无法建立持久的期望状态。"
+        }
+      ]
+    },
+    "health": {
+      "prompt": "Deployment 请求三个副本，但只有两个处于 Ready 状态。在报告滚动更新健康之前，需要哪些证据？",
+      "choices": [
+        {
+          "label": "检查滚动更新状态、当前 ReplicaSet、所有 Pod 条件和事件，以及预期修订版本，直到三个副本都处于 Ready 状态。",
+          "verdict": "best",
+          "outcome": "根据观察到的控制器进度报告健康状态",
+          "explain": "请求的副本数属于期望状态。Pod 就绪状态和修订版本状态表明控制器是否已达到目标，以及进度受阻的位置。"
+        },
+        {
+          "label": "由于 Deployment spec 中的副本数设置为三，就报告成功。",
+          "verdict": "avoid",
+          "outcome": "把请求状态误当成观察到的健康状态",
+          "explain": "spec 记录意图，status 和 Pod 条件记录观察到的进度。两个 Ready 副本未达到请求的三个副本。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常见问题
 - **把编辑受控制器管理的 Pod 当作最终修复。** 请修改所属工作负载的模板。
 - **把 API 接受请求视为已就绪。** 请检查 conditions、滚动更新状态和事件。
 - **认为命名空间本身就能提供网络隔离或访问隔离。** 请分别配置相关策略。
 - **更改 labels 时未检查 selectors。** 滚动更新前请检查 Services 和其他使用者。
 - **混淆 annotations 和 labels。** Selectors 匹配 labels，不匹配任意 annotation 值。
+:::
 
-## 考试重点
+:::predict 预约平台的线上 Pod 曾被手动修改，但之后的一次协调又恢复了 Deployment 模板中记录的镜像。工单还显示期望副本数为三个，而只有两个 Pod 为 Ready。操作人员应把什么视为期望状态？在判断滚动更新健康前，还需要哪些证据？
+Deployment 模板中的镜像和副本数是声明的期望状态，手动修改单个线上 Pod 不是持久配置。应检查 Deployment 和 ReplicaSet 的当前状态、滚动更新进度、Pod 条件与事件，并确认第三个副本为何尚未 Ready。还要查看应用日志和 Service 的端点，确认就绪副本实际接收流量。仅看到两个 Ready Pod 或控制器接受了模板，都不足以证明发布健康。
+:::
 
+:::exam-lens 考试重点
 - 说明 spec、status、metadata 和控制器协调循环。
 - 当变更需要审查并可重复执行时，选择声明式清单。
 - 修改或删除 Pod 前，追踪其所有权关系。
 - 使用 labels 和 selectors 说明对象关系及 Service 后端。
+:::
 
 ## 总结
 

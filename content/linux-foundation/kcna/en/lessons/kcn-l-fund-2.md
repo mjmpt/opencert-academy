@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A university platform team supports teaching, research, and shared services in one Kubernetes cluster. A request to remove an unused test namespace arrives during term registration, when deleting the wrong resource could interrupt live classes. The operator needs a safe inventory method, a clear namespace boundary, and evidence that identifies ownership before taking action.
+:::
 
 ## What you need to know
 
@@ -115,21 +115,25 @@ Only after owner confirmation and review of data dependencies should a separatel
 | Label selector | Objects matching key-value labels | Narrows a resource query by metadata |
 | Field selector | Objects matching supported API fields | Filters supported fields, not arbitrary text |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Assuming the default namespace is the intended target.** Confirm context and state `-n` explicitly.
 - **Using `get all` as a complete inventory.** Query dependencies and less common object kinds too.
 - **Treating namespace boundaries as complete security isolation.** Check RBAC, network policy, and quota.
 - **Assuming a Forbidden response means the object is absent.** Check the active identity and permissions.
 - **Deleting a namespace before checking ownership and persistent data dependencies.**
 - **Capturing Secret values in command output or tickets.** Inventory names and access separately.
+:::
 
-## Exam focus
+:::predict During registration, a cleanup ticket names namespace teaching-test. The current context is research-prod, and the inventory shows a scheduled job and a persistent volume claim in teaching-test with an owner annotation. Is the namespace safe to delete based on its name or the current context?
+No. The context identifies the cluster and credentials, but it does not prove that teaching-test is unused. The scheduled job and claim are concrete dependencies, and the owner annotation requires confirmation with the responsible team. Continue with explicit, read-only namespace-scoped inspection and confirm retention and ownership through the service process. Namespace deletion removes namespaced resources, so a name that sounds temporary is not adequate evidence for cleanup.
+:::
 
+:::exam-lens Exam focus
 - Distinguish namespaced resources from cluster-scoped resources.
 - Use contexts and explicit namespace flags to target read-only queries accurately.
 - Use labels, events, and owner references to build an inventory.
 - Explain why namespace deletion needs ownership and dependency review.
+:::
 
 ## Summary
 

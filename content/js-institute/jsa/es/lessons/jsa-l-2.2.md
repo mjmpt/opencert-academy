@@ -1,14 +1,44 @@
 ---
 id: jsa-l-2.2
 exam: jsa
+exam_version: 'syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)'
+objective_ids:
+- jsa-2.2
 lang: es
-title: "Herencia con extends, super y constructores derivados"
-summary: "Extienda clases base, inicialice campos derivados en el orden correcto con super y sustituya métodos reutilizando el comportamiento del padre."
+title: Herencia con extends, super y constructores derivados
+summary: Extienda clases base, inicialice campos derivados en el orden correcto con super y sustituya métodos reutilizando el comportamiento del
+  padre.
+origin: ai-draft
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/extends
+  title: extends (MDN)
+  checked: 2026-12-09
+  expect:
+  - extends
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Constructor
+  title: Constructor (MDN)
+  checked: 2026-12-09
+  expect:
+  - constructor
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes
+  title: Classes (MDN)
+  checked: 2026-12-09
+  expect:
+  - class
+  - constructor
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una jerarquía de vehículos empieza con una base que guarda un modelo y un método start. Una subclase eléctrica añade battery y sustituye start con un mensaje más silencioso. El primer borrador fija battery antes de super y lanza error, porque this en la derivada no existe hasta que el padre devuelve. Un segundo borrador sustituye start sin llamar al padre y pierde su preparación. El ticket exige una derivada que se inicialice en orden legal y componga el comportamiento del padre.
+:::
 
 ## Lo que necesita saber
 
@@ -39,8 +69,6 @@ Una jerarquía de vehículos empieza con una base que guarda un modelo y un mét
 
 Escriba en papel la línea temporal del vehículo antes de ejecutarlo. Marque campos base, asignación del padre, retorno de super, campos derivados y asignaciones restantes como cinco pasos ordenados. Cambie un elemento cada vez, como quitar el parámetro battery para que sobreviva el campo, y prediga antes de repetir. Un segundo ejercicio llama a super.start() y sustituye la sustitución por un retorno simple, observando qué preparación desaparece. Ese contraste enseña composición deliberada frente a pérdida accidental, y la línea temporal se generaliza a jerarquías profundas.
 
-Mantenga el hábito de llevar un cuaderno breve de laboratorio: registre el fragmento, el valor predicho, el valor real y una frase que nombre la regla que explique cualquier diferencia. Ese hábito convierte una salida sorprendente en una regla con nombre, la habilidad exacta que miden las preguntas de escenario. Revise las diferencias al día siguiente con un fragmento nuevo construido solo desde la regla, para que esta se recuerde en lugar de solo reconocerse en la página.
-
 ## Cómo funciona en la práctica
 
 El constructor derivado llama primero a super, asigna después battery y sustituye al inicializador de campo, y la sustitución de start compone el resultado del padre mediante una llamada a super.
@@ -64,20 +92,28 @@ console.log(car.start(), car.battery);
 
 Start devuelve Volt ready quiet, porque el método derivado recibe la cadena del padre mediante super.start() y añade su texto. Battery devuelve 95: la asignación tras super sobrescribió el 80 del inicializador que corrió al volver super. Tocar this antes de super lanzaría error, porque la superficie derivada aún no existe. El examen dispone trampas: campo antes de super, sustitución sin reutilizar a super y predeterminados que reenvían argumentos. Trazar las fases responde cada trampa por momento, no por consignas memorizadas.
 
-## Errores comunes
+### Diagnóstico resuelto: falta el campo base después de construir una clase derivada
 
+Una instancia de `PriorityTicket` muestra su etiqueta de prioridad, pero el identificador de ticket heredado es `undefined`. El constructor derivado define `priority` y luego asigna un valor local sin llamar antes a `super(id)`. En una clase derivada, `this` no está disponible hasta que termina el constructor base, por lo que la traza correcta empieza con la llamada requerida a `super(...)`. Verifique que el identificador se pase al constructor base y que la sobrescritura llame a `super.describe()` solo después de la inicialización de la clase padre. Un nombre de método coincidente no copia por sí solo el estado base. Pruebe una instancia de la clase derivada y una instancia base simple para confirmar tanto la inicialización heredada como el comportamiento añadido por la sobrescritura.
+
+:::predict Un ticket derivado imprime `priority: urgent`, pero su `id` heredado es `undefined`; su constructor nunca llama a `super(id)`. ¿Qué se debe corregir y comprobar?
+Llame a `super(id)` antes de usar `this` en el constructor derivado para que la clase base inicialice sus campos. Después compruebe el identificador heredado y el resultado de `super.describe()` en una instancia derivada, además del comportamiento normal de una instancia base.
+:::
+
+:::warning Errores comunes
 - **Tocar this antes de super en un constructor derivado.** La derivada está en zona muerta hasta que el padre devuelve.
 - **Olvidar super en un constructor derivado explícito.** La construcción lanza error, salvo retorno válido de objeto.
 - **Sustituir sin pensar en los pasos perdidos del padre.** El reemplazo elimina en silencio la preparación base sin super.
 - **Suponer que los campos derivados corren antes de la construcción del padre.** Se instalan tras super, y pueden sobrescribir valores del padre.
 - **Confundir this con super.** This es el receptor; super alcanza el miembro del padre en ese receptor.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Ordene campos y sentencias del constructor entre base y derivadas.
 - Indique por qué this no existe antes de super en una derivada.
 - Reutilice un método del padre mediante super mientras lo sustituye en una subclase.
 - Describa el reenvío de argumentos del predeterminado en derivadas.
+:::
 
 ## Resumen
 

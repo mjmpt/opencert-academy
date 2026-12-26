@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A settings exporter writes form state to local storage as JSON text. A callback valued field disappears from the saved text without warning, a date becomes a plain string, and reloaded state contains values of unexpected types. Malformed text from an older version then reaches the parser and throws, crashing the loader. The ticket asks for a serialisation pattern that states what JSON preserves, what it drops or converts, and how parse failures are contained.
+:::
 
 ## What you need to know
 
@@ -61,8 +61,6 @@ A settings exporter writes form state to local storage as JSON text. A callback 
 
 Build a round trip table for values containing a date, a regular expression, a Map, a function, a symbol, undefined in an object, and undefined in an array. Serialise once, parse once, and record the type and value of each entry after the trip. The completed table becomes a reference for deciding whether JSON storage suits a data shape before any code is written. A second exercise feeds truncated and corrupted text to the parser and records the thrown error type, then wraps the call with validation that falls back to defaults. Observing the exception once makes containment habits concrete, because unhandled parse errors otherwise surface as loader crashes in production style scenarios.
 
-Prefer reading values through the same operations the exam will use: property access, iteration, explicit method calls on instances, and console output of typeof or Object.keys results. When a result surprises you, narrow the snippet until only one mechanism remains, such as prototype lookup, coercion, or receiver binding. Small experiments with one moving part settle these questions faster than rereading a definition.
-
 ## How it works in practice
 
 Serialisation drops the callback, converts the date to text, turns undefined inside an array to null, and parsing then revives the date through a reviver.
@@ -85,20 +83,88 @@ The restored when value is a Date again because the reviver converted its key du
 
 A practical habit ties this section together. After any `JSON.parse` call, inspect the result with a small known sample before trusting it in production code: check the type of the top level value, the type of one nested field, and the handling of a missing key. That thirty second check catches the most common failures early, namely text that was never JSON, a number that arrived as a string, and a field whose name changed between the writer and the reader. Print the shape, not the whole payload, when the data is large.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+The saved settings contain the date as text, omit the callback, and turn the undefined array entry into null. A later stored string from an older release is malformed, so `JSON.parse` throws before the loader can validate its shape. Separate these findings: `JSON.stringify` has documented conversion behavior, while parse failure needs a guarded boundary. Catch `SyntaxError` around parsing, then verify the top-level type and required fields before using the result. If validation fails, use a documented default or recovery flow rather than treating parse success as schema validity. Keep a small synthetic round-trip test for the date reviver, omitted property, array null, and malformed input.
+
+:::predict The saved callback is absent, an undefined array slot became null, and an older malformed string makes `JSON.parse` throw. What should the loader distinguish?
+Expect stringify's documented conversions, then catch parse `SyntaxError` at the storage boundary and validate the parsed shape separately. Parse success does not prove schema validity. Test the reviver, missing property, array slot, and malformed text with a small synthetic value.
+:::
+
+```oca-lab
+{
+  "id": "jsa-l-3.2-branch",
+  "type": "branch",
+  "title": "Guard a JSON storage boundary",
+  "prompt": "Distinguish malformed text from valid JSON with an invalid application shape.",
+  "trademark": "Illustrative JavaScript exercise based on the ECMAScript language specification. OpenCert Academy is independent of JavaScript standards bodies.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A stored string is `{\"name\":`, and `JSON.parse` throws before the loader reads a field. What should happen first?",
+      "choices": [
+        {
+          "label": "Use the partial text as an object because its opening looks valid.",
+          "verdict": "avoid",
+          "outcome": "A failed parse produced no trusted object.",
+          "explain": "Do not continue with malformed input."
+        },
+        {
+          "label": "Catch the parse error at the storage boundary and return the documented recovery path without trusting partial data.",
+          "verdict": "best",
+          "outcome": "Malformed text is contained before application use.",
+          "explain": "Parsing failures are separate from schema checks.",
+          "next": "second"
+        },
+        {
+          "label": "Disable the error and keep the previous object reference without checking its age.",
+          "verdict": "avoid",
+          "outcome": "A stale object may not match the stored schema or version.",
+          "explain": "Use an explicit fallback and validate it."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The string parses as `[]`, but the loader requires an object with a string `name`. What evidence closes validation?",
+      "choices": [
+        {
+          "label": "Treat every parse success as a valid settings record.",
+          "verdict": "avoid",
+          "outcome": "JSON syntax does not enforce the application's schema.",
+          "explain": "Validate top-level and required field types."
+        },
+        {
+          "label": "Add a reviver that converts every string to a Date.",
+          "verdict": "avoid",
+          "outcome": "A broad conversion changes unrelated values and does not validate shape.",
+          "explain": "Revive only documented fields."
+        },
+        {
+          "label": "Check `Array.isArray` and the required field type, then reject or recover from the valid JSON value with the wrong schema.",
+          "verdict": "best",
+          "outcome": "Parse success is separated from application-shape validation.",
+          "explain": "Test a valid object and this valid-but-wrong top-level value."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Expecting functions to survive serialisation.** Functions drop from objects and become null in arrays during stringify.
 - **Saving Dates without a revival plan.** Reloaded dates arrive as strings unless a reviver converts them back.
 - **Serialising Maps and Sets directly.** Both become empty objects, so contents are silently lost.
 - **Parsing without error containment.** Malformed text throws SyntaxError and crashes loaders that lack a fallback.
 - **Stringifying circular graphs.** Circular references throw TypeError because JSON text cannot encode back links.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - List values dropped, converted, or rejected by JSON.stringify in each container position.
 - Use replacer and reviver functions to filter fields and restore rich types.
 - Handle SyntaxError from malformed text with a safe fallback path.
 - Explain why Maps, Sets, and circular graphs need custom encoding for JSON storage.
+:::
 
 ## Summary
 

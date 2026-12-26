@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media processing team runs workers that need scratch space for temporary transcoding files and a separate directory for job metadata that must survive a worker replacement. During a cluster upgrade, one worker starts but its durable mount is absent. The operator must distinguish a Pod volume lifecycle issue from a CSI provisioning or node mount problem before the team retries jobs.
+:::
 
 ## What you need to know
 
@@ -119,22 +119,26 @@ For a StatefulSet, use `volumeClaimTemplates` when each replica needs its own cl
 | PVC in a Pod | Independent claim lifecycle | Durable application data | Reclaim policy, backup, and restore |
 | StatefulSet claim template | Per-replica stable claim | Stateful replicas with separate data | Application replication and retained claims |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Putting durable records in `emptyDir`.** It follows the Pod on a node and is cleared when that Pod leaves the node. Use a persistent claim for data that must outlast the Pod.
 - **Assuming a CSI driver makes every feature available.** Confirm the installed version supports the needed provisioning, topology, expansion, or snapshot behavior.
 - **Treating a generic ephemeral claim as equivalent to `emptyDir`.** It has a claim and provisioner path, so inspect its PVC and backend behavior.
 - **Using one shared volume for independent replicas.** Confirm access capability and application consistency requirements; per-replica claims may be the correct design.
 - **Deleting storage objects before collecting events.** Preserve status and logs first, then follow the documented recovery procedure.
 - **Calling a snapshot a tested backup.** Restore it and check application integrity using the actual recovery process.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match volume types to the data lifetime required by a workload.
 - Recognize the distinct lifecycle of `emptyDir`, generic ephemeral claims, and persistent claims.
 - Understand how CSI drivers connect Kubernetes storage objects to provisioners and nodes.
 - Diagnose failures in order: claim, scheduling, attach or mount, then application permissions.
 - Identify the role of StatefulSet claim templates without assuming they provide application replication.
+:::
+
+:::predict After a node replacement, a worker mounts its `emptyDir` scratch path but cannot see the previous run’s temporary files. Its separate PVC is Bound and mounted, and the job metadata is present there. Which explanation best fits the observed difference in data availability?
+`emptyDir` contents are tied to the Pod on its node and do not survive Pod removal or replacement on another node. The Bound PVC is a separate persistent claim and its metadata remains available. A CSI outage is less consistent with a successfully mounted claim.
+:::
 
 ## Summary
 

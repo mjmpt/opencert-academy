@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A chart function historically takes six positional parameters for width, height, title, theme, locale, and animation flags. Callers routinely swap theme and locale, producing wrong output without errors. A refactor accepts one options object and destructures it inside the function with defaults for optional fields. A second call site uses array destructuring with skipped positions and a rest tail. The ticket requires destructuring patterns, renaming, defaults, and options object design that prevents positional swaps.
+:::
 
 ## What you need to know
 
@@ -62,8 +62,6 @@ A chart function historically takes six positional parameters for width, height,
 
 Refactor a six parameter positional function in a lab exercise by converting the signature to a destructured options object and updating two call sites that intentionally swapped arguments. The converted calls now produce correct output because field names travel with values. Next, destructure the same options object with a missing field, an explicit undefined field, and a null field, recording which defaults trigger. Undefined triggers defaults in destructuring just as in parameters, while null does not and instead binds null. That trio of calls is a compact reference for options handling. A final pass uses object rest to exclude a known field while forwarding remaining settings, showing how extraction and forwarding compose in one pattern.
 
-Test from the caller perspective rather than from the definition perspective. A function may look correct where it is declared yet fail when a caller extracts it, passes it as a callback, or invokes it with a different receiver. Run the same code through a second call path whenever a lesson involves context, inheritance, or asynchronous completion, because those topics are defined by how invocation happens rather than by how text is written.
-
 ## How it works in practice
 
 The options parameter destructures with defaults and renaming, while the array pattern skips a position and collects the tail with rest.
@@ -81,20 +79,28 @@ The chart call omits width so the default 640 applies, renames theme to the loca
 
 In review, ask one question about the options object: what happens when the caller omits it entirely, and what happens when it contains a name the function does not know? A default of an empty object answers the first case, and an explicit list of supported names answers the second. Destructuring with defaults then gives every option a predictable value. That small discipline turns a flexible parameter into a documented interface, and it makes misuse visible in testing instead of silent in production behaviour.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+A chart call omits the entire options argument and throws before width or title defaults run. Destructuring defaults on object properties do not protect a missing object parameter. Compare the function signature with the call shape; provide a default empty object for the parameter, then retain field defaults inside the pattern. Also check the supported option names, because unknown object properties are ignored unless the function validates them. Test omitted object, empty object, explicit undefined fields, and a misspelled field to make the contract observable.
+
+:::predict Calling `chart()` throws before property defaults apply, while `chart({})` works. What signature and tests should be reviewed?
+Give the whole options parameter a default empty object, then keep per-property defaults. Test no argument, empty object, explicit undefined, and an unknown or misspelled field; property defaults do not protect a missing object parameter.
+:::
+
+:::warning Common pitfalls
 - **Swapping same typed positional arguments.** Options objects remove the ambiguity by naming fields at call sites.
 - **Expecting destructuring defaults to trigger on null.** Defaults apply to undefined extractions only, so null binds as null.
 - **Skipping positions without counting.** Empty slots in array patterns still advance the position counter.
 - **Destructuring nested paths through absent objects.** Intermediate undefined values throw unless defaults or guards are supplied.
 - **Renaming without tracking source names.** The left side of a colon is the property key, while the right side is only the local variable name.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Extract named fields with renaming and defaults in object patterns.
 - Predict array pattern results with skipped slots, defaults, and rest tails.
 - Replace many positional parameters with a destructured options object.
 - Collect remaining properties with object rest after named extraction.
+:::
 
 ## Summary
 

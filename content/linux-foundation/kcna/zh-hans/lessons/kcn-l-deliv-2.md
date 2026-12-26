@@ -1,14 +1,41 @@
 ---
 id: kcn-l-deliv-2
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-deliv-2
 lang: zh-hans
 title: 诊断 Kubernetes Pod 和容器故障
 summary: 利用 Pod 状态、事件、日志和探针，区分调度、镜像、启动和运行时故障。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/
+  title: Debugging Pods
+  expect:
+  - kubectl describe pods
+  - kubectl logs
+  - pending
+  checked: 2026-12-12
+- url: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/
+  title: Pod lifecycle
+  expect:
+  - restart policy
+  - container states
+  - phase
+  checked: 2026-12-12
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域零售商报告，在例行更新镜像后，其订单 API 间歇性出现错误。Deployment 仍显示所需的副本数，但一个 Pod 已多次重启，另一个 Pod 尚未 Ready。值班工程师需要在选择纠正措施前，区分调度、镜像、进程和健康检查故障。
+:::
 
 ## 需要了解的内容
 
@@ -82,21 +109,72 @@ kubectl logs order-api-7c9f6b8d7f-k2m4p -n shop -c wait-for-schema
 
 确定可能原因后，通过小范围、受控的观察验证预期行为。例如，就绪探针失败时，将 Pod 模板中配置的路径和端口与应用监听器及其响应进行比较。不要将手动修改实时 Pod 作为永久修复。应修改版本控制中的工作负载定义或获准的部署输入，然后观察协调后的结果。这样可以让修复可重现，并防止下一次发布恢复有问题的设置。
 
-## 常见误区
+```oca-lab
+{
+  "id": "kcna-deliv2-retail-pod-triage-branch",
+  "type": "branch",
+  "title": "区分镜像拉取故障与运行时故障",
+  "prompt": "根据每个 Pod 自身的状态和事件证据，选择下一步诊断操作。",
+  "start": "pull",
+  "nodes": {
+    "pull": {
+      "prompt": "一个订单 API Pod 处于 ImagePullBackOff 状态，最新事件显示无法拉取镜像标签。操作人员应先检查什么？",
+      "choices": [
+        {
+          "label": "核对准确的镜像名称和标签、镜像仓库访问权限以及 Pod 事件，然后再更改工作负载。",
+          "next": "runtime",
+          "verdict": "best",
+          "outcome": "从故障边界着手调查镜像拉取失败",
+          "explain": "事件直接报告了镜像拉取问题。先根据镜像引用和访问证据进行确认，再处理无关设置。"
+        },
+        {
+          "label": "由于 API 间歇性报错，增加 Deployment 的副本数。",
+          "verdict": "avoid",
+          "outcome": "增加副本无法修复不可用的镜像",
+          "explain": "使用同一个无法访问的镜像创建新副本，可能会遇到相同故障。应先处理明确的拉取证据。"
+        }
+      ]
+    },
+    "runtime": {
+      "prompt": "另一个 Pod 已重启三次。哪些证据可以区分进程故障、探针问题或资源问题？",
+      "choices": [
+        {
+          "label": "检查 describe 输出、当前和上一次容器日志、终止详情、探针配置以及相关资源事件。",
+          "verdict": "best",
+          "outcome": "根据该 Pod 自身的生命周期证据调查重启",
+          "explain": "重启次数表明问题重复发生，但不能说明原因。事件、上一次日志、终止状态、探针和资源证据有助于区分可能原因。"
+        },
+        {
+          "label": "认定两个症状都由镜像仓库导致，不检查重启容器就替换镜像标签。",
+          "verdict": "avoid",
+          "outcome": "把一个独立症状归因于未经证实的原因",
+          "explain": "重启的原因可能与镜像拉取失败不同。选择变更前，应收集该容器自身的证据。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常见误区
 - 把 `Running` 等同于 Ready。在声明服务健康之前，先检查就绪条件和端点成员状态。
 - 重启后只读取当前日志。如果失败的进程已经终止，请使用 `--previous`。
 - 认为重启状态能说明原因。应结合终止状态、事件和日志进行判断。
 - 未收集证据就重启或删除 Pod。控制器可能会重新创建同一故障，并掩盖有用细节。
 - 使用存活探针检查共享依赖。依赖服务短暂中断可能会导致所有副本不必要地重启。
 - 运行命令时省略命名空间或容器名称。确认操作范围，并明确选择目标容器。
+:::
 
-## 考试重点
+:::predict 零售商的订单 API 有一个 Pod 处于 ImagePullBackOff，另一个 Pod 已重启三次。Deployment 报告期望副本数为两个，第一个 Pod 的最新事件指出无法获取镜像标签。值班工程师应首先调查什么？副本数能否证明服务健康？
+先检查处于 ImagePullBackOff 的 Pod 的镜像引用和拉取证据，再单独检查另一个 Pod 上一个容器的日志及终止详情。期望副本数表示控制器的目标，不代表副本已经就绪或正在处理请求。两个症状可能有不同原因：镜像引用无法访问或拼写错误可以解释拉取失败，而进程退出、探针行为或资源压力可能解释反复重启。应分别记录每个 Pod 的发现，不要把 Deployment 摘要当成根因。
+:::
 
+:::exam-lens 考试重点
 - 区分 Pod 阶段、容器状态和就绪状态。
 - 根据观察到的故障选择 `describe`、当前日志或上一个容器的日志。
 - 将调度、镜像、卷和探针事件识别为不同的故障类别。
 - 根据控制的结果，匹配就绪、存活和启动探针。
+:::
 
 ## 总结
 

@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A release engineer receives a YAML bundle for a new campus scheduling service. A previous release used manual edits and left the live objects different from the repository. This change window needs an inspectable plan, an API-aware apply, and post-change checks that prove the objects and their controllers reached the intended state.
+:::
 
 ## What you need to know
 
@@ -108,21 +108,25 @@ The file should remain the durable source of intended configuration. If an emerg
 | Roll back Deployment | Selects an earlier stored revision | Rollout status plus application checks |
 | Dry run | Validates request without persisting, when supported | Review response; still verify after apply |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Assuming apply means the application is serving traffic.** Verify rollout and endpoint state.
 - **Using restart to change an image.** Update the Pod template field that is actually wrong.
 - **Patching live state without updating the source of truth.** Reconcile the approved manifest.
 - **Treating dry run as proof of capacity, image access, or runtime health.**
 - **Applying repeated speculative changes before reading the first failure condition.**
 - **Putting credentials into manifests or command history.** Use the approved secret handling process.
+:::
 
-## Exam focus
+:::predict During a checkout change, the manifest diff shows only a container image tag change, but the live Deployment has two replicas and the change ticket names a third. What evidence should the operator compare before applying the manifest, and why is the ticket count alone insufficient?
+Compare the live Deployment and its Pod template with the proposed manifest, then confirm the intended replica count with the workload owner. The ticket is evidence of intent, while the live object and reviewed diff show current state and the actual proposed change. Apply only after resolving the count discrepancy, then verify rollout status and ready replicas.
+:::
 
+:::exam-lens Exam focus
 - Describe the manifest and API server roles in resource management.
 - Use diff and read-only inventory before applying a change.
 - Choose between scale, template update, restart, and rollback based on intended change.
 - Verify controller progress and the application path after the API accepts a request.
+:::
 
 ## Summary
 

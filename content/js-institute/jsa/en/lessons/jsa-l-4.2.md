@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A counter factory must return functions that share one hidden count per created counter but never expose the count directly. A loop based version creates handlers that all report the final loop value instead of the value at creation time. An isolated initialisation block is also needed so temporary variables do not leak into surrounding script scope. The ticket asks for closure capture rules, per iteration binding with let, and the IIFE pattern for scoped setup code.
+:::
 
 ## What you need to know
 
@@ -60,7 +60,7 @@ A counter factory must return functions that share one hidden count per created 
 
 Probe capture liveness by creating a closure over a let variable, changing the variable after creation, and calling the closure to observe the new value. That small experiment separates reference capture from value copying in one output line. Next, build three loop handlers with var and again with let, printing their results side by side to visualise shared versus per iteration bindings. Finish by wrapping a setup block in an IIFE and confirming that its temporary variables are unreachable outside while its side effects on outer objects persist. Those three observations cover the closure topics scenario questions rotate through: lifetime, sharing, and scope isolation for setup code.
 
-Keep a short lab notebook habit for this course: record the snippet, the predicted value, the actual value, and one sentence naming the rule that explains any mismatch. That habit converts surprise output into a named rule, which is exactly the skill scenario questions measure. Revisit mismatches the next day with a fresh snippet built from the rule alone, so the rule is recalled rather than merely recognized on the page.
+A closure retains access to its lexical environment, so `makeCounter(10)` keeps its own `count` after the factory returns. The returned object exposes two operations, not the variable itself. A separate factory call creates another environment. In the handler loop, callbacks run after iteration has finished, so `let` must create a distinct binding for each iteration. Test the returned values after the loop, not inside it, to reproduce the delayed-callback behavior.
 
 ## How it works in practice
 
@@ -86,20 +86,88 @@ console.log(handlers.map((h) => h()));
 
 Incrementing the first counter twice through its returned functions moves its private count from 10 to 12, while the second counter remains at zero because factory calls create separate environments. The handlers array returns 0, 1, and 2 because let creates a fresh binding per iteration, so each arrow closure captures its own value. Replacing let with var would collapse all three results to 3 through one shared binding. Exam questions present exactly those loop and factory arrangements and ask for printed sequences, and the binding analysis decides the answer before any function runs. Naming how many bindings exist is the core solving step.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+A scheduled callback created inside a `var` loop reports 3 every time, although the operator expected 0, 1, and 2. Compare the binding declaration with the captured value. One `var` binding is shared across iterations and has the final value when the callbacks run; `let` creates a per-iteration binding. If a counter's hidden value also appears wrong, inspect whether each factory call creates its own lexical environment or closes over shared outer state. Keep the count private behind returned methods and test two independently created counters.
+
+:::predict Three callbacks created in a `var` loop all report 3, but the intended results are 0, 1, and 2. What should be checked?
+Check whether callbacks capture one shared `var` binding or a fresh `let` binding per iteration. Use per-iteration bindings for these handlers. Separately verify each counter factory call creates an independent closed-over count.
+:::
+
+```oca-lab
+{
+  "id": "jsa-l-4.2-branch",
+  "type": "branch",
+  "title": "Diagnose loop closure capture",
+  "prompt": "Use callback outputs to locate shared versus per-iteration bindings.",
+  "trademark": "Illustrative JavaScript exercise based on the ECMAScript language specification. OpenCert Academy is independent of JavaScript standards bodies.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Handlers created in a `var` loop over 0, 1, and 2 all return 3 when called later. What binding evidence explains this?",
+      "choices": [
+        {
+          "label": "Each closure snapshots the current value automatically.",
+          "verdict": "avoid",
+          "outcome": "Closures retain bindings, not an automatic copy of each value.",
+          "explain": "Inspect the declaration and binding lifetime."
+        },
+        {
+          "label": "The array map changes every handler result to the last number.",
+          "verdict": "avoid",
+          "outcome": "Map invokes each handler but does not rewrite returned values.",
+          "explain": "Check what the closure reads."
+        },
+        {
+          "label": "All closures reference one shared `var` binding whose final value is 3.",
+          "verdict": "best",
+          "outcome": "The observed outputs match a single binding updated by the loop.",
+          "explain": "A `let` loop creates a distinct binding per iteration.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The callbacks should report 0, 1, and 2. What change should be tested?",
+      "choices": [
+        {
+          "label": "Use `let` for the loop index and verify the later calls return 0, 1, and 2.",
+          "verdict": "best",
+          "outcome": "Per-iteration bindings preserve each intended value.",
+          "explain": "Also test two factory counters to confirm their closed state is independent."
+        },
+        {
+          "label": "Keep `var` and call each handler inside the loop only.",
+          "verdict": "avoid",
+          "outcome": "That avoids the delayed use case rather than fixing its capture contract.",
+          "explain": "Use per-iteration bindings for stored handlers."
+        },
+        {
+          "label": "Store the final value 3 in a global variable for every handler.",
+          "verdict": "avoid",
+          "outcome": "That retains the same shared-state defect.",
+          "explain": "Give each closure its own binding."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Capturing a var loop variable in handlers.** One shared binding makes every handler read the final loop value.
 - **Expecting closures to snapshot values.** Captured bindings stay live, so later writes are visible on subsequent calls.
 - **Sharing one factory environment accidentally.** Functions returned together share state by design and must be grouped deliberately.
 - **Declaring setup variables at script top level without isolation.** An IIFE or block scope prevents temporary names from leaking outward.
 - **Assuming returned functions expose captured variables.** Privacy holds until code deliberately returns accessors over the captured bindings.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Predict closure results for factories with independent captured environments.
 - Distinguish var and let capture in loops that create handlers.
 - State that closures capture live bindings resolved lexically.
 - Explain IIFE scoping for isolated initialisation code.
+:::
 
 ## Summary
 

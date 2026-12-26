@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A research namespace can no longer create Pods after several teams added test workloads. The cluster still has nodes, so the first response should determine whether the namespace quota, individual resource requests, or node placement is the actual constraint. The administrator also needs to keep the fix within the approved namespace boundary.
+:::
 
 ## What you need to know
 
@@ -112,21 +112,72 @@ Interpret the earliest failure. An API rejection naming a quota resource means t
 | Pod running but not Ready | Application health and readiness | Probe path, container state, logs |
 | Ready Pod absent from endpoints | Service selection or endpoint conditions | Labels, selector, readiness, EndpointSlice |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Raising quota when the scheduler has no suitable node.** Diagnose admission and scheduling separately.
 - **Treating LimitRange as aggregate capacity.** It sets defaults and bounds for objects.
 - **Ignoring object-count quota because CPU remains available.** Check the quota resource named in the error.
 - **Making namespace-wide quota changes without identifying affected owners.**
 - **Using readiness and liveness probes as synonyms.** One controls traffic eligibility; the other can restart containers.
 - **Setting resource values from a quiet period without checking representative demand and cluster headroom.**
+:::
 
-## Exam focus
+:::predict A namespace team reports that a new Pod is rejected even though its YAML is valid. The namespace already has a ResourceQuota, and the request adds one more Pod plus CPU and memory requests. Which evidence distinguishes quota rejection from malformed resource syntax?
+Read the API response and namespace events, then inspect the ResourceQuota usage and hard limits with kubectl describe quota. A quota admission error naming exhausted Pods or requested resources explains rejection after parsing. If the API instead reports a schema or quantity error, correct the manifest. Do not remove the quota to make the request pass.
+:::
 
+```oca-lab
+{
+  "id": "kcna-fund-2c-quota-review",
+  "type": "branch",
+  "title": "Resolve a namespace quota rejection",
+  "prompt": "A deployment request is rejected after admission reports exhausted quota. Gather the exact limit evidence, then choose a bounded remediation.",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "The namespace event names requests.cpu as over quota. The quota shows hard 4, used 4. A draft asks to delete the ResourceQuota. What is the next action?",
+      "choices": [
+        {
+          "label": "Delete the quota and retry the deployment.",
+          "verdict": "avoid",
+          "outcome": "Admission control is removed without review",
+          "explain": "Deleting the quota bypasses the namespace guardrail and does not establish that the request is appropriate."
+        },
+        {
+          "label": "Review the workload requests and quota usage with the namespace owner, then submit a right-sized request or approved quota change.",
+          "next": "review",
+          "verdict": "best",
+          "outcome": "The limit and usage identify the constrained resource",
+          "explain": "The event and quota status provide concrete evidence. A measured request change or authorized quota adjustment preserves the control and addresses the named resource."
+        }
+      ]
+    },
+    "review": {
+      "prompt": "The owner confirms one obsolete workload can be scaled down during the change window. What should be verified after the adjustment?",
+      "choices": [
+        {
+          "label": "Confirm quota usage and the new Pod request, then observe admission and readiness before closing the change.",
+          "verdict": "best",
+          "outcome": "The capacity change is checked at admission and runtime",
+          "explain": "Quota availability permits admission, while readiness confirms the workload actually starts. Record both results in the change ticket."
+        },
+        {
+          "label": "Assume the request is fixed because the YAML applied successfully.",
+          "verdict": "avoid",
+          "outcome": "API acceptance is mistaken for service health",
+          "explain": "Successful admission does not prove scheduling or application readiness."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::exam-lens Exam focus
 - Explain the difference between ResourceQuota and LimitRange.
 - Distinguish admission rejection from Pending scheduling and runtime failure.
 - Use events, quota status, Pod conditions, and node information to locate the boundary.
 - Relate readiness and liveness probe outcomes to traffic and restarts.
+:::
 
 ## Summary
 

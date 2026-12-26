@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A notification module sends through email, sms, and push objects that share a send method name with different implementations. The caller loop invokes send without caring which subclass it holds, and that polymorphism is the design goal. A validation check then uses a name string comparison and fails for subclasses, while a direct reference comparison breaks after a prototype change in a test double. The ticket asks for a hierarchy where behaviour dispatches by override, type checks use instanceof correctly, and prototype identity limits are understood.
+:::
 
 ## What you need to know
 
@@ -61,8 +61,6 @@ A notification module sends through email, sms, and push objects that share a se
 
 Build a three level chain on paper with instance, subclass prototype, and parent prototype boxes, and mark where send and constructor live in each box. Simulate a send call by searching from the instance box rightward until the first send is found, and simulate instanceof Sender by searching for the exact prototype object owned by Sender. That drawing explains why both subclass checks pass while dispatch still reaches the subclass override first. Then replace the subclass prototype object in a scratch example and observe that old instances keep the former chain, so their instanceof result changes while their already linked methods continue to work. The drawing habit converts identity questions into visible searches.
 
-Prefer reading values through the same operations the exam will use: property access, iteration, explicit method calls on instances, and console output of typeof or Object.keys results. When a result surprises you, narrow the snippet until only one mechanism remains, such as prototype lookup, coercion, or receiver binding. Small experiments with one moving part settle these questions faster than rereading a definition.
-
 ## How it works in practice
 
 Both channel objects receive the same send call in one loop expression, and the checks confirm parent chain membership and constructor reachability.
@@ -86,20 +84,57 @@ The mapped results are email send and sms send, proving that each receiver dispa
 
 A quick self check helps before you move on. Write the parent and the child on paper, name the method each one owns, and predict the result of a polymorphic call before you run it. Then confirm with a tiny script and with an `instanceof` test. If the prediction and the output disagree, the cause is almost always a shared prototype, a redefined method, or a value checked against the wrong constructor. Naming those three suspects first saves more time than rereading the whole chain.
 
-## Common pitfalls
+### Worked diagnostic: an override runs while the prototype chain remains intact
 
+A `PriorityTicket` overrides `describe()` and prefixes the result of `super.describe()`. A caller confirms that the returned text contains the priority marker and that `ticket instanceof Ticket` is `true`. These observations show two separate mechanisms: method dispatch selects the derived override, while `instanceof` checks whether the constructor's prototype appears in the object's prototype chain. `super.describe()` invokes the parent implementation in the derived method's lexical class context; it does not change the ticket's identity. If `instanceof` unexpectedly becomes false, inspect object construction and any explicit prototype changes, not just the method body. Avoid changing `__proto__` to force a desired result; construct the object through the intended class hierarchy and verify both behavior and identity.
+
+:::predict `ticket.describe()` returns `"priority: ticket 42"` and `ticket instanceof Ticket` is true. What do these results establish, and what should be inspected if the type check later fails?
+The override ran and composed the parent method through `super`, while the `Ticket` prototype remains in the instance's chain. If the check later fails, inspect how the object was created and whether its prototype chain was explicitly changed. Method output alone does not establish `instanceof` identity.
+:::
+
+```oca-lab
+{
+  "id": "jsa-l-2-2b-trace-override-and-identity",
+  "type": "branch",
+  "title": "Trace the override and instance identity",
+  "prompt": "Use the returned value and prototype relationship as separate evidence.",
+  "trademark": "Illustrative JavaScript exercise based on the ECMAScript language.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Given a `Ticket` base class and a `PriorityTicket` subclass whose override prefixes the result of `super.describe()`, what do the call and the type check return?",
+      "choices": [
+        {"label": "the text priority: ticket 42 and the boolean true.", "verdict": "best", "outcome": "The override composes the parent result and the base prototype remains in the chain.", "explain": "Method dispatch and instanceof answer different questions.", "next": "second"},
+        {"label": "the text ticket 42 and false because an override removes the parent method.", "verdict": "avoid", "outcome": "The override replaces dispatch for this call but does not erase the prototype relationship.", "explain": "The explicit `super.describe()` call invokes the parent implementation."},
+        {"label": "the text priority: ticket 42 and false because super creates a separate base object.", "verdict": "avoid", "outcome": "`super` calls parent behavior during the same object's method execution.", "explain": "Check the constructed object's prototype chain."}
+      ]
+    },
+    "second": {
+      "prompt": "A test changes the prototype of `t` to an unrelated object, then `t instanceof Ticket` becomes false. What is the smallest useful follow-up?",
+      "choices": [
+        {"label": "Keep changing the prototype until `instanceof` returns true.", "verdict": "avoid", "outcome": "Manual prototype changes can detach methods and invalidate expected class behavior.", "explain": "Build the value through the intended hierarchy."},
+        {"label": "Recreate `t` with `new PriorityTicket()` and verify both `describe()` and `instanceof`.", "verdict": "best", "outcome": "Construction restores the class-defined prototype chain and checks behavior separately.", "explain": "Do not infer identity only from the string returned by an override."},
+        {"label": "Change the return string to include the word `Ticket`.", "verdict": "avoid", "outcome": "Text output does not change object identity or prototype links.", "explain": "`instanceof` inspects the object's prototype chain."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating instanceof as an exact class test.** It reports chain membership, so subclass instances pass parent checks.
 - **Comparing type name strings for validation.** Subclass names differ from parent names even when the contract is satisfied.
 - **Replacing a prototype object and expecting old instances to update.** Existing instances keep the former chain link.
 - **Reading constructor as a guaranteed type tag.** Hand built prototypes can carry misleading constructor properties.
 - **Ignoring realm differences for built in checks.** Different realm constructors break identity based instanceof tests.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Predict polymorphic dispatch when a caller loop invokes one method name on mixed subclass instances.
 - State instanceof results for subclass instances checked against parent and own classes.
 - Explain how replacing a constructor prototype object affects existing instances.
 - Trace instance.constructor through inherited prototype properties.
+:::
 
 ## Summary
 

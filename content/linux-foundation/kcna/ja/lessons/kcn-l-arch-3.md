@@ -1,14 +1,41 @@
 ---
 id: kcn-l-arch-3
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-arch-3
 lang: ja
 title: Kubernetesコミュニティと貢献への参加経路
 summary: 適切なコミュニティチャネルを見つけ、有用な根拠を提示し、上流プロジェクトとの協力と組織内の運用責任を区別します。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/community/
+  title: Kubernetes Community
+  expect:
+  - Join the Kubernetes community
+  - Develop and Contribute
+  - Contribution Guidelines
+  checked: '2026-12-12'
+- url: https://kubernetes.io/community/code-of-conduct/
+  title: Kubernetes Code of Conduct
+  expect:
+  - Kubernetes Code of Conduct
+  - respect all people who participate or contribute
+  - open and welcoming community
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の病院グループはKubernetesディストリビューションを運用し、複数の上流プロジェクトに依存しています。アップグレード中、チームは依存しているコントローラーに影響する動作変更を見つけました。プラットフォーム責任者は、適切なコミュニティチャネルを特定し、再現可能な報告を行い、組織として修正に貢献するか、問題を回避するかを判断する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -66,22 +93,27 @@ Cloud Native Computing Foundation（CNCF）は、プロジェクトをホスト�
 
 このプロセスでは、2種類の記録が保たれます。公開プロジェクト課題には、一般的な不具合と提案された修正を記録します。組織のインシデント記録には、ローカルへの影響、判断、承認、復旧を記録します。公開の協力は組織内の変更管理の代わりにはならず、組織内のインシデント管理だけでは、メンテナーが不具合を再現するための根拠を提供できません。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - 「コントローラーが壊れている」のような曖昧な報告を投稿する。バージョン、最小限の再現手順、実際の動作と期待される動作を含めてください。
 - 脆弱性の課題を公開する。まず対応担当者に詳細が非公開で届くよう、プロジェクトのセキュリティポリシーに従ってください。
 - SIGやワーキンググループを、必ず対応してくれるサポート窓口として扱う。組織が対応の約束を必要とする場合は、契約のある提供者を利用してください。
 - CNCFのプロジェクトが共通のガバナンスモデルを採用していると思い込む。各プロジェクトの最新ドキュメントを確認してください。
 - 確認せずに本番ログを送る。認証情報、トークン、個人データ、無関係な顧客情報を削除してください。
 - 稼働中の障害に対する緩和策を取らず、上流のパッチを待つ。公開修正を追跡しながら、承認済みのローカル回避策を使ってください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 作業の種類に応じて、障害、質問、セキュリティ報告、プロジェクト横断の設計に適したコミュニティチャネルを特定する。
 - SIGとワーキンググループがKubernetesコミュニティの作業をどのように調整するか説明する。
 - 貢献にはコードだけでなく、テスト、ドキュメント、トリアージ、レビューも含まれると認識する。
 - オープンソースの協力と、ベンダーが契約に基づいて提供するサポートを区別する。
 - 上流プロジェクトのガバナンスと、運用担当者が負うローカルの本番環境責任を区別する。
+:::
+
+:::predict Kubernetes documentationの修正を提案するcontributorがいます。ページに記載されたcommandの現在のoutputが例と異なり、再現は顧客情報を含まない使い捨てのlocal clusterだけで行われています。どの貢献チャネルを使い、どの証拠を用意すべきですか？
+
+該当するdocumentation領域のKubernetes公式contribution手順を使い、ページの場所、正確なcommand、関連するoutput、簡潔な修正案を含めます。非公開の環境情報は報告に含めません。
+:::
 
 ## まとめ
 

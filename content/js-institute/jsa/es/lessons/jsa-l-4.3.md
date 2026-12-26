@@ -1,14 +1,43 @@
 ---
 id: jsa-l-4.3
 exam: jsa
+exam_version: 'syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)'
+objective_ids:
+- jsa-4.3
 lang: es
-title: "Iteradores y el protocolo iterable"
-summary: "Implemente el protocolo de iterador con resultados next, consuma iterables con for of y personalice la iteración mediante Symbol.iterator."
+title: Iteradores y el protocolo iterable
+summary: Implemente el protocolo de iterador con resultados next, consuma iterables con for of y personalice la iteración mediante Symbol.iterator.
+origin: ai-draft
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols
+  title: Iteration protocols (MDN)
+  checked: 2026-12-09
+  expect:
+  - iteration protocols
+  - iterable
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol/iterator
+  title: Symbol.iterator (MDN)
+  checked: 2026-12-09
+  expect:
+  - Symbol.iterator
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array
+  title: Array (MDN)
+  checked: 2026-12-09
+  expect:
+  - Array
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una fuente de datos paginada debe producir registros uno a uno sin cargar todas las páginas en memoria. Un objeto iterador hecho a mano devuelve pares value y done, y un bucle for of lo consume mediante el protocolo iterable. Un objeto de rango necesita después su propia iteración desde un valor inicial hasta un valor final exclusive. El ticket pide mecánica del protocolo, conducción manual con next y un iterable personalizado construido alrededor de Symbol.iterator.
+:::
 
 ## Lo que necesita saber
 
@@ -39,8 +68,6 @@ Una fuente de datos paginada debe producir registros uno a uno sin cargar todas 
 
 Conduzca manualmente el iterador de rango en un script de laboratorio llamando a next cinco veces e imprimiendo cada objeto resultado. La secuencia muestra valores con done en false seguidos de un resultado final cuyo done es true y cuyo value está ausente. Esa observación fija el error común de creer que done llega junto con el último valor. Después itere el rango dos veces en el mismo script para confirmar que cada recorrido reinicia, porque Symbol.iterator fabrica un iterador nuevo con estado fresco. Por último, salga de un bucle for of tras dos valores y añada al iterador un método return que registre la limpieza. Observar la llamada de limpieza demuestra el manejo de salida temprana que incluyen las preguntas de escenario al preguntar por generadores e iterables personalizados detenidos a mitad de secuencia.
 
-Trabaje en orden fijo en cada ejercicio: escriba primero el ejemplo ejecutable más pequeño, prediga la salida antes de ejecutarlo y cambie un detalle cada vez. Las respuestas de JavaScript suelen depender de una sola distinción, como propiedad propia frente a heredada o llamada a método frente a referencia extraída. Aislarla en un script mínimo evita que un ejemplo grande oculte la regla exacta que examina el examen, y le da una comprobación repetible tras cada edición.
-
 ## Cómo funciona en la práctica
 
 El objeto de rango devuelve un iterador nuevo por recorrido, el bucle for of imprime cada valor hasta done, y spread recoge la misma secuencia en un arreglo.
@@ -69,20 +96,28 @@ El bucle imprime 2, 3 y 4, porque el iterador incrementa su valor current cerrad
 
 Antes de entregar código con iteradores, pruebe por separado las tres formas de entrada: un iterable incorporado como un arreglo o una cadena, un objeto personalizado con método iterador y un iterador ya agotado. Cada forma puede fallar de modo distinto, y un bucle que funciona con la primera puede no hacer nada en silencio con la tercera. Registrar el conteo de pasos en una prueba hace visible la diferencia e impide que un resultado vacío pase por una lista vacía con éxito.
 
-## Errores comunes
+### Seguimiento diagnóstico
 
+El rango imprime 2, 3 y 4, pero un segundo bucle `for...of` no produce valores porque se guardó un iterador ya agotado. Compare el objeto iterable con el iterador que devuelve su método `Symbol.iterator`. El rango puede crear un iterador nuevo en cada recorrido, pero el estado de `next()` avanza y no se reinicia automáticamente. Compruebe el resultado final `{ done: true }` y si quien llama conservó el iterable o solo el iterador consumido. Pruebe dos recorridos del rango y una secuencia manual de `next()` que termine con `done: true`.
+
+:::predict Un segundo `for...of` sobre el iterador guardado no produce valores, pero spread vuelve a recorrer el rango. ¿Qué distinción lo explica?
+El rango es iterable y puede devolver un iterador nuevo; el iterador guardado ya avanzó hasta `done: true`. Conserve el iterable para repetir el recorrido y pruebe tanto recorridos nuevos como el resultado terminal de `next()`.
+:::
+
+:::warning Errores comunes
 - **Devolver un solo iterador compartido desde Symbol.iterator.** Los recorridos repetidos continuarían desde el estado agotado en lugar de reiniciar.
 - **Señalar la finalización solo mediante el valor.** Quienes consumen dependen de la marca done, porque undefined puede ser un valor producido legítimo.
 - **Suponer que las cadenas iteran por puntos de código sin comprobar.** La iteración de cadenas sigue puntos de código mediante el protocolo, a diferencia de la indexación por longitud.
 - **Olvidar la limpieza al salir pronto del bucle.** Los iteradores pueden definir return para liberarse cuando los bucles se rompen antes del agotamiento.
 - **Confundir iterable con iterador.** Los iterables fabrican iteradores, mientras que los iteradores producen paso a paso mediante next.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Trace objetos resultado de next en una secuencia manual de iteración hasta completarla.
 - Implemente Symbol.iterator devolviendo un iterador nuevo por recorrido.
 - Prediga resultados de for of, spread y desestructuración para un iterable personalizado.
 - Indique el efecto de romper un bucle antes del agotamiento del iterador.
+:::
 
 ## Resumen
 

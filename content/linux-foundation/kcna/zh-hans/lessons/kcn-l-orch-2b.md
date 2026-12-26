@@ -1,14 +1,48 @@
 ---
 id: kcn-l-orch-2b
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-orch-2
 lang: zh-hans
 title: Pod 准入策略与最小权限访问
 summary: 部署 Pod 安全准入，并将 RBAC 授权范围限定为工作负载的实际需求。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/security/pod-security-admission/
+  title: Pod Security Admission
+  expect:
+  - Pod Security Standards
+  - enforce
+  - warn
+  checked: '2026-12-12'
+- url: https://kubernetes.io/docs/concepts/security/pod-security-standards/
+  title: Pod Security Standards
+  expect:
+  - Privileged
+  - Baseline
+  - Restricted
+  checked: '2026-12-12'
+- url: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+  title: RBAC Authorization
+  expect:
+  - RoleBinding
+  - ClusterRoleBinding
+  - resourceNames
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某医疗网络正在将一个由供应商管理的报告工作负载接入共享集群。安全审查发现，该命名空间允许使用主机网络的 Pod，而供应商要求集群范围的只读访问权限，以便检查配置。平台团队必须选择 Pod 安全准入的部署模式，并确定是否确实需要任何 API 权限。
+:::
 
 ## 需要了解的内容
 
@@ -114,22 +148,26 @@ kubectl get namespace vendor-reports --show-labels
 | ClusterRole 加 RoleBinding | 可复用的权限定义，授权范围仍限于命名空间 | 在选定命名空间中应用通用的命名空间规则 |
 | ClusterRoleBinding | 授予集群范围的权限 | 仅在主体确实需要集群范围的权限时使用 |
 
-## 常见陷阱
-
+:::warning 常见陷阱
 - **未清点工作负载就直接切换到 Restricted。** 先查看审计和警告发现，修复模板，然后有计划地启用强制执行。
 - **误以为 audit 或 warn 会拒绝请求。** 只有强制执行模式会拒绝违规的 Pod 请求。
 - **认为 ClusterRole 在任何用法下都会自动具有集群范围。** RoleBinding 可以将其授权限定在一个命名空间。
 - **为命名空间范围的应用需求使用 ClusterRoleBinding。** 应优先选择能够满足工作流程的最窄绑定范围。
 - **因为某个库支持 API 发现就授予 API 访问权限。** 确认应用程序实际会发起哪些调用。
 - **复制 `resourceNames` 规则却不测试 list 或 watch 行为。** 名称限制取决于支持的动词和请求选择器。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 从整体上比较 Privileged、Baseline 和 Restricted。
 - 识别命名空间 `enforce`、`audit` 和 `warn` 标签的作用。
 - 说明 RoleBinding 如何影响所引用 ClusterRole 的授权范围。
 - 选择符合最小权限原则的 RBAC 资源、动词、主体和绑定范围。
 - 认识到 Pod 准入、API 授权和网络强制执行解决的是不同问题。
+:::
+
+:::predict 部署时，系统明确提示 Pod Security Admission 因 hostPath 挂载拒绝了请求。同一服务账号可以在该命名空间创建 Pod，但其 RoleBinding 不允许更新命名空间标签。哪个环节拒绝了请求？应根据什么证据修复？
+RBAC 已允许创建请求进入准入阶段，命名空间强制执行的安全配置禁止该字段，因而 Pod Security Admission 拒绝了 Pod。先检查命名空间策略和工作负载能否使用已批准的卷，再评估是否需要按流程调整配置。增加 RBAC 权限无法修复 Pod 安全违规。
+:::
 
 ## 总结
 

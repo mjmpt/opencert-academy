@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A reporting script must print every setting supplied by a user object, including its name and value, without printing inherited helper names from the prototype. The first attempt loops with for in and prints unexpected names from the chain. A second attempt uses Object.keys but loses track of which value belongs to which key when the values are logged separately. The ticket asks for a reliable enumeration pattern, an explanation of own enumerable properties, and a warning about property order for integer shaped keys.
+:::
 
 ## What you need to know
 
@@ -61,7 +61,7 @@ A reporting script must print every setting supplied by a user object, including
 
 A strong exercise is to predict enumeration output for an object literal written in a deliberately awkward order, such as a string key, then a numeric key, then another string key. Write the prediction before running the code, including the numeric key position, and then compare. Repeat the exercise with a prototype property added through Object.create so that for in sees an inherited name while Object.keys does not. Recording both outputs side by side teaches which tool answers which question. In professional code the same habit prevents reports from mixing supplied data with inherited helpers, and it explains why entries loops are preferred when a report must keep names and values together during one pass.
 
-Keep a short lab notebook habit for this course: record the snippet, the predicted value, the actual value, and one sentence naming the rule that explains any mismatch. That habit converts surprise output into a named rule, which is exactly the skill scenario questions measure. Revisit mismatches the next day with a fresh snippet built from the rule alone, so the rule is recalled rather than merely recognized on the page.
+
 
 ## How it works in practice
 
@@ -80,20 +80,54 @@ for (const key in user) {
 
 The entries loop prints each name beside its value in one pass, with the integer shaped key "2" ordered before the string keys name and level. The separate keys and values calls return matching arrays in that same order, which lets a reader verify the pairing rule directly. The guarded for in loop prints only own keys, demonstrating the hasOwn guard that excludes inherited enumerable names. If the guard were removed, names inherited from the prototype could enter a report that was meant to describe supplied user data. Exam questions test exactly that guard, the entries destructuring pattern, and the integer first ordering of enumeration results.
 
-## Common pitfalls
 
+### Worked diagnostic: the report must keep each setting paired
+
+A support report lists the correct setting names and the correct values, but some values appear beside the wrong name after a later transformation. The original implementation called Object.keys and Object.values separately, then filtered one resulting array. Separate snapshots no longer have matching positions. The object has integer-shaped keys as well, so plain insertion order is not the rule the report should assume.
+
+The synthetic trace uses Object.entries to retain each key and value in one pair. Its output places 2 before 10 even though 10 was written first, because integer-index keys are ordered numerically before other string keys. A for...in loop also sees an inherited enumerable source property, while Object.keys reports only own enumerable string keys. Guarding the loop with Object.hasOwn restores the intended user-data view. Symbol keys remain outside the Object.keys family and need a deliberate separate path if a report includes them.
+
+Use entries when a report needs both sides together. Use keys or values when only one side is needed, and avoid relying on mixed-key insertion order as a business sequence. If exact order matters, keep an explicit array of names. In a regression test, assert both the paired values and the intended own-only scope so a later prototype change cannot silently add helper fields to customer output.
+
+When the object is assembled from several sources, establish the final reporting snapshot before enumerating it. That keeps the report from combining key names from one state with values from another. If a separate sorting rule is required, sort the entry pairs themselves so each key remains attached to its value throughout the transformation.
+
+```js
+const prototype = { source: "template" };
+const user = Object.assign(Object.create(prototype), { "10": "ten", name: "Ada", "2": "two" });
+console.log(Object.entries(user).map(([key, value]) => key + "=" + value).join("|"));
+const all = [];
+for (const key in user) all.push(key);
+console.log(all.join(","));
+console.log(Object.keys(user).join(","));
+```
+
+```text
+2=two|10=ten|name=Ada
+2,10,name,source
+2,10,name
+```
+
+For a changing settings object, collect the entries and render each pair in the same loop rather than retaining parallel arrays for later joins. If a key has been deleted between two phases, one array can no longer describe the same shape as the other. The report owner should also decide whether symbols are part of the output contract, because the string-keyed methods intentionally omit them. Keep that decision explicit in the report test and do not silently stringify symbols into labels.
+
+:::predict Evidence: separate keys and values arrays become misaligned after filtering, while for...in includes inherited source. Which enumeration pattern matches an own key-value report?
+Use Object.entries to keep each pair together, and guard for...in with Object.hasOwn if that loop is required. Integer-shaped keys appear first in numeric order.
+:::
+
+
+:::warning Common pitfalls
 - **Using unguarded for in for data reports.** Inherited enumerable names can appear in output meant for supplied fields only.
 - **Pairing keys and values from separate snapshots.** Values can change between calls, while entries keep each pair together.
 - **Expecting plain insertion order for integer keys.** Numeric keys sort first in ascending order regardless of literal position.
 - **Assuming symbol keys appear in Object.keys output.** The common enumeration methods report string keys only.
 - **Treating enumeration order as a storage promise for all key kinds.** Only the documented partial order should be relied upon.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select Object.entries when a report must print each key beside its value in one pass.
 - Guard a for in loop with hasOwn when enumeration must be limited to own properties.
 - Predict the order of integer shaped keys relative to string keys in enumeration output.
 - State which properties Object.keys omits, including inherited and symbol keyed entries.
+:::
 
 ## Summary
 

@@ -1,14 +1,41 @@
 ---
 id: kcn-l-orch-4
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-orch-4
 lang: zh-hans
 title: 持久卷和持久卷声明
 summary: 追踪 Kubernetes 中持久化存储如何被请求、匹配、挂载和释放。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+  title: Persistent Volumes
+  expect:
+  - PersistentVolumeClaim
+  - StorageClass
+  - volume binding
+  checked: '2026-12-12'
+- url: https://kubernetes.io/docs/concepts/storage/storage-classes/
+  title: Storage Classes
+  expect:
+  - provisioner
+  - allowVolumeExpansion
+  - volumeBindingMode
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一个地区卫生分析团队正将报表服务从单节点测试集群迁移到共享 Kubernetes 集群。Pod 能正确重启，但当替代 Pod 被调度到另一节点时，本地文件就会消失。变更请求要求提供能够随工作负载生命周期持续存在的存储，同时不在应用清单中嵌入特定于提供商的磁盘名称。
+:::
 
 ## 您需要了解的内容
 
@@ -105,22 +132,72 @@ spec:
 | Filesystem 模式 | 已挂载的目录树 | 应用读取和写入文件 | 挂载路径和进程权限是否正确？ |
 | Block 模式 | 原始设备访问 | 软件直接管理块设备 | 应用能否安全地初始化和使用该设备？ |
 
-## 常见问题
-
+:::warning 常见问题
 - **把 PVC 当成存储本身。** 检查已绑定的 PV 和提供商行为，以了解实际的持久性和故障域。
 - **认为 `ReadWriteOnce` 表示只能由一个 Pod 使用。** 它描述的是节点级挂载，同一节点上的 Pod 可能共享该卷。请使用正确的模式和应用协调机制。
 - **认为省略类名就表示不使用类。** 集群可能会分配默认 StorageClass。请指定预期的类，或者在需要静态匹配时显式选择退出默认类。
 - **把 Pending 当作一般性的容量错误。** 事件通常会指出存储类、模式、provisioner 或拓扑不匹配。修改清单前先利用这些信息排查。
 - **通过删除声明来解决供给问题。** 回收策略可能会删除后端数据。请先检查策略和恢复要求。
 - **把持久化存储等同于备份。** 请测试恢复流程，并分别记录后端和应用一致性保证。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分 PV 供给、PVC 请求、StorageClass 策略和 Pod 使用。
 - 根据声明和存储类判断涉及静态绑定还是动态供给。
 - 了解 `WaitForFirstConsumer` 为什么能够解决具备拓扑感知能力的放置问题。
 - 准确理解访问模式以及 Filesystem 和 Block 卷模式。
 - 识别回收策略和扩容支持属于生命周期管理事项。
+:::
+
+:::predict 一次部署后 PVC 处于 Pending。其 StorageClass 使用 `WaitForFirstConsumer`，尚无 Pod 引用该声明，事件也没有显示配置失败。同事认为 Pending 就是存储故障，建议删除并重建声明。执行可能造成破坏的生命周期操作前，运维人员应先确认什么？
+确认是否已有使用者 Pod，并查看声明事件和 StorageClass 绑定模式。使用 `WaitForFirstConsumer` 时，在消费者提供调度上下文前等待绑定是预期行为。现有证据没有显示配置器故障，删除声明可能触发回收行为，却无法解决缺少消费者的问题。
+:::
+
+```oca-lab
+{
+  "id": "kcna-orch-4-delayed-binding-claim",
+  "type": "branch",
+  "title": "处理延迟绑定的存储声明",
+  "start": "consumer",
+  "nodes": {
+    "consumer": {
+      "prompt": "PVC `archive-data` 处于 Pending，使用 `WaitForFirstConsumer` 类，且没有 Pod 引用。事件没有错误。下一项有用的检查是什么？",
+      "choices": [
+        {
+          "label": "删除声明，再用相同的类重新创建",
+          "verdict": "avoid",
+          "outcome": "重建后的声明仍会处于相同的延迟绑定条件，并可能引入回收风险。",
+          "explain": "事件没有指出配置器失败，重建也不会提供消费者。"
+        },
+        {
+          "label": "检查工作负载清单，并通过正常变更流程调度预期的消费者",
+          "verdict": "best",
+          "next": "placement",
+          "outcome": "调度器可以先评估消费者的放置位置，再绑定声明。",
+          "explain": "此类会有意延迟绑定，直到消费者提供调度上下文。"
+        }
+      ]
+    },
+    "placement": {
+      "prompt": "创建消费者 Pod 后，它仍处于 Pending。PVC 事件现在报告没有符合卷拓扑要求的节点。下一步应依据什么证据？",
+      "choices": [
+        {
+          "label": "比较节点调度约束、StorageClass 和配置器拓扑事件",
+          "verdict": "best",
+          "outcome": "团队可以判断是工作负载约束还是可用存储拓扑阻止了放置。",
+          "explain": "新事件指出消费者创建后的拓扑与调度不匹配。"
+        },
+        {
+          "label": "因为 Pod 尚未调度而增加请求容量",
+          "verdict": "avoid",
+          "outcome": "更大的请求可能进一步减少匹配卷，却无法解决节点拓扑问题。",
+          "explain": "观察到的故障指向节点适配性，而非容量不足。"
+        }
+      ]
+    }
+  }
+}
+```
 
 ## 总结
 

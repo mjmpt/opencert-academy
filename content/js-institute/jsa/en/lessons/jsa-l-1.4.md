@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A checkout module needs many discount objects with the same behaviour but different rates. A factory function returns a fresh literal each call and works for the first release. A refactor introduces a constructor function so methods can be shared, and instances created without new now pollute the global object in sloppy code. One constructor also returns an explicit override object, which replaces the prepared instance. The ticket asks for both creation patterns, the role of new, and the conditions under which returned objects take over.
+:::
 
 ## What you need to know
 
@@ -60,7 +60,7 @@ A checkout module needs many discount objects with the same behaviour but differ
 
 Compare memory and independence tradeoffs by creating two discounts through each pattern and then replacing one instance method with a custom function. The factory products each own their method property, so replacing one leaves the other untouched. The constructor products share the prototype method, yet assigning an own method to one instance shadows the prototype entry for that instance only. Performing both replacements and printing results makes shadowing versus ownership tangible. A second variation adds an explicit object return inside the constructor and observes that new yields that returned object instead of the prepared instance, which cements the override rule that scenario questions love to test with singleton style code.
 
-Keep a short lab notebook habit for this course: record the snippet, the predicted value, the actual value, and one sentence naming the rule that explains any mismatch. That habit converts surprise output into a named rule, which is exactly the skill scenario questions measure. Revisit mismatches the next day with a fresh snippet built from the rule alone, so the rule is recalled rather than merely recognized on the page.
+
 
 ## How it works in practice
 
@@ -79,20 +79,113 @@ console.log(a.apply(100), b.apply(100), a.apply === b.apply);
 
 Both creation patterns produce a working apply method, returning 90 from the factory product and 80 from the constructor product at a price of 100. The method values are not identical, because the factory creates a new function object per call while the constructor path shares one prototype function. Calling Discount without new would assign rate to the wrong receiver, which the prototype pattern does not prevent by itself. Exam questions use that contrast to test whether shared behaviour belongs on the prototype, whether new is present, and whether an explicit return overrides the prepared instance. Naming those three checks resolves most creation pattern scenarios.
 
-## Common pitfalls
 
+### Worked diagnostic: an explicit object return replaces the new instance
+
+A discount constructor assigns a rate to this, but a new instance has no rate property. The body also returns an object literal. Under new, the engine prepares an instance linked to the constructor prototype, runs the body, and returns the explicit object because it is an object. The prepared instance is discarded from the caller’s result. If the constructor instead returns a primitive or nothing, new returns the prepared instance.
+
+The synthetic trace compares a factory, a normal constructor with a shared prototype method, and a constructor with an explicit object return. The factory and prototype constructor both calculate discounts, but their method identity differs: factory calls create per-instance methods while the constructor instances share one prototype function. The override object has kind and no rate, demonstrating why the explicit return rule matters. Constructor capitalization is only a convention; new is the invocation that establishes the instance receiver.
+
+For the checkout module, decide whether each call needs a fresh object with captured state or instances with shared methods. If a constructor pattern is used, place per-instance data on this, shared behavior on the prototype, and invoke it with new. Use a factory when returning a deliberately assembled literal is clearer. Add a test for any object return override because it changes the visible instance shape; do not rely on a plain constructor call, which behaves differently in strict and sloppy code.
+
+A constructor can also return a function because functions are objects for the override rule. That result is rarely a clear instance API, so inspect return paths when the observed value lacks fields assigned to this. Prefer an ordinary factory for unusual return shapes and keep constructor functions centered on initializing their prepared instance.
+
+```js
+function makeDiscount(rate) {
+  return { rate, apply(price) { return price * (1-this.rate); } };
+}
+function Discount(rate) { this.rate = rate; }
+Discount.prototype.apply = function(price) { return price * (1-this.rate); };
+function OverrideDiscount(rate) { this.rate = rate; return { kind: "override" }; }
+const factory = makeDiscount(0.1);
+const instance = new Discount(0.2);
+const replacement = new OverrideDiscount(0.3);
+console.log(factory.apply(100), instance.apply(100), factory.apply === instance.apply);
+console.log(replacement.kind, replacement.rate);
+```
+
+```text
+90 80 false
+override undefined
+```
+
+:::predict Evidence: new Discount(0.3) returns an object with kind, but rate is undefined although the body assigned this.rate. Why?
+The constructor explicitly returned an object, which replaces the instance prepared by new. Remove the unintended object return or use a factory when that replacement is deliberate.
+:::
+
+```oca-lab
+{
+  "id": "jsa-l-1.4-constructor-return",
+  "type": "branch",
+  "title": "Diagnose an unexpected constructor result",
+  "prompt": "Use the returned object shape and method behavior to choose a creation pattern.",
+  "start": "return",
+  "nodes": {
+    "return": {
+      "prompt": "new OverrideDiscount(0.3) has kind but no rate, although the body assigned this.rate. What explains the observed object?",
+      "choices": [
+        {
+          "label": "The explicit object returned by the constructor replaced the instance created by new.",
+          "verdict": "best",
+          "outcome": "The returned object shape matches the trace.",
+          "explain": "An object return overrides the prepared instance; a primitive return would be ignored.",
+          "next": "pattern"
+        },
+        {
+          "label": "Capitalization of OverrideDiscount prevented new from assigning fields.",
+          "verdict": "avoid",
+          "outcome": "Capitalization is convention and does not implement constructor semantics.",
+          "explain": "The invocation form and explicit return rule determine the result."
+        },
+        {
+          "label": "Prototype methods are copied into own properties and erase rate.",
+          "verdict": "avoid",
+          "outcome": "Prototype lookup does not remove an assigned own field.",
+          "explain": "Inspect the constructor body for an explicit returned object."
+        }
+      ]
+    },
+    "pattern": {
+      "prompt": "The component needs many discounts with per-instance rates and shared behavior. Which design fits?",
+      "choices": [
+        {
+          "label": "Put the mutable rate on the shared prototype so every instance uses one value.",
+          "verdict": "avoid",
+          "outcome": "Instances would share state that should vary by discount.",
+          "explain": "Keep per-instance data on each object."
+        },
+        {
+          "label": "Use new Discount(rate) with rate on each instance and apply on the prototype, then test two rates.",
+          "verdict": "best",
+          "outcome": "The objects hold independent rates and share one method function.",
+          "explain": "Check both calculations and confirm the prototype method identity is shared."
+        },
+        {
+          "label": "Call the constructor as a plain function and rely on capitalization to set this.",
+          "verdict": "avoid",
+          "outcome": "A plain call does not receive the instance created by new.",
+          "explain": "Use the intended invocation form or use a factory function."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Calling a constructor without new.** Field assignments land on the global object in sloppy mode or throw in strict mode.
 - **Returning an object from a constructor unintentionally.** The returned object replaces the prepared instance, so expected fields can vanish.
 - **Putting per instance state on the prototype.** Shared mutable prototype data leaks changes across every instance.
 - **Assuming factory and constructor methods are identical values.** Factories duplicate function objects, while prototype methods are shared.
 - **Trusting capitalization to enforce a constructor call.** Only the invocation form and class rules provide real protection.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish factory returns from constructor instance creation and where methods live in each pattern.
 - Trace the steps of the new operator, including primitive and object return rules.
 - Predict the result of calling a constructor function as a plain function.
 - Explain how own properties shadow prototype methods on individual instances.
+:::
 
 ## Summary
 

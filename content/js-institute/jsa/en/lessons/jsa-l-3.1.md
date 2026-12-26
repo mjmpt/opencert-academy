@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An invoice script sums amounts that arrive as strings, formats a customer name for display, and computes a due date thirty days after issue. The total becomes a concatenated string in one branch, a sliced name cuts through a surrogate pair in a test fixture, and two dates at midnight in different zones compare unexpectedly. The ticket requires predictable conversions for numbers, index based string methods with their limits, and date creation from timestamps with explicit zone awareness.
+:::
 
 ## What you need to know
 
@@ -61,8 +61,6 @@ An invoice script sums amounts that arrive as strings, formats a customer name f
 
 Run a conversion table exercise with the strings "10", "10px", the empty string, null, and true. For each value record Number(value), the result of adding 1 with the plus operator, and the result of subtracting 1 with the minus operator. The table reveals that plus behaves differently from other arithmetic operators when a string participates, which is the root of the invoice total bug. A parallel string exercise uses a name containing an accented character and an emoji, printing length, individual indexes, and a slice result. Observing code unit counts directly prevents later confusion when display slicing meets international text in real data.
 
-Test from the caller perspective rather than from the definition perspective. A function may look correct where it is declared yet fail when a caller extracts it, passes it as a callback, or invokes it with a different receiver. Run the same code through a second call path whenever a lesson involves context, inheritance, or asynchronous completion, because those topics are defined by how invocation happens rather than by how text is written.
-
 ## How it works in practice
 
 Amounts convert explicitly with a fallback for invalid text, a name is sliced and uppercased, and a UTC date advances by thirty days before ISO formatting.
@@ -80,20 +78,57 @@ console.log(total, short, due.toISOString().slice(0, 10));
 
 The total is 12.5 because each string converts to a number before addition and the invalid entry contributes zero through the fallback. The sliced name shows the three code unit prefix in uppercase, demonstrating slice position semantics on plain text. The due date starts from a UTC timestamp, advances through UTC getters and setters, and prints 2026-03-02 in ISO date prefix form, avoiding host zone shifts during computation. Exam scenarios combine conversion traps, index semantics, and zone aware date math in one script, and each trap is avoided by naming the representation in use: number value, code unit index, or timestamp instant.
 
-## Common pitfalls
+### Worked diagnostic: a date-only display hides the stored instant
 
+A billing script starts with `new Date(Date.UTC(2026, 0, 31))`, adds 30 days through `setUTCDate`, and prints the ISO date prefix. The result is `2026-03-02`, because January has 31 days and the arithmetic advances the timestamp through UTC calendar fields. A separate local getter can display a different calendar date if the host timezone is behind UTC; that does not mean the stored instant changed. For a stable audit value, preserve the timestamp or ISO representation and format with an explicit zone for the user interface. Also convert amount strings with `Number` before adding, because `+` can concatenate when one operand is text. Keep numeric conversion and date-zone reasoning as separate checks in the incident record.
+
+:::predict The UTC date begins at 2026-01-31, advances with `setUTCDate(getUTCDate() + 30)`, and its ISO prefix becomes `2026-03-02`. Why should a host-local display not be used to dispute that result?
+The stored instant and UTC arithmetic determine the ISO value; local getters apply the host timezone and can show another calendar date. Preserve the timestamp and format using an explicitly selected zone. Separately, convert numeric text before addition so string concatenation cannot alter totals.
+:::
+
+```oca-lab
+{
+  "id": "jsa-l-3-1-validate-number-and-utc-date-evidence",
+  "type": "branch",
+  "title": "Validate numeric input and UTC date evidence",
+  "prompt": "Separate text conversion from date-zone presentation.",
+  "trademark": "Illustrative JavaScript exercise based on the ECMAScript language.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A billing row contains the text amount 10px. `Number(amount)` is `NaN`, and `amount + 1` produces the text 10px1. Which handling preserves a numeric total without silently accepting a partial parse?",
+      "choices": [
+        {"label": "Use `parseInt(amount, 10)` and accept `10` as the complete amount.", "verdict": "avoid", "outcome": "A prefix parse can accept malformed input and conceal the invalid suffix.", "explain": "Validate the whole conversion result before aggregation."},
+        {"label": "Convert with `Number`, check `Number.isFinite`, and reject or explicitly handle invalid input before summing.", "verdict": "best", "outcome": "The row is recognized as invalid rather than concatenated or partly accepted.", "explain": "`+` concatenates when text participates, and `Number` returns NaN for that text.", "next": "second"},
+        {"label": "Add the text directly and convert the final concatenated string later.", "verdict": "avoid", "outcome": "The intermediate result is text and may not represent the intended amount.", "explain": "Convert and validate each input before arithmetic."}
+      ]
+    },
+    "second": {
+      "prompt": "The report also starts from `new Date(Date.UTC(2026, 0, 31))` and adds 30 calendar days with UTC methods. What should the expected ISO date prefix be?",
+      "choices": [
+        {"label": "2026-03-02, then format separately for any explicitly chosen local zone.", "verdict": "best", "outcome": "UTC calendar arithmetic advances the instant to March 2, 2026.", "explain": "Local display getters can show a different date without changing the stored timestamp."},
+        {"label": "`2026-02-30`, because adding 30 days keeps the same month.", "verdict": "avoid", "outcome": "Date arithmetic normalizes across month boundaries.", "explain": "January has 31 days; the UTC result is in March."},
+        {"label": "The date is unknown until the host's local timezone is checked.", "verdict": "avoid", "outcome": "The ISO representation is UTC and does not depend on host-local formatting.", "explain": "Keep instant calculation separate from user-facing zone display."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Adding strings and expecting numeric sums.** The plus operator concatenates when a string participates, so convert first.
 - **Summing invalid numeric text without a fallback.** Number conversion yields NaN, and NaN then poisons every later total.
 - **Assuming string indexes count visible characters.** Indexes count UTF-16 code units, so astral characters occupy two positions.
 - **Parsing zone free date strings for storage.** Local interpretation shifts instants between hosts, while timestamps stay absolute.
 - **Comparing formatted date text.** Relational comparison works on timestamps, so format only after computing differences.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Predict plus and minus results for mixed string and number operands.
 - State Number conversion outcomes for invalid text, empty text, null, and booleans.
 - Explain code unit indexing for slice and bracket access on strings.
 - Compute date offsets on timestamps with UTC methods and format results last.
+:::
 
 ## Summary
 

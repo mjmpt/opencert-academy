@@ -1,14 +1,40 @@
 ---
 id: kcn-l-fund-2b
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-fund-2
 lang: ja
 title: リソースを安全に適用、管理する
 summary: マニフェストは、変更内容のレビューと再現可能な望ましい状態の維持に役立ちます。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/overview/working-with-objects/
+  title: Working with Kubernetes Objects
+  checked: '2026-12-12'
+  expect:
+  - kubectl apply
+  - kubectl diff
+  - desired state
+- url: https://kubernetes.io/docs/reference/kubectl/quick-reference/
+  title: kubectl Quick Reference
+  checked: '2026-12-12'
+  expect:
+  - kubectl apply
+  - kubectl get
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 リリースエンジニアが、新しいキャンパス向けスケジューリングサービス用の YAML バンドルを受け取りました。以前のリリースでは手動で編集したため、稼働中のオブジェクトがリポジトリの内容と異なる状態になっていました。今回の変更作業では、確認可能な計画、API を考慮した適用、オブジェクトとそのコントローラーが意図した状態に到達したことを示す変更後の確認が必要です。
+:::
 
 ## 知っておくべきこと
 
@@ -82,21 +108,25 @@ kubectl get endpointslice -n campus-apps -l kubernetes.io/service-name=schedulin
 | Deployment のロールバック | 保存済みの以前のリビジョンを選択する | ロールアウト状態とアプリケーションの確認 |
 | ドライラン | サポートされている場合、永続化せずにリクエストを検証する | 応答をレビューする。適用後の確認も必要 |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **apply の成功を、アプリケーションがトラフィックを処理している証拠とみなす。** ロールアウトとエンドポイントの状態を確認します。
 - **イメージ変更に再起動を使う。** 実際に誤っている Pod テンプレートのフィールドを更新します。
 - **信頼できる情報源を更新せずに稼働中の状態へパッチを適用する。** 承認済みのマニフェストに変更を反映します。
 - **ドライランを、容量、イメージへのアクセス、実行時の正常性の証明として扱う。**
 - **最初に失敗した状態を読む前に、推測に基づく変更を何度も適用する。**
 - **認証情報をマニフェストやコマンド履歴に保存する。** 承認されたシークレット管理手順を使用します。
+:::
 
-## 試験のポイント
+:::predict チェックアウトの変更で、マニフェストの差分にはコンテナーイメージのタグ変更だけが示されています。しかし稼働中の Deployment はレプリカが 2 つで、変更チケットには 3 つと記載されています。適用前に運用者はどの証拠を比較すべきですか。また、チケットの数だけでは不十分なのはなぜですか？
+稼働中の Deployment とその Pod テンプレートを提案中のマニフェストと比較し、意図するレプリカ数をワークロード所有者に確認します。チケットは意図を示す証拠です。一方、稼働中のオブジェクトとレビュー済み差分は現在の状態と実際の変更案を示します。数の食い違いを解消してから適用し、ロールアウト状態と Ready レプリカ数を確認します。
+:::
 
+:::exam-lens 試験のポイント
 - リソース管理におけるマニフェストと API サーバーの役割を説明する。
 - 変更を適用する前に、diff と読み取り専用のインベントリを使用する。
 - 意図する変更に応じて、スケーリング、テンプレート更新、再起動、ロールバックを選択する。
 - API がリクエストを受理した後、コントローラーの進行状況とアプリケーション経路を検証する。
+:::
 
 ## まとめ
 

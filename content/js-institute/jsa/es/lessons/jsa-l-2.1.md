@@ -1,14 +1,42 @@
 ---
 id: jsa-l-2.1
 exam: jsa
+exam_version: 'syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)'
+objective_ids:
+- jsa-2.1
 lang: es
-title: "Declarar clases con constructores, campos y métodos"
-summary: "Declare clases con constructores y campos públicos, defina métodos de instancia y cree instancias correctamente con new."
+title: Declarar clases con constructores, campos y métodos
+summary: Declare clases con constructores y campos públicos, defina métodos de instancia y cree instancias correctamente con new.
+origin: ai-draft
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/class
+  title: Class declarations (MDN)
+  checked: 2026-12-09
+  expect:
+  - class declarations
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Constructor
+  title: Constructor (MDN)
+  checked: 2026-12-09
+  expect:
+  - constructor
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Public_class_fields
+  title: Public class fields (MDN)
+  checked: 2026-12-09
+  expect:
+  - class fields
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un módulo de facturación pasa de funciones constructoras a clases para que las reglas de validación se vean en una sola declaración. El primer borrador declara un constructor que fija un saldo, un método deposit y un campo para el titular. Las instancias creadas sin new fallan en ejecución, lo que el equipo trata al principio como defecto de la clase. Un segundo borrador inicializa un campo en el constructor y como campo de clase a la vez, y el valor final depende del orden de declaración. El ticket exige una declaración de clase limpia, con tiempos de inicialización predecibles.
+:::
 
 ## Lo que necesita saber
 
@@ -39,8 +67,6 @@ Un módulo de facturación pasa de funciones constructoras a clases para que las
 
 Un ejercicio fiable de laboratorio: declare una clase con un inicializador de campo que registra una línea, un constructor que registra otra y un método que registra una tercera. Cree una instancia, llame después el método y empareje cada línea con su fase. Las líneas de construcción aparecen durante new, antes de toda llamada a método, y la del método solo al invocarlo. Después fije la misma propiedad desde el campo y desde el constructor, y prediga el superviviente antes de ejecutar el cambio. Ese ejercicio cubre la trampa de orden más probada en declaraciones de clase. Terminar con un intento de llamada simple muestra el TypeError que distingue a los constructores de clase de los antiguos constructores de función en las preguntas de escenario.
 
-Trabaje en orden fijo en cada ejercicio: escriba primero el ejemplo ejecutable más pequeño, prediga la salida antes de ejecutarlo y cambie un detalle cada vez. Las respuestas de JavaScript suelen depender de una sola distinción, como propiedad propia frente a heredada o llamada a método frente a referencia extraída. Aislarla en un script mínimo evita que un ejemplo grande oculte la regla exacta que examina el examen, y le da una comprobación repetible tras cada edición.
-
 ## Cómo funciona en la práctica
 
 El campo holder se inicializa primero, el constructor asigna después el titular y el saldo suministrados, y deposit actualiza la instancia mediante this.
@@ -60,20 +86,28 @@ console.log(acct.deposit(25), acct.holder);
 
 La llamada a deposit devuelve 75 porque el método corre con acct como receptor y suma a su campo balance propio. La lectura de holder devuelve Ada, lo que muestra que la asignación del constructor venció al inicializador de campo asignado antes durante la construcción. Invertir ese orden en el fuente cambiaría qué valor sobrevive, por lo que el momento de los campos pertenece a las listas de revisión. Crear una instancia sin new lanzaría un TypeError en lugar de producir un objeto usable, protección que falta en las funciones constructoras simples. Los escenarios del examen exploran orden de declaración, inicialización de campos, comportamiento del receptor del método y el requisito de new como hechos separados dentro de una clase breve.
 
-## Errores comunes
+### Diagnóstico resuelto: el orden de construcción explica el saldo mostrado
 
+Un informe de soporte muestra una instancia de `Account` con un saldo distinto del valor predeterminado del campo de clase. El constructor recibe `50`, lo asigna a `this.balance` y después quien llama ejecuta `deposit(25)`. El resultado visible es `75`, mientras que el titular es el argumento del constructor, `Ada`. Siga la instancia en orden: el inicializador del campo crea primero la propiedad propia, la asignación del constructor reemplaza después ese valor y el método del prototipo actualiza la misma instancia. No se trata de un saldo compartido en el prototipo, porque cada `new Account(...)` obtiene sus propios campos. Si se extrae un método y se llama como función independiente, su receptor puede ser distinto; compruebe la forma de llamada antes de culpar al constructor. Una revisión útil registra el valor inicial del campo, los argumentos del constructor y el receptor en la llamada al método.
+
+:::predict La traza de `new Account("Ada", 50)` seguida de `deposit(25)` imprime `75 Ada`, aunque el campo de clase inicia `holder` como `"unassigned"`. ¿Qué pasos de construcción explican el resultado?
+El inicializador del campo se ejecuta durante la construcción y, después, el constructor asigna `"Ada"` a `holder` y `50` a `balance`. Más tarde, `deposit` se ejecuta con la instancia como receptor y eleva el saldo a `75`. La asignación del constructor es la escritura posterior de `holder`.
+:::
+
+:::warning Errores comunes
 - **Llamar una clase sin new.** Los constructores de clase lanzan error en llamadas simples; crear instancias exige el operador new.
 - **Fijar un campo en dos lugares sin conocer el orden.** Inicializadores de campo y asignaciones del constructor corren en momentos definidos, y gana el efecto posterior.
 - **Esperar que las declaraciones de clase se eleven como funciones.** Las clases están en zona muerta temporal antes de su declaración y lanzan error si se usan pronto.
 - **Extraer métodos de clase esperando conservar el receptor.** Los métodos ordinarios del prototype aún dependen del receptor de la llamada.
 - **Confundir un valor de clase con una instancia.** La declaración crea una función constructora; new crea las instancias con datos.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Trace el orden de inicialización de campos en relación con asignaciones del constructor para la misma propiedad.
 - Indique que los métodos de clase viven en el prototype y no son enumerables.
 - Prediga el error cuando se llama una clase sin new.
 - Explique qué hace un constructor predeterminado en una clase base y en una derivada.
+:::
 
 ## Resumen
 
