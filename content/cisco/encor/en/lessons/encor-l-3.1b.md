@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A campus adds a departmental switch in a wiring closet and the new device unexpectedly becomes the spanning tree root for the finance VLAN. Finance traffic trombones through the closet for an afternoon until loop guard events appear on the distribution links. The team must explain multiple spanning tree instances, place root guard on ports facing other switches and use BPDU guard on host edge ports. The lesson connects instance mapping with the three guard features that exam stems present as isolated commands.
+:::
 
 ## What you need to know
 
@@ -77,20 +77,24 @@ After the closet switch priority is corrected and its region mapping verified, t
 | Loop guard | Expected BPDUs stop arriving on a port | Loop inconsistent until BPDUs resume |
 | MST mapping check | Region name, revision or VLAN map mismatch | Switch treated as separate region at boundary |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Placing root guard on a true root port and blocking the intended path to the root bridge.
 - Using BPDU guard on switch to switch links where BPDUs are expected and necessary.
 - Lowering root priority on a switch outside the MST region and expecting instance control.
 - Clearing errdisable state without identifying the device that sent BPDUs on a host port.
 - Answering a missing BPDU stem with root guard when loop guard describes the event.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Map VLANs to MST instances and verify region name and revision agreement.
 - Place root guard when a superior BPDU arrives from a non root direction.
 - Place BPDU guard on portfast host edges and name errdisable as the result.
 - Distinguish loop guard by missing BPDUs rather than superior BPDUs.
+:::
+
+:::predict A distribution link shows intermittent loss after an optics replacement. The interface remains up, but input errors increase only during busy periods. What should the change owner verify before changing routing or queue policy?
+Inspect both ends for matched supported optics, clean seating, optical levels where available, and aligned speed and duplex settings, then compare counter deltas over the same interval. Link-local physical errors make an optics or media issue more likely than a routing policy fault.
+:::
 
 ## Summary
 

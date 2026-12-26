@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 After centralized login is working, the operations manager asks for finer control: junior operators may run show commands and read state but must not change routing configuration, while senior engineers retain full access with every command recorded. The AAA design must add authorization after authentication and accounting for privileged execution. The engineer separates login identity from allowed commands and ensures that accounting records reach the server even when a session ends abruptly.
+:::
 
 ## What you need to know
 
@@ -71,20 +71,77 @@ The fallback test is deliberately cautious. With TACACS+ servers made unreachabl
 | Command authorization | Which privileged commands may execute | Authorization commands list by privilege level |
 | Accounting | What records prove who did what and when | Accounting exec and commands lists to server group |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "encor-5-1b-5-1b-branch",
+  "type": "branch",
+  "title": "Review TACACS+ authorization",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "TACACS+ authenticates an operator, permits show commands, and records an explicit denial for one configuration command. What should be reviewed?",
+      "choices": [
+        {
+          "label": "Inspect the exact command set and role mapping, then confirm the denied string in the accounting record.",
+          "verdict": "best",
+          "outcome": "The denied action is linked to a role rule.",
+          "explain": "Login and read access already work. The explicit denial identifies command authorization as the layer to investigate.",
+          "next": "resolution"
+        },
+        {
+          "label": "Reset the operator password and retry the same command.",
+          "verdict": "avoid",
+          "outcome": "Login succeeds again but the command remains denied.",
+          "explain": "A new password changes the login credential without changing the role's command permissions."
+        }
+      ]
+    },
+    "resolution": {
+      "prompt": "The role lacks only the required interface description command. What is the safe authorization change?",
+      "choices": [
+        {
+          "label": "Grant the operator all configuration commands for this task.",
+          "verdict": "avoid",
+          "outcome": "The operator can change unrelated settings.",
+          "explain": "A broad grant exceeds the approved need to edit interface descriptions."
+        },
+        {
+          "label": "Add the narrow command permission to the approved role and verify both the needed action and continued denial of unrelated changes.",
+          "verdict": "best",
+          "outcome": "The permitted change and its limits are both tested.",
+          "explain": "A specific capability is justified by the task. Testing an unrelated denied command confirms that the correction did not grant broad privilege."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Cisco network operations exercise. Cisco is a trademark of Cisco Systems, Inc. OpenCert Academy is not affiliated with Cisco."
+}
+```
 
+:::warning Common pitfalls
 - Deploying login authentication only and expecting show only restriction for junior operators.
 - Choosing RADIUS classic attributes for a requirement that explicitly needs per command sets.
 - Binding authorization lists globally but never to the VTY lines where commands execute.
 - Accepting local fallback authorization during server outage without a written risk decision.
 - Crediting local syslog as central accounting when auditors collect records from AAA servers.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Separate authentication identity from exec and command authorization capability.
 - Select TACACS+ for granular device command sets and RADIUS for network access admissions.
 - Bind accounting exec and commands lists and verify server records per profile.
 - State fallback authorization behavior as an explicit availability and risk choice.
+:::
+
+:::predict TACACS+ accepts login and show commands but records an explicit denial for one configuration command. Which control should be reviewed?
+Review the role mapping and exact command set against the denied command in accounting.
+:::
+
+## Case review and decision evidence
+
+An operator authenticated successfully through TACACS+, but a requested interface configuration command is rejected. The accounting record shows the user, command, device, and denial. A competing explanation is an authorization server outage; however, the same session can run permitted show commands and the server records an explicit command denial. Authentication established identity, while authorization withheld that capability. Check the user role, command set, privilege level, and the exact command string evaluated by policy. Do not respond by assigning privilege 15 to every network operator. If a necessary command is missing from the role, request the narrow addition and test it with the affected operational task. Verify that accounting records both the successful read and denied change. RADIUS may fit centralized network access and AAA designs, while TACACS+ is commonly selected where granular device command authorization and accounting are required; actual capabilities and platform support must be checked. Maintain a documented break-glass process with review and logs. A policy correction should preserve least privilege and make the previously denied action auditable.
+
+A successful login and a denied configuration command are compatible outcomes. The session evidence separates identity verification from command authorization and provides the exact policy decision to review.
 
 ## Summary
 

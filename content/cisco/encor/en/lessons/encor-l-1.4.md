@@ -21,9 +21,13 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A call center complains that voice sounds clipped during a busy hour while file transfers finish quickly. The network team suspects that Expedited Forwarding markings were applied on the access switch but removed at the wide area router. A junior engineer is given the running configuration from three devices and asked to interpret where classification happens, which values survive each hop and which policy actually protects voice. This lesson teaches that reading habit: find the classifier, find the marker, find the queue and name the trust boundary.
+:::
+
+:::predict A phone sends DSCP EF, but the access switch counters show the voice class at zero while laptop traffic matches a broad data class; what should the engineer inspect first?
+Inspect the ingress classification match and trust boundary on the phone port. A visible DSCP value does not prove that the configured class map matches it or that a policy is attached in the relevant direction.
+:::
 
 ## What you need to know
 
@@ -86,20 +90,20 @@ Verification uses counters from the policy map rather than user opinion. After t
 | Trust setting | Whose marking is honored here | Trusting user ports by default |
 | Service policy placement | Where and in which direction it applies | Checking output when policy is inbound |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Declaring QoS enabled because a policy map exists, without confirming where the service policy is applied.
 - Honoring DSCP EF from untrusted user ports and letting bulk traffic claim the voice class.
 - Trusting CoS at Layer 2 while the router decision uses DSCP at Layer 3 with no mapping.
 - Marking voice correctly but attaching no priority treatment, so packets still wait in a FIFO queue.
 - Checking only the wide area router when the reset happened at an earlier campus boundary.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace class map, policy map and service policy placement in interface and direction order.
 - Name standard markings: Expedited Forwarding for voice and Assured Forwarding classes for video types.
 - Locate the trust boundary and the rewrite point in a configuration fragment.
 - Distinguish a defined class from an active class with packet counters.
+:::
 
 ## Summary
 

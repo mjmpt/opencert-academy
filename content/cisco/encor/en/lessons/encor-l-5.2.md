@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A branch router currently forwards traffic from a guest wireless segment directly to an internal file server because no filter sits between them. The security team asks for infrastructure ACLs that block guest access to management networks, permit return traffic for approved user services and log denied probes. The engineer must write standard and extended ACLs in correct order, place them inbound or outbound with direction in mind and prove the result with hit counters rather than assumptions.
+:::
 
 ## What you need to know
 
@@ -74,20 +74,30 @@ Office users are tested from their own segment to prove that the guest inbound A
 | Interface direction | Inbound sees arrivals, outbound sees routed departures | Hit counters appear only in correct placement |
 | Log keyword | Denied matches reported to syslog | Probe test creates a timestamped log line |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Writing a broad permit first and wondering why a later specific deny never counts hits.
 - Using a standard source only ACL for a policy that must distinguish destination services.
 - Placing an inbound guest filter outbound on the guest interface where packets never arrive.
 - Blocking outbound user requests while forgetting stateless return traffic inbound.
 - Logging every deny on a busy interface until syslog becomes the incident.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Evaluate ACLs from first match through implicit deny in statement order.
 - Select standard versus extended fields from the policy requirement in a stem.
 - Place ACLs inbound or outbound by tracing one packet through the device.
 - Verify with per statement hit counters and a logged explicit final deny.
+:::
+
+:::predict A guest portal becomes unreachable after an ACL change. The broad deny precedes the portal permit and its counter increments. What explains the failure?
+The deny is the first matching statement. Place a verified narrow permit before it and test the flow.
+:::
+
+## Case review and decision evidence
+
+A change ticket requests blocking TCP/22 from a guest subnet while preserving HTTPS access to a management portal. After an ACL update, the portal also becomes unreachable. The ACL has a broad deny before a permit for the portal subnet, and counters increment on that deny. A competing cause is a failed portal service, but a successful connection from a trusted source and the matching deny counter make ordering the stronger explanation. Read the ACL from top to bottom and identify the first matching statement for each flow, including protocol, source, destination, and destination port. Confirm whether the ACL is applied inbound or outbound and on which interface, because direction changes the packet fields observed at that point. Check the implicit deny and test expected allowed flows from the guest network without weakening unrelated restrictions. Add a narrow permit before the broad deny only after confirming the portal destination and required protocol. Keep logging selective because excessive per-packet logging can burden the device. Validate counters and application reachability after the change, then remove temporary diagnostics.
+
+An ACL counter is meaningful only when the matching rule, interface, and direction align with the observed flow. The permit placed after a matching deny cannot restore access.
 
 ## Summary
 

@@ -1,14 +1,39 @@
 ---
 id: encor-l-6.4b
 exam: encor
+exam_version: v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network
+  Core Technologies')
+objective_ids:
+- encor-6.4
 lang: ja
-title: "Catalyst Center API と対比した SD-WAN Manager API"
-summary: "Catalyst Center はキャンパス資産を管理し、SD-WAN Manager は WAN オーバーレイを管理します。JSON の類似性がリソース ファミリー間の異なる識別子意味を隠します。キャンパス書込みはデバイス設定を変えますが、WAN 書込みは経路ポリシーを変えます。検証はコンプライアンスと assurance 信号、またはトンネルと OMP 信号を使います。共有 API 衛生パターンは、リソースが移らなくても移ります。"
+title: Catalyst Center API と対比した SD-WAN Manager API
+summary: Catalyst Center はキャンパス資産を管理し、SD-WAN Manager は WAN オーバーレイを管理します。JSON の類似性がリソース ファミリー間の異なる識別子意味を隠します。キャンパス書込みはデバイス設定を変えますが、WAN 書込みは経路ポリシーを変えます。検証はコンプライアンスと
+  assurance 信号、またはトンネルと OMP 信号を使います。共有 API 衛生パターンは、リソースが移らなくても移ります。
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc8040.txt
+  title: RFC 8040, RESTCONF Protocol (IETF)
+  checked: 2026-12-10
+  expect:
+  - RESTCONF
+- url: https://www.rfc-editor.org/rfc/rfc4364.txt
+  title: RFC 4364, BGP/MPLS IP Virtual Private Networks (IETF)
+  checked: 2026-12-10
+  expect:
+  - BGP/MPLS IP Virtual Private Networks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ネットワーク自動化グループは、Catalyst Center を通じたキャンパス スイッチと、旧 vManage である Cisco Catalyst SD-WAN Manager を通じた支店エッジの両方を支援しています。新入社員は、両プラットフォームが HTTPS と JSON を使うため、API カタログを 1 つ共有すると仮定しています。リードは、正しい識別子で正しいコントローラーを統合が対象とするよう、リソース モデル、デバイス アイデンティティ概念、書込みリスクを対比しなければなりません。このレッスンはエンドポイント暗記を軽く保ち、ブループリントが期待する記述レベル差異を強調します。
+:::
 
 ## 押さえておくべきこと
 
@@ -58,20 +83,71 @@ WAN tunnel keys: system-ip, site-id, local-tloc, remote-tloc, state
 | 典型的な書込みリスク | 多数デバイス設定を変えるテンプレート プッシュ | アプリケーション向け経路の好みを変えるポリシー プッシュ |
 | 検証信号 | コンプライアンス状態とクライアント assurance ヘルス | トンネル状態、OMP ルート、アプリ統計 |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - 両応答とも JSON を使うため、キャンパス デバイス識別子を WAN トンネル クエリへコピーすること。
 - 両方とも HTTPS トークンを使うため、コントローラー間で同一セッション機構を仮定すること。
 - トンネルを見られないキャンパス コンプライアンス出力で WAN ポリシー プッシュを検証すること。
 - 両プラットフォームのレポート統合に、共有された強力なアイデンティティを 1 つ付与すること。
 - 資産、リソース、識別子の区別ではなく、エンドポイント暗記を公表すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 資産語彙でコントローラーを選ぶこと: キャンパス インベントリ対 WAN オーバーレイ状態。
 - すべての要求で識別子意味論をそのリソース ファミリーに付けておくこと。
 - 書込み操作向け段階展開と資産固有検証を述べること。
 - トークン、ページネーション、ログ記録衛生パターンを両プラットフォームに移すこと。
+:::
+
+:::predict キャンパスのテンプレート ジョブはホスト名でスイッチを対象にし、設定準拠を報告します。WANクエリはsystem IPを使い、アプリケーション トラフィックに影響が出ている状況でエッジ トンネルの停止を報告します。それぞれの所見に合うコントローラーの文脈と追加確認の証拠は何ですか？
+スイッチのテンプレートと準拠結果はCatalyst Centerのキャンパス文脈として扱います。エッジ、トンネル、アプリケーションの症状はSD-WAN Managerの文脈として扱い、ポリシーを変更する前にトンネルと経路またはアプリケーションの統計を調べます。
+:::
+
+```oca-lab
+{
+  "id": "encor-l-6.4b-branch",
+  "type": "branch",
+  "title": "資産環境に応じてコントローラーの証拠を選ぶ",
+  "prompt": "運用証拠が裏付ける対応を選び、続く事実を確認した後にもう一度判断してください。",
+  "start": "decision",
+  "nodes": {
+    "decision": {
+      "prompt": "キャンパス スイッチのテンプレートは一部完了と報告しています。SD-WANエッジではトンネルが停止し、アプリケーション トラフィックに影響しています。最初に何を確認しますか？",
+      "choices": [
+        {
+          "label": "キャンパスの準拠結果を、WANトンネル ポリシーが正常である証拠として使う。",
+          "verdict": "avoid",
+          "outcome": "異なる資産環境の証拠を誤用",
+          "explain": "キャンパス設定の準拠は、SD-WANトンネルやアプリケーションの正常性を立証しません。"
+        },
+        {
+          "label": "Catalyst Centerでデバイスごとの展開結果を確認し、SD-WAN Managerでトンネルとアプリケーションの証拠を別に調べる。",
+          "verdict": "best",
+          "outcome": "資産環境ごとのレビュー",
+          "explain": "症状は異なる管理対象環境に属するため、それぞれのリソースと状態の証拠が必要です。",
+          "next": "followup"
+        }
+      ]
+    },
+    "followup": {
+      "prompt": "キャンパスのタスクでは1台のスイッチが失敗しています。WANトンネルは復旧しましたが、アプリケーション性能は依然低下しています。次にどうしますか？",
+      "choices": [
+        {
+          "label": "失敗したスイッチの結果を調査し、範囲を限定した変更の前にWAN経路またはアプリケーション統計を確認する。",
+          "verdict": "best",
+          "outcome": "対象を絞った診断",
+          "explain": "それぞれの確認で影響を受けたリソースに適した証拠を使い、根拠のない広範な展開を避けます。"
+        },
+        {
+          "label": "状態をそろえるため、両方の書き込みを資産全体で繰り返す。",
+          "verdict": "avoid",
+          "outcome": "範囲を限定しない変更",
+          "explain": "証拠は別々の状態を示しています。広範な書き込みは診断なしに影響を広げるおそれがあります。"
+        }
+      ]
+    }
+  }
+}
+```
 
 ## まとめ
 

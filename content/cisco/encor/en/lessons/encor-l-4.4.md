@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A distribution center reports slow application response every afternoon, yet interface counters show no errors and a single ping test looks normal. Management wants continuous evidence for delay, jitter and loss per path so a provider escalation rests on measurements rather than complaints. The engineer deploys IP SLA ICMP echo operations from the branch to headquarters and to the application server, with scheduled frequency and threshold logging. The lesson covers operation types, responder behavior, result interpretation and reaction thresholds.
+:::
 
 ## What you need to know
 
@@ -73,20 +73,77 @@ A threshold reaction is then added for jitter sensitive operations toward the vo
 | TCP connect | Port reachability and connection timing | Application service availability checks |
 | Path echo with responders | Per hop delay and loss components | Locating the hop where delay appears |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "encor-4-4-4-4-branch",
+  "type": "branch",
+  "title": "Align IP SLA samples",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "The branch has low ICMP loss but high UDP jitter from the voice VLAN during the same five-minute interval. What should you verify first?",
+      "choices": [
+        {
+          "label": "Compare probe source, operation type, responder, timestamps, and local queue counters before attributing the issue.",
+          "verdict": "best",
+          "outcome": "The probes can now be compared over the reported interval.",
+          "explain": "The ICMP test measures reachability, not the UDP jitter behavior. Align the measurement path and inspect local QoS evidence before blaming the provider.",
+          "next": "resolution"
+        },
+        {
+          "label": "Treat the low ICMP loss as proof that voice quality is normal.",
+          "verdict": "avoid",
+          "outcome": "Voice jitter remains unexplained.",
+          "explain": "Echo replies can arrive reliably even when the spacing between voice packets varies widely."
+        }
+      ]
+    },
+    "resolution": {
+      "prompt": "The provider reports no fault and the branch alert has cleared. What evidence should close the ticket?",
+      "choices": [
+        {
+          "label": "Attach aligned jitter samples and queue counters for the incident and recovery, then confirm normal voice service with the branch.",
+          "verdict": "best",
+          "outcome": "The ticket documents recovery against the original symptom.",
+          "explain": "Matching the original operation and source makes the recovery sample comparable. The branch confirms the effect on calls."
+        },
+        {
+          "label": "Close on the cleared alert and retain only the provider statement.",
+          "verdict": "avoid",
+          "outcome": "The disputed interval is missing from the record.",
+          "explain": "A cleared alert describes the current state. It cannot establish when jitter returned to the agreed range."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Cisco network operations exercise. Cisco is a trademark of Cisco Systems, Inc. OpenCert Academy is not affiliated with Cisco."
+}
+```
 
+:::warning Common pitfalls
 - Declaring a path healthy from one manual ping when scheduled IP SLA samples show afternoon spikes.
 - Expecting one way delay accuracy without enabling a responder on the target device.
 - Setting thresholds so low that routine variation creates an unusable alert storm.
 - Attaching an EEM remediation applet before observing threshold behavior over several days.
 - Claiming server application slowness is proven when probes only measure network delivery to the server address.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match operation type to reachability, jitter, TCP connect or per hop path questions.
 - Configure operation, frequency, timeout, schedule and responder where required.
 - Read statistics for successes, failures, average delay and maximum delay.
 - Add threshold reactions only with application based values and verified logging.
+:::
+
+:::predict During the same five minutes, the voice VLAN IP SLA UDP jitter probe reports loss and high jitter while ICMP echo stays below threshold. What should be aligned before assigning fault to the provider?
+Confirm probe source, operation, responder, timestamps, and local queue counters.
+:::
+
+## Case review and decision evidence
+
+At 09:00 the branch reports voice complaints. An IP SLA UDP jitter operation to the provider responder records 24 ms average jitter and 0.4 percent loss, while an ICMP echo operation to the same address remains below its configured threshold. The first competing explanation is endpoint congestion, but the synchronized measurements and a clean LAN interface queue make that less likely. The second is responder behavior: an ICMP responder may answer promptly while the UDP path experiences queueing, so echo success does not disprove voice impairment. Review operation type, source interface, destination, schedule, timeout, and responder configuration before comparing results. Then inspect successive samples rather than one threshold crossing. If the jitter operation is sourced from a different interface than production voice, it may measure a different route and invalidate the inference. Correlate timestamps with provider counters and local QoS drops. Keep the SLA probe rate bounded and its target stable. A threshold reaction can alert or change routing, but a reaction is not itself proof of the fault domain. Document the probe configuration and baseline so the provider can reproduce the measurement.
+
+A green reachability probe and a degraded jitter probe can both be accurate because they test different traffic characteristics. Resolve the apparent contradiction by aligning path, source, operation, and timestamp.
 
 ## Summary
 

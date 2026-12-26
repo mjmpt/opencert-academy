@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Three automation tools configure the same routers through three different text scrapes. Each tool breaks after a software upgrade changes an interface name or a prompt. The platform team proposes YANG models exposed through NETCONF and RESTCONF so clients address modeled data instead of terminal screens. The engineer must explain what a data modeling language contributes, how modules and identities organize a model and why validation improves when syntax comes from a schema.
+:::
 
 ## What you need to know
 
@@ -83,20 +83,24 @@ The automation team then generates client stubs from the interface model and sta
 | Identity hierarchy | Extensible type values under a base identity | Standard type with device specific additions |
 | Range and default | Constraints and fallback values in schema | Validation before configuration is applied |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Calling YANG a transport protocol instead of the modeling language NETCONF and RESTCONF use.
 - Expecting a schema valid payload to guarantee correct operational intent.
 - Addressing list entries without the key leaf that identifies each interface.
 - Assuming standard modules cover every platform feature that native models expose.
 - Scraping CLI output after a model path exists and reintroducing upgrade fragility.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define YANG as a schema for configuration and state independent of encoding.
 - Recognize modules, namespaces, lists, keys, identities and augment concepts.
 - Name benefits: validation, discovery, tooling generation and protocol independence.
 - Contrast standard model portability with native model platform coverage.
+:::
+
+:::predict A change review shows a NETCONF payload with a leaf named `admin-status`, but the team cannot tell its allowed values or parent container from the payload alone. What evidence should the engineer consult?
+Consult the applicable YANG module and revision. It defines the schema hierarchy, data types, constraints and permitted values for the leaf.
+:::
 
 ## Summary
 

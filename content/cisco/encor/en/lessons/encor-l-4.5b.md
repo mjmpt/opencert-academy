@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A university help desk receives a vague ticket: wireless feels slow near the engineering building every afternoon. Manual checks on one controller show radios up and clients associated, yet classes still stall. The operations lead opens Cisco Catalyst Center assurance views, correlates client health, access point radio data, switch uplink counters and application delivery evidence, then reviews an AI assisted insight that groups similar past incidents. The team must explain what the platform suggests, what device evidence proves and where a human decision remains mandatory.
+:::
 
 ## What you need to know
 
@@ -72,20 +72,77 @@ The operator records the AI assisted insight as a suggestion that matched verifi
 | Verification | Issue timeline stays visible in one place | Prove mechanism with CLI, controller or capture output |
 | Closeout | Post change health compared with baseline | Confirm symptom pattern disappears under load |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "encor-4-5b-4-5b-branch",
+  "type": "branch",
+  "title": "Trace a client denial",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "Assurance shows one client with repeated authentication failures, but the AP and switch ports have stable uptime. What is the next comparison?",
+      "choices": [
+        {
+          "label": "Replace the AP based on the number of authentication events.",
+          "verdict": "avoid",
+          "outcome": "The affected identity has yet to be isolated.",
+          "explain": "One client's failures do not establish that the AP fails for other clients."
+        },
+        {
+          "label": "Match client identity and event timestamps, then compare the affected client with a working client on the same AP.",
+          "verdict": "best",
+          "outcome": "The working client provides a control for the same AP.",
+          "explain": "Stable infrastructure counters reduce the case for a port outage. A controlled client comparison tests whether the symptom follows the identity.",
+          "next": "resolution"
+        }
+      ]
+    },
+    "resolution": {
+      "prompt": "Failures continue for the same identity on a second AP, while another client authenticates on both APs. What should the ticket focus on?",
+      "choices": [
+        {
+          "label": "Investigate identity policy or credential state through the approved support workflow, preserving the denial events and checking a new session.",
+          "verdict": "best",
+          "outcome": "A fresh sign-in tests the suspected identity issue.",
+          "explain": "The failure follows the identity across APs while a control client works. That evidence supports an identity or policy path, not an AP replacement."
+        },
+        {
+          "label": "Move the client back to the first AP and close the case.",
+          "verdict": "avoid",
+          "outcome": "The denial persists across locations.",
+          "explain": "Moving between two APs already tested leaves the common identity condition unchanged."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Cisco network operations exercise. Cisco is a trademark of Cisco Systems, Inc. OpenCert Academy is not affiliated with Cisco."
+}
+```
 
+:::warning Common pitfalls
 - Restarting wireless services because a dashboard score fell, without reading switch uplink counters.
 - Treating an AI ranked insight as root cause proof instead of a triage suggestion.
 - Trusting assurance views built from devices missing inventory, credentials or synchronized clocks.
 - Refreshing health scores after a change on a quiet network and declaring the afternoon fault fixed.
 - Ignoring client level data governance when opening assurance views during an incident.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe assurance correlation across client, device and infrastructure health domains.
 - Contrast traditional threshold workflows with AI assisted pattern ranking.
 - State telemetry prerequisites: inventory, credentials, reachability and synchronized time.
 - Keep mechanism proof and change approval with the operator after platform triage.
+:::
+
+:::predict Assurance links repeated authentication failures to a client, but the AP and switch show stable uptime and neighboring clients work. What comparison should guide the next step?
+Match identity and timestamps, then compare the affected client with a working client on the same AP.
+:::
+
+## Case review and decision evidence
+
+At 10:14 assurance links a wireless client disconnect to an access switch port. The client record shows repeated authentication failures, while the port telemetry reports no link flap and neighboring clients remain connected. A broad inference that the switch is faulty conflicts with the stable port and localized identity failures. Check whether the client identity, AP association, authentication server response, and event timestamps refer to the same session. A stale client mapping or clock skew can create a misleading correlation. Compare a working client on the same AP and the affected client on another approved access point, changing one condition at a time. If failures follow the identity, investigate its policy or credentials through normal support procedures. If they follow one AP, inspect that AP and its uplink. AI-generated summaries can help prioritize these records, but they do not prove causation and may inherit gaps from telemetry. Preserve raw event references, confirm the affected time window, and have an operator validate any proposed remediation before changing access policy. Close only when a new client session succeeds and the evidence points to the corrected layer.
+
+Correlated events are useful for choosing the next check, but correlation can be false when identifiers are stale or clocks differ. Verify identity and timestamps before acting on an automated incident narrative.
 
 ## Summary
 

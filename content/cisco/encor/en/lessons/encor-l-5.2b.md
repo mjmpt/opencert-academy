@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 During a network incident a core router stops answering SSH and SNMP for several minutes while user traffic continues to forward. Interface counters show a flood of packets addressed to the router itself, far beyond normal management rates. The team suspects the control plane is starved by traffic nobody needs the device to process. The fix uses Control Plane Policing with class maps for management, routing and scavenger traffic. The lesson explains how CoPP differs from interface ACLs and QoS policing on transit traffic.
+:::
 
 ## What you need to know
 
@@ -74,20 +74,77 @@ The team tunes one rate after observing legitimate file transfer bursts exceed t
 | Management line controls | Sessions attempting VTY or console login | Unauthorized or weak operator access |
 | Transit QoS policing | User packets crossing congested interfaces | Bulk classes crowding voice on a link |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "encor-5-2b-5-2b-branch",
+  "type": "branch",
+  "title": "Check management traffic under CoPP",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "Jump-host SSH is intermittent. CoPP shows drops only in the management class; routing class counters are conforming. What evidence should guide the change?",
+      "choices": [
+        {
+          "label": "Increase the routing class rate because SSH uses a routed path.",
+          "verdict": "avoid",
+          "outcome": "Management drops continue.",
+          "explain": "The observed drops belong to a different class. A routing policy change leaves the measured limit intact."
+        },
+        {
+          "label": "Compare management class matches and drop counters with representative login and transfer bursts, then adjust that class through change control.",
+          "verdict": "best",
+          "outcome": "The proposed rate follows measured demand.",
+          "explain": "The counters localize drops to the management allocation. Evidence-based tuning preserves the other protected classes.",
+          "next": "resolution"
+        }
+      ]
+    },
+    "resolution": {
+      "prompt": "A measured adjustment stops drops during normal approved sessions. What should the engineer verify before closing?",
+      "choices": [
+        {
+          "label": "Accept the first successful login as the only closure test.",
+          "verdict": "avoid",
+          "outcome": "Burst behavior remains untested.",
+          "explain": "One session cannot represent a normal peak or demonstrate that routing remains stable."
+        },
+        {
+          "label": "Observe management response and class counters during normal use, confirm routing adjacencies remain stable, and record the before and after rates.",
+          "verdict": "best",
+          "outcome": "Both access and routing stability are documented.",
+          "explain": "The ticket needs service evidence and proof that routing protection remains effective, not only a changed configuration."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Cisco network operations exercise. Cisco is a trademark of Cisco Systems, Inc. OpenCert Academy is not affiliated with Cisco."
+}
+```
 
+:::warning Common pitfalls
 - Attaching a CoPP style policy to a physical interface and calling it processor protection.
 - Rate limiting routing protocol traffic so aggressively that convergence bursts flap adjacencies.
 - Setting SSH rates from a template without measuring legitimate operator bursts at the site.
 - Disabling CoPP entirely when one class rate proves too low for legitimate management.
 - Expecting CoPP to filter transit user traffic that never reaches the device processor.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify control plane packets by destination to the device rather than transit forwarding.
 - Attach CoPP policy under the control-plane context and verify per class counters.
 - Rate routing, management and default classes from legitimate traffic expectations.
 - Separate CoPP processor protection from interface ACL filtering and transit QoS.
+:::
+
+:::predict Jump-host SSH becomes intermittent after CoPP deployment. Only the management class has exceed drops; routing counters conform. Which evidence should guide remediation?
+Compare management matches and drops with normal login bursts, then tune only that class through change control.
+:::
+
+## Case review and decision evidence
+
+After a CoPP policy rollout, SSH from the approved jump host becomes intermittent while transit traffic remains steady. The control-plane policy counters show exceed drops in the management class; routing-class counters remain conforming. One hypothesis is a WAN ACL blocking SSH, but the class-specific drops and continued arrival of management packets show they reach the processor. Another is a routing flood, but routing counters do not support it. Compare the configured management rate with a baseline that includes login bursts and approved file transfers. Inspect class match criteria so routing or management packets are not accidentally classified into the default class. Raise only the measured class allocation through change control, then observe conforming and exceeded counters during representative use. Do not remove the entire policy, since that would also remove processor protection for other classes. Verify adjacency stability and management response after adjustment. Preserve the observed rates and timestamps as evidence for later tuning. The control plane attachment point matters: a similar policy attached to an interface would police transit traffic and would not explain these processor counters.
+
+The per-class drop pattern locates the symptom in management policing. Stable routing-class counters and packets arriving at the control plane weaken the ACL and routing-flood explanations.
 
 ## Summary
 

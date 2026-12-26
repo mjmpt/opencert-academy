@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A network automation group supports both campus switches through Catalyst Center and branch edges through Cisco Catalyst SD-WAN Manager, formerly vManage. A new hire assumes both platforms share one API catalog because both use HTTPS and JSON. The lead must contrast resource models, device identity concepts and write risk so integrations target the right controller with the right identifiers. The lesson keeps endpoint memorization light and emphasizes describe level differences the blueprint expects.
+:::
 
 ## What you need to know
 
@@ -73,20 +73,71 @@ The operating standard that follows has a shared chapter and two estate chapters
 | Typical write risk | Template pushes alter many device configurations | Policy pushes alter path preference for applications |
 | Verification signal | Compliance state and client assurance health | Tunnel state, OMP routes and app statistics |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Copying a campus device identifier into a WAN tunnel query because both responses use JSON.
 - Assuming identical session mechanics across controllers because both use HTTPS tokens.
 - Verifying a WAN policy push with campus compliance output that cannot see tunnels.
 - Granting one shared powerful identity to reporting integrations on both platforms.
 - Publishing endpoint memorization instead of estate, resource and identifier distinctions.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose the controller by estate vocabulary: campus inventory versus WAN overlay state.
 - Keep identifier semantics attached to their resource family in every request.
 - State staged rollout and estate specific verification for write operations.
 - Transfer token, pagination and logging hygiene patterns across both platforms.
+:::
+
+:::predict A campus template job targets switches by hostname and reports compliant configuration. A WAN query uses system IP and reports an edge tunnel down while application traffic is affected. Which controller context and follow-up evidence fit each finding?
+Treat the switch template and compliance result as Catalyst Center campus context. Treat the edge, tunnel and application symptoms as SD-WAN Manager context, then inspect tunnel and route or application statistics before changing policy.
+:::
+
+```oca-lab
+{
+  "id": "encor-l-6.4b-branch",
+  "type": "branch",
+  "title": "Choose controller evidence by estate",
+  "prompt": "Choose the response supported by the operational evidence, then reassess after the follow-up fact.",
+  "start": "decision",
+  "nodes": {
+    "decision": {
+      "prompt": "A campus switch template reports partial completion while an SD-WAN edge has a down tunnel and affected application traffic. What is the first review?",
+      "choices": [
+        {
+          "label": "Use the campus compliance result as proof that the WAN tunnel policy is healthy.",
+          "verdict": "avoid",
+          "outcome": "Wrong estate evidence",
+          "explain": "Campus configuration compliance does not establish SD-WAN tunnel or application health."
+        },
+        {
+          "label": "Review Catalyst Center per-device deployment results and separately inspect SD-WAN Manager tunnel and application evidence.",
+          "verdict": "best",
+          "outcome": "Estate-specific review",
+          "explain": "The symptoms belong to different managed estates and require their respective resource and state evidence.",
+          "next": "followup"
+        }
+      ]
+    },
+    "followup": {
+      "prompt": "The campus task shows one failed switch, while the WAN tunnel is now up but application performance remains poor. What follows?",
+      "choices": [
+        {
+          "label": "Investigate the failed switch result and inspect WAN route or application statistics before any scoped change.",
+          "verdict": "best",
+          "outcome": "Targeted diagnosis",
+          "explain": "Each follow-up uses evidence suited to the affected resource and avoids an unjustified broad deployment."
+        },
+        {
+          "label": "Repeat both writes across the full estate to force consistent state.",
+          "verdict": "avoid",
+          "outcome": "Unscoped mutation",
+          "explain": "The evidence points to separate conditions; broad writes could expand impact without diagnosis."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

@@ -21,9 +21,13 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 During a network review a hospital floor loses voice calls for ninety seconds when its main distribution switch reboots for a software upgrade. The access switches stay powered, the phones reconnect, yet calls drop because the default gateway and several routes vanish together. The change record shows one distribution device, one gateway address and no standby plan. The engineer must explain how redundant hardware, a first hop redundancy protocol and stateful switchover work together, and must state what each mechanism does not fix. The review board wants a design that survives a single device failure without pretending that every failure disappears.
+:::
+
+:::predict On the hospital floor, access switches remain up but one distribution reboot removes the gateway and routes for ninety seconds; which two availability layers address the evidence?
+Pair distribution devices and provide a first hop redundancy protocol for the shared gateway. SSO can reduce supervisor switchover disruption on supported platforms, but it does not replace a second gateway device or diverse links.
+:::
 
 ## What you need to know
 
@@ -81,20 +85,68 @@ During the controlled test the team shuts the active supervisor on the core and 
 | SSO supervisor switchover | Active supervisor failure or replacement | Failure of the whole chassis or its power feeds |
 | In service upgrade | Downtime during a planned version change | An unplanned hardware failure before the upgrade |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "encor-11b-campus-ha-review",
+  "title": "Trace the hospital gateway interruption",
+  "type": "branch",
+  "start": "gateway",
+  "nodes": {
+    "gateway": {
+      "prompt": "During the floor outage, access switches stayed powered, but the distribution reboot removed the shared gateway and routes. What is the first design gap to resolve?",
+      "choices": [
+        {
+          "label": "Enable preempt on the existing distribution device",
+          "verdict": "avoid",
+          "outcome": "Preempt controls role preference after recovery, not gateway survival during reboot.",
+          "explain": "The device that owns the gateway is still unavailable during the observed interruption, so preempt alone changes no failover path."
+        },
+        {
+          "label": "Add a peer distribution device and a first hop redundancy protocol for the gateway",
+          "next": "switchover",
+          "verdict": "best",
+          "outcome": "A second gateway-capable device can own the virtual gateway after a peer failure.",
+          "explain": "The ticket names loss of both gateway and routes with one chassis. Redundant power on that chassis would not remove this single-device failure domain."
+        }
+      ]
+    },
+    "switchover": {
+      "prompt": "After adding the peer, a supervisor switchover still interrupts routing adjacencies. Which evidence should guide the next availability change?",
+      "choices": [
+        {
+          "label": "Add another access switch because access devices stayed powered",
+          "verdict": "avoid",
+          "outcome": "Access redundancy does not preserve the supervisor state or routing process.",
+          "explain": "The access layer remained available in the original event. The newly reported interruption follows a supervisor switchover, so the control plane is the relevant layer."
+        },
+        {
+          "label": "Check platform support and configuration for SSO, then test routing and gateway behavior during a controlled switchover",
+          "verdict": "best",
+          "outcome": "SSO can preserve supervisor state on supported systems while the gateway peer covers chassis failure.",
+          "explain": "The remaining evidence is a supervisor event on a surviving device. Verify actual platform capability and dependent protocols during the planned test."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Calling SSO a gateway protocol and expecting host gateway addresses to stay stable during a supervisor change.
 - Adding a second gateway router while both routers still connect through one access switch or one powered feed.
 - Enabling preempt without understanding that a recovered higher priority router will retake the active role.
 - Assuming redundant power supplies alone satisfy a stem about gateway loss after a device reboot.
 - Testing only the protocol state and never measuring the interruption from the user or voice phone view.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match a failure (cable, gateway, supervisor) to link redundancy, a first hop protocol or SSO.
 - Read standby output and name the active device, priority, preempt state and virtual address.
 - State what SSO preserves: routing and forwarding state between supervisors.
 - Name a limit of every availability mechanism instead of claiming total protection.
+:::
+
+## Case decision lab
 
 ## Summary
 

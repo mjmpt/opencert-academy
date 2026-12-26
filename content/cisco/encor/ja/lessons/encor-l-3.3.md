@@ -1,14 +1,49 @@
 ---
 id: encor-l-3.3
 exam: encor
+exam_version: v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network
+  Core Technologies')
+objective_ids:
+- encor-3.3
 lang: ja
-title: "IP サービス: NTP と PTP 時刻、NAT と PAT、ファーストホップ冗長"
-summary: "NTP はエンタープライズ クロックを揃え、オフセットがログ相関品質を証明します。PTP はグランドマスター クロック下で精密な同期を追求します。Static NAT は 1 ホストを公開し、PAT は少数アドレス上に多数ホストをオーバーロードします。変換方向はアウトバウンドで inside local から inside global へ従います。HSRP と VRRP はレイヤ3 デバイス間で 1 つの仮想ゲートウェイアドレスを維持します。"
+title: 'IP サービス: NTP と PTP 時刻、NAT と PAT、ファーストホップ冗長'
+summary: NTP はエンタープライズ クロックを揃え、オフセットがログ相関品質を証明します。PTP はグランドマスター クロック下で精密な同期を追求します。Static NAT は 1 ホストを公開し、PAT は少数アドレス上に多数ホストをオーバーロードします。変換方向はアウトバウンドで
+  inside local から inside global へ従います。HSRP と VRRP はレイヤ3 デバイス間で 1 つの仮想ゲートウェイアドレスを維持します。
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc5905.txt
+  title: RFC 5905, Network Time Protocol Version 4 (IETF)
+  checked: 2026-12-10
+  expect:
+  - Network Time Protocol Version 4
+- url: https://standards.ieee.org/ieee/1588/6825/
+  title: IEEE 1588-2019, Precision Clock Synchronization Protocol (IEEE)
+  checked: 2026-12-10
+  expect:
+  - Precision Clock Synchronization Protocol
+- url: https://www.rfc-editor.org/rfc/rfc3022.txt
+  title: RFC 3022, Traditional IP Network Address Translator (IETF)
+  checked: 2026-12-10
+  expect:
+  - Network Address Translator
+- url: https://www.rfc-editor.org/rfc/rfc5798.txt
+  title: RFC 5798, Virtual Router Redundancy Protocol for IPv6 (IETF)
+  checked: 2026-12-10
+  expect:
+  - Virtual Router Redundancy Protocol
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 セキュリティ監査で、1 週間に関係のない 3 つの所見が見つかりました。スイッチ ログのタイムスタンプが 3 分ずれ、外部パートナーはエッジ ルーター背後の公開テスト サーバーに到達できず、クローゼット ゲートウェイ障害により 40 ホストを手作業で再アドレス付けしなければならなくなりました。ネットワーク担当者は、NTP と PTP をデバイス出力から解釈し、明確な内側と外側の視点で NAT と PAT を設定し、HSRP または VRRP を設定して、ホストがアドレス付けを変えずにゲートウェイ障害に耐えるようにしなければなりません。各所見は管理的に見えますが、それぞれ調査や顧客接続を止めることがあります。
+:::
 
 ## 押さえておくべきこと
 
@@ -57,20 +92,24 @@ P   Group 20  Priority 110  State Active  Virtual IP 10.60.0.254
 | Static NAT | 1 内部ホストを 1 外部アドレスで公開する | インバウンド テスト後の変換タプル |
 | HSRP または VRRP | ルーター間で 1 仮想ゲートウェイを維持する | 仮想 IP 付きアクティブとスタンバイ状態 |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - 大きなオフセット値を無視しながら、synchronized という語について NTP 出力だけを読むこと。
 - 専用公開サーバーについてクリーンな答えとして PAT オーバーロードを推奨すること。
 - 変換テーブルを読むときに inside local と inside global を逆転させること。
 - レイヤ3 VLAN インターフェイスを所有しないアクセス スイッチにゲートウェイ プロトコルをインストールすること。
 - 生成されたフローを作らずに NAT をテストし、空テーブルが障害を証明すると結論すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - NTP アソシエーション、オフセット、strata を解釈し、PTP グランドマスター同期と対比すること。
 - 正しい inside と outside 方向で static NAT、dynamic NAT、PAT を設定すること。
 - 優先度、タイマー、トラッキング、preempt の知識とともに HSRP または VRRP グループを設定すること。
 - 各サービスを独自出力で検証すること: アソシエーション、変換、スタンバイ状態。
+:::
+
+:::predict ネットワーク変更後、支店のアプリケーションは IP アドレスでは動作しますが、ホスト名では失敗します。NTP は同期済みで、デフォルトルートもあります。NAT を変更する前に収集すべき対象を絞った証拠は何ですか？
+影響を受けたクライアントと正常なクライアントの resolver 設定および問い合わせ結果を比較します。返されたアドレスと検索サフィックスも確認します。IP 直指定で経路が正常なのに名前解決が失敗または誤答するなら、問題は転送より上位にあり、NAT 変更の根拠にはなりません。
+:::
 
 ## まとめ
 

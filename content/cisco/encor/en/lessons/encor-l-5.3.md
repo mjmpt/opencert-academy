@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A cloud operations team exposes a small REST API that reads interface state from branch routers for a dashboard. The first version relies on a long lived administrator password sent over basic authentication and a shared API key embedded in scripts. A security review requires HTTPS everywhere, short lived bearer tokens, least privilege scopes and an audit trail per client. The engineer must describe how transport security, token issuance and authorization checks combine before any API design details matter.
+:::
 
 ## What you need to know
 
@@ -82,20 +82,30 @@ The remediation record also removes the long lived password from scripts. Automa
 | Authorization scope | May this caller perform this method on this resource | Read token accepted for a configuration PUT |
 | Audit logging | Who requested what with which outcome | Incident review cannot attribute API calls |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Calling base64 encoded basic credentials encrypted when HTTPS is absent.
 - Embedding a long lived token in scripts that are committed to source control.
 - Granting write scopes to a dashboard that only needs interface reads.
 - Treating a valid token as approval for every method on every resource.
 - Returning detailed internal errors that help an attacker map the API surface.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Require validated HTTPS before discussing tokens, keys or basic credentials.
 - Separate credential proof, client identity and delegated scoped permission.
 - Enforce least privilege authorization per method and resource with denial tests.
 - State secret handling, rotation, rate limiting and audit logging expectations.
+:::
+
+:::predict An HTTPS API request gets 401. Certificate validation succeeds and the token is unexpired, but its audience names another service. What is the next action?
+Request a token for the intended API audience, then test the required read scope with a harmless GET.
+:::
+
+## Case review and decision evidence
+
+A monitoring client receives HTTP 401 after its script was moved to a new host. The request uses HTTPS and the server certificate validates, but the API audit record says the bearer token audience does not match this service. A competing explanation is an expired token; checking expiry shows it remains valid. A second possibility is insufficient scope, but the request is rejected before the required read scope is evaluated. Obtain a token for the intended API audience through the approved client flow, then verify the read scope and retry a harmless GET. Do not copy a long-lived administrator token into the new script as a shortcut. Keep TLS certificate validation enabled; successful encryption cannot make a token intended for another service acceptable. Confirm that logs omit token values while retaining client identity, requested resource, outcome, and timestamp. If the same client later attempts a write, authorization should deny it even when the token is valid for read access. This sequence distinguishes transport trust, token validity, and resource authorization, and provides a minimal test for each layer.
+
+A valid, unexpired token can still be rejected because it was issued for a different audience. Fix token issuance context first, then evaluate scope and method authorization independently.
 
 ## Summary
 

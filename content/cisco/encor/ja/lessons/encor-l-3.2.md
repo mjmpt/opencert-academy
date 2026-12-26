@@ -1,14 +1,39 @@
 ---
 id: encor-l-3.2
 exam: encor
+exam_version: v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network
+  Core Technologies')
+objective_ids:
+- encor-3.2
 lang: ja
-title: "レイヤ3 ルーティングの選択: エンタープライズにおける EIGRP と OSPF の比較"
-summary: "OSPF ルーターはエリア内部でリンク ステート データベースを共有し、SPF をローカルで実行します。EIGRP DUAL は距離値により successor と feasible successor を追跡します。feasibility により、条件が満たされればクエリなしの即時バックアップが可能になります。OSPF のサマライゼーションはエリア境界に集中し、EIGRP は選ばれた境界で行います。管理距離がプロトコル間のルート選択を決めることがあります。"
+title: 'レイヤ3 ルーティングの選択: エンタープライズにおける EIGRP と OSPF の比較'
+summary: OSPF ルーターはエリア内部でリンク ステート データベースを共有し、SPF をローカルで実行します。EIGRP DUAL は距離値により successor と feasible successor を追跡します。feasibility により、条件が満たされればクエリなしの即時バックアップが可能になります。OSPF
+  のサマライゼーションはエリア境界に集中し、EIGRP は選ばれた境界で行います。管理距離がプロトコル間のルート選択を決めることがあります。
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc7868.txt
+  title: RFC 7868, Cisco EIGRP (IETF)
+  checked: 2026-12-10
+  expect:
+  - Enhanced Interior Gateway Routing Protocol
+- url: https://www.rfc-editor.org/rfc/rfc2328.txt
+  title: RFC 2328, OSPF Version 2 (IETF)
+  checked: 2026-12-10
+  expect:
+  - OSPF Version 2
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 製造グループは現在、全社で 1 つのルーティング プロトコルを運用しており、どこも EIGRP に標準化するか、最大の工場を OSPF へ移行するかを評価しています。運用担当リードは公平な比較を求めます。収束振る舞い、アドレス ファミリ サポート、サマライゼーション制御、スケーリング境界、運用上の習熟度です。設計会議は個人的好みではなくプロトコル機構に基づく推奨を必要とし、このレッスンは学生がスローガンを暗記せず比較問題に答える信頼できる方法を与えるしなければなりません。
+:::
 
 ## 押さえておくべきこと
 
@@ -61,20 +86,70 @@ P 10.44.0.0/24, 1 successors, FD is 28160
 | バックアップ経路 | データベース変更後に再計算 | Feasible successor は即時切り替え可能 |
 | 試験語彙 | LSA、エリア ID、コスト、Full 隣接関係 | Reported distance、feasible distance、successor |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - OSPF バックアップ経路を feasible successor と呼び、DUAL 語彙をリンク ステート プロトコルに持ち込むこと。
 - EIGRP は障害中に常時クエリすると仮定し、feasibility 条件確認を無視すること。
 - 1 ルーターで OSPF 参照帯域を変え、ローカル経路影響のみを期待すること。
 - DUAL クエリがエンタープライズ全体に及ぶほど広く、クエリ リージョン内部で EIGRP をサマライズすること。
 - 管理距離がプロトコル間を決めるのに、メトリックだけでルートを選ぶこと。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - OSPF リンク ステート エリアと EIGRP DUAL feasibility を、語彙と振る舞いで比較すること。
 - 各プロトコルの隣接およびトポロジ出力を読み、バックアップ機構に名前を付けること。
 - OSPF と EIGRP ルートが 1 プレフィックスで競合するときに管理距離を使うこと。
 - スケール、階層、ベンダーの手がかりを、問題文が表すプロトコル パターンに合わせること。
+:::
+
+:::predict リンク移行後、OSPF ネイバーが ExStart のままです。両ルーター間の ping は成功し、他拠点では隣接関係が安定しています。最初の設定比較では何の証拠を確認すべきですか？
+両インターフェイスの MTU と OSPF network および area パラメーターを比較し、database description の交換を確認します。ping 成功は基本的な到達性を示しますが、データベース交換の互換性までは示しません。この状態では MTU 不一致が有力な説明です。
+:::
+
+```oca-lab
+{
+  "id": "encor32-ospf-adjacency",
+  "type": "branch",
+  "title": "OSPF 隣接関係の証拠判断",
+  "start": "step1",
+  "nodes": {
+    "step1": {
+      "prompt": "有線で接続した隣接機器間で小さな ping は通りますが、OSPF のデータベース交換が止まります。両端の MTU が異なります。何を先に直しますか。",
+      "choices": [
+        {
+          "label": "両端を確認してから、文書化されたインターフェイス MTU に合わせ、隣接関係を再確認する。",
+          "outcome": "両インターフェイスの MTU 値が異なり、database description の交換が停止しています。",
+          "verdict": "best",
+          "explain": "変更管理の下で意図した MTU に合わせ、ネイバーが Full に到達することを確認します。",
+          "next": "step2"
+        },
+        {
+          "label": "ping が成功するので送信電力を上げる。",
+          "outcome": "データベース交換時のパケットサイズの上限は両端で異なるままです。",
+          "verdict": "avoid",
+          "explain": "送信出力を変えても OSPF の隣接機器が通知する MTU 値は一致しません。"
+        }
+      ]
+    },
+    "step2": {
+      "prompt": "MTU は一致しました。同じ拠点の別の隣接関係がテンプレート変更後も確立しません。何を比較しますか。",
+      "choices": [
+        {
+          "label": "この隣接関係の両端で area と network type を比較する。",
+          "outcome": "両端の area は一致していますが、network type が異なります。",
+          "verdict": "best",
+          "explain": "意図しないインターフェイス設定を修正し、無関係な隣接関係に影響を与えず、このネイバーを観察します。"
+        },
+        {
+          "label": "直ちに拠点全体のルーティングプロセスをすべてクリアする。",
+          "outcome": "正常な隣接関係まで再確立が必要になります。",
+          "verdict": "avoid",
+          "explain": "拠点全体をリセットすると正常な経路が中断し、テンプレートの不一致は残ります。"
+        }
+      ]
+    }
+  }
+}
+```
 
 ## まとめ
 

@@ -21,9 +21,13 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A regional retailer with three warehouses and a head office asks why its flat network keeps slowing down whenever a new branch is added. Every site was built as one large routed network with VLANs stretched across buildings, and the help desk tickets mention broadcast storms, slow spanning tree convergence and routers that carry traffic between desktops in the same warehouse. The network lead must propose a design model that separates access, distribution and core roles, explains where switches and routers belong, and shows how a fabric or a cloud managed edge changes the same decisions. The proposal has to be defensible in a change board meeting, not only in an exam answer.
+:::
+
+:::predict The retailer has three warehouses, rising east west traffic, repeated broadcast complaints and a small network team; which design choice best bounds failure domains while keeping operations supportable?
+A three tier campus is justified if the warehouse blocks and growth require distinct aggregation and core roles; keep gateways and policy at distribution, and validate uplink capacity and operations staffing before rollout. A two tier design remains reasonable for a compact site, but the stated multi-site growth and symptoms make the present flat design a poor fit.
+:::
 
 ## What you need to know
 
@@ -81,20 +85,20 @@ In the change proposal the engineer keeps a collapsed core at headquarters becau
 | Fabric campus | Sites that need controller based policy and templates | Controller errors propagate to many devices quickly |
 | Cloud breakout edge | Branches using software as a service daily | Local egress needs local firewall and DNS control |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Stretching one VLAN across buildings because an application was once installed that way, then blaming the application for broadcast problems.
 - Placing detailed user access lists on core devices and slowing the transit path that every building shares.
 - Choosing a fabric answer for a stem that describes a tiny site with no controller, no policy requirement and no automation goal.
 - Forcing all branch internet traffic through headquarters after the stem states that applications now run in regional cloud services.
 - Confusing a routed uplink with a trunk because both use Ethernet cables and both can carry many VLANs upstream.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match a site size and failure requirement to a two tier, three tier, fabric or cloud connected pattern.
 - Name the device that owns a broadcast domain, a gateway address and a routing boundary in a diagram.
 - Decide whether traffic stays local, crosses a router or breaks out directly to a cloud service.
 - Recognize controller and template language as fabric design signals rather than traditional tier signals.
+:::
 
 ## Summary
 

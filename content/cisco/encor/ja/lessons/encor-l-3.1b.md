@@ -1,14 +1,39 @@
 ---
 id: encor-l-3.1b
 exam: encor
+exam_version: v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network
+  Core Technologies')
+objective_ids:
+- encor-3.1
 lang: ja
-title: "MST とスパニングツリー保護: root guard、BPDU guard、loop guard"
-summary: "MST は VLAN グループを、一致したリージョン設定内部のインスタンスへマッピングします。root guard は、決してルートになってはならないスイッチに面するポートをブロックします。BPDU guard は、BPDU を受け取るホスト エッジ ポートを errdisable します。loop guard は、期待された BPDU の到着が止まったときに反応します。guard 状態出力は、ブロックの原因となった予期しないイベントを記録します。"
+title: 'MST とスパニングツリー保護: root guard、BPDU guard、loop guard'
+summary: MST は VLAN グループを、一致したリージョン設定内部のインスタンスへマッピングします。root guard は、決してルートになってはならないスイッチに面するポートをブロックします。BPDU guard は、BPDU を受け取るホスト エッジ ポートを errdisable
+  します。loop guard は、期待された BPDU の到着が止まったときに反応します。guard 状態出力は、ブロックの原因となった予期しないイベントを記録します。
+origin: ai-draft
+sources:
+- url: https://standards.ieee.org/ieee/802.1Q/10323
+  title: IEEE 802.1Q-2022, Bridges and Bridged Networks (IEEE)
+  checked: 2026-12-10
+  expect:
+  - 802.1Q-2022
+- url: https://standards.ieee.org/ieee/802.3/6047/
+  title: IEEE 802.3, Ethernet (IEEE)
+  checked: 2026-12-10
+  expect:
+  - Ethernet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 キャンパスが配線クローゼットに部門スイッチを加え、新しいデバイスが予期せず財務 VLAN のスパニングツリー ルートになりました。財務トラフィックは午後いっぱいクローゼットを通ってトロンボーンし、ディストリビューション リンクに loop guard イベントが現れます。チームは複数スパニングツリー インスタンスを説明し、他のスイッチに面するポートに root guard を置き、ホスト エッジ ポートに BPDU guard を使うしなければなりません。このレッスンは、試験問題文が孤立したコマンドとして提示する 3 つの guard 機能とインスタンス マッピングを結び付けます。
+:::
 
 ## 押さえておくべきこと
 
@@ -62,20 +87,24 @@ DIST1# show interfaces status | include err-disabled
 | Loop guard | ポートへの期待 BPDU 到着停止 | BPDU 再開まで loop inconsistent |
 | MST マッピング確認 | リージョン名、リビジョン、VLAN マップ不一致 | 境界で別リージョンとして扱われるスイッチ |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - 本当の root ポートに root guard を置き、ルート ブリッジへの意図した経路をブロックすること。
 - BPDU が期待され必要なスイッチ間リンクに BPDU guard を使うこと。
 - MST リージョン外のスイッチでルート優先度を下げ、インスタンス制御を期待すること。
 - ホスト ポートで BPDU を送ったデバイスを特定せずに errdisable 状態をクリアすること。
 - Loop guard が表すイベントに root guard で答える欠落 BPDU 問題文。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - VLAN を MST インスタンスへマッピングし、リージョン名とリビジョンの一致を検証すること。
 - 非ルート方向から superior BPDU が到着したときに root guard を置くこと。
 - Portfast ホスト エッジに BPDU guard を置き、結果として errdisable に名前を付けること。
 - Superior BPDU ではなく欠落 BPDU で loop guard を区別すること。
+:::
+
+:::predict 光トランシーバー交換後、ディストリビューションリンクで断続的な損失が発生しています。インターフェイスは up のままですが、混雑時だけ入力エラーが増えます。ルーティングやキューポリシーを変更する前に、変更担当者は何を確認すべきですか？
+両端でサポート対象の光トランシーバーが一致していること、正しく装着されていること、取得可能な場合は光レベル、さらに速度と duplex の設定が一致していることを確認します。同じ時間帯のカウンター差分も比較します。リンク固有の物理エラーは、ルーティングポリシーより光トランシーバーまたは媒体の問題を示します。
+:::
 
 ## まとめ
 

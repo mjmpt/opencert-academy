@@ -21,9 +21,13 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A data center group wants to move tenant workloads between sites without renumbering every virtual machine. Current VLAN extensions force the same subnets across distant buildings and spanning tree faults travel with the workloads. The architect proposes LISP mapping between endpoint identifiers and routing locators, with tunnel routers at the edges. The review must explain what an EID is, what an RLOC is, why a mapping system replaces flooding and where LISP stops being the right answer for a small campus.
+:::
+
+:::predict A moved workload retains EID 10.80.20.15, the underlay reaches both edge RLOCs, but remote traffic still targets the old site; what should the operator verify?
+Verify the authoritative mapping registration and the ingress tunnel router cache entry for the EID. Underlay reachability to both RLOCs does not refresh stale endpoint location state.
+:::
 
 ## What you need to know
 
@@ -74,20 +78,20 @@ The pilot report records that boundary as a design limit rather than a product f
 | Map server | Collects registrations from edges | Forwarding user packets between sites |
 | Tunnel router | Encapsulates toward the resolved RLOC | Making the final routing decision for the underlay |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Calling the EID a locator because packets are addressed to it inside the tunnel.
 - Blaming underlay routing when a stale mapping cache sends traffic to the old site.
 - Proposing LISP for a single switch fault that spanning tree troubleshooting would solve.
 - Assuming mapping eliminates the need for reachable provider addresses between edges.
 - Blending LISP answers with VXLAN segment identifiers when the stem names EIDs and RLOCs.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define EID as stable identity and RLOC as current locator.
 - Describe map registration, resolution, caching and encapsulation by tunnel routers.
 - Explain workload movement without renumbering or VLAN stretching.
 - Name the mapping system as an availability dependency to operate and monitor.
+:::
 
 ## Summary
 

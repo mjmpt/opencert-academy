@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A service provider style automation team must push interface descriptions to forty routers without screen scraping CLI output. The team chooses NETCONF over SSH with YANG models for configuration transactions and RESTCONF over HTTPS for readable API testing. The engineer must explain the difference between candidate and running datastores, validate a change before commit and prove that a RESTCONF request altered only the intended interface.
+:::
 
 ## What you need to know
 
@@ -79,20 +79,30 @@ The negative test is recorded with equal care. A malformed edit targeting a none
 | Validate intent | validate operation on candidate data | Error response after an invalid write attempt |
 | Success signal | ok element in rpc-reply | 2xx HTTP status for the verb used |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Declaring production changed after editing candidate data that was never committed.
 - Treating a RESTCONF success status as proof without reading the running resource afterward.
 - Ignoring NETCONF error tags that name the exact invalid model element.
 - Running two writers against one device without lock discipline during an estate push.
 - Confusing a device RESTCONF resource with a Catalyst Center controller API resource.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Separate candidate, running and operational datastore reads in every verification step.
 - Map NETCONF operations and RESTCONF verbs to read, create, replace and delete intents.
 - Use validate and error replies to reject invalid model data before commit completes.
 - Confirm API changes with a device state read after the transaction succeeds.
+:::
+
+:::predict NETCONF returns an RPC error and running configuration retains the old description. What should be inspected before retrying the change?
+Read the complete RPC error and inspect candidate state, model namespace, leaf type, and device capabilities.
+:::
+
+## Case review and decision evidence
+
+A NETCONF edit-config request returns an RPC error after an engineer changes a description and a routing policy leaf. The running configuration still shows the old description. One possibility is a malformed namespace or data type; another is that validation rejected the policy leaf and the transaction did not apply. Read the full RPC error and inspect the candidate datastore before retrying. Confirm the YANG module revision, namespace, leaf type, and parent path against the device capabilities. Do not infer success from a TCP connection or HTTP status alone. If the device supports candidate configuration, use a lock when required, stage the intended changes, validate, commit, and verify running state. If RESTCONF is used instead, check the resource URI and response code and understand whether the operation targets a single resource or a broader configuration. Concurrent edits can invalidate assumptions even when syntax is sound. A lock conflict points to another session, not necessarily bad configuration. Capture before and after state, the transaction result, and a service-level check. If rollback is needed, restore the recorded intended state through the same controlled mechanism.
+
+A successful transport exchange does not guarantee that the modeled change was accepted or committed. Separate transport, model validation, transaction state, and operational verification.
 
 ## Summary
 

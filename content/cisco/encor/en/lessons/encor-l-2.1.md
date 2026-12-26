@@ -21,9 +21,13 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A training company runs its lab routers, firewalls and a print server on three aging physical hosts. Downtime for maintenance is growing because each device needs its own hardware window. The platform lead proposes consolidating the lab into virtual machines on two modern hosts with virtual switches, snapshots for classroom resets and a clear rule for which workloads stay physical. The network engineer must explain type 1 and type 2 hypervisors, what a virtual machine owns, and how virtual switching differs from a physical switch in the rack.
+:::
+
+:::predict The lab host reports a type 1 hypervisor, yet both virtual routers lose connectivity when one host uplink is unplugged; what does this evidence say about the fault domain?
+The hypervisor type does not provide network path redundancy. Both guests share a host uplink or virtual switch path, so inspect physical NIC teaming, uplink mapping and switch connectivity.
+:::
 
 ## What you need to know
 
@@ -74,20 +78,68 @@ The reset procedure writes the same layering into the run book. Students revert 
 | Guest movement | Live migration between hosts | Manual copy or import on one machine |
 | Main limit | Host failure can affect many guests | Host scheduling adds overhead and contention |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "encor-21-host-uplink-isolation",
+  "title": "Trace a virtual router connectivity loss",
+  "type": "branch",
+  "start": "shared-path",
+  "nodes": {
+    "shared-path": {
+      "prompt": "Two virtual routers lose connectivity when the same host uplink is unplugged. Their guest interfaces remain up. What is the first fault domain to inspect?",
+      "choices": [
+        {
+          "label": "Convert the guests to type 1 hypervisors",
+          "verdict": "avoid",
+          "outcome": "Hypervisor type does not add a second physical network path.",
+          "explain": "The fault followed one unplugged uplink. The guests already depend on the host network path, regardless of virtualization category."
+        },
+        {
+          "label": "Map each virtual switch uplink to physical NICs and verify redundant host connectivity",
+          "next": "placement",
+          "verdict": "best",
+          "outcome": "The shared host uplink is a common dependency for both guests.",
+          "explain": "Guest link state only confirms the virtual adapter. The simultaneous loss ties the failure to host switching or its physical uplink."
+        }
+      ]
+    },
+    "placement": {
+      "prompt": "A maintenance plan now shows both virtual routers placed on the same host, whose second NIC is not connected to a switch. What change directly reduces this shared risk?",
+      "choices": [
+        {
+          "label": "Connect and validate the second uplink, then distribute critical guests across hosts where supported",
+          "verdict": "best",
+          "outcome": "Network path and host placement both need independent failure domains.",
+          "explain": "A disconnected NIC is not redundancy. Independent tested uplinks and host placement address the two dependencies shown in the plan."
+        },
+        {
+          "label": "Take a snapshot before unplugging the active uplink",
+          "verdict": "avoid",
+          "outcome": "A snapshot records VM state but does not restore network forwarding.",
+          "explain": "The interruption is connectivity loss, not guest disk or configuration damage. Snapshot use does not change the switch path."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Calling any virtual switch a hypervisor and forgetting that guests still need a hypervisor to run.
 - Rebooting a guest operating system to fix a wrong port group VLAN assignment.
 - Placing production network functions on one host with no anti affinity or backup host plan.
 - Assuming a VM snapshot replaces a tested configuration backup for a network device.
 - Blaming a routing protocol when the virtual adapter is disconnected in the hypervisor console.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Classify a hypervisor scenario as type 1 bare metal or type 2 hosted by placement.
 - Name VM properties: virtual hardware, disks, snapshots, cloning and migration.
 - Locate forwarding decisions in the virtual switch, port group or physical switch.
 - Separate device virtualization from VRF, tunnel and overlay virtualization scopes.
+:::
+
+## Case decision lab
 
 ## Summary
 

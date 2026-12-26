@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A hospital group reviews its security architecture after a phishing incident reaches a workstation and malware attempts lateral movement toward imaging systems. The current design relies on one perimeter firewall and antivirus on servers. The security architect must place threat defense and endpoint controls across user access, data center segmentation and remote access, using current Cisco component names in plain language. The review board needs a layered design where each component answers a named attack step.
+:::
 
 ## What you need to know
 
@@ -74,20 +74,28 @@ The incident review records the residual paths honestly. A fully compromised but
 | Segmentation policy | Lateral movement from a compromised host | Question asks what else the attacker can reach |
 | Identity aware access | Wrong user or device reaching a resource | Policy follows identity across access methods |
 
-## Common pitfalls
+## Case evidence and competing explanations
 
+In the hospital ticket, the imaging workstation reaches its approved archive service, but its endpoint agent records an unexpected process tree and a new outbound session. Two explanations compete. A perimeter ACL change could block the destination, while endpoint detection could isolate the host. The destination alone does not establish that the archive service is malicious, and a broad ACL would interrupt every imaging workstation. The process evidence is local to one host, so the first containment action belongs to endpoint response, with identity policy moving that host into a quarantine group. The NGFW then blocks unauthorized egress at the zone boundary while preserving the explicit archive path for healthy systems. The team should compare the host alert timestamp with firewall session records and authentication identity before declaring a root cause. If the flow is permitted and the process is still abnormal, port filtering was never the relevant control. If several hosts show the same approved process and destination, investigate a deployment change before isolating the entire group. This evidence-based sequence keeps containment narrow and leaves the clinical service available.
+
+:::warning Common pitfalls
 - Describing a perimeter firewall as sufficient after malware is already executing on a workstation.
 - Permitting a destination port and assuming the application inside that port is authorized.
 - Quarantining a host at the network while forgetting endpoint cleanup and credential reset.
 - Designing zones by building geography instead of allowed communication paths and risk.
 - Claiming prevention is total and omitting detection, containment and recovery stages.
+:::
 
-## Exam focus
+:::predict The EDR record for workstation IMG-17 shows a suspicious child process at 09:14, while the NGFW log shows the workstation used its permitted HTTPS archive flow at 09:15. Which control should isolate IMG-17 first, and why is a blanket archive ACL change unsupported by these records?
+The endpoint response should quarantine IMG-17 through identity policy because the anomalous process evidence is host-specific. The firewall record confirms an allowed destination flow, not that every archive session is unsafe. Preserve the approved archive path for unaffected systems, then correlate process, identity, and flow evidence during investigation.
+:::
 
+:::exam-lens Exam focus
 - Match each attack step to threat defense, endpoint, NGFW or segmentation responsibility.
 - Contrast port based ACL decisions with application and identity aware NGFW policy.
 - Place posture and EDR signals into admission and quarantine workflows.
 - State blast radius limits by naming allowed and denied paths after compromise.
+:::
 
 ## Summary
 

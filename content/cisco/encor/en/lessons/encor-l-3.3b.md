@@ -33,9 +33,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A training department streams live classes to rooms in three buildings. Receivers join the stream correctly in one building and see nothing in another, even though unicast routing tests pass everywhere. The multicast design uses PIM sparse mode with a rendezvous point in the main building, IGMP on access switches and a separate source specific feed for a partner. The engineer must prove the reverse path forwarding check, locate the missing join and explain why SSM and BIDIR change the tree model for specific applications.
+:::
 
 ## What you need to know
 
@@ -88,20 +88,70 @@ The same check pattern then validates the partner SSM feed. The receiver joins a
 | BIDIR PIM | Shared bidirectional tree via designated forwarders | Many sources to many receivers |
 | MSDP | Active source exchange between PIM domains | Separate domains, independent RPs |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Debugging receiver joins when the mroute entry shows incoming interface Null from an RPF failure.
 - Expecting an RP for an SSM group and searching for a registration that the model never uses.
 - Treating IGMPv2 group joins as source specific when version 3 source lists are required.
 - Switching a many sender application to SSM because shortest paths sound faster in isolation.
 - Blaming unicast routing globally when only the multicast RIB lacks a source path.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Read mroute output for incoming interface, RPF neighbor and outgoing list state.
 - Select PIM sparse mode, SSM, BIDIR or MSDP from sender and domain shape.
 - Use IGMP version differences: group joins versus source specific joins.
 - Prove joins downstream separately from RPF correctness upstream.
+:::
+
+:::predict Users in one building cannot join a multicast training stream, while users in another building can. Unicast access to the source succeeds. What should the operations team compare to locate the multicast distribution gap?
+Inspect IGMP membership on the affected access segment and multicast route state toward the source, then compare the working segment. Missing membership suggests receiver signaling; present membership with no upstream multicast state suggests a routing or source-tree issue.
+:::
+
+```oca-lab
+{
+  "id": "encor33b-multicast-membership",
+  "type": "branch",
+  "title": "Multicast membership decision",
+  "start": "step1",
+  "nodes": {
+    "step1": {
+      "prompt": "One building receives the multicast stream. The other has working unicast but no video. Which local evidence matters first?",
+      "choices": [
+        {
+          "label": "Add a default route on the receiver VLAN.",
+          "outcome": "The new route gives no evidence that receivers joined the group.",
+          "verdict": "avoid",
+          "explain": "A default unicast route cannot substitute for receiver membership on the affected VLAN."
+        },
+        {
+          "label": "Check whether receivers joined the expected multicast group.",
+          "outcome": "No group membership appears on the affected VLAN although receivers report joining.",
+          "verdict": "best",
+          "explain": "Verify host reports and IGMP handling on the segment, then confirm membership appears.",
+          "next": "step2"
+        }
+      ]
+    },
+    "step2": {
+      "prompt": "The correct group appears in IGMP membership, yet the receiver sees no packets. Which evidence should the operator compare with the working building?",
+      "choices": [
+        {
+          "label": "Disable multicast filtering globally to force delivery.",
+          "outcome": "Other segments may receive unwanted multicast traffic.",
+          "verdict": "avoid",
+          "explain": "Removing filtering does not establish whether the upstream tree carries this source and group."
+        },
+        {
+          "label": "Verify the upstream multicast path and source-tree state for this group.",
+          "outcome": "The group is present locally but no upstream multicast route is installed.",
+          "verdict": "best",
+          "explain": "Trace the approved multicast routing configuration and verify the group route before closing the ticket."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

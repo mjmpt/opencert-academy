@@ -1,14 +1,38 @@
 ---
 id: encor-l-4.1
 exam: encor
+exam_version: v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network
+  Core Technologies')
+objective_ids:
+- encor-4.1
 lang: ja
-title: "ネットワーク問題の診断: ping、traceroute、SNMP、syslog"
-summary: "Ping は宛先応答品質を測り、traceroute は応答ホップをマッピングします。SNMP ポーリングとトラップは機構診断向けにカウンターとイベントを露出します。syslog タイムラインはクロックが揃うときに変更とユーザー影響を相関させます。物理エラーなしの出力ドロップは輻輳機構を示します。範囲、位置、機構の順序により、証拠がツール好みに先行します。"
+title: 'ネットワーク問題の診断: ping、traceroute、SNMP、syslog'
+summary: Ping は宛先応答品質を測り、traceroute は応答ホップをマッピングします。SNMP ポーリングとトラップは機構診断向けにカウンターとイベントを露出します。syslog タイムラインはクロックが揃うときに変更とユーザー影響を相関させます。物理エラーなしの出力ドロップは輻輳機構を示します。範囲、位置、機構の順序により、証拠がツール好みに先行します。
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc3411.txt
+  title: RFC 3411, An Architecture for Describing SNMP Management Frameworks (IETF)
+  checked: 2026-12-10
+  expect:
+  - Simple Network Management Protocol
+- url: https://www.rfc-editor.org/rfc/rfc5424.txt
+  title: RFC 5424, The Syslog Protocol (IETF)
+  checked: 2026-12-10
+  expect:
+  - Syslog Protocol
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 支店のユーザーは、給与アプリケーションが毎午後タイムアウトすると報告します。一方、午前中のアクセスは機能し、WAN ルーターにはインターフェイス エラーがありません。ヘルプデスクはすでに支店スイッチを 2 回再起動しました。ネットワーク エンジニアは証拠から始めます。到達性レイヤを分ける ICMP プローブ、経路切断箇所を特定する traceroute、インターフェイス ヘルス向け SNMP カウンター、変更相関向け syslog タイムスタンプです。チケットは、もう 1 回の再起動ではなく特定された障害で終わらなければなりません。
+:::
 
 ## 押さえておくべきこと
 
@@ -61,20 +85,24 @@ Mar 12 14:03:11 BR-RTR %LINK-3-UPDOWN: Interface Gi0/0 changed state to up
 | SNMP | カウンター、オブジェクト、イベント通知は何か | 管理到達性は転送とは別である |
 | Syslog | 何が、いつ、どの深刻度で変わったか | バッファは回転し、クロックが先に揃わなければならない |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - traceroute が後で到達するのに、1 回のフィルタされた ping から宛先ダウンと宣言すること。
 - 後続応答を確認せずに traceroute の星を証明済み障害ホップとして扱うこと。
 - キュー ドロップを示したはずの SNMP カウンターを読む前にデバイスを再起動すること。
 - syslog を新しい順に読み、影響を開始変更と間違えること。
 - 静かなウィンドウ中だけテストし、負荷依存障害を再現不能として閉じること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 問題文で、到達性品質には ping を、経路位置には traceroute を選ぶこと。
 - 接続性以外の機構証拠として SNMP カウンターとトラップを読むこと。
 - syslog の深刻度とメッセージ ファミリーを失敗レイヤに一致させること。
 - プローブ制限を述べること: フィルタリング、無言ホップ、負荷依存タイミング。
+:::
+
+:::predict 09:14 に短い障害が報告されましたが、ルーターのイベントログと監視システムで時刻が異なります。debug を有効にする前の安全な最初の証拠確認は何ですか？
+デバイスの時計、タイムゾーン、ログのタイムスタンプ基準を確認し、報告時間帯の既存 syslog とインターフェイスカウンターを照合します。時刻のずれは誤った因果関係を作ることがあります。既存テレメトリだけで答えが得られれば、debug の負荷も不要です。
+:::
 
 ## まとめ
 

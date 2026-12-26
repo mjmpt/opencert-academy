@@ -1,14 +1,43 @@
 ---
 id: encor-l-1.4
 exam: encor
+exam_version: v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network
+  Core Technologies')
+objective_ids:
+- encor-1.4
 lang: ja
-title: "QoS 設定の解釈: 分類とマーキング"
-summary: "分類はクラス マップとポリシー アクションを通じてパケットをグループ化します。DSCP はレイヤ3 でマーキングし、CoS は VLAN タグ内でレイヤ2 でマーキングします。trust 設定は、どの境界で誰のマーキングが存続するかを決めます。定義されたポリシーは、service policy が適用されるまで何もしません。カウンターにより、意図したクラスが実際に音声を運んでいるかを確認できます。"
+title: 'QoS 設定の解釈: 分類とマーキング'
+summary: 分類はクラス マップとポリシー アクションを通じてパケットをグループ化します。DSCP はレイヤ3 でマーキングし、CoS は VLAN タグ内でレイヤ2 でマーキングします。trust 設定は、どの境界で誰のマーキングが存続するかを決めます。定義されたポリシーは、service
+  policy が適用されるまで何もしません。カウンターにより、意図したクラスが実際に音声を運んでいるかを確認できます。
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc2474.txt
+  title: RFC 2474, Definition of the Differentiated Services Field (IETF)
+  checked: 2026-12-10
+  expect:
+  - Differentiated Services Field
+- url: https://www.rfc-editor.org/rfc/rfc2598.txt
+  title: RFC 2598, An Expedited Forwarding PHB (IETF)
+  checked: 2026-12-10
+  expect:
+  - Expedited Forwarding PHB
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 コールセンターから、混雑時間に音声が途切れて聞こえる一方、ファイル転送は速く終わると苦情があります。ネットワーク チームは、Expedited Forwarding のマーキングがアクセス スイッチで適用されていたが、WAN ルーターで取り除かれたのではないかと疑っています。新人エンジニアは 3 台のデバイスの実行中設定を受け取り、分類がどこで行われるか、どの値が各ホップで存続するか、どのポリシーが実際に音声を保護するかを解釈するよう求められました。このレッスンではその読み方を教えます。分類器を見つけ、マーカーを見つけ、キューを見つけ、trust 境界に名前を付けます。
+:::
+
+:::predict 電話は DSCP EF を送信していますが、アクセス スイッチのカウンターでは音声クラスが 0 件で、ノート PC のトラフィックは広いデータ クラスに一致します。エンジニアが最初に調べるべきものは何ですか？
+音声クラスの分類条件と trust 境界を確認します。EF マーキングが信頼されているか、分類器がその値を照合しているかを調べます。
+:::
 
 ## 押さえておくべきこと
 
@@ -71,20 +100,20 @@ WAN-RTR# show policy-map interface GigabitEthernet2/0
 | trust 設定 | ここで誰のマーキングが尊重されるか | ユーザーポートをデフォルトで信頼すること |
 | service policy の配置 | どこに、どの方向に適用されるか | ポリシーが入力なのに出力を確認すること |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - service policy がどこに適用されるか確認せず、ポリシー マップが存在するためだけに QoS 有効と宣言すること。
 - 信頼されていないユーザーポートから DSCP EF を尊重し、一括トラフィックが音声クラスを主張できるようにすること。
 - レイヤ2 で CoS を信頼しながら、ルーターの判断はマッピングなしにレイヤ3 の DSCP を使うこと。
 - 音声を正しくマーキングするが優先扱いを付けず、パケットが依然として FIFO キューで待つこと。
 - リセットがより早いキャンパス境界で起きたのに、WAN ルーターだけを確認すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - クラス マップ、ポリシー マップ、service policy の配置を、インターフェイスと方向の順に追跡すること。
 - 標準マーキングに名前を付けること: 音声には Expedited Forwarding、ビデオ型には Assured Forwarding クラス。
 - 設定断片で trust 境界と書き換え点の場所を特定すること。
 - パケット カウンターにより、定義されたクラスとアクティブなクラスを区別すること。
+:::
 
 ## まとめ
 

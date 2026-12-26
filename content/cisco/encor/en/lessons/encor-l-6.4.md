@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 An operations team wants a weekly compliance report without logging in to nine hundred switches. The data already exists in Cisco Catalyst Center inventory, template results and assurance health views. The team builds a read mostly integration that lists devices, fetches compliance state and exports issue summaries to a ticketing system. The engineer must describe the API resource families, authentication tokens and pagination behavior that make the integration reliable.
+:::
 
 ## What you need to know
 
@@ -77,20 +77,24 @@ The write path is deliberately absent from this integration. Template deployment
 | Pagination | Page until collection exhaustion with filters recorded | Report covers first page only after growth |
 | Resource intent | Method and path match read or workflow purpose | GET collection treated as a deployment action |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Hardcoding a controller token in a reporting script shared across the team.
 - Reading only the first inventory page and publishing an incomplete compliance report.
 - Granting template deployment rights to a read only reporting identity.
 - Treating a controller API resource as a device RESTCONF YANG path.
 - Joining inventory and assurance exports without recording query time and filters.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe Catalyst Center resource families: devices, templates, compliance and assurance.
 - Explain token acquisition, expiry renewal and least privilege controller roles.
 - Page large collections completely and record filters with exported evidence.
 - Separate read integration risk from template deployment change risk.
+:::
+
+:::predict A Catalyst Center inventory query returns a device record, while a template deployment reports partial completion and assurance shows one client health change. What evidence should the operator gather before rerunning the deployment?
+Review the deployment task and per-device outcomes, then verify current device configuration and relevant assurance state. The partial result does not establish that every device needs a retry.
+:::
 
 ## Summary
 

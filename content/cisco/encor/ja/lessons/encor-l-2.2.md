@@ -1,14 +1,43 @@
 ---
 id: encor-l-2.2
 exam: encor
+exam_version: v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network
+  Core Technologies')
+objective_ids:
+- encor-2.2
 lang: ja
-title: "VRF によるデータ パス仮想化: 1 台のデバイス上でルーティングを分ける"
-summary: "各 VRF はルーティング テーブルと、それに接続されたインターフェイスを所有します。参照が 1 テーブル内にとどまるため、同一プレフィックスが共存できます。route distinguisher は衝突を防ぎ、route target は共有を制御します。共有サービスには明示的なリークか、VRF ごとのサービス インターフェイスが必要です。検証では、同じ VRF 内でインターフェイス、ルート、ping を確認します。"
+title: 'VRF によるデータ パス仮想化: 1 台のデバイス上でルーティングを分ける'
+summary: 各 VRF はルーティング テーブルと、それに接続されたインターフェイスを所有します。参照が 1 テーブル内にとどまるため、同一プレフィックスが共存できます。route distinguisher は衝突を防ぎ、route target は共有を制御します。共有サービスには明示的なリークか、VRF
+  ごとのサービス インターフェイスが必要です。検証では、同じ VRF 内でインターフェイス、ルート、ping を確認します。
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc4364.txt
+  title: RFC 4364, BGP/MPLS IP Virtual Private Networks (IETF)
+  checked: 2026-12-10
+  expect:
+  - BGP/MPLS IP Virtual Private Networks
+- url: https://www.rfc-editor.org/rfc/rfc791.txt
+  title: RFC 791, Internet Protocol (IETF)
+  checked: 2026-12-10
+  expect:
+  - Internet Protocol
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 物流会社は、倉庫スキャナー、オフィス ユーザー、ゲスト無線ネットワークでディストリビューション ルーターのペアを共有しています。重なるアドレス計画がルート リークの原因になっています。スキャナー トラフィックがときどきオフィスのデフォルト ルートに従い、ゲスト クライアントが突然内部テスト サーバーに到達できるようになります。チームは、同じデバイス上で、明確なインターフェイス割り当てとリークのないデフォルトを持つ、別々のルーティング テーブルと転送テーブルを求めています。変更では、トラフィック種別ごとに VRF インスタンスを導入し、本番でスキャナーが依存する前に分離を証明する検証計画を立てます。
+:::
+
+:::predict スキャナー VRF とオフィス VRF の両方に 10.44.8.0/24 があり、スキャナーのパケットはオフィスの経路ではなく、自身の VRF のデフォルト ルートに従います。最も直接的な説明は何ですか？
+VRF ごとに独立したルーティング テーブルがあり、重複プレフィックスは分離されています。スキャナーの転送判断にはスキャナー VRF の経路だけが使われます。
+:::
 
 ## 押さえておくべきこと
 
@@ -61,20 +90,20 @@ DIST1# ping vrf OPS 10.110.5.10
 | Route target import | どのルートが VRF に入るかを制御する | サイト間またはテナント間のリークに言及 |
 | VRF ごとのデフォルト ルート | 1 テナントに独自の出口経路を与える | ローカル トラフィックは機能し、1 VRF でインターネットが失敗する |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - 同じ物理インターフェイスを 2 つの VRF に割り当て、ルーターがパケットごとに選ぶと期待すること。
 - VRF を作るが、静的デフォルト ルートをグローバル テーブルにのみ残すこと。
 - 1 つの DNS サーバーに到達するために、テナント間でテーブル全体をリークすること。
 - グローバル ping で到達性をテストし、テナント VRF が壊れていると宣言すること。
 - VPN 共有の問いで route distinguisher と route target を混同すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - インターフェイス、ルート、デフォルトを名前付き VRF に割り当て、テナントごとの到達性を予測すること。
 - route distinguisher の一意性と、route target の共有制御を分けること。
 - グローバル テーブルの確認ではなく、VRF ごとのルートと ping 出力で検証すること。
 - リークを明示的に述べ、リークされたプレフィックスと禁止されたプレフィックスの両方をテストすること。
+:::
 
 ## まとめ
 

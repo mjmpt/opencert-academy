@@ -21,9 +21,13 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A pharmacy chain replaces aging MPLS circuits with broadband and LTE links at forty stores. Store managers report that card payments fail when the primary circuit drops, even though a second internet line is installed in each store. The current routers treat the lines independently and have no central policy for choosing a path per application. The architecture team proposes Cisco Catalyst SD-WAN, formerly sold under the Viptela name, with centralized controllers and application aware path selection. The lead engineer must explain how the control plane builds tunnels, how the data plane forwards store traffic and where the limits of the design appear.
+:::
+
+:::predict A branch user keeps the same address after moving between two fabric sites, but the remote site cannot reach the user until its endpoint location record refreshes; which plane and component explain the delay?
+The control plane mapping and endpoint location update explain it. The data plane still forwards encapsulated traffic through the fabric once the edge has the current location. Check registration and cache freshness before treating this as an underlay routing failure.
+:::
 
 ## What you need to know
 
@@ -76,20 +80,20 @@ The pilot team also records the limits found during testing. A store firewall ru
 | Edge data plane | Encrypt and forward store traffic in tunnels | One site down on all transports |
 | Underlay transport | Provide IP reachability for tunnels | Tunnel never forms at one store |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Saying the controller forwards payment transactions, when edge devices forward packets and controllers distribute policy.
 - Assuming broadband savings remove the need for underlay routing, DNS and firewall rules at each store.
 - Pushing one policy template to every store before testing path preference at a pilot site.
 - Treating a tunnel that is up statistically as proof that a specific application flow follows the intended path.
 - Letting guest, payment and corporate segments share routes because they share a physical transport.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Separate control plane decisions (OMP routes, policy) from data plane forwarding (tunnels, segments).
 - Name benefits: agility, transport choice, application aware routing, segmentation and central operations.
 - Name limits: underlay reachability, controller and certificate health, hub capacity and policy blast radius.
 - Classify a failure by tunnel state, route advertisement or measured path quality.
+:::
 
 ## Summary
 
