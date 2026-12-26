@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A change ticket proposes an AHV upgrade after an alert cleared. The operator sees a green summary panel and assumes the cluster is ready. You need to run an appropriate health check, distinguish current findings from historical events, and decide what evidence supports the change.
+:::
 
 ## What you need to know
 
@@ -78,20 +78,24 @@ If remediation occurs between the first and second check, preserve both results.
 
 When a finding remains but the change must proceed, require an explicit risk decision by the change owner. Describe the affected component and potential consequence in plain language. Define a stop condition, such as a new alert or loss of redundancy, and identify who monitors it. This keeps the decision actionable during the window instead of leaving the operator to improvise.
 
-## Common pitfalls
+:::predict The green summary is current, but the selected upgrade check reports a finding on a host that may receive workloads during maintenance. Is the cluster ready?
+Not on this evidence. Assess the finding’s impact on the planned placement and resilience, then remediate, defer, or obtain an explicit documented risk decision before proceeding.
+:::
 
+:::warning Common pitfalls
 - **Treating a green summary as proof that all services work.** Confirm the relevant application checks separately.
 - **Running checks against the wrong cluster.** Verify identity and site before starting.
 - **Ignoring warnings because they are old.** Confirm the condition has cleared in current evidence.
 - **Treating a failed check task as a clean result.** Retrieve output or investigate the failure.
 - **Proceeding with an unexplained blocker.** Defer or escalate until the impact is understood.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select a health check that matches the planned maintenance or change.
 - Interpret task status, findings, severity, and affected objects.
 - Distinguish current findings from historical alerts and from application health.
 - Decide when to remediate, defer, proceed under an approved exception, or escalate.
+:::
 
 ## Summary
 

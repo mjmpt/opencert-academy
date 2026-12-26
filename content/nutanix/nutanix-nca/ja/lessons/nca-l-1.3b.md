@@ -1,14 +1,47 @@
 ---
 id: nca-l-1.3b
 exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-1.3
 lang: ja
-title: "ライフサイクル段階とリスクからツールを選ぶ"
-summary: "初期導入、拡張、更新、移行、診断を分け、適切なツールを安全な順序で使います。"
+title: ライフサイクル段階とリスクからツールを選ぶ
+summary: 初期導入、拡張、更新、移行、診断を分け、適切なツールを安全な順序で使います。
+scenario: An operations queue has a new site deployment, an existing cluster expansion, a planned LCM update, and a pre-change health review.
+  The administrator must select tools and keep the tasks in a safe order.
+origin: ai-draft
+sources:
+- url: https://www.nutanix.com/library/datasheets/nci
+  title: Nutanix Cloud Infrastructure (NCI)
+  checked: 2026-12-18
+  expect:
+  - Foundation and Foundation Central for initial deployment
+  - Lifecycle Manager (LCM)
+- url: https://www.nutanix.com/products/life-cycle-manager
+  title: Nutanix Life Cycle Manager
+  checked: 2026-12-18
+  expect:
+  - automates and orchestrates software and firmware updates
+  - automates pre-upgrade health checks
+- url: https://www.nutanix.com/blog/flexible-vm-migrations-to-the-nutanix-cloud-platform-with-move-directpath
+  title: Flexible VM Migrations to the Nutanix Cloud Platform with Move DirectPath
+  checked: 2026-12-18
+  expect:
+  - Nutanix Move migration tool
+  - orchestrated workflow that helps prepare, validate, and migrate workloads
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 運用キューには、新サイトの導入、既存クラスタの拡張、承認済みソフトウェア更新、メンテナンス前のヘルス確認という4つのチケットがあります。新任管理者はランブックにFoundation、Prism、LCM、Move、NCCがあることに気づきました。担当を決める前に、責任者は各チケットのライフサイクル段階と、手順の間に必要な根拠を区別します。
+:::
 
 ## 知っておくべきこと
 
@@ -63,20 +96,70 @@ NCCで要求作業に無関係に見える問題が報告された場合、詳�
 
 この順序により、各操作に明確な入力と出力ができます。担当者は何の状態を評価し、どの作業が承認され、どの根拠で完了とするか把握できます。引き継ぎも容易になり、次の担当者はチケットがヘルス判断、導入、更新、サービス受け入れのどれを待っているか確認できます。
 
-## よくある誤り
+:::predict 変更キューには、まだ何もない新しいサイト、稼働中クラスターに追加するノード、範囲が定められた LCM 更新、移行プロジェクトがあります。導入チケットと拡張を混同しないために、どのライフサイクル上の違いを見分けますか。また、事前チェックの結果が現在のクラスター状態を反映しなくなった場合はどうしますか？
+初回導入と拡張は異なる状態として扱います。Foundation は初期導入を支援し、既存クラスターへの容量追加には、そのクラスターでサポートされる拡張ワークフローを使用します。LCM はサポート対象の更新オーケストレーションを担い、Move はワークロード移行を支援します。事前チェック後にクラスターが変化した場合は、関連する健全性またはインベントリの証拠を更新し、実行前に承認を再評価します。
+:::
 
+```oca-lab
+{
+  "id": "nca-l-1-3b-lifecycle-sequence",
+  "title": "導入と保守作業の順序を決める",
+  "start": "node-state",
+  "nodes": {
+    "node-state": {
+      "prompt": "一方のチケットは新しいサイトの未構成ノード向けで、もう一方は稼働中クラスターへのノード追加です。異なるライフサイクル状態に沿う計画はどれですか？",
+      "choices": [
+        {
+          "label": "新しいサイトの初期導入には Foundation を使い、既存クラスターにはサポートされる Prism 拡張ワークフローを使う。",
+          "verdict": "best",
+          "next": "stale-check",
+          "outcome": "各対象の状態に沿ってツールを選びました。",
+          "explain": "新規の未構成環境への導入と稼働中クラスターの拡張は別の作業です。どちらのワークフローでも、ノード識別と互換性を確認します。"
+        },
+        {
+          "label": "どちらのチケットにもノードとあるため、両方に Foundation を実行する。",
+          "verdict": "avoid",
+          "outcome": "稼働中クラスターの作業を初期導入として扱っています。",
+          "explain": "2件目は稼働中クラスターを対象としています。「ノード」という共通語だけでツールを選ばず、サポートされる拡張ワークフローに従います。"
+        }
+      ]
+    },
+    "stale-check": {
+      "prompt": "NCC と LCM のインベントリを確認した後、更新時間帯の前に別の承認済み変更でクラスターが変わりました。更新の前に何を行いますか？",
+      "choices": [
+        {
+          "label": "以前のチェックが正常に完了したため、古い正常結果に基づいて進める。",
+          "verdict": "avoid",
+          "outcome": "更新判断が過去の状態に対する証拠に依存しています。",
+          "explain": "完了済みチェックでは、その後に行われた変更を把握できません。現在の状態を再確認し、判断の記録を残します。"
+        },
+        {
+          "label": "関連する健全性チェックとインベントリを更新し、LCM の計画を承認済み範囲と照合して、時間帯を再評価する。",
+          "verdict": "best",
+          "outcome": "現在の状態に基づいて更新を判断できます。",
+          "explain": "以前の証拠は、重要なクラスター変更より前のものです。更新し、検出結果や対象コンポーネントの変更を確認してから進めます。"
+        }
+      ]
+    }
+  },
+  "type": "branch"
+}
+```
+
+:::warning よくある誤り
 - **ノード状態を確認せず通常拡張にFoundationを使う。** 初期導入と稼働クラスタ参加を区別します。
 - **チェックやインベントリを変更承認とみなす。** 範囲と時間は責任者が承認します。
 - **別操作後も古い根拠を使う。** 状態が大きく変わったら評価を更新します。
 - **部分状態を理解せず失敗タスクを再実行する。** 出力を保存し、サポートされた復旧方法に従います。
 - **ツールレベルの結果だけで作業を閉じる。** クラスタ、ワークロード、アプリの状態を検証します。
+:::
 
-## 試験で注目する点
-
+:::exam-lens 試験で注目する点
 - Foundation、Prism、LCM、Move、NCCをライフサイクル上の役割に対応させる。
 - 初期導入と稼働中クラスタの拡張を区別する。
 - ヘルス確認、インベントリ、承認、実行、検証を順序立てる。
 - 根拠を更新し、停止またはエスカレーションする条件を認識する。
+:::
 
 ## まとめ
 

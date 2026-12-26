@@ -1,14 +1,41 @@
 ---
 id: nca-l-2.1b
 exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-2.1
 lang: ja
-title: "VM変更を要求からサービス引き継ぎまで検証する"
-summary: "VM変更チケットを設定、確認、責任者の検証に分け、作業を閉じる前に結果を確かめます。"
+title: VM変更を要求からサービス引き継ぎまで検証する
+summary: VM変更チケットを設定、確認、責任者の検証に分け、作業を閉じる前に結果を確かめます。
+scenario: An application owner requests more memory and a new data disk for a reporting VM. The administrator must confirm the change scope, apply
+  it through the supported workflow, and verify the guest and application afterward.
+origin: ai-draft
+sources:
+- url: https://www.nutanix.com/products/ahv
+  title: Nutanix AHV
+  checked: 2026-12-18
+  expect:
+  - VMs can be moved between hosts in a cluster
+  - built directly into the Nutanix Cloud Infrastructure (NCI) platform
+- url: https://www.nutanix.com/library/datasheets/nutanix-prism
+  title: Nutanix Prism
+  checked: 2026-12-18
+  expect:
+  - VM Lifecycle Management
+  - Versatile Storage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 アプリケーション責任者から、レポート用VMのメモリ増加とデータディスク追加を依頼されました。チケットには期限がありますが、現在のゲストメモリ使用量、ディスクサイズ、ストレージ場所、保守への影響が記載されていません。要求を具体化し、対象クラスタを確認し、サポートされたVM変更を適用して、アプリケーションが結果を使えることを検証します。
+:::
 
 ## 知っておくべきこと
 
@@ -64,20 +91,24 @@ VM変更は成功したものの、ゲストにデータディスクが表示さ
 
 終了時に要求構成と実際構成を比較し、違いを記録します。タスク結果、ゲスト確認、アプリテスト、追跡担当を添付します。アプリテストに失敗した場合、変更を開いたままにするかインシデントと関連付けます。VMタスク完了は基盤操作完了の証拠であり、サービス要件達成の証明ではありません。
 
-## よくある誤り
+:::predict VM変更チケットではメモリを8 GB増やし、新しい200 GBのデータディスクを追加するよう求めています。しかし、根拠として示されたのは月末レポート時だけのゲストメモリ圧迫で、ディスクアラートはありません。どちらのリソースも変更する前に何を確認すべきですか？
+所有者が期待するワークロード結果を確認し、VMとクラスタの状態、ゲストのディスク使用状況、容量をそれぞれ調べます。メモリの症状だけではディスクの必要性は示されず、ディスク要求だけではストレージ制約の存在は証明されません。
+:::
 
+:::warning よくある誤り
 - **測定可能な理由なしにリソースを増やす。** 最初に症状と受け入れテストを記録します。
 - **仮想ディスクとゲスト利用可能容量を混同する。** デバイスとゲストのファイルシステムを別々に確認します。
 - **チケットの承認範囲を超えて適用する。** メモリ、ディスク、クローン、ネットワーク変更を分けます。
 - **本番ネットワーク上のクローンを安全とみなす。** 識別子、アクセス、データ取扱を確認します。
 - **Prismタスク成功後に閉じる。** ゲストとアプリの結果を責任者と確認します。
+:::
 
-## 試験で注目する点
-
+:::exam-lens 試験で注目する点
 - 曖昧なチケット表現ではなく、対象と期待結果からVM作業を説明する。
 - 編集前にVM識別、クラスタ状態、容量、現在タスクを確認する。
 - 基盤のディスク割当とゲストでの利用を区別する。
 - VM変更後にゲストとアプリ動作を検証する。
+:::
 
 ## まとめ
 

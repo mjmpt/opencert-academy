@@ -1,14 +1,41 @@
 ---
 id: nca-l-3.2
 exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-3.2
 lang: ja
-title: "ハードウェア保守に向けて Nutanix ノードを準備する"
-summary: "ホストを保守する前にクラスター健全性とワークロード配置を確認し、保守後にノードとクラスターを検証します。"
+title: ハードウェア保守に向けて Nutanix ノードを準備する
+summary: ホストを保守する前にクラスター健全性とワークロード配置を確認し、保守後にノードとクラスターを検証します。
+scenario: A datacenter technician needs to replace a failed network adapter in one AHV host. The administrator must confirm which workloads will
+  move, whether the cluster has enough capacity, and how to verify service health after the hardware work.
+origin: ai-draft
+sources:
+- url: https://www.nutanix.com/products/ahv
+  title: Nutanix AHV
+  checked: 2026-12-18
+  expect:
+  - VMs can be moved between hosts in a cluster
+  - If a physical host fails, its VMs are automatically restarted
+- url: https://www.nutanix.com/products/life-cycle-manager
+  title: Nutanix Life Cycle Manager
+  checked: 2026-12-18
+  expect:
+  - automates pre-upgrade health checks
+  - preserve availability during the upgrade process
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 データセンターの技術者が AHV ホストの故障したネットワークアダプターを交換する必要があります。クラスターでは給与計算アプリケーションや複数の社内サービスも動作しています。作業開始前に、残りのホストでどのワークロードを実行できるか、クラスターに十分な容量があるかを確認し、保守時間帯を調整する必要があります。交換後はノードとそれに依存するアプリケーションを検証します。
+:::
 
 ## 知っておくべきこと
 
@@ -65,20 +92,24 @@ AHV はクラスター内のホスト間で VM のライブマイグレーショ
 
 ハードウェア作業が終わり、変更責任者が次の安全性を確認するまで、ホストを通常サービスに戻しません。ホストが再びスケジュール対象になったら、代表的なVMを検証し、新しいアラートがないか確認します。電源オフのまま、または別ホストに移動したワークロードの例外一覧を残します。アプリケーション責任者に復旧を確認してもらいます。
 
-## よくある誤り
+:::predict ホストはハードウェア作業の準備ができていますが、1台のVMには移行不可の表示があり、残りのホストにはそのVMに必要な余裕容量がありません。保守を開始すべきですか？
+いいえ。ホストを停止する前に、VMの配置または保守計画を見直し、容量を確認します。サポート対象の手順とワークロードへの影響を把握してから作業します。
+:::
 
+:::warning よくある誤り
 - **クラスター健全性を確認せずハードウェア作業を始める。** 劣化状態で別の障害が起きるとサービス影響が大きくなる場合があります。
 - **すべての VM が自動移行すると考える。** 先に配置上の制限と例外を確認します。
 - **アダプター交換でネットワーク依存関係を忘れる。** インターフェース対応、配線、スイッチ構成、リンク状態を確認します。
 - **保守タスクの完了をアプリケーション検証とみなす。** 影響を受けたサービスを所有者と確認します。
 - **保守ワークフロー失敗時にノードを強制停止する。** ブロック条件を診断し、承認済み手順に従います。
+:::
 
-## 試験で注目する点
-
+:::exam-lens 試験で注目する点
 - ハードウェア作業前にクラスター健全性、容量、ワークロード配置を確認します。
 - ライブマイグレーションと高可用性が保守を支援しても、検証の代わりにはならないと理解します。
 - 部品交換を物理ネットワーク担当やハードウェアサポート担当と調整します。
 - 保守後にノードとワークロードを検証し、期待状態へ移行しない場合は停止します。
+:::
 
 ## まとめ
 

@@ -1,14 +1,43 @@
 ---
 id: nca-l-1.1b
 exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-1.1
 lang: ja
-title: "ワークロード要求をNCIの各レイヤーで追跡する"
-summary: "VM要求をコンピュート、ストレージ、ネットワーク、Prismに沿って追跡し、各確認を担当するレイヤーを特定します。"
+title: ワークロード要求をNCIの各レイヤーで追跡する
+summary: VM要求をコンピュート、ストレージ、ネットワーク、Prismに沿って追跡し、各確認を担当するレイヤーを特定します。
+scenario: An application team asks for a database VM and reports that it starts but cannot reach its service network. The administrator must trace
+  the request through the platform layers before changing settings.
+origin: ai-draft
+sources:
+- url: https://www.nutanix.com/library/datasheets/nci
+  title: Nutanix Cloud Infrastructure (NCI)
+  checked: 2026-12-18
+  expect:
+  - 'Nutanix AOS: scale-out storage technology'
+  - 'Nutanix AHV: lightweight cloud hypervisor built into NCI'
+  - 'Prism: management UI including Prism Element and Prism Central'
+- url: https://www.nutanix.com/library/datasheets/nutanix-prism
+  title: Nutanix Prism
+  checked: 2026-12-18
+  expect:
+  - VM Lifecycle Management
+  - Versatile Storage
+  - Overlay Networking
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 アプリケーションチームからデータベースVMを要求されました。VMはインベントリに表示されて起動しますが、アプリケーション責任者はサービスネットワークに接続できません。変更チケットにはデータディスクも記載されています。設定を変更する前に、コンピュート、ストレージ、仮想ネットワーク、管理のどのレイヤーが要求の各部分を扱うか確認します。
+:::
 
 ## 知っておくべきこと
 
@@ -70,20 +99,70 @@ Prismは基盤オブジェクトを調査、管理するためのインターフ
 
 引き継ぎでは、チケットに短い結果表を記録します。コンピュート、ストレージ、ネットワークを分け、未完了項目には証拠と担当者を記載します。アプリケーションチームは、VM操作、ディスク確認、ネットワーク経路調査のどれを待っているか判断できます。アプリケーションにまだ接続できないのに「VM展開済み」とだけ記録するより有用です。
 
-## よくある誤り
+:::predict 変更記録には、VM が AHV 上で稼働し、データディスクを持ち、「Prod-App」に接続されているとあります。Prism では VM が起動中ですが、サービス所有者はアプリケーションに接続できないと報告しています。コンピュートやストレージを変更する前に、管理者は何を確認しますか？
+「Prod-App」がこの VM に意図されたネットワークであることと、ゲストに期待どおりのネットワーク設定があることを確認します。VM の稼働とディスク接続はコンピュートおよびストレージオブジェクトの証拠であり、エンドツーエンドの接続性を証明するものではありません。割り当てが正しければ、承認済みのネットワークおよびゲストのトラブルシューティング手順に従い、結果を記録します。症状と関連付ける証拠がないまま CPU やディスク設定を変更しないでください。
+:::
 
+```oca-lab
+{
+  "id": "nca-l-1-1b-layer-triage",
+  "title": "到達できないデータベース VM の切り分け",
+  "start": "assignment",
+  "nodes": {
+    "assignment": {
+      "prompt": "データベース VM は起動中で、データディスクが接続され、Prism には「Prod-App」ネットワークが表示されています。チケットで必要なのは「DB-Service」です。最初に確認すべきことは何ですか？",
+      "choices": [
+        {
+          "label": "VM のネットワーク割り当てを承認済みの DB-Service 設計と照合し、ゲストのネットワーク詳細を確認する。",
+          "verdict": "best",
+          "next": "evidence",
+          "outcome": "最初の確認で不一致が示すレイヤーを調べます。",
+          "explain": "チケットとインベントリでは異なるネットワーク名が示されています。コンピュートやストレージを変更する前に、意図された割り当てとゲスト設定を確認します。"
+        },
+        {
+          "label": "アプリケーションに接続できないため vCPU を増やす。",
+          "verdict": "avoid",
+          "outcome": "提案された変更を裏付けるコンピュートの証拠がありません。",
+          "explain": "到達性だけでは CPU 負荷は確認できません。明示されたネットワーク名の不一致の方が有力な手掛かりなので、ネットワークの証拠を確認する間は現在のリソース割り当てを維持します。"
+        }
+      ]
+    },
+    "evidence": {
+      "prompt": "割り当てを DB-Service に修正しても、所有者は接続できません。VM は起動中でディスクも接続されています。管理者は次に何を記録し、調査すべきですか？",
+      "choices": [
+        {
+          "label": "サービスのポートに到達できないためデータディスクを再作成する。",
+          "verdict": "avoid",
+          "outcome": "ストレージの再作成では残るネットワーク経路を確認できません。",
+          "explain": "ディスクは接続済みで、症状は接続性です。ディスクが障害原因だという証拠がないままストレージを再作成すると、リスクが増えるだけです。"
+        },
+        {
+          "label": "修正した割り当てとゲストのアドレス情報を記録し、ネットワークおよびアプリケーション所有者と承認済みの接続確認を進める。",
+          "verdict": "best",
+          "outcome": "次の調査では未解決のサービス経路を追います。",
+          "explain": "割り当てはチケットと一致しましたが、それだけではゲスト設定やアプリケーションへの到達性を証明できません。結果を記録し、該当レイヤーの調査を続けます。"
+        }
+      ]
+    }
+  },
+  "type": "branch"
+}
+```
+
+:::warning よくある誤り
 - **VM起動をサービス準備完了の証明とみなす。** ディスク、ネットワーク、ゲスト、アプリの結果を別々に確認します。
 - **症状と違うレイヤーを変更する。** 証拠を使ってコンピュート、ストレージ、ネットワーク、ゲスト、アプリの確認を選びます。
 - **ネットワーク名だけでエンドツーエンド接続を判断する。** ゲストと仮想割当の先の経路も確認します。
 - **部分状態を調べず失敗タスクを再実行する。** 先にタスクと現在インベントリを確認します。
 - **クラスタ固有の問題に全体管理画面だけを使う。** 対象クラスタとオブジェクト識別子を確認します。
+:::
 
-## 試験で注目する点
-
+:::exam-lens 試験で注目する点
 - AHV、AOS、Prismをコンピュート、ストレージ、管理の役割に対応させる。
 - VM要求をリソース割当と基盤依存関係に沿って追う。
 - VM操作の状態とゲスト、アプリケーション健全性を区別する。
 - 対象範囲と証拠を使って次に確認するレイヤーを選ぶ。
+:::
 
 ## まとめ
 

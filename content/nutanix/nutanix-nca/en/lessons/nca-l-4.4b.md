@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A finance report ran slowly during month end. The cluster dashboard shows a short CPU peak, and the application team asks for more vCPU on the database VM. The report usually runs quickly, but this month it also processed more rows. You need to compare a fair baseline, inspect the affected workload and its dependencies, and decide whether a resource change is supported by evidence.
+:::
 
 ## What you need to know
 
@@ -81,20 +81,34 @@ At closure, summarize the question, comparison period, metric scope, observed pa
 
 If the source metrics use different sampling intervals, call that out before comparing peaks. A five minute aggregate can smooth a short queue spike that appears in a more detailed guest chart. Conversely, a guest sample can show a brief burst that has little impact on the full report. Preserve the chart interval and collection time in the note. If the dashboard cannot provide a comparable view, request the application or guest measurement needed to answer the question instead of treating unlike graphs as equivalent.
 
-## Common pitfalls
+### Distinguish workload growth from a platform limit
 
+At month end a report takes 18 minutes rather than 7 and processes 40% more rows. Cluster CPU reaches a short peak, storage latency rises during the slowest five minutes, and a peer report on another VM remains normal. The team asks for additional vCPU. One explanation is that increased row volume naturally lengthened processing. A second is a database query or lock change on the affected VM. A third is a storage delay during part of the run. The peer result reduces confidence in a cluster-wide issue, but it does not rule out a local path or configuration difference.
+
+Start by identifying whether the comparison is fair. Check the prior report’s row count, filters, concurrency, and output destination. If those differ, the seven-minute result is context rather than a strict baseline. Align the application timings with the VM and platform sampling windows. A two-minute CPU maximum cannot by itself explain the full eleven-minute increase. The storage rise overlaps the slowest segment, so it is a useful lead, but verify whether the database actually waited on storage and whether the same object serves another workload.
+
+Ask the application owner for query duration and wait data, and compare the affected VM with the peer’s configuration and storage placement. Review alerts, events, and tasks for the run interval. If the query processed substantially more data and database execution time accounts for the increase, route the finding to the application team. If storage waits align with the slowdown and another workload on the same path shows a similar pattern, route that scoped evidence to the platform team. If the only difference is workload size, discuss expected runtime with the report owner before calling it a platform incident.
+
+Capacity planning remains a separate decision. A recurring increase in row volume may justify planning more resources even if the current run is behaving as expected. Use trends, peak demand, and growth assumptions for that request. For incident remediation, test one approved change and repeat a comparable report. Record row count and other conditions so the result can be interpreted. If a query optimization and VM resize happen together, the run cannot identify which action helped. State uncertainty plainly and leave a measurable next step.
+
+:::predict The month-end report took 18 minutes with 40% more rows; CPU peaked for two minutes, storage latency rose during the slowest five minutes, and a comparable peer report was normal. Which conclusion is justified now?
+The evidence supports investigating the affected report’s storage and database behavior during the slowest five minutes, while treating the brief CPU peak as a limited clue. The larger row count and normal peer complicate comparison. It does not yet justify a general vCPU increase or a confirmed storage root cause.
+:::
+
+:::warning Common pitfalls
 - **Increasing vCPU from a single short peak.** Compare duration, workload, and related metrics.
 - **Using a quiet period as a month end baseline.** Compare similar demand and data volume.
 - **Mixing capacity trends with incident causation.** Use the right window for each decision.
 - **Changing several resources before measuring.** Test one approved change and repeat the same workload.
 - **Calling correlation a root cause.** State what the evidence supports and what remains uncertain.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose workload, host, or cluster scope based on the question.
 - Compare a current symptom with a representative baseline and matching time range.
 - Distinguish utilization, capacity, and service performance.
 - Follow dependencies and select a check that can test the leading hypothesis.
+:::
 
 ## Summary
 

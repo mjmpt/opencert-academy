@@ -1,14 +1,42 @@
 ---
 id: nca-l-2.4b
 exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-2.4
 lang: ja
-title: "拡張と廃止に合わせてライセンス範囲を照合する"
-summary: "拡張、廃止時にクラスタ単位のエンタイトルメントを追跡し、製品と管理範囲の最終状態を検証します。"
+title: 拡張と廃止に合わせてライセンス範囲を照合する
+summary: 拡張、廃止時にクラスタ単位のエンタイトルメントを追跡し、製品と管理範囲の最終状態を検証します。
+scenario: An organization adds nodes to production and retires a remote cluster. The administrator must confirm entitlement coverage, avoid releasing
+  a license too early, and record the final state.
+origin: ai-draft
+sources:
+- url: https://www.nutanix.com/library/datasheets/nci
+  title: Nutanix Cloud Infrastructure (NCI)
+  checked: 2026-12-18
+  expect:
+  - NCI editions are determined at the cluster level
+  - All SKUs deliver term licenses
+  - Licenses must be renewed for continued access to software and support
+- url: https://www.nutanix.com/go/customer-checklist
+  title: Nutanix Customer Checklist
+  checked: 2026-12-18
+  expect:
+  - To license an Acropolis cluster
+  - To license Prism Central add-ons
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 組織は本番クラスタに容量を追加し、小規模なリモートクラスタを廃止します。変更チケットでは、拡張後クラスタに適切なエンタイトルメントがあるか確認し、退役環境のライセンスを回収するよう求めています。Prism Centralのアドオンも使用中です。クラスタ範囲と管理範囲を分け、旧環境の廃止準備ができる前にエンタイトルメントを回収しないようにします。
+:::
 
 ## 知っておくべきこと
 
@@ -66,20 +94,24 @@ NCIクラスタライセンスとPrism Centralアドオン権利では、対象�
 
 契約や更新日が複数ある場合、それぞれの権利を取得元記録に結びつけます。「Nutanixライセンス」とだけ書かれた表では、NCI、クラスタアドオン、特定期間のどれを対象にするかわかりません。機密のアクティベーション情報をコピーせず、調達記録やポータル上の対象を参照します。割当が曖昧なら契約責任者に確認します。これにより、別の稼働クラスタが依存する権利をライセンス整理で誤って削除することを防げます。
 
-## よくある誤り
+:::predict 統合インベントリでは、リモートクラスタの電源停止後に利用可能な権利が表示されています。しかし、復旧関係は有効なままで、本番クラスタのライセンス画面には容量警告があります。安全な次の手順を決めるには、どの証拠が必要ですか？
+本番クラスタのライセンス範囲で適用権利を解決し、復旧依存関係と廃止承認を確認するまで、リモートクラスタの権利を割り当てたままにします。電源停止は廃止完了を意味しません。
+:::
 
+:::warning よくある誤り
 - **複数クラスタ合計で個別クラスタの権利を証明する。** クラスタごとの割当とエディションを確認します。
 - **Prism Centralアドオンとクラスタライセンスを混同する。** 製品ごとの範囲を確認します。
 - **サービスと復旧依存関係の廃止前に権利を回収する。** 先に廃止確認を完了します。
 - **ハードウェア拡張をライセンス適用の証拠とみなす。** 設計と契約を照合します。
 - **結果が不明な適用操作をすぐ再試行する。** 根拠を保存して部分状態を確認します。
+:::
 
-## 試験で注目する点
-
+:::exam-lens 試験で注目する点
 - ライセンスの製品、エディション、期間、対象範囲を特定する。
 - クラスタライセンスとPrism Centralアドオン範囲を区別する。
 - 拡張や廃止に伴うライセンス確認と回収の順序を理解する。
 - 最終割当を検証し、追跡可能な記録を残す。
+:::
 
 ## まとめ
 

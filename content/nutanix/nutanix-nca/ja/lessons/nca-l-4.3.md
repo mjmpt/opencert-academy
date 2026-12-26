@@ -1,14 +1,47 @@
 ---
 id: nca-l-4.3
 exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-4.3
 lang: ja
-title: "Nutanixサポートに役立つ証拠を準備する"
-summary: "サポートケースを開く前に、クラスタ情報、診断出力、時系列をまとめます。"
+title: Nutanixサポートに役立つ証拠を準備する
+summary: サポートケースを開く前に、クラスタ情報、診断出力、時系列をまとめます。
+scenario: A production cluster has a recurring service issue. The operations team must gather diagnostics and open a support case with enough
+  context for the support engineer to investigate.
+origin: ai-draft
+sources:
+- url: https://www.nutanix.com/library/datasheets/nutanix-prism
+  title: Nutanix Prism
+  checked: 2026-12-18
+  expect:
+  - Health Monitoring & Diagnostics
+  - Log Collection
+- url: https://next.nutanix.com/how-it-works-22/running-nutanix-cluster-check-log-collector-using-prism-web-console-37399
+  title: Running Nutanix Cluster Check & Log Collector using Prism Web Console
+  checked: 2026-12-18
+  expect:
+  - Log Collector
+  - Collect Logs starting now
+- url: https://www.nutanix.com/support-services/getting-started-with-support
+  title: Getting Started with Nutanix Support
+  checked: 2026-12-18
+  expect:
+  - Opening a Support Case
+  - serial number, hypervisor version and AOS version
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 本番クラスタでサービスの問題が繰り返し発生しています。運用チームには短い説明しかなく、クラスタ識別子、時系列、診断出力がありません。調査に役立つ証拠を収集し、機密情報を保護して、サポート担当者が確認できるケースを作成または更新します。
+:::
 
 ## 知っておくこと
 
@@ -62,20 +95,59 @@ Nutanix Cluster Check (NCC) はクラスタ健全性の診断に役立ちます�
 
 診断データに組織が機密と分類する情報が含まれる場合は、転送前に指定されたデータ責任者へ相談します。承認済みの暗号化とアクセス制御を使います。説明にパスワードや秘密情報を含めてはいけません。ケースでリモートアクセスやサポートセッションが必要な場合、組織の承認と監視手順に従います。
 
-## よくある誤り
+### 障害に合う証拠を集める
 
+インシデント記録では、Cluster B を基盤とするサービスに 13:12～13:18 UTC にアクセスできなくなったとあります。運用担当者が見つけたのは、Cluster A から 13:00～13:20 を対象にしたログ収集成功タスクです。別の説明として、チケットのクラスタ名が誤っている可能性や、プラットフォームは正常なままゲストまたは上流依存先で障害が起きた可能性があります。時間帯が重なるというだけで既存バンドルを送らないでください。サービス所有者に本番クラスタ ID を確認し、コンソール、チケット、サポート権利記録と比較します。
+
+対象が確定したら、影響サービスと利用者、期待動作、観測結果、開始、継続時間、再発、現在の状態を運用上の言葉で説明します。利用できれば関連ソフトウェアバージョンと直近変更も含めます。観測事実と仮説を分けます。サービス監視で裏付けられる「接続試行が 6 分間失敗した」は報告可能な事実ですが、「クラスタが停止原因だった」はその事実だけでは確定しません。
+
+問題に合う診断を選び、最新のベンダー収集手順に従います。クラスタ、影響ノードやオブジェクト、要求期間、タスク ID、収集結果を記載します。範囲を不必要に広げず事象を調べるための前後時間を含めます。サポートが広いバンドルを求めた場合は、依頼者と理由を記録します。診断資料には機密の運用情報が含まれるため、認証済みサポート経路を使い、アクセスを限定して保持要件に従います。生バンドルを通常チャットに貼ったり、広く見えるチケットに添付したりしません。
+
+結果は 3 段階に分けます。プラットフォームが収集を生成したこと、運用担当者がファイルを得たこと、承認済みサポート経路がアップロードを受理したことです。それぞれを追跡します。タスク成功表示はファイルの完全なダウンロードやケースへの到着を証明しません。収集失敗は別対象で黙って再試行せず、失敗とタスク詳細を記録します。サポートから回答があれば、依頼内容と次の対応を内部インシデントに結び付けます。ケース進捗とは別に、アプリケーション所有者が復旧を確認します。
+
+:::predict 13:00～13:20 を対象にした Cluster A のサポートバンドルタスクは成功しましたが、障害は 13:12～13:18 に Cluster B で発生しています。証拠の準備完了をサポートへ伝える前に管理者は何をすべきですか？
+Cluster B の ID と障害期間を確認し、サポート済み手順で該当クラスタと範囲の診断を収集または依頼します。収集、ダウンロード、認証済み転送を別々に追跡します。Cluster A の成功タスクは Cluster B の証拠ではありません。
+:::
+
+```oca-lab
+{
+  "id": "nca43-support-bundle-scope",
+  "title": "サポートケースの証拠引き継ぎを準備する",
+  "type": "branch",
+  "start": "target",
+  "nodes": {
+    "target": {
+      "prompt": "停止は13:12から13:18 UTCまでCluster Bに影響しましたが、正常終了した収集タスクは13:00から13:20までCluster Aを対象にしています。次の対応は何ですか？",
+      "choices": [
+        {"label": "サービス責任者とCluster Bを確認し、影響範囲と時間帯に合わせて診断情報を収集する", "verdict": "best", "outcome": "収集対象がインシデントに一致する", "explain": "クラスタ識別子が異なるため、Cluster Aの正常終了タスクはこのケースを裏付けません。再度の範囲誤りを防ぐため確認します。", "next": "transfer"},
+        {"label": "時間帯が停止と重なるためCluster Aのバンドルをアップロードする", "verdict": "avoid", "outcome": "ケースに無関係な診断データが添付される", "explain": "時間帯が重なっても誤ったクラスタ対象は正されず、サポートを誤解させる可能性があります。"}
+      ]
+    },
+    "transfer": {
+      "prompt": "Cluster Bの収集とダウンロードが完了しました。認証済みサポートポータルではアップロード受領がまだ表示されていません。ケース記録には何と書きますか？",
+      "choices": [
+        {"label": "サポートが証拠を受領したので調査を終了できる", "verdict": "avoid", "outcome": "転送と復旧を誤って完了扱いしている", "explain": "ローカルへのダウンロードはポータルでの受領を示さず、ケースの進行もサービス復旧を確認しません。"},
+        {"label": "収集とダウンロードは完了、転送は保留と記録し、ポータル受領とサービス復旧を別々に確認する", "verdict": "best", "outcome": "証拠の各段階を追跡できる", "explain": "実際のタスク状態を記録し、残るアップロードと利用者確認の担当を明確にします。"}
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある誤り
 - **広い症状だけでケースを開く。** 影響、対象、時間範囲、観察事実を記載します。
 - **別クラスタや別時間のログを収集する。** 対象と時刻を先に確認します。
 - **タスク開始を収集完了とみなす。** 最終状態と出力を確認します。
 - **未承認の経路で診断データを共有する。** 認証済みのベンダーサポート経路を使います。
 - **仮説を確定原因として提示する。** 観察と仮説を分けます。
+:::
 
-## 試験でのポイント
-
+:::exam-lens 試験でのポイント
 - 問題の再現と範囲特定に役立つケース情報を選ぶ。
 - ヘルスチェックやログ収集で関連証拠を集める。
 - 出力が準備できたと報告する前にタスク状態を確認する。
 - 診断データを保護し、承認済みサポート経路を使う。
+:::
 
 ## まとめ
 

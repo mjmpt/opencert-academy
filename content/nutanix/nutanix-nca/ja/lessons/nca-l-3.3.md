@@ -1,14 +1,44 @@
 ---
 id: nca-l-3.3
 exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-3.3
 lang: ja
-title: "Life Cycle Manager でソフトウェア保守サイクルを計画する"
-summary: "インストール済みバージョンをインベントリ化し、互換性と依存関係を確認して、承認済み計画を適用し、クラスターを検証します。"
+title: Life Cycle Manager でソフトウェア保守サイクルを計画する
+summary: インストール済みバージョンをインベントリ化し、互換性と依存関係を確認して、承認済み計画を適用し、クラスターを検証します。
+scenario: An administrator receives a security maintenance ticket for a Nutanix cluster. LCM shows several software updates, but the team has
+  not reviewed prerequisites or the upgrade order. You need to inspect inventory, choose a supported plan, and confirm the system after the maintenance
+  window.
+origin: ai-draft
+sources:
+- url: https://www.nutanix.com/products/life-cycle-manager
+  title: Nutanix Life Cycle Manager
+  checked: 2026-12-18
+  expect:
+  - automatically identifies available updates
+  - automated dependency management
+  - automates pre-upgrade health checks
+- url: https://www.nutanix.com/library/datasheets/nutanix-life-cycle-manager
+  title: Nutanix Life Cycle Manager Datasheet
+  checked: 2026-12-18
+  expect:
+  - Full-Stack Updates
+  - Upgrade Pre-Checks
+  - health, capacity, and version compatibility
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 管理者が Nutanix クラスターのセキュリティ保守チケットを受け取りました。LCM には複数のソフトウェア更新が表示されていますが、チームは前提条件や更新順序を確認していません。依頼者はすべてを選択して更新を実行すれば十分だと考えています。システム状態を調べ、対応する計画を選択し、保守時間帯の後にクラスターを検証する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -70,21 +100,25 @@ LCMが依存関係を提示した場合、手動で飛ばさず計画に含め�
 
 保守時間帯の後は、スタックの異なる部分を使うサービスを確認します。VMの起動確認だけでは、アプリケーションログイン、ストレージアクセス、ネットワーク経路を検証できません。サービス責任者に、合意したトランザクションやヘルスチェックを実施してもらいます。結果を変更前の基準と比較し、予想される再起動やアラート動作を終了記録に含めます。クラスタが正常でも1つのサービスが失敗する場合は、障害を特定する間、基盤変更とアプリケーションインシデントを関連付けておきます。
 
-## よくある誤り
+:::predict LCMのインベントリに更新が表示されていますが、互換性チェックで未解決の依存関係が報告されました。保守時間帯の前に担当者は何をすべきですか？
+依存関係を解消して内容を確認し、サポート対象の事前チェックを再実行してクラスタの健全性を確認します。インベントリの一覧だけを根拠に更新を適用してはいけません。
+:::
 
+:::warning よくある誤り
 - **利用可能な更新をすべて対象確認なしで選ぶ。** 選択コンポーネントを承認済み目的と一致させます。
 - **インベントリや互換性確認を省略する。** 現在のバージョン、前提条件、依存関係を確認します。
 - **失敗した事前チェックを無視する。** 適用前に結果を調査し、承認済み例外を記録します。
 - **すべてのコンポーネント更新が無停止だと考える。** リリースノート、再起動要件、ワークロードへの影響を確認します。
 - **失敗した更新を原因調査なしで再試行する。** 出力を保存し、対応する復旧手順に従います。
+:::
 
-## 試験で注目する点
-
+:::exam-lens 試験で注目する点
 - インベントリと更新操作を区別します。
 - LCM の互換性と依存関係の情報を使って更新計画を確認します。
 - 保守前に事前チェックとクラスター健全性の結果を解釈します。
 - 更新を監視し、タスクまたはクラスター状態が計画と異なる場合に停止します。
 - 変更後にバージョンとワークロード健全性を検証します。
+:::
 
 ## まとめ
 

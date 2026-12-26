@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An organization adds capacity to its production cluster while retiring a smaller remote cluster. The change ticket asks the administrator to confirm that the expanded cluster has the correct entitlement and to release the license from the retired environment. Prism Central add-ons are also in use. The operator must keep cluster and management scope separate and avoid releasing an entitlement before the old environment is ready to retire.
+:::
 
 ## What you need to know
 
@@ -83,20 +83,24 @@ At closure, keep a simple before and after mapping. It should show which entitle
 
 If the organization has more than one contract or renewal date, keep each entitlement tied to its source record. A spreadsheet row labeled only “Nutanix license” cannot show whether it covers NCI, a cluster add-on, or a particular term. Reference the procurement record or portal object without copying sensitive activation data. Ask the contract owner to confirm ambiguous assignments. This prevents a license cleanup from removing coverage that another active cluster still depends on.
 
-## Common pitfalls
+:::predict A consolidated inventory shows an available entitlement after the remote cluster was powered off, but its recovery relationship remains active and the production cluster’s license view shows a capacity warning; which evidence determines the safe next steps?
+Resolve production cluster coverage in the cluster licensing scope, and keep the remote entitlement assigned until recovery dependencies and retirement approval are confirmed. Powered off does not mean decommissioned.
+:::
 
+:::warning Common pitfalls
 - **Using a multi-cluster total as proof of cluster-level coverage.** Check each cluster's assignment and edition.
 - **Confusing Prism Central add-ons with cluster licensing.** Verify the scope of each product separately.
 - **Releasing a license before services and recovery dependencies are retired.** Complete the decommissioning checks first.
 - **Assuming hardware expansion proves entitlement coverage.** Compare design and contract records.
 - **Retrying a license operation after an unclear result.** Preserve evidence and confirm partial state before retrying.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify license product, edition, term, and target scope.
 - Distinguish cluster licensing from Prism Central add-on scope.
 - Sequence license review and reclamation with expansion and decommissioning.
 - Verify the final assignment and retain a supportable record.
+:::
 
 ## Summary
 

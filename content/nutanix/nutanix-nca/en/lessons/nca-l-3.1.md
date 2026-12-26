@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional office is expanding a Nutanix cluster to host a new logistics service. The project team asks whether one additional node will provide enough capacity and preserve the current failure tolerance. The change ticket lists the hardware model but not the cluster's current redundancy configuration, workload growth, or maintenance constraints. You need to inspect the design before approving the expansion.
+:::
 
 ## What you need to know
 
@@ -87,21 +87,25 @@ If the expansion involves a mixed hardware cluster, record the model and key com
 
 Keep the change plan explicit about expected states. Before expansion, list the normal health state, redundancy state, and capacity that will be checked. During the procedure, stop if discovery, compatibility validation, or cluster health differs from the plan. After expansion, compare the actual inventory and capacity with the expected values. This makes it possible to catch a partially completed operation before workloads are placed on a node that is not ready.
 
-## Common pitfalls
+:::predict The proposed node adds CPU, but the protected storage projection remains below the logistics service requirement. Is the expansion ready for approval?
+No. The capacity evidence does not meet the service requirement under the selected protection design. Rework the capacity or workload plan, then verify compatibility, health, and redundancy before approval.
+:::
 
+:::warning Common pitfalls
 - **Approving an expansion from the hardware list alone.** Verify compatibility, health, capacity, and redundancy first.
 - **Assuming the management plane gives every cluster the same configuration.** Review each cluster's own state and license.
 - **Equating data replication with complete disaster recovery.** Check the separate site protection and recovery design.
 - **Performing maintenance during a degraded state without reassessment.** Confirm current resilience and available headroom.
 - **Using a cluster-wide capacity total without considering workload placement.** Check the target cluster and service's actual resource needs.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify cluster-level settings and requirements before expansion or maintenance.
 - Explain how redundancy and replication relate to failure tolerance and usable capacity.
 - Check hardware and software compatibility before adding components.
 - Distinguish cluster configuration from multi-cluster management and licensing scope.
 - Verify cluster health and workload behavior after a change.
+:::
 
 ## Summary
 

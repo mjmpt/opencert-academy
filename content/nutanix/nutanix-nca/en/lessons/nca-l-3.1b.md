@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A company plans a compact Nutanix cluster for a remote office and a capacity expansion for its production environment. The remote office runs local business applications during a WAN disruption. Production hosts larger services with defined recovery needs. The project list names hardware models but does not state workload growth, acceptable failure exposure, or which site owns recovery. You need to translate those requirements into cluster design checks.
+:::
 
 ## What you need to know
 
@@ -83,20 +83,70 @@ After the expansion, compare actual membership, health, capacity, redundancy, an
 
 Keep the worksheet version with the change ticket. If a hardware model or software release changes during procurement, update the compatibility review rather than relying on the old approval. Record who reviewed the revision and whether it changes the expected capacity or fault-domain placement. The final installed inventory should match the approved design. A substitution that appears equivalent to procurement may use a different component or firmware combination that changes supportability.
 
-## Common pitfalls
+:::predict The remote office must keep a local service available during WAN loss, but its proposal only lists node count and replication. What evidence is still needed?
+Confirm local workload demand and failure tolerance, plus the service recovery path during WAN loss. Replication alone does not establish that the local service can continue.
+:::
 
+```oca-lab
+{
+  "id": "nca-l-3.1b-branch",
+  "type": "branch",
+  "title": "Review the two cluster proposals",
+  "start": "requirements",
+  "nodes": {
+    "requirements": {
+      "prompt": "The remote site must run local services during WAN loss. The production expansion adds CPU, but the protected storage projection is below service demand. Which review should come first?",
+      "choices": [
+        {
+          "label": "Create separate site worksheets for local continuity and production headroom, then verify protection and compatibility.",
+          "verdict": "best",
+          "outcome": "Proceed to evidence review.",
+          "explain": "The sites have distinct workload and failure requirements. Separate evidence tests both designs before hardware approval.",
+          "next": "validation"
+        },
+        {
+          "label": "Approve both from node count and the combined cluster capacity total.",
+          "verdict": "avoid",
+          "outcome": "Pause and correct the decision.",
+          "explain": "Aggregate capacity and node count do not establish local continuity or protected capacity for either service."
+        }
+      ]
+    },
+    "validation": {
+      "prompt": "The production node model is supported, but its planned rack differs from the fault domain in the worksheet. What is the next action?",
+      "choices": [
+        {
+          "label": "Proceed because the node model passed compatibility review.",
+          "verdict": "avoid",
+          "outcome": "Pause and correct the decision.",
+          "explain": "Model compatibility does not confirm that placement meets the resilience design."
+        },
+        {
+          "label": "Correct the placement plan or reassess the fault-domain design, then validate the supported configuration.",
+          "verdict": "best",
+          "outcome": "Proceed to evidence review.",
+          "explain": "The physical placement must match the failure-domain assumptions before approval."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Copying a production design to a remote site without a workload review.** Confirm local and recovery requirements.
 - **Using average demand as the only capacity measure.** Include peaks, growth, and maintenance headroom.
 - **Treating a redundancy option as complete disaster recovery.** Review site and application recovery separately.
 - **Checking only the server family before an expansion.** Validate components, firmware, software, and placement.
 - **Using one aggregate capacity number.** Review compute, memory, storage, and network separately.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare cluster options against workload, site, and failure requirements.
 - Explain how redundancy and fault domains affect design and usable capacity.
 - Check component compatibility and cluster-level license scope.
 - Identify expected state and validation evidence for an expansion.
+:::
 
 ## Summary
 

@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An operator must approve a node expansion before a business peak. The cluster has old alerts, a recent hardware task, and a health summary that appears green. The change ticket does not state which checks are required or how unresolved findings affect the expansion. You need to build a focused readiness review and give the change owner a clear decision.
+:::
 
 ## What you need to know
 
@@ -81,20 +81,36 @@ If the task itself fails, do not report the cluster as clean because no findings
 
 For a check that returns many findings, group them by target object and shared dependency before making the decision. Several items may describe one underlying condition, while one finding may affect a shared service. Assign an owner to each unresolved condition and record which planned operation it could block. This helps the change owner prioritize remediation without treating every line as an unrelated outage. After an owner fixes a finding, rerun only the relevant supported checks and retain the original output for comparison.
 
-## Common pitfalls
+### Resolve conflicting readiness signals
 
+Consider a change ticket for adding a node to a production cluster. The dashboard shows an earlier capacity warning that is now cleared. A current summary shows remaining headroom, while the application owner reports that a new analytics workload is expected next month. These facts support different explanations. The cleared alert may have been a short-lived demand spike. It may also indicate a recurring condition that has not returned during the latest sample. Current headroom may be sufficient for the node operation, yet fail to cover the forecast workload. Treat each statement according to its scope and timestamp.
+
+First verify the cluster identity and software context in the ticket. A check against a similarly named test cluster cannot support a production change. Confirm which checks were selected and whether the result belongs to this change window. Record the completion time and compare it with subsequent tasks, configuration changes, or new alerts. If the check predates a material change, it is stale evidence even when its status is successful.
+
+Next separate operational readiness from business need. The health result can show whether selected conditions passed at collection time. It cannot establish that the expansion solves a workload problem or that the forecast is accurate. Ask the capacity owner for the demand interval, growth assumptions, and maintenance reserve. Ask the application owner whether the workload is committed and when it arrives. If the capacity model uses an old baseline, update the forecast before treating headroom as decisive.
+
+An operator might argue that any cleared warning should block the change. That is too broad: a resolved, unrelated condition may not affect the operation. Another might argue that a successful check means proceed. That is also too broad because checks are scoped and time-bound. Resolve the conflict by mapping each finding to the planned operation, verifying the current target, and documenting any unresolved item with an owner. Proceed only through the approved change process when the evidence is current and the change rationale is independently supported.
+
+For the handoff, include cluster identity, selected checks, task result and time, alert history, forecast source, remaining question, and change owner. A concise evidence record lets the next operator see why the decision was made. It also makes a later review possible if demand differs from the forecast.
+
+:::predict Which evidence should the change owner require before approving a node expansion when the cluster reports one cleared capacity alert, current headroom appears adequate, and a workload has grown since the last forecast?
+Require a fresh, correctly scoped health and capacity review for the intended cluster, plus a comparison of current and forecast demand against the planned node configuration. The cleared alert is historical context, not proof of present readiness; adequate current headroom does not establish that the expansion is supported or needed.
+:::
+
+:::warning Common pitfalls
 - **Running a generic check without tying it to the change.** Select relevant checks and explain their purpose.
 - **Checking the wrong cluster or relying on a stale result.** Confirm scope and timestamp.
 - **Treating a failed task as a clean health result.** Record the failure and rerun or escalate.
 - **Dismissing a finding because its object is not in the initial workload list.** Check shared capacity and resilience effects.
 - **Recording only “green” or “warning.”** Include object, severity, state, decision, and owner.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select and run checks that apply to the planned work.
 - Interpret check output by affected object, severity, state, and scope.
 - Distinguish current findings from historical alerts and failed check tasks.
 - Make an evidence-based go, defer, or escalate decision.
+:::
 
 ## Summary
 

@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional logistics company is replacing three separate systems for compute, storage, and virtualization. The procurement team has a Nutanix Cloud Infrastructure proposal, but the operations team wants to know what it will manage after installation. A change ticket asks you to map each platform component to its job before the first workload is migrated.
+:::
 
 ## What you need to know
 
@@ -82,20 +82,24 @@ This sequence keeps the roles clear. Prism is where the operator carries out and
 
 If the change fails, keep the same separation while investigating. Identify which layer reports the failure and collect the related evidence before retrying the operation.
 
-## Common pitfalls
+:::predict A database VM is powered on and visible in Prism, but its owner cannot reach the service network. The VM also has an attached data disk, and the cluster dashboard shows normal capacity. Which evidence should you check first to distinguish a virtual network assignment issue from an AHV compute or AOS storage issue?
+Confirm the VM’s assigned virtual network and compare it with the approved service network, then inspect the guest address and relevant connectivity result. The VM being powered on and the disk being attached show that basic compute and storage objects exist, but neither proves the network path is correct. If network assignment matches, continue with guest configuration and the documented network checks. Do not resize CPU or change storage based on a reachability symptom.
+:::
 
+:::warning Common pitfalls
 - **Calling Prism the hypervisor.** Prism is the management interface. AHV is the hypervisor in an AHV deployment.
 - **Treating all local disk capacity as free workload capacity.** Resiliency and existing allocations affect usable capacity. Check the cluster view and protection requirements.
 - **Assuming the product bundle is identical in every environment.** Confirm the licensed NCI edition and deployment design before promising a capability.
 - **Troubleshooting a VM only from inside its guest operating system.** Check the VM state and related cluster health in Prism as well.
 - **Starting an upgrade because an update is listed.** Review compatibility, prerequisites, and health before applying a lifecycle change.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match AOS to the software storage role and AHV to the native virtualization role.
 - Explain why NCI is described as an integrated infrastructure platform.
 - Identify Prism as the management interface and distinguish it from the components it manages.
 - Recognize the separate operational roles of Insights and Life Cycle Manager.
+:::
 
 ## Summary
 

@@ -1,14 +1,43 @@
 ---
 id: nca-l-1.2b
 exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-1.2
 lang: ja
-title: "要求をNutanixソリューションに対応させる"
-summary: "チームの要件を製品機能に対応させ、導入、ライセンス、担当範囲を確認します。"
+title: 要求をNutanixソリューションに対応させる
+summary: チームの要件を製品機能に対応させ、導入、ライセンス、担当範囲を確認します。
+scenario: A platform review combines a file share request, a self service VM catalog, and a database refresh request. The administrator must route
+  each request to the right solution and define what the product does not own.
+origin: ai-draft
+sources:
+- url: https://www.nutanix.com/products/cloud-platform
+  title: Nutanix Cloud Platform
+  checked: 2026-12-18
+  expect:
+  - Nutanix Cloud Manager (NCM)
+  - Nutanix Unified Storage (NUS)
+  - Nutanix Database Service (NDB)
+- url: https://www.nutanix.com/library/datasheets/ncm
+  title: Nutanix Cloud Manager (NCM)
+  checked: 2026-12-18
+  expect:
+  - Intelligent Operations
+  - Self-Service
+  - Cost Governance
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 プラットフォームの見直しで、3つの要求が挙がりました。部門共有のファイルストレージ、開発者向けの承認付きVMセルフサービスカタログ、データベースチーム向けの反復可能な更新手順です。インフラ管理者は、各要求を適切なNutanix機能へ振り分け、初期導入後にどのチームが作業を担当するか決める必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -62,20 +91,70 @@ Moveは移行作業を支援しますが、アプリケーションの継続運�
 
 レビュー終了時には、各要求について製品機能、確認済みエンタイトルメント、運用担当、受け入れテストの4点を記録します。ライセンスや設計が未確定なら、明確な依存事項として残します。これにより、調達、基盤、セキュリティ、アプリチームに具体的な次の作業を示せます。対象環境で有効になっていない機能を約束することも避けられます。
 
-## よくある誤り
+:::predict サービスレビューには、ファイル共有、セルフサービス VM カタログ、データベース更新ワークフローの要件があります。初期調査を担当するソリューション領域はどれですか。また、製品名だけで振り分けを決めないためにどの証拠が必要ですか？
+共有ファイルストレージの調査は Nutanix Unified Storage、カタログとコストまたはセルフサービスのワークフローは該当する Nutanix Cloud Manager 機能、再現可能なデータベースライフサイクル作業は Nutanix Database Service に振り分けます。顧客環境に照らし、必要なプロトコルまたはワークフロー、導入範囲、ライセンス、運用責任者を確認します。製品名だけでは、その機能のライセンス取得済みまたは構成済みであることは確認できません。
+:::
 
+```oca-lab
+{
+  "id": "nca-l-1-2b-service-routing",
+  "title": "3つのプラットフォームサービス依頼を振り分ける",
+  "start": "requests",
+  "nodes": {
+    "requests": {
+      "prompt": "レビュー済み依頼には共有ファイル、セルフサービス VM カタログ、再現可能なデータベース更新が指定されています。初期の製品領域として最も適切な振り分けはどれですか？",
+      "choices": [
+        {
+          "label": "各サービスがインフラを使うため、3件すべてを NCI に割り当てる。",
+          "verdict": "avoid",
+          "outcome": "広いプラットフォーム名では、サービスごとの責任範囲が分かりません。",
+          "explain": "NCI はコアインフラストラクチャですが、依頼はストレージ、セルフサービス、データベースそれぞれの機能を求めています。要件ごとに該当するソリューション領域へ振り分けます。"
+        },
+        {
+          "label": "共有ストレージは NUS、セルフサービスワークフローは NCM、データベースのライフサイクルプロビジョニングは NDB で調査する。",
+          "verdict": "best",
+          "next": "validate",
+          "outcome": "各依頼をサービス機能に基づいて振り分けました。",
+          "explain": "この対応付けは要求された成果に基づいています。これは初期調査の振り分けであり、導入環境に照らした確認が引き続き必要です。"
+        }
+      ]
+    },
+    "validate": {
+      "prompt": "環境の責任者は製品領域を確認しましたが、利用権や対応する導入範囲は未確認です。実装日程を組む前にチケットへ何を記録しますか？",
+      "choices": [
+        {
+          "label": "製品名が依頼に一致するため、3件すべての実装を予定する。",
+          "verdict": "avoid",
+          "outcome": "利用可能だと確認されていない機能を前提に計画しています。",
+          "explain": "責任者は利用権と範囲をまだ確認していません。実装日を約束する前に、これらの事実を確定します。"
+        },
+        {
+          "label": "必要なワークフロー、製品の利用可否とライセンス確認、対応範囲、サービス所有者、受け入れ時の証拠を記録する。",
+          "verdict": "best",
+          "outcome": "責任を持って後続対応を割り当てるための調査が整いました。",
+          "explain": "機能との適合だけでは、この環境でのライセンスやサポートを証明できません。確認事項と、提供サービスを受け入れる担当者を記録します。"
+        }
+      ]
+    }
+  },
+  "type": "branch"
+}
+```
+
+:::warning よくある誤り
 - **サービス要件を理解せず製品を選ぶ。** プロトコル、ワークフロー、規模、担当者を先に確認します。
 - **関連製品がすべての環境に含まれると考える。** エディション、ライセンス、導入を確認します。
 - **NCMをPrismの別名として使う。** 基盤管理と、追加のガバナンスやサービスワークフローを区別します。
 - **VM起動だけで移行を閉じる。** アプリを検証し、継続運用担当を決めます。
 - **テストDB更新を単なる技術作業とみなす。** データ承認、アクセス、アプリ確認を調整します。
+:::
 
-## 試験で注目する点
-
+:::exam-lens 試験で注目する点
 - NCI以外の製品を大まかな運用用途に対応させる。
 - Prism基盤作業とNCM管理ワークフローを区別する。
 - ストレージ、DB、コンテナ、移行で異なる要件が必要と認識する。
 - 実装前にライセンス、互換性、担当者を確認する。
+:::
 
 ## まとめ
 

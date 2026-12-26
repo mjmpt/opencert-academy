@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A newly deployed application VM can reach its default gateway but cannot connect to an internal API. Other services on the cluster appear normal. The ticket asks the network team to change a virtual switch, but no one has checked the guest interface, VM network assignment, or upstream path. You need to isolate the failed segment before proposing a configuration change.
+:::
 
 ## What you need to know
 
@@ -79,20 +79,24 @@ If gateway access succeeds but the API fails, confirm that the destination servi
 
 After a configuration correction, repeat the same sequence. Do not rely on a single successful ping if the application uses a different port or protocol. Have the application owner perform the real API transaction and verify the expected response. Record whether the issue is resolved for the affected VM only or for all expected clients.
 
-## Common pitfalls
+:::predict A VM reaches its gateway, has the approved address, and resolves the API name to the documented address, but the API connection fails; what evidence should guide the next change?
+Check the approved route and service policy between the VM network and API, then confirm destination service health with its owner. Do not change the virtual network based only on gateway success.
+:::
 
+:::warning Common pitfalls
 - **Changing a shared virtual switch before checking the guest.** Confirm the local address and network assignment first.
 - **Treating gateway access as proof that the API path works.** Test name resolution and the actual service endpoint.
 - **Changing host bonds to fix one VM without a peer comparison.** Check which workloads share the uplink.
 - **Assuming a recent migration is the cause.** Compare old and new host paths and verify the failing segment.
 - **Closing after one network test succeeds.** Ask the service owner to validate the real application transaction.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace a virtual network issue from guest to virtual assignment and external path.
 - Compare one affected VM with working peers to isolate shared and local causes.
 - Recognize the boundary between Prism-managed network objects and physical networking.
 - Select a targeted check before changing shared networking.
+:::
 
 ## Summary
 

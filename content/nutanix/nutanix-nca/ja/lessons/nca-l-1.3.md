@@ -1,14 +1,54 @@
 ---
 id: nca-l-1.3
 exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-1.3
 lang: ja
-title: "展開、更新、移行、健全性確認に適した Nutanix ツールを選ぶ"
-summary: "Foundation、Life Cycle Manager、Nutanix Move、Nutanix Cluster Check をクラスターのライフサイクル上の作業に対応付けます。"
+title: 展開、更新、移行、健全性確認に適した Nutanix ツールを選ぶ
+summary: Foundation、Life Cycle Manager、Nutanix Move、Nutanix Cluster Check をクラスターのライフサイクル上の作業に対応付けます。
+scenario: An operations queue contains a new-cluster deployment, a planned software upgrade, a migration project, and a pre-change health review.
+  The administrator must route each task to the right Nutanix tool and avoid using a deployment utility on an existing cluster.
+origin: ai-draft
+sources:
+- url: https://www.nutanix.com/library/datasheets/nci
+  title: Nutanix Cloud Infrastructure
+  checked: 2026-12-18
+  expect:
+  - Foundation and Foundation Central for initial deployment
+  - Lifecycle Manager (LCM)
+- url: https://www.nutanix.com/products/life-cycle-manager
+  title: Nutanix Life Cycle Manager
+  checked: 2026-12-18
+  expect:
+  - automates and orchestrates software and firmware updates
+  - automatically identifies available updates and compliance gaps
+  - automates pre-upgrade health checks
+- url: https://www.nutanix.com/blog/flexible-vm-migrations-to-the-nutanix-cloud-platform-with-move-directpath
+  title: Flexible VM Migrations to the Nutanix Cloud Platform with Move DirectPath
+  checked: 2026-12-18
+  expect:
+  - Nutanix Move migration tool
+  - orchestrated workflow that helps prepare, validate, and migrate workloads
+- url: https://next.nutanix.com/how-it-works-22/running-nutanix-cluster-check-log-collector-using-prism-web-console-37399
+  title: Running Nutanix Cluster Check and Log Collector using Prism Web Console
+  checked: 2026-12-18
+  expect:
+  - NCC (Nutanix Cluster Check) is a framework of scripts that can help diagnose cluster health
+  - Actions > Run Checks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 システムチームの運用キューには、導入したばかりのクラスター、予定済みソフトウェア更新、VM 移行プロジェクト、保守時間帯前の健全性確認に関する四つのチケットがあります。新任の管理者はランブックに複数のツールが載っているのを見て、各チケットにどれを使うべきか質問します。上級運用担当者は変更前に作業を適切なツールへ割り当てる必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -63,20 +103,24 @@ NCC の結果は証拠であり、変更を自動承認するものではあり�
 
 チケットが移行に関するものであれば、Move の準備と検証ワークフローを使って切り替えを予定します。初期クラスター展開なら Foundation の文書に従います。この振り分けは、慣れているツールではなく必要なライフサイクル作業を基準に選ぶことで、よくある誤りを防ぎます。
 
-## よくある誤り
+:::predict チケットには、新規導入ノード、承認済みソフトウェア更新、別のプラットフォームから移行する VM、保守前の健全性レビューが含まれます。各ライフサイクル作業にどのツールを対応させますか。また、レビュー後にクラスターが変化した場合、どの証拠を更新する必要がありますか？
+初期導入には Foundation または Foundation Central、対応するソフトウェアおよびファームウェア更新には LCM、ワークロード移行には Nutanix Move、クラスター健全性診断には NCC を使用します。健全性レビュー後の拡張、移行、その他の変更で環境が変わった場合は、次の作業に関係する証拠を更新します。完了済みのチェックが示すのは、その時点で選択されたチェックにより観測された状態であり、後の状態を保証するものではありません。
+:::
 
+:::warning よくある誤り
 - **稼働中クラスターへのノード追加に Foundation を使用する。** 既存クラスターでは文書化された Prism 拡張ワークフローを使います。
 - **LCM に表示されたすべての更新を直ちに適用する。** 互換性、依存関係、健全性、承認済みの保守計画を確認します。
 - **NCC の成功を完全な準備完了保証とみなす。** 実行されたチェックと警告、その制限を確認します。
 - **Move が業務アプリケーションを検証すると考える。** サービス動作を検証し、切り替えを承認するのはアプリケーション所有者です。
 - **変更後の確認を省略する。** VM 状態、アラート、健全性、アプリケーションアクセスを変更計画と照合します。
+:::
 
-## 試験で注目する点
-
+:::exam-lens 試験で注目する点
 - Foundation を初期展開、LCM を更新、Move を移行、NCC を健全性確認に対応付けます。
 - 初期展開と既存クラスター拡張を区別します。
 - 変更適用の前に LCM のインベントリ、互換性確認、更新計画を行う理由を説明します。
 - 健全性確認の出力を、確認が必要な運用上の証拠として解釈します。
+:::
 
 ## まとめ
 

@@ -1,14 +1,41 @@
 ---
 id: nca-l-4.1
 exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-4.1
 lang: ja
-title: "ヘルスチェックを実行し、結果に対応する"
-summary: "変更内容に合うチェックを選び、結果を確認して、作業を開始できるか判断します。"
+title: ヘルスチェックを実行し、結果に対応する
+summary: 変更内容に合うチェックを選び、結果を確認して、作業を開始できるか判断します。
+scenario: A change ticket proposes an AHV upgrade after an alert cleared. The operator must run health checks, interpret current findings, and
+  decide whether to proceed or investigate first.
+origin: ai-draft
+sources:
+- url: https://www.nutanix.com/library/datasheets/nutanix-prism
+  title: Nutanix Prism
+  checked: 2026-12-18
+  expect:
+  - Proactive Health Monitoring
+  - customizable health checks
+- url: https://next.nutanix.com/how-it-works-22/running-nutanix-cluster-check-log-collector-using-prism-web-console-37399
+  title: Running Nutanix Cluster Check & Log Collector using Prism Web Console
+  checked: 2026-12-18
+  expect:
+  - NCC (Nutanix Cluster Check) is a framework of scripts that can help diagnose cluster health
+  - Health page, select Actions > Run Checks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 アラートが解消した後、変更チケットでAHVのアップグレードが提案されました。担当者は概要画面が緑色であることを見て、準備ができたと考えています。ここでは適切なヘルスチェックを実行し、現在の検出結果と過去のイベントを区別して、変更を裏付ける根拠を判断します。
+:::
 
 ## 知っておくこと
 
@@ -61,20 +88,24 @@ Prismはヘルス監視、診断、アラート、ヘルスチェックを提供
 
 検出事項が残った状態で続行する必要がある場合は、変更責任者が明示的にリスクを判断します。対象コンポーネントと潜在的な影響を平易に記述します。新しいアラートや冗長性の低下など、中止条件を定め、監視担当者を指定します。これにより、作業中に担当者がその場で判断する事態を避けられます。
 
-## よくある誤り
+:::predict 最新の概要表示は緑色ですが、選択したアップグレードチェックでは、保守中にワークロードが配置される可能性のあるホストに検出事項が報告されています。このクラスタは準備できていますか？
+この根拠だけでは判断できません。計画中の配置と回復性への影響を評価し、修正または延期するか、続行前に明示的なリスク判断を文書化して承認を得ます。
+:::
 
+:::warning よくある誤り
 - **緑色の概要を全サービス正常の証明とみなす。** 関係するアプリケーションを別途確認します。
 - **別クラスタに対して実行する。** 実行前に識別子とサイトを確認します。
 - **古い警告を無視する。** 現在の根拠で条件が解消したか確認します。
 - **失敗タスクを正常結果とみなす。** 出力を取得するか失敗を調査します。
 - **説明できない阻害要因があるまま続行する。** 影響を理解するまで延期またはエスカレーションします。
+:::
 
-## 試験でのポイント
-
+:::exam-lens 試験でのポイント
 - 計画中の作業に合うヘルスチェックを選ぶ。
 - タスク状態、検出結果、重大度、対象を解釈する。
 - 現在の検出結果、過去のアラート、アプリケーション状態を区別する。
 - 修正、延期、承認例外での続行、エスカレーションを判断する。
+:::
 
 ## まとめ
 

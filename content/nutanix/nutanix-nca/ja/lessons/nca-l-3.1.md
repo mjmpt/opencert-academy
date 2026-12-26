@@ -1,14 +1,41 @@
 ---
 id: nca-l-3.1
 exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-3.1
 lang: ja
-title: "変更前にクラスターの選択肢と回復性を確認する"
-summary: "拡張や保守の前に、展開モデル、クラスター範囲、容量、冗長性の設定を確認します。"
+title: 変更前にクラスターの選択肢と回復性を確認する
+summary: 拡張や保守の前に、展開モデル、クラスター範囲、容量、冗長性の設定を確認します。
+scenario: A regional office plans to add a node to its Nutanix cluster and asks whether the change preserves its current resilience. The administrator
+  must confirm the cluster design, available capacity, and redundancy configuration before approving the expansion.
+origin: ai-draft
+sources:
+- url: https://www.nutanix.com/library/datasheets/nci
+  title: Nutanix Cloud Infrastructure (NCI)
+  checked: 2026-12-18
+  expect:
+  - NCI editions are determined at the cluster level
+  - compute, storage, and networking resources
+- url: https://www.nutanix.com/library/datasheets/nci-edge
+  title: Nutanix Cloud Infrastructure (NCI) Edge
+  checked: 2026-12-18
+  expect:
+  - Tunable Redundancy Factor with choice of RF2 or RF3
+  - Built-in data replication and recovery
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 地域拠点で Nutanix クラスターを拡張し、新しい物流サービスを稼働させる計画があります。プロジェクトチームは、ノードを一つ追加するだけで十分な容量を確保し、現在の障害耐性も維持できるか質問しています。変更チケットにはハードウェアモデルはありますが、現在の冗長性構成、ワークロードの増加量、保守上の制約は記載されていません。拡張を承認する前に設計を確認する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -72,21 +99,25 @@ Nutanix は冗長性とレプリケーション機能を使って、データと
 
 変更計画には期待する状態を明記します。拡張前に、確認する通常の健全性、冗長性、容量を列挙します。手順中に検出、互換性検証、クラスタ健全性が計画と異なれば停止します。拡張後は、実際のインベントリと容量を期待値と比較します。準備できていないノードにワークロードを配置する前に、途中までしか完了していない操作を発見できます。
 
-## よくある誤り
+:::predict 提案ノードでCPUは増えますが、保護設定を適用したストレージ容量の予測値は物流サービスの要件を下回っています。この拡張を承認できますか？
+いいえ。選択した保護設計では、容量の根拠がサービス要件を満たしていません。容量またはワークロード計画を見直し、承認前に互換性、健全性、冗長性を確認します。
+:::
 
+:::warning よくある誤り
 - **ハードウェア一覧だけを見て拡張を承認する。** 互換性、健全性、容量、冗長性を確認します。
 - **管理プレーンが異なるクラスターも同じ構成だと考える。** 各クラスターの状態とライセンスを確認します。
 - **データレプリケーションを完全な災害復旧と同一視する。** サイト保護と復旧設計は別途確認します。
 - **劣化状態を再評価せず保守を行う。** 現在の回復性と容量余裕を確認します。
 - **ワークロード配置を考慮せずクラスター容量の合計だけを見る。** 対象クラスターとサービスの実際のリソース要件を確認します。
+:::
 
-## 試験で注目する点
-
+:::exam-lens 試験で注目する点
 - 拡張や保守前にクラスター単位の設定と要件を特定します。
 - 冗長性とレプリケーションが障害耐性と利用可能容量にどう関係するか説明します。
 - コンポーネント追加前にハードウェアとソフトウェアの互換性を確認します。
 - クラスター構成を複数クラスターの管理範囲やライセンス範囲と区別します。
 - 変更後にクラスター健全性とワークロード動作を検証します。
+:::
 
 ## まとめ
 
