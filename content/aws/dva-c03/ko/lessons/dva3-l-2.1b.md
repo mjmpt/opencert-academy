@@ -50,7 +50,7 @@ sources:
 
 ### 한 이름 아래의 서로 다른 두 서비스
 
-| | **User pool** | **Identity pool** (federated identities) |
+| | **User pool** | **Identity pool** (페더레이션된 자격 증명) |
 |---|---|---|
 | 목적 | **인증**: 가입과 로그인을 제공하는 사용자 디렉터리 | **AWS 접근 권한 부여**: ID를 AWS 임시 자격 증명으로 교환 |
 | 출력 | **JWT 토큰** (ID, 액세스, 새로 고침) | STS에서 발급하는 **AWS 자격 증명** (액세스 키, 시크릿, 세션 토큰) |

@@ -251,6 +251,6 @@ Le client corrige l’OS invité Ubuntu d’EC2. AWS applique les correctifs du 
 - Le client configure les bucket policies et S3 Block Public Access, même si AWS exploite le stockage.
 - La gestion des correctifs, de la configuration et la sensibilisation couvrent des couches distinctes des deux côtés.
 :::
-:::exam-lens CLF-C02 Domain 2 (clf-2.1) checkpoints
+:::exam-lens CLF-C02 Domaine 2 (clf-2.1), repères d’examen
 AWS = sécurité du cloud : installations, matériel, infrastructure mondiale, hyperviseur et couche managée. Client = sécurité dans le cloud : données, IAM, OS invité, règles réseau et choix de chiffrement. Ces responsabilités client subsistent avec chaque service.
 :::

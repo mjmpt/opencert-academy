@@ -321,6 +321,6 @@ Non. Un Explicit Deny l’emporte toujours sur un Allow, même si les permission
 - IAM Identity Center centralise l’accès humain ; un rôle IAM sert notamment aux charges de travail et aux accès intercomptes.
 - KMS gère les clés de chiffrement ; Secrets Manager stocke des secrets et peut en configurer la rotation.
 :::
-:::exam-lens CLF-C02 Domain 2 (clf-2.3) checkpoints
+:::exam-lens CLF-C02 Domaine 2 (clf-2.3), repères d’examen
 Protégez l’utilisateur root avec MFA, aucune clé d’accès et des tâches root uniquement. Appliquez le moindre privilège, distinguez identity policy, resource policy et trust policy, et rappelez-vous qu’un refus explicite l’emporte toujours.
 :::

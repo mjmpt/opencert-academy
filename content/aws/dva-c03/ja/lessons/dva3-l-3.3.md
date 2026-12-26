@@ -180,12 +180,12 @@ AWS Quick デスクトップアプリはコーディングタスクを Kiro に�
 チームのパイプラインは次のとおりです。
 
 ```
-Source (GitHub main via CodeConnections)
-  -> Build (CodeBuild: unit tests, sam build, sam package)
-  -> Deploy-Dev (CloudFormation: create + execute change set, stack orders-dev)
-  -> Test (CodeBuild: integration tests against orders-dev)
-  -> Approve (manual approval, SNS to product owner, link to the change set)
-  -> Deploy-Prod (CloudFormation: create change set, execute; CodeDeploy shifts Lambda traffic)
+ソース (GitHub main、CodeConnections経由)
+  -> ビルド (CodeBuild: ユニットテスト、sam build、sam package)
+  -> 開発環境へデプロイ (CloudFormation: change setを作成して実行、stack orders-dev)
+  -> テスト (CodeBuild: orders-devに対する統合テスト)
+  -> 承認 (手動承認、SNSでプロダクトオーナーに通知、change setへのリンク)
+  -> 本番環境へデプロイ (CloudFormation: change setを作成して実行、CodeDeployがLambdaトラフィックを切り替え)
 ```
 
 デプロイアクションに成果物を渡す、buildspec の一部です。

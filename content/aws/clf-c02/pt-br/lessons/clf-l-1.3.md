@@ -80,11 +80,11 @@ O AWS Prescriptive Guidance lista sete estratégias comuns de migração, muitas
 O líder da migração executa uma descoberta e separa os 220 servidores em uma planilha de portfólio.
 
 ```text
-Hospital 4-wave migration sequence:
-- Wave 1 (Retire):                Validate dependencies, retention and service-owner approvals for the 18 candidates, then retire approved workloads
-- Wave 2 (Rehost + Relocate):     AWS Transform MGN for 92 Java servers; 60 VMware VMs only if a supported relocation destination is confirmed
-- Wave 3 (Replatform + Repurchase): AWS DMS -> Amazon RDS for 24 PostgreSQL DBs + SaaS email/HR
-- Wave 4 (Refactor + Retain):     Modernize booking API post-exit; retain 6 hardware-bound lab systems
+Sequência de migração do hospital em 4 ondas:
+- Onda 1 (Retire): validar dependências, retenção e aprovações do responsável pelo serviço para os 18 candidatos; depois, retirar as cargas aprovadas
+- Onda 2 (Rehost + Relocate): usar AWS Transform MGN para 92 servidores Java; migrar 60 VMs VMware somente se houver confirmação de um destino de realocação compatível
+- Onda 3 (Replatform + Repurchase): AWS DMS -> Amazon RDS para 24 bancos PostgreSQL + SaaS de e-mail/RH
+- Onda 4 (Refactor + Retain): modernizar a API de reservas após a saída; manter 6 sistemas de laboratório vinculados a hardware
 ```
 
 A contagem de VMs VMware identifica uma possibilidade de realocação, mas o destino precisa ser confirmado antes da aprovação do cronograma. A AWS deixou de vender novas assinaturas e renovações do VMware Cloud on AWS por meio da AWS. Em um contrato existente e suportado, confira termos do fornecedor, capacidade do destino e conectividade. Se esse caminho não estiver disponível, avalie rehost individual ou outra estratégia adequada para cada VM.

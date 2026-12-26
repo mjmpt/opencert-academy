@@ -180,12 +180,12 @@ AWS Quick para escritorio puede delegar tareas de programación en Kiro. Un desa
 El pipeline del equipo:
 
 ```
-Source (GitHub main via CodeConnections)
-  -> Build (CodeBuild: unit tests, sam build, sam package)
-  -> Deploy-Dev (CloudFormation: create + execute change set, stack orders-dev)
-  -> Test (CodeBuild: integration tests against orders-dev)
-  -> Approve (manual approval, SNS to product owner, link to the change set)
-  -> Deploy-Prod (CloudFormation: create change set, execute; CodeDeploy shifts Lambda traffic)
+Origen (GitHub main mediante CodeConnections)
+  -> Compilar (CodeBuild: pruebas unitarias, sam build, sam package)
+  -> Desplegar-dev (CloudFormation: crear + ejecutar change set, stack orders-dev)
+  -> Probar (CodeBuild: pruebas de integración contra orders-dev)
+  -> Aprobar (aprobación manual, SNS al propietario del producto, enlace al change set)
+  -> Desplegar-prod (CloudFormation: crear change set, ejecutar; CodeDeploy cambia el tráfico de Lambda)
 ```
 
 Parte del buildspec de compilación que entrega los artefactos a las acciones de despliegue:

@@ -293,6 +293,6 @@ Amazon Inspector analyse les vulnérabilités logicielles sur EC2, ECR et Lambda
 - GuardDuty détecte les menaces actives dans les signaux et journaux ; Inspector analyse les vulnérabilités logicielles et l’exposition réseau.
 - Shield Standard est automatique et gratuit ; Shield Advanced est l’offre payante avec des capacités supplémentaires.
 :::
-:::exam-lens CLF-C02 Domain 2 (clf-2.4) checkpoints
+:::exam-lens CLF-C02 Domaine 2 (clf-2.4), repères d’examen
 DDoS : Shield. SQLi, XSS et limitation de débit : WAF. Menace active dans les journaux : GuardDuty. CVE EC2/ECR/Lambda : Inspector. Données sensibles S3 : Macie. Investigation : Detective. Agrégation : Security Hub. Trusted Advisor formule des recommandations ; Marketplace propose des produits tiers.
 :::

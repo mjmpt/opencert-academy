@@ -313,6 +313,6 @@ Mettez en service AWS Site-to-Site VPN cette semaine : le tunnel IPsec sur Inter
 - Cloud/Hybrid/On-premises sont des modèles de déploiement ; IaaS/PaaS/SaaS sont des modèles de service.
 - Avant de supprimer une pile, vérifiez `DeletionPolicy` et les contraintes propres au service.
 :::
-:::exam-lens CLF-C02 Domain 3 (clf-3.1) checkpoints
+:::exam-lens CLF-C02 Domaine 3 (clf-3.1), repères d’examen
 La console convient aux vérifications visuelles ponctuelles, CLI/CloudShell aux tâches terminal, SDK au code applicatif et CloudFormation/CDK aux templates et stacks reproductibles avec change sets. Site-to-Site VPN est rapide sur IPsec, Direct Connect est une liaison dédiée à provisionner, et Client VPN sert les utilisateurs distants individuels.
 :::
