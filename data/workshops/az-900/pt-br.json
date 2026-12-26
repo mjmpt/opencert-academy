@@ -94,7 +94,7 @@
   ],
   [
     "Mova e governe o arquivo de auditoria",
-    "Um escritório de advocacia precisa mover um arquivo grande por uma conexão lenta, mantê-lo a baixo custo e receber um alerta antes que os gastos mensais atinjam o limite. Configure a transferência, a camada de armazenamento e o aviso de gastos.",
+    "Um escritório de advocacia precisa mover um arquivo grande por uma conexão lenta, mantê-lo a baixo custo e receber um alerta antes que os gastos mensais atinjam o limite. Configure a transferência, a camada de armazenamento e o aviso de gastos. Aplique a cada VM a tag de departamento do grupo de recursos para agrupar os custos.",
     [
       [
         "az900-q-0123",

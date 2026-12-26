@@ -94,7 +94,7 @@
   ],
   [
     "Move and govern the audit archive",
-    "A law firm must move a large archive over a slow link, retain it at low cost, and send an alert before monthly spend reaches its limit. Configure the transfer, storage tier, and spending signal.",
+    "A law firm must move a large archive over a slow link, retain it at low cost, and send an alert before monthly spend reaches its limit. Configure the transfer, storage tier, and spending signal. Apply the resource group’s department tag to every VM so finance can group costs.",
     [
       [
         "az900-q-0123",

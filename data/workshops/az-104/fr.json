@@ -1,7 +1,7 @@
 [
   [
     "Échec de l’attribution de rôle",
-    "Un opérateur de déploiement peut mettre à jour les ressources, mais ne peut pas accorder à un collègue l’accès nécessaire. Définissez un rôle permettant l’administration requise tout en respectant la limite indiquée dans le ticket.",
+    "Un opérateur de déploiement conserve son rôle Contributor sur rg-app. Quel rôle supplémentaire de la liste lui permet d’accorder un accès à ses collègues dans rg-app ?",
     [
       [
         "az104-q-0005",
@@ -10,7 +10,7 @@
         "User Access Administrator",
         "Reader",
         "Vérifiez si la tâche comprend la création d’attributions de rôles.",
-        "Contributor gère les ressources, mais ne peut pas attribuer de rôles."
+        "User Access Administrator permet d’attribuer des rôles dans le périmètre défini. Contributor seul ne permet pas d’accorder un accès."
       ]
     ]
   ],
@@ -94,7 +94,7 @@
   ],
   [
     "Rétention et transfert du déploiement",
-    "Une équipe standardise la rétention du stockage et le déploiement reproductible de l’infrastructure. Déplacez les anciens blobs selon leur âge et faites en sorte que le modèle fournisse les valeurs propres à chaque environnement sans supprimer les ressources sans rapport.",
+    "Une équipe standardise la rétention du stockage et le déploiement reproductible de l’infrastructure. Déplacez les anciens blobs selon leur âge et faites en sorte que le modèle fournisse les valeurs propres à chaque environnement sans supprimer les ressources sans rapport. L’application doit aussi résister à la panne d’une zone sans quitter la région.",
     [
       [
         "az104-q-0022",
@@ -130,7 +130,7 @@
         "Répartir les instances entre les zones de disponibilité",
         "Placer les instances dans des régions distinctes",
         "Choisissez des centres de données distincts dans une même région pour résister à une panne de zone.",
-        "Les zones de disponibilité sont des centres de données physiquement distincts au sein d’une région."
+        "Chaque zone de disponibilité comprend un ou plusieurs centres de données. Répartir les instances entre les zones évite de les perdre toutes en cas de panne d’une zone."
       ]
     ]
   ]

@@ -53,3 +53,14 @@ for (const [exam, id, answer] of [
   assert.equal(row[3], answer, id);
 }
 console.log('Workshop grading regression checks passed');
+
+for (const stages of Object.values(routes)) {
+  const choices = stages.map(options => options[0]);
+  assert.ok(choices.length >= 2);
+  for (let start = 0; start < choices.length; start++) {
+    const pair = sandbox.roadPair({ choices, start });
+    assert.equal(pair.length, 2);
+    assert.ok(pair.includes(choices[start]));
+    assert.equal(pair[1], choices[Math.min(start + 1, choices.length - 1)]);
+  }
+}

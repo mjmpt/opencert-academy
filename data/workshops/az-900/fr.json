@@ -94,7 +94,7 @@
   ],
   [
     "Déplacer et gouverner l’archive d’audit",
-    "Un cabinet d’avocats doit déplacer une grande archive via une liaison lente, la conserver à faible coût et recevoir une alerte avant que les dépenses mensuelles n’atteignent leur limite. Configurez le transfert, le niveau de stockage et le signal de dépense.",
+    "Un cabinet d’avocats doit déplacer une grande archive via une liaison lente, la conserver à faible coût et recevoir une alerte avant que les dépenses mensuelles n’atteignent leur limite. Configurez le transfert, le niveau de stockage et le signal de dépense. Appliquez à chaque VM la balise de service du groupe de ressources pour regrouper les coûts par service.",
     [
       [
         "az900-q-0123",

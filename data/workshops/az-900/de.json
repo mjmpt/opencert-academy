@@ -94,7 +94,7 @@
   ],
   [
     "Das Auditarchiv verschieben und verwalten",
-    "Eine Kanzlei muss ein großes Archiv über eine langsame Verbindung verschieben, kostengünstig aufbewahren und vor Erreichen des monatlichen Ausgabenlimits eine Warnung erhalten. Richten Sie Übertragung, Speicherebene und Ausgabensignal ein.",
+    "Eine Kanzlei muss ein großes Archiv über eine langsame Verbindung verschieben, kostengünstig aufbewahren und vor Erreichen des monatlichen Ausgabenlimits eine Warnung erhalten. Richten Sie Übertragung, Speicherebene und Ausgabensignal ein. Übernehmen Sie das Abteilungs-Tag der Ressourcengruppe für jede VM, damit die Finanzabteilung Kosten zuordnen kann.",
     [
       [
         "az900-q-0123",

@@ -94,7 +94,7 @@
   ],
   [
     "Pindahkan dan kelola arsip audit",
-    "Firma hukum harus memindahkan arsip besar melalui koneksi lambat, menyimpannya dengan biaya rendah, dan mengirim peringatan sebelum pengeluaran bulanan mencapai batas. Konfigurasikan transfer, tier penyimpanan, dan sinyal pengeluaran.",
+    "Firma hukum harus memindahkan arsip besar melalui koneksi lambat, menyimpannya dengan biaya rendah, dan mengirim peringatan sebelum pengeluaran bulanan mencapai batas. Konfigurasikan transfer, tier penyimpanan, dan sinyal pengeluaran. Terapkan tag departemen dari grup sumber daya ke setiap VM agar biaya dapat dikelompokkan per departemen.",
     [
       [
         "az900-q-0123",

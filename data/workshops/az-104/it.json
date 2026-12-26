@@ -1,7 +1,7 @@
 [
   [
     "Assegnazione del ruolo non riuscita",
-    "Un operatore delle distribuzioni può aggiornare le risorse, ma non può concedere a un collega l'accesso necessario. Imposta un ruolo che consenta l'amministrazione richiesta mantenendo il perimetro indicato nel ticket.",
+    "Un operatore di distribuzione mantiene il ruolo Contributor in rg-app. Quale ruolo aggiuntivo tra quelli elencati gli consente di concedere accesso ai colleghi in rg-app?",
     [
       [
         "az104-q-0005",
@@ -10,7 +10,7 @@
         "User Access Administrator",
         "Reader",
         "Verifica se l'attività include la creazione di assegnazioni di ruolo.",
-        "Contributor gestisce le risorse, ma non può assegnare ruoli."
+        "User Access Administrator consente di assegnare ruoli nell’ambito assegnato. Il solo ruolo Contributor non consente di concedere accesso."
       ]
     ]
   ],
@@ -94,7 +94,7 @@
   ],
   [
     "Conservazione e passaggio della distribuzione",
-    "Un team sta standardizzando la conservazione dei dati e la distribuzione ripetibile dell'infrastruttura. Sposta i blob meno recenti in base all'età e assicurati che il template di distribuzione riceva valori specifici dell'ambiente senza rimuovere risorse non correlate.",
+    "Un team sta standardizzando la conservazione dei dati e la distribuzione ripetibile dell'infrastruttura. Sposta i blob meno recenti in base all'età e assicurati che il template di distribuzione riceva valori specifici dell'ambiente senza rimuovere risorse non correlate. L’applicazione deve anche tollerare il guasto di una zona nella stessa area geografica.",
     [
       [
         "az104-q-0022",
@@ -130,7 +130,7 @@
         "Distribuire le istanze tra zone di disponibilità",
         "Collocare le istanze in regioni separate",
         "Scegli centri dati distinti nella stessa regione per resistere a un guasto di zona.",
-        "Le zone di disponibilità sono centri dati fisicamente separati all'interno di una regione."
+        "Ogni zona di disponibilità comprende uno o più data center. Distribuendo le istanze tra zone diverse, un guasto di zona non le interrompe tutte."
       ]
     ]
   ]

@@ -1,7 +1,7 @@
 [
   [
     "Error al asignar roles",
-    "Un operador de implementación puede actualizar recursos, pero no conceder a un compañero el acceso necesario. Asigna un rol que permita la administración requerida y mantén el límite indicado en el ticket.",
+    "Un operador de implementación conserva su rol Contributor en rg-app. ¿Qué rol adicional de la lista le permite conceder acceso a sus compañeros dentro de rg-app?",
     [
       [
         "az104-q-0005",
@@ -10,7 +10,7 @@
         "User Access Administrator",
         "Reader",
         "Comprueba si la tarea incluye crear asignaciones de roles.",
-        "Contributor administra recursos, pero no puede asignar roles."
+        "User Access Administrator permite asignar roles en el ámbito asignado. Contributor por sí solo no permite conceder acceso."
       ]
     ]
   ],
@@ -94,7 +94,7 @@
   ],
   [
     "Retención y entrega de la implementación",
-    "Un equipo está estandarizando la retención del almacenamiento y la implementación repetible de infraestructura. Mueve los blobs antiguos según su antigüedad y asegúrate de que la plantilla de implementación reciba valores específicos del entorno sin quitar recursos ajenos.",
+    "Un equipo está estandarizando la retención del almacenamiento y la implementación repetible de infraestructura. Mueve los blobs antiguos según su antigüedad y asegúrate de que la plantilla de implementación reciba valores específicos del entorno sin quitar recursos ajenos. La aplicación también debe tolerar la caída de una zona dentro de la misma región.",
     [
       [
         "az104-q-0022",
@@ -130,7 +130,7 @@
         "Distribuir instancias entre zonas de disponibilidad",
         "Ubicar instancias en regiones distintas",
         "Elige centros de datos separados dentro de la misma región para resistir fallos de zona.",
-        "Las zonas de disponibilidad son centros de datos físicamente separados dentro de una región."
+        "Cada zona de disponibilidad incluye uno o varios centros de datos. Al repartir las instancias entre zonas, la caída de una zona no afecta a todas las instancias."
       ]
     ]
   ]

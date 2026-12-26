@@ -1,7 +1,7 @@
 [
   [
     "Fehlende Rollenzuweisung",
-    "Ein Bereitstellungsoperator kann Ressourcen aktualisieren, aber einem Teammitglied nicht den benötigten Zugriff gewähren. Lege eine Rolle fest, die die erforderliche Verwaltung erlaubt, und halte die im Ticket festgelegte Grenze ein.",
+    "Ein Bereitstellungsoperator hat bereits die Rolle Contributor für rg-app und behält sie. Mit welcher zusätzlichen Rolle aus der Liste kann er Teammitgliedern Zugriff innerhalb von rg-app gewähren?",
     [
       [
         "az104-q-0005",
@@ -10,7 +10,7 @@
         "User Access Administrator",
         "Reader",
         "Prüfe, ob die Aufgabe das Erstellen von Rollenzuweisungen umfasst.",
-        "Contributor verwaltet Ressourcen, kann aber keine Rollen zuweisen."
+        "User Access Administrator erlaubt Rollenzuweisungen im zugewiesenen Bereich. Contributor allein kann keinen Zugriff gewähren."
       ]
     ]
   ],
@@ -94,7 +94,7 @@
   ],
   [
     "Aufbewahrung und Bereitstellungsübergabe",
-    "Ein Team vereinheitlicht die Speicheraufbewahrung und wiederholbare Infrastruktur-Bereitstellungen. Verschiebe alte Blobs anhand ihres Alters und stelle sicher, dass die Bereitstellungsvorlage umgebungsspezifische Werte vorgibt, ohne andere Ressourcen zu entfernen.",
+    "Ein Team vereinheitlicht die Speicheraufbewahrung und wiederholbare Infrastruktur-Bereitstellungen. Verschiebe alte Blobs anhand ihres Alters und stelle sicher, dass die Bereitstellungsvorlage umgebungsspezifische Werte vorgibt, ohne andere Ressourcen zu entfernen. Die Anwendung muss auch beim Ausfall einer Zone innerhalb derselben Region verfügbar bleiben.",
     [
       [
         "az104-q-0022",
@@ -130,7 +130,7 @@
         "Instanzen über Verfügbarkeitszonen verteilen",
         "Instanzen in verschiedenen Regionen platzieren",
         "Wähle getrennte Rechenzentren innerhalb derselben Region, um Ausfälle einer Zone abzufangen.",
-        "Verfügbarkeitszonen sind physisch getrennte Rechenzentren innerhalb einer Region."
+        "Eine Verfügbarkeitszone umfasst mindestens ein Rechenzentrum. Bei einer Verteilung auf mehrere Zonen bleiben Instanzen außerhalb der ausgefallenen Zone verfügbar."
       ]
     ]
   ]
