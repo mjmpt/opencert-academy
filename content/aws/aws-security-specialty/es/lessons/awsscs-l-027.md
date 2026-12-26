@@ -1,15 +1,46 @@
 ---
-exam: aws-security-specialty
-lang: es
 id: awsscs-l-027
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-iam-4.2
+lang: es
 title: Construir la autorización a partir de capas de políticas y confianza explícita
-summary: Trace cómo se combinan las políticas de identidad, recursos, límites, sesiones y organizaciones; después diagnostique
-  un fallo de acceso de un rol entre cuentas.
+summary: Trace cómo se combinan las políticas de identidad, recursos, límites, sesiones y organizaciones; después diagnostique un fallo de acceso
+  de un rol entre cuentas.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html
+  title: Policies and permissions in IAM
+  checked: 2026-12-13
+  expect:
+  - resource-based policies
+  - identity-based policies
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html
+  title: Policy evaluation logic
+  checked: 2026-12-13
+  expect:
+  - explicit deny
+  - intersection
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html
+  title: Permissions boundaries for IAM entities
+  checked: 2026-12-13
+  expect:
+  - maximum permissions
+  - does not provide permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de medios almacena paquetes de lanzamiento aprobados en una cuenta central de S3. Un rol de compilación en una cuenta de producción independiente debe leer un prefijo, mientras que los desarrolladores no deben obtener el mismo acceso. Una implementación se realiza correctamente en el entorno de pruebas, pero producción recibe `AccessDenied`. El ingeniero de seguridad debe identificar la capa de autorización que falta sin ampliar el acceso al bucket a los roles de todas las cuentas.
+:::
 
 ## Lo que necesita saber
 
@@ -67,22 +98,72 @@ El simulador de políticas de IAM puede probar muchos efectos de las políticas 
 
 Para una revisión de privilegio mínimo, anote la combinación de acceso antes de redactar la política: principal, acción, recurso y condiciones necesarias. En esta carga de trabajo, corresponde al rol de compilación asumido, `s3:GetObject`, el patrón de ARN de los objetos de lanzamiento y cualquier contexto requerido por la empresa. No incluya `s3:ListBucket`, a menos que la compilación realmente enumere claves. Si es necesario enumerarlas, conceda ese permiso por separado en el ARN del bucket y restrinja el prefijo con la condición adecuada. Los ARN de objetos y de buckets tienen formatos de recurso diferentes.
 
-## Errores comunes
+:::predict Verificación de evidencia: La política de identidad del rol de compilación de producción permite lecturas de S3, pero el bucket central rechaza el acceso y su política menciona otro rol. ¿Qué capa de autorización requiere atención?
+Revise toda la ruta de autorización entre cuentas. La persona que realiza la solicitud necesita una política de identidad que la permita, y la política de recursos del bucket debe autorizar el rol o principal de producción previsto. Después, compruebe los límites, las políticas de sesión y los controles de la organización para detectar restricciones explícitas. Mantenga el alcance del prefijo en vez de ampliar el acceso a todos los roles.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-027-cross-account-policy",
+  "type": "branch",
+  "title": "Revisar el acceso entre cuentas a S3",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Un rol de compilación de producción tiene permiso de identidad para un prefijo de S3, pero la política del bucket solo menciona el rol de pruebas. ¿Qué debe corregirse?",
+      "choices": [
+        {
+          "label": "Autorizar el rol de producción previsto en la política del bucket y mantener la restricción del prefijo.",
+          "verdict": "best",
+          "outcome": "La política de recursos ahora menciona a quien llama desde producción sin ampliar el alcance de los datos.",
+          "explain": "El acceso entre cuentas requiere las capas de autorización pertinentes de quien solicita y del recurso.",
+          "next": "second"
+        },
+        {
+          "label": "Añadir otra vez el permiso para el mismo prefijo a la política de identidad de producción.",
+          "verdict": "avoid",
+          "outcome": "La política del bucket aún solo menciona el entorno de pruebas.",
+          "explain": "Duplicar un permiso de identidad no aporta la autorización que falta en la cuenta del recurso."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "La solicitud actualizada sigue denegada y el rol tiene un límite de permisos. ¿Qué evidencia debe inspeccionar el ingeniero?",
+      "choices": [
+        {
+          "label": "Revisar el límite y cualquier control de sesión, de organización o de denegación explícita respecto de la acción solicitada.",
+          "verdict": "best",
+          "outcome": "El ingeniero puede identificar una capa de política restrictiva antes de cambiar los permisos.",
+          "explain": "Un permiso de identidad no anula las restricciones explícitas ni un límite que excluya la acción."
+        },
+        {
+          "label": "Quitar la restricción del prefijo de la política del bucket e intentarlo de nuevo.",
+          "verdict": "avoid",
+          "outcome": "La concesión al recurso se amplía sin explicar la denegación.",
+          "explain": "Cambiar el alcance del recurso no permite determinar si el límite u otra política restringe esta solicitud."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Confundir autenticación con autorización.** Asumir un rol correctamente demuestra que la relación de confianza funcionó. No demuestra que el rol pueda leer el objeto solicitado.
 - **Tratar un límite como una concesión de permisos.** Un límite puede restringir los permisos de identidad de un rol, pero otra política aplicable debe conceder la acción solicitada.
 - **Suponer que las SCP conceden acceso.** Una concesión en una SCP solo mantiene disponible una acción dentro del máximo de la organización. La identidad aún necesita que se le conceda el permiso.
 - **Usar una política de confianza del rol como concesión de S3.** La confianza controla `AssumeRole`; las políticas de permisos del bucket y del rol rigen las solicitudes de objetos.
 - **Probar únicamente la ruta de la consola.** La consola puede realizar llamadas de API adicionales. Reproduzca la acción de API y el recurso que fallan, en lugar de considerar que el éxito en la consola es una prueba.
 - **Usar un comodín amplio para eliminar una denegación.** Determine si la discrepancia corresponde al principal, la acción, el ARN del recurso, una condición o una restricción; luego corrija solo esa capa.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Distinga la confianza del rol de los permisos concedidos a una sesión de rol.
 - Identifique cuándo el acceso entre cuentas requiere autorización tanto en el lado del recurso como en el de la identidad.
 - Distinga una concesión de un límite de permisos, una política de sesión, una SCP o una RCP.
 - Aplique la precedencia de las denegaciones explícitas y comprenda los casos de unión frente a intersección.
 - Use el simulador de políticas de IAM y Access Analyzer como herramientas de diagnóstico y luego verifique el contexto real de las políticas.
+:::
 
 ## Resumen
 

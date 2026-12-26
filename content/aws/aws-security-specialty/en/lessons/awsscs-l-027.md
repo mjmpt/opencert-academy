@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company stores approved release packages in a central S3 account. A build role in a separate production account must read one prefix, while developers must not gain the same access. A deployment succeeds in staging but production receives `AccessDenied`. The security engineer needs to identify the missing authorization layer without widening the bucket to every account role.
+:::
 
 ## What you need to know
 
@@ -98,22 +98,72 @@ The IAM Policy Simulator can test many identity-policy effects and selected cond
 
 For a least-privilege review, write down the access tuple before authoring: principal, action, resource, and necessary conditions. For this workload it is the assumed build role, `s3:GetObject`, the release object ARN pattern, and any business-required context. Do not include `s3:ListBucket` unless the build actually lists keys. If listing is required, grant it separately on the bucket ARN and constrain the prefix with the appropriate condition. Object and bucket ARNs are different resource forms.
 
-## Common pitfalls
+:::predict Evidence check: The production build role has an identity policy allowing S3 reads, but the central bucket rejects access and its policy names another role. Which authorization layer needs attention?
+Check the complete cross-account authorization path. The caller needs an identity policy that permits the request, and the bucket resource policy must authorize the intended production role or principal. Then check boundaries, session policies, and organization controls for explicit restrictions. Preserve the prefix scope rather than broadening access to all roles.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-027-cross-account-policy",
+  "type": "branch",
+  "title": "Review cross-account S3 access",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A production build role has an identity allow for one S3 prefix, but the bucket policy names only the staging role. What should be corrected?",
+      "choices": [
+        {
+          "label": "Authorize the intended production role in the bucket policy while preserving the prefix restriction.",
+          "verdict": "best",
+          "outcome": "The resource policy now names the production caller without broadening the data scope.",
+          "explain": "Cross-account access requires the relevant caller and resource authorization layers.",
+          "next": "second"
+        },
+        {
+          "label": "Add the same prefix permission to the production identity policy again.",
+          "verdict": "avoid",
+          "outcome": "The bucket policy still names only staging.",
+          "explain": "Duplicating an identity permission cannot supply missing authorization from the resource account."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The updated request is still denied, and the role has a permissions boundary. What evidence should the engineer inspect?",
+      "choices": [
+        {
+          "label": "Review the boundary and any session, organization, or explicit deny controls against the requested action.",
+          "verdict": "best",
+          "outcome": "The engineer can identify a limiting policy layer before changing permissions.",
+          "explain": "An identity allow does not override explicit restrictions or a boundary that excludes the action."
+        },
+        {
+          "label": "Remove the prefix restriction from the bucket policy and retry.",
+          "verdict": "avoid",
+          "outcome": "The resource grant becomes broader without explaining the denial.",
+          "explain": "Changing the resource scope does not establish whether the boundary or another policy limits this request."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Confusing authentication with authorization.** A successful role assumption proves the trust relationship worked. It does not prove that the role can read the requested object.
 - **Treating a boundary as a permission grant.** A boundary can cap a role's identity permissions, but another applicable policy must grant the requested action.
 - **Assuming SCPs grant access.** An SCP allow only leaves an action available within the organization maximum. The identity still needs a permission grant.
 - **Using a role trust policy as an S3 grant.** Trust controls `AssumeRole`; the bucket and role permission policies govern object requests.
 - **Testing only the console path.** The console may make additional API calls. Reproduce the failing API action and resource rather than treating console success as proof.
 - **Using a broad wildcard to silence denial.** Determine whether the mismatch is principal, action, resource ARN, condition, or guardrail, then fix only that layer.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Separate role trust from permissions granted to a role session.
 - Identify when cross-account access needs both resource-side and identity-side authorization.
 - Distinguish a grant from a permissions boundary, session policy, SCP, or RCP.
 - Apply explicit-deny precedence and understand union versus intersection cases.
 - Choose IAM Policy Simulator and Access Analyzer as diagnostic aids, then verify actual policy context.
+:::
 
 ## Summary
 

@@ -1,14 +1,48 @@
 ---
-exam: aws-security-specialty
-lang: ko
 id: awsscs-l-026
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-iam-4.1
+lang: ko
 title: 장기 사용 AWS 키 없이 워크로드 인증하기
 summary: 머신 ID에 역할 자격 증명, OIDC 페더레이션 또는 교차 계정 역할 수임을 선택합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html
+  title: Use an IAM role to grant permissions to applications running on Amazon EC2 instances
+  checked: '2026-12-13'
+  expect:
+  - use an IAM role to manage temporary credentials
+  - role credentials are temporary and updated automatically
+  - instance profile
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_oidc.html
+  title: OIDC federation
+  checked: '2026-12-13'
+  expect:
+  - do not store AWS credentials long-term
+  - JSON Web Token (JWT)
+  - map to an IAM role
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html
+  title: Temporary security credentials in IAM
+  checked: '2026-12-13'
+  expect:
+  - generated dynamically
+  - limited lifetime
+  - AWS Security Token Service
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 소프트웨어 회사는 Amazon EC2에서 문서 처리기를 실행하고, 호스팅 CI 시스템에서 인프라를 배포하며, 별도의 AWS 계정에서 보고 서비스를 운영합니다. 이전 배포 키가 빌드 변수에 복사되었고 프로젝트가 다른 팀으로 이동한 뒤에도 활성 상태로 남아 있었습니다. 보안 팀은 각 워크로드가 코드나 이미지 파일에 재사용 가능한 IAM 액세스 키를 저장하지 않고도 자신의 ID를 증명할 수 있어야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -57,22 +91,26 @@ CI 워크플로의 경우 CI 발급자에 대한 IAM OIDC 공급자를 생성하
 
 장애를 진단할 때는 토큰 획득, 역할 수임, 자격 증명 갱신 및 서비스 권한 부여를 구분합니다. OIDC 토큰이 만료되거나 거부되면 발급자, 대상 그룹, subject 또는 작업 구성을 확인합니다. STS 액세스 거부 응답은 신뢰 또는 소스 권한 문제를 가리킵니다. 처음에는 작동하다가 나중에 실패하는 자격 증명은 애플리케이션이 갱신 공급자를 사용하지 않고 자격 증명을 캐시했음을 나타낼 수 있습니다. 역할 수임 후 발생하는 서비스 수준 접근 거부는 ID 정책, 리소스 정책, 권한 경계 및 조직 제어를 검토해야 합니다.
 
-## 흔히 발생하는 문제
+:::predict 근거 확인: 빌드 실행기가 현재 설정에 IAM 액세스 키를 저장하고 있으며, 워크로드는 OIDC 페더레이션을 지원합니다. 저장된 키를 어떤 자격 증명 방식으로 대체해야 합니까?
+지원되는 OIDC 신뢰 관계를 통해 워크로드가 임시 역할 자격 증명을 받도록 구성합니다. 역할 신뢰 범위를 예상한 ID 클레임으로 제한하고, 필요한 빌드 작업만 허용합니다. 자격 증명 발급과 권한을 검증한 다음 장기 키를 폐기하고 실행기 설정에서 제거합니다.
+:::
 
+:::warning 흔히 발생하는 문제
 - **IAM 액세스 키를 컨테이너 이미지에 포함.** 역할 또는 OIDC 흐름을 사용하여 워크로드가 런타임에 임시 자격 증명을 가져오도록 합니다.
 - **공유 호스트의 모든 프로세스에 EC2 역할 권한 부여.** 가능한 경우 워크로드를 분리하거나 서비스 수준 역할을 사용합니다.
 - **클레임 조건 없이 OIDC 발급자 신뢰.** 어떤 워크로드 ID가 토큰을 역할 자격 증명으로 교환할 수 있는지 제한합니다.
 - **역할 신뢰 정책이 서비스 권한을 부여한다고 가정.** 신뢰는 역할 수임을 제어하고, 권한 정책은 작업을 제어합니다.
 - **임시 자격 증명을 만료 후에도 캐시.** 갱신을 지원하는 공급자를 사용하고 갱신 오류를 처리합니다.
 - **역할을 수임하면 리소스에 반드시 접근할 수 있다고 가정.** 리소스 정책, KMS 키 정책 및 조직 제어도 확인합니다.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 포함된 장기 키를 워크로드 역할과 임시 자격 증명으로 대체합니다.
 - EC2 애플리케이션에는 인스턴스 프로파일과 역할 기반 자격 증명 전달을 사용합니다.
 - 저장된 AWS 보안 암호 없이 호환되는 외부 자동화에 OIDC 페더레이션을 사용합니다.
 - 호출자의 역할 수임 권한과 대상 역할의 신뢰 정책을 모두 평가합니다.
 - 인증 실패와 권한 부여 실패를 구분하여 문제를 해결합니다.
+:::
 
 ## 요약
 

@@ -38,9 +38,9 @@ status: draft
 exam_version: SCS-C03, in use beginning 2025-12-02
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software company has separate production, development, and security accounts in AWS Organizations. Auditors find that some accounts lack a standard configuration recorder and incident contact parameter. The platform team needs to deploy an approved baseline to existing member accounts and ensure newly created accounts receive it without relying on an engineer to remember a checklist.
+:::
 
 ## What you need to know
 
@@ -90,22 +90,72 @@ If an instance fails, do not immediately broaden permissions or retry against th
 | Self-managed StackSet | Team creates administration and execution roles | Accounts where the roles and trust are configured | Team maintains role setup and target selection |
 | Per-account manual stack | Local credentials and permissions | Individually selected account | New accounts require separate action |
 
-## Common pitfalls
+:::predict Several existing member accounts lack the approved configuration recorder and incident contact parameter. What deployment approach addresses both current and future accounts?
+Use a StackSet targeted to the approved organizational units for existing members and configure automatic deployment for new accounts, then verify instance status and resource presence.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-037-stackset-branch",
+  "type": "branch",
+  "title": "Deploy the account baseline",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "Existing production accounts lack the approved recorder. Which StackSets target should the platform team review before deployment?",
+      "choices": [
+        {
+          "label": "Target the approved production organizational units and validate account coverage.",
+          "verdict": "best",
+          "outcome": "The baseline is scoped to intended workload accounts.",
+          "explain": "OU targeting makes the deployment population explicit.",
+          "next": "newaccounts"
+        },
+        {
+          "label": "Target every organization unit without checking exclusions.",
+          "verdict": "avoid",
+          "outcome": "Resources may be deployed into unintended accounts.",
+          "explain": "Confirm management and specialized account treatment before broad targeting."
+        }
+      ]
+    },
+    "newaccounts": {
+      "prompt": "The current member accounts show the baseline. How should the team cover future accounts?",
+      "choices": [
+        {
+          "label": "Enable supported automatic deployment and verify new StackSet instances.",
+          "verdict": "best",
+          "outcome": "New in-scope accounts receive the approved baseline workflow.",
+          "explain": "Automatic deployment addresses account creation after initial rollout."
+        },
+        {
+          "label": "Rely on account owners to remember the manual checklist.",
+          "verdict": "avoid",
+          "outcome": "Coverage depends on an informal step.",
+          "explain": "A repeatable deployment process provides stronger evidence."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Targeting the whole organization by habit.** First identify which OUs should own the resource and whether the management account is intentionally excluded.
 - **Assuming delegated administrators are OU-limited.** AWS grants them broad organization deployment capability; secure the delegated account accordingly.
 - **Forgetting trusted access prerequisites.** Verify Organizations all-features mode and activate access from an authorized management account administrator.
 - **Treating automatic deployment as harmless.** Account moves and removals can change stack instances. Define resource retention and deletion behavior before enabling it.
 - **Reusing unsupported template features.** Service-managed StackSets do not support nested stacks, macros, or transforms. Test the actual template path early.
 - **Mixing central and application ownership.** Keep baseline resources separable so a StackSet update does not accidentally govern workloads owned by another team.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select service-managed permissions when centrally deploying to accounts managed by AWS Organizations.
 - Distinguish organization and OU targeting from cross-organization deployment.
 - Recognize trusted access and delegated administrator scope.
 - Account for automatic deployment when accounts are added to or moved within targeted OUs.
 - Identify template feature constraints before choosing StackSets.
+:::
 
 ## Summary
 

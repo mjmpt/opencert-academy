@@ -45,9 +45,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company deploys a new payment service behind an internal load balancer. Health checks pass, but application requests from one worker subnet time out after a security change. The on-call engineer must identify which network layer blocks the flow without broadening access for every workload.
+:::
 
 ## What you need to know
 
@@ -95,22 +95,26 @@ The team avoids replacing the deny with a broad allow. It narrows the rule to th
 
 Flow records can be queried by interface, address, protocol, port, and time. Keep clocks and time zones aligned across the application log, load balancer log, and network record. A rejected record can indicate a filtering decision, but it does not necessarily identify which exact policy line was responsible. Use the interface and direction to locate the relevant group or subnet ACL, then inspect the live configuration. Accepted traffic means the observed network layer allowed it. It does not confirm that TLS negotiation, authentication, or the application request succeeded.
 
-## Common pitfalls
+:::predict Evidence check: A connection attempt is absent from the application log, and the reported source address is known. What evidence should the responder compare before changing a rule?
+Check the route and subnet network ACL in both directions, then inspect the stateful security group rules and relevant Flow Logs for the time window. A missing application event does not identify which network layer blocked the connection. Change only the layer whose evidence shows the mismatch.
+:::
 
+:::warning Common pitfalls
 - Opening all protocols from an entire VPC to diagnose one timeout. Identify the exact five-tuple and add only the justified flow.
 - Looking at an unattached security group. Verify the groups on the actual network interface or load balancer.
 - Assuming an inbound ACL rule permits the response. ACLs evaluate each direction independently.
 - Placing a narrow ACL deny after a broad allow. The first matching rule wins.
 - Treating absent flow log data as proof that no packet was sent. Check scope, time, delivery, and query fields.
 - Stopping at network acceptance. Confirm the listener and application process the request.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish stateful security group behavior from stateless ACL evaluation.
 - Apply ACL rule order when deciding which entry matches.
 - Troubleshoot using route, interface, subnet association, and flow evidence.
 - Recognize why return traffic can fail even when the initial request is allowed.
 - Use logging to narrow a fault without mistaking it for packet capture or application validation.
+:::
 
 ## Summary
 

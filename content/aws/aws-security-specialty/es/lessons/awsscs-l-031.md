@@ -1,14 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: es
 id: awsscs-l-031
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.2
+lang: es
 title: Aplicar cifrado en reposo en todos los servicios de almacenamiento de AWS
 summary: Seleccione controles de cifrado de almacenamiento para datos nuevos, datos existentes, instantáneas y vías de recuperación.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-encryption.html
+  title: Setting default server-side encryption behavior for Amazon S3 buckets
+  checked: '2026-12-13'
+  expect:
+  - Amazon S3 encrypts an object before saving it to disk
+  - Amazon S3 will enable encryption by default
+- url: https://docs.aws.amazon.com/ebs/latest/userguide/encryption-by-default.html
+  title: Enable Amazon EBS encryption by default
+  checked: '2026-12-13'
+  expect:
+  - Encryption by default has no effect on existing EBS volumes or snapshots
+  - Region-specific setting
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html
+  title: Encrypting Amazon RDS resources
+  checked: '2026-12-13'
+  expect:
+  - Data that is encrypted at rest includes the underlying storage
+  - Amazon RDS uses an AWS Key Management Service key
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un equipo de análisis sanitario está cerrando un hallazgo de auditoría sobre cargas de objetos sin cifrar, instantáneas de bases de datos y volúmenes de bloques. El auditor también pregunta si habilitar un valor predeterminado cambia los datos existentes. El propietario de la plataforma necesita una implementación gradual para cada servicio que proteja las nuevas escrituras e incluya un plan de migración de los recursos antiguos.
+:::
 
 ## Lo que necesita saber
 
@@ -67,20 +98,24 @@ Use esta secuencia durante una revisión de diseño:
 5. Pruebe los roles de lectura, escritura, copia de seguridad y recuperación con la clave.
 6. Registre las evidencias y conserve los materiales de reversión hasta que se acepte la migración.
 
-## Errores comunes
+:::predict El inventario de auditoría muestra volúmenes de EBS antiguos sin cifrar, mientras que el cifrado predeterminado solo está habilitado en la Región de destino. ¿Qué hallazgo sigue abierto?
+Los volúmenes y las instantáneas existentes permanecen sin cambios. Programa copias cifradas y volúmenes de reemplazo, y luego verifica la ruta de recuperación protegida.
+:::
 
+:::warning Errores comunes
 - **Tratar un valor predeterminado como retroactivo.** Los valores predeterminados de S3 y EBS rigen las acciones futuras. Haga un inventario y convierta los datos heredados por separado.
 - **Comprobar solo el recurso principal.** Las copias de seguridad, instantáneas y réplicas de RDS tienen implicaciones de cifrado y deben incluirse en la planificación de recuperación.
 - **Usar una clave administrada por el cliente sin probar los roles del servicio.** Los datos pueden dejar de estar disponibles si las entidades principales necesarias no pueden usar la clave.
 - **Suponer que el valor predeterminado de la cuenta cubre todas las Regiones.** El cifrado predeterminado de EBS se configura de forma independiente en cada Región.
 - **Ignorar el costo de la migración y el tiempo de inactividad.** Las copias de instantáneas, los volúmenes de sustitución y las restauraciones de bases de datos requieren tiempo, capacidad y un cambio de producción probado.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Asocie el control de cifrado con S3, EBS o RDS y distinga los recursos nuevos de los datos existentes.
 - Reconozca cuándo SSE-KMS proporciona control de la política de claves y crea una dependencia de permisos para la clave.
 - Explique qué artefactos de RDS protege el cifrado de instancias.
 - Elija una vía de conversión o migración cuando un recurso existente no esté cifrado.
+:::
 
 ## Resumen
 

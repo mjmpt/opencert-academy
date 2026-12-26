@@ -1,14 +1,42 @@
 ---
-exam: aws-security-specialty
-lang: ko
 id: awsscs-l-011
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-incident-2.1
+lang: ko
 title: 대응 계획과 통제된 자동화 구축
 summary: 대응 역할과 서비스 기능을 문서화된 계획, 런북, 통제된 작업으로 전환합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain2.html
+  title: 'Content Domain 2: Incident Response'
+  checked: '2026-12-13'
+  expect:
+  - Design and test an incident response plan
+- url: https://docs.aws.amazon.com/incident-manager/latest/userguide/runbooks.html
+  title: AWS Well-Architected Security Pillar
+  checked: '2026-12-13'
+  expect:
+  - a runbook drives incident response and mitigation
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/OpsCenter.html
+  title: AWS official technical documentation
+  checked: '2026-12-13'
+  expect:
+  - automatically create an OpsItem in OpsCenter
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 소프트웨어 회사가 18개의 AWS 계정에서 고객 워크로드를 운영합니다. 배포 자격 증명이 침해되면 여러 계정에 영향을 줄 수 있지만, 현재 대응 담당자들은 거의 사용되지 않고 실제로 연습한 적도 없는 광범위한 관리자 역할을 공유합니다. 보안 설계자는 대응 담당자에게 적시에 액세스 권한을 부여하고, 안전한 자동화 작업을 정의하며, 감사 가능한 기록을 남기는 대응 계획을 설계해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -76,20 +104,24 @@ mainSteps:
 | 자동 문제 해결 | 조건이 신뢰할 수 있고 위험이 낮은 안정적인 작업 | 안전 장치, 멱등성, 모니터링, 테스트된 롤백 |
 | 긴급 액세스 | 일상적인 권한 범위를 벗어난 예외적 작업 | 활성화 기준, 기록, 알림, 검토 |
 
-## 흔한 문제
+:::predict 새 결제 계정은 익숙하지 않은 프로비저닝 경로를 사용하며, 시험을 마친 대응 역할이 없습니다. 런북에서 해당 계정을 격리하려고 시도해야 합니까?
+아니요. 사고 책임자는 변경을 일으키는 단계에 앞서 멈추고, 계정 신원과 승인된 대응 접근 경로를 확인한 뒤, 읽기 전용 조사 역할로 범위를 파악해야 합니다. 계정 목록에서 계정 생성 방법과 실제로 설정된 역할을 확인해야 합니다. 런북이 대상과 호출자를 검증하지 못하면 리소스를 변경하지 말고 중단해야 합니다. 이후 팀은 올바른 역할을 프로비저닝하거나 승인하고, 신뢰 관계와 권한을 시험한 다음, 실행 기록을 남기며 사고 지휘 아래 작업을 재개할 수 있습니다.
+:::
 
+:::warning 흔한 문제
 - **`OrganizationAccountAccessRole`가 모든 계정에 있다고 가정.** 초대되었거나 다른 방식으로 프로비저닝된 계정에는 이 역할이 없을 수 있습니다. 계정 생성 방식을 목록화하고 액세스를 테스트하세요.
 - **런북에 관리자 권한 부여.** 서비스 역할에는 워크플로에 필요한 작업과 리소스에 대한 권한만 포함해야 합니다.
 - **검증되지 않은 경보를 바탕으로 자동화.** 신호가 오래되었거나 중복되었거나 무해할 수 있습니다. 업무에 지장을 주는 문제 해결 작업 전에 대상과 인시던트 맥락을 검증하세요.
 - **OpsItem을 인시던트 판정으로 취급.** OpsCenter는 운영 작업을 정리합니다. 보안 대응 여부는 사람의 분류나 정의된 로직으로 판단해야 합니다.
 - **일부 단계의 실패를 무시.** 리소스의 최종 상태를 확인하고 실패를 인시던트 기록에 명확히 남기세요.
+:::
 
-## 시험 중점 사항
-
+:::exam-lens 시험 중점 사항
 - 대응 조정과 IAM 권한 부여를 구분합니다.
 - 문제 해결이 반복 가능하고 입력과 권한의 범위를 제한할 수 있다면 런북을 선택합니다.
 - 계정 프로비저닝 방식의 차이가 계정 간 대응 액세스에 미치는 영향을 파악합니다.
 - 자동 문제 해결과 영향이 큰 작업에 대한 승인 사이에서 균형을 맞춥니다.
+:::
 
 ## 요약
 

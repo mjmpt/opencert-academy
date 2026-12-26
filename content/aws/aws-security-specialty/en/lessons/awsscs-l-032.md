@@ -44,9 +44,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A finance company is moving S3 exports and database backups to customer managed KMS keys. During review, the security team finds that one engineer can both rewrite key policies and decrypt every dataset. The team needs separate operational duties and a safe lifecycle for keys that protect retained backups.
+:::
 
 ## What you need to know
 
@@ -99,21 +99,71 @@ Before key deletion, the data owner searches inventory, backup catalogs, and inf
 
 For each key, record its purpose, owning account, Region, administrator role, user roles, integrated services, rotation setting, recovery procedure, and deletion owner. Review key policy changes like identity privilege changes. Keep key administration and data access in separate roles where the operational model permits it. Recheck permissions after a workload migration, because stale key grants can preserve access longer than intended.
 
-## Common pitfalls
+:::predict The finance review finds one engineer can edit a KMS key policy and decrypt every retained backup. What control should the owner prioritize?
+Separate policy administration from key use, restrict both permissions to approved roles and datasets, and retain a tested recovery path for backup access.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-032-kms-duty-branch",
+  "type": "branch",
+  "title": "Separate key duties",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "The finance company finds that one engineer can change the key policy and decrypt all backup sets. What should the access review recommend?",
+      "choices": [
+        {
+          "label": "Split key policy changes from approved backup use.",
+          "verdict": "best",
+          "outcome": "No single routine role controls both delegation and plaintext access.",
+          "explain": "Separate duties and scope key use to the backup role and required key.",
+          "next": "rollout"
+        },
+        {
+          "label": "Keep the combined role and record each use in a ticket.",
+          "verdict": "avoid",
+          "outcome": "The broad access path remains available between reviews.",
+          "explain": "A ticket does not reduce standing policy and decryption authority."
+        }
+      ]
+    },
+    "rollout": {
+      "prompt": "A retained backup must be restored during a scheduled recovery test. What should the owner verify first?",
+      "choices": [
+        {
+          "label": "Grant decrypt to the whole finance team for the test.",
+          "verdict": "avoid",
+          "outcome": "The test expands access beyond the recovery workload.",
+          "explain": "Use the named restore role and remove no boundary by broadening access."
+        },
+        {
+          "label": "Confirm the restore role can use the key and the policy owner can review changes.",
+          "verdict": "best",
+          "outcome": "Recovery access is tested with accountable key administration.",
+          "explain": "The restore workflow needs authorized key use without merging duties."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Assuming an IAM allow is sufficient.** Confirm that the key policy permits IAM delegation or directly names the principal.
 - **Treating administrators and users as the same role.** Policy administrators can delegate use, so keep policy changes tightly controlled.
 - **Putting an IAM group in the key policy.** Use a valid role principal or IAM delegation with a group-attached policy.
 - **Equating rotation with re-encryption to a new key.** Material rotation and migration to a new KMS key solve different requirements.
 - **Deleting a key after checking only live resources.** Retained snapshots and backups may still require it for years.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Determine whether an access failure comes from the key policy, identity policy, grant, or endpoint policy.
 - Distinguish key administration from cryptographic use permissions.
 - Select IAM delegation or a role principal when team membership changes frequently.
 - Explain why rotation does not remove the need to retain key material for old ciphertext.
 - Evaluate key deletion against backup and recovery dependencies.
+:::
 
 ## Summary
 

@@ -1,14 +1,39 @@
 ---
-exam: aws-security-specialty
-lang: ko
 id: awsscs-l-029
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.1
+lang: ko
 title: 공개 서비스 경계에서 TLS 적용
 summary: Amazon S3 및 Application Load Balancer 경계에서 TLS 제어를 선택하고 검증합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.html
+  title: Protecting data in transit with encryption (Amazon S3)
+  checked: '2026-12-13'
+  expect:
+  - HTTP transmits data in plain text
+  - aws:SecureTransport
+- url: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html
+  title: Security policies for your Application Load Balancer
+  checked: '2026-12-13'
+  expect:
+  - An HTTPS listener requires a security policy
+  - An HTTPS listener requires a security policy.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 의료 분석 팀이 파트너의 업로드 파일을 Amazon S3로 받고, Application Load Balancer (ALB)를 통해 관리 포털을 제공합니다. 감사 결과, 한 통합 시스템이 여전히 HTTP 요청을 보내고 있으며 환경 간 ALB의 TLS 정책이 일관되지 않은 것으로 확인되었습니다. 팀은 암호화되지 않은 S3 요청을 거부하고, 구형 클라이언트를 위한 검증된 경로를 유지하면서 명확한 리스너 정책을 사용해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -64,20 +89,70 @@ aws elbv2 describe-ssl-policies \
 
 변경 작업 시간 동안 각 환경에 정책을 일관되게 배포하고, 배포 후 리스너 구성을 확인한 다음 승인된 클라이언트에서 실제 TLS 요청을 보냅니다. 인증서 호스트 이름과 신뢰 체인도 검증되는지 확인합니다. 올바른 신원 검증이 없는 TLS 암호화만으로는 클라이언트가 의도한 서비스에 연결되었다고 확인할 수 없습니다. 애플리케이션 오류와 핸드셰이크 결과를 모니터링합니다. 보안 승인을 전제로 이전 구성을 롤백할 수 있도록 준비해 둡니다.
 
-## 흔한 실수
+:::predict 근거 확인: S3 정책은 HTTP를 거부하지만, ALB 로그에는 두 환경의 클라이언트가 서로 다른 프로토콜을 협상한 것으로 나타납니다. 리스너를 표준화하기 전에 팀은 무엇을 확인해야 합니까?
+S3의 HTTPS 거부 설정은 유지하고, 연결 근거를 활용해 ALB 클라이언트가 협상한 프로토콜을 각각 조사합니다. 최소 요구 사항을 충족하는 승인된 관리형 리스너 보안 정책을 선택하고, 지원되는 클라이언트를 단계적으로 시험합니다. 각 환경에서 설정된 정책과 TLS ID 검증의 성공 여부를 확인합니다.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-029-tls-rollout",
+  "type": "branch",
+  "title": "TLS 정책 적용 검토",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "S3는 평문 요청을 거부하지만, 환경별 ALB 클라이언트가 서로 다른 프로토콜을 협상합니다. 적용 전에 팀은 무엇을 해야 합니까?",
+      "choices": [
+        {
+          "label": "연결 근거로 클라이언트를 조사한 다음, 승인된 리스너 정책을 선택해 단계적으로 적용합니다.",
+          "verdict": "best",
+          "outcome": "근거를 바탕으로 호환성을 확인하고 일관된 정책을 적용할 수 있습니다.",
+          "explain": "단계적 변경을 통해 선택한 프로토콜 정책에서 실패할 수 있는 클라이언트를 찾을 수 있습니다.",
+          "next": "second"
+        },
+        {
+          "label": "한 환경에서의 성공적인 협상을 근거로 모든 클라이언트를 승인합니다.",
+          "verdict": "avoid",
+          "outcome": "적용 시 다른 승인된 클라이언트가 실패할 수 있습니다.",
+          "explain": "두 환경의 클라이언트가 서로 다른 프로토콜을 협상합니다. 제안된 리스너 정책에 대해 필요한 클라이언트를 각각 검증합니다."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "리스너 변경 후 승인된 클라이언트 하나가 실패합니다. 운영자는 먼저 무엇을 확인해야 합니까?",
+      "choices": [
+        {
+          "label": "실패한 연결을 살펴보기 전에 모든 리스너를 영구적으로 되돌립니다.",
+          "verdict": "avoid",
+          "outcome": "호환성 문제가 설명되지 않은 채 남습니다.",
+          "explain": "긴급 롤백으로 서비스를 복구할 수는 있지만, 영구적인 조치를 결정하려면 실패한 클라이언트와 정책에 관한 근거가 필요합니다."
+        },
+        {
+          "label": "해당 클라이언트가 지원하는 협상 프로토콜, 인증서 검증, 실제 배포된 리스너 정책을 확인합니다.",
+          "verdict": "best",
+          "outcome": "조치 방법을 결정하기 전에 호환성 또는 설정 관련 근거를 분리해 확인할 수 있습니다.",
+          "explain": "핸드셰이크 실패에는 원인이 여러 가지일 수 있으므로 클라이언트와 배포된 리스너 설정을 확인합니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 실수
 - **엔드포인트가 HTTPS를 지원하므로 HTTPS가 강제된다고 가정합니다.** 평문 요청을 거부하는 정책을 추가합니다.
 - **전송 적용과 프로토콜 최소 버전을 혼동합니다.** HTTPS만 허용하려면 `aws:SecureTransport`을 사용하고, 버전 기준값을 설정하려면 `s3:TlsVersion`을 사용합니다.
 - **암묵적인 ALB 기본값에 의존합니다.** 배포 방식 전반에서 리스너 정책을 명시적으로 설정하고 검토합니다.
 - **클라이언트를 파악하기 전에 정책을 변경합니다.** 연결 증거를 사용하고 단계적으로 배포하여 호환성 문제를 확인합니다.
 - **프런트엔드와 백엔드를 하나의 TLS 협상으로 취급합니다.** 각 연결 구간과 문서화된 ALB 백엔드 동작을 검토합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - HTTPS만 허용하는 적용과 최소 TLS 버전 조건 중에서 선택합니다.
 - 프로토콜 및 암호 협상에서 ALB 보안 정책의 역할을 파악합니다.
 - 정책을 강화하기 전에 연결 증거를 사용해 호환성을 관리합니다.
 - 클라이언트와 로드 밸런서 간 보호와 서비스 간 제어를 구분합니다.
+:::
 
 ## 요약
 

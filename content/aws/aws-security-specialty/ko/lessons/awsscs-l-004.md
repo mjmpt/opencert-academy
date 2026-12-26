@@ -1,14 +1,44 @@
 ---
-exam: aws-security-specialty
-lang: ko
 id: awsscs-l-004
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.2
+lang: ko
 title: CloudTrail로 조직 활동을 중앙 집중화
 summary: 조사자가 계정과 리전 전반을 일관되게 확인할 수 있도록 조직 트레일과 보호된 S3 대상 위치를 설계합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain1.html
+  title: 'Content Domain 1: Detection (AWS)'
+  checked: '2026-12-13'
+  expect:
+  - Design and implement logging solutions
+  - Configure logging for AWS services and applications
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/creating-trail-organization.html
+  title: Creating a trail for an organization (AWS CloudTrail)
+  checked: '2026-12-13'
+  expect:
+  - organization trail
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/create-s3-bucket-policy-for-cloudtrail.html
+  title: Amazon S3 bucket policy for CloudTrail (AWS CloudTrail)
+  checked: '2026-12-13'
+  expect:
+  - add an aws:SourceArn condition key
+  - CloudTrail must have the required permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 지역 의료 소프트웨어 제공업체는 AWS Organizations에 관리 계정 하나와 워크로드 계정 14개를 두고 있습니다. 감사 중 조사자들은 각 팀이 트레일을 다르게 구성해 두 계정에 보존된 API 기록이 없다는 사실을 발견합니다. 보안 책임자는 보안팀 소유 계정에 일관된 활동 기록을 보관하고, 전송 실패를 식별하며 증거를 보존할 방법이 필요합니다.
+:::
 
 ## 알아야 할 사항
 
@@ -60,22 +90,71 @@ S3 대상 위치의 경우 검토자는 정책에서 CloudTrail 서비스 보안
 
 분석을 위해 제공업체는 선택한 이벤트를 CloudWatch Logs로 보내 단기 운영 검색에 사용하고, 더 장기간의 조사를 위해 S3 아카이브를 보존합니다. 분석가는 집중적인 쿼리에 CloudWatch Logs Insights를 사용하고, 적절한 경우 보관된 기록에는 Athena를 사용합니다. 쿼리 결과가 이벤트 범위의 기준 데이터는 아닙니다. 의심스러운 활동이 없다고 결론 내리기 전에 조사자는 트레일의 시간 범위, 계정 및 리전 범위, 이벤트 범주, 전송 상태를 확인합니다. 필요한 소스가 해당 기간에 로깅되고 전송된 경우에만 “일치하는 이벤트 없음”이라는 결과가 의미를 가집니다.
 
-## 흔히 발생하는 문제
+:::predict 워크로드 계정 14개 중 두 개에 보존된 API 이력이 없고, 각 팀은 추적 기능을 서로 다르게 설정했다고 말합니다. 보안 책임자는 조직 전체에 어떤 증거 설계를 적용해야 합니까?
+멤버 계정과 리전 전반에서 필요한 관리 이벤트를 기록하고 보안팀이 소유한 대상으로 전달하는 조직 추적을 사용합니다. 중앙에서 전달 상태와 객체 도착을 확인하고, 각 팀의 개별 추적 설정에 의존하지 말고 승인된 정책에 따라 근거를 보존하며 실패 경로를 모니터링합니다.
+:::
+```oca-lab
+{
+  "id": "awsscs-004-org-trail-gap",
+  "type": "branch",
+  "title": "성장하는 조직을 위한 감사 추적 설계",
+  "start": "coverage",
+  "nodes": {
+    "coverage": {
+      "prompt": "각 워크로드 팀이 자체 추적을 관리합니다. 감사에는 현재와 향후 멤버 계정의 활성화된 리전 전반에서 일관된 관리 이벤트 기록이 필요합니다. 책임자는 어떤 설계를 제안해야 합니까?",
+      "choices": [
+        {
+          "label": "개별 추적을 그대로 두고 매년 각 팀에 스크린샷을 요청합니다.",
+          "verdict": "avoid",
+          "outcome": "새 계정은 필요한 기록 없이 수개월간 운영될 수 있습니다.",
+          "explain": "매년 설정을 검토해도 보존된 이벤트 이력의 공백은 메울 수 없습니다."
+        },
+        {
+          "label": "보안팀이 소유한 대상으로 전달하는 다중 리전 조직 추적을 사용합니다.",
+          "verdict": "best",
+          "outcome": "보안팀은 필요한 범위를 중앙에서 관리할 수 있습니다.",
+          "explain": "조직 추적을 사용하면 각 워크로드 팀에 같은 설정을 다시 만들도록 요청하지 않고도 멤버 계정을 포함할 수 있습니다.",
+          "next": "delivery"
+        }
+      ]
+    },
+    "delivery": {
+      "prompt": "추적에는 버킷 정책 변경이 기록됩니다. 감사에는 민감한 S3 버킷 하나의 객체 읽기 근거도 필요합니다. 담당자는 무엇을 추가해야 합니까?",
+      "choices": [
+        {
+          "label": "필요한 버킷과 읽기 작업에 대해 S3 객체 데이터 이벤트를 선택하고 승인된 테스트 읽기로 전달을 확인합니다.",
+          "verdict": "best",
+          "outcome": "검토자는 관리 활동과 함께 객체 읽기 기록을 확인할 수 있습니다.",
+          "explain": "버킷 정책 변경과 객체 읽기는 서로 다른 이벤트 범주입니다. 범위를 지정한 선택기를 사용하면 요청된 항목만 수집할 수 있습니다."
+        },
+        {
+          "label": "관리 이벤트만 유지하고 보존 기간을 늘립니다.",
+          "verdict": "avoid",
+          "outcome": "저장된 정책 이력은 더 오래 보관되지만 객체 읽기는 여전히 빠집니다.",
+          "explain": "보존 기간은 선택된 이벤트를 얼마나 오래 보관할지 바꿉니다. 처음부터 선택하지 않은 이벤트 유형을 추가할 수는 없습니다."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 흔히 발생하는 문제
 - **트레일이 자동으로 조직 전체를 포함한다고 가정합니다.** 조직 트레일인지, 의도한 리전이 포함되는지 확인합니다.
 - **관리 이벤트를 객체 액세스 기록으로 취급합니다.** 객체 수준 작업이 중요한 리소스에는 데이터 이벤트를 선택합니다.
 - **설정 후 전송 상태를 무시합니다.** 트레일 리소스가 있어도 대상이 쓰기를 거부할 수 있습니다.
 - **버킷 액세스 범위를 넓혀 전송 문제를 해결합니다.** 정확한 보안 주체, 리소스 경로, 암호화 권한 또는 소스 ARN 조건을 수정합니다.
 - **무결성 검증을 활성화하면 파일이 확인된다고 가정합니다.** 검증을 예약하거나 실행하고 결과를 보존합니다.
 - **결과가 없는 쿼리를 활동이 없다는 증거로 사용합니다.** 해당 시간 범위에 이벤트 소스 범위가 적절했고 전송이 성공했는지 확인합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 관리 이벤트와 리소스 데이터 이벤트를 구분하고 필요한 범위를 선택합니다.
 - 중앙 집중식 계정 범위가 필요할 때 조직 및 다중 리전 수집을 선택합니다.
 - 대상 버킷 정책과 암호화 권한이 전송에 필요한 요소임을 파악합니다.
 - CloudTrail 무결성 검증에 별도의 검증 작업이 필요한 이유를 설명합니다.
 - 지속 가능한 S3 저장소를 적절한 검색 또는 분석 경로와 함께 사용합니다.
+:::
 
 ## 요약
 

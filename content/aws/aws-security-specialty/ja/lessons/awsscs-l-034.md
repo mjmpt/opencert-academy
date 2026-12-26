@@ -1,14 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: ja
 id: awsscs-l-034
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.3
+lang: ja
 title: KMSによる暗号鍵とシークレット値の保護
 summary: エンベロープ暗号化、キー・ポリシーによる制御、監査可能なシークレットへのアクセスを適用します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/security-encryption.html
+  title: Secret encryption and decryption in AWS Secrets Manager
+  checked: '2026-12-13'
+  expect:
+  - Secrets Manager re-encrypts
+  - Secrets Manager re-encrypts
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/manage_update-encryption-key.html
+  title: Change the encryption key for a Secrets Manager secret
+  checked: '2026-12-13'
+  expect:
+  - access the secret from another account
+  - access the secret from another account
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html
+  title: Key policies in AWS KMS
+  checked: '2026-12-13'
+  expect:
+  - Key policies are the primary way to control access to KMS keys.
+  - Key policies are the primary way to control access to KMS keys.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 医療分析チームは、Secrets Manager に API トークンとデータベース認証情報を保存しています。セキュリティアーキテクトは、一部のシークレットにカスタマーマネージド KMS キーを使用し、キーの使用状況を監査し、管理されたキー移行中もアクセスを維持するという要件を受け取りました。チームは、KMS が何を暗号化するのか、どのメタデータが引き続き表示されるのか、またキー認可によって正当なシークレット読み取りがどのように拒否されるのかを理解する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -55,11 +86,11 @@ AWS CloudTrail は、Secrets Manager が呼び出し元に代わって行った�
 サービス間のやり取りは次のように表せます。
 
 ```text
-Application role
-  -> Secrets Manager GetSecretValue for one secret
-  -> Secrets Manager asks KMS to decrypt the encrypted data key
-  -> Secrets Manager decrypts the secret value and returns it
-  -> Application uses value without logging or returning it
+アプリケーションのロール
+  -> 1つのシークレットに対するSecrets Manager GetSecretValue
+  -> Secrets ManagerがKMSに暗号化されたデータキーの復号を依頼する
+  -> Secrets Managerがシークレット値を復号して返す
+  -> アプリケーションは値をログに出力したり返したりせずに使用する
 ```
 
 移行中、チームは新しいカスタマーマネージドキーへの必要なアクセス権を、サービスと対象のワークロードに付与します。サポートされている Secrets Manager のワークフローを通じてシークレットの暗号化キーを変更し、その後、アプリケーションロールとしてシークレットを取得します。ロールバック計画に関係する現在のバージョンと過去のバージョンの動作を確認します。運用担当者は CloudTrail で想定される KMS と Secrets Manager のイベントを確認しますが、変更チケットに平文をコピーしません。取得に失敗した場合、権限を変更する前に、シークレットに関連付けられたキー、キーの状態、キー・ポリシー、ID ポリシー、組織レベルの拒否設定を確認します。
@@ -68,22 +99,72 @@ Application role
 
 変更記録には、キー識別子、ポリシーのレビュー、バージョンの移行、テスト結果、ロールバックの担当者を記録しますが、シークレット値は記録しません。保持と復旧の要件に従って、以前のキーを使用可能な状態に保ちます。キーを削除または無効化すると、暗号化データを利用できなくなることがあります。
 
-## よくある落とし穴
+:::predict 医療チームは、サービス可用性を保ちながら、選択したシークレットをカスタマーマネージド KMS キーへ移行する必要があります。切り替え前に何を検証すべきですか？
+移行先キーのポリシーと Secrets Manager ロールのアクセスを確認し、本番環境の参照先を変更する前に、代表的なシークレットで取得とローテーションをテストします。
+:::
 
+```oca-lab
+{
+  "id": "awsscs-034-secret-key-branch",
+  "type": "branch",
+  "title": "シークレットをマネージドキーへ移行する",
+  "start": "access",
+  "nodes": {
+    "access": {
+      "prompt": "選択した Secrets Manager の値をカスタマーマネージド KMS キーへ移す必要があります。本番環境の参照先を変更する前に、チームは何を確認すべきですか？",
+      "choices": [
+        {
+          "label": "移行先キーのポリシーと、ワークロードロールによるシークレット取得をテストします。",
+          "verdict": "best",
+          "outcome": "アプリケーションに、承認済みの取得経路があることを検証しました。",
+          "explain": "シークレットへのアクセスには、サービス権限とキー認可の両方が必要です。",
+          "next": "cutover"
+        },
+        {
+          "label": "キー設定を変更し、既存ロールのアクセスが引き継がれると想定します。",
+          "verdict": "avoid",
+          "outcome": "変更後に本番環境で取得に失敗する可能性があります。",
+          "explain": "新しいキーには独自の認可要件があります。"
+        }
+      ]
+    },
+    "cutover": {
+      "prompt": "パイロット環境でシークレットの取得に成功しました。全体展開の前に、次に行うべき安全な検証は何ですか？",
+      "choices": [
+        {
+          "label": "ローテーション手順をテストし、アプリケーションがローテーション後の値を読み取ることを確認します。",
+          "verdict": "best",
+          "outcome": "チームは取得と認証情報のライフサイクルの両方を検証します。",
+          "explain": "最初の読み取りに成功しても、ローテーション時の動作が確認されたことにはなりません。"
+        },
+        {
+          "label": "すべてのシークレットについて、古いキーを直ちに無効にします。",
+          "verdict": "avoid",
+          "outcome": "未移行の依存先がアクセスできなくなるおそれがあります。",
+          "explain": "移行の証拠がそろうまで、文書化されたロールバック経路を維持します。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **KMS が Secrets Manager の値全体を直接暗号化すると説明する。** KMS はデータキーを保護し、Secrets Manager はそのデータキーを使ってエンベロープ暗号化を行います。
 - **暗号化された値によってすべての詳細が隠されると思い込む。** 名前、説明、タグ、ローテーション設定、キー識別子は引き続き表示されることがあります。
 - **IAM ID ポリシーだけを確認する。** KMS キー・ポリシーや組織の制御によっても操作が拒否されることがあります。
 - **キーの関連付けを変更した直後に古いキーを削除する。** 既存バージョン、ロールバック、保持されたマテリアルが、引き続き古いキーに依存する場合があります。
 - **アプリケーションにキー管理者の権限を付与する。** 日常的な暗号操作の使用と、ポリシーおよびライフサイクルの管理を分離します。
 - **CloudTrail イベントを安全な取り扱いの証明とみなす。** アクセスを監査し、そのうえで平文がアプリケーションログや出力に含まれないよう別途防止します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Secrets Manager の値に対するエンベロープ暗号化で KMS とデータキーがどのように使われるかを説明する。
 - 暗号化されたシークレット値と表示可能なシークレットメタデータを区別する。
 - Secrets Manager の権限と KMS キー・ポリシーによる制御の両方にわたって認可を追跡する。
 - ポリシー制御またはサポート対象のクロスアカウントアクセスが必要な場合に、カスタマーマネージドキーを選択する。
 - バージョン、アクセスのテスト、ロールバック、古いキーのライフサイクルを考慮してキー変更を計画する。
+:::
 
 ## まとめ
 

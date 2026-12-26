@@ -1,15 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: pt-br
 id: awsscs-l-038
+exam: aws-security-specialty
+objective_ids:
+- awsscs-governance-6.2
+lang: pt-br
 title: Aplicar regras de implantação antes que os recursos sejam alterados
-summary: Combine a validação de modelos e os controles no momento da implantação para encontrar configurações inseguras cedo
-  e bloqueá-las no ponto de aplicação.
+summary: Combine a validação de modelos e os controles no momento da implantação para encontrar configurações inseguras cedo e bloqueá-las no
+  ponto de aplicação.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-guard.html
+  title: Validate templates with Guard
+  checked: '2026-12-13'
+  expect:
+  - policy-as-code tool
+  - policy-as-code tool
+- url: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/creating-and-managing-hooks.html
+  title: Creating and managing CloudFormation Hooks
+  checked: '2026-12-13'
+  expect:
+  - evaluate your CloudFormation resources before allowing stack creation, modification, or deletion
+  - Set the Hook mode to either warn users about non-compliance or prevent non-compliant operations
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain6.html
+  title: SCS-C03 Domain 6
+  checked: '2026-12-13'
+  expect:
+  - Implement a secure and consistent deployment strategy for cloud resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: SCS-C03, in use beginning 2025-12-02
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe de serviços financeiros descobre que os modelos de infraestrutura têm configurações inconsistentes de criptografia e acesso público. O pipeline de compilação verifica a sintaxe, mas um desenvolvedor ainda pode enviar um modelo válido que cria um recurso de armazenamento exposto. O líder de segurança quer feedback rápido durante o desenvolvimento e um controle central que avalie operações de pilha mesmo quando uma equipe usa um pipeline diferente.
+:::
 
 ## O que você precisa saber
 
@@ -62,22 +92,26 @@ Essa verificação simples apenas afirma que a propriedade de criptografia exist
 
 Um fluxo de trabalho maduro acompanha tanto o status da política quanto a cobertura da implantação. Um resultado verde no CI não prova que o Hook de produção está ativo. Um aviso do Hook não prova que todos os modelos são verificados no controle de origem. Registre a versão da regra, a configuração do Hook, as contas e Regiões de destino, o modo e o responsável pela exceção. Durante uma revisão de controle, compare esses registros com os caminhos reais de implantação e o inventário de contas.
 
-## Armadilhas comuns
+:::predict Um modelo passa nas verificações locais de sintaxe do Guard, mas as equipes podem implantar por meio de pipelines diferentes. O que fornece uma decisão central no momento da operação?
+Use um CloudFormation Hook configurado adequadamente para avaliar as operações de pilha e confirme o modo de aplicação e a cobertura das operações relevantes.
+:::
 
+:::warning Armadilhas comuns
 - **Tratar a validação do Guard como prevenção de implantação.** Uma verificação da CLI só bloqueia uma operação se o pipeline respeitar seu resultado; use um Hook para avaliação no momento da operação.
 - **Deixar um Hook no modo de aviso indefinidamente.** Avisos são evidências, não aplicação. Defina um critério de transição e um responsável.
 - **Escrever regras vagas ou amplas demais.** Teste propriedades específicas dos recursos e exceções válidas para evitar falsos negativos e bloqueios desnecessários de alterações.
 - **Pressupor que a cobertura do Hook é global.** Confirme os tipos de recursos, ações, contas, Regiões e filtros de pilha na configuração real.
 - **Usar verificações de política no lugar de controles de acesso.** Guard e Hooks não substituem o IAM, as proteções da organização nem a detecção em tempo de execução.
 - **Ignorar a manutenção das regras.** Versione as regras, teste as alterações e documente quem aprova exceções para manter o controle compreensível.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Diferencie a validação de modelos em um pipeline de desenvolvimento da avaliação durante operações de pilha.
 - Escolha o Guard para verificações de política como código em configurações JSON ou YAML.
 - Reconheça que os Hooks podem emitir avisos ou impedir operações não conformes.
 - Avalie o escopo do controle, incluindo tipos de recursos, ações e locais de implantação.
 - Combine a política de implantação com controles de identidade e monitoramento após a implantação.
+:::
 
 ## Resumo
 

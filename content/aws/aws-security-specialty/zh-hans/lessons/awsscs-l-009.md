@@ -1,14 +1,40 @@
 ---
-exam: aws-security-specialty
-lang: zh-hans
 id: awsscs-l-009
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.3
+lang: zh-hans
 title: 诊断 CloudWatch 告警缺失和虚假的信心
 summary: 从指标或日志输入开始，追踪告警状态和操作配置。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain1.html
+  title: 'Content Domain 1: Detection (AWS Certified Security Specialty)'
+  checked: '2026-12-13'
+  expect:
+  - Analyze the functionality, permissions, and configuration of resources
+  - Create metrics, alerts, and dashboards
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html
+  title: Using Amazon CloudWatch alarms
+  checked: '2026-12-13'
+  expect:
+  - A metric alarm watches a single CloudWatch metric
+  - A log alarm monitors the results of a CloudWatch Logs Insights query
+  - CloudWatch doesn’t test or validate the actions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 当应用中的身份验证失败次数急剧增加时，安全运营中心却没有收到通知。CloudWatch 控制面板显示了图表，但响应人员无法判断告警是否评估了预期数据、是否进入 ALARM 状态，或是否未能调用相应操作。服务负责人需要一套诊断顺序，以保留检测与通知之间的区别。
+:::
 
 ## 需要了解的内容
 
@@ -33,10 +59,10 @@ CloudWatch 告警是一连串相互依赖的环节。指标告警会在评估周
 对于身份验证失败告警，请先选择一个确定的时间范围，并生成一个无害的测试事件。确认源日志已到达预期的日志组。直接运行 Logs Insights 查询，并检查其返回的计数是否为告警应评估的值。然后检查告警的状态历史和已配置的操作目标。
 
 ```text
-Input: application authentication events
-Query: count matching failures by evaluation window
-Alarm: threshold comparison over configured periods
-Action: SNS topic or approved incident workflow
+输入：应用身份验证事件
+查询：按评估时间窗口统计匹配的失败次数
+告警：在已配置的周期内比较阈值
+操作：SNS 主题或获批的事件处理工作流
 ```
 
 对于指标告警，请检查命名空间、指标名称、维度、统计数据、阈值和评估周期。对于日志告警，请检查查询、计划、所选日志组和聚合输出。对于复合告警，请追踪规则表达式和每个引用的告警。不要同时调整这三个层级。修复一项已确认的缺陷，然后重新运行测试，并记录告警是否发生状态转换，以及操作目标是否收到通知。
@@ -55,22 +81,75 @@ Action: SNS topic or approved incident workflow
 | 复合规则 | 子告警状态和规则表达式 | 某个依赖项始终未达到所需状态 |
 | 操作 | 已配置的目标和传送证据 | SNS 或事件目标无效或未经授权 |
 
-## 常见陷阱
+### 诊断审查：守住检测与响应之间的界限
 
+从仪表板上显示的确切指标、命名空间、维度和时间范围开始。确认警报评估的是同一指标序列，而不是相似的图表，并检查指标上升前后的警报状态历史。如果没有发生 ALARM 状态转换，应先检查阈值、评估周期、统计量和缺失数据配置，再处理通知目标。如果警报确实进入 ALARM 状态，应检查其操作配置和历史记录，核实 SNS 主题 ARN 和发布权限，并确认通知是否送达订阅者。即使已确认通知送达，也不能证明人工响应人员看到了通知或确认收到，因此应在响应演练中加入值班人员接收测试。事件时间戳和警报时间戳应保持一致，因为指标延迟发布可能会改变评估时间。使用受控测试信号和指定响应人员验证完整链路，避免在生产环境中触发范围不受控的警报。记录链路在哪一步中断，然后进行针对性修正，并重复相同的证据检查。
+
+:::predict 身份验证失败次数急剧上升，仪表板上也有图表，但响应人员没有收到通知；按什么顺序检查，才能证明故障出在检测还是通知环节？
+首先检查警报的指标及维度、阈值、评估时间窗口、状态历史和缺失数据处理方式。如果警报进入过 ALARM 状态，应通过受控测试核实已配置的操作、主题 ARN、发布权限和送达记录；仅有图表既不能证明警报经过评估，也不能证明通知已经发出。
+:::
+```oca-lab
+{
+  "id": "awsscs-009-alarm-to-notification",
+  "type": "branch",
+  "title": "查明身份验证警报链路在哪一步中断",
+  "start": "evaluate",
+  "nodes": {
+    "evaluate": {
+      "prompt": "身份验证失败次数急剧上升，仪表板也显示了指标图表，但响应人员毫无动静。诊断时首先应区分哪种情况？",
+      "choices": [
+        {
+          "label": "立即更换 SNS 主题，因为任何没有通知的警报都一定是通知环节故障。",
+          "verdict": "avoid",
+          "outcome": "这样会遗漏指标或评估不匹配的可能性，而且通知目标未必有问题。",
+          "explain": "首先确认警报是否进入 ALARM 状态。如果没有，应先检查它评估的指标序列和设置，再检查操作链路。"
+        },
+        {
+          "label": "检查警报的确切指标维度和状态历史，以确定它是否进入 ALARM 状态。",
+          "verdict": "best",
+          "outcome": "应根据检测是否评估了目标指标序列并改变状态，来选择下一步检查内容。",
+          "explain": "图表不能证明警报经过了评估。指标、维度、阈值和状态历史才能确定是否发生了检测。",
+          "next": "notify"
+        }
+      ]
+    },
+    "notify": {
+      "prompt": "警报历史确认发生过 ALARM 状态转换，但响应人员没有收到消息。负责人应核实什么？",
+      "choices": [
+        {
+          "label": "进一步降低警报阈值，然后等待下一次身份验证失败激增。",
+          "verdict": "avoid",
+          "outcome": "更改检测阈值无法提供通知操作失败的证据。",
+          "explain": "警报已经进入 ALARM 状态。检查已配置的操作和送达记录，然后在响应人员在场时进行测试。"
+        },
+        {
+          "label": "通过受控测试检查已配置的主题 ARN、发布授权、操作历史记录和订阅者送达情况。",
+          "verdict": "best",
+          "outcome": "负责人可以据此确定故障发生在操作、主题权限还是最终送达环节。",
+          "explain": "确认检测后，沿通知链路逐步追踪并核实接收情况。有效图表或警报状态本身并不能证明通知已送达。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见陷阱
 - **将控制面板图表当作告警测试。** 应分别检查告警输入和状态历史。
 - **未验证查询就降低阈值。** 确认事件已摄取，且查询返回预期计数。
 - **将 `INSUFFICIENT_DATA` 解读为攻击信号。** 检查受监控资源在该状态下是否会发送数据，并查看缺失数据处理方式。
 - **假定 CloudWatch 已验证 SNS 操作。** 确认目标存在且能够接收该操作。
 - **忽略复合告警中的子告警。** 追踪复合规则中的每个条件。
 - **将手动状态更改当作端到端证明。** 这只测试临时状态，并未测试生产者或查询路径。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分指标、日志和复合告警的输入。
 - 从生产者数据到告警评估，再到操作传送，追踪故障。
 - 根据缺失数据和资源行为解读 `INSUFFICIENT_DATA`。
 - 验证维度、查询结果、状态历史和已配置的操作目标。
 - 认识到复合告警可以减少噪声，但依赖子告警正确运行。
+:::
 
 ## 总结
 

@@ -1,14 +1,39 @@
 ---
-exam: aws-security-specialty
-lang: zh-hans
 id: awsscs-l-016
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.1
+lang: zh-hans
 title: 在请求边界部署边缘控制
 summary: 在面向公众的应用边缘选择并关联 AWS WAF 保护措施，然后验证其效果，同时避免中断合法流量。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/web-acl.html
+  title: Configuring protection in AWS WAF
+  checked: '2026-12-13'
+  expect:
+  - fine-grained control over all of the HTTP(S) web requests
+  - test and tune them in a staging or testing environment
+- url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html
+  title: What is Amazon CloudFront?
+  checked: '2026-12-13'
+  expect:
+  - worldwide network of data centers called edge locations
+  - specify origin servers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域零售商通过 Amazon CloudFront 提供其网上商店服务，并将 Application Load Balancer 用作源站。促销期间，凭证填充和注入探测大幅增加，同时客户支持部门报告称，一些正常的结账请求已经失败。安全工程师必须在公共边缘部署请求控制措施，保留源站路径，并证明新规则不会阻止合法买家。
+:::
 
 ## 需要了解的内容
 
@@ -60,22 +85,26 @@ resource "aws_wafv2_web_acl_association" "storefront" {
 
 提供程序和资源语法可能会发生变化，因此请根据当前使用的 AWS 提供程序版本验证准确的资源架构。安全审查还应检查 Web ACL 的规则、默认操作、范围、日志记录配置和源站限制。仅有关联并不能证明规则有效或安全。
 
-## 常见陷阱
+:::predict 促销期间结账请求已经失败，拟议的 WAF 规则会同时匹配探测请求和部分正常请求。团队是否应直接将规则切换为阻止模式？
+不应这样做。在检查抽样请求和日志，确认是否误匹配合法结账流量时，应让候选规则保持计数状态或其他非阻止评估状态。确认 ACL 的范围和关联关系，找出具体匹配条件，并测试有代表性的客户请求。只有证据支持时才收窄或排除该条件，然后通过变更流程部署，并监控被阻止的请求和服务运行状况。源站是独立的边界，应单独验证其限制措施，不要与边缘规则调整混为一谈。
+:::
 
+:::warning 常见陷阱
 - **关联了错误的范围。** 创建 ACL 前，检查受保护服务需要 CloudFront 范围还是区域范围。
 - **首次观察时就进行阻止。** 在强制执行前，使用暂存环境和生产计数模式发现假阳性。
 - **假设关联后源站就受到保护。** 测试负载均衡器是否接受直接的公共请求，并限制绕过路径。
 - **针对一个假阳性使用范围过宽的例外。** 将排除项限定到已调查的特定规则、路径或请求组件。
 - **预期全球即时传播。** 在文档规定的传播时段内进行监控，并从相关位置验证行为。
 - **将 WAF 视为完整的 DDoS 保护。** 根据威胁选择控制措施，并在适当情况下纳入 Shield 和源站容量方面的考虑。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 当控制措施必须检查 HTTP(S) 请求属性并据此采取操作时，选择 Web ACL。
 - 使 CloudFront 和区域 ACL 范围与受保护资源相匹配。
 - 使用计数模式和有代表性的测试来降低假阳性风险。
 - 区分 CloudFront 内容交付、WAF 请求过滤和 Shield DDoS 保护。
 - 验证暴露的源站无法绕过预期的边缘控制措施。
+:::
 
 ## 总结
 

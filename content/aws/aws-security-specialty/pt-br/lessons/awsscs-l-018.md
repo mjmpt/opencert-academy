@@ -1,15 +1,40 @@
 ---
-exam: aws-security-specialty
-lang: pt-br
 id: awsscs-l-018
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.1
+lang: pt-br
 title: Proteja as origens e controle taxas abusivas de solicitações
-summary: Combine controles de taxa na borda com restrições de acesso à origem para impedir que clientes públicos contornem
-  o ponto de inspeção previsto.
+summary: Combine controles de taxa na borda com restrições de acesso à origem para impedir que clientes públicos contornem o ponto de inspeção
+  previsto.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/web-acl.html
+  title: Configuring protection in AWS WAF
+  checked: '2026-12-13'
+  expect:
+  - exceed a specified number of requests in a single minute
+  - you can associate it with your resources to begin providing protection for them
+- url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html
+  title: What is Amazon CloudFront?
+  checked: '2026-12-13'
+  expect:
+  - origin server stores the original, definitive version
+  - keeping objects private and controlling who accesses them
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa de venda de ingressos observa picos automatizados contra sua API de pesquisa durante a venda de ingressos para um evento popular. O CloudFront atende o nome de host público, o AWS WAF está associado à distribuição e um Application Load Balancer ainda tem um nome DNS público. A equipe de segurança precisa reduzir a pressão causada por solicitações abusivas e, ao mesmo tempo, garantir que os clientes não alcancem a origem sem passar pelos controles da borda.
+:::
 
 ## O que você precisa saber
 
@@ -60,22 +85,26 @@ Uma sequência operacional é:
 
 A sequência é importante porque uma restrição de origem agressiva pode causar uma interrupção mesmo quando o WAF está configurado corretamente. Por outro lado, um WAF bem ajustado é ineficaz para solicitações que entram por uma rota de origem desprotegida. Altere a ACL e a política da origem de forma coordenada, com responsabilidades claras e critérios de reversão definidos.
 
-## Armadilhas comuns
+:::predict O tráfego de busca está aumentando em picos, mas o ALB ainda tem um nome DNS público que contorna o CloudFront. A equipe deve confiar apenas em uma regra de limite de taxa do WAF?
+Não. Primeiro estabeleça um caminho que restrinja o acesso direto à origem à distribuição do CloudFront pretendida, depois verifique tanto a rota pública pela borda quanto o comportamento do acesso direto à origem. Uma regra de limite de taxa pode reduzir a pressão de solicitações correspondentes na ACL web associada, mas não fecha uma rota independente até o ALB. Defina um limite específico para esse caminho com base no tráfego normal observado, avalie-o antes de bloquear e monitore as solicitações legítimas de busca e a carga da origem após a aplicação.
+:::
 
+:::warning Armadilhas comuns
 - **Tratar um limite de taxa como universal.** Estabeleça as taxas normais por caminho e comportamento do cliente antes de aplicar bloqueios.
 - **Confiar em cabeçalhos arbitrários de encaminhamento de IP do cliente.** Use somente valores de identidade estabelecidos por um caminho de proxy confiável.
 - **Deixar a origem acessível publicamente.** Teste o acesso direto à origem e restrinja o acesso que contorna a borda.
 - **Presumir que remover o DNS encerra o acesso.** Verifique a acessibilidade da rede e os listeners da origem de forma independente.
 - **Armazenar conteúdo personalizado em cache como público.** Revise as chaves de cache, os cabeçalhos e o comportamento para respostas autenticadas ou dinâmicas.
 - **Usar controles de taxa do WAF como único plano contra DDoS.** Combine os controles da aplicação com proteção contra DDoS adequada e resposta de capacidade.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Use uma regra do WAF baseada em taxa para contar ou bloquear solicitações correspondentes acima de uma taxa definida.
 - Avalie os critérios de agregação e o risco de falsos positivos para clientes compartilhados.
 - Garanta que o acesso à origem não possa contornar o CloudFront e sua ACL da Web.
 - Diferencie a filtragem de solicitações da aplicação do armazenamento em cache e da mitigação de DDoS.
 - Valide todos os nomes de host e caminhos da origem durante uma alteração de segurança.
+:::
 
 ## Resumo
 

@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional payments service receives a high-severity GuardDuty finding that an EC2 application host is communicating with a known malicious address. The instance handles customer requests, so stopping it may disrupt transactions, but leaving its network access unchanged risks further damage. The incident lead must contain the host, preserve investigation options, and choose a trustworthy recovery path.
+:::
 
 ## What you need to know
 
@@ -91,22 +91,26 @@ A useful case log records the action, actor, timestamp, target resource, reason,
 
 Keep the timeline factual. Label hypotheses as hypotheses. If a security group change fails, stop and check the target instance and Region rather than repeating the command against a broader resource set. A mistaken containment action can create a second outage and confuse the evidence.
 
-## Common pitfalls
+:::predict The GuardDuty finding names one customer facing host, and the instance may contain evidence needed for investigation. Should the responder terminate it to stop communication?
+The responder should first use the approved containment control to limit the host's network access, while recording its instance identity, current controls, finding, and timestamps. Termination would remove a live resource before the team decides what evidence it needs. The incident lead should coordinate service impact and preserve data through the approved procedure. Then investigators can assess activity and choose whether a clean replacement is safer. Verify containment from the resource configuration and relevant telemetry, and keep the replacement deployment separate from the suspected host.
+:::
 
+:::warning Common pitfalls
 - **Terminating the host before assessing evidence needs.** Preserve data through the approved procedure, then decide whether replacement is safer.
 - **Leaving another permissive security group attached.** Verify the complete association list after the isolation group is applied.
 - **Assuming the security group closes every live flow.** Existing tracked connections may remain; consider the documented network ACL option when necessary.
 - **Treating a successful malware scan as proof of clean state.** Correlate host evidence, image history, credentials, and related resources.
 - **Restoring the original host after a basic health check.** Rebuild when persistence or root cause remains uncertain.
 - **Forgetting workload dependencies.** Drain capacity and coordinate the service impact while containment proceeds.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Use finding context and related telemetry to assess whether activity is expected.
 - Select network isolation that limits new traffic while accounting for existing connections.
 - Preserve evidence and record response actions before destructive remediation.
 - Replace an instance when unauthorized activity cannot be reliably identified and stopped.
 - Validate the replacement and service before declaring recovery complete.
+:::
 
 ## Summary
 

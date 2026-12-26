@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare analytics team is closing an audit finding about unencrypted object uploads, database snapshots, and block volumes. The auditor also asks whether enabling a default changes existing data. The platform owner needs a service-by-service rollout that protects new writes and includes a migration plan for old resources.
+:::
 
 ## What you need to know
 
@@ -99,20 +99,24 @@ Use this sequence during a design review:
 5. Test read, write, backup, and recovery roles against the key.
 6. Record evidence and retain rollback material until the migration is accepted.
 
-## Common pitfalls
+:::predict The audit inventory shows old unencrypted EBS volumes, while encryption by default is enabled only in the target Region. Which finding remains open?
+The existing volumes and snapshots remain unchanged; schedule encrypted copies and replacement volumes, then verify the protected recovery path.
+:::
 
+:::warning Common pitfalls
 - **Treating a default as retroactive.** S3 and EBS defaults govern future actions. Inventory and convert legacy data separately.
 - **Checking only the primary resource.** RDS backups, snapshots, and replicas inherit encryption implications and must be included in recovery planning.
 - **Using a customer managed key without testing service roles.** The data can become unavailable if required principals cannot use the key.
 - **Assuming the account default covers every Region.** EBS encryption by default is configured independently per Region.
 - **Ignoring migration cost and downtime.** Snapshot copies, replacement volumes, and database restores need time, capacity, and a tested cutover.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match the encryption control to S3, EBS, or RDS and distinguish new resources from existing data.
 - Recognize when SSE-KMS provides key policy control and creates a key permission dependency.
 - Explain which RDS artifacts are protected by instance encryption.
 - Choose a conversion or migration path when an existing resource is unencrypted.
+:::
 
 ## Summary
 

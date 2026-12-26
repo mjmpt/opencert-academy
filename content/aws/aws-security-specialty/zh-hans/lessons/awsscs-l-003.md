@@ -1,14 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: zh-hans
 id: awsscs-l-003
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.1
+lang: zh-hans
 title: 设计能产生有效安全信号的警报
 summary: 选择指标或日志警报，有意处理缺失数据，并在依赖警报之前验证通知。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain1.html
+  title: 'Content Domain 1: Detection (AWS)'
+  checked: '2026-12-13'
+  expect:
+  - Create metrics, alerts, and dashboards to detect anomalous data and events
+  - Create and manage automations to perform regular assessments and investigations
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html
+  title: Using Amazon CloudWatch alarms
+  checked: '2026-12-13'
+  expect:
+  - A metric alarm watches a single CloudWatch metric
+  - An alarm invokes actions only when the alarm changes state
+  - You can specify how each alarm treats missing data
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html
+  title: Using Amazon CloudWatch alarms (AWS)
+  checked: '2026-12-13'
+  expect:
+  - CloudWatch doesn't test or validate the actions that you specify
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家物流公司发现，在一次部署期间，关键 API 的错误率警报在 CloudWatch 控制面板上变成灰色。值班团队以为灰色表示正常，因此没有注意到指标已停止到达。另一个警报因使用了无效的 SNS 主题 ARN 而一直显示红色。监控负责人必须让状态易于理解，并确认警报操作确实能通知到值班人员。
+:::
 
 ## 需要了解的内容
 
@@ -49,12 +80,12 @@ CloudWatch 指标警报会监控一个指标或指标数学表达式的结果，
 例如，警报定义评审会记录以下决定：
 
 ```text
-Signal: Api5xxCount
-Source: application metric from production service
-Dimensions: Service=shipping-api, Environment=prod
-Missing data: breaching for the independent telemetry heartbeat
-Action: SNS topic owned by the on-call platform group
-Test evidence: state transition, notification receipt, owner acknowledgement
+信号：Api5xxCount
+来源：生产服务的应用指标
+维度：Service=shipping-api，Environment=prod
+缺失数据处理：独立遥测心跳缺失时按违规处理
+操作：发送到值班平台组负责的 SNS 主题
+测试证据：状态转换、通知送达记录、负责人确认
 ```
 
 团队不会对每个指标都将缺失数据设置为超出阈值。有些指标天生就是稀疏的。对于这类指标，负责人会对照预期发布频率检查警报周期，并决定缺失数据点应被忽略、视为超出阈值，还是视为未超出阈值。团队会记录理由，以免今后的变更把不同的遥测模式都归并为同一项策略。
@@ -63,22 +94,30 @@ Test evidence: state transition, notification receipt, owner acknowledgement
 
 部署后，监控负责人会检查警报历史、状态转换和通知送达证据。如果警报一直处于 `INSUFFICIENT_DATA`，调查人员会检查资源发布指标的条件、维度、账户访问权限和区域。如果警报一直处于 `ALARM` 且没有通知，团队会检查已配置的操作、主题权限、订阅状态和警报历史。这是两条不同的故障路径，不应笼统地归结为 CloudWatch 出了问题。
 
-## 常见陷阱
+### 告警审查：区分状态与投递
 
+灰色仪表板并不能告诉响应人员 API 是否已恢复。检查告警的状态原因、评估周期、阈值和缺失数据处理方式，然后确认部署期间预期指标仍在到达。如果指标停止上报，告警可能处于数据不足状态，而非正常状态。对于一直为红色的告警，应核对配置的 SNS 主题 ARN 是否与预期主题完全一致，并检查告警操作是否有权向该主题发布消息。告警状态正确与通知成功送达是两项独立的验收检查。在有响应人员参与的受控测试时段内进行测试，记录状态转换和投递结果，并在测试后恢复已批准的生产设置。通知目标应由能够维护它的负责人管理。这样可以避免团队仅凭颜色就认定检测或响应有效。
+
+:::predict 关键 API 告警在部署期间变成灰色，另一个告警则因 SNS 主题 ARN 无效而一直为红色。监控负责人首先应检查什么？
+在检查告警配置和指标流之前，应将灰色视为数据不足或指标缺失，而不是健康状态。另行核实完全一致的 SNS 主题 ARN 和权限，并通过受控的告警操作测试确认通知送达，然后记录评估状态和响应人员的接收结果。
+:::
+
+:::warning 常见陷阱
 - **将 `INSUFFICIENT_DATA` 理解为正常。** 判断指标是否应当已发出，并在适当情况下针对遥测缺失设置警报。
 - **假设警报操作已验证。** 确认目标存在，并执行安全的端到端通知测试。
 - **在没有指标的情况下，用指标警报检测事件模式。** 如果日志警报或服务调查发现工作流更符合信号，可考虑使用它们。
 - **让复合警报掩盖组成警报的状态。** 保持底层警报可见，以便诊断。
 - **对所有指标使用同一项缺失数据策略。** 根据各信号的预期频率确定处理方式。
 - **混淆警报状态测试和指标验证。** 强制设置状态可以测试操作送达情况，但不能验证指标定义。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 根据信号和预期决策选择指标、日志或复合警报。
 - 结合预期指标发布情况解释 `INSUFFICIENT_DATA`。
 - 验证操作目标，并区分警报评估和通知送达。
 - 使用复合条件减少噪声，同时保留诊断所需的详细信息。
 - 在集中式设计中考虑跨账户限制和操作类型限制。
+:::
 
 ## 总结
 

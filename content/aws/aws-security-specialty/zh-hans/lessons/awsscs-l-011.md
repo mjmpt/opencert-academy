@@ -1,14 +1,42 @@
 ---
-exam: aws-security-specialty
-lang: zh-hans
 id: awsscs-l-011
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-incident-2.1
+lang: zh-hans
 title: 构建响应计划并实施受控自动化
 summary: 将响应职责和服务能力转化为有文档记录的计划、运行手册和受控操作。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain2.html
+  title: 'Content Domain 2: Incident Response'
+  checked: '2026-12-13'
+  expect:
+  - Design and test an incident response plan
+- url: https://docs.aws.amazon.com/incident-manager/latest/userguide/runbooks.html
+  title: AWS Well-Architected Security Pillar
+  checked: '2026-12-13'
+  expect:
+  - a runbook drives incident response and mitigation
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/OpsCenter.html
+  title: AWS official technical documentation
+  checked: '2026-12-13'
+  expect:
+  - automatically create an OpsItem in OpsCenter
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家软件公司在 18 个 AWS 账户中运行客户工作负载。被泄露的部署凭证可能影响多个账户，但响应人员目前共用一个权限广泛、很少使用且未经演练的管理员角色。安全架构师必须设计一套响应计划，为响应人员提供及时访问权限，定义安全的自动化操作，并留下可审计的记录。
+:::
 
 ## 你需要了解的内容
 
@@ -76,20 +104,24 @@ mainSteps:
 | 自动修复 | 条件可靠且风险较低的稳定操作 | 防护措施、幂等性、监控、经过测试的回滚 |
 | 紧急访问 | 超出常规权限范围的特殊操作 | 启用条件、日志记录、通知、审查 |
 
-## 常见陷阱
+:::predict 新付款账户的配置路径不熟悉，也没有经过测试的响应者角色。运行手册是否应尝试在该账户中遏制事件？
+不应这样做。在执行会产生变更的步骤前，事件负责人应暂停操作，确认账户身份和获批的响应访问路径，并使用只读调查角色确定影响范围。账户清单必须说明账户的创建方式，以及实际配置了哪个角色。如果运行手册无法验证目标和调用者，就应停止操作，不得更改资源。随后，团队可以配置或批准正确的角色，测试其信任关系和权限，并在事件指挥下根据执行记录恢复操作。
+:::
 
+:::warning 常见陷阱
 - **假定所有账户中都存在 `OrganizationAccountAccessRole`。** 受邀加入的账户和通过不同方式预置的账户可能没有此角色。应清点账户创建方式并测试访问权限。
 - **为运行手册授予管理员权限。** 其服务角色应仅涵盖工作流程所需的操作和资源。
 - **依据未经验证的警报进行自动化。** 信号可能已过时、重复出现，或属于正常情况。执行会造成干扰的修复前，应验证目标和事件上下文。
 - **将 OpsItem 视为事件结论。** OpsCenter 用于组织运维工作。必须通过人工分类研判或既定逻辑来确定是否需要安全响应。
 - **忽略部分失败。** 确认资源的最终状态，并在事件记录中明确显示故障。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分响应协调与 IAM 授权。
 - 当修复操作可重复，且其输入和权限范围可受控时，选择运行手册。
 - 识别会影响跨账户响应人员访问权限的账户预置差异。
 - 在自动修复与高影响操作的审批要求之间取得平衡。
+:::
 
 ## 总结
 

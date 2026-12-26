@@ -1,15 +1,40 @@
 ---
-exam: aws-security-specialty
-lang: pt-br
 id: awsscs-l-007
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.3
+lang: pt-br
 title: Rastreie eventos ausentes ao longo de um caminho de entrega do CloudTrail
-summary: Use o status da trilha e os diagnósticos do destino para localizar o elo com falha em um caminho de entrega de eventos
-  de auditoria.
+summary: Use o status da trilha e os diagnósticos do destino para localizar o elo com falha em um caminho de entrega de eventos de auditoria.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain1.html
+  title: 'Content Domain 1: Detection (AWS Certified Security Specialty)'
+  checked: '2026-12-13'
+  expect:
+  - Troubleshoot security monitoring, logging, and alerting solutions
+  - Analyze the functionality, permissions, and configuration of resources
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-troubleshooting.html
+  title: Troubleshooting issues with an organization trail (AWS CloudTrail)
+  checked: '2026-12-13'
+  expect:
+  - LatestDeliveryError
+  - LatestCloudWatchLogsDeliveryError
+  - fix the bucket policy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma seguradora regional relata que sua conta central de segurança não tem eventos de gerenciamento recentes de uma conta membro recém-inscrita. A trilha da organização está habilitada e as contas mais antigas continuam entregando eventos. O analista de plantão precisa distinguir uma falha no destino de um problema de inscrição na Região ou de política da organização antes de alterar os controles de acesso.
+:::
 
 ## O que você precisa saber
 
@@ -64,22 +89,75 @@ Não trate uma edição de política do IAM como uma primeira medida genérica. 
 | A política parece permissiva, mas a atividade da organização falha | Política de recursos da organização e interação com a função vinculada ao serviço | Negação explícita ou política da organização |
 | Não há erro, mas o intervalo esperado está vazio | Confirme o horário do evento, a Região e o status de entrega | Escopo da pesquisa ou evidências atrasadas |
 
-## Armadilhas comuns
+### Revisão de diagnóstico: compare uma conta-membro funcional com a conta nova
 
+Use a mesma categoria de evento e Região nas duas contas para que a comparação isole a mudança de cadastro. Confirme se a conta nova ainda é membro da organização, se a trilha organizacional a inclui e se as configurações necessárias para eventos de gerenciamento se aplicam. Em seguida, verifique se a trilha informa uma falha de entrega e se a política do bucket central permite que a trilha organizacional esperada grave nele. A ausência de um objeto pode resultar de uma lacuna de cobertura ou de um problema no destino; por isso, não altere a política do bucket antes de conhecer o estado de entrega da trilha. Verifique se o evento foi gerado em uma Região coberta pela trilha e se o intervalo de tempo inclui o evento. Registre no chamado as configurações da trilha, o estado da conta e os detalhes do erro de entrega antes de corrigir uma causa. Após a mudança, verifique se um novo evento aparece centralmente e se as outras contas-membro continuam entregando registros. Essa comparação controlada reduz o risco de tentar resolver o sintoma concedendo acesso amplo de gravação ao destino ou alterando desnecessariamente configurações de toda a organização.
+
+:::predict Contas mais antigas da organização entregam eventos de gerenciamento, mas uma conta cadastrada recentemente não tem registros recentes na conta de segurança. Que verificações distinguem problemas de cobertura de falhas no destino?
+Verifique a cobertura da conta-membro e da Região na trilha organizacional; em seguida, inspecione o último estado de entrega da trilha e as permissões do destino na conta de segurança. Compare um evento conhecido e a chegada do objeto com uma conta-membro funcional; preserve as evidências da configuração atual antes de fazer uma correção específica.
+:::
+```oca-lab
+{
+  "id": "awsscs-007-member-trail-diagnosis",
+  "type": "branch",
+  "title": "Diferencie a cobertura da trilha para uma conta nova dos problemas de entrega",
+  "start": "compare",
+  "nodes": {
+    "compare": {
+      "prompt": "Uma conta cadastrada recentemente não tem eventos de gerenciamento centrais recentes, mas as contas-membro mais antigas continuam entregando registros. O que o analista de plantão deve comparar?",
+      "choices": [
+        {
+          "label": "Conceda à conta nova acesso amplo ao bucket de segurança antes de verificar o estado da trilha.",
+          "verdict": "avoid",
+          "outcome": "Uma mudança ampla de permissões é feita sem evidências de que o destino rejeitou a entrega.",
+          "explain": "Talvez a conta não esteja coberta ou a Região relevante esteja fora do escopo. Preserve as evidências atuais e identifique primeiro o limite em que ocorre a falha."
+        },
+        {
+          "label": "Verifique o estado de membro, a cobertura da trilha organizacional e o escopo da Região; em seguida, compare o último estado de entrega da conta com o de uma conta-membro funcional.",
+          "verdict": "best",
+          "outcome": "O analista consegue determinar se a conta está fora da trilha ou se seus registros falham na entrega.",
+          "explain": "Tanto a cobertura quanto a entrega podem explicar a ausência de objetos. Comparar as mesmas configurações e o estado com uma conta-membro funcional ajuda a restringir a causa.",
+          "next": "repair"
+        }
+      ]
+    },
+    "repair": {
+      "prompt": "A trilha cobre a conta-membro e a Região, mas o estado de entrega informa uma negação pela política do bucket. Qual deve ser o próximo passo?",
+      "choices": [
+        {
+          "label": "Altere as configurações de Região de toda a organização porque o erro do bucket menciona entrega.",
+          "verdict": "avoid",
+          "outcome": "A mudança altera o escopo, embora a falha registrada esteja no destino.",
+          "explain": "Use o erro para escolher a correção. Uma negação pela política do bucket exige um ajuste específico no destino, não uma mudança de cobertura sem relação com o problema."
+        },
+        {
+          "label": "Faça uma correção específica para quem grava pela trilha organizacional e confirme que um novo evento de gerenciamento chega centralmente.",
+          "verdict": "best",
+          "outcome": "A política corrigida é validada com novas evidências da conta-membro que antes estava ausente.",
+          "explain": "Um erro de entrega aponta para o limite do destino. Corrija somente a condição necessária para quem grava e verifique a chegada de novos objetos e a continuidade da entrega."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - **Alterar a política do S3 para cada evento ausente.** Diferencie o status do S3 do status do CloudWatch Logs e da cobertura das contas.
 - **Presumir que multirregional significa que todas as Regiões estão habilitadas.** Verifique a inscrição em Região opcional para a Região inicial da trilha.
 - **Tratar uma função vinculada ao serviço como imune a uma negação explícita.** Inspecione as políticas de recursos da organização quando as permissões da função parecerem adequadas.
 - **Interpretar um campo de erro vazio como prova de entrega.** Correlacione o status, os horários, os detalhes da trilha e os dados do destino.
 - **Substituir um bucket antes de preservar o diagnóstico.** Capture primeiro o erro e a configuração da trilha e, em seguida, faça a correção específica.
 - **Encerrar o incidente apenas após alterar a política.** Confirme que um novo evento chega ao destino pretendido.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Use `get-trail-status` para identificar qual canal de entrega informa um erro.
 - Diferencie as permissões do bucket do S3 das permissões da função do CloudWatch Logs.
 - Verifique a inscrição em Região opcional quando houver atividade ausente de uma conta membro na trilha da organização.
 - Considere as políticas de recursos da organização que podem entrar em conflito com a função vinculada ao serviço do CloudTrail.
 - Valide a recuperação com um novo evento e evidências no destino.
+:::
 
 ## Resumo
 

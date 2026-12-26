@@ -1,14 +1,44 @@
 ---
-exam: aws-security-specialty
-lang: pt-br
 id: awsscs-l-019
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.2
+lang: pt-br
 title: Crie imagens de computação reforçadas e atribua funções às cargas de trabalho
 summary: Estabeleça uma linha de base reproduzível para imagens e separe as permissões de máquina, tarefa e execução.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain3.html
+  title: 'Content Domain 3: Infrastructure Security'
+  checked: '2026-12-13'
+  expect:
+  - Design, implement, and troubleshoot security controls for compute workloads
+  - Design and implement hardened Amazon EC2 AMIs and container images
+- url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html
+  title: Security in Amazon EC2
+  checked: '2026-12-13'
+  expect:
+  - Managing the guest operating system and software deployed to the guest operating system
+  - Configuring the IAM roles that are attached to the instance
+- url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html
+  title: IAM roles for tasks
+  checked: '2026-12-13'
+  expect:
+  - task role
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa regional de pagamentos tem três equipes que iniciam instâncias do EC2 usando imagens mantidas manualmente. Uma imagem contém um agente de diagnóstico antigo e uma chave SSH compartilhada. A equipe de segurança precisa de uma linha de base controlada e de um limite claro de permissões para as aplicações.
+:::
 
 ## O que você precisa saber
 
@@ -60,21 +90,71 @@ Uma verificação de implantação deve comparar os ARNs das funções na defini
 
 Quando uma aplicação informar acesso negado, não resolva o incidente anexando uma política de administrador. Identifique a ação da API, o recurso e a identidade chamadora nos logs. Confirme qual função o processo realmente assumiu. Em seguida, ajuste a declaração restrita da política e teste o caminho da aplicação. Se o acesso continuar negado, examine a política de confiança, o limite de permissões, a política da organização e a política de recursos antes de ampliar o conjunto de ações.
 
-## Armadilhas comuns
+:::predict Uma AMI mantida manualmente contém uma chave SSH compartilhada, e uma função de processamento de faturas recebeu uma função usada por aplicações sem relação. O que a próxima versão deve alterar?
+Crie uma imagem revisada sem a chave compartilhada, remova e troque a credencial exposta, e publique uma AMI com versão identificada somente depois que as verificações de compilação forem aprovadas. Atribua à função de processamento de faturas uma função de instância dedicada, limitada às ações necessárias de configuração e fila. Verifique a relação de confiança e as permissões da função, depois inspecione uma instância iniciada para confirmar que o perfil pretendido está associado. Para trabalho em contêineres, mantenha as permissões da aplicação na função da tarefa e as permissões de inicialização do serviço na função de execução. Registre a versão da imagem e o mapeamento de funções junto à implantação.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-019-image-role-branch",
+  "type": "branch",
+  "title": "Corrigir a identidade da imagem e da carga de trabalho",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Uma chave SSH compartilhada está incorporada a uma AMI, e uma função de processamento de faturas compartilha uma função ampla. O que deve constar no plano de correção?",
+      "choices": [
+        {
+          "label": "Mantenha a AMI e adicione uma política de administrador à função de processamento.",
+          "verdict": "avoid",
+          "outcome": "A credencial permanece em todas as cópias da imagem e o acesso em execução se amplia.",
+          "explain": "Uma permissão ampla não corrige a origem da imagem nem as credenciais expostas."
+        },
+        {
+          "label": "Remova e troque a chave, recrie a imagem e limite o escopo de uma função dedicada ao processamento.",
+          "verdict": "best",
+          "outcome": "Novas inicializações evitam credenciais herdadas e permissões sem relação.",
+          "explain": "O conteúdo da imagem e a identidade em execução são controles distintos e ambos precisam de correção.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A imagem recriada passou nas verificações. O que deve validar o limite da implantação?",
+      "choices": [
+        {
+          "label": "Inicie uma instância de teste e confirme a versão aprovada da imagem e a função associada.",
+          "verdict": "best",
+          "outcome": "O artefato implantado e a identidade em execução correspondem à versão revisada.",
+          "explain": "Inspecionar a inicialização real detecta divergências em relação ao modelo."
+        },
+        {
+          "label": "Confie na verificação da imagem como prova de que a função está correta.",
+          "verdict": "avoid",
+          "outcome": "A verificação do artefato não valida as permissões de execução associadas.",
+          "explain": "Verifique a origem da imagem e a atribuição da função de forma independente."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - Incorporar uma chave de desenvolvedor a uma imagem cria uma credencial herdada por todas as cópias. Remova-a, faça sua rotação e use uma função anexada.
 - Tratar uma verificação de imagem como uma revisão de segurança completa deixa passar configurações inseguras e permissões excessivas em tempo de execução. Revise a compilação e a identidade separadamente.
 - Dar ao código do contêiner a função de execução pode expor permissões de inicialização à aplicação. Use a função da tarefa para o código e a função de execução para as operações do serviço.
 - Reutilizar uma função em cargas de trabalho sem relação entre si dificulta a contenção de incidentes. Separe as funções por aplicação e finalidade.
 - Presumir que uma imagem em conformidade garante instâncias em conformidade ignora as alterações após a inicialização. Monitore a frota ativa e recrie as imagens a partir de uma linha de base limpa.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Selecione processos para imagens de AMI reforçadas ou imagens de contêiner que possam ser repetidos e validados.
 - Diferencie um perfil de instância do EC2 das permissões da função do IAM que ele fornece.
 - Diferencie as permissões da tarefa do ECS das permissões de execução.
 - Identifique a entidade principal usada pelo código da aplicação antes de alterar uma política.
 - Combine a procedência da imagem com a visibilidade da frota em tempo de execução.
+:::
 
 ## Resumo
 

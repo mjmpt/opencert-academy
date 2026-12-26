@@ -1,14 +1,48 @@
 ---
-exam: aws-security-specialty
-lang: es
 id: awsscs-l-026
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-iam-4.1
+lang: es
 title: Autenticar cargas de trabajo sin claves de AWS de larga duración
 summary: Seleccione credenciales de rol, federación OIDC o asunción de roles entre cuentas para identidades de máquinas.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html
+  title: Use an IAM role to grant permissions to applications running on Amazon EC2 instances
+  checked: '2026-12-13'
+  expect:
+  - use an IAM role to manage temporary credentials
+  - role credentials are temporary and updated automatically
+  - instance profile
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_oidc.html
+  title: OIDC federation
+  checked: '2026-12-13'
+  expect:
+  - do not store AWS credentials long-term
+  - JSON Web Token (JWT)
+  - map to an IAM role
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html
+  title: Temporary security credentials in IAM
+  checked: '2026-12-13'
+  expect:
+  - generated dynamically
+  - limited lifetime
+  - AWS Security Token Service
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de software ejecuta un procesador de documentos en Amazon EC2, implementa infraestructura desde un sistema de CI alojado y opera un servicio de generación de informes en una cuenta de AWS separada. Una antigua clave de implementación se copió en una variable de compilación y permaneció activa después de que el proyecto cambiara de equipo. El equipo de seguridad necesita que cada carga de trabajo demuestre su identidad sin almacenar claves de acceso de IAM reutilizables en el código ni en los archivos de imagen.
+:::
 
 ## Lo que necesita saber
 
@@ -57,22 +91,26 @@ Para el servicio de generación de informes de otra cuenta, permita que su rol d
 
 Al diagnosticar un fallo, separe la obtención del token, la asunción del rol, la renovación de credenciales y la autorización del servicio. Un token OIDC vencido o rechazado apunta a un problema con el emisor, la audiencia, el sujeto o la configuración del trabajo. Una respuesta de acceso denegado de STS apunta a la confianza o a los permisos de origen. Si las credenciales funcionan al principio y fallan más tarde, es posible que la aplicación las haya almacenado en caché en lugar de usar un proveedor que las renueve. Un acceso denegado a nivel de servicio después de asumir el rol requiere revisar las políticas de identidad, las políticas de recursos, los límites de permisos y los controles de la organización.
 
-## Errores comunes
+:::predict Verificación de evidencia: Un ejecutor de compilaciones guarda actualmente una clave de acceso IAM en su configuración y la carga de trabajo admite federación OIDC. ¿Qué mecanismo de credenciales debe reemplazar la clave guardada?
+Configure la carga de trabajo para obtener credenciales temporales de rol mediante la relación de confianza OIDC compatible. Restrinja la confianza del rol a las declaraciones de identidad esperadas y conceda solo las acciones de compilación necesarias. Valide la emisión de credenciales y los permisos; luego revoque y elimine la clave de larga duración de la configuración del ejecutor.
+:::
 
+:::warning Errores comunes
 - **Incorporar una clave de acceso de IAM en una imagen de contenedor.** Use un rol o un flujo OIDC para que la carga de trabajo obtenga credenciales temporales en tiempo de ejecución.
 - **Otorgar al rol de EC2 permisos para todos los procesos de un host compartido.** Separe las cargas de trabajo o use roles a nivel de servicio cuando estén disponibles.
 - **Confiar en un emisor OIDC sin condiciones para las afirmaciones.** Restrinja qué identidad de carga de trabajo puede intercambiar su token por el rol.
 - **Suponer que la política de confianza del rol otorga permisos de servicio.** La confianza controla la asunción; las políticas de permisos controlan las acciones.
 - **Almacenar en caché las credenciales temporales después de su vencimiento.** Use un proveedor compatible que las renueve y gestione los errores de renovación.
 - **Suponer que asumir un rol garantiza el acceso a un recurso.** Revise también las políticas de recursos, las políticas de claves de KMS y los controles de la organización.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Reemplace las claves de larga duración incorporadas por roles de carga de trabajo y credenciales temporales.
 - Asocie las aplicaciones de EC2 con un perfil de instancia y la entrega de credenciales basada en roles.
 - Use la federación OIDC para la automatización externa compatible sin secretos de AWS almacenados.
 - Evalúe tanto la autoridad del solicitante para asumir un rol como la política de confianza del rol de destino.
 - Solucione los fallos de autenticación por separado de los fallos de autorización.
+:::
 
 ## Resumen
 

@@ -1,14 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: zh-hans
 id: awsscs-l-002
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.1
+lang: zh-hans
 title: 将安全调查结果路由到可执行的工作流
 summary: 使用 EventBridge 规则和目标，将 GuardDuty 调查结果发送给响应人员，同时保留有用的上下文和留存数据。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain1.html
+  title: 'Content Domain 1: Detection (AWS)'
+  checked: '2026-12-13'
+  expect:
+  - Aggregate security and monitoring events
+  - Create metrics, alerts, and dashboards to detect anomalous data and events
+- url: https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_findings_eventbridge.html
+  title: Processing GuardDuty findings with Amazon EventBridge
+  checked: '2026-12-13'
+  expect:
+  - GuardDuty automatically publishes (sends) findings as events to Amazon EventBridge
+  - create an EventBridge rule and a target for GuardDuty
+- url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-bus.html
+  title: Amazon EventBridge event bus (AWS)
+  checked: '2026-12-13'
+  expect:
+  - EventBridge then evaluates the event against each rule defined for that event bus
+  - EventBridge then sends the event to the targets specified for that rule.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某支付平台的安全团队在多个账户控制台中收到 GuardDuty 调查结果，但值班工程师只能看到没有受影响资源链接的电子邮件摘要。响应期间，分析人员发现，一条自动抑制的调查结果从未进入通知工作流。团队必须集中路由选定事件、保留调查数据，并明确抑制对工作流意味着什么。
+:::
 
 ## 需要了解的内容
 
@@ -65,22 +96,75 @@ SNS 可以将通知分发给多个订阅者。Lambda 可以丰富事件，或通
 
 最后，团队与服务负责人一起审查抑制规则。对于已知的无害测试资源，某条规则可能合理，但其范围应严格限定，并定期审查。如果风险发生变化，应移除或修改抑制规则。设计记录应说明抑制是否会有意阻止 EventBridge 通知，以免响应人员将无通知误认为没有活动。
 
-## 常见陷阱
+### 路由审查：查明消失的事件
 
+使用一个调查发现标识符作为追踪键。将其来源账户和区域、调查发现类型及严重性与 EventBridge 规则模式进行比较，然后检查它是否匹配以及调用了哪个目标。另一个调查发现曾到达某个目标，并不能证明此事件也走了相同路径。将抑制视为有意的路由决策来审查：确认事件只是从通知中隐藏，还是也从响应队列中移除，并记录谁有权抑制以及如何审计此操作。分析人员需要指向受影响资源的链接，以及足够的来源信息来开始分类处理。调整规则后，重放或生成安全且有代表性的事件，并确认中央记录和预期的值班通知都已收到。不要不考虑事件量和负责人就扩大所有规则，把所有调查发现都转发出去；经过选择的路由应保留有意义的信号，同时仍能调查被抑制的记录。
+
+:::predict 多个 GuardDuty 调查发现已出现在各账户控制台中，但一个被抑制的调查发现没有触发通知。响应负责人在更改抑制设置前应核实什么？
+沿着路由规则和目标追踪该调查发现，并确认抑制是否有意将其排除在后续工作流之外。明确说明抑制的含义，在需要时保留调查发现以供调查，并通过中央通知路径测试一个有代表性的所选事件，确保其中仍包含受影响资源的链接。
+:::
+```oca-lab
+{
+  "id": "awsscs-002-finding-route-suppression",
+  "type": "branch",
+  "title": "沿中央路由追踪被抑制的调查发现",
+  "start": "trace",
+  "nodes": {
+    "trace": {
+      "prompt": "GuardDuty 自动抑制了一条调查发现，因此值班工程师没有收到通知。响应人员首先应检查什么？",
+      "choices": [
+        {
+          "label": "沿 EventBridge 模式、抑制决策和目标调用记录追踪该调查发现 ID。",
+          "verdict": "best",
+          "outcome": "团队可以判断该事件是被排除、未能匹配，还是在投递时失败。",
+          "explain": "通知缺失可能发生在多个环节。追踪一条调查发现及其事件记录，可以在更改规则前分清这些情况。",
+          "next": "semantics"
+        },
+        {
+          "label": "停用所有抑制规则，并将所有调查发现转发到同一个电子邮件目标。",
+          "verdict": "avoid",
+          "outcome": "通知量可能增加，而原有路由故障仍未查明。",
+          "explain": "全面移除抑制规则无法说明这条调查发现在哪个环节脱离了处理路径，还可能让响应人员不堪重负。应先追踪所选事件。"
+        }
+      ]
+    },
+    "semantics": {
+      "prompt": "规则有意抑制低优先级调查发现的电子邮件通知。安全负责人应确认什么？",
+      "choices": [
+        {
+          "label": "确认在需要时仍可查阅该调查发现以便调查，并准确记录抑制会跳过哪些后续操作。",
+          "verdict": "best",
+          "outcome": "分析人员可以区分通知筛选与底层调查记录丢失。",
+          "explain": "必须明确抑制在工作流中的含义并保留审计记录。通知路径保持安静，不应悄然删除团队所需的证据。"
+        },
+        {
+          "label": "把抑制视为调查发现无害的证明，并删除其记录。",
+          "verdict": "avoid",
+          "outcome": "团队之后将无法审查该调查发现及其受影响资源。",
+          "explain": "抑制是一种路由选择，不是威胁判定。应根据响应和保留要求保存记录。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见陷阱
 - **创建规则却不配置目标。** 仅有模式不会通知或处理任何人。
 - **假定规则能看到所有可能的调查结果。** 抑制规则可能会阻止自动归档的调查结果到达 EventBridge。
 - **将通知视为持久证据。** 对于超出服务留存期限后仍需保留的调查结果，应明确规划留存方式。
 - **对自动更改使用宽泛模式。** 启用修复前，应缩小匹配范围并限制权限。
 - **忽略重复事件频率。** 解读安静时段是否意味着事件已解决前，应了解聚合机制。
 - **只测试检测器。** 应测试规则匹配、目标权限、订阅者接收情况和响应人员交接。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分事件生成、EventBridge 路由和目标处理。
 - 选择能够捕获所需安全调查结果的事件模式。
 - 了解 GuardDuty 抑制规则对事件传递的影响。
 - 根据通知、自动化和留存需求选择目标。
 - 检查聚合频率和下游故障可见性。
+:::
 
 ## 总结
 

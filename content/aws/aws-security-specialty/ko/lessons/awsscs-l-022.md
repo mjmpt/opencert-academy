@@ -1,14 +1,51 @@
 ---
-exam: aws-security-specialty
-lang: ko
 id: awsscs-l-022
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.3
+lang: ko
 title: 신뢰 경계에 따라 VPC 트래픽 분할
 summary: 애플리케이션 흐름에 맞는 서브넷, 보안 그룹, 네트워크 ACL 및 방화벽 경계를 선택한 다음, 결과 경로를 확인합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain3.html
+  title: SCS-C03 Infrastructure Security task 3.3
+  checked: '2026-12-13'
+  expect:
+  - Design and troubleshoot network security controls
+  - Design network segmentation based on security requirements
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html
+  title: What is Amazon VPC?
+  checked: '2026-12-13'
+  expect:
+  - A subnet is a range of IP addresses in your VPC
+  - Use route tables to determine where network traffic
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html
+  title: Security groups
+  checked: '2026-12-13'
+  expect:
+  - A security group controls the traffic that is allowed to reach and leave the resources
+  - Security groups are stateful
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html
+  title: Network ACLs
+  checked: '2026-12-13'
+  expect:
+  - allows or denies specific inbound or outbound traffic at the subnet level
+  - NACLs are stateless
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 지역 의료 분석 회사가 보고 서비스를 AWS로 이전하고 있습니다. 현재 퍼블릭 API, 애플리케이션 워커 및 데이터베이스가 하나의 서브넷을 공유하고 있으며, 감사 결과 제거되지 않은 임시 관리자 규칙이 발견되었습니다. 변경 티켓은 문서화된 API에서 워커, 데이터베이스로 이어지는 흐름을 유지하면서 측면 이동을 제한하는 경계를 요청합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -57,21 +94,71 @@ AWS Network Firewall은 중앙 집중식 검사 또는 네트워크 수준 정�
 
 변경 후 API가 연결되지 않으면 운영자는 하나의 5개 튜플을 추적합니다. 소스 주소, 소스 포트, 대상 주소, 대상 포트 및 프로토콜입니다. 라우팅 테이블에서 다음 홉을 확인합니다. 양방향의 ACL을 규칙 순서에 따라 확인합니다. 보안 그룹 참조와 실제 네트워크 인터페이스 연결을 검증합니다. VPC Flow Logs는 지원되는 관찰 지점에서 트래픽이 허용되었는지 거부되었는지 판단하는 데 도움이 될 수 있지만, 경로의 의도나 애플리케이션 상태 확인을 대신하지는 않습니다.
 
-## 일반적인 문제점
+:::predict 근거 확인: 애플리케이션 계층은 데이터베이스의 한 포트에 접근해야 하지만, 해당 서브넷에는 관련 없는 워크로드도 있습니다. 팀은 어떤 경계를 먼저 강화해야 합니까?
+신뢰 수준과 필요한 트래픽 흐름을 반영하는 경계 안에 데이터베이스와 애플리케이션 워크로드를 배치합니다. 애플리케이션 보안 그룹이 필요한 포트로 데이터베이스에 접근하도록 허용한 다음, 서브넷 경로와 네트워크 ACL 규칙을 검토해 의도하지 않은 경로를 찾습니다. 규칙 범위를 좁게 유지하고 허용 및 차단되어야 할 트래픽을 검증합니다.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-022-subnet-boundary",
+  "type": "branch",
+  "title": "서브넷 경계 검토",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "서비스 서브넷에 데이터베이스 서브넷으로 가는 경로가 있고, 애플리케이션에는 TCP 5432가 필요합니다. 워크로드 경로를 가장 잘 제한하는 변경은 무엇입니까?",
+      "choices": [
+        {
+          "label": "애플리케이션 보안 그룹이 TCP 5432로 데이터베이스 보안 그룹에 접근하도록 허용합니다.",
+          "verdict": "best",
+          "outcome": "범위를 좁힌 워크로드 규칙으로 필요한 애플리케이션 트래픽 흐름을 유지합니다.",
+          "explain": "규칙에 의도한 출발지, 목적지, 포트가 명시되어 있습니다.",
+          "next": "second"
+        },
+        {
+          "label": "서브넷의 모든 서비스가 모든 데이터베이스 포트를 사용하도록 허용합니다.",
+          "verdict": "avoid",
+          "outcome": "관련 없는 워크로드에도 불필요한 접근 경로가 생깁니다.",
+          "explain": "필요한 것은 TCP 5432를 사용하는 애플리케이션 연결뿐입니다. 모든 포트와 출발지를 허용하면 필요한 범위를 넘어섭니다."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Flow Logs에 예상한 연결이 표시되지만, 관련 없는 두 번째 서브넷도 데이터베이스에 접근할 수 있습니다. 검토에서 어떻게 조치해야 합니까?",
+      "choices": [
+        {
+          "label": "예상한 연결이 로그에 나타났으므로 검토를 종료합니다.",
+          "verdict": "avoid",
+          "outcome": "관련 없는 서브넷이 계속 데이터베이스에 접근할 수 있습니다.",
+          "explain": "예상한 트래픽 흐름은 작동하는 경로 하나를 확인해 줍니다. 네트워크 설정에서 허용하는 다른 경로까지 배제하지는 않습니다."
+        },
+        {
+          "label": "서브넷 경로와 네트워크 ACL 범위를 살펴보고, 불필요한 경로를 제거한 뒤 필요한 트래픽 흐름을 다시 확인합니다.",
+          "verdict": "best",
+          "outcome": "추가 경로를 제거하면서도 애플리케이션은 데이터베이스에 계속 접근할 수 있습니다.",
+          "explain": "Flow Logs는 관찰된 트래픽을 보여 주며, 경로와 ACL 검토는 여전히 가능한 경로를 찾아낼 수 있습니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 일반적인 문제점
 - 서브넷을 방화벽으로 취급합니다. 서브넷은 배치와 주소 범위를 정의합니다. 라우팅 테이블과 필터링 제어는 각각 확인합니다.
 - 모든 계층에 VPC 전체를 소스로 사용합니다. 연결이 필요한 워크로드로 규칙 범위를 제한하고, 지원되는 경우 보안 그룹 관계를 사용합니다.
 - ACL 반환 트래픽을 잊습니다. ACL은 상태를 저장하지 않습니다. 관련 포트 범위를 포함해 요청 및 응답 방향을 모델링합니다.
 - 경로를 변경하지 않고 방화벽을 추가합니다. 필요한 경우 양방향에서 의도된 경로가 검사를 통과하는지 확인합니다.
 - 연결된다는 사실만으로 최소 권한이 보장된다고 가정합니다. 필요한 흐름과 금지된 흐름을 테스트한 다음, 이를 허용한 규칙을 검토합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 보안 그룹, 네트워크 ACL 및 네트워크 방화벽을 각각의 범위와 동작에 맞게 구분합니다.
 - 라우팅 결정과 패킷 필터링 결정을 분리합니다.
 - 문서화된 신뢰 경계를 중심으로 퍼블릭, 애플리케이션 및 데이터 워크로드를 분할합니다.
 - 상태를 저장하지 않는 제어가 포함되면 양방향을 추적합니다.
 - 제안된 규칙이 의도된 워크로드 관계만 허용하는지 확인합니다.
+:::
 
 ## 요약
 

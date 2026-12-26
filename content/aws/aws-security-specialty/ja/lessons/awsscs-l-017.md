@@ -1,14 +1,44 @@
 ---
-exam: aws-security-specialty
-lang: ja
 id: awsscs-l-017
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.1
+lang: ja
 title: エッジルールをログ記録と制御された変更で運用する
 summary: AWS WAF のログ、メトリクス、段階的なルールアクションを使って、証拠や可用性を損なうことなくエッジセキュリティの問題をトラブルシューティングします。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/logging.html
+  title: Logging AWS WAF protection pack traffic
+  checked: '2026-12-13'
+  expect:
+  - detailed information about traffic that is analyzed by your web ACL
+  - CloudWatch Logs log group
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/web-acl-testing.html
+  title: Testing and tuning your AWS WAF protections
+  checked: '2026-12-13'
+  expect:
+  - test and tune it in a staging or testing environment
+  - count mode with your production traffic
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/web-acl.html
+  title: Configuring protection in AWS WAF
+  checked: '2026-12-13'
+  expect:
+  - propagation time can be from a few seconds to a number of minutes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある医療機関の予約サービスは、パブリック API を CloudFront の背後に移し、AWS WAF のウェブ ACL を関連付けました。マネージドルールグループを有効にした後、一部のモバイルクライアントで断続的に 403 応答が返る一方、多くの別の呼び出しではオリジンが成功応答を報告しています。オンコールのセキュリティエンジニアは、適用設定を変更する前に、エッジでの判定をルール、リクエスト、影響を受けたリリースに結び付ける証拠を必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -51,22 +81,72 @@ AWS は、ステージング環境またはテスト環境で変更を検証し�
 
 定期的な運用では、ブロックされたリクエストの予期しない増加など、意味のあるメトリクスに対するアラームを作成します。同時に、ログクエリと影響を受けたパスを示すランブックを用意します。急増は攻撃、クライアントリリースの不具合、またはルールのロールアウトが原因である可能性があります。許可条件を広げる前に、対応時に原因を分類する必要があります。アラートのしきい値は、サービスの通常のトラフィックと合意済みの対応目標に合わせます。
 
-## よくある落とし穴
+:::predict マネージドルールグループを有効にしてから、モバイルクライアントで断続的に 403 が返る一方、一部のオリジン呼び出しは成功しています。ルールを変更する前に、オンコール担当者はどの証拠を集めるべきですか？
+失敗した要求のタイムスタンプとパスを WAF ログ、CloudFront の記録、アプリケーションログで照合し、WAF の終端ルールとアクションを確認します。影響を受けたクライアント要求を成功した要求と比較し、不要な個人データは収集せずに、リリース、ヘッダー、要求形式を記録します。誤検知を示す証拠がある場合は、対象範囲を限定するか例外を設け、適用前に count モードでテストします。他のトラフィックに対してはルールグループを有効のままにし、変更を記録して、デプロイ後にモバイルの処理経路とセキュリティシグナルを確認します。
+:::
 
+```oca-lab
+{
+  "id": "awsscs-017-waf-branch",
+  "type": "branch",
+  "title": "断続的なエッジ拒否を追跡する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "マネージドルールグループの変更後、モバイルクライアントから断続的に 403 が返ると報告されています。担当者は最初に何を調べるべきですか？",
+      "choices": [
+        {
+          "label": "失敗した要求を WAF、CloudFront、アプリケーションの証拠間で照合する。",
+          "verdict": "best",
+          "outcome": "拒否したレイヤーと終端ルールを特定できる。",
+          "explain": "ステータスコードだけでは、どのレイヤーが要求を拒否したか特定できない。",
+          "next": "second"
+        },
+        {
+          "label": "403 の報告を受けて Web ACL 全体を無効にする。",
+          "verdict": "avoid",
+          "outcome": "一致条件を特定しないまま、すべてのエッジ保護を取り除いてしまう。",
+          "explain": "要求の証拠を使って、該当ルールと影響を受けるトラフィックを特定する。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "ログから、あるルールがモバイル要求の形式に誤って一致していると分かりました。管理された修正方法は何ですか？",
+      "choices": [
+        {
+          "label": "マネージドルールグループを空の ACL に置き換える。",
+          "verdict": "avoid",
+          "outcome": "原因を狙い撃ちせず、関係のない保護まで取り除いてしまう。",
+          "explain": "証拠で確認された誤検知だけに変更を限定する。"
+        },
+        {
+          "label": "範囲を絞った例外を追加し、count モードでテストしてからモバイルの処理経路を検証する。",
+          "verdict": "best",
+          "outcome": "他の保護を有効に保ったまま、誤検知に対処できる。",
+          "explain": "範囲を限定した変更なら、適用前にレビューし、リリース後に確認できる。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **403 を診断結果として扱う。** WAF、CloudFront、アプリケーションの証拠を照合し、拒否したレイヤーを特定します。
 - **サンプルを完全な履歴として扱う。** 詳細な記録が必要な調査に適したログ送信先を有効にし、保護します。
 - **1 つのエンドポイントを修正するためにルールグループ全体を変更する。** 特定のマッチを対象にし、無関係なルートでもテストを繰り返します。
 - **ログからのデータ漏えいを見落とす。** すべての送信先で、アクセス、保持期間、エクスポート、機密フィールドを制限します。
 - **ロールバックが即座に反映されると思い込む。** ロールバック設定の伝播後に、影響を受けたエッジロケーションを確認します。
 - **対応経路を用意せずにアラートを設定する。** メトリクスにログクエリ、担当者、実行可能なランブックを組み合わせます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 調査担当者がリクエストとマッチしたルールの詳細を必要とする場合は、WAF ログを選択します。
 - ログ記録とサンプリングおよび Security Lake の収集設定を区別します。
 - ビューアーから WAF を経由してオリジンに至るまで、ブロックされたリクエストを追跡します。
 - 誤検知のトラブルシューティングでは、カウントモード、範囲を絞った例外、代表的な検証を適用します。
 - 変更計画に伝播、ロールバック、機密性の高いログデータを含めます。
+:::
 
 ## まとめ
 

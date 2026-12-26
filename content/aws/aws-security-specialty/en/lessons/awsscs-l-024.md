@@ -49,9 +49,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A manufacturer connects its plant network to AWS for a production telemetry application. A second cloud environment is being added for analytics, and the original VPN design gives several broad office networks access to the VPC. Security operations needs resilient connectivity while limiting which users and workloads can reach each application.
+:::
 
 ## What you need to know
 
@@ -103,22 +103,72 @@ During a planned tunnel failover, the operations team checks tunnel status, rout
 
 
 
-## Common pitfalls
+:::predict Evidence check: A partner service is reachable through a broad hybrid route, although the workload needs one managed service endpoint. How should the team reduce exposure?
+Document the required source, destination, protocol, and service authorization, then use an appropriate private endpoint or PrivateLink path where supported. Inspect routes and security boundaries for remaining broad access, and use Network Access Analyzer to identify paths that violate the stated requirement.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-024-private-path",
+  "type": "branch",
+  "title": "Review a hybrid service path",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A workload needs one supported managed service, but its hybrid route permits broad network reachability. What is the preferred design review?",
+      "choices": [
+        {
+          "label": "Retain the broad hybrid route because the application already reaches the service.",
+          "verdict": "avoid",
+          "outcome": "The workload keeps access to unrelated destinations.",
+          "explain": "A working request demonstrates connectivity. The review must also address the scope of the route."
+        },
+        {
+          "label": "Assess a supported private endpoint path and scope routes and authorization to the required service.",
+          "verdict": "best",
+          "outcome": "The design narrows network reachability while retaining service authorization checks.",
+          "explain": "Private connectivity can reduce exposure but does not grant service access by itself.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Network Access Analyzer identifies an unintended path from a partner subnet. What should the owner do?",
+      "choices": [
+        {
+          "label": "Confirm the path is outside the requirement, adjust the responsible route or boundary, and rerun the analysis.",
+          "verdict": "best",
+          "outcome": "The review ties the remediation to the path and confirms the requirement afterward.",
+          "explain": "A finding is a potential path to assess, and a rerun checks the revised design."
+        },
+        {
+          "label": "Dismiss the unexpected path because recent flow logs show no matching traffic.",
+          "verdict": "avoid",
+          "outcome": "The partner subnet still has a possible route.",
+          "explain": "A configuration finding describes potential reachability. Lack of observed traffic in a sample does not resolve it."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Treating VPN or Direct Connect as an authorization control. Use routes and workload filters to restrict network flows.
 - Assuming a dedicated link provides encryption automatically. Check the selected service and link requirements.
 - Advertising all routes through a transit hub. Limit route visibility to documented communication needs.
 - Using a tunnel-up alert as the only health test. Verify a real application flow and expected return path.
 - Removing a path from an analyzer finding without confirming ownership. Validate the business requirement and replacement path first.
 - Confusing user application access with workload networking. Use identity-aware access for user sessions where suitable and separate workload controls.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select VPN, Direct Connect, and Transit Gateway based on topology and connection requirements.
 - Recognize MACsec as link protection with a limited scope, not an application policy.
 - Distinguish network connectivity from user authorization to an application.
 - Use reachability analysis to identify paths that violate an approved access design.
 - Segment hybrid routes and verify both failover and prohibited flows.
+:::
 
 ## Summary
 

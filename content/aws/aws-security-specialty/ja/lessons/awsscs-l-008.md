@@ -1,14 +1,41 @@
 ---
-exam: aws-security-specialty
-lang: ja
 id: awsscs-l-008
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.3
+lang: ja
 title: Lambdaログ配信を修復するには、ロールとロググループを確認する
 summary: 実行ロールの権限、宛先グループ、証拠が確認できるまでの時間を検証して、Lambdaのログ記録を診断します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain1.html
+  title: 'Content Domain 1: Detection (AWS Certified Security Specialty)'
+  checked: '2026-12-13'
+  expect:
+  - Remediate misconfiguration of resources
+  - troubleshooting missing logs
+- url: https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs.html
+  title: Sending Lambda Event Function logs to CloudWatch Logs
+  checked: '2026-12-13'
+  expect:
+  - logs:CreateLogGroup
+  - logs:CreateLogStream
+  - logs:PutLogEvents
+  - 5 to 10 minutes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 決済サービスチームは、不審な取引メタデータを調査するLambda関数をデプロイしています。この関数の呼び出しは正常に成功しますが、インシデントレビュー中にCloudWatch Logsのロググループが空であることがわかりました。プラットフォームエンジニアは、関数がログを出力していないのか、アップロード権限がないのか、それとも別の設定済みグループに書き込んでいるのかを判断する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -35,7 +62,7 @@ AWSによると、呼び出し後にログが表示されるまで5～10分か�
 ```bash
 aws lambda get-function-configuration --function-name risk-inspector --region us-east-1
 aws iam get-role --role-name risk-inspector-execution
-aws lambda invoke --function-name risk-inspector --payload '{"requestId":"log-check-2026-12-13"}' response.json --region us-east-1
+aws lambda invoke --cli-binary-format raw-in-base64-out --function-name risk-inspector --payload '{"requestId":"log-check-2026-12-13"}' response.json --region us-east-1
 ```
 
 レスポンスファイルに記載されるのは呼び出し結果であり、ログレコードではありません。分析担当者は、返された関数設定から宛先グループを特定し、実行ロールに必要な3つのLogsアクションがあるかを確認します。重要なのはデプロイ済み関数の実行ロールであり、開発用関数に関連付けられた、似た名前のロールではありません。
@@ -60,22 +87,30 @@ aws lambda invoke --function-name risk-inspector --payload '{"requestId":"log-ch
 
 簡潔な証拠記録として、関数名とバージョン、リージョン、呼び出し時刻、実行ロールARN、設定済みロググループ、テストリクエスト識別子を記録してください。ペイロードと認証情報は伏せてください。ロールを更新した場合はポリシー変更を記録し、新しい設定が有効になってからテストします。その後、該当イベントが宛先ストリームに表示されることを確認してください。これにより、別のデプロイや本番経路を通らない手動呼び出しのログを根拠に、復旧したと誤って判断するのを防げます。
 
-## よくある落とし穴
+### ログのレビュー: 生成元と保存先を分けて追跡する
 
+呼び出し成功の状態が示すのはハンドラーが戻ったことまでで、レビュー対象のロググループに記録が届いたことではありません。関数に設定されたリージョンとロググループ名を確認し、関数が別のグループを作成または使用していないか調べます。実行ロールに必要な CloudWatch Logs アクションとリソース範囲があるか確認し、書き込み拒否を示す最近のエラーを調べます。最初の診断として広範な権限を付与してはいけません。特徴があり機密情報を含まないマーカーを出力する管理された呼び出しを行い、想定グループと時刻を照合します。マーカーが別の場所にあれば、保存先の想定または設定を修正します。記録がなく権限エラーがある場合は、承認済みの最小限のロール変更を行い、再テストします。診断出力に秘密情報や取引データを書き込まないでください。生成元が出力したか、ロールが配信できたか、レビュー担当者が正しい保存先を確認したかに焦点を当てます。
+
+:::predict Lambda の呼び出しは成功していますが、レビュー中に想定した CloudWatch Logs グループが空です。権限を変更する前に、プラットフォームエンジニアは何を比較すべきですか？
+関数が標準出力またはログライブラリに出力しているか確認し、設定されたロググループとリージョンを調べます。実行ロールのログ権限を最近の配信エラーと比較します。権限不足が原因と結論づける前に、想定グループと新しい呼び出しを確認します。
+:::
+
+:::warning よくある落とし穴
 - **デフォルトグループだけを調べる。** 宛先は変更できるため、関数に設定された宛先を読み取ってください。
 - **すぐに広範なLogsアクセスを許可する。** どの必要なアクションが不足しているかを特定し、修復範囲を絞ってください。
 - **開発者ロールを確認する。** Lambdaは実行ロールを使うため、デプロイ済み関数に関連付けられたロールを調べてください。
 - **呼び出し直後に検索する。** ログが表示されるまで、AWSが示す5～10分の時間を考慮してください。
 - **呼び出しの成功とログ記録の成功を混同する。** ランタイムの実行とCloudWatchへの配信では、証拠がそれぞれ異なります。
 - **配信確認のために機密性の高い入力を記録する。** 無害な相関マーカーを使い、診断ログにペイロードデータを含めないでください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Lambdaの実行ロールと、設定済みのCloudWatchロググループを特定する。
 - アップロードに必要な3つの権限を覚える。グループの作成、ストリームの作成、ログイベントの書き込み。
 - ロールの認可エラーと、グループ、リージョン、時間範囲の誤りを区別する。
 - ログが表示されるまで、AWSが示す遅延を考慮する。
 - 新しい機密性のないテストイベントで配信を確認する。
+:::
 
 ## まとめ
 

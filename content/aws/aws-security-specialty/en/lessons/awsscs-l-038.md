@@ -39,9 +39,9 @@ status: draft
 exam_version: SCS-C03, in use beginning 2025-12-02
 ---
 
-## Scenario
-
+:::brief Scenario
 A financial services team discovers that infrastructure templates have inconsistent encryption and public-access settings. The build pipeline checks syntax, but a developer can still submit a valid template that creates an exposed storage resource. The security lead wants fast feedback during development and a central control that evaluates stack operations even when a team uses a different pipeline.
+:::
 
 ## What you need to know
 
@@ -94,22 +94,26 @@ This simple check only asserts that the encryption property exists. Production p
 
 A mature workflow tracks both policy status and rollout coverage. A green CI result does not prove that the production Hook is active. A Hook warning does not prove that all templates are checked in source control. Record the rule version, Hook configuration, target accounts and Regions, mode, and exception owner. During a control review, compare those records with actual deployment paths and account inventory.
 
-## Common pitfalls
+:::predict A template passes local Guard syntax checks, but teams can deploy through different pipelines. What provides a central operation-time decision?
+Use an appropriately configured CloudFormation Hook to evaluate stack operations, and confirm enforcement mode and coverage for the relevant operations.
+:::
 
+:::warning Common pitfalls
 - **Treating Guard validation as deployment prevention.** A CLI check only blocks an operation if the pipeline honors its result; use a Hook for operation-time evaluation.
 - **Leaving a Hook in warning mode indefinitely.** Warnings are evidence, not enforcement. Define a transition criterion and owner.
 - **Writing vague or overbroad rules.** Test specific resource properties and valid exceptions to avoid both false negatives and unnecessary blocked changes.
 - **Assuming Hook coverage is global.** Confirm resource types, actions, accounts, Regions, and stack filters in the actual configuration.
 - **Using policy checks instead of access controls.** Guard and Hooks do not replace IAM, organization guardrails, or runtime detection.
 - **Ignoring rule maintenance.** Version rules, test changes, and document who approves exceptions so the control remains understandable.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish template validation in a development pipeline from evaluation during stack operations.
 - Choose Guard for policy-as-code checks over JSON or YAML configuration.
 - Recognize that Hooks can warn or prevent noncompliant operations.
 - Evaluate control scope, including resource types, actions, and deployment locations.
 - Pair deployment policy with identity controls and post-deployment monitoring.
+:::
 
 ## Summary
 

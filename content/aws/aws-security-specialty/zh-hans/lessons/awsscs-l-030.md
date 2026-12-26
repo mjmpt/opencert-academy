@@ -1,14 +1,44 @@
 ---
-exam: aws-security-specialty
-lang: zh-hans
 id: awsscs-l-030
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.1
+lang: zh-hans
 title: AWS 资源之间的私有路径与加密
 summary: 区分网络隐私与 TLS 加密，并验证服务到服务路径上的加密。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain5.html
+  title: 'Content Domain 5: Data Protection'
+  checked: '2026-12-13'
+  expect:
+  - Design and implement controls for data in transit
+  - AWS PrivateLink
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html
+  title: Logging IP traffic using VPC Flow Logs
+  checked: '2026-12-13'
+  expect:
+  - capture information about the IP traffic
+  - does not affect network throughput or latency
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.html
+  title: Protecting data in transit with encryption (Amazon S3)
+  checked: '2026-12-13'
+  expect:
+  - TLS protects against eavesdropping, data tampering, and man-in-the-middle attacks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家金融服务公司将交易文件从一个应用 VPC 传输到托管服务，并在单独的数据 VPC 中运行分析。网络审查显示，该服务通过私有方式访问，但应用团队认为仅靠私有路由就能加密有效载荷。安全架构师必须明确私有连接能提供什么、哪些位置仍需要 TLS，以及如何在不中断流量的情况下验证流量。
+:::
 
 ## 需要了解的内容
 
@@ -55,20 +85,24 @@ VPC Flow Logs 会捕获进出网络接口的 IP 流量信息，有助于诊断�
 
 交接事件响应工作时，应保留端点 ID、网络接口 ID、时间范围、源身份、服务请求 ID 和相关配置版本。这样，接手的工程师便能区分路由问题、授权拒绝和 TLS 握手失败。如果证据显示存在意外的公共路由，应修复路径并从客户端验证。如果路由符合预期但连接使用明文，应更改协议或在服务边界强制加密。应用能够弥补已证实缺口的最小控制措施，然后重复正向和负向测试。
 
-## 常见误区
+:::predict 证据核查：Flow Logs 显示应用通过预期的私有端点访问了受管服务，但团队没有该连接加密情况的证据。接下来应检查什么？
+只将流量记录视为网络路径证据。检查客户端协议、服务文档或可识别 TLS 的连接元数据，以确认应用连接是否使用 TLS。分别记录每一跳，因为私有端点无法证明有效载荷已加密，也无法保护其他连接。
+:::
 
+:::warning 常见误区
 - **把私有端点称为加密。** 应将其视为路径控制，并单独验证协议加密。
 - **认为前端 TLS 侦听器能保护所有内部连接。** 应追踪并单独评估每条连接。
 - **把 Flow Logs 当作 TLS 证明。** 它们描述的是 IP 流量，而非已协商的加密详情。
 - **忽略端点授权。** 应将网络可达性与身份和资源策略审查结合起来。
 - **启用服务加密却不规划生命周期。** 应检查特定于服务的要求，并分阶段测试变更。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分私有连接与传输中的加密保护。
 - 根据服务支持情况和网络暴露需求选择端点模式。
 - 识别特定于服务的资源间加密设置。
 - 根据 Flow Logs 和支持 TLS 的日志各自能回答的问题，选择合适的日志。
+:::
 
 ## 总结
 

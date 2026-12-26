@@ -1,14 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: ja
 id: awsscs-l-033
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.3
+lang: ja
 title: アプリケーション認証情報のシークレットライフサイクル制御
 summary: マネージドシークレットストアを選択し、取得アクセスを絞り込み、認証情報をローテーションし、デプロイとログ記録の経路を通じた漏えいを防止します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/best-practices.html
+  title: AWS Secrets Manager best practices
+  checked: '2026-12-13'
+  expect:
+  - Store credentials and other sensitive information in AWS Secrets Manager
+  - Rotate your secrets
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-a-parameter.html
+  title: Parameter Store reference
+  checked: '2026-12-13'
+  expect:
+  - For secrets such as database credentials, API keys, or tokens, we recommend AWS Secrets Manager
+  - Only the parameter value is encrypted
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html
+  title: Rotate AWS Secrets Manager secrets
+  checked: '2026-12-13'
+  expect:
+  - Rotation is the process of periodically updating a secret.
+  - Rotation is the process of periodically updating a secret.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域小売業者は、データベースのパスワードがデプロイリポジトリに現れた後、監査で指摘を受けました。アプリケーションチームは、1つのデータベースログインをバッチジョブと2つのWebサービスで共有しています。認証情報を管理されたストアに移し、どのワークロードが取得できるかを制限し、回避可能な停止を引き起こさないローテーションプロセスを確立する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -71,22 +102,26 @@ AWS Secrets Managerは、認証情報やその他のシークレット向けに�
 
 デプロイ後は、ローテーション失敗と認証エラーを監視します。ローテーションの失敗とアプリケーションの停止を見分けられる担当者にアラートを送ります。対象が新しい値を受け入れる前にローテーションが失敗した場合は、サービスを維持し、失敗した段階を調査します。対象は変更されたものの、シークレットストアが想定バージョンに進んでいない場合は、そのローテーション戦略の文書化された復旧手順に従います。共有端末の記録に値を出力してローテーションインシデントを解決してはいけません。
 
-## よくある落とし穴
+:::predict データベースのパスワードがデプロイ用リポジトリにコミットされ、三つのワークロードで共有されています。インシデント責任者は最初に何をすべきですか？
+認証情報が漏えいしたものとして扱い、データベース側でローテーションし、新しい値を承認済みシークレットストアへ移してから、各ワークロードを個別の最小権限アクセスへ移行します。
+:::
 
+:::warning よくある落とし穴
 - **暗号化ストレージを自動ローテーションとみなす。** `SecureString`は保存時の値を保護しますが、対象の認証情報と保存値を変更するには別のプロセスが必要です。
 - **アカウント全体への読み取りアクセスを付与する。** ロールの範囲を必要なシークレットに限定し、選択したキーで必要な場合に限りKMS権限を追加します。
 - **利用側をテストせずにローテーションする。** 本番でスケジュールを設定する前に、新しい接続、キャッシュ、接続プール、再起動時の動作を検証します。
 - **認証情報をコマンド引数に入れる。** シェル履歴、プロセスの検査、自動化ログから値が漏えいする可能性があります。
 - **シークレットのメタデータが機密だと思い込む。** 名前や説明にパスワード、トークン、機密の顧客情報を含めないようにします。
 - **取得に成功すれば安全に扱われていると思い込む。** アプリケーションログ、トレース、エラー報告を確認し、取得した値が外部に漏れないようにします。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 認証情報にマネージドローテーションやその他のシークレットライフサイクル制御が必要な場合は、Secrets Managerを選びます。
 - シークレットの保存と、平文の取得に必要なIAMおよびKMSの権限を区別します。
 - ロールと、範囲を狭く設定したシークレットリソースを中心にワークロードアクセスを設計します。
 - 機密値を明らかにする可能性があるメタデータ、コマンドライン、ログの経路を特定します。
 - ローテーションを、ストア、対象システム、アプリケーションの利用側が連携して行う変更として扱います。
+:::
 
 ## まとめ
 

@@ -1,15 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: es
 id: awsscs-l-038
+exam: aws-security-specialty
+objective_ids:
+- awsscs-governance-6.2
+lang: es
 title: Aplicar reglas de implementación antes de que cambien los recursos
-summary: Combine la validación de plantillas y los controles en tiempo de implementación para detectar temprano las configuraciones
-  inseguras y bloquearlas en el punto de aplicación.
+summary: Combine la validación de plantillas y los controles en tiempo de implementación para detectar temprano las configuraciones inseguras
+  y bloquearlas en el punto de aplicación.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-guard.html
+  title: Validate templates with Guard
+  checked: '2026-12-13'
+  expect:
+  - policy-as-code tool
+  - policy-as-code tool
+- url: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/creating-and-managing-hooks.html
+  title: Creating and managing CloudFormation Hooks
+  checked: '2026-12-13'
+  expect:
+  - evaluate your CloudFormation resources before allowing stack creation, modification, or deletion
+  - Set the Hook mode to either warn users about non-compliance or prevent non-compliant operations
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain6.html
+  title: SCS-C03 Domain 6
+  checked: '2026-12-13'
+  expect:
+  - Implement a secure and consistent deployment strategy for cloud resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: SCS-C03, in use beginning 2025-12-02
 ---
 
-## Escenario
-
+:::brief Escenario
 Un equipo de servicios financieros descubre que las plantillas de infraestructura tienen configuraciones incoherentes de cifrado y acceso público. La canalización de compilación comprueba la sintaxis, pero un desarrollador aún puede enviar una plantilla válida que cree un recurso de almacenamiento expuesto. El responsable de seguridad quiere ofrecer comentarios rápidos durante el desarrollo y contar con un control central que evalúe las operaciones de las pilas incluso cuando un equipo usa una canalización diferente.
+:::
 
 ## Lo que necesita saber
 
@@ -62,22 +92,26 @@ Esta comprobación sencilla solo afirma que existe la propiedad de cifrado. Es p
 
 Un flujo de trabajo maduro realiza un seguimiento tanto del estado de las políticas como de la cobertura de implementación. Un resultado correcto de CI no demuestra que el Hook de producción esté activo. Una advertencia del Hook no demuestra que todas las plantillas se comprueben en el control de código fuente. Registre la versión de la regla, la configuración del Hook, las cuentas y Regiones de destino, el modo y la persona responsable de las excepciones. Durante una revisión de controles, compare esos registros con las vías de implementación reales y el inventario de cuentas.
 
-## Errores comunes
+:::predict Una plantilla supera las comprobaciones locales de sintaxis de Guard, pero los equipos pueden desplegar mediante distintas canalizaciones. ¿Qué permite tomar una decisión central durante la operación?
+Usa un CloudFormation Hook configurado adecuadamente para evaluar las operaciones de la pila y confirma el modo de aplicación y la cobertura de las operaciones pertinentes.
+:::
 
+:::warning Errores comunes
 - **Tratar la validación de Guard como prevención de implementaciones.** Una comprobación de la CLI solo bloquea una operación si la canalización respeta su resultado; use un Hook para evaluar en el momento de la operación.
 - **Dejar un Hook indefinidamente en modo de advertencia.** Las advertencias son evidencia, no aplicación de controles. Defina un criterio de transición y un responsable.
 - **Escribir reglas imprecisas o demasiado amplias.** Pruebe propiedades específicas de los recursos y excepciones válidas para evitar tanto falsos negativos como bloqueos innecesarios de cambios.
 - **Suponer que la cobertura del Hook es global.** Confirme los tipos de recursos, las acciones, las cuentas, las Regiones y los filtros de pilas en la configuración real.
 - **Usar comprobaciones de políticas en lugar de controles de acceso.** Guard y Hooks no sustituyen IAM, las barreras de protección de la organización ni la detección en tiempo de ejecución.
 - **Ignorar el mantenimiento de las reglas.** Versione las reglas, pruebe los cambios y documente quién aprueba las excepciones para que el control siga siendo comprensible.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Distinga la validación de plantillas en una canalización de desarrollo de la evaluación durante las operaciones de las pilas.
 - Elija Guard para comprobaciones de políticas como código sobre configuraciones JSON o YAML.
 - Reconozca que los Hooks pueden emitir advertencias o impedir operaciones que no cumplan las políticas.
 - Evalúe el alcance del control, incluidos los tipos de recursos, las acciones y las ubicaciones de implementación.
 - Combine la política de implementación con controles de identidad y supervisión posterior a la implementación.
+:::
 
 ## Resumen
 

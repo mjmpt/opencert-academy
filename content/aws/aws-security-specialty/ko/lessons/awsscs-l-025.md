@@ -1,14 +1,47 @@
 ---
-exam: aws-security-specialty
-lang: ko
 id: awsscs-l-025
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-iam-4.1
+lang: ko
 title: 연동을 통해 인력의 로그인을 중앙화
 summary: 인력 사용자를 위한 ID 페더레이션 패턴을 선택하고 AWS 계정으로 이어지는 인증 경로를 추적합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html
+  title: What is IAM Identity Center?
+  checked: '2026-12-13'
+  expect:
+  - connect your existing identity provider
+  - permission sets
+  - AWS access portal
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html
+  title: SAML 2.0 federation
+  checked: '2026-12-13'
+  expect:
+  - without you having to create an IAM user
+  - AssumeRoleWithSAML
+  - temporary security credentials
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html
+  title: AWS Multi-factor authentication in IAM
+  checked: '2026-12-13'
+  expect:
+  - phishing-resistant MFA
+  - Passkeys and security keys
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 지역 은행에는 AWS 계정이 열두 개 있고 엔지니어, 분석가, 감사 담당자로 구성된 인력이 있습니다. 각 계정에는 로컬 IAM 사용자가 있으며, 계정 소유자가 서로 다른 일정에 따라 사용자를 업데이트하기 때문에 직원이 팀을 옮긴 뒤에도 액세스 권한이 남아 있습니다. 보안 팀은 인력의 로그인 방식을 하나로 통합하고, 계정 액세스를 중앙에서 할당하며, 퇴사자의 액세스 권한을 확실히 제거할 방법을 원합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -56,22 +89,26 @@ AWS는 가능한 경우 패스키와 보안 키 같은 피싱 방지 인증 요�
 | IAM 역할에 직접 SAML 페더레이션 | 조직의 SAML IdP | 역할 신뢰 및 IdP의 역할 선택 | 기존 SAML 포털 또는 정의된 직접 페더레이션 통합 |
 | 개별 IAM 사용자 | 각 계정의 IAM 사용자 자격 증명 | 로컬 IAM 정책 및 그룹 | IAM 사용자 ID가 특별히 필요한 제한된 경우 |
 
-## 흔한 문제
+:::predict 근거 확인: 엔지니어가 팀을 옮겼지만 여러 계정에 로컬 IAM 사용자가 남아 있고, 접근 권한 제거 일정도 서로 다릅니다. 이 수명 주기 관리의 공백을 해결하는 통제는 무엇입니까?
+조직의 ID 공급자를 통해 직원 인증을 중앙화하고, 중앙에서 관리하는 페더레이션으로 계정 접근 권한을 부여합니다. 퇴사한 직원의 공급자 할당을 제거하고 계정 접근 권한이 폐기되었는지 확인합니다. 페더레이션은 별도로 만든 IAM 사용자를 자동으로 제거하지 않으므로 해당 사용자도 검토합니다.
+:::
 
+:::warning 흔한 문제
 - **IdP 로그인 성공을 AWS 권한 부여의 증거로 간주.** 계정 할당, 역할 신뢰, 역할 권한을 별도의 단계로 확인합니다.
 - **모든 계정에 직원별 IAM 사용자를 하나씩 유지.** 중복된 장기 자격 증명과 분산된 수명 주기 업데이트를 줄이려면 인력 페더레이션 경로를 우선 사용합니다.
 - **중앙에서 관리한다는 이유로 광범위한 권한 세트를 부여.** 중앙 프로비저닝은 적절한 액세스만큼 효율적으로 과도한 액세스도 배포할 수 있습니다.
 - **SAML 공급자와 역할 권한 정책을 혼동.** 공급자와 신뢰 정책은 역할을 맡을 수 있는 사용자를 설정하고, 역할 정책은 작업 권한을 부여합니다.
 - **그룹에서 제거하면 발급된 세션이 즉시 취소된다고 가정.** 활성 임시 자격 증명에 대한 사고 절차를 따르고 프로비저닝 해제 동작을 확인합니다.
 - **권한이 높은 로그인에 약한 복구 경로 하나만 사용.** 영향이 큰 ID를 강력한 MFA로 보호하고 일반적인 보안 제어를 약화하지 않으면서 복구 절차를 테스트합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 인력 인증과 AWS 역할 권한 부여를 구분합니다.
 - 여러 계정에 대한 인력 액세스에는 중앙 집중식 IAM Identity Center 할당을 선택합니다.
 - IdP, 신뢰하는 IAM 역할, STS, 임시 자격 증명을 거치는 SAML 인증 흐름을 추적합니다.
 - 실패가 ID 소스, 계정 할당, 역할 신뢰, 권한 중 어디에서 발생했는지 진단합니다.
 - 안전하고 추적 가능한 액세스를 유지하는 MFA 및 수명 주기 제어를 선택합니다.
+:::
 
 ## 요약
 

@@ -1,15 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: pt-br
 id: awsscs-l-039
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-governance-6.3
+lang: pt-br
 title: Avaliar a conformidade dos recursos com o AWS Config
-summary: Use regras do AWS Config e pacotes de conformidade para avaliar a configuração dos recursos em relação aos requisitos
-  de segurança.
+summary: Use regras do AWS Config e pacotes de conformidade para avaliar a configuração dos recursos em relação aos requisitos de segurança.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain6.html
+  title: SCS-C03 Domain 6, Security Foundations and Governance
+  checked: '2026-12-13'
+  expect:
+  - Implement a secure and consistent deployment strategy for cloud resources
+  - Implement a secure and consistent deployment strategy for cloud resources
+- url: https://docs.aws.amazon.com/config/latest/developerguide/evaluate-config.html
+  title: Evaluating resources with AWS Config rules
+  checked: '2026-12-13'
+  expect:
+  - Use AWS Config to evaluate the configuration settings of your AWS resources.
+  - Use AWS Config to evaluate the configuration settings of your AWS resources.
+- url: https://docs.aws.amazon.com/config/latest/developerguide/conformance-packs.html
+  title: Conformance packs
+  checked: '2026-12-13'
+  expect:
+  - conformance pack
+  - AWS Config rules and remediation actions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa regional de serviços de saúde recebe uma constatação de auditoria informando que vários buckets do S3 permitem acesso público. A equipe de segurança precisa de uma forma repetível de identificar os recursos afetados, distinguir violações atuais de evidências ausentes e demonstrar quando o controle foi aprovado. Uma planilha exportada uma vez por trimestre não permite determinar se um bucket foi alterado após a exportação.
+:::
 
 ## O que você precisa saber
 
@@ -62,21 +92,71 @@ Um pacote de conformidade pode agrupar controles relacionados, como armazenament
 | Pacote de conformidade | Vários controles precisam de implantação consistente | Quais contas, Regiões, versões de regras e parâmetros estão incluídos? |
 | Revisão manual | As evidências dependem de contexto indisponível para uma regra | Quem realizou a revisão e quais artefatos a comprovam? |
 
-## Armadilhas comuns
+:::predict A regra de acesso público do S3 informa NON_COMPLIANT para dois buckets e INSUFFICIENT_DATA para um terceiro. O que o relatório de auditoria deve dizer?
+Informe duas violações avaliadas e uma lacuna de evidência não resolvida. Não classifique o terceiro bucket como compatível até que o registro e a avaliação produzam evidências utilizáveis.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-039-config-evidence-branch",
+  "type": "branch",
+  "title": "Resolva as evidências de conformidade",
+  "start": "status",
+  "nodes": {
+    "status": {
+      "prompt": "A regra de acesso público encontra dois buckets fora de conformidade e um com dados insuficientes. Como o analista deve classificar os resultados?",
+      "choices": [
+        {
+          "label": "Conte os três como compatíveis até que um responsável responda.",
+          "verdict": "avoid",
+          "outcome": "O relatório oculta tanto as violações quanto a falta de evidências.",
+          "explain": "A ausência de avaliação não permite aprovar a conformidade."
+        },
+        {
+          "label": "Acompanhe separadamente duas violações e uma lacuna de evidência.",
+          "verdict": "best",
+          "outcome": "O relatório mantém distintos os estados avaliados e desconhecidos.",
+          "explain": "Dados insuficientes não comprovam uma configuração compatível.",
+          "next": "followup"
+        }
+      ]
+    },
+    "followup": {
+      "prompt": "A configuração do gravador é corrigida para o bucket desconhecido. O que encerra a lacuna de evidência?",
+      "choices": [
+        {
+          "label": "Aguarde a avaliação e registre o status e o horário.",
+          "verdict": "best",
+          "outcome": "O relatório usa um resultado concreto da avaliação.",
+          "explain": "A evidência exige a avaliação da regra depois que o registro estiver disponível."
+        },
+        {
+          "label": "Reutilize o status da planilha do trimestre anterior.",
+          "verdict": "avoid",
+          "outcome": "O estado atual do recurso continua sem verificação.",
+          "explain": "Uma exportação desatualizada não comprova a configuração mais recente."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - **Tratar `INSUFFICIENT_DATA` como conforme.** Resolva a ausência de registro ou de evidências de avaliação e informe a lacuna até que exista um resultado.
 - **Presumir que uma regra abrange todas as contas e Regiões.** Verifique o escopo da implantação e do registro em relação ao inventário de controles.
 - **Usar o nome de uma regra como prova de seu comportamento.** Inspecione sua lógica, seus parâmetros, os tipos de recursos e o acionador.
 - **Alterar automaticamente recursos de produção na primeira detecção.** Teste a ação e avalie o impacto na carga de trabalho antes de habilitar a correção automática.
 - **Comparar porcentagens de conformidade entre linhas de base alteradas.** Registre o escopo e as versões das regras para que os relatórios de tendências usem populações comparáveis.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Selecione o AWS Config quando um requisito exigir a avaliação de configurações de recursos registrados em relação a regras.
 - Diferencie o resultado de uma regra de uma avaliação geral de segurança ou da comprovação do comportamento de um aplicativo.
 - Reconheça o significado dos resultados conforme, não conforme, não aplicável e dados insuficientes.
 - Use pacotes de conformidade para agrupar e implantar regras relacionadas do Config de forma consistente.
 - Separe a avaliação da correção e considere o escopo, as Regiões e o atraso das evidências.
+:::
 
 ## Resumo
 

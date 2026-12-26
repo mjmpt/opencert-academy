@@ -1,14 +1,39 @@
 ---
-exam: aws-security-specialty
-lang: ko
 id: awsscs-l-013
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-incident-2.2
+lang: ko
 title: 잠재적으로 침해된 EC2 인스턴스 격리 및 조사
 summary: EC2 탐지 결과를 초기 분류하고, 증거를 보존하면서 워크로드를 격리한 뒤 재구축 시점을 결정합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/guardduty/latest/ug/compromised-ec2.html
+  title: Remediating a potentially compromised Amazon EC2 instance
+  checked: '2026-12-13'
+  expect:
+  - Isolate the potentially compromised Amazon EC2 instance
+  - existing tracked connections won't be terminated
+- url: https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/operations.html
+  title: Operations, Security Pillar
+  checked: '2026-12-13'
+  expect:
+  - Minimize and limit the scope of the security event
+  - Restore systems to known safe state
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 지역 결제 서비스에서 EC2 애플리케이션 호스트가 알려진 악성 주소와 통신하고 있다는 심각도 높은 GuardDuty 탐지 결과가 발생합니다. 이 인스턴스는 고객 요청을 처리하므로 중지하면 거래가 중단될 수 있지만, 네트워크 액세스를 그대로 두면 추가 피해가 발생할 위험이 있습니다. 사고 대응 책임자는 호스트를 격리하고, 조사 선택지를 보존하며, 신뢰할 수 있는 복구 경로를 선택해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -56,31 +81,35 @@ GuardDuty 심각도는 대응 우선순위를 정하는 데 도움이 되지만,
 유용한 사례 기록에는 작업, 작업자, 타임스탬프, 대상 리소스, 사유 및 결과가 포함됩니다. 예를 들면 다음과 같습니다.
 
 ```text
-14:08Z finding recorded: GuardDuty finding ID and instance ID
-14:16Z node drained by service owner, pool capacity confirmed
-14:21Z isolation security group attached, ordinary groups removed
-14:25Z new external connection test denied
-14:31Z forensic snapshot request approved under incident procedure
+14:08Z 탐지 결과 기록: GuardDuty finding ID 및 인스턴스 ID
+14:16Z 서비스 담당자가 노드를 풀에서 제외하고 풀 용량 확인
+14:21Z 격리 보안 그룹 연결, 일반 그룹 제거
+14:25Z 새 외부 연결 테스트 거부
+14:31Z 사고 절차에 따라 포렌식 스냅샷 요청 승인
 ```
 
 타임라인에는 사실을 기록합니다. 가설은 가설이라고 표시합니다. 보안 그룹 변경에 실패하면 더 넓은 리소스 집합을 대상으로 명령을 반복하는 대신 중지하고 대상 인스턴스와 리전을 확인합니다. 잘못된 격리 조치는 두 번째 서비스 중단을 일으키고 증거를 혼란스럽게 만들 수 있습니다.
 
-## 흔히 발생하는 실수
+:::predict GuardDuty 탐지 결과에 고객과 통신하는 호스트 하나가 표시되며, 인스턴스에는 조사에 필요한 증거가 있을 수 있습니다. 통신을 멈추기 위해 대응 담당자가 인스턴스를 종료해야 합니까?
+먼저 승인된 격리 통제를 사용해 호스트의 네트워크 접근을 제한하고, 인스턴스 신원, 현재 통제, 탐지 결과, 시각을 기록해야 합니다. 팀이 어떤 증거가 필요한지 결정하기 전에 종료하면 실행 중인 리소스가 사라집니다. 사고 책임자는 서비스 영향을 조정하고 승인된 절차에 따라 데이터를 보존해야 합니다. 이후 조사 담당자가 활동을 평가하고 깨끗한 대체 인스턴스가 더 안전한지 결정할 수 있습니다. 리소스 설정과 관련 원격 측정 자료로 격리 여부를 확인하고, 대체 배포를 의심 호스트와 분리합니다.
+:::
 
+:::warning 흔히 발생하는 실수
 - **증거 필요성을 평가하기 전에 호스트를 종료함.** 승인된 절차에 따라 데이터를 보존한 다음 교체가 더 안전한지 결정합니다.
 - **허용 범위가 넓은 다른 보안 그룹을 계속 연결해 둠.** 격리 그룹을 적용한 뒤 연결된 그룹 전체 목록을 확인합니다.
 - **보안 그룹이 모든 활성 흐름을 종료한다고 가정함.** 기존 추적 연결은 남아 있을 수 있습니다. 필요하면 문서에 설명된 네트워크 ACL 옵션을 고려합니다.
 - **맬웨어 검사 통과를 깨끗한 상태의 증거로 취급함.** 호스트 증거, 이미지 이력, 자격 증명 및 관련 리소스를 서로 연관 지어 확인합니다.
 - **기본 상태 확인 후 원래 호스트를 복구함.** 지속성 또는 근본 원인이 불확실하면 재구축합니다.
 - **워크로드 종속성을 잊음.** 격리를 진행하면서 용량을 다른 곳으로 분산하고 서비스 영향을 조율합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 탐지 결과의 맥락과 관련 텔레메트리를 사용해 활동이 예상된 것인지 평가합니다.
 - 새 트래픽을 제한하면서 기존 연결을 고려하는 네트워크 격리 방법을 선택합니다.
 - 파괴적인 복구 조치 전에 증거를 보존하고 대응 작업을 기록합니다.
 - 무단 활동을 확실히 식별하고 중단할 수 없으면 인스턴스를 교체합니다.
 - 복구 완료를 선언하기 전에 교체 인스턴스와 서비스를 검증합니다.
+:::
 
 ## 요약
 

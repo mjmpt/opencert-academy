@@ -1,14 +1,44 @@
 ---
-exam: aws-security-specialty
-lang: ja
 id: awsscs-l-030
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.1
+lang: ja
 title: AWSリソース間のプライベートパスと暗号化
 summary: ネットワークのプライバシーとTLS暗号化を区別し、サービス間のパスで暗号化を検証します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain5.html
+  title: 'Content Domain 5: Data Protection'
+  checked: '2026-12-13'
+  expect:
+  - Design and implement controls for data in transit
+  - AWS PrivateLink
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html
+  title: Logging IP traffic using VPC Flow Logs
+  checked: '2026-12-13'
+  expect:
+  - capture information about the IP traffic
+  - does not affect network throughput or latency
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.html
+  title: Protecting data in transit with encryption (Amazon S3)
+  checked: '2026-12-13'
+  expect:
+  - TLS protects against eavesdropping, data tampering, and man-in-the-middle attacks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある金融サービス企業が、アプリケーションVPCからマネージドサービスへトランザクションファイルを移動し、別のデータVPCで分析を実行します。ネットワークレビューでは、サービスエンドポイントにプライベートに到達できることが確認されましたが、アプリケーションチームはプライベートルーティングだけでペイロードが暗号化されると思い込んでいます。セキュリティアーキテクトは、プライベート接続で実現できること、TLSが引き続き必要な箇所、そして通信を中断せずにトラフィックを検証する方法を定義する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -55,20 +85,24 @@ VPC Flow Logsは、ネットワークインターフェイスとの間で送受�
 
 インシデント対応への引き継ぎでは、エンドポイントID、ネットワークインターフェイスID、時間範囲、送信元のID、サービスのリクエストID、関連する設定リビジョンを保存してください。これにより、次の担当者はルーティングの問題、認可による拒否、TLSハンドシェイクの失敗を区別できます。想定外のパブリックルートが証拠から分かった場合は、パスを修正し、クライアントから検証してください。ルートが想定どおりでも接続が平文なら、プロトコルを変更するか、サービス境界で暗号化を強制します。実際に確認された不足を解消する最小限の制御を適用し、許可されるテストと拒否されるテストを再度行ってください。
 
-## よくある落とし穴
+:::predict 証拠の確認: Flow Logsには、アプリケーションが想定したプライベートエンドポイント経由でマネージドサービスに到達した記録がありますが、その接続の暗号化に関する証拠はありません。次に何を確認すべきですか。
+フローレコードはネットワーク経路の証拠としてのみ扱います。アプリケーション接続でTLSが使われているかを確認するため、クライアントのプロトコル、サービスのドキュメント、またはTLSを識別できる接続メタデータを調べます。プライベートエンドポイントだけでは、ペイロードの暗号化も、ほかの接続の保護も証明できないため、各通信区間を個別に記録します。
+:::
 
+:::warning よくある落とし穴
 - **プライベートエンドポイントを暗号化と呼ぶ。** パスの制御として扱い、プロトコルの暗号化を別途検証してください。
 - **フロントエンドのTLSリスナーがすべての内部ホップを保護すると考える。** 各接続を個別に追跡して評価してください。
 - **Flow LogsをTLSの証明として使う。** Flow Logsが記録するのはIPトラフィックであり、ネゴシエートされた暗号化の詳細ではありません。
 - **エンドポイントの認可を無視する。** ネットワーク到達性とIDポリシーおよびリソースポリシーのレビューを組み合わせてください。
 - **ライフサイクルを計画せずにサービス暗号化を有効にする。** サービス固有の要件を確認し、段階的な変更をテストしてください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - プライベート接続と転送中の暗号学的な保護を区別する。
 - サービスのサポート状況とネットワーク公開の要件に基づいて、エンドポイントパターンを選択する。
 - サービス固有のリソース間暗号化設定を特定する。
 - Flow LogsとTLS対応ログを、それぞれが答えられる質問に対応付ける。
+:::
 
 ## まとめ
 

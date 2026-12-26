@@ -1,14 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: ja
 id: awsscs-l-039
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-governance-6.3
+lang: ja
 title: AWS Config によるリソースのコンプライアンス評価
 summary: AWS Config ルールとコンフォーマンスパックを使用して、セキュリティ要件に照らしてリソース構成を評価します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain6.html
+  title: SCS-C03 Domain 6, Security Foundations and Governance
+  checked: '2026-12-13'
+  expect:
+  - Implement a secure and consistent deployment strategy for cloud resources
+  - Implement a secure and consistent deployment strategy for cloud resources
+- url: https://docs.aws.amazon.com/config/latest/developerguide/evaluate-config.html
+  title: Evaluating resources with AWS Config rules
+  checked: '2026-12-13'
+  expect:
+  - Use AWS Config to evaluate the configuration settings of your AWS resources.
+  - Use AWS Config to evaluate the configuration settings of your AWS resources.
+- url: https://docs.aws.amazon.com/config/latest/developerguide/conformance-packs.html
+  title: Conformance packs
+  checked: '2026-12-13'
+  expect:
+  - conformance pack
+  - AWS Config rules and remediation actions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の医療サービス企業は、複数の S3 バケットでパブリックアクセスが許可されているという監査指摘を受けました。セキュリティチームは、影響を受けるリソースを特定し、現在の違反と証拠の不足を区別して、コントロールに合格した時期を示すための再現可能な方法を必要としています。四半期に一度だけエクスポートしたスプレッドシートでは、エクスポート後にバケットが変更されたかどうかを確認できません。
+:::
 
 ## 知っておくべきこと
 
@@ -61,21 +92,71 @@ Config ルールはリソース構成を評価します。アプリケーショ�
 | コンフォーマンスパック | 複数のコントロールを一貫してデプロイする必要がある | 対象に含まれるアカウント、リージョン、ルールのバージョン、パラメータは何か？ |
 | 手動レビュー | ルールでは利用できないコンテキストに証拠が依存する | 誰がレビューを実施し、どの成果物が裏付けとなるか？ |
 
-## よくある落とし穴
+:::predict S3 パブリックアクセスルールでは、二つのバケットが NON_COMPLIANT、三つ目が INSUFFICIENT_DATA と報告されています。監査報告には何と記載すべきですか？
+評価済みの違反が二件、未解決の証拠不足が一件と報告します。記録と評価によって利用可能な証拠が得られるまでは、三つ目のバケットを準拠として数えません。
+:::
 
+```oca-lab
+{
+  "id": "awsscs-039-config-evidence-branch",
+  "type": "branch",
+  "title": "準拠状況の証拠を解決する",
+  "start": "status",
+  "nodes": {
+    "status": {
+      "prompt": "パブリックアクセスルールにより、非準拠のバケットが二つ、データ不足のバケットが一つ見つかりました。分析担当者は結果をどのように分類すべきですか？",
+      "choices": [
+        {
+          "label": "所有者から回答があるまで、三つすべてを準拠として数えます。",
+          "verdict": "avoid",
+          "outcome": "報告から違反と証拠不足の両方が隠れてしまいます。",
+          "explain": "評価がない状態では合格と判断できません。"
+        },
+        {
+          "label": "違反二件と証拠不足一件を分けて記録します。",
+          "verdict": "best",
+          "outcome": "報告では、評価済みの状態と不明な状態を区別できます。",
+          "explain": "データ不足は、設定が準拠していることを証明しません。",
+          "next": "followup"
+        }
+      ]
+    },
+    "followup": {
+      "prompt": "不明だったバケットのレコーダー設定が修正されました。証拠不足を解消するには何が必要ですか？",
+      "choices": [
+        {
+          "label": "評価を待ち、その状態とタイムスタンプを記録します。",
+          "verdict": "best",
+          "outcome": "報告には具体的な評価結果を使用します。",
+          "explain": "レコーダーが利用可能になった後のルール評価が、証拠として必要です。"
+        },
+        {
+          "label": "前四半期のスプレッドシートの状態を再利用します。",
+          "verdict": "avoid",
+          "outcome": "現在のリソース状態は未検証のままです。",
+          "explain": "古いエクスポートでは最新の設定を証明できません。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **`INSUFFICIENT_DATA` を準拠として扱う。** 記録または評価の証拠不足を解消し、結果が得られるまではギャップとして報告します。
 - **ルールがすべてのアカウントとリージョンを対象とすると想定する。** コントロールの一覧と照らして、デプロイ範囲と記録範囲を確認します。
 - **ルール名を動作の証明として使う。** ロジック、パラメータ、リソースタイプ、トリガーを確認します。
 - **初回検出時に本番リソースを自動変更する。** 自動修復を有効にする前に、アクションをテストし、ワークロードへの影響を評価します。
 - **ベースラインが変わった後にコンプライアンス率を比較する。** レポートの対象集団を比較可能にするため、適用範囲とルールのバージョンを記録します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 記録されたリソース構成をルールに照らして評価する要件では、AWS Config を選びます。
 - ルールの結果を、全体的なセキュリティ評価やアプリケーションの動作の証明と区別します。
 - 準拠、非準拠、該当なし、データ不足の各結果の意味を理解します。
 - コンフォーマンスパックを使って、関連する Config ルールを一貫してまとめてデプロイします。
 - 評価と修復を分け、適用範囲、リージョン、証拠が得られるまでの遅延を考慮します。
+:::
 
 ## まとめ
 

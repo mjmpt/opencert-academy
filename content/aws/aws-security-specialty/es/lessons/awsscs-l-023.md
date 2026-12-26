@@ -1,15 +1,53 @@
 ---
-exam: aws-security-specialty
-lang: es
 id: awsscs-l-023
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.3
+lang: es
 title: Solucionar problemas de filtrado de red y evidencias de tráfico
-summary: Diagnostique flujos bloqueados e inesperados separando las rutas, los grupos de seguridad, la evaluación de las ACL
-  de red y las evidencias de los registros de flujo.
+summary: Diagnostique flujos bloqueados e inesperados separando las rutas, los grupos de seguridad, la evaluación de las ACL de red y las evidencias
+  de los registros de flujo.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain3.html
+  title: SCS-C03 Infrastructure Security task 3.3
+  checked: '2026-12-13'
+  expect:
+  - Design and troubleshoot network security controls
+  - Design and troubleshoot appropriate network controls
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html
+  title: Control traffic using security groups
+  checked: '2026-12-13'
+  expect:
+  - Security groups are stateful
+  - A security group controls the traffic
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html
+  title: Control subnet traffic with network ACLs
+  checked: '2026-12-13'
+  expect:
+  - We evaluate the rules in order
+  - starting with the lowest numbered rule
+  - NACLs are stateless
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html
+  title: Logging IP traffic using VPC Flow Logs
+  checked: '2026-12-13'
+  expect:
+  - capture information about the IP traffic going to and from network interfaces
+  - Diagnosing overly restrictive security group rules
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de logística implementa un nuevo servicio de pago detrás de un balanceador de carga interno. Las comprobaciones de estado se completan correctamente, pero las solicitudes de la aplicación desde una subred de trabajadores agotan el tiempo de espera después de un cambio de seguridad. El ingeniero de guardia debe identificar qué capa de red bloquea el flujo sin ampliar el acceso para todas las cargas de trabajo.
+:::
 
 ## Lo que necesita saber
 
@@ -57,22 +95,26 @@ El equipo evita sustituir la denegación por una regla permisiva de alcance ampl
 
 Se pueden consultar los registros de flujo por interfaz, dirección, protocolo, puerto y hora. Mantenga sincronizados los relojes y las zonas horarias del registro de la aplicación, el registro del balanceador de carga y el registro de red. Un registro de rechazo puede indicar una decisión de filtrado, pero no necesariamente identifica la línea de política exacta responsable. Use la interfaz y la dirección para localizar el grupo o la ACL de subred pertinentes y, a continuación, inspeccione la configuración activa. El tráfico aceptado significa que la capa de red observada lo permitió. No confirma que la negociación TLS, la autenticación o la solicitud de la aplicación se hayan completado correctamente.
 
-## Errores frecuentes
+:::predict Verificación de evidencia: Un intento de conexión no aparece en el registro de la aplicación y se conoce la dirección de origen informada. ¿Qué evidencia debe comparar la persona que responde al incidente antes de cambiar una regla?
+Compruebe la ruta y la ACL de red de la subred en ambas direcciones; luego inspeccione las reglas con estado del grupo de seguridad y los Flow Logs pertinentes para ese intervalo. La ausencia de un evento en la aplicación no permite identificar qué capa de red bloqueó la conexión. Cambie solo la capa cuya evidencia muestre la discrepancia.
+:::
 
+:::warning Errores frecuentes
 - Abrir todos los protocolos desde una VPC completa para diagnosticar un único tiempo de espera. Identifique la tupla exacta de cinco elementos y añada solo el flujo justificado.
 - Revisar un grupo de seguridad que no está asociado. Verifique los grupos de la interfaz de red real o del balanceador de carga.
 - Suponer que una regla entrante de ACL permite la respuesta. Las ACL evalúan cada dirección de forma independiente.
 - Colocar una denegación específica de ACL después de una regla permisiva de alcance amplio. La primera regla coincidente prevalece.
 - Tratar la ausencia de datos en los registros de flujo como prueba de que no se envió ningún paquete. Compruebe el alcance, el periodo, la entrega y los campos de consulta.
 - Detenerse al confirmar la aceptación en la red. Confirme que el listener y el proceso de la aplicación gestionen la solicitud.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Distinga el comportamiento con estado de los grupos de seguridad de la evaluación sin estado de las ACL.
 - Aplique el orden de las reglas de ACL para decidir qué entrada coincide.
 - Resuelva problemas mediante evidencias de rutas, interfaces, asociaciones de subred y registros de flujo.
 - Reconozca por qué puede fallar el tráfico de respuesta aunque se permita la solicitud inicial.
 - Use los registros para precisar un fallo sin confundirlos con una captura de paquetes o una validación de la aplicación.
+:::
 
 ## Resumen
 

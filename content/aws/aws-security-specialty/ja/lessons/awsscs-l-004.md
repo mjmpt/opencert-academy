@@ -1,14 +1,44 @@
 ---
-exam: aws-security-specialty
-lang: ja
 id: awsscs-l-004
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.2
+lang: ja
 title: CloudTrail で組織のアクティビティを一元化する
 summary: 調査担当者がアカウントとリージョンを一貫してカバーできるように、組織トレイルと保護された S3 の保存先を設計します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain1.html
+  title: 'Content Domain 1: Detection (AWS)'
+  checked: '2026-12-13'
+  expect:
+  - Design and implement logging solutions
+  - Configure logging for AWS services and applications
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/creating-trail-organization.html
+  title: Creating a trail for an organization (AWS CloudTrail)
+  checked: '2026-12-13'
+  expect:
+  - organization trail
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/create-s3-bucket-policy-for-cloudtrail.html
+  title: Amazon S3 bucket policy for CloudTrail (AWS CloudTrail)
+  checked: '2026-12-13'
+  expect:
+  - add an aws:SourceArn condition key
+  - CloudTrail must have the required permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の医療ソフトウェアプロバイダーは、AWS Organizations に管理アカウントと 14 個のワークロードアカウントを持っています。監査中、調査担当者は、各チームが異なる方法でトレイルを設定していたため、2 つのアカウントで API 履歴が保持されていないことを発見しました。セキュリティ責任者は、セキュリティチームが所有するアカウントで一貫したアクティビティ記録を必要としており、配信失敗を特定して証拠を保全する方法も求めています。
+:::
 
 ## 知っておくべきこと
 
@@ -60,22 +90,71 @@ S3 の保存先について、レビュアーは CloudTrail サービスプリ�
 
 分析では、プロバイダーは選択したイベントを CloudWatch Logs に送り、短期的な運用検索に使うとともに、長期調査用に S3 アーカイブを保持します。アナリストは対象を絞ったクエリに CloudWatch Logs Insights を使用し、必要に応じてアーカイブ記録の検索に Athena を使用します。クエリ結果はイベントカバー範囲の信頼できる情報源ではありません。不審なアクティビティがなかったと結論づける前に、調査担当者はトレイルの期間、アカウントとリージョンの範囲、イベントカテゴリ、配信ステータスを確認します。「一致するイベントなし」という結果に意味があるのは、その期間中に必要なソースがログを記録し、配信していた場合に限られます。
 
-## よくある落とし穴
+:::predict 14のワークロードアカウントのうち二つで API 履歴が保持されていません。各チームは異なる方法でトレイルを有効にしたと言っています。セキュリティ責任者は組織全体の証拠設計に何を採用すべきですか？
+メンバーアカウントとリージョン全体で必要な管理イベントを記録し、セキュリティチームが管理する保存先へ配信する組織トレイルを使います。配信状態とオブジェクトの到着を中央で確認し、各チームのローカルトレイル設定に頼らず、監視対象の障害経路を設けたうえで承認済みポリシーに従って証拠を保持します。
+:::
+```oca-lab
+{
+  "id": "awsscs-004-org-trail-gap",
+  "type": "branch",
+  "title": "拡大する組織の監査トレイルを設計する",
+  "start": "coverage",
+  "nodes": {
+    "coverage": {
+      "prompt": "各ワークロードチームが個別にトレイルを管理しています。監査では、現在と将来のメンバーアカウントについて、有効なリージョン全体で一貫した管理イベント記録が必要です。責任者はどの設計を提案すべきですか？",
+      "choices": [
+        {
+          "label": "個別のトレイルを維持し、年に一度、各チームにスクリーンショットを求める。",
+          "verdict": "avoid",
+          "outcome": "新しいアカウントが必要な記録なしで何か月も稼働する可能性があります。",
+          "explain": "年次の設定レビューでは、保持済みイベント履歴の欠落を埋められません。"
+        },
+        {
+          "label": "セキュリティチームが管理する保存先を持つ、複数リージョン対応の組織トレイルを使う。",
+          "verdict": "best",
+          "outcome": "セキュリティチームが必要な網羅性を中央で管理できます。",
+          "explain": "組織トレイルを使えば、各ワークロードチームに同じ設定を作り直させずにメンバーアカウントを網羅できます。",
+          "next": "delivery"
+        }
+      ]
+    },
+    "delivery": {
+      "prompt": "トレイルはバケットポリシーの変更を記録しています。監査では機密性の高い S3 バケット一つのオブジェクト読み取りの証拠も必要です。責任者は何を追加すべきですか？",
+      "choices": [
+        {
+          "label": "対象バケットと読み取り操作に対する S3 オブジェクトデータイベントを選択し、承認されたテスト読み取りで配信を確認します。",
+          "verdict": "best",
+          "outcome": "レビュー担当者は管理アクティビティと合わせてオブジェクト読み取りを確認できます。",
+          "explain": "バケットポリシーの変更とオブジェクト読み取りは別のイベント分類です。対象を絞ったセレクターで、要求された範囲に収集を限定できます。"
+        },
+        {
+          "label": "管理イベントだけを保持し、保持期間を延ばす。",
+          "verdict": "avoid",
+          "outcome": "ポリシー履歴をより長期間保存できますが、オブジェクト読み取りは依然として記録されません。",
+          "explain": "保持期間を変えると、選択済みイベントを保存する長さが変わります。選択されていない種類のイベントは追加されません。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning よくある落とし穴
 - **トレイルが自動的に組織全体を対象にすると想定する。** 組織トレイルかどうか、対象のリージョンが含まれているかを確認します。
 - **管理イベントをオブジェクトアクセス履歴として扱う。** オブジェクトレベルの操作が重要なリソースでは、データイベントを選択します。
 - **設定後に配信ステータスを確認しない。** トレイルリソースが存在していても、保存先が書き込みを拒否する場合があります。
 - **バケットアクセスを広げて配信を修正する。** 該当するプリンシパル、リソースパス、暗号化権限、ソース ARN 条件を修正します。
 - **整合性検証を有効にしただけで、ファイルが検査済みだと考える。** 検証をスケジュールまたは実行し、その出力を保持します。
 - **結果がないクエリを、アクティビティがなかった証拠として使う。** 対象期間のイベントソースのカバー範囲と配信成功を確認します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 管理イベントとリソースのデータイベントを区別し、必要なカバー範囲を選択する。
 - アカウントを一元的にカバーする必要がある場合は、組織およびマルチリージョンの収集を選択する。
 - 保存先バケットポリシーと暗号化権限が配信の依存要件であることを特定する。
 - CloudTrail の整合性検証には別途検証アクションが必要な理由を説明する。
 - 長期的な S3 ストレージと適切な検索または分析手段を組み合わせる。
+:::
 
 ## まとめ
 

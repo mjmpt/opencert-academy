@@ -1,14 +1,40 @@
 ---
-exam: aws-security-specialty
-lang: ko
 id: awsscs-l-009
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.3
+lang: ko
 title: CloudWatch 경보의 누락과 잘못된 확신 진단
 summary: 지표 또는 로그 입력부터 경보 상태와 작업 구성까지 알림을 추적합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain1.html
+  title: 'Content Domain 1: Detection (AWS Certified Security Specialty)'
+  checked: '2026-12-13'
+  expect:
+  - Analyze the functionality, permissions, and configuration of resources
+  - Create metrics, alerts, and dashboards
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html
+  title: Using Amazon CloudWatch alarms
+  checked: '2026-12-13'
+  expect:
+  - A metric alarm watches a single CloudWatch metric
+  - A log alarm monitors the results of a CloudWatch Logs Insights query
+  - CloudWatch doesn’t test or validate the actions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 보안 운영 센터는 애플리케이션의 인증 실패가 급증해도 알림을 받지 못합니다. CloudWatch 대시보드에는 그래프가 표시되지만, 대응 담당자는 경보가 의도한 데이터를 평가했는지, ALARM 상태가 되었는지, 작업을 호출하지 못했는지 알 수 없습니다. 서비스 소유자는 탐지와 알림의 차이를 유지하는 진단 절차가 필요합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -33,10 +59,10 @@ Auto Scaling 작업에 대해 문서화된 예외가 있지만, 경보 작업은
 인증 실패 알림을 조사할 때는 알려진 시간 범위와 무해한 테스트 이벤트로 시작합니다. 소스 로그가 의도한 로그 그룹에 도착했는지 확인합니다. Logs Insights 쿼리를 직접 실행하고 경보가 평가해야 하는 개수가 반환되는지 확인합니다. 그런 다음 경보의 상태 기록과 구성된 작업 대상을 점검합니다.
 
 ```text
-Input: application authentication events
-Query: count matching failures by evaluation window
-Alarm: threshold comparison over configured periods
-Action: SNS topic or approved incident workflow
+입력: 애플리케이션 인증 이벤트
+쿼리: 평가 구간별 일치 실패 수 집계
+경보: 구성된 기간 동안 임계값 비교
+조치: SNS 주제 또는 승인된 사고 워크플로
 ```
 
 지표 경보의 경우 네임스페이스, 지표 이름, 차원, 통계, 임계값 및 평가 기간을 점검합니다. 로그 경보의 경우 쿼리, 일정, 선택한 그룹 및 집계 출력을 점검합니다. 복합 경보의 경우 규칙 표현식과 참조된 각 경보를 추적합니다. 세 계층을 한꺼번에 조정하지 마세요. 확인된 결함 하나를 수정한 다음 테스트를 다시 실행하고 경보 상태가 바뀌는지, 작업 대상이 알림을 받는지 기록합니다.
@@ -55,22 +81,75 @@ Action: SNS topic or approved incident workflow
 | 복합 규칙 | 하위 경보 상태 및 규칙 표현식 | 종속 요소 하나가 필요한 상태에 도달하지 않음 |
 | 작업 | 구성된 대상 및 전달 증거 | 유효하지 않거나 권한이 없는 SNS 또는 인시던트 대상 |
 
-## 흔한 함정
+### 진단 검토: 탐지와 대응의 경계를 분명히 유지하기
 
+대시보드에 표시된 정확한 metric, namespace, dimensions, 시간 범위부터 확인합니다. 알람이 비슷한 그래프가 아니라 동일한 시계열을 평가하는지 확인하고, 증가가 발생한 시점 전후의 상태 이력을 살펴봅니다. ALARM 전환이 없었다면 알림 대상을 변경하기 전에 임계값, 평가 기간, 통계, 누락 데이터 설정을 조사합니다. 알람이 ALARM 상태로 전환되었다면 작업 설정과 이력을 확인하고, SNS topic ARN과 게시 권한을 검증한 다음 구독자에게 전달되었는지 확인합니다. 알림 전달이 확인되어도 담당자가 이를 보거나 확인 응답을 했다는 증거는 아니므로, 대응 훈련에 당직자의 수신 확인 시험을 포함합니다. 지표 게시가 늦어 평가 시점이 달라질 수 있으니 이벤트와 알람의 타임스탬프를 맞춥니다. 범위가 정해진 시험 신호와 지정된 담당자를 사용해 운영 환경에 범위가 정해지지 않은 알람을 만들지 않고 전체 경로를 검증합니다. 경로가 중단된 지점을 기록한 뒤 필요한 부분만 수정하고 동일한 증거 확인을 반복합니다.
+
+:::predict 인증 실패가 급증했고 대시보드에 그래프도 있지만 담당자가 알림을 받지 못했습니다. 탐지와 알림 중 어느 쪽이 실패했는지 어떤 순서로 입증할까요?
+먼저 알람의 metric과 dimensions, 임계값, 평가 기간, 상태 이력, 누락 데이터 처리를 확인합니다. ALARM 상태로 전환되었다면 설정된 작업, topic ARN, 게시 권한, 전달 기록을 제한된 시험으로 검증합니다. 그래프만으로는 평가나 알림을 입증할 수 없습니다.
+:::
+```oca-lab
+{
+  "id": "awsscs-009-alarm-to-notification",
+  "type": "branch",
+  "title": "인증 알림 경로가 중단된 지점 찾기",
+  "start": "evaluate",
+  "nodes": {
+    "evaluate": {
+      "prompt": "인증 실패가 급증하고 대시보드에 지표 그래프가 표시되지만 담당자에게는 아무 알림도 오지 않습니다. 첫 번째 진단 분기는 무엇인가요?",
+      "choices": [
+        {
+          "label": "알림이 오지 않았다면 반드시 알림 전달 실패이므로 SNS topic을 즉시 교체합니다.",
+          "verdict": "avoid",
+          "outcome": "metric 또는 평가 설정의 불일치를 조사하지 않은 채 넘어가며, 알림 대상은 원인이 아닐 수도 있습니다.",
+          "explain": "먼저 알람이 ALARM 상태로 전환되었는지 확인합니다. 전환되지 않았다면 작업 경로를 살펴보기 전에 평가 대상 시계열과 설정을 조사합니다."
+        },
+        {
+          "label": "알람의 정확한 metric dimensions와 상태 이력을 확인해 ALARM 상태로 전환되었는지 판단합니다.",
+          "verdict": "best",
+          "outcome": "탐지가 의도한 시계열을 평가하고 상태를 변경했는지에 따라 다음 확인 항목을 정합니다.",
+          "explain": "그래프는 알람 평가를 입증하지 않습니다. metric, dimensions, 임계값, 상태 이력으로 탐지가 이루어졌는지 확인합니다.",
+          "next": "notify"
+        }
+      ]
+    },
+    "notify": {
+      "prompt": "알람 이력에서 ALARM 전환이 확인되지만 담당자는 메시지를 받지 못했습니다. 담당자는 무엇을 확인해야 하나요?",
+      "choices": [
+        {
+          "label": "알람 임계값을 더 낮추고 인증이 다시 급증할 때까지 기다립니다.",
+          "verdict": "avoid",
+          "outcome": "탐지 임계값을 변경해도 알림 작업 실패에 관한 증거는 추가되지 않습니다.",
+          "explain": "알람은 이미 ALARM 상태로 전환되었습니다. 설정된 작업과 전달 기록을 확인한 다음 담당자가 있는 상태에서 시험합니다."
+        },
+        {
+          "label": "설정된 topic ARN, 게시 권한, 작업 이력, 구독자 전달 여부를 제한된 시험으로 확인합니다.",
+          "verdict": "best",
+          "outcome": "담당자는 작업, topic 권한, 최종 전달 중 어느 단계에서 실패했는지 특정할 수 있습니다.",
+          "explain": "탐지를 확인한 다음 알림 경로를 추적하고 수신 여부를 검증합니다. 그래프나 알람 상태만으로 전달이 입증되지는 않습니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 함정
 - **대시보드 그래프를 경보 테스트로 간주하기.** 경보 입력과 상태 기록을 별도로 확인합니다.
 - **쿼리를 검증하기 전에 임계값 낮추기.** 이벤트가 수집되었고 쿼리가 의도한 개수를 반환하는지 확인합니다.
 - **`INSUFFICIENT_DATA`를 공격 신호로 해석하기.** 모니터링 대상 리소스가 해당 상태에서 데이터를 내보내는지 확인하고 누락 데이터 처리 방식을 검토합니다.
 - **CloudWatch가 SNS 작업을 검증했다고 가정하기.** 대상이 존재하며 작업을 받을 수 있는지 확인합니다.
 - **복합 경보의 하위 경보를 무시하기.** 복합 규칙의 모든 조건을 추적합니다.
 - **수동 상태 변경을 종단 간 증거로 사용하기.** 이는 일시적인 상태를 테스트할 뿐, 생산자 또는 쿼리 경로를 테스트하지 않습니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 지표, 로그 및 복합 경보 입력을 구분합니다.
 - 생산자 데이터부터 경보 평가와 작업 전달까지 실패를 추적합니다.
 - 누락 데이터와 리소스 동작을 고려해 `INSUFFICIENT_DATA`를 해석합니다.
 - 차원, 쿼리 결과, 상태 기록 및 구성된 작업 대상을 검증합니다.
 - 복합 경보는 노이즈를 줄일 수 있지만 하위 경보의 정확성에 달려 있음을 파악합니다.
+:::
 
 ## 요약
 

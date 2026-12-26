@@ -1,14 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: ja
 id: awsscs-l-020
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.2
+lang: ja
 title: コンピューティングの脆弱性を検出し、パッチコンプライアンスを管理する
 summary: イメージと実行時の検出結果を、管理されたパッチ適用と有効なコンプライアンス証跡に結び付けます。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain3.html
+  title: 'Content Domain 3: Infrastructure Security'
+  checked: '2026-12-13'
+  expect:
+  - Scan compute resources for known vulnerabilities
+  - Deploy patches across compute resources to maintain secure and compliant environments
+- url: https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.html
+  title: Scan images for software vulnerabilities in Amazon ECR
+  checked: '2026-12-13'
+  expect:
+  - Amazon ECR integrates with Amazon Inspector to provide automated, continuous scanning of your repositories
+  - 'Basic scanning provides the following:'
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html
+  title: AWS Systems Manager Patch Manager
+  checked: '2026-12-13'
+  expect:
+  - automates the process of patching managed nodes
+  - patch compliance data represents a point-in-time snapshot
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるメディア企業が、複数のサービスで使用されているイメージ内のライブラリに重大な欠陥があることを発見しました。同じアカウントには、オペレーティングシステムの更新が不足している古い EC2 インスタンスもあります。対応チームは、影響を受ける範囲を特定し、安全にパッチを適用して、リスクが残っているシステムを示す必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -61,21 +92,25 @@ EC2 フリートについては、まず Systems Manager の管理対象ノー�
 
 検出結果が見つからない場合は、サービスが有効か、サポート対象リソースが網羅されているか、リポジトリのスキャン設定が適切か、成果物がアーカイブされていないかを確認します。パッチの状態については、ノードが管理対象か、操作が正常に完了したか、コンプライアンススナップショットがいつ取得されたかを確認します。結果がない場合、脆弱性がないのではなく、対象範囲が不足している可能性があります。
 
-## よくある落とし穴
+:::predict 現在の本番イメージダイジェストに重大なライブラリ検出結果があり、複数の EC2 ノードには古い処理によるパッチ準拠情報が表示されています。修正済みと報告する前に必要な証拠は何ですか？
+検出結果をデプロイ済みのダイジェストと影響を受けるサービスに対応付け、承認済みイメージを再ビルドしてテストしたうえで、新しいダイジェストがデプロイされ、スキャン結果も更新されたことを確認します。EC2 については、マネージドノードの対象範囲と各準拠スナップショットのタイムスタンプを確認し、承認済みベースラインに対して最新のスキャンを実行して、カナリア方式と管理されたメンテナンス手順でパッチをデプロイします。実際のパッケージバージョンと変更後のサービス健全性を検証します。ノードが欠落、到達不能、または古い準拠データのみで示されている間は、フリート全体に問題がないと報告してはいけません。
+:::
 
+:::warning よくある落とし穴
 - イメージスキャンの成功を恒久的な承認と見なすと、新たに公表された脆弱性を見落とします。公開後も検出結果を更新する方法を使用してください。
 - パッチコンプライアンスを全体的なセキュリティと同一視すると、アイデンティティ、設定、露出状況を見落とします。これらの対策は別の確認項目として扱ってください。
 - 利用可能な更新をすべてすぐにインストールすると、ワークロードが停止する可能性があります。ベースライン、カナリア、健全性の検証を使用してください。
 - Patch Manager に OS のメジャーアップグレードを期待すると、パッチ適用と移行を混同することになります。アップグレードは別の変更として計画してください。
 - 実際のリソースを確認せずに例外を閉じると、リスクが解消されないまま残ります。修正済みのバージョンを確認するか、リスク判断を記録して保持してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 必要なパッケージ分類とタイミングを網羅するスキャンタイプを選択する。
 - 既知の脆弱性の検出結果と、不審な実行時の動作を区別する。
 - ベースラインを使ってコンプライアンスを定義し、その限界を理解する。
 - 変更要件に基づいて、スキャンのみまたはスキャンとインストールを選択する。
 - フリートに問題がないと結論付ける前に、管理対象範囲と検出結果の鮮度を確認する。
+:::
 
 ## まとめ
 

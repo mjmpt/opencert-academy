@@ -1,14 +1,55 @@
 ---
-exam: aws-security-specialty
-lang: zh-hans
 id: awsscs-l-024
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.3
+lang: zh-hans
 title: 保护混合连接路径并减少不必要的可达性
 summary: 为混合环境选择私有连接和分段控制，然后识别并移除不必要的路径。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain3.html
+  title: SCS-C03 Infrastructure Security task 3.3
+  checked: '2026-12-13'
+  expect:
+  - Design secure connectivity between hybrid and multi-cloud networks
+  - Identify unnecessary network access
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html
+  title: What is Amazon VPC?
+  checked: '2026-12-13'
+  expect:
+  - Use a transit gateway
+  - which acts as a central hub
+  - Connect your VPCs to your on-premises networks using AWS Virtual Private Network
+- url: https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html
+  title: What is AWS Site-to-Site VPN?
+  checked: '2026-12-13'
+  expect:
+  - AWS Site-to-Site VPN
+- url: https://docs.aws.amazon.com/vpc/latest/network-access-analyzer/what-is-network-access-analyzer.html
+  title: What is Network Access Analyzer?
+  checked: '2026-12-13'
+  expect:
+  - identify potential network paths that do not meet your specified requirements
+- url: https://docs.aws.amazon.com/verified-access/latest/ug/what-is-verified-access.html
+  title: What is AWS Verified Access?
+  checked: '2026-12-13'
+  expect:
+  - you can provide secure access to your applications without requiring the use of a virtual private network (VPN)
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家制造商将其工厂网络连接到 AWS，以运行生产遥测应用程序。现在要添加第二个云环境用于分析，而原有 VPN 设计允许多个范围较广的办公网络访问 VPC。安全运营团队需要具备弹性的连接，同时限制哪些用户和工作负载可以访问各个应用程序。
+:::
 
 ## 需要了解的内容
 
@@ -60,22 +101,72 @@ Network Access Analyzer 可根据指定的访问范围，帮助识别到资源�
 
 
 
-## 常见陷阱
+:::predict 证据核查：合作方服务可通过范围宽泛的混合路由访问，但工作负载只需要一个受管服务端点。团队应如何降低暴露面？
+记录所需的源、目标、协议和服务授权，然后在受支持的情况下采用适当的私有端点或 PrivateLink 路径。检查路由和安全边界中是否还存在范围过宽的访问，并使用 Network Access Analyzer 找出违反既定要求的路径。
+:::
 
+```oca-lab
+{
+  "id": "awsscs-024-private-path",
+  "type": "branch",
+  "title": "审查混合服务路径",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "某工作负载需要一个受支持的受管服务，但其混合路由允许广泛的网络访问。设计审查首选怎么做？",
+      "choices": [
+        {
+          "label": "由于应用已能访问该服务，因此保留范围宽泛的混合路由。",
+          "verdict": "avoid",
+          "outcome": "工作负载仍可访问无关目标。",
+          "explain": "请求成功只能证明连接可用，审查还必须考虑路由的范围。"
+        },
+        {
+          "label": "评估受支持的私有端点路径，并将路由和授权范围限制在所需服务。",
+          "verdict": "best",
+          "outcome": "该设计缩小了网络访问范围，同时保留服务授权检查。",
+          "explain": "私有连接可以降低暴露面，但本身不会授予服务访问权限。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Network Access Analyzer 发现一条从合作方子网出发的意外路径。负责人应怎么做？",
+      "choices": [
+        {
+          "label": "确认该路径不属于需求范围，调整对应的路由或边界，然后重新运行分析。",
+          "verdict": "best",
+          "outcome": "审查将修复措施与该路径关联起来，并在之后重新核验需求。",
+          "explain": "发现项表示一条需要评估的潜在路径，重新运行分析可检查修改后的设计。"
+        },
+        {
+          "label": "由于近期流日志中没有匹配流量，因此忽略这条意外路径。",
+          "verdict": "avoid",
+          "outcome": "合作方子网仍然存在一条可能的路由。",
+          "explain": "配置发现项描述的是潜在访问能力。抽样期间没有观察到流量，并不能消除这一问题。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见陷阱
 - 将 VPN 或 Direct Connect 当作授权控制。使用路由和工作负载过滤器限制网络流量。
 - 假设专用链路会自动提供加密。检查所选服务和链路的要求。
 - 通过传输枢纽通告所有路由。将路由可见性限制在已记录的通信需求范围内。
 - 仅使用隧道启动警报作为运行状况测试。验证真实的应用程序流量和预期的返回路径。
 - 未确认负责人就根据分析器调查结果移除路径。应先确认业务需求和替代路径。
 - 混淆用户应用程序访问与工作负载网络。适用时，对用户会话使用感知身份的访问方式，并单独设置工作负载控制。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 根据拓扑和连接要求选择 VPN、Direct Connect 和 Transit Gateway。
 - 认识到 MACsec 是范围有限的链路保护，而不是应用程序策略。
 - 区分网络连接与用户对应用程序的授权。
 - 使用可达性分析识别违反已批准访问设计的路径。
 - 对混合路由进行分段，并验证故障转移和禁止流量。
+:::
 
 ## 总结
 

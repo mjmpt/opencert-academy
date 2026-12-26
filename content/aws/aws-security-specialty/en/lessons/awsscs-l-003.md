@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company sees a CloudWatch dashboard turn gray for a critical API's error-rate alarm during a deployment. The on-call team assumed gray meant healthy and did not notice that the metric had stopped arriving. A second alarm is permanently red because it uses an invalid SNS topic ARN. The monitoring owner must make states interpretable and verify that alarm actions reach a real responder.
+:::
 
 ## What you need to know
 
@@ -95,22 +95,30 @@ To reduce repeated pages, the team creates a composite alarm over a service heal
 
 After deployment, the monitoring owner reviews alarm history, state transitions, and delivery evidence. If an alarm remains in `INSUFFICIENT_DATA`, the investigation checks the resource's metric publication conditions, dimensions, account access, and Region. If it remains in `ALARM` without notification, the team checks the configured action, topic permissions, subscription status, and history. These are separate failure paths and should not be collapsed into a vague statement that CloudWatch is broken.
 
-## Common pitfalls
+### Alarm review: distinguish state from delivery
 
+The gray dashboard does not tell the responder that the API recovered. Inspect the alarm's state reason, evaluation periods, threshold, and treatment of missing data, then confirm the expected metric is still arriving during the deployment. If the metric stopped, the alarm may be in an insufficient-data state rather than a normal state. For the permanently red alarm, validate the configured SNS topic ARN against the intended topic and check that the alarm action can publish to it. A correct alarm state and a delivered notification are separate acceptance checks. Use a controlled test window with the responder present, record the state transition and delivery result, and restore the approved production settings after the test. Keep the notification destination under an owner who can maintain it. This prevents teams from interpreting a color alone as proof that either detection or response is working.
+
+:::predict A critical API alarm turns gray during deployment and another stays red because its SNS topic ARN is invalid; what should the monitoring owner check first?
+Treat gray as insufficient or missing metric data until the alarm configuration and metric stream are checked, not as healthy. Separately validate the exact SNS topic ARN, permissions, and delivery using a controlled alarm action test, then document evaluation state and responder receipt.
+:::
+
+:::warning Common pitfalls
 - **Reading `INSUFFICIENT_DATA` as healthy.** Determine whether the metric should have been emitted and alarm on missing telemetry where appropriate.
 - **Assuming the alarm action was validated.** Confirm the destination exists and perform a safe end-to-end notification test.
 - **Using a metric alarm for an event pattern without a metric.** Consider a log alarm or a service finding workflow when that better matches the signal.
 - **Letting a composite hide its component states.** Keep underlying alarms visible for diagnosis.
 - **Applying one missing-data policy to every metric.** Match behavior to the signal's expected cadence.
 - **Confusing alarm state testing with metric validation.** A forced state tests action delivery, not the metric definition.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select metric, log, or composite alarms based on the signal and intended decision.
 - Interpret `INSUFFICIENT_DATA` in relation to expected metric publication.
 - Verify action destinations and distinguish alarm evaluation from notification delivery.
 - Use composite conditions to reduce noise while retaining diagnostic detail.
 - Account for cross-account and action-type limitations in centralized designs.
+:::
 
 ## Summary
 

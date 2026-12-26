@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health services company receives an audit finding that several S3 buckets permit public access. The security team needs a repeatable way to identify affected resources, distinguish current violations from missing evidence, and show when the control passed. A spreadsheet exported once a quarter cannot establish whether a bucket changed after the export.
+:::
 
 ## What you need to know
 
@@ -93,21 +93,71 @@ A conformance pack can package related controls, such as encrypted storage, appr
 | Conformance pack | Multiple controls need consistent deployment | Which accounts, Regions, rule versions, and parameters are included? |
 | Manual review | Evidence depends on context unavailable to a rule | Who performed the review, and what artifacts support it? |
 
-## Common pitfalls
+:::predict The S3 public-access rule reports NON_COMPLIANT for two buckets and INSUFFICIENT_DATA for a third. What should the audit report say?
+Report two evaluated violations and one unresolved evidence gap; do not count the third bucket as compliant until recording and evaluation produce usable evidence.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-039-config-evidence-branch",
+  "type": "branch",
+  "title": "Resolve compliance evidence",
+  "start": "status",
+  "nodes": {
+    "status": {
+      "prompt": "The public access rule finds two noncompliant buckets and one bucket with insufficient data. How should the analyst classify the results?",
+      "choices": [
+        {
+          "label": "Count all three as compliant until an owner responds.",
+          "verdict": "avoid",
+          "outcome": "The report hides both violations and missing evidence.",
+          "explain": "A lack of evaluation cannot support a pass."
+        },
+        {
+          "label": "Track two violations and one evidence gap separately.",
+          "verdict": "best",
+          "outcome": "The report preserves the evaluated and unknown states.",
+          "explain": "Insufficient data does not establish a compliant configuration.",
+          "next": "followup"
+        }
+      ]
+    },
+    "followup": {
+      "prompt": "The recorder configuration is corrected for the unknown bucket. What closes the evidence gap?",
+      "choices": [
+        {
+          "label": "Wait for evaluation, then record its status and timestamp.",
+          "verdict": "best",
+          "outcome": "The report uses a concrete evaluated result.",
+          "explain": "Evidence requires the rule evaluation after recording is available."
+        },
+        {
+          "label": "Reuse the previous quarter spreadsheet status.",
+          "verdict": "avoid",
+          "outcome": "The current resource state remains unverified.",
+          "explain": "A stale export cannot establish the latest configuration."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating `INSUFFICIENT_DATA` as compliant.** Resolve missing recording or evaluation evidence and report the gap until a result exists.
 - **Assuming a rule covers every account and Region.** Verify deployment and recording scope against the control inventory.
 - **Using a rule name as proof of behavior.** Inspect its logic, parameters, resource types, and trigger.
 - **Automatically changing production resources on first detection.** Test the action and assess workload impact before enabling automatic remediation.
 - **Comparing compliance percentages across changed baselines.** Record scope and rule versions so trend reports use comparable populations.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select AWS Config when a requirement calls for evaluating recorded resource configurations against rules.
 - Distinguish a rule result from an overall security assessment or proof of application behavior.
 - Recognize the meaning of compliant, noncompliant, not applicable, and insufficient data results.
 - Use conformance packs to package and deploy related Config rules consistently.
 - Separate evaluation from remediation, and account for scope, Regions, and evidence delay.
+:::
 
 ## Summary
 

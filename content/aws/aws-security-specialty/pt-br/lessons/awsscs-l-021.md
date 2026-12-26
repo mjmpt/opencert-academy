@@ -1,15 +1,43 @@
 ---
-exam: aws-security-specialty
-lang: pt-br
 id: awsscs-l-021
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.2
+lang: pt-br
 title: Administração segura de workloads e proteções para aplicações
-summary: Remova a administração de entrada rotineira e aplique proteções em camadas a workloads em tempo de execução e de
-  IA generativa.
+summary: Remova a administração de entrada rotineira e aplique proteções em camadas a workloads em tempo de execução e de IA generativa.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain3.html
+  title: 'Content Domain 3: Infrastructure Security'
+  checked: '2026-12-13'
+  expect:
+  - Configure secure administrative access to compute resources
+  - Implement protections and guardrails for generative AI applications
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html
+  title: AWS Systems Manager Session Manager
+  checked: '2026-12-13'
+  expect:
+  - Session Manager provides secure node management without the need to open inbound ports, maintain bastion hosts, or manage SSH keys.
+- url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html
+  title: Security in AWS Lambda
+  checked: '2026-12-13'
+  expect:
+  - security, governance, and compliance for AWS Lambda
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe de análise de dados de saúde tem operadores que se conectam a hosts EC2 por meio de um bastion compartilhado e chaves SSH de longa duração. A mesma equipe está adicionando um assistente de IA generativa que pode recuperar procedimentos operacionais internos. A análise de segurança exige administração auditável e controles contra entradas e saídas inseguras do modelo.
+:::
 
 ## O que você precisa saber
 
@@ -60,22 +88,26 @@ Antes do lançamento, a equipe de segurança testa injeção de prompt direta e 
 
 O tempo limite de um serviço de modelo não deve fazer com que a aplicação ignore a autorização. Uma falha do filtro de conteúdo não deve expor silenciosamente dados sem restrições. Uma falha no registro deve acionar o tratamento definido pela aplicação para operações sensíveis. Defina esses comportamentos explicitamente e exercite-os nos testes. A alternativa mais segura pode ser permitir uma operação de leitura de baixo risco e bloquear alterações de estado, mas essa decisão deve fazer parte do projeto de risco do sistema.
 
-## Armadilhas comuns
+:::predict Verificação de evidências: A equipe de análise pode restringir o Session Manager às instâncias EC2 aprovadas e registrar as sessões, enquanto o assistente recupera apenas os procedimentos operacionais autorizados pelo usuário. O que a revisão de segurança deve verificar antes de remover o bastion?
+Verifique a conectividade dos nós gerenciados, as permissões de sessão e do sistema operacional com privilégio mínimo, a entrega dos registros e o acesso de emergência testado. Para o assistente, confirme a autorização de recuperação e a validação no servidor de cada ação da ferramenta. A formulação do prompt, por si só, não impõe nenhum desses limites.
+:::
 
+:::warning Armadilhas comuns
 - Remover um bastion antes de validar a conectividade do Systems Manager pode deixar os responsáveis pela resposta sem acesso. Teste primeiro os caminhos comuns e de emergência.
 - Tratar o acesso à sessão como inofensivo ignora as permissões do sistema operacional concedidas após o login. Restrinja tanto a conexão quanto os privilégios no host.
 - Presumir que uma conexão com uma VPC bloqueia a invocação pública confunde a saída de rede com a autorização da função. Analise as políticas de invocação separadamente.
 - Confiar nas instruções do prompt para impedir o vazamento de dados deixa dados recuperados e ferramentas expostos. Aplique o controle de acesso nos serviços da aplicação.
 - Executar diretamente comandos ou consultas gerados transforma saídas não confiáveis em autoridade. Valide argumentos estruturados e use operações com escopo restrito.
 - Registrar prompts completos por padrão pode preservar dados confidenciais sem necessidade. Defina o valor para investigação e os limites de retenção.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Escolha um acesso administrativo gerenciado que reduza os caminhos de entrada expostos e ofereça suporte à auditoria.
 - Identifique os pré-requisitos de IAM e dos nós para uma sessão administrativa.
 - Analise a identidade em tempo de execução e os limites de invocação dos serviços de computação.
 - Reconheça os riscos de injeção de prompt, autoridade excessiva das ferramentas e divulgação de dados confidenciais.
 - Aplique autorização e validação no lado do servidor às ações iniciadas pelo modelo.
+:::
 
 ## Resumo
 

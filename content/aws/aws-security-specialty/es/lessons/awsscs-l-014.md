@@ -1,14 +1,39 @@
 ---
-exam: aws-security-specialty
-lang: es
 id: awsscs-l-014
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-incident-2.2
+lang: es
 title: Responda al uso sospechoso de credenciales de AWS
 summary: Investigue una clave de acceso expuesta o una sesión de rol, contenga su acceso y compruebe a qué recursos accedió.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/guardduty/latest/ug/compromised-creds.html
+  title: Remediating potentially compromised AWS credentials
+  checked: '2026-12-13'
+  expect:
+  - Identify the potentially compromised IAM entity and the API call used
+  - This type of key is a long term customer-managed credential
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.html
+  title: Revoke IAM role temporary security credentials
+  checked: '2026-12-13'
+  expect:
+  - Revoke active sessions
+  - all users with current sessions created by assuming the role are denied access
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un analista de seguridad en la nube recibe un hallazgo de GuardDuty que indica que se usó una clave de API desde una red desconocida para crear recursos de cómputo. La clave pertenece a un rol de automatización que usa una canalización de implementación, por lo que deshabilitar el acceso sin comprobar las dependencias podría detener las versiones. El equipo de respuesta a incidentes debe identificar el tipo de credencial, detener el uso no autorizado y determinar qué recursos y datos podrían haberse visto afectados.
+:::
 
 ## Lo que necesita saber
 
@@ -59,22 +84,72 @@ Después, se revisa el origen de la canalización de versiones. Un artefacto de 
 
 Una consulta concisa de eventos debe usar la identidad de la credencial y el intervalo de tiempo, en lugar de limitarse a la IP sospechosa. Por ejemplo, una nota de investigación puede identificar la entidad principal, los nombres de eventos de API, los ID de recursos y las regiones relacionadas, y guardar las definiciones de consulta en el sistema de pruebas aprobado. Evite eliminaciones automatizadas y amplias hasta que el equipo haya revisado las dependencias y los requisitos de conservación de pruebas.
 
-## Errores comunes
+:::predict CloudTrail muestra que un origen desconocido creó recursos de cómputo con una sesión de rol de una canalización, mientras que los despliegues programados aún dependen de ese rol. ¿Cuál es la primera decisión segura?
+Trate la sesión como posiblemente no autorizada, identifique el tipo de credencial subyacente y la sesión del rol, y coordine de inmediato una decisión de contención con la persona responsable de la canalización. No dé por hecho que solo interviene la clave IAM de larga duración. Para credenciales temporales de rol, revoque las sesiones activas pertinentes mediante el mecanismo compatible. Para una clave de acceso persistente, desactive esa clave concreta después de confirmar las dependencias y una ruta de despliegue alternativa. Preserve los detalles del evento, enumere los recursos creados por la sesión y verifique que haya cesado la nueva actividad no autorizada antes de reanudar los despliegues habituales.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-014-credential-branch",
+  "type": "branch",
+  "title": "Contener una sesión de rol de canalización",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "CloudTrail vincula la creación de recursos desconocidos con una sesión de rol de canalización. Los despliegues aún dependen de ese rol. ¿Qué deben determinar quienes responden antes de elegir la contención?",
+      "choices": [
+        {
+          "label": "Identificar el tipo de credencial, la sesión, las acciones afectadas y a la persona responsable de la canalización.",
+          "verdict": "best",
+          "outcome": "El equipo puede elegir una respuesta dirigida y preservar el contexto de los despliegues.",
+          "explain": "El tipo de credencial determina qué acción compatible de revocación o desactivación corresponde.",
+          "next": "second"
+        },
+        {
+          "label": "Desactivar de inmediato todas las identidades de despliegue de la cuenta.",
+          "verdict": "avoid",
+          "outcome": "Podrían detenerse despliegues ajenos sin demostrar que se contuvo la actividad.",
+          "explain": "Una interrupción general oculta la identidad principal específica y sus dependencias."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Se confirmó que la sesión del rol no estaba autorizada. ¿Qué debe hacer a continuación quien dirige el incidente?",
+      "choices": [
+        {
+          "label": "Revocar las sesiones activas pertinentes, inventariar los recursos creados y verificar que cese la actividad.",
+          "verdict": "best",
+          "outcome": "La respuesta se dirige a la sesión y comprueba si continúa el impacto.",
+          "explain": "Revocar la sesión y reunir pruebas posteriores atiende las credenciales temporales activas."
+        },
+        {
+          "label": "Suponer que desactivar la clave del usuario IAM termina todas las sesiones de rol.",
+          "verdict": "avoid",
+          "outcome": "Las credenciales temporales de rol y sus sesiones requieren un tratamiento específico.",
+          "explain": "La sesión de rol observada podría no corresponder a la misma credencial que una clave de usuario de larga duración."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Tratar una clave temporal `ASIA` como una clave de usuario de IAM.** Rastree su sesión de rol y revoque las sesiones activas pertinentes.
 - **Deshabilitar la identidad humana o de carga de trabajo, pero dejar activas las sesiones emitidas.** Aplique el procedimiento de revocación de sesiones correspondiente al tipo de identidad.
 - **Revocar un rol compartido sin evaluar el impacto.** La acción puede denegar las sesiones vigentes de todos los usuarios de ese rol; coordine la decisión o registre una decisión de emergencia.
 - **Rotar un secreto antes de identificar a sus consumidores y la vía de exposición.** Contenga primero el acceso y luego corrija todos los orígenes que podrían revelar el reemplazo.
 - **Buscar solo en los eventos de administración.** Habilite y revise los eventos de datos pertinentes cuando el alcance incluya el acceso a nivel de objeto.
 - **Eliminar recursos sospechosos antes de conservar registros.** Retenga el historial de eventos y la configuración de los recursos necesarios para determinar el alcance del incidente.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Distinga las claves de IAM de larga duración de las credenciales temporales de STS y rastree las sesiones de rol.
 - Elija una acción de contención de credenciales que corresponda al tipo de entidad principal.
 - Reconozca el amplio efecto de revocar las sesiones activas de un rol compartido.
 - Use CloudTrail y el contexto de los recursos para evaluar la actividad y determinar el alcance de los recursos afectados.
 - Rote los secretos expuestos solo después de corregir el proceso que los filtró.
+:::
 
 ## Resumen
 

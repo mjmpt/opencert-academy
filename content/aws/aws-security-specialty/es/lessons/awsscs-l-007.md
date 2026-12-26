@@ -1,15 +1,40 @@
 ---
-exam: aws-security-specialty
-lang: es
 id: awsscs-l-007
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.3
+lang: es
 title: Rastree eventos faltantes a través de una ruta de entrega de CloudTrail
-summary: Use el estado del trail y los diagnósticos del destino para localizar el enlace que falló en una ruta de entrega
-  de eventos de auditoría.
+summary: Use el estado del trail y los diagnósticos del destino para localizar el enlace que falló en una ruta de entrega de eventos de auditoría.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain1.html
+  title: 'Content Domain 1: Detection (AWS Certified Security Specialty)'
+  checked: '2026-12-13'
+  expect:
+  - Troubleshoot security monitoring, logging, and alerting solutions
+  - Analyze the functionality, permissions, and configuration of resources
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-troubleshooting.html
+  title: Troubleshooting issues with an organization trail (AWS CloudTrail)
+  checked: '2026-12-13'
+  expect:
+  - LatestDeliveryError
+  - LatestCloudWatchLogsDeliveryError
+  - fix the bucket policy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una aseguradora regional informa que su cuenta central de seguridad no tiene eventos de administración recientes de una cuenta miembro recién incorporada. El trail de la organización está habilitado y las cuentas más antiguas aún entregan eventos. El analista de guardia debe distinguir entre un fallo del destino y un problema de inscripción en la Región o de políticas de la organización antes de cambiar los controles de acceso.
+:::
 
 ## Lo que necesita saber
 
@@ -64,22 +89,75 @@ No considere la edición de una política de IAM como primer paso genérico. Una
 | La política parece permisiva, pero falla la actividad de la organización | Interacción entre la política de recursos de la organización y el rol vinculado al servicio | Denegación explícita o política de la organización |
 | No hay errores, pero el intervalo de tiempo esperado está vacío | Confirme la hora del evento, la Región y el estado de entrega | Alcance de búsqueda o evidencia retrasada |
 
-## Errores comunes
+### Revisión de diagnóstico: comparar un miembro que funciona con la cuenta nueva
 
+Use la misma categoría de evento y Región para ambas cuentas, de modo que la comparación aísle el cambio de inscripción. Confirme que la cuenta nueva siga siendo miembro de la organización, que el rastro de organización la incluya y que se apliquen los parámetros necesarios para los eventos de administración. Luego compruebe si el rastro informa de un fallo de entrega y si la política del bucket central permite escribir al rastro de organización esperado. La falta de un objeto puede deberse a una brecha de cobertura o a un problema del destino, así que no modifique la política del bucket antes de conocer el estado de entrega del rastro. Verifique que el evento se haya generado en una Región cubierta por el rastro y que el intervalo de tiempo incluya el evento. Antes de corregir una causa, conserve en el ticket la configuración del rastro, el estado de la cuenta y los detalles del error de entrega. Después del cambio, verifique que aparezca un evento nuevo de forma centralizada y que los demás miembros sigan entregando datos. Esta comparación controlada reduce el riesgo de resolver el síntoma otorgando acceso de escritura amplio al destino o cambiando innecesariamente la configuración de toda la organización.
+
+:::predict Las cuentas antiguas de la organización entregan eventos de administración, pero una cuenta recién inscrita no tiene registros recientes en la cuenta de seguridad. ¿Qué comprobaciones distinguen una brecha de cobertura de un fallo de entrega?
+Compruebe la cobertura del rastro de organización y de la Región para la cuenta miembro; luego inspeccione el último estado de entrega del rastro y los permisos del destino en la cuenta de seguridad. Compare un evento conocido y la llegada del objeto con los de un miembro que funciona; conserve la evidencia de la configuración actual antes de aplicar una corrección específica.
+:::
+```oca-lab
+{
+  "id": "awsscs-007-member-trail-diagnosis",
+  "type": "branch",
+  "title": "Distinguir la cobertura del rastro para una cuenta nueva de la entrega",
+  "start": "compare",
+  "nodes": {
+    "compare": {
+      "prompt": "Una cuenta recién inscrita no tiene eventos de administración centrales recientes, pero los miembros antiguos siguen entregándolos. ¿Qué debe comparar la persona analista de guardia?",
+      "choices": [
+        {
+          "label": "Otorgue a la cuenta nueva acceso amplio al bucket de seguridad antes de comprobar el estado del rastro.",
+          "verdict": "avoid",
+          "outcome": "Se cambia un permiso amplio sin evidencia de que el destino haya rechazado la entrega.",
+          "explain": "Es posible que la cuenta no esté cubierta o que la Región pertinente quede fuera del alcance. Conserve la evidencia actual e identifique primero el límite donde ocurre el fallo."
+        },
+        {
+          "label": "Compruebe el estado de miembro, la cobertura del rastro de organización y el alcance de la Región; luego compare el último estado de entrega de la cuenta con el de un miembro que funciona.",
+          "verdict": "best",
+          "outcome": "La persona analista puede determinar si la cuenta está fuera del rastro o si sus registros fallan durante la entrega.",
+          "explain": "Tanto la cobertura como la entrega pueden explicar la ausencia de objetos. Comparar la misma configuración y el estado con los de un miembro que funciona permite acotar la causa.",
+          "next": "repair"
+        }
+      ]
+    },
+    "repair": {
+      "prompt": "El rastro cubre al miembro y la Región, pero el estado de entrega informa de una denegación de la política del bucket. ¿Qué debe hacerse a continuación?",
+      "choices": [
+        {
+          "label": "Cambie la configuración de Regiones de toda la organización porque el error del bucket menciona la entrega.",
+          "verdict": "avoid",
+          "outcome": "El cambio afecta al alcance aunque el fallo registrado esté en el destino.",
+          "explain": "Use el error para elegir la corrección. Una denegación de la política del bucket requiere un ajuste limitado en el destino, no un cambio de cobertura sin relación."
+        },
+        {
+          "label": "Aplique una corrección específica a quien escribe mediante el rastro de organización y confirme que un evento de administración nuevo llegue de forma centralizada.",
+          "verdict": "best",
+          "outcome": "La política corregida se valida con evidencia nueva de la cuenta miembro que antes faltaba.",
+          "explain": "Un error de entrega apunta al límite del destino. Corrija solo la condición necesaria para quien escribe y verifique la llegada de un objeto nuevo y la continuidad de la entrega."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Cambiar la política de S3 para cada evento faltante.** Distinga el estado de S3 del estado de CloudWatch Logs y de la cobertura de las cuentas.
 - **Suponer que multirregional significa que todas las Regiones están habilitadas.** Compruebe la inscripción en las Regiones de suscripción opcional para la Región de origen del trail.
 - **Tratar un rol vinculado al servicio como inmune a una denegación explícita.** Inspeccione las políticas de recursos de la organización cuando los permisos del rol parezcan adecuados.
 - **Interpretar un campo de error vacío como prueba de entrega.** Correlacione el estado, las marcas de tiempo, los detalles del trail y los datos del destino.
 - **Reemplazar un bucket antes de conservar el diagnóstico.** Capture primero el error y la configuración del trail y, luego, realice la corrección específica.
 - **Cerrar el incidente después de cambiar únicamente la política.** Confirme que un evento nuevo llegue al destino previsto.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Use `get-trail-status` para identificar qué canal de entrega informa de un error.
 - Distinga los permisos del bucket de S3 de los permisos del rol de CloudWatch Logs.
 - Compruebe la inscripción en las Regiones de suscripción opcional cuando falte actividad del trail de la organización para una cuenta miembro.
 - Considere las políticas de recursos de la organización que pueden entrar en conflicto con el rol vinculado al servicio de CloudTrail.
 - Valide la recuperación con un evento nuevo y evidencia en el destino.
+:::
 
 ## Resumen
 

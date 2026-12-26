@@ -1,14 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: ko
 id: awsscs-l-033
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.3
+lang: ko
 title: 애플리케이션 자격 증명의 비밀 수명 주기 제어
 summary: 관리형 비밀 저장소를 선택하고, 검색 권한을 최소화하며, 자격 증명을 교체하고, 배포 및 로깅 경로를 통한 노출을 방지합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/best-practices.html
+  title: AWS Secrets Manager best practices
+  checked: '2026-12-13'
+  expect:
+  - Store credentials and other sensitive information in AWS Secrets Manager
+  - Rotate your secrets
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-a-parameter.html
+  title: Parameter Store reference
+  checked: '2026-12-13'
+  expect:
+  - For secrets such as database credentials, API keys, or tokens, we recommend AWS Secrets Manager
+  - Only the parameter value is encrypted
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html
+  title: Rotate AWS Secrets Manager secrets
+  checked: '2026-12-13'
+  expect:
+  - Rotation is the process of periodically updating a secret.
+  - Rotation is the process of periodically updating a secret.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 지역 소매업체는 데이터베이스 암호가 배포 리포지토리에 나타난 후 감사 지적을 받았습니다. 애플리케이션 팀은 배치 작업 하나와 웹 서비스 두 개에서 동일한 데이터베이스 로그인을 공유하고 있습니다. 자격 증명을 통제된 저장소로 옮기고, 어떤 워크로드가 이를 검색할 수 있는지 제한하며, 불필요한 서비스 중단을 일으키지 않는 교체 프로세스를 마련해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -71,22 +102,26 @@ AWS Secrets Manager는 자격 증명 및 기타 비밀을 위해 설계되었습
 
 배포 후 교체 실패와 인증 오류를 모니터링합니다. 교체 실패와 애플리케이션 중단을 구분할 수 있는 담당자에게 알림을 전달합니다. 대상이 새 값을 받아들이기 전에 교체가 실패하면 서비스를 유지하고 실패한 단계를 조사합니다. 대상은 변경되었지만 비밀 저장소가 예상 버전으로 진행되지 않은 경우, 해당 교체 전략의 문서화된 복구 절차를 따릅니다. 교체 인시던트를 해결하려고 공유 터미널 기록에 값을 출력하지 않습니다.
 
-## 흔한 실수
+:::predict 데이터베이스 암호가 배포 저장소에 커밋되었고 세 워크로드가 이를 함께 사용합니다. 사고 담당자는 먼저 무엇을 해야 합니까?
+자격 증명이 노출된 것으로 보고 데이터베이스에서 암호를 교체합니다. 새 값을 승인된 비밀 저장소로 옮긴 뒤, 각 워크로드를 서로 분리된 최소 권한 접근으로 이전합니다.
+:::
 
+:::warning 흔한 실수
 - **암호화된 저장소를 자동 교체로 간주.** `SecureString`은 저장된 값을 보호하지만 대상 자격 증명과 저장된 값을 변경하는 별도의 프로세스가 필요합니다.
 - **계정 전체에 읽기 액세스 부여.** 역할을 필요한 비밀로 제한하고, 선택한 키에 필요한 경우에만 KMS 권한을 추가합니다.
 - **소비자를 테스트하지 않고 교체.** 프로덕션 일정을 설정하기 전에 새 연결, 캐시, 연결 풀, 재시작 동작을 검증합니다.
 - **명령 인수에 자격 증명 입력.** 셸 기록, 프로세스 검사, 자동화 로그를 통해 실제 값이 노출될 수 있습니다.
 - **비밀 메타데이터가 기밀이라고 믿음.** 이름과 설명에 암호, 토큰, 민감한 고객 세부 정보를 넣지 않습니다.
 - **검색 성공이 안전한 처리를 뜻한다고 가정.** 검색된 값이 유출되지 않도록 애플리케이션 로그, 추적, 오류 보고를 검토합니다.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 자격 증명에 관리형 교체나 기타 비밀 수명 주기 제어가 필요한 경우 Secrets Manager를 선택합니다.
 - 비밀 저장과 일반 텍스트 검색에 필요한 IAM 및 KMS 권한을 구분합니다.
 - 역할과 범위가 좁은 비밀 리소스를 중심으로 워크로드 액세스를 설계합니다.
 - 민감한 값을 드러낼 수 있는 메타데이터, 명령줄, 로깅 경로를 파악합니다.
 - 교체는 저장소, 대상 시스템, 애플리케이션 소비자를 함께 변경하는 작업으로 취급합니다.
+:::
 
 ## 요약
 

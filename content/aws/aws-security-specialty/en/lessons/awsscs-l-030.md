@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A financial services company moves transaction files from an application VPC to a managed service and runs analytics across a separate data VPC. Network review shows that the service endpoint is reached privately, but the application team assumes that private routing alone encrypts the payload. The security architect must define what private connectivity provides, where TLS remains necessary, and how to verify traffic without disrupting it.
+:::
 
 ## What you need to know
 
@@ -86,20 +86,24 @@ Enable VPC Flow Logs at the relevant resource scope and deliver them to an appro
 
 For an incident response handoff, preserve the endpoint ID, network interface IDs, time range, source identity, service request IDs, and relevant configuration revision. This lets a second engineer distinguish a routing problem from an authorization denial or a TLS handshake failure. If evidence shows an unexpected public route, fix the path and validate from the client. If the route is expected but the connection is plaintext, change the protocol or enforce encryption at the service boundary. Apply the smallest control that closes the demonstrated gap, then repeat both positive and negative tests.
 
-## Common pitfalls
+:::predict Evidence check: Flow Logs show that an application reached a managed service through the expected private endpoint, but the team has no evidence about encryption on that connection. What should it check next?
+Treat the flow record as network-path evidence only. Check the client protocol and service documentation or TLS-aware connection metadata to establish whether the application connection uses TLS. Record each hop separately, since a private endpoint does not prove payload encryption or protect other connections.
+:::
 
+:::warning Common pitfalls
 - **Calling a private endpoint encryption.** Treat it as path control and verify protocol encryption separately.
 - **Assuming a frontend TLS listener protects every internal hop.** Trace and assess each connection independently.
 - **Using Flow Logs as proof of TLS.** They describe IP traffic, not negotiated encryption details.
 - **Ignoring endpoint authorization.** Pair network reachability with identity and resource policy review.
 - **Turning on service encryption without lifecycle planning.** Check service-specific requirements and test a staged change.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish private connectivity from cryptographic protection in transit.
 - Select an endpoint pattern based on service support and network exposure needs.
 - Identify service-specific inter-resource encryption settings.
 - Match Flow Logs and TLS-aware logs to the questions each can answer.
+:::
 
 ## Summary
 

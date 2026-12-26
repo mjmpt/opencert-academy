@@ -1,14 +1,51 @@
 ---
-exam: aws-security-specialty
-lang: ko
 id: awsscs-l-032
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.2
+lang: ko
 title: 저장된 데이터를 보호하는 KMS 키 관리
 summary: 키 관리와 암호화 사용을 분리하고, 교체와 복구 과정에서도 액세스를 유지하세요.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-default.html
+  title: Default key policy
+  checked: '2026-12-13'
+  expect:
+  - If you don't provide one, AWS KMS creates one for you.
+  - key administrators have permissions to manage the KMS key
+  - key users to use the KMS key
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/iam-policies.html
+  title: Using IAM policies with AWS KMS
+  checked: '2026-12-13'
+  expect:
+  - the key policy for the KMS key must give the account permission to use IAM policies
+  - IAM groups are not valid principals in a key policy
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html
+  title: Rotate AWS KMS keys
+  checked: '2026-12-13'
+  expect:
+  - enabling automatic key rotation
+  - change your applications or aliases to use the new KMS keys
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/deleting-keys.html
+  title: Delete an AWS KMS key
+  checked: '2026-12-13'
+  expect:
+  - data becomes unrecoverable
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 금융 회사가 S3 내보내기 파일과 데이터베이스 백업을 고객 관리형 KMS 키로 옮기고 있습니다. 검토 중 보안 팀은 한 엔지니어가 키 정책을 다시 작성하고 모든 데이터 세트를 복호화할 수 있다는 사실을 발견합니다. 팀은 보존된 백업을 보호하는 키에 대해 운영 업무를 분리하고 안전한 수명 주기를 마련해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -61,21 +98,71 @@ KMS 키 정책은 키에 연결된 리소스 정책입니다. 이 정책은 누�
 
 각 키에 대해 용도, 소유 계정, 리전, 관리자 역할, 사용자 역할, 통합 서비스, 교체 설정, 복구 절차, 삭제 담당자를 기록합니다. 키 정책 변경은 자격 증명 권한 변경처럼 검토합니다. 운영 모델이 허용하는 경우 키 관리와 데이터 액세스를 별도의 역할로 유지합니다. 워크로드 마이그레이션 후에는 권한을 다시 확인합니다. 오래된 키 권한 부여가 의도보다 오랫동안 액세스를 유지할 수 있기 때문입니다.
 
-## 흔히 저지르는 실수
+:::predict 재무 부서의 검토에서 한 엔지니어가 KMS 키 정책을 수정하고 보관된 모든 백업을 복호화할 수 있는 것으로 드러났습니다. 담당자가 우선해야 할 통제는 무엇입니까?
+정책 관리를 키 사용과 분리하고, 두 권한 모두 승인된 역할과 데이터 집합으로 제한하며, 백업 접근을 위한 검증된 복구 경로를 유지합니다.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-032-kms-duty-branch",
+  "type": "branch",
+  "title": "키 업무 분리",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "재무 회사에서 한 엔지니어가 키 정책을 변경하고 모든 백업 집합을 복호화할 수 있는 것으로 확인되었습니다. 접근 검토에서 무엇을 권고해야 합니까?",
+      "choices": [
+        {
+          "label": "키 정책 변경 권한과 승인된 백업 사용 권한을 분리합니다.",
+          "verdict": "best",
+          "outcome": "일상 업무 역할 하나가 위임과 평문 접근을 모두 통제하지 않도록 합니다.",
+          "explain": "업무를 분리하고 키 사용을 백업 역할과 필요한 키로 제한합니다.",
+          "next": "rollout"
+        },
+        {
+          "label": "통합 역할을 유지하고 사용할 때마다 티켓에 기록합니다.",
+          "verdict": "avoid",
+          "outcome": "검토와 검토 사이에도 광범위한 접근 경로를 사용할 수 있습니다.",
+          "explain": "티켓을 작성해도 상시 정책 권한과 복호화 권한은 줄어들지 않습니다."
+        }
+      ]
+    },
+    "rollout": {
+      "prompt": "정기 복구 테스트 중 보관된 백업을 복원해야 합니다. 담당자는 먼저 무엇을 확인해야 합니까?",
+      "choices": [
+        {
+          "label": "테스트를 위해 재무팀 전체에 복호화 권한을 부여합니다.",
+          "verdict": "avoid",
+          "outcome": "테스트 때문에 복구 워크로드 범위를 넘어 접근 권한이 넓어집니다.",
+          "explain": "지정된 복원 역할을 사용하고, 접근 범위를 넓혀 경계를 없애지 않습니다."
+        },
+        {
+          "label": "복원 역할이 키를 사용할 수 있는지, 정책 담당자가 변경 사항을 검토할 수 있는지 확인합니다.",
+          "verdict": "best",
+          "outcome": "책임이 분명한 키 관리를 유지하면서 복구 접근을 테스트합니다.",
+          "explain": "복원 워크플로에는 업무를 통합하지 않은 상태에서 승인된 키 사용이 필요합니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔히 저지르는 실수
 - **IAM 허용 정책만으로 충분하다고 가정.** 키 정책이 IAM 위임을 허용하거나 보안 주체를 직접 지정하는지 확인합니다.
 - **관리자와 사용자를 같은 역할로 취급.** 정책 관리자는 사용 권한을 위임할 수 있으므로 정책 변경을 엄격히 통제합니다.
 - **키 정책에 IAM 그룹을 지정.** 유효한 역할 보안 주체를 사용하거나 그룹에 연결된 정책으로 IAM 위임을 사용합니다.
 - **교체를 새 키로 재암호화하는 것과 동일하게 취급.** 자료 교체와 새 KMS 키로의 마이그레이션은 서로 다른 요구 사항을 해결합니다.
 - **활성 리소스만 확인한 뒤 키 삭제.** 보존된 스냅샷과 백업에 수년간 해당 키가 필요할 수 있습니다.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 액세스 실패가 키 정책, 자격 증명 정책, 권한 부여 또는 엔드포인트 정책에서 비롯되는지 판단합니다.
 - 키 관리 권한과 암호화 사용 권한을 구분합니다.
 - 팀 멤버십이 자주 바뀔 때 IAM 위임 또는 역할 보안 주체를 선택합니다.
 - 이전 암호문을 위해 키 자료를 계속 보존해야 하는 이유를 설명합니다.
 - 백업 및 복구 의존성을 고려해 키 삭제를 평가합니다.
+:::
 
 ## 요약
 

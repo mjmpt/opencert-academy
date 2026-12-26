@@ -1,15 +1,49 @@
 ---
-exam: aws-security-specialty
-lang: es
 id: awsscs-l-036
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-governance-6.1
+lang: es
 title: Aprovisione cuentas con controles de organización probados
-summary: Aplique la provisión de cuentas, las políticas de la organización y las integraciones de servicios confiables sin
-  interrumpir las operaciones requeridas.
+summary: Aplique la provisión de cuentas, las políticas de la organización y las integraciones de servicios confiables sin interrumpir las operaciones
+  requeridas.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_create.html
+  title: Creating a member account in an organization with AWS Organizations (AWS)
+  checked: '2026-12-13'
+  expect:
+  - OrganizationAccountAccessRole
+  - Member accounts can only be created in the root
+  - Policies attached to the root immediately apply
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+  title: Service control policies (SCPs) (AWS)
+  checked: '2026-12-13'
+  expect:
+  - do not grant permissions
+  - maximum available permissions
+  - thoroughly testing the impact
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html
+  title: Using AWS Organizations with other AWS services (AWS)
+  checked: '2026-12-13'
+  expect:
+  - trusted access
+  - service-linked role
+  - using only the trusted service's console
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de logística está abriendo una nueva cuenta de producción para un servicio de seguimiento de envíos. El equipo de plataforma necesita una base de cuenta repetible, el equipo de seguridad requiere visibilidad a nivel de organización y el equipo de servicio necesita suficiente acceso para implementar. Una implementación apresurada de SCP bloqueó anteriormente a un rol de implementación e impidió que leyera un valor de configuración requerido, por lo que la nueva cuenta debe aprovisionarse y probarse teniendo presentes los controles heredados.
+:::
 
 ## Lo que necesita saber
 
@@ -69,22 +103,26 @@ Después de crear la cuenta, valide la visibilidad centralizada. Configure el se
 
 Por último, pruebe con identidades representativas. Confirme que el rol de implementación pueda realizar la acción limitada prevista y que no pueda exceder sus límites previstos. Confirme que el rol de incidentes siga siendo utilizable y que los registros requeridos lleguen a la cuenta central. Revise las llamadas denegadas para detectar un control heredado inesperado. Mantenga juntos la plantilla aprobada, la versión de la política, los resultados de las pruebas y el propietario de la cuenta, de modo que quienes investiguen después puedan determinar qué se pretendía al momento de crearla.
 
-## Errores comunes
+:::predict Una cuenta nueva de producción hereda una SCP que antes impedía que un rol de despliegue leyera un valor de configuración necesario. ¿Qué debe incluir el control de entrada en producción?
+Revisa las políticas heredadas y las concesiones IAM necesarias, y luego prueba la configuración base de la cuenta y el rol de despliegue en la unidad organizativa de destino antes de lanzar la carga de trabajo.
+:::
 
+:::warning Errores comunes
 - Suponer que una cuenta nueva comienza sin restricciones de la organización pasa por alto las políticas adjuntas a la raíz. Revise la ruta heredada antes de crearla.
 - Crear una cuenta mediante Organizations en un entorno de Control Tower puede dejarla sin inscribir. Use Account Factory o la API de Control Tower compatible.
 - Agregar una concesión amplia de IAM no supera una restricción de SCP. Identifique y ajuste la capa de política correcta mediante una revisión.
 - Quitar FullAWSAccess sin reemplazarlo en un diseño de lista de permisos puede bloquear todas las acciones de las cuentas miembro. Modele la ruta completa de políticas antes de adjuntarlas.
 - Deshabilitar el acceso confiable directamente mediante Organizations puede omitir la limpieza del servicio. Use el flujo de deshabilitación propio del servicio cuando esté disponible.
 - Tratar un resultado satisfactorio del aprovisionamiento de la cuenta como prueba de que está lista pasa por alto fallos operativos y de registro. Pruebe las rutas de la carga de trabajo, seguridad y recuperación.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Elija un flujo de trabajo centralizado de aprovisionamiento de cuentas que coincida con el modelo de gobernanza de la organización.
 - Prediga el efecto de las políticas heredadas de la raíz y de las OU en una nueva cuenta miembro.
 - Diagnostique la diferencia entre la falta de concesiones de IAM y una restricción de SCP.
 - Explique a alto nivel qué permiten el acceso confiable y los roles vinculados a servicios.
 - Planifique una implementación segura que pruebe las políticas de la organización antes de adjuntarlas de forma generalizada.
+:::
 
 ## Resumen
 

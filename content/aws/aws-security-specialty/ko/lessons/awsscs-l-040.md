@@ -1,14 +1,37 @@
 ---
-exam: aws-security-specialty
-lang: ko
 id: awsscs-l-040
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-governance-6.3
+lang: ko
 title: AWS 조직 전반의 규정 준수 조사 결과 집계
 summary: 계정, 리전, 규칙 범위를 보존하면서 리소스 규정 준수 증거를 중앙 집중화합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain6.html
+  title: SCS-C03 Domain 6, Security Foundations and Governance
+  checked: '2026-12-13'
+  expect:
+  - Implement a secure and consistent deployment strategy for cloud resources
+- url: https://docs.aws.amazon.com/config/latest/developerguide/aggregate-data.html
+  title: Aggregating AWS Config data
+  checked: '2026-12-13'
+  expect:
+  - An aggregator is an AWS Config resource type
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 제조 회사는 프로덕션, 엔지니어링, 보안용으로 별도의 AWS 계정을 사용합니다. 내부 감사팀은 모든 프로덕션 리전에서 필수 암호화 제어가 통과하는지 묻습니다. 각 계정에는 로컬 AWS Config 규칙이 있지만, 계정 팀마다 타임스탬프가 일관되지 않은 서로 다른 스프레드시트를 보냅니다. 보안 팀은 담당자가 각 조사 결과를 확인할 수 있도록 원본 계정과 리전을 보존하는 중앙 보기가 필요합니다.
+:::
 
 ## 알아야 할 사항
 
@@ -66,21 +89,25 @@ AWS Config 애그리게이터는 원본 계정과 리전의 구성 및 규정 �
 
 원본 계정을 새로 등록하면 레코더 설정과 평가가 완료될 때까지 시간이 필요합니다. 이 기간에는 온보딩이 완료되지 않은 상태로 보고합니다. 리전을 사용하지 않는 경우 제외 여부를 결정하는 근거와 규칙을 기록합니다. 리소스 유형이 기록되지 않는 경우 해당 제어와 무관한지 또는 실제 공백인지 결정합니다. 이러한 결정은 감사 중 임의로 해석할 사항이 아니라 제어 설계에 포함되어야 합니다.
 
-## 일반적인 실수
+:::predict 조직 인벤토리에 나타나는 운영 계정이 집계기에서 누락되었습니다. 중앙 암호화 보고서에서 전체 적용 범위를 주장할 수 있습니까?
+아니요. 원본 구성과 권한을 대조하고 해당 계정과 리전의 레코더 및 규칙 적용 범위를 확인합니다. 데이터가 도착할 때까지 보고서를 미완료로 표시합니다.
+:::
 
+:::warning 일반적인 실수
 - **애그리게이터가 제어를 배포한다고 가정.** 모든 원본 계정에 의도한 레코더와 규칙 또는 적합성 팩이 있는지 확인합니다.
 - **중앙 대시보드를 전체 적용 범위로 간주.** 권위 있는 인벤토리와 대조해 원본 계정 및 리전을 확인합니다.
 - **원본 맥락 없이 조사 결과 전달.** 계정, 리전, 규칙, 리소스 식별자, 상태, 평가 시간을 포함합니다.
 - **분모 없이 통과율 보고.** 모집단을 명시하고 평가 누락과 통과 결과를 구분합니다.
 - **보고서에서만 예외 변경.** 공식 승인을 기록하고 원본 제어 절차에서 승인된 범위를 구현합니다.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - AWS Config 애그리게이터가 원본 계정 및 리전 데이터를 중앙 집중화하는 방식을 설명합니다.
 - 데이터 수집과 규칙 배포 및 평가를 구분합니다.
 - 원본 기록, 규칙 적용 범위, 승인이 필요한 이유를 파악합니다.
 - 계정, 리전, 규칙, 최신성 맥락을 고려해 조직 전체의 규정 준수를 평가합니다.
 - 수정 작업을 리소스 소유자에게 전달하고 그에 따른 평가를 확인합니다.
+:::
 
 ## 요약
 

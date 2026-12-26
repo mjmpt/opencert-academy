@@ -1,14 +1,47 @@
 ---
-exam: aws-security-specialty
-lang: zh-hans
 id: awsscs-l-025
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-iam-4.1
+lang: zh-hans
 title: 通过联合身份集中管理员工登录
 summary: 为员工用户选择身份联合模式，并追踪其进入 AWS 账户的身份验证路径。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html
+  title: What is IAM Identity Center?
+  checked: '2026-12-13'
+  expect:
+  - connect your existing identity provider
+  - permission sets
+  - AWS access portal
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html
+  title: SAML 2.0 federation
+  checked: '2026-12-13'
+  expect:
+  - without you having to create an IAM user
+  - AssumeRoleWithSAML
+  - temporary security credentials
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html
+  title: AWS Multi-factor authentication in IAM
+  checked: '2026-12-13'
+  expect:
+  - phishing-resistant MFA
+  - Passkeys and security keys
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家地区性银行拥有十二个 AWS 账户，以及由工程师、分析师和审计员组成的员工队伍。每个账户都包含本地 IAM 用户。员工调换团队后仍保留访问权限，因为各账户所有者更新用户的时间安排并不一致。安全团队希望实现统一的员工登录、集中分配账户访问权限，并能在员工离职时可靠地撤销访问权限。
+:::
 
 ## 你需要了解的内容
 
@@ -56,22 +89,26 @@ AWS 建议尽可能使用通行密钥和安全密钥等抗网络钓鱼因素。�
 | 直接通过 SAML 联合身份验证访问 IAM 角色 | 组织 SAML IdP | 角色信任关系和 IdP 的角色选择 | 现有 SAML 门户或已定义的直接联合身份验证集成 |
 | 单独的 IAM 用户 | 各账户中的 IAM 用户凭证 | 本地 IAM 策略和群组 | 明确需要 IAM 用户身份的有限场景 |
 
-## 常见陷阱
+:::predict 证据核查：一名工程师调换了团队，但多个账户中仍有本地 IAM 用户，且访问权限的撤销时间各不相同。哪项控制可以弥补这一生命周期管理缺口？
+通过组织的身份提供商集中管理员工身份验证，并通过集中管理的联合身份验证分配账户访问权限。移除离职员工在身份提供商中的分配，并核实账户访问权限已撤销。另行检查单独配置的 IAM 用户，因为联合身份验证不会自动移除这些身份。
+:::
 
+:::warning 常见陷阱
 - **将成功登录 IdP 视为已获得 AWS 授权的证明。** 请将账户分配、角色信任和角色权限作为独立阶段进行检查。
 - **在每个账户中为每位员工保留一个 IAM 用户。** 优先采用员工联合身份验证路径，以减少重复的长期凭证和分散的生命周期更新。
 - **因为权限集由集中管理就授予宽泛权限。** 集中预置既能高效分发过度访问权限，也能高效分发适当的访问权限。
 - **混淆 SAML 提供者和角色权限策略。** 提供者和信任策略用于确定谁可以代入角色；角色策略用于授予操作权限。
 - **假设移除群组成员资格会立即取消已颁发的会话。** 请遵循针对活动临时凭证的事件流程，并验证取消配置的行为。
 - **为特权登录使用单一且薄弱的恢复路径。** 使用强 MFA 保护高影响力身份，并在不削弱常规控制的情况下测试恢复流程。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分员工身份验证和 AWS 角色授权。
 - 为跨账户的员工访问选择集中的 IAM Identity Center 分配方式。
 - 追踪 SAML 身份验证经由 IdP、受信任的 IAM 角色、STS 和临时凭证的流程。
 - 判断故障发生在身份源、账户分配、角色信任还是权限环节。
 - 选择能够保持访问安全且可追溯的 MFA 和生命周期控制。
+:::
 
 ## 总结
 

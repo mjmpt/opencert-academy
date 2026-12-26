@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare analytics team receives partner uploads into Amazon S3 and serves an administrative portal through an Application Load Balancer (ALB). An audit finds that one integration still sends HTTP requests and that the ALB has inconsistent TLS policies between environments. The team must reject unencrypted S3 requests and use a deliberate listener policy while retaining a measured path for older clients.
+:::
 
 ## What you need to know
 
@@ -90,20 +90,70 @@ The command returns policy protocol and cipher information. Compare that output 
 
 During the change window, deploy the policy consistently to each environment, verify listener configuration after deployment, and make a real TLS request from an approved client. Confirm that the certificate hostname and trust chain also validate; TLS encryption without correct identity validation does not establish that the client reached the intended service. Monitor application errors and handshake results. Keep the prior configuration available for rollback, subject to security approval.
 
-## Common pitfalls
+:::predict Evidence check: The S3 policy rejects HTTP, while ALB logs show clients negotiating different protocols in two environments. What should the team verify before standardizing listeners?
+Keep the S3 HTTPS denial and separately inventory the ALB clients’ negotiated protocols using available connection evidence. Select an approved managed listener security policy that meets the minimum requirement, test supported clients in stages, and verify the configured policy and successful TLS identity validation in each environment.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-029-tls-rollout",
+  "type": "branch",
+  "title": "Review a TLS policy rollout",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "S3 rejects plaintext requests, but ALB clients negotiate different protocols across environments. What should the team do before rollout?",
+      "choices": [
+        {
+          "label": "Use connection evidence to inventory clients, then select and stage an approved listener policy.",
+          "verdict": "best",
+          "outcome": "The team can check compatibility and apply a consistent policy with evidence.",
+          "explain": "A staged change identifies clients that may fail under the chosen protocol policy.",
+          "next": "second"
+        },
+        {
+          "label": "Use the successful negotiation from one environment to approve every client.",
+          "verdict": "avoid",
+          "outcome": "Other approved clients may fail at rollout.",
+          "explain": "Clients in the two environments negotiate different protocols. Validate each required client against the proposed listener policy."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "One approved client fails after the listener change. What should the operator verify first?",
+      "choices": [
+        {
+          "label": "Revert every listener permanently before examining the failed connection.",
+          "verdict": "avoid",
+          "outcome": "The compatibility issue remains unexplained.",
+          "explain": "An emergency rollback may restore service, but a permanent decision requires evidence about the failing client and policy."
+        },
+        {
+          "label": "Check its negotiated protocol support, certificate validation, and the listener policy actually deployed.",
+          "verdict": "best",
+          "outcome": "The operator can isolate compatibility or configuration evidence before deciding remediation.",
+          "explain": "A handshake failure can have multiple causes, so verify the client and deployed listener settings."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Assuming HTTPS is forced because the endpoint supports it.** Add a policy denial for plaintext requests.
 - **Confusing transport enforcement with protocol minimums.** Use `aws:SecureTransport` for HTTPS-only and `s3:TlsVersion` for a version threshold.
 - **Relying on an implicit ALB default.** Set and review the listener policy explicitly across deployment methods.
 - **Changing policy before identifying clients.** Use connection evidence and a staged rollout to discover compatibility gaps.
 - **Treating frontend and backend as one TLS negotiation.** Review each leg and the documented ALB backend behavior.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose between HTTPS-only enforcement and a minimum TLS version condition.
 - Identify the role of an ALB security policy in protocol and cipher negotiation.
 - Use connection evidence to manage compatibility before tightening a policy.
 - Distinguish client-to-load-balancer protection from service-to-service controls.
+:::
 
 ## Summary
 

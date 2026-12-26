@@ -1,14 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: es
 id: awsscs-l-034
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.3
+lang: es
 title: Protección de claves criptográficas y valores secretos con KMS
 summary: Aplique cifrado de sobre, controles de políticas de claves y acceso auditable a los secretos y al material criptográfico.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/security-encryption.html
+  title: Secret encryption and decryption in AWS Secrets Manager
+  checked: '2026-12-13'
+  expect:
+  - Secrets Manager re-encrypts
+  - Secrets Manager re-encrypts
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/manage_update-encryption-key.html
+  title: Change the encryption key for a Secrets Manager secret
+  checked: '2026-12-13'
+  expect:
+  - access the secret from another account
+  - access the secret from another account
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html
+  title: Key policies in AWS KMS
+  checked: '2026-12-13'
+  expect:
+  - Key policies are the primary way to control access to KMS keys.
+  - Key policies are the primary way to control access to KMS keys.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un equipo de análisis de datos de atención médica almacena tokens de API y credenciales de bases de datos en Secrets Manager. El arquitecto de seguridad recibe el requisito de usar una clave de KMS administrada por el cliente para un subconjunto de secretos, auditar el uso de claves y preservar el acceso durante una migración controlada de claves. El equipo debe comprender qué cifra KMS, qué metadatos siguen visibles y cómo la autorización de claves puede bloquear una lectura de secretos que, de otro modo, sería válida.
+:::
 
 ## Lo que necesita saber
 
@@ -55,11 +86,11 @@ El equipo de análisis de datos primero inventaría qué secretos necesitan una 
 La interacción del servicio se puede representar de la siguiente manera:
 
 ```text
-Application role
-  -> Secrets Manager GetSecretValue for one secret
-  -> Secrets Manager asks KMS to decrypt the encrypted data key
-  -> Secrets Manager decrypts the secret value and returns it
-  -> Application uses value without logging or returning it
+Rol de aplicación
+  -> Secrets Manager GetSecretValue para un secreto
+  -> Secrets Manager solicita a KMS descifrar la clave de datos cifrada
+  -> Secrets Manager descifra el valor del secreto y lo devuelve
+  -> La aplicación usa el valor sin registrarlo ni devolverlo
 ```
 
 Durante la migración, el equipo concede al servicio y a la carga de trabajo prevista el acceso necesario a la nueva clave de KMS administrada por el cliente. Cambia la clave de cifrado del secreto mediante el flujo de trabajo admitido de Secrets Manager y luego recupera el secreto con el rol de la aplicación. Comprueba el comportamiento de las versiones actual y anterior pertinente para su plan de reversión. Los operadores inspeccionan CloudTrail para verificar los eventos esperados de KMS y Secrets Manager, pero no copian texto sin formato en el ticket del cambio. Si la recuperación falla, comprueban la clave asociada al secreto, el estado de la clave, la política de claves, la política de identidad y cualquier denegación a nivel de organización antes de cambiar los permisos.
@@ -68,22 +99,72 @@ Para el acceso entre cuentas, el propietario coordina una política de recursos 
 
 El registro del cambio captura los identificadores de claves, la revisión de la política, la transición de versiones, los resultados de las pruebas y la persona responsable de la reversión, pero no incluye ningún valor secreto. Mantenga disponible la clave anterior según los requisitos de retención y recuperación. Eliminarla o deshabilitarla puede hacer que los datos cifrados dejen de estar disponibles.
 
-## Errores comunes
+:::predict El equipo de atención médica debe migrar secretos seleccionados a una clave KMS administrada por el cliente y mantener la disponibilidad del servicio. ¿Qué debe validar antes del cambio?
+Confirma la política de la clave de destino y el acceso del rol de Secrets Manager, y luego prueba la recuperación y la rotación de secretos representativos antes de cambiar las referencias de producción.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-034-secret-key-branch",
+  "type": "branch",
+  "title": "Mover secretos a una clave administrada",
+  "start": "access",
+  "nodes": {
+    "access": {
+      "prompt": "Algunos valores de Secrets Manager deben pasar a una clave KMS administrada por el cliente. ¿Qué debe comprobar el equipo antes de cambiar las referencias de producción?",
+      "choices": [
+        {
+          "label": "Prueba la política de la clave de destino y la recuperación del secreto por parte del rol de la carga de trabajo.",
+          "verdict": "best",
+          "outcome": "La aplicación tiene una ruta de recuperación autorizada y verificada.",
+          "explain": "El acceso al secreto depende tanto de los permisos del servicio como de la autorización de la clave.",
+          "next": "cutover"
+        },
+        {
+          "label": "Cambia la configuración de clave y da por hecho que se conserva el acceso del rol actual.",
+          "verdict": "avoid",
+          "outcome": "La recuperación en producción podría fallar después del cambio.",
+          "explain": "La nueva clave tiene sus propios requisitos de autorización."
+        }
+      ]
+    },
+    "cutover": {
+      "prompt": "La prueba piloto recupera correctamente su secreto. ¿Cuál es la siguiente validación segura antes de ampliar el despliegue?",
+      "choices": [
+        {
+          "label": "Prueba el flujo de rotación y confirma que la aplicación lea el valor rotado.",
+          "verdict": "best",
+          "outcome": "El equipo valida tanto la recuperación como el ciclo de vida de las credenciales.",
+          "explain": "Una lectura inicial correcta no demuestra que la rotación funcione."
+        },
+        {
+          "label": "Deshabilita de inmediato la clave anterior para todos los secretos.",
+          "verdict": "avoid",
+          "outcome": "Las dependencias que aún no se migraron podrían perder el acceso.",
+          "explain": "Conserva la ruta de reversión documentada hasta completar la evidencia de migración."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Decir que KMS cifra directamente todo el valor de Secrets Manager.** KMS protege la clave de datos; Secrets Manager usa esa clave de datos para el cifrado de sobre.
 - **Suponer que el valor cifrado oculta todos los detalles.** Los nombres, las descripciones, las etiquetas, la configuración de rotación y los identificadores de claves pueden seguir visibles.
 - **Comprobar solo la política de identidad de IAM.** La política de claves de KMS y los controles de la organización también pueden impedir la operación.
 - **Quitar inmediatamente la clave anterior después de reasociar el secreto.** Las versiones existentes, la reversión y el material retenido aún pueden depender de ella.
 - **Conceder derechos de administración de claves a una aplicación.** Separe el uso criptográfico rutinario de la administración de políticas y del ciclo de vida.
 - **Tratar un evento de CloudTrail como prueba de manejo seguro.** Audite el acceso y, por separado, evite que el texto sin formato termine en los registros o resultados de la aplicación.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Explique cómo el cifrado de sobre usa KMS y una clave de datos para un valor de Secrets Manager.
 - Distinga los valores secretos cifrados de los metadatos visibles de los secretos.
 - Siga el flujo de autorización entre los permisos de Secrets Manager y los controles de la política de claves de KMS.
 - Elija una clave administrada por el cliente cuando se requiera control de políticas o acceso entre cuentas admitido.
 - Planifique un cambio de clave teniendo en cuenta las versiones, las pruebas de acceso, la reversión y el ciclo de vida de la clave anterior.
+:::
 
 ## Resumen
 

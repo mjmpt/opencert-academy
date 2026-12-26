@@ -1,14 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: ko
 id: awsscs-l-039
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-governance-6.3
+lang: ko
 title: AWS Config으로 리소스 규정 준수 평가
 summary: AWS Config 규칙과 적합성 팩을 사용하여 보안 요구 사항에 따라 리소스 구성을 평가합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain6.html
+  title: SCS-C03 Domain 6, Security Foundations and Governance
+  checked: '2026-12-13'
+  expect:
+  - Implement a secure and consistent deployment strategy for cloud resources
+  - Implement a secure and consistent deployment strategy for cloud resources
+- url: https://docs.aws.amazon.com/config/latest/developerguide/evaluate-config.html
+  title: Evaluating resources with AWS Config rules
+  checked: '2026-12-13'
+  expect:
+  - Use AWS Config to evaluate the configuration settings of your AWS resources.
+  - Use AWS Config to evaluate the configuration settings of your AWS resources.
+- url: https://docs.aws.amazon.com/config/latest/developerguide/conformance-packs.html
+  title: Conformance packs
+  checked: '2026-12-13'
+  expect:
+  - conformance pack
+  - AWS Config rules and remediation actions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 지역 의료 서비스 회사가 여러 S3 버킷에서 퍼블릭 액세스를 허용한다는 감사 지적을 받았습니다. 보안 팀은 영향을 받은 리소스를 식별하고, 현재 위반과 증거 누락을 구분하며, 제어 항목이 언제 통과했는지 보여 줄 수 있는 반복 가능한 방법이 필요합니다. 분기에 한 번 내보낸 스프레드시트로는 내보낸 후 버킷이 변경되었는지 확인할 수 없습니다.
+:::
 
 ## 알아야 할 내용
 
@@ -61,21 +92,71 @@ Config 규칙은 리소스 구성을 평가합니다. 애플리케이션이 안�
 | 적합성 팩 | 여러 제어 항목을 일관되게 배포해야 하는 경우 | 어떤 계정, 리전, 규칙 버전, 파라미터가 포함됩니까? |
 | 수동 검토 | 증거가 규칙에서 얻을 수 없는 맥락에 좌우되는 경우 | 누가 검토했으며 어떤 자료가 이를 뒷받침합니까? |
 
-## 일반적인 함정
+:::predict S3 퍼블릭 액세스 규칙에서 버킷 두 개는 NON_COMPLIANT, 세 번째 버킷은 INSUFFICIENT_DATA로 보고됩니다. 감사 보고서에는 어떻게 기록해야 합니까?
+평가된 위반 두 건과 해결되지 않은 증거 공백 한 건을 보고합니다. 기록과 평가를 통해 사용할 수 있는 증거가 나올 때까지 세 번째 버킷을 준수 상태로 간주하지 않습니다.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-039-config-evidence-branch",
+  "type": "branch",
+  "title": "준수 증거 해결",
+  "start": "status",
+  "nodes": {
+    "status": {
+      "prompt": "퍼블릭 액세스 규칙에서 비준수 버킷 두 개와 데이터가 부족한 버킷 한 개를 찾았습니다. 분석가는 결과를 어떻게 분류해야 합니까?",
+      "choices": [
+        {
+          "label": "담당자가 응답할 때까지 세 버킷을 모두 준수로 처리합니다.",
+          "verdict": "avoid",
+          "outcome": "보고서에서 위반과 누락된 증거가 모두 감춰집니다.",
+          "explain": "평가가 없으면 통과 판정을 뒷받침할 수 없습니다."
+        },
+        {
+          "label": "위반 두 건과 증거 공백 한 건을 따로 추적합니다.",
+          "verdict": "best",
+          "outcome": "보고서에 평가된 상태와 알 수 없는 상태가 각각 남습니다.",
+          "explain": "데이터가 부족하다는 사실만으로 구성이 준수 상태라고 판단할 수 없습니다.",
+          "next": "followup"
+        }
+      ]
+    },
+    "followup": {
+      "prompt": "알 수 없는 버킷의 레코더 구성을 수정했습니다. 증거 공백은 무엇으로 해소됩니까?",
+      "choices": [
+        {
+          "label": "평가가 끝날 때까지 기다린 다음 상태와 시각을 기록합니다.",
+          "verdict": "best",
+          "outcome": "보고서에 구체적으로 평가된 결과를 사용합니다.",
+          "explain": "레코더를 사용할 수 있게 된 후 규칙 평가를 수행해야 증거가 확보됩니다."
+        },
+        {
+          "label": "지난 분기의 스프레드시트 상태를 재사용합니다.",
+          "verdict": "avoid",
+          "outcome": "현재 리소스 상태가 여전히 검증되지 않았습니다.",
+          "explain": "오래된 내보내기 파일로는 최신 구성을 입증할 수 없습니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 일반적인 함정
 - **`INSUFFICIENT_DATA`을 규정 준수로 간주합니다.** 기록 또는 평가 증거 누락을 해결하고 결과가 나올 때까지 공백으로 보고합니다.
 - **규칙이 모든 계정과 리전을 다룬다고 가정합니다.** 제어 항목 목록에 따라 배포 및 기록 범위를 확인합니다.
 - **규칙 이름을 동작의 증거로 사용합니다.** 로직, 파라미터, 리소스 유형, 트리거를 확인합니다.
 - **처음 탐지했을 때 프로덕션 리소스를 자동으로 변경합니다.** 자동 수정을 활성화하기 전에 작업을 테스트하고 워크로드 영향을 평가합니다.
 - **기준이 변경된 규정 준수 비율을 비교합니다.** 추세 보고서에서 비교 가능한 모집단을 사용하도록 범위와 규칙 버전을 기록합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 기록된 리소스 구성을 규칙에 따라 평가해야 하는 요구 사항에는 AWS Config을 선택합니다.
 - 규칙 결과와 전체 보안 평가 또는 애플리케이션 동작 증거를 구분합니다.
 - 규정 준수, 규정 미준수, 해당 없음, 데이터 부족 결과의 의미를 파악합니다.
 - 적합성 팩을 사용해 관련 Config 규칙을 일관되게 묶고 배포합니다.
 - 평가와 수정을 분리하고 범위, 리전, 증거 지연 시간을 고려합니다.
+:::
 
 ## 요약
 

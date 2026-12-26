@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A manufacturing company has separate AWS accounts for production, engineering, and security. Internal audit asks whether required encryption controls pass in every production Region. Each account has local AWS Config rules, but account teams send different spreadsheets with inconsistent timestamps. The security team needs a central view that preserves the source account and Region so an owner can investigate each finding.
+:::
 
 ## What you need to know
 
@@ -90,21 +90,25 @@ A missing account can be more serious than a visible noncompliant resource becau
 
 When a source account is newly enrolled, allow for recorder setup and evaluation. During that interval, report onboarding as incomplete. When a Region is not used, document the reason and the rule that determines whether it is excluded. When a resource type is not recorded, decide whether it is irrelevant to the control or a genuine gap. These decisions belong in the control design, not as ad hoc interpretation during an audit.
 
-## Common pitfalls
+:::predict The aggregator omits a production account that appears in the organization inventory. Can the central encryption report claim full coverage?
+No. Reconcile source configuration and authorization, verify recorder and rule coverage in that account and Region, and mark the report incomplete until its data arrives.
+:::
 
+:::warning Common pitfalls
 - **Assuming the aggregator deploys controls.** Verify that every source account has the intended recorder and rule or conformance pack.
 - **Treating a central dashboard as complete coverage.** Reconcile source accounts and Regions against the authoritative inventory.
 - **Routing a finding without source context.** Include account, Region, rule, resource identifier, status, and evaluation time.
 - **Reporting a pass rate without its denominator.** State the population and distinguish missing evaluations from passing results.
 - **Changing an exception in a report only.** Record formal approval and implement the approved scope in the source control process.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how an AWS Config aggregator centralizes source account and Region data.
 - Distinguish collection of data from deployment and evaluation of rules.
 - Identify the need for source recording, rule coverage, and authorization.
 - Evaluate organization-wide compliance with account, Region, rule, and freshness context.
 - Route remediation to the resource owner and verify the resulting evaluation.
+:::
 
 ## Summary
 

@@ -1,14 +1,37 @@
 ---
-exam: aws-security-specialty
-lang: es
 id: awsscs-l-040
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-governance-6.3
+lang: es
 title: Agregar hallazgos de cumplimiento en una organización de AWS
 summary: Centralice la evidencia de cumplimiento de los recursos y conserve el alcance de cuenta, Región y regla.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain6.html
+  title: SCS-C03 Domain 6, Security Foundations and Governance
+  checked: '2026-12-13'
+  expect:
+  - Implement a secure and consistent deployment strategy for cloud resources
+- url: https://docs.aws.amazon.com/config/latest/developerguide/aggregate-data.html
+  title: Aggregating AWS Config data
+  checked: '2026-12-13'
+  expect:
+  - An aggregator is an AWS Config resource type
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa manufacturera tiene cuentas de AWS separadas para producción, ingeniería y seguridad. Auditoría interna pregunta si los controles de cifrado requeridos se cumplen en todas las Regiones de producción. Cada cuenta tiene reglas locales de AWS Config, pero los equipos de las cuentas envían distintas hojas de cálculo con marcas de tiempo inconsistentes. El equipo de seguridad necesita una vista central que conserve la cuenta de origen y la Región para que un responsable pueda investigar cada hallazgo.
+:::
 
 ## Lo que necesita saber
 
@@ -66,21 +89,25 @@ La ausencia de una cuenta puede ser más grave que un recurso visible que no cum
 
 Cuando se incorpore una cuenta de origen, espere a que se configure el grabador y se realice la evaluación. Durante ese intervalo, informe que la incorporación está incompleta. Si una Región no se usa, documente el motivo y la regla que determina si se excluye. Si no se registra un tipo de recurso, determine si es irrelevante para el control o si representa una brecha real. Estas decisiones corresponden al diseño del control, no a una interpretación improvisada durante una auditoría.
 
-## Errores comunes
+:::predict El agregador omite una cuenta de producción que aparece en el inventario de la organización. ¿Puede el informe central de cifrado afirmar que la cobertura es completa?
+No. Reconcilia la configuración de origen y la autorización, verifica la cobertura del grabador y de las reglas en esa cuenta y Región, y marca el informe como incompleto hasta que lleguen los datos.
+:::
 
+:::warning Errores comunes
 - **Suponer que el agregador implementa controles.** Verifique que cada cuenta de origen tenga el grabador y la regla o el paquete de conformidad previstos.
 - **Tratar un panel central como cobertura completa.** Concilie las cuentas y Regiones de origen con el inventario autorizado.
 - **Remitir un hallazgo sin contexto de origen.** Incluya cuenta, Región, regla, identificador del recurso, estado y hora de evaluación.
 - **Informar una tasa de cumplimiento sin su denominador.** Indique la población y distinga las evaluaciones faltantes de los resultados conformes.
 - **Cambiar una excepción solo en un informe.** Registre la aprobación formal e implemente el alcance aprobado mediante el proceso de control de origen.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Explique cómo un agregador de AWS Config centraliza los datos de cuentas y Regiones de origen.
 - Distinga la recopilación de datos de la implementación y evaluación de reglas.
 - Identifique la necesidad de registro en el origen, cobertura de reglas y autorización.
 - Evalúe el cumplimiento de toda la organización con el contexto de cuenta, Región, regla y actualidad de los datos.
 - Remita la corrección al responsable del recurso y verifique la evaluación resultante.
+:::
 
 ## Resumen
 

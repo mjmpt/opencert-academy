@@ -1,14 +1,47 @@
 ---
-exam: aws-security-specialty
-lang: ja
 id: awsscs-l-025
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-iam-4.1
+lang: ja
 title: フェデレーションで従業員のサインインを一元化する
 summary: 従業員ユーザー向けのアイデンティティフェデレーションパターンを選び、AWSアカウントへの認証経路をたどります。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html
+  title: What is IAM Identity Center?
+  checked: '2026-12-13'
+  expect:
+  - connect your existing identity provider
+  - permission sets
+  - AWS access portal
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html
+  title: SAML 2.0 federation
+  checked: '2026-12-13'
+  expect:
+  - without you having to create an IAM user
+  - AssumeRoleWithSAML
+  - temporary security credentials
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html
+  title: AWS Multi-factor authentication in IAM
+  checked: '2026-12-13'
+  expect:
+  - phishing-resistant MFA
+  - Passkeys and security keys
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地方銀行には、AWSアカウントが12個あり、エンジニア、アナリスト、監査担当者からなる従業員がいます。各アカウントにはローカルIAMユーザーがあり、アカウント所有者ごとにユーザーの更新時期が異なるため、チーム異動後もスタッフがアクセス権を保持しています。セキュリティチームは、従業員向けの単一のサインイン、一元的に割り当てられるアカウントアクセス、および退職者のアクセスを確実に削除する方法を求めています。
+:::
 
 ## 知っておくべきこと
 
@@ -56,22 +89,26 @@ AWSは、可能な場合にはパスキーやセキュリティキーなどの�
 | IAMロールへの直接SAMLフェデレーション | 組織のSAML IdP | ロールの信頼関係とIdPによるロール選択 | 既存のSAMLポータル、または定義済みの直接フェデレーション統合 |
 | 個別のIAMユーザー | 各アカウントのIAMユーザー認証情報 | ローカルのIAMポリシーとグループ | IAMユーザーアイデンティティが特に必要な限定的なケース |
 
-## よくある落とし穴
+:::predict 証拠の確認: エンジニアが異動しましたが、複数のアカウントにIAMユーザーが残り、アクセス削除の時期も異なります。このライフサイクル上の問題に対処する制御は何ですか。
+組織のIDプロバイダーで従業員認証を一元化し、一元管理するフェデレーションを通じてアカウントアクセスを割り当てます。退職者のIDプロバイダー上の割り当てを削除し、アカウントアクセスが取り消されたことを確認します。フェデレーションでは別途作成されたIAMユーザーは自動削除されないため、それらも確認します。
+:::
 
+:::warning よくある落とし穴
 - **IdPへのサインイン成功をAWS認可の証明とみなす。** アカウント割り当て、ロールの信頼関係、ロールの権限を別々の段階として確認します。
 - **従業員ごとに各アカウントでIAMユーザーを維持する。** 重複する長期認証情報や分散したライフサイクル更新を減らすため、従業員向けのフェデレーション経路を優先します。
 - **一元管理だからと広範なアクセス許可セットを付与する。** 一元的なプロビジョニングは、適切なアクセスと同じ効率で過剰なアクセスも配布できます。
 - **SAMLプロバイダーとロールのアクセス許可ポリシーを混同する。** プロバイダーと信頼ポリシーはロールを引き受けられる主体を定め、ロールポリシーは実行できるアクションを許可します。
 - **グループからの削除で発行済みセッションが即座に取り消されると思い込む。** アクティブな一時認証情報についてインシデント対応手順に従い、プロビジョニング解除の動作を検証します。
 - **特権サインインに単一の弱い復旧経路を使う。** 影響の大きいアイデンティティを強力なMFAで保護し、通常の制御を弱めずに復旧をテストします。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 従業員の認証とAWSロールの認可を区別する。
 - 複数アカウントにまたがる従業員アクセスには、一元管理されたIAM Identity Centerの割り当てを選ぶ。
 - IdP、信頼されたIAMロール、STS、一時認証情報を通るSAML認証の流れをたどる。
 - 障害がアイデンティティソース、アカウント割り当て、ロールの信頼関係、権限のどこで発生しているかを診断する。
 - 安全で追跡可能なアクセスを維持するMFAとライフサイクル制御を選択する。
+:::
 
 ## まとめ
 

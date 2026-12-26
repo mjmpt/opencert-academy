@@ -1,15 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: pt-br
 id: awsscs-l-037
+exam: aws-security-specialty
+objective_ids:
+- awsscs-governance-6.2
+lang: pt-br
 title: Implantação de linhas de base de contas com StackSets
-summary: Use StackSets com reconhecimento da organização para implantar linhas de base de segurança aprovadas de forma consistente
-  à medida que contas são adicionadas e mudam de unidades organizacionais.
+summary: Use StackSets com reconhecimento da organização para implantar linhas de base de segurança aprovadas de forma consistente à medida que
+  contas são adicionadas e mudam de unidades organizacionais.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-associate-stackset-with-org.html
+  title: Create CloudFormation StackSets with service-managed permissions
+  checked: '2026-12-13'
+  expect:
+  - StackSet can target your entire organization
+  - StackSet can target your entire organization
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html
+  title: StackSets concepts
+  checked: '2026-12-13'
+  expect:
+  - With service-managed permissions, you can deploy stack instances to accounts managed by AWS Organizations
+  - automatic deployments to accounts that you add to your organization in the future
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain6.html
+  title: SCS-C03 Domain 6
+  checked: '2026-12-13'
+  expect:
+  - Implement a secure and consistent deployment strategy for cloud resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: SCS-C03, in use beginning 2025-12-02
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa de software de saúde tem contas separadas de produção, desenvolvimento e segurança no AWS Organizations. Auditores descobrem que algumas contas não têm um gravador de configuração padrão nem um parâmetro de contato para incidentes. A equipe de plataforma precisa implantar uma linha de base aprovada nas contas-membro existentes e garantir que as contas recém-criadas também a recebam, sem depender de um engenheiro para se lembrar de uma lista de verificação.
+:::
 
 ## O que você precisa saber
 
@@ -59,22 +89,72 @@ Se uma instância falhar, não amplie as permissões imediatamente nem tente de 
 | StackSet autogerenciado | A equipe cria funções de administração e execução | Contas nas quais as funções e a relação de confiança estão configuradas | A equipe mantém a configuração das funções e a seleção dos destinos |
 | Stack manual por conta | Credenciais e permissões locais | Conta selecionada individualmente | Novas contas exigem uma ação separada |
 
-## Erros comuns
+:::predict Várias contas membro existentes não têm o gravador de configuração aprovado nem o parâmetro de contato para incidentes. Qual abordagem de implantação atende às contas atuais e futuras?
+Use um StackSet direcionado às unidades organizacionais aprovadas para as contas membro existentes e configure a implantação automática para novas contas. Depois, verifique o status das instâncias e a presença dos recursos.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-037-stackset-branch",
+  "type": "branch",
+  "title": "Implante a configuração básica da conta",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "As contas de produção existentes não têm o gravador aprovado. Qual destino de StackSets a equipe de plataforma deve revisar antes da implantação?",
+      "choices": [
+        {
+          "label": "Direcione às unidades organizacionais de produção aprovadas e valide a cobertura das contas.",
+          "verdict": "best",
+          "outcome": "A configuração básica está limitada às contas de carga de trabalho pretendidas.",
+          "explain": "O direcionamento por unidade organizacional deixa explícito o conjunto de contas da implantação.",
+          "next": "newaccounts"
+        },
+        {
+          "label": "Direcione a todas as unidades organizacionais sem verificar as exclusões.",
+          "verdict": "avoid",
+          "outcome": "Recursos podem ser implantados em contas não pretendidas.",
+          "explain": "Confirme o tratamento das contas de gerenciamento e especializadas antes de direcionar a implantação de forma ampla."
+        }
+      ]
+    },
+    "newaccounts": {
+      "prompt": "As contas membro atuais mostram a configuração básica. Como a equipe deve abranger as contas futuras?",
+      "choices": [
+        {
+          "label": "Habilite a implantação automática compatível e verifique as novas instâncias do StackSet.",
+          "verdict": "best",
+          "outcome": "As novas contas dentro do escopo recebem o fluxo de configuração básica aprovado.",
+          "explain": "A implantação automática atende à criação de contas após a implantação inicial."
+        },
+        {
+          "label": "Conte com os responsáveis pelas contas para lembrarem da lista de verificação manual.",
+          "verdict": "avoid",
+          "outcome": "A cobertura depende de uma etapa informal.",
+          "explain": "Um processo de implantação repetível fornece evidências mais sólidas."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Erros comuns
 - **Selecionar toda a organização como destino por hábito.** Primeiro, identifique quais OUs devem ser proprietárias do recurso e se a conta de gerenciamento deve ser excluída intencionalmente.
 - **Presumir que administradores delegados estão limitados a OUs.** A AWS concede a eles ampla capacidade de implantação na organização; proteja adequadamente a conta delegada.
 - **Esquecer os pré-requisitos do acesso confiável.** Verifique se a organização está no modo com todos os recursos habilitados e ative o acesso usando uma conta de administrador autorizada da conta de gerenciamento.
 - **Tratar a implantação automática como inofensiva.** Mudanças e remoções de contas podem alterar as instâncias de stack. Defina o comportamento de retenção e exclusão dos recursos antes de habilitá-la.
 - **Reutilizar recursos de modelo sem suporte.** StackSets gerenciados pelo serviço não oferecem suporte a stacks aninhados, macros ou transformações. Teste o fluxo do modelo real desde o início.
 - **Misturar a propriedade central e a das aplicações.** Mantenha os recursos da linha de base separados para que uma atualização do StackSet não passe a gerenciar acidentalmente workloads pertencentes a outra equipe.
+:::
 
-## Foco na prova
-
+:::exam-lens Foco na prova
 - Selecione permissões gerenciadas pelo serviço ao implantar centralmente em contas gerenciadas pelo AWS Organizations.
 - Diferencie a seleção de destinos por organização e OU da implantação entre organizações.
 - Reconheça o escopo do acesso confiável e dos administradores delegados.
 - Considere a implantação automática quando contas forem adicionadas ou movidas dentro das OUs selecionadas como destino.
 - Identifique as restrições de recursos dos modelos antes de escolher StackSets.
+:::
 
 ## Resumo
 

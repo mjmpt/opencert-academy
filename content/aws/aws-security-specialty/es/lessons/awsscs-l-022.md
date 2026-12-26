@@ -1,15 +1,52 @@
 ---
-exam: aws-security-specialty
-lang: es
 id: awsscs-l-022
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.3
+lang: es
 title: Segmente el tráfico de la VPC según los límites de confianza
-summary: Elija límites de subred, grupo de seguridad, ACL de red y firewall que coincidan con los flujos de la aplicación
-  y, luego, verifique las rutas resultantes.
+summary: Elija límites de subred, grupo de seguridad, ACL de red y firewall que coincidan con los flujos de la aplicación y, luego, verifique
+  las rutas resultantes.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain3.html
+  title: SCS-C03 Infrastructure Security task 3.3
+  checked: '2026-12-13'
+  expect:
+  - Design and troubleshoot network security controls
+  - Design network segmentation based on security requirements
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html
+  title: What is Amazon VPC?
+  checked: '2026-12-13'
+  expect:
+  - A subnet is a range of IP addresses in your VPC
+  - Use route tables to determine where network traffic
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html
+  title: Security groups
+  checked: '2026-12-13'
+  expect:
+  - A security group controls the traffic that is allowed to reach and leave the resources
+  - Security groups are stateful
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html
+  title: Network ACLs
+  checked: '2026-12-13'
+  expect:
+  - allows or denies specific inbound or outbound traffic at the subnet level
+  - NACLs are stateless
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa regional de análisis de datos de salud está trasladando un servicio de generación de informes a AWS. Su API pública, los procesos de trabajo de la aplicación y la base de datos comparten actualmente una subred, y una auditoría detectó reglas administrativas temporales que nunca se eliminaron. La solicitud de cambio pide establecer límites que restrinjan el movimiento lateral y, a la vez, mantengan el flujo documentado de API a proceso de trabajo y de proceso de trabajo a base de datos.
+:::
 
 ## Lo que necesita saber
 
@@ -58,21 +95,71 @@ La implementación se realiza por etapas. Primero, el equipo registra las rutas 
 
 Si la API no puede conectarse después del cambio, el operador traza una tupla de cinco elementos: dirección de origen, puerto de origen, dirección de destino, puerto de destino y protocolo. La tabla de enrutamiento confirma el siguiente salto. La ACL se comprueba en ambas direcciones y respetando el orden de las reglas. Se verifican las referencias de los grupos de seguridad y las asociaciones reales con las interfaces de red. VPC Flow Logs puede ayudar a determinar si el tráfico se aceptó o rechazó en los puntos de observación compatibles, pero no sustituye la comprobación de la intención de las rutas ni del estado de la aplicación.
 
-## Errores comunes
+:::predict Verificación de evidencia: La capa de aplicación necesita acceso a la base de datos por un puerto, pero su subred también aloja cargas de trabajo ajenas. ¿Qué límite debe restringir primero el equipo?
+Ubique la base de datos y las cargas de trabajo de aplicación en límites que reflejen su nivel de confianza y los flujos necesarios. Permita que el grupo de seguridad de la aplicación llegue a la base de datos por el puerto requerido y luego revise las rutas de la subred y las reglas de la ACL de red para detectar rutas no deseadas. Mantenga la regla acotada y valide el tráfico esperado y el denegado.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-022-subnet-boundary",
+  "type": "branch",
+  "title": "Revisar el límite de una subred",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Una subred de servicios tiene una ruta a una subred de base de datos, y la aplicación necesita TCP 5432. ¿Qué cambio limita mejor la ruta de la carga de trabajo?",
+      "choices": [
+        {
+          "label": "Permitir que el grupo de seguridad de la aplicación llegue al grupo de seguridad de la base de datos por TCP 5432.",
+          "verdict": "best",
+          "outcome": "El flujo necesario de la aplicación sigue disponible con una regla acotada para la carga de trabajo.",
+          "explain": "La regla especifica el origen, el destino y el puerto previstos.",
+          "next": "second"
+        },
+        {
+          "label": "Permitir que todos los servicios de la subred usen todos los puertos de la base de datos.",
+          "verdict": "avoid",
+          "outcome": "Las cargas de trabajo ajenas obtienen conectividad innecesaria.",
+          "explain": "Solo se necesita la conexión de la aplicación por TCP 5432. Permitir todos los puertos y orígenes supera ese requisito."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Flow Logs muestra la conexión esperada, pero una segunda subred ajena también puede llegar a la base de datos. ¿Qué debe hacer la revisión?",
+      "choices": [
+        {
+          "label": "Cerrar la revisión porque en los registros aparece la conexión esperada.",
+          "verdict": "avoid",
+          "outcome": "La subred ajena conserva el acceso a la base de datos.",
+          "explain": "El flujo esperado confirma una ruta que funciona. No descarta otras rutas permitidas por la configuración de red."
+        },
+        {
+          "label": "Inspeccionar las rutas de la subred y el alcance de las ACL de red, quitar la ruta innecesaria y volver a comprobar los flujos requeridos.",
+          "verdict": "best",
+          "outcome": "La aplicación mantiene el acceso a la base de datos mientras se elimina la ruta adicional.",
+          "explain": "Flow Logs revela el tráfico observado, mientras que la revisión de rutas y ACL puede identificar las rutas que aún son posibles."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - Tratar una subred como un firewall. Una subred define la ubicación y el rango de direcciones. Inspeccione por separado las tablas de enrutamiento y los controles de filtrado.
 - Usar un origen de toda la VPC para cada nivel. Limite las reglas a la carga de trabajo que necesita la conexión, preferiblemente mediante relaciones entre grupos de seguridad cuando sea posible.
 - Olvidar el tráfico de retorno de las ACL. Las ACL no tienen estado. Modele las direcciones de solicitud y respuesta, incluidos los rangos de puertos pertinentes.
 - Agregar un firewall sin cambiar las rutas. Confirme que la ruta prevista atraviese la inspección en ambas direcciones cuando sea necesario.
 - Suponer que la conectividad demuestra el principio de privilegio mínimo. Pruebe los flujos necesarios y prohibidos, y luego revise las reglas que los permitieron.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Relacione los grupos de seguridad, las ACL de red y los firewalls de red con su ámbito y comportamiento.
 - Separe las decisiones de enrutamiento de las decisiones de filtrado de paquetes.
 - Segmente las cargas de trabajo públicas, de aplicación y de datos según los límites de confianza documentados.
 - Trace ambas direcciones cuando intervenga un control sin estado.
 - Determine si una regla propuesta permite únicamente la relación prevista entre cargas de trabajo.
+:::
 
 ## Resumen
 

@@ -1,14 +1,44 @@
 ---
-exam: aws-security-specialty
-lang: ko
 id: awsscs-l-019
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.2
+lang: ko
 title: 강화된 컴퓨팅 이미지를 빌드하고 워크로드 역할을 할당합니다
 summary: 반복 가능한 이미지 기준선을 수립하고 머신, 작업, 실행 권한을 분리합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain3.html
+  title: 'Content Domain 3: Infrastructure Security'
+  checked: '2026-12-13'
+  expect:
+  - Design, implement, and troubleshoot security controls for compute workloads
+  - Design and implement hardened Amazon EC2 AMIs and container images
+- url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html
+  title: Security in Amazon EC2
+  checked: '2026-12-13'
+  expect:
+  - Managing the guest operating system and software deployed to the guest operating system
+  - Configuring the IAM roles that are attached to the instance
+- url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html
+  title: IAM roles for tasks
+  checked: '2026-12-13'
+  expect:
+  - task role
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 지역 결제 회사에는 수동으로 관리하는 이미지에서 EC2 인스턴스를 시작하는 세 팀이 있습니다. 한 이미지에는 오래된 진단 에이전트와 공유 SSH 키가 포함되어 있습니다. 보안 팀은 애플리케이션을 위한 통제된 기준선과 명확한 권한 경계가 필요합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -60,21 +90,71 @@ ECS의 경우 작업 정의에 별도의 역할을 지정합니다. 실행 역�
 
 애플리케이션이 액세스 거부를 보고할 때 관리자 정책을 연결해 문제를 해결하지 않습니다. 로그에서 API 작업, 리소스, 호출 ID를 식별합니다. 프로세스가 실제로 어떤 역할을 수임했는지 확인합니다. 그런 다음 범위가 좁은 정책 문을 조정하고 애플리케이션 경로를 테스트합니다. 여전히 액세스가 거부되면 작업 범위를 넓히기 전에 신뢰 정책, 권한 경계, 조직 정책, 리소스 정책을 검사합니다.
 
-## 흔한 실수
+:::predict 수동으로 관리하는 AMI에 공유 SSH 키가 들어 있고, 청구 작업자에는 관련 없는 애플리케이션도 사용하는 역할이 할당되어 있습니다. 다음 릴리스에서 무엇을 바꿔야 합니까?
+공유 키가 없는 검토된 이미지를 만들고 노출된 자격 증명을 제거 및 교체하며, 빌드 검사를 통과한 뒤에만 버전이 지정된 AMI를 배포합니다. 청구 작업자에게 필요한 설정 및 대기열 작업만 허용하는 전용 인스턴스 역할을 할당합니다. 역할 신뢰 관계와 권한을 확인한 다음 시작된 인스턴스에 의도한 프로파일이 연결되었는지 살펴봅니다. 컨테이너 작업에서는 애플리케이션 권한을 작업 역할에 두고 서비스 시작 권한을 실행 역할에 둡니다. 배포와 함께 이미지 버전과 역할 대응 관계를 기록합니다.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-019-image-role-branch",
+  "type": "branch",
+  "title": "이미지와 워크로드 신원 수정",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "공유 SSH 키가 AMI에 포함되어 있고 청구 작업자가 광범위한 역할을 공유합니다. 개선 계획에 무엇을 포함해야 합니까?",
+      "choices": [
+        {
+          "label": "AMI를 그대로 두고 작업자에게 관리자 정책을 추가합니다.",
+          "verdict": "avoid",
+          "outcome": "모든 이미지 사본에 자격 증명이 남고 실행 중 접근 권한도 넓어집니다.",
+          "explain": "광범위한 권한을 추가해도 이미지 출처나 노출된 자격 증명 문제는 해결되지 않습니다."
+        },
+        {
+          "label": "키를 제거하고 교체한 뒤 이미지를 다시 만들고 작업자 전용 역할의 범위를 제한합니다.",
+          "verdict": "best",
+          "outcome": "새로 시작하는 인스턴스에는 물려받은 자격 증명과 무관한 권한이 없습니다.",
+          "explain": "이미지 내용과 실행 시 신원은 별도 통제이므로 둘 다 수정해야 합니다.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "다시 만든 이미지가 검사를 통과했습니다. 배포 경계를 무엇으로 확인해야 합니까?",
+      "choices": [
+        {
+          "label": "시험 인스턴스를 시작해 승인된 이미지 버전과 연결된 역할을 확인합니다.",
+          "verdict": "best",
+          "outcome": "배포된 산출물과 실행 시 신원이 검토된 릴리스와 일치합니다.",
+          "explain": "실제 시작 상태를 살펴보면 템플릿과 다른 점을 발견할 수 있습니다."
+        },
+        {
+          "label": "이미지 검사 결과로 역할도 올바르다고 판단합니다.",
+          "verdict": "avoid",
+          "outcome": "산출물 검사는 연결된 실행 권한을 검증하지 않습니다.",
+          "explain": "이미지 출처와 역할 할당을 각각 확인합니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 실수
 - 개발자 키를 이미지에 미리 포함하면 모든 복사본에 자격 증명이 상속됩니다. 키를 제거하고 교체한 뒤 연결된 역할을 사용합니다.
 - 이미지 스캔을 완전한 보안 검토로 간주하면 안전하지 않은 구성과 과도한 런타임 권한을 놓칠 수 있습니다. 빌드와 ID를 별도로 검토합니다.
 - 컨테이너 코드에 실행 역할을 부여하면 시작 권한이 애플리케이션에 노출될 수 있습니다. 코드에는 작업 역할을, 서비스 작업에는 실행 역할을 사용합니다.
 - 서로 관련 없는 워크로드에서 하나의 역할을 재사용하면 사고를 격리하기 어려워집니다. 애플리케이션과 목적에 따라 역할을 분리합니다.
 - 규정 준수 이미지가 규정 준수 인스턴스를 보장한다고 가정하면 출시 후 변경을 간과하게 됩니다. 실제 플릿을 모니터링하고 깨끗한 기준선에서 다시 빌드합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 반복하고 검증할 수 있는 강화된 AMI 또는 컨테이너 이미지 프로세스를 선택합니다.
 - EC2 인스턴스 프로파일과 이 프로파일이 전달하는 IAM 역할 권한을 구분합니다.
 - ECS 작업 권한과 실행 권한을 구분합니다.
 - 정책을 변경하기 전에 애플리케이션 코드가 사용하는 보안 주체를 추적합니다.
 - 이미지 출처 정보와 런타임 플릿 가시성을 결합합니다.
+:::
 
 ## 요약
 

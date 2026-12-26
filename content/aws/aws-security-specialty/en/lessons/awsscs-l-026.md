@@ -42,9 +42,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company runs a document processor on Amazon EC2, deploys infrastructure from a hosted CI system, and operates a reporting service in a separate AWS account. A former deployment key was copied into a build variable and remained active after the project moved teams. The security team needs each workload to prove its identity without storing reusable IAM access keys in code or image files.
+:::
 
 ## What you need to know
 
@@ -93,22 +93,26 @@ For the reporting service in a separate account, let its execution role assume a
 
 When diagnosing a failure, separate token acquisition, role assumption, credential refresh, and service authorization. An expired or rejected OIDC token points to issuer, audience, subject, or job configuration. An STS access denied response points to trust or source permissions. Credentials that work initially and fail later may indicate that the application cached them rather than using a refreshing provider. A service-level access denial after role assumption requires review of identity policies, resource policies, permission boundaries, and organization controls.
 
-## Common pitfalls
+:::predict Evidence check: A build runner currently stores an IAM access key in its configuration, and the workload supports OIDC federation. What credential path should replace the stored key?
+Configure the workload to obtain temporary role credentials through the supported OIDC trust relationship. Restrict the role trust to the expected identity claims and grant only the build actions required. Validate credential issuance and permissions, then revoke and remove the long-lived key from the runner configuration.
+:::
 
+:::warning Common pitfalls
 - **Embedding an IAM access key in a container image.** Use a role or OIDC flow so the workload obtains temporary credentials at runtime.
 - **Giving the EC2 role permissions for every process on a shared host.** Separate workloads or use service-level roles where available.
 - **Trusting an OIDC issuer without claim conditions.** Restrict which workload identity can exchange its token for the role.
 - **Assuming the role trust policy grants service permissions.** Trust controls assumption; permissions policies control actions.
 - **Caching temporary credentials past their expiration.** Use a supported provider that refreshes them and handle refresh errors.
 - **Assuming an assumed role guarantees access to a resource.** Check resource policies, KMS key policies, and organization controls as well.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Replace embedded long-term keys with workload roles and temporary credentials.
 - Match EC2 applications to an instance profile and role-based credential delivery.
 - Use OIDC federation for compatible external automation without stored AWS secrets.
 - Evaluate both the caller's authority to assume a role and the target role's trust policy.
 - Troubleshoot authentication failure separately from authorization failure.
+:::
 
 ## Summary
 

@@ -1,14 +1,39 @@
 ---
-exam: aws-security-specialty
-lang: zh-hans
 id: awsscs-l-018
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.1
+lang: zh-hans
 title: 保护源站并控制滥用请求速率
 summary: 结合边缘速率控制与源站访问限制，确保公共客户端无法绕过预定的检查点。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/web-acl.html
+  title: Configuring protection in AWS WAF
+  checked: '2026-12-13'
+  expect:
+  - exceed a specified number of requests in a single minute
+  - you can associate it with your resources to begin providing protection for them
+- url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html
+  title: What is Amazon CloudFront?
+  checked: '2026-12-13'
+  expect:
+  - origin server stores the original, definitive version
+  - keeping objects private and controlling who accesses them
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家票务公司发现，在热门活动开售期间，其搜索 API 遭受自动化流量突发攻击。CloudFront 提供公共主机名，AWS WAF 已与该分配关联，但 Application Load Balancer 仍有一个公共 DNS 名称。安全团队需要减轻滥用请求带来的压力，同时确保客户端无法在未经过边缘控制的情况下访问源站。
+:::
 
 ## 需要了解的内容
 
@@ -59,22 +84,26 @@ CloudFront 缓存可以减少到达源站的请求，但缓存行为必须符合
 
 这一顺序很重要，因为即使 WAF 配置正确，过于激进的源站限制仍可能导致中断。反过来，经过调优的 WAF 对于通过未受保护的源站路径进入的请求也无效。应将 ACL 和源站策略作为协调变更来实施，并明确负责人和回滚条件。
 
-## 常见陷阱
+:::predict 搜索流量突然激增，但 ALB 仍有可绕过 CloudFront 的公共 DNS 名称。团队是否只依赖 WAF 速率规则？
+不应这样做。首先建立一条路径，将源站直接访问限制为预期的 CloudFront 分配，然后分别验证公共边缘路径和直接访问源站的行为。速率规则可以降低关联 Web ACL 上匹配请求造成的压力，但无法关闭通往 ALB 的独立路径。根据观察到的正常流量设置特定路径的阈值，在阻止请求前先评估，并在强制执行后同时监控合法搜索请求和源站负载。
+:::
 
+:::warning 常见陷阱
 - **将速率阈值视为通用标准。** 在启用拦截前，应针对每条路径和客户端行为确定正常速率。
 - **信任任意转发的客户端 IP 标头。** 仅使用可信代理路径建立的身份值。
 - **让源站仍可通过公共网络访问。** 直接测试源站并限制绕过访问。
 - **假设删除 DNS 记录就能关闭访问。** 单独验证网络可达性和源站侦听器。
 - **将个性化内容作为公共内容缓存。** 检查经过身份验证或动态响应的缓存键、标头和行为。
 - **只依靠 WAF 速率控制制定 DDoS 计划。** 将应用控制与适当的 DDoS 防护和容量响应相结合。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 使用基于速率的 WAF 规则，对超过定义速率且符合条件的请求进行计数或拦截。
 - 评估聚合条件以及共享客户端带来的误报风险。
 - 确保源站访问无法绕过 CloudFront 及其 Web ACL。
 - 区分应用请求筛选、缓存和 DDoS 缓解。
 - 安全变更期间验证所有主机名和源站路径。
+:::
 
 ## 总结
 

@@ -1,14 +1,44 @@
 ---
-exam: aws-security-specialty
-lang: zh-hans
 id: awsscs-l-017
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.1
+lang: zh-hans
 title: 使用日志记录和受控变更管理边缘规则
 summary: 使用 AWS WAF 日志、指标和分阶段的规则操作，在不丢失证据或影响可用性的情况下排查边缘安全问题。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/logging.html
+  title: Logging AWS WAF protection pack traffic
+  checked: '2026-12-13'
+  expect:
+  - detailed information about traffic that is analyzed by your web ACL
+  - CloudWatch Logs log group
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/web-acl-testing.html
+  title: Testing and tuning your AWS WAF protections
+  checked: '2026-12-13'
+  expect:
+  - test and tune it in a staging or testing environment
+  - count mode with your production traffic
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/web-acl.html
+  title: Configuring protection in AWS WAF
+  checked: '2026-12-13'
+  expect:
+  - propagation time can be from a few seconds to a number of minutes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某医疗预约服务将其公共 API 部署在 CloudFront 后面，并关联了一个 AWS WAF Web ACL。启用托管规则组后，部分移动客户端间歇性收到 403 响应，而源站报告许多其他调用均成功响应。值班安全工程师需要在更改强制执行设置之前，获取能够将边缘决策与规则、请求及受影响的发布版本关联起来的证据。
+:::
 
 ## 需要了解的内容
 
@@ -51,22 +81,72 @@ Web ACL 及相关资源的变更可能需要数秒到数分钟才能传播，不
 
 对于定期运维，可围绕有意义的指标创建警报，例如被阻止请求意外增加，同时配套提供指向日志和受影响路径的运行手册。请求突然增加可能由攻击、客户端发布缺陷或规则推出引起。扩大允许条件之前，响应流程应先对这些原因进行分类。警报阈值应符合服务的正常流量情况和约定的响应目标。
 
-## 常见陷阱
+:::predict 启用托管规则组后，移动客户端间歇性收到 403 响应，但部分源站调用成功。值班工程师在修改规则前应收集哪些证据？
+先根据失败请求的时间戳和路径，关联 WAF 日志、CloudFront 记录与应用日志，再检查 WAF 中终止处理的规则和操作。对比受影响客户端请求与成功请求，并记录发布版本、请求头和请求格式，不要收集不必要的个人数据。如果证据表明存在误报，应采用范围狭窄的范围缩减或例外规则，并在强制执行前用计数模式测试。保持规则组对其他流量启用，记录变更，并在部署后确认移动端流程和安全信号。
+:::
 
+```oca-lab
+{
+  "id": "awsscs-017-waf-branch",
+  "type": "branch",
+  "title": "追查间歇性边缘拒绝",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "更改托管规则组后，移动客户端报告间歇性收到 403 响应。工程师首先应检查什么？",
+      "choices": [
+        {
+          "label": "关联失败请求在 WAF、CloudFront 和应用中的证据。",
+          "verdict": "best",
+          "outcome": "由此可以确定拒绝请求的层和终止处理的规则。",
+          "explain": "仅凭状态码无法确定是哪一层拒绝了请求。",
+          "next": "second"
+        },
+        {
+          "label": "收到 403 报告后，禁用整个 Web ACL。",
+          "verdict": "avoid",
+          "outcome": "这样会移除所有边缘防护，却没有找出匹配条件。",
+          "explain": "利用请求证据定位规则和受影响的流量。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "日志显示某条规则错误匹配了移动端请求格式。应如何受控调整？",
+      "choices": [
+        {
+          "label": "用空 ACL 替换托管规则组。",
+          "verdict": "avoid",
+          "outcome": "此更改会移除无关防护，且无法针对问题根源。",
+          "explain": "将更改范围限制在有证据支持的误报上。"
+        },
+        {
+          "label": "添加范围狭窄的例外规则，使用计数模式测试，然后验证移动端流程。",
+          "verdict": "best",
+          "outcome": "误报得到处理，同时其他防护仍保持启用。",
+          "explain": "范围明确的更改可在强制执行前接受审查，并在发布后进行检查。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见陷阱
 - **把 403 当作诊断结论。** 关联 WAF、CloudFront 和应用程序证据，确定拒绝请求的层。
 - **把采样视为完整历史。** 对于需要详细记录的调查，应启用并保护合适的日志目标。
 - **为修复单个端点而更改宽泛的规则组。** 针对具体匹配进行调整，并重复测试无关路由。
 - **忽略日志中的数据泄露风险。** 在每个目标中限制访问、保留期限、导出内容和敏感字段。
 - **假定回滚会立即生效。** 回滚配置传播后，观察受影响的边缘位置。
 - **只发出警报却没有响应路径。** 将指标与日志查询、责任人和可执行的运行手册配套使用。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 调查人员需要请求和匹配规则的详细信息时，选择 WAF 日志记录。
 - 区分日志记录、采样和 Security Lake 收集设置。
 - 沿着从查看者经过 WAF 到源站的路径追踪被阻止的请求。
 - 使用计数模式、范围精确的例外和有代表性的验证来排查误报。
 - 在变更规划中考虑传播、回滚和敏感日志数据。
+:::
 
 ## 总结
 

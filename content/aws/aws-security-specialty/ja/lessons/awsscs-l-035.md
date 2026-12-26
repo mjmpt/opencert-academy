@@ -1,14 +1,41 @@
 ---
-exam: aws-security-specialty
-lang: ja
 id: awsscs-l-035
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-governance-6.1
+lang: ja
 title: セキュリティ責任に基づいてアカウント境界を構築する
 summary: AWS アカウントと委任されたサービスを整理し、中央のガバナンスのもとでチームが独立して運用できるようにします。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html
+  title: Terminology and concepts for AWS Organizations (AWS)
+  checked: '2026-12-13'
+  expect:
+  - collection of AWS accounts
+  - management account
+  - organizational units
+- url: https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html
+  title: What Is AWS Control Tower? (AWS)
+  checked: '2026-12-13'
+  expect:
+  - multi-account environment
+  - Account Factory
+  - centralized governance
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の医療事業者は、AWS アカウントを1つから12個に増やしました。アプリケーションチームは本番リソースを実験用リソースと共有しており、財務部門はコストを明確に割り当てられず、セキュリティチームには組織全体のツールを実行するための分離された場所がありません。クラウド責任者は、チームがデプロイできる一方で、中央スタッフがガバナンスと監査のアクセスを維持できるアカウント境界を設定する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -53,15 +80,15 @@ SCP はルートユーザーを含むメンバーアカウントに適用され�
 確認用のアカウントマップは、次のようになります。
 
 ```text
-Organization root
-├── Security OU
-│   └── Security tooling account
-├── Production OU
-│   ├── Patient portal account
-│   └── Claims account
-└── Nonproduction OU
-    ├── Development account
-    └── Sandbox account
+組織のルート
+├── セキュリティOU
+│   └── セキュリティ運用アカウント
+├── 本番OU
+│   ├── 患者ポータルアカウント
+│   └── 保険請求アカウント
+└── 非本番OU
+    ├── 開発アカウント
+    └── サンドボックスアカウント
 ```
 
 まず、すべての機能が有効な組織を作成するか、既存の組織を確認します。次に、セキュリティ OU とワークロード OU を設定します。Control Tower 環境では、設定済みのアカウントベースラインを適用してガバナンスに登録するため、新しいアカウントを Account Factory からプロビジョニングします。AWS は、Control Tower で管理する組織が Account Factory またはその API を使用して新しいアカウントを作成することを推奨しています。Organizations から直接作成したアカウントは、自動的に登録されない場合があります。
@@ -74,22 +101,26 @@ OU に SCP を適用する前に、デプロイと運用で使用される API �
 
 最後に、アカウント自体からテストします。中央スタッフが承認済みロールを引き受けられること、ワークロードの所有者が想定されたタスクを完了できること、ログが中央の送信先に到着することを確認します。アカウント作成と組織変更に関する CloudTrail イベントを確認します。アカウントの移動に成功したことは、階層が変更されたことを示しますが、すべての統合や運用手順が引き続き機能することまでは証明しません。
 
-## よくある落とし穴
+:::predict プロバイダーは、十二個のアカウントにわたってセキュリティツールを分離し、コストの所有者を明確にする必要があります。クラウド責任者は共有セキュリティ運用をどこに配置すべきですか？
+サポート対象の共有ツールには専用のメンバーセキュリティアカウントを使用し、組織のガバナンスと監査アクセスは明示的なロールで管理します。
+:::
 
+:::warning よくある落とし穴
 - 共有セキュリティツールを管理アカウントに置くと、日常的なミスの影響が大きくなります。サポートされている場合は、専用のメンバーアカウントを使用してください。
 - SCP を許可ポリシーだと誤解すると、必要な権限が不足します。必要な IAM 権限付与もアタッチしてください。
 - SCP が管理アカウントのユーザーを制限すると考えるのは誤りです。そのアカウントは、別個のアイデンティティ制御と運用制御で保護してください。
 - Control Tower 環境で Organizations から直接アカウントを作成すると、Control Tower に登録されないことがあります。ガバナンスに沿ったプロビジョニングには Account Factory またはその API を使用してください。
 - パイロットなしでルートレベルの拒否を適用すると、組織全体で必要なサービスが停止することがあります。パイロット OU でテストし、最初にサービスの使用状況を確認してください。
 - 部門だけを基準に OU を構成すると、本番と開発の制御が混在することがあります。ポリシーと運用のニーズに沿って整理し、報告の詳細にはタグを使用してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 管理、セキュリティツール、ワークロードを分離するマルチアカウント構成を選択する。
 - Organizations のアカウント階層と Control Tower のランディングゾーンのオーケストレーションを区別する。
 - SCP による権限の上限と IAM による権限付与の違いを認識する。
 - ポリシーの適用先を計画する際に OU の継承を考慮する。
 - 組織で採用されているガバナンスのワークフローを通じてアカウントをプロビジョニングする。
+:::
 
 ## まとめ
 

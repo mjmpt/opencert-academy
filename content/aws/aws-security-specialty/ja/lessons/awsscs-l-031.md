@@ -1,14 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: ja
 id: awsscs-l-031
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.2
+lang: ja
 title: AWSストレージサービス全体で保存時の暗号化を適用する
 summary: 新しいデータ、既存のデータ、スナップショット、復旧経路に適用するストレージ暗号化制御を選択します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-encryption.html
+  title: Setting default server-side encryption behavior for Amazon S3 buckets
+  checked: '2026-12-13'
+  expect:
+  - Amazon S3 encrypts an object before saving it to disk
+  - Amazon S3 will enable encryption by default
+- url: https://docs.aws.amazon.com/ebs/latest/userguide/encryption-by-default.html
+  title: Enable Amazon EBS encryption by default
+  checked: '2026-12-13'
+  expect:
+  - Encryption by default has no effect on existing EBS volumes or snapshots
+  - Region-specific setting
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html
+  title: Encrypting Amazon RDS resources
+  checked: '2026-12-13'
+  expect:
+  - Data that is encrypted at rest includes the underlying storage
+  - Amazon RDS uses an AWS Key Management Service key
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 医療分析チームは、暗号化されていないオブジェクトのアップロード、データベースのスナップショット、ブロックボリュームに関する監査指摘への対応を進めています。監査人は、デフォルトを有効にすると既存のデータも変わるのかどうかも尋ねています。プラットフォームの責任者は、新しい書き込みを保護し、古いリソースの移行計画も含めた、サービスごとの導入計画を必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -67,20 +98,24 @@ RDSでは、責任者が選択したキーを使って暗号化済みスナッ�
 5. 読み取り、書き込み、バックアップ、復旧の各ロールでキーへのアクセスをテストします。
 6. 証跡を記録し、移行が承認されるまでロールバック用のデータを保持します。
 
-## よくある落とし穴
+:::predict 監査台帳では古い未暗号化 EBS ボリュームが見つかりましたが、デフォルトの暗号化が有効なのは対象リージョンだけです。未解決の指摘事項は何ですか？
+既存のボリュームとスナップショットは変更せず、暗号化したコピーと置換用ボリュームを計画し、保護された復旧経路を検証します。
+:::
 
+:::warning よくある落とし穴
 - **デフォルト設定が遡って適用されると思い込む。** S3とEBSのデフォルト設定は、今後の操作に適用されます。レガシーデータは別途棚卸しして変換します。
 - **主要なリソースだけを確認する。** RDSのバックアップ、スナップショット、レプリカも暗号化の影響を受けるため、復旧計画に含める必要があります。
 - **サービスロールをテストせずにカスタマーマネージドキーを使用する。** 必要なプリンシパルがキーを使用できないと、データを利用できなくなる可能性があります。
 - **アカウントのデフォルト設定がすべてのリージョンを対象とすると考える。** EBSのデフォルト暗号化はリージョンごとに個別に設定します。
 - **移行コストやダウンタイムを考慮しない。** スナップショットコピー、置き換え用ボリューム、データベースの復元には時間と容量が必要であり、切り替えのテストも必要です。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 暗号化制御をS3、EBS、RDSに対応づけ、新しいリソースと既存データを区別する。
 - SSE-KMSによってキーのポリシーを制御でき、キー権限への依存が生じることを認識する。
 - インスタンスの暗号化で保護されるRDSの成果物を説明する。
 - 既存リソースが暗号化されていない場合に、変換または移行方法を選択する。
+:::
 
 ## まとめ
 

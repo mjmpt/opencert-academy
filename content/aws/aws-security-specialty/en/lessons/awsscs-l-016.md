@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional retailer serves its storefront through Amazon CloudFront, with an Application Load Balancer as the origin. During a promotion, credential stuffing and injection probes rise sharply, while customer support reports that some normal checkout requests are already failing. The security engineer must put request controls at the public edge, preserve the origin path, and prove that new rules will not block legitimate buyers.
+:::
 
 ## What you need to know
 
@@ -86,22 +86,26 @@ resource "aws_wafv2_web_acl_association" "storefront" {
 
 Provider and resource syntax can change, so validate the exact resource schema against the AWS provider version in use. The security review should also inspect the web ACL's rules, default action, scope, logging configuration, and origin restrictions. Association alone does not demonstrate that a rule is effective or safe.
 
-## Common pitfalls
+:::predict Checkout requests are already failing during the promotion, and the proposed WAF rule matches both probes and some normal requests. Should the team switch the rule directly to blocking?
+No. Keep the candidate rule in a count or otherwise non blocking evaluation state while reviewing sampled requests and logs for legitimate checkout matches. Confirm the ACL scope and association, identify the exact matching condition, and test representative customer requests. Narrow or exclude the condition only when the evidence supports the change, then deploy through the change process and monitor both blocked requests and service health. The origin remains a separate boundary, so verify its restriction independently from edge rule tuning.
+:::
 
+:::warning Common pitfalls
 - **Associating the wrong scope.** Check whether the protected service requires CloudFront or Regional scope before creating the ACL.
 - **Blocking on first observation.** Use staging and production count mode to find false positives before enforcement.
 - **Assuming the origin is protected by association.** Test whether the load balancer accepts direct public requests and restrict bypass paths.
 - **Using a broad exception for one false positive.** Bound exclusions to the specific rule, path, or request component that was investigated.
 - **Expecting instant global propagation.** Monitor during the documented propagation interval and verify behavior from relevant locations.
 - **Treating WAF as complete DDoS protection.** Match the control to the threat, and include Shield and origin capacity considerations where appropriate.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select a web ACL when controls must inspect and act on HTTP(S) request attributes.
 - Match CloudFront and Regional ACL scope to the protected resource.
 - Use count mode and representative testing to reduce false-positive risk.
 - Distinguish CloudFront delivery, WAF request filtering, and Shield DDoS protection.
 - Verify that an exposed origin cannot bypass the intended edge controls.
+:::
 
 ## Summary
 

@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional insurer reports that its central security account has no recent management events from a newly enrolled member account. The organization trail is enabled and older accounts still deliver. The on-call analyst must distinguish a destination failure from a Region enrollment or organization policy problem before changing access controls.
+:::
 
 ## What you need to know
 
@@ -90,22 +90,75 @@ Do not treat an IAM policy edit as a generic first step. A member account absent
 | Policy looks permissive but organization activity fails | Organization resource policy and service-linked role interaction | Explicit deny or organization policy |
 | No error but expected time range is empty | Confirm event time, Region, and delivery status | Search scope or delayed evidence |
 
-## Common pitfalls
+### Diagnostic review: compare one working member with the new account
 
+Use the same event category and Region for both accounts so the comparison isolates the enrollment change. Confirm the new account is still a member of the organization, that the organization trail includes it, and that the required management-event settings apply. Then inspect whether the trail reports a delivery failure and whether the central bucket policy permits the expected organization trail to write. A missing object can result from a coverage gap or a destination problem, so do not edit the bucket policy until the trail's delivery status is known. Check that the event was generated in a Region covered by the trail and that the time window includes the event. Preserve trail settings, account status, and delivery error details in the ticket before correcting one cause. After the change, verify a new event appears centrally and that other members continue to deliver. This controlled comparison reduces the risk of solving the symptom by granting broad write access to the destination or changing organization-wide settings unnecessarily.
+
+:::predict Older organization accounts deliver management events, but a newly enrolled account has no recent records in the security account; which checks separate coverage from destination failure?
+Check the member account's organization-trail and Region coverage, then inspect the trail's last delivery status and destination permissions in the security account. Compare a known event and object arrival from a working member; preserve current configuration evidence before making a scoped correction.
+:::
+```oca-lab
+{
+  "id": "awsscs-007-member-trail-diagnosis",
+  "type": "branch",
+  "title": "Separate new-account trail coverage from delivery",
+  "start": "compare",
+  "nodes": {
+    "compare": {
+      "prompt": "A newly enrolled account has no recent central management events, but older members continue delivering. What should the on-call analyst compare?",
+      "choices": [
+        {
+          "label": "Grant the new account broad access to the security bucket before checking the trail status.",
+          "verdict": "avoid",
+          "outcome": "A broad permission change is made without evidence that the destination rejected delivery.",
+          "explain": "The account may not be covered or the relevant Region may be outside scope. Preserve the current evidence and identify the failing boundary first."
+        },
+        {
+          "label": "Check member status, organization-trail coverage and Region scope, then compare the account’s last delivery status with a working member.",
+          "verdict": "best",
+          "outcome": "The analyst can determine whether the account is outside the trail or its records fail at delivery.",
+          "explain": "Both coverage and delivery can explain missing objects. Comparing the same settings and status against a working member narrows the cause.",
+          "next": "repair"
+        }
+      ]
+    },
+    "repair": {
+      "prompt": "The trail covers the member and Region, but its delivery status reports a bucket policy denial. What should follow?",
+      "choices": [
+        {
+          "label": "Change organization-wide Region settings because the bucket error mentions delivery.",
+          "verdict": "avoid",
+          "outcome": "The change targets scope even though the recorded failure is at the destination.",
+          "explain": "Use the error to select the correction. A bucket policy denial calls for a narrow destination fix, not an unrelated coverage change."
+        },
+        {
+          "label": "Make a scoped correction for the organization trail writer and confirm a fresh management event arrives centrally.",
+          "verdict": "best",
+          "outcome": "The repaired policy is validated with new evidence from the previously missing member.",
+          "explain": "A delivery error points to the destination boundary. Correct only the required writer condition and verify new object arrival and ongoing delivery."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Changing the S3 policy for every missing event.** Separate S3 status from CloudWatch Logs status and account coverage.
 - **Assuming multi-Region means every Region is enabled.** Check opt-in Region enrollment for the trail home Region.
 - **Treating a service-linked role as immune to explicit deny.** Inspect organization resource policies when the role's permissions look adequate.
 - **Reading an empty error field as proof of delivery.** Correlate status, timestamps, trail details, and destination data.
 - **Replacing a bucket before preserving the diagnostic.** Capture the error and trail configuration first, then make the narrow correction.
 - **Closing the incident after policy change alone.** Confirm a new event reaches the intended destination.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Use `get-trail-status` to identify which delivery channel reports an error.
 - Distinguish S3 bucket permissions from CloudWatch Logs role permissions.
 - Check opt-in Region enrollment when organization trail activity is missing for a member account.
 - Consider organization resource policies that can conflict with CloudTrail's service-linked role.
 - Validate recovery with a new event and destination evidence.
+:::
 
 ## Summary
 

@@ -1,15 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: pt-br
 id: awsscs-l-028
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-iam-4.2
+lang: pt-br
 title: Restrinja o acesso delegado com limites, tags e política de sessão
-summary: Escolha entre autorização baseada em função e baseada em atributos, use limites para delegar com segurança e investigue
-  permissões excessivas.
+summary: Escolha entre autorização baseada em função e baseada em atributos, use limites para delegar com segurança e investigue permissões excessivas.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html
+  title: Permissions boundaries for IAM entities
+  checked: 2026-12-13
+  expect:
+  - maximum permissions
+  - permissions boundary
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_iam-tags.html
+  title: Control access to IAM resources using tags
+  checked: 2026-12-13
+  expect:
+  - control access based on tags
+  - aws:PrincipalTag
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html
+  title: Policies and permissions in IAM
+  checked: 2026-12-13
+  expect:
+  - session policies
+  - do not grant permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe regional de operações precisa criar funções de aplicação durante implantações. Uma revisão recente constatou que uma função delegada atribuiu acesso de administrador a uma função temporária usada por um prestador de serviços. O responsável pela segurança na nuvem precisa permitir que a equipe crie funções aprovadas e, ao mesmo tempo, garantir que nenhuma função criada por ela exceda o conjunto de serviços permitido pela plataforma.
+:::
 
 ## O que você precisa saber
 
@@ -64,22 +94,26 @@ Para uma concessão inesperada, comece pela descoberta do IAM Access Analyzer e 
 
 Documente a decisão em um registro de autorização: responsável pela carga de trabalho, entidade principal confiável, ações permitidas, escopo do recurso, condições, limite, controles da organização e data da revisão. Inclua uma justificativa para recursos com curinga ou ações abrangentes. Para ABAC, especifique a autoridade sobre as tags e o vocabulário permitido. Isso ajuda os revisores a distinguir um compartilhamento intencional de um acesso externo acidental.
 
-## Armadilhas comuns
+:::predict Verificação de evidências: A função de implantação de produção pode criar funções de aplicação, e uma revisão constatou que ela poderia anexar permissões de administrador. Qual proteção deve limitar as permissões das funções que ela cria?
+Aplique um limite de permissões que restrinja o máximo de permissões disponíveis às funções delegadas e limite quais políticas e limites a função de implantação pode anexar. Confirme que o próprio limite não concede acesso e teste a função resultante com ações permitidas e proibidas.
+:::
 
+:::warning Armadilhas comuns
 - **Tratar um limite de permissões como uma política de função.** Ele define o teto. Anexe uma concessão separada que dê à função apenas as ações da tarefa.
 - **Permitir que operadores delegados alterem o teto.** Separe a criação rotineira de funções da elaboração dos limites e dos controles de anexação.
 - **Confiar em tags mutáveis.** Proteja as ações de gravação de tags e teste valores ausentes, malformados e divergentes.
 - **Usar uma função para cargas de trabalho sem relação entre si.** Uma política de sessão pode restringir uma sessão, mas necessidades distintas de confiança e ciclo de vida costumam exigir funções separadas.
 - **Tratar uma descoberta do Access Analyzer como automaticamente maliciosa.** Confirme a entidade principal e a finalidade de negócio, depois restrinja ou documente o acesso.
 - **Testar apenas o caso bem-sucedido.** Inclua testes negativos para outro projeto, uma tag ausente e uma ação fora do limite.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Selecione RBAC para responsabilidades estáveis e ABAC quando atributos confiáveis puderem ampliar a autorização com segurança.
 - Explique por que a governança de tags faz parte de um projeto de segurança ABAC.
 - Use um limite de permissões para restringir a criação delegada de funções, mantendo concessões de permissões separadas.
 - Reconheça que políticas de sessão restringem permissões temporárias e não concedem acesso adicional.
 - Investigue acesso não intencional com o Access Analyzer e falhas de autorização com simulação de políticas e revisão das políticas ativas.
+:::
 
 ## Resumo
 

@@ -1,14 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: zh-hans
 id: awsscs-l-027
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-iam-4.2
+lang: zh-hans
 title: 根据策略层和显式信任构建授权
 summary: 追踪身份、资源、权限边界、会话和组织策略如何组合，然后诊断跨账户角色访问失败。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html
+  title: Policies and permissions in IAM
+  checked: 2026-12-13
+  expect:
+  - resource-based policies
+  - identity-based policies
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html
+  title: Policy evaluation logic
+  checked: 2026-12-13
+  expect:
+  - explicit deny
+  - intersection
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html
+  title: Permissions boundaries for IAM entities
+  checked: 2026-12-13
+  expect:
+  - maximum permissions
+  - does not provide permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家媒体公司在一个中央 S3 账户中存储已批准的发布包。另一个生产账户中的构建角色必须读取一个前缀，而开发人员不得获得相同访问权限。部署在暂存环境中成功，但生产环境收到 `AccessDenied`。安全工程师需要找出缺失的授权层，同时避免将存储桶访问权限扩大到所有账户角色。
+:::
 
 ## 需要了解的内容
 
@@ -66,22 +97,72 @@ IAM 策略模拟器可以测试许多身份策略的效果和选定条件。它�
 
 进行最小权限审查时，先写下访问四元组，再编写策略：主体、操作、资源和必要条件。对于此工作负载，四元组是代入后的构建角色、`s3:GetObject`、发布对象 ARN 模式以及任何业务所需的上下文。除非构建过程确实需要列出对象键，否则不要包含 `s3:ListBucket`。如果需要列出对象键，应在存储桶 ARN 上单独授予该权限，并使用适当条件限制前缀。对象 ARN 和存储桶 ARN 属于不同的资源形式。
 
-## 常见陷阱
+:::predict 证据核查：生产构建角色的身份策略允许读取 S3，但中央存储桶拒绝访问，且其策略中列出了另一个角色。应检查哪一授权层？
+检查完整的跨账户授权路径。调用方需要一项允许该请求的身份策略，存储桶资源策略也必须授权预期的生产角色或主体。然后检查权限边界、会话策略和组织控制中是否存在明确限制。保留前缀范围，不要将访问权限扩大到所有角色。
+:::
 
+```oca-lab
+{
+  "id": "awsscs-027-cross-account-policy",
+  "type": "branch",
+  "title": "审查跨账户 S3 访问",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "某生产构建角色的身份策略允许访问一个 S3 前缀，但存储桶策略只列出了预发布角色。应更正什么？",
+      "choices": [
+        {
+          "label": "在存储桶策略中授权预期的生产角色，同时保留前缀限制。",
+          "verdict": "best",
+          "outcome": "资源策略现在列出了生产调用方，但没有扩大数据范围。",
+          "explain": "跨账户访问需要相关调用方授权层和资源授权层都予以授权。",
+          "next": "second"
+        },
+        {
+          "label": "再次将相同的前缀权限添加到生产身份策略。",
+          "verdict": "avoid",
+          "outcome": "存储桶策略仍然只列出预发布角色。",
+          "explain": "重复添加身份权限无法补上资源账户缺失的授权。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "更新后的请求仍被拒绝，而且该角色有权限边界。工程师应检查哪些证据？",
+      "choices": [
+        {
+          "label": "针对请求的操作检查权限边界，以及任何会话、组织或明确拒绝控制。",
+          "verdict": "best",
+          "outcome": "工程师可以在更改权限前找出限制请求的策略层。",
+          "explain": "身份策略中的允许规则无法覆盖明确限制，也无法越过排除该操作的权限边界。"
+        },
+        {
+          "label": "移除存储桶策略中的前缀限制，然后重试。",
+          "verdict": "avoid",
+          "outcome": "资源授权范围变得更广，却仍未说明请求被拒绝的原因。",
+          "explain": "更改资源范围无法查明权限边界或其他策略是否限制了此请求。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见陷阱
 - **混淆身份验证与授权。** 成功代入角色证明信任关系正常工作，但不能证明该角色可以读取请求的对象。
 - **把权限边界当作权限授权。** 权限边界可以限制角色的身份权限，但仍需要其他适用策略授予所请求的操作。
 - **认为 SCP 会授予访问权限。** SCP 允许某项操作，只表示该操作仍在组织最大权限范围内可用。身份仍然需要获得权限授权。
 - **把角色信任策略当作 S3 授权。** 信任策略控制 `AssumeRole`；存储桶策略和角色权限策略控制对象请求。
 - **只测试控制台路径。** 控制台可能会发出额外的 API 调用。应重现失败的 API 操作和资源，而不要把控制台操作成功视为证明。
 - **使用宽泛通配符消除拒绝。** 确定不匹配的是主体、操作、资源 ARN、条件还是防护措施，然后只修复对应的策略层。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分角色信任策略与授予角色会话的权限。
 - 确定跨账户访问何时需要资源侧和身份侧的双重授权。
 - 区分授权与权限边界、会话策略、SCP 或 RCP。
 - 应用显式拒绝优先原则，并理解并集与交集的情况。
 - 选择 IAM 策略模拟器和 Access Analyzer 作为诊断辅助工具，然后核实实际策略上下文。
+:::
 
 ## 总结
 

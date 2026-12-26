@@ -1,14 +1,44 @@
 ---
-exam: aws-security-specialty
-lang: zh-hans
 id: awsscs-l-038
+exam: aws-security-specialty
+objective_ids:
+- awsscs-governance-6.2
+lang: zh-hans
 title: 在资源发生变更前强制执行部署规则
 summary: 结合模板验证与部署时控制，以便及早发现不安全配置，并在强制执行点阻止这些配置。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-guard.html
+  title: Validate templates with Guard
+  checked: '2026-12-13'
+  expect:
+  - policy-as-code tool
+  - policy-as-code tool
+- url: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/creating-and-managing-hooks.html
+  title: Creating and managing CloudFormation Hooks
+  checked: '2026-12-13'
+  expect:
+  - evaluate your CloudFormation resources before allowing stack creation, modification, or deletion
+  - Set the Hook mode to either warn users about non-compliance or prevent non-compliant operations
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain6.html
+  title: SCS-C03 Domain 6
+  checked: '2026-12-13'
+  expect:
+  - Implement a secure and consistent deployment strategy for cloud resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: SCS-C03, in use beginning 2025-12-02
 ---
 
-## 场景
-
+:::brief 场景
 某金融服务团队发现，基础设施模板中的加密和公共访问设置不一致。构建流水线会检查语法，但开发人员仍然可以提交有效模板，创建暴露在外的存储资源。安全负责人希望开发期间能快速获得反馈，并设置一项集中控制，即使团队使用不同的流水线，也能评估堆栈操作。
+:::
 
 ## 需要了解的内容
 
@@ -61,22 +91,26 @@ rule storage_requires_encryption when %storage !empty {
 
 成熟的工作流会同时跟踪策略状态和推出覆盖范围。CI 检查通过并不能证明生产环境中的 Hook 已启用。Hook 发出警告也不能证明源代码管理中的所有模板都已检查。应记录规则版本、Hook 配置、目标账户和区域、模式以及例外负责人。在控制审查期间，应将这些记录与实际部署路径和账户清单进行对照。
 
-## 常见问题
+:::predict 模板通过了本地 Guard 语法检查，但团队可以通过不同流水线进行部署。什么机制能在操作时集中作出决策？
+使用配置适当的 CloudFormation Hook 来评估堆栈操作，并确认相关操作的执行模式和覆盖范围。
+:::
 
+:::warning 常见问题
 - **将 Guard 验证误认为能阻止部署。** 只有在流水线遵循检查结果时，CLI 检查才会阻止操作；如需在操作时进行评估，请使用 Hook。
 - **让 Hook 永远停留在警告模式。** 警告是证据，不是强制执行。应定义切换标准和负责人。
 - **编写含糊或范围过宽的规则。** 测试具体资源属性和有效例外，以避免漏报和不必要地阻止变更。
 - **假设 Hook 覆盖范围是全局的。** 应在实际配置中确认资源类型、操作、账户、区域和堆栈筛选条件。
 - **用策略检查代替访问控制。** Guard 和 Hooks 不能替代 IAM、组织防护机制或运行时检测。
 - **忽视规则维护。** 对规则进行版本管理、测试变更，并记录例外的审批人，以便控制要求始终清晰易懂。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分开发流水线中的模板验证与堆栈操作期间的评估。
 - 选择 Guard 对 JSON 或 YAML 配置执行策略即代码检查。
 - 了解 Hooks 可以对不合规操作发出警告或进行阻止。
 - 评估控制范围，包括资源类型、操作和部署位置。
 - 将部署策略与身份控制及部署后监控结合使用。
+:::
 
 ## 总结
 

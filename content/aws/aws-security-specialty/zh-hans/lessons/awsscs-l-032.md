@@ -1,14 +1,51 @@
 ---
-exam: aws-security-specialty
-lang: zh-hans
 id: awsscs-l-032
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.2
+lang: zh-hans
 title: 管理保护存储数据的 KMS 密钥
 summary: 将密钥管理与加密操作分开，并确保在轮换和恢复期间保留访问权限。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-default.html
+  title: Default key policy
+  checked: '2026-12-13'
+  expect:
+  - If you don't provide one, AWS KMS creates one for you.
+  - key administrators have permissions to manage the KMS key
+  - key users to use the KMS key
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/iam-policies.html
+  title: Using IAM policies with AWS KMS
+  checked: '2026-12-13'
+  expect:
+  - the key policy for the KMS key must give the account permission to use IAM policies
+  - IAM groups are not valid principals in a key policy
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html
+  title: Rotate AWS KMS keys
+  checked: '2026-12-13'
+  expect:
+  - enabling automatic key rotation
+  - change your applications or aliases to use the new KMS keys
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/deleting-keys.html
+  title: Delete an AWS KMS key
+  checked: '2026-12-13'
+  expect:
+  - data becomes unrecoverable
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家金融公司正在将 S3 导出文件和数据库备份迁移到客户管理的 KMS 密钥。在审核期间，安全团队发现一名工程师既可以重写密钥策略，也可以解密所有数据集。团队需要分离操作职责，并为保护留存备份的密钥制定安全的生命周期管理方案。
+:::
 
 ## 需要了解的内容
 
@@ -61,21 +98,71 @@ KMS 密钥策略是附加到密钥的资源策略。它规定谁可以管理密�
 
 对于每个密钥，请记录其用途、所属账户、区域、管理员角色、用户角色、集成服务、轮换设置、恢复流程和删除负责人。像审核身份权限变更一样审核密钥策略变更。在操作模型允许的情况下，将密钥管理和数据访问分配给不同角色。工作负载迁移后重新检查权限，因为过时的密钥授权许可可能会使访问权限保留得超出预期。
 
-## 常见陷阱
+:::predict 财务审查发现，一名工程师既能编辑 KMS 密钥策略，又能解密所有保留的备份。负责人应优先实施哪项控制？
+将策略管理与密钥使用分开，把这两类权限都限制给获批角色和数据集，并保留经过测试的备份访问恢复路径。
+:::
 
+```oca-lab
+{
+  "id": "awsscs-032-kms-duty-branch",
+  "type": "branch",
+  "title": "分离密钥职责",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "财务公司发现，一名工程师既能更改密钥策略，又能解密所有备份集。访问审查应建议什么？",
+      "choices": [
+        {
+          "label": "将密钥策略变更与获批的备份使用分开。",
+          "verdict": "best",
+          "outcome": "任何单一的常规角色都不能同时控制授权委派和明文访问。",
+          "explain": "分离职责，并将密钥使用范围限定为备份角色和所需密钥。",
+          "next": "rollout"
+        },
+        {
+          "label": "保留合并后的角色，并在工单中记录每次使用。",
+          "verdict": "avoid",
+          "outcome": "两次审查之间，宽泛的访问路径仍然可用。",
+          "explain": "工单不会减少长期策略权限和解密权限。"
+        }
+      ]
+    },
+    "rollout": {
+      "prompt": "在预定的恢复测试中，必须还原一份保留的备份。负责人首先应验证什么？",
+      "choices": [
+        {
+          "label": "为整个财务团队授予解密权限以进行测试。",
+          "verdict": "avoid",
+          "outcome": "测试会让访问范围超出恢复工作负载所需范围。",
+          "explain": "使用指定的还原角色，不要通过扩大访问范围来取消任何边界。"
+        },
+        {
+          "label": "确认还原角色可以使用密钥，并且策略负责人可以审查变更。",
+          "verdict": "best",
+          "outcome": "恢复访问经过测试，密钥管理也有明确的责任人。",
+          "explain": "还原工作流需要获授权的密钥使用权限，同时不能合并职责。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见陷阱
 - **认为 IAM 允许策略已足够。** 请确认密钥策略允许 IAM 委派，或直接指定该主体。
 - **将管理员和用户视为同一角色。** 策略管理员可以委派使用权限，因此应严格控制策略变更。
 - **将 IAM 组放入密钥策略。** 请使用有效的角色主体，或启用 IAM 委派并附加组策略。
 - **将轮换等同于用新密钥重新加密。** 材料轮换和迁移到新的 KMS 密钥满足不同的需求。
 - **只检查实时资源就删除密钥。** 留存的快照和备份可能在多年内仍需要该密钥。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 判断访问失败是由密钥策略、身份策略、授权许可还是端点策略导致的。
 - 区分密钥管理权限与加密操作权限。
 - 当团队成员经常变动时，选择 IAM 委派或角色主体。
 - 说明为什么旧密文仍需保留密钥材料，因此轮换不能免除这一需求。
 - 根据备份和恢复依赖项评估密钥删除操作。
+:::
 
 ## 总结
 

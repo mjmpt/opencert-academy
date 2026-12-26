@@ -1,14 +1,43 @@
 ---
-exam: aws-security-specialty
-lang: ja
 id: awsscs-l-021
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.2
+lang: ja
 title: ワークロードのセキュアな管理とアプリケーションのガードレール
 summary: 日常的なインバウンド管理をなくし、実行時ワークロードと生成AIワークロードに多層防御を適用します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain3.html
+  title: 'Content Domain 3: Infrastructure Security'
+  checked: '2026-12-13'
+  expect:
+  - Configure secure administrative access to compute resources
+  - Implement protections and guardrails for generative AI applications
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html
+  title: AWS Systems Manager Session Manager
+  checked: '2026-12-13'
+  expect:
+  - Session Manager provides secure node management without the need to open inbound ports, maintain bastion hosts, or manage SSH keys.
+- url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html
+  title: Security in AWS Lambda
+  checked: '2026-12-13'
+  expect:
+  - security, governance, and compliance for AWS Lambda
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある医療分析チームでは、運用担当者が共有踏み台ホストと長期間有効なSSHキーを使ってEC2ホストに接続しています。同じチームは、社内の運用手順書を取得できる生成AIアシスタントを追加しようとしています。セキュリティレビューでは、監査可能な管理と、安全でないモデルへの入力およびモデル出力に対する制御が求められています。
+:::
 
 ## 理解しておくべきこと
 
@@ -59,22 +88,26 @@ EC2 Instance Connectは、サポート対象の接続フローを使う別の管
 
 モデルサービスがタイムアウトしても、アプリケーションが認可を省略してはいけません。コンテンツフィルターが停止しても、制限のないデータをひそかに公開してはいけません。ログ記録が停止した場合は、機密性の高い操作に対してアプリケーションで定義した処理を実行してください。こうした動作を明示的に設定し、テストで確認します。最も安全なフォールバックは、低リスクの読み取り操作を許可しつつ状態変更をブロックすることかもしれませんが、その判断はシステムのリスク設計に基づく必要があります。
 
-## よくある落とし穴
+:::predict 証拠の確認: 分析チームは、Session Managerの利用対象を承認済みEC2インスタンスに限定し、セッションを記録できます。一方、アシスタントはユーザーが許可した運用手順書だけを取得します。踏み台サーバーを廃止する前に、セキュリティレビューで何を確認すべきですか。
+管理対象ノードへの接続、最小権限に基づくセッション権限とOS権限、ログの配信、そしてテスト済みの緊急時アクセスを確認します。アシスタントについては、取得時の認可と、すべてのツール操作に対するサーバー側検証を確認します。プロンプトの文言だけでは、どちらの境界も強制できません。
+:::
 
+:::warning よくある落とし穴
 - Systems Managerの接続を検証する前に踏み台ホストを削除すると、対応担当者がアクセスできなくなることがあります。通常時と緊急時の経路を先にテストしてください。
 - セッションアクセスを無害だと見なすと、ログイン後に付与されるオペレーティングシステムの権限を見落とします。接続とホストの権限の両方を制限してください。
 - VPCへの接続によってパブリックな呼び出しがブロックされると思い込むと、ネットワークのアウトバウンド通信と関数の認可を混同します。呼び出しポリシーを個別に確認してください。
 - データ漏えいを防ぐためのプロンプト指示に依存すると、取得したデータやツールが無防備なままになります。アプリケーションサービスでアクセスを強制してください。
 - 生成されたコマンドやクエリを直接実行すると、信頼できない出力に権限を与えることになります。構造化された引数を検証し、制約された操作を使ってください。
 - プロンプト全体を初期設定のままログに記録すると、機密データを不必要に保持する可能性があります。調査上の価値と保持期限を定めてください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 公開されるインバウンド経路を減らし、監査をサポートするマネージドな管理アクセスを選択する。
 - 管理セッションに必要なIAMとノードの前提条件を特定する。
 - コンピューティングサービスの実行時IDと呼び出し境界を確認する。
 - プロンプトインジェクション、過剰なツール権限、機密データの開示リスクを認識する。
 - モデルが開始する操作には、サーバー側の認可と検証を適用する。
+:::
 
 ## まとめ
 

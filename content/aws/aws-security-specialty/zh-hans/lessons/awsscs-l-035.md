@@ -1,14 +1,41 @@
 ---
-exam: aws-security-specialty
-lang: zh-hans
 id: awsscs-l-035
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-governance-6.1
+lang: zh-hans
 title: 围绕安全职责构建账户边界
 summary: 组织 AWS 账户和委派服务，使团队能够在集中治理下独立运作。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html
+  title: Terminology and concepts for AWS Organizations (AWS)
+  checked: '2026-12-13'
+  expect:
+  - collection of AWS accounts
+  - management account
+  - organizational units
+- url: https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html
+  title: What Is AWS Control Tower? (AWS)
+  checked: '2026-12-13'
+  expect:
+  - multi-account environment
+  - Account Factory
+  - centralized governance
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域性医疗服务提供商已从一个 AWS 账户扩展到十二个。应用团队在生产资源中混用实验项目，财务部门无法清晰地归属成本，而安全团队也没有独立环境来运行组织级工具。云平台主管必须设定账户边界，让团队能够部署，同时由中央人员保留治理和审计访问权限。
+:::
 
 ## 需要了解的内容
 
@@ -53,15 +80,15 @@ SCP 适用于成员账户，包括其根用户，但不影响管理账户中的�
 可供审查的账户映射可能如下所示：
 
 ```text
-Organization root
-├── Security OU
-│   └── Security tooling account
-├── Production OU
-│   ├── Patient portal account
-│   └── Claims account
-└── Nonproduction OU
-    ├── Development account
-    └── Sandbox account
+组织根节点
+├── 安全 OU
+│   └── 安全工具账户
+├── 生产 OU
+│   ├── 患者门户账户
+│   └── 理赔账户
+└── 非生产 OU
+    ├── 开发账户
+    └── 沙盒账户
 ```
 
 首先，创建或确认已启用所有功能的组织。接下来，建立安全和工作负载 OU。对于 Control Tower 环境，通过 Account Factory 预置新账户，使其获得已配置的账户基线并纳入治理。AWS 建议由 Control Tower 管理的组织通过 Account Factory 或其 API 创建新账户。直接通过 Organizations 创建的账户可能不会自动纳入管理。
@@ -74,22 +101,26 @@ Organization root
 
 收尾时，从账户本身进行测试。确认中央人员能够代入获批角色，工作负载所有者能够完成预期任务，并且日志到达中央目标位置。检查 CloudTrail 事件中的账户创建和组织更改记录。账户迁移成功只能证明层级结构已更改，并不能证明所有集成或操作流程仍然正常。
 
-## 常见陷阱
+:::predict 服务提供商需要隔离的安全工具和跨十二个账户的成本归属。云负责人应将共享安全运营放在哪里？
+将受支持的共享工具部署在专用的成员安全账户中，并通过明确的角色管理组织治理和审计访问。
+:::
 
+:::warning 常见陷阱
 - 将共享安全工具放在管理账户中会扩大日常错误的影响范围。在支持的情况下，使用专用成员账户。
 - 将 SCP 视为允许策略会导致缺少权限。还要附加所需的 IAM 授权。
 - 认为 SCP 会限制管理账户用户是错误的。应使用独立的身份和运营控制来保护该账户。
 - 在 Control Tower 下直接通过 Organizations 创建账户，可能导致账户未纳入 Control Tower 管理。使用 Account Factory 或其 API 进行受治理的账户预置。
 - 未经试点就应用根级拒绝策略，可能导致整个组织中的必要服务中断。先在试点 OU 中测试并检查服务使用情况。
 - 仅按部门构建 OU，可能会混合生产和开发控制。根据策略和运营需求组织账户，再使用标签补充报告所需的细节。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 选择能够分离管理、安全工具和工作负载的多账户结构。
 - 区分 Organizations 账户层级结构与 Control Tower 着陆区编排。
 - 识别 SCP 权限上限与 IAM 权限授权之间的区别。
 - 规划策略适用范围时考虑 OU 继承。
 - 通过组织采用的治理工作流程预置账户。
+:::
 
 ## 总结
 

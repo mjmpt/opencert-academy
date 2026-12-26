@@ -1,14 +1,39 @@
 ---
-exam: aws-security-specialty
-lang: pt-br
 id: awsscs-l-029
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.1
+lang: pt-br
 title: Imponha TLS nos limites de serviços públicos
 summary: Selecione e valide controles de TLS nos limites do Amazon S3 e do Application Load Balancer.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.html
+  title: Protecting data in transit with encryption (Amazon S3)
+  checked: '2026-12-13'
+  expect:
+  - HTTP transmits data in plain text
+  - aws:SecureTransport
+- url: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html
+  title: Security policies for your Application Load Balancer
+  checked: '2026-12-13'
+  expect:
+  - An HTTPS listener requires a security policy
+  - An HTTPS listener requires a security policy.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe de análise de dados de saúde recebe uploads de parceiros no Amazon S3 e disponibiliza um portal administrativo por meio de um Application Load Balancer (ALB). Uma auditoria constata que uma integração ainda envia solicitações HTTP e que o ALB tem políticas de TLS inconsistentes entre ambientes. A equipe precisa rejeitar solicitações não criptografadas ao S3 e usar uma política deliberada para o listener, mantendo um caminho avaliado para clientes antigos.
+:::
 
 ## O que você precisa saber
 
@@ -64,20 +89,70 @@ O comando retorna informações sobre os protocolos e as cifras da política. Co
 
 Durante a janela de alteração, implante a política de forma consistente em cada ambiente, verifique a configuração do listener após a implantação e faça uma solicitação TLS real de um cliente aprovado. Confirme também se o nome do host do certificado e a cadeia de confiança são validados; a criptografia TLS sem a validação correta da identidade não comprova que o cliente chegou ao serviço pretendido. Monitore os erros do aplicativo e os resultados dos handshakes. Mantenha a configuração anterior disponível para reversão, sujeita à aprovação de segurança.
 
-## Armadilhas comuns
+:::predict Verificação de evidências: A política do S3 rejeita HTTP, enquanto os registros do ALB mostram clientes negociando protocolos diferentes em dois ambientes. O que a equipe deve verificar antes de padronizar os listeners?
+Mantenha a negação de HTTP no S3 e faça um inventário separado dos protocolos negociados pelos clientes do ALB usando as evidências de conexão disponíveis. Selecione uma política de segurança gerenciada e aprovada para o listener que atenda ao requisito mínimo, teste gradualmente os clientes compatíveis e verifique em cada ambiente a política configurada e a validação bem-sucedida da identidade TLS.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-029-tls-rollout",
+  "type": "branch",
+  "title": "Revisar a implantação de uma política TLS",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "O S3 rejeita solicitações sem criptografia, mas os clientes do ALB negociam protocolos diferentes entre ambientes. O que a equipe deve fazer antes da implantação?",
+      "choices": [
+        {
+          "label": "Usar evidências de conexão para inventariar os clientes e, em seguida, selecionar e implantar gradualmente uma política aprovada para o listener.",
+          "verdict": "best",
+          "outcome": "A equipe pode verificar a compatibilidade e aplicar uma política consistente com base em evidências.",
+          "explain": "Uma alteração gradual identifica clientes que podem falhar com a política de protocolo escolhida.",
+          "next": "second"
+        },
+        {
+          "label": "Usar a negociação bem-sucedida de um ambiente para aprovar todos os clientes.",
+          "verdict": "avoid",
+          "outcome": "Outros clientes aprovados podem falhar durante a implantação.",
+          "explain": "Os clientes dos dois ambientes negociam protocolos diferentes. Valide cada cliente necessário em relação à política proposta para o listener."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Um cliente aprovado falha depois da alteração do listener. O que o operador deve verificar primeiro?",
+      "choices": [
+        {
+          "label": "Reverter permanentemente todos os listeners antes de examinar a conexão que falhou.",
+          "verdict": "avoid",
+          "outcome": "O problema de compatibilidade continua sem explicação.",
+          "explain": "Uma reversão emergencial pode restaurar o serviço, mas uma decisão permanente exige evidências sobre o cliente e a política que causaram a falha."
+        },
+        {
+          "label": "Verificar o suporte do cliente aos protocolos negociados, a validação do certificado e a política do listener realmente implantada.",
+          "verdict": "best",
+          "outcome": "O operador pode isolar as evidências de compatibilidade ou configuração antes de decidir a correção.",
+          "explain": "Uma falha de handshake pode ter várias causas. Verifique o cliente e as configurações implantadas do listener."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - **Presumir que HTTPS é obrigatório porque o endpoint é compatível com ele.** Adicione uma negação na política para solicitações em texto simples.
 - **Confundir aplicação de segurança do transporte com protocolos mínimos.** Use `aws:SecureTransport` para exigir somente HTTPS e `s3:TlsVersion` para definir um limite de versão.
 - **Confiar em um padrão implícito do ALB.** Defina e revise explicitamente a política do listener em todos os métodos de implantação.
 - **Alterar a política antes de identificar os clientes.** Use evidências de conexão e uma implantação gradual para descobrir lacunas de compatibilidade.
 - **Tratar as conexões de entrada e de backend como uma única negociação TLS.** Revise cada conexão e o comportamento documentado do backend do ALB.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Escolher entre exigir somente HTTPS e definir uma condição de versão mínima do TLS.
 - Identificar o papel de uma política de segurança do ALB na negociação de protocolos e cifras.
 - Usar evidências de conexão para gerenciar a compatibilidade antes de tornar uma política mais rigorosa.
 - Distinguir a proteção entre cliente e load balancer dos controles entre serviços.
+:::
 
 ## Resumo
 

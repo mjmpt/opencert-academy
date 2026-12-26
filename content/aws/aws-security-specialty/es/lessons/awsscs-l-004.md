@@ -1,15 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: es
 id: awsscs-l-004
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.2
+lang: es
 title: Centralice la actividad de la organización con CloudTrail
-summary: Diseñe un trail de organización y un destino de S3 protegido que proporcionen a los investigadores una cobertura
-  coherente de las cuentas y las regiones.
+summary: Diseñe un trail de organización y un destino de S3 protegido que proporcionen a los investigadores una cobertura coherente de las cuentas
+  y las regiones.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain1.html
+  title: 'Content Domain 1: Detection (AWS)'
+  checked: '2026-12-13'
+  expect:
+  - Design and implement logging solutions
+  - Configure logging for AWS services and applications
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/creating-trail-organization.html
+  title: Creating a trail for an organization (AWS CloudTrail)
+  checked: '2026-12-13'
+  expect:
+  - organization trail
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/create-s3-bucket-policy-for-cloudtrail.html
+  title: Amazon S3 bucket policy for CloudTrail (AWS CloudTrail)
+  checked: '2026-12-13'
+  expect:
+  - add an aws:SourceArn condition key
+  - CloudTrail must have the required permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un proveedor regional de software para el sector sanitario tiene una cuenta de administración y 14 cuentas de cargas de trabajo en AWS Organizations. Durante una auditoría, los investigadores descubren que dos cuentas no tienen un historial de API retenido porque cada equipo configuró los trails de forma diferente. El responsable de seguridad necesita registros de actividad coherentes en una cuenta propiedad del equipo de seguridad, además de una forma de identificar los errores de entrega y preservar las pruebas.
+:::
 
 ## Lo que necesita saber
 
@@ -61,22 +91,71 @@ El equipo también prueba el comportamiento del ciclo de vida de las cuentas. Cr
 
 Para el análisis, el proveedor envía eventos seleccionados a CloudWatch Logs para búsquedas operativas a corto plazo y conserva el archivo de S3 para investigaciones de mayor duración. Cuando corresponde, los analistas utilizan CloudWatch Logs Insights para consultas específicas y Athena para los registros archivados. El resultado de una consulta no es la fuente de verdad sobre la cobertura de eventos. Antes de declarar que no hubo actividad sospechosa, un investigador comprueba el intervalo de tiempo del trail, el alcance de cuentas y regiones, la categoría del evento y el estado de entrega. «No hay eventos coincidentes» solo es significativo si la fuente necesaria estaba registrando y entregando eventos durante ese intervalo.
 
-## Errores comunes
+:::predict Dos de 14 cuentas de cargas de trabajo no tienen historial de API conservado, aunque los equipos dicen que configuraron los rastros de distintas maneras. ¿Qué diseño de evidencia para toda la organización debe adoptar la persona responsable de seguridad?
+Use un rastro de organización que registre los eventos de administración necesarios en las cuentas miembro y Regiones, y que entregue los datos a un destino bajo responsabilidad del equipo de seguridad. Verifique de forma centralizada el estado de entrega y la llegada de los objetos; luego conserve la evidencia según la política aprobada y supervise los fallos, en vez de depender de la configuración local de rastros de cada equipo.
+:::
+```oca-lab
+{
+  "id": "awsscs-004-org-trail-gap",
+  "type": "branch",
+  "title": "Diseñar el rastro de auditoría para una organización en crecimiento",
+  "start": "coverage",
+  "nodes": {
+    "coverage": {
+      "prompt": "Cada equipo de cargas de trabajo mantiene su propio rastro. La auditoría necesita registros coherentes de eventos de administración de las cuentas miembro actuales y futuras en todas las Regiones habilitadas. ¿Qué diseño debe proponer la persona responsable?",
+      "choices": [
+        {
+          "label": "Mantenga los rastros separados y pida una captura de pantalla a cada equipo una vez al año.",
+          "verdict": "avoid",
+          "outcome": "Las cuentas nuevas pueden funcionar durante meses sin los registros necesarios.",
+          "explain": "Una revisión anual de la configuración no puede llenar las brechas del historial de eventos conservado."
+        },
+        {
+          "label": "Use un rastro de organización multirregional con un destino bajo responsabilidad del equipo de seguridad.",
+          "verdict": "best",
+          "outcome": "El equipo de seguridad puede administrar de forma centralizada la cobertura necesaria.",
+          "explain": "Un rastro de organización cubre las cuentas miembro sin pedir a cada equipo de cargas de trabajo que vuelva a crear la misma configuración.",
+          "next": "delivery"
+        }
+      ]
+    },
+    "delivery": {
+      "prompt": "El rastro registra los cambios en las políticas de los buckets. La auditoría también necesita evidencia de lecturas de objetos en un bucket S3 confidencial. ¿Qué debe agregar la persona responsable?",
+      "choices": [
+        {
+          "label": "Seleccione los eventos de datos de objetos S3 para el bucket y las operaciones de lectura requeridos; luego verifique la entrega con una lectura de prueba aprobada.",
+          "verdict": "best",
+          "outcome": "La persona revisora puede comprobar la lectura de un objeto junto con la actividad de administración.",
+          "explain": "Los cambios en las políticas de buckets y las lecturas de objetos son categorías de eventos distintas. Un selector específico limita la recopilación al alcance solicitado."
+        },
+        {
+          "label": "Conserve solo los eventos de administración y amplíe su período de retención.",
+          "verdict": "avoid",
+          "outcome": "La política de conservación almacena el historial durante más tiempo, pero sigue omitiendo las lecturas de objetos.",
+          "explain": "La retención determina cuánto tiempo se guardan los eventos seleccionados. No puede agregar un tipo de evento que nunca se seleccionó."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Errores comunes
 - **Suponer que un trail abarca automáticamente toda la organización.** Compruebe si es un trail de organización y si incluye las regiones previstas.
 - **Tratar los eventos de administración como un historial de acceso a objetos.** Seleccione eventos de datos para los recursos en los que sean importantes las operaciones a nivel de objeto.
 - **Ignorar el estado de entrega después de la configuración.** Puede existir un recurso de trail mientras su destino rechaza escrituras.
 - **Resolver la entrega ampliando el acceso al bucket.** Corrija el principal, la ruta del recurso, el permiso de cifrado o la condición de ARN de origen específicos.
 - **Habilitar la validación de integridad y suponer que los archivos ya se comprobaron.** Programe o realice la validación y conserve sus resultados.
 - **Usar una consulta sin resultados como prueba de que no hubo actividad.** Establezca la cobertura de las fuentes de eventos y la entrega correcta durante el intervalo de tiempo.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Distinga los eventos de administración de los eventos de datos de recursos y seleccione la cobertura necesaria.
 - Elija la recopilación de organización y multirregional cuando se requiera cobertura centralizada de cuentas.
 - Identifique la política del bucket de destino y los permisos de cifrado como dependencias de la entrega.
 - Explique por qué la validación de integridad de CloudTrail requiere una acción de validación independiente.
 - Combine el almacenamiento duradero en S3 con una vía adecuada de búsqueda o análisis.
+:::
 
 ## Resumen
 

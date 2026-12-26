@@ -1,14 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: ko
 id: awsscs-l-027
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-iam-4.2
+lang: ko
 title: 정책 계층과 명시적 신뢰를 바탕으로 권한을 구성합니다
 summary: ID 정책, 리소스 정책, 경계 정책, 세션 정책, 조직 정책이 어떻게 결합되는지 추적한 다음, 계정 간 역할 액세스 실패를 진단합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html
+  title: Policies and permissions in IAM
+  checked: 2026-12-13
+  expect:
+  - resource-based policies
+  - identity-based policies
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html
+  title: Policy evaluation logic
+  checked: 2026-12-13
+  expect:
+  - explicit deny
+  - intersection
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html
+  title: Permissions boundaries for IAM entities
+  checked: 2026-12-13
+  expect:
+  - maximum permissions
+  - does not provide permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 미디어 회사가 승인된 출시 패키지를 중앙 S3 계정에 저장합니다. 별도의 프로덕션 계정에 있는 빌드 역할은 한 접두사 아래의 데이터만 읽어야 하며, 개발자는 동일한 액세스 권한을 얻어서는 안 됩니다. 스테이징에서는 배포가 성공하지만 프로덕션에서는 `AccessDenied`이 발생합니다. 보안 엔지니어는 모든 계정의 역할에 버킷을 개방하지 않으면서 누락된 권한 계층을 찾아야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -66,22 +97,72 @@ IAM 정책 시뮬레이터는 여러 ID 정책 효과와 일부 조건을 테스
 
 최소 권한을 검토할 때는 정책을 작성하기 전에 액세스 튜플을 기록합니다. 주체, 작업, 리소스, 필요한 조건입니다. 이 워크로드의 경우 주체는 맡은 빌드 역할이고, 작업은 `s3:GetObject`이며, 리소스는 출시 객체 ARN 패턴이고, 나머지는 비즈니스상 필요한 컨텍스트입니다. 빌드에서 실제로 키 목록을 조회하지 않는다면 `s3:ListBucket`을 포함하지 않습니다. 목록 조회가 필요하다면 버킷 ARN에 별도로 권한을 부여하고 적절한 조건으로 접두사를 제한합니다. 객체 ARN과 버킷 ARN은 서로 다른 리소스 형식입니다.
 
-## 일반적인 실수
+:::predict 근거 확인: 프로덕션 빌드 역할의 ID 정책은 S3 읽기를 허용하지만, 중앙 버킷은 접근을 거부하고 버킷 정책에는 다른 역할이 지정되어 있습니다. 어떤 권한 부여 계층을 살펴봐야 합니까?
+계정 간 권한 부여 경로 전체를 확인합니다. 호출자에게는 요청을 허용하는 ID 정책이 있어야 하며, 버킷 리소스 정책은 의도한 프로덕션 역할 또는 보안 주체를 허용해야 합니다. 그런 다음 경계, 세션 정책, 조직 통제에서 명시적으로 제한하는 항목이 있는지 확인합니다. 모든 역할로 접근을 넓히지 말고 접두사 범위를 유지합니다.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-027-cross-account-policy",
+  "type": "branch",
+  "title": "계정 간 S3 접근 검토",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "프로덕션 빌드 역할의 ID 정책은 S3 접두사 하나에 대한 접근을 허용하지만, 버킷 정책에는 스테이징 역할만 지정되어 있습니다. 무엇을 수정해야 합니까?",
+      "choices": [
+        {
+          "label": "접두사 제한을 유지하면서 버킷 정책에서 의도한 프로덕션 역할을 허용합니다.",
+          "verdict": "best",
+          "outcome": "데이터 범위를 넓히지 않고 리소스 정책에 프로덕션 호출자를 지정했습니다.",
+          "explain": "계정 간 접근에는 관련 호출자와 리소스의 권한 부여 계층이 모두 필요합니다.",
+          "next": "second"
+        },
+        {
+          "label": "프로덕션 ID 정책에 같은 접두사 권한을 다시 추가합니다.",
+          "verdict": "avoid",
+          "outcome": "버킷 정책에는 여전히 스테이징 역할만 지정되어 있습니다.",
+          "explain": "ID 권한을 중복해도 리소스 계정에서 빠진 권한 부여를 대신할 수 없습니다."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "수정된 요청도 여전히 거부되며, 역할에 권한 경계가 설정되어 있습니다. 엔지니어는 어떤 근거를 살펴봐야 합니까?",
+      "choices": [
+        {
+          "label": "요청된 작업에 대해 경계와 세션, 조직 또는 명시적 거부 통제를 검토합니다.",
+          "verdict": "best",
+          "outcome": "권한을 변경하기 전에 제한을 적용하는 정책 계층을 찾아낼 수 있습니다.",
+          "explain": "ID 정책의 허용은 명시적 제한이나 작업을 제외하는 경계를 무효화하지 않습니다."
+        },
+        {
+          "label": "버킷 정책에서 접두사 제한을 제거하고 다시 시도합니다.",
+          "verdict": "avoid",
+          "outcome": "거부 원인을 설명하지 못한 채 리소스 권한 범위만 넓어집니다.",
+          "explain": "리소스 범위를 변경해도 경계나 다른 정책이 이 요청을 제한하는지는 확인되지 않습니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 일반적인 실수
 - **인증과 권한 부여를 혼동합니다.** 역할 맡기에 성공했다는 것은 신뢰 관계가 작동했다는 뜻입니다. 요청한 객체를 역할이 읽을 수 있다는 의미는 아닙니다.
 - **경계를 권한 부여로 취급합니다.** 경계는 역할의 ID 권한 상한을 설정할 수 있지만, 요청한 작업을 허용하는 다른 적용 정책이 있어야 합니다.
 - **SCP가 액세스 권한을 부여한다고 가정합니다.** SCP의 허용은 조직 최대 권한 범위 내에서 작업을 사용할 수 있게 할 뿐입니다. ID에는 여전히 권한 부여가 필요합니다.
 - **역할 신뢰 정책을 S3 권한 부여로 사용합니다.** 신뢰 정책은 `AssumeRole`을 제어하고, 버킷 정책과 역할 권한 정책은 객체 요청을 제어합니다.
 - **콘솔 경로만 테스트합니다.** 콘솔은 추가 API 호출을 수행할 수 있습니다. 콘솔에서 성공했다고 증명된 것으로 간주하지 말고, 실패한 API 작업과 리소스를 재현합니다.
 - **거부를 없애려고 광범위한 와일드카드를 사용합니다.** 주체, 작업, 리소스 ARN, 조건, 보호 장치 중 어디가 맞지 않는지 확인한 다음 해당 계층만 수정합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 역할 신뢰 정책과 역할 세션에 부여된 권한을 구분합니다.
 - 계정 간 액세스에 리소스 측과 ID 측의 권한 부여가 모두 필요한 경우를 파악합니다.
 - 권한 부여 정책과 권한 경계, 세션 정책, SCP, RCP를 구분합니다.
 - 명시적 거부 우선 원칙을 적용하고 합집합과 교집합의 경우를 이해합니다.
 - IAM 정책 시뮬레이터와 Access Analyzer를 진단 보조 도구로 선택한 다음 실제 정책 컨텍스트를 확인합니다.
+:::
 
 ## 요약
 

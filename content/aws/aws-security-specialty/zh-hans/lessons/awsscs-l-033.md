@@ -1,14 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: zh-hans
 id: awsscs-l-033
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.3
+lang: zh-hans
 title: 应用凭证的机密生命周期控制
 summary: 选择托管式机密存储，严格限制检索权限，轮换凭证，并防止凭证通过部署和日志路径泄露。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/best-practices.html
+  title: AWS Secrets Manager best practices
+  checked: '2026-12-13'
+  expect:
+  - Store credentials and other sensitive information in AWS Secrets Manager
+  - Rotate your secrets
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-a-parameter.html
+  title: Parameter Store reference
+  checked: '2026-12-13'
+  expect:
+  - For secrets such as database credentials, API keys, or tokens, we recommend AWS Secrets Manager
+  - Only the parameter value is encrypted
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html
+  title: Rotate AWS Secrets Manager secrets
+  checked: '2026-12-13'
+  expect:
+  - Rotation is the process of periodically updating a secret.
+  - Rotation is the process of periodically updating a secret.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域零售商在数据库密码出现在部署代码库后收到了一项审计发现。应用团队还在一个批处理作业和两个 Web 服务之间共用同一个数据库登录凭证。你必须将该凭证移至受控存储，限制哪些工作负载可以检索它，并建立轮换流程，同时避免造成原本可以避免的中断。
+:::
 
 ## 你需要了解的内容
 
@@ -71,22 +102,26 @@ AWS Secrets Manager 专为凭证和其他机密而设计。其生命周期功能
 
 部署后，监控轮换失败和身份验证错误。将告警发送给能够区分轮换失败和应用中断的负责人。如果目标接受新值之前轮换失败，应维持服务运行，并调查失败阶段。如果目标已更改，但机密存储未推进到预期版本，请遵循该轮换策略的文档化恢复流程。切勿通过将值打印到共享终端记录中来处理轮换事件。
 
-## 常见陷阱
+:::predict 数据库密码被提交到了部署代码库，三个工作负载共用该密码。事件负责人首先应采取什么措施？
+将该凭证视为已泄露，在数据库端轮换凭证，把新值移入获批的密钥存储，并将工作负载迁移到彼此独立且遵循最低权限原则的访问方式。
+:::
 
+:::warning 常见陷阱
 - **将加密存储视为自动轮换。** `SecureString` 可保护静态存储的值，但仍需单独的流程来更改目标凭证和存储的值。
 - **授予账户范围的读取权限。** 将角色权限限定为所需的机密，并且仅在所选密钥有要求时添加 KMS 权限。
 - **未测试使用方就进行轮换。** 在安排生产轮换之前，验证新连接、缓存、连接池和重启行为。
 - **将凭证放入命令参数。** Shell 历史记录、进程检查和自动化日志可能暴露明文值。
 - **误以为机密元数据也是机密。** 名称和描述中不要包含密码、令牌或敏感客户信息。
 - **以为成功检索就代表处理安全。** 检查应用日志、跟踪记录和错误报告，避免检索到的值泄露。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 当凭证需要托管轮换或其他机密生命周期控制时，选择 Secrets Manager。
 - 区分机密存储与检索明文所需的 IAM 和 KMS 权限。
 - 围绕角色和范围严格限定的机密资源设计工作负载访问权限。
 - 识别可能泄露敏感值的元数据、命令行和日志路径。
 - 将轮换视为对存储、目标系统和应用使用方的协调更改。
+:::
 
 ## 总结
 

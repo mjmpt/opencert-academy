@@ -1,14 +1,39 @@
 ---
-exam: aws-security-specialty
-lang: es
 id: awsscs-l-013
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-incident-2.2
+lang: es
 title: Contener e investigar una instancia de EC2 potencialmente comprometida
 summary: Clasifique un hallazgo de EC2, aísle la carga de trabajo mientras preserva las pruebas y decida cuándo reconstruirla.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/guardduty/latest/ug/compromised-ec2.html
+  title: Remediating a potentially compromised Amazon EC2 instance
+  checked: '2026-12-13'
+  expect:
+  - Isolate the potentially compromised Amazon EC2 instance
+  - existing tracked connections won't be terminated
+- url: https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/operations.html
+  title: Operations, Security Pillar
+  checked: '2026-12-13'
+  expect:
+  - Minimize and limit the scope of the security event
+  - Restore systems to known safe state
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un servicio regional de pagos recibe un hallazgo de alta gravedad de GuardDuty que indica que un host de aplicación de EC2 se comunica con una dirección maliciosa conocida. La instancia gestiona solicitudes de clientes, por lo que detenerla puede interrumpir transacciones, pero dejar sin cambios su acceso a la red puede causar más daños. El responsable del incidente debe contener el host, preservar las opciones de investigación y elegir una vía de recuperación confiable.
+:::
 
 ## Lo que necesita saber
 
@@ -56,31 +81,35 @@ El equipo preserva el almacenamiento y los registros de diagnóstico pertinentes
 Un registro útil del caso documenta la acción, el actor, la marca de tiempo, el recurso objetivo, el motivo y el resultado. Por ejemplo:
 
 ```text
-14:08Z finding recorded: GuardDuty finding ID and instance ID
-14:16Z node drained by service owner, pool capacity confirmed
-14:21Z isolation security group attached, ordinary groups removed
-14:25Z new external connection test denied
-14:31Z forensic snapshot request approved under incident procedure
+14:08Z hallazgo registrado: ID del hallazgo de GuardDuty e ID de instancia
+14:16Z nodo drenado por el responsable del servicio; capacidad del grupo confirmada
+14:21Z grupo de seguridad de aislamiento adjuntado; grupos ordinarios eliminados
+14:25Z nueva prueba de conexión externa denegada
+14:31Z solicitud de instantánea forense aprobada según el procedimiento de incidentes
 ```
 
 Mantenga la cronología objetiva. Marque las hipótesis como tales. Si falla un cambio en el grupo de seguridad, deténgase y compruebe la instancia y la región objetivo en vez de repetir el comando en un conjunto más amplio de recursos. Una acción de contención equivocada puede causar otra interrupción y confundir las pruebas.
 
-## Errores comunes
+:::predict El hallazgo de GuardDuty señala un host que atiende a clientes, y la instancia podría contener pruebas necesarias para la investigación. ¿Debe quien responde terminarla para detener la comunicación?
+Primero debe usar el control de contención aprobado para limitar el acceso de red del host, y registrar la identidad de la instancia, los controles actuales, el hallazgo y las marcas de tiempo. Terminarla eliminaría un recurso activo antes de que el equipo decida qué pruebas necesita. Quien dirige el incidente debe coordinar el impacto en el servicio y preservar los datos mediante el procedimiento aprobado. Después, la investigación puede evaluar la actividad y decidir si es más seguro usar un reemplazo limpio. Verifique la contención en la configuración del recurso y la telemetría pertinente, y mantenga el despliegue de reemplazo separado del host sospechoso.
+:::
 
+:::warning Errores comunes
 - **Terminar el host antes de evaluar las necesidades de preservación de pruebas.** Preserve los datos mediante el procedimiento aprobado y luego decida si es más seguro reemplazarlo.
 - **Dejar asociado otro grupo de seguridad permisivo.** Verifique la lista completa de asociaciones después de aplicar el grupo de aislamiento.
 - **Suponer que el grupo de seguridad cierra todos los flujos activos.** Puede que las conexiones existentes con seguimiento de estado continúen; cuando sea necesario, considere la opción documentada de la lista de control de acceso de red.
 - **Tratar un análisis de malware satisfactorio como prueba de que el sistema está limpio.** Correlacione las pruebas del host, el historial de imágenes, las credenciales y los recursos relacionados.
 - **Restaurar el host original después de una comprobación básica de estado.** Reconstrúyalo cuando persistan las dudas sobre la persistencia o la causa raíz.
 - **Olvidar las dependencias de la carga de trabajo.** Libere capacidad y coordine el impacto en el servicio mientras avanza la contención.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Use el contexto del hallazgo y la telemetría relacionada para evaluar si la actividad es esperada.
 - Seleccione un aislamiento de red que limite el tráfico nuevo y tenga en cuenta las conexiones existentes.
 - Preserve las pruebas y registre las acciones de respuesta antes de aplicar medidas correctivas destructivas.
 - Reemplace una instancia cuando no sea posible identificar y detener de forma confiable la actividad no autorizada.
 - Valide el reemplazo y el servicio antes de declarar completa la recuperación.
+:::
 
 ## Resumen
 

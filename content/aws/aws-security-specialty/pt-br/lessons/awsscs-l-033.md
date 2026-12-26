@@ -1,15 +1,46 @@
 ---
-exam: aws-security-specialty
-lang: pt-br
 id: awsscs-l-033
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.3
+lang: pt-br
 title: Controles do ciclo de vida de segredos para credenciais de aplicações
-summary: Selecione um armazenamento gerenciado de segredos, restrinja o acesso à recuperação, faça a rotação das credenciais
-  e evite a divulgação por meio dos caminhos de implantação e registro em logs.
+summary: Selecione um armazenamento gerenciado de segredos, restrinja o acesso à recuperação, faça a rotação das credenciais e evite a divulgação
+  por meio dos caminhos de implantação e registro em logs.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/best-practices.html
+  title: AWS Secrets Manager best practices
+  checked: '2026-12-13'
+  expect:
+  - Store credentials and other sensitive information in AWS Secrets Manager
+  - Rotate your secrets
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-a-parameter.html
+  title: Parameter Store reference
+  checked: '2026-12-13'
+  expect:
+  - For secrets such as database credentials, API keys, or tokens, we recommend AWS Secrets Manager
+  - Only the parameter value is encrypted
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html
+  title: Rotate AWS Secrets Manager secrets
+  checked: '2026-12-13'
+  expect:
+  - Rotation is the process of periodically updating a secret.
+  - Rotation is the process of periodically updating a secret.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um varejista regional recebe uma constatação de auditoria depois que uma senha de banco de dados aparece em um repositório de implantação. A equipe de aplicações também compartilha um único login de banco de dados entre um trabalho em lote e dois serviços Web. Você precisa mover a credencial para um armazenamento controlado, limitar quais cargas de trabalho podem recuperá-la e estabelecer um processo de rotação que não cause uma interrupção evitável.
+:::
 
 ## O que você precisa saber
 
@@ -72,22 +103,26 @@ Planeje a rotação com verificações mensuráveis. Registre o estado sem copia
 
 Após a implantação, monitore falhas de rotação e erros de autenticação. Direcione os alertas a um responsável que consiga distinguir uma falha de rotação de uma interrupção da aplicação. Se a rotação falhar antes que o destino aceite o novo valor, mantenha o serviço disponível e investigue a etapa que falhou. Se o destino tiver sido alterado, mas o armazenamento de segredos não avançar para a versão esperada, siga o procedimento de recuperação documentado para essa estratégia de rotação. Nunca resolva um incidente de rotação imprimindo o valor em uma transcrição de terminal compartilhada.
 
-## Erros comuns
+:::predict Uma senha de banco de dados foi enviada para um repositório de implantação, e três cargas de trabalho a compartilham. O que o responsável pelo incidente deve fazer primeiro?
+Trate a credencial como exposta, troque-a no banco de dados, armazene o novo valor no repositório de segredos aprovado e migre as cargas de trabalho para acessos distintos com privilégio mínimo.
+:::
 
+:::warning Erros comuns
 - **Tratar o armazenamento criptografado como rotação automática.** `SecureString` protege um valor em repouso, mas um processo separado precisa alterar a credencial de destino e o valor armazenado.
 - **Conceder acesso de leitura a toda a conta.** Restrinja a função ao segredo de que ela precisa e, em seguida, adicione permissões do KMS apenas quando a chave selecionada exigir.
 - **Fazer a rotação sem testar os consumidores.** Valide novas conexões, caches, conjuntos de conexões e o comportamento na reinicialização antes de programar a rotação em produção.
 - **Colocar credenciais em argumentos de comandos.** O histórico do shell, a inspeção de processos e os logs de automação podem expor valores literais.
 - **Acreditar que os metadados do segredo são confidenciais.** Não inclua senhas, tokens nem detalhes confidenciais de clientes em nomes e descrições.
 - **Presumir que uma recuperação bem-sucedida significa tratamento seguro.** Revise os logs, os rastreamentos e os relatórios de erros da aplicação para impedir que os valores recuperados sejam expostos.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Escolha o Secrets Manager quando as credenciais precisarem de rotação gerenciada ou de outros controles do ciclo de vida de segredos.
 - Diferencie o armazenamento de segredos das permissões do IAM e do KMS necessárias para recuperar texto simples.
 - Projete o acesso da carga de trabalho com uma função e um recurso de segredo de escopo restrito.
 - Identifique caminhos de metadados, linha de comando e registro em logs que podem revelar valores confidenciais.
 - Trate a rotação como uma alteração coordenada no armazenamento, no sistema de destino e nos consumidores da aplicação.
+:::
 
 ## Resumo
 

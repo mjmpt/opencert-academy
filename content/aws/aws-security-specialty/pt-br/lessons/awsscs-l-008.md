@@ -1,15 +1,42 @@
 ---
-exam: aws-security-specialty
-lang: pt-br
 id: awsscs-l-008
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.3
+lang: pt-br
 title: Reparar a entrega de logs do Lambda verificando a função e o grupo de logs
-summary: Diagnostique o registro de logs do Lambda verificando as permissões da função de execução, o grupo de destino e o
-  tempo para as evidências aparecerem.
+summary: Diagnostique o registro de logs do Lambda verificando as permissões da função de execução, o grupo de destino e o tempo para as evidências
+  aparecerem.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain1.html
+  title: 'Content Domain 1: Detection (AWS Certified Security Specialty)'
+  checked: '2026-12-13'
+  expect:
+  - Remediate misconfiguration of resources
+  - troubleshooting missing logs
+- url: https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs.html
+  title: Sending Lambda Event Function logs to CloudWatch Logs
+  checked: '2026-12-13'
+  expect:
+  - logs:CreateLogGroup
+  - logs:CreateLogStream
+  - logs:PutLogEvents
+  - 5 to 10 minutes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe de serviços de pagamento implanta uma função do Lambda para inspecionar metadados de transações suspeitas. A função retorna invocações bem-sucedidas, mas o grupo do CloudWatch Logs está vazio durante a análise de um incidente. O engenheiro de plataforma precisa determinar se a função não está emitindo logs, se não tem permissões de envio ou se grava em outro grupo configurado.
+:::
 
 ## O que você precisa saber
 
@@ -36,7 +63,7 @@ Use uma invocação de teste controlada com um identificador de solicitação in
 ```bash
 aws lambda get-function-configuration --function-name risk-inspector --region us-east-1
 aws iam get-role --role-name risk-inspector-execution
-aws lambda invoke --function-name risk-inspector --payload '{"requestId":"log-check-2026-12-13"}' response.json --region us-east-1
+aws lambda invoke --cli-binary-format raw-in-base64-out --function-name risk-inspector --payload '{"requestId":"log-check-2026-12-13"}' response.json --region us-east-1
 ```
 
 O arquivo de resposta descreve o resultado da invocação; ele não é o registro de log. O analista usa a configuração retornada da função para determinar o grupo de destino e verifica se a função de execução tem as três ações necessárias do Logs. Importa a função de execução implantada, não uma função de nome semelhante associada a uma função de desenvolvimento.
@@ -61,22 +88,30 @@ Quando a função tiver várias versões ou aliases publicados, compare a config
 
 Para manter um registro conciso das evidências, capture o nome e a versão da função, a Região, o horário da invocação, o ARN da função de execução, o grupo de logs configurado e o identificador de solicitação de teste. Oculte cargas úteis e credenciais. Se a função foi atualizada, registre a alteração da política e teste somente depois que a nova configuração estiver ativa. Em seguida, confirme que o evento correspondente aparece no fluxo de destino. Isso evita uma falsa declaração de recuperação com base em logs de outra implantação ou em uma invocação manual que não seguiu o caminho de produção.
 
-## Armadilhas comuns
+### Revisão de logs: verifique separadamente a origem e o destino
 
+O estado de invocação bem-sucedida confirma que o manipulador terminou, mas não que um registro de log chegou ao grupo em análise. Inspecione a Região configurada para a função e o nome do grupo de logs, e verifique se a função cria ou usa outro grupo. Confira se a função de execução tem as ações necessárias do CloudWatch Logs e o escopo de recursos correto; em seguida, examine erros recentes que indiquem gravações negadas. Conceder permissões amplas não é a primeira etapa de diagnóstico. Compare uma invocação controlada que emita um marcador distinto e sem dados confidenciais com o grupo e o horário esperados. Se o marcador aparecer em outro lugar, corrija a suposição ou configuração do destino; se nenhum registro aparecer e houver um erro de permissão, faça a menor alteração aprovada na função e teste novamente. Não grave segredos nem dados de transações na saída de diagnóstico. Concentre a revisão em saber se a origem emitiu o registro, se a função pôde entregá-lo e se a pessoa que revisa consultou o destino correto.
+
+:::predict As invocações do Lambda são bem-sucedidas, mas o grupo esperado do CloudWatch Logs está vazio durante a revisão. O que a pessoa responsável pela plataforma deve comparar antes de alterar permissões?
+Verifique se a função emite dados na saída padrão ou pela biblioteca de registro, inspecione o grupo de logs e a Região configurados e compare as permissões de log da função de execução com erros recentes de entrega. Confirme o grupo esperado e uma invocação recente antes de concluir que a causa é a falta de permissões.
+:::
+
+:::warning Armadilhas comuns
 - **Inspecionar apenas o grupo padrão.** Leia o destino configurado para a função, pois ele pode ser alterado.
 - **Conceder amplo acesso ao Logs imediatamente.** Identifique qual ação necessária está faltando e limite o escopo da correção.
 - **Verificar a função do desenvolvedor.** O Lambda usa sua função de execução, portanto inspecione a função associada à função implantada.
 - **Pesquisar imediatamente após a invocação.** Considere o intervalo documentado de 5 a 10 minutos para a visibilidade.
 - **Confundir sucesso da invocação com sucesso do registro de logs.** A execução do ambiente de execução e a entrega ao CloudWatch têm evidências distintas.
 - **Registrar entradas sensíveis para comprovar a entrega.** Use um marcador de correlação inofensivo e mantenha os dados de cargas úteis fora dos logs de diagnóstico.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Identifique a função de execução do Lambda e o grupo de logs do CloudWatch configurado.
 - Lembre-se das três permissões de envio: criar grupo, criar fluxo e inserir eventos de log.
 - Diferencie falhas de autorização da função de um grupo, Região ou intervalo de tempo incorretos.
 - Considere o atraso documentado antes de os logs aparecerem.
 - Verifique a entrega com um novo evento de teste sem dados sensíveis.
+:::
 
 ## Resumo
 

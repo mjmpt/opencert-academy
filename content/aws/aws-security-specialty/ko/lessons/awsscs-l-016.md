@@ -1,14 +1,39 @@
 ---
-exam: aws-security-specialty
-lang: ko
 id: awsscs-l-016
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.1
+lang: ko
 title: 요청 경계에 엣지 제어를 배치합니다
 summary: 공개 애플리케이션 엣지에서 AWS WAF 보호 기능을 선택하고 연결한 다음, 정상 트래픽을 방해하지 않으면서 효과를 검증합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/web-acl.html
+  title: Configuring protection in AWS WAF
+  checked: '2026-12-13'
+  expect:
+  - fine-grained control over all of the HTTP(S) web requests
+  - test and tune them in a staging or testing environment
+- url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html
+  title: What is Amazon CloudFront?
+  checked: '2026-12-13'
+  expect:
+  - worldwide network of data centers called edge locations
+  - specify origin servers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 지역 소매업체는 Application Load Balancer를 오리진으로 사용하고 Amazon CloudFront를 통해 온라인 스토어를 제공합니다. 프로모션 기간에 크리덴셜 스터핑과 인젝션 탐색이 급증하는 가운데, 고객 지원팀은 일부 정상적인 결제 요청도 이미 실패하고 있다고 보고합니다. 보안 엔지니어는 공개 엣지에 요청 제어를 적용하고 오리진 경로를 유지하며, 새 규칙이 정상적인 구매자를 차단하지 않는다는 점을 입증해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -60,22 +85,26 @@ resource "aws_wafv2_web_acl_association" "storefront" {
 
 제공자와 리소스 구문은 변경될 수 있으므로 사용 중인 AWS 제공자 버전에 맞춰 정확한 리소스 스키마를 검증합니다. 보안 검토에서는 웹 ACL의 규칙, 기본 작업, 범위, 로깅 구성, 오리진 제한도 검사해야 합니다. 연결만으로 규칙이 효과적이거나 안전하다는 점이 입증되지는 않습니다.
 
-## 흔히 발생하는 문제
+:::predict 변경 적용 중에 이미 결제 요청이 실패하고 있으며, 제안된 WAF 규칙은 탐색 요청뿐 아니라 일부 정상 요청에도 일치합니다. 팀이 규칙을 곧바로 차단으로 전환해야 합니까?
+아니요. 표본 요청과 로그에서 정상 결제 요청이 일치하는지 검토하는 동안 후보 규칙을 집계 또는 차단하지 않는 평가 상태로 유지합니다. ACL 범위와 연결을 확인하고, 정확히 어떤 조건이 일치하는지 파악하며, 대표적인 고객 요청을 시험합니다. 근거가 뒷받침할 때만 조건 범위를 좁히거나 예외를 설정한 뒤 변경 절차에 따라 배포하고, 차단된 요청과 서비스 상태를 모두 살핍니다. 원본 서버는 별도의 경계이므로 엣지 규칙 조정과 별개로 원본 서버 제한을 확인합니다.
+:::
 
+:::warning 흔히 발생하는 문제
 - **잘못된 범위를 연결합니다.** ACL을 만들기 전에 보호 대상 서비스에 CloudFront 범위가 필요한지, 리전 범위가 필요한지 확인합니다.
 - **첫 관찰부터 차단합니다.** 적용 전에 스테이징과 프로덕션 카운트 모드로 오탐을 찾습니다.
 - **연결만으로 오리진이 보호된다고 가정합니다.** 로드 밸런서가 공개 직접 요청을 수락하는지 테스트하고 우회 경로를 제한합니다.
 - **오탐 하나에 광범위한 예외를 사용합니다.** 조사한 특정 규칙, 경로 또는 요청 구성 요소에 제외 범위를 한정합니다.
 - **전역 전파가 즉시 완료된다고 예상합니다.** 문서에 명시된 전파 시간 동안 모니터링하고 관련 위치에서 동작을 확인합니다.
 - **WAF를 완전한 DDoS 보호로 취급합니다.** 위협에 맞는 제어 기능을 선택하고, 적절한 경우 Shield와 오리진 용량도 고려합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - HTTP(S) 요청 속성을 검사하고 이에 따라 조치를 취해야 할 때 웹 ACL을 선택합니다.
 - 보호 대상 리소스에 맞춰 CloudFront 및 리전 ACL 범위를 일치시킵니다.
 - 오탐 위험을 줄이려면 카운트 모드와 대표 요청 테스트를 사용합니다.
 - CloudFront 전송, WAF 요청 필터링, Shield DDoS 보호를 구분합니다.
 - 노출된 오리진이 의도된 엣지 제어를 우회할 수 없는지 확인합니다.
+:::
 
 ## 요약
 

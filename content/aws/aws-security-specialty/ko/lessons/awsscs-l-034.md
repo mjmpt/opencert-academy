@@ -1,14 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: ko
 id: awsscs-l-034
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.3
+lang: ko
 title: KMS로 암호화 키와 비밀 값을 보호하기
 summary: 봉투 암호화, 키 정책 제어, 감사 가능한 비밀 자료 액세스를 적용합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/security-encryption.html
+  title: Secret encryption and decryption in AWS Secrets Manager
+  checked: '2026-12-13'
+  expect:
+  - Secrets Manager re-encrypts
+  - Secrets Manager re-encrypts
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/manage_update-encryption-key.html
+  title: Change the encryption key for a Secrets Manager secret
+  checked: '2026-12-13'
+  expect:
+  - access the secret from another account
+  - access the secret from another account
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html
+  title: Key policies in AWS KMS
+  checked: '2026-12-13'
+  expect:
+  - Key policies are the primary way to control access to KMS keys.
+  - Key policies are the primary way to control access to KMS keys.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 의료 분석팀은 Secrets Manager에 API 토큰과 데이터베이스 자격 증명을 저장합니다. 보안 아키텍트는 일부 비밀 자료에 고객 관리형 KMS 키를 사용하고, 키 사용을 감사하며, 통제된 키 마이그레이션 중에도 액세스를 유지하라는 요구사항을 받습니다. 팀은 KMS가 무엇을 암호화하는지, 어떤 메타데이터가 계속 표시되는지, 유효한 비밀 자료 읽기 요청도 키 권한 부여로 차단될 수 있는 이유를 이해해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -55,11 +86,11 @@ AWS CloudTrail은 Secrets Manager가 호출자를 대신해 보낸 요청을 포
 서비스 상호 작용은 다음과 같이 나타낼 수 있습니다.
 
 ```text
-Application role
-  -> Secrets Manager GetSecretValue for one secret
-  -> Secrets Manager asks KMS to decrypt the encrypted data key
-  -> Secrets Manager decrypts the secret value and returns it
-  -> Application uses value without logging or returning it
+애플리케이션 역할
+  -> Secrets Manager GetSecretValue로 보안 암호 하나 조회
+  -> Secrets Manager가 KMS에 암호화된 데이터 키 복호화 요청
+  -> Secrets Manager가 보안 암호 값을 복호화해 반환
+  -> 애플리케이션이 값을 로그에 남기거나 반환하지 않고 사용
 ```
 
 마이그레이션 중에 팀은 새 고객 관리형 키에 대해 서비스와 지정된 워크로드에 필요한 액세스 권한을 부여합니다. 지원되는 Secrets Manager 워크플로를 통해 비밀 자료의 암호화 키를 변경한 다음, 애플리케이션 역할로 비밀 자료를 검색합니다. 롤백 계획에 필요한 현재 버전과 이전 버전의 동작을 확인합니다. 운영자는 CloudTrail에서 예상된 KMS 및 Secrets Manager 이벤트를 검사하지만, 변경 티켓에 평문을 복사하지 않습니다. 검색이 실패하면 권한을 변경하기 전에 비밀 자료에 연결된 키, 키 상태, 키 정책, ID 정책, 조직 수준의 명시적 거부를 확인합니다.
@@ -68,22 +99,72 @@ Application role
 
 변경 기록에는 키 식별자, 정책 검토, 버전 전환, 테스트 결과, 롤백 담당자를 기록하되 비밀 값은 기록하지 않습니다. 보존 및 복구 요구에 따라 이전 키를 사용할 수 있는 상태로 유지하세요. 삭제하거나 비활성화하면 암호화된 데이터에 액세스할 수 없게 될 수 있습니다.
 
-## 흔한 함정
+:::predict 의료 팀은 서비스 가용성을 유지하면서 일부 비밀 값을 고객 관리형 KMS 키로 이전해야 합니다. 전환 전에 무엇을 검증해야 합니까?
+대상 키 정책과 Secrets Manager 역할 접근을 확인한 다음, 대표 비밀 값의 조회와 교체를 테스트한 후 운영 참조를 이전합니다.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-034-secret-key-branch",
+  "type": "branch",
+  "title": "비밀 값을 관리형 키로 이전",
+  "start": "access",
+  "nodes": {
+    "access": {
+      "prompt": "선택한 Secrets Manager 값은 고객 관리형 KMS 키로 옮겨야 합니다. 운영 참조를 변경하기 전에 팀은 무엇을 확인해야 합니까?",
+      "choices": [
+        {
+          "label": "대상 키 정책과 워크로드 역할의 비밀 값 조회를 테스트합니다.",
+          "verdict": "best",
+          "outcome": "애플리케이션에 승인된 조회 경로가 있음을 확인했습니다.",
+          "explain": "비밀 값 접근에는 서비스 권한과 키 승인이 모두 필요합니다.",
+          "next": "cutover"
+        },
+        {
+          "label": "키 설정을 바꾸고 기존 역할 접근이 그대로 이어진다고 가정합니다.",
+          "verdict": "avoid",
+          "outcome": "변경 후 운영 환경에서 값을 조회하지 못할 수 있습니다.",
+          "explain": "새 키에는 별도의 승인 요건이 있습니다."
+        }
+      ]
+    },
+    "cutover": {
+      "prompt": "시험 적용 환경에서 비밀 값을 성공적으로 조회했습니다. 전체 적용 전에 다음으로 검증할 안전 조치는 무엇입니까?",
+      "choices": [
+        {
+          "label": "교체 워크플로를 테스트하고 애플리케이션이 교체된 값을 읽는지 확인합니다.",
+          "verdict": "best",
+          "outcome": "팀은 조회와 자격 증명 수명 주기를 모두 검증합니다.",
+          "explain": "처음 한 번 읽기에 성공했다고 교체 동작까지 입증되는 것은 아닙니다."
+        },
+        {
+          "label": "모든 비밀 값에 대해 기존 키를 즉시 비활성화합니다.",
+          "verdict": "avoid",
+          "outcome": "이전되지 않은 종속 항목이 접근 권한을 잃을 수 있습니다.",
+          "explain": "이전 증거가 완성될 때까지 문서화된 롤백 경로를 유지합니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 함정
 - **KMS가 Secrets Manager 값을 통째로 직접 암호화한다고 말함.** KMS는 데이터 키를 보호하고, Secrets Manager는 해당 데이터 키를 사용해 봉투 암호화를 수행합니다.
 - **암호화된 값이 모든 세부 정보를 숨긴다고 가정함.** 이름, 설명, 태그, 교체 설정, 키 식별자는 계속 표시될 수 있습니다.
 - **IAM ID 정책만 확인함.** KMS 키 정책과 조직 제어도 작업을 차단할 수 있습니다.
 - **키 연결을 변경한 직후 이전 키를 제거함.** 기존 버전, 롤백, 보존된 자료가 여전히 이전 키에 의존할 수 있습니다.
 - **애플리케이션에 키 관리 권한을 부여함.** 일상적인 암호화 사용과 정책 및 수명 주기 관리를 분리하세요.
 - **CloudTrail 이벤트를 안전한 처리의 증거로 간주함.** 액세스를 감사한 뒤, 애플리케이션 로그나 출력에 평문이 들어가지 않도록 별도로 방지하세요.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 봉투 암호화가 KMS와 데이터 키를 사용해 Secrets Manager 값을 보호하는 방식을 설명합니다.
 - 암호화된 비밀 값과 표시되는 비밀 자료 메타데이터를 구분합니다.
 - Secrets Manager 권한과 KMS 키 정책 제어 전반의 권한 부여 흐름을 추적합니다.
 - 정책 제어 또는 지원되는 계정 간 액세스가 필요한 경우 고객 관리형 키를 선택합니다.
 - 버전, 액세스 테스트, 롤백, 이전 키의 수명 주기를 고려해 키 변경을 계획합니다.
+:::
 
 ## 요약
 

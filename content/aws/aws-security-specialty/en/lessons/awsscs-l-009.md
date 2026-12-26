@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A security operations center receives no notification when authentication failures rise sharply in an application. The CloudWatch dashboard shows a graph, but responders cannot tell whether the alarm evaluated the intended data, entered ALARM, or failed to invoke its action. The service owner needs a diagnostic sequence that preserves the distinction between detection and notification.
+:::
 
 ## What you need to know
 
@@ -81,22 +81,75 @@ Finally verify the recovery path. An alarm that enters ALARM once but does not r
 | Composite rule | Child alarm states and rule expression | One dependency never reaches required state |
 | Action | Configured target and delivery evidence | Invalid or unauthorized SNS or incident target |
 
-## Common pitfalls
+### Diagnostic review: preserve the detection-to-response boundary
 
+Start with the exact metric, namespace, dimensions, and time range shown on the dashboard. Confirm that the alarm evaluates the same series rather than a similar graph, and inspect its state history around the increase. If no ALARM transition occurred, investigate the threshold, evaluation periods, statistic, and missing-data configuration before touching the notification target. If the alarm did enter ALARM, inspect its action configuration and history, verify the SNS topic ARN and publish permissions, and check whether delivery reached the subscriber. A confirmed notification delivery still does not prove that the human responder saw or acknowledged it, so include an on-call receipt test in the response exercise. Keep the event and alarm timestamps aligned, since delayed metric publication can shift evaluation. Use a controlled test signal and a named responder to validate the full chain without creating an unbounded production alarm. Document where the chain stopped, then make the narrow correction and repeat the same evidence check.
+
+:::predict Authentication failures rise sharply and the dashboard has a graph, but no responder received a notice; what sequence proves whether detection or notification failed?
+Inspect the alarm's metric and dimensions, threshold, evaluation window, state history, and missing-data treatment first. If it entered ALARM, verify the configured action, topic ARN, publish permission, and delivery record with a controlled test; a graph alone proves neither evaluation nor notification.
+:::
+```oca-lab
+{
+  "id": "awsscs-009-alarm-to-notification",
+  "type": "branch",
+  "title": "Find where the authentication alert chain stopped",
+  "start": "evaluate",
+  "nodes": {
+    "evaluate": {
+      "prompt": "Authentication failures rise sharply and the dashboard graphs the metric, but responders hear nothing. What is the first diagnostic split?",
+      "choices": [
+        {
+          "label": "Replace the SNS topic immediately because any silent alert must be a notification failure.",
+          "verdict": "avoid",
+          "outcome": "A possible metric or evaluation mismatch is left unexamined and the target may not be the fault.",
+          "explain": "First determine whether the alarm entered ALARM. If it did not, investigate its evaluated series and settings before the action path."
+        },
+        {
+          "label": "Inspect the alarm’s exact metric dimensions and state history to determine whether it entered ALARM.",
+          "verdict": "best",
+          "outcome": "The next check is selected based on whether detection evaluated the intended series and changed state.",
+          "explain": "A graph does not prove alarm evaluation. The metric, dimensions, threshold, and state history establish whether detection occurred.",
+          "next": "notify"
+        }
+      ]
+    },
+    "notify": {
+      "prompt": "The alarm history confirms an ALARM transition, but no responder received the message. What should the owner verify?",
+      "choices": [
+        {
+          "label": "Lower the alarm threshold further and wait for another authentication spike.",
+          "verdict": "avoid",
+          "outcome": "Changing the detection threshold adds no evidence about the failed notification action.",
+          "explain": "The alarm already entered ALARM. Inspect its configured action and delivery records, then test with a responder present."
+        },
+        {
+          "label": "Check the configured topic ARN, publish authorization, action history, and subscriber delivery using a controlled test.",
+          "verdict": "best",
+          "outcome": "The owner can pinpoint whether the action, topic permission, or final delivery failed.",
+          "explain": "Once detection is confirmed, trace the notification chain and verify receipt. A valid graph or alarm state alone does not establish delivery."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating a dashboard graph as an alarm test.** Check the alarm's input and state history separately.
 - **Lowering the threshold before validating the query.** Confirm the event is ingested and the query returns the intended count.
 - **Reading `INSUFFICIENT_DATA` as an attack signal.** Check whether the monitored resource emits data in that state and review missing-data treatment.
 - **Assuming CloudWatch validated an SNS action.** Verify the target exists and can receive the action.
 - **Ignoring child alarms in a composite.** Trace every condition in the composite rule.
 - **Using a manual state change as end-to-end proof.** It tests a temporary state, not the producer or query path.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Differentiate metric, log, and composite alarm inputs.
 - Trace failures from producer data to alarm evaluation to action delivery.
 - Interpret `INSUFFICIENT_DATA` in light of missing data and resource behavior.
 - Validate dimensions, query results, state history, and configured action targets.
 - Recognize that composite alarms can reduce noise but depend on child alarm correctness.
+:::
 
 ## Summary
 

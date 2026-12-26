@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare scheduling service moved its public API behind CloudFront and attached an AWS WAF web ACL. After enabling a managed rule group, a subset of mobile clients receives intermittent 403 responses, while the origin reports successful responses for many other calls. The on-call security engineer needs evidence that links the edge decision to a rule, a request, and the affected release before changing enforcement.
+:::
 
 ## What you need to know
 
@@ -82,22 +82,72 @@ After the evidence shows the false positive is contained, the team enables the i
 
 For recurring operations, create an alarm around a meaningful metric such as an unexpected rise in blocked requests, but pair it with a runbook that points to logs and affected paths. A sudden increase can be an attack, a client release defect, or a rule rollout. The response should classify those causes before broadening allow conditions. Alert thresholds should reflect the service's normal traffic and an agreed response objective.
 
-## Common pitfalls
+:::predict Mobile clients receive intermittent 403 responses after a managed rule group was enabled, while some origin calls succeed. What evidence should the on call engineer collect before changing the rule?
+Correlate a failing request timestamp and path across WAF logs, CloudFront records, and application logs, then inspect the terminating rule and action in WAF. Compare affected client requests with successful requests and note the release, headers, and request shape without collecting unnecessary personal data. If evidence points to a false positive, use a narrow scope down or exception and test it in count mode before enforcement. Keep the rule group enabled for other traffic, record the change, and confirm the mobile flow and security signals after deployment.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-017-waf-branch",
+  "type": "branch",
+  "title": "Trace intermittent edge denials",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Mobile clients report intermittent 403 responses after a managed rule group change. What should the engineer inspect first?",
+      "choices": [
+        {
+          "label": "Correlate a failing request across WAF, CloudFront and application evidence.",
+          "verdict": "best",
+          "outcome": "The rejection layer and terminating rule can be identified.",
+          "explain": "A status code alone does not identify which layer rejected the request.",
+          "next": "second"
+        },
+        {
+          "label": "Disable the whole web ACL based on the 403 report.",
+          "verdict": "avoid",
+          "outcome": "All edge protections are removed without identifying the matching condition.",
+          "explain": "Use request evidence to isolate the rule and affected traffic."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Logs show one rule falsely matches a mobile request shape. What is the controlled adjustment?",
+      "choices": [
+        {
+          "label": "Replace the managed rule group with an empty ACL.",
+          "verdict": "avoid",
+          "outcome": "The change removes unrelated protections and does not target the cause.",
+          "explain": "Keep the change limited to the evidenced false positive."
+        },
+        {
+          "label": "Add a narrow exception, test in count mode, then validate the mobile flow.",
+          "verdict": "best",
+          "outcome": "The false positive is addressed while other protections remain active.",
+          "explain": "A scoped change can be reviewed before enforcement and checked after release."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Using a 403 as the diagnosis.** Correlate WAF, CloudFront, and application evidence to locate the rejecting layer.
 - **Treating samples as complete history.** Enable and protect a suitable logging destination for investigations that require detailed records.
 - **Changing a broad rule group to fix one endpoint.** Target the specific match and repeat tests against unrelated routes.
 - **Forgetting data exposure in logs.** Restrict access, retention, exports, and sensitive fields across every destination.
 - **Assuming the rollback is instant.** Observe affected edge locations after the rollback configuration propagates.
 - **Alerting without a response path.** Pair metrics with log queries, ownership, and an actionable runbook.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select WAF logging when investigators need request and matched-rule detail.
 - Distinguish logging from sampling and Security Lake collection settings.
 - Trace a blocked request from the viewer through WAF to the origin.
 - Apply count mode, narrow exceptions, and representative validation to troubleshoot false positives.
 - Include propagation, rollback, and sensitive log data in change planning.
+:::
 
 ## Summary
 

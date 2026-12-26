@@ -1,14 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: ko
 id: awsscs-l-005
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.2
+lang: ko
 title: 네트워크 및 워크로드 로그를 선택하고 상호 연관시키기
 summary: 네트워크 및 애플리케이션 로그 소스를 조사 대상에 맞게 연결한 다음, 누락된 데이터를 정상 활동으로 오인하지 않도록 레코드를 중앙 집중화하고 쿼리합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain1.html
+  title: 'Content Domain 1: Detection (AWS)'
+  checked: '2026-12-13'
+  expect:
+  - Determine and configure appropriate log sources based on network design, threats, and attacks
+  - Use AWS services to normalize, parse, and correlate logs
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html
+  title: What is Amazon CloudWatch Logs? (AWS)
+  checked: '2026-12-13'
+  expect:
+  - centralize the logs from all of your systems, applications, and AWS services
+  - CloudWatch Logs also supports querying your logs with a powerful query language
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html
+  title: Validating CloudTrail log file integrity (AWS CloudTrail)
+  checked: '2026-12-13'
+  expect:
+  - modified, deleted, or unchanged
+  - does not validate the integrity of the files
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 결제 플랫폼에서 로그인 실패가 반복된 후 낯선 네트워크에서 연결이 성공한 것을 확인했습니다. CloudTrail에는 역할 변경이 표시되지만, 사고 대응팀은 어떤 서비스 엔드포인트에 연결했는지 또는 애플리케이션이 요청을 수락했는지 알 수 없습니다. 로깅 담당자는 각 소스로 입증할 수 있는 내용과 입증할 수 없는 내용을 기록하면서 네트워크, DNS, 로드 밸런서 및 애플리케이션 레코드를 결합해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -62,22 +93,26 @@ fields @timestamp, requestId, principal, action, result, sourceIp
 
 반복되는 조사의 경우 팀은 명확히 정의된 패턴에 CloudWatch Logs 지표 필터를 사용하고 신속한 대응이 필요한 발생률에 알람을 설정할 수 있습니다. 필터의 효과는 이벤트 형식과 선택 범위에 달려 있습니다. 요청 ID와 같은 고카디널리티 값은 일반적으로 쿼리 차원에 적합하며, 지표 차원에는 반드시 필요하지 않습니다. 별도의 원시 로그 보존 경로를 두면 요약 지표가 알람을 발생시켰을 때 맥락을 보존할 수 있습니다. 알림과 증거 저장소는 함께 설계해야 하지만 서로 다른 대응 단계에서 사용됩니다.
 
-## 흔한 문제
+:::predict 익숙하지 않은 로그인 활동 후 CloudTrail에 역할 변경이 기록되었지만, 대응 담당자는 접속 지점이나 애플리케이션의 요청 수락 여부를 확인할 수 없습니다. 어떤 근거를 서로 대조해야 합니까?
+CloudTrail의 사용자 식별 및 API 활동을 네트워크 흐름을 기록하는 VPC Flow Logs, DNS 활동을 기록하는 Route 53 Resolver query logs, 처리된 요청을 기록하는 로드 밸런서 액세스 로그, 요청 수락을 기록하는 애플리케이션 기록과 대조합니다. 각 출처의 한계를 분명히 밝히세요. 단일 로그만으로 전체 경로를 입증할 수는 없습니다.
+:::
 
+:::warning 흔한 문제
 - **흐름 로그에서 HTTP 콘텐츠를 확인할 수 있다고 기대합니다.** 요청 수준 증거에는 서비스 액세스 로그와 애플리케이션 레코드를 사용하세요.
 - **CloudTrail만 활성화합니다.** 실제 아키텍처와 위협 관련 질문에 따라 네트워크 및 워크로드 소스를 추가하세요.
 - **대략적인 타임스탬프만으로 레코드를 조인합니다.** 전달되는 식별자를 우선 사용하고 타임스탬프 맥락을 보존하세요.
 - **Resolver 로그가 모든 DNS 경로를 포함한다고 가정합니다.** 각 워크로드의 쿼리를 어떤 리졸버가 처리하는지 확인하세요.
 - **모든 로그를 모든 분석 서비스에 복사합니다.** 운영 요구 사항에 맞는 검색 및 아카이브 대상을 선택하세요.
 - **쿼리 결과가 없다는 것을 활동이 없었다는 증거로 해석합니다.** 구성, 전달 상태, 필터, 보존 및 시간 범위를 확인하세요.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 트래픽 경로에 따라 VPC, transit gateway, DNS, 엣지 및 애플리케이션 로그를 선택합니다.
 - 흐름 메타데이터로 확인할 수 있는 내용과 입증할 수 없는 내용을 설명합니다.
 - CloudWatch Logs 대화형 분석과 S3 기반 아카이브 분석 중 적절한 방식을 선택합니다.
 - 파싱, 정규화, 타임스탬프 및 상관 식별자를 여러 소스 간에 고려해야 할 사항으로 파악합니다.
 - 빈 검색 결과를 해석하기 전에 로깅 구성과 전달을 검증합니다.
+:::
 
 ## 요약
 

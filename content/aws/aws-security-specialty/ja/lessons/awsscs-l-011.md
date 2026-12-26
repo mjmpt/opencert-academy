@@ -1,14 +1,42 @@
 ---
-exam: aws-security-specialty
-lang: ja
 id: awsscs-l-011
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-incident-2.1
+lang: ja
 title: 対応計画と制御された自動化を構築する
 summary: 対応担当者の役割とサービス機能を、文書化された計画、ランブック、制御されたアクションにまとめます。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain2.html
+  title: 'Content Domain 2: Incident Response'
+  checked: '2026-12-13'
+  expect:
+  - Design and test an incident response plan
+- url: https://docs.aws.amazon.com/incident-manager/latest/userguide/runbooks.html
+  title: AWS Well-Architected Security Pillar
+  checked: '2026-12-13'
+  expect:
+  - a runbook drives incident response and mitigation
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/OpsCenter.html
+  title: AWS official technical documentation
+  checked: '2026-12-13'
+  expect:
+  - automatically create an OpsItem in OpsCenter
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるソフトウェア会社は、18 個の AWS アカウントで顧客向けワークロードを運用しています。デプロイ用認証情報が侵害されると複数のアカウントに影響する可能性がありますが、現在、対応担当者は広範な管理者ロールを共有しています。このロールはほとんど使われず、演習も行われていません。セキュリティアーキテクトは、対応担当者が適時にアクセスでき、安全な自動アクションを定義し、監査可能な記録を残せる対応計画を設計する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -76,20 +104,24 @@ mainSteps:
 | 自動修復 | 条件の信頼性が高く、安定していてリスクの低いアクション | ガードレール、冪等性、監視、テスト済みのロールバック |
 | 緊急用アクセス | 通常の権限範囲外で行う例外的なアクション | 有効化基準、ログ記録、通知、レビュー |
 
-## よくある落とし穴
+:::predict 新しい支払いアカウントでは、これまで使われていないプロビジョニング経路が使われており、検証済みの対応者ロールもありません。ランブックでこのアカウントの封じ込めを試みるべきですか？
+いいえ。変更を伴う手順に進む前にインシデント責任者が作業を止め、アカウントの識別情報と承認済みの対応者アクセス経路を確認し、読み取り専用の調査ロールで範囲を特定します。アカウント台帳で、アカウントの作成方法と実際に設定されているロールを確認します。ランブックで対象と実行者を検証できない場合は、リソースを変更せずに停止します。その後、チームは適切なロールをプロビジョニングまたは承認し、その信頼関係と権限をテストしてから、インシデント指揮下で実行記録を残しながら再開できます。
+:::
 
+:::warning よくある落とし穴
 - **`OrganizationAccountAccessRole` がどこにでも存在すると考える。** 招待されたアカウントや異なる方法でプロビジョニングされたアカウントには、このロールが付与されていない場合があります。アカウントの作成方法を棚卸しし、アクセスをテストしてください。
 - **ランブックに管理者権限を付与する。** サービスロールは、ワークフローに必要なアクションとリソースだけを対象にする必要があります。
 - **検証されていないアラームに基づいて自動化する。** シグナルは古い場合や重複している場合、または無害な場合があります。破壊的な修復を行う前に、対象とインシデントのコンテキストを検証してください。
 - **OpsItem をインシデントの判定とみなす。** OpsCenter は運用作業を整理します。セキュリティ対応を確立するには、人によるトリアージまたは定義済みのロジックが必要です。
 - **部分的な失敗を無視する。** 結果として得られたリソースの状態を確認し、失敗をインシデント記録で確認できるようにしてください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 対応の調整と IAM 認可を区別する。
 - 修復が反復可能で、入力と権限の範囲を限定できる場合は、ランブックを選択する。
 - クロスアカウントの対応担当者アクセスに影響する、アカウントのプロビジョニング方式の違いを特定する。
 - 自動修復と、影響の大きいアクションに対する承認とのバランスを取る。
+:::
 
 ## まとめ
 

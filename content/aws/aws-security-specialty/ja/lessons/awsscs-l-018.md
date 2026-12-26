@@ -1,14 +1,39 @@
 ---
-exam: aws-security-specialty
-lang: ja
 id: awsscs-l-018
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.1
+lang: ja
 title: オリジンを保護し、不正なリクエストレートを制御する
 summary: エッジのレート制御とオリジンへのアクセス制限を組み合わせ、パブリッククライアントが意図した検査ポイントを迂回できないようにします。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/web-acl.html
+  title: Configuring protection in AWS WAF
+  checked: '2026-12-13'
+  expect:
+  - exceed a specified number of requests in a single minute
+  - you can associate it with your resources to begin providing protection for them
+- url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html
+  title: What is Amazon CloudFront?
+  checked: '2026-12-13'
+  expect:
+  - origin server stores the original, definitive version
+  - keeping objects private and controlling who accesses them
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 チケット販売会社では、人気イベントの販売中に検索 API に対する自動化された大量リクエストが発生しています。CloudFront がパブリックホスト名を配信し、AWS WAF がディストリビューションに関連付けられていますが、Application Load Balancer にも引き続きパブリック DNS 名があります。セキュリティチームは、不正なリクエストによる負荷を軽減するとともに、クライアントがエッジの制御を通過せずにオリジンへ到達できないようにする必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -59,22 +84,26 @@ API のレートルールについて、チームはカウントアクション�
 
 この順序が重要なのは、WAF が正しくても、厳しすぎるオリジン制限によって停止が発生する可能性があるためです。一方、調整済みの WAF も、保護されていないオリジン経路から入るリクエストには効果がありません。ACL とオリジンポリシーを、担当者とロールバック基準を明確にしたうえで、連携した変更として行ってください。
 
-## よくある落とし穴
+:::predict 検索トラフィックが急増していますが、ALB には CloudFront を経由せずにアクセスできるパブリック DNS 名が残っています。チームは WAF のレートルールだけに頼るべきですか？
+いいえ。まず、意図した CloudFront ディストリビューションからのアクセスにオリジンを制限する経路を確立し、パブリックなエッジ経路とオリジンへの直接アクセスの両方を検証します。レートルールは、関連付けられた Web ACL で一致する要求の負荷を下げられますが、ALB への独立した経路は閉じません。通常のトラフィックを観測して経路ごとのしきい値を設定し、ブロック前に評価します。適用後は、正当な検索要求とオリジン負荷の両方を監視します。
+:::
 
+:::warning よくある落とし穴
 - **レートしきい値を一律の値として扱う。** 適用前に、パスとクライアントの動作ごとに通常のレートを確認します。
 - **任意の転送クライアント IP ヘッダーを信頼する。** 信頼できるプロキシ経路で確立された ID のみを使用します。
 - **オリジンをパブリックに到達可能なままにする。** オリジンへの直接アクセスをテストし、迂回アクセスを制限します。
 - **DNS レコードの削除でアクセスを閉じられると思い込む。** ネットワーク到達性とオリジンのリスナーを個別に確認します。
 - **パーソナライズされたコンテンツをパブリックとしてキャッシュする。** 認証が必要なレスポンスや動的なレスポンスについて、キャッシュキー、ヘッダー、ビヘイビアを確認します。
 - **WAF のレート制御だけを DDoS 対策として使う。** アプリケーション制御を、適切な DDoS 保護およびキャパシティ対応と組み合わせます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - レートベースの WAF ルールを使って、定義したレートを超える一致リクエストをカウントまたはブロックする。
 - 集約条件と、共有クライアントに対する誤検知のリスクを評価する。
 - オリジンアクセスが CloudFront とその Web ACL を迂回できないようにする。
 - アプリケーションリクエストのフィルタリングを、キャッシュや DDoS 対策と区別する。
 - セキュリティ変更時に、すべてのホスト名とオリジン経路を検証する。
+:::
 
 ## まとめ
 

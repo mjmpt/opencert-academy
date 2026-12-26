@@ -1,14 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: ja
 id: awsscs-l-003
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.1
+lang: ja
 title: 有用なセキュリティシグナルを生成するアラームを設計する
 summary: メトリクスアラームとログアラームを選び、欠落データを意図的に扱い、アラートに依存する前に通知を検証します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain1.html
+  title: 'Content Domain 1: Detection (AWS)'
+  checked: '2026-12-13'
+  expect:
+  - Create metrics, alerts, and dashboards to detect anomalous data and events
+  - Create and manage automations to perform regular assessments and investigations
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html
+  title: Using Amazon CloudWatch alarms
+  checked: '2026-12-13'
+  expect:
+  - A metric alarm watches a single CloudWatch metric
+  - An alarm invokes actions only when the alarm changes state
+  - You can specify how each alarm treats missing data
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html
+  title: Using Amazon CloudWatch alarms (AWS)
+  checked: '2026-12-13'
+  expect:
+  - CloudWatch doesn't test or validate the actions that you specify
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある物流会社では、デプロイ中に重要な API のエラー率アラームを示す CloudWatch ダッシュボードが灰色になりました。当番チームは灰色を正常と考え、メトリクスが届かなくなったことに気付きませんでした。別のアラームは、無効な SNS トピック ARN を使用しているため、常に赤色です。監視担当者は状態を解釈できるようにし、アラームアクションが実際の対応者に届くことを確認する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -49,12 +80,12 @@ CloudWatch アラームは、アラームの種類に応じて、SNS への公�
 たとえば、アラーム定義のレビューでは、次のような決定を記録します。
 
 ```text
-Signal: Api5xxCount
-Source: application metric from production service
-Dimensions: Service=shipping-api, Environment=prod
-Missing data: breaching for the independent telemetry heartbeat
-Action: SNS topic owned by the on-call platform group
-Test evidence: state transition, notification receipt, owner acknowledgement
+信号: Api5xxCount
+情報源: 本番サービスのアプリケーションメトリクス
+ディメンション: Service=shipping-api、Environment=prod
+データ欠落: 独立したテレメトリのハートビート信号で違反として扱う
+対応: オンコールのプラットフォームグループが管理するSNSトピック
+テスト証拠: 状態遷移、通知の受信、担当者による受領確認
 ```
 
 チームは、すべてのメトリクスで欠落データを違反として扱う設定にすることを避けます。メトリクスによっては、本来まばらに出力されるためです。そのようなメトリクスでは、担当者がアラーム期間と想定される出力間隔を比較し、データポイントの欠落を無視するか、違反として扱うか、違反ではないものとして扱うかを決定します。その理由を記録し、将来の変更で異なるテレメトリパターンを一律のポリシーにまとめてしまわないようにします。
@@ -63,22 +94,30 @@ Test evidence: state transition, notification receipt, owner acknowledgement
 
 デプロイ後、監視担当者はアラーム履歴、状態遷移、配信の証跡を確認します。アラームが `INSUFFICIENT_DATA` のままなら、調査ではリソースのメトリクス発行条件、ディメンション、アカウントアクセス、リージョンを確認します。通知が届かず `ALARM` のままなら、設定されたアクション、トピックの権限、サブスクリプションの状態、履歴を確認します。これらは別々の障害経路であり、「CloudWatch が壊れている」という曖昧な説明にまとめるべきではありません。
 
-## よくある落とし穴
+### アラームのレビュー: 状態と配信を区別する
 
+ダッシュボードが灰色でも、API が復旧したとは判断できません。アラームの状態理由、評価期間、しきい値、データ欠損時の扱いを調べ、デプロイ中も想定したメトリクスが届いていることを確認します。メトリクスが途絶えていれば、アラームは正常状態ではなくデータ不足状態の可能性があります。赤のままのアラームでは、設定された SNS トピック ARN が意図したトピックと一致するか検証し、アラームアクションから発行できることを確認します。アラーム状態が正しいことと通知が届くことは、別々の受け入れ確認です。対応者が立ち会う管理されたテスト時間を設け、状態遷移と配信結果を記録し、テスト後に承認済みの本番設定へ戻します。通知先は維持管理できる担当者の管理下に置きます。こうすることで、色だけを検出や対応が機能している証拠と誤解するのを防げます。
+
+:::predict デプロイ中に重要な API アラームが灰色になり、別のアラームは SNS トピック ARN が無効なため赤のままです。監視担当者はまず何を確認すべきですか？
+アラーム設定とメトリクスの流れを調べるまでは、灰色を正常ではなく、データ不足または欠損として扱います。別途、管理されたアラームアクションのテストを使って正確な SNS トピック ARN、権限、配信を検証し、評価状態と対応者の受信を記録します。
+:::
+
+:::warning よくある落とし穴
 - **`INSUFFICIENT_DATA` を正常と判断する。** メトリクスが出力される想定だったかを確認し、適切な場合はテレメトリの欠落に対してアラームを設定します。
 - **アラームアクションは検証済みだと思い込む。** 通知先が存在することを確認し、安全な方法でエンドツーエンドの通知テストを実施します。
 - **メトリクスのないイベントパターンにメトリクスアラームを使う。** シグナルにより適している場合は、ログアラームまたはサービス検出結果のワークフローを検討します。
 - **複合アラームによって構成要素の状態が見えなくなる。** 診断のため、基盤となるアラームを確認できる状態にします。
 - **すべてのメトリクスに同じ欠落データポリシーを適用する。** シグナルに想定される出力間隔に合わせて動作を決めます。
 - **アラーム状態のテストとメトリクスの検証を混同する。** 強制状態でテストできるのはアクションの配信であり、メトリクスの定義ではありません。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - シグナルと意図する判断に基づいて、メトリクス、ログ、複合アラームを選択する。
 - メトリクスの想定される出力状況に照らして `INSUFFICIENT_DATA` を解釈する。
 - アクションの送信先を検証し、アラームの評価と通知の配信を区別する。
 - 複合条件を使ってノイズを減らしつつ、診断に必要な詳細を維持する。
 - 集中監視の設計では、クロスアカウントとアクション種別の制限を考慮する。
+:::
 
 ## まとめ
 

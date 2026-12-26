@@ -1,15 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: pt-br
 id: awsscs-l-001
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.1
+lang: pt-br
 title: Criar cobertura de monitoramento em uma organização da AWS
-summary: Converta os riscos das workloads em cobertura de contas e regiões e, em seguida, use descobertas centralizadas e
-  sinais de integridade para detectar lacunas.
+summary: Converta os riscos das workloads em cobertura de contas e regiões e, em seguida, use descobertas centralizadas e sinais de integridade
+  para detectar lacunas.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain1.html
+  title: 'Content Domain 1: Detection (AWS)'
+  checked: '2026-12-13'
+  expect:
+  - Analyze workloads to determine monitoring requirements
+  - Aggregate security and monitoring events
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/creating-trail-organization.html
+  title: Creating a trail for an organization (AWS CloudTrail)
+  checked: '2026-12-13'
+  expect:
+  - organization trail
+- url: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-findings.html
+  title: Creating and updating findings in Security Hub CSPM
+  checked: '2026-12-13'
+  expect:
+  - normalizes findings from all sources into a standard syntax and format
+  - aggregates new and updated findings automatically from all linked Regions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa regional de software para a área de saúde tem uma conta de gerenciamento, uma conta de ferramentas de segurança e contas de produção separadas para duas equipes de produto. Uma auditoria constata que uma equipe habilitou uma nova região sem avisar a segurança, enquanto outra recebe alertas do GuardDuty apenas em sua própria conta. O responsável pela segurança precisa de um projeto de cobertura que acompanhe o crescimento das contas e torne as lacunas visíveis antes de um incidente.
+:::
 
 ## O que você precisa saber
 
@@ -47,13 +77,13 @@ Suponha que a empresa adicione uma conta de produção e habilite uma região pa
 Use uma lista de verificação vinculada a evidências observáveis, em vez de depender de uma configuração do console lembrada de cabeça:
 
 ```text
-Account: 444455556666
-Region: eu-central-1
-Trail expected: OrgSecurityTrail
-Trail status: logging enabled, latest delivery checked
-Detectors expected: GuardDuty, Security Hub CSPM
-Aggregation destination: security account, approved home Region
-Alert owner: cloud-security on-call
+Conta: 444455556666
+Região: eu-central-1
+Trail esperado: OrgSecurityTrail
+Status do trail: registro habilitado, entrega mais recente verificada
+Detectores esperados: GuardDuty, Security Hub CSPM
+Destino de agregação: conta de segurança, Região principal aprovada
+Responsável pelo alerta: plantão de segurança em nuvem
 ```
 
 Para uma trilha da organização, um administrador ou administrador delegado precisa das permissões necessárias. Revise os detalhes da trilha ou `get-trail-status` nas contas-membro ao validar erros de entrega. Confirme se a política do bucket central do S3 permite a entrega e se a chave KMS selecionada concede o uso necessário. Se a trilha enviar dados ao CloudWatch Logs, verifique também a função e a configuração do destino. O objetivo é testar o caminho completo, não apenas a página de configuração da trilha.
@@ -62,21 +92,29 @@ Para descobertas de segurança, gere um sinal de teste seguro em uma conta de te
 
 Ao cadastrar uma conta nova, compare o inventário de contas e regiões com os serviços realmente habilitados. Uma avaliação automatizada breve pode informar detectores ausentes, falta de administração delegada ou configuração desatualizada de destino. Encaminhe o resultado da avaliação ao responsável pela plataforma. Isso está alinhado à ênfase do objetivo do exame em avaliações e investigações regulares, inclusive de controles gerenciados por serviços como AWS Config e Systems Manager.
 
-## Armadilhas comuns
+### Revisão da cobertura: torne o cadastro observável
 
+A auditoria tem duas lacunas distintas: cobertura de Regiões e visibilidade das descobertas. Um administrador central deve verificar o conjunto de Regiões previsto para cada conta-membro, incluindo as Regiões habilitadas recentemente, em vez de presumir que a configuração da conta de gerenciamento cadastrou automaticamente todas as cargas de trabalho. A conta de segurança deve receber descobertas agregadas com contexto suficiente sobre conta e Região para encaminhar a responsabilidade. Mantenha um inventário das contas esperadas e compare-o periodicamente com os membros cadastrados no serviço. Quando uma conta for adicionada ou uma Região for habilitada, o processo de integração deve confirmar que o serviço está ativo e que um teste inofensivo ou uma verificação de estado conhecida aparece na visualização central. A ausência de uma descoberta não prova que não há ameaça se o cadastro ou a agregação estiver incompleto. Registre o responsável e as evidências de cada verificação para que a próxima auditoria diferencie um escopo excluído intencionalmente de uma lacuna acidental. Combine a cobertura do serviço com outros sinais relevantes, em vez de esperar que o GuardDuty comprove todos os controles ou explique sozinho cada evento de carga de trabalho.
+
+:::predict Uma conta de carga de trabalho habilitou uma Região nova sem avisar a equipe de segurança, enquanto outra mantém suas descobertas do GuardDuty apenas localmente. Que mudanças de cobertura o responsável pela segurança deve exigir?
+Estabeleça a administração do GuardDuty no nível da organização e a administração delegada na conta de ferramentas de segurança; em seguida, verifique se todas as contas e Regiões dentro do escopo estão cadastradas. Agregue as descobertas centralmente e monitore desvios no cadastro para que uma nova conta ou Região não se torne um ponto cego sem ser percebida.
+:::
+
+:::warning Armadilhas comuns
 - **Tratar uma trilha multirregional como prova de cobertura em todas as regiões.** Verifique as regiões habilitadas e opcionais de cada conta-membro.
 - **Presumir que a criação da trilha significa entrega bem-sucedida.** Inspecione o status de validação e entrega, as políticas dos destinos e as permissões de criptografia.
 - **Centralizar descobertas, mas deixar detectores desabilitados.** Valide o cadastro dos detectores por conta e região.
 - **Usar um painel como único caminho de alerta.** Defina notificação, responsabilidade e procedimentos de resposta para condições importantes.
 - **Confundir descobertas com métricas.** Uma descoberta de segurança e um limite de métrica têm fontes e comportamentos de avaliação diferentes.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Converta riscos das workloads em requisitos específicos de monitoramento e fontes de sinais.
 - Escolha a coleta no nível da organização quando for necessária cobertura de todas as contas.
 - Identifique verificações de região e destino que podem criar pontos cegos no monitoramento.
 - Use descobertas normalizadas para agregar a análise, mantendo o contexto da origem.
 - Inclua responsabilidade e validação no projeto dos alertas.
+:::
 
 ## Resumo
 

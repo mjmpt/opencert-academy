@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A cloud security analyst receives a GuardDuty finding that an API key was used from an unfamiliar network to create compute resources. The key belongs to an automation role used by a deployment pipeline, so disabling access without checking dependencies could stop releases. The incident team must identify the credential type, stop unauthorized use, and establish which resources and data may have been affected.
+:::
 
 ## What you need to know
 
@@ -85,22 +85,72 @@ The release pipeline’s source is then reviewed. A build artifact contained a c
 
 A concise event query should use the credential identity and time window rather than only the suspicious IP. For example, an investigation note can identify the principal, API event names, resource IDs, and related regions, with query definitions stored in the approved evidence system. Avoid broad automated deletions until the team has reviewed dependencies and evidence requirements.
 
-## Common pitfalls
+:::predict CloudTrail shows an unfamiliar source creating compute resources with a pipeline role session, while scheduled releases still depend on that role. What is the first safe decision?
+Treat the session as potentially unauthorized, identify the underlying credential type and role session, and coordinate an immediate containment decision with the pipeline owner. Do not infer that the long lived IAM key is the only credential involved. For temporary role credentials, revoke the relevant active sessions through the supported mechanism; for a persistent access key, disable the specific key after confirming dependencies and an alternate deployment path. Preserve the event details, enumerate resources created by the session, and verify that new unauthorized activity has stopped before restoring normal releases.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-014-credential-branch",
+  "type": "branch",
+  "title": "Contain a pipeline role session",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "CloudTrail links unfamiliar resource creation to a pipeline role session. Releases still rely on that role. What should responders establish before choosing containment?",
+      "choices": [
+        {
+          "label": "Identify the credential type, session, affected actions and pipeline owner.",
+          "verdict": "best",
+          "outcome": "The team can select a targeted response and preserve release context.",
+          "explain": "Credential type determines which supported revocation or disable action applies.",
+          "next": "second"
+        },
+        {
+          "label": "Disable every deployment identity in the account immediately.",
+          "verdict": "avoid",
+          "outcome": "Unrelated releases may stop without proving the activity is contained.",
+          "explain": "Broad disruption obscures the specific principal and dependency."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The role session is confirmed unauthorized. What should the incident lead do next?",
+      "choices": [
+        {
+          "label": "Revoke the relevant active sessions, inventory created resources and verify activity stops.",
+          "verdict": "best",
+          "outcome": "The response targets the session and checks for continuing impact.",
+          "explain": "Session revocation and follow up evidence address active temporary credentials."
+        },
+        {
+          "label": "Assume disabling the IAM user key ends every role session.",
+          "verdict": "avoid",
+          "outcome": "Temporary role credentials and their sessions need specific handling.",
+          "explain": "The observed role session may not be the same credential as a long lived user key."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating a temporary `ASIA` key as an IAM user key.** Trace its role session and revoke the relevant active sessions.
 - **Disabling the human or workload identity but leaving issued sessions active.** Apply the session revocation procedure for the identity type.
 - **Revoking a shared role without assessing impact.** The action can deny current sessions for every user of that role; coordinate or record an emergency decision.
 - **Rotating a secret before finding its consumers and exposure path.** Contain first, then correct every source that could reveal the replacement.
 - **Searching only management events.** Enable and review relevant data events when object-level access is in scope.
 - **Deleting suspicious resources before preserving records.** Retain event history and resource configuration needed to scope the incident.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish long-term IAM keys from temporary STS credentials and trace role sessions.
 - Select a credential containment action that matches the principal type.
 - Recognize the broad effect of revoking active sessions for a shared role.
 - Use CloudTrail and resource context to assess activity and scope affected assets.
 - Rotate exposed secrets only after correcting the process that leaked them.
+:::
 
 ## Summary
 

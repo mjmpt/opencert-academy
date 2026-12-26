@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional healthcare software provider has a management account and 14 workload accounts in AWS Organizations. During an audit, investigators find that two accounts have no retained API history because each team configured trails differently. The security lead needs consistent activity records in a security-owned account, with a way to identify delivery failures and preserve evidence.
+:::
 
 ## What you need to know
 
@@ -91,22 +91,71 @@ The team also tests account lifecycle behavior. It creates a controlled test acc
 
 For analysis, the provider sends selected events to CloudWatch Logs for near-term operational searches and retains the S3 archive for longer investigations. Analysts use CloudWatch Logs Insights for focused queries and Athena for archived records when appropriate. A query result is not the source of truth for event coverage. Before declaring an absence of suspicious activity, an investigator checks the trail’s time range, account and Region scope, event category, and delivery status. “No matching events” is meaningful only if the required source was logging and delivering during that interval.
 
-## Common pitfalls
+:::predict Two of 14 workload accounts have no retained API history, although teams say they enabled trails differently; what organization-wide evidence design should the security lead use?
+Use an organization trail that records the required management events across member accounts and Regions and delivers to a security-owned destination. Verify delivery status and object arrival centrally, then retain evidence under the approved policy with a monitored failure path rather than relying on each team's local trail configuration.
+:::
+```oca-lab
+{
+  "id": "awsscs-004-org-trail-gap",
+  "type": "branch",
+  "title": "Design the audit trail for a growing organization",
+  "start": "coverage",
+  "nodes": {
+    "coverage": {
+      "prompt": "Each workload team maintains its own trail. Audit needs consistent management event records from current and future member accounts across enabled Regions. Which design should the lead propose?",
+      "choices": [
+        {
+          "label": "Keep the separate trails and request a screenshot from each team once a year.",
+          "verdict": "avoid",
+          "outcome": "New accounts can operate for months without the required records.",
+          "explain": "An annual configuration review cannot fill gaps in the retained event history."
+        },
+        {
+          "label": "Use a multi-Region organization trail with a security-owned destination.",
+          "verdict": "best",
+          "outcome": "The security team can manage the required coverage centrally.",
+          "explain": "An organization trail covers member accounts without asking every workload team to recreate the same configuration.",
+          "next": "delivery"
+        }
+      ]
+    },
+    "delivery": {
+      "prompt": "The trail records bucket policy changes. Audit also needs evidence of object reads for one sensitive S3 bucket. What should the owner add?",
+      "choices": [
+        {
+          "label": "Select S3 object data events for the required bucket and read operations, then verify delivery with an approved test read.",
+          "verdict": "best",
+          "outcome": "The reviewer can check an object read alongside management activity.",
+          "explain": "Bucket policy changes and object reads are different event categories. A targeted selector limits collection to the requested scope."
+        },
+        {
+          "label": "Keep only management events and extend their retention period.",
+          "verdict": "avoid",
+          "outcome": "The stored policy history covers more time but still omits object reads.",
+          "explain": "Retention changes how long selected events are kept. It cannot add an event type that was never selected."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - **Assuming a trail is automatically organization-wide.** Check whether it is an organization trail and whether the intended Regions are included.
 - **Treating management events as object access history.** Select data events for resources where object-level operations matter.
 - **Ignoring delivery status after setup.** A trail resource can exist while its destination rejects writes.
 - **Fixing delivery by broadening bucket access.** Correct the exact principal, resource path, encryption permission, or source ARN condition.
 - **Enabling integrity validation and assuming the files are checked.** Schedule or perform validation and retain its output.
 - **Using a query with no results as proof of no activity.** Establish event-source coverage and successful delivery for the time window.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish management events from resource data events and select the needed coverage.
 - Choose organization and multi-Region collection when centralized account coverage is required.
 - Identify destination bucket policy and encryption permissions as delivery dependencies.
 - Explain why CloudTrail integrity validation requires a separate validation action.
 - Pair durable S3 storage with an appropriate search or analytics path.
+:::
 
 ## Summary
 

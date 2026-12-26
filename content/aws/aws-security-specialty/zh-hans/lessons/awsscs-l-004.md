@@ -1,14 +1,44 @@
 ---
-exam: aws-security-specialty
-lang: zh-hans
 id: awsscs-l-004
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.2
+lang: zh-hans
 title: 使用 CloudTrail 集中管理组织活动
 summary: 设计组织跟踪和受保护的 S3 目标位置，为调查人员提供一致的账户和区域覆盖范围。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain1.html
+  title: 'Content Domain 1: Detection (AWS)'
+  checked: '2026-12-13'
+  expect:
+  - Design and implement logging solutions
+  - Configure logging for AWS services and applications
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/creating-trail-organization.html
+  title: Creating a trail for an organization (AWS CloudTrail)
+  checked: '2026-12-13'
+  expect:
+  - organization trail
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/create-s3-bucket-policy-for-cloudtrail.html
+  title: Amazon S3 bucket policy for CloudTrail (AWS CloudTrail)
+  checked: '2026-12-13'
+  expect:
+  - add an aws:SourceArn condition key
+  - CloudTrail must have the required permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域性医疗软件提供商在 AWS Organizations 中拥有一个管理账户和 14 个工作负载账户。在一次审计中，调查人员发现，两个账户没有保留的 API 历史记录，因为各团队配置跟踪的方式不同。安全负责人需要将一致的活动记录存储在安全团队拥有的账户中，并能够识别传送失败并保全证据。
+:::
 
 ## 需要了解的内容
 
@@ -60,22 +90,71 @@ aws cloudtrail get-trail-status \\
 
 在分析方面，提供商会将选定事件发送到 CloudWatch Logs，以便近期进行运维搜索，并将 S3 存档保留用于较长时间的调查。分析人员会使用 CloudWatch Logs Insights 执行有针对性的查询，并在适当时使用 Athena 查询存档记录。查询结果并非事件覆盖范围的事实来源。在宣告没有可疑活动之前，调查人员会检查跟踪的时间范围、账户和区域范围、事件类别以及传送状态。只有在所需来源于该时间段内持续记录并成功传送时，“没有匹配事件”才有意义。
 
-## 常见陷阱
+:::predict 14 个工作负载账户中有两个没有保留 API 历史记录，尽管各团队声称采用了不同方式启用跟踪。安全负责人应采用什么组织级证据设计？
+使用组织跟踪，在成员账户和区域中记录所需的管理事件，并将其发送到由安全团队管理的目标位置。在中央位置核实投递状态和对象是否到达，然后根据已批准的策略保留证据，并监控投递失败路径，不要依赖各团队自己的跟踪配置。
+:::
+```oca-lab
+{
+  "id": "awsscs-004-org-trail-gap",
+  "type": "branch",
+  "title": "为持续扩大的组织设计审计跟踪",
+  "start": "coverage",
+  "nodes": {
+    "coverage": {
+      "prompt": "每个工作负载团队都维护自己的跟踪。审计需要在已启用区域内，从当前和未来成员账户一致地获取管理事件记录。负责人应提出什么设计？",
+      "choices": [
+        {
+          "label": "保留各自的跟踪，并要求每个团队每年提供一次屏幕截图。",
+          "verdict": "avoid",
+          "outcome": "新账户可能在数月内运行，却没有所需记录。",
+          "explain": "每年审查一次配置，无法补齐保留的事件历史中的缺口。"
+        },
+        {
+          "label": "使用多区域组织跟踪，并将目标位置交由安全团队管理。",
+          "verdict": "best",
+          "outcome": "安全团队可以集中管理所需的覆盖范围。",
+          "explain": "组织跟踪可覆盖成员账户，无需每个工作负载团队重复创建相同配置。",
+          "next": "delivery"
+        }
+      ]
+    },
+    "delivery": {
+      "prompt": "跟踪会记录存储桶策略变更。审计还需要一个敏感 S3 存储桶中对象读取操作的证据。负责人应添加什么？",
+      "choices": [
+        {
+          "label": "为所需存储桶和读取操作选择 S3 对象数据事件，然后通过已批准的测试读取核实投递情况。",
+          "verdict": "best",
+          "outcome": "审查人员可以将对象读取记录与管理活动一并检查。",
+          "explain": "存储桶策略变更和对象读取属于不同的事件类别。针对性的选择器可以把收集范围限制在所需范围内。"
+        },
+        {
+          "label": "仅保留管理事件，并延长其保留期限。",
+          "verdict": "avoid",
+          "outcome": "存储的策略历史覆盖时间更长了，但仍然不包含对象读取记录。",
+          "explain": "保留期限决定所选事件保存多久。它无法添加从未选取的事件类型。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常见陷阱
 - **假设跟踪会自动覆盖整个组织。** 检查它是否为组织跟踪，以及是否包含预期的区域。
 - **将管理事件视为对象访问历史记录。** 对于需要对象级操作记录的资源，应选择数据事件。
 - **设置完成后忽略传送状态。** 跟踪资源可能已经存在，但其目标位置仍会拒绝写入。
 - **通过扩大存储桶访问权限来修复传送问题。** 应修正准确的主体、资源路径、加密权限或源 ARN 条件。
 - **启用完整性验证后就假设文件已通过检查。** 安排或执行验证，并保留其输出。
 - **将没有结果的查询用作没有活动的证据。** 确认该时间段内的事件来源覆盖范围和成功传送情况。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分管理事件和资源数据事件，并选择所需的覆盖范围。
 - 需要集中覆盖账户时，选择组织级和多区域事件收集。
 - 识别目标存储桶策略和加密权限是传送所依赖的条件。
 - 说明为什么 CloudTrail 完整性验证需要单独执行验证操作。
 - 将持久的 S3 存储与适当的搜索或分析路径结合使用。
+:::
 
 ## 总结
 

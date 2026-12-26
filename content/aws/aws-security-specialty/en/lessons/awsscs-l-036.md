@@ -41,9 +41,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company is opening a new production account for a shipment-tracking service. The platform team needs a repeatable account baseline, the security team requires organization-level visibility, and the service team needs enough access to deploy. A rushed SCP rollout previously blocked a deployment role from reading a required configuration value, so the new account must be provisioned and tested with its inherited controls in view.
+:::
 
 ## What you need to know
 
@@ -103,22 +103,26 @@ After account creation, validate central visibility. Configure the supported sec
 
 Finally, test with representative identities. Confirm that the deployment role can perform the intended limited action and cannot cross its intended boundary. Confirm that the incident role remains usable and that required logs reach the central account. Review denied calls for an unexpected inherited control. Keep the approved template, policy version, test results, and account owner together so later investigators can determine what was intended at creation time.
 
-## Common pitfalls
+:::predict A new production account inherits an SCP that previously blocked a deployment role from reading a required configuration value. What belongs in the rollout gate?
+Review inherited policies and required IAM grants, then test the account baseline and deployment role in the target organizational unit before workload launch.
+:::
 
+:::warning Common pitfalls
 - Assuming a new account starts without organization restrictions misses policies attached to the root. Review the inherited path before creating it.
 - Creating an account through Organizations in a Control Tower environment can leave it unenrolled. Use Account Factory or the supported Control Tower API.
 - Adding a broad IAM allow does not overcome an SCP restriction. Identify and adjust the correct policy layer through review.
 - Removing FullAWSAccess without replacing it in an allow-list design can block all member-account actions. Model the complete policy path before attachment.
 - Disabling trusted access directly through Organizations may bypass service cleanup. Use the service's own disable workflow when available.
 - Treating a green account-provisioning result as proof of readiness misses logging and operational failures. Test workload, security, and recovery paths.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose a central account-provisioning workflow that matches the organization governance model.
 - Predict the effect of inherited root and OU policies on a new member account.
 - Diagnose the difference between missing IAM grants and an SCP restriction.
 - Explain what trusted access and service-linked roles permit at a high level.
 - Plan a safe rollout that tests organization policies before broad attachment.
+:::
 
 ## Summary
 

@@ -39,9 +39,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A payment platform sees repeated login failures followed by successful connections from an unfamiliar network. CloudTrail shows a role change, but the incident team cannot tell which service endpoint was reached or whether the application accepted the requests. The logging owner must combine network, DNS, load balancer, and application records while documenting what each source can and cannot prove.
+:::
 
 ## What you need to know
 
@@ -95,22 +95,26 @@ The incident lead records the coverage statement alongside the findings: which a
 
 For a recurring investigation, the team can use CloudWatch Logs metric filters for well-defined patterns and alarms for rates that require prompt attention. A filter is only as good as the event format and selection. High-cardinality values such as request IDs generally belong in query dimensions, not necessarily metric dimensions. A separate raw log retention path preserves context when a summarized metric triggers an alert. Alerting and evidence storage should be designed together, but they serve different response stages.
 
-## Common pitfalls
+:::predict CloudTrail records a role change after unfamiliar login activity, but responders cannot confirm the endpoint or application acceptance; which evidence should be correlated?
+Correlate CloudTrail identity and API activity with VPC Flow Logs for network flows, Route 53 Resolver query logs for DNS activity, load balancer access logs for handled requests, and application records for acceptance. Keep each source's limits explicit; no single log proves the entire chain.
+:::
 
+:::warning Common pitfalls
 - **Expecting flow logs to reveal HTTP content.** Use service access and application records for request-level evidence.
 - **Enabling only CloudTrail.** Add network and workload sources based on the actual architecture and threat question.
 - **Joining records on approximate timestamps alone.** Prefer propagated identifiers and preserve timestamp context.
 - **Assuming Resolver logs cover every DNS path.** Confirm which resolver handles each workload’s queries.
 - **Copying every log to every analytics service.** Select the search and archive destinations that match operational needs.
 - **Interpreting no query results as proof of no activity.** Verify configuration, delivery health, filters, retention, and time coverage.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select VPC, transit gateway, DNS, edge, and application logs based on the traffic path.
 - Explain what flow metadata can show and what it cannot establish.
 - Choose between CloudWatch Logs interactive analysis and S3-based archival analytics.
 - Identify parsing, normalization, timestamps, and correlation identifiers as cross-source concerns.
 - Validate logging configuration and delivery before interpreting an empty search result.
+:::
 
 ## Summary
 

@@ -1,14 +1,48 @@
 ---
-exam: aws-security-specialty
-lang: ja
 id: awsscs-l-036
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-governance-6.1
+lang: ja
 title: テスト済みの組織ガードレールを使ってアカウントをプロビジョニングする
 summary: アカウントの払い出し、組織ポリシー、信頼されたサービス統合を適用し、必要な運用を妨げないようにします。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_create.html
+  title: Creating a member account in an organization with AWS Organizations (AWS)
+  checked: '2026-12-13'
+  expect:
+  - OrganizationAccountAccessRole
+  - Member accounts can only be created in the root
+  - Policies attached to the root immediately apply
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+  title: Service control policies (SCPs) (AWS)
+  checked: '2026-12-13'
+  expect:
+  - do not grant permissions
+  - maximum available permissions
+  - thoroughly testing the impact
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html
+  title: Using AWS Organizations with other AWS services (AWS)
+  checked: '2026-12-13'
+  expect:
+  - trusted access
+  - service-linked role
+  - using only the trusted service's console
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 物流会社が、荷物追跡サービス用の新しい本番アカウントを開設しようとしています。プラットフォームチームは繰り返し適用できるアカウントのベースラインを必要とし、セキュリティチームは組織レベルの可視性を求め、サービスチームはデプロイに十分なアクセスを必要としています。以前、急いでSCPを展開した際に、デプロイロールが必要な設定値を読み取れなくなったため、新しいアカウントは、継承するコントロールを確認しながらプロビジョニングしてテストする必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -68,22 +102,26 @@ Organizationsを直接使用する組織では、権限を持つ管理者が管�
 
 最後に、代表的なアイデンティティを使ってテストします。デプロイロールが意図した限定的なアクションを実行でき、意図した境界を越えられないことを確認します。インシデント対応ロールを引き続き使用でき、必要なログが中央アカウントに届くことを確認します。予期しない継承コントロールが原因の拒否呼び出しがないか確認します。後の調査で作成時の意図を把握できるよう、承認済みテンプレート、ポリシーバージョン、テスト結果、アカウント所有者を一緒に保管してください。
 
-## よくある落とし穴
+:::predict 新しい本番アカウントには、以前デプロイロールによる必要な設定値の読み取りをブロックした SCP が継承されています。展開ゲートには何を含めるべきですか？
+継承されたポリシーと必要な IAM 許可を確認し、ワークロードの起動前に、対象の組織単位でアカウントのベースラインとデプロイロールをテストします。
+:::
 
+:::warning よくある落とし穴
 - 新しいアカウントには組織の制限がないと思い込むと、ルートにアタッチされたポリシーを見落とします。作成前に継承経路を確認してください。
 - Control Tower環境でOrganizationsを通じてアカウントを作成すると、未登録のままになることがあります。Account Factoryまたは対応するControl Tower APIを使用してください。
 - 広範なIAM許可を追加しても、SCPの制限は解消されません。レビューを通じて、正しいポリシーレイヤーを特定して調整してください。
 - 許可リスト方式の設計でFullAWSAccessを置き換えずに削除すると、すべてのメンバーアカウントのアクションがブロックされる可能性があります。アタッチする前に、ポリシー経路全体をモデル化してください。
 - Organizationsで信頼されたアクセスを直接無効にすると、サービスのクリーンアップ手順を迂回する可能性があります。利用できる場合は、サービス独自の無効化手順を使用してください。
 - アカウントのプロビジョニングが成功したことを準備完了の証明とみなすと、ログ記録や運用上の障害を見落とします。ワークロード、セキュリティ、復旧の経路をテストしてください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 組織のガバナンスモデルに合った、一元的なアカウントプロビジョニングワークフローを選ぶ。
 - 新しいメンバーアカウントに対する、継承されたルートポリシーとOUポリシーの影響を予測する。
 - IAM許可の不足とSCPの制限の違いを診断する。
 - 信頼されたアクセスとサービスリンクロールが大まかに何を許可するか説明する。
 - 組織ポリシーを広範囲に適用する前にテストする、安全な展開計画を立てる。
+:::
 
 ## まとめ
 

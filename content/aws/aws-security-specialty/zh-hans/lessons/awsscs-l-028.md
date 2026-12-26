@@ -1,14 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: zh-hans
 id: awsscs-l-028
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-iam-4.2
+lang: zh-hans
 title: 使用权限边界、标签和会话策略约束委托访问
 summary: 在基于角色和基于属性的授权之间进行选择，使用权限边界安全地委托权限，并调查权限过度授予问题。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html
+  title: Permissions boundaries for IAM entities
+  checked: 2026-12-13
+  expect:
+  - maximum permissions
+  - permissions boundary
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_iam-tags.html
+  title: Control access to IAM resources using tags
+  checked: 2026-12-13
+  expect:
+  - control access based on tags
+  - aws:PrincipalTag
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html
+  title: Policies and permissions in IAM
+  checked: 2026-12-13
+  expect:
+  - session policies
+  - do not grant permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某区域运营团队需要在部署期间创建应用程序角色。最近的一次审查发现，一个受委托的角色附加了管理员访问权限，而该角色是承包商使用的临时角色。云安全负责人必须允许团队创建经批准的角色，同时确保团队创建的任何角色都不能超出平台允许的服务范围。
+:::
 
 ## 需要了解的内容
 
@@ -63,22 +94,26 @@ IAM Access Analyzer 可以帮助识别共享到账户或组织之外的资源，
 
 在授权记录中记录决策：工作负载负责人、受信任主体、允许的操作、资源范围、条件、权限边界、组织控制措施和审查日期。对通配符资源或广泛操作说明原因。对于 ABAC，应说明标签权限归属和允许使用的标签词汇。这有助于审查人员区分有意共享和意外的外部访问。
 
-## 常见陷阱
+:::predict 证据核查：部署角色可以创建应用角色，审查发现它还能附加管理员权限。应采用哪种护栏来限制其创建的角色所能拥有的权限？
+应用权限边界，限制委派角色可用的最大权限，并限制部署角色可以附加哪些边界和策略。确认边界本身不会授予访问权限，并测试生成的角色对允许和禁止操作的实际效果。
+:::
 
+:::warning 常见陷阱
 - **将权限边界当作角色策略。** 权限边界定义上限。应附加单独的授权策略，只授予角色完成任务所需的操作。
 - **允许受委托的操作员更改权限上限。** 将日常角色创建与权限边界编写和附加控制分开。
 - **信任可变更的标签。** 保护标签写入操作，并测试缺失、格式错误和不匹配的值。
 - **让一个角色承担无关工作负载。** 会话策略可以缩小会话范围，但不同的信任和生命周期需求通常需要单独的角色。
 - **将 Access Analyzer 的发现视为自动判定的恶意行为。** 确认主体和业务目的，然后收紧或记录访问权限。
 - **只测试成功情况。** 应针对其他项目、缺少标签以及权限边界之外的操作进行否定测试。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 对于稳定的职责，选择 RBAC；当可信属性能够安全地扩展授权时，选择 ABAC。
 - 说明为什么标签治理是 ABAC 安全设计的一部分。
 - 使用权限边界约束委托角色创建，同时保留单独的权限授权。
 - 认识到会话策略会缩小临时权限范围，不会授予额外访问权限。
 - 使用 Access Analyzer 调查非预期访问，并结合策略模拟和实时策略审查调查授权失败。
+:::
 
 ## 总结
 

@@ -1,14 +1,48 @@
 ---
-exam: aws-security-specialty
-lang: ja
 id: awsscs-l-026
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-iam-4.1
+lang: ja
 title: 長期利用する AWS キーなしでワークロードを認証する
 summary: マシン ID には、ロール認証情報、OIDC フェデレーション、またはクロスアカウントのロール引き受けを選択します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html
+  title: Use an IAM role to grant permissions to applications running on Amazon EC2 instances
+  checked: '2026-12-13'
+  expect:
+  - use an IAM role to manage temporary credentials
+  - role credentials are temporary and updated automatically
+  - instance profile
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_oidc.html
+  title: OIDC federation
+  checked: '2026-12-13'
+  expect:
+  - do not store AWS credentials long-term
+  - JSON Web Token (JWT)
+  - map to an IAM role
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html
+  title: Temporary security credentials in IAM
+  checked: '2026-12-13'
+  expect:
+  - generated dynamically
+  - limited lifetime
+  - AWS Security Token Service
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるソフトウェア会社は、Amazon EC2 でドキュメント処理プログラムを実行し、ホスト型 CI システムからインフラストラクチャをデプロイし、別の AWS アカウントでレポートサービスを運用しています。以前使っていたデプロイキーがビルド変数にコピーされ、プロジェクトが別のチームに移管された後も有効なままでした。セキュリティチームは、コードやイメージファイルに再利用可能な IAM アクセスキーを保存せずに、各ワークロードが自らの ID を証明できるようにする必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -57,22 +91,26 @@ CI ワークフローでは、CI の発行者用 IAM OIDC プロバイダーを�
 
 障害を診断する際は、トークンの取得、ロールの引き受け、認証情報の更新、サービスの認可を分けて調べます。OIDC トークンが期限切れまたは拒否された場合は、発行者、オーディエンス、サブジェクト、ジョブ設定を確認します。STS のアクセス拒否応答が返る場合は、信頼設定またはソースのアクセス許可を確認します。認証情報が最初は機能し、その後失敗する場合は、アプリケーションが更新プロバイダーを使わずに認証情報をキャッシュしている可能性があります。ロール引き受け後にサービスレベルのアクセス拒否が発生した場合は、ID ポリシー、リソースポリシー、アクセス許可境界、組織の制御を確認します。
 
-## よくある落とし穴
+:::predict 証拠の確認: ビルドランナーの設定にIAMアクセスキーが保存されていますが、ワークロードはOIDCフェデレーションに対応しています。保存済みキーの代わりに、どの認証情報の経路を使うべきですか。
+対応するOIDC信頼関係を通じて、ワークロードが一時的なロール認証情報を取得するよう設定します。ロールの信頼ポリシーを想定するIDクレームに限定し、ビルドに必要な操作だけを許可します。認証情報の発行と権限を検証した後、長期キーを取り消し、ランナーの設定から削除します。
+:::
 
+:::warning よくある落とし穴
 - **IAM アクセスキーをコンテナイメージに埋め込む。** ロールまたは OIDC フローを使用し、実行時にワークロードが一時的な認証情報を取得できるようにします。
 - **共有ホスト上のすべてのプロセスに EC2 ロールのアクセス許可を与える。** 可能な場合はワークロードを分離するか、サービスごとにロールを使用します。
 - **クレーム条件を設定せずに OIDC 発行者を信頼する。** どのワークロード ID がトークンをロールに交換できるかを制限します。
 - **ロールの信頼ポリシーがサービスのアクセス許可を与えると思い込む。** 信頼ポリシーはロールの引き受けを制御し、アクセス許可ポリシーはアクションを制御します。
 - **一時的な認証情報を有効期限後までキャッシュする。** 認証情報を更新するサポート対象のプロバイダーを使い、更新エラーを処理します。
 - **ロールを引き受ければリソースにアクセスできると思い込む。** リソースポリシー、KMS キーポリシー、組織の制御も確認します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 埋め込み型の長期キーをワークロードロールと一時的な認証情報に置き換える。
 - EC2 アプリケーションには、インスタンスプロファイルを使ったロールベースの認証情報の提供を選ぶ。
 - 保存済みの AWS シークレットを使わずに済むよう、対応する外部自動化には OIDC フェデレーションを使用する。
 - 呼び出し元がロールを引き受ける権限と、ターゲットロールの信頼ポリシーの両方を評価する。
 - 認証の失敗と認可の失敗を分けてトラブルシューティングする。
+:::
 
 ## まとめ
 

@@ -1,15 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: es
 id: awsscs-l-028
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-iam-4.2
+lang: es
 title: Limite el acceso delegado con límites, etiquetas y políticas de sesión
-summary: Elija entre autorización basada en roles y basada en atributos, use límites para delegar de forma segura e investigue
-  los permisos excesivos.
+summary: Elija entre autorización basada en roles y basada en atributos, use límites para delegar de forma segura e investigue los permisos excesivos.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html
+  title: Permissions boundaries for IAM entities
+  checked: 2026-12-13
+  expect:
+  - maximum permissions
+  - permissions boundary
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_iam-tags.html
+  title: Control access to IAM resources using tags
+  checked: 2026-12-13
+  expect:
+  - control access based on tags
+  - aws:PrincipalTag
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html
+  title: Policies and permissions in IAM
+  checked: 2026-12-13
+  expect:
+  - session policies
+  - do not grant permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un equipo de operaciones regional necesita crear roles de aplicación durante las implementaciones. Una revisión reciente encontró que un rol delegado había asociado acceso de administrador a un rol temporal utilizado por un contratista. El responsable de seguridad en la nube debe permitir que el equipo cree roles aprobados y, a la vez, garantizar que ningún rol creado pueda exceder el conjunto de servicios permitido por la plataforma.
+:::
 
 ## Lo que necesita saber
 
@@ -64,22 +94,26 @@ Si se produce una concesión inesperada, empiece por el hallazgo de IAM Access A
 
 Documente la decisión en un registro de autorización: propietario de la carga de trabajo, principal de confianza, acciones permitidas, alcance del recurso, condiciones, límite, controles de la organización y fecha de revisión. Incluya una justificación para los recursos con comodines o las acciones amplias. Para ABAC, indique quién controla las etiquetas y el vocabulario permitido. Esto ayuda a los revisores a distinguir un recurso compartido deliberado de un acceso externo accidental.
 
-## Errores comunes
+:::predict Verificación de evidencia: El rol de despliegue de producción puede crear roles de aplicación y una revisión detectó que podía adjuntar permisos de administrador. ¿Qué protección debe limitar los permisos de los roles que crea?
+Aplique un límite de permisos que restrinja el máximo de permisos disponibles para los roles delegados y limite qué límite y políticas puede adjuntar el rol de despliegue. Confirme que el propio límite no concede acceso y pruebe el rol resultante con acciones permitidas y prohibidas.
+:::
 
+:::warning Errores comunes
 - **Tratar un límite de permisos como una política de rol.** Define el techo. Asocie una concesión independiente que otorgue al rol solo las acciones de la tarea.
 - **Permitir que los operadores delegados alteren el techo.** Separe la creación rutinaria de roles de la autoría de límites y de los controles para asociarlos.
 - **Confiar en etiquetas modificables.** Proteja las acciones de escritura de etiquetas y pruebe valores ausentes, mal formados y no coincidentes.
 - **Hacer que un solo rol cubra cargas de trabajo no relacionadas.** Una política de sesión puede reducir los permisos de una sesión, pero las distintas necesidades de confianza y ciclo de vida suelen requerir roles independientes.
 - **Tratar un hallazgo de Access Analyzer como automáticamente malicioso.** Confirme el principal y el propósito empresarial; luego restrinja o documente el acceso.
 - **Probar solo el caso exitoso.** Incluya pruebas negativas para otro proyecto, una etiqueta ausente y una acción fuera del límite.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Elija RBAC para responsabilidades estables y ABAC cuando los atributos confiables permitan escalar la autorización de forma segura.
 - Explique por qué la gobernanza de etiquetas forma parte de un diseño de seguridad ABAC.
 - Use un límite de permisos para restringir la creación delegada de roles y mantener concesiones de permisos independientes.
 - Reconozca que las políticas de sesión reducen los permisos temporales y no conceden acceso adicional.
 - Investigue el acceso no previsto con Access Analyzer y los fallos de autorización con simulación de políticas y revisión de políticas en vivo.
+:::
 
 ## Resumen
 

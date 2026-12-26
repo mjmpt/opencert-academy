@@ -44,9 +44,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health analytics company is moving a reporting service into AWS. Its public API, application workers, and database currently share one subnet, and an audit found temporary administrative rules that were never removed. The change ticket asks for boundaries that restrict lateral movement while preserving the documented API-to-worker-to-database flow.
+:::
 
 ## What you need to know
 
@@ -95,21 +95,71 @@ The rollout is staged. First, the team captures current routes and rules. It dep
 
 If the API cannot connect after the change, the operator traces one five-tuple: source address, source port, destination address, destination port, and protocol. The route table confirms the next hop. The ACL is checked in both directions and in rule order. Security group references and actual network-interface associations are verified. VPC Flow Logs can help determine whether traffic was accepted or rejected at supported observation points, but they do not replace checking route intent or application health.
 
-## Common pitfalls
+:::predict Evidence check: The application tier needs database access on one port, but its subnet also hosts unrelated workloads. Which boundary should the team tighten first?
+Place the database and application workloads in boundaries that reflect their trust and required flows. Permit the application security group to reach the database on the required port, then review subnet routes and network ACL rules for unintended paths. Keep the rule narrow and validate expected and denied traffic.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-022-subnet-boundary",
+  "type": "branch",
+  "title": "Review a subnet boundary",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A service subnet has a route to a database subnet, and the application needs TCP 5432. Which change best limits the workload path?",
+      "choices": [
+        {
+          "label": "Allow the application security group to reach the database security group on TCP 5432.",
+          "verdict": "best",
+          "outcome": "The required application flow remains available with a narrow workload rule.",
+          "explain": "The rule states the intended source, destination, and port.",
+          "next": "second"
+        },
+        {
+          "label": "Allow every service in the subnet to use every database port.",
+          "verdict": "avoid",
+          "outcome": "Unrelated workloads gain unnecessary reachability.",
+          "explain": "Only the application connection on TCP 5432 is required. Allowing all ports and sources exceeds that requirement."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Flow Logs show the expected connection, but a second unrelated subnet can also reach the database. What should the review do?",
+      "choices": [
+        {
+          "label": "Close the review because the expected connection appears in the logs.",
+          "verdict": "avoid",
+          "outcome": "The unrelated subnet retains database access.",
+          "explain": "The expected flow confirms one working path. It does not rule out other paths permitted by the network configuration."
+        },
+        {
+          "label": "Inspect subnet routes and network ACL scope, then remove the unnecessary path and recheck required flows.",
+          "verdict": "best",
+          "outcome": "The database remains reachable by the application while the extra path is removed.",
+          "explain": "Flow Logs reveal observed traffic, while route and ACL review can identify paths that remain possible."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Treating a subnet as a firewall. A subnet defines placement and address range. Inspect route tables and filtering controls separately.
 - Using a VPC-wide source for every tier. Scope rules to the workload that needs the connection, preferably through security group relationships where supported.
 - Forgetting ACL return traffic. ACLs are stateless. Model request and response directions, including relevant port ranges.
 - Adding a firewall without changing routes. Confirm the intended path traverses inspection in both directions where required.
 - Assuming connectivity proves least privilege. Test required and prohibited flows, then review the rules that permitted them.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match security groups, network ACLs, and network firewalls to their scope and behavior.
 - Separate routing decisions from packet filtering decisions.
 - Segment public, application, and data workloads around documented trust boundaries.
 - Trace both directions when a stateless control is involved.
 - Identify whether a proposed rule permits only the intended workload relationship.
+:::
 
 ## Summary
 

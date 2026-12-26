@@ -1,15 +1,43 @@
 ---
-exam: aws-security-specialty
-lang: pt-br
 id: awsscs-l-010
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-incident-2.1
+lang: pt-br
 title: Prepare as pessoas, os processos e a tecnologia para a resposta
-summary: Defina os responsáveis pela resposta, a autoridade para tomar decisões, os acessos e o tratamento de evidências antes
-  que ocorra um evento de segurança.
+summary: Defina os responsáveis pela resposta, a autoridade para tomar decisões, os acessos e o tratamento de evidências antes que ocorra um evento
+  de segurança.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain2.html
+  title: 'Content Domain 2: Incident Response'
+  checked: '2026-12-13'
+  expect:
+  - Design and test an incident response plan
+- url: https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/aspects-of-aws-incident-response.html
+  title: AWS Well-Architected Security Pillar
+  checked: '2026-12-13'
+  expect:
+  - All AWS users within an organization should have a basic understanding of security incident response processes
+- url: https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/sec_incident_response_develop_management_plans.html
+  title: SEC10-BP02 Develop incident management plans (AWS Well-Architected)
+  checked: '2026-12-13'
+  expect:
+  - The first document to develop for incident response is the incident response plan.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa regional de serviços de saúde habilitou o GuardDuty em suas contas de produção, mas uma descoberta recebida fora do horário comercial ficou sem tratamento por 47 minutos. O engenheiro de plantão não sabia quem podia isolar a carga de trabalho afetada, onde os logs eram retidos ou se o responsável pela aplicação podia aprovar uma interrupção. O diretor de segurança solicita um plano de resposta que possa ser usado em todas as contas e testado antes do próximo incidente.
+:::
 
 ## O que você precisa saber
 
@@ -44,13 +72,13 @@ Para cada serviço importante, a equipe mantém uma ficha breve de arquitetura: 
 Um plano de resposta pode usar esta sequência de decisões:
 
 ```text
-Validate finding and affected resource
-  -> classify severity and assign incident commander
-  -> preserve relevant evidence
-  -> select containment action with service owner
-  -> verify containment and monitor for spread
-  -> remove cause and recover from known-good state
-  -> document decisions, gaps, and follow-up owners
+Validar o achado e o recurso afetado
+  -> classificar a gravidade e designar o comandante do incidente
+  -> preservar as evidências relevantes
+  -> selecionar a contenção com o responsável pelo serviço
+  -> verificar a contenção e monitorar a propagação
+  -> remover a causa e recuperar a partir de um estado conhecido como bom
+  -> documentar decisões, lacunas e responsáveis pelo acompanhamento
 ```
 
 Esta sequência é uma orientação, não um fluxo rígido em cascata. Se a contenção falhar ou surgirem novos indicadores, retorne à análise. A AWS descreve detecção, análise, contenção, erradicação e recuperação como fases que podem ocorrer mais de uma vez e fora de uma sequência estrita. Registre o motivo pelo qual a equipe voltou a uma fase anterior.
@@ -66,20 +94,28 @@ Durante a primeira revisão, o analista descobre que o número do contato suplen
 | Tecnologia | Quais dados e ações estão disponíveis? | Caminhos dos logs, acesso às funções, ferramentas e controles testados |
 | Melhoria | Como as lacunas são corrigidas? | Descobertas, responsáveis, prazos, resultados de novos testes |
 
-## Erros comuns
+### Revisão de prontidão: torne o caminho de autoridade verificável
 
+O atraso de 47 minutos também é uma falha de coordenação, além de ser um resultado da detecção. Para cada classe de descoberta, registre quem é responsável pela triagem, quem pode aprovar a contenção e quem executa uma alteração aprovada na conta afetada. A pessoa responsável pela aplicação deve saber quais evidências a equipe de resposta preservará e que impacto no serviço uma ação de isolamento pode causar. A conta de segurança deve fornecer a descoberta central e o local de retenção dos logs, mas a visibilidade central não concede automaticamente à pessoa responsável autoridade para alterar uma carga de trabalho. Defina um contato de escalonamento para quando a pessoa responsável estiver indisponível e um processo de decisão com prazo definido. Em um exercício de mesa, use uma descoberta sintética e percorra as etapas de notificação, identificação da conta, captura de evidências, aprovação da contenção e verificação posterior à ação. O exercício deve revelar permissões ausentes ou transferências de responsabilidade pouco claras sem isolar uma carga de trabalho real. Registre o resultado e atualize o procedimento operacional, depois repita o cenário com as funções corrigidas. O plano só está pronto quando pessoas identificadas conseguem explicar suas responsabilidades e as evidências necessárias em cada etapa.
+
+:::predict Uma descoberta do GuardDuty ficou sem tratamento por 47 minutos porque não estavam claras a responsabilidade e a autoridade. O que o plano de resposta precisa definir explicitamente antes de outro incidente?
+Identifique a pessoa responsável pela decisão de plantão, os contatos de aplicação e segurança, a autoridade para contenção, os locais das evidências e o caminho de escalonamento entre contas. Ensaie uma resposta com escopo definido para que a equipe preserve os logs e tome uma decisão aprovada de isolamento sem esperar por uma transferência de permissão indefinida.
+:::
+
+:::warning Erros comuns
 - **Tratar a implantação de uma ferramenta como um plano completo.** Um detector não pode atribuir autoridade nem aprovar uma ação disruptiva. Defina as funções e decisões junto com a tecnologia.
 - **Presumir que a conta de gerenciamento pode fazer tudo.** O acesso entre contas depende da configuração de funções e políticas. Teste o caminho aprovado exato para os responsáveis pela resposta.
 - **Usar uma única resposta para todos os eventos.** Exposição de credenciais, malware e exposição pública de dados exigem escolhas de contenção diferentes. Use ramificações e critérios de decisão.
 - **Destruir o contexto durante a contenção.** Excluir ou reconstruir um recurso cedo demais pode remover evidências. Preserve os artefatos relevantes quando a situação permitir.
 - **Deixar as melhorias registradas apenas nas anotações de reuniões.** Atribua responsáveis e teste novamente as correções importantes. Caso contrário, a mesma lacuna de acesso ou contato permanece.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Relacione a preparação de pessoas, processos e tecnologia à prontidão operacional.
 - Diferencie preparação, operações de resposta a incidentes e melhoria pós-incidente.
 - Escolha uma contenção que reduza o impacto e preserve opções de investigação.
 - Reconheça que a resposta a incidentes na nuvem abrange contas, Regiões, equipes e fontes de evidências.
+:::
 
 ## Resumo
 
