@@ -1,14 +1,57 @@
 ---
 id: aip-l-2.2
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-2.2
 lang: ja
-title: "基盤モデルのデプロイオプションと Bedrock のサービス階層"
-summary: "Amazon Bedrock のエンドポイント、オンデマンド推論、Provisioned Throughput、カスタムモデルのデプロイ、サービス階層、SageMaker AI のリアルタイムエンドポイントの中から選択する方法を解説します。"
+title: 基盤モデルのデプロイオプションと Bedrock のサービス階層
+summary: Amazon Bedrock のエンドポイント、オンデマンド推論、Provisioned Throughput、カスタムモデルのデプロイ、サービス階層、SageMaker AI のリアルタイムエンドポイントの中から選択する方法を解説します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/endpoints.html
+  title: Inference endpoints supported by Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - underlying Mantle inference engine
+  - Cross-region inference
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
+  title: Increase model invocation capacity with Provisioned Throughput in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - Model Units
+  - commitment term
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/deploy-custom-model-on-demand.html
+  title: Deploy a custom model for on-demand inference
+  checked: 2026-12-06
+  expect:
+  - CreateCustomModelDeployment API operation
+  - custom model deployment
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints.html
+  title: Real-time inference
+  checked: 2026-12-06
+  expect:
+  - interactive, low latency requirements
+  - enhanced metrics for inference endpoints
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/service-tiers-inference.html
+  title: Service tiers for optimizing performance and cost
+  checked: 2026-12-06
+  expect:
+  - Reserved, Priority, Standard, and Flex
+  - Priority tier requests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある企業のエンジニアリンググループは、同じ四半期に 3 つの生成 AI ワークロードを立ち上げます。1 つ目は、厳しいレイテンシー目標を持つ顧客向けのサポートアシスタントです。2 つ目は、ファインチューニングした Amazon Nova Pro モデルを使い、日中に急増する利用パターンを持つ社内のチケットルーティングシステムです。3 つ目は、カスタムの GPU パーティショニングとコンテナレベルの監視を必要とする、独自のオープンウェイトモデルです。すべてのワークロードを標準のオンデマンド呼び出しに載せると、午前のピーク時にスロットリングが発生します。一方、断続的なワークロードに固定容量を購入すると、予算が無駄になります。アーキテクトは、ワークロードごとに適切な Bedrock のエンドポイント、容量モデル、サービス階層、または SageMaker AI のホスティングオプションを選ばなければなりません。
+:::
 
 ## 押さえておくべきこと
 
@@ -117,21 +160,70 @@ print(response["output"]["message"]["content"][0]["text"])
 | Bedrock Provisioned Throughput | Model Unit あたりの時間単位（0、1、6 か月） | 安定した高ボリュームや、対象外のカスタムモデル | コミットメント期間が終わる前には削除できない。削除するまで課金される |
 | SageMaker AI リアルタイムエンドポイント | インスタンス時間 | カスタムコンテナ、GPU パーティション、Clarify、アダプター | インスタンスの選択とスケーリングポリシーは自分で管理する |
 
-## よくある落とし穴
+:::predict 夜間の文書処理は数分で完了しますが、開発用エンドポイントは終日割り当てられたままで、チームは営業時間中に時折負荷が急増すると予想しています。アーキテクトはどのデプロイ方式を比較すべきですか？
+想定稼働率、必要容量、レイテンシー目標、サービス階層を基に、on-demand 課金と Provisioned Throughput を比較します。常時割り当てはアイドル時の費用が高くなる一方、一定の速度で継続する容量が必要な場合は on-demand が適さないことがあります。本番トラフィックを移行する前に、実際のリクエストパターンと必要なエンドポイントの動作に照らして判断を検証します。
+:::
+```oca-lab
+{
+  "id": "aip22-capacity-choice-v1",
+  "type": "branch",
+  "title": "推論容量の計画を選ぶ",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "サポート分類器は短時間のバーストで動き、長いアイドル期間があります。固定のスループット契約はありません。このパターンに合う初期プランはどれですか？",
+      "choices": [
+        {
+          "label": "需要を測定する前に固定容量を購入する。",
+          "verdict": "avoid",
+          "outcome": "使われない容量に料金を払う可能性があります。",
+          "explain": "継続的な需要もスループット目標も決まっていません。"
+        },
+        {
+          "label": "まず on-demand 推論を使い、リクエストパターンを測定する。",
+          "verdict": "best",
+          "outcome": "アイドル容量を予約せずに基準値を得られます。",
+          "explain": "ワークロードは断続的なので、使用量を測ることで次の容量判断に役立ちます。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "測定の結果、使用量が高く安定しており、予測可能な容量が必要だと分かりました。チームは次に何を評価すべきですか？",
+      "choices": [
+        {
+          "label": "容量の選択肢を比較せず、最初のプランを続ける。",
+          "verdict": "avoid",
+          "outcome": "そのプランでは新たに必要となった予測可能性を満たせない可能性があります。",
+          "explain": "測定されたワークロードとサービス目標が変わっています。"
+        },
+        {
+          "label": "測定された需要と適用可能なサービス階層に照らして Provisioned Throughput を比較する。",
+          "verdict": "best",
+          "outcome": "観測された負荷と必要なサービス動作に基づいて判断できます。",
+          "explain": "容量の契約と階層は、継続的な使用量およびレイテンシー要件と照らして評価します。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning よくある落とし穴
 - **トークン単価が下がることを期待して `bedrock-mantle` を選ぶこと。** トークン単価は `bedrock-runtime` と `bedrock-mantle` で同じです。Guardrails やサーバー側ツールと、`background=true` のような機能に基づいて選んでください。
 - **Reserved 階層のサイズを決める際に `CacheWriteInputTokens` を無視すること。** プロンプトキャッシュの書き込みトークンは、`InputTokenCount` と並んで Reserved の TPM 予約にカウントされます。これを含めないと、予期しない Standard 階層へのオーバーフローが発生します。
 - **アプリケーション推論プロファイルの ARN を `bedrock-runtime` の Responses API に送ること。** そのエンドポイントは、Responses API の呼び出しでアプリケーション推論プロファイルを 400 エラーで拒否します。
 - **サポートされていないリージョンにカスタムモデルをオンデマンドでデプロイすること。** カスタムモデルのオンデマンドデプロイは、`us-east-1`（Nova モデル）と `us-west-2`（Llama 3.3 70B Instruct）に制限されています。
 - **トラフィックを測定する前に、コミット型の Provisioned Throughput を購入すること。** 1 か月または 6 か月のコミットメントは早期に削除できず、削除するまで課金が続きます。
 - **CloudWatch で `ResolvedServiceTier` を見落とすこと。** `ServiceTier` だけを監視すると、Reserved のトラフィックがいつ Standard 階層にオーバーフローしているかがわかりません。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - `bedrock-runtime`（InvokeModel、Converse、Guardrails、インテリジェントなプロンプトルーティング、クロスリージョンプロファイル）と `bedrock-mantle`（サーバー側ツール、`background=true` の非同期 Responses、Projects と Workspaces、ワークキューイング）を区別する。
 - 4 つの Bedrock サービス階層（`reserved`、`priority`、`default`、`flex`）、Reserved の最小値（入力 100K TPM、出力 10K TPM、99.5% の稼働率目標、Standard へのオーバーフロー）、共有クォータと個別クォータの違いを理解する。
 - カスタムモデルがオンデマンドデプロイの対象となる条件（`CreateCustomModelDeployment`、`modelId` としての `customModelDeploymentArn`）と、Provisioned Throughput の対象となる条件（Model Units、0、1、6 か月のコミットメント）を理解する。
 - SageMaker AI リアルタイムエンドポイントが Bedrock のマネージドホスティングより優れる場面（GPU パーティション、カスタムコンテナ、アダプター推論コンポーネント、Clarify による説明可能性、インスタンス単位の自動スケーリング）を理解する。
+:::
 
 ## まとめ
 

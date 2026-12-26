@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software platform team currently hardcodes system instructions and model settings inside six microservice repositories. Every time a product manager asks to adjust tone, switch to a newer model, or tighten safety filtering, engineers must edit code, rebuild containers, and redeploy all six services. Meanwhile, security auditors asked for proof of which prompt version ran in production, which IAM principal invoked it, and whether Amazon Bedrock Guardrails intervened during streaming calls. You must centralize prompts using Amazon Bedrock Prompt management, separate draft testing from versioned production releases, attach guardrails consistently, and configure AWS CloudTrail logging so auditors get accurate invocation and guardrail records.
+:::
 
 ## What you need to know
 
@@ -113,20 +113,24 @@ print(response)
 
 To audit every managed prompt render, flow execution, and guardrail evaluation in CloudTrail, the security team configures advanced data event selectors using the AWS CLI (`aws cloudtrail put-event-selectors`), setting `eventCategory` to `Data` and selecting `AWS::Bedrock::Prompt`, `AWS::Bedrock::FlowAlias`, and `AWS::Bedrock::Guardrail` resource types. In CloudTrail queries, they filter `eventType = "AwsApiCall"` for accurate invocation counts and join `AwsServiceEvent` records on `serviceEventDetails.parentRequestId` to reconcile streaming `inputTokens` and `outputTokens`.
 
-## Common pitfalls
+:::predict The incident team edited a managed triage prompt in the builder, but production continues to return the prior wording; CloudTrail also shows stream completion records being counted as separate calls. What should the owner check?
+Confirm that production references the newly published immutable prompt version, then update the production configuration to that versioned ARN if the change is approved. A mutable draft does not change the version already used by the service. For invocation totals, count `AwsApiCall` records and correlate the related `AwsServiceEvent` by `serviceEventDetails.parentRequestId` when reconciling token usage. The completion record is useful audit evidence, but it is not another authorized API invocation. If the team also needs prompt render and guardrail audit details, verify that the relevant advanced data event selectors are enabled. These checks distinguish deployment selection from audit query logic without changing the prompt content blindly.
+:::
 
+:::warning Common pitfalls
 - **Passing `system` or `inferenceConfig` alongside a managed prompt ARN in `Converse`.** Amazon Bedrock rejects `additionalModelRequestFields`, `inferenceConfig`, `system`, and `toolConfig` when `modelId` references a managed prompt, because those settings are governed by the prompt version itself.
 - **Pointing production workloads at the draft version.** Drafts change whenever someone edits in Prompt builder; always publish an immutable version snapshot and reference its versioned ARN in production.
 - **Expecting console test variables to persist.** Values typed in the Test variables pane in Prompt builder are temporary and are not saved with the prompt.
 - **Double-counting streaming calls in CloudTrail.** `ConverseStream` and `InvokeModelWithResponseStream` produce both an `AwsApiCall` and an `AwsServiceEvent`; counting both overstates call volume and misreads policy enforcement.
 - **Assuming `assessments` order matches `resources` order in CloudTrail.** When multiple guardrails evaluate a call, CloudTrail does not identify which guardrail produced which entry in `assessments`; inspect guardrail trace details instead.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know how Prompt management separates prompt templates, `promptVariables`, prompt variants (testing multiple models/parameters), mutable drafts, and immutable snapshots (versions).
 - Remember the `Converse` / `ConverseStream` restrictions with managed prompts: `system`, `inferenceConfig`, `toolConfig`, and `additionalModelRequestFields` are disallowed; `messages` appends after prompt messages; `guardrailConfig` applies to the whole prompt unless `guardContent` blocks narrow the scope.
 - Know which CloudTrail events are management events by default (`InvokeModel`, `Converse`, control plane APIs) versus data events requiring advanced event selectors (`RenderPrompt` on `AWS::Bedrock::Prompt`, `InvokeFlow` on `AWS::Bedrock::FlowAlias`, `ApplyGuardrail` on `AWS::Bedrock::Guardrail`).
 - Remember how `AwsServiceEvent` stream-completion events work (`serviceEventDetails.parentRequestId`, `AdditionalEventData` capitalization, `inputTokens`, `outputTokens`, `inferenceRegion`) and why queries must filter `eventType = "AwsApiCall"` for invocation counts and IAM/SCP checks.
+:::
 
 ## Summary
 

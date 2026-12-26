@@ -1,14 +1,50 @@
 ---
 id: aip-l-1.2
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-1.2
 lang: ja
-title: "基盤モデルの選択、ライフサイクル計画、評価、プロンプトルーティング"
-summary: "ライフサイクルの状態、評価ジョブ、インテリジェントプロンプトルーティングを用いて Amazon Bedrock の基盤モデルを選択・比較し、品質とコストを最適化します。"
+title: 基盤モデルの選択、ライフサイクル計画、評価、プロンプトルーティング
+summary: ライフサイクルの状態、評価ジョブ、インテリジェントプロンプトルーティングを用いて Amazon Bedrock の基盤モデルを選択・比較し、品質とコストを最適化します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html
+  title: Model lifecycle
+  checked: 2026-12-06
+  expect:
+  - GetFoundationModel
+  - 15 days of inactivity
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-routing.html
+  title: Understanding intelligent prompt routing in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - response quality difference
+  - CreatePromptRouter
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html
+  title: Evaluate the performance of Amazon Bedrock resources
+  checked: 2026-12-06
+  expect:
+  - judge model
+  - built-in dataset
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html
+  title: Supported foundation models in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - models at a glance
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある SaaS チームは、現在すべてのプロンプトを `us-east-1` の単一のフラッグシップ基盤モデルに送信するドキュメント仕分けパイプラインを運用しています。前四半期、古いモデルのバージョンが、プロダクトチームに十分な告知期間を残さないまま非推奨になり、単純な分類トラフィックが増えたことで月次の推論料金が 2 倍になりました。リードアーキテクトは、リージョンと機能の提供状況を追跡し、ライフサイクルの確認を自動化し、候補モデルを厳密に評価し、回答の品質を損なわずに単純なプロンプトをより低コストのモデルへルーティングする、正式な選定プロセスを確立する必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -78,20 +114,28 @@ aws bedrock create-prompt-router \
 
 プロンプトルーターを作成した後、サンプルのトリアージプロンプトをプレイグラウンドでテストし、Bedrock のモデル評価ジョブのターゲットとしてプロンプトルーター自体を指定します。推論のレスポンスのメタデータには、どのモデルが各プロンプトを処理したかが報告されるため、チームは測定された品質とコストに基づいて `responseQualityDifference` を調整できます。
 
-## よくある落とし穴
+:::predict 候補モデル二つはどちらも遅延目標を満たしていますが、一方はチームがレビューしたサポート事例で評価結果が優れています。トラフィックを振り分ける前に、チームは何をすべきですか？
+評価事例が実際の作業負荷と必要な回答動作を反映していることを確認し、同じ条件でコストと品質を比較します。ルーティングでサポートされるモデルの選択肢と、観測された品質差がアプリケーションの合格基準を満たす場合に限り、ルーティングを設定します。テスト済みの代替経路も記録してください。
+:::
 
+評価セットには、一方の候補に有利なプロンプトだけでなく、アプリケーションが下す必要のある判断を反映させます。各事例について、入力、期待する動作、採点基準、安全性や書式の要件を記録します。同じセットで候補モデルを比較してください。平均コストが低くても、必須の回答条件を満たさないモデルなら有利とは限りません。また、小規模なセットで高得点でも、含まれていないリクエストへの性能は分かりません。結果をモデル選択に使う前に、採点基準が曖昧な箇所を専門分野のレビュアーに判断してもらいます。
+
+ライフサイクルの計画も評価と並行して行います。アプリケーションが依存するモデル識別子とライフサイクル状態を記録し、通知を確認して代替経路をテストする責任者を決めます。プロンプトルーティングでは、設定された動作に基づいてリクエストをサポート対象のモデル間で送れますが、品質差とコストが自分たちの作業負荷に適するかは、引き続きチームが測定する必要があります。代替時の動作を明確にしてください。ルーティング先のモデルがリクエストを処理できない場合、期待する回答の契約条件を黙って変えるのではなく、制御された失敗を返すか、レビュー済みの代替モデルを使うべきです。
+
+:::warning よくある落とし穴
 - **Amazon Bedrock が EOL のモデルを自動で移行すると想定すること。** モデルが EOL の日付を過ぎると、すべての AWS リージョンから削除され、ワークロードを Active のモデルに更新するまで API 呼び出しは失敗します。
 - **外部プロバイダーの非推奨カレンダーに頼ること。** プロバイダーの発表は Amazon Bedrock のモデルカードと異なる場合があります。Bedrock のモデルカードと `modelLifecycle` フィールドを追跡してください。
 - **Legacy のモデルに対して新たなファインチューニングや Provisioned Throughput を試みること。** モデルが Legacy になると両方ともブロックされ、非アクティブなアカウントは 15 日後にアクセスを失うリスクがあります。
 - **テストせずに、英語以外または高度に専門的なトラフィックにインテリジェントプロンプトルーティングを使うこと。** プロンプトルーティングは英語のプロンプトにのみ最適化されており、アプリケーションのテレメトリから動的に適応することはできません。
 - **プロンプトルーターに異なるファミリーのモデルを混在させること。** 構成済みのプロンプトルーターには、同じモデルファミリー内のちょうど 2 つのモデルが必要です。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - `modelLifecycle` の 3 つの状態（`Active`、`Legacy`、`EOL`）、6 か月と 45 日の Legacy 期間、15 日間の非アクティブ規則、そして以前にカスタマイズされた Legacy モデルで引き続き許可される操作を知っておく。
 - 評価モードを要件に合わせる。組み込みまたはカスタムのデータセットはプログラムによる指標に、2 つ目の LLM をジャッジモデルとして説明付きの採点に、人間の作業者は専門家による判断に、正解データセットは RAG 評価に使う。
 - `CreatePromptRouter` の仕組みを理解する。フォールバックモデルのベースライン、`responseQualityDifference` のしきい値、単一リージョンとクロスリージョンのプロファイルのサポート、同じファミリーの 2 つのモデルという規則。
 - `GetFoundationModel` と `ListFoundationModels` はライフサイクル状態をプログラムから公開し、モデル概要はリージョン、モダリティ、機能のサポートを一覧にしていることを覚えておく。
+:::
 
 ## まとめ
 

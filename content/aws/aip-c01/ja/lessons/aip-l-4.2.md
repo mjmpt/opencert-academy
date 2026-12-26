@@ -1,14 +1,57 @@
 ---
 id: aip-l-4.2
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-4.2
 lang: ja
-title: "アプリケーションのパフォーマンス: レイテンシーの最適化、ストリーミング、キャッシング、スループットのスケーリング"
-summary: "レイテンシー最適化推論、ConverseStream、プロンプトキャッシング、クロスリージョン推論、トークンを考慮したリトライ処理を使って、Amazon Bedrock の応答レイテンシーを下げ、スループットをスケールさせる方法を解説します。"
+title: 'アプリケーションのパフォーマンス: レイテンシーの最適化、ストリーミング、キャッシング、スループットのスケーリング'
+summary: レイテンシー最適化推論、ConverseStream、プロンプトキャッシング、クロスリージョン推論、トークンを考慮したリトライ処理を使って、Amazon Bedrock の応答レイテンシーを下げ、スループットをスケールさせる方法を解説します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/latency-optimized-inference.html
+  title: Optimize model inference for latency
+  checked: 2026-12-06
+  expect:
+  - Latency-optimized inference for foundation models
+  - Standard latency rates
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html
+  title: Inference using Converse API
+  checked: 2026-12-06
+  expect:
+  - ConverseStream response
+  - ContentBlockDeltaEvent events
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html
+  title: Prompt caching for faster model inference
+  checked: 2026-12-06
+  expect:
+  - Time To Live
+  - cache checkpoints
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/scaling-throughput-best-practices.html
+  title: Scaling and throughput best practices
+  checked: 2026-12-06
+  expect:
+  - bedrock-mantle endpoint
+  - exponential backoff with random jitter
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html
+  title: Route model inference requests across AWS Regions with cross-Region inference
+  checked: 2026-12-06
+  expect:
+  - Geographic Cross-Region Inference
+  - Global Cross-Region Inference
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 Amazon Bedrock 上のリアルタイムのエージェント支援コパイロットでは、朝のピーク時に 2 つの本番環境のボトルネックが発生しています。第一に、バックエンドが同期的な応答を待つため、画面にテキストが現れるまでにエージェントが数秒待たされ、さらにターンごとに 3,000 トークンのポリシープロンプトが再処理されています。第二に、単一リージョンのトラフィックの急増により HTTP 429 と 503 のエラーが発生し、攻撃的すぎるリトライループと `bedrock-mantle` 上の過大な `max_tokens` の値によって、利用可能なスループット容量がさらに速く枯渇しています。レイテンシー最適化推論、`ConverseStream`、プロンプトキャッシング、クロスリージョン推論、トークンを意識した同時実行制御を使って、最初のトークンまでの時間を短縮し、スループットをきれいにスケールさせる必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -121,20 +164,71 @@ except ClientError as err:
 | 地理的 CRIS | 境界内でのマルチリージョンのスループット | 米国、EU、APAC のプロファイル。SCP で宛先を許可する | 標準のリージョン料金。Provisioned Throughput は不可 |
 | グローバル CRIS | グローバルな容量と約 10% の節約 | 商用リージョン。SCP で `unspecified` を許可する | 世界中のどの商用リージョンでもデータが処理される |
 
-## よくある落とし穴
+:::predict リクエストキューは requests-per-minute の上限を下回っていますが、大きなプロンプトと高い `max_tokens` 設定によって `bedrock-mantle` で受け入れ失敗が発生しています。チームはまずどの制限を調べるべきですか？
+入力トークンと `max_tokens` の合計予約を含む、トークン受け入れと同時実行数を調べてください。現実的な出力上限を設定し、トークン量を追跡します。一時的な容量応答には、RPM だけの上限を上げるのではなく、上限付きのバックオフとジッターを使ってください。
+:::
 
+```oca-lab
+{
+  "id": "aip-l-4-2-token-capacity-review",
+  "type": "branch",
+  "title": "推論容量のシグナルを確認する",
+  "prompt": "文書化されたトークン予約とリクエストの証拠を使って、容量への対応を選択してください。",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "bedrock-mantle のキューは RPM 上限未満ですが、長いプロンプトと大きすぎる max_tokens 値が受け入れ失敗と同時に発生しています。オペレーターは何を確認すべきですか？",
+      "choices": [
+        {
+          "label": "最大出力の予約を変えずに RPM 上限を引き上げる。",
+          "verdict": "avoid",
+          "outcome": "この変更では観測された制約に対処できない",
+          "explain": "記録された失敗は、リクエスト率が上限未満でもトークン予約が圧迫されている状況と一致します。"
+        },
+        {
+          "label": "トークン量と、予約される入力トークン数に max_tokens を加えた値を測定し、現実的な出力上限を設定する。",
+          "verdict": "best",
+          "next": "second",
+          "outcome": "調査内容が受け入れ時のシグナルに合っている",
+          "explain": "RPM だけではトークン受け入れを把握できません。また、過大な出力上限は生成前に容量を予約します。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "出力上限は現実的な値になりましたが、短いバーストで一時的な 503 応答がまだ発生します。次に行う管理された対応は何ですか？",
+      "choices": [
+        {
+          "label": "リクエストが成功するまで、失敗のたびにすぐ再試行する。",
+          "verdict": "avoid",
+          "outcome": "この再試行方法は容量への負荷を増大させる可能性がある",
+          "explain": "失敗直後に繰り返し再試行すると、呼び出しが同期して一時的なサービス制約の最中に負荷を追加することがあります。"
+        },
+        {
+          "label": "バックオフとジッターを使って再試行回数を制限し、Retry-After がある場合は従い、トークンを考慮したキュー深度を監視する。",
+          "verdict": "best",
+          "outcome": "再試行の間隔が制御され、容量の証拠も確認できる",
+          "explain": "ジッターを伴う上限付き再試行は同期したバーストを避け、トークンを考慮したキュー監視は関連するワークロードを追跡します。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **`bedrock-mantle` で `max_tokens` をモデルの最大値に設定すること。** 受け付けチェックは `input tokens + max_tokens` を予約するため、膨らんだ上限は、未使用のトークンが補充される前に、同時実行の容量を枯渇させます。
 - **RPM だけのレート制限を使うこと。** 1 分あたりのリクエスト数が同じでも、ワークロードによってトークン量は大きく異なることがあります。常に、トークンを意識した同時実行数とキューの上限を適用してください。
 - **バックオフやジッターなしで 503 や 529 のエラーを積極的にリトライすること。** 同期したリトライの嵐は、容量の制約を増幅させます。`Retry-After` ヘッダーを尊重し、ランダムなジッターを加え、合計の試行回数を制限してください。
 - **厳格なリージョン固定の SCP の下でグローバル CRIS が機能すると想定すること。** グローバルなクロスリージョン推論では、SCP で `"aws:RequestedRegion": "unspecified"` を許可する必要があります。一方、地理的 CRIS では、プロファイル内の各宛先リージョンを許可する必要があります。
 - **推論プロファイルに Provisioned Throughput があると期待すること。** クロスリージョンの推論プロファイルと Provisioned Throughput は別々の仕組みであり、推論プロファイルは Provisioned Throughput をサポートしていません。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - `performanceConfig: {"latency": "optimized"}` がクォータ超過時にどのように振る舞うか（Standard にフォールバックし、Standard の料金で課金される）と、Meta Llama 3.1 405B の 11K トークンの上限を把握してください。
 - `ConverseStream` のイベントの順序（`messageStart`、`contentBlockStart`、`contentBlockDelta`、`contentBlockStop`、`messageStop`、`metadata`）と、`latencyMs` やキャッシュのトークンメトリクスが現れる場所を理解してください。
 - `bedrock-runtime` のクォータ（トークンの合計と任意の RPM）と、`bedrock-mantle` のクォータ（入力と出力の TPM が別々、`max_tokens` の受け付け時の予約、RPM なし）を比較してください。
 - 地理的 CRIS（データの居住地、標準のコスト）とグローバル CRIS（世界中へのルーティング、約 10% の節約、`unspecified` の SCP ルール、CloudTrail の `additionalEventData.inferenceRegion`）を比較してください。
+:::
 
 ## まとめ
 

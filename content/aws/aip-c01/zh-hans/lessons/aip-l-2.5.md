@@ -1,14 +1,51 @@
 ---
 id: aip-l-2.5
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-2.5
 lang: zh-hans
-title: "应用集成模式：Step Functions、Bedrock Flows 与会话"
-summary: "将 Bedrock 与 Step Functions 优化集成 API 结合使用，借助版本和别名构建并部署 Bedrock Flows，并通过会话持久化多步骤状态。"
+title: 应用集成模式：Step Functions、Bedrock Flows 与会话
+summary: 将 Bedrock 与 Step Functions 优化集成 API 结合使用，借助版本和别名构建并部署 Bedrock Flows，并通过会话持久化多步骤状态。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/step-functions/latest/dg/connect-bedrock.html
+  title: Invoke and customize Amazon Bedrock models with Step Functions
+  checked: 2026-12-06
+  expect:
+  - optimized integration
+  - CreateModelCustomizationJob for Request Response
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/flows.html
+  title: Build an end-to-end generative AI workflow with Amazon Bedrock Flows
+  checked: 2026-12-06
+  expect:
+  - immutable workflows
+  - working draft of the flow
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/sessions.html
+  title: Store and retrieve conversation history and context with session management APIs
+  checked: 2026-12-06
+  expect:
+  - session management APIs
+  - BedrockSessionSaver class
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-deploy.html
+  title: Deploy a prompt to your application using versions in Prompt management
+  checked: 2026-12-06
+  expect:
+  - draft version
+  - snapshot of your prompt
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一个金融运营团队需要两种不同的生成式 AI 工作流。第一种是每晚运行的批处理流水线：当新的带标签备案文件到达时，微调一个自定义模型，然后对输入和输出超过 256 KiB 的多兆字节合规 PDF 进行摘要。第二种是使用 LangGraph 构建的交互式客户入职助手，它连接提示词模板、知识库查询以及一个发送日历邀请的 Lambda 函数，并保存对话检查点，使顾问可以在数小时后恢复被中断的会话。您需要决定 AWS Step Functions 优化集成应在何处使用，如何安全地部署和回滚 Bedrock Flows 与提示词管理的版本，以及 Amazon Bedrock 会话管理 API 如何在无需自定义数据库基础设施的情况下持久存储工作流状态。
+:::
 
 ## 核心知识
 
@@ -91,21 +128,72 @@ Flows 遵循严格的三阶段部署生命周期，旨在实现安全的发布�
 || 提示词管理版本 | 复用并治理提示词模板 | 可变草稿与不可变版本快照 | 从应用或 Flows 中引用提示词 ARN 和版本 |
 || Bedrock 会话管理 API | 为 LangGraph 或 LlamaIndex 提供持久化状态 | 最多 1,000 个步骤（每个 50 MB）、1 小时空闲、30 天保留 | 仅限 API 和 SDK（无控制台）；`EndSession` 冻结写入 |
 
-## 常见误区
+:::predict 证据：团队需要可重复的提示词工作流，但当前提示词直接在控制台中编辑，生产行为也因此在没有应用发布的情况下发生了变化。团队应如何调整？
+将提示词纳入版本控制，并让应用引用获批的提示词版本。在推广之前，使用有代表性的输入测试变更后的版本，同时保留先前版本以便回滚。这样审查者可以明确变更范围，也能将提示词迭代与未追踪的控制台编辑分开管理。
+:::
 
+```oca-lab
+{
+  "id": "prompt-release",
+  "type": "branch",
+  "title": "审查提示词变更",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "支持团队在控制台中更改了 Bedrock 提示词。生产环境使用该提示词前，应先执行哪个发布步骤？",
+      "choices": [
+        {
+          "label": "将有版本记录的候选版本与有代表性的支持请求进行比较，然后推广获批版本。",
+          "verdict": "best",
+          "outcome": "审查者可以在推广前检查变更及其结果。",
+          "explain": "有版本记录的候选版本可提供明确的审查点和回滚点。",
+          "next": "second"
+        },
+        {
+          "label": "立即让生产环境使用草稿，然后评估客户反馈。",
+          "verdict": "avoid",
+          "outcome": "未经审查的行为会先影响客户。",
+          "explain": "草稿可能在没有受控发布决策的情况下发生变化。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "某个提示词候选版本通过了初步审查。发布负责人接下来应怎么做？",
+      "choices": [
+        {
+          "label": "推广已审查的版本，并保留先前版本以便回滚。",
+          "verdict": "best",
+          "outcome": "此次发布有获批的目标版本和恢复路径。",
+          "explain": "推广应在审查后进行，先前版本可用于恢复。",
+          "next": ""
+        },
+        {
+          "label": "在推出之前删除先前版本。",
+          "verdict": "avoid",
+          "outcome": "回滚目标将不再可用。",
+          "explain": "保留已知版本有助于从生产回归中恢复。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见误区
 - **向 Step Functions 的 `InvokeModel` 同时传递 `Body` 和 `Input`。** 优化集成只允许二者选其一，绝不能同时使用；只要载荷超过 256 KiB，就应使用 `Input.S3Uri`。
 - **期望 Step Functions 验证 `Body` 的内容。** Step Functions 会将 `Body` 直接传递给 Bedrock，而不会验证特定于模型的参数，因此格式错误的载荷会在调用时失败。
 - **在生产环境中调用 Bedrock Flow 的工作草稿。** 应始终发布不可变版本，并将别名指向该版本，以便通过切换别名路由配置来升级或回滚。
 - **在 AWS 管理控制台中查找 Bedrock 会话。** 会话管理 API 仅可通过 Bedrock API、AWS SDK（或 `BedrockSessionSaver`）使用，控制台中没有相关界面。
 - **混淆 `EndSession` 与 `DeleteSession`。** `EndSession` 会阻止新的写入，同时保留历史记录以供审计或调试，而 `DeleteSession` 则会删除会话及其所有数据。
 - **忽视 Step Functions 中 `bedrock-runtime` 的通配符策略。** 自动生成的控制台策略虽然方便，但生产环境的状态机应将 `bedrock:InvokeModel` 限定在明确的模型 ARN 范围内。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 了解两种 Step Functions 优化的 Bedrock 集成（`InvokeModel` 的 256 KiB `Body` 与 `Input`/`Output` `S3Uri` 两种方式，以及 `CreateModelCustomizationJob` 及其 `.sync` 模式）及其所需的 IAM 操作。
 - 了解 Bedrock Flows 与提示词管理的生命周期：可变的工作草稿、不可变的已发布版本快照，以及用于 `InvokeFlow` 升级和回滚的别名路由。
 - 了解会话管理 API 的工作流（`CreateSession`、`CreateInvocation`、`PutInvocationStep`、`GetSession`、`ListInvocations`、`GetInvocationStep`、`EndSession`、`DeleteSession`）及其配额（1,000 个步骤、每个步骤 50 MB、1 小时空闲超时、30 天保留）。
 - 了解适用于 LangGraph 的 `BedrockSessionSaver`，与 Bedrock Agents（`InvokeAgent`）内部自动管理 `sessionId` 之间的区别。
+:::
 
 ## 总结
 

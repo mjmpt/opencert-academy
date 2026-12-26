@@ -1,14 +1,63 @@
 ---
 id: aip-l-4.1
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-4.1
 lang: ja
-title: "Amazon Bedrock のコスト最適化: トークンのカウント、キャッシング、ルーティング、バッチ、蒸留"
-summary: "推論の前にトークンを数え、繰り返されるプロンプトの接頭辞をキャッシュし、プロンプトを動的にルーティングし、バッチジョブを実行し、モデルを蒸留することで、Amazon Bedrock の推論コストを削減します。"
+title: 'Amazon Bedrock のコスト最適化: トークンのカウント、キャッシング、ルーティング、バッチ、蒸留'
+summary: 推論の前にトークンを数え、繰り返されるプロンプトの接頭辞をキャッシュし、プロンプトを動的にルーティングし、バッチジョブを実行し、モデルを蒸留することで、Amazon Bedrock の推論コストを削減します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/count-tokens.html
+  title: Monitor your token usage by counting tokens before running inference
+  checked: 2026-12-06
+  expect:
+  - CountTokens API
+  - bedrock-mantle endpoint
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html
+  title: Prompt caching for faster model inference
+  checked: 2026-12-06
+  expect:
+  - Implicit Prompt Caching
+  - Explicit Prompt Caching
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html
+  title: Process multiple prompts with batch inference
+  checked: 2026-12-06
+  expect:
+  - InvokeModel or Converse API format
+  - provisioned models
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-routing.html
+  title: Understanding intelligent prompt routing in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - default prompt routers
+  - response quality difference
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-distillation.html
+  title: Customize a model with distillation in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - teacher model
+  - invocation logs
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/cost-management.html
+  title: Track usage and costs in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - Per-request metadata tagging
+  - CUR 2.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある SaaS のカスタマーオペレーションチームは、3 つの Amazon Bedrock のワークロードを運用しています。1 つ目は、ユーザーのターンごとに 3,500 トークンのシステムプロンプトとツールカタログを付与する対話型のサポートコパイロット、2 つ目は 200,000 件のサポートチケットを分類する夜間のパイプライン、3 つ目は、英語の FAQ と複雑なトラブルシューティングの質問をすべて、あるファミリーの中で最も高価なモデルに送るクエリルーターです。財務部門は、カウントされていない過大な入力、同一のプロンプト接頭辞の全額料金での再処理、夜間のバッチジョブに対する同期的なリアルタイム呼び出し、そして必要以上に高性能なモデルの選択によって、毎月のコストが急増していることを指摘しています。推論コストを削減しつつ、プロンプトごとのコストの帰属を維持するために、Bedrock のトークンカウント、プロンプトキャッシング、インテリジェントなプロンプトルーティング、バッチ推論、モデルの蒸留を適用する必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -111,20 +160,71 @@ except ClientError as err:
 | バッチ推論 | 大規模なデータセットを S3 で非同期に処理します | 夜間の分類とオフラインでの情報付加 | プロビジョニングされたモデルは不可。`Converse` のバッチでは `toolConfig` 不可 |
 | モデル蒸留 | 大きな教師モデルを、ファインチューニングされた生徒モデルに置き換えます | 範囲が狭く、大量の特化したタスク | 合成された教師データには、オンデマンドの教師モデルの料金が発生します |
 
-## よくある落とし穴
+:::predict サポートアシスタントには繰り返し使うシステムプロンプトとツール定義がありますが、最新の `Converse` メトリクスでは `inputTokens` が減少し、`cacheReadInputTokens` が増加しています。`inputTokens` の減少値は入力全体の量を示していますか？
+いいえ。`Converse` では、入力全体の量を把握するために `inputTokens`、`cacheReadInputTokens`、`cacheWriteInputTokens` を合計してください。プロンプトの構成を変更する前に、これらの値をレイテンシーとコストと照らし合わせてください。再利用可能なプレフィックスをキャッシュ可能な状態に保つため、リクエスト固有のメッセージより前に安定した内容を配置してください。
+:::
 
+```oca-lab
+{
+  "id": "aip-l-4-1-prompt-cache-review",
+  "type": "branch",
+  "title": "プロンプトキャッシュの証拠を確認する",
+  "prompt": "リクエストメトリクスとプロンプトの構成に基づき、測定結果に沿ったキャッシュ対応を選択してください。",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "サポートリクエストでは同じシステム指示とツールが繰り返され、メトリクスにはキャッシュ読み取りが示されています。入力全体の量を見積もる前に、管理者は何を確認すべきですか？",
+      "choices": [
+        {
+          "label": "inputTokens、cacheReadInputTokens、cacheWriteInputTokens を合計し、安定した内容が可変メッセージより前にあることを確認する。",
+          "verdict": "best",
+          "next": "second",
+          "outcome": "見積もりにキャッシュ済み入力が含まれ、再利用可能なプレフィックスが保たれる",
+          "explain": "Converse の inputTokens にはキャッシュ済みトークンが含まれず、前方の内容を変更すると後続のキャッシュ済み内容が無効になることがあります。"
+        },
+        {
+          "label": "inputTokens をリクエスト全体の合計として扱い、ユーザーの内容をプロンプトの先頭に移動する。",
+          "verdict": "avoid",
+          "outcome": "見積もりからキャッシュ済みトークンが抜け、プレフィックスの再利用性が低下する",
+          "explain": "このメトリクスにはキャッシュのトークン数が含まれません。また、安定した内容より前に可変の内容を置くと、キャッシュの再利用が減ることがあります。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "計上方法を修正した後もキャッシュ読み取りは安定していますが、新しいデプロイでツールブロックが変更されました。次に何を確認すべきですか？",
+      "choices": [
+        {
+          "label": "リクエスト数が変わらないため、以前のキャッシュヒット率が当てはまると判断する。",
+          "verdict": "avoid",
+          "outcome": "この判断ではプロンプトの構成変更が考慮されていない",
+          "explain": "リクエスト数が同じでも、ツールの変更後に同じ内容をキャッシュ可能な状態に保てたとは限りません。"
+        },
+        {
+          "label": "ツール変更後のシステムとメッセージのキャッシュ動作を確認し、新しいメトリクスと比較する。",
+          "verdict": "best",
+          "outcome": "影響を受けたキャッシュの順序を確認できる",
+          "explain": "ツールを変更すると、その後に続くシステムとメッセージのキャッシュが無効になることがあります。そのため、新しい構成について新たな証拠が必要です。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **プロンプトキャッシングが有効な `Converse` で `inputTokens` を誤って読むこと。** `Converse` では、`inputTokens` はキャッシュされたトークンを除外します。入力量の合計を計算するには、常に `cacheReadInputTokens` と `cacheWriteInputTokens` を加算してください。一方、OpenAI の Responses API の `input_tokens` には、両方がすでに含まれています。
 - **変動するコンテンツを静的なコンテンツより前に置くこと、または TTL の順序を逆にすること。** `tools` を変更すると、後続の `system` と `messages` のキャッシュが無効になります。また、1 時間の TTL のチェックポイントより前に 5 分の TTL のチェックポイントを置くと、順序のルールに違反します。
 - **CRIS のみの Claude モデルに対して `bedrock-runtime` で `count_tokens` を呼び出すこと。** これらのモデルは、SigV4 または API キーを使って、`bedrock-mantle` の `/anthropic/v1/messages/count_tokens` への HTTP POST が必要です。
 - **`toolConfig` を含む `Converse` のバッチジョブを送信すること。** `Converse` の呼び出しタイプを使うバッチジョブは、`toolConfig` を HTTP 400 で拒否します。ツール呼び出しを行うバッチのレコードは、代わりに `InvokeModel` を使って作成してください。
 - **インテリジェントなプロンプトルーティングがライブのフィードバックから学習すると期待すること。** プロンプトルーターは、英語のプロンプトについて事前にトレーニングされた品質予測に依存しており、お客様のアプリケーション固有のメトリクスからルーティングの判断を調整することはありません。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - `bedrock-runtime` 上の `CountTokens` と、`bedrock-mantle` 上の `/anthropic/v1/messages/count_tokens` をいつ使うかを把握してください。また、`CountTokens` には推論料金がかからないことを覚えておいてください。
 - 明示的なプロンプトキャッシングの仕組みを習得してください。`tools -> system -> messages` の評価順序、累積的な最小トークンのしきい値、最大 4 つのチェックポイント、TTL のルール（`5m`、`1h`、`30m`）、そしてバッチ推論でプロンプトキャッシングを使えない理由です。
 - インテリジェントなプロンプトルーティングにおける `responseQualityDifference` とフォールバックモデルの仕組み、および英語のみ、同一ファミリーの 2 つのモデルという制約を理解してください。
 - 呼び出しログ（`requestMetadata` でフィルタリングし、教師モデルが一致するもの）から既存のプロンプトと応答のペアを再利用できる場合と、最大 15k ペアまで新しい教師の出力を合成する場合を見分けてください。
+:::
 
 ## まとめ
 

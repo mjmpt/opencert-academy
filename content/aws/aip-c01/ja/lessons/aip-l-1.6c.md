@@ -1,14 +1,51 @@
 ---
 id: aip-l-1.6c
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-1.6
 lang: ja
-title: "プロンプトチェーン、Amazon Bedrock Flows、セッション、Step Functions"
-summary: "Amazon Bedrock Flows と AWS Step Functions で多段の生成 AI ワークフローをオーケストレーションし、Bedrock のセッション管理 API で会話のチェックポイントを永続化します。"
+title: プロンプトチェーン、Amazon Bedrock Flows、セッション、Step Functions
+summary: Amazon Bedrock Flows と AWS Step Functions で多段の生成 AI ワークフローをオーケストレーションし、Bedrock のセッション管理 API で会話のチェックポイントを永続化します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/flows.html
+  title: Build an end-to-end generative AI workflow with Amazon Bedrock Flows
+  checked: 2026-12-06
+  expect:
+  - working draft of the flow
+  - routing configuration of the alias
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/flows-how-it-works.html
+  title: How Amazon Bedrock Flows works
+  checked: 2026-12-06
+  expect:
+  - connecting nodes
+  - Node types for your flow
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/sessions.html
+  title: Store and retrieve conversation history and context with session management APIs
+  checked: 2026-12-06
+  expect:
+  - PutInvocationStep API operations
+  - BedrockSessionSaver class
+- url: https://docs.aws.amazon.com/step-functions/latest/dg/connect-bedrock.html
+  title: Invoke and customize Amazon Bedrock models with Step Functions
+  checked: 2026-12-06
+  expect:
+  - Amazon Bedrock optimized integration
+  - Task state definition
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある旅行テクノロジー企業は、単一ターンのプロンプトから、2 つの複雑なワークフローへ移行しています。1 つ目のワークフローは、プロンプトの生成、承認済みの旅程のためのナレッジベースの検索、確認メールを送信する AWS Lambda 関数を連結し、クライアントコードを変更せずに、安全なバージョンのロールアウトとロールバックを必要とします。2 つ目のワークフローは、LangGraph で構築された複数ターンの旅程ビルダーを動かします。このビルダーは、会話の途中で一時停止でき、切断を乗り越え、各ステップでテキストと画像の入力をチェックポイントに保存し、旅行者に好みを繰り返させずに再開できます。同時に、AWS Step Functions 上に既に構築された運用のバッチパイプラインは、256 KiB を超える大きな JSON ペイロードで Amazon Bedrock を呼び出す必要があります。アーキテクチャの各部分について、Amazon Bedrock Flows、AWS Step Functions、Amazon Bedrock のセッション管理 API の中から選択する必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -92,20 +129,70 @@ LangGraph のアプリケーションでは、`langgraph_checkpoint_aws.saver` �
 
 一方、LangGraph で構築された対話型の旅程ワークフローは、目的地を更新するたびに、テキストと画像のチェックポイントを保存するために `BedrockSessionSaver`（`CreateSession`、`CreateInvocation`、`PutInvocationStep` を基盤とする）を使います。また、メールによる確認のパイプラインは、プロンプトノード、ナレッジベースノード、Lambda 関数ノードを接続する Amazon Bedrock Flow として、エイリアスの背後で実行されるため、バージョンのアップグレードはエイリアスのルーティング構成を調整するだけで済みます。
 
-## よくある落とし穴
+:::predict Step Functions のリクエスト本文が 256 KiB を超えています。一方、LangGraph の会話は画像チェックポイントの途中で中断した後に再開する必要があります。どのストレージとオーケストレーションの選択が適切ですか？
+サイズ超過のモデルリクエストと応答には、最適化された Bedrock 統合の `Input` および `Output` `S3Uri` フィールドを使います。LangGraph のチェックポイントには、フレームワークの `BedrockSessionSaver` と Bedrock Session Management APIs を使います。最初の要件は、Step Functions タスクを介したペイロード転送に関するもので、インラインの `Body` には 256 KiB の上限があります。二つ目は、単一の推論ペイロードではなく、画像チェックポイントを含む永続的な会話状態に関するものです。この二つの役割を分けます。セッションを永続記録として扱う前に、保持期間とクォータを確認します。カスタマー管理の暗号化を設定する場合は、作成ロールに選択した KMS key の権限を付与します。Flow alias でワークフローのバージョンは管理できますが、セッションのチェックポイント保存の代わりにはなりません。
+:::
 
+```oca-lab
+{
+  "id": "aip16c-branch-01",
+  "type": "branch",
+  "title": "大きなワークフローリクエストを適切に経路制御する",
+  "start": "payload",
+  "nodes": {
+    "payload": {
+      "prompt": "Step Functions の Bedrock タスクが 300 KiB のプロンプトを受け取り、大きな応答を書き込む必要があります。タスクはデータをどう渡すべきですか？",
+      "choices": [
+        {
+          "label": "リクエストと応答を S3 に置き、Input と Output の S3Uri フィールドを使う。",
+          "verdict": "best",
+          "outcome": "タスクが文書化された大容量ペイロード経路を使います。",
+          "explain": "インライン Body の上限は 256 KiB です。",
+          "next": "state"
+        },
+        {
+          "label": "リクエスト全体をインライン Body フィールドに入れる。",
+          "verdict": "avoid",
+          "outcome": "タスクがインラインのペイロード上限を超えます。",
+          "explain": "リクエストは 256 KiB を超えています。"
+        }
+      ]
+    },
+    "state": {
+      "prompt": "その後、画像レビュー中に LangGraph の会話が停止し、後で再開する必要があります。アプリケーションは会話のチェックポイントに何を使うべきですか？",
+      "choices": [
+        {
+          "label": "別の Flow バージョンを公開し、会話状態が保持されることを期待する。",
+          "verdict": "avoid",
+          "outcome": "ワークフローのバージョンは必要なチェックポイントを提供しません。",
+          "explain": "Flow のバージョン管理とセッションの永続化は異なる役割を担います。"
+        },
+        {
+          "label": "Session Management APIs と BedrockSessionSaver を使う。",
+          "verdict": "best",
+          "outcome": "フレームワークでチェックポイント状態を永続化し、再開できます。",
+          "explain": "セッションのステップにはテキストと画像を含められます。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **Step Functions の `Body` で 256 KiB を超えるペイロードを渡すこと。** 最適化された `InvokeModel` の `Body` パラメータは、ペイロードを 256 KiB に制限します。大きな入力には `Input` の `S3Uri` フィールドを使い、応答を S3 に逃がすには `Output` の `S3Uri` を使ってください。
 - **AWS マネジメントコンソールで Bedrock のセッションを管理しようとすること。** セッション管理 API は、Amazon Bedrock の API と AWS SDK からのみアクセスでき、コンソールからはアクセスできません。
 - **`EndSession` の後に `PutInvocationStep` を呼び出すこと。** セッションを終了すると、読み取り専用の検査とデバッグのために凍結されます。終了後は、インボケーションやステップを追加できません。
 - **Amazon Bedrock Agents のために、独自のセッション管理の呼び出しを構築すること。** Bedrock Agents は、`InvokeAgent` の `sessionId` を介して会話のコンテキストを自動的に保存します。独立したセッション管理 API は、LangGraph や LlamaIndex などのオープンソースのフレームワーク向けです。
 - **暗号化されたセッションの KMS のアクセス許可を見落とすこと。** `CreateSession` でカスタマーマネージドの AWS KMS キーを指定すると、呼び出し元の IAM ID がそのキーを使用する権限を持っていない限り失敗します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - **Amazon Bedrock Flows**（式を使ってプロンプト、ナレッジベース、FM、Lambda を連結する。作業中の下書き、変更不可のバージョン、`InvokeFlow` のエイリアスによるルーティング）と、**AWS Step Functions** の最適化された統合（`Body` が 256 KiB 以下の `InvokeModel`、または `S3Uri` の `Input`/`Output`、加えて `CreateModelCustomizationJob.sync`）のどちらをいつ使うかを区別する。
 - セッション管理 API のワークフロー（`CreateSession`、`CreateInvocation`、`PutInvocationStep`、`GetSession`/`ListInvocations`/`GetInvocationStep`、`EndSession`、`DeleteSession`）と、LangGraph 向けの `BedrockSessionSaver` を知る。
 - セッションのクォータと挙動を覚えておく。セッションあたり 1,000 ステップ、最大ステップサイズ 50 MB、1 時間のアイドルタイムアウト、30 日の自動保持、AWS 管理またはカスタマーマネージドの KMS 暗号化。
 - Step Functions は `Body` 内のモデル固有のペイロードを検証しないこと、そして最小権限の IAM ポリシーは、ワイルドカードではなく、正確な基盤モデルまたはプロビジョニング済みモデルの ARN を指定すべきであることを覚えておく。
+:::
 
 ## まとめ
 

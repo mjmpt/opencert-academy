@@ -1,14 +1,57 @@
 ---
 id: aip-l-1.5b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-1.5
 lang: zh-hans
-title: "借助 Amazon Bedrock Knowledge Bases、重排序器和工具提升检索质量"
-summary: "在 Retrieve、RetrieveAndGenerate、GenerateQuery 和 AgenticRetrieveStream 之间做出选择，借助重排序和元数据过滤器调优结果，并将检索作为模型工具公开。"
+title: 借助 Amazon Bedrock Knowledge Bases、重排序器和工具提升检索质量
+summary: 在 Retrieve、RetrieveAndGenerate、GenerateQuery 和 AgenticRetrieveStream 之间做出选择，借助重排序和元数据过滤器调优结果，并将检索作为模型工具公开。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-retrieval.html
+  title: Retrieving information from data sources using Amazon Bedrock Knowledge Bases
+  checked: 2026-12-06
+  expect:
+  - RetrieveAndGenerate operation
+  - deduplicated source chunks
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-test.html
+  title: Test your knowledge base with queries and responses
+  checked: 2026-12-06
+  expect:
+  - optional metadata filters
+  - customer-managed knowledge bases
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/rerank.html
+  title: Improve the relevance of query responses with a reranker model in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - reranker model
+  - override the default ranking
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/rerank-use.html
+  title: Use a reranker model in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - list of RerankResult objects
+  - inlineDocumentSource field
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/tool-use.html
+  title: Use a tool to complete an Amazon Bedrock model response
+  checked: 2026-12-06
+  expect:
+  - Client-side tool use
+  - Server-side tool use
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一支企业工程团队运行着一个支持助手，其后端是 Amazon Bedrock Knowledge Bases，涵盖产品手册、发布说明以及一个内部结构化分析数据存储。在试点测试期间，支持工程师报告了三种故障模式。第一，多部分的故障排查问题，如果系统不将问题拆分为更小的查找，就会遗漏相关段落。第二，当知识库返回大量候选块时，无关段落会挤占提示词，增加词元成本和延迟，却仍然遗漏回答问题所需的确切章节。第三，用户有时会询问特定的产品版本，而较旧版本的块会泄漏到生成的回答中。团队必须决定每种工作负载适用哪个知识库检索 API，是否应用重排序模型和元数据过滤器，以及是否将检索封装在模型工具接口之后，而不是单一的固定调用。
+:::
 
 ## 核心知识
 
@@ -122,20 +165,24 @@ for result in response["results"]:
 
 响应会在 `results` 中返回一个 `RerankResult` 对象列表，每个对象包含 `document`、`relevanceScore` 以及与输入 `sources` 数组匹配的从零开始计数的 `index`。如果结果跨越多页，请在后续调用中传入返回的 `nextToken`。通过将 `numberOfResults` 设置为 `2`，团队在构造生成提示词之前就丢弃了第三个段落。
 
-## 常见误区
+:::predict 支持请求询问版本 4.2 的超时设置，但首次检索结果包含通用网络附录和较早的版本说明；生成答案前，团队应先做什么调整？
+使用带有版本 4.2 元数据筛选条件的 `Retrieve`，检查候选文本块，然后对文本结果重新排序，只保留最相关的段落。证据表明存在两个独立的检索问题：无关附录排名靠前，而且其他版本的文档也符合条件。筛选可限定哪些内容符合条件，重新排序则会调整符合条件的文本顺序。调用生成之前，团队应比较返回的文本块，避免精炼的答案掩盖检索缺陷。如果问题包含多个相互依赖的部分，可在托管知识库上测试 `AgenticRetrieveStream` 并检查其子查询跟踪记录。重排序器无法验证版本元数据，也不能替代检索测试。
+:::
 
+:::warning 常见误区
 - **在未先检查检索的情况下评估生成质量。** 如果 `Retrieve` 从未返回正确的块，调整生成提示词无法消除幻觉。在测试 `RetrieveAndGenerate` 之前，务必先用代表性查询和可选的元数据过滤器测试 `Retrieve`。
 - **将非文本块发送给重排序模型。** 重排序仅支持文本数据；传入不受支持的二进制或图像载荷会导致失败，或绕过视觉相关性信号。
 - **遗漏重排序模型的服务角色权限。** 在知识库查询中添加重排序器，要求知识库服务角色对该重排序模型 ARN 具有调用权限。
 - **在需要自定义编排时使用 `RetrieveAndGenerate`。** 由于 `RetrieveAndGenerate` 将检索与 `InvokeModel` 耦合在一起，当您需要自定义评分、多存储合并或条件查找时，应改用 `Retrieve` 加客户端或服务端工具调用。
 - **假定 `AgenticRetrieveStream` 适用于客户自管知识库。** 使用 `AgenticRetrieveStream` 进行的子查询分解和迭代充分性检查适用于托管式知识库，而非所有客户自管配置。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 准确掌握 `Retrieve`（为自定义流水线返回块或图像）、`RetrieveAndGenerate`（带引用和图像归属的完整 RAG）、`GenerateQuery`（自然语言到结构化存储查询）和 `AgenticRetrieveStream`（托管式知识库上的查询分解与迭代检索）之间的界限。
 - 理解为何重排序模型能降低下游 FM 成本和延迟：更高的 top-k 精度使您可以向提示词传递更少的块。
 - 掌握 `Rerank` 请求的三个必需字段（`queries`、`sources`、`rerankingConfiguration`）、`TEXT` 与 `JSON` 类型的 `RerankDocument`，以及返回的 `RerankResult` 字段（`document`、`relevanceScore`、`index`，以及用于分页的 `nextToken`）。
 - 区分客户端工具调用（应用在 Responses、Chat Completions、Converse 和 `InvokeModel` 之上执行工具）与服务端工具调用（Bedrock 在 Responses API 上调用 Lambda 函数或 AgentCore Gateway）。
+:::
 
 ## 总结
 

@@ -1,14 +1,52 @@
 ---
 id: aip-l-3.3b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-3.3
 lang: ja
-title: "ガードレールポリシーの大規模な適用: バージョン、IAM 条件、組織レベルの適用、SCP"
-summary: "不変の Amazon Bedrock Guardrails のバージョン、bedrock:GuardrailIdentifier の IAM 条件、アカウントレベルおよび組織レベルのガードレール適用、サービスコントロールポリシーを使って、アプリケーション、アカウント、AWS Organizations 全体で不変のガードレールを適用する方法を解説します。"
+title: 'ガードレールポリシーの大規模な適用: バージョン、IAM 条件、組織レベルの適用、SCP'
+summary: 不変の Amazon Bedrock Guardrails のバージョン、bedrock:GuardrailIdentifier の IAM 条件、アカウントレベルおよび組織レベルのガードレール適用、サービスコントロールポリシーを使って、アプリケーション、アカウント、AWS
+  Organizations 全体で不変のガードレールを適用する方法を解説します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-permissions-id.html
+  title: Enforce the use of specific guardrails in model inference requests
+  checked: 2026-12-06
+  expect:
+  - bedrock:GuardrailIdentifier condition key
+  - guardrail input tags
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-enforcements.html
+  title: Apply cross-account safeguards with Amazon Bedrock Guardrails enforcements
+  checked: 2026-12-06
+  expect:
+  - PutEnforcedGuardrailConfiguration API
+  - call DescribeEffectivePolicy
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-versions-create.html
+  title: Create a version of a guardrail
+  checked: 2026-12-06
+  expect:
+  - CreateGuardrailVersion request
+  - Working draft
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+  title: Service control policies (SCPs)
+  checked: 2026-12-06
+  expect:
+  - permission guardrail
+  - logical intersection
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある企業のプラットフォームグループは、AWS Organizations の下で別々の AWS メンバーアカウントで稼働する 18 のプロダクトチームを管理しています。セキュリティ部門は、すべてのメンバーアカウントにおけるすべての Amazon Bedrock モデル呼び出しに、ベースラインの全社ガードレール（ヘイトスピーチ、プロンプト攻撃、個人情報の漏えいをブロック）を適用するよう求めています。一方で、プロダクトチームが分野固有のより厳格なガードレールを追加することは引き続き許可されます。以前の試みでは、`bedrock:GuardrailIdentifier` 条件キーをチェックする IAM アイデンティティベースのポリシーを使用しましたが、これは `RetrieveAndGenerate` と `InvokeAgent` を呼び出すチームを壊し、呼び出し元が入力タグを使ってプロンプトチェックを回避することも許していました。プラットフォームエンジニアリングには、不変のガードレールバージョン、アカウントレベルと組織レベルのガードレール適用、サービスコントロールポリシー（SCP）を組み合わせた、拡張可能な適用設計が必要です。
+:::
 
 ## 押さえておくべきこと
 
@@ -157,21 +195,72 @@ Amazon Bedrock の **Guardrails enforcements** は、呼び出し側がすべて
 
 `BEDROCK_POLICY` をアタッチした後は、メンバーアカウントから `DescribeEffectivePolicy` で勝っているポリシーを確認し、管理アカウントのガードレールのリソースベースのポリシーと、メンバーアカウントのロールの両方に `ApplyGuardrail` の権限があることを確認してください。
 
-## よくある落とし穴
+:::predict 証拠: member アカウントは組織の Bedrock ポリシーを継承していますが、チームはどのポリシーが有効か、またアプリケーションがガードレールを呼び出せるかを確認できません。管理者は何を検証すべきですか。
+member アカウントから DescribeEffectivePolicy を呼び出し、解決済みのポリシーを確認します。member ロールに必要な ApplyGuardrail 権限があり、ガードレールリソースポリシーが member アカウントを許可しているか調べます。enforcement を前提にする前に、許可された non-production リクエストで検証します。
+:::
 
+```oca-lab
+{
+  "id": "policy-resolution",
+  "type": "branch",
+  "title": "継承されたポリシーを検証する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "member アカウントは Bedrock ポリシーを継承していますが、アプリケーションからガードレール call が拒否されたと報告されました。管理者が最初に調べるべきことは何ですか。",
+      "choices": [
+        {
+          "label": "DescribeEffectivePolicy を確認し、ロールとガードレールリソースの権限を検証します。",
+          "verdict": "best",
+          "outcome": "チームはポリシーの解決結果と認可 failure を切り分けられます。",
+          "explain": "effective ポリシーと権限は別々に確認します。",
+          "next": "second"
+        },
+        {
+          "label": "解決済みポリシーを確認せず、組織ポリシーを追加で適用します。",
+          "verdict": "avoid",
+          "outcome": "effective result と拒否の原因が分からないままです。",
+          "explain": "ポリシーの適用先を変更する前に、継承された結果を確認します。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "effective ポリシーは正しいものの、ロールに ApplyGuardrail 権限がありません。次に何をすべきですか。",
+      "choices": [
+        {
+          "label": "必要な範囲に限定した権限を付与し、許可された test リクエストで検証します。",
+          "verdict": "best",
+          "outcome": "検証後、アプリケーションは意図したガードレールを利用できます。",
+          "explain": "ロールに権限が必要で、リソースポリシーも call を許可する必要があります。",
+          "next": ""
+        },
+        {
+          "label": "アプリケーションのリクエストを成功させるため、ガードレールを無効にします。",
+          "verdict": "avoid",
+          "outcome": "意図した control が取り除かれます。",
+          "explain": "承認済みガードレールを維持したまま認可を解決します。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **適用されたガードレールに Automated Reasoning ポリシーを含めること**: 適用されたガードレールは Automated Reasoning ポリシーをサポートしておらず、アタッチされていると実行時に失敗します。
 - **エージェントまたはナレッジベースのロールに `bedrock:GuardrailIdentifier` の IAM 条件を使用すること**: `RetrieveAndGenerate`、`InvokeAgent`、`InvokeInlineAgent` は、ガードレールを付与せずに内部の `InvokeModel` 呼び出しを行うため、`AccessDenied` エラーが発生します。
 - **Organizations の 2 つの `BEDROCK_POLICY` のアタッチが両方とも実行されると想定すること**: 組織、アカウント、リクエストの階層的なガードレール（和集合を形成する）とは異なり、親と子の `BEDROCK_POLICY` ドキュメントは継承によって 1 つの有効なポリシーに解決されます。`DescribeEffectivePolicy` で確認してください。
 - **メンバーの IAM またはリソースベースの `bedrock:ApplyGuardrail` 権限を忘れること**: 管理アカウントのガードレールがクロスアカウントのアクセスを許可し、かつメンバーのロールが `bedrock:ApplyGuardrail` を許可していない限り、組織レベルの適用は実行時に失敗します。
 - **SCP が管理アカウントやサービスリンクロールを制限すると期待すること**: SCP はメンバーアカウント（委任された管理者を含む）のみを制限し、管理アカウントやサービスリンクロールには決して適用されません。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - **`bedrock:GuardrailIdentifier`** IAM 条件の正確な制約を把握してください。`RetrieveAndGenerate`、`InvokeAgent`、`InvokeInlineAgent` をブロックし、入力タグによるプロンプトのバイパスを許し（出力は常に実行されます）、同じ Organization 内での共有が必要です。
 - **階層間の和集合**（組織、アカウント、リクエストのガードレールがすべて実行され、最も厳格なものが優先される）と、**Organization 内の `BEDROCK_POLICY` の継承**（`DescribeEffectivePolicy` で確認される 1 つのポリシーに解決される）の違いを把握してください。
 - **`selective_content_guarding`**（デフォルトの `comprehensive` は呼び出し元の入力タグによるバイパスを防ぎ、`selective` はタグを尊重する）と、**`model_enforcement`**（除外されたモデルは、含まれるモデルより優先される）を把握してください。
 - **`CreateGuardrailVersion`** による不変の数値バージョンと、変更可能な `DRAFT` の違い、そして適用されたガードレールに対する `DeleteGuardrail` の保護を把握してください。
 - **SCP の基礎**を把握してください。権限のガードレール（権限を決して付与しない）、論理積、管理アカウントとサービスリンクロールの除外、ルートにアタッチする前のステージング OU でのテストです。
+:::
 
 ## まとめ
 

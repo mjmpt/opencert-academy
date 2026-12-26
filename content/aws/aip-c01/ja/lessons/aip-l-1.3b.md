@@ -1,14 +1,75 @@
 ---
 id: aip-l-1.3b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-1.3
 lang: ja
-title: "マルチモーダル入力の処理と Bedrock モデル向けのリクエストの整形"
-summary: "Bedrock Data Automation、Amazon Transcribe、Amazon Comprehend で構造化されたシグナルを抽出し、Converse、InvokeModel、推論パラメータ、構造化出力で推論呼び出しを整形します。"
+title: マルチモーダル入力の処理と Bedrock モデル向けのリクエストの整形
+summary: Bedrock Data Automation、Amazon Transcribe、Amazon Comprehend で構造化されたシグナルを抽出し、Converse、InvokeModel、推論パラメータ、構造化出力で推論呼び出しを整形します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/bda.html
+  title: Transform unstructured data into meaningful insights using Amazon Bedrock Data Automation
+  checked: 2026-12-06
+  expect:
+  - Bedrock Data Automation
+  - visual grounding
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/bda-how-it-works.html
+  title: How Bedrock Data Automation works
+  checked: 2026-12-06
+  expect:
+  - InvokeDataAutomationAsync
+  - Custom output
+- url: https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html
+  title: What is Amazon Transcribe?
+  checked: 2026-12-06
+  expect:
+  - automatic speech recognition
+  - PII content redaction
+- url: https://docs.aws.amazon.com/comprehend/latest/dg/how-entities.html
+  title: Entities
+  checked: 2026-12-06
+  expect:
+  - DetectEntities
+  - StartEntitiesDetectionJob
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html
+  title: Inference using Converse API
+  checked: 2026-12-06
+  expect:
+  - ConverseStream
+  - additionalModelRequestFields
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/inference-api.html
+  title: Inference using Invoke API
+  checked: 2026-12-06
+  expect:
+  - InvokeModelWithResponseStream
+  - StartAsyncInvoke
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html
+  title: Influence response generation with inference parameters
+  checked: 2026-12-06
+  expect:
+  - probability distribution
+  - Stop sequences
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/structured-output.html
+  title: Get validated JSON results from models
+  checked: 2026-12-06
+  expect:
+  - outputConfig.textFormat
+  - additionalProperties
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある保険金請求プラットフォームは、スキャンされた PDF の請求書類、損害の写真、録音された顧客の電話、鑑定人が書いた自由記述のメモを取り込みます。以前は、エンジニアリングチームが個別の OCR スクリプト、カスタムの正規表現パーサー、モデル固有の JSON ラッパーを連結しており、基盤モデルを切り替えるたびに頻繁に解析例外が発生していました。新しいアーキテクチャレビューでは、推論の前にマネージドなマルチモーダル抽出を行うこと、モデルプロバイダーをまたいで動作する単一の会話 API、調整された生成の制御、そして下流の請求データベース向けの厳格な JSON スキーマの保証が義務付けられています。
+:::
 
 ## 押さえておくべきこと
 
@@ -114,20 +175,74 @@ Bedrock はスキーマを JSON Schema Draft 2020-12 のサブセットに対し
 | Converse API | `Converse`、`ConverseStream` | FM をまたぐ移植可能なマルチターンおよびマルチモーダルのチャット | `additionalModelResponseFieldPaths` に記載されない限り、ネイティブのフィールドは削除される |
 | Invoke API | `InvokeModel`、`StartAsyncInvoke` | 埋め込み、画像生成、非同期の動画、ネイティブのペイロード | リクエストの `body` スキーマはモデルプロバイダーごとに異なる |
 
-## よくある落とし穴
+:::predict 請求書の抽出結果は有効なJSONですが、合計欄の金額が元のページに表示された金額と一致しません。ワークフローで支払い済みにしてもよいですか？
+いいえ。有効なJSONで分かるのは、回答の形式が正しいことだけです。支払い処理を保留し、元の情報源への参照を保持して、金額の不一致を確認に回してから財務状態を変更します。
+:::
 
+次の段階に必要な情報に応じて処理手順を選びます。録音された顧客との通話なら、Transcribeでテキストを生成し、後続の分析で調べられます。Comprehendはテキストからサポート対象の言語的特徴を識別できます。また、Bedrock Data Automationは、サポート対象のマルチモーダル文書から構造化情報を抽出できます。抽出結果と一緒に元データへの参照と変換状態を保管し、項目が不明確な場合にレビュアーが原本を確認できるようにします。抽出時の信頼度や整った回答形式だけでは、その値が業務上の判断に正しいとは保証できません。
+
+推論時には、サポート対象モデル間で一貫した会話インターフェースが必要ならConverseを使い、プロバイダー固有のリクエスト形式が必要ならInvokeModelを使います。送信前に入力を検証し、保存または処理する前に構造化出力を検証します。スキーマ検査で必須項目の欠落や型の誤りは検出できますが、事実の正確さは確認できません。形式が不正な出力はレビュー可能な失敗として扱い、安全な再試行ポリシーを維持します。アプリケーションで業務上の検証を済ませるまで、後続処理による変更を実行しないでください。モデルパラメーターをタスクに合わせ、同じ代表入力セットを使って変更を比較します。
+
+```oca-lab
+{
+  "id": "aip13b-branch-01",
+  "type": "branch",
+  "title": "運用上の判断を見直す",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "文書の抽出結果はスキーマ検証に合格しましたが、金額が元画像と異なります。アプリケーションはどうすべきですか？",
+      "choices": [
+        {
+          "label": "後続処理を保留し、食い違いを原本のレビューに回します。",
+          "verdict": "best",
+          "outcome": "検証が済むまでは原本を正しい情報源として扱います。",
+          "explain": "形式が正しくても、抽出された値が正しいとは限りません。",
+          "next": "second"
+        },
+        {
+          "label": "JSON検証に合格したので、その項目を受け入れる。",
+          "verdict": "avoid",
+          "outcome": "誤った値が業務上の処理を引き起こすおそれがあります。",
+          "explain": "スキーマ検査で確認できるのは形式であり、事実の正確さではありません。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "抽出結果を修正し、推論に使う準備ができました。複数モデルに共通する会話インターフェースを使うには、どのリクエスト経路が適していますか？",
+      "choices": [
+        {
+          "label": "モデル呼び出しが成功したので、応答の検査を省く。",
+          "verdict": "avoid",
+          "outcome": "不正または不完全な内容を見落とすおそれがあります。",
+          "explain": "呼び出しの成功は、業務データが有効であることを保証しません。"
+        },
+        {
+          "label": "Converseを使い、構造化応答を保存前に検証します。",
+          "verdict": "best",
+          "outcome": "アプリケーションで一貫したリクエスト経路を使い、結果を検査できます。",
+          "explain": "Converseは、サポート対象のプロバイダー間で統一されたインターフェースを提供します。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **Converse で Nova 以外のモデルに `s3Location` を渡すこと。** Amazon Nova モデルだけが `image`、`document`、`video` のコンテンツブロックで S3 URI を受け付けます。他のモデルは、検証エラーでそれらを拒否します。
 - **`document` ブロックで `format` を省略する、または信頼できないファイル名を使うこと。** Bedrock は `name` や S3 の拡張子から形式を推測しません。また、モデルは `name` の文字列をプロンプトの指示として扱うことがあります。
 - **構造化出力で `"additionalProperties": false` を忘れること。** いずれかの入れ子のオブジェクトで省略すると 400 の `ValidationException` が発生し、オプションのプロパティが 12 個を超えると文法のコンパイル中に失敗します。
 - **構造化出力の最初の呼び出しで、SDK の既定の読み取りタイムアウトのままにすること。** 初回の文法のコンパイルには約 90 秒かかることがあるため、クライアントの読み取りタイムアウトは少なくとも 120 秒に設定してください。
 - **動画にカスタムの BDA ブループリントを使うこと。** 標準出力はドキュメント、画像、動画、音声をサポートしますが、カスタム出力のブループリントはドキュメント、音声、画像のみをサポートします。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - BDA の標準出力とカスタム出力（ブループリント、プロジェクト、`InvokeDataAutomationAsync`、ビジュアルグラウンディング）、Amazon Transcribe のバッチとストリーミング、および PII/PHI の機能、そして Amazon Comprehend のエンティティ検出 API と信頼度スコアを知る。
 - `Converse`/`ConverseStream`（統一された `messages`、`ContentBlock`、`inferenceConfig`、`additionalModelRequestFields`）と `InvokeModel`/`StartAsyncInvoke` の構造上の違いを知る。
 - `temperature`、`Top K`、`Top P`、`stopSequences` がトークンの選択と出力の長さにどう影響するかを知る。
 - 構造化出力の設定（`outputConfig.textFormat`、`output_config.format`、`response_format`、`strict: true`）、Draft 2020-12 のルール（`additionalProperties: false`、オプション 12 個 / ユニオン 16 個の制限）、そして 90 秒のコンパイルと 24 時間のキャッシュの挙動を知る。
+:::
 
 ## まとめ
 

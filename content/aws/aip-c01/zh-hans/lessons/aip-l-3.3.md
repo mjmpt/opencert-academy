@@ -1,14 +1,57 @@
 ---
 id: aip-l-3.3
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-3.3
 lang: zh-hans
-title: "治理与审计：模型调用日志、CloudTrail、合规、标记与模型卡"
-summary: "如何借助 Amazon Bedrock 模型调用日志、CloudTrail 管理事件和数据事件、AWS Artifact 合规报告、资源标记以及 Amazon SageMaker Model Cards，在 AWS 上为生成式 AI 构建可审计的治理层。"
+title: 治理与审计：模型调用日志、CloudTrail、合规、标记与模型卡
+summary: 如何借助 Amazon Bedrock 模型调用日志、CloudTrail 管理事件和数据事件、AWS Artifact 合规报告、资源标记以及 Amazon SageMaker Model Cards，在 AWS 上为生成式 AI 构建可审计的治理层。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html
+  title: Monitor model invocation using CloudWatch Logs and Amazon S3
+  checked: 2026-12-06
+  expect:
+  - model invocation logging
+  - CloudWatch Logs destinations
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html
+  title: Monitor Amazon Bedrock API calls using CloudTrail
+  checked: 2026-12-06
+  expect:
+  - management events
+  - stream-completion event
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/compliance-validation.html
+  title: Compliance validation for Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - AWS Artifact
+  - regulated workloads
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/tagging.html
+  title: Tagging Amazon Bedrock resources
+  checked: 2026-12-06
+  expect:
+  - cost allocation tags
+  - TagResource request
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html
+  title: Amazon SageMaker Model Cards
+  checked: 2026-12-06
+  expect:
+  - Model Registry
+  - risk rating
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某企业医疗分析部门在上线生成式 AI 门户之前，内部审计团队与 FinOps 团队提出了四项治理要求。第一，合规部门需要留存 `bedrock-runtime` 上每一条提示词、模型输出、调用方身份和令牌数的完整记录，以供审计和 Athena 查询。第二，安全运营团队需要一份 API 级别的审计线索，用于跟踪控制平面变更、知识库和护栏的数据平面调用，并在不重复计算令牌计费事件的前提下，准确统计流式调用次数。第三，外部审计人员要求提供 Amazon Bedrock 的第三方 SOC 和 ISO 合规报告。第四，FinOps 要求为各个智能体和项目设置成本分配标记，而模型风险管理部门则要求为自定义模型提供标准化文档，记录预期用途、风险评级和评估结果。
+:::
 
 ## 核心知识
 
@@ -107,21 +150,25 @@ print(current_tags["tags"])
 
 当 `PutModelInvocationLoggingConfiguration` 将经过 gzip 压缩的日志投递至已加密的 S3 存储桶时，再结合上述配置，审计人员即可获得端到端的可见性：CloudTrail 证明谁调用了 `RetrieveAndGenerate` 和 `ApplyGuardrail`；调用日志按 `identity.arn` 保存每次调用的确切文本和令牌数；标记按部门归集支出；模型卡则记录已批准的风险评级。
 
-## 常见误区
+:::predict 证据：财务部门无法将 Bedrock 支出归属到各部门，审计员也无法将检索响应与调用者关联起来。团队应建立哪些记录？
+要求使用部门成本分配标签，并为账单报告启用这些标签。同时保留相关检索和防护机制 API 调用的 CloudTrail 记录，并控制审计用途的访问权限。标签有助于按组统计成本，而 CloudTrail 可提供调用者和操作证据。
+:::
 
+:::warning 常见误区
 - **双重计算流式调用。** 若同时统计 `AwsApiCall` 与 `AwsServiceEvent` 流式补全事件，会使报告的调用量翻倍；统计调用次数和授权检查时，请始终过滤 `eventType = "AwsApiCall"`。
 - **期望模型调用日志捕获 `bedrock-mantle` 或跨区域存储桶。** 模型调用日志只记录 `bedrock-runtime` 调用，并且要求 CloudWatch 日志组或 S3 存储桶与其位于完全相同的账户和区域。
 - **在模型调用日志存储桶上保留 S3 ACL。** 只有禁用存储桶 ACL 后，授予 `bedrock.amazonaws.com` `s3:PutObject` 的存储桶策略才会生效。
 - **以为 `InvokeAgent` 或 `Retrieve` 默认会出现在 CloudTrail 中。** 与 `InvokeModel` 和 `Converse` 不同，智能体、流、提示词、护栏和知识库的运行时操作属于数据事件，需要显式配置高级事件选择器。
 - **将 CloudTrail 的 `assessments` 数组位置映射到具体护栏。** 当多个护栏同时生效时，CloudTrail 不保证评估顺序，也不包含每个评估对应的护栏 ID。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 了解**模型调用日志**记录的内容（`bedrock-runtime` 上的 `Converse`、`ConverseStream`、`InvokeModel`、`InvokeModelWithResponseStream`）、100 KB 内联 JSON 阈值（更大的 JSON 或二进制数据会转存至 S3），以及自动生成的 `identity.arn` 与调用方提供的 `requestMetadata` 之间的区别。
 - 掌握 **CloudTrail** 事件分类：`InvokeModel` 和 `Converse` 属于管理事件（默认记录），而 `InvokeAgent`、`Retrieve`、`RetrieveAndGenerate`、`InvokeFlow`、`RenderPrompt` 和 `ApplyGuardrail` 属于数据事件，需要高级事件选择器。
 - 了解**流式补全 `AwsServiceEvent`** 模式（`serviceEventDetails.parentRequestId`、`AdditionalEventData` 中的令牌数，以及按 `AwsApiCall` 过滤）。
 - 了解用于第三方审计报告的 **AWS Artifact**，以及 **AWS Services in Scope by Compliance Program**。
 - 掌握 **SageMaker Model Cards** 的架构各部分、`risk_rating` 取值（`Unknown`、`Low`、`Medium`、`High`）、内容编辑后的不可变版本控制，以及与 Model Registry 的集成。
+:::
 
 ## 总结
 

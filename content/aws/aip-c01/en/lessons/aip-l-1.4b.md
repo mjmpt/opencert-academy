@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A real estate portal runs an Amazon Bedrock Knowledge Base over thousands of property listing CSV exports and neighborhood PDF guides stored in Amazon S3. Agents reported that price queries returned sold properties from previous months and could not filter listings by city. Meanwhile, engineering noticed that full ingestion syncs took too long whenever only a few dozen files changed, and custom PDF sections lacked section-level tags for filtering. You need to structure object and document metadata, streamline updates, and inject chunk-level attributes during ingestion.
+:::
 
 ## What you need to know
 
@@ -149,20 +149,74 @@ For the neighborhood PDF guides, the Knowledge Base ingestion configuration rout
 | `fileName.csv.metadata.json` | Multi-row CSV file (`RECORD_BASED_STRUCTURE_METADATA`) | One `contentFields` column; column metadata stored as strings | Large tabular listings without thousands of sidecar files |
 | Custom transformation Lambda | `POST_CHUNKING` batch via intermediate S3 | Custom chunking (`no chunking`) or chunk-level metadata override | Specialized splits or section-level attributes per chunk |
 
-## Common pitfalls
+:::predict A source document file metadata says department is Finance, while the transformation assigns the chunk department as Legal. Which value will a colliding metadata key use?
+The chunk-level value takes precedence, so retrieval sees Legal for that key. Correct the transformation or use distinct attributes, then test the resulting filter behavior before users depend on it.
+:::
 
+Metadata is useful only when its meaning stays consistent from source through retrieval. Agree on field names, types, and permitted values before generating sidecar files or CSV metadata. A filter for a location or document class can narrow retrieval, but an incorrect attribute can exclude valid evidence or include material that should not match. Test filters against known examples and review both included and excluded results. Maintain a clear owner for source changes and the resync process so users know when updated documents become searchable.
+
+For Lambda transformations, keep the input and output contract explicit and make the transformation repeatable. A retry should not create a different set of chunk attributes for the same source version. Log identifiers and outcomes needed to diagnose a failed batch without copying sensitive document text into operational logs. When chunk-level metadata uses a key that is also present at file level, the documented precedence means the chunk value wins. Use distinct keys where the two meanings differ, or deliberately test the override where one meaning should replace the other. After source edits or deletes, verify that synchronization or direct file operations have updated the indexed representation.
+
+```oca-lab
+{
+  "id": "aip14b-branch-01",
+  "type": "branch",
+  "title": "Review the operational decision",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A document changed in S3, but search still returns the prior chunk. What should the owner check?",
+      "choices": [
+        {
+          "label": "Run the required sync or supported direct update, then verify indexed results.",
+          "verdict": "best",
+          "outcome": "The index is checked after source changes.",
+          "explain": "Source edits do not automatically update vectors.",
+          "next": "second"
+        },
+        {
+          "label": "Wait for retrieval to notice the change by itself.",
+          "verdict": "avoid",
+          "outcome": "Search can keep returning stale content.",
+          "explain": "Index updates require the documented ingestion operation."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A chunk attribute conflicts with a file-level key. How should the team prevent an unintended filter result?",
+      "choices": [
+        {
+          "label": "Assume the file-level value always wins.",
+          "verdict": "avoid",
+          "outcome": "The resulting filter can use the wrong value.",
+          "explain": "Collision precedence is defined for chunk metadata."
+        },
+        {
+          "label": "Use an intentional distinct key or test the chunk override behavior.",
+          "verdict": "best",
+          "outcome": "The filter meaning is explicit and verified.",
+          "explain": "Chunk-level metadata takes precedence on collisions."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Listing the same column in both `fieldsToInclude` and `fieldsToExclude`.** Any overlap between inclusion and exclusion lists causes Amazon Bedrock to throw a validation exception and fail ingestion.
 - **Expecting numeric range comparisons on CSV column metadata.** Columns extracted via `RECORD_BASED_STRUCTURE_METADATA` are stored as strings; use sidecar `.metadata.json` files when `NUMBER` or `BOOLEAN` types are required.
 - **Trying to update `x-amz-meta-` headers in place.** User-defined S3 metadata is fixed at upload time and requires copying the object, whereas S3 tags and annotations can be modified after upload.
 - **Assuming file-level metadata overrides Lambda chunk metadata.** When keys collide during a custom transformation, `contentMetadata` at the chunk level overwrites `fileMetadata`.
 - **Forgetting to resync or directly ingest updates.** Modifying source objects in S3 does not update the vector index automatically; run a data source sync or use direct file ingestion/deletion.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know S3 metadata distinctions: immutable `x-amz-meta-` user-defined metadata (2 KB limit), up to 10 object tags, 1 MB annotations, and S3 Metadata Iceberg tables for analytics queries.
 - Know `RECORD_BASED_STRUCTURE_METADATA` rules: RFC4180 UTF-8 CSV with header row, single `contentFields` column, `fieldsToInclude` versus `fieldsToExclude` conflict behavior, and string storage for CSV metadata columns.
 - Know when to use direct file ingestion/deletion versus full data source syncs to keep vector stores current.
 - Know the two `customTransformationConfiguration` (`POST_CHUNKING`) Lambda patterns: custom chunking with `no chunking` versus chunk-level `contentMetadata` enrichment with native chunking.
+:::
 
 ## Summary
 

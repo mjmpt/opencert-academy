@@ -1,14 +1,51 @@
 ---
 id: aip-l-3.4
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-3.4
 lang: ko
-title: "실무의 책임 있는 AI: 공정성 점검, 휴먼 리뷰, 남용 탐지"
-summary: "SageMaker Clarify로 편향 및 설명 가능성 분석을 구현하고, Amazon A2I로 휴먼 리뷰 루프를 구성하며, Amazon Bedrock에서 자동 검토와 휴먼 리뷰를 활용하여 남용을 탐지하는 방법을 설명합니다."
+title: '실무의 책임 있는 AI: 공정성 점검, 휴먼 리뷰, 남용 탐지'
+summary: SageMaker Clarify로 편향 및 설명 가능성 분석을 구현하고, Amazon A2I로 휴먼 리뷰 루프를 구성하며, Amazon Bedrock에서 자동 검토와 휴먼 리뷰를 활용하여 남용을 탐지하는 방법을 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-configure-processing-jobs.html
+  title: Fairness, model explainability and bias detection with SageMaker Clarify
+  checked: 2026-12-06
+  expect:
+  - Pre-training bias metrics
+  - shadow endpoint
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-use-augmented-ai-a2i-human-review-loops.html
+  title: Using Amazon Augmented AI for Human Review
+  checked: 2026-12-06
+  expect:
+  - low-confidence predictions
+  - built-in human review workflows
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.html
+  title: Amazon Bedrock abuse detection
+  checked: 2026-12-06
+  expect:
+  - abuse detection mechanisms
+  - automated offline abuse detection
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/automated-review-human-review.html
+  title: Automated review and human review in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - mode to aws_review
+  - Enterprise Frontier Safeguards
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 규제를 받는 대출 기관이 AWS에서 두 가지 AI 시스템을 운영합니다. 하나는 Amazon SageMaker AI에서 학습되고 호스팅되는 사용자 지정 신용 위험 분류기이고, 다른 하나는 Amazon Bedrock 위에 만든 내부 심사 어시스턴트입니다. 연례 컴플라이언스 감사를 앞두고 위험 위원회는 세 가지 문제를 제기합니다. 첫째, 팀에는 대출 분류기에 대한 학습 전과 학습 후의 공정성 지표, 특성 기여도, 운영 중 드리프트 기준선이 문서로 정리되어 있지 않습니다. 둘째, 필기가 알아보기 어려운 스캔된 주택담보대출 신청서가 추출 신뢰도가 낮아도 여전히 자동 결정으로 바로 넘어갑니다. 셋째, 법률 자문은 Amazon Bedrock이 남용 탐지를 위해 프롬프트와 출력을 언제 보관하는지, AWS 검토자가 플래그된 대화 기록을 언제 검사할 수 있는지, 그리고 고객 관리 검토 프로그램이나 서비스 제어 정책(SCP)이 이 동작을 어떻게 바꾸는지 알고 싶어 합니다. 자동 편향 점검, 휴먼 리뷰 루프, Bedrock 안전 검토 통제를 포함하는 책임 있는 AI 아키텍처를 설계해야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -114,20 +151,24 @@ def submit_underwriting_prompt(prompt_text, application_id):
 | Bedrock EFS 또는 EDC | Anthropic 모델 플래그에 대한 고객 소유 검토 | 고객의 보안 또는 컴플라이언스 팀 | 고객이 자체 S3 버킷에서 사례를 검사하고 검토 기간이 끝나기 전에 응답해야 함 |
 | Bedrock PSP | OpenAI 모델을 위한 자동 안전 검토 | 자동 검토만 수행(휴먼 검토자 없음) | 고객 S3 버킷에 데이터를 보관하며, AWS나 OpenAI의 휴먼 검사는 없음 |
 
-## 흔한 실수
+:::predict 증거: 추출 신뢰도가 낮은 모기지 스캔이 현재 자동 의사 결정으로 넘어가며, 감사에서는 classifier의 공정성 증거도 요구합니다. 두 지적 사항을 해결하는 작업 흐름 변경은 무엇입니까?
+대출 결정 전에 추출 신뢰도가 낮은 결과를 사람의 검토 작업 흐름으로 보냅니다. 적절한 training 단계에 Clarify 분석을 추가하고 bias 지표와 feature attribution 보고서를 S3에 보존합니다. 사람의 검토는 개별 불확실 사례를 처리하고, 분석 보고서는 모델 수준의 증거를 제공합니다.
+:::
 
+:::warning 흔한 실수
 - **제로 데이터 보관이 CSAM 검사를 끈다고 가정하는 것.** CSAM 탐지는 ZDR, EFS, EDC, SCP 설정과 관계없이 모든 계정과 요청에 적용되며, 플래그된 페이로드는 여전히 HTTP 400 `ValidationException`으로 차단될 수 있고, CSAM 여부를 판단하기 위해서만 검토됩니다.
 - **서드파티 제공자가 보관된 Bedrock 대화 기록을 읽는다고 생각하는 것.** `aws_review` 보관이나 AWS 휴먼 리뷰가 활성화되어 있어도, AWS는 보관된 입력과 출력을 내부적으로 저장하고 처리하며, 모델 제공자와는 사례 메타데이터(사례 ID, 상태, 계정 ID, 결과)만 공유합니다.
 - **EFS 또는 EDC 사례에 응답하지 않아 만료되도록 두는 것.** 자체 검토 프로그램에서는 검토 기간이 끝나기 전에 열린 사례에 응답하지 않으면, 검토가 필요한 모델에 대한 접근이 정지될 수 있습니다.
 - **모델 참조 없이 Clarify 학습 후 작업을 실행하는 것.** 학습 전 편향 작업에는 S3 데이터 세트와 JSON 구성만 필요하지만, 학습 후 편향, Shapley 값, PDP에는 Clarify가 섀도 엔드포인트를 시작하고 정리할 수 있도록 엔드포인트 이름이나 모델 이름이 필요합니다.
 - **AWS 계정 이메일 알림을 무시하는 것.** Bedrock은 남용 및 컴플라이언스 문의를 AWS 계정의 이메일 주소로 보냅니다. 모니터링되지 않는 사서함을 두면 서비스가 정지될 수 있습니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - SageMaker Clarify의 학습 전 편향 지표(데이터만 사용), 학습 후 편향 지표(모델 예측과 함께 데이터 및 레이블 사용), Shapley 값, PDP, 임시 섀도 엔드포인트의 차이를 알아야 합니다.
 - Amazon A2I가 Textract, Rekognition, Comprehend, Transcribe, Translate, SageMaker 엔드포인트에서 신뢰도가 낮은 예측이나 무작위 샘플을 검토하는 관리형 휴먼 개입 패턴임을 알아야 합니다.
 - Bedrock `aws_review` 모드를 이해해야 합니다. 자동 검토는 보관된 트래픽에서 요청 간 패턴을 스캔하고, 미국과 전역 CRIS 트래픽은 미국에서, EU 트래픽은 EU에서 검토되며, `aws_review`를 거부하는 SCP는 이를 요구하는 모델을 비활성화하여 휴먼 리뷰를 차단합니다.
 - 등록되지 않은 계정의 기본값인 AWS 휴먼 리뷰와, 고객이 관리하는 검토(Anthropic EFS는 KMS로 고객 S3에 직접 쓰고, EDC는 S3 버킷을 추가하면 열린 사례를 복사)와, OpenAI PSP(자동 검토만)를 구분해야 합니다.
+:::
 
 ## 요약
 

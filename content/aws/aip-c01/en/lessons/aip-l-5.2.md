@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A production support assistant running on Amazon Bedrock begins failing during morning peak traffic. Pods on Amazon EKS that egress through a NAT Gateway report HTTP 429, 503, and 529 errors alongside 70-second cold-start delays on the first request after an idle spell. During the same week, a developer updates an agent's instructions and action group in the working draft, yet test invocations still behave like the previous configuration. Meanwhile, an overnight model customization job fails validation before training starts. You must separate account quota limits from transient capacity errors, fix the idle connection drops, trace the agent orchestration steps, and isolate the fine-tuning error.
+:::
 
 ## What you need to know
 
@@ -130,20 +130,24 @@ Verifying `preparedAt` before calling `invoke_agent` guarantees that `TSTALIASID
 | HTTP 529 `overloaded_error` | Temporary model serving capacity shortage | Inspect `Retry-After` response header | Backoff with jitter, stagger client retries, Cross-Region inference |
 | 70+ second stall or reset | 350-second idle TCP drop on NAT, VPC endpoint, or NLB | Check idle connection pool behavior in VPC | Set `tcp_keepalive=True` and `net.ipv4.tcp_keepalive_time=45` together |
 
-## Common pitfalls
+:::predict A client receives HTTP 429 responses from an embedding model while its token usage is low. Which quota should the operator inspect?
+Inspect the requests per minute quota for the embedding model. Low token use does not rule out request rate throttling because embedding models are governed by RPM in this lesson's troubleshooting case.
+:::
 
+:::warning Common pitfalls
 - **Requesting TPM increases for embedding models.** Embedding models are throttled by requests per minute (RPM) rather than tokens per minute (TPM), so request capacity on the RPM quota.
 - **Enabling SDK keep-alive without tuning the Linux kernel.** Because Linux defaults to `net.ipv4.tcp_keepalive_time=7200`, `tcp_keepalive=True` alone never fires before the 350-second NAT or VPC endpoint timeout.
 - **Testing an agent draft without calling `PrepareAgent`.** Edits to the working draft do not take effect until you prepare the agent and verify `preparedAt`.
 - **Trying to test `InvokeAgent` from the AWS CLI.** The AWS CLI does not support `InvokeAgent`; use the console Test window or an AWS SDK.
 - **Leaving blank lines or KMS gaps in fine-tuning datasets.** Empty lines break JSONL parsing, and customer-managed KMS buckets require `kms:Decrypt` alongside `s3:GetObject`, `s3:ListBucket`, and `s3:PutObject`.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know the exact distinction between HTTP 429 `ThrottlingException` (account quota) and HTTP 503 `ServiceUnavailable` or HTTP 529 `overloaded_error` (transient service or model capacity), plus how `bedrock-runtime` and `bedrock-mantle` track quotas separately.
 - Remember that embedding models use RPM quotas instead of TPM quotas, and that quota increases are not automatic.
 - Know both halves of the VPC idle connection timeout fix (`tcp_keepalive=True` plus OS `net.ipv4.tcp_keepalive_time` below 350 seconds).
 - Know the agent testing lifecycle (`DRAFT`, `PrepareAgent`, `GetAgent` `preparedAt`, `TSTALIASID`, `enableTrace=True`, toggling action groups or knowledge bases) and the S3, KMS, JSONL, and token-limit checks for fine-tuning failures.
+:::
 
 ## Summary
 

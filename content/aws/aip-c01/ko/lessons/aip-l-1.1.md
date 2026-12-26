@@ -1,14 +1,45 @@
 ---
 id: aip-l-1.1
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-1.1
 lang: ko
-title: "Amazon Bedrock으로 AWS에서 생성형 AI 아키텍처 설계하기"
-summary: "Amazon Bedrock 파운데이션 모델, 통합 패턴, 배포 옵션 및 Well-Architected 원칙을 사용하여 비즈니스 요구 사항을 AWS 생성형 AI 아키텍처로 변환하는 방법을 설명합니다."
+title: Amazon Bedrock으로 AWS에서 생성형 AI 아키텍처 설계하기
+summary: Amazon Bedrock 파운데이션 모델, 통합 패턴, 배포 옵션 및 Well-Architected 원칙을 사용하여 비즈니스 요구 사항을 AWS 생성형 AI 아키텍처로 변환하는 방법을 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+  title: Overview
+  checked: 2026-12-06
+  expect:
+  - Amazon Bedrock is a fully managed service
+  - bedrock-runtime endpoint
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html
+  title: Key terminology
+  checked: 2026-12-06
+  expect:
+  - Retrieval augmented generation
+  - Provisioned Throughput
+- url: https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/generative-ai-lens.html
+  title: 'Generative AI Lens: AWS Well-Architected Framework'
+  checked: 2026-12-06
+  expect:
+  - Operational excellence
+  - shared responsibilities
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 자산 관리 회사는 고객 포트폴리오를 요약하고, 컴플라이언스 매뉴얼의 정책 질문에 답하며, 포트폴리오 재조정 워크플로를 시작하는 내부 어시스턴트를 원합니다. 아키텍처 팀은 처음에 오픈 웨이트 모델을 가상 머신에 호스팅하고 사용자 지정 추론 서버를 직접 작성하는 방안을 제안했습니다. 설계 검토 중에는 이 비즈니스 요구 사항을 관리형 AWS 아키텍처에 매핑하고, 파운데이션 모델을 직접 호출하는 것으로 충분한 경우와 검색이나 오케스트레이션이 필요한 경우를 구분하며, 설계를 AWS Well-Architected 가이드라인에 맞추어야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -92,20 +123,28 @@ print(response["output"]["message"]["content"][0]["text"])
 
 `invoke_model` 대신 `converse`를 사용하면 나중에 제공업체를 바꾸더라도 메시지 구조가 일관되게 유지되며, 다단계 작업이 필요할 때 `content` 블록에 RAG 컨텍스트를 추가하거나 에이전트로 전환할 여지도 남겨 둡니다.
 
-## 흔한 실수
+:::predict 포트폴리오 요약에는 제공된 계정 데이터를 사용할 수 있지만, 정책 답변에는 최신 매뉴얼이 필요합니다. 어떤 경로에서 retrieval을 사용하고 어떤 경로에서 직접 추론해야 합니까?
+요청에 포함된 계정 데이터 요약에는 직접 추론을 사용하십시오. 정책 질문에는 RAG를 사용해 검색된 매뉴얼 구절을 답변의 근거로 삼으십시오. 포트폴리오 재조정은 승인된 워크플로 뒤에 두십시오. 문장을 생성하는 것만으로 보유 자산 변경 승인이 성립하지 않습니다.
+:::
 
+포트폴리오 어시스턴트에는 서로 다른 세 가지 작업이 있습니다. 정책 답변에는 최신 compliance 문구가 필요하고, 포트폴리오 요약에는 제공된 계정 데이터가 필요하며, 재조정은 고객 보유 자산에 영향을 줍니다. 직접 모델 요청은 프롬프트에 포함된 데이터를 요약할 수 있지만, 누락된 매뉴얼을 제공하거나 포트폴리오 변경 시점을 안전하게 결정하지는 못합니다. 정책 경로에 Knowledge Base retrieval 단계를 두고, 재조정 워크플로는 검증과 감사 가능한 승인 경계를 갖춘 명시적 애플리케이션 작업 뒤에 두십시오. 요청에 실제로 여러 단계 조율이 필요한 경우에만 에이전트를 사용하십시오.
+
+아키텍처 검토 중 작업별 입력, 기준 정보, 출력, 결과를 기록하십시오. 그런 다음 승인된 대표 사례로 응답 품질과 지연 시간을 측정하십시오. 검색된 구절이 없거나 오래되었다면, 확신에 찬 정책 주장으로 포장하지 말고 그 한계를 드러내야 합니다. 모델 평가에서 더 단순한 방식이 목표를 충족하면 오케스트레이션을 추가하지 마십시오. 측정된 트래픽이 용량 약정을 정당화할 때만 모델을 예약하십시오. 이렇게 하면 선택한 Bedrock 방식이 업무 요구, 운영 책임, 신뢰성, 비용과 맞물립니다.
+
+:::warning 흔한 실수
 - **단일 턴 작업에 에이전트를 사용하는 것.** 직접적인 `converse` 호출이나 RAG 질의로 문제를 해결할 수 있는데 순환적 오케스트레이션을 쓰면 지연 시간과 토큰 비용이 늘어납니다.
 - **RAG를 시도하기 전에 사용자 지정 모델을 학습하는 것.** 미세 조정은 빠르게 변하는 사실이 아니라 작업 동작을 위해 모델 파라미터를 조정합니다. 정책이나 카탈로그가 자주 바뀐다면 RAG를 사용하십시오.
 - **에이전트의 과도한 권한 부여를 무시하는 것.** 에이전트에 엔터프라이즈 API에 대한 무제한 쓰기 액세스를 주면 보안 기둥을 위반합니다. 작업 범위를 제한하고 입력을 검증하십시오.
 - **불필요하게 기반 모델을 직접 호스팅하는 것.** 범용 FM 추론을 위해 사용자 지정 GPU 서버를 운영하면 Amazon Bedrock에 비해 운영 우수성과 지속 가능성 부담이 커집니다.
 - **초기 프로토타이핑 중에 Provisioned Throughput을 구매하는 것.** 모델 평가와 트래픽 규모 산정으로 선택한 모델과 토큰 속도가 확정된 후에만 Provisioned Throughput을 구매하십시오.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 기반 모델, RAG(질의, 프롬프트 보강, 생성), 오케스트레이션, 에이전트, 모델 사용자 지정(레이블 데이터와 하이퍼파라미터를 사용한 미세 조정)을 구별할 수 있어야 합니다.
 - `bedrock-runtime`이 새 애플리케이션에 권장되며 `Converse`, `InvokeModel`, Anthropic `Messages`, OpenAI `Responses` 및 `Chat Completions` API를 지원한다는 것을 알아야 합니다.
 - 생성형 AI 렌즈의 기둥을 설계 목표에 매핑할 수 있어야 합니다. 보안(과도한 권한 부여, 유해한 출력, 프롬프트 보안), 안정성(우아한 장애 처리, 아티팩트 버전 관리, 분산 추론), 지속 가능성(서버리스 아키텍처, 모델 효율성)이 여기에 해당합니다.
 - 책임 있는 AI 통제를 범위 설정할 때 모델 생산자, 제공업체, 소비자 간의 공동 책임 모델을 인식해야 합니다.
+:::
 
 ## 요약
 

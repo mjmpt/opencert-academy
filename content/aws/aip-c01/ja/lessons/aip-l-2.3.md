@@ -1,14 +1,51 @@
 ---
 id: aip-l-2.3
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-2.3
 lang: ja
-title: "API Gateway、EventBridge、VPC エンドポイントによるエンタープライズ統合"
-summary: "Amazon API Gateway、Amazon EventBridge のジョブ状態イベント、AWS PrivateLink のインターフェース VPC エンドポイントを使って、プライベートでイベント駆動のエンタープライズ向け生成 AI アーキテクチャを設計する方法を解説します。"
+title: API Gateway、EventBridge、VPC エンドポイントによるエンタープライズ統合
+summary: Amazon API Gateway、Amazon EventBridge のジョブ状態イベント、AWS PrivateLink のインターフェース VPC エンドポイントを使って、プライベートでイベント駆動のエンタープライズ向け生成 AI アーキテクチャを設計する方法を解説します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html
+  title: What is Amazon API Gateway?
+  checked: 2026-12-06
+  expect:
+  - stateless client-server communication
+  - Amazon Cognito user pools
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-eventbridge.html
+  title: Monitor Amazon Bedrock job state changes using Amazon EventBridge
+  checked: 2026-12-06
+  expect:
+  - GetModelCustomizationJob
+  - GetModelInvocationJob
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/usingVPC.html
+  title: Protect your data using Amazon VPC and AWS PrivateLink
+  checked: 2026-12-06
+  expect:
+  - VPC Flow Logs
+  - default DNS settings
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html
+  title: Use interface VPC endpoints (AWS PrivateLink) to create a private connection between your VPC and Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - Enable Private DNS Name
+  - bedrock-agent-runtime
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある企業の医療グループは、院内の臨床医向けポータルと夜間のドキュメント処理パイプラインに、生成 AI の機能を組み込んでいます。セキュリティアーキテクトは、推論とナレッジベースへの呼び出しが公開インターネットを完全に経由しないことを求めています。Web クライアントは既存の Amazon Cognito ユーザープールで認証され、AWS WAF による検査を受けます。そして、バックオフィスのバッチワークフローは、Bedrock のジョブが完了したときに、後続の通知を自動的に発行しなければなりません。あなたは、Amazon API Gateway、Amazon EventBridge、AWS PrivateLink のインターフェース VPC エンドポイントを使って、統合レイヤーを設計する必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -114,20 +151,69 @@ print(response["output"]["message"]["content"][0]["text"])
 | Amazon EventBridge | ほぼリアルタイムのジョブ状態イベントのルーティング | IAM のリソースルール。AWS のイベントは無料 | ポーリングループとレート制限のスパイクを排除する |
 | PrivateLink VPC エンドポイント | VPC から Bedrock へのプライベートなネットワーク経路 | エンドポイントの IAM ポリシー、VPC フローログ、任意の FIPS | インターネットや NAT ゲートウェイが不要。データ送信料金を削減する |
 
-## よくある落とし穴
+:::predict サービスチームはチケットアシスタント用の公開 HTTPS エントリーポイントを必要としています。一方、モデル呼び出しはプライベートな AWS 接続に限定する必要があります。この二つの境界はどのコンポーネントで処理すべきですか？
+アプリケーションの入口に API Gateway を置き、モデル API のプライベートな通信には PrivateLink 経由の Bedrock interface VPC エンドポイントを使います。意図したアクセスに合わせてエンドポイント DNS とポリシーを設定し、リクエスト経路の外で継続すべき処理に限ってイベント駆動型ワークフローを使います。これにより、クライアントの入口とサービスへのプライベートアクセスを明確に分けられます。
+:::
+```oca-lab
+{
+  "id": "aip23-private-integration-v1",
+  "type": "branch",
+  "title": "プライベートなモデルリクエストを経路制御する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "ブラウザー上のチケットアシスタントは、バックエンドサービスに届く前に HTTPS のアプリケーション入口を必要としています。この入口を担当すべきコンポーネントはどれですか？",
+      "choices": [
+        {
+          "label": "アプリケーションの入口に API Gateway を配置する。",
+          "verdict": "best",
+          "outcome": "クライアントのリクエストに、管理された HTTPS の入口を設けられます。",
+          "explain": "API Gateway がアプリケーション向け API の境界を担います。",
+          "next": "second"
+        },
+        {
+          "label": "モデルエンドポイントをブラウザーアプリケーションの API として直接公開する。",
+          "verdict": "avoid",
+          "outcome": "設計が想定されたアプリケーションの入口を経由しません。",
+          "explain": "このレッスンでは、アプリケーションの入口の役割を API Gateway に割り当てています。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "バックエンドのモデル呼び出しでは VPC からプライベート接続を使う必要があります。チームはどのネットワーク経路を設定すべきですか？",
+      "choices": [
+        {
+          "label": "バックエンドの認証だけに頼り、公開インターネット経由で呼び出す。",
+          "verdict": "avoid",
+          "outcome": "モデルの通信が、要求されたプライベート経路を使いません。",
+          "explain": "アプリケーション認証だけではプライベートなネットワーク接続は作られません。"
+        },
+        {
+          "label": "AWS PrivateLink 経由で Bedrock interface VPC エンドポイントを使い、その DNS とポリシーを設定する。",
+          "verdict": "best",
+          "outcome": "バックエンドからのモデル通信がプライベートエンドポイントの経路を通ります。",
+          "explain": "interface エンドポイントがサービスへのプライベートアクセスを提供し、DNS とエンドポイントポリシーで利用方法を制御します。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning よくある落とし穴
 - **ワークロードが Agents やナレッジベースも呼び出す場合に、`bedrock-runtime` だけを作成すること。** Agents とナレッジベースのランタイム呼び出しには `com.amazonaws.{region}.bedrock-agent-runtime` が必要です（ビルド時の呼び出しには `bedrock-agent` が必要です）。また、`bedrock-mantle` には独自の `bedrock-mantle` インターフェースエンドポイントが必要です。
 - **`endpoint_url` を更新せずにプライベート DNS を無効のままにすること。** **Enable Private DNS Name** を有効にしないと、標準の SDK 呼び出しは依然として公開のリージョンエンドポイントを解決しようとし、分離されたサブネットで失敗します。
 - **`bedrock-mantle` の VPC エンドポイントポリシーで間違った IAM アクションを使うこと。** Mantle エンドポイントでは `bedrock:InvokeModel` ではなく `bedrock-mantle:CreateInference` が必要です。
 - **VPC のデフォルトのルートテーブルの DNS 設定を上書きすること。** デフォルトの DNS 設定を変更すると、Bedrock の VPC ジョブ実行中に標準の Amazon S3 の URL が解決されなくなります。
 - **`GetModelInvocationJob` や `GetModelCustomizationJob` を密なループでポーリングすること。** EventBridge が状態変化を自動的に配信するのに、ポーリングを行うとスロットリングのリスクがあり、Lambda の実行時間を無駄にします。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - API Gateway のフロントドアの機能を理解する（REST/HTTP はステートレス、WebSocket はステートフル、Cognito、IAM、Lambda オーソライザー、WAF、X-Ray、CloudTrail、カナリアデプロイ、Lambda プロキシ統合）。
 - EventBridge が、Bedrock のモデルカスタマイズジョブとバッチ推論ジョブについて、ほぼリアルタイムでベストエフォートの状態変化を受け取ること（AWS のイベントは無料）を理解する。
 - Bedrock の 5 つの PrivateLink エンドポイントのサービス接尾辞（`bedrock`、`bedrock-runtime`、`bedrock-mantle`、`bedrock-agent`、`bedrock-agent-runtime`）、FIPS 版、`Enable Private DNS Name` と `endpoint_url` の違い、VPC フローログ、カスタムのエンドポイントポリシーを理解する。
 - PrivateLink のインターフェースエンドポイント経由で Bedrock のトラフィックを流すと、NAT ゲートウェイとインターネットゲートウェイの送信料金がかからなくなることを理解する。
+:::
 
 ## まとめ
 

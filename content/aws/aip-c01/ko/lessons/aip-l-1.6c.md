@@ -1,14 +1,51 @@
 ---
 id: aip-l-1.6c
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-1.6
 lang: ko
-title: "프롬프트 체인, Amazon Bedrock Flows, 세션 및 Step Functions"
-summary: "Amazon Bedrock Flows와 AWS Step Functions로 다단계 생성형 AI 워크플로를 오케스트레이션하고, Bedrock 세션 관리 API로 대화 체크포인트를 저장하는 방법을 설명합니다."
+title: 프롬프트 체인, Amazon Bedrock Flows, 세션 및 Step Functions
+summary: Amazon Bedrock Flows와 AWS Step Functions로 다단계 생성형 AI 워크플로를 오케스트레이션하고, Bedrock 세션 관리 API로 대화 체크포인트를 저장하는 방법을 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/flows.html
+  title: Build an end-to-end generative AI workflow with Amazon Bedrock Flows
+  checked: 2026-12-06
+  expect:
+  - working draft of the flow
+  - routing configuration of the alias
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/flows-how-it-works.html
+  title: How Amazon Bedrock Flows works
+  checked: 2026-12-06
+  expect:
+  - connecting nodes
+  - Node types for your flow
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/sessions.html
+  title: Store and retrieve conversation history and context with session management APIs
+  checked: 2026-12-06
+  expect:
+  - PutInvocationStep API operations
+  - BedrockSessionSaver class
+- url: https://docs.aws.amazon.com/step-functions/latest/dg/connect-bedrock.html
+  title: Invoke and customize Amazon Bedrock models with Step Functions
+  checked: 2026-12-06
+  expect:
+  - Amazon Bedrock optimized integration
+  - Task state definition
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 여행 기술 회사는 단일 턴 프롬프트를 넘어 두 가지 복잡한 워크플로로 나아가고 있습니다. 첫 번째 워크플로는 프롬프트 생성, 승인된 여행 일정에 대한 Knowledge Base 조회, 확인 이메일을 보내는 AWS Lambda 함수를 연결하며, 클라이언트 코드를 변경하지 않고도 안전한 버전 롤아웃과 롤백이 필요합니다. 두 번째 워크플로는 LangGraph로 만든 다중 턴 여행 일정 빌더를 구동합니다. 이 빌더는 대화 중간에 일시 중지하고, 연결이 끊겨도 살아남으며, 모든 단계에서 텍스트와 이미지 입력을 체크포인트로 저장하고, 여행자에게 선호 사항을 다시 묻지 않고도 재개할 수 있어야 합니다. 동시에, 이미 AWS Step Functions로 구축된 운영 배치 파이프라인은 256KiB를 넘는 대용량 JSON 페이로드로 Amazon Bedrock을 호출해야 합니다. 아키텍처의 각 부분에 대해 Amazon Bedrock Flows, AWS Step Functions, Amazon Bedrock 세션 관리 API 중에서 선택해야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -92,20 +129,70 @@ LangGraph 애플리케이션에서는 `langgraph_checkpoint_aws.saver`의 **`Bed
 
 한편 LangGraph로 만든 대화형 일정 워크플로는 `BedrockSessionSaver`(`CreateSession`, `CreateInvocation`, `PutInvocationStep`으로 뒷받침됨)를 사용하여 목적지를 업데이트할 때마다 텍스트와 이미지 체크포인트를 저장합니다. 이메일 확인 파이프라인은 별칭 뒤에서 프롬프트 노드, Knowledge Base 노드, Lambda 함수 노드를 연결하는 Amazon Bedrock Flow로 실행되므로, 버전을 업그레이드할 때는 별칭의 라우팅 구성만 조정하면 됩니다.
 
-## 흔한 실수
+:::predict Step Functions 요청 본문이 256 KiB보다 크고, LangGraph 대화는 중단된 이미지 체크포인트 이후 재개되어야 합니다. 어떤 저장 및 오케스트레이션 방식을 선택해야 합니까?
+크기가 큰 모델 요청과 응답에는 최적화된 Bedrock 통합의 `Input` 및 `Output` `S3Uri` 필드를 사용합니다. LangGraph 체크포인트에는 프레임워크의 `BedrockSessionSaver`와 Bedrock Session Management API를 사용합니다. 첫 요구사항은 Step Functions 작업을 통한 페이로드 전송에 관한 것으로, 인라인 `Body` 제한은 256 KiB입니다. 둘째 요구사항은 단일 추론 페이로드가 아니라 이미지 체크포인트를 포함한 영구 대화 상태에 관한 것입니다. 두 책임을 구분합니다. 세션을 영구 기록으로 간주하기 전에 보존 기간과 quota를 확인하고, customer managed encryption을 설정한 경우 생성 역할에 선택한 KMS key 권한을 부여합니다. Flow alias로 워크플로 버전을 관리할 수 있지만 세션 체크포인트 저장을 대신하지는 않습니다.
+:::
 
+```oca-lab
+{
+  "id": "aip16c-branch-01",
+  "type": "branch",
+  "title": "대용량 워크플로 요청 전달",
+  "start": "payload",
+  "nodes": {
+    "payload": {
+      "prompt": "Step Functions Bedrock 작업이 300 KiB 프롬프트를 받고 큰 응답도 기록해야 합니다. 작업은 데이터를 어떻게 전달해야 합니까?",
+      "choices": [
+        {
+          "label": "요청과 응답을 S3에 저장하고 Input 및 Output S3Uri 필드를 사용합니다.",
+          "verdict": "best",
+          "outcome": "작업이 문서화된 대용량 페이로드 경로를 사용합니다.",
+          "explain": "인라인 Body 제한은 256 KiB입니다.",
+          "next": "state"
+        },
+        {
+          "label": "전체 요청을 인라인 Body 필드에 유지합니다.",
+          "verdict": "avoid",
+          "outcome": "작업이 인라인 페이로드 제한을 초과합니다.",
+          "explain": "요청 크기가 256 KiB보다 큽니다."
+        }
+      ]
+    },
+    "state": {
+      "prompt": "이후 LangGraph 대화가 이미지 검토 중 중단되어 나중에 재개해야 합니다. 애플리케이션은 대화 체크포인트에 무엇을 사용해야 합니까?",
+      "choices": [
+        {
+          "label": "Flow 버전을 하나 더 게시하고 대화 상태가 보존되기를 기대합니다.",
+          "verdict": "avoid",
+          "outcome": "워크플로 버전은 필요한 체크포인트를 제공하지 않습니다.",
+          "explain": "Flow 버전 관리와 세션 보존은 서로 다른 역할을 합니다."
+        },
+        {
+          "label": "Session Management API와 함께 BedrockSessionSaver를 사용합니다.",
+          "verdict": "best",
+          "outcome": "프레임워크가 체크포인트 상태를 저장하고 재개할 수 있습니다.",
+          "explain": "세션 단계에는 텍스트와 이미지가 포함될 수 있습니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 실수
 - **Step Functions `Body`에 256KiB를 넘는 페이로드를 전달하는 것.** 최적화된 `InvokeModel`의 `Body` 파라미터는 페이로드를 256KiB로 제한합니다. 더 큰 입력에는 `Input`의 `S3Uri` 필드를, 응답을 S3로 넘기려면 `Output`의 `S3Uri` 필드를 사용하십시오.
 - **AWS Management Console에서 Bedrock 세션을 관리하려고 하는 것.** 세션 관리 API는 Amazon Bedrock API와 AWS SDK를 통해서만 접근할 수 있으며, 콘솔에서는 접근할 수 없습니다.
 - **`EndSession` 이후에 `PutInvocationStep`을 호출하는 것.** 세션을 종료하면 읽기 전용 검사와 디버깅을 위해 고정됩니다. 종료된 뒤에는 호출이나 단계를 더 추가할 수 없습니다.
 - **Amazon Bedrock Agents에 사용자 지정 세션 관리 호출을 만드는 것.** Bedrock Agents는 `InvokeAgent`의 `sessionId`를 통해 대화 문맥을 자동으로 저장합니다. 독립형 세션 관리 API는 LangGraph나 LlamaIndex 같은 오픈 소스 프레임워크를 위한 것입니다.
 - **암호화된 세션에 대한 KMS 권한을 간과하는 것.** 호출자의 IAM 자격 증명이 해당 키를 사용할 권한이 없으면, `CreateSession` 동안 고객 관리형 AWS KMS 키를 지정하는 작업은 실패합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - **Amazon Bedrock Flows**(프롬프트, Knowledge Base, FM, Lambda를 표현식으로 연결하고, 작업 초안, 변경 불가능한 버전, `InvokeFlow` 별칭 라우팅을 사용하는 경우)와 **AWS Step Functions** 최적화 통합(`Body`가 256KiB 이하인 `InvokeModel` 또는 `S3Uri` `Input`/`Output`, 그리고 `CreateModelCustomizationJob.sync`를 사용하는 경우)을 언제 써야 하는지 구별해야 합니다.
 - 세션 관리 API 워크플로(`CreateSession`, `CreateInvocation`, `PutInvocationStep`, `GetSession`/`ListInvocations`/`GetInvocationStep`, `EndSession`, `DeleteSession`)와 LangGraph용 `BedrockSessionSaver`를 알아야 합니다.
 - 세션 할당량과 동작을 외워야 합니다. 세션당 1,000단계, 최대 단계 크기 50MB, 1시간 유휴 시간 제한, 30일 자동 보관, AWS 관리형 또는 고객 관리형 KMS 암호화가 여기에 해당합니다.
 - Step Functions는 `Body` 안의 모델별 페이로드를 검증하지 않으며, 최소 권한 IAM 정책은 와일드카드가 아니라 정확한 파운데이션 또는 Provisioned 모델 ARN을 지정해야 한다는 것을 기억해야 합니다.
+:::
 
 ## 요약
 

@@ -1,14 +1,51 @@
 ---
 id: aip-l-2.4b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-2.4
 lang: ko
-title: "Bedrock 오류, 할당량, SDK 재시도 동작, API 키 처리"
-summary: "Bedrock API 오류 코드를 진단하고, TPM 및 RPM 할당량을 계획하며, 표준 및 적응형 SDK 재시도 모드를 구성하고, Bedrock API 키를 관리하는 방법을 설명합니다."
+title: Bedrock 오류, 할당량, SDK 재시도 동작, API 키 처리
+summary: Bedrock API 오류 코드를 진단하고, TPM 및 RPM 할당량을 계획하며, 표준 및 적응형 SDK 재시도 모드를 구성하고, Bedrock API 키를 관리하는 방법을 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/troubleshooting-api-error-codes.html
+  title: Troubleshooting Amazon Bedrock API Error Codes
+  checked: 2026-12-06
+  expect:
+  - 429 ThrottlingException
+  - idle connection timeout
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/quotas.html
+  title: Quotas for Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - requests per minute
+  - tokens per minute
+- url: https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html
+  title: Retry behavior
+  checked: 2026-12-06
+  expect:
+  - exponential backoff with full jitter
+  - client-side rate limiter
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys.html
+  title: API keys
+  checked: 2026-12-06
+  expect:
+  - Amazon Bedrock API keys
+  - bearer token instead of AWS
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 NAT 게이트웨이 뒤의 Amazon ECS에서 실행되는 엔터프라이즈 문서 요약 워커가 오전 피크 트래픽 중에 실패하기 시작합니다. CloudWatch 로그에는 HTTP 429 `ThrottlingException`이 급증하는 모습, 간헐적인 HTTP 503 `ServiceUnavailable` 오류, 트래픽이 적은 시간 뒤에 70초 가까이 지연된 다음 연결이 재설정되는 원인 불명의 현상이 보입니다. 한편 별도의 샌드박스 계정에서 일하는 개발자가 장기 Bedrock API 키를 테스트 컨테이너에 하드코딩하여 보안 검토 경고가 올라왔습니다. 여러분은 각 실패 모드를 진단하고, 할당량 소진과 서비스 용량 한도를 구분하고, 멀티테넌트 워크로드와 단일 리소스 워크로드에 맞게 AWS SDK 재시도 동작을 조정하고, VPC 연결 끊김을 고치고, 장기 API 키를 운영 환경에 안전한 패턴으로 바꿔야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -126,21 +163,25 @@ except ClientError as err:
 | 오류 유형별 백오프 | 예(일시적 50 ms, 스로틀 1000 ms) | 예(일시적 50 ms, 스로틀 1000 ms) | SDK마다 다름 |
 | 가장 적합한 워크로드 | 일반 및 멀티테넌트 서비스 | 단일 리소스이면서 스로틀링이 잦은 작업 | 기존 레거시 코드만 |
 
-## 흔한 실수
+:::predict 증거: 작업자가 오전 집중 시간에 HTTP 429 응답을 기록하고, 오랫동안 유휴 상태였던 뒤에는 연결 풀의 연결이 멈춥니다. 먼저 조사해야 할 원인 두 가지는 무엇입니까?
+429 응답은 할당량 제한으로 보고 해당 엔드포인트의 계정 및 모델 할당량을 확인합니다. 유휴 연결 문제는 별도로 조사하며 네트워크 유휴 제한 시간보다 짧게 설정된 TCP keepalive 설정을 확인합니다. Backoff는 제한으로 인한 압력을 줄이고, keepalive는 오래된 연결 풀 연결이 재사용되지 않도록 합니다.
+:::
 
+:::warning 흔한 실수
 - **503 `ServiceUnavailable`을 계정 할당량 한도로 취급하는 것.** 429 `ThrottlingException`은 계정 할당량 초과를 뜻하는 반면, 503과 529 `overloaded_error`는 교차 리전 추론이나 예약 용량이 도움이 되는 일시적 서비스 용량 제약을 뜻합니다.
 - **Linux sysctl을 바꾸지 않고 `tcp_keepalive=True`만 켜는 것.** Linux는 `net.ipv4.tcp_keepalive_time`을 기본 7200초로 두므로, 커널 간격을 350초보다 낮추지 않으면 NAT 게이트웨이와 VPC 엔드포인트가 350초에 유휴 연결을 여전히 조용히 끊습니다.
 - **공유 멀티테넌트 클라이언트에 `adaptive` 재시도 모드를 쓰는 것.** 적응형 속도 제한기는 SDK 클라이언트 인스턴스마다 동작하므로, 한 테넌트나 모델이 일으킨 스로틀링이 그 클라이언트를 쓰는 다른 모든 테넌트의 초기 요청을 느리게 만듭니다.
 - **임베딩 파이프라인의 크기를 TPM이 아니라 RPM으로 잡아야 하는데 TPM으로 잡는 것.** 임베딩 모델은 분당 토큰 수(TPM)가 아니라 분당 요청 수(RPM)로 스로틀링됩니다.
 - **장기 Bedrock API 키를 운영 환경에 배포하는 것.** 장기 키는 탐색용으로만 쓰도록 만들어진 영구 IAM 사용자 자격 증명입니다. 운영 워크로드는 IAM 역할이나 자동 갱신되는 단기 토큰을 써야 합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - `ThrottlingException`(429 계정 할당량)과 `ServiceUnavailable`(503 용량), `overloaded_error`(529 용량), `ValidationError`(400 재시도 불가 입력 오류)를 구분하세요.
 - NAT/VPC 엔드포인트의 350초 유휴 끊김에 대한 두 부분 해결책을 알아 두세요. SDK의 `tcp_keepalive=True`와 350초보다 낮은 OS `net.ipv4.tcp_keepalive_time`입니다.
 - 표준 대 적응형 재시도 모드, 설정 우선순위(클라이언트 코드 > 환경 변수 > `~/.aws/config` > SDK 기본값), 전체 지터 공식, 500 토큰 재시도 할당량을 알아 두세요.
 - `bedrock-runtime`과 `bedrock-mantle`은 할당량을 따로 추적하며, 임베딩 모델은 TPM 대신 RPM을 쓴다는 점을 알아 두세요.
 - 단기(최대 12시간, 세션 상속, 리전 범위 제한)와 장기 API 키, 그리고 IAM 제어(`bedrock:CallWithBearerToken`, `bedrock:bearerTokenType`, `iam:CreateServiceSpecificCredential`)를 알아 두세요.
+:::
 
 ## 요약
 

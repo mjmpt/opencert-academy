@@ -1,14 +1,51 @@
 ---
 id: aip-l-2.1
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-2.1
 lang: ja
-title: "Amazon Bedrock Agents によるタスクのオーケストレーション、アクショングループ、ユーザー入力"
-summary: "Amazon Bedrock Agents のビルド時スキーマ、実行時の前処理とオーケストレーションループ、ナレッジベースとの統合、制御の返却（Return of Control）、ユーザー入力の収集について解説します。"
+title: Amazon Bedrock Agents によるタスクのオーケストレーション、アクショングループ、ユーザー入力
+summary: Amazon Bedrock Agents のビルド時スキーマ、実行時の前処理とオーケストレーションループ、ナレッジベースとの統合、制御の返却（Return of Control）、ユーザー入力の収集について解説します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html
+  title: Automate tasks in your application using AI agents
+  checked: 2026-12-06
+  expect:
+  - Amazon Bedrock Agents Classic
+  - At least one action group
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents-how.html
+  title: How Amazon Bedrock Agents works
+  checked: 2026-12-06
+  expect:
+  - OpenAPI schema
+  - returns control
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents-action-create.html
+  title: Use action groups to define actions for your agent to perform
+  checked: 2026-12-06
+  expect:
+  - Define actions in the action group
+  - Handle fulfillment of the action
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents-user-input.html
+  title: Configure agent to request information from user to increase accuracy of function prediction
+  checked: 2026-12-06
+  expect:
+  - request more information
+  - builtin ActionGroup
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある宿泊業の企業は、既存の Amazon Bedrock Agents Classic アシスタントを運用しています。このアシスタントを使うと、宿泊客はホテル予約の作成、照会、キャンセルができ、社内の運営マニュアルに基づいてポリシーの質問にも答えます。QA テストの中で、エンジニアは 2 つの重大な問題に直面しました。1 つ目は、宿泊客がチェックイン日を指定せずに部屋の予約を依頼すると、基盤モデルがデフォルトの日付を作り出し、それでも予約 API を呼び出してしまうことです。2 つ目は、セキュリティチームがエージェントの Lambda 実行ロールに規制対象の決済マイクロサービスへの直接書き込み権限を与えることを禁じていることです。そのため、パラメータを確認した後の最後の API 呼び出しは、呼び出し元の Web バックエンドが自ら実行しなければなりません。あなたは、エージェントのビルド時と実行時のアーキテクチャがどのように動作するかを説明し、ユーザー入力の収集でパラメータのハルシネーションを防ぎ、制限された決済アクションには制御の返却を使う必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -161,20 +198,24 @@ Amazon Bedrock Agents は、基盤モデル（FM）、ナレッジベース、�
 
 続いて、チームは組み込みの User input `ActionGroup` を付加します。これにより、`checkInDate` や `nights` の値が不足している場合、モデルが推測するのではなく、ユーザーへの確認質問が発せられます。キャンセルのルールについてはポリシーのナレッジベースを関連付け、エージェントを準備します。そのうえで、トレースを有効にした状態で `TSTALIASID` を使い、オーケストレーションの根拠と観察を検証してから、本番用のバージョンとエイリアスを発行します。
 
-## よくある落とし穴
+:::predict ホテルの宿泊客が予約を依頼しましたが、チェックイン日を伝えていません。認可後に支払い API を呼び出すのはウェブバックエンドである必要がありますが、エージェントトレースには推測した日付が示されています。チームは何を変更すべきですか？
+アクションスキーマでチェックイン日を必須にし、組み込みの User input アクショングループを有効にして、支払いアクションを return of control に設定します。必須フィールドがあると、オーケストレーションで明確な確認条件を使えます。User input によって、モデルが日付を作り出す代わりに宿泊客へ不足情報を尋ねます。Return of control では、特定された操作とパラメーターがウェブバックエンドに渡されます。そこでアプリケーションは独自のポリシーに従って支払い呼び出しを認可し、実行できます。トレースを有効にして `TSTALIASID` で準備済みのエージェントをテストし、日付がない場合に質問が行われ、バックエンドの確認前に支払い操作が呼び出されないことを確認します。その後、承認済みバージョンを公開し、本番 alias をそのバージョンに向けます。
+:::
 
+:::warning よくある落とし穴
 - **必須パラメータを持つアクショングループで User input を無効のままにすること。** 組み込みの User input アクショングループがないと、基盤モデルは API 呼び出しを完了させるために既定値を想定したり、不足しているパラメータ値をハルシネーションしたりすることがあります。
 - **スキーマや指示を編集した後にエージェントの準備を忘れること。** ビルド時の変更は、更新された設定をパッケージ化するためにエージェントを準備するまで、実行時のテストに反映されません。
 - **後処理が自動的に実行されると想定すること。** 後処理はデフォルトでオフになっています。追加の整形パスが必要な場合にのみ有効化するか、そのベースプロンプトテンプレートをカスタマイズしてください。
 - **トラブルシューティング中に実行時のトレースを省略すること。** エージェントが誤ったアクションを選んだ理由を推測すると時間を浪費します。トレースを有効にすると、各ステップでの正確な根拠、基盤モデルへの完全なプロンプト、ナレッジベースへの照会、観察が明らかになります。
 - **新しい AWS アカウントで Agents Classic を利用できると想定すること。** Amazon Bedrock Agents Classic の新規登録は受け付けていません。新しいコードで定義するエージェントは、Amazon Bedrock AgentCore 上の Strands Agents SDK を使います。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - `InvokeAgent` が引き起こす 3 つの実行時フェーズ（前処理、根拠と観察を生成する反復的なオーケストレーション、デフォルトでオフのオプションの後処理）を理解する。
 - アクショングループのスキーマの 2 つの選択肢（OpenAPI スキーマと関数詳細スキーマ）と、フルフィルメントの 2 つの選択肢（Lambda 関数による実行と、`InvokeAgent` レスポンスでの制御の返却）を区別する。
 - 必須フィールドが不足しているときにユーザーに尋ねることで、基盤モデルによるパラメータのハルシネーションを組み込みの User input `ActionGroup` が防ぐ仕組みを理解する。
 - ビルド時のワークフローを理解する。基盤モデル、指示、少なくとも 1 つのアクショングループまたはナレッジベースを設定し、必要に応じて 4 つのベースプロンプトテンプレートをカスタマイズし、エージェントを準備し、トレースを有効にして `TSTALIASID` でテストし、バージョンとエイリアスでデプロイする。
+:::
 
 ## まとめ
 

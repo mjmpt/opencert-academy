@@ -1,14 +1,57 @@
 ---
 id: aip-l-2.2
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-2.2
 lang: zh-hans
-title: "基础模型部署选项与 Bedrock 服务层级"
-summary: "在 Amazon Bedrock 端点、按需推理、预置吞吐量、自定义模型部署、服务层级与 SageMaker AI 实时端点之间做出选择。"
+title: 基础模型部署选项与 Bedrock 服务层级
+summary: 在 Amazon Bedrock 端点、按需推理、预置吞吐量、自定义模型部署、服务层级与 SageMaker AI 实时端点之间做出选择。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/endpoints.html
+  title: Inference endpoints supported by Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - underlying Mantle inference engine
+  - Cross-region inference
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
+  title: Increase model invocation capacity with Provisioned Throughput in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - Model Units
+  - commitment term
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/deploy-custom-model-on-demand.html
+  title: Deploy a custom model for on-demand inference
+  checked: 2026-12-06
+  expect:
+  - CreateCustomModelDeployment API operation
+  - custom model deployment
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints.html
+  title: Real-time inference
+  checked: 2026-12-06
+  expect:
+  - interactive, low latency requirements
+  - enhanced metrics for inference endpoints
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/service-tiers-inference.html
+  title: Service tiers for optimizing performance and cost
+  checked: 2026-12-06
+  expect:
+  - Reserved, Priority, Standard, and Flex
+  - Priority tier requests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一个企业工程团队在同一季度启动三个生成式 AI 工作负载：一个面向客户、有严格延迟目标的支持助手；一个基于微调 Amazon Nova Pro 模型、白天流量呈突发性的内部工单路由系统；以及一个需要自定义 GPU 分区和容器级监控的专有开放权重模型。若将所有工作负载都放在标准按需调用上，早高峰期间会出现限流；而为间歇性工作负载购买固定容量，又会浪费预算。架构师必须为每个工作负载选择合适的 Bedrock 端点、容量模式、服务层级或 SageMaker AI 托管选项。
+:::
 
 ## 核心知识
 
@@ -117,21 +160,70 @@ print(response["output"]["message"]["content"][0]["text"])
 | Bedrock 预置吞吐量 | 按小时、每 Model Unit（0、1 或 6 个月） | 稳定的大流量或不符合条件的自定义模型 | 承诺期结束前无法删除；删除前持续计费 |
 | SageMaker AI 实时端点 | 实例小时数 | 自定义容器、GPU 分区、Clarify、适配器 | 您需要自行管理实例选择和扩缩策略 |
 
-## 常见误区
+:::predict 夜间文档作业几分钟内就能完成，但开发端点全天保持分配状态，团队预计工作时间内偶尔会出现流量峰值。架构师应比较哪些部署方案？
+根据预期利用率、所需容量、延迟目标和服务层级，比较按需计费与 Provisioned Throughput。持续分配容量在空闲时可能成本更高；如果工作负载需要可预测容量并持续保持一定速率，按需方案也可能不合适。切换生产流量前，应根据实际请求模式和所需端点行为验证决策。
+:::
+```oca-lab
+{
+  "id": "aip22-capacity-choice-v1",
+  "type": "branch",
+  "title": "选择推理容量方案",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "支持分类器以短时突发方式运行，期间有较长空闲时段，也没有固定吞吐量承诺。哪种初始方案符合这种模式？",
+      "choices": [
+        {
+          "label": "在测量需求之前先购买固定容量。",
+          "verdict": "avoid",
+          "outcome": "团队可能要为闲置容量付费。",
+          "explain": "尚未确定持续需求或吞吐量目标。"
+        },
+        {
+          "label": "先使用按需推理并测量请求模式。",
+          "verdict": "best",
+          "outcome": "团队可以先取得基线数据，而无需预留闲置容量。",
+          "explain": "工作负载是间歇性的，因此测得的用量可为下一步容量决策提供依据。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "测量结果现在显示用量稳定且较高，并且需要可预测容量。团队接下来应评估什么？",
+      "choices": [
+        {
+          "label": "不比较容量方案，继续沿用原方案。",
+          "verdict": "avoid",
+          "outcome": "该方案可能无法满足新的可预测性要求。",
+          "explain": "测得的工作负载和服务目标已经改变。"
+        },
+        {
+          "label": "根据测得的需求比较 Provisioned Throughput 与适用的服务层级。",
+          "verdict": "best",
+          "outcome": "决策依据是观测到的负载和所需服务行为。",
+          "explain": "应根据持续用量和延迟需求评估容量承诺与服务层级。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常见误区
 - **因期望更低的令牌单价而选择 `bedrock-mantle`。** `bedrock-runtime` 与 `bedrock-mantle` 的按令牌价格相同；应根据 Guardrails 与服务端工具，以及 `background=true` 等功能进行选择。
 - **在规划 Reserved 层级时忽略 `CacheWriteInputTokens`。** 提示词缓存写入令牌会与 `InputTokenCount` 一起计入您的 Reserved TPM 预留，若未计入，会导致意外溢出到 Standard 层级。
 - **将应用程序推理配置文件 ARN 发送到 `bedrock-runtime` 上的 Responses API。** 该端点在 Responses API 调用中会以 400 错误拒绝应用程序推理配置文件。
 - **在不受支持的区域中按需部署自定义模型。** 自定义模型按需部署仅限于 `us-east-1`（Nova 模型）和 `us-west-2`（Llama 3.3 70B Instruct）。
 - **在测量流量之前购买有承诺期的预置吞吐量。** 1 个月或 6 个月的承诺无法提前删除，且在删除之前持续计费。
 - **忽略 CloudWatch 中的 `ResolvedServiceTier`。** 仅监控 `ServiceTier` 会掩盖 Reserved 流量何时溢出到 Standard 层级。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分 `bedrock-runtime`（InvokeModel、Converse、Guardrails、智能提示词路由、跨区域配置文件）与 `bedrock-mantle`（服务端工具、`background=true` 异步 Responses、Projects 和 Workspaces、工作排队）。
 - 了解四个 Bedrock 服务层级（`reserved`、`priority`、`default`、`flex`）、Reserved 的最低要求（100K 输入 TPM、10K 输出 TPM、99.5% 可用性目标、Standard 溢出），以及共享配额与独立配额的区别。
 - 了解自定义模型何时符合按需部署条件（`CreateCustomModelDeployment`，以 `customModelDeploymentArn` 作为 `modelId`），以及何时应选择预置吞吐量（Model Units，0/1/6 个月承诺）。
 - 了解何时 SageMaker AI 实时端点优于 Bedrock 托管（GPU 分区、自定义容器、适配器推理组件、Clarify 可解释性、实例级自动扩缩）。
+:::
 
 ## 总结
 

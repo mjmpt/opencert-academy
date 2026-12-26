@@ -1,14 +1,45 @@
 ---
 id: aip-l-1.5
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-1.5
 lang: zh-hans
-title: "分块策略、解析选项与 Titan Text Embeddings V2"
-summary: "在 Amazon Bedrock Knowledge Bases 中选择文档解析与分块策略，并确定 Amazon Titan Text Embeddings V2 的维度大小。"
+title: 分块策略、解析选项与 Titan Text Embeddings V2
+summary: 在 Amazon Bedrock Knowledge Bases 中选择文档解析与分块策略，并确定 Amazon Titan Text Embeddings V2 的维度大小。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html
+  title: How content chunking works for knowledge bases
+  checked: 2026-12-06
+  expect:
+  - Hierarchical chunking
+  - Semantic chunking
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-advanced-parsing.html
+  title: Parsing options for your data source
+  checked: 2026-12-06
+  expect:
+  - default parser
+  - Bedrock Data Automation
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/titan-embedding-models.html
+  title: Amazon Titan Text Embeddings models
+  checked: 2026-12-06
+  expect:
+  - amazon.titan-embed-text-v2:0
+  - Requests Per Minute
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一支工程团队基于 40,000 份财务披露文件、包含复杂图表的技术手册，以及产品规格表格，构建了一个 Amazon Bedrock 知识库。用户发现了两类检索故障：表格行被切分到不同的块中，导致模型遗漏关键数据；并且随着数百万段文本被编入索引，向量存储的占用迅速增长。在扩展到生产环境之前，您需要选择合适的解析器，选用能够保留表格和上下文的分块策略，并选择在检索准确率与存储成本之间取得平衡的 Amazon Titan Text Embeddings V2 维度。
+:::
 
 ## 核心知识
 
@@ -85,20 +116,28 @@ except ClientError as err:
 || 语义分块 | FM 通过缓冲区大小和断点百分位对句子进行分组 | 额外的 FM 成本，随语料库规模增长 | 主题转换十分重要的叙事性文档 |
 || 不分块 | 一个文档即一个块 | 禁用页面引用和页码过滤 | 已预先拆分的文件或自定义 Lambda 分块 |
 
-## 常见误区
+:::predict 搜索测试显示，512 dimensions 达到约定的检索评分，且使用的向量 storage 少于 1,024。对所有文档重新建立索引之前，团队应确认什么？
+确认相同的查询集和验收阈值支持该结果，检查目标存储配置的向量 dimension，并验证有代表性的摄取和检索样本。然后在安排完整 reindex 之前，估算该批处理的 RPM 容量。
+:::
 
+制定 chunking 决策时，应同时考虑检索任务和源内容布局。对于政策手册，有用的文本块可能需要包含章节标题和附近用于限定规则的内容。对于财务申报文件，表格行及其标签必须能结合起来理解。较小的文本块可以提高匹配的针对性，较大或父级文本块则可以保留上下文。测试检索相关性，并确认评审人员无需猜测省略了什么，就能理解返回的段落。
+
+Embedding dimension 也需要根据测量结果权衡。较小的 vectors 可以降低存储和内存需求，但团队在更改 dimensions 前，应使用相同的有代表性查询集比较检索质量。对于大规模索引任务，应估算请求量并验证 RPM 容量，因为该服务会按每分钟请求数限制嵌入请求。批量索引和实时检索对延迟的需求不同，因此应为每条路径选择合适的调用模式。确保嵌入响应和目标存储使用一致的向量 dimension，然后先验证少量摄取和检索样本，再处理完整语料库。
+
+:::warning 常见误区
 - **在混合 PDF 存储桶中启用 BDA 或 FM 解析而不检查成本。** 高级解析器会在数据源中的每个 `.pdf` 上运行，包括免费默认解析器本可以处理的纯文本 PDF。
 - **为 Titan Text Embeddings 申请 TPM 配额提升。** Bedrock 上的嵌入模型按每分钟请求数（RPM）限流，而非每分钟词元数（TPM）。
 - **在 S3 向量存储桶上使用超过 8,000 个词元的层次分块。** 较大的父块以及附加的 10,000 字符表格上下文，可能超过 S3 向量存储桶的元数据大小限制。
 - **在需要页级引用时使用不分块。** 选择不分块会从引用中移除页码，并禁用按 `x-amz-bedrock-kb-document-page-number` 进行过滤。
 - **依赖 Titan Text Embeddings V2 进行跨语言检索。** 以一种语言建立文档索引、以另一种语言查询，得到的结果并不理想。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 比较三种解析器：默认解析器（免费、仅文本）、Bedrock Data Automation（按页/图像定价，无需提示词自定义）和基础模型（按词元定价、可自定义提示词、总文件上限 100 GB），并注意高级解析器会处理所有 PDF。
 - 了解分块的权衡：默认分块（约 300 个词元）、固定大小分块、层次分块（子块搜索、父块返回、绝对重叠词元）、语义分块（`Maximum tokens`、`Buffer size`、`Breakpoint percentile threshold`、额外的 FM 成本），以及不分块的限制。
 - 了解 Markdown 表格/图表的更宽泛上下文附加机制（最多 10,000 个字符、返回结果数可能少于 `numberOfResults`，以及 S3 向量存储桶的 `AMAZON_BEDROCK_TEXT` 和 `AMAZON_BEDROCK_METADATA` 键）。
 - 了解 `amazon.titan-embed-text-v2:0` 的规格：8,192 个词元 / 50,000 个字符、输出维度 `1,024`（默认）、`512`、`256`，延迟优化端点与批处理作业的区别，以及 RPM 限流。
+:::
 
 ## 总结
 

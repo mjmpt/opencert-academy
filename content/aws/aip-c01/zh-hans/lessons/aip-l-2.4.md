@@ -1,14 +1,57 @@
 ---
 id: aip-l-2.4
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-2.4
 lang: zh-hans
-title: "调用基础模型 API：InvokeModel、Converse、流式传输与令牌计数"
-summary: "在 InvokeModel 与 Converse 之间做出选择，流式传输响应，调整推理参数，强制执行结构化输出，并在 Amazon Bedrock 上统计令牌数。"
+title: 调用基础模型 API：InvokeModel、Converse、流式传输与令牌计数
+summary: 在 InvokeModel 与 Converse 之间做出选择，流式传输响应，调整推理参数，强制执行结构化输出，并在 Amazon Bedrock 上统计令牌数。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/inference-api.html
+  title: Inference using Invoke API
+  checked: 2026-12-06
+  expect:
+  - bedrock-runtime endpoint only
+  - InvokeModel or InvokeModelWithResponseStream
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html
+  title: Inference using Converse API
+  checked: 2026-12-06
+  expect:
+  - Using the Converse API
+  - JSON Pointer paths
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html
+  title: Influence response generation with inference parameters
+  checked: 2026-12-06
+  expect:
+  - Randomness and diversity
+  - cumulative probability distribution
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/structured-output.html
+  title: Get validated JSON results from models
+  checked: 2026-12-06
+  expect:
+  - JSON Schema output format
+  - 12 optional properties
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/count-tokens.html
+  title: Monitor your token usage by counting tokens before running inference
+  checked: 2026-12-06
+  expect:
+  - bedrock-mantle endpoint
+  - CountTokens API
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 您的平台团队正在 Amazon Bedrock 上构建一个订单分诊服务。早期原型直接使用特定提供商的载荷调用 `InvokeModel`，硬编码了 `temperature` 设置，并通过正则表达式从自由格式的模型回复中提取 JSON 字段。在预发布环境中暴露出两个问题：切换到第二个模型系列后，请求序列化器和响应解析器失效；格式错误的 JSON 迫使团队进行代价高昂的重试，消耗了每分钟令牌配额。产品相关方还希望在网页控制台中实时流式显示令牌，并在计费发生之前通过预检令牌检查，让超大工单快速失败。您需要使用 Bedrock Runtime API 重新设计推理层，使多模型调用实现标准化，干净地流式传输增量内容，强制输出符合架构的有效 JSON，并提前统计输入令牌数。
+:::
 
 ## 核心知识
 
@@ -140,22 +183,26 @@ except ClientError as err:
 || `StartAsyncInvoke` | `bedrock-runtime` | 模型原生异步载荷 | 稍后获取结果的异步视频生成 |
 || `CountTokens` | `bedrock-runtime` 或 `bedrock-mantle` | `invokeModel.body` 或 `converse` | 免费的预检输入令牌计数和提示词规模评估 |
 
-## 常见误区
+:::predict 在暂存环境变更期间，团队从一个受支持的模型系列切换到另一个，发现响应解析器失败。同一服务还需要在控制台实时显示文本，并输出机器可读的分诊字段。哪些 API 和输出选项能满足这些需求？
+使用 Converse 为受支持的模型提供统一消息接口；如果控制台需要增量事件，则使用 ConverseStream。按照架构请求结构化 JSON，并将对象设为封闭结构，把 additionalProperties 设为 false，同时为完整负载提供足够的 maxTokens。如果需要在推理前进行预算检查，则先统计输入 token 数量。
+:::
 
+:::warning 常见误区
 - **在结构化输出中省略 `additionalProperties: false`。** `outputConfig.textFormat` 或 `output_config.format` 中的每个 JSON 对象都必须显式将 `additionalProperties` 设为 `false`，否则 Bedrock 会以 400 `ValidationException` 拒绝该请求。
 - **对新架构使用默认的 SDK 读取超时。** 首次语法编译在缓存 24 小时之前最长可能需要约 90 秒，因此较短的 HTTP 读取超时会导致首次请求失败。
 - **在受架构约束的调用中将 `maxTokens` 设置得过低。** 当生成先达到 `maxTokens` 时，响应会以 `max_tokens` 停止，并返回被截断且无法解析的 JSON，即使已启用结构化输出。
 - **在带有 Prompt management ARN 的请求中传递 `inferenceConfig`。** 当 `Converse` 或 `ConverseStream` 中的 `modelId` 指向已存储的提示词时，不允许使用 `inferenceConfig`、`system`、`toolConfig` 和 `additionalModelRequestFields`。
 - **对仅限 CRIS 的 Claude 模型调用 `bedrock-runtime` 的 `CountTokens`。** 在 `bedrock-runtime` 上仅通过跨区域推理提供的模型，在 `count_tokens` 上会验证失败；应改为以 `bedrock-mantle` 的计数令牌端点为目标。
 - **使用推理模型时修改对话历史。** 更改早期消息会使 `reasoningText.signature` 哈希失效，并导致后续的 `Converse` 请求失败。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 了解何时为了多模型可移植性、统一的 `usage` 和 `metrics`，以及 `additionalModelResponseFieldPaths` 的 JSON Pointer，而优先选择 `Converse` 和 `ConverseStream`，而非 `InvokeModel`。
 - 了解 `ConverseStream` 的事件序列（`messageStart`、`contentBlockStart`、`contentBlockDelta`、`contentBlockStop`、`messageStop`、`metadata`），以及 AWS CLI 不支持流式传输。
 - 了解 `temperature`、`topP`、`topK`（通过 `additionalModelRequestFields`）、`maxTokens` 和 `stopSequences` 如何影响下一个令牌的采样以及输出长度。
 - 了解结构化输出的参数（`outputConfig.textFormat`、`output_config.format`、`response_format`、`strict: true`）、架构限制（12 个可选属性、16 个联合类型字段、`additionalProperties: false`），以及 90 秒的首次编译窗口。
 - 了解 `CountTokens` 是免费的，需要同时具备 `bedrock:CountTokens` 和 `bedrock:InvokeModel` 权限，并且对于仅限 CRIS 的 Claude 模型应回退到 `bedrock-mantle`。
+:::
 
 ## 总结
 

@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A financial advisory team is preparing two updates: a revised customer-facing prompt template in Amazon Bedrock Prompt management and a newly fine-tuned model deployed on Amazon SageMaker AI. Automatic evaluation jobs showed promising scores, yet product reviewers flagged subtle tone and formatting regressions that automated evaluators missed. At the same time, platform reliability engineers refuse to switch 100 percent of live traffic to the new SageMaker model at once without verifying production latency and accuracy first. You need to combine human evaluation, repeatable prompt testing, and controlled multi-variant A/B testing to validate both updates safely.
+:::
 
 ## What you need to know
 
@@ -115,20 +115,70 @@ sm.update_endpoint_weights_and_capacities(
 
 Before executing the weight update, the team checks per-variant `Invocations` and `Latency` in CloudWatch alongside their accuracy and F1 metrics. When `Variant2` outperforms `Variant1` at 75 percent traffic, they call `update_endpoint_weights_and_capacities` once more with weights `0` and `1` to route 100 percent of requests to `Variant2` before removing `Variant1`.
 
-## Common pitfalls
+:::predict A new production variant improves a prompt evaluation score, but reviewers report worse answers on a recurring support case. What should the release owner do before shifting traffic?
+Run the same representative support cases against the current and candidate versions, review the human ratings and the failure examples, and hold the traffic shift until the regression is understood. An aggregate score does not establish that the specific case remains acceptable.
+:::
 
+```oca-lab
+{
+  "id": "aip-c01-eval-review-001",
+  "type": "branch",
+  "title": "Review an evaluation regression",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A retrieve-only run finds relevant support passages, but generated answers have weak groundedness. What should the reviewer inspect next?",
+      "choices": [
+        {
+          "label": "Compare generated answers with the retrieved passages and inspect generation settings.",
+          "verdict": "best",
+          "outcome": "The review focuses on the stage showing the regression.",
+          "explain": "Relevant retrieval results make answer use of context the next useful check.",
+          "next": "second"
+        },
+        {
+          "label": "Increase the retrieval result count without reviewing the answers.",
+          "verdict": "avoid",
+          "outcome": "The weak groundedness remains unexplained.",
+          "explain": "The evidence already shows relevant passages were retrieved."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A candidate version scores higher overall, but human reviewers find a recurring support case got worse. What is the safe release decision?",
+      "choices": [
+        {
+          "label": "Shift traffic because the aggregate score improved.",
+          "verdict": "avoid",
+          "outcome": "A case-specific regression may reach users.",
+          "explain": "An aggregate score does not resolve a known recurring failure."
+        },
+        {
+          "label": "Hold the shift and compare both versions on the support case.",
+          "verdict": "best",
+          "outcome": "The release decision uses evidence for the reported regression.",
+          "explain": "Review representative cases and human ratings before changing traffic."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Assuming console `Test variables` are saved with the prompt.** Test variable values in Prompt management are temporary and vanish when saving; store regression inputs in your test suite code.
 - **Passing `inferenceConfig` or `system` alongside a managed prompt ARN in `Converse`.** Amazon Bedrock rejects `additionalModelRequestFields`, `inferenceConfig`, `system`, and `toolConfig` when `modelId` is a Prompt management ARN.
 - **Misunderstanding `guardrailConfig` scope on managed prompts.** Supplying `guardrailConfig` applies the guardrail to the entire prompt unless `guardContent` blocks narrow it to specific `ContentBlock` entries.
 - **Modifying endpoint configuration instead of weights during an A/B shift.** Use `UpdateEndpointWeightsAndCapacities` to adjust traffic percentages live without recreating the endpoint.
 - **Assuming `TargetVariant` follows the endpoint weight split.** Passing `TargetVariant` on `InvokeEndpoint` overrides random traffic distribution and routes that call solely to the named variant.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know when human-based model evaluation jobs complement automated metrics, and that they require a managed work team and a custom prompt dataset.
 - Remember how to invoke a Prompt management prompt via `Converse` (`modelId` set to prompt ARN, `promptVariables` map) and the four forbidden request fields (`additionalModelRequestFields`, `inferenceConfig`, `system`, `toolConfig`).
 - Understand SageMaker AI multi-variant A/B testing: equal `initial_weight` splits traffic evenly, `TargetVariant` overrides weighted routing for direct invocation, and `UpdateEndpointWeightsAndCapacities` shifts traffic live (e.g., 50/50 to 25/75 to 0/100) without endpoint downtime.
 - Know how CloudWatch per-variant `Latency` and `Invocations` confirm traffic distribution and performance before retiring an older variant.
+:::
 
 ## Summary
 

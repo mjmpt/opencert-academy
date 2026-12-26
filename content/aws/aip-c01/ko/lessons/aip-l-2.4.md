@@ -1,14 +1,57 @@
 ---
 id: aip-l-2.4
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-2.4
 lang: ko
-title: "파운데이션 모델 API 호출: InvokeModel, Converse, 스트리밍, 토큰 계산"
-summary: "InvokeModel과 Converse 중 선택하기, 응답 스트리밍, 추론 매개변수 조정, 구조화된 출력 강제, Amazon Bedrock에서 토큰 계산하기를 설명합니다."
+title: '파운데이션 모델 API 호출: InvokeModel, Converse, 스트리밍, 토큰 계산'
+summary: InvokeModel과 Converse 중 선택하기, 응답 스트리밍, 추론 매개변수 조정, 구조화된 출력 강제, Amazon Bedrock에서 토큰 계산하기를 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/inference-api.html
+  title: Inference using Invoke API
+  checked: 2026-12-06
+  expect:
+  - bedrock-runtime endpoint only
+  - InvokeModel or InvokeModelWithResponseStream
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html
+  title: Inference using Converse API
+  checked: 2026-12-06
+  expect:
+  - Using the Converse API
+  - JSON Pointer paths
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html
+  title: Influence response generation with inference parameters
+  checked: 2026-12-06
+  expect:
+  - Randomness and diversity
+  - cumulative probability distribution
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/structured-output.html
+  title: Get validated JSON results from models
+  checked: 2026-12-06
+  expect:
+  - JSON Schema output format
+  - 12 optional properties
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/count-tokens.html
+  title: Monitor your token usage by counting tokens before running inference
+  checked: 2026-12-06
+  expect:
+  - bedrock-mantle endpoint
+  - CountTokens API
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 여러분의 플랫폼 팀은 Amazon Bedrock 위에 주문 분류(triage) 서비스를 만들고 있습니다. 초기 프로토타입은 공급자마다 다른 페이로드로 `InvokeModel`을 직접 호출했고, `temperature` 설정을 하드코딩했으며, 자유 형식의 모델 응답에서 JSON 필드를 뽑아내기 위해 정규식 파싱을 했습니다. 스테이징에서 두 가지 문제가 드러났습니다. 두 번째 모델 계열로 바꾸자 요청 직렬화기와 응답 파서가 깨졌고, 잘못된 JSON 때문에 비용이 큰 재시도가 발생하여 팀의 분당 토큰(TPM) 할당량을 많이 잡아먹었습니다. 제품 이해관계자들은 웹 콘솔에서 토큰을 실시간으로 스트리밍하고, 결제가 발생하기 전에 너무 큰 티켓이 빠르게 실패하도록 사전 토큰 검사를 원합니다. 여러분은 다중 모델 호출을 표준화하고, 델타를 깔끔하게 스트리밍하고, 스키마에 맞는 JSON을 강제하고, 입력 토큰을 미리 계산하는 Bedrock Runtime API로 추론 계층을 다시 설계해야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -140,22 +183,26 @@ except ClientError as err:
 | `StartAsyncInvoke` | `bedrock-runtime` | 모델 고유 비동기 페이로드 | 나중에 가져오는 비동기 비디오 생성 |
 | `CountTokens` | `bedrock-runtime` 또는 `bedrock-mantle` | `invokeModel.body` 또는 `converse` | 무료 사전 입력 토큰 계산과 프롬프트 크기 조정 |
 
-## 흔한 실수
+:::predict staging 변경 중 팀이 지원되는 한 모델 family에서 다른 family로 전환하자 응답 parser가 실패합니다. 같은 서비스의 콘솔에는 실시간 텍스트가 필요하고, triage 필드는 기계가 읽을 수 있어야 합니다. 어떤 API와 출력 방식을 선택해야 합니까?
+지원되는 여러 모델에 공통 message interface를 제공하려면 Converse를 사용하고, 콘솔에 점진적 event가 필요하면 ConverseStream을 사용합니다. 객체를 additionalProperties가 false로 설정된 스키마로 닫는 구조화 JSON을 요청하고 전체 페이로드가 들어가도록 maxTokens를 충분히 설정합니다. 사전 예산 확인이 필요하면 추론 전에 입력 token 수를 계산합니다.
+:::
 
+:::warning 흔한 실수
 - **구조화된 출력에서 `additionalProperties: false`를 빼먹는 것.** `outputConfig.textFormat` 또는 `output_config.format`의 모든 JSON 객체는 `additionalProperties`를 명시적으로 `false`로 설정해야 합니다. 그렇지 않으면 Bedrock이 400 `ValidationException`으로 요청을 거부합니다.
 - **새 스키마에 기본 SDK 읽기 타임아웃을 그대로 쓰는 것.** 처음 문법을 컴파일할 때는 최대 약 90초가 걸릴 수 있고, 그 뒤 24시간 동안 캐시됩니다. 짧은 HTTP 읽기 타임아웃은 첫 요청을 실패시킵니다.
 - **스키마 제약 호출에서 `maxTokens`를 너무 낮게 설정하는 것.** 생성이 `maxTokens`에 먼저 도달하면, 구조화된 출력을 켜 두었어도 응답은 `max_tokens`로 멈추고 잘린, 파싱할 수 없는 JSON을 반환합니다.
 - **Prompt management ARN과 함께 `inferenceConfig`를 전달하는 것.** `Converse`나 `ConverseStream`의 `modelId`가 저장된 프롬프트를 가리키면, `inferenceConfig`, `system`, `toolConfig`, `additionalModelRequestFields`는 허용되지 않습니다.
 - **CRIS 전용 Claude 모델에서 `bedrock-runtime`의 `CountTokens`를 호출하는 것.** `bedrock-runtime`에서 교차 리전 추론으로만 제공되는 모델은 `count_tokens`에서 검증에 실패합니다. 대신 `bedrock-mantle` 토큰 계산 엔드포인트를 대상으로 하세요.
 - **추론 모델을 쓸 때 대화 기록을 변경하는 것.** 이전 메시지를 바꾸면 `reasoningText.signature` 해시가 무효화되어, 이후의 `Converse` 요청이 실패합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 다중 모델 이식성, 통합된 `usage`와 `metrics`, `additionalModelResponseFieldPaths`의 JSON 포인터를 위해 언제 `InvokeModel`보다 `Converse`와 `ConverseStream`을 선택해야 하는지 알아 두세요.
 - `ConverseStream` 이벤트 순서(`messageStart`, `contentBlockStart`, `contentBlockDelta`, `contentBlockStop`, `messageStop`, `metadata`)와 AWS CLI가 스트리밍을 지원하지 않는다는 점을 알아 두세요.
 - `temperature`, `topP`, `topK`(`additionalModelRequestFields`로 전달), `maxTokens`, `stopSequences`가 다음 토큰 샘플링과 출력 길이를 어떻게 바꾸는지 알아 두세요.
 - 구조화된 출력 매개변수(`outputConfig.textFormat`, `output_config.format`, `response_format`, `strict: true`), 스키마 한도(선택 속성 12개, 유니온 타입 16개, `additionalProperties: false`), 90초 초기 컴파일 구간을 알아 두세요.
 - `CountTokens`는 무료이며, `bedrock:CountTokens`와 `bedrock:InvokeModel`이 모두 필요하고, CRIS 전용 Claude 모델에는 `bedrock-mantle`로 대체된다는 점을 알아 두세요.
+:::
 
 ## 요약
 

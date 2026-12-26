@@ -1,14 +1,45 @@
 ---
 id: aip-l-1.3
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-1.3
 lang: ko
-title: "모델에 데이터가 도달하기 전 검증하기: Glue Data Quality, Data Wrangler 및 CloudWatch"
-summary: "AWS Glue Data Quality DQDL 규칙, SageMaker Data Wrangler 인사이트, 사용자 지정 Lambda 검사, CloudWatch 사용자 지정 지표로 수집 전 데이터 검증 워크플로를 구축하는 방법을 설명합니다."
+title: '모델에 데이터가 도달하기 전 검증하기: Glue Data Quality, Data Wrangler 및 CloudWatch'
+summary: AWS Glue Data Quality DQDL 규칙, SageMaker Data Wrangler 인사이트, 사용자 지정 Lambda 검사, CloudWatch 사용자 지정 지표로 수집 전 데이터 검증 워크플로를 구축하는 방법을 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html
+  title: AWS Glue Data Quality
+  checked: 2026-12-06
+  expect:
+  - Data Quality Definition Language
+  - AWS Glue Data Catalog
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/data-wrangler.html
+  title: Prepare ML Data with Amazon SageMaker Data Wrangler
+  checked: 2026-12-06
+  expect:
+  - Data Insights and Quality Report
+  - built-in data visualization tools
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/publishingMetrics.html
+  title: Publish custom metrics (PutMetricData / EMF)
+  checked: 2026-12-06
+  expect:
+  - PutMetricData API
+  - High-resolution metrics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 소매 분석 팀은 매일 파트너의 제품 피드와 카탈로그에 등록된 Amazon S3 테이블을 Amazon Bedrock 검색 및 요약 파이프라인에 공급합니다. 지난주 한 파트너가 가격 열을 텍스트 문자열로 바꾸고, 수천 개의 빈 행과 함께 중복된 제품 설명을 보냈습니다. 수집 전 검증 게이트가 없었기 때문에 손상된 레코드가 파이프라인에 들어가 후속 요약이 왜곡되었고, 쓰레기 입력에 파운데이션 모델 추론 토큰이 낭비되었습니다. 이제 설계 검토에서는 저장된 데이터와 전송 중인 데이터에 대한 자동화된 검사, 새 피드를 위한 대화형 프로파일링, 잘못된 데이터가 모델에 도달하기 전에 당직 엔지니어에게 경고하는 운영 지표를 요구합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -94,20 +125,28 @@ aws cloudwatch get-metric-statistics \
 | SageMaker Data Wrangler | 새 데이터 세트를 위한 대화형 프로파일링과 특성 준비 | Data Insights and Quality Report, 시각화, 대상 누수 분석 | 대화형 워크플로, Studio Classic 1.3.0 이상 또는 Canvas 필요 |
 | 사용자 지정 Lambda + CloudWatch `PutMetricData` | 애플리케이션별 검사와 1분 미만의 운영 경보 | 사용자 지정 로직, 최대 30개 차원, 1초 고해상도 지표 | 유지 관리할 사용자 지정 코드, 호출당 `PutMetricData` 요금 |
 
-## 흔한 실수
+:::predict 야간 catalog 배치가 작업 상태 검사는 통과했지만, 필수 product 식별자 규칙에서 행의 7%가 실패했습니다. 팀은 배치를 게시해야 합니까?
+아니요. 식별자 규칙 실패로 영향을 받은 레코드를 제품에 안정적으로 연결할 수 없습니다. 배치를 보류하고 규칙 결과를 살펴본 뒤 데이터 owner에게 수정을 맡기십시오. 수정된 배치가 합의된 계약을 충족한 뒤에만 게시하십시오.
+:::
 
+검증 워크플로는 잘못된 배치와 측정 오류를 구분해야 합니다. 필수 column, 허용 범위, 허용되는 null, 규칙 실패 시 조치를 정한 데이터 contract부터 마련하십시오. Glue Data Quality 규칙은 검사를 표현하고 결과를 낼 수 있으며, Data Wrangler insight는 분석가가 분포를 살피고 예상 밖 패턴을 찾는 데 도움이 됩니다. 의도한 수정 내용이 불분명한 값을 어느 단계에서도 조용히 고치면 안 됩니다. 예외를 담당자에게 전달하고 결정을 재현할 맥락을 보존하십시오.
+
+운영 환경 ingestion 일정에는 업무상 결과에 맞는 임계값을 선택하십시오. 식별자가 없으면 downstream 레코드를 연결할 수 없으므로 배치를 차단할 수 있습니다. 숫자 분포의 작은 변화는 전체 중단보다 검토가 적절할 수 있습니다. 거부된 레코드나 늦은 도착처럼 운영자에게 필요한 조건을 custom CloudWatch metric으로 게시하고 alarm 조치를 정하십시오. 작업 상태가 정상이라고 데이터 quality 결과 확인을 생략하지 마십시오. 나중에 어떤 레코드를 왜 허용했는지 조사할 수 있도록 입력 배치 및 코드 버전과 검증 보고서를 보관하십시오.
+
+:::warning 흔한 실수
 - **중첩된 JSON에 Glue Data Quality를 직접 실행하는 것.** DQDL 규칙은 중첩 필드나 목록 유형 필드를 평가할 수 없으므로, 규칙을 검사하기 전에 ETL에서 중첩된 struct를 평탄화하십시오.
 - **행 수준 격리가 필요한데 Data Catalog 검사를 사용하는 것.** 개별 실패 레코드를 식별할 수 있는 것은 Glue ETL Data Quality뿐입니다. Data Catalog 검사는 테이블을 점수화할 뿐 잘못된 행을 분리하지 않습니다.
 - **백분위수 경보가 필요한데 통계 세트를 게시하는 것.** `--statistic-values`로 집계하면 API 호출을 절약할 수 있지만, `SampleCount`가 1이거나 `Minimum`이 `Maximum`과 같지 않는 한 CloudWatch는 백분위수를 계산할 수 없습니다.
 - **주기적인 상태 지표에서 0 값을 생략하는 것.** 검증기가 깨끗한 실행에서 아무 지표도 내보내지 않으면, 누락된 데이터를 확인하는 경보가 잘못 울립니다. `0`을 명시적으로 게시하십시오.
 - **CLI 명령 간 잘못된 차원 문법을 사용하는 것.** `put-metric-data`는 `Key=Value`를 기대하지만, `get-metric-statistics`와 `put-metric-alarm`은 `Name=Key,Value=Value`를 요구합니다. 또한 조회에는 지표에 정의된 모든 차원을 지정해야 합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - Data Catalog용 Glue Data Quality(거버넌스, 규칙 추천, 카탈로그 전체 모니터링)와 Glue ETL 작업(사전 필터링, 실패한 레코드 식별, 자동 확장, Glue Flex) 중 언제 무엇을 선택해야 하는지 알아야 합니다.
 - DQDL 기능을 알아야 합니다. `RowCount > avg(last(10))` 같은 동적 규칙, ML 기반 이상 탐지, 파일 규칙(`FileFreshness`, `FileSize`), `where` 절, 2,000개 규칙 / 65KB 규칙 세트 한도가 여기에 해당합니다.
 - Data Wrangler가 Data Insights and Quality Report를 생성하고, 대상 누수를 탐지하며, 흐름을 S3, SageMaker Pipelines, Feature Store 또는 Python 스크립트로 내보내는 역할을 알아야 합니다.
 - CloudWatch 사용자 지정 지표의 장단점을 알아야 합니다. 표준(1분) 대 고해상도(1초) 세분성, 백분위수를 위한 통계 세트 대 원시 데이터 포인트, 최대 30개 차원이 여기에 해당합니다.
+:::
 
 ## 요약
 

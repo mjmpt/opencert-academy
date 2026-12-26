@@ -1,14 +1,57 @@
 ---
 id: aip-l-2.5b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-2.5
 lang: zh-hans
-title: "Bedrock 开发者工具：Q Developer、API 密钥、CloudFormation 与 Playground"
-summary: "使用 Amazon Q Developer、Bedrock Playground、AWS SDK、短期与长期 API 密钥以及 CloudFormation 模板，实现可重复的 Bedrock 部署。"
+title: Bedrock 开发者工具：Q Developer、API 密钥、CloudFormation 与 Playground
+summary: 使用 Amazon Q Developer、Bedrock Playground、AWS SDK、短期与长期 API 密钥以及 CloudFormation 模板，实现可重复的 Bedrock 部署。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/what-is.html
+  title: What is Amazon Q Developer?
+  checked: 2026-12-06
+  expect:
+  - inline code completions
+  - AWS Builder ID
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/creating-resources-with-cloudformation.html
+  title: Create Amazon Bedrock resources with AWS CloudFormation
+  checked: 2026-12-06
+  expect:
+  - CloudFormation namespaces
+  - control-plane resources
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/playgrounds.html
+  title: Generate responses in the console using playgrounds
+  checked: 2026-12-06
+  expect:
+  - console playgrounds
+  - provisioned throughput
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/getting-started-api.html
+  title: Get started with the API
+  checked: 2026-12-06
+  expect:
+  - Cryptographically sign
+  - IAM Identity Center
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys.html
+  title: API keys
+  checked: 2026-12-06
+  expect:
+  - Amazon Bedrock API keys
+  - bearer token instead of AWS
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一个刚组建的工程团队正在 Amazon Bedrock 上构建其第一个生成式 AI 应用。开发人员希望在控制台中快速迭代提示词，在编写 Python 服务时获得 IDE 代码辅助，在第一天无需配置完整的 IAM Identity Center 配置文件即可进行本地 API 快速测试，并希望拥有一条可重复的基础设施即代码流水线，将代理、知识库、流和护栏从开发环境推进到生产环境。在一次架构评审中，一位开发人员询问为什么微调后的模型没有出现在控制台 Playground 中；安全团队则标记出一份草稿脚本，其中硬编码了 IAM 用户访问密钥。您需要为每个阶段选择合适的开发者工具，并建立安全的凭据和基础设施实践。
+:::
 
 ## 核心知识
 
@@ -97,21 +140,25 @@ print(response["output"]["message"]["content"][0]["text"])
 || AWS SDK 与 CLI | 应用集成 | 自动请求签名、重试、错误处理 | 优先使用 IAM 角色或 Identity Center 凭据 |
 || AWS CloudFormation | 预发布与生产发布 | 可重复的模板（`AWS::Bedrock`、`AWS::BedrockMantle`） | 涵盖控制平面和 Mantle 项目资源 |
 
-## 常见误区
+:::predict 证据：服务需要从受管运行时访问 Bedrock，但部署审查不允许将长期 API key 存储在容器环境变量中。哪种凭证模式合适？
+使用分配给运行时的 IAM 角色，并仅授予服务所需的 Bedrock actions 和 resources。让 AWS SDK 获取临时角色凭证。这样无需分发长期 bearer key，并可通过常规 IAM 策略流程审查访问权限。
+:::
 
+:::warning 常见误区
 - **试图在控制台 Playground 中测试自定义模型。** 带有预置吞吐量的微调或自定义模型不受 Playground 支持，必须通过 API 以编程方式调用。
 - **在代码中硬编码 IAM 用户访问密钥或长期 Bedrock API 密钥。** 源文件或共享的明文凭据文件存在泄露风险；应使用 IAM 角色、IAM Identity Center 或自动刷新的短期令牌。
 - **忘记为第三方模型配置 AWS Marketplace 权限。** 即使拥有 `AmazonBedrockFullAccess`，订阅模型仍需要 `aws-marketplace:ViewSubscriptions`、`aws-marketplace:Subscribe` 和 `aws-marketplace:Unsubscribe` 权限。
 - **在生产环境中手动创建 Bedrock 资源。** 通过控制台逐步点击会导致各环境之间出现配置偏差；应在 `AWS::Bedrock` CloudFormation 模板中定义代理、知识库、流、护栏和提示词。
 - **在不同 AWS 区域之间复用同一个短期 API 密钥。** 短期密钥仅在生成它的区域内有效；切换区域时应生成新的令牌。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 了解 AWS SDK 自动处理的内容（加密签名、重试、错误处理），以及推荐的凭据层级（优先使用 IAM 角色和 IAM Identity Center，而非 IAM 用户密钥，且绝不使用根用户）。
 - 了解控制台 Playground 不包含自定义模型，自定义模型必须通过带有预置吞吐量的编程式 API 调用。
 - 了解 Amazon Q Developer 在 IDE 中的作用（由 Bedrock 提供支持、Builder ID 登录、安全扫描、代码升级，以及 2027 年 4 月 30 日 IDE 插件停止支持并过渡到 Kiro）。
 - 了解 Bedrock 的两个 CloudFormation 命名空间（用于代理、知识库、流、护栏和提示词的 `AWS::Bedrock`，以及用于 Mantle 项目的 `AWS::BedrockMantle`）。
 - 了解短期与长期 Bedrock API 密钥的区别，以及 Marketplace 订阅权限如何与 IAM 配合工作。
+:::
 
 ## 总结
 

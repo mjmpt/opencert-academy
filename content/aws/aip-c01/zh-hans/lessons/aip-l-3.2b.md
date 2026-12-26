@@ -1,14 +1,51 @@
 ---
 id: aip-l-3.2b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-3.2
 lang: zh-hans
-title: "隐私控制：Bedrock PII 过滤器、Amazon Comprehend、Amazon Macie 与数据保留"
-summary: "如何借助 Bedrock 敏感信息过滤器、Comprehend PII 检测、Amazon Macie 以及 Bedrock 数据保留模式，保护提示词、响应和 S3 存储库中的敏感数据。"
+title: 隐私控制：Bedrock PII 过滤器、Amazon Comprehend、Amazon Macie 与数据保留
+summary: 如何借助 Bedrock 敏感信息过滤器、Comprehend PII 检测、Amazon Macie 以及 Bedrock 数据保留模式，保护提示词、响应和 S3 存储库中的敏感数据。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html
+  title: Remove PII from conversations by using sensitive information filters
+  checked: 2026-12-06
+  expect:
+  - sensitive information filters
+  - Amazon CloudWatch log data protection
+- url: https://docs.aws.amazon.com/comprehend/latest/dg/how-pii.html
+  title: Detecting PII entities
+  checked: 2026-12-06
+  expect:
+  - English or Spanish text documents
+  - asynchronous batch job
+- url: https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html
+  title: What is Amazon Macie?
+  checked: 2026-12-06
+  expect:
+  - Automated sensitive data discovery
+  - custom data identifiers
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html
+  title: Data retention
+  checked: 2026-12-17
+  expect:
+  - zero data retention
+  - set your data retention mode to none
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家健康保险公司在其 Amazon S3 文档存储库之上，运行着一个基于 Amazon Bedrock 的理赔助手。在一次隐私合规审计之后，工程团队收到了四项紧急整改事项。第一，审计人员在 CloudWatch 模型调用日志以及工具调用参数中发现了原始的电子邮件地址和社会安全号码，尽管 Bedrock 护栏已配置为遮蔽 PII。第二，存储在 S3 中的 50,000 份历史理赔记录，必须在知识库摄取之前清除 PII。第三，安全团队要求对所有 S3 存储桶进行持续监控，以发现新上传的未加密 PII 或意外公开的存储桶。第四，法务要求在整个 AWS 账户范围内强制执行零数据保留，并通过组织策略强制实施，同时明确具有人工审核要求的较新模型的行为方式。
+:::
 
 ## 核心知识
 
@@ -126,20 +163,71 @@ aws bedrock get-project \
 
 将此项目级别的 `none` 保留设置与一条拒绝 `bedrock:DataRetentionMode` 取值为 `none` 以外任何值的 SCP、调用日志组上的 CloudWatch 日志数据保护、在 S3 知识库摄取之前进行的 Comprehend 批量编辑，以及对 S3 存储桶的 Macie 自动化发现相结合，即可弥补审计中提出的每一项隐私缺口。
 
-## 常见误区
+:::predict 证据：审计发现复制到 S3 知识库的源文档中包含敏感字段，而组织要求将保留的 Bedrock 数据设置为 none。应修正哪些事项？
+应用组织的保留限制，并验证每个相关 Region 中的有效设置。在文档进入 S3 知识库之前，先遮盖敏感字段，然后审查处理后的源数据和 invocation logging 配置。保留控件不会移除摄取源中已经存在的敏感值。
+:::
 
+```oca-lab
+{
+  "id": "privacy-ingestion",
+  "type": "branch",
+  "title": "保护知识库输入",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "团队在 S3 知识库摄取前的文档中发现客户账号号码。接下来正确的步骤是什么？",
+      "choices": [
+        {
+          "label": "保持文档原样进行摄取，并依赖 Bedrock 保留设置。",
+          "verdict": "avoid",
+          "outcome": "敏感值仍会留在知识库源数据中。",
+          "explain": "保留设置管理的是保留的推理数据，不是现有源文档。"
+        },
+        {
+          "label": "在摄取前遮盖敏感字段，并检查处理后的源文档。",
+          "verdict": "best",
+          "outcome": "知识库接收经过审查的内容。",
+          "explain": "保留设置不会从源语料中移除敏感值。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "脱敏后的语料已准备就绪。启用应用前，团队应验证什么？",
+      "choices": [
+        {
+          "label": "确认组织的保留限制在每个相关 Region 中均已生效，并审查日志访问权限。",
+          "verdict": "best",
+          "outcome": "部署符合数据处理要求。",
+          "explain": "有效配置和日志访问权限都与审计有关。",
+          "next": ""
+        },
+        {
+          "label": "在一个 Region 中设置限制后，就假定它会全局生效。",
+          "verdict": "avoid",
+          "outcome": "不同 Region 可能使用不同的保留配置。",
+          "explain": "本课程中的控件要求检查适用的 Regions。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见误区
 - **假定 Bedrock 的 PII 遮蔽可以保护 CloudWatch 调用日志或工具调用**：调用日志会记录未经修改的输入，追踪中的 `match` 字段包含原始 PII，而工具字段（`toolUse.input`、`toolResult`、`toolSpec`）不会被敏感信息过滤器评估。
 - **依赖 Responses API 中的 `store=false` 来实现零数据保留**：除非明确将 保留模式 设置为 `none`，否则某些模型仍会为安全审查而保留数据。
 - **在数据保留 SCP 中遗漏 `CreateProject` 和 `UpdateProject`**：由于项目模式会覆盖账户模式，仅限制 `PutAccountDataRetention` 会留下通过项目绕过的漏洞。
 - **在 `regexesConfig` 中使用正则前后查找语法**：护栏自定义正则过滤器不支持前后查找匹配，并会验证失败。
 - **用单个词语测试 Bedrock 的 PII 检测**：机器学习检测器依赖上下文；没有周围文字的单个词或裸数字会降低检测准确率。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 了解 **Bedrock 敏感信息过滤器**的确切盲区：`toolUse.input`/`toolResult`/`toolSpec`、CloudWatch 模型调用日志（应使用 CloudWatch 日志数据保护），以及追踪中的 `match` 字段。
 - 了解何时使用 **Amazon Comprehend PII**（英语/西班牙语文档检测，同步最大 100 KB 并返回偏移量，或以 `*` 进行异步批量 S3 编辑）与 **Amazon Macie**（S3 存储桶安全态势，自动化抽样发现与有针对性的作业，带邻近规则的自定义数据标识符，以及 EventBridge/Security Hub 发现结果）之间的区别。
 - 牢记 **Bedrock 数据保留的优先级**（`project -> account -> model default` 中第一个非 `inherit` 的值）以及模式顺序（`none < default < aws_review < provider_data_share`）。
 - 了解 **`aws_review`** 仅在模型要求的情况下，于 AWS 内部最多保留 30 天以供 AWS 审核，绝不与模型提供商共享内容；而设置为 `none` 时，需要保留数据的模型会以 `ValidationException` 被阻止。
+:::
 
 ## 总结
 

@@ -1,14 +1,51 @@
 ---
 id: aip-l-3.4
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-3.4
 lang: ja
-title: "実践における責任ある AI: 公平性チェック、人によるレビュー、不正利用の検出"
-summary: "SageMaker Clarify によるバイアスと説明可能性の分析、Amazon A2I による人によるレビューループ、Amazon Bedrock での自動レビューと人によるレビューを使った不正利用の検出を実装します。"
+title: '実践における責任ある AI: 公平性チェック、人によるレビュー、不正利用の検出'
+summary: SageMaker Clarify によるバイアスと説明可能性の分析、Amazon A2I による人によるレビューループ、Amazon Bedrock での自動レビューと人によるレビューを使った不正利用の検出を実装します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-configure-processing-jobs.html
+  title: Fairness, model explainability and bias detection with SageMaker Clarify
+  checked: 2026-12-06
+  expect:
+  - Pre-training bias metrics
+  - shadow endpoint
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-use-augmented-ai-a2i-human-review-loops.html
+  title: Using Amazon Augmented AI for Human Review
+  checked: 2026-12-06
+  expect:
+  - low-confidence predictions
+  - built-in human review workflows
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.html
+  title: Amazon Bedrock abuse detection
+  checked: 2026-12-06
+  expect:
+  - abuse detection mechanisms
+  - automated offline abuse detection
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/automated-review-human-review.html
+  title: Automated review and human review in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - mode to aws_review
+  - Enterprise Frontier Safeguards
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 規制対象の融資機関は、AWS 上で 2 つの AI システムを稼働させています。1 つは Amazon SageMaker AI でトレーニングおよびホストされるカスタムの与信リスク分類器、もう 1 つは Amazon Bedrock 上に構築された社内の審査アシスタントです。年次のコンプライアンス監査に先立ち、リスク委員会は 3 つの問題を提起しました。第一に、チームには融資分類器のトレーニング前およびトレーニング後の公平性メトリクス、特徴量の寄与度、本番環境のドリフトのベースラインが文書化されていません。第二に、手書きの文字が読みにくいスキャン済みの住宅ローン申込書は、抽出の信頼度が低くても、依然として自動判定に直接流れています。第三に、法務部門は、Amazon Bedrock がいつ不正利用の検出のためにプロンプトと出力を保持するのか、AWS のレビュー担当者がいつフラグ付けされた書き起こしを確認できるのか、そして顧客管理のレビュープログラムや Service Control Policies がその動作をどう変えるのかを知りたがっています。自動化されたバイアスチェック、人によるレビューループ、Bedrock の安全性レビューの管理策をカバーする、責任ある AI のアーキテクチャを設計する必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -114,20 +151,24 @@ def submit_underwriting_prompt(prompt_text, application_id):
 | Bedrock の EFS または EDC | Anthropic モデルのフラグに対する、顧客が所有するレビュー | お客様のセキュリティチームまたはコンプライアンスチーム | 顧客は自社の S3 バケット内でケースを確認し、レビュー期間が終わる前に回答します |
 | Bedrock の PSP | OpenAI モデル向けの自動化された安全性レビュー | 自動化されたレビューのみ（人のレビュアーはいません） | データは顧客の S3 バケットに保持されます。AWS も OpenAI も人による確認は行いません |
 
-## よくある落とし穴
+:::predict 証拠: 抽出信頼度が低い mortgage scan が現在は自動判断に進み、監査では classifier の公平性に関する証拠も求められています。両方の指摘に対応するワークフローの変更は何ですか。
+融資判断の前に、信頼度が低い抽出結果を人による審査ワークフローに回します。適切なトレーニング段階に Clarify 分析を追加し、そのバイアス指標と特徴量の寄与度レポートを S3 に保存します。人による審査は個別の不確実な案件に対応し、分析レポートはモデルレベルの証拠を提供します。
+:::
 
+:::warning よくある落とし穴
 - **ゼロデータ保持があると CSAM のスクリーニングが無効になると想定すること。** CSAM 検出は、ZDR、EFS、EDC、または SCP の設定に関係なく、すべてのアカウントとリクエストに適用されます。フラグ付けされたペイロードは、依然として HTTP 400 の `ValidationException` でブロックされることがあり、CSAM の判定のためだけにレビューされることがあります。
 - **サードパーティのプロバイダーが保持された Bedrock の書き起こしを読むと考えること。** `aws_review` の保持や AWS による人のレビューが有効な場合でも、AWS は保持された入力と出力を内部で保存・処理し、モデルプロバイダーとはケースのメタデータ（ケース ID、ステータス、アカウント ID、結果）のみを共有します。
 - **応答しないまま EFS または EDC のケースを期限切れにさせること。** 自己レビューのプログラムでは、レビュー期間が終わる前に開いているケースに回答しないと、レビューを必要とするモデルへのアクセスが停止される可能性があります。
 - **モデルの参照なしにトレーニング後の Clarify ジョブを実行すること。** トレーニング前のバイアスのジョブに必要なのは S3 のデータセットと JSON の設定だけですが、トレーニング後のバイアス、Shapley 値、PDP には、Clarify がシャドウエンドポイントを起動してクリーンアップできるように、エンドポイント名またはモデル名が必要です。
 - **AWS アカウントのメール通知を無視すること。** Bedrock は不正利用とコンプライアンスに関する問い合わせを、AWS アカウントのメールアドレスに送信します。監視されていないメールボックスを放置すると、サービスの停止につながる可能性があります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - SageMaker Clarify のトレーニング前のバイアスメトリクス（データのみ）、トレーニング後のバイアスメトリクス（モデルの予測に加えてデータとラベル）、Shapley 値、PDP、そして一時的なシャドウエンドポイントの違いを把握してください。
 - Amazon A2I を、Textract、Rekognition、Comprehend、Transcribe、Translate、SageMaker のエンドポイントからの、信頼度の低い予測またはランダムなサンプルをレビューするための、マネージドな人が介在する（human-in-the-loop）パターンとして認識してください。
 - Bedrock の `aws_review` モードを理解してください。自動レビューは保持されたトラフィックのリクエストをまたぐパターンをスキャンし、米国およびグローバルの CRIS のトラフィックは米国でレビューされ、EU のトラフィックは EU でレビューされます。また、`aws_review` を拒否する SCP は、それを必要とするモデルを無効にすることで、人によるレビューをブロックします。
 - AWS による人のレビュー（登録していない場合のデフォルト）と、顧客が管理するレビュー（KMS で暗号化された顧客の S3 に直接書き込む Anthropic の EFS、S3 バケットを追加すると未解決のケースをコピーする EDC）、そして OpenAI の PSP（自動レビューのみ）を区別してください。
+:::
 
 ## まとめ
 

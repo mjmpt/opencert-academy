@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An enterprise engineering group is launching three generative AI workloads in the same quarter: a customer-facing support assistant with strict latency targets, an internal ticket-routing system powered by a fine-tuned Amazon Nova Pro model with bursty daytime usage, and a proprietary open-weights model requiring custom GPU partitioning and container-level monitoring. Putting every workload on standard on-demand calls causes throttling during morning peaks, while buying fixed capacity for intermittent workloads wastes budget. The architect must choose the right Bedrock endpoint, capacity model, service tier, or SageMaker AI hosting option for each workload.
+:::
 
 ## What you need to know
 
@@ -145,21 +145,70 @@ The architect maps all three workloads as follows:
 | Bedrock Provisioned Throughput | Hourly per Model Unit (0, 1, or 6 months) | Steady high volume or ineligible custom models | Cannot delete before commitment ends; bills until deleted |
 | SageMaker AI Real-Time Endpoint | Instance hours | Custom containers, GPU partitions, Clarify, adapters | You manage instance selection and scaling policies |
 
-## Common pitfalls
+:::predict A nightly document job completes in a few minutes, but the development endpoint remains allocated all day and the team expects occasional spikes during business hours. Which deployment comparison should the architect make?
+Compare on-demand billing with Provisioned Throughput using the expected utilization, required capacity, latency target, and service tier. An always-on allocation can cost more when idle, while on-demand can be a poor fit if the workload needs predictable capacity at a sustained rate. Validate the decision against the actual request pattern and the required endpoint behavior before moving production traffic.
+:::
+```oca-lab
+{
+  "id": "aip22-capacity-choice-v1",
+  "type": "branch",
+  "title": "Select an inference capacity plan",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A support classifier runs in short bursts, with long quiet periods and no fixed throughput commitment. Which initial plan matches that pattern?",
+      "choices": [
+        {
+          "label": "Buy a fixed allocation before measuring demand.",
+          "verdict": "avoid",
+          "outcome": "The team may pay for capacity that sits unused.",
+          "explain": "No sustained demand or throughput target has been established."
+        },
+        {
+          "label": "Start with on-demand inference and measure the request pattern.",
+          "verdict": "best",
+          "outcome": "The team gets a baseline without reserving idle capacity.",
+          "explain": "The workload is intermittent, so measured usage informs the next capacity decision.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Measurements now show steady high usage and a requirement for predictable capacity. What should the team evaluate next?",
+      "choices": [
+        {
+          "label": "Keep the original plan without comparing capacity options.",
+          "verdict": "avoid",
+          "outcome": "The plan may miss the new predictability requirement.",
+          "explain": "The measured workload and service objective have changed."
+        },
+        {
+          "label": "Compare Provisioned Throughput and applicable service tiers against measured demand.",
+          "verdict": "best",
+          "outcome": "The decision uses observed load and the required service behavior.",
+          "explain": "Capacity commitments and tiers should be assessed against sustained usage and latency needs."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - **Choosing `bedrock-mantle` expecting lower token rates.** Per-token pricing is identical on `bedrock-runtime` and `bedrock-mantle`; choose based on features such as Guardrails versus server-side tools and `background=true`.
 - **Ignoring `CacheWriteInputTokens` when sizing Reserved tier.** Prompt caching write tokens count against your Reserved TPM reservation alongside `InputTokenCount`, causing unexpected Standard-tier overflow if omitted.
 - **Sending application inference profile ARNs to the Responses API on `bedrock-runtime`.** That endpoint rejects application inference profiles with a 400 error on Responses API calls.
 - **Deploying custom models on demand in unsupported Regions.** Custom model on-demand deployment is restricted to `us-east-1` (Nova models) and `us-west-2` (Llama 3.3 70B Instruct).
 - **Purchasing committed Provisioned Throughput before measuring traffic.** A 1-month or 6-month commitment cannot be deleted early, and billing continues until deletion.
 - **Overlooking `ResolvedServiceTier` in CloudWatch.** Monitoring only `ServiceTier` hides when Reserved traffic overflows to the Standard tier.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish `bedrock-runtime` (InvokeModel, Converse, Guardrails, intelligent prompt routing, cross-Region profiles) from `bedrock-mantle` (server-side tools, `background=true` async Responses, Projects and Workspaces, work-queueing).
 - Know the four Bedrock service tiers (`reserved`, `priority`, `default`, `flex`), Reserved minimums (100K input TPM, 10K output TPM, 99.5% uptime target, Standard overflow), and shared vs separate quotas.
 - Know when custom models qualify for on-demand deployment (`CreateCustomModelDeployment`, `customModelDeploymentArn` as `modelId`) versus Provisioned Throughput (Model Units, 0/1/6-month commitments).
 - Know when SageMaker AI real-time endpoints beat Bedrock managed hosting (GPU partitions, custom containers, adapter inference components, Clarify explainability, instance-level autoscaling).
+:::
 
 ## Summary
 

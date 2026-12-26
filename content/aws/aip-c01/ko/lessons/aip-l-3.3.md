@@ -1,14 +1,58 @@
 ---
 id: aip-l-3.3
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-3.3
 lang: ko
-title: "거버넌스와 감사: 모델 호출 로깅, CloudTrail, 규정 준수, 태깅 및 모델 카드"
-summary: "Amazon Bedrock 모델 호출 로깅, CloudTrail 관리 및 데이터 이벤트, AWS Artifact 규정 준수 보고서, 리소스 태깅, SageMaker Model Cards를 사용하여 AWS에서 생성형 AI를 위한 감사 가능한 거버넌스 계층을 구축하는 방법을 설명합니다."
+title: '거버넌스와 감사: 모델 호출 로깅, CloudTrail, 규정 준수, 태깅 및 모델 카드'
+summary: Amazon Bedrock 모델 호출 로깅, CloudTrail 관리 및 데이터 이벤트, AWS Artifact 규정 준수 보고서, 리소스 태깅, SageMaker Model Cards를 사용하여 AWS에서 생성형 AI를 위한 감사 가능한
+  거버넌스 계층을 구축하는 방법을 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html
+  title: Monitor model invocation using CloudWatch Logs and Amazon S3
+  checked: 2026-12-06
+  expect:
+  - model invocation logging
+  - CloudWatch Logs destinations
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html
+  title: Monitor Amazon Bedrock API calls using CloudTrail
+  checked: 2026-12-06
+  expect:
+  - management events
+  - stream-completion event
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/compliance-validation.html
+  title: Compliance validation for Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - AWS Artifact
+  - regulated workloads
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/tagging.html
+  title: Tagging Amazon Bedrock resources
+  checked: 2026-12-06
+  expect:
+  - cost allocation tags
+  - TagResource request
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html
+  title: Amazon SageMaker Model Cards
+  checked: 2026-12-06
+  expect:
+  - Model Registry
+  - risk rating
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 기업 헬스케어 분석 부서가 AWS에서 생성형 AI 포털을 출시하기 전에, 내부 감사팀과 FinOps 팀이 네 가지 거버넌스 요구 사항을 제시합니다. 첫째, 컴플라이언스 팀은 감사와 Athena 쿼리에 사용할 수 있도록 `bedrock-runtime`에서 발생하는 모든 프롬프트, 모델 출력, 호출자 신원, 토큰 수의 완전한 기록을 보관해야 합니다. 둘째, 보안 운영팀은 컨트롤 플레인 변경, 지식 기반 및 가드레일 데이터 플레인 호출을 추적하는 API 수준의 감사 추적과, 토큰 계산 이벤트를 이중으로 세지 않는 정확한 스트리밍 호출 수를 원합니다. 셋째, 외부 감사인은 Amazon Bedrock에 대한 제3자 SOC 및 ISO 규정 준수 보고서를 요청합니다. 넷째, FinOps는 에이전트와 프로젝트 전반에 걸친 비용 할당 태그를 요구하며, 모델 위험 관리 팀은 사용자 지정 모델에 대해 의도된 용도, 위험 등급, 평가 결과를 표준화된 문서로 남기도록 요구합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -107,21 +151,25 @@ print(current_tags["tags"])
 
 `PutModelInvocationLoggingConfiguration`이 암호화된 S3 버킷에 gzip 로그를 전달하도록 설정하면, 감사인은 종단 간 가시성을 확보합니다. CloudTrail은 누가 `RetrieveAndGenerate`와 `ApplyGuardrail`을 호출했는지 증명하고, 호출 로그는 `identity.arn`별 정확한 텍스트와 토큰 수를 보존하며, 태그는 부서별로 지출을 귀속시키고, Model Cards는 승인된 위험 등급을 문서화합니다.
 
-## 흔한 실수
+:::predict 증거: 재무팀은 Bedrock 비용을 부서별로 분류할 수 없고, 감사자는 retrieval 응답을 호출자와 연결할 수 없습니다. 팀은 어떤 기록을 마련해야 합니까?
+부서별 비용 할당 태그를 지정하고 결제 보고서에서 활성화합니다. 또한 관련 retrieval 및 가드레일 API 호출에 대한 CloudTrail 기록을 보존하고 감사 용도로 접근을 통제합니다. 태그는 비용을 분류하고 CloudTrail은 호출자와 작업에 대한 증거를 제공합니다.
+:::
 
+:::warning 흔한 실수
 - **스트리밍 호출을 CloudTrail에서 이중으로 세는 것.** `AwsApiCall`과 `AwsServiceEvent` 스트림 완료 이벤트를 모두 세면 보고된 호출량이 두 배가 됩니다. 호출 수와 권한 검사에는 항상 `eventType = "AwsApiCall"`로 필터링하세요.
 - **호출 로깅이 `bedrock-mantle`이나 리전 간 버킷을 캡처할 것이라고 기대하는 것.** 모델 호출 로깅은 `bedrock-runtime` 호출만 기록하며, CloudWatch 로그 그룹이나 S3 버킷이 정확히 같은 계정과 리전에 있어야 합니다.
 - **호출 로깅 버킷에 S3 ACL을 활성화된 상태로 두는 것.** `bedrock.amazonaws.com`에 `s3:PutObject`를 허용하는 버킷 정책은 버킷 ACL이 비활성화되지 않으면 적용되지 않습니다.
 - **`InvokeAgent`나 `Retrieve`가 기본적으로 CloudTrail에 나타난다고 가정하는 것.** `InvokeModel`과 `Converse`와 달리, 에이전트, 플로우, 프롬프트, 가드레일 및 지식 기반 런타임 작업은 명시적인 고급 이벤트 선택기가 필요한 데이터 이벤트입니다.
 - **CloudTrail의 `assessments` 배열 위치를 특정 가드레일에 매핑하는 것.** 여러 가드레일이 적용되면 CloudTrail은 평가 순서를 보장하지 않으며 평가별 가드레일 ID도 포함하지 않습니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - **모델 호출 로깅**이 기록하는 대상(`bedrock-runtime`의 `Converse`, `ConverseStream`, `InvokeModel`, `InvokeModelWithResponseStream`), 100 KB 인라인 JSON 임계값(더 큰 JSON이나 바이너리는 S3로 이동), 자동 생성되는 `identity.arn`과 호출자가 제공하는 `requestMetadata`의 차이를 알아야 합니다.
 - **CloudTrail** 이벤트 분류를 알아야 합니다. `InvokeModel`과 `Converse`는 관리 이벤트(기본적으로 로깅됨)이며, `InvokeAgent`, `Retrieve`, `RetrieveAndGenerate`, `InvokeFlow`, `RenderPrompt`, `ApplyGuardrail`은 명시적인 고급 이벤트 선택기가 필요한 데이터 이벤트입니다.
 - **스트림 완료 `AwsServiceEvent`** 패턴(`serviceEventDetails.parentRequestId`, `AdditionalEventData`의 토큰 수, `AwsApiCall`로 필터링)을 알아야 합니다.
 - 제3자 감사 보고서를 위한 **AWS Artifact**와 **AWS Services in Scope by Compliance Program**을 알아야 합니다.
 - **SageMaker Model Cards** 스키마 섹션, `risk_rating` 값(`Unknown`, `Low`, `Medium`, `High`), 콘텐츠 편집 시 불변 버전 관리, Model Registry 통합을 알아야 합니다.
+:::
 
 ## 요약
 

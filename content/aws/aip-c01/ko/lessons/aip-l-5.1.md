@@ -1,14 +1,57 @@
 ---
 id: aip-l-5.1
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-5.1
 lang: ko
-title: "모델과 RAG 평가: 자동 작업, LLM-as-a-judge, 지식 기반 평가"
-summary: "프로그래밍 방식 모델 평가, LLM-as-a-judge 점수 매기기, RAG 평가, S3 평가 보고서를 사용하여 Amazon Bedrock에서 체계적인 평가 파이프라인을 설계하는 방법을 설명합니다."
+title: '모델과 RAG 평가: 자동 작업, LLM-as-a-judge, 지식 기반 평가'
+summary: 프로그래밍 방식 모델 평가, LLM-as-a-judge 점수 매기기, RAG 평가, S3 평가 보고서를 사용하여 Amazon Bedrock에서 체계적인 평가 파이프라인을 설계하는 방법을 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html
+  title: Evaluate the performance of Amazon Bedrock resources
+  checked: 2026-12-06
+  expect:
+  - semantic robustness
+  - Programmatic model evaluation jobs
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-automatic.html
+  title: Creating an automatic model evaluation job in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - automatic model evaluation job
+  - prompt datasets
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-judge.html
+  title: Evaluate model performance using another LLM as a judge
+  checked: 2026-12-06
+  expect:
+  - generator model
+  - evaluator model
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-kb.html
+  title: Evaluate the performance of RAG sources using Amazon Bedrock evaluations
+  checked: 2026-12-06
+  expect:
+  - Retrieve only
+  - Retrieve and generate
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-report.html
+  title: Review model evaluation job reports and metrics in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - Model evaluation home page
+  - Amazon S3 bucket
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 컴플라이언스 엔지니어링 팀은 내부 정책 어시스턴트를 구동하는 기반 모델과 검색 백엔드를 모두 업그레이드할 계획입니다. 이해관계자들은 수동 데모로는 잘못된 답변이 관련 없는 검색 구절 때문인지 아니면 모델의 약한 종합 능력 때문인지 드러나지 않기 때문에, 임시 점검 방식에 불만족하고 있습니다. 게다가 팀은 Amazon Bedrock 기반 모델을 사용자 지정 모델 및 Bedrock 밖에서 실행되는 외부 모델과 비교하고, 거버넌스 검토를 위해 감사 가능한 보고서를 저장하기를 원합니다. 모델과 RAG 파이프라인을 객관적으로 벤치마크하기 위해 적절한 Amazon Bedrock 평가 워크플로를 선택해야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -105,20 +148,24 @@ print(json.dumps({"pair": pair, "sample": sample}, indent=2))
 
 팀은 먼저 **검색만** 평가를 실행하여 두 Knowledge Base 구성을 비교하고, `groundTruthContexts`에 대해 검색 일치도를 확인합니다. 점수가 더 높은 검색기를 확정한 뒤, Bedrock 생성기 후보들에 대해 **검색과 생성** 평가를 실행하고, 외부 모델에서 미리 수집한 응답을 사용하는 LLM-as-a-judge 작업도 실행합니다. 콘솔에서는 지표 요약 카드의 히스토그램과 처음 다섯 프롬프트의 설명을 검사하고, 작업 상태가 `Ready`가 되면 전체 S3 보고서를 내려받아 점수 대 비용 균형이 가장 좋은 모델을 선택합니다.
 
-## 흔한 실수
+:::predict RAG 평가에서 retrieve-only 관련성 점수는 높지만 retrieve-and-generate 실행의 groundedness는 낮습니다. 검토자는 어느 단계를 먼저 살펴봐야 합니까?
+생성된 답변을 검색된 구절과 대조하고 generation 구성을 살펴보십시오. 검색 관련성은 유용한 맥락이 도착했음을 나타내며, 낮은 groundedness는 응답이 그 맥락을 사용한 방식에 문제가 있음을 시사합니다. 회귀 원인을 찾을 때 두 평가 단계를 분리해서 검토하십시오.
+:::
 
+:::warning 흔한 실수
 - **잘못된 답변을 디버깅할 때 종단 간 RAG 평가만 실행하는 것.** 검색만 평가하는 작업을 건너뛰면, 오류가 누락된 검색 조각에서 왔는지 생성기의 환각에서 왔는지 구별할 수 없습니다.
 - **RAG 평가 데이터 세트에서 기준 정답을 빠뜨리는 것.** RAG 평가에는 평가기가 일치도를 검증할 수 있도록 기대되는 검색 텍스트와 기대 응답이 필요합니다.
 - **콘솔이 모든 프롬프트에 대한 설명을 보여 줄 것이라고 기대하는 것.** 지표 요약 카드는 데이터 세트의 처음 다섯 프롬프트에 대해서만 설명을 보여 줍니다. 전체 결과는 Amazon S3에서 가져오세요.
 - **Bedrock 콘솔에서 OpenAI Responses API 생성기를 선택하려고 하는 것.** `bedrock-mantle`에서 OpenAI Responses API로 호출되는 모델은 AWS CLI와 Bedrock API를 통해서만 평가 작업에서 지원됩니다.
 - **외부 모델을 불필요하게 다시 호출하는 것.** Bedrock이 아닌 모델을 평가할 때는, Bedrock이 모델 호출을 건너뛰고 바로 평가하도록 해당 모델의 추론 응답 데이터를 프롬프트 데이터 세트에 포함하세요.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 자동 모델 평가(내장 또는 사용자 지정 프롬프트 데이터 세트, 의미적 견고성 같은 지표)와 LLM-as-a-judge(생성기와 평가기 두 모델, 내장 대 사용자 지정 지표, 콘솔 히스토그램과 처음 5개 설명 대 전체 S3 보고서)를 구별하세요.
 - 호출을 건너뛰도록 자신의 추론 응답 데이터를 가져와서, Bedrock이 아닌 모델과 외부 RAG 소스를 평가하는 방법을 알아야 합니다.
 - 검색만 RAG 평가와 검색과 생성 RAG 평가 중 언제 무엇을 선택할지, 그리고 기준 정답 요건을 알아야 합니다.
 - 생성기 모델로 지원되는 여섯 가지 Bedrock 모델 유형과, 작업 상태가 `Ready`가 되면 전체 평가 출력이 어디에 있는지 기억하세요.
+:::
 
 ## 요약
 

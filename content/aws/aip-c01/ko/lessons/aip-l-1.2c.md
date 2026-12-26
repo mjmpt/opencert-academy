@@ -1,14 +1,57 @@
 ---
 id: aip-l-1.2c
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-1.2
 lang: ko
-title: "파운데이션 모델 사용자 지정과 수명 주기 관리"
-summary: "미세 조정, 강화 미세 조정, 모델 증류, 사용자 지정 모델 가져오기, SageMaker JumpStart 미세 조정, Model Registry 버전 관리 및 배포 중에서 선택하는 방법을 다룹니다."
+title: 파운데이션 모델 사용자 지정과 수명 주기 관리
+summary: 미세 조정, 강화 미세 조정, 모델 증류, 사용자 지정 모델 가져오기, SageMaker JumpStart 미세 조정, Model Registry 버전 관리 및 배포 중에서 선택하는 방법을 다룹니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html
+  title: Customize your model to improve its performance for your use case
+  checked: 2026-12-06
+  expect:
+  - Supervised fine-tuning
+  - Reinforcement fine-tuning
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-distillation.html
+  title: Customize a model with distillation in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - synthetic data
+  - requestMetadata
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/import-pre-trained-model.html
+  title: Import a pre-trained model into Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - custom model import jobs
+  - proprietary model weights
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html
+  title: Model Registration Deployment with Model Registry
+  checked: 2026-12-06
+  expect:
+  - Model Registry
+  - approval status
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-fine-tune.html
+  title: Fine-Tune a Model
+  checked: 2026-12-06
+  expect:
+  - transfer learning
+  - model.tar.gz
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 의료 소프트웨어 공급업체는 임상 퇴원 요약을 엄격한 기관 JSON 스키마에 맞게 정리하는 추출 모델이 필요합니다. 대형 플래그십 모델에 프롬프트를 보내면 정확도는 높지만, 토큰당 추론 비용과 응답 지연 시간이 프로덕션 예산을 초과합니다. 한편 다른 팀은 이미 Amazon SageMaker AI에서 독자적인 오픈 웨이트 모델을 학습시켰으며, 모델이 프로덕션에 도달하기 전에 통합된 추론, 엄격한 버전 계보, 공식 배포 승인을 원합니다. 각 팀에 맞는 사용자 지정 방식을 선택하고, 버전이 관리되는 수명 주기 거버넌스를 세워야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -85,20 +128,28 @@ print(response["output"]["message"]["content"][0]["text"])
 
 한편 데이터 과학 팀은 SageMaker 파이프라인에서 미세 조정된 JumpStart `model.tar.gz` 아티팩트를 SageMaker Model Registry의 Model Group에 등록합니다. 검토자는 첨부된 학습 지표와 Model Card를 확인하고 모델 버전의 승인 상태를 업데이트합니다. 그러면 CI/CD 파이프라인이 승인된 버전을 스테이징을 거쳐 프로덕션으로 승격하거나, 오픈 웨이트 또는 Nova 사용자 지정 모델을 Amazon Bedrock으로 가져와 통합 호출에 사용합니다.
 
-## 흔한 실수
+:::predict 지원팀은 현재 모델이 계획보다 비싸 작은 모델을 원합니다. 후보는 distillation을 완료했지만, holdout 집합에서 필수 필드를 더 자주 누락합니다. 현재 모델을 교체해야 합니까?
+아니요. 비용 목표가 응답 계약보다 우선할 수 없습니다. 실패를 조사하고 후보나 예시를 수정한 뒤 배포 전에 holdout 요구 사항으로 평가를 반복하는 동안 현재 버전을 유지하십시오.
+:::
 
+측정된 격차에 따라 customization을 선택하십시오. 프롬프트와 retrieval로 필요한 맥락과 형식을 제공할 수 있다면 입증된 이득 없이 추가 학습만 늘어납니다. 반복 가능한 응답 패턴을 가르칠 labeled example이 필요할 때는 supervised fine-tuning이 적합합니다. 정의된 기준으로 출력을 평가하는 학습 신호가 있는 사용 사례에는 reinforcement fine-tuning이 맞습니다. distillation은 더 큰 모델이 생성한 학습 예시로 작은 모델에 동작을 전달할 수 있지만, 팀은 해당 예시와 결과 모델을 검토해야 합니다. Custom 모델 import와 SageMaker JumpStart는 서로 다른 제어 경로를 제공하므로 선택 전에 hosting 및 수명 주기 책임을 비교하십시오.
+
+각 후보와 함께 dataset 출처 및 평가 근거를 보관하십시오. 학습 예시와 동작 확인용 holdout 사례를 분리하고 customization을 정당화한 정확한 작업에서 실패를 살펴보십시오. 학습 작업 성공은 작업이 완료되었다는 뜻일 뿐 애플리케이션에 적합한 모델임을 보여주지 않습니다. Model Registry에서 후보 버전을 관리하고 배포를 의도적이고 검토 가능한 단계로 만드십시오. 출시 후 평가 때 사용한 품질 지표와 운영 신호를 계속 관찰하십시오. 성능이 허용 범위 아래로 떨어지면 최신 버전이 자동으로 더 낫다고 여기지 말고 문서화된 롤백 또는 재학습 절차를 따르십시오.
+
+:::warning 흔한 실수
 - **일치하지 않는 호출 로그에서 증류하는 것.** 호출 로그의 프롬프트-응답 쌍을 재사용한다면, 증류 작업에 구성된 교사 모델이 로그에 기록된 모델과 일치해야 합니다. 그렇지 않으면 로그가 무시됩니다.
 - **증류에서 합성 데이터 요금을 간과하는 것.** Bedrock 데이터 합성을 활성화하면 데이터 세트가 최대 15,000쌍까지 늘어나며, 계정에는 교사 모델의 온디맨드 추론 요금이 청구됩니다.
 - **SageMaker JumpStart 학습 데이터를 다른 리전에 두는 것.** 교차 리전 요청은 지원되지 않으므로, S3 학습 버킷은 SageMaker 환경과 같은 AWS 리전에 있어야 합니다.
 - **다중 GPU 인스턴스에서 배치 크기 조정을 잊는 것.** `p3.8xlarge`(GPU 4개) 같은 다중 GPU 인스턴스에서는 전체 배치 크기를 GPU 전체에 나누거나, GPU당 배치 크기에 GPU 수를 곱해야 합니다.
 - **Nova와 오픈 소스 모델에 잘못된 Bedrock 가져오기 워크플로를 사용하는 것.** 오픈 웨이트(Llama, Mistral AI)는 사용자 지정 모델 가져오기 작업을 사용하고, SageMaker에서 학습한 Amazon Nova 모델은 전문화된 SageMaker 학습 레시피와 Bedrock 사용자 지정 모델 생성이 필요합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - Bedrock 사용자 지정 방식을 요구 사항에 맞출 수 있어야 합니다. 지도 미세 조정(레이블 쌍), 강화 미세 조정(Lambda 보상 함수), 모델 증류(`.jsonl` 프롬프트 또는 `requestMetadata`로 필터링된 호출 로그를 사용한 교사-학생 압축)가 여기에 해당합니다.
 - Bedrock의 두 가지 가져오기 경로를 알아야 합니다. 오픈 소스 FM은 사용자 지정 모델 가져오기 작업을, 미세 조정된 Amazon Nova 모델은 전문화된 SageMaker AI 레시피와 사용자 지정 모델 생성을 사용합니다.
 - SageMaker JumpStart 미세 조정 요구 사항을 기억해야 합니다. `fine-tunable: Yes`, 같은 리전의 S3 버킷, `data.csv` 대 `.jpg` 하위 디렉터리, `Epochs`/`Learning rate`/`Batch size`, `model.tar.gz` 출력이 해당합니다.
 - SageMaker Model Registry 개념을 알아야 합니다. Model Package Group, 모델 버전, Collections, Model Cards, 계보, 스테이징 구조, 승인 상태, CI/CD 자동화가 여기에 해당합니다.
+:::
 
 ## 요약
 

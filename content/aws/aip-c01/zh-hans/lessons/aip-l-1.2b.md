@@ -1,14 +1,57 @@
 ---
 id: aip-l-1.2b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-1.2
 lang: zh-hans
-title: "灵活切换模型、跨区域推理与弹性工作流"
-summary: "借助 AWS AppConfig 和推理配置文件解耦模型选择，使用跨区域推理实现跨区域扩展，并在 Step Functions 中构建弹性错误处理。"
+title: 灵活切换模型、跨区域推理与弹性工作流
+summary: 借助 AWS AppConfig 和推理配置文件解耦模型选择，使用跨区域推理实现跨区域扩展，并在 Step Functions 中构建弹性错误处理。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/appconfig/latest/userguide/what-is-appconfig.html
+  title: What is AWS AppConfig?
+  checked: 2026-12-06
+  expect:
+  - AI model invocation configurations
+  - StartConfigurationSession
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html
+  title: Route model inference requests across AWS Regions with cross-Region inference
+  checked: 2026-12-06
+  expect:
+  - Global cross-Region inference
+  - additionalEventData.inferenceRegion
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/geographic-cross-region-inference.html
+  title: Geographic cross-Region inference
+  checked: 2026-12-06
+  expect:
+  - bedrock:InferenceProfileArn
+  - CreateModelInvocationJob
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles.html
+  title: Set up a model invocation resource using inference profiles
+  checked: 2026-12-06
+  expect:
+  - Application inference profiles
+  - system-defined
+- url: https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html
+  title: Handling errors in Step Functions workflows
+  checked: 2026-12-06
+  expect:
+  - JitterStrategy
+  - States.TaskFailed
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一个面向全球客户的支持平台上个月发生了两起事故。第一起是推理流量激增，触及了 `us-east-1` 的区域容量上限；由于模型 ID 被硬编码，运维人员无法在不进行完整 CI/CD 代码部署的情况下转移流量。第二起是模型端点超时，编排工作流立即崩溃，而没有带抖动地重试，也没有切换到更轻量的备用路径。您需要重新设计模型访问方式，使团队无需重新部署代码即可动态切换模型，在合规规则范围内跨区域分发推理，并在 AWS Step Functions 中妥善处理故障。
+:::
 
 ## 核心知识
 
@@ -108,20 +151,74 @@ AWS AppConfig 在灵活性之外还提供内置的安全控制：
 
 如果 `InvokeBedrock` 遇到暂时性限流，Step Functions 会使用上限为 8 秒的 `FULL` 抖动最多重试三次。如果故障持续存在，或 10 秒的 `TimeoutSeconds` 限制已经到期，`Catch` 块会将输入保留在 `$.errorInfo` 下，并干净地路由到 `FallbackModelOrStaticReply`；同时，AppConfig 验证器和 CloudWatch 告警会保护模型切换免受错误部署的影响。
 
-## 常见误区
+:::predict 计划工作负载期间，已配置的模型受到限流。现有跨区域配置文件，但请求包含受监管的客户数据。工作流应立即通过该配置文件重试吗？
+首先确认该配置文件和目标区域已获准用于此类数据和工作负载。如果已获准，则按设计执行有界重试并记录推理区域。否则停止处理，显示清晰且可采取行动的失败信息，并将问题转交服务负责人。
+:::
 
+将模型切换视为具有明确契约的配置变更。应用应读取经过验证的配置，记录处理请求的模型和推理配置文件，并保留先前已知良好的配置以便回滚。AWS AppConfig 可以分发配置，但不能证明新模型会生成可接受的回答。变更设置前，应使用同一组经过评审的示例对拟用目标进行测试。变更记录应标明负责人、验证证据、预期影响和回滚触发条件。
+
+跨区域推理可以帮助在受支持的区域间路由请求，但设计评审必须考虑模型配置文件、数据处理要求以及实际使用的区域。试用后，使用请求元数据和服务记录了解路由行为。在 Step Functions 工作流中，重试前先对错误分类。暂时性服务故障可能适合采用带退避机制的有界重试；无效输入或权限失败需要修正，而不是反复调用。为工作流设置终止路径，记录失败阶段并允许操作员采取措施。这样可以让弹性行为可观测，避免重试掩盖配置故障。
+
+```oca-lab
+{
+  "id": "aip12b-branch-01",
+  "type": "branch",
+  "title": "评审运维决策",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "通过 AppConfig 提议更改模型。新设置开始处理请求之前必须完成什么？",
+      "choices": [
+        {
+          "label": "根据经过评审的工作负载验证候选模型，并定义回滚方案。",
+          "verdict": "best",
+          "outcome": "配置变更有证据支持，也有恢复路径。",
+          "explain": "配置分发工具不会验证模型行为。",
+          "next": "second"
+        },
+        {
+          "label": "更改模型标识符，并依赖第一条线上请求来验证。",
+          "verdict": "avoid",
+          "outcome": "用户成了第一批评估样本。",
+          "explain": "配置发布前需要先进行验证。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "请求在获准的跨区域配置文件上遇到暂时性限流错误。工作流应如何处理？",
+      "choices": [
+        {
+          "label": "无限重试且不记录尝试次数。",
+          "verdict": "avoid",
+          "outcome": "工作流可能放大故障并掩盖路由情况。",
+          "explain": "重试需要有界，并保留运维证据。"
+        },
+        {
+          "label": "应用有界重试策略，并记录所选推理区域。",
+          "verdict": "best",
+          "outcome": "重试仍然受控且可追踪。",
+          "explain": "目标区域已获准时，暂时性错误可以按设计进行重试。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见误区
 - **在 IAM 或 SCP 中，对地理配置文件只允许源区域。** 除非 IAM 策略和 SCP 允许目标区域，或包含 `bedrock:InferenceProfileArn` 例外，否则跨区域推理将失败。
 - **尝试将 Provisioned Throughput 附加到推理配置文件。** 推理配置文件不支持 Provisioned Throughput。
 - **在 Step Functions 重试中省略 `JitterStrategy: "FULL"`。** 不带抖动的指数重试会在并发执行之间同步，从而加剧限流。
 - **假定 `States.ALL` 能捕获所有错误。** `States.ALL` 无法捕获 `States.Runtime` 或 `States.DataLimitExceeded`，而 `States.TaskFailed` 不包括 `States.Timeout`。
 - **在严格的数据驻留规则下使用全球跨区域推理。** 全球配置文件会路由到全球任何受支持的商业区域；当处理必须保留在美国、欧盟或亚太边界之内时，应选择地理配置文件。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 了解何时使用 AWS AppConfig 的 AI 模型调用配置和提示词配置（无需重新部署代码即可动态更新模型和提示词、验证器、基于告警的自动回滚，以及本地 Agent 与 `StartConfigurationSession` 和 `GetLatestConfiguration` 之间的区别）。
 - 对比地理跨区域推理（驻留边界、标准定价、目标区域或 `bedrock:InferenceProfileArn` 的 SCP 规则）与全球跨区域推理（全球商业区域、约 10% 的节省、`"aws:RequestedRegion": "unspecified"` 的 SCP）。
 - 了解 CloudTrail 会在源区域记录跨区域请求，并通过 `additionalEventData.inferenceRegion` 标识处理发生的位置；了解应用推理配置文件可包装单区域或系统定义的跨区域配置文件，以便按标签跟踪成本。
 - 理解 Step Functions 的 `Retry`（`BackoffRate`、`MaxDelaySeconds`、`JitterStrategy`）和 `Catch`（`ResultPath`、`States.TaskFailed`、`States.Timeout`）的执行顺序（重试先于捕获执行）。
+:::
 
 ## 总结
 

@@ -1,14 +1,51 @@
 ---
 id: aip-l-5.2
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-5.2
 lang: ja
-title: "API エラー、クォータ、エージェントのトレース、ファインチューニングジョブのトラブルシューティング"
-summary: "Amazon Bedrock の API ステータスコード、クォータによるスロットリングと一時的な容量制限の違い、VPC のアイドル接続の切断、エージェントのオーケストレーションのトレース、ファインチューニングの失敗を診断する方法を解説します。"
+title: API エラー、クォータ、エージェントのトレース、ファインチューニングジョブのトラブルシューティング
+summary: Amazon Bedrock の API ステータスコード、クォータによるスロットリングと一時的な容量制限の違い、VPC のアイドル接続の切断、エージェントのオーケストレーションのトレース、ファインチューニングの失敗を診断する方法を解説します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/troubleshooting-api-error-codes.html
+  title: Troubleshooting Amazon Bedrock API Error Codes
+  checked: 2026-12-06
+  expect:
+  - transient capacity error
+  - fixed idle connection timeout
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/quotas.html
+  title: Quotas for Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - throttled by requests per minute
+  - per-model quota allocations
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents-test.html
+  title: Test and troubleshoot agent behavior
+  checked: 2026-12-06
+  expect:
+  - PrepareAgent request
+  - step-by-step reasoning process
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/fine-tuning-troubleshooting.html
+  title: Troubleshooting model customization issues
+  checked: 2026-12-06
+  expect:
+  - conform to JSONL format
+  - s3:PutObject permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 Amazon Bedrock 上で稼働している本番のサポートアシスタントが、朝のピーク時のトラフィック中に失敗し始めました。NAT Gateway を経由して外部に出る Amazon EKS のポッドは、HTTP 429、503、529 のエラーを報告しており、アイドル状態の後の最初のリクエストでは 70 秒のコールドスタートの遅延も発生しています。同じ週に、ある開発者がエージェントの指示とアクショングループを作業用ドラフトで更新しましたが、テストの呼び出しは依然として以前の構成のように振る舞います。一方、夜間のモデルカスタマイズジョブは、トレーニングが始まる前の検証で失敗しています。アカウントのクォータの上限と一時的な容量エラーを切り分け、アイドル接続の切断を修正し、エージェントのオーケストレーションの手順をトレースし、ファインチューニングのエラーを特定する必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -106,20 +143,24 @@ for event in response["completion"]:
 | HTTP 529 `overloaded_error` | モデルの提供容量の一時的な不足 | `Retry-After` レスポンスヘッダーを確認 | ジッター付きのバックオフ、クライアントのリトライの時間差、クロスリージョン推論 |
 | 70 秒以上の停止またはリセット | NAT、VPC エンドポイント、NLB での 350 秒のアイドル TCP の切断 | VPC におけるアイドル接続プールの挙動を確認 | `tcp_keepalive=True` と `net.ipv4.tcp_keepalive_time=45` を一緒に設定 |
 
-## よくある落とし穴
+:::predict クライアントが埋め込みモデルから HTTP 429 応答を受け取っていますが、トークン使用量は少ない状態です。オペレーターはどのクォータを確認すべきですか？
+埋め込みモデルの requests per minute クォータを確認してください。このトラブルシューティング事例では埋め込みモデルが RPM によって制限されるため、トークン使用量が少なくてもリクエスト率のスロットリングは起こり得ます。
+:::
 
+:::warning よくある落とし穴
 - **埋め込みモデルに TPM の引き上げをリクエストすること。** 埋め込みモデルは、1 分あたりのトークン数（TPM）ではなく、1 分あたりのリクエスト数（RPM）によってスロットリングされるため、RPM のクォータに対して容量をリクエストしてください。
 - **Linux カーネルを調整せずに SDK のキープアライブを有効にすること。** Linux のデフォルトは `net.ipv4.tcp_keepalive_time=7200` のため、`tcp_keepalive=True` だけでは、350 秒の NAT または VPC エンドポイントのタイムアウトより前に、決して発動しません。
 - **`PrepareAgent` を呼び出さずにエージェントのドラフトをテストすること。** 作業用ドラフトへの編集は、エージェントを prepare して `preparedAt` を検証するまで有効になりません。
 - **AWS CLI から `InvokeAgent` をテストしようとすること。** AWS CLI は `InvokeAgent` をサポートしていません。コンソールのテストウィンドウか、AWS SDK を使ってください。
 - **ファインチューニングのデータセットに空行や KMS の不足を残すこと。** 空行は JSONL の解析を壊します。また、お客様管理の KMS を使うバケットでは、`s3:GetObject`、`s3:ListBucket`、`s3:PutObject` と一緒に `kms:Decrypt` が必要です。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - HTTP 429 の `ThrottlingException`（アカウントのクォータ）と、HTTP 503 の `ServiceUnavailable` または HTTP 529 の `overloaded_error`（一時的なサービスまたはモデルの容量）の正確な違いを把握してください。また、`bedrock-runtime` と `bedrock-mantle` がクォータを別々に追跡することも把握してください。
 - 埋め込みモデルは TPM のクォータではなく RPM のクォータを使うこと、そしてクォータの引き上げは自動では行われないことを覚えてください。
 - VPC のアイドル接続のタイムアウトの修正の両方（`tcp_keepalive=True` と、350 秒より短い OS の `net.ipv4.tcp_keepalive_time`）を把握してください。
 - エージェントのテストのライフサイクル（`DRAFT`、`PrepareAgent`、`GetAgent` の `preparedAt`、`TSTALIASID`、`enableTrace=True`、アクショングループやナレッジベースの切り替え）と、ファインチューニングの失敗に対する S3、KMS、JSONL、トークン上限のチェックを把握してください。
+:::
 
 ## まとめ
 

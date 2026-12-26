@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A legal analytics team runs three non-interactive workloads every week: overnight extraction across 1.5 million contract clauses using a foundation model, a custom PyTorch document-classifier container that sits idle for hours between brief bursts, and a multimodal document parser that receives 450 MB PDF bundles taking up to 25 minutes per job. Running real-time instances around the clock wastes money during idle hours, while synchronous API gateways time out on 25-minute jobs. You must select among Amazon Bedrock batch inference, Amazon SageMaker Serverless Inference, and Amazon SageMaker Asynchronous Inference.
+:::
 
 ## What you need to know
 
@@ -106,19 +106,23 @@ The legal analytics team executes its three workloads with this architecture:
 | SageMaker Serverless Inference | Sync request; up to 6144 MB RAM | Scales to 0; cold starts (`OverheadLatency`) unless Provisioned Concurrency | CPU-only managed containers (max 10 GB image) | No GPUs, no VPC config, no private registries, no rollback from real-time |
 | SageMaker Asynchronous Inference | Up to 1 GB S3 payload; up to 1 hour runtime | Queued requests; instance count can autoscale to 0 | Full SageMaker instances (CPU or GPU) | Endpoint accepts only `InvokeEndpointAsync` once `AsyncInferenceConfig` is set |
 
-## Common pitfalls
+:::predict A claims team submits a large archive each evening, and analysts need results by the next morning. A separate customer chat feature must respond during each interaction. Which inference pattern fits each workload?
+Use batch inference for the queued archive when its completion window is acceptable, and use a synchronous real-time path for chat. If an interactive request can take longer and tolerate a queued response, evaluate asynchronous inference against its payload and latency requirements. The workload schedule and response contract determine the choice, not a single preference for one endpoint.
+:::
 
+:::warning Common pitfalls
 - **Using `Converse` format with `toolConfig` in Bedrock batch inference.** Records containing `toolConfig` fail with a 400 error under `Converse` batch mode; switch to `InvokeModel` invocation type when batch jobs require tool definitions.
 - **Trying to convert a SageMaker real-time endpoint to serverless.** Updating an instance-based real-time endpoint to serverless throws a `ValidationError`, and converting serverless to real-time is one-way.
 - **Deploying GPU or VPC-isolated models on SageMaker Serverless Inference.** Both GPUs and VPC configurations are excluded on Serverless Inference; use real-time or asynchronous endpoints instead.
 - **Spawning multiple workers inside a serverless container.** Unlike real-time containers, serverless containers should run one worker and load one copy of the model to stay within the 6 GB RAM ceiling.
 - **Polling `GetModelInvocationJob` continuously for batch completion.** Frequent polling consumes compute and risks API throttling; trigger downstream steps from Amazon EventBridge events.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know that Bedrock batch inference reads and writes Amazon S3, rejects `toolConfig` on `Converse` jobs (requiring `InvokeModel` instead), does not run on provisioned models, and integrates with EventBridge for state changes.
 - Know SageMaker Serverless Inference limits (1024 to 6144 MB RAM, 5 GB ephemeral storage, 10 GB container max, 200 max concurrency per endpoint, 500 or 1,000 Regional account concurrency, `OverheadLatency`, Provisioned Concurrency, and excluded features like GPUs and VPCs).
 - Know SageMaker Asynchronous Inference specs (up to 1 GB payload via S3, up to 1 hour processing time, `AsyncInferenceConfig` in `CreateEndpointConfig`, `InvokeEndpointAsync`, SNS notifications, and autoscaling to zero).
+:::
 
 ## Summary
 

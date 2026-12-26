@@ -1,14 +1,63 @@
 ---
 id: aip-l-2.1b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-2.1
 lang: ja
-title: "ツール利用、マルチエージェントの協働、Amazon Bedrock AgentCore"
-summary: "Converse API のツール呼び出し、スーパーバイザーエージェントとコラボレーターエージェント、セッションをまたぐメモリ、Amazon Bedrock AgentCore を使って、AWS 上のエージェントワークフローを設計する方法を解説します。"
+title: ツール利用、マルチエージェントの協働、Amazon Bedrock AgentCore
+summary: Converse API のツール呼び出し、スーパーバイザーエージェントとコラボレーターエージェント、セッションをまたぐメモリ、Amazon Bedrock AgentCore を使って、AWS 上のエージェントワークフローを設計する方法を解説します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/tool-use.html
+  title: Use a tool to complete an Amazon Bedrock model response
+  checked: 2026-12-06
+  expect:
+  - Client-side tool use
+  - Server-side tool use
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/tool-use-client-side.html
+  title: Client-side tool use
+  checked: 2026-12-06
+  expect:
+  - accept a toolConfig field
+  - corresponding toolResult block
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents-multi-agent-collaboration.html
+  title: Use multi-agent collaboration with Amazon Bedrock Agents
+  checked: 2026-12-06
+  expect:
+  - hierarchical collaboration model
+  - collaborator agent
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents-memory.html
+  title: Retain conversational context across multiple sessions using memory
+  checked: 2026-12-06
+  expect:
+  - unique memory identifier
+  - Memory summarization
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html
+  title: What is Amazon Bedrock AgentCore?
+  checked: 2026-12-06
+  expect:
+  - AgentCore Runtime
+  - isolated microVM
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html
+  title: 'Amazon Bedrock AgentCore Gateway: A secure AI gateway for agents, tools, and models'
+  checked: 2026-12-06
+  expect:
+  - Semantic Tool Selection
+  - Secure Credential Exchange
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるプラットフォームチームは、IT サービスのチケットを確認し、人事ポリシーを照会し、承認ワークフローを起動する社内アシスタントを開発しています。最初のプロトタイプでは、数十個の API スキーマを 1 つのシステムプロンプトに詰め込み、ユーザーの認証情報をアプリケーションコードに直接渡していました。従業員からは、アシスタントが前日の会話の文脈を忘れる、混み合ったツール一覧から間違ったツールを選ぶ、順番に実行されるバックエンド呼び出しを待つ間にタイムアウトする、といった不満が寄せられました。本番環境に出す前に、主任アーキテクトは 3 つの判断をしなければなりません。直接の Converse API ツール呼び出しを実装するタイミング、責務をスーパーバイザーエージェントとコラボレーターエージェントに分割し永続的なメモリを持たせるタイミング、そして AgentCore Gateway 経由の Model Context Protocol（MCP）ツールを使って Amazon Bedrock AgentCore を採用するタイミングです。
+:::
 
 ## 押さえておくべきこと
 
@@ -173,21 +222,25 @@ if __name__ == "__main__":
 | Agents Classic のマルチエージェント | Bedrock のアクショングループと Lambda | 役割を分割する既存の Agents Classic ユーザー | 新規登録は締め切られており、明確な指示に依存する |
 | AgentCore Runtime と Gateway | マネージドのランタイムと MCP ターゲット | オープンソースのフレームワーク、数千のツール、エンタープライズ認証 | アーキテクチャ上の構成要素が多いモジュール式のプラットフォーム |
 
-## よくある落とし穴
+:::predict チケット INC-2041 ではポリシーの検索が必要で、別の依頼では承認を要するサービス変更が求められています。アシスタントには大まかなツール一覧が一つあり、memory はセッション ID で共有されています。両方の問題に対処する設計変更は何ですか？
+ポリシー確認と変更審査に、それぞれ説明が明確な collaborator ロールを設け、memory をユーザーごとの安定した memoryId に紐付けます。supervisor は依頼を適切な専門担当へ振り分けられ、安定した識別子によって、再訪した従業員はセッションをまたいで自分の要約を取得できます。実際のサービス変更は承認ワークフローの背後に置き、ツールの結果は対応する toolUseId とともに返します。
+:::
 
+:::warning よくある落とし穴
 - **`toolChoice` が `auto` にフォールバックすると想定すること。** `any` や `tool` を拒否するモデルは、`auto` にダウングレードする代わりに `ValidationException` を発生させます。
 - **非ストリーミングのツール対応モデルに対して、`toolConfig` を `ConverseStream` に送ること。** いくつかのモデルは `Converse` でのみツールをサポートし、`ConverseStream` ではストリーミング非対応のエラーで失敗します。
 - **マルチエージェント構成でコラボレーターの説明が重複すること。** 曖昧な指示により、スーパーバイザーエージェントがリクエストを誤って振り分けたり、冗長なコラボレーターの呼び出しを引き起こしたりします。
 - **マルチユーザーのエージェントで `memoryId` を指定し忘れること。** ユーザーごとに一貫した `memoryId` がないと、セッションをまたぐメモリの文脈が読み込まれないか、あるユーザーのセッション要約が別のユーザーの文脈に混入します。
 - **`toolUseId` が常に Bedrock によって生成されると想定すること。** 一部のモデルプロバイダーは、`tooluse_` 接頭辞のない生の ID を渡します。その ID にはツール名やリクエストのテキストが含まれることがあり、マスクされていない場合はコンプライアンス上のリスクになります。
 - **サードパーティ API のシークレットをプロンプトやエージェントのコードに入れること。** トークンをモデルの文脈を通して渡す代わりに、AgentCore Gateway の Secure Credential Exchange と AgentCore Identity を使ってください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 3 つのツール利用モード（クライアント側、Responses API によるサーバー側、Anthropic Claude のツール）と、Converse の `toolConfig`、`toolUse`、`toolResult`、`toolUseId` の正確な流れを理解する。
 - 階層型のマルチエージェント協働が、保存済みのスーパーバイザーエージェントから専門のコラボレーターエージェントへタスクをどのように振り分けるか、また Amazon Bedrock Agents Classic が新規登録を締め切っていることを理解する。
 - エージェントのメモリのトリガー（`endSession` を `true` に設定、または `idleSessionTimeout`）、ユーザーごとの `memoryId`、1 日から 365 日の保持期間、非同期のメモリ要約を理解する。
 - Amazon Bedrock AgentCore のモジュール式サービス、特に Runtime（サーバーレス、分離されたセッション、MCP と A2A）、Harness（分離された microVM）、Identity、Policy（Dogwood と Cedar）、Gateway（OpenAPI、Smithy、Lambda を、Semantic Tool Selection と Secure Credential Exchange を備えた MCP ツールに変換）を理解する。
+:::
 
 ## まとめ
 

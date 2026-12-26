@@ -1,14 +1,57 @@
 ---
 id: aip-l-1.2b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-1.2
 lang: ja
-title: "柔軟なモデルの切り替え、クロスリージョン推論、回復力のあるワークフロー"
-summary: "AWS AppConfig と推論プロファイルでモデル選択を分離し、クロスリージョン推論で複数のリージョンに拡張し、Step Functions で堅牢なエラー処理を構築します。"
+title: 柔軟なモデルの切り替え、クロスリージョン推論、回復力のあるワークフロー
+summary: AWS AppConfig と推論プロファイルでモデル選択を分離し、クロスリージョン推論で複数のリージョンに拡張し、Step Functions で堅牢なエラー処理を構築します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/appconfig/latest/userguide/what-is-appconfig.html
+  title: What is AWS AppConfig?
+  checked: 2026-12-06
+  expect:
+  - AI model invocation configurations
+  - StartConfigurationSession
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html
+  title: Route model inference requests across AWS Regions with cross-Region inference
+  checked: 2026-12-06
+  expect:
+  - Global cross-Region inference
+  - additionalEventData.inferenceRegion
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/geographic-cross-region-inference.html
+  title: Geographic cross-Region inference
+  checked: 2026-12-06
+  expect:
+  - bedrock:InferenceProfileArn
+  - CreateModelInvocationJob
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles.html
+  title: Set up a model invocation resource using inference profiles
+  checked: 2026-12-06
+  expect:
+  - Application inference profiles
+  - system-defined
+- url: https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html
+  title: Handling errors in Step Functions workflows
+  checked: 2026-12-06
+  expect:
+  - JitterStrategy
+  - States.TaskFailed
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある世界的なカスタマーサポートプラットフォームでは、先月 2 件のインシデントが発生しました。第一に、推論トラフィックの急増が `us-east-1` のリージョンの容量上限に達し、ハードコードされたモデル ID により、CI/CD のコードを完全にデプロイすることなく運用チームがトラフィックを移せませんでした。第二に、モデルのエンドポイントがタイムアウトした際、オーケストレーションのワークフローはジッターを伴う再試行や、より軽量なフォールバックの経路への切り替えを行わず、すぐにクラッシュしました。コードを再デプロイせずにチームがモデルを動的に切り替えられるよう、コンプライアンスのルールの範囲内でリージョン間に推論を分散し、AWS Step Functions で障害を適切に処理できるよう、モデルへのアクセスを再設計する必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -108,20 +151,74 @@ Geographic のクロスリージョン推論では、IAM と AWS Organizations �
 
 `InvokeBedrock` が一時的なスロットリングに遭遇した場合、Step Functions は、最大 8 秒で上限を設けた `FULL` ジッターで最大 3 回再試行します。失敗が続くか、10 秒の `TimeoutSeconds` の制限を超えた場合、`Catch` ブロックは入力を `$.errorInfo` の下に保持し、`FallbackModelOrStaticReply` へきれいにルーティングします。一方、AppConfig のバリデーターと CloudWatch のアラームが、不正なデプロイからモデルの切り替えを守ります。
 
-## よくある落とし穴
+:::predict 予定された作業中に、設定済みモデルがスロットリングされました。クロスリージョンプロファイルを利用できますが、リクエストには規制対象の顧客データが含まれます。ワークフローはすぐにそのプロファイルで再試行すべきですか？
+まず、そのプロファイルと送信先リージョンが、このデータと作業負荷に承認されているか確認します。承認済みであれば、設計済みの上限付き再試行を行い、推論に使ったリージョンを記録します。承認されていない場合は停止し、対処方法が分かるエラーを表示して、サービス責任者に問題を引き継ぎます。
+:::
 
+モデルの切り替えは、明確な契約条件を伴う設定変更として扱います。アプリケーションで検証済みの設定を読み取り、各リクエストを処理したモデルと推論プロファイルを記録し、既知の正常な設定に戻せるようにします。AWS AppConfigは設定を配布できますが、新しいモデルが許容できる回答を生成することまでは証明しません。設定を変更する前に、提案された移行先で同じレビュー済み事例を実行します。変更記録には、責任者、検証の根拠、予想される影響、ロールバックの条件を記載します。
+
+クロスリージョン推論を使うと、サポート対象リージョン間でリクエストを振り分けられますが、設計レビューではモデルプロファイル、データ取り扱い要件、実際に使われたリージョンを考慮する必要があります。試行後は、リクエストのメタデータとサービス記録を使ってルーティングの動作を確認します。Step Functionsのワークフローでは、再試行する前にエラーを分類します。一時的なサービス障害なら、バックオフを伴う上限付き再試行が妥当な場合があります。無効な入力や権限エラーには、繰り返し呼び出すのではなく修正が必要です。失敗した段階を記録し、オペレーターが対応できる終端経路をワークフローに設けます。これにより、耐障害性を観測でき、再試行で壊れた設定が隠れるのを防げます。
+
+```oca-lab
+{
+  "id": "aip12b-branch-01",
+  "type": "branch",
+  "title": "運用上の判断を見直す",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "AppConfigを通じてモデル変更が提案されています。新しい設定でリクエストを処理する前に、何を行う必要がありますか？",
+      "choices": [
+        {
+          "label": "レビュー済みの作業負荷で候補モデルを検証し、ロールバック方法を定めます。",
+          "verdict": "best",
+          "outcome": "設定変更に検証の根拠と復旧経路が備わっています。",
+          "explain": "設定配布ツールはモデルの動作を検証しません。",
+          "next": "second"
+        },
+        {
+          "label": "モデル識別子を変更し、最初の本番リクエストに任せる。",
+          "verdict": "avoid",
+          "outcome": "利用者が最初の評価担当者になります。",
+          "explain": "設定を展開する前に検証が必要です。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "承認済みのクロスリージョンプロファイルで、一時的なスロットリングエラーが発生しました。ワークフローはどうすべきですか？",
+      "choices": [
+        {
+          "label": "試行回数を記録せず、無制限に再試行する。",
+          "verdict": "avoid",
+          "outcome": "ワークフローが障害を増幅させ、ルーティングを分かりにくくするおそれがあります。",
+          "explain": "再試行には上限と運用記録が必要です。"
+        },
+        {
+          "label": "上限付き再試行ポリシーを適用し、選択された推論リージョンを記録します。",
+          "verdict": "best",
+          "outcome": "再試行を制御でき、後から追跡できます。",
+          "explain": "送信先の利用が承認済みであれば、一時的なエラーには設計済みの再試行を使えます。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **Geographic プロファイルのために、IAM や SCP でソースリージョンのみを許可すること。** IAM ポリシーと SCP が宛先リージョンを許可するか、`bedrock:InferenceProfileArn` の例外を含まない限り、クロスリージョン推論は失敗します。
 - **推論プロファイルに Provisioned Throughput を付けようとすること。** 推論プロファイルは Provisioned Throughput をサポートしていません。
 - **Step Functions の再試行で `JitterStrategy: "FULL"` を省略すること。** ジッターのない指数的な再試行は、並行する実行間で同期してしまい、スロットリングを悪化させます。
 - **`States.ALL` がすべてのエラーを捕捉すると想定すること。** `States.ALL` は `States.Runtime` や `States.DataLimitExceeded` を捕捉できず、`States.TaskFailed` は `States.Timeout` を除外します。
 - **厳格なデータの所在ルールの下で Global クロスリージョン推論を使うこと。** Global プロファイルは、世界中のサポートされている商用リージョンにルーティングします。処理を米国、EU、APAC の境界内にとどめる必要がある場合は、Geographic プロファイルを選んでください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - AWS AppConfig の AI モデル呼び出しとプロンプト構成を、いつ使うべきかを知る（コードを再デプロイせずにモデルやプロンプトを動的に更新、バリデーター、アラームに基づく自動ロールバック、ローカルの Agent と `StartConfigurationSession` / `GetLatestConfiguration` の比較）。
 - Geographic のクロスリージョン推論（データの所在の境界、標準料金、宛先リージョンまたは `bedrock:InferenceProfileArn` による SCP のルール）と、Global のクロスリージョン推論（世界中の商用リージョン、約 10% の節約、`"aws:RequestedRegion": "unspecified"` の SCP）を対比させる。
 - CloudTrail は、クロスリージョンのリクエストをソースリージョンに記録し、`additionalEventData.inferenceRegion` で処理が行われたリージョンを特定すること、そしてアプリケーション推論プロファイルは、タグベースのコスト配分のために、単一リージョンまたはシステム定義のクロスリージョンプロファイルをラップすることを知っておく。
 - Step Functions の `Retry`（`BackoffRate`、`MaxDelaySeconds`、`JitterStrategy`）と `Catch`（`ResultPath`、`States.TaskFailed`、`States.Timeout`）の実行順序を理解する（再試行はキャッチャーより先に実行される）。
+:::
 
 ## まとめ
 

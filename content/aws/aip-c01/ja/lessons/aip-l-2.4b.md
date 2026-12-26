@@ -1,14 +1,51 @@
 ---
 id: aip-l-2.4b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-2.4
 lang: ja
-title: "Bedrock のエラー、クォータ、SDK の再試行動作、API キーの扱い"
-summary: "Bedrock API のエラーコードの診断、TPM と RPM のクォータの計画、標準とアダプティブの SDK 再試行モードの設定、Bedrock API キーの管理について解説します。"
+title: Bedrock のエラー、クォータ、SDK の再試行動作、API キーの扱い
+summary: Bedrock API のエラーコードの診断、TPM と RPM のクォータの計画、標準とアダプティブの SDK 再試行モードの設定、Bedrock API キーの管理について解説します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/troubleshooting-api-error-codes.html
+  title: Troubleshooting Amazon Bedrock API Error Codes
+  checked: 2026-12-06
+  expect:
+  - 429 ThrottlingException
+  - idle connection timeout
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/quotas.html
+  title: Quotas for Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - requests per minute
+  - tokens per minute
+- url: https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html
+  title: Retry behavior
+  checked: 2026-12-06
+  expect:
+  - exponential backoff with full jitter
+  - client-side rate limiter
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys.html
+  title: API keys
+  checked: 2026-12-06
+  expect:
+  - Amazon Bedrock API keys
+  - bearer token instead of AWS
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 NAT ゲートウェイの背後で Amazon ECS 上で動作する、企業のドキュメント要約ワーカーが、午前のトラフィックのピーク時に失敗し始めました。CloudWatch のログには、HTTP 429 の `ThrottlingException` の急増、時折発生する HTTP 503 の `ServiceUnavailable` エラー、そして、トラフィックの少ない時間帯の後に、原因不明の 70 秒の遅延と、それに続く接続リセットが記録されています。一方、別のサンドボックスアカウントにいる開発者は、テスト用のコンテナに長期の Bedrock API キーをハードコードしており、セキュリティレビューで問題になりました。あなたは、障害モードそれぞれを診断し、クォータの枯渇とサービスの容量の上限を切り分け、マルチテナントとシングルリソースのワークロードに合わせて AWS SDK の再試行動作を調整し、VPC の接続切断を修正し、長期 API キーを本番で安全なパターンに置き換える必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -126,21 +163,25 @@ except ClientError as err:
 | エラータイプごとのバックオフ | あり（一時的は 50 ms、スロットリングは 1000 ms） | あり（一時的は 50 ms、スロットリングは 1000 ms） | SDK によって異なる |
 | 最適なワークロード | 一般的な用途とマルチテナントのサービス | シングルリソースで、スロットリングが多いジョブ | 既存のレガシーコードのみ |
 
-## よくある落とし穴
+:::predict 証拠: 朝の集中時間帯に worker が HTTP 429 応答を記録し、長時間アイドル状態が続いた後にプール済み接続が停止します。最初に調査すべき原因を二つ挙げてください。
+429 応答は quota throttling とみなし、該当エンドポイントのアカウントとモデル quota を確認します。アイドル接続は別に調査し、ネットワークの idle timeout より短い TCP keepalive 設定になっているか確認します。Backoff は throttling の負荷を抑え、keepalive は古くなったプール済み接続の再利用を防ぎます。
+:::
 
+:::warning よくある落とし穴
 - **503 の `ServiceUnavailable` をアカウントのクォータの上限と見なすこと。** 429 の `ThrottlingException` は、アカウントのクォータを超えたことを示します。一方、503 と 529 の `overloaded_error` は、一時的なサービスの容量の制約を示します。これらには、クロスリージョン推論や予約された容量が効果的です。
 - **Linux の sysctl を変更せずに `tcp_keepalive=True` を有効にすること。** Linux は `net.ipv4.tcp_keepalive_time` の既定値を 7200 秒にしているため、カーネルの間隔を 350 秒未満に下げない限り、NAT ゲートウェイと VPC エンドポイントは、アイドル状態の接続を 350 秒で黙って切断し続けます。
 - **共有のマルチテナントクライアントで `adaptive` の再試行モードを使うこと。** アダプティブのレートリミッターは SDK のクライアントインスタンスごとに動作するため、1 つのテナントやモデルが引き起こしたスロットリングで、そのクライアントを使う他のすべてのテナントの最初のリクエストが遅くなります。
 - **エンベディングのパイプラインを、TPM ではなく RPM でサイズ決めすること。** エンベディングモデルは、トークン数ではなく毎分のリクエスト数（RPM）で制限されます。
 - **長期の Bedrock API キーを本番にデプロイすること。** 長期キーは、探索のためだけを意図した永続的な IAM ユーザーの認証情報を生成します。本番のワークロードでは、IAM ロールか、自動更新される短期トークンを使ってください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - `ThrottlingException`（429、アカウントのクォータ）と、`ServiceUnavailable`（503、容量）、`overloaded_error`（529、容量）、`ValidationError`（400、再試行不可能な入力エラー）を区別する。
 - NAT や VPC エンドポイントでの 350 秒のアイドル切断に対する、2 段階の修正を理解する。SDK の `tcp_keepalive=True` と、350 秒未満の OS の `net.ipv4.tcp_keepalive_time` の組み合わせです。
 - 標準とアダプティブの再試行モード、設定の優先順位（クライアントのコード > 環境変数 > `~/.aws/config` > SDK の既定値）、フルジッターの計算式、500 トークンの再試行クォータを理解する。
 - `bedrock-runtime` と `bedrock-mantle` がクォータを別々に追跡すること、およびエンベディングモデルは TPM ではなく RPM を使うことを理解する。
 - 短期キー（最長 12 時間、セッションから権限を継承、リージョンにスコープ）と長期キーの違い、および IAM の制御（`bedrock:CallWithBearerToken`、`bedrock:bearerTokenType`、`iam:CreateServiceSpecificCredential`）を理解する。
+:::
 
 ## まとめ
 

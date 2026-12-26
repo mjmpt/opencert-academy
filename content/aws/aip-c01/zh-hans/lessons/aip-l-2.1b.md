@@ -1,14 +1,63 @@
 ---
 id: aip-l-2.1b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-2.1
 lang: zh-hans
-title: "工具使用、多代理协作与 Amazon Bedrock AgentCore"
-summary: "借助 Converse API 工具调用、监督者与协作者代理、跨会话记忆以及 Amazon Bedrock AgentCore，在 AWS 上设计代理式工作流。"
+title: 工具使用、多代理协作与 Amazon Bedrock AgentCore
+summary: 借助 Converse API 工具调用、监督者与协作者代理、跨会话记忆以及 Amazon Bedrock AgentCore，在 AWS 上设计代理式工作流。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/tool-use.html
+  title: Use a tool to complete an Amazon Bedrock model response
+  checked: 2026-12-06
+  expect:
+  - Client-side tool use
+  - Server-side tool use
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/tool-use-client-side.html
+  title: Client-side tool use
+  checked: 2026-12-06
+  expect:
+  - accept a toolConfig field
+  - corresponding toolResult block
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents-multi-agent-collaboration.html
+  title: Use multi-agent collaboration with Amazon Bedrock Agents
+  checked: 2026-12-06
+  expect:
+  - hierarchical collaboration model
+  - collaborator agent
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents-memory.html
+  title: Retain conversational context across multiple sessions using memory
+  checked: 2026-12-06
+  expect:
+  - unique memory identifier
+  - Memory summarization
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html
+  title: What is Amazon Bedrock AgentCore?
+  checked: 2026-12-06
+  expect:
+  - AgentCore Runtime
+  - isolated microVM
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html
+  title: 'Amazon Bedrock AgentCore Gateway: A secure AI gateway for agents, tools, and models'
+  checked: 2026-12-06
+  expect:
+  - Semantic Tool Selection
+  - Secure Credential Exchange
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一个平台团队正在构建一个内部助手，用于查询 IT 服务工单、查阅人力资源政策，并触发审批流程。他们的第一版原型把几十个 API 架构塞进了同一个系统提示词，并把用户凭据直接传入应用代码。员工抱怨该助手会忘记昨天对话的上下文，在众多工具中选错工具，或者在等待按顺序执行的后端调用时超时。在投入生产之前，首席架构师必须决定：何时直接实现 Converse API 工具调用；何时将职责拆分给具有持久记忆的监督者与协作者代理；以及何时采用 Amazon Bedrock AgentCore，并通过 AgentCore Gateway 使用 Model Context Protocol（MCP）工具。
+:::
 
 ## 核心知识
 
@@ -173,21 +222,25 @@ if __name__ == "__main__":
 | Agents Classic 多代理 | Bedrock 操作组与 Lambda | 拆分领域职责的现有 Agents Classic 用户 | 已停止接受新注册；依赖清晰的指令 |
 | AgentCore Runtime 与 Gateway | 托管运行时与 MCP 目标 | 开源框架、数千个工具、企业级身份验证 | 模块化平台，架构组件较多 |
 
-## 常见误区
+:::predict 工单 INC-2041 需要查询策略，而另一个请求要求进行必须审批的服务变更。助手只有一个宽泛的工具列表，并按会话 ID 共享记忆。哪项设计调整能解决这两个问题？
+为策略查询和变更审核设置职责清晰且相互独立的协作者角色，并将记忆绑定到稳定的每用户 memoryId。主管可以把每项请求路由给相关专家，而稳定标识符让回访员工能够检索自己跨会话的摘要。实际服务变更应留在审批工作流中，并使用匹配的 toolUseId 返回工具结果。
+:::
 
+:::warning 常见误区
 - **假定 `toolChoice` 会退回到 `auto`。** 拒绝 `any` 或 `tool` 的模型会抛出 `ValidationException`，而不会降级为 `auto`。
 - **在不支持流式工具的模型上将 `toolConfig` 发送给 `ConverseStream`。** 多个模型仅在 `Converse` 上支持工具，在 `ConverseStream` 上会因不支持流式传输的错误而失败。
 - **多代理设置中协作者描述相互重叠。** 含糊的指令会导致监督者代理错误路由请求，或触发多余的协作者调用。
 - **在多用户代理中忘记 `memoryId`。** 如果没有一致的每用户 `memoryId`，记忆上下文将无法跨会话加载，或某个用户的会话摘要会串入另一用户的上下文。
 - **假定 `toolUseId` 始终由 Bedrock 生成。** 某些模型提供商会直接传递不带 `tooluse_` 前缀的原始 ID，这些 ID 可能包含工具名称或请求文本，若未经脱敏将带来合规风险。
 - **将第三方 API 密钥放入提示词或代理代码中。** 请改用 AgentCore Gateway 的安全凭据交换和 AgentCore Identity，而不是通过模型上下文传递令牌。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 了解三种工具使用模式（客户端、通过 Responses API 的服务端，以及 Anthropic Claude 工具），以及 Converse 的 `toolConfig`、`toolUse`、`toolResult` 和 `toolUseId` 流程。
 - 了解分层多代理协作如何将任务从已保存的监督者代理路由到专业协作者代理，并了解 Amazon Bedrock Agents Classic 已停止接受新注册。
 - 理解代理记忆的触发条件（`endSession` 设置为 `true` 或 `idleSessionTimeout`）、每用户的 `memoryId`、1 至 365 天的保留期，以及异步记忆摘要。
 - 了解 Amazon Bedrock AgentCore 的模块化服务，尤其是 Runtime（无服务器、隔离会话、MCP/A2A）、Harness（隔离 microVM）、Identity、Policy（Dogwood/Cedar）以及 Gateway（借助语义工具选择和安全凭据交换，将 OpenAPI、Smithy 和 Lambda 转换为 MCP 工具）。
+:::
 
 ## 总结
 

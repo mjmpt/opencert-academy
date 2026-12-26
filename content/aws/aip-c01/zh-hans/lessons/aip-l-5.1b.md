@@ -1,14 +1,45 @@
 ---
 id: aip-l-5.1b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-5.1
 lang: zh-hans
-title: "人工评估、提示词测试与生产变体的在线 A/B 测试"
-summary: "借助基于人工的评估作业、Prompt management 版本测试以及带有受控流量切换的 SageMaker AI 多变体 A/B 测试，验证生成式 AI 的变更。"
+title: 人工评估、提示词测试与生产变体的在线 A/B 测试
+summary: 借助基于人工的评估作业、Prompt management 版本测试以及带有受控流量切换的 SageMaker AI 多变体 A/B 测试，验证生成式 AI 的变更。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-human.html
+  title: Creating a model evaluation job that use human workers in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - human workers
+  - Manage a work team
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-test.html
+  title: Test a prompt using Prompt management
+  checked: 2026-12-06
+  expect:
+  - promptVariables field
+  - Create version
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/model-ab-testing.html
+  title: Testing models with production variants
+  checked: 2026-12-06
+  expect:
+  - TargetVariant parameter
+  - production variants
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一个金融咨询团队正在准备两项更新：一是 Amazon Bedrock Prompt management 中面向客户的修订版提示词模板，二是部署在 Amazon SageMaker AI 上的新微调模型。自动评估作业显示出良好的分数，但产品评审人员发现了自动化评估器未能识别的细微语气和格式回归问题。与此同时，平台可靠性工程师拒绝在验证生产延迟和准确性之前，就一次性将 100% 的实时流量切换到新的 SageMaker 模型。您需要结合人工评估、可重复的提示词测试以及受控的多变体 A/B 测试，安全地验证这两项更新。
+:::
 
 ## 核心知识
 
@@ -95,20 +126,70 @@ sm.update_endpoint_weights_and_capacities(
 
 在执行权重更新之前，团队会在 CloudWatch 中检查每个变体的 `Invocations` 和 `Latency`，并与其准确率和 F1 指标一并查看。当 `Variant2` 在 75% 的流量下表现优于 `Variant1` 时，他们会再次调用 `update_endpoint_weights_and_capacities`，将权重设为 `0` 和 `1`，把 100% 的请求路由到 `Variant2`，然后再移除 `Variant1`。
 
-## 常见误区
+:::predict 新的生产候选版本提高了提示评估得分，但审核人员反映某个反复出现的支持案例答复变差。流量切换前，发布负责人应怎么做？
+用相同的代表性支持案例测试当前版本和候选版本，审核人工评分和失败示例，并在弄清回归原因前暂停流量切换。总体得分不能证明具体案例仍然符合要求。
+:::
 
+```oca-lab
+{
+  "id": "aip-c01-eval-review-001",
+  "type": "branch",
+  "title": "审核评估回归问题",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "仅检索运行找到了相关支持段落，但生成答案的依据性不足。审核人员接下来应检查什么？",
+      "choices": [
+        {
+          "label": "将生成的答案与检索到的段落进行比较，并检查生成设置。",
+          "verdict": "best",
+          "outcome": "审核聚焦于出现回归问题的阶段。",
+          "explain": "检索结果相关，因此下一项有用检查是确认答案如何使用上下文。",
+          "next": "second"
+        },
+        {
+          "label": "在不审核答案的情况下增加检索结果数量。",
+          "verdict": "avoid",
+          "outcome": "依据性不足的问题仍未得到解释。",
+          "explain": "现有证据已表明检索到了相关段落。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "候选版本的总体得分更高，但人工审核人员发现某个反复出现的支持案例答复变差。安全的发布决策是什么？",
+      "choices": [
+        {
+          "label": "因为总体得分提高了，所以切换流量。",
+          "verdict": "avoid",
+          "outcome": "特定案例的回归问题可能影响用户。",
+          "explain": "总体得分无法消除已知的重复性失败。"
+        },
+        {
+          "label": "暂停切换，并用该支持案例比较两个版本。",
+          "verdict": "best",
+          "outcome": "发布决策依据的是针对已报告回归问题的证据。",
+          "explain": "更改流量前，先审核有代表性的案例和人工评分。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见误区
 - **以为控制台中的 `Test variables` 会随提示词一起保存。** Prompt management 中的测试变量值是临时的，保存时即会消失；应将回归测试的输入存放在测试套件代码中。
 - **在 `Converse` 中将 `inferenceConfig` 或 `system` 与托管提示词 ARN 一起传入。** 当 `modelId` 为 Prompt management ARN 时，Amazon Bedrock 会拒绝 `additionalModelRequestFields`、`inferenceConfig`、`system` 和 `toolConfig`。
 - **误解托管提示词上 `guardrailConfig` 的作用范围。** 传入 `guardrailConfig` 会将护栏应用于整个提示词，除非您使用 `guardContent` 块将其限定到特定的 `ContentBlock` 条目。
 - **在 A/B 切换期间修改端点配置，而非权重。** 应使用 `UpdateEndpointWeightsAndCapacities` 在线调整流量百分比，而无需重新创建端点。
 - **以为 `TargetVariant` 会遵循端点的权重分配。** 在 `InvokeEndpoint` 中传入 `TargetVariant` 会覆盖随机的流量分配，并将该次调用仅路由至指定的变体。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 了解基于人工的模型评估作业何时能对自动化指标形成补充，并且它们需要受管理的工作团队和自定义提示词数据集。
 - 记住如何通过 `Converse` 调用 Prompt management 提示词（将 `modelId` 设为提示词 ARN，并提供 `promptVariables` 映射），以及四个被禁止的请求字段（`additionalModelRequestFields`、`inferenceConfig`、`system`、`toolConfig`）。
 - 理解 SageMaker AI 多变体 A/B 测试：相等的 `initial_weight` 会均匀分配流量，`TargetVariant` 会在直接调用时覆盖加权路由，而 `UpdateEndpointWeightsAndCapacities` 可在端点无停机的情况下在线切换流量（例如 50/50 → 25/75 → 0/100）。
 - 知道在退役旧变体之前，如何借助 CloudWatch 中按变体划分的 `Latency` 和 `Invocations` 来确认流量分布和性能。
+:::
 
 ## 总结
 

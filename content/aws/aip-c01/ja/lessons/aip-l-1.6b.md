@@ -1,14 +1,51 @@
 ---
 id: aip-l-1.6b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-1.6
 lang: ja
-title: "プロンプト管理、バージョン管理、ガードレール、CloudTrail による監査"
-summary: "バリアントを持つパラメータ化されたプロンプトを作成し、Converse と Flows でテストし、バージョンで変更不可のスナップショットをデプロイし、CloudTrail で利用状況とガードレールを監査します。"
+title: プロンプト管理、バージョン管理、ガードレール、CloudTrail による監査
+summary: バリアントを持つパラメータ化されたプロンプトを作成し、Converse と Flows でテストし、バージョンで変更不可のスナップショットをデプロイし、CloudTrail で利用状況とガードレールを監査します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html
+  title: Construct and store reusable prompts with Prompt management in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - Prompt variant
+  - Prompt builder
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-test.html
+  title: Test a prompt using Prompt management
+  checked: 2026-12-06
+  expect:
+  - promptVariables field
+  - guardrailConfig field
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-deploy.html
+  title: Deploy a prompt to your application using versions in Prompt management
+  checked: 2026-12-06
+  expect:
+  - draft version
+  - snapshot of your prompt
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html
+  title: Monitor Amazon Bedrock API calls using CloudTrail
+  checked: 2026-12-06
+  expect:
+  - advanced event selectors
+  - stream-completion event
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ソフトウェアプラットフォームチームは現在、6 つのマイクロサービスのリポジトリ内にシステム指示とモデルの設定をハードコードしています。プロダクトマネージャーがトーンの調整、新しいモデルへの切り替え、安全フィルタリングの強化を求めるたびに、エンジニアはコードを編集し、コンテナを再ビルドし、6 つすべてのサービスを再デプロイしなければなりません。一方、セキュリティ監査人は、本番環境でどのプロンプトのバージョンが実行されたか、どの IAM プリンシパルが呼び出したか、そしてストリーミング呼び出しの間に Amazon Bedrock Guardrails が介入したかどうかの証拠を求めています。Amazon Bedrock Prompt management を使ってプロンプトを一元化し、下書きのテストとバージョン管理された本番リリースを分離し、ガードレールを一貫して適用し、監査人が正確な呼び出しとガードレールの記録を得られるよう AWS CloudTrail のログ記録を構成する必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -89,20 +126,24 @@ print(response)
 
 Prompt management で管理対象のプロンプトのすべてのレンダリング、フローの実行、ガードレールの評価を CloudTrail で監査するため、セキュリティチームは AWS CLI（`aws cloudtrail put-event-selectors`）を使って高度なデータイベントセレクターを構成します。`eventCategory` を `Data` に設定し、リソースタイプ `AWS::Bedrock::Prompt`、`AWS::Bedrock::FlowAlias`、`AWS::Bedrock::Guardrail` を選択します。CloudTrail のクエリでは、正確な呼び出し数を得るために `eventType = "AwsApiCall"` でフィルタリングし、ストリーミングの `inputTokens` と `outputTokens` を照合するために、`serviceEventDetails.parentRequestId` で `AwsServiceEvent` のレコードを結合します。
 
-## よくある落とし穴
+:::predict インシデント対応チームは builder で管理対象のトリアージプロンプトを編集しましたが、本番環境は以前の文言を返し続けています。また、CloudTrail ではストリーム完了記録が別々の呼び出しとして数えられています。担当者は何を確認すべきですか？
+本番環境が新しく公開された不変のプロンプトバージョンを参照していることを確認し、変更が承認済みなら、本番構成をそのバージョン付き ARN に更新します。可変のドラフトを変更しても、サービスがすでに使用しているバージョンは変わりません。呼び出し総数を集計する際は `AwsApiCall` レコードを数え、関連する `AwsServiceEvent` は、トークン使用量の照合時に `serviceEventDetails.parentRequestId` で紐付けます。完了レコードは監査の根拠として有用ですが、承認された API 呼び出しがもう一度あったことを意味しません。プロンプトのレンダリングとガードレールの監査詳細も必要な場合は、該当する高度なデータイベントセレクターが有効か確認します。こうした確認により、プロンプトの内容を根拠なく変更せずに、デプロイ先の選択と監査クエリのロジックを切り分けられます。
+:::
 
+:::warning よくある落とし穴
 - **`Converse` で管理対象のプロンプトの ARN と一緒に `system` や `inferenceConfig` を渡すこと。** `modelId` が管理対象のプロンプトを参照している場合、Amazon Bedrock は `additionalModelRequestFields`、`inferenceConfig`、`system`、`toolConfig` を拒否します。これらの設定はプロンプトのバージョン自体によって管理されるためです。
 - **本番のワークロードを下書きのバージョンに向けること。** Prompt builder で誰かが編集するたびに下書きは変わります。必ず変更不可のバージョンのスナップショットを公開し、本番ではそのバージョン付きの ARN を参照してください。
 - **コンソールのテスト変数が保持されると期待すること。** Prompt builder の Test variables ペインに入力された値は一時的なもので、プロンプトと一緒には保存されません。
 - **CloudTrail でストリーミング呼び出しを二重に数えること。** `ConverseStream` と `InvokeModelWithResponseStream` は、`AwsApiCall` と `AwsServiceEvent` の両方を生成します。両方を数えると、呼び出しの量が過大になり、ポリシーの強制を誤って読んでしまいます。
 - **CloudTrail の `assessments` の順序が `resources` の順序と一致すると想定すること。** 複数のガードレールが呼び出しを評価する場合、CloudTrail は、どのガードレールが `assessments` のどのエントリを生成したかを特定しません。代わりに、ガードレールのトレースの詳細を確認してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Prompt management が、プロンプトのテンプレート、`promptVariables`、プロンプトのバリアント（複数のモデルやパラメータのテスト）、変更可能な下書き、変更不可のスナップショット（バージョン）をどのように分離するかを知る。
 - 管理対象のプロンプトを使う際の `Converse` / `ConverseStream` の制限を覚えておく。`system`、`inferenceConfig`、`toolConfig`、`additionalModelRequestFields` は許可されない。`messages` はプロンプトのメッセージの後ろに追加される。`guardrailConfig` は、`guardContent` ブロックで範囲を絞らない限り、プロンプト全体に適用される。
 - どの CloudTrail イベントが既定の管理イベント（`InvokeModel`、`Converse`、コントロールプレーンの API）で、どれが高度なイベントセレクターを必要とするデータイベント（`AWS::Bedrock::Prompt` の `RenderPrompt`、`AWS::Bedrock::FlowAlias` の `InvokeFlow`、`AWS::Bedrock::Guardrail` の `ApplyGuardrail`）かを知る。
 - `AwsServiceEvent` のストリーム完了イベントの仕組み（`serviceEventDetails.parentRequestId`、`AdditionalEventData` の大文字小文字、`inputTokens`、`outputTokens`、`inferenceRegion`）と、呼び出し数や IAM/SCP のチェックにはクエリで `eventType = "AwsApiCall"` をフィルタリングする必要がある理由を覚えておく。
+:::
 
 ## まとめ
 

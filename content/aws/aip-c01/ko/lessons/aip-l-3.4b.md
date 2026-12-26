@@ -1,14 +1,51 @@
 ---
 id: aip-l-3.4b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-3.4
 lang: ko
-title: "투명성과 설명 가능성: 모델 카드, 워터마킹, 인용 및 휴먼 평가"
-summary: "SageMaker Model Cards로 모델의 한계를 문서화하고, 생성된 텍스트와 음성에 워터마크를 삽입하며, 지식 기반 인용을 노출하고, 휴먼 평가 작업을 구성하는 방법을 설명합니다."
+title: '투명성과 설명 가능성: 모델 카드, 워터마킹, 인용 및 휴먼 평가'
+summary: SageMaker Model Cards로 모델의 한계를 문서화하고, 생성된 텍스트와 음성에 워터마크를 삽입하며, 지식 기반 인용을 노출하고, 휴먼 평가 작업을 구성하는 방법을 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html
+  title: Amazon SageMaker Model Cards
+  checked: 2026-12-06
+  expect:
+  - Intended uses of a model
+  - Risk rating for model card
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/watermarking.html
+  title: Watermarking in Amazon Bedrock
+  checked: 2026-12-12
+  expect:
+  - statistical pattern
+  - add the x-openai-watermark header with the value true
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-retrieval.html
+  title: Retrieving information from data sources using Amazon Bedrock Knowledge Bases
+  checked: 2026-12-06
+  expect:
+  - The RetrieveAndGenerate operation
+  - deduplicated source chunks
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-human.html
+  title: Creating a model evaluation job that use human workers in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - human-based model evaluation job
+  - custom prompt dataset
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 엔터프라이즈 헬스케어 기술 그룹은 거버넌스 승인을 받기 위해 임상 요약 어시스턴트와 의료 정책 검색 포털을 준비하고 있습니다. 내부 감사인은 각 모델의 의도된 용도, 금지된 용도, 위험 등급, 평가 지표, 주의 사항을 담은 공식 산출물을 요구합니다. 제품 컴플라이언스 팀은 생성된 텍스트와 합성 음성에 눈에 띄지 않는 워터마크를 넣을 수 있는지, 정책 저장소의 답변이 각 주장을 어떤 문서 조각이 뒷받침했는지 어떻게 증명할 수 있는지, 출시 전에 분야 전문가를 공식 평가 작업으로 어떻게 조직할 수 있는지도 묻습니다. SageMaker Model Cards, Amazon Bedrock 워터마킹, 지식 기반 검색 인용, 휴먼 평가 작업을 결합하여 일관된 투명성 계획을 만들어야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -105,20 +142,24 @@ print(response.output_text)
 | 지식 기반 `AgenticRetrieveStream` | 중복 제거된 조각과 하위 질의 트레이스 이벤트 | Amazon Bedrock 지식 기반 | 최종 답변이 아니라 검색된 근거와 트레이스를 반환함 |
 | Bedrock 휴먼 평가 작업 | 분야 전문가의 평가 결과 | Amazon Bedrock 모델 평가 | 사용자 지정 프롬프트 데이터 세트와 관리되는 작업 팀이 필요함 |
 
-## 흔한 실수
+:::predict 검토 기록에는 생성된 샘플 하나에서 워터마크 신호가 감지되었지만, 편집된 샘플에서는 신호가 감지되지 않았고 두 샘플은 서로 다른 변환 과정을 거쳤습니다. 신호가 없다는 사실로 편집된 샘플이 사람이 작성했다고 판단할 수 있습니까?
+아니요. 워터마크 감지는 확률적이며 변환 과정에서 신호가 사라질 수 있습니다. 결과를 제한적인 증거로 기록하고 샘플 이력을 보존하십시오. 신호가 없다는 사실을 작성자 증명으로 취급하지 말고 승인된 출처 확인 및 검토 절차를 따르십시오.
+:::
 
+:::warning 흔한 실수
 - **워터마크를 눈에 보이는 공개 표시나 작성자 증명으로 취급하는 것.** 워터마크는 눈에 보이는 고지가 아니라 눈에 띄지 않는 확률적 신호입니다. 편집, 바꿔 쓰기, 짧은 응답은 이를 지울 수 있으며, 워터마크가 없다고 사람이 만들었다고 증명되지는 않습니다.
 - **잘못된 헤더 값 사용.** `x-openai-watermark` 헤더는 한 번만 보냅니다. 활성화하려면 `true`를, 비활성화하려면 `false`를 사용합니다. 두 Responses API 엔드포인트 모두 중복 헤더나 `True`, `1`에 HTTP 400을 반환합니다.
 - **워터마킹이 중요할 때 Claude 4.5 또는 4.6 모델의 기본 샘플링 매개변수를 바꾸는 것.** 기본값이 아닌 `temperature`, `top_p`, `top_k` 값은 해당 모델에서 워터마크를 안정적으로 삽입하지 못하게 합니다.
 - **내장 인용이 자동으로 붙는다고 예상하면서 `Retrieve`를 선택하는 것.** `Retrieve`는 사용자 지정 파이프라인을 위해 원본 조각을 반환하는 반면, `RetrieveAndGenerate`는 인용과 이미지 출처가 붙은 답변을 생성합니다.
 - **버전 관리되는 Model Cards 대신 비공식 위키 문서를 쓰는 것.** 위키는 배포된 산출물과 어긋나게 됩니다. SageMaker Model Cards는 `intended_uses`, `risk_rating`, Clarify 또는 Model Monitor JSON 보고서, 주의 사항을 Model Registry의 변경 불가능한 버전에 직접 연결합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - SageMaker Model Card JSON 스키마의 여섯 개 섹션, 네 가지 `risk_rating` 열거형 값(`High`, `Medium`, `Low`, `Unknown`), PDF 내보내기, S3의 Clarify 또는 Model Monitor JSON 보고서 자동 파싱을 알아야 합니다.
 - 제공자별 워터마킹 동작을 대비해서 알아야 합니다. Nova Sonic 음성(기본으로 켜짐, 오디오만 해당하며 전사본은 제외), Anthropic Claude 텍스트(기본으로 켜짐, 4.5/4.6에서 기본값이 아닌 샘플링의 영향을 받음), OpenAI GPT 텍스트(기본으로 꺼짐, 두 엔드포인트의 Responses API에서 `x-openai-watermark: true`로 선택 활성화)가 그 차이입니다.
 - 지식 기반 검색 작업을 구분해야 합니다. `Retrieve`(원본 조각), `RetrieveAndGenerate`(조각과 이미지 인용이 포함된 전체 RAG), `GenerateQuery`(구조화된 저장소 쿼리 생성), `AgenticRetrieveStream`(트레이스 이벤트와 함께 반복적인 하위 질의 분해)입니다.
 - Bedrock의 휴먼 기반 모델 평가 작업을, 관리되는 작업 팀과 사용자 지정 프롬프트 데이터 세트를 모델 품질 평가에 도입하는 메커니즘으로 알아볼 수 있어야 합니다.
+:::
 
 ## 요약
 

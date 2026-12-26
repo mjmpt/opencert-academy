@@ -1,14 +1,57 @@
 ---
 id: aip-l-4.1b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-4.1
 lang: ko
-title: "비용 추적과 할당: 추론 프로필, Provisioned Throughput, 서비스 티어"
-summary: "애플리케이션 추론 프로필과 비용 할당 태그로 Bedrock 지출을 귀속하고, 태깅 모범 사례를 적용하며, Provisioned Throughput 규모를 산정하고, 서비스 티어를 선택하는 방법을 설명합니다."
+title: '비용 추적과 할당: 추론 프로필, Provisioned Throughput, 서비스 티어'
+summary: 애플리케이션 추론 프로필과 비용 할당 태그로 Bedrock 지출을 귀속하고, 태깅 모범 사례를 적용하며, Provisioned Throughput 규모를 산정하고, 서비스 티어를 선택하는 방법을 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/cost-mgmt-application-inference-profiles.html
+  title: Application inference profiles
+  checked: 2026-12-06
+  expect:
+  - cost allocation tags
+  - aggregated billed dollars
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/cost-mgmt-best-practices.html
+  title: Best practices for cost attribution
+  checked: 2026-12-06
+  expect:
+  - low-cardinality keys
+  - shared client wrapper
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles.html
+  title: Set up a model invocation resource using inference profiles
+  checked: 2026-12-06
+  expect:
+  - predefined in Amazon Bedrock
+  - Application inference profiles
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
+  title: Increase model invocation capacity with Provisioned Throughput in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - Model Units
+  - commitment term
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/service-tiers-inference.html
+  title: Service tiers for optimizing performance and cost
+  checked: 2026-12-06
+  expect:
+  - Reserved Tier
+  - where ResolvedServiceTier shows the actual tier
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 엔터프라이즈 플랫폼 그룹은 재무, 법무, 고객 지원 팀을 위해 Amazon Bedrock에서 공유 생성형 AI 서비스를 운영합니다. 재무팀은 월간 Bedrock 청구서가 구분 없는 하나의 합계로만 표시되어 부서별 비용 재청구(chargeback)가 불가능하다고 지적합니다. 한편 팀마다 요청 태깅이 일관되지 않고, 한 개발자는 실수로 고객 이메일 주소를 세션 태그에 넣었습니다. 플랫폼 아키텍트는 Provisioned Throughput이나 Reserved 서비스 티어로 고정 용량을 예약할 시점과, 백그라운드 작업을 Flex 티어로 보낼 시점을 결정해야 합니다. 정확한 비용 할당, 중앙 집중식 태깅 거버넌스, 워크로드에 맞는 용량 티어를 구현해야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -110,20 +153,24 @@ print(summary["usage"], summary["served_tier"])
 | Reserved 티어(`reserved`) | 1K TPM당 월별 요금, 1개월 또는 3개월 | 별도 예약. Standard로 넘침 | 99.5% 가동률 목표가 필요한 미션 크리티컬 앱 |
 | Provisioned Throughput | MU당 시간별 요금, 약정 없음 / 1개월 / 6개월 | 전용 고정 MU 용량 | 지속적인 고사용률 트래픽 또는 사용자 지정 모델 |
 
-## 흔한 실수
+:::predict 비용 할당 태그를 활성화한 뒤 팀의 월간 보고서에서 비용이 갑자기 증가했습니다. 하지만 태그는 어제 활성화했고 보고서는 지난달을 대상으로 합니다. 태그가 이전 비용을 다시 분류할 것으로 예상해야 합니까?
+아니요. 태그 활성화는 소급 적용되지 않으며 Cost Explorer와 CUR에 표시되기까지 최대 24시간이 걸릴 수 있습니다. 이전 기간 기록은 그대로 두고 태그가 활성 상태인지 확인하십시오. 보고 지연이 지난 뒤 태그가 지정된 사용량을 평가하여 비용을 판단하십시오.
+:::
 
+:::warning 흔한 실수
 - **`Responses`나 `Chat Completions`에 애플리케이션 추론 프로필 ARN을 전달하는 것.** 두 API는 어느 엔드포인트에서도 AIP를 HTTP 400으로 거부합니다. 대신 `bedrock-mantle`의 프로젝트나 IAM 주체 귀속을 사용하세요.
 - **비용 할당 태그를 활성화한 뒤 과거 비용이 나타나기를 기다리는 것.** 태그 활성화는 절대 소급 적용되지 않으며, Cost Explorer와 CUR에 나타나기까지 최대 24시간이 걸립니다.
 - **사용자 이메일이나 높은 카디널리티 트레이스 ID를 리소스 태그나 세션 태그에 넣는 것.** 이메일 주소는 PII를 CUR 2.0과 호출 로그에 노출시키고, 높은 카디널리티 태그는 청구 분석을 저하시킵니다. 해시 처리된 ID를 사용하고 트레이스 ID는 `requestMetadata`에 두세요.
 - **프롬프트 캐싱이 활성화된 상태에서 Reserved 티어 TPM을 과소 산정하는 것.** 토큰 할당량 소모에는 `InputTokenCount`와 `CacheWriteInputTokens`가 모두 포함되므로, 예약 규모를 정하기 전에 두 CloudWatch 지표를 모두 합산해야 합니다.
 - **Provisioned Throughput이 교차 리전 추론 프로필과 함께 작동한다고 가정하는 것.** 추론 프로필은 Provisioned Throughput을 지원하지 않으며, Provisioned Throughput은 명시적으로 삭제할 때까지 시간당 청구가 계속됩니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 애플리케이션 추론 프로필(`InvokeModel` 및 `Converse`의 모델별 비용 할당 태그, 일일 CUR/Cost Explorer 금액 세분성)과 `requestMetadata`(호출 로그의 호출별 토큰 세분성, 16개 키 제한)를 구별하세요.
 - 게이트웨이 귀속 모범 사례를 알아야 합니다. SCP/IAM 통제 뒤에 막힌 공유 래퍼에서 태그를 강제하고, STS 스로틀링을 피하기 위해 사용자별 STS 가정 역할 자격 증명을 캐시하세요.
 - Provisioned Throughput(시간별 MU 청구, 약정 없음/1개월/6개월, 사용자 지정 모델에 필수)과 Reserved 서비스 티어(월별 TPM 청구, 최소 100K 입력/10K 출력, 1개월/3개월 약정, Standard로 자동 넘침)를 비교하세요.
 - `service_tier` 옵션(`reserved`, `priority`, `default`, `flex`)을 이해하고, CloudWatch의 `ResolvedServiceTier`가 실제 실행 티어를 어떻게 추적하는지 알아야 합니다.
+:::
 
 ## 요약
 

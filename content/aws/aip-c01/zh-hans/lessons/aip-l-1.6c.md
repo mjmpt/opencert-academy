@@ -1,14 +1,51 @@
 ---
 id: aip-l-1.6c
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-1.6
 lang: zh-hans
-title: "提示链、Amazon Bedrock Flows、会话与 Step Functions"
-summary: "使用 Amazon Bedrock Flows 和 AWS Step Functions 编排多步生成式 AI 工作流，并借助 Bedrock 会话管理 API 持久化对话检查点。"
+title: 提示链、Amazon Bedrock Flows、会话与 Step Functions
+summary: 使用 Amazon Bedrock Flows 和 AWS Step Functions 编排多步生成式 AI 工作流，并借助 Bedrock 会话管理 API 持久化对话检查点。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/flows.html
+  title: Build an end-to-end generative AI workflow with Amazon Bedrock Flows
+  checked: 2026-12-06
+  expect:
+  - working draft of the flow
+  - routing configuration of the alias
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/flows-how-it-works.html
+  title: How Amazon Bedrock Flows works
+  checked: 2026-12-06
+  expect:
+  - connecting nodes
+  - Node types for your flow
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/sessions.html
+  title: Store and retrieve conversation history and context with session management APIs
+  checked: 2026-12-06
+  expect:
+  - PutInvocationStep API operations
+  - BedrockSessionSaver class
+- url: https://docs.aws.amazon.com/step-functions/latest/dg/connect-bedrock.html
+  title: Invoke and customize Amazon Bedrock models with Step Functions
+  checked: 2026-12-06
+  expect:
+  - Amazon Bedrock optimized integration
+  - Task state definition
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家旅行科技公司正从单轮提示词转向两类复杂的工作流。第一类工作流将提示词生成、针对已批准行程的知识库查询，以及用于发送确认邮件的 AWS Lambda 函数串联起来，同时要求在无需修改客户端代码的情况下实现安全的版本发布和回滚。第二类工作流驱动一个基于 LangGraph 构建的多轮行程规划器，它可以在对话中途暂停、在断线后保持状态、在每一步保存文本和图像输入的检查点，并在恢复时无需让旅行者重复提供偏好。与此同时，一条已基于 AWS Step Functions 构建的运营批处理流水线，需要以超过 256 KiB 的大型 JSON 载荷调用 Amazon Bedrock。对于架构的每个部分，您都必须在 Amazon Bedrock Flows、AWS Step Functions 和 Amazon Bedrock 会话管理 API 之间做出选择。
+:::
 
 ## 核心知识
 
@@ -92,20 +129,70 @@ Flow 同时支持同步调用和异步 Flow 执行、跨账户 Lambda 调用、�
 
 与此同时，基于 LangGraph 构建的交互式行程工作流使用 `BedrockSessionSaver`（由 `CreateSession`、`CreateInvocation` 和 `PutInvocationStep` 支撑），在每次目的地更新后保存文本和图像检查点；而邮件确认流水线则作为 Amazon Bedrock Flow 运行，它通过一个别名连接提示词节点、知识库节点和 Lambda 函数节点，因此版本升级只需调整别名的路由配置。
 
-## 常见误区
+:::predict Step Functions 请求正文超过 256 KiB，而 LangGraph 对话需要在图像检查点中断后恢复；哪些存储与编排选项适用？
+对于超大模型请求和响应，使用优化版 Bedrock 集成的 `Input` 和 `Output` `S3Uri` 字段。对于 LangGraph 检查点，使用 Bedrock Session Management APIs 和框架的 `BedrockSessionSaver`。第一项需求涉及通过 Step Functions 任务传输负载，其内联 `Body` 上限为 256 KiB。第二项需求涉及持久化对话状态，包括图像检查点，而不是单次推理负载。应将这两种职责区分开来。将会话视为永久记录前，应检查会话保留策略和配额；如果配置了客户管理的加密，则应授予创建角色对所选 KMS 密钥的权限。Flow 别名可以管理工作流版本，但不能替代会话检查点存储。
+:::
 
+```oca-lab
+{
+  "id": "aip16c-branch-01",
+  "type": "branch",
+  "title": "路由大型工作流请求",
+  "start": "payload",
+  "nodes": {
+    "payload": {
+      "prompt": "一个 Step Functions Bedrock 任务接收 300 KiB 的提示词，并且必须写入大型响应。任务应如何传递数据？",
+      "choices": [
+        {
+          "label": "将请求和响应放入 S3，并使用 Input 和 Output S3Uri 字段。",
+          "verdict": "best",
+          "outcome": "该任务使用了文档说明的大型负载传递路径。",
+          "explain": "内联 Body 的上限为 256 KiB。",
+          "next": "state"
+        },
+        {
+          "label": "将完整请求保留在内联 Body 字段中。",
+          "verdict": "avoid",
+          "outcome": "该任务超出了内联负载上限。",
+          "explain": "请求大于 256 KiB。"
+        }
+      ]
+    },
+    "state": {
+      "prompt": "随后，LangGraph 对话在图像审查期间中断，稍后必须恢复。应用应使用什么作为对话检查点？",
+      "choices": [
+        {
+          "label": "发布另一个 Flow 版本，并期望它保留对话状态。",
+          "verdict": "avoid",
+          "outcome": "工作流版本无法提供所需的检查点。",
+          "explain": "Flow 版本管理与会话持久化用途不同。"
+        },
+        {
+          "label": "将 BedrockSessionSaver 与 Session Management APIs 配合使用。",
+          "verdict": "best",
+          "outcome": "该框架可以持久化并恢复检查点状态。",
+          "explain": "会话步骤可以包含文本和图像。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见误区
 - **在 Step Functions 的 `Body` 中传递超过 256 KiB 的载荷。** 优化的 `InvokeModel` 的 `Body` 参数将载荷上限设为 256 KiB；对于更大的输入，请使用 `Input` 的 `S3Uri` 字段，并使用 `Output` 的 `S3Uri` 字段将响应卸载到 S3。
 - **尝试在 AWS 管理控制台中管理 Bedrock 会话。** 会话管理 API 只能通过 Amazon Bedrock API 和 AWS SDK 访问，控制台中无法使用。
 - **在 `EndSession` 之后调用 `PutInvocationStep`。** 结束会话会将其冻结，仅供只读检查和调试；会话结束后，无法再追加额外的调用或步骤。
 - **为 Amazon Bedrock Agents 构建自定义的会话管理调用。** Bedrock Agents 会通过 `InvokeAgent` 中的 `sessionId` 自动存储对话上下文；独立的会话管理 API 面向的是 LangGraph 和 LlamaIndex 等开源框架。
 - **忽视加密会话所需的 KMS 权限。** 在 `CreateSession` 期间指定客户托管的 AWS KMS 密钥会失败，除非调用方的 IAM 身份具有使用该密钥的权限。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分何时使用 **Amazon Bedrock Flows**（使用表达式链接提示词、知识库、FM 和 Lambda，涉及工作草稿、不可变版本以及通过 `InvokeFlow` 进行别名路由），以及何时使用 **AWS Step Functions** 优化集成（带 `Body` <= 256 KiB 或 `S3Uri` 的 `Input`/`Output` 的 `InvokeModel`，以及 `CreateModelCustomizationJob.sync`）。
 - 了解会话管理 API 的工作流（`CreateSession`、`CreateInvocation`、`PutInvocationStep`、`GetSession`/`ListInvocations`/`GetInvocationStep`、`EndSession`、`DeleteSession`），以及用于 LangGraph 的 `BedrockSessionSaver`。
 - 熟记会话的配额和行为：每个会话 1,000 步、最大步骤大小 50 MB、1 小时空闲超时、30 天自动保留，以及 AWS 托管或客户托管的 KMS 加密。
 - 记住 Step Functions 不会校验 `Body` 中特定于模型的载荷内容，并且最小权限的 IAM 策略应指定确切的基础模型或预置模型 ARN，而非使用通配符。
+:::
 
 ## 总结
 

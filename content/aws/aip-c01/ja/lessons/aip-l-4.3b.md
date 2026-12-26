@@ -1,14 +1,51 @@
 ---
 id: aip-l-4.3b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-4.3
 lang: ja
-title: "エージェントの観測: CloudWatch メトリクス、AgentCore のテレメトリ、トレース、EventBridge"
-summary: "Amazon Bedrock Agents の CloudWatch メトリクス、InvokeAgent のトレース、Amazon Bedrock AgentCore の OpenTelemetry テレメトリ、EventBridge のジョブイベントを使って、エージェントを観測しデバッグする方法を解説します。"
+title: 'エージェントの観測: CloudWatch メトリクス、AgentCore のテレメトリ、トレース、EventBridge'
+summary: Amazon Bedrock Agents の CloudWatch メトリクス、InvokeAgent のトレース、Amazon Bedrock AgentCore の OpenTelemetry テレメトリ、EventBridge のジョブイベントを使って、エージェントを観測しデバッグする方法を解説します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-agents-cw-metrics.html
+  title: Monitor Amazon Bedrock Agents using CloudWatch Metrics
+  checked: 2026-12-06
+  expect:
+  - Time-to-first-token metric
+  - Amazon Bedrock Agents
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents-test.html
+  title: Test and troubleshoot agent behavior
+  checked: 2026-12-06
+  expect:
+  - calling PrepareAgent
+  - working draft
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability.html
+  title: Observability, audit logging, and tracing for your agents
+  checked: 2026-12-06
+  expect:
+  - AgentCore Observability
+  - CloudTrail data event logging
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-eventbridge.html
+  title: Monitor Amazon Bedrock job state changes using Amazon EventBridge
+  checked: 2026-12-06
+  expect:
+  - Model customization jobs
+  - Batch inference jobs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 社内の IT サービスデスクは、ナレッジベースでチケットの履歴を検索し、アクショングループを通じて修復用の API を起動する、複数ステップのエージェントを運用しています。一部のリクエストが通常の 3 倍の時間がかかったり、ワークフローの途中で停止したりするとユーザーが報告していますが、チームは CloudWatch でエージェントのメトリクスを確認できていません。並行して、同じチームは夜間のバッチ推論とモデルカスタマイズのジョブを実行しており、オーケストレーションの Lambda は数秒ごとに `GetModelInvocationJob` をポーリングするため、API のレート制限に何度も達しています。欠けているエージェントのメトリクスを修正し、トレースでエージェントの推論を一歩ずつ確認し、AgentCore のワークロードの可観測性を揃え、ジョブのポーリングを EventBridge に置き換える必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -91,20 +128,70 @@ for event in response["completion"]:
 
 トレースの出力から、エージェントは修復のアクショングループを呼び出す前に、ナレッジベースを 2 回呼び出していることが分かり、それが `TotalTime` が `ModelLatency` を上回る理由を説明します。最後に、夜間のバッチ推論ジョブのポーリングのループを取り除くため、チームは Bedrock のバッチ推論ジョブのステート変更を監視する EventBridge のルールを構成し、ジョブが終了したときに後続の通知が自動的に発火するようにします。
 
-## よくある落とし穴
+:::predict エージェントのリクエストでは `TotalTime` が長く、`ModelLatency` はかなり短い値です。トレースには、アクショングループの前にナレッジベース呼び出しが二回記録されています。オペレーターはまずどこを調べるべきですか？
+トレースでナレッジベース呼び出しと、その間に行われたオーケストレーションの各処理を調べてください。`TotalTime` と `ModelLatency` の差はモデル推論以外にかかった時間を示しており、記録された呼び出しから遅延の測定箇所を具体的に絞り込めます。
+:::
 
+```oca-lab
+{
+  "id": "aip-c01-agent-trace-review-001",
+  "type": "branch",
+  "title": "エージェントのリクエストで遅延箇所を特定する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "CloudWatch では TotalTime が急増していますが、ModelLatency は安定しています。モデルを変更する前に、オペレーターはどの証拠を集めるべきですか？",
+      "choices": [
+        {
+          "label": "合計時間だけを根拠に、より高速なモデルを選ぶ。",
+          "verdict": "avoid",
+          "outcome": "変更後も遅延が続く可能性がある。",
+          "explain": "推論メトリクスは安定しています。合計時間にはモデルの外で行われる処理も含まれます。"
+        },
+        {
+          "label": "影響を受けた時間帯について、遅いリクエストと通常のリクエストのトレースを比較する。",
+          "verdict": "best",
+          "outcome": "推論の前後にある処理の所要時間を測定できる。",
+          "explain": "差には検索やアクショングループの処理が含まれることがあります。トレースを使うと、どの処理が変化したかを切り分けられます。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "遅いトレースでは、ほとんどの時間を在庫アクショングループの待機に費やしています。原因を絞るには何を確認すべきですか？",
+      "choices": [
+        {
+          "label": "影響を受けたアクション呼び出しを在庫サービスのログと照合し、通常の呼び出しと所要時間を比較する。",
+          "verdict": "best",
+          "outcome": "依存サービスの担当者は、調査すべき具体的な時間帯と処理を把握できる。",
+          "explain": "同じリクエストを照合すると、在庫処理の遅さとオーケストレーション内の別の遅延を区別できます。"
+        },
+        {
+          "label": "ナレッジベースから取得するパッセージ数を増やす。",
+          "verdict": "avoid",
+          "outcome": "在庫の待機時間を調査できないままである。",
+          "explain": "これらのトレースでは検索は速やかに完了しています。パッセージを増やしても、関係のない処理が変わるだけです。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **`PrepareAgent` を呼び出さずにエージェントのドラフトをテストすること。** 指示、アクショングループ、ナレッジベースへの編集は、エージェントを prepare して `preparedAt` を検証するまで、`TSTALIASID` で有効になりません。
 - **AWS CLI から `InvokeAgent` を実行しようとすること。** AWS CLI は `InvokeAgent` をサポートしていません。AWS SDK（`boto3` など）または Amazon Bedrock コンソールのテストウィンドウを使ってください。
 - **エージェントのサービスロールで `cloudwatch:PutMetricData` を省略すること。** `AWS/Bedrock/Agents` で条件付けされたこの権限がないと、エージェントのランタイムのメトリクスが CloudWatch に表示されません。
 - **ストリーミングを有効にするときに `bedrock:InvokeModelWithResponseStream` を見落とすこと。** ストリーミングを有効にして作成されたエージェントは、エージェントの実行ロールにストリーム呼び出しの権限が必要です。
 - **`GetModelInvocationJob` や `GetModelCustomizationJob` をタイトなループでポーリングすること。** ポーリングはコンピュートを浪費し、API のレート制限を引き起こします。代わりに EventBridge のステート変更ルールを使ってください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - `AWS/Bedrock/Agents` で `TotalTime` と `ModelLatency` を比較し、ストリーミングが有効なときの `TTFT` を確認することで、エージェントのボトルネックを切り分ける方法を把握してください。
 - `PrepareAgent` + `GetAgent`（`preparedAt`）+ `InvokeAgent`（`TSTALIASID`、`enableTrace`、`returnControl`）のワークフローと、AWS CLI の制限を覚えてください。
 - AgentCore Observability の 3 つの柱（OTEL 互換のトレース、エージェント、ゲートウェイ、メモリ向けの CloudWatch のメトリクスとダッシュボード、AgentCore Gateway と Agent Registry 向けの CloudTrail による監査）を理解してください。
 - EventBridge が、`Get*` のポーリングなしで、Amazon Bedrock のモデルカスタマイズジョブとバッチ推論ジョブをほぼリアルタイムに監視することを把握してください。
+:::
 
 ## まとめ
 

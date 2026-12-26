@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regulated lending institution runs two AI systems on AWS: a custom credit-risk classifier trained and hosted in Amazon SageMaker AI, and an internal underwriting assistant built on Amazon Bedrock. Ahead of an annual compliance audit, the risk committee raises three issues. First, the team lacks documented pre-training and post-training fairness metrics, feature attributions, and production drift baselines for the lending classifier. Second, scanned mortgage applications with poor handwriting still flow straight to automated decisions even when extraction confidence is low. Third, legal counsel wants to know when Amazon Bedrock retains prompts and outputs for abuse detection, when AWS reviewers can inspect flagged transcripts, and how customer-managed review programs or Service Control Policies change that behavior. You must design a responsible AI architecture covering automated bias checks, human review loops, and Bedrock safety review controls.
+:::
 
 ## What you need to know
 
@@ -138,20 +138,24 @@ Notice that `ValidationException` is never retried in a backoff loop: retrying a
 | Bedrock EFS or EDC | Customer-owned review of Anthropic model flags | Customer security or compliance team | Customer inspects cases in own S3 bucket and responds before review window ends |
 | Bedrock PSP | Automated safety review for OpenAI models | Automated review only (no human reviewer) | Retains data in customer S3 bucket; no AWS or OpenAI human inspection |
 
-## Common pitfalls
+:::predict Evidence: mortgage scans with low extraction confidence currently proceed to automated decisions, and the audit also asks for fairness evidence from the classifier. What workflow change addresses both findings?
+Route low-confidence extraction results to a human review workflow before a lending decision. Add Clarify analysis at the appropriate training stages and preserve its bias metrics and feature attribution reports in S3. Human review handles uncertain individual cases, while the analysis reports provide model-level evidence.
+:::
 
+:::warning Common pitfalls
 - **Assuming zero data retention disables CSAM screening.** CSAM detection applies to every account and request regardless of ZDR, EFS, EDC, or SCP settings, and flagged payloads can still be blocked with HTTP 400 `ValidationException` and reviewed solely for CSAM determination.
 - **Thinking third-party providers read retained Bedrock transcripts.** Even when `aws_review` retention or AWS human review is active, AWS stores and processes retained inputs and outputs internally and shares only case metadata (case ID, status, account ID, and outcome) with the model provider.
 - **Letting EFS or EDC cases expire without a response.** Under self-review programs, failing to respond to an open case before its review window ends can trigger suspension of access to models requiring review.
 - **Running Clarify post-training jobs without a model reference.** Pre-training bias jobs need only the S3 dataset and JSON configuration, whereas post-training bias, Shapley values, and PDPs require an endpoint name or a model name so Clarify can launch and clean up a shadow endpoint.
 - **Ignoring AWS account email notifications.** Bedrock sends abuse and compliance inquiries to the email address on the AWS account; leaving an unmonitored mailbox can lead to service suspension.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know the difference between SageMaker Clarify pre-training bias metrics (data only), post-training bias metrics (model predictions plus data and labels), Shapley values, PDPs, and ephemeral shadow endpoints.
 - Recognize Amazon A2I as the managed human-in-the-loop pattern for reviewing low-confidence predictions or random samples from Textract, Rekognition, Comprehend, Transcribe, Translate, and SageMaker endpoints.
 - Understand Bedrock `aws_review` mode: automated review scans cross-request patterns on retained traffic, US and global CRIS traffic is reviewed in the US, EU traffic is reviewed in the EU, and an SCP denying `aws_review` blocks human review by disabling models that require it.
 - Distinguish AWS human review (default when not enrolled) from customer-managed review (Anthropic EFS writing directly to customer S3 with KMS, EDC copying open cases once an S3 bucket is added) and OpenAI PSP (automated review only).
+:::
 
 ## Summary
 

@@ -1,14 +1,51 @@
 ---
 id: aip-l-2.5
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-2.5
 lang: ko
-title: "애플리케이션 통합 패턴: Step Functions, Bedrock Flows, 세션"
-summary: "Bedrock을 Step Functions 최적화 API와 통합하고, 버전과 별칭으로 Bedrock Flows를 만들고 배포하며, 세션으로 다단계 상태를 영속화하는 방법을 설명합니다."
+title: '애플리케이션 통합 패턴: Step Functions, Bedrock Flows, 세션'
+summary: Bedrock을 Step Functions 최적화 API와 통합하고, 버전과 별칭으로 Bedrock Flows를 만들고 배포하며, 세션으로 다단계 상태를 영속화하는 방법을 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/step-functions/latest/dg/connect-bedrock.html
+  title: Invoke and customize Amazon Bedrock models with Step Functions
+  checked: 2026-12-06
+  expect:
+  - optimized integration
+  - CreateModelCustomizationJob for Request Response
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/flows.html
+  title: Build an end-to-end generative AI workflow with Amazon Bedrock Flows
+  checked: 2026-12-06
+  expect:
+  - immutable workflows
+  - working draft of the flow
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/sessions.html
+  title: Store and retrieve conversation history and context with session management APIs
+  checked: 2026-12-06
+  expect:
+  - session management APIs
+  - BedrockSessionSaver class
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-deploy.html
+  title: Deploy a prompt to your application using versions in Prompt management
+  checked: 2026-12-06
+  expect:
+  - draft version
+  - snapshot of your prompt
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 금융 운영 팀에는 서로 다른 두 가지 생성형 AI 워크플로가 필요합니다. 첫 번째는 새로운 레이블된 공시 자료가 도착하면 사용자 지정 모델을 미세 조정한 뒤, 입력과 출력이 256 KiB를 넘는 수 메가바이트 규모의 컴플라이언스 PDF를 요약하는 야간 배치 파이프라인입니다. 두 번째는 LangGraph로 만든 대화형 고객 온보딩 어시스턴트입니다. 이 어시스턴트는 프롬프트 템플릿, 지식 베이스 조회, 캘린더 초대장을 이메일로 보내는 Lambda 함수를 연결하고, 자문가가 몇 시간 뒤에도 중단된 세션을 이어갈 수 있도록 대화 체크포인트를 저장합니다. 여러분은 AWS Step Functions 최적화 통합이 어디에 맞는지 정하고, Bedrock Flows와 Prompt management 버전을 안전하게 배포하고 롤백하는 방법을 정하고, Amazon Bedrock 세션 관리 API가 커스텀 데이터베이스 인프라 없이 내구성 있는 워크플로 상태를 저장하는 방식을 결정해야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -91,21 +128,72 @@ Step Functions와 Bedrock Flows 중에서 고르는 기준은 통합 범위입�
 | Prompt management 버전 | 프롬프트 템플릿 재사용과 관리 | 가변 초안 대 불변 버전 스냅샷 | 앱이나 Flows에서 프롬프트 ARN과 버전을 참조 |
 | Bedrock 세션 관리 API | LangGraph 또는 LlamaIndex의 영속 상태 | 최대 1,000 단계(각 50MB), 1시간 유휴, 30일 보존 | API와 SDK 전용(콘솔 없음); `EndSession`은 쓰기를 동결 |
 
-## 흔한 실수
+:::predict 증거: 팀은 반복 가능한 프롬프트 작업 흐름이 필요하지만 현재 프롬프트를 콘솔에서 직접 수정하며 애플리케이션을 릴리스하지 않았는데도 프로덕션 동작이 바뀌었습니다. 팀은 무엇을 변경해야 합니까?
+프롬프트를 버전 관리에 넣고 애플리케이션이 승인된 프롬프트 버전을 참조하게 합니다. 변경된 버전을 대표 입력으로 테스트한 뒤 배포하고, 롤백을 위해 이전 버전을 계속 사용할 수 있게 둡니다. 이렇게 하면 검토자가 변경 범위를 명확히 파악하고, 추적되지 않는 콘솔 수정과 프롬프트 반복 작업을 분리할 수 있습니다.
+:::
 
+```oca-lab
+{
+  "id": "prompt-release",
+  "type": "branch",
+  "title": "프롬프트 변경 검토",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "지원 팀이 콘솔에서 Bedrock 프롬프트를 변경했습니다. 프로덕션에서 사용하기 전에 어떤 릴리스 단계를 거쳐야 합니까?",
+      "choices": [
+        {
+          "label": "버전이 지정된 후보를 대표적인 지원 요청으로 비교한 다음 승인된 버전을 배포합니다.",
+          "verdict": "best",
+          "outcome": "검토자는 배포 전에 변경 사항과 결과를 확인할 수 있습니다.",
+          "explain": "버전이 지정된 후보는 검토와 롤백의 기준점을 명확히 합니다.",
+          "next": "second"
+        },
+        {
+          "label": "초안을 즉시 프로덕션에 적용한 뒤 고객 반응을 살핍니다.",
+          "verdict": "avoid",
+          "outcome": "검토되지 않은 동작이 먼저 고객에게 노출됩니다.",
+          "explain": "통제된 릴리스 결정 없이 초안이 변경될 수 있습니다."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "프롬프트 후보가 초기 검토를 통과했습니다. 릴리스 담당자는 다음에 무엇을 해야 합니까?",
+      "choices": [
+        {
+          "label": "검토된 버전을 배포하고 롤백을 위해 이전 버전을 보존합니다.",
+          "verdict": "best",
+          "outcome": "릴리스에는 승인된 대상과 복구 경로가 있습니다.",
+          "explain": "검토 후 배포하며 이전 버전으로 복구할 수 있습니다.",
+          "next": ""
+        },
+        {
+          "label": "배포 전에 이전 버전을 삭제합니다.",
+          "verdict": "avoid",
+          "outcome": "롤백 대상 버전을 더는 사용할 수 없습니다.",
+          "explain": "기존 버전을 보존하면 프로덕션 회귀 문제에서 복구하는 데 도움이 됩니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 실수
 - **Step Functions `InvokeModel`에 `Body`와 `Input`을 함께 넘기는 것.** 최적화 통합은 둘 중 하나만 허용하며 둘 다 허용하지 않습니다. 페이로드가 256 KiB를 넘으면 항상 `Input.S3Uri`를 쓰세요.
 - **Step Functions가 `Body` 내용을 검증해 줄 것이라고 기대하는 것.** Step Functions는 모델별 매개변수를 검증하지 않고 `Body`를 Bedrock에 그대로 전달하므로, 형식이 잘못된 페이로드는 호출 시점에 실패합니다.
 - **프로덕션에서 Bedrock Flow의 작업 초안을 호출하는 것.** 항상 불변 버전을 게시하고 별칭이 그 버전을 가리키게 해야, 별칭 라우팅 구성을 바꿔서 업그레이드하거나 롤백할 수 있습니다.
 - **Bedrock 세션을 AWS Management Console에서 찾는 것.** 세션 관리 API는 Bedrock API와 AWS SDK(또는 `BedrockSessionSaver`)로만 사용할 수 있으며, 콘솔에서는 쓸 수 없습니다.
 - **`EndSession`과 `DeleteSession`을 혼동하는 것.** `EndSession`은 감사나 디버깅을 위해 기록을 읽을 수 있게 둔 채 새 쓰기를 막는 반면, `DeleteSession`은 세션과 그 모든 데이터를 제거합니다.
 - **Step Functions 와일드카드 정책에서 `bedrock-runtime`을 간과하는 것.** 콘솔이 자동 생성하는 정책은 편리하지만, 운영 상태 머신은 `bedrock:InvokeModel`을 명시적인 모델 ARN으로 범위 제한해야 합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - Step Functions 최적화 Bedrock 통합 두 가지(256 KiB `Body`를 쓰는 `InvokeModel`과 `Input`/`Output`의 `S3Uri`, 그리고 `CreateModelCustomizationJob` / `.sync`)와 각각 필요한 IAM 작업을 알아 두세요.
 - Bedrock Flows와 Prompt management 수명 주기를 알아 두세요. 가변 작업 초안, 불변 게시 버전 스냅샷, `InvokeFlow` 업그레이드와 롤백을 위한 별칭 라우팅입니다.
 - 세션 관리 API 워크플로(`CreateSession`, `CreateInvocation`, `PutInvocationStep`, `GetSession`, `ListInvocations`, `GetInvocationStep`, `EndSession`, `DeleteSession`)와 그 할당량(1,000 단계, 단계당 50MB, 1시간 유휴 시간 초과, 30일 보존)을 알아 두세요.
 - LangGraph용 `BedrockSessionSaver`와, Bedrock Agents(`InvokeAgent`) 내부의 자동 `sessionId` 관리를 구분하세요.
+:::
 
 ## 요약
 

@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Your platform team is building an order triage service on Amazon Bedrock. An early prototype called `InvokeModel` directly with provider-specific payloads, hardcoded `temperature` settings, and regex parsing to pull JSON fields out of free-form model replies. Two problems surfaced in staging: switching to a second model family broke the request serializer and response parser, and malformed JSON forced expensive retries that ate into the team's tokens per minute quota. Product stakeholders also want live token streaming in the web console and a preflight token check so oversized tickets fail fast before billing occurs. You need to redesign the inference layer using Bedrock Runtime APIs that standardize multi-model calls, stream deltas cleanly, enforce schema-valid JSON, and count input tokens in advance.
+:::
 
 ## What you need to know
 
@@ -168,22 +168,26 @@ If the team later switches `MODEL_ID` to another supported model, no request or 
 | `StartAsyncInvoke` | `bedrock-runtime` | Model-native async payload | Asynchronous video generation retrieved later |
 | `CountTokens` | `bedrock-runtime` or `bedrock-mantle` | `invokeModel.body` or `converse` | Free preflight input token counting and prompt sizing |
 
-## Common pitfalls
+:::predict During a staging change, the team switches from one supported model family to another and sees its response parser fail. The same service also needs live text in its console and machine-readable triage fields. Which API and output choices address these needs?
+Use Converse for a shared message interface across supported models, and ConverseStream when the console needs incremental events. Request structured JSON with a schema that closes objects using additionalProperties set to false, and allow enough maxTokens for the complete payload. Count input tokens before inference when a preflight budget check is needed.
+:::
 
+:::warning Common pitfalls
 - **Omitting `additionalProperties: false` in structured outputs.** Every JSON object in `outputConfig.textFormat` or `output_config.format` must explicitly set `additionalProperties` to `false`, or Bedrock rejects the request with a 400 `ValidationException`.
 - **Using default SDK read timeouts for new schemas.** First-time grammar compilation can take up to about 90 seconds before caching for 24 hours, so short HTTP read timeouts fail initial requests.
 - **Setting `maxTokens` too low on schema-constrained calls.** When generation hits `maxTokens` first, the response stops with `max_tokens` and returns truncated, unparseable JSON despite structured outputs being enabled.
 - **Passing `inferenceConfig` with a Prompt management ARN.** When `modelId` points to a stored prompt in `Converse` or `ConverseStream`, `inferenceConfig`, `system`, `toolConfig`, and `additionalModelRequestFields` are disallowed.
 - **Calling `bedrock-runtime` `CountTokens` on CRIS-only Claude models.** Models offered solely through cross-Region inference on `bedrock-runtime` fail validation on `count_tokens`; target the `bedrock-mantle` count tokens endpoint instead.
 - **Mutating conversation history when using reasoning models.** Altering earlier messages invalidates the `reasoningText.signature` hash and causes subsequent `Converse` requests to fail.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know when to prefer `Converse` and `ConverseStream` over `InvokeModel` for multi-model portability, unified `usage` and `metrics`, and `additionalModelResponseFieldPaths` JSON Pointers.
 - Know the `ConverseStream` event sequence (`messageStart`, `contentBlockStart`, `contentBlockDelta`, `contentBlockStop`, `messageStop`, `metadata`) and that AWS CLI does not support streaming.
 - Know how `temperature`, `topP`, `topK` (via `additionalModelRequestFields`), `maxTokens`, and `stopSequences` alter next-token sampling and output length.
 - Know structured outputs parameters (`outputConfig.textFormat`, `output_config.format`, `response_format`, `strict: true`), schema limits (12 optional, 16 union-typed, `additionalProperties: false`), and the 90-second initial compilation window.
 - Know that `CountTokens` is free, requires both `bedrock:CountTokens` and `bedrock:InvokeModel`, and falls back to `bedrock-mantle` for CRIS-only Claude models.
+:::
 
 ## Summary
 

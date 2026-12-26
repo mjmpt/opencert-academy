@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail banking team runs a customer assistant on Amazon Bedrock backed by a retrieval pipeline for fee schedules and loan eligibility documents. During a pre-production security review, three findings block launch. First, the model occasionally states fee waivers that do not appear in the retrieved passages, or quotes an accurate domestic transfer fee when the customer asked about international wire fees. Second, an internal mortgage eligibility microservice calls a third-party model outside Amazon Bedrock, bypassing Bedrock Guardrails altogether. Third, red-team testing uncovered multi-turn prompt injection attempts hidden inside user-supplied account notes. The team needs to decide where contextual grounding checks apply, when Automated Reasoning checks are a better fit, how to apply safeguards independently through `ApplyGuardrail`, how to tag trusted reference passages separately from untrusted user text, and how to test changes before promoting a guardrail version.
+:::
 
 ## What you need to know
 
@@ -156,21 +156,25 @@ for assessment in response.get("assessments", []):
 
 If `candidate_response` instead said `"Domestic transfers have no charge"`, the grounding score would remain high because the fact is in `source_text`, but the relevance score would drop below threshold and `action` would return `GUARDRAIL_INTERVENED`. Because `outputScope` is set to `FULL`, your application receives exact scores on passing responses as well, allowing you to tune thresholds offline before tightening `0.7` in production.
 
-## Common pitfalls
+:::predict Evidence: an automated response must be blocked when its grounding relevance is too low, and reviewers need score data to tune the threshold. Which evaluation setup supports that decision?
+Use contextual grounding checks with a relevance threshold and configure the output scope to return the score information needed for analysis. Test known grounded and weakly grounded examples, confirm the intervention behavior, and use the recorded scores to calibrate the threshold before tightening production enforcement.
+:::
 
+:::warning Common pitfalls
 - **Using `Automated Reasoning` alone without other policies**: Automated Reasoning checks do not detect prompt injection or off-topic responses, and ignore Base64 or hex-encoded obfuscation; always combine them with content filters and topic policies.
 - **Expecting Automated Reasoning to block or stream**: Automated Reasoning checks operate in detect mode only and do not support streaming APIs, so your application must inspect findings on complete responses and handle rewrites or blocks itself.
 - **Omitting `tierConfig` during `UpdateGuardrail`**: Updating a Standard tier contextual grounding guardrail without resending `tierConfig` resets the guardrail back to `CLASSIC`, changing scoring behavior for conversational responses.
 - **Streaming contextual grounding relevance surprises**: Relevance is satisfied if any chunk answers the query, so on streaming endpoints an irrelevant response can finish streaming to the user before the final check flags it.
 - **Forgetting `amazon-bedrock-guardrailConfig` in `InvokeModel` headers**: Enabling a guardrail via `X-Amzn-Bedrock-GuardrailIdentifier` without matching `amazon-bedrock-guardrailConfig` in the JSON body (or sending non-`application/json` content types) causes an error.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know the difference between **grounding** (factually supported by `grounding_source`) and **relevance** (answers `query`), the `0` to `0.99` threshold range, and the Classic vs Standard tier trade-offs (Standard supports conversational/reasoning content and requires `crossRegionConfig`).
 - Know when to choose **Automated Reasoning checks** over contextual grounding: formal logic verification against explicit domain rules with auditable findings, detect mode only, English (US) only, no streaming, and no prompt injection or encoded-text protection.
 - Know how **`ApplyGuardrail`** decouples guardrail enforcement from Bedrock FM invocation (`source` `INPUT` vs `OUTPUT`, `outputScope="FULL"` for debugging).
 - Know how **`qualifiers`** (`grounding_source`, `query`, `guard_content`) and **`tagSuffix`** XML tags control which policies evaluate each block.
 - Know that prompt injection is a customer application-level responsibility under the Shared Responsibility Model, mitigated with input validation, parameterized prompts, guardrail prompt attack filters, and agent pre-processing prompts.
+:::
 
 ## Summary
 

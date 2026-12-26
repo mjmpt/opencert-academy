@@ -1,14 +1,69 @@
 ---
 id: aip-l-1.4
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-1.4
 lang: zh-hans
-title: "Amazon Bedrock Knowledge Bases 检索所用的向量存储"
-summary: "为 Amazon Bedrock Knowledge Bases 选择并配置向量、关系型、企业搜索和图后端。"
+title: Amazon Bedrock Knowledge Bases 检索所用的向量存储
+summary: 为 Amazon Bedrock Knowledge Bases 选择并配置向量、关系型、企业搜索和图后端。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html
+  title: Retrieve data and generate AI responses with Amazon Bedrock Knowledge Bases
+  checked: 2026-12-06
+  expect:
+  - Managed Knowledge Base
+  - Agentic Retrieval
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html
+  title: How Amazon Bedrock knowledge bases work
+  checked: 2026-12-06
+  expect:
+  - Vector embeddings
+  - floating-point vectors
+- url: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/knn.html
+  title: k-Nearest Neighbor (k-NN) search in Amazon OpenSearch Service
+  checked: 2026-12-06
+  expect:
+  - knn_vector
+  - KNNGraphMemoryUsage
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.VectorDB.html
+  title: Using Aurora PostgreSQL as a Knowledge Base for Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - bedrock_integration
+  - vector_cosine_ops
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-structured.html
+  title: Build a knowledge base by connecting to a structured data store
+  checked: 2026-12-06
+  expect:
+  - structured data stores
+  - GenerateQuery
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-kendra-genai-index.html
+  title: Build an Amazon Bedrock knowledge base with an Amazon Kendra GenAI index
+  checked: 2026-12-06
+  expect:
+  - Amazon Kendra GenAI index
+  - re-ingesting data
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-graphs.html
+  title: Build a knowledge base with Amazon Neptune Analytics graphs
+  checked: 2026-12-06
+  expect:
+  - GraphRAG
+  - Amazon Neptune Analytics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一次企业架构评审涵盖了一个面向全公司的新问答助手。工程团队的数据分布在多处：政策 PDF 存放在 Amazon S3 中，客户指标存放在关系型数据仓库中，已有一个 Amazon Aurora PostgreSQL 集群，一套成熟的 Amazon Kendra 搜索部署，以及数千份充满交叉引用服务名称和根本原因的事件复盘报告。您不应强迫每个数据集都放入同一个通用向量索引，而需要为 Amazon Bedrock Knowledge Bases 选择合适的架构，并干净地配置每个后端。
+:::
 
 ## 核心知识
 
@@ -94,20 +149,28 @@ CREATE INDEX ON bedrock_integration.bedrock_kb
 || Amazon Kendra GenAI 索引 | 复用现有 Kendra 企业搜索投资 | 将 Bedrock 直接连接到现有 Kendra 索引 | 无需重新摄取文档 |
 || Neptune Analytics（GraphRAG） | 跨关联文档的多跳推理 | 向量搜索，随后进行图关系遍历 | 仅限 S3，不支持自动扩缩，须先删除知识库再删除图 |
 
-## 常见误区
+:::predict 员工搜索找到了当前政策段落，但无权访问受限 HR 文档的用户却能检索到匹配的文本块。语义相关性足以成为返回该内容的依据吗？
+不够。检索必须遵守用户授权和已配置的数据边界。修正访问控制和筛选设计，然后分别验证允许访问和受限查询，再依赖 Knowledge Base 的响应。
+:::
 
+选择后端时，先考虑访问模式和运维责任归属。Vector store 通过 embeddings 支持语义检索，但应用仍需要适当的文档访问控制、元数据 filters 和更新方案。Relational store 可能适合结构化记录及保留明确关系的查询。当现有搜索能力和已索引内容符合需求时，enterprise search 可能更合适。若实体之间的联系是问题的核心，graph store 可用于表示相互连接的实体和关系。Knowledge Base 配置应根据数据和查询需求确定，而不是出于对某种存储产品的偏好。
+
+使用有代表性的查询集做出决定。纳入需要匹配相近段落、需要结构化约束以及需要跨记录关系的问题。检查检索到的来源是否相关，并确认权限和元数据 filters 会排除请求者不应看到的材料。分别跟踪摄取新鲜度和检索质量：健康的向量 index 仍可能包含过时文档，而当前文档也可能因切分或索引方式不当，导致难以检索到有用段落。记录所选后端的标准和运维负责人。
+
+:::warning 常见误区
 - **在 OpenSearch `knn` 查询中省略 `size`。** 如果没有 `size`，OpenSearch 会为每个分片和段返回 `k` 个邻居，而不是总共 `k` 个结果。
 - **相对于 OpenSearch 节点内存而言，k-NN 图过大。** 超出非堆内存的一半（在 32 GiB 节点上为 8 GiB）会导致性能下降，或触发 `knn.memory.circuit_breaker.limit`。
 - **在 Aurora PostgreSQL 上忘记 RDS Data API 或 `custom_metadata`。** Bedrock 需要 RDS Data API 和 Secrets Manager 凭证；如果省略 `custom_metadata jsonb`，则在摄取之前，您必须为每个元数据属性添加单独的列。
 - **在删除 Neptune Analytics 图之前删除其知识库。** 删除知识库并不会移除底层的图，而如果先删除图，除非将数据源删除策略设置为 `RETAIN`，否则删除可能会失败。
 - **在将分层分块与 GraphRAG 结合使用时，期望得到父块。** GraphRAG 返回的是具体的子块，而不会用父块替换它们。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分托管式知识库的功能（第三方连接器、ACL 权限、智能解析、代理式检索、AgentCore Gateway/Observability）与客户自管式向量存储。
 - 了解 Aurora PostgreSQL 的先决条件（`pgvector` 0.5.0+、RDS Data API、Secrets Manager、`bedrock_integration.bedrock_kb` 模式、HNSW `vector_cosine_ops` 和 GIN 索引）。
 - 了解 OpenSearch k-NN 的容量规划（`KNNGraphMemoryUsage`、Java 堆上限 32 GiB、剩余内存的 50% 用于图），以及查询规则（`k` 与 `size` 的配合、`post_filter` 的行为）。
 - 将特殊后端与需求匹配：结构化 SQL 表使用 `GenerateQuery`，复用现有 Kendra 使用 Kendra GenAI 索引，跨文档多跳关系使用 Neptune Analytics GraphRAG。
+:::
 
 ## 总结
 

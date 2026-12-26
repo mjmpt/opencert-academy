@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software-as-a-service team operates a document triage pipeline that currently sends every prompt to a single flagship foundation model in `us-east-1`. Last quarter, an older model version entered deprecation with little lead time for the product team, and monthly inference bills doubled as simple classification traffic grew. The lead architect must establish a formal selection process that tracks Regional and feature availability, automates lifecycle checks, evaluates candidate models rigorously, and routes simpler prompts to lower-cost models without sacrificing answer quality.
+:::
 
 ## What you need to know
 
@@ -102,20 +102,28 @@ aws bedrock create-prompt-router \
 
 After creating the router, test sample triage prompts in the playground and submit the prompt router itself as the target in a Bedrock model evaluation job. The inference response metadata reports which model handled each prompt so the team can tune `responseQualityDifference` based on measured quality and cost.
 
-## Common pitfalls
+:::predict Two candidate models meet latency targets, but one has stronger evaluation results on the team reviewed support cases. What should the team do before routing traffic?
+Confirm that the evaluation cases represent the workload and required response behavior, then compare cost and quality under the same conditions. Configure routing only if its supported model choices and observed quality difference meet the application acceptance criteria, and document a tested fallback.
+:::
 
+The evaluation set should represent the decisions the application must make, not just prompts that favor one candidate. For each case, preserve the input, expected behavior, scoring rubric, and any safety or formatting requirement. Compare the candidate models on the same set. A lower average cost is not a win if the model misses a required answer condition, and a higher score on a small set does not establish performance for unrepresented requests. Have subject matter reviewers resolve ambiguous scoring criteria before using results to choose a model.
+
+Lifecycle planning belongs beside evaluation. Record the model identifier and lifecycle state that the application depends on, then set an owner to review notices and test a replacement path. Prompt routing can send requests among supported models based on the configured routing behavior, but the team still needs to measure whether the quality difference and cost behavior fit its own workload. Keep fallback behavior explicit. If a routed model cannot serve the request, the application should report a controlled failure or use a reviewed alternative rather than silently changing the expected response contract.
+
+:::warning Common pitfalls
 - **Assuming Amazon Bedrock automatically migrates EOL models.** Once a model passes its EOL date, it is removed from all AWS Regions and API calls fail until you update your workload to an Active model.
 - **Relying on external provider deprecation calendars.** Provider announcements can differ from Amazon Bedrock model cards; track the Bedrock model card and `modelLifecycle` field.
 - **Attempting new fine-tuning or Provisioned Throughput on Legacy models.** Both are blocked once a model enters Legacy, and inactive accounts risk losing access after 15 days.
 - **Using intelligent prompt routing for non-English or highly specialized traffic without testing.** Prompt routing is optimized only for English prompts and cannot adapt dynamically from your application telemetry.
 - **Mixing models from different families in a prompt router.** A configured prompt router requires exactly two models within the same model family.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know the three `modelLifecycle` states (`Active`, `Legacy`, `EOL`), the 6-month and 45-day Legacy periods, the 15-day inactivity rule, and what remains allowed for previously customized Legacy models.
 - Match evaluation modes to requirements: built-in or custom datasets for programmatic metrics, a second LLM as a judge model for scored explanations, human workers for expert judgment, and ground truth datasets for RAG evaluation.
 - Understand `CreatePromptRouter` mechanics: fallback model baseline, `responseQualityDifference` threshold, single-Region vs cross-Region profile support, and the two-model same-family rule.
 - Remember that `GetFoundationModel` and `ListFoundationModels` expose lifecycle status programmatically, while models at a glance lists Region, modality, and feature support.
+:::
 
 ## Summary
 

@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A financial operations team needs two distinct generative AI workflows. The first is a nightly batch pipeline that fine-tunes a custom model when new labeled filings arrive and then summarizes large multi-megabyte compliance PDFs whose inputs and outputs exceed 256 KiB. The second is an interactive client-onboarding assistant built in LangGraph that links a prompt template, a knowledge base lookup, and a Lambda function that emails calendar invites, while persisting conversation checkpoints so advisors can resume interrupted sessions up to several hours later. You must decide where AWS Step Functions optimized integrations fit, how to safely deploy and roll back Bedrock Flows and Prompt management versions, and how Amazon Bedrock session management APIs store durable workflow state without custom database infrastructure.
+:::
 
 ## What you need to know
 
@@ -115,21 +115,72 @@ Pair that state machine with a scoped IAM policy granting `bedrock:InvokeModel` 
 | Prompt management versions | Reusing and governing prompt templates | Mutable draft vs immutable version snapshots | Reference prompt ARN and version from apps or Flows |
 | Bedrock session management APIs | Persistent state for LangGraph or LlamaIndex | Up to 1,000 steps (50 MB each), 1 hr idle, 30-day retention | API and SDK only (no console); `EndSession` freezes writes |
 
-## Common pitfalls
+:::predict Evidence: a team needs a repeatable prompt workflow, but the current prompt is edited directly in the console and production behavior changed without an application release. What should the team change?
+Put the prompt under version control and have the application reference an approved prompt version. Test the changed version against representative inputs before promotion, then keep the prior version available for rollback. This gives reviewers a known change boundary and separates prompt iteration from untracked console edits.
+:::
 
+```oca-lab
+{
+  "id": "prompt-release",
+  "type": "branch",
+  "title": "Review a prompt change",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The support team changed a Bedrock prompt in the console. Which release step should happen before production uses it?",
+      "choices": [
+        {
+          "label": "Compare a versioned candidate with representative support requests, then promote the approved version.",
+          "verdict": "best",
+          "outcome": "Reviewers can inspect the change and its results before promotion.",
+          "explain": "A versioned candidate creates a clear review and rollback point.",
+          "next": "second"
+        },
+        {
+          "label": "Point production at the draft immediately and assess customer feedback.",
+          "verdict": "avoid",
+          "outcome": "Unreviewed behavior reaches customers first.",
+          "explain": "A draft can change without a controlled release decision."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A prompt candidate passed its initial review. What should the release owner do next?",
+      "choices": [
+        {
+          "label": "Promote the reviewed version and retain the prior version for rollback.",
+          "verdict": "best",
+          "outcome": "The release has an approved target and a recovery path.",
+          "explain": "Promotion follows review, and the prior version supports recovery.",
+          "next": ""
+        },
+        {
+          "label": "Delete the prior version before rollout.",
+          "verdict": "avoid",
+          "outcome": "A rollback target is no longer available.",
+          "explain": "Keeping a known version helps recover from a production regression."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Passing both `Body` and `Input` to Step Functions `InvokeModel`.** The optimized integration allows one or the other, never both; use `Input.S3Uri` whenever payloads exceed 256 KiB.
 - **Expecting Step Functions to validate `Body` contents.** Step Functions passes `Body` directly to Bedrock without validating model-specific parameters, so malformed payloads fail at invocation time.
 - **Invoking the working draft of a Bedrock Flow in production.** Always publish an immutable version and point an alias to it so you can upgrade or roll back by switching the alias routing configuration.
 - **Looking for Bedrock sessions in the AWS Management Console.** Session management APIs are available only through Bedrock APIs and AWS SDKs (or `BedrockSessionSaver`), not the console.
 - **Confusing `EndSession` with `DeleteSession`.** `EndSession` prevents new writes while leaving history readable for audits or debugging, whereas `DeleteSession` removes the session and all its data.
 - **Overlooking `bedrock-runtime` Step Functions wildcard policies.** Auto-generated console policies are convenient, but production state machines should scope `bedrock:InvokeModel` to explicit model ARNs.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know the two Step Functions optimized Bedrock integrations (`InvokeModel` with 256 KiB `Body` vs `Input`/`Output` `S3Uri`, and `CreateModelCustomizationJob` / `.sync`) and their required IAM actions.
 - Know the Bedrock Flows and Prompt management lifecycle: mutable working draft, immutable published version snapshot, and alias routing for `InvokeFlow` upgrades and rollbacks.
 - Know the session management API workflow (`CreateSession`, `CreateInvocation`, `PutInvocationStep`, `GetSession`, `ListInvocations`, `GetInvocationStep`, `EndSession`, `DeleteSession`) and its quotas (1,000 steps, 50 MB per step, 1-hour idle timeout, 30-day retention).
 - Know `BedrockSessionSaver` for LangGraph versus automatic `sessionId` management inside Bedrock Agents (`InvokeAgent`).
+:::
 
 ## Summary
 

@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A newly formed engineering team is building its first generative AI application on Amazon Bedrock. Developers want fast prompt iteration in the console, IDE code assistance while writing Python services, quick local API testing without configuring full IAM Identity Center profiles on day one, and a repeatable infrastructure-as-code pipeline for promoting agents, knowledge bases, flows, and guardrails from dev to production. During an architecture review, one developer asks why a fine-tuned model does not appear in the console playground, and security flags a draft script containing hardcoded IAM user access keys. You must select the right developer tools for each phase and establish safe credential and infrastructure practices.
+:::
 
 ## What you need to know
 
@@ -125,21 +125,25 @@ Once prompts and guardrails pass testing, codify the control-plane components un
 | AWS SDKs and CLI | Application integration | Auto request signing, retries, error handling | Prefer IAM roles or Identity Center credentials |
 | AWS CloudFormation | Staging and production rollout | Repeatable templates (`AWS::Bedrock`, `AWS::BedrockMantle`) | Covers control-plane and Mantle project resources |
 
-## Common pitfalls
+:::predict Evidence: a service needs Bedrock access from a managed runtime, and its deployment review rejects a long-lived API key stored in a container environment variable. What credential pattern fits?
+Use the runtime’s assigned IAM role and grant only the Bedrock actions and resources the service needs. Let the AWS SDK obtain temporary role credentials. This avoids distributing a durable bearer key and keeps access review in the normal IAM policy path.
+:::
 
+:::warning Common pitfalls
 - **Trying to test custom models in console playgrounds.** Fine-tuned or custom models with Provisioned Throughput are not supported in playgrounds and must be invoked programmatically via the API.
 - **Hardcoding IAM user access keys or long-term Bedrock API keys in code.** Credentials in source files or shared plaintext credential files risk exposure; use IAM roles, IAM Identity Center, or short-term auto-refreshed tokens.
 - **Forgetting AWS Marketplace permissions for third-party models.** Even with `AmazonBedrockFullAccess`, subscribing to models requires `aws-marketplace:ViewSubscriptions`, `aws-marketplace:Subscribe`, and `aws-marketplace:Unsubscribe`.
 - **Creating Bedrock resources manually in production.** Clicking through the console causes drift across environments; define agents, knowledge bases, flows, guardrails, and prompts in `AWS::Bedrock` CloudFormation templates.
 - **Reusing a short-term API key across AWS Regions.** Short-term keys work only in the Region where they were generated; generate a new token when switching Regions.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know what AWS SDKs handle automatically (cryptographic signing, retries, error handling) and the recommended credential hierarchy (IAM roles and IAM Identity Center over IAM user keys, never root).
 - Know that console playgrounds exclude custom models, which require programmatic API calls with Provisioned Throughput.
 - Know the role of Amazon Q Developer in IDEs (powered by Bedrock, Builder ID sign-in, security scanning, code upgrades, and the April 30, 2027 IDE plugin end-of-support transition to Kiro).
 - Know the two CloudFormation namespaces for Bedrock (`AWS::Bedrock` for agents, knowledge bases, flows, guardrails, and prompts; `AWS::BedrockMantle` for Mantle projects).
 - Know short-term vs long-term Bedrock API keys and how Marketplace subscription permissions work with IAM.
+:::
 
 ## Summary
 

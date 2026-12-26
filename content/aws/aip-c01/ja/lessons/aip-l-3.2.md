@@ -1,14 +1,57 @@
 ---
 id: aip-l-3.2
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-3.2
 lang: ja
-title: "Amazon Bedrock におけるデータセキュリティ：分離、暗号化、VPC、IAM"
-summary: "Amazon Bedrock が、Model Deployment Account、AWS KMS による暗号化、Amazon VPC と AWS PrivateLink のエンドポイント、最小権限の IAM ポリシーを使って顧客データをどのように保護するかを解説します。"
+title: Amazon Bedrock におけるデータセキュリティ：分離、暗号化、VPC、IAM
+summary: Amazon Bedrock が、Model Deployment Account、AWS KMS による暗号化、Amazon VPC と AWS PrivateLink のエンドポイント、最小権限の IAM ポリシーを使って顧客データをどのように保護するかを解説します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html
+  title: Data protection
+  checked: 2026-12-06
+  expect:
+  - Model Deployment Account
+  - recommend TLS 1.3
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/data-encryption.html
+  title: Data encryption
+  checked: 2026-12-06
+  expect:
+  - customModelKmsKeyId field
+  - customerEncryptionKeyArn field
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/usingVPC.html
+  title: Protect your data using Amazon VPC and AWS PrivateLink
+  checked: 2026-12-06
+  expect:
+  - VPC Flow Logs
+  - default DNS settings
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html
+  title: Use interface VPC endpoints (AWS PrivateLink) to create a private connection between your VPC and Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - Enable Private DNS Name
+  - VPC endpoint policy
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam_id-based-policy-examples.html
+  title: Identity-based policy examples for Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - least-privilege permissions
+  - IAM Access Analyzer
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある医療テクノロジーのチームは、臨床メモの要約サービスを、概念実証の段階から、Amazon Bedrock 上の本番環境へ移行しています。アーキテクチャのセキュリティレビューの中で、3 つの必須の管理策が浮かび上がりました。1 つ目は、サードパーティの基盤モデルプロバイダーが、患者のプロンプト、補完、Bedrock のログを読めないことを文書で保証すること、そして通信には FIPS 140-3 で検証された暗号が使われていることです。法務部門がこれを求めています。2 つ目は、カスタムモデル、エージェント、ナレッジベースの取り込み、評価ジョブに対して、顧客管理の AWS KMS キーによる保管時の暗号化を行うこと、そしてプライベートなアプリケーションのサブネットからのインターネットへの送信をゼロにすることです。セキュリティエンジニアリングチームがこれを求めています。3 つ目は、IAM の監査で、アプリケーションの Lambda 実行ロールに、承認済みのプロビジョニング済みモデルに限定されたスコープ付きのポリシーではなく、`AmazonBedrockFullAccess` のマネージドポリシーがアタッチされていたことが判明したことです。あなたは、これらの制御をアーキテクチャに組み込まなければなりません。
+:::
 
 ## 押さえておくべきこと
 
@@ -117,21 +160,25 @@ response = client.converse(
 
 両方の制御が互いを補完している点に注目してください。VPC エンドポイントは、ネットワークのパケットが決して公開インターネットを通らないことを保証します。一方、IAM ポリシーは、アプリケーションコードが別の `modelId` を渡したとしても、承認されていない基盤モデルへのアクセスを Bedrock が拒否することを保証します。
 
-## よくある落とし穴
+:::predict 証拠: private application が VPC エンドポイント経由で Bedrock に接続する必要がありますが、アプリケーションの変更によって未承認のモデル ID が指定される可能性もあります。この別々のリスクに対応する control を二つ挙げてください。
+VPC エンドポイントを使ってサービス経路を private に保ち、IAM condition を適用して許可するモデルリソースを制限します。両方の control を検証します。リクエストがエンドポイントを通ることと、未承認モデルへのリクエストが拒否されることを確認します。network routing と認可はリクエストの異なる部分を制御します。
+:::
 
+:::warning よくある落とし穴
 - **リソースタグや `Name` フィールドに PII や認証情報を入れること**: タグや自由形式の `Name` フィールドの値は、請求ログや診断ログに伝播する可能性があり、機密性の高い顧客データが漏えいします。
 - **Agents やコントロールプレーンの API を使うときに、`bedrock-runtime` の VPC エンドポイントだけを作成すること**: 各 API のサーフェスは個別のインターフェースエンドポイント（`bedrock`、`bedrock-runtime`、`bedrock-mantle`、`bedrock-agent`、`bedrock-agent-runtime`）を使うため、エンドポイントが欠けていると、プライベートサブネットでタイムアウトが発生します。
 - **プライベート DNS が無効な場合に `endpoint_url` を指定し忘れること**: VPC エンドポイントでプライベート DNS を有効にしないと、`endpoint_url` を明示的に設定しない限り、標準のリージョンのホスト名は公開 DNS での解決を試み、分離されたサブネットの中で失敗します。
 - **`InvokeModel` だけを拒否し、`Converse` の動作を認識せず、バッチジョブを見落とすこと**: `InvokeModel` を拒否すると `Converse` と `StartAsyncInvoke` はブロックされますが、バッチ推論の経路を塞ぐために、`bedrock:CreateModelInvocationJob` を含めてください（明確さのために `bedrock:Converse`/`ConverseStream` も含めます）。
 - **コンソールのユーザーに API 専用の最小限のポリシーをアタッチすること**: Bedrock のコンソールや Playground を使う開発者には、読み取りと一覧表示の権限と、Marketplace のサブスクリプションの権限（`aws:CalledViaLast`）が必要です。そうでないと、コンソールのページが読み込まれません。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - **Model Deployment Account** を理解する。リージョンとモデルプロバイダーごとに Amazon Bedrock チームが所有する分離されたアカウントで、モデルプロバイダーがプロンプト、補完、ログにアクセスすることを防ぎます。
 - どの **AWS KMS のパラメータ**がどの API に属するかを知る（`CreateModelCustomizationJob` の `customModelKmsKeyId`、`CreateAgent` の `customerEncryptionKeyArn`、`CreateDataSource` と `UpdateDataSource` の `kmsKeyArn`、`CreateEvaluationJob` の `customerEncryptionKeyId`）。また、S3 の SSE-KMS と Secrets Manager も理解する。
 - **PrivateLink のインターフェース VPC エンドポイント**（インターネットゲートウェイや NAT を使わないプライベートな接続、FIPS 版の `bedrock-fips` と `bedrock-runtime-fips`、プライベート DNS と `endpoint_url` の違い）と、**VPC エンドポイントポリシー**（エンドポイントの境界でのリソースベースのアクセス制御）を区別する。
 - **最小権限の IAM** のパターンを知る。`Resource` を特定のモデルまたは `provisioned-model` の ARN に限定し、承認されていないモデルには明示的な `Deny` のステートメントを使い、**IAM Access Analyzer** でポリシーを検証する。
 - 通信の標準を覚える。**TLS 1.2 は必須、TLS 1.3 は推奨**であり、規制対象の CLI や API のトラフィックには FIPS 140-3 のエンドポイントを使います。
+:::
 
 ## まとめ
 

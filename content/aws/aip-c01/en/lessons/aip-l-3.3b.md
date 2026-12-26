@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An enterprise platform group manages 18 product teams operating in separate AWS member accounts under AWS Organizations. Security leadership requires a baseline corporate guardrail (blocking hate speech, prompt attacks, and PII leakage) on every Amazon Bedrock model invocation across all member accounts, while still letting product teams attach stricter domain-specific guardrails. An earlier attempt used an IAM identity-based policy checking the `bedrock:GuardrailIdentifier` condition key, which broke teams calling `RetrieveAndGenerate` and `InvokeAgent` and allowed callers to skip prompt checks using input tags. Platform engineering needs a scalable enforcement design combining immutable guardrail versions, account-level and organization-level guardrail enforcements, and Service Control Policies (SCPs).
+:::
 
 ## What you need to know
 
@@ -181,21 +181,72 @@ For a standalone application role that calls `InvokeModel` directly and must be 
 
 After attaching the `BEDROCK_POLICY`, verify the winning policy from a member account with `DescribeEffectivePolicy` and confirm `ApplyGuardrail` permissions are present in both the management account guardrail's resource-based policy and the member account roles.
 
-## Common pitfalls
+:::predict Evidence: a member account inherits an organization Bedrock policy, but the team cannot tell which policy is effective or whether the application can invoke the guardrail. What should the administrator verify?
+Call DescribeEffectivePolicy from the member account to inspect the resolved policy. Check that the member role has the required ApplyGuardrail permission and that the guardrail resource policy allows the member account. Validate with an authorized, non-production request before relying on enforcement.
+:::
 
+```oca-lab
+{
+  "id": "policy-resolution",
+  "type": "branch",
+  "title": "Verify inherited policy",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A member account inherits a Bedrock policy, but the application reports that guardrail calls are denied. What should the administrator inspect first?",
+      "choices": [
+        {
+          "label": "Check DescribeEffectivePolicy and verify the role and guardrail resource permissions.",
+          "verdict": "best",
+          "outcome": "The team can distinguish policy resolution from authorization failure.",
+          "explain": "Effective policy and permissions are separate checks.",
+          "next": "second"
+        },
+        {
+          "label": "Attach another organization policy without inspecting the resolved policy.",
+          "verdict": "avoid",
+          "outcome": "The effective result and cause of denial remain unknown.",
+          "explain": "Inspect the inherited result before changing policy attachments."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The effective policy is correct, but the role lacks ApplyGuardrail permission. What is the next action?",
+      "choices": [
+        {
+          "label": "Grant the required scoped permission and validate with an authorized test request.",
+          "verdict": "best",
+          "outcome": "The application can use the intended guardrail after verification.",
+          "explain": "The role needs permission and the resource policy must allow the call.",
+          "next": ""
+        },
+        {
+          "label": "Disable the guardrail so the application request succeeds.",
+          "verdict": "avoid",
+          "outcome": "The intended control is removed.",
+          "explain": "Resolve authorization while preserving the approved guardrail."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Including an Automated Reasoning policy in an enforced guardrail**: Enforced guardrails do not support Automated Reasoning policies and will fail at runtime if one is attached.
 - **Using `bedrock:GuardrailIdentifier` IAM conditions on Agent or Knowledge Base roles**: `RetrieveAndGenerate`, `InvokeAgent`, and `InvokeInlineAgent` make internal `InvokeModel` calls without the guardrail, causing `AccessDenied` errors.
 - **Assuming two `BEDROCK_POLICY` attachments in Organizations both execute**: Unlike layered org + account + request guardrails (which form a union), parent and child `BEDROCK_POLICY` documents resolve to a single effective policy via inheritance; verify with `DescribeEffectivePolicy`.
 - **Forgetting member IAM or resource-based `bedrock:ApplyGuardrail` permissions**: Organization-level enforcement fails at runtime unless the management account guardrail grants cross-account access and member roles permit `bedrock:ApplyGuardrail`.
 - **Expecting an SCP to restrict the management account or service-linked roles**: SCPs only restrict member accounts (including delegated administrators) and never apply to the management account or service-linked roles.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know the exact constraints of **`bedrock:GuardrailIdentifier`** IAM conditions: blocks `RetrieveAndGenerate`/`InvokeAgent`/`InvokeInlineAgent`, allows input-tag prompt bypasses (output always runs), and requires same-Organization sharing.
 - Know the difference between **cross-tier union** (organization + account + request guardrails all run, most restrictive wins) and **within-Organization `BEDROCK_POLICY` inheritance** (resolves to one policy verified with `DescribeEffectivePolicy`).
 - Know **`selective_content_guarding`** (`comprehensive` default prevents caller input-tag bypass; `selective` honors tags) and **`model_enforcement`** (excluded models override included models).
 - Know **`CreateGuardrailVersion`** immutable numeric versions vs mutable `DRAFT`, and `DeleteGuardrail` protection on enforced guardrails.
 - Know **SCP fundamentals**: permission guardrails (never grant permissions), logical intersection, management account and service-linked role exemptions, and staging-OU testing before root attachment.
+:::
 
 ## Summary
 

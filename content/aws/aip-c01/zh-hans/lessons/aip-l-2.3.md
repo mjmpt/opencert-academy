@@ -1,14 +1,51 @@
 ---
 id: aip-l-2.3
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-2.3
 lang: zh-hans
-title: "借助 API Gateway、EventBridge 与 VPC 端点实现企业集成"
-summary: "使用 Amazon API Gateway、Amazon EventBridge 作业状态事件和 AWS PrivateLink 接口 VPC 端点，设计私有的、事件驱动的企业生成式 AI 架构。"
+title: 借助 API Gateway、EventBridge 与 VPC 端点实现企业集成
+summary: 使用 Amazon API Gateway、Amazon EventBridge 作业状态事件和 AWS PrivateLink 接口 VPC 端点，设计私有的、事件驱动的企业生成式 AI 架构。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html
+  title: What is Amazon API Gateway?
+  checked: 2026-12-06
+  expect:
+  - stateless client-server communication
+  - Amazon Cognito user pools
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-eventbridge.html
+  title: Monitor Amazon Bedrock job state changes using Amazon EventBridge
+  checked: 2026-12-06
+  expect:
+  - GetModelCustomizationJob
+  - GetModelInvocationJob
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/usingVPC.html
+  title: Protect your data using Amazon VPC and AWS PrivateLink
+  checked: 2026-12-06
+  expect:
+  - VPC Flow Logs
+  - default DNS settings
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html
+  title: Use interface VPC endpoints (AWS PrivateLink) to create a private connection between your VPC and Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - Enable Private DNS Name
+  - bedrock-agent-runtime
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一个企业医疗集团正在将生成式 AI 功能集成到内部临床医生门户和夜间文档处理流水线中。安全架构师要求推理调用和知识库调用必须完全不经过公共互联网，Web 客户端通过现有的 Amazon Cognito 用户池进行身份验证，并经过 AWS WAF 检查；同时，后台批处理工作流在 Bedrock 作业完成时自动触发下游通知。您必须使用 Amazon API Gateway、Amazon EventBridge 和 AWS PrivateLink 接口 VPC 端点来设计集成层。
+:::
 
 ## 核心知识
 
@@ -114,20 +151,69 @@ print(response["output"]["message"]["content"][0]["text"])
 || Amazon EventBridge | 近乎实时的作业状态事件路由 | IAM 资源规则；AWS 事件零成本 | 消除轮询循环和速率限制峰值 |
 || PrivateLink VPC 端点 | VPC 到 Bedrock 的私有网络路径 | 端点 IAM 策略、VPC 流日志、可选的 FIPS | 无需互联网或 NAT 网关；降低数据出站成本 |
 
-## 常见误区
+:::predict 服务团队需要为工单助手提供公共 HTTPS 入口，同时模型调用必须通过私有 AWS 连接。哪种组件应分别处理这两个边界？
+在应用入口处部署 API Gateway，并使用带有 PrivateLink 的 Bedrock interface VPC 端点传输私有模型 API 流量。配置端点 DNS 和策略以符合预期访问方式；只有需要在请求路径之外继续处理的工作，才使用事件驱动工作流。这样可以清楚区分客户端入口和私有服务访问。
+:::
+```oca-lab
+{
+  "id": "aip23-private-integration-v1",
+  "type": "branch",
+  "title": "路由私有模型请求",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "基于浏览器的工单助手在请求到达后端服务前，需要一个 HTTPS 应用入口。哪个组件应负责这个入口？",
+      "choices": [
+        {
+          "label": "将 API Gateway 放在应用入口处。",
+          "verdict": "best",
+          "outcome": "客户端请求有了托管 HTTPS 入口。",
+          "explain": "API Gateway 负责面向应用的 API 边界。",
+          "next": "second"
+        },
+        {
+          "label": "将模型端点直接作为浏览器应用 API 暴露。",
+          "verdict": "avoid",
+          "outcome": "该设计跳过了预期的应用入口。",
+          "explain": "本课程指定由 API Gateway 承担应用流量入口职责。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "后端模型调用必须通过 VPC 内的私有连接。团队应配置哪种网络路径？",
+      "choices": [
+        {
+          "label": "通过公共互联网发送后端调用，只依赖应用身份验证。",
+          "verdict": "avoid",
+          "outcome": "模型流量没有使用所需的私有路径。",
+          "explain": "应用身份验证无法建立私有网络连接。"
+        },
+        {
+          "label": "通过 AWS PrivateLink 使用 Bedrock interface VPC 端点，并配置其 DNS 和策略。",
+          "verdict": "best",
+          "outcome": "后端模型流量通过私有端点路径传输。",
+          "explain": "interface 端点提供私有服务访问，其使用方式由 DNS 和端点策略控制。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常见误区
 - **当工作负载还需要调用 Agents 或知识库时，只创建 `bedrock-runtime`。** Agents 和知识库的运行时调用需要 `com.amazonaws.{region}.bedrock-agent-runtime`（构建时调用需要 `bedrock-agent`），而 `bedrock-mantle` 则需要其自身的 `bedrock-mantle` 接口端点。
 - **禁用私有 DNS 却不更新 `endpoint_url`。** 如果没有启用 **Enable Private DNS Name**，标准 SDK 调用仍会尝试解析公共区域端点，并在隔离子网中失败。
 - **在 `bedrock-mantle` VPC 端点策略中使用错误的 IAM 操作。** Mantle 端点需要 `bedrock-mantle:CreateInference`，而不是 `bedrock:InvokeModel`。
 - **覆盖 VPC 路由表的默认 DNS 设置。** 更改默认 DNS 设置会导致 Bedrock VPC 作业运行期间标准 Amazon S3 URL 无法解析。
 - **在紧密循环中轮询 `GetModelInvocationJob` 或 `GetModelCustomizationJob`。** 当 EventBridge 会自动投递状态变化时，轮询既有触发限流的风险，又会浪费 Lambda 执行时长。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 了解 API Gateway 统一入口的功能（REST/HTTP 无状态与 WebSocket 有状态的区别、Cognito/IAM/Lambda 授权方、WAF、X-Ray、CloudTrail、金丝雀部署、Lambda 代理集成）。
 - 了解 EventBridge 会为 Bedrock 模型定制和批量推理作业近乎实时地接收尽力而为的状态变化，且 AWS 事件不产生费用。
 - 了解五个 Bedrock PrivateLink 端点服务后缀（`bedrock`、`bedrock-runtime`、`bedrock-mantle`、`bedrock-agent`、`bedrock-agent-runtime`）、FIPS 变体、`Enable Private DNS Name` 与 `endpoint_url` 的区别、VPC 流日志以及自定义端点策略。
 - 了解通过 PrivateLink 接口端点路由 Bedrock 流量，可以消除 NAT 网关和互联网网关的出站费用。
+:::
 
 ## 总结
 

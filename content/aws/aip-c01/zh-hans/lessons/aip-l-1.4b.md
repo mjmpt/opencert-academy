@@ -1,14 +1,57 @@
 ---
 id: aip-l-1.4b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-1.4
 lang: zh-hans
-title: "元数据框架与保持知识库内容最新"
-summary: "准备文档和 CSV 元数据，管理 S3 对象元数据，同步数据源，并借助 AWS Lambda 自定义摄取流程。"
+title: 元数据框架与保持知识库内容最新
+summary: 准备文档和 CSV 元数据，管理 S3 对象元数据，同步数据源，并借助 AWS Lambda 自定义摄取流程。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-metadata.html
+  title: Include metadata in a data source to improve knowledge base query
+  checked: 2026-12-06
+  expect:
+  - RECORD_BASED_STRUCTURE_METADATA
+  - fieldsToInclude
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingMetadata.html
+  title: Working with object metadata
+  checked: 2026-12-06
+  expect:
+  - user-defined metadata
+  - S3 Metadata
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-data.html
+  title: Turning data into a knowledge base
+  checked: 2026-12-06
+  expect:
+  - direct ingestion
+  - vector store
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-custom-transformation.html
+  title: Use a custom transformation Lambda function to define how your data is ingested
+  checked: 2026-12-06
+  expect:
+  - customTransformationConfiguration
+  - chunk-level metadata
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build.html
+  title: Build a knowledge base with vector stores
+  checked: 2026-12-06
+  expect:
+  - Sync your data
+  - resync the changes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家房地产门户在 Amazon S3 中存储的数千个房源列表 CSV 导出文件和社区 PDF 指南之上，运行着一个 Amazon Bedrock 知识库。代理人反馈，价格查询会返回前几个月已售出的房源，并且无法按城市筛选房源。与此同时，工程团队注意到，每当只有几十个文件发生变化时，完整的摄取同步就耗时过长；而定制的 PDF 章节也缺少用于筛选的章节级标签。您需要为对象和文档元数据建立结构，简化更新流程，并在摄取过程中注入块级属性。
+:::
 
 ## 核心知识
 
@@ -121,20 +164,74 @@ Bedrock 知识库支持的非结构化数据源包括 Amazon S3、Confluence、C
 || `fileName.csv.metadata.json` | 多行 CSV 文件（`RECORD_BASED_STRUCTURE_METADATA`） | 一个 `contentFields` 列；列元数据存储为字符串 | 大型表格列表，无需数千个边车文件 |
 || 自定义转换 Lambda | 经由中间 S3 的 `POST_CHUNKING` 批次 | 自定义分块（`no chunking`）或块级元数据覆盖 | 专门的切分，或每个块的章节级属性 |
 
-## 常见误区
+:::predict 源文档文件元数据将 department 标记为 Finance，而转换过程将文本块的 department 设为 Legal。元数据 key 冲突时会使用哪个值？
+文本块级的值优先，因此检索时该 key 的值为 Legal。修正转换逻辑或使用不同属性，然后在用户依赖筛选结果之前测试其行为。
+:::
 
+只有从源数据到检索环节含义一致时，元数据才有用。在生成 sidecar files 或 CSV 元数据之前，先统一字段名、类型和允许值。按地点或文档类别筛选可以缩小检索范围，但错误属性可能会排除有效依据，或纳入不应匹配的材料。使用已知示例测试筛选，并检查纳入和排除的结果。明确源数据变更和 resync 流程的负责人，让用户知道更新后的文档何时可以搜索。
+
+对于 Lambda transformations，应明确输入和输出契约，并确保转换可重复。同一源版本的重试不应产生不同的一组文本块属性。记录诊断失败批次所需的标识符和结果，但不要将敏感文档文本复制到运维日志中。当文本块级元数据使用了文件级也存在的 key 时，已记录的优先规则是采用文本块级的值。如果两者含义不同，应使用不同的 key；如果某个含义本应覆盖另一个，则应有意测试覆盖行为。源数据编辑或删除后，应确认同步或直接文件操作已更新索引表示。
+
+```oca-lab
+{
+  "id": "aip14b-branch-01",
+  "type": "branch",
+  "title": "评审运维决策",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "S3 中的文档已更改，但搜索仍返回旧文本块。负责人应检查什么？",
+      "choices": [
+        {
+          "label": "运行所需的 sync 或受支持的直接更新，然后验证索引结果。",
+          "verdict": "best",
+          "outcome": "源数据变更后会检查索引。",
+          "explain": "源数据编辑不会自动更新 vectors。",
+          "next": "second"
+        },
+        {
+          "label": "等待检索自行发现更改。",
+          "verdict": "avoid",
+          "outcome": "搜索可能继续返回过时内容。",
+          "explain": "索引更新需要运行文档规定的摄取操作。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "文本块属性与文件级 key 冲突。团队应如何避免筛选结果意外出错？",
+      "choices": [
+        {
+          "label": "假设文件级值始终优先。",
+          "verdict": "avoid",
+          "outcome": "最终筛选可能使用错误的值。",
+          "explain": "文本块元数据的冲突优先规则已有定义。"
+        },
+        {
+          "label": "使用有意区分的 key，或测试文本块覆盖行为。",
+          "verdict": "best",
+          "outcome": "筛选含义明确且经过验证。",
+          "explain": "发生冲突时，文本块级元数据优先。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见误区
 - **在 `fieldsToInclude` 和 `fieldsToExclude` 中同时列出同一列。** 纳入列表与排除列表之间的任何重叠都会导致 Amazon Bedrock 抛出验证异常，并使摄取失败。
 - **期望对 CSV 列元数据进行数值范围比较。** 通过 `RECORD_BASED_STRUCTURE_METADATA` 提取的列会以字符串形式存储；当需要 `NUMBER` 或 `BOOLEAN` 类型时，请使用边车 `.metadata.json` 文件。
 - **尝试原地更新 `x-amz-meta-` 标头。** 用户定义的 S3 元数据在上传时即已固定，若要修改则必须复制对象；而 S3 标签和注释在上传后即可修改。
 - **假定文件级元数据会覆盖 Lambda 的块元数据。** 在自定义转换中发生键冲突时，块级的 `contentMetadata` 会覆盖 `fileMetadata`。
 - **忘记重新同步或直接摄取更新内容。** 修改 S3 中的源对象不会自动更新向量索引；请运行数据源同步，或使用直接文件摄取/删除功能。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 掌握 S3 元数据的区别：不可变的 `x-amz-meta-` 用户定义元数据（2 KB 限制）、最多 10 个对象标签、1 MB 注释，以及用于分析查询的 S3 Metadata Iceberg 表。
 - 掌握 `RECORD_BASED_STRUCTURE_METADATA` 的规则：符合 RFC4180 标准的 UTF-8 CSV（带标题行）、单个 `contentFields` 列、`fieldsToInclude` 与 `fieldsToExclude` 的冲突行为，以及 CSV 元数据列以字符串形式存储。
 - 了解何时使用直接文件摄取/删除，何时使用完整的数据源同步，以保持向量存储的最新状态。
 - 掌握两种 `customTransformationConfiguration`（`POST_CHUNKING`）Lambda 模式：配合 `no chunking` 的自定义分块，与配合原生分块的块级 `contentMetadata` 增强。
+:::
 
 ## 总结
 

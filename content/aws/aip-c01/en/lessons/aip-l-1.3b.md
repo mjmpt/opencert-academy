@@ -46,9 +46,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An insurance claims platform ingests scanned PDF claim forms, damage photos, recorded customer phone calls, and free-text adjuster notes. Previously, the engineering team chained separate OCR scripts, custom regex parsers, and model-specific JSON wrappers, causing frequent parsing exceptions whenever they switched foundation models. A new architecture review mandates managed multimodal extraction before inference, a single conversation API that works across model providers, tuned generation controls, and strict JSON schema guarantees for downstream claims databases.
+:::
 
 ## What you need to know
 
@@ -154,20 +154,74 @@ Note that `s3Location` in `document` works with Amazon Nova models; if targeting
 | Converse API | `Converse`, `ConverseStream` | Portable multi-turn and multimodal chat across FMs | Drops native fields unless listed in `additionalModelResponseFieldPaths` |
 | Invoke API | `InvokeModel`, `StartAsyncInvoke` | Embeddings, image generation, async video, native payloads | Request `body` schema differs per model provider |
 
-## Common pitfalls
+:::predict An invoice extraction returns valid JSON, but the total field conflicts with the amount visible in the source page. Can the workflow mark it paid?
+No. Valid JSON only confirms the response shape. Hold the payment action, retain the source reference, and route the discrepancy for verification before any financial state changes.
+:::
 
+Select processing steps from the information the next stage needs. For a recorded customer call, Transcribe can produce text that later analysis can inspect. Comprehend can identify supported language signals in text, while Bedrock Data Automation can extract structured information from supported multimodal documents. Keep the original source reference and transformation status alongside the extracted result so reviewers can return to the source when a field is unclear. Extraction confidence or a well-formed response does not guarantee that the value is correct for a business decision.
+
+At inference time, use Converse when a consistent conversation interface across supported models is useful, and use InvokeModel when the provider-specific request shape is required. Validate inputs before sending them and validate structured outputs before storing or acting on them. A schema check catches missing or wrongly typed fields; it does not establish factual accuracy. Treat malformed output as a reviewable failure, preserve a safe retry policy, and avoid triggering downstream changes until the application has applied its business validation. Keep model parameters tied to the task and compare changes with the same representative input set.
+
+```oca-lab
+{
+  "id": "aip13b-branch-01",
+  "type": "branch",
+  "title": "Review the operational decision",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A document extraction gives a schema-valid amount that differs from the source image. What should the application do?",
+      "choices": [
+        {
+          "label": "Hold the downstream action and route the discrepancy for source review.",
+          "verdict": "best",
+          "outcome": "The source remains authoritative until verified.",
+          "explain": "A valid structure does not prove the extracted value.",
+          "next": "second"
+        },
+        {
+          "label": "Accept the field because JSON validation passed.",
+          "verdict": "avoid",
+          "outcome": "An incorrect value could drive a business action.",
+          "explain": "Schema checks validate shape, not factual accuracy."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A corrected extraction is ready for inference. Which request path fits a common cross-model conversation interface?",
+      "choices": [
+        {
+          "label": "Skip response checks because the model returned successfully.",
+          "verdict": "avoid",
+          "outcome": "Malformed or incomplete content can pass unnoticed.",
+          "explain": "Successful invocation does not guarantee valid business data."
+        },
+        {
+          "label": "Use Converse and validate the structured response before storage.",
+          "verdict": "best",
+          "outcome": "The application keeps a consistent request path and checks the result.",
+          "explain": "Converse provides a unified interface across supported providers."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Passing `s3Location` to non-Nova models in Converse.** Only Amazon Nova models accept S3 URIs in `image`, `document`, and `video` content blocks; other models reject them with a validation error.
 - **Omitting `format` or using untrusted filenames in `document` blocks.** Bedrock does not infer format from `name` or S3 extensions, and models can treat the `name` string as prompt instructions.
 - **Forgetting `"additionalProperties": false` in structured outputs.** Omitting it on any nested object triggers a 400 `ValidationException`, and exceeding 12 optional properties fails during grammar compilation.
 - **Leaving default SDK read timeouts on first structured output calls.** First-time grammar compilation can take about 90 seconds; set client read timeouts to at least 120 seconds.
 - **Using custom BDA blueprints on video.** Standard output supports documents, images, video, and audio, whereas custom output blueprints support only documents, audio, and images.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know BDA standard versus custom output (blueprints, projects, `InvokeDataAutomationAsync`, visual grounding), Amazon Transcribe batch versus streaming and PII/PHI features, and Amazon Comprehend entity detection APIs and confidence scores.
 - Know the structural differences between `Converse`/`ConverseStream` (uniform `messages`, `ContentBlock`, `inferenceConfig`, `additionalModelRequestFields`) and `InvokeModel`/`StartAsyncInvoke`.
 - Know how `temperature`, `Top K`, `Top P`, and `stopSequences` alter token selection and output length.
 - Know structured outputs configuration (`outputConfig.textFormat`, `output_config.format`, `response_format`, `strict: true`), Draft 2020-12 rules (`additionalProperties: false`, 12 optional / 16 union limits), and the 90-second compilation / 24-hour cache behavior.
+:::
 
 ## Summary
 

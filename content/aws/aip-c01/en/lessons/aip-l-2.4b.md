@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An enterprise document-summarization worker running on Amazon ECS behind a NAT Gateway begins failing during peak morning traffic. CloudWatch logs show spikes of HTTP 429 `ThrottlingException`, occasional HTTP 503 `ServiceUnavailable` errors, and mysterious 70-second cold delays followed by connection resets after periods of low traffic. Meanwhile, a developer in a separate sandbox account hardcoded a long-term Bedrock API key into a test container, raising a security review flag. You need to diagnose each failure mode, separate quota exhaustion from service capacity limits, tune AWS SDK retry behavior for multi-tenant versus single-resource workloads, fix the VPC connection drops, and replace the long-term API key with a production-safe pattern.
+:::
 
 ## What you need to know
 
@@ -150,21 +150,25 @@ To block any IAM role in production from accepting long-term API keys while stil
 | Error-type-specific backoff | Yes (50 ms transient, 1000 ms throttle) | Yes (50 ms transient, 1000 ms throttle) | Varies by SDK |
 | Best workload fit | General and multi-tenant services | Single-resource, throttling-heavy jobs | Existing legacy code only |
 
-## Common pitfalls
+:::predict Evidence: the worker records HTTP 429 responses during the morning burst, while pooled connections stall after a long idle period. Which two causes should you investigate first?
+Treat the 429 responses as quota throttling and check the account and model quota for the affected endpoint. Investigate the idle connection separately by checking TCP keepalive settings below the network idle timeout. Backoff addresses throttling pressure, while keepalive prevents reuse of stale pooled connections.
+:::
 
+:::warning Common pitfalls
 - **Treating 503 `ServiceUnavailable` as an account quota limit.** 429 `ThrottlingException` indicates exceeded account quotas, whereas 503 and 529 `overloaded_error` indicate temporary service capacity constraints that benefit from cross-Region inference or reserved capacity.
 - **Enabling `tcp_keepalive=True` without changing Linux sysctl.** Because Linux defaults `net.ipv4.tcp_keepalive_time` to 7200 seconds, NAT Gateways and VPC endpoints still silently drop idle connections at 350 seconds unless the kernel interval is lowered below 350 seconds.
 - **Using `adaptive` retry mode on a shared multi-tenant client.** Because the adaptive rate limiter operates per SDK client instance, throttling caused by one tenant or model slows initial requests for every other tenant using that client.
 - **Sizing embedding pipelines by TPM instead of RPM.** Embedding models are throttled by requests per minute (RPM) rather than tokens per minute (TPM).
 - **Deploying long-term Bedrock API keys to production.** Long-term keys create persistent IAM user credentials meant only for exploration; production workloads should use IAM roles or auto-refreshed short-term tokens.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish `ThrottlingException` (429 account quota) from `ServiceUnavailable` (503 capacity), `overloaded_error` (529 capacity), and `ValidationError` (400 non-retryable input error).
 - Know the two-part fix for 350-second NAT/VPC endpoint idle drops: SDK `tcp_keepalive=True` plus OS `net.ipv4.tcp_keepalive_time` below 350 seconds.
 - Know standard vs adaptive retry modes, configuration precedence (client code > env vars > `~/.aws/config` > SDK default), full jitter formula, and the 500-token retry quota.
 - Know that `bedrock-runtime` and `bedrock-mantle` track quotas separately, and embedding models use RPM instead of TPM.
 - Know short-term (12-hour max, session-inherited, Region-scoped) vs long-term API keys, and IAM controls (`bedrock:CallWithBearerToken`, `bedrock:bearerTokenType`, `iam:CreateServiceSpecificCredential`).
+:::
 
 ## Summary
 

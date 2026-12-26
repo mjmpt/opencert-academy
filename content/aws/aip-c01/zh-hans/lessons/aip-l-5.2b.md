@@ -1,14 +1,51 @@
 ---
 id: aip-l-5.2b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-5.2
 lang: zh-hans
-title: "排查知识库检索、护栏与调用日志问题"
-summary: "诊断检索分块异常、测试知识库查询、借助护栏跟踪排查误报，并使用模型调用日志审计提示词。"
+title: 排查知识库检索、护栏与调用日志问题
+summary: 诊断检索分块异常、测试知识库查询、借助护栏跟踪排查误报，并使用模型调用日志审计提示词。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-test.html
+  title: Test your knowledge base with queries and responses
+  checked: 2026-12-06
+  expect:
+  - AgenticRetrieveStream operation
+  - optional metadata filters
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html
+  title: How content chunking works for knowledge bases
+  checked: 2026-12-06
+  expect:
+  - child and parent chunks
+  - Breakpoint percentile threshold
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-test.html
+  title: Test your guardrail
+  checked: 2026-12-06
+  expect:
+  - X-Amzn-Bedrock-Trace to ENABLED
+  - returned only for the last chunk
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html
+  title: Monitor model invocation using CloudWatch Logs and Amazon S3
+  checked: 2026-12-06
+  expect:
+  - CloudWatch Logs Insights
+  - up to 100 KB in size
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 在 Amazon Bedrock 上部署面向客户的知识库助手之后，生产环境中出现了三个质量缺陷。第一，针对价格表的查询返回的分块数少于请求的 `numberOfResults`，并且若干 PDF 引用缺少页码。第二，关于账单争议的正常客户问题，在到达模型之前就意外被拦截。第三，部分用户请求触发了偏离主题的回答，而开发人员无法看到发送给模型的确切提示词正文。您需要解释分块如何改变检索到的段落，独立测试知识库检索，检查护栏跟踪以消除误报，并启用模型调用日志来审计有问题的提示词。
+:::
 
 ## 核心知识
 
@@ -107,20 +144,24 @@ print("Caller:", log_entry["identity"]["arn"], "Input tokens:", log_entry["input
 | 护栏误拦截（假阳性） | 拒绝主题过于宽泛、内容过滤强度或托管词表设置不当 | 将 `X-Amzn-Bedrock-Trace` 设为 `ENABLED`，并检查 `amazon-bedrock-trace` | 优化主题定义，降低过滤强度，并在 `DRAFT` 中测试 |
 | 缺少 `ModelInvocationLog` 负载 | 调用发往了 `bedrock-mantle`，或正文超过 100 KB 且未投递至 S3 | 检查端点名称和 `GetModelInvocationLoggingConfiguration` | 记录 `bedrock-runtime` 调用，并在同一区域添加 S3 目的地 |
 
-## 常见误区
+:::predict 知识库查询请求十条结果，但返回数量较少，而且返回的区块包含经过解析的表格所提供的更广泛上下文。将其判定为检索失败前，操作员应检查什么？
+检查区块内容和解析行为，确认是否共享了更广泛的上下文。经过解析的表格或图形可能返回合并了重叠内容的上下文，即使请求的结果上限较高，独立结果的数量也可能减少。
+:::
 
+:::warning 常见误区
 - **假定 `Retrieve` 始终返回 `numberOfResults` 个结果。** 已解析表格或图表的共享更广上下文，以及层级分块中的父分块替换，会将重复的上下文合并为单个结果。
 - **在 S3 向量存储桶上对层级分块使用较高的令牌数。** 合计超过 8,000 个令牌的分块可能触及向量元数据限制，除非您将分块大小控制得更小，并将 `AMAZON_BEDROCK_TEXT` 和 `AMAZON_BEDROCK_METADATA` 设为不可过滤的键。
 - **在护栏已禁用时仍发送 `amazon-bedrock-guardrailConfig`。** 在没有启用中的护栏时传入该配置字段、在护栏已启用时省略该字段，或使用非 JSON 的 `Content-Type`，都会引发请求错误。
 - **期望在流式响应的前面几个分块中看到护栏跟踪。** 对于 `InvokeModelWithResponseStream`，`amazon-bedrock-trace` 仅出现在最后一个分块中。
 - **在 CloudWatch Logs 中查找发送至 `bedrock-mantle` 的调用，或超过 100 KB 的图像。** 调用日志仅捕获 `bedrock-runtime` 操作，而超过 100 KB 的负载或二进制图像需要使用 S3 目的地。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 了解为何解析后的 Markdown 表格或图表（最多 10,000 个字符）以及层级分块中子分块到父分块的替换会减少返回结果数，以及为何不分块会移除 `x-amz-bedrock-kb-document-page-number`。
 - 知道如何借助 `Retrieve`、重排序、元数据过滤器，以及托管知识库的 `AgenticRetrieveStream`，单独测试检索。
 - 掌握护栏跟踪请求头（`X-Amzn-Bedrock-Trace: ENABLED`）、`amazon-bedrock-guardrailConfig` 的规则，以及 `amazon-bedrock-trace` 的结构（`topicPolicy`、`contentPolicy`、`wordPolicy`、`sensitiveInformationPolicy`、`invocationMetrics`）。
 - 了解 `bedrock-runtime` 的适用范围、CloudWatch Logs 100 KB 的内联上限、S3 的 ACL 与 KMS 要求，以及 `ModelInvocationLog` 字段（`identity.arn`、`requestMetadata`、`inputBodyJson`、`inputTokenCount`）。
+:::
 
 ## 总结
 

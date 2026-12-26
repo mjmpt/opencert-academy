@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail engineering team needs a two-week proof of concept (PoC) to test whether an Amazon Bedrock model can draft accurate customer service replies and classify returns. Developers want fast browser testing first, followed by Python scripts from local workstations and Amazon SageMaker AI notebooks. Meanwhile, the cloud architecture board requires a repeatable review process before any PoC moves to production so teams do not invent inconsistent security or cost checklists.
+:::
 
 ## What you need to know
 
@@ -115,20 +115,53 @@ When an isolated test pipeline temporarily requires an IAM user access key, the 
 
 Wait to note one critical IAM detail: an explicit `Deny` with `DateGreaterThan` blocks all actions once the timestamp passes, while `AmazonBedrockFullAccess` and `MarketplaceBedrock` allow Bedrock usage and model subscriptions during the test window. Before production promotion, the architect imports the Generative AI Lens into AWS WA Tool, adds it to the workload (staying within the 20-lens limit), and records findings and an improvement plan covering Security, Reliability, Cost optimization, and Operational excellence.
 
-## Common pitfalls
+:::predict The playground trial answers 18 of 20 reviewed policy prompts correctly, but used pasted excerpts and one operator account. Is that enough to approve production?
+No. The result supports a limited quality comparison, not production readiness. Test retrieval against the maintained manual source and review application credentials, permissions, operational behavior, and the remaining failures before approval.
+:::
 
+A useful proof of concept records the exact question, model identifier, inference settings, input version, and review result for each trial. Keep the comparison set small enough for reviewers to inspect, but include routine requests and known difficult cases. A playground result can reveal whether a model follows the requested format or misses a required field. It does not by itself establish production behavior under concurrent load, a service level, or safe access to business systems. Move from console exploration to an API quickstart only after the team can state what evidence supports the next decision.
+
+For the Well-Architected review, assign an owner and evidence source to each finding. A finding about response quality may point to a reviewed evaluation set. A finding about credentials should point to the application intended access method and least necessary permissions. A finding about capacity should name expected traffic and the measurement behind it. This makes the review repeatable when a model, prompt, or data source changes. Keep the prototype data appropriate for the environment and document what must be replaced before a production deployment.
+
+```oca-lab
+{
+  "id": "aip11b-branch-01",
+  "type": "branch",
+  "title": "Review the operational decision",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A prototype answers policy questions from pasted manual text. What evidence should you gather before calling it production-ready?",
+      "choices": [
+        {"label": "Test reviewed questions against the maintained source and inspect access and operational requirements.", "verdict": "best", "outcome": "The review checks grounding and production responsibilities.", "explain": "A playground success does not establish source freshness or deployment readiness.", "next": "second"},
+        {"label": "Approve it because the demo looked convincing.", "verdict": "avoid", "outcome": "Important production evidence remains untested.", "explain": "A small demonstration is not a complete architecture review."}
+      ]
+    },
+    "second": {
+      "prompt": "The evaluation is acceptable, but one failure concerns a required response field. What is the next step?",
+      "choices": [
+        {"label": "Record the failure, correct or reject the candidate, then rerun the reviewed case set.", "verdict": "best", "outcome": "The decision is tied to a specific acceptance condition.", "explain": "A required field is part of the response contract."},
+        {"label": "Ignore the single case and approve immediately.", "verdict": "avoid", "outcome": "A known contract failure reaches production.", "explain": "Averages do not remove a required condition."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Trying to test custom models in console playgrounds.** Console playgrounds do not support custom models; invoke custom models with provisioned throughput via the API.
 - **Committing credentials into PoC repositories.** Never place literal access keys or credential files inside your project directory, and never use root user credentials for development.
 - **Leaving `AmazonBedrockFullAccess` and long-term IAM keys in place.** Replace `AmazonBedrockFullAccess` with scoped policies, expire temporary IAM user keys using `aws:CurrentTime`, and delete the test IAM user when finished.
 - **Skipping model marketplace permissions for third-party models.** Principals subscribing to provider models need `aws-marketplace:ViewSubscriptions`, `aws-marketplace:Subscribe`, and `aws-marketplace:Unsubscribe`.
 - **Treating WA Tool reviews as one-time events.** The Generative AI Lens includes continuous improvement; re-evaluate workloads as models, prompts, and customization needs evolve.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know that console playgrounds let you test prompts and inference parameters interactively, but custom models require programmatic API calls with provisioned throughput.
 - Prefer temporary credentials (IAM roles or IAM Identity Center) over long-term IAM user access keys; if access keys are required, enforce expiration with `DateGreaterThan` on `aws:CurrentTime`.
 - Know AWS WA Tool lens mechanics: the Well-Architected Framework Lens is applied automatically, Lens Catalog lenses are AWS-maintained, Custom lenses are user-defined and shareable across accounts, and you can add 5 at a time up to 20 per workload.
 - Remember that the Generative AI Lens is imported into AWS WA Tool from the public AWS Well-Architected custom lens GitHub repository.
+:::
 
 ## Summary
 

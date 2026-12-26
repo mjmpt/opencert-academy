@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An enterprise engineering team runs a support assistant backed by Amazon Bedrock Knowledge Bases over product manuals, release notes, and an internal structured analytics store. Support engineers reported three failure modes during pilot testing. First, multi-part troubleshooting questions miss relevant paragraphs unless the system breaks the question into smaller lookups. Second, when the knowledge base returns a large set of candidate chunks, irrelevant passages crowd the prompt, increasing token cost and latency while still leaving out the exact section needed to answer the question. Third, users sometimes ask about a specific product release, and chunks from older releases leak into the generated answer. The team must decide which knowledge base retrieval API fits each workload, whether to apply a reranker model and metadata filters, and whether to expose retrieval behind a model tool interface rather than a single fixed call.
+:::
 
 ## What you need to know
 
@@ -150,20 +150,24 @@ for result in response["results"]:
 
 The response returns a list of `RerankResult` objects in `results`, each containing `document`, `relevanceScore`, and the zero-based `index` matching the input `sources` array. If results span multiple pages, pass the returned `nextToken` in a subsequent call. By setting `numberOfResults` to `2`, the team discards the third passage before constructing the generation prompt.
 
-## Common pitfalls
+:::predict A support query asks for a timeout setting in release 4.2, but the first retrieval results include a generic network appendix and an older release note; what should the team change before generation?
+Run `Retrieve` with a release 4.2 metadata filter, inspect the candidate chunks, then rerank the textual results and keep only the most relevant passages. The evidence points to two separate retrieval problems: an irrelevant appendix ranks highly, and a document from a different release is eligible. Filtering addresses eligibility, while reranking changes the order among eligible text. The team should compare the returned chunks before invoking generation so a polished answer does not hide a retrieval defect. If the question has several dependent parts, test `AgenticRetrieveStream` on a managed knowledge base and inspect its sub-query trace. A reranker cannot validate release metadata or replace retrieval testing.
+:::
 
+:::warning Common pitfalls
 - **Evaluating generation without checking retrieval first.** If `Retrieve` never returns the right chunk, tuning the generation prompt cannot fix hallucinations. Always test `Retrieve` with representative queries and optional metadata filters before testing `RetrieveAndGenerate`.
 - **Sending non-textual chunks to a reranker model.** Reranking supports textual data only; passing unsupported binary or image payloads fails or bypasses visual relevance signals.
 - **Omitting service role permissions for the reranker model.** Adding a reranker to a knowledge base query requires the knowledge base service role to have invoke permissions on that reranker model ARN.
 - **Using `RetrieveAndGenerate` when you need custom orchestration.** Because `RetrieveAndGenerate` couples retrieval and `InvokeModel`, switch to `Retrieve` plus client-side or server-side tool use when you need custom scoring, multi-store merging, or conditional lookups.
 - **Assuming `AgenticRetrieveStream` works on customer-managed knowledge bases.** Sub-query decomposition and iterative sufficiency checks with `AgenticRetrieveStream` apply to managed knowledge bases, not all customer-managed configurations.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know the exact boundary between `Retrieve` (returns chunks or images for custom pipelines), `RetrieveAndGenerate` (full RAG with citations and image attribution), `GenerateQuery` (natural language to structured store query), and `AgenticRetrieveStream` (query decomposition and iterative retrieval on managed knowledge bases).
 - Understand why reranker models reduce downstream FM cost and latency: higher top-k precision allows passing fewer chunks into the prompt.
 - Know the three required `Rerank` request fields (`queries`, `sources`, `rerankingConfiguration`), `TEXT` vs `JSON` `RerankDocument` types, and the returned `RerankResult` fields (`document`, `relevanceScore`, `index`, plus `nextToken` for pagination).
 - Distinguish client-side tool use (application executes the tool across Responses, Chat Completions, Converse, and `InvokeModel`) from server-side tool use (Bedrock invokes a Lambda function or AgentCore Gateway on the Responses API).
+:::
 
 ## Summary
 

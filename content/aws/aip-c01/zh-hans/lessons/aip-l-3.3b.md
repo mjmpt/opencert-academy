@@ -1,14 +1,51 @@
 ---
 id: aip-l-3.3b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-3.3
 lang: zh-hans
-title: "大规模强制执行护栏策略：版本、IAM 条件、组织级强制执行与 SCP"
-summary: "如何借助不可变的护栏版本、bedrock:GuardrailIdentifier IAM 条件、账户级与组织级护栏强制执行，以及服务控制策略（SCP），在应用、账户和 AWS Organizations 范围内强制执行不可变的 Amazon Bedrock Guardrails。"
+title: 大规模强制执行护栏策略：版本、IAM 条件、组织级强制执行与 SCP
+summary: 如何借助不可变的护栏版本、bedrock:GuardrailIdentifier IAM 条件、账户级与组织级护栏强制执行，以及服务控制策略（SCP），在应用、账户和 AWS Organizations 范围内强制执行不可变的 Amazon Bedrock Guardrails。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-permissions-id.html
+  title: Enforce the use of specific guardrails in model inference requests
+  checked: 2026-12-06
+  expect:
+  - bedrock:GuardrailIdentifier condition key
+  - guardrail input tags
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-enforcements.html
+  title: Apply cross-account safeguards with Amazon Bedrock Guardrails enforcements
+  checked: 2026-12-06
+  expect:
+  - PutEnforcedGuardrailConfiguration API
+  - call DescribeEffectivePolicy
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-versions-create.html
+  title: Create a version of a guardrail
+  checked: 2026-12-06
+  expect:
+  - CreateGuardrailVersion request
+  - Working draft
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+  title: Service control policies (SCPs)
+  checked: 2026-12-06
+  expect:
+  - permission guardrail
+  - logical intersection
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某企业平台团队负责管理 18 个产品团队，这些团队分别在 AWS Organizations 下的独立成员账户中运行。安全负责人要求，在所有成员账户的每一次 Amazon Bedrock 模型调用中，都必须应用一套基线企业护栏（拦截仇恨言论、提示词攻击和 PII 泄露），同时允许产品团队附加更严格的领域专用护栏。此前的一次尝试使用了基于身份的 IAM 策略，检查 `bedrock:GuardrailIdentifier` 条件键，结果导致调用 `RetrieveAndGenerate` 和 `InvokeAgent` 的团队出现故障，并且调用方可以通过输入标记跳过提示词检查。平台工程团队需要一套可扩展的强制执行方案，将不可变的护栏版本、账户级与组织级护栏强制执行，以及服务控制策略（SCP）结合起来。
+:::
 
 ## 核心知识
 
@@ -157,21 +194,72 @@ Amazon Bedrock **Guardrails 强制执行**通过在 Bedrock 服务层自动为�
 
 附加 `BEDROCK_POLICY` 之后，请从某个成员账户使用 `DescribeEffectivePolicy` 核实最终生效的策略，并确认管理账户护栏的基于资源的策略以及成员账户角色中均存在 `ApplyGuardrail` 权限。
 
-## 常见误区
+:::predict 证据：成员账户继承了组织 Bedrock 策略，但团队无法确定哪项策略生效，也不知道应用能否调用防护机制。管理员应验证什么？
+从成员账户调用 DescribeEffectivePolicy，以检查解析后的策略。检查成员角色是否具有所需的 ApplyGuardrail 权限，并确认防护机制资源策略允许该成员账户。先使用获授权的非生产请求进行验证，再依赖该策略执行控制。
+:::
 
+```oca-lab
+{
+  "id": "policy-resolution",
+  "type": "branch",
+  "title": "验证继承的策略",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "成员账户继承了 Bedrock 策略，但应用报告防护机制调用被拒绝。管理员应首先检查什么？",
+      "choices": [
+        {
+          "label": "检查 DescribeEffectivePolicy，并验证角色和防护机制资源权限。",
+          "verdict": "best",
+          "outcome": "团队可以区分策略解析问题与授权失败。",
+          "explain": "有效策略和权限是两项独立检查。",
+          "next": "second"
+        },
+        {
+          "label": "不检查解析后的策略，直接再附加一项组织策略。",
+          "verdict": "avoid",
+          "outcome": "有效结果和拒绝原因仍然未知。",
+          "explain": "更改策略附加项之前，先检查继承结果。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "有效策略正确，但角色缺少 ApplyGuardrail 权限。接下来应采取什么行动？",
+      "choices": [
+        {
+          "label": "授予所需的限定范围权限，并使用获授权的测试请求进行验证。",
+          "verdict": "best",
+          "outcome": "验证后，应用即可使用预期的防护机制。",
+          "explain": "角色需要相应权限，资源策略也必须允许该调用。",
+          "next": ""
+        },
+        {
+          "label": "禁用防护机制，让应用请求成功。",
+          "verdict": "avoid",
+          "outcome": "预期的控件将被移除。",
+          "explain": "解决授权问题，同时保留已批准的防护机制。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见误区
 - **在强制执行的护栏中包含自动推理策略。** 强制执行的护栏不支持自动推理策略，若附加了此类策略，运行时会失败。
 - **在智能体或知识库角色上使用 `bedrock:GuardrailIdentifier` IAM 条件。** `RetrieveAndGenerate`、`InvokeAgent` 和 `InvokeInlineAgent` 会在不附加护栏的情况下进行内部 `InvokeModel` 调用，从而导致 `AccessDenied` 错误。
 - **以为 Organizations 中的两个 `BEDROCK_POLICY` 附加都会执行。** 与组织、账户和请求级护栏形成的并集不同，父级与子级 `BEDROCK_POLICY` 文档会通过继承解析为单一有效策略；请使用 `DescribeEffectivePolicy` 进行核实。
 - **忘记成员 IAM 或基于资源的 `bedrock:ApplyGuardrail` 权限。** 除非管理账户护栏授予跨账户访问权限，且成员角色允许 `bedrock:ApplyGuardrail`，否则组织级强制执行会在运行时失败。
 - **以为 SCP 能限制管理账户或服务关联角色。** SCP 只限制成员账户（包括委托管理员），且从不适用于管理账户或服务关联角色。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 掌握 **`bedrock:GuardrailIdentifier`** IAM 条件的确切约束：它会阻止 `RetrieveAndGenerate`、`InvokeAgent` 和 `InvokeInlineAgent`，允许通过输入标记绕过提示词（输出始终会运行），并且要求在同一 Organization 内共享。
 - 区分**跨层级并集**（组织、账户和请求级护栏全部运行，以限制最严格者为准）与**同一 Organization 内 `BEDROCK_POLICY` 继承**（解析为单一策略，可通过 `DescribeEffectivePolicy` 核实）。
 - 掌握 **`selective_content_guarding`**（默认的 `comprehensive` 可防止调用方通过输入标记绕过；`selective` 则尊重标记）以及 **`model_enforcement`**（排除的模型优先于包含的模型）。
 - 了解 **`CreateGuardrailVersion`** 创建的不可变数字版本与可变 `DRAFT` 的区别，以及对已强制执行护栏的 `DeleteGuardrail` 保护。
 - 掌握 **SCP 基础知识**：权限护栏（从不授予权限）、逻辑交集、管理账户与服务关联角色的豁免，以及在将其附加到根之前先在预发布 OU 中测试。
+:::
 
 ## 总结
 

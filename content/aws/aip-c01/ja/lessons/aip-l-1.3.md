@@ -1,14 +1,45 @@
 ---
 id: aip-l-1.3
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-1.3
 lang: ja
-title: "モデルに渡す前のデータ検証: Glue Data Quality、Data Wrangler、CloudWatch"
-summary: "AWS Glue Data Quality の DQDL ルール、SageMaker Data Wrangler のインサイト、カスタム Lambda チェック、CloudWatch のカスタムメトリクスを使って、取り込み前のデータ検証ワークフローを構築します。"
+title: 'モデルに渡す前のデータ検証: Glue Data Quality、Data Wrangler、CloudWatch'
+summary: AWS Glue Data Quality の DQDL ルール、SageMaker Data Wrangler のインサイト、カスタム Lambda チェック、CloudWatch のカスタムメトリクスを使って、取り込み前のデータ検証ワークフローを構築します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html
+  title: AWS Glue Data Quality
+  checked: 2026-12-06
+  expect:
+  - Data Quality Definition Language
+  - AWS Glue Data Catalog
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/data-wrangler.html
+  title: Prepare ML Data with Amazon SageMaker Data Wrangler
+  checked: 2026-12-06
+  expect:
+  - Data Insights and Quality Report
+  - built-in data visualization tools
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/publishingMetrics.html
+  title: Publish custom metrics (PutMetricData / EMF)
+  checked: 2026-12-06
+  expect:
+  - PutMetricData API
+  - High-resolution metrics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある小売分析チームは、毎日のパートナーの商品フィードと、カタログ化された Amazon S3 のテーブルを、Amazon Bedrock の検索および要約パイプラインに投入しています。先週、あるパートナーが価格の列をテキスト文字列に変更し、数千の空白行を含む重複した商品説明を送ってきました。取り込み前の検証ゲートが存在しなかったため、破損したレコードがパイプラインに入り、下流の要約を歪め、ゴミの入力に基盤モデルの推論トークンを浪費しました。設計レビューでは、保存時と転送時の自動チェック、新しいフィードの対話的なプロファイリング、そして不正なデータがモデルに届く前にオンコールのエンジニアに警告を出す運用メトリクスが求められています。
+:::
 
 ## 押さえておくべきこと
 
@@ -94,20 +125,28 @@ aws cloudwatch get-metric-statistics \
 | SageMaker Data Wrangler | 新しいデータセットの対話的なプロファイリングと特徴量の準備 | Data Insights and Quality Report、可視化、ターゲットリーク分析 | 対話型のワークフロー、Studio Classic 1.3.0 以降または Canvas が必要 |
 | カスタム Lambda + CloudWatch `PutMetricData` | アプリ固有のチェックと 1 分未満の運用アラート | カスタムロジック、最大 30 のディメンション、1 秒の高解像度メトリクス | 保守するカスタムコード、呼び出しごとの `PutMetricData` の課金 |
 
-## よくある落とし穴
+:::predict 夜間のカタログ一括処理はジョブ状態の確認に合格しましたが、必須の商品識別子ルールで行の7%が失敗しました。このバッチを公開すべきですか？
+いいえ。識別子ルールに失敗したレコードは、商品と確実に関連付けられません。バッチを保留し、ルールの結果を調べ、データ責任者に修正を割り当てます。修正後のバッチが合意済みの契約条件を満たしてから公開してください。
+:::
 
+検証ワークフローでは、不正なバッチと、測定自体の不具合を区別できるようにします。まず、必須列、許容範囲、nullを認める条件、ルール失敗時の対応を定めたデータ契約を用意します。Glue Data Qualityのルールで検査を定義して結果を生成でき、Data Wranglerのインサイトで分布を調べ、予期しない傾向を見つけられます。意図する修正方法が不明な値を、どちらの手順でも黙って修正してはいけません。例外を責任者に回し、判断を再現できるだけの情報を残します。
+
+本番データ取り込みのスケジュールでは、業務への影響に合ったしきい値を選びます。識別子が欠けていると後続レコードを照合できない場合は、バッチを止めることがあります。数値分布の小さな変化なら、全体を止めずにレビューを求めるのが適切かもしれません。拒否されたレコードや到着遅延など、運用担当者が確認すべき条件についてカスタムCloudWatchメトリクスを公開し、アラーム発生時の対応を定めます。ジョブ状態が正常でも、データ品質の結果確認の代わりにはなりません。後日の調査で、どのレコードをどの理由で受け入れたかを確認できるよう、入力バッチとコードの版と一緒に検証レポートを保管します。
+
+:::warning よくある落とし穴
 - **ネストされた JSON に対して Glue Data Quality を直接実行すること。** DQDL のルールは、ネストされた構造やリスト型のフィールドを評価できないため、ルールをチェックする前に ETL でネストされた struct を平坦化してください。
 - **行レベルの隔離が必要なときに Data Catalog のチェックを使うこと。** 個々の失敗したレコードを特定できるのは Glue ETL のデータ品質だけです。Data Catalog のチェックはテーブルにスコアを付けますが、不正な行を分離することはありません。
 - **パーセンタイルのアラームが必要なときに統計セットを公開すること。** `--statistic-values` で集計すると API 呼び出しを節約できますが、`SampleCount` が 1 であるか `Minimum` が `Maximum` と等しい場合を除き、CloudWatch はパーセンタイルを計算できません。
 - **定期的な健全性メトリクスでゼロ値を省略すること。** 検証機能がクリーンな実行中にメトリクスを出力しない場合、欠損データを確認するアラームは誤って発火します。`0` を明示的に公開してください。
 - **CLI コマンド間でディメンションの構文を誤ること。** `put-metric-data` は `Key=Value` を要求しますが、`get-metric-statistics` と `put-metric-alarm` は `Name=Key,Value=Value` を要求します。また、クエリにはメトリクスで定義されたすべてのディメンションを指定する必要があります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Data Catalog 向けの Glue Data Quality（ガバナンス、ルールの推奨、カタログ全体の監視）と、Glue ETL ジョブ（能動的なフィルタリング、失敗したレコードの特定、自動スケーリング、Glue Flex）のどちらを選ぶかを知る。
 - DQDL の機能を知る。`RowCount > avg(last(10))` などの動的ルール、ML ベースの異常検出、ファイルルール（`FileFreshness`、`FileSize`）、`where` 句、そして 2,000 ルール / 65 KB のルールセットの上限。
 - SageMaker Data Wrangler が Data Insights and Quality Report を生成すること、ターゲットリークを検出すること、フローを S3、SageMaker Pipelines、Feature Store、Python スクリプトにエクスポートすることにおける役割を知る。
 - CloudWatch のカスタムメトリクスのトレードオフを知る。標準（1 分）と高解像度（1 秒）の粒度、パーセンタイルに対する統計セットと生のデータポイント、そして最大 30 のディメンション。
+:::
 
 ## まとめ
 

@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A real-time agent-assist copilot on Amazon Bedrock exhibits two production bottlenecks during morning peak hours. First, agents wait several seconds before any text appears on screen because the backend blocks on synchronous responses and reprocesses a 3,000-token policy prompt every turn. Second, single-Region traffic bursts trigger HTTP 429 and 503 errors, while an overly aggressive retry loop and oversized `max_tokens` values on `bedrock-mantle` exhaust available throughput capacity even faster. You must reduce time to first token and scale throughput cleanly using latency-optimized inference, `ConverseStream`, prompt caching, cross-Region inference, and token-aware concurrency controls.
+:::
 
 ## What you need to know
 
@@ -149,20 +149,71 @@ Setting `maxTokens` to `300` instead of an oversized ceiling keeps token reserva
 | Geographic CRIS | Multi-Region throughput within boundary | US, EU, or APAC profiles; SCP allows destinations | Standard Regional pricing; no Provisioned Throughput |
 | Global CRIS | Global capacity plus ~10% savings | Commercial Regions; SCP allows `unspecified` | Data processed in any commercial Region worldwide |
 
-## Common pitfalls
+:::predict A request queue is below its requests-per-minute limit, yet large prompts and high `max_tokens` settings are causing admission failures on `bedrock-mantle`. Which limit should the team investigate first?
+Investigate token admission and concurrency, including the combined reservation of input tokens plus `max_tokens`. Apply a realistic output ceiling, track token volume, and use bounded backoff with jitter for transient capacity responses instead of increasing an RPM-only limit.
+:::
 
+```oca-lab
+{
+  "id": "aip-l-4-2-token-capacity-review",
+  "type": "branch",
+  "title": "Review inference capacity signals",
+  "prompt": "Choose a capacity response using the documented token reservation and request evidence.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A bedrock-mantle queue is under its RPM ceiling, but long prompts and oversized max_tokens values coincide with admission failures. What should the operator check?",
+      "choices": [
+        {
+          "label": "Raise the RPM ceiling while keeping the maximum output reservation unchanged.",
+          "verdict": "avoid",
+          "outcome": "The change does not address the observed constraint",
+          "explain": "The recorded failure is consistent with token reservation pressure even though request rate is below its limit."
+        },
+        {
+          "label": "Measure token volume and reserved input tokens plus max_tokens, then set a realistic output ceiling.",
+          "verdict": "best",
+          "next": "second",
+          "outcome": "The investigation matches the admission signal",
+          "explain": "RPM alone does not capture token admission, and inflated output ceilings reserve capacity before generation."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The output ceiling is now realistic, but a short burst still receives transient 503 responses. What is a controlled follow-up?",
+      "choices": [
+        {
+          "label": "Retry each failure immediately until the request succeeds.",
+          "verdict": "avoid",
+          "outcome": "The retry pattern can amplify the capacity pressure",
+          "explain": "Immediate repeated retries can synchronize callers and add load during a transient service constraint."
+        },
+        {
+          "label": "Use bounded retries with backoff and jitter, honor Retry-After when present, and observe token-aware queue depth.",
+          "verdict": "best",
+          "outcome": "Retries are paced and capacity evidence remains visible",
+          "explain": "Bounded jittered retries avoid synchronized bursts while token-aware queue monitoring tracks the relevant workload."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Setting `max_tokens` to the model maximum on `bedrock-mantle`.** Because admission checks reserve `input tokens + max_tokens`, inflated limits starve concurrent capacity before unused tokens replenish.
 - **Using RPM-only rate limiters.** Workloads with identical requests per minute can differ dramatically in token volume; always enforce token-aware concurrency and queue bounds.
 - **Retrying 503 or 529 errors aggressively without backoff or jitter.** Synchronized retry storms amplify capacity constraints; honor `Retry-After` headers, add random jitter, and cap total attempts.
 - **Assuming Global CRIS works under strict Region-locked SCPs.** Global cross-Region inference requires permitting `"aws:RequestedRegion": "unspecified"` in SCPs, whereas Geographic CRIS requires allowing each destination Region in the profile.
 - **Expecting Provisioned Throughput on an inference profile.** Cross-Region inference profiles and Provisioned Throughput are separate mechanisms; inference profiles do not support Provisioned Throughput.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know how `performanceConfig: {"latency": "optimized"}` behaves on quota exhaustion (falls back to Standard and bills at Standard rates) and the 11K token limit on Meta Llama 3.1 405B.
 - Understand `ConverseStream` event ordering (`messageStart`, `contentBlockStart`, `contentBlockDelta`, `contentBlockStop`, `messageStop`, `metadata`) and where `latencyMs` and cache token metrics appear.
 - Contrast `bedrock-runtime` quotas (combined tokens plus optional RPM) with `bedrock-mantle` quotas (separate input/output TPM, `max_tokens` admission reservation, no RPM).
 - Compare Geographic CRIS (data residency, standard cost) versus Global CRIS (worldwide routing, ~10% savings, `unspecified` SCP rule, `additionalEventData.inferenceRegion` in CloudTrail).
+:::
 
 ## Summary
 

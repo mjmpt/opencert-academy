@@ -1,14 +1,75 @@
 ---
 id: aip-l-1.3b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-1.3
 lang: zh-hans
-title: "处理多模态输入并为 Bedrock 模型格式化请求"
-summary: "借助 Bedrock Data Automation、Amazon Transcribe 和 Amazon Comprehend 提取结构化信号，并使用 Converse、InvokeModel、推理参数和结构化输出来格式化推理调用。"
+title: 处理多模态输入并为 Bedrock 模型格式化请求
+summary: 借助 Bedrock Data Automation、Amazon Transcribe 和 Amazon Comprehend 提取结构化信号，并使用 Converse、InvokeModel、推理参数和结构化输出来格式化推理调用。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/bda.html
+  title: Transform unstructured data into meaningful insights using Amazon Bedrock Data Automation
+  checked: 2026-12-06
+  expect:
+  - Bedrock Data Automation
+  - visual grounding
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/bda-how-it-works.html
+  title: How Bedrock Data Automation works
+  checked: 2026-12-06
+  expect:
+  - InvokeDataAutomationAsync
+  - Custom output
+- url: https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html
+  title: What is Amazon Transcribe?
+  checked: 2026-12-06
+  expect:
+  - automatic speech recognition
+  - PII content redaction
+- url: https://docs.aws.amazon.com/comprehend/latest/dg/how-entities.html
+  title: Entities
+  checked: 2026-12-06
+  expect:
+  - DetectEntities
+  - StartEntitiesDetectionJob
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html
+  title: Inference using Converse API
+  checked: 2026-12-06
+  expect:
+  - ConverseStream
+  - additionalModelRequestFields
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/inference-api.html
+  title: Inference using Invoke API
+  checked: 2026-12-06
+  expect:
+  - InvokeModelWithResponseStream
+  - StartAsyncInvoke
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html
+  title: Influence response generation with inference parameters
+  checked: 2026-12-06
+  expect:
+  - probability distribution
+  - Stop sequences
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/structured-output.html
+  title: Get validated JSON results from models
+  checked: 2026-12-06
+  expect:
+  - outputConfig.textFormat
+  - additionalProperties
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一个保险理赔平台需要摄取扫描的 PDF 理赔表格、损坏照片、客户录制的电话以及理赔员的自由文本备注。此前，工程团队串联了多个独立的 OCR 脚本、自定义正则解析器以及特定于模型的 JSON 封装器，每当切换基础模型时都会频繁出现解析异常。新的架构评审要求：在推理之前进行托管式多模态抽取，使用适用于所有模型提供商的统一对话 API，提供经过调优的生成控制，并为下游理赔数据库提供严格的 JSON 模式保证。
+:::
 
 ## 核心知识
 
@@ -114,20 +175,74 @@ Bedrock 会根据 JSON Schema Draft 2020-12 的子集验证模式，并立即以
 || Converse API | `Converse`、`ConverseStream` | 跨 FM 的可移植多轮和多模态聊天 | 除非列在 `additionalModelResponseFieldPaths` 中，否则会丢弃原生字段 |
 || Invoke API | `InvokeModel`、`StartAsyncInvoke` | 嵌入、图像生成、异步视频、原生载荷 | 请求 `body` 模式因模型提供商而异 |
 
-## 常见误区
+:::predict 发票提取结果是有效 JSON，但总额字段与源页面上显示的金额不一致。工作流可以将发票标记为已付款吗？
+不能。有效 JSON 只能确认响应结构正确。应暂停付款操作，保留来源引用，并将差异交由人员核验，确认前不得更改任何财务状态。
+:::
 
+根据下一阶段所需信息选择处理步骤。对于录制的客户通话，Transcribe 可以生成供后续分析检查的文本。Comprehend 可以识别文本中受支持的语言信号，Bedrock Data Automation 可以从受支持的多模态文档中提取结构化信息。将原始来源引用和转换状态与提取结果一起保存，以便评审人员在字段不明确时返回来源核查。提取置信度高或响应格式正确，都不能保证该值适用于业务决策。
+
+推理时，如果需要跨受支持模型使用一致的对话接口，可使用 Converse；如果必须采用提供商专用的请求格式，则使用 InvokeModel。发送前验证输入，存储或据此采取行动前验证结构化输出。架构检查可以发现字段缺失或类型错误，但无法证明事实准确。将格式错误的输出视为可供评审的失败，保留安全的重试策略，并且在应用完成业务验证之前，不要触发下游变更。模型参数应与任务相匹配，并使用相同的代表性输入集比较变更。
+
+```oca-lab
+{
+  "id": "aip13b-branch-01",
+  "type": "branch",
+  "title": "评审运维决策",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "文档提取结果中的金额符合架构要求，但与源图像不一致。应用应如何处理？",
+      "choices": [
+        {
+          "label": "暂停下游操作，并将差异交由人员核查来源。",
+          "verdict": "best",
+          "outcome": "核实前，来源仍是权威依据。",
+          "explain": "结构有效并不能证明提取值正确。",
+          "next": "second"
+        },
+        {
+          "label": "JSON 验证已通过，因此接受该字段。",
+          "verdict": "avoid",
+          "outcome": "错误值可能触发业务操作。",
+          "explain": "架构检查验证的是格式，不是事实准确性。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "修正后的提取结果已准备好进行推理。哪种请求路径适合使用通用的跨模型对话接口？",
+      "choices": [
+        {
+          "label": "模型成功返回后就跳过响应检查。",
+          "verdict": "avoid",
+          "outcome": "格式错误或内容不完整可能被忽略。",
+          "explain": "调用成功不代表业务数据有效。"
+        },
+        {
+          "label": "使用 Converse，并在存储前验证结构化响应。",
+          "verdict": "best",
+          "outcome": "应用使用一致的请求路径并检查结果。",
+          "explain": "Converse 为受支持的提供商提供统一接口。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见误区
 - **在 Converse 中向非 Nova 模型传递 `s3Location`。** 只有 Amazon Nova 模型在 `image`、`document` 和 `video` 内容块中接受 S3 URI；其他模型会以验证错误拒绝它们。
 - **在 `document` 块中省略 `format` 或使用不可信的文件名。** Bedrock 不会从 `name` 或 S3 扩展名推断格式，而且模型可能会将 `name` 字符串当作提示指令来执行。
 - **在结构化输出中遗漏 `"additionalProperties": false`。** 在任何嵌套对象上省略它都会触发 400 `ValidationException`，而可选属性超过 12 个则会在语法编译阶段失败。
 - **在首次结构化输出调用中保留 SDK 的默认读取超时。** 首次语法编译可能需要约 90 秒；请将客户端读取超时设置为至少 120 秒。
 - **对视频使用自定义 BDA 蓝图。** 标准输出支持文档、图像、视频和音频，而自定义输出蓝图仅支持文档、音频和图像。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 了解 BDA 标准输出与自定义输出的区别（蓝图、项目、`InvokeDataAutomationAsync`、视觉定位）、Amazon Transcribe 批量与流式的区别以及 PII/PHI 功能，以及 Amazon Comprehend 实体检测 API 和置信度分数。
 - 了解 `Converse`/`ConverseStream`（统一的 `messages`、`ContentBlock`、`inferenceConfig`、`additionalModelRequestFields`）与 `InvokeModel`/`StartAsyncInvoke` 在结构上的差异。
 - 了解 `temperature`、`Top K`、`Top P` 和 `stopSequences` 如何改变词元选择和输出长度。
 - 了解结构化输出的配置（`outputConfig.textFormat`、`output_config.format`、`response_format`、`strict: true`）、Draft 2020-12 规则（`additionalProperties: false`、12 个可选属性和 16 个联合类型属性的限制），以及 90 秒编译和 24 小时缓存的行为。
+:::
 
 ## 总结
 

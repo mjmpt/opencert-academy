@@ -1,14 +1,57 @@
 ---
 id: aip-l-4.1b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-4.1
 lang: zh-hans
-title: "成本跟踪与分摊：推理配置文件、预配吞吐量与服务层级"
-summary: "借助应用推理配置文件和成本分配标签归因 Bedrock 支出，落实标记最佳实践，合理配置预配吞吐量，并选择合适的服务层级。"
+title: 成本跟踪与分摊：推理配置文件、预配吞吐量与服务层级
+summary: 借助应用推理配置文件和成本分配标签归因 Bedrock 支出，落实标记最佳实践，合理配置预配吞吐量，并选择合适的服务层级。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/cost-mgmt-application-inference-profiles.html
+  title: Application inference profiles
+  checked: 2026-12-06
+  expect:
+  - cost allocation tags
+  - aggregated billed dollars
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/cost-mgmt-best-practices.html
+  title: Best practices for cost attribution
+  checked: 2026-12-06
+  expect:
+  - low-cardinality keys
+  - shared client wrapper
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles.html
+  title: Set up a model invocation resource using inference profiles
+  checked: 2026-12-06
+  expect:
+  - predefined in Amazon Bedrock
+  - Application inference profiles
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
+  title: Increase model invocation capacity with Provisioned Throughput in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - Model Units
+  - commitment term
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/service-tiers-inference.html
+  title: Service tiers for optimizing performance and cost
+  checked: 2026-12-06
+  expect:
+  - Reserved Tier
+  - where ResolvedServiceTier shows the actual tier
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某企业平台团队在 Amazon Bedrock 上为财务、法务和客户支持团队托管共享的生成式 AI 服务。财务部门抱怨，每月的 Bedrock 账单只显示一个笼统的总额，因此无法进行内部成本分摊。与此同时，各团队的请求标记做法并不统一，一名开发人员甚至误将客户邮箱地址放入了会话标签中。平台架构师还需要决定：何时使用预配吞吐量或预留服务层级购买固定容量，何时将后台作业路由至 Flex 层级。您需要实施准确的成本分摊、集中化的标记治理，以及与工作负载相匹配的容量层级。
+:::
 
 ## 核心知识
 
@@ -110,20 +153,24 @@ print(summary["usage"], summary["served_tier"])
 | 预留层级（`reserved`） | 按每 1K TPM 按月计费，1 或 3 个月 | 独立预留；溢出至标准层级 | 需要 99.5% 可用性目标的关键任务应用 |
 | 预配吞吐量 | 按每个模型单元按小时计费，无 / 1 / 6 个月承诺 | 专用的固定 MU 容量 | 持续高利用率流量或自定义模型 |
 
-## 常见误区
+:::predict 团队的月度报告显示，启用成本分配标签后成本突然增加，但该标签是昨天才启用的，报告涵盖的是上个月。团队应预期该标签会重新归类之前的费用吗？
+不会。标签启用不会追溯生效，而且最多可能需要 24 小时才会显示在 Cost Explorer 和 CUR 中。保留之前周期的数据，确认标签已启用，并在报告延迟过后评估带标签的用量，再判断成本情况。
+:::
 
+:::warning 常见误区
 - **向 `Responses` 或 `Chat Completions` 传入应用推理配置文件 ARN。** 两种 API 在任一端点上都会以 HTTP 400 拒绝 AIP；请改用 `bedrock-mantle` 上的 Projects 或 IAM 主体归因。
 - **激活成本分配标签后，等待历史成本显示。** 标签激活从不具备追溯效力，并且需要最多 24 小时才会出现在 Cost Explorer 和 CUR 中。
 - **将用户邮箱或高基数的追踪 ID 放入资源标签或会话标签。** 邮箱地址会将 PII 泄露到 CUR 2.0 和调用日志中，而高基数标签会降低账单分析的效率；应使用哈希 ID，并将追踪 ID 保留在 `requestMetadata` 中。
 - **启用提示词缓存时低估了预留层级的 TPM 规模。** 由于令牌配额的消耗同时包括 `InputTokenCount` 和 `CacheWriteInputTokens`，在确定预留规模之前，必须将这两项 CloudWatch 指标相加。
 - **以为预配吞吐量可以与跨区域推理配置文件配合使用。** 推理配置文件不支持预配吞吐量，且预配吞吐量会一直按小时计费，直到明确删除为止。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分应用推理配置文件（用于 `InvokeModel` 和 `Converse` 的、针对特定模型的成本分配标签，按日计入 CUR 和 Cost Explorer 的金额粒度）与 `requestMetadata`（调用日志中的逐次调用令牌粒度，上限 16 个键）。
 - 掌握网关归因的最佳实践：在受 SCP 或 IAM 控制保护的共享封装中强制执行标签，并为每位用户缓存 STS 承担角色凭证，以避免 STS 节流。
 - 比较预配吞吐量（按小时计费的 MU、无 / 1 / 6 个月承诺、自定义模型必须使用）与预留服务层级（按月计费的 TPM、最低 100K 输入 / 10K 输出、1 或 3 个月承诺、自动溢出至标准层级）。
 - 理解 `service_tier` 的选项（`reserved`、`priority`、`default`、`flex`），以及 CloudWatch 中的 `ResolvedServiceTier` 如何跟踪实际执行的层级。
+:::
 
 ## 总结
 

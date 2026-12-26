@@ -1,14 +1,57 @@
 ---
 id: aip-l-5.1
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-5.1
 lang: zh-hans
-title: "评估模型与 RAG：自动作业、LLM 作为评判者与知识库评估"
-summary: "在 Amazon Bedrock 中设计系统化的评估流水线，涵盖程序化模型评估、LLM 作为评判者的评分、RAG 评估以及 S3 评估报告。"
+title: 评估模型与 RAG：自动作业、LLM 作为评判者与知识库评估
+summary: 在 Amazon Bedrock 中设计系统化的评估流水线，涵盖程序化模型评估、LLM 作为评判者的评分、RAG 评估以及 S3 评估报告。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html
+  title: Evaluate the performance of Amazon Bedrock resources
+  checked: 2026-12-06
+  expect:
+  - semantic robustness
+  - Programmatic model evaluation jobs
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-automatic.html
+  title: Creating an automatic model evaluation job in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - automatic model evaluation job
+  - prompt datasets
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-judge.html
+  title: Evaluate model performance using another LLM as a judge
+  checked: 2026-12-06
+  expect:
+  - generator model
+  - evaluator model
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-kb.html
+  title: Evaluate the performance of RAG sources using Amazon Bedrock evaluations
+  checked: 2026-12-06
+  expect:
+  - Retrieve only
+  - Retrieve and generate
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-report.html
+  title: Review model evaluation job reports and metrics in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - Model evaluation home page
+  - Amazon S3 bucket
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一个合规工程团队计划同时升级驱动内部政策助手的基础模型和检索后端。利益相关方对临时的抽查不满意，因为人工演示无法说明错误回答究竟是源于检索到的段落不相关，还是模型的综合能力较弱。此外，团队希望将一个 Amazon Bedrock 基础模型与一个定制模型，以及一个运行在 Bedrock 之外的外部模型进行比较，并将可供审计的报告存档，以便治理审查。您需要选择合适的 Amazon Bedrock 评估工作流，客观地对这些模型和 RAG 流水线进行基准测试。
+:::
 
 ## 核心知识
 
@@ -105,20 +148,24 @@ print(json.dumps({"pair": pair, "sample": sample}, indent=2))
 
 团队首先运行一次**仅检索**评估，以比较两种知识库配置，并依据 `groundTruthContexts` 确认检索的一致性。在锁定得分更高的检索器之后，他们针对 Bedrock 的生成模型候选运行**检索并生成**评估，并对外部模型预先采集的回答运行 LLM 作为评判者的作业。在控制台中，他们会查看指标摘要卡片上的直方图和前五条提示词的解释；待作业状态变为 `Ready` 后，再下载完整的 S3 报告，以选出分数与成本平衡最佳的模型。
 
-## 常见误区
+:::predict RAG 评估的仅检索相关性得分很高，但检索并生成的运行结果缺乏依据性。审核人员应先检查哪个阶段？
+对照检索到的段落审核生成的答案，并检查生成配置。检索相关性表明有用的上下文已送达，而依据性不足则指向响应对该上下文的使用方式。定位回归问题时，应将两个评估阶段分开检查。
+:::
 
+:::warning 常见误区
 - **在调试错误回答时只运行端到端 RAG 评估。** 跳过仅检索作业，就无法判断错误是源于缺失的检索分块，还是生成模型产生的幻觉。
 - **RAG 评估数据集中遗漏真实标注。** RAG 评估需要预期检索文本和预期回答，评估模型才能验证一致性。
 - **期望控制台显示每条提示词的解释。** 指标摘要卡片仅显示数据集中前五条提示词的解释；完整结果请从 Amazon S3 获取。
 - **试图在 Bedrock 控制台中选择 OpenAI Responses API 生成模型。** 通过 `bedrock-mantle` 上的 OpenAI Responses API 调用的模型，仅能通过 AWS CLI 和 Bedrock API 用于评估作业。
 - **对外部模型进行不必要的重复调用。** 在评估非 Bedrock 模型时，应将其推理响应数据包含在提示词数据集中，使 Bedrock 跳过模型调用并直接进行评估。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分自动模型评估（内置或自定义提示词数据集，以及语义稳健性等指标）与 LLM 作为评判者（两个模型：生成模型与评估模型，内置指标与自定义指标，控制台直方图加前五条解释与完整 S3 报告）。
 - 了解如何通过提供您自己的推理响应数据来评估非 Bedrock 模型和外部 RAG 数据源，使 Bedrock 跳过模型调用。
 - 知道何时选择仅检索或检索并生成的 RAG 评估，以及对真实标注的要求。
 - 记住可作为生成模型使用的六类 Bedrock 模型类型，以及作业状态为 `Ready` 后完整的评估输出存放的位置。
+:::
 
 ## 总结
 

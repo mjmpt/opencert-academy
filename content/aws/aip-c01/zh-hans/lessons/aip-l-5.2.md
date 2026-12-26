@@ -1,14 +1,51 @@
 ---
 id: aip-l-5.2
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-5.2
 lang: zh-hans
-title: "排查 API 错误、配额、智能体跟踪与微调作业故障"
-summary: "诊断 Amazon Bedrock API 状态码、配额节流与临时容量限制之间的区别、VPC 空闲连接断开、智能体编排跟踪以及微调失败等问题。"
+title: 排查 API 错误、配额、智能体跟踪与微调作业故障
+summary: 诊断 Amazon Bedrock API 状态码、配额节流与临时容量限制之间的区别、VPC 空闲连接断开、智能体编排跟踪以及微调失败等问题。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/troubleshooting-api-error-codes.html
+  title: Troubleshooting Amazon Bedrock API Error Codes
+  checked: 2026-12-06
+  expect:
+  - transient capacity error
+  - fixed idle connection timeout
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/quotas.html
+  title: Quotas for Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - throttled by requests per minute
+  - per-model quota allocations
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents-test.html
+  title: Test and troubleshoot agent behavior
+  checked: 2026-12-06
+  expect:
+  - PrepareAgent request
+  - step-by-step reasoning process
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/fine-tuning-troubleshooting.html
+  title: Troubleshooting model customization issues
+  checked: 2026-12-06
+  expect:
+  - conform to JSONL format
+  - s3:PutObject permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一个运行在 Amazon Bedrock 上的生产环境支持助手，在早高峰流量期间开始出现故障。通过 NAT Gateway 出站访问的 Amazon EKS Pod 报告 HTTP 429、503 和 529 错误，同时在空闲一段时间后的首个请求会出现 70 秒的冷启动延迟。同一周，一位开发人员在工作草稿中更新了某个智能体的指令和操作组，但测试调用的行为仍与旧配置一致。与此同时，一个夜间运行的模型定制作业在训练开始之前就未能通过验证。您需要将账户配额限制与临时容量错误区分开来，修复空闲连接断开的问题，跟踪智能体的编排步骤，并隔离微调错误。
+:::
 
 ## 核心知识
 
@@ -106,20 +143,24 @@ for event in response["completion"]:
 | HTTP 529 `overloaded_error` | 模型服务容量临时不足 | 检查 `Retry-After` 响应标头 | 带抖动的退避、错开客户端重试、跨区域推理 |
 | 70 秒以上的停滞或重置 | NAT、VPC 端点或 NLB 上 350 秒的空闲 TCP 断开 | 检查 VPC 中的空闲连接池行为 | 同时设置 `tcp_keepalive=True` 和 `net.ipv4.tcp_keepalive_time=45` |
 
-## 常见误区
+:::predict 客户端从嵌入模型收到 HTTP 429 响应，但令牌用量很低。操作员应检查哪项配额？
+检查嵌入模型的每分钟请求数配额。令牌用量低并不能排除请求速率触发限流，因为本课的故障排查案例中，嵌入模型受 RPM 限制。
+:::
 
+:::warning 常见误区
 - **为嵌入模型申请 TPM 提高。** 嵌入模型受每分钟请求数（RPM）而非每分钟令牌数（TPM）的节流，因此应针对 RPM 配额申请容量。
 - **启用 SDK keep-alive 却不调整 Linux 内核。** 由于 Linux 默认的 `net.ipv4.tcp_keepalive_time=7200`，仅设置 `tcp_keepalive=True` 时，keep-alive 探测永远不会在 350 秒的 NAT 或 VPC 端点超时之前触发。
 - **在未调用 `PrepareAgent` 的情况下测试智能体草稿。** 对工作草稿的编辑在您 Prepare 智能体并核实 `preparedAt` 之前不会生效。
 - **尝试从 AWS CLI 测试 `InvokeAgent`。** AWS CLI 不支持 `InvokeAgent`；请使用控制台测试窗口或 AWS SDK。
 - **微调数据集中留有空行或未配置 KMS 权限。** 空行会破坏 JSONL 解析；而使用客户托管 KMS 的存储桶，除 `s3:GetObject`、`s3:ListBucket` 和 `s3:PutObject` 之外，还需要 `kms:Decrypt`。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 准确区分 HTTP 429 `ThrottlingException`（账户配额）与 HTTP 503 `ServiceUnavailable` 或 HTTP 529 `overloaded_error`（临时的服务或模型容量），并了解 `bedrock-runtime` 与 `bedrock-mantle` 如何分别跟踪配额。
 - 记住嵌入模型使用 RPM 配额而非 TPM 配额，并且配额提高不会自动批准。
 - 掌握 VPC 空闲连接超时修复的两个要素（`tcp_keepalive=True` 加上低于 350 秒的操作系统级 `net.ipv4.tcp_keepalive_time`）。
 - 熟悉智能体测试的生命周期（`DRAFT`、`PrepareAgent`、`GetAgent` 的 `preparedAt`、`TSTALIASID`、`enableTrace=True`，以及切换操作组或知识库），以及微调失败时需要检查的 S3、KMS、JSONL 格式和令牌限制。
+:::
 
 ## 总结
 

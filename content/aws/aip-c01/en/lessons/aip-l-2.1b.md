@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform team is building an internal assistant that checks IT service tickets, queries human resources policies, and triggers approval workflows. Their first prototype stuffed dozens of API schemas into a single system prompt and passed user credentials straight into application code. Employees complained when the assistant forgot context from yesterday's conversation, picked the wrong tool from a crowded list, or timed out while waiting on sequential backend calls. Before shipping to production, the lead architect must decide when to implement direct Converse API tool calling, when to split responsibilities across supervisor and collaborator agents with persistent memory, and when to adopt Amazon Bedrock AgentCore with Model Context Protocol (MCP) tools through AgentCore Gateway.
+:::
 
 ## What you need to know
 
@@ -205,21 +205,25 @@ For the scenario's enterprise assistant, the team maps each requirement to the r
 | Agents Classic multi-agent | Bedrock action groups and Lambda | Existing Agents Classic users splitting domain roles | Closed to new sign-ups; depends on clear instructions |
 | AgentCore Runtime and Gateway | Managed runtime and MCP targets | Open-source frameworks, thousands of tools, enterprise auth | Modular platform with more architectural components |
 
-## Common pitfalls
+:::predict Ticket INC-2041 needs a policy lookup, while a second request asks for a service change that requires approval. The assistant has one broad tool list and its memory is shared by session ID. Which design change addresses both failures?
+Use separate, clearly described collaborator roles for policy and change review, and bind memory to a stable per-user memoryId. The supervisor can route each request to the relevant specialist, while the stable identifier lets a returning employee retrieve their own cross-session summaries. Keep the actual service change behind an approval workflow and return tool results with their matching toolUseId.
+:::
 
+:::warning Common pitfalls
 - **Assuming `toolChoice` falls back to `auto`.** Models that reject `any` or `tool` raise a `ValidationException` instead of downgrading to `auto`.
 - **Sending `toolConfig` to `ConverseStream` on non-streaming-tool models.** Several models support tools only on `Converse` and fail on `ConverseStream` with an unsupported-streaming error.
 - **Overlapping collaborator descriptions in multi-agent setups.** Ambiguous instructions cause the supervisor agent to misroute requests or trigger redundant collaborator calls.
 - **Forgetting `memoryId` in multi-user agents.** Without a consistent per-user `memoryId`, memory contexts fail to load across sessions, or one user's session summaries bleed into another context.
 - **Assuming `toolUseId` is always Bedrock-generated.** Some model providers pass through raw IDs without the `tooluse_` prefix that can contain tool names or request text, creating compliance risks if unredacted.
 - **Putting third-party API secrets in prompts or agent code.** Use AgentCore Gateway Secure Credential Exchange and AgentCore Identity instead of passing tokens through model context.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know the three tool use modes (client-side, server-side via Responses API, and Anthropic Claude tools) and the exact Converse `toolConfig`, `toolUse`, `toolResult`, and `toolUseId` flow.
 - Know how hierarchical multi-agent collaboration routes tasks from a saved supervisor agent to specialist collaborator agents, and that Amazon Bedrock Agents Classic is closed to new sign-ups.
 - Understand agent memory triggers (`endSession` set to `true` or `idleSessionTimeout`), `memoryId` per user, 1 to 365 day retention, and asynchronous memory summarization.
 - Know the modular services of Amazon Bedrock AgentCore, especially Runtime (serverless, isolated sessions, MCP/A2A), Harness (isolated microVM), Identity, Policy (Dogwood/Cedar), and Gateway (turning OpenAPI, Smithy, and Lambda into MCP tools with Semantic Tool Selection and Secure Credential Exchange).
+:::
 
 ## Summary
 

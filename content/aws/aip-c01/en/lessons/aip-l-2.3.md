@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An enterprise healthcare group is integrating generative AI features into internal clinician portals and overnight document pipelines. Security architects require that inference and knowledge-base calls stay completely off the public internet, web clients authenticate through existing Amazon Cognito user pools with AWS WAF inspection, and back-office batch workflows trigger downstream notifications automatically when Bedrock jobs complete. You must design the integration layer using Amazon API Gateway, Amazon EventBridge, and AWS PrivateLink interface VPC endpoints.
+:::
 
 ## What you need to know
 
@@ -138,20 +138,69 @@ In the clinician and batch architecture, the pieces connect cleanly:
 | Amazon EventBridge | Near real-time job state event routing | IAM resource rules; zero cost for AWS events | Eliminates polling loops and rate-limit spikes |
 | PrivateLink VPC Endpoint | Private VPC-to-Bedrock network path | Endpoint IAM policy, VPC Flow Logs, optional FIPS | No internet/NAT gateway required; cuts data egress cost |
 
-## Common pitfalls
+:::predict The service team needs a public HTTPS entry point for a ticket assistant, while its model calls must stay on private AWS connectivity. Which components should handle the two boundaries?
+Put API Gateway at the application front door and use a Bedrock interface VPC endpoint with PrivateLink for private model API traffic. Configure endpoint DNS and policies to match the intended access, then use an event-driven workflow only for work that should continue outside the request path. This preserves a clear distinction between client ingress and private service access.
+:::
+```oca-lab
+{
+  "id": "aip23-private-integration-v1",
+  "type": "branch",
+  "title": "Route a private model request",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A browser-based ticket assistant needs an HTTPS application entry point before the request reaches backend services. Which component should own that front door?",
+      "choices": [
+        {
+          "label": "Place API Gateway at the application entry point.",
+          "verdict": "best",
+          "outcome": "The client request has a managed HTTPS front door.",
+          "explain": "API Gateway serves the application-facing API boundary.",
+          "next": "second"
+        },
+        {
+          "label": "Expose the model endpoint directly as the browser application API.",
+          "verdict": "avoid",
+          "outcome": "The design skips the intended application front door.",
+          "explain": "The lesson assigns the application ingress role to API Gateway."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Backend model calls must use private connectivity from the VPC. Which network path should the team configure?",
+      "choices": [
+        {
+          "label": "Send backend calls over the public internet and rely only on application authentication.",
+          "verdict": "avoid",
+          "outcome": "The model traffic does not use the requested private path.",
+          "explain": "Application authentication does not create private network connectivity."
+        },
+        {
+          "label": "Use a Bedrock interface VPC endpoint through AWS PrivateLink and configure its DNS and policy.",
+          "verdict": "best",
+          "outcome": "Backend model traffic follows the private endpoint path.",
+          "explain": "The interface endpoint provides private service access, with DNS and endpoint policy controlling its use."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - **Creating only `bedrock-runtime` when workloads also call Agents or Knowledge Bases.** Agent and Knowledge Base runtime calls require `com.amazonaws.{region}.bedrock-agent-runtime` (and build-time calls require `bedrock-agent`), while `bedrock-mantle` requires its own `bedrock-mantle` interface endpoint.
 - **Leaving Private DNS disabled without updating `endpoint_url`.** Without **Enable Private DNS Name**, standard SDK calls still try to resolve public Regional endpoints and fail in isolated subnets.
 - **Using the wrong IAM action in a `bedrock-mantle` VPC endpoint policy.** Mantle endpoints require `bedrock-mantle:CreateInference` rather than `bedrock:InvokeModel`.
 - **Overriding default VPC route-table DNS settings.** Changing default DNS settings breaks resolution of standard Amazon S3 URLs during Bedrock VPC jobs.
 - **Polling `GetModelInvocationJob` or `GetModelCustomizationJob` in tight loops.** Polling risks throttling and wastes Lambda duration when EventBridge delivers state changes automatically.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know API Gateway front-door features (REST/HTTP stateless vs WebSocket stateful, Cognito/IAM/Lambda authorizers, WAF, X-Ray, CloudTrail, canary deployments, Lambda proxy integration).
 - Know that EventBridge receives near real-time best-effort state changes for Bedrock model customization and batch inference jobs at no cost for AWS events.
 - Know the five Bedrock PrivateLink endpoint service suffixes (`bedrock`, `bedrock-runtime`, `bedrock-mantle`, `bedrock-agent`, `bedrock-agent-runtime`), FIPS variants, `Enable Private DNS Name` vs `endpoint_url`, VPC Flow Logs, and custom endpoint policies.
 - Know that routing Bedrock traffic over PrivateLink interface endpoints eliminates NAT gateway and internet gateway egress costs.
+:::
 
 ## Summary
 

@@ -1,14 +1,51 @@
 ---
 id: aip-l-2.4b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-2.4
 lang: zh-hans
-title: "处理 Bedrock 错误、配额、SDK 重试行为与 API 密钥"
-summary: "诊断 Bedrock API 错误代码，规划 TPM 与 RPM 配额，配置标准和自适应 SDK 重试模式，并管理 Bedrock API 密钥。"
+title: 处理 Bedrock 错误、配额、SDK 重试行为与 API 密钥
+summary: 诊断 Bedrock API 错误代码，规划 TPM 与 RPM 配额，配置标准和自适应 SDK 重试模式，并管理 Bedrock API 密钥。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/troubleshooting-api-error-codes.html
+  title: Troubleshooting Amazon Bedrock API Error Codes
+  checked: 2026-12-06
+  expect:
+  - 429 ThrottlingException
+  - idle connection timeout
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/quotas.html
+  title: Quotas for Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - requests per minute
+  - tokens per minute
+- url: https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html
+  title: Retry behavior
+  checked: 2026-12-06
+  expect:
+  - exponential backoff with full jitter
+  - client-side rate limiter
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys.html
+  title: API keys
+  checked: 2026-12-06
+  expect:
+  - Amazon Bedrock API keys
+  - bearer token instead of AWS
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一个在 NAT 网关后方的 Amazon ECS 上运行的企业文档摘要工作进程，在早高峰流量期间开始出现故障。CloudWatch 日志显示 HTTP 429 `ThrottlingException` 激增，偶发 HTTP 503 `ServiceUnavailable` 错误，并且在低流量时段之后出现莫名其妙的 70 秒延迟，随后是连接重置。与此同时，一位在独立沙箱账户中工作的开发人员把一个长期 Bedrock API 密钥硬编码到了测试容器中，触发了安全审查。您需要诊断每种故障模式，区分配额耗尽与服务容量限制，针对多租户与单资源工作负载分别调整 AWS SDK 的重试行为，修复 VPC 连接中断问题，并用一种适合生产环境的安全模式替换长期 API 密钥。
+:::
 
 ## 核心知识
 
@@ -126,21 +163,25 @@ except ClientError as err:
 | 按错误类型区分的退避 | 是（瞬时 50 毫秒，限流 1000 毫秒） | 是（瞬时 50 毫秒，限流 1000 毫秒） | 因 SDK 而异 |
 | 最适合的工作负载 | 通用服务和多租户服务 | 单资源、限流频繁的作业 | 仅限现有的旧代码 |
 
-## 常见误区
+:::predict 证据：worker 在早间突发期间记录到 HTTP 429 响应，而连接池中的连接在长时间空闲后停滞。应优先调查哪两个原因？
+将 429 响应视为配额限流，并检查受影响端点对应的账户和模型配额。单独调查空闲连接，检查 TCP keepalive 设置是否低于网络空闲超时。退避机制可缓解限流压力，而 keepalive 可防止重新使用已过时的连接池连接。
+:::
 
+:::warning 常见误区
 - **将 503 `ServiceUnavailable` 当作账户配额限制。** 429 `ThrottlingException` 表示超出了账户配额，而 503 和 529 `overloaded_error` 则表示临时的服务容量限制，此时跨区域推理或预留容量会更有帮助。
 - **启用 `tcp_keepalive=True` 却不修改 Linux sysctl。** 由于 Linux 默认将 `net.ipv4.tcp_keepalive_time` 设为 7200 秒，除非将内核间隔降低到 350 秒以下，否则 NAT 网关和 VPC 端点仍会在 350 秒时静默丢弃空闲连接。
 - **在共享的多租户客户端上使用 `adaptive` 重试模式。** 由于自适应速率限制器作用于每个 SDK 客户端实例，因一个租户或模型而触发的限流，会拖慢使用该客户端的所有其他租户的初始请求。
 - **按 TPM 而非 RPM 规划嵌入流水线的规模。** 嵌入模型受每分钟请求数（RPM）而非每分钟令牌数（TPM）限制。
 - **将长期 Bedrock API 密钥部署到生产环境。** 长期密钥会创建持久的 IAM 用户凭据，仅适用于探索性用途；生产工作负载应使用 IAM 角色或自动刷新的短期令牌。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分 `ThrottlingException`（429，账户配额）与 `ServiceUnavailable`（503，容量）、`overloaded_error`（529，容量），以及 `ValidationError`（400，不可重试的输入错误）。
 - 掌握修复 NAT/VPC 端点 350 秒空闲中断的两部分方案：SDK 的 `tcp_keepalive=True`，以及将操作系统的 `net.ipv4.tcp_keepalive_time` 降至 350 秒以下。
 - 了解标准与自适应重试模式、配置优先级（客户端代码 > 环境变量 > `~/.aws/config` > SDK 默认值）、完全抖动公式，以及 500 令牌的重试配额。
 - 了解 `bedrock-runtime` 和 `bedrock-mantle` 分别跟踪配额，并且嵌入模型使用 RPM 而非 TPM。
 - 了解短期（最长 12 小时、继承会话、限定区域）与长期 API 密钥的区别，以及 IAM 控制项（`bedrock:CallWithBearerToken`、`bedrock:bearerTokenType`、`iam:CreateServiceSpecificCredential`）。
+:::
 
 ## 总结
 

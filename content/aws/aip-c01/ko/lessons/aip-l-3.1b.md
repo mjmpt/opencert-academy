@@ -1,14 +1,57 @@
 ---
 id: aip-l-3.1b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-3.1
 lang: ko
-title: "그라운딩, Automated Reasoning 검사, ApplyGuardrail, 프롬프트 인젝션 방어"
-summary: "문맥 그라운딩 검사, Automated Reasoning 형식 검증, 분리된 ApplyGuardrail API, 입력 태깅, 프롬프트 인젝션 방어를 Amazon Bedrock에서 결합하는 방법을 설명합니다."
+title: 그라운딩, Automated Reasoning 검사, ApplyGuardrail, 프롬프트 인젝션 방어
+summary: 문맥 그라운딩 검사, Automated Reasoning 형식 검증, 분리된 ApplyGuardrail API, 입력 태깅, 프롬프트 인젝션 방어를 Amazon Bedrock에서 결합하는 방법을 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html
+  title: Use contextual grounding check to filter hallucinations in responses
+  checked: 2026-12-06
+  expect:
+  - contextual grounding checks
+  - grounding threshold and relevance threshold
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html
+  title: What are Automated Reasoning checks in Amazon Bedrock Guardrails?
+  checked: 2026-12-06
+  expect:
+  - Automated Reasoning checks
+  - operate in detect mode only
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use-independent-api.html
+  title: Use the ApplyGuardrail API in your application
+  checked: 2026-12-06
+  expect:
+  - ApplyGuardrail API
+  - decoupled from foundational models
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-injection.html
+  title: Prompt injection security
+  checked: 2026-12-06
+  expect:
+  - application-level security concern
+  - default pre-processing prompt
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-test.html
+  title: Test your guardrail
+  checked: 2026-12-06
+  expect:
+  - working draft
+  - by using streamProcessingMode
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 리테일 뱅킹 팀은 수수료 안내서와 대출 자격 문서를 검색하는 파이프라인에 기반한 고객 어시스턴트를 Amazon Bedrock에서 운영하고 있습니다. 운영 전 보안 검토에서 출시를 막는 세 가지 문제가 나왔습니다. 첫째, 모델이 검색된 문단에 없는 수수료 면제를 말하거나, 고객이 해외 송금 수수료를 물었는데 국내 이체 수수료를 정확하게 인용하는 경우가 있었습니다. 둘째, 사내 모기지 자격 마이크로서비스는 Amazon Bedrock 밖의 서드파티 모델을 호출하면서 Bedrock Guardrails를 완전히 우회하고 있었습니다. 셋째, 레드팀 테스트에서 사용자가 제공한 계좌 메모 안에 숨겨진 다중 턴 프롬프트 인젝션 시도가 발견되었습니다. 팀은 문맥 그라운딩 검사가 어디에 적용되어야 하는지, Automated Reasoning 검사가 더 맞는 경우가 언제인지, `ApplyGuardrail`로 안전 장치를 독립적으로 적용하는 방법, 신뢰할 수 있는 참조 문단과 신뢰할 수 없는 사용자 텍스트를 따로 태깅하는 방법, 가드레일 버전을 승격하기 전에 변경 사항을 테스트하는 방법을 결정해야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -128,21 +171,25 @@ for assessment in response.get("assessments", []):
 
 `candidate_response`가 대신 `"Domestic transfers have no charge"`라고 말했다면, 이 사실은 `source_text`에 있으므로 그라운딩 점수는 여전히 높겠지만, 관련성 점수는 임계값 아래로 떨어지고 `action`은 `GUARDRAIL_INTERVENED`를 반환합니다. `outputScope`가 `FULL`로 설정되어 있으므로, 애플리케이션은 통과한 응답에 대해서도 정확한 점수를 받으며, 운영에서 `0.7`을 강화하기 전에 오프라인에서 임계값을 조정할 수 있습니다.
 
-## 흔한 실수
+:::predict 증거: 근거 관련성이 너무 낮으면 자동 응답을 차단해야 하며, 검토자는 임계값을 조정할 점수 데이터가 필요합니다. 이 결정을 뒷받침하는 평가 구성은 무엇입니까?
+관련성 임계값을 지정해 contextual grounding 검사를 사용하고 분석에 필요한 점수 정보가 반환되도록 출력 범위를 구성합니다. 근거가 충분한 사례와 부족한 사례를 테스트하고 개입 동작을 확인한 다음, 기록된 점수로 임계값을 조정한 뒤 프로덕션 적용을 강화합니다.
+:::
 
+:::warning 흔한 실수
 - **다른 정책 없이 `Automated Reasoning`만 쓰는 것**: Automated Reasoning 검사는 프롬프트 인젝션이나 주제 이탈 응답을 탐지하지 않으며, Base64나 16진수로 인코딩된 난독화는 무시합니다. 항상 콘텐츠 필터와 주제 정책을 함께 쓰세요.
 - **Automated Reasoning이 차단하거나 스트리밍할 것이라고 기대하는 것**: Automated Reasoning 검사는 탐지 모드에서만 작동하며 스트리밍 API를 지원하지 않습니다. 따라서 애플리케이션은 완성된 응답의 결과를 직접 검사하고, 다시 쓰기나 차단을 스스로 처리해야 합니다.
 - **`UpdateGuardrail` 중에 `tierConfig`를 빼먹는 것**: Standard 티어 문맥 그라운딩 가드레일을 `tierConfig` 없이 업데이트하면 가드레일이 `CLASSIC`으로 되돌아가, 대화형 응답의 점수 체계가 바뀝니다.
 - **스트리밍에서 문맥 그라운딩 관련성이 예상과 다르게 동작하는 것**: 관련성은 어떤 청크 하나라도 질의에 답하면 충족되므로, 스트리밍 엔드포인트에서는 관련 없는 응답이 최종 검사가 표시하기 전에 사용자에게 모두 스트리밍될 수 있습니다.
 - **`InvokeModel` 헤더에서 `amazon-bedrock-guardrailConfig`를 빼먹는 것**: `X-Amzn-Bedrock-GuardrailIdentifier`로 가드레일을 켜면서 JSON 본문에 일치하는 `amazon-bedrock-guardrailConfig`를 넣지 않거나(또는 `application/json`이 아닌 콘텐츠 유형을 보내면) 오류가 발생합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - **그라운딩**(`grounding_source`에 의해 사실적으로 뒷받침되는 것)과 **관련성**(`query`에 답하는 것)의 차이, `0`에서 `0.99`까지의 임계값 범위, Classic 대 Standard 티어의 장단점(Standard는 대화형과 추론형 콘텐츠를 지원하며 `crossRegionConfig`가 필요합니다)을 알아 두세요.
 - **Automated Reasoning 검사**를 문맥 그라운딩 대신 고를 때를 알아 두세요. 명시적 도메인 규칙에 대한 형식 논리 검증이며 감사 가능한 결과를 내고, 탐지 모드만 지원하며, 영어(미국)만 지원하고, 스트리밍을 지원하지 않으며, 프롬프트 인젝션이나 인코딩된 텍스트 보호는 제공하지 않습니다.
 - **`ApplyGuardrail`**이 가드레일 강제를 Bedrock FM 호출에서 어떻게 분리하는지 알아 두세요(`source`의 `INPUT` 대 `OUTPUT`, 디버깅용 `outputScope="FULL"`).
 - **`qualifiers`**(`grounding_source`, `query`, `guard_content`)와 **`tagSuffix`** XML 태그가 각 블록을 어떤 정책으로 평가할지 제어한다는 점을 알아 두세요.
 - 프롬프트 인젝션은 공동 책임 모델에서 고객의 애플리케이션 수준 책임이며, 입력 검증, 매개변수화된 프롬프트, 가드레일 프롬프트 공격 필터, 에이전트 전처리 프롬프트로 완화한다는 점을 알아 두세요.
+:::
 
 ## 요약
 

@@ -1,14 +1,50 @@
 ---
 id: aip-l-1.2
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-1.2
 lang: ko
-title: "파운데이션 모델 선택, 수명 주기 계획, 평가 및 프롬프트 라우팅"
-summary: "수명 주기 상태, 평가 작업, 지능형 프롬프트 라우팅을 사용하여 품질과 비용을 최적화하는 Amazon Bedrock 파운데이션 모델을 선택하고 비교하는 방법을 설명합니다."
+title: 파운데이션 모델 선택, 수명 주기 계획, 평가 및 프롬프트 라우팅
+summary: 수명 주기 상태, 평가 작업, 지능형 프롬프트 라우팅을 사용하여 품질과 비용을 최적화하는 Amazon Bedrock 파운데이션 모델을 선택하고 비교하는 방법을 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html
+  title: Model lifecycle
+  checked: 2026-12-06
+  expect:
+  - GetFoundationModel
+  - 15 days of inactivity
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-routing.html
+  title: Understanding intelligent prompt routing in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - response quality difference
+  - CreatePromptRouter
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html
+  title: Evaluate the performance of Amazon Bedrock resources
+  checked: 2026-12-06
+  expect:
+  - judge model
+  - built-in dataset
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html
+  title: Supported foundation models in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - models at a glance
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 SaaS 팀은 현재 `us-east-1`의 단일 플래그십 파운데이션 모델에 모든 프롬프트를 보내는 문서 분류 파이프라인을 운영하고 있습니다. 지난 분기에는 이전 모델 버전이 제품 팀이 준비할 시간이 거의 없이 지원 중단(deprecation) 단계에 들어갔고, 단순 분류 트래픽이 늘면서 월간 추론 비용이 두 배가 되었습니다. 수석 아키텍트는 리전 및 기능 가용성을 추적하고, 수명 주기 점검을 자동화하고, 후보 모델을 엄격하게 평가하며, 답변 품질을 희생하지 않고 더 단순한 프롬프트를 저비용 모델로 라우팅하는 공식 선택 절차를 마련해야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -78,20 +114,28 @@ aws bedrock create-prompt-router \
 
 라우터를 만든 뒤에는 플레이그라운드에서 샘플 분류 프롬프트를 테스트하고, Bedrock 모델 평가 작업의 대상으로 프롬프트 라우터 자체를 제출합니다. 추론 응답 메타데이터에는 각 프롬프트를 어떤 모델이 처리했는지 나타나므로, 팀은 측정된 품질과 비용을 기준으로 `responseQualityDifference`를 조정할 수 있습니다.
 
-## 흔한 실수
+:::predict 두 후보 모델이 지연 시간 목표를 충족하지만, 하나가 팀이 검토한 지원 사례에서 평가 결과가 더 좋습니다. 트래픽을 연결하기 전에 팀은 무엇을 해야 합니까?
+평가 사례가 실제 워크로드와 필수 응답 동작을 대표하는지 확인하고 같은 조건에서 비용과 품질을 비교하십시오. 지원되는 모델 선택과 관찰된 품질 차이가 애플리케이션 승인 기준에 맞을 때만 routing을 구성하고, 테스트된 fallback을 문서화하십시오.
+:::
 
+평가 집합은 한 후보에게 유리한 프롬프트가 아니라 애플리케이션이 내려야 할 결정을 대표해야 합니다. 사례별 입력, 기대 동작, 채점 기준, 안전성 및 형식 요구를 보존하십시오. 같은 집합으로 후보 모델을 비교하십시오. 평균 비용이 낮아도 필수 응답 조건을 놓치면 이득이 아니며, 작은 집합에서 점수가 높아도 포함되지 않은 요청의 성능을 입증하지 못합니다. 결과로 모델을 고르기 전에 주제 전문가가 모호한 채점 기준을 정리하게 하십시오.
+
+수명 주기 계획도 평가와 함께 세우십시오. 애플리케이션이 의존하는 모델 식별자와 수명 주기 상태를 기록하고, 공지를 검토하고 교체 경로를 테스트할 담당자를 지정하십시오. 프롬프트 routing은 설정된 동작에 따라 지원 모델로 요청을 보낼 수 있지만, 품질 차이와 비용이 자체 워크로드에 맞는지는 여전히 측정해야 합니다. fallback 동작을 명확히 하십시오. routed 모델이 요청을 처리하지 못하면 기대 응답 계약을 조용히 바꾸지 말고, 통제된 실패를 보고하거나 검토된 대안을 사용해야 합니다.
+
+:::warning 흔한 실수
 - **Amazon Bedrock이 EOL 모델을 자동으로 마이그레이션한다고 가정하는 것.** 모델이 EOL 날짜를 지나면 모든 AWS 리전에서 제거되며, 워크로드를 Active 모델로 업데이트하기 전까지 API 호출은 실패합니다.
 - **외부 제공업체의 지원 중단 일정표에 의존하는 것.** 제공업체 발표는 Amazon Bedrock 모델 카드와 다를 수 있습니다. Bedrock 모델 카드와 `modelLifecycle` 필드를 추적하십시오.
 - **Legacy 모델에 새로 파인 튜닝하거나 Provisioned Throughput을 적용하려는 것.** 모델이 Legacy 단계에 들어가면 두 가지 모두 차단되며, 비활성 계정은 15일 후 액세스를 잃을 수 있습니다.
 - **테스트 없이 영어가 아닌 트래픽이나 매우 전문적인 트래픽에 지능형 프롬프트 라우팅을 사용하는 것.** 프롬프트 라우팅은 영어 프롬프트에만 최적화되어 있으며, 애플리케이션 텔레메트리로부터 동적으로 적응할 수 없습니다.
 - **프롬프트 라우터에서 서로 다른 계열의 모델을 섞는 것.** 구성된 프롬프트 라우터에는 같은 모델 계열 안의 모델이 정확히 두 개 필요합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - `modelLifecycle`의 세 가지 상태(`Active`, `Legacy`, `EOL`), 6개월과 45일의 Legacy 기간, 15일 비활성 규칙, 그리고 이전에 사용자 지정한 Legacy 모델에 대해 여전히 허용되는 작업을 알아야 합니다.
 - 평가 모드를 요구 사항에 맞춰 선택할 수 있어야 합니다. 프로그래밍 방식 지표에는 내장 또는 사용자 지정 데이터 세트, 채점 설명에는 두 번째 LLM을 심판 모델로, 전문가 판단에는 휴먼 워커, RAG 평가에는 정답 데이터 세트를 사용합니다.
 - `CreatePromptRouter`의 작동 방식을 이해해야 합니다. 폴백 모델 기준선, `responseQualityDifference` 임계값, 단일 리전과 교차 리전 프로필 지원, 같은 계열 모델 두 개라는 규칙이 여기에 해당합니다.
 - `GetFoundationModel`과 `ListFoundationModels`는 수명 주기 상태를 프로그래밍 방식으로 노출하고, 모델 한눈에 보기에서는 리전, 모달리티, 기능 지원을 나열한다는 점을 기억하십시오.
+:::
 
 ## 요약
 

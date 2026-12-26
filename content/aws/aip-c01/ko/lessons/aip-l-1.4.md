@@ -1,14 +1,69 @@
 ---
 id: aip-l-1.4
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-1.4
 lang: ko
-title: "Amazon Bedrock Knowledge Bases 검색을 위한 벡터 스토어"
-summary: "Amazon Bedrock Knowledge Bases용 벡터, 관계형, 엔터프라이즈 검색, 그래프 백엔드를 선택하고 구성하는 방법을 설명합니다."
+title: Amazon Bedrock Knowledge Bases 검색을 위한 벡터 스토어
+summary: Amazon Bedrock Knowledge Bases용 벡터, 관계형, 엔터프라이즈 검색, 그래프 백엔드를 선택하고 구성하는 방법을 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html
+  title: Retrieve data and generate AI responses with Amazon Bedrock Knowledge Bases
+  checked: 2026-12-06
+  expect:
+  - Managed Knowledge Base
+  - Agentic Retrieval
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html
+  title: How Amazon Bedrock knowledge bases work
+  checked: 2026-12-06
+  expect:
+  - Vector embeddings
+  - floating-point vectors
+- url: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/knn.html
+  title: k-Nearest Neighbor (k-NN) search in Amazon OpenSearch Service
+  checked: 2026-12-06
+  expect:
+  - knn_vector
+  - KNNGraphMemoryUsage
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.VectorDB.html
+  title: Using Aurora PostgreSQL as a Knowledge Base for Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - bedrock_integration
+  - vector_cosine_ops
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-structured.html
+  title: Build a knowledge base by connecting to a structured data store
+  checked: 2026-12-06
+  expect:
+  - structured data stores
+  - GenerateQuery
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-kendra-genai-index.html
+  title: Build an Amazon Bedrock knowledge base with an Amazon Kendra GenAI index
+  checked: 2026-12-06
+  expect:
+  - Amazon Kendra GenAI index
+  - re-ingesting data
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-graphs.html
+  title: Build a knowledge base with Amazon Neptune Analytics graphs
+  checked: 2026-12-06
+  expect:
+  - GraphRAG
+  - Amazon Neptune Analytics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 전사 아키텍처 검토에서 새로운 회사 전체 질의응답 어시스턴트를 다룹니다. 엔지니어링 팀은 정책 PDF를 Amazon S3에, 고객 지표를 관계형 데이터 웨어하우스에, 기존 Amazon Aurora PostgreSQL 클러스터를, 성숙한 Amazon Kendra 검색 배포를, 그리고 상호 참조된 서비스 이름과 근본 원인으로 가득 찬 수천 건의 장애 사후 분석 문서를 보유하고 있습니다. 모든 데이터 세트를 하나의 범용 벡터 인덱스에 밀어 넣는 대신, 올바른 Amazon Bedrock Knowledge Bases 아키텍처를 선택하고 각 백엔드를 깔끔하게 구성해야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -94,20 +149,28 @@ CREATE INDEX ON bedrock_integration.bedrock_kb
 | Amazon Kendra GenAI 인덱스 | 기존 Kendra 엔터프라이즈 검색 투자 재사용 | Bedrock을 기존 Kendra 인덱스에 직접 연결 | 문서 재수집 불필요 |
 | Neptune Analytics(GraphRAG) | 연결된 문서 전반의 다중 홉 추론 | 벡터 검색 다음에 그래프 관계 순회 | S3만 지원, 자동 확장 없음, 그래프 삭제 전에 KB 삭제 |
 
-## 흔한 실수
+:::predict 직원 검색에서 최신 정책 구절을 찾았지만, 제한된 HR 문서에 접근 권한이 없는 사용자가 일치하는 청크를 가져올 수 있습니다. 의미상 관련성이 높으면 이를 반환해도 됩니까?
+아니요. 검색은 사용자 권한과 설정된 데이터 경계를 따라야 합니다. 접근 제어와 필터 설계를 바로잡고, Knowledge Base 응답에 의존하기 전에 허용된 쿼리와 제한된 쿼리를 모두 검증하십시오.
+:::
 
+접근 방식과 운영 책임부터 고려해 백엔드를 선택하십시오. 벡터 store는 임베딩을 통한 의미 검색을 지원하지만, 애플리케이션에는 적절한 문서 접근 제어와 메타데이터 필터, 업데이트 계획도 필요합니다. 명시적인 관계를 유지하는 구조화된 레코드와 쿼리에는 relational store가 적합할 수 있습니다. 기존 검색 기능과 색인된 콘텐츠로 요구 사항을 충족할 수 있다면 enterprise search가 더 나은 선택일 수 있습니다. 질문의 핵심이 연결된 entity와 관계라면 graph store로 표현할 수 있습니다. 특정 storage product 선호가 아니라 데이터와 쿼리 요구 사항에 따라 Knowledge Base 구성을 정하십시오.
+
+대표 쿼리 집합으로 결정을 검증하십시오. 구절을 정확히 찾아야 하는 질문, 구조화된 조건이 필요한 질문, 여러 레코드의 관계가 필요한 질문을 포함하십시오. 검색된 소스의 관련성을 검토하고, 권한과 메타데이터 필터가 요청자에게 보여서는 안 되는 자료를 제외하는지 확인하십시오. ingestion 최신성과 검색 품질은 따로 추적하십시오. 정상적인 벡터 index에도 오래된 문서가 들어 있을 수 있고, 최신 문서도 유용한 구절을 찾기 어렵게 분할되거나 색인될 수 있습니다. 선택 기준과 운영 책임자를 기록하십시오.
+
+:::warning 흔한 실수
 - **OpenSearch `knn` 쿼리에서 `size`를 생략하는 것.** `size`가 없으면 OpenSearch는 총 `k`개 결과가 아니라 샤드와 세그먼트마다 `k`개의 이웃을 반환합니다.
 - **OpenSearch 노드 RAM에 비해 k-NN 그래프를 과도하게 크게 만드는 것.** 힙이 아닌 메모리의 절반(32GiB 노드에서는 8GiB)을 넘으면 성능이 저하되거나 `knn.memory.circuit_breaker.limit`에 걸립니다.
 - **Aurora PostgreSQL에서 RDS Data API나 `custom_metadata`를 빠뜨리는 것.** Bedrock은 RDS Data API와 Secrets Manager 자격 증명을 요구하며, `custom_metadata jsonb`를 생략하면 수집 전에 메타데이터 속성마다 개별 열을 추가해야 합니다.
 - **Knowledge Base를 삭제하기 전에 Neptune Analytics 그래프를 삭제하는 것.** Knowledge Base를 삭제해도 기반 그래프는 제거되지 않으며, 데이터 소스 삭제 정책이 `RETAIN`으로 설정되어 있지 않으면 그래프를 먼저 삭제하는 것은 실패할 수 있습니다.
 - **계층적 청킹을 GraphRAG와 결합할 때 상위 청크를 기대하는 것.** GraphRAG는 상위 청크로 대체하지 않고 특정 하위 청크를 반환합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 관리형 Knowledge Base의 기능(서드파티 커넥터, ACL 권한, Smart Parsing, Agentic Retrieval, AgentCore Gateway/Observability)과 고객 관리형 벡터 스토어를 구별할 수 있어야 합니다.
 - Aurora PostgreSQL 사전 요구 사항(`pgvector` 0.5.0 이상, RDS Data API, Secrets Manager, `bedrock_integration.bedrock_kb` 스키마, HNSW `vector_cosine_ops` 및 GIN 인덱스)을 알아야 합니다.
 - OpenSearch k-NN 크기 산정(`KNNGraphMemoryUsage`, 32GiB의 Java 힙 상한, 그래프용으로 남은 RAM의 50%)과 쿼리 규칙(`k`와 함께 `size` 사용, `post_filter` 동작)을 알아야 합니다.
 - 특수 백엔드를 요구 사항에 맞출 수 있어야 합니다. 구조화된 SQL 테이블에는 `GenerateQuery`, 기존 Kendra 재사용에는 Kendra GenAI 인덱스, 여러 문서에 걸친 다중 홉 관계에는 Neptune Analytics GraphRAG가 해당합니다.
+:::
 
 ## 요약
 

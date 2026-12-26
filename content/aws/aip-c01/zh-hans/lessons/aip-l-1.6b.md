@@ -1,14 +1,51 @@
 ---
 id: aip-l-1.6b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-1.6
 lang: zh-hans
-title: "Prompt management、版本控制、护栏与 CloudTrail 审计"
-summary: "创建带变体的参数化提示词，使用 Converse 和 Flows 进行测试，通过版本部署不可变快照，并在 CloudTrail 中审计用量和护栏。"
+title: Prompt management、版本控制、护栏与 CloudTrail 审计
+summary: 创建带变体的参数化提示词，使用 Converse 和 Flows 进行测试，通过版本部署不可变快照，并在 CloudTrail 中审计用量和护栏。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html
+  title: Construct and store reusable prompts with Prompt management in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - Prompt variant
+  - Prompt builder
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-test.html
+  title: Test a prompt using Prompt management
+  checked: 2026-12-06
+  expect:
+  - promptVariables field
+  - guardrailConfig field
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-deploy.html
+  title: Deploy a prompt to your application using versions in Prompt management
+  checked: 2026-12-06
+  expect:
+  - draft version
+  - snapshot of your prompt
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html
+  title: Monitor Amazon Bedrock API calls using CloudTrail
+  checked: 2026-12-06
+  expect:
+  - advanced event selectors
+  - stream-completion event
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一个软件平台团队目前把系统指令和模型设置硬编码在六个微服务仓库中。每当产品经理要求调整语气、切换到更新的模型或收紧安全过滤时，工程师都必须修改代码、重新构建容器，并重新部署全部六个服务。与此同时，安全审计人员要求提供证明：生产环境运行的是哪个提示词版本、由哪个 IAM 主体调用，以及在流式调用期间 Amazon Bedrock Guardrails 是否进行了干预。您需要使用 Amazon Bedrock Prompt management 集中管理提示词，将草稿测试与带版本的生产发布分开，统一附加护栏，并配置 AWS CloudTrail 日志记录，使审计人员能够获得准确的调用和护栏记录。
+:::
 
 ## 核心知识
 
@@ -89,20 +126,24 @@ print(response)
 
 为了在 CloudTrail 中审计每一次托管提示词渲染、Flow 执行和护栏评估，安全团队使用 AWS CLI（`aws cloudtrail put-event-selectors`）配置高级数据事件选择器，将 `eventCategory` 设置为 `Data`，并选择 `AWS::Bedrock::Prompt`、`AWS::Bedrock::FlowAlias` 和 `AWS::Bedrock::Guardrail` 资源类型。在 CloudTrail 查询中，他们按 `eventType = "AwsApiCall"` 进行筛选以获得准确的调用次数，并按 `serviceEventDetails.parentRequestId` 关联 `AwsServiceEvent` 记录，以核对流式调用的 `inputTokens` 和 `outputTokens`。
 
-## 常见误区
+:::predict 事件响应团队在构建器中编辑了托管分诊提示词，但生产环境仍返回旧措辞；CloudTrail 还显示流完成记录被计作独立调用。负责人应检查什么？
+确认生产环境引用的是新发布的不可变提示词版本；如果变更已获批准，再将生产配置更新为该版本的 ARN。可变草稿不会更改服务当前使用的版本。统计调用总数时，应计数 `AwsApiCall` 记录，并在核对 token 用量时，关联对应的 `AwsServiceEvent`，并通过 `serviceEventDetails.parentRequestId` 核对 token 用量。完成记录可作为有用的审计证据，但它不是另一次已授权的 API 调用。如果团队还需要提示词渲染和护栏审计详情，应确认已启用相关的高级数据事件选择器。这样可以区分部署版本选择与审计查询逻辑，避免盲目更改提示词内容。
+:::
 
+:::warning 常见误区
 - **在 `Converse` 中将 `system` 或 `inferenceConfig` 与托管提示词 ARN 一起传入。** 当 `modelId` 引用托管提示词时，Amazon Bedrock 会拒绝 `additionalModelRequestFields`、`inferenceConfig`、`system` 和 `toolConfig`，因为这些设置由提示词版本本身管控。
 - **将生产工作负载指向草稿版本。** 每当有人在 Prompt builder 中编辑时，草稿都会发生变化；应始终发布不可变的版本快照，并在生产环境中引用其带版本的 ARN。
 - **期望控制台测试变量会被保存。** 在 Prompt builder 的“测试变量”窗格中输入的值是临时的，不会随提示词一起保存。
 - **在 CloudTrail 中重复计算流式调用。** `ConverseStream` 和 `InvokeModelWithResponseStream` 会同时生成 `AwsApiCall` 和 `AwsServiceEvent`；如果两者都计数，会高估调用量，并误读策略执行情况。
 - **假定 CloudTrail 中 `assessments` 的顺序与 `resources` 的顺序一致。** 当多个护栏评估同一次调用时，CloudTrail 不会标明 `assessments` 中每个条目由哪个护栏生成；应改为检查护栏跟踪详情。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 了解 Prompt management 如何区分提示词模板、`promptVariables`、提示词变体（测试多个模型或参数）、可变草稿，以及不可变快照（版本）。
 - 记住托管提示词在 `Converse` / `ConverseStream` 中的限制：不允许 `system`、`inferenceConfig`、`toolConfig` 和 `additionalModelRequestFields`；`messages` 会附加在提示词消息之后；`guardrailConfig` 适用于整个提示词，除非使用 `guardContent` 块来缩小范围。
 - 了解哪些 CloudTrail 事件默认属于管理事件（`InvokeModel`、`Converse`、控制平面 API），哪些属于需要高级事件选择器的数据事件（`AWS::Bedrock::Prompt` 上的 `RenderPrompt`、`AWS::Bedrock::FlowAlias` 上的 `InvokeFlow`、`AWS::Bedrock::Guardrail` 上的 `ApplyGuardrail`）。
 - 记住 `AwsServiceEvent` 流完成事件的工作方式（`serviceEventDetails.parentRequestId`、`AdditionalEventData` 的大小写、`inputTokens`、`outputTokens`、`inferenceRegion`），以及为何查询中必须按 `eventType = "AwsApiCall"` 进行筛选，才能统计调用次数并进行 IAM/SCP 检查。
+:::
 
 ## 总结
 

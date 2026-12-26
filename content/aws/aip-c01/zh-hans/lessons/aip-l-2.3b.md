@@ -1,14 +1,51 @@
 ---
 id: aip-l-2.3b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-2.3
 lang: zh-hans
-title: "连接企业数据源与 CloudFormation 部署"
-summary: "将 Amazon Bedrock 知识库建立在非结构化文档、结构化 SQL 存储和 Amazon Kendra GenAI 索引之上，并使用 AWS CloudFormation 部署资源。"
+title: 连接企业数据源与 CloudFormation 部署
+summary: 将 Amazon Bedrock 知识库建立在非结构化文档、结构化 SQL 存储和 Amazon Kendra GenAI 索引之上，并使用 AWS CloudFormation 部署资源。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-data.html
+  title: Turning data into a knowledge base
+  checked: 2026-12-06
+  expect:
+  - Amazon Redshift query engine
+  - Amazon S3 Vectors
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-structured.html
+  title: Build a knowledge base by connecting to a structured data store
+  checked: 2026-12-06
+  expect:
+  - GenerateQuery API operation
+  - structured data store
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-kendra-genai-index.html
+  title: Build an Amazon Bedrock knowledge base with an Amazon Kendra GenAI index
+  checked: 2026-12-06
+  expect:
+  - Amazon Kendra GenAI index
+  - Amazon Bedrock Managed Knowledge Base
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/creating-resources-with-cloudformation.html
+  title: Create Amazon Bedrock resources with AWS CloudFormation
+  checked: 2026-12-06
+  expect:
+  - CloudFormation namespaces
+  - multiple AWS accounts and Regions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一个零售分析团队正在推出一款企业助手，它必须能够回答来自 SharePoint 和 Amazon S3 中 PDF 与架构图的政策问题，汇总存储在 Amazon Redshift 和 AWS Glue Data Catalog 中的季度收入表，并复用已在 Amazon Kendra 中建立索引的现有企业语料库。管理层还要求，每个知识库和 Bedrock 项目都必须在开发、预发布和生产账户之间一致地部署，且无需手动编辑控制台。您必须设计数据连接架构，并通过 AWS CloudFormation 实现部署自动化。
+:::
 
 ## 核心知识
 
@@ -91,20 +128,24 @@ if __name__ == "__main__":
 || 结构化表格数据 | Amazon Redshift、AWS Glue Data Catalog（AWS Lake Formation） | 通过 Amazon Redshift 查询引擎，利用架构元数据和查询历史将其转换为 SQL | `Retrieve`、`RetrieveAndGenerate`、`GenerateQuery` |
 || 现有 Kendra 语料库 | Amazon Kendra GenAI 索引 | 复用现有的 Kendra 索引，无需重新摄取文档 | `Retrieve`、`RetrieveAndGenerate` |
 
-## 常见误区
+:::predict 人力资源团队需要查询 S3 中的策略文件，而财务团队需要查询已编入目录并支持 SQL 访问的受管表格数据。是否应将两个数据集都复制到向量存储？
+不应如此。对非结构化策略文档使用适合的 Knowledge Base 检索路径；对财务查询使用结构化数据集成，通过 Redshift 查询引擎将自然语言转换为 SQL。确认每个数据源都已获授权，并确保答案路径适合其数据形态。如果现有 Kendra GenAI 索引已满足所需应用的要求，也可以复用该索引。
+:::
 
+:::warning 常见误区
 - **将结构化的 Redshift 表转换为向量块。** 结构化存储通过 Amazon Redshift 查询引擎直接查询表，无需向量嵌入；将表格行向量化会丧失关系型过滤和聚合的精确性。
 - **当工作流需要 SQL 语句本身时，却选择 `RetrieveAndGenerate`。** 当下游流程需要在 Bedrock 之外检查、记录或执行 SQL 时，请使用独立的 `GenerateQuery` API 操作。
 - **仅为一个新的 Bedrock 应用而构建新的 Kendra GenAI 索引。** 复用现有的 Kendra GenAI 索引可以避免重新摄取，但 AWS 建议新的从零开始的构建使用 Amazon Bedrock Managed Knowledge Base。
 - **混淆 `AWS::Bedrock` 与 `AWS::BedrockMantle` CloudFormation 命名空间。** 控制平面的代理、知识库、流、护栏和提示词位于 `AWS::Bedrock` 下，而 `bedrock-mantle` 项目则位于 `AWS::BedrockMantle` 下。
 - **在可以使用直接摄取时，仍对 S3 的小幅更新运行完整同步。** 在受支持的数据源上使用直接摄取和直接删除，可以避免缓慢的全语料库重新索引。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 了解七种非结构化数据源和八种向量存储选项（包括 Amazon S3 Vectors、OpenSearch Serverless、Aurora RDS 和 Neptune），以及多模态嵌入支持。
 - 了解结构化数据存储的集成方式：通过 Amazon Redshift 查询引擎连接 Amazon Redshift 和 AWS Glue Data Catalog（AWS Lake Formation），无需向量嵌入，并理解 `GenerateQuery` 与 `Retrieve`、`RetrieveAndGenerate` 之间的作用差异。
 - 了解何时复用 Amazon Kendra GenAI 索引，何时采用 Amazon Bedrock Managed Knowledge Base。
 - 了解两个 CloudFormation 命名空间（用于控制平面资源的 `AWS::Bedrock`，以及用于 `bedrock-mantle` 项目的 `AWS::BedrockMantle`），以实现可重复的多账户和多区域部署。
+:::
 
 ## 总结
 

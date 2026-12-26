@@ -1,14 +1,51 @@
 ---
 id: aip-l-2.3b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-2.3
 lang: ja
-title: "エンタープライズのデータソースへの接続と CloudFormation によるデプロイ"
-summary: "非構造化ドキュメント、構造化 SQL ストア、Amazon Kendra の GenAI インデックスに基づいて Amazon Bedrock ナレッジベースの回答を根拠づけ、AWS CloudFormation でリソースをデプロイする方法を解説します。"
+title: エンタープライズのデータソースへの接続と CloudFormation によるデプロイ
+summary: 非構造化ドキュメント、構造化 SQL ストア、Amazon Kendra の GenAI インデックスに基づいて Amazon Bedrock ナレッジベースの回答を根拠づけ、AWS CloudFormation でリソースをデプロイする方法を解説します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-data.html
+  title: Turning data into a knowledge base
+  checked: 2026-12-06
+  expect:
+  - Amazon Redshift query engine
+  - Amazon S3 Vectors
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-structured.html
+  title: Build a knowledge base by connecting to a structured data store
+  checked: 2026-12-06
+  expect:
+  - GenerateQuery API operation
+  - structured data store
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-kendra-genai-index.html
+  title: Build an Amazon Bedrock knowledge base with an Amazon Kendra GenAI index
+  checked: 2026-12-06
+  expect:
+  - Amazon Kendra GenAI index
+  - Amazon Bedrock Managed Knowledge Base
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/creating-resources-with-cloudformation.html
+  title: Create Amazon Bedrock resources with AWS CloudFormation
+  checked: 2026-12-06
+  expect:
+  - CloudFormation namespaces
+  - multiple AWS accounts and Regions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある小売分析グループは、社内アシスタントを展開しています。このアシスタントは、SharePoint と Amazon S3 にある PDF やアーキテクチャ図からポリシーの質問に答えなければなりません。また、Amazon Redshift と AWS Glue Data Catalog に保存された四半期ごとの売上表を要約し、Amazon Kendra にすでにインデックス化されている既存の社内コーパスを再利用する必要があります。経営層はさらに、すべてのナレッジベースと Bedrock プロジェクトを、手動のコンソール編集なしに、開発、ステージング、本番の各アカウントで一貫してデプロイすることを求めています。あなたは、データ接続のアーキテクチャを設計し、AWS CloudFormation でデプロイを自動化する必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -91,20 +128,24 @@ if __name__ == "__main__":
 | 構造化された表形式のデータ | Amazon Redshift、AWS Glue Data Catalog（AWS Lake Formation） | スキーマのメタデータとクエリ履歴を、Amazon Redshift クエリエンジン経由で SQL に変換する | `Retrieve`、`RetrieveAndGenerate`、`GenerateQuery` |
 | 既存の Kendra コーパス | Amazon Kendra GenAI インデックス | ドキュメントを再取り込みせずに、既存の Kendra インデックスを再利用する | `Retrieve`、`RetrieveAndGenerate` |
 
-## よくある落とし穴
+:::predict 人事チームは S3 のポリシーファイルについて質問し、財務チームは SQL アクセス用にすでにカタログ化された管理対象テーブルから合計値を求めています。両方のデータセットをベクトル store にコピーすべきですか？
+いいえ。非構造化のポリシー文書には適した Knowledge Base の検索経路を使い、財務のクエリには自然言語を Redshift query engine 経由の SQL に変換する構造化データ統合を使います。それぞれのデータソースが認可済みであることと、回答経路がデータの形式に合っていることを確認します。既存の Kendra GenAI index が必要なアプリケーションにすでに使われている場合は、それを再利用する選択肢もあります。
+:::
 
+:::warning よくある落とし穴
 - **構造化された Redshift のテーブルをベクトルのチャンクに変換すること。** 構造化ストアは、ベクトル埋め込みを使わずに、Amazon Redshift クエリエンジン経由で直接テーブルを照会します。表の行をベクトル化すると、リレーショナルなフィルタリングと集計の精度が失われます。
 - **ワークフローが SQL 文そのものを必要とする場合に `RetrieveAndGenerate` を選ぶこと。** 後続のプロセスが Bedrock の外で SQL を検査、ログ記録、実行する必要がある場合は、独立した `GenerateQuery` API オペレーションを使ってください。
 - **新しい Bedrock アプリのためだけに新しい Kendra GenAI インデックスを構築すること。** 既存の Kendra GenAI インデックスを再利用すれば再取り込みを避けられます。ただし、AWS は新規の構築には Amazon Bedrock Managed Knowledge Base を推奨しています。
 - **`AWS::Bedrock` と `AWS::BedrockMantle` の CloudFormation 名前空間を混同すること。** コントロールプレーンのエージェント、ナレッジベース、フロー、ガードレール、プロンプトは `AWS::Bedrock` の下にあり、`bedrock-mantle` のプロジェクトは `AWS::BedrockMantle` の下にあります。
 - **直接の取り込みが利用できるのに、小さな S3 の更新のたびに完全な同期を実行すること。** サポートされるデータソースで直接の取り込みと直接の削除を使えば、コーパス全体を低速に再インデックスするのを避けられます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 7 種類の非構造化データソースと 8 種類のベクトルストアの選択肢（Amazon S3 Vectors、OpenSearch Serverless、Aurora RDS、Neptune を含む）、およびマルチモーダル埋め込みのサポートを理解する。
 - 構造化データストアの統合を理解する。Amazon Redshift と AWS Glue Data Catalog（AWS Lake Formation）を Amazon Redshift クエリエンジン経由で接続し、ベクトル埋め込みは不要であること。また、`GenerateQuery`、`Retrieve`、`RetrieveAndGenerate` の役割の違いを理解する。
 - Amazon Kendra GenAI インデックスを再利用すべき場合と、Amazon Bedrock Managed Knowledge Base を採用すべき場合を理解する。
 - 2 つの CloudFormation 名前空間（コントロールプレーンのリソース向けの `AWS::Bedrock` と、`bedrock-mantle` のプロジェクト向けの `AWS::BedrockMantle`）を理解し、複数アカウントとマルチリージョンで再現可能なデプロイを行えるようにする。
+:::
 
 ## まとめ
 

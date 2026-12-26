@@ -1,14 +1,57 @@
 ---
 id: aip-l-3.1b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-3.1
 lang: ja
-title: "グラウンディング、自動推論チェック、ApplyGuardrail、プロンプトインジェクションの防御"
-summary: "Amazon Bedrock において、コンテキストグラウンディングチェック、自動推論による形式検証、分離された ApplyGuardrail API、入力タグ付け、プロンプトインジェクションの防御をどのように組み合わせるかを解説します。"
+title: グラウンディング、自動推論チェック、ApplyGuardrail、プロンプトインジェクションの防御
+summary: Amazon Bedrock において、コンテキストグラウンディングチェック、自動推論による形式検証、分離された ApplyGuardrail API、入力タグ付け、プロンプトインジェクションの防御をどのように組み合わせるかを解説します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html
+  title: Use contextual grounding check to filter hallucinations in responses
+  checked: 2026-12-06
+  expect:
+  - contextual grounding checks
+  - grounding threshold and relevance threshold
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html
+  title: What are Automated Reasoning checks in Amazon Bedrock Guardrails?
+  checked: 2026-12-06
+  expect:
+  - Automated Reasoning checks
+  - operate in detect mode only
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use-independent-api.html
+  title: Use the ApplyGuardrail API in your application
+  checked: 2026-12-06
+  expect:
+  - ApplyGuardrail API
+  - decoupled from foundational models
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-injection.html
+  title: Prompt injection security
+  checked: 2026-12-06
+  expect:
+  - application-level security concern
+  - default pre-processing prompt
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-test.html
+  title: Test your guardrail
+  checked: 2026-12-06
+  expect:
+  - working draft
+  - by using streamProcessingMode
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある個人向け銀行のチームは、手数料表と住宅ローンの適格性に関する文書を検索するパイプラインに支えられた、Amazon Bedrock 上の顧客アシスタントを運用しています。本番前のセキュリティレビューで、公開を阻む 3 つの指摘がありました。1 つ目は、モデルが、取得された文章に含まれていない手数料の免除を述べたり、顧客が国際送金の手数料について尋ねたのに、国内送金の正確な手数料を引用したりすることがあることです。2 つ目は、社内の住宅ローン適格性のマイクロサービスが、Amazon Bedrock の外にあるサードパーティのモデルを呼び出しており、Bedrock Guardrails を完全に迂回していることです。3 つ目は、レッドチームのテストで、ユーザーが提供したアカウントのメモの中に隠された、複数ターンにわたるプロンプトインジェクションの試みが見つかったことです。チームは、コンテキストグラウンディングチェックをどこに適用するか、自動推論チェックがより適している場合はいつか、`ApplyGuardrail` によって安全対策を独立に適用する方法、信頼できる参照の文章を信頼されていないユーザーのテキストと別々にタグ付けする方法、そしてガードレールのバージョンを本番に昇格させる前に変更をテストする方法を決める必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -128,21 +171,25 @@ for assessment in response.get("assessments", []):
 
 もし `candidate_response` が代わりに `"Domestic transfers have no charge"` と述べていた場合、その事実は `source_text` の中にあるため、グラウンディングのスコアは高いままです。しかし、関連性のスコアがしきい値を下回り、`action` は `GUARDRAIL_INTERVENED` を返します。`outputScope` が `FULL` に設定されているため、アプリケーションは通過した応答についても正確なスコアを受け取れます。これにより、本番で `0.7` を厳しくする前に、オフラインでしきい値を調整できます。
 
-## よくある落とし穴
+:::predict 証拠: grounding relevance が低すぎる場合に自動応答を拒否する必要があり、レビュー担当者はしきい値の調整に使うスコアデータを必要としています。この判断に適した評価設定はどれですか。
+relevance しきい値を使った contextual grounding check を設定し、分析に必要なスコア情報を返すよう output scope を設定します。grounding が強い例と弱い例でテストし、介入動作を確認します。記録されたスコアを使ってしきい値を調整してから、本番での enforcement を強化します。
+:::
 
+:::warning よくある落とし穴
 - **他のポリシーなしで `Automated Reasoning` だけを使うこと**: 自動推論チェックは、プロンプトインジェクションやトピック外の応答を検出せず、Base64 や 16 進数でエンコードされた難読化を無視します。必ずコンテンツフィルターとトピックのポリシーと組み合わせてください。
 - **自動推論がブロックしたり、ストリーミングしたりすることを期待すること**: 自動推論チェックは検出モードのみで動作し、ストリーミング API をサポートしません。そのため、アプリケーションは完全な応答に対して検出結果を検査し、書き直しやブロックを自分で処理しなければなりません。
 - **`UpdateGuardrail` の際に `tierConfig` を省略すること**: Standard 階層のコンテキストグラウンディングのガードレールを、`tierConfig` を再送信せずに更新すると、ガードレールが `CLASSIC` にリセットされ、会話型の応答に対する採点の動作が変わります。
 - **ストリーミングのコンテキストグラウンディングの関連性で驚くこと**: 関連性は、いずれかのチャンクがクエリに答えていれば満たされます。そのため、ストリーミングのエンドポイントでは、最終チェックが関連性のない応答を検出する前に、その応答がユーザーへのストリーミングを終えてしまうことがあります。
 - **`InvokeModel` のヘッダーで `amazon-bedrock-guardrailConfig` を忘れること**: `X-Amzn-Bedrock-GuardrailIdentifier` でガードレールを有効にしても、JSON のボディに一致する `amazon-bedrock-guardrailConfig` がない場合（または `application/json` 以外のコンテンツタイプを送信した場合）は、エラーになります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - **グラウンディング**（`grounding_source` によって事実的に裏付けられているか）と**関連性**（`query` に答えているか）の違い、`0` から `0.99` のしきい値の範囲、そして Classic と Standard の階層のトレードオフ（Standard は会話型や推論型のコンテンツをサポートし、`crossRegionConfig` を必要とする）を理解する。
 - コンテキストグラウンディングではなく**自動推論チェック**を選ぶべき場合を理解する。明示的なドメインのルールに対する、監査可能な検出結果を伴う形式論理の検証であり、検出モードのみで、英語（米国）のみで、ストリーミングはなく、プロンプトインジェクションやエンコードされたテキストに対する保護はない。
 - **`ApplyGuardrail`** が、ガードレールの適用を Bedrock の FM の呼び出しから分離する仕組みを理解する（`source` の `INPUT` と `OUTPUT`、デバッグのための `outputScope="FULL"`）。
 - **`qualifiers`**（`grounding_source`、`query`、`guard_content`）と、**`tagSuffix`** の XML タグが、各ブロックをどのポリシーが評価するかを制御する仕組みを理解する。
 - プロンプトインジェクションが、責任共有モデルの下で顧客のアプリケーションレベルの責任であり、入力の検証、パラメータ化されたプロンプト、ガードレールのプロンプト攻撃フィルター、エージェントの前処理プロンプトによって軽減されることを理解する。
+:::
 
 ## まとめ
 

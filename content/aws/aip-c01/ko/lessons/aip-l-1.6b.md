@@ -1,14 +1,51 @@
 ---
 id: aip-l-1.6b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-1.6
 lang: ko
-title: "프롬프트 관리, 버전 관리, 가드레일 및 CloudTrail 감사"
-summary: "변형이 있는 매개변수화된 프롬프트를 만들고, Converse와 Flows로 테스트하며, 버전으로 변경 불가능한 스냅샷을 배포하고, CloudTrail에서 사용량과 가드레일을 감사하는 방법을 설명합니다."
+title: 프롬프트 관리, 버전 관리, 가드레일 및 CloudTrail 감사
+summary: 변형이 있는 매개변수화된 프롬프트를 만들고, Converse와 Flows로 테스트하며, 버전으로 변경 불가능한 스냅샷을 배포하고, CloudTrail에서 사용량과 가드레일을 감사하는 방법을 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html
+  title: Construct and store reusable prompts with Prompt management in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - Prompt variant
+  - Prompt builder
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-test.html
+  title: Test a prompt using Prompt management
+  checked: 2026-12-06
+  expect:
+  - promptVariables field
+  - guardrailConfig field
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-deploy.html
+  title: Deploy a prompt to your application using versions in Prompt management
+  checked: 2026-12-06
+  expect:
+  - draft version
+  - snapshot of your prompt
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html
+  title: Monitor Amazon Bedrock API calls using CloudTrail
+  checked: 2026-12-06
+  expect:
+  - advanced event selectors
+  - stream-completion event
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 소프트웨어 플랫폼 팀은 현재 여섯 개의 마이크로서비스 저장소 안에 시스템 지시와 모델 설정을 하드코딩해 두고 있습니다. 제품 관리자가 어조를 조정하거나, 더 최신 모델로 바꾸거나, 안전 필터를 강화해 달라고 요청할 때마다 엔지니어는 코드를 수정하고, 컨테이너를 다시 빌드하고, 여섯 개 서비스를 모두 다시 배포해야 합니다. 한편 보안 감사자들은 프로덕션에서 어떤 프롬프트 버전이 실행되었는지, 어떤 IAM 주체가 호출했는지, 스트리밍 호출 중에 Amazon Bedrock Guardrails가 개입했는지를 증명해 달라고 요청했습니다. Amazon Bedrock Prompt management를 사용하여 프롬프트를 중앙화하고, 초안 테스트를 버전이 지정된 프로덕션 릴리스와 분리하며, 가드레일을 일관되게 연결하고, 감사자가 정확한 호출 및 가드레일 기록을 얻을 수 있도록 AWS CloudTrail 로깅을 구성해야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -89,20 +126,24 @@ print(response)
 
 모든 관리형 프롬프트 렌더링, Flow 실행, 가드레일 평가를 CloudTrail에서 감사하기 위해, 보안 팀은 AWS CLI(`aws cloudtrail put-event-selectors`)를 사용하여 고급 데이터 이벤트 선택기를 구성합니다. `eventCategory`를 `Data`로 설정하고, `AWS::Bedrock::Prompt`, `AWS::Bedrock::FlowAlias`, `AWS::Bedrock::Guardrail` 리소스 타입을 선택합니다. CloudTrail 쿼리에서는 정확한 호출 횟수를 위해 `eventType = "AwsApiCall"`로 필터링하고, `AwsServiceEvent` 레코드를 `serviceEventDetails.parentRequestId`로 조인하여 스트리밍 `inputTokens`와 `outputTokens`를 대조합니다.
 
-## 흔한 실수
+:::predict 사고 대응팀이 builder에서 관리형 triage 프롬프트를 수정했지만 운영 환경은 계속 이전 문구를 반환합니다. CloudTrail에는 stream 완료 기록이 별도 호출로 집계된 흔적도 있습니다. 담당자는 무엇을 확인해야 합니까?
+운영 환경이 새로 게시된 변경 불가 프롬프트 버전을 참조하는지 확인하고, 변경이 승인되면 운영 환경 설정을 해당 버전 ARN으로 갱신합니다. 변경 가능한 초안은 서비스가 이미 사용하는 버전을 바꾸지 않습니다. 호출 총량을 계산할 때는 `AwsApiCall` 기록을 집계하고, 관련 `AwsServiceEvent`를 `serviceEventDetails.parentRequestId`로 연결해 token 사용량을 조정합니다. 완료 기록은 감사 근거로 유용하지만 승인된 API 호출이 하나 더 발생했다는 뜻은 아닙니다. 프롬프트 렌더링 및 가드레일 감사 세부 정보도 필요하다면 관련 고급 데이터 event selector가 활성화되어 있는지 확인합니다. 이 확인으로 프롬프트 내용을 무작정 바꾸지 않고 배포 선택과 감사 query 로직을 구분할 수 있습니다.
+:::
 
+:::warning 흔한 실수
 - **`Converse`에서 관리형 프롬프트 ARN과 함께 `system`이나 `inferenceConfig`를 전달하는 것.** `modelId`가 관리형 프롬프트를 참조하면, 이 설정들은 프롬프트 버전 자체가 관리하므로 Amazon Bedrock이 `additionalModelRequestFields`, `inferenceConfig`, `system`, `toolConfig`를 거부합니다.
 - **프로덕션 워크로드를 초안 버전으로 가리키는 것.** 누군가 Prompt builder에서 편집할 때마다 초안이 바뀝니다. 항상 변경 불가능한 버전 스냅샷을 게시하고, 프로덕션에서는 버전이 지정된 ARN을 참조하십시오.
 - **콘솔의 테스트 변수가 유지되리라 기대하는 것.** Prompt builder의 테스트 변수 창에 입력한 값은 임시이며 프롬프트와 함께 저장되지 않습니다.
 - **CloudTrail에서 스트리밍 호출을 이중으로 세는 것.** `ConverseStream`과 `InvokeModelWithResponseStream`은 `AwsApiCall`과 `AwsServiceEvent`를 모두 생성합니다. 둘 다 세면 호출량이 과대 집계되고 정책 적용을 잘못 해석하게 됩니다.
 - **CloudTrail의 `assessments` 순서가 `resources` 순서와 일치한다고 가정하는 것.** 여러 가드레일이 한 호출을 평가하면, CloudTrail은 `assessments`의 어떤 항목이 어떤 가드레일에서 나왔는지 식별하지 않습니다. 대신 가드레일 추적 세부 정보를 확인하십시오.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - Prompt management가 프롬프트 템플릿, `promptVariables`, 프롬프트 변형(여러 모델과 파라미터 테스트), 변경 가능한 초안, 변경 불가능한 스냅샷(버전)을 어떻게 구분하는지 알아야 합니다.
 - 관리형 프롬프트와 함께 쓰는 `Converse` / `ConverseStream`의 제한 사항을 기억해야 합니다. `system`, `inferenceConfig`, `toolConfig`, `additionalModelRequestFields`는 허용되지 않고, `messages`는 프롬프트 메시지 뒤에 덧붙으며, `guardrailConfig`는 `guardContent` 블록이 범위를 좁히지 않는 한 전체 프롬프트에 적용됩니다.
 - 기본적으로 관리 이벤트(`InvokeModel`, `Converse`, 제어 평면 API)인 CloudTrail 이벤트와, 고급 이벤트 선택기가 필요한 데이터 이벤트(`AWS::Bedrock::Prompt`의 `RenderPrompt`, `AWS::Bedrock::FlowAlias`의 `InvokeFlow`, `AWS::Bedrock::Guardrail`의 `ApplyGuardrail`)를 구별해야 합니다.
 - `AwsServiceEvent` 스트림 완료 이벤트의 작동 방식(`serviceEventDetails.parentRequestId`, `AdditionalEventData` 대문자 표기, `inputTokens`, `outputTokens`, `inferenceRegion`)을 기억하고, 호출 횟수와 IAM/SCP 확인을 위해 쿼리에서 `eventType = "AwsApiCall"`로 필터링해야 하는 이유를 알아야 합니다.
+:::
 
 ## 요약
 

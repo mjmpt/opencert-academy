@@ -1,14 +1,51 @@
 ---
 id: aip-l-5.2
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-5.2
 lang: ko
-title: "API 오류, 할당량, 에이전트 트레이스, 미세 조정 작업 문제 해결"
-summary: "Amazon Bedrock API 상태 코드, 할당량 스로틀링과 일시적 용량 제한의 차이, VPC 유휴 연결 끊김, 에이전트 오케스트레이션 트레이스, 미세 조정 실패를 진단하는 방법을 설명합니다."
+title: API 오류, 할당량, 에이전트 트레이스, 미세 조정 작업 문제 해결
+summary: Amazon Bedrock API 상태 코드, 할당량 스로틀링과 일시적 용량 제한의 차이, VPC 유휴 연결 끊김, 에이전트 오케스트레이션 트레이스, 미세 조정 실패를 진단하는 방법을 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/troubleshooting-api-error-codes.html
+  title: Troubleshooting Amazon Bedrock API Error Codes
+  checked: 2026-12-06
+  expect:
+  - transient capacity error
+  - fixed idle connection timeout
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/quotas.html
+  title: Quotas for Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - throttled by requests per minute
+  - per-model quota allocations
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents-test.html
+  title: Test and troubleshoot agent behavior
+  checked: 2026-12-06
+  expect:
+  - PrepareAgent request
+  - step-by-step reasoning process
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/fine-tuning-troubleshooting.html
+  title: Troubleshooting model customization issues
+  checked: 2026-12-06
+  expect:
+  - conform to JSONL format
+  - s3:PutObject permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 Amazon Bedrock에서 실행되는 프로덕션 지원 어시스턴트가 오전 피크 트래픽 동안 실패하기 시작합니다. NAT Gateway를 통해 외부로 나가는 Amazon EKS의 파드들이 HTTP 429, 503, 529 오류를 보고하며, 유휴 상태 후 첫 요청에서는 70초의 콜드 스타트 지연도 발생합니다. 같은 주에 한 개발자가 작업 초안에서 에이전트의 지시사항과 액션 그룹을 업데이트했지만, 테스트 호출은 여전히 이전 구성처럼 동작합니다. 한편 밤사이 실행된 모델 사용자 지정 작업은 학습이 시작되기 전에 검증에서 실패합니다. 계정 할당량 한도와 일시적 용량 오류를 구분하고, 유휴 연결 끊김을 고치고, 에이전트 오케스트레이션 단계를 추적하고, 미세 조정 오류를 분리해야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -106,20 +143,24 @@ for event in response["completion"]:
 | HTTP 529 `overloaded_error` | 일시적인 모델 서빙 용량 부족 | `Retry-After` 응답 헤더 확인 | 지터를 넣은 백오프, 클라이언트 재시도 분산, 교차 리전 추론 |
 | 70초 이상 멈춤 또는 재설정 | NAT, VPC 엔드포인트, NLB의 350초 유휴 TCP 끊김 | VPC에서 유휴 연결 풀 동작 확인 | `tcp_keepalive=True`와 `net.ipv4.tcp_keepalive_time=45`를 함께 설정 |
 
-## 흔한 실수
+:::predict client가 임베딩 모델에서 HTTP 429 응답을 받지만 토큰 사용량은 적습니다. 운영자는 어떤 quota를 확인해야 합니까?
+임베딩 모델의 분당 요청 quota를 확인하십시오. 이 문제 해결 사례에서는 임베딩 모델에 RPM이 적용되므로 토큰 사용량이 적어도 요청률 제한을 받지 않는다는 뜻은 아닙니다.
+:::
 
+:::warning 흔한 실수
 - **임베딩 모델에 대해 TPM 증가를 요청하는 것.** 임베딩 모델은 분당 토큰 수(TPM)가 아니라 분당 요청 수(RPM)로 스로틀되므로, 용량은 RPM 할당량에 요청해야 합니다.
 - **Linux 커널을 조정하지 않고 SDK keep-alive만 활성화하는 것.** Linux 기본값이 `net.ipv4.tcp_keepalive_time=7200`이므로, `tcp_keepalive=True`만으로는 NAT나 VPC 엔드포인트의 350초 시간 제한 전에 keep-alive가 동작하지 않습니다.
 - **`PrepareAgent`를 호출하지 않고 에이전트 초안을 테스트하는 것.** 작업 초안의 편집은 에이전트를 준비하고 `preparedAt`을 확인하기 전까지 적용되지 않습니다.
 - **AWS CLI에서 `InvokeAgent`를 테스트하려고 하는 것.** AWS CLI는 `InvokeAgent`를 지원하지 않습니다. 콘솔 Test 창이나 AWS SDK를 사용하세요.
 - **미세 조정 데이터 세트에 빈 줄이나 KMS 권한 누락을 남기는 것.** 빈 줄은 JSONL 파싱을 깨뜨리고, 고객 관리형 KMS 버킷은 `s3:GetObject`, `s3:ListBucket`, `s3:PutObject`와 함께 `kms:Decrypt`가 필요합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - HTTP 429 `ThrottlingException`(계정 할당량)과 HTTP 503 `ServiceUnavailable` 또는 HTTP 529 `overloaded_error`(일시적인 서비스 또는 모델 용량)의 정확한 차이, 그리고 `bedrock-runtime`과 `bedrock-mantle`이 할당량을 따로 추적한다는 점을 알아야 합니다.
 - 임베딩 모델은 TPM 할당량이 아니라 RPM 할당량을 사용하며, 할당량 증가는 자동이 아니라는 점을 기억하세요.
 - VPC 유휴 연결 시간 제한 해결의 두 부분(`tcp_keepalive=True`와 350초보다 낮은 OS `net.ipv4.tcp_keepalive_time`)을 모두 알아야 합니다.
 - 에이전트 테스트 수명 주기(`DRAFT`, `PrepareAgent`, `GetAgent`의 `preparedAt`, `TSTALIASID`, `enableTrace=True`, 액션 그룹이나 지식 기반 전환)와, 미세 조정 실패를 위한 S3, KMS, JSONL, 토큰 한도 검사를 알아야 합니다.
+:::
 
 ## 요약
 

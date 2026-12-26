@@ -1,14 +1,51 @@
 ---
 id: aip-l-4.2b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-4.2
 lang: zh-hans
-title: "检索与向量搜索性能：OpenSearch 容量规划、k-NN 调优与重排序"
-summary: "在 Amazon Bedrock 知识库检索与重排序的同时，调优 Amazon OpenSearch Service 的 k-NN 内存与查询，在相关性、延迟和成本之间取得平衡。"
+title: 检索与向量搜索性能：OpenSearch 容量规划、k-NN 调优与重排序
+summary: 在 Amazon Bedrock 知识库检索与重排序的同时，调优 Amazon OpenSearch Service 的 k-NN 内存与查询，在相关性、延迟和成本之间取得平衡。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/sizing-domains.html
+  title: Sizing Amazon OpenSearch Service domains
+  checked: 2026-12-06
+  expect:
+  - Calculating storage requirements
+  - Choosing instance types and testing
+- url: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/knn.html
+  title: k-Nearest Neighbor (k-NN) search in Amazon OpenSearch Service
+  checked: 2026-12-06
+  expect:
+  - knn.memory.circuit_breaker.limit statistic
+  - KNNGraphMemoryUsage metric on each data node
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-retrieval.html
+  title: Retrieving information from data sources using Amazon Bedrock Knowledge Bases
+  checked: 2026-12-06
+  expect:
+  - RetrieveAndGenerate operation
+  - deduplicated source chunks
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/rerank.html
+  title: Improve the relevance of query responses with a reranker model in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - reranker model
+  - decrease cost and latency
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一个平台团队支持一款内部工程助手，它构建于 Amazon Bedrock 知识库之上，并使用 Amazon OpenSearch Service 作为向量存储。随着文档语料库不断增长，支持工单反映出两种相反的故障。第一，搜索查询有时会漏掉相关章节，因此团队提高了向量查询中的 `k` 值，以便将更多候选内容纳入提示词。这增加了输入令牌数，提高了基础模型（FM）的延迟，而且偏离主题的段落仍然会出现在上下文窗口的靠前位置。第二，在早高峰流量高峰期间，OpenSearch 数据节点出现了明显的延迟飙升。您需要诊断检索路径，调整 OpenSearch 域的容量配置和 k-NN 查询行为，并判断添加重排序模型能否同时提升回答质量和端到端效率。
+:::
 
 ## 核心知识
 
@@ -90,20 +127,24 @@ Amazon Bedrock 知识库提供四种用于查询企业数据的 API 操作，每
 
 对于其知识库流水线，团队从将 15 个原始片段直接发送给生成 FM，改为在 `Retrieve` 中挂载重排序模型（标准问答路线则使用 `RetrieveAndGenerate`）。由于重排序模型会将文本片段与用户查询进行打分，并覆盖默认的排序结果，应用只需将得分最高的少数段落传入生成提示词。对于跨越多份文档的复杂分析型查询，团队会将请求路由至 `AgenticRetrieveStream`，使 FM 将问题分解为子查询，并返回带有跟踪事件的去重片段。最后，他们针对 OpenSearch 域重新运行具有代表性的负载测试，以确认 `KNNGraphMemoryUsage` 保持稳定，并且端到端响应延迟有所降低。
 
-## 常见误区
+:::predict OpenSearch 向量搜索返回的段落远多于预期，因为请求设置了 `k`，却省略了顶层 `size`；随后生成器提示变长，延迟也上升。团队应先更改什么？
+设置明确的顶层 `size`，以限制返回结果总数；然后使用有代表性的查询调整 `k`，并检查 `post_filter` 是否减少了最终结果数量。这样可以区分候选项检索与发送到下游的段落数量。
+:::
 
+:::warning 常见误区
 - **在 OpenSearch `knn` 查询中省略 `size`。** 若没有 `size`，OpenSearch 会按分片和按段各返回 `k` 条结果，而不是总计 `k` 条，这会淹没下游提示词并浪费网络带宽。
 - **超出 k-NN 图内存预算。** 若让 `KNNGraphMemoryUsage` 超过非堆内存的 50%，会引发内存压力并降低搜索延迟；应将其与 `knn.memory.circuit_breaker.limit` 进行对比监控。
 - **在存在 `post_filter` 时期望获得 `k` 条结果。** 由于 `post_filter` 在最近邻选择之后运行，严格的元数据条件可能会使返回列表少于 `k` 条。
 - **将非文本片段发送给重排序模型。** Amazon Bedrock 重排序模型仅适用于文本数据；包含图像片段的多模态知识库无法依靠重排序来处理图像。
 - **在初始 OpenSearch 容量规划之后跳过负载测试。** 存储估算只是基线；若不以具有代表性的查询并发进行测试，分片和内存瓶颈会一直隐藏到生产环境中才暴露出来。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 掌握 OpenSearch Service 的 k-NN 内存划分：实例内存的一半分配给 Java 堆（最大 32 GiB），而默认情况下 k-NN 可使用剩余一半内存的 50%。
 - 记住为什么 OpenSearch `knn` 查询中同时需要 `k` 和 `size`，`post_filter` 如何减少命中数量，以及何时对高查询量场景使用 `_msearch`。
 - 区分 Amazon Bedrock 知识库中的 `Retrieve`、`RetrieveAndGenerate`、`GenerateQuery` 和 `AgenticRetrieveStream`。
 - 理解何时添加 Bedrock 重排序模型可以在增加一次重排序调用的同时，降低整体 FM 成本和延迟，并注意其仅限文本的约束。
+:::
 
 ## 总结
 

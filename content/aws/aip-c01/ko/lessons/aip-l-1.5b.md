@@ -1,14 +1,57 @@
 ---
 id: aip-l-1.5b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-1.5
 lang: ko
-title: "Amazon Bedrock Knowledge Bases, 리랭커, 도구를 활용한 검색 품질"
-summary: "Retrieve, RetrieveAndGenerate, GenerateQuery, AgenticRetrieveStream 중에서 선택하고, 리랭킹과 메타데이터 필터로 결과를 조정하며, 검색을 모델 도구로 노출하는 방법을 설명합니다."
+title: Amazon Bedrock Knowledge Bases, 리랭커, 도구를 활용한 검색 품질
+summary: Retrieve, RetrieveAndGenerate, GenerateQuery, AgenticRetrieveStream 중에서 선택하고, 리랭킹과 메타데이터 필터로 결과를 조정하며, 검색을 모델 도구로 노출하는 방법을 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-retrieval.html
+  title: Retrieving information from data sources using Amazon Bedrock Knowledge Bases
+  checked: 2026-12-06
+  expect:
+  - RetrieveAndGenerate operation
+  - deduplicated source chunks
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-test.html
+  title: Test your knowledge base with queries and responses
+  checked: 2026-12-06
+  expect:
+  - optional metadata filters
+  - customer-managed knowledge bases
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/rerank.html
+  title: Improve the relevance of query responses with a reranker model in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - reranker model
+  - override the default ranking
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/rerank-use.html
+  title: Use a reranker model in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - list of RerankResult objects
+  - inlineDocumentSource field
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/tool-use.html
+  title: Use a tool to complete an Amazon Bedrock model response
+  checked: 2026-12-06
+  expect:
+  - Client-side tool use
+  - Server-side tool use
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 엔터프라이즈 엔지니어링 팀은 제품 매뉴얼, 릴리스 노트, 내부 구조화된 분석 스토어를 기반으로 하는 Amazon Bedrock Knowledge Bases 지원 어시스턴트를 운영합니다. 지원 엔지니어들은 파일럿 테스트 중에 세 가지 실패 양상을 보고했습니다. 첫째, 여러 부분으로 된 문제 해결 질문은 시스템이 질문을 더 작은 조회로 나누지 않으면 관련 단락을 놓칩니다. 둘째, Knowledge Base가 많은 후보 청크를 반환하면 관련 없는 구절이 프롬프트를 채워 토큰 비용과 지연 시간을 늘리면서도, 정작 답에 필요한 정확한 섹션은 빠뜨립니다. 셋째, 사용자가 특정 제품 릴리스를 물을 때 이전 릴리스의 청크가 생성된 답변에 섞여 들어갑니다. 팀은 각 워크로드에 어떤 Knowledge Base 검색 API가 맞는지, 리랭커 모델과 메타데이터 필터를 적용할지, 그리고 단일 고정 호출 대신 모델 도구 인터페이스 뒤에 검색을 노출할지 결정해야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -122,20 +165,24 @@ for result in response["results"]:
 
 응답은 `results`에 `RerankResult` 객체의 목록을 반환합니다. 각 객체에는 `document`, `relevanceScore`, 입력 `sources` 배열과 일치하는 0부터 시작하는 `index`가 들어 있습니다. 결과가 여러 페이지에 걸치면 반환된 `nextToken`을 후속 호출에 전달합니다. `numberOfResults`를 `2`로 설정하여, 팀은 생성 프롬프트를 만들기 전에 세 번째 구절을 버립니다.
 
-## 흔한 실수
+:::predict 지원 문의에서 릴리스 4.2의 timeout 설정을 요청하지만, 첫 검색 결과에는 일반 네트워크 부록과 이전 릴리스의 참고 사항이 포함되어 있습니다. generation 전에 팀은 무엇을 변경해야 합니까?
+릴리스 4.2 메타데이터 필터를 사용해 `Retrieve`를 실행하고, 후보 청크를 확인한 다음 텍스트 검색 결과의 순위를 다시 매겨 가장 관련성 높은 구절만 남깁니다. 근거상 검색 문제는 두 가지입니다. 관련 없는 부록의 순위가 높고, 다른 릴리스의 문서도 검색 대상이 됩니다. 필터는 검색 가능 여부를 제한하고, reranking은 검색 가능한 텍스트의 순서를 바꿉니다. 답변 생성 전에 반환된 청크를 비교해야 다듬어진 답변이 검색 결함을 가리지 않습니다. 질문에 서로 의존하는 부분이 여러 개라면 관리형 지식 기반에서 `AgenticRetrieveStream`을 시험하고 하위 query 추적 기록을 확인합니다. reranker는 릴리스 메타데이터를 검증하거나 검색 테스트를 대신할 수 없습니다.
+:::
 
+:::warning 흔한 실수
 - **검색을 먼저 확인하지 않고 생성을 평가하는 것.** `Retrieve`가 올바른 청크를 한 번도 반환하지 않으면, 생성 프롬프트를 조정해도 환각은 고쳐지지 않습니다. `RetrieveAndGenerate`를 테스트하기 전에, 대표 쿼리와 선택적 메타데이터 필터로 `Retrieve`를 먼저 테스트하십시오.
 - **텍스트가 아닌 청크를 리랭커 모델에 보내는 것.** 리랭킹은 텍스트 데이터만 지원합니다. 지원되지 않는 바이너리나 이미지 페이로드를 전달하면 실패하거나, 시각적 관련성 신호를 건너뛰게 됩니다.
 - **리랭커 모델에 대한 서비스 역할 권한을 빠뜨리는 것.** Knowledge Base 쿼리에 리랭커를 추가하려면, Knowledge Base 서비스 역할에 해당 리랭커 모델 ARN에 대한 호출 권한이 있어야 합니다.
 - **사용자 지정 오케스트레이션이 필요한데 `RetrieveAndGenerate`를 사용하는 것.** `RetrieveAndGenerate`는 검색과 `InvokeModel`을 결합하므로, 사용자 지정 점수 매기기, 다중 스토어 병합, 조건부 조회가 필요하면 `Retrieve`와 클라이언트 측 또는 서버 측 도구 사용으로 바꾸십시오.
 - **`AgenticRetrieveStream`이 고객 관리형 Knowledge Base에서도 작동한다고 가정하는 것.** `AgenticRetrieveStream`의 하위 쿼리 분해와 반복적 충분성 검사는 관리형 Knowledge Base에 적용되며, 모든 고객 관리형 구성에 적용되는 것은 아닙니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - `Retrieve`(사용자 지정 파이프라인을 위해 청크나 이미지를 반환), `RetrieveAndGenerate`(인용과 이미지 출처 귀속이 포함된 전체 RAG), `GenerateQuery`(자연어를 구조화된 스토어 쿼리로 변환), `AgenticRetrieveStream`(관리형 Knowledge Base의 쿼리 분해와 반복 검색) 사이의 정확한 경계를 알아야 합니다.
 - 리랭커 모델이 하위 FM 비용과 지연 시간을 줄이는 이유를 이해해야 합니다. 상위 k 정밀도가 높으면 프롬프트에 더 적은 청크를 넣을 수 있습니다.
 - 세 가지 필수 `Rerank` 요청 필드(`queries`, `sources`, `rerankingConfiguration`), `TEXT`와 `JSON` `RerankDocument` 타입, 반환되는 `RerankResult` 필드(`document`, `relevanceScore`, `index`, 페이지네이션용 `nextToken`)를 알아야 합니다.
 - 클라이언트 측 도구 사용(Responses, Chat Completions, Converse, `InvokeModel`에서 애플리케이션이 도구를 실행)과 서버 측 도구 사용(Responses API에서 Bedrock이 Lambda 함수나 AgentCore Gateway를 호출)을 구별해야 합니다.
+:::
 
 ## 요약
 

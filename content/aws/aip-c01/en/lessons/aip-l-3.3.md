@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Before an enterprise healthcare analytics division launches a generative AI portal on AWS, internal audit and FinOps teams issue four governance requirements. First, compliance needs complete records of every prompt, model output, caller identity, and token count on `bedrock-runtime` retained for auditing and Athena queries. Second, security operations needs an API-level audit trail tracking control plane changes, Knowledge Base and Guardrail data-plane calls, and accurate streaming call counts without double-counting token-accounting events. Third, external auditors request third-party SOC and ISO compliance reports for Amazon Bedrock. Fourth, FinOps requires cost allocation tags across agents and projects, while model risk management requires standardized documentation of intended uses, risk ratings, and evaluation results for custom models.
+:::
 
 ## What you need to know
 
@@ -135,21 +135,25 @@ print(current_tags["tags"])
 
 Together with `PutModelInvocationLoggingConfiguration` delivering gzipped logs to an encrypted S3 bucket, auditors gain end-to-end visibility: CloudTrail proves who called `RetrieveAndGenerate` and `ApplyGuardrail`, invocation logs preserve the exact text and token counts per `identity.arn`, tags attribute spend by department, and Model Cards document approved risk ratings.
 
-## Common pitfalls
+:::predict Evidence: finance cannot attribute Bedrock spend to departments, and an auditor cannot connect a retrieval response to the caller. Which records should the team establish?
+Require department cost allocation tags and activate them for billing reports. Also retain CloudTrail records for the relevant retrieval and guardrail API calls, with access controlled for audit use. Tags support cost grouping, while CloudTrail provides caller and action evidence.
+:::
 
+:::warning Common pitfalls
 - **Double-counting streaming calls in CloudTrail**: Counting both `AwsApiCall` and `AwsServiceEvent` stream-completion events doubles reported call volume; always filter on `eventType = "AwsApiCall"` for call counts and authorization checks.
 - **Expecting invocation logging to capture `bedrock-mantle` or cross-Region buckets**: Model invocation logging only logs `bedrock-runtime` calls and requires the CloudWatch log group or S3 bucket to be in the exact same account and Region.
 - **Leaving S3 ACLs enabled on the invocation logging bucket**: Bucket policies granting `bedrock.amazonaws.com` `s3:PutObject` fail to take effect unless bucket ACLs are disabled.
 - **Assuming `InvokeAgent` or `Retrieve` appear in CloudTrail by default**: Unlike `InvokeModel` and `Converse`, agent, flow, prompt, guardrail, and knowledge base runtime operations are data events that require explicit advanced event selectors.
 - **Mapping CloudTrail `assessments` array positions to specific guardrails**: When multiple guardrails apply, CloudTrail does not guarantee assessment order or include per-assessment guardrail IDs.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know what **model invocation logging** logs (`Converse`, `ConverseStream`, `InvokeModel`, `InvokeModelWithResponseStream` on `bedrock-runtime`), the 100 KB inline JSON threshold (larger JSON or binary goes to S3), and the automatic `identity.arn` vs caller-supplied `requestMetadata`.
 - Know **CloudTrail** event classification: `InvokeModel` and `Converse` are management events (logged by default), whereas `InvokeAgent`, `Retrieve`, `RetrieveAndGenerate`, `InvokeFlow`, `RenderPrompt`, and `ApplyGuardrail` are data events requiring advanced event selectors.
 - Know the **stream-completion `AwsServiceEvent`** pattern (`serviceEventDetails.parentRequestId`, `AdditionalEventData` token counts, and filtering by `AwsApiCall`).
 - Know **AWS Artifact** for third-party audit reports and **AWS Services in Scope by Compliance Program**.
 - Know **SageMaker Model Cards** schema sections, `risk_rating` values (`Unknown`, `Low`, `Medium`, `High`), immutable versioning on content edits, and Model Registry integration.
+:::
 
 ## Summary
 

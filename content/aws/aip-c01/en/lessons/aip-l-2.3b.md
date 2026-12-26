@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail analytics group is rolling out an enterprise assistant that must answer policy questions from PDFs and architecture diagrams in SharePoint and Amazon S3, summarize quarterly revenue tables stored in Amazon Redshift and AWS Glue Data Catalog, and reuse an existing corporate corpus already indexed in Amazon Kendra. Leadership also requires every Knowledge Base and Bedrock project to deploy consistently across development, staging, and production accounts without manual console edits. You must design the data connection architecture and automate deployment with AWS CloudFormation.
+:::
 
 ## What you need to know
 
@@ -115,20 +115,24 @@ For the retail enterprise scenario, the team implements a three-part data and de
 | Structured tabular data | Amazon Redshift, AWS Glue Data Catalog (AWS Lake Formation) | Schema metadata and query history translated to SQL via Amazon Redshift query engine | `Retrieve`, `RetrieveAndGenerate`, `GenerateQuery` |
 | Existing Kendra corpus | Amazon Kendra GenAI index | Reuses existing Kendra index without re-ingesting documents | `Retrieve`, `RetrieveAndGenerate` |
 
-## Common pitfalls
+:::predict An HR team asks questions over policy files in S3, while finance asks for totals from governed tables already cataloged for SQL access. Should both datasets be copied into a vector store?
+No. Use a Knowledge Base retrieval path suited to the unstructured policy documents, and use the structured data integration for finance queries that translate natural language into SQL through the Redshift query engine. Confirm that each source is authorized and that the answer path matches the data shape. Reusing an existing Kendra GenAI index is also an option when that index already serves the required application.
+:::
 
+:::warning Common pitfalls
 - **Converting structured Redshift tables into vector chunks.** Structured stores query tables directly through the Amazon Redshift query engine without vector embeddings; vectorizing tabular rows loses relational filtering and aggregation precision.
 - **Choosing `RetrieveAndGenerate` when workflows need the SQL statement itself.** Use the independent `GenerateQuery` API operation when downstream processes must inspect, log, or execute the SQL outside Bedrock.
 - **Building a new Kendra GenAI index solely for a new Bedrock app.** Reusing an existing Kendra GenAI index avoids re-ingestion, but AWS recommends Amazon Bedrock Managed Knowledge Base for new greenfield builds.
 - **Confusing `AWS::Bedrock` and `AWS::BedrockMantle` CloudFormation namespaces.** Control-plane agents, knowledge bases, flows, guardrails, and prompts live under `AWS::Bedrock`, whereas `bedrock-mantle` projects live under `AWS::BedrockMantle`.
 - **Running full syncs after minor S3 updates when direct ingestion is available.** Use direct ingestion and deletion on supported data sources to avoid slow full-corpus re-indexing.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know the seven unstructured data sources and eight vector store options (including Amazon S3 Vectors, OpenSearch Serverless, Aurora RDS, and Neptune), plus multimodal embedding support.
 - Know structured data store integration: Amazon Redshift and AWS Glue Data Catalog (AWS Lake Formation) via the Amazon Redshift query engine, no vector embeddings required, and the role of `GenerateQuery` vs `Retrieve` and `RetrieveAndGenerate`.
 - Know when to reuse an Amazon Kendra GenAI index versus adopting Amazon Bedrock Managed Knowledge Base.
 - Know the two CloudFormation namespaces (`AWS::Bedrock` for control-plane resources and `AWS::BedrockMantle` for `bedrock-mantle` projects) for repeatable multi-account and multi-Region deployment.
+:::
 
 ## Summary
 

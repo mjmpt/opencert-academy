@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An engineering team built an Amazon Bedrock Knowledge Base over 40,000 financial filings, technical manuals containing complex diagrams, and product specification tables. Users noticed two retrieval failures: table rows were cut in half across chunks so models missed key figures, and vector storage consumption grew rapidly as millions of passages were indexed. Before scaling to production, you need to pick the right parser, select a chunking strategy that preserves tables and context, and choose Amazon Titan Text Embeddings V2 dimensions that balance retrieval accuracy against storage cost.
+:::
 
 ## What you need to know
 
@@ -105,20 +105,28 @@ Using `invoke_model` against `amazon.titan-embed-text-v2:0` lets the team inspec
 | Semantic chunking | FM groups sentences via buffer size and breakpoint percentile | Additional FM cost scaling with corpus size | Narrative documents where topic shifts matter |
 | No chunking | One document equals one chunk | Disables page citations and page-number filter | Pre-split files or custom Lambda chunking |
 
-## Common pitfalls
+:::predict Search tests show 512 dimensions meet the agreed retrieval score and use less vector storage than 1,024. What should the team verify before reindexing all documents?
+Confirm the same query set and acceptance threshold support that result, check the target store’s configured vector dimension, and validate a representative ingestion and retrieval sample. Then estimate RPM capacity for the batch before scheduling the full reindex.
+:::
 
+Chunking decisions should be made with the retrieval task and the source layout in view. For a policy manual, a useful chunk may need a section heading and the nearby qualifications that define a rule. For financial filings, table rows and their labels must remain understandable together. A smaller chunk can improve the specificity of a match, while a larger or parent chunk can retain context. Test both retrieval relevance and whether a reviewer can interpret the returned passage without guessing what was omitted.
+
+Embedding dimension is also a measured trade-off. Smaller vectors reduce storage and memory requirements, but the team should compare retrieval quality on the same representative query set before changing dimensions. For a large indexing run, estimate request volume and validate RPM capacity because the service throttles embedding requests by requests per minute. Batch indexing and real-time retrieval have different latency needs, so select the invocation mode for each path. Keep the chosen vector dimension consistent between the embedding response and the target store, then verify a small ingestion and retrieval sample before processing the full corpus.
+
+:::warning Common pitfalls
 - **Enabling BDA or FM parsing on mixed PDF buckets without checking cost.** Advanced parsers run on every `.pdf` in the data source, including plain-text PDFs that the free default parser could handle.
 - **Requesting a TPM quota increase for Titan Text Embeddings.** Embedding models on Bedrock are throttled by Requests Per Minute (RPM), not Tokens Per Minute (TPM).
 - **Combining hierarchical chunking with S3 vector buckets above 8,000 tokens.** Large parent chunks and attached 10,000-character table context can exceed S3 vector bucket metadata size limits.
 - **Using no chunking when page-level citations are required.** Selecting no chunking removes page numbers from citations and disables filtering by `x-amz-bedrock-kb-document-page-number`.
 - **Relying on cross-language retrieval with Titan Text Embeddings V2.** Indexing documents in one language and querying in another yields sub-optimal results.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare the three parsers: default (free, text-only), Bedrock Data Automation (per-page/image pricing, no prompt customization), and foundation models (token pricing, customizable prompt, 100 GB total file limit), noting that advanced parsers process all PDFs.
 - Know chunking trade-offs: default (~300 tokens), fixed-size, hierarchical (child search to parent return, absolute overlap tokens), semantic (`Maximum tokens`, `Buffer size`, `Breakpoint percentile threshold`, extra FM cost), and no chunking limitations.
 - Know markdown table/figure broader-context attachment (up to 10,000 characters, fewer results than `numberOfResults`, `AMAZON_BEDROCK_TEXT` and `AMAZON_BEDROCK_METADATA` keys for S3 vector buckets).
 - Know `amazon.titan-embed-text-v2:0` specifications: 8,192 tokens / 50,000 chars, output sizes `1,024` (default), `512`, `256`, latency-optimized endpoints vs batch jobs, and RPM throttling.
+:::
 
 ## Summary
 

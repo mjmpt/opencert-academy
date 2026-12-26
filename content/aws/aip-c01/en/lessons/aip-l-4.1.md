@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A SaaS customer-operations team runs three Amazon Bedrock workloads: an interactive support copilot that attaches a 3,500-token system prompt and tool catalog to every user turn, an overnight pipeline classifying 200,000 support tickets, and a query router that sends every English FAQ and complex troubleshooting question to the most expensive model in a family. Finance flags a sharp monthly cost increase driven by uncounted oversized inputs, full-rate reprocessing of identical prompt prefixes, synchronous real-time calls for overnight batch jobs, and over-provisioned model selection. You must apply Bedrock token counting, prompt caching, intelligent prompt routing, batch inference, and model distillation to cut inference costs while keeping per-prompt cost attribution intact.
+:::
 
 ## What you need to know
 
@@ -143,20 +143,71 @@ Note that `count_tokens` receives the text block without `cachePoint`, and `tota
 | Batch inference | Asynchronous S3 processing for large datasets | Overnight classification and offline enrichment | No provisioned models; no `toolConfig` in `Converse` batch |
 | Model distillation | Replaces large teacher with fine-tuned student | High-volume specialized tasks with narrow scope | Synthetic teacher data incurs on-demand teacher charges |
 
-## Common pitfalls
+:::predict A support assistant has a repeated system prompt and tool definitions, but its latest `Converse` metrics show `inputTokens` falling while `cacheReadInputTokens` rises. Is the lower `inputTokens` value the full input volume?
+No. For `Converse`, add `inputTokens`, `cacheReadInputTokens`, and `cacheWriteInputTokens` to account for the full input volume. Compare those values with latency and cost before changing the prompt layout, and keep stable content before request-specific messages so the reusable prefix remains cacheable.
+:::
 
+```oca-lab
+{
+  "id": "aip-l-4-1-prompt-cache-review",
+  "type": "branch",
+  "title": "Review prompt cache evidence",
+  "prompt": "Use the request metrics and prompt layout to choose a measured caching response.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A support request repeats the same system instructions and tools, while metrics show cache reads. What should the administrator verify before estimating input volume?",
+      "choices": [
+        {
+          "label": "Add inputTokens, cacheReadInputTokens, and cacheWriteInputTokens, then confirm stable content precedes variable messages.",
+          "verdict": "best",
+          "next": "second",
+          "outcome": "The estimate includes cached input and preserves a reusable prefix",
+          "explain": "Converse inputTokens excludes cached tokens, and changing earlier content can invalidate later cached content."
+        },
+        {
+          "label": "Treat inputTokens as the complete request total and move user content to the front of the prompt.",
+          "verdict": "avoid",
+          "outcome": "The estimate omits cached tokens and weakens prefix reuse",
+          "explain": "The metric excludes cache token counts, and variable content ahead of stable content can reduce cache reuse."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "After correcting the accounting, cache reads remain stable but a new deployment changed the tools block. What is the next check?",
+      "choices": [
+        {
+          "label": "Assume the earlier cache hit rate applies because the request count is unchanged.",
+          "verdict": "avoid",
+          "outcome": "The conclusion ignores a prompt layout change",
+          "explain": "Equal request counts do not show that the same content remained cacheable after tools changed."
+        },
+        {
+          "label": "Review downstream system and message cache behavior after the tools change, then compare fresh metrics.",
+          "verdict": "best",
+          "outcome": "The review tests the affected cache sequence",
+          "explain": "Changing tools can invalidate system and messages caches downstream, so the new layout needs fresh evidence."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Misreading `inputTokens` when prompt caching is active on `Converse`.** On `Converse`, `inputTokens` excludes cached tokens; always add `cacheReadInputTokens` and `cacheWriteInputTokens` to compute total input volume, whereas OpenAI Responses API `input_tokens` already includes both.
 - **Putting variable content before static content or ordering TTLs backwards.** Modifying `tools` invalidates `system` and `messages` caches downstream, and placing a 5-minute TTL checkpoint before a 1-hour TTL checkpoint violates ordering rules.
 - **Calling `count_tokens` on `bedrock-runtime` for CRIS-only Claude models.** Those models require an HTTP POST to `/anthropic/v1/messages/count_tokens` on `bedrock-mantle` using SigV4 or an API key.
 - **Submitting `Converse` batch jobs that include `toolConfig`.** Batch jobs using the `Converse` invocation type reject `toolConfig` with HTTP 400; format tool-calling batch records using `InvokeModel` instead.
 - **Expecting intelligent prompt routing to learn from live feedback.** Prompt routers rely on pre-trained quality prediction for English prompts and do not adjust routing decisions from your application-specific metrics.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know when to use `CountTokens` on `bedrock-runtime` versus `/anthropic/v1/messages/count_tokens` on `bedrock-mantle`, and remember `CountTokens` incurs no inference charge.
 - Master Explicit Prompt Caching mechanics: `tools -> system -> messages` evaluation order, cumulative minimum token thresholds, 4-checkpoint maximum, TTL rules (`5m`, `1h`, `30m`), and why batch inference cannot use prompt caching.
 - Understand how `responseQualityDifference` and fallback models work in intelligent prompt routing, plus its English-only and two-model single-family constraints.
 - Recognize when Model Distillation can reuse existing prompt-response pairs from invocation logs (filtered by `requestMetadata`, matching teacher model) versus synthesizing new teacher outputs up to 15k pairs.
+:::
 
 ## Summary
 

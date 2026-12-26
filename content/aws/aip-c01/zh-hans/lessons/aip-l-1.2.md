@@ -1,14 +1,50 @@
 ---
 id: aip-l-1.2
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-1.2
 lang: zh-hans
-title: "选择基础模型、生命周期规划、评估与提示词路由"
-summary: "借助生命周期状态、评估作业和智能提示词路由比较并选择 Amazon Bedrock 基础模型，以优化质量与成本。"
+title: 选择基础模型、生命周期规划、评估与提示词路由
+summary: 借助生命周期状态、评估作业和智能提示词路由比较并选择 Amazon Bedrock 基础模型，以优化质量与成本。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html
+  title: Model lifecycle
+  checked: 2026-12-06
+  expect:
+  - GetFoundationModel
+  - 15 days of inactivity
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-routing.html
+  title: Understanding intelligent prompt routing in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - response quality difference
+  - CreatePromptRouter
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html
+  title: Evaluate the performance of Amazon Bedrock resources
+  checked: 2026-12-06
+  expect:
+  - judge model
+  - built-in dataset
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html
+  title: Supported foundation models in Amazon Bedrock
+  checked: 2026-12-06
+  expect:
+  - models at a glance
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家软件即服务（SaaS）团队运行着一条文档分诊流水线，目前所有提示词都发送至 `us-east-1` 中的单一旗舰基础模型。上个季度，一个旧版模型进入弃用阶段，而产品团队收到的准备时间很短；与此同时，随着简单分类流量增长，月度推理账单翻了一番。首席架构师需要建立正式的选型流程：跟踪区域与功能可用性，自动化生命周期检查，严格评估候选模型，并在不牺牲回答质量的前提下，将较简单的提示词路由至成本更低的模型。
+:::
 
 ## 核心知识
 
@@ -78,20 +114,28 @@ aws bedrock create-prompt-router \
 
 创建路由器之后，在 Playground 中测试示例分诊提示词，并将提示词路由器本身作为目标提交到 Bedrock 模型评估作业中。推理响应元数据会报告每个提示词由哪个模型处理，因此团队可以根据实测质量和成本调整 `responseQualityDifference`。
 
-## 常见误区
+:::predict 两个候选模型都符合延迟目标，但其中一个在团队评审过的支持案例中评估结果更好。在路由流量之前，团队应做什么？
+确认评估案例能代表工作负载和必要的响应行为，然后在相同条件下比较成本与质量。只有当受支持的模型选项及观察到的质量差异符合应用验收标准时，才配置路由，并记录经过测试的回退方案。
+:::
 
+评估集应能代表应用必须做出的决策，而不能只包含有利于某个候选模型的提示。对于每个案例，保留输入、预期行为、评分标准以及任何安全或格式要求。使用同一组案例比较候选模型。如果模型漏掉必需的回答条件，平均成本更低也不算胜出；如果模型只在小型集合中得分较高，也不能证明它能处理未覆盖的请求。在根据结果选择模型之前，让领域评审人员解决含糊的评分标准。
+
+生命周期规划应与评估同步进行。记录应用所依赖的模型标识符和生命周期状态，并指定负责人审查通知、测试替换路径。Prompt routing 可以根据已配置的路由行为在受支持的模型间发送请求，但团队仍需测量质量差异和成本表现是否适合自身工作负载。明确回退行为。如果路由到的模型无法处理请求，应用应报告受控失败或使用经过评审的替代方案，而不是悄悄改变预期的响应契约。
+
+:::warning 常见误区
 - **假定 Amazon Bedrock 会自动迁移 EOL 模型。** 模型过了 EOL 日期后，会从所有 AWS 区域中移除，在您将工作负载更新为 Active 模型之前，API 调用都会失败。
 - **依赖外部提供商的弃用日历。** 提供商的公告可能与 Amazon Bedrock 模型卡不一致；应跟踪 Bedrock 模型卡和 `modelLifecycle` 字段。
 - **对处于 Legacy 状态的模型尝试新的微调或 Provisioned Throughput。** 模型一旦进入 Legacy，两者均会被阻止，而且不活跃的账户可能在 15 天后失去访问权限。
 - **未经测试就将智能提示词路由用于非英文或高度专业化的流量。** 提示词路由仅针对英文提示词进行了优化，且无法根据您的应用遥测数据动态调整。
 - **在提示词路由器中混用不同系列的模型。** 配置好的提示词路由器要求恰好两个模型来自同一模型系列。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 掌握三种 `modelLifecycle` 状态（`Active`、`Legacy`、`EOL`）、6 个月和 45 天的 Legacy 期限、15 天不活跃规则，以及对于已定制的 Legacy 模型仍被允许的操作。
 - 将评估模式与需求匹配：内置或自定义数据集用于程序化指标，第二个 LLM 作为评判模型用于带评分说明的评估，人工工作人员用于专家判断，标准答案数据集用于 RAG 评估。
 - 理解 `CreatePromptRouter` 的机制：备用模型基线、`responseQualityDifference` 阈值、单区域与跨区域配置文件的支持情况，以及两个模型须属同一系列的规则。
 - 记住，`GetFoundationModel` 和 `ListFoundationModels` 以编程方式公开生命周期状态，而“模型概览”列出了区域、模态和功能支持情况。
+:::
 
 ## 总结
 

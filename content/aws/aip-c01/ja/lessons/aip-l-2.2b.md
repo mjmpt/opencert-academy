@@ -1,14 +1,51 @@
 ---
 id: aip-l-2.2b
 exam: aip-c01
+exam_version: exam guide AIP-C01 (no version number or date shown on the guide pages read)
+objective_ids:
+- aip-2.2
 lang: ja
-title: "バッチ、サーバーレス、非同期の推論パターン"
-summary: "ペイロードサイズ、レイテンシーの許容度、トラフィックパターンに応じて、Amazon Bedrock のバッチ推論、Amazon SageMaker Serverless Inference、SageMaker Asynchronous Inference を選ぶ方法を解説します。"
+title: バッチ、サーバーレス、非同期の推論パターン
+summary: ペイロードサイズ、レイテンシーの許容度、トラフィックパターンに応じて、Amazon Bedrock のバッチ推論、Amazon SageMaker Serverless Inference、SageMaker Asynchronous Inference を選ぶ方法を解説します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html
+  title: Process multiple prompts with batch inference
+  checked: 2026-12-06
+  expect:
+  - generate responses asynchronously
+  - Amazon S3 bucket
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html
+  title: Deploy models with Amazon SageMaker Serverless Inference
+  checked: 2026-12-06
+  expect:
+  - Serverless Inference
+  - Provisioned Concurrency
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html
+  title: Asynchronous inference
+  checked: 2026-12-06
+  expect:
+  - Asynchronous inference
+  - AsyncInferenceConfig object
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-eventbridge.html
+  title: Monitor Amazon Bedrock job state changes using Amazon EventBridge
+  checked: 2026-12-06
+  expect:
+  - GetModelInvocationJob
+  - Batch inference jobs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある法務分析チームは、毎週 3 つの非対話型ワークロードを実行しています。1 つ目は、150 万件の契約条項に対して基盤モデルを使い、夜間にまとめて抽出する処理です。2 つ目は、短いバーストの合間に数時間アイドル状態になるカスタムの PyTorch ドキュメント分類器コンテナです。3 つ目は、450 MB の PDF バンドルを受け取り、1 ジョブあたり最大 25 分かかるマルチモーダルのドキュメントパーサーです。リアルタイムのインスタンスを 24 時間稼働させると、アイドル時間に費用が無駄になります。一方、同期型の API ゲートウェイは 25 分のジョブでタイムアウトします。チームは、Amazon Bedrock のバッチ推論、Amazon SageMaker Serverless Inference、Amazon SageMaker Asynchronous Inference の中から選ばなければなりません。
+:::
 
 ## 押さえておくべきこと
 
@@ -82,19 +119,23 @@ Amazon Bedrock での夜間の契約抽出バッチジョブでは、S3 の入�
 | SageMaker Serverless Inference | 同期リクエスト。RAM は最大 6144 MB | 0 までスケール。Provisioned Concurrency を使わない限り、コールドスタート（`OverheadLatency`）が発生する | CPU のみのマネージドコンテナ（イメージ最大 10 GB） | GPU 非対応、VPC 構成非対応、プライベートレジストリ非対応、リアルタイムからの巻き戻し不可 |
 | SageMaker Asynchronous Inference | S3 ペイロードは最大 1 GB。実行時間は最大 1 時間 | キューに入ったリクエスト。インスタンス数は 0 まで自動スケール可能 | 完全な SageMaker インスタンス（CPU または GPU） | `AsyncInferenceConfig` を設定すると、`InvokeEndpointAsync` でのみ呼び出せる |
 
-## よくある落とし穴
+:::predict 請求処理チームは毎晩大量のアーカイブを投入し、アナリストは翌朝までに結果を必要としています。別の顧客向けチャット機能は、やり取りの最中に応答する必要があります。それぞれのワークロードに合う推論方式はどれですか？
+完了期限を満たせるキュー内のアーカイブにはバッチ推論を使い、チャットには同期型の real-time 経路を使います。対話型リクエストでも、キューに入れた応答を許容し、時間がかかってよい場合は、ペイロードとレイテンシー要件に照らして asynchronous 推論を評価します。方式は、特定のエンドポイントを一律に好むかどうかではなく、ワークロードのスケジュールと応答仕様で決めます。
+:::
 
+:::warning よくある落とし穴
 - **Bedrock のバッチ推論で、`toolConfig` を付けた `Converse` 形式を使うこと。** `Converse` のバッチモードでは、`toolConfig` を含むレコードは 400 エラーで失敗します。バッチジョブでツール定義が必要な場合は、呼び出しタイプを `InvokeModel` に切り替えてください。
 - **SageMaker のリアルタイムエンドポイントをサーバーレスに変換しようとすること。** インスタンスベースのリアルタイムエンドポイントをサーバーレスに更新すると `ValidationError` が発生します。また、サーバーレスからリアルタイムへの変換は一方向です。
 - **Serverless Inference に GPU または VPC で分離されたモデルをデプロイすること。** GPU と VPC 構成はどちらも Serverless Inference で除外されています。代わりにリアルタイムエンドポイントまたは非同期エンドポイントを使ってください。
 - **サーバーレスのコンテナ内で複数のワーカーを起動すること。** リアルタイムのコンテナとは異なり、サーバーレスのコンテナは 1 つのワーカーで 1 つのモデルのコピーを読み込み、6 GB の RAM の上限内に収める必要があります。
 - **バッチの完了を確認するために `GetModelInvocationJob` を継続的にポーリングすること。** 頻繁なポーリングはコンピュートを消費し、API のスロットリングを招くおそれがあります。後続の処理は Amazon EventBridge のイベントによってトリガーしてください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Bedrock のバッチ推論は Amazon S3 を読み書きし、`Converse` のジョブでは `toolConfig` を拒否します（代わりに `InvokeModel` が必要です）。プロビジョニングされたモデル上では実行されず、状態変化について EventBridge と統合されていることを理解する。
 - SageMaker Serverless Inference の制限（RAM 1024 から 6144 MB、一時ストレージ 5 GB、コンテナの最大 10 GB、エンドポイントごとの最大同時実行数 200、リージョン単位のアカウントの同時実行数 500 または 1,000、`OverheadLatency`、Provisioned Concurrency、GPU や VPC などの除外された機能）を理解する。
 - SageMaker Asynchronous Inference の仕様（S3 経由で最大 1 GB のペイロード、最大 1 時間の処理時間、`CreateEndpointConfig` の `AsyncInferenceConfig`、`InvokeEndpointAsync`、SNS の通知、0 までの自動スケーリング）を理解する。
+:::
 
 ## まとめ
 
