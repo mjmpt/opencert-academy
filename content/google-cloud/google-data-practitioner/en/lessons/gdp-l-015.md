@@ -29,9 +29,9 @@ status: draft
 exam_version: Associate Data Practitioner Certification Exam Guide v1.0
 ---
 
-## Scenario
-
+:::brief Scenario
 A subscription company has two churn models. One catches more customers who later cancel, but it also sends many customers to an expensive retention team unnecessarily. The data science lead has a reserved evaluation period and needs to report model quality, select an operating threshold with the business owner, and build a scoring handoff that can be audited.
+:::
 
 ## What you need to know
 
@@ -98,21 +98,36 @@ The sample shows the shape of the handoff; the actual prediction output and inpu
 
 After outcomes mature, the team compares realized cancellations with prior predictions. It checks drift in input distributions and outcome rates, and reviews model performance on a later period. Retraining is considered when evidence shows that the model no longer meets its agreed objective. A new model is evaluated against the current version using a comparable holdout before rollout. Model creation, evaluation, inference, and subsequent monitoring remain traceable as separate steps.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Reporting training metrics as future performance.** Use a suitable held-out set and document its time period.
 - **Using accuracy alone.** Include metrics tied to the costs of missed cases and unnecessary outreach.
 - **Choosing a threshold without the process owner.** Estimate workload and error impact, then record the approved operating point.
 - **Comparing models on different records.** Use the same evaluation population and label definition.
 - **Overwriting prediction history.** Preserve score time and model identity for review.
 - **Scoring with changed features.** Validate schema, types, nulls, and preprocessing against the model contract.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish model evaluation from prediction on new data.
 - Relate precision, recall, and evaluation design to the business decision.
 - Recognize that functions and metrics vary by model type.
 - Preserve model identity and input consistency in an inference workflow.
+:::
+
+
+### Resolve a model result with evidence
+
+A support ticket says that a churn model “became inaccurate” after a weekly refresh. Treat that statement as a symptom, not a diagnosis. First establish which evaluation run, dataset snapshot, split, and metric the team is comparing. A metric can move because the model changed, because the evaluation population changed, or because the calculation changed. If precision fell while recall rose, the model may be labeling more records positive. That can be a threshold or class balance effect rather than a general loss of predictive signal.
+
+Suppose the previous evaluation contains 4,800 records and the new one contains 6,200, with a much larger share of recently acquired customers. One explanation is drift in the input population. A competing explanation is that a revised label query now includes late-arriving cancellations. Compare row counts, label definitions, date windows, null rates, and category distributions before attributing the difference to model quality. Then evaluate the same model against a fixed holdout snapshot and compare it with a simple baseline. If the fixed snapshot is stable but the rolling evaluation changed, investigate the data population or label pipeline. If both degrade, inspect feature availability and model behavior.
+
+Metric selection must follow the operational cost. In a retention queue with limited staff, precision can matter because each false positive consumes analyst time. In a safety review where missed cases carry a higher cost, recall can matter more. Accuracy alone can conceal poor performance on a rare class. Read the confusion matrix alongside the chosen metric, and document the threshold and positive class. A metric without these details is not reproducible evidence.
+
+A useful review record includes the evaluation date, immutable input version, split method, target definition, metric values, threshold, and the decision made. Keep training and evaluation data separated to avoid leakage. Repeatedly adjusting a model against the same holdout turns that holdout into part of the tuning process. Reserve a fresh evaluation set for a final check when the work has involved many iterations. When the evidence does not distinguish data change from model change, pause deployment and reproduce both evaluations with controlled inputs.
+
+:::predict Which evidence should the analyst compare first when the reported score drops after a weekly refresh: model version alone, or the evaluation snapshot, label definition, split, and metric settings? The run used 6,200 new records instead of 4,800, and the positive label query was also edited.
+Compare the immutable input snapshot, label definition, split, and metric configuration before judging the model. The changed record population and edited label query are competing causes, so a model version comparison by itself cannot isolate the cause. Re-run the prior model and current model against the same fixed evaluation snapshot, then compare class counts and the confusion matrix. If performance is stable on the shared snapshot, the refreshed evaluation data or labels explain the score movement. If both models degrade on that snapshot, investigate model or feature changes.
+:::
 
 ## Summary
 

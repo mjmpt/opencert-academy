@@ -29,9 +29,13 @@ status: draft
 exam_version: Associate Data Practitioner Certification Exam Guide v1.0
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional food distributor receives a daily table of orders, promised dates, actual delivery dates, route, warehouse, and carrier. Operations wants a morning list of orders at risk of arriving late, while dispatchers retain authority to reroute them. The analytics lead must decide whether this is a supervised prediction problem, prepare a defensible training workflow, and keep inference inside the existing BigQuery environment.
+:::
+
+:::predict A delivery model reports 93 percent accuracy, but only 2 percent of orders are late and almost none are flagged. What result should the analyst inspect to decide whether the model helps dispatch?
+Inspect late-class recall and the confusion matrix against the dispatch review capacity. Overall accuracy can be high while the model misses nearly every late order.
+:::
 
 ## What you need to know
 
@@ -113,20 +117,49 @@ The team should preserve a clear chain from request to outcome: business questio
 
 When comparing a simple baseline with a more complex model, use the same evaluation records and operational objective. Complexity is not evidence of improved value. If a majority-class baseline already appears accurate, inspect recall for late orders before concluding it is useful. Compare expected workload and missed cases, then test the candidate in a limited advisory mode before relying on its output.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Label leakage:** remove information recorded after the target event and split data to match future use.
 - **Accuracy-only review:** inspect class-level metrics and operational costs, especially when positive outcomes are rare.
 - **Unmatched scoring inputs:** test input names, types, nulls, and preprocessing against the trained model contract.
 - **Unversioned outputs:** retain scoring time and model identity so decisions can be reconstructed.
 - **Automatic action from a score:** define human review and a fallback before the model affects customers.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match classification, regression, clustering, and generative tasks to the business question.
 - Put data preparation, model creation, evaluation, and inference in a sensible sequence.
 - Distinguish a held-out evaluation from predictions on new operational data.
 - Explain why the model’s inputs, label, and evaluation design must reflect the use case.
+:::
+
+```oca-lab
+{
+  "id": "gdp013-delivery-model-review",
+  "type": "branch",
+  "title": "Review a late-delivery model before dispatch use",
+  "start": "metric",
+  "nodes": {
+    "metric": {
+      "prompt": "The model reports 93 percent accuracy, but late orders are 2 percent of the data and almost none are flagged. What should the analyst inspect first?",
+      "choices": [
+        {"label": "Inspect late-class recall and the confusion matrix against dispatch capacity", "verdict": "best", "outcome": "This reveals whether the high aggregate score hides missed late orders.", "explain": "The review workload and cost of misses determine whether the score supports dispatch.", "next": "shift"},
+        {"label": "Approve the model because 93 percent accuracy exceeds the baseline", "verdict": "avoid", "outcome": "A majority-class prediction could reach similar accuracy while finding few late orders.", "explain": "Accuracy alone does not measure detection of the operationally important class."}
+      ]
+    },
+    "shift": {
+      "prompt": "Late predictions then rise sharply at one warehouse. Feature null rates are also higher there. What is the next diagnostic step?",
+      "choices": [
+        {"label": "Retrain immediately on the newest warehouse records", "verdict": "avoid", "outcome": "Retraining could encode a data collection defect as a learned pattern.", "explain": "First establish whether the null shift reflects a real operating change or broken capture."},
+        {"label": "Compare carrier mix, feature completeness, and label arrival by warehouse before retraining", "verdict": "best", "outcome": "The checks separate operational disruption from an input or label pipeline change.", "explain": "Preserve the current model and scoring records while the warehouse-specific evidence is reviewed."}
+      ]
+    }
+  }
+}
+```
+
+## Case evidence and interpretation
+
+For the distributor, keep a dated evaluation slice and compare predictions with outcomes after delivery events have settled. Suppose overall accuracy is 93 percent, yet only 2 percent of orders are late and the model flags almost none of them. A competing explanation for the high score is not strong learning but class imbalance: predicting on-time for nearly every order can look accurate. Inspect recall and precision for late orders, the confusion matrix, and the number of cases dispatch can review per shift. Separately, a sudden jump in late predictions at one warehouse might indicate a real carrier disruption or a changed scan process. Compare feature null rates, carrier mix, and delayed label arrival by warehouse before retraining. The team should preserve model version and scoring time so later outcome reconciliation uses the right prediction.
 
 ## Summary
 

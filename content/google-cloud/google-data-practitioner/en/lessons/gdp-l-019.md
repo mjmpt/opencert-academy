@@ -29,8 +29,9 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A regional food distributor sends a daily stockout report to warehouse managers before the morning dispatch. The query currently runs from an analyst’s laptop, so holidays and leave create gaps. The data lead needs a managed schedule, a stable destination, and a way to see missed or failed runs without giving the job broad project access.
+:::
 
 ## What you need to know
 
@@ -84,22 +85,39 @@ In the console, open BigQuery, run the reviewed query, and choose **File > Sched
 
 For a change, test the query with a bounded date before editing the production schedule. Confirm the table location matches the source location, the identity is the intended service account, and the write behavior will not erase unrelated dates. After saving, observe a run and compare its date, row count, and job status with the operations ledger. If the schedule is late, inspect the run record and upstream completion rather than manually running the same insert without checking for duplicates.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Scheduling at the exact hour for an append.** Choose an off-hour minute or make writes idempotent, because duplicate triggering can produce duplicate rows.
 - **Assuming the schedule uses local time forever.** Verify its UTC interpretation and account for daylight saving changes in the business handoff.
 - **Using an employee identity for a long-lived report.** Prefer a managed service account with only required permissions and a named owner.
 - **Appending a date on every retry.** Use a stable logical date and a repeat-safe write strategy, then reconcile any existing rows.
 - **Treating a green run as proof of fresh data.** Validate upstream completeness and report-specific expectations separately.
 - **Granting BigQuery Admin to avoid permission troubleshooting.** Identify the specific job and dataset access needed by the scheduled identity.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose a scheduled query for a recurring standalone GoogleSQL workload.
 - Distinguish time-based query scheduling from orchestration across services.
 - Explain the purpose of `@run_date` and UTC schedule conversion.
 - Identify the stable execution identity and the permissions it needs.
 - Recognize why idempotency, run history, and failure notification matter.
+:::
+
+
+### Make a scheduled query safe to operate
+
+A scheduled query is a useful fit when one recurring GoogleSQL statement has a clear destination and does not need a broader orchestration graph. The schedule itself does not establish that upstream data is complete, and a successful job does not prove the output is correct. Define the expected source date, destination partition, write behavior, and control total before enabling a recurring run.
+
+A logistics team reports that yesterday’s stockout summary sometimes contains zero rows. The scheduled job history shows success on those days. One explanation is that the source table had not received its final warehouse feed when the query ran. Another is that the query’s date filter used UTC while operations expected the warehouse’s local business date. Compare source arrival timestamps, the query parameter or date expression, and the partition selected by the job. A successful query over an empty input can still be a successful job. If the source arrives late, add a readiness condition or move execution after the documented arrival window. If the date boundary is wrong, correct the time-zone and business-date interpretation.
+
+Destination behavior affects retry safety. Replacing a complete date partition can be repeatable when the source snapshot is stable. Appending rows can duplicate records when a run is retried or triggered more than once. Keep a stable business key and deduplication rule if append behavior is required. Review the scheduled query configuration and execution history before manually rerunning a job. Record the job identifier and destination date so a second operator can see what has already happened.
+
+The execution identity needs permission to create query jobs and access the source and destination. A permission failure should be diagnosed from the actual identity and denied operation, not “fixed” by granting broad project access. Keep alert messages actionable: query name, run time, destination partition, and job link. Avoid sending row contents to email or general chat. Monitor both job status and data freshness, because they answer different questions.
+
+For a change, test a bounded date and compare the result with an operations ledger or known total. Confirm location compatibility and write configuration. Then observe the first scheduled run and verify row count, date range, and representative values. Keep a rollback plan for query text and destination behavior. If a run produces an unexpected result, pause subsequent publication until the source boundary and write effects are understood.
+
+:::predict A scheduled stockout query reports success but writes zero rows on days when the final warehouse feed arrives late. What should the operator verify before changing the SQL?
+Compare the job’s input date and source arrival timestamps with the warehouse’s expected completion window. A successful query can return zero rows because it ran before the source was ready. If the source arrived after the run, add a readiness check or schedule the query after the defined arrival window. If source rows existed at execution time, then inspect date boundaries and filters for a query defect. Preserve the job identifier and destination partition when evaluating a rerun.
+:::
 
 ## Summary
 

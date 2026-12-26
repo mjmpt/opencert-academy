@@ -29,9 +29,13 @@ status: draft
 exam_version: Associate Data Practitioner Certification Exam Guide v1.0
 ---
 
-## Scenario
-
+:::brief Scenario
 A support team receives long, free-form tickets with product names, customer details, and occasional credentials pasted into the text. Analysts want a short category and a summary to prepare a weekly review. They are considering a pretrained language model. The data owner asks how to constrain the task, keep access narrow, and prevent generated text from becoming an unreviewed decision.
+:::
+
+:::predict A generated ticket summary says access was resolved, but the sanitized text only says access was requested. What is the correct review finding and next control?
+Mark the resolution as unsupported, retain the summary as a draft, and require source-grounded summaries with human review for uncertain status.
+:::
 
 ## What you need to know
 
@@ -94,20 +98,24 @@ Reviewers compare the generated output to the source ticket and mark whether the
 
 The operational runbook describes how to rerun a failed batch safely, how to identify already processed ticket IDs, and who can disable generation. It also explains that a generated summary is an aid for a human review, not the canonical record. Keeping the original source, model reference, prompt version, and reviewer outcome makes later disputes and quality investigations possible.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Using generation for every text task.** Compare a fixed classifier or SQL rule when the outcome vocabulary is stable.
 - **Treating a prompt as a security boundary.** Restrict data access, remove unnecessary fields, and validate outputs independently.
 - **Assuming fluent output is factual.** Compare samples with source tickets and keep human review for consequential use.
 - **Sending unrestricted text.** Sanitize or redact before inference and keep the exposed view minimal.
 - **Ignoring reruns and cost.** Bound pilot volume, make writes traceable, and monitor job behavior.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify when pretrained generative models fit an unstructured text task.
 - Distinguish generated suggestions from validated or authoritative records.
 - Include privacy, access, review, and output validation in a model workflow.
 - Verify BigQuery ML function and model compatibility in current documentation.
+:::
+
+## Case evidence and interpretation
+
+For ticket triage, a weekly sample should include routine requests, long narratives, blank text, multiple languages, and messages that contain instruction-like phrases. A fluent summary can still omit the customer’s actual blocker. For example, the generated text may say “access issue resolved” when the ticket only states that access was requested. Two explanations are plausible: the source itself contains an ambiguous status, or the generation added an unsupported conclusion. Compare the output with the sanitized source and the authoritative status field, then mark the unsupported phrase as an error. Do not solve that error by prompting the model to sound more cautious while leaving the output contract vague. Require a summary of reported facts, store category separately, and route uncertain status to a reviewer. Measure error rates by language and ticket type because aggregate quality can hide a weak segment.
 
 ## Summary
 

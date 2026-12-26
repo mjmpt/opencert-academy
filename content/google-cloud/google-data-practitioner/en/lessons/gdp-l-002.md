@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A public health analytics team receives partner extracts, a Cloud Storage drop, and event messages. One feed is a scheduled connector load, one needs multi-step transformations, and one must remain queryable before it is copied. Choose fit-for-purpose tools.
+:::
 
 ## What you need to know
 
@@ -88,21 +88,86 @@ A practical selection record can be short: source and owner, arrival mode, desti
 
 Before production, test representative normal, malformed, duplicate, late, and empty inputs. Verify counts at boundaries and confirm that a retry does not create unintended duplicate business records. Exercise a backfill in a controlled dataset. Validate permissions using the service identity that performs the job, not only a human administrator account. Finally, make monitoring actionable: route failures to an owner, include the affected interval, and document the recovery path.
 
-## Common pitfalls
+## Diagnose transfer delay before redesigning the pipeline
 
+A clinic group opens a ticket because yesterday’s appointment file reached the analytics project at 10:40 instead of the expected 07:00. The file is produced by a scheduling vendor and copied into Cloud Storage before a downstream Dataflow job validates fields and writes accepted records. The incident record includes object creation time, object size, the transfer job status, Dataflow start time, and the final accepted and rejected counts. These timestamps let the operator distinguish delivery delay from processing delay.
+
+Two explanations compete initially. The transfer connector may have slowed, or the downstream job may have failed and caused the team to mistake late processing for late arrival. The object creation timestamp is 06:52, while Dataflow did not start until 10:15. Transfer completed on time. The scheduler log shows a maintenance pause on the processing trigger. Replacing the transfer mechanism would add change risk without addressing the failure. The immediate fix is to restore the trigger and add an alert for an object that exists without a corresponding processing run.
+
+A third explanation is that a file arrived but was incomplete. Compare its size and row count with the vendor manifest, then inspect a non-sensitive sample and schema version. If the manifest says 42,000 rows and the object has 42,000 records, delivery completeness is supported. A matching count cannot prove every field is correct, so the Dataflow validation summary still matters. Preserve rejected rows in a controlled quarantine path with a reason code, not in an analyst’s personal download folder.
+
+Choose a transfer method by source, cadence, and operational boundary. A managed connector can reduce custom integration work when it supports the source and required schedule. A processing service is useful when records need transformations, validation, or routing. These roles can appear in the same architecture. Treating them as interchangeable leads to poor diagnosis: a transfer system moves data, while a pipeline may transform it after arrival. Verify the supported connector, authentication model, throughput limits, and retry behavior in current product documentation before promising a delivery window.
+
+The incident runbook should define what “arrived” means. It may mean object creation, manifest receipt, or successful validation. Those milestones have different owners and alerts. For a file pipeline, record expected arrival window, source system identifier, object naming rule, checksum or manifest signal when available, processing run identifier, and output counts. A missing object calls for a source or transfer investigation. A present object with no run calls for scheduler investigation. A completed run with more rejected rows than usual calls for data contract review.
+
+Do not infer a service outage from one late file. Compare the same source’s recent arrival history, other sources using the same transfer path, and the downstream job history. If all sources are delayed, a shared dependency is more likely. If only one vendor feed is late and downstream jobs start normally, the source boundary deserves attention. Correlate with a bounded time range and preserve timestamps with their time zones. This evidence-based split reduces unnecessary changes and gives the vendor or platform owner a concrete issue to investigate.
+
+:::predict The object arrived at 06:52, within its delivery window, but its Dataflow run began at 10:15 after the scheduler paused. Which component should the operator repair first?
+Repair and monitor the processing trigger. Transfer completed on time, so changing the connector would not address the observed gap. Add an alert for an arrived object that has no processing run, then verify the next scheduled execution and its output counts.
+:::
+
+```oca-lab
+{
+  "id": "gdp-l-002-transfer-delay-branch",
+  "title": "Locate the delayed appointment feed",
+  "prompt": "Use the arrival and processing evidence to choose the next administrative action.",
+  "start": "timestamps",
+  "nodes": {
+    "timestamps": {
+      "prompt": "The appointment object arrived at 06:52 within its window. Dataflow started at 10:15 after the processing trigger paused. What should the operator address?",
+      "choices": [
+        {
+          "label": "Restore the processing trigger and alert when an arrived object has no corresponding run.",
+          "next": "reconcile",
+          "verdict": "best",
+          "outcome": "The measured gap is addressed at its actual boundary.",
+          "explain": "The object arrived on time, while the scheduler delayed processing. Trigger health and an arrival-without-run alert directly cover the observed failure."
+        },
+        {
+          "label": "Replace the transfer connector before checking the processing schedule.",
+          "verdict": "avoid",
+          "outcome": "A healthy transfer path would be changed without evidence.",
+          "explain": "The object timestamp demonstrates successful timely delivery. Changing the connector adds risk and cannot start a job that the paused trigger did not launch."
+        }
+      ]
+    },
+    "reconcile": {
+      "prompt": "The next run completes, but accepted rows are 600 below the vendor manifest. What evidence should determine whether delivery or processing lost records?",
+      "choices": [
+        {
+          "label": "Compare object rows with the manifest, then review Dataflow reject counts and reason codes.",
+          "verdict": "best",
+          "outcome": "The source boundary and transformation boundary are tested separately.",
+          "explain": "Matching object and manifest counts point downstream. Reject totals and reasons can identify records excluded by validation without exposing them in an uncontrolled location."
+        },
+        {
+          "label": "Increase worker capacity because a lower output count proves the pipeline is underpowered.",
+          "verdict": "avoid",
+          "outcome": "Capacity is assumed to explain a data quality difference.",
+          "explain": "Worker capacity affects processing resources, but a completed job with fewer accepted rows calls for reconciliation of input, rejects, and output before a capacity change."
+        }
+      ]
+    }
+  },
+  "type": "branch"
+}
+```
+
+:::warning Common pitfalls
 - **Using a transfer service for unsupported custom processing.** Confirm the connector scope and put custom transformation in an appropriate processing layer.
 - **Building a Dataflow job for a straightforward scheduled connector.** Prefer the smaller operational surface when a managed transfer meets the requirement.
 - **Calling an external table a loaded copy.** Its data remains at the external source.
 - **Ignoring destination location.** The transfer configuration and destination dataset location are related; plan them together.
 - **Assuming a successful schedule means fresh data.** Monitor actual runs and reconcile expected source intervals.
 - **Overlooking retry duplication.** Define stable identifiers and reconciliation checks at the business level.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Map supported scheduled inbound movement to BigQuery Data Transfer Service.
 - Recognize Dataflow as a batch and streaming processing service with staged transformations.
 - Choose BigQuery ELT when loaded data can be transformed effectively with SQL.
 - Distinguish querying external data from persisting a copy in BigQuery.
+:::
 
 ## Summary
 

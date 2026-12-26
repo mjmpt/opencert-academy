@@ -1,16 +1,48 @@
 ---
-exam: google-data-practitioner
-lang: ja
 id: gdp-l-024
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-4.2
+lang: ja
 title: ライフサイクル移行とアーカイブ保持を自動化する
 summary: 文書化された条件を満たしたときにオブジェクトを移行または削除するには、ライフサイクルルールを使用します。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/storage/docs/lifecycle
+  title: Object Lifecycle Management
+  checked: '2026-12-13'
+  expect:
+  - configuration contains a set of rules which apply to current and future objects
+- url: https://docs.cloud.google.com/storage/docs/managing-lifecycles
+  title: Manage object lifecycles
+  checked: '2026-12-13'
+  expect:
+  - Applying a configuration file replaces any existing lifecycle rules
+- url: https://docs.cloud.google.com/storage/docs/storage-classes
+  title: Storage classes
+  checked: '2026-12-13'
+  expect:
+  - Storage class set for an object affects the object's availability and pricing model
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域ニュースサービスは、未加工の取り込みファイルを400日間保管し、アナリスト向けにクリーンアップ済みの抽出データを公開し、署名済みレコードの一部を7年間保持する必要があります。ストレージの見直しで、年齢に基づく大まかなルールを1つ設定すると、監査担当者が引き続き照会するレコードも含め、すべてのオブジェクトが移行されることがわかりました。管理者には、対象を絞ったルールと安全なデプロイプロセスが必要です。
+:::
 
 ## 知っておくべきこと
+
+:::predict バケットポリシーのデプロイでは新しい移行ルールを1つ追加する案が出ていますが、レビュー済みの稼働中設定には削除ルールが2つと保持関連ルールが1つあります。変更の準備が整うまで apply を止めるには、どの確認が必要ですか？
+変更案だけでなく、現在の完全なバケット設定を取得してレビューし、既存の削除ルールと保持関連ルールが新しい設定でも維持されることを確認します。意図しないルール削除や保持要件の弱体化がないと確認できるまで apply を止めます。
+:::
 
 ### ライフサイクルルールはバケットポリシー
 オブジェクト ライフサイクル管理は、設定された条件を満たすオブジェクトに対してアクションを実行します。1つのルールには、1つのアクションと1つ以上の条件が含まれます。オブジェクトは、そのルール内のすべての条件に一致する必要があります。複数のルールで別々のコホートを定義でき、ルールが重複する場合の優先順位もGoogleが文書化しています。DeleteはSetStorageClassアクションより優先されます。そのため、ルールのレビューが重要です。条件が重複すると、オペレーターの予想とは異なる結果になる可能性があります。
@@ -60,22 +92,22 @@ summary: 文書化された条件を満たしたときにオブジェクトを�
 
 ライフサイクルポリシーは、定常的な運用を予測しやすくする必要があります。価値の高いレコードに対する唯一の保護策にしてはいけません。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - 業務上の起点が請求書の締め日や公開日なのに経過日数を使うと、レコードが早く失効する可能性があります。必要な日付を反映するメタデータを設定し、検証してください。
 - 複数の条件を選択肢として扱うのは誤りです。1つのルール内のすべての条件が一致する必要があります。
 - ライフサイクル ファイルをパッチのように追加すると、以前のルールが削除される可能性があります。完全な設定を取得してマージしてください。
 - Deleteルールとクラス移行が重複すると、削除が優先されることがあります。代表的なオブジェクトをすべてのルールに照らしてシミュレーションしてください。
 - 変更が即座に反映されると期待すると、伝播と非同期処理を見落とします。変更を早めに計画し、結果を監視してください。
 - レコードを7年間Archiveに保存するだけでは、7年間の保持は強制されません。早期削除を実際に防ぐレコード管理制御を使用してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - オブジェクトを管理するアクションとすべての条件を特定する。
 - オブジェクトの経過日数と業務で定義されたカスタム時間を区別する。
 - 削除の優先順位を含め、ルールが重複した場合の結果を予測する。
 - ライフサイクル設定ファイルは既存ルールを置き換え、変更は即時に反映されないことを理解する。
 - コスト最適化を保持、リーガルホールド、バックアップの要件と区別する。
+:::
 
 ## まとめ
 

@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail analytics team receives daily exports from 240 stores. The files arrive in Cloud Storage, and the analyst who owns the dashboard reports that some dates load while others fail. The current feed mixes comma separated text, nested JSON, and a spreadsheet export renamed with a `.csv` suffix. The data lead must identify a stable representation and decide whether the files should be loaded into BigQuery or queried in place.
+:::
 
 ## What you need to know
 
@@ -86,20 +86,87 @@ When a producer cannot change a problematic export immediately, an external tabl
 | External table | Exploration or querying data without an initial copy | Are source access and location requirements satisfied? |
 | Managed BigQuery table | Repeated analysis and controlled downstream processing | Is append, overwrite, or partition behavior deliberate? |
 
-## Common pitfalls
+## Choose a format from the consumer contract
 
+A reporting team receives a daily export from a billing system and asks for a table that supports monthly totals and invoice-level review. The file is named `billing_2026_11.csv`, but the extension alone does not establish its encoding, delimiter, header behavior, quoting rules, or schema. The service ticket includes two files, a vendor manifest, and an example row with a customer identifier that begins with zero. The first task is to verify the file contract before choosing a storage or query pattern.
+
+The analyst tests a controlled copy and finds that the header is present, amounts use a decimal point, timestamps include an offset, and the identifier is a string. A spreadsheet preview displays the identifier without the leading zero. That is evidence about the preview tool, not proof that the original file lost data. Inspect the raw text and the loaded schema. If the source itself contains the zero but the table stores a numeric type, the load configuration or schema inference needs correction. Preserve the identifier as text and compare a few approved records end to end.
+
+A competing concern is whether the file should be queried in place or loaded into BigQuery. The daily report needs repeated joins with customer and product tables, stable performance, and a retained history. A managed table is a stronger candidate because the data must be integrated and analyzed repeatedly. If an analyst only needs a quick read of a large external object and avoids creating a managed copy, an external table may fit, subject to supported format and location requirements. The choice follows the consumer contract and operational needs, not the convenience of the first console option.
+
+Consider format properties in context. CSV is readable and broadly supported but depends on careful handling of delimiters, escaping, headers, and types. Newline-delimited JSON can represent nested records but may require more complex query paths and consistent field structure. Columnar formats such as Parquet can support efficient analytical reads when the producer emits a compatible schema. A filename suffix is not sufficient validation. Confirm the actual encoding and supported load options in the product documentation, then test representative files.
+
+The billing owner confirms that the monthly report must reproduce the value used by finance. The analyst compares source totals, loaded row count, distinct invoice IDs, null amounts, and sums by currency. They do not add amounts across currencies without a documented conversion rule. A sample with a correction invoice is checked because negative amounts may be legitimate credits. Treating every negative amount as invalid would erase valid business activity.
+
+A safe load design keeps the raw object under the approved retention policy and writes parsed data into a destination dataset at a compatible location. The load job records the source object, schema version, run time, and reconciliation outcome. If a file fails validation, preserve the object and route the issue to the owner rather than replacing it with a partial table. For repeated loads, define idempotency so a retry does not duplicate a month’s invoices. The method may use a batch identifier or a controlled staging table; select it after checking the actual source guarantees.
+
+A useful review compares three outcomes: raw object preserved, parsed table validated, and report metric reconciled. A successful load status only proves that the job completed according to its configuration. It does not show that the schema captured leading zeroes, that all expected rows arrived, or that totals align with the finance definition. Keep the evidence in the change record and have the report owner accept the result before replacing the existing source.
+
+:::predict The raw CSV contains customer ID `02139`, but a preview tool and the loaded table show `2139`. What should the analyst check before declaring the source defective?
+Inspect the raw object and compare its schema with the load configuration. If the source retains `02139`, correct the identifier type and reload a controlled sample as a string. A preview display alone does not prove that the source value was changed.
+:::
+
+```oca-lab
+{
+  "id": "gdp-l-004-billing-file-branch",
+  "title": "Protect invoice meaning during a load",
+  "prompt": "Use the raw file and consumer requirements to select a safe load decision.",
+  "start": "filecheck",
+  "nodes": {
+    "filecheck": {
+      "prompt": "A raw billing CSV contains customer ID `02139`, while the inferred table schema stores it as integer `2139`. What is the next check?",
+      "choices": [
+        {
+          "label": "Inspect the raw object and load schema, then test a controlled sample with the identifier typed as a string.",
+          "verdict": "best",
+          "outcome": "Identifier semantics are preserved and the source is checked directly.",
+          "explain": "The raw value and inferred type must be compared. A string test determines whether schema inference removed the leading zero without changing production data.",
+          "next": "reconcile"
+        },
+        {
+          "label": "Edit the source CSV to remove leading zeroes so it matches the current table.",
+          "verdict": "avoid",
+          "outcome": "A potentially meaningful identifier is changed to fit an unverified schema.",
+          "explain": "Identifiers are not quantities. Altering the source can break matching and destroys evidence about whether parsing or inference caused the discrepancy."
+        }
+      ]
+    },
+    "reconcile": {
+      "prompt": "The report needs repeat joins and retained monthly history. A test load preserves IDs and matches the manifest count. Which design should move forward for review?",
+      "choices": [
+        {
+          "label": "Review a managed table design with an idempotent monthly load and documented reconciliation.",
+          "verdict": "best",
+          "outcome": "The proposed storage pattern matches repeated analytical use.",
+          "explain": "Repeated joins and retained history support evaluating a managed table. The owner still reviews the load contract, duplicate protection, and totals before adoption."
+        },
+        {
+          "label": "Use an external table because it avoids a load, without testing repeated-query behavior or location compatibility.",
+          "verdict": "avoid",
+          "outcome": "A convenience choice ignores the stated consumer contract.",
+          "explain": "External access can fit occasional reads, but it does not resolve repeated integration needs by itself. Format, location, performance, and retention requirements still need validation."
+        }
+      ]
+    }
+  },
+  "type": "branch"
+}
+```
+
+:::warning Common pitfalls
 - **Trusting the suffix.** Inspect representative content and producer metadata before choosing a source format.
 - **Treating CSV as nested data.** CSV loading does not support nested or repeated data; select a compatible format or define a deliberate transformation.
 - **Assuming schema inference is a contract.** Validate inferred fields and types against expected records before scheduling ingestion.
 - **Appending a full snapshot every day.** Decide whether the feed is a snapshot or a delta and prevent duplicate business records.
 - **Using an external table as a copy.** It references data in place, so source changes and access remain relevant.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the suitable format for flat, nested, and typed structured records.
 - Distinguish loading data into BigQuery from querying it through an external table.
 - Recognize that file extension alone does not establish content or schema.
 - Connect the ingestion method to repeat-query needs, source stability, and validation requirements.
+:::
 
 ## Summary
 

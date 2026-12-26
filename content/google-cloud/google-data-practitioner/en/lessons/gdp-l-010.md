@@ -29,8 +29,13 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A regional food distributor asks its analytics team for a Monday dashboard showing late deliveries by depot, carrier, and week. The report must be reusable by dispatch managers, but warehouse costs and customer contact details must remain outside their view. The analyst can build a chart in an Explore, yet the request is not complete until the dashboard is saved in an appropriate folder, tested with the intended audience, and shared through the organization’s access controls.
+:::
+
+:::predict A delinquency rate rises after a customer-history join, while source account counts were stable. The joined table has 1.8 rows per account on average. What evidence should be checked before interpreting the rate?
+Check account-key uniqueness and effective-date selection in the history table, then recompute the rate at one row per account. The join expansion is a credible denominator error and must be resolved first.
+:::
 
 ## What you need to know
 
@@ -77,22 +82,26 @@ For example, a depot filter should change both the weekly trend and the carrier 
 | User-defined dashboard | Analysts need to assemble content in the UI | Folder access and UI permissions control editing |
 | LookML dashboard | Developers need code-reviewed dashboard definitions | Changes follow the project’s LookML workflow |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Saving to a convenient but over-broad folder.** Use the approved audience folder and ask its owner to grant the required access.
 - **Assuming the link grants access.** Test the dashboard as a representative viewer and verify folder, model, and data permissions.
 - **Treating a filter as universal.** Check that every tile uses a compatible Explore and responds to the filter.
 - **Confusing query and Look-linked tiles.** Decide whether later changes to the original Look should propagate.
 - **Using a privileged account for validation.** Test with the least-privileged intended role so missing access is visible.
 - **Packing unrelated questions into one dashboard.** Split audiences or workflows when the tile count makes the page slow or confusing.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the UI path from an Explore query to a saved dashboard tile.
 - Recognize that dashboard creation depends on folder access, Looker permissions, and model access.
 - Distinguish query tiles from Look-linked tiles by how later edits behave.
 - Evaluate whether dashboard filters reach all relevant tiles.
 - Separate content sharing from authorization to access the underlying data.
+:::
+
+## Case evidence and interpretation
+
+For the lending team, evidence should be attached to a defined snapshot rather than a mutable query result. Record the source date range, row count, null rate for the requested field, distinct key count, and the rule used to assign each record to a cohort. Suppose an apparent increase in delinquency appears only after a join to a customer table. One explanation is a genuine change in repayment behavior. Another is row multiplication because customer history contains multiple rows per account. Compare counts before and after the join and test uniqueness at the intended grain. If account rows double only for customers with multiple profile versions, repair the join or select the correct effective record before calculating the rate. A rate with a plausible value can still be wrong when the denominator silently changes.
 
 ## Summary
 

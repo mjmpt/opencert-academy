@@ -34,11 +34,15 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional news service keeps raw ingest files for 400 days, publishes cleaned extracts for analysts, and must preserve a subset of signed records for seven years. A storage review finds that one broad age-based rule would move every object, including records still queried by auditors. The administrator needs scoped rules and a safe deployment process.
+:::
 
 ## What you need to know
+
+:::predict A bucket policy deployment proposes one new transition rule, but the reviewed live configuration also has two delete rules and a retention-related rule; which check should block an apply until the change is ready?
+Retrieve and compare the complete current lifecycle configuration, then merge and review every intended rule before applying it. A lifecycle configuration update replaces the existing rule set, so submitting only the new transition can remove other controls.
+:::
 
 ### Lifecycle rules are bucket policies
 Object Lifecycle Management runs actions on objects that satisfy configured conditions. A rule contains one action and one or more conditions. An object must match every condition in that rule. Multiple rules can describe alternate cohorts, and when rules overlap, Google documents precedence behavior. Delete takes precedence over a SetStorageClass action. This makes rule review important: overlapping criteria can cause a different result than an operator expects.
@@ -88,22 +92,22 @@ A rule change that postpones deletion needs special care because the prior confi
 
 The lifecycle policy should make routine operations predictable. It should not be the only safeguard for high-value records.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Using age when the business clock starts at invoice close or publication can expire records too early. Set and validate the metadata that reflects the required date.
 - Assuming multiple conditions are alternatives is incorrect. All conditions within one rule must match.
 - Adding a lifecycle file as if it were a patch can delete previous rules. Retrieve and merge the complete configuration.
 - Overlapping a Delete rule with a class transition can result in deletion taking precedence. Simulate representative objects against every rule.
 - Expecting changes to take effect instantly ignores propagation and asynchronous processing. Schedule changes early and monitor their results.
 - Storing a seven-year record in Archive alone does not enforce seven-year retention. Use the records control that actually prevents premature deletion.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the action and all conditions that govern an object.
 - Distinguish object age from business-defined custom time.
 - Predict outcomes when rules overlap, including delete precedence.
 - Know that a lifecycle configuration file replaces existing rules and changes are not immediate.
 - Separate cost optimization from retention, legal hold, and backup requirements.
+:::
 
 ## Summary
 

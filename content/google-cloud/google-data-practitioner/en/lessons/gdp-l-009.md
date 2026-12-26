@@ -31,9 +31,13 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A municipal water utility receives a request from its conservation team for a report on household use during a summer restriction. The team wants to compare daily consumption across neighborhoods and identify whether high-use days cluster around heat waves. A spreadsheet screenshot shows a dramatic spike, but its axis starts above zero and the underlying query includes estimates mixed with meter readings. The analyst must provide an accurate visual, distinguish observed from estimated values, and explain how colleagues can explore the result.
+:::
+
+:::predict A clinic dashboard shows fewer completed visits after a schema refresh. Scheduled appointments are stable, but the completion field moved from a status code to a timestamp. Which check resolves the ambiguity before reporting a demand decline?
+Reconcile the old status codes with the new completion timestamp on the same appointment IDs and dates. Until that mapping is validated, the drop may be a recording change rather than lower attendance.
+:::
 
 ## What you need to know
 
@@ -106,22 +110,51 @@ Next, the analyst validates the visible spike. The SQL result shows that the spi
 
 For interactive exploration, the analyst uses a notebook visualization to test the chart form and check categories. The final recurring report uses an approved shared reporting connection and a documented query. The analyst tests the report as a reader, verifies filters and dates, checks that the underlying data is not exposed more broadly than intended, and records the refresh owner. The handoff includes a short note describing the measure, the estimate handling, the outage, and the limits of interpretation.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Choosing a chart before defining the decision.** Match the visual form to the comparison or trend.
 - **Mixing estimates with validated readings invisibly.** Separate the series or disclose the estimated share.
 - **Plotting raw events.** Aggregate to the chart grain and inspect duplicates first.
 - **Using inconsistent denominators.** State whether values are totals, per household, or per service day.
 - **Hiding missing periods.** Determine whether a gap means zero, outage, or unavailable data.
 - **Overstating a pattern.** Report association and uncertainty without claiming unsupported causation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select a chart based on the analytical question and data shape.
 - Prepare query results at the intended aggregation grain.
 - Use notebook visualizations for exploration and a shared reporting tool for audience delivery.
 - Inspect units, scales, missing values, estimated data, and sharing permissions.
 - Communicate what a chart establishes and what remains uncertain.
+:::
+
+```oca-lab
+{
+  "id": "gdp009-clinic-reconciliation",
+  "type": "branch",
+  "title": "Resolve a clinic completion-count change",
+  "start": "grain",
+  "nodes": {
+    "grain": {
+      "prompt": "The completed-visit count falls after a schema refresh. Scheduled volume is stable and completion is now represented by a timestamp. What is the next check?",
+      "choices": [
+        {"label": "Reconcile status codes and timestamps for the same appointment IDs and dates", "verdict": "best", "outcome": "The comparison preserves appointment grain and tests whether the field migration changed the count.", "explain": "Map old completion states to the new timestamp rule with the operations owner, then compare matched records.", "next": "result"},
+        {"label": "Report lower attendance because the dashboard count is lower", "verdict": "avoid", "outcome": "The dashboard may reflect a changed recording rule rather than attendance.", "explain": "A count shift after a schema change is insufficient evidence of a behavioral shift."}
+      ]
+    },
+    "result": {
+      "prompt": "Matched records show the old status and new timestamp agree for 98 percent of appointments. The remaining 2 percent lack timestamps. How should the weekly finding be stated?",
+      "choices": [
+        {"label": "Treat the entire decline as real because agreement is high", "verdict": "avoid", "outcome": "The unmatched records may be concentrated in the affected period or clinics.", "explain": "Quantify the missing subset by date and clinic before attributing the residual change."},
+        {"label": "Report validated counts and disclose the unmatched 2 percent as unresolved", "verdict": "best", "outcome": "The finding separates reconciled evidence from the remaining measurement gap.", "explain": "Keep the source mapping and coverage note with the report so reviewers can assess the residual."}
+      ]
+    }
+  }
+}
+```
+
+## Case evidence and interpretation
+
+A shared BigQuery extract can make a notebook comparison reproducible, but a neat chart is not evidence that the underlying population is stable. For the clinic appointment case, retain the extraction timestamp, source table partition, query text, selected clinic set, and row counts before and after each join. If the weekly completed-visit total falls, two explanations may fit: fewer patients attended, or the clinic changed how it records completion. Resolve them by checking the event definition, comparing appointment status transitions, and sampling records with the operations owner. A stable appointment volume with fewer completed flags points toward a recording change. A fall in both scheduled and completed visits, with normal status capture, supports a real volume decline. Keep both findings visible in the notebook narrative.
 
 ## Summary
 

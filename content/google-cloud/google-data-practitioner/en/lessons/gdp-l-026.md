@@ -34,11 +34,15 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A public transit analytics team serves dashboards from a regional data pipeline. A continuity review requires the object data to remain available after a regional outage, while a second dataset must stay in a specific jurisdiction. The team has confused multiple regions with a backup copy and needs to choose location and replication behavior that fits each requirement.
+:::
 
 ## What you need to know
+
+:::predict A transit dashboard must remain available after a regional outage, but a separate dataset is contractually restricted to one jurisdiction; why is a single multi-region bucket not enough evidence for both requirements?
+The dashboard's availability requirement and the restricted dataset's location requirement are distinct constraints. Select and verify a suitable location for each dataset, then assess application dependencies and the applicable residency boundary rather than treating broad geographic replication as proof of jurisdictional compliance.
+:::
 
 ### Location controls redundancy and placement
 Cloud Storage bucket location determines where object data is stored and how the service replicates it. A region places data in one selected region and provides redundancy across availability zones within that region. A dual-region stores data redundantly across two selected regions. A multi-region stores data across a broader geographic area within its boundary. These choices affect availability, data residency, latency, and pricing. Choose the location when creating the bucket and verify it against the organization's data-location policy.
@@ -86,22 +90,22 @@ During a disaster exercise, the team checks that the destination data is readabl
 
 The word “replica” does not guarantee backup semantics. Confirm behavior for deletes, versions, access, and retention.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Assuming a regional bucket survives a full regional outage overstates its redundancy. Use a location with cross-region redundancy when the requirement demands it.
 - Treating a dual-region as synchronous write replication ignores asynchronous behavior. Include the replication window in RPO decisions.
 - Assuming a second bucket automatically contains old data misses the initial transfer requirement. Seed existing objects and validate the inventory.
 - Expecting destination deletion to mirror source deletion is incorrect for cross-bucket replication. Test deletion behavior and plan destination cleanup deliberately.
 - Believing bucket location alone enforces every residency control skips organizational and service-specific constraints. Confirm the exact approved boundary.
 - Counting replicated corrupted data as backup confuses availability with recovery. Preserve independent points and test restoration.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select regional, dual-region, or multi-region placement from availability, location, and cost requirements.
 - Distinguish zone redundancy from regional redundancy.
 - Recognize asynchronous cross-region replication and evaluate RPO needs.
 - Identify cross-bucket replication gaps for existing objects, deletes, versions, and lifecycle policies.
 - Treat replication and backup as complementary controls tied to different failure modes.
+:::
 
 ## Summary
 

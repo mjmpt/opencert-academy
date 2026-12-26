@@ -31,11 +31,15 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health network is moving daily appointment extracts into Cloud Storage. The security team requires encryption at rest today and asks whether it must operate encryption keys itself. The data platform lead must meet the control while keeping recovery and access operations supportable.
+:::
 
 ## What you need to know
+
+:::predict The security ticket requires encryption at rest but assigns no key custodian; the service's default encryption is enabled, while a proposed customer-managed key has no tested restore or workload permission. Which design should the reviewer accept now?
+Accept the default encryption as meeting the stated at-rest requirement while the team clarifies whether customer key lifecycle control is required. Do not approve the untested customer-managed key configuration until its supported location, workload permission, and restore path are validated.
+:::
 
 ### Start with the protection boundary
 Encryption makes stored or transmitted data unreadable without the required cryptographic key material. Google Cloud encrypts customer content stored at rest by default. This baseline does not require an application change or a key administrator to rotate Google-managed keys. For Cloud Storage, server-side encryption occurs before data is written to disk, and authorized reads are decrypted automatically. That protects physical storage media and supports a sound baseline, but it does not decide which analysts may read a bucket or a BigQuery column. IAM and data access controls still matter.
@@ -71,23 +75,48 @@ The change ticket should name a recovery owner and an escalation path if key acc
 | CMEK with Cloud KMS | Customer permissions, rotation, and lifecycle for supported resources | Separation of duties or explicit key-control requirement |
 | Application-layer envelope encryption | Application encrypts data with a DEK wrapped by a KEK | Data path without suitable integrated CMEK, when application complexity is acceptable |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Equating encryption with authorization.** Keep IAM and data permissions narrow even when storage encryption is enabled.
 - **Assuming CMEK encrypts every product.** Confirm the specific service and resource support CMEK.
 - **Treating rotation as re-encryption.** Preserve key versions needed to decrypt retained data.
 - **Granting broad key permissions.** Scope key-use access to the workload that needs it.
 - **Ignoring key loss or disablement.** Include key availability in restore and incident procedures.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish default at-rest encryption from customer-controlled key management.
 - Explain the roles of a DEK and KEK in envelope encryption.
 - Match key custody requirements to a supported key option and operational owner.
 - Distinguish encryption in transit from controls on stored data access.
 - Select column-level or row-level controls according to the data boundary.
+:::
 
 ## Summary
+
+```oca-lab
+{
+  "id": "gdp027-key-control-branch",
+  "type": "branch",
+  "title": "Review a key management change",
+  "start": "requirement",
+  "nodes": {
+    "requirement": {
+      "prompt": "A service already encrypts stored data. A new ticket says only that encryption at rest is required and proposes CMEK without naming a key administrator. What should the reviewer do first?",
+      "choices": [
+        {"label": "Confirm whether customer control of key lifecycle is a requirement and identify an operating owner", "verdict": "best", "outcome": "The team can choose a supported model with a clear responsibility boundary.", "explain": "Default at-rest encryption may satisfy the current statement. CMEK adds permissions and lifecycle duties, so clarify the control requirement and ownership before designing the change.", "next": "restore"},
+        {"label": "Approve CMEK because customer-managed keys are always required for encryption at rest", "verdict": "avoid", "outcome": "The proposal adds key operations without evidence that the requirement calls for them.", "explain": "The service already encrypts at rest. Customer management is an additional control model, not a prerequisite implied by the ticket as written."}
+      ]
+    },
+    "restore": {
+      "prompt": "The owner confirms CMEK is required for separation of duties. The workload identity lacks key-use permission and the restore path has not been tested. What is the release decision?",
+      "choices": [
+        {"label": "Proceed with the rotation schedule and resolve restore access after deployment", "verdict": "avoid", "outcome": "The change can strand the service if the key dependency blocks reads.", "explain": "Rotation planning does not supply the workload permission or prove that retained data can be decrypted. Close those access and recovery checks before production use."},
+        {"label": "Validate supported key location, grant scoped workload use, and test restore before deployment", "verdict": "best", "outcome": "The customer-controlled model has an evidenced operational path.", "explain": "The resource, key, and service identity must work together. A representative restore verifies that the permissions and retained key versions support recovery."}
+      ]
+    }
+  }
+}
+```
 
 - Google Cloud encrypts stored customer content by default; supported services can add CMEK control.
 - Envelope encryption uses a DEK for data and a KEK to protect that DEK.

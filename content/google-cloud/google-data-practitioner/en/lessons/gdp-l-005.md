@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional hospital network needs to analyze appointment changes from a vendor database. The nightly report is adequate for finance, but the operations desk needs updates within minutes when a slot is canceled. The data engineer must compare a scheduled batch transfer with change data capture and clarify which requirement actually justifies a continuously updated pipeline.
+:::
 
 ## What you need to know
 
@@ -87,20 +87,40 @@ A monitoring runbook names the owner for a failed batch or delayed stream. For b
 | Datastream append-only | Continuous change events | Historical change records | Consumers that need the change sequence |
 | Dataflow streaming | Continuous, custom pipeline behavior | Depends on pipeline design | Custom source handling or preprocessing |
 
-## Common pitfalls
+## Set freshness from the decision deadline
 
+A retail operations team asks for inventory updates “as soon as possible” after store managers report that the dashboard is stale. The change ticket says that replenishment decisions are made at 08:00 and 14:00, while the source inventory system produces a reliable extract at 06:30 and 12:30. This evidence suggests two scheduled batches may meet the operational need. A request for real time should be tested against a decision deadline, not accepted as a technical requirement by itself.
+
+The analyst maps the flow: source transaction, capture, transfer, processing, warehouse write, and dashboard refresh. Each stage has a timestamp and an owner. In one example, the extract is generated at 06:30, arrives at 06:42, is processed by 06:55, and the dashboard refreshes at 07:10. The data is available before the decision. In another incident, a source export completes at 08:20, so shortening downstream processing cannot make the information timely. The bottleneck must be located before choosing a new ingestion pattern.
+
+Two explanations compete for the stale view. The transfer could be slow, or the dashboard could query a table whose refresh completed but whose cache has not updated. Compare object arrival, pipeline completion, table modification, and dashboard refresh timestamps. If the table changed at 07:00 and the dashboard reports a refresh at 07:05 with older results, investigate the report’s source and cache behavior. If no object exists, the source or transfer path is the likely boundary. This sequence avoids rebuilding a healthy pipeline to address a presentation issue.
+
+Batch ingestion is suitable when the source provides files or extracts on a known cadence and the business can act within that interval. CDC can be useful when the source and connector support change capture and the business needs updates between batches. It introduces different operational concerns: source compatibility, stable keys, initial snapshot behavior, deletes, ordering, retries, and how the destination represents current state versus change history. A low-latency label does not guarantee a correct current-state table.
+
+For a pilot, define measurable service expectations. Record the expected source event time, maximum acceptable lag, completeness signal, duplicate behavior, and recovery procedure. Use a small approved data set and compare representative records with the source. If the target is a current inventory view, check whether an update and a deletion produce the expected final row. If the target is an audit history, confirm that prior versions remain available. These are different data products and may require separate tables or processing logic.
+
+Cost and failure handling matter as well. A high frequency schedule can increase orchestration and processing activity. A CDC stream may need ongoing monitoring and a resynchronization plan. A batch retry can replay a file, so an idempotent load key prevents duplicate stock movement. Test a delayed file, a repeated file, and a malformed record in a controlled environment. Do not create a production alert for every transient retry if the documented recovery process can complete within the decision window.
+
+The operations owner accepts a 30-minute freshness target because it leaves time to review exceptions before the 08:00 decision. The existing batch arrives within that target on 29 of 30 observed days; the remaining day reflects a source export delay. The team keeps batch ingestion, adds an alert on late source generation, and reviews the target after a seasonal peak. The evidence supports a targeted reliability change without paying the complexity cost of a new streaming design.
+
+:::predict Inventory files arrive by 06:42 and the table is updated by 06:55, but the dashboard shows old results after a 07:05 refresh. Which boundary should the analyst investigate first?
+Investigate the dashboard’s source selection and refresh or cache behavior. The pipeline has already written the updated table before the dashboard refresh, so changing the ingestion method is not supported by the observed timestamps.
+:::
+
+:::warning Common pitfalls
 - **Calling a frequent snapshot CDC.** Verify that the source exposes changes, not merely repeated full extracts.
 - **Using merge when history is required.** A current-state destination does not preserve every prior value as a change event.
 - **Ignoring primary keys.** Confirm keys and documented behavior because merge requires keyed tables.
 - **Using streaming without an operational owner.** Define monitoring, recovery, and freshness expectations before enabling continuous ingestion.
 - **Assuming a transfer product supports every source.** Verify the current supported-source list for the actual database and configuration.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose batch when the reporting cadence tolerates bounded periodic loads.
 - Select CDC when continuous source changes and freshness requirements justify it.
 - Distinguish a current-state merged destination from an append-only event history.
 - Consider source support, keys, failure recovery, and data volume as part of service selection.
+:::
 
 ## Summary
 

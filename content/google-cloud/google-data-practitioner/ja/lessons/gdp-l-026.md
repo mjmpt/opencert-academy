@@ -1,16 +1,48 @@
 ---
-exam: google-data-practitioner
-lang: ja
 id: gdp-l-026
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-4.3
+lang: ja
 title: 耐障害性を高めるためのレプリケーションとデータ配置の選択
 summary: 耐障害性の高いデータ設計に向けて、配置場所、レプリケーションの動作、復旧目標のバランスを取ります。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/storage/docs/locations
+  title: Bucket locations
+  checked: '2026-12-13'
+  expect:
+  - The location type determines how your data is replicated and priced
+- url: https://docs.cloud.google.com/storage/docs/availability-durability
+  title: Data availability and durability
+  checked: '2026-12-13'
+  expect:
+  - Object writes to a bucket are only confirmed as successful after data has been redundantly stored
+- url: https://docs.cloud.google.com/backup-disaster-recovery/docs/concepts/backup-dr
+  title: Backup and DR overview
+  checked: '2026-12-13'
+  expect:
+  - Backup vault enforces write once, read many (WORM) immutability and indelibility
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 公共交通機関の分析チームは、地域データパイプラインからダッシュボードを提供しています。事業継続性のレビューでは、リージョン障害後もオブジェクトデータを利用できる状態に保つ一方、別のデータセットは特定の管轄区域内にとどめることが求められています。チームはマルチリージョンをバックアップコピーと混同しており、それぞれの要件に適した配置場所とレプリケーションの動作を選ぶ必要があります。
+:::
 
 ## 知っておくべきこと
+
+:::predict 交通ダッシュボードはリージョン障害後も利用可能である必要があります。一方、別のデータセットは契約により1つの法域内に限定されています。単一のマルチリージョン バケットだけでは、両方の要件を満たす証拠にならないのはなぜですか？
+マルチリージョン バケットは可用性を高めますが、保存先となる具体的なリージョンを組織が選択できるとは限らず、契約上の法域制限もそれだけでは証明できません。可用性とデータ所在地を個別に評価し、制限対象データの配置が許可された境界内にあることを確認します。
+:::
 
 ### 配置場所によって冗長性と配置が決まる
 Cloud Storage バケットのロケーションによって、オブジェクトデータの保存場所とサービスによるレプリケーション方法が決まります。リージョンでは、選択した1つのリージョンにデータを配置し、そのリージョン内の複数の可用性ゾーンにわたって冗長性を確保します。デュアルリージョンでは、選択した2つのリージョンにわたってデータを冗長に保存します。マルチリージョンでは、その境界内のより広い地理的範囲にデータを保存します。これらの選択は、可用性、データ所在地、レイテンシ、料金に影響します。バケットの作成時にロケーションを選択し、組織のデータ配置ポリシーに照らして確認してください。
@@ -58,22 +90,22 @@ Recovery test: read sample object from the surviving location path
 
 「レプリカ」という語だけでは、バックアップとしての動作は保証されません。削除、バージョン、アクセス、保持の動作を確認してください。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - リージョン バケットがリージョン全体の障害に耐えられると想定すると、冗長性を過大評価することになります。要件にリージョン間の冗長性が含まれる場合は、それを備えたロケーションを使用してください。
 - デュアルリージョンを同期書き込みレプリケーションとみなすと、非同期の動作が考慮されません。RPO の判断にはレプリケーションの時間枠を含めてください。
 - 2つ目のバケットに古いデータも自動的に含まれると想定すると、初回転送が必要なことを見落とします。既存のオブジェクトを事前に転送し、インベントリを検証してください。
 - 宛先の削除がソースの削除と同期すると期待するのは、バケット間レプリケーションの動作として誤りです。削除の動作をテストし、宛先のクリーンアップを意図的に計画してください。
 - バケットのロケーションだけであらゆるデータ所在地の制御が適用されると考えると、組織やサービス固有の制約が見落とされます。承認された境界を正確に確認してください。
 - 破損したデータのレプリケーションをバックアップとして数えると、可用性と復旧を混同します。独立した復旧時点を保持し、復元をテストしてください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 可用性、配置場所、コストの要件に基づいて、リージョン、デュアルリージョン、マルチリージョンの配置を選択する。
 - ゾーン冗長性とリージョン冗長性を区別する。
 - リージョン間の非同期レプリケーションを認識し、RPO の要件を評価する。
 - 既存オブジェクト、削除、バージョン、ライフサイクル ポリシーに関するバケット間レプリケーションの欠落を特定する。
 - レプリケーションとバックアップを、それぞれ異なる障害モードに対応する相補的な制御として扱う。
+:::
 
 ## まとめ
 

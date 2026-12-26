@@ -29,10 +29,15 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A city transportation agency publishes an approved, aggregated traffic dataset for university researchers. Researchers need to discover the dataset and run analysis in their own BigQuery projects. The agency must retain control of the source tables, avoid unmanaged copies, and make the sharing terms and access path visible to both organizations.
+:::
 
 ## What you need to know
+
+:::predict A project owner discovers that a former vendor still has project-level access, while the service account used by the current scheduled export has only its documented bucket permissions; which access should the owner remove first, and what evidence should be preserved?
+Remove the former vendor's project-level grant after confirming ownership and any active handoff, then preserve the IAM policy snapshot and access review record. The current service identity has a scoped operational need, while the vendor grant is stale and broader than the active work requires.
+:::
 
 ### Understand the sharing model
 BigQuery sharing, formerly called Analytics Hub, uses data exchanges and listings to make data products discoverable. A publisher creates a listing for a dataset or supported resource and describes what subscribers may use. A consumer subscribes to the listing. For a shared dataset, this creates a linked dataset in the subscriber’s project. The linked dataset does not replicate the underlying data, and the subscriber can query supported tables and views without receiving direct authorization on the source dataset.
@@ -81,22 +86,22 @@ Before broad rollout, test with a small pilot group. Verify that the listing exp
 
 When the source schema changes, publish a versioned note or migration window. Test representative consumer queries against the new schema before removing old fields. If the listing is retired, communicate the date and replacement path, remove listing access, review active subscriptions, and document that derived copies remain under consumer governance. The process should distinguish closing access to the shared source from deleting consumer-created output data.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating a linked dataset as a replicated dataset.** It is a queryable access point and does not copy the source data at subscription time.
 - **Assuming subscribers can edit shared objects.** They can query supported shared objects but cannot add or update objects in the linked dataset.
 - **Granting direct source access to make a listing work.** Diagnose the subscription role and consumer query permissions first.
 - **Ignoring the consumer’s result location.** Query output is governed in the consumer project and may create a separate copy.
 - **Publishing raw data before review.** Curate fields and aggregation to fit the approved purpose.
 - **Assuming revoking a subscription deletes derived data.** Review and communicate the consumer’s separate retention obligations.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe how exchanges and listings support discovery and subscription.
 - Explain the linked dataset boundary and the fact that source data is not replicated at subscription.
 - Separate publisher permissions from subscriber query and destination permissions.
 - Identify governance responsibilities that remain with both publisher and consumer.
 - Distinguish a shared dataset from a linked Pub/Sub subscription when the resource is a message topic.
+:::
 
 ## Summary
 

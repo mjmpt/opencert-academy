@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A European logistics company stages daily route files in Cloud Storage and queries them from BigQuery. A new analyst creates the dataset in a US multi-region because it was the console default in a prior project. The first external-table query fails, and the privacy reviewer asks where the source objects and analytical copies are stored. The platform owner must resolve compatibility and document a location choice tied to residency, availability, and performance needs.
+:::
 
 ## What you need to know
 
@@ -87,20 +87,89 @@ The analyst's original US dataset is not silently repurposed. The owner checks w
 | External table | Query references data outside BigQuery storage | Source permissions and bucket-dataset colocation |
 | Loaded BigQuery table | Data is copied into BigQuery-managed storage | Dataset location and deliberate load behavior |
 
-## Common pitfalls
+## Resolve a location mismatch with a controlled test
 
+A European logistics team reports that an external table cannot read a route file after a dataset was created in a US multi-region. The ticket also asks whether customer-linked data can remain in the approved European geography and whether a second location is required for recovery. These are separate questions. The query failure has a technical location constraint; residency and recovery require decisions from the appropriate data and service owners.
+
+Collect concrete evidence before moving objects. Record the bucket location, BigQuery dataset location, table type, exact error text, object path, and whether a small non-sensitive object can be read. The bucket is in a European region and the dataset is in a US multi-region. Google Cloud’s external table documentation requires the Cloud Storage bucket to be colocated with the BigQuery dataset for this path. This explains the failure. It does not establish that either location meets the organization’s residency policy.
+
+One competing explanation is missing permission. Check whether the querying identity has the required access to the dataset and source objects, and compare the error with a controlled test using an authorized identity. Another is a malformed URI or unsupported source format. Verify the object path and format against documentation. If an approved test identity succeeds against a same-location sample but fails against the mismatched production path, the location evidence is strong. Do not broaden IAM permissions or move sensitive data as an experiment.
+
+The owner confirms that the route data must remain in the approved European geography. The engineer creates a scratch dataset in the same location as the bucket and tests an external table against a non-sensitive sample. The query succeeds and the expected row count matches the sample manifest. This confirms compatibility for the tested path. The team still needs to decide whether external querying satisfies performance and retention needs. A managed BigQuery copy may be preferable for repeated analysis, but that choice must also respect location and approved data movement.
+
+Location choices carry distinct properties. A region places data in one geographic region. A dual-region uses a selected pair of regions. A multi-region spans a broader area. These labels do not imply that every project resource follows the same placement, and they do not replace a data residency decision. Service availability, replication behavior, latency, cost, and recovery objectives should be verified for the specific product and configuration. Avoid statements such as “multi-region is always safer” because recovery depends on the application and its recovery process.
+
+The recovery question needs an explicit target. The team asks how much data loss is acceptable, how quickly service must resume, which owner can authorize restoration, and whether a second copy must be independently tested. A dual-region bucket may fit a defined cross-region requirement, while a separate managed copy can offer different retention and recovery controls. Compare documented service behavior with the organization’s objectives. Replication does not prove that permissions, queries, or dependent jobs work after a regional incident.
+
+For an approved test, use a small file with synthetic route values, record its object generation and location, create the external definition in a scratch dataset, and verify a row count and a known aggregate. Then test a managed load separately if that is a candidate. Keep the two results distinct. A successful external query validates access and location for the sample; it does not demonstrate full production capacity or approve a residency exception. Do not repurpose the existing US dataset until its owner confirms downstream dependencies and data handling obligations.
+
+The final ticket should include current and intended locations, the product rule that explains the failure, access checks, sample test result, data owner decision, and recovery owner. This gives future analysts a preflight checklist and prevents a repeated mismatch. It also makes clear which evidence is technical and which decision belongs to governance.
+
+:::predict The source bucket is in an approved European region and the BigQuery dataset is in a US multi-region. An authorized same-location sample works. What is the next safe action?
+Create or use an approved BigQuery dataset colocated with the bucket, then validate the external table with a non-sensitive sample. Record residency approval separately and do not move production objects or repurpose the US dataset until its owner reviews dependencies.
+:::
+
+```oca-lab
+{
+  "id": "gdp-l-006-location-check-branch",
+  "title": "Resolve an external table location mismatch",
+  "prompt": "Use the documented location constraint and controlled test to choose a compliant next step.",
+  "start": "compatibility",
+  "nodes": {
+    "compatibility": {
+      "prompt": "An approved European bucket and a US multi-region dataset fail for an external table. An authorized same-location sample succeeds. What should the engineer do?",
+      "choices": [
+        {
+          "label": "Use an approved dataset colocated with the bucket and validate the external table on a non-sensitive sample.",
+          "verdict": "best",
+          "outcome": "The tested design meets the documented compatibility condition.",
+          "explain": "The same-location test supports the colocation diagnosis. A controlled sample confirms the path while keeping production data and governance decisions protected.",
+          "next": "recovery"
+        },
+        {
+          "label": "Grant broader access to the US dataset and retry with production objects.",
+          "verdict": "avoid",
+          "outcome": "Permissions are changed despite location evidence.",
+          "explain": "An authorized same-location sample already succeeds, pointing to location compatibility. Broader access does not correct a bucket and dataset placement mismatch."
+        }
+      ]
+    },
+    "recovery": {
+      "prompt": "The query works in the colocated scratch dataset. The privacy reviewer has not approved any change to production placement. What belongs in the ticket before rollout?",
+      "choices": [
+        {
+          "label": "Record the technical test and request the data owner’s residency and recovery decision before production changes.",
+          "verdict": "best",
+          "outcome": "Technical evidence and governance approval remain traceable.",
+          "explain": "The sample validates a query path, not production residency or recovery requirements. Named approval and ownership are needed before selecting a production location."
+        },
+        {
+          "label": "Move the production objects now because the scratch query succeeded.",
+          "verdict": "avoid",
+          "outcome": "A limited compatibility test is treated as production authorization.",
+          "explain": "A successful synthetic sample proves neither approval nor downstream readiness. Production movement requires the data owner’s decision and dependency review."
+        }
+      ]
+    }
+  },
+  "type": "branch"
+}
+```
+
+:::warning Common pitfalls
 - **Treating project location as a universal default.** Check the bucket and dataset independently.
 - **Creating an external table across incompatible locations.** Verify the documented colocation requirement first.
 - **Selecting a multi-region to solve every availability need.** Match the choice to residency, recovery, performance, and cost requirements.
 - **Assuming replication guarantees recovery.** Test the restore and application recovery process.
 - **Confusing location with access control.** IAM, encryption, retention, and lifecycle need their own configuration and review.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how Cloud Storage bucket locations and BigQuery dataset locations affect ingestion design.
 - Recognize the colocation requirement for Cloud Storage external tables.
 - Select a region, dual-region, or multi-region based on stated operational requirements.
 - Distinguish data placement from storage class, access policy, and backup strategy.
+:::
 
 ## Summary
 

@@ -34,8 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A retail analytics group lets analysts query curated BigQuery datasets and lets an ingestion service write daily extracts to Cloud Storage. A recent audit found that several analysts inherited broad project roles and a bucket still used object ACLs. The data owner needs a repeatable way to reduce access while preserving required reporting and ingestion tasks.
+:::
 
 ## What you need to know
 
@@ -91,22 +92,39 @@ For the ingestion account, verify both sides of the transfer. It needs permissio
 
 After rollout, test a successful analyst query, a permitted object upload, and a denied operation outside each role’s purpose. A denied test should use a controlled nonproduction resource and a dedicated test identity. Keep audit logs and a rollback plan available during the policy transition. If access is lost, restore only the binding required to resume the documented task, then investigate the missing permission before broadening the policy.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Granting Owner or Editor to fix a single denied operation.** Find the required permission and grant the narrowest suitable role at the needed scope.
 - **Reviewing IAM but ignoring ACLs.** Fine-grained Cloud Storage access can allow an object through either system.
 - **Enabling uniform access without migration planning.** Inventory ACL-dependent workflows and map legitimate access first.
 - **Granting project access for one dataset.** Use resource-level bindings where supported and inspect inherited permissions.
 - **Using an employee account for automation.** Assign a dedicated service identity with an accountable owner.
 - **Assuming a service account is safe because it has no password.** Review its role bindings and who can impersonate it.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how IAM principals, roles, permissions, and resource scope relate.
 - Select a predefined role with only the permissions needed for the task.
 - Distinguish Cloud Storage IAM from ACL access and describe uniform bucket-level access.
 - Recognize inherited project permissions and service-account impersonation as access paths.
 - Plan a migration and verification before changing an existing bucket’s access model.
+:::
+
+
+### Review effective access, not just visible grants
+
+A least-privilege review begins with the task and follows every path by which the principal can receive access. A dataset binding may look narrow while a project-level role grants broader permissions. A Cloud Storage object may still be reachable through an ACL after an IAM binding is removed. Service account impersonation can also let a human act with the service identity’s permissions. Record effective access and its source before making a change.
+
+A data analyst reports that a query still reads a restricted bucket after the team removed the analyst’s direct IAM grant. One explanation is inherited project access through a group. Another is an object ACL in a bucket that still uses fine-grained access. A third is that the query is running as a service account rather than the analyst. Inspect the query job’s principal, group membership and inherited policy bindings, then check the bucket access model and relevant object ACLs. The observed query identity is particularly useful evidence. Removing another guessed role can disrupt an unrelated workflow without closing the actual path.
+
+For BigQuery, separate the ability to create query jobs from the ability to read a dataset. An analyst may need one permission at the project level and data access only on approved datasets. Dataset stewards need a distinct administrative task. For automated writes, assign a dedicated service account and scope it to the required source and destination. Review who may impersonate or administer that account. A service identity should have an owner and a documented purpose, so stale grants can be removed when its workflow ends.
+
+Uniform bucket-level access disables object ACLs and centralizes Cloud Storage access through IAM. Before enabling it, inventory ACL-dependent access and map legitimate readers to groups or appropriate resource boundaries. A bucket-level grant applies broadly to the bucket, so it may be unsuitable when data audiences differ. Consider separate buckets or supported managed folders where distinct boundaries are needed. Test representative permitted and denied operations with controlled identities during a planned change.
+
+A permission denial should be mapped to the denied operation and resource. It can result from a missing role, wrong resource scope, unexpected principal, or organization policy. Grant the narrowest suitable predefined role after confirming the need. If a custom role is necessary, assign an owner to review it as APIs and workflows change. Preserve before-and-after policy evidence and test the intended task plus a nearby operation that should remain denied. This makes the change reviewable and helps catch access inherited through a different path.
+
+:::predict A user can still read an object after their direct IAM grant was removed. Which evidence should the administrator collect before changing another policy binding?
+Identify the principal used by the read, inspect inherited group and project grants, and check whether the bucket still uses object ACLs. The query may also be executing as a service account. These are distinct access paths, so the successful operation and its principal should guide the investigation before another binding is changed. Remove or migrate the actual grant source, then verify the intended read and a controlled denied operation.
+:::
 
 ## Summary
 
