@@ -20,15 +20,23 @@ sources:
     title: "Route preferences overview (Juniper documentation)"
     checked: 2026-11-24
     expect: ["preference"]
+  - url: https://www.juniper.net/documentation/us/en/software/junos/cli-reference/topics/ref/command/show-interfaces-terse.html
+    title: "show interfaces terse (Juniper documentation)"
+    checked: 2026-12-26
+    expect: ["Admin", "Link"]
+  - url: https://www.juniper.net/documentation/us/en/software/junos/cli-reference/topics/ref/command/show-route-forwarding-table.html
+    title: "show route forwarding-table (Juniper documentation)"
+    checked: 2026-12-26
+    expect: ["Next-hop interface", "Netif"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 After a core redesign, traffic from a data center router to the 10.50.0.0/16 campus network still takes an old path through a firewall that was meant to be bypassed. OSPF has learned the new, shorter path, and the OSPF neighbor list looks fine. The engineer finds a static route for the same prefix, added two years ago as a "temporary" fix. The change review asks two questions: why did the static route win over a better OSPF path, and how can the static route stay in place as a backup without winning? The answers come from how Junos stores routes and picks the active one.
+:::
 
 ## What you need to know
 
@@ -119,32 +127,85 @@ user@dc-rtr> show route 10.50.0.0/16 exact
                     > to 10.1.1.2 via ge-0/0/1.0
 ```
 
-A preference of 200 is higher than OSPF internal (10) and also above OSPF external (150) and BGP (170), so the static route only wins if no dynamic route exists. Traffic now follows OSPF. If OSPF loses the route, the static route becomes active automatically.
+A preference of 200 is higher than OSPF internal (10) and also above OSPF external (150) and BGP (170), so the static route loses to these eligible routes for the same prefix at their default preferences. Traffic now follows OSPF. If the OSPF route disappears and the static next hop remains reachable, the static route can take over in this example.
 
 ### Checking what forwarding uses
 
-```text
-user@dc-rtr> show route forwarding-table destination 10.50.1.1
+```oca-lab
+{
+  "id": "jn-l-6.1-path",
+  "type": "terminal",
+  "guidedCLI": true,
+  "title": "Trace the selected path",
+  "prompt": "Guided simulation with abbreviated output. Both links are connected. Verify the selected route and the forwarding entry before reporting that the path changed.",
+  "hostTitle": "user@dc-rtr",
+  "envBadge": "Junos OS simulation",
+  "welcome": "Guided simulation with abbreviated output. Both links are connected. Verify the selected route and the forwarding entry before reporting that the path changed.",
+  "placeholder": "Enter the current Junos command",
+  "inputLabel": "Junos CLI command",
+  "tasks": [
+    {
+      "id": "step1",
+      "prompt": "Display terse interface status to check the two candidate paths.",
+      "promptText": "user@dc-rtr>",
+      "hint": "show interfaces terse",
+      "accept": [
+        "^show\\s+interfaces\\s+terse$"
+      ],
+      "output": "Interface               Admin Link Proto    Local                 Remote\nge-0/0/1                up    up\nge-0/0/1.0              up    up   inet     10.1.1.1/30\nge-0/0/2                up    up\nge-0/0/2.0              up    up   inet     10.1.2.1/30"
+    },
+    {
+      "id": "step2",
+      "prompt": "Look up the exact 10.50.0.0/16 route in the routing table.",
+      "promptText": "user@dc-rtr>",
+      "hint": "show route 10.50.0.0/16 exact",
+      "accept": [
+        "^show\\s+route\\s+10\\.50\\.0\\.0/16\\s+exact$"
+      ],
+      "output": "10.50.0.0/16       *[OSPF/10] 00:42:30, metric 20\n                    > to 10.1.2.2 via ge-0/0/2.0\n                    [Static/200] 00:00:08\n                    > to 10.1.1.2 via ge-0/0/1.0"
+    },
+    {
+      "id": "step3",
+      "prompt": "Inspect the forwarding table for destination 10.50.1.1.",
+      "promptText": "user@dc-rtr>",
+      "hint": "show route forwarding-table destination 10.50.1.1",
+      "accept": [
+        "^show\\s+route\\s+forwarding\\-table\\s+destination\\s+10\\.50\\.1\\.1$"
+      ],
+      "output": "Routing table: default.inet\nInternet:\nDestination        Type RtRef Next hop           Type Index    NhRef Netif\n10.50.0.0/16       user     0 10.1.2.2           ucst   584        4 ge-0/0/2.0"
+    }
+  ]
+}
 ```
 
-This confirms that the PFE now uses the OSPF next hop through `ge-0/0/2.0`.
+Both interfaces report up. That alone cannot identify the selected path. In the exact prefix lookup, the asterisk marks the active OSPF route. The forwarding entry for the test destination also points to `10.1.2.2` through `ge-0/0/2.0`. These two views agree. A more specific prefix covering the test destination could produce a different forwarding result even with the same active route for the /16.
 
-## Common pitfalls
+Record the destination, next hop, interface and observation time. The table lookup tells you where the router intends to send packets. Confirm end-to-end delivery separately with a permitted test from a representative client and a check of the return path.
 
+### Worked diagnostic: route presence is not the same as active forwarding
+
+A pre-change lookup for `10.50.0.0/16` shows both `[Static/5]` and `[OSPF/10]`, with the star on the static entry. That confirms the old route is active even though OSPF learned the intended path and has a lower metric. Junos compares preference before metric across these route sources. After the reviewed change raises the static preference to 200, the star moves to OSPF; the static route remains as an inactive alternative. Verify the exact prefix in `inet.0`, then confirm the forwarding entry uses the OSPF next hop. Do not infer the result from a healthy neighbor alone, because adjacency state does not show which route won. If traffic still follows the old link, compare the active route and forwarding entry before changing another protocol setting.
+
+:::predict The exact lookup for `10.50.0.0/16` marks `[Static/5]` active and `[OSPF/10]` inactive, although the OSPF metric is 20. What explains the selection and what should be verified after the approved preference change?
+Static preference 5 is lower than OSPF preference 10, so it wins before metric comparison. After raising the static route's preference to 200, confirm OSPF is starred for the exact prefix and that the forwarding entry uses the OSPF next hop. A Full neighbor alone does not establish active forwarding.
+:::
+
+:::warning Common pitfalls
 - **Comparing metrics across protocols.** An OSPF metric of 20 and a static route have nothing to compare; preference decides.
 - **Thinking higher preference wins.** In Junos, lower preference wins.
 - **Forgetting longest match.** Preference only matters between routes for the same prefix. A /24 from BGP beats a /16 static for addresses inside the /24.
 - **Reading only the first line of `show route`.** Inactive routes below it explain what will take over if the active route fails.
 - **Ignoring hidden routes.** A static route with an unreachable next hop is hidden and never active. Use `show route hidden`.
 - **Looking in `inet.0` for instance routes.** Routes of a routing instance live in its own table.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Name the main routing tables and what they hold, especially `inet.0` and `inet6.0`.
 - Recall default preferences: direct 0, static 5, OSPF internal 10, OSPF external 150, BGP 170.
 - Decide which route is active when several protocols offer the same prefix.
 - Read `show route` output: active marker, protocol and preference, next hop.
 - Explain a floating static route.
+:::
 
 ## Summary
 

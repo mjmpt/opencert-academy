@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A network team is moving from another vendor's routers to Juniper. During the first week, a senior engineer watches a new colleague try to fix an interface description on `core-2`. The colleague types `configure terminal`, gets an error, then types `show running-config`, gets another error, and finally edits the wrong interface because the prompt did not show where they were in the configuration. The team lead opens an internal training ticket: "One hour on Junos CLI modes and editing commands, before anyone touches production." This lesson is that hour.
+:::
 
 ## What you need to know
 
@@ -135,22 +135,33 @@ The interface statements stay in the file marked `inactive:`, ready for `activat
 user@core-2# run show interfaces ge-0/0/1 terse
 ```
 
-## Common pitfalls
+### Keep the candidate limited to the ticket
 
+The prompt and the candidate are operational evidence. In shared mode, `status` can show that another engineer is editing, but it does not tell you whether their unfinished statements are safe to activate. A broad `show | compare` makes the candidate scope visible. If it includes an unrelated policy change, pause and identify its owner instead of committing both edits under one ticket. A focused candidate reduces the chance that the commit changes an object the reviewer did not examine.
+
+For the interface description request, the diff should contain only the old and new description under `interfaces ge-0/0/1`. If additional lines appear, inspect the hierarchy and remove or separate unintended edits before validation. In private mode, confirm that your merge will not conflict with active changes; in exclusive mode, follow the team’s locking practice. The mode changes how edits are shared, not the need to review the resulting candidate. Record the command used, the exact interface, the compare output, and the approved ticket reference so the next operator can distinguish the intended description update from other configuration activity.
+
+:::predict In shared configuration mode, `show | compare` shows the intended description change and an unrelated uncommitted policy edit. The ticket approves only the description. Should the engineer commit now, and what should happen first?
+
+**Answer:** No. A shared candidate can include another user’s uncommitted changes, and a commit could activate both. Check `status`, coordinate with the editor, and isolate or remove unrelated candidate changes before reviewing the final diff and committing.
+:::
+
+:::warning Common pitfalls
 - **Typing other vendors' commands.** There is no `configure terminal` or `show running-config`. Use `configure` and `show configuration`.
 - **Losing track of your level.** Read the `[edit ...]` banner before each `set`. A `set description` at the wrong level changes the wrong object.
 - **Confusing `deactivate`, `disable` and `delete`.** Deactivate ignores the statement at commit, disable shuts an interface but keeps its config active, delete removes it.
 - **Forgetting that `delete` removes everything below.** `delete interfaces ge-0/0/1` removes all units and addresses too.
 - **Ignoring other users in shared mode.** Your commit also commits their uncommitted changes. Use `configure exclusive` or `configure private` for sensitive work.
 - **Expecting `show` in configuration mode to show the active config.** It shows the candidate.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the mode from the prompt (`>` or `#`) and which commands belong to each mode.
 - Choose between `configure`, `configure exclusive` and `configure private`.
 - Move through the hierarchy with `edit`, `up`, `top` and `exit`.
 - Pick the right editing command: `set`, `delete`, `deactivate`, `rename`, `copy`, `insert` or `annotate`.
 - Run an operational command from configuration mode with `run`.
+:::
 
 ## Summary
 

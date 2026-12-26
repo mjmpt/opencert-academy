@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An internal audit finds that everyone in the network team logs in to the core routers as `root` with the same password, and that the outsourced monitoring company has an account with full rights. The audit report gives the team 30 days to fix three findings: named accounts for every engineer, read-only access for the monitoring company, and central authentication through the corporate TACACS+ servers, with a local fallback if those servers are down. The network lead assigns the ticket and asks for a design that is simple to review.
+:::
 
 ## What you need to know
 
@@ -123,22 +123,95 @@ jsmith   pts/0    10.0.0.71                         9:12AM      2 cli
 mon01    pts/1    10.20.0.15                        9:30AM     11 cli
 ```
 
-## Common pitfalls
+### Review the effective identity and permission path
 
+An account audit has two separate questions: who authenticates the session, and what the resulting local class permits. Central authentication can confirm a corporate identity while a Junos template account supplies device permissions. The review should therefore trace the complete mapping from the user returned by TACACS+ or RADIUS to the local template and then to its class. A successful login alone does not demonstrate that the monitoring company received view-only access.
+
+Use the narrowest class that satisfies the stated task. The predefined `read-only` class fits a request to inspect status and configuration without changing the device. `operator` is broader because it can perform operational actions such as clearing counters or resetting services. A custom class can be useful when the work needs a carefully chosen subset, but each permission flag and regular expression becomes part of the access contract. Review the complete resulting permissions, not just the class name, and test the allowed and refused command categories in an approved test session.
+
+Authentication order also needs a deliberate check. With `[ tacplus password ]`, central TACACS+ is tried before the local password database. That order is useful only if the central servers are reachable from the device and a controlled local fallback remains available for an outage. Confirm that at least one named, authorized local emergency account has the intended class. Store its credential through the organization's approved secret handling process, never in the ticket or a shared command transcript. Root remains a distinct account with separate configuration and should not become the everyday fallback identity.
+
+A safe rollout uses a second session before the existing administrative path is closed. Confirm that a named engineer can log in, inspect the assigned scope, and that a monitoring test account cannot perform a change. Check `show system users` to identify active sessions before and after the access change. Keep the approved rollback path and an authorized console contact available during the window. Once the tests pass, document the identity source, template mapping, class, and evidence without recording passwords, shared secrets, or private SSH key material.
+
+:::predict Evidence: the audit requires the monitoring company to view only; TACACS+ is first in `[ tacplus password ]`, the remote template maps to a local class, and an authorized local fallback must remain. Which access checks should be complete before confirming the change?
+Answer: verify the remote template resolves to a view-only class, test an approved remote session and refused change commands, and confirm the named local fallback remains available without exposing its credentials.
+:::
+
+```oca-lab
+{
+  "id": "jn-l-4.1b-access-review",
+  "type": "branch",
+  "title": "Review the monitoring access path",
+  "prompt": "Use the audit requirements and the synthetic session evidence. Do not place credentials or shared secrets in the change record.",
+  "start": "class",
+  "nodes": {
+    "class": {
+      "prompt": "The monitoring account resolves through its template to `operator`. The approved request says view only, and the class can clear counters. What should the access owner change?",
+      "choices": [
+        {
+          "label": "Map the monitoring template to `read-only`, then verify show access and a refused clear command in an approved test session.",
+          "verdict": "best",
+          "outcome": "The tested scope matches the view-only request.",
+          "explain": "A successful login does not prove that its class is sufficiently restricted.",
+          "next": "fallback"
+        },
+        {
+          "label": "Leave `operator` because monitoring staff need to see interface counters.",
+          "verdict": "avoid",
+          "outcome": "The account still has operational permissions beyond viewing.",
+          "explain": "Use the narrower class when the work does not require actions such as clearing."
+        },
+        {
+          "label": "Set every remote user to `super-user` so the template cannot block diagnostics.",
+          "verdict": "avoid",
+          "outcome": "The change grants broad configuration authority to the monitoring identity.",
+          "explain": "Permission should follow the approved task scope."
+        }
+      ]
+    },
+    "fallback": {
+      "prompt": "TACACS+ is first in `[ tacplus password ]`. The change owner confirms the local named emergency account exists, but has not tested its authorized login. What completes the fallback review?",
+      "choices": [
+        {
+          "label": "Test the approved local fallback path with the authorized operator, verify expected access, and record the result without the credential.",
+          "verdict": "best",
+          "outcome": "The team has evidence that remote authentication failure has a controlled local path.",
+          "explain": "The order and account presence alone do not prove that fallback works."
+        },
+        {
+          "label": "Put the local password and TACACS+ shared secret in the ticket for the next shift.",
+          "verdict": "avoid",
+          "outcome": "Sensitive authentication material is exposed in an operational record.",
+          "explain": "Record the test result and ownership, not the credential."
+        },
+        {
+          "label": "Remove local authentication because TACACS+ is configured on two servers.",
+          "verdict": "avoid",
+          "outcome": "A central service outage can remove the approved remote fallback.",
+          "explain": "Keep the explicitly required local emergency account controlled and tested."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Sharing the root account.** It cannot be audited per person. Use named accounts and keep root for console recovery.
 - **Giving `operator` when `read-only` was asked for.** Operator can clear counters and reset some services.
 - **Forgetting the local fallback account.** If the TACACS+ servers are down and no local account works, nobody can log in remotely.
 - **Mixing up the order.** `[ password tacplus ]` checks the local database first, which defeats central control for users who also exist locally.
 - **Writing a custom class regex that is too broad.** Test `deny-commands` patterns with a real session before relying on them.
 - **Storing shared secrets in documentation.** They belong only in the encrypted configuration and the vault.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Name the four predefined login classes and what each allows.
 - Choose a class for a requirement, such as view only or full access.
 - Explain how `authentication-order` decides the sequence of RADIUS, TACACS+ and local password.
 - Recognize where root credentials are configured compared with other users.
 - Describe what a template account such as `remote` does for centrally authenticated users.
+:::
 
 ## Summary
 

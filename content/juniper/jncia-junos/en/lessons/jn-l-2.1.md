@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 On a Monday morning the NOC of a hosting provider sees a strange pattern on its edge router `mx-edge-1`. A large route churn from an upstream BGP peer pushes Routing Engine CPU to 90 percent for twenty minutes. SSH to the router is slow and a commit takes a long time. Yet the customer traffic graphs show no drop at all, and no customer opens a ticket. The NOC manager asks the on-call engineer to explain in the incident review why customers saw nothing while the router itself felt sick. The answer is the split between the control plane and the forwarding plane, which is the core of Junos OS architecture.
+:::
 
 ## What you need to know
 
@@ -97,21 +97,92 @@ user@mx-edge-1> show route forwarding-table destination 10.50.1.1
 
 The engineer writes: "RE CPU was high because of BGP churn. Transit forwarding is done by the PFE, which kept its forwarding table, so customer traffic was not affected. Management access and commits run on the RE and were slow. Action: review BGP damping and prefix limits with the upstream." This is a typical good answer: it names the plane, the component and the effect.
 
-## Common pitfalls
+### Reading the incident evidence
 
+A useful review separates the symptom from the customer-facing effect. High RE CPU is evidence about work on the control plane. It can explain why an SSH session responds slowly or why a candidate takes longer to validate. It does not by itself show that the PFE stopped forwarding. In this case, the route lookup and forwarding-table entry agree on the active destination and next hop, and the traffic graphs show no drop. Those observations support the narrower conclusion that management was degraded while transit continued.
+
+The review should preserve what was measured and when. Note the BGP churn window, the RE CPU observation, the route and forwarding-table lookup for the synthetic destination, and the traffic counter interval. Avoid claiming that every flow was healthy based on one lookup. A route entry confirms the selected next hop for that destination, while counters summarize traffic at their own interface and time scope. If users later report loss, collect the affected destination and compare the RE route view, PFE forwarding view, and relevant interface counters for that interval. Do not clear routes or restart a process merely to make the CLI responsive.
+
+:::predict During BGP churn, `show chassis routing-engine` shows 90% RE CPU. `show route 10.50.1.1` selects the static `10.50.0.0/16`, the forwarding table contains that next hop, and customer traffic counters remain steady. What should the incident review conclude?
+
+**Answer:** The Routing Engine is busy processing control-plane updates and management work, while the Packet Forwarding Engine continues forwarding with its installed table. The evidence supports a management slowdown rather than a transit outage.
+:::
+
+```oca-lab
+{
+  "id": "jn-l-2.1-re-pfe-route-evidence",
+  "type": "branch",
+  "title": "Separate RE pressure from transit forwarding",
+  "prompt": "Follow the route evidence through the control and forwarding planes before drawing an outage conclusion.",
+  "trademark": "Illustrative JNCIA-Junos learning exercise using synthetic values.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "On `mx-edge-1`, RE CPU reaches 90% during BGP churn. `show route 10.50.1.1` selects `10.50.0.0/16` via `192.0.2.6`; the forwarding-table lookup shows the same destination and next hop. Customer traffic counters remain steady. What is the best interpretation?",
+      "choices": [
+        {
+          "label": "Transit packets are being forwarded by the RE, so high RE CPU proves the customer path is congested.",
+          "verdict": "avoid",
+          "outcome": "This assigns ordinary transit forwarding to the wrong component and conflicts with the steady traffic evidence.",
+          "explain": "The PFE forwards transit packets using its installed forwarding-table copy."
+        },
+        {
+          "label": "BGP churn is making the RE slow, while the PFE continues to forward using the installed route.",
+          "verdict": "best",
+          "outcome": "The routing and forwarding views agree, and stable customer counters support continued transit forwarding.",
+          "explain": "The RE handles control and management work; the PFE handles transit forwarding.",
+          "next": "second"
+        },
+        {
+          "label": "The static route is inactive because the routing table has more than one route source.",
+          "verdict": "avoid",
+          "outcome": "The lookup explicitly marks the selected route active; other route sources do not make it inactive.",
+          "explain": "Read the active marker and compare the forwarding-table entry for the same destination."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "SSH and commits remain slow, but the PFE route and customer counters stay stable during the event. Which incident note and follow-up are supported by this evidence?",
+      "choices": [
+        {
+          "label": "Declare a customer traffic outage and clear the forwarding table to reduce RE work.",
+          "verdict": "avoid",
+          "outcome": "The observed data does not show a transit outage, and clearing forwarding state is an unsafe response to control-plane load.",
+          "explain": "Do not change forwarding state without evidence and an approved change plan."
+        },
+        {
+          "label": "Record a control-plane management slowdown with transit forwarding intact, then review BGP churn and peer prefix controls with the upstream.",
+          "verdict": "best",
+          "outcome": "The note matches both plane-specific observations and keeps follow-up focused on the route-update source.",
+          "explain": "State the measured impact precisely and investigate the control-plane event."
+        },
+        {
+          "label": "Restart `rpd` immediately because any busy routing process means the PFE has lost its route.",
+          "verdict": "avoid",
+          "outcome": "The forwarding-table evidence still shows the route, so the claimed failure is not established.",
+          "explain": "Use the route and forwarding views before selecting a process-level action."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Believing the RE forwards transit traffic.** It does not on hardware platforms. Transit forwarding is the PFE's job.
 - **Expecting every route in the forwarding table.** Only active routes are installed. Inactive routes stay in the routing table as backups.
 - **Reading `show route` and assuming the PFE uses the same view.** It is very close, but `show route forwarding-table` is the forwarding view.
 - **Assuming a slow CLI means an outage.** A busy RE slows management while forwarding continues. Check traffic counters before declaring an outage.
 - **Thinking one daemon failure stops the router.** The modular design isolates processes, so one fault usually stays contained.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify which component runs routing protocols and management, and which forwards packets.
 - Explain the benefit of separating control and forwarding planes.
 - Say which routes are copied into the forwarding table.
 - Recognize that Junos uses one operating system and CLI across platforms.
 - Name `rpd` as the routing protocol process.
+:::
 
 ## Summary
 

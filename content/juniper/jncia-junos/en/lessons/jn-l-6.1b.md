@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A conference center runs one pair of Junos routers for three networks: corporate staff, event guests and building systems (cameras, door controllers, HVAC). The security officer's audit finding is blunt: "Guest devices can reach the building systems subnet." At the same time, the network has grown from two to eleven subnets, and each new subnet means editing static routes on four devices, which caused two outages last quarter. The network lead wants two changes: separate routing domains on the same hardware, and a dynamic protocol for the corporate network. This lesson explains routing instances, the trade-off between static and dynamic routing, and the OSPF basics needed for the second change.
+:::
 
 ## What you need to know
 
@@ -118,22 +118,30 @@ user@cc-rtr1> ping 10.70.0.10 routing-instance GUEST
 
 The ping to a building systems address from the GUEST instance fails, which closes the audit finding. Neighbors in state **Full** show working OSPF adjacencies, and new corporate subnets now appear in `inet.0` as `[OSPF/10]` routes with no static edits.
 
-## Common pitfalls
+### Worked diagnostic: a successful ping can test the wrong routing table
 
+The guest and building interfaces are assigned to `GUEST.inet.0` and `BUILDING.inet.0`, while the default table remains `inet.0`. A technician runs `ping 10.70.0.10` from the router and sees a response, then concludes that guest isolation failed. Before changing routes, confirm the source routing instance used by the test. The documented guest test is `ping 10.70.0.10 routing-instance GUEST`; the lesson's expected result is failure because GUEST has no route to BUILDING. Also inspect `show route table GUEST.inet.0` and the interface assignments. A test from the master table proves only that the master table can reach the address. Routing instances separate routing; they are not packet-inspection firewalls, so apply additional controls if the design needs them.
+
+:::predict A ping from the router reaches `10.70.0.10`, but the command omitted a routing-instance. Guest interfaces are assigned to `GUEST.inet.0`, which has only its own default route. What should the technician verify before declaring isolation broken?
+Repeat the check with `ping 10.70.0.10 routing-instance GUEST` and inspect `GUEST.inet.0` plus its interface membership. The original ping used the default table and does not demonstrate guest reachability. If the instance-scoped test fails as expected, the routing separation works; use packet filters or security policy for inspection controls.
+:::
+
+:::warning Common pitfalls
 - **Expecting instances to be isolated firewalls.** They separate routing, not inspection. Add filters or security policies where traffic must be controlled.
 - **Forgetting to move the interface.** An interface not listed under the instance stays in the master instance.
 - **Testing from the wrong table.** `ping` without `routing-instance` uses `inet.0`. Add the instance name to test from inside it.
 - **Using static routes for a growing, redundant network.** Each change becomes manual work and a chance for errors.
 - **Not making the loopback passive in OSPF.** It still works, but sending hellos on an interface with no neighbors is pointless and adds clutter.
 - **Mixing up instance types.** `vrf` needs VPN parameters; for simple separation, use `virtual-router`.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain what a routing instance is and name common instance types.
 - Pick `virtual-router` for separating routing domains on one device.
 - Compare static and dynamic routing and choose one for a situation.
 - Recognize basic OSPF configuration on Junos: area, interface, passive loopback.
 - Identify routing instance tables by name, such as `GUEST.inet.0`.
+:::
 
 ## Summary
 

@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A campus core router, `core-1`, has static routes to two research lab networks inside 172.16.0.0/16. The rest of the campus runs OSPF and cannot reach the labs, because nobody advertises those routes. The security team adds two requests to the same change: SSH to the router only from the management subnet 10.0.0.0/24, with ICMP to the router rate limited, and a stop to spoofed traffic from the lab link `ge-0/0/5`, which has been the source of strange packets. The change window is one hour. The engineer builds the three parts in one candidate, commits with a safety net and verifies each part separately.
+:::
 
 ## What you need to know
 
@@ -133,23 +133,31 @@ user@core-1# insert term BGP before term OTHER
 
 `show route advertising-protocol` is not used for OSPF. OSPF floods LSAs instead of advertising routes per neighbor, so the OSPF database is the place to check exports.
 
-## Common pitfalls
+### Worked diagnostic: evaluate each change against its own acceptance evidence
 
+The combined candidate contains an OSPF export policy, a loopback input filter, and strict uRPF on the single-homed lab link. The acceptance record should keep their evidence separate. For export, the lab prefixes must appear as external LSAs and as OSPF routes on a neighbor; unrelated static routes must remain absent. For the RE filter, a new SSH session from `10.0.0.0/24` must work, OSPF neighbors must remain Full, and `re-drops` should account for blocked traffic. For uRPF, the return route to legitimate lab sources must use `ge-0/0/5`; review platform-reported RPF drops without assuming every platform exposes the same counter. If one check fails, identify its control before changing the candidate. Keep `commit confirmed` active until management access and each required path are verified, then confirm the commit and record the outputs. For the export check, compare the advertised external LSAs with the two intended lab subnets and check that unrelated static routes did not appear. For the filter, distinguish allowed traffic from counted drops: OSPF should remain Full, an approved management SSH source should connect, and the final `OTHER` term should account for unmatched traffic. For uRPF, confirm the reverse route for legitimate sources points to the arriving lab interface before treating a drop as spoofing. If one observation fails, keep it attached to its own configuration component instead of changing all three controls at once.
+
+:::predict After a confirmed test commit, OSPF external LSAs and Full neighbors are present, but a new SSH session from the approved management subnet fails and `re-drops` rises. Which part should be investigated first, and what should remain protected?
+Inspect the `PROTECT-RE` SSH term order, source-address match, and protocol/port conditions, then compare the client source with `10.0.0.0/24`. Keep the OSPF and uRPF evidence separate and do not confirm the candidate until management access and the remaining acceptance checks pass. Use the `commit confirmed` back-out behavior if access cannot be restored within the change window.
+:::
+
+:::warning Common pitfalls
 - **Exporting all static routes.** Always add a route filter or prefix list to an export policy.
 - **Forgetting OSPF or NTP terms in the `lo0` filter.** The implicit discard drops them, and adjacencies or time sync fail.
 - **Appending a term after the catch-all term.** It never matches; use `insert ... before`.
 - **Applying the RE filter on a physical interface.** Use `lo0` so it covers all host-bound traffic.
 - **Turning on strict uRPF without checking the paths.** Asymmetric links drop good traffic; use loose mode there.
 - **Committing without `commit confirmed`.** A filter mistake can lock out all remote access.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Write and apply an export policy under a protocol, with correct `from` and `then` statements.
 - Use `route-filter` match types such as `orlonger` correctly.
 - Build a `lo0` input filter that accepts needed traffic before a final discard.
 - Configure a policer and call it from a filter term.
 - Enable uRPF with `rpf-check` and choose loose mode for asymmetric paths.
 - Verify with the OSPF database, `show firewall` and interface statistics.
+:::
 
 ## Summary
 

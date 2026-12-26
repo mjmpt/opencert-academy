@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A junior engineer at a regional ISP picks up a ticket: "New customer ACME-17 needs 50 hosts. Use free space in 10.20.30.0/24. Also check why traffic to 10.20.30.10 goes to the wrong customer." The router already has routes for 10.20.0.0/16 (an old aggregate toward the core) and 10.20.30.0/26 (an existing customer). The engineer must pick a mask, confirm which route wins for 10.20.30.10, and propose a summary route for the core. The same ticket asks for an IPv6 /64 for the new customer from 2001:db8:10::/48. This lesson walks through every calculation.
+:::
 
 ## What you need to know
 
@@ -119,22 +119,87 @@ inet.0: 812 destinations, 820 routes (812 active, 0 holddown, 0 hidden)
 
 From 2001:db8:10::/48 there are 16 bits between /48 and /64, so 65,536 possible /64 subnets: 2001:db8:10:0::/64 through 2001:db8:10:ffff::/64. The team assigns 2001:db8:10:17::/64 to ACME-17, matching the customer number for readability.
 
-## Common pitfalls
+:::predict Junos reports `10.20.30.0/26` as the active match for destination `10.20.30.10`; the routing table also contains `10.20.0.0/16`. Which route explains the current forwarding, and why?
 
+**Answer:** The `10.20.30.0/26` route is more specific and therefore wins by longest match. Preference is compared only between routes for the same prefix, not between this /26 and the /16.
+:::
+
+```oca-lab
+{
+  "id": "jn-l-1.1b-subnet-and-longest-match",
+  "type": "branch",
+  "title": "Resolve the customer subnet and route",
+  "prompt": "Use the supplied synthetic prefix and route evidence to make the address plan.",
+  "trademark": "Illustrative JNCIA-Junos learning exercise using synthetic values.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The route table contains `10.20.0.0/16` toward the core and `10.20.30.0/26` toward an existing customer. A lookup for `10.20.30.10` selects the /26. Which explanation is correct?",
+      "choices": [
+        {
+          "label": "The /16 must win because an aggregate is preferred over a customer route.",
+          "verdict": "avoid",
+          "outcome": "The router already selected a more specific matching prefix; an aggregate does not override longest match.",
+          "explain": "Longest prefix is selected before route preference is compared."
+        },
+        {
+          "label": "The existing customer\u2019s `10.20.30.0/26` wins because it is the most specific matching route.",
+          "verdict": "best",
+          "outcome": "The target is within that block, so forwarding it to the existing customer is consistent with the route table.",
+          "explain": "`10.20.30.10` is inside the /26, which matches 26 destination bits instead of 16.",
+          "next": "second"
+        },
+        {
+          "label": "The free `10.20.30.64/26` block wins because it was reserved for ACME-17.",
+          "verdict": "avoid",
+          "outcome": "The destination `.10` is outside the `.64/26` block; the future allocation cannot match it.",
+          "explain": "Check the network and host ranges before choosing a matching route."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "ACME-17 needs 50 usable IPv4 addresses from `10.20.30.0/24`. The `.0/26` block is already in use. Which allocation fits without overlapping it?",
+      "choices": [
+        {
+          "label": "Assign `10.20.30.0/26`, since its 62 usable addresses meet the host count.",
+          "verdict": "avoid",
+          "outcome": "The size is sufficient, but that exact block belongs to the existing customer and would overlap its allocation.",
+          "explain": "A valid subnet must meet capacity and be unused in the address plan."
+        },
+        {
+          "label": "Assign `10.20.30.128/27`, because it provides 30 usable addresses.",
+          "verdict": "avoid",
+          "outcome": "The block is free but cannot serve 50 hosts.",
+          "explain": "Choose the smallest free prefix with at least 50 usable host addresses."
+        },
+        {
+          "label": "Assign `10.20.30.64/26`, which has 62 usable addresses and is a free aligned block.",
+          "verdict": "best",
+          "outcome": "The address range `.65` through `.126` fits 50 hosts and does not overlap the existing `.0/26`.",
+          "explain": "A /26 has six host bits and 62 usable addresses; `.64` is a /26 boundary."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Forgetting the minus 2.** 2^6 is 64, but only 62 addresses are usable in a /26.
 - **Starting a subnet on the wrong boundary.** 10.20.30.50/26 is a host address, not a subnet start. The subnet is 10.20.30.0/26.
 - **Summarizing non-contiguous or misaligned ranges.** A summary that covers networks you do not own can attract traffic you cannot deliver.
 - **Using preference to explain a longest match result.** A /26 static route and a /16 OSPF route are different prefixes. Preference is never compared between them.
 - **Compressing IPv6 with `::` twice.** It can appear only once in an address, or the address becomes ambiguous.
 - **Expecting IPv6 broadcast.** There is none; IPv6 uses multicast for one-to-many delivery.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Convert between decimal, binary and prefix length for masks.
 - Choose the smallest prefix that fits a host count and list the resulting subnets.
 - Decide whether networks can be summarized, and into which prefix.
 - Pick the route a router uses for a destination when several prefixes match.
 - Recognize valid IPv6 notation and the standard /64 subnet size.
+:::
 
 ## Summary
 

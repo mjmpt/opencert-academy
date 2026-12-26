@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 You have a two-hour window on Saturday at 06:00 to upgrade `edge-02`, the router that carries a branch office's internet access and site-to-site VPN. Change ticket CHG-5520 requires a recorded before and after health check, a tested way back, and a note of anything that changed. The branch manager has been told that the office will be offline for at most 20 minutes. This lab is the procedure the engineer follows, with the reasons behind each step. The same pattern works for any risky change, not only upgrades.
+:::
 
 ## What you need to know
 
@@ -132,21 +132,29 @@ An MTU mismatch reported in the trace explains ExStart. Once it is fixed, the tr
 
 Attach the pre and post files, the outage time measured in step 3, and the output of `show system commit`, which lists every commit in the window with its comment.
 
-## Common pitfalls
+### Worked diagnostic: a healthy router can still miss the back-out threshold
 
+During CHG-5520, `show version` confirms the new release and ping from the branch LAN succeeds, but `show ospf neighbor` has only three Full neighbors compared with four in the saved baseline. The branch manager's 07:20 decision time is approaching. The version string and one successful ping are not enough to call the upgrade healthy: a lost OSPF neighbor may remove routes used by another service. Compare the same pre-check and post-check outputs, inspect the affected neighbor and route summary, and determine whether the loss is understood and within the approved acceptance criteria. If not, follow the written back-out plan before the decision time. Preserve the observed outage duration and commit evidence. Use traceoptions only if a specific protocol question remains, limit the capture, and remove the configuration after diagnosis. Keep configuration and software recovery evidence distinct: the rescue configuration is for restoring configuration state, while an image rollback addresses a software problem. An off-box configuration copy protects against losing the device, but it does not prove that the prior software image is available. The ticket should name the selected recovery path and the person who will make the back-out decision.
+
+:::predict CHG-5520 shows the new version and a successful source-address ping, but OSPF Full neighbors fell from four to three and the 07:20 back-out decision time is near. What evidence should determine whether to continue?
+Compare the saved baselines, inspect the missing adjacency and route impact, and apply the approved acceptance criteria. A version match and one ping do not establish full service health. If the neighbor loss is not understood or the criteria fail, announce and execute the planned back-out before the decision time; record the result.
+:::
+
+:::warning Common pitfalls
 - **Capturing a baseline but not saving it.** Screen scrollback is lost when the session drops during the reboot.
 - **Comparing different commands before and after.** Use exactly the same commands so the comparison is fair.
 - **No decision time for back-out.** Windows overrun while people keep trying one more fix.
 - **Leaving traceoptions in the configuration.** They keep writing to disk and loading the RE.
 - **Testing only from the router itself.** Use the LAN `source` address to test the path users take.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Put the steps of a maintenance procedure in the right order.
 - Choose commands to capture and compare the state before and after a change.
 - Choose the right way back for a configuration or software problem.
 - Explain when to use traceoptions and why to remove them afterwards.
 - Use `show system commit` as evidence of changes.
+:::
 
 ## Summary
 

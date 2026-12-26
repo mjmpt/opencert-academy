@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retailer receives 40 new Juniper branch devices for a store refresh. The deployment team must stage them in the warehouse before shipping. The ticket says: "Each device needs a hostname, root password, management address, default route, DNS and SSH, then must be reachable from the NOC. Document which interface does what." The engineer on the staging bench has used Junos before but never set up a device from a factory-default state. This lesson covers what that state looks like, the minimum initial configuration, and how Junos names and structures interfaces.
+:::
 
 ## What you need to know
 
@@ -125,22 +125,36 @@ netops@store-114> ping 10.0.0.53 count 3
 
 `Admin up` means the interface is not disabled in the configuration. `Link up` means the physical layer is working. The `.0` line is the logical unit with its address.
 
-## Common pitfalls
+### Bench checklist before shipping
 
+A staged configuration is a claim about a particular hardware model, not a universal template. Before applying the example to the other 39 units, inventory the platform and inspect its interface list. A fixed branch router can expose a usable data port for staging, while another model may have `fxp0`, `em0`, or `me0` for out-of-band management. A name that is valid on one chassis may be absent on another. Record the selected management path with the serial number and deployment record so the field team does not connect a cable to a similarly named but unused port.
+
+Keep the interface description aligned with the physical cabling plan. The description in the sample states that `ge-0/0/0` reaches the staging switch. The unit address identifies the IP endpoint on that physical path. When an engineer sees a failed ping, this distinction narrows the next check: the physical interface can be administratively enabled but have no link, while an address or route can be wrong even when link is up. Verify the unit line and the physical line separately with `show interfaces terse`.
+
+Review the default route against the connected subnet. For the sample, `10.99.0.1` is in the `10.99.0.0/24` network configured on `ge-0/0/0.0`. This is a useful consistency check, but it does not prove that the next hop is actually present or forwarding. A ping to the gateway and a separate test toward an approved NOC target provide different evidence. DNS configuration also does not prove reachability to a named service; check both the configured resolver and the path to it.
+
+Do not infer a sitewide management design from the warehouse example. Confirm the device family, management VLAN, address allocation, gateway, and permitted SSH source before reusing the template. The ticket should identify which values are common and which are per-device. Preserve the staged candidate until the reviewer has compared it with the approved inventory, then record the committed hostname and interface mapping for the field handoff.
+
+:::predict Evidence: the staging device has no dedicated management port, `ge-0/0/0.0` is configured as `10.99.0.114/24`, and the default route points to `10.99.0.1`. Where does the address belong, and what does a successful unit check establish?
+Answer: the IPv4 address belongs under unit 0 and `family inet`; the unit output proves the configured logical address, while a separate gateway or NOC test is still needed to prove reachability.
+:::
+
+:::warning Common pitfalls
 - **Trying to commit before setting root authentication.** The commit fails on a factory-default device until a root password or key exists.
 - **Putting an IP address directly on the physical interface.** Addresses belong under `unit <n> family inet` or `family inet6`.
 - **Guessing the management interface name.** It differs by platform (`fxp0`, `em0`, `me0`, `vme`). Check with `show interfaces terse` first.
 - **Reading `ge-1/0/0` as port 1.** The first number is the FPC or member, not the port.
 - **Using `zeroize` when you only wanted a clean configuration.** Zeroize also erases logs and files. `load factory-default` affects only the candidate.
 - **Leaving root SSH open.** Use named accounts and `root-login deny`.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe the factory-default state and what must be set before the first commit.
 - List the items of a minimum initial configuration.
 - Decode an interface name into type, FPC, PIC and port.
 - Identify special interfaces such as `lo0`, `fxp0`, `irb` and `ae`.
 - Decide whether a setting is physical (interface level) or logical (unit level).
+:::
 
 ## Summary
 

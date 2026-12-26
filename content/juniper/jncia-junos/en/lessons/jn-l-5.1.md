@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Users at a distribution warehouse complain that nightly file transfers to the head office take twice as long as last month. The NOC graph shows the warehouse uplink at only 30 percent load, so bandwidth is not the cause. The ticket goes to the on-call engineer with a short note: "Find out what is wrong with the link or the router, and attach evidence." The engineer has SSH access to the warehouse router `wh-rtr-1` and 20 minutes before the next transfer starts. This lesson covers the tools used to answer that ticket: the device health commands, interface statistics, live monitoring, logs and the network utilities built into the Junos CLI.
+:::
 
 ## What you need to know
 
@@ -121,21 +121,94 @@ The CRC count rises again after clearing, and the rapid ping loses about 2 perce
 | Where on the path is the problem? | `traceroute` |
 | What packets reach the RE? | `monitor traffic interface` |
 
-## Common pitfalls
+### Build a before and after record
 
+A counter is most useful when its observation window is known. In the example, the engineer records the existing CRC total, clears the interface statistics, sends a bounded test, and reads the counter again. The increase of 41 CRC or alignment errors is evidence that damaged frames appeared during that interval. It is stronger than a large total with no baseline, because the total might have accumulated over months. Note the clear time, test duration, interface, source address and packet size in the ticket so a second engineer can repeat the observation.
+
+Loss and physical errors can coexist, but a ping result does not by itself identify the failing component. The low utilization graph makes simple saturation less likely, while renewed CRC errors make the physical link a sensible next investigation. Inspect the patch path, optic seating and far-end interface with the site team, then compare the router's counters after the approved repair. Avoid changing queue or CoS settings simply because a transfer is slow; output drops would support a congestion hypothesis, while CRC errors point elsewhere.
+
+Choose a tool that answers the question being asked. `show chassis alarms` checks reported hardware or software alarms. `show interfaces extensive` exposes detailed counters. `monitor interface` follows live interface rates, while `monitor start messages` follows new syslog entries. `monitor traffic interface` is a narrow view of packets handled by the Routing Engine, not a general capture of transit traffic. `ping` checks reachability and loss to a target; `traceroute` shows responding hops but can be affected by low-priority replies.
+
+Protect the diagnostic session and the integrity of its evidence. Stop a running monitor when its observation is complete. Do not leave repeated counter clears undocumented, since they erase the baseline another engineer may be using. Save only the output needed to support the ticket and avoid collecting unrelated payload or sensitive data. The final update should distinguish the observed facts, the likely cause, the action requested from the site, and the next measurement that will confirm whether the link has improved.
+
+:::predict Evidence: after clearing `ge-0/0/1`, the router records 41 new CRC or alignment errors and a bounded ping loses 2 percent, while the link graph shows 30 percent utilization. What is the best next investigation?
+Answer: investigate the physical path with the site team, including the patch and optic, preserve the counter interval and ping result, then repeat the same measurement after the repair.
+:::
+
+```oca-lab
+{
+  "id": "jn-l-5.1-counter-triage",
+  "type": "branch",
+  "title": "Turn a slow transfer report into a testable link finding",
+  "prompt": "Use bounded synthetic measurements and preserve their observation window in the ticket.",
+  "start": "baseline",
+  "nodes": {
+    "baseline": {
+      "prompt": "After a recorded clear, `ge-0/0/1` adds 41 CRC or alignment errors; a 2,000-packet test loses 2 percent, and utilization is 30 percent. What is the best next step?",
+      "choices": [
+        {
+          "label": "Preserve the timed results and ask the site to inspect the approved physical path, including patch and optic, before repeating the test.",
+          "verdict": "best",
+          "outcome": "The likely physical fault is investigated using evidence that can be compared after repair.",
+          "explain": "New CRC errors and packet loss support a physical-path check more than a bandwidth-only explanation.",
+          "next": "retest"
+        },
+        {
+          "label": "Increase bandwidth immediately because any packet loss proves the link is saturated.",
+          "verdict": "avoid",
+          "outcome": "The proposed change is unsupported by the current utilization and error evidence.",
+          "explain": "Loss can result from damaged frames; check the error class before changing capacity."
+        },
+        {
+          "label": "Clear counters repeatedly and report the latest total without times.",
+          "verdict": "avoid",
+          "outcome": "The baseline and observation interval are lost.",
+          "explain": "A counter delta needs a known start time and a bounded interval."
+        }
+      ]
+    },
+    "retest": {
+      "prompt": "The site reports that the approved patch and optic inspection is complete. What evidence should the engineer collect next?",
+      "choices": [
+        {
+          "label": "Repeat the same bounded counter and ping checks, record the new interval, and compare CRC growth and loss with the original.",
+          "verdict": "best",
+          "outcome": "The before and after results can show whether the observed symptom changed.",
+          "explain": "Use comparable measurements and keep the interval visible in the ticket."
+        },
+        {
+          "label": "Assume the repair worked because utilization remains below half capacity.",
+          "verdict": "avoid",
+          "outcome": "The original error and loss symptoms remain unverified.",
+          "explain": "Low utilization does not show that frame errors stopped."
+        },
+        {
+          "label": "Run `monitor traffic interface` and treat it as a capture of all transit flows.",
+          "verdict": "avoid",
+          "outcome": "The selected tool cannot establish that general transit view.",
+          "explain": "The command displays packets handled by the Routing Engine, not all PFE transit traffic."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Reading counters without a baseline.** Totals since boot can be months old. Clear, wait and re-read.
 - **Expecting `monitor traffic` to show transit flows.** It shows host-bound and RE-generated traffic only.
 - **Judging a link by load alone.** A link at 30 percent with 1 percent loss performs far worse than a busy clean link.
 - **Leaving `monitor start` running.** It keeps printing into your session; run `monitor stop`.
 - **Trusting traceroute delays as link delays.** Routers answer traceroute from the RE, at low priority, so one slow hop may be normal.
 - **Clearing counters without telling anyone.** Note it in the ticket so other engineers do not misread the numbers.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose the right `show` command for device health, alarms, storage and interface detail.
 - Interpret interface error counters such as CRC, framing, drops and carrier transitions.
 - Distinguish `monitor interface`, `monitor traffic interface` and `monitor start`.
 - Use `ping` and `traceroute` options to test a specific path or load.
+:::
 
 ## Summary
 

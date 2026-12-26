@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A security bulletin asks the network team to move all branch routers to a fixed Junos release within 30 days. The first attempt on a pilot router fails with "not enough space". On the same day, a lab router that had not been used for a year turns up, and nobody knows its root password. And during a building power test, an engineer simply pulls the power on a router, which then takes a long time to boot and reports a file system check. The team lead writes a short internal guide: how to upgrade, how to make room, how to shut down safely and how to recover root access. This lesson follows that guide.
+:::
 
 ## What you need to know
 
@@ -69,16 +69,7 @@ Junos runs on a file system with logs and configuration files being written all 
 
 ### Root password recovery
 
-If nobody knows the root password, it can be reset from the **console**. The general procedure is:
-
-1. Connect to the console port and reboot the device.
-2. Interrupt the boot process when prompted and boot into **single-user mode**.
-3. At the single-user prompt, type `recovery`. Junos starts the CLI with root privileges.
-4. Enter configuration mode, set a new `root-authentication` password and commit.
-5. Exit and let the device finish booting normally.
-
-The exact boot prompts and keys depend on the platform and release, and the Juniper documentation has the steps for each. The key fact is that recovery needs **physical console access**. That is why console ports must be physically secured and, where needed, protected with settings that restrict single-user access.
-
+Root password recovery is a privileged maintenance activity that requires authorized physical console access and a planned service interruption. The exact supported process depends on the platform and release. Follow the current Juniper procedure for the specific device under the organization's change and access controls. This lesson does not reproduce recovery steps. Protect the console path, identify the authorized operator, and document approval and service impact without recording credentials or recovery material.
 ## How it works in practice
 
 ### Upgrade runbook on the pilot router
@@ -117,21 +108,35 @@ Wait for the console message that the operating system has halted, then remove p
 | Known-good configuration | `request system configuration rescue save` |
 | Lost root password | Console, single-user mode, `recovery` |
 
-## Common pitfalls
+### Keep maintenance inside the approved window
 
+An upgrade is a sequence of gates rather than a single install command. Confirm that the target package is intended for the device's platform family, compare the published checksum, read the release notes for supported hardware and any intermediate release, and record the current version. Check storage before copying the package. A cleanup dry run shows which old files are candidates for removal; review that result before running cleanup so a useful diagnostic artifact is not discarded unexpectedly.
+
+Before the reboot, confirm that the change record includes the expected console access, the responsible operator, the recovery contact and the post-upgrade checks. A rescue configuration protects a known-good configuration state, while an off-box copy preserves a separate reference. They do not replace a supported software rollback or snapshot plan. Check the platform documentation to learn which rollback mechanism the specific device supports before the window begins. After the system returns, verify the release, alarms, interface state and management access, and keep the change open until the service owner confirms the expected behavior.
+
+Power commands reflect different operational outcomes. `request system reboot` restarts the system. `request system halt` shuts down the operating system and leaves the device powered so staff can switch it off after the console confirms the halt. `request system power-off` is for supported platforms that should power off. The work order should state which result is needed. A planned electrical test that requires removing power should not be handled by pulling a live cord while the file system is writing.
+
+Access recovery is a separate, controlled maintenance event. The supplied vendor procedure requires authorized physical console access and a planned reboot; the console path itself must be protected. Do not put credentials, recovery transcripts or private material in the change ticket. If no approved console operator is available, defer the recovery and escalate through the device owner. This preserves an auditable boundary and avoids turning a routine software window into an unapproved access change.
+
+:::predict Evidence: the pilot upgrade reports insufficient space, the release package must be verified, and the window includes a reboot with console access available. What preparation should happen before installation?
+Answer: inspect storage, review a cleanup dry run, read the platform release notes, verify the package checksum, preserve the approved configuration reference, and confirm console and rollback plans before adding the package.
+:::
+
+:::warning Common pitfalls
 - **Starting an upgrade without checking space.** The copy or install fails part way. Run `show system storage` and clean up first.
 - **Skipping release notes.** Some upgrades need an intermediate release or a newer boot loader.
 - **Upgrading without console access.** If the device does not come back, you cannot see why.
 - **Pulling power without halting.** It risks file system damage and lost changes.
 - **Thinking root recovery works over SSH.** It needs the console and a reboot.
 - **Installing a package without checking its checksum.** A corrupted download can fail mid-install.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the command that installs Junos software and the role of the `reboot` option.
 - Describe preparation steps for an upgrade: storage, rescue configuration, release notes.
 - Choose between reboot, halt and power-off for a situation.
-- Describe the root password recovery process and its need for console access.
+- Recognize that root password recovery is a controlled console maintenance task and that the platform-specific vendor procedure must be followed.
+:::
 
 ## Summary
 
@@ -139,5 +144,5 @@ Wait for the console message that the operating system has halted, then remove p
 - Prepare with storage checks, cleanup, a rescue save, release notes and console access.
 - `request system storage cleanup` frees space; use `dry-run` first.
 - Halt or power off from the CLI before removing power.
-- Root password recovery uses the console, single-user mode and `recovery`.
+- Root password recovery requires authorized console access and the supported platform-specific procedure.
 - Physical console security is part of device security.
