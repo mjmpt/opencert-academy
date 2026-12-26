@@ -1,15 +1,45 @@
 ---
-exam: github-actions
-lang: es
 id: ghactions-l-008
+exam: github-actions
+objective_ids:
+- gha-author-8
+lang: es
 title: Evaluar expresiones sin exponer secretos
-summary: Separe el procesamiento de expresiones del flujo de trabajo de la ejecución en el ejecutor y mantenga las entradas
-  no confiables fuera de los scripts.
+summary: Separe el procesamiento de expresiones del flujo de trabajo de la ejecución en el ejecutor y mantenga las entradas no confiables fuera
+  de los scripts.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/expressions
+  title: Expressions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - You need to use specific syntax to tell GitHub to evaluate an expression rather than treat it as a string
+  - You can evaluate expressions in workflows and actions
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/contexts
+  title: Contexts reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - use contexts with expressions to perform initial processing before the job is routed to a runner for execution
+  - When using the whole github context, be mindful that it includes sensitive information such as
+- url: https://docs.github.com/en/actions/reference/security/secure-use
+  title: Secure use reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - credentials being used within workflows have the least privileges required
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## Escenario
-
+:::brief Escenario
 Un proveedor de software acepta solicitudes de incorporación de cambios de colaboradores de la comunidad y ejecuta pruebas en cada propuesta. Un flujo de trabajo inserta directamente el título de la solicitud de incorporación de cambios en un comando de shell para etiquetar un informe de pruebas. Un título manipulado podría alterar el comando, y el equipo también quiere una condición de trabajo basada en metadatos modificados sin iniciar innecesariamente un ejecutor.
+:::
 
 ## Lo que necesita saber
 
@@ -78,22 +108,26 @@ Al revisar un flujo de trabajo, clasifique cada valor según dónde se consume. 
 
 Rastree cada valor no confiable desde su origen hasta su uso. Compruebe los campos de la carga útil del evento, las entradas de envío del flujo de trabajo y las salidas de trabajos anteriores. Determine si el valor solo se compara, se muestra, se usa como ruta o se interpreta como código. Si controla una ruta, restrínjalo a un directorio conocido y rechace las formas de recorrido de rutas. Si aparece en un comando, use una variable de entorno y comillas de shell, y después valídelo. Si selecciona un destino de implementación, compárelo con una lista de permitidos fija en lugar de aceptar texto arbitrario del usuario.
 
-## Errores comunes
+:::predict Evidencia: el título de una pull request se copia en un script `run:` mediante `${{ github.event.pull_request.title }}`, mientras que un `if` a nivel de job comprueba `${{ github.event.pull_request.draft }}`. ¿Qué valor se evalúa antes de asignar un runner y qué debe cambiar antes de que el título llegue a un comando shell?
+Respuesta: Actions evalúa el `if` de nivel job antes de asignar el job a un runner. Pasa el título mediante una variable de environment, entrecomilla su expansión en shell y valida el formato de etiqueta antes de usarlo.
+:::
 
+:::warning Errores comunes
 - **Suponer que cada campo `${{ }}` se ejecuta en el ejecutor.** Identifique la clave del flujo de trabajo y la etapa de evaluación antes de confiar en un valor.
 - **Insertar directamente un título o una rama en `run:`.** Páselo como dato mediante una variable de entorno y entrecomíllelo en el shell.
 - **Tratar las comillas como si bastaran para validar la entrada.** Aplique una comprobación de formato y longitud que se ajuste al consumidor.
 - **Imprimir un objeto de contexto para depurar un campo.** Registre un campo específico y seguro, y excluya tokens y secretos.
 - **Proporcionar credenciales de implementación a las comprobaciones de solicitudes de incorporación de cambios.** Mantenga la validación no confiable con privilegios mínimos y separe la implementación privilegiada.
 - **Creer que el enmascaramiento de secretos hace inofensiva su divulgación.** El enmascaramiento protege los registros; no autoriza a transmitir ni conservar el secreto.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Distinga la evaluación de expresiones por GitHub de la ejecución de comandos en un ejecutor.
 - Identifique los contextos disponibles antes de que se envíe un trabajo y consulte la disponibilidad para cada clave.
 - Reconozca que la interpolación directa de datos de eventos no confiables en código fuente de shell presenta un riesgo de inyección.
 - Elija variables de entorno, comillas y validación de entradas para manejar datos de forma segura.
 - Limite los secretos y los permisos de los tokens al paso mínimo necesario del flujo de trabajo.
+:::
 
 ## Resumen
 

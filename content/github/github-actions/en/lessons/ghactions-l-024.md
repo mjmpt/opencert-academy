@@ -31,9 +31,9 @@ status: draft
 exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company has built an action that applies standard labels and validates release metadata. Three groups want to use it: teams in the same organization, selected partner repositories, and unrelated customers. The platform lead must choose how to distribute each use without assuming that a Marketplace listing makes private code public or that a public repository grants access to company-only dependencies.
+:::
 
 ## What you need to know
 
@@ -81,22 +81,26 @@ The release process should preserve compatibility. For a nonbreaking correction,
 
 During an incident, identify the exact action reference used by the failing run. A Marketplace name alone is not enough to reconstruct what code ran. The workflow file and run metadata identify the repository and ref. If a tag has been moved, a full commit reference provides a stronger record of the code revision. Keep a record of approved references for critical deployment workflows and review unexpected changes before rerunning them.
 
-## Common pitfalls
+:::predict Evidence: internal teams need the action, selected partner repositories need controlled access, and unrelated customers should discover a separate reusable tool; the action contains company-only dependencies. Which distribution decision keeps each audience boundary explicit?
+Answer: use a private repository with approved access for internal and selected consumers, and publish a separate public action only if its source and dependencies are suitable for broad access; a Marketplace listing does not grant access to private dependencies.
+:::
 
+:::warning Common pitfalls
 - **Assuming Marketplace is required for reuse.** A repository reference can support reuse without a Marketplace listing.
 - **Treating a private repository as automatically accessible.** Verify organization policy and consumer access explicitly.
 - **Publishing internal material in a public action repository.** Review source, examples, endpoints, and history for sensitive information.
 - **Putting metadata only in a subdirectory and expecting automatic Marketplace listing.** Place listing metadata at the repository root when following the Marketplace flow.
 - **Using a floating reference for a controlled production dependency.** Follow the consumer's pinning policy and record the selected revision.
 - **Believing a Marketplace listing certifies safety.** Review code, permissions, maintainers, dependencies, and release history.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match a private repository to controlled internal reuse and validate consumer access.
 - Recognize that a public repository exposes source to a broad audience.
 - Distinguish public action hosting from Marketplace discovery.
 - Identify the root metadata requirement for Marketplace publication.
 - Explain why publication still requires versioning, documentation, and maintenance.
+:::
 
 ## Summary
 

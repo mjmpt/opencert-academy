@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: ja
 id: ghactions-l-025
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-actions-6
+lang: ja
 title: 安定したバージョン契約でアクションをリリースする
 summary: 互換性が伝わるリリースタグを選び、利用者が安全に採用できる参照を維持します。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/how-tos/create-and-publish-actions/using-immutable-releases-and-tags-to-manage-your-actions-releases
+  title: Using immutable releases and tags to manage your action's releases
+  checked: '2026-12-13'
+  expect:
+  - If your release contains breaking changes for existing workflows
+  - If your release contains new backwards-compatible functionality
+- url: https://docs.github.com/en/actions/how-tos/create-and-publish-actions/release-and-maintain-actions
+  title: Releasing and maintaining actions
+  checked: '2026-12-13'
+  expect:
+  - We recommend creating releases using semantically versioned tags
+  - Tagged releases can be published directly to GitHub Marketplace and consumed by workflows across GitHub
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 給与計算プラットフォームのチームは、署名済みビルドファイルをアップロードするアクションを保守しています。複数のリポジトリが `uses: acme/build-upload@v2` を通じてこのアクションを呼び出します。提案された変更の一つは入力名を変更してアーティファクトの配置を変え、もう一つは再試行条件だけを修正します。リリース担当者には、利用側が意図的にアップグレード動作を選べ、互換性のない変更が明確に分かる参照が必要です。
+:::
 
 ## 知っておくべきこと
 
@@ -79,21 +104,72 @@ steps:
 
 セキュリティ修正では、影響を受けるリリース範囲と修正済みリリースを文書化します。SHA で固定している利用者には明示的な更新が必要です。移動するエイリアスを使用する利用者は、後の実行で修正を受け取る可能性がありますが、それでもリリースノートを確認し、新しい動作が適切かを判断する必要があります。変更可能なタグは、インシデントの連絡に代わるものではありません。
 
-## よくある落とし穴
+:::predict 証拠: 利用者は `@v2` を参照しており、提案されたリリースでは必須入力を変更するため既存の呼び出し元が壊れる。バージョン契約を保つリリース方法はどれか。
+回答: 後方互換性のあるリリースでは `v2` 参照を維持する。破壊的な契約変更はレビュー後に新しいメジャー参照で公開し、変更を周知する。正確なリビジョンが必要な利用者は、レビュー済みの完全なコミット SHA を固定できる。
+:::
 
+```oca-lab
+{
+  "id": "ghactions-l-025-release-contract",
+  "type": "branch",
+  "title": "破壊的な action リリースを新しい契約の下で公開する",
+  "prompt": "合成した利用者とリリースタグの証拠を使い、互換性を維持する。",
+  "start": "breaking",
+  "nodes": {
+    "breaking": {
+      "prompt": "複数のリポジトリが `@v2` を使っている。提案された action リリースでは必須入力が変更され、それらの呼び出し元が壊れる。公開者はどう扱うべきか。",
+      "choices": [
+        {
+          "label": "`v2` エイリアスは互換性のあるリリースに維持し、破壊的な契約はレビュー後に新しいメジャー参照として公開する。",
+          "verdict": "best",
+          "outcome": "既存の呼び出し元は期待する契約を保ち、新しい利用者は変更後のインターフェースを選べる。",
+          "explain": "タグは利用者向けインターフェースの一部である。破壊的な入力変更には、意図的なバージョン境界が必要となる。",
+          "next": "pin"
+        },
+        {
+          "label": "呼び出し元やリリースノートを更新せずに `v2` を破壊的な実装へ移す。",
+          "verdict": "avoid",
+          "outcome": "既存のワークフローが、呼び出し元の編集も明確な移行手順もなく失敗する可能性がある。",
+          "explain": "可動エイリアスによって契約を暗黙に変えてはならない。"
+        }
+      ]
+    },
+    "pin": {
+      "prompt": "規制対象の利用者は、承認された更新まで正確な action リビジョンを固定したい。ワークフローではどの参照を使うべきか。",
+      "choices": [
+        {
+          "label": "常に最新の実装を提供するため `@main` を使う。",
+          "verdict": "avoid",
+          "outcome": "呼び出し元ワークフローを編集しなくても action のソースが変わり得る。",
+          "explain": "ブランチ参照は固定されたリビジョンを特定しない。"
+        },
+        {
+          "label": "意図した action リポジトリのレビュー済み完全コミット SHA を使い、通常の依存関係レビューを通じて更新する。",
+          "verdict": "best",
+          "outcome": "ワークフローはソースの正確なリビジョンを要求し、以後の変更も意図的に行われる。",
+          "explain": "SHA の出所を確認し、レビュー済みの更新を続ける。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **互換性を壊す変更をパッチと呼ぶ。** 入力または出力の契約が変わると、既存のワークフローが失敗する可能性があります。呼び出し側の視点で区分し、移行方法を用意します。
 - **バージョンらしいタグは移動できないと思い込む。** セマンティックラベルだけでは不変性は保証されません。リポジトリのリリース設定とタグの制御を確認します。
 - **リリース検証前にエイリアスを進める。** 呼び出し側が未レビューのコードを実行する可能性があります。検証の成功とリリース承認をタグ移動の条件にします。
 - **理由なく本番環境で `main` を使用する。** ブランチは実行の間に変更される可能性があります。ローカルポリシーに合った、レビュー済みのリリース参照またはコミット固定を優先します。
 - **契約の正確な変更内容を記載せずにリリースノートを公開する。** 利用者はアップグレードの影響を判断できません。変更された入力、出力、権限、移行作業を列挙します。
 - **SHA が信頼性の証明だと扱う。** SHA はコードを識別しますが、そのコードが安全であることは証明しません。採用する前に、来歴とソースをレビューします。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 既存のワークフロー呼び出し側との互換性に基づいて、変更をメジャー、マイナー、パッチに分類する。
 - リリース固有タグと保守されるメジャーおよびマイナーエイリアスの違いを説明する。
 - 再現性またはポリシーで固定が必要な場合に、固定コミット参照を選択する。
 - タグの意図しない移動を防ぐリリース制御を説明する。
+:::
 
 ## まとめ
 

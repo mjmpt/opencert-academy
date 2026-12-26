@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: ko
 id: ghactions-l-007
+exam: github-actions
+objective_ids:
+- gha-author-7
+lang: ko
 title: 워크플로 컨텍스트를 읽고 종속성을 고정합니다
 summary: 적절한 워크플로 단계에서 실행 메타데이터를 사용하고 액션 참조를 안정적으로 유지합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/contexts
+  title: Contexts reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - The github context contains information about the workflow run and the event that triggered the run
+  - You can use most contexts at any point in your workflow
+- url: https://docs.github.com/en/actions/reference/security/secure-use
+  title: Secure use reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Pin actions to a full-length commit SHA
+  - Pin references to actions to a commit SHA in your workflow files
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## 시나리오
-
+:::brief 시나리오
 지역 소매업체가 푸시와 풀 리퀘스트 후에 배포 워크플로를 실행합니다. 릴리스 기록에는 풀 리퀘스트가 병합된 경우를 포함해 트리거된 커밋과 브랜치가 식별되어야 합니다. 보안 검토에서 이동 가능한 버전 태그로 참조되는 액션도 발견되어, 팀은 프로덕션 배포 전에 신뢰할 수 있는 메타데이터와 종속성 제어를 마련해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -73,22 +98,26 @@ jobs:
 
 액션 고정은 별개의 제어입니다. 파일에 검토된 SHA가 있는지, 다른 호출에서 이동 가능한 태그를 사용하지 않는지 확인하세요. 저장소가 종속성 잠금 파일을 도입하면 같은 검토된 변경 사항에서 잠금 파일도 업데이트하고, 필요한 워크플로 호출이 문서화된 규칙에 따라 고정되었는지 확인하세요. 실행이 성공했다는 사실은 해당 실행이 완료되었음을 증명할 뿐, 액션 소스를 신뢰할 수 있거나 향후 업데이트도 안전하다는 점을 입증하지는 않습니다.
 
-## 흔한 실수
+:::predict 증거: `github.ref`가 `refs/heads/main`인 push에서만 프로덕션을 배포합니다. pull request도 workflow를 실행하며 checkout은 현재 이동 가능한 action tag를 사용합니다. 실행 기록과 action 소스를 명확히 유지하려면 어떤 확인이 필요합니까?
+답변: event 이름과 전체 브랜치 ref로 배포를 제한하고 `github.sha` 같은 필요한 실행 메타데이터만 기록하며, 이동 가능한 action tag를 의도된 repository에서 검토한 전체 commit SHA로 바꿉니다.
+:::
 
+:::warning 흔한 실수
 - **`github.ref`를 짧은 브랜치 이름으로 취급하기.** 태그와 풀 리퀘스트 ref를 의도적으로 처리할 수 있도록 전체 ref와 이벤트 유형을 비교하세요.
 - **`github.sha`가 항상 기여자의 헤드 커밋을 뜻한다고 가정하기.** 트리거 이벤트에 따라 해석하고, 감사에 필요한 경우 헤드 SHA를 별도로 캡처하세요.
 - **실행 ID를 소스 식별 정보와 혼동하기.** 배포 기록에는 커밋 SHA를 보관하고, 실행 ID는 워크플로 실행을 식별하는 데 사용하세요.
 - **디버깅 중 전체 컨텍스트 출력하기.** 필요한 필드만 선택하고 토큰이나 신뢰할 수 없는 이벤트 데이터가 노출되지 않도록 하세요.
 - **관련 없는 포크에서 복사한 SHA로 고정하기.** 저장소 출처를 확인하고 해당 소스를 검토하세요.
 - **오래된 고정값을 계속 방치하기.** 수정 사항과 호환 가능한 릴리스를 의도적으로 채택할 수 있도록 검토된 업데이트를 예약하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 실행, 이벤트, 브랜치, 리비전 또는 러너에 관한 질문에 답하는 컨텍스트 속성을 선택합니다.
 - 컨텍스트 사용 가능 여부가 워크플로 키와 실행 단계에 따라 달라지는 이유를 설명합니다.
 - 이벤트에 따라 브랜치, 태그, 풀 리퀘스트 및 풀 리퀘스트 대상 ref를 해석합니다.
 - 실행 식별자와 시도 번호를 커밋 식별 정보와 구분합니다.
 - 안정적인 액션 코드를 위해 전체 커밋 SHA 고정을 선택하고, 이에 필요한 업데이트 검토를 설명합니다.
+:::
 
 ## 요약
 

@@ -1,15 +1,39 @@
 ---
-exam: github-actions
-lang: pt-br
 id: ghactions-l-003
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-3
+lang: pt-br
 title: Dependências entre jobs e caminhos condicionais do fluxo de trabalho
-summary: Modele dependências e condições de jobs para que verificações obrigatórias sejam pré-requisitos para as publicações
-  e os diagnósticos tratem falhas.
+summary: Modele dependências e condições de jobs para que verificações obrigatórias sejam pré-requisitos para as publicações e os diagnósticos
+  tratem falhas.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  title: Workflow syntax for GitHub Actions
+  checked: '2026-12-13'
+  expect:
+  - jobs.<job_id>.needs
+  - if conditional
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/contexts
+  title: Contexts reference
+  checked: '2026-12-13'
+  expect:
+  - Contains the outputs of all jobs that are defined as a dependency
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa de agendamento médico publica uma aplicação web a partir de um monorepo. O fluxo de trabalho atual executa testes unitários, empacota a aplicação e implanta uma prévia para cada pull request. Uma falha no empacotamento não interrompe a implantação porque os jobs não têm relação de dependência. O gerente de releases precisa que os testes sejam pré-requisito para o empacotamento e que o empacotamento seja pré-requisito para a implantação da prévia, enquanto um job de diagnóstico continua sendo executado após falhas.
+:::
 
 ## O que você precisa saber
 
@@ -82,21 +106,33 @@ Uma implantação geralmente precisa de uma condição de branch ou evento além
 | Evitar que análises opcionais bloqueiem | `continue-on-error` | Registrar a falha e permitir que o trabalho configurado prossiga |
 | Preservar arquivos entre jobs | Enviar e baixar artefatos | Mover dados entre ambientes isolados de execução |
 
-## Armadilhas comuns
+### Revise os dois caminhos no grafo de dependências
 
+Para o workflow de agendamento, monte uma pequena tabela de execução antes de alterar o YAML. Registre o que deve acontecer quando os testes passam, falham ou são cancelados. Em caso de sucesso, a cadeia de dependências permite o empacotamento e depois a implantação de visualização. Se o teste falhar, o comportamento padrão das dependências impede o empacotamento e, portanto, a visualização não pode prosseguir. O job de diagnóstico tem outro objetivo e pode ser executado depois que o resultado do teste for conhecido. Sua condição deve ser específica o bastante para coletar evidências sem se tornar uma rota alternativa de implantação.
+
+Um job ignorado não é o mesmo que um job com falha. Um check obrigatório ignorado porque um filtro de caminho ou uma condição não correspondeu pode exigir tratamento diferente de um job que foi executado e retornou falha. Revise as expectativas de proteção de branch junto com as condições do workflow para que um gate de release ignorado não seja confundido com validação bem-sucedida. Se um job usa saídas de `needs`, confirme que o produtor realmente executou e declarou a saída. Se um job posterior precisar de um arquivo de pacote, transfira o artefato em vez de presumir que o grafo de dependências copiou o workspace do runner.
+
+Depois da alteração, inspecione uma execução bem-sucedida e uma execução de falha controlada fora de produção. Confirme que os diagnósticos são executados conforme o esperado, que a visualização continua bloqueada quando o job de empacotamento não tem sucesso e que nenhum job com segredos fica acessível por uma condição destinada apenas a relatórios. Essa revisão dos caminhos é mais precisa do que testar somente uma compilação bem-sucedida.
+
+:::predict Evidência: `preview` depende de `package`, `package` depende de `test`, e `diagnostics` depende de `test` com `if: ${{ always() }}`. Quando `test` falha, quais jobs devem prosseguir?
+Resposta: `package` e `preview` continuam bloqueados pela dependência malsucedida, enquanto `diagnostics` pode ser executado após o resultado do teste para coletar evidências; `always()` não deve ser adicionado à implantação.
+:::
+
+:::warning Armadilhas comuns
 - **Presumir que os jobs são executados sequencialmente porque estão listados nessa ordem no YAML.** Adicione `needs` para cada dependência exigida; a ordem das declarações, por si só, não estabelece um grafo de jobs.
 - **Presumir que `needs` transporta um diretório de compilação.** Os jobs podem usar executores diferentes. Transfira arquivos como artefatos ou reconstrua-os deliberadamente.
 - **Usar `always()` na implantação.** Isso pode permitir que trabalhos posteriores prossigam após a falha de um pré-requisito. Restrinja seu uso a diagnósticos ou limpeza e proteja a implantação com barreiras de sucesso.
 - **Colocar sintaxe de shell em uma condição do Actions.** As condições são expressões avaliadas pelo Actions antes do encaminhamento ao executor. Use o contexto e os operadores de expressão corretos.
 - **Definir `continue-on-error` em uma barreira obrigatória.** Isso altera se uma falha bloqueia o trabalho subsequente. Mantenha as verificações obrigatórias como bloqueadoras e documente as verificações opcionais.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Leia um fluxo de trabalho como um grafo de jobs, não como um script de cima para baixo.
 - Identifique a função de `needs` e os metadados disponíveis por meio de `needs`.
 - Preveja se as condições `if` são executadas no momento da orquestração do fluxo de trabalho ou no executor.
 - Diferencie um pré-requisito ignorado ou com falha de uma transferência de artefato.
 - Selecione uma função de status que permita diagnósticos sem ignorar uma barreira de implantação.
+:::
 
 ## Resumo
 

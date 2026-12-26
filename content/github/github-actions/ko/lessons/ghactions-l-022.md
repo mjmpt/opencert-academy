@@ -1,14 +1,40 @@
 ---
-exam: github-actions
-lang: ko
 id: ghactions-l-022
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-actions-3
+lang: ko
 title: 메타데이터와 명확한 파일 구조로 액션 계약을 구축합니다
 summary: 호출자가 안정적인 계약을 사용하도록 액션 메타데이터, 입력, 출력 및 런타임 파일을 정의합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax
+  title: Metadata syntax reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - action metadata files use YAML syntax
+  - the metadata filename must be either action.yml or action.yaml
+  - Specifies whether this is a JavaScript action, a composite action, or a Docker container action
+- url: https://docs.github.com/en/actions/tutorials/create-actions/create-a-javascript-action
+  title: Creating a JavaScript action (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Create a new file named action.yml
+  - basic components needed to create and use a packaged JavaScript action
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 플랫폼 팀은 빌드 레이블 단계를 여섯 개 저장소에 복사해 두었습니다. 복사본마다 입력 이름이 다르고, 한 저장소는 릴리스에 포함되지 않은 JavaScript 파일을 가리킵니다. 팀은 명확한 디렉터리 구조와 호출자가 이해하고 유지 관리할 수 있는 인터페이스를 갖춘 재사용 가능한 액션을 원합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -85,22 +111,26 @@ runs:
 | 복합 단계 | `runs.steps` | 작업에서 하나의 단계로 실행됩니다 |
 | 사용자 안내 | `README.md` | 사용법, 동작 및 가정을 설명합니다 |
 
-## 일반적인 문제
+:::predict 증거: 6개 repository가 같은 build-label action을 호출하지만 한 복사본은 다른 입력 ID를 사용하고 다른 하나는 선택한 release ref에 없는 파일을 `runs.main`으로 가리킵니다. 호출자를 이전하기 전에 무엇을 수정해야 합니까?
+답변: 공개 입력 및 출력 ID를 표준화하고 선택한 ref에 metadata 진입 파일과 패키징된 런타임 파일이 있는지 확인한 다음 README와 호출자를 같은 계약으로 갱신합니다.
+:::
 
+:::warning 일반적인 문제
 - **`action.yml`을 워크플로처럼 취급합니다.** 워크플로는 작업과 트리거를 정의합니다. 액션 메타데이터는 입력, 출력 및 액션 구현을 정의합니다.
 - **메타데이터가 배포되지 않은 소스를 가리킵니다.** 생성된 번들을 포함해 선택한 참조에 정확한 진입 파일이 있는지 확인합니다.
 - **복합 액션 입력이 자동으로 환경 변수가 된다고 가정합니다.** `inputs` 컨텍스트로 읽거나 단계의 `env`에 명시적으로 매핑합니다.
 - **출력을 선언했지만 설정하지 않습니다.** 구현이 출력을 기록하고 호출자가 일치하는 ID를 사용하는지 확인합니다.
 - **검증 없이 모든 입력을 필수로 설정합니다.** 메타데이터는 의도를 전달하며, 필수 데이터가 없을 때 코드는 유용한 오류를 표시해야 합니다.
 - **README에 다른 인터페이스를 문서화합니다.** 예시가 메타데이터의 ID 및 기본값과 일치하도록 유지합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 필수 메타데이터 파일 이름과 `name`, `description`, `inputs`, `outputs` 및 `runs`의 목적을 파악합니다.
 - JavaScript 메타데이터를 런타임 및 `main` 진입 파일에 연결합니다.
 - 복합 액션과 JavaScript 액션의 메타데이터 구조를 구분합니다.
 - 워크플로 호출에서 구현까지 입력 또는 출력 식별자를 추적합니다.
 - 로컬 액션 또는 릴리스 액션에 적절한 디렉터리 및 패키지 구조를 선택합니다.
+:::
 
 ## 요약
 

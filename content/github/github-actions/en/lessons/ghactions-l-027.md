@@ -29,9 +29,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software company runs pull request checks on GitHub-hosted Linux runners. Its deployment workflow also needs access to a private package registry and a database migration service. The infrastructure lead must choose between GitHub-hosted and self-hosted capacity, control tool setup, and keep production credentials away from general test jobs.
+:::
 
 ## What you need to know
 
@@ -109,22 +109,73 @@ For a self-hosted deployment runner, use an ephemeral machine or a reliable rese
 
 A capacity review should use runner queue time, active job count, and utilization. If jobs wait while all runners are busy, add capacity or reduce job demand after checking the cause. If runners are idle but jobs remain queued, inspect label matching and group access. A job that requests both `linux` and `arm64` cannot use a runner that has only `linux` and `x64`. The run history and runner diagnostics help distinguish a capacity shortage from a routing mismatch.
 
-## Common pitfalls
+:::predict Evidence: public pull requests need ordinary tests, while a trusted operator also needs an integration job to reach an internal staging service; the staging runner has persistent state. Which runner boundary is appropriate?
+Answer: run untrusted pull request tests on GitHub-hosted runners and restrict the staging self-hosted runner group to trusted repositories and operators, with reset or ephemeral execution and no unnecessary production credentials.
+:::
 
+```oca-lab
+{
+  "id": "ghactions-l-027-runner-trust-boundary",
+  "type": "branch",
+  "title": "Separate public validation from internal integration",
+  "prompt": "Use the synthetic runner access and workload evidence to choose a trust boundary.",
+  "start": "pool",
+  "nodes": {
+    "pool": {
+      "prompt": "Public pull requests need ordinary tests. A trusted operator needs an integration job on an internal staging network, and the self-hosted runner has persistent state. What should the platform team do?",
+      "choices": [
+        {
+          "label": "Use GitHub-hosted runners for untrusted pull request tests and a separate, restricted self-hosted group for the trusted staging job.",
+          "verdict": "best",
+          "outcome": "The internal network path is not exposed to arbitrary pull request code.",
+          "explain": "Separate runner pools by trust level and workload need.",
+          "next": "route"
+        },
+        {
+          "label": "Run both workloads on the same self-hosted runner because it already has the required tools.",
+          "verdict": "avoid",
+          "outcome": "Untrusted code can execute near internal connectivity and persistent state.",
+          "explain": "Convenience does not justify sharing a privileged runner boundary."
+        }
+      ]
+    },
+    "route": {
+      "prompt": "The staging job remains queued even though one self-hosted runner is online. The job requests `linux`, `x64`, and `staging-network`; the runner has only `linux` and `x64`. What should be checked?",
+      "choices": [
+        {
+          "label": "Remove all labels and grant every repository access to the runner group.",
+          "verdict": "avoid",
+          "outcome": "The job may route broadly without proving its staging capability or trust.",
+          "explain": "Keep routing labels and repository access narrow and aligned."
+        },
+        {
+          "label": "Verify that the runner is authorized through its group and has every requested label, including the documented staging capability.",
+          "verdict": "best",
+          "outcome": "The routing mismatch and repository access boundary are both reviewed.",
+          "explain": "All requested labels must match, and labels do not replace runner-group authorization."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Treating labels as access control. Labels select matching machines, while runner groups and repository policies control who can use them.
 - Running fork or public pull request code on a persistent internal runner. Separate trust boundaries and avoid exposing private network access to untrusted jobs.
 - Assuming GitHub-hosted images are immutable. Select or install required tool versions explicitly and check the version in the job log.
 - Installing production credentials in a runner image. Retrieve scoped credentials at runtime and prefer short-lived federation where available.
 - Scaling the fleet before measuring queues. Verify that matching runners are online and that workflows request the correct labels.
 - Using one runner pool for every environment. Separate high-trust deployment work from ordinary build and test work.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose hosted or self-hosted execution based on management, hardware, and network requirements.
 - Explain what `runs-on` labels do and why labels do not replace access controls.
 - Identify the operational duties that accompany self-hosted runners.
 - Select runner scope and groups to limit repository access.
 - Recognize why ephemeral machines and separate trust pools reduce cross-job exposure.
+:::
 
 ## Summary
 

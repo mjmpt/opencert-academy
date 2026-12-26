@@ -31,9 +31,9 @@ status: draft
 exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## Scenario
-
+:::brief Scenario
 A software team supports its command line tool on Ubuntu and Windows, across three runtime versions. A workflow shows six jobs, and one Windows job failed while the other five passed. The release manager needs to identify the exact runtime and operating system combination, then rerun only the affected job after a runner-specific fix.
+:::
 
 ## What you need to know
 
@@ -106,22 +106,32 @@ Before rerunning a job with side effects, inspect its steps. A build job that up
 
 Use the run summary to compare siblings. If Ubuntu and Windows both fail at `npm test` for Node.js 24 with the same assertion, investigate shared code. If only Windows fails before tests begin, inspect runner setup, path handling, shell behavior, or a platform-specific dependency. Avoid concluding that a matrix axis is responsible solely because one variant failed. The failure step and its log evidence should support that diagnosis.
 
-## Common pitfalls
+### Worked diagnostic: identify the failed matrix variant
 
+In the sample matrix, the five displayed jobs are the result of six base combinations minus the excluded Windows and Node.js 20 pair. A failure in Windows with Node.js 24 does not mean every Windows job is broken, and the screen order does not identify a variant reliably. Match the job name to both axis values, then inspect the first failing step. If setup-node completed and npm test reports a path assertion, the test output is more relevant than the runner label alone.
+
+Now compare the failed job with its siblings. If Ubuntu and Windows on Node.js 24 fail with the same assertion, investigate shared code or test assumptions. If only Windows fails and setup or path handling fails before tests begin, inspect platform-specific command behavior. Keep the distinction between diagnosis and validation: rerunning the failed job without a code change repeats the original workflow configuration and commit. To test a fix committed afterward, start a new run from that commit.
+
+:::predict Evidence: the matrix run has five jobs because Windows with Node.js 20 is excluded. Windows with Node.js 24 fails at npm test, while the other four jobs pass. A test-command fix is committed after the run. Should the operator rerun only the failed job from the old run to validate that fix?
+No. A failed-job rerun uses the original run context and commit, so it tests the old workflow contents. Start a new workflow run from the fix commit. First map the failure to the Windows and Node.js 24 variant, then use its first failed step and sibling results to decide whether the issue is platform-specific or shared.
+:::
+
+:::warning Common pitfalls
 - Counting only one axis misses the Cartesian expansion. Multiply the number of values across axes before applying exclusions.
 - Treating `include` as a simple append can misread entries that add fields to existing combinations. Check for collisions with original axis values.
 - Reading a job's position in the graph as its identity is unreliable. Use explicit matrix values in the job name or inspect the job details.
 - Rerunning an old job after a newer fix does not validate that fix. Start a new run for the commit containing the change.
 - Repeating deployment work without checking partial effects can publish twice or alter a live environment. Inspect completed steps and deployment state first.
 - Assuming one failed variant proves a runner defect skips application logs. Compare step output and environment evidence before assigning a cause.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Calculate the number of matrix jobs from axis values, then account for `include` and `exclude`.
 - Map a failed job to its operating system, runtime, or other matrix values.
 - Distinguish a single-variant failure from a failure shared across expansions.
 - Select a failed-job rerun when repeating only the failed expansion is appropriate.
 - Recognize that a rerun uses the original run's commit and context.
+:::
 
 ## Summary
 

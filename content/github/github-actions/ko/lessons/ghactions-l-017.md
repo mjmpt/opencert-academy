@@ -1,14 +1,45 @@
 ---
-exam: github-actions
-lang: ko
 id: ghactions-l-017
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-consume-5
+lang: ko
 title: 반복 가능한 리포지토리 설정을 위한 워크플로 템플릿 선택
 summary: 팀에 복사본, 시작점 또는 중앙에서 유지 관리되는 실행 방식이 필요한지에 따라 조직 워크플로 템플릿, 공개 스타터 워크플로 또는 재사용 가능한 워크플로를 선택합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/how-tos/reuse-automations/create-workflow-templates
+  title: Creating workflow templates for your organization (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - create a new repository named .github
+  - workflow-templates
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/use-workflow-templates
+  title: Using workflow templates (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Choose a workflow
+  - Click Configure
+- url: https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows
+  title: Reuse workflows (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - on must include workflow_call
+  - directly within a job
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 소프트웨어 그룹에 리포지토리가 35개 있으며, 새 팀은 워크플로를 만들 때마다 동일한 테스트 및 권한 설정을 빠뜨립니다. 플랫폼 팀은 Actions 설정 흐름에 승인된 시작 구성이 표시되기를 원합니다. 또한 팀이 공유 빌드 로직을 채택한 뒤에도 버그 수정이 적용되기를 원합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -108,22 +139,32 @@ jobs:
 
 배포 과정에서는 용도와 공개 범위에 따라 리포지토리를 분류합니다. 템플릿 카탈로그를 간결하게 유지하고, 메타데이터를 명확하게 작성하며, 임시 리포지토리에서 복사된 워크플로를 테스트합니다. 별도로 대표 호출 워크플로와 선택적 입력이 누락된 경우를 대상으로 재사용 가능한 워크플로를 테스트합니다. 설치 성공은 파일이 생성되었음을 보여 줄 뿐, 모든 프로젝트에 적합하다는 뜻은 아닙니다.
 
-## 일반적인 문제점
+### 작동 진단: 시작 템플릿 복사본과 공유 실행 구분하기
 
+새 repository가 플랫폼 팀의 시작 workflow를 선택하고 테스트 명령을 수정한 뒤 파일을 commit합니다. 이후 원래 template를 수정해도 해당 repository의 복사본은 바뀌지 않습니다. 팀이 중앙에서 유지 관리하는 배포 검증 순서를 원한다면 시작 template 변경은 적절한 유지 관리 경계가 아닙니다. 공유 job을 재사용 가능한 workflow로 옮기고 호출자가 문서화된 인터페이스를 사용하게 하세요. 새 repository가 초기 workflow를 만들도록 돕는 용도로는 시작 template를 유지합니다.
+
+로직을 옮기기 전에 로컬에 남아야 할 부분을 정하세요. 호출자는 여전히 trigger를 소유하고 선언된 입력이나 필요한 secret을 전달합니다. 호출된 workflow는 job 순서를 소유합니다. 호출자는 중앙 파일에 의존하므로 해당 파일을 변경할 때 참조 revision과 인터페이스를 검토하세요. 반복되는 step 시퀀스가 호출자 job 안에서 실행되는 경우에는 전체 job 순서를 중앙 소유하는 것보다 composite action이 더 적합합니다.
+
+:::predict 증거: repository들은 시작 workflow를 복사한 뒤 테스트 명령을 수정했습니다. 이제 플랫폼 팀은 한 배포 검증 job의 수정을 중앙에서 제공하려 합니다. 원래 template를 수정해야 합니까? 요구 사항에 맞는 재사용 경계는 무엇입니까?
+아니요. template를 수정해도 repository가 이미 commit한 복사본은 바뀌지 않습니다. 초기 설정용 template는 유지하고 공유 배포 job 순서를 job 수준에서 호출하는 재사용 workflow로 옮기세요. 입력과 secret을 문서화하고 각 호출자가 의도한 revision을 참조하게 합니다.
+:::
+
+:::warning 일반적인 문제점
 - **템플릿 편집이 기존 복사본도 업데이트할 것으로 기대합니다.** 템플릿은 대상 워크플로를 생성합니다. 이후의 중앙 수정 사항을 호출하는 워크플로에서도 실행해야 한다면 재사용 가능한 워크플로를 사용합니다.
 - **재사용 가능한 워크플로를 중첩된 workflows 디렉터리에 둡니다.** 재사용 가능한 워크플로 파일은 `.github/workflows` 바로 아래에 있어야 합니다. 그 안의 하위 디렉터리는 지원되지 않습니다.
 - **워크플로를 단계로 호출합니다.** 재사용 가능한 워크플로 참조 `uses`는 작업 워크플로를 나타내므로 작업에 배치해야 합니다. 액션 단계가 아닙니다.
 - **스타터 워크플로와 재사용 가능한 워크플로를 혼동합니다.** 스타터 워크플로는 새 파일의 기반을 제공하고, 재사용 가능한 워크플로는 실행 시 호출됩니다.
 - **템플릿 리포지토리의 공개 범위가 어디서나 액세스 권한을 부여한다고 가정합니다.** 비공개 또는 내부 템플릿의 공개 범위 호환성과 읽기 권한을 문서에서 확인합니다.
 - **템플릿에만 해당하는 전제를 드러내지 않습니다.** 복사한 파일을 구성한 뒤 브랜치 이름, 실행기 레이블, 명령, 시크릿 및 권한을 검토합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 팀에 복사할 시작점이 필요한지 공유 실행이 필요한지 판단합니다.
 - 조직 템플릿에 사용되는 `.github` 리포지토리와 `workflow-templates` 디렉터리를 파악합니다.
 - 조직 템플릿이 워크플로 파일과 메타데이터 파일의 쌍으로 구성됨을 알아봅니다.
 - `$default-branch` 자리 표시자가 유용한 경우를 설명합니다.
 - 템플릿 공개 범위와 재사용 가능한 워크플로 참조의 액세스 규칙을 구분합니다.
+:::
 
 ## 요약
 

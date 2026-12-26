@@ -1,14 +1,38 @@
 ---
-exam: github-actions
-lang: ko
 id: ghactions-l-019
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-consume-7
+lang: ko
 title: 정의를 잃지 않고 워크플로 일시 중지
 summary: 저장소 파일과 기록은 유지하면서 새 트리거를 중지하도록 워크플로를 비활성화합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows
+  title: Disabling and enabling a workflow (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - stop a workflow from being triggered
+  - doesn't cancel its existing runs
+- url: https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow
+  title: Manually running a workflow (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - workflow_dispatch
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 지역 소매업체는 API 변경 후 야간 재고 워크플로가 공급업체에 중복 업데이트를 보내고 있음을 발견합니다. 워크플로 파일에는 승인된 복구 절차도 포함되어 있으며, 팀은 공급업체가 수정 사항을 확인하면 자동화를 복원할 예정입니다. 사고 책임자는 검토와 추후 재활성화를 위해 정의를 보존하면서 오늘 이후의 트리거를 중지해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -71,21 +95,31 @@ gh workflow enable supplier-sync.yml
 
 티켓에는 비활성화한 워크플로, 변경을 수행한 사람, 새 트리거가 안전하지 않았던 이유, 재활성화를 허용하는 조건을 명시해야 합니다. 활성 실행에 관한 결정도 별도로 포함합니다. 이를 통해 한 팀은 워크플로가 중지되었다고 생각하는 반면 다른 팀은 작업이 여전히 데이터를 게시하는 것을 발견하는 모호한 인계를 방지할 수 있습니다.
 
-## 흔히 발생하는 문제
+### 작동 진단: 비활성화와 취소 구분하기
 
+supplier-sync.yml을 비활성화하면 새 trigger는 막지만 이미 대기 중이거나 실행 중인 job도 중단되었다고 증명하지는 않습니다. 사고 중 상태를 변경하기 전에 workflow, run, commit, 공급업체 응답을 기록합니다. 그런 다음 실행 목록에서 활성 job을 확인하고 남은 부작용을 검토하세요. 잘못된 업데이트가 반복될 수 있는 run만 취소합니다. 이 결정을 workflow 정의와 분리해 기록합니다. 정의는 검토와 이후 복구에 사용할 수 있게 유지합니다.
+
+다시 활성화할 때도 통제 조건이 필요합니다. 공급업체 담당자가 중복 업데이트 동작이 해결되었다고 확인하고 workflow 변경이 검토를 통과해야 의도적인 검증을 예약합니다. workflow_dispatch를 사용할 수 있고 운영자가 권한을 가졌다면 commit과 입력을 기록하고 완료까지 실행을 지켜본 다음 업데이트 한 건을 확인합니다. 비활성화 상태라고 해서 실행 중 요청이 취소되었다는 뜻은 아닙니다.
+
+:::predict 증거: 중복 업데이트 이후 supplier-sync.yml을 비활성화했지만 실행 목록에는 공급업체 업데이트 step에서 진행 중인 job 하나가 남아 있습니다. workflow 비활성화로 이 업데이트가 중지되었다고 볼 수 있습니까? 사고 책임자는 무엇을 해야 합니까?
+아니요. 비활성화는 새 trigger를 막지만 활성 실행이 중단되었다는 근거는 아닙니다. job의 남은 step과 외부 부작용을 확인하고 계속 진행하면 업데이트가 반복될 수 있을 때 취소합니다. 활성 실행 처리 결정을 별도로 기록하고 공급업체 수정과 통제된 복구 조건을 확인할 때까지 다시 활성화하지 마세요.
+:::
+
+:::warning 흔히 발생하는 문제
 - **비활성화하면 실행 중인 작업도 취소된다고 가정.** 실행 상태를 확인하고 남은 단계가 안전하지 않은 경우 특정 실행을 취소합니다.
 - **짧은 사고에 대응하려고 파일을 삭제.** 정의 보존과 간편한 복구가 중요하다면 워크플로 제어 기능을 사용합니다.
 - **비활성화된 상태에서 다시 실행하려고 함.** 실행이나 작업을 다시 실행하기 전에 워크플로를 활성화합니다.
 - **예약 실행이 없다는 것을 비활성화의 증거로 간주.** 문서화된 특정 사례에서 일정이 자동으로 비활성화될 수 있으므로 워크플로 상태를 확인합니다.
 - **검증 담당자 없이 재활성화.** 복구 조건을 합의하고 외부 서비스 담당자와 함께 첫 실행을 모니터링합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 워크플로의 활성화 상태와 YAML 정의의 존재를 구분합니다.
 - 나중에 다시 활성화할 예정인 일시 중지에는 비활성화를 선택합니다.
 - 비활성화해도 기존 실행은 취소되지 않는다는 점을 기억합니다.
 - 실행을 다시 실행하려면 먼저 워크플로를 활성화해야 합니다.
 - UI, REST API, GitHub CLI가 지원되는 관리 경로임을 파악합니다.
+:::
 
 ## 요약
 

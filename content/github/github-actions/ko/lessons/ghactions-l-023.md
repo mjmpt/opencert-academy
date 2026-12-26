@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: ko
 id: ghactions-l-023
+exam: github-actions
+objective_ids:
+- gha-actions-4
+lang: ko
 title: 액션 내부의 워크플로 명령
 summary: 워크플로 명령 구문과 환경 파일을 사용해 주석을 보고하고, 값을 마스킹하고, 출력을 안전하게 전달합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/using-workflows/workflow-commands-for-github-actions
+  title: Workflow commands for GitHub Actions
+  checked: '2026-12-13'
+  expect:
+  - add-mask
+  - GITHUB_OUTPUT
+- url: https://docs.github.com/en/actions/creating-actions/creating-a-composite-action
+  title: Creating a composite action
+  checked: '2026-12-13'
+  expect:
+  - GITHUB_OUTPUT
+  - composite
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## 시나리오
-
+:::brief 시나리오
 플랫폼 팀은 배포 메타데이터를 검증하는 복합 액션을 관리합니다. 형식이 잘못된 릴리스 식별자는 호출자의 실행에서 유용한 주석을 생성해야 하며, 생성된 다이제스트는 이후 단계에서 사용할 수 있어야 합니다. 이 액션은 로그에 나타나면 안 되는 짧은 수명의 값도 처리합니다. 팀은 로그 텍스트, 단계 출력, 지속되는 환경 설정을 혼동하지 않으면서 러너의 명령 인터페이스를 사용해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -97,22 +122,73 @@ runs:
 | 이 작업의 이후 단계 설정 | `GITHUB_ENV` | 후속 단계에 적용되며 현재 프로세스에는 적용되지 않습니다 |
 | 로그의 우발적 노출 감소 | `::add-mask::` | 로그의 값을 가리지만 파일이나 프로세스를 보호하지 않습니다 |
 
-## 흔한 문제
+:::predict 증거: composite action은 생성된 digest를 후속 step에 반환하고 잘못된 릴리스 label에 주석을 달며, 잠시 전달받는 민감 값을 로그에 노출하지 않아야 합니다. 올바른 범위의 runner mechanism은 무엇입니까?
+답변: 잘못된 label을 검증하고 실패 처리하며 digest는 `GITHUB_OUTPUT`에 쓰고 민감 값은 로그에서 숨깁니다. `add-mask`는 실수로 로그에 노출되는 일을 줄일 수 있지만 접근 제어는 아닙니다.
+:::
 
+```oca-lab
+{
+  "id": "ghactions-l-023-workflow-command-safety",
+  "type": "branch",
+  "title": "제어 데이터를 노출하지 않고 action 결과 반환하기",
+  "prompt": "가상 릴리스 metadata와 로그 증거를 사용하세요. action 상태, output 전달, secret 처리를 구분합니다.",
+  "start": "label",
+  "nodes": {
+    "label": {
+      "prompt": "action이 줄바꿈 뒤에 workflow 명령처럼 보이는 텍스트가 있는 `release-label`을 받습니다. 값은 유효한 릴리스 label이 아닙니다. action은 어떻게 해야 합니까?",
+      "choices": [
+        {
+          "label": "원시 값을 annotation 안에서 표준 출력으로 쓰고 계속 진행합니다.",
+          "verdict": "avoid",
+          "outcome": "값이 runner 명령 해석에 영향을 줄 수 있고 잘못된 작업이 계속됩니다.",
+          "explain": "runner에 보내기 전에 명령 내용을 검증하고 안전하게 인코딩합니다."
+        },
+        {
+          "label": "허용 형식에 맞는지 label을 검증하고 안전한 텍스트로 간결한 오류 annotation을 남긴 뒤 값을 사용하기 전에 0이 아닌 상태로 종료합니다.",
+          "verdict": "best",
+          "outcome": "잘못된 입력이 runner 명령 구문이 되지 않은 채 의도적으로 실패합니다.",
+          "explain": "신뢰할 수 없는 텍스트를 workflow 명령에 직접 넣으면 안 됩니다.",
+          "next": "digest"
+        }
+      ]
+    },
+    "digest": {
+      "prompt": "유효한 label의 경우 후속 호출자 step에 생성된 digest가 필요하고 action은 잠시 자격 증명을 전달받습니다. 어떤 처리가 적절합니까?",
+      "choices": [
+        {
+          "label": "자격 증명을 한 번 출력하고 나중에 mask를 등록한 뒤 digest를 `GITHUB_ENV`에 써서 모든 후속 job에서 사용합니다.",
+          "verdict": "avoid",
+          "outcome": "자격 증명이 이미 노출될 수 있고 environment 파일은 job 간에 데이터를 전달하지 않습니다.",
+          "explain": "나중에 mask를 등록해도 이전 출력을 보호하지 못합니다. 명시적 결과에는 output을 사용합니다."
+        },
+        {
+          "label": "digest를 `GITHUB_OUTPUT`에 쓰고 자격 증명을 로그에서 숨기며 `add-mask`는 실수로 노출되는 일을 줄이는 추가 수단으로만 사용합니다.",
+          "verdict": "best",
+          "outcome": "결과는 명시적인 action output이 되고 자격 증명은 의도적으로 로그에 기록되지 않습니다.",
+          "explain": "masking은 이후 로그 출력을 가리지만 파일이나 프로세스를 보호하지 않습니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 문제
 - **경고를 실패로 취급하기.** 주석은 사람에게 심각도를 알립니다. 단계를 실패시키려면 프로세스 종료 상태를 사용하세요.
 - **`GITHUB_ENV`에 기록하고 현재 셸이 바뀌기를 기대하기.** 러너는 이후 단계에 설정을 적용합니다. 같은 프로세스에서 값이 필요하면 셸 변수를 직접 설정하세요.
 - **출력이 작업 간에 자동으로 전달된다고 가정하기.** 단계 출력을 작업의 출력에 연결하고 `needs`를 통해 사용하세요.
 - **시크릿을 출력한 뒤 마스킹에 의존하기.** 처음부터 노출을 방지하세요. 마스킹은 로그 보호 수단일 뿐이며 순서 및 형식에 제약이 있습니다.
 - **입력을 셸 소스에 삽입하기.** 환경 변수를 통해 값을 전달하고, 검증한 다음, 확장 구문을 인용 처리하세요.
 - **임의의 콘텐츠에 고정된 여러 줄 구분자를 사용하기.** 구분자가 데이터와 충돌할 수 있습니다. 안전한 구분자를 선택하거나 파일 기반 방식을 사용하세요.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - stdout 워크플로 명령과 환경 파일 통신을 구분합니다.
 - 단계 출력과 환경 변수의 범위를 설명합니다.
 - 운영 결과에 맞는 주석과 종료 상태를 선택합니다.
 - 마스킹의 기능과 시크릿 보호를 대체할 수 없는 이유를 설명합니다.
 - 신뢰할 수 없는 값을 사용하는 안전하지 않은 명령 구성 방식을 식별합니다.
+:::
 
 ## 요약
 

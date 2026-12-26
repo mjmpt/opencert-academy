@@ -1,14 +1,50 @@
 ---
-exam: github-actions
-lang: ko
 id: ghactions-l-042
+exam: github-actions
+objective_ids:
+- gha-secure-10
+lang: ko
 title: 낭비나 위험을 늘리지 않고 워크플로 확장하기
 summary: 병목을 측정하고 안전한 병렬 실행을 선택하며 조치 가능한 결과를 보존해 워크플로 처리량을 개선합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions
+  title: Workflow syntax for GitHub Actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - max-parallel
+  - fail-fast
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/dependency-caching
+  title: Dependency caching (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Caching these files can speed up your workflow runs
+  - a job should always be able to re-download or regenerate these files
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency
+  title: Control the concurrency of workflows and jobs (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - 'cancel-in-progress: True'
+  - same concurrency group
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts
+  title: Workflow artifacts (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - pass files between jobs in a workflow
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 기기 회사는 각 릴리스를 세 가지 운영 체제와 네 가지 런타임 버전에서 테스트합니다. 이제 풀 리퀘스트 대기 시간이 길어져 개발자들이 작업을 다시 실행하고, 업무 시간에는 자체 호스팅 러너 풀이 포화 상태가 됩니다. 팀은 러너에 과부하를 주거나 실패를 숨기거나 문제가 있는 조합을 진단하는 데 필요한 증거를 누락하지 않으면서 피드백 시간을 단축해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -79,22 +115,32 @@ jobs:
 | 동시성 취소 | 새 검증으로 이전 브랜치 실행이 더 이상 필요하지 않은 경우 | 일부 배포에서는 취소가 안전하지 않음 |
 | 대상 테스트 선택 | 변경 영향 범위를 정확히 파악할 수 있는 경우 | 잘못된 필터는 필요한 검사를 제외할 수 있음 |
 
-## 흔한 문제
+### 측정된 핵심 경로 최적화하기
 
+device matrix는 운영 체제 세 개와 runtime 버전 네 개를 조합하므로 include 또는 exclude 규칙 전에는 조합 열두 개가 생깁니다. 병렬도를 높이기 전에 대기 시간, setup 시간, 테스트 실행 시간, artifact 전송을 비교합니다. self-hosted pool이 포화되어 대기가 병목이면 동시 조합을 늘려도 피드백이 더 느려질 수 있습니다. 한도 4는 명시된 편안한 용량에 맞지만 전체 wall-clock 시간은 늘 수 있습니다.
+
+실행 목적에 따라 fail-fast를 선택합니다. 일반 pull request에서는 결정적인 실패 후 중복 matrix 작업을 중지해 용량을 아낄 수 있습니다. 릴리스 적격성 평가에서는 유지 관리자가 전체 호환성 정보를 필요로 하므로 모든 조합을 완료하는 비용이 가치 있을 수 있습니다. 필수 보안 검사는 핵심 경로에 유지합니다. concurrency 취소는 이미 외부 시스템을 변경했을 수 있는 배포가 아니라 대체된 검증에만 사용합니다.
+
+:::predict 증거: 12개 조합 테스트 matrix의 지연 대부분은 job 네 개를 편하게 처리하는 self-hosted pool에서 대기하는 데 쓰입니다. 실행 시간은 안정적입니다. max-parallel을 12로 올리면 병목이 해결됩니까?
+아니요. 측정된 병목은 queue 포화이므로 한도를 높이면 수요가 늘지 대기열이 짧아지지 않습니다. 측정 용량에 맞춘 한도를 유지하고 setup, cache, artifact 전송, 테스트 시간은 핵심 경로의 별도 원인으로 조사합니다.
+:::
+
+:::warning 흔한 문제
 - **용량을 확인하지 않고 병렬 작업을 최대화함.** 고정된 러너 풀이 과도하게 사용되면 대기 시간이 늘어날 수 있습니다.
 - **`needs`이 파일을 공유한다고 가정함.** 작업 실행 순서를 정합니다. 출력을 전송하려면 아티팩트를 업로드하고 다운로드하세요.
 - **모든 이전 워크플로를 취소함.** 배포에 이미 부수 효과가 발생했을 수 있으므로 순서에 따라 완료해야 할 수 있습니다.
 - **모든 실행에서 fail-fast를 비활성화함.** 매트릭스 전체를 실행하면 리소스를 소비합니다. 전체 진단 범위가 필요한 실행에서만 사용하세요.
 - **신뢰할 수 있는 키 없이 출력을 캐시함.** 종속성과 플랫폼 입력을 포함하고 캐시가 없을 때도 정상적으로 처리할 경로를 유지하세요.
 - **검사를 지나치게 공격적으로 필터링함.** 공유 도구의 변경이 관련 없어 보이는 경로에 영향을 줄 수 있습니다. 광범위한 통합 검사를 유지하세요.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 임계 경로 시간, 대기 시간, 러너 용량을 워크플로 지속 시간과 연관 지으세요.
 - 독립 조합에는 매트릭스 병렬 실행을 사용하고 필요에 따라 `max-parallel`로 제한하세요.
 - `fail-fast`이 실패 후 남은 매트릭스 작업을 어떻게 변경하는지 설명하세요.
 - 복구해 재사용할 수 있는 입력에는 캐시를, 생성된 데이터에는 아티팩트를 선택하세요.
 - 이전 실행이 실제로 더 이상 필요하지 않은 경우에만 동시성 취소를 적용하세요.
+:::
 
 ## 요약
 

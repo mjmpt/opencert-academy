@@ -1,15 +1,51 @@
 ---
-exam: github-actions
-lang: pt-br
 id: ghactions-l-042
+exam: github-actions
+objective_ids:
+- gha-secure-10
+lang: pt-br
 title: Escale fluxos de trabalho sem multiplicar desperdício ou risco
-summary: Aumente a capacidade de processamento do fluxo de trabalho medindo gargalos, escolhendo paralelismo seguro e preservando
-  resultados úteis para ações futuras.
+summary: Aumente a capacidade de processamento do fluxo de trabalho medindo gargalos, escolhendo paralelismo seguro e preservando resultados úteis
+  para ações futuras.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions
+  title: Workflow syntax for GitHub Actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - max-parallel
+  - fail-fast
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/dependency-caching
+  title: Dependency caching (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Caching these files can speed up your workflow runs
+  - a job should always be able to re-download or regenerate these files
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency
+  title: Control the concurrency of workflows and jobs (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - 'cancel-in-progress: True'
+  - same concurrency group
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts
+  title: Workflow artifacts (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - pass files between jobs in a workflow
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa de dispositivos testa cada versão em três sistemas operacionais e quatro versões de runtime. Agora, as solicitações de pull aguardam tanto que os desenvolvedores executam os jobs novamente, enquanto o conjunto de runners auto-hospedados fica saturado durante o horário comercial. A equipe precisa reduzir o tempo de feedback sem sobrecarregar os runners, ocultar falhas ou descartar as evidências necessárias para diagnosticar uma combinação com problemas.
+:::
 
 ## O que você precisa saber
 
@@ -80,22 +116,32 @@ Para solicitações de pull, um grupo de concorrência baseado no fluxo de traba
 | Cancelamento por concorrência | Novas validações tornam obsoletas as execuções anteriores do branch | O cancelamento não é seguro em algumas implantações |
 | Seleção direcionada de testes | O impacto da alteração pode ser mapeado com precisão | Filtros incorretos podem omitir verificações necessárias |
 
-## Erros comuns
+### Diagnóstico guiado: otimizar o caminho crítico medido
 
+A matriz de dispositivos tem três sistemas operacionais e quatro versões de runtime, portanto cria doze combinações antes de regras include ou exclude. Antes de aumentar o paralelismo, compare o tempo na fila, o tempo de configuração, a duração dos testes e a transferência de artefatos. Se o pool self-hosted estiver saturado e a fila for o gargalo, adicionar combinações concorrentes pode atrasar o feedback. Um limite de quatro corresponde à capacidade confortável declarada, embora possa ampliar o tempo total.
+
+Escolha fail-fast conforme a finalidade da execução. Em pull requests comuns, interromper trabalho redundante da matriz após uma falha decisiva pode economizar capacidade. Para qualificação de release, concluir todas as combinações pode valer o custo porque as pessoas mantenedoras precisam do quadro completo de compatibilidade. Mantenha as verificações de segurança obrigatórias no caminho crítico. Cancele execuções por concorrência somente quando a validação antiga tiver sido substituída, não quando uma implantação talvez já tenha alterado um sistema externo.
+
+:::predict Evidência: uma matriz de teste de doze combinações passa a maior parte do tempo na fila de um pool self-hosted que executa quatro jobs confortavelmente; o tempo de execução permanece estável. Aumentar max-parallel para doze resolveria o gargalo?
+Não. O gargalo medido é a saturação da fila; elevar o limite aumentaria a demanda em vez de reduzir a espera. Mantenha um limite alinhado à capacidade medida e investigue configuração, cache, transferência de artefatos ou duração dos testes como fatores separados do caminho crítico.
+:::
+
+:::warning Erros comuns
 - **Maximizar os jobs paralelos sem verificar a capacidade.** O tempo na fila pode aumentar quando há excesso de demanda para um conjunto fixo de runners.
 - **Presumir que `needs` compartilha arquivos.** Ele ordena os jobs. Faça upload e download de um artefato para transferir os resultados.
 - **Cancelar todo fluxo de trabalho mais antigo.** Uma implantação pode já ter efeitos que precisam ser concluídos de forma ordenada.
 - **Desativar a interrupção rápida em todas as execuções.** Matrizes completas consomem recursos. Reserve esse comportamento para execuções que precisem de cobertura diagnóstica completa.
 - **Armazenar resultados em cache sem uma chave confiável.** Inclua entradas de dependências e de plataforma e mantenha um caminho limpo quando não houver dados no cache.
 - **Filtrar verificações de forma excessivamente agressiva.** Alterações nas ferramentas compartilhadas podem afetar caminhos que parecem não relacionados. Preserve uma cobertura ampla de integração.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Relacione o tempo do caminho crítico, o tempo na fila e a capacidade dos runners à duração do fluxo de trabalho.
 - Use o paralelismo da matriz para combinações independentes e limite-o com `max-parallel` quando necessário.
 - Explique como `fail-fast` altera o trabalho restante da matriz após uma falha.
 - Selecione caches para entradas reutilizáveis e recuperáveis e artefatos para dados produzidos.
 - Aplique o cancelamento por concorrência somente quando as execuções anteriores estiverem realmente obsoletas.
+:::
 
 ## Resumo
 

@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: ko
 id: ghactions-l-016
+exam: github-actions
+objective_ids:
+- gha-consume-4
+lang: ko
 title: 워크플로 실행, 로그 및 아티팩트 진단
 summary: 요약에서 작업 및 단계 로그까지 실행을 따라간 다음, 실행 및 보존 기간 정보를 활용해 아티팩트를 검색하고 평가합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/how-tos/monitor-workflows/use-workflow-run-logs
+  title: Using workflow run logs
+  checked: '2026-12-13'
+  expect:
+  - view, search, and download the logs for each job
+  - If the run failed, you can view and search the build logs
+- url: https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts
+  title: Downloading workflow artifacts
+  checked: '2026-12-13'
+  expect:
+  - You can download archived artifacts before they automatically expire
+  - By default, GitHub stores build logs and artifacts for 90 days
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## 시나리오
-
+:::brief 시나리오
 금융 애플리케이션 팀이 서명된 테스트 패키지를 생성한 후 야간 워크플로가 실패했다는 보고를 받습니다. 대기 중인 엔지니어는 실패한 단계를 찾고, 현재 시도와 이전 시도를 구분하며, 릴리스 조사를 위해 패키지를 가져와야 합니다. 저장소에는 이름이 비슷한 워크플로가 여러 개 있으므로 로그나 아티팩트를 공유하기 전에 올바른 실행을 식별하는 것이 중요합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -64,22 +89,79 @@ UI에서 문제를 조사할 때는 저장소, Actions, 워크플로, 실행, �
 
 증거를 공유할 때 엔지니어는 실패한 로그 줄의 영구 링크를 복사하고 실행 ID, 작업, 시도, 커밋 및 아티팩트 이름을 기록합니다. 링크를 사용하면 검토가 빨라질 수 있지만 액세스 권한을 부여하지는 않습니다. 외부 사고 검토자와 공유할 때는 승인되지 않은 공개 위치에 원시 로그나 패키지를 올리지 않고 팀의 액세스 절차를 따릅니다. 로그에는 운영 세부 정보가 포함될 수 있으므로 공유 범위를 사고 검토 대상에 맞춥니다.
 
-## 흔히 발생하는 문제
+### 작동 진단: 실행 시도 경계 보존하기
 
+릴리스 경고는 run 8123456789, job package, 그리고 필수 파일을 읽을 수 없어 발생한 서명 오류를 가리킵니다. 직전 build step은 통과했습니다. 먼저 정확히 그 실행과 첫 실패 step을 살피세요. 이름이 비슷한 최신 workflow부터 조사하지 마세요. 보고서가 package를 만든 동일 실행을 가리키는지 branch, event, commit, job, attempt를 확인합니다.
+
+테스트 보고서 artifact가 서명 성공을 증명하지는 않습니다. 업로드 step이 실행되었는지 확인하고 artifact 이름과 commit을 기록한 뒤 로그와 분리해 관리하세요. 일부 job만 다시 실행했다면 최신 시도의 archive에 이전 시도에서 실행된 job이 빠질 수 있습니다. 필요하면 이전 시도 로그를 가져오고 attempt 컨텍스트를 보존하세요. 실패한 줄에 대한 permalink는 동료가 검토를 시작하는 데 도움이 되지만 repository 읽기 권한은 여전히 필요합니다.
+
+:::predict 증거: run 8123456789에서 build step은 통과했고 필수 파일을 읽지 못해 package 서명이 실패했습니다. 이전 step에서 만든 테스트 보고서 artifact도 표시됩니다. 이 artifact로 서명된 릴리스 package가 있다고 볼 수 있습니까? 당직 엔지니어는 다음에 무엇을 확인해야 합니까?
+아니요. artifact는 테스트 보고서이며 서명이 완료되었다는 증거가 아닙니다. 실패한 서명 step과 앞선 setup을 확인하고 artifact 이름과 실행 commit을 검증하며 업로드가 실제로 실행되었는지 확인하세요. 실행이 일부만 재실행되었다면 전체 이력을 재구성할 때 이전 attempt 로그도 포함합니다.
+:::
+
+```oca-lab
+{
+  "id": "gha-016-run-artifact-boundary",
+  "type": "branch",
+  "title": "실패한 릴리스 실행과 artifact 추적하기",
+  "prompt": "가상 사고 증거: run 8123456789는 필수 파일을 읽지 못해 package 서명 단계에서 실패했습니다. build step은 통과했고 테스트 보고서 artifact가 표시됩니다. 무엇부터 확인할지 선택한 다음 일부 재실행을 어떻게 처리할지 결정하세요.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "가장 먼저 할 유용한 조사는 무엇입니까?",
+      "choices": [
+        {
+          "label": "이름이 비슷한 최신 workflow를 열고 모든 artifact를 다운로드합니다.",
+          "verdict": "avoid",
+          "outcome": "이름이 비슷한 최신 실행은 다른 commit일 수 있으며 보고된 서명 실패를 설명하지 않습니다.",
+          "explain": "repository, run ID, event, commit, job, attempt를 먼저 대조합니다."
+        },
+        {
+          "label": "정확한 실행을 열고 commit과 attempt를 검증한 다음 처음 실패한 서명 step과 앞선 setup을 확인합니다.",
+          "verdict": "best",
+          "outcome": "package 서명을 가정하지 않고 이름이 지정된 실행에서 가장 이른 관련 실패까지 증거를 따라갑니다.",
+          "explain": "실행 ID와 최초 실패 증거로 검토 중인 실행을 식별합니다.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "일부 job만 재실행되어 최신 archive에 다른 job이 없습니다. 사고 기록에는 무엇을 포함해야 합니까?",
+      "choices": [
+        {
+          "label": "workflow가 끝났으므로 최신 archive가 전체 이력이라고 간주합니다.",
+          "verdict": "avoid",
+          "outcome": "일부 재실행 archive에는 이전 attempt의 job이 빠질 수 있습니다.",
+          "explain": "로그를 재구성할 때 attempt 경계를 보존합니다."
+        },
+        {
+          "label": "필요한 이전 attempt 로그를 가져오고 run ID, artifact 이름, commit, attempt를 기록합니다.",
+          "verdict": "best",
+          "outcome": "서명된 package라고 주장하지 않고 테스트 보고서 artifact를 추적하며 누락된 로그 컨텍스트를 복원합니다.",
+          "explain": "로그는 실행 과정을 설명하고 artifact 이름과 commit은 보존 파일을 식별합니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔히 발생하는 문제
 - 커밋을 확인하지 않고 가장 최신 실행을 열면 다른 변경 사항을 분석할 수 있습니다. 알림과 브랜치, 이벤트, 커밋 및 시간을 대조합니다.
 - 관련 단계를 펼치기 전에 로그를 검색하면 검색 결과가 없을 수 있습니다. 단계를 펼친 다음 다시 검색합니다.
 - 빨간색으로 표시된 항목을 모두 근본 원인으로 보면 후속 실패를 놓칠 수 있습니다. 작업에서 처음 실패한 단계부터 확인합니다.
 - 부분 재실행 아카이브에 모든 작업의 이력이 포함될 것으로 예상하면 이전 시도를 놓치게 됩니다. 다른 시도의 아카이브도 다운로드합니다.
 - 워크플로가 실패했으니 아티팩트가 없다고 가정하면 업로드가 실행되었는지, 보존 기간이 만료되었는지 또는 액세스 권한이 없는지 간과할 수 있습니다.
 - 로그 영구 링크를 공유해도 저장소 액세스 권한이 부여되지는 않습니다. 받는 사람의 읽기 권한을 확인합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 저장소의 Actions 탭에서 특정 실행, 작업 및 단계로 이동합니다.
 - 펼쳐진 단계 로그와 실패 상태를 사용해 실행이 중단된 지점을 찾습니다.
 - 부분 재실행의 로그 아카이브에 다른 작업의 로그가 포함되지 않을 수 있는 이유를 설명합니다.
 - 실행 로그와 워크플로가 업로드한 아티팩트를 구분합니다.
 - 출력이 생성되지 않았다고 결론 내리기 전에 아티팩트 존재 여부, 권한 및 보존 기간을 확인합니다.
+:::
 
 ## 요약
 

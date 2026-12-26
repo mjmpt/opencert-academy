@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A payroll platform team maintains an action that uploads signed build files. Several repositories call it through `uses: acme/build-upload@v2`. A proposed change renames an input and alters the artifact layout, while another change only fixes a retry condition. The release owner needs references that let consumers choose deliberate upgrade behavior and that make incompatible changes visible.
+:::
 
 ## What you need to know
 
@@ -104,21 +104,72 @@ The release checklist covers contract review, tests against supported runner env
 
 For a security correction, document the affected release range and the fixed release. Consumers pinned to a SHA need an explicit update. Consumers using a moving alias may receive the correction on a later run, but should still inspect the release notes and confirm that the new behavior is appropriate. A mutable tag is not a substitute for incident communication.
 
-## Common pitfalls
+:::predict Evidence: consumers reference `@v2`, and a proposed release changes a required input in a way that breaks existing callers. Which release action preserves the version contract?
+Answer: keep the `v2` reference on a backward-compatible release, publish the breaking contract under a new major reference after review, and communicate the change; consumers needing an exact revision can pin a reviewed full commit SHA.
+:::
 
+```oca-lab
+{
+  "id": "ghactions-l-025-release-contract",
+  "type": "branch",
+  "title": "Keep a breaking action release behind a new contract",
+  "prompt": "Use the synthetic consumer and release-tag evidence to preserve compatibility.",
+  "start": "breaking",
+  "nodes": {
+    "breaking": {
+      "prompt": "Several repositories use `@v2`. The proposed action release changes a required input and breaks those callers. How should the publisher handle the change?",
+      "choices": [
+        {
+          "label": "Keep the `v2` alias on a compatible release and publish the breaking contract under a new major reference after review.",
+          "verdict": "best",
+          "outcome": "Existing callers retain the expected contract while new adopters can select the changed interface.",
+          "explain": "A tag is part of the consumer interface; a breaking input change needs a deliberate version boundary.",
+          "next": "pin"
+        },
+        {
+          "label": "Move `v2` to the breaking implementation without updating callers or release notes.",
+          "verdict": "avoid",
+          "outcome": "Existing workflows can fail without a caller edit or clear migration path.",
+          "explain": "A movable alias should not silently change the contract."
+        }
+      ]
+    },
+    "pin": {
+      "prompt": "A regulated consumer requires the exact action revision to remain stable until an approved update. What reference should its workflow use?",
+      "choices": [
+        {
+          "label": "Use `@main` because it always provides the most recent implementation.",
+          "verdict": "avoid",
+          "outcome": "The action source can change without a caller workflow edit.",
+          "explain": "A branch reference does not identify a fixed revision."
+        },
+        {
+          "label": "Use a reviewed full commit SHA from the intended action repository and update it through the normal dependency review.",
+          "verdict": "best",
+          "outcome": "The workflow requests an exact source revision and future changes remain deliberate.",
+          "explain": "Verify the SHA origin and maintain reviewed updates."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Calling a breaking change a patch.** Existing workflows can fail when an input or output contract changes. Classify from the caller's point of view and provide a migration path.
 - **Assuming a version-looking tag cannot move.** A semantic label alone does not enforce immutability. Check the repository's release settings and tag controls.
 - **Advancing an alias before release validation.** Callers may run unreviewed code. Gate tag movement on successful validation and release approval.
 - **Using `main` for production without a reason.** The branch can change between runs. Prefer a reviewed release ref or commit pin that matches local policy.
 - **Publishing release notes without the exact contract changes.** Consumers cannot judge upgrade impact. List changed inputs, outputs, permissions, and migration actions.
 - **Treating a SHA as proof of trust.** A SHA identifies code but does not establish that the code is safe. Review provenance and source before adopting it.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Classify a change as major, minor, or patch based on compatibility for existing workflow callers.
 - Explain how release-specific tags differ from maintained major and minor aliases.
 - Select a fixed commit reference when reproducibility or policy requires it.
 - Describe release controls that prevent accidental tag movement.
+:::
 
 ## Summary
 

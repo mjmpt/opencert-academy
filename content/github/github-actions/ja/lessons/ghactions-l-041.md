@@ -1,14 +1,44 @@
 ---
-exam: github-actions
-lang: ja
 id: ghactions-l-041
+exam: github-actions
+objective_ids:
+- gha-secure-9
+lang: ja
 title: 依存関係を安全に再利用し、有用なワークフローの証跡を保持する
 summary: 再利用可能な入力にはキャッシュ、実行結果にはアーティファクトを選び、運用上のニーズに合った保持設定を使用します。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/dependency-caching
+  title: Dependency caching (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Caching these files can speed up your workflow runs
+  - Use artifacts when you want to save files produced by a job
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts
+  title: Workflow artifacts (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - An artifact is a file or collection of files produced during a workflow run
+  - share that data with another job in the same workflow
+- url: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository
+  title: Managing GitHub Actions settings for a repository (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Configuring the retention period for checks, workflow runs, commit statuses, artifacts, and logs in your repository
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるソフトウェア会社では、すべてのプルリクエストでテストワークフローを実行しています。クリーンなホステッドランナーは毎回同じパッケージ依存関係をダウンロードし、リリースジョブは監査担当者向けに署名済みビルドとテストレポートをアップロードします。チームは、キャッシュを必須の入力にせずに実行を高速化し、リリース証跡の明確な保持ルールを定めたいと考えています。
+:::
 
 ## 知っておくべきこと
 
@@ -79,22 +109,79 @@ steps:
 | 一時的なコンパイラのダウンロードを保存する | 依存関係キャッシュ | 再利用でき、復旧可能である |
 | デプロイ用の認証情報を保存する | どちらも使用しない | シークレットは保護されたシークレット管理機能またはID連携フローに保存する |
 
-## よくある落とし穴
+### 診断例: キャッシュからの復元性と artifact の識別情報を確認する
 
+テストジョブのパッケージダウンロードディレクトリは再利用可能な入力なので、ロックファイルと関連プラットフォームに基づくキーを持つ依存関係キャッシュに適している。リリースパッケージとテストレポートは 一回の実行による出力なので、後続ジョブや監査担当者が正確なファイルを必要とする場合は artifact として保持する。どちらにも認証情報を保存しない。キャッシュヒットは正しさの証明ではない。クリーンなキャッシュミスでもパッケージマネージャーが依存関係を検証し、ビルドが成功する必要がある。
+
+後続処理で使う前に artifact のパスと実行 ID を確認する。複数のコミットが似た名前の artifact を生成するなら、release-evidence のようなファイル名だけでは足りない。適切であれば実行 ID またはコミット ID を含め、ダウンロードしたファイル一覧を調べ、保持期間が監査要件に合うことを確認する。リポジトリ設定の変更は既存 artifact の保持期間を遡及して延長しないため、必要な記録は承認済みアーカイブ手順で保存する。
+
+:::predict 証拠: npm ci は package-lock.json を使い、キャッシュなしでも実行できる。リリースジョブは正確な tarball と JUnit レポートを監査ステップに渡す必要がある。キャッシュにする出力と artifact として保持する出力はどれか。
+ロックファイルと関連プラットフォームをキーにした依存関係キャッシュに、再利用可能なパッケージマネージャーのダウンロードを保存する。生成した tarball と JUnit レポートは実行にひも付いた artifact として保持する。キャッシュミスでもインストールが成功する必要があり、artifact 名、ソースコミット、保持期間を記録する。
+:::
+
+```oca-lab
+{
+  "id": "gha-041-cache-artifact-boundary",
+  "type": "branch",
+  "title": "依存関係の再利用とリリース証拠を分ける",
+  "prompt": "合成した実行: npm ci は package-lock.json を読み取り、キャッシュデータなしでも成功する。リリースジョブは監査ジョブで調べる tarball と JUnit レポートを生成する。再利用可能な入力の保存先を選び、次に出力の保持方法を選ぶ。",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "チームは何をキャッシュすべきか。",
+      "choices": [
+        {
+          "label": "ロックファイルと関連プラットフォームをキーにしたパッケージマネージャーのダウンロード。",
+          "verdict": "best",
+          "outcome": "再利用時のセットアップが速くなり、ミス後も npm ci で依存関係を解決できる。",
+          "explain": "キャッシュは最適化であって必須入力ではない。",
+          "next": "second"
+        },
+        {
+          "label": "後続実行でビルドを省略できるよう、正確なリリース tarball をキャッシュする。",
+          "verdict": "avoid",
+          "outcome": "キャッシュは置き換え可能な再利用入力であり、正確なリリース出力のアーカイブではない。",
+          "explain": "キャッシュミスから復旧できるようにし、ロックファイルから再ビルドする。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "監査ジョブ向けに tarball とレポートをどう保持するか。",
+      "choices": [
+        {
+          "label": "依存関係キャッシュに入れ、監査まで残ると想定する。",
+          "verdict": "avoid",
+          "outcome": "キャッシュ項目は置き換え、削除、無効化される場合があり、必要なリリース記録を提供しない。",
+          "explain": "保持が必要な出力には artifact を使う。"
+        },
+        {
+          "label": "追跡可能な名前と監査要件に合った保持期間を付け、実行 artifact としてアップロードする。",
+          "verdict": "best",
+          "outcome": "artifact はこの実行で生成した出力を下流利用とレビューのために保持する。",
+          "explain": "ファイルにひも付く実行とコミットを記録する。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **キャッシュヒットを正しさの証明とみなす。** 現在のソースとロックファイルを引き続きテストする必要があります。キャッシュ内容は古い、または信頼できない可能性があります。
 - **ビルドの証跡をキャッシュに保存する。** キャッシュは削除されたり、別の内容に置き換えられたりする可能性があります。必要な出力はアーティファクトとしてアップロードしてください。
 - **変化する依存関係セットに同じキーを使う。** 関連するロックファイルのハッシュを含め、更新時に新しい完全一致キーが生成されるようにします。
 - **パッケージファイルと一緒にシークレットをキャッシュする。** キャッシュを読み取れる人は保存データを取得できます。認証情報を含めないでください。誤って含めたシークレットはローテーションします。
 - **ポリシーの上限を確認せずに保持期間を延ばす。** 組織やエンタープライズの設定によって、リポジトリで選択できる期間に上限が設けられる場合があります。
 - **ポリシー変更が過去の実行にも適用されると想定する。** 保持設定は新しく作成されるアイテムに適用されます。既存の証跡は個別に確認してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 再利用可能な依存関係にはキャッシュを、実行で生成されたファイルにはアーティファクトを選ぶ。
 - キャッシュミス時にもワークフローが正しく動作しなければならない理由を説明する。
 - 依存関係の入力に応じて変化するキャッシュキーを選ぶ。
 - 証跡の必要性、アクセス権、設定済みの上限に基づいて保持期間を適用する。
 - 通常のアーティファクトアクセスと管理者による保持期間の変更を分ける。
+:::
 
 ## まとめ
 

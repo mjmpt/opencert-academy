@@ -1,15 +1,39 @@
 ---
-exam: github-actions
-lang: es
 id: ghactions-l-014
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-consume-2
+lang: es
 title: Expandir anclas y alias de YAML en los flujos de trabajo
-summary: Siga las anclas y los alias de YAML documentados en los flujos de trabajo de GitHub Actions y revise sus efectos
-  en todos los trabajos.
+summary: Siga las anclas y los alias de YAML documentados en los flujos de trabajo de GitHub Actions y revise sus efectos en todos los trabajos.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations
+  title: Reusing workflow configurations (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - YAML anchors and aliases
+  - repeats that content in another location
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  title: Workflow syntax for GitHub Actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - workflow syntax
+  - jobs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un equipo de plataforma hereda un flujo de trabajo que define un mapa de entorno compartido en un trabajo y lo referencia desde otros dos trabajos. Durante la revisión de un incidente, parece que un trabajo usa una URL de producción, aunque el valor está definido cerca de un trabajo de pruebas. El revisor debe seguir el alias de YAML y confirmar el valor efectivo antes de decidir qué configuración presenta el flujo de trabajo a ese trabajo.
+:::
 
 ## Lo que necesita saber
 
@@ -71,22 +95,26 @@ Un registro práctico de revisión puede enumerar el ancla de origen, cada ubica
 
 Cuando una solicitud de incorporación de cambios modifica un ancla, busque el nombre del ancla y todos sus alias en el archivo completo del flujo de trabajo. Inspeccione la revisión del flujo de trabajo correspondiente a la confirmación que está revisando, en lugar de una copia distinta de la rama predeterminada. Después, ejecute la validación del flujo de trabajo del repositorio e inspeccione la ejecución resultante cuando se aplique el cambio. El análisis es útil para detectar errores de sintaxis, mientras que la revisión de los valores efectivos permite establecer el alcance y la intención del cambio.
 
-## Errores comunes
+:::predict Evidencia: un workflow usa un anchor YAML para reutilizar un fragmento de job. El editor analiza el documento, pero quien revisa ve que el alias expandido coloca una clave en una ubicación inesperada del job. ¿Qué demuestra el análisis correcto y qué debe verificar después?
+Respuesta: un análisis correcto demuestra sintaxis YAML válida, no una estructura o comportamiento correcto del workflow de GitHub. Inspecciona el mapping expandido frente al schema del workflow y confirma la configuración resultante del job mediante la validación de GitHub.
+:::
 
+:::warning Errores comunes
 - Tratar un alias como una cadena literal. Siga `*name` hasta el `&name` correspondiente y expanda el valor YAML referenciado.
 - Suponer que un analizador YAML genérico demuestra que GitHub Actions admite una construcción de flujo de trabajo. Use los patrones documentados de anclas y alias, y valide la sintaxis específica de GitHub.
 - Usar `<<` como mecanismo de combinación de flujos de trabajo. No dependa del comportamiento de las claves de combinación para configurar flujos de trabajo de GitHub Actions.
 - Revisar solo el trabajo donde se define un ancla. Busque todos los alias, porque un cambio compartido puede afectar a varios trabajos.
 - Confundir las anclas con los flujos de trabajo reutilizables o las acciones compuestas. Determine si la reutilización permanece dentro de un documento YAML, llama a otro archivo de flujo de trabajo o invoca una acción.
 - Suponer que un alias concede acceso a secretos o permisos. Resuelva el valor YAML y después revise el contexto de la expresión, los permisos del token y el acceso al entorno.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Identifique la definición del ancla y determine a qué nodo hace referencia un alias.
 - Expanda los alias documentados de mapas de entorno y trabajos completos para describir los valores reutilizados.
 - Siga todos los alias al revisar un cambio en un ancla compartida.
 - Distinga los patrones admitidos de anclas y alias de GitHub Actions de las funciones generales de YAML que no están documentadas como sintaxis de flujo de trabajo.
 - Distinga la reutilización de nodos YAML de los flujos de trabajo reutilizables y las acciones compuestas.
+:::
 
 ## Resumen
 

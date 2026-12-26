@@ -1,15 +1,39 @@
 ---
-exam: github-actions
-lang: pt-br
 id: ghactions-l-015
+exam: github-actions
+objective_ids:
+- gha-consume-3
+lang: pt-br
 title: Leia expansões de jobs de matriz e compare variantes
-summary: Associe cada job de matriz aos valores de suas variáveis, reconheça exclusões e adições e use novas execuções para
-  isolar uma variante com falha.
+summary: Associe cada job de matriz aos valores de suas variáveis, reconheça exclusões e adições e use novas execuções para isolar uma variante
+  com falha.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations
+  title: Running variations of jobs in a workflow
+  checked: '2026-12-13'
+  expect:
+  - A matrix strategy lets you use variables in a single job definition
+  - A job will run for each possible combination
+- url: https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs
+  title: Re-running workflows and jobs
+  checked: '2026-12-13'
+  expect:
+  - Re-runs use the privileges of the actor who initially triggered the workflow
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe de software oferece suporte à sua ferramenta de linha de comando no Ubuntu e no Windows, em três versões de runtime. Um workflow mostra seis jobs, e um job do Windows falhou enquanto os outros cinco foram aprovados. O gerente de lançamento precisa identificar a combinação exata de runtime e sistema operacional e, em seguida, executar novamente apenas o job afetado após uma correção específica do runner.
+:::
 
 ## O que você precisa saber
 
@@ -82,22 +106,32 @@ Antes de executar novamente um job com efeitos colaterais, inspecione suas etapa
 
 Use o resumo da execução para comparar os jobs correspondentes. Se Ubuntu e Windows falharem em `npm test` com Node.js 24 e apresentarem a mesma asserção, investigue o código compartilhado. Se apenas o Windows falhar antes do início dos testes, inspecione a configuração do runner, o tratamento de caminhos, o comportamento do shell ou uma dependência específica da plataforma. Evite concluir que um eixo da matriz é responsável apenas porque uma variante falhou. A etapa com falha e as evidências dos logs devem sustentar esse diagnóstico.
 
-## Armadilhas comuns
+### Diagnóstico guiado: identificar a variante da matriz com falha
 
+Na matriz de exemplo, os cinco jobs exibidos resultam de seis combinações-base menos o par excluído Windows e Node.js 20. Uma falha em Windows com Node.js 24 não significa que todos os jobs de Windows estejam quebrados, e a ordem na tela não identifica uma variante com segurança. Associe o nome do job aos dois valores dos eixos e inspecione a primeira etapa com falha. Se setup-node foi concluído e npm test informa uma asserção de caminho, a saída do teste é mais relevante do que o rótulo do runner.
+
+Agora compare o job com falha com seus equivalentes. Se Ubuntu e Windows com Node.js 24 falharem na mesma asserção, investigue o código compartilhado ou as suposições do teste. Se só Windows falhar e a configuração ou o tratamento de caminhos falhar antes do início dos testes, inspecione o comportamento de comandos específico da plataforma. Diferencie diagnóstico de validação: reexecutar o job com falha sem alteração de código repete a configuração e o commit originais do workflow. Para testar uma correção enviada depois, inicie uma nova execução a partir desse commit.
+
+:::predict Evidência: a execução da matriz tem cinco jobs porque Windows com Node.js 20 foi excluído. Windows com Node.js 24 falha em npm test, enquanto os outros quatro jobs passam. Uma correção do comando de teste foi enviada após a execução. O operador deve reexecutar somente o job com falha da execução antiga para validar essa correção?
+Não. Uma reexecução de job com falha usa o contexto e o commit da execução original, portanto testa o conteúdo antigo do workflow. Inicie uma nova execução do workflow a partir do commit da correção. Primeiro associe a falha à variante Windows e Node.js 24; depois use a primeira etapa com falha e os resultados das outras variantes para decidir se o problema é específico da plataforma ou compartilhado.
+:::
+
+:::warning Armadilhas comuns
 - Contar apenas um eixo ignora a expansão cartesiana. Multiplique a quantidade de valores entre os eixos antes de aplicar exclusões.
 - Tratar `include` como um simples acréscimo pode levar a uma leitura incorreta das entradas que adicionam campos a combinações existentes. Verifique se há conflitos com os valores dos eixos originais.
 - Usar a posição de um job no grafo como sua identificação não é confiável. Use valores explícitos da matriz no nome do job ou inspecione os detalhes do job.
 - Executar novamente um job antigo após uma correção mais recente não valida essa correção. Inicie uma nova execução para o commit que contém a alteração.
 - Repetir uma implantação sem verificar efeitos parciais pode publicar duas vezes ou alterar um ambiente ativo. Inspecione primeiro as etapas concluídas e o estado da implantação.
 - Presumir que uma única variante com falha prova um defeito do runner ignora os logs da aplicação. Compare a saída das etapas e as evidências do ambiente antes de atribuir uma causa.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Calcule a quantidade de jobs da matriz com base nos valores dos eixos e depois considere `include` e `exclude`.
 - Associe um job com falha ao sistema operacional, ao runtime ou a outros valores da matriz.
 - Diferencie uma falha de uma única variante de uma falha compartilhada entre expansões.
 - Selecione a opção para executar novamente jobs com falha quando for adequado repetir apenas a expansão com falha.
 - Reconheça que uma nova execução usa o commit e o contexto da execução original.
+:::
 
 ## Resumo
 

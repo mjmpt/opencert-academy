@@ -1,15 +1,40 @@
 ---
-exam: github-actions
-lang: es
 id: ghactions-l-009
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-9
+lang: es
 title: Edición de flujos de trabajo con herramientas conscientes del esquema
-summary: Use la autocompletación del editor y la validación de YAML para detectar errores en la estructura del flujo de trabajo
-  antes de enviar cambios.
+summary: Use la autocompletación del editor y la validación de YAML para detectar errores en la estructura del flujo de trabajo antes de enviar
+  cambios.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/find-and-customize-actions
+  title: Using pre-written building blocks in your workflow
+  expect:
+  - workflow editor
+  - GitHub Marketplace sidebar
+  checked: '2026-12-13'
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  title: Workflow syntax for GitHub Actions
+  expect:
+  - workflow syntax
+  - A workflow is a configurable automated process made up of one or more jobs
+  checked: '2026-12-13'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de software médico ha trasladado su flujo de publicación a `.github/workflows/release.yml`. Un desarrollador añade un paso de implementación, pero una clave mal escrita y un bloque `with` anidado incorrectamente hacen que la configuración prevista se ignore o se rechace. El ingeniero de plataforma necesita un proceso de revisión que detecte errores estructurales antes de ejecutar una publicación y que también compruebe el comportamiento en GitHub.
+:::
 
 ## Lo que necesita saber
 
@@ -76,20 +101,72 @@ Cuando GitHub muestre una anotación, anote la ruta del archivo y la línea ante
 
 Para mantener la coherencia del equipo, documente las comprobaciones obligatorias en la guía de contribución. Un repositorio puede ejecutar un linter o un validador de flujos de trabajo en integración continua, mientras los autores usan el autocompletado del editor durante la redacción. Estas comprobaciones se complementan. El resultado de la integración continua ofrece a los revisores evidencia reproducible de la revisión enviada, y el editor acorta el ciclo de comentarios mientras el autor escribe. Ninguna de las dos elimina la necesidad de inspeccionar los resultados reales de la ejecución después de un cambio que afecte al comportamiento en tiempo de ejecución.
 
-## Errores comunes
+:::predict Evidencia: el parser YAML acepta un workflow, pero el editor marca `with` con la misma indentación que `uses`; el historial no muestra ningún intento nuevo. ¿Qué comprobación debe guiar la primera corrección y qué evidencia se necesita para diagnosticar el comportamiento del runner?
+Respuesta: Usa el schema del workflow o la validación de GitHub para corregir el anidamiento de la entrada de la action. No hay comportamiento del runner que inspeccionar hasta que empiece una ejecución; después utiliza sus logs de event, job y step.
+:::
 
+```oca-lab
+{
+  "id": "ghactions-l-009-editor-validation",
+  "type": "branch",
+  "title": "Separar la estructura del workflow del comportamiento de ejecución",
+  "prompt": "Un cambio sintético de release tiene un parseo YAML correcto, pero un diagnóstico del editor relacionado con la forma del workflow. Sigue la evidencia antes de modificarlo.",
+  "trademark": "Ejercicio ilustrativo de GitHub Actions con evidencia sintética de un equipo.",
+  "start": "diagnostic",
+  "nodes": {
+    "diagnostic": {
+      "prompt": "El diagnóstico señala que `with` está junto a `uses` en vez de anidado bajo el step. No hay una ejecución registrada para esta revisión. ¿Qué debe inspeccionar primero quien revisa?",
+      "choices": [
+        {
+          "label": "Inspecciona el schema del workflow y el anidamiento alrededor del step de la action; después compara la estructura corregida con la referencia de sintaxis.",
+          "verdict": "best",
+          "outcome": "La revisión resuelve el error estructural específico del producto antes de esperar un log del runner.",
+          "explain": "Un parseo YAML no valida las claves del workflow de GitHub ni su ubicación.",
+          "next": "run-evidence"
+        },
+        {
+          "label": "Cambia la etiqueta del runner porque el workflow no tiene un registro de ejecución.",
+          "verdict": "avoid",
+          "outcome": "El cambio se dirige a la ejecución sin evidencia de que se haya asignado un job.",
+          "explain": "La ausencia de una ejecución y el fallo de un step del runner son estados distintos; primero resuelve el diagnóstico de validación del workflow."
+        }
+      ]
+    },
+    "run-evidence": {
+      "prompt": "Después de corregir el anidamiento, GitHub registra una ejecución y el step de build falla con un mensaje de herramienta ausente. ¿Qué evidencia responde ahora a la cuestión operativa?",
+      "choices": [
+        {
+          "label": "Usa el event de ejecución, el runner seleccionado y el log del step fallido para contrastar el requisito de la herramienta con ese environment.",
+          "verdict": "best",
+          "outcome": "La investigación pasa de la estructura estática al environment que ejecutó realmente el step.",
+          "explain": "Un log de ejecución puede mostrar qué step empezó y qué informó el runner."
+        },
+        {
+          "label": "Sigue editando la indentación YAML hasta que aparezca la herramienta en el runner.",
+          "verdict": "avoid",
+          "outcome": "Un cambio estructural no demuestra ni instala el software que falta en el runner.",
+          "explain": "Una vez iniciada la ejecución, usa la evidencia para distinguir problemas de schema de requisitos de runtime."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Considerar que un análisis de YAML correcto equivale a validar el flujo de trabajo.** Compruebe las claves específicas de GitHub con un esquema de flujos de trabajo o la validación de GitHub.
 - **Suponer que el autocompletado demuestra que existe una entrada de acción.** Confirme los metadatos de la acción y la revisión fijada.
 - **Copiar la sintaxis de Marketplace sin revisarla.** Inspeccione el repositorio de origen y la política local antes de añadir el paso.
 - **Confundir una advertencia del esquema con un error de ejecución.** Use el registro de ejecución para determinar si comenzó la ejecución.
 - **Asignar permisos amplios a todo el flujo de trabajo para un solo paso.** Cuando sea posible, establezca el permiso limitado en el ámbito del trabajo.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Distinga el análisis de YAML de la validación consciente de los flujos de trabajo.
 - Identifique cómo ayudan el editor de flujos de trabajo de GitHub y la barra lateral de Marketplace a crear un flujo de trabajo.
 - Use los metadatos y las referencias de sintaxis para confirmar las claves sugeridas y las entradas de acciones.
 - Reconozca que la validación estática no prueba el comportamiento del ejecutor ni la disponibilidad de secretos.
+:::
 
 ## Resumen
 

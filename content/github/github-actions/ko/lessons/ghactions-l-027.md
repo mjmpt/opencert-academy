@@ -1,14 +1,37 @@
 ---
-exam: github-actions
-lang: ko
 id: ghactions-l-027
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-enterprise-2
+lang: ko
 title: 호스팅 및 자체 호스팅 러너 운영
 summary: 신뢰 수준, 연결성, 유지 관리 요구 사항에 따라 러너 용량 선택 및 관리
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/runners/github-hosted-runners
+  title: GitHub-hosted runners reference
+  checked: '2026-12-13'
+  expect:
+  - The list of GitHub Actions IP addresses returned by the API is updated once a week
+- url: https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners
+  title: Adding self-hosted runners
+  checked: '2026-12-13'
+  expect:
+  - You can add a self-hosted runner to a repository, an organization, or an enterprise
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 의료 소프트웨어 회사는 GitHub 호스팅 Linux 러너에서 풀 리퀘스트 검사를 실행합니다. 배포 워크플로에는 비공개 패키지 레지스트리와 데이터베이스 마이그레이션 서비스에 대한 액세스도 필요합니다. 인프라 책임자는 GitHub 호스팅 용량과 자체 호스팅 용량 중 하나를 선택하고, 도구 설정을 제어하며, 프로덕션 자격 증명이 일반 테스트 작업에 노출되지 않도록 해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -86,22 +109,73 @@ jobs:
 
 용량 검토에는 러너 대기 시간, 활성 작업 수, 사용률을 활용해야 합니다. 모든 러너가 바쁜 동안 작업이 대기한다면 원인을 확인한 뒤 용량을 늘리거나 작업 수요를 줄입니다. 러너가 유휴 상태인데도 작업이 대기열에 남아 있다면 레이블 일치 여부와 그룹 액세스를 확인합니다. `linux` 및 `arm64`을 모두 요청하는 작업은 `linux` 및 `x64`만 가진 러너를 사용할 수 없습니다. 실행 기록과 러너 진단 정보로 용량 부족과 라우팅 불일치를 구분할 수 있습니다.
 
-## 일반적인 문제
+:::predict 증거: public pull request에는 일반 테스트가 필요하고 신뢰된 운영자는 내부 staging service에 연결할 integration job도 필요합니다. staging runner에는 지속 상태가 남습니다. 적절한 runner 경계는 무엇입니까?
+답변: 신뢰할 수 없는 pull request 테스트는 GitHub-hosted runner에서 실행하고 staging self-hosted runner group은 신뢰된 repository와 운영자로 제한합니다. 상태를 초기화하거나 ephemeral 실행을 사용하고 불필요한 production 자격 증명은 두지 않습니다.
+:::
 
+```oca-lab
+{
+  "id": "ghactions-l-027-runner-trust-boundary",
+  "type": "branch",
+  "title": "public 검증과 내부 통합 분리하기",
+  "prompt": "가상 runner 접근 및 workload 증거를 사용해 신뢰 경계를 선택하세요.",
+  "start": "pool",
+  "nodes": {
+    "pool": {
+      "prompt": "public pull request에는 일반 테스트가 필요합니다. 신뢰된 운영자는 내부 staging network에서 integration job을 실행해야 하고 self-hosted runner에는 지속 상태가 남습니다. 플랫폼 팀은 어떻게 해야 합니까?",
+      "choices": [
+        {
+          "label": "신뢰할 수 없는 pull request 테스트에는 GitHub-hosted runner를 사용하고 신뢰된 staging job에는 별도의 제한된 self-hosted group을 사용합니다.",
+          "verdict": "best",
+          "outcome": "내부 network 경로가 임의의 pull request 코드에 노출되지 않습니다.",
+          "explain": "신뢰 수준과 workload 요구에 따라 runner pool을 분리합니다.",
+          "next": "route"
+        },
+        {
+          "label": "필요한 도구가 이미 있으므로 두 workload를 같은 self-hosted runner에서 실행합니다.",
+          "verdict": "avoid",
+          "outcome": "신뢰할 수 없는 코드가 내부 연결과 지속 상태가 있는 환경에서 실행될 수 있습니다.",
+          "explain": "편의성이 권한 있는 runner 경계를 공유할 근거가 되지 않습니다."
+        }
+      ]
+    },
+    "route": {
+      "prompt": "self-hosted runner 한 대가 online인데 staging job이 계속 대기합니다. job은 `linux`, `x64`, `staging-network`를 요청하지만 runner에는 `linux`와 `x64`만 있습니다. 무엇을 확인해야 합니까?",
+      "choices": [
+        {
+          "label": "모든 label을 제거하고 모든 repository에 runner group 접근 권한을 줍니다.",
+          "verdict": "avoid",
+          "outcome": "staging 기능이나 신뢰성을 입증하지 않은 채 job이 광범위하게 전달될 수 있습니다.",
+          "explain": "라우팅 label과 repository 접근 범위를 좁게 유지하고 일치시킵니다."
+        },
+        {
+          "label": "runner가 group을 통해 승인되었는지와 문서화된 staging 기능을 포함해 요청된 모든 label이 있는지 확인합니다.",
+          "verdict": "best",
+          "outcome": "라우팅 불일치와 repository 접근 경계를 모두 검토합니다.",
+          "explain": "모든 요청 label이 일치해야 하며 label은 runner group 승인을 대체하지 않습니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 일반적인 문제
 - 레이블을 액세스 제어로 취급합니다. 레이블은 일치하는 머신을 선택하고, 러너 그룹과 리포지토리 정책은 누가 해당 머신을 사용할 수 있는지 제어합니다.
 - 포크 또는 공개 풀 리퀘스트 코드를 지속 상태가 있는 내부 러너에서 실행합니다. 신뢰 경계를 분리하고 신뢰할 수 없는 작업에 비공개 네트워크 액세스를 노출하지 마세요.
 - GitHub 호스팅 이미지가 변경되지 않는다고 가정합니다. 필요한 도구 버전을 명시적으로 선택하거나 설치하고 작업 로그에서 버전을 확인합니다.
 - 프로덕션 자격 증명을 러너 이미지에 설치합니다. 런타임에 범위가 제한된 자격 증명을 가져오고, 사용 가능한 경우 단기 페더레이션을 우선 사용합니다.
 - 대기열을 측정하기 전에 러너 집합을 확장합니다. 일치하는 러너가 온라인인지, 워크플로가 올바른 레이블을 요청하는지 확인합니다.
 - 모든 환경에 하나의 러너 풀을 사용합니다. 신뢰 수준이 높은 배포 작업과 일반 빌드 및 테스트 작업을 분리합니다.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 관리, 하드웨어, 네트워크 요구 사항에 따라 호스팅 실행 또는 자체 호스팅 실행을 선택합니다.
 - `runs-on` 레이블의 기능과 레이블이 액세스 제어를 대신할 수 없는 이유를 설명합니다.
 - 자체 호스팅 러너에 수반되는 운영 책임을 파악합니다.
 - 리포지토리 액세스를 제한할 수 있도록 러너 범위와 그룹을 선택합니다.
 - 임시 머신과 분리된 신뢰 풀을 사용하면 작업 간 노출이 줄어드는 이유를 파악합니다.
+:::
 
 ## 요약
 

@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company runs a pull request title check whenever a contributor opens or edits a pull request. A security review finds that the title is inserted directly into a Bash command, so crafted punctuation could alter the command the runner executes. The team needs the check to inspect the title while keeping it data, and the workflow should have no unrelated write access.
+:::
 
 ## What you need to know
 
@@ -99,22 +99,36 @@ The team then checks the event and job context. `pull_request` workflows should 
 | Pass as an action input | A maintained action is designed to process the value | Does the action handle the input safely and avoid unnecessary permissions? |
 | Direct expression in `run` source | Almost never appropriate for untrusted event data | Can a crafted value change shell syntax before execution? |
 
-## Common pitfalls
+### Review the complete data path
 
+The environment boundary protects the shell source from direct expression substitution, but the value still travels through a workflow, a process environment, and possibly a downstream program. Review that path end to end. Identify where the event value first enters the job, which step receives it, whether it becomes an argument or file content, and whether the receiving tool has its own parser. A safe handoff at one boundary does not guarantee safe handling at every later boundary.
+
+A title validator should state its accepted format and return a clear status. Keep the regular expression or validation logic fixed in repository-controlled code, and make the failure message useful without echoing the raw title. Test a valid ticket prefix, a missing prefix, a quote, a semicolon, whitespace, and a newline in synthetic inputs. The expected result is a pass only for values that meet the documented rule, while punctuation remains inert data. Include these cases in a small automated test so a future refactor does not reintroduce direct source interpolation.
+
+Review permissions alongside input handling. The workflow in this example reads repository content, so broad write scopes are unnecessary. If the job later posts a status, split that capability into the smallest job that needs it and grant only the status permission. Avoid passing secrets to the title check. A validation workflow triggered by contributor-controlled content should not check out and execute untrusted code under privileged credentials.
+
+Logs are part of the data path. Even when a value cannot alter shell syntax, it may contain markup, personal information, or text that causes confusing output. Prefer concise status messages and avoid dumping event payloads for convenience. When debugging, use synthetic values and targeted diagnostics rather than printing the full environment. Preserve the workflow revision and the tested input class in the ticket so the fix can be reviewed without storing hostile or sensitive text.
+
+:::predict Evidence: a title check passes `PR_TITLE` through `env` and quotes it, but a later step concatenates that value into a generated shell script and the job has `contents: write`. What two changes address the observed risks?
+Answer: keep the title as data through the later operation by using a safe argument or input interface and validating its format, and reduce the job token to the minimum required read permission. The initial environment handoff does not make later source generation safe.
+:::
+
+:::warning Common pitfalls
 - **Quoting the expression in the `run` block.** Expression interpolation occurs before shell parsing. Move the value into `env` and quote the variable reference.
 - **Assuming the environment makes all uses harmless.** A downstream utility can interpret a value as a pattern or query. Validate according to that utility's interface.
 - **Using a broad cleanup rule as validation.** Deleting punctuation can change meaning and still leave unsafe forms. Define the accepted format and reject values outside it.
 - **Giving a linter write access because another job needs it.** Split jobs and assign each only the permissions it needs.
 - **Printing the entire untrusted value on failure.** Prefer a short policy message. Inspect logs for unexpected disclosure from tools.
 - **Treating a safe title check as proof that a privileged trigger is safe.** Review checkout behavior, trigger context, secrets, and token scope separately.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recognize event context values as untrusted when contributors can control them.
 - Explain why interpolating such a value into `run` can change the shell program before execution.
 - Choose an environment variable or an action input to pass data separately from script source.
 - Apply validation to the intended input format and quote shell variable expansions.
 - Limit token permissions and avoid exposing secrets to jobs that process untrusted contributions.
+:::
 
 ## Summary
 

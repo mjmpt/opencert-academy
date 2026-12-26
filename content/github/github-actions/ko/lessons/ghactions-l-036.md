@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: ko
 id: ghactions-l-036
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-secure-4
+lang: ko
 title: 워크플로 토큰의 범위를 작업에 맞게 설정하기
 summary: 실행마다 발급되는 GITHUB_TOKEN을 이해하고, 필요한 저장소 권한만 부여하며, 해당 토큰의 권한이 충분하지 않을 때는 GitHub App 또는 PAT를 선택합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/tutorials/authenticate-with-github_token
+  title: Use GITHUB_TOKEN for authentication in workflows (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Use the permissions key in your workflow file to modify permissions for the GITHUB_TOKEN
+  - minimum required permissions
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  title: Workflow syntax for GitHub Actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - permissions
+  - The permissions are then adjusted based on any configuration within the workflow file
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 문서 저장소에는 링크를 확인하는 워크플로 하나와 지원 양식으로 제출된 이슈에 레이블을 지정하는 워크플로 하나가 있습니다. 링크 검사기에는 저장소 콘텐츠 권한만 필요하고, 레이블 지정 작업에는 이슈 쓰기 권한이 필요합니다. 보안 팀은 두 작업 모두 광범위한 토큰 권한을 상속한다는 사실을 발견하고, 기본 제공 `GITHUB_TOKEN`의 개념과 수명 주기, 최소 권한 권한 설계를 명확히 설명해 달라고 요청합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -74,22 +99,32 @@ jobs:
 | GitHub App 설치 토큰 | 설치 및 권한 경계가 적용되는 앱 ID | 선택한 저장소 또는 통합이 필요한 관리형 자동화 |
 | 개인 액세스 토큰 | 설정된 계정 또는 저장소 접근 권한을 갖는 사용자 연결 자격 증명 | 승인된 대안으로 해결할 수 없는 특정 작업 |
 
-## 흔히 발생하는 문제
+### 작동 진단: 두 job의 token 권한 분리하기
 
+link checker와 issue labeler는 같은 workflow를 공유하지만 같은 token 권한이 필요하다는 뜻은 아닙니다. checker는 추적 파일을 읽으므로 workflow의 contents 읽기 기본 권한을 사용할 수 있습니다. labeler는 label을 추가하기 위해 issues 쓰기 권한이 필요하지만 contents 쓰기는 필요하지 않습니다. workflow와 job 수준에서 유효한 권한을 검토하세요. job 수준 권한 mapping은 해당 job이 받는 권한을 바꾸며 생략된 권한은 none이 됩니다.
+
+보이는 token 입력만이 아니라 각 job에서 실행되는 코드도 확인합니다. workflow가 with를 통해 전달하지 않아도 action은 github.token에 접근할 수 있습니다. 신뢰할 수 없는 action이 쓰기 권한이 있는 labeler job에서 실행되면 job token 접근도 위험에 포함됩니다. 권한을 넓히기 전에 job을 분리하거나 신뢰할 수 없는 action을 읽기 전용 job으로 옮기세요.
+
+:::predict 증거: check-docs는 추적 파일만 읽고 label-issue는 issue label을 추가해야 합니다. 현재 workflow는 두 job에 모두 contents: write와 issues: write를 부여합니다. 명시된 작업에 맞는 권한 변경은 무엇입니까?
+workflow에는 읽기 전용 contents 기본 권한을 설정하고 issues: write는 label-issue에만 부여합니다. checker에는 쓰기 권한이 필요 없고 labeler에는 contents: write가 필요하지 않습니다. 쓰기 권한 job의 모든 action이 context를 통해 github.token에 접근할 수 있으므로 검토합니다.
+:::
+
+:::warning 흔히 발생하는 문제
 - **모든 작업에 동일한 접근 권한이 필요하다고 가정합니다.** 읽기 전용 기본 권한을 설정하고 쓰기 작업을 수행하는 작업에만 추가 접근 권한을 부여하세요.
 - **권한 오류를 해결하려고 `write-all`을(를) 사용합니다.** 실패한 API 작업을 파악하고 해당 작업에 필요한 구체적인 권한을 부여하세요.
 - **액션에 토큰을 명시적으로 전달하지 않으면 액션이 토큰을 볼 수 없다고 생각합니다.** 액션은 `github.token`에 접근할 수 있습니다. 작업 내 모든 액션을 토큰의 신뢰 경계에 포함해 취급하세요.
 - **같은 저장소에서 하는 일반 작업에 PAT를 사용합니다.** 먼저 `GITHUB_TOKEN`을(를) 사용하고 필요한 최소 권한을 설정하세요.
 - **PAT를 실행 범위 토큰으로 취급합니다.** PAT에는 별도의 수명 주기, 소유자, 범위, 폐기 요건이 있습니다.
 - **워크플로 YAML이 엔터프라이즈 정책을 덮어쓴다고 가정합니다.** 조직 및 저장소 설정에서 실행에 허용되는 권한을 제한할 수 있습니다.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - `GITHUB_TOKEN`이(가) 워크플로 작업에 제공되며 권한을 설정할 수 있음을 설명합니다.
 - 생략된 권한의 효과를 포함해 워크플로 수준 및 작업 수준 권한 맵을 파악합니다.
 - 이슈 변경에 필요한 `issues: write`처럼 API 작업에 맞는 최소 권한을 선택합니다.
 - Actions 앱 토큰과 사용자 연결 PAT를 구분하고 자격 증명 수명 주기의 위험을 파악합니다.
 - 액션은 명시적 입력이 없어도 컨텍스트를 통해 토큰에 접근할 수 있음을 기억합니다.
+:::
 
 ## 요약
 

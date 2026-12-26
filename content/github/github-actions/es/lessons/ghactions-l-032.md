@@ -1,15 +1,40 @@
 ---
-exam: github-actions
-lang: es
 id: ghactions-l-032
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-enterprise-7
+lang: es
 title: Consuma y administre la configuración del flujo de trabajo de forma segura
-summary: Haga referencia a secretos y variables en los contextos del flujo de trabajo, limite su uso y adminístrelos con puntos
-  de conexión REST API autenticados.
+summary: Haga referencia a secretos y variables en los contextos del flujo de trabajo, limite su uso y adminístrelos con puntos de conexión REST
+  API autenticados.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets
+  title: Using secrets in GitHub Actions
+  checked: '2026-12-13'
+  expect:
+  - use the secrets context to access secrets you've created in your repository
+  - secrets are not passed to the runner when a workflow is triggered from a fork
+- url: https://docs.github.com/en/rest/actions/secrets
+  title: REST API endpoints for GitHub Actions Secrets
+  checked: '2026-12-13'
+  expect:
+  - Lists all secrets available in an organization without revealing their encrypted values
+  - Encrypt your secret using LibSodium
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un flujo de trabajo de lanzamiento implementa un paquete firmado en un entorno del repositorio. El equipo migró de un token del repositorio a un secreto del entorno de producción y ahora quiere automatizar el inventario de secretos en toda una organización. Un cambio reciente en el flujo de trabajo también imprimió un token sin establecer como una cadena vacía, por lo que los responsables del mantenimiento necesitan comprender el acceso al contexto, la disponibilidad y las limitaciones de la API antes de cambiar la canalización.
+:::
 
 ## Lo que necesita saber
 
@@ -71,22 +96,81 @@ Para el inventario, un administrador puede usar una solicitud autenticada para e
 
 Después de cambiar el ámbito, revise un flujo de trabajo de prueba en un repositorio autorizado y en otro que no debería tener acceso. Confirme que el paso de implementación recibe un valor solo en el entorno previsto. Mantenga las credenciales fuera de los registros del flujo de trabajo y elimine el acceso cuando se archive un repositorio o deje de implementar.
 
-## Errores comunes
+### Mantener un inventario sin exponer valores
 
+Las tareas de administración deben distinguir metadatos de contenido de secrets. Una operación de listado puede permitir confirmar nombres, visibilidad y fechas de actualización sin recuperar valores de credenciales. Un workflow de rotación necesita una identidad administrativa de confianza, un método de cifrado revisado y un ámbito de repository reducido. Mantén esa identidad fuera de los repositorios que administra para que una vulneración del workflow no exponga fácilmente tanto la automatización como su autoridad. Registra los cambios en un inventario con acceso controlado, incluido el responsable empresarial y la próxima fecha de revisión.
+
+Cuando un valor parece faltar en un job, comprueba primero si el job declara el environment esperado y si terminaron sus reglas de protección. Después verifica que el secret o variable exista en el ámbito previsto y que el llamador pueda usarlo. Un valor vacío puede indicar un problema de ámbito o de momento, no necesariamente una credencial incorrecta. Para un secret, prueba su validez mediante una operación controlada que no lo imprima. Para una variable, inspecciona con cuidado el ajuste no sensible resuelto porque podría aparecer en los logs.
+
+Un despliegue seguro prueba tanto el acceso permitido como el denegado. En un repository aprobado, confirma que el job previsto recibe la configuración esperada después del gate del environment. En uno que no debe tener acceso, confirma que el valor no está disponible. Para un environment de production, prueba la aprobación y el rechazo con un cambio de bajo riesgo. Elimina las entradas obsoletas cuando migren los consumidores y coordina la rotación con la persona responsable del servicio para revocar el valor anterior después de verificar el nuevo.
+
+:::predict Evidencia: el job `production` declara `environment: production`, pero su log dice que la credencial no está disponible antes de que aprueben quienes revisan; existe el secret del environment y el job build no tiene environment. ¿Qué debe verificar a continuación el operador?
+Respuesta: verifica el estado de protección del environment y si el job empezó después de pasar el gate. No copies la credencial a un secret del repository; el ámbito previsto del environment solo debe quedar disponible cuando sus reglas permitan continuar al job.
+:::
+
+```oca-lab
+{
+  "id": "ghactions-l-032-config-scope",
+  "type": "branch",
+  "title": "Seguir de forma segura el ámbito de configuración",
+  "prompt": "Usa el registro sintético de despliegue para separar un problema de límite de acceso de otro de validez de credencial.",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "El environment `production` requiere una persona revisora. El job release declara ese environment y está en espera; el secret del environment existe. Un job build no tiene environment. ¿Qué debe ocurrir ahora?",
+      "choices": [
+        {
+          "label": "Mantén el secret en el environment y espera a la aprobación configurada antes de que el job release lo use.",
+          "verdict": "best",
+          "outcome": "La credencial permanece asociada al límite de despliegue previsto.",
+          "explain": "El estado de espera concuerda con el gate configurado del environment.",
+          "next": "inventory"
+        },
+        {
+          "label": "Copia el secret de production al ámbito de organización para que todos los builds puedan leerlo enseguida.",
+          "verdict": "avoid",
+          "outcome": "Repositorios y jobs no relacionados podrían obtener acceso innecesario a la credencial.",
+          "explain": "Un ámbito más amplio no resuelve un gate de aprobación y aumenta la exposición."
+        }
+      ]
+    },
+    "inventory": {
+      "prompt": "Se aprobó el release, pero una solicitud posterior informa de un valor vacío. El inventario del secret solo incluye el nombre y el repository está seleccionado para acceso de organización. ¿Qué comprobación es más útil?",
+      "choices": [
+        {
+          "label": "Imprime todas las variables environment del proceso y copia el valor del secret al ticket para compararlo.",
+          "verdict": "avoid",
+          "outcome": "El diagnóstico crea una nueva exposición de la credencial.",
+          "explain": "Usa una comprobación controlada de validez y registra metadatos, nunca el secret."
+        },
+        {
+          "label": "Confirma que el job declara el environment previsto y pasó sus reglas de protección; después prueba la credencial sin imprimirla.",
+          "verdict": "best",
+          "outcome": "El operador verifica las condiciones de disponibilidad antes de la validez de la credencial.",
+          "explain": "La evidencia de metadatos y ámbito no justifica exponer el valor del secret."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Imprimir un secreto para confirmar que existe.** Compruebe solo si está vacío y nunca imprima el valor ni variantes transformadas.
 - **Suponer que una actualización correcta de la API demuestra el acceso en tiempo de ejecución.** Verifíquelo mediante un flujo de trabajo mínimo en el repositorio y el ámbito previstos.
 - **Esperar que las operaciones REST de enumeración devuelvan valores de secretos.** Las respuestas de la API exponen metadatos, no texto sin cifrar recuperable.
 - **Usar un secreto de organización con visibilidad amplia por conveniencia.** Use el acceso a repositorios seleccionados cuando solo repositorios específicos lo requieran.
 - **Pasar una credencial a cada paso de un trabajo.** Limite su alcance al paso que la necesita y reduzca el código que puede leerla.
 - **Tratar una expresión sin establecer como una credencial utilizable.** Un secreto no disponible puede evaluarse como una cadena vacía. Valide que esté presente cuando sea obligatorio y detenga el proceso de forma segura.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Use los contextos `secrets` y `vars` para sus respectivos tipos de valor.
 - Reconozca que los secretos no disponibles pueden evaluarse como cadenas vacías y que tienen restricciones en los flujos de trabajo activados desde bifurcaciones.
 - Describa el proceso de actualización cifrada de la API REST de secretos y el comportamiento de enumeración que solo muestra metadatos.
 - Elija deliberadamente la visibilidad de la organización y el acceso a repositorios seleccionados.
 - Verifique el uso en tiempo de ejecución sin imprimir credenciales.
+:::
 
 ## Resumen
 

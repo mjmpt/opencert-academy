@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: ko
 id: ghactions-l-009
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-9
+lang: ko
 title: 스키마 인식 도구를 활용한 편집 워크플로
 summary: 편집기 자동 완성과 YAML 검증을 사용해 변경 사항을 푸시하기 전에 워크플로 구조 오류를 찾아내세요.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/find-and-customize-actions
+  title: Using pre-written building blocks in your workflow
+  expect:
+  - workflow editor
+  - GitHub Marketplace sidebar
+  checked: '2026-12-13'
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  title: Workflow syntax for GitHub Actions
+  expect:
+  - workflow syntax
+  - A workflow is a configurable automated process made up of one or more jobs
+  checked: '2026-12-13'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 의료 소프트웨어 회사가 릴리스 워크플로를 `.github/workflows/release.yml`로 옮겼습니다. 한 개발자가 배포 단계를 추가했지만, 키의 철자가 틀리고 `with` 블록의 중첩 위치가 잘못되어 의도한 설정이 무시되거나 거부됩니다. 플랫폼 엔지니어는 릴리스 실행 전에 구조 오류를 잡으면서 GitHub에서 동작도 확인하는 검토 절차가 필요합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -75,20 +100,72 @@ GitHub에 주석이 표시되면 편집하기 전에 파일 경로와 줄 번호
 
 팀의 일관성을 위해 필수 검사를 기여 안내서에 기록하세요. 저장소에서 지속적 통합으로 린터나 워크플로 검증기를 실행하는 동안 작성자는 초안을 작성하며 편집기 자동 완성을 사용할 수 있습니다. 이 검사들은 서로 보완합니다. CI 결과는 제출된 리비전에 대한 반복 가능한 근거를 검토자에게 제공하고, 편집기는 작성 중에 피드백을 더 빠르게 제공합니다. 런타임 동작에 영향을 주는 변경 후 실제 실행 결과를 확인하는 일은 어느 검사도 대신할 수 없습니다.
 
-## 흔히 발생하는 문제
+:::predict 증거: YAML parser는 workflow를 받아들이지만 편집기에서는 `with`가 `uses`와 같은 들여쓰기 수준이라고 표시합니다. 실행 기록에는 새 시도가 없습니다. 첫 번째 수정은 어떤 검사를 기준으로 해야 하며 runner 동작을 진단하려면 어떤 증거가 필요합니까?
+답변: workflow schema 또는 GitHub 검증을 사용해 action 입력의 중첩 구조를 고칩니다. 실행이 시작되기 전에는 조사할 runner 동작이 없습니다. 이후에는 event, job, step 로그로 실행을 진단합니다.
+:::
 
+```oca-lab
+{
+  "id": "ghactions-l-009-editor-validation",
+  "type": "branch",
+  "title": "workflow 구조와 실행 동작 구분하기",
+  "prompt": "YAML 파싱은 성공했지만 workflow 형식 관련 편집기 진단이 나온 가상 릴리스 변경을 사용하세요. 증거에 따라 진행하세요.",
+  "trademark": "가상의 팀 증거를 사용하는 GitHub Actions 학습 예제입니다.",
+  "start": "diagnostic",
+  "nodes": {
+    "diagnostic": {
+      "prompt": "진단 결과는 `with`가 step 아래가 아니라 `uses` 옆에 있다고 표시합니다. 이 revision에 대한 실행 기록은 없습니다. 검토자는 무엇을 먼저 확인해야 합니까?",
+      "choices": [
+        {
+          "label": "workflow schema와 action step 주변의 중첩 구조를 확인한 다음 수정된 구조를 구문 참조와 비교합니다.",
+          "verdict": "best",
+          "outcome": "runner 로그를 기대하기 전에 제품별 구조 오류를 먼저 해결합니다.",
+          "explain": "YAML 파싱은 GitHub workflow 키나 배치를 검증하지 않습니다.",
+          "next": "run-evidence"
+        },
+        {
+          "label": "workflow에 실행 기록이 없으므로 runner label을 변경합니다.",
+          "verdict": "avoid",
+          "outcome": "job이 전달되었다는 증거가 없는데 실행을 대상으로 수정합니다.",
+          "explain": "실행 기록이 없는 상태와 runner step의 실패는 다릅니다. 먼저 workflow 검증 진단을 해결합니다."
+        }
+      ]
+    },
+    "run-evidence": {
+      "prompt": "중첩 구조를 수정한 뒤 GitHub가 실행을 기록합니다. build step은 도구가 없다는 메시지로 실패합니다. 이제 어떤 증거로 운영 문제를 해결할 수 있습니까?",
+      "choices": [
+        {
+          "label": "실행 event, 선택된 runner, 실패한 step 로그를 사용해 도구 요구 사항을 해당 runner environment와 비교합니다.",
+          "verdict": "best",
+          "outcome": "조사가 정적 구조에서 실제로 step을 실행한 environment로 이동합니다.",
+          "explain": "실행 로그에는 어떤 step이 시작되었고 runner가 무엇을 보고했는지 나올 수 있습니다."
+        },
+        {
+          "label": "도구가 runner에 나타날 때까지 YAML 들여쓰기를 계속 수정합니다.",
+          "verdict": "avoid",
+          "outcome": "구조 수정만으로는 runner 소프트웨어의 설치나 존재를 확인할 수 없습니다.",
+          "explain": "실행이 시작되면 실행 증거로 schema 문제와 런타임 요구 사항을 구분합니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔히 발생하는 문제
 - **YAML 파싱에 통과하면 워크플로도 검증되었다고 여깁니다.** 워크플로 스키마나 GitHub 검증으로 GitHub 전용 키를 확인하세요.
 - **자동 완성이 액션 입력의 존재를 증명한다고 가정합니다.** 액션 메타데이터와 고정된 리비전을 확인하세요.
 - **검토 없이 Marketplace 구문을 복사합니다.** 단계를 추가하기 전에 소스 저장소와 로컬 정책을 확인하세요.
 - **스키마 경고와 런타임 실패를 혼동합니다.** 실행 로그를 확인해 실행이 시작되었는지 파악하세요.
 - **한 단계 때문에 전체 워크플로에 광범위한 권한을 부여합니다.** 가능하면 범위를 좁혀 작업 수준에 권한을 설정하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - YAML 구문 분석과 워크플로 인식 검증을 구분합니다.
 - GitHub 워크플로 편집기와 Marketplace 사이드바가 워크플로 작성에 어떻게 도움을 주는지 파악합니다.
 - 제안된 키와 액션 입력을 확인할 때 메타데이터와 구문 참조를 활용합니다.
 - 정적 검증으로 실행기 동작이나 비밀 값 사용 가능 여부를 검사할 수 없음을 이해합니다.
+:::
 
 ## 요약
 

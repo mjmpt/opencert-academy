@@ -1,15 +1,40 @@
 ---
-exam: github-actions
-lang: es
 id: ghactions-l-037
+exam: github-actions
+objective_ids:
+- gha-secure-5
+lang: es
 title: Federar una identidad de implementación con OIDC
-summary: Reemplace una credencial de nube almacenada por un token de corta duración emitido después de que se confíe en una
-  identidad de GitHub Actions restringida.
+summary: Reemplace una credencial de nube almacenada por un token de corta duración emitido después de que se confíe en una identidad de GitHub
+  Actions restringida.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-cloud-providers
+  title: Configuring OpenID Connect in cloud providers (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - without having to store any credentials as long-lived GitHub secrets
+  - 'id-token: write'
+- url: https://docs.github.com/en/actions/reference/security/oidc
+  title: OpenID Connect reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Defines the subject claim that is to be validated by the cloud provider
+  - This setting only enables fetching and setting the OIDC token
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de medios implementa una imagen de contenedor desde su rama `release` en una cuenta de producción en la nube. Actualmente, el flujo de trabajo lee una clave de acceso estática a la nube de los secretos del repositorio, y el equipo de plataforma debe rotarla después de cada cambio de contratista. La revisión de seguridad solicita autenticación federada que solo confíe en el repositorio y el contexto de implementación previstos.
+:::
 
 ## Lo que necesita saber
 
@@ -72,21 +97,78 @@ Las referencias de marcador de posición son intencionales: seleccione la acció
 
 Para el despliegue, pruebe una ejecución desde el contexto de publicación permitido y verifique que el registro de auditoría del proveedor muestre el sujeto y el rol esperados. Después, pruebe una ejecución desde una rama o un repositorio no confiable y confirme que el proveedor deniegue el intercambio. Compruebe que el trabajo no pueda obtener credenciales de producción antes de la aprobación del entorno, si la aprobación forma parte del diseño. Documente los valores de las declaraciones y el límite del rol para que las transferencias o los cambios de nombre del repositorio, o los cambios de formato de las declaraciones, activen una revisión deliberada.
 
-## Errores comunes
+### Diagnóstico práctico: distinguir el permiso para solicitar un token de la autorización cloud
 
+OIDC implica dos decisiones separadas. El job necesita id-token: write para solicitar un token de identidad de GitHub. Después, el proveedor evalúa el issuer, audience y subject configurados, u otros claims admitidos, antes de conceder acceso cloud. Si falla el intercambio, compara la identidad que el workflow presentará con la condición de confianza del proveedor. Si el intercambio tiene éxito pero se deniega el despliegue, inspecciona aparte los permisos del rol cloud. El permiso para solicitar un token no es un permiso sobre recursos cloud.
+
+En production, vincula la condición al repository y al contexto de despliegue previstos. Si la política del proveedor confía en un wildcard amplio de organización, pero solo debe desplegar un repository de release, estrecha el alcance antes de activar el workflow. La protección del environment puede añadir un límite de aprobación en GitHub, pero no sustituye las comprobaciones de confianza del proveedor. Registra pruebas de identidades permitidas y denegadas para que un cambio posterior de la política no amplíe silenciosamente el límite de production.
+
+:::predict Evidencia: el job production tiene id-token: write, pero el proveedor cloud rechaza el token porque su subject nombra el environment de release y la regla de confianza espera un subject de rama. ¿Añadir permiso de escritura cloud a GITHUB_TOKEN corrige este intercambio?
+No. Los permisos de repository de GITHUB_TOKEN son independientes de la confianza del proveedor OIDC. Compara los claims de identidad reales del workflow con el subject esperado por el proveedor y configura el límite previsto de repository y environment. Mantén id-token: write solo en el job que solicita el token de identidad.
+:::
+
+```oca-lab
+{
+  "id": "gha-037-oidc-trust-boundary",
+  "type": "branch",
+  "title": "Alinear los claims OIDC con la confianza cloud",
+  "prompt": "Caso sintético de production: solo el repository acme/webapp debe desplegar desde su environment production protegido. El job necesita un token de identidad; la regla de confianza del proveedor acepta actualmente repo:acme/*:ref:refs/heads/release. Elige el límite de permisos y después el límite de confianza del proveedor.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "¿Qué permiso de GitHub corresponde al job de despliegue que solicita el token de identidad?",
+      "choices": [
+        {
+          "label": "Concede id-token: write al job de despliegue y mantén mínimos los demás permisos.",
+          "verdict": "best",
+          "outcome": "Esto permite solicitar el token sin convertirlo en acceso general de escritura cloud.",
+          "explain": "El proveedor sigue decidiendo si confía en los claims.",
+          "next": "second"
+        },
+        {
+          "label": "Concede write-all para que el job llegue a cloud.",
+          "verdict": "avoid",
+          "outcome": "Los permisos amplios de repository no autorizan un intercambio de identidad cloud y superan la necesidad indicada.",
+          "explain": "El permiso id-token y los permisos del rol cloud son controles distintos."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "¿Qué condición de confianza coincide mejor con el límite de despliegue indicado?",
+      "choices": [
+        {
+          "label": "Relaciona los claims del repository previsto y del environment production protegido; después concede al rol cloud resultante solo permisos de despliegue.",
+          "verdict": "best",
+          "outcome": "La condición identifica el repository y el contexto de despliegue que el proveedor debe confiar.",
+          "explain": "Prueba identidades permitidas y denegadas."
+        },
+        {
+          "label": "Mantén el wildcard amplio de acme porque todas las ramas release son de confianza.",
+          "verdict": "avoid",
+          "outcome": "El wildcard puede admitir repositorios distintos de acme/webapp.",
+          "explain": "Limita la confianza al repository y environment necesarios."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Tratar `id-token: write` como autorización de nube.** Solo habilita la solicitud del token de GitHub. La política de confianza y los permisos del rol del proveedor determinan la autorización.
 - **Dejar demasiado amplia la condición del proveedor.** Una condición que coincida con todas las ramas o todos los repositorios puede autorizar flujos de trabajo imprevistos. Restrinja las declaraciones de identidad al límite de implementación.
 - **Reutilizar un valor de sujeto copiado sin verificarlo.** Confirme el formato actual de las declaraciones del repositorio y la sintaxis de coincidencia del proveedor.
 - **Asignar el permiso a un ámbito innecesariamente amplio.** Conceda acceso al token OIDC al trabajo de implementación que lo necesite y especifique explícitamente los demás permisos requeridos.
 - **Suponer que OIDC reemplaza el principio de mínimos privilegios.** Limite estrictamente el alcance del rol de nube y revise sus permisos por separado de la duración del token.
 - **Omitir las pruebas negativas.** Verifique que una rama, un entorno o un repositorio no autorizado no pueda intercambiar un token.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Distinga el permiso para solicitar un token de GitHub de la autorización de nube.
 - Identifique la función de las condiciones de confianza del proveedor sobre las declaraciones del token.
 - Elija la federación OIDC cuando un flujo de trabajo necesite acceso a la nube sin una credencial almacenada de larga duración.
 - Reconozca que la protección del entorno, la confianza de identidad y los permisos del rol de nube son controles separados.
+:::
 
 ## Resumen
 

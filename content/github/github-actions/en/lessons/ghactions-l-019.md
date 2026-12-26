@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional retailer discovers that its nightly inventory workflow is sending duplicate updates to a supplier after an API change. The workflow file also contains the approved recovery procedure, and the team expects to restore automation after the supplier confirms its fix. The incident lead needs to stop future triggers today while preserving the definition for review and later reactivation.
+:::
 
 ## What you need to know
 
@@ -95,21 +95,31 @@ If the workflow includes `workflow_dispatch`, an authorized operator can start a
 
 The ticket should state which workflow was disabled, who made the change, why new triggers were unsafe, and what condition permits re-enabling. Include active-run decisions separately. This avoids an ambiguous handoff where one team assumes the workflow is stopped while another sees a job still publishing data.
 
-## Common pitfalls
+### Worked diagnostic: separate disabling from cancelling
 
+Disabling supplier-sync.yml prevents new triggers but does not by itself prove that an already queued or running job stopped. During the incident, record the workflow, run, commit, and supplier response before changing state. Then inspect the run list for active jobs and consider their remaining side effects. Cancel only runs whose remaining steps could repeat the faulty update. Keep this decision separate from the workflow definition, which remains available for review and later recovery.
+
+Re-enabling also needs a controlled condition. The supplier owner should confirm the duplicate update behavior is addressed, and the workflow change should pass review before the team schedules a deliberate validation. If workflow_dispatch is available and the operator is authorized, record the commit and inputs, watch the run through completion, and verify one update. A disabled state is not itself evidence that a running request was undone.
+
+:::predict Evidence: supplier-sync.yml is disabled after duplicate updates, but the run list still shows one in-progress job at the supplier update step. Does disabling the workflow confirm that this update stopped, and what should the incident lead do?
+No. Disabling prevents new triggers but does not establish that an active run stopped. Inspect the job's remaining steps and external side effects, then cancel it if continuing could repeat the update. Record the active-run decision separately and do not re-enable until the supplier fix and controlled recovery conditions are confirmed.
+:::
+
+:::warning Common pitfalls
 - **Assuming disable cancels running work.** Inspect run status and cancel specific runs when their remaining steps are unsafe.
 - **Deleting a file to pause a short incident.** Use the workflow control when preserving the definition and easy recovery matter.
 - **Trying to rerun while disabled.** Re-enable the workflow before rerunning a run or job.
 - **Treating a missing scheduled run as proof of disablement.** Check workflow status because schedules can be disabled automatically in documented cases.
 - **Re-enabling without a validation owner.** Agree on the recovery condition and monitor the first run with the external service owner.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish a workflow's enabled state from the presence of its YAML definition.
 - Choose disabling for a temporary pause where later reactivation is expected.
 - Remember that existing runs are not cancelled by disabling.
 - Know that reruns require enabling the workflow first.
 - Identify UI, REST API, and GitHub CLI as supported management paths.
+:::
 
 ## Summary
 

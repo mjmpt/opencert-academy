@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: ko
 id: ghactions-l-024
+exam: github-actions
+objective_ids:
+- gha-actions-5
+lang: ko
 title: 액션 배포 모델 선택
 summary: 대상 사용자, 액세스 모델, 릴리스 프로세스에 맞춰 공개, 비공개 또는 Marketplace 배포를 선택합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/creating-actions/about-custom-actions
+  title: About custom actions
+  checked: '2026-12-13'
+  expect:
+  - your repository must be public
+  - Actions can run directly on a machine or in a Docker container
+- url: https://docs.github.com/en/actions/creating-actions/publishing-actions-in-github-marketplace
+  title: Publishing actions in GitHub Marketplace
+  checked: '2026-12-13'
+  expect:
+  - action.yml
+  - GitHub Marketplace
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 소프트웨어 회사가 표준 레이블을 적용하고 릴리스 메타데이터를 검증하는 액션을 만들었습니다. 세 그룹이 이 액션을 사용하려고 합니다. 같은 조직의 팀, 일부 파트너 저장소, 그리고 관련 없는 고객입니다. 플랫폼 책임자는 Marketplace에 등록했다고 해서 비공개 코드가 공개되거나 공개 저장소를 통해 회사 전용 종속 항목에 액세스할 수 있다고 가정하지 않고, 각 용도에 맞는 배포 방식을 선택해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -56,22 +81,26 @@ GitHub Marketplace는 요건을 충족하는 공개 액션을 검색하고 등�
 
 인시던트가 발생하면 실패한 실행에서 사용된 정확한 액션 참조를 확인합니다. Marketplace 이름만으로는 실행된 코드를 재구성하기에 충분하지 않습니다. 워크플로 파일과 실행 메타데이터에서 저장소와 참조를 확인할 수 있습니다. 태그가 이동되었더라도 전체 커밋 참조가 코드 리비전을 더 확실하게 기록합니다. 중요한 배포 워크플로에서 승인된 참조를 기록하고 예기치 않은 변경을 검토한 뒤 다시 실행하세요.
 
-## 흔히 발생하는 문제
+:::predict 증거: 내부 팀은 action을 사용해야 하고 선택된 파트너 repository에는 통제된 접근이 필요하며 관련 없는 고객은 별도의 재사용 도구를 찾아야 합니다. action에는 회사 전용 dependency가 포함됩니다. 각 대상 경계를 명확히 유지할 배포 결정은 무엇입니까?
+답변: 내부 및 선택 소비자에게 승인된 접근을 제공하는 private repository를 사용하고 source와 dependency가 광범위한 접근에 적합한 경우에만 별도의 public action을 게시합니다. Marketplace 등록은 private dependency 접근 권한을 주지 않습니다.
+:::
 
+:::warning 흔히 발생하는 문제
 - **재사용하려면 Marketplace가 필수라고 가정합니다.** 저장소 참조만으로도 Marketplace 등록 없이 재사용할 수 있습니다.
 - **비공개 저장소는 자동으로 액세스할 수 있다고 간주합니다.** 조직 정책과 사용자 액세스를 명시적으로 확인하세요.
 - **공개 액션 저장소에 내부 자료를 게시합니다.** 소스, 예시, 엔드포인트, 이력에서 민감한 정보를 검토하세요.
 - **메타데이터를 하위 디렉터리에만 두고 Marketplace 자동 등록을 기대합니다.** Marketplace 절차를 따를 때 등록 메타데이터를 저장소 루트에 둡니다.
 - **통제된 프로덕션 종속 항목에 변동 가능한 참조를 사용합니다.** 사용자의 고정 정책을 따르고 선택한 리비전을 기록하세요.
 - **Marketplace 등록이 안전성을 인증한다고 믿습니다.** 코드, 권한, 유지 관리자, 종속 항목, 릴리스 이력을 검토하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 비공개 저장소가 통제된 내부 재사용에 적합한 경우를 파악하고 사용자 액세스를 확인합니다.
 - 공개 저장소는 폭넓은 대상 사용자에게 소스를 공개한다는 점을 이해합니다.
 - 공개 액션 호스팅과 Marketplace 검색을 구분합니다.
 - Marketplace 게시에 필요한 루트 메타데이터 요건을 파악합니다.
 - 게시 후에도 버전 관리, 문서화, 유지 관리가 필요한 이유를 설명합니다.
+:::
 
 ## 요약
 

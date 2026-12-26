@@ -32,9 +32,9 @@ status: draft
 exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company deploys a container image from its `release` branch to a cloud production account. The workflow currently reads a static cloud access key from repository secrets, and the platform team must rotate it after each contractor handoff. The security review asks for federated authentication that only trusts the intended repository and deployment context.
+:::
 
 ## What you need to know
 
@@ -97,21 +97,78 @@ The placeholder references are deliberate: select and verify the provider's main
 
 For the rollout, test a run from the permitted release context and verify the provider's audit log records the expected subject and role. Then test a run from an untrusted branch or repository and confirm the provider denies exchange. Check that the job cannot obtain production credentials before an environment approval if approval is part of the design. Document the claim values and role boundary so that repository transfers, renames, or claim-format changes trigger a deliberate review.
 
-## Common pitfalls
+### Worked diagnostic: distinguish token request permission from cloud authorization
 
+OIDC has two separate decisions. The job needs id-token: write to request a GitHub identity token. The provider then evaluates its configured issuer, audience, and subject or other supported claims before issuing cloud access. If the exchange fails, compare the token identity the workflow is designed to present with the provider trust condition. If exchange succeeds but deployment is denied, inspect the cloud role permissions separately. A token request permission is not a cloud resource permission.
+
+For production, keep the condition tied to the intended repository and deployment context. If the provider policy trusts a broad organization wildcard while only one release repository should deploy, narrow it before enabling the workflow. Environment protection can add an approval boundary in GitHub, but it does not replace provider-side trust checks. Record allowed and denied test cases so a later trust-policy edit does not silently expand the production boundary.
+
+:::predict Evidence: the production job has id-token: write, but the cloud provider rejects the token because its subject names the release environment while the trust rule expects a branch subject. Does adding cloud write permission to GITHUB_TOKEN fix this exchange?
+No. GITHUB_TOKEN repository permissions are separate from OIDC provider trust. Compare the workflow's actual identity claims with the provider's expected subject and configure the intended repository and environment boundary. Keep id-token: write only on the job that requests the identity token.
+:::
+
+```oca-lab
+{
+  "id": "gha-037-oidc-trust-boundary",
+  "type": "branch",
+  "title": "Align OIDC claims with cloud trust",
+  "prompt": "Synthetic production case: only repository acme/webapp should deploy from its protected production environment. The job needs an identity token; the provider trust rule currently accepts repo:acme/*:ref:refs/heads/release. Choose the permission boundary, then the provider trust boundary.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Which GitHub permission belongs on the deployment job that requests the identity token?",
+      "choices": [
+        {
+          "label": "Grant id-token: write to the deployment job and keep other permissions minimal.",
+          "verdict": "best",
+          "outcome": "This permits requesting the token without turning it into general cloud write access.",
+          "explain": "The provider still decides whether claims are trusted.",
+          "next": "second"
+        },
+        {
+          "label": "Grant write-all so the job can reach the cloud.",
+          "verdict": "avoid",
+          "outcome": "Broad repository permissions do not authorize a cloud identity exchange and exceed the stated need.",
+          "explain": "id-token permission and cloud role permissions are separate controls."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Which trust condition best matches the stated deployment boundary?",
+      "choices": [
+        {
+          "label": "Match the intended repository and protected production environment claims, then grant the resulting cloud role only deployment permissions.",
+          "verdict": "best",
+          "outcome": "The condition identifies the repository and deployment context the provider is meant to trust.",
+          "explain": "Test both allowed and denied identities."
+        },
+        {
+          "label": "Keep the broad acme wildcard because all release branches are trusted.",
+          "verdict": "avoid",
+          "outcome": "The wildcard can admit repositories beyond acme/webapp.",
+          "explain": "Scope trust to the repository and environment required."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating `id-token: write` as cloud authorization.** It only enables requesting the GitHub token. The provider's trust policy and role permissions make the authorization decision.
 - **Leaving the provider condition broad.** A condition that matches every branch or repository can authorize unplanned workflows. Constrain the identity claims to the deployment boundary.
 - **Reusing a copied subject value without checking it.** Confirm the current claim format for the repository and the provider's matching syntax.
 - **Putting the permission at an unnecessarily broad scope.** Grant OIDC token access to the deployment job that needs it, and specify other required permissions explicitly.
 - **Assuming OIDC replaces least privilege.** Scope the cloud role narrowly and review its permissions independently from token lifetime.
 - **Skipping negative tests.** Verify that an unauthorized branch, environment, or repository cannot exchange a token.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish GitHub token-request permission from cloud authorization.
 - Identify the role of provider trust conditions on token claims.
 - Choose OIDC federation when a workflow needs cloud access without a stored long-lived credential.
 - Recognize that environment protection, identity trust, and cloud role permissions are separate controls.
+:::
 
 ## Summary
 

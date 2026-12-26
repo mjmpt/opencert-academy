@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company has three kinds of shared automation in its repositories. New projects select a prebuilt test workflow from the Actions page. Release workflows call one centrally maintained deployment pipeline. Individual jobs also reuse a small setup sequence that installs a command-line tool and writes an output. During an audit, an engineer labels all three mechanisms “workflow templates,” which hides who owns updates and where each runs.
+:::
 
 ## What you need to know
 
@@ -141,22 +141,79 @@ This classification assigns ownership after a failure. Compare a copied CI file 
 
 Before standardizing, decide how centrally managed the component must be. Templates leave teams free to customize. Reusable workflows share jobs but need a stable interface and reference policy. Composite actions share steps while callers compose their own jobs. Document the source owner and change process.
 
-## Common pitfalls
+### Worked diagnostic: classify by what the caller invokes
 
+The quickest classification is to inspect the caller, not the shared file's extension. A workflow selected in the Actions setup experience is a starter or organization template copied into a repository. A job whose uses value points to a workflow under .github/workflows and declares workflow_call invokes a reusable workflow. A step whose uses value points to an action directory or repository invokes an action, including a composite action. These can all contain YAML, so file format alone is not enough.
+
+This distinction also locates the maintenance boundary. A copied template is edited in each destination. A reusable workflow centralizes a job sequence while callers provide inputs and secrets through its interface. A composite action packages steps but leaves the caller's runner and job graph in place. If an audit labels a setup sequence as a reusable workflow simply because it is shared, check whether it is called under a job or inside a job's steps.
+
+:::predict Evidence: an audit finds one workflow copied from the Actions chooser, a caller job with uses pointing to media-platform/automation/.github/workflows/release.yml@v2 where that file declares workflow_call, and a setup bundle invoked by uses inside steps. Which of these is the reusable workflow?
+The job-level call to media-platform/automation/.github/workflows/release.yml@v2 is the reusable workflow. The Actions chooser item is a copied starter, and the steps-level call is an action such as a composite action. Classify each component by where and how the caller invokes it, not by whether its implementation uses YAML.
+:::
+
+```oca-lab
+{
+  "id": "gha-018-reuse-boundary",
+  "type": "branch",
+  "title": "Classify workflow reuse by caller boundary",
+  "prompt": "Synthetic audit evidence: one workflow came from the Actions chooser and was committed as a copy. Another caller job uses media-platform/automation/.github/workflows/release.yml@v2, whose file declares workflow_call. A setup bundle is invoked through uses inside a job steps list. Choose which mechanism is centrally executed, then classify the step bundle.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Which item is the reusable workflow?",
+      "choices": [
+        {
+          "label": "The workflow copied from the Actions chooser.",
+          "verdict": "avoid",
+          "outcome": "The destination owns a copied workflow file after selection.",
+          "explain": "A starter template seeds a repository; it is not invoked as shared execution."
+        },
+        {
+          "label": "The caller job using media-platform/automation/.github/workflows/release.yml@v2, where the target declares workflow_call.",
+          "verdict": "best",
+          "outcome": "The job-level call invokes the workflow file as part of the caller run.",
+          "explain": "Job-level uses and workflow_call identify the reusable-workflow boundary.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "How should the setup bundle invoked inside steps be classified?",
+      "choices": [
+        {
+          "label": "As a step-level action, such as a composite action, because the caller invokes it inside the job.",
+          "verdict": "best",
+          "outcome": "The action packages steps while the caller retains its job and runner.",
+          "explain": "The invocation location, not the YAML format, identifies the reusable unit."
+        },
+        {
+          "label": "As another reusable workflow because it is shared by repositories.",
+          "verdict": "avoid",
+          "outcome": "Sharing alone does not make it a workflow; the caller uses it inside steps, not as a job.",
+          "explain": "Use job-level versus step-level placement to distinguish the mechanisms."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Calling every reusable file a template.** Check whether the file is copied during setup or called during a run.
 - **Mistaking an action step for a workflow job.** A composite action belongs in `steps`; a reusable workflow belongs on a job.
 - **Expecting starter template updates to propagate.** Existing repositories own committed copies and must update them deliberately.
 - **Expecting a composite action to create the full job graph.** The surrounding workflow still chooses the runner and job dependencies.
 - **Ignoring interface values.** Validate required inputs, data types, secret passing, and outputs at the workflow boundary.
 - **Assuming YAML determines the component type.** Determine the mechanism from its metadata and invocation location.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Infer component type from a workflow file and its caller.
 - Identify `workflow_call` as the reusable workflow declaration.
 - Distinguish job-level workflow calls from step-level action calls.
 - Explain that templates create independent workflow copies.
 - Select a composite action for shared steps and a reusable workflow for shared jobs.
+:::
 
 ## Summary
 

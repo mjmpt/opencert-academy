@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A release team adds a JavaScript action that tags a build and publishes a summary. It works in a test repository, but the production run fails. The on-call engineer must identify whether GitHub loaded the action, started its runtime, or received an error from its code, while keeping the publishing token out of logs.
+:::
 
 ## What you need to know
 
@@ -101,21 +101,31 @@ For a failing remote action, inspect the `uses` reference and repository availab
 | Input is empty | Caller contract or validation | `with` keys, input ID, action validation |
 | Later step lacks a value | Output handoff | Output ID, action result, step ID reference |
 
-## Common pitfalls
+### Worked diagnostic: tell package loading from action-code failure
 
+The first error locates the likely boundary. If the log says Cannot find module before the action prints its first application message, compare runs.main with the committed package and inspect whether dependencies are bundled. If the action prints a validation error that the tag name is empty, the entry point likely started; inspect the caller's with mapping and the exact input ID. If a later step cannot find an output, compare the producer's output identifier with the consumer's reference before changing the runtime.
+
+Capture the exact run, commit, runner, action reference, and first failing line. Redact secrets rather than sharing a broad environment dump. Enable step or runner diagnostics only when ordinary logs leave a specific gap: action-level validation output calls for code or input inspection, while a job that never starts needs runner evidence. Diagnostic settings increase operational detail, so limit access and turn temporary settings off after collection.
+
+:::predict Evidence: the publish-tag step fails with Cannot find module before its first application message, and metadata points runs.main to dist/index.js. What boundary should be checked first, and which observation would instead point toward input validation?
+Check whether the exact committed action package contains dist/index.js and whether its imported dependencies are bundled or available. An empty tag-name validation message would indicate that the entry point likely started, so then compare the caller's with key and the action's input read.
+:::
+
+:::warning Common pitfalls
 - **Reading only the last red line.** The root cause often appears earlier. Start at the first error and preserve nearby context.
 - **Assuming the action code ran.** A load or runtime setup error can fail before the entry point. Look for an application log marker before debugging business logic.
 - **Changing the workflow and action together.** Change one boundary at a time so the rerun tests a clear hypothesis.
 - **Printing the entire environment.** It can reveal secrets. Log only the specific non-sensitive input name or state needed to diagnose the defect.
 - **Enabling runner diagnostics for an input typo.** Use logs that match the suspected layer. Runner process logs are for runner behavior.
 - **Treating a green local test as proof of the published package.** Verify the actual ref contains the runtime files and dependencies used in CI.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish trigger, runner assignment, action loading, runtime, input, and downstream output failures.
 - Locate the metadata fields that select a JavaScript runtime and entry file.
 - Choose step debug logging or runner diagnostics based on the failure boundary.
 - Use run logs as evidence while protecting secrets and narrowing the change under investigation.
+:::
 
 ## Summary
 

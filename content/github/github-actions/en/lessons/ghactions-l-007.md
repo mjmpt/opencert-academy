@@ -31,9 +31,9 @@ status: draft
 exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional retailer runs a deployment workflow after pushes and pull requests. A release record must identify the triggering commit and branch, including when a pull request is merged. A security review also found actions referenced by movable version tags, so the team needs reliable metadata and dependency controls before production deployment.
+:::
 
 ## What you need to know
 
@@ -98,22 +98,26 @@ A deployment record should make it possible to connect the application release t
 
 The action pin is an independent control. Confirm the file contains the reviewed SHA and that no other invocation still uses a floating tag. If the repository adopts a dependency lockfile, ensure the lockfile is updated in the same reviewed change and that required workflow calls are pinned under their documented rules. A successful run only proves that this execution completed; it does not establish that an action's source is trustworthy or that future updates will remain safe.
 
-## Common pitfalls
+:::predict Evidence: production deploys only on a push where `github.ref` is `refs/heads/main`; pull requests also run the workflow, and checkout currently uses a movable action tag. Which checks keep the run record and action source deliberate?
+Answer: gate deployment with the event name and full branch ref, record only needed run metadata such as `github.sha`, and replace the movable action tag with a reviewed full commit SHA from the intended repository.
+:::
 
+:::warning Common pitfalls
 - **Treating `github.ref` as a short branch name.** Compare the full ref and event type so tags and pull request refs are handled deliberately.
 - **Assuming `github.sha` always means a contributor's head commit.** Interpret it according to the triggering event and capture the head SHA separately when the audit requires it.
 - **Confusing run ID with source identity.** Keep the commit SHA in the deployment record; run ID identifies the workflow run.
 - **Printing the entire context during debugging.** Select the needed fields and avoid exposing token or untrusted event data.
 - **Pinning to a SHA copied from an unrelated fork.** Verify its repository origin and review the corresponding source.
 - **Leaving a stale pin forever.** Schedule reviewed updates so fixes and compatible releases can be adopted intentionally.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select a context property that answers a run, event, branch, revision, or runner question.
 - Explain why context availability differs by workflow key and execution stage.
 - Interpret branch, tag, pull request, and pull request target refs according to the event.
 - Distinguish run identifiers and attempt numbers from commit identity.
 - Choose full commit SHA pinning for stable action code and explain the update review it requires.
+:::
 
 ## Summary
 

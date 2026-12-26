@@ -1,14 +1,37 @@
 ---
-exam: github-actions
-lang: ja
 id: ghactions-l-028
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-enterprise-3
+lang: ja
 title: ランナーのIP許可リストとネットワーク経路の設計
 summary: ランナーのネットワークを送信元アドレスの要件とプライベートリソースへの到達性に適合させる
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/runners/larger-runners
+  title: Larger runners reference
+  checked: '2026-12-13'
+  expect:
+  - By default, larger runners receive a dynamic IP address that changes for each job run
+- url: https://docs.github.com/en/actions/concepts/runners/private-networking
+  title: Private networking with GitHub-hosted runners
+  checked: '2026-12-13'
+  expect:
+  - You can connect GitHub-hosted runners to resources on a private network
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 金融サービスチームは、GitHub ActionsからベンダーがホストするステージングAPIへのデプロイを許可しています。ベンダーは、承認済みの送信元アドレスからのトラフィックのみを受け付けます。チームはまず、公開されているGitHub ActionsのIP範囲を追加しましたが、その一覧が大きく、時間の経過とともに変わることがわかりました。ネットワークエンジニアは、持続可能なランナーネットワーク設計を選択し、許可リストが意図した方向のトラフィックを保護していることを確認する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -86,22 +109,26 @@ jobs:
 
 Azure VNETインジェクションでは、最大のジョブ同時実行数と必要なアドレスの余裕を考慮してサブネットを計画します。ランナーグループを目的のネットワーク構成に接続し、接続先へのプライベートDNSとルートを検証します。プライベートルーティングの代わりに、パブリック静的IPの許可ルールを追加しないでください。この構成では、GitHubの文書化されたモデルに従い、VNETネットワークポリシーと動的アドレスを使用します。
 
-## よくある落とし穴
+:::predict 証拠: ベンダーのファイアウォールは安定した公開送信元アドレスを必要とするが、標準 GitHub ホスト Actions の範囲は共有され、時間とともに変わる。接続先は公開ステージングである。要件に合うネットワーク設計と検証はどれか。
+回答: 設定した静的範囲を使える対象の大型ランナーか、制御された NAT の背後にあるセルフホストランナーを使用する。ランナーグループへのアクセスを制限し、ベンダーのファイアウォールログに記録された送信元アドレスを確認する。
+:::
 
+:::warning よくある落とし穴
 - GitHubエンタープライズのIP許可リストとベンダーのファイアウォール許可リストを混同する。どちらのルールを変更する前にも、接続を受け取る側を特定する。
 - `actions`の`GET /meta`範囲が1つのリポジトリ専用だと扱う。範囲は共有され、変更されることがある。
 - ホストLinuxジョブがすべてAzureから送信されると想定する。対象のマルチクラウドジョブでは、別のクラウドプロバイダーが使用される場合がある。
 - Azure VNETプライベートネットワークによって静的パブリックIPが得られると想定する。GitHubの説明では、このモードのアドレスは動的である。
 - 静的な送信元アドレスがワークフローコードを認証すると考える。ランナーグループへのアクセスを制限し、デプロイIDは別途保護する。
 - ランナーを動作させるために受信ポートを開放する。必要な送信先エンドポイントを診断し、受信アクセスを制限する。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 送信元の送信許可リストと、GitHub自体へのアクセスを制限するルールを区別する。
 - 安定した送信元が必要な場合は、静的IP範囲を持つ大規模ランナー、または制御されたセルフホスト送信を選ぶ。
 - 標準ホストランナーのIP範囲が広く、共有され、変化することを理解する。
 - プライベートリソースへの到達性とセグメンテーションが要件の場合は、プライベートネットワークを選ぶ。
 - ネットワーク制御をランナーグループ、環境、トークン権限と組み合わせる。
+:::
 
 ## まとめ
 

@@ -1,14 +1,38 @@
 ---
-exam: github-actions
-lang: ko
 id: ghactions-l-015
+exam: github-actions
+objective_ids:
+- gha-consume-3
+lang: ko
 title: 매트릭스 작업 확장을 읽고 변형 비교하기
 summary: 각 매트릭스 작업을 변수 값에 대응시키고, 제외 및 추가 항목을 파악하며, 재실행을 사용해 실패한 변형을 분리합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations
+  title: Running variations of jobs in a workflow
+  checked: '2026-12-13'
+  expect:
+  - A matrix strategy lets you use variables in a single job definition
+  - A job will run for each possible combination
+- url: https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs
+  title: Re-running workflows and jobs
+  checked: '2026-12-13'
+  expect:
+  - Re-runs use the privileges of the actor who initially triggered the workflow
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## 시나리오
-
+:::brief 시나리오
 소프트웨어 팀이 Ubuntu와 Windows에서 세 가지 런타임 버전으로 명령줄 도구를 지원합니다. 워크플로에는 작업이 여섯 개 표시되고, Windows 작업 하나가 실패했지만 나머지 다섯 개는 통과했습니다. 릴리스 관리자는 정확한 런타임과 운영 체제 조합을 확인한 다음, 러너별 수정 사항을 적용한 후 영향을 받은 작업만 재실행해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -81,22 +105,32 @@ jobs:
 
 실행 요약에서 같은 매트릭스의 다른 작업을 비교하세요. Ubuntu와 Windows 모두 Node.js 24에서 `npm test`과 같은 어설션으로 실패하면 공통 코드를 조사하세요. Windows에서만 테스트 시작 전에 실패한다면 러너 설정, 경로 처리, 셸 동작 또는 플랫폼별 종속성을 살펴보세요. 변형 하나가 실패했다는 이유만으로 매트릭스 축에 책임이 있다고 단정하지 마세요. 실패 단계와 로그 증거가 진단을 뒷받침해야 합니다.
 
-## 흔히 발생하는 문제
+### 작동 진단: 실패한 matrix 변형 식별하기
 
+예시 matrix에서 표시된 다섯 job은 기본 조합 여섯 개에서 제외된 Windows와 Node.js 20 조합 하나를 뺀 결과입니다. Windows와 Node.js 24의 실패가 모든 Windows job의 문제라는 뜻은 아니며 화면 순서만으로 변형을 정확히 식별할 수 없습니다. job 이름을 두 축 값과 대조한 다음 처음 실패한 step을 확인하세요. setup-node가 완료되고 npm test가 경로 assertion 오류를 보고했다면 runner label만 보는 것보다 테스트 출력이 더 유용합니다.
+
+이제 실패한 job을 다른 조합과 비교하세요. Node.js 24에서 Ubuntu와 Windows 모두 같은 assertion으로 실패한다면 공통 코드나 테스트 가정을 조사합니다. Windows에서만 실패하고 테스트 전에 setup 또는 경로 처리에서 실패한다면 플랫폼별 명령 동작을 확인하세요. 진단과 검증을 구분해야 합니다. 코드 변경 없이 실패한 job을 다시 실행하면 원래 workflow 구성과 commit을 반복합니다. 이후 commit된 수정 사항을 테스트하려면 그 commit에서 새 실행을 시작하세요.
+
+:::predict 증거: matrix 실행에는 Windows와 Node.js 20이 제외되어 job이 다섯 개 있습니다. Windows와 Node.js 24의 npm test가 실패하고 나머지 네 job은 통과했습니다. 테스트 명령 수정 사항은 실행 후 commit되었습니다. 이전 실행에서 실패한 job만 다시 실행해 이 수정을 검증해야 합니까?
+아니요. 실패 job 재실행은 원래 실행의 컨텍스트와 commit을 사용하므로 이전 workflow 내용을 테스트합니다. 수정 commit에서 새 workflow 실행을 시작하세요. 먼저 실패를 Windows와 Node.js 24 변형에 연결한 다음 처음 실패한 step과 다른 조합의 결과를 사용해 문제가 플랫폼별인지 공통인지 판단합니다.
+:::
+
+:::warning 흔히 발생하는 문제
 - 축 하나만 세면 데카르트 확장을 놓칩니다. 제외를 적용하기 전에 모든 축의 값 개수를 곱하세요.
 - `include`를 단순한 추가로만 보면 기존 조합에 필드를 추가하는 항목을 잘못 해석할 수 있습니다. 원래 축 값과 충돌하는지 확인하세요.
 - 그래프에서 작업이 위치한 순서로 작업의 정체성을 판단하는 것은 신뢰할 수 없습니다. 명시된 매트릭스 값이 포함된 작업 이름을 사용하거나 작업 세부 정보를 살펴보세요.
 - 최신 수정 사항이 적용된 뒤 오래된 작업을 재실행해도 그 수정 사항은 검증되지 않습니다. 변경 사항이 포함된 커밋에서 새 실행을 시작하세요.
 - 부분적인 효과를 확인하지 않고 배포 작업을 반복하면 게시가 중복되거나 라이브 환경이 변경될 수 있습니다. 먼저 완료된 단계와 배포 상태를 살펴보세요.
 - 변형 하나의 실패가 러너 결함을 증명한다고 가정하면 애플리케이션 로그를 놓칠 수 있습니다. 원인을 판단하기 전에 단계 출력과 환경 증거를 비교하세요.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 축 값을 바탕으로 매트릭스 작업 수를 계산한 다음 `include` 및 `exclude`를 반영합니다.
 - 실패한 작업을 운영 체제, 런타임 또는 다른 매트릭스 값과 연결합니다.
 - 단일 변형의 실패와 여러 확장에 공통된 실패를 구별합니다.
 - 실패한 확장만 반복하는 것이 적절할 때 실패한 작업 재실행을 선택합니다.
 - 재실행은 원래 실행의 커밋과 컨텍스트를 사용한다는 점을 이해합니다.
+:::
 
 ## 요약
 

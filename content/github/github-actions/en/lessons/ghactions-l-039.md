@@ -31,8 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A health services company finds an unfamiliar third-party action in a pull request from a team repository. The action requests a write-capable token and has no documented owner. The platform team needs to keep approved automation available while preventing unreviewed actions from running across the organization.
+:::
 
 ## What you need to know
 
@@ -82,21 +83,78 @@ When a run reports that an action is blocked, the incident owner records the rep
 | Publisher verification | A signal about publisher identity | That the implementation follows least privilege |
 | Job token permissions | Resources the workflow token may change | That action code has no other exposed secrets |
 
-## Common pitfalls
+### Worked diagnostic: resolve a blocked action at the governing scope
 
+A workflow blocked before its first step may be enforcing policy rather than failing in action code. Record the repository, workflow, event, exact action reference, and error, then check enterprise and organization settings before editing YAML. A repository-level allow list cannot override a more restrictive setting above it. If the action is unknown and requests a write-capable token, do not widen the policy just to get a green run.
+
+For a legitimate dependency request, ask for the purpose, upstream repository, exact revision, permissions, and review evidence. Verify the owner and source, inspect the action implementation and its access to job data, then have the policy owner add only the narrow pattern required. Recheck the effective setting and run a representative workflow. Remove an exception after no workflow needs it.
+
+:::predict Evidence: a repository run is blocked before its first step by organization policy. The action's owner is undocumented, its workflow job has write permission, and a maintainer proposes allowing every action from any owner. Should the policy owner add that wildcard?
+No. First verify the governing policy scope and evaluate the exact action source, owner, revision, and required permissions. If approved, add a narrow exception for the reviewed dependency and keep the job's token permissions least-privileged. A broad wildcard would allow unrelated sources without establishing trust.
+:::
+
+```oca-lab
+{
+  "id": "gha-039-action-policy-review",
+  "type": "branch",
+  "title": "Review a blocked action before granting an exception",
+  "prompt": "Synthetic policy request: an unfamiliar action is blocked before the first step. Its maintainer is unclear, the workflow requests a write-capable token, and the platform policy permits only reviewed action references. Choose the review step, then the policy change.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "What should happen before any allow-list change?",
+      "choices": [
+        {
+          "label": "Verify the exact upstream repository and revision, inspect its code and permissions, and record a named review.",
+          "verdict": "best",
+          "outcome": "This establishes what code is being requested and what access it needs.",
+          "explain": "A blocked action is not a reason to trust an unknown source.",
+          "next": "second"
+        },
+        {
+          "label": "Allow all actions from all owners so the workflow can run.",
+          "verdict": "avoid",
+          "outcome": "This removes the source boundary without resolving ownership or permission concerns.",
+          "explain": "Review the exact dependency and keep scope narrow."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The action passes review and is required by this workflow. What policy response fits?",
+      "choices": [
+        {
+          "label": "Remove the organization policy and let repository maintainers decide independently.",
+          "verdict": "avoid",
+          "outcome": "That broadens trust for unrelated workflows and repositories.",
+          "explain": "Keep the governing policy intact."
+        },
+        {
+          "label": "Have the policy owner add the narrow reviewed source or reference pattern, then verify effective settings.",
+          "verdict": "best",
+          "outcome": "A narrow exception matches the approved dependency while preserving the policy boundary.",
+          "explain": "Record the decision and review date."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating a marketplace badge as approval.** Review the source and exact revision, then record the decision.
 - **Allowing every action to unblock one workflow.** Identify the failed reference and grant the narrowest justified policy exception.
 - **Assuming a full SHA means safe code.** Pinning makes the reference stable; human or automated review still has to assess behavior.
 - **Using a broad owner wildcard without ownership review.** Confirm who can publish under that scope and whether the organization can review changes.
 - **Forgetting reusable workflows.** Include reusable workflow sources in the inventory and policy analysis, not only individual actions.
 - **Changing repository settings without checking inheritance.** Determine whether enterprise or organization controls govern the effective setting.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose a selected-actions policy when an organization needs an explicit source allow list.
 - Explain the security benefit and limitation of full-length commit SHA pinning.
 - Distinguish publisher identity signals from an implementation security review.
 - Diagnose a blocked action by checking effective policy scope and the referenced source.
+:::
 
 ## Summary
 

@@ -1,15 +1,40 @@
 ---
-exam: github-actions
-lang: es
 id: ghactions-l-035
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-secure-3
+lang: es
 title: Mantenga el texto de las solicitudes de incorporación de cambios fuera del código de shell generado
-summary: Trate los campos de eventos controlados por atacantes como datos, valídelos para la operación prevista y limite lo
-  que el flujo de trabajo puede cambiar.
+summary: Trate los campos de eventos controlados por atacantes como datos, valídelos para la operación prevista y limite lo que el flujo de trabajo
+  puede cambiar.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/security/secure-use
+  title: Secure use reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Use an intermediate environment variable
+  - doesn't interact with the script generation process
+- url: https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions
+  title: Workflow syntax for GitHub Actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - You can specify permissions at the top level of a workflow
+  - permissions key
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de software ejecuta una comprobación del título de las solicitudes de incorporación de cambios cada vez que un colaborador abre o edita una solicitud. Una revisión de seguridad descubre que el título se inserta directamente en un comando de Bash, por lo que una puntuación manipulada podría alterar el comando que ejecuta el ejecutor. El equipo necesita que la comprobación examine el título tratándolo como dato, y el flujo de trabajo no debe tener permisos de escritura que no estén relacionados.
+:::
 
 ## Lo que necesita saber
 
@@ -74,22 +99,36 @@ A continuación, el equipo comprueba el contexto del evento y del trabajo. Los f
 | Pase como entrada de una acción | Una acción mantenida está diseñada para procesar el valor | ¿La acción maneja la entrada de forma segura y evita permisos innecesarios? |
 | Expresión directa en el código fuente de `run` | Casi nunca es apropiado para datos de eventos no confiables | ¿Puede un valor manipulado cambiar la sintaxis de shell antes de la ejecución? |
 
-## Errores comunes
+### Revisar toda la ruta de datos
 
+El límite de environment protege el source shell de la sustitución directa de expresiones, pero el valor sigue pasando por un workflow, un environment de proceso y quizá un programa posterior. Revisa toda la ruta. Identifica dónde entra primero el valor del event al job, qué step lo recibe, si se convierte en argumento o contenido de archivo y si la herramienta receptora tiene su propio parser. Una transferencia segura en un límite no garantiza un tratamiento seguro en los siguientes.
+
+Un validador de títulos debe indicar su formato admitido y devolver un estado claro. Mantén la expresión regular o lógica de validación fija en código controlado por el repository y haz que el mensaje de fallo sea útil sin repetir el título original. Prueba entradas sintéticas con un prefijo de ticket válido, sin prefijo, comillas, punto y coma, espacios y salto de línea. El resultado esperado es que solo pasen los valores que cumplen la regla documentada y que los signos de puntuación sigan siendo datos inertes. Incluye estos casos en una prueba automatizada pequeña para que una refactorización futura no vuelva a interpolar directamente en el source.
+
+Revisa los permisos junto con el tratamiento de las entradas. El workflow del ejemplo lee contenido del repository, así que no hacen falta amplios permisos de escritura. Si después el job publica un estado, separa esa capacidad en el job más pequeño que la necesita y concede solo el permiso de estado. No pases secrets al check del título. Un workflow de validación activado por contenido controlado por colaboradores no debe hacer checkout y ejecutar código no confiable con credenciales privilegiadas.
+
+Los logs forman parte de la ruta de datos. Aunque un valor no pueda cambiar la sintaxis shell, puede incluir marcado, información personal o texto que cause una salida confusa. Prefiere mensajes de estado breves y evita volcar payloads de event por comodidad. Para depurar, usa valores sintéticos y diagnósticos específicos en vez de imprimir todo el environment. Conserva en el ticket la revisión del workflow y la clase de entrada probada para que se pueda revisar la corrección sin guardar texto hostil o sensible.
+
+:::predict Evidencia: un check de título pasa `PR_TITLE` mediante `env` y lo entrecomilla, pero un step posterior concatena ese valor en un script shell generado y el job tiene `contents: write`. ¿Qué dos cambios resuelven los riesgos observados?
+Respuesta: mantén el título como dato durante la operación posterior mediante una interfaz segura de argumento o entrada y valida su formato; reduce el token del job al permiso mínimo necesario de lectura. La transferencia inicial por environment no hace seguro generar source después.
+:::
+
+:::warning Errores comunes
 - **Citar la expresión en el bloque `run`.** La interpolación de expresiones ocurre antes del análisis del shell. Mueva el valor a `env` y cite la referencia a la variable.
 - **Suponer que el entorno hace inofensivos todos los usos.** Una utilidad posterior puede interpretar un valor como patrón o consulta. Valídelo según la interfaz de esa utilidad.
 - **Usar una regla de limpieza general como validación.** Eliminar puntuación puede cambiar el significado y aun así dejar formas inseguras. Defina el formato aceptado y rechace los valores que no lo cumplan.
 - **Dar acceso de escritura a un validador porque otro trabajo lo necesita.** Separe los trabajos y asigne a cada uno únicamente los permisos que necesita.
 - **Imprimir el valor no confiable completo cuando falla.** Prefiera un mensaje breve sobre la política. Revise los registros para detectar divulgaciones inesperadas de las herramientas.
 - **Tratar una comprobación segura de títulos como prueba de que un activador privilegiado es seguro.** Revise por separado el comportamiento de extracción, el contexto del activador, los secretos y el alcance del token.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Reconozca como no confiables los valores del contexto de eventos cuando los colaboradores puedan controlarlos.
 - Explique por qué interpolar un valor de este tipo en `run` puede cambiar el programa de shell antes de su ejecución.
 - Elija una variable de entorno o una entrada de acción para pasar los datos por separado del código fuente del script.
 - Aplique la validación al formato previsto de la entrada y cite las expansiones de variables de shell.
 - Limite los permisos del token y evite exponer secretos a trabajos que procesan contribuciones no confiables.
+:::
 
 ## Resumen
 

@@ -32,9 +32,9 @@ status: draft
 exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform team maintains a composite action that validates deployment metadata. A malformed release identifier should produce a useful annotation in the caller's run, while a generated digest must be available to a later step. The action also handles a short-lived value that must not appear in logs. The team needs to use the runner's command interface without confusing log text, step outputs, and persistent environment settings.
+:::
 
 ## What you need to know
 
@@ -123,22 +123,73 @@ A failure should be deliberate. In the example, invalid input emits an error ann
 | Configure later steps in this job | `GITHUB_ENV` | Applies to subsequent steps, not the current process |
 | Reduce accidental log exposure | `::add-mask::` | Redacts logs, does not secure files or processes |
 
-## Common pitfalls
+:::predict Evidence: a composite action must return a generated digest to a later step, annotate a malformed release label, and handle a short-lived sensitive value without exposing it in logs. Which runner mechanisms have the correct scope?
+Answer: validate and fail the malformed label, write the digest to `GITHUB_OUTPUT`, and keep the sensitive value out of logs; `add-mask` can reduce accidental log disclosure but is not access control.
+:::
 
+```oca-lab
+{
+  "id": "ghactions-l-023-workflow-command-safety",
+  "type": "branch",
+  "title": "Return action results without exposing control data",
+  "prompt": "Use synthetic release metadata and log evidence. Separate action status, output transport, and secret handling.",
+  "start": "label",
+  "nodes": {
+    "label": {
+      "prompt": "The action receives `release-label` containing a newline followed by workflow-command-looking text. The value is not a valid release label. What should the action do?",
+      "choices": [
+        {
+          "label": "Write the raw value to standard output inside an annotation and continue.",
+          "verdict": "avoid",
+          "outcome": "The value can affect runner command interpretation and the invalid operation continues.",
+          "explain": "Validate and safely encode command content before sending it to the runner."
+        },
+        {
+          "label": "Validate the label against the allowed format, emit a concise error annotation with safe text, and exit nonzero before using the value.",
+          "verdict": "best",
+          "outcome": "The invalid input fails deliberately without becoming runner command syntax.",
+          "explain": "Untrusted text must not be inserted directly into a workflow command.",
+          "next": "digest"
+        }
+      ]
+    },
+    "digest": {
+      "prompt": "For a valid label, a later caller step needs the generated digest, and the action briefly receives a credential. Which handling is appropriate?",
+      "choices": [
+        {
+          "label": "Print the credential once, register a mask afterward, and put the digest in `GITHUB_ENV` for any future job.",
+          "verdict": "avoid",
+          "outcome": "The credential may already be exposed and the environment file does not transfer data across jobs.",
+          "explain": "Registering a mask later cannot protect earlier output; use outputs for explicit results."
+        },
+        {
+          "label": "Write the digest to `GITHUB_OUTPUT`, keep the credential out of logs, and use `add-mask` only as an additional accidental-disclosure safeguard.",
+          "verdict": "best",
+          "outcome": "The result is an explicit action output and the credential is not intentionally logged.",
+          "explain": "Masking redacts later log output but does not secure files or processes."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating a warning as a failure.** An annotation communicates severity to a person; use the process exit status to fail the step.
 - **Writing to `GITHUB_ENV` and expecting the current shell to change.** The runner applies the setting to later steps. Set a shell variable directly when the same process needs it.
 - **Assuming an output crosses jobs automatically.** Map the step output through the job's outputs and consume it through `needs`.
 - **Printing a secret and relying on masking.** Prevent disclosure at the source. Masking is only a log safeguard and has ordering and format limits.
 - **Embedding input in shell source.** Pass values through environment variables, validate them, and quote expansions.
 - **Using a fixed multiline delimiter for arbitrary content.** The delimiter can collide with data. Select a safe delimiter or use a file-based approach.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish stdout workflow commands from environment-file communication.
 - Explain the scope of step outputs and environment variables.
 - Choose an annotation and exit status that match the operational result.
 - Describe what masking does and why it does not replace secret protection.
 - Identify unsafe command construction involving untrusted values.
+:::
 
 ## Summary
 

@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company builds a command line tool on every pull request. The test job calculates a release label and produces a package, while a later publish job needs both. The current workflow tries to read a file directly from the earlier runner and fails because each job receives a separate runner environment.
+:::
 
 ## What you need to know
 
@@ -113,21 +113,73 @@ For data that should remain within one job, an output is often simpler than crea
 | Make a variable available to later steps | `GITHUB_ENV` | Job-local environment for subsequent steps |
 | Reuse dependencies across separate runs | Cache | Performance data selected by a cache key |
 
-## Common pitfalls
+:::predict Evidence: step `label` writes `release_label=2.4.0` to `GITHUB_OUTPUT`, the `prepare` job maps `steps.label.outputs.release_label`, and `publish` declares `needs: [prepare, build]`. What carries the label and what carries the package file?
+Answer: The declared job output carries the small label through `needs.prepare.outputs.release_label`. The uploaded artifact carries the package file and must be downloaded by the consumer job.
+:::
 
+```oca-lab
+{
+  "id": "ghactions-l-011-boundary-transfer",
+  "type": "branch",
+  "title": "Choose the transfer for each workflow boundary",
+  "prompt": "A synthetic build pipeline must deliver a label and a tested package to a later job. Match each data type to an explicit mechanism.",
+  "trademark": "Illustrative GitHub Actions learning exercise using synthetic team evidence.",
+  "start": "label",
+  "nodes": {
+    "label": {
+      "prompt": "The `prepare` step has `id: label` and writes `release_label=2.4.0` to `GITHUB_OUTPUT`. The `publish` job needs this string. What must the workflow declare?",
+      "choices": [
+        {
+          "label": "Read `steps.label.outputs.release_label` directly from the publish job.",
+          "verdict": "avoid",
+          "outcome": "The consumer references a step context belonging to another job.",
+          "explain": "Cross-job access uses a mapped job output through the `needs` context."
+        },
+        {
+          "label": "Map the step output as a `prepare` job output and list `prepare` in the consumer's `needs`.",
+          "verdict": "best",
+          "outcome": "The short value is explicitly exposed across the job boundary.",
+          "explain": "A step output is scoped to its job until the producing job maps it for a dependent consumer.",
+          "next": "package"
+        }
+      ]
+    },
+    "package": {
+      "prompt": "The build job also produces `dist/cli.tar.gz`, which the publish job must deploy. Which transfer matches the file content?",
+      "choices": [
+        {
+          "label": "Upload the selected package as an artifact, then download that named artifact in the publish job.",
+          "verdict": "best",
+          "outcome": "The exact run-produced file is transferred to its consumer.",
+          "explain": "Artifacts carry files between jobs; job outputs carry small string values."
+        },
+        {
+          "label": "Write the archive bytes as a job output and interpolate them into the publish command.",
+          "verdict": "avoid",
+          "outcome": "A file is forced into a metadata channel that is not designed to transport its contents.",
+          "explain": "Use an artifact for the package and reserve outputs for values such as a version label."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Assuming the next job inherits the workspace.** Jobs can run on separate machines. Upload and download files when crossing that boundary.
 - **Writing to `GITHUB_OUTPUT` without a step ID.** The runner records output values, but the workflow has no convenient step name through which to reference them.
 - **Declaring a step output but not a job output.** A downstream job cannot use a step context from another job. Map it in the producing job and declare the dependency.
 - **Using an output for a binary file.** Outputs carry strings. Upload the package as an artifact and pass only its name or related metadata as an output.
 - **Treating `GITHUB_ENV` as cross-job storage.** It affects later steps in its job. A dependent job needs an explicit output or artifact transfer.
 - **Uploading a broad directory without checking its contents.** Build directories can contain temporary or sensitive files. Select the intended paths and retention deliberately.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose a job output for a small value that another dependent job needs.
 - Choose an artifact when a workflow must transfer one or more files between jobs.
 - Trace the producer step output through the job output mapping into `needs`.
 - Distinguish environment-file behavior from artifact storage and caching.
+:::
 
 ## Summary
 

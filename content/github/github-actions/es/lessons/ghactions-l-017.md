@@ -1,15 +1,46 @@
 ---
-exam: github-actions
-lang: es
 id: ghactions-l-017
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-consume-5
+lang: es
 title: Elija plantillas de flujo de trabajo para configurar repositorios de forma repetible
-summary: Seleccione plantillas de flujo de trabajo de la organización, flujos de trabajo iniciales públicos o flujos de trabajo
-  reutilizables según si los equipos necesitan una copia, un punto de partida o una ejecución con mantenimiento centralizado.
+summary: Seleccione plantillas de flujo de trabajo de la organización, flujos de trabajo iniciales públicos o flujos de trabajo reutilizables
+  según si los equipos necesitan una copia, un punto de partida o una ejecución con mantenimiento centralizado.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/how-tos/reuse-automations/create-workflow-templates
+  title: Creating workflow templates for your organization (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - create a new repository named .github
+  - workflow-templates
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/use-workflow-templates
+  title: Using workflow templates (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Choose a workflow
+  - Click Configure
+- url: https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows
+  title: Reuse workflows (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - on must include workflow_call
+  - directly within a job
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un grupo de software tiene 35 repositorios y, al crear flujos de trabajo, los equipos nuevos suelen omitir la misma configuración de pruebas y permisos. El equipo de plataforma quiere que aparezca una configuración inicial aprobada en el proceso de configuración de Actions. También quiere que la lógica de compilación compartida reciba correcciones de errores después de que los equipos la hayan adoptado.
+:::
 
 ## Lo que necesita saber
 
@@ -109,22 +140,32 @@ La referencia mostrada es un ejemplo de etiqueta de versión. Para una dependenc
 
 Durante el despliegue, inventaríe los repositorios según su finalidad y visibilidad. Mantenga el catálogo de plantillas centrado, use metadatos claros y pruebe el flujo de trabajo copiado en un repositorio desechable. Por separado, pruebe el flujo de trabajo reutilizable con llamadores representativos y entradas opcionales ausentes. Una instalación correcta demuestra que se creó un archivo, no que sea adecuado para todos los proyectos.
 
-## Errores comunes
+### Diagnóstico práctico: distinguir una copia de inicio de una ejecución compartida
 
+Un repository nuevo selecciona el workflow inicial del equipo de plataforma, cambia el comando de prueba y commitea el archivo. Una corrección posterior de la plantilla original no actualiza la copia de ese repository. Si el equipo necesita una secuencia de validación de despliegue mantenida centralmente, modificar la plantilla inicial no es el límite de mantenimiento adecuado. Coloca los jobs compartidos en un workflow reutilizable e invócalo desde los llamadores mediante su interfaz documentada. Conserva la plantilla inicial para ayudar a crear el primer workflow de un repository nuevo.
+
+Antes de mover lógica, identifica qué debe seguir siendo local. El llamador mantiene su trigger y proporciona entradas declaradas o los secrets necesarios. El workflow llamado mantiene la secuencia de jobs. Al cambiar el archivo central, revisa la revisión referenciada y la interfaz porque los llamadores dependen de ese contrato. Una composite action encaja mejor con una secuencia repetida de steps dentro del job llamador, no con la propiedad central de una secuencia completa de jobs.
+
+:::predict Evidencia: los repositorios copiaron un workflow inicial y después personalizaron sus comandos de prueba. Ahora el equipo de plataforma quiere que las correcciones lleguen centralmente a un job de validación de despliegue. ¿Debe actualizar la plantilla original y qué límite reutilizable encaja con el requisito?
+No. Actualizar la plantilla no reescribe las copias ya commiteadas por los repositorios. Mantén la plantilla para la configuración inicial y mueve la secuencia compartida del job de despliegue a un workflow reutilizable invocado a nivel de job. Documenta sus entradas y secrets, y haz que cada llamador referencie la revisión prevista.
+:::
+
+:::warning Errores comunes
 - **Esperar que una edición de la plantilla actualice las copias antiguas.** Una plantilla crea un flujo de trabajo en el destino. Use un flujo de trabajo reutilizable cuando las correcciones centrales posteriores deban ejecutarse para quienes lo llaman.
 - **Colocar un flujo de trabajo reutilizable en un directorio workflows anidado.** Los archivos de flujos de trabajo reutilizables deben estar directamente en `.github/workflows`; no se admiten subdirectorios.
 - **Llamar a un flujo de trabajo como paso.** Coloque la referencia `uses` del flujo de trabajo reutilizable en un trabajo, porque representa un flujo de trabajo de trabajo y no un paso de acción.
 - **Confundir un flujo de trabajo inicial con uno reutilizable.** Los flujos de trabajo iniciales proporcionan un archivo nuevo, mientras que los flujos de trabajo reutilizables se invocan durante la ejecución.
 - **Suponer que la visibilidad del repositorio de plantillas concede acceso en todas partes.** Compruebe la compatibilidad de visibilidad documentada y los permisos de lectura para las plantillas privadas o internas.
 - **Dejar ocultas las suposiciones específicas de la plantilla.** Revise los nombres de rama, las etiquetas de ejecutor, los comandos, los secretos y los permisos después de configurar el archivo copiado.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Decida si un equipo necesita un punto de partida copiado o una ejecución compartida.
 - Identifique el repositorio `.github` y el directorio `workflow-templates` que se usan para las plantillas de la organización.
 - Reconozca la combinación del flujo de trabajo y el archivo de metadatos de una plantilla de la organización.
 - Explique cuándo resulta útil el marcador de posición `$default-branch`.
 - Distinga la visibilidad de las plantillas de las reglas de acceso de una referencia a un flujo de trabajo reutilizable.
+:::
 
 ## Resumen
 

@@ -32,9 +32,9 @@ status: draft
 exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company has six product repositories that release the same signed package format. Each repository needs a manual release workflow, but the security team wants the signing steps maintained in one central workflow. The caller must pass a release channel and a signing credential without copying the implementation into every repository. A failed release should be traceable to the caller's selected values and the called workflow's contract.
+:::
 
 ## What you need to know
 
@@ -129,21 +129,72 @@ Before enabling the workflow, review access to both repositories and the remote 
 
 When a caller fails, diagnose its contract in order. Check that the called file declares `workflow_call`, that `uses` points to the correct repository path and ref, and that every required input has the declared type. Then check whether secrets were passed by the expected name. Finally inspect job permissions and environment protection. This sequence separates syntax problems from missing values and policy blocks.
 
-## Common pitfalls
+:::predict Evidence: six repositories pass `channel` from a `workflow_dispatch` choice and call a shared `workflow_call` workflow; the called job declares `signing_key` required, but one caller reports an empty value. What should the maintainer inspect?
+Answer: compare the caller’s `secrets.signing_key` mapping with the called workflow’s declared secret name and verify the secret exists at the intended scope; do not print or broadly inherit credentials.
+:::
 
+```oca-lab
+{
+  "id": "ghactions-l-002-reusable-contract",
+  "type": "branch",
+  "title": "Trace the reusable release contract",
+  "prompt": "Use the synthetic release call and secret declaration. Keep configuration and credentials on their intended channels.",
+  "start": "call",
+  "nodes": {
+    "call": {
+      "prompt": "The caller has a typed `channel` choice and invokes `publish.yml` as a job. It passes `channel` through `with` and a signing credential through `secrets`. Which contract shape is valid?",
+      "choices": [
+        {
+          "label": "Call the workflow as a job with `uses`, map the ordinary value under `with`, and map the named credential under `secrets`.",
+          "verdict": "best",
+          "outcome": "The caller and reusable workflow have an explicit, reviewable interface.",
+          "explain": "A reusable workflow call is a job boundary, not a step invocation.",
+          "next": "secret"
+        },
+        {
+          "label": "Invoke the reusable workflow as a step and place both values in `env`.",
+          "verdict": "avoid",
+          "outcome": "The caller does not use the supported reusable workflow call shape.",
+          "explain": "A called workflow is invoked at the job level with `uses`, `with`, and `secrets`."
+        }
+      ]
+    },
+    "secret": {
+      "prompt": "The called workflow declares required secret `signing_key`, but the release job receives an empty value. The caller maps `PACKAGE_SIGNING_KEY` under a different key. What should be checked next?",
+      "choices": [
+        {
+          "label": "Map the caller value to the declared `signing_key`, confirm the secret exists at the intended scope, and keep it out of logs.",
+          "verdict": "best",
+          "outcome": "The named secret contract can be satisfied without exposing the value.",
+          "explain": "A required declaration does not prove that the configured secret is populated."
+        },
+        {
+          "label": "Use `secrets: inherit` for every available credential and print the value to debug the mismatch.",
+          "verdict": "avoid",
+          "outcome": "Unneeded credentials become available and the secret is exposed.",
+          "explain": "Pass only the needed secret by name and never print it."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Calling a reusable workflow as a step.** It is invoked as a job with `uses`, and accepts `with` and `secrets` at the job level.
 - **Passing all secrets by habit.** Name only the credentials required by the workflow unless inheritance is justified and controlled.
 - **Assuming `required: true` guarantees a nonempty secret.** It verifies declaration at the call boundary, not the secret store's value.
 - **Interpolating free-form input into a shell line.** Validate allowed values and pass data through quoted environment variables.
 - **Putting the reusable file in a nested directory.** Store it directly under `.github/workflows`.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the declaration and invocation sides of a reusable workflow.
 - Match input types and pass values with `with`.
 - Pass secrets deliberately and explain the effect of inherited secrets.
 - Recognize that environment protection belongs to a job in the called workflow.
 - Trace failures to a missing declaration, type mismatch, absent secret, or protection rule.
+:::
 
 ## Summary
 

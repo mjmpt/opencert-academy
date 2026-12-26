@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform team has copied a build label step into six repositories. Each copy accepts a different input name, and one repository points at a JavaScript file that is absent from the release. The team wants a reusable action with a clear directory layout and an interface that callers can understand and maintain.
+:::
 
 ## What you need to know
 
@@ -111,22 +111,26 @@ If the team later converts the composite action to JavaScript, the public `with`
 | Composite steps | `runs.steps` | Executed as one step in a job |
 | Human guidance | `README.md` | Explains use, behavior, and assumptions |
 
-## Common pitfalls
+:::predict Evidence: six repositories call the same build-label action, but one copy uses a different input ID and another points `runs.main` to a file absent at the selected release ref. What must be corrected before callers migrate?
+Answer: standardize the public input and output IDs, ensure the metadata entry file and packaged runtime files exist at the selected ref, and update the README and callers to the same contract.
+:::
 
+:::warning Common pitfalls
 - **Treating `action.yml` like a workflow.** A workflow defines jobs and triggers. Action metadata defines inputs, outputs, and the action implementation.
 - **Pointing metadata at source that is not shipped.** Confirm the exact entry file exists at the selected ref, including generated bundles.
 - **Assuming composite inputs become environment variables automatically.** Read them through the `inputs` context or map them explicitly into `env` for a step.
 - **Declaring an output without setting it.** Verify the implementation writes the output and the caller uses the matching ID.
 - **Making every input required without validation.** Metadata communicates intent, while code should produce a useful error when required data is absent.
 - **Documenting a different interface in the README.** Keep examples synchronized with IDs and defaults in metadata.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the required metadata filename and the purpose of `name`, `description`, `inputs`, `outputs`, and `runs`.
 - Match JavaScript metadata to its runtime and `main` entry file.
 - Distinguish the metadata structure for composite actions from a JavaScript action.
 - Trace an input or output identifier from a workflow call through the implementation.
 - Choose an appropriate directory and package layout for a local or released action.
+:::
 
 ## Summary
 

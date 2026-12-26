@@ -1,13 +1,39 @@
 ---
-exam: github-actions
-lang: ko
 id: ghactions-l-040
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-secure-8
+lang: ko
 title: 배포 전에 아티팩트 출처를 검증하세요
 summary: 아티팩트 증명을 생성하고 릴리스 아티팩트를 수락하기 전에 검증 가능한 ID를 요구하세요.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations/using-artifact-attestations-to-establish-provenance-for-builds
+  title: Using artifact attestations to establish provenance for builds (GitHub)
+  checked: '2026-12-13'
+  expect:
+  - Artifact attestations enable you to increase the supply chain security of your builds by establishing where and how your software was built
+  - gh attestation verify
+- url: https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations/using-artifact-attestations-to-establish-provenance-for-builds#generating-artifact-attestations-for-binaries
+  title: Generating artifact attestations for binaries (GitHub)
+  checked: '2026-12-13'
+  expect:
+  - 'uses: actions/attest@v4'
+  - 'id-token: write'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
+:::brief 시나리오
 소프트웨어 공급업체가 관리 대상 서버에 설치할 명령줄 유틸리티를 지역 은행에 제공합니다. 체크섬을 통해 다운로드한 파일이 공급업체가 게시한 다이제스트와 일치하는지 확인할 수 있지만, 은행은 어떤 저장소 워크플로에서 파일이 생성되었는지 알 수 없습니다. 릴리스 팀은 배포 승인 전에 아티팩트와 소스 저장소, 빌드 프로세스 간의 검증 가능한 연결을 원합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -71,21 +97,31 @@ gh attestation verify dist/agent -R acme/platform-agent
 | 보호된 배포 승인 | 누가 배포 진행을 승인했는가? | 아티팩트 출처를 독립적으로 검증하지 못함 |
 | 소스 검토 및 종속성 검사 | 빌드 입력을 검토하고 평가했는가? | 모든 결함이 없음을 보장할 수 없음 |
 
-## 흔한 함정
+### 배포될 정확한 바이트 검증하기
 
+checksum과 attestation은 서로 다른 질문에 답합니다. digest는 후보 바이트가 신뢰된 digest와 일치하는지 보여주고 attestation은 artifact와 build context에 관한 서명된 provenance claim을 제공합니다. 어느 쪽도 source가 올바르거나 안전하다는 사실을 단독으로 증명하지 않습니다. 은행 사례에서는 release workflow가 만든 정확한 파일을 식별하고 배포 gate가 바로 그 subject와 예상 repository 신원을 확인하는지 검증합니다.
+
+검증 결과 subject 불일치가 나오면 배포를 멈추고 후보가 변환되었거나 다시 패키징되었거나 다른 실행에서 다운로드되었는지 확인합니다. checksum이 일치한다는 이유로 gate를 면제하지 마세요. artifact digest, source revision, workflow run, verifier 결과를 기록해 릴리스를 추적할 수 있게 합니다. 정당한 workflow identity가 바뀌었다면 검토된 정책으로 허용 identity를 갱신하고 실제 후보를 다시 검증합니다.
+
+:::predict 증거: 은행은 release run에서 dist/agent를 다운로드하지만 gh attestation verify는 attested subject가 다른 실행의 다른 파일이라고 보고합니다. 다운로드한 파일의 checksum은 release note의 digest와 일치합니다. 배포를 진행해야 합니까?
+아니요. digest 일치만으로 artifact가 예상 build에서 왔음을 확인할 수 없으며 attestation subject도 후보와 일치하지 않습니다. 배포 gate를 닫은 상태로 유지하고 정확한 artifact와 run을 식별한 다음 실제 배포할 바이트와 repository identity에 대한 attestation을 검증합니다.
+:::
+
+:::warning 흔한 함정
 - **체크섬을 출처 증명으로 취급.** 바이트 무결성에 더해 출처 ID를 검증하세요.
 - **패키징 전 파일을 증명하고 나중에 다시 빌드한 파일을 배포.** 실제 배포 파일을 증명하거나 각 변환을 검증하세요.
 - **증명을 작동시키려고 토큰에 광범위한 권한을 부여.** 토큰 권한을 증명 작업에 필요한 범위로 제한하세요.
 - **유효한 서명을 모두 수락.** 예상 저장소와 빌드 ID에 맞춰 검증 범위를 제한하세요.
 - **배포 후 출처를 확인.** 프로덕션 자격 증명을 노출하기 전에 배포 게이트에서 검증하세요.
 - **출처가 안전한 코드를 보장한다고 가정.** 소스 검토, 종속성 평가, 워크플로 보호를 계속 수행하세요.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 아티팩트 무결성 검사와 서명된 빌드 출처를 구분합니다.
 - 증명 워크플로에 필요한 권한을 파악하고 범위를 제한합니다.
 - 예상 저장소 ID를 확인하는 검증 게이트를 선택합니다.
 - 배포할 정확한 아티팩트가 증명된 주체여야 하는 이유를 설명합니다.
+:::
 
 ## 요약
 

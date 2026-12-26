@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A data platform team spends several minutes downloading the same package dependencies on every pull request. The build also needs to pass a compiled test bundle from one job to a separate integration job, and auditors need the final package available after the run. The workflow owner must choose which files belong in a cache and which must be preserved as artifacts, then set a retention period that matches the records policy.
+:::
 
 ## What you need to know
 
@@ -102,21 +102,25 @@ The cache key includes the lockfile hash because a dependency update changes wha
 
 For a pull request that executes untrusted changes, review what the job restores and writes. A low-trust workflow should not save attacker-controlled cache content that a more privileged release job later trusts. Keep sensitive outputs out of caches, avoid sharing caches as a secret transport, and use artifacts for explicit run-to-run handoffs. Name artifacts clearly so the consumer can associate them with the producing job and intended content.
 
-## Common pitfalls
+:::predict Evidence: the dependency cache key includes the operating system and lockfile hash, while the tested `dist/` bundle is uploaded with `retention-days: 14`. A later integration job needs the exact tested bundle. Which stored item is the handoff, and what limits its availability?
+Answer: The `dist/` artifact is the handoff because it is a run-specific output. Its requested fourteen-day retention is subject to repository or organization retention limits; the dependency cache is only reusable acceleration.
+:::
 
+:::warning Common pitfalls
 - **Using a cache to pass a required binary.** Upload and download an artifact so the handoff is tied to the run.
 - **Assuming a cache always exists.** Keep a normal dependency download path for cache misses.
 - **Caching secrets or credentials.** Store secrets in GitHub's secret facilities and never in cache paths.
 - **Setting retention without checking policy limits.** Confirm repository and organization limits first.
 - **Using artifacts as a long-term archive.** Move durable records to the approved archive before expiry.
 - **Trusting content restored from an untrusted workflow.** Limit cache writes and inspect the trust boundary.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose a cache for reusable dependencies and an artifact for job outputs or downloadable results.
 - Explain why a correct workflow must handle cache misses.
 - Identify how an upload can request artifact retention and how repository policy constrains it.
 - Keep sensitive information out of caches and select handoff mechanisms by lifecycle.
+:::
 
 ## Summary
 

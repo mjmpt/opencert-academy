@@ -1,15 +1,40 @@
 ---
-exam: github-actions
-lang: pt-br
 id: ghactions-l-013
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-consume-1
+lang: pt-br
 title: Leia os gatilhos e o histórico de execuções como um único registro
-summary: Reconstrua por que um fluxo de trabalho foi executado, relacionando a configuração do evento aos detalhes da execução
-  e ao histórico do repositório.
+summary: Reconstrua por que um fluxo de trabalho foi executado, relacionando a configuração do evento aos detalhes da execução e ao histórico
+  do repositório.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
+  title: Events that trigger workflows (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - workflow_dispatch
+  - Last commit on the GITHUB_REF branch or tag
+- url: https://docs.github.com/en/actions/how-tos/troubleshoot-workflows
+  title: Troubleshooting workflows (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - 'review your workflow''s on: field'
+  - skipped if the commit message contains a skip annotation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Após uma manhã agitada, um engenheiro de lançamento vê duas execuções de implantação, mas apenas uma corresponde à ramificação de lançamento aprovada. Um desenvolvedor também relata que uma verificação de solicitação de pull não apareceu após um commit que alterou somente a documentação. A equipe precisa determinar qual configuração e evento produziram cada execução antes de alterar o fluxo de trabalho.
+:::
 
 ## O que você precisa saber
 
@@ -78,20 +103,72 @@ Anote as conclusões antes de alterar os filtros. Se a causa tiver sido uma anot
 | Logs do job e das etapas | Onde um job executado parou ou falhou | Por que nenhuma execução foi criada |
 | Número da tentativa | Qual execução produziu os logs de tentativa exibidos | Que é seguro iniciar outra tentativa em produção |
 
-## Erros comuns
+:::predict Evidência: um registro de execução mostra o evento `push`, a referência `refs/tags/v2.4.0` e o commit `4e6a...`; o filtro de `push` do workflow é `tags: ['v*']`, enquanto `pull_request` tem como alvo `main`. Qual declaração corresponde à execução e o que deve ser verificado antes de afirmar que a publicação teve sucesso?
+Resposta: o push da tag corresponde ao filtro `push`. Inspecione os resultados do job e das etapas da execução e a revisão do workflow naquele commit antes de afirmar que a publicação foi concluída.
+:::
 
+```oca-lab
+{
+  "id": "ghactions-l-013-trigger-evidence",
+  "type": "branch",
+  "title": "Explique uma execução e investigue uma verificação ausente",
+  "prompt": "Use evidências sintéticas do evento e da execução para distinguir um gatilho correspondente de uma execução de workflow ausente.",
+  "trademark": "Exercício de aprendizado ilustrativo do GitHub Actions com evidências sintéticas da equipe.",
+  "start": "tag-run",
+  "nodes": {
+    "tag-run": {
+      "prompt": "O registro da execução informa evento `push`, referência `refs/tags/v2.4.0` e commit `4e6a...`. O workflow declara `push.tags: ['v*']` e `pull_request.branches: [main]`. Como a execução deve ser classificada?",
+      "choices": [
+        {
+          "label": "Atribuir a execução ao filtro de branch `pull_request` porque a release veio de uma alteração.",
+          "verdict": "avoid",
+          "outcome": "A explicação contradiz o evento registrado na execução.",
+          "explain": "Use o rótulo do evento e a referência no registro da execução, em vez de inferir um gatilho a partir do histórico do repositório."
+        },
+        {
+          "label": "Associe a referência da tag ao filtro de tag `push` e depois inspecione os jobs e as etapas para verificar o resultado.",
+          "verdict": "best",
+          "outcome": "O gatilho é explicado pelo padrão de tag configurado sem presumir que a implantação teve sucesso.",
+          "explain": "O evento e a referência identificam o gatilho correspondente; os resultados de jobs e etapas estabelecem o resultado da execução.",
+          "next": "missing-check"
+        }
+      ]
+    },
+    "missing-check": {
+      "prompt": "Um pull request de documentação direcionado a `main` não tem registro de execução. A equipe ainda não verificou os caminhos alterados nem a mensagem do commit. Qual é a próxima etapa de diagnóstico?",
+      "choices": [
+        {
+          "label": "Reexecutar a tentativa de implantação mais recente e tratá-la como teste do gatilho ausente do pull request.",
+          "verdict": "avoid",
+          "outcome": "Uma tentativa de implantação existente não explica por que um evento diferente não gerou execução.",
+          "explain": "Investigue a ausência do gatilho com base na disponibilidade do workflow, nos filtros de evento e nas evidências do repositório."
+        },
+        {
+          "label": "Compare a versão do workflow no branch padrão e seus filtros de evento com o pull request; depois verifique caminhos e anotações de skip.",
+          "verdict": "best",
+          "outcome": "A equipe verifica causas documentadas de uma execução ausente antes de alterar a configuração.",
+          "explain": "Filtros e anotações de skip no commit podem impedir uma execução; um log do runner não explica uma execução que nunca foi criada."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Erros comuns
 - Presumir que um push para uma ramificação aciona todos os fluxos de trabalho. Verifique os filtros de evento e diferencie um push para uma ramificação de um push para uma tag.
 - Tratar a ausência de uma execução como indisponibilidade do executor. Primeiro, verifique as anotações de exclusão, os conflitos de mesclagem, os filtros, o estado de ativação e os requisitos da ramificação padrão.
 - Consultar somente a versão atual do fluxo de trabalho. Compare o arquivo no commit da execução, pois o próprio fluxo de trabalho pode ter sido alterado.
 - Tratar a condição `if` de um job ignorado como uma falha do gatilho. Pode haver uma execução mesmo quando um job é ignorado intencionalmente.
 - Iniciar outra tentativa antes de salvar as evidências da falha original. Preserve os logs da primeira tentativa e identifique qualquer estado externo que possa fazer uma nova tentativa se comportar de modo diferente.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Inferir quais eventos configurados podem produzir determinada execução.
 - Relacionar o evento, a ref e o commit de uma execução à configuração do fluxo de trabalho.
 - Diagnosticar por que um push ou uma solicitação de pull não criou uma execução.
 - Diferenciar a ausência de uma execução de fluxo de trabalho de um job ignorado ou de uma etapa com falha.
+:::
 
 ## Resumo
 

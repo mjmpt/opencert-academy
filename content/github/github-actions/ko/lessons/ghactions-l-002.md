@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: ko
 id: ghactions-l-002
+exam: github-actions
+objective_ids:
+- gha-author-2
+lang: ko
 title: 재사용 가능한 워크플로에 형식이 지정된 입력과 비밀 전달하기
 summary: 릴리스 구성과 자격 증명을 명시적으로 유지하는 디스패치 입력 및 재사용 가능한 워크플로 계약을 정의합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
+  title: Events that trigger workflows (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Workflow triggers are events that cause a workflow to run
+  - You can configure your workflows to run when specific activity on GitHub happens
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  title: Workflow syntax for GitHub Actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - A workflow is a configurable automated process made up of one or more jobs
+  - You must create a YAML file to define your workflow configuration
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 소프트웨어 회사에는 동일한 서명 패키지 형식을 릴리스하는 제품 저장소가 여섯 개 있습니다. 각 저장소에는 수동 릴리스 워크플로가 필요하지만, 보안 팀은 서명 단계를 하나의 중앙 워크플로에서 관리하려고 합니다. 호출자는 모든 저장소에 구현을 복사하지 않고 릴리스 채널과 서명 자격 증명을 전달해야 합니다. 릴리스가 실패하면 호출자가 선택한 값과 호출된 워크플로의 계약을 추적할 수 있어야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -103,21 +128,72 @@ jobs:
 
 호출이 실패하면 순서대로 계약을 진단하세요. 호출된 파일이 `workflow_call`을 선언하는지, `uses`이 올바른 저장소 경로와 참조를 가리키는지, 모든 필수 입력에 선언된 유형이 지정되어 있는지 확인하세요. 다음으로 비밀이 예상한 이름으로 전달되었는지 확인하세요. 마지막으로 작업 권한과 환경 보호를 살펴보세요. 이 순서로 확인하면 구문 문제, 누락된 값, 정책 차단을 구분할 수 있습니다.
 
-## 흔히 발생하는 문제
+:::predict 증거: 6개 저장소가 `workflow_dispatch` 선택 항목으로 `channel` 값을 전달하고 공유 `workflow_call` 워크플로를 호출합니다. 호출된 job은 `signing_key`를 필수로 선언했지만, 한 호출자는 값이 비어 있다고 보고합니다. 관리자는 무엇을 확인해야 합니까?
+답변: 호출자의 `secrets.signing_key` 매핑을 호출된 워크플로의 선언된 secret 이름과 비교하고, secret이 의도한 범위에 있는지 확인합니다. 값을 출력하거나 자격 증명을 광범위하게 상속하지 마세요.
+:::
 
+```oca-lab
+{
+  "id": "ghactions-l-002-reusable-contract",
+  "type": "branch",
+  "title": "재사용 가능한 릴리스 계약 추적하기",
+  "prompt": "가상 릴리스 호출과 secret 선언을 사용하세요. 구성과 자격 증명은 각각 의도된 전달 경로에 두세요.",
+  "start": "call",
+  "nodes": {
+    "call": {
+      "prompt": "호출자는 형식이 지정된 `channel` 선택 항목을 가지고 `publish.yml`을 job으로 호출합니다. `channel`은 `with`로 전달하고 서명 자격 증명은 `secrets`로 전달합니다. 어떤 계약 형태가 유효합니까?",
+      "choices": [
+        {
+          "label": "`uses`를 사용해 workflow를 job으로 호출하고, 일반 값은 `with`에, 이름이 지정된 자격 증명은 `secrets`에 매핑합니다.",
+          "verdict": "best",
+          "outcome": "호출자와 재사용 가능한 workflow 사이에 명시적이고 검토 가능한 인터페이스가 생깁니다.",
+          "explain": "재사용 가능한 workflow 호출은 step 호출이 아니라 job 경계입니다.",
+          "next": "secret"
+        },
+        {
+          "label": "재사용 가능한 workflow를 step으로 호출하고 두 값을 모두 `env`에 넣습니다.",
+          "verdict": "avoid",
+          "outcome": "호출자가 지원되는 재사용 workflow 호출 형식을 사용하지 않습니다.",
+          "explain": "호출된 workflow는 job 수준에서 `uses`, `with`, `secrets`로 호출합니다."
+        }
+      ]
+    },
+    "secret": {
+      "prompt": "호출된 workflow는 필수 secret `signing_key`를 선언했지만 릴리스 job에서 값이 비어 있습니다. 호출자는 `PACKAGE_SIGNING_KEY`를 다른 키 이름으로 매핑합니다. 다음에 무엇을 확인해야 합니까?",
+      "choices": [
+        {
+          "label": "호출자 값을 선언된 `signing_key`에 매핑하고 secret이 의도한 범위에 있는지 확인한 뒤 로그에 노출하지 않습니다.",
+          "verdict": "best",
+          "outcome": "값을 공개하지 않고도 이름이 지정된 secret 계약을 충족할 수 있습니다.",
+          "explain": "필수 선언이 있다고 해서 구성된 secret에 값이 채워져 있다는 뜻은 아닙니다."
+        },
+        {
+          "label": "사용 가능한 모든 자격 증명에 `secrets: inherit`를 사용하고 불일치를 디버깅하려고 값을 출력합니다.",
+          "verdict": "avoid",
+          "outcome": "필요하지 않은 자격 증명까지 사용할 수 있게 되고 secret이 노출됩니다.",
+          "explain": "필요한 secret만 이름으로 전달하고 절대 출력하지 않습니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔히 발생하는 문제
 - **재사용 가능한 워크플로를 단계로 호출함.** `uses`를 사용해 작업으로 호출하며 작업 수준에서 `with` 및 `secrets`을 받습니다.
 - **습관적으로 모든 비밀을 전달함.** 상속 방식이 정당하고 통제되는 경우가 아니라면 워크플로에 필요한 자격 증명만 이름을 지정해 전달하세요.
 - **`required: true`이 비어 있지 않은 비밀을 보장한다고 가정함.** 호출 경계에서 선언 여부를 확인할 뿐, 비밀 저장소의 값을 확인하지 않습니다.
 - **자유 형식 입력을 셸 명령 줄에 삽입함.** 허용되는 값을 검증하고 따옴표로 묶은 환경 변수를 통해 데이터를 전달하세요.
 - **재사용 파일을 중첩된 디렉터리에 넣음.** `.github/workflows` 바로 아래에 저장하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 재사용 가능한 워크플로의 선언 측면과 호출 측면을 구분합니다.
 - 입력 유형을 맞추고 `with`로 값을 전달합니다.
 - 비밀을 신중하게 전달하고 상속된 비밀의 영향을 설명합니다.
 - 환경 보호는 호출된 워크플로의 작업에 적용된다는 점을 파악합니다.
 - 누락된 선언, 유형 불일치, 비밀 누락 또는 보호 규칙에서 실패 원인을 추적합니다.
+:::
 
 ## 요약
 

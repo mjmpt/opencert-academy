@@ -1,14 +1,37 @@
 ---
-exam: github-actions
-lang: ko
 id: ghactions-l-028
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-enterprise-3
+lang: ko
 title: 러너 IP 허용 목록 및 네트워크 경로 설계
 summary: 러너 네트워킹을 소스 주소 요구 사항 및 프라이빗 리소스 도달 가능성에 맞추기
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/runners/larger-runners
+  title: Larger runners reference
+  checked: '2026-12-13'
+  expect:
+  - By default, larger runners receive a dynamic IP address that changes for each job run
+- url: https://docs.github.com/en/actions/concepts/runners/private-networking
+  title: Private networking with GitHub-hosted runners
+  checked: '2026-12-13'
+  expect:
+  - You can connect GitHub-hosted runners to resources on a private network
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 금융 서비스 팀은 GitHub Actions가 공급업체 호스팅 스테이징 API에 배포하도록 허용합니다. 공급업체는 승인된 소스 주소에서 오는 트래픽만 허용합니다. 팀은 먼저 게시된 GitHub Actions IP 범위를 추가한 다음, 목록이 크고 시간이 지남에 따라 변경된다는 점을 발견합니다. 네트워크 엔지니어는 지속 가능한 러너 네트워크 설계를 선택하고 허용 목록이 의도한 트래픽 방향을 보호하는지 확인해야 합니다.
+:::
 
 ## 알아야 할 사항
 
@@ -86,22 +109,26 @@ jobs:
 
 Azure VNET 주입에서는 최대 작업 동시성 및 필요한 주소 여유분을 고려해 서브넷을 계획하세요. 러너 그룹을 의도한 네트워크 구성에 연결한 다음, 대상에 대한 프라이빗 DNS 및 경로를 확인합니다. 프라이빗 라우팅을 대신해 공용 고정 IP 허용 규칙을 추가하지 마세요. 이 구성에서 GitHub가 문서화한 모델은 VNET 네트워크 정책과 동적 주소를 사용합니다.
 
-## 흔한 문제
+:::predict 증거: vendor firewall은 안정적인 public source 주소를 요구하지만 일반 GitHub-hosted Actions 주소 범위는 공유되며 시간이 지나면서 바뀝니다. 대상은 public staging입니다. 어떤 network 설계와 검증이 요구 사항에 맞습니까?
+답변: 설정한 static 범위를 사용하는 적격 larger runner나 통제된 NAT 뒤의 self-hosted runner를 사용하고 runner-group 접근을 제한한 다음 vendor firewall 로그에서 보이는 source 주소를 확인합니다.
+:::
 
+:::warning 흔한 문제
 - GitHub 엔터프라이즈 IP 허용 목록과 공급업체 방화벽 허용 목록을 혼동합니다. 두 규칙 중 하나를 변경하기 전에 연결을 받는 쪽이 누구인지 확인하세요.
 - `GET /meta`의 `actions` 범위가 하나의 저장소 전용이라고 간주합니다. 범위는 공유되며 변경될 수 있습니다.
 - 모든 호스티드 Linux 작업이 Azure에서 시작한다고 가정합니다. 적격 멀티 클라우드 작업은 다른 클라우드 공급자를 사용할 수 있습니다.
 - Azure VNET 프라이빗 네트워킹이 고정 공용 IP를 제공한다고 가정합니다. GitHub는 이 모드에서 동적 주소를 문서화하고 있습니다.
 - 고정 소스 주소가 워크플로 코드를 인증한다고 믿습니다. 러너 그룹 액세스를 제한하고 배포 ID를 별도로 보호하세요.
 - 러너를 작동시키기 위해 인바운드 포트를 엽니다. 필요한 아웃바운드 엔드포인트를 진단하고 인그레스를 제한하세요.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 소스 송신 허용 목록과 GitHub 자체에 대한 액세스를 제한하는 규칙을 구분합니다.
 - 안정적인 소스가 필요한 경우 고정 대형 러너 범위 또는 제어되는 셀프 호스티드 송신을 선택합니다.
 - 표준 호스티드 러너 IP 범위가 광범위하고 공유되며 변경된다는 점을 파악합니다.
 - 프라이빗 리소스 도달 가능성 및 세분화가 요구 사항이면 프라이빗 네트워킹을 선택합니다.
 - 네트워크 제어를 러너 그룹, 환경 및 토큰 권한과 함께 적용합니다.
+:::
 
 ## 요약
 

@@ -1,15 +1,40 @@
 ---
-exam: github-actions
-lang: pt-br
 id: ghactions-l-026
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-enterprise-1
+lang: pt-br
 title: Governança de fluxos de trabalho compartilhados em uma organização
-summary: Defina a política da organização e o acesso ao repositório para que a automação compartilhada possa ser reutilizada
-  dentro de limites explícitos.
+summary: Defina a política da organização e o acesso ao repositório para que a automação compartilhada possa ser reutilizada dentro de limites
+  explícitos.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization
+  title: Disabling or limiting GitHub Actions for your organization
+  checked: '2026-12-13'
+  expect:
+  - You can enable, disable, and limit GitHub Actions for an organization
+  - organization owners can enable, disable, and limit GitHub Actions
+- url: https://docs.github.com/en/actions/how-tos/reuse-automations/share-with-your-organization
+  title: Sharing actions and workflows with your organization
+  checked: '2026-12-13'
+  expect:
+  - You can share an action or reusable workflow with your organization without publishing the action or workflow publicly
+  - To grant access to other private repositories in the organization
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma organização de software para a área de saúde mantém fluxos de trabalho de implantação em um repositório privado da plataforma. As equipes de produto precisam chamar o fluxo de trabalho aprovado, enquanto a equipe de segurança exige uma lista restrita de ações externas. Uma equipe relata que sua chamada falha, embora o arquivo do fluxo de trabalho seja válido. O administrador da plataforma precisa distinguir a política da organização da configuração de compartilhamento do repositório privado do fluxo de trabalho.
+:::
 
 ## O que você precisa saber
 
@@ -70,22 +95,26 @@ O proprietário do repositório da plataforma concede acesso apenas à organiza�
 
 Quando o componente não for mais necessário, remova sua concessão de acesso e atualize os chamadores para usar uma alternativa mantida. Em seguida, revise as entradas da política da organização para encontrar regras obsoletas da lista de permissões. Mantenha um registro breve do repositório, do caminho do componente, da ref compatível, da equipe responsável e da data da revisão. Isso torna auditorias e respostas a incidentes posteriores mais diretas.
 
-## Armadilhas comuns
+:::predict Evidência: a política da organização permite apenas actions de propriedade da organização, uma action de fornecedor revisada é necessária e um repositório privado de action compartilhada deve atender somente a dois repositórios internos. O que os administradores devem alterar?
+Resposta: adicione uma exceção de fornecedor com escopo restrito após a revisão e conceda acesso ao componente privado somente à organização ou aos repositórios pretendidos, usando as configurações de acesso compatíveis.
+:::
 
+:::warning Armadilhas comuns
 - **Alterar apenas o arquivo do chamador.** Uma linha `uses` válida não pode ignorar a política da organização ou da empresa. Inspecione as configurações efetivas antes de editar referências.
 - **Presumir que privado significa inacessível aos chamadores.** Uma concessão de acesso permite a recuperação, e colaboradores externos podem ver os registros das execuções. Revise o caminho de visibilidade indireta.
 - **Conceder acesso a um limite mais amplo do que o necessário.** Compartilhe com a organização ou empresa pretendida e valide os chamadores.
 - **Permitir todas as ações públicas para resolver uma única dependência bloqueada.** Use uma entrada restrita da lista de permissões, após revisão, quando a política permitir.
 - **Confundir um modelo com um fluxo de trabalho reutilizável.** Os modelos criam cópias independentes; os fluxos de trabalho reutilizáveis são chamados durante uma execução e permanecem mantidos centralmente.
 - **Ignorar substituições da empresa.** Os controles da organização podem estar sujeitos a restrições em um nível superior. Identifique o responsável efetivo antes de tentar uma exceção local.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Distinguir a política de ações da organização do acesso de compartilhamento de componentes privados.
 - Identificar qual configuração do repositório concede a outros repositórios acesso ao fluxo de trabalho privado.
 - Explicar como a política da empresa pode restringir as configurações da organização.
 - Escolher entre um fluxo de trabalho reutilizável, uma ação personalizada e um modelo de repositório com base no limite de reutilização.
 - Considerar os registros dos fluxos de trabalho e o acesso de download com escopo limitado ao compartilhar automação privada.
+:::
 
 ## Resumo
 

@@ -1,15 +1,45 @@
 ---
-exam: github-actions
-lang: pt-br
 id: ghactions-l-041
+exam: github-actions
+objective_ids:
+- gha-secure-9
+lang: pt-br
 title: Reutilize dependências com segurança e preserve evidências úteis do fluxo de trabalho
-summary: Escolha caches para entradas reutilizáveis, artefatos para saídas de execuções e configurações de retenção que atendam
-  às necessidades operacionais.
+summary: Escolha caches para entradas reutilizáveis, artefatos para saídas de execuções e configurações de retenção que atendam às necessidades
+  operacionais.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/dependency-caching
+  title: Dependency caching (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Caching these files can speed up your workflow runs
+  - Use artifacts when you want to save files produced by a job
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts
+  title: Workflow artifacts (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - An artifact is a file or collection of files produced during a workflow run
+  - share that data with another job in the same workflow
+- url: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository
+  title: Managing GitHub Actions settings for a repository (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Configuring the retention period for checks, workflow runs, commit statuses, artifacts, and logs in your repository
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa de software executa um fluxo de trabalho de testes em cada pull request. Cada executor hospedado recém-iniciado baixa as mesmas dependências de pacotes, enquanto o trabalho de lançamento envia uma compilação assinada e um relatório de testes para os auditores. A equipe quer execuções mais rápidas sem tornar o cache uma entrada obrigatória e precisa de uma regra clara de retenção para as evidências de lançamento.
+:::
 
 ## O que você precisa saber
 
@@ -80,22 +110,79 @@ Use a página da execução para confirmar se a etapa de cache informa uma corre
 | Reter um download temporário do compilador | Cache de dependências | Ele é reutilizável e pode ser recuperado |
 | Armazenar credenciais para implantação | Nenhum dos dois | Os segredos pertencem a segredos protegidos ou a um fluxo de identidade |
 
-## Armadilhas comuns
+### Diagnóstico guiado: verificar a recuperação do cache e a identidade do artefato
 
+O diretório de downloads de pacotes do job de teste é uma entrada reutilizável e deve ficar em um cache de dependências cuja chave considere o arquivo de lock e a plataforma relevante. O pacote de release e o relatório de teste são saídas de uma execução; mantenha-os como artefatos quando jobs posteriores ou auditores precisarem desses arquivos exatos. Não armazene credenciais em nenhum dos locais. Um acerto de cache não comprova correção; o gerenciador de pacotes ainda precisa validar as dependências e o build deve passar sem cache.
+
+Revise o caminho do artefato e a identidade da execução antes de usá-lo em um job posterior. Um nome como release-evidence não basta se vários commits produziram artefatos com nomes parecidos. Inclua um identificador da execução ou do commit quando apropriado, inspecione a lista de arquivos baixados e confirme que o período de retenção atende à necessidade de auditoria. Alterações na configuração do repositório não ampliam retroativamente a retenção de artefatos existentes; preserve os registros necessários pelo processo de arquivamento aprovado.
+
+:::predict Evidência: npm ci usa package-lock.json e pode executar normalmente sem cache; o job de release precisa passar o tarball exato e o relatório JUnit a uma etapa de auditoria. Quais saídas devem usar cache e quais devem ser retidas como artefatos?
+Use um cache de dependências para downloads reutilizáveis do gerenciador de pacotes, com chave baseada no arquivo de lock e na plataforma relevante. Retenha o tarball produzido e o relatório JUnit como artefatos associados à execução. A instalação ainda deve funcionar sem cache; registre o nome do artefato, o commit de origem e a retenção.
+:::
+
+```oca-lab
+{
+  "id": "gha-041-cache-artifact-boundary",
+  "type": "branch",
+  "title": "Separe a reutilização de dependências das evidências da release",
+  "prompt": "Execução sintética: npm ci lê package-lock.json e funciona sem dados de cache. O job de release cria um tarball e um relatório JUnit que um job de auditoria precisa inspecionar. Escolha onde armazenar a entrada reutilizável e depois o método de retenção das saídas.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "O que a equipe deve armazenar em cache?",
+      "choices": [
+        {
+          "label": "Downloads do gerenciador de pacotes com chave baseada no arquivo de lock e na plataforma relevante.",
+          "verdict": "best",
+          "outcome": "Isso acelera configurações repetidas e permite que npm ci resolva dependências após uma falha de cache.",
+          "explain": "Cache é uma otimização, não uma entrada obrigatória.",
+          "next": "second"
+        },
+        {
+          "label": "O tarball de release exato, para que execuções posteriores possam pular o build.",
+          "verdict": "avoid",
+          "outcome": "Cache é entrada reutilizável e substituível, não um arquivo de retenção da saída exata da release.",
+          "explain": "Mantenha as falhas de cache recuperáveis e refaça o build a partir do arquivo de lock."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Como o tarball e o relatório devem ser retidos para o job de auditoria?",
+      "choices": [
+        {
+          "label": "Colocá-los no cache de dependências e presumir que permanecerão lá até a auditoria.",
+          "verdict": "avoid",
+          "outcome": "Entradas de cache podem ser substituídas, removidas ou invalidadas e não fornecem o registro exigido da release.",
+          "explain": "Use artefatos para saídas que precisam ser retidas."
+        },
+        {
+          "label": "Envie-os como artefatos da execução com nomes rastreáveis e um período de retenção adequado à auditoria.",
+          "verdict": "best",
+          "outcome": "Artefatos preservam saídas produzidas por esta execução para uso e revisão posteriores.",
+          "explain": "Registre a execução e o commit associados aos arquivos."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - **Tratar uma correspondência de cache como prova de correção.** Ainda é necessário testar o código-fonte atual e o arquivo de bloqueio. O conteúdo do cache pode estar obsoleto ou não ser confiável.
 - **Salvar evidências da compilação em um cache.** Um cache pode ser removido por despejo ou substituído. Envie a saída necessária como artefato.
 - **Usar uma chave para conjuntos de dependências que mudam.** Inclua um hash relevante do arquivo de bloqueio para que as atualizações gerem naturalmente uma nova chave exata.
 - **Armazenar segredos em cache junto aos arquivos de pacotes.** Quem lê o cache pode recuperar os dados armazenados. Mantenha as credenciais fora dele e altere qualquer segredo incluído por acidente.
 - **Aumentar a retenção sem verificar os limites da política.** As configurações da organização e da empresa podem limitar o período escolhido para o repositório.
 - **Presumir que as alterações de política afetam execuções antigas.** A configuração de retenção se aplica aos itens recém-criados. Inspecione separadamente as evidências existentes.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Escolha um cache para dependências reutilizáveis e um artefato para arquivos produzidos por uma execução.
 - Explique por que um fluxo de trabalho deve continuar correto quando houver uma falha de cache.
 - Selecione uma chave de cache que mude com as entradas de dependência.
 - Defina a retenção com base nas necessidades de evidência, no acesso e nos limites configurados.
 - Separe o acesso rotineiro a artefatos das alterações administrativas de retenção.
+:::
 
 ## Resumo
 

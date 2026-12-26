@@ -1,15 +1,40 @@
 ---
-exam: github-actions
-lang: es
 id: ghactions-l-031
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-enterprise-6
+lang: es
 title: Coloque la configuración en el ámbito útil más específico
-summary: Elija el ámbito de organización, repositorio o entorno para los secretos cifrados y las variables no confidenciales;
-  luego revise quién puede utilizarlos.
+summary: Elija el ámbito de organización, repositorio o entorno para los secretos cifrados y las variables no confidenciales; luego revise quién
+  puede utilizarlos.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets
+  title: Using secrets in GitHub Actions
+  checked: '2026-12-13'
+  expect:
+  - create secrets at the repository, environment, and organization levels
+  - secrets are not passed to the runner when a workflow is triggered from a fork
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/variables
+  title: Variables
+  checked: '2026-12-13'
+  expect:
+  - non-sensitive configuration information
+  - organization, repository, or environment level
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de software ejecuta flujos de trabajo en 24 repositorios. Todas las compilaciones necesitan la misma URL del registro de paquetes, pero solo dos repositorios de implementación deben recibir la credencial de producción. Las etapas de pruebas y producción también usan distintos puntos de conexión. El equipo de la plataforma necesita un diseño de ámbitos que reduzca la duplicación sin conceder a todos los repositorios acceso a las credenciales de implementación.
+:::
 
 ## Lo que necesita saber
 
@@ -76,22 +101,26 @@ El ejemplo pasa los valores mediante variables de entorno de paso en lugar de in
 
 Antes del despliegue, inventaríe cada repositorio y entorno que consume cada nombre. Confirme que la visibilidad de la organización esté seleccionada de forma adecuada, que las sustituciones de repositorio sean intencionales y que el trabajo de producción declare `environment: production`. Ejecute una implementación de pruebas e inspeccione el registro del flujo de trabajo para detectar credenciales que se hayan mostrado accidentalmente. Rote cualquier credencial que ya haya aparecido en registros o en el historial del código fuente.
 
-## Errores comunes
+:::predict Evidencia: `PACKAGE_REGISTRY_URL` es una variable de organización limitada a repositorios de paquetes, pero un repository de migración tiene un valor de nivel repository con el mismo nombre; el log de su job muestra el endpoint de migración. ¿Qué valor debe esperar el operador y qué debe documentarse?
+Respuesta: en ese repository prevalece el valor de nivel repository. Documenta la sustitución prevista, su responsable y ámbito, y comprueba el context efectivo antes de cambiar el valor predeterminado de la organización.
+:::
 
+:::warning Errores comunes
 - **Colocar una credencial en una variable.** Las variables normalmente son visibles en la salida. Guarde los valores confidenciales como secretos y restrinja los pasos que los reciben.
 - **Compartir un secreto de organización con todos los repositorios de forma predeterminada.** Elija el acceso a repositorios seleccionados cuando solo un subconjunto necesite la credencial.
 - **Suponer que un secreto de entorno está disponible para todos los trabajos.** El trabajo debe tener como destino el entorno, y sus reglas de protección pueden controlar el acceso.
 - **Crear la misma variable en varios ámbitos sin documentar la precedencia.** El valor del ámbito más específico puede sustituir el valor predeterminado compartido. Elimine las sustituciones no deseadas.
 - **Tratar un secreto enmascarado como si fuera inocuo exponerlo.** El enmascaramiento no impide que un flujo de trabajo transmita un valor o lo codifique en otro formato.
 - **Usar un secreto para resolver un problema de autorización.** Un secreto proporciona un valor. Los permisos del flujo de trabajo y del token siguen definiendo qué acciones están autorizadas.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Elija el ámbito de organización para la reutilización controlada entre repositorios.
 - Distinga las variables de configuración no confidenciales de los secretos confidenciales.
 - Seleccione el ámbito de repositorio cuando un valor pertenezca a un repositorio.
 - Seleccione el ámbito de entorno para valores específicos de implementación y vincule el trabajo al entorno.
 - Evalúe las políticas de acceso a repositorios de la organización y la precedencia de las variables.
+:::
 
 ## Resumen
 

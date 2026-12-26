@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: ja
 id: ghactions-l-007
+exam: github-actions
+objective_ids:
+- gha-author-7
+lang: ja
 title: ワークフローのコンテキストを読み取り、依存関係を固定する
 summary: 適切なワークフロー段階で実行メタデータを使用し、アクション参照を安定させる。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/contexts
+  title: Contexts reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - The github context contains information about the workflow run and the event that triggered the run
+  - You can use most contexts at any point in your workflow
+- url: https://docs.github.com/en/actions/reference/security/secure-use
+  title: Secure use reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Pin actions to a full-length commit SHA
+  - Pin references to actions to a commit SHA in your workflow files
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の小売業者は、プッシュとプルリクエストの後にデプロイワークフローを実行します。リリース記録には、プルリクエストがマージされた場合も含め、トリガーとなったコミットとブランチを特定できる情報が必要です。また、セキュリティレビューで、移動可能なバージョンタグを使って参照されているアクションが見つかったため、本番デプロイ前に信頼できるメタデータと依存関係の制御が必要です。
+:::
 
 ## 知っておくべきこと
 
@@ -73,22 +98,26 @@ jobs:
 
 アクションのピンは独立した制御です。ファイルにレビュー済みのSHAが含まれていること、ほかの呼び出しに移動可能なタグが残っていないことを確認してください。リポジトリで依存関係ロックファイルを採用する場合は、同じレビュー済みの変更でロックファイルが更新されていること、必要なワークフロー呼び出しが文書化された規則に従って固定されていることを確認してください。実行が成功したことから分かるのは、その実行が完了したことだけです。アクションのソースが信頼できることや、今後の更新も安全であり続けることは証明されません。
 
-## よくある落とし穴
+:::predict 証拠: 本番デプロイは `github.ref` が `refs/heads/main` である push の場合に限られる。pull request でもワークフローは実行され、checkout は現在変更可能な action タグを使っている。実行記録と action の取得元を意図どおりにするには、どの確認が必要か。
+回答: イベント名と完全なブランチ ref の両方でデプロイをゲートし、`github.sha` など必要な実行メタデータだけを記録する。変更可能な action タグは、意図したリポジトリのレビュー済み完全コミット SHA に置き換える。
+:::
 
+:::warning よくある落とし穴
 - **`github.ref`を短いブランチ名として扱う。** タグやプルリクエストのrefを意図的に処理できるよう、完全なrefとイベントの種類を比較します。
 - **`github.sha`が常に投稿者のheadコミットを意味すると考える。** トリガーとなったイベントに沿って解釈し、監査で必要な場合はhead SHAを別途取得します。
 - **実行IDをソース識別情報と混同する。** デプロイ記録にはコミットSHAを保持し、実行IDはワークフロー実行の識別に使います。
 - **デバッグ中にコンテキスト全体を出力する。** 必要なフィールドを選び、トークンや信頼できないイベントデータの露出を避けます。
 - **無関係なフォークからコピーしたSHAに固定する。** リポジトリの出所を確認し、対応するソースをレビューします。
 - **古いピンをいつまでも放置する。** 修正や互換性のあるリリースを意図的に取り込めるよう、レビューを伴う更新を計画します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 実行、イベント、ブランチ、リビジョン、ランナーに関する問いに答えるコンテキストプロパティを選択する。
 - ワークフローキーや実行段階によって、コンテキストの利用可能性が異なる理由を説明する。
 - イベントに沿ってブランチ、タグ、プルリクエスト、プルリクエストのターゲットrefを解釈する。
 - 実行識別子や試行回数とコミット識別情報を区別する。
 - アクションコードを安定させるために完全なコミットSHAによる固定を選び、必要な更新レビューを説明する。
+:::
 
 ## まとめ
 

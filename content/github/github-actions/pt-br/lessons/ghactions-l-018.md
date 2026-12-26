@@ -1,15 +1,46 @@
 ---
-exam: github-actions
-lang: pt-br
 id: ghactions-l-018
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-consume-6
+lang: pt-br
 title: Diferencie starter workflows, reusable workflows e composite actions
-summary: Classifique cada componente de automação compartilhado pelo local onde é armazenado, pela forma como quem o chama
-  o invoca e por ser copiado ou executado centralmente.
+summary: Classifique cada componente de automação compartilhado pelo local onde é armazenado, pela forma como quem o chama o invoca e por ser
+  copiado ou executado centralmente.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/reusing-workflow-configurations
+  title: Reusing workflow configurations (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Each reusable workflow is a single file
+  - action.yml file
+- url: https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows
+  title: Reuse workflows (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - workflow_call
+  - directly within a job
+- url: https://docs.github.com/en/actions/tutorials/create-actions/create-a-composite-action
+  title: Creating a composite action (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - single job step
+  - build a composite action
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa de mídia tem três tipos de automação compartilhada em seus repositórios. Novos projetos selecionam um workflow de teste pré-criado na página Actions. Workflows de lançamento chamam um pipeline de implantação mantido centralmente. Jobs individuais também reutilizam uma pequena sequência de configuração que instala uma ferramenta de linha de comando e grava uma saída. Durante uma auditoria, um engenheiro chama os três mecanismos de “modelos de workflow”, o que oculta quem é responsável pelas atualizações e onde cada um é executado.
+:::
 
 ## O que você precisa saber
 
@@ -110,22 +141,79 @@ Essa classificação ajuda a identificar os responsáveis após uma falha. Compa
 
 Antes de padronizar, decida o nível de gerenciamento central necessário para o componente. Os modelos deixam as equipes livres para personalizar. Reusable workflows compartilham jobs, mas precisam de uma interface estável e de uma política de referências. Composite actions compartilham etapas enquanto os chamadores montam seus próprios jobs. Documente quem é responsável pela origem e o processo de alteração.
 
-## Armadilhas comuns
+### Diagnóstico guiado: classificar pelo que o chamador invoca
 
+A forma mais rápida de classificar é inspecionar o chamador, não a extensão do arquivo compartilhado. Um workflow selecionado na experiência de configuração do Actions é um template inicial ou da organização copiado para um repositório. Um job cujo valor uses aponta para um workflow em .github/workflows e declara workflow_call invoca um workflow reutilizável. Uma etapa cujo valor uses aponta para um diretório ou repositório de action invoca uma action, inclusive uma composite action. Todos podem conter YAML, então o formato do arquivo por si só não basta.
+
+Essa distinção também identifica o limite de manutenção. Uma cópia de template é editada em cada destino. Um workflow reutilizável centraliza uma sequência de jobs enquanto os chamadores fornecem entradas e segredos por sua interface. Uma composite action agrupa etapas, mas mantém no chamador o runner e o grafo de jobs. Se uma auditoria classifica uma sequência de configuração como workflow reutilizável apenas porque é compartilhada, verifique se ela é chamada em um job ou dentro das etapas de um job.
+
+:::predict Evidência: uma auditoria encontra um workflow copiado do seletor do Actions, um job chamador com uses apontando para media-platform/automation/.github/workflows/release.yml@v2, cujo arquivo declara workflow_call, e um pacote de configuração invocado por uses dentro de steps. Qual deles é o workflow reutilizável?
+A chamada no nível do job para media-platform/automation/.github/workflows/release.yml@v2 é o workflow reutilizável. O item do seletor do Actions é um template inicial copiado, e a chamada dentro de steps é uma action, como uma composite action. Classifique cada componente pelo local e pela forma de invocação do chamador, não pelo uso de YAML na implementação.
+:::
+
+```oca-lab
+{
+  "id": "gha-018-reuse-boundary",
+  "type": "branch",
+  "title": "Classifique a reutilização de workflows pelo limite do chamador",
+  "prompt": "Evidência sintética de auditoria: um workflow veio do seletor do Actions e foi enviado como cópia. Outro job chamador usa media-platform/automation/.github/workflows/release.yml@v2, cujo arquivo declara workflow_call. Um pacote de configuração é invocado por uses dentro da lista steps do job. Escolha o mecanismo executado centralmente e depois classifique o pacote de etapas.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Qual item é o workflow reutilizável?",
+      "choices": [
+        {
+          "label": "O workflow copiado do seletor do Actions.",
+          "verdict": "avoid",
+          "outcome": "O repositório de destino passa a ser responsável pelo arquivo de workflow copiado após a seleção.",
+          "explain": "Um template inicial cria a base do repositório; não é invocado como execução compartilhada."
+        },
+        {
+          "label": "O job chamador que usa media-platform/automation/.github/workflows/release.yml@v2, cujo destino declara workflow_call.",
+          "verdict": "best",
+          "outcome": "A chamada no nível do job invoca o arquivo de workflow como parte da execução do chamador.",
+          "explain": "uses no nível do job e workflow_call identificam o limite do workflow reutilizável.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Como o pacote de configuração invocado dentro de steps deve ser classificado?",
+      "choices": [
+        {
+          "label": "Como uma action invocada no nível da etapa, por exemplo uma composite action, porque o chamador a invoca dentro do job.",
+          "verdict": "best",
+          "outcome": "A action agrupa etapas enquanto o chamador mantém seu job e runner.",
+          "explain": "O local da invocação, não o formato YAML, identifica a unidade reutilizável."
+        },
+        {
+          "label": "Como outro workflow reutilizável porque é compartilhado entre repositórios.",
+          "verdict": "avoid",
+          "outcome": "O compartilhamento por si só não o transforma em workflow; o chamador o usa dentro das etapas, não como job.",
+          "explain": "Use a posição no nível do job ou da etapa para diferenciar os mecanismos."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - **Chamar todo arquivo reutilizável de modelo.** Verifique se o arquivo é copiado durante a configuração ou chamado durante uma execução.
 - **Confundir uma etapa de action com um job de workflow.** Uma composite action pertence a `steps`; um reusable workflow pertence a um job.
 - **Esperar que as atualizações do modelo starter sejam propagadas.** Os repositórios existentes são responsáveis pelas cópias confirmadas e devem atualizá-las deliberadamente.
 - **Esperar que uma composite action crie o grafo completo de jobs.** O workflow ao redor ainda escolhe o executor e as dependências entre jobs.
 - **Ignorar os valores da interface.** Valide os inputs obrigatórios, os tipos de dados, a passagem de secrets e os outputs na interface do workflow.
 - **Supor que YAML determina o tipo de componente.** Determine o mecanismo pelos metadados e pelo local da invocação.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Inferir o tipo de componente a partir de um arquivo de workflow e de seu chamador.
 - Identificar `workflow_call` como a declaração de reusable workflow.
 - Diferenciar chamadas de workflow no nível do job de chamadas de action no nível da etapa.
 - Explicar que os modelos criam cópias independentes de workflow.
 - Escolher uma composite action para etapas compartilhadas e um reusable workflow para jobs compartilhados.
+:::
 
 ## Resumo
 

@@ -1,15 +1,39 @@
 ---
-exam: github-actions
-lang: pt-br
 id: ghactions-l-001
+exam: github-actions
+objective_ids:
+- gha-author-1
+lang: pt-br
 title: Escolha os gatilhos de fluxo de trabalho e controle seu escopo
-summary: Associe eventos do repositório, filtros, inícios manuais e tarefas agendadas a um projeto de fluxo de trabalho com
-  privilégio mínimo.
+summary: Associe eventos do repositório, filtros, inícios manuais e tarefas agendadas a um projeto de fluxo de trabalho com privilégio mínimo.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
+  title: Events that trigger workflows (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Workflow triggers are events that cause a workflow to run
+  - You can configure your workflows to run when specific activity on GitHub happens
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  title: Workflow syntax for GitHub Actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - A workflow is a configurable automated process made up of one or more jobs
+  - You must create a YAML file to define your workflow configuration
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma rede regional de saúde mantém um repositório privado para ferramentas de implantação. O trabalho de lançamento deve ser executado quando uma tag de lançamento assinada é enviada, enquanto as solicitações de pull devem executar validações sem credenciais de implantação. A liderança de operações também precisa de uma execução manual ocasional para recuperação e de um relatório noturno. O fluxo de trabalho deve expressar claramente esses pontos de entrada para que uma revisão de código rotineira possa prever quando o trabalho privilegiado começa.
+:::
 
 ## O que você precisa saber
 
@@ -97,20 +121,24 @@ Antes de usar esse projeto, associe o ambiente selecionado à entrada validada. 
 
 Quando um fluxo de trabalho aparentemente não é executado, inspecione o evento e os filtros antes de depurar suas etapas. Confirme se o arquivo do fluxo de trabalho estava presente na branch esperada e, em seguida, compare a referência enviada com os padrões de branch e tag. Para uma solicitação de pull, verifique a branch de destino e os caminhos alterados. Para uma execução manual, confira se o arquivo está na branch padrão e se o operador tem acesso de gravação. Essas verificações distinguem a seleção do gatilho de um trabalho que começou e depois falhou.
 
-## Armadilhas comuns
+:::predict Evidência: um pull request deve executar a validação sem credenciais de implantação, enquanto uma tag de release e uma execução de recuperação iniciada por operador podem implantar; o arquivo do workflow manual está no branch padrão. Qual combinação de gatilho e permissões atende às evidências?
+Resposta: mantenha a validação de pull requests separada e somente para leitura; use um push filtrado por tag e `workflow_dispatch` para implantação, valide a entrada de dispatch e proteja as credenciais por meio do ambiente de implantação protegido.
+:::
 
+:::warning Armadilhas comuns
 - **Tratar o envio de uma tag como um lançamento de branch.** Adicione um padrão explícito de tag e teste-o com a convenção real de nomenclatura.
 - **Presumir que um filtro de caminho controla a autorização.** Ele afeta somente a correspondência do gatilho. Mantenha explícitos os limites de permissões e segredos.
 - **Agendar no horário local sem conversão.** Converta o horário pretendido para UTC e revise o comportamento durante o horário de verão.
 - **Expor segredos de implantação a solicitações de pull.** Mantenha a implantação em um fluxo de trabalho confiável ou em um ambiente protegido com permissões restritas.
 - **Confiar em uma carga útil de disparo.** Valide os nomes de eventos, as opções de entrada e os dados antes de usá-los.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Leia uma declaração de evento e preveja qual atividade do repositório inicia uma execução.
 - Diferencie filtros de evento de condições de trabalho e controles de permissão.
 - Identifique quando o disparo manual está disponível e quem pode acioná-lo.
 - Escolha um gatilho adequado para trabalhos agendados, externos, orientados por branch ou orientados por tag.
+:::
 
 ## Resumo
 

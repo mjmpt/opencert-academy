@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software organization keeps deployment workflows in a private platform repository. Product teams need to call the approved workflow, while security requires a narrow list of external actions. One team reports that its call fails even though the workflow file is valid. The platform administrator must distinguish organization policy from the private workflow repository's sharing setting.
+:::
 
 ## What you need to know
 
@@ -95,22 +95,26 @@ The platform repository owner then grants access only to the intended organizati
 
 When the component is no longer needed, remove its access grant and update callers to a maintained alternative. Then review organization policy entries for stale allowlist rules. Keep a short record of the repository, component path, supported ref, owning team, and review date. This makes later audits and incident response more direct.
 
-## Common pitfalls
+:::predict Evidence: organization policy allows only organization-owned actions, one reviewed vendor action is needed, and a private shared action repository must serve only two internal repositories. What should administrators change?
+Answer: add a narrowly scoped vendor exception after review and grant the private component access only to the intended organization or repositories under the supported access settings.
+:::
 
+:::warning Common pitfalls
 - **Changing only the caller file.** A valid `uses` line cannot bypass organization or enterprise policy. Inspect effective settings before editing references.
 - **Assuming private means inaccessible to callers.** An access grant enables retrieval, and outside collaborators may see run logs. Review the indirect visibility path.
 - **Granting access to a broader boundary than needed.** Share with the intended organization or enterprise and validate the callers.
 - **Allowing every public action to solve one blocked dependency.** Use a reviewed, narrow allowlist entry where policy permits it.
 - **Confusing a template with a reusable workflow.** Templates create independent copies; reusable workflows are called during a run and remain centrally maintained.
 - **Ignoring enterprise overrides.** Organization controls may be constrained above the organization. Find the effective owner before attempting a local exception.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish organization action policy from private component sharing access.
 - Identify which repository setting grants private workflow access to other repositories.
 - Explain how enterprise policy can constrain organization settings.
 - Choose between a reusable workflow, a custom action, and a repository template based on the reuse boundary.
 - Account for workflow logs and scoped download access when sharing private automation.
+:::
 
 ## Summary
 

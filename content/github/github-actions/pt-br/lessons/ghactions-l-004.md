@@ -1,14 +1,38 @@
 ---
-exam: github-actions
-lang: pt-br
 id: ghactions-l-004
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-4
+lang: pt-br
 title: Comandos de workflow e escopo do ambiente
 summary: Passe valores calculados com segurança entre etapas e jobs usando arquivos de ambiente, outputs e artefatos.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  title: Workflow syntax for GitHub Actions
+  checked: '2026-12-13'
+  expect:
+  - jobs.<job_id>.needs
+  - if conditional
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands
+  title: Workflow commands for GitHub Actions
+  checked: '2026-12-13'
+  expect:
+  - GITHUB_ENV
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa de logística tem um workflow que cria uma imagem de contêiner e executa um teste de integração. O teste descobre a tag da imagem com base no commit atual, mas a etapa seguinte imprime um valor vazio. Uma segunda etapa do workflow precisa de um trecho de notas de versão gerado. O administrador precisa distinguir uma variável de shell local à etapa de um valor passado intencionalmente para trabalhos posteriores e decidir se o valor pertence a um único job ou a vários jobs.
+:::
 
 ## O que você precisa saber
 
@@ -69,21 +93,80 @@ Antes de mesclar, valide o caminho do valor de ponta a ponta. Identifique quem o
 | Valor pequeno de um job para outro | Output de etapa associado a um output de job | Jobs dependentes por meio de `needs` |
 | Arquivo ou diretório entre jobs | Envio e download de artefato | Jobs que o transferem explicitamente |
 
-## Armadilhas comuns
+### Rastreie um valor do produtor ao consumidor
 
+Quando um valor aparece vazio, identifique primeiro onde ele é criado e qual processo precisa dele. Uma variável Bash como `image_tag` pertence ao processo de shell que a calculou. Uma etapa posterior é outro processo, portanto a variável não é herdada automaticamente só porque as etapas estão no mesmo job. Gravar o valor no arquivo `GITHUB_ENV` fornecido pelo runner o disponibiliza para as etapas seguintes desse job. A etapa que grava o valor ainda pode usar a variável atual, mas não deve esperar que a entrada no arquivo de ambiente altere retroativamente o próprio ambiente.
+
+Um job posterior é outro limite. Use uma saída de etapa identificada e mapeie-a como saída do job quando o consumidor precisar de um valor pequeno, como uma tag. Declare o produtor em `needs` no consumidor para explicitar a ordem e o acesso. Se o consumidor precisar dos bytes da imagem, de um relatório ou de outro arquivo, transfira o artefato ou use um registro de imagens. Uma saída escalar é metadado, não transporte de arquivos.
+
+Mantenha a confiança e a sensibilidade do valor na mesma revisão. Uma tag derivada do commit é um dado; se o valor vier de um evento ou entrada de dispatch, passe-o por uma variável de ambiente mapeada e use aspas no código de shell em vez de interpolá-lo no texto do script. Não grave credenciais em `GITHUB_ENV`, saídas de job ou artefatos. Registre produtor, consumidor, escopo e tipo para que outra pessoa responsável pela manutenção possa diagnosticar um valor vazio sem despejar o ambiente do runner.
+
+:::predict Evidência: a primeira etapa do Ubuntu calcula `image_tag` a partir de `GITHUB_SHA` e o acrescenta a `GITHUB_ENV`; uma etapa posterior no mesmo job o lê, mas um job separado também precisa da tag. Qual mecanismo de transporte é necessário em cada limite?
+Resposta: `GITHUB_ENV` disponibiliza o valor para as etapas seguintes do mesmo job; para o job separado, exponha uma saída de etapa como saída do job e declare o produtor em `needs`.
+:::
+
+```oca-lab
+{
+  "id": "ghactions-l-004-value-scope",
+  "type": "branch",
+  "title": "Transferir com segurança uma tag de imagem calculada",
+  "prompt": "Use as evidências sintéticas do produtor e do consumidor. Escolha um mecanismo compatível com o tipo e o escopo do valor.",
+  "start": "steps",
+  "nodes": {
+    "steps": {
+      "prompt": "Uma etapa Bash calcula `image_tag` e o grava em `GITHUB_ENV`; a etapa seguinte no mesmo job o vê. Um job separado também precisa da tag. Qual é o design correto entre jobs?",
+      "choices": [
+        {
+          "label": "Mapeie uma saída de etapa identificada como saída do job e declare o produtor em `needs` no job consumidor.",
+          "verdict": "best",
+          "outcome": "O pequeno valor escalar cruza o limite do job como metadado declarado.",
+          "explain": "`GITHUB_ENV` alcança etapas posteriores no mesmo job, não outro job.",
+          "next": "type"
+        },
+        {
+          "label": "Presuma que o ambiente do runner é compartilhado por todos os jobs do workflow.",
+          "verdict": "avoid",
+          "outcome": "O job separado não pode depender do processo do runner produtor.",
+          "explain": "Os jobs usam contextos de execução separados nos runners."
+        }
+      ]
+    },
+    "type": {
+      "prompt": "Agora outro consumidor precisa dos bytes do arquivo de imagem, não apenas da string da tag. Qual mecanismo deve transportar esse valor?",
+      "choices": [
+        {
+          "label": "Coloque os bytes do arquivo em uma saída de job e trate-os como a tag.",
+          "verdict": "avoid",
+          "outcome": "Uma saída de metadados está sendo usada para o tipo de dado errado.",
+          "explain": "Use artefatos ou um registro quando outro job precisar do conteúdo do arquivo."
+        },
+        {
+          "label": "Publique ou transfira a imagem por meio de um registro ou mecanismo de artefatos e faça o consumidor recuperá-la explicitamente.",
+          "verdict": "best",
+          "outcome": "O conteúdo do arquivo é transferido por um mecanismo destinado a artefatos.",
+          "explain": "Saídas de job servem para valores pequenos, não para transportar arquivos ou diretórios."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - **Esperar que uma atribuição de shell persista entre etapas.** Cada etapa é executada em seu próprio processo. Grave o valor em `GITHUB_ENV` para as etapas posteriores desse job.
 - **Esperar que `GITHUB_ENV` atravesse os limites entre jobs.** Isso não acontece. Publique um output de job para um valor pequeno ou um artefato para arquivos.
 - **Usar `$NAME` no PowerShell.** O PowerShell lê variáveis de ambiente com `$env:NAME`; use a sintaxe correspondente ao shell do runner.
 - **Usar variáveis do runner em expressões de orquestração.** Uma condição de job é avaliada antes da inicialização do runner. Use um contexto compatível ou um output de job.
 - **Tratar uma variável de ambiente simples como armazenamento protegido de segredos.** Use o contexto Secrets para credenciais e limite onde elas são expostas.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Compare os escopos de ambiente de workflow, job e etapa e sua precedência.
 - Explique por que um valor gravado por meio de `GITHUB_ENV` aparece somente nas etapas seguintes desse job.
 - Escolha outputs de etapa e de job para valores pequenos entre jobs.
 - Diferencie outputs de artefatos quando os dados forem um arquivo.
 - Reconheça o limite entre a avaliação de expressões do GitHub e a expansão do shell.
+:::
 
 ## Resumo
 

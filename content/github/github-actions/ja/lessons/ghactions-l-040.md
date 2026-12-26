@@ -1,13 +1,39 @@
 ---
-exam: github-actions
-lang: ja
 id: ghactions-l-040
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-secure-8
+lang: ja
 title: デプロイ前にアーティファクトの来歴を検証する
 summary: アーティファクトのアテステーションを作成し、リリースアーティファクトを受け入れる前に検証可能なIDを必須にします。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations/using-artifact-attestations-to-establish-provenance-for-builds
+  title: Using artifact attestations to establish provenance for builds (GitHub)
+  checked: '2026-12-13'
+  expect:
+  - Artifact attestations enable you to increase the supply chain security of your builds by establishing where and how your software was built
+  - gh attestation verify
+- url: https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations/using-artifact-attestations-to-establish-provenance-for-builds#generating-artifact-attestations-for-binaries
+  title: Generating artifact attestations for binaries (GitHub)
+  checked: '2026-12-13'
+  expect:
+  - 'uses: actions/attest@v4'
+  - 'id-token: write'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
+:::brief シナリオ
 ソフトウェアサプライヤーが、管理対象サーバーにインストールするコマンドラインユーティリティを地方銀行に納品します。チェックサムによって、ダウンロードしたファイルがサプライヤーの公開したダイジェストと一致することは確認できますが、銀行はどのリポジトリワークフローで生成されたのか判断できません。リリースチームは、デプロイ承認の前に、アーティファクト、そのソースリポジトリ、ビルドプロセスの間に検証可能なつながりを求めています。
+:::
 
 ## 知っておくべきこと
 
@@ -71,21 +97,31 @@ gh attestation verify dist/agent -R acme/platform-agent
 | 保護されたデプロイ承認 | 誰がデプロイの続行を承認したか？ | アーティファクトの出所を独立して検証しない |
 | ソースレビューと依存関係チェック | ビルド入力はレビューされ、評価されたか？ | あらゆる欠陥がないことは保証できない |
 
-## よくある落とし穴
+### デプロイする正確なバイト列を検証する
 
+チェックサムと attestation は異なる問いに答える。ダイジェストは候補バイト列が信頼できるダイジェストに一致するかを示し、attestation は artifact とビルドコンテキストに関する署名済み来歴クレームを提供する。どちらだけでもソースが正しい、または安全だとは証明できない。銀行のシナリオでは、リリースワークフローが生成した正確なファイルを特定し、デプロイゲートが同じ subject と期待するリポジトリ ID を検証することを確認する。
+
+検証で subject の不一致が報告されたら、デプロイ前に止め、候補が変換、再パッケージ、または別の実行からダウンロードされたかを調べる。チェックサムが一致してもゲートを無視しない。artifact のダイジェスト、ソースリビジョン、ワークフロー実行、検証結果を記録してリリースを追跡可能にする。正当なワークフロー ID が変わった場合は、レビュー済みポリシーを通して受け入れ ID を更新し、実際の候補を再検証する。
+
+:::predict 証拠: 銀行はリリース実行から dist/agent をダウンロードするが、gh attestation verify は attested subject が別の実行の別ファイルだと報告する。ダウンロードしたファイルのチェックサムはリリースノート内のダイジェストに一致する。デプロイを進めるべきか。
+いいえ。ダイジェストの一致は、artifact が期待したビルドから来た証拠にならず、attestation の subject も候補と一致していない。デプロイゲートを閉じたまま、正確な artifact と実行を特定し、実際にデプロイするバイト列とリポジトリ ID に対する attestation を検証する。
+:::
+
+:::warning よくある落とし穴
 - **チェックサムを出所の証明として扱う。** バイト列の完全性に加えて、来歴のIDも検証します。
 - **パッケージ化前のファイルにアテステーションを付け、その後に再ビルドしたファイルをデプロイする。** 実際の配布物にアテステーションを付けるか、各変換を検証します。
 - **アテステーションを機能させるために広範なトークン権限を付与する。** トークン権限はアテステーションジョブに必要な範囲に限定します。
 - **有効な署名なら何でも受け入れる。** 想定するリポジトリとビルドIDに検証対象を限定します。
 - **デプロイ後に来歴を確認する。** 本番環境の認証情報を利用可能にする前に、デプロイゲートで検証します。
 - **来歴が安全なコードを保証すると考える。** ソースレビュー、依存関係の評価、ワークフローの保護を続けます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - アーティファクトの完全性チェックと、署名付きビルド来歴を区別する。
 - アテステーションワークフローに必要な権限を特定し、範囲を限定する。
 - 想定するリポジトリIDを確認する検証ゲートを選択する。
 - デプロイする正確なアーティファクトをアテステーションのサブジェクトにする必要がある理由を説明する。
+:::
 
 ## まとめ
 

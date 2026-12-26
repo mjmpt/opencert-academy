@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A medical software company maintains a self-hosted runner pool that can reach a test network containing synthetic patient records. A new repository's workflow remains queued, while a developer asks to add every repository to the group for convenience. The platform team must grant only the needed access, then distinguish a policy denial from an unavailable runner.
+:::
 
 ## What you need to know
 
@@ -79,20 +79,34 @@ A second repository then reports that the same workflow is queued. The owner che
 
 On another day, the approved job remains queued even though the repository is listed. The owner checks runner labels and sees that the only machine has the requested custom label but is offline. The response is to inspect the runner host and its service and network path, not add more repositories to the group. If status is idle and the job still waits, compare the complete `runs-on` requirements with the registered labels and verify the group is available at the repository's organization level. Record the observed status and the change made in the incident ticket.
 
-## Common pitfalls
+### Evidence before access changes
 
+A runner request should include the repository, workflow, labels, network reach, and business purpose. “The job is queued” does not establish that the group policy is wrong. In the example, the platform owner checks the selected repository list and runner state separately. That keeps a policy edit from becoming a substitute for diagnosing an offline host. The owner also records which level owns the group. Enterprise sharing can add an upstream restriction that the organization cannot override locally.
+
+A useful ticket records the starting state and the intended change. Include the repository slug, group name, current access policy, requested labels, runner status, and job URL. If access is approved, record the approver and the reason this repository needs the isolated network. If access is denied, provide a runner pool with an appropriate boundary so the requester can still complete ordinary builds. After a change, verify both the allowed path and a representative denied path. The second check helps catch an accidental all-repositories setting or a broader enterprise policy than intended.
+
+Runner group access is not a complete isolation design. A workflow on an allowed repository can still run code that has access to the runner's workspace and network. Keep the runner host limited to the required network segments, avoid placing unrelated credentials on it, and treat repository write access as part of the trust review. For public repositories, fork workflows deserve special attention because contributors can propose workflow changes. Administrative access should follow the organization's controls for trusted contributions and self-hosted infrastructure.
+
+When a job is queued, inspect the exact `runs-on` value and compare every requested label with the runner's labels. Then check whether the runner is online and idle, and verify repository authorization for its group. Change one relevant condition at a time and retry with a controlled workflow. This sequence gives the incident record a useful cause and resolution instead of merely noting that the job eventually ran.
+
+:::predict Evidence: `octo-org/payments-deploy` appears in the selected repositories for `integration-network`; the only matching runner is offline and the queued job requests `self-hosted`, `linux`, and `integration`. What should the owner investigate first, and what evidence would justify widening repository access?
+Answer: investigate the host service and network path because the repository is already authorized and the matching runner is offline. Widen access only when a separate repository has an approved need and the group policy is the observed blocker.
+:::
+
+:::warning Common pitfalls
 - **Treating labels as access controls.** Labels select compatible runners, while group policies limit which repositories or workflows may use them. Check both.
 - **Leaving sensitive runners in the default group.** Registration can place a runner in the default group when no group is specified. Review placement during onboarding.
 - **Granting all repositories to end a queue quickly.** First identify the required repository and review the code trust boundary. Broad access expands who can execute workflow code on the machine.
 - **Debugging workflow code while the runner is offline.** Confirm status and service connectivity before interpreting a job that never started.
 - **Deleting a group before draining it.** Move or remove the registered runners first, then remove the empty group.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish runner-group repository policy from runner labels and workflow permissions.
 - Infer whether a queued job points to group access, label matching, or runner availability.
 - Use runner status and the job log to separate connectivity failures from step failures.
 - Choose a narrow selected-repositories policy for a sensitive runner pool.
+:::
 
 ## Summary
 

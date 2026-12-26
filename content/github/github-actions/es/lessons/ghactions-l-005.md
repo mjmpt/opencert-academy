@@ -1,15 +1,40 @@
 ---
-exam: github-actions
-lang: es
 id: ghactions-l-005
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-5
+lang: es
 title: Contenedores de servicio como dependencias de prueba
-summary: Configure contenedores de servicio, puertos, comprobaciones de disponibilidad y opciones para proporcionar a cada
-  trabajo del flujo de trabajo una dependencia desechable y confiable.
+summary: Configure contenedores de servicio, puertos, comprobaciones de disponibilidad y opciones para proporcionar a cada trabajo del flujo de
+  trabajo una dependencia desechable y confiable.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/using-containerized-services/about-service-containers
+  title: About service containers (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - connect databases, web services, memory caches, and other tools to your workflow
+  - Steps in a job can communicate with all service containers that are part of the same job
+- url: https://docs.github.com/en/actions/using-containerized-services/creating-postgresql-service-containers
+  title: Creating PostgreSQL service containers (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - port 5432
+  - health-cmd
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un equipo de facturación trasladó las pruebas de integración de la computadora portátil de un desarrollador a GitHub Actions. Las pruebas esperan PostgreSQL con una base de datos, un nombre de usuario y una contraseña conocidos. En algunas ejecuciones, el proceso de prueba se inicia antes de que PostgreSQL acepte conexiones, por lo que la primera conexión falla y el conjunto de pruebas informa de un defecto engañoso en la aplicación. Actualmente, el flujo de trabajo instala PostgreSQL directamente en el ejecutor, lo que deja datos obsoletos y diferencias de versión entre trabajos. El equipo quiere una base de datos nueva para cada trabajo y una forma clara de expresar su comportamiento de red e inicio. Esta lección establece ese límite entre trabajos y muestra cómo diagnosticar fallos sin debilitar las pruebas de la aplicación.
+:::
 
 ## Lo que necesita saber
 
@@ -85,22 +110,26 @@ Si el trabajo de prueba usa `container: node:22` en su lugar, cambie el host de 
 
 Para revisar un fallo, registre el paso que falló, el host y el puerto de conexión, el estado de salud y si la ejecución inicializó el esquema. Evite reemplazar una sonda de disponibilidad por una espera fija prolongada. Mantenga deterministas los datos de prueba y créelos en cada trabajo. Si las pruebas se ejecutan en paralelo, gestione de forma segura los datos de prueba de la base de datos o asigne esquemas distintos a las pruebas.
 
-## Errores comunes
+:::predict Evidencia: el job de integración se ejecuta directamente en `ubuntu-latest`, PostgreSQL escucha en el puerto de container 5432 y el health check todavía no ha pasado cuando la primera prueba se conecta a `localhost`. ¿Qué se debe verificar antes de cambiar la lógica de reintento de la aplicación?
+Respuesta: verifica el estado de salud del servicio y la asignación del puerto del host, y luego espera a que el job esté listo; un job basado en runner usa `localhost` y el puerto host asignado, mientras que un job de container usaría la etiqueta del servicio y el puerto de container.
+:::
 
+:::warning Errores comunes
 - **Usar `localhost` en un trabajo en contenedor.** Use la etiqueta del servicio y su puerto interno en la red compartida.
 - **Suponer que el contenedor está listo en cuanto se inicia.** Agregue una sonda de estado significativa y conserve las comprobaciones de conexión de la aplicación.
 - **Asignar el lado equivocado de un par de puertos.** Distinga el puerto del contenedor de servicio del puerto de host del ejecutor.
 - **Usar credenciales de producción para las pruebas.** Cree identidades desechables y mantenga los secretos fuera de los registros y del código fuente.
 - **Depender del estado de un trabajo anterior.** Inicialice los datos y el esquema en cada trabajo que declare el servicio.
 - **Tratar una comprobación de estado como una validación completa de la aplicación.** Verifique la autenticación, las migraciones y los datos de prueba en el proceso de prueba.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Seleccione un contenedor de servicio para una base de datos u otra dependencia del trabajo.
 - Determine cuándo el trabajo usa una etiqueta de servicio y cuándo usa `localhost`.
 - Interprete los puertos del contenedor y del host en una asignación de puertos.
 - Agregue una comprobación de estado que espere a que haya disponibilidad significativa.
 - Separe la configuración del entorno del servicio de la configuración de los pasos.
+:::
 
 ## Resumen
 

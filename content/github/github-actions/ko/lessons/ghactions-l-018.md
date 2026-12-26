@@ -1,14 +1,45 @@
 ---
-exam: github-actions
-lang: ko
 id: ghactions-l-018
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-consume-6
+lang: ko
 title: 스타터 워크플로, 재사용 가능한 워크플로, 복합 액션 구분하기
 summary: 각 공유 자동화 구성 요소를 저장 위치, 호출 방법, 복사되는지 중앙에서 실행되는지를 기준으로 분류합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/reusing-workflow-configurations
+  title: Reusing workflow configurations (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Each reusable workflow is a single file
+  - action.yml file
+- url: https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows
+  title: Reuse workflows (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - workflow_call
+  - directly within a job
+- url: https://docs.github.com/en/actions/tutorials/create-actions/create-a-composite-action
+  title: Creating a composite action (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - single job step
+  - build a composite action
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 미디어 회사의 저장소에는 세 종류의 공유 자동화가 있습니다. 새 프로젝트는 Actions 페이지에서 사전 제작된 테스트 워크플로를 선택합니다. 릴리스 워크플로는 중앙에서 관리하는 배포 파이프라인 하나를 호출합니다. 개별 작업도 명령줄 도구를 설치하고 출력을 기록하는 짧은 설정 시퀀스를 재사용합니다. 감사 중 한 엔지니어가 세 메커니즘을 모두 “워크플로 템플릿”이라고 불러, 누가 업데이트를 소유하고 각 메커니즘이 어디서 실행되는지 불분명해졌습니다.
+:::
 
 ## 알아야 할 내용
 
@@ -109,22 +140,79 @@ jobs:
 
 표준화하기 전에 구성 요소를 중앙에서 얼마나 관리해야 하는지 결정합니다. 템플릿을 사용하면 팀이 자유롭게 맞춤 설정할 수 있습니다. 재사용 가능한 워크플로는 작업을 공유하지만 안정적인 인터페이스와 참조 정책이 필요합니다. 복합 액션은 단계를 공유하면서 호출자가 자체 작업을 구성하도록 합니다. 소스 소유자와 변경 절차를 문서화합니다.
 
-## 흔한 문제
+### 작동 진단: 호출자가 무엇을 호출하는지로 분류하기
 
+가장 빠른 분류 방법은 공유 파일의 확장자가 아니라 호출자를 살피는 것입니다. Actions 설정 경험에서 선택한 workflow는 시작 또는 조직 template이며 repository에 복사됩니다. uses 값이 .github/workflows 아래 workflow를 가리키고 해당 파일이 workflow_call을 선언하면 job이 재사용 가능한 workflow를 호출합니다. uses 값이 action 디렉터리나 repository를 가리키는 step은 composite action을 포함한 action을 호출합니다. 모두 YAML을 포함할 수 있으므로 파일 형식만으로 판단할 수 없습니다.
+
+이 구분으로 유지 관리 경계도 알 수 있습니다. 복사된 template는 각 대상 repository에서 편집합니다. 재사용 가능한 workflow는 job 순서를 중앙화하고 호출자는 인터페이스로 입력과 secret을 전달합니다. composite action은 step을 묶지만 호출자의 runner와 job graph는 그대로 둡니다. 감사에서 setup 순서가 공유된다는 이유만으로 재사용 workflow라고 표시했다면 job 아래에서 호출되는지 아니면 job의 steps 안에서 호출되는지 확인하세요.
+
+:::predict 증거: 감사에서 Actions 선택기에서 복사된 workflow, workflow_call을 선언한 media-platform/automation/.github/workflows/release.yml@v2를 사용하는 호출 job, 그리고 steps 안에서 uses로 호출되는 setup 묶음이 발견되었습니다. 이 중 재사용 workflow는 무엇입니까?
+media-platform/automation/.github/workflows/release.yml@v2를 job 수준에서 호출하는 항목이 재사용 workflow입니다. Actions 선택기 항목은 복사된 시작 workflow이고 step 수준 호출은 composite action 같은 action입니다. 구현에 YAML이 있는지가 아니라 호출자가 어디서 어떻게 호출하는지로 각각 분류하세요.
+:::
+
+```oca-lab
+{
+  "id": "gha-018-reuse-boundary",
+  "type": "branch",
+  "title": "호출 경계로 workflow 재사용 분류하기",
+  "prompt": "가상 감사 증거: 한 workflow는 Actions 선택기에서 가져와 복사본으로 commit되었습니다. 다른 호출 job은 workflow_call을 선언한 media-platform/automation/.github/workflows/release.yml@v2를 사용합니다. setup 묶음은 job의 steps 목록 안에서 uses로 호출됩니다. 중앙에서 실행되는 mechanism을 고른 다음 step 묶음을 분류하세요.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "어느 항목이 재사용 workflow입니까?",
+      "choices": [
+        {
+          "label": "Actions 선택기에서 복사한 workflow입니다.",
+          "verdict": "avoid",
+          "outcome": "선택한 뒤 대상 repository가 복사된 workflow 파일을 소유합니다.",
+          "explain": "시작 template는 repository의 초기 파일을 만들며 공유 실행으로 호출되는 것이 아닙니다."
+        },
+        {
+          "label": "대상에서 workflow_call을 선언한 media-platform/automation/.github/workflows/release.yml@v2를 사용하는 호출 job입니다.",
+          "verdict": "best",
+          "outcome": "job 수준 호출은 호출자 실행의 일부로 workflow 파일을 실행합니다.",
+          "explain": "job 수준 uses와 workflow_call이 재사용 workflow 경계를 식별합니다.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "steps 안에서 호출된 setup 묶음은 어떻게 분류해야 합니까?",
+      "choices": [
+        {
+          "label": "호출자가 job 안에서 실행하므로 composite action 같은 step 수준 action으로 분류합니다.",
+          "verdict": "best",
+          "outcome": "action은 step을 묶지만 호출자는 job과 runner를 계속 소유합니다.",
+          "explain": "호출 위치가 YAML 형식이 아니라 재사용 단위를 식별합니다."
+        },
+        {
+          "label": "repository들이 공유하므로 또 다른 재사용 workflow로 분류합니다.",
+          "verdict": "avoid",
+          "outcome": "공유만으로 workflow가 되는 것은 아닙니다. 호출자는 job이 아니라 steps 안에서 사용합니다.",
+          "explain": "job 수준과 step 수준 배치로 mechanism을 구분합니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 문제
 - **재사용 파일을 모두 템플릿이라고 부르기.** 파일이 설정 중 복사되는지 실행 중 호출되는지 확인합니다.
 - **액션 단계를 워크플로 작업으로 혼동하기.** 복합 액션은 `steps`에 속하고, 재사용 가능한 워크플로는 작업에 속합니다.
 - **스타터 템플릿 업데이트가 전파될 것으로 기대하기.** 기존 저장소는 커밋된 복사본을 소유하므로 의도적으로 업데이트해야 합니다.
 - **복합 액션이 전체 작업 그래프를 만들 것으로 기대하기.** 주변 워크플로가 여전히 실행기와 작업 종속성을 선택합니다.
 - **인터페이스 값을 무시하기.** 워크플로 경계에서 필수 입력, 데이터 유형, 비밀 전달, 출력을 검증합니다.
 - **YAML이 구성 요소 유형을 결정한다고 가정하기.** 메타데이터와 호출 위치를 기준으로 메커니즘을 판단합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 워크플로 파일과 호출자를 바탕으로 구성 요소 유형을 추론합니다.
 - 재사용 가능한 워크플로 선언이 `workflow_call`임을 식별합니다.
 - 작업 수준 워크플로 호출과 단계 수준 액션 호출을 구분합니다.
 - 템플릿이 독립된 워크플로 복사본을 만든다고 설명합니다.
 - 공유 단계에는 복합 액션을, 공유 작업에는 재사용 가능한 워크플로를 선택합니다.
+:::
 
 ## 요약
 

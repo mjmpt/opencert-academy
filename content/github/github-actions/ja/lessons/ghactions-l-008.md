@@ -1,14 +1,44 @@
 ---
-exam: github-actions
-lang: ja
 id: ghactions-l-008
+exam: github-actions
+objective_ids:
+- gha-author-8
+lang: ja
 title: 秘密を露出させずに式を評価する
 summary: ワークフローの式処理とランナーでの実行を分離し、信頼できない入力をスクリプトに含めない。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/expressions
+  title: Expressions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - You need to use specific syntax to tell GitHub to evaluate an expression rather than treat it as a string
+  - You can evaluate expressions in workflows and actions
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/contexts
+  title: Contexts reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - use contexts with expressions to perform initial processing before the job is routed to a runner for execution
+  - When using the whole github context, be mindful that it includes sensitive information such as
+- url: https://docs.github.com/en/actions/reference/security/secure-use
+  title: Secure use reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - credentials being used within workflows have the least privileges required
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるソフトウェアベンダーはコミュニティの貢献者からプルリクエストを受け付け、各提案でテストを実行します。あるワークフローは、テストレポートにラベルを付けるため、プルリクエストのタイトルをシェルコマンドに直接埋め込んでいます。細工されたタイトルによってコマンドが変更されるおそれがあり、チームはランナーを不必要に起動せずに、変更されたメタデータに基づくジョブ条件も設定したいと考えています。
+:::
 
 ## 知っておくべきこと
 
@@ -77,22 +107,26 @@ jobs:
 
 信頼できない値を、その発生元から使用箇所まで追跡してください。イベントペイロードのフィールド、workflow_dispatch の入力、前のジョブからの出力を確認します。その値が単に比較や表示に使われるのか、パスとして使われるのか、コードとして解釈されるのかを判断してください。値がパスを制御する場合は、既知のディレクトリ内に制限し、ディレクトリトラバーサルにつながる形式を拒否します。値がコマンドに使われる場合は、環境変数を介してシェルに渡し、引用符を付けてから検証します。値がデプロイ先を選択する場合は、任意のユーザーテキストを受け入れず、固定された許可リストと照合してください。
 
-## よくある落とし穴
+:::predict 証拠: pull request のタイトルが `run:` スクリプトに `${{ github.event.pull_request.title }}` を使ってコピーされる一方、ジョブレベルの `if` は `${{ github.event.pull_request.draft }}` を確認する。ランナーの割り当て前に評価される値はどちらで、タイトルをシェルコマンドに渡す前に何を変える必要があるか。
+回答: ジョブレベルの `if` は、ジョブがランナーに割り当てられる前に Actions によって評価される。タイトルは環境変数で渡し、シェル展開を引用し、使用前にラベル形式に照らして検証する。
+:::
 
+:::warning よくある落とし穴
 - **すべての `${{ }}` フィールドがランナー上で実行されると思い込む。** 値を前提にする前に、ワークフローキーと評価段階を特定してください。
 - **タイトルやブランチ名を `run:` に直接入れる。** 環境変数を介してデータとして渡し、シェルで引用符を付けてください。
 - **引用符だけで入力検証もできると考える。** 値を使う側の要件に合わせて形式と長さを確認してください。
 - **1つのフィールドを調べるためにコンテキスト全体を出力する。** 安全な特定のフィールドだけをログに記録し、トークンや秘密を除外してください。
 - **プルリクエストのチェックにデプロイ資格情報を渡す。** 信頼できないコードの検証には最小限の権限を与え、特権を必要とするデプロイを分離してください。
 - **秘密のマスキングがあれば漏えいしても問題ないと思い込む。** マスキングはログを保護する仕組みであり、秘密を送信または永続化する許可ではありません。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - GitHub による式の評価と、ランナー上でのコマンド実行を区別する。
 - ジョブのディスパッチ前に利用できるコンテキストを特定し、キーごとの利用可否を確認する。
 - 信頼できないイベントデータをシェルのソースに直接埋め込むことがインジェクションのリスクになると認識する。
 - データを安全に扱うため、環境変数、引用符、入力検証を選ぶ。
 - 秘密とトークンの権限を、ワークフロー内で必要な最小のステップに限定する。
+:::
 
 ## まとめ
 

@@ -1,15 +1,40 @@
 ---
-exam: github-actions
-lang: es
 id: ghactions-l-038
+exam: github-actions
+objective_ids:
+- gha-secure-6
+lang: es
 title: Fije las acciones de terceros a revisiones inmutables
-summary: Reduzca el riesgo de la cadena de suministro resolviendo las referencias de acciones a identidades de confirmación
-  revisadas y manteniendo un proceso de actualización.
+summary: Reduzca el riesgo de la cadena de suministro resolviendo las referencias de acciones a identidades de confirmación revisadas y manteniendo
+  un proceso de actualización.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/security/secure-use
+  title: Secure use reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Pin references to actions to a commit SHA in your workflow files
+  - verify it is from the action's repository and not a repository fork
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/find-and-customize-actions
+  title: Using pre-written building blocks in your workflow (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - You must use a commit's full SHA value, and not an abbreviated value
+  - SHAs are immutable and therefore more reliable than tags or branches
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## Escenario
-
+:::brief Escenario
 Un editor de software utiliza acciones comunitarias para empaquetar versiones y cargar artefactos firmados. Una persona encargada del mantenimiento observa que un flujo de trabajo apunta a una etiqueta de versión principal que puede cambiar, mientras que otra acción se referencia mediante su rama predeterminada. La persona responsable de seguridad necesita una política que garantice que el código revisado hoy sea el que se ejecute mañana, sin dejar las dependencias congeladas indefinidamente.
+:::
 
 ## Lo que necesita saber
 
@@ -62,21 +87,31 @@ A continuación, el equipo agrega una comprobación de solicitud de incorporaci�
 
 Una persona revisora debería poder responder cuatro preguntas a partir del registro del cambio: qué repositorio ascendente proporcionó el código, qué confirmación exacta se ejecuta, qué cambió desde la revisión aprobada anterior y qué prueba cubre la ruta del flujo de trabajo. Esto crea una decisión de dependencia trazable sin tratar un hash como si fuera una revisión de seguridad.
 
-## Errores comunes
+### Diagnóstico práctico: una fijación estable aún necesita una vía de mantenimiento
 
+Un SHA completo de commit mantiene el workflow apuntando a una revisión de action; no elimina la responsabilidad del equipo de revisar actualizaciones. En el inventario de quien publica, distingue actions externas de locales y registra cada repository upstream, commit exacto y release asociado. Si un aviso de seguridad afecta a la revisión fijada, compara la actualización candidata con la actual y confirma que el nuevo SHA pertenece al upstream previsto, no a un fork de nombre parecido.
+
+No resuelvas una fijación obsoleta sustituyéndola por una rama móvil. Eso recupera el movimiento automático, pero también elimina la selección estable que pretendía ofrecer la política. Prueba la actualización revisada en un workflow controlado y conserva la etiqueta release como contexto legible. El comentario no impone nada; el SHA identifica el código seleccionado.
+
+:::predict Evidencia: la action de un SHA completo revisado tiene una corrección de seguridad upstream, pero el equipo aún no ha revisado el nuevo release. ¿Debe reemplazar el SHA por @main para obtener la corrección de inmediato?
+No. Una referencia de rama sigue el extremo móvil y elimina la selección estable sin revisar el código. Revisa el cambio upstream, verifica el nuevo SHA completo en el repository esperado, pruébalo en un contexto controlado y actualiza la fijación mediante el proceso de dependencias del equipo.
+:::
+
+:::warning Errores comunes
 - **Usar una etiqueta principal como si fuera inmutable.** Las etiquetas son rótulos prácticos, pero quien posee la acción puede cambiarlas. Fije un SHA completo cuando la política exija una selección estable del código.
 - **Copiar un hash abreviado.** Las directrices de GitHub exigen el valor SHA completo. Confirme la identidad completa de la confirmación en el repositorio ascendente.
 - **Fijar por error una bifurcación.** Verifique el propietario del repositorio y el código fuente antes de aprobar la confirmación.
 - **Suponer que una referencia fijada garantiza la seguridad.** Revise la revisión seleccionada, los permisos, las entradas y el manejo de secretos.
 - **No actualizar nunca una acción fijada.** La referencia fijada no recibe automáticamente las correcciones del proyecto original. Revise las versiones y los avisos según un calendario definido.
 - **Aplicar la política de fijación antes de inventariar los flujos de trabajo.** Primero identifique todas las dependencias y las excepciones aprobadas; después, pruebe el impacto de la política antes de aplicarla.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Explique por qué una rama o etiqueta puede resolver a un código distinto más adelante.
 - Seleccione un SHA de confirmación completo cuando se requiera una selección estable del código de una acción.
 - Identifique la verificación del repositorio ascendente como parte de la revisión de la referencia fijada.
 - Reconozca la compensación de mantenimiento: las revisiones estables requieren actualizaciones de seguridad deliberadas.
+:::
 
 ## Resumen
 

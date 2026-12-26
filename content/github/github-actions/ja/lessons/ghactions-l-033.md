@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: ja
 id: ghactions-l-033
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-secure-1
+lang: ja
 title: 環境を使って本番デプロイをゲートする
 summary: 環境ルールを使って独立したレビューを必須にし、本番に到達できるワークフロージョブを制限します。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments
+  title: Deployments and environments (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - require specific conditions to pass
+  - users who initiate a deployment cannot approve
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/deployment-environments
+  title: Deployment environments (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - require approval for a job to proceed
+  - limit access to secrets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるソフトウェア会社は、GitHub Actions から顧客ポータルをデプロイしています。リリースエンジニアが変更をマージし、ワークフローは公開できる状態ですが、サービスオーナーはまずリリースノートを確認し、メンテナンス時間帯を承認する必要があります。またチームは、ビルドジョブやテストジョブから本番用の認証情報を利用できないようにしたいと考えています。
+:::
 
 ## 知っておくべきこと
 
@@ -87,22 +112,26 @@ jobs:
 | 待機タイマー | 設定した時間だけジョブを保留する | 変更時間帯や観察期間の確保 | それだけでは準備状況を検証しない |
 | 環境シークレット | ルール通過後、その環境を参照するジョブで認証情報を利用可能にする | デプロイ作業に認証情報の範囲を限定する | 許可されたジョブでも認証情報を不正に使用する可能性がある |
 
-## よくある落とし穴
+:::predict 証拠: build ジョブは成功したが、deploy ジョブは `production` で待機中である。設定には必須レビュー担当者があり、タグは許可されている。承認前にレビュー担当者が調べるべき証拠は何か。
+回答: 実行のコミット、チェック、artifact の識別情報、変更記録を確認し、設定された手順に従って承認または拒否する。一致したタグだけでは、artifact が意図したリリースであることは分からない。
+:::
 
+:::warning よくある落とし穴
 - **すべてのジョブに環境を設定する。** 不必要なデプロイが保留状態になり、シークレットへのアクセス範囲が広がる可能性があります。実際にデプロイするジョブに設定してください。
 - **YAML が承認ポリシーを作成すると考える。** YAML が行うのは環境の参照だけです。環境設定でレビュー担当者とポリシーを構成し、リポジトリのプランがそれらに対応していることを確認してください。
 - **慣例で開始者に承認させる。** 独立した承認が必要な場合は自己レビューの禁止を有効にし、代表的な実行で設定をテストしてください。
 - **ブランチポリシーをコードレビューとして扱う。** ポリシーは参照を制限しますが、コミットの内容は評価しません。リポジトリのブランチ制御でステータスチェックとレビュー要件を維持してください。
 - **承認後に再ビルドする。** チェックに合格したものと同じアーティファクトを承認してデプロイしてください。リリース記録にアーティファクトの識別情報とワークフロー実行を残します。
 - **ビルドジョブに本番用シークレットを渡す。** デプロイ用認証情報は環境に置き、認証情報を使用するジョブを小さく明確にしてください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 参照された環境によって、どのジョブがゲートされるかを特定する。
 - そのジョブで環境シークレットが利用可能になるタイミングを説明する。
 - 人によるレビュー担当者、ブランチ制限、待機タイマーを区別する。
 - 自己レビューの禁止が独立した承認を支える理由を理解する。
 - 保護機能に依存する前に、プランとリポジトリの公開範囲を確認する。
+:::
 
 ## まとめ
 

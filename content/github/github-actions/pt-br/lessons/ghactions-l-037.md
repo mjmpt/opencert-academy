@@ -1,15 +1,40 @@
 ---
-exam: github-actions
-lang: pt-br
 id: ghactions-l-037
+exam: github-actions
+objective_ids:
+- gha-secure-5
+lang: pt-br
 title: Federar uma identidade de implantação com OIDC
-summary: Substitua uma credencial de nuvem armazenada por um token de curta duração, emitido após uma identidade restrita
-  do GitHub Actions ser considerada confiável.
+summary: Substitua uma credencial de nuvem armazenada por um token de curta duração, emitido após uma identidade restrita do GitHub Actions ser
+  considerada confiável.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-cloud-providers
+  title: Configuring OpenID Connect in cloud providers (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - without having to store any credentials as long-lived GitHub secrets
+  - 'id-token: write'
+- url: https://docs.github.com/en/actions/reference/security/oidc
+  title: OpenID Connect reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Defines the subject claim that is to be validated by the cloud provider
+  - This setting only enables fetching and setting the OIDC token
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa de mídia implanta uma imagem de contêiner de sua branch `release` em uma conta de produção na nuvem. Atualmente, o fluxo de trabalho lê uma chave de acesso estática à nuvem dos secrets do repositório, e a equipe de plataforma precisa rotacioná-la após cada transição de contratados. A revisão de segurança solicita autenticação federada que confie apenas no repositório e no contexto de implantação pretendidos.
+:::
 
 ## O que você precisa saber
 
@@ -72,21 +97,78 @@ As referências a espaços reservados são intencionais: selecione e verifique a
 
 Para a implantação gradual, teste uma execução no contexto de versão permitido e verifique se o registro de auditoria do provedor mostra o assunto e a função esperados. Em seguida, teste uma execução de uma branch ou de um repositório não confiável e confirme que o provedor nega a troca. Se a aprovação de ambiente fizer parte do projeto, verifique se o trabalho não consegue obter credenciais de produção antes dessa aprovação. Documente os valores das declarações e o limite da função para que transferências, renomeações de repositórios ou mudanças no formato das declarações acionem uma revisão deliberada.
 
-## Armadilhas comuns
+### Diagnóstico guiado: diferenciar a permissão para solicitar o token da autorização na nuvem
 
+OIDC envolve duas decisões distintas. O job precisa de id-token: write para solicitar um token de identidade do GitHub. Em seguida, o provedor avalia o emissor, o público e o assunto configurados, ou outras claims compatíveis, antes de conceder acesso à nuvem. Se a troca falhar, compare a identidade que o workflow pretende apresentar com a condição de confiança do provedor. Se a troca funcionar, mas a implantação for negada, inspecione separadamente as permissões da função na nuvem. A permissão para solicitar um token não é permissão para recursos da nuvem.
+
+Em produção, mantenha a condição vinculada ao repositório e ao contexto de implantação pretendidos. Se a política do provedor confia em um curinga amplo da organização, embora apenas um repositório de release deva implantar, restrinja-a antes de habilitar o workflow. A proteção do ambiente pode adicionar um limite de aprovação no GitHub, mas não substitui as verificações de confiança do provedor. Registre casos de teste permitidos e negados para que uma alteração posterior na política não amplie silenciosamente o limite de produção.
+
+:::predict Evidência: o job de produção tem id-token: write, mas o provedor de nuvem rejeita o token porque seu assunto identifica o ambiente de release, enquanto a regra de confiança espera um assunto de branch. Adicionar permissão de gravação na nuvem ao GITHUB_TOKEN corrige essa troca?
+Não. As permissões de repositório do GITHUB_TOKEN são separadas da confiança OIDC do provedor. Compare as claims de identidade reais do workflow com o assunto esperado pelo provedor e configure os limites pretendidos para o repositório e o ambiente. Mantenha id-token: write somente no job que solicita o token de identidade.
+:::
+
+```oca-lab
+{
+  "id": "gha-037-oidc-trust-boundary",
+  "type": "branch",
+  "title": "Alinhe as claims OIDC à confiança da nuvem",
+  "prompt": "Caso sintético de produção: somente o repositório acme/webapp deve implantar a partir do ambiente de produção protegido. O job precisa de um token de identidade; a regra de confiança do provedor aceita atualmente repo:acme/*:ref:refs/heads/release. Escolha o limite de permissão e depois o limite de confiança do provedor.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Qual permissão do GitHub deve estar no job de implantação que solicita o token de identidade?",
+      "choices": [
+        {
+          "label": "Conceder id-token: write ao job de implantação e manter mínimas as demais permissões.",
+          "verdict": "best",
+          "outcome": "Isso permite solicitar o token sem transformar a permissão em acesso geral de gravação na nuvem.",
+          "explain": "O provedor ainda decide se confia nas claims.",
+          "next": "second"
+        },
+        {
+          "label": "Conceder write-all para o job acessar a nuvem.",
+          "verdict": "avoid",
+          "outcome": "Permissões amplas do repositório não autorizam uma troca de identidade na nuvem e excedem a necessidade declarada.",
+          "explain": "A permissão id-token e as permissões da função na nuvem são controles separados."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Qual condição de confiança corresponde melhor ao limite de implantação indicado?",
+      "choices": [
+        {
+          "label": "Corresponder às claims do repositório pretendido e do ambiente de produção protegido; depois conceder à função resultante na nuvem somente permissões de implantação.",
+          "verdict": "best",
+          "outcome": "A condição identifica o repositório e o contexto de implantação que o provedor deve aceitar.",
+          "explain": "Teste identidades permitidas e negadas."
+        },
+        {
+          "label": "Manter o curinga amplo de acme porque todos os branches de release são confiáveis.",
+          "verdict": "avoid",
+          "outcome": "O curinga pode admitir repositórios além de acme/webapp.",
+          "explain": "Restrinja a confiança ao repositório e ao ambiente necessários."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - **Tratar `id-token: write` como autorização na nuvem.** Ela apenas permite solicitar o token do GitHub. A política de confiança e as permissões da função do provedor determinam a autorização.
 - **Deixar ampla a condição do provedor.** Uma condição que corresponda a todas as branches ou a todos os repositórios pode autorizar fluxos de trabalho não planejados. Restrinja as declarações de identidade ao limite de implantação.
 - **Reutilizar um valor de assunto copiado sem verificá-lo.** Confirme o formato atual das declarações do repositório e a sintaxe de correspondência do provedor.
 - **Definir a permissão em um escopo desnecessariamente amplo.** Conceda acesso ao token OIDC ao trabalho de implantação que precisa dele e especifique explicitamente as outras permissões necessárias.
 - **Supor que o OIDC substitui o princípio do menor privilégio.** Restrinja a função na nuvem e revise suas permissões independentemente da duração do token.
 - **Pular os testes negativos.** Verifique se uma branch, um ambiente ou um repositório não autorizado não consegue trocar o token.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Diferencie a permissão para solicitar um token do GitHub da autorização na nuvem.
 - Identifique a função das condições de confiança do provedor nas declarações do token.
 - Escolha a federação OIDC quando um fluxo de trabalho precisar de acesso à nuvem sem uma credencial armazenada de longa duração.
 - Reconheça que a proteção do ambiente, a confiança na identidade e as permissões da função na nuvem são controles separados.
+:::
 
 ## Resumo
 

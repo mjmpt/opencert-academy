@@ -31,9 +31,9 @@ status: draft
 exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health network maintains a private repository for deployment tooling. Its release job must run when a signed release tag is pushed, while pull requests should run validation without deployment credentials. The operations lead also needs an occasional manual recovery run and a nightly report. The workflow must express those entry points clearly so a routine code review can predict when privileged work starts.
+:::
 
 ## What you need to know
 
@@ -121,20 +121,24 @@ Before using this design, align the selected environment with the validated inpu
 
 When a workflow appears not to run, inspect the event and filters before debugging its steps. Confirm the workflow file was present on the expected branch, then compare the pushed ref with branch and tag patterns. For a pull request, verify the target branch and changed paths. For a manual run, check that the file is on the default branch and the operator has write access. These checks distinguish trigger selection from a job that started and then failed.
 
-## Common pitfalls
+:::predict Evidence: a pull request should run validation without deployment credentials, while a release tag and an operator-initiated recovery run may deploy; the manual workflow file is on the default branch. Which trigger and permission design fits the evidence?
+Answer: keep pull request validation read-only and separate; use a tag-filtered push plus `workflow_dispatch` for deployment, validate the dispatch input, and gate credentials through the protected deployment environment.
+:::
 
+:::warning Common pitfalls
 - **Treating a tag push as a branch release.** Add an explicit tag pattern and test it against the actual naming convention.
 - **Assuming a path filter controls authorization.** It only affects trigger matching. Keep permissions and secret boundaries explicit.
 - **Scheduling in local time without conversion.** Convert the intended time to UTC and review daylight-saving behavior.
 - **Exposing deployment secrets to pull requests.** Keep deployment in a trusted workflow or protected environment with narrow permissions.
 - **Trusting a dispatch payload.** Validate event names, input choices, and data before using them.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Read an event declaration and predict the repository activity that starts a run.
 - Distinguish event filters from job conditions and permission controls.
 - Identify when manual dispatch is available and who can invoke it.
 - Choose an appropriate trigger for scheduled, external, branch, or tag-driven work.
+:::
 
 ## Summary
 

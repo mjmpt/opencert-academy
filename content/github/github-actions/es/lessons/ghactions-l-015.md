@@ -1,15 +1,39 @@
 ---
-exam: github-actions
-lang: es
 id: ghactions-l-015
+exam: github-actions
+objective_ids:
+- gha-consume-3
+lang: es
 title: Leer expansiones de trabajos de matriz y comparar variantes
-summary: Asigne cada trabajo de matriz a sus valores de variables, reconozca las exclusiones y adiciones, y use las nuevas
-  ejecuciones para aislar una variante fallida.
+summary: Asigne cada trabajo de matriz a sus valores de variables, reconozca las exclusiones y adiciones, y use las nuevas ejecuciones para aislar
+  una variante fallida.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations
+  title: Running variations of jobs in a workflow
+  checked: '2026-12-13'
+  expect:
+  - A matrix strategy lets you use variables in a single job definition
+  - A job will run for each possible combination
+- url: https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs
+  title: Re-running workflows and jobs
+  checked: '2026-12-13'
+  expect:
+  - Re-runs use the privileges of the actor who initially triggered the workflow
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## Escenario
-
+:::brief Escenario
 Un equipo de software ofrece compatibilidad para su herramienta de línea de comandos en Ubuntu y Windows, con tres versiones del entorno de ejecución. Un flujo de trabajo muestra seis trabajos y uno de Windows falló mientras que los otros cinco se completaron correctamente. El responsable de lanzamientos debe identificar la combinación exacta de entorno de ejecución y sistema operativo, y luego volver a ejecutar solo el trabajo afectado después de aplicar una corrección específica del ejecutor.
+:::
 
 ## Lo que necesita saber
 
@@ -82,22 +106,32 @@ Antes de volver a ejecutar un trabajo con efectos secundarios, inspeccione sus p
 
 Use el resumen de la ejecución para comparar los trabajos relacionados. Si Ubuntu y Windows fallan en `npm test` para Node.js 24 con la misma aserción, investigue el código compartido. Si solo Windows falla antes de que comiencen las pruebas, inspeccione la configuración del ejecutor, el manejo de rutas, el comportamiento del shell o una dependencia específica de la plataforma. Evite concluir que un eje de matriz es la causa solo porque falló una variante. El paso que falló y la evidencia de sus registros deben respaldar ese diagnóstico.
 
-## Errores comunes
+### Diagnóstico práctico: identificar la variante de matriz que falló
 
+En la matriz de ejemplo, los cinco jobs mostrados resultan de seis combinaciones base menos el par excluido Windows y Node.js 20. Que falle Windows con Node.js 24 no significa que estén dañados todos los jobs de Windows, y el orden en pantalla no identifica una variante de forma fiable. Relaciona el nombre del job con los valores de ambos ejes y después inspecciona el primer step que falla. Si setup-node terminó y npm test informa de una aserción de ruta, la salida de la prueba es más pertinente que la etiqueta del runner por sí sola.
+
+Ahora compara el job fallido con sus hermanos. Si Ubuntu y Windows con Node.js 24 fallan con la misma aserción, investiga el código compartido o las suposiciones de la prueba. Si solo falla Windows y el problema de setup o rutas aparece antes de empezar las pruebas, revisa el comportamiento de los comandos específico de la plataforma. Distingue diagnóstico de validación: volver a ejecutar el job fallido sin cambiar código repite la configuración y el commit originales. Para probar una corrección commitada después, inicia una ejecución nueva desde ese commit.
+
+:::predict Evidencia: la ejecución de matriz tiene cinco jobs porque se excluye Windows con Node.js 20. Windows con Node.js 24 falla en npm test y los otros cuatro jobs pasan. Después de la ejecución se commitea una corrección del comando de prueba. ¿Debe volver a ejecutar solo el job fallido de la ejecución anterior para validar la corrección?
+No. Volver a ejecutar un job fallido usa el contexto y el commit originales, así que prueba el contenido antiguo del workflow. Inicia una ejecución nueva desde el commit de la corrección. Primero relaciona el fallo con la variante Windows y Node.js 24; después usa su primer step fallido y los resultados de los demás jobs para decidir si el problema es específico de la plataforma o compartido.
+:::
+
+:::warning Errores comunes
 - Contar un solo eje ignora la expansión del producto cartesiano. Multiplique la cantidad de valores de todos los ejes antes de aplicar las exclusiones.
 - Tratar `include` como una simple adición puede llevar a interpretar mal las entradas que agregan campos a combinaciones existentes. Compruebe si hay conflictos con los valores originales de los ejes.
 - Usar la posición de un trabajo en el gráfico para identificarlo no es fiable. Use los valores explícitos de la matriz en el nombre del trabajo o inspeccione los detalles del trabajo.
 - Volver a ejecutar un trabajo antiguo después de una corrección más reciente no valida esa corrección. Inicie una nueva ejecución para la confirmación que contiene el cambio.
 - Repetir tareas de implementación sin comprobar los efectos parciales puede publicar dos veces o alterar un entorno activo. Inspeccione primero los pasos completados y el estado de la implementación.
 - Suponer que una variante fallida demuestra un defecto del ejecutor omite los registros de la aplicación. Compare la salida de los pasos y la evidencia del entorno antes de atribuir una causa.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Calcule la cantidad de trabajos de matriz a partir de los valores de los ejes y luego tenga en cuenta `include` y `exclude`.
 - Asocie un trabajo fallido con los valores del sistema operativo, el entorno de ejecución u otros elementos de la matriz.
 - Distinga un fallo de una sola variante de un fallo compartido entre expansiones.
 - Elija volver a ejecutar el trabajo fallido cuando sea adecuado repetir solo la expansión fallida.
 - Reconozca que una nueva ejecución usa la confirmación y el contexto de la ejecución original.
+:::
 
 ## Resumen
 

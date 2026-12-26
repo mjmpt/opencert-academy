@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A desktop product team supports three operating systems and two compiler releases. Its workflow currently duplicates six nearly identical jobs. A seventh job is added by copying one block, but its artifact name still says Linux, so the release bundle silently overwrites the wrong output. The team wants a single job definition that expresses the supported combinations, excludes one unsupported pairing, adds a special diagnostic build, and limits runner use during a busy release week. They also need to know whether one failure should stop the other variants. A matrix strategy handles this compactly, but only when the team understands how the combinations are constructed and what failure controls actually mean.
+:::
 
 ## What you need to know
 
@@ -110,22 +110,73 @@ The example's shell command demonstrates using the selected compiler value, but 
 
 When a matrix unexpectedly has too many jobs, first calculate the base product, then account for include additions and exclude removals. When it has too few, inspect broad exclusions and include objects that were assumed to overwrite a conflict. Treat the expanded job list as an operational artifact: a reviewer should be able to predict which platform and toolchain each run covers. For an expensive integration suite, consider splitting a large compatibility matrix from a smaller pull request matrix while preserving a scheduled full run.
 
-## Common pitfalls
+:::predict Evidence: the base matrix has Ubuntu and Windows crossed with Clang, GCC, and MSVC; three unsupported pairs are excluded, a macOS diagnostic row is included, `fail-fast` is false, and `max-parallel` is 3. What coverage and concurrency should the team expect?
+Answer: three supported base combinations remain and the conflicting macOS include adds one diagnostic combination; all four are scheduled, with at most three running at once, and one failure does not cancel the others.
+:::
 
+```oca-lab
+{
+  "id": "ghactions-l-006-matrix-review",
+  "type": "branch",
+  "title": "Predict matrix expansion and failure behavior",
+  "prompt": "Use the synthetic supported-platform list and the stated release requirements.",
+  "start": "expand",
+  "nodes": {
+    "expand": {
+      "prompt": "The base axes are Ubuntu and Windows crossed with Clang, GCC, and MSVC. Exclusions remove Ubuntu/MSVC and Windows/Clang plus Windows/GCC. An include adds macOS/Clang with `diagnostic: true`. How many combinations remain?",
+      "choices": [
+        {
+          "label": "Four: Ubuntu/Clang, Ubuntu/GCC, Windows/MSVC, and the additional macOS/Clang diagnostic combination.",
+          "verdict": "best",
+          "outcome": "The supported base pairs remain and the conflicting OS include adds a distinct row.",
+          "explain": "The include cannot merge into a base row without replacing its OS value.",
+          "next": "failure"
+        },
+        {
+          "label": "Three, because `include` replaces one of the original operating systems.",
+          "verdict": "avoid",
+          "outcome": "The extra diagnostic configuration is omitted from the count.",
+          "explain": "A conflicting include can add a new matrix combination instead of replacing an axis value."
+        }
+      ]
+    },
+    "failure": {
+      "prompt": "The workflow sets `fail-fast: false` and `max-parallel: 3`. One required compiler job fails while all four combinations are scheduled. What should operators expect?",
+      "choices": [
+        {
+          "label": "The other combinations can finish; no more than three matrix jobs run concurrently, and the failed combination remains failed.",
+          "verdict": "best",
+          "outcome": "The run gathers broader diagnostics without exceeding the concurrency cap.",
+          "explain": "`max-parallel` limits simultaneous jobs, while `fail-fast: false` avoids cancelling the remaining variants."
+        },
+        {
+          "label": "The matrix stops after three jobs because `max-parallel` limits the total job count.",
+          "verdict": "avoid",
+          "outcome": "The concurrency limit is mistaken for a coverage limit.",
+          "explain": "All scheduled combinations remain; the cap only controls how many run at once."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Assuming matrix axes pair by position.** Multiple arrays form every possible combination.
 - **Expecting `include` to replace a conflicting axis value.** It may append a new configuration instead.
 - **Using broad exclusions without checking matches.** Enumerate the surviving combinations.
 - **Confusing fail-fast with test success.** It controls cancellation of other matrix jobs.
 - **Treating `max-parallel` as a job-count limit.** It caps concurrency while all combinations remain scheduled.
 - **Reusing artifact names across variants.** Include enough matrix dimensions to make outputs unique.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Calculate the number of jobs produced by several matrix axes.
 - Predict when `include` modifies an original combination or adds a new one.
 - Identify which configurations an `exclude` entry removes.
 - Choose fail-fast behavior based on whether full diagnostics are needed.
 - Use `max-parallel` to fit runner capacity without reducing test coverage.
+:::
 
 ## Summary
 

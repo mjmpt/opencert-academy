@@ -1,15 +1,39 @@
 ---
-exam: github-actions
-lang: pt-br
 id: ghactions-l-011
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-11
+lang: pt-br
 title: Mover resultados de compilação com segurança entre jobs do workflow
-summary: Escolha outputs para valores pequenos e artifacts para arquivos, depois consuma cada um pela fronteira correta de
-  job ou etapa.
+summary: Escolha outputs para valores pequenos e artifacts para arquivos, depois consuma cada um pela fronteira correta de job ou etapa.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/tutorials/store-and-share-data
+  title: Store and share data with workflow artifacts (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Use artifacts to share data between jobs in a workflow
+  - Passing data between jobs in a workflow
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands
+  title: Workflow commands for GitHub Actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - output values used by other actions
+  - GITHUB_OUTPUT
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa de software compila uma ferramenta de linha de comando em cada pull request. O job de teste calcula um rótulo de versão e produz um pacote, enquanto um job de publicação posterior precisa de ambos. O workflow atual tenta ler um arquivo diretamente do runner anterior e falha porque cada job recebe um ambiente de runner separado.
+:::
 
 ## O que você precisa saber
 
@@ -88,21 +112,73 @@ Para dados que devem permanecer dentro de um job, um output costuma ser mais sim
 | Disponibilizar uma variável para etapas posteriores | `GITHUB_ENV` | Ambiente local do job para etapas posteriores |
 | Reutilizar dependências entre execuções separadas | Cache | Dados de desempenho selecionados por uma chave de cache |
 
-## Armadilhas comuns
+:::predict Evidência: a etapa `label` grava `release_label=2.4.0` em `GITHUB_OUTPUT`, o job `prepare` mapeia `steps.label.outputs.release_label` e `publish` declara `needs: [prepare, build]`. O que transporta o rótulo e o que transporta o arquivo de pacote?
+Resposta: a saída de job declarada transporta o rótulo pequeno por `needs.prepare.outputs.release_label`. O artefato enviado transporta o arquivo do pacote e precisa ser baixado pelo job consumidor.
+:::
 
+```oca-lab
+{
+  "id": "ghactions-l-011-boundary-transfer",
+  "type": "branch",
+  "title": "Escolha a transferência adequada para cada limite do workflow",
+  "prompt": "Uma pipeline de build sintética precisa entregar um rótulo e um pacote testado a um job posterior. Associe cada tipo de dado a um mecanismo explícito.",
+  "trademark": "Exercício de aprendizado ilustrativo do GitHub Actions com evidências sintéticas da equipe.",
+  "start": "label",
+  "nodes": {
+    "label": {
+      "prompt": "A etapa `prepare` tem `id: label` e grava `release_label=2.4.0` em `GITHUB_OUTPUT`. O job `publish` precisa dessa string. O que o workflow deve declarar?",
+      "choices": [
+        {
+          "label": "Ler `steps.label.outputs.release_label` diretamente no job publish.",
+          "verdict": "avoid",
+          "outcome": "O consumidor referencia um contexto de etapa pertencente a outro job.",
+          "explain": "O acesso entre jobs usa uma saída de job mapeada por meio do contexto `needs`."
+        },
+        {
+          "label": "Mapear a saída da etapa como saída do job `prepare` e listar `prepare` em `needs` no consumidor.",
+          "verdict": "best",
+          "outcome": "O valor curto é exposto explicitamente através do limite entre jobs.",
+          "explain": "Uma saída de etapa permanece no escopo do próprio job até que o job produtor a mapeie para um consumidor dependente.",
+          "next": "package"
+        }
+      ]
+    },
+    "package": {
+      "prompt": "O job build também produz `dist/cli.tar.gz`, que o job publish precisa implantar. Qual transferência corresponde ao conteúdo do arquivo?",
+      "choices": [
+        {
+          "label": "Envie o pacote selecionado como artefato e depois baixe esse artefato nomeado no job publish.",
+          "verdict": "best",
+          "outcome": "O arquivo exato produzido naquela execução é transferido ao consumidor.",
+          "explain": "Artefatos transportam arquivos entre jobs; saídas de job transportam valores de string pequenos."
+        },
+        {
+          "label": "Gravar os bytes do arquivo como saída de job e interpolá-los no comando de publicação.",
+          "verdict": "avoid",
+          "outcome": "Um arquivo é forçado para um canal de metadados que não foi projetado para transportar seu conteúdo.",
+          "explain": "Use um artefato para o pacote e reserve as saídas para valores como um rótulo de versão."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - **Presumir que o próximo job herda o workspace.** Os jobs podem ser executados em máquinas separadas. Carregue e baixe arquivos ao cruzar essa fronteira.
 - **Gravar em `GITHUB_OUTPUT` sem um ID de etapa.** O runner registra os valores de output, mas o workflow não tem um nome de etapa conveniente para referenciá-los.
 - **Declarar um output de etapa, mas não um output de job.** Um job posterior não pode usar o contexto de etapa de outro job. Mapeie-o no job produtor e declare a dependência.
 - **Usar um output para um arquivo binário.** Outputs carregam strings. Carregue o pacote como artifact e passe apenas seu nome ou metadados relacionados como output.
 - **Tratar `GITHUB_ENV` como armazenamento entre jobs.** Ele afeta etapas posteriores no próprio job. Um job dependente precisa de uma transferência explícita por output ou artifact.
 - **Carregar um diretório amplo sem verificar seu conteúdo.** Diretórios de compilação podem conter arquivos temporários ou sensíveis. Selecione os caminhos pretendidos e defina a retenção deliberadamente.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Escolha um output de job para um valor pequeno necessário a outro job dependente.
 - Escolha um artifact quando um workflow precisar transferir um ou mais arquivos entre jobs.
 - Acompanhe o output da etapa produtora pelo mapeamento do output de job até `needs`.
 - Diferencie o comportamento de arquivos de ambiente do armazenamento de artifacts e do cache.
+:::
 
 ## Resumo
 

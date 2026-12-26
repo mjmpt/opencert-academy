@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: pt-br
 id: ghactions-l-024
+exam: github-actions
+objective_ids:
+- gha-actions-5
+lang: pt-br
 title: Escolha um modelo de distribuição de ações
 summary: Associe a distribuição pública, privada ou pelo Marketplace ao público, ao modelo de acesso e ao processo de lançamento.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/creating-actions/about-custom-actions
+  title: About custom actions
+  checked: '2026-12-13'
+  expect:
+  - your repository must be public
+  - Actions can run directly on a machine or in a Docker container
+- url: https://docs.github.com/en/actions/creating-actions/publishing-actions-in-github-marketplace
+  title: Publishing actions in GitHub Marketplace
+  checked: '2026-12-13'
+  expect:
+  - action.yml
+  - GitHub Marketplace
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa de software criou uma ação que aplica rótulos padrão e valida metadados de lançamento. Três grupos querem usá-la: equipes da mesma organização, repositórios de parceiros selecionados e clientes sem vínculo entre si. A liderança da plataforma precisa escolher como distribuir a ação para cada uso, sem presumir que uma listagem no Marketplace torne público o código privado nem que um repositório público conceda acesso a dependências exclusivas da empresa.
+:::
 
 ## O que você precisa saber
 
@@ -56,22 +81,26 @@ O processo de lançamento deve preservar a compatibilidade. Para uma correção 
 
 Durante um incidente, identifique a referência exata da ação usada pela execução com falha. Apenas o nome no Marketplace não basta para reconstruir qual código foi executado. O arquivo do fluxo de trabalho e os metadados da execução identificam o repositório e a referência. Se uma tag tiver sido movida, uma referência ao commit completo fornece um registro mais confiável da revisão do código. Mantenha um registro das referências aprovadas para fluxos de trabalho críticos de implantação e analise alterações inesperadas antes de executar novamente.
 
-## Armadilhas comuns
+:::predict Evidência: as equipes internas precisam da action, alguns repositórios de parceiros precisam de acesso controlado e clientes sem relação devem descobrir uma ferramenta reutilizável separada; a action contém dependências exclusivas da empresa. Qual decisão de distribuição mantém explícitos os limites de cada público?
+Resposta: use um repositório privado com acesso aprovado para consumidores internos e selecionados; publique uma action pública separada somente se o código e as dependências forem adequados ao acesso amplo. Uma listagem no Marketplace não concede acesso a dependências privadas.
+:::
 
+:::warning Armadilhas comuns
 - **Presumir que o Marketplace é obrigatório para a reutilização.** Uma referência de repositório pode permitir a reutilização sem uma listagem no Marketplace.
 - **Tratar um repositório privado como automaticamente acessível.** Verifique explicitamente a política da organização e o acesso do consumidor.
 - **Publicar material interno em um repositório público de ação.** Analise o código-fonte, os exemplos, os endpoints e o histórico em busca de informações confidenciais.
 - **Colocar os metadados apenas em um subdiretório e esperar uma listagem automática no Marketplace.** Ao seguir o processo do Marketplace, coloque os metadados da listagem na raiz do repositório.
 - **Usar uma referência flutuante para uma dependência controlada em produção.** Siga a política de fixação do consumidor e registre a revisão selecionada.
 - **Acreditar que uma listagem no Marketplace certifica a segurança.** Analise o código, as permissões, os mantenedores, as dependências e o histórico de lançamentos.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Associe um repositório privado à reutilização interna controlada e valide o acesso do consumidor.
 - Reconheça que um repositório público expõe o código-fonte a um público amplo.
 - Diferencie a hospedagem de ações públicas da descoberta pelo Marketplace.
 - Identifique o requisito de metadados na raiz para publicar no Marketplace.
 - Explique por que a publicação ainda exige controle de versões, documentação e manutenção.
+:::
 
 ## Resumo
 

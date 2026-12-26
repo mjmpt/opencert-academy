@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: ko
 id: ghactions-l-026
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-enterprise-1
+lang: ko
 title: 조직 전반에서 공유 워크플로 관리
 summary: 조직 정책과 리포지토리 액세스를 설정하여 명확한 경계 내에서 공유 자동화를 재사용할 수 있도록 합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization
+  title: Disabling or limiting GitHub Actions for your organization
+  checked: '2026-12-13'
+  expect:
+  - You can enable, disable, and limit GitHub Actions for an organization
+  - organization owners can enable, disable, and limit GitHub Actions
+- url: https://docs.github.com/en/actions/how-tos/reuse-automations/share-with-your-organization
+  title: Sharing actions and workflows with your organization
+  checked: '2026-12-13'
+  expect:
+  - You can share an action or reusable workflow with your organization without publishing the action or workflow publicly
+  - To grant access to other private repositories in the organization
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 의료 소프트웨어 조직은 배포 워크플로를 비공개 플랫폼 리포지토리에 보관합니다. 제품 팀은 승인된 워크플로를 호출해야 하고, 보안 팀은 외부 액션을 제한된 목록으로 관리해야 합니다. 한 팀은 워크플로 파일이 유효한데도 호출이 실패한다고 보고합니다. 플랫폼 관리자는 조직 정책과 비공개 워크플로 리포지토리의 공유 설정을 구분해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -69,22 +94,26 @@ jobs:
 
 구성 요소가 더 이상 필요하지 않으면 해당 액세스 허용을 제거하고 호출자를 유지 관리되는 대안으로 업데이트하세요. 그런 다음 조직 정책 항목에서 오래된 허용 목록 규칙을 검토하세요. 리포지토리, 구성 요소 경로, 지원되는 ref, 담당 팀, 검토 날짜를 간단히 기록해 두세요. 이렇게 하면 이후 감사와 사고 대응을 더욱 신속하게 진행할 수 있습니다.
 
-## 흔한 문제
+:::predict 증거: 조직 정책은 조직 소유 action만 허용하지만 검토된 vendor action 하나가 필요합니다. private 공유 action repository는 내부 repository 두 곳에만 제공해야 합니다. 관리자는 무엇을 변경해야 합니까?
+답변: 검토 후 범위를 좁힌 vendor 예외를 추가하고 지원되는 접근 설정에서 private 구성 요소를 의도된 조직 또는 repository에만 허용합니다.
+:::
 
+:::warning 흔한 문제
 - **호출자 파일만 변경합니다.** 유효한 `uses` 줄도 조직 또는 엔터프라이즈 정책을 우회할 수 없습니다. 참조를 수정하기 전에 적용 중인 설정을 확인하세요.
 - **비공개이면 호출자가 접근할 수 없다고 가정합니다.** 액세스 허용은 가져오기를 가능하게 하며, 외부 협력자가 실행 로그를 볼 수 있습니다. 간접적인 공개 경로를 검토하세요.
 - **필요한 범위보다 넓게 액세스 권한을 부여합니다.** 의도한 조직 또는 엔터프라이즈와 공유하고 호출자를 검증하세요.
 - **차단된 의존 항목 하나를 해결하려고 모든 공개 액션을 허용합니다.** 정책이 허용하는 경우 검토를 거친 제한적인 허용 목록 항목을 사용하세요.
 - **템플릿과 재사용 가능한 워크플로를 혼동합니다.** 템플릿은 독립적인 사본을 만들고, 재사용 가능한 워크플로는 실행 중에 호출되며 중앙에서 유지 관리됩니다.
 - **엔터프라이즈 재정의를 무시합니다.** 조직 제어는 조직보다 상위 수준에서 제한될 수 있습니다. 로컬 예외를 시도하기 전에 실제 정책 소유자를 확인하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 조직 액션 정책과 비공개 구성 요소 공유 액세스를 구분합니다.
 - 다른 리포지토리에 비공개 워크플로 액세스 권한을 부여하는 리포지토리 설정을 식별합니다.
 - 엔터프라이즈 정책이 조직 설정을 어떻게 제한할 수 있는지 설명합니다.
 - 재사용 경계에 따라 재사용 가능한 워크플로, 사용자 지정 액션, 리포지토리 템플릿 중에서 선택합니다.
 - 비공개 자동화를 공유할 때 워크플로 로그와 범위가 제한된 다운로드 액세스를 고려합니다.
+:::
 
 ## 요약
 

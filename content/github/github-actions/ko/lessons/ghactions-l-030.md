@@ -1,14 +1,40 @@
 ---
-exam: github-actions
-lang: ko
 id: ghactions-l-030
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-enterprise-5
+lang: ko
 title: 호스팅 러너 툴체인을 예측 가능하게 만들기
 summary: 실제로 사용된 러너 이미지를 확인하고, 중요한 도구 버전을 고정하고, 런타임에 누락된 소프트웨어를 설치하며, 대형 러너에는 사용자 지정 이미지를 사용합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/concepts/runners/github-hosted-runners
+  title: GitHub-hosted runners
+  checked: '2026-12-13'
+  expect:
+  - The software tools included in our GitHub-owned images are updated weekly
+  - Workflow logs include a link to the preinstalled tools on the exact runner
+  - You can also install additional software on GitHub-hosted runners
+- url: https://github.com/actions/runner-images/blob/main/README.md
+  title: GitHub Actions Runner Images README
+  checked: '2026-12-13'
+  expect:
+  - These labels point towards the newest stable OS version available
+  - users can specify a specific OS version in the yaml file
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 금융 회사에서 Linux 통합 테스트 모음이 월요일에는 통과하지만 목요일에는 컴파일러 불일치로 실패합니다. 워크플로는 GitHub 호스팅 이미지를 사용하며, 미리 설치된 컴파일러를 그대로 사용합니다. 릴리스 관리자는 실제 사용된 이미지를 찾고, 필요한 툴체인을 안정화하며, 사용자 지정 이미지가 정당한지 결정해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -66,20 +92,71 @@ GitHub 호스팅 사용자 지정 이미지를 사용하면 조직에서 승인�
 
 원인을 알 수 없는 실패를 재현할 수 있도록 충분한 근거를 보존합니다. 워크플로 리비전, 러너 레이블, 정확한 이미지의 포함 소프트웨어 기록, 설정 액션 버전 및 출력된 도구 버전이 여기에 포함됩니다. 두 실행을 항목별로 비교합니다. 최신 runner-images README는 일반 정책을 설명하는 데 도움이 되지만, 특정 실행의 정확한 이미지 링크를 대신해서는 안 됩니다. 마이그레이션 공지가 있으면 OS가 변경되었는지 확인합니다. OS가 같다면 다음으로 도구 설정과 종속성 잠금을 살펴봅니다.
 
-## 흔한 실수
+:::predict 증거: 월요일 실행은 `ubuntu-24.04`를 사용했고 포함 소프트웨어 링크에는 compiler 13이 표시됩니다. 목요일에도 같은 OS label을 사용했지만 compiler 14가 표시되며 workflow에는 compiler 설정 step이 없습니다. 팀은 무엇을 먼저 안정화해야 합니까?
+답변: workflow에서 지원되는 compiler 버전을 명시적으로 선택하고 출력한 다음 정확한 image 기록과 build 로그를 비교합니다. OS만 고정해도 사전 설치 도구가 고정되지는 않습니다.
+:::
 
+```oca-lab
+{
+  "id": "ghactions-l-030-toolchain-evidence",
+  "type": "branch",
+  "title": "재현 가능한 runner toolchain 선택하기",
+  "prompt": "가상 실행 기록으로 변한 입력을 찾고 비례에 맞는 수정을 선택하세요.",
+  "start": "runs",
+  "nodes": {
+    "runs": {
+      "prompt": "두 Linux 실행은 같은 source revision과 `ubuntu-24.04`를 사용합니다. image 기록에는 통과 실행의 compiler 13과 실패 실행의 compiler 14가 나옵니다. workflow는 사전 설치 compiler에 의존합니다. 가장 적절한 다음 단계는 무엇입니까?",
+      "choices": [
+        {
+          "label": "workflow를 `ubuntu-latest`로 바꾸고 compiler가 다시 13이 될 것이라고 가정합니다.",
+          "verdict": "avoid",
+          "outcome": "toolchain이 암묵적으로 유지되어 다시 바뀔 수 있습니다.",
+          "explain": "이동 가능한 OS label은 compiler 버전을 선택하지 않습니다."
+        },
+        {
+          "label": "지원되는 compiler를 명시적으로 선택하고 버전 출력 step을 추가한 다음 같은 revision을 다시 실행합니다.",
+          "verdict": "best",
+          "outcome": "비교에 필요한 핵심 변수가 보이고 통제됩니다.",
+          "explain": "OS label은 그대로지만 사전 설치 도구가 바뀐다는 증거입니다.",
+          "next": "setup-cost"
+        }
+      ]
+    },
+    "setup-cost": {
+      "prompt": "별도 job 40개가 라이선스 SDK와 시스템 인증서 설정에 각각 6분을 반복 사용합니다. 담당자는 image patch와 release를 유지 관리할 수 있습니다. 증거에 적합한 선택은 무엇입니까?",
+      "choices": [
+        {
+          "label": "작은 명령줄 유틸리티 하나를 설치하는 모든 workflow에 custom image를 만듭니다.",
+          "verdict": "avoid",
+          "outcome": "반복되는 시스템 수준 요구를 해결하지 않으면서 image 관리 비용이 늘어납니다.",
+          "explain": "유틸리티 하나라면 짧은 런타임 설정 step이 보통 더 간단합니다."
+        },
+        {
+          "label": "버전 관리 custom image를 larger runner에서 평가하고 patch 절차와 대표 job 검증을 포함합니다.",
+          "verdict": "best",
+          "outcome": "반복되는 시스템 설정을 명시적인 image 소유 비용과 비교할 수 있습니다.",
+          "explain": "workload가 반복적이고 시스템 수준이며 image 유지 관리자가 있습니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 실수
 - **`-latest`를 고정된 이미지로 취급.** 최신 안정 OS 이미지를 가리키며 변경될 수 있습니다. 마이그레이션을 제어해야 한다면 OS 버전을 고정합니다.
 - **OS를 고정하면 패키지도 고정된다고 가정.** 이미지 계열은 좁혀지지만 이미지의 도구는 계속 업데이트됩니다. 중요한 도구 버전을 명시적으로 선택합니다.
 - **저장소의 최신 README만 읽기.** 이후 롤아웃을 설명할 수 있습니다. 원인 분석에는 실행의 `Included Software` 기록을 사용합니다.
 - **버전을 기록하지 않고 도구 설치.** 선택한 버전을 출력하고 설치 소스를 확인하여 이후 실패와 비교할 수 있게 합니다.
 - **담당자 없이 사용자 지정 이미지 생성.** 이미지는 패치와 수명 주기 관리가 필요합니다. 광범위하게 도입하기 전에 담당자와 검증 절차를 정합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 워크플로 실행에서 사전 설치 소프트웨어의 정확한 근거를 찾습니다.
 - 호스팅 러너 이미지와 `-latest` 레이블이 변경될 수 있는 이유를 설명합니다.
 - 작거나 작업별 요구 사항에는 런타임 설치를 선택합니다.
 - 사용자 지정 이미지에는 대형 러너와 이미지 유지 관리 프로세스가 필요함을 파악합니다.
+:::
 
 ## 요약
 

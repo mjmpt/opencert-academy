@@ -1,15 +1,40 @@
 ---
-exam: github-actions
-lang: es
 id: ghactions-l-002
+exam: github-actions
+objective_ids:
+- gha-author-2
+lang: es
 title: Pasar entradas tipadas y secretos a flujos de trabajo reutilizables
-summary: Defina las entradas de dispatch y los contratos de flujos de trabajo reutilizables que mantengan explícitas la configuración
-  de lanzamiento y las credenciales.
+summary: Defina las entradas de dispatch y los contratos de flujos de trabajo reutilizables que mantengan explícitas la configuración de lanzamiento
+  y las credenciales.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
+  title: Events that trigger workflows (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Workflow triggers are events that cause a workflow to run
+  - You can configure your workflows to run when specific activity on GitHub happens
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  title: Workflow syntax for GitHub Actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - A workflow is a configurable automated process made up of one or more jobs
+  - You must create a YAML file to define your workflow configuration
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de software tiene seis repositorios de productos que publican el mismo formato de paquete firmado. Cada repositorio necesita un flujo de trabajo de lanzamiento manual, pero el equipo de seguridad quiere mantener los pasos de firma en un flujo de trabajo central. Quien realiza la llamada debe pasar un canal de lanzamiento y una credencial de firma sin copiar la implementación en cada repositorio. Un lanzamiento fallido debe poder rastrearse hasta los valores seleccionados por quien realiza la llamada y el contrato del flujo de trabajo llamado.
+:::
 
 ## Lo que necesita saber
 
@@ -104,21 +129,72 @@ Antes de habilitar el flujo de trabajo, revise el acceso a ambos repositorios y 
 
 Cuando falle una llamada, diagnostique el contrato en este orden. Compruebe que el archivo llamado declare `workflow_call`, que `uses` apunte a la ruta y la referencia correctas del repositorio, y que cada entrada obligatoria tenga el tipo declarado. Luego compruebe si se pasaron los secretos con el nombre esperado. Por último, inspeccione los permisos del trabajo y la protección del entorno. Esta secuencia permite distinguir los problemas de sintaxis de los valores ausentes y los bloqueos de políticas.
 
-## Errores habituales
+:::predict Evidencia: seis repositorios pasan `channel` desde una opción de `workflow_dispatch` y llaman a un workflow compartido `workflow_call`; el job llamado declara `signing_key` como obligatorio, pero un llamador informa de un valor vacío. ¿Qué debe revisar la persona mantenedora?
+Respuesta: compara el mapeo `secrets.signing_key` del llamador con el nombre de secret declarado por el workflow llamado y verifica que exista en el ámbito previsto; no imprimas ni heredes credenciales de forma amplia.
+:::
 
+```oca-lab
+{
+  "id": "ghactions-l-002-reusable-contract",
+  "type": "branch",
+  "title": "Seguir el contrato de release reutilizable",
+  "prompt": "Usa la llamada de release y la declaración de secret sintéticas. Mantén la configuración y las credenciales en sus canales previstos.",
+  "start": "call",
+  "nodes": {
+    "call": {
+      "prompt": "El llamador tiene una opción tipada `channel` e invoca `publish.yml` como job. Pasa `channel` mediante `with` y una credencial de firma mediante `secrets`. ¿Qué forma de contrato es válida?",
+      "choices": [
+        {
+          "label": "Llama al workflow como job con `uses`, asigna el valor ordinario en `with` y la credencial con nombre en `secrets`.",
+          "verdict": "best",
+          "outcome": "El llamador y el workflow reutilizable tienen una interfaz explícita y revisable.",
+          "explain": "La llamada a un workflow reutilizable es un límite de job, no una invocación de step.",
+          "next": "secret"
+        },
+        {
+          "label": "Invoca el workflow reutilizable como step y coloca ambos valores en `env`.",
+          "verdict": "avoid",
+          "outcome": "El llamador no usa la forma admitida para llamar al workflow reutilizable.",
+          "explain": "Un workflow llamado se invoca en el nivel de job con `uses`, `with` y `secrets`."
+        }
+      ]
+    },
+    "secret": {
+      "prompt": "El workflow llamado declara el secret obligatorio `signing_key`, pero el job de release recibe un valor vacío. El llamador asigna `PACKAGE_SIGNING_KEY` con otra clave. ¿Qué se debe comprobar a continuación?",
+      "choices": [
+        {
+          "label": "Asigna el valor del llamador al `signing_key` declarado, confirma que el secret existe en el ámbito previsto y no lo incluyas en los logs.",
+          "verdict": "best",
+          "outcome": "El contrato del secret con nombre se puede cumplir sin exponer su valor.",
+          "explain": "Una declaración obligatoria no demuestra que el secret configurado tenga un valor."
+        },
+        {
+          "label": "Usa `secrets: inherit` para todas las credenciales disponibles e imprime el valor para depurar la discrepancia.",
+          "verdict": "avoid",
+          "outcome": "Quedan disponibles credenciales innecesarias y el secret se expone.",
+          "explain": "Pasa solo el secret necesario por nombre y no lo imprimas."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores habituales
 - **Llamar a un flujo de trabajo reutilizable como si fuera un paso.** Se invoca como un trabajo con `uses` y acepta `with` y `secrets` en el nivel del trabajo.
 - **Pasar todos los secretos por costumbre.** Indique solo las credenciales que requiere el flujo de trabajo, salvo que la herencia esté justificada y controlada.
 - **Suponer que `required: true` garantiza un secreto no vacío.** Verifica la declaración en el límite de la llamada, no el valor en el almacén de secretos.
 - **Interpolar una entrada de formato libre en una línea del shell.** Valide los valores permitidos y pase los datos mediante variables de entorno entre comillas.
 - **Colocar el archivo reutilizable en un directorio anidado.** Guárdelo directamente bajo `.github/workflows`.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Identifique los lados de declaración e invocación de un flujo de trabajo reutilizable.
 - Haga coincidir los tipos de entrada y pase los valores con `with`.
 - Pase los secretos deliberadamente y explique el efecto de los secretos heredados.
 - Reconozca que la protección del entorno corresponde a un trabajo del flujo de trabajo llamado.
 - Rastree los fallos hasta una declaración ausente, una incompatibilidad de tipos, un secreto ausente o una regla de protección.
+:::
 
 ## Resumen
 

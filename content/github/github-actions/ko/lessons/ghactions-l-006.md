@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: ko
 id: ghactions-l-006
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-6
+lang: ko
 title: 통제된 범위를 위한 매트릭스 전략
 summary: 작업 변형을 계획적으로 확장하고, include와 exclude로 조합을 조정하며, 실패 및 동시성 동작을 제어합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations
+  title: Running variations of jobs in a workflow (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - A matrix strategy lets you use variables in a single job definition
+  - use jobs.<job_id>.strategy.matrix.include
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  title: Workflow syntax for GitHub Actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - jobs.<job_id>.strategy.fail-fast
+  - jobs.<job_id>.strategy.max-parallel
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 데스크톱 제품 팀은 세 가지 운영 체제와 두 가지 컴파일러 릴리스를 지원합니다. 현재 워크플로에는 거의 동일한 작업이 여섯 개 중복되어 있습니다. 블록 하나를 복사해 일곱 번째 작업을 추가했지만, 아티팩트 이름에 여전히 Linux라고 적혀 있어 릴리스 번들이 잘못된 출력을 조용히 덮어씁니다. 팀은 지원되는 조합을 표현하고, 지원되지 않는 조합 하나를 제외하고, 특수 진단 빌드를 추가하며, 바쁜 릴리스 주간에 러너 사용량을 제한하는 단일 작업 정의를 원합니다. 또한 실패 하나가 다른 변형을 중단해야 하는지도 알아야 합니다. 매트릭스 전략을 사용하면 이를 간결하게 표현할 수 있지만, 조합이 어떻게 구성되고 실패 제어가 실제로 무엇을 의미하는지 이해해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -84,22 +109,73 @@ jobs:
 
 매트릭스에 예상보다 작업이 너무 많으면 먼저 기본 곱을 계산한 다음 include 추가 항목과 exclude 제거 항목을 반영하세요. 작업이 너무 적으면 범위가 넓은 제외 항목과 충돌을 덮어쓴다고 예상했던 include 객체를 살펴보세요. 확장된 작업 목록을 운영 산출물로 취급하세요. 검토자는 각 실행이 어떤 플랫폼과 도구 체인을 다루는지 예측할 수 있어야 합니다. 비용이 많이 드는 통합 테스트 모음이라면 풀 리퀘스트용 매트릭스를 작게 분리하고 전체 실행은 예약 실행으로 유지하는 방안을 고려하세요.
 
-## 흔히 발생하는 문제
+:::predict 증거: 기본 matrix는 Ubuntu와 Windows를 Clang, GCC, MSVC와 교차합니다. 지원되지 않는 세 쌍은 제외되고 macOS 진단 행 하나가 추가됩니다. `fail-fast`는 false이고 `max-parallel`은 3입니다. 팀은 어떤 테스트 범위와 동시 실행을 예상해야 합니까?
+답변: 지원되는 기본 조합 세 개가 남고 충돌하는 macOS include가 진단 조합 하나를 추가합니다. 네 조합 모두 예약되며 한 번에 최대 세 개가 실행됩니다. 하나가 실패해도 나머지는 취소되지 않습니다.
+:::
 
+```oca-lab
+{
+  "id": "ghactions-l-006-matrix-review",
+  "type": "branch",
+  "title": "matrix 확장과 실패 동작 예측하기",
+  "prompt": "가상의 지원 플랫폼 목록과 명시된 릴리스 요구 사항을 사용하세요.",
+  "start": "expand",
+  "nodes": {
+    "expand": {
+      "prompt": "기본 축은 Ubuntu와 Windows를 Clang, GCC, MSVC와 교차합니다. 제외 항목은 Ubuntu/MSVC, Windows/Clang, Windows/GCC입니다. `diagnostic: true`인 macOS/Clang 조합을 include합니다. 몇 개 조합이 남습니까?",
+      "choices": [
+        {
+          "label": "네 개입니다. Ubuntu/Clang, Ubuntu/GCC, Windows/MSVC와 추가된 macOS/Clang 진단 조합입니다.",
+          "verdict": "best",
+          "outcome": "지원되는 기본 쌍이 남고 OS 값이 충돌하는 include가 별도 행을 추가합니다.",
+          "explain": "OS 값을 바꾸지 않는 한 include는 기본 행에 병합될 수 없습니다.",
+          "next": "failure"
+        },
+        {
+          "label": "세 개입니다. `include`가 원래 운영 체제 중 하나를 대체하기 때문입니다.",
+          "verdict": "avoid",
+          "outcome": "추가 진단 구성이 계산에서 빠졌습니다.",
+          "explain": "충돌하는 include는 축 값을 대체하는 대신 새 matrix 조합을 추가할 수 있습니다."
+        }
+      ]
+    },
+    "failure": {
+      "prompt": "workflow는 `fail-fast: false`와 `max-parallel: 3`을 설정합니다. 필수 컴파일러 job 하나가 실패하고 네 조합이 모두 예약되어 있습니다. 운영자는 무엇을 예상해야 합니까?",
+      "choices": [
+        {
+          "label": "다른 조합은 계속 끝날 수 있습니다. 동시에 실행되는 matrix job은 최대 세 개이며 실패한 조합의 상태는 실패로 남습니다.",
+          "verdict": "best",
+          "outcome": "동시 실행 한도를 넘지 않으면서 더 넓은 진단 정보를 수집합니다.",
+          "explain": "`max-parallel`은 동시에 실행되는 job 수를 제한하고 `fail-fast: false`는 나머지 변형을 취소하지 않게 합니다."
+        },
+        {
+          "label": "`max-parallel`이 전체 job 수를 제한하므로 세 job 뒤에 matrix가 중지됩니다.",
+          "verdict": "avoid",
+          "outcome": "동시 실행 한도를 테스트 범위 한도로 오해합니다.",
+          "explain": "예약된 모든 조합은 유지됩니다. 한도는 한 번에 실행되는 수만 제어합니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔히 발생하는 문제
 - **매트릭스 축이 위치에 따라 짝지어진다고 가정합니다.** 여러 배열은 모든 가능한 조합을 만듭니다.
 - **`include`이 충돌하는 축 값을 대체한다고 예상합니다.** 대신 새 구성을 추가할 수 있습니다.
 - **일치 여부를 확인하지 않고 광범위한 제외를 사용합니다.** 남아 있는 조합을 모두 나열하세요.
 - **fail-fast를 테스트 성공 여부와 혼동합니다.** 다른 매트릭스 작업의 취소를 제어합니다.
 - **`max-parallel`을 작업 수 제한으로 취급합니다.** 모든 조합이 예약된 상태에서 동시 실행 수를 제한합니다.
 - **변형 간에 아티팩트 이름을 재사용합니다.** 출력을 고유하게 만드는 데 필요한 매트릭스 차원을 충분히 포함하세요.
+:::
 
-## 시험 중점 사항
-
+:::exam-lens 시험 중점 사항
 - 여러 매트릭스 축으로 생성되는 작업 수를 계산합니다.
 - `include`가 원래 조합을 수정하는 경우와 새 조합을 추가하는 경우를 예측합니다.
 - `exclude` 항목이 어떤 구성을 제거하는지 파악합니다.
 - 전체 진단 정보가 필요한지에 따라 fail-fast 동작을 선택합니다.
 - `max-parallel`를 사용해 테스트 범위를 줄이지 않고 러너 용량에 맞춥니다.
+:::
 
 ## 요약
 

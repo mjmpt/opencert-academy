@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: ja
 id: ghactions-l-001
+exam: github-actions
+objective_ids:
+- gha-author-1
+lang: ja
 title: ワークフローのトリガーを選択し、その対象範囲を制御する
 summary: リポジトリイベント、フィルター、手動実行、スケジュールされた作業を、最小権限のワークフロー設計に対応付けます。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
+  title: Events that trigger workflows (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Workflow triggers are events that cause a workflow to run
+  - You can configure your workflows to run when specific activity on GitHub happens
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  title: Workflow syntax for GitHub Actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - A workflow is a configurable automated process made up of one or more jobs
+  - You must create a YAML file to define your workflow configuration
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域医療ネットワークでは、デプロイ用ツールのプライベートリポジトリを管理しています。リリースジョブは署名済みリリースタグがプッシュされたときに実行し、プルリクエストではデプロイ用認証情報を使わずに検証を実行する必要があります。運用責任者は、必要に応じて手動で復旧を実行し、毎晩レポートを作成することも求めています。通常のコードレビューで、特権を伴う作業がいつ始まるかを予測できるよう、ワークフローにはこれらの開始条件を明確に記述する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -96,20 +121,24 @@ jobs:
 
 ワークフローが実行されないように見える場合は、ステップのデバッグより先にイベントとフィルターを調べてください。ワークフローファイルが想定したブランチに存在したことを確認し、プッシュされたrefをブランチおよびタグのパターンと照合してください。プルリクエストでは、ターゲットブランチと変更されたパスを確認します。手動実行では、ファイルがデフォルトブランチにあり、オペレーターに書き込みアクセス権があることを確認してください。これらの確認により、トリガーによる選択と、開始後に失敗したジョブを区別できます。
 
-## よくある落とし穴
+:::predict 証拠: pull request ではデプロイ用認証情報を使わずに検証を実行し、リリースタグとオペレーターが開始する復旧実行ではデプロイする必要がある。手動ワークフローのファイルはデフォルトブランチにある。どのトリガーと権限の設計がこの証拠に合うか。
+回答: pull request の検証は読み取り専用のまま分離する。タグで絞り込んだ push と `workflow_dispatch` をデプロイに使い、dispatch の入力を検証し、保護されたデプロイ環境を通じて認証情報を制御する。
+:::
 
+:::warning よくある落とし穴
 - **タグへのプッシュをブランチのリリースとして扱う。** 明示的なタグパターンを追加し、実際の命名規則と照合してテストします。
 - **パスフィルターが認可を制御すると考える。** パスフィルターが影響するのはトリガーの一致だけです。権限とシークレットの境界を明確にしてください。
 - **現地時刻への変換なしにスケジュールする。** 予定時刻をUTCに変換し、夏時間の動作を確認してください。
 - **プルリクエストにデプロイ用シークレットを公開する。** デプロイは、狭い権限を持つ信頼されたワークフローまたは保護された環境に限定してください。
 - **ディスパッチのペイロードを信頼する。** イベント名、入力の選択肢、データを使用前に検証してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - イベント宣言を読み、どのリポジトリアクティビティが実行を開始するかを予測する。
 - イベントフィルターとジョブ条件、権限制御を区別する。
 - 手動ディスパッチを利用できる条件と、呼び出せるユーザーを特定する。
 - スケジュール、外部、ブランチ、タグに基づく作業に適したトリガーを選ぶ。
+:::
 
 ## まとめ
 

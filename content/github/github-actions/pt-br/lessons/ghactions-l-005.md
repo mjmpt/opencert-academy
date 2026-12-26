@@ -1,15 +1,40 @@
 ---
-exam: github-actions
-lang: pt-br
 id: ghactions-l-005
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-5
+lang: pt-br
 title: Contêineres de serviço como dependências de teste
-summary: Configure contêineres de serviço, portas, verificações de prontidão e opções para fornecer a cada tarefa do fluxo
-  de trabalho uma dependência confiável e descartável.
+summary: Configure contêineres de serviço, portas, verificações de prontidão e opções para fornecer a cada tarefa do fluxo de trabalho uma dependência
+  confiável e descartável.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/using-containerized-services/about-service-containers
+  title: About service containers (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - connect databases, web services, memory caches, and other tools to your workflow
+  - Steps in a job can communicate with all service containers that are part of the same job
+- url: https://docs.github.com/en/actions/using-containerized-services/creating-postgresql-service-containers
+  title: Creating PostgreSQL service containers (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - port 5432
+  - health-cmd
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe de faturamento transferiu os testes de integração do laptop de um desenvolvedor para o GitHub Actions. Os testes esperam o PostgreSQL com um banco de dados, nome de usuário e senha conhecidos. Em algumas execuções, o processo de teste começa antes que o PostgreSQL aceite conexões, então a primeira conexão falha e a suíte relata um defeito enganoso na aplicação. Atualmente, o fluxo de trabalho instala o PostgreSQL diretamente no executor, deixando dados antigos e diferenças de versão entre tarefas. A equipe quer um banco de dados novo para cada tarefa e uma maneira clara de expressar o comportamento de rede e inicialização. Esta lição estabelece esse limite da tarefa e mostra como diagnosticar falhas sem enfraquecer os testes da aplicação.
+:::
 
 ## O que você precisa saber
 
@@ -85,22 +110,26 @@ Se a tarefa de teste usar `container: node:22`, atualize o host de conexão para
 
 Ao analisar uma falha, registre a etapa que falhou, o host e a porta da conexão, o estado de integridade e se a execução inicializou o esquema. Evite substituir uma sondagem de prontidão por uma espera fixa longa. Mantenha os dados de teste determinísticos e crie-os em cada tarefa. Se os testes forem executados em paralelo, use os dados de teste com segurança ou atribua esquemas distintos aos testes.
 
-## Armadilhas comuns
+:::predict Evidência: o job de integração é executado diretamente em `ubuntu-latest`, o PostgreSQL escuta na porta de contêiner 5432 e a verificação de integridade ainda não passou quando o primeiro teste se conecta a `localhost`. O que deve ser verificado antes de alterar a lógica de repetição do aplicativo?
+Resposta: verifique o estado de integridade do serviço e o mapeamento da porta do host, depois faça o job aguardar a prontidão; um job executado no runner usa `localhost` e a porta do host mapeada, enquanto um job em contêiner usaria o rótulo do serviço e a porta do contêiner.
+:::
 
+:::warning Armadilhas comuns
 - **Usar `localhost` em uma tarefa de contêiner.** Use o rótulo do serviço e sua porta interna na rede compartilhada.
 - **Presumir que o contêiner está pronto assim que inicia.** Adicione uma sondagem de integridade significativa e mantenha as verificações de conexão da aplicação.
 - **Mapear o lado errado de um par de portas.** Diferencie a porta do contêiner de serviço da porta de host do executor.
 - **Usar credenciais de produção nos testes.** Crie identidades descartáveis e mantenha os segredos fora dos logs e do código-fonte.
 - **Depender do estado de uma tarefa anterior.** Inicialize os dados e o esquema para cada tarefa que declarar o serviço.
 - **Tratar uma verificação de integridade como validação completa da aplicação.** Verifique autenticação, migrações e dados de teste no processo de teste.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Selecione um contêiner de serviço para um banco de dados ou outra dependência da tarefa.
 - Determine quando a tarefa usa um rótulo de serviço ou `localhost`.
 - Interprete as portas do contêiner e do host em um mapeamento de portas.
 - Adicione uma verificação de integridade que aguarde uma condição significativa de prontidão.
 - Separe a configuração de ambiente do serviço da configuração das etapas.
+:::
 
 ## Resumo
 

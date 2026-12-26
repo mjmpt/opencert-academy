@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A release engineer sees two deployment runs after a busy morning, but only one corresponds to the approved release branch. A developer also reports that a pull request check did not appear after a documentation-only commit. The team needs to determine which configuration and event produced each run before changing the workflow.
+:::
 
 ## What you need to know
 
@@ -102,20 +102,72 @@ Write down the findings before altering filters. If the cause was a deliberate s
 | Job and step logs | Where an executed job stopped or failed | Why no run was created |
 | Attempt number | Which execution produced the visible attempt logs | That rerunning is safe for production |
 
-## Common pitfalls
+:::predict Evidence: a run record shows event `push`, ref `refs/tags/v2.4.0`, and commit `4e6a...`; the workflow's `push` filter is `tags: ['v*']`, while `pull_request` targets `main`. Which declaration matches the run, and what must be checked before saying publication succeeded?
+Answer: The tag push matches the `push` filter. Inspect the run's job and step results and the workflow revision at that commit before claiming publication succeeded.
+:::
 
+```oca-lab
+{
+  "id": "ghactions-l-013-trigger-evidence",
+  "type": "branch",
+  "title": "Explain a run and investigate an absent check",
+  "prompt": "Use synthetic event and run evidence to distinguish a matching trigger from a missing workflow run.",
+  "trademark": "Illustrative GitHub Actions learning exercise using synthetic team evidence.",
+  "start": "tag-run",
+  "nodes": {
+    "tag-run": {
+      "prompt": "The run record says event `push`, ref `refs/tags/v2.4.0`, commit `4e6a...`. The workflow declares `push.tags: ['v*']` and `pull_request.branches: [main]`. How should the run be classified?",
+      "choices": [
+        {
+          "label": "Attribute the run to the `pull_request` branch filter because the release came from a change.",
+          "verdict": "avoid",
+          "outcome": "The explanation conflicts with the event recorded on the run.",
+          "explain": "Use the event label and ref in the run record rather than inferring a trigger from repository history."
+        },
+        {
+          "label": "Match the tag ref to the `push` tag filter, then inspect the run's jobs and steps for the outcome.",
+          "verdict": "best",
+          "outcome": "The trigger is explained by the configured tag pattern without assuming the deployment succeeded.",
+          "explain": "The event and ref identify the matched trigger; job and step results establish execution outcome.",
+          "next": "missing-check"
+        }
+      ]
+    },
+    "missing-check": {
+      "prompt": "A documentation pull request targeting `main` has no run record. The team has not yet checked changed paths or the commit message. What is the next diagnostic step?",
+      "choices": [
+        {
+          "label": "Rerun the latest deployment attempt and treat that as a test of the missing pull request trigger.",
+          "verdict": "avoid",
+          "outcome": "An existing deployment attempt does not establish why a different event produced no run.",
+          "explain": "Diagnose the absent trigger from workflow availability, event filters, and repository evidence."
+        },
+        {
+          "label": "Compare the workflow version on the default branch and its event filters with the pull request, then check paths and skip annotations.",
+          "verdict": "best",
+          "outcome": "The team checks documented causes of an absent run before changing configuration.",
+          "explain": "Filters and commit skip annotations can prevent a run; a runner log cannot explain a run that was never created."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Assuming a branch push triggers every workflow. Check event filters and distinguish a branch push from a tag push.
 - Treating a missing run as a runner outage. Check skip annotations, merge conflicts, filters, disabled state, and default-branch requirements first.
 - Reading only the workflow's current version. Compare the file at the run's commit because the workflow itself may have changed.
 - Calling a job-level `if` skip a trigger failure. A run can exist while one job is intentionally skipped.
 - Rerunning before saving the original failure evidence. Preserve the first attempt logs and identify any external state that could make a retry behave differently.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Infer which configured events can produce a particular run.
 - Match a run's event, ref, and commit to the workflow configuration.
 - Diagnose why a push or pull request did not create a run.
 - Distinguish a missing workflow run from a skipped job or failed step.
+:::
 
 ## Summary
 

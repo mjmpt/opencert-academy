@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: ja
 id: ghactions-l-006
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-6
+lang: ja
 title: カバレッジを制御するマトリックス戦略
 summary: ジョブのバリエーションを意図的に拡張し、include と exclude で組み合わせを調整し、失敗時の動作と並列実行を制御します。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations
+  title: Running variations of jobs in a workflow (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - A matrix strategy lets you use variables in a single job definition
+  - use jobs.<job_id>.strategy.matrix.include
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  title: Workflow syntax for GitHub Actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - jobs.<job_id>.strategy.fail-fast
+  - jobs.<job_id>.strategy.max-parallel
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 デスクトップ製品チームは、3 つのオペレーティングシステムと 2 つのコンパイラーリリースをサポートしています。現在のワークフローでは、ほとんど同じ 6 つのジョブが重複しています。ブロックをコピーして 7 つ目のジョブを追加しましたが、成果物の名前が Linux のままなので、リリースバンドルが誤った出力を気付かれないまま上書きします。チームは、サポートする組み合わせを表す単一のジョブ定義を作り、サポートされていない組み合わせを 1 つ除外し、特別な診断ビルドを追加し、リリースが集中する週のランナー使用を制限したいと考えています。また、1 つの失敗によって他のバリエーションを停止すべきかどうかも把握する必要があります。マトリックス戦略を使うと簡潔に表現できますが、組み合わせの構築方法と失敗制御の実際の意味をチームが理解していることが前提です。
+:::
 
 ## 知っておくべきこと
 
@@ -84,22 +109,73 @@ jobs:
 
 マトリックスのジョブ数が予想より多い場合は、まず基本の直積を計算し、次に include による追加と exclude による削除を考慮します。ジョブ数が予想より少ない場合は、広範な除外と、競合を上書きすると想定していた include オブジェクトを確認します。展開後のジョブ一覧を運用上の成果物として扱います。レビュー担当者が、各実行で対象となるプラットフォームとツールチェーンを予測できる必要があります。高コストの統合テストスイートでは、予定された全体実行を維持しながら、互換性マトリックスを小規模なプルリクエスト用マトリックスから分けることを検討します。
 
-## よくある落とし穴
+:::predict 証拠: 基本マトリックスでは Ubuntu と Windows を Clang、GCC、MSVC と組み合わせる。サポートされない組み合わせを 三つ除外し、macOS の診断行を追加している。`fail-fast` は false、`max-parallel` は 3 である。チームが期待すべき網羅範囲と並列数はどうなるか。
+回答: サポートされる基本の組み合わせが 三つ残り、競合する macOS の include によって診断用の組み合わせが 一つ追加される。四つすべてがスケジュールされ、同時実行は最大 三つであり、一つ失敗しても他はキャンセルされない。
+:::
 
+```oca-lab
+{
+  "id": "ghactions-l-006-matrix-review",
+  "type": "branch",
+  "title": "マトリックスの展開と失敗時の挙動を予測する",
+  "prompt": "合成したサポート対象プラットフォーム一覧と、明示されたリリース要件を使う。",
+  "start": "expand",
+  "nodes": {
+    "expand": {
+      "prompt": "基本軸は Ubuntu と Windows を Clang、GCC、MSVC と組み合わせる。除外設定で Ubuntu/MSVC、Windows/Clang、Windows/GCC を外す。include は `diagnostic: true` を付けた macOS/Clang を 一つ追加する。組み合わせはいくつ残るか。",
+      "choices": [
+        {
+          "label": "四つ。Ubuntu/Clang、Ubuntu/GCC、Windows/MSVC、および追加された macOS/Clang の診断用組み合わせ。",
+          "verdict": "best",
+          "outcome": "サポートされる基本ペアは残り、競合する OS の include が別の行を追加する。",
+          "explain": "OS 値を置き換えない限り、include を基本行に統合することはできない。",
+          "next": "failure"
+        },
+        {
+          "label": "三つ。`include` が元の OS のいずれかを置き換えるため。",
+          "verdict": "avoid",
+          "outcome": "追加された診断構成が数から漏れている。",
+          "explain": "値が競合する include は、軸の値を置き換えるのではなく、新しいマトリックス組み合わせを追加する場合がある。"
+        }
+      ]
+    },
+    "failure": {
+      "prompt": "ワークフローでは `fail-fast: false` と `max-parallel: 3` が設定されている。四つすべてがスケジュールされた状態で、必須コンパイラジョブの 一つが失敗した。オペレーターはどうなると予想すべきか。",
+      "choices": [
+        {
+          "label": "他の組み合わせは完了できる。同時実行するマトリックスジョブは最大 三つで、失敗した組み合わせは失敗のまま残る。",
+          "verdict": "best",
+          "outcome": "並列数の上限を超えずに、より広い診断情報を収集できる。",
+          "explain": "`max-parallel` は同時実行ジョブ数を制限し、`fail-fast: false` は残りのバリエーションのキャンセルを防ぐ。"
+        },
+        {
+          "label": "`max-parallel` がジョブ総数を制限するため、三つのジョブの後でマトリックスが止まる。",
+          "verdict": "avoid",
+          "outcome": "同時実行数の制限を、網羅範囲の制限と取り違えている。",
+          "explain": "スケジュールされた組み合わせはすべて残り、上限は一度に実行する数だけを制御する。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **マトリックスの軸が位置ごとに対応すると考える。** 複数の配列から、考えられるすべての組み合わせが作られます。
 - **`include` が競合する軸の値を置き換えると期待する。** 代わりに、新しい構成が追加されることがあります。
 - **一致を確認せずに広範な除外を使う。** 残る組み合わせを列挙してください。
 - **fail-fast とテストの成功を混同する。** fail-fast が制御するのは、他のマトリックスジョブのキャンセルです。
 - **`max-parallel` をジョブ数の上限として扱う。** すべての組み合わせがスケジュールされたまま、同時実行数が制限されます。
 - **バリエーション間で成果物名を再利用する。** 出力を一意にするために、十分な数のマトリックス次元を含めます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 複数のマトリックス軸で生成されるジョブ数を計算する。
 - `include` が元の組み合わせを変更する場合と、新しい組み合わせを追加する場合を予測する。
 - `exclude` エントリによって削除される構成を特定する。
 - 完全な診断情報が必要かどうかに基づいて fail-fast の動作を選択する。
 - `max-parallel` を使って、テストカバレッジを減らさずにランナー容量に合わせる。
+:::
 
 ## まとめ
 

@@ -43,9 +43,9 @@ status: draft
 exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## Scenario
-
+:::brief Scenario
 A device company tests each release on three operating systems and four runtime versions. Pull requests now wait long enough that developers rerun jobs, while the self-hosted runner pool is saturated during business hours. The team needs shorter feedback time without overwhelming runners, hiding failures, or dropping the evidence needed to diagnose a broken combination.
+:::
 
 ## What you need to know
 
@@ -116,22 +116,32 @@ For pull requests, a concurrency group based on the workflow and branch can canc
 | Concurrency cancellation | New validation makes older branch runs obsolete | Cancellation is unsafe for some deployments |
 | Targeted test selection | Change impact can be mapped accurately | Bad filters can omit necessary checks |
 
-## Common pitfalls
+### Worked diagnostic: optimize the measured critical path
 
+The device matrix has three operating systems and four runtime versions, so it creates twelve combinations before any include or exclude rules. Before raising parallelism, compare queued time, setup time, test duration, and artifact transfer. If the self-hosted pool is saturated and the queue is the bottleneck, adding concurrent combinations can make feedback slower. A cap of four matches the stated comfortable capacity, though it may extend total wall-clock time.
+
+Choose fail-fast based on the purpose of the run. For ordinary pull requests, stopping redundant matrix work after a decisive failure can conserve capacity. For release qualification, completing all combinations may be worth the cost because maintainers need the full compatibility picture. Keep required security checks on the critical path. Use concurrency cancellation only for superseded validation, not a deployment that may already have changed an external system.
+
+:::predict Evidence: a twelve-combination test matrix spends most of its delay queued on a self-hosted pool that runs four jobs comfortably; execution time is stable. Would increasing max-parallel to twelve address the bottleneck?
+No. The measured bottleneck is queue saturation, so raising the cap would increase demand rather than shorten the queue. Keep a cap aligned with measured capacity, then investigate setup, cache, artifact transfer, or test duration as separate contributors to the critical path.
+:::
+
+:::warning Common pitfalls
 - **Maximizing parallel jobs without checking capacity.** Queue time can grow when a fixed runner pool is oversubscribed.
 - **Assuming `needs` shares files.** It orders jobs. Upload and download an artifact to transfer outputs.
 - **Canceling every older workflow.** A deployment may already have side effects that need orderly completion.
 - **Disabling fail-fast for every run.** Complete matrices consume resources. Reserve that behavior for runs that need full diagnostic coverage.
 - **Caching outputs without a reliable key.** Include dependency and platform inputs, and keep a clean path after a cache miss.
 - **Filtering checks too aggressively.** Shared tooling changes may affect paths that appear unrelated. Preserve broad integration coverage.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Relate critical-path time, queued time, and runner capacity to workflow duration.
 - Use matrix parallelism for independent combinations and cap it with `max-parallel` when needed.
 - Explain how `fail-fast` changes remaining matrix work after a failure.
 - Select caches for recoverable reusable inputs and artifacts for produced data.
 - Apply concurrency cancellation only when earlier runs are genuinely obsolete.
+:::
 
 ## Summary
 

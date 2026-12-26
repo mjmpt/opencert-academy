@@ -1,14 +1,44 @@
 ---
-exam: github-actions
-lang: ko
 id: ghactions-l-008
+exam: github-actions
+objective_ids:
+- gha-author-8
+lang: ko
 title: 비밀을 노출하지 않고 표현식 평가하기
 summary: 워크플로 표현식 처리와 러너 실행을 분리하고 신뢰할 수 없는 입력이 스크립트에 들어가지 않게 합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/expressions
+  title: Expressions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - You need to use specific syntax to tell GitHub to evaluate an expression rather than treat it as a string
+  - You can evaluate expressions in workflows and actions
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/contexts
+  title: Contexts reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - use contexts with expressions to perform initial processing before the job is routed to a runner for execution
+  - When using the whole github context, be mindful that it includes sensitive information such as
+- url: https://docs.github.com/en/actions/reference/security/secure-use
+  title: Secure use reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - credentials being used within workflows have the least privileges required
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## 시크나리오
-
+:::brief 시크나리오
 소프트웨어 공급업체가 커뮤니티 기여자의 풀 리퀘스트를 받고 각 제안에 대해 테스트를 실행합니다. 워크플로는 테스트 보고서에 레이블을 붙이기 위해 풀 리퀘스트 제목을 셸 명령에 직접 삽입합니다. 조작된 제목은 명령을 변경할 수 있으며, 팀은 러너를 불필요하게 시작하지 않고 변경된 메타데이터를 기준으로 작업 조건을 설정하려고 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -77,22 +107,26 @@ jobs:
 
 신뢰할 수 없는 모든 값의 출처부터 사용 지점까지 추적하세요. 이벤트 페이로드 필드, 워크플로 디스패치 입력, 이전 작업의 출력을 확인하세요. 값이 단순히 비교되거나 표시되는지, 경로로 사용되는지, 코드로 해석되는지 살펴보세요. 값이 경로를 제어한다면 알려진 디렉터리로 제한하고 경로 탐색 형식을 거부하세요. 값이 명령에 들어간다면 환경 변수 경계를 사용해 셸에서 인용한 뒤 검증하세요. 배포 대상을 선택한다면 임의의 사용자 텍스트를 받는 대신 고정 허용 목록과 비교하세요.
 
-## 흔한 실수
+:::predict 증거: pull request 제목을 `${{ github.event.pull_request.title }}`를 사용해 `run:` 스크립트에 복사하고, job 수준 `if`는 `${{ github.event.pull_request.draft }}`를 확인합니다. runner가 할당되기 전에 평가되는 값은 무엇이며 제목이 셸 명령에 들어가기 전에 무엇을 바꿔야 합니까?
+답변: job 수준 `if`는 job이 runner로 전달되기 전에 Actions가 평가합니다. 제목을 environment 변수로 전달하고 셸 확장을 인용 처리하며 사용 전에 label 형식에 맞는지 검증합니다.
+:::
 
+:::warning 흔한 실수
 - **모든 `${{ }}` 필드가 러너에서 실행된다고 가정하기.** 값에 의존하기 전에 워크플로 키와 평가 단계를 확인하세요.
 - **제목이나 브랜치를 `run:`에 직접 넣기.** 환경 변수를 통해 데이터로 전달하고 셸에서 인용하세요.
 - **인용만으로 입력 검증이 된다고 여기기.** 사용 대상에 맞는 형식 및 길이 검사를 적용하세요.
 - **필드 하나를 확인하려고 컨텍스트 객체를 출력하기.** 토큰과 비밀을 제외하고 안전하고 구체적인 필드만 기록하세요.
 - **풀 리퀘스트 검사에 배포 자격 증명을 전달하기.** 신뢰할 수 없는 검증은 최소 권한으로 유지하고 권한이 필요한 배포와 분리하세요.
 - **비밀 마스킹으로 정보 공개가 무해해진다고 믿기.** 마스킹은 로그 보호 조치이지, 비밀을 전송하거나 저장해도 된다는 허가가 아닙니다.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - GitHub의 표현식 평가와 러너의 명령 실행을 구분합니다.
 - 작업이 전달되기 전에 사용할 수 있는 컨텍스트를 파악하고 키별 사용 가능성을 확인합니다.
 - 신뢰할 수 없는 이벤트 데이터를 셸 소스에 직접 보간하는 것이 인젝션 위험임을 알아봅니다.
 - 데이터를 안전하게 처리하기 위해 환경 변수, 인용, 입력 검증을 선택합니다.
 - 비밀과 토큰 권한의 범위를 필요한 최소 워크플로 단계로 제한합니다.
+:::
 
 ## 요약
 

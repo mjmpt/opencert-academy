@@ -1,15 +1,40 @@
 ---
-exam: github-actions
-lang: pt-br
 id: ghactions-l-038
+exam: github-actions
+objective_ids:
+- gha-secure-6
+lang: pt-br
 title: Fixe ações de terceiros em revisões imutáveis
-summary: Reduza o risco da cadeia de fornecimento resolvendo referências de ações para identidades de commits revisadas e
-  mantendo um processo de atualização.
+summary: Reduza o risco da cadeia de fornecimento resolvendo referências de ações para identidades de commits revisadas e mantendo um processo
+  de atualização.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/security/secure-use
+  title: Secure use reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Pin references to actions to a commit SHA in your workflow files
+  - verify it is from the action's repository and not a repository fork
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/find-and-customize-actions
+  title: Using pre-written building blocks in your workflow (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - You must use a commit's full SHA value, and not an abbreviated value
+  - SHAs are immutable and therefore more reliable than tags or branches
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma editora de software usa ações da comunidade para empacotar lançamentos e enviar artefatos assinados. Uma pessoa mantenedora percebe que um fluxo de trabalho aponta para uma tag de versão principal que pode mudar, enquanto outra ação é referenciada por meio de sua branch padrão. A pessoa responsável pela segurança precisa de uma política que faça com que o código revisado hoje seja o código executado amanhã, sem deixar as dependências congeladas indefinidamente.
+:::
 
 ## O que você precisa saber
 
@@ -62,21 +87,31 @@ Em seguida, a equipe adiciona uma verificação de solicitação de pull que rej
 
 Uma pessoa revisora deve conseguir responder a quatro perguntas com base no registro da alteração: qual repositório upstream forneceu o código, qual commit exato é executado, o que mudou em relação à revisão aprovada anteriormente e qual teste cobre o caminho do fluxo de trabalho. Isso cria uma decisão de dependência rastreável sem tratar um hash como uma revisão de segurança.
 
-## Erros comuns
+### Diagnóstico guiado: um pin estável ainda precisa de manutenção
 
+Um SHA completo de commit mantém o workflow apontado para uma revisão de action, mas não elimina a responsabilidade da equipe de revisar atualizações. No inventário do publicador, diferencie actions externas das locais e registre cada repositório upstream, commit exato e release associada. Se um alerta de segurança afetar a revisão fixada, compare a atualização candidata com a atual e confirme que o novo SHA pertence ao repositório upstream pretendido, não a um fork de nome parecido.
+
+Não resolva um pin desatualizado trocando-o por um branch móvel. Isso restaura a movimentação automática, mas também remove a seleção estável que a política pretendia garantir. Teste a atualização revisada em um workflow controlado e mantenha o rótulo da release como contexto legível por pessoas. O comentário não é controle; o SHA identifica o código selecionado.
+
+:::predict Evidência: a action fixada em um SHA completo revisado tem uma correção de segurança upstream, mas a equipe ainda não revisou a nova release. Deve substituir o SHA por @main para obter a correção imediatamente?
+Não. Uma referência de branch acompanha uma ponta móvel e remove a seleção estável sem revisar o código. Revise a alteração upstream, confirme que o novo SHA completo está no repositório esperado, teste-o em um contexto controlado e atualize o pin pelo processo de dependências da equipe.
+:::
+
+:::warning Erros comuns
 - **Usar uma tag principal como se fosse imutável.** Tags são rótulos convenientes, mas a pessoa responsável pela ação pode alterá-las. Fixe um SHA completo quando a política exigir uma seleção estável do código.
 - **Copiar um hash abreviado.** As orientações do GitHub exigem o valor completo do SHA. Confirme a identidade completa do commit no repositório upstream.
 - **Fixar por engano um fork.** Verifique a organização proprietária do repositório e a origem antes de aprovar o commit.
 - **Presumir que uma referência fixada garante segurança.** Revise a revisão selecionada, as permissões, as entradas e o tratamento de segredos.
 - **Nunca atualizar uma ação fixada.** Uma referência fixada não recebe automaticamente as correções upstream. Revise os lançamentos e avisos segundo um cronograma definido.
 - **Impor referências fixadas antes de inventariar os fluxos de trabalho.** Identifique primeiro todas as dependências e exceções aprovadas e, em seguida, teste o impacto da política antes de impô-la.
+:::
 
-## Foco na prova
-
+:::exam-lens Foco na prova
 - Explique por que uma branch ou tag pode apontar para códigos diferentes posteriormente.
 - Selecione um SHA completo de commit quando for necessária uma seleção estável do código da ação.
 - Identifique a verificação do repositório upstream como parte da revisão da referência fixada.
 - Reconheça o compromisso de manutenção: revisões estáveis exigem atualizações de segurança deliberadas.
+:::
 
 ## Resumo
 

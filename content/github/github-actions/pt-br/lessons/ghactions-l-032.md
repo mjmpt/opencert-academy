@@ -1,15 +1,39 @@
 ---
-exam: github-actions
-lang: pt-br
 id: ghactions-l-032
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-enterprise-7
+lang: pt-br
 title: Consumir e administrar com segurança a configuração de workflows
-summary: Referencie secrets e variáveis nos contextos de workflow, restrinja seu uso e gerencie-os com endpoints da API REST
-  autenticados.
+summary: Referencie secrets e variáveis nos contextos de workflow, restrinja seu uso e gerencie-os com endpoints da API REST autenticados.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets
+  title: Using secrets in GitHub Actions
+  checked: '2026-12-13'
+  expect:
+  - use the secrets context to access secrets you've created in your repository
+  - secrets are not passed to the runner when a workflow is triggered from a fork
+- url: https://docs.github.com/en/rest/actions/secrets
+  title: REST API endpoints for GitHub Actions Secrets
+  checked: '2026-12-13'
+  expect:
+  - Lists all secrets available in an organization without revealing their encrypted values
+  - Encrypt your secret using LibSodium
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um workflow de release implanta um pacote assinado em um ambiente de repositório. A equipe migrou de um token de repositório para um secret de ambiente de produção e agora quer automatizar o inventário de secrets em uma organização. Uma alteração recente no workflow também imprimiu um token não definido como uma string vazia, então os responsáveis pela manutenção precisam entender o acesso aos contextos, a disponibilidade e as limitações da API antes de alterar o pipeline.
+:::
 
 ## O que você precisa saber
 
@@ -71,22 +95,81 @@ Para o inventário, um administrador pode usar uma solicitação autenticada par
 
 Após alterar o escopo, revise um workflow de teste em um repositório autorizado e em um repositório que não deveria ter acesso. Confirme que a etapa de implantação recebe um valor apenas no ambiente pretendido. Mantenha as credenciais fora dos logs do workflow e remova o acesso quando um repositório for arquivado ou deixar de implantar.
 
-## Erros comuns
+### Mantenha um inventário sem expor valores
 
+Tarefas administrativas devem distinguir metadados de material secreto. Uma operação de listagem pode ajudar uma pessoa proprietária a confirmar nomes, visibilidade e horários de atualização sem recuperar valores de credenciais. Um workflow de rotação precisa de uma identidade administrativa confiável, um método de criptografia revisado e um escopo restrito de repositórios. Mantenha essa identidade fora dos repositórios que ela administra para que o comprometimento de um workflow não exponha facilmente tanto a automação quanto sua autoridade. Registre as alterações em um inventário com acesso controlado, incluindo a pessoa responsável pelo negócio e a próxima data de revisão.
+
+Quando um valor parecer ausente em um job, verifique primeiro se o job declara o ambiente esperado e se as regras de proteção foram concluídas. Depois confirme se o segredo ou a variável existe no escopo pretendido e se o chamador pode usá-lo. Um valor vazio pode indicar escopo ou tempo, não necessariamente uma credencial inválida. Para um segredo, teste a validade por uma operação controlada que não o imprima. Para uma variável, inspecione com cuidado a configuração resolvida e não sensível, pois ela pode aparecer nos logs.
+
+Uma implantação segura testa o acesso positivo e negativo. Em um repositório aprovado, confirme que o job pretendido recebe a configuração esperada após o gate do ambiente. Em um repositório que não deve ter acesso, confirme que o valor está indisponível. Para um ambiente de produção, exercite os comportamentos de aprovação e rejeição com uma alteração de baixo risco. Remova entradas obsoletas após a migração dos consumidores e coordene a rotação de credenciais com a pessoa responsável pelo serviço para revogar o valor antigo depois de validar o novo.
+
+:::predict Evidência: o job `production` declara `environment: production`, mas seu log informa que a credencial está indisponível antes da aprovação das pessoas revisoras; o segredo do ambiente existe e o job de build não tem ambiente. O que o operador deve verificar em seguida?
+Resposta: verifique o estado de proteção do ambiente e se o job já passou pelo gate. Não copie a credencial para um segredo do repositório; o escopo de ambiente pretendido só deve ficar disponível quando suas regras permitirem que o job prossiga.
+:::
+
+```oca-lab
+{
+  "id": "ghactions-l-032-config-scope",
+  "type": "branch",
+  "title": "Rastreie o escopo da configuração com segurança",
+  "prompt": "Use o registro sintético de implantação para separar um problema de limite de acesso de um problema de validade da credencial.",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "O ambiente `production` exige uma pessoa revisora. O job de release declara esse ambiente e está aguardando; o segredo do ambiente está presente. O que deve acontecer em seguida?",
+      "choices": [
+        {
+          "label": "Mantenha o segredo no ambiente e aguarde a aprovação configurada antes que o job de release o use.",
+          "verdict": "best",
+          "outcome": "A credencial permanece vinculada ao limite de implantação pretendido.",
+          "explain": "O estado de espera é compatível com o gate de ambiente configurado.",
+          "next": "inventory"
+        },
+        {
+          "label": "Copiar o segredo de produção para o escopo da organização para que todos os builds possam lê-lo imediatamente.",
+          "verdict": "avoid",
+          "outcome": "Repositórios e jobs sem relação podem ganhar acesso desnecessário à credencial.",
+          "explain": "Ampliar o escopo não resolve um gate de aprovação e expande a exposição."
+        }
+      ]
+    },
+    "inventory": {
+      "prompt": "A release foi aprovada, mas uma solicitação posterior informa um valor vazio. O inventário de segredos lista apenas o nome e o repositório está selecionado para acesso da organização. Qual verificação é mais útil?",
+      "choices": [
+        {
+          "label": "Imprimir todas as variáveis de ambiente do processo e copiar o valor do segredo para o ticket para comparação.",
+          "verdict": "avoid",
+          "outcome": "O diagnóstico cria uma nova exposição da credencial.",
+          "explain": "Use uma verificação de validade controlada e registre metadados, nunca o segredo em si."
+        },
+        {
+          "label": "Confirme que o job declara o ambiente pretendido e passou pelas regras de proteção; depois teste a credencial sem imprimi-la.",
+          "verdict": "best",
+          "outcome": "O operador verifica as condições de disponibilidade antes da validade da credencial.",
+          "explain": "As evidências de metadados e escopo não justificam expor o valor do segredo."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Erros comuns
 - **Exibir um secret para confirmar que ele existe.** Verifique apenas se está vazio e nunca imprima o valor nem variantes transformadas.
 - **Presumir que uma atualização bem-sucedida da API comprova o acesso em tempo de execução.** Verifique com um workflow mínimo no repositório e escopo pretendidos.
 - **Esperar que operações de listagem da REST retornem valores de secrets.** As respostas da API expõem metadados, não texto simples recuperável.
 - **Usar um secret de organização com visibilidade ampla por conveniência.** Use o acesso a repositórios selecionados quando apenas repositórios específicos precisarem dele.
 - **Passar uma credencial a todas as etapas de um job.** Restrinja o escopo à etapa que precisa dela e reduza o código que pode lê-la.
 - **Tratar uma expressão não definida como uma credencial utilizável.** Um secret indisponível pode ser avaliado como uma string vazia. Valide a presença obrigatória e interrompa a execução com segurança.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Use os contextos `secrets` e `vars` para seus respectivos tipos de valor.
 - Reconheça que secrets indisponíveis podem ser avaliados como strings vazias e têm uso restrito em workflows acionados por bifurcações.
 - Descreva o processo de atualização criptografada da API REST de secrets e o comportamento de listagem que retorna apenas metadados.
 - Escolha deliberadamente a visibilidade da organização e o acesso a repositórios selecionados.
 - Verifique o uso em tempo de execução sem imprimir credenciais.
+:::
 
 ## Resumo
 

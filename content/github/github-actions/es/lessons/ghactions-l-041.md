@@ -1,15 +1,45 @@
 ---
-exam: github-actions
-lang: es
 id: ghactions-l-041
+exam: github-actions
+objective_ids:
+- gha-secure-9
+lang: es
 title: Reutilice dependencias de forma segura y conserve evidencia útil del flujo de trabajo
-summary: Elija cachés para entradas reutilizables, artefactos para resultados de ejecuciones y ajustes de retención que se
-  adapten a las necesidades operativas.
+summary: Elija cachés para entradas reutilizables, artefactos para resultados de ejecuciones y ajustes de retención que se adapten a las necesidades
+  operativas.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/dependency-caching
+  title: Dependency caching (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Caching these files can speed up your workflow runs
+  - Use artifacts when you want to save files produced by a job
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts
+  title: Workflow artifacts (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - An artifact is a file or collection of files produced during a workflow run
+  - share that data with another job in the same workflow
+- url: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository
+  title: Managing GitHub Actions settings for a repository (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Configuring the retention period for checks, workflow runs, commit statuses, artifacts, and logs in your repository
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de software ejecuta un flujo de trabajo de pruebas en cada solicitud de incorporación de cambios. Cada ejecutor alojado limpio descarga las mismas dependencias de paquetes, mientras que el trabajo de publicación carga una compilación firmada y un informe de pruebas para los auditores. El equipo quiere ejecuciones más rápidas sin que la caché sea una entrada obligatoria, y necesita una regla de retención clara para la evidencia de publicación.
+:::
 
 ## Lo que necesita saber
 
@@ -80,22 +110,79 @@ Use la página de la ejecución para confirmar si el paso de caché informa de u
 | Conservar temporalmente una descarga del compilador | Caché de dependencias | Es reutilizable y se puede recuperar |
 | Almacenar credenciales para la implementación | Ninguno | Los secretos deben guardarse en secretos protegidos o gestionarse mediante un flujo de identidad |
 
-## Errores habituales
+### Diagnóstico práctico: comprobar que la cache se pueda recuperar y la identidad del artifact
 
+El directorio de descargas de paquetes del job de pruebas es una entrada reutilizable, así que corresponde a una dependency cache cuya clave use el lockfile y la plataforma pertinente. El paquete release y el informe de pruebas son resultados de una ejecución; consérvalos como artifacts cuando jobs posteriores o auditores necesiten esos archivos exactos. No guardes credenciales en ninguno de los dos lugares. Un acierto de cache no demuestra que algo sea correcto: el gestor de paquetes debe validar las dependencias y el build debe pasar con la cache vacía.
+
+Revisa la ruta del artifact y la identidad de la ejecución antes de usarlo después. Un nombre como release-evidence no basta si varios commits produjeron artifacts con nombres parecidos. Cuando corresponda, incluye un identificador de ejecución o commit, inspecciona la lista descargada y confirma que el periodo de retención cubra la necesidad de auditoría. Los cambios de ajustes del repository no amplían retroactivamente la retención de artifacts existentes; conserva los registros obligatorios con el proceso de archivado aprobado.
+
+:::predict Evidencia: npm ci usa package-lock.json y puede funcionar con normalidad sin cache; el job release debe pasar el tarball exacto y el informe JUnit a un step de auditoría. ¿Qué salidas deben usar cache y cuáles deben conservarse como artifacts?
+Usa una dependency cache para las descargas reutilizables del gestor de paquetes, con clave basada en el lockfile y la plataforma pertinente. Conserva el tarball producido y el informe JUnit como artifacts vinculados a la ejecución. La instalación debe funcionar aunque no haya acierto de cache, y se deben registrar el nombre del artifact, el commit source y la retención.
+:::
+
+```oca-lab
+{
+  "id": "gha-041-cache-artifact-boundary",
+  "type": "branch",
+  "title": "Separar la reutilización de dependencias de la evidencia de release",
+  "prompt": "Ejecución sintética: npm ci lee package-lock.json y tiene éxito sin datos de cache. El job release crea un tarball y un informe JUnit que debe inspeccionar un job de auditoría. Elige dónde almacenar la entrada reutilizable y después cómo retener las salidas.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "¿Qué debe almacenar el equipo en cache?",
+      "choices": [
+        {
+          "label": "Descargas del gestor de paquetes con clave basada en el lockfile y la plataforma pertinente.",
+          "verdict": "best",
+          "outcome": "Esto agiliza la configuración repetida y permite a npm ci resolver dependencias cuando no hay acierto de cache.",
+          "explain": "Una cache es una optimización, no una entrada obligatoria.",
+          "next": "second"
+        },
+        {
+          "label": "El tarball exacto de release para que las ejecuciones posteriores puedan omitir el build.",
+          "verdict": "avoid",
+          "outcome": "La cache es una entrada reutilizable reemplazable, no un archivo para la salida exacta de release.",
+          "explain": "Asegura que los fallos de cache se puedan recuperar y reconstruye desde el lockfile."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "¿Cómo deben conservarse el tarball y el informe para el job de auditoría?",
+      "choices": [
+        {
+          "label": "Ponlos en la dependency cache y da por hecho que estarán disponibles hasta la auditoría.",
+          "verdict": "avoid",
+          "outcome": "Las entradas de cache se pueden reemplazar, desalojar o invalidar, y no proporcionan el registro de release necesario.",
+          "explain": "Usa artifacts para las salidas que deban conservarse."
+        },
+        {
+          "label": "Cárgalos como artifacts de la ejecución con nombres rastreables y un periodo de retención adecuado para la auditoría.",
+          "verdict": "best",
+          "outcome": "Los artifacts conservan salidas producidas por esta ejecución para uso posterior y revisión.",
+          "explain": "Registra la ejecución y el commit asociados a los archivos."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores habituales
 - **Tratar una coincidencia de caché como prueba de que todo es correcto.** Aun así, hay que probar el código fuente actual y el archivo de bloqueo. El contenido de la caché puede estar obsoleto o no ser confiable.
 - **Guardar evidencia de compilación en una caché.** La caché puede desalojarse o reemplazarse. Cargue los resultados necesarios como artefactos.
 - **Usar una clave para conjuntos de dependencias cambiantes.** Incluya el hash de un archivo de bloqueo pertinente para que las actualizaciones generen automáticamente una nueva clave exacta.
 - **Almacenar secretos junto a los archivos de paquetes en la caché.** Quienes lean la caché pueden recuperar los datos almacenados. Mantenga las credenciales fuera de ella y cambie cualquier secreto que se haya incluido por accidente.
 - **Aumentar la retención sin comprobar los límites de la política.** La configuración de la organización y la empresa puede limitar el período elegido para un repositorio.
 - **Suponer que los cambios en la política afectan a las ejecuciones anteriores.** La configuración de retención se aplica a los elementos recién creados; inspeccione por separado la evidencia existente.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Elija una caché para las dependencias reutilizables y un artefacto para los archivos producidos por una ejecución.
 - Explique por qué el flujo de trabajo debe seguir siendo correcto cuando se produce una ausencia de caché.
 - Seleccione una clave de caché que cambie con las entradas de dependencias.
 - Aplique la retención según las necesidades de evidencia, el acceso y los límites configurados.
 - Separe el acceso habitual a artefactos de los cambios administrativos de retención.
+:::
 
 ## Resumen
 

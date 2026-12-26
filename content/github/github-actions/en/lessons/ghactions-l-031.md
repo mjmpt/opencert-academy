@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company runs workflows in 24 repositories. Every build needs the same package registry URL, but only two deployment repositories should receive the production credential. Staging and production also use different endpoints. The platform team needs a scope design that reduces duplication without granting every repository access to deployment credentials.
+:::
 
 ## What you need to know
 
@@ -101,22 +101,26 @@ The example passes values through step environment variables rather than embeddi
 
 Before rollout, inventory every repository and environment that consumes each name. Confirm that organization visibility is selected appropriately, repository overrides are intentional, and the production job declares `environment: production`. Run a staging deployment and inspect the workflow log for accidental credential output. Rotate any credential that has already appeared in logs or source history.
 
-## Common pitfalls
+:::predict Evidence: `PACKAGE_REGISTRY_URL` is an organization variable limited to package repositories, but a migration repository has a repository-level value of the same name; its job log shows the migration endpoint. Which value should the operator expect, and what should be documented?
+Answer: the repository-level value takes precedence in that repository. Document the intended override, owner, and scope, and check the effective context before changing the organization default.
+:::
 
+:::warning Common pitfalls
 - **Putting a credential in a variable.** Variables are normally visible in output. Store sensitive values as secrets and restrict the steps that receive them.
 - **Sharing an organization secret with every repository by default.** Choose selected repository access when only a subset needs the credential.
 - **Assuming an environment secret is available to every job.** The job must target the environment, and its protection rules can govern access.
 - **Creating the same variable at several scopes without documenting precedence.** The narrower value can override the shared default. Remove unintended overrides.
 - **Treating a masked secret as harmless to expose.** Masking does not stop a workflow from transmitting a value or encoding it in a different form.
 - **Using a secret to solve an authorization problem.** A secret supplies a value. Workflow and token permissions still define what actions are authorized.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose organization scope for controlled reuse across repositories.
 - Distinguish non-sensitive configuration variables from sensitive secrets.
 - Select repository scope when a value belongs to one repository.
 - Select environment scope for deployment-specific values and connect the job to the environment.
 - Evaluate organization repository access policies and variable precedence.
+:::
 
 ## Summary
 

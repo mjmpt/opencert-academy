@@ -1,15 +1,39 @@
 ---
-exam: github-actions
-lang: es
 id: ghactions-l-033
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-secure-1
+lang: es
 title: Controle las implementaciones en producción con entornos
-summary: Use reglas de entorno para exigir una revisión independiente y limitar qué trabajos del flujo de trabajo pueden llegar
-  a producción.
+summary: Use reglas de entorno para exigir una revisión independiente y limitar qué trabajos del flujo de trabajo pueden llegar a producción.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments
+  title: Deployments and environments (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - require specific conditions to pass
+  - users who initiate a deployment cannot approve
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/deployment-environments
+  title: Deployment environments (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - require approval for a job to proceed
+  - limit access to secrets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de software implementa su portal de clientes mediante GitHub Actions. Un ingeniero de versiones fusionó un cambio y el flujo de trabajo está listo para publicarlo, pero el responsable del servicio debe inspeccionar las notas de la versión y confirmar primero la ventana de mantenimiento. El equipo también quiere que las credenciales de producción no estén disponibles para los trabajos de compilación y prueba.
+:::
 
 ## Lo que necesita saber
 
@@ -88,22 +112,26 @@ Un diseño operativo útil asigna responsabilidades separadas. Los trabajos de c
 | Temporizador de espera | Retiene el trabajo durante un intervalo configurado | Ventanas de cambio o demoras de observación | No valida por sí solo que todo esté listo |
 | Secreto de entorno | Pone las credenciales a disposición de los trabajos que hacen referencia al entorno después de superar las reglas | Limitar las credenciales de implementación a las tareas de implementación | Un trabajo autorizado aún puede usar indebidamente esas credenciales |
 
-## Errores habituales
+:::predict Evidencia: el job build pasó, pero deploy espera en `production`; los ajustes indican una persona revisora obligatoria y la etiqueta está permitida. ¿Qué evidencia debe inspeccionar quien revisa antes de aprobar?
+Respuesta: inspecciona el commit, los checks, la identidad del artifact y el registro de cambio de la ejecución; después aprueba o rechaza según el proceso configurado. Una etiqueta coincidente no demuestra que el artifact sea el release previsto.
+:::
 
+:::warning Errores habituales
 - **Colocar el entorno en todos los trabajos.** Esto genera implementaciones pendientes innecesarias y puede ampliar el acceso a secretos. Colóquelo en el trabajo que realmente implementa.
 - **Suponer que YAML crea una política de aprobación.** Solo hace referencia a un entorno. Configure los revisores y las políticas en los ajustes del entorno y confirme que el plan del repositorio los admita.
 - **Permitir que quien inicia la ejecución apruebe por costumbre.** Habilite la opción de impedir la autoaprobación cuando se requiera una aprobación independiente y pruebe la configuración con una ejecución representativa.
 - **Tratar una política de ramas como una revisión de código.** Restringe las referencias, pero no evalúa la confirmación. Mantenga las comprobaciones de estado y los requisitos de revisión en los controles de ramas del repositorio.
 - **Volver a compilar después de la aprobación.** Apruebe e implemente el mismo artefacto que superó las comprobaciones. Conserve la identidad del artefacto y la ejecución del flujo de trabajo en el registro de versiones.
 - **Dar secretos de producción a los trabajos de compilación.** Mantenga las credenciales de implementación en el entorno y haga que el trabajo que usa las credenciales sea pequeño y explícito.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Identifique qué trabajo está sujeto a controles por hacer referencia a un entorno.
 - Explique cuándo quedan disponibles para ese trabajo los secretos del entorno.
 - Distinga entre revisores humanos, restricciones de ramas y temporizadores de espera.
 - Reconozca por qué impedir la autoaprobación favorece una aprobación independiente.
 - Compruebe el plan y la visibilidad del repositorio antes de depender de una función de protección.
+:::
 
 ## Resumen
 

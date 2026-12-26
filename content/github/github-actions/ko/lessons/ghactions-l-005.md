@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: ko
 id: ghactions-l-005
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-5
+lang: ko
 title: 테스트 종속 항목으로서의 서비스 컨테이너
 summary: 각 워크플로 작업에 신뢰할 수 있고 폐기 가능한 종속 항목을 제공하도록 서비스 컨테이너, 포트, 준비 상태 검사 및 옵션을 구성합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/using-containerized-services/about-service-containers
+  title: About service containers (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - connect databases, web services, memory caches, and other tools to your workflow
+  - Steps in a job can communicate with all service containers that are part of the same job
+- url: https://docs.github.com/en/actions/using-containerized-services/creating-postgresql-service-containers
+  title: Creating PostgreSQL service containers (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - port 5432
+  - health-cmd
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 결제 팀이 통합 테스트를 개발자 노트북에서 GitHub Actions로 옮겼습니다. 테스트는 데이터베이스, 사용자 이름, 암호가 지정된 PostgreSQL을 필요로 합니다. 일부 실행에서는 PostgreSQL이 연결을 수락하기 전에 테스트 프로세스가 시작되어 첫 연결이 실패하고, 테스트 모음은 애플리케이션 결함으로 오해할 만한 결과를 보고합니다. 현재 워크플로는 러너에 PostgreSQL을 직접 설치하기 때문에 작업 간에 오래된 데이터와 버전 차이가 남습니다. 팀은 각 작업마다 새 데이터베이스를 만들고 네트워크 및 시작 동작을 명확하게 표현할 방법을 원합니다. 이 단원에서는 작업 경계를 설정하고 애플리케이션 테스트를 약화하지 않으면서 실패를 진단하는 방법을 살펴봅니다.
+:::
 
 ## 알아야 할 내용
 
@@ -84,22 +109,26 @@ jobs:
 
 실패를 검토할 때는 실패한 단계, 연결 호스트와 포트, 상태, 그리고 실행 중 스키마가 초기화되었는지를 기록합니다. 준비 상태 프로브 대신 긴 고정 대기 시간을 사용하지 마세요. 테스트 데이터는 결정적으로 유지하고 각 작업에서 생성합니다. 테스트가 병렬로 실행된다면 데이터베이스 픽스처를 안전하게 사용하거나 테스트마다 별도의 스키마를 제공하세요.
 
-## 일반적인 실수
+:::predict 증거: 통합 job이 `ubuntu-latest`에서 직접 실행되고 PostgreSQL은 container 포트 5432에서 수신 대기합니다. 첫 테스트가 `localhost`에 연결하려 할 때 health check는 아직 통과하지 않았습니다. 애플리케이션 재시도 로직을 바꾸기 전에 무엇을 확인해야 합니까?
+답변: service의 health 상태와 host 포트 매핑을 확인한 다음 job이 준비될 때까지 기다리게 합니다. runner에서 실행되는 job은 `localhost`와 매핑된 host 포트를 사용하고, container job은 service label과 container 포트를 사용합니다.
+:::
 
+:::warning 일반적인 실수
 - **컨테이너 작업에서 `localhost` 사용.** 공유 네트워크에서 서비스 레이블과 내부 포트를 사용합니다.
 - **컨테이너가 시작되면 준비가 끝났다고 가정.** 의미 있는 상태 프로브를 추가하고 애플리케이션 연결 검사를 유지합니다.
 - **포트 쌍의 잘못된 쪽을 매핑.** 서비스의 컨테이너 포트와 러너의 호스트 포트를 구분합니다.
 - **테스트에 프로덕션 자격 증명 사용.** 폐기 가능한 ID를 만들고 비밀을 로그와 소스에 노출하지 않습니다.
 - **이전 작업의 상태에 의존.** 서비스를 선언하는 각 작업에서 데이터와 스키마를 초기화합니다.
 - **상태 검사를 완전한 애플리케이션 검증으로 취급.** 테스트 프로세스에서 인증, 마이그레이션 및 픽스처를 확인합니다.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 데이터베이스 또는 다른 작업 종속 항목에 서비스 컨테이너를 선택합니다.
 - 작업이 서비스 레이블과 `localhost` 중 무엇을 사용하는지 판단합니다.
 - 포트 매핑에서 컨테이너 포트와 호스트 포트를 해석합니다.
 - 의미 있는 준비 상태를 기다리는 상태 검사를 추가합니다.
 - 서비스 환경 구성과 단계 구성을 구분합니다.
+:::
 
 ## 요약
 

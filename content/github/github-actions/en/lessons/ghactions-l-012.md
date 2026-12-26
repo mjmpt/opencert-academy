@@ -36,9 +36,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retailer's application team deploys to production after a successful release build. Operations wants a concise test report visible on the run page, a repository badge that reflects the main workflow, and a required human approval before production credentials become available. Today, the run contains long logs, the README badge tracks the wrong branch, and the deploy job uses a repository secret with no environment gate.
+:::
 
 ## What you need to know
 
@@ -136,21 +136,25 @@ The approval boundary is useful only if the protected job is the job that perfor
 
 After an environment rule is satisfied, the job can continue and access the environment's secrets. This lets a reviewer inspect the proposed run before the sensitive action. It does not replace code review, required status checks, or sound credential scope. Those controls address different decisions: whether source is acceptable, whether automated validation succeeded, and whether an authorized person permits deployment to the target.
 
-## Common pitfalls
+:::predict Evidence: an environment called `production` is listed in a workflow job, the run summary shows that job waiting for approval, and a badge reports the workflow status. Which evidence establishes the approval gate, and what does the badge alone establish?
+Answer: The job configuration and its run state establish that the environment approval gate is involved. The badge reports workflow status but does not by itself explain approval policy or prove a deployment completed.
+:::
 
+:::warning Common pitfalls
 - **Writing to a normal file instead of the summary path.** A Markdown file in the workspace is not automatically rendered on the run page. Append to `GITHUB_STEP_SUMMARY`.
 - **Treating summaries as workflow-wide shared storage.** Each job has its own summary. Consolidate through a reporting job when a combined view is needed.
 - **Assuming a green badge proves deployment.** A badge reflects the selected workflow's status. Check which jobs and branch it represents.
 - **Leaving the badge on the default branch unintentionally.** A README can display the wrong branch's health. Set and verify the branch filter.
 - **Relying on a job name for approval.** Protection applies when the job references a configured environment with rules.
 - **Storing production credentials at repository scope.** Environment-scoped secrets are subject to environment protection before access by the referencing job.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the runner file used to append a job summary and distinguish it from logs and artifacts.
 - Explain which branch and event a status badge represents.
 - Recognize that environment protection rules gate a job that references that environment.
 - Place production deployment secrets and approvals at the correct environment boundary.
+:::
 
 ## Summary
 

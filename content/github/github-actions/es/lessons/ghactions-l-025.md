@@ -1,15 +1,39 @@
 ---
-exam: github-actions
-lang: es
 id: ghactions-l-025
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-actions-6
+lang: es
 title: Publicar una acción con un contrato de versión estable
-summary: Elija etiquetas de versión que comuniquen la compatibilidad y mantenga referencias que los usuarios puedan adoptar
-  de forma segura.
+summary: Elija etiquetas de versión que comuniquen la compatibilidad y mantenga referencias que los usuarios puedan adoptar de forma segura.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/how-tos/create-and-publish-actions/using-immutable-releases-and-tags-to-manage-your-actions-releases
+  title: Using immutable releases and tags to manage your action's releases
+  checked: '2026-12-13'
+  expect:
+  - If your release contains breaking changes for existing workflows
+  - If your release contains new backwards-compatible functionality
+- url: https://docs.github.com/en/actions/how-tos/create-and-publish-actions/release-and-maintain-actions
+  title: Releasing and maintaining actions
+  checked: '2026-12-13'
+  expect:
+  - We recommend creating releases using semantically versioned tags
+  - Tagged releases can be published directly to GitHub Marketplace and consumed by workflows across GitHub
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 El equipo de una plataforma de nóminas mantiene una acción que carga archivos de compilación firmados. Varios repositorios la invocan mediante `uses: acme/build-upload@v2`. Un cambio propuesto cambia el nombre de una entrada y modifica la estructura de los artefactos, mientras que otro cambio solo corrige una condición de reintento. La persona responsable de la publicación necesita referencias que permitan a los consumidores elegir deliberadamente cómo actualizarse y que hagan visibles los cambios incompatibles.
+:::
 
 ## Lo que necesita saber
 
@@ -80,21 +104,72 @@ La lista de comprobación de publicación abarca la revisión del contrato, las 
 
 Para una corrección de seguridad, documente el rango de publicaciones afectadas y la publicación corregida. Los consumidores que fijaron un SHA necesitan una actualización explícita. Los consumidores que usan un alias móvil quizá reciban la corrección en una ejecución posterior, pero aun así deberían revisar las notas de publicación y confirmar que el nuevo comportamiento sea adecuado. Una etiqueta modificable no sustituye la comunicación de incidentes.
 
-## Errores comunes
+:::predict Evidencia: los consumidores referencian `@v2` y una release propuesta cambia una entrada obligatoria de forma incompatible con los llamadores existentes. ¿Qué acción de release preserva el contrato de versión?
+Respuesta: mantén la referencia `v2` en una release compatible, publica el contrato incompatible bajo una nueva referencia major tras revisarlo y comunica el cambio; los consumidores que necesiten una revisión exacta pueden fijar un SHA completo de commit revisado.
+:::
 
+```oca-lab
+{
+  "id": "ghactions-l-025-release-contract",
+  "type": "branch",
+  "title": "Mantener una release incompatible de action tras un contrato nuevo",
+  "prompt": "Usa la evidencia sintética del consumidor y la etiqueta de release para preservar la compatibilidad.",
+  "start": "breaking",
+  "nodes": {
+    "breaking": {
+      "prompt": "Varios repositorios usan `@v2`. La release propuesta cambia una entrada obligatoria y rompe esos llamadores. ¿Cómo debe gestionar el cambio quien publica?",
+      "choices": [
+        {
+          "label": "Mantén el alias `v2` en una release compatible y publica el contrato incompatible bajo una nueva referencia major después de revisarlo.",
+          "verdict": "best",
+          "outcome": "Los llamadores existentes conservan el contrato esperado y los nuevos adoptantes pueden elegir la interfaz cambiada.",
+          "explain": "Una etiqueta forma parte de la interfaz del consumidor; un cambio incompatible de entrada necesita un límite de versión deliberado.",
+          "next": "pin"
+        },
+        {
+          "label": "Mueve `v2` a la implementación incompatible sin actualizar los llamadores ni las notas de release.",
+          "verdict": "avoid",
+          "outcome": "Los workflows existentes pueden fallar sin cambiar el llamador ni ofrecer una ruta clara de migración.",
+          "explain": "Un alias móvil no debe cambiar el contrato silenciosamente."
+        }
+      ]
+    },
+    "pin": {
+      "prompt": "Un consumidor regulado exige que la revisión exacta de la action permanezca estable hasta una actualización aprobada. ¿Qué referencia debe usar el workflow?",
+      "choices": [
+        {
+          "label": "Usa `@main` porque siempre proporciona la implementación más reciente.",
+          "verdict": "avoid",
+          "outcome": "El source de la action puede cambiar sin editar el workflow llamador.",
+          "explain": "Una referencia de rama no identifica una revisión fija."
+        },
+        {
+          "label": "Usa un SHA completo de commit revisado del repository de action previsto y actualízalo mediante el proceso habitual de revisión de dependencias.",
+          "verdict": "best",
+          "outcome": "El workflow solicita una revisión exacta del source y los cambios futuros siguen siendo deliberados.",
+          "explain": "Verifica el origen del SHA y mantén las actualizaciones revisadas."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Llamar parche a un cambio incompatible.** Los flujos de trabajo existentes pueden fallar cuando cambia el contrato de entradas o salidas. Clasifique el cambio desde el punto de vista de quienes invocan la acción y proporcione una ruta de migración.
 - **Suponer que una etiqueta con aspecto de versión no puede cambiar.** Una etiqueta semántica por sí sola no garantiza la inmutabilidad. Compruebe la configuración de publicación y los controles de etiquetas del repositorio.
 - **Actualizar un alias antes de validar la publicación.** Quienes invocan la acción pueden ejecutar código que no se ha revisado. Supedite el cambio de la etiqueta a una validación satisfactoria y a la aprobación de la publicación.
 - **Usar `main` en producción sin motivo.** La rama puede cambiar entre ejecuciones. Prefiera una referencia de publicación revisada o una confirmación fijada que se ajuste a la política local.
 - **Publicar notas sin especificar los cambios exactos del contrato.** Los consumidores no pueden evaluar el impacto de la actualización. Enumere las entradas, salidas, permisos y acciones de migración modificados.
 - **Tratar un SHA como prueba de confianza.** Un SHA identifica código, pero no demuestra que sea seguro. Revise la procedencia y el código fuente antes de adoptarlo.
+:::
 
-## Temas del examen
-
+:::exam-lens Temas del examen
 - Clasificar un cambio como principal, secundario o de parche según la compatibilidad con quienes ya invocan el flujo de trabajo.
 - Explicar en qué se diferencian las etiquetas específicas de una publicación de los alias principales y secundarios mantenidos.
 - Elegir una referencia de confirmación fija cuando la reproducibilidad o una política lo exija.
 - Describir los controles de publicación que evitan cambios accidentales de etiquetas.
+:::
 
 ## Resumen
 

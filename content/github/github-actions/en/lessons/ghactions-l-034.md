@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform team is standardizing release workflows across forty repositories. A Marketplace action promises to sign artifacts, but the team has not used its publisher before. The action requests a repository token and runs code on the same runner that handles release files. The team needs a repeatable review decision before approving broad adoption.
+:::
 
 ## What you need to know
 
@@ -106,22 +106,73 @@ The review record should identify the action repository, reviewed commit, releas
 | Source audit | Review of behavior at a chosen revision | Future behavior if the workflow later uses another ref |
 | Organization allow policy | Limits which actions may run | Assurance that every permitted action remains safe |
 
-## Common pitfalls
+:::predict Evidence: the signing action listing has a verified creator badge, but the workflow reference is a movable tag and the action job has `contents: write`; the reviewed source only needs repository reads and OIDC. What should the platform team change before adoption?
+Answer: verify and pin the inspected full commit SHA, reduce permissions to the capabilities the signing flow requires, and record an owner for future updates. The badge does not establish implementation safety.
+:::
 
+```oca-lab
+{
+  "id": "ghactions-l-034-action-review",
+  "type": "branch",
+  "title": "Review an action before broad use",
+  "prompt": "Use the synthetic repository and workflow evidence to decide whether the action is ready for organization policy.",
+  "start": "source",
+  "nodes": {
+    "source": {
+      "prompt": "The Marketplace listing is popular and shows a verified creator, but its source repository has a different owner from the workflow reference. The proposed job also has `contents: write`. What should reviewers do?",
+      "choices": [
+        {
+          "label": "Pause adoption, verify the intended repository and exact release source, inspect implementation behavior, and reduce permissions to the reviewed need.",
+          "verdict": "best",
+          "outcome": "The team resolves provenance and authority questions before granting trust.",
+          "explain": "Marketplace signals do not replace source and permission review.",
+          "next": "reference"
+        },
+        {
+          "label": "Allow the action across all repositories because popularity and the badge prove the code is safe.",
+          "verdict": "avoid",
+          "outcome": "A broad policy is granted without establishing the executed code identity.",
+          "explain": "Neither popularity nor a verified creator badge certifies the implementation."
+        }
+      ]
+    },
+    "reference": {
+      "prompt": "The publisher confirms the intended repository, and the team reviewed commit `0123456789abcdef0123456789abcdef01234567`. How should the release workflow reference and maintain it?",
+      "choices": [
+        {
+          "label": "Replace the SHA with a floating major tag and assume it will remain identical to the reviewed code.",
+          "verdict": "avoid",
+          "outcome": "The workflow may execute code that differs from the reviewed revision.",
+          "explain": "Tags can move; verify each update against the source and policy."
+        },
+        {
+          "label": "Use the verified full commit SHA and assign an owner to monitor advisories and review deliberate updates.",
+          "verdict": "best",
+          "outcome": "The workflow selects the reviewed revision while retaining an update process.",
+          "explain": "A fixed SHA is stable but does not automatically receive later fixes."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating Marketplace presence as endorsement.** Follow the source link and review the implementation and permissions yourself.
 - **Trusting a verified badge as a code audit.** Use it as one identity signal, then inspect the repository, release, and behavior.
 - **Pinning an unverified fork SHA.** Confirm the commit belongs to the intended source repository and matches the reviewed release.
 - **Using a full SHA and forgetting updates.** Assign an owner to track advisories and update pins through a reviewed change.
 - **Granting broad token permissions to simplify setup.** Determine the minimal permission set and isolate jobs that need sensitive access.
 - **Allowing an action but ignoring its dependencies.** Inspect runtime downloads and transitive components, or use a control that locks and verifies those dependencies.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish an identity signal from evidence about implementation behavior.
 - Explain why third-party actions can access job context and credentials.
 - Choose a full-length, source-verified SHA when an immutable reference is required.
 - Identify the update and advisory tracking responsibility created by pinning.
 - Apply organization action policies alongside review of code, permissions, and maintenance.
+:::
 
 ## Summary
 

@@ -1,15 +1,38 @@
 ---
-exam: github-actions
-lang: es
 id: ghactions-l-019
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-consume-7
+lang: es
 title: Pausar un flujo de trabajo sin perder su definición
-summary: Deshabilite un flujo de trabajo para detener nuevos desencadenadores y conservar su archivo y su historial en el
-  repositorio.
+summary: Deshabilite un flujo de trabajo para detener nuevos desencadenadores y conservar su archivo y su historial en el repositorio.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows
+  title: Disabling and enabling a workflow (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - stop a workflow from being triggered
+  - doesn't cancel its existing runs
+- url: https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow
+  title: Manually running a workflow (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - workflow_dispatch
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un minorista regional descubre que su flujo de trabajo nocturno de inventario está enviando actualizaciones duplicadas a un proveedor después de un cambio en una API. El archivo del flujo de trabajo también contiene el procedimiento de recuperación aprobado, y el equipo espera reanudar la automatización después de que el proveedor confirme que corrigió el problema. El responsable del incidente necesita detener hoy los desencadenadores futuros y conservar la definición para revisarla y reactivarla más adelante.
+:::
 
 ## Lo que necesita saber
 
@@ -72,21 +95,31 @@ Si el flujo de trabajo incluye `workflow_dispatch`, un operador autorizado puede
 
 El ticket debe indicar qué flujo de trabajo se deshabilitó, quién realizó el cambio, por qué los nuevos desencadenadores no eran seguros y qué condición permite volver a habilitarlo. Registre por separado las decisiones sobre ejecuciones activas. Así se evita una transferencia ambigua en la que un equipo supone que el flujo de trabajo está detenido mientras otro ve un trabajo que sigue publicando datos.
 
-## Errores habituales
+### Diagnóstico práctico: separar la desactivación de la cancelación
 
+Desactivar supplier-sync.yml impide nuevos triggers, pero no demuestra por sí solo que se detuviera un job ya en cola o en ejecución. Durante el incidente, registra el workflow, la ejecución, el commit y la respuesta del proveedor antes de cambiar el estado. Después inspecciona la lista de ejecuciones para localizar jobs activos y considera sus efectos secundarios pendientes. Cancela solo las ejecuciones cuyos steps restantes puedan repetir la actualización defectuosa. Mantén esta decisión separada de la definición del workflow, que sigue disponible para revisión y recuperación posterior.
+
+La reactivación también requiere una condición controlada. La persona responsable del proveedor debe confirmar que se corrigió el comportamiento de actualización duplicada y el cambio del workflow debe pasar revisión antes de programar una validación deliberada. Si workflow_dispatch está disponible y el operador tiene autorización, registra el commit y las entradas, observa la ejecución hasta que termine y verifica una actualización. El estado desactivado no demuestra que se haya deshecho una solicitud en curso.
+
+:::predict Evidencia: supplier-sync.yml está desactivado después de actualizaciones duplicadas, pero la lista todavía muestra un job en curso en el step que actualiza al proveedor. ¿Desactivar el workflow confirma que se detuvo esta actualización y qué debe hacer quien dirige el incidente?
+No. Desactivar impide nuevos triggers, pero no demuestra que se haya detenido una ejecución activa. Inspecciona los steps restantes del job y los efectos externos; cancélalo si continuar puede repetir la actualización. Registra aparte la decisión sobre la ejecución activa y no reactives el workflow hasta confirmar la corrección del proveedor y las condiciones de recuperación controlada.
+:::
+
+:::warning Errores habituales
 - **Suponer que deshabilitar cancela el trabajo en curso.** Inspeccione el estado de las ejecuciones y cancele las específicas cuando sus pasos restantes no sean seguros.
 - **Eliminar un archivo para pausar un incidente breve.** Use el control del flujo de trabajo cuando sea importante conservar la definición y facilitar la recuperación.
 - **Intentar volver a ejecutar una ejecución mientras está deshabilitado.** Vuelva a habilitar el flujo de trabajo antes de volver a ejecutar una ejecución o un trabajo.
 - **Interpretar la ausencia de una ejecución programada como prueba de que está deshabilitado.** Compruebe el estado del flujo de trabajo, porque las programaciones pueden deshabilitarse automáticamente en los casos documentados.
 - **Volver a habilitarlo sin un responsable de validación.** Acuerde la condición de recuperación y supervise la primera ejecución con el responsable del servicio externo.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Distinga el estado de habilitación de un flujo de trabajo de la presencia de su definición YAML.
 - Elija deshabilitarlo para una pausa temporal cuando se prevé reactivarlo más adelante.
 - Recuerde que deshabilitarlo no cancela las ejecuciones existentes.
 - Sepa que es necesario habilitar el flujo de trabajo antes de volver a ejecutar ejecuciones.
 - Identifique la interfaz de usuario, la API REST y GitHub CLI como vías de administración admitidas.
+:::
 
 ## Resumen
 
