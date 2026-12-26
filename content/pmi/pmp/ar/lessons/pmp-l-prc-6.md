@@ -66,12 +66,12 @@ status: draft
 6. عرّفوا ثلاثة منتجات تقارير لفريق ولجنة مالية وجهة منحة بقوالب وتواريخ ثابتة.
 
 ```text
-financial plan (extract)
-construction baseline: 6.2m across 3 funding streams, conditions mapped per stream
-contingency: 420k quantified from risk register, held inside baseline, release by project board
-management reserve: 250k held by finance committee, release by decision only
-operating costs from month 31: excluded from grant, university budget paper due month 18
-tracking: weekly commitments, monthly earned value, quarterly grant checks
+الخطة المالية (مقتطف)
+خط أساس الإنشاء: 6.2m عبر 3 مصادر تمويل، ورسم الشروط لكل مصدر
+الاحتياطي: 420k محدد كمياً من سجل المخاطر، ومحتفظ به ضمن خط الأساس، والإفراج بقرار مجلس المشروع
+احتياطي الإدارة: 250k تحتفظ به اللجنة المالية، ولا يُفرج عنه إلا بقرار
+تكاليف التشغيل ابتداء من الشهر 31: مستبعدة من المنحة، وورقة ميزانية الجامعة مستحقة في الشهر 18
+التتبع: الالتزامات أسبوعياً، والقيمة المكتسبة شهرياً، وفحوص المنحة ربع سنوية
 ```
 
 تجعل خطة حماية مرئية. طوارئ مكمّمة من مخاطر (risks) مسعّرة تستطيع الدفاع سطرا سطرا، بينما احتياطي إدارة محجوز خارج سلطة مشروع يوقف مداهمة صامتة. يمنع سطر تكلفة تشغيل فخ يوم افتتاح كلاسيكي حيث بناء ممول يفتقر تقنيين ممولين. تركيب توقيت إنفاق على انتهاء منحة يحول تقويم مالية قيد تسليم (delivery) يستطيع فريق إدارته استباقيا.

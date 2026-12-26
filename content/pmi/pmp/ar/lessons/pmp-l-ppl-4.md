@@ -66,13 +66,13 @@ status: draft
 6. راجعوا التحليل عند بوابة التصميم وسجّلوا كل تغيير (change) أولوية مع سببه الواضح.
 
 ```text
-stakeholder analysis (extract, gate 2)
-water utility asset manager: power high, interest high, need design data access
-tailor: engineering workshop, asset data on table, monthly
-farmers union spokesperson: power medium, interest high, need field maps and compensation
-tailor: evening sessions, plain language maps, answers before modelling
-regulator case officer: power gate, interest low, need evidence pack
-tailor: statutory submission timetable
+تحليل أصحاب المصلحة (مقتطف، البوابة 2)
+مدير أصول مرفق المياه: نفوذ مرتفع، اهتمام مرتفع، ويحتاج إلى الوصول لبيانات التصميم
+التكييف: ورشة هندسية، وبيانات الأصول على الطاولة، واجتماع شهري
+المتحدث باسم اتحاد المزارعين: نفوذ متوسط، اهتمام مرتفع، ويحتاج إلى خرائط الحقول والتعويض
+التكييف: جلسات مسائية، وخرائط بلغة مبسطة، وإجابات قبل النمذجة
+مسؤول ملفات الجهة التنظيمية: نفوذ عند البوابة، اهتمام منخفض، ويحتاج إلى حزمة أدلة
+التكييف: جدول تقديم قانوني
 ```
 
 يفصل التحليل أسماء المنظمات إلى أشخاص مسؤولين باحتياجات متميزة. يفسر إدخال المرفق لماذا فشل (failure) حضور المبتدئين: القناة لم تصل حق القرار أبدا. يقترن إدخال المزارعين حاجة عالية بتنسيق يستطيعون حضوره فعلا، بينما يحمي إدخال الجهة التنظيمية جدول الموافقات. تتبع الأولوية الآن الحاجة والقوة معا بدلا من حجم رسائل البريد الواردة.

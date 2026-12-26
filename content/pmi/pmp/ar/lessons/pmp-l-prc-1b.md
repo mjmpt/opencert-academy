@@ -66,12 +66,16 @@ status: draft
 6. عيّنوا مراجعة بيانات شهرية تقارن فعليا بخطة متكاملة، مع إسناد إجراءات انحرافات مسماة.
 
 ```text
-integrated plan v3 (extract)
-shell handover: month 14, mounts install pulled to month 13.5, owner build lead
-curator demand: 120 percent of 2 people, gap 0.4 FTE, hire action day 20
-sustainability report month 12: energy model commissioned, delivery month 10
-monthly review: actuals vs plan, variances over 5 percent escalated
-version: integrated plan v3 supersedes subplans v1 to v6 for sponsor use
+الخطة المتكاملة v3 (مقتطف)
+تسليم الهيكل: الشهر 14، وتقديم تركيب الحوامل إلى الشهر 13.5، والمالك قائد البناء
+طلب القيّم: 120 بالمئة من سعة شخصين (2)، والفجوة 0.4 FTE (مكافئ الدوام الكامل)، وإجراء التوظيف في اليوم 20
+تقرير الاستدامة للشهر 12: تكليف بنموذج الطاقة، والتسليم في الشهر 10
+المراجعة الشهرية: الفعلي مقابل الخطة، وتصعيد الانحرافات التي تتجاوز 5 بالمئة
+الإصدار: الخطة المتكاملة v3 تحل محل الخطط الفرعية من v1 إلى v6 لاستخدام الراعي
+
+
+
+
 ```
 
 يبين المستخرج التكامل يؤدي عملا حقيقيا. يحل اصطدام تاريخ الحوامل في التسلسل الموحد بدلا من ظهوره في الشهر الثالث عشر. يتحول إفراط أمناء إلى فعل توظيف (staffing) بتاريخ، لا مفاجأة إرهاق لاحقة. تغلق فجوة الاستدامة بتكليف نموذج الطاقة قبل شهرين من حاجة التقرير له، وهو الفرق بين تبعية مكتشفة وتبعية معاناة.

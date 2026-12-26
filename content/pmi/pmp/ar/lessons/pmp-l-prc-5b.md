@@ -66,12 +66,15 @@ status: draft
 6. سجّلوا خططا علاجية بتواريخ إعادة تدقيق وغذّوا تاريخ أداء قرارات توريد مستقبلية.
 
 ```text
-supplier performance record (extract, quarter 1)
-response: weekday 94 percent in target, weekend evenings 71 percent, credits applied
-cleaning: 7 sites pass, 2 sites fail repeat audit, remedial plan day 30
-negotiation outcome: discharge ready notification protocol, midday service trimmed to fund weekend premium
-verification: sampled 120 trips, objective met at 7 of 9 sites
-next gate: re audit failed sites, contract review month 6
+سجل أداء المورد (مقتطف، الربع 1)
+الاستجابة: 94 بالمئة ضمن الهدف أيام الأسبوع، و71 بالمئة مساء عطلة نهاية الأسبوع، وتطبيق الاعتمادات
+التنظيف: اجتازت 7 مواقع، وفشل موقعان (2) في التدقيق المتكرر، والخطة العلاجية في اليوم 30
+نتيجة التفاوض: بروتوكول إشعار الجاهزية للتفريغ، وتقليص خدمة منتصف النهار لتمويل علاوة نهاية الأسبوع
+التحقق: عينة من 120 رحلة، وتحقيق الهدف في 7 من 9 مواقع
+البوابة التالية: إعادة تدقيق المواقع الفاشلة، ومراجعة العقد في الشهر 6
+
+
+
 ```
 
 يجزّئ سجل أداء فلا يستطيع فشل عطلة نهاية اختباء داخل متوسطات أيام عمل. اعتمادات مطبقة كما كتبت تثبت اتفاقا له أسنان دون تصعيد (escalation) نزاع (conflict). يتفاوض مصالح لا مواقف منغرزة: مشغل يكسب تمويل عطلة نهاية، ومجلس يكسب تغطية، وكلاهما يصلح واجهة إخلاء سببت جزءا نمط خرق. يبقي تحقق برحلات معيّنة حكم مجلس مؤرضا نتائج في كل موقع على حدة.

@@ -66,12 +66,12 @@ status: draft
 6. سجّلوا المعرفة المتبقية غير المكتملة خطرا متتبعا، مع جلسات استدعاء مسماة تخفيفا.
 
 ```text
-critical knowledge log (extract)
-storm pump sequencing: consequence flooding, holders 2, retirement day 35
-fallback on telemetry loss: consequence service loss, drill passed by 3 successors
-oldest section valve quirks: consequence unsafe operation, partially explored
-mitigation: call back sessions booked, paired shifts through storm season
-glossary: 84 terms confirmed by both operators
+سجل المعرفة الحرجة (مقتطف)
+تسلسل مضخات العاصفة: عاقبته الفيضان، وحاملو المعرفة 2، والتقاعد في اليوم 35
+الخطة البديلة عند فقدان القياس عن بعد: عاقبتها فقدان الخدمة، واجتاز 3 خلفاء التمرين
+خصائص صمامات القسم الأقدم: عاقبتها التشغيل غير الآمن، والاستكشاف جزئي
+التخفيف: حجز جلسات استدعاء، ومناوبات ثنائية طوال موسم العواصف
+المسرد: أكد المشغلان 84 مصطلحاً
 ```
 
 يركّز السجل الجهد بالعاقبة، فتنقل معرفة منع الفيضان أولا وتختبر أصعب. نتيجة التدريب أهم من أعداد المستندات: أدّى الخلفاء البديل دون مساعدة في الأداة الحقيقية. يبقى عنصر الصمام المستكشف جزئيا مرئيا خطرا بدلا من إخفائه خلف معلم تسليم (delivery) مكتمل، وجلسات الاستدعاء تعطي المشروع تخفيفا مؤرخا قابلا للتتبع.

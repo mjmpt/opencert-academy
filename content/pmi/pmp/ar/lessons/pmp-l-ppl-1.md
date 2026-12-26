@@ -66,11 +66,11 @@ status: draft
 6. سجّلوا قرار التوجيه على المقترح مقابل الرؤية، حتى يرى مرشح الرؤية يعمل علنا.
 
 ```text
-vision: patients in every clinic get a suitable appointment sooner
-measure: empty slots down 50 percent within 6 months
-owner: project manager, reviewed at each steering meeting
-proposal test: self service booking for patients who struggle by phone
-decision rule: approve only if the appointment measure improves
+الرؤية: يحصل المرضى في كل عيادة على موعد مناسب في وقت أقرب
+المقياس: خفض المواعيد الشاغرة بنسبة 50 بالمئة خلال 6 أشهر
+المالك: مدير المشروع، وتتم المراجعة في كل اجتماع توجيهي
+اختبار المقترح: حجز ذاتي للمرضى الذين يواجهون صعوبة في الحجز عبر الهاتف
+قاعدة القرار: الموافقة فقط إذا تحسن مقياس المواعيد
 ```
 
 يحول المخرج الرؤية من شعار إلى مرشح قرار عملي. يمنع سطر المقياس كل مجموعة عيادات من ترجمة أبكر إلى معنى خاص. يبقي المالك وإيقاع المراجعة الجملة حالية عندما تحل قوائم الانتظار محل الخانات الفارغة قيدا رئيسيا. تعطي قاعدة القرار مجموعة التوجيه اختبارا تستطيع تطبيقه على أي مقترح في أقل من دقيقة.

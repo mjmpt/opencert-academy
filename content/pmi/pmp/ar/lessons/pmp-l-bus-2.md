@@ -66,12 +66,12 @@ status: draft
 6. راجعوا السجل عند بوابات التصميم وحدّثوا التهديدات كلما تأكد الموردون ونماذج التوظيف.
 
 ```text
-compliance register (extract)
-food safety hygiene: legal, design review by specialist, threat late equipment cleanability
-labelling and allergens: legal, artwork approval gate, threat retailer artwork later than approval
-machinery conformity: regulatory, documentation language in purchase clause
-agency working time: legal, shift pattern approval by labour advisor
-retailer audit code: contractual in effect, traceability records designed into line
+سجل الامتثال (مقتطف)
+نظافة وسلامة الغذاء: متطلب قانوني، ومراجعة تصميم من اختصاصي، وتهديد يتمثل في تأخر قابلية تنظيف المعدات
+الملصقات ومسببات الحساسية: متطلب قانوني، وبوابة اعتماد التصميم الفني، وتهديد يتمثل في وصول تصميم بائع التجزئة بعد الاعتماد
+مطابقة الآلات: متطلب تنظيمي، وتحديد لغة الوثائق في بند الشراء
+ساعات عمل الوكالة: متطلب قانوني، واعتماد نمط المناوبة من مستشار العمل
+مدونة تدقيق بائع التجزئة: سارية تعاقدياً، وسجلات التتبع مدمجة في تصميم خط الإنتاج
 ```
 
 يعامل السجل مدونة تاجر التجزئة بوزنها الحقيقي. إذ تعمل رخصة للتجارة، تتلقى فعل تصميم لا ارتجال أسبوع التدقيق. يسمي كل تهديد الآلية، مثل بنود شراء حذفت لغة المستندات، ما يجعل الوقاية تعديل مشتريات (procurement) لا شعار تدريب. يمكّن التصنيف بحسب العاقبة الفريق من إنفاق جهد المتخصصين حيث تتركز العقوبات والإيرادات فعلا.

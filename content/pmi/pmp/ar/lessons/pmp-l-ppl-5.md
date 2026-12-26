@@ -66,12 +66,12 @@ status: draft
 6. عودوا إلى السجل عند كل إطلاق (go-live) مستودع وسجّلوا انحراف (variance) التوقعات قبل تحوله مقاومة.
 
 ```text
-expectations register (extract)
-HQ standard process: core steps identical at all depots, owner process lead
-depot variation: sanctioned for layout steps only, 3 variants listed
-_driver expectation: under 12 scans per pallet, no retyping of registration
-finance: licence count down by month 12, condition depot consolidation
-status: variants agreed in workshop day 4, mentoring pairs active
+سجل التوقعات (مقتطف)
+العملية المعيارية للمقر الرئيسي: الخطوات الأساسية متطابقة في جميع المستودعات، والمالك قائد العملية
+اختلاف المستودع: معتمد لخطوات التخطيط فقط، مع إدراج 3 اختلافات
+توقع السائق: أقل من 12 عملية مسح لكل منصة تحميل، دون إعادة كتابة التسجيل
+المالية: خفض عدد التراخيص بحلول الشهر 12، بشرط توحيد المستودعات
+الحالة: الاتفاق على الاختلافات في ورشة اليوم 4، وبدء أزواج الإرشاد
 ```
 
 يحول السجل أربعة آمال معقولة لكن متنافسة مواقف مؤرخة مملوكة. صياغة التنويعات المجازة مهمة: التنويعة تنجو حيث يطالب التخطيط بها، داخل معيار يستطيع المقر تدقيقه. توقع السائق الآن قابل للقياس على الجهاز، فاختبار القبول يستطيع إثباته. تبقي أزواج التدريب المعيار المتفق عليه صادقا مقابل ذرى موسمية لم يمارسها فريق التصميم أبدا.

@@ -66,11 +66,11 @@ status: draft
 6. أوجزوا للقائدين منفصلين مسار التصعيد، حتى يسمع اجتماع التوجيه خيارات لا إنذارات نهائية.
 
 ```text
-conflict log entry 14
-source: standard (retention rule) plus authority (charter clauses 3 and 7 conflict)
-context: grant milestone in 9 days, migration step irreversible
-decision right: data protection lead interprets retention, sponsor decides schedule trade off
-ground rule test: concern raised in log within 1 working day
+إدخال سجل التعارض 14
+المصدر: المعيار (قاعدة الاحتفاظ) مع السلطة (تعارض بندي الميثاق 3 و7)
+السياق: معلم المنحة بعد 9 أيام، وخطوة الترحيل لا يمكن التراجع عنها
+حق اتخاذ القرار: يفسر مسؤول حماية البيانات قاعدة الاحتفاظ، ويقرر الراعي المفاضلة المتعلقة بالجدول
+اختبار القاعدة الأساسية: تسجيل المخاوف خلال 1 يوم عمل
 ```
 
 يفصل إدخال السجل ما يستطيع من يقرره، وهو ما طمسته نسخة الممر في صراخ واحد. يبقى المعيار لدى متخصصه المسؤول، بينما تذهب مفاضلة (trade-off) الجدول إلى الراعي المالك لعاقبة التمويل. يجعل اختبار القاعدة الأساسية الإظهار المبكر قابلا للقياس، فيستطيع المدير إظهار مجموعة التوجيه أن العملية، لا الشخصيات، هي التي تصلح.

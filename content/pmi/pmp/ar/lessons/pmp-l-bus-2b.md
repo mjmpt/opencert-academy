@@ -66,12 +66,15 @@ status: draft
 6. أغلقوا وأعيدوا اختبار كل فجوة، محدثين السجل حتى تصل العناصر المتبقية إلى الصفر أو انتهاء مقبول.
 
 ```text
-compliance measurement (extract, pre opening)
-requirements sampled: 42, fully evidenced 35, partial with dates 5, noncompliant 2
-traceability: mock recall 6 hours to identify pallets, target 2, line held from operation
-labelling: 1 family artwork pending approval, family held from listing
-roster: 2 weeks breach calculated, pattern revised, system alert live
-residuals: 3 items under interim controls with expiry dates
+قياس الامتثال (مقتطف، قبل الافتتاح)
+المتطلبات التي خضعت للعينة: 42، موثقة بالكامل: 35، جزئية مع تواريخ: 5، غير ممتثلة: 2
+التتبع: استغرق الاستدعاء التجريبي 6 ساعات لتحديد المنصات، والهدف ساعتان (2)، والخط موقوف عن التشغيل
+الملصقات: اعتماد تصميم فني 1 من العائلة قيد الانتظار، والعائلة محجوبة عن الإدراج
+جدول المناوبات: حُسب التجاوز على مدى أسبوعين (2)، وعُدّل النمط، والتنبيه في النظام مفعّل
+المتبقي: 3 بنود تحت ضوابط مؤقتة مع تواريخ انتهاء
+
+
+
 ```
 
 يستبدل القياس ثقة (trust) الافتتاح بمدى معيّن. يجعل توقيت الاستدعاء التجريبي التتبع حكما بالأدلة لا نية تصميم، ويتبع قرار حجز الخط تحليل العواقب بصدق. تبقي الضوابط المؤقتة خطر المتبقي محكوما ومؤرخا بدلا من منسي. تفتتح اللجنة بعيون مفتوحة: خمسة وثلاثون متطلبا مثبتة، وسبعة عناصر مدارة بخطة مرجحة بالعاقبة، وصفر عناصر مخفية.

@@ -66,12 +66,14 @@ status: draft
 6. أعيدوا تحليل قوة أصحاب المصلحة (stakeholders) وحاجتهم عند البوابة وسجّلوا تغييرات (changes) الخطة مع مالكين وتواريخ.
 
 ```text
-alignment table (extract, funding gate)
-option A embankment: flood objective met, habitat rule failed, cost high
-option B cheaper wall: flood objective failed for 2 farm clusters, cost low
-option C shifted alignment: flood objective met, habitat mitigated, cost medium
-promises kept: compensation answers on date, twice
-next: sponsor decision on option C trade off, day 10
+جدول المواءمة (مقتطف، بوابة التمويل)
+الخيار A الساتر الترابي: تحقق هدف الفيضانات، وفشل قاعدة الموائل، والتكلفة مرتفعة
+الخيار B الجدار الأرخص: فشل هدف الفيضانات لمجموعتين من المزارع (2)، والتكلفة منخفضة
+الخيار C المسار المنقول: تحقق هدف الفيضانات، وخُفف أثر الموائل، والتكلفة متوسطة
+الوعود المنفذة: تقديم إجابات التعويض في الموعد المحدد، مرتين
+التالي: قرار الراعي بشأن مفاضلة الخيار C، اليوم 10
+
+
 ```
 
 يفرض الجدول قاعدة أدلة مشتركة واحدة في ثلاث غرف، فتتفاوض كل مجموعة مقابل الحقائق نفسها. يبرز الخيار جيم لا بحجم الإقناع بل بمعايير قبلتها كل مجموعة أصلا. يذكّر سطر الوعود الراعي لماذا ما يزال المزارعون والمرفق يحضران: التزامات (commitments) صغيرة حفظت في الموعد، فاشترت مصداقية للقرار المتنازع الكبير الوحيد.

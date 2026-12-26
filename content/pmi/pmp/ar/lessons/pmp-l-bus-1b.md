@@ -70,12 +70,14 @@ status: draft
 6. راجعوا مقاييس (metrics) التصعيد ربع سنويا وشدّدوا العتبات حيث توجد حركة متأخرة.
 
 ```text
-escalation thresholds (extract)
-schedule: gate predecessor variance over 5 working days, escalate region to programme in 5 days
-cost: control account variance over 2 percent, escalate with forecast
-safety evidence: any gap at gate, same day to programme board and regulator liaison
-quality: defect escapes above agreed rate for 2 consecutive weeks
-replay: equipment shortage triggers at week 2, options priced before week 4 accounts
+عتبات التصعيد (مقتطف)
+الجدول الزمني: انحراف المعلم السابق للبوابة لأكثر من 5 أيام عمل، والتصعيد من الإقليم إلى البرنامج خلال 5 أيام
+التكلفة: انحراف حساب الرقابة بأكثر من 2 بالمئة، والتصعيد مع التوقعات
+أدلة السلامة: أي فجوة عند البوابة تُرفع في اليوم نفسه إلى مجلس البرنامج ومسؤول الاتصال التنظيمي
+الجودة: تجاوز العيوب المتسربة للمعدل المتفق عليه لمدة أسبوعين متتاليين (2)
+إعادة التقييم: نقص المعدات يُفعّل عند الأسبوع 2، وتُسعّر الخيارات قبل حسابات الأسبوع 4
+
+
 ```
 
 تقيس إعادة التشغيل تحسين الحوكمة: تظهر حالة النقص نفسها قبل أربعة أسابيع، بينما تبقى خيارات النقل والتوظيف مسعّرة ومتاحة. تحترم العتبات الخاصة بالأبعاد أن أدلة السلامة لا تستطيع انتظار نطاقات التسامح بينما يكسب انحراف (variance) التكلفة استجابة متناسبة. قياس أزمنة الكشف إلى القرار يجعل التصعيد نفسه قابلا للقياس، وهكذا اكتشفت اللجنة أن حزمتها الخضراء كانت تبلغ عن الصمت لا عن الصحة.

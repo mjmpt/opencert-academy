@@ -66,12 +66,12 @@ status: draft
 6. عيّنوا مراجعة إعادة تحديد أولويات شهرية مرتبطة أدلة تحويل وثقة وتسوية.
 
 ```text
-value components (extract)
-trust restored: fraud loss rate and chargeback count, owner finance lead
-conversion recovered: checkout completion percent, owner product lead
-recurring giving: new monthly donors per month, owner fundraising lead
-priority 1: fraud fixes, trust value high, unblocks appeal
-priority 2: checkout speed slice, conversion proof in 3 weeks
+مكونات القيمة (مقتطف)
+استعادة الثقة: معدل خسائر الاحتيال وعدد عمليات استرداد المبالغ، والمالك قائد المالية
+استعادة التحويل: نسبة إكمال الدفع، والمالك قائد المنتج
+التبرعات المتكررة: عدد المتبرعين الشهريين الجدد في الشهر، والمالك قائد جمع التبرعات
+الأولوية 1: إصلاحات الاحتيال، وقيمة الثقة مرتفعة، وتمكين الحملة
+الأولوية 2: شريحة تسريع الدفع، وإثبات التحويل خلال 3 أسابيع
 ```
 
 يستند ترتيب مجلس الآن نتائج مملوكة بدلا من تفضيلة عرض. يقود إصلاح احتيال لأن مكون قيمته، ثقة (trust) مستعادة، يحمي كل جنيه نداء لاحق. تحجّم شريحة دفع لإثبات حركة تحويل خلال ثلاثة أسابيع، محولة فرضية قيمة أدلة قبل استثمار عطاء شهري أثقل. يحمل كل مكون صاحب مصلحة سيقيمه، ما يبقي تحديد أولويات صادقا عندما تتباين آراء.

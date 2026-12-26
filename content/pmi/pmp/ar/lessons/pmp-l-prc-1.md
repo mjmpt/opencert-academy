@@ -66,12 +66,12 @@ status: draft
 6. اعرضوا التوصية ورقة قرار قصيرة بخيارات واستدلال وقرار راع مطلوب اتخاذه.
 
 ```text
-approach recommendation (extract)
-gallery build: predictive, consent + weather windows fixed, baseline schedule
-visitor exhibits: adaptive, backlog + demo every 3 weeks
-exhibit power and mounts: hybrid, predictive shell dates, adaptive fit
-critical info: sustainability report quarterly, accessibility standard EN 301 549
-integration checkpoints: shell ready month 14, exhibits fit months 15 to 20
+توصية بنهج العمل (مقتطف)
+بناء المعرض: تنبؤي، مع تثبيت الموافقة ونوافذ الطقس وخط الأساس للجدول
+معروضات الزوار: تكيفية، مع قائمة أعمال وعرض توضيحي كل 3 أسابيع
+طاقة المعرض وحوامله: هجين، تواريخ هيكل تنبؤية وملاءمة تكيفية
+معلومات مهمة: تقرير الاستدامة ربع سنوي، ومعيار إمكانية الوصول EN 301 549
+نقاط فحص التكامل: جاهزية الهيكل في الشهر 14، وملاءمة المعروضات من الشهر 15 إلى 20
 ```
 
 تكسب التوصية اعتماد (approval) الراعي لأن الاستدلال مرئي لكل مكون. وصلة هجينة الطاقة والتركيبات حيث تفشل معظم البرامج بصمت، إذ يفترض كل جانب أن الآخر يملك الواجهة. تسميتها مكونا خاصا بانضباطين مسندين يمنع تلك الفجوة. يسحب سطر المعلومات الحرجة الاستدامة والوصول إلى تخطيط الشهر الأول بدلا من اكتشافهما عند التدقيق.

@@ -66,12 +66,12 @@ status: draft
 6. دقّقوا التتبع: عيّنوا خمسة قرارات أخيرة وأكّدوا ظهور كل منها في سطر خطة محدث.
 
 ```text
-decision pack (extract, month 4)
-decision 1: exhibit dwell time 40 percent below target
- options: redesign interaction (cost 85k, 6 weeks), reallocate space, accept with events
-recommendation: redesign, funded from retained contingency
-definition check: spend on commitment basis, finance and build aligned
-action: integrated plan v4 issued, budget baseline updated
+حزمة القرار (مقتطف، الشهر 4)
+القرار 1: مدة بقاء الزائر في المعروض أقل من الهدف بنسبة 40 بالمئة
+الخيارات: إعادة تصميم التفاعل (التكلفة 85k، و6 أسابيع)، أو إعادة تخصيص المساحة، أو القبول مع الفعاليات
+التوصية: إعادة التصميم، والتمويل من الاحتياطي المحتفظ به
+فحص التعريف: الإنفاق على أساس الالتزام، والمالية والبناء متوافقان
+الإجراء: إصدار الخطة المتكاملة v4، وتحديث خط أساس الميزانية
 ```
 
 تحول الحزمة ثلاث حكايات متنازعة قرارا واحدا قابلا للتتبع. يصل انحراف زمن البقاء بأسباب وخيارات مسعّرة، فيختار الراعي بدلا من رد الفعل. ينهي فحص التعريف جدال الإنفاق نهائيا بتثبيت أساس القياس في القاموس. إصدار الرابعة يثبت دخول القرار الخطة، وهو ما يفصل الإدارة عن تدوين المحاضر.
