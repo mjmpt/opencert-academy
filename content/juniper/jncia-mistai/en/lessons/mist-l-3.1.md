@@ -154,17 +154,6 @@ Step 3: Review the firmware status and upgrade settings shown for the target APs
 
 Step 4: Compare **RF Health and Utilization** and the available site comparison view for the affected time window. Look for an observed change in utilization and client experience. A graph change alone does not establish that the proposed RF plan caused it.
 
-### Firmware labels and upgrade scope
-
-The portal lists supported firmware by AP model. HPE Juniper Networking identifies `rc1` as the recommended release for a specific AP model. Untagged versions are for demos and proof-of-concept evaluation, and can contain newer fixes and functionality than `rc1`. The site auto-upgrade page offers the latest production release or the latest `rc2` beta release. Check the model-specific recommendation and release information in the portal before documenting an upgrade proposal.
-
-| Portal label | Meaning documented by HPE Juniper Networking | Admin check |
-|---|---|---|
-| Production | Latest official firmware release in the auto-upgrade selector | Confirm the target site and schedule before any approved update |
-| rc2 | Latest beta release in the auto-upgrade selector | Treat as beta when reviewing a proposed upgrade |
-| rc1 | Recommended firmware release for a specific AP model | Compare with that model's recommendation |
-| Untagged | Demo and proof-of-concept evaluation build | Confirm why the AP is using an evaluation version |
-
 ### Check subscription, site, and country scope before changes
 
 A menu can be visible even when the tenant does not have the subscription or device support needed for a feature. HPE Juniper Networking documents Wi-Fi Assurance as a required subscription for HPE access points. Subscription scope can be organization-wide or site-level depending on the service. Before interpreting an unavailable dashboard as a device failure, confirm the signed-in organization, the selected site, your role, the subscription state, and the AP model. The selected country also affects which radio settings the portal offers. Do not copy a radio value from another country or model into a change request.
