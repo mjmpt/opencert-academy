@@ -22,14 +22,13 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Host CPUs spend a growing share of cycles moving packets, encrypting storage traffic, and enforcing tenant rules, leaving less capacity for application work. A vendor proposes data processing units in every node, and sceptics ask what a second computer per server buys. Your note must assign each offloaded function to the DPU, state the isolation benefit, and name the operational cost that comes with the extra device.
+:::
 
 ## What you need to know
 
 ### Core ideas for this decision
-
 
 **Networking offload**: A DPU such as BlueField terminates network traffic, virtual switching, and encryption off the host CPU, freeing cores for the workload and keeping packet processing off the accelerator feeding path. The benefit appears as host headroom at high connection rates rather than as a benchmark headline. Offload packet work that scales with connections.
 
@@ -50,17 +49,45 @@ Host CPUs spend a growing share of cycles moving packets, encrypting storage tra
 
 **Trade offs and fit**: A DPU earns its place when offloaded work, isolation, or virtualization density measurably costs host capacity today. In a small single purpose appliance with idle host cores, the extra complexity may buy little, so fit should be argued from measured host load. Justify DPUs from measured host pressure.
 
-Good practice is to treat every change as a small experiment with a rollback thought through in advance. Note the current value before you touch it, prefer a dry run or a validation mode where the tool offers one, and keep a second terminal or session open when the change could affect running jobs. After the change, verify from a fresh shell rather than the shell that made the change, because cached environment, loaded libraries, and already open sessions can hide a mistake. Finish by confirming persistence across the expected restart path for drivers, services, and scheduled jobs.
-That discipline also applies to neighbouring systems. A change that looks local on one node can alter shared drivers, fabric settings, or scheduler policy for every job that follows, so the ticket record should name the blast radius before the change is approved. Prefer the narrowest reversible step, keep the previous values in the ticket, and re-run the identical read only check afterwards. When the result disagrees with expectation, the comparison itself becomes the evidence for the next step rather than a fresh guessing round.
-
 ### Reading evidence and choosing safely
 
-Document the verification in plain terms that another administrator can audit. State the command, the relevant line of output, and the expected condition. Avoid copying a full screen of output into a ticket when a utilisation field, a counter, or a single log line proves the point. If verification fails, the next step is to narrow the layer again rather than widening the change. Repeated broad changes destroy the evidence you need and are a favourite trap in scenario questions.
-Capacity decisions deserve the same treatment. Record the assumption behind every number, such as batch size, precision, device draw, or request rate, so a reviewer can recompute the result when conditions change. Infrastructure that was sized for one model generation is routinely asked to carry the next, and the recorded assumptions are the only honest way to predict the impact. Put the assumption and the measurement source in the ticket together, never the bare conclusion alone.
+#### Case review: DPU proposal for a consolidated host fleet
 
-A useful habit on a production estate is to print the current value before changing it and to keep that output with the ticket. Tools in this lesson are mostly read only while investigating, so a repeated check is cheap insurance. Where a command can modify state, state the target node, pod, device, or queue in full rather than relying on defaults, because schedulers, cron jobs, and rescue sessions often start somewhere unexpected. Prefer explicit names in scripts and job specifications, quote values that may contain spaces, and check the exit code of the previous command before chaining the next one. Those small habits prevent the classic accident where a relative assumption writes the fix to the wrong node or an untested setting reaches a healthy queue.
+A platform team runs virtualized storage and tenant networking on hosts that also serve AI jobs. During business peaks, host CPU use rises as packet rates and storage encryption increase. The AI team reports variable data-loader performance and requests more accelerator capacity. A DPU proposal promises to offload networking, storage, and security work. Finance asks whether every server should receive one.
+
+There are competing explanations for the reported variation. The host may be short on CPU because infrastructure services compete with application threads. The data loader may instead be blocked on storage media, a shared network path, or inefficient input code. Adding a DPU can move supported data-plane and infrastructure functions away from the host, but it cannot create storage bandwidth that the backend does not provide or fix a slow model kernel. The proposal therefore needs workload evidence and an explicit offload map.
+
+In the sampled nodes, host telemetry shows CPU peaks aligned with virtual switching and encryption activity. Storage backend latency remains stable, while the AI input pipeline loses throughput during those same peaks. That correlation makes host contention a credible target. The team should pilot a DPU on a representative node, confirm which network, storage, and policy functions are actually configured to use it, and compare host headroom and job input behavior under similar traffic. If offloaded services do not move or the same workload pattern is absent, the device count alone proves nothing.
+
+Isolation is a separate benefit. A DPU can provide a boundary for infrastructure services and secrets so that host workloads do not automatically share the same trust domain. That benefit depends on platform configuration and operational controls; its presence is not proof of isolation. The added device also has firmware, an operating environment, monitoring, provisioning, and lifecycle requirements. A defensible fleet decision compares measured host pressure, isolation needs, supported offloads, and per-node lifecycle cost. Start with the subset of nodes where both the measured contention and the trust requirements justify the additional platform component, then review the evidence before expanding.
 
 ## How it works in practice
+
+```oca-lab
+{
+  "id": "aiio-210-dpu-host-pressure-branch",
+  "type": "branch",
+  "title": "Evaluate a DPU pilot",
+  "prompt": "Tie the offload proposal to measured host work and a clear verification plan.",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "Host CPU peaks align with virtual switching and encryption. Storage backend latency is stable, and data-loader throughput falls during those peaks. What should the platform team do next?",
+      "choices": [
+        {"label": "Pilot a DPU on a representative node, list the supported functions configured for offload, and compare host and job measurements under similar traffic.", "next": "decision", "verdict": "best", "outcome": "A testable offload hypothesis is formed", "explain": "The timing supports host contention as a candidate cause. A scoped pilot verifies that the named functions move and that the observed host and workload measures improve."},
+        {"label": "Purchase DPUs for every node because the data loader is slow and the device includes security features.", "verdict": "avoid", "outcome": "Fleet scope outruns the evidence", "explain": "The case has evidence of contention only on sampled peak periods. Security capability and a slow loader do not prove every node needs the same offload or lifecycle cost."}
+      ]
+    },
+    "decision": {
+      "prompt": "The pilot moves the configured virtual switching and encryption work, host CPU peaks fall, and input throughput improves. What supports a limited expansion decision?",
+      "choices": [
+        {"label": "Expand first to nodes with the same measured contention and trust requirements, while assigning owners for firmware, monitoring, and DPU lifecycle.", "verdict": "best", "outcome": "The benefit and operating cost are both scoped", "explain": "The pilot connects configured offload to measured improvement. Matching node evidence supports expansion, while lifecycle ownership accounts for the additional platform system."},
+        {"label": "Treat the pilot as proof that DPUs will solve storage latency and model compute limits across the fleet.", "verdict": "avoid", "outcome": "Unmeasured bottlenecks are included in the claim", "explain": "The observed gains concern host contention. The pilot did not show that a DPU increases backend storage capacity or accelerates model math, so those claims need separate measurements."}
+      ]
+    }
+  }
+}
+```
 
 The assignment sketch is the answer to the sceptics question: each function moves because it scales with connections and tenants rather than with model size. The justification still needs host load measurements from the actual nodes.
 
@@ -76,23 +103,23 @@ EOF
 
 The benefit case rests on contention. When packet processing, encryption, and tenant enforcement share cores with data loading and job control, each burst steals from the others and accelerator feeding suffers. Moving those functions to a DPU gives each plane its own capacity and a cleaner trust boundary for multi tenant work. The cost side is real: another operating system, firmware lifecycle, and monitoring surface per node. The proposal should therefore quantify current host pressure and state which functions move first, rather than buying the device as a generic upgrade.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Buying DPUs without measured host pressure.** Idle host cores make the offload invisible.
 - **Treating the DPU as a second GPU.** Its job is infrastructure, not training math.
 - **Ignoring the new lifecycle.** Firmware and services on the DPU need patching discipline.
 - **Claiming security by presence alone.** The trust boundary must be configured and audited.
 - **Offloading blindly.** Workloads that never stress the host gain little.
+:::
 
-## Exam focus
-
-- For purpose and benefits of a dpu in a data center, name the layer that owns the decision, such as hardware, driver, fabric, scheduler, or serving runtime, before choosing any tool or purchase.
-- Distinguish what each metric proves on its own from the combination that supports the conclusion, and reject options that promote evidence from the wrong layer.
-- Choose the mechanism that attacks the named bottleneck, whether that is device memory, fabric bandwidth, queueing, power, or model conversion, rather than the most powerful sounding option.
-- State the verification command and the expected field or counter after the change, including the persistence or resubmission step where settings only apply to new work.
-- Price decisions per useful outcome, such as per successful job, per served request, or per delivered training step, instead of per device or per port.
+:::exam-lens Exam focus
+A DPU proposal needs a named infrastructure task that the platform can offload. Check the CPU time spent on network or storage services and confirm support for that path. If most CPU time goes to application decoding, the same purchase may leave the bottleneck untouched. In a pilot, compare host CPU headroom, input delivery and completed training steps under equal traffic.
+:::
 
 ## Summary
+
+:::predict Host CPU peaks align with virtual switching and encryption, and the AI input path slows during those peaks while backend storage latency remains steady. What result would justify a DPU pilot expansion?
+Expansion is supported when a representative pilot confirms the configured functions moved to the DPU and comparable traffic shows lower host contention with improved input behavior. Limit expansion to nodes with matching measurements and assign owners for firmware, monitoring, and lifecycle work.
+:::
 
 - Networking offload: Offload packet work that scales with connections.
 - Storage offload: Place storage services where isolation helps.

@@ -22,14 +22,13 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A new fabric link flaps under load, jobs fail intermittently at a scale that single node tests never reached, and three teams each blame a different layer. Physical inspection finds marginal cabling, mixed firmware, and mismatched adapter settings across nodes. Your remediation plan must sequence physical checks, configuration consistency, and load validation so the fabric is proven rather than presumed healthy.
+:::
 
 ## What you need to know
 
 ### Core ideas for this decision
-
 
 **Adapter and switch pairing**: Network adapters in hosts and switching in the fabric must agree on speed, features, and firmware behaviour for the AI traffic profile. A nominally compatible pairing can still underperform when feature settings diverge between nodes. Record speed and feature settings per host.
 
@@ -50,16 +49,6 @@ A new fabric link flaps under load, jobs fail intermittently at a scale that sin
 
 **Change control for fabric**: Firmware and setting changes on fabric components affect every running and queued job, so they belong in maintenance windows with rollback captured. Ad hoc tuning on one node is a common cause of cluster wide mystery slowdowns. Window fabric changes like power changes.
 
-Exam questions on this topic reward sequencing. First identify what is actually visible, then choose the tool that owns that layer, then state the verification step. Distractors usually swap those steps: they reinstall a driver to fix a scheduling quota, restart a pod to fix a power cap, or check a single node to prove fabric health. If you can name the owner of each layer and the command that reads it, the correct option is usually the one that keeps those layers separate.
-A second habit protects the conclusion: separate what the tool measured from what the workload experienced. Device counters, pod states, and switch ports each describe one layer, and the user visible symptom lives at the join between layers. Writing the claim at the correct layer prevents the classic overstatement where a healthy link is reported as a healthy job, or a ready pod is reported as a serving model. Exam scenarios reward that precision because distractors routinely promote evidence from the wrong layer.
-
-### Reading evidence and choosing safely
-
-Read output literally. Fields such as utilisation, memory used, temperature, power draw, and fault codes each answer a narrow question, and none of them answers the others. A healthy utilisation value can hide a memory shortage, a running pod can still return application errors, and a link up state proves only that one port negotiated. Match each field to the claim you are making in the ticket, and you will avoid overstating what a single command proved.
-Documentation is part of the fix, not paperwork after it. The next engineer inherits the command, the before and after values, and the layer that moved, which is enough to reproduce the reasoning without repeating the incident. Keep screenshots out of the record when a field or a counter proves the point, and state the expected condition in advance so success is judged against a criterion rather than recognised by vibes after the fact.
-
-A useful habit on a production estate is to print the current value before changing it and to keep that output with the ticket. Tools in this lesson are mostly read only while investigating, so a repeated check is cheap insurance. Where a command can modify state, state the target node, pod, device, or queue in full rather than relying on defaults, because schedulers, cron jobs, and rescue sessions often start somewhere unexpected. Prefer explicit names in scripts and job specifications, quote values that may contain spaces, and check the exit code of the previous command before chaining the next one. Those small habits prevent the classic accident where a relative assumption writes the fix to the wrong node or an untested setting reaches a healthy queue.
-
 ## How it works in practice
 
 The sequence matters because physical faults distort every higher layer measurement. Fix the chain from the cable upward, then prove the result under representative collective load.
@@ -76,21 +65,31 @@ EOF
 
 The flapping link in the ticket had three contributing layers, and repairing only the loudest one would have left the others to fail later. Physical inspection removes the error source that load exposes, the settings audit removes divergence between hosts, and the load test proves the repaired chain rather than the repaired component. Capturing golden settings converts the fix into a repeatable audit for the next change. Until that validation passes, large jobs should stay off the degraded fabric, because intermittent collective failures waste more device time than a planned pause.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Swapping parts before inspecting cables.** Marginal physical layers imitate software faults.
 - **Tuning one host at a time.** Collective performance depends on every participant.
 - **Accepting link up as proof.** Load and counters decide fabric health.
 - **Changing firmware ad hoc.** Fabric changes need windows and rollback settings.
 - **Blaming the job code early.** Read error counters before rewriting applications.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
+Read error counters as changes over a known interval. A port with a large historical total may be stable today. If only one node accumulates new errors during the same collective test, record both ends of its connection, the adapter identity, port settings and cable path. Ask the network owner to compare those details with a healthy peer. In an approved maintenance window, change one component at a time and repeat the original load. If the errors follow a cable to another port, the evidence points away from the original adapter. If they stay on the original port, keep the port and its configuration under review. After replacement, compare the error rate over an equivalent number of transferred bytes and record the final port mapping.
+:::
 
-- For ai networking in practice: adapters, switches, and cabling, name the layer that owns the decision, such as hardware, driver, fabric, scheduler, or serving runtime, before choosing any tool or purchase.
-- Distinguish what each metric proves on its own from the combination that supports the conclusion, and reject options that promote evidence from the wrong layer.
-- Choose the mechanism that attacks the named bottleneck, whether that is device memory, fabric bandwidth, queueing, power, or model conversion, rather than the most powerful sounding option.
-- State the verification command and the expected field or counter after the change, including the persistence or resubmission step where settings only apply to new work.
-- Price decisions per useful outcome, such as per successful job, per served request, or per delivered training step, instead of per device or per port.
+## Case review: separate a bad path from configuration drift
+
+One node in a training group intermittently reports link errors during a long collective. Short tests pass, and the switch reports the port as up. The adapter team suspects firmware mismatch. Facilities suspects a bent fibre. The application team reports that failures occur only when this node participates. These explanations are all plausible, but the scope is informative: a single participant and load-dependent errors put the physical path or that node's pairing ahead of a cluster-wide application defect. A port-up status does not settle the question because it says nothing about error growth under sustained traffic.
+
+Capture the adapter identity, negotiated speed, firmware, switch port, cable type and route, and relevant error counters for the affected node and a healthy peer. Inspect connector cleanliness, bend radius, seating, and cable labels using the approved handling procedure. Compare configuration inventories before changing firmware. If errors increase with load on the affected path while the peer remains clean, replace or reseat only the identified cable in a maintenance window and repeat the same representative test. If the physical path is clean but settings differ, plan a controlled configuration correction across the required participants. If counters stay clean and the failure follows the workload rather than the node, return to process placement and software logs.
+
+A useful acceptance record includes before and after counters, exact endpoints, the change made, and a sustained collective result. Link negotiation after reseating is necessary but insufficient. Similarly, a firmware version match does not prove that queue, routing, or loss settings agree. Compare the complete relevant configuration against the approved baseline and test with enough duration to reproduce the original symptom. Keep rollback steps available because adapter and switch changes affect other jobs sharing the fabric.
+
+This resolution avoids replacing multiple components at once. If a cable correction removes the errors and the collective completes without the previous slowdown, record that evidence and continue monitoring. If it does not, restore the baseline where appropriate and move to the next evidence-supported layer. The sequence protects both diagnosis quality and production stability.
+
+:::predict One node accumulates link errors only under sustained collective load, while a peer stays clean. Should the team update firmware on every adapter immediately?
+No. Record and compare the affected path, inspect the cable and connectors, and compare firmware and settings with a healthy peer before making a scoped, approved change. A broad update would erase useful diagnostic separation and affect unrelated jobs.
+:::
 
 ## Summary
 

@@ -22,14 +22,13 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform ticket arrives after a training container that ran last week now fails with a library version error on a rebuilt node. The application team blames the framework, the systems team blames the driver, and neither side has recorded which layers are installed. You must produce a layer diagram for the node, name the owner of each layer, and state which reinstall or version change is safe before the next job window.
+:::
 
 ## What you need to know
 
 ### Core ideas for this decision
-
 
 **The GPU driver**: The NVIDIA driver exposes the GPU to the operating system and provides the kernel modules and user space libraries that higher layers call. It must match the kernel and the CUDA compatibility expectations of the installed software, and a mismatch usually appears low in the stack rather than inside application code. Check driver state before changing frameworks or containers.
 
@@ -52,16 +51,6 @@ A platform ticket arrives after a training container that ran last week now fail
 
 **Management and observability tools**: Tools such as nvidia-smi, DCGM, and cluster managers sit beside the runtime stack and report device state, health, and tenancy. They do not train models, but they prove which layers are actually present and whether a fault belongs to hardware or software. Use management tools to read stack state before changing it.
 
-Work in a fixed order: confirm the symptom, capture the current state with a read only command, make one small change, then repeat the same read only check to prove the state moved. That order matters because AI infrastructure reports different layers at once. A GPU can be present yet unused, a pod can be ready yet the training job can still fail, and a switch port can be up while the fabric route is wrong. Separating those layers prevents the common error of fixing the loudest symptom while leaving the cause untouched. Record the before and after output in the ticket, including the exact command, so a reviewer can reproduce the result without logging in again.
-That discipline also applies to neighbouring systems. A change that looks local on one node can alter shared drivers, fabric settings, or scheduler policy for every job that follows, so the ticket record should name the blast radius before the change is approved. Prefer the narrowest reversible step, keep the previous values in the ticket, and re-run the identical read only check afterwards. When the result disagrees with expectation, the comparison itself becomes the evidence for the next step rather than a fresh guessing round.
-
-### Reading evidence and choosing safely
-
-Verification means more than seeing a zero exit code. Re-run the discovery command from the start of the ticket and compare fields, not just the headline. Check persistence where it matters: a driver setting that is not saved, a MIG profile that is not requested by the workload, or a route present only in one node will all pass a casual glance and fail later. Also check for side effects on the nearest neighbours, such as the other GPUs in the node, the other jobs in the queue, or the other tenants on the same fabric.
-Capacity decisions deserve the same treatment. Record the assumption behind every number, such as batch size, precision, device draw, or request rate, so a reviewer can recompute the result when conditions change. Infrastructure that was sized for one model generation is routinely asked to carry the next, and the recorded assumptions are the only honest way to predict the impact. Put the assumption and the measurement source in the ticket together, never the bare conclusion alone.
-
-A useful habit on a production estate is to print the current value before changing it and to keep that output with the ticket. Tools in this lesson are mostly read only while investigating, so a repeated check is cheap insurance. Where a command can modify state, state the target node, pod, device, or queue in full rather than relying on defaults, because schedulers, cron jobs, and rescue sessions often start somewhere unexpected. Prefer explicit names in scripts and job specifications, quote values that may contain spaces, and check the exit code of the previous command before chaining the next one. Those small habits prevent the classic accident where a relative assumption writes the fix to the wrong node or an untested setting reaches a healthy queue.
-
 ## How it works in practice
 
 On the rebuilt node, record the driver and device facts first, then check whether the toolkit compiler is even on this host. All four commands are read only.
@@ -75,21 +64,29 @@ ctk --version 2>/dev/null || nvidia-ctk --version 2>/dev/null || echo toolkit-ch
 
 The first two lines separate hardware presence from driver reporting: the device name and driver version in the query output are the facts to record in the ticket. The compiler check often fails on a runtime node even when CUDA libraries are present inside a container, which is a useful reminder that the host path and the container contents are different layers. If the driver query succeeds but the job still fails, the investigation moves up to library pairing or container device injection rather than driver reinstall. If the query fails, no framework change higher in the stack will help until the driver layer is repaired. Writing those two branches into the ticket prevents a long detour into application code when the lower layer is the one that moved.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Blaming the framework for a driver fault.** A device that nvidia-smi cannot see will not be fixed by changing Python packages.
 - **Assuming the container carries the driver.** Containers use the host driver through the toolkit, so host upgrades affect every image.
 - **Checking only the Python error.** Library version errors usually name the paired CUDA or cuDNN release that must be matched.
 - **Treating the compiler as the runtime.** nvcc may be absent on a node that still runs compiled workloads correctly.
 - **Reinstalling everything at once.** Change one layer, rerun the same query, and record which layer moved.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
+A driver version describes the host. An image digest identifies packaged software. If only one image fails on that host, compare the library and framework versions the application actually loads before proposing a fleet driver change.
+:::
 
-- For the nvidia software stack for ai environments, name the layer that owns the decision, such as hardware, driver, fabric, scheduler, or serving runtime, before choosing any tool or purchase.
-- Distinguish what each metric proves on its own from the combination that supports the conclusion, and reject options that promote evidence from the wrong layer.
-- Choose the mechanism that attacks the named bottleneck, whether that is device memory, fabric bandwidth, queueing, power, or model conversion, rather than the most powerful sounding option.
-- State the verification command and the expected field or counter after the change, including the persistence or resubmission step where settings only apply to new work.
-- Price decisions per useful outcome, such as per successful job, per served request, or per delivered training step, instead of per device or per port.
+### Incident evidence: isolate the compatibility boundary
+
+The rebuild ticket contains three useful observations. The host reports the expected GPU model and a driver version, the image digest differs from last week, and the application log names a missing CUDA library symbol. These facts support more than one story. A host driver regression could break applications, an image rebuild could have changed the CUDA user space libraries, and a framework dependency could have selected a different extension. The GPU being visible makes a hardware disappearance less likely, but it does not prove that the loaded user space stack is compatible.
+
+Compare the old and new image digests and inspect package or build manifests for the framework, CUDA runtime, and relevant libraries. Then compare the host driver reported by the same read only command on both nodes. If the driver is stable while only the image digest and library set changed, the image is the leading explanation. If the driver changed at the same time, reproduce with the previously approved image on a canary node before assigning cause. Do not infer the installed toolkit from `nvcc` alone. Runtime images can contain CUDA libraries without the compiler, and a host compiler version is not a complete account of container runtime compatibility.
+
+The resolution should follow the evidence boundary. Pin the known compatible image and test the actual application path in a controlled job. If the host driver is outside the documented compatibility range, plan a host change through normal maintenance because that driver is shared by every container on that node. If the application alone loaded an incompatible extension, rebuild the image with a matched framework and library set. Record image digest, driver version, command output, and job result so the next rebuild has a comparison point. A successful `nvidia-smi` proves device discovery, not that every library call will succeed.
+
+:::predict The rebuilt node reports the same GPU model and driver version as its peer, but only the new container image fails with an undefined CUDA library symbol; the image digest changed and the prior image still runs on the same host. Which layer should the operator investigate first, and what controlled check will distinguish it?
+Investigate the image’s framework and CUDA user space library pairing first. Compare the old and new image manifests, then run the same minimal application check with the pinned prior image on that host. Stable host driver evidence and success from the prior image localize the change to the rebuilt image.
+:::
 
 ## Summary
 

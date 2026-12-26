@@ -22,14 +22,13 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An operations review finds power alerts in one system, failed jobs in a notebook, fabric errors in a spreadsheet, and no single view that connects a slow training run to its cause. Each team monitored its own layer competently and the incident still took a day to localise. Your management design must join facility, cluster, job, and model signals into one incident workflow with named owners.
+:::
 
 ## What you need to know
 
 ### Core ideas for this decision
-
 
 **Facility layer signals**: Power draw, cooling temperatures, leak detection, and feed status report whether the hall can carry the current load safely. Facility alerts page immediately because they threaten hardware and every job in the affected row at once. Page facility faults before job faults.
 
@@ -50,16 +49,6 @@ An operations review finds power alerts in one system, failed jobs in a notebook
 
 **Incident workflow and ownership**: Each alert needs an owner, a runbook, and a correlation key that joins facility, cluster, job, and model records for the same time window. The workflow artefact is a timeline staff can reconstruct after the incident, not a pile of screenshots. Correlate signals by time and job identity.
 
-Exam questions on this topic reward sequencing. First identify what is actually visible, then choose the tool that owns that layer, then state the verification step. Distractors usually swap those steps: they reinstall a driver to fix a scheduling quota, restart a pod to fix a power cap, or check a single node to prove fabric health. If you can name the owner of each layer and the command that reads it, the correct option is usually the one that keeps those layers separate.
-A second habit protects the conclusion: separate what the tool measured from what the workload experienced. Device counters, pod states, and switch ports each describe one layer, and the user visible symptom lives at the join between layers. Writing the claim at the correct layer prevents the classic overstatement where a healthy link is reported as a healthy job, or a ready pod is reported as a serving model. Exam scenarios reward that precision because distractors routinely promote evidence from the wrong layer.
-
-### Reading evidence and choosing safely
-
-Read output literally. Fields such as utilisation, memory used, temperature, power draw, and fault codes each answer a narrow question, and none of them answers the others. A healthy utilisation value can hide a memory shortage, a running pod can still return application errors, and a link up state proves only that one port negotiated. Match each field to the claim you are making in the ticket, and you will avoid overstating what a single command proved.
-Documentation is part of the fix, not paperwork after it. The next engineer inherits the command, the before and after values, and the layer that moved, which is enough to reproduce the reasoning without repeating the incident. Keep screenshots out of the record when a field or a counter proves the point, and state the expected condition in advance so success is judged against a criterion rather than recognised by vibes after the fact.
-
-A useful habit on a production estate is to print the current value before changing it and to keep that output with the ticket. Tools in this lesson are mostly read only while investigating, so a repeated check is cheap insurance. Where a command can modify state, state the target node, pod, device, or queue in full rather than relying on defaults, because schedulers, cron jobs, and rescue sessions often start somewhere unexpected. Prefer explicit names in scripts and job specifications, quote values that may contain spaces, and check the exit code of the previous command before chaining the next one. Those small habits prevent the classic accident where a relative assumption writes the fix to the wrong node or an untested setting reaches a healthy queue.
-
 ## How it works in practice
 
 The layer sketch is the missing join in the ticket. Correlation keys at the end are what turn four competent dashboards into one incident timeline.
@@ -77,21 +66,33 @@ EOF
 
 The day long localisation happened because each layer reported truthfully about itself while nobody owned the joins. A thermal event throttling devices, a fabric error stalling steps, and a drift alert on the model can all belong to one incident or to three separate ones. Time, job, and node keys let the responder test those hypotheses in minutes. The workflow also needs paging rules by layer, because facility threats justify immediate response while a single job failure usually belongs in a queue. Designing those rules before the incident is the management deliverable.
 
-## Common pitfalls
+### Worked incident: correlate the facility alert to one training run
 
+Consider a synthetic ticket for node `gpu-07`. At 14:02, the facility monitor records a cooling alert for its row. At 14:03, the training job `train-481` reports a slower step time and the GPU clock sample falls. The scheduler queue depth remains at its normal recorded range, the node stays registered, and the fabric error count does not rise. These observations form a useful incident record because each one has a timestamp and an owner. They do not prove that the facility alert caused the job slowdown, but they make that hypothesis the first one to test.
+
+The facilities responder should confirm the affected row, current cooling status, and whether other nodes on that row show the same change. The platform responder should match the job ID and node ID to the GPU clock series and record whether other jobs on the node slowed at the same time. If several jobs on the affected row show a matching clock change, that broad scope supports a shared infrastructure issue. If only `train-481` slows while other jobs on the same node retain normal clocks, the job owner should inspect its workload and data path as well. A correlation key lets both teams compare the same interval instead of screenshots from unrelated windows.
+
+Capacity reporting should use the scheduler's allocatable healthy devices, not the physical inventory count. If a node is excluded from placement during the incident, the inventory is unchanged while usable capacity falls. The cluster dashboard should therefore label total installed devices separately from allocatable devices and show exclusions with a reason. This prevents a user from interpreting an idle but drained GPU as available for a new job. It also gives capacity planners a defensible number for queue forecasts.
+
+A complete incident record joins the alert, node, job, and affected interval. It includes the first alert time, clock and throughput changes, relevant queue and fabric observations, the owner contacted, and the resolution or next action. When model quality or latency also changes, attach those records to the same incident only if their timestamps and request or model identifiers support that relationship. A model alert that began earlier may be a separate issue. The team should preserve evidence before changing job placement or restarting work, because an intervention can erase the original symptom.
+
+The alert policy should make these handoffs explicit. Facility safety alerts page facilities immediately. Node health, fabric, storage, and scheduler issues go to the platform team with the affected node or queue attached. A single job's code failure includes its job ID and failure code and brings in the job owner. Model quality and request latency alerts go to the model owner, with platform support when infrastructure signals align. This routing reduces duplicate investigations and avoids asking a model owner to diagnose power equipment from an application dashboard.
+
+:::predict Evidence: a training job slows during a facility power alert; GPU clocks fall at the same timestamp, while the scheduler queue and fabric counters remain within their recorded ranges. Which owner should lead the first response?
+Facilities should lead the power event response, with the platform team correlating device clocks and job impact by timestamp, node, and job ID. The evidence aligns a facility signal with device throttling, while the normal queue and fabric views do not support starting with scheduler or network changes.
+:::
+
+:::warning Common pitfalls
 - **Four dashboards, no joins.** Local truth still produces global confusion.
 - **Counting inventory as capacity.** Allocatable healthy devices decide planning.
 - **Mixing platform and job faults.** Owners need failure codes that separate the two.
 - **Green servers, degraded model.** Model signals catch silent quality loss.
 - **Alerts without owners.** Unowned alerts become archived noise.
+:::
 
-## Exam focus
-
-- For ai data center management and monitoring essentials, name the layer that owns the decision, such as hardware, driver, fabric, scheduler, or serving runtime, before choosing any tool or purchase.
-- Distinguish what each metric proves on its own from the combination that supports the conclusion, and reject options that promote evidence from the wrong layer.
-- Choose the mechanism that attacks the named bottleneck, whether that is device memory, fabric bandwidth, queueing, power, or model conversion, rather than the most powerful sounding option.
-- State the verification command and the expected field or counter after the change, including the persistence or resubmission step where settings only apply to new work.
-- Price decisions per useful outcome, such as per successful job, per served request, or per delivered training step, instead of per device or per port.
+:::exam-lens Exam focus
+A power alarm establishes timing. Correlate it with rack scope, enforced limits and device clocks before attributing the slowdown to a facility event. Keep the facilities owner involved when the affected devices share a supply path.
+:::
 
 ## Summary
 

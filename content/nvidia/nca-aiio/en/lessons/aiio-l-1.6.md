@@ -22,14 +22,13 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A buyer compares a DGX system, a bare GPU board in a custom server, and a cloud instance offer as if they were interchangeable units of GPU. The finance team wants one price per GPU while engineering warns about support, fabric, and software differences. You must write a solution map that assigns each NVIDIA offering to its intended job and states what the integrated system buys beyond the device itself.
+:::
 
 ## What you need to know
 
 ### Core ideas for this decision
-
 
 **DGX systems as integrated platforms**: DGX systems package GPUs, CPUs, networking, storage paths, and software into a supported appliance for training and development. The premium over components buys validated pairing, support, and deployment speed rather than a different GPU chip. Buy DGX for a supported, ready platform.
 
@@ -51,15 +50,17 @@ A buyer compares a DGX system, a bare GPU board in a custom server, and a cloud 
 
 **BlueField DPUs and software**: BlueField data processing units offload networking, storage, and security functions from host CPUs and provide infrastructure services alongside the workload. The software stack that ships with these platforms, including CUDA, NIM, and enterprise AI software where licensed, is part of the solution rather than an afterthought. Count software and support in the solution price.
 
-Exam questions on this topic reward sequencing. First identify what is actually visible, then choose the tool that owns that layer, then state the verification step. Distractors usually swap those steps: they reinstall a driver to fix a scheduling quota, restart a pod to fix a power cap, or check a single node to prove fabric health. If you can name the owner of each layer and the command that reads it, the correct option is usually the one that keeps those layers separate.
-A second habit protects the conclusion: separate what the tool measured from what the workload experienced. Device counters, pod states, and switch ports each describe one layer, and the user visible symptom lives at the join between layers. Writing the claim at the correct layer prevents the classic overstatement where a healthy link is reported as a healthy job, or a ready pod is reported as a serving model. Exam scenarios reward that precision because distractors routinely promote evidence from the wrong layer.
-
 ### Reading evidence and choosing safely
 
-Read output literally. Fields such as utilisation, memory used, temperature, power draw, and fault codes each answer a narrow question, and none of them answers the others. A healthy utilisation value can hide a memory shortage, a running pod can still return application errors, and a link up state proves only that one port negotiated. Match each field to the claim you are making in the ticket, and you will avoid overstating what a single command proved.
-Documentation is part of the fix, not paperwork after it. The next engineer inherits the command, the before and after values, and the layer that moved, which is enough to reproduce the reasoning without repeating the incident. Keep screenshots out of the record when a field or a counter proves the point, and state the expected condition in advance so success is judged against a criterion rather than recognised by vibes after the fact.
+#### Case review: selecting a platform for a training team
 
-A useful habit on a production estate is to print the current value before changing it and to keep that output with the ticket. Tools in this lesson are mostly read only while investigating, so a repeated check is cheap insurance. Where a command can modify state, state the target node, pod, device, or queue in full rather than relying on defaults, because schedulers, cron jobs, and rescue sessions often start somewhere unexpected. Prefer explicit names in scripts and job specifications, quote values that may contain spaces, and check the exit code of the previous command before chaining the next one. Those small habits prevent the classic accident where a relative assumption writes the fix to the wrong node or an untested setting reaches a healthy queue.
+A research group asks procurement for “eight GPUs with support.” The request includes a target to train a model, a deadline, and a weekly budget, but it does not say who will integrate the node or own the software stack. The first quote is a DGX system. A second quote is an HGX based server from an established system vendor. A third quote lists eight accelerator cards and generic rack servers. The device count is similar, but the support boundaries are not.
+
+The team’s first explanation for the price gap is that the premium quote must contain faster GPUs. That claim is not supported by the quote. Compare the accelerator model and configuration before attributing a performance difference to the platform. Another explanation is that the lowest quote is equivalent because the cards have matching model names. It omits validation of the host, fabric, cooling, firmware, and the software image. Those omissions transfer work and risk to the buyer. A lower purchase price can therefore create a higher delivery cost when the team must reproduce a supported configuration itself.
+
+Resolve the decision by mapping duties to products. DGX is a complete, supported platform for an organization that values an integrated deployment and a clear vendor support path. HGX is a multi-GPU building block; a system vendor integrates it into a server, and the buyer should identify which vendor owns node validation. A custom card-based system can be appropriate when the organization has the engineering capacity to qualify all components and accepts responsibility for the resulting configuration. None of these labels alone proves that a workload will meet its target.
+
+The evidence needed to select among them is a workload profile, the required software and driver matrix, the network topology, rack power and cooling availability, and a written support statement. Estimate cost per completed training run, including engineering time and downtime exposure. If the team has no capacity to qualify firmware and fabric combinations, the integrated platform’s support boundary is material evidence. If it already operates a validated server fleet, a vendor-integrated HGX system may fit its process. This decision is about who supplies a tested system and who carries the integration responsibility, not just how many accelerators appear on the invoice.
 
 ## How it works in practice
 
@@ -79,21 +80,21 @@ lscpu | head -n 5; nvidia-smi -L
 
 The comparison in the ticket should be per supported training node, including fabric ports, host pairing, software, and support, not per device on a price list. A bare board can be the right choice for a vendor that integrates and supports the whole server, but it is not the same purchase as an appliance. Cloud instances move the integration to the provider while adding reservation and egress terms. Writing the solution map this way lets finance compare like with like and lets engineering state what support boundary each option creates.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Comparing price per GPU only.** Fabric, host, software, and support decide the usable system.
 - **Treating networking as an accessory.** Undersized fabric stalls expensive accelerators.
 - **Ignoring the host CPU.** Starved hosts leave accelerator capacity idle.
 - **Counting hardware without software.** Frameworks, libraries, and support are part of the delivered solution.
 - **Assuming appliance means no site work.** Power, cooling, and rack readiness remain the buyer job.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
+For a supported system and a custom build, ask who owns integration, qualification and recovery. Match each responsibility to an actual support term. A hardware quote alone says little about the time it will take the team to return a failed node to service.
+:::
 
-- For purpose and use cases of nvidia solutions, name the layer that owns the decision, such as hardware, driver, fabric, scheduler, or serving runtime, before choosing any tool or purchase.
-- Distinguish what each metric proves on its own from the combination that supports the conclusion, and reject options that promote evidence from the wrong layer.
-- Choose the mechanism that attacks the named bottleneck, whether that is device memory, fabric bandwidth, queueing, power, or model conversion, rather than the most powerful sounding option.
-- State the verification command and the expected field or counter after the change, including the persistence or resubmission step where settings only apply to new work.
-- Price decisions per useful outcome, such as per successful job, per served request, or per delivered training step, instead of per device or per port.
+:::predict A team receives comparable accelerator counts in a supported DGX quote and a lower priced custom server quote, but it has no staff assigned to validate firmware, cooling, and fabric. Which evidence should decide whether the custom quote is truly lower cost?
+Compare the delivered support and validation boundary, then include the engineering work and operational risk required to qualify the custom node. Matching accelerator names and counts do not establish equivalent systems. The custom option is only a defensible lower cost choice if the organization can validate and support the full configuration within its workload and availability requirements.
+:::
 
 ## Summary
 

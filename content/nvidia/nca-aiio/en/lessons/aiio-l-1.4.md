@@ -22,14 +22,13 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Finance asks why AI infrastructure spending jumped in two years while the maths behind neural networks is decades old. The board pack needs a driver based explanation that separates model ideas from the data volume, accelerator supply, software maturity, and cloud delivery that made large training practical. Your answer must avoid hype language and tie each driver to an infrastructure purchasing consequence.
+:::
 
 ## What you need to know
 
 ### Core ideas for this decision
-
 
 **Data availability**: Large labelled and unlabelled datasets, plus sensing and logging that capture behaviour at scale, gave modern methods far more examples to learn from. Infrastructure had to grow storage, ingest pipelines, and dataset versioning so training data could be reproduced rather than treated as a one off folder. Fund data pipelines alongside accelerators.
 
@@ -51,16 +50,6 @@ Finance asks why AI infrastructure spending jumped in two years while the maths 
 
 **Cost per useful result**: Adoption followed falling cost for a given model quality, driven by all the factors above together. Procurement that tracks only device price misses utilisation, failure waste, and staffing cost, which dominate the real cost per trained model. Measure cost per successful job, not device price.
 
-Start from the management plane the exam expects you to name correctly. Hardware, firmware, driver, container runtime, orchestrator, and application are related but they are not interchangeable, and each layer fails in its own way. When output disagrees, trust the layer closest to the symptom: check device state for a GPU symptom, check pod state for a scheduling symptom, and check fabric counters for a network symptom. Change one layer at a time, use the native tool for that layer, and avoid editing generated configuration directly when a command is provided to manage it.
-A second habit protects the conclusion: separate what the tool measured from what the workload experienced. Device counters, pod states, and switch ports each describe one layer, and the user visible symptom lives at the join between layers. Writing the claim at the correct layer prevents the classic overstatement where a healthy link is reported as a healthy job, or a ready pod is reported as a serving model. Exam scenarios reward that precision because distractors routinely promote evidence from the wrong layer.
-
-### Reading evidence and choosing safely
-
-When you verify, look for three agreements: the submitted configuration says what you intended, the running system reports the same value, and the user visible behaviour matches the ticket. Many AI settings are read once at job start, so a correct file with a stale job looks broken until the job is resubmitted, while a running setting that was never saved looks fixed until the next allocation. Naming which of those three agreements failed tells you whether to edit, resubmit, or restart, instead of repeating the same command and hoping the output changes.
-Documentation is part of the fix, not paperwork after it. The next engineer inherits the command, the before and after values, and the layer that moved, which is enough to reproduce the reasoning without repeating the incident. Keep screenshots out of the record when a field or a counter proves the point, and state the expected condition in advance so success is judged against a criterion rather than recognised by vibes after the fact.
-
-A useful habit on a production estate is to print the current value before changing it and to keep that output with the ticket. Tools in this lesson are mostly read only while investigating, so a repeated check is cheap insurance. Where a command can modify state, state the target node, pod, device, or queue in full rather than relying on defaults, because schedulers, cron jobs, and rescue sessions often start somewhere unexpected. Prefer explicit names in scripts and job specifications, quote values that may contain spaces, and check the exit code of the previous command before chaining the next one. Those small habits prevent the classic accident where a relative assumption writes the fix to the wrong node or an untested setting reaches a healthy queue.
-
 ## How it works in practice
 
 The figures are illustrative. The point is the denominator: wasted and idle accelerator hours raise the real cost per successful result even when the device price is fixed.
@@ -77,21 +66,80 @@ PY
 
 A driver based answer to finance should show which lever each purchase moves. Extra accelerators raise peak capacity but do not fix low utilisation, repeated failed jobs, or missing dataset pipelines. Software and scheduling improvements raise the useful fraction of the same hardware, which is often the cheapest capacity available. Cloud rental changes the question from purchase timing to reservation and egress management. Recording those drivers in the business case prevents the next cycle from repeating a hardware only explanation when the bottleneck has moved.
 
-## Common pitfalls
+### Read a funding comparison
 
+Suppose a team completed 40 comparable training runs last month for $8,000 and 48 this month for $12,000. Throughput rose by 20 percent, but the cost per completed run rose from $200 to $250. Ask whether the new models met a stricter quality target before treating the extra spend as waste. If the acceptance criteria stayed fixed, separate compute spent on failed runs from time reserved without work. Those losses call for different changes.
+
+:::warning Common pitfalls
 - **Crediting algorithms alone.** Data, compute, and tooling had to arrive together before large models became routine.
 - **Tracking device price only.** Idle and wasted accelerator time dominate unit economics.
 - **Buying accelerators without power headroom.** Facility limits can strand purchased capacity.
 - **Ignoring dataset operations.** Training quality and reproducibility depend on governed data pipelines.
 - **Treating cloud rental as free of lock in.** Egress and format choices shape the real switching cost.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
+Separate the ingredients of model improvement from the conditions for adoption. More compute can shorten an experiment if the data is usable and the training code can keep the devices busy. A deployment also needs an accepted quality measure, affordable operation and a team that can maintain it. If a question supplies only procurement totals, look for evidence of the missing stages. Count completed experiments that meet the quality bar and check how many reach the intended users. For a pilot, compare those releases with the previous workflow over the same period and count reversions separately.
+:::
 
-- For what drove recent ai improvement and adoption, name the layer that owns the decision, such as hardware, driver, fabric, scheduler, or serving runtime, before choosing any tool or purchase.
-- Distinguish what each metric proves on its own from the combination that supports the conclusion, and reject options that promote evidence from the wrong layer.
-- Choose the mechanism that attacks the named bottleneck, whether that is device memory, fabric bandwidth, queueing, power, or model conversion, rather than the most powerful sounding option.
-- State the verification command and the expected field or counter after the change, including the persistence or resubmission step where settings only apply to new work.
-- Price decisions per useful outcome, such as per successful job, per served request, or per delivered training step, instead of per device or per port.
+### Incident evidence: explain adoption without a single cause
+
+A finance review sees accelerator spending rise while the core mathematics of neural networks predates the current purchasing cycle. The first proposed explanation credits new algorithms alone. A second points to larger datasets and more available compute. A third argues cloud access and mature software lowered the entry cost for teams that could not operate a large cluster. The financial record includes increased storage and power bills, shorter experiment cycles, and more teams using managed capacity. Together these observations argue for interacting drivers rather than one breakthrough.
+
+Separate capability from adoption. Data availability supplies examples and requires ingest, storage, governance, and reproducibility. Accelerators increase feasible compute but also require power, cooling, fabric, and operations staff. Algorithmic and software improvements can use that compute more effectively and make pretrained components easier to adapt. Cloud delivery changes the timing of access and shifts some capital cost into usage, reservation, and data movement charges. Each driver has a distinct evidence trail in the budget and platform telemetry.
+
+To resolve the purchase question, compare cost per useful result across representative workloads. Include failed runs, idle time, utilization, storage, egress, and staffing assumptions. If accelerators increased but completed useful jobs did not, the evidence points toward utilization or pipeline constraints. If useful throughput rose while per-job cost remained acceptable, capacity may be justified. A short pilot with recorded workload and cost assumptions is stronger than extrapolating from a peak benchmark. Keep data pipeline and software investment visible beside hardware. This lets the next review determine whether adoption widened because hardware became faster, access became easier, or the whole operating system became more productive.
+
+```oca-lab
+{
+  "id": "aiio-l-1.4-branch-ops",
+  "type": "branch",
+  "title": "Assess a request for more accelerators",
+  "prompt": "Test the funding proposal against useful work completed.",
+  "start": "inspect",
+  "nodes": {
+    "inspect": {
+      "prompt": "A team doubled its accelerator inventory. Completed runs stayed flat. Queue logs show hours of unused reservations even for jobs with verified datasets. What should finance request for this cohort?",
+      "choices": [
+        {
+          "label": "Pilot a shorter reservation window while keeping capacity and dataset versions fixed.",
+          "verdict": "best",
+          "outcome": "Finance can isolate how reservation policy affects usable capacity.",
+          "explain": "The finance review can compare idle reservations and completed jobs after one utilization change without obscuring the cause.",
+          "next": "verify"
+        },
+        {
+          "label": "Buy more devices immediately and count the new inventory as a productivity gain.",
+          "verdict": "avoid",
+          "outcome": "The proposal increases spending without explaining the unused hours.",
+          "explain": "Buying hardware while leaving dataset failures and idle reservations unresolved does not test the stated adoption constraint."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "The pilot releases idle reservations earlier. What result would support applying the policy more widely?",
+      "choices": [
+        {
+          "label": "Use the successful policy update as the sole acceptance criterion.",
+          "verdict": "avoid",
+          "outcome": "The policy is active but its economic impact remains unknown.",
+          "explain": "A completed command does not show that useful model work increased or unit cost improved."
+        },
+        {
+          "label": "Compare successful runs, idle hours and cost per completed run for equivalent workloads.",
+          "verdict": "best",
+          "outcome": "The review measures useful output against actual spending.",
+          "explain": "Successful jobs and cost per useful result verify whether the funding change addressed the recorded constraint."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict Accelerator purchases doubled, but completed training jobs stayed flat; scheduler records show long idle reservations and repeated failures caused by unavailable versioned datasets. What should the next funding review prioritize?
+Prioritize dataset pipeline reliability and reservation utilization, then measure successful job throughput and cost again. The evidence shows idle and failed capacity, so another hardware purchase is not yet supported.
+:::
 
 ## Summary
 

@@ -22,14 +22,13 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A hall designed for general server racks refuses a new training row because the power strips and cooling capacity were sized for a different era. The facilities team must translate accelerator draw into rack density, cooling method, and monitoring points before the hardware order is placed. Your note must show the arithmetic and the failure mode each control protects against.
+:::
 
 ## What you need to know
 
 ### Core ideas for this decision
-
 
 **Rack power density**: AI racks draw far more power per rack than general purpose rows because accelerators concentrate compute in a small volume. Planning in average building load hides the local limit that actually trips first, so density per rack and per row is the planning unit. Plan power per rack and per row, not per building.
 
@@ -49,16 +48,6 @@ A hall designed for general server racks refuses a new training row because the 
 
 **Thermal monitoring and throttling**: Sensors track inlet, device, and coolant temperatures, and devices reduce clocks when limits approach, protecting hardware at the cost of throughput. A workload that slows without errors often needs a thermal explanation checked before software theories. Read temperature and clocks together under load.
 
-Start from the management plane the exam expects you to name correctly. Hardware, firmware, driver, container runtime, orchestrator, and application are related but they are not interchangeable, and each layer fails in its own way. When output disagrees, trust the layer closest to the symptom: check device state for a GPU symptom, check pod state for a scheduling symptom, and check fabric counters for a network symptom. Change one layer at a time, use the native tool for that layer, and avoid editing generated configuration directly when a command is provided to manage it.
-A second habit protects the conclusion: separate what the tool measured from what the workload experienced. Device counters, pod states, and switch ports each describe one layer, and the user visible symptom lives at the join between layers. Writing the claim at the correct layer prevents the classic overstatement where a healthy link is reported as a healthy job, or a ready pod is reported as a serving model. Exam scenarios reward that precision because distractors routinely promote evidence from the wrong layer.
-
-### Reading evidence and choosing safely
-
-When you verify, look for three agreements: the submitted configuration says what you intended, the running system reports the same value, and the user visible behaviour matches the ticket. Many AI settings are read once at job start, so a correct file with a stale job looks broken until the job is resubmitted, while a running setting that was never saved looks fixed until the next allocation. Naming which of those three agreements failed tells you whether to edit, resubmit, or restart, instead of repeating the same command and hoping the output changes.
-Documentation is part of the fix, not paperwork after it. The next engineer inherits the command, the before and after values, and the layer that moved, which is enough to reproduce the reasoning without repeating the incident. Keep screenshots out of the record when a field or a counter proves the point, and state the expected condition in advance so success is judged against a criterion rather than recognised by vibes after the fact.
-
-A useful habit on a production estate is to print the current value before changing it and to keep that output with the ticket. Tools in this lesson are mostly read only while investigating, so a repeated check is cheap insurance. Where a command can modify state, state the target node, pod, device, or queue in full rather than relying on defaults, because schedulers, cron jobs, and rescue sessions often start somewhere unexpected. Prefer explicit names in scripts and job specifications, quote values that may contain spaces, and check the exit code of the previous command before chaining the next one. Those small habits prevent the classic accident where a relative assumption writes the fix to the wrong node or an untested setting reaches a healthy queue.
-
 ## How it works in practice
 
 The arithmetic is deliberately transparent: eight devices at an illustrative draw plus host and overhead gives the rack figure, and the row budget then yields a rack count. Replace the constants with vendor figures for the actual hardware during design.
@@ -75,21 +64,29 @@ nvidia-smi --query-gpu=temperature.gpu,power.draw,clocks.sm --format=csv
 
 The facilities error in the ticket was planning from building averages while the binding constraint sat at rack and row level. The calculation forces the conversation into kilowatts per rack, where cooling method and distribution choices become unavoidable. The device query adds the operational half: temperature, power draw, and clocks together show whether the installed system is protecting itself by slowing down. Procurement should therefore freeze the power and cooling design before the hardware arrival date, because retrofitting a hall around delivered racks is the expensive path.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Planning from building averages.** Rack and row density trip before totals do.
 - **Sizing for idle draw.** Peaks under training load decide feed and cooling capacity.
 - **Ignoring throttling signals.** Slow clocks with high temperature point at cooling, not code.
 - **Adding liquid cooling without operations.** Coolant care and leak response become permanent duties.
 - **Forgetting single feed loss.** Distribution must survive the failure it is meant to absorb.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
+A hall average can conceal a hot rack. Match inlet conditions and per-device telemetry to the location and time of the slowdown. Ask facilities to compare the loaded rack with its neighbours. A local airflow problem and an enforced power limit can both reduce clock rates, so check the recorded limiting condition and power draw before recommending a cooling change.
+:::
 
-- For power and cooling in the ai data center, name the layer that owns the decision, such as hardware, driver, fabric, scheduler, or serving runtime, before choosing any tool or purchase.
-- Distinguish what each metric proves on its own from the combination that supports the conclusion, and reject options that promote evidence from the wrong layer.
-- Choose the mechanism that attacks the named bottleneck, whether that is device memory, fabric bandwidth, queueing, power, or model conversion, rather than the most powerful sounding option.
-- State the verification command and the expected field or counter after the change, including the persistence or resubmission step where settings only apply to new work.
-- Price decisions per useful outcome, such as per successful job, per served request, or per delivered training step, instead of per device or per port.
+## Case review: distinguish capacity from a device fault
+
+During a two hour training window, the facilities dashboard shows the row at 68 percent of its electrical limit, but the job reports a 19 percent drop in completed steps per minute. The first competing explanation is that the software update changed kernel efficiency. The second is that one rack reaches a local thermal limit even while the row average looks safe. The ticket also records that inlet temperature is stable, GPU temperature rises across the run, and SM clocks fall at the same time that power draw approaches the configured cap. These readings support a local thermal or power constraint more strongly than a general code regression. A row average cannot dismiss a hot rack, and a temperature reading without a clock trend cannot establish throttling.
+
+The administrator compares the same workload before and after the slowdown, on the same node count and software image. Device power and temperature are sampled with `nvidia-smi`; rack PDU readings and cooling telemetry are aligned to the same timestamps. If PDU draw remains within allocation while device temperature rises and clocks fall, inspect airflow, coolant delivery, and the affected rack before changing application settings. If clocks remain stable but the PDU reaches its protective limit, review peak sizing and feed design with facilities. If both remain normal, the software hypothesis deserves a controlled test. This ordering avoids turning a facilities incident into an unmeasured software change.
+
+The practical resolution is a bounded change ticket: name the rack, record ambient and device readings, state the expected clock and temperature behaviour, and validate during representative load. A single cool idle reading is not proof because throttling appears under sustained demand. Do not infer a building expansion requirement from one node either. Compare the affected rack with a peer rack under equivalent work, then escalate only the measured difference. The case demonstrates why power, cooling, workload throughput, and clock behaviour need a common timeline before an owner is assigned.
+
+:::predict A rack shows rising GPU temperature and falling clocks under training, while the hall average stays within its limit. What evidence should determine whether facilities or software owns the first investigation?
+Compare timestamped device temperature, clocks, power draw, rack PDU load, and cooling telemetry against an equivalent peer rack under the same workload. The co-occurring temperature rise and clock reduction support a local thermal constraint; the hall average does not rule it out. Escalate to facilities first if the local readings diverge, then revisit software only if the physical evidence remains normal.
+:::
 
 ## Summary
 
