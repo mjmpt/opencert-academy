@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform repository has several contributors editing HCL with different editor settings. Reviewers spend time on whitespace changes mixed with logic changes, and CI reports inconsistent files. The team adopts terraform fmt before review and a non-writing formatting check in CI so diffs stay readable and style is predictable.
+:::
 
 ## What you need to know
 
@@ -96,13 +96,26 @@ For a large repository, run the formatting check against the same directory tree
 
 A formatting-only review should show whitespace and canonical layout changes, not changes to expressions or resource values. If the diff includes semantic edits, separate them before approval so the reviewer can assess behavior independently. On a branch with several modules, use the repository's intended root and check the formatter version used by automation. A clean formatter result is evidence of style consistency, not a substitute for `terraform validate` or a plan.
 
-## Common pitfalls
 
+### Diagnostic review
+
+### Worked diagnostic: CI passes formatting but misses a nested module
+
+The root module’s `terraform fmt -check` passes in CI, but a reviewer finds a formatting-only diff in `modules/network/main.tf`. Local instructions tell contributors to run recursive formatting from the repository root. The CI job invoked the default command from a subdirectory, so its scope did not include the nested module. This is a gate-scope mismatch, not evidence that the file is already formatted. The pull request also changes a resource argument, so the reviewer must keep mechanical formatting separate from behavioral edits.
+
+Record the CI working directory, exact Terraform CLI version, formatter command, and file tree covered by that job. Run a non-writing diff check against the intended module tree with the same CLI version. Have the contributor format the owned files locally with the expected recursive scope, inspect the diff, and separate formatter-only changes if that helps reviewers isolate the HCL behavior change. Update CI to use the documented repository root and recursive check if nested modules are in scope. Rerun the gate on the exact revised commit; do not infer scope from the workflow label.
+
+Then run validation separately and use a plan for infrastructure effects. Formatting checks canonical layout only. A clean formatter result does not prove syntax validity, provider compatibility, or safe actions. Keep the output clear about the checked directory and Terraform version so future maintainers can reproduce the result. If generated or vendored Terraform files exist, explicitly document whether the formatter owns them before expanding the scope.
+:::predict Evidence: CI reports a clean root formatting check, but `modules/network/main.tf` fails the same-version local recursive check. What should be corrected?
+Align CI’s working directory and recursive scope with the repository’s intended tree, format and review the owned files, and rerun the gate on the revised commit. Run validation and planning as separate checks.
+:::
+:::warning Common pitfalls
 `terraform fmt -check -recursive` is suitable for CI because it reports files that need formatting without rewriting the checkout. Run `terraform fmt -recursive` locally when you intend to change files, then inspect the diff. Formatting does not validate expressions, initialize providers, or contact the remote API. A CI job that only checks formatting should report that scope plainly.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 Formatting can create a large diff when previously inconsistent files are included. Keep mechanical formatting separate from semantic edits when review clarity matters, and include only the module tree intended by the change. If generated or vendored Terraform files are present, choose the directory scope deliberately so the command does not rewrite files the team does not own.
+:::
 
 ## Summary
 

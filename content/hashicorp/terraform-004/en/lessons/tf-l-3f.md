@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A project team is closing a temporary integration environment after a migration rehearsal. The environment contains several Terraform-managed resources, but a shared DNS zone is managed by a different stack. The operator must identify the exact state scope, review a destroy plan, obtain approval, and verify that only the temporary environment is removed.
+:::
 
 ## What you need to know
 
@@ -94,13 +94,26 @@ Retirement work also has a sequencing problem. A database may need an export bef
 | terraform destroy -target ADDRESS | Target and dependencies | Exceptional narrow recovery |
 | terraform apply FILE | Operations in saved plan | Execute reviewed destroy plan |
 
-## Common pitfalls
 
+### Diagnostic review
+
+### Worked diagnostic: a destroy plan includes shared DNS
+
+A retirement ticket covers a temporary test environment. The destroy plan lists the test compute and storage resources, but it also includes a shared DNS zone used by another application. The operator expected that zone to belong to a separate state. The plan is evidence of the selected configuration’s managed scope, not a decision that every listed object is disposable. The shared-zone deletion must not be approved until ownership and context are resolved.
+
+Stop before destroy. Record the backend, workspace, root module, provider account identity, resource addresses, and plan artifact. Confirm the zone owner and inspect the state mapping and configuration references using read-only commands. Compare the current context with the temporary environment’s expected state and the shared DNS owner’s records. If the wrong workspace or backend is active, correct the context and generate a new destroy plan. If the current state legitimately manages the zone, pause retirement and coordinate an ownership migration or explicit retention plan. Do not use `-target` merely to make the plan look acceptable without understanding the broader state relationship.
+
+Once scope is corrected and approved, inspect a fresh plan for expected removals only. If using a saved destroy plan, bind approval to that exact file and apply it through `terraform apply`. Afterward, verify the test resources are absent and the shared DNS service remains available. Keep the retirement ticket, plan summary, and verification evidence together. The correct scope is established by backend, workspace, state ownership, and business dependencies, not by the command name alone.
+:::predict Evidence: a temporary-environment destroy plan includes a shared DNS zone that another application uses. What should be confirmed before teardown?
+Stop and verify backend, workspace, state ownership, provider identity, and the DNS owner’s dependency. Correct context or coordinate ownership and retention before generating a newly reviewed destroy plan.
+:::
+:::warning Common pitfalls
 Destroy mode targets all objects managed by the selected configuration and workspace. It does not mean every object in the cloud account will be deleted, and it does not necessarily remove external dependencies that Terraform does not manage. Confirm the backend, workspace, and resource inventory before creating the destroy plan. For a single-object retirement, compare targeted or configuration-driven approaches with the broader destroy scope and follow the team's approved process.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 A speculative `terraform plan -destroy` exposes proposed removals without executing them. Review data retention, DNS cutover, dependent services, and any object that must survive the teardown. If the plan is saved, protect the artifact and ensure the apply step uses that exact reviewed file. After completion, verify both the Terraform state and the external service inventory; a successful command alone may not establish that an independently managed dependency was handled.
+:::
 
 ## Summary
 

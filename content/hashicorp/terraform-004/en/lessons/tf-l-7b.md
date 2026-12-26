@@ -41,9 +41,9 @@
   "status": "draft"
 }
 ---
-## Scenario
-
+:::brief Scenario
 A platform engineer receives a drift alert for a database instance, but the console name differs from the name used in Terraform. Before opening a change, the engineer must identify the managed address, inspect the recorded attributes, and avoid exposing sensitive state in the ticket.
+:::
 
 ## What you need to know
 
@@ -102,20 +102,55 @@ Use `terraform state list` to discover addresses in the currently selected state
 | terraform plan | Proposed actions after comparison | May refresh state data |
 | terraform state rm | Removes a binding from state | Yes |
 
-## Common pitfalls
+### Worked diagnostic: inspect one address without exposing state
 
+The operator lists state addresses and finds `module.data.aws_db_instance.primary["main"]`. `terraform state show` for that exact address returns the expected instance identifier, but also includes a sensitive connection attribute. The output is a record from the selected state, not a fresh guarantee about the live database. Keep the output in a restricted terminal, and do not paste it into a broad-access ticket. If the question is whether Terraform proposes changing the database, use a plan in the verified workspace and review its actions; do not infer drift from the state snapshot alone. Record only the address, workspace, non-sensitive identifier, and relevant plan summary needed for the incident.
+
+```oca-lab
+{
+  "id": "tf-l-7b-state-inspection",
+  "type": "branch",
+  "title": "Inspect one Terraform state instance",
+  "prompt": "Use the full address, then handle recorded values safely.",
+  "start": "address",
+  "nodes": {
+    "address": {
+      "prompt": "`terraform state list | grep database` returns `module.data.aws_db_instance.primary[\"main\"]`. Which address should be inspected?",
+      "choices": [
+        {"label": "Run `terraform state show aws_db_instance.primary` and assume the root address is equivalent.", "verdict": "avoid", "outcome": "Drop the module and instance-key context", "explain": "The listed binding includes the `module.data` path and `main` instance key. Omitting either can inspect a different address or fail."},
+        {"label": "Quote and inspect the exact address `module.data.aws_db_instance.primary[\"main\"]` in the verified workspace.", "next": "sensitive", "verdict": "best", "outcome": "Preserve the complete state address", "explain": "The full address identifies the exact tracked instance, and quoting prevents the shell from interpreting its brackets."}
+      ]
+    },
+    "sensitive": {
+      "prompt": "The state output includes a sensitive connection value, and the ticket asks whether Terraform proposes replacing the instance. What evidence should be shared?",
+      "choices": [
+        {"label": "Run a plan in the verified workspace and share its relevant action summary and non-sensitive address, keeping raw state output restricted.", "verdict": "best", "outcome": "Answer the plan question without disclosing state values", "explain": "State show is recorded data, not a proposed action. A plan addresses reconciliation, while restricting the raw output protects the sensitive attribute."},
+        {"label": "Paste the full state output into the shared ticket so reviewers can decide whether replacement is planned.", "verdict": "avoid", "outcome": "Expose sensitive state without answering the plan question", "explain": "The dump may reveal credentials or connection data and does not itself show the proposed action. Share only necessary plan evidence."}
+      ]
+    }
+  },
+  "trademark": "Illustrative, simulated Terraform state inspection exercise."
+}
+```
+
+:::predict `terraform state show` displays the expected database identifier and a sensitive connection attribute. The ticket asks whether a remote change is planned. Is the displayed state enough, and what should be shared?
+No. State show displays recorded attributes and does not by itself establish the live difference or proposed action. Verify workspace context and inspect a plan. Keep sensitive output restricted; share the full address and only the non-sensitive evidence needed for review.
+:::
+
+:::warning Common pitfalls
 - Assuming state list is a live cloud inventory. It lists instances in the selected state.
 - Forgetting module paths or instance keys. Copy the full address exactly.
 - Treating state show output as current remote truth. Compare with a plan or provider read.
 - Pasting sensitive attributes into a broad-access ticket. Share only necessary evidence.
 - Running state rm to silence drift. It changes Terraform ownership records, not the remote object.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select state list or state show based on the information needed.
 - Confirm backend and workspace before interpreting an address.
 - Distinguish stored state from refreshed provider data and a plan.
 - Recognize which state commands are read-only and which mutate bindings.
+:::
 
 ## Summary
 

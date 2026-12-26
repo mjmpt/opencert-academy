@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A digital services firm has enabled SAML for its GitHub organization, but enforcement is still off while users test the connection. A compliance review now requests mandatory SAML and two-factor authentication (2FA). The membership list includes employees, outside maintainers, billing managers, and a bot account without an IdP identity. The administrator must prepare the rollout so the policy does not unexpectedly remove people needed for an active release.
+:::
 
 ## What you need to know
 
@@ -90,21 +90,75 @@ For a production rollout, define a stop condition before opening the settings pa
 
 After enforcement, check the result using ordinary user paths. Ask a member to sign in, complete SSO, open a repository they should be able to read, and perform a permitted task. Separately check an outside collaborator and an automation identity. Record whether each test failed at GitHub sign-in, the IdP, organization access, or repository authorization. That distinction prevents a common overreaction: disabling a control that is working correctly when the actual problem is a missing role or stale identity assignment.
 
-## Common pitfalls
+At the change review, the IdP connection test succeeds and a pilot member can sign in through SAML. A second member can still use an existing GitHub session without being redirected. The team has enabled SAML but has not yet enforced it. One proposal is to switch enforcement on immediately; another is to verify recovery and linked identities first. The evidence supports a staged decision. Confirm that the pilot population is correctly linked, that members know how to authorize personal accounts, and that the organization has documented recovery access before enforcement. Test the member experience with a fresh session and record which step redirects to the IdP. Existing session behavior alone is not proof that SAML is broken. Enforcement changes the access requirement and can affect members who have not linked or authorized their accounts. Keep the rollout audience narrow while support staff observe sign-in results. If a member fails, capture the exact account, organization, time, and SAML response context available to the administrator. Resolve identity linking or IdP assignment before broad enforcement. The change ticket should state the current mode, target mode, pilot evidence, recovery owner, and rollback decision. This separates a successful connection test from readiness to require SAML for everyone.
 
+```oca-lab
+{
+  "id": "github-admin-l-002-case",
+  "type": "branch",
+  "title": "SAML enforcement readiness",
+  "prompt": "Use the evidence visible in each node to select the best administrative action.",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "An IdP connection test succeeds. Two pilot members can sign in; one member has not completed authorization. Enforcement is off. What should happen before rollout?",
+      "choices": [
+        {
+          "label": "Resolve the unlinked member path and verify recovery ownership before enforcement.",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "The known access gap is addressed",
+          "explain": "A connection test does not establish member linkage or readiness."
+        },
+        {
+          "label": "Enforce now because the connection test proves every member can enter.",
+          "verdict": "avoid",
+          "outcome": "The known gap remains",
+          "explain": "The test does not establish all member accounts are linked."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "All pilot members now complete fresh sign-ins. What evidence should close the readiness check?",
+      "choices": [
+        {
+          "label": "Record fresh sign-ins, target population coverage, recovery owner, and current and target enforcement states.",
+          "verdict": "best",
+          "outcome": "The change record captures readiness evidence",
+          "explain": "These observations document the pilot and the access requirement being changed."
+        },
+        {
+          "label": "Treat no support complaints as proof every account is linked.",
+          "verdict": "avoid",
+          "outcome": "Coverage remains unverified",
+          "explain": "Silence does not prove that the target population completed setup."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative GitHub administration exercise. GitHub is a trademark of GitHub, Inc. OpenCert Academy is not affiliated with or endorsed by GitHub."
+}
+```
+
+:::predict The SAML pilot succeeds for everyone except one member. What should happen before enforcement?
+SAML works for the pilot, but one member is not authorized. Resolve that gap and confirm recovery ownership before enforcement.
+:::
+
+:::warning Common pitfalls
 - **Enforcing before checking who has authenticated.** Unlinked members may be removed. Pilot and review the impact list first.
 - **Confusing authentication with authorization.** A valid SAML session does not automatically grant repository permissions.
 - **Assuming 2FA replaces SAML.** The controls protect different parts of the access path and may both apply.
 - **Ignoring service and bot identities.** Identities without the expected external identity or second factor can disrupt automation or be removed.
 - **Losing recovery codes.** Store them securely and make the recovery owner known before enforcement.
 - **Applying personal-account 2FA guidance to EMU.** Confirm the enterprise account model and feature eligibility.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain the difference between enabling and enforcing SAML.
 - Predict membership and access effects of SAML and 2FA enforcement.
 - Sequence configuration testing, user enrollment, recovery preparation, and enforcement.
 - Separate IdP authentication failures from organization or repository authorization failures.
+:::
 
 ## Summary
 

@@ -41,9 +41,9 @@
   "status": "draft"
 }
 ---
-## Scenario
-
+:::brief Scenario
 A distributed engineering group wants plans and applies to run in a shared controlled environment instead of on each engineer’s laptop. A workspace already has cloud credentials and variables configured. The team must connect its CLI workflow to that workspace and understand what happens when it submits a run.
+:::
 
 ## What you need to know
 
@@ -116,20 +116,28 @@ In remote execution mode, HCP Terraform runs the operation in the workspace's re
 | HCP Terraform remote run | HCP Terraform execution environment | Workspace run history and shared controls |
 | Local-only workflow | Operator machine | Local state and local process context |
 
-## Common pitfalls
+### Worked diagnostic: wait for the remote run's final state
 
+The engineer runs `terraform plan` from a directory connected to `payments-prod`. The CLI queues a remote run and streams a successful plan, but the HCP Terraform run page still shows an approval pending and no apply completion. Do not treat CLI submission or a clean plan as evidence that infrastructure changed. Confirm organization, workspace, working directory, and the plan's targeted account and addresses. Review the plan in the remote run, follow the configured approval path, and verify the final run status after authorization. If no run appears, inspect workspace connection and execution settings before changing credentials. The workspace's variables and credentials are part of the remote execution context; local shell values may not be the values the run uses.
+
+:::predict The CLI streams a clean `payments-prod` plan, while the HCP Terraform run page shows approval pending. Can the engineer report that the apply succeeded?
+No. A plan and queued remote run are not a completed apply. Verify the workspace and plan target, follow the configured approval path, and check the final run status before reporting infrastructure changes.
+:::
+
+:::warning Common pitfalls
 - Confusing remote state storage with remote execution. Confirm the run workflow.
 - Using the wrong organization or workspace name. Verify the target before initialization.
 - Assuming a successful CLI submission means apply succeeded. Inspect final run status.
 - Depending on local files or credentials that are unavailable remotely. Check the execution context.
 - Approving a run without reviewing its plan and workspace variables. Treat it as a change.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the cloud configuration that connects CLI use to HCP Terraform.
 - Describe where remote runs execute and how the workspace is selected.
 - Distinguish remote execution from remote state storage.
 - Explain how run history and plan review support collaboration.
+:::
 
 ## Summary
 

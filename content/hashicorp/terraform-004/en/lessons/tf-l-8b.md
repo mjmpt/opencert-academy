@@ -41,9 +41,9 @@
   "status": "draft"
 }
 ---
-## Scenario
-
+:::brief Scenario
 A security review finds that every engineer has broad access to production workspaces, and an untagged public endpoint was proposed in a recent plan. The platform team must narrow access, apply a consistent policy, and preserve a workable approval path for routine development.
+:::
 
 ## What you need to know
 
@@ -101,20 +101,28 @@ Separate the permission to edit configuration from the permission to approve or 
 | Advisory policy | Does the plan violate a rule? | Reports a finding without blocking |
 | Hard-mandatory policy | May this plan apply under the rule? | Blocks on failure unless an allowed override applies |
 
-## Common pitfalls
+### Worked diagnostic: separate policy evaluation from human approval
 
+A production run is blocked because a mandatory policy rejects a public network rule. The contributor can edit configuration but cannot approve runs. These are separate controls: changing team permissions would not make the plan compliant, and changing the policy assignment could broaden risk. Preserve the policy result and affected resource address, then compare the rule with the approved security requirement. Correct the configuration or request a narrowly reviewed exception if the policy supports one. Test the change against compliant and intentionally non-compliant plans in the intended scope before broadening enforcement. Keep run approval with the authorized reviewer and confirm that the policy set applies to the target workspace.
+
+:::predict A production plan is blocked by a mandatory policy on a proposed public network rule. The author can edit code but lacks apply approval. Should the team grant broader permissions to clear the run?
+No. Permission to approve and policy compliance are separate. Review the rejected resource against the security requirement, correct the configuration or follow the approved exception process, and keep approval with the authorized reviewer. Confirm the policy assignment is scoped to the intended workspace.
+:::
+
+:::warning Common pitfalls
 - Giving organization-level admin access to solve a workspace-level task. Scope permissions narrowly.
 - Assuming source review replaces plan review. Review the actual plan and run context.
 - Treating advisory and hard-mandatory policies as equivalent. Check enforcement behavior.
 - Deploying a policy without testing valid and invalid plans. Test before broad assignment.
 - Assuming policy checks replace runtime security monitoring. They evaluate planned changes.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish organization, project, and workspace scopes.
 - Explain how teams and permissions govern actions.
 - Compare advisory and mandatory policy enforcement.
 - Describe how policy results affect a remote run and apply.
+:::
 
 ## Summary
 

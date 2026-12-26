@@ -40,9 +40,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company’s product team receives a Dependabot alert for an outdated authentication library shortly before a release freeze. The alert offers a patched version, but the team has not tested that version against its integration suite. At the same time, a researcher privately reports a separate vulnerability in a public repository. The administrator must preserve a triage trail, make a controlled dependency change, and route the report through a private disclosure process.
+:::
 
 ## What you need to know
 
@@ -94,22 +94,77 @@ A high-severity dependency alert in an internet-facing service should be routed 
 | Private vulnerability reporting | Gives a researcher a private route to repository maintainers | Validate, fix, coordinate, and disclose responsibly |
 | `SECURITY.md` | Tells people how to report security issues | Does not itself enable GitHub private reporting |
 
-## Common pitfalls
+:::predict The alert names package `northstar-auth` in the production lock file at version 4.2.1. A merged update pull request changes a development manifest only, and the alert timeline has no fixed event. The release manager says the merge closed the work. What is the next best action?
+A release owner reports that a Dependabot alert remains open after a security update pull request merged. The evidence must be interpreted with the alert, policy, identity, or network context described above. The administrator should choose the narrowest supported correction, preserve the relevant audit evidence, and verify the outcome against the original symptom. The specific resolution in this case follows from the observed record, not from assumptions about what usually fails.
+:::
 
+```oca-lab
+{
+  "id": "github-admin-021-case-branch",
+  "type": "branch",
+  "title": "Triage the dependency alert",
+  "prompt": "Read the complete evidence at each node before choosing. Each decision has one best action and one action to avoid.",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "A dependency alert names `northstar-auth` 4.2.1 in the production lock file. The merged pull request changed only a development manifest, and the alert timeline still has no fixed event. Choose the next triage action.",
+      "choices": [
+        {
+          "label": "Close the alert because any merged dependency pull request proves the vulnerable production path is fixed.",
+          "verdict": "avoid",
+          "outcome": "The alert closes without verifying the affected dependency.",
+          "explain": "The unresolved alert and production lock file remain evidence that the exposure is not yet fixed."
+        },
+        {
+          "label": "Keep the alert open, compare the affected production dependency path with the proposed patched version, and test the update before merging.",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "The production dependency path remains under review.",
+          "explain": "The alert’s affected path is unchanged, so the merge does not demonstrate remediation."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "A tested update changes the production resolution to the patched version, and the alert now reports fixed. What should the administrator do about the separate researcher report?",
+      "choices": [
+        {
+          "label": "Publish the report details in a public issue so all maintainers can review it quickly.",
+          "verdict": "avoid",
+          "outcome": "The issue exposes report details before coordinated disclosure.",
+          "explain": "The report is not evidence that the dependency alert is fixed and public disclosure is unnecessary for coordination."
+        },
+        {
+          "label": "Continue the private reporting workflow, document the resolution and verification, and keep vulnerability details out of public discussion.",
+          "verdict": "best",
+          "outcome": "The reporter receives the verified result through the private workflow.",
+          "explain": "The private report has its own disclosure path and should remain private while maintainers coordinate."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Assuming an alert means the vulnerable code was exploited. Treat it as a finding to assess, not an incident conclusion.
 - Merging an automated security update without review. Run tests and follow normal approval and release controls.
 - Dismissing an alert because a patch is inconvenient. Record the rationale, owner, mitigation, and review point.
 - Assuming dismissal removes the vulnerable dependency. It changes alert status, not package contents.
 - Treating `SECURITY.md` as equivalent to private vulnerability reporting. Enable the feature separately when appropriate.
 - Publishing a report before maintainers coordinate a fix. Keep vulnerability details in the private response path until disclosure is ready.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how dependency graph alerts differ from code scanning and how they are triaged.
 - Identify the prerequisites for Dependabot security updates and the role of manifests or lockfiles.
 - Distinguish proposing an update from approving and deploying it.
 - Use dismissal reasons and comments to preserve a reviewable record.
 - Distinguish GitHub private vulnerability reporting from a repository security policy.
+:::
+
+## Worked case: evidence to decision
+
+A release owner reports that a Dependabot alert remains open after a security update pull request merged. The alert names the vulnerable package and affected manifest; the merged pull request changes the lock file, but the latest default-branch check is still red. One explanation is that the fix did not reach the affected dependency path. Another is that the merge has not yet produced a clean alert evaluation. A third is that the pull request changed a related package without satisfying the minimum patched version. The administrator compares the alert’s affected dependency and manifest with the merged diff, then checks the alert timeline and current branch result. The evidence shows the lock file still resolves the vulnerable version, so merge status alone is not proof of remediation. The owner reopens the dependency update, verifies the proposed version against the alert, and asks the service team to run the integration suite before merging. The alert remains assigned and visible until GitHub reports it fixed. The separate researcher report stays in the repository’s private reporting workflow. No public issue or broad channel is used to discuss details. This response preserves a clear distinction between an alert dismissal, a tested fix, and a private disclosure.
 
 ## Summary
 

@@ -36,9 +36,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A consultant prototypes a small test network in a disposable lab using one workstation. Terraform writes state beside the configuration, and the engineer assumes the file is merely a cache that can be deleted after each run. A later plan proposes recreating the network because the state file was moved. The team must understand what the local backend stores, where its limits appear, and how to preserve its state safely.
+:::
 
 ## What you need to know
 
@@ -97,22 +97,30 @@ This is illustrative syntax for the remote backend. A real migration follows the
 
 The comparison is about workflow, not a claim that every remote backend has identical security or locking. Check the selected backend's documentation and operational controls.
 
-## Common pitfalls
+### Worked diagnostic: recover ownership before planning
 
+An engineer replaces a laptop and finds the configuration repository but no local state file. The cloud account still contains the managed objects, and the team has a protected state backup from the previous workstation. Do not initialize a new empty local state and apply the configuration: Terraform could propose creating objects that already exist. Confirm the intended working directory and workspace, identify the authoritative backup and its timestamp, and check whether another operator or backend already owns the same objects. Restore through the team's state-recovery process, protect the file permissions, then inspect a plan before any apply. A no-change plan supports alignment at that moment; it does not prove that the correct account or ownership boundary was selected. If shared operation is now required, plan a deliberate backend migration rather than copying state between active workstations.
+
+:::predict The configuration is present on a replacement laptop, but its local state file is missing. The cloud objects still exist and a protected backup is available. Should the engineer initialize an empty state and apply?
+No. Confirm the authoritative state, working directory, and ownership first. Restore state through the approved recovery process, then inspect a plan against the intended workspace before any apply. Do not create a second owner for objects already managed elsewhere.
+:::
+
+:::warning Common pitfalls
 - Deleting `terraform.tfstate` to “reset” infrastructure. That forgets Terraform's mapping; it does not remove remote objects.
 - Committing state because the configuration is already in Git. State can contain sensitive attributes and should have a separate protected storage policy.
 - Calling state a cache. Terraform relies on it to connect resource addresses to remote objects.
 - Copying a state file between operators and letting both run. Establish one authoritative state location before enabling shared work.
 - Assuming `sensitive = true` encrypts local state. It controls display behavior, not filesystem encryption.
 - Accepting a backend migration prompt without checking which state and destination are involved. Back up first and verify the resulting workspace.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recognize the local backend as Terraform's default when no other backend is configured.
 - Explain where local state is stored and why Terraform needs it.
 - Distinguish state data from configuration and from the actual remote infrastructure.
 - Identify collaboration, durability, and confidentiality limits of a local file.
 - Describe why backend migration requires careful state handling.
+:::
 
 ## Summary
 

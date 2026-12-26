@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional services firm manages virtual networks, DNS zones, and monitoring across two cloud accounts. An engineer changed a console setting during an outage, but the next deployment removed it because the repository never recorded the change. The platform lead wants a reviewable description of the desired infrastructure and a repeatable path from proposal to approved change.
+:::
 
 ## What you need to know
 
@@ -75,18 +75,32 @@ When reconciling an emergency edit, use refresh-only planning to record the obse
 
 A useful handoff names the specific drift, the resource address, and the planned action. For a resource that changed outside Terraform, compare its refreshed attributes with the HCL and decide whether the edit was intentional. If retained, codify it; if temporary, plan a deliberate reversal. This avoids silently accepting console state or having a later run undo an emergency fix.
 
-## Common pitfalls
 
+### Diagnostic review
+
+### Worked diagnostic: a reviewed subnet plan no longer matches the request
+
+A network change ticket asks to add a subnet for a test workload. The saved plan created yesterday proposes replacing the shared production subnet instead. The configuration diff is small, but the plan includes a replacement and a route-table update. The ticket mentions neither action. The plan was generated against a workspace and state snapshot, so its actions must be compared with the current request and target before anyone approves it. A small HCL diff does not establish a small provider change.
+
+Pause the apply and record the commit, workspace, backend identity, variable inputs, plan timestamp, resource addresses, and replacement attributes. Confirm the selected CIDR against the network allocation record and inspect references to the existing subnet. Determine whether the replacement is a genuine consequence of the requested value, an input mismatch, or a stale state/plan context. If the context is wrong, correct it and produce a new plan. If the requested address cannot change in place, treat it as a migration request and identify dependent routes, peers, and service windows. Do not use a targeted apply to conceal unrelated operations.
+
+The reviewer should approve only a plan that corresponds to the intended environment and shows the agreed action. After the approved apply, verify the subnet and its dependent routing through provider read-only inspection, then record the resulting plan or state evidence with the ticket. This creates a link from intent to effect and makes a later console edit distinguishable from the approved change.
+:::predict A test-subnet ticket is paired with a plan that replaces a shared production subnet and changes a route table. What should the reviewer verify before any apply?
+Hold approval. Confirm workspace, backend, inputs, CIDR allocation, resource references, and why replacement is proposed. Regenerate and review a plan that matches the requested target and scope.
+:::
+
+:::warning Common pitfalls
 - **Treating a plan as approval.** A plan is evidence for review, not an approval policy by itself.
 - **Assuming every remote field is observable.** Confirm provider refresh behavior for the field in question.
 - **Editing production only in a console.** Record the intended value in configuration and review the resulting plan.
 - **Committing credentials with HCL.** Use the provider’s documented external credential mechanism.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how configuration, state, and provider observations relate.
 - Identify the declarative intent in an HCL resource block.
 - Describe why plans expose proposed changes before apply.
+:::
 
 ## Summary
 

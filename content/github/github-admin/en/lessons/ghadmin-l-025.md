@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A release engineering team needs a notifier that reads selected repositories and publishes commit statuses. Its current OAuth integration was created by one developer and asks every user to authorize broad repository access. The developer is transferring teams. The administrator must recommend an app model that meets the automation requirement and document who controls its access over time.
+:::
 
 ## What you need to know
 
@@ -100,21 +100,29 @@ This is a review worksheet, not an app manifest. The administrator opens the act
 | Good fit | Organization automation and selected-repository services | User-facing delegated access or enterprise-level resource needs |
 | Retirement review | Suspend or uninstall and rotate app credentials | Revoke authorization and inspect hooks separately |
 
-## Common pitfalls
+:::predict The dashboard service needs read-only pull request metadata and event notifications in four named repositories. It must keep operating when an employee leaves. Which identity model and scope best fit?
+A data team asks for an integration to keep a dashboard synchronized across four repositories. The evidence must be interpreted with the alert, policy, identity, or network context described above. The administrator should choose the narrowest supported correction, preserve the relevant audit evidence, and verify the outcome against the original symptom. The specific resolution in this case follows from the observed record, not from assumptions about what usually fails.
+:::
 
+:::warning Common pitfalls
 - **Treating a familiar consent screen as least privilege.** Compare every permission or scope with the required operation.
 - **Binding a service to one employee.** Prefer an organization-owned installation when the service must continue independently.
 - **Assuming an installation sees every repository.** Review the selected repository set and update it through the approved process.
 - **Confusing installation and user authorization.** Record which calls use the app identity and which use a user token.
 - **Assuming token revocation removes webhooks.** Inspect OAuth-created hooks as part of retirement.
 - **Approving permission changes automatically.** Compare updated requests with the original purpose before granting access.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare installation identity with user-delegated access.
 - Match targeted permissions or OAuth scopes to a concrete use case.
 - Identify the repository and organization boundary of the grant.
 - Account for webhook behavior, credentials, owner continuity, and removal.
+:::
+
+## Worked case: evidence to decision
+
+A data team asks for an integration to keep a dashboard synchronized across four repositories. Its draft design uses a developer’s personal token stored in a shared workflow secret. The team says this is easier to debug, while the security reviewer points out that the integration needs independent ownership and should stop accessing repositories when its assignment ends. A GitHub App is a plausible fit because it has an app identity and can be installed with selected repository access. The administrator confirms whether the integration must act for an individual or as an application, then compares permissions, repository scope, event needs, and credential lifecycle. Evidence from the request shows the service only reads pull request metadata and receives relevant events. It does not need write access or every repository. The team documents a GitHub App design with only the required read permission and selected repositories, then tests event delivery and reads in a non-production repository. The app owner and removal procedure are recorded. The personal token proposal is rejected because its person-bound identity would make service continuity depend on an employee and could grant broader access than the integration needs. The decision is revisited if the workload changes, rather than treating today’s permission set as permanent.
 
 ## Summary
 

@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company finds that a contractor's personal access token is used by a nightly inventory script. The script reads two private repositories, but the token also works across resources the contractor can access. The security team wants a safer credential arrangement without breaking the scheduled report. The GitHub administrator must select the token type, narrow access, apply organization policy, and coordinate a controlled replacement.
+:::
 
 ## What you need to know
 
@@ -85,20 +85,28 @@ The inventory script only calls repository metadata and reads file listings in `
 
 If a required endpoint does not support fine-grained tokens, do not immediately issue a broad classic token. First determine whether the task can use a GitHub App or another supported authentication method. If classic access is unavoidable, document the exact gap, restrict organization access where possible, use the narrowest supported scopes, set an expiration policy, and monitor the consumer. Revisit the exception when the API support changes.
 
-## Common pitfalls
+:::predict The workflow now references the newly issued token, and a controlled request confirms the token is valid. Its audit details show repository access but omit the documented organization permission required for the operation. What should the owner request?
+A finance automation stops reading invoices after its personal access token was rotated. The evidence must be interpreted with the alert, policy, identity, or network context described above. The administrator should choose the narrowest supported correction, preserve the relevant audit evidence, and verify the outcome against the original symptom. The specific resolution in this case follows from the observed record, not from assumptions about what usually fails.
+:::
 
+:::warning Common pitfalls
 - **Confusing token permission with user authority.** A token cannot exceed the rights of its creator.
 - **Using a classic token because it is familiar.** Verify endpoint support and prefer repository-level restrictions when available.
 - **Assuming approval policy covers both token types.** Fine-grained PATs are subject to approval; classic PATs need separate restriction policy.
 - **Expecting a lifetime policy to revoke old tokens immediately.** Identify and migrate non-compliant consumers.
 - **Storing a token in the repository that consumes it.** Inject it from a protected secret store at runtime.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select a token type based on required capability and supported endpoint behavior.
 - Configure resource owner, repository selection, permissions, approval, and expiration deliberately.
 - Explain why PAT access follows the generating user's authority and lifecycle.
 - Plan policy enforcement and credential replacement to avoid unplanned service interruption.
+:::
+
+## Worked case: evidence to decision
+
+A finance automation stops reading invoices after its personal access token was rotated. The workflow log shows an authorization failure, and the token owner confirms that the replacement token was issued with repository access but not the organization resource permission required by this integration. A second hypothesis is that the organization has restricted the token or that the workflow is still using the expired value. The administrator compares the configured secret reference, token owner, token type, expiration, and required access with the organization’s policy. They do not ask the owner to paste the credential into a ticket or broaden every scope until the job passes. A controlled test uses the intended identity and a minimal operation against the approved repository. The test confirms the secret reference is current and the missing permission is the blocker. The owner requests only that permission, subject to the organization’s approval process, then verifies a read-only invoice metadata operation. The old token is revoked after the replacement is confirmed. The workflow’s owner and rotation date are recorded so the next failure can be traced to a lifecycle event rather than guessed from a generic 401. The incident illustrates that token validity, policy approval, resource selection, and requested permissions are separate checks.
 
 ## Summary
 

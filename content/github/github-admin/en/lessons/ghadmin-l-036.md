@@ -26,9 +26,9 @@ sources:
   - include in your support ticket
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional engineering group reports that GitHub Enterprise Server pages are intermittently timing out after a storage maintenance window. The instance administrator can inspect capacity, health, and recent configuration changes, but cannot see GitHub's service-side telemetry. The team must decide which checks belong to the administrator, when to involve GitHub Support, and what diagnostic package can help without sending unnecessary data.
+:::
 
 ## What you need to know
 
@@ -84,22 +84,26 @@ Sensitive values: removed from example errors and attachments
 
 This is an incident note format, not a required GitHub ticket schema. Keep credentials and personal information out of example output. Provide additional evidence only when it is relevant and requested through an approved channel. If support asks for more diagnostics, confirm the requested scope and storage method before uploading them.
 
-## Common pitfalls
+:::predict After a storage maintenance window, several Enterprise Server pages time out for users in two regions. The administrator's local checks show instance health warnings and higher storage latency than usual, while authentication works and the issue persists across browsers. A support bundle has not yet been collected. What should the case include before escalation?
+Include the affected instance and timeframe, user-visible symptoms, the maintenance window, the local health and storage observations, and the checks already completed. Those details let Support relate the report to the operational change without assuming that storage is the only cause. Because the issue spans regions and survives browser changes, a client-specific explanation is less likely, but the evidence does not diagnose the service-side cause. Follow the documented support-bundle process if requested, and review the bundle handling requirements before sharing it. State whether the impact is ongoing and identify a contact who can reproduce or confirm recovery. Avoid attaching unrelated logs or credentials. The package should answer the support question while limiting disclosure to the operational evidence relevant to the incident.
+:::
 
+:::warning Common pitfalls
 - Escalating without a clear impact window or representative error. Provide exact times, affected scope, and reproduction details.
 - Treating every failure as a GitHub service incident. First check customer-controlled configuration and the deployment's health indicators.
 - Trying to troubleshoot Cloud hosts as if they were Enterprise Server. Use the support path for service-side evidence unavailable to customers.
 - Uploading a support bundle without a ticket reference or approved transfer route. Follow the current release documentation and case instructions.
 - Assuming sanitized diagnostics contain no sensitive information. Apply the organization's evidence handling and access controls.
 - Changing several production settings before collecting a baseline. Preserve useful evidence and make controlled, reversible changes.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Assign tasks according to who controls the setting, instance, or service telemetry.
 - Distinguish an administrator's configuration and health checks from Support's service-side investigation.
 - Identify when a support bundle is relevant to Enterprise Server and how to associate it with a ticket.
 - Prepare a concise ticket with scope, timestamps, version, impact, recent changes, and diagnostic results.
 - Keep secrets out of support requests and transfer diagnostic data through an approved channel.
+:::
 
 ## Summary
 

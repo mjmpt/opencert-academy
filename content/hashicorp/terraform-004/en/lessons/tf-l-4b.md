@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional operations team is adding a private application endpoint to an existing Terraform network. The subnet is managed in the same configuration, but an engineer copied its identifier from a console page into the endpoint resource. A replacement network would leave that literal stale, so the change request is to connect the resources through their declared values.
+:::
 
 ## What you need to know
 
@@ -98,20 +98,88 @@ The endpoint argument consumes the subnet's computed ID. That reference creates 
 | `aws_subnet.app["blue"].id` | Attribute of one keyed instance | A `for_each` key identifies the intended object |
 | `data.aws_vpc.selected.id` | Attribute read from a data source | Configuration needs an existing object lookup |
 
-## Common pitfalls
+### Diagnostic follow-up
 
+The subnet is recreated with a new ID, but the endpoint plan still contains the old literal copied from the console. Inspect the expression in `subnet_ids` and compare it with the subnet resource address in the same module. A direct reference such as `aws_subnet.app.id` lets Terraform derive the dependency and use the planned instance value. Then review the plan for endpoint replacement and any unintended network changes. Do not repair a stale value by copying another console ID into source; that repeats the coupling and can point at an object outside the reviewed state.
+
+:::predict The subnet plan replaces its ID while the endpoint still uses the console value from the old subnet. What configuration and plan evidence should be checked before applying?
+Verify that the endpoint argument references the intended subnet instance, then inspect the plan for the resulting endpoint action and unrelated replacements. A resource reference expresses value flow and an implicit dependency; a copied literal does not track the managed subnet.
+:::
+
+```oca-lab
+{
+  "id": "tf-l-4b-trace-a-managed-resource",
+  "type": "branch",
+  "title": "Trace a managed resource reference",
+  "prompt": "Use the state address and plan to replace a copied identifier safely.",
+  "trademark": "Illustrative Terraform administration exercise based on Terraform documentation. OpenCert Academy is independent of HashiCorp.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The subnet is replaced, but the endpoint still contains a console-copied ID. What should be checked first?",
+      "choices": [
+        {
+          "label": "Copy the replacement ID from the console into the endpoint source.",
+          "verdict": "avoid",
+          "outcome": "This repeats the stale-literal coupling and bypasses the reviewed graph.",
+          "explain": "Use the declared resource value."
+        },
+        {
+          "label": "Inspect the endpoint expression and verify it references the intended subnet instance in this configuration.",
+          "verdict": "best",
+          "outcome": "The check locates whether the value is tracked by Terraform.",
+          "explain": "A reference carries the planned ID and implicit dependency.",
+          "next": "second"
+        },
+        {
+          "label": "Add depends_on to every resource in the root module.",
+          "verdict": "avoid",
+          "outcome": "A broad ordering edge does not replace the missing ID value.",
+          "explain": "Keep dependency scope narrow and express data flow."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The reference is corrected and the plan shows an endpoint replacement. What evidence should determine whether to apply?",
+      "choices": [
+        {
+          "label": "Apply immediately because the reference is syntactically valid.",
+          "verdict": "avoid",
+          "outcome": "Validation does not approve provider actions or impact.",
+          "explain": "Review replacement and service impact first."
+        },
+        {
+          "label": "Remove the subnet from configuration to preserve the old endpoint ID.",
+          "verdict": "avoid",
+          "outcome": "The change abandons managed network intent and may orphan resources.",
+          "explain": "Keep ownership and references consistent."
+        },
+        {
+          "label": "Review the endpoint replacement, affected connections, and any unrelated network changes against the approved change.",
+          "verdict": "best",
+          "outcome": "The operator evaluates impact at the actual consumer boundary.",
+          "explain": "Confirm the endpoint now receives the intended subnet ID and that replacement downtime is approved."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Hard-coding a provider ID breaks the graph and becomes stale after replacement. Reference the managed resource attribute.
 - Using a list index after changing a resource to `for_each` confuses two instance models. Update consumers to use keys or a collection expression.
 - Expecting a plan to know a provider-created ID before apply misreads unknown values. Review the dependency and replacement actions instead.
 - Referencing an internal resource across a module boundary couples callers to implementation. Publish an output and consume that interface.
 - Adding `depends_on` when an argument already references the producer adds noise and can restrict parallel execution. Let data flow establish ordering.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Read a resource address and identify the selected attribute.
 - Distinguish a single instance from `count` and `for_each` instances.
 - Explain how a reference creates an implicit dependency.
 - Recognize when a module output or data source is the appropriate interface.
+:::
 
 ## Summary
 

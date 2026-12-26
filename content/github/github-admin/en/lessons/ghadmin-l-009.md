@@ -34,8 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A financial technology organization discovers that several repositories allow unreviewed changes to release branches and that repository administrators can invite outside collaborators without a central approval. The security lead asks for a consistent baseline, but the platform team wants to measure impact before blocking existing workflows. The administrator needs to distinguish organization policy, repository roles, collaborator controls, and ruleset enforcement.
+:::
 
 ## What you need to know
 
@@ -85,22 +86,28 @@ For collaborator governance, review the organization’s current setting and ent
 
 Finally, review repository roles. Create a roster of admins, maintainers, write contributors, and teams. Ask whether each assignment matches current duties. Downgrade excess permissions only after confirming ownership and automation dependencies. Keep a small number of accountable administrators, and separate emergency access from everyday contribution. Record policy scope, exceptions, and the next review date so the control remains understandable after staff turnover.
 
-## Common pitfalls
+A release team reports that a branch update was blocked after a ruleset entered Active. Rule Insights from the earlier Evaluate period shows expected violations from a release automation actor, but the bypass list is empty. A separate repository has no matching event because its branch name may fall outside the target pattern. The immediate request is to add the automation actor as a broad bypass. First compare the exact ref name with the configured pattern, then identify the rule and action recorded in Rule Insights. Determine whether the automation update is an approved workflow and whether the same behavior can be repaired to comply. Verify the target pattern against both expected matching and nonmatching refs. If the rule unexpectedly covers a nested ref, correct targeting during an approved change; if the workflow is legitimate and cannot comply, consider only a narrowly scoped, reviewed exception. Do not infer safety from the absence of an event in the second repository. The evidence-backed resolution is to address the specific mismatch, retest representative refs, and only then return to enforcement. Keep repository roles and outside collaborator policy in the review because neither is replaced by a ruleset. Document the observed event, the chosen correction, and the post-change behavior.
 
+:::predict A branch update fails after a ruleset becomes active. What should you inspect before making an exception?
+Use the exact Rule Insights event and ref pattern to repair targeting or workflow, then retest before considering a narrow bypass.
+:::
+
+:::warning Common pitfalls
 - **Activating a ruleset before measuring impact.** Use Evaluate and review Rule Insights before enforcement.
 - **Confusing Disabled with Evaluate.** Disabled yields no enforcement or evaluation data; Evaluate records would-be violations.
 - **Assuming a ruleset replaces role review.** It governs selected refs, while roles govern broader repository capabilities.
 - **Granting broad bypass to avoid repairing workflows.** Identify the specific blocked action and use a narrow, reviewed exception.
 - **Assuming organization owners control every local setting.** Check whether an enterprise policy is enforced above the organization.
 - **Forgetting existing collaborators when changing invitation policy.** The setting controls future invitations; audit current access separately.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose the correct scope for a governance requirement: enterprise, organization, repository, role, or ruleset.
 - Compare Active, Evaluate, and Disabled enforcement states.
 - Predict how a ruleset target pattern applies to branches or tags.
 - Select repository roles based on needed capabilities and risk.
 - Explain the limits of outside collaborator invitation controls.
+:::
 
 ## Summary
 

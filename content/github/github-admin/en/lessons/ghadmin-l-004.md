@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional engineering company is consolidating identity systems after acquiring a smaller firm. Its leaders want employees to use the corporate identity provider for GitHub access, while contractors keep personal GitHub accounts and receive access only to selected repositories. The administrator must choose whether to enforce SAML for existing accounts or adopt Enterprise Managed Users, then plan a configuration that can be tested and recovered.
+:::
 
 ## What you need to know
 
@@ -88,22 +88,28 @@ Change record
 
 If the pilot fails, compare the entered URL, issuer, signing certificate, and algorithms with the IdP's current configuration. Check whether the identity provider regenerated its certificate. Do not repeatedly broaden access or disable enforcement as a first response. Use the documented recovery path, make one controlled correction, and repeat the test. After success, tell users whether they should expect a linked SAML session and whether existing API tokens or SSH keys need authorization.
 
-## Common pitfalls
+A newly acquired subsidiary has personal GitHub accounts, while the parent enterprise is planning an Enterprise Managed Users deployment. A procurement note says “move everyone to SAML,” but the project has not mapped existing repositories, account ownership, or collaboration needs. The competing choices are to adopt the managed-user model immediately or retain personal accounts while first validating requirements. The account model changes the identity boundary and should be selected before configuring SAML details. Inventory the organizations, repositories, outside collaborators, automation identities, and required collaboration across enterprise boundaries. Confirm which IdP and supported provisioning approach the organization intends to operate. Separate the question “who controls the account?” from “how does the person authenticate?” SAML is an authentication connection; it does not itself settle every lifecycle and ownership question. A controlled pilot should test account creation, sign-in, repository access, and the documented support path using representative users. Record any workflow that depends on a personal account or external collaboration. The resolution is a reviewed account-model decision with named owners and migration evidence, followed by configuration that matches it. This prevents an authentication setting from being used to conceal unresolved ownership and lifecycle choices.
 
+:::predict The parent company requires SAML and the subsidiary collaborates outside the enterprise. Does SAML determine which account model to adopt?
+Choose the account ownership model after mapping collaboration and lifecycle needs; SAML alone does not settle that decision.
+:::
+
+:::warning Common pitfalls
 - **Treating SAML as the normal GitHub login for every account type.** With personal accounts, normal GitHub sign-in remains; SAML protects access to enterprise resources.
 - **Choosing EMU only because the company wants SSO.** Evaluate lifecycle control, public contribution restrictions, contractor handling, and provider support first.
 - **Assuming browser access authorizes Git or API credentials.** Test the token or SSH key authorization path separately.
 - **Applying enterprise SAML without reviewing organization settings.** Enterprise enforcement overrides organization configurations.
 - **Saving a configuration before testing it.** GitHub requires its SAML configuration test to succeed before saving.
 - **Ignoring certificate rotation.** Update the GitHub public certificate when the IdP signing certificate changes.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select personal-account SAML or EMU based on the required account lifecycle and collaboration boundaries.
 - Identify when an enterprise SAML workflow differs from an EMU workflow.
 - Match SAML configuration fields to values supplied by the IdP.
 - Explain why test, pilot, and recovery-code handling belong in a safe rollout.
 - Separate IdP authentication from GitHub resource authorization.
+:::
 
 ## Summary
 

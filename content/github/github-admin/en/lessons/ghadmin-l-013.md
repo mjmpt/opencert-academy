@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A medical analytics company has acquired two smaller engineering groups. One group requires GitHub to run in its own data center because its build network must reach hardware that cannot be exposed externally. The other group wants managed service operations and access to current GitHub features. The platform director asks you to compare Enterprise Cloud patterns and Enterprise Server before assigning repositories.
+:::
 
 ## What you need to know
 
@@ -85,20 +85,34 @@ A deployment choice also changes migration planning. Before transferring reposit
 
 For Server, assign ownership for upgrades, backup verification, monitoring, and recovery exercises. These tasks continue after the initial installation. For Cloud, assign owners for enterprise settings, identity connections, and support escalation. Both deployment options need an incident plan, but the platform responsibilities differ. Write those responsibilities into the service catalog so application teams know who can respond when a workflow, login, or repository becomes unavailable.
 
-## Common pitfalls
+### Evidence review: a residency request and a private build dependency
 
+An acquired team asks to move its repositories to Enterprise Server because one build process reaches an internal package service. The main engineering organization has no data residency requirement. Operations has documented capacity for one customer managed instance, and the security review confirms that the package service is the only dependency cited as unreachable from the current Cloud workflow. The request names a real integration problem, but it does not yet show that the entire GitHub service must be self hosted.
+
+The architecture group evaluates competing explanations. Perhaps the workload must remain within the private network, making a customer operated Server deployment appropriate. Perhaps a controlled network path or integration design can give the Cloud workflow access to the package service without relocating repositories. A separate possibility is that the stated reason is actually a data location requirement. Those questions require distinct evidence. The team asks the package service owner for its access boundary and approved connectivity options, and asks the requester to identify any data residency rule and the specific data it covers.
+
+The current facts favor a Cloud fit for the main engineering group because it has no stated residency constraint and operations cannot support more than one customer managed instance. They do not settle the acquired team’s private dependency. The team tests the approved connectivity design in a non production context and checks that identity, secrets, and repository access remain governed. If that path is not supported or fails the security requirement, the architecture record can justify a narrower Server deployment and its operational burden. If it works, moving all repositories to Server would add infrastructure duties without answering a broader requirement.
+
+The decision record names the unresolved condition, evidence owner, deployment boundary, and review date. It does not equate GHE.com residency with Server, and it does not assume that one deployment automatically shares every administration setting with another. This keeps the architecture tied to tested constraints rather than labels or preferences.
+
+:::predict ghadmin-l-013-predict Which fact must the team establish before deciding whether the acquired team requires Enterprise Server?
+Establish whether the internal package dependency can be reached through an approved, tested Cloud integration. The evidence says this dependency is the only stated blocker, while the broader organization has no residency requirement and limited Server operations capacity. If the connectivity design fails the security requirement, document why that workload needs Server.
+:::
+
+:::warning Common pitfalls
 - **Treating GHE.com as Server.** GHE.com is a Cloud residency pattern. Identify who operates the service before selecting it.
 - **Assuming Cloud removes administration.** GitHub runs the service, while enterprise owners still govern identities, policies, and repository access.
 - **Choosing Server from a vague data-location concern.** Confirm the exact data residency requirement and compare supported Cloud residency first.
 - **Assuming mixed deployments share every setting.** Plan separate administration and policy ownership for each enterprise account.
 - **Ignoring identity consequences.** Decide whether users retain personal accounts or are provisioned as managed users before migration.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare who hosts and operates Cloud and Server.
 - Distinguish GitHub.com and GHE.com Cloud patterns from customer-run Server.
 - Select a deployment using requirements for residency, network reachability, and operations capacity.
 - Recognize that mixed use adds separate administration and integration work.
+:::
 
 ## Summary
 

@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform team publishes a network module used by development, staging, and production. A new release adds optional endpoints and changes a default route. Development should evaluate it this week, while production must keep reproducing its last reviewed network. The team needs version constraints that express allowed updates without confusing module releases with provider locks or Terraform CLI compatibility.
+:::
 
 ## What you need to know
 
@@ -88,22 +88,30 @@ That example illustrates source syntax only. A real team uses its verified repos
 
 These controls solve different problems. A module version constraint is not a provider lock entry. A local path has no independent registry version, and a Git ref belongs to source selection. A team may use all three patterns in one configuration, but should explain the policy for each.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+Development's module source is pinned to a Git tag, while production has a registry `~> 1.4.0` constraint and an older provider lock file. A reviewer must keep these controls distinct. Verify the Git ref and repository, the production registry releases allowed by its constraint, and the provider versions and checksums in the lock file. Run initialization with upgrade only in the intended environment, then inspect the selected module code and plan. Do not treat `init -upgrade` as deployment or assume a provider lock pins a registry module. Promote the reviewed module change explicitly after its resource actions are understood.
+
+:::predict Development pins a Git tag, production allows a registry range, and the provider lock file is unchanged. Which selections should be checked before promotion?
+Verify the Git ref and repository, registry constraint and selected module release, and provider lock entries separately. Initialize only the intended environment and inspect its plan. Module selection, provider locking, and applying infrastructure are distinct steps.
+:::
+
+:::warning Common pitfalls
 - Treating `.terraform.lock.hcl` as if it pinned every module release. Review module source and constraint separately.
 - Using `version` with a local path or Git source. Put the intended selection in the source form supported by that source.
 - Setting only `>= 1.0.0`, then assuming the latest release is safe. Bound a range when major changes require review.
 - Running `init -upgrade` in production as a routine deployment step. Upgrade in a branch, inspect selections, and promote the reviewed result.
 - Assuming initialization is an infrastructure test. It retrieves modules and providers; validation and plan review assess configuration and changes.
 - Approving a module bump based only on a version number. Read release notes and inspect planned replacements, deletions, and changed defaults.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify which module source forms support a registry version constraint.
 - Distinguish module release selection from provider dependency locking.
 - Choose a narrow or broad constraint based on the intended upgrade policy.
 - Explain what `terraform init -upgrade` changes and what it does not do.
 - Review a candidate module upgrade through its interface, release notes, and plan.
+:::
 
 ## Summary
 

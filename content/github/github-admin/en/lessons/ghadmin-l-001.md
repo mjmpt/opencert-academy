@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A medical software company is consolidating two engineering groups into one GitHub Enterprise Cloud account. One group needs employees to use identities provisioned and controlled by the company, while the other includes contractors who contribute to public repositories and maintain existing personal profiles. The identity team asks whether enabling SAML for the enterprise makes every GitHub identity company-owned. The administrator must choose an account model before migrating membership, repositories, and automation.
+:::
 
 ## What you need to know
 
@@ -92,20 +92,26 @@ After the model is chosen, pilot a representative cohort. Confirm the login path
 
 Before a transition, list what the person owns and what the organization merely authorizes. A personal account may own public repositories, packages, or app connections that are unrelated to the employer. A managed account belongs to an enterprise identity lifecycle and is intended for enterprise work. Conflating those ownership boundaries can strand automation or erase a maintainer path during offboarding. Ask repository owners to name a second maintainer, verify organization ownership of critical assets, and document which integrations use the account. These checks turn an identity decision into an operationally safe migration plan.
 
-## Common pitfalls
+A product group reports that two engineers can reach a private repository from a managed laptop, while a contractor with a valid organization invitation receives an SSO authorization prompt. The audit record shows the contractor has not completed the organization authorization step. The competing explanation is that the invitation failed or the repository role is missing. Compare account identity, organization membership, SSO authorization, and repository permission as separate facts. The laptop’s device management state does not establish any of them. Ask the contractor to sign in to the intended personal account, complete the organization’s SSO authorization flow, and retry the same repository URL. Then compare the repository access view with a known working member. If authorization succeeds but access remains denied, investigate membership and role. Do not remove and recreate the account as a first response, since that can obscure the identity mapping and disrupt attribution. Record the account name, organization, repository, timestamp, and exact prompt in the ticket. The resolution is supported when the same account completes SSO and reaches the repository at its existing role. If it still fails, the remaining evidence points to authorization mapping or repository access rather than a generic browser issue.
 
+:::predict A contractor has a valid invitation but still sees the SSO prompt. What should the administrator verify before changing the repository role?
+The contractor has not completed SSO authorization; have them authorize the intended account, then verify membership and repository role if access still fails.
+:::
+
+:::warning Common pitfalls
 - **Treating SAML as account provisioning.** SAML authenticates a user. It does not by itself create a managed identity or define all repository permissions.
 - **Assuming an EMU account is a company-flavored personal account.** Managed accounts have a controlled lifecycle and cannot collaborate outside the enterprise.
 - **Choosing one model for every population without checking use cases.** Contractors, employees, and public maintainers may have different identity requirements.
 - **Moving repositories before checking ownership and integrations.** Inventory packages, app installations, automation, and outside collaborators before migration.
 - **Assuming successful IdP sign-in grants repository access.** Authentication and authorization are distinct. Verify membership and repository role separately.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish SAML linked personal accounts from IdP-provisioned managed accounts.
 - Identify lifecycle and profile attributes controlled by the IdP in EMU.
 - Match external collaboration requirements to the account model.
 - Recognize that SAML authentication does not replace authorization or normal personal-account sign-in.
+:::
 
 ## Summary
 

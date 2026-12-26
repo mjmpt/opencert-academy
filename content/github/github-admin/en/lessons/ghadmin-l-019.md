@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional healthcare software company receives a report that a former contractor may have changed repository access shortly before leaving. The security lead asks the GitHub enterprise owner to identify the relevant administrative events, preserve evidence, and provide a concise report to the incident team. The owner must distinguish audit activity from Git activity and avoid drawing conclusions from missing event types.
+:::
 
 ## What you need to know
 
@@ -86,22 +86,83 @@ An empty result can mean that the action did not happen, that the query omitted 
 | Git events export | Review Git activity such as pushes or fetches | Separate export flow and shorter retention period |
 | Audit log API | Repeatable reporting and integration | API limits and event coverage still apply |
 
-## Common pitfalls
+### Evidence review: distinguish access changes from Git activity
 
+An incident ticket says that a contractor’s access was removed on Tuesday afternoon and that a repository push may have occurred later that day. The enterprise owner searches the audit log for the contractor and finds an administrative membership event, but no push result. The search covered the reported interval and the relevant organization. A colleague concludes that no push occurred because the search is empty for that action. The conclusion exceeds what this source can show.
+
+The observed membership event supports a statement about an administrative change. It does not show whether repository content was pushed. Enterprise audit search excludes Git events, so the missing push result is expected evidence from an incomplete source for that question. A separate explanation is that the push did not happen, but this requires reviewing the separate Git event data within its documented retention. The report also needs to check whether the alleged time falls inside the available Git event window. The seven day Git event retention makes prompt preservation material.
+
+The owner exports the filtered administrative result as JSON and preserves the original with its query, time range, retrieval time, and collector recorded in the incident ticket. Then the owner asks the incident lead whether Git event export is required and, if so, collects the relevant available date range through its separate flow. The export is stored under the approved evidence controls. Analysis uses a copy, and a second responder checks the date and source labels before a finding is shared.
+
+The report says the audit search found the membership event and did not include Git events. If a separate Git event export is collected, its actual contents and time range are reported independently. If the event is outside the available period or the export cannot answer the question, the gap is stated plainly. The team does not turn absence from one dataset into proof about another. This supports a fair investigation without claiming intent from a timestamp or access event alone.
+
+:::predict ghadmin-l-019-predict What does the empty audit search establish about the reported push, and what source should the owner check next?
+It establishes only that the enterprise audit search returned no matching administrative record; that search excludes Git events. The owner should promptly check the separate Git Events export for the relevant available date range and report its source and retention limit independently.
+:::
+
+```oca-lab
+{
+  "id": "github-admin-019-audit-git-evidence",
+  "type": "branch",
+  "title": "Separate administrative and Git event evidence",
+  "prompt": "Use the incident timeline and documented event source boundaries to select the next evidence action.",
+  "start": "search",
+  "nodes": {
+    "search": {
+      "prompt": "The audit search shows an access removal but no push. The reported push was Tuesday, and the Git event retention window is seven days. What is the best conclusion and next action?",
+      "choices": [
+        {
+          "label": "Conclude that no push occurred because the enterprise audit search returned no push record.",
+          "verdict": "avoid",
+          "outcome": "An unsupported negative finding is recorded",
+          "explain": "The search source does not include Git events. Its empty result cannot establish that a push did not occur."
+        },
+        {
+          "label": "Report the access event as administrative evidence and promptly check the separate Git Events export for the reported date.",
+          "next": "preserve",
+          "verdict": "best",
+          "outcome": "The correct source is queried while it is available",
+          "explain": "Git events are excluded from audit search, and the separate Git event data has a shorter documented retention window. The empty audit result cannot answer whether a push occurred."
+        }
+      ]
+    },
+    "preserve": {
+      "prompt": "The separate Git Events export is available. What should the owner preserve with the files?",
+      "choices": [
+        {
+          "label": "Keep the original exports unchanged and record each source, query or date range, retrieval time, and collector in the incident record.",
+          "verdict": "best",
+          "outcome": "The evidence can be reproduced and interpreted",
+          "explain": "Administrative and Git exports have different scopes. Their collection details and originals should remain identifiable so analysis and conclusions can be reviewed."
+        },
+        {
+          "label": "Combine both exports into one edited file and discard the originals after sharing a summary.",
+          "verdict": "avoid",
+          "outcome": "Source boundaries and original evidence are lost",
+          "explain": "Combining and editing the only copies obscures which records came from each source and weakens preservation. Analyze copies and retain originals under approved controls."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Treating a missing search result as proof that no activity occurred. Confirm the action type, query qualifiers, date range, and whether the event is a Git event.
 - Searching only the default recent interval. Specify the relevant dates when investigating older events within retention.
 - Using a broad query and exporting a large, noisy result set. Narrow by time and supported filters, then preserve the query used.
 - Editing the sole copy of an export during analysis. Preserve the original and work on a duplicate.
 - Combining audit and Git exports without recording their different sources and time windows. Label each file and explain the difference in the report.
 - Treating an audit event as proof of intent. Report the event as observed and keep interpretation separate.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the enterprise owner role required to search or export enterprise records.
 - Select supported filters instead of assuming audit search is free-text.
 - Explain why Git activity may require its own export.
 - Account for the 180-day audit activity window and the seven-day Git event window documented for this enterprise view.
 - Present a defensible report with query, dates, source, results, and limitations.
+:::
 
 ## Summary
 

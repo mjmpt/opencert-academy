@@ -36,9 +36,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A release pipeline starts an apply for a production database while an engineer also launches an apply from a laptop. Both operations could write the same state and make decisions from competing snapshots. The remote backend reports a lock held by the pipeline. The engineer needs to know what locking guarantees, what it does not, and how to recover without breaking an active operation.
+:::
 
 ## What you need to know
 
@@ -83,22 +83,57 @@ A lock does not stop out-of-band drift. If an operator changes a security rule i
 
 This table separates coordination from correctness, permissions, and drift detection. Those are related operations concerns, but they are not properties supplied by one lock.
 
-## Common pitfalls
+### Worked diagnostic: identify the lock owner before recovery
 
+A remote backend rejects a plan with lock metadata naming a CI job that began a production apply a few minutes earlier. The job still appears active. This evidence calls for waiting and checking the pipeline result, not for clearing the lock. Confirm that the lock refers to the intended workspace, preserve the displayed owner and operation, and contact the pipeline owner if its status is unclear. If the run has ended but the lock remains, verify that no process is still active and follow the backend's documented recovery process using the exact lock ID. After recovery, start a fresh plan and review its result. Locking coordinates cooperating Terraform operations against one state; it does not block a console edit or decide whether a plan is correct.
+
+```oca-lab
+{
+  "id": "tf-l-6b-lock-recovery",
+  "type": "branch",
+  "title": "Resolve state lock contention safely",
+  "prompt": "Use lock owner and operation state before considering recovery.",
+  "start": "owner",
+  "nodes": {
+    "owner": {
+      "prompt": "A production lock names a CI apply that is still active and targets the intended workspace. What should the engineer do?",
+      "choices": [
+        {"label": "Remove the lock so a local plan can proceed while the pipeline continues.", "verdict": "avoid", "outcome": "Allow competing writes to the same state", "explain": "The owner metadata identifies an active apply. Removing its lock can let two Terraform operations write the same state concurrently."},
+        {"label": "Record the lock ID and operation, contact the pipeline owner, and wait for its completed result.", "next": "stale", "verdict": "best", "outcome": "Let the current owner finish", "explain": "The pipeline is still active, so the lock is doing its job. A fresh plan is appropriate only after the operation ends and the backend is available."}
+      ]
+    },
+    "stale": {
+      "prompt": "The pipeline has ended, its logs show failure, and the owner confirms no process remains. The backend still reports the same lock. What is the next safe recovery step?",
+      "choices": [
+        {"label": "Capture the exact lock metadata and follow the backend's documented recovery procedure, then run and review a fresh plan.", "verdict": "best", "outcome": "Recover only the confirmed abandoned lock", "explain": "The ended run and owner confirmation support exceptional recovery. Exact workspace and lock identity must be checked before using the backend procedure."},
+        {"label": "Disable locking on the next apply and use a guessed lock ID if the error returns.", "verdict": "avoid", "outcome": "Remove coordination without reliable identity", "explain": "Disabling locking or guessing an ID can expose state to concurrent writes. Use the verified backend recovery path and inspect a new plan."}
+      ]
+    }
+  },
+  "trademark": "Illustrative, simulated Terraform state-locking exercise."
+}
+```
+
+:::predict A lock error names the correct production workspace and a CI apply that is still running. Should an engineer remove the lock so a laptop plan can proceed?
+No. The owner metadata and active job indicate a live operation. Wait for its result and review the pipeline log. Consider backend recovery only if the run is confirmed ended, no process remains active, and the exact lock details are verified.
+:::
+
+:::warning Common pitfalls
 - Retrying apply while another operation owns the lock. Find the owner and wait for a clear outcome.
 - Removing a lock because a run is slow. Confirm the run has stopped and verify lock metadata first.
 - Assuming a lock prevents manual console changes. It coordinates supported Terraform operations only.
 - Treating `-lock=false` as a harmless troubleshooting option. It removes a safeguard against concurrent state writes.
 - Assuming all backends offer the same locking guarantees. Check the exact backend capability.
 - Ignoring workspace identity in a lock error. Confirm the lock protects the state you intended to use.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain the purpose and scope of state locking.
 - Recognize that locking depends on backend support and shared state identity.
 - Distinguish a Terraform lock from cloud access control and change control.
 - Describe a safe response to lock contention.
 - Identify administrative lock removal and lock disabling as risk-bearing exceptional controls.
+:::
 
 ## Summary
 

@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A team laptop image was rebuilt, and the Terraform directory no longer contains its cached plugins. The configuration uses AWS and random providers, and a routine update unexpectedly proposes a newer provider release on another developer machine. The team needs deterministic provider selection, a clear upgrade procedure, and a way to restore a working directory safely.
+:::
 
 ## What you need to know
 
@@ -81,18 +81,90 @@ This lets child modules preserve caller flexibility while root modules make an e
 
 When constraints are changed, compare the selected version before and after the edit with `terraform providers` and the lock-file diff. A constraint such as `~> 5.0` permits a different range than `~> 5.0.0`; read the operator and version precision rather than guessing from the shared prefix. Test the resulting selection before merging, especially when multiple modules declare requirements for the same provider.
 
-## Common pitfalls
 
+### Diagnostic review
+
+### Worked diagnostic: initialization changes the locked provider
+
+A workstation was rebuilt and the operator ran `terraform init -upgrade` to restore plugins. The resulting lock-file diff changes the AWS provider selection, while the ticket requested only a network tag update. A subsequent plan now proposes replacing an existing resource. The configuration constraint accepts both provider versions, so the upgrade command may have selected an eligible package; that does not make the resulting behavior an approved part of the tag change.
+
+Pause the plan review and preserve the old and new lock files, Terraform CLI version, provider source and selected versions, checksums, and plan output. Confirm that the provider source address and constraint are unchanged and inspect the provider release notes for the selected version. Reinitialize from the committed lock file without requesting an upgrade, then compare the plan using the same workspace and variables. If the tag change is still proposed without the replacement, separate the provider upgrade into its own change. Test the upgrade against a representative workspace, review any state or schema effects, and merge the lock update with explicit approval. Do not hand-edit checksums or remove the lock file to force the old selection.
+
+A lock file is part of the root module’s reproducibility record. It records the selected provider package and checksums; the version constraint defines the allowed range. Keep routine initialization distinct from a maintenance upgrade, and retain the platform-specific checksums needed by the supported runners through Terraform’s documented workflow.
+:::predict The tag-only request is followed by `terraform init -upgrade`, a changed lock selection, and a replacement in the plan. What should be isolated before reviewing the infrastructure change?
+Restore initialization from the committed lock file and regenerate the plan in the same context. Review the provider upgrade separately, including release notes and representative plan effects; do not hand-edit lock checksums.
+:::
+
+```oca-lab
+{
+  "id": "tf-l-2a-provider-lock-upgrade-review",
+  "type": "branch",
+  "title": "Separate a provider upgrade from a resource change",
+  "prompt": "Use lock and plan evidence to decide how to review the provider selection.",
+  "start": "lock",
+  "nodes": {
+    "lock": {
+      "prompt": "A tag-only change is accompanied by `terraform init -upgrade`; `.terraform.lock.hcl` changes and the plan now replaces a resource. What should happen first?",
+      "choices": [
+        {
+          "label": "Separate the provider upgrade from the tag request and re-plan from the committed lock file in the same context.",
+          "verdict": "best",
+          "outcome": "The infrastructure request can be evaluated without mixing in an unreviewed provider change.",
+          "explain": "Preserve both lock selections and determine whether the replacement is caused by the upgrade.",
+          "next": "upgrade"
+        },
+        {
+          "label": "Edit the checksum line by hand to restore the previous provider package.",
+          "verdict": "avoid",
+          "outcome": "The lock record may no longer correspond to a verified package.",
+          "explain": "Use Terraform’s supported initialization workflow for lock-file changes."
+        },
+        {
+          "label": "Accept the replacement because the constraint allowed the selected provider version.",
+          "verdict": "avoid",
+          "outcome": "A permitted version is not automatically an approved behavior change.",
+          "explain": "Review provider selection and its plan effects as a maintenance change."
+        }
+      ]
+    },
+    "upgrade": {
+      "prompt": "The separate provider update is proposed. What evidence should accompany its review?",
+      "choices": [
+        {
+          "label": "Only confirmation that initialization completed without an error.",
+          "verdict": "avoid",
+          "outcome": "Successful installation does not establish safe resource behavior.",
+          "explain": "Initialization prepares dependencies but does not assess operational plan effects."
+        },
+        {
+          "label": "The lock-file diff, source and version, release notes, checksums, and representative plans.",
+          "verdict": "best",
+          "outcome": "The provider selection and observable effects can be reviewed together.",
+          "explain": "Test the selected version against representative environments before merging."
+        },
+        {
+          "label": "A deleted lock file so each runner can choose its own eligible version.",
+          "verdict": "avoid",
+          "outcome": "Runners may select different packages within the accepted range.",
+          "explain": "Keep the committed root-module lock file as the repeatable selection record."
+        }
+      ]
+    }
+  }
+}
+```
+:::warning Common pitfalls
 - **Putting provider version under required_version.** These are separate constraints.
 - **Deleting the lock file during an incident.** It can select different provider packages.
 - **Using -upgrade in every routine initialization.** Reserve upgrades for reviewed maintenance.
 - **Assuming a constraint pins an exact release.** A range allows multiple eligible versions.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish CLI and provider version constraints.
 - Explain source addresses, version ranges, and the dependency lock file.
 - Choose normal initialization or a deliberate upgrade workflow.
+:::
 
 ## Summary
 

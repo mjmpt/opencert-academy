@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health services company receives a report that a developer credential may have been committed to a repository. The security lead asks the GitHub administrator to coordinate containment across 140 repositories, preserve a clear record, and avoid declaring the incident closed merely because one alert disappears. The response plan must use the signals GitHub provides while assigning human owners for actions outside GitHub.
+:::
 
 ## What you need to know
 
@@ -84,20 +84,28 @@ A security analyst reports a likely deployment token in `payments-api`. The orga
 
 The written record distinguishes verified facts from hypotheses. For example, “token appeared in commit `abc123`” is evidence. “No misuse occurred” is a conclusion that requires logs and a defined lookback period. Keep access to the case limited to responders. If the credential has broad privileges, include the relevant service owner and identity team because repository cleanup alone cannot establish that downstream systems are safe.
 
-## Common pitfalls
+:::predict A report claims a workflow artifact exposed customer identifiers. Run records show two downloads, both by authorized maintainers, and the producing job is still identifiable. What should the response lead do first?
+During a response exercise, the incident lead receives a report that a workflow artifact may contain customer identifiers. The evidence must be interpreted with the alert, policy, identity, or network context described above. The administrator should choose the narrowest supported correction, preserve the relevant audit evidence, and verify the outcome against the original symptom. The specific resolution in this case follows from the observed record, not from assumptions about what usually fails.
+:::
 
+:::warning Common pitfalls
 - **Treating a clean dashboard as proof of safety.** Confirm which features were enabled and which repositories are visible.
 - **Deleting the visible string without revoking it.** A copied credential can remain valid after source cleanup.
 - **Closing the alert as incident closure.** Verify credential use, consumers, and application recovery separately.
 - **Pasting the credential into a ticket.** Preserve a safe reference and keep secrets out of ordinary collaboration systems.
 - **Assuming enterprise visibility grants repository access.** Assign a user with the necessary organization role to inspect details.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Build a response sequence with named decision makers, evidence, containment, recovery, and closure criteria.
 - Use security overview and alert timelines as investigation aids while accounting for feature coverage.
 - Distinguish an alert state change from confirmation that an exposed credential is harmless.
 - Escalate when scope, permissions, or evidence sources are outside the administrator's access.
+:::
+
+## Worked case: evidence to decision
+
+During a response exercise, the incident lead receives a report that a workflow artifact may contain customer identifiers. The first message says the artifact was downloaded by an unknown person, while the repository audit shows only two authorized downloads. Competing explanations include a mistaken interpretation of an internal test account, a broader access path not reflected in the initial review, or actual exposure through a copied artifact. The response lead records the report time, affected repository, artifact name, retention state, and known download actors. They preserve relevant run and repository evidence before changing retention or deleting the artifact. Access is limited through supported administrative controls while the team validates the identity and scope of each download. The team does not publish the suspected identifiers in an issue or paste them into a general incident channel. It asks the workflow owner to identify which job produced the artifact and whether the same data appears in logs or later artifacts. The incident record separates confirmed facts from hypotheses. Once the source and exposure scope are established, the owner removes or replaces the artifact as appropriate, addresses the workflow output, and records the verification that no equivalent exposure remains. Closure requires an owner, evidence, and a follow-up check.
 
 ## Summary
 

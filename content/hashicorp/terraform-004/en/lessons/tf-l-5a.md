@@ -32,9 +32,10 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A network team is preparing a regional VPC module for three product groups. One root configuration uses a public registry release, another points at a Git branch that can move, and a third uses a developer's absolute path that does not exist on CI. Before a release window, the maintainer must standardize module sources and confirm what initialization downloads, while leaving the resource changes for a separate reviewed plan.
+:::
+
 ## What you need to know
 
 ### A module source identifies configuration files
@@ -103,21 +104,29 @@ After adding the chosen block, run `terraform init`. Read the output to confirm 
 | Local path | Relative directory path | Monorepo development | Requires matching checkout layout |
 | Object storage | Source URL supported by Terraform | Existing artifact distribution | Access and artifact provenance |
 
-## Common pitfalls
+### Diagnostic follow-up
 
+CI initializes a module from a Git source, but the source address points to a moving branch and the developer expected a registry version pin to control it. Inspect the module `source` syntax and the installed module selection in the working directory. Registry modules use `version`; Git sources select a repository ref in the source address. Review the exact ref and repository identity, then reinitialize and inspect the plan because changed module code can alter resources. Do not assume the provider lock file pins the module release. Initialization downloads configuration; it does not apply its infrastructure changes.
+
+:::predict CI initializes from a Git branch that can move, while the module block has a registry-style version expectation. What should be checked before running a plan?
+Inspect the source type, repository identity, and Git ref. Registry `version` constraints and Git `ref` selectors use different controls, and provider lock entries do not lock module versions. Reinitialize after the reviewed source change, then inspect the plan.
+:::
+
+:::warning Common pitfalls
 - **Assuming `terraform init` provisions resources.** Initialization downloads dependencies. Planning and applying are separate operations.
 - **Using a Git branch as an immutable release.** A branch can advance. Select a reviewed tag or commit when repeatability matters.
 - **Adding `version` to a local module source.** Registry version constraints apply to registry modules, not local paths.
 - **Using an absolute local path.** Other machines may not have the same directory. Prefer a repository-relative path for development.
 - **Expecting the provider lock file to pin modules.** Review module source and version in configuration separately from provider selections.
 - **Updating source without reviewing the plan.** New module code can change resource behavior and addresses.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the supported places Terraform can obtain modules.
 - Distinguish registry version constraints from Git ref selection.
 - Explain when initialization downloads or upgrades module code.
 - Recognize the portability limits of local filesystem sources.
+:::
 
 ## Summary
 

@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A finance software team reports that a developer can sign in to GitHub in a browser but receives a permission error when a deployment script reads a private repository. The administrator must determine whether the failure is authentication, SAML credential authorization, or repository permission, then choose a credential and grant only the needed access.
+:::
 
 ## What you need to know
 
@@ -101,21 +101,27 @@ Policy: do enterprise or organization controls permit the credential?
 
 Revoke credentials that are exposed or no longer needed. For a suspected leak, treat a token or private key as compromised, rotate it, inspect relevant audit information, and remove unnecessary access. Explain which layer failed so the replacement fixes the cause instead of broadening access.
 
-## Common pitfalls
+A developer says “GitHub login is broken” after a command line operation fails. Browser access to the repository works, but the terminal request reports an authentication error. The help desk has two plausible explanations: the account lacks repository authorization, or the command line is presenting credentials that do not authenticate the intended account. Ask which channel failed and preserve the exact error. Verify the signed-in browser account and the repository role separately from the credential method used by the command line. A successful browser session is evidence for browser authentication only; it does not prove that a command line credential is valid. Conversely, an authentication error does not prove that the repository role is insufficient. Confirm the organization’s required SSO authorization for the credential path and check whether the user is targeting the intended repository. Do not ask for passwords, tokens, or secret values in a ticket. Have the user follow the approved credential setup and rotation process, then retry a read operation against the same repository. If authentication now succeeds but access is denied, examine authorization and role. The resolution report should name the failed layer and the evidence that changed it, without exposing credential material.
 
+:::predict A developer can view the repository in a browser but the command line fails to authenticate. Should you increase repository permissions?
+Browser authentication and command line authentication are separate. Verify the intended account and credential path without exposing secrets, then check role only after authentication succeeds.
+:::
+
+:::warning Common pitfalls
 - **Calling every access failure an authentication problem.** A valid identity may lack authorization to the target repository or action.
 - **Assuming browser SAML authenticates a Git credential automatically.** Authorize personal tokens and SSH keys for the organization where required.
 - **Using account passwords for HTTPS Git.** Use a supported token, GitHub CLI flow, or credential manager.
 - **Using a personal token for organization automation by default.** Consider a GitHub App with explicit permissions and installation scope.
 - **Assuming `GITHUB_TOKEN` reaches other repositories.** It is limited to the repository that contains the workflow.
 - **Sharing secrets in logs or support tickets.** Share credential type and metadata, never the secret value.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish authentication, SAML credential authorization, and resource authorization.
 - Match browser, HTTPS, SSH, API, and Actions access to the appropriate credential type.
 - Explain when a fine-grained PAT, GitHub App, or built-in workflow token is suitable.
 - Diagnose scope and permission errors without granting broader access than needed.
+:::
 
 ## Summary
 

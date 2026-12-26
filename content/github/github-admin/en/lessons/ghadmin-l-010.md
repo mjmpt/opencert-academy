@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional software company reports that pull requests and Actions pages are intermittently slow for several teams. Repository administrators can reproduce some failures, while other users see normal behavior. The enterprise administrator must decide what to inspect locally and when GitHub Support has the evidence needed to investigate.
+:::
 
 ## What you need to know
 
@@ -85,22 +85,28 @@ This record does not claim that GitHub has a service incident. It captures obser
 
 A useful standard is “local checks first, product escalation with evidence.” It does not mean waiting through a severe outage. For production impact, start the support process promptly while parallel administrators check local causes. Keep one incident lead, one evidence log, and a clear record of changes. Avoid several responders making simultaneous policy edits.
 
-## Common pitfalls
+At 09:14 UTC, pull request pages time out for three users in two organizations. Git fetch and Actions remain available, one user on a second network reproduces the page failure, and the status page lists no matching incident at 09:32. Audit review finds no recent ruleset or role changes. The competing explanations are an organization-specific control, an office network path, and a product-side issue. The successful Git and Actions checks narrow the symptom but do not prove the service is healthy. Reproduction from a second network makes a single office path less likely, while the unchanged audit evidence weakens the recent-policy-change explanation. Preserve the exact URLs, full error text, account names, UTC timestamps, browser details, and one successful comparison. Open an entitled enterprise support case with this evidence and continue a bounded local review in parallel. Do not change rulesets merely because the incident is unexplained; an unrelated edit could add noise. If Support requests logs, provide only the requested material through the approved channel and inspect screenshots for private data. The case is ready when another responder can follow the same steps and observe the same result. Revisit the status page during the incident because its state can change after the initial check.
 
+:::predict Users on different networks report the same page timeout while Git fetch still works. Which evidence belongs in the support case?
+The repeat across networks and lack of local changes support a product-side case with precise reproduction evidence; continue local checks without speculative policy edits.
+:::
+
+:::warning Common pitfalls
 - Treating a blank status page as proof that the customer caused the issue. It only means no matching public incident was found at that time.
 - Sending a vague ticket without timestamps or reproduction steps. Record one exact path to failure and one comparison that succeeds.
 - Opening the ticket against a personal account when enterprise-level support is needed. Select the enterprise and confirm entitlement.
 - Changing access policies during diagnosis without recording the change. Preserve the original state and make one controlled change at a time.
 - Uploading secrets or personal data in screenshots. Redact them and use approved private storage for sensitive evidence.
 - Sending an app-specific Marketplace failure to the wrong support team. Identify whether the failing component is GitHub or the third-party app.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish customer-controlled configuration from service-side behavior using scope and reproducibility.
 - Check GitHub Status before escalating, while recognizing that no posted incident does not resolve the diagnosis.
 - Select an appropriate Support path and verify enterprise support entitlement.
 - Prepare a concise case with exact errors, URLs, impact, timestamps, and reproduction steps.
 - Handle screenshots and attachments as potentially accessible evidence.
+:::
 
 ## Summary
 

@@ -25,9 +25,9 @@ sources:
   - long-lived GitHub secrets
 ---
 
-## Scenario
-
+:::brief Scenario
 A finance company is moving deployment credentials out of repository settings after an internal review found the same long-lived cloud key in several workflows. The security team already operates a vault and wants approved Actions jobs to request a deployment credential only while they run. The administrators must preserve a reviewable trust boundary and avoid exposing credentials to pull requests from forks.
+:::
 
 ## What you need to know
 
@@ -91,22 +91,26 @@ Before enabling the production path, test a nonproduction role with a harmless c
 
 The operational record should identify the workflow file, responsible team, vault role, secret path, environment protection rule, and rotation or review date. Alert on unexpected federation failures and denied vault access. A sudden increase in access denials may indicate a changed branch name or claim configuration, while successful access from an unexpected subject indicates a trust policy that is too broad. Store diagnostic metadata such as job URL and run identifier, never the secret value.
 
-## Common pitfalls
+:::predict A cloud deployment fails before receiving a short-lived credential. The workflow run is from the main repository, not a fork. The job requests an OIDC token, but the cloud trust configuration names a different repository and environment. A long-lived credential is also stored as a GitHub secret from an earlier design. Which evidence best explains the failure and the safe next step?
+The trust configuration mismatch is the strongest explanation: the requested identity does not satisfy the configured repository and environment conditions. The fact that the run is not from a fork removes one common reason secrets are unavailable, but it does not make the cloud trust match. Compare the job's actual repository and environment identity with the provider's configured trust conditions. Correct the narrowly scoped condition through the normal change process, then verify the job can request the short-lived credential. Do not fall back to exposing the old long-lived secret merely to make the run pass. Keep the existing credential protected while the owner determines whether it can be retired after the new path is verified. Record the identity claims and outcome without recording token material.
+:::
 
+:::warning Common pitfalls
 - Treating log masking as a permission boundary. Masking is a last-resort display control. Restrict who can trigger and modify the job.
 - Allowing every repository to use an organization secret. Select repositories explicitly and review that set periodically.
 - Trusting only an organization claim in the vault. Match repository and deployment context so a different repository cannot obtain production access.
 - Giving a validation workflow an `id-token: write` permission without a need. Grant it only to the job that performs the trusted deployment.
 - Assuming reusable workflows receive caller secrets. Pass only the required secret or configure deliberate inheritance after review.
 - Running deployment steps for fork-originated changes. Keep untrusted contribution checks separate from the protected deployment event.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish storing a long-lived encrypted secret from obtaining a short-lived credential through federation.
 - Trace both GitHub secret scope and vault-side authorization before diagnosing access.
 - Recognize that fork-triggered workflows do not receive secrets by default.
 - Identify reusable workflow secret passing as an explicit boundary.
 - Reduce exposure with environment rules, minimal token permissions, trusted actions, and narrow vault roles.
+:::
 
 ## Summary
 

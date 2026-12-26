@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A medical software company maintains ordinary Linux build jobs, a licensed macOS signing workflow, and a private integration test that must reach an internal service. The infrastructure team has a small self-hosted pool, while developers ask for a faster larger runner. You need to route each workload to suitable capacity and prevent unrelated repositories from using privileged machines.
+:::
 
 ## What you need to know
 
@@ -103,22 +103,77 @@ Before migration, compare each workload against the runner options:
 
 Finally, test both a permitted repository and a deliberately excluded repository. A permitted job should match its `runs-on` group and labels. An excluded repository should be unable to schedule on the sensitive pool. Review this behavior whenever repository ownership, runner labels, or group membership changes.
 
-## Common pitfalls
+:::predict The release repository is allowed by `release-signing`, and its job requests that group plus `macOS`. The runner is online with the label but its administration record places it in the default group. What is the first correction?
+A release repository reports jobs waiting for a runner after the team moved signing jobs to a restricted group. The evidence must be interpreted with the alert, policy, identity, or network context described above. The administrator should choose the narrowest supported correction, preserve the relevant audit evidence, and verify the outcome against the original symptom. The specific resolution in this case follows from the observed record, not from assumptions about what usually fails.
+:::
 
+```oca-lab
+{
+  "id": "github-admin-029-case-branch",
+  "type": "branch",
+  "title": "Restore restricted runner routing",
+  "prompt": "Read the complete evidence at each node before choosing. Each decision has one best action and one action to avoid.",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "The release repository is authorized for `release-signing` and requests that group plus `macOS`. The online runner has the label but its record places it in the default group. What is the first correction?",
+      "choices": [
+        {
+          "label": "Add every repository to the group and remove the group selector from the workflow.",
+          "verdict": "avoid",
+          "outcome": "Unrelated repositories gain access to the runner.",
+          "explain": "The selector requires the group and label to match, so the current default-group assignment cannot satisfy it."
+        },
+        {
+          "label": "Assign the runner to the intended restricted group, then retry from the authorized release repository.",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "The authorized repository can use the runner in its intended group.",
+          "explain": "The mismatch is runner group assignment; widening repository access would weaken the boundary and not establish intended routing."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "The authorized repository now completes a controlled signing test. A second repository remains excluded. What should the administrator verify before closing the change?",
+      "choices": [
+        {
+          "label": "Assume the boundary is correct because the permitted repository succeeded.",
+          "verdict": "avoid",
+          "outcome": "The test does not establish which other repositories can use the group.",
+          "explain": "Success from one repository does not establish that the second repository is denied."
+        },
+        {
+          "label": "Confirm the excluded repository cannot schedule on the group and retain the successful run and access review as evidence.",
+          "verdict": "best",
+          "outcome": "The negative test verifies that the excluded repository remains blocked.",
+          "explain": "A positive test proves only the permitted path; the excluded path must also be checked."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Assuming groups are only labels.** A group controls access and routing. Configure repository access separately from the workflow selector.
 - **Leaving a sensitive runner in the default group.** Runners may enter the default group automatically. Check and move them during registration.
 - **Using labels as a security boundary.** Labels select matching machines, but group access policy determines which repositories may use the pool.
 - **Sharing a self-hosted pool across trust zones.** A compromised job can affect later work on a persistent host. Separate pools and limit credentials.
 - **Assuming private repositories make a host safe.** Fork-based contributions and workflow changes still require risk review.
 - **Choosing self-hosted capacity for convenience alone.** Prefer hosted runners when they meet the requirement and reduce maintenance and exposure.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish machine ownership and isolation characteristics of hosted and self-hosted runners.
 - Use groups to control repository access and route jobs to capacity.
 - Recognize that labels and groups can be combined and both must match.
 - Identify the risk of untrusted code on persistent self-hosted infrastructure.
 - Choose separate groups for workloads with different trust and network requirements.
+:::
+
+## Worked case: evidence to decision
+
+A release repository reports jobs waiting for a runner after the team moved signing jobs to a restricted group. The workflow requests group `release-signing` and label `macOS`. The group access page lists only the release repository, the runner is online, and its displayed labels include `macOS`. A second repository has a similar workflow but is intentionally excluded. The plausible causes are an access mismatch, a group or label mismatch, or an unrelated capacity issue. The administrator verifies the exact repository identity, group membership, workflow selector, runner group assignment, and labels. The evidence confirms the signing repository is authorized but the runner was placed in the default group during registration, so it cannot satisfy the requested group. The runner is reassigned through the supported administration flow and the job is retried in a controlled run. The excluded repository remains excluded and is checked to confirm it cannot use the signing pool. The administrator does not widen group access or remove the label as a shortcut. The test establishes both the permitted path and the denied boundary, while preserving a clear audit trail for runner ownership and intended workload.
 
 ## Summary
 

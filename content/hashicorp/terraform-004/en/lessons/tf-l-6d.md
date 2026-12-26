@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An operations team changes a firewall rule in the cloud console during an incident to restore service. The Terraform configuration still declares the previous rule. At the next release, a normal plan proposes reverting the emergency adjustment. The team must determine whether the console change is temporary or intended, reconcile Terraform state, and update configuration so future plans express the approved policy.
+:::
 
 ## What you need to know
 
@@ -95,22 +95,57 @@ A modern runbook instead uses plan refresh-only mode, reviews output, and applie
 
 The correct path depends on the ownership decision. A refresh-only operation is not a replacement for editing configuration, and a state removal is not a drift reconciliation shortcut.
 
-## Common pitfalls
+### Worked diagnostic: preserve an approved emergency change
 
+A planned refresh-only review shows that a security rule differs from configuration after an approved incident response. The service owner confirms the temporary rule must remain until a dependent service recovers. A normal apply from the old configuration could remove that rule. Record the owner's decision and inspect the refresh-only plan to confirm it updates recorded values and outputs without proposing remote changes. If approved, apply that saved refresh-only plan, then update configuration to represent the authorized temporary intent and review a normal plan. When the incident ends, change configuration back through the normal review path and plan the intended correction. Do not use deprecated `terraform refresh` or remove the resource from state to silence the difference; those actions do not encode the ownership decision.
+
+```oca-lab
+{
+  "id": "tf-l-6d-drift-intent",
+  "type": "branch",
+  "title": "Reconcile an emergency infrastructure change",
+  "prompt": "Preserve approved intent before choosing refresh-only or normal apply.",
+  "start": "intent",
+  "nodes": {
+    "intent": {
+      "prompt": "A refresh-only plan shows a security rule changed in the console. The service owner confirms the narrower rule is an approved temporary incident mitigation. What should happen before a normal apply?",
+      "choices": [
+        {"label": "Run a normal apply from the old configuration to restore Terraform's declared rule immediately.", "verdict": "avoid", "outcome": "Revert an active incident mitigation", "explain": "The owner says the remote rule is intentionally narrower during recovery. Applying the old configuration could remove that mitigation before approval to do so."},
+        {"label": "Review and apply the refresh-only plan if approved, then update configuration to represent the temporary rule and plan its later removal.", "next": "closure", "verdict": "best", "outcome": "Record the temporary state and its owner decision", "explain": "Refresh-only records observed values without changing remote objects. Configuration must be updated separately so later plans reflect the approved temporary intent."}
+      ]
+    },
+    "closure": {
+      "prompt": "The incident is closed and the owner approves restoring the original rule. Configuration is updated to that approved baseline. Which next action reconciles the object?",
+      "choices": [
+        {"label": "Create and review a normal plan showing the intended rule change, then apply only after approval.", "verdict": "best", "outcome": "Restore the approved baseline through a reviewed plan", "explain": "The owner has approved ending the temporary mitigation and configuration now expresses the desired baseline. A normal plan shows the proposed remote correction."},
+        {"label": "Remove the resource from state so Terraform stops reporting the difference.", "verdict": "avoid", "outcome": "Abandon management instead of restoring intent", "explain": "State removal does not change the remote rule and can leave the object unmanaged. The approved configuration and normal plan should reconcile it."}
+      ]
+    }
+  },
+  "trademark": "Illustrative, simulated Terraform drift-reconciliation exercise."
+}
+```
+
+:::predict A refresh-only plan detects an emergency security-rule change. The service owner says the rule must stay temporarily, but the configuration still declares the old value. Should the operator run a normal apply now?
+No. A normal apply could revert the approved emergency rule. Review and, if approved, apply a refresh-only plan to record the observed value, then update configuration to reflect the temporary intent. Plan the eventual restoration separately when the owner approves it.
+:::
+
+:::warning Common pitfalls
 - Applying a refresh-only plan and assuming configuration changed too. Update configuration separately when the remote value is now desired.
 - Using normal apply during an incident before reviewing whether it would revert an emergency change. Confirm intent with the service owner.
 - Running deprecated `terraform refresh` in a new procedure. Use refresh-only plan or apply mode.
 - Treating a provider read failure as proof that an object is gone. Check permissions, connectivity, and provider diagnostics.
 - Removing an address from state to silence a plan. That can leave a live object unmanaged.
 - Applying every displayed difference. Distinguish refreshed observations from actions that mutate resources.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how Terraform detects drift through refreshed provider data.
 - Predict when a normal plan will correct an out-of-band change.
 - Select refresh-only mode when the goal is to record remote observations.
 - Distinguish refresh-only state updates from configuration changes and remote mutations.
 - Recognize deprecated refresh behavior and the risk of unreviewed state surgery.
+:::
 
 ## Summary
 

@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail group separates its production account from its security account. The network team owns a shared audit log in the security account, while the application team owns a workload in production. A single Terraform root module must declare both provider configurations and make the cross-account destination explicit. The change review requires the plan to show which account receives each object.
+:::
 
 ## What you need to know
 
@@ -102,21 +102,93 @@ If a reusable module creates the audit destination, move provider selection to t
 | Provider mapping at a module call | A reusable child module must act in a caller-selected account | Does the child declare and receive the expected provider name? |
 | Separate root configuration | Environments have distinct lifecycle or access boundaries | Is the backend and workspace also separated as intended? |
 
-## Common pitfalls
 
+### Diagnostic review
+
+### Worked diagnostic: the audit log is sent to the workload account
+
+A plan for the retail group’s cross-account change shows the audit log resource using the default AWS provider. Its configured destination should be in the security account, but the provider alias `aws.security` is not present on that resource. The default configuration points at production. The alias exists elsewhere in the root module, yet an alias name alone does not route a resource unless the resource or child-module call selects it.
+
+Stop before apply. Record the resource address, provider selection, active workspace, nonsecret account identity output, region, variable inputs, and plan destination attributes. Verify the default and aliased provider blocks against authenticated account identity, not only their labels. Compare the intended security account with the plan’s destination and inspect whether the alias configuration is passed into any child module that owns this resource. Then correct provider assignment in the root configuration and regenerate the plan. Require the plan to show the audit object in the intended account and keep the workload resources on the production provider. Never put access keys in the resource block to force the target.
+
+After an approved apply, verify the created object through read-only service inspection in both accounts and retain the nonsecret identity result with the plan. Separate credentials and least-privilege permissions help enforce the boundary, but provider aliases are configuration wiring, not a security control. Reviewers should be able to trace resource address to alias, provider settings, identity, and planned destination without guessing from names.
+:::predict The audit-log resource is assigned to the default provider, whose verified identity is the production account; the intended destination is the security account. What should be corrected before applying?
+Explicitly assign the resource or child module to the reviewed security provider configuration, verify its actual identity, and regenerate a plan showing the audit destination in that account.
+:::
+
+```oca-lab
+{
+  "id": "tf-l-2c-audit-provider-alias",
+  "type": "branch",
+  "title": "Verify the provider target for an audit resource",
+  "prompt": "Trace the resource through its provider configuration and actual identity.",
+  "start": "target",
+  "nodes": {
+    "target": {
+      "prompt": "The audit log is intended for the security account, but its plan uses the default provider whose verified identity is production. What is the first correction?",
+      "choices": [
+        {
+          "label": "Rename the default provider alias in the file to `security` and apply the existing plan.",
+          "verdict": "avoid",
+          "outcome": "Changing a label does not prove the configured identity or update the reviewed plan.",
+          "explain": "Verify provider settings and actual identity, then regenerate the plan."
+        },
+        {
+          "label": "Explicitly wire the audit resource or child module to the reviewed security provider configuration and verify its account identity.",
+          "verdict": "best",
+          "outcome": "The resource target is made explicit and checked against the real account.",
+          "explain": "A provider alias is a configuration name, not an account ID or access boundary.",
+          "next": "review"
+        },
+        {
+          "label": "Add production credentials directly to the audit resource block.",
+          "verdict": "avoid",
+          "outcome": "Credentials are exposed in configuration and do not establish the intended target safely.",
+          "explain": "Use the approved provider identity mechanism and keep secrets out of source."
+        }
+      ]
+    },
+    "review": {
+      "prompt": "The alias is wired and its identity check shows the security account. What must the plan demonstrate?",
+      "choices": [
+        {
+          "label": "The audit object targets the security account while workload resources remain on production, with expected actions only.",
+          "verdict": "best",
+          "outcome": "The plan demonstrates both destination and scope.",
+          "explain": "Review resource addresses, provider selection, account identity, and destination attributes."
+        },
+        {
+          "label": "Only that `terraform validate` succeeds.",
+          "verdict": "avoid",
+          "outcome": "Validation does not prove provider authentication or remote target.",
+          "explain": "Use a plan with the intended credentials and context, then verify after apply."
+        },
+        {
+          "label": "That the plan has fewer operations than the previous one.",
+          "verdict": "avoid",
+          "outcome": "A smaller plan can still target the wrong account.",
+          "explain": "Check the destination and provider assignment, not only the action count."
+        }
+      ]
+    }
+  }
+}
+```
+:::warning Common pitfalls
 - **Treating an alias as proof of account identity.** Verify the principal and account through the approved identity check, then compare it with the ticket.
 - **Leaving a sensitive resource on the implicit default.** Add an explicit provider reference when multiple targets exist, and make the default's purpose clear.
 - **Expecting a child module to inherit every root alias.** Inspect its provider requirements and pass the configuration through the module call.
 - **Putting credentials in HCL.** Use provider-supported external authentication and keep secret values out of source, plans, and review attachments.
 - **Reviewing an alias without its inputs.** Check profile, region, endpoint, variables, and workspace for the exact run.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain the difference between a provider plugin and a provider configuration.
 - Identify the default configuration and distinguish it from configurations named with `alias`.
 - Choose an explicit provider reference when a resource must use a non-default configuration.
 - Recognize that child modules receive configurations through caller mappings and requirements.
 - Separate alias naming from authentication identity and cloud authorization.
+:::
 
 ## Summary
 

@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A financial services team accepts infrastructure pull requests from several service owners. A typo in a nested block survives code review and fails only after a costly plan job starts. The platform team adds a fast validation gate, while clarifying that structural validation cannot prove the target account, permissions, quotas, or runtime behaviour are correct.
+:::
 
 ## What you need to know
 
@@ -102,17 +102,90 @@ In this review, validation passes but the plan identifies an unexpected replacem
 | Policy check | Does configuration satisfy encoded organizational rules? | Rules not represented in the policy set |
 | Operational test | Does the deployed service behave as expected? | Future drift or untested failure modes |
 
-## Common pitfalls
 
+### Diagnostic review
+
+### Worked diagnostic: validation succeeds but the plan violates the change request
+
+The pull request job reports that `terraform validate` passed, yet a plan from the approved workspace proposes replacing the production storage volume. The configuration is structurally valid and the provider schema accepts its arguments. The plan shows that a changed immutable field triggers replacement. The evidence belongs to different layers: validation checks configuration consistency, while planning compares intended configuration with state and provider behavior. The green validation job cannot resolve whether the replacement is acceptable.
+
+Stop approval and preserve the validation output, Terraform and provider versions, lock file, commit, workspace, variable-file identity, and plan artifact. Inspect the resource address and the exact attribute that changed. Compare that attribute with the ticket and service data-retention requirements. Verify that the plan used the intended account and state; a wrong context can also make an object look new or replaceable. If the field change was accidental, correct the HCL and rerun formatting, validation, and planning on the revised commit. If replacement is intended, document the migration, backup, maintenance window, and owner approval before applying.
+
+Keep the gates distinct in CI: formatting checks layout, validation checks configuration structure and internal consistency, planning exposes proposed actions, and a service test checks the result after deployment. Each gate should run against the exact revision to be reviewed. Record the outputs so a reviewer can tell which question each result answered rather than treating “green” as a blanket safety signal.
+The change owner should also confirm whether the field is marked force-new or otherwise immutable in the provider schema selected by the lock file. That attribute-level evidence explains why the plan proposes replacement, but it does not decide whether replacement is acceptable. Check for a backup or recovery procedure that can be demonstrated in the target environment, and identify any consumers that rely on the current volume identifier. If the context or provider selection differs from the intended run, resolve that discrepancy before interpreting the replacement as a business requirement.
+
+:::predict Evidence: validation passed, but the production plan replaces a storage volume after an immutable field changed. Which result governs the operational review, and what should be checked?
+The plan governs the proposed action. Verify workspace and state, identify the changed field, and compare replacement and data-retention impact with the ticket before deciding whether to revise or approve.
+:::
+
+```oca-lab
+{
+  "id": "tf-l-3c-validation-vs-plan",
+  "type": "branch",
+  "title": "Choose the gate that answers the failure",
+  "prompt": "Distinguish a structural check from a remote change-impact review.",
+  "start": "replacement",
+  "nodes": {
+    "replacement": {
+      "prompt": "`terraform validate` passed, but the intended production plan replaces a storage volume after an immutable field changed. What should happen first?",
+      "choices": [
+        {
+          "label": "Treat validation success as approval and continue to apply.",
+          "verdict": "avoid",
+          "outcome": "The replacement and data impact remain unreviewed.",
+          "explain": "Validation does not determine whether proposed provider actions match business intent."
+        },
+        {
+          "label": "Run `terraform fmt` again until the plan stops showing replacement.",
+          "verdict": "avoid",
+          "outcome": "Formatting does not change the operational meaning of the field.",
+          "explain": "Choose a check based on the evidence layer that produced the concern."
+        },
+        {
+          "label": "Pause approval, verify target context, inspect the changed attribute, and assess replacement and retention impact against the ticket.",
+          "verdict": "best",
+          "outcome": "The review addresses the plan action rather than treating validation as a safety guarantee.",
+          "explain": "If the edit is accidental, correct it and rerun all gates on the new revision.",
+          "next": "gate"
+        }
+      ]
+    },
+    "gate": {
+      "prompt": "The change owner confirms replacement is intended. What evidence is needed before apply?",
+      "choices": [
+        {
+          "label": "Approved migration and retention steps, target context, backup or recovery evidence, and a newly reviewed plan tied to the revision.",
+          "verdict": "best",
+          "outcome": "The intended impact and recovery path are documented before execution.",
+          "explain": "Planning shows the proposed action; owners decide whether the service impact is acceptable."
+        },
+        {
+          "label": "Only the previous green validation result.",
+          "verdict": "avoid",
+          "outcome": "It does not cover the replacement or data outcome.",
+          "explain": "Rerun the plan after any code or input change and review the exact artifact."
+        },
+        {
+          "label": "A targeted apply command that excludes the volume from the plan.",
+          "verdict": "avoid",
+          "outcome": "The resource may be left inconsistent with the intended full configuration.",
+          "explain": "Do not hide an unexpected action by narrowing routine planning scope."
+        }
+      ]
+    }
+  }
+}
+```
+:::warning Common pitfalls
 - **Treating formatting as correctness.** Run validation after formatting because layout and structural validity are separate properties.
 - **Running validation before dependencies are initialized.** Prepare the working directory so provider and module schemas can be loaded.
 - **Reading a valid result as proof of remote feasibility.** Use a plan with the proper backend and identity to evaluate remote context.
 - **Ignoring provider version differences.** Compare arguments with the schema selected by the lock file, not a remembered version.
 - **Using an old validation result after editing the pull request.** Run the gate against the exact revision under review.
 - **Assuming policy intent is encoded in the provider schema.** Use separate policy checks and reviewer judgment for organizational requirements.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe what `terraform validate` checks and when initialized dependencies are needed.
 - Distinguish formatting, validation, and planning by the evidence each provides.
 - Recognize provider schema mismatch as one cause of unsupported-argument errors.
@@ -120,6 +193,7 @@ In this review, validation passes but the plan identifies an unexpected replacem
 - Choose the next check based on the type of validation result and operational question.
 
 When an error names a line inside a module, inspect that module version and its inputs before changing the root resource. A root-level validation result applies only to the initialized dependency set used by that invocation. Preserve the command output with the commit identifier so a later reviewer can reproduce the gate.
+:::
 
 ## Summary
 

@@ -35,9 +35,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A cloud engineering team receives an approved map of service tiers from a release pipeline. Each tier needs a normalized name, tags, and a different retention period for production. The team wants one declarative configuration that derives these values from inputs without generating HCL files outside Terraform.
+:::
 
 ## What you need to know
 
@@ -109,20 +109,28 @@ Later maps in `merge` override earlier values, so the required ManagedBy tag can
 | `merge` | Combined map or object | Apply defaults and explicit override precedence |
 | `lookup` | Map value or fallback | Read a key where a fallback is genuinely safe |
 
-## Common pitfalls
+### Diagnostic follow-up
 
+The production plan shows a resource under a new normalized key and a changed tag. The input key changed only in case, but `lower(key)` now maps it to the same normalized name as another entry. Inspect the original keys, the transformed collection, and the final resource addresses before applying. Normalization can collide and change `for_each` identity; a valid expression does not guarantee unique business identifiers. Also confirm that the tag merge order still makes the required `ManagedBy` value win. If the key set changes, treat it as an address migration and review any planned replacement before proceeding.
+
+:::predict A lowercased service key now collides with another normalized key and the plan proposes address changes. What should be examined before applying?
+Compare raw input keys with normalized output keys, resulting resource addresses, and merge precedence for required tags. Resolve the collision and review whether any state address migration is needed. A syntactically valid transformation can still change instance identity.
+:::
+
+:::warning Common pitfalls
 - Putting the required tag map first in `merge` lets later input override it. Order arguments to match the intended precedence.
 - Using an arbitrary fallback for a critical tier can mask bad input. Validate required policy values when fallback is unsafe.
 - Changing normalized `for_each` keys changes resource addresses. Inspect the plan and plan a state move when needed.
 - Expecting a `for` expression to create resources confuses value transformation with resource repetition. Use resource `for_each`.
 - Combining nested conditions, conversions, and filters in one expression obscures behavior. Name intermediate results with locals.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Interpret conditional expressions and compatible result types.
 - Explain how `for` expressions iterate, filter, and reshape collections.
 - Recognize the precedence behavior of `merge`.
 - Review how changing keys can affect resource instance addresses.
+:::
 
 ## Summary
 

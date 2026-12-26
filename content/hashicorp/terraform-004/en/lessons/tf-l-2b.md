@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A small team is evaluating a new cloud provider resource and assumes Terraform itself contains the implementation for every cloud API. The first run fails because the configuration names a provider source that was never declared. The maintainer must explain provider responsibilities, distinguish Terraform Core from a provider, and make the configuration’s dependency explicit.
+:::
 
 ## What you need to know
 
@@ -80,18 +80,31 @@ When a resource argument is rejected, check the installed provider schema for th
 
 The provider process is also a separate diagnostic boundary. Core can report that a provider returned an error, while provider logs or the remote audit trail explain the API request. Start with Terraform's address and error summary, then gather only the provider evidence needed to determine whether the remote object changed. This avoids repeating a potentially non-idempotent request merely because the client did not receive a clean response.
 
-## Common pitfalls
 
+### Diagnostic review
+
+### Worked diagnostic: a provider timeout leaves object existence uncertain
+
+A plan applied a new monitoring resource. Terraform reports a timeout from the provider during creation, and the next retry proposes another create. The remote monitoring console now shows an object with the expected name, but the state listing does not show the intended Terraform address. This is an ambiguous partial result: the API may have completed creation while the provider failed to receive or record a response. Repeating apply immediately could create a duplicate or produce a conflict.
+
+Pause retries. Preserve the full Terraform diagnostic, provider version from the lock file, resource address, request time, account identity, and remote audit event. Use the provider’s documented read-only lookup to inspect the exact remote object and its immutable identifier. Compare relevant attributes, owner, and tags with the configuration. If the object is the one created by this request, follow the documented Terraform import or recovery workflow so state and configuration can be reconciled; do not edit the state file manually. If it is unrelated, keep it untouched and identify a unique naming or ownership distinction before replanning. Confirm from provider documentation how the resource handles retry after a timeout.
+
+Only after the remote outcome is understood should the team create a fresh plan from current state. Review whether it proposes an import, update, or create and verify the address-to-object mapping. This incident illustrates why Terraform Core’s error summary, provider diagnostics, remote audit records, and state listing are separate evidence sources. A client timeout is not proof that the service rejected the operation.
+:::predict Evidence: provider creation timed out, state lacks the address, but the remote console shows a matching object. What must be established before another apply?
+Use the provider’s read-only lookup and audit evidence to identify the object and request outcome. Then follow the documented reconciliation workflow and review a fresh plan; do not blindly retry or edit state manually.
+:::
+:::warning Common pitfalls
 - **Assuming Terraform Core contains every resource implementation.** The provider supplies resource behavior.
 - **Using a provider local name as if it were the source address.** Declare the source explicitly.
 - **Assuming every field update is in-place.** Inspect plan actions for replacement.
 - **Passing credentials as configuration literals.** Keep secrets out of version control and logs.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish Terraform Core from provider plugins.
 - Explain how provider schemas define resource capabilities.
 - Trace a resource reference into the dependency graph.
+:::
 
 ## Summary
 

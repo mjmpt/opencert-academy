@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company enabled GitHub Actions for 42 repositories after a migration. The platform lead sees uneven workflow activity and asks whether teams adopted the service or merely copied a starter workflow. The review must identify where support or policy changes could help without treating low activity as proof of poor engineering.
+:::
 
 ## What you need to know
 
@@ -86,21 +86,25 @@ An adoption review should end with a decision, not a leaderboard. Record whether
 
 A repeatable review makes future comparisons more useful. Keep the same cohort definition, document any membership changes, and use comparable windows. If the reporting view changes or a permission policy limits access, note the limitation in the review record. This prevents a missing data point from being interpreted as a sudden drop in adoption. Use a short follow-up meeting to validate a finding with maintainers, then assign only the specific enablement or reliability work that the evidence supports.
 
-## Common pitfalls
+:::predict A 30-day Actions metrics review for 12 production repositories shows 4 with no recorded runs, 5 with regular successful runs, and 3 with increased failures after a workflow change. Two of the idle repositories are archived; the other two use an external CI service according to their owners. Which group merits the immediate follow-up, and what does the metric not establish?
+The three repositories with increased failures after a workflow change merit immediate owner follow-up because the metric identifies a reliability change with a plausible recent event. The four with no Actions runs do not establish non-adoption: two are archived and two use external CI, as confirmed by owners. The metric alone cannot show whether the intended engineering process is effective or why failures increased. Compare the failing workflows' recent changes and outcomes with their prior baseline, then assign a workflow owner to validate the cause. Keep the cohort and 30-day window attached to the finding. Do not rank teams from raw counts or prescribe a broad runner change before the failure evidence is understood.
+:::
 
+:::warning Common pitfalls
 - **Treating a metric as a verdict.** A low count can be expected for a scheduled or archived workload. Confirm the repository’s purpose and cadence.
 - **Comparing unlike periods.** A release month and a quiet month are not comparable without context. Use the same window and annotate unusual events.
 - **Confusing usage with performance.** Minutes indicate consumption, while run time and failures describe different operational properties. Review both.
 - **Inferring causation from a rollout.** A trend after enablement does not prove that enablement caused the change. State the observation and gather additional evidence.
 - **Sharing raw exports too widely.** Exports may expose repository or user details. Limit access and share aggregated values where possible.
 - **Changing runner policy from a chart alone.** Confirm workload and test the proposed change with the workflow owner before broad rollout.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify an activity metric that answers a bounded adoption question.
 - Distinguish Actions usage metrics from performance metrics.
 - Use population, window, exclusions, and ownership context before interpreting trends.
 - Recommend follow-up that tests a hypothesis rather than overclaiming causation.
+:::
 
 ## Summary
 

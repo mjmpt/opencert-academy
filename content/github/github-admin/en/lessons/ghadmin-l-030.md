@@ -36,9 +36,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A health analytics company enables an organization IP allow list after a network audit. Its build workflows can no longer reach GitHub, and a deployment job must also connect to a private package registry in Azure. The network team proposes allowing a broad range of cloud addresses. You need to identify the correct runner and network design without weakening the access boundary.
+:::
 
 ## What you need to know
 
@@ -105,22 +105,30 @@ The job should use narrowly scoped credentials and avoid printing authentication
 | Tight outbound domain policy | Domain controls based on GitHub's current meta endpoint | Assign weekly review if using specific lists |
 | Private network isolation | Runner group limited to required repositories | Test that excluded repositories cannot schedule |
 
-## Common pitfalls
+:::predict A standard hosted runner can reach GitHub, but private registry DNS fails. Its observed public egress address changes between runs. What design question must be resolved before editing the organization allow list?
+A workflow can reach GitHub but fails to resolve a private package registry after a network change. The evidence must be interpreted with the alert, policy, identity, or network context described above. The administrator should choose the narrowest supported correction, preserve the relevant audit evidence, and verify the outcome against the original symptom. The specific resolution in this case follows from the observed record, not from assumptions about what usually fails.
+:::
 
+:::warning Common pitfalls
 - **Confusing runner egress with private resource access.** An allowlist entry does not add a route. Configure network paths and authorization independently.
 - **Assuming Azure default outbound access is predictable.** Its addresses cannot be relied on for a GitHub IP allow list. Use a supported stable-address design.
 - **Using standard hosted runners for Azure VNET private networking.** The documented capability applies to larger runners.
 - **Allowing inbound access to the runner subnet by default.** Explicitly block inbound connections unless a separately justified requirement exists.
 - **Copying an old GitHub domain list and forgetting it.** Use current published requirements and schedule the required review.
 - **Giving every repository access to the private runner group.** Restrict group access, then test both allowed and denied repositories.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how an IP allow list affects Actions runner choices.
 - Distinguish GitHub-hosted standard and larger runner network capabilities.
 - Identify the role of Azure VNET, subnet, NSG, DNS, and outbound controls.
 - Recognize why default Azure outbound addresses are unsuitable as predictable allowlist entries.
 - Choose restricted runner group access for jobs connected to private resources.
+:::
+
+## Worked case: evidence to decision
+
+A workflow can reach GitHub but fails to resolve a private package registry after a network change. The network team proposes adding the runner’s current public address to the organization allow list. Evidence from the job shows it runs on a standard GitHub-hosted runner, whose public egress address is not a stable allowlist identity. The registry hostname also fails DNS resolution, so adding an address would not create a private route or repair name resolution. The administrator separates the two questions: which source addresses may access the organization, and how the job reaches the private registry. The workload requires a private Azure resource, so the team evaluates the documented Azure VNET option for eligible GitHub-hosted larger runners, alongside a self-hosted alternative if its operating burden is justified. Network owners verify DNS, routes, outbound rules, and inbound blocking in a test configuration. The organization owner checks feature eligibility and configures the relevant allowlist entries from the supported design. A test job verifies both GitHub access and registry resolution without granting broad outbound reach. The team records the chosen runner model, repository access, and network owner. The proposed public address is not added as a guessed fix.
 
 ## Summary
 

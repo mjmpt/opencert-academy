@@ -36,9 +36,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A small infrastructure team has one Terraform state file on an engineer's laptop. A CI runner now needs to deploy the same environment, and another engineer needs to review plans. They decide to use a remote backend. The migration must preserve the state-to-object mapping, prevent secret leakage, and ensure the runner and humans target the same workspace.
+:::
 
 ## What you need to know
 
@@ -96,22 +96,30 @@ A controlled migration can be staged as follows:
 
 Backend selection is both a configuration decision and an operations design. A syntactically valid block alone does not establish availability, security, or correct environment isolation.
 
-## Common pitfalls
+### Worked diagnostic: prove the backend destination before migration
 
+A local configuration is being connected to a remote workspace, and `terraform init` offers to migrate state. The destination workspace already has a state version from an earlier pilot. Do not accept the prompt based only on the workspace name. Confirm the organization, backend or workspace identity, existing state owner, and whether the pilot objects overlap with the local state. Capture the approved source and destination and follow the selected backend's migration procedure. If the destination belongs to another configuration, stop and resolve ownership rather than merging or overwriting state. After migration, verify the workspace selection and inspect a plan before apply. Treat backend credentials as protected inputs, not values to paste into configuration or a ticket.
+
+:::predict `terraform init` offers to migrate local state to a remote workspace, but that workspace already has a state version from a pilot. What must be verified before accepting the migration?
+Verify the exact organization and destination workspace, inspect who owns its existing state and whether it overlaps the local objects, and confirm the approved migration path. If ownership is unclear, stop. After migration, verify the selected workspace and review a plan before any apply.
+:::
+
+:::warning Common pitfalls
 - Putting credentials into the backend block and committing them. Use a protected identity or secret mechanism.
 - Referencing variables in backend configuration. Backend initialization precedes normal expression evaluation.
 - Choosing a remote backend without checking how it names workspaces. Confirm state identity for each environment.
 - Running `init -reconfigure` when state must be copied. Select the migration behavior that matches the actual goal.
 - Allowing old and new backends to accept writes during migration. Freeze the old location and establish one authority.
 - Treating migration success as proof of correct access. Confirm the workspace and plan from the destination.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the role and placement of a backend block.
 - Explain why backend configuration cannot use ordinary Terraform expressions.
 - Choose an appropriate credential delivery method without committing secrets.
 - Distinguish copying state during migration from reconfiguring backend metadata.
 - Plan a migration with a backup, write freeze, destination verification, and clear workspace identity.
+:::
 
 ## Summary
 

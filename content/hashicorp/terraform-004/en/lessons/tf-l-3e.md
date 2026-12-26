@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A service team has an approved change to increase a test environment capacity. The operator must make sure the right workspace is selected, inspect the final actions, approve the change, and confirm the resulting resources. The same configuration is also used by a pipeline, where a reviewed saved plan provides a clear handoff between planning and execution.
+:::
 
 ## What you need to know
 
@@ -92,13 +92,26 @@ Approval should be attached to a specific environment and change window. A perso
 | Auto approve | Executes without the interactive prompt | Requires external review and controls |
 | Saved plan | Executes the recorded plan without prompting | Protect artifact and bind it to reviewed code |
 
-## Common pitfalls
 
+### Diagnostic review
+
+### Worked diagnostic: apply failed after the first resource changed
+
+A supervised apply adds a test subnet and updates a route table. The subnet creation succeeds, then the provider reports a timeout while updating the route. The operator’s terminal shows a nonzero exit, but a read-only cloud query confirms the subnet now exists. Treating the command as an all-or-nothing transaction would be unsafe. Terraform may have recorded some completed graph operations, while the remote route outcome remains uncertain.
+
+Preserve the command output, state snapshot metadata, run identifier, workspace, backend, resource addresses, and provider request identifiers. Use provider read-only inspection and audit events to establish whether the route update completed. Inspect current state through Terraform’s supported commands and compare it with the remote objects. Do not repeat `apply -auto-approve` from shell history or make a manual API change before identifying the current condition. Once the remote outcome is clear, resolve the provider error, create a new plan from the current state, and review the remaining actions. If the subnet was created but the route was not updated, the next plan should expose the outstanding work without repeating completed operations unnecessarily.
+
+After the recovery apply, verify both the Terraform mapping and service-level routing behavior. Record which operations completed during the failed run and which completed during recovery. This gives reviewers a truthful timeline and helps distinguish provider availability from configuration intent. A failed command is a diagnosis point, not evidence that no change occurred.
+:::predict Evidence: apply returned an error after subnet creation, and a read-only query confirms the subnet exists while route status is unknown. What should happen before retrying?
+Preserve logs and request identifiers, inspect current state and provider audit results, and determine whether the route update completed. Then produce and review a fresh plan from current state.
+:::
+:::warning Common pitfalls
 Interactive apply creates a fresh plan and asks for approval. Applying a saved plan executes the actions already encoded in that file and does not prompt again; passing the file is the approval boundary in that workflow. Therefore, the reviewer must inspect the exact artifact that the pipeline will apply. A later source change requires a new plan rather than reusing the prior approval.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 A failed apply can leave some graph operations complete while others fail. Read the diagnostics and state after failure, then plan again from the current context. Do not blindly rerun a command with auto-approve, especially when the provider may have completed a request before the connection failed. Post-apply checks should verify resource attributes and the service-level outcome named in the change request.
+:::
 
 ## Summary
 
