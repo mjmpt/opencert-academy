@@ -4,7 +4,7 @@ exam: clf-c02
 exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
 objective_ids: [clf-3.5]
 lang: ja
-title: "AWS networking: VPC、subnet、Security Group、NACL、Route 53"
+title: "VPC のネットワーク構成と通信制御。サブネット、セキュリティグループ、NACL、Route 53"
 summary: "VPC 通信 path、stateful Security Group と stateless NACL、private routing、DNS と edge service を調べます。"
 origin: ai-draft
 sources:

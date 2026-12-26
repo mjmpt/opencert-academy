@@ -623,11 +623,6 @@ func isTimeout(err error) bool {
 	return errors.As(err, &ne) && ne.Timeout() || errors.Is(err, context.DeadlineExceeded)
 }
 
-func fetchPage(ctx context.Context, client *http.Client, u string) (int, string, error) {
-	status, text, _, err := fetchPageInfo(ctx, client, u)
-	return status, text, err
-}
-
 // retryWait is the pause before retrying a 429 answer when the site sends no
 // usable Retry-After header. Tests shorten it.
 var retryWait = 20 * time.Second

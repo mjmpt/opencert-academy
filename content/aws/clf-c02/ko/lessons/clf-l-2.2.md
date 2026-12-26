@@ -4,7 +4,7 @@ exam: clf-c02
 exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
 objective_ids: [clf-2.2]
 lang: ko
-title: "AWS compliance, encryption, audit evidence"
+title: "AWS 규정 준수와 암호화 및 감사 증거 확인"
 summary: "Artifact, KMS, CloudTrail, Config의 목적과 audit evidence를 구분합니다."
 origin: ai-draft
 sources:

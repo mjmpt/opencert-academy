@@ -4,7 +4,7 @@ exam: clf-c02
 exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
 objective_ids: [clf-3.3]
 lang: ko
-title: "AWS compute: EC2, container, Lambda, Auto Scaling"
+title: "EC2, 컨테이너, Lambda 선택과 Auto Scaling의 역할"
 summary: "compute 선택, target health, timeout과 workload fit을 검증합니다."
 origin: ai-draft
 sources:

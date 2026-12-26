@@ -4,7 +4,7 @@ exam: clf-c02
 exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
 objective_ids: [clf-3.7]
 lang: ko
-title: "AWS AI/ML: Transcribe, Comprehend, Textract, Bedrock"
+title: "작업에 맞는 AI 서비스 선택. Transcribe, Comprehend, Textract, Bedrock"
 summary: "AI service, custom model platform과 책임 있는 문서 분석을 구분합니다."
 origin: ai-draft
 sources:

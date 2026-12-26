@@ -13,6 +13,7 @@ import (
 	"strings"
 	"sync"
 	"time"
+	"unicode/utf8"
 )
 
 // Freshness support: `oca freshness` saves the text of every registry source
@@ -50,11 +51,18 @@ func sentences(text string) []string {
 	var out []string
 	for _, s := range reSentence.Split(text, -1) {
 		s = strings.TrimSpace(s)
-		if len(s) < 25 || seen[s] {
+		if len(s) < 25 {
 			continue
 		}
 		if len(s) > 300 {
-			s = s[:300] + "..."
+			end := 300
+			for !utf8.RuneStart(s[end]) {
+				end--
+			}
+			s = s[:end] + "..."
+		}
+		if seen[s] {
+			continue
 		}
 		seen[s] = true
 		out = append(out, s)
@@ -125,13 +133,16 @@ func (lib *Library) Freshness(ctx context.Context, client *http.Client, snapDir 
 	if err != nil {
 		return nil, err
 	}
+	today := now.UTC().Truncate(24 * time.Hour)
 	for _, e := range lib.Registry.Exams {
+		seenDates := map[string]bool{}
 		for _, m := range reDate.FindAllString(string(e.Retirement)+" "+e.VersionNotes, -1) {
 			d, perr := time.Parse("2006-01-02", m)
-			if perr != nil {
+			if perr != nil || seenDates[m] {
 				continue
 			}
-			if days := int(d.Sub(now).Hours() / 24); days >= 0 && days <= 90 {
+			seenDates[m] = true
+			if days := int(d.Sub(today) / (24 * time.Hour)); days >= 0 && days <= 90 {
 				rep.Findings = append(rep.Findings, Finding{Exam: e.ID, Level: "high", What: fmt.Sprintf("Date %s in the registry retirement or version notes is %d days away: check the vendor page and plan the update.", m, days)})
 			}
 		}
@@ -159,7 +170,13 @@ func comparePage(ctx context.Context, client *http.Client, snapDir, exam, u stri
 	sum := sha256.Sum256([]byte(u))
 	dir := filepath.Join(snapDir, exam)
 	path := filepath.Join(dir, hex.EncodeToString(sum[:6])+".txt")
-	status, text, ferr := fetchPage(ctx, client, u)
+	// The GitHub viewer changes independently of the curriculum it displays.
+	target := u
+	const viewer = "https://github.com/cncf/curriculum/blob/main/"
+	if strings.HasPrefix(u, viewer) && strings.HasSuffix(u, ".pdf") {
+		target = "https://raw.githubusercontent.com/cncf/curriculum/main/" + strings.TrimPrefix(u, viewer)
+	}
+	status, body, _, ferr := fetchRaw(ctx, client, target)
 	if ferr != nil || status != http.StatusOK {
 		msg := fmt.Sprintf("answered %d", status)
 		if ferr != nil {
@@ -168,11 +185,16 @@ func comparePage(ctx context.Context, client *http.Client, snapDir, exam, u stri
 		return &Finding{Exam: exam, Level: "medium", URL: u, What: "Page could not be read: " + msg + ". Check it by hand (some vendor sites refuse automated requests)."}, false, nil
 	}
 	var cur []string
-	pdf := strings.HasSuffix(strings.ToLower(u), ".pdf")
+	pdf := strings.HasPrefix(body, "%PDF-")
+	if !pdf && strings.HasSuffix(strings.ToLower(target), ".pdf") {
+		return &Finding{Exam: exam, Level: "medium", URL: u, What: "Expected a PDF but received another format. Check the download link."}, false, nil
+	}
+	var text string
 	if pdf {
-		h := sha256.Sum256([]byte(text))
+		h := sha256.Sum256([]byte(body))
 		cur = []string{"sha256 " + hex.EncodeToString(h[:])}
 	} else {
+		text = normalize(reTag.ReplaceAllString(reScript.ReplaceAllString(body, " "), " "))
 		cur = sentences(text)
 	}
 	raw, rerr := os.ReadFile(path) // #nosec G304 -- path built from a hash inside the snapshot folder
@@ -187,6 +209,10 @@ func comparePage(ctx context.Context, client *http.Client, snapDir, exam, u stri
 			return &Finding{Exam: exam, Level: "low", URL: u, What: "Page text is very short (the page is probably built by JavaScript); changes cannot be detected automatically. Check it by hand."}, true, nil
 		}
 		return nil, true, nil
+	}
+	// Older releases sometimes wrote binary documents as text snapshots.
+	if !utf8.Valid(raw) || strings.ContainsRune(string(raw), 0) {
+		return &Finding{Exam: exam, Level: "medium", URL: u, What: "The previous snapshot contains invalid text. Check the source against the registry."}, false, nil
 	}
 	lines := strings.Split(strings.TrimRight(string(raw), "\n"), "\n")
 	if len(lines) > 0 {

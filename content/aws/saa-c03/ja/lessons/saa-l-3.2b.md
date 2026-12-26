@@ -4,7 +4,7 @@ exam: saa-c03
 exam_version: "exam guide revision 1.1 (2026-10-29)"
 objective_ids: [saa-3.2]
 lang: ja
-title: "Batch、big data、event-driven compute: Lambda、AWS Batch、EMR、Fargate"
+title: "バッチ処理、分散分析、イベント処理に適した Lambda、AWS Batch、EMR、Fargate の選び方"
 summary: "event処理、batch schedule、分散分析に合うAWS compute方式を選び、期限とthroughputを測ります。"
 origin: ai-draft
 sources:

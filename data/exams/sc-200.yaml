@@ -1,7 +1,7 @@
 # Microsoft Security Operations Analyst, exam SC-200. Facts read on Microsoft Learn on 2026-11-23
 # (certification page and study guide; study guide lists skills measured as of October 21, 2026).
 # Skills copied from the study guide (Microsoft Learn, CC BY 4.0).
-checked: 2026-11-23
+checked: 2026-12-26
 
 exams:
   - id: sc-200
@@ -10,6 +10,7 @@ exams:
     code: SC-200
     version: "skills measured as of 2026-10-21"
     target_for_content: true
+    version_notes: "Microsoft announced an English exam update for 2027-01-19. This course covers the October 2026 outline."
     exam_languages: [en, ja, zh-Hans, ko, fr, de, es, pt-BR, zh-Hant, it]
     language_notes: "Localized versions are updated about eight weeks after the English version. Candidates can request 30 extra minutes if their language is not offered."
     question_count: not stated

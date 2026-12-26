@@ -15,6 +15,12 @@ status: draft
 sources:
   - url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200
     title: "Exam SC-200 학습 가이드 (Microsoft Learn)"
-    checked: 2026-11-24
+    checked: 2026-12-26
+  - url: https://learn.microsoft.com/en-us/credentials/certifications/security-operations-analyst/
+    title: "Microsoft Certified: Security Operations Analyst Associate (Microsoft Learn)"
+    checked: 2026-12-26
+    expect: ["Security Operations Analyst"]
 ---
+이 과정은 2026년 10월 시험 범위를 다룹니다. Microsoft는 2027년 1월 19일에 영어 시험을 업데이트한다고 발표했습니다. 시험 날짜와 언어에 맞는 학습 가이드를 확인하세요. Microsoft Defender XDR 및 Microsoft Sentinel의 자동화와 Defender XDR의 위협 탐지에 관한 변경 사항을 확인하세요.
+
 레슨은 학습 가이드의 세 영역을 따릅니다. 각 레슨은 SOC 티켓이나 인시던트에서 시작해 분석가가 사용하는 포털 경로, KQL 쿼리 및 설정을 보여 줍니다. 평가판 테넌트나 고급 헌팅 샘플 데이터에서 쿼리를 직접 실행해 보십시오. Microsoft는 문항 수를 공개하지 않으므로 모의시험에는 추정치가 사용됩니다.

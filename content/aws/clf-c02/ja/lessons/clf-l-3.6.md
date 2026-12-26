@@ -4,7 +4,7 @@ exam: clf-c02
 exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
 objective_ids: [clf-3.6]
 lang: ja
-title: "AWS storage: S3、EBS、file system、lifecycle、backup"
+title: "AWS のストレージ選択と保護。S3、EBS、ファイルシステム、ライフサイクル、バックアップ"
 summary: "object/block/file storage、S3 storage class、lifecycle rule、versioning と backup 確認材料 の違いを解説します。"
 origin: ai-draft
 sources:

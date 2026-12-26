@@ -5,6 +5,7 @@ exams:
     code: DP-900
     version: "skills measured as of 2027-01-15"
     target_for_content: true
+    checked: 2026-12-26
     exam_languages: [en, ja, zh-hans, ko, fr, de, es, pt-br, ru, id, ar-SA, zh-hant, it]
     language_notes: "Microsoft listed Arabic (Saudi Arabia) as an exam language on 2026-12-22. Its content uses the supported ar language code. The English exam update takes effect 2027-01-15. Microsoft says localized exams are updated approximately eight weeks after the English version, with possible schedule variation."
     question_count: not stated

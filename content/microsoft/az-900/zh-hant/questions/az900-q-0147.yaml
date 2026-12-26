@@ -11,6 +11,6 @@ options:
 explanation:
   correct: "Purview 中的血緣功能顯示資料的來源及其移動方式。"
   wrong:
-    a: "成本估算。"
-    b: "無關。"
-    c: "Defender for Cloud。"
+    a: "定價計算機會根據預計用量估算費用。"
+    b: "資源鎖定可限制修改或刪除 Azure 資源。"
+    c: "Defender for Cloud 的安全分數會彙整環境的安全性狀態。"

@@ -21,9 +21,11 @@ status: draft
 sources:
   - url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-100
     title: "Exam SC-100 學習指南: Microsoft Cybersecurity Architect (Microsoft Learn)"
-    checked: 2026-12-18
+    checked: 2026-12-26
   - url: https://learn.microsoft.com/en-us/credentials/certifications/cybersecurity-architect-expert/
     title: "Microsoft Certified: Cybersecurity Architect Expert (Microsoft Learn)"
-    checked: 2026-12-18
+    checked: 2026-12-26
 ---
+本課程採用 2026 年 10 月的考試大綱。Microsoft 已宣布英文版考試將於 2027 年 1 月 19 日更新。請依應考日期與語言查閱研讀指南。
+
 本課程依據 SC-100 學習指南的四大功能群組與十四項評量目標編排。每堂課皆從一項企業架構課題出發，比較 Microsoft 參考架構與平台控制項，並逐步說明實務上的原則、Bicep、CLI 或 KQL 實作方式。由於 Microsoft 未公開本考試的實際題數，模擬測驗題庫係採用 100 分鐘 50 題的預估規格。

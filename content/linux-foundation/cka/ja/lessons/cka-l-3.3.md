@@ -4,7 +4,7 @@ exam: cka
 exam_version: "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37"
 objective_ids: [cka-3.3]
 lang: ja
-title: "Service: ClusterIP、NodePort、LoadBalancer"
+title: "Service の公開方法を選ぶ。ClusterIP、NodePort、LoadBalancer"
 summary: "ClusterIP、NodePort、LoadBalancer Serviceでworkloadを公開し、到達範囲の違いを理解します。"
 sources:
   - url: https://v1-37.docs.kubernetes.io/docs/concepts/services-networking/service/

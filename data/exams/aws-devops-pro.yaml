@@ -20,7 +20,7 @@ exams:
     price_usd: "300"
     retirement: "Korean-language exam retires after 2026-12-31; retirement of other language versions not stated"
     level: professional
-    checked: 2026-12-13
+    checked: 2026-12-26
     notes: "AWS recommends at least two years of experience provisioning, operating, and managing AWS environments, plus SDLC and programming or scripting experience. Exam results use compensatory scoring; section-level passing scores are not required."
     sources:
       - https://aws.amazon.com/certification/certified-devops-engineer-professional/

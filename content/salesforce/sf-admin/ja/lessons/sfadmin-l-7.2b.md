@@ -100,7 +100,9 @@ Active な classic Approval Process のステップ構成は直接変更でき�
 :::
 
 :::predict 申請直後に顧客メールの誤記へ気付いた営業担当が取り下げたい場合、Approval Process 側でどの設定を有効化しておく必要がありますか。
-**Allow submitters to recall approval requests** を有効化し、**Recall Actions** でロック解除と `Draft` へのリセットを設定します。申請者に Recall を許可しない場合でも、**Approval Admin** 権限を持つユーザーは進行中の申請を Recall できます。
+**Classic Approval Process** で営業担当者が申請を取り消す必要がある場合は、**Allow submitters to recall approval requests** を有効にします。**Recall Actions** でロックを解除して状態を `Draft` に戻し、元の申請者でテストします。
+
+**Flow Approval Process** では制御方法が異なります。Approval Admin システム権限があれば、進行中の承認を取り消せます。フローの **Recall Approval Submission** アクションは申請者を確認し、状態が `In Progress` または `Suspended` の申請を処理します。
 :::
 
 ## すべての分岐を Sandbox の営業担当者と承認者でテストする

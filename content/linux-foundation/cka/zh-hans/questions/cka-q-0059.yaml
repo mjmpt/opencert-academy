@@ -16,5 +16,5 @@ explanation:
   correct: '两个 backend 的相对 weight 为 10 和 90 时形成 10:90 的比例；两者均可用时，canary 获得 10% 流量。'
   wrong:
     a: 'weight 字段要求整数，小数无效。'
-    c: 'stable backend 的 weight 为 90 时，canary 若设为 90，就不会得到 10% 流量。'
+    c: "两个后端的权重均为 90 时，金丝雀后端的流量占比为 90 ÷ (90 + 90) = 50%，高于目标 10%。"
     d: '字段名是 weight，不是 percent。'

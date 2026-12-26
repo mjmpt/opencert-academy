@@ -33,7 +33,8 @@ explanation:
 sources:
   - url: https://learn.microsoft.com/pt-br/azure/azure-resource-manager/management/lock-resources
     title: Bloquear recursos para proteger a infraestrutura (Microsoft Learn)
-    checked: 2026-11-21
+    checked: 2026-12-26
+    expect: ["CanNotDelete", "ReadOnly"]
 
 review:
   expert: { by: "", date: "" }

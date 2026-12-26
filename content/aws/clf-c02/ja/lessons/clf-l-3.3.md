@@ -4,7 +4,7 @@ exam: clf-c02
 exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
 objective_ids: [clf-3.3]
 lang: ja
-title: "AWS compute: EC2、container、Lambda、Auto Scaling、load balancer"
+title: "EC2、コンテナ、Lambda の選択と Auto Scaling、負荷分散の役割"
 summary: "EC2 family、container と serverless の選び方、web capacity と target health の検証、Lambda timeout と batch workload の違いを解説します。"
 origin: ai-draft
 sources:

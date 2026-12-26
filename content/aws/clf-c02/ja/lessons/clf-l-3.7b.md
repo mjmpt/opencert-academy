@@ -4,7 +4,7 @@ exam: clf-c02
 exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
 objective_ids: [clf-3.7]
 lang: ja
-title: "AWS analytics: Kinesis、Glue、Athena、Redshift、Quick Sight"
+title: "Kinesis、Glue、Athena、Redshift、Quick Sight でデータを収集・分析する"
 summary: "raw data ingestion、catalog/ETL、S3 SQL query、warehouse BI と Athena query metadata の read-only 確認を解説します。"
 origin: ai-draft
 sources:

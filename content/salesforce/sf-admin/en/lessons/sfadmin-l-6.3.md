@@ -20,10 +20,10 @@ sources:
     title: "Set Your Internal Organization-Wide Sharing Defaults (Salesforce Help)"
     checked: 2026-12-23
     expect: ["Sharing Settings", "Organization-Wide Defaults", "Grant Access Using Hierarchies"]
-  - url: https://help.salesforce.com/s/articleView?id=sf.security_controlling_access_using_hierarchies.htm&language=en_US&type=5
+  - url: https://help.salesforce.com/s/articleView?id=xcloud.shr_controlling_access_using_the_role_hierarchy.htm&language=en_US&type=5
     title: "Controlling Access Using the Role Hierarchy (Salesforce Help)"
-    checked: 2026-12-23
-    expect: ["role hierarchy", "Sharing Settings", "custom objects"]
+    checked: 2026-12-26
+    expect: ["role hierarchy", "custom objects"]
   - url: https://help.salesforce.com/s/articleView?id=platform.creating_and_editing_groups.htm&language=en_US&type=5
     title: "Create and Edit Public Groups (Salesforce Help)"
     checked: 2026-12-23
@@ -80,7 +80,7 @@ Remember the golden rule for OWD: **set OWD to the most restrictive access level
 
 ## Extend access vertically with Role Hierarchy
 
-The **Role Hierarchy** mirrors **data access needs**, not necessarily the HR org chart. Anyone sitting above another role automatically inherits Read/Edit access to standard object records owned by users below them (and on custom objects, you control whether **Grant Access Using Hierarchies** is enabled or unchecked).
+The **Role Hierarchy** reflects who needs access to records. A manager can inherit access to records owned by or shared with a subordinate. A read-only share alone does not grant edit access. Check the record access level and the manager’s object and field permissions before promising they can change a record.
 
 Note that **Roles do not grant object CRUD permissions**. A VP sitting at the top of the Role Hierarchy still needs `Read` on Opportunity via their Profile or Permission Set to view Opportunities. Role Hierarchy controls *which rows* they can reach; Profile/Permission Sets control *which objects and fields* they can touch.
 

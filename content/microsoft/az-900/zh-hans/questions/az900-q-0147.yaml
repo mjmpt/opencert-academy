@@ -11,6 +11,6 @@ options:
 explanation:
   correct: "Purview 中的谱系显示了数据的来源及其移动方式。"
   wrong:
-    a: "用于成本估计。"
-    b: "不相关。"
-    c: "属于 Defender for Cloud。"
+    a: "定价计算器根据计划用量估算费用。"
+    b: "资源锁限制对 Azure 资源的修改或删除。"
+    c: "Defender for Cloud 中的安全分数概括了环境的安全态势。"

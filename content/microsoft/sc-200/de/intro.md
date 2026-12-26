@@ -15,6 +15,12 @@ status: draft
 sources:
   - url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200
     title: "Studienleitfaden für die Prüfung SC-200 (Microsoft Learn)"
-    checked: 2026-11-24
+    checked: 2026-12-26
+  - url: https://learn.microsoft.com/en-us/credentials/certifications/security-operations-analyst/
+    title: "Microsoft Certified: Security Operations Analyst Associate (Microsoft Learn)"
+    checked: 2026-12-26
+    expect: ["Security Operations Analyst"]
 ---
+Dieser Kurs behandelt den Prüfungsstand vom Oktober 2026. Microsoft hat für den 19. Januar 2027 eine Aktualisierung der englischen Prüfung angekündigt. Prüfe den Studienleitfaden für deinen Termin und deine Prüfungssprache. Beachte die Änderungen an der Automatisierung in Microsoft Defender XDR und Microsoft Sentinel sowie an der Bedrohungserkennung in Defender XDR.
+
 Die Lektionen folgen den drei Bereichen des Studienleitfadens. Jede beginnt mit einem SOC-Ticket oder einem Vorfall und zeigt dann die Portalpfade, KQL-Abfragen und Einstellungen, die ein Analyst nutzt. Probieren Sie die Abfragen in einem Testmandanten oder mit den Beispieldaten der erweiterten Suche aus. Microsoft veröffentlicht keine Anzahl der Fragen, deshalb nutzt die Übungsprüfung eine Schätzung.

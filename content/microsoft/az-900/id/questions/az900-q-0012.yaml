@@ -1,8 +1,7 @@
 id: az900-q-0012
 exam: az-900
 lang: id
-scenario: >
-  Layanan cuaca menyimpan citra radar di Azure Storage. Data tersebut harus dapat bertahan dari pemadaman seluruh region, dan alat pelaporan di region lain harus dapat membaca citra tersebut kapan saja, tanpa menunggu proses failover.
+scenario: "Layanan cuaca menyimpan citra radar di Azure Storage. Jika satu wilayah mengalami gangguan, alat pelaporan harus dapat membaca citra dari wilayah lain tanpa menunggu failover. Sedikit keterlambatan replikasi dapat diterima."
 question: >
   Opsi redundansi mana yang memenuhi kedua kebutuhan tersebut?
 options:
@@ -11,9 +10,8 @@ options:
   - { id: c, text: "Zone-redundant storage (ZRS)" }
   - { id: d, text: "Read-access geo-redundant storage (RA-GRS)" }
 explanation:
-  correct: >
-    RA-GRS menyalin data ke region sekunder, sehingga dapat bertahan dari pemadaman region, dan memungkinkan pembacaan dari region sekunder kapan saja.
+  correct: "RA-GRS memungkinkan alat membaca dari endpoint sekunder sebelum failover. Replikasi antarwilayah berlangsung secara asinkron sehingga citra terbaru mungkin belum tersedia."
   wrong:
     a: GRS mereplikasi ke region sekunder, tetapi region sekunder hanya dapat dibaca setelah failover.
-    b: LRS menyimpan semua salinan di satu pusat data, sehingga pemadaman region menghapus semuanya.
+    b: "LRS menyimpan semua salinan di satu pusat data dan tidak menyediakan wilayah sekunder."
     c: ZRS menyebarkan salinan di zona-zona dari satu region saja.

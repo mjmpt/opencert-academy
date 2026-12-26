@@ -17,14 +17,30 @@ answer: [d]
 explanation:
   correct: "Lineage in Purview shows where data comes from and how it moves."
   wrong:
-    a: "Cost estimates."
-    b: "Unrelated."
-    c: "Defender for Cloud."
+    a: "The pricing calculator estimates the cost of planned usage."
+    b: "Resource locks restrict changes or deletion of Azure resources."
+    c: "Secure score summarizes security posture in Defender for Cloud."
 sources:
   - url: https://learn.microsoft.com/en-us/training/modules/describe-features-tools-azure-for-governance-compliance/
     title: "Describe features and tools in Azure for governance and compliance (Microsoft Learn training module)"
     checked: 2026-11-24
     expect: ["Purview"]
+  - url: https://learn.microsoft.com/en-us/purview/unified-catalog-data-products-search
+    title: "View data asset details in Unified Catalog (Microsoft Learn)"
+    checked: 2026-12-26
+    expect: ["lineage"]
+  - url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/secure-score-security-controls
+    title: "Secure score in Microsoft Defender for Cloud (Microsoft Learn)"
+    checked: 2026-12-26
+    expect: ["secure score"]
+  - url: https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/pricing-calculator
+    title: "Estimate costs with the Azure pricing calculator (Microsoft Learn)"
+    checked: 2026-12-26
+    expect: ["pricing calculator"]
+  - url: https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources
+    title: "Lock Azure resources (Microsoft Learn)"
+    checked: 2026-12-26
+    expect: ["CanNotDelete"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

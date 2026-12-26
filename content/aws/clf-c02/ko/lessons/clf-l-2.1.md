@@ -4,7 +4,7 @@ exam: clf-c02
 exam_version: "exam guide revision 1.3 (2026-10-29), latest on the revisions page"
 objective_ids: [clf-2.1]
 lang: ko
-title: "AWS Shared Responsibility Model"
+title: "AWS 공동 책임 모델에서 고객과 AWS의 역할 구분"
 summary: "Security OF/IN the Cloud 경계와 EC2, RDS, Lambda, S3별 책임을 구분합니다."
 origin: ai-draft
 sources:

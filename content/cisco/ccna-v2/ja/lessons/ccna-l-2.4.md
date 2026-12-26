@@ -4,8 +4,8 @@ exam: ccna-v2
 exam_version: "v2.0, first test date 2027-02-03"
 objective_ids: [ccna2-2.4]
 lang: ja
-title: "Show commands and device logs: reading interface, ARP, MAC, routing and logging output"
-summary: "A working set of show commands for Layer 2 and Layer 3 troubleshooting, how to read the log buffer, and the order that finds a fault quickly."
+title: show コマンドとログでインターフェイス、MAC、ARP、経路を確認する
+summary: 財務部の端末から接続できない原因を調べます。ポートの状態とログを照合し、復旧後に MAC アドレスと経路を確認します。
 origin: ai-draft
 sources:
   - url: https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf
@@ -41,7 +41,7 @@ status: draft
 | **L2 VLAN/trunk/STP** | `show vlan brief`、`show interfaces trunk`、`show spanning-tree vlan <id>` | VLAN の存在、許可 trunk、STP root/blocked port |
 | **L2 MAC 学習** | `show mac address-table [interface <id> \| address <mac>]` | host MAC の学習ポート、MAC flapping |
 | **L2/L3 ARP** | `show ip arp [<ip> \| vlan <id>]` | gateway が host IP と MAC を解決したか |
-| **L3 routing/neighbor** | `show ip interface brief`、`show ip route [<ip>]`、`show cdp/lldp neighbors`、`show ip ospf neighbor` | SVI/routed port、最長一致 route、protocol adjacency |
+| **L3 routing/neighbor** | `show ip interface brief`、`show ip route [<ip>]`、`show cdp neighbors`、`show lldp neighbors`、`show ip ospf neighbor` | SVI/routed port、最長一致 route、protocol adjacency |
 | **Control plane/log** | `show logging`、`show processes cpu sorted`、`show running-config \| section ...` | 夜間の状態変更、err-disable、設定変更、CPU spike |
 
 IOS pipe modifier: `| include <regex>` は一致行、`| exclude <regex>` は除外、`| begin <regex>` は一致行から後、`| section <regex>` は設定 stanza 全体を表示します。例: `show interfaces | include line protocol|CRC`、`show ip interface brief | exclude unassigned`、`show running-config | section router ospf`。
@@ -52,7 +52,7 @@ IOS pipe modifier: `| include <regex>` は一致行、`| exclude <regex>` は除
 *Nov 23 03:12:45.221: %PM-4-ERR_DISABLE: bpduguard error detected on Gi1/0/14, putting Gi1/0/14 in err-disable state
 ```
 
-syslog は **`Timestamp : %FACILITY-SEVERITY-MNEMONIC: Message text`** の形です。Facility (`PM`、`LINK`、`SPANTREE`、`SW_MATM`、`OSPF`、`SYS`) は IOS subsystem、severity (`0`〜`7`) は緊急度で、数値が小さいほど重大です。`0` Emergencies、`1` Alerts、`2` Critical、`3` Errors、`4` Warnings、`5` Notifications、`6` Informational、`7` Debugging です。Mnemonic はイベントの略称です。`%SW_MATM-4-MACFLAP_NOTIF` は L2 loop/MAC flapping、`%SYS-5-CONFIG_I` はユーザー名付き設定変更、`%SPANTREE-2-BLOCK_BPDUGUARD` は BPDU Guard による port shutdown を示します。
+syslog は **`Timestamp : %FACILITY-SEVERITY-MNEMONIC: Message text`** の形です。Facility (`PM`、`LINK`、`SPANTREE`、`SW_MATM`、`OSPF`、`SYS`) は IOS subsystem、severity (`0`〜`7`) は緊急度で、数値が小さいほど重大です。`0` Emergencies、`1` Alerts、`2` Critical、`3` Errors、`4` Warnings、`5` Notifications、`6` Informational、`7` Debugging です。Mnemonic はイベントの略称です。`%SW_MATM-4-MACFLAP_NOTIF` は 同じ VLAN 内での MAC アドレスの学習ポートの変化、`%SYS-5-CONFIG_I` は設定変更、`%SPANTREE-2-BLOCK_BPDUGUARD` は BPDU Guard による port shutdown を示します。
 
 事前に NTP (`ntp server 10.10.10.1`) を同期し、日時とミリ秒 (`service timestamps log datetime msec`)、ローカル buffer (`logging buffered 32768 informational`)、中央 collector (`logging host 10.10.10.60`、`logging trap informational`) を設定します。SSH でライブ alert を見るときは `terminal monitor`、終了時は `terminal no monitor` を使います。
 
@@ -131,7 +131,7 @@ Internet  10.40.0.114        2   0050.b6a1.0e14  ARPA   Vlan40
 `Nov 23 09:04:11.004: %SW_MATM-4-MACFLAP_NOTIF: Host 0050.56a1.1122 in vlan 20 is flapping between port Gi1/0/3 and port Gi1/0/19`
 
 :::predict この syslog を解析してください。どの subsystem、severity、障害ですか？
-Facility は **`SW_MATM`**、severity は **`4` (Warning)**、mnemonic は **`MACFLAP_NOTIF`** です。同じ MAC が 2 つの switch port 間で交互に学習されています。典型的には **レイヤ2 switching loop** (または誤った NIC team/重複 MAC) です。
+Facility は **`SW_MATM`**、severity は **`4` (Warning)**、mnemonic は **`MACFLAP_NOTIF`** です。同じ MAC が 2 つの switch port 間で交互に学習されています。この記録だけではループとは断定できません。ポートの接続先を確認し、無線端末のローミングや冗長機器の切り替え時刻と照合します。複数の MAC が同じポート間で繰り返し移動する場合は、配線や STP の状態を確認します。
 :::
 
 :::warning IOS XE troubleshooting/logging でよくある誤り
