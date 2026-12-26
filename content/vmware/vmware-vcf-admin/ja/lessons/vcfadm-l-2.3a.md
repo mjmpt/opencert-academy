@@ -1,16 +1,45 @@
 ---
 id: vcfadm-l-2.3a
 exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
 lang: ja
-title: "vSphere ワークロード向けのストレージを選択、構成する"
-summary: "ワークロードのストレージ要件を vSAN またはサポート対象の外部データストアに対応付けます。"
+objective_ids:
+- vmware-vcf-admin-2.3
+title: vSphere ワークロード向けのストレージを選択、構成する
+summary: ワークロードのストレージ要件を vSAN またはサポート対象の外部データストアに対応付けます。
+scenario: An infrastructure change adds a reporting workload to a VCF workload domain. The application owner asks for resilient storage, but the
+  ticket does not say whether the cluster should use vSAN, NFS, or VMFS on Fibre Channel. The administrator must gather requirements before choosing
+  the datastore design.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/06/17/announcing-availability-of-vsan-9-0/
+  title: Modernize Storage with VMware vSAN in VMware Cloud Foundation 9.0
+  checked: 2026-12-18
+  expect:
+  - modernize storage with vmware vsan
+  - vmfs and nfs datastore types
+  - vvols will be deprecated beginning with vvf/vcf 9.0
+- url: https://blogs.vmware.com/cloud-foundation/2025/07/03/vcf-9-0-deployment-pathways/
+  title: Deployment Pathways for VMware Cloud Foundation 9
+  checked: 2026-12-18
+  expect:
+  - clusters configured using external storage using nfs, vmfs on fc, iscsi
+  - vcf 9 provides several deployment pathways
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 インフラ変更で VMware Cloud Foundation (VCF) Workload Domain にレポート用ワークロードを追加します。アプリケーション所有者は VM に高可用性ストレージを求めていますが、クラスターで vSAN、NFS、Fibre Channel 上の VMFS のどれを使うかチケットに記載されていません。ストレージチームはメンテナンス時間帯と既存アレイの契約も考慮する必要があります。
 
 管理者はデータストアを選ぶ前に、ワークロードとプラットフォームの要件を収集します。ストレージの選択は容量計画、ホスト接続、障害対応、運用の責任分担、VM ストレージポリシーの定義に影響します。Workload Domain でサポートされる VCF 設計に従います。
+:::
 
 ## 知っておくべきこと
 
@@ -65,21 +94,25 @@ VCF 9 のストレージ判断では、最新の製品名とサポート情報�
 
 この手順では、アプリケーション要件とストレージ実装を分けます。要件がホスト障害への耐性からサイト復旧へ変わる場合、同じデータストアポリシーが両方を満たすと考えず、設計を再検討します。
 
-## よくある誤り
+:::predict レポート用ワークロードには耐障害性ストレージが必要ですが、申請にはデータストアの希望、ホストアクセス、障害目標が記載されていません。「耐障害性が必要」という記述だけで vSAN を選べますか？
+いいえ。必要な障害範囲、復旧目標、ホストのストレージアクセス、容量とポリシー要件を確認します。申請者が求める結果を定義し、vSAN と外部データストアの適合性を比較できるまで選択を保留します。
+:::
 
+:::warning よくある誤り
 - 障害範囲を決めずにストレージを選ぶ。デバイス、ホスト、サイトのどの障害に耐えるかを確認します。
 - vSAN と外部アレイの管理責任が同じだと思う。容量、接続、アラートの担当者を決めます。
 - デバイスやホストの互換性を確認せず ESA を選ぶ。現行のベンダーサポートと設計要件を確認します。
 - 1 台のホストにデータストアが見えるのでクラスター全体から使えると思う。参加する全ホストとパスを確認します。
 - vVols を使うワークロードが非推奨状態に依存しているのに見落とす。プラットフォーム変更前にライフサイクルを計画します。
 - 準拠を確認せずポリシーを適用する。VM が意図するストレージサービスレベルを受けているか確認します。
+:::
 
-## 試験で問われる点
-
+:::exam-lens 試験で問われる点
 - ワークロードの容量、性能、可用性要件をサポート対象データストア設計に対応付ける。
 - vSAN と外部 NFS、VMFS、iSCSI の運用責任を区別する。
 - 展開前にホスト、クラスター、データストアの互換性を確認する。
 - 既存ストレージ依存に移行またはライフサイクルの確認が必要な状況を特定する。
+:::
 
 ## まとめ
 

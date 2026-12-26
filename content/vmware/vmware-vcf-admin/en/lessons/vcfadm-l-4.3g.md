@@ -23,9 +23,9 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A security review finds that two workload groups have different host settings even though they are intended to follow the same internal baseline. One system also shows a file change that was not linked to an approved change record. The operations administrator must establish whether the environment has drifted, assess impact, and decide how to restore the desired configuration without disrupting services or erasing useful forensic evidence.
+:::
 
 ## What you need to know
 
@@ -76,21 +76,74 @@ If the finding came from an approved change, update the baseline through review 
 
 The security and operations teams should agree on severity and response ownership before the next alert arrives. Define which findings require immediate escalation, which can wait for a scheduled maintenance window, and which are informational. A runbook can identify the evidence to collect, the person authorized to approve remediation, and the service owner who must confirm recovery. Review the runbook after a test exercise or real incident. This preparation helps the administrator respond consistently while preserving a clear audit trail.
 
-## Common pitfalls
+A configuration exception should identify the specific host, setting, permitted value, owner and expiry. Compare each field against the finding. An approved difference on one host does not authorize the same setting on every member of its cluster.
 
+:::predict A host differs from its peers, but the change ticket documents an approved workload exception with an expiry next month. Should the administrator auto-remediate it as unauthorized drift?
+No. Validate the exception against the applicable baseline and scope, retain its owner and expiry, then review the separate unauthorized finding on its own evidence.
+:::
+
+```oca-lab
+{
+  "id": "vcfadm-l-4-3g-posture-review",
+  "type": "branch",
+  "title": "Review configuration posture",
+  "prompt": "Use the recorded case evidence to choose the next controlled administrative action.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A peer host differs from baseline, and its approved exception expires next month. What should the administrator do?",
+      "choices": [
+        {
+          "label": "Validate the exception owner, scope, and expiry, then assess the unrelated unauthorized change separately.",
+          "verdict": "best",
+          "next": "second",
+          "outcome": "The approved difference stays within its documented scope.",
+          "explain": "The documented exception is not equivalent to unauthorized drift. Scope each finding before remediation."
+        },
+        {
+          "label": "Run immediate remediation against every host with any reported difference.",
+          "verdict": "avoid",
+          "outcome": "The approved workload could lose a required setting.",
+          "explain": "A baseline comparison shows differences. The exception record determines whether this one requires correction."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "New evidence: After exception validation, the assessment is current and a second host has the same unauthorized value without an approved change. What is the next appropriate action?",
+      "choices": [
+        {
+          "label": "Open a scoped remediation change for the verified unauthorized value and reassess after the approved correction.",
+          "verdict": "best",
+          "outcome": "The second host receives an independent review.",
+          "explain": "Evidence for one host does not authorize or explain the other host deviation."
+        },
+        {
+          "label": "Mark both hosts compliant because one host has an exception.",
+          "verdict": "avoid",
+          "outcome": "An unauthorized setting remains on the second host.",
+          "explain": "The first host’s approval names a particular asset and cannot cover a peer by similarity."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Treating every deviation as malicious. Correlate it with change records and system ownership.
 - Enabling automatic remediation without understanding scope and rollback. Test the response and recovery path.
 - Overwriting possible incident evidence before security review. Follow the evidence preservation process.
 - Applying one baseline to unlike workload roles. Define profiles appropriate to the systems they cover.
 - Keeping permanent undocumented exceptions. Assign an owner and review date to every exception.
 - Claiming compliance from a dashboard alone. Confirm scope, current evidence, and workload health after remediation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how configuration drift differs from an approved baseline change.
 - Use security dashboards and compliance findings as investigation inputs.
 - Select a controlled hardening response with service-owner and security coordination.
 - Verify remediation, preserve evidence when needed, and govern exceptions.
+:::
 
 ## Summary
 

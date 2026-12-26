@@ -23,11 +23,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A company has an existing vCenter with three clusters and wants to manage one VCF workload domain through its new VCF instance. The owner expects to select a single cluster, but the import workflow scope and network readiness have not been reviewed.
 
 Importing an existing vCenter deployment into VCF can preserve current workloads while bringing the environment under VCF management. The inventory scope matters. The VCF 9 deployment-pathways article states that all clusters within the vCenter are imported and configured as part of a workload domain. Before selecting Import, identify every cluster and object managed by that vCenter and confirm that the resulting domain boundary matches the organization's intent.
+:::
 
 ## What you need to know
 
@@ -82,8 +82,57 @@ The existing vCenter manages production, development, and edge clusters. The VCF
 
 If the inventory scope is too broad, stop before import and redesign the vCenter or domain boundary using a supported method. Do not proceed on the assumption that an import wizard will silently omit clusters. If import validation reports a network or host issue, correct it in the source environment and rerun checks rather than creating a parallel manual configuration.
 
-## Common pitfalls
+:::predict The precheck reports a compatibility warning for one cluster, while the ticket lists only a single intended cluster. What evidence decides whether the import can proceed?
+Compare the complete vCenter inventory scope with the approved import boundary and inspect the warning against the affected cluster. The documented inventory includes every cluster on that vCenter, so a one-cluster ticket does not prove the remaining clusters are out of scope. Resolve scope and compatibility before importing.
+:::
 
+```oca-lab
+{
+  "id": "vcfadm-41e-import-scope-branch",
+  "title": "Resolve the import boundary",
+  "type": "branch",
+  "start": "boundary",
+  "nodes": {
+    "boundary": {
+      "prompt": "The precheck lists three clusters on vCenter vc-prod-02. The approved change names only C1, while C2 and C3 appear in inventory. What do you do first?",
+      "choices": [
+        {
+          "label": "Proceed because the change request names C1.",
+          "verdict": "avoid",
+          "outcome": "The import may affect unreviewed inventory.",
+          "explain": "A narrow ticket description does not override the broader inventory scope reported by the precheck."
+        },
+        {
+          "label": "Pause and reconcile complete inventory scope with the approved import boundary and owner records.",
+          "verdict": "best",
+          "outcome": "Scope is explicit before the import decision.",
+          "explain": "The precheck covers all three clusters, so the ticket alone does not show whether C2 and C3 are excluded or unintentionally included.",
+          "next": "compatibility"
+        }
+      ]
+    },
+    "compatibility": {
+      "prompt": "After scope is reconciled, C1 has a compatibility warning. The other clusters are confirmed out of scope. What evidence should close the decision?",
+      "choices": [
+        {
+          "label": "Treat the warning as harmless because C2 and C3 are excluded.",
+          "verdict": "avoid",
+          "outcome": "A relevant C1 finding remains unresolved.",
+          "explain": "Excluding unrelated clusters narrows scope but does not resolve the warning on C1."
+        },
+        {
+          "label": "Record the exact warning and verify the supported compatibility result and required remediation with the owner.",
+          "verdict": "best",
+          "outcome": "The decision is tied to the affected cluster and documented check.",
+          "explain": "A warning must be evaluated against its specific object; clean scope does not erase it."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Assuming Import and Converge create the same kind of destination.
 - Expecting a standard import to select only one cluster from a multi-cluster vCenter.
 - Skipping compatibility checks because one cluster already runs workloads successfully.
@@ -91,13 +140,14 @@ If the inventory scope is too broad, stop before import and redesign the vCenter
 - Ignoring that NSX may be deployed or prepared during the VCF import workflow.
 - Beginning before each cluster owner accepts the shared domain lifecycle and change window.
 - Treating import as an inventory-only registration with no infrastructure preparation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish importing a vCenter as a workload domain from converging it to a management domain.
 - Identify that the VCF 9 import workflow scope includes all clusters managed by the selected vCenter.
 - Select compatibility, storage, networking, DNS/NTP, and NSX checks before import.
 - Verify all clusters and components after registration with the VCF instance.
+:::
 
 ## Summary
 

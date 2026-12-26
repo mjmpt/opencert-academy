@@ -23,11 +23,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 The platform team operates a VCF 9 environment in a primary data center and is onboarding a second VCF instance for a recovery region. The operations lead needs a common view of infrastructure health and lifecycle state, but local teams must retain responsibility for their domains. The change ticket asks whether the team should deploy another operations stack, extend the existing fleet, or defer monitoring until the second instance is fully populated.
 
 The useful answer starts with scope and responsibility. VCF Operations is part of the management plane used to observe and manage the private cloud. Its placement and configuration need to fit the fleet design, the services being operated, and the team's availability expectations. A dashboard alone does not establish integration. The inventory, identity, network reachability, and ownership model must all line up.
+:::
 
 ## What you need to know
 
@@ -82,21 +82,25 @@ The recovery region contains an existing vCenter environment. The platform team 
 
 This process separates four kinds of evidence: successful deployment, registered inventory, current operational data, and authorized access. A green installer summary covers only the first. The operations team needs all four before relying on a shared view during an incident.
 
-## Common pitfalls
+:::predict The design review asks for a deployment choice, but the request combines fleet visibility with direct control of workload resources. What must be clarified before selecting components?
+Separate observation and management requirements, then map each to the documented VCF Operations role and intended fleet and instance boundaries. A deployment choice cannot be justified by a broad request for visibility if control scope and dependencies remain undefined.
+:::
 
+:::warning Common pitfalls
 - Deploying a second operations boundary simply because a second VCF instance exists. Decide from fleet scope, availability, connectivity, and ownership requirements.
 - Assuming shared operations removes instance and workload-domain ownership. Keep local responsibility and escalation paths explicit.
 - Treating a successful installation as proof of inventory completeness. Reconcile expected components and data freshness.
 - Copying sizing or topology values from a previous release. Verify current release guidance and selected availability model.
 - Using a super administrator login to validate delegated access. Test representative roles and scopes.
 - Treating an alert or recommendation as approval to remediate. Use change control, impact review, and a rollback plan.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Relate VCF Operations to the fleet and VCF instance management scope.
 - Choose shared or separate operations boundaries from connectivity, availability, and ownership requirements.
 - Distinguish deployment completion from inventory registration and current operational data.
 - Validate access, dependencies, and recovery responsibilities before relying on a central operations service.
+:::
 
 ## Summary
 

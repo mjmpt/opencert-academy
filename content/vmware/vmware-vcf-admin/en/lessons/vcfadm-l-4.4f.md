@@ -23,9 +23,9 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform team has a request to add a catalog offering that creates a VM, registers it in the application inventory, and gives developers access to Kubernetes services. Operators want to avoid manual handoffs, but they also need a clear boundary between infrastructure automation and services running on a vSphere Supervisor. The administrator must choose which parts belong in a catalog workflow, which parts are event-driven extensions, and which capabilities should be consumed as Supervisor services.
+:::
 
 ## What you need to know
 
@@ -75,21 +75,27 @@ The team will publish a VM service, a Kubernetes service, and an inventory regis
 
 This design composes native platform services with a narrow integration. The catalog defines the consumer request. The Supervisor owns its supported service lifecycle. The event and workflow handle an external registration task. Each layer has an operator and a validation method.
 
-## Common pitfalls
+A workflow timeout can occur after the inventory system has written the record but before it acknowledges the operation. Look up the deployment identifier in that system first. Reconcile an existing record, or retry only the missing registration when the approved workflow supports it.
 
+:::predict The VM is healthy, its workflow timed out during inventory registration, and the Kubernetes service is available. Should the operator delete the VM and rerun the whole request?
+No. Preserve the successful VM, inspect the correlated workflow run, and retry or reconcile only the registration step under its documented recovery process.
+:::
+
+:::warning Common pitfalls
 - Using a custom script to replace a supported Supervisor service. Prefer the platform-integrated service when it meets the requirement.
 - Running every integration with broad administrator credentials. Use scoped service identities and protect secrets.
 - Treating event delivery as guaranteed exactly-once execution. Design for retry and duplicate detection.
 - Hiding a failed post-deployment step while reporting overall success. Surface partial completion and recovery actions.
 - Logging credentials or sensitive inputs. Review workflow logs and secret handling.
 - Allowing unrestricted edits to a workflow subscription. Limit editors and review changes because one event may affect many consumers.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish catalog requests, Orchestrator workflows, event subscriptions, external integrations, and Supervisor services.
 - Select a supported Supervisor service for appropriate VM or Kubernetes consumption.
 - Trace the trigger, action, permissions, and failure handling of an extensibility workflow.
 - Apply least privilege, secret protection, retry safety, and monitoring to extensions.
+:::
 
 ## Summary
 

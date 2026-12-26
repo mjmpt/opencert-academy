@@ -23,11 +23,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An audit finds inconsistent environment tags across two VCF instances and an uncertain license count after adding vSAN capacity. The platform lead must reconcile the fleet inventory, correct classification, and confirm entitlements without changing running workloads.
 
 VCF Operations includes fleet management capabilities for configuration, tags, and licensing. These capabilities help administrators maintain consistency and understand what is deployed. They serve different purposes: configuration management tracks and compares settings, tags classify inventory for administration and reporting, and license management records entitlement and use. A reliable review starts with the correct fleet and instance scope.
+:::
 
 ## What you need to know
 
@@ -82,8 +82,57 @@ The west and east VCF instances report inconsistent environment tags. A hardware
 
 If the license report does not reflect the storage expansion, first verify the inventory refresh and metric basis. Do not assume the entitlement itself has changed. If tag cleanup alters reporting, retain a before-state export so the audit can distinguish corrected labels from underlying infrastructure changes.
 
-## Common pitfalls
+:::predict A fleet report shows a configuration difference and a license count lower than the number of discovered workloads. Which finding should be acted on first?
+Validate each finding in its own context: confirm whether the configuration difference is an approved exception or drift, and reconcile license entitlement against the actual licensed scope and records. Discovery count alone does not establish a license shortfall, and a drift report alone does not prove an unauthorized change.
+:::
 
+```oca-lab
+{
+  "id": "vcfadm-42e-license-reconcile-branch",
+  "title": "Reconcile fleet findings",
+  "type": "branch",
+  "start": "license",
+  "nodes": {
+    "license": {
+      "prompt": "The fleet view shows 14 discovered workloads and 12 assigned entitlements. The service record identifies 10 workloads as in scope for this license. What do you verify?",
+      "choices": [
+        {
+          "label": "Purchase two more entitlements because 14 exceeds 12.",
+          "verdict": "avoid",
+          "outcome": "The action relies on discovery count alone.",
+          "explain": "The service record scopes 10 workloads, so the raw fleet count does not establish required capacity."
+        },
+        {
+          "label": "Compare entitlement definitions and assignments with the 10-workload licensed scope and owner records.",
+          "verdict": "best",
+          "outcome": "The count is evaluated against the actual entitlement boundary.",
+          "explain": "Discovery may include workloads that do not consume this entitlement; reconcile scope before declaring a shortfall.",
+          "next": "drift"
+        }
+      ]
+    },
+    "drift": {
+      "prompt": "The report also marks a configuration difference on one in-scope workload. Its change record lists an approved exception through Friday. What is appropriate?",
+      "choices": [
+        {
+          "label": "Overwrite the workload immediately to match baseline.",
+          "verdict": "avoid",
+          "outcome": "An approved change may be undone during its window.",
+          "explain": "The exception remains active through Friday, so immediate convergence could conflict with approved maintenance."
+        },
+        {
+          "label": "Confirm the exception owner and expiry, retain evidence, and schedule reassessment after Friday.",
+          "verdict": "best",
+          "outcome": "The difference remains traceable with a time-bound review.",
+          "explain": "The change record is a competing explanation. Confirm validity rather than silently clearing the finding."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Treating a configuration difference as drift before checking for an approved regional exception.
 - Using tags as authorization controls or creating uncontrolled tag values.
 - Assuming a license inventory report replaces the organization's entitlement evidence.
@@ -91,13 +140,14 @@ If the license report does not reflect the storage expansion, first verify the i
 - Failing to reconcile core or vSAN capacity after adding hosts or storage.
 - Correcting configuration through a local interface without checking lifecycle ownership.
 - Combining tag, configuration, and license findings into one change without assigning the right owner.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain configuration, tag, and license management at fleet scope.
 - Use a baseline and accepted exceptions to review configuration drift.
 - Use tags to classify inventory without confusing them with permissions.
 - Reconcile deployment metrics and entitlements through supported licensing workflows.
+:::
 
 ## Summary
 

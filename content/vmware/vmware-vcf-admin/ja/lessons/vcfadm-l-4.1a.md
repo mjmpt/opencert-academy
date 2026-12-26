@@ -1,16 +1,46 @@
 ---
 id: vcfadm-l-4.1a
 exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
 lang: ja
-title: "VCF の展開経路と配置先を選ぶ"
-summary: "VCF の展開経路を選択し、インベントリを管理する vCenter とドメインを特定します。"
+objective_ids:
+- vmware-vcf-admin-4.1
+- vmware-vcf-admin-4.2
+title: VCF の展開経路と配置先を選ぶ
+summary: VCF の展開経路を選択し、インベントリを管理する vCenter とドメインを特定します。
+scenario: An infrastructure team plans to import an existing vSphere cluster into a VCF fleet. The change ticket names the hosts but does not
+  identify which vCenter or domain should manage them. The team must confirm the target model before starting the workflow.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/07/28/planning-a-successful-vmware-cloud-foundation-9-0-deployment/
+  title: Planning a Successful VMware Cloud Foundation 9.0 Deployment
+  checked: 2026-12-18
+  expect:
+  - each esx host is configured as part of a cluster
+  - each workload domain is built with its own vcenter server
+  - deployment pathways include
+- url: https://blogs.vmware.com/cloud-foundation/2025/07/03/vcf-9-0-deployment-pathways/
+  title: Deployment Pathways for VMware Cloud Foundation 9
+  checked: 2026-12-18
+  expect:
+  - deploy a new vcf instance
+  - converge an existing vcenter deployment to vcf
+  - import a vcenter deployment into vcf
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 地域のサービスプロバイダーには、既存の vCenter Server が管理する 2 つの vSphere クラスターがあります。一方は業務アプリケーションを実行し、もう一方は開発システムを実行しています。開発クラスターには、新しいプラットフォームサービスを稼働させる容量があります。インフラチームは、このクラスターを VMware Cloud Foundation (VCF) フリートにインポートする計画です。変更チケットには ESX ホスト名がありますが、管理先の vCenter や VCF ドメインは記載されていません。
 
 展開ワークフローを開く前に、管理者は既存インベントリを VCF モデルに対応付ける必要があります。新しい VCF インスタンスを展開するのか、既存の vCenter 環境を Converge するのか、その環境を既存の VCF 展開へ Import するのかを決めます。各経路はプラットフォームに異なる変更を加えます。変更時間帯の前に、インベントリの所有関係と移行先ドメインを明確にします。
+:::
 
 ## 知っておくべきこと
 
@@ -71,21 +101,25 @@ Import 後、管理者は結果のインベントリを計画と照合します�
 
 この順序では、判断と実装を分けます。管理者は最初に必要な変更の種類を確認し、次にベンダーがサポートするワークフローを実行し、最後に所有境界を検証します。
 
-## よくある誤り
+:::predict チケットにはESXホスト名がありますが、管理元vCenterと移行先VCFドメインが記載されていません。この情報だけでインポート処理を開始できますか？
+いいえ。既存のvCenter、対象クラスタ、移行先VCFインスタンス、配置先Workload Domainを先に特定します。インポート、コンバージ、インスタンスの新規デプロイでは、所有権と管理の結果が異なります。ホスト名だけでは移行先の境界も変更の影響も定まりません。
+:::
 
+:::warning よくある誤り
 - 変更チケットに ESX ホストだけを記載する。移行元 vCenter と VCF の移行先を記録します。
 - Import と Converge を同じ操作として扱う。既存 vCenter を Management Domain として使うのか、ワークロード容量として追加するのかで選びます。
 - 現在のクラスター構成がサポート対象だと思い込む。変更時間帯の前に最新の展開ガイドを確認します。
 - アプリケーションや運用の責任者を考慮しない。変更後にワークロードの健全性と監視を確認します。
 - ワークフローの成功だけで配置が正しいと思う。クラスターが意図したインスタンスとドメインにあるか検証します。
 - Management Domain と Workload Domain を任意のフォルダーとして扱う。VCF インスタンス内で役割が異なります。
+:::
 
-## 試験で問われる点
-
+:::exam-lens 試験で問われる点
 - ESX ホスト、vSphere クラスター、vCenter Server、Workload Domain、VCF インスタンスの関係を特定する。
 - 環境の開始状態と意図する結果に基づき展開経路を選ぶ。
 - Management Domain として再利用することと、ワークロード容量として Import することを区別する。
 - 展開ワークフローの開始前に所有関係と配置先を確認する。
+:::
 
 ## まとめ
 

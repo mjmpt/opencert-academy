@@ -23,11 +23,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A change window is booked to enable Supervisor on a workload cluster. The operator has a storage policy and IP spreadsheet but has not checked cluster services, load balancing, or the Content Library. A failed activation would consume the window and delay a VKS pilot.
 
 Supervisor activation joins multiple infrastructure dependencies. Validate compute readiness, storage policy, network design, load balancing, and Kubernetes image availability before starting the workflow. The exact wizard and supported design depend on the VCF release and selected networking stack. A quickstart wizard introduced in VCF 9.1.2 has a narrower scope than the advanced Supervisor workflow. Treat wizard steps and labels as release-specific, while validating the underlying design inputs for every activation.
+:::
 
 ## What you need to know
 
@@ -80,8 +80,11 @@ For a VKS pilot, the operator will enable Supervisor on a four-host workload clu
 
 If activation remains in Configuring, inspect the failing condition in the Supervisor summary before retrying. Map the failure to its dependency: compute zone or cluster health, storage policy, network/IP configuration, load-balancer reachability, or library/image availability. Correct the specific issue and re-run validation. Avoid changing unrelated settings because this obscures which prerequisite failed.
 
-## Common pitfalls
+:::predict A developer requests a new VKS cluster and a VM in the same project namespace. Does that request require separate platform governance for each workload type?
+Not necessarily. The described Supervisor model can expose Kubernetes and virtual machine resources in the same namespace and management fabric. Validate the namespace permissions, quotas, storage, and network policy for both resource types. Shared governance does not mean unrestricted access or identical resource behavior.
+:::
 
+:::warning Common pitfalls
 - Starting activation before checking HA, DRS, cluster capacity, and host connectivity.
 - Selecting a storage policy without validating compliance and capacity on the target cluster.
 - Reusing an IP range that overlaps host, management, workload, or service networks.
@@ -89,13 +92,14 @@ If activation remains in Configuring, inspect the failing condition in the Super
 - Following the VCF 9.1.2 Quickstart workflow for an NSX-based design, even though its quickstart supports VDS with FLB.
 - Treating a Content Library object as ready without confirming it has synchronized node images.
 - Declaring activation complete before the Supervisor reports Running and an API endpoint is available.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify compute, network, storage, load-balancer, and Content Library prerequisites.
 - Prepare management and workload address details before activation.
 - Match the activation workflow to the product release and selected network stack.
 - Validate Supervisor health and API availability after activation.
+:::
 
 ## Summary
 

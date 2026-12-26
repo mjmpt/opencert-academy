@@ -23,11 +23,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A second VCF instance is joining a fleet. Operators need single sign-on, while regional teams must retain access only to their own workload domains. The identity team is changing an identity source during a planned maintenance window.
 
 Centralized identity simplifies access across VCF components, but it does not mean every user should receive global administrator permissions. Establish the identity source, authentication path, role mapping, and target scope before enabling access. Test a least-privilege operator account and preserve a documented recovery path for management access.
+:::
 
 ## What you need to know
 
@@ -83,8 +83,57 @@ The fleet uses an enterprise identity provider. A new regional platform team nee
 
 If the regional user can sign in but cannot see the domain, inspect authorization and target-scope mapping before resetting credentials. If users across the fleet cannot authenticate, check provider reachability, certificate validity, DNS, time, and service health. Separate an authentication failure from a permission failure so the wrong team is not asked to modify access.
 
-## Common pitfalls
+:::predict A newly integrated instance authenticates users through the central identity service, but a delegated operator cannot manage its workload domain. Which distinction should guide the investigation?
+Check authorization role mapping and its scope for the target instance and workload domain. Successful authentication proves identity validation, not permission to administer that resource. Preserve the controlled recovery account while reviewing role assignment and scope.
+:::
 
+```oca-lab
+{
+  "id": "vcfadm-42b-delegated-access-branch",
+  "title": "Trace delegated access safely",
+  "type": "branch",
+  "start": "authn",
+  "nodes": {
+    "authn": {
+      "prompt": "The operator signs in through central SSO, but receives access denied on workload domain wd-east. What should be checked first?",
+      "choices": [
+        {
+          "label": "Inspect the mapped role and its scope for wd-east, while confirming the expected identity.",
+          "verdict": "best",
+          "outcome": "Authentication and authorization evidence are separated.",
+          "explain": "Successful sign-in establishes authentication; the denied operation points toward role mapping or resource scope.",
+          "next": "scope"
+        },
+        {
+          "label": "Disable central SSO and grant a broad local administrator role.",
+          "verdict": "avoid",
+          "outcome": "Access scope expands without diagnosing the denial.",
+          "explain": "Changing identity paths and granting broad rights obscures whether the existing mapping lacks the target scope."
+        }
+      ]
+    },
+    "scope": {
+      "prompt": "The role mapping exists, but its scope lists wd-west. The approved ticket names wd-east. What is the controlled next step?",
+      "choices": [
+        {
+          "label": "Add wd-east and every other workload domain to prevent another denial.",
+          "verdict": "avoid",
+          "outcome": "The role exceeds the request and least-privilege boundary.",
+          "explain": "The ticket authorizes wd-east only, so unrelated domains are outside the approved access scope."
+        },
+        {
+          "label": "Have the authorized identity owner correct the mapping to approved wd-east scope, then verify access and retain recovery access.",
+          "verdict": "best",
+          "outcome": "The role change matches the approved resource boundary.",
+          "explain": "The evidence identifies a specific mismatch. Correct that mapping through its owner and test the requested operation."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Treating successful SSO as proof that the user has the correct component permissions.
 - Mapping all identity groups to a fleet administrator role for convenience.
 - Assuming provider settings and supported protocols are identical across VCF releases.
@@ -92,13 +141,14 @@ If the regional user can sign in but cannot see the domain, inspect authorizatio
 - Changing the identity source without a tested recovery path and rollback plan.
 - Ignoring nested groups and inherited permissions during least-privilege review.
 - Leaving emergency accounts undocumented or unmonitored.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain centralized identity and SSO in fleet management.
 - Distinguish authentication from authorization and role scope.
 - Map users to fleet, instance, or workload-domain responsibilities.
 - Validate identity-provider connectivity and recovery before a change.
+:::
 
 ## Summary
 

@@ -23,9 +23,9 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A provider is onboarding Finance and Engineering into a self-service private cloud. Both groups need approved VM images, but Finance workloads must use a controlled production network while Engineering needs a sandbox network. The platform team already operates the underlying VCF networking. The administrator must decide which network choices to expose through Automation and how to distribute trusted content without creating a separate, inconsistent image copy for every vCenter.
+:::
 
 ## What you need to know
 
@@ -72,21 +72,74 @@ A change request asks the provider to publish a hardened Linux image for Finance
 
 For an outbound integration, the provider may need source NAT so a private workload uses the expected translated address. The team must also add an appropriate firewall rule and verify the destination path. A successful NAT rule does not prove that the flow is permitted, and a visible network in the catalog does not prove that its required services work.
 
-## Common pitfalls
+Use two acceptance tests for onboarding. Verify that an intended project member can select the approved image version. Then confirm that the same member can select a permitted network for that deployment. Save the two results separately to identify which provider dependency failed.
 
+:::predict The library contains the approved image, but the new organization cannot see it. Network choices already appear in its project. What should be checked first?
+Check whether the library content was allocated and published to that organization. The evidence does not indicate a project network failure.
+:::
+
+```oca-lab
+{
+  "id": "vcfadm-l-4-4c-provider-ready",
+  "type": "branch",
+  "title": "Provider onboarding readiness",
+  "prompt": "Use the recorded case evidence to choose the next controlled administrative action.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The approved image exists in the content library, but the new organization cannot see it. Its project already shows the intended network choice. What should the administrator do?",
+      "choices": [
+        {
+          "label": "Verify organization allocation and publication for the library content before changing project networking.",
+          "verdict": "best",
+          "next": "second",
+          "outcome": "The administrator checks the missing content entitlement.",
+          "explain": "The evidence isolates content visibility. Expanding network exposure cannot fix library allocation."
+        },
+        {
+          "label": "Expose every provider network to the organization to make the image visible.",
+          "verdict": "avoid",
+          "outcome": "Additional networks become visible without publishing the image.",
+          "explain": "Library publication and network availability are separate provider decisions."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "New evidence: The organization can now see the image, but a deployment request still fails because the project lacks the approved network option. What is the next appropriate action?",
+      "choices": [
+        {
+          "label": "Review provider network readiness and project exposure for that organization, then test the approved option.",
+          "verdict": "best",
+          "outcome": "The deployment test now covers the intended network.",
+          "explain": "Visibility was resolved; the new failure concerns network eligibility, not image integrity."
+        },
+        {
+          "label": "Replace the image because the deployment failure proves the image is corrupt.",
+          "verdict": "avoid",
+          "outcome": "A valid image could be replaced unnecessarily.",
+          "explain": "Image visibility has been restored. The remaining network requirement needs its own verification."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Assuming a catalog network name provides connectivity or isolation. Validate the actual network service, policy, and path.
 - Treating NAT as a firewall allow rule. Translation and traffic authorization solve different problems.
 - Giving every organization access to every content library. Allocate libraries according to tenant requirements.
 - Publishing images without an owner or update process. Record baseline, review responsibility, and retirement plan.
 - Updating a shared image without testing a representative workload. Check boot, network, DNS, and application behavior.
 - Duplicating libraries without documenting which copy is authoritative. Use a defined content management and synchronization approach.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain the provider role in preparing network services for organization consumption.
 - Distinguish routing, NAT, and firewall policy responsibilities.
 - Describe how libraries and Content Hub support managed content distribution.
 - Select network and image options that match tenant and project scope.
+:::
 
 ## Summary
 

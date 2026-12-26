@@ -23,11 +23,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform team is asked to let developers create Kubernetes clusters and VMs without granting vCenter administrator access. The infrastructure lead wants shared governance, resource limits, and a consistent view of both workload types.
 
 vSphere Supervisor provides a Kubernetes control plane integrated with vSphere. It enables platform services and Kubernetes APIs alongside the established vSphere infrastructure. Administrators define the resource and access boundaries. Developers consume services within those boundaries using Kubernetes tools and declarative resources. VKS adds Kubernetes workload clusters to this platform. VM Service provides Kubernetes-native VM lifecycle management, so the Supervisor can serve teams that run both containers and traditional VM applications.
+:::
 
 ## What you need to know
 
@@ -78,21 +78,72 @@ The infrastructure lead wants a development team to provision one VKS cluster an
 
 If the VKS cluster creation fails with a resource error, inspect the namespace limit and remaining cluster capacity before changing the user's roles. If the VKS cluster is healthy but an application namespace is missing, investigate the workload cluster's Kubernetes configuration. Keep failures associated with the layer that owns the resource.
 
-## Common pitfalls
+:::predict Developers need to create VMs and Kubernetes clusters with resource limits but must not receive vCenter administrator access. Which platform boundary fits this request?
+Use the vSphere Supervisor and its namespace governance boundary, with resource and service permissions assigned to the developer group. The Supervisor provides a Kubernetes control plane integrated with vSphere services. Granting broad vCenter administration would exceed the stated need and would not provide the requested scoped governance.
+:::
 
+```oca-lab
+{
+  "id": "vcfadm-25a-namespace-governance-branch",
+  "title": "Scope developer access through Supervisor",
+  "prompt": "Use the request for self-service Kubernetes and VM resources to choose a governed platform boundary.",
+  "start": "access-request",
+  "nodes": {
+    "access-request": {
+      "prompt": "Developers need Kubernetes clusters and VMs, with resource limits, but must not have vCenter administrator access. What boundary should the platform team define?",
+      "choices": [
+        {
+          "label": "Add developers to the vCenter Administrators group so both resource types are available.",
+          "verdict": "avoid",
+          "outcome": "The permission scope exceeds the request",
+          "explain": "Administrator membership bypasses the intended resource boundary and does not itself document project quotas or service access. The ticket explicitly requires avoiding vCenter administrator access."
+        },
+        {
+          "label": "Create the appropriate Supervisor namespace governance and assign scoped permissions, quotas, and services to the developer group.",
+          "verdict": "best",
+          "outcome": "The request maps to a scoped service boundary",
+          "explain": "The Supervisor exposes integrated vSphere services through a Kubernetes control plane. Namespace permissions and resource limits match the requested self-service scope without granting platform-wide administration.",
+          "next": "verify-scope"
+        }
+      ]
+    },
+    "verify-scope": {
+      "prompt": "The namespace is created and a developer can request a VM. What should operations verify before enabling cluster creation for the same project?",
+      "choices": [
+        {
+          "label": "Assume VM success proves Kubernetes cluster creation will work with no additional service checks.",
+          "verdict": "avoid",
+          "outcome": "One successful resource does not validate the other path",
+          "explain": "A VM request does not prove that the Kubernetes control plane, storage, and network services needed for a VKS cluster are available in the namespace."
+        },
+        {
+          "label": "Check the namespace’s assigned services, resource limits, permissions, and required storage and network policy for both VM and Kubernetes requests.",
+          "verdict": "best",
+          "outcome": "Both resource paths are governed and supported",
+          "explain": "A shared namespace can expose both kinds of resources, but each still depends on configured services and capacity. These checks test the boundary the ticket actually asked for."
+        }
+      ]
+    }
+  },
+  "type": "branch"
+}
+```
+
+:::warning Common pitfalls
 - Calling a VKS workload cluster “the Supervisor.” The Supervisor is the platform control plane that provisions and exposes services.
 - Confusing a vSphere Namespace with a Kubernetes namespace inside a workload cluster.
 - Granting broad vCenter roles to avoid configuring Supervisor service permissions.
 - Setting quotas without allowing for control plane, worker, storage, and upgrade headroom.
 - Assuming VM Service turns a VM into a Kubernetes pod. It manages a VM through a Kubernetes-native resource.
 - Enabling additional Supervisor services without checking their ownership and resource needs.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain Supervisor's role as a vSphere-integrated Kubernetes platform control plane.
 - Distinguish Supervisor, vSphere Namespace, VKS cluster, and Kubernetes namespace.
 - Map permissions, quotas, storage policies, and services to the namespace boundary.
 - Distinguish Kubernetes-native VM management from container workload management.
+:::
 
 ## Summary
 

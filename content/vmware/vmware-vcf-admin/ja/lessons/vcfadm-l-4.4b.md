@@ -1,14 +1,41 @@
 ---
 id: vcfadm-l-4.4b
 exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
 lang: ja
-title: "Region とテナント割り当てを計画する"
-summary: "Provider Region、Organization Quota、Project を使ってサービス容量とテナント所有権を設計します。"
+objective_ids:
+- vmware-vcf-admin-4.4
+title: Region とテナント割り当てを計画する
+summary: Provider Region、Organization Quota、Project を使ってサービス容量とテナント所有権を設計します。
+scenario: A provider must onboard two tenants with different capacity and network needs.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/11/07/vmware-cloud-foundation-automation-all-apps-organization-configurations/
+  title: 'VMware Cloud Foundation Automation: All Apps Organization Configurations'
+  checked: 2026-12-18
+  expect:
+  - region quota has been allocated
+  - networking plumbing is in place
+  - org admin
+- url: https://blogs.vmware.com/cloud-foundation/2025/06/17/unified-cloud-consumption-experience-with-vcf-9-0/
+  title: 'Private Cloud Redefined: Deliver a Unified Cloud Consumption Experience with VMware Cloud Foundation 9.0'
+  checked: 2026-12-18
+  expect:
+  - the org admin can track
+  - organization portal
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 サービスプロバイダーが、VCF Automation の共有環境に Finance と Engineering を追加します。Finance は決済サービス向けに予測可能な容量と厳密な可視性境界を必要としています。Engineering は開発中に増減できる Sandbox を必要としています。両グループは承認済み Network Service を使いますが、プラットフォームチームは共通の運用モデルを維持したいと考えています。Provider Administrator は Project を作成する前に、Region とテナント割り当てでサービスをどう表現するか決めます。
+:::
 
 ## 知っておくべきこと
 
@@ -69,21 +96,27 @@ unallocated_for_growth = 75
 
 次に、非本番 Project で境界を試します。承認済みのサイズと Network を指定した申請は進み、利用できないサイズを指定した申請には想定した Policy または容量の応答が返る必要があります。Engineering の User から Finance の本番 Network が見えず、選択できないことも確認します。変更チケットには結果、User ID、申請内容を記録します。設計どおりに動かない場合、テナント User に Provider Administrator 権限を付与して解決しようとせず、Quota、Policy、Entitlement を修正してから Consumer をオンボードします。
 
-## よくある落とし穴
+割り当てと使用量は別の列で管理します。残りのクォータは使用可能な量を示します。選択できるネットワークは、プロバイダーと組織が対象プロジェクトに公開したリソースを反映します。別のプロジェクトの設定をコピーする前に、テナント間の境界を確認します。
 
+:::predict Tenant North には Quota の残りがありますが、Project で必要な Network を選べません。Tenant South では選択できます。North の Quota を増やすべきですか？
+いいえ。直近の不足は Network の利用可否または Project への公開範囲です。Allocation を変える前に Provider の準備状況と North の Project 設定を確認します。
+:::
+
+:::warning よくある落とし穴
 - Project ごとに Region を作る。Region は Provider の供給を示し、Project はテナントの作業を整理します。
 - Quota をセキュリティ制御と扱う。Quota は容量を管理し、ID、Network、Policy の制御を置き換えません。
 - 利用可能容量をすべて割り当てる。運用予備を残し、既存のコミットメントを考慮します。
 - テナント管理者が Provider 割り当てを変更できると思い込む。Provider 側の変更手順を定義します。
 - サービスとサポート担当を説明せず Region を公開する。Consumer が申請可能な内容と障害連絡先を把握できるようにします。
 - Project 名だけで分離できると思う。メンバー、Policy、Network Entitlement を検証します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Region、Organization、Project の範囲の違いを説明します。
 - Quota は認可ではなく容量割り当てに関係すると理解します。
 - オンボーディング中の Provider とテナントの責任を特定します。
 - Network と ID の制御が意図したテナント境界に合うことを検証します。
+:::
 
 ## まとめ
 

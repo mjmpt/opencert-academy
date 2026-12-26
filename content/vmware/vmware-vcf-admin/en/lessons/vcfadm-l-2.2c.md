@@ -23,11 +23,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An application team requests test VMs several times a week. The platform team uses manually maintained templates, and each deployment requires a ticket. Some templates have older patches. The inventory also contains VMs left behind by completed projects, with no named retirement owner. The platform lead must improve delivery without losing control of approved images, access, and cleanup.
 
 VM lifecycle covers more than creation. It includes selecting a source image, deploying and configuring the VM, assigning an owner, making approved changes, monitoring it, and retiring it when no longer needed. The chosen provisioning path should make these responsibilities visible.
+:::
 
 ## What you need to know
 
@@ -87,21 +87,71 @@ This process shortens repeated work while keeping the base image and lifecycle r
 
 For example, the portal team requests a two-week test VM for a release candidate. The request names the application owner, test purpose, approved Linux image, network, storage policy, and review date. The platform operator checks that the image has a current owner, that the requested network is available in the selected cluster, and that the storage policy matches the test data. After provisioning, the operator verifies guest access and monitoring with the requester. The ticket records the VM identifier and expiration date. At the review date, the owner either extends the request with a reason or confirms that the VM and its test data can be removed under the retention process. This example makes the deployment and retirement steps auditable without implying that one provisioning interface replaces the organization's change controls.
 
-## Common pitfalls
+:::predict Test VM templates have inconsistent patches and no retirement owner. Should the team increase provisioning volume before fixing those gaps?
+No. Establish an approved and maintained template baseline, attach an owner and retirement date to each request, and define post-deployment patch and retirement steps before increasing volume.
+:::
 
+```oca-lab
+{
+  "id": "vcfadm-22c-vm-lifecycle",
+  "type": "branch",
+  "title": "Control VM provisioning lifecycle",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "The test VM templates have inconsistent patch levels and the request has no retirement owner. What is the first control to establish?",
+      "choices": [
+        {
+          "label": "Clone the newest template immediately and let each team choose its own retirement date later.",
+          "verdict": "avoid",
+          "outcome": "Template quality and lifecycle remain unowned",
+          "explain": "The newest template is not necessarily approved or consistent, and deferred ownership leaves abandoned VMs likely."
+        },
+        {
+          "label": "Publish a maintained approved template baseline and require an owner and retirement date on each request.",
+          "next": "evidence",
+          "verdict": "best",
+          "outcome": "Provisioning starts from a governed baseline",
+          "explain": "The known template drift and missing retirement ownership are direct lifecycle gaps. Resolve them before scaling delivery."
+        }
+      ]
+    },
+    "evidence": {
+      "prompt": "The approved template is published and a request names its service owner and retirement date. What evidence closes the provisioning record?",
+      "choices": [
+        {
+          "label": "Close the request when the VM first powers on, without noting its template or owner.",
+          "verdict": "avoid",
+          "outcome": "A powered-on VM is mistaken for a completed lifecycle",
+          "explain": "Power state does not establish configuration provenance, operational ownership, or a retirement path."
+        },
+        {
+          "label": "Record deployed template version, assigned owner, patch plan, and a verified retirement task or date.",
+          "verdict": "best",
+          "outcome": "The VM has a traceable lifecycle",
+          "explain": "Those fields connect the deployed instance to its approved baseline and make maintenance and retirement actionable."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Creating a new template for every small difference. Use a standard image and documented customization where appropriate.
 - Treating deployment as the end of lifecycle management. Assign owners and define change, review, and retirement steps.
 - Putting credentials in a template or customization data. Use the approved secret handling method.
 - Assuming an expired test VM can be deleted without review. Confirm ownership and retention requirements.
 - Choosing VM Service because it is available without checking team workflow and platform design.
 - Measuring only how quickly a VM appears. Verify the guest, application, access, and monitoring too.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose between template, automation, and VM Service based on the environment and operating model.
 - Identify which parts of provisioning are handled by the image, automation workflow, and guest customization.
 - Track VM ownership, configuration, and operational status after deployment.
 - Select a safe retirement action based on purpose, owner, and data retention requirements.
+:::
 
 ## Summary
 

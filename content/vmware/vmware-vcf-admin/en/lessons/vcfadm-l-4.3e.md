@@ -23,9 +23,9 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 The service desk receives a ticket that an application VM intermittently cannot reach an internal API. The application owner reports that the issue began after a network change, but does not know whether the change affected the VM, virtual network, NSX transport path, or physical uplink. The on-call administrator needs to use the available VCF Operations network views and establish evidence before making another change.
+:::
 
 ## What you need to know
 
@@ -74,21 +74,74 @@ The application VM at `10.24.8.15` intermittently fails to connect to API host `
 
 This method separates observation from conclusion. A dashboard alert helps locate a suspect component. A workload-level test confirms whether the service is restored. The operator can explain the fault path and show why the corrective change was appropriate.
 
-## Common pitfalls
+Record the source, destination, port and timestamp for one failed connection. Compare these with the flow that incremented the deny counter. A rule can match several applications, so a rising total alone cannot identify the failed request.
 
+:::predict A deployment probe fails for one project after a network change. DNS returns the expected address, the gateway responds, and a policy counter records denied traffic at the destination. Should you expand the route before checking the policy match?
+No. The evidence points to enforcement at the destination. Compare the intended project rule and the logged match, then make a scoped approved correction if the mismatch is confirmed.
+:::
+
+```oca-lab
+{
+  "id": "vcfadm-l-4-3e-network-path",
+  "type": "branch",
+  "title": "Network incident triage",
+  "prompt": "Use the recorded case evidence to choose the next controlled administrative action.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The failing client resolves the expected address and the destination policy records a deny after the approved network change. What should the administrator do?",
+      "choices": [
+        {
+          "label": "Expand the route and disable destination controls so the probe can pass.",
+          "verdict": "avoid",
+          "outcome": "The destination loses protection while the cause remains unclear.",
+          "explain": "A routing change cannot correct an unintended policy match. Removing controls also changes the test conditions."
+        },
+        {
+          "label": "Compare the policy match with the intended project rule, then make a scoped change only after confirming the mismatch.",
+          "verdict": "best",
+          "next": "second",
+          "outcome": "The denial is tied to a specific project rule.",
+          "explain": "A logged destination deny is stronger evidence than a route hypothesis. Broad changes would erase the control boundary."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "New evidence: The rule matches the intended project but the destination service is also failing its local health check. What is the next appropriate action?",
+      "choices": [
+        {
+          "label": "Hold the network configuration and ask the service owner to investigate the local health check while preserving the deny evidence.",
+          "verdict": "best",
+          "outcome": "The local service failure reaches its owner.",
+          "explain": "The route and policy evidence do not justify more network changes; the local service signal needs its owner."
+        },
+        {
+          "label": "Repeat network edits until the application probe succeeds.",
+          "verdict": "avoid",
+          "outcome": "The local check still fails.",
+          "explain": "A local failure can occur without crossing the project network. Inspect the service before changing that network again."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Treating a healthy dashboard as proof that an application flow works. Test the actual source-to-destination transaction.
 - Assuming all traffic traverses an edge cluster. Follow the deployed topology and path.
 - Changing firewall rules before identifying source, destination, protocol, and scope. Capture the flow details first.
 - Blaming the network when DNS or the destination service is unavailable. Test each layer separately.
 - Making multiple changes at once. Isolate one cause and keep a rollback path.
 - Capturing broad traffic during troubleshooting. Collect only authorized evidence needed for the incident.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Locate network components and metrics in VCF Operations views.
 - Trace a fault across workload, logical network, NSX, edge, physical uplink, and destination layers.
 - Correlate monitoring signals with change and application evidence.
 - Apply controlled changes and verify service recovery end to end.
+:::
 
 ## Summary
 

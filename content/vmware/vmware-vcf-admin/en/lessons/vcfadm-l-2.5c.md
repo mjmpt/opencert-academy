@@ -23,11 +23,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A development team requests a three-node Kubernetes cluster for a release pipeline. The platform operator must choose an approved Kubernetes image, ensure the namespace can support the nodes, and provide a repeatable cluster definition for future updates.
 
 VKS is the Kubernetes workload service built on vSphere Supervisor. The operator provisions a workload cluster from the available Kubernetes release images and assigns it to a vSphere Namespace with configured compute, storage, and network boundaries. Developers then use standard Kubernetes APIs and tools to manage the cluster's workloads. Keep the platform provisioning lifecycle distinct from application deployment inside the resulting cluster.
+:::
 
 ## What you need to know
 
@@ -87,8 +87,11 @@ The release pipeline needs a VKS cluster with three worker nodes, an approved Ku
 
 For an update, first verify the target release image and supported source-to-target path. Check quota and available capacity before editing the desired version. Apply the reviewed change, watch node replacement or rolling behavior, and verify application health after reconciliation. If a node fails to become ready, pause further updates and inspect the node condition, VM health, network path, and storage attachment before proceeding.
 
-## Common pitfalls
+:::predict A VKS workload has a pending persistent volume while the Supervisor reports Running. What is the next useful diagnostic boundary?
+Inspect the claim and storage class or policy from the Kubernetes side, then correlate with the Supervisor and vSphere storage evidence. A Running Supervisor only establishes a control-plane signal. It does not prove that the VKS cluster, namespace storage mapping, backing capacity, or application is healthy.
+:::
 
+:::warning Common pitfalls
 - Confusing Supervisor control plane resources with the VKS cluster's own control plane and worker nodes.
 - Requesting a Kubernetes release whose node image is not synchronized or approved.
 - Using all namespace quota at initial creation and leaving no room for node replacement or upgrade.
@@ -96,13 +99,14 @@ For an update, first verify the target release image and supported source-to-tar
 - Upgrading without checking release compatibility, application disruption, or persistent volume behavior.
 - Installing CNI or CSI components without checking version compatibility and ownership.
 - Making cluster changes manually without preserving the declarative desired state.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how Supervisor provisions VKS workload clusters from supported release images.
 - Identify namespace, quota, cluster shape, network, and storage inputs.
 - Validate VKS cluster health through both vSphere and Kubernetes views.
 - Plan cluster updates using release compatibility, quota headroom, and workload checks.
+:::
 
 ## Summary
 

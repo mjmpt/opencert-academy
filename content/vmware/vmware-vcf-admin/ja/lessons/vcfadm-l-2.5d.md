@@ -1,16 +1,45 @@
 ---
 id: vcfadm-l-2.5d
 exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
 lang: ja
+objective_ids:
+- vmware-vcf-admin-2.5
 title: SupervisorとVKSサービスを運用、トラブルシューティングする
 summary: 症状からSupervisor、名前空間、クラスタ、ネットワーク、ストレージの各層を調査します。
+scenario: After a routine change, a VKS application cannot mount its persistent volume and the Kubernetes API responds slowly. The vSphere administrator
+  sees the Supervisor as Running. The operations team must identify the failing layer and restore service without making unrelated platform changes.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2026/08/13/operationalizing-vmware-cloud-foundation-control-plane-for-kubernetes-workloads/
+  title: Operationalizing VMware Cloud Foundation Control Plane for Kubernetes Workloads
+  checked: 2026-12-18
+  expect:
+  - dual-perspective visibility
+  - pods, services, and deployments using kubectl
+  - storage policies
+- url: https://blogs.vmware.com/cloud-foundation/2025/07/16/vmware-cloud-foundation-9-0-purpose-built-for-app-modernization/
+  title: 'VMware Cloud Foundation 9.0: Purpose-Built for App Modernization'
+  checked: 2026-12-18
+  expect:
+  - cloud-native storage (cns)
+  - persistent volumes
+  - csi (container storage interface)
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 定例変更後、VKSアプリケーションが永続ボリュームをマウントできず、Kubernetes APIの応答も遅くなりました。vSphere管理者にはSupervisorがRunningと表示されます。運用チームは無関係な変更を避けて障害層を特定し、サービスを復旧させます。
 
 Supervisor、VKS、アプリケーションの健全性は関連しますが、それぞれ別の状態です。SupervisorがRunningならプラットフォーム制御プレーンが動作していることを示します。しかし各VKSクラスタ、名前空間リソース、ストレージClaim、ネットワーク経路、アプリケーションが正常とは限りません。症状を適切な層までたどり、vSphere側とKubernetes側の状態を照合します。
+:::
 
 ## 知っておくこと
 
@@ -70,8 +99,58 @@ APIまたはIngress接続ではロードバランサーエンドポイント、�
 
 ClaimがBind済みでもPodがマウントできない場合は、Pending時と同じプロビジョニング確認を繰り返さず、ノード接続とCSIイベントを調べます。マウント成功後もデータベース要求が失敗する場合は、Pod準備状態、Serviceエンドポイント、アプリケーションログを調査します。リソース経路を一層ずつ進めます。
 
-## よくある誤り
+:::predict 定例変更の後、API応答遅延とボリュームのマウント失敗が同時に発生しました。SupervisorはRunningです。最初にSupervisorサービスを再起動すべきですか？
+いいえ。現在の状態を記録し、Kubernetes APIとワークロードのイベントをVKSクラスタ、名前空間、ストレージの証拠と照合します。マウント失敗はストレージ経路またはClaimを示しますが、API遅延には別の原因があり得ます。共有制御プレーンを広範囲に変更する前に、発生時刻と各層の健全性を比較します。
+:::
 
+```oca-lab
+{
+  "id": "vcfadm-25d-layer-health-branch",
+  "title": "API遅延とマウント失敗を切り分ける",
+  "prompt": "無関係なプラットフォームサービスを変更せず、同時に発生した症状を照合します。",
+  "start": "symptom-scope",
+  "nodes": {
+    "symptom-scope": {
+      "prompt": "定例変更後、VKSアプリケーションで永続ボリュームのマウント失敗とKubernetes APIの応答遅延が報告されました。SupervisorはRunningと表示されています。最初の診断では何を行いますか？",
+      "choices": [
+        {
+          "label": "発生時刻を記録し、Kubernetesイベント、対象Claim、VKSの状態を調べ、SupervisorとvSphereストレージの証拠と照合する。",
+          "verdict": "best",
+          "outcome": "症状を層と発生時刻で切り分けられる",
+          "explain": "SupervisorがRunningであることは、健全性を示す指標の一つにすぎません。Claimとイベントの証拠からマウント経路を絞り込み、時刻を照合してAPI遅延と同じ原因か判断できます。",
+          "next": "storage-followup"
+        },
+        {
+          "label": "2つの症状が同時に発生したため、Supervisorサービスをすぐに再起動する。",
+          "verdict": "avoid",
+          "outcome": "広範囲の再起動で証拠が不明瞭になる",
+          "explain": "2つの症状は別々の原因である可能性があり、現在の状態はSupervisorの障害を示していません。共有制御プレーンを変更する前に証拠を保全し、関連する層を確認します。"
+        }
+      ]
+    },
+    "storage-followup": {
+      "prompt": "KubernetesイベントではClaimがボリュームを待機中ですが、他の名前空間ではAPI応答時間は正常です。管理者は次に何を調べるべきですか？",
+      "choices": [
+        {
+          "label": "SupervisorがRunningなので、すべての名前空間のストレージポリシーを変更し、APIの問題も解決済みとして閉じる。",
+          "verdict": "avoid",
+          "outcome": "証拠が示す範囲を超えている",
+          "explain": "単一のClaimだけでは、すべての名前空間を変更する根拠になりません。Supervisorの状態でもAPI遅延は説明できないため、別の証拠を集めて解決する必要があります。"
+        },
+        {
+          "label": "対象名前空間のストレージポリシーとClaimの対応関係を、基盤となるvSphereの容量と経路の健全性まで追跡し、API症状は別件として記録する。",
+          "verdict": "best",
+          "outcome": "ボリュームの証拠から範囲を絞ったストレージ経路が分かる",
+          "explain": "待機中のClaimはマウント問題を直接示す証拠です。他の場所でAPI応答が正常なら、プラットフォーム全体のAPI障害という説明は弱まります。名前空間のストレージ経路を調べ、遅延は別に調査します。"
+        }
+      ]
+    }
+  },
+  "type": "branch"
+}
+```
+
+:::warning よくある誤り
 - SupervisorがRunningであることを、すべてのVKSクラスタやアプリケーションが正常な証拠とする。
 - 対象ノード、Claim、イベントを確認する前にSupervisorやクラスタ全体を再起動する。
 - データ保持と復旧への影響を確認せずPVCやボリュームを削除する。
@@ -79,13 +158,14 @@ ClaimがBind済みでもPodがマウントできない場合は、Pending時と�
 - ノード状態またはKubernetes APIだけでアプリケーションIngressを調査する。
 - ネットワーク、ストレージ、ロールを同時に変更し、原因を不明確にする。
 - ノードやストレージClaimに未解決エラーがあるままアップグレードを続ける。
+:::
 
-## 試験で確認する点
-
+:::exam-lens 試験で確認する点
 - Supervisor、vSphere、Kubernetesビューを使って障害層を切り分ける。
 - PVCプロビジョニングをStorageClass、CSI/CNS、ポリシー、データストアに沿って追跡する。
 - 制御プレーン、ノード準備状態、アプリケーションサービス健全性を区別する。
 - クラスタまたは名前空間設定を変更する前にクォータと容量を検証する。
+:::
 
 ## まとめ
 

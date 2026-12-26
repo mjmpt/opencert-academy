@@ -23,11 +23,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A service owner reports that an application became slow after its virtual machines were moved to another workload domain. The operations team opens a dashboard that shows several red indicators, but the chart time range ends before the reported incident. The ticket asks whether a host, datastore, or network issue caused the delay and requests evidence for a change review.
 
 The operator must build a defensible explanation from monitored objects and time-aligned data. A metric is a measurement over time. A property describes an object's current or discovered characteristic. A view selects and presents data for a purpose. A report preserves or distributes selected information. A dashboard brings several visualizations together for rapid situational awareness. These artifacts are related, but they answer different questions.
+:::
 
 ## What you need to know
 
@@ -84,21 +84,71 @@ The incident starts at 10:15. The team examines the affected VM and a healthy pe
 
 This process turns broad monitoring data into a traceable investigation. It also exposes data-quality problems early. If the object is misidentified, collection is stale, or chart scopes differ, pause the diagnosis and correct the evidence set before recommending remediation.
 
-## Common pitfalls
+:::predict At 10:15 one VM reports increased latency. Its host average is unchanged, and a second VM on the same datastore shows a matching latency rise. What is the strongest supported next step?
+Investigate the shared datastore path over the same interval and verify object identity, metric units, aggregation, and collection freshness. The peer correlation supports a shared dependency hypothesis, while the unchanged host average weakens a host-wide explanation. It still does not prove datastore causation.
+:::
 
+```oca-lab
+{
+  "id": "vcfadm-43b-metric-triage-branch",
+  "title": "Test a shared latency hypothesis",
+  "type": "branch",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "At 10:15 VM app-17 latency rises. A peer VM on datastore ds-04 rises at the same time. The host average remains steady. What should be compared next?",
+      "choices": [
+        {
+          "label": "Move app-17 to another host immediately because the host is implicated.",
+          "verdict": "avoid",
+          "outcome": "The action skips evidence while the host average is steady.",
+          "explain": "Current observations do not isolate the host, and a placement change adds risk without confirming cause."
+        },
+        {
+          "label": "Verify both VM identities and compare ds-04 latency and capacity over the same interval and aggregation.",
+          "verdict": "best",
+          "outcome": "The shared dependency hypothesis is tested with aligned evidence.",
+          "explain": "The peer pattern makes the datastore a useful next scope; identity and time alignment guard against a misleading comparison.",
+          "next": "conclusion"
+        }
+      ]
+    },
+    "conclusion": {
+      "prompt": "The aligned chart shows ds-04 latency increased for both VMs, while other datastores remained steady. What conclusion belongs in the incident record?",
+      "choices": [
+        {
+          "label": "Record that latency increased on VMs using ds-04 during the incident window, then investigate that path for causation.",
+          "verdict": "best",
+          "outcome": "The statement matches evidence strength and sets a focused next step.",
+          "explain": "The pattern supports a shared-path investigation but does not prove ds-04 caused application latency."
+        },
+        {
+          "label": "State that ds-04 caused the incident and close the investigation.",
+          "verdict": "avoid",
+          "outcome": "The conclusion overstates correlation as causation.",
+          "explain": "The chart establishes timing and association. Additional component evidence is needed to establish cause."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Reading a metric without checking unit, aggregation, scope, or time range. Align these before comparing signals.
 - Treating configured properties as live measurements. Separate configuration facts from time-series observations.
 - Using a dashboard with mixed scopes and stale widgets. Label and align the data, then drill down.
 - Assuming correlation proves root cause. Compare peers and related components, then state only what the evidence supports.
 - Creating a view whose filters silently omit affected objects. Review exclusions with a known test object.
 - Sending reports without confirming audience and information-handling requirements. Limit distribution and preserve parameters.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish metrics from object properties and relate both to the selected inventory scope.
 - Select a view, report, or dashboard according to the operational question.
 - Validate timestamps, units, aggregation, filters, and object relationships before drawing conclusions.
 - Use correlated observations to guide investigation without overstating causation.
+:::
 
 ## Summary
 

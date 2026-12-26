@@ -1,16 +1,43 @@
 ---
 id: vcfadm-l-4.3c
 exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
 lang: ja
-title: "Policy を適用し、Alert と Log Event に対応する"
-summary: "Policy の Scope と Alert の証拠を使い、運用作業の優先順位を決めて有用な Event 記録を保ちます。"
+objective_ids:
+- vmware-vcf-admin-4.3
+title: Policy を適用し、Alert と Log Event に対応する
+summary: Policy の Scope と Alert の証拠を使い、運用作業の優先順位を決めて有用な Event 記録を保ちます。
+scenario: An overnight alert reports a host connectivity change, while a policy violation appears on a newly onboarded workload domain. The on-call
+  operator must separate urgent impact from configuration drift.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modern-infrastructure-operations-vcf-9-0/
+  title: 'Operations in VMware Cloud Foundation 9.0: The Modern Way to Build and Manage Your Private Cloud'
+  checked: 2026-12-18
+  expect:
+  - a vcf fleet is a new vcf 9.0 term
+  - multiple instances of vcf can be deployed
+- url: https://blogs.vmware.com/cloud-foundation/2025/09/18/10-vmware-cloud-foundation-9-enhancements-simplifying-your-day-2-operations/
+  title: '10 VMware Cloud Foundation 9.0 Enhancements: Simplifying Your Day 2 Operations'
+  checked: 2026-12-18
+  expect:
+  - new workload domains are deployed through vcf operations
+  - host commissioning and decommissioning
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 午前2時10分、オンコール管理者に、本番 Cluster の Host が Management Endpoint への接続を失ったという Alert が届きました。2時14分には、新しくオンボーディングした Workload Domain が想定する Configuration Policy と一致しなくなったという別の通知が届きます。Service Desk は、Workload を切り替えるか、構成を修正するか、証拠を待つかを尋ねています。
 
 運用者はすべての通知を同種の障害として扱うべきではありません。Policy は望ましい状態または評価規則を定めます。Alert は条件が設定 Threshold を超えた、または運用上の所見が発生したことを知らせます。Log Event は Component または Service で発生した出来事を記録します。これらを関連付けることで順序や範囲を確認できますが、通知だけでは影響の確定にも変更許可にもなりません。
+:::
 
 ## 知っておくべきこと
 
@@ -64,21 +91,25 @@ Host 接続 Alert と Policy 所見が数分以内に届きました。運用者
 
 この手順は、通知1件だけを根拠に本番環境を変更することと、Policy Warning を日常的なものと見て実障害を無視することの両方を防ぎます。Policy を文脈として使い、Alert を担当作業にし、Log を Timeline にまとめます。
 
-## よくある落とし穴
+:::predict ホスト接続のAlertが02:10に始まりました。新たに追加したDomainで02:14にPolicy所見が発生しましたが、インベントリの更新時刻は01:50です。修復前に運用者が確認すべきことは何ですか？
+Alertの対象と現在の接続状態を確認し、Policyの対象範囲と更新記録を検証して所見が最新か判断します。時刻が近いことだけでは関連性を証明できません。古いインベントリや別オブジェクト範囲の可能性も調べ、タイムスタンプを保存して本番Runbookに従ってから変更します。
+:::
 
+:::warning よくある落とし穴
 - 承認済み Baseline の異なる環境へ同じ Policy をそのまま適用する。Scope を調整し例外を記録します。
 - Alert を根本原因の説明として扱う。Object 関係、Metric、Event、Log を関連付けます。
 - Alert を Acknowledge すれば解決したとみなす。解決または記録済み終了まで所有者が追跡します。
 - 繰り返す通知の原因を調べず抑制する。実障害か設定問題か判断します。
 - 同期されていない Timestamp から Timeline を作る。時刻設定を確認し、Source の時刻をそろえます。
 - Discovery と Object Scope を確認せず Policy 所見を修正する。最新の所見で対象が正しいか確かめます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Policy 評価、Alert、Event、Log Record の違いを説明します。
 - Severity、Service 影響、冗長性、担当範囲から Alert の優先度を決めます。
 - Timestamp と Object 関係を関連付け、Event の順序を組み立てます。
 - 調査、修復、Escalation、例外記録のいずれを選ぶか判断します。
+:::
 
 ## まとめ
 

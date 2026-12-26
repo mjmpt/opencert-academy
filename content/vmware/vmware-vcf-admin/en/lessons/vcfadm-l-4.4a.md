@@ -23,11 +23,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An infrastructure team is replacing email-based virtual machine requests with governed self-service for two business units. Each unit needs a separate catalog, different network access, and a clear monthly resource boundary. The platform team owns the physical estate, but it does not want to approve every ordinary deployment. The change ticket asks the administrator to choose an automation model and identify who will configure each layer.
 
 A successful design must let consumers act quickly while keeping provider controls intact. The team must understand the provider portal, organizations, regions, projects, and the consumer catalog as related boundaries. It must also decide what automation means in this environment. A portal can expose a manual process more conveniently, but a useful private cloud connects requests to resource allocation, policy, lifecycle actions, and operational visibility.
+:::
 
 ## What you need to know
 
@@ -80,21 +80,27 @@ The provider team receives a request to onboard Finance and Engineering. Finance
 
 This process turns an informal handoff into a checkable service contract. The provider owns platform capacity and shared foundations. The organization administrator owns tenant configuration within that allocation. The consumer receives a request path that already reflects the organization's operational rules.
 
-## Common pitfalls
+Trace the request from the signed-in user through project membership to the published catalog item. Record the last point at which the two projects behave alike. A difference in visibility before submission calls for a different investigation from a provisioning failure after approval.
 
+:::predict A project user cannot see an approved VM item that another project can see. The provider confirms the region is ready. Should provider-wide permissions be expanded?
+No. Check the organization publication, project assignment, and user scope for the affected project before changing provider access.
+:::
+
+:::warning Common pitfalls
 - Treating a region as a project. A region provides provider capacity and service scope. A project organizes consumption inside an organization.
 - Giving an organization administrator provider-level access to simplify setup. Assign the narrowest role that can complete the delegated task.
 - Publishing images before validating their network and lifecycle assumptions. Test a representative deployment first.
 - Assuming a quota is an approval policy. A quota limits consumption. An approval policy governs whether a request may proceed.
 - Creating a catalog with infrastructure terminology only. Describe the consumer outcome, expected ownership, and lifecycle.
 - Handing off an organization without an escalation path. Record which team owns shared infrastructure failures and which team supports tenant configuration.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish provider, organization, project, policy, and catalog responsibilities.
 - Select a delegation model that matches the organization's support and governance boundaries.
 - Explain how regions and quotas relate to tenant consumption.
 - Trace a consumer request from catalog selection through policy and resource placement.
+:::
 
 ## Summary
 

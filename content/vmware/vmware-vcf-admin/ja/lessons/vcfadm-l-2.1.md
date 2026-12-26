@@ -1,16 +1,46 @@
 ---
 id: vcfadm-l-2.1
 exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
 lang: ja
-title: "ワークロードに合うプライベートクラウドモデルを選ぶ"
-summary: "プライベートクラウドの目標と VMware Cloud Foundation の運用上の選択を比較します。"
+objective_ids:
+- vmware-vcf-admin-2.1
+title: ワークロードに合うプライベートクラウドモデルを選ぶ
+summary: プライベートクラウドの目標と VMware Cloud Foundation の運用上の選択を比較します。
+scenario: A regional healthcare provider wants teams to provision test systems without waiting for a hardware ticket. The security team still
+  requires central identity, network controls, and an audit trail. The infrastructure lead must decide whether a private cloud model fits and
+  what it changes for the operations team.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modern-infrastructure-operations-vcf-9-0/
+  title: 'Operations in VMware Cloud Foundation 9.0: The Modern Way to Build and Manage Your Private Cloud'
+  checked: 2026-12-18
+  expect:
+  - modern way to build and manage your private cloud
+  - private cloud
+  - centralized
+- url: https://blogs.vmware.com/cloud-foundation/2025/06/17/whats-new-in-vmware-cloud-foundation-9-0/
+  title: What's New in VMware Cloud Foundation 9.0
+  checked: 2026-12-18
+  expect:
+  - what's new in vmware cloud foundation 9.0
+  - private cloud
+  - automation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 地域の医療機関では、新しい患者予約サービスのテスト環境が必要です。アプリケーションチームは、仮想マシン、ネットワーク、ストレージを申請するたびにチケットを起票しています。待ち時間は数日です。インフラリーダーはセルフサービス型カタログを提案しましたが、セキュリティチームは従来どおりの一元的な ID 管理、ネットワーク制御、監査記録を求めています。
 
 チームはまず、提供するサービスとそのガードレールを定義します。プライベートクラウドは、共有インフラを管理されたオンデマンドサービスとして提供する運用モデルです。すべてのリクエストを自動承認するという意味ではありません。VMware Cloud Foundation (VCF) は、この運用モデルを支援する統合プラットフォームです。ただし、設計はワークロード、サービス要件、運用スキルによって変わります。
+:::
 
 ## 知っておくべきこと
 
@@ -66,21 +96,25 @@ VCF はインフラとクラウド管理機能をまとめます。コンポー�
 
 サービスを公開する前に、サポート担当と廃止方法を明確にします。所有者のいないカタログ項目は、別の場所に新たなキューを作るだけです。
 
-## よくある誤り
+:::predict 医療機関では、セルフサービスによるテスト環境のプロビジョニング、一元的な ID 管理、ネットワーク制御、監査記録が必要です。どの運用モデルが要件に合い、何を一元管理すべきですか？
+一元的なプラットフォームガバナンスを保ちながらセルフサービスでプロビジョニングできる、プライベートクラウド運用モデルが適します。ID、ネットワーク境界、サービス標準、監査責任を明確に一元管理します。セルフサービスは、インフラを管理しないという意味ではありません。
+:::
 
+:::warning よくある誤り
 - 仮想化環境だけでプライベートクラウドが実現すると考える。利用者向けサービスと、その背後のポリシーを定義します。
 - セルフサービスを無制限のアクセスと誤解する。承認済みの選択肢を絞り、ID とクォータを適用します。
 - 使用量を測らずにコスト削減を約束する。使用率、アイドル状態のシステム、申請処理の作業時間を追跡します。
 - テストと本番に同一サービスを適用する。承認、復旧、データ規則が異なる場合はサービスを分けます。
 - ライフサイクルの責任者を決めない。各種類のリソースについて、パッチ、バックアップ、拡張、削除の担当者を決めます。
 - 展開速度だけを成功指標にする。ポリシー例外、信頼性、キャパシティ、監査証跡も確認します。
+:::
 
-## 試験で問われる点
-
+:::exam-lens 試験で問われる点
 - プライベートクラウドのサービスモデルと仮想化だけの環境を区別する。
 - 一元的なポリシー制御を維持したセルフサービスが、ワークロード要件に合う状況を特定する。
 - VCF の機能をサービス提供に関連付ける一方、ソフトウェアだけで運用モデルが決まると思い込まない。
 - ガバナンスを維持しながら運用を改善したか確認できる指標を選ぶ。
+:::
 
 ## まとめ
 

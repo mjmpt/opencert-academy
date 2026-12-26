@@ -23,9 +23,9 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform provider has handed a new Organization to an internal application group. The organization administrator must create a project for a regulated payment service and another for development. Both teams need self-service, but only the payment project may attach to a production network. The provider has already prepared the region and its network services. The organization administrator must configure delegated access without changing provider infrastructure or relying on project names as a security boundary.
+:::
 
 ## What you need to know
 
@@ -73,21 +73,27 @@ A newly onboarded organization has a payment application and a development team.
 
 For example, after a development VM starts, the team checks its network adapter and assigned address, resolves the expected internal service name, and attempts only the documented sandbox dependencies. A separate payment test confirms its route to the payment service dependency. If the development VM can resolve or connect to a restricted production endpoint, the team treats that as an entitlement or firewall defect and pauses onboarding. It does not merely rename the network or hide the catalog description.
 
-## Common pitfalls
+Write both expected and excluded networks in the project acceptance record. Test with the project member’s role. An organization administrator may see additional options, so a screenshot from that account can misrepresent the experience of the requester.
 
+:::predict A new project can see the sandbox network but not production. Its ticket requests sandbox access only. Should the administrator expose production to make the options consistent?
+No. The existing project view matches the stated need. Preserve the boundary and verify the sandbox deployment path.
+:::
+
+:::warning Common pitfalls
 - Treating an organization administrator as a provider administrator. Keep delegated tasks within the organization's scope.
 - Using project names as isolation. Verify membership, policies, and network entitlements.
 - Assuming a visible network is correctly routed. Test address assignment, DNS, and reachability from a deployed workload.
 - Giving every user access to every project. Assign membership according to application responsibility.
 - Solving a missing provider service by granting broad privileges. Raise a provider request and preserve role boundaries.
 - Testing only a successful deployment. Also test that prohibited users cannot select or reach restricted networks.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe the organization administrator's delegated responsibilities.
 - Distinguish organization membership, project membership, network entitlement, routing, and firewall policy.
 - Select network choices based on project requirements and provider availability.
 - Validate both allowed and denied consumer actions before onboarding.
+:::
 
 ## Summary
 

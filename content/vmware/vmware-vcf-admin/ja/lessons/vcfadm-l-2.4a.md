@@ -1,16 +1,46 @@
 ---
 id: vcfadm-l-2.4a
 exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
 lang: ja
-title: "VCF ネットワークコンポーネントを区別する"
-summary: "VPC、サブネット、ゲートウェイ、NSX、vDS、物理接続の役割を対応付けます。"
+objective_ids:
+- vmware-vcf-admin-2.4
+title: VCF ネットワークコンポーネントを区別する
+summary: VPC、サブネット、ゲートウェイ、NSX、vDS、物理接続の役割を対応付けます。
+scenario: An application team asks for an isolated network with access to a shared database and an external API. The ticket mentions a VPC but
+  does not identify which gateway provides external connectivity or where physical VLANs are needed. The administrator must map the network components
+  before choosing a connectivity design.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/07/02/vmware-virtual-private-cloud/
+  title: 'VMware Virtual Private Cloud in VMware Cloud Foundation 9.0: A New Era of Private Cloud Networking'
+  checked: 2026-12-18
+  expect:
+  - a vpc delivers a simplified, self-service networking model
+  - a dedicated logical router for the vpc
+  - a shared gateway that facilitates interoperability between multiple vpcs
+- url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modernize-networking-in-vcf-9-0/
+  title: VMware Cloud Foundation 9.0 Networking Re-imagines the Cloud Operating Model for Private Clouds
+  checked: 2026-12-18
+  expect:
+  - virtual private cloud (vpc)-ready out of the box
+  - isolated, policy-driven virtual networks
+  - transit gateways simplify the integration with the physical fabric
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 アプリケーションチームは、共有データベースと外部 API にアクセスできる分離ネットワークを求めています。チケットには VPC とありますが、どのゲートウェイが外部接続を提供するか、どこで物理 VLAN が必要か記載されていません。管理者は接続モデルを選ぶ前に VCF ネットワークコンポーネントを対応付ける必要があります。
 
 VCF 9 のネットワークでは論理ネットワークと物理ネットワークファブリックが連携します。各コンポーネントには役割があります。VPC Gateway と Transit Gateway を混同すると、誤ったルーティング境界が作られたり、プライベートにすべきネットワークが公開されたりする可能性があります。
+:::
 
 ## 知っておくべきこと
 
@@ -66,21 +96,25 @@ API 接続について、管理者は vCenter や NSX Manager を操作する前
 
 管理者は経路と責任者を変更チケットに記録します。これにより、アプリケーションチームは具体的なネットワーク境界を把握でき、接続障害時もどのゲートウェイが経路を担うか推測せずに調査できます。
 
-## よくある誤り
+:::predict アプリケーションには分離サブネット、別 VPC のデータベース、外部 API が必要です。ルートを構成する前に、管理者はどの境界と接続根拠を対応付けるべきですか？
+アプリケーション VPC とサブネット、VPC Gateway、データベース VPC へのプロジェクト Transit Gateway 経路、Tier-0 と NSX Edge または分散 VLAN 設計を通る承認済み外部経路を対応付けます。ルート追加前に、各担当者とポリシーおよび物理接続を確認します。
+:::
 
+:::warning よくある誤り
 - VPC Gateway と Transit Gateway を同義語として扱う。前者は VPC 内、後者は VPC 間と外部経路を接続します。
 - 論理サブネットを作るたびに物理 VLAN が必要と思い込む。選択したファブリックと物理アップリンク設計を確認します。
 - サービス要件を見ずに分散型外部接続を選ぶ。中央 Edge ルーティングが必要なサービスを確認します。
 - 物理ネットワークチームとの調整を忘れる。VLAN、アップリンク、IP、ルーティングを確認します。
 - 外部 API 一つのために広範なルートを追加する。通信経路とポリシー境界を限定します。
 - 送信先経路が Transit Gateway や外部 Edge にあるのに、VM サブネットだけを調査する。
+:::
 
-## 試験で問われる点
-
+:::exam-lens 試験で問われる点
 - VPC、サブネット、VPC Gateway、Transit Gateway、Tier-0、NSX Edge、vDS、物理 VLAN の役割を特定する。
 - 別サブネット、別 VPC、外部ネットワークへの通信を追跡する。
 - 必要なサービスと物理接続に応じて中央集約型または分散型を選ぶ。
 - 経路の各部分を担当するチームやコンポーネントを特定する。
+:::
 
 ## まとめ
 

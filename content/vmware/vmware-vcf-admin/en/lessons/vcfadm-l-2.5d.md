@@ -23,11 +23,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 After a routine change, a VKS application cannot mount its persistent volume and the Kubernetes API responds slowly. The vSphere administrator sees the Supervisor as Running. The operations team must identify the failing layer and restore service without making unrelated platform changes.
 
 Supervisor, VKS, and application health are related but separate signals. A Running Supervisor shows that its platform control plane is active. It does not prove that every VKS cluster, namespace resource, storage claim, network path, or application is healthy. Troubleshoot from the observed symptom through the relevant layer and compare vSphere-side evidence with Kubernetes-side status.
+:::
 
 ## What you need to know
 
@@ -87,8 +87,58 @@ The application team reports that a database pod is pending because its claim wi
 
 If the claim is bound but the pod still cannot mount it, do not repeat the provisioning checks as if the claim were pending. Check node attachment and CSI events. If the mount succeeds but database requests fail, move to pod readiness, service endpoints, and application logs. Advance through the resource path one layer at a time.
 
-## Common pitfalls
+:::predict After a routine change, API latency and a failed volume mount appear together. The Supervisor is Running. Should the team restart Supervisor services first?
+No. Preserve the observed state and compare Kubernetes API and workload events with VKS cluster, namespace, and storage evidence. The failed mount points toward the storage path or claim, while API slowness may have another cause. Correlate timestamps and layer-specific health before making a broad control-plane change.
+:::
 
+```oca-lab
+{
+  "id": "vcfadm-25d-layer-health-branch",
+  "title": "Triage API latency and a failed mount",
+  "prompt": "Correlate the simultaneous symptoms without changing unrelated platform services.",
+  "start": "symptom-scope",
+  "nodes": {
+    "symptom-scope": {
+      "prompt": "After a routine change, a VKS application reports a failed persistent volume mount and slow Kubernetes API responses. Supervisor says Running. What is the first diagnostic action?",
+      "choices": [
+        {
+          "label": "Capture timestamps and inspect Kubernetes events, the affected claim, and VKS health, then correlate them with Supervisor and vSphere storage evidence.",
+          "verdict": "best",
+          "outcome": "The symptoms are separated by layer and time",
+          "explain": "A Running Supervisor is only one health signal. Claim and event evidence can isolate the mount path, while timestamp correlation helps determine whether API latency shares the same cause.",
+          "next": "storage-followup"
+        },
+        {
+          "label": "Restart Supervisor services immediately because both symptoms appeared together.",
+          "verdict": "avoid",
+          "outcome": "A broad restart can obscure the evidence",
+          "explain": "The two symptoms may have separate causes, and the current status does not show a Supervisor failure. Preserve evidence and test the relevant layers before changing shared control-plane services."
+        }
+      ]
+    },
+    "storage-followup": {
+      "prompt": "Kubernetes events show the claim is waiting for a volume, while other namespaces report normal API response times. What should the administrator examine next?",
+      "choices": [
+        {
+          "label": "Change storage policy for every namespace and close the API issue because Supervisor is Running.",
+          "verdict": "avoid",
+          "outcome": "The scope is wider than the evidence supports",
+          "explain": "A single affected claim does not justify changing all namespaces. Supervisor status also does not explain the API latency, which needs its own evidence and resolution."
+        },
+        {
+          "label": "Trace the affected namespace’s storage policy and claim mapping to backing vSphere capacity and path health, keeping the API symptom separately tracked.",
+          "verdict": "best",
+          "outcome": "The volume evidence points to a scoped storage path",
+          "explain": "The pending claim is direct evidence for the mount problem. Normal API response elsewhere weakens a platform-wide API failure explanation, so inspect the namespace storage path and retain a separate latency investigation."
+        }
+      ]
+    }
+  },
+  "type": "branch"
+}
+```
+
+:::warning Common pitfalls
 - Treating Supervisor Running as proof that all VKS clusters and applications are healthy.
 - Restarting the entire Supervisor or cluster before checking the affected node, claim, and events.
 - Deleting a PVC or volume without checking data-retention and recovery implications.
@@ -96,13 +146,14 @@ If the claim is bound but the pod still cannot mount it, do not repeat the provi
 - Troubleshooting application ingress only from node status or Kubernetes API reachability.
 - Changing network, storage, and role settings together, making the causal issue unclear.
 - Continuing an upgrade while nodes or storage claims show unresolved errors.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Use Supervisor, vSphere, and Kubernetes views to isolate the failing layer.
 - Trace PVC provisioning through StorageClass, CSI/CNS, policy, and datastore.
 - Distinguish control plane health, node readiness, and application service health.
 - Verify quota and capacity before changing cluster or namespace configuration.
+:::
 
 ## Summary
 

@@ -23,11 +23,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An audit finds certificates approaching expiration on several VCF components and a service account password nearing its rotation date. The administrator must coordinate updates without breaking component communication or losing management access.
 
 VCF 9 consolidates certificate and password management in VCF Operations. Central visibility helps administrators identify status and plan maintenance, but it does not remove dependencies between components. An update can affect authentication, API calls, integrations, and trust relationships. Inventory the affected services and verify the replacement material before changing a production component.
+:::
 
 ## What you need to know
 
@@ -79,8 +79,11 @@ VCF Operations reports a management component certificate expiring in 21 days an
 
 If the certificate update succeeds on the component but a peer rejects it, inspect the peer's trusted CA chain and name validation. If the backup job fails after password rotation, determine whether the consumer still has the old credential before rotating again. Repair the specific dependency and rerun the test.
 
-## Common pitfalls
+:::predict A certificate status view flags an endpoint nearing expiry, while a service password rotation is also scheduled for tonight. What evidence should determine whether these changes share one window?
+Map certificate trust and password dependencies separately, then confirm service ownership, replacement readiness, and recovery access for each change. A common maintenance window is convenient but does not prove dependency or compatibility. Status views identify work; they do not establish a safe combined sequence.
+:::
 
+:::warning Common pitfalls
 - Treating centralized management as proof that all consuming components trust the replacement certificate.
 - Importing a valid certificate whose FQDN or SAN does not match the service endpoint.
 - Rotating a password without locating scripts, integrations, backup jobs, or monitors that use it.
@@ -88,13 +91,14 @@ If the certificate update succeeds on the component but a peer rejects it, inspe
 - Changing certificate, password, and identity settings at the same time without isolated validation.
 - Repeating failed credential attempts without checking account lockout or the consumer configuration.
 - Waiting until expiration to request CA, owner, or maintenance support.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain centralized certificate and password management through VCF Operations.
 - Identify CA, trust, names, consumer, and supported workflow checks before certificate rotation.
 - Plan password changes around dependent services and approved secret storage.
 - Verify component health and dependent integrations after a change.
+:::
 
 ## Summary
 

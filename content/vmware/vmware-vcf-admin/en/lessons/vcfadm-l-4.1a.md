@@ -23,11 +23,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional service provider has two vSphere clusters managed by an existing vCenter Server. One cluster runs business applications. The second runs development systems and has capacity for a new platform service. The infrastructure team plans to import the second cluster into a VMware Cloud Foundation (VCF) fleet. The change ticket names the ESX hosts but does not name the target vCenter or VCF domain.
 
 Before opening a deployment workflow, the administrator must map the existing inventory to the VCF model. The team needs to decide whether it will create a new VCF instance, converge an existing vCenter environment, or import that environment into an existing VCF deployment. These paths make different changes to the platform. Inventory ownership and the target domain must be clear before the change window.
+:::
 
 ## What you need to know
 
@@ -88,21 +88,25 @@ After import, the administrator compares the resulting inventory with the planne
 
 This sequence keeps the decision separate from the implementation. The administrator first confirms what kind of change is required, then performs the vendor-supported workflow, and finally validates the ownership boundary.
 
-## Common pitfalls
+:::predict The ticket names ESX hosts but not the owning vCenter or target VCF domain. Is that enough to start an import workflow?
+No. Identify the existing vCenter, the cluster in scope, the target VCF instance, and the intended workload domain first. Import, converge, and new-instance deployment establish different ownership and management outcomes. Host names alone do not define the destination boundary or change impact.
+:::
 
+:::warning Common pitfalls
 - Naming only ESX hosts in the change ticket. Record the source vCenter and intended VCF destination.
 - Treating import and convergence as equivalent. Choose based on whether the existing vCenter becomes the management domain or joins as workload capacity.
 - Assuming the cluster's current configuration is supported. Check the current deployment guidance before the change window.
 - Ignoring application and operations owners. Confirm workload health and monitoring after the inventory change.
 - Assuming a successful workflow means the placement is correct. Verify the cluster is in the intended instance and domain.
 - Treating management and workload domains as arbitrary folders. They have different roles in the VCF instance.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the relationship among ESX hosts, vSphere clusters, vCenter Server, workload domains, and VCF instances.
 - Select a deployment path based on the environment's starting state and intended outcome.
 - Distinguish reuse as a management domain from import as workload capacity.
 - Verify ownership and target placement before starting a deployment workflow.
+:::
 
 ## Summary
 

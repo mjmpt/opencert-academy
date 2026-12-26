@@ -1,16 +1,45 @@
 ---
 id: vcfadm-l-4.1e
 exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
 lang: ja
+objective_ids:
+- vmware-vcf-admin-4.1
+- vmware-vcf-admin-4.2
 title: 既存vCenterデプロイメントを検証、インポートする
 summary: インベントリ範囲、互換性を確認し、Workload Domainとして登録された結果を検証します。
+scenario: A company has an existing vCenter with three clusters and wants to manage one VCF workload domain through its new VCF instance. The
+  owner expects to select a single cluster, but the import workflow scope and network readiness have not been reviewed.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/07/03/vcf-9-0-deployment-pathways/
+  title: Deployment Pathways for VMware Cloud Foundation 9
+  checked: 2026-12-18
+  expect:
+  - all clusters within the vcenter server are imported
+  - nsx is deployed as part of the conversion process if it is not already present
+  - import a vcenter deployment into vcf
+- url: https://blogs.vmware.com/cloud-foundation/2026/02/05/how-to-converge-a-vmware-vsphere-environment-to-vmware-cloud-foundation-9-0/
+  title: How to Converge a VMware vSphere Environment to VMware Cloud Foundation 9.0
+  checked: 2026-12-18
+  expect:
+  - the vcenter will be added as a workload domain
+  - configuration changes to support the import
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 会社には3つのクラスタを管理する既存vCenterがあります。新しいVCFインスタンスで1つのVCF Workload Domainとして管理したいと考えています。所有者は1クラスタだけを選択できると想定していますが、Importの対象範囲とネットワーク準備状況はレビューされていません。
 
 既存vCenterデプロイメントをVCFへImportすると、稼働中ワークロードを維持したまま環境をVCF管理下へ移行できます。インベントリ範囲が重要です。VCF 9 Deployment Pathwaysの記事は、vCenter内のすべてのクラスタがインポートされWorkload Domainの一部として構成されると記載します。Import前にそのvCenterが管理するすべてのクラスタとオブジェクトを確認し、結果のドメイン境界が組織の意図に合うか確認します。
+:::
 
 ## 知っておくこと
 
@@ -65,8 +94,57 @@ Import経路は既存インフラをVCF管理下へ取り込むことを目的�
 
 インベントリ範囲が広すぎる場合はImport前に停止し、対応する方法でvCenterまたはドメイン境界を再設計します。Importウィザードがクラスタを暗黙に除外すると思って続けないでください。検証でネットワークまたはホストの問題が報告されたら、ソース環境で修正してから再実行します。並行する手動構成は作成しません。
 
-## よくある誤り
+:::predict 事前チェックで1つのクラスタに互換性警告が出ていますが、チケットには対象クラスタが1つだけ記載されています。インポートを進められるかどうかは、どの証拠で判断しますか？
+ソースvCenter上の全クラスタを含む実際のインポート範囲を確認し、警告対象が範囲内か、対応互換性要件を満たすかを検証します。チケットの記載だけでは範囲を限定できません。照合済みインベントリ、互換性レポート、所有者の承認を根拠に判断します。
+:::
 
+```oca-lab
+{
+  "id": "vcfadm-41e-import-scope-branch",
+  "title": "Importの境界を明確にする",
+  "type": "branch",
+  "start": "boundary",
+  "nodes": {
+    "boundary": {
+      "prompt": "事前チェックでは、vCenter vc-prod-02 に3つのクラスタが表示されています。承認済み変更にはC1だけが記載され、インベントリにはC2とC3もあります。最初に何をしますか？",
+      "choices": [
+        {
+          "label": "変更依頼にC1とあるので、そのまま進める。",
+          "verdict": "avoid",
+          "outcome": "未確認のインベントリに影響する可能性があります。",
+          "explain": "チケットの記述が限定的でも、事前チェックで報告された広いインベントリ範囲は変わりません。"
+        },
+        {
+          "label": "完全なインベントリ範囲と承認済みImportの境界を、責任者の記録と照合してから進める。",
+          "verdict": "best",
+          "outcome": "Importを判断する前に対象範囲が明確になります。",
+          "explain": "事前チェックは3クラスタすべてを対象にしています。チケットだけでは、C2とC3が除外対象なのか、意図せず含まれているのか判断できません。",
+          "next": "compatibility"
+        }
+      ]
+    },
+    "compatibility": {
+      "prompt": "範囲を確認した後、C1に互換性の警告があります。他のクラスタは対象外と確認済みです。判断を確定するには、どの証拠が必要ですか？",
+      "choices": [
+        {
+          "label": "C2とC3が対象外なので、警告は問題ないと判断する。",
+          "verdict": "avoid",
+          "outcome": "C1に関する未解決の指摘が残ります。",
+          "explain": "無関係なクラスタを除外すれば範囲は狭まりますが、C1の警告は解消されません。"
+        },
+        {
+          "label": "警告の正確な内容を記録し、責任者とともに対応する互換性判定と必要な修正を確認する。",
+          "verdict": "best",
+          "outcome": "影響を受けるクラスタと記録されたチェックに基づいて判断できます。",
+          "explain": "警告は対象オブジェクトごとに評価する必要があります。範囲が明確でも、警告が解消するわけではありません。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある誤り
 - ImportとConvergeが同じ種類の到達先を作ると思う。
 - 複数クラスタのvCenterで標準Importが1クラスタだけを選択すると期待する。
 - 1クラスタでワークロードが稼働済みという理由で互換性チェックを省く。
@@ -74,13 +152,14 @@ Import経路は既存インフラをVCF管理下へ取り込むことを目的�
 - VCF Import処理中にNSXが展開または準備される可能性を無視する。
 - 各クラスタ所有者が共有ドメインのライフサイクルと変更時間帯を承認する前に開始する。
 - Importをインフラ準備のないインベントリ登録だけと考える。
+:::
 
-## 試験で確認する点
-
+:::exam-lens 試験で確認する点
 - vCenterをWorkload DomainにImportする経路とManagement DomainへConvergeする経路を区別する。
 - VCF 9 Importは選択vCenterが管理する全クラスタを対象にすることを理解する。
 - Import前の互換性、ストレージ、ネットワーク、DNS/NTP、NSX確認を選択する。
 - 登録後に全クラスタとコンポーネントをVCFインスタンスで検証する。
+:::
 
 ## まとめ
 

@@ -1,16 +1,43 @@
 ---
 id: vcfadm-l-4.3d
 exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
 lang: ja
-title: "Health、Diagnostics、Application Monitoring を使う"
-summary: "Health 所見から Scope を定めた診断へ進み、Application 影響を評価します。"
+objective_ids:
+- vmware-vcf-admin-4.3
+title: Health、Diagnostics、Application Monitoring を使う
+summary: Health 所見から Scope を定めた診断へ進み、Application 影響を評価します。
+scenario: A payroll service has intermittent failures during a change window. VCF Operations reports a health finding, and the application team
+  needs evidence that separates platform symptoms from application impact.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modern-infrastructure-operations-vcf-9-0/
+  title: 'Operations in VMware Cloud Foundation 9.0: The Modern Way to Build and Manage Your Private Cloud'
+  checked: 2026-12-18
+  expect:
+  - a vcf fleet is a new vcf 9.0 term
+  - multiple instances of vcf can be deployed
+- url: https://blogs.vmware.com/cloud-foundation/2025/07/28/planning-a-successful-vmware-cloud-foundation-9-0-deployment/
+  title: Planning a Successful VMware Cloud Foundation 9.0 Deployment
+  checked: 2026-12-18
+  expect:
+  - each workload domain is built with its own vcenter server
+  - a single instance of vcf operations and a single instance of vcf automation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 変更時間帯に Payroll Service で断続的な障害が起きています。VCF Operations は Health 所見を報告し、Application Monitoring では応答時間の増加が見えます。Application チームは、Platform 症状と Application 影響を切り分ける証拠を必要としています。Payroll の処理時間は限られているため、不必要な Platform 操作で停止が長引くおそれがあります。
 
 Health、Diagnostics、Application Monitoring は異なる証拠を提供します。Health Assessment は注意が必要な状態を示します。Diagnostics は状態を Component、Object、依存関係へ絞り込みます。Application Monitoring は Infrastructure の動きを Service または Application のビューに関連付けます。いずれも Incident の責任者の代わりにはならず、単独で根本原因を証明しません。Service への影響から対象 Infrastructure へ調査し、Scope と時間をそろえます。
+:::
 
 ## 知っておくべきこと
 
@@ -67,21 +94,27 @@ Infrastructure が回復しても Application Health は低下したままの場
 
 この方法は Platform 症状を Incident 全体と誤認することを防ぎます。また、Health Indicator の色が変わっただけで成功と宣言することも避けます。運用上の成功とは、Infrastructure と Application の証拠が支える Service 状態の検証です。
 
-## よくある落とし穴
+変化のないグラフを根拠にする前に、収集間隔と欠測を確認します。同じホスト上の別のアプリケーションと、別ホスト上の給与処理を比較します。共通基盤の問題と、ホストが変わっても給与処理に伴う依存先の問題を区別できます。
 
+:::predict どの根拠を次の調査に使いますか。09:12 に給与処理のエラーが始まり、09:18 に Host の Health Finding が現れました。Peer Workload には同じ Latency がありません。直ちに Host を修復すべきですか？
+いいえ。時系列を保全し、Host の Signal と並行して給与処理固有の依存関係を調べます。後から現れた単独の Finding だけでは、それ以前の Application Error を説明できません。
+:::
+
+:::warning よくある落とし穴
 - Health Summary を根本原因診断とみなす。詳細を開き依存関係を追います。
 - 推奨があるだけで Component を Restart する。Impact、前提条件、Rollback を先に確認します。
 - 異なる時間範囲の Health と Application Signal を比較する。Interval と収集状態をそろえます。
 - Application View が VCF Inventory に完全対応していると思い込む。Object 関係と統合範囲を確かめます。
 - Platform Health が戻ったら Incident を閉じる。Service Check が失敗する間は業務結果を検証します。
 - 承認なしで重要時間帯に停止を伴う診断を実行する。可能なら読み取り専用証拠から始めます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Health Status を調査の入口とし、Scope とデータの新しさを確認します。
 - Diagnostics と Object 関係から Infrastructure 仮説を検証します。
 - Application 影響と Platform 証拠を関連付け、裏付けのない因果関係を主張しません。
 - 安全な次の対応を選び、修復後に Service 復旧を検証します。
+:::
 
 ## まとめ
 

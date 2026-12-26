@@ -23,11 +23,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An infrastructure change adds a reporting workload to a VMware Cloud Foundation (VCF) workload domain. The application owner wants resilient storage for the virtual machines. The ticket does not say whether the cluster should use vSAN or an external datastore such as NFS or VMFS on Fibre Channel. The storage team also has a maintenance window and an existing array contract to consider.
 
 The administrator should gather workload and platform requirements before selecting a datastore. Storage choice affects capacity planning, host connectivity, failure handling, operations ownership, and how the VM storage policy is expressed. The selection should follow the supported VCF design for that workload domain.
+:::
 
 ## What you need to know
 
@@ -82,21 +82,25 @@ The reporting service has 12 VMs, each with a 200 GB data disk. The team expects
 
 This process separates application requirements from the storage implementation. If the requirement changes from host failure tolerance to site-level recovery, the team should revisit the design rather than assuming the same datastore policy covers both.
 
-## Common pitfalls
+:::predict The reporting workload needs resilient storage, but its request does not state datastore preference, host access, or failure objective. Is “resilient” enough to select vSAN?
+No. Gather the failure objective, capacity and performance needs, host connectivity, and supported architecture constraints first. Compare vSAN, NFS, and VMFS on Fibre Channel against that evidence before selecting a datastore.
+:::
 
+:::warning Common pitfalls
 - Choosing storage before clarifying the failure scope. Determine whether the service needs device, host, or site resilience.
 - Assuming vSAN and an external array have the same management responsibilities. Identify who handles capacity, connectivity, and alerts.
 - Selecting ESA without confirming device and host compatibility. Check current vendor support and design requirements.
 - Treating datastore visibility on one host as cluster-wide access. Verify all participating hosts and paths.
 - Ignoring a deprecation notice for a workload that depends on vVols. Plan its lifecycle before a platform change.
 - Applying a policy without checking compliance. Confirm that the VM receives the intended storage service level.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match workload capacity, performance, and availability needs to a supported datastore design.
 - Distinguish vSAN from external NFS, VMFS, and iSCSI storage responsibilities.
 - Verify host, cluster, and datastore compatibility before deployment.
 - Identify when an existing storage dependency requires a migration or lifecycle review.
+:::
 
 ## Summary
 

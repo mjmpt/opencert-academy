@@ -1,14 +1,42 @@
 ---
 id: vcfadm-l-4.3g
 exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
 lang: ja
-title: "Compliance と Configuration Posture を維持する"
-summary: "構成根拠と制御された修正で VCF Workload の Drift を減らします。"
+objective_ids:
+- vmware-vcf-admin-4.3
+title: Compliance と Configuration Posture を維持する
+summary: 構成根拠と制御された修正で VCF Workload の Drift を減らします。
+scenario: A security review finds inconsistent host settings and unauthorized changes across workload groups.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2026/11/04/announcing-vmware-compliance-and-configuration-management-for-continuous-enforcement-across-workloads/
+  title: Announcing VMware Compliance and Configuration Management for Continuous Enforcement Across Workloads
+  checked: 2026-12-18
+  expect:
+  - automated infrastructure hardening
+  - unauthorized file changes
+  - auto-remediates
+- url: https://blogs.vmware.com/cloud-foundation/2026/02/06/why-vcf-9-0-improves-it-operations-and-management/
+  title: Why VCF 9.0 Improves IT Operations and Management
+  checked: 2026-12-18
+  expect:
+  - security capabilities
+  - SecOps dashboards
+  - infrastructure security
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 Security Review で、同じ社内 Baseline に従う想定の2つの Workload Group に異なる Host Setting があることが分かりました。さらに1つの System では承認済み Change Record にない File 変更が検知されました。Operations Administrator は環境が Drift したか、影響範囲はどこか、サービスを中断したり有用な Forensic Evidence を消したりせずに構成を戻す方法を判断します。
+:::
 
 ## 知っておくべきこと
 
@@ -57,21 +85,74 @@ Security Dashboard が本番 Application を支える Host 上の予期しない
 
 承認済み Change が原因なら、Alert を非公式に抑制せず Review Process で Baseline を更新します。未承認なら Scope と原因を調査してから単一 Host の修正で十分か判断します。こうすることで管理された Hardening と盲目的な Automation を区別できます。
 
-## よくある落とし穴
+構成の例外には対象ホスト、設定項目、許可値、責任者、期限を明記します。検出結果と各項目を照合します。あるホストで承認された差異が、同じクラスターの全ホストに許可されたわけではありません。
 
+:::predict Host が Peer と異なりますが、Change Ticket には来月期限の承認済み Workload Exception が記録されています。未承認 Drift として自動修復すべきですか？
+いいえ。まず Exception の Owner、Scope、期限を確認し、無関係な未承認変更は別に評価します。
+:::
+
+```oca-lab
+{
+  "id": "vcfadm-l-4-3g-posture-review",
+  "type": "branch",
+  "title": "構成状態のレビュー",
+  "prompt": "記録されたケースの根拠を使い、次に行う管理操作を選択してください。",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Peer Host が Baseline と異なり、その承認済み Exception は来月期限を迎えます。管理者は何を行うべきですか？",
+      "choices": [
+        {
+          "label": "Exception の Owner、Scope、期限を確認し、無関係な未承認変更は別に評価する。",
+          "verdict": "best",
+          "next": "second",
+          "outcome": "承認された差異を記録済みの範囲に限定できます。",
+          "explain": "文書化された Exception は未承認の Drift と同じではありません。修復の前に、それぞれの Finding の Scope を確認します。"
+        },
+        {
+          "label": "差異が報告されたすべての Host に対して直ちに修復を実行する。",
+          "verdict": "avoid",
+          "outcome": "承認済みの処理に必要な設定が失われるおそれがあります。",
+          "explain": "ベースラインとの比較で分かるのは差異です。今回の修正の要否は例外記録で判断します。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "新しい根拠：Exception の確認後、評価は最新になりました。2 台目の Host にも、承認済み変更のない同じ未承認値があります。次に何をするのが適切ですか？",
+      "choices": [
+        {
+          "label": "確認済みの未承認値を対象に Scope を限定した修復 Change を起票し、承認済みの修正後に再評価する。",
+          "verdict": "best",
+          "outcome": "2 台目のホストを個別に審査できます。",
+          "explain": "1 台の Host で得た根拠は、もう 1 台の Host の逸脱を承認したり説明したりするものではありません。"
+        },
+        {
+          "label": "1 台の Host に Exception があるため、両方の Host を Compliant と記録する。",
+          "verdict": "avoid",
+          "outcome": "2 台目に未承認の設定が残ります。",
+          "explain": "最初の承認は特定の資産が対象です。設定が同じでも別のホストには適用できません。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - すべての差異を悪意ある操作とみなす。Change Record と System Owner を照合します。
 - Scope と Rollback を理解せず自動修復を有効にする。Response と復旧経路を試します。
 - Security Review 前に Incident Evidence を上書きする。証拠保全手順に従います。
 - 異なる Workload Role に同じ Baseline を適用する。対象 System に合う Profile を定義します。
 - Owner のない undocumented Exception を放置する。すべての例外に担当者と Review 日を設定します。
 - Dashboard だけで Compliance を主張する。Scope と最新 Evidence を確認し、修復後の Workload Health を検証します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Configuration Drift と承認済み Baseline Change の違いを説明します。
 - Security Dashboard と Compliance Finding を調査の入力として使います。
 - Service Owner と Security の連携を伴う制御された Hardening を選びます。
 - 必要に応じ Evidence を保全し、修復後の検証と例外管理を行います。
+:::
 
 ## まとめ
 

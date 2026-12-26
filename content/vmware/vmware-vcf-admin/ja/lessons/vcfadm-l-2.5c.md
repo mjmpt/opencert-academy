@@ -1,16 +1,45 @@
 ---
 id: vcfadm-l-2.5c
 exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
 lang: ja
+objective_ids:
+- vmware-vcf-admin-2.5
 title: VKSワークロードクラスタをプロビジョニング、管理する
 summary: Supervisorサービス、Kubernetesイメージ、名前空間制限、宣言的クラスタリソースを使ってVKSを管理します。
+scenario: A development team requests a three-node Kubernetes cluster for a release pipeline. The platform operator must choose an approved Kubernetes
+  image, ensure the namespace can support the nodes, and provide a repeatable cluster definition for future updates.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/07/16/vmware-cloud-foundation-9-0-purpose-built-for-app-modernization/
+  title: 'VMware Cloud Foundation 9.0: Purpose-Built for App Modernization'
+  checked: 2026-12-18
+  expect:
+  - vks also supports csi
+  - standard kubernetes yaml manifests
+  - content libraries
+- url: https://blogs.vmware.com/cloud-foundation/2026/12/11/simplifying-kubernetes-deployment-with-vmware-vsphere-kubernetes-service-quickstart/
+  title: Simplifying Kubernetes Deployment with VMware vSphere Kubernetes Service Quickstart
+  checked: 2026-12-18
+  expect:
+  - kubernetes release images
+  - vks clusters use these images for their nodes
+  - deploy a vks cluster
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 開発チームがリリースパイプライン用に3ノードのKubernetesクラスタを要求しました。プラットフォーム担当者は承認済みKubernetesイメージを選び、名前空間がノードを収容できることを確認し、将来の更新に使える再現可能なクラスタ定義を準備します。
 
 VKSはvSphere Supervisor上に構築されたKubernetesワークロードサービスです。担当者は利用可能なKubernetesリリースイメージからワークロードクラスタをプロビジョニングし、構成済みコンピュート、ストレージ、ネットワーク境界を持つvSphere Namespaceへ割り当てます。開発者は、クラスタ作成後に標準Kubernetes APIとツールを使ってワークロードを管理します。プラットフォームでのプロビジョニングライフサイクルと、作成後のクラスタ内アプリケーション展開を区別します。
+:::
 
 ## 知っておくこと
 
@@ -70,8 +99,11 @@ VKSはKubernetesエコシステムとContainer Network Interface（CNI）、Cont
 
 更新時はまず対象リリースイメージとサポートされる移行経路を確認します。目標バージョンを編集する前にクォータと空き容量を確認します。レビュー済み変更を適用し、ノード交換またはローリング動作を監視してからアプリケーション健全性を検証します。ノードがReadyにならない場合は更新を止め、続行前にノード状態、VM健全性、ネットワーク経路、ストレージ接続を調査します。
 
-## よくある誤り
+:::predict SupervisorはRunningと報告していますが、VKSワークロードの永続ボリュームがPendingです。次に調べるべき診断境界はどこですか？
+Kubernetes側でClaimとStorageClassまたはポリシーを確認し、SupervisorとvSphereのストレージ証拠に照合します。SupervisorがRunningであることは制御プレーンの状態を示すだけです。VKSクラスタ、名前空間のストレージ対応付け、基盤容量、アプリケーションが正常である証拠にはなりません。
+:::
 
+:::warning よくある誤り
 - Supervisor制御プレーンリソースとVKSクラスタ自身の制御プレーン/ワーカーノードを混同する。
 - ノードイメージが未同期または未承認のKubernetesリリースを要求する。
 - 作成時に名前空間クォータを使い切り、ノード交換や更新の余裕を残さない。
@@ -79,13 +111,14 @@ VKSはKubernetesエコシステムとContainer Network Interface（CNI）、Cont
 - リリース互換性、アプリケーション影響、永続ボリューム動作を確認せず更新する。
 - バージョン互換性と所有者を確認せずCNI/CSIコンポーネントを導入する。
 - 宣言的な望ましい状態を保存せず、クラスタを手作業で変更する。
+:::
 
-## 試験で確認する点
-
+:::exam-lens 試験で確認する点
 - Supervisorが対応リリースイメージからVKSワークロードクラスタを作成する仕組みを説明する。
 - 名前空間、クォータ、クラスタ形状、ネットワーク、ストレージの入力を特定する。
 - vSphereとKubernetes両方のビューでVKSクラスタ正常性を検証する。
 - リリース互換性、クォータ余力、ワークロード確認に基づいて更新を計画する。
+:::
 
 ## まとめ
 

@@ -1,16 +1,43 @@
 ---
 id: vcfadm-l-4.3a
 exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
 lang: ja
-title: "VCF Operations のコンポーネントとデプロイ方式を選択する"
-summary: "VCF Operations の管理プレーンを Fleet の範囲、運用要件、デプロイ計画に対応付けます。"
+objective_ids:
+- vmware-vcf-admin-4.3
+title: VCF Operations のコンポーネントとデプロイ方式を選択する
+summary: VCF Operations の管理プレーンを Fleet の範囲、運用要件、デプロイ計画に対応付けます。
+scenario: An infrastructure team is onboarding a second VCF instance and must decide how its operations platform will provide shared visibility
+  without losing instance-level ownership.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modern-infrastructure-operations-vcf-9-0/
+  title: 'Operations in VMware Cloud Foundation 9.0: The Modern Way to Build and Manage Your Private Cloud'
+  checked: 2026-12-18
+  expect:
+  - a vcf fleet is a new vcf 9.0 term
+  - multiple instances of vcf can be deployed
+- url: https://blogs.vmware.com/cloud-foundation/2025/07/03/vcf-9-0-deployment-pathways/
+  title: Deployment Pathways for VMware Cloud Foundation 9
+  checked: 2026-12-18
+  expect:
+  - a high availability model is recommended for production environments
+  - import a vcenter deployment into vcf
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 プラットフォームチームはプライマリデータセンターで VCF 9 を運用しており、災害復旧リージョンに2つ目の VCF Instance を追加する予定です。運用責任者はインフラストラクチャの健全性とライフサイクル状態を共通の画面で確認したい一方、各地域のチームには自身の Domain の責任を維持させたいと考えています。変更チケットでは、別の Operations 環境をデプロイするか、既存 Fleet に拡張するか、2つ目の Instance の構築が完了するまで監視を延期するかを決める必要があります。
 
 適切な判断には、対象範囲と責任の明確化が必要です。VCF Operations は Private Cloud の運用を観測および管理する管理プレーンの一部です。その配置と構成は、Fleet の設計、運用対象のサービス、可用性要件に合わせます。Dashboard が表示できるだけでは統合が確立したことになりません。Inventory、Identity、ネットワーク到達性、所有権モデルが一致している必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -65,21 +92,25 @@ Deployment Pathways の記事は、環境を VCF 管理下に置く方法とし�
 
 この手順は、デプロイ成功、Inventory 登録、最新の運用データ、認可済みアクセスという4種類の証拠を分けます。Installer の成功表示が示すのは最初の項目だけです。インシデント時に共有ビューを信頼するには、運用チームが4項目すべてを必要とします。
 
-## よくある落とし穴
+:::predict 設計レビューではデプロイ方式の選択を求められていますが、依頼にはFleetの可視化とワークロードリソースの直接制御が混在しています。コンポーネントを選ぶ前に何を明確にしますか？
+可視化だけが必要なのか、対象インスタンスやワークロードへの管理操作も必要なのかを明確にし、管理境界、権限、接続性、復旧責任を確認します。その要件に合うVCF Operationsの配置とサービス構成を選びます。
+:::
 
+:::warning よくある落とし穴
 - 2つ目の VCF Instance があるという理由だけで、Operations 境界を追加する。Fleet の範囲、可用性、接続性、所有権から決めます。
 - 共通 Operations を使えば Instance や Workload Domain の責任がなくなると考える。ローカル責任とエスカレーション経路を明確にします。
 - インストール成功を Inventory 完全性の証拠とみなす。期待するコンポーネントとデータ更新状況を照合します。
 - 以前のリリースのサイズや Topology をコピーする。対象リリースと可用性モデルのガイダンスを確認します。
 - Super Administrator で委任アクセスを検証する。代表的な Role と Scope でテストします。
 - Alert や推奨を修復の承認として扱う。変更管理、影響確認、Rollback 計画を使います。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - VCF Operations と Fleet および VCF Instance の管理範囲を対応付けます。
 - 接続性、可用性、所有権の要件から、共通または独立した Operations 境界を選びます。
 - デプロイ完了、Inventory 登録、最新の運用データを区別します。
 - 中央 Operations サービスを信頼する前に、アクセス、依存関係、復旧責任を検証します。
+:::
 
 ## まとめ
 

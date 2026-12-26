@@ -1,16 +1,44 @@
 ---
 id: vcfadm-l-4.1d
 exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
 lang: ja
+objective_ids:
+- vmware-vcf-admin-4.1
 title: ホストを登録しWorkload Domainを作成する
 summary: 未割り当てホストを準備し、明確な設計を基にVCF 9のWorkload Domainワークフローを使います。
+scenario: An existing VCF instance is ready to add an application workload domain. The hosts appear as unassigned in vCenter, but their network
+  pools and target vCenter configuration are not yet approved. The operator must prepare the hosts and select a supported creation path.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/09/18/10-vmware-cloud-foundation-9-enhancements-simplifying-your-day-2-operations/
+  title: '10 VMware Cloud Foundation 9.0 Enhancements: Simplifying Your Day 2 Operations'
+  checked: 2026-12-18
+  expect:
+  - new workload domains are deployed through vcf operations
+  - host commissioning and decommissioning
+  - network pool creation/expansion/deletion
+- url: https://blogs.vmware.com/cloud-foundation/2025/07/28/planning-a-successful-vmware-cloud-foundation-9-0-deployment/
+  title: Planning a Successful VMware Cloud Foundation 9.0 Deployment
+  checked: 2026-12-18
+  expect:
+  - each workload domain is built with its own vcenter server
+  - additional virtual infrastructure (vi) workload domains
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 既存VCFインスタンスにアプリケーションWorkload Domainを追加します。ホストはvCenterで未割り当てですが、ネットワークプールと対象vCenterの構成が未承認です。担当者はホストを準備し、対応する作成経路を選ぶ必要があります。
 
 VCF 9でワークロード容量を追加する操作はvSphereクラスタ作成だけではありません。Workload Domainは独自vCenter Serverと定義済みのホスト、ストレージ、ネットワーク範囲を持ちます。担当者は対象ホストが利用可能であることを確認し、ネットワークを準備し、対応ワークフローでドメインを作成し、作成後のインベントリが想定VCFインスタンスに管理されていることを確認します。
+:::
 
 ## 知っておくこと
 
@@ -65,8 +93,11 @@ VCF 9ではVCF Operationsから新しいWorkload Domainを開始します。対�
 
 Workload Domainにネットワークプールがない場合、追加ホスト登録前に止めます。vCenterのネットワークプール表示、必要なSSO/Link状態、プールIP構成を調べます。ドメインは作成されたがFleetインベントリにない場合は、重複ドメインを作成せず登録とワークフロー状態を解決します。
 
-## よくある誤り
+:::predict 登録記録では、予定するWorkload Domainに2台のホストが記載されていますが、3台目は別のクラスタに割り当てられたままです。ドメイン作成の変更を進める前に、何を解決する必要がありますか？
+予定する全ホストの所有状態と準備状況を確認し、3台目の現在のクラスタ所有者と調整します。インベントリに表示されているだけでは、新しいドメインで利用できるとは限りません。記録が古い可能性もあるため、利用可能と判断する前に現在の割り当てと検出状態を検証します。
+:::
 
+:::warning よくある誤り
 - vSphereクラスタを作成すればVCF Workload Domainになると思う。
 - ホスト所有者とネットワーク準備を確認せずドメインデプロイを開始する。
 - VCF 9でVCF OperationsまたはvCenterへ移動した作業に古いSDDC Manager画面を使う。
@@ -74,13 +105,14 @@ Workload Domainにネットワークプールがない場合、追加ホスト�
 - アップリンクまたはストレージ構成が異なるホストを設計検証せず割り当てる。
 - ホスト登録とWorkload Domain作成を同一の作業として扱う。両者は別工程です。
 - VCF OperationsとvCenterのインベントリ/健全性一致を確認せず変更を閉じる。
+:::
 
-## 試験で確認する点
-
+:::exam-lens 試験で確認する点
 - VCF 9でWorkload Domainデプロイを開始するインターフェイスを特定する。
 - ドメインデプロイとホスト登録、ネットワークプール作業を区別する。
 - ホスト、ネットワーク、ストレージ、vCenter関係の前提条件を検証する。
 - 作成後にドメイン登録とインベントリを確認する。
+:::
 
 ## まとめ
 

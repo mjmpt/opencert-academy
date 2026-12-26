@@ -23,11 +23,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform team is preparing a vSAN cluster for a remote office. The change ticket lists the server models but does not state which storage devices are installed, how the uplinks connect, what capacity the service needs, or which failures it must tolerate. The operations lead must turn the request into a validated deployment plan before the servers enter service.
 
 Deploying a vSAN cluster is a joint compute, storage, and network task. The administrator must verify hardware support, device eligibility, network connectivity, cluster membership, and the intended failure behavior. A cluster can be created in vCenter yet remain unsuitable for production if any of these dependencies are missing.
+:::
 
 ## What you need to know
 
@@ -87,21 +87,71 @@ The remote office cluster will host a small scheduling service and several utili
 
 If the datastore does not have the expected capacity or a health check reports a fault, pause production placement. Reconcile the device inventory and policy overhead with the approved design before continuing.
 
-## Common pitfalls
+:::predict The remote-office host models are listed, but device eligibility, uplinks, capacity target, and failure requirements are absent. Should deployment proceed because the servers are named?
+No. Complete the supported hardware and device check, network and uplink plan, usable capacity estimate, and failure requirement before creating the cluster. A server model list alone does not establish a viable vSAN design.
+:::
 
+```oca-lab
+{
+  "id": "vcfadm-23c-vsan-deployment",
+  "type": "branch",
+  "title": "Validate remote vSAN design",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "The remote-office ticket lists host models but omits storage devices, uplinks, capacity target, and failure requirements. What should happen before cluster creation?",
+      "choices": [
+        {
+          "label": "Create the cluster with defaults and use health warnings to discover the missing design later.",
+          "verdict": "avoid",
+          "outcome": "Unknown requirements become production changes",
+          "explain": "Health checks cannot replace a capacity target, a supported device design, or a defined failure objective."
+        },
+        {
+          "label": "Complete hardware and device qualification, document uplinks, estimate usable capacity, and define the failure objective.",
+          "next": "evidence",
+          "verdict": "best",
+          "outcome": "The design has evidence for its dependencies",
+          "explain": "Each missing item affects whether the cluster can be supported and meet the service requirement. Validate them before deployment."
+        }
+      ]
+    },
+    "evidence": {
+      "prompt": "The design review confirms supported devices, the planned uplinks, and the required capacity reserve. What is the next deployment gate?",
+      "choices": [
+        {
+          "label": "Add the reporting workload first and infer capacity from its initial datastore placement.",
+          "verdict": "avoid",
+          "outcome": "Workload placement precedes acceptance checks",
+          "explain": "Initial placement does not prove reserve, failure behavior, or cluster health under the intended policy."
+        },
+        {
+          "label": "Create and configure the cluster to the approved design, then verify health and usable capacity before admitting workloads.",
+          "verdict": "best",
+          "outcome": "Implementation is checked against the plan",
+          "explain": "Post-configuration health and capacity evidence show whether the deployed cluster meets the reviewed design."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Creating a cluster before defining its role. Decide whether it combines compute and storage or provides shared storage to other clusters.
 - Claiming devices without checking their current use. Confirm that the selected disks are available for vSAN.
 - Estimating usable capacity from raw device totals. Include the selected policy and operational reserve.
 - Configuring vSAN networking on only some hosts. Validate consistent uplinks and network paths across the cluster.
 - Assuming cluster creation proves health. Review vSAN health, datastore visibility, and policy compliance.
 - Leaving capacity and alert ownership undefined. Assign the operating teams before production workloads arrive.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the design inputs needed before deploying a vSAN cluster.
 - Select the cluster role and deployment option that match the storage service.
 - Verify hardware, device, firmware, network, and capacity requirements.
 - Use cluster health and policy compliance to decide whether production placement is ready.
+:::
 
 ## Summary
 

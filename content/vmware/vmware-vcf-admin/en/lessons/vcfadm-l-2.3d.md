@@ -23,11 +23,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A finance team hosts a reporting database on vSAN. The service owner requires recovery after a host failure. The infrastructure group is also considering a second site for disaster recovery. The administrator must decide which protection belongs in the VM storage policy and which requires an application or site-level design.
 
 The service owner uses the phrase “high availability,” but that does not specify the failure to tolerate. vSAN policies can define data resilience for VM objects. Application clustering, vSphere HA, and site-level design solve different parts of recovery. The policy must follow a documented failure objective instead of a generic label.
+:::
 
 ## What you need to know
 
@@ -85,21 +85,25 @@ The reporting database must recover from a host failure. The team has a single-s
 
 This plan does not claim that a host-level policy protects a whole site. It documents what the current cluster covers and what still requires a separate design.
 
-## Common pitfalls
+:::predict The reporting database must tolerate a host failure, and a second site is only under consideration. Does a host-level vSAN policy satisfy the site recovery requirement?
+No. Select a policy that matches the host failure objective and verify its compliance and capacity impact. Treat second-site recovery as a separate site and application recovery design until that requirement is defined and tested.
+:::
 
+:::warning Common pitfalls
 - Treating “high availability” as a complete requirement. Identify the specific device, host, application, or site failure.
 - Assuming VM storage resilience also restarts the application. Review vSphere HA and application recovery separately.
 - Using a site-level design without the required cluster topology. Confirm the supported stretched-cluster design.
 - Choosing mirroring or erasure coding without checking architecture support and capacity impact. Validate policy availability and overhead.
 - Applying a policy without checking object compliance. Verify the VM and disk state after the change.
 - Changing many policies during a maintenance event without checking resync activity. Plan capacity and schedule first.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Map a workload's failure objective to a storage policy and cluster topology.
 - Distinguish device, host, site, and application-level availability.
 - Choose among supported data placement and resilience options for the architecture.
 - Verify compliance and capacity before and after a policy change.
+:::
 
 ## Summary
 

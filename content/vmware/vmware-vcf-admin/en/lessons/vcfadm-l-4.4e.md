@@ -23,9 +23,9 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform team is preparing a self-service catalog for three application groups. Each group needs approved VM images and deployment workflows. The security team has found that a previous catalog allowed oversized VMs and gave a development project access to a production network. The organization administrator must provide useful reusable content while adding enforceable guardrails. The team wants policies to be reviewable and repeatable instead of relying on operators to remember verbal instructions.
+:::
 
 ## What you need to know
 
@@ -75,21 +75,74 @@ The organization is publishing a hardened Linux VM offering for Finance and a de
 
 If a request fails, inspect the outcome before changing controls. A quota error points to resource allocation. A policy denial points to a request condition. A missing catalog item may indicate content allocation or publication scope. A deployment that starts but cannot reach its dependency points to image or network configuration. This diagnosis avoids broadening permissions to mask the actual defect.
 
-## Common pitfalls
+Replay two requests that differ only in size. Keep the project, requester, image and target network constant. If both are denied, record which policy matched each one and compare the evaluated conditions with the intended size boundary.
 
+:::predict An oversized Engineering request is denied, but the same policy also blocks the approved sandbox size. Should the team remove the policy before investigating scope?
+No. Compare the policy condition and project scope with both request records. Preserve the useful denial while correcting the narrow mismatch.
+:::
+
+```oca-lab
+{
+  "id": "vcfadm-l-4-4e-catalog-guardrail",
+  "type": "branch",
+  "title": "Validate catalog guardrails",
+  "prompt": "Use the recorded case evidence to choose the next controlled administrative action.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Engineering’s oversized production-network request is denied, while the approved sandbox size is also unexpectedly denied. What should the administrator do?",
+      "choices": [
+        {
+          "label": "Remove all Engineering policy and republish the catalog without restrictions.",
+          "verdict": "avoid",
+          "outcome": "The production restriction is also removed.",
+          "explain": "The two requests have different expected results. Removing the policy cannot preserve the required denial."
+        },
+        {
+          "label": "Compare policy scope and conditions against both request records, preserving the valid production-network denial.",
+          "verdict": "best",
+          "next": "second",
+          "outcome": "The review separates the intended denial from the sandbox defect.",
+          "explain": "A valid denial and a false denial together call for a narrow policy correction with both cases retested."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "New evidence: After the correction, the sandbox size succeeds and the oversized production request remains denied. What is the next appropriate action?",
+      "choices": [
+        {
+          "label": "Increase Engineering quota so the oversized request can complete.",
+          "verdict": "avoid",
+          "outcome": "The quota change targets a request that should remain denied.",
+          "explain": "The oversized request failed as intended. A higher quota cannot improve the already successful sandbox test."
+        },
+        {
+          "label": "Record both outcomes and retain the policy version and project scope in the change evidence.",
+          "verdict": "best",
+          "outcome": "Both acceptance tests are linked to the corrected policy.",
+          "explain": "The observed distinction is request eligibility, not aggregate quota; the retest confirms the guardrail."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Publishing an image without an owner or update process. Assign accountability before consumers rely on it.
 - Treating catalog descriptions as enforcement. Use supported policy and access controls for restrictions.
 - Confusing quota with policy. Check whether the failure concerns aggregate capacity or request eligibility.
 - Copying policy syntax from another product version. Verify the supported schema and fields for the deployed version.
 - Applying a broad policy without testing project impact. Test both allowed and denied cases with representative users.
 - Leaving retired content published. Remove or replace obsolete artifacts through a documented lifecycle process.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how Content Hub and libraries support managed reuse of images and automation artifacts.
 - Distinguish content allocation, catalog publication, policy, approval, and quota.
 - Select policy scope and validate its effective behavior.
 - Identify content ownership and lifecycle controls needed for reliable self-service.
+:::
 
 ## Summary
 

@@ -1,16 +1,45 @@
 ---
 id: vcfadm-l-2.5b
 exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
 lang: ja
+objective_ids:
+- vmware-vcf-admin-2.5
 title: vSphere Supervisorを準備して有効化する
 summary: Supervisorを構成する前にコンピュート、ネットワーク、ストレージ、コンテンツの前提条件を確認します。
+scenario: A change window is booked to enable Supervisor on a workload cluster. The operator has a storage policy and IP spreadsheet but has not
+  checked cluster services, load balancing, or the Content Library. A failed activation would consume the window and delay a VKS pilot.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2026/08/13/operationalizing-vmware-cloud-foundation-control-plane-for-kubernetes-workloads/
+  title: Operationalizing VMware Cloud Foundation Control Plane for Kubernetes Workloads
+  checked: 2026-12-18
+  expect:
+  - vSphere ha and drs enabled
+  - supported load balancer
+  - subscribed content library
+- url: https://blogs.vmware.com/cloud-foundation/2026/12/11/simplifying-kubernetes-deployment-with-vmware-vsphere-kubernetes-service-quickstart/
+  title: Simplifying Kubernetes Deployment with VMware vSphere Kubernetes Service Quickstart
+  checked: 2026-12-18
+  expect:
+  - both must be enabled on the target cluster
+  - a storage policy
+  - management and workload networks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ワークロードクラスタでSupervisorを有効化する変更時間帯が予約されています。担当者はストレージポリシーとIP一覧を用意しましたが、クラスタサービス、ロードバランサー、Content Libraryを確認していません。有効化に失敗すれば作業時間を消費し、VKSパイロットが遅れます。
 
 Supervisorの有効化には複数のインフラ依存項目があります。ワークフローを開始する前にコンピュート、ストレージポリシー、ネットワーク設計、ロードバランサー、Kubernetesイメージを検証します。ウィザードの詳細と対応設計はVCFリリースおよび選択したネットワークスタックによって異なります。VCF 9.1.2で導入されたQuickstartは、高度なSupervisorワークフローより対象を絞っています。各リリースでウィザードの表示や手順は変わりますが、基礎となる設計入力を確認します。
+:::
 
 ## 知っておくこと
 
@@ -63,8 +92,11 @@ VKSパイロットでは、4ホストのワークロードクラスタでSupervi
 
 有効化がConfiguringのままの場合は、再試行前にSupervisor概要の失敗条件を確認します。コンピュートゾーンまたはクラスタ健全性、ストレージポリシー、ネットワーク/IP構成、ロードバランサー到達性、ライブラリ/イメージのどの依存関係か分類します。該当する問題を修正し、検証をやり直します。無関係な設定を変更すると、失敗した前提条件が分かりにくくなります。
 
-## よくある誤り
+:::predict 開発者が同じプロジェクト名前空間で新しいVKSクラスタとVMを要求しています。ワークロード種別ごとに別々のプラットフォームガバナンスが必要ですか？
+必ずしも必要ではありません。同じvSphere Namespaceで両方のサービスを提供できますが、VMとKubernetesクラスタそれぞれに必要なサービス、権限、ストレージ、ネットワーク、容量を確認します。VMの作成成功だけでは、VKSクラスタの作成経路が利用可能だとは判断できません。
+:::
 
+:::warning よくある誤り
 - HA、DRS、クラスタ容量、ホスト接続性を確認せず有効化を開始する。
 - 対象クラスタの準拠状況と容量を確認せずストレージポリシーを選ぶ。
 - ホスト、管理、ワークロード、サービスネットワークと重複するIP範囲を使う。
@@ -72,13 +104,14 @@ VKSパイロットでは、4ホストのワークロードクラスタでSupervi
 - VCF 9.1.2 QuickstartがVDSとFLBに対応するにもかかわらず、NSXネットワーク設計に使う。
 - Content Libraryが作成済みというだけでノードイメージも同期済みだと思う。
 - SupervisorがRunningとなりAPIエンドポイントが利用可能になる前に有効化完了と判断する。
+:::
 
-## 試験で確認する点
-
+:::exam-lens 試験で確認する点
 - コンピュート、ネットワーク、ストレージ、ロードバランサー、Content Libraryの前提条件を特定する。
 - 有効化前に管理およびワークロード用のアドレス情報を準備する。
 - 製品リリースと選択ネットワークスタックに合う有効化ワークフローを選ぶ。
 - 有効化後にSupervisorの健全性とAPI到達性を確認する。
+:::
 
 ## まとめ
 
