@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A claims application has a function that calculates an eligibility decision, reads a customer record, and writes an audit event. A developer changes the threshold logic, but the only test requires a live project and a populated database. The test is slow and sometimes fails because a shared fixture is modified. The team separates business rules from cloud adapters and adds fast unit tests that run on every change.
+:::
 
 ## What you need to know
 
@@ -80,22 +80,78 @@ CI installs pinned test dependencies and runs the unit suite for every commit. A
 
 Test naming should state the behavior and condition, such as `rejects_expired_token` or `deduplicates_repeated_event`. Avoid names such as `test_function_1`, which do not help an engineer locate intent when a build fails. A failed assertion should show expected and actual values without dumping an entire private record. The team can then reproduce the failure locally with the same small fixture and determine whether the code or expectation changed.
 
-## Common pitfalls
+### Resolve the competing evidence
 
+A calculation test passes locally, but deployed requests fail when an optional discount field is absent. Serialization changes and an unchecked business assumption are competing explanations. Inspect the function boundary and fixture shape. If the calculation receives a missing field, test the documented default or validation error directly. Do not mock the calculation itself. Keep client construction outside the pure calculation and test the adapter separately. Record the input shape and expected result so a refactor cannot turn malformed requests into silent zero charges.
+
+```oca-lab
+{
+  "id": "gcp-pcd-unit-test-triage",
+  "type": "branch",
+  "title": "Triage a missing discount field",
+  "start": "diagnose",
+  "nodes": {
+    "diagnose": {
+      "prompt": "The invoice function receives a request without discount.",
+      "choices": [
+        {
+          "label": "Test the missing field against the documented default or validation rule, then isolate the pure calculation.",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "The missing-field rule is established.",
+          "explain": "An explicit boundary case catches the business defect without requiring cloud infrastructure."
+        },
+        {
+          "label": "Mock the calculation and assert only that the cloud client was called.",
+          "verdict": "avoid",
+          "outcome": "A cloud dependency is kept outside the unit boundary.",
+          "explain": "The mocked calculation is never exercised, so the important behavior remains untested."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "The contract says an omitted discount means zero. What assertion would catch a regression on a subtotal of 120 before tax?",
+      "choices": [
+        {
+          "label": "Assert that both an absent discount and an explicit zero produce 120.",
+          "verdict": "best",
+          "outcome": "Both representations of the default are exercised.",
+          "explain": "A comparison against the expected amount detects a calculation error even if the two cases agree."
+        },
+        {
+          "label": "Check only that both requests return the same value.",
+          "verdict": "avoid",
+          "outcome": "An identical error can pass both cases.",
+          "explain": "Two incorrect totals of zero would also satisfy equality."
+        }
+      ]
+    }
+  }
+}
+```
+
+Keep fixtures small enough that a failure points to one rule. A test name should describe the input condition and expected behavior. When a rule changes, update the contract and its boundary cases together, then run the test without network access.
+
+:::warning Common pitfalls
 - **Writing only live integration tests.** Keep business rules in fast unit tests.
 - **Testing implementation call counts instead of outcomes.** Assert meaningful behavior and external contract.
 - **Ignoring boundary values.** Test just below, at, and above thresholds.
 - **Assuming a timeout means the operation did not commit.** Test idempotent retry behavior.
 - **Using production data as a fixture.** Create small synthetic cases.
 - **Mocking undocumented service behavior.** Use real service tests for behavior that matters to correctness.
+:::
 
-## Exam focus
+:::predict A calculation passes populated requests but fails when an optional field is absent. What should the unit test define?
+Test the missing-field input against the business rule, including a default or validation error.
+:::
 
+:::exam-lens Exam focus
 - Explain why cloud client access should be separated from core application logic.
 - Select unit tests for fast, deterministic business behavior checks.
 - Test boundaries, invalid inputs, errors, and retries.
 - Apply idempotency to operations that may be repeated after timeouts.
 - Distinguish unit tests from emulator and cloud integration tests.
+:::
 
 ## Summary
 

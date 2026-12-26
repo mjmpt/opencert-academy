@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A claims application writes scanned documents to Cloud Storage. A user double-clicks submit while the first upload is still running, creating two objects with different names. The support team cannot connect either object to the claim, and the application grants a broad bucket role to fix a read error. The team defines a naming and retry strategy, adds metadata, and narrows access to the runtime identity.
+:::
 
 ## What you need to know
 
@@ -80,22 +80,28 @@ Storage class selection should follow access frequency and retrieval expectation
 
 Cloud Storage notifications and downstream events can be delayed or repeated, so use the object generation as part of the processing identity. If the object is replaced, a worker can detect that the generation changed and avoid applying a result to the wrong file. For large objects, process from a stream or temporary file with a bounded memory strategy instead of loading the entire object into application memory.
 
-## Common pitfalls
+:::predict The object name is unchanged, its generation and checksum changed after a duplicate scheduler run, and the reader uses the live name. What evidence separates overwrite from storage corruption?
+Compare generation, checksum, producer run ID, and the consumer read time. A new generation with a matching second run supports a legitimate overwrite path. Reproduce with a test object before alleging storage corruption.
+:::
 
+A useful audit record includes the object generation and operation time, because an object name alone does not identify which version a consumer observed.
+
+:::warning Common pitfalls
 - **Treating slash prefixes as real directories.** Design object names as identifiers and prefixes.
 - **Using random names for every retry.** Keep stable logical identity for idempotent upload.
 - **Allowing client-chosen paths.** Generate object names from authorized application records.
 - **Granting broad project storage roles.** Use bucket-level least privilege and separate identities.
 - **Trusting uploaded content type.** Validate the object bytes and processing state.
 - **Overwriting objects without generation checks.** Use preconditions or an explicit versioned update.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain the Cloud Storage object and bucket model.
 - Apply IAM with uniform bucket-level access and least privilege.
 - Use stable names, generation preconditions, or checksums to handle retries.
 - Separate upload receipt from content validation and availability.
 - Apply different identities for upload, processing, and cleanup when needed.
+:::
 
 ## Summary
 

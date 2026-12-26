@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional bank builds a container from a developer laptop and uploads it to a shared registry. The image works in staging but cannot be rebuilt because the source revision and build commands were not recorded. The release manager moves the process to Cloud Build and Artifact Registry so each image can be traced to source and promoted through environments without being rebuilt differently at every stage.
+:::
 
 ## What you need to know
 
@@ -85,22 +85,79 @@ Build caches can shorten repeated builds, but cache reuse must not bypass tests 
 
 The team also records build duration and cache behavior. A build that suddenly takes much longer can indicate a dependency source problem or an uncached step, while a build that completes too quickly may have skipped a test stage through a misconfigured condition. The release pipeline should fail when required tests are omitted. Use separate artifact repositories or labels for development and production release channels, then review the permission boundary between them.
 
-## Common pitfalls
 
+```oca-lab
+{
+  "id": "gpcd-22a-image-promotion",
+  "type": "branch",
+  "title": "Promote the artifact that passed checks",
+  "prompt": "Use build and release evidence to choose the promotion action.",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "Staging passed tests for image digest A. The release tag now resolves to digest B, and the build record lists different commit revisions.",
+      "choices": [
+        {
+          "label": "Stop promotion and identify the digest produced by the approved revision. Re-run checks if the intended artifact cannot be established.",
+          "next": "decision",
+          "verdict": "best",
+          "outcome": "Promotion waits for the approved artifact identity.",
+          "explain": "The tag and tested artifact no longer match, and the source revision differs. Promotion must be bound to immutable artifact evidence."
+        },
+        {
+          "label": "Continue because the release tag string is the same in both environments.",
+          "verdict": "avoid",
+          "outcome": "A matching tag can conceal a different image.",
+          "explain": "A tag can move while retaining its name. The test evidence applies to digest A, not automatically to digest B."
+        }
+      ]
+    },
+    "decision": {
+      "prompt": "The build uses a cache and finishes much faster than usual. The log shows the test step was skipped by a changed condition.",
+      "choices": [
+        {
+          "label": "Accept the build because the image was created successfully and the cache is enabled.",
+          "verdict": "avoid",
+          "outcome": "An image could ship without the required validation.",
+          "explain": "Image creation does not establish test completion. Cache policy cannot replace required validation."
+        },
+        {
+          "label": "Block publication, correct the build condition, and require the tests before publishing a new digest.",
+          "verdict": "best",
+          "outcome": "Publication depends on the required build checks.",
+          "explain": "A fast build is not proof of failure by itself, but the log directly shows a required test did not run."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Google Cloud administration exercise. Google Cloud is a trademark of Google LLC. OpenCert Academy is not affiliated with Google."
+}
+```
+
+:::warning Common pitfalls
 - **Building release images on laptops.** Use a controlled, repeatable build service.
 - **Deploying a mutable tag only.** Record and deploy an immutable digest.
 - **Rebuilding separately for each environment.** Promote the same tested artifact.
 - **Giving the builder project-wide administrator permissions.** Scope its artifact and source access.
 - **Embedding credentials in a Docker image.** Fetch runtime secrets using the deployed identity.
 - **Letting untrusted builds access release secrets.** Separate pull request and trusted release paths.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how Cloud Build executes a build configuration and produces artifacts.
 - Select Artifact Registry as the repository for container images and packages.
 - Identify why a digest gives a stable artifact reference.
 - Separate build and deploy identities.
 - Trace an image from source revision through test and deployment.
+:::
+
+### Evidence review
+
+A reliable build record connects source, configuration, identity, and output. If a deployment ticket names only a mutable tag, an operator cannot prove which image bytes were tested. Record the commit and build identifier, then bind promotion to the resulting digest. Check that the build configuration used the intended source and that test steps ran before publication. A successful build status alone may be misleading if a conditional skipped tests or a trigger selected an unexpected branch. Compare the build log, configuration revision, and artifact metadata. Keep build and deployment permissions separate so publishing an image does not grant production release authority. Cache use can improve duration, but a cache must not conceal changed inputs. For incident work, compare a known previous image digest with the new one and preserve the rollback reference.
+
+:::predict A release tag points to digest A in staging, then resolves to digest B when production deployment begins. Tests passed for A. Should the pipeline continue because the tag text is unchanged?
+No. Stop promotion and bind the deployment to the tested immutable digest A. A mutable tag can move while retaining the same text. Record the discrepancy and investigate who or what updated the tag.
+:::
 
 ## Summary
 

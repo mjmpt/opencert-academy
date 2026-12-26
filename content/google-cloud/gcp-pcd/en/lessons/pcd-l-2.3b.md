@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A booking service passes unit tests but fails after deployment because its service account cannot publish to the configured Pub/Sub topic. The team wants an automated test that exercises the real service boundary before release. It adds a Cloud Build integration stage using a dedicated test project, a restricted identity, unique resource names, and a cleanup step that runs even when a test fails.
+:::
 
 ## What you need to know
 
@@ -80,22 +80,32 @@ Store test results with the commit and build identifier so a reviewer can tell w
 
 The team should schedule periodic cleanup audits in addition to per-run cleanup. It checks for resources labeled with expired test IDs and removes only those created by the test pipeline. A test project budget alert provides an additional signal if cleanup fails. These controls keep integration coverage useful without turning test infrastructure into an unmanaged production estate.
 
-## Common pitfalls
+### Resolve the competing evidence
 
+A connected test receives a publish acknowledgment, but its subscriber assertion times out. A handler defect, stale subscription configuration, and delivery identity failure are plausible. Verify the subscription, identity permissions, deployed revision, publish acknowledgment, and delivery logs. A successful publish proves acceptance by the publishing API, not consumer processing. Avoid broadening project permissions first, since that can conceal a mistaken identity binding. Use disposable test resources and bounded cleanup. Retain logs that distinguish environment setup from application behavior.
+
+Integration evidence should identify the project, resource names, test identity, and time window. Remove temporary resources only after collecting the logs needed to explain a failure. Repeatedly retrying a broken setup can obscure the first useful error.
+
+:::warning Common pitfalls
 - **Running tests against production resources.** Use an isolated test project and synthetic data.
 - **Sharing one mutable topic across concurrent builds.** Isolate names by build or use a clean emulator.
 - **Giving Cloud Build broad project roles.** Use a dedicated least-privilege identity.
 - **Testing only resource creation.** Exercise the real request and assert its result.
 - **Skipping cleanup after failure.** Use cleanup logic and a bounded janitor process.
 - **Using the build identity as the application identity.** Test the runtime account separately.
+:::
 
-## Exam focus
+:::predict A publish succeeds but the consumer assertion times out. Does that prove the handler is defective?
+No. Check subscription wiring, delivery identity and logs before isolating handler behavior.
+:::
 
+:::exam-lens Exam focus
 - Explain what integration tests verify beyond unit tests.
 - Order unit and integration stages in Cloud Build.
 - Select between emulators and real cloud test resources.
 - Apply least privilege to build and runtime identities.
 - Isolate test data and clean up resources reliably.
+:::
 
 ## Summary
 

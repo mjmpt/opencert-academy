@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A build system running outside Google Cloud deploys a container to Cloud Run. The current pipeline stores a service account JSON key in a repository secret and rotates it every quarter. The security team wants to remove the long-lived key and ensure the production service can read one bucket and publish to one topic, but cannot administer the project.
+:::
 
 ## What you need to know
 
@@ -80,22 +80,79 @@ The team tests the pipeline from an untrusted branch and expects the federation 
 
 The security owner reviews audit logs for the federated principal and service account. It documents the provider trust, attribute mappings, service account roles, resource scopes, and revocation path. If a build identity is compromised, the team can remove the provider or impersonation grant without rotating a long-lived private key across every system.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Using a human credential in production.** Give the workload its own service identity.
 - **Creating a service account key for a managed runtime.** Attach a service account instead.
 - **Trusting every subject from an external identity provider.** Add strict attribute conditions.
 - **Granting Project Editor to simplify deployment.** Limit permissions to the resources and actions required.
 - **Assuming successful authentication means API access.** Verify the required IAM authorization separately.
 - **Leaving key material in repository history.** Revoke and replace compromised keys, then remove future exposure.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose attached service accounts for Google Cloud workloads.
 - Explain how Workload Identity Federation avoids long-lived external keys.
 - Separate deployer identity and application runtime identity.
 - Apply least privilege at the narrowest resource scope.
 - Identify trust conditions that prevent unrelated external workloads from authenticating.
+:::
+
+:::predict The incident ticket reports: An external build runner can deploy a Cloud Run revision, but the running service receives permission denied when reading its bucket. The pipeline uses a repository secret containing a service account key. Which evidence-led interpretation and next administrative action best separates the competing causes while limiting operational risk?
+Successful deployment confirms the build identity's deployment permission, not the running service's bucket access. Check the service account attached to the Cloud Run revision and that identity's effective IAM on the bucket, then test the runtime request. Grant only the missing bucket permission to the dedicated runtime identity. Configure the external runner to use Workload Identity Federation with restrictive issuer, audience, and repository conditions, verify an untrusted branch is rejected, then revoke the stored key through the change process.
+:::
+
+```oca-lab
+{
+  "id": "gcppcd-identity-branch",
+  "type": "branch",
+  "title": "Choose an administrative response: identity",
+  "prompt": "A federated build runner deploys successfully, but the runtime cannot read one bucket. The current pipeline also stores a long-lived key.",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "prompt": "What should be checked first?",
+      "choices": [
+        {
+          "label": "Inspect the service account attached to the revision and its effective bucket IAM separately from deployer permissions.",
+          "next": "action",
+          "verdict": "best",
+          "outcome": "Comparing the revision runtime principal with the bucket policy isolates a data-plane denial from deploy permissions.",
+          "explain": "Deployment and runtime are separate principals with separate authorization decisions."
+        },
+        {
+          "label": "Grant the build identity project-wide editor access.",
+          "verdict": "avoid",
+          "outcome": "The build principal gains broad project control, while the runtime access path remains unverified.",
+          "explain": "That broadens deployment authority and does not establish the runtime identity path."
+        }
+      ]
+    },
+    "action": {
+      "prompt": "The runtime identity is correct but lacks the required bucket permission. What is the narrow fix?",
+      "choices": [
+        {
+          "label": "Grant the runtime service account the needed bucket access and validate an allowed and denied runtime request.",
+          "verdict": "best",
+          "outcome": "The runtime can make the required bucket request while unrelated denied requests remain blocked.",
+          "explain": "This grants the application only its data-plane need and verifies scope."
+        },
+        {
+          "label": "Give the external runner a key for the runtime service account.",
+          "verdict": "avoid",
+          "outcome": "A long-lived key adds credential exposure and leaves the runtime principal path unclear.",
+          "explain": "A distributed long-lived key blurs identity boundaries and adds credential exposure."
+        }
+      ]
+    }
+  }
+}
+```
+
+## Case evidence and resolution
+
+The evidence shows at least two identities: the external deployer and the runtime service account. Successful deployment proves only that the deployer can update the service. It does not prove the runtime identity has bucket access. The team checks the identity attached to the revision, effective IAM on the bucket, and the runtime error. It then plans Workload Identity Federation for the external runner with issuer, audience, and repository or environment conditions restricted to the approved release path.
+
+A common but unsafe shortcut is granting the deployer broader project permissions so the deployed application works. That confuses authentication and authorization and expands the blast radius. Instead, the deployment identity receives deployment permissions, while a dedicated runtime identity receives only the needed bucket access. The pipeline is tested from an untrusted branch and approved branch; the former must fail federation conditions. A runtime test confirms allowed bucket operations and denial of unrelated administration. Once the federated path is verified, the long-lived key can be revoked through the change process. Audit records should make the external principal, impersonation chain, and resource access distinguishable.
 
 ## Summary
 

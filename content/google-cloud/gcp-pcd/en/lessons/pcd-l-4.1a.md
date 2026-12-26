@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A reservation service moves from a single VM to Cloud Run. Each instance opens a new database connection for every request. During a traffic spike, the Cloud SQL instance reaches its connection limit and requests fail, even though Cloud Run has available capacity. The team must choose a supported connection method, use the right identity, and bound aggregate connections.
+:::
 
 ## What you need to know
 
@@ -78,22 +78,30 @@ Network configuration is part of database connectivity. A private IP database ne
 
 Consider transaction and connection behavior during shutdown. Cloud Run may stop an instance when scaling down. The application should close pools gracefully and avoid relying on process-local connection state after termination. For a database failover or maintenance event, clients should reconnect with bounded retry and avoid a synchronized reconnect storm. Monitor connection churn as well as active connection count.
 
-## Common pitfalls
+## Case evidence: Connection pool incident
 
+At 10:14 UTC, Cloud Run request volume stayed near 42 requests per second while open database connections rose from 68 to 198. The Cloud SQL connection limit is 200. The deployment at 10:02 changed maximum instances from 8 to 24, and each instance has a pool maximum of 10. CPU on the database is 38 percent, and query latency is unchanged. The strongest explanation is connection multiplication from the larger instance ceiling, rather than a slow query or database CPU saturation. Confirm by comparing active instances, pool settings, and connection metrics over the same interval. A credential failure would usually produce authorization errors, not a connection count that tracks instance growth. A safe response is to cap concurrency and instance growth within the approved service budget, then measure queueing and error rate. Do not lower the pool blindly: that can move pressure into application wait time. Record the original values and rollback before changing configuration.
+
+:::predict The service has 198 of 200 database connections in use after the instance ceiling rose, but query latency and database CPU remain stable. Which evidence should drive the first response?
+Treat the instance and pool multiplication as the leading hypothesis. Compare active instances with per-instance pool limits, then apply an approved cap and watch connection count, latency, and errors. The evidence does not support a query performance fix yet.
+:::
+
+:::warning Common pitfalls
 - **Opening a new connection per request.** Reuse a bounded pool.
 - **Multiplying pool size by one instance only.** Include autoscaling and rollout overlap.
 - **Using a developer credential in production.** Test the runtime service account.
 - **Assuming the connector grants database data access.** Check both cloud and database authorization.
 - **Holding transactions during external calls.** Keep transaction scope short.
 - **Rotating a password without observing consumers.** Validate the new secret before disabling the old one.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select the documented client and connection approach for the database and runtime.
 - Separate workload IAM permissions from database privileges.
 - Estimate maximum connections from pool size and instance count.
 - Apply secure credential storage and rotation.
 - Make retries and writes safe under connection interruptions.
+:::
 
 ## Summary
 

@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A delivery application connects to a third-party address service and encrypts exported customer files. During a code review, an engineer finds a long-lived API key in a container build argument. The team needs to rotate the credential without rebuilding every image and must decide whether the data encryption key should be managed by Google or controlled by the company.
+:::
 
 ## What you need to know
 
@@ -79,22 +79,79 @@ For exported files, the team selects the storage service's supported encryption 
 
 During rotation, the external address provider issues a replacement credential. The administrator adds a new secret version. The service is tested against that version, and logs confirm successful calls without revealing the credential. After all replicas use the new credential, the previous version is disabled according to the approved plan. The team reviews access logs and removes temporary permissions.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Embedding a credential in a container image.** Fetch it at runtime through an authenticated identity.
 - **Granting every developer access to production secrets.** Separate deploy, development, and runtime access.
 - **Logging secret payloads while debugging.** Log version identifiers or error classes, not values.
 - **Confusing a secret with an encryption key.** Use Secret Manager for credentials and Cloud KMS for key operations.
 - **Disabling an old key version without data checks.** Confirm historical data remains decryptable first.
 - **Assuming key rotation re-encrypts all data.** Verify the behavior for the service that uses the key.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select Secret Manager for secret values and Cloud KMS for key management.
 - Explain how a runtime service account accesses a secret.
 - Compare provider-managed encryption and CMEK responsibilities.
 - Apply envelope encryption concepts to key and data separation.
 - Include rotation, logging, and recovery in a credential lifecycle.
+:::
+
+:::predict The incident ticket reports: A delivery application fails after an address-service credential rotation. New instances report authentication errors, while older instances continue to work. A separate export team asks whether the same API key should encrypt archived files. Which evidence-led interpretation and next administrative action best separates the competing causes while limiting operational risk?
+Compare the secret version used by old and new instances, provider authentication results, and access logs for the expected runtime identity; do not print the secret. Restore through the approved version process, and keep the archive encryption decision separate from the API credential, testing CMEK permissions and recovery first if CMEK is required.
+:::
+
+```oca-lab
+{
+  "id": "gcppcd-secret-branch",
+  "type": "branch",
+  "title": "Choose an administrative response: secret",
+  "prompt": "New application instances fail after a secret rotation while old instances work. The provider rejects some calls, and no secret values may enter logs.",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "prompt": "Which evidence best separates stale version use from missing IAM access?",
+      "choices": [
+        {
+          "label": "Inspect accessed version identifiers and Secret Manager authorization errors, then compare them with provider responses.",
+          "next": "action",
+          "verdict": "best",
+          "outcome": "Version identifiers and authorization records show whether new instances retrieved the intended secret before provider calls.",
+          "explain": "Version metadata and error boundaries distinguish retrieval from downstream credential rejection."
+        },
+        {
+          "label": "Print the secret payload from each instance into debug logs.",
+          "verdict": "avoid",
+          "outcome": "Secret values would be exposed in logs while the retrieval-versus-provider boundary remains unclear.",
+          "explain": "This exposes credential material and still provides poor durable evidence."
+        }
+      ]
+    },
+    "action": {
+      "prompt": "The replacement credential is confirmed valid and accessible. What closes the rotation safely?",
+      "choices": [
+        {
+          "label": "Verify all consumers use the new version, observe successful calls, then disable the prior version under the rotation plan.",
+          "verdict": "best",
+          "outcome": "Consumer confirmation lets the team disable the prior version only after successful use of the replacement is observed.",
+          "explain": "Consumer evidence limits disruption and preserves a controlled rollback window."
+        },
+        {
+          "label": "Delete all prior versions before restarting the remaining instances.",
+          "verdict": "avoid",
+          "outcome": "Instances still using the prior version would lose their credential before migration was confirmed.",
+          "explain": "Unverified consumers may still depend on the old version, causing avoidable outage."
+        }
+      ]
+    }
+  }
+}
+```
+
+## Case evidence and resolution
+
+The observations suggest version adoption or credential validity, not necessarily a Cloud KMS failure. The operator checks which secret version each instance accessed, whether the provider accepted the replacement, and whether access logs show the expected runtime identity. Secret Manager holds secret payload versions. Cloud KMS manages cryptographic keys and operations. They solve different control needs.
+
+A plausible competing explanation is that new instances lack permission to access the secret. The team checks IAM and access errors separately from the third-party authentication response, without printing the secret value. It verifies rollout timing and cache lifetime, then restores service through the approved version process. The application key is not repurposed as an encryption key for archived files. For those files, the owner chooses the supported encryption control based on whether customer key lifecycle control is required. If CMEK is selected, the team tests service identity permissions, rotation behavior, and recovery before rollout. It preserves old versions until consumers are confirmed and keeps payloads out of logs.
 
 ## Summary
 

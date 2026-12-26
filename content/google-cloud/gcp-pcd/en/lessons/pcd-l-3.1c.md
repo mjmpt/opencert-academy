@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A transit agency deploys a Cloud Run service for schedule data. Its mobile app needs public access to selected routes, while an internal fare reconciliation client must use authenticated calls. The service currently allows unauthenticated invocation for every path. The API owner needs to define a stable interface and decide where authentication, quotas, and request monitoring belong.
+:::
 
 ## What you need to know
 
@@ -76,22 +76,32 @@ Versioning decisions affect clients with long release cycles. A breaking route o
 
 When a gateway is used, monitor both gateway and backend behavior. A gateway can reject a request before it reaches Cloud Run, while the backend can return an application error after successful routing. Separate metrics by response source and route so the operator does not scale a healthy backend to fix an authentication policy error. Test the direct backend path and public gateway path according to the intended exposure rules.
 
-## Common pitfalls
+### Resolve the competing evidence
 
+A mobile client reaches a Cloud Run URL directly although API Gateway is intended as the public entry point. The backend may allow unauthenticated invocation, or the client may use a cached endpoint. Inspect gateway routes and backend invoker policy separately, then test both paths with intended identities. Gateway authentication and quotas do not automatically constrain direct backend access. Distinguish caller authentication at the gateway from the gateway identity that invokes the service. Document the expected response to direct requests. Before restricting access, confirm the gateway service identity so legitimate traffic is not interrupted.
+
+The test matrix should include the expected gateway route, a direct backend request, and an authorized service invocation. Capture status codes and identity context without recording credentials. This shows which layer enforced the decision.
+
+:::warning Common pitfalls
 - **Making a private service public to avoid token configuration.** Grant the intended caller Invoker access.
 - **Assuming the runtime identity invokes the service.** Caller and runtime identities have separate roles.
 - **Treating a quota as authentication.** Authenticate callers and authorize each operation.
 - **Exposing database schemas as API contracts.** Define a stable external request and response model.
 - **Logging authorization headers.** Record request IDs and status without credentials.
 - **Trusting a gateway to replace backend authorization.** Enforce resource-level permissions in the application.
+:::
 
-## Exam focus
+:::predict Gateway authentication works, but an unauthenticated direct backend request succeeds. Is gateway policy enough?
+No. Verify backend invoker policy and gateway identity independently, then test both routes.
+:::
 
+:::exam-lens Exam focus
 - Configure authenticated Cloud Run service invocation with Cloud Run Invoker.
 - Distinguish caller identity and runtime service account.
 - Select API Gateway for supported REST front-door behavior.
 - Apply authentication, authorization, quotas, and observability as separate controls.
 - Design a stable API contract and avoid exposing internal implementation details.
+:::
 
 ## Summary
 

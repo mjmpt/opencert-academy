@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A meal delivery service has sporadic slow requests. Logs show “request failed” but not the route, dependency, or request ID. Monitoring indicates an increase in latency, while each team uses a different identifier. The on-call engineer cannot connect the user's complaint to an application trace. The team standardizes structured logs and propagates trace context across service calls.
+:::
 
 ## What you need to know
 
@@ -84,22 +84,30 @@ Sampling and retention affect what can be investigated. A high-volume service ma
 
 Instrument background jobs separately from request handlers. A job should emit a run ID, source range, records processed, and completion state. If it invokes a downstream API, record the operation latency and sanitized outcome. This allows operators to connect a missed schedule or delayed queue to specific work without pretending that the job is an HTTP request.
 
-## Common pitfalls
+## Case evidence: Telemetry field diagnosis
 
+A dashboard shows a sudden rise in a metric, but the service team cannot identify affected requests. The metric label includes request IDs and has created many distinct time series. Logs contain route, status, and trace identifiers, while traces are sampled. The metric can show the trend but is the wrong place for unbounded identifiers. Move request-level correlation to structured logs and traces, keep metric dimensions bounded, and use aggregate route and status labels for alerting. A dashboard query error is another possibility, so compare the underlying time series and ingestion interval before changing instrumentation. Check whether sampling or exclusions explain missing traces; missing trace data does not prove a request did not occur. During remediation, protect sensitive fields and estimate the effect of label changes on existing dashboards and alerts. Establish an owner for field conventions.
+
+:::predict The metric time-series count rises with unique request IDs, while logs retain trace IDs and bounded route fields. What should change first?
+Keep aggregate metric dimensions bounded and use log or trace fields for request-level correlation. Validate the dashboard query and sampling behavior, then update alerts with an owner. Do not use the metric as a request-by-request ledger.
+:::
+
+:::warning Common pitfalls
 - **Writing only unstructured message strings.** Use stable fields for service, route, status, and request context.
 - **Putting unique IDs in metric labels.** Avoid high-cardinality dimensions.
 - **Logging sensitive request bodies or tokens.** Sanitize at the application boundary.
 - **Expecting every request to have a retained trace.** Sampling may omit traces; use metrics and logs too.
 - **Dropping trace context between services.** Propagate supported context across HTTP and event boundaries.
 - **Using average latency alone.** Inspect distributions and tail behavior.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose metrics, logs, or traces for different diagnostic questions.
 - Explain structured logging and trace context propagation.
 - Correlate a request across service boundaries.
 - Avoid sensitive data and high-cardinality metric labels.
 - Use telemetry to identify and diagnose a performance regression.
+:::
 
 ## Summary
 

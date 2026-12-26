@@ -1,14 +1,39 @@
 ---
 id: pcd-l-3.2b
 exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-3.2
 lang: ja
 title: Kubernetesのプローブで起動とリクエストの受け付けを制御する
 summary: 起動中、通信を受け付けられない状態、再起動が必要な状態を判別します。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/kubernetes-engine/docs/troubleshooting/crashloopbackoff-events
+  title: Troubleshoot CrashLoopBackOff events in GKE
+  checked: 2026-12-19
+  expect:
+  - CrashLoopBackOff
+  - liveness probe
+- url: https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/
+  title: Kubernetes probes
+  checked: 2026-12-19
+  expect:
+  - startup probe
+  - readiness probe
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 Document変換サービスはコールドスタート時にlanguage モデルの読み込みで数分かかります。Initialization完了前にliveness 確認が失敗し、新PodがKubernetesから再起動され始めました。同時に別インスタンスではワーカーが停止しているのに、プロセスの存在しか確認しない確認のためリクエストを受け続けます。Teamは起動、準備完了状態、livenessの役割を分けます。
+:::
 
 ## 押さえておくべきこと
 
@@ -67,22 +92,78 @@ livenessProbe:
 
 ロールアウト中は準備完了レプリカ数、再起動数、リクエストエラー、レイテンシを監視します。Podが準備完了でない場合はイベントを確認します。probe 失敗時にはしきい値を変える前に構成エラーとアプリケーション失敗を区別します。ロールアウトをgreenに見せるため、すべてのしきい値を無闇に増やしません。
 
-## よくある落とし穴
+```oca-lab
+{
+  "id": "gcp-pcd-gke-probe-triage",
+  "type": "branch",
+  "title": "起動状態とトラフィック状態を分けて確認する",
+  "start": "diagnose",
+  "nodes": {
+    "diagnose": {
+      "prompt": "モデルの読み込み中に Pod が再起動します。一方、過負荷の別 Pod はエンドポイントに残っています。",
+      "choices": [
+        {
+          "label": "すべての Pod で liveness の待機時間を延ばし、readiness は変更しない。",
+          "verdict": "avoid",
+          "outcome": "readiness によって過負荷の Pod をトラフィックから外します。",
+          "explain": "liveness を広範囲に変更すると障害検出が遅れる一方、過負荷の Pod が引き続き処理を受ける可能性があります。"
+        },
+        {
+          "label": "起動時間を測定して上限のある startup probe を設定し、過負荷時には readiness を失敗させる。",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "起動の遅さに測定に基づく猶予を設けます。",
+          "explain": "startup と readiness は異なる状態を表すため、それぞれ別の証拠が必要です。"
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "モデルが起動期限内に読み込まれるようになりました。テスト用Podがトラフィックを受け付けられないと報告したとき、どの観測結果がreadinessの動作を示しますか。",
+      "choices": [
+        {
+          "label": "プロセスは動作したまま、そのPodにService経由の新規リクエストが届かなくなる。",
+          "verdict": "best",
+          "outcome": "再起動せずにPodが回復する時間を確保できます。",
+          "explain": "readinessはServiceの配信対象になるかどうかを制御します。稼働中でも一時的に新しい処理を受け付けられない場合があります。"
+        },
+        {
+          "label": "readinessチェックが失敗するたびにコンテナが再起動する。",
+          "verdict": "avoid",
+          "outcome": "別の障害要因が考えられます。",
+          "explain": "readinessの失敗だけでコンテナは再起動しません。livenessと終了記録を確認してください。"
+        }
+      ]
+    }
+  }
+}
+```
 
+### 食い違う証拠を突き合わせる
+
+新しいPodはmodelの読み込み中に再起動します。一方、古いPodは稼働していますが、queueが飽和していてもリクエストを受けています。起動猶予が短すぎる問題と、容量を見ないreadiness signalは別の原因です。イベントの時刻、ログ、probe結果、endpointへの登録状況を調べます。正常な起動に実測で必要な時間が設定を超えている場合に限り、しきい値を延ばします。初期化が本当に停止している場合は、遅延を延ばすのではなく原因を調べます。飽和時にはreadinessで新しいトラフィックを止め、livenessでは回復不能なプロセス状態を検出します。まず1つのPodでテストし、広範なrolloutの前にready endpointを観察します。
+
+probe endpointは通常負荷で低コストかつ決定的に応答するようにします。依存先の障害で再起動が連鎖しないよう、アプリケーション担当者と応答の意味を確認します。繰り返す失敗を通知し、しきい値を変える前にイベントを調べます。
+
+:::warning よくある落とし穴
 - **遅い起動の待機にlivenessを使う。** Initialization時間には起動 probeを使います。
 - **準備完了状態を再起動条件にする。** 準備完了状態はトラフィックを外し、livenessはコンテナを再起動します。
 - **livenessをremote データベースに依存させる。** 依存先障害時の連鎖再起動を防ぎます。
 - **高負荷処理を行うエンドポイントをprobeする。** Checkを軽量で代表的にします。
 - **推測でしきい値を設定する。** 負荷下の起動と復旧時間を測ります。
 - **probe 成功をfeature correctnessの証拠とみなす。** End-to-end スモークテストとメトリクスを追加します。
+:::
 
-## 試験で問われる観点
+:::predict 1つのPodは読み込み中に再起動し、別の飽和したPodはトラフィックを受けています。どのシグナルを使いますか？
+実測に基づく起動猶予、トラフィック可否を示すreadiness、回復不能な状態を検出するlivenessを使います。
+:::
 
+:::exam-lens 試験で問われる観点
 - 起動、準備完了状態、liveness probeの目的を区別する。
 - アプリケーション失敗モードに合うprobe結果を選ぶ。
 - 準備完了状態のサービスルーティング効果とlivenessの再起動効果を説明する。
 - 依存先基準liveness ループを避ける。
 - 観測した起動とサービス動作に基づいてprobe timingを調整する。
+:::
 
 ## まとめ
 

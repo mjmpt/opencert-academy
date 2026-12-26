@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional insurance company is replacing a policy-quote application before its renewal season. The existing team owns a Java service, a scheduled reconciliation process, and a legacy reporting component that requires a licensed operating system. The service has sharp daytime peaks, while the reconciliation task runs overnight. The platform team needs a design that keeps each workload supportable without forcing all three into the same runtime.
+:::
 
 ## What you need to know
 
@@ -86,22 +86,32 @@ legacy-report: Compute Engine VM
 
 If the quote API later needs coordinated deployments for many services, Kubernetes-native policy, or custom scheduling, evaluate GKE with a representative workload. A rewrite to GKE should solve a specific operational or technical need. Moving because the term “container” appears in both platforms does not demonstrate a benefit.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Choosing GKE for every container. A single stateless HTTP service may need less platform work on Cloud Run.
 - Assuming Cloud Run only accepts source code or only accepts images. It supports source-based deployments for supported environments and container images.
 - Treating a Cloud Run job as a continuously running queue consumer. Select the resource type that matches whether work completes or stays active.
 - Assuming a managed Kubernetes control plane manages application replicas, resource requests, and cluster capacity decisions for you.
 - Moving a legacy VM workload to a container without checking operating system, licensing, filesystem, and startup assumptions.
 - Calling a service highly available because it auto-scales. Availability depends on failure domains, data design, health, and tested recovery behavior.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Infer the platform from workload contract and required control, not from a generic preference for containers.
 - Separate Cloud Run services, jobs, and worker pools by how work starts and ends.
 - Recognize the additional workload and capacity decisions that accompany GKE.
 - Select Compute Engine when the requirement is tied to machine or operating system behavior.
 - Evaluate regional availability across both compute and data dependencies.
+:::
+
+:::predict The incident ticket reports: A checkout service has steady weekday traffic, a sharp lunchtime burst, and a nightly export. The ticket also reports that a recent release changed response time, but the platform team has not yet separated deployment behavior from capacity behavior. Which evidence-led interpretation and next administrative action best separates the competing causes while limiting operational risk?
+The evidence does not yet justify a fixed larger fleet: compare concurrency, cold starts, dependency latency, and scaling around the lunchtime burst, and test one capacity change on a nonproduction revision. Keep the export on a separate finite job path, then shift traffic only against recorded latency, error, and rollback thresholds.
+:::
+
+## Case evidence and resolution
+
+The request trace shows stateless HTTP requests, while the export runs for several minutes and must finish even when no customer request is active. The team compares Cloud Run service, GKE, and Compute Engine. GKE would be reasonable if the application needs Kubernetes APIs, custom scheduling, or coordinated containers. None appears in the deployment manifest. A VM could host the service, but would leave patching and instance lifecycle with this small team. The evidence favors a managed request platform for the front end and a finite job mechanism for the export.
+
+A common competing explanation is that the lunchtime delay proves the service needs a larger fixed fleet. That claim is premature. Compare request concurrency, cold starts, dependency latency, and instance scaling around the actual interval. A database connection pool limit can look like compute saturation. The team changes one variable in a nonproduction revision, watches latency and error rate, then uses a controlled traffic shift. It records the baseline and rollback threshold before raising capacity. The result is a service choice grounded in workload shape, with the export treated as a separate execution pattern.
 
 ## Summary
 

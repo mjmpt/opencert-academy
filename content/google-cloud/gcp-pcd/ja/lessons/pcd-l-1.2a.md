@@ -1,14 +1,39 @@
 ---
 id: pcd-l-1.2a
 exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-1.2
 lang: ja
 title: アプリケーションデータの保持期間と保存場所を管理する
 summary: 削除を防ぐ要件と不要なデータの自動削除を両立させ、組織のポリシーに従って保存場所を制限します。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/storage/docs/lifecycle
+  title: Object Lifecycle Management
+  checked: 2026-12-19
+  expect:
+  - Object Lifecycle Management
+  - lifecycle rule
+- url: https://cloud.google.com/storage/docs/bucket-lock
+  title: Bucket Lock
+  checked: 2026-12-19
+  expect:
+  - retention policy
+  - Bucket Lock
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 住宅ローン処理チームは、Cloud Storageに申請書と審査結果レポートを保存しています。監査要件では、確定レコードを定められた期間変更不可で保持する一方、一時アップロード fragmentは早く削除する必要があります。開発者は現在、古いオブジェクトを広範囲に消す定期スクリプトを使っています。セキュリティ leadは明示的なライフサイクルと保持制御に置き換え、ポリシーが法務および運用要件に合うか確認します。
+:::
 
 ## 押さえておくべきこと
 
@@ -64,22 +89,32 @@ Cloud Storageではライフサイクル managementがバケット内のオブ�
 
 Audit クエリまたは在庫 processでオブジェクト数、最古と最新の日付、保持状態、アクセスポリシーを報告します。チームは定期的に例外をレビューします。保持要件が変わったら、まずポリシー文書を更新し、既存バケット構成を変更できるか判断します。ライフサイクルルールを使ってlocked 保持期間を短縮しようとはしません。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **ライフサイクル delete ルールを保持ポリシーとみなす。** ライフサイクルはactionを自動化し、保持は早期削除を阻止できます。
 - **在庫なしにバケット全体へ保持を適用する。** 一時、確定、派生データを分けます。
 - **レビュー前に保持 periodをlockする。** 元に戻しにくいため範囲と期間を確認します。
 - **保持が機密性も守ると考える。** IAMでアクセスを引き続き制限します。
 - **レコード確定日が重要なのにageを使う。** オブジェクト作成時刻がポリシーのトリガーを表すか確認します。
 - **組織ポリシーとIAMを混同する。** 前者は構成を制約し、後者はプリンシパルにアクセスを付与します。
+:::
 
-## 試験で問われる観点
-
+:::exam-lens 試験で問われる観点
 - ライフサイクルルールをオブジェクト移行および削除要件に合わせる。
 - 保持ポリシーとバケットロックが適する場面を説明する。
 - 継承された組織制約の影響を特定する。
 - 保持、IAM アクセス、組織ポリシーの制御を区別する。
 - Enforceする前にオブジェクト classに対するポリシー範囲をテストする。
+:::
+
+:::predict lifecycle ruleが下書きexportを意図どおり削除しましたが、確定済み記録も保持期限前に削除されたことが記録担当者に分かりました。同じprefixに両方の種類があります。リスクを抑えて原因を区別する証拠と次の管理作業は何ですか？
+draft向けruleのscopeにfinalized recordが同じprefixで含まれた可能性があり、object ageがretentionの起点と異なる可能性もあります。name、version、timestamp、hold、classificationを棚卸しし、承認済み手順で広範なcleanupを止めます。ruleを変更する前に記録管理者とscopeおよびretentionを確認します。
+:::
+
+## ケースの証拠と解決
+
+lifecycle actionとretention制御は異なる目的を扱います。lifecycleは設定条件でオブジェクトを移行または削除できます。retention policyは期間前の削除を防ぎ、holdは選択したオブジェクトを保護できます。オブジェクト名、作成日時、version、hold、業務分類を棚卸しし、bucket範囲とrule条件を確認します。一時データを示していたprefixが確定記録にも再利用された可能性があります。
+
+ruleの経過日数が誤りか、配置が誤りかを検討します。作成日時と記録確定日を比べ、年齢を法的な起算日と決めつけません。承認済み変更手順で広範なcleanupを一時停止し、残存記録を保全して、記録管理責任者に日程を確認します。範囲と期間を確認してからretentionを適用します。Bucket Lockは承認を要する重大な制御として扱います。Organization Policyは許可する構成を制約できますが、ユーザーにアクセス権を付与しません。解決には適切な範囲のlifecycle、retention設計、IAM、監査可能な例外手順が必要です。
 
 ## まとめ
 

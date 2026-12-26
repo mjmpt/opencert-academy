@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A product team tests a container tagged `release-candidate` in staging. Before production, another pipeline rebuilds the same Git commit with a newer base image and overwrites the tag. The new image passes no staging test, but the deployment job sees the familiar tag and proceeds. The release engineer changes the promotion process to pin the digest and record which repository holds each artifact.
+:::
 
 ## What you need to know
 
@@ -77,22 +77,32 @@ Repository cleanup policies should be tested with rollback requirements. A short
 
 If a production deployment must use a different regional repository, copying the image should preserve its digest. The team should verify this after the copy and ensure the production deployment identity can read the destination repository. A regional copy can improve artifact availability and deployment locality, but it does not change application configuration or prove the image was rebuilt safely. Keep provenance tied to the content and record the promotion action.
 
-## Common pitfalls
+### Resolve the competing evidence
 
+A staging record names digest sha256:7ac1, while production requests sha256:91bd under the same tag. A repository copy and a rebuild after testing are both plausible. Compare manifests, build IDs, provenance, and test records. A differing digest means staging evidence does not establish what production will run. Promote the staged digest or test and approve the other artifact. A matching source commit is insufficient because base images and dependencies can change. Record the approved digest, repository path, and deployment identity in the change ticket.
+
+During review, ask the release owner to show the exact digest in the staging deployment record and the production request. If the registry path changes, retain the copy operation and destination read check. This makes the promotion auditable after tags move.
+
+:::warning Common pitfalls
 - **Deploying a mutable tag after testing another image.** Pin the tested digest.
 - **Rebuilding separately for production.** Promote the same artifact that passed staging.
 - **Assuming a tag is immutable because it contains a commit ID.** Enforce or verify overwrite prevention.
 - **Giving every developer write access to release repositories.** Restrict production artifact mutation.
 - **Deleting all previous images during cleanup.** Retain rollback and audit artifacts.
 - **Failing to verify the deployed image reference.** Compare runtime state with the approved digest.
+:::
 
-## Exam focus
+:::predict A production request has the staging tag but another digest. Does staging evidence suffice?
+No. The tag can refer to different builds. Promote the exact digest tested in staging, or verify the new digest through the same review and testing process before release.
+:::
 
+:::exam-lens Exam focus
 - Distinguish mutable tags from immutable image digests.
 - Explain why the same artifact should move through test and production environments.
 - Identify separate writer and reader permissions for Artifact Registry.
 - Validate provenance and deployment evidence against one digest.
 - Preserve known-good images for rollback.
+:::
 
 ## Summary
 

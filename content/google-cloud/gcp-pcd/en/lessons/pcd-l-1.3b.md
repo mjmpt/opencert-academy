@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A meal delivery application stores restaurants, menus, orders, and courier assignments. The first design puts every object in one database table and uses application code to coordinate related writes. A menu update sometimes succeeds while the order snapshot does not, leaving customer support unable to determine which price applied. The team must match data models to access patterns and identify where a transaction is needed.
+:::
 
 ## What you need to know
 
@@ -78,22 +78,30 @@ The exact transaction API depends on the selected datastore. The pattern keeps t
 
 During load testing, the team measures reads and writes by operation instead of testing only a generic throughput. It checks contention on popular inventory items, index costs, data growth, and query patterns. It confirms the chosen database's consistency behavior and geographic configuration with a test that reads immediately after a committed write. The production design records why the datastore fits each access pattern.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Choosing a database from data shape alone.** Map read, write, transaction, and query patterns first.
 - **Putting unbounded child data in one document.** Separate high-volume history into a bounded collection or table.
 - **Updating external services inside a retried transaction.** Use idempotent post-commit workflows.
 - **Assuming every replica returns the latest write.** Check service and read-mode consistency guarantees.
 - **Using an analytics warehouse for every request.** Keep transactional and broad analytical workloads distinct.
 - **Ignoring duplicate writes after retries.** Use idempotency keys and verify retry safety.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match Cloud SQL, Spanner, Firestore, Bigtable, BigQuery, and Cloud Storage to access patterns.
 - Explain how document boundaries and subcollections shape Firestore schemas.
 - Identify when an atomic transaction is needed to preserve an invariant.
 - Distinguish application consistency needs from replication topology.
 - Separate database commits from external side effects and make retries safe.
+:::
+
+### Evidence review
+
+The data model should make the common read and write paths explicit. A document model can group fields commonly retrieved together, while a relational schema can represent relationships and constraints across records. Neither choice eliminates the need to identify invariants. Write down what must be true after each operation, which records change together, and which queries must be efficient. A profile update may be a single document write. A transfer between accounts has a cross-record invariant and needs transaction semantics supported by the selected database. Duplicating a display field can improve reads, but it creates a consistency responsibility. Define which copy is authoritative and how updates repair derived values. Review expected contention as well: a frequently updated shared counter can become a hotspot even if the schema looks simple. Validate the model with representative query and write tests.
+
+:::predict Two account records show a transfer debit, but the credit is absent after an application timeout. Should the team add a retry to the second write or use a transaction boundary?
+Use a transaction boundary that covers both account changes, with retry behavior appropriate to the database transaction API. Retrying only the credit can duplicate funds if the first request partially succeeded. Confirm atomic behavior and make the operation idempotent where required.
+:::
 
 ## Summary
 

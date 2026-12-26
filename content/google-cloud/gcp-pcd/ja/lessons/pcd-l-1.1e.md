@@ -1,14 +1,39 @@
 ---
 id: pcd-l-1.1e
 exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-1.1
 lang: ja
 title: リージョン間の通信とデータの切り替えを計画する
 summary: 障害時のトラフィックの経路とデータの複製先を照らし合わせ、復旧できる範囲を確認します。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/load-balancing/docs/load-balancing-overview
+  title: Cloud Load Balancing overview
+  checked: 2026-12-19
+  expect:
+  - A load balancer distributes user traffic
+  - single anycast IP address
+- url: https://cloud.google.com/spanner/docs/instance-configurations
+  title: Spanner instance configurations
+  checked: 2026-12-19
+  expect:
+  - regional
+  - multi-region
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 旅行会社は、地域障害で発券が止まらないよう、2つのリージョンで予約サービスを運用しています。グローバルロードバランサーは正常なバックエンドへ利用者を誘導できますが、予約データベースには単一リージョンのprimaryしかありません。運用レビューで、computeはデータを一貫して提供できるより早くフェイルオーバーできるという設計上の穴が見つかりました。チームはmulti-リージョンの耐障害性を説明する前に、ルーティング、ストレージ、復旧目標を整合させる必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -59,22 +84,32 @@ Recovery: restore primary only after replication and routing are reconciled
 
 Canary リリースには別のchange planを使います。少数割合のトラフィックを候補リビジョンへ送り、遅延とエラーを比較します。レビュー後にのみ割合を増やします。ロールバックに備えて以前のリビジョンを利用可能に保ちます。Disaster 復旧 planではリリース用トラフィック分割を唯一の復旧制御として再利用しません。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **グローバルルーティングがグローバルデータも提供すると考える。** 各依存先の複製と復旧モデルを確認します。
 - **トラフィック分割をフェイルオーバーと呼ぶ。** リリース時のカナリアリリースと障害ルーティングは目的が違います。
 - **Liveness probeをサービス全体の健全性テストに使う。** 重要なリクエスト経路を処理できるか確認します。
 - **データ authority確認前にフェイルオーバーする。** データベースの文書化されたpromotion手順に従います。
 - **Compute restartだけをテストする。** リージョン喪失、ID、ネットワーク、データ、照合を一緒に演習します。
 - **正常応答なら書き込み欠損がないと考える。** RPOを検証し、永続化レコードを比較します。
+:::
 
-## 試験で問われる観点
-
+:::exam-lens 試験で問われる観点
 - グローバルロードバランサーのトラフィック制御と、提供できないものを説明する。
 - リリーストラフィック分割と健全性基準のフェイルオーバーを区別する。
 - 一貫性と復旧要件からリージョン単位のとmulti-リージョンのデータ設計を比べる。
 - 具体的な障害にRTOとRPOを適用する。
 - Failover planにアプリケーション依存先とデータ検証を含める。
+:::
+
+:::predict リージョン障害中も公開エンドポイントには到達できますが、影響地域の顧客はcheckoutを完了できません。ロードバランサーのhealth表示は正常で、DB書き込みエラーは増えています。リスクを抑えて原因を区別する証拠と次の管理作業は何ですか？
+load balancer probeがgreenでも、DB write pathの可用性は証明されません。trafficを移す前にregionごとのwrite healthとreplication stateを確認します。文書化されたfailover手順に従い、移行先のcapacityとidempotent retryを確認し、write成功とerrorの安定を復旧判定に使います。
+:::
+
+## ケースの証拠と解決
+
+グローバルfrontendはリクエストをルーティングできますが、可用性は必要なすべてのbackendとデータ経路に依存します。どのリージョンが配信中か、書き込みを受け付ける場所、DB構成が想定するリージョン障害動作を支えるかを確認します。frontend probeが正常でも重要な書き込み依存先は失敗し得ます。トラフィック移動前にルーティング変更とDB健全性を調べます。
+
+全トラフィックを別リージョンへ送る案は、移行先の容量とDBレプリケーション、書き込み動作が要件を満たす場合に限り安全です。すべての書き込みを再試行すると、最初の試行がコミット済みで応答だけ失われた場合に取引が重複する可能性があります。文書化されたfailover手順に従い、レプリケーション状態とアプリケーションの冪等性を確認し、機能縮退を伝えます。traffic splittingは段階的リリース用で、災害時failoverとは別です。復旧証拠には書き込み成功、レプリケーション状態、安定したエラー率を含めます。
 
 ## まとめ
 

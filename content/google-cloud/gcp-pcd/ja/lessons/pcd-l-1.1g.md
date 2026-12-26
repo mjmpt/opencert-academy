@@ -1,13 +1,38 @@
 ---
 id: pcd-l-1.1g
 exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-1.1
 lang: ja
 title: ジョブの実行時刻を決め、HTTP処理をキューに入れる
 summary: 定期実行と個別の処理を区別し、Cloud Scheduler、Cloud Tasks、Cloud Runジョブを使い分けます。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/scheduler/docs/overview
+  title: Cloud Scheduler overview
+  checked: 2026-12-19
+  expect:
+  - scheduled units of work
+  - regular intervals
+- url: https://cloud.google.com/tasks/docs/dual-overview
+  title: Cloud Tasks overview
+  checked: 2026-12-19
+  expect:
+  - Cloud Tasks
+  - outside of your main application flow
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## シナリオ
-
+:::brief シナリオ
 写真マーケットプレイスでは、購入のたびに画像のサムネイル生成を依頼します。画像処理が遅く、同期的に処理する購入リクエストがタイムアウトすることがあります。経理チームは、毎晩決まった時刻に照合処理も実行する必要があります。プラットフォーム担当者は、リクエストごとの遅延処理と定期処理を分け、処理完了まで実行するコンピューティング方式を選ばなければなりません。
+:::
 
 ## 押さえておくべきこと
 
@@ -66,22 +91,79 @@ Cloud Scheduler at night
 
 定期処理では、タイムゾーンと夏時間の扱いを運用手順書に明記します。現地の営業日ごとのスケジュールと、UTCで一定間隔のスケジュールは同じではありません。対象側はどの期間を処理したか記録し、他の期間に影響せず安全に再実行できるようにします。Schedulerの起動が業務処理の完了を意味すると考えず、起動漏れや重複実行を監視します。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **遅いバックグラウンド処理を利用者のリクエスト内で実行する。** キューに登録するかスケジュールし、応答を早く返します。
 - **利用者の操作ごとに必要な永続キューとしてSchedulerを使う。** 遅延する個別タスクにはCloud Tasksを使います。
 - **スケジュール対象は必ず一度だけ起動すると考える。** 起動が重複しても安全にします。
 - **有限のバッチ処理に常にサービスを使う。** Cloud Run jobsを検討します。
 - **容量が限られたデータベースにタスクを並列投入しすぎる。** 下流の処理能力に合わせて並列度を制限します。
 - **キューの滞留や再試行を無視する。** 遅延と繰り返す失敗を監視します。
+:::
 
-## 試験で問われる観点
-
+:::exam-lens 試験で問われる観点
 - Cloud Scheduler、Cloud Tasks、Pub/Sub、Cloud Run jobsの役割を区別する。
 - 定期処理、遅延タスク、イベント配信、有限処理に合うサービスを選ぶ。
 - 呼び出し元IDと実行時IDを分け、認証が必要な対象を構成する。
 - 再試行される起動に対して冪等なハンドラーを設計する。
 - 並列度を制限し、完了状況と滞留を監視する。
+:::
+
+:::predict スケジュール済みレポートが遅れることがあり、緊急の顧客refreshが重複することもあります。Schedulerログはdispatch成功を示し、対象endpointは断続的な503を返します。リスクを抑えて原因を区別する証拠と次の管理作業は何ですか？
+dispatchログが示すのはSchedulerが対象リクエストを開始したことだけです。refresh業務IDをCloud Tasksの配信試行とworker完了記録に照合し、reconciliation jobの所要時間と重複実行を確認します。503の間はrefreshを冪等にし再試行を制限します。夜間scheduleは有限のreconciliation開始に使い、期間ごとの完了記録を持つCloud Run jobで処理します。
+:::
+
+```oca-lab
+{
+  "id": "gcppcd-scheduled-work-branch",
+  "type": "branch",
+  "title": "遅延処理とスケジュール処理を切り分ける",
+  "prompt": "夜間レポートが遅れ、顧客refreshが重複します。Schedulerはdispatch成功を報告し、対象は断続的な503を返しています。",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "管理者が最初に調べるべきことは何ですか？",
+      "choices": [
+        {
+          "label": "直ちに再試行数を増やし、レポートworkerを増やす。",
+          "verdict": "avoid",
+          "outcome": "対象が失敗中に負荷を増やす可能性があります。",
+          "explain": "断続的な503だけでは過負荷、重複配信、job時間のどれが原因か分かりません。"
+        },
+        {
+          "label": "refresh業務IDをtask配信試行とworker完了に照合し、レポートjobの所要時間と重複を調べる。",
+          "next": "mitigation",
+          "verdict": "best",
+          "outcome": "配信、重複処理、バッチ遅延を記録で区別できます。",
+          "explain": "Schedulerのdispatch成功は作業完了を示しません。再試行や同時実行設定を変える前に相関を取り、障害境界を特定します。"
+        }
+      ]
+    },
+    "mitigation": {
+      "prompt": "503後にtaskが再配信され、夜間reconciliationは有限処理と分かりました。安全なサービス設計は何ですか？",
+      "choices": [
+        {
+          "label": "refreshを冪等にして再試行を制限し、scheduleからCloud Run jobを開始して期間ごとの完了を記録する。",
+          "verdict": "best",
+          "outcome": "再配信を安全に収束させ、レポート完了を観測できます。",
+          "explain": "Cloud Tasksは遅延HTTP処理に、Cloud Run jobは定期scheduleで開始する有限処理に適します。"
+        },
+        {
+          "label": "短いScheduler HTTPリクエスト内で全reconciliationを行い、dispatch成功を完了として扱う。",
+          "verdict": "avoid",
+          "outcome": "長い処理はtimeoutし、dispatch成功でも追跡不能になり得ます。",
+          "explain": "対象は実際の完了を報告する必要があり、有限バッチを短いリクエストの継続に依存させるべきではありません。"
+        }
+      ]
+    }
+  }
+}
+```
+
+## ケースの証拠と解決
+
+定期起動、遅延task配信、有限実行を分けます。Cloud Schedulerはscheduleでtargetを呼び出し、Cloud Tasksは再試行制御付きで後からHTTP taskを配信します。Cloud Run jobsは完了まで実行する有限処理に適します。dispatch成功ログはレポート完了を示しません。workerには観測可能な完了記録と再試行安全性が必要です。
+
+重複refreshは呼び出し元の再試行、task再配信、scheduleの二重実行で起きた可能性があります。安定した業務リクエストIDをtask名と実行記録に照合します。refreshを冪等にし、再試行を制限して、尽きた試行を監視します。503中に再試行を増やすと過負荷を悪化させるため避けます。定期レポートではtimezoneと実行時間の重なりを確認します。時間要件に合わせてtriggerを選び、観測された障害に合わせて処理と冪等性を設計します。
 
 ## まとめ
 

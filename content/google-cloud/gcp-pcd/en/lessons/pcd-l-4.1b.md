@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A food delivery platform publishes an order event after checkout. The billing service and dispatch service consume the event independently. During a subscriber deployment, some messages are delivered again, and a dispatch creates duplicate courier assignments. The team must preserve independent processing while making consumers safe under redelivery.
+:::
 
 ## What you need to know
 
@@ -82,22 +82,73 @@ Ordering can create a hot key if one entity produces a very large share of event
 
 A subscriber should expose enough operational state to tell whether it is keeping pace. Record successful messages, transient failures, permanent failures, and processing latency. Avoid logging full message bodies when they contain personal or financial data. Use event IDs and sanitized attributes to investigate a specific delivery. Access to dead-letter messages should follow the same data classification and retention rules as the original topic.
 
-## Common pitfalls
+:::predict One publish record corresponds to three delivery attempts; the downstream write timed out before acknowledgement. What should the operator verify?
+Correlate publish, delivery, acknowledgement, and write records for the message ID, then verify idempotent processing. At-least-once delivery can repeat work when acknowledgement does not complete. The timeout makes that path plausible. Correlated records establish sequence, and idempotency limits repeated side effects.
+:::
 
+```oca-lab
+{
+  "id": "pubsub-redelivery-review",
+  "type": "branch",
+  "title": "Review a redelivery incident",
+  "prompt": "Choose the safest evidence-led response at each stage.",
+  "start": "delivery",
+  "nodes": {
+    "delivery": {
+      "prompt": "One publish record corresponds to three delivery attempts. The downstream write timed out before acknowledgement. What should be verified?",
+      "choices": [
+        {
+          "label": "Delete the backlog and increase parallel consumers immediately.",
+          "verdict": "avoid",
+          "outcome": "Evidence is discarded and pressure may rise",
+          "explain": "Deleting messages can lose work. More consumers can increase downstream pressure while acknowledgement failure remains unexplained."
+        },
+        {
+          "label": "Correlate publish, delivery, acknowledgement, and write records, then verify idempotent processing.",
+          "verdict": "best",
+          "outcome": "Redelivery is separated from duplicate publish",
+          "explain": "At-least-once delivery can repeat work after incomplete acknowledgement. Correlated records establish sequence, and idempotency limits repeated side effects.",
+          "next": "ack"
+        }
+      ]
+    },
+    "ack": {
+      "prompt": "The write succeeds, but a retry repeats the same message. What should be checked before wider rollout?",
+      "choices": [
+        {
+          "label": "Confirm repeated delivery cannot repeat the downstream side effect, then deploy the idempotency fix gradually while monitoring acknowledgements and backlog.",
+          "verdict": "best",
+          "outcome": "Repeated delivery becomes safe and observable",
+          "explain": "Successful writes do not prove retries are harmless. Test duplicate handling with a bounded case and monitor delivery attempts and backlog."
+        },
+        {
+          "label": "Disable retries so no message can be delivered twice.",
+          "verdict": "avoid",
+          "outcome": "Transient failures may become lost work",
+          "explain": "Removing retries does not repair acknowledgement behavior and can prevent recovery from transient failures."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Using one subscription for independent fan-out.** Give each independent consumer its own subscription.
 - **Assuming messages arrive exactly once and in order by default.** Design for redelivery and unordered delivery.
 - **Acknowledging before durable work completes.** Persist or hand off work before acknowledgment.
 - **Repeating side effects on retry.** Deduplicate using stable event IDs.
 - **Using ordering for all messages.** Apply it only where per-key order is required.
 - **Ignoring backlog age.** Monitor delay and failure trends, not only message count.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain topics and subscriptions and distinguish fan-out from worker competition.
 - Select push or pull based on receiver behavior and flow-control needs.
 - Design for acknowledgment, redelivery, and idempotency.
 - Identify when ordering keys are required.
 - Monitor backlog, failed delivery, and subscriber capacity.
+:::
 
 ## Summary
 

@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A consulting company has developers who need to inspect Cloud Run logs and make small configuration changes from customer environments. A separate team builds a large application that requires a consistent IDE, pinned language tools, and access to private dependencies. The manager considers giving everyone a persistent virtual machine, but wants to use a managed development environment where it reduces maintenance and risk.
+:::
 
 ## What you need to know
 
@@ -80,22 +80,79 @@ For a distributed team, a managed workstation can also reduce the number of copi
 
 The manager can use separate configurations for a lightweight shell-oriented task and a resource-intensive application. Avoid a one-size-fits-all machine type if build workloads vary widely. Record expected startup time and monthly use, then review cost and developer feedback. A standardized development environment is useful only when it remains responsive enough for the tasks the team performs.
 
-## Common pitfalls
 
+```oca-lab
+{
+  "id": "gpcd-21b-workspace-fit",
+  "type": "branch",
+  "title": "Match workspace to operating needs",
+  "prompt": "Use the team requirements to choose a managed development environment.",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "A developer needs a short gcloud query and no project files. A separate service team needs a pinned toolchain, persistent project workspace, and controlled network access.",
+      "choices": [
+        {
+          "label": "Give every developer one persistent workstation with broad project permissions.",
+          "verdict": "avoid",
+          "outcome": "Short administrative checks now require overprivileged workstations.",
+          "explain": "This adds unnecessary persistence and broad access to the short task, while permissions should follow job needs. Match each environment and identity to its use."
+        },
+        {
+          "label": "Use Cloud Shell for the short query and evaluate Cloud Workstations for the recurring, controlled team environment.",
+          "next": "decision",
+          "verdict": "best",
+          "outcome": "Each developer gets an environment suited to the task.",
+          "explain": "The needs differ in duration, persistence, and environment control. Separate workspace choices can meet them without adding lifecycle management to a one-time task."
+        }
+      ]
+    },
+    "decision": {
+      "prompt": "A workstation image update is planned. Several developers have uncommitted changes in persistent home directories.",
+      "choices": [
+        {
+          "label": "Delete all workstation disks immediately because source control should contain every file.",
+          "verdict": "avoid",
+          "outcome": "Uncommitted changes may be lost.",
+          "explain": "That assumption can destroy uncommitted work and local configuration. Confirm backup and recovery before deleting persistent state."
+        },
+        {
+          "label": "Inventory and preserve required work, communicate the lifecycle change, then roll out the image update with a recovery path.",
+          "verdict": "best",
+          "outcome": "Local work can be recovered before retirement.",
+          "explain": "Persistence creates an operational responsibility. Verify where source is stored and how the update affects developer state."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Google Cloud administration exercise. Google Cloud is a trademark of Google LLC. OpenCert Academy is not affiliated with Google."
+}
+```
+
+:::warning Common pitfalls
 - **Confusing Cloud Shell with a persistent build server.** Keep releases in repeatable CI.
 - **Running commands against the wrong project.** Confirm the active account and project before changes.
 - **Allowing manual workstation setup to become a dependency.** Put project setup in source control.
 - **Leaving expensive workstations running without a policy.** Set lifecycle behavior and monitor use.
 - **Using developer permissions as the production runtime identity.** Separate human and workload principals.
 - **Keeping production tokens in shell startup files.** Use approved identity mechanisms and remove stale credentials.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select Cloud Shell for interactive cloud tasks and Workstations for standardized development environments.
 - Identify the benefits and operational costs of persistent managed workspaces.
 - Separate developer, build, and application runtime identities.
 - Keep environment setup reproducible from source control.
 - Confirm project context before running administrative commands.
+:::
+
+### Evidence review
+
+Choose a workspace by matching the task to persistence and control needs. Cloud Shell is convenient for short command-line administration and provides a managed environment with Google Cloud CLI access. A team that needs repeatable project dependencies, a configured editor, and controlled workstation lifecycle may need Cloud Workstations. A browser-based environment does not automatically make data handling appropriate. Review identity, network access, storage persistence, idle behavior, and organization policy. Decide where source files live and how they are backed up. A developer who loses a temporary home directory should not lose the only copy of a change. Conversely, persistent workspace storage can retain sensitive material longer than intended. Standardize tool versions where build reproducibility matters, and keep production deployment permissions separate from routine editing access. Test the actual onboarding path with a least-privileged developer identity.
+
+:::predict A developer needs a one-time gcloud query and has no project-specific IDE dependencies. A second team must use a pinned toolchain and private network access every day. Should both teams be moved to the same persistent workstation image?
+No. Cloud Shell fits the short administrative query, while Cloud Workstations is a stronger match for the controlled, recurring environment. Confirm each team’s access and persistence requirements rather than standardizing on a tool that adds unnecessary lifecycle overhead.
+:::
 
 ## Summary
 

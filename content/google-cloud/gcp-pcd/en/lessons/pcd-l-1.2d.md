@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A clinical document service runs on Cloud Run and reads protected files from Cloud Storage. The service needs requests from an internal portal and a private batch processor, but the default public endpoint is reachable from the internet. The security architect must restrict ingress and reduce the chance that a compromised workload can send sensitive data to an unintended Google Cloud project.
+:::
 
 ## What you need to know
 
@@ -77,22 +77,30 @@ Map network flows from each caller to each service before choosing a control. Re
 
 Apply one restriction at a time in a test environment and inspect denied requests. A network deny, IAM deny, and perimeter violation can look similar to the application if errors are not captured. Use audit logs and policy diagnostics to identify the layer. Keep a reviewed emergency procedure for temporarily adjusting a rule, with an owner and expiration, so incident response does not create permanent broad access.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Equating internal ingress with authentication.** Keep IAM invocation checks.
 - **Restricting ingress without mapping caller routes.** Test every intended client path.
 - **Treating VPC Service Controls as a replacement for IAM.** Use both controls for their own purposes.
 - **Assuming a service perimeter protects unsupported services.** Check service coverage and documented limits.
 - **Blocking observability or backup traffic unintentionally.** Test operational paths before enforcement.
 - **Allowing all egress to fix one integration.** Identify and permit required destinations deliberately.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish ingress, IAM, firewall, egress, and service perimeter controls.
 - Select network restrictions from the workload's caller and data paths.
 - Explain how VPC Service Controls can reduce exfiltration risk.
 - Diagnose a denied request by checking layers independently.
 - Preserve necessary deployment, logging, and backup paths.
+:::
+
+### Evidence review
+
+A change review should compare the intended path with observed traffic. For this service, capture the caller identity, source network, destination service, and result for portal and batch requests before and after the ingress change. A successful request from an administrator workstation is weak evidence because that workstation may use a different route and identity. The batch job is a separate caller and needs its own test. If portal requests succeed while batch requests fail, first compare their network path and Invoker identity rather than widening ingress for every source. If both reach the service but object reads fail, investigate the runtime identity and perimeter path. Keep a rollback condition tied to a measured failure, and restore only the specific rule required by the approved design.
+
+:::predict The portal request succeeds from its approved internal route. The batch job receives a Cloud Run denial after the ingress setting changes, while its service identity still has Invoker permission. Which evidence should the operator compare first, and should the service be opened to all sources?
+Compare the batch job route and the configured internal ingress path. Do not open the service broadly. Confirm whether the batch execution originates through a supported internal path, then check the request identity and logs. IAM permission cannot create network reachability, and network reachability cannot replace IAM authorization.
+:::
 
 ## Summary
 

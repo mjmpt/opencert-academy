@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A commercial property service processes a signed lease through several systems. It writes the document to storage, requests a fraud review, updates a tenant record, and sends a confirmation. A single Cloud Run handler makes every call synchronously, so a temporary failure forces the user to retry the whole workflow. The architecture team wants each step, retry policy, and execution state to be visible.
+:::
 
 ## What you need to know
 
@@ -91,22 +91,32 @@ Workflows also provides an execution history that helps an operator identify the
 
 The team defines a compensation action for each step with a side effect. If a confirmation message is sent after the tenant record is updated, the workflow should not send it again when a later analytics call fails. Some processes are naturally forward-only and require a manual review instead of automatic rollback. Document those choices in the workflow definition and runbook. A process should report an incomplete state clearly rather than returning success after a failed critical action.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Putting heavy compute in a workflow step.** Call a service or job and orchestrate its result.
 - **Retrying every operation without considering side effects.** Use idempotency or status checks.
 - **Using Scheduler to express a multi-step process.** Schedule a workflow, then coordinate steps in Workflows.
 - **Giving the workflow project-wide permissions.** Scope its identity to target operations.
 - **Logging sensitive data in execution arguments.** Pass identifiers and protected references.
 - **Treating a failed step as a successful business outcome.** Define explicit compensation and manual review paths.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select Workflows for managed multi-step orchestration.
 - Distinguish Workflows from Scheduler and Pub/Sub.
 - Configure authenticated HTTP calls and least-privilege workflow identity.
 - Make retries safe for operations with side effects.
 - Use execution history to diagnose and resume business processes.
+:::
+
+:::predict The incident ticket reports: A nightly provisioning flow creates a project, applies a policy, and sends an approval request. The run failed after the policy call timed out, but the target system shows the policy may have been applied. Which evidence-led interpretation and next administrative action best separates the competing causes while limiting operational risk?
+The timeout leaves the policy outcome uncertain, so inspect the workflow step, request ID, audit record, and actual target state before replaying it. Add a state check and supported stable operation key, then test partial failure and retry in nonproduction; classify the run as applied, not started, or uncertain.
+:::
+
+## Case evidence and resolution
+
+Workflows provides an execution record for a defined sequence, but a timeout does not prove that the called service made no change. The operator inspects the execution step, request identifier, target resource state, and retry behavior before replaying. If the operation is safe to repeat, a retry can recover. If it is not, the workflow should query or reconcile state before issuing the action again.
+
+A competing explanation is that the workflow identity lost permission. The team checks the actual error class and audit record rather than inferring authorization failure from a timeout. It verifies that the workflow service account has only the required permissions on the target APIs. The resolution adds an explicit state check and a stable operation key where the target API supports it, then tests both success and partial failure in a nonproduction environment. The schedule or event trigger starts work; it does not replace execution-state handling. The runbook records how an operator distinguishes not-started, applied, and uncertain outcomes.
 
 ## Summary
 

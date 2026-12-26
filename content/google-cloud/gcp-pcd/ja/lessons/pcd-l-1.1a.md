@@ -1,14 +1,45 @@
 ---
 id: pcd-l-1.1a
 exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-1.1
 lang: ja
 title: アプリケーションに合う実行基盤を選ぶ
 summary: 処理の起動条件や運用上の要件から、Cloud Run、GKE、Compute Engineを使い分けます。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/run/docs/overview/what-is-cloud-run
+  title: What is Cloud Run (Google Cloud)
+  checked: 2026-12-19
+  expect:
+  - fully managed application platform
+  - You don't have to create a cluster
+- url: https://cloud.google.com/kubernetes-engine/docs/concepts/kubernetes-engine-overview
+  title: GKE overview (Google Cloud)
+  checked: 2026-12-19
+  expect:
+  - GKE overview
+  - containerized applications at scale
+- url: https://cloud.google.com/compute/docs/instances
+  title: Compute Engine instances (Google Cloud)
+  checked: 2026-12-19
+  expect:
+  - virtual machine (VM) or bare metal instance
+  - Google Cloud CLI
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域保険会社は、更新時期を迎える前に保険料見積もりアプリケーションを刷新しています。チームが管理するのは、Javaサービス、夜間に動く照合作業、ライセンス対象のOSが必要な旧式のレポート機能です。見積もりサービスの負荷は日中に急増し、照合作業は夜間に実行されます。各ワークロードを同じ実行環境に押し込まず、運用可能な基盤をそれぞれ選ぶ必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -66,22 +97,32 @@ legacy-report: Compute Engine VM
 
 見積もりAPIが後に複数サービスの協調デプロイ、Kubernetes固有のポリシー、独自スケジューリングを必要とするなら、代表的なワークロードでGKEを評価します。GKEへの書き換えは、具体的な技術要件または運用要件を解決するときに行います。どちらも「コンテナ」という言葉を使うというだけでは、移行の根拠になりません。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - すべてのコンテナをGKEに配置することです。単一のステートレスHTTPサービスはCloud Runのほうが運用負荷を抑えられる場合があります。
 - Cloud Runはソースだけ、またはイメージだけを受け付けると思い込むことです。対応環境ではソースデプロイができ、コンテナイメージも使用できます。
 - Cloud Runジョブを常時稼働するキュー処理として扱うことです。処理が完了して終了するかどうかに合うリソース種別を選びます。
 - Kubernetesのマネージドコントロールプレーンが、アプリケーションのレプリカ、リソースリクエスト、クラスタ容量の判断まで管理すると考えることです。
 - OS、ライセンス、ファイルシステム、起動方法を確認せず、旧式VMをコンテナへ移行することです。
 - 自動スケールだけで高可用性が得られると考えることです。可用性には障害範囲、データ設計、健全性、復旧テストも関係します。
+:::
 
-## 試験で問われる観点
-
+:::exam-lens 試験で問われる観点
 - コンテナに対する一般的な好みではなく、ワークロードの契約と必要な制御から基盤を選びます。
 - Cloud Runサービス、ジョブ、ワーカープールを処理の開始と終了の違いで区別します。
 - GKEを使う場合に増えるワークロードおよび容量の判断を認識します。
 - マシンやOSの動作が要件になる場合にCompute Engineを候補にします。
 - コンピューティングだけでなくデータ依存先も含めてリージョン可用性を評価します。
+:::
+
+:::predict インシデントチケットには、平日の安定したトラフィック、昼休みの急増、夜間エクスポートがあるチェックアウトサービスについて記載されています。リリース後に応答時間が変わりましたが、デプロイ動作と容量の影響は未分離です。リスクを抑えつつ原因を区別できる、証拠に基づく解釈と次の管理作業は何ですか？
+昼休みの急増だけでは固定fleetの拡大を正当化できません。その時間帯のconcurrency、cold start、dependency latency、scalingを比較し、nonproduction revisionで容量変更を1つだけ試します。exportは独立した有限時間のjob経路に分け、記録したlatency、error、rollbackのしきい値に基づいてtrafficを移します。
+:::
+
+## ケースの証拠と解決
+
+トレースではステートレスHTTPリクエストと、顧客リクエストがなくても完了が必要な数分間のエクスポートが確認できます。Cloud Runサービス、GKE、Compute Engineを比較します。Kubernetes APIやカスタムスケジューリングの要件はマニフェストになく、VMでは小規模チームがパッチとインスタンス運用を担います。フロントエンドにはマネージドなリクエスト基盤、エクスポートには有限のジョブ実行方式が適切です。
+
+昼休みの遅延が固定フリート拡大の証拠だという結論は早計です。同じ時間帯のリクエスト同時実行数、コールドスタート、依存先遅延、インスタンススケーリングを比較します。DB接続プールの上限もコンピューティング飽和のように見えます。非本番リビジョンで一つの変数を変え、遅延とエラー率を確認してからトラフィックを制御して切り替えます。容量を増やす前にベースラインとロールバック基準を記録します。
 
 ## まとめ
 

@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A mortgage processing team stores uploaded applications and generated decision reports in Cloud Storage. Auditors require finalized records to remain unchanged for a defined period, while temporary upload fragments should be removed quickly. Developers currently delete old objects with a broad scheduled script. The security lead replaces that script with explicit lifecycle and retention controls and checks that the policy matches legal and operational requirements.
+:::
 
 ## What you need to know
 
@@ -84,22 +84,32 @@ Retention rules should be tested against object generations and lifecycle transi
 
 An organization may need to preserve data for a legal hold that is longer than its ordinary schedule. Keep the legal hold process separate from routine lifecycle automation. Confirm how a hold interacts with bucket retention policy and object deletion. A staff member should not be able to remove a hold as part of normal application operation. Record who can change the retention configuration and alert on policy changes.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating a lifecycle delete rule as a retention policy.** Lifecycle automates actions; retention can prevent early deletion.
 - **Applying retention to a bucket without inventory.** Separate temporary, finalized, and derived data.
 - **Locking a retention period before review.** Confirm scope and duration because the operation is difficult to reverse.
 - **Assuming retention means confidentiality.** Continue to restrict access with IAM.
 - **Using age when record finalization date matters.** Verify that object creation time represents the policy trigger.
 - **Confusing Organization Policy with IAM.** One constrains configurations; the other grants principals access.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match lifecycle rules to transition and deletion requirements.
 - Explain when retention policies and Bucket Lock are appropriate.
 - Identify the effect of inherited organization constraints.
 - Distinguish retention, IAM access, and organization policy controls.
 - Test policy scope against object classes before enforcing it.
+:::
+
+:::predict The incident ticket reports: A records team finds that a lifecycle rule deleted draft exports as intended, but a finalized record was also removed before its retention date. The bucket contains both object classes under the same prefix. Which evidence-led interpretation and next administrative action best separates the competing causes while limiting operational risk?
+The shared prefix may have put finalized records inside the draft rule scope, while object age may also differ from the retention trigger. Inventory names, versions, timestamps, holds, and classifications, pause broad cleanup through the approved path, and have the records owner confirm scope and retention before changing the rule.
+:::
+
+## Case evidence and resolution
+
+Lifecycle actions and retention controls answer different questions. Lifecycle can transition or delete objects according to configured conditions. A retention policy prevents deletion before its period expires, while holds can preserve selected objects. The team inventories object names, creation times, versions, holds, and business classification, then checks the exact bucket scope and rule conditions. A prefix that once meant temporary may have been reused for finalized records.
+
+The team considers whether the rule age is wrong or whether object placement is wrong. It compares creation timestamps and the record finalization date rather than assuming age represents the legal trigger. It pauses broad cleanup through the approved change path, preserves remaining records, and has the records owner confirm the schedule. A retention period is applied only after scope and duration review; Bucket Lock is treated as a consequential control requiring approval. Organization Policy can constrain allowed configurations but does not itself grant users access. Resolution therefore combines correctly scoped lifecycle behavior, retention design, IAM, and an auditable exception process.
 
 ## Summary
 

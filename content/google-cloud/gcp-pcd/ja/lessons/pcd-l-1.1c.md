@@ -1,14 +1,50 @@
 ---
 id: pcd-l-1.1c
 exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-1.1
 lang: ja
 title: 応答時間と処理能力を考慮してトラフィックを切り替える
 summary: キャッシュやセッションの扱いを決め、新しいリビジョンに送るリクエストを段階的に増やします。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/load-balancing/docs/load-balancing-overview
+  title: Cloud Load Balancing overview (Google Cloud)
+  checked: 2026-12-19
+  expect:
+  - A load balancer distributes user traffic
+  - single anycast IP address
+- url: https://cloud.google.com/run/docs/configuring/session-affinity
+  title: Set session affinity for services (Google Cloud)
+  checked: 2026-12-19
+  expect:
+  - route sequential requests from a client to the same Cloud Run revision instance
+  - traffic splitting
+- url: https://cloud.google.com/run/docs/rollouts-rollbacks-traffic-migration
+  title: Rollouts, rollbacks, and traffic migration (Google Cloud)
+  checked: 2026-12-19
+  expect:
+  - Gradual roll out for revisions
+  - percentages must add up to 100
+- url: https://cloud.google.com/memorystore/docs/redis
+  title: Memorystore for Redis documentation (Google Cloud)
+  checked: 2026-12-19
+  expect:
+  - Memorystore for Redis
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 チケット販売会社では、大型イベントの発売前にページ表示が遅くなります。製品チームはインスタンスを追加し、繰り返される読み取りを速くし、未検証の変更を全購入者に公開せずに新しい購入手続きリビジョンをリリースしたいと考えています。変更審査では、以前のバージョンに戻す方法と、利用増加によってデータベースを過負荷にしない根拠も必要です。
+:::
 
 ## 押さえておくべきこと
 
@@ -72,22 +108,32 @@ gcloud run services update-traffic checkout \
 
 実行前に、デプロイ出力とconsoleで実際のリビジョン名を確認します。トラフィック割合の合計は100でなければなりません。session affinityを有効にしている場合、cookieに基づくルーティングを踏まえて割合を解釈します。最後に最大インスタンス数でデータベース接続枠を検証します。段階的リリースでも、新リビジョンが拡張すればすべてのインスタンスが接続を開始する可能性があります。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - アプリケーション層がボトルネックと確認する前にインスタンスを増やすことです。遅延と飽和のデータで制約となる依存先を調べます。
 - キャッシュを永続ストレージとして扱うことです。正本データは適切なデータストアに置き、キャッシュ invalidationを定めます。
 - インスタンス停止後もsession affinityで状態が維持されると期待することです。重要なセッションデータは共有された永続サービスに保存します。
 - アプリケーションの自動スケールで接続数が増えることを無視することです。下流側の容量からインスタンス上限を設定します。
 - グローバルロードバランサーで単一リージョンのデータストアも復旧できると思うことです。データ複製とフェイルオーバーは別に設計しテストします。
 - スキーマ互換性を確認せずにトラフィックを戻すことです。ロールバックしたコードが新リビジョンの書き込んだデータを読めない場合があります。
+:::
 
-## 試験で問われる観点
-
+:::exam-lens 試験で問われる観点
 - 遅延がネットワーク配置、コンピューティング飽和、依存サービスのどこから生じるかを見分けます。
 - クライアントのアクセス方式とルーティング要件に合うグローバル、リージョン単位の、外部、内部負荷 balancingを選びます。
 - キャッシュの利点と一貫性のトレードオフを説明し、affinityと永続セッションストレージを区別します。
 - 負荷テストと下流容量からインスタンスおよびリソース上限を設定します。
 - サービス指標を監視しながら段階的にトラフィックを割り当て、ロールバックを計画します。
+:::
+
+:::predict リリース後、1エンドポイントのp95遅延が220 msから1.4秒に上昇しました。ロードバランサーのバックエンドは正常、キャッシュヒット率は低下し、DBクエリ時間は従来水準です。リスクを抑えて原因を区別する証拠に基づく解釈と次の管理作業は何ですか？
+healthyなload balancerや変化のないDB query時間より、cache hit率の低下が有力な手掛かりですが、releaseが原因とはまだ断定できません。routeとrevision別のlatencyを比較し、cache keyとsession動作を調べたうえで、少量のtrafficを前revisionへ移し、測定結果でrollbackを判断します。
+:::
+
+## ケースの証拠と解決
+
+証拠はリクエスト経路またはリリース固有の動作を示しますが、ロードバランサー障害を証明しません。担当者はリビジョン、ルート、リージョン、依存先別に遅延を比較し、変更でキャッシュキーやセッション処理が変わったか確認します。正常なバックエンドチェックが示すのは設定済みヘルス条件への合格です。DBクエリ時間が安定していても、キャッシュヒット率の低下で複数の高速クエリが増えればアプリケーション負荷は上がります。
+
+セッションアフィニティの喪失がユーザーを別インスタンスへ送った可能性もあります。ローカルセッション状態への依存とアフィニティ設定を確認します。アフィニティはルーティング動作であり、永続セッション保存ではありません。旧リビジョンへ少量のトラフィックを移し、比較します。遅延が新リビジョンに追随すればロールバックし、リージョンや依存先に追随すればその境界を調べます。ルート別遅延、キャッシュ動作、エラー率、ロールバック基準を記録します。
 
 ## まとめ
 
