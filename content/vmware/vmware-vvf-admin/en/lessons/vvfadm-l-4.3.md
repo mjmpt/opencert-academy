@@ -27,11 +27,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An enterprise operations center receives multiple complaints between 10:00 and 11:30 AM every Tuesday: web checkout latency doubles, database batch queries slow down, and storage alerts fire briefly before clearing themselves. Switching between individual vCenter tabs shows no obvious host outage, and every physical server reports green hardware status.
 
 Resolving intermittent multi-layer slowness requires centralized, correlated observability rather than guessing at one silo at a time. Modern VVF operations bring compute, vSAN storage, network operations, capacity forecasting, and alert management together so engineers can trace a symptom from an application VM straight down to the underlying contention source.
+:::
 
 ## What you need to know
 
@@ -92,22 +92,48 @@ The operations engineer uses this workflow to diagnose the recurring Tuesday mor
 7. Move the heavy batch job outside peak checkout hours, configure a targeted alert for sustained datastore latency above business thresholds, and note the verified fix in the incident ticket.
 8. Verify on the following Tuesday that checkout latency stays flat throughout the morning peak.
 
-## Common pitfalls
+### Distinguish a shared symptom from a shared cause
 
+The three complaints in the opening case overlap in time, but that alone does not prove a common infrastructure fault. Checkout latency, slow database queries, and brief storage alerts could share a datastore or host. They could also come from separate application changes that happen to run on the same business schedule. Start with exact affected objects and timestamps. If the checkout VMs and database VMs occupy different clusters, the shared timeline may point toward a common upstream service or a coincident batch schedule. If they share a vSAN cluster and the same latency rise, a storage hypothesis becomes stronger. Keep the scope visible while comparing the telemetry.
+
+Green hardware status is weak evidence against a performance issue. It says that monitored components have not raised a hardware fault. It does not show that a VM received CPU promptly, that a storage object completed I/O within its target, or that a transport path avoided drops. Likewise, one brief alert that clears can still matter if it lines up with a repeated application delay. Compare duration, severity, affected objects, and service impact. A transient event can be harmless, but clearing is not proof that the symptom is harmless.
+
+Use the views as a way to narrow hypotheses, not as a substitute for application evidence. A rise in VM CPU ready time during the complaint supports a scheduling or contention hypothesis. Normal CPU ready and swap alongside high storage latency make compute pressure less likely. A storage backend spike with a growing resynchronization queue points toward a different mechanism than high frontend I/O alone. If the dashboard shows network drops on the storage path, check whether those drops share the same interval and endpoints. Avoid comparing a cluster-wide average with a single VM's peak without noting the scope difference. Averages can hide a hot object or one congested uplink.
+
+### Read the Tuesday timeline carefully
+
+Suppose the first dashboard view shows a backend latency increase at 10:02, while guest complaints begin around 10:05. That ordering makes the storage event a plausible contributor, but it does not yet identify its cause. Compare the vSAN object and resync views with backup, snapshot, and scheduled integrity activity. A resync burst may follow a component repair or host event. A snapshot consolidation can create I/O pressure. A scheduled scan may also be present without causing the bottleneck. Use event timestamps and workload scope to separate correlation from cause.
+
+The change history should be checked even when no host outage appears. A policy adjustment, storage maintenance action, network property change, or workload deployment can affect performance while every host remains online. Establish which change preceded the first bad interval, then test one hypothesis using a low-risk observation or a controlled scheduling adjustment. For example, shifting a confirmed batch operation outside the customer peak and observing the next comparable Tuesday is stronger evidence than changing alert thresholds and storage policy at the same time. If the symptom disappears, retain before and after windows and confirm that the batch completed successfully.
+
+Alert tuning should preserve the signal needed by responders. A threshold that triggers on every short spike creates noise, but an excessively long duration can hide a sustained problem. Set the alert around an actionable metric, meaningful duration, affected scope, and owner. Keep maintenance suppression bounded to the approved window and make sure severe conditions still reach the appropriate team. Document why the alert exists and what the recipient should inspect. When repeated alerts clear before an engineer can respond, use the timeline to decide whether to tune duration, aggregation, or routing. Do not suppress a warning just because it is inconvenient.
+
+### Turn the finding into an operational baseline
+
+After the incident, retain a small evidence set: the affected workloads, the time range, relevant compute, vSAN, and network metrics, the change or scheduled job that matched the interval, and the result of the corrective action. This helps the next operator test the same pattern quickly. It also makes capacity planning more credible. A Tuesday peak that repeats each week should appear in the model as recurring demand, while a one-time resync event should not be treated as permanent workload growth.
+
+Capacity views answer a different question from live performance charts. A cluster can have acceptable current latency and still lack safe headroom for a host failure or a planned expansion. Conversely, an approaching capacity warning does not prove that it caused today's slowness. Review projected exhaustion alongside actual contention and the required failover buffer. Rightsizing suggestions should be assessed against application behavior and business schedules before implementation. Reclaiming a demonstrably idle allocation can improve runway, but reducing a VM that peaks during a known batch may move the bottleneck into the guest.
+
+:::predict Case evidence: Tuesday checkout latency begins at 10:05. Its VMs show normal CPU ready and no swap. The same interval shows high vSAN backend latency and resync throughput, while network drop counters remain flat. Which layer is the strongest next investigation target?
+Inspect the vSAN resynchronization and object activity for the affected cluster, then correlate its start and affected objects with the 10:05 workload delay. The evidence favors a storage path investigation. Normal compute indicators and flat network drops make CPU scheduling and packet loss less supported explanations at this point.
+:::
+
+:::warning Common pitfalls
 - Treating green host power/hardware status as proof that workloads are not experiencing contention.
 - Investigating CPU, storage, and network metrics on mismatched time ranges, missing exact spike correlation.
 - Keeping default noisy alerts enabled without routing or suppression, causing alert fatigue during real outages.
 - Making multiple configuration changes at once during an incident bridge, making it impossible to know what actually fixed the issue.
 - Ignoring capacity headroom buffers and snapshot sprawl until a datastore actually hits 100 percent full.
 - Skipping post-incident alert tuning and runbook updates, allowing recurring weekly bottlenecks to persist.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know how centralized operations dashboards correlate compute, vSAN storage, and network operations metrics on one timeline.
 - Identify key holistic vSAN monitoring indicators (latency, object health, resync activity, capacity headroom) and network metrics/properties.
 - Distinguish reactive ticket-driven triage from proactive capacity planning, rightsizing, and tuned alerting.
 - Apply a structured troubleshooting workflow (scope, recent changes, correlate, test one hypothesis, document prevention).
 - Recognize why alert suppression and signal tuning reduce alert fatigue during operations.
+:::
 
 ## Summary
 

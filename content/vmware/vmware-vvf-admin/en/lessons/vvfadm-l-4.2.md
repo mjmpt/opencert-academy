@@ -27,11 +27,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An enterprise platform team receives two tickets in the same week. First, a quarterly patching ticket requires updating an eight-host production cluster to the latest ESX 9.0 security patch and NIC vendor add-on with zero planned downtime for customer applications. Second, an internal security audit flags two hosts in that cluster for configuration drift: unauthorized file changes on one host and inconsistent hardening parameters on another.
 
 Day 2 management in VVF 9.0 centers on eliminating manual per-host tinkering. Instead of SSH-ing into individual servers to apply VIBs or hand-edit config files, administrators manage clusters declaratively through image-based lifecycle management, vCenter cluster workflows, and continuous compliance and configuration enforcement.
+:::
 
 ## What you need to know
 
@@ -83,22 +83,72 @@ The platform administrator executes the quarterly patching and audit-remediation
 7. Run a compliance scan using automated infrastructure hardening tooling to inspect the unauthorized file changes flagged by auditors and apply auto-remediation where approved.
 8. Record the completed image version, remediation report, and clean compliance status directly in both tickets before closing them.
 
-## Common pitfalls
+### Separate image drift from configuration drift
 
+The two audit findings in this ticket require different evidence. The unauthorized file change is not automatically an image problem. A cluster image describes the software payload and its desired component versions. A file changed after deployment may instead indicate a configuration change, an agent action, or an approved troubleshooting step that was not recorded. The administrator should preserve the compliance finding, its host, timestamp, and affected path before remediation. Compare it with the change record and the approved baseline. If the file change is unauthorized, use the compliance management workflow to restore the approved state where that action is approved. Rebuilding the whole host image without understanding the finding can erase useful evidence and may not prevent the same configuration change from recurring.
+
+The second host has inconsistent hardening parameters. That finding also needs classification. If the setting is part of the cluster image or a managed component, image compliance can identify the host's divergence. If it is a security configuration control, compare the effective setting with the approved hardening baseline and the scope where the control is enforced. A host-specific exception can be legitimate, but it should have an owner, reason, and expiry or review date. An unexplained exception is drift, even when the host remains reachable and its workloads appear healthy. Keep the two findings separate in the ticket so the remediation record states which control corrected each condition.
+
+### Protect the maintenance window with evidence
+
+Zero planned downtime is an availability goal, not a promise that every remediation step is risk free. A rolling sequence protects workload continuity only when the cluster has enough spare capacity and evacuation can complete. N-1 capacity is a useful check, but administrators should also inspect actual VM placement, reservations, affinity rules, and storage accessibility. A cluster can pass a broad capacity calculation while one constrained workload cannot move. A mounted installation image or a local device connection can also block a host from entering maintenance mode. Resolve those conditions before the window instead of discovering them after the first host is drained.
+
+Pre-check output should be treated as operational evidence. Record the image version, add-on selection, host compliance results, and blockers. A vendor add-on mismatch may point to a hardware compatibility issue, a stale desired image, or a host that was prepared outside the normal workflow. Do not select a different driver bundle solely to clear a warning. Confirm the intended hardware and software combination against the approved design, then correct the desired state or the host preparation. Stage payloads in advance when practical, but verify staging succeeded on every host. Staging reduces work during the window; it does not prove that the image is applicable.
+
+During remediation, advance one host at a time and verify it returns to service before continuing. Check that management connectivity, storage access, distributed networking, and HA membership recover. If evacuation stalls, pause the sequence and inspect the specific VM or device constraint. A forced workaround can turn a controlled rolling update into an application outage. After each host is healthy, compare its image compliance result with the cluster target. At completion, retain the final report with the change record and confirm workload owners see normal service. This evidence supports both the patching ticket and the audit response.
+
+### Keep the desired state governable
+
+An image is only useful when its owner controls how it changes. Limit cluster image editing rights to the lifecycle role, review changes through the normal change process, and record why a component or vendor add-on is included. This reduces the chance that a temporary compatibility test becomes permanent cluster state. When expanding a cluster through the vCenter workflow, verify the new host's identity, network configuration, storage reachability, and hardware profile before joining it. The resulting compliance check is a useful acceptance gate, not a substitute for validating that the host belongs in that cluster.
+
+Template governance is related but distinct. A content library helps teams distribute known templates and track versions. It does not patch already deployed VMs automatically. Assign an owner to each supported template, publish a new version after the maintenance process, and communicate which workloads still use an older version. This prevents a clean cluster image from creating a false impression that guest operating systems are also current. Cluster lifecycle, host configuration compliance, and guest template maintenance should each have a named owner and evidence source.
+
+:::predict Case evidence: the image compliance scan reports all eight hosts at the desired ESX build, but the security scan still reports an unauthorized file change on host 6. Which control should the administrator investigate first?
+Investigate the configuration compliance finding and its change history. The cluster image is already compliant, so changing the ESX image does not explain or correct the file-level deviation. Preserve the affected path and timestamp, compare them with approved changes, then use the authorized compliance remediation for that control.
+:::
+
+```oca-lab
+{
+  "id": "vvfadm-42-cluster-remediation-branch",
+  "type": "branch",
+  "title": "Triage a cluster maintenance window",
+  "prompt": "Use the maintenance ticket evidence to choose the next controlled action.",
+  "start": "capacity-review",
+  "nodes": {
+    "capacity-review": {
+      "prompt": "The eight-host cluster has enough aggregate spare CPU, but a pinned VM cannot move from host 3 and an ISO remains mounted. What is the best next step before remediation?",
+      "choices": [
+        {"label": "Resolve the VM placement constraint and detach the approved-to-remove ISO, then rerun the pre-check.", "verdict": "best", "outcome": "The blockers are addressed before a host is drained.", "explain": "Aggregate capacity does not prove that every VM can evacuate. The pinned VM and mounted ISO are concrete host maintenance blockers, so clear or formally resolve them and validate the resulting state before the window." , "next": "drift-review"},
+        {"label": "Start remediation on host 3 because the cluster has enough aggregate CPU capacity.", "verdict": "avoid", "outcome": "The specific evacuation blockers remain unresolved.", "explain": "The capacity summary does not override the pinned VM or mounted media. Starting anyway risks a stalled maintenance operation and consumes the window while the workload remains on the host."}
+      ]
+    },
+    "drift-review": {
+      "prompt": "After the image scan passes, the audit still lists a changed protected file on host 6 with no matching approved change record. What should the administrator do?",
+      "choices": [
+        {"label": "Record the finding and use the approved configuration compliance process to investigate and remediate the file-level deviation.", "verdict": "best", "outcome": "The remaining issue is handled by its matching control and evidence trail.", "explain": "A passing image scan confirms the desired host software image. It does not authorize or explain a protected file change, so preserve the finding and resolve it through the configuration compliance workflow."},
+        {"label": "Change the cluster ESX image and rerun remediation to overwrite the file without reviewing the finding.", "verdict": "avoid", "outcome": "The proposed image change is not tied to the reported evidence.", "explain": "The image already passes, and the audit finding concerns a protected file. Altering the cluster image could add unrelated risk while discarding the context needed to determine how the file changed."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Running remediation without verifying vCenter backups and N-1 cluster capacity headroom first.
 - Trying to use legacy update baselines on version 9.0 clusters that require image-based lifecycle management.
 - Leaving ISO files mounted or VMs pinned with strict host affinity, causing DRS evacuation to stall mid-remediation.
 - Ignoring pre-check warnings or vendor add-on mismatches until the maintenance window has already started.
 - Fixing security drift manually over SSH on one host while leaving no continuous compliance enforcement to prevent recurrence.
 - Leaving local templates scattered across datastores instead of consolidating them into versioned content libraries.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain the components of a declarative cluster image (ESX base, vendor add-on, firmware/drivers add-on, components).
 - Remember that version 9.0 requires image-based lifecycle management and that cluster creation/expansion is performed through vCenter.
 - Describe the role of rolling Maintenance Mode, DRS evacuation, and pre-check validation during remediation.
 - Recognize automated infrastructure hardening, unauthorized file change detection, and auto-remediation as core continuous compliance capabilities.
 - Apply least-privilege RBAC and content library governance to Day 2 operational scenarios.
+:::
 
 ## Summary
 

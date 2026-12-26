@@ -27,11 +27,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An internal software team is modernizing a customer-facing web application from monolithic virtual machines into microservices running on Kubernetes. They open an architecture ticket requesting three separate Kubernetes clusters: development, staging, and production. They also ask to keep a legacy database running as a virtual machine alongside those containers inside the same lifecycle workflow.
 
 Rather than provisioning separate unmanaged Linux servers and running standalone Kubernetes installers by hand, the platform team can enable Supervisor and vSphere Kubernetes Service (VKS) directly on existing VVF clusters. That lets operations enforce compute quotas, storage policies, and network boundaries in vCenter while developers consume Kubernetes-native APIs.
+:::
 
 ## What you need to know
 
@@ -87,22 +87,46 @@ The platform administrator prepares the target cluster and enables VKS for the s
 7. Hand kubeconfig access details to the engineering team so they can provision VKS workload clusters declaratively without touching vCenter directly.
 8. Monitor namespace consumption, node health, and certificate expiration from centralized operations dashboards as part of ongoing Day 2 maintenance.
 
-## Common pitfalls
+### Resolve the namespace request before provisioning
 
+The ticket asks for three clusters and one database VM, but those requests should not be treated as a single yes-or-no platform decision. First identify what is being isolated. Development, staging, and production may need separate namespaces because their operators, change controls, and resource ceilings differ. A namespace provides a governance boundary within a Supervisor. It does not by itself create three workload clusters. VKS consumes the namespace through Kubernetes APIs and provisions workload clusters according to the available resources and configuration.
+
+A practical review starts with ownership. Ask which identity groups administer each environment, who may deploy workloads, and who approves a production change. Assign the corresponding namespace permissions before handing out kubeconfig access. Then set compute and storage limits that fit the approved capacity. A shared namespace with broad permissions might look simpler in the initial ticket, but it makes it harder to distinguish a development workload consuming capacity from a production service. Separate namespaces make those controls visible at the point where teams request resources.
+
+Next, inspect the platform prerequisites as a set. DRS and HA must both be enabled on the target cluster. A storage policy must be available for Supervisor components and workload claims. Management and workload networks must be configured for their different traffic roles. If one item is missing, do not infer that the others are the cause. Record the observed failure and validate the specific prerequisite in vCenter or the Quickstart workflow. For example, a cluster that cannot complete initial enablement with a planned storage policy still requires a policy check. Adding more workload IP addresses would not repair a storage selection problem.
+
+The legacy database introduces a separate design choice. If the application requires it to remain a VM, VM Service can provide a Kubernetes-native request and lifecycle path inside a namespace. That does not turn the database into a container or eliminate the need to choose an approved image and VM class. The platform team curates content libraries and VM classes. The application team requests an allowed VM through the namespace interface. This arrangement can put the VM and containers under one declarative workflow while retaining their different runtime forms.
+
+Before enabling that path, check whether the database image is present in the approved content library and whether the assigned class matches its resource needs. An unavailable template points to library curation or synchronization. A class that is too small points to the resource profile. Neither is evidence that the database should be moved into a container. Keep the decision tied to the ticket's operational requirement: the team wants the existing database to remain a VM while adopting Kubernetes for application services.
+
+Storage deserves the same distinction between request and backing policy. A PVC is a Kubernetes request. The vCenter storage policy governs the resulting backing virtual disk and can constrain eligible storage. If a claim remains pending, check whether the namespace can use the intended policy, whether quota remains, and whether the policy can place storage. Raising a quota cannot make an unavailable policy valid. Conversely, changing the storage policy is not the first response when the namespace has exhausted its approved capacity. Compare the observed condition with the relevant control before changing configuration.
+
+Network evidence should be separated by function as well. Supervisor management connectivity supports control plane communication with infrastructure services. Workload networking carries cluster node, pod, and service traffic. If a workload cluster cannot obtain the expected addresses, inspect its workload network range and available pool first. If the Supervisor control plane cannot reach its dependencies, inspect the management network path. Treating every address issue as a single undifferentiated network failure can lead to changes in the wrong segment and obscure the original symptom.
+
+A staged handoff keeps the operating boundary clear. The platform administrator validates the cluster prerequisites, creates namespaces, assigns permissions and quotas, and publishes approved policies, networks, libraries, and VM classes. The application team then uses its namespace credentials to request VKS clusters and any permitted VM Service resources. The operator verifies resulting resource status and consumption in the appropriate control plane. If a request exceeds the namespace boundary, route it through a capacity or access review rather than granting broad vCenter rights to work around the control.
+
+For this modernization ticket, the resolution is to retain Supervisor as the cluster-level platform, use three namespaces for environment-specific governance, and let VKS create the Kubernetes workload clusters within those boundaries. Keep the database as a VM through VM Service only after the image and class are approved. This decomposition answers the team's self-service request while leaving cluster foundations, policy, and capacity under platform administration.
+
+:::warning Common pitfalls
 - Attempting to enable Supervisor on a cluster where vSphere DRS or vSphere HA is disabled. Both must be enabled on the target cluster.
 - Forgetting to assign a storage policy or exceeding namespace storage quotas when provisioning persistent volumes.
 - Under-sizing IP address pools on workload networks, causing VKS cluster creation or upgrades to fail mid-deployment.
 - Granting developers full vCenter administrator rights instead of scoping access cleanly to dedicated vSphere Namespaces.
 - Ignoring content library synchronization, leaving teams with outdated Kubernetes node images or unpatched VM templates.
 - Running stateful containers without mapping vCenter SPBM policies to Kubernetes StorageClasses for predictable fault tolerance.
+:::
 
-## Exam focus
+:::predict The app-dev namespace has room under its CPU and storage quotas, but a database PVC cannot bind. The namespace is assigned policy `gold-app`, while the claim requests storage backed by a policy that is not assigned to that namespace. What should the administrator verify and change first?
+Verify that the requested storage policy is intentionally approved for app-dev, then assign that policy to the namespace or change the claim to an already approved policy. The free quota does not make an unassigned policy available. Keep the change scoped to app-dev and confirm the resulting claim is provisioned before asking the application team to retry. Do not raise the quota or grant broader vCenter access, because neither addresses the policy mismatch shown in the ticket.
+:::
 
+:::exam-lens Exam focus
 - Identify the prerequisites for enabling Supervisor / VKS: both DRS and HA enabled on the target cluster, a storage policy, and configured management and workload networks.
 - Explain how vSphere Namespaces enforce resource boundaries, permissions, storage policies, and quotas.
 - Distinguish vSphere Supervisor, vSphere Kubernetes Service (VKS), and VM Service.
 - Recognize that VM Service enables Kubernetes-native VM provisioning backed by content libraries and VM classes.
 - Understand how vCenter storage policies map to Kubernetes StorageClasses for persistent container storage.
+:::
 
 ## Summary
 
