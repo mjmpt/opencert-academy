@@ -32,9 +32,9 @@ sources:
   - You need to select at least one ingress controller
   - there must be an ingress controller running
 ---
-## Scenario
-
+:::brief Scenario
 A regional retailer is splitting its storefront into a catalog and checkout service during a scheduled release. The cluster team must publish both services through one public entry point, route requests by hostname and URL prefix, and keep the existing `/` route pointed at the catalog. A browser request reaches the load balancer but returns its default backend page, so the change needs both correct Ingress rules and a functioning controller.
+:::
 
 ## What you need to know
 
@@ -148,22 +148,22 @@ If a request reaches the controller but returns a default page, confirm the Host
 | NodePort Service | Port exposed on cluster nodes | Controlled environments that route to node addresses | Node reachability and allocated Service port |
 | Gateway API | Listener and route resources with role separation | New designs needing an evolving routing API | Installed Gateway implementation and supported features |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Assuming the Ingress object is the proxy.** It only declares routing. Verify that a controller is installed and handling its class.
 - **Using the wrong class name.** A valid object can remain unhandled. Compare `ingressClassName` with the cluster's IngressClass resources.
 - **Pointing the backend at a container port.** The Ingress backend names a Service and Service port. Confirm that Service maps traffic to the workload.
 - **Treating Prefix as a raw string prefix.** `/shop` does not match `/shopping` under path-element Prefix semantics. Test boundary paths explicitly.
 - **Debugging only the manifest.** A route can be correct while its Service has no ready endpoints. Follow the request through the Service to Pods.
 - **Assuming TLS secures every hop.** Ingress TLS configuration concerns the controller-facing connection. Verify backend transport separately when required.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the Ingress object fields for host, path, path type, class, and Service backend.
 - Distinguish Ingress routing from Service exposure types.
 - Recognize that a controller is required for the resource to affect traffic.
 - Match request host and path to the intended backend, including Prefix boundaries.
 - Verify the Service and its endpoints when a matching route does not reach the application.
+:::
 
 ## Summary
 
@@ -173,3 +173,8 @@ If a request reaches the controller but returns a default page, confirm the Host
 - `Exact` and `Prefix` define different path matches; Prefix follows path elements.
 - Successful apply is only API validation. Prove behavior with a request to the controller.
 - Ingress remains stable, while Kubernetes recommends Gateway for new development.
+
+:::predict A request to `/shopping` reaches the ingress controller and returns the catalog response, while `/checkout` returns a controller default page. The Ingress has a `/checkout` Prefix path and a catalog `/` path. Which evidence best separates rule selection from backend health?
+
+Send a request with the exact configured Host header and inspect controller access or event evidence for the selected rule. Then inspect the checkout Service and EndpointSlices. A default page suggests no rule matched; a matched checkout route with unavailable endpoints points later in the backend chain.
+:::

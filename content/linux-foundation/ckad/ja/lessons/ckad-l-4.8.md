@@ -1,10 +1,40 @@
 ---
 id: ckad-l-4.8
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-4.8
 lang: ja
 title: セキュリティコンテキストでコンテナを制限する
 summary: セキュリティコンテキストでコンテナを制限します。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+  title: Configure a Security Context for a Pod or Container (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - allowPrivilegeEscalation
+  - capabilities
+  - readOnlyRootFilesystem
+- url: https://kubernetes.io/docs/concepts/security/pod-security-standards/
+  title: Pod Security Standards (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - The Pod Security Standards define three different policies
+  - Restricted
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
+
+:::brief シナリオ
+保守中にカタログワーカーを非 root の UID に切り替えると、一時ファイルを作成できなくなりました。ヘルスチェックには応答します。イメージは `/var/cache/catalog` にキャッシュを書き込みます。ID の制限を保ったまま必要なパスだけを復旧してください。
+:::
 
 ## 適切なレベルで制御を設定する
 
@@ -88,22 +118,22 @@ spec:
 | `seccompProfile` | システムコールをフィルタリングします | ファイル権限、API 認可、またはネットワークアクセス |
 | Pod Security Admission | アドミッション時にオブジェクトを名前空間のポリシーと照合します | Pod のアドミッション後の実行時の正しさ |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **`runAsNonRoot` だけを設定する。** 有効な UID を選択または確認し、イメージの権限がその UID に対応していることを確かめます。
 - **`fsGroup` がイメージのディレクトリ所有権を修復すると考える。** 対象のパスがマウント済みボリュームか、イメージの一部かを確認します。
 - **権限昇格の制御と capability の削除を同じものとみなす。** それぞれの効果に応じて両方を設定します。
 - **書き込みパスを割り当てずに root ファイルシステムを読み取り専用にする。** 必要なスクラッチデータには専用の書き込み可能マウントを用意します。
 - **ファイル所有権の問題を解決するために capability を追加する。** プロセス権限を変更する前に、失敗した操作を確認します。
 - **アドミッションの成功を安全な実行時動作の証明とみなす。** ロールアウト後にプロセス ID、書き込み、アプリケーションログを確認します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 文書化された動作に従って、Pod またはコンテナの適切なスコープにフィールドを配置します。
 - UID の選択と `runAsNonRoot` ガードを区別します。
 - capability の削除と権限昇格の制御を、別々の制限として使用します。
 - root ファイルシステムが読み取り専用の場合は、明示的なマウントで必要な書き込みを維持します。
 - Pod Security Admission のメッセージを解釈し、作成された Pod を確認します。
+:::
 
 ## まとめ
 
@@ -112,3 +142,54 @@ spec:
 - 読み取り専用の root ファイルシステムと、限定的にマウントした書き込み可能なスクラッチ領域は併用できます。
 - Pod Security Admission は、オブジェクトのアドミッション時にプロファイルを適用します。
 - ロールアウト後に、アドミッション後の Pod とアプリケーションの動作を確認します。
+
+:::predict コンテナをUID 10001で実行し、rootファイルシステムを読み取り専用にしたところ、`/var/cache/catalog`への書き込み時に権限エラーで終了します。以前のイメージはrootでその場所に書き込んでいました。より有力な原因はUID設定とファイルシステム設定のどちらですか。どの証拠で判断できますか？
+
+読み取り専用rootファイルシステムは、そのパスへの書き込み失敗を直接説明します。コンテナのセキュリティコンテキストとマウント一覧を確認し、アプリケーションが必要とするキャッシュパスに専用の書き込み可能ボリュームを用意します。非rootのIDを維持し、ロールアウト後に所有権と書き込み成功を検証します。
+:::
+
+```oca-lab
+{
+  "id": "ckad-security-context-write-path",
+  "type": "branch",
+  "title": "必要な書き込みパスを1つ復元する",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "非rootで動作するワーカーは、キャッシュへの書き込み以外は正常です。Podのrootファイルシステムは読み取り専用です。security contextを変更する前に、次に確認する証拠を選んでください。",
+      "choices": [
+        {
+          "label": "稼働中のPodで、拒否された正確なパス、有効なUID、マウント済みボリュームを調べる。",
+          "verdict": "best",
+          "outcome": "キャッシュが属するファイルシステムを特定できます。",
+          "explain": "これにより、原因が読み取り専用のrootファイルシステムか、パスの所有権かを確認できます。証拠からキャッシュパスに書き込み可能なマウントがないと分かったら、次のノードに進みます。",
+          "next": "resolution"
+        },
+        {
+          "label": "`privileged: true`を設定してPodを再起動する。",
+          "verdict": "avoid",
+          "outcome": "キャッシュとは無関係な権限まで付与されます。",
+          "explain": "原因を確認せずに広範な権限を与えるため、意図した制限が弱まります。"
+        }
+      ]
+    },
+    "resolution": {
+      "prompt": "プロセスはUID 10001で動作しています。`/var/cache/catalog`は読み取り専用のrootファイルシステム上にあり、そこにはボリュームがマウントされていません。証拠に合う変更はどれですか。",
+      "choices": [
+        {
+          "label": "rootファイルシステム全体を書き込み可能にし、UID 0で実行する。",
+          "verdict": "avoid",
+          "outcome": "UID 制限とルートの読み取り専用設定が失われます。",
+          "explain": "この変更は両方の制御を取り除き、確認されたアプリケーションの必要範囲を超えます。"
+        },
+        {
+          "label": "`/var/cache/catalog`に専用の書き込み可能なボリュームを追加し、非rootでの実行を維持して、キャッシュへの書き込みを確認する。",
+          "verdict": "best",
+          "outcome": "キャッシュ専用の書き込み先ができます。",
+          "explain": "対象を絞った書き込み可能なマウントで、ユーザーIDとrootファイルシステムの制限を保ちながら、確認されたパスに対応できます。"
+        }
+      ]
+    }
+  }
+}
+```

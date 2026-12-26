@@ -1,14 +1,37 @@
 ---
 id: ckad-l-4.6
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-4.6
 lang: zh-hans
 title: 创建和使用 Secret
 summary: 用 Secret 表示敏感配置、限制访问，并规划安全的使用与轮换。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/configuration/secret/
+  title: Secrets (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - contains a small amount of sensitive data
+- url: https://kubernetes.io/docs/tasks/inject-data-application/distribute-credentials-secure/
+  title: Distribute Credentials Securely Using Secrets
+  checked: '2026-12-12'
+  expect:
+  - secretKeyRef
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 计费 API 在启动时读取数据库密码和签名令牌。首次部署将这两个值都放在 ConfigMap 中，开发人员通过常规配置访问权限就能读取它们。安全团队要求改用 Secret 引用、限制访问，并制定轮换流程，避免将编码数据误认为受保护的数据。
+:::
 
 ## 需要了解的内容
 
@@ -109,8 +132,7 @@ spec:
 | 访问控制 | RBAC 和加密设置至关重要 | 仍受命名空间访问控制约束 |
 | 如何采用更新 | 环境变量需要替换 Pod；卷的行为取决于挂载方式和应用 | 同样需要考虑环境变量和投射文件 |
 
-## 常见问题
-
+:::warning 常见问题
 - **把 base64 当作加密。** 它是可逆编码。应保护 API 访问权限并启用静态存储加密。
 - **将凭据放入源代码管理。** 使用获批的 Secret 交付流程，并将渲染后的值保留在 Git 之外。
 - **认为 Secret 类型本身会限制访问。** RBAC 决定谁可以读取对象。
@@ -119,12 +141,13 @@ spec:
 - **使用 `subPath`，却期待文件自动更新。** 这种挂载不会自动接收投射更新。
 - **将凭据挂载到每个 sidecar。** 每个容器只能获得其所需的凭据访问权限。
 - **只检查滚动更新状态，不检查身份验证。** 应确认应用能够使用轮换后的凭据。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 创建通用 Secret，并通过环境变量引用或卷使用选定的键。根据预期敏感程度区分 Secret 和 ConfigMap。请记住，base64 不会加密数据，而且 Secret 访问仍受 RBAC 和集群加密配置控制。遇到轮换任务时，应判断应用如何接收值，以及需要重启或重新加载什么。确保被引用的对象和键存在于 Pod 所在的命名空间中，并避免在清单或诊断输出中暴露值。
 
 Secret 用于表示敏感配置，但安全处理还需要最小权限访问、受保护的交付流程以及适当的静态存储加密。只通过环境变量或挂载文件传递所需的键。轮换后，环境变量需要替换 Pod；投射文件能否生效则取决于挂载类型和应用的重新加载行为。应同时验证滚动更新和真实的身份验证操作。
+:::
 
 ## 总结
 
@@ -133,3 +156,54 @@ Secret 用于表示敏感配置，但安全处理还需要最小权限访问、�
 - 通过 `secretKeyRef` 传递所需的键，或将选定的键挂载为文件。
 - 轮换后，环境变量需要替换 Pod；投射卷能否更新取决于重新加载行为。
 - 工作负载采用轮换后的凭据后，应确认真实的身份验证操作成功。
+
+```oca-lab
+{
+  "id": "ckad-secret-rotation-triage",
+  "type": "branch",
+  "title": "追查凭据轮换故障",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "Secret 和 Deployment 引用都正确，但新 Pod 仍无法通过身份验证。选择下一项检查，以区分进程配置过期和授权问题。",
+      "choices": [
+        {
+          "label": "授予应用 cluster-admin 权限，使其能够读取所有 Secret。",
+          "verdict": "avoid",
+          "outcome": "应用获得了不必要的集群权限。",
+          "explain": "这会扩大访问范围，也无法确认应用是否已加载轮换后的凭据。"
+        },
+        {
+          "label": "比较当前 Pod 的启动时间和环境变量引用与滚动更新情况，然后在不暴露值的前提下测试一个新 Pod。",
+          "verdict": "best",
+          "outcome": "可确认轮换后进程是否已重启。",
+          "explain": "检查基于环境变量的配置是否仍由旧进程持有。如果 Pod 是新建的，继续到第二个节点并验证已授权的操作。",
+          "next": "resolution"
+        }
+      ]
+    },
+    "resolution": {
+      "prompt": "确认工作负载是新建的之后，身份验证仍然失败。事件中没有挂载错误。下一项范围最小的检查是什么？",
+      "choices": [
+        {
+          "label": "在共享的事件频道中打印 Secret 值以便比较。",
+          "verdict": "avoid",
+          "outcome": "事件频道中暴露了凭据。",
+          "explain": "避免泄露。比较引用，并在不显示凭据内容的情况下执行真实身份验证检查。"
+        },
+        {
+          "label": "验证应用引用的 Secret 键，并使用重启后的进程执行身份验证检查。",
+          "verdict": "best",
+          "outcome": "可验证运行中的应用实际使用的键。",
+          "explain": "确认应用使用了预期的键并能够完成身份验证，同时确保值不会进入日志。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict 数据库凭据轮换后，新建的 Pod 能够启动，但身份验证失败。Secret 对象已有新值，Deployment 也引用了正确的 Secret 名称。首先应检查哪种潜在原因，哪些证据可以确认？
+
+检查 Pod 是否确实已替换，以及应用是否重新加载了凭据。环境变量在容器启动时固定。比较当前 Pod 的创建时间和引用，然后使用新启动的进程验证身份验证，不要打印凭据。
+:::

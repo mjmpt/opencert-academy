@@ -1,14 +1,37 @@
 ---
 id: ckad-l-1.2b
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-1.2
 lang: ja
 title: 有限なバッチ実行とノード配置の選択
 summary: 有限な処理とノードエージェントは、それぞれ異なる形態です。具体的な Kubernetes ワークロードにこのパターンを適用し、実行時の動作を確認します。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - A Deployment manages a set of Pods
+- url: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - A DaemonSet ensures that all
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるオンライン小売業者には、毎晩の在庫照合作業と、ノード単位のセキュリティセンサーがあります。最初の処理は完了して結果を報告する必要があります。2つ目は、新たに追加された対象ノードにも配置される必要があります。以前の設計では、両方に Deployment を使っていたため、レポート用の Pod が稼働し続け、テイントされたインフラストラクチャノードにはセンサーが配置されませんでした。
+:::
 
 ## 知っておくべきこと
 
@@ -128,22 +151,74 @@ kubectl logs job/inventory-reconcile-<suffix> -n batch
 
 Deployment はバッチスケジューラーではありません。コマンドが終了すると、コントローラーは通常、Pod 数を目標値に戻そうとするため、スケジュールなしに処理が繰り返されることがあります。DaemonSet もバッチ実行には使いません。対象ノードごとに1つずつ配置するため、レポートが何度も実行される可能性があります。意図する動作を、適切な親リソースで表現してください。
 
-## よくある落とし穴
+```oca-lab
+{
+  "id": "ckad-1-2b-retail-reconcile-branch",
+  "type": "branch",
+  "title": "夜間の在庫照合をトリアージする",
+  "prompt": "コントローラーの状態とノードの証拠を使って、安全な次の診断手順を選んでください。",
+  "start": "job-review",
+  "nodes": {
+    "job-review": {
+      "prompt": "`inventory-reconcile` CronJobは02:15にJobを作成しました。Podは `batch=enabled` ラベルと `maintenance=reserved:NoSchedule` テイントがあるノードでPendingです。tolerationは設定されていません。ワークロードを編集する前に、オペレーターは何を確認すべきですか？",
+      "choices": [
+        {
+          "label": "すべての `NoSchedule` テイントにtolerationを追加し、利用可能な任意のノードでJobを実行できるようにする。",
+          "verdict": "avoid",
+          "outcome": "承認なしに配置範囲を広げる",
+          "explain": "広範なtolerationを設定すると、メンテナンス用または別のワークロード用に意図的に予約されたノードへバッチ処理が配置される可能性があります。Pending状態は調査の根拠ですが、Jobのノードアクセスを広げる権限にはなりません。"
+        },
+        {
+          "label": "Podのスケジューリングイベントを読み、変更前にノードのラベルとテイントをJobの承認済み配置要件と照合する。",
+          "next": "job-result",
+          "verdict": "best",
+          "outcome": "スケジューリング制約を意図されたノードポリシーと関連付ける",
+          "explain": "イベントは直近のスケジューリング理由を示し、ラベルとテイントは設定された境界を示します。対象とすべきノード群を確認すれば、実際の設定不備か、メンテナンスノードが意図的に除外されているのかを判別できます。"
+        }
+      ]
+    },
+    "job-result": {
+      "prompt": "プラットフォーム所有者は、別の適格なバッチノードでJobを実行すべきだと確認しました。Jobは完了しましたが、在庫数は変わっていません。チケットを閉じる前に何をすべきですか？",
+      "choices": [
+        {
+          "label": "Jobの条件とログを確認し、実行識別子を使って在庫システム内の照合結果を検証する。",
+          "verdict": "best",
+          "outcome": "コントローラーの完了と業務上の効果を別々に確認する",
+          "explain": "JobのComplete条件は、Kubernetes上でコンテナが正常終了したことを示します。期待したレコードが変更されたことまでは証明しません。実行をアプリケーション出力および在庫データと照合してください。"
+        },
+        {
+          "label": "ステータスがCompleteなので完了Jobを削除し、在庫照合が済んだと報告する。",
+          "verdict": "avoid",
+          "outcome": "アプリケーションの結果を未確認のままにし、有用な証拠を破棄する",
+          "explain": "完了は意図した業務結果の証明ではありません。クリーンアップ前にログを調べて在庫状態を確認できるよう、子Jobを保持してください。"
+        }
+      ]
+    }
+  },
+  "trademark": "Kubernetesの管理演習例です。KubernetesはThe Linux Foundationの商標です。OpenCert AcademyはThe Linux Foundationと提携または承認関係にありません。"
+}
+```
 
+:::predict スケジュール済みの`inventory-reconcile` JobがPendingです。Podイベントには、一致するノードがないとあります。`batch=enabled`ラベルを持つ唯一のノードには`maintenance=reserved:NoSchedule`テイントがあり、Jobにはtolerationがありません。tolerationを変更する前に、何を確認すべきですか？
+Podイベント、ノードラベル、メンテナンスポリシーを証拠として、予約済みノードがこのバッチワークロードの承認済み配置先かをプラットフォーム担当者に確認します。意図的に対象外なら、その境界を維持し、想定された対象ノード容量を探します。担当者がそのノードへの配置を承認した場合に限り、必要最小限のtoleration変更を行い、スケジューリングを確認します。Pending状態だけを根拠に広範なtolerationを追加すると、承認範囲外のノードでJobが実行されるおそれがあります。
+:::
+
+:::warning よくある落とし穴
 - **終了するコマンドを Deployment のままにする。** Deployment は終了後にレプリカを復元しようとします。範囲の定まった処理は Job または CronJob に移してください。
 - **`Forbid` が厳密に1回の実行を保証すると考える。** このポリシーが対象にするのは、その CronJob が作成した Job の重複だけです。書き込みを冪等にし、手動実行も考慮してください。
 - **CronJob を変更すればアクティブな Job にも反映されると考える。** 既存の子リソースはそれぞれの仕様を保持します。運用上の判断を明示したうえで、子リソースを調査するか停止してください。
 - **クラスター内のすべてのノードが DaemonSet の対象だと考える。** selector とテイントによって、配置対象が決まります。その対象ノードの集合を基準に数を比較してください。
 - **レビューせずに toleration を追加して Pending 状態を解消する。** toleration によって、セキュリティセンサーの到達範囲が広がる可能性があります。そのノードクラスが承認済みか確認してください。
 - **オブジェクトのステータスだけを確認し、業務データを確認しない。** Job が完了していても、照合結果が不完全な場合があります。出力を独立して検証してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 1回限りか、定期的な有限実行かに基づいて Job と CronJob を選ぶ。
 - アプリケーションレベルの厳密に1回の実行を前提とせず、同時実行ポリシーを解釈する。
 - 対象ノードごとに1つの Pod を追従させる場合は DaemonSet を選ぶ。
 - ラベル、テイント、toleration、容量、イベントを使って、DaemonSet の Pod が配置されない原因を調べる。
 - 今後の CronJob テンプレートの変更と、すでに作成された Job を区別する。
+:::
 
 ## まとめ
 

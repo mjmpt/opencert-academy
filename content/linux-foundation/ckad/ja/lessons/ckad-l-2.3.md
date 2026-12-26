@@ -1,14 +1,42 @@
 ---
 id: ckad-l-2.3
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-2.3
 lang: ja
 title: Helmでチャートを安全にデプロイする
 summary: Helmでチャートを安全にデプロイします。変更内容を慎重に決め、作成されたリソースを調べ、結果を確認します。
+origin: ai-draft
+sources:
+- url: https://helm.sh/docs/intro/using_helm/
+  title: Using Helm
+  checked: '2026-12-12'
+  expect:
+  - This guide assumes you are familiar with charts, repositories, and releases
+- url: https://kubernetes.io/docs/reference/tools/
+  title: Kubernetes tools reference
+  checked: '2026-12-12'
+  expect:
+  - Helm is a tool for managing packages
+- url: https://kubernetes.io/docs/reference/glossary/
+  title: Kubernetes glossary
+  checked: '2026-12-12'
+  expect:
+  - a reproducible way of creating and sharing Kubernetes applications
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 地方のソフトウェア企業ではAPIコンテナが標準化されていますが、各チームは依然としてKubernetesマニフェストを手作業で作成しています。プラットフォームチームはステージングリリース用に既存のHelmチャートを選定しました。明示的なリリース名を指定してそのパッケージをインストールし、レンダリングされたリソースを調べ、チャートと実行中のリリースを混同せずに同じ構成を本番環境へ適用してください。
+:::
 
 ## 知っておくべきこと
 
@@ -70,20 +98,71 @@ namespaceはnamespaceスコープのリソースとアクセス境界を整理�
 
 時間制限のある試験では、入力を始める前に求められている結果を読みます。既存のパッケージをデプロイする課題なら、適切なHelm操作を特定し、指定されたチャートとリリースの情報を保ってください。無関係なリソースを変更しないでください。各手順のエラーを確認でき、修正する時間も残せるため、最後に状態確認を行う簡潔な手順のほうが、長いコマンドの連結より安全です。
 
-## よくある落とし穴
+:::predict Helm はリリース `catalog-staging` を deployed と報告していますが、Deployment の Ready レプリカは 0 で、Pod にはイメージ取得エラーが表示されています。Helm の成功によって、アプリケーションのロールアウトも成功したと判断できますか。
+いいえ。Helm が記録したのはリリース操作の状態であり、Kubernetes のワークロード情報はイメージを取得できていないことを示しています。レンダリングされたイメージ参照、レジストリへのアクセス、Pod イベントの正確なメッセージを確認します。同じリリースを再インストールしても、誤ったイメージ参照やアクセス失敗は直りません。修正後、同じリリースを upgrade し、コントローラーが収束したことを別途確認します。
+:::
 
+```oca-lab
+{
+  "id": "ckad-2-3-catalog-helm-triage",
+  "type": "branch",
+  "title": "チャートリリースを診断する",
+  "prompt": "Helm のリリース状態と Kubernetes の実行時証拠を分けて確認してください。",
+  "start": "release",
+  "nodes": {
+    "release": {
+      "prompt": "Helm の status は deployed ですが、catalog Deployment の Ready レプリカは 0 です。Pod イベントにはレンダリングされたイメージの ImagePullBackOff が表示されています。最初に何を調べるべきですか。",
+      "choices": [
+        {
+          "label": "レンダリングされたイメージ名とタグを調べ、承認済みレジストリへのアクセスと Pod イベントの正確なメッセージを確認する。",
+          "next": "fix",
+          "verdict": "best",
+          "outcome": "失敗している実行時の層を直接調査した",
+          "explain": "リリースは存在しますが、Kubernetes がイメージを取得できていません。レンダリング済み設定と Pod イベントを確認すると、名前の誤りやタグの欠落と、レジストリの認証または可用性の問題を区別できます。"
+        },
+        {
+          "label": "同じリリース名と values ファイルで `helm install` を実行し、Pod が Ready になるまで繰り返す。",
+          "verdict": "avoid",
+          "outcome": "確認されたイメージ取得失敗の原因が分からないまま残る",
+          "explain": "インストールを繰り返しても、無効なイメージ参照やアクセス失敗は変わりません。リリース名もすでに使われています。リリースを変更する前に、報告されたイメージ取得の問題を診断します。"
+        }
+      ]
+    },
+    "fix": {
+      "prompt": "チャートの values に古いイメージタグが含まれています。プラットフォームチームはタグ 4.2.1 を承認しました。既存のステージングリリースをどう修正し、確認すべきですか。",
+      "choices": [
+        {
+          "label": "承認済みの values 入力を変更し、固定したチャートバージョンで既存リリースを upgrade してから、Helm の status と Deployment のロールアウトを確認する。",
+          "verdict": "best",
+          "outcome": "同じリリースにレビュー可能な修正を適用した",
+          "explain": "upgrade ならリリースの識別情報を維持し、意図した values の変更を明確にできます。その後、Helm の状態とアプリケーションの健全性は別々に確認するため、Ready レプリカとステージングでの代表的な応答を確認します。"
+        },
+        {
+          "label": "namespace を削除し、使用したチャートバージョンや values を記録せずに新しいリリースを作成する。",
+          "verdict": "avoid",
+          "outcome": "無関係なリソースと変更証跡を危険にさらした",
+          "explain": "namespace の削除は単一のイメージ値を修正する範囲を超え、無関係なオブジェクトも削除するおそれがあります。バージョンを固定しない新規インストールでは、再現性も損なわれます。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - チャートのバージョンを確認せずにインストールする。承認されたパッケージのバージョンを固定し、記録してください。
 - 誤ったnamespaceでリリース名を再利用する。対象のnamespaceと既存のリリースを確認してください。
 - Helmが成功すればPodの準備も完了したと思い込む。Kubernetesのロールアウトとアプリケーションの健全性を確認してください。
 - 通常のvaluesファイルに認証情報を保存する。承認されたシークレットの取り扱い方法を使ってください。
 - ロールバックでデータベースへの副作用も元に戻せると考える。まずアプリケーションとの互換性を確認してください。
+:::
 
-## 試験の重点
-
+:::exam-lens 試験の重点
 - インストール、アップグレード、確認、ロールバックのいずれかに合ったHelmコマンドを選択します。
 - チャートパッケージと名前付きリリースを区別します。
 - チャートのバージョンを固定し、意図したvaluesとnamespaceを指定します。
 - リリース状態とKubernetesワークロードの健全性を個別に確認します。
+:::
 
 ## まとめ
 

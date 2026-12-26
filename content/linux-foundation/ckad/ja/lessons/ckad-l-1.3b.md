@@ -1,14 +1,37 @@
 ---
 id: ckad-l-1.3b
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-1.3
 lang: ja
 title: 順序付き起動に init コンテナを使用する
 summary: Init コンテナは前提条件を整えます。このパターンを具体的な Kubernetes ワークロードに適用し、実行時の動作を確認します。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - Sidecar containers are the secondary containers
+- url: https://kubernetes.io/docs/concepts/workloads/pods/init-containers/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - Init containers can contain utilities or setup scripts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 旅行サービスでは、リリース時に複数の API レプリカを起動します。各レプリカでは、サーバープロセスが読み込む前に、生成されたルーティングファイルが必要です。現在のエントリーポイントはシェルループを実行してからサーバーを起動するため、起動処理が設定を待っているのか、アプリケーション自体に問題があるのかを運用担当者が判断できません。チームはファイル生成を init コンテナに移し、Pod ボリュームを通じて出力を共有します。
+:::
 
 ## 知っておくべきこと
 
@@ -96,21 +119,73 @@ Pod に `Init:Error` が表示される場合、または init の再起動が�
 | リリースで 1 回だけ移行を実行する | Job またはリリースオーケストレーション | 独自の完了ステータスと再試行ポリシーを持つ |
 | 実行中のプロセスへのトラフィックを制御する | readiness probe | コンテナ起動後の準備状態を制御する |
 
-## よくある落とし穴
+```oca-lab
+{
+  "id": "ckad-1-3b-travel-route-init-branch",
+  "type": "branch",
+  "title": "travel APIの起動ゲートを診断する",
+  "prompt": "initの状態とボリュームの証拠を使って、起動が止まっている段階を特定してください。",
+  "start": "init-state",
+  "nodes": {
+    "init-state": {
+      "prompt": "`travel-api` Podは `Init:CrashLoopBackOff` を示しています。`prepare-routes` のログには `/work/routes.tmp: Permission denied` とあり、APIコンテナはまだ起動していません。次に何を調べるべきですか？",
+      "choices": [
+        {
+          "label": "アプリケーションのprobeを変更する前に、initコンテナの実行ユーザー、`/work` ボリュームマウント、ボリュームへの書き込み権限を確認する。",
+          "next": "app-check",
+          "verdict": "best",
+          "outcome": "失敗した前提条件を、その書き込み境界で調査する",
+          "explain": "initコンテナが完了していないため、APIプロセスやprobeは観測された停止の原因ではありません。エラーには書き込みパスが示されています。セットアップ処理で使う共有ボリュームと実行ユーザーを確認してください。"
+        },
+        {
+          "label": "Kubernetesがサーバーの起動を待てるように、APIのliveness probeの遅延を延ばす。",
+          "verdict": "avoid",
+          "outcome": "サーバーが存在する前に、実行時のヘルス設定を変更する",
+          "explain": "通常のコンテナはinitの正常完了を待ちます。APIはまだ起動しておらず、記録された失敗はinitコンテナの権限エラーです。probeのタイミングでは、この前提条件を解決できません。"
+        }
+      ]
+    },
+    "app-check": {
+      "prompt": "権限を修正するとinitコンテナは終了コード0で終了しましたが、APIログには `/etc/travel/routes.conf` が見つからないとあります。どの証拠を比較すべきですか？",
+      "choices": [
+        {
+          "label": "initとAPIのボリューム名およびマウントパスを比較し、共有ボリュームの内容とinitの終了状態を調べる。",
+          "verdict": "best",
+          "outcome": "準備の成功をPodボリューム経由でアプリケーションのパスまで追跡する",
+          "explain": "終了コード0はinitプロセスの完了を示しますが、アプリは別のコンテナパスを読み取っています。共有ボリューム参照とパスを照合すれば、マウント配線の問題か生成処理の失敗かを判別できます。"
+        },
+        {
+          "label": "マウントを調べずにPodを削除し、スケジューリング中に生成ファイルが失われたと報告する。",
+          "verdict": "avoid",
+          "outcome": "不一致を特定せず、利用可能な証拠を破棄する",
+          "explain": "Podの状態とファイルエラーから、直接確認すべき箇所が分かります。再起動しても同じマニフェスト配線が繰り返され、有用なログが失われる可能性があります。リソースを再作成する前にボリュームマウントを比較してください。"
+        }
+      ]
+    }
+  },
+  "trademark": "Kubernetesの管理演習例です。KubernetesはThe Linux Foundationの商標です。OpenCert AcademyはThe Linux Foundationと提携または承認関係にありません。"
+}
+```
 
+:::predict `travel-api` Podのinitコンテナは4回再起動しています。最新のinitログには`test: ROUTE_VERSION: unexpected operator`とあり、`generated`ボリュームは`/work`にマウントされています。通常のコンテナはまだ起動していません。次に確認するのはAPIのreadiness probeですか、それともinitコマンドと環境変数ですか？
+まずinitコマンド、シェルの引用符、解決後の`ROUTE_VERSION`環境変数値を確認します。Podはアプリケーション起動前のゲートで止まっており、エラーは前提条件を評価中のinitプロセスから出ています。ボリュームマウントが正しくても、環境変数が未設定または不正な値ならテストは失敗します。マニフェストをコンテナログとイベントに照らして確認し、入力またはコマンドを修正します。APIのprobeを調べる前に、initが正常終了したことを確認してください。
+:::
+
+:::warning よくある落とし穴
 - 終わらない監視プロセスを通常の init コンテナに配置すること。完了しないため、アプリケーションコンテナが起動しません。
 - リリース全体の移行を各レプリカで実行すること。協調された 1 回の実行が必要な場合は、Job またはリリース手順を使います。
 - 初期化の成功を、依存先の健全性が継続している証拠とみなすこと。依存先は起動後に停止する可能性があるため、アプリには実行時の耐障害性も必要です。
 - 検証前に出力を最終パスへ直接書き込むこと。再試行によって、完成しているように見える部分ファイルが残ることがあります。一時パスを使い、検証済みの出力だけを公開します。
 - Deployment の各レプリカがそれぞれ init シーケンスを実行することを忘れること。処理が安全に再実行でき、並行実行も許容されることを確認します。
 - init 状態を確認する前にアプリをトラブルシューティングすること。通常のコンテナが起動していない場合は、まず init コンテナのログとイベントを調べます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Pod の仕様を読み、正確な init の順序と、正常完了を待つコンテナを特定する。
 - Pod ごとの有限な準備には init コンテナ、継続的な処理にはサイドカー、独立した有限のリリース作業には Job を選ぶ。
 - 共有ボリュームを通じてセットアップの出力をたどり、両方のマウントパスと権限を確認する。
 - Pod の状態、イベント、対象の init コンテナのログを使って、起動時の失敗箇所を特定する。
+:::
 
 ## まとめ
 

@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional clinic runs a queue processor that writes completed jobs to a local container path. During a node replacement, the Pod is recreated elsewhere and the queue disappears. The platform ticket asks for durable storage that survives Pod replacement, while keeping the application manifest independent of a provider-specific disk name. This lesson builds the request, checks the binding, mounts the claim, and traces what the administrator must verify before closing the change.
+:::
 
 ## What you need to know
 
@@ -113,22 +113,26 @@ Apply the workload change, wait for the new Pod, inspect events, and verify a wr
 
 A PVC is not a backup. Replication, snapshots, restore tests, and retention are separate operational controls. The exam may ask which primitive preserves data across a Pod replacement, but real operations also ask how the data is recovered after backend failure. Treat those as separate questions and avoid inferring backup guarantees from a Bound phase.
 
-## Common pitfalls
+:::predict The `queue-data` claim is `Bound`, and its Pod is Running, but the worker reports `permission denied` writing `/var/lib/queue`; the process runs as UID 1001 and the volume mounts there. What evidence separates a binding failure from an application access failure?
+Inspect the Pod's volume mount and events, then check the mounted directory's ownership and permissions against UID 1001 and the storage driver's behavior. `Bound` shows that the claim matched storage, and Running shows the Pod started, so neither proves the process can write. A wrong mount path remains possible, but the reported path and declared mount make filesystem access the leading check. Verify with a controlled write as the application identity before changing claim size, access mode, or deleting data.
+:::
 
+:::warning Common pitfalls
 - **Choosing a PVC by habit for scratch data.** Temporary caches can use `emptyDir`; persistent provisioning adds lifecycle and scheduling constraints.
 - **Reading Bound as proof of application access.** Check the Pod mount and a representative application write.
 - **Assuming the claim creates a disk in every cluster.** Dynamic provisioning requires a suitable StorageClass and provisioner.
 - **Deleting the claim with a failed Pod.** A claim may own valuable state and deletion can invoke reclaim behavior.
 - **Using one shared claim for independent replicas.** Confirm access semantics and application consistency before sharing writes.
 - **Mounting over packaged application files.** Choose a data path that does not hide required image content.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish the namespaced PVC request from the cluster-scoped PV resource.
 - Identify whether dynamic provisioning is available through a StorageClass.
 - Wire a claim through a Pod volume and matching container mount.
 - Diagnose Pending claims from class, capacity, access mode, and events.
 - Separate Pod replacement from claim deletion and backup policy.
+:::
 
 ## Summary
 

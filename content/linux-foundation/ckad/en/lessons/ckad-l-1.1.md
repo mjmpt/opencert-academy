@@ -29,9 +29,9 @@ review:
     date: ''
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A regional clinic group has a scheduling API that works on a developer laptop but fails after a node replacement. The image was built from an unpinned base and relied on a file left in the build context. The release ticket requires a repeatable image, a smaller runtime surface, and a Kubernetes Pod that can pull the published artifact without inheriting build-time credentials.
+:::
 
 ## What you need to know
 
@@ -121,21 +121,25 @@ The pipeline should also inspect the final image and test it using the same proc
 | Pull policy | When the runtime consults the registry | May a node use a local copy? |
 | Pod event | Observed scheduling or pull outcome | Why has this container not started? |
 
-## Common pitfalls
+:::predict The clinic scheduler Deployment has two Pods in `ImagePullBackOff`; the latest Pod event says `unauthorized: authentication required`, while the image reference is the recorded digest and another namespace can pull that same digest. Which evidence should the administrator check first, and what does it rule out?
+Check whether the `clinic` namespace has the intended imagePullSecret and whether the Pod or its service account references it. The event indicates a registry authorization failure. The successful pull from another namespace supports that the digest exists, while the recorded reference makes a typo less likely. A namespace-scoped credential is not automatically available to this Pod. Confirm the secret type and repository access, then observe a fresh pull attempt and rollout. Do not change the digest or weaken the pull policy to mask an authorization problem.
+:::
 
+:::warning Common pitfalls
 - Treating a Kubernetes manifest as a build recipe. Build and publish the image first, then set the Pod template reference.
 - Copying the whole repository into the context. Restrict build inputs and exclude local files that are not needed in the artifact.
 - Deleting a secret in a later image layer. Keep credentials out of layers from the beginning and use a supported secret mount for build-time access.
 - Assuming a mutable release tag identifies immutable bytes. Deploy the recorded digest when exact artifact identity matters.
 - Reading application logs while the runtime is still unable to pull the image. Start with Pod events and inspect process output only after container creation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish image construction from Pod execution and registry retrieval.
 - Read a complete image reference and explain the role of tags and digests.
 - Select or interpret an image pull policy without confusing it with authorization.
 - Diagnose a Pod pull failure from its events and namespace-scoped credentials.
 - Verify a Deployment rollout after changing its Pod template.
+:::
 
 ## Summary
 

@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A billing API reads a database password and signing token at startup. The first deployment placed both values in a ConfigMap, where developers could read them with routine configuration access. The security team requires a Secret reference, restricted access, and a rotation procedure that does not confuse encoded data with protected data.
+:::
 
 ## What you need to know
 
@@ -133,8 +133,7 @@ Before the rotation, the cluster administrator checks encryption at rest and RBA
 | Access controls | RBAC and encryption settings are essential | Namespace access still applies |
 | Update adoption | Environment needs Pod replacement; volume behavior depends on mount and app | Same environment and projected-file considerations |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating base64 as encryption.** It is reversible encoding. Protect API access and enable encryption at rest.
 - **Putting credentials in source control.** Use an approved secret delivery process and keep rendered values out of Git.
 - **Assuming Secret type alone restricts access.** RBAC determines who can read the object.
@@ -143,12 +142,13 @@ Before the rotation, the cluster administrator checks encryption at rest and RBA
 - **Using `subPath` and expecting updates.** It does not get automated projected updates.
 - **Mounting credentials into every sidecar.** Give each container only the credential access it requires.
 - **Checking rollout status without checking authentication.** Confirm the application can use the rotated credential.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 Create a generic Secret and consume a selected key by environment reference or volume. Distinguish Secret from ConfigMap by intended sensitivity. Remember that base64 does not encrypt data and that Secret access remains governed by RBAC and cluster encryption configuration. For rotation tasks, identify how the application receives the value and what must restart or reload. Ensure the referenced object and key exist in the Pod’s namespace, and avoid exposing values in manifests or diagnostic output.
 
 Secrets represent sensitive configuration, but safe handling also requires least-privilege access, protected delivery, and suitable encryption at rest. Consume only required keys as environment values or mounted files. Environment values require Pod replacement after rotation, while projected files depend on mount type and application reload behavior. Verify both rollout and a real authenticated operation.
+:::
 
 ## Summary
 
@@ -157,3 +157,54 @@ Secrets represent sensitive configuration, but safe handling also requires least
 - Pass only required keys through `secretKeyRef` or mount selected keys as files.
 - Environment variables need replacement Pods after rotation; projected volumes depend on reload behavior.
 - Confirm a real authenticated operation after the workload adopts rotated credentials.
+
+```oca-lab
+{
+  "id": "ckad-secret-rotation-triage",
+  "type": "branch",
+  "title": "Trace a credential rotation failure",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "The Secret and Deployment reference are correct, but the new Pod still fails authentication. Choose the next check that distinguishes stale process configuration from an authorization issue.",
+      "choices": [
+        {
+          "label": "Grant the application cluster-admin so it can read every Secret.",
+          "verdict": "avoid",
+          "outcome": "The application gains unnecessary cluster privileges.",
+          "explain": "This broadens access and does not establish whether the application loaded the rotated credential."
+        },
+        {
+          "label": "Compare the live Pod start time and environment reference with the rollout, then test a fresh Pod without exposing the value.",
+          "verdict": "best",
+          "outcome": "You can tell whether a process restart followed rotation.",
+          "explain": "Check whether environment-based configuration was captured by an old process. If the Pod is fresh, continue to node two and verify the authenticated operation.",
+          "next": "resolution"
+        }
+      ]
+    },
+    "resolution": {
+      "prompt": "After the workload is confirmed fresh, authentication still fails. Events show no mount errors. What is the next narrow check?",
+      "choices": [
+        {
+          "label": "Print the Secret value in a shared incident channel for comparison.",
+          "verdict": "avoid",
+          "outcome": "The incident channel now contains a credential.",
+          "explain": "Avoid disclosure. Compare references and perform a real authentication check without displaying credential contents."
+        },
+        {
+          "label": "Verify the application’s Secret key reference and perform an authentication check using the restarted process.",
+          "verdict": "best",
+          "outcome": "You test the exact key used by the running application.",
+          "explain": "Confirm that the expected key is consumed and the application can authenticate, while keeping the value out of logs."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict A newly rolled Pod starts successfully after a database credential rotation, but authentication fails. The Secret object has the new value and the Deployment references the correct Secret name. What competing cause should be checked first, and what evidence resolves it?
+
+Check whether the Pod was actually replaced and whether the application reloaded the credential. Environment variables are fixed at container start. Compare the live Pod creation time and reference, then verify authentication using the newly started process without printing the credential.
+:::

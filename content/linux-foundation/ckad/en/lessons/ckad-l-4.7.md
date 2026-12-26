@@ -31,6 +31,10 @@ review:
 status: draft
 ---
 
+:::brief Scenario
+A scheduled report job must read ConfigMaps in the `reports` namespace and nothing else. The Pod already runs with a dedicated ServiceAccount, but its API request returns 403. The change ticket asks for the smallest authorization repair and evidence that confirms the identity and scope.
+:::
+
 ## Workload identity and API access
 
 A Pod that calls the Kubernetes API needs an authenticated identity. A ServiceAccount is a namespaced API object that supplies that identity to workload processes. It does not itself grant permission to list, read, create, or modify objects. Authorization is decided separately, usually by the RBAC authorizer using Roles, ClusterRoles, and bindings. Keeping these steps separate makes diagnosis much easier: a request can fail because no usable credential was presented, or because the presented identity lacks the requested verb on the requested resource.
@@ -126,22 +130,22 @@ After applying a Deployment change, wait for the rollout and inspect a newly cre
 | ClusterRoleBinding | ClusterRole permissions across cluster scope | A controller whose documented function requires broad scope |
 | Token automount disabled | No automatic projected API credential | Application has no need to authenticate to the Kubernetes API |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating a ServiceAccount as a permission grant.** It identifies the caller; a binding supplies RBAC authorization.
 - **Binding the human operator instead of the Pod identity.** The subject must name the ServiceAccount in the workload namespace.
 - **Using a ClusterRoleBinding for one namespace.** A RoleBinding can bind a ClusterRole while retaining namespace scope.
 - **Adding `list` because one `get` failed.** Check the exact API request and object name before widening verbs.
 - **Disabling token projection while the program calls the API.** Confirm the application no longer needs that credential before turning automount off.
 - **Inspecting only a Deployment after changing its identity.** Verify a replacement Pod, since existing Pods retain their original specification.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Locate `serviceAccountName` in the Pod specification and identify its namespace.
 - Distinguish token-based authentication from RBAC authorization.
 - Choose RoleBinding or ClusterRoleBinding according to required scope.
 - Read a rule's API group, resource, verb, and optional resource name together.
 - Use `kubectl auth can-i` with the ServiceAccount subject to test a specific operation.
+:::
 
 ## Summary
 
@@ -150,3 +154,8 @@ After applying a Deployment change, wait for the rollout and inspect a newly cre
 - Pod-level token automount settings control automatic credential projection.
 - RoleBindings can grant a ClusterRole within one namespace.
 - Verify the workload template, binding subject, and exact authorization request.
+
+:::predict A report-export Pod receives HTTP 403 from the Kubernetes API. Its Pod spec names `report-reader`, and a RoleBinding exists in namespace `reports`. What evidence distinguishes a wrong identity from an incomplete permission rule?
+
+Inspect the live Pod namespace and ServiceAccount, then inspect the RoleBinding subject and Role rule. Test the exact request with `kubectl auth can-i` as `system:serviceaccount:reports:report-reader`; a denial with matching identity points to the resource, API group, verb, or namespace scope in the rule.
+:::

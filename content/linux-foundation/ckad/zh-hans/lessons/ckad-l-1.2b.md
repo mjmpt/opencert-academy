@@ -1,14 +1,37 @@
 ---
 id: ckad-l-1.2b
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-1.2
 lang: zh-hans
 title: 选择批处理执行方式和节点放置
 summary: 有限任务与节点代理属于不同的工作类型。将此模式应用于具体的 Kubernetes 工作负载，并验证其运行时行为。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - A Deployment manages a set of Pods
+- url: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - A DaemonSet ensures that all
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家在线零售商每晚进行库存核对，并运行节点级安全传感器。第一个任务应当完成并报告结果；第二个任务必须跟随新加入且符合条件的节点。此前的设计对两者都使用 Deployment，导致报告 Pod 持续运行，并且有污点的基础设施节点上缺少传感器。
+:::
 
 ## 需要了解的内容
 
@@ -128,22 +151,74 @@ kubectl logs job/inventory-reconcile-<suffix> -n batch
 
 Deployment 不是批处理调度器。如果其命令退出，控制器通常会尝试恢复期望的 Pod 数量，这可能导致任务不按计划重复执行。DaemonSet 也不是批处理运行器：它会在每个符合条件的节点上放置一个副本，因此报告任务可能执行多次。必须使用正确的父级资源来表达期望行为。
 
-## 常见问题
+```oca-lab
+{
+  "id": "ckad-1-2b-retail-reconcile-branch",
+  "type": "branch",
+  "title": "排查夜间库存运行任务",
+  "prompt": "根据控制器状态和节点证据，选择安全的下一步诊断操作。",
+  "start": "job-review",
+  "nodes": {
+    "job-review": {
+      "prompt": "`inventory-reconcile` CronJob 在 02:15 创建了一个 Job。其 Pod 被调度到带有标签 `batch=enabled` 和污点 `maintenance=reserved:NoSchedule` 的节点上，且没有配置 toleration。运维人员在编辑工作负载前应检查什么？",
+      "choices": [
+        {
+          "label": "为每个 `NoSchedule` 污点添加 toleration，让 Job 可以在任何可用节点上运行。",
+          "verdict": "avoid",
+          "outcome": "未经批准就扩大了调度范围",
+          "explain": "宽泛的 toleration 可能会让批处理任务运行在明确预留给维护或其他工作负载类别的节点上。Pending 状态是需要调查的证据，并不代表可以扩大 Job 的节点访问范围。"
+        },
+        {
+          "label": "查看 Pod 调度事件，并在修改任何内容前，将节点标签和污点与 Job 获准的放置要求进行比较。",
+          "next": "job-result",
+          "verdict": "best",
+          "outcome": "将调度约束与预期节点策略关联起来",
+          "explain": "事件指出当前无法调度的直接原因，标签和污点则显示已配置的边界。确认预期的目标节点范围，有助于区分真正的配置缺陷和有意排除的维护节点。"
+        }
+      ]
+    },
+    "job-result": {
+      "prompt": "平台负责人确认应由另一台符合条件的批处理节点运行该 Job。现在 Job 已完成，但库存数量没有变化。关闭工单前应做什么？",
+      "choices": [
+        {
+          "label": "确认 Job 条件和日志，然后使用运行标识符在库存系统中验证对账结果。",
+          "verdict": "best",
+          "outcome": "分别检查控制器是否完成以及业务效果是否达成",
+          "explain": "Complete Job 条件证明容器按照 Kubernetes 的判定成功退出，但不能证明预期记录已更改。应将本次运行与应用输出和库存数据关联起来。"
+        },
+        {
+          "label": "因为状态为 Complete 就删除已完成的 Job，并报告库存已完成对账。",
+          "verdict": "avoid",
+          "outcome": "应用结果仍未验证，而且有用证据被丢弃",
+          "explain": "任务完成不等于预期业务结果已经实现。清理前应保留子 Job，以便检查日志并确认库存状态。"
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Kubernetes administration exercise. Kubernetes is a trademark of The Linux Foundation. OpenCert Academy is not affiliated with or endorsed by The Linux Foundation."
+}
+```
 
+:::predict 已按计划创建的 `inventory-reconcile` Job 处于 Pending；Pod 事件显示没有匹配节点，因为唯一带有 `batch=enabled` 标签的节点有 `maintenance=reserved:NoSchedule` 污点，而 Job 没有容忍度。更改容忍度之前，应先确认什么？
+根据 Pod 事件、节点标签和维护策略，向平台负责人确认该保留节点是否是此批处理工作负载获准使用的目标。如果该节点有意排除，应保留此边界并寻找预期的可用容量。如果负责人批准在该节点上调度，则只添加所需的精确容忍度，并验证调度结果。仅凭 Pending 状态就添加宽泛容忍度，可能会让 Job 被放到未获准的节点上。
+:::
+
+:::warning 常见问题
 - **将有限任务继续放在 Deployment 下。** 命令退出后，Deployment 会尝试恢复副本数。应将范围明确的任务迁移到 Job 或 CronJob。
 - **认为 `Forbid` 能保证恰好执行一次。** 它只影响该 CronJob 创建且彼此重叠的 Job。应确保写入操作具有幂等性，并考虑手动运行的情况。
 - **更改 CronJob 后，认为活动 Job 也会随之更改。** 已有子级对象会保留各自的规范。应检查子级对象，或通过明确的运维决策停止它。
 - **将集群中的所有节点都视为 DaemonSet 目标。** 选择器和污点决定符合条件的放置范围。应根据该节点集合比较数量。
 - **未经审查就添加容忍度以清除 Pending 状态。** 容忍度可能扩大安全传感器的覆盖范围。应确认该节点类别已获批准。
 - **只检查对象状态，不检查业务输出。** 已完成的 Job 仍可能产生不完整的核对结果。应独立验证输出。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 根据任务是一次性执行还是定期执行，选择 Job 或 CronJob。
 - 正确理解并发策略，不要假定它提供应用层面的恰好一次语义。
 - 当每个符合条件的节点都应运行一个 Pod 时，选择 DaemonSet。
 - 通过标签、污点、容忍度、容量和事件诊断缺失的 DaemonSet Pod。
 - 区分对未来 CronJob 模板的变更与已创建的 Job。
+:::
 
 ## 总结
 

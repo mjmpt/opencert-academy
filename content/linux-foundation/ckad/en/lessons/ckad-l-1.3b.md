@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A travel service starts several API replicas during a release. Each replica needs a generated routing file before the server process can read it. The current entrypoint runs a shell loop and then starts the server, so operators cannot tell whether startup is waiting for configuration or the application itself is unhealthy. The team moves file generation into an init container and shares the output through a Pod volume.
+:::
 
 ## What you need to know
 
@@ -120,21 +120,73 @@ If the Pod shows `Init:Error` or repeated init restarts, read the named init con
 | Run one migration for a release | Job or release orchestration | Has its own completion status and retry policy |
 | Gate traffic to a running process | Readiness probe | Controls readiness after the container starts |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "ckad-1-3b-travel-route-init-branch",
+  "type": "branch",
+  "title": "Diagnose the travel API startup gate",
+  "prompt": "Use init status and volume evidence to find the blocked startup stage.",
+  "start": "init-state",
+  "nodes": {
+    "init-state": {
+      "prompt": "The `travel-api` Pod shows `Init:CrashLoopBackOff`; `prepare-routes` logs say `/work/routes.tmp: Permission denied`, and the API container has not started. What should you inspect next?",
+      "choices": [
+        {
+          "label": "Check the init container identity, the `/work` volume mount, and the volume's writable permissions before changing the application probe.",
+          "next": "app-check",
+          "verdict": "best",
+          "outcome": "The failed prerequisite is investigated at its write boundary",
+          "explain": "The init container has not completed, so the API process and its probes are not yet the cause of the observed block. The error names the write path. Verify the shared volume and identity used by the setup process."
+        },
+        {
+          "label": "Increase the API liveness probe delay so Kubernetes gives the server more time to start.",
+          "verdict": "avoid",
+          "outcome": "A runtime health setting is changed before the server exists",
+          "explain": "Regular containers wait for successful init completion. The API has not started, and the recorded failure is a permission error in the init container. Probe timing cannot fix that prerequisite."
+        }
+      ]
+    },
+    "app-check": {
+      "prompt": "Permissions are corrected; the init container exits with code zero, but the API logs report that `/etc/travel/routes.conf` is missing. What evidence should be compared?",
+      "choices": [
+        {
+          "label": "Compare the init and API volume names and mount paths, then inspect the shared volume contents and the init exit status.",
+          "verdict": "best",
+          "outcome": "Successful preparation is traced through the Pod volume into the application path",
+          "explain": "Exit code zero shows the init process completed, but the app reads a different container path. Matching the shared volume reference and paths distinguishes a mount wiring issue from a failed generator."
+        },
+        {
+          "label": "Delete the Pod and claim the generated file was lost during scheduling without inspecting the mounts.",
+          "verdict": "avoid",
+          "outcome": "The available evidence is discarded without locating the mismatch",
+          "explain": "The Pod status and file error provide a direct path to check. A restart may repeat the same manifest wiring and remove useful logs. Compare the volume mounts before recreating resources."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Kubernetes administration exercise. Kubernetes is a trademark of The Linux Foundation. OpenCert Academy is not affiliated with or endorsed by The Linux Foundation."
+}
+```
 
+:::predict The `travel-api` Pod has restarted its init container four times; the latest init log says `test: ROUTE_VERSION: unexpected operator`, the `generated` volume is mounted at `/work`, and no regular container has started. Is the next check an API readiness probe or the init command and environment?
+Inspect the init command, shell quoting, and resolved `ROUTE_VERSION` environment value first. The Pod is still gated before application startup, and the error comes from the init process while evaluating its prerequisite. A missing or malformed environment value can cause that test to fail even when the volume mount is correct. Compare the manifest with the container log and events, correct the input or command, and confirm a successful init exit before investigating API probes.
+:::
+
+:::warning Common pitfalls
 - Putting an endless watcher in an ordinary init container. It never completes, so application containers do not start.
 - Running a release-wide migration in every replica. Use a Job or release step when one coordinated execution is required.
 - Treating successful initialization as proof of continuing dependency health. The dependency can fail after startup, so the app still needs runtime resilience.
 - Writing output directly to its final path before validation. A retry may leave a partial file that looks complete; use a temporary path and publish only validated output.
 - Forgetting that each Deployment replica runs its own init sequence. Ensure work is safe to repeat and concurrent execution is acceptable.
 - Troubleshooting the app before checking init status. Inspect init container logs and events first when regular containers have not started.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Read the Pod spec to determine the exact init order and identify which containers wait for successful completion.
 - Choose an init container for finite per-Pod preparation, a sidecar for ongoing work, and a Job for independent finite release work.
 - Trace setup output through a shared volume, checking both mount paths and permissions.
 - Use Pod status, events, and the named init container's logs to locate a startup failure.
+:::
 
 ## Summary
 

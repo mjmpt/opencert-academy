@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail company’s preproduction cluster rejects a manifest after a Kubernetes upgrade. The manifest still declares an API version that was accepted by an older cluster. The operations ticket requires you to identify the supported version, migrate the object fields, and check stored resources before the same removal affects production.
+:::
 
 ## What you need to know
 
@@ -107,20 +107,71 @@ Use errors as evidence. "no matches for kind" can indicate the group/version is 
 
 After migrating a resource, verify both the new source and the served live object. Search the repository again for the removed version. Check rendered charts and confirm the workload controller accepts the resource. In a larger fleet, repeat discovery checks against each cluster version and extension set. Keep a small compatibility matrix so that a manifest’s supported range is explicit.
 
-## Common pitfalls
+:::predict The converted Ingress passes server-side dry run with `networking.k8s.io/v1`, but the route still has no address and controller events report that the configured class is not handled. Does the API version migration explain the remaining symptom?
+No. The dry run supports that the API server accepts the resource shape. The controller event points to handling or class configuration after API validation. Check the installed controller and intended IngressClass, then test the route. Do not revert a valid schema migration to address a separate controller-selection problem.
+:::
 
+```oca-lab
+{
+  "id": "ckad-3-1-ingress-api-migration-triage",
+  "type": "branch",
+  "title": "Resolve an Ingress migration failure",
+  "prompt": "Use API and controller evidence to choose the next safe migration step.",
+  "start": "api-error",
+  "nodes": {
+    "api-error": {
+      "prompt": "A manifest apply reports that networking.k8s.io/v1beta1 is not served. The kind Ingress appears in current API discovery under networking.k8s.io/v1. What should be reviewed before retrying?",
+      "choices": [
+        {
+          "label": "Compare the old and current Ingress schemas, update the backend and path fields, then run server-side dry run against the target cluster.",
+          "next": "runtime",
+          "verdict": "best",
+          "outcome": "The endpoint and schema are migrated together",
+          "explain": "Discovery shows the kind remains available at a different version. The migration must account for schema changes, and server-side validation checks the target API before persistence."
+        },
+        {
+          "label": "Change only the apiVersion string and immediately apply to production.",
+          "verdict": "avoid",
+          "outcome": "Field incompatibilities and target behavior remain unchecked",
+          "explain": "The replacement version can use a different field structure. Validate the converted object against the target API before applying through the change process."
+        }
+      ]
+    },
+    "runtime": {
+      "prompt": "The converted resource passes server-side dry run and is applied. Controller events say its IngressClass is not handled. Which evidence should guide the next action?",
+      "choices": [
+        {
+          "label": "Check the intended IngressClass and installed controller configuration, then verify controller status and route behavior.",
+          "verdict": "best",
+          "outcome": "A controller-selection issue is treated at its own layer",
+          "explain": "API acceptance proves schema validation, not that a controller owns the object. The event names the class handling boundary, so inspect that configuration and verify the resulting route."
+        },
+        {
+          "label": "Restore the removed beta apiVersion because the route has no address.",
+          "verdict": "avoid",
+          "outcome": "A separate runtime symptom is misdiagnosed as API lifecycle",
+          "explain": "The target API already accepted the converted object. Reverting to an unserved version recreates the original failure and does not configure a controller to handle the resource."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Replacing only apiVersion when the replacement schema changed. Migrate fields from the current schema.
 - Assuming every cluster serves the same APIs. Query discovery on the target cluster.
 - Treating an absent CRD as a built-in API removal. Verify installed extensions.
 - Confusing a schema error with an authorization denial. Read the complete API error.
 - Fixing a live object but leaving the obsolete source template in deployment automation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the API group, version, and kind named in a manifest or error.
 - Compare supported API versions with the Kubernetes version in the task.
 - Update the schema as well as the version where fields changed.
 - Distinguish API removal from missing extensions, invalid fields, and authorization failures.
+:::
 
 ## Summary
 

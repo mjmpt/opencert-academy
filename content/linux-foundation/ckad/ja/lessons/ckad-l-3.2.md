@@ -1,13 +1,37 @@
 ---
 id: ckad-l-3.2
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-3.2
 lang: ja
 title: 遅延する在庫 API のプローブ設計
 summary: 遅延する在庫 API のプローブ設計。運用上の判断、コマンドの使用、検証、よくある失敗モードを扱います。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - define probes to continuously monitor the health
+- url: https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - configure liveness, readiness and startup probes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
+:::brief シナリオ
 地域の薬局チェーンが、ノード再起動後にローカルインデックスの読み込みに約 70 秒かかる在庫 API をデプロイしています。現在の Deployment には、ルートパスを対象とする短い liveness チェックがあります。定期的なロールアウト中、初期化が終わる前に Kubernetes が新しいコンテナーを終了させ、古いレプリカに負荷が集中します。インシデントチケットでは、初期化中、トラフィックを受け入れ可能な状態、処理が進まなくなったプロセスを区別するヘルス動作が求められています。
+:::
 
 ## 知っておくべきこと
 
@@ -103,17 +127,22 @@ exec probe ではコマンドがコンテナー内で実行されます。コマ
 
 運用上のトレードオフは、検出速度と誤検出の間にあります。period が非常に短く threshold が低いと、処理が停止したプロセスをすばやく検出できますが、CPU 不足やノードの負荷をアプリケーション障害と誤判定する可能性があります。threshold が非常に高いと、実際のデッドロックからの復旧が遅れます。readiness は後続のチェックに成功すれば再起動なしでトラフィックを受け入れられる状態に戻るため、一般にすばやく反応できます。liveness には、復旧不能な停止を時間内に検出しつつ、想定される一時停止を許容できるだけの余裕を持たせます。インシデントで測定したレイテンシと起動時間の分布を使って値を決め、その後、実際の負荷を代表する条件で結果を観察します。
 
-## よくある落とし穴
+:::predict 在庫 API の startup probe は成功し、readiness は成功したままですが、共有データベースが利用できないときだけ liveness が失敗し始めます。API を再起動してもデータベースを復旧できない場合、liveness をそのデータベースに依存させるべきですか。
+いいえ。証拠から、コンテナーが修復できない共有依存先に liveness の失敗が結び付いていることが分かります。liveness はローカルなプロセスの進行状況を対象にし、障害中にこのインスタンスが在庫リクエストを安全に処理できるかに応じて readiness を定義します。こうすることで、データベース障害が API の一斉再起動につながるのを防げます。
+:::
 
+:::warning よくある落とし穴
 - それぞれの動作の違いを考えず、3 種類のチェックすべてで同じパスを使う。
 - liveness をデータベース、DNS サービス、リモート API に依存させる。共有障害によってすべてのレプリカが再起動される可能性がある。
 - 起動時間が変動するのに startup probe を使わず、根拠のない大きな `initialDelaySeconds` を設定する。
 - 1 回のチェック失敗で直ちに再起動されると考える。アクションが実行されるタイミングは failure threshold とタイミングフィールドで決まる。
 - TCP ポートが待ち受け状態であることを、アプリケーションが正しい応答を返せる証拠とみなす。
 - Deployment を適用して作業を終える。ロールアウト後に Pod の readiness、イベント、再起動回数を確認する。
+:::
 
-## 試験でのポイント
+:::exam-lens 試験でのポイント
 症状が示されたら、まず求められているアクションを特定します。インスタンスが一時的にトラフィックを受け取らないようにする場合は readiness を使います。異常なプロセスを再起動で復旧できる場合にのみ liveness を使います。起動に時間がかかる場合は startup を使ってその間を保護し、他のプローブを遅らせます。次に、必要な動作をテストするプローブ方式を選び、現実的なタイミングを設定します。コマンドタスクでは、YAML が有効ならロールアウトも健全だと決めつけず、変更を適用した後に実際の状態を確認します。
+:::
 
 ## まとめ
 

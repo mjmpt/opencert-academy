@@ -1,14 +1,38 @@
 ---
 id: ckad-l-2.2
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-2.2
 lang: ja
 title: Deployments とローリングアップデートを管理する
 summary: Deployment テンプレートを安全に変更し、ロールアウトの進行状況を監視して、問題のあるリビジョンから復旧します。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+  title: Deployments (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - A Deployment provides declarative updates for Pods and ReplicaSets
+  - maxUnavailable
+- url: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/
+  title: ReplicaSets (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - maintain a stable set of replica Pods running
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 決済チームが、予定されたメンテナンス時間中に API イメージを変更します。マニフェストは問題なく適用されますが、新しい Pod は、イメージでヘルスエンドポイントの名前が変更されているため、readiness に失敗します。管理者は Deployment と ReplicaSet の関係を把握し、ロールアウトの状態を調べ、正常な Pod を手作業で削除せずに最後に正常だったリビジョンへ戻す必要があります。このレッスンでは、宣言的な更新とコントローラーの証跡を用いて、変更をレビュー可能にします。
+:::
 
 ## 知っておくべきこと
 
@@ -71,22 +95,26 @@ Deployment のイメージを変更するとテンプレートが更新され、
 
 controller が反映するのは desired state であり、リリースチケットやイメージレジストリのイベントではありません。Pod template を更新すると新しい ReplicaSet が作成され、reconciliation が始まります。Deployment の replica 数を変更しても、それだけでは新しい revision は作成されません。新しい Pod が ready にならない場合や、quota によって scheduling できない場合など、進行が止まると rollout が停止することがあります。strategy を変更する前に、Deployment の conditions と ReplicaSet の events を調べます。`maxUnavailable` と `maxSurge` は rolling update 中の一時的な可用性と追加 Pod 数のトレードオフを制限します。値は replica 数とクラスターの空き容量に合わせます。どちらかの値をゼロにした場合の意味は異なるため、同じ挙動だと決めつけず API ドキュメントを確認します。
 
-## よくある落とし穴
+:::predict 新しい Deployment リビジョンは ReplicaSet の一覧にありますが、その Pod は Ready ではなく、ロールアウトも進行していません。イメージの取得は成功し、イベントには readiness probe の失敗が表示されています。最初の診断手順としてロールバックすべきですか。
+いいえ。証拠からは、イメージが見つからないのではなく、起動したリビジョンで readiness の条件が満たされていないことが分かります。まず Pod のイベント、設定されたパスとポート、アプリケーションの応答を調べます。リビジョンに問題があると確認できた場合や、変更時間内の復旧が必要な場合は、意図を明確にしてロールバックし、その後テンプレートを修正します。リビジョン番号だけでは失敗の原因は分かりません。
+:::
 
+:::warning よくある落とし穴
 - **apply の成功をロールアウトの成功とみなす。** ロールアウトの状態を待ち、利用可能なレプリカを確認してください。
 - **失敗した Pod を何度も削除する。** ReplicaSet は同じ問題を持つテンプレートで Pod を再作成します。
 - **データへの影響を確認せずに Undo する。** テンプレートのロールバックでは、データベースやキューの変更は元に戻りません。
 - **履歴の各リビジョンがすべての編集に対応すると考える。** テンプレートの変更でリビジョンが作成されます。スケール変更だけでは作成されません。
 - **リリースを速めるため、可用性の上限を厳しく設定する。** 使用不可になるレプリカが増えると、サービス容量が低下することがあります。
 - **更新中に Deployment のセレクターを変更する。** セレクターは安定した所有関係の契約であり、変更すべきではありません。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Deployment から ReplicaSet、Pod へと続く所有関係をたどる。
 - どの編集が新しい Pod テンプレートリビジョンを作成するかを特定する。
 - surge と使用不可の上限がローリングアップデートに与える影響を説明する。
 - rollout status と history を使って更新を確認または復旧する。
 - Pod の削除と Deployment テンプレートの復元を区別する。
+:::
 
 ## まとめ
 

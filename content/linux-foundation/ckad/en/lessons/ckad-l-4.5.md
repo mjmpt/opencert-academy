@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional news service keeps editorial endpoints and cache durations in image files. A routine configuration change currently requires rebuilding and promoting the application image, delaying a harmless change. The platform team wants a versioned configuration object that can be consumed by selected containers and verified during rollout.
+:::
 
 ## What you need to know
 
@@ -136,8 +136,7 @@ The team also handles rollback. It stores the manifest in version control and re
 | ConfigMap volume | Application reads configuration files | Projected files update eventually | Application may not reload; mount can hide files |
 | ConfigMap `subPath` mount | One file must appear at an exact path | Does not receive automated updates | Requires Pod restart after changes |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Putting credentials in a ConfigMap.** ConfigMaps are for non-confidential data. Use a Secret for sensitive values.
 - **Expecting environment variables to refresh.** They are fixed at container start. Roll Pods to consume a new value.
 - **Mounting over a populated directory.** The mount can obscure files from the image. Pick a dedicated path.
@@ -145,12 +144,13 @@ The team also handles rollback. It stores the manifest in version control and re
 - **Using `envFrom` with unrelated keys.** Every eligible key is imported. Prefer explicit references when the map is shared.
 - **Confusing an accepted API update with application adoption.** Verify the Pod and application state, not just the ConfigMap object.
 - **Leaving key names ambiguous.** Keep names stable and descriptive, especially when several teams own adjacent settings.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 Recognize that ConfigMaps separate non-confidential configuration from image content. Given a manifest, identify whether data reaches a container through an environment variable or file. Select a key explicitly, mount a map as a volume, and understand why an existing environment does not change after a map update. Check that the ConfigMap is in the Pod namespace and that referenced key names match exactly. For file updates, consider whether the application reloads data and whether subPath prevents projected updates.
 
 ConfigMaps hold non-confidential string configuration. A Pod consumes keys as environment variables or as files in a mounted volume. Environment values require a new container to change, and subPath-mounted files do not get automated projected updates. Keep maps purpose-specific, mount them at deliberate paths, and verify both rollout and application behavior.
+:::
 
 ## Summary
 
@@ -159,3 +159,8 @@ ConfigMaps hold non-confidential string configuration. A Pod consumes keys as en
 - ConfigMap volumes project keys as files, while a mount can obscure existing image files.
 - Environment variables need replacement Pods to change; `subPath` files do not update automatically.
 - Verify rollout and application behavior after changing configuration.
+
+:::predict A Deployment still reports Ready after a ConfigMap change, but a diagnostic endpoint shows the old feature mode and the Pod environment contains `MODE=legacy`. The ConfigMap now says `MODE=stable`. Which mechanism explains the evidence, and what should the administrator verify next?
+
+The process environment was set when the container started, so updating the ConfigMap does not change the existing environment. Confirm the Pod uses the intended ConfigMap key, then roll out replacement Pods and verify the new process environment and application response.
+:::

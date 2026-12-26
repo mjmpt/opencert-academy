@@ -1,14 +1,38 @@
 ---
 id: ckad-l-4.3
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-4.3
 lang: zh-hans
 title: 请求、限制与命名空间配额
 summary: 区分容器资源设置、命名空间配额准入和节点调度。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/policy/resource-quotas/
+  title: Resource Quotas
+  checked: '2026-12-12'
+  expect:
+  - Resource quotas are a tool for administrators
+  - provides constraints that limit aggregate resource consumption per namespace
+- url: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+  title: Resource Management for Pods and Containers
+  checked: '2026-12-12'
+  expect:
+  - the kube-scheduler uses this information to decide
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域零售商在迁移期间，让多个开发团队共用一个 Kubernetes 命名空间。一批新 Pod 一直处于 Pending 状态，命名空间团队还报告说，他们的部署流水线无法再创建一个 Service。平台工程师必须区分每个容器的资源请求和限制与命名空间级配额，然后再决定是否修改清单或集群容量。
+:::
 
 ## 需要了解的内容
 
@@ -66,8 +90,7 @@ Pod 检查结果会显示准入后生效的请求和限制。如果 LimitRange �
 
 ResourceQuota 可以保护共享集群，避免命名空间无限增长，但不能取代节点容量规划。请求帮助调度器决定 Pod 放置位置，但不会设定运行时用量上限。限制会约束运行时用量，但不会预留容量。在故障排查工单中，提出更改建议前，先指出发生故障的控制项作用范围。
 
-## 常见误区
-
+:::warning 常见误区
 - 将 Pod 处于 Pending 状态视为配额已耗尽的证据。分别检查事件和配额用量。
 - 将节点内存空闲视为命名空间可以继续创建更多内存请求的证据。配额准入和节点调度是两个独立检查。
 - 错误提到 `requests.memory` 时降低限制。配额跟踪的是消息中指明的资源维度。
@@ -75,12 +98,36 @@ ResourceQuota 可以保护共享集群，避免命名空间无限增长，但不
 - 忘记对象数量配额。命名空间可能仍有 CPU 余量，却无法再创建 Service 或 Pod。
 - 认为配额会预留节点容量。配额限制的是命名空间资源总用量，调度器仍会根据具体节点进行放置。
 - 修改配额前未检查 LimitRange 默认值。默认值会影响新 Pod 的请求量以及是否符合配额。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 针对这项考试目标，要识别任务涉及的是容器级行为、Pod 放置，还是命名空间准入。请求会影响调度，也可能计入配额。限制会约束运行时用量。ResourceQuota 控制命名空间资源总用量或对象数量。题目包含 API 拒绝时，应检查配额；题目包含调度器事件时，应检查请求和符合条件的节点容量。考试可能会考查这一区别，而不要求重新设计整个集群的容量。
 
 请求为调度提供依据，限制约束容器用量，ResourceQuota 限制命名空间资源总用量或对象数量。配额拒绝发生在准入阶段；调度失败则发生在调度器找不到合适节点时。修改清单、配额或集群容量之前，先确认确切的资源键和作用范围。仅提高配额并不能确保新获准的 Pod 能够运行。
+:::
+
+:::predict Deployment 扩容因 `requests.memory` 配额错误而被拒绝，但节点指标显示仍有可用内存。运维人员应首先调查哪个范围？
+('先比较命名空间配额的 `requests.memory` hard 与 used 数值，并检查 Pod 实际生效的请求，然后再考虑节点容量。', 'requests.memory')
+:::
+
+```oca-lab
+{
+  "id": "ckad-43-quota-scale-decision",
+  "type": "branch",
+  "title": "处理 checkout 扩容请求被拒绝",
+  "start": "admission",
+  "nodes": {
+    "admission": {"prompt": "checkout 扩容因 `requests.memory` 被拒绝。节点有空闲内存。首先检查什么证据？", "choices": [
+      {"label": "比较命名空间配额的 hard 和 used 数值，然后检查实际生效的请求及 LimitRange 默认值", "verdict": "best", "outcome": "你正在验证返回错误所指向的准入约束。", "explain": "配额拒绝发生在调度之前。节点容量不会改变命名空间的总量核算，默认值也可能影响准入后的请求数值。", "next": "remedy"},
+      {"label": "提高每个容器的内存限制", "verdict": "avoid", "outcome": "这可能增加配额消耗，而且没有处理错误指出的请求维度。", "explain": "错误指出的是 `requests.memory`。限制和请求是不同的配额维度。"}
+    ]},
+    "remedy": {"prompt": "配额用量只剩 1Gi，但拟增加的副本总共请求 2Gi。合理的下一项建议是什么？", "choices": [
+      {"label": "提高命名空间配额，但不检查节点是否适配", "verdict": "avoid", "outcome": "准入可能成功，但 Pod 仍可能无法调度。", "explain": "配额和节点放置是不同的检查。仅调整配额不会增加节点容量。"},
+      {"label": "协调经过审查的配额调整或较小的副本变更，然后单独观察调度事件", "verdict": "best", "outcome": "该建议处理准入问题，同时保留独立的放置检查。", "explain": "选择真实的请求值和经批准的命名空间额度。准入后，通过调度器事件判断适用节点能否容纳这些 Pod。"}
+    ]}
+  }
+}
+```
 
 ## 摘要
 

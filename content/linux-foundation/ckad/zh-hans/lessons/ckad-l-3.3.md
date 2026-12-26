@@ -1,13 +1,37 @@
 ---
 id: ckad-l-3.3
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-3.3
 lang: zh-hans
 title: 使用 kubectl 诊断繁忙的结账服务
 summary: 使用 kubectl 诊断繁忙的结账服务。涵盖运维决策、命令使用、验证和常见故障模式。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - resource usage for node and pod
+- url: https://kubernetes.io/docs/tasks/debug/debug-application/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - common issues with Kubernetes resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
+:::brief 场景
 一家外卖公司在导入新的目录后，发现其 checkout Deployment 间歇性出现延迟。值班工程师可以通过终端访问 Kubernetes 集群，需要判断是否有一个 Pod 消耗了异常的 CPU 或内存、某个节点是否承受压力，以及问题是否影响整个命名空间。此任务要求使用内置命令行工具进行检查，而不是搭建新的监控系统。
+:::
 
 ## 需要了解的内容
 
@@ -79,17 +103,22 @@ kubectl get deployment checkout -n orders -o yaml
 
 如果输出必须适应较小的终端，可以使用受支持的输出格式只选择相关列，或通过标签缩小查询范围。该目标强调使用提供的 CLI 工具，因此基本的 `get`、`describe` 和 `top` 命令是可靠的起点。避免使用会掩盖错误，或依赖考试环境中可能没有的实用程序的 shell 管道。如果排序有帮助，应选择资源输出支持的字段，并确认排序结果，不要假设存在自定义指标。
 
-## 常见陷阱
-
+:::warning 常见陷阱
 - 未确认指标是否可用就运行 `top`，然后把 API 错误当成零使用量。
 - 将多容器 Pod 的总量与单个容器比较，而没有始终启用 `--containers`。
 - 忘记指定命名空间，转而调查其他位置中名称相似的工作负载。
 - 将单次 CPU 或内存采样当成趋势。该命令提供的是当前快照。
 - 没有比较节点上的其他 Pod，就因为一个 Pod 变慢而归咎于节点。
 - 在证据表明配置是所需修复之前，就修改 requests 或 limits。
+:::
 
-## 考试重点
+:::exam-lens 考试重点
 使用内置工具回答任务中的具体监控问题。指标 API 可用时，`kubectl top` 用于查看当前资源使用情况。`get` 可快速查看状态和节点分配。`describe` 会提供配置、状态条件和事件。每条命令都应限定到指定的命名空间和对象。说明证据支持什么结论，不要声称某个时间点的指标能够证明问题原因。
+:::
+
+:::predict Checkout Pod `checkout-7c9f8b6d5f-k4m2p` 的 CPU 读数为 780m，同组 Pod 约为 220m，而节点上的其他 Pod 看起来正常。下一步适合进行什么诊断？
+('检查该 Pod 的容器级用量，并与同伴 Pod 的请求量和近期 rollout 背景进行比较，再判断原因。', 'checkout-7c9f8b6d5f-k4m2p')
+:::
 
 ## 总结
 

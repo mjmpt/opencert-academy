@@ -1,14 +1,37 @@
 ---
 id: ckad-l-3.5
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-3.5
 lang: zh-hans
 title: 从症状到原因排查工作负载
 summary: 从症状到原因排查工作负载。按照可重复的工作流程，根据可观测的 Kubernetes 状态逐步排查。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/tasks/debug/debug-application/
+  title: Debugging common containerized application issues
+  checked: 2026-12-12
+  expect:
+  - Debugging common containerized application issues
+- url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
+  title: Debugging common cluster issues
+  checked: 2026-12-12
+  expect:
+  - Debugging common cluster issues
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域性在线零售商在季节性促销活动前部署了结账 API。Deployment 报告期望有三个副本，但只有一个处于 Ready 状态。Service 已存在，DNS 也能解析，但请求间歇性返回错误。事件工单记录了最近一次镜像变更和一次节点替换。应用团队要求重启，而平台工程师需要收集证据，以区分容器故障、探针失败、调度问题和网络路径问题。
+:::
 
 ## 需要了解的内容
 
@@ -75,21 +98,25 @@ kubectl -n shop get endpointslices -l kubernetes.io/service-name=checkout
 | 同一节点上的多个工作负载失败 | 节点或共享运行时 | 节点条件和节点事件 |
 | DNS 可解析，但连接失败 | 端口、端点、策略 | 监听端口、targetPort、NetworkPolicy |
 
-## 常见误区
-
+:::warning 常见误区
 - **把退避状态标签当作根本原因。** 先读取终止状态、事件和前一个实例的日志。
 - **尚未收集证据就重启。** 重启可能清除最有用的故障上下文。先收集状态和日志。
 - **以为 Service 对象存在就表示流量有目标。** 检查 EndpointSlice 和就绪状态。
 - **只依赖日志作为证据。** 调度和挂载故障可能发生在应用进程写入任何内容之前。
 - **一次更改多个变量。** 只做一项有针对性的修正，然后比较相同的状态指标。
 - **把 API 接受请求误认为故障已恢复。** 等待滚动更新收敛，并验证真实请求路径。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 选择能够区分调度、镜像、进程、探针和 Service 症状的命令。
 - 使用事件和前一个容器实例的日志识别近期故障。
 - 在修改 Deployment 之前，沿着 ReplicaSet 和 Pod 进行追踪。
 - 通过选择器和就绪端点验证 Service，而不能只看对象是否存在。
+:::
+
+:::predict checkout rollout 已显示 Ready，但其 Service EndpointSlice 中没有地址。在宣布用户请求路径已恢复前，应检查哪些证据？
+('将 Service selector 与 Ready Pod 的标签进行比较，然后核对 target port，并通过已批准路径发起受控请求。', 'EndpointSlice')
+:::
 
 ## 总结
 

@@ -31,9 +31,9 @@ status: draft
 ---
 
 
-## Scenario
-
+:::brief Scenario
 A media company runs Kubernetes nodes in three availability zones. A log collector must run on every eligible node, while the customer-facing API needs a controlled number of interchangeable replicas and a nightly report must run once on schedule. The team needs to choose controllers based on desired behavior rather than choosing Deployment for every process.
+:::
 
 ## What you need to know
 
@@ -123,22 +123,26 @@ The status counts should be interpreted against the selected nodes. If a selecte
 
 For the API, verify the Deployment rollout and then confirm the Service selects ready replicas. For the report, inspect the CronJob and its latest Job rather than counting long-running Pods. A single `kubectl get pods` result cannot tell whether the process type matches the business requirement.
 
-## Common pitfalls
+:::predict The operations DaemonSet reports `DESIRED=5` and `READY=4`; the fifth node is labeled `observability=enabled` but has a `maintenance=reserved:NoSchedule` taint, and no Pod exists there. Should the team increase replicas or inspect placement eligibility first?
+Inspect the DaemonSet's tolerations, node conditions, and events for the fifth node first. A DaemonSet's desired coverage is derived from eligible nodes, and a `NoSchedule` taint can exclude a node without a matching toleration. The count gap may therefore reflect placement rules rather than insufficient replica count. Confirm that the reserved node is intended to run this agent and that the taint is an approved boundary. Only then make a narrowly scoped placement change and verify desired and ready counts against the approved node set.
+:::
 
+:::warning Common pitfalls
 - **Treating a DaemonSet as a fixed replica pool.** Its count follows eligible nodes. Compare the node selection rules with the requested coverage.
 - **Assuming every node is eligible.** Selectors and taints can exclude nodes. Check the desired population before diagnosing a missing Pod.
 - **Using a Deployment for a task that should exit.** The Deployment replaces completed Pods. Use a Job for bounded work or a CronJob for scheduled work.
 - **Editing a controller-owned Pod.** The parent replaces it from its template. Update the owning controller and observe its rollout.
 - **Equating Pod creation with service availability.** Readiness and Service endpoints determine whether traffic can reach the API.
 - **Assuming CronJob timing prevents duplicate side effects.** Design the task to tolerate retries and possible overlap, and select concurrency behavior deliberately.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish replica maintenance, per-node placement, finite execution, and scheduled execution.
 - Trace Deployment to ReplicaSet and Pods, and CronJob to Job and Pods.
 - Read DaemonSet status in relation to node selectors and taints.
 - Identify whether a change belongs in a parent template or in a separate Service selector.
 - Verify readiness and completion conditions instead of relying on object existence.
+:::
 
 ## Summary
 

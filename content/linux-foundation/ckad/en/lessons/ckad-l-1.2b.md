@@ -31,9 +31,9 @@ status: draft
 ---
 
 
-## Scenario
-
+:::brief Scenario
 An online retailer has a nightly inventory reconciliation and a node-level security sensor. The first task should finish and report a result; the second must follow newly added eligible nodes. A prior design used a Deployment for both, leaving report Pods running and missing sensors on tainted infrastructure nodes.
+:::
 
 ## What you need to know
 
@@ -153,22 +153,74 @@ Use the actual Job name returned by the listing. Confirm its completion conditio
 
 A Deployment is not a batch scheduler. If its command exits, the controller typically tries to restore its desired Pod count, which can repeat work without a schedule. A DaemonSet is not a batch runner either: it places one copy on each eligible node, so a report could execute many times. The desired behavior must be represented by the correct parent resource.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "ckad-1-2b-retail-reconcile-branch",
+  "type": "branch",
+  "title": "Triage the nightly inventory run",
+  "prompt": "Use the controller state and node evidence to choose the next safe diagnostic step.",
+  "start": "job-review",
+  "nodes": {
+    "job-review": {
+      "prompt": "The `inventory-reconcile` CronJob created a Job at 02:15. Its Pod is Pending on a node labeled `batch=enabled` with taint `maintenance=reserved:NoSchedule`; no toleration is configured. What should the operator check before editing the workload?",
+      "choices": [
+        {
+          "label": "Add a toleration for every `NoSchedule` taint so the job can run on any available node.",
+          "verdict": "avoid",
+          "outcome": "Placement scope is broadened without approval",
+          "explain": "A broad toleration can place batch work on nodes deliberately reserved for maintenance or another workload class. The Pending state is evidence to investigate, not authority to expand the job's node access."
+        },
+        {
+          "label": "Read the Pod scheduling events and compare the node's labels and taint with the job's approved placement requirements before changing anything.",
+          "next": "job-result",
+          "verdict": "best",
+          "outcome": "The scheduling constraint is tied to the intended node policy",
+          "explain": "The event identifies the immediate scheduling reason, while labels and taints show the configured boundary. Confirming the desired target population distinguishes a real configuration defect from a deliberately excluded maintenance node."
+        }
+      ]
+    },
+    "job-result": {
+      "prompt": "The platform owner confirms that a different eligible batch node should run the job. The Job now completes, but the inventory count is unchanged. What should happen before closing the ticket?",
+      "choices": [
+        {
+          "label": "Confirm the Job condition and logs, then validate the reconciliation result in the inventory system using the run identifier.",
+          "verdict": "best",
+          "outcome": "Controller completion and business effect are checked separately",
+          "explain": "A Complete Job condition proves the container exited successfully according to Kubernetes. It does not prove that the expected records changed, so correlate the run with application output and the inventory data."
+        },
+        {
+          "label": "Delete the completed Job because its status is Complete, then report that the inventory was reconciled.",
+          "verdict": "avoid",
+          "outcome": "The application result remains unverified and useful evidence is discarded",
+          "explain": "Completion is not proof of the intended business result. Preserve the child Job long enough to inspect its logs and confirm the inventory state before cleanup."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Kubernetes administration exercise. Kubernetes is a trademark of The Linux Foundation. OpenCert Academy is not affiliated with or endorsed by The Linux Foundation."
+}
+```
 
+:::predict A scheduled `inventory-reconcile` Job is Pending; its Pod event says no nodes match because the only node with label `batch=enabled` carries `maintenance=reserved:NoSchedule`, and the Job has no toleration. What should be established before changing tolerations?
+Confirm with the platform owner whether the reserved node is an approved target for this batch workload, using the Pod event, node labels, and maintenance policy as evidence. If it is intentionally excluded, preserve the boundary and find the intended eligible capacity. If the owner approves placement there, make only the required narrow toleration change and verify scheduling. A broad toleration based only on the Pending phase could send the job to nodes outside its approved scope.
+:::
+
+:::warning Common pitfalls
 - **Leaving a finite command under a Deployment.** The Deployment seeks to restore replicas after exit. Move bounded work to a Job or CronJob.
 - **Assuming `Forbid` guarantees exactly one execution.** It only affects overlapping Jobs created by that CronJob. Make writes idempotent and consider manual runs.
 - **Changing the CronJob and expecting an active Job to change.** Existing children retain their own specifications. Inspect or stop the child through an explicit operational decision.
 - **Treating all cluster nodes as DaemonSet targets.** Selectors and taints define eligible placement. Compare counts against that population.
 - **Adding a toleration to clear a pending state without review.** A toleration can expand the security sensor's reach. Confirm that the node class is approved.
 - **Checking object status but not business output.** A completed Job may still produce an incomplete reconciliation. Validate the output independently.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose Job versus CronJob based on one-time or recurring bounded execution.
 - Interpret concurrency policy without assuming application-level exactly-once semantics.
 - Select DaemonSet when one Pod should track each eligible node.
 - Diagnose absent DaemonSet Pods through labels, taints, tolerations, capacity, and events.
 - Distinguish future CronJob template changes from already-created Jobs.
+:::
 
 ## Summary
 

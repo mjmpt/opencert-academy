@@ -1,14 +1,38 @@
 ---
 id: ckad-l-4.3
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-4.3
 lang: ja
 title: リクエスト、制限、Namespace クォータ
 summary: コンテナのリソース設定と、Namespace クォータによる受付制御およびノードスケジューリングを区別します。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/policy/resource-quotas/
+  title: Resource Quotas
+  checked: '2026-12-12'
+  expect:
+  - Resource quotas are a tool for administrators
+  - provides constraints that limit aggregate resource consumption per namespace
+- url: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+  title: Resource Management for Pods and Containers
+  checked: '2026-12-12'
+  expect:
+  - the kube-scheduler uses this information to decide
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 移行作業中、ある地域の小売業者は、1つの Kubernetes Namespace 内で複数の開発チームを分けて運用しています。新しい Pod の一部が Pending のままで、Namespace チームからはデプロイパイプラインで新しい Service を作成できないという報告もあります。プラットフォームエンジニアは、マニフェストやクラスター容量を変更する前に、コンテナごとのリソースリクエストと制限を Namespace 全体のクォータと区別する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -66,8 +90,7 @@ Pod の確認では、受付後に適用された実効リクエストと制限�
 
 ResourceQuota は共有クラスターで Namespace が際限なく増大することを防げますが、ノード容量の計画に代わるものではありません。リクエストはスケジューラーの配置判断に役立ちますが、実行時の上限にはなりません。制限は実行時の制約を課しますが、容量を予約するものではありません。トラブル対応のチケットでは、変更を提案する前に、失敗している制御のスコープを明示してください。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - Pending の Pod を、クォータが枯渇した証拠とみなす。イベントとクォータの使用量をそれぞれ確認してください。
 - ノードに空きメモリがあれば、Namespace がさらにメモリをリクエストできる証拠になると考える。クォータによる受付制御とノードスケジューリングは別の確認です。
 - エラーが `requests.memory` に関するものなのに、制限を下げる。クォータが追跡するのは、指定されたリソース項目です。
@@ -75,12 +98,36 @@ ResourceQuota は共有クラスターで Namespace が際限なく増大する�
 - オブジェクト数のクォータを見落とす。Namespace に CPU の余裕があっても、Service や Pod を追加作成できない場合があります。
 - クォータがノード容量を予約すると考える。クォータが制約するのは Namespace の合計使用量であり、スケジューラーの配置判断は引き続きノードごとに行われます。
 - LimitRange のデフォルト値を確認せずにクォータを変更する。デフォルト値によって、新しい Pod のリクエストやクォータに収まるかどうかが変わる場合があります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 この試験目標では、問題がコンテナごとの動作、Pod の配置、Namespace での受付制御のどれに関するものかを特定します。リクエストはスケジューリングに影響し、クォータの計上対象になる場合があります。制限は実行時の使用量に上限を設けます。ResourceQuota は Namespace 内の合計消費量またはオブジェクト数を制御します。問題に API の拒否が含まれている場合はクォータを確認し、スケジューラーのイベントが含まれている場合はリクエストと配置可能なノード容量を確認します。試験では、クラスター全体の容量計画をやり直さなくても、この違いを問われることがあります。
 
 リクエストはスケジューリングの判断材料になり、制限はコンテナの使用量を制約し、ResourceQuota は Namespace 全体の使用量またはオブジェクト数を制限します。クォータによる拒否は受付時に発生します。スケジューリングの失敗は、スケジューラーが適切なノードを見つけられない場合に発生します。マニフェスト、クォータ、またはクラスター容量を変更する前に、対象のリソースキーとスコープを確認してください。クォータを増やすだけでは、新しく受け付けられた Pod が実行できるとは限りません。
+:::
+
+:::predict `requests.memory` クォータに関するメッセージで Deployment のスケール要求が拒否されましたが、ノードメトリクスではメモリーに余裕があります。オペレーターはまずどの範囲を調べますか？
+ノード容量を検討する前に、Namespace クォータの `requests.memory` の hard 値と使用量を比較し、実効 Pod リクエストを確認します。
+:::
+
+```oca-lab
+{
+  "id": "ckad-43-quota-scale-decision",
+  "type": "branch",
+  "title": "拒否された checkout のスケール要求に対処する",
+  "start": "admission",
+  "nodes": {
+    "admission": {"prompt": "checkout のスケール要求が `requests.memory` を理由に拒否されました。ノードには空きメモリーがあります。最初にどの証拠を確認しますか？", "choices": [
+      {"label": "Namespace クォータの hard 値と使用量を比較し、実効リクエストと LimitRange のデフォルト値を確認する", "verdict": "best", "outcome": "エラーを返したアドミッション制約を検証できます。", "explain": "クォータ拒否はスケジューリングより前に発生します。ノード容量は Namespace の合計使用量の計算を変えず、デフォルト値は受け付け後のリクエスト値に影響することがあります。", "next": "remedy"},
+      {"label": "すべてのコンテナのメモリー制限を引き上げる", "verdict": "avoid", "outcome": "クォータ消費量が増える可能性があり、エラーが示すリクエストの項目にも対処しません。", "explain": "エラーが示すのは `requests.memory` です。制限とリクエストは別々のクォータ項目です。"}
+    ]},
+    "remedy": {"prompt": "クォータの残り使用可能量は 1Gi ですが、提案されたレプリカのリクエスト合計は 2Gi です。妥当な次の提案は何ですか？", "choices": [
+      {"label": "ノードに配置できるか確認せず Namespace クォータを増やす", "verdict": "avoid", "outcome": "アドミッションに成功しても Pod がスケジュール不能のままになる可能性があります。", "explain": "クォータとノードへの配置は別々の確認です。クォータの調整だけではノード容量は増えません。"},
+      {"label": "レビュー済みのクォータ調整またはレプリカ数の縮小を調整し、その後スケジューリングイベントを別途確認する", "verdict": "best", "outcome": "配置確認を分けたまま、アドミッションの問題に対処する提案です。", "explain": "実態に合ったリクエスト値と承認済みの Namespace 枠を選びます。受け付け後は、スケジューラーのイベントで対象ノードに Pod を配置できるか判断します。"}
+    ]}
+  }
+}
+```
 
 ## 要約
 

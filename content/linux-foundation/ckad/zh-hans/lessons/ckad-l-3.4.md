@@ -1,13 +1,37 @@
 ---
 id: ckad-l-3.4
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-3.4
 lang: zh-hans
 title: 容器日志中的请求故障追踪
 summary: 容器日志中的请求故障追踪。涵盖运维决策、命令使用、验证方法和常见故障模式。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/cluster-administration/logging/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - logs are particularly useful for debugging problems
+- url: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - Print the logs for a container in a pod
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
+:::brief 场景
 某区域票务平台部署了一个新的支付适配器。其中一个副本间歇性返回 HTTP 500 响应，但由于其他副本继续处理流量，Deployment 仍保持可用。事件响应人员需要获取故障 Pod 的准确容器输出，包括重启后的上一个进程实例，同时避免将应用程序日志与 Kubernetes 事件混淆。
+:::
 
 ## 您需要了解的内容
 
@@ -71,17 +95,41 @@ Deployment 可以有多个 Pod，各自的结果可能不同。针对 Deployment
 
 如果日志流过大，请使用 `--since`、`--since-time` 或 `--tail` 缩小范围，同时保留报告故障时的时间戳。持续查看输出时，只需等待足以安全重现问题的时间，然后停止查看。长时间运行持续查看命令，并不能证明没有发生错误。它只表示在该时间段内，所选容器日志流没有打印新行。请根据 Pod 重启和事件时间线交叉核对日志时间范围。
 
-## 常见陷阱
-
+:::warning 常见陷阱
 - 故障发生在上一个实例中，却只读取当前容器输出。确认发生重启后，请使用 `--previous`。
 - 多容器 Pod 中省略 `-c`，导致检查了 sidecar 或错误的容器。
 - 从 Deployment 获取日志后就认定选中的副本是故障副本。请先确认具体 Pod。
 - 使用 `kubectl logs` 查找调度或镜像拉取事件。请检查 Pod 状态和事件，以查看 Kubernetes 生命周期消息。
 - 以为 Kubernetes 会自动读取应用程序的私有日志文件。常规日志路径只会捕获容器输出流。
 - 把节点本地日志当作 Pod 或节点消失后仍可使用的历史记录。请使用集中式日志系统进行保留。
+:::
 
-## 考试重点
+:::exam-lens 考试重点
 选择正确的 Pod 和容器，然后根据任务选择当前输出、上一个实例的输出、时间范围、时间戳或持续查看模式。Kubernetes 报告的生命周期问题应查看事件，进程输出应查看日志。多容器 Pod 和容器重启经常导致目标诊断错误。请准确限定命令范围，并确认所查看的证据确实属于故障副本。
+:::
+
+:::predict Pod `payment-adapter-6dcf8d7f58-z8n6h` 已重启两次，当前输出只有启动横幅，且 `lastState.terminated` 记录了非零退出码。运维人员接下来应检查哪类日志？
+('为容器 `adapter` 查看带时间戳的上一个实例日志，并将末尾输出与终止时间及 Pod 事件进行关联。', 'payment-adapter-6dcf8d7f58-z8n6h')
+:::
+
+```oca-lab
+{
+  "id": "ckad-34-restart-log-triage",
+  "type": "branch",
+  "title": "排查反复重启的 payment adapter",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {"prompt": "当前 adapter 输出只有启动横幅。Pod 报告已重启两次，且此前以非零退出码结束。首先检查什么？", "choices": [
+      {"label": "读取带时间戳的上一个 adapter 日志，并与 Pod 事件进行比较", "verdict": "best", "outcome": "你获得了已终止实例的进程证据。", "explain": "当前进程尚未重现故障。关联上一个实例的输出和事件时间，可以区分应用退出与生命周期或探针问题。", "next": "interpret"},
+      {"label": "删除 Pod，强制创建一个干净的替代实例", "verdict": "avoid", "outcome": "相同模板可能再次失败，而且可能丢失保留的上下文。", "explain": "删除 Pod 无法找出或纠正原因。应先保留状态和可用的上一个实例输出。"}
+    ]},
+    "interpret": {"prompt": "上一个实例的输出以配置解析错误结束。卷已挂载，其键名为 `settings.yaml`，而进程需要 `config.yaml`。工单应提出什么？", "choices": [
+      {"label": "提高 CPU 限制，因为容器已经退出", "verdict": "avoid", "outcome": "该建议没有处理已观察到的解析失败。", "explain": "最后一行日志指出配置路径不匹配。没有资源证据支持修改 CPU。"},
+      {"label": "按常规变更审查流程修正键到路径的映射或应用路径，然后验证 rollout 和日志", "verdict": "best", "outcome": "建议针对不匹配问题，并包含恢复验证步骤。", "explain": "挂载成功说明这不是广泛的卷可用性故障。应使挂载后的文件名与进程预期一致，并验证新实例。"}
+    ]}
+  }
+}
+```
 
 ## 总结
 

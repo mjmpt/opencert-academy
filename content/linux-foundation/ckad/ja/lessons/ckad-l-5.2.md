@@ -1,14 +1,37 @@
 ---
 id: ckad-l-5.2
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-5.2
 lang: ja
 title: Serviceを通じたアプリケーションの公開とトラブルシューティング
 summary: Serviceを使って安定したサービス検出を行い、エンドポイント、セレクター、ポートの障害を追跡します。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/service/
+  title: Service (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - a method for exposing a network application
+- url: https://kubernetes.io/docs/tasks/access-application-cluster/connecting-frontend-backend/
+  title: Connecting Frontend to Backend (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - frontend exposes the backend using nginx
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 小売チームが、レプリカを3つ持つチェックアウトアプリケーションをデプロイしています。ロールアウト中にPodへ新しいIPアドレスが割り当てられますが、内部クライアントは設定ファイルに保存された古いPodアドレスを参照し続けています。オンコールの管理者には、クラスター内で安定して使えるエンドポイントが必要です。また、現在Serviceに利用可能なバックエンドがない理由を特定する必要があります。修復では、Podが置き換えられてもアプリケーションのポートマッピングを維持しなければなりません。
+:::
 
 ## 知っておくべきこと
 
@@ -80,22 +103,22 @@ kubectl describe service checkout -n retail
 | ExternalName | 別のホスト名へのDNSエイリアス | Podへのプロキシを伴わないDNS転送 |
 | Headless ClusterIP | バックエンドアドレスのDNSレコード | 個々のエンドポイントが必要なピア検出 |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **Pod IPを永続的な設定として使う。** Podアドレスは変わることがあります。安定したサービス検出にはService名を使います。
 - **`port`と`targetPort`を混同する。** クライアントはServiceポートを使い、バックエンドはtarget portでトラフィックを受け取ります。
 - **セレクターがワークロード名に一致すると考える。** Serviceのセレクターはラベルを使います。現在のPodラベルを確認してください。
 - **Serviceがリスナーを作成すると考える。** アプリケーションプロセスがtarget portにバインドしていることを確認します。
 - **DNS解決を正常なバックエンドの証拠と見なす。** EndpointSliceを確認し、アプリケーション応答をテストします。
 - **内部ルーティングの問題を解決するために外部公開を選ぶ。** まず選択、準備状態、ポートマッピングを修正します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - クライアントがクラスター内か外部かに応じてServiceタイプを選択します。
 - クライアントからPodのリスナーまで、`port`と`targetPort`を追跡します。
 - セレクター、準備状態、EndpointSliceを使って、空または利用できないエンドポイントを診断します。
 - ヘッドレスServiceと仮想IPを持つServiceの違いを理解します。
 - アプリケーションのサービス検出には、不安定なPodアドレスではなくServiceのDNS名を使います。
+:::
 
 ## 要約
 
@@ -104,3 +127,54 @@ kubectl describe service checkout -n retail
 - `port`はクライアント向けのServiceポートで、`targetPort`はバックエンドのポートです。
 - Serviceタイプは公開経路を制御し、実装の詳細はクラスターによって異なる場合があります。
 - EndpointSliceを調べると、セレクターの問題を準備状態やアプリケーションポートの問題と切り分けられます。
+
+:::predict `checkout` ServiceはDNSで解決され、EndpointSliceには3つのアドレスがありますが、ロールアウト後にリクエストが失敗します。Serviceはポート80を公開し、8080をターゲットにしています。アプリケーションのリスナー障害とセレクター障害を区別する証拠は何ですか？
+
+3つのEndpointSliceアドレスは、一致するバックエンドが公開されていることを示すため、セレクターの不一致は可能性が低くなります。エンドポイントの準備状態を確認し、各コンテナプロセスがTCP 8080をリッスンしているかを調べ、Podへの直接リクエストとService経由のリクエストを比較します。
+:::
+
+```oca-lab
+{
+  "id": "ckad-service-endpoint-trace",
+  "type": "branch",
+  "title": "Service障害の証拠を追跡する",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "DNSはService IPに解決されますが、ロールアウト後にリクエストが失敗します。Serviceのselectorは3つのPodを返し、EndpointSliceにはそれらのアドレスが表示されています。次に何を確認しますか。",
+      "choices": [
+        {
+          "label": "すぐにServiceをNodePortに変更する。",
+          "verdict": "avoid",
+          "outcome": "新しい入口も同じバックエンドに接続します。",
+          "explain": "公開方式を変えても、エンドポイントの準備状態や誤ったバックエンドポートの問題は直りません。"
+        },
+        {
+          "label": "エンドポイントの準備状態を調べ、ServiceのtargetPortとPod内のプロセスのリスナーを比較する。",
+          "verdict": "best",
+          "outcome": "エンドポイントの利用可否とポート対応に原因を絞れます。",
+          "explain": "アドレスが存在するため、selectorに一致する対象がない可能性は低いです。準備状態、またはリスナーとtargetPortの不一致が考えられます。エンドポイントが準備完了なら、Podへの直接リクエストを確認します。",
+          "next": "resolution"
+        }
+      ]
+    },
+    "resolution": {
+      "prompt": "エンドポイントの状態では3つのアドレスすべてが準備完了で、ServiceはTCP 8080を転送先にしています。残る障害を特定するには、次にどの証拠を確認しますか。",
+      "choices": [
+        {
+          "label": "プロセスが8080で待ち受けていることを確認し、Podへの直接リクエストとService経由のリクエストを比較する。",
+          "verdict": "best",
+          "outcome": "同じポートを 2 つの経路で比較できます。",
+          "explain": "既存の公開方式を維持したまま、アプリケーションのリスナー動作とServiceの転送を切り分けられます。"
+        },
+        {
+          "label": "クライアント設定にあるすべてのPod IPを固定アドレスに置き換える。",
+          "verdict": "avoid",
+          "outcome": "クライアントが一時的な Pod アドレスに依存します。",
+          "explain": "Podのアドレスは一時的なものであり、この方法では失敗した経路を診断せずにServiceを迂回します。"
+        }
+      ]
+    }
+  }
+}
+```

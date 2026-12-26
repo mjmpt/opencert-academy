@@ -1,10 +1,40 @@
 ---
 id: ckad-l-4.8
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-4.8
 lang: zh-hans
 title: 使用安全上下文限制容器
 summary: 使用安全上下文限制容器。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+  title: Configure a Security Context for a Pod or Container (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - allowPrivilegeEscalation
+  - capabilities
+  - readOnlyRootFilesystem
+- url: https://kubernetes.io/docs/concepts/security/pod-security-standards/
+  title: Pod Security Standards (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - The Pod Security Standards define three different policies
+  - Restricted
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
+
+:::brief 场景
+维护窗口期间，目录工作进程改用了非 root UID。健康检查仍能得到响应，但进程无法创建临时文件。镜像将缓存写入 `/var/cache/catalog`。请保留身份限制，只恢复必要路径的写入能力。
+:::
 
 ## 在正确的层级配置控制
 
@@ -88,22 +118,22 @@ spec:
 | `seccompProfile` | 过滤系统调用 | 文件权限、API 授权或网络访问 |
 | Pod Security Admission | 在准入阶段依据命名空间策略检查对象 | Pod 被准入后的运行时正确性 |
 
-## 常见问题
-
+:::warning 常见问题
 - **只设置 `runAsNonRoot`。** 请指定或确认有效 UID，并确保镜像权限支持该身份。
 - **认为 `fsGroup` 会修复镜像目录的所有权。** 请检查受影响的路径属于挂载卷还是镜像的一部分。
 - **将权限提升控制等同于移除 capabilities。** 请根据两者各自的作用分别配置。
 - **将根文件系统设为只读，却不映射写入路径。** 请为必需的暂存数据提供专用可写挂载。
 - **通过添加 capability 解决文件所有权问题。** 请先验证失败的操作，再更改进程权限。
 - **将准入成功视为运行时安全行为的证明。** 滚动更新后，请确认进程身份、写入情况和应用日志。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 根据字段的文档行为，将字段放在 Pod 级或容器级。
 - 区分 UID 选择与 `runAsNonRoot` 检查。
 - 将移除 capability 与权限提升控制用作不同的限制措施。
 - 根文件系统设为只读时，通过显式挂载保留必需的写入能力。
 - 解读 Pod Security Admission 消息并验证生成的 Pod。
+:::
 
 ## 总结
 
@@ -112,3 +142,54 @@ spec:
 - 只读根文件系统可以与范围明确的可写暂存挂载共存。
 - Pod Security Admission 会在对象准入时强制执行配置文件。
 - 滚动更新后，请验证已准入的 Pod 和应用行为。
+
+:::predict 容器现在以 UID 10001 运行，并使用只读根文件系统。它在写入 `/var/cache/catalog` 时因权限错误退出；镜像以前以 root 身份写入该路径。UID 设置和文件系统设置中，哪一项更能解释问题？应收集什么证据？
+
+只读根文件系统可以直接解释该路径的写入失败。检查容器安全上下文和挂载列表；如果应用需要缓存路径，则在该路径提供专用可写卷。保留非 root 身份，并在发布后验证所有权和写入成功。
+:::
+
+```oca-lab
+{
+  "id": "ckad-security-context-write-path",
+  "type": "branch",
+  "title": "恢复一个必需的写入路径",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "非 root worker 除缓存写入外运行正常。Pod 使用只读根文件系统。在修改安全上下文前，选择下一步证据检查。",
+      "choices": [
+        {
+          "label": "检查运行中 Pod 中确切被拒绝的路径、有效 UID 和已挂载卷。",
+          "verdict": "best",
+          "outcome": "可确定缓存所在的文件系统。",
+          "explain": "这可以确认故障来自只读根文件系统还是路径所有权。如果证据表明缓存路径缺少可写挂载，请继续到第二个节点。",
+          "next": "resolution"
+        },
+        {
+          "label": "设置 `privileged: true` 并重启 Pod。",
+          "verdict": "avoid",
+          "outcome": "容器获得了与缓存无关的权限。",
+          "explain": "这会在尚未证实原因时授予广泛特权，并削弱预期的限制。"
+        }
+      ]
+    },
+    "resolution": {
+      "prompt": "进程以 UID 10001 运行。`/var/cache/catalog` 位于只读根文件系统上，且该路径没有挂载卷。哪项变更符合证据？",
+      "choices": [
+        {
+          "label": "将整个根文件系统改为可写，并以 UID 0 运行。",
+          "verdict": "avoid",
+          "outcome": "UID 限制和只读根文件系统均被取消。",
+          "explain": "这会移除两项控制措施，超出已证明的应用需求。"
+        },
+        {
+          "label": "在 `/var/cache/catalog` 挂载专用可写卷，保留非 root 运行方式，并验证缓存写入。",
+          "verdict": "best",
+          "outcome": "缓存有了独立的可写路径。",
+          "explain": "范围明确的可写挂载可以处理观察到的路径，同时保留身份和根文件系统限制。"
+        }
+      ]
+    }
+  }
+}
+```

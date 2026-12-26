@@ -1,14 +1,37 @@
 ---
 id: ckad-l-3.1
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-3.1
 lang: zh-hans
 title: 在升级前替换已移除的 API 版本
 summary: 在升级前替换已移除的 API 版本。采用有计划的变更，检查生成的资源，并验证结果。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/reference/using-api/deprecation-guide/
+  title: Deprecated API migration guide
+  checked: '2026-12-12'
+  expect:
+  - the old API is deprecated and eventually removed
+- url: https://kubernetes.io/docs/concepts/overview/kubernetes-api/
+  title: The Kubernetes API
+  checked: '2026-12-12'
+  expect:
+  - The Kubernetes API lets you query and manipulate
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家零售公司的预生产集群在 Kubernetes 升级后拒绝了一个清单。该清单仍声明了旧集群曾接受的 API 版本。运维工单要求您找出受支持的版本，迁移对象字段，并检查已存储的资源，避免同样的版本移除影响生产环境。
+:::
 
 ## 您需要了解的内容
 
@@ -83,20 +106,50 @@ API 发现视图因集群而异。CRD 可以添加自定义组和版本，聚合
 
 迁移资源后，请验证新的源文件和当前提供的在线对象。再次搜索仓库，确认没有残留已移除版本。检查渲染后的 Chart，并确认工作负载控制器接受该资源。在更大的集群组中，请针对每个集群版本和扩展集合重复进行发现检查。维护一份简明的兼容性矩阵，明确列出清单支持的版本范围。
 
-## 常见陷阱
+:::predict 应用清单时报告 networking.k8s.io/v1beta1 未提供。当前 API 发现信息显示 Ingress 类型仍以 networking.k8s.io/v1 提供。重试前应检查什么？
+比较旧版与当前 Ingress 架构，更新 backend 和 path 字段，然后对目标集群执行服务端 dry run。API 发现信息表明该资源类型仍可用，只是版本不同。迁移必须考虑架构变化，服务端验证可在持久化前检查目标 API 是否接受对象。
+:::
 
+```oca-lab
+{
+  "id": "ckad-3-1-ingress-api-migration-triage",
+  "type": "branch",
+  "title": "排查 Ingress 迁移故障",
+  "prompt": "根据 API 和控制器证据，选择下一步安全的迁移操作。",
+  "start": "api-error",
+  "nodes": {
+    "api-error": {
+      "prompt": "应用清单时报告 networking.k8s.io/v1beta1 未提供。当前 API 发现信息显示 networking.k8s.io/v1 下存在 Ingress 类型。重试前应检查什么？",
+      "choices": [
+        {"label": "比较旧版和当前 Ingress 架构，更新 backend 和 path 字段，然后在目标集群上执行服务端 dry run。", "next": "runtime", "verdict": "best", "outcome": "同时迁移 API 端点和架构", "explain": "发现信息表明该资源类型仍可用，只是 API 版本不同。迁移时必须考虑架构变化，服务端验证可以在持久化对象之前检查目标 API。"},
+        {"label": "只更改 apiVersion 字符串，然后立即应用到生产环境。", "verdict": "avoid", "outcome": "字段兼容性和目标行为仍未经检查", "explain": "替代版本可能采用不同的字段结构。应先根据目标 API 验证转换后的对象，再通过变更流程应用。"}
+      ]
+    },
+    "runtime": {
+      "prompt": "转换后的资源通过服务端 dry run 并已应用。控制器事件指出其 IngressClass 未被处理。下一步应依据哪些证据？",
+      "choices": [
+        {"label": "检查预期的 IngressClass 和已安装的控制器配置，然后验证控制器状态及路由行为。", "verdict": "best", "outcome": "在控制器选择层排查问题", "explain": "API 接受对象只能证明架构验证通过，不能证明有控制器负责处理该对象。事件指出了 class 处理边界，因此应检查相关配置，并验证最终路由。"},
+        {"label": "由于路由没有地址，恢复已移除的 beta apiVersion。", "verdict": "avoid", "outcome": "把独立的运行时症状误判为 API 生命周期问题", "explain": "目标 API 已接受转换后的对象。恢复到不再提供的版本会重现原始故障，也不会配置控制器来处理该资源。"}
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见陷阱
 - 替换 apiVersion，却没有迁移已变更的替代架构。请根据当前架构迁移字段。
 - 假设所有集群提供相同的 API。请在目标集群上查询发现信息。
 - 将缺少 CRD 误认为内置 API 被移除。请确认已安装的扩展。
 - 混淆架构错误和授权拒绝。请阅读完整的 API 错误。
 - 修复了在线对象，却在部署自动化中保留过时的源模板。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 识别清单或错误中提到的 API 组、版本和资源类型。
 - 根据任务中的 Kubernetes 版本，比较受支持的 API 版本。
 - 如果字段有变化，同时更新架构和版本。
 - 区分 API 移除、缺少扩展、字段无效和授权失败。
+:::
 
 ## 总结
 

@@ -1,14 +1,38 @@
 ---
 id: ckad-l-2.1
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-2.1
 lang: ja
 title: Service によるブルーグリーンデプロイとカナリアデプロイ
 summary: Deployment で候補 Pod を作成し、Service のセレクターでどのバージョンにトラフィックを送るかを制御します。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+  title: Deployments (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - A Deployment provides declarative updates for Pods and ReplicaSets
+  - maxUnavailable
+- url: https://kubernetes.io/docs/concepts/workloads/pods/
+  title: Pods (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - Pods are the smallest deployable units of computing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 小売チームは、繁忙期の販売期間を前にチェックアウト API を置き換えようとしています。リリースマネージャーは、新バージョンに問題が起きたときにすぐ切り戻せる方法と、その後、候補バージョンを少人数のテストグループに公開する段階的なロールアウトを求めています。クラスタで使用できるのは Kubernetes の基本的なプリミティブのみであるため、明示的なラベルを付けた別々の Deployment と Service を使って変更します。このレッスンでは、全面的に切り替えるブルーグリーン方式とカナリアロールアウトを区別し、Kubernetes が自動で提供しない機能を確認します。
+:::
 
 ## 知っておくべきこと
 
@@ -101,22 +125,73 @@ kubectl -n shop get endpointslice -l kubernetes.io/service-name=checkout
 
 ロールアウト方式は、どの Pod にトラフィックが届くかにも左右されます。rolling update 中は、Service の selector が両方の ReplicaSet の Pod に一致することがあります。一方、blue-green 方式では、新バージョンの準備が整ってから Service の selector を切り替える設計が一般的です。通常の Kubernetes Service には、割合を指定するカナリア制御は組み込まれていません。一定の割合でトラフィックを分けるには、適切な Ingress controller、service mesh、または別のトラフィック管理機能を使い、その動作を確認します。観測期間が終わり、ロールバック手順を試すまでは旧バージョンを維持します。ユーザーを増やす前に、readiness、エラー率、主要なアプリケーション指標を比較します。Deployment controller は Pod のロールアウト状態を管理しますが、業務上リリース可能な健全性までは判断しません。
 
-## よくある落とし穴
+:::predict green の checkout Deployment には Ready の Pod が 3 つあり、専用 Service から正しいテスト応答が返っています。本番 Service のセレクターは引き続き `color: blue` で、リリースチケットは 10 パーセントのカナリアを求めています。セレクターを `color: green` に変えると、10 パーセントのカナリアになりますか。
+いいえ。そのセレクター変更では Service の送信先が green のエンドポイント群に切り替わるため、ブルーグリーンの切り替えになります。確認できたのは候補バージョンが利用可能なことだけで、重み付きトラフィックではありません。明示的な重み付けに対応するルーティング層を設定するまでは本番を blue のままにするか、ロールバック条件を承認したうえで、blue の容量を確保して全面切り替えを行います。
+:::
 
+```oca-lab
+{
+  "id": "ckad-2-1-checkout-release-decision",
+  "type": "branch",
+  "title": "checkout のリリース経路を選ぶ",
+  "prompt": "エンドポイントとアプリケーションの証拠を使い、候補バージョンの公開方法を判断してください。",
+  "start": "candidate",
+  "nodes": {
+    "candidate": {
+      "prompt": "green には Ready の Pod が 3 つあり、専用 checkout テストに合格しています。本番は引き続き blue を選択しています。チケットは段階的な公開を求めています。オペレーターは次に何を確認すべきですか。",
+      "choices": [
+        {
+          "label": "導入済みの ingress または gateway が重み付きルーティングに対応するかを確認し、求められた候補比率を設定して観測する。",
+          "next": "observe",
+          "verdict": "best",
+          "outcome": "実際に段階公開できる仕組みを特定した",
+          "explain": "green の Pod が Ready であることは候補の利用可能性を示しますが、基本的な Service セレクターではトラフィック比率を指定できません。分割をルーティング層に任せ、意図した対象グループがその比率で受信している証拠を確認します。"
+        },
+        {
+          "label": "blue の 9 レプリカに green のレプリカを 1 つ追加し、リクエストの正確に 10 パーセントが green に届くと判断する。",
+          "verdict": "avoid",
+          "outcome": "レプリカ数をリクエスト比率の保証と取り違えた",
+          "explain": "エンドポイント数だけでは、クライアント接続やルーティング動作を含めた正確なリクエスト比率は保証できません。重み付けを実装するコンポーネントを使い、実際の分布を確認します。"
+        }
+      ]
+    },
+    "observe": {
+      "prompt": "重み付きルーティングを設定しました。観測期間中に green の checkout エラーが増え、blue は正常です。次に取るべき対応は何ですか。",
+      "choices": [
+        {
+          "label": "green の Pod は Ready のままなので、予定されたレビューまで候補の比率を変えずに維持する。",
+          "verdict": "avoid",
+          "outcome": "アプリケーション障害の証拠を無視した",
+          "explain": "readiness はリリース品質を完全に示すものではありません。checkout エラーの増加は観測対象として定めた懸念に抵触するため、公開をそのまま続けるべきではありません。"
+        },
+        {
+          "label": "候補の重みをゼロにし、本番トラフィックが blue に戻ったことを確認して、診断用に green のログとメトリクスを保持する。",
+          "verdict": "best",
+          "outcome": "障害の証拠を保持しながら候補の公開を停止した",
+          "explain": "blue が正常なままなら、ルーティング制御で候補を取り下げられます。変更後にエンドポイントとリクエスト動作を確認し、記録した green のエラーを調査してから再試行します。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **1 つのセレクターが誤って両方の色に一致する。** 本番セレクターにバージョンまたは色のラベルを含めてください。
 - **レプリカ数が同じならカナリアの割合が固定されると考える。** リクエストの分配は、ルーティングレイヤーと接続の動作によって異なります。
 - **切り替え直後に blue を削除する。** リリース期間中はロールバック用の処理能力を維持してください。
 - **Readiness だけをリリーステストに使う。** 簡易的なプローブでは、チェックアウトの動作が壊れていても合格する場合があります。
 - **データベースとの互換性を無視する。** トラフィックの切り替えでは、互換性のないデータ書き込みを元に戻せません。
 - **エンドポイントを確認せずにラベルを変更する。** パッチの適用前後に、Service が選択するエンドポイントの集合を確認してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 並行稼働するブルーグリーンの Pod 群と、段階的に公開するカナリアを区別します。
 - ラベルと Service セレクターを使い、どの Pod がエンドポイントとして選択されるか制御します。
 - 基本的な Service では正確なトラフィックの重みを指定できないことを理解します。
 - ロールバック条件を満たすまで、旧バージョンを利用可能な状態に保ちます。
 - リリースの判断に、健全性を示す証拠とデータ互換性を含めます。
+:::
 
 ## まとめ
 

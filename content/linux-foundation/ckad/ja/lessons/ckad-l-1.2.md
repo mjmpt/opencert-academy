@@ -1,14 +1,37 @@
 ---
 id: ckad-l-1.2
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-1.2
 lang: ja
 title: 地域ログ収集エージェントに適したコントローラーの選択
 summary: コントローラーごとに、維持する望ましい状態が異なります。具体的な Kubernetes ワークロードにパターンを適用し、実行時の動作を確認します。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - A Deployment manages a set of Pods
+- url: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - A DaemonSet ensures that all
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるメディア企業は、3 つのアベイラビリティゾーンに Kubernetes ノードを運用しています。ログ収集エージェントは対象となるすべてのノードで実行する必要があります。一方、顧客向け API には置き換え可能なレプリカを指定数だけ用意し、夜間レポートはスケジュールに従って 1 回実行する必要があります。チームは、すべてのプロセスに Deployment を選ぶのではなく、望ましい動作に基づいてコントローラーを選ぶ必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -98,22 +121,26 @@ kubectl describe daemonset node-log-agent -n operations
 
 API では Deployment のロールアウトを確認し、その後 Service が Ready なレプリカを選択していることを確認します。レポートでは、長時間実行される Pod の数を数えるのではなく、CronJob と最新の Job を調べます。`kubectl get pods` の結果だけでは、プロセスの種類が業務要件に合っているか判断できません。
 
-## よくある落とし穴
+:::predict operations DaemonSetは`DESIRED=5`、`READY=4`と報告しています。5番目のノードには`observability=enabled`ラベルがありますが、`maintenance=reserved:NoSchedule`テイントがあり、Podは存在しません。チームはレプリカを増やすべきですか。それとも、まず配置対象として適格かを調べるべきですか？
+まずDaemonSetのtolerations、5番目のノードの状態、イベントを確認します。DaemonSetの目標カバレッジは配置対象として適格なノードから決まり、一致するtolerationがなければ`NoSchedule`テイントによってノードが対象外になることがあります。そのため、台数の差はレプリカ不足ではなく配置ルールを反映している可能性があります。予約済みノードでこのエージェントを実行する意図があるか、またテイントが承認済みの境界かを確認してください。その後に限り、範囲を絞った配置変更を行い、承認済みノード集合に対するdesired数とready数を検証します。
+:::
 
+:::warning よくある落とし穴
 - **DaemonSet を固定レプリカ数のプールと見なす。** Pod 数は対象ノード数に応じて変わります。ノードの選択ルールが要求されたカバレッジに合っているか確認してください。
 - **すべてのノードが対象だと思い込む。** セレクターや taint によって対象外になるノードがあります。Pod 不足の原因を調べる前に、対象ノードの集合を確認してください。
 - **終了すべきタスクに Deployment を使う。** Deployment は終了した Pod を置き換えます。有限の作業には Job を、スケジュールされた作業には CronJob を使ってください。
 - **コントローラーが所有する Pod を編集する。** 親コントローラーはテンプレートから Pod を置き換えます。所有元のコントローラーを更新し、ロールアウトを確認してください。
 - **Pod の作成をサービスの利用可能性と同じだと考える。** readiness と Service エンドポイントを確認し、API にトラフィックが届くか判断してください。
 - **CronJob のタイミングによって副作用の重複を防げると思い込む。** 再試行や実行の重複に耐えられるタスクを設計し、同時実行の動作を意図的に選択してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - レプリカの維持、ノードごとの配置、有限の実行、スケジュールされた実行を区別する。
 - Deployment から ReplicaSet と Pod への関係、および CronJob から Job と Pod への関係を追う。
 - DaemonSet のステータスを node selector と taint に照らして読む。
 - 変更すべき箇所が親テンプレートなのか、独立した Service セレクターなのかを特定する。
 - オブジェクトの存在だけに頼らず、Ready と完了の条件を確認する。
+:::
 
 ## まとめ
 

@@ -1,14 +1,37 @@
 ---
 id: ckad-l-2.4
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-2.4
 lang: zh-hans
 title: 使用 Kustomize 叠加环境更改
 summary: 使用 Kustomize 叠加环境更改。进行有意的更改，检查生成的资源，并验证结果。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/
+  title: Declarative management with Kustomize
+  checked: '2026-12-12'
+  expect:
+  - kubectl apply with --kustomize or -k flag
+- url: https://kubernetes.io/docs/concepts/overview/working-with-objects/
+  title: Kubernetes objects
+  checked: '2026-12-12'
+  expect:
+  - Kubernetes objects are persistent entities in the Kubernetes system
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一个医疗软件团队将同一个 Web 服务部署到测试环境和生产环境。基础清单应保持通用，而生产环境需要不同的副本数、镜像标签和公共主机名。部署工单要求您使用 Kustomize，让环境专属的更改便于审查，也避免分叉维护整套清单。
+:::
 
 ## 您需要了解的内容
 
@@ -83,20 +106,24 @@ Kustomize 基础目录可以嵌套，但应避免过深的链式引用，以免�
 
 如果 apply 报告没有更改，表示对于该操作，期望对象表示形式与 API 状态匹配。这并不能证明应用运行正常。请查看 Deployment 的条件、Pod 事件和 Service 端点。如果渲染后的清单正确但运行行为异常，应排查调度、镜像可用性、配置和就绪状态，而不是反复编辑叠加目录。
 
-## 常见问题
+:::predict staging overlay 渲染出了预期的副本数，但输出也把命名空间改成了 production。副本值正确，下一步就应该应用 overlay 吗？
+不应该。渲染后的命名空间明确表明 overlay 指向了错误环境。检查 base 和 overlay 的转换设置，重新渲染 staging，并在应用前确认命名空间及所有变更字段。副本数正确不能让错误的目标环境变得安全。
+:::
 
+:::warning 常见问题
 - 只有一个环境需要更改，却编辑了基础目录。请使用针对性的叠加目录。
 - 未审查渲染输出就进行应用。请先渲染目标目录并检查最终对象。
 - 将渲染视为部署。只有任务要求更改集群时才使用 apply。
 - 误以为叠加目录会选择集群。请确认 kubectl 上下文和命名空间。
 - 为小改动替换整个对象。请限制补丁范围并检查选择器。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 识别 kustomization 目录，并选择 kubectl kustomize 或 kubectl apply -k。
 - 说明可复用基础目录与环境叠加目录之间的关系。
 - 应用之前先渲染并审查最终清单。
 - API 接受对象后，验证控制器是否已收敛。
+:::
 
 ## 摘要
 

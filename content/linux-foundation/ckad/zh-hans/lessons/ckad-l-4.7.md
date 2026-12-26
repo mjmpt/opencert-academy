@@ -1,10 +1,39 @@
 ---
 id: ckad-l-4.7
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-4.7
 lang: zh-hans
 title: 将 ServiceAccount 用作工作负载身份
 summary: 将 ServiceAccount 用作工作负载身份。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/security/service-accounts/
+  title: Service Accounts (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - A service account is a type of non-human account
+  - Each service account is bound to a Kubernetes namespace
+- url: https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/
+  title: Configure Service Accounts for Pods (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - serviceAccountName
+  - automountServiceAccountToken
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
+
+:::brief 场景
+定时报表任务只需读取 `reports` 命名空间中的 ConfigMap。Pod 已使用专用 ServiceAccount，但 API 请求仍返回 403。变更单要求以最小权限修正授权，并提供确认身份和范围的证据。
+:::
 
 ## 工作负载身份与 API 访问
 
@@ -101,22 +130,22 @@ spec:
 | ClusterRoleBinding | 在集群范围内授予 ClusterRole 权限 | 文档说明其功能需要广泛作用范围的控制器 |
 | 禁用令牌自动挂载 | 不自动提供投射的 API 凭据 | 应用无需向 Kubernetes API 进行身份验证 |
 
-## 常见问题
-
+:::warning 常见问题
 - **把 ServiceAccount 当作权限授予机制。** 它用于标识调用方；RBAC 授权由绑定提供。
 - **绑定人类运维人员，而不是 Pod 身份。** 主体必须指定工作负载所在命名空间中的 ServiceAccount。
 - **在单个命名空间场景中使用 ClusterRoleBinding。** RoleBinding 可以绑定 ClusterRole，同时保留命名空间作用范围。
 - **因为一次 `get` 失败就添加 `list`。** 扩大操作动词权限前，先检查准确的 API 请求和对象名称。
 - **程序仍在调用 API 时禁用令牌投射。** 关闭自动挂载前，先确认应用已不再需要该凭据。
 - **更改身份后只检查 Deployment。** 还要验证替换后的 Pod，因为现有 Pod 会保留原始规范。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 在 Pod 规范中找到 `serviceAccountName` 并确定其命名空间。
 - 区分基于令牌的身份验证与 RBAC 授权。
 - 根据所需作用范围选择 RoleBinding 或 ClusterRoleBinding。
 - 一起检查规则的 API 组、资源、操作动词和可选资源名称。
 - 使用以 ServiceAccount 为主体的 `kubectl auth can-i` 测试具体操作。
+:::
 
 ## 总结
 
@@ -125,3 +154,8 @@ spec:
 - Pod 级令牌自动挂载设置控制是否自动投射凭据。
 - RoleBinding 可以在单个命名空间内授予 ClusterRole 权限。
 - 验证工作负载模板、绑定主体和准确的授权请求。
+
+:::predict report-export Pod 从 Kubernetes API 收到 HTTP 403。Pod spec 指定了 `report-reader`，并且 `reports` 命名空间中存在 RoleBinding。哪些证据可以区分身份错误和权限规则不完整？
+
+检查运行中 Pod 的命名空间和 ServiceAccount，再检查 RoleBinding 的 subject 和 Role 规则。使用 `kubectl auth can-i` 以 `system:serviceaccount:reports:report-reader` 身份测试确切请求。如果身份匹配但仍被拒绝，问题指向规则中的资源、API group、verb 或命名空间范围。
+:::

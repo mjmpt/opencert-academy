@@ -1,14 +1,38 @@
 ---
 id: ckad-l-4.4
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-4.4
 lang: zh-hans
 title: 定义容器资源需求
 summary: 根据工作负载证据设置请求和限制，并诊断它们不同的影响。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+  title: Resource Management for Pods and Containers
+  checked: '2026-12-17'
+  expect:
+  - for each container, you can specify resource limits and requests
+  - the kube-scheduler uses this information to decide
+- url: https://kubernetes.io/docs/concepts/policy/resource-quotas/
+  title: Resource Quotas
+  checked: '2026-12-12'
+  expect:
+  - A ResourceQuota can also limit the quantity of objects that can be created in a namespace
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家媒体公司正将缩略图处理工作器迁移到共享 Kubernetes 集群。首次部署在大型测试节点上运行正常，但在生产环境中 Pod 一直处于 Pending 状态，因为生产节点较小，而且其他团队也共享容量。服务负责人复制了另一个工作负载的内存限制，却没有设置 CPU 请求。运维人员必须定义合理的资源需求，以支持 Pod 调度，并将运行时行为控制在已知范围内。
+:::
 
 ## 需要了解的内容
 
@@ -75,8 +99,7 @@ spec:
 
 当工作负载和策略要求如此时，将请求设为与限制相同的值是有效做法，但并非强制要求。请求低于限制时，可以按较低的基线进行调度，同时允许突发使用更多资源。这可能提高利用率，但前提是节点确实有余量来承受突发。限制不会预留容量。请求不会限制资源消耗。
 
-## 常见问题
-
+:::warning 常见问题
 - 本想写 250 毫核，却写成 `250`。在 CPU 数量语法中，`250` 表示 250 个 CPU；四分之一 CPU 应写成 `250m`。
 - 忘记填写内存单位。请使用 `256Mi` 或 `1Gi` 等明确数量，不要使用含义不明确的裸数字。
 - 根据空闲时的快照设置请求。选择数值前，应观察有代表性的峰值和启动行为。
@@ -85,12 +108,17 @@ spec:
 - 计算 Pod 是否适配时漏掉 Sidecar。并发运行的常规容器都会计入 Pod 的调度需求。
 - 复制低于正常峰值需求的限制值。这可能导致可预见的节流或内存超限终止。
 - 把 API 创建成功当作 Pod 一定能够调度的证明。准入和节点放置是不同阶段。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 考试目标要求你为工作负载定义资源需求。要识别调度器使用的数值、CPU 数量的写法，以及运行时使用量达到限制时会发生什么。根据给出的测量值或调度症状，判断如何设置请求或限制。将命名空间配额与单个容器的资源块区分开。如果任务给出了具体工作负载行为，就使用这些信息；不要根据镜像名称或应用类别推断通用请求值。
 
 在每个容器的 `resources` 块中声明 CPU 和内存请求及限制。请求用于指导 Pod 放置；限制约束运行时使用量。超出 CPU 限制的使用量会被节流，而超过内存限制可能导致容器终止。根据有代表性的工作负载证据确定资源需求，在 Pod 计算中计入 Sidecar，并分别排查准入、调度和运行时症状。
+:::
+
+:::predict Pod 已通过准入，但仍处于 Pending，事件报告适用节点内存不足；命名空间配额还有余量。应检查哪些资源数值和范围？
+('在更改命名空间配额之前，先比较 Pod 实际生效的内存请求与适用节点的可分配内存，并计入并发容器。', 'Pending')
+:::
 
 ## 总结
 

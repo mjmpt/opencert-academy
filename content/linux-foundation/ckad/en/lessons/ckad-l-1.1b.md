@@ -29,9 +29,9 @@ review:
     date: ''
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A payroll SaaS team has passed tests in staging and now needs to promote the same build to production during a short change window. A previous release rebuilt the source separately for each environment and produced different dependency layers. The new runbook must preserve artifact identity while making registry access and Pod pull failures diagnosable.
+:::
 
 ## What you need to know
 
@@ -125,23 +125,75 @@ For rollback, restore the previous recorded digest through the same deployment p
 | Change runtime configuration | Alters Pod settings without rebuilding the image | Deployment diff and referenced ConfigMaps or Secrets |
 | Roll back to prior digest | Selects a previously recorded image version | Registry retention, access, and rollout status |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "ckad-1-1b-payroll-promotion-branch",
+  "type": "branch",
+  "title": "Resolve the payroll image promotion",
+  "prompt": "Use the release record and Pod event to choose a safe next action.",
+  "start": "pull-review",
+  "nodes": {
+    "pull-review": {
+      "prompt": "Payroll staging passed on digest `sha256:bbbb...`. Production references that digest, but its Pod event says `unauthorized`; a different namespace can pull it. What should the operator verify first?",
+      "choices": [
+        {
+          "label": "Check that the `payroll` namespace contains the intended registry secret and that the Pod or service account references it.",
+          "next": "rollout-check",
+          "verdict": "best",
+          "outcome": "The failure is investigated at the registry authorization boundary",
+          "explain": "The event reports denied access, and a successful pull elsewhere is evidence that the object is available. Registry credentials and references are namespace-scoped, so check the production Pod's access path before changing the tested digest."
+        },
+        {
+          "label": "Rebuild the image from the same source and replace the recorded digest immediately.",
+          "verdict": "avoid",
+          "outcome": "A new untested artifact is introduced without addressing the observed denial",
+          "explain": "The current event says authorization failed, not that image content is missing or faulty. A rebuild produces a different artifact and does not grant the production workload registry access."
+        }
+      ]
+    },
+    "rollout-check": {
+      "prompt": "The namespace secret is corrected and the new Pod starts. What evidence closes the promotion check?",
+      "choices": [
+        {
+          "label": "Confirm the Pod uses the recorded digest, reaches Ready, and the Deployment rollout completes; retain the event and release record.",
+          "verdict": "avoid",
+          "outcome": "The artifact is confirmed but the user-facing service remains unverified",
+          "explain": "A running container does not establish readiness or a completed rollout. Check the controller and ready replicas, then verify the release record still identifies the tested digest."
+        },
+        {
+          "label": "Check the Pod image reference and Ready condition, then verify `kubectl rollout status` completes for the Deployment.",
+          "verdict": "best",
+          "outcome": "Artifact identity and controller convergence are both confirmed",
+          "explain": "The Pod reference connects production to the tested artifact, while readiness and rollout status show that the Deployment has converged. Keep the prior digest available for a controlled rollback."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Kubernetes administration exercise. Kubernetes is a trademark of The Linux Foundation. OpenCert Academy is not affiliated with or endorsed by The Linux Foundation."
+}
+```
 
+:::predict The payroll rollout is stalled with new Pods in `ImagePullBackOff`; the event reports `unauthorized`, the Deployment still selects the staging-tested digest, and a Pod in another namespace pulled it successfully. What production-side check best distinguishes an access scope problem from a bad artifact reference?
+Inspect the `payroll` namespace for the expected registry secret and confirm `imagePullSecrets` or the referenced service account makes it available to the Pod. The same digest pulled elsewhere is evidence against a missing artifact, and the event identifies authorization as the current failure. Check the full repository path as well, but do not rebuild or switch to a mutable tag before resolving the namespace credential. After correcting access, observe a new pull and verify ready replicas and rollout completion.
+:::
+
+:::warning Common pitfalls
 - Rebuilding after staging and assuming source equality guarantees artifact equality. Promote the tested digest or repeat the full test process for the new build.
 - Comparing tag labels across registries. Compare verified digests and record both repository locations when copying.
 - Relying on workstation registry login. Ensure the Pod's namespace and service account provide credentials usable by the node runtime.
 - Treating `ImagePullBackOff` as the root cause. Read the Pod event that preceded the retry state and correct the specific path, permission, or connectivity problem.
 - Assuming an applied Deployment is already serving the new image. Check rollout status and inspect the ready Pods and ReplicaSets.
 - Deleting the prior release record after cutover. Retain its digest and ensure registry retention supports the rollback window.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain why promotion should preserve the digest of the image that passed staging tests.
 - Separate image identity from environment-specific runtime configuration.
 - Identify where a private registry credential must be available for a Pod pull.
 - Use Pod events to distinguish missing artifacts, denied access, and network faults.
 - Confirm whether a Deployment rollout completed and which revision is ready.
 - Explain why digest identity alone does not establish provenance or security approval.
+:::
 
 ## Summary
 

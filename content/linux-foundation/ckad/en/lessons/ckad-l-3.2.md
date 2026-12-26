@@ -30,8 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A regional pharmacy chain deploys an inventory API that takes about 70 seconds to load its local index after a node restart. The deployment currently has a short liveness check against the root path. During a routine rollout, Kubernetes kills each new container before initialization finishes, and the old replicas become overloaded. The incident ticket asks for health behavior that distinguishes initialization, traffic eligibility, and a process that has stopped making progress.
+:::
 
 ## What you need to know
 
@@ -127,17 +128,22 @@ When a probe command is requested in an imperative task, check the exact syntax 
 
 The operational tradeoff is between detection speed and false positives. A very short period and low threshold detect a stuck process quickly but can mistake CPU starvation or node pressure for application failure. A very long threshold delays recovery from a genuine deadlock. Readiness can generally react more quickly because a later successful check restores traffic eligibility without a restart. Liveness should have enough tolerance for expected pauses while still bounding an unrecoverable stall. Use the incident's measured latency and startup distribution to choose values, then observe the result under representative load.
 
-## Common pitfalls
+:::predict The inventory API startup probe succeeds, readiness remains successful, and liveness begins failing only when the shared database is unavailable. Should liveness depend on that database if restarting the API cannot restore the database?
+No. The evidence links liveness failure to a shared dependency that the container cannot repair. Keep liveness focused on local process progress, and define readiness according to whether this instance can safely serve inventory requests during the outage. This avoids turning a database incident into synchronized API restarts.
+:::
 
+:::warning Common pitfalls
 - Reusing one path for all three checks without considering their different actions.
 - Making liveness depend on a database, DNS service, or remote API. A shared outage can restart every replica.
 - Setting `initialDelaySeconds` to an arbitrary large value instead of using a startup probe for variable initialization.
 - Treating one failed check as an immediate restart. The failure threshold and timing fields determine when the action occurs.
 - Treating a listening TCP port as proof that the application can serve correct responses.
 - Applying a Deployment and stopping there. Inspect Pod readiness, events, and restart counts after rollout.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
 Given a symptom, identify the requested action first. Use readiness when the instance should temporarily stop receiving traffic. Use liveness only when restart can recover an unhealthy process. Use startup to protect slow initialization and defer the other probes. Then select a probe mechanism that tests the required behavior and configure realistic timing. In a command task, verify the live result after applying the change rather than assuming valid YAML means a healthy rollout.
+:::
 
 ## Summary
 

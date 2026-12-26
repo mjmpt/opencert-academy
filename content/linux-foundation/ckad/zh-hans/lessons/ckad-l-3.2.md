@@ -1,13 +1,37 @@
 ---
 id: ckad-l-3.2
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-3.2
 lang: zh-hans
-title: delayed inventory API 的探针设计
-summary: delayed inventory API 的探针设计。涵盖运维决策、命令使用、验证和常见故障模式。
+title: 延迟启动的库存 API 探针设计
+summary: 为延迟启动的库存 API 设计探针，涵盖运维决策、命令使用、验证和常见故障模式。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - define probes to continuously monitor the health
+- url: https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - configure liveness, readiness and startup probes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
+:::brief 场景
 一家区域性药房连锁部署了一个库存 API。节点重启后，该 API 需要约 70 秒加载本地索引。目前的 Deployment 使用针对根路径的短时存活检查。在一次常规滚动更新期间，Kubernetes 在每个新容器完成初始化之前将其终止，导致旧副本过载。事故工单要求配置健康检查行为，以区分初始化、流量接收资格，以及进程停止取得进展的情况。
+:::
 
 ## 您需要了解的内容
 
@@ -90,9 +114,9 @@ HTTP 探针默认访问 Pod IP，并且可以指定路径、端口、协议、�
 ### 对比表
 | 问题 | 探针 | 失败效果 | 典型用途 |
 |---|---|---|---|
-| 初始化是否已完成？ | Startup | 启动仍未完成；其他探针等待 | 构建索引、迁移、预热 |
-| Service 是否应向此处发送流量？ | Readiness | Pod 在端点选择中变为未就绪 | 初始化依赖项或排空状态 |
-| 重启是否是有用的恢复手段？ | Liveness | 达到阈值后重启容器 | 死锁或无法恢复的本地停滞 |
+| 初始化是否已完成？ | 启动探针 | 启动仍未完成；其他探针等待 | 构建索引、迁移、预热 |
+| Service 是否应向此处发送流量？ | 就绪探针 | Pod 在端点选择中变为未就绪 | 依赖项初始化或排空状态 |
+| 重启是否是有用的恢复手段？ | 存活探针 | 达到阈值后重启容器 | 死锁或无法恢复的本地停滞 |
 
 ### 实际验证滚动更新
 更改探针后，应检查滚动更新情况，而不是仅依据清单差异判断。`kubectl rollout status deployment/inventory-api -n pharmacy` 会等待滚动更新状态。在另一条命令中，`kubectl get pods -n pharmacy -l app=inventory-api` 可显示新副本是否变为 Ready。如果没有变为 Ready，`kubectl describe pod` 会显示最新事件，日志则能显示应用是否输出了自己的初始化消息。探针路径拼写错误、端口错误或端点返回了意外状态码，都可能看起来像是启动缓慢，直到您检查具体事件详情。
@@ -103,17 +127,22 @@ HTTP 探针默认访问 Pod IP，并且可以指定路径、端口、协议、�
 
 运维上的权衡在于检测速度和误报之间的取舍。周期很短且阈值很低，可以快速检测卡住的进程，但也可能把 CPU 资源不足或节点压力误判为应用故障。阈值很长则会延迟对真实死锁的恢复。就绪探针通常可以更快响应，因为后续检查成功后即可恢复接收流量的资格，无需重启。存活探针应能容忍预期的暂停，同时仍对无法恢复的停滞设定时限。请根据事故期间测得的延迟和启动时间分布选择数值，然后在有代表性的负载下观察结果。
 
-## 常见陷阱
+:::predict 库存 API 的启动探针成功，就绪检查持续成功，而存活检查仅在共享数据库不可用时开始失败。如果重启 API 无法恢复数据库，存活检查是否应依赖该数据库？
+不应依赖。证据表明存活检查失败关联到容器无法修复的共享依赖项。让存活检查专注于本地进程是否取得进展，并根据停机期间此实例能否安全处理库存请求来定义就绪状态。这样可避免数据库故障演变为 API 同步重启。
+:::
 
+:::warning 常见陷阱
 - 对三种检查重复使用同一路径，却不考虑它们触发的操作各不相同。
 - 让存活检查依赖数据库、DNS 服务或远程 API。共享服务中断可能导致每个副本都被重启。
 - 将 `initialDelaySeconds` 设为随意选择的大值，而不是为可变的初始化过程使用启动探针。
 - 把一次检查失败视为立即重启。失败阈值和时间字段决定操作何时发生。
 - 把 TCP 端口正在监听当作应用能够提供正确响应的证明。
 - 应用 Deployment 后就停止检查。滚动更新后还应检查 Pod 就绪状态、事件和重启次数。
+:::
 
-## 考试重点
+:::exam-lens 考试重点
 根据症状，先确定题目要求的操作。实例应暂时停止接收流量时使用就绪探针。仅当重启能恢复不健康的进程时才使用存活探针。使用启动探针保护缓慢的初始化过程，并延后其他探针。然后选择能够测试所需行为的探针机制，并配置切合实际的时间参数。在命令任务中，应用更改后应验证实际运行结果，不要因为 YAML 有效就假定滚动更新健康。
+:::
 
 ## 总结
 

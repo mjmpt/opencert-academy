@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A delivery pipeline can list Deployments in `staging` but cannot update one after a new service account was introduced. A teammate proposes binding `cluster-admin` to the pipeline identity to unblock the release. The security reviewer asks for a narrower fix and an explanation of where authentication, authorization, and admission control act. The engineer must identify the request identity and grant only the needed namespace permissions.
+:::
 
 ## What you need to know
 
@@ -113,21 +113,25 @@ Impersonation checks require the operator running them to have impersonation per
 
 When investigating an access failure, record the API server, context, namespace, verb, resource, and authenticated username before editing a binding. `kubectl auth can-i` asks the authorization layer about a specific request, but the result depends on the identity and context used for that check. A successful check does not prove that a controller or admission policy will accept the object. Conversely, an admission denial does not mean the caller needs more RBAC permissions. Use the server's response message and audit information, when available, to identify the stage that rejected the request. Keep a test for a permitted action and another for an action that must remain denied. This makes a least-privilege change reviewable and catches accidental access expansion.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Granting cluster-admin to solve a namespace problem.** Define the smallest required Role and bind it in the target namespace.
 - **Editing permissions before checking identity.** Confirm kubeconfig context and service account first.
 - **Confusing `Forbidden` with a bad manifest.** Separate authorization denial from admission policy rejection.
 - **Using a ClusterRoleBinding by habit.** A RoleBinding can bind a ClusterRole while keeping the grant namespace-scoped.
 - **Giving a workload’s default service account broad access.** Use a dedicated identity for a distinct application function.
 - **Assuming a successful `can-i` proves the whole workflow.** Confirm the real client identity and any admission or controller behavior.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Put authentication, authorization, and admission in the correct request sequence.
 - Choose Role and RoleBinding for namespace scope and cluster bindings for cluster scope.
 - Identify a Pod’s service account and reason about its API permissions.
 - Distinguish an RBAC denial from an admission rejection using the response evidence.
+:::
+
+:::predict A request from a workload receives an authorization denial while name resolution succeeds; what should be compared to identify whether the denial is from identity or network reachability?
+Inspect the request’s authenticated identity and the applicable authorization policy decision, while treating DNS success as evidence only for name resolution.
+:::
 
 ## Summary
 

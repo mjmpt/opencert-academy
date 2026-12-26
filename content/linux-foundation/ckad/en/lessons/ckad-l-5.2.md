@@ -12,9 +12,9 @@ review: {"expert":{"by":"","date":""},"second":{"by":"","date":""}}
 status: "draft"
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail team deploys a checkout application with three replicas. The pods receive new IP addresses during a rollout, and an internal client still points at an old pod address saved in a configuration file. The on-call administrator needs a stable in-cluster endpoint and must determine why the Service currently has no usable backends. The repair must preserve the application's port mapping while the pods are replaced.
+:::
 
 ## What you need to know
 
@@ -86,22 +86,22 @@ If the selector returns no pods, repair labels or the selector after confirming 
 | ExternalName | DNS alias to another hostname | DNS indirection without pod proxying |
 | Headless ClusterIP | DNS records for backend addresses | Peer discovery that needs individual endpoints |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Using a pod IP as durable configuration.** Pod addresses can change. Address the Service name for stable discovery.
 - **Mixing up `port` and `targetPort`.** Clients use the Service port; backends receive traffic on the target port.
 - **Assuming the selector matches by workload name.** Service selectors use labels. Inspect live pod labels.
 - **Assuming a Service creates a listener.** Verify the application process binds the target port.
 - **Treating DNS resolution as proof of healthy backends.** Inspect EndpointSlices and test the application response.
 - **Choosing external exposure to fix an internal routing problem.** First repair selection, readiness, and port mapping.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose a Service type based on whether clients are inside or outside the cluster.
 - Trace `port` and `targetPort` from client to pod listener.
 - Diagnose empty or unusable endpoints through selectors, readiness, and EndpointSlices.
 - Distinguish a headless Service from a virtual IP Service.
 - Use Service DNS names rather than unstable pod addresses for application discovery.
+:::
 
 ## Summary
 
@@ -110,3 +110,54 @@ If the selector returns no pods, repair labels or the selector after confirming 
 - `port` is the client-facing Service port; `targetPort` is the backend port.
 - Service types control the exposure path, while implementation details can vary by cluster.
 - EndpointSlices help separate selector problems from readiness and application-port problems.
+
+:::predict The `checkout` Service resolves in DNS and has three EndpointSlice addresses, but requests fail after a rollout. The Service exposes port 80 and targets 8080. Which evidence separates an application listener fault from a selector fault?
+
+The three EndpointSlice addresses show that matching backends are being published, so a selector mismatch is less likely. Check endpoint readiness, then inspect whether each container process listens on TCP 8080 and compare a direct Pod request with the Service request.
+:::
+
+```oca-lab
+{
+  "id": "ckad-service-endpoint-trace",
+  "type": "branch",
+  "title": "Trace Service failure evidence",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "DNS resolves to the Service IP, but requests fail after a rollout. The Service selector returns three Pods and EndpointSlices list their addresses. What should be checked next?",
+      "choices": [
+        {
+          "label": "Change the Service to NodePort immediately.",
+          "verdict": "avoid",
+          "outcome": "A new entry point leads to the same backends.",
+          "explain": "Changing exposure does not repair endpoint readiness or a wrong backend port."
+        },
+        {
+          "label": "Inspect endpoint readiness and compare the Service targetPort with the process listener in a Pod.",
+          "verdict": "best",
+          "outcome": "You narrow the failure to endpoint eligibility or port mapping.",
+          "explain": "Existing addresses make an empty selector set unlikely. Readiness or a listener/targetPort mismatch remains plausible; continue with a direct Pod check if endpoints are ready.",
+          "next": "resolution"
+        }
+      ]
+    },
+    "resolution": {
+      "prompt": "Endpoint conditions show all three addresses ready, and the Service targets TCP 8080. What evidence now isolates the remaining fault?",
+      "choices": [
+        {
+          "label": "Check that the process listens on 8080, then compare a direct Pod request with a Service request.",
+          "verdict": "best",
+          "outcome": "You can compare the same port through two paths.",
+          "explain": "This distinguishes application listener behavior from Service forwarding while preserving the existing exposure model."
+        },
+        {
+          "label": "Replace all Pod IPs with static addresses in the client configuration.",
+          "verdict": "avoid",
+          "outcome": "Clients now depend on short-lived Pod addresses.",
+          "explain": "Pod addresses are ephemeral, and this bypasses the Service without diagnosing the failed path."
+        }
+      ]
+    }
+  }
+}
+```

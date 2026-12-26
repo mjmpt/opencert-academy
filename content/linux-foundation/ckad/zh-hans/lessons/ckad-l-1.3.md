@@ -1,14 +1,37 @@
 ---
 id: ckad-l-1.3
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-1.3
 lang: zh-hans
 title: 将应用容器与日志边车容器组合
 summary: Pod 中的容器共享同一个生命周期边界。将此模式应用于具体的 Kubernetes 工作负载，并验证其运行时行为。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - Sidecar containers are the secondary containers
+- url: https://kubernetes.io/docs/concepts/workloads/pods/init-containers/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - Init containers can contain utilities or setup scripts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一个理赔平台仍将审计事件写入 `/var/log/claims/events.log`。节点日志代理会收集容器标准输出，但在当前发布窗口内无法更改供应商镜像。平台团队添加了一个小型辅助容器来读取该文件，并将每条记录写入其自身的标准输出流。
+:::
 
 ## 您需要了解的内容
 
@@ -99,21 +122,25 @@ kubectl logs claims-audit -c log-reader --tail=5
 | 独立 Deployment | 由 Service 提供服务的独立 Pod | 独立于单个应用进行扩缩或提供服务 |
 | Init 容器 | 应用容器启动之前 | 执行必须先完成的一次性初始化 |
 
-## 常见问题
+:::predict `claims-audit` Pod 处于 Running 且 Ready，app 容器日志显示有新记录，但 `log-reader` 的输出流为空；两个容器都挂载了 `audit`，而 `kubectl describe` 显示 reader 的挂载为只读。应先检查哪些可能原因？
+先确认应用是否将内容写入共享 `audit` 卷上的文件路径，以及 reader 是否监视同一路径。只读挂载会阻止 reader 修改文件，但不会阻止读取。Pod 已 Ready 且 app 已产生记录，因此调度和应用启动问题的可能性较低。如果路径一致，再比较文件权限和 reader 参数，然后检查共享文件内容和 sidecar 日志，最后再调查下游收集器。
+:::
 
+:::warning 常见问题
 - 误以为共享网络命名空间也意味着共享文件。请声明一个卷，并将其挂载到两个容器中。
 - 将 `emptyDir` 当作持久审计存储。如果删除 Pod 时不能丢失记录，请将记录导出到持久化系统。
 - 默认以读写方式挂载读取器使用的卷。如果辅助容器只读取记录，请使用只读挂载。
 - 误以为 YAML 顺序会控制普通容器的启动顺序。它们可能同时启动；如果需要控制启动顺序，请使用明确的协调机制。
 - 忘记每个副本都会增加一个辅助容器及其资源请求。扩缩应用时，请重新计算容量需求。
 - 使用通用就绪探针报告收集器健康状态。请让应用流量健康状态与日志传递监控分别对应各自的服务目标。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 如果辅助容器应与一个应用 Pod 一起运行，并使用该 Pod 的本地数据或网络命名空间，请选择边车模式。
 - 区分共享 Pod 网络与文件系统共享。文件系统共享需要显式声明卷挂载。
 - 根据生命周期和调度位置，比较每 Pod 一个辅助容器的模式、DaemonSet 和可独立扩缩的 Deployment。
 - Pod 行为异常时，请检查各容器的状态、日志、挂载和资源声明。
+:::
 
 ## 总结
 

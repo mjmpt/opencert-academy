@@ -1,14 +1,37 @@
 ---
 id: ckad-l-4.2
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-4.2
 lang: zh-hans
 title: 通过访问控制追踪 API 请求
 summary: 通过访问控制追踪 API 请求。按照以可观察的 Kubernetes 状态为依据的可重复工作流程进行排查。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/security/controlling-access/
+  title: Controlling Access to the Kubernetes API
+  checked: 2026-12-12
+  expect:
+  - human users and Kubernetes service accounts
+- url: https://kubernetes.io/docs/reference/access-authn-authz/authentication/
+  title: Authenticating (Kubernetes)
+  checked: 2026-12-12
+  expect:
+  - All Kubernetes clusters have two categories of users
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 交付流水线可以列出 `staging` 中的 Deployment，但在引入新的 ServiceAccount 后无法更新其中一个。队友建议将 `cluster-admin` 绑定到流水线身份，以便解除发布阻塞。安全审查人员要求采用范围更小的修复方案，并说明身份验证、授权和准入控制分别在哪个环节发挥作用。工程师必须识别请求身份，并且只授予所需的命名空间权限。
+:::
 
 ## 需要了解的内容
 
@@ -97,21 +120,25 @@ kubectl -n staging describe rolebinding release-bot-deployments
 
 排查访问失败时，应先记录 API server、context、namespace、verb、resource 和已认证的 username，再修改 binding。`kubectl auth can-i` 会针对特定请求询问 authorization layer，但结果取决于检查所用的身份和 context。检查通过并不能证明 controller 或 admission policy 会接受该对象。反过来，admission 拒绝也不表示调用方需要更多 RBAC 权限。可用时，应查看 server 响应消息和审计信息，以确定请求在哪个阶段被拒绝。保留一项允许的操作测试，以及一项仍应被拒绝的操作测试。这样可以让最小权限变更便于审核，并发现意外扩大访问范围的情况。
 
-## 常见误区
-
+:::warning 常见误区
 - **为了解决命名空间问题而授予 cluster-admin。** 定义所需范围最小的 Role，并在目标命名空间中进行绑定。
 - **未检查身份就修改权限。** 首先确认 kubeconfig context 和 ServiceAccount。
 - **将 `Forbidden` 与清单错误混为一谈。** 区分授权拒绝和准入策略拒绝。
 - **习惯性地使用 ClusterRoleBinding。** RoleBinding 可以绑定 ClusterRole，同时将授权范围限制在命名空间内。
 - **向工作负载的默认 ServiceAccount 授予广泛权限。** 为不同的应用功能使用专用身份。
 - **认为 `can-i` 成功就能证明整个工作流正常。** 确认实际客户端身份，并检查准入控制或控制器行为。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 按正确的请求顺序排列身份验证、授权和准入控制。
 - 命名空间范围选择 Role 和 RoleBinding，集群范围选择集群级绑定。
 - 识别 Pod 的 ServiceAccount，并分析其 API 权限。
 - 根据响应证据区分 RBAC 拒绝和准入拒绝。
+:::
+
+:::predict 工作负载发出的请求遭到 authorization denial，但名称解析成功。应比较哪些信息，以判断拒绝来自身份授权还是网络可达性？
+('检查请求所认证的身份以及适用的授权策略决策；DNS 解析成功只能证明名称解析正常。', 'authorization')
+:::
 
 ## 总结
 

@@ -1,14 +1,37 @@
 ---
 id: ckad-l-5.2
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-5.2
 lang: zh-hans
 title: 通过 Service 暴露和排查应用
 summary: 使用 Service 实现稳定发现，并追踪端点、选择器和端口故障。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/service/
+  title: Service (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - a method for exposing a network application
+- url: https://kubernetes.io/docs/tasks/access-application-cluster/connecting-frontend-backend/
+  title: Connecting Frontend to Backend (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - frontend exposes the backend using nginx
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一个零售团队部署了包含三个副本的结账应用。滚动更新期间，Pod 会获得新的 IP 地址，但一个内部客户端仍指向配置文件中保存的旧 Pod 地址。值班管理员需要一个稳定的集群内端点，并且必须确定为什么当前 Service 没有可用后端。修复必须在替换 Pod 时保留应用的端口映射。
+:::
 
 ## 您需要了解的内容
 
@@ -80,22 +103,22 @@ kubectl describe service checkout -n retail
 | ExternalName | 指向另一个主机名的 DNS 别名 | 通过 DNS 间接指向目标，不代理 Pod 流量 |
 | 无头 ClusterIP | 后端地址的 DNS 记录 | 需要单独端点的对等节点发现 |
 
-## 常见问题
-
+:::warning 常见问题
 - **将 Pod IP 用作持久配置。** Pod 地址可能变化。请使用 Service 名称进行稳定发现。
 - **混淆 `port` 和 `targetPort`。** 客户端使用 Service 端口；后端在目标端口接收流量。
 - **认为选择器会按工作负载名称匹配。** Service 选择器使用标签。请检查 Pod 的实际标签。
 - **认为 Service 会创建监听进程。** 请确认应用进程绑定了目标端口。
 - **将 DNS 解析视为后端健康的证明。** 请检查 EndpointSlice 并测试应用响应。
 - **通过选择外部暴露方式来修复内部路由问题。** 请先修复选择、就绪状态和端口映射。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 根据客户端位于集群内部还是外部，选择 Service 类型。
 - 从客户端到 Pod 监听端口，追踪 `port` 和 `targetPort`。
 - 通过选择器、就绪状态和 EndpointSlice 诊断空端点或不可用端点。
 - 区分无头 Service 和虚拟 IP Service。
 - 使用 Service DNS 名称进行应用发现，而不是使用不稳定的 Pod 地址。
+:::
 
 ## 总结
 
@@ -104,3 +127,54 @@ kubectl describe service checkout -n retail
 - `port` 是面向客户端的 Service 端口；`targetPort` 是后端端口。
 - Service 类型控制暴露路径，具体实现细节可能因集群而异。
 - EndpointSlice 有助于区分选择器问题、就绪状态问题和应用端口问题。
+
+:::predict `checkout` Service 能通过 DNS 解析，并有三个 EndpointSlice 地址，但滚动更新后请求失败。Service 暴露端口 80，目标端口为 8080。哪些证据可以区分应用监听故障和 selector 故障？
+
+三个 EndpointSlice 地址表明匹配的后端正在发布，因此 selector 不匹配的可能性较低。检查端点就绪状态，然后检查每个容器进程是否监听 TCP 8080，并比较直接请求 Pod 与请求 Service 的结果。
+:::
+
+```oca-lab
+{
+  "id": "ckad-service-endpoint-trace",
+  "type": "branch",
+  "title": "追踪 Service 故障证据",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "DNS 解析到了 Service IP，但滚动更新后请求失败。Service selector 返回三个 Pod，EndpointSlices 也列出了它们的地址。接下来应检查什么？",
+      "choices": [
+        {
+          "label": "立即将 Service 改为 NodePort。",
+          "verdict": "avoid",
+          "outcome": "新的入口仍指向相同的后端。",
+          "explain": "更改暴露方式无法修复端点未就绪或后端端口错误。"
+        },
+        {
+          "label": "检查端点就绪状态，并将 Service 的 targetPort 与 Pod 中进程的监听端口进行比较。",
+          "verdict": "best",
+          "outcome": "可将故障范围缩小到端点就绪状态或端口映射。",
+          "explain": "已有地址使 selector 集合为空的可能性较低。就绪状态或监听端口与 targetPort 不匹配仍有可能；如果端点已就绪，则继续直接检查 Pod。",
+          "next": "resolution"
+        }
+      ]
+    },
+    "resolution": {
+      "prompt": "端点条件显示三个地址全部就绪，Service 的目标为 TCP 8080。现在用什么证据定位剩余故障？",
+      "choices": [
+        {
+          "label": "检查进程是否监听 8080，然后比较直接请求 Pod 和请求 Service 的结果。",
+          "verdict": "best",
+          "outcome": "可通过两条路径比较同一端口。",
+          "explain": "这可以区分应用监听行为和 Service 转发问题，同时保留现有暴露方式。"
+        },
+        {
+          "label": "在客户端配置中将所有 Pod IP 替换为静态地址。",
+          "verdict": "avoid",
+          "outcome": "客户端开始依赖短期有效的 Pod 地址。",
+          "explain": "Pod 地址是临时的；这样做会绕过 Service，却无法诊断故障路径。"
+        }
+      ]
+    }
+  }
+}
+```

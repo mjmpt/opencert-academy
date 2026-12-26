@@ -1,14 +1,37 @@
 ---
 id: ckad-l-1.3b
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-1.3
 lang: zh-hans
 title: 使用 init 容器实现有序启动
 summary: Init 容器用于建立前置条件。将这一模式应用于具体的 Kubernetes 工作负载，并验证其运行时行为。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - Sidecar containers are the secondary containers
+- url: https://kubernetes.io/docs/concepts/workloads/pods/init-containers/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - Init containers can contain utilities or setup scripts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某旅行服务在一次发布期间启动多个 API 副本。每个副本都需要先生成路由文件，服务器进程才能读取该文件。目前的入口点会先运行一个 shell 循环，然后启动服务器，因此运维人员无法判断启动是在等待配置，还是应用本身不健康。团队将文件生成移入 init 容器，并通过 Pod 卷共享生成的文件。
+:::
 
 ## 需要了解的内容
 
@@ -96,21 +119,73 @@ kubectl logs travel-api -c api
 | 为一次发布运行一个迁移 | Job 或发布编排 | 拥有独立的完成状态和重试策略 |
 | 控制运行中进程的流量接入 | 就绪探针 | 在容器启动后控制其就绪状态 |
 
-## 常见问题
+```oca-lab
+{
+  "id": "ckad-1-3b-travel-route-init-branch",
+  "type": "branch",
+  "title": "诊断 travel API 启动门控",
+  "prompt": "根据 init 状态和卷证据，找出阻塞启动的阶段。",
+  "start": "init-state",
+  "nodes": {
+    "init-state": {
+      "prompt": "`travel-api` Pod 显示 `Init:CrashLoopBackOff`；`prepare-routes` 日志显示 `/work/routes.tmp: Permission denied`，且 API 容器尚未启动。接下来应检查什么？",
+      "choices": [
+        {
+          "label": "在更改应用探针前，检查 init 容器的运行身份、`/work` 卷挂载，以及该卷是否具有可写权限。",
+          "next": "app-check",
+          "verdict": "best",
+          "outcome": "在写入边界排查失败的前置步骤",
+          "explain": "Init 容器尚未完成，因此 API 进程及其探针还不是当前阻塞的原因。错误指出了写入路径。核实设置进程使用的身份和共享卷。"
+        },
+        {
+          "label": "延长 API liveness probe 的延迟，让 Kubernetes 给服务器更多启动时间。",
+          "verdict": "avoid",
+          "outcome": "在服务器尚未存在时更改运行时健康设置",
+          "explain": "常规容器要等 init 成功完成后才会启动。API 尚未启动，记录的故障是 init 容器中的权限错误。调整探针时间无法修复此前置条件。"
+        }
+      ]
+    },
+    "app-check": {
+      "prompt": "权限已修正；init 容器以退出代码零结束，但 API 日志报告找不到 `/etc/travel/routes.conf`。应比较哪些证据？",
+      "choices": [
+        {
+          "label": "比较 init 容器和 API 容器的卷名称与挂载路径，然后检查共享卷内容及 init 退出状态。",
+          "verdict": "best",
+          "outcome": "沿着 Pod 卷追踪已成功准备的数据，直到应用路径",
+          "explain": "退出代码零表示 init 进程已完成，但应用读取的是另一个容器路径。核对共享卷引用和路径，可以区分挂载配置问题与生成器失败。"
+        },
+        {
+          "label": "删除 Pod，并在未检查挂载的情况下声称生成文件在调度期间丢失。",
+          "verdict": "avoid",
+          "outcome": "尚未定位不匹配之处就丢弃了现有证据",
+          "explain": "Pod 状态和文件错误已提供直接的检查方向。重启可能重复相同的清单配置问题，还会丢失有用日志。重新创建资源前先比较卷挂载。"
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Kubernetes administration exercise. Kubernetes is a trademark of The Linux Foundation. OpenCert Academy is not affiliated with or endorsed by The Linux Foundation."
+}
+```
 
+:::predict `travel-api` Pod 的 init 容器已重启四次；最新 init 日志显示 `test: ROUTE_VERSION: unexpected operator`，`generated` 卷挂载在 `/work`，且常规容器尚未启动。下一步应检查 API readiness probe，还是 init 命令和环境？
+先检查 init 命令、shell 引号，以及解析后的 `ROUTE_VERSION` 环境值。Pod 仍被阻挡在应用启动之前，错误来自 init 进程对前置条件的判断。即使卷挂载正确，缺失或格式错误的环境值也可能导致测试失败。对照清单、容器日志和事件，修正输入或命令，并确认 init 成功退出后，再调查 API 探针。
+:::
+
+:::warning 常见问题
 - 在普通 init 容器中放入无限运行的监视程序。它永远无法完成，因此应用容器不会启动。
 - 在每个副本中都运行一次发布范围的迁移。如果需要一次协调执行，应使用 Job 或发布步骤。
 - 将初始化成功视为依赖项持续健康的证明。依赖项可能在启动后发生故障，因此应用仍需具备运行时韧性。
 - 验证前就直接将输出写入最终路径。重试可能留下看似完整的部分文件；应使用临时路径，并仅发布已验证的输出。
 - 忘记每个 Deployment 副本都会运行自己的 init 流程。确保工作可安全重复执行，并且并发执行可以接受。
 - 未检查 init 状态就开始排查应用。如果常规容器尚未启动，应先检查 init 容器日志和事件。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 阅读 Pod 规范，确定确切的 init 顺序，并找出哪些容器需要等待 init 成功完成。
 - 为每个 Pod 的有限时长准备工作选择 init 容器，为持续运行的工作选择 sidecar，为独立且有限时长的发布工作选择 Job。
 - 通过共享卷追踪设置步骤的输出，同时检查两个挂载路径和权限。
 - 使用 Pod 状态、事件和对应 init 容器的日志定位启动故障。
+:::
 
 ## 总结
 

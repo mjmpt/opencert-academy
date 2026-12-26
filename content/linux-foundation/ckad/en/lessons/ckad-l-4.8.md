@@ -32,6 +32,10 @@ review:
 status: draft
 ---
 
+:::brief Scenario
+A catalog worker has been moved to a non-root UID during a maintenance window. It now fails to create temporary files, while its health endpoint remains responsive. The image writes cache data under `/var/cache/catalog`; the team must preserve the identity restriction and restore only the required write path.
+:::
+
 ## Configure controls at the correct level
 
 A security context places Linux process and container restrictions in a Pod specification. Some controls are set for the Pod and supply defaults to its containers. Others belong to an individual container because different processes can need different settings. The exam task is often to amend a manifest while preserving the application behavior, so first identify which process needs the restriction and which paths it must still write.
@@ -114,22 +118,22 @@ Apply the manifest through the controller, then wait for the Deployment rollout.
 | `seccompProfile` | Filters system calls | File permissions, API authorization, or network access |
 | Pod Security Admission | Checks objects against namespace policy at admission | Runtime correctness after the Pod has been admitted |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Setting only `runAsNonRoot`.** Select or confirm the effective UID and ensure image permissions support it.
 - **Assuming `fsGroup` repairs image directory ownership.** Check whether the affected path is a mounted volume or part of the image.
 - **Equating escalation control with capability removal.** Configure both according to their separate effects.
 - **Making the root filesystem read-only without mapping write paths.** Give required scratch data a dedicated writable mount.
 - **Adding a capability to solve a file ownership problem.** Verify the failed operation before changing process privilege.
 - **Treating admission success as proof of safe runtime behavior.** Confirm the process identity, writes, and application logs after rollout.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Place fields at Pod or container scope according to their documented behavior.
 - Distinguish UID selection from the `runAsNonRoot` guard.
 - Use capability dropping and escalation controls as separate restrictions.
 - Preserve required writes through explicit mounts when the root filesystem is read-only.
 - Interpret Pod Security Admission messages and verify the resulting Pod.
+:::
 
 ## Summary
 
@@ -138,3 +142,54 @@ Apply the manifest through the controller, then wait for the Deployment rollout.
 - Read-only roots can coexist with narrowly mounted writable scratch space.
 - Pod Security Admission enforces a profile at object admission.
 - Verify the admitted Pod and application behavior after rollout.
+
+:::predict A container now runs as UID 10001 and has a read-only root filesystem. It exits with a permission error while writing `/var/cache/catalog`; the image previously wrote there as root. Is the UID setting or filesystem setting the stronger explanation, and what evidence resolves it?
+
+The read-only root filesystem directly explains a write failure at that path. Check the container security context and mount list, then provide a dedicated writable volume at the required cache path if the application needs it. Keep the non-root identity and verify ownership and a successful write after rollout.
+:::
+
+```oca-lab
+{
+  "id": "ckad-security-context-write-path",
+  "type": "branch",
+  "title": "Restore one required write path",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "The non-root worker is healthy except for cache writes. The Pod has a read-only root filesystem. Pick the next evidence step before changing the security context.",
+      "choices": [
+        {
+          "label": "Inspect the exact denied path, effective UID, and mounted volumes in the live Pod.",
+          "verdict": "best",
+          "outcome": "You can identify the filesystem backing the cache.",
+          "explain": "This establishes whether the failure is the read-only root or path ownership. If evidence confirms the cache path is missing a writable mount, continue to node two.",
+          "next": "resolution"
+        },
+        {
+          "label": "Set `privileged: true` and restart the Pod.",
+          "verdict": "avoid",
+          "outcome": "The container gains permissions unrelated to caching.",
+          "explain": "This grants broad privilege without proving the cause and weakens the intended restriction."
+        }
+      ]
+    },
+    "resolution": {
+      "prompt": "The process runs as UID 10001. `/var/cache/catalog` is on the read-only root and no volume is mounted there. What change fits the evidence?",
+      "choices": [
+        {
+          "label": "Make the entire root filesystem writable and run as UID 0.",
+          "verdict": "avoid",
+          "outcome": "Both the UID restriction and read-only root are lost.",
+          "explain": "This removes both controls and exceeds the demonstrated application need."
+        },
+        {
+          "label": "Add a dedicated writable volume at `/var/cache/catalog`, preserve non-root execution, and verify a cache write.",
+          "verdict": "best",
+          "outcome": "The cache has its own writable path.",
+          "explain": "A narrow writable mount addresses the observed path while retaining the identity and root filesystem restrictions."
+        }
+      ]
+    }
+  }
+}
+```

@@ -1,14 +1,37 @@
 ---
 id: ckad-l-2.4
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-2.4
 lang: ja
 title: Kustomizeによる環境ごとの差分の重ね合わせ
 summary: Kustomizeによる環境ごとの差分の重ね合わせ。意図した変更を加え、生成されたリソースを確認し、結果を検証します。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/
+  title: Declarative management with Kustomize
+  checked: '2026-12-12'
+  expect:
+  - kubectl apply with --kustomize or -k flag
+- url: https://kubernetes.io/docs/concepts/overview/working-with-objects/
+  title: Kubernetes objects
+  checked: '2026-12-12'
+  expect:
+  - Kubernetes objects are persistent entities in the Kubernetes system
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 医療ソフトウェアチームが、同じWebサービスをテスト環境と本番環境にデプロイしています。ベースのマニフェストは共通のままにし、本番環境ではレプリカ数、イメージタグ、公開ホスト名を変更する必要があります。デプロイチケットでは、環境固有の変更をレビュー可能な状態に保ち、マニフェスト一式を丸ごと分岐させないよう、Kustomizeを使うことが求められています。
+:::
 
 ## 知っておくべきこと
 
@@ -83,20 +106,24 @@ Kustomizeの適用では、kubectlの通常の認証、context、admission、API
 
 applyで変更なしと報告された場合、操作の対象となったAPI状態と目標オブジェクト表現が一致していたことを意味します。アプリケーションが正常である証明にはなりません。Deploymentのconditions、Podイベント、Serviceのエンドポイントを確認します。レンダリング済みマニフェストが正しいのに実行時の動作が誤っている場合は、オーバーレイを繰り返し編集するのではなく、スケジューリング、イメージの可用性、構成、readinessを調べます。
 
-## よくある落とし穴
+:::predict staging の overlay は期待したレプリカ数を出力しますが、出力先の namespace も本番環境に変更しています。レプリカ数が正しいので、この overlay を適用すべきですか。
+いいえ。レンダリング結果の namespace から、overlay の対象環境が誤っていることが分かります。base と overlay の変換を確認し、staging を再レンダリングしてから、namespace と変更対象のすべてのフィールドを適用前に確認します。レプリカ数が正しくても、対象の誤りは安全になりません。
+:::
 
+:::warning よくある落とし穴
 - 変更が必要なのが一つの環境だけなのに、ベースを編集する。対象を絞ったオーバーレイを使います。
 - レンダリング結果をレビューする前に適用する。対象ディレクトリをレンダリングし、最終オブジェクトを確認します。
 - レンダリングをデプロイとみなす。クラスターを変更するタスクでのみ適用します。
 - オーバーレイがクラスターを選択すると考える。kubectlのcontextとnamespaceを確認します。
 - 小さな変更のためにオブジェクト全体を置き換える。パッチの範囲を絞り、selectorを確認します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - kustomizationディレクトリを見分け、kubectl kustomizeまたはkubectl apply -kを選ぶ。
 - 再利用可能なベースと環境オーバーレイの関係を説明する。
 - 適用前に最終マニフェストをレンダリングしてレビューする。
 - APIがオブジェクトを受け付けた後、コントローラーの収束を検証する。
+:::
 
 ## まとめ
 
