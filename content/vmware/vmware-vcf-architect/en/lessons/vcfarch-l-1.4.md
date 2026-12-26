@@ -27,11 +27,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 During a design review for a regional healthcare system, three department leads submit conflicting tickets. The radiology director asks for zero unplanned interruptions when a single server chassis or rack loses power. The compliance officer demands automated detection and rollback of unauthorized file changes across clinical workloads, along with verifiable backups that restore patient billing systems within two hours after a ransomware event. Meanwhile, the IT operations director asks for a single operational dashboard displaying network metrics and properties alongside storage health so a small night-shift team can triage incidents quickly.
 
 All of these statements are non-functional requirements (NFRs), yet solving them requires completely different architectural controls. In VMware Cloud Foundation design methodology, architects classify every NFR using the **AMPRS** framework: **Availability**, **Manageability**, **Performance**, **Recoverability**, and **Security**. Getting the classification right ensures you design the proper control, avoid paying twice for the wrong feature, and explain trade-offs clearly to leadership.
+:::
 
 ## What you need to know
 
@@ -84,15 +84,24 @@ When evaluating any VCF 9.0 design decision, score its impact across all five AM
 3. **Document positive and negative impacts explicitly.** For every major design decision (for example, enabling vSAN encryption at rest or consolidating two clusters into one), write a short justification plus a clear statement of its impact on Availability, Manageability, Performance, Recoverability, and Security.
 4. **Verify whether mitigations are needed.** Whenever a decision introduces a *negative* AMPRS impact (such as reduced performance due to synchronous encryption), either accept it with stakeholder sign-off or add a compensating control (such as hardware AES-NI offload and CPU headroom).
 
-## Common pitfalls
+:::predict The billing cluster meets its 2 ms write-latency target in normal operation. During a rack maintenance window, latency rises to 5 ms, while workloads remain online and the latest backup restore test met its recovery objective. The service owner reports slow transactions, not an outage. Which AMPRS quality is directly failing, and why do the other observations not change that classification?
+Performance is directly failing because measured write latency exceeds the stated 2 ms target. Continued service availability and a successful restore test describe separate qualities. They are useful evidence, but neither proves that the latency requirement is met during maintenance.
+:::
 
+:::warning Common pitfalls
 - **Using high availability as a substitute for backups.** Configuring stretched clusters or high fault tolerance does not protect against ransomware, malware, or operator deletion. Always document dedicated Recoverability controls.
 - **Treating compliance solely as paperwork.** Modern Security design requires continuous technical enforcement, such as detecting unauthorized file changes and automatically remediating drift, not just annual audit checklists.
 - **Overlooking Manageability during sizing.** A hyper-optimized cluster architecture that saves five percent on hardware can double troubleshooting time if it mixes inconsistent hardware profiles, lacks standardized tagging, or hides network operations telemetry across disconnected tools.
 - **Ignoring the downstream impact of Performance limits.** Setting overly strict QoS caps or high CPU overcommit ratios to save money often creates cascading latency spikes during failover events, turning a Performance shortcut into an Availability incident.
+:::
 
-## Exam focus
+The maintenance window gives the operations team a useful competing explanation: the cluster stayed online, so the incident might appear to be an availability success. That is true but incomplete. Availability describes whether a service remains usable through a component event. The service owner supplied a measurable response-time target, and the observation is 5 ms against a 2 ms limit. The performance requirement is breached even though availability did not fail.
 
+The restore test also matters, but it answers a different question. A restore that met its recovery objective demonstrates evidence about recovery after a failure. It does not explain the maintenance latency or show that a production transaction meets its response target. Mixing these categories can create a false green status in a review packet. Keep the observations as separate rows and link each to its own acceptance evidence.
+
+Resolution starts with scope and measurement. Confirm that the 2 ms target applies during maintenance, determine whether it is an average or a percentile bound, and compare the same measurement window and workload mix. If the threshold is confirmed, investigate contention and capacity behavior during the maintenance event, then evaluate a design or operational mitigation. The evidence here does not identify a root cause, so an architect should not blame storage, network, or CPU prematurely. Record online service as availability evidence, the restore result as recoverability evidence, and the measured latency exceedance as a performance issue with an accountable owner.
+
+:::exam-lens Exam focus
 Objective `vmware-vcf-arch-1.4` on the 2V0-13.25 exam asks you to classify requirements and design decisions into **A**, **M**, **P**, **R**, or **S**. Memorize the trigger words:
 
 - **Availability**: uptime, no single point of failure, survive host/rack failure, N+1, fault domain, continuous access during maintenance.
@@ -102,6 +111,7 @@ Objective `vmware-vcf-arch-1.4` on the 2V0-13.25 exam asks you to classify requi
 - **Security**: RBAC, least privilege, encryption, MFA, micro-segmentation, compliance enforcement, unauthorized file changes, auto-remediation, audit logging.
 
 When a question describes a trade-off, carefully identify which quality is *improved* and which quality is *negatively affected*.
+:::
 
 ## Summary
 

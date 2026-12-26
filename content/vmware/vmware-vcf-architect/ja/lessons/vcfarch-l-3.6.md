@@ -1,17 +1,47 @@
 ---
 id: vcfarch-l-3.6
 exam: vmware-vcf-architect
+exam_version: 2V0-13.25 Exam Guide, November 2026
 lang: ja
-title: "管理性 (Manageability) の設計"
-summary: "fleet、一元化された VCF Operations、ホストライフサイクルワークフロー、RBAC ガバナンス、包括的なクラスター監視を網羅した、Day 0 から Day 2 まで拡張可能な VCF 運用設計を学びます。"
-scenario: "地域の競合企業を買収した結果、同じ人員数で 4 拠点にまたがる 2 つの VCF 環境を管理し、保守ウィンドウ中のチケット解決時間を短縮する必要があります。"
+objective_ids:
+- vmware-vcf-arch-3.6
+title: 管理性 (Manageability) の設計
+summary: fleet、一元化された VCF Operations、ホストライフサイクルワークフロー、RBAC ガバナンス、包括的なクラスター監視を網羅した、Day 0 から Day 2 まで拡張可能な VCF 運用設計を学びます。
+scenario: 地域の競合企業を買収した結果、同じ人員数で 4 拠点にまたがる 2 つの VCF 環境を管理し、保守ウィンドウ中のチケット解決時間を短縮する必要があります。
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modern-infrastructure-operations-vcf-9-0/
+  title: 'Operations in VMware Cloud Foundation 9.0: The Modern Way to Build and Manage Your Private Cloud'
+  checked: 2026-12-18
+  expect:
+  - a vcf fleet is a new vcf 9.0 term
+  - multiple instances of vcf can be deployed
+- url: https://blogs.vmware.com/cloud-foundation/2025/09/18/10-vmware-cloud-foundation-9-enhancements-simplifying-your-day-2-operations/
+  title: '10 VMware Cloud Foundation 9.0 Enhancements: Simplifying Your Day 2 Operations'
+  checked: 2026-12-18
+  expect:
+  - host commissioning and decommissioning for existing or new workload domains
+- url: https://blogs.vmware.com/cloud-foundation/2025/08/07/holistic-views-for-vsan-clusters-using-vcf-operations/
+  title: Holistic Views for vSAN Clusters using VCF Operations
+  checked: 2026-12-18
+  expect:
+  - benchmarking
+  - new clusters prior to moving into production
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あなたの会社は、自社データセンターを持つ地域の物流プロバイダーを買収しました。一夜にして、インフラ運用チームは命名規則が不統一で、監視ダッシュボードも分かれ、ESXi パッチ適用は手動のスプレッドシート管理、ホスト廃止もアドホックなチケット対応になっている第 2 のプライベートクラウド環境を引き継ぐことになりました。
 
 CIO からは明確な方針が出されています。運用人員を倍増させてはいけません。代わりに、既存拠点と新規買収拠点の可視性を統合し、ホストの commissioning や decommissioning などの Day 2 作業を効率化し、RBAC を標準化し、ワークロードを本番投入する前にクラスターの健全性とベンチマークを 1 か所で確認できる VCF 管理性設計を提出する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -74,17 +104,20 @@ ID ガバナンスと併せて、集中ログ管理と構成ドリフト検知�
 6. **本番投入前ベンチマーキングのゲートを設ける**: すべてのクラスター構築チケットに、本番ワークロードを配置する前に VCF Operations でベースラインベンチマーキングを実施する必須チェック項目を追加します。
 7. **ライフサイクルリングとバックアップ検証を定期化する**: アップグレードリング別の四半期パッチ適用ウィンドウと、管理プレーンバックアップおよび設定復元の自動検証テストを計画します。
 
-## よくある誤り
+:::predict 4つの買収拠点にまたがって、現在2つの VCF instance が稼働しています。運用担当者には fleet 全体の共有可視性が必要ですが、WAN が途絶えても配送拠点でのローカル保守を妨げてはいけません。両方の制約を満たす管理性の判断は何ですか？
+回答: VCF Fleet を使って各 instance の可視性を一元化しつつ、fleet への接続が失われた場合に各拠点で必要となるローカル運用手順と依存関係を文書化して検証します。中央の可視性があっても、ローカルで復旧する要件はなくなりません。
+:::
 
+:::warning よくある誤り
 - **拠点や買収先ごとに不統一な命名を残す**: `esxi-temp-04` のようなレガシーホスト名を残すと、障害時の切り分けが遅くなり、拠点コードや環境コードを解析する自動化スクリプトも壊れます。
 - **過剰権限の共有管理者アカウントを使う**: すべてのエンジニアに VCF fleet 全体のグローバル管理者権限を与えると影響範囲が拡大し、設定ミス時の監査証跡も失われます。
 - **本番投入前のクラスターベンチマーキングを省略する**: ベンチマーキングなしで新規クラスターへ本番 VM を移行すると、NIC ファームウェア不備、NVMe ドライブ劣化、MTU 不一致に利用者からの苦情が出るまで気付けません。
 - **手動かつ非文書化のホスト decommissioning**: VCF の decommissioning ワークフローを使わずにホストを切断すると、古い DNS エントリ、孤立したインベントリ、不均衡な vSAN コンポーネントが残ります。
 - **デフォルト閾値によるアラート疲れ**: すべての低重要度警告をオンコール通知へ送ると、運用者が通知をミュートしてしまい、本当の重大障害を見逃します。
 - **アップグレードリングを定義しない**: 最初にプライマリ本番 workload domain へパッチを当てると、重要業務システムそのものが検証環境になってしまいます。
+:::
 
-## 試験で問われる点
-
+:::exam-lens 試験で問われる点
 試験目標 `vmware-vcf-arch-3.6` では、手作業を減らし、ガバナンスを標準化し、大規模 VCF 展開を予測可能に保つ運用設計判断が問われます。次のトピックに備えてください。
 
 - VCF 9.0 の fleet が複数の VCF instance を統一ガバナンスと VCF Operations の一元可視性配下にどうまとめるか。
@@ -92,6 +125,7 @@ ID ガバナンスと併せて、集中ログ管理と構成ドリフト検知�
 - vSAN クラスター向け VCF Operations の包括的ビュー、特に本番稼働前に新規クラスターをベンチマーキングする運用。
 - マルチ domain 環境における RBAC、企業 ID 連携、監査ログ、命名規則、アップグレードリングの構成。
 - セキュリティ、インフラ、テナント各チームへの権限委譲と一元的な運用可視性のバランス。
+:::
 
 ## まとめ
 

@@ -23,11 +23,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A global manufacturing enterprise operates four legacy vSphere environments alongside one existing VCF 5.2 deployment, hosting 1,400 virtual machines that run ERP, warehouse tracking, and plant scheduling software. Leadership wants to consolidate onto VMware Cloud Foundation 9.0 over the next nine months while keeping factory shift disruptions near zero.
 
 The architecture team must decide which environments should be converged in place as VCF workload domains, which should upgrade from VCF 5.2 to 9.0, and which workloads should migrate onto freshly built clusters. The plan must account for hardware lifecycle status, firmware readiness, network dependencies, change window limits, and clear rollback criteria before each onboarding wave begins.
+:::
 
 ## What you need to know
 
@@ -79,17 +79,20 @@ Turn an onboarding strategy into an executable program using six structured step
 
 At the manufacturing enterprise, the architect sequences the two newest plant vSphere clusters for convergence after completing configuration changes and firmware updates. The oldest warehouse cluster is replaced with a greenfield VCF domain, and workloads migrate during scheduled weekend maintenance windows one production line at a time.
 
-## Common pitfalls
+:::predict The oldest warehouse cluster has unsupported lifecycle components, while a newer plant cluster appears compatible but still needs import configuration work; what onboarding paths should the architect plan?
+Assess the newer cluster for convergence after its import configuration and compatibility gates, and plan the warehouse workloads for a greenfield target with dependency-based waves.
+:::
 
+:::warning Common pitfalls
 - **Skipping hardware and firmware compatibility checks.** Discovering an unsupported RAID controller or NIC driver during a VCF 9.0 upgrade or import halts the maintenance window and forces a rollback.
 - **Migrating blindly without dependency mapping.** Moving a web front-end to a new domain while its database stays behind across a congested or firewalled link degrades performance or breaks application login.
 - **Overlooking required import configuration changes.** Treating vSphere convergence as a single-click operation ignores prerequisites such as SSO alignment, DNS/NTP accuracy, certificate trust, and cluster compliance adjustments.
 - **Running massive waves before validating a pilot.** Scaling straight to hundreds of VMs hides subtle issues in backup policies, firewall rules, DNS updates, or monitoring registration until dozens of teams are impacted simultaneously.
 - **Forgetting Day 2 integrations during cutover.** A migrated VM that runs cleanly yet misses backups, SIEM logging, or vulnerability scanning introduces silent operational and compliance risk.
 - **Retiring source capacity too quickly.** Reclaiming or wiping source clusters before a full business cycle and backup verification complete removes your fastest rollback option.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 For exam `2V0-13.25` objective `vmware-vcf-arch-3.10`, expect scenario questions asking you to select and justify the right onboarding strategy:
 
 - Choose among **convergence (import)**, **in-place upgrade**, and **greenfield migration** based on hardware lifecycle, downtime tolerance, network complexity, and target VCF design.
@@ -99,6 +102,21 @@ For exam `2V0-13.25` objective `vmware-vcf-arch-3.10`, expect scenario questions
 - Balance business downtime constraints against network bandwidth, IP preservation needs, and operational team capacity.
 
 Watch for exam clues such as aging hardware, tight maintenance windows, multi-tier application dependencies, or strict regulatory cutover approvals. Document trade-offs and risks for whichever path you recommend.
+:::
+
+### Build waves around service dependencies
+
+A migration inventory becomes useful when it describes relationships and change limits, not just virtual machine totals. For the manufacturing estate, the 1,400 machines should be grouped by application service, plant, owner, criticality, and dependency. ERP database nodes, warehouse scanners, and plant scheduling services can have different outage tolerance even if they share a cluster. Record the source and target network, identity dependencies, backup policy, monitoring owner, and maintenance window for each service group.
+
+The four legacy environments do not imply one universal onboarding path. For each cluster, capture hardware model, firmware, ESXi and vCenter state, storage design, network dependencies, and operational ownership. A convergence candidate needs evidence that its environment meets the relevant VCF 9.0 requirements and that required configuration changes for import are planned. An existing VCF 5.2 domain belongs on an upgrade assessment path, including hardware and firmware compatibility checks. A cluster with end-of-life components or tangled network dependencies may be a stronger greenfield migration candidate. Mark unknown readiness as a blocker, not as presumed compatibility.
+
+The production schedule shapes wave size. A pilot should be small enough to observe and recover, but representative enough to exercise the relevant network, backup, monitoring, and application checks. A low-risk internal service can test the runbook, while a later plant wave needs its own service owner and change window. Do not use a successful pilot for one application to claim that a tightly coupled ERP service is ready. Wave evidence should be specific to the workload class and dependencies tested.
+
+Each wave needs entry criteria that can be checked before the window: source and target capacity, verified backup, approved change, dependency owner availability, and agreed network behavior. The runbook should list execution order, validation steps, the go/no-go checkpoint, and a named decision maker. Define rollback triggers in observable terms, such as failed application transaction checks or unavailable required integrations. “Rollback if issues occur” is too vague to guide a time-limited change.
+
+IP preservation and address change both carry coordination work. If the design retains addresses through a supported transition approach, confirm how the source and target networks coexist and how security controls apply. If addresses change, update DNS, firewall policy, load balancing, monitoring, backup, and CMDB records in the same planned sequence. DNS TTL reduction alone does not update clients that cache results or services configured with fixed addresses. Test the actual application path from its dependent systems.
+
+After a wave, verify service behavior and Day 2 controls before declaring completion. Confirm backup registration and a successful backup, monitoring visibility, security policy application, and owner acceptance. Keep the source available according to the approved rollback period. Decommission only after the responsible owners confirm the evidence and the retention requirements are met. This creates a staged program in which lessons from one wave can change later plans without treating every workload as identical.
 
 ## Summary
 

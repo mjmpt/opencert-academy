@@ -27,11 +27,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A global logistics firm manages three regional data centers running VMware Cloud Foundation. Operations engineers currently monitor compute, storage, network flows, and security compliance in separate tools with duplicated alert rules. During a recent shipment-tracking slowdown, teams spent four hours debating whether the root cause was ESXi CPU contention, vSAN latency, or dropped packets on an overlay gateway. Meanwhile, the on-call desk receives hundreds of low-value warnings every morning, hiding critical incidents.
 
 Leadership asks the architect to design a unified VCF monitoring strategy. The design must provide fleet-level visibility across multiple VCF instances, integrate network metrics and properties alongside compute and storage telemetry, track configuration drift and unauthorized file changes, and reduce alert noise so engineers act on verified, actionable symptoms.
+:::
 
 ## What you need to know
 
@@ -83,17 +83,20 @@ Build a VCF monitoring strategy across six disciplined design steps:
 
 At the global logistics firm, the architect consolidates dashboards into a fleet-wide view pairing compute, storage, and network metrics and properties. Transient 15-second CPU spikes move to informational tracking, while sustained gateway packet drops page the network operations team directly with linked path diagnostics. Alert volume drops dramatically within the first month.
 
-## Common pitfalls
+:::predict A distribution company sees checkout latency only during Monday order imports; VCF Operations shows a brief CPU peak, network flow records show packet drops at one gateway for 11 minutes, and no compliance drift event appears; which signal should own the first actionable alert, and how should the competing CPU explanation be handled?
+Make the sustained gateway packet drops the first actionable alert and route it to the network operations owner with the affected time window and path context. The CPU peak is a competing signal, but its brief duration and the flow evidence do not establish it as the cause. Retain the CPU observation for correlation and compare the two timelines against checkout latency. Absence of a compliance drift event reduces support for a recent configuration change, but does not prove that the network path is healthy. This design makes the alert actionable without discarding useful evidence.
+:::
 
+:::warning Common pitfalls
 - **Monitoring compute and storage while ignoring the network.** Without integrated network metrics and properties, overlay MTU mismatches, asymmetric routing, and firewall drops masquerade as slow applications or storage timeouts.
 - **Treating every warning as a page.** Sending unactionable CPU or memory spikes to on-call phones creates alert fatigue, causing engineers to mute or ignore genuine outages.
 - **Forgetting to monitor the monitoring stack itself.** If a log collector fills its disk, loses NTP sync, or hits an expired certificate, the platform goes blind precisely when an incident occurs. Always monitor collector health and ingestion lag.
 - **Ignoring fleet-scale WAN and sizing limits.** Streaming verbose raw logs and high-frequency flows from every remote site to one central appliance can saturate WAN links and exhaust collector storage.
 - **Leaving monitoring out of workload onboarding.** Provisioning new VMs or VCF domains without automated agent and collector registration creates blind spots in capacity planning and incident triage.
 - **Separating compliance drift from operational events.** Viewing unauthorized file changes only in a quarterly security report hides the direct link between configuration drift and production instability.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 For exam `2V0-13.25` objective `vmware-vcf-arch-3.12`, expect scenario questions testing how to design holistic, low-noise observability for VCF:
 
 - Understand that a **VCF Fleet** is a new VCF 9.0 term where **multiple instances of VCF can be deployed**, requiring both local instance monitoring and centralized fleet visibility.
@@ -103,6 +106,7 @@ For exam `2V0-13.25` objective `vmware-vcf-arch-3.12`, expect scenario questions
 - Account for **collector placement, storage retention tiers, WAN bandwidth, TLS security, and self-monitoring** in the logical and physical design.
 
 Watch for exam scenarios mentioning alert fatigue, siloed tools, multi-site deployments, or intermittent latency. Favor designs that unify telemetry, preserve local resilience, and route actionable alerts to the right team.
+:::
 
 ## Summary
 

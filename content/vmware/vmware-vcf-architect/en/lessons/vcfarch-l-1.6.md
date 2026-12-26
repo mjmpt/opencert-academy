@@ -27,11 +27,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 You are the lead architect on a VMware Cloud Foundation (VCF) 9.0 private cloud refresh for a regional bank. Two days before the scheduled change window for the management domain build, the Architecture Review Board places a hold on ticket CAB-4821. The reviewers agree with the target hardware bill of materials, yet they reject the design specification. It states that the environment will deploy two VCF instances joined into a single VCF Fleet, use centralized tag management for workload classification, and expose automation catalogs to two business units. It does not explain why a single VCF instance was rejected, what operational tradeoffs a VCF Fleet introduces, or which business requirement forced separate lifecycle boundaries.
 
 Your job before the next review gate is to rewrite the design decisions into an auditable decision register. Operations teams, security auditors, and future architects must be able to read every choice months later during an outage or upgrade and understand the exact reasoning behind it.
+:::
 
 ## What you need to know
 
@@ -80,16 +80,65 @@ When building a VCF 9.0 decision register during a live project, follow a discip
 
 During the CAB-4821 rework, you convert the rejected prose into twelve structured records. Each record links directly to a requirement ID, names at least one discarded alternative, and pairs the operational benefit with its maintenance cost. When the board reconvenes, reviewers can evaluate each tradeoff individually instead of holding up the entire deployment.
 
-## Common pitfalls
+:::predict Which decision should the architect present at the next CAB review, given CAB-4821, the two business units' separate release calendars, the bank's production boundary, and the reviewer's request for a rejected alternative?
+A decision record that ties the separate-instance choice to the independent maintenance-window requirement, names the production boundary as a constraint, compares a single-instance option with its operational tradeoff, and lists the assumptions and verification checks.
+:::
 
+```oca-lab
+{
+  "id": "vcfarch-16-cab4821-review",
+  "title": "Resolve CAB-4821 decision evidence",
+  "type": "branch",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "CAB-4821 lists two VCF instances in one fleet. The board requires separate production and non-production maintenance windows, and the design has no comparison. What should the architect submit?",
+      "choices": [
+        {
+          "label": "State that two instances are the industry standard and close the review comment.",
+          "verdict": "avoid",
+          "outcome": "The review hold remains because the statement supplies no bank-specific evidence.",
+          "explain": "A general claim does not connect the choice to CAB-4821's requirement or show that another option was evaluated."
+        },
+        {
+          "label": "Keep the topology and add requirement-linked rationale, a real alternative, tradeoffs, assumptions, and verification checks.",
+          "verdict": "best",
+          "outcome": "The topology is reviewable against the bank's stated maintenance requirement.",
+          "explain": "The release-calendar evidence supports evaluating separate instances. The record still makes the choice auditable by comparing a single instance and stating operational cost.",
+          "next": "boundary"
+        }
+      ]
+    },
+    "boundary": {
+      "prompt": "The security lead confirms the production boundary, but fleet-level shared visibility is still being designed. Which documentation action is strongest?",
+      "choices": [
+        {
+          "label": "Assume that fleet membership guarantees workload isolation and omit further checks.",
+          "verdict": "avoid",
+          "outcome": "The record makes an unverified claim about the deployed separation.",
+          "explain": "The case confirms a security requirement, not a particular automatic isolation behavior. The design must document and verify its actual controls."
+        },
+        {
+          "label": "Describe the boundary in the logical design and verify deployed access and operational scope against it.",
+          "verdict": "best",
+          "outcome": "The design and acceptance evidence can be checked without assuming fleet membership removes boundaries.",
+          "explain": "The confirmed boundary becomes a constraint, while implementation checks establish what is shared and what remains separated."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Listing only benefits**: Omitting negative implications makes a design look sales-driven rather than engineered. Reviewers immediately ask what maintenance burden, failure domain risk, or license cost was hidden.
 - **Mixing logical choices with physical parameters**: Hardcoding IP subnets or VLAN IDs inside high-level decision records causes constant document churn whenever network teams adjust allocations. Keep exact values in the physical design and reference them by label.
 - **Treating rejected options as straw men**: Writing "Single instance rejected because it is bad" fails audit scrutiny. State the real tradeoff, such as shared upgrade blast radius or cross-region latency limits.
 - **Leaving decisions unlinked to requirements**: An isolated technical preference without a requirement ID is vulnerable to budget cuts. When management asks why extra hosts were purchased, the traceability link answers the question immediately.
 - **Failing to update decisions after change-window deviations**: If an outage or hardware delay forces engineers to deploy with an alternate configuration, leaving the original decision record unchanged creates dangerous inaccuracy during future troubleshooting.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 Exam items for objective `vmware-vcf-arch-1.6` test whether you can identify well-formed design decisions versus incomplete statements, assumptions, or constraints.
 
 - Expect scenario questions showing a snippet of a design document and asking which missing component weakens the decision record, usually implications, justification, or rejected alternatives.
@@ -97,6 +146,21 @@ Exam items for objective `vmware-vcf-arch-1.6` test whether you can identify wel
 - Watch for traceability prompts where a decision must map back to an AMPS quality attribute: Availability, Manageability, Performance, Recoverability, or Security.
 - Remember that VCF 9.0 terminology matters. When documenting multi-instance operations, use accurate terms such as VCF Fleet rather than informal labels, and record why multiple instances of VCF are deployed.
 - Prioritize operational clarity. If two answers look technically valid, favor the option that records explicit justification, measurable implications, and a documented alternative.
+:::
+
+### Resolve the CAB-4821 decision dispute
+
+The review hold is evidence about the document, not proof that the proposed topology is wrong. The team should separate the design choice from the missing justification. The regional bank has two business units with different release calendars and recovery tests. Security requires production data to remain in its approved boundary, while platform operations wants shared visibility and consistent catalog controls. Those facts support evaluating two instances under a fleet, but they do not automatically prove that this is the only acceptable design.
+
+A useful record starts with a requirement, such as `REQ-OPS-14`: production and non-production changes must use independently approved maintenance windows. The decision can then state that separate VCF instances are selected, with fleet-level operation used where supported. The record should identify what is shared and what remains separate. It should not imply that a fleet removes every operational boundary or that shared management means shared workload access. Those distinctions need to be checked against the planned implementation and documented in logical and physical designs.
+
+The alternatives must be genuine. A single instance could reduce management footprint and simplify common operations, but might make the desired maintenance separation harder to demonstrate. Two entirely separate fleets could make administrative separation clearer, but add independent governance and operating overhead. The selected option should win because it best satisfies the documented requirements under the bank's staffing, recovery, and compliance constraints. If the evidence does not establish a need for separate instances, the architect should reopen the requirement rather than defend a preference as a fact.
+
+Capture assumptions with owners. For example, the security lead confirms the production boundary, and the operations manager confirms that the team can support separate upgrade windows. If either assumption fails, the decision is reconsidered. Record the review date and the evidence artifact, such as the approved maintenance calendar or security control statement. Avoid putting confidential control details into a broadly distributed design; link to the approved internal record where access is controlled.
+
+A decision is useful only when its implications reach implementation. The logical design names the boundary and shared services. The physical design names the systems and networks after allocations are approved. The runbook gives prechecks, execution order, and rollback criteria. A post-build check verifies that the deployed topology matches the decision and that the intended teams can perform their assigned tasks. This trace gives future responders a way to distinguish intended isolation from an accidental outage.
+
+Tag management is another decision that needs operational evidence. Define who may create categories, who owns values, and how automation consumes them. A category such as environment or cost center should have an approved vocabulary and a steward. A free-form tag can appear harmless during a pilot, then make chargeback reports inconsistent or cause a placement rule to miss workloads. Test representative requests and confirm that the resulting metadata is visible to the required operational processes.
 
 ## Summary
 

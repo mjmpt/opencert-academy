@@ -23,11 +23,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 You are facilitating the kickoff discovery workshop for a healthcare network planning a VMware Cloud Foundation (VCF) 9.0 private cloud. Halfway through the session, ticket PRJ-4410 accumulates forty-two conflicting bullet points. The clinical applications VP demands self-service provisioning in under ten minutes. The finance director caps capital spend at an exact dollar figure for the fiscal year. The infrastructure manager insists the project must reuse existing rack PDUs. The compliance lead states, "We assume our external identity provider stays reachable during maintenance windows."
 
 If you dump all forty-two statements straight into the technical design, engineers will argue over hardware before agreeing on what success looks like. Your role is to gather missing stakeholder inputs, classify every statement accurately as a business objective, requirement, constraint, or assumption, and analyze conflicts before any conceptual model is drawn.
+:::
 
 ## What you need to know
 
@@ -83,22 +83,40 @@ Use a repeatable five-step workflow to complete discovery for ticket PRJ-4410.
 4. **Map requirements to AMPS and planning prerequisites.** Check VCF 9.0 readiness items such as tag management standards early during discovery. Asking "Who owns cost-center tags?" during kickoff prevents automation rework during deployment.
 5. **Conduct a formal sign-off walkthrough.** Present the cleaned, numbered requirements register back to sponsors. Ask each stakeholder to confirm that high-priority goals are represented accurately and that out-of-scope items are explicitly noted.
 
-## Common pitfalls
+:::predict In the workshop register, Row B cooling has no inspection evidence and the self-service target lacks a defined measurement start; how should the architect classify and resolve them?
+Keep cooling as an owned assumption pending facilities evidence, and clarify the self-service clock with its owner before baselining a measurable requirement.
+:::
 
+:::warning Common pitfalls
 - **Letting technology lead discovery**: Opening a workshop by proposing cluster counts or specific storage products anchors stakeholders on hardware before business objectives are understood.
 - **Accepting unquantified adjectives**: Recording "needs good performance" guarantees arguments during validation testing when engineers and application owners define "good" differently.
 - **Confusing preferences with constraints**: An administrator preferring a familiar tool is not a legal or contractual constraint. Challenge preferences diplomatically so viable VCF 9.0 capabilities are evaluated fairly.
 - **Leaving assumptions unvalidated**: Unchecked assumptions about network capacity, rack power, or DNS architecture routinely cause emergency change-window cancellations during build week.
 - **Skipping operations and compliance stakeholders**: Designing purely for application speed creates platforms that operations cannot patch and auditors refuse to certify.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 Exam items under `vmware-vcf-arch-3.1` test your ability to classify stakeholder statements accurately and convert vague business wishes into structured architectural inputs.
 
 - Practice distinguishing **requirements** (must satisfy), **constraints** (limits you cannot change), **assumptions** (believed true until verified), and **risks** (potential negative impacts).
 - Know the difference between **functional** requirements (specific actions or services, such as self-service automation or tag management workflows) and **non-functional** requirements (AMPS quality attributes).
 - Watch for scenarios where a stakeholder demands two conflicting outcomes, such as zero downtime with zero additional budget. The right answer clarifies priorities with executive sponsors and records the tradeoff rather than silently guessing.
 - Notice how VCF 9.0 private cloud capabilities, including automation and planning prerequisites like tag management, appear inside business discovery scenarios as measurable operational goals rather than low-level installation steps.
+:::
+
+### Make discovery evidence usable
+
+The project register should preserve the speaker's original statement and then record the architect's classification separately. This avoids turning a stakeholder's preference into an approved requirement by accident. For each entry, capture the source, date, business owner, wording, classification, measurable interpretation, and validation status. The person who requested a result should confirm that the interpretation still reflects the business need.
+
+Consider the Row B cooling statement in the workshop. “Cooling is adequate for denser servers” is an assumption because no measured capacity evidence has been presented. It is not a constraint until a verified limit is established, and it is not a requirement because it describes a belief about current conditions. Assign facilities an inspection and a due date. If the result shows insufficient capacity, record the resulting limit and revisit the hardware density and cost objective. If the evidence confirms headroom, retain the evidence reference and close the assumption.
+
+The ten-minute self-service statement needs a different treatment. Ask what starts and ends the clock, which request types it covers, and whether approval time is included. Once agreed, it can become a verifiable requirement. A test can measure from a valid catalog request to a usable environment, while separately reporting time spent waiting for business approval. Without those boundaries, teams can claim success using incompatible measurements.
+
+AMPS helps organize non-functional requirements, but the labels do not create useful criteria on their own. “Performance” should name a workload, measure, and target. “Recoverability” should identify the service, recovery point, recovery time, and test evidence. “Manageability” can include staffing and operational actions, such as who reviews alerts and who approves lifecycle work. “Availability” needs a service-level definition and agreed exclusions. “Security” needs the applicable control and evidence owner. Avoid filling unknown values with guesses. Mark them open and assign a person to resolve them.
+
+Conflicts should be visible in the register. A request for rapid provisioning can conflict with manual approval or a fixed budget. The architect should show the options and consequences, then ask the accountable sponsor to set priority. Do not quietly reinterpret the budget or relax a control. Record the accepted tradeoff and any residual risk. If the decision depends on an assumption, connect the assumption to the requirement so later evidence triggers review.
+
+Sign-off is a review of meaning, not a ceremony. Walk through high-priority items with executive sponsors, application owners, security, and operations. Ask each group to confirm the wording and identify omissions. Keep out-of-scope statements explicit, including who owns deferred work and when it may return. A stable register lets the team evaluate scope changes consistently during design and implementation.
 
 ## Summary
 

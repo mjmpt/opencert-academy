@@ -27,11 +27,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 You are the lead architect for a global financial services firm. Last week, the architecture review board signed off on the conceptual design for a modernized private cloud platform. That conceptual document captured business goals, regulatory boundaries, recovery objectives, and key stakeholders. Now a new ticket arrives from the program sponsor: deliver the VMware Cloud Foundation (VCF) logical design by Friday so the network, storage, and security teams can validate dependencies before hardware procurement begins.
 
 Your logical design must define how components relate to one another without locking the design to specific server models, switch port numbers, or NVMe drive SKUs. You must decide whether the organization operates a single VCF fleet or several fleets, how many VCF instances belong in each fleet, how management and workload domains are segmented, which networking model supports each tenant tier, and how storage policies map to failure domains. Every choice needs a clear rationale tied to the conceptual requirements and documented risks or assumptions.
+:::
 
 ## What you need to know
 
@@ -103,17 +103,20 @@ When translating conceptual goals into a VCF logical design during a real projec
 6. **Layer operations, identity, and lifecycle flows**: Add logical diagrams showing VCF Operations data collection, identity federation paths, backup flows, and upgrade rings (for example, test domain first, then regional production domains).
 7. **Review and validate against design qualities**: Walk through failure scenarios with stakeholders. Ask what happens if a core link drops, a rack loses power, or a management node fails during a change window. Record any open risks before handing the document to the physical design phase.
 
-## Common pitfalls
+:::predict A regulated payments group needs separate maintenance windows and workload isolation from corporate services, but both groups share the same regional operations staff and identity provider; what logical boundary best fits, and why does the evidence not yet justify a separate VCF Fleet?
+Create a separate workload domain or equivalent logical workload boundary for the payments group, with its own maintenance cadence and isolation controls, while keeping shared regional operations and identity relationships explicit. The evidence supports a distinct workload and lifecycle boundary. It does not establish a need for a separately governed fleet: the same regional team and identity provider remain shared, and no independent fleet ownership or operational governance requirement is stated. Record the fleet question as an assumption to revisit if regulatory or operational ownership changes.
+:::
 
+:::warning Common pitfalls
 - **Mixing physical hardware details into the logical design**: Specifying exact server models, switch port assignments, or rack unit numbers too early forces constant rework when procurement substitutes equivalent hardware. Keep the logical design functional and reusable.
 - **Creating unnecessary workload domains**: Splitting every department into its own workload domain fragments capacity, multiplies lifecycle tasks, and complicates IP planning. Create a separate domain only when compliance, fault isolation, hardware profile, or maintenance cadence justifies it.
 - **Ignoring brownfield networking constraints**: Assuming every workload can move immediately to overlay networking overlooks legacy appliances and security team policies that depend on VDS VLAN-based networking. Document coexistence paths clearly.
 - **Skipping decision traceability**: Writing a diagram without explaining why you chose one VCF instance over two makes future audits painful. Every significant architectural choice needs a documented decision record with justification and implications.
 - **Overlooking shared services and dependencies**: Forgetting to map DNS, NTP, certificate authority, identity federation, and backup dependencies leaves gaps that surface as outages during deployment or patching.
 - **Treating application HA as a replacement for infrastructure planning**: Even replicated applications depend on proper fault domain placement so two application replicas do not accidentally land in the same rack.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 For objective `vmware-vcf-arch-3.3`, focus on distinguishing conceptual, logical, and physical design artifacts and selecting the right logical construct for a stated requirement. Expect scenario questions that test:
 
 - When to deploy a single VCF fleet with multiple VCF instances versus separate fleets.
@@ -121,6 +124,7 @@ For objective `vmware-vcf-arch-3.3`, focus on distinguishing conceptual, logical
 - How to document logical design decisions with clear justification, implications, risks, and assumptions tied to availability, manageability, performance, recoverability, and security.
 - When to use existing vSphere VDS VLAN-based networking versus isolated, policy-driven virtual networks within a logical design.
 - How fault domains interact with infrastructure-level and application-level high availability requirements.
+:::
 
 ## Summary
 

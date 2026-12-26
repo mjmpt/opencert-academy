@@ -27,11 +27,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail technology company supports 25 product engineering teams working on e-commerce storefronts, inventory APIs, and analytics pipelines. Today, requesting a single test environment requires a service ticket and takes four business days because platform engineers manually clone templates, assign IP addresses, update firewall rules, and register monitoring agents.
 
 Leadership asks the VCF architect to design a unified self-service consumption strategy. Developers need fast, repeatable access to Infrastructure as a Service (IaaS) and approved application blueprints. Finance wants cost visibility and quotas per business unit. Security requires guardrails so teams cannot provision oversized clusters, attach workloads to unauthorized networks, or bypass tagging standards.
+:::
 
 ## What you need to know
 
@@ -85,17 +85,66 @@ Design a VCF consumption strategy by working from consumer demand back to platfo
 
 At the retail technology company, the architect replaces four-day manual tickets with a self-service storefront offering pre-approved web, API, and database templates. Automated post-deployment scripts register each VM in DNS, backup, and monitoring before emailing the developer a ready-to-use endpoint.
 
-## Common pitfalls
+:::predict A retail platform team reports that 18 catalog requests per week need the same three approvals, its developers only need VM and database templates, and its security team requires project-level quotas; which consumption design best fits this evidence, and why is unrestricted administrator access a weaker explanation for the delay?
+The evidence points to a governed self-service catalog scoped to the developers' project, with approved VM and database templates, project quotas, and delegated approval rules. The repeated approvals are a workflow bottleneck, not proof that developers need platform administrator rights. A broad administrator role would exceed the stated request, weaken separation of duties, and leave the repetitive service path unstandardized. Keep exceptional infrastructure changes on the administrator route while measuring whether catalog requests complete without repeated manual intervention.
+:::
 
+```oca-lab
+{
+  "id": "vcfarch-311-consumption-review",
+  "type": "branch",
+  "title": "Resolve the catalog approval queue",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "A retail platform team has 18 repeated catalog requests per week for VM and database templates. Developers need project-level quotas. What should the architect recommend first?",
+      "choices": [
+        {
+          "label": "Publish approved VM and database templates to a project-scoped catalog with quotas",
+          "next": "guardrails",
+          "outcome": "The team gets a repeatable consumption path for the two requested services.",
+          "verdict": "best",
+          "explain": "The request pattern and stated quota boundary support delegated, governed self-service. This addresses repeat work while retaining platform control."
+        },
+        {
+          "label": "Grant every developer platform administrator access to bypass approvals",
+          "outcome": "The queue may shrink, but users gain authority beyond the VM and database request.",
+          "verdict": "avoid",
+          "explain": "Nothing in the ticket shows a need to change platform-wide infrastructure. Broad access ignores the explicit project boundary and weakens separation of duties."
+        }
+      ]
+    },
+    "guardrails": {
+      "prompt": "The security team confirms project-level quotas are mandatory and says exceptions must remain reviewable. Which operating rule completes the design?",
+      "choices": [
+        {
+          "label": "Keep quotas enforced, route exceptions through an auditable approval, and review request outcomes",
+          "outcome": "Normal requests stay self-service while exceptional capacity changes remain accountable.",
+          "verdict": "best",
+          "explain": "This preserves the security team's explicit requirement and gives operations data to refine catalog templates and approval steps."
+        },
+        {
+          "label": "Allow catalog owners to silently raise quotas when a deployment fails",
+          "outcome": "Capacity decisions become invisible and can exceed the agreed project boundary.",
+          "verdict": "avoid",
+          "explain": "A failed deployment is evidence to investigate capacity or template sizing. It is not approval to bypass the mandatory quota control."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Publishing too many custom catalog items.** Mirroring every legacy ticket option creates a confusing catalog that breaks during upgrades. Standardize on a small set of reusable blueprints with controlled inputs.
 - **Skipping prerequisite networking preparation.** Delegating an Organization to an Org Admin before networking plumbing is in place stalls tenant onboarding and pulls platform engineers back into ad-hoc troubleshooting.
 - **Allowing unmanaged template sprawl.** Letting teams upload ad-hoc ISOs and cloned VMs bypasses security patching and licensing controls. Enforce golden images through managed content libraries and Content Hub.
 - **Forgetting post-deployment integration.** Delivering a bare OS VM faster only shifts the delay to backup, firewall, and DNS teams. Use extensibility via workflows and scripts to automate Day 2 onboarding end to end.
 - **Omitting lease policies for non-production workloads.** Without automatic expiration and reclaim reminders, developer sandboxes accumulate indefinitely and exhaust cluster capacity.
 - **Exposing raw infrastructure tools for routine consumption.** Giving every developer direct vCenter access eliminates consistent tagging, quotas, and audit trails.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 For exam `2V0-13.25` objective `vmware-vcf-arch-3.11`, expect scenario questions that evaluate how well a consumption design satisfies business agility and governance requirements:
 
 - Distinguish **Provider/Platform Admin**, **Org Admin**, and **end-user/developer** responsibilities inside VCF Automation Organizations.
@@ -105,6 +154,7 @@ For exam `2V0-13.25` objective `vmware-vcf-arch-3.11`, expect scenario questions
 - Pair **self-service speed** with **guardrails**: quotas, capability tags, lease policies, approval workflows, and showback/chargeback tagging.
 
 Read exam scenarios closely for conflicting priorities such as "deploy in minutes" versus "maintain strict cost and security control." The right answer always uses automated guardrails rather than returning to manual ticket gates.
+:::
 
 ## Summary
 

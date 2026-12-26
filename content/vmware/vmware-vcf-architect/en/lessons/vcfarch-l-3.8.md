@@ -27,11 +27,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 During a quarterly risk review, a regional healthcare provider asks the platform architecture team to redesign recoverability for its VMware Cloud Foundation (VCF) private cloud. Two months earlier, a storage firmware defect corrupted a shared datastore and caused a six-hour delay on a secondary site. Leadership now wants a formal recovery design that covers both infrastructure management components and tenant workloads.
 
 Business stakeholders define two recovery tiers. Tier 1 clinical applications need a Recovery Point Objective (RPO) of 15 minutes and a Recovery Time Objective (RTO) of 1 hour. Tier 2 administrative workloads accept an RPO of 4 hours and an RTO of 8 hours. The security team adds a third requirement: backups must survive credential compromise or ransomware encryption on the primary production site. The architect must translate these requirements into clear VCF recovery decisions, document fault domain boundaries, and account for how multiple instances of VCF fit into a broader recovery topology.
+:::
 
 ## What you need to know
 
@@ -87,17 +87,20 @@ Start a VCF recoverability design with a dependency map and a tiered recovery ca
 
 During the healthcare provider's change window, the architect documents an explicit escalation rule. If a pre-upgrade backup fails verification, the change does not proceed. If a host firmware update introduces storage instability and cannot be reversed within 30 minutes, the team invokes the rollback plan rather than improvising under pressure.
 
-## Common pitfalls
+:::predict Tier 1 clinical workloads require a 15-minute RPO and a one-hour RTO. During ransomware response, replicated data at the secondary site is also encrypted. Which recovery design element addresses the remaining evidence gap?
+Answer: Keep isolated, immutable point-in-time backups with a verified restore path and include management-plane dependencies in the timed recovery exercise. Replication alone carries logical corruption to its target and does not demonstrate that the service can be restored within the RTO.
+:::
 
+:::warning Common pitfalls
 - **Confusing replication with backup.** Synchronous replication copies accidental deletions, corrupted blocks, and ransomware writes immediately to the secondary site. Always pair replication with point-in-time, immutable backups.
 - **Ignoring management plane dependencies.** Teams frequently test restoring application VMs onto a healthy lab cluster while assuming vCenter, NSX, and identity services will already be online. In a real site loss, recovery stalls until management components return.
 - **Setting RPO and RTO without measuring bandwidth or restore speed.** Promising a 15-minute RPO across a saturated WAN link guarantees missed targets. Similarly, restoring multi-terabyte databases from low-throughput archive storage routinely breaks a 1-hour RTO.
 - **Skipping compatibility checks before upgrades.** Upgrading software without confirming hardware and firmware compatibility can leave hosts unable to rejoin a cluster, turning a planned maintenance window into an unplanned recovery event.
 - **Leaving recovery credentials inside the failing environment.** Storing runbooks, password vaults, or break-glass tokens solely on VMs inside the primary cluster creates a circular dependency during a total outage.
 - **Testing only VM power-on.** A booted operating system does not equal a recovered service. Validation must include database consistency checks, network reachability, certificate validity, and end-user login tests.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 For exam `2V0-13.25` objective `vmware-vcf-arch-3.8`, expect scenario questions that test your ability to match recovery technologies to stated business constraints and requirements:
 
 - Distinguish **availability** (preventing downtime during isolated failures) from **recoverability** (restoring after catastrophic, logical, or site-level loss).
@@ -108,6 +111,7 @@ For exam `2V0-13.25` objective `vmware-vcf-arch-3.8`, expect scenario questions 
 - Justify design decisions with explicit trade-offs across cost, bandwidth, storage capacity, and operational complexity, and record gaps as risks with mitigations.
 
 Read every scenario carefully for subtle constraints such as limited WAN bandwidth, single-site budget caps, or compliance retention rules. The strongest answer meets all stated requirements without introducing unrequested complexity.
+:::
 
 ## Summary
 

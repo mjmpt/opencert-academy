@@ -23,11 +23,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Two weeks before the scheduled rack-and-stack window for a VCF 9.0 deployment, your project team discovers that the secondary data center lacks redundant dark fiber paths required for stretched storage replication. The design team thought dark fiber was already provisioned; the facilities team never received a work order. On the same call, finance reminds everyone that the approved hardware budget is capped and cannot expand to cover additional WAN appliances, while security mandates that audit logs remain inside the country.
 
 Every one of those statements shapes your architecture, yet they play completely different roles. Misclassifying an unverified expectation as a confirmed fact creates blind spots that erupt during implementation. Distinguishing **requirements**, **assumptions**, **constraints**, and **risks** (often tracked together as the RACR log) keeps your VCF 9.0 design transparent, defensible, and resilient to surprises.
+:::
 
 ## What you need to know
 
@@ -73,15 +73,73 @@ Maintain a living **RACR register** (Requirements, Assumptions, Constraints, Ris
 
 During VCF 9.0 planning, this discipline avoids common late-stage surprises such as missing DNS reverse lookup entries, undersized top-of-rack switch uplinks, unapproved tag management taxonomies, or mismatched fault domain expectations between application and infrastructure teams.
 
-## Common pitfalls
+:::predict The manufacturer has three plants and headquarters. Its evidence shows factory production requires local operation through a WAN interruption, while corporate ERP can tolerate a short regional failover and the operations team needs centralized fleet visibility. The draft logical design places all workloads in one shared domain. Which design concern should be resolved before selecting host models?
+Resolve the conflicting service and failure-domain needs in the logical design. Define workload-domain boundaries, instance relationships, management responsibilities, and network isolation so plant production can meet its local continuity requirement while ERP and fleet operations have their own documented placement and recovery behavior. Host models and rack layouts belong to physical design and cannot settle an unresolved logical separation decision.
+:::
 
+```oca-lab
+{
+  "id": "vcfarch-13-manufacturer-boundary-branch",
+  "type": "branch",
+  "title": "Resolve the plant continuity boundary",
+  "prompt": "Use the site and workload evidence to decide what the logical design must define before physical sizing.",
+  "start": "site",
+  "nodes": {
+    "site": {
+      "prompt": "Plant production must remain locally operable during a WAN interruption. ERP tolerates a short regional failover. What should the architect settle in the logical model?",
+      "choices": [
+        {
+          "label": "Define separate service and failure behavior for plant production and ERP, including their management and network dependencies, before choosing hardware profiles.",
+          "next": "operations",
+          "verdict": "best",
+          "outcome": "Distinct continuity needs become design constraints",
+          "explain": "The evidence gives the plant and ERP different outage behavior. The logical design must capture those service boundaries and dependencies so physical options can be evaluated against them."
+        },
+        {
+          "label": "Select the largest host profile at each site and treat spare capacity as proof that production will continue through WAN loss.",
+          "verdict": "avoid",
+          "outcome": "Capacity is mistaken for a dependency design",
+          "explain": "The case says nothing about host capacity being the WAN dependency. More compute does not define local operation, management responsibility, or network paths during a disconnected interval."
+        }
+      ]
+    },
+    "operations": {
+      "prompt": "The operations team wants centralized fleet visibility, but the WAN can be interrupted. Which follow-up belongs in the logical design review?",
+      "choices": [
+        {
+          "label": "Choose a switch vendor that advertises high throughput, then assume the central console will remain available during the interruption.",
+          "verdict": "avoid",
+          "outcome": "A product attribute is used to hide a service gap",
+          "explain": "Throughput claims do not establish reachability when the WAN is unavailable. The logical relationship and fallback responsibility need agreement before a physical network proposal can be accepted."
+        },
+        {
+          "label": "Document central visibility requirements and identify what local operators can observe and control while the plant is disconnected.",
+          "verdict": "best",
+          "outcome": "The operational dependency is made reviewable",
+          "explain": "Central visibility is an operating need, but the stated WAN interruption makes reachability uncertain. Defining local observation and control clarifies behavior without prematurely selecting hardware."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating assumptions as facts.** Phrases like "we expect the network team will open firewall ports in time" sound harmless in a slide deck, yet unverified expectations cause the majority of deployment schedule slips.
 - **Confusing vendor-locked constraints with requirements.** Recording "Must use existing five-year-old backup software" as a business requirement hides the real constraint: an active license contract that cannot be broken before renewal.
 - **Listing vague risks without cause or consequence.** Writing "Risk: downtime" provides zero guidance to reviewers. Effective risk statements use a cause-event-impact format: "Because existing core switches have single power supplies (cause), a PSU failure during maintenance (event) may isolate workload domain management traffic (impact)."
 - **Failing to re-classify after discovery.** When an assumption about dark fiber bandwidth proves false, leaving it in the assumptions table instead of moving it to risks and updating the design destroys auditability.
+:::
 
-## Exam focus
+The manufacturer case shows why a logical design is not a shopping list. Plant engineers need a local operating path during a WAN interruption. Corporate ERP has a different recovery tolerance, and the operations staff needs a fleet view across locations. These are service relationships and quality constraints. The architecture must state which services share a management boundary, which networks carry dependencies, and what remains usable when a regional connection is unavailable.
 
+There are at least two plausible interpretations of the shared-domain proposal. One is that consolidation simplifies operations and reduces duplicated infrastructure. The other is that the proposal collapses distinct availability and security boundaries. The evidence resolves the disagreement: production must continue locally during a WAN interruption, while the case offers no evidence that ERP has the same dependency or outage tolerance. Keeping a single shared domain without documenting this difference would make a physical bill of materials look decisive while leaving a service behavior unanswered.
+
+Before moving to physical design, make the logical view explicit. Show the plant workload domain and its relationship to central operations, identify the control plane and network dependencies that must remain reachable, and describe the ERP recovery path separately. State the assumed failure boundary and the expected service behavior for each. If centralized fleet visibility depends on a connection that can be interrupted, document what operators can still observe and control locally. That is a logical question about responsibility and dependency, not a switch port count.
+
+Only after these boundaries are accepted should the physical design compare host profiles, rack placement, uplinks, and storage devices. Physical evidence can then test whether the selected hardware supports the logical requirements. If a plant cannot meet its local continuity objective with the proposed layout, the architect returns to the logical model and revises the design relationship. This sequence keeps the artifacts connected while letting each answer the right question.
+
+:::exam-lens Exam focus
 Objective `vmware-vcf-arch-1.3` on the 2V0-13.25 exam tests whether you can read a short stakeholder statement and classify it correctly without second-guessing:
 
 - Look for **mandatory outcomes or capabilities** ("must achieve," "must support," "must deliver") to identify **requirements**.
@@ -90,6 +148,7 @@ Objective `vmware-vcf-arch-1.3` on the 2V0-13.25 exam tests whether you can read
 - Look for **uncertain future negative events** ("could fail," "may exceed," "if X slips, Y occurs") to identify **risks**.
 
 When a question asks which item *must be validated before implementation*, choose the **assumption**. When it asks which item *requires a mitigation plan*, choose the **risk**.
+:::
 
 ## Summary
 

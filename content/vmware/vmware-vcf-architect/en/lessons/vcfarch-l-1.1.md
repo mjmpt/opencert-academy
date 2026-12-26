@@ -23,11 +23,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Your architecture team receives a change intake packet from a regional insurer preparing to retire six legacy virtualization clusters across two aging facilities. During the kickoff call, the CFO states that the new platform must reduce capital refresh cycles by 20 percent over five years and pass quarterly insurance regulator audits without exception findings. In the same meeting, the infrastructure manager insists that every workload cluster run 25 GbE dual-homed uplinks, use vSAN ESA with deduplication enabled, and deploy automated tag management across all workload domains.
 
 If you record all five statements in one flat list labeled "Requirements," downstream design reviews stall quickly. Finance teams reject hardware bills because nobody tied 25 GbE switches to an audit or cost outcome. Meanwhile, engineers treat vendor product choices as immutable mandates even when a simpler VCF 9.0 topology would satisfy the actual business goal. Your job as a VCF Architect is to separate business requirements from technical requirements, link the two cleanly, and verify every technical choice against a measurable organizational outcome.
+:::
 
 ## What you need to know
 
@@ -88,22 +88,81 @@ For our regional insurer, the normalized mapping looks like this:
 - `BR-02`: Provision compliant developer sandboxes in under four hours instead of three weeks. Maps to `TR-03` (deliver private cloud self-service automation with standardized blueprints and automated tag management for cost allocation and lifecycle expiration).
 - `BR-03`: Reduce five-year platform capital and operational spend by 20 percent across consolidated sites. Maps to `TR-04` (consolidate legacy clusters onto a unified VCF fleet with shared operations tooling and standardized hardware profiles).
 
-## Common pitfalls
+:::predict The insurer's CFO requires a 20 percent reduction in five-year platform cost and quarterly audits with no critical segregation findings. The infrastructure lead requests 25 GbE dual-homed links, vSAN ESA deduplication, and automated tag management. Which statements belong in the business requirement set, and how should the technical requests be handled?
+The cost reduction and audit outcome are business requirements because they express organizational results. The network, storage, and tagging requests are candidate technical requirements or design choices. Ask for measurable evidence that connects each to an outcome, record its owner and acceptance test, and retain only supported requirements in the traceability map. Dual-homed links may support availability, while tag management may support reporting and governance. The case provides no workload latency or capacity evidence that makes deduplication mandatory, so do not treat it as an approved requirement yet.
+:::
 
+```oca-lab
+{
+  "id": "vcfarch-11-insurer-trace-branch",
+  "type": "branch",
+  "title": "Trace the insurer's platform requests",
+  "prompt": "Classify the insurer's statements using the evidence in the change intake packet.",
+  "start": "classify",
+  "nodes": {
+    "classify": {
+      "prompt": "The packet states a 20 percent five-year cost reduction and quarterly audits with zero critical segregation findings. It also names dual-homed 25 GbE links. What should the architecture team record first?",
+      "choices": [
+        {
+          "label": "Put all three statements in the business requirement column because each came from a stakeholder meeting.",
+          "verdict": "avoid",
+          "outcome": "The record confuses authority with requirement type",
+          "explain": "A stakeholder's source does not change the nature of a statement. A link speed describes an implementation capability, so grouping it with cost and audit outcomes obscures traceability."
+        },
+        {
+          "label": "Record the cost and audit outcomes as sponsor-owned business requirements, then retain dual-homed links as a candidate technical response pending a stated availability measure.",
+          "next": "validate",
+          "verdict": "best",
+          "outcome": "Outcomes and proposed mechanisms remain traceable",
+          "explain": "The first two statements describe organizational results. The link specification names a mechanism, and the packet supplies no availability threshold to justify it as mandatory."
+        }
+      ]
+    },
+    "validate": {
+      "prompt": "The sponsor confirms that the cost baseline includes support and power. Compliance confirms the audit scope covers production and staging segregation. No latency or link-failure target has been approved. What is the next review action?",
+      "choices": [
+        {
+          "label": "Approve the outcome statements with their clarified scope, and ask the network lead to provide a measurable availability need before deciding whether dual-homing is required.",
+          "verdict": "best",
+          "outcome": "Acceptance criteria are clear while design remains evidence-led",
+          "explain": "Finance and compliance supplied missing scope for the outcomes. The network request still lacks a parent measure, so the architect should request evidence before locking it into the design."
+        },
+        {
+          "label": "Approve dual-homed links as a requirement because the network lead selected them, then use link redundancy as the audit acceptance test.",
+          "verdict": "avoid",
+          "outcome": "An unsupported design choice is tied to an unrelated outcome",
+          "explain": "The case links segregation audit evidence to production and staging scope, not link redundancy. The network choice needs its own availability rationale and cannot substitute for an audit test."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Disguising vendor features as business requirements.** Writing "The business requires vSAN Express Storage Architecture" confuses a solution choice with a business outcome. The real business requirement is predictable transaction latency or lower storage cost per gigabyte.
 - **Accepting unmeasurable adjectives.** Words such as "fast," "modern," "scalable," or "secure" cannot be tested during validation. Replace them with concrete metrics, percentages, time windows, or named compliance standards.
 - **Omitting requirement owners.** Without an accountable sponsor, conflicting statements from two departments remain unresolved until deployment week, causing expensive rework during a change window.
 - **Ignoring the business cost of gold-plating.** Engineers sometimes carry forward strict technical requirements from a previous high-frequency trading or defense project into a standard corporate workload domain. Orphaned technical requirements inflate bill-of-materials costs without adding measurable business value.
 - **Skipping reverse traceability.** Checking only that every business requirement has a technical response misses unnecessary technical mandates. Always verify in both directions.
+:::
 
-## Exam focus
+For this insurer, the distinction is testable in the review room. The CFO can accept or reject a cost target, but cannot validate switch port configuration. The auditor can report whether segregation findings occurred, but the platform team must define controls and evidence collection that make that outcome testable. Treating every request as equally binding hides who has authority to set the outcome and who is responsible for a proposed mechanism.
 
+Use the intake packet as evidence rather than as proof. The 20 percent figure is currently a target, not a forecast. Finance must confirm the baseline includes hardware, support, power, and operational labor across both facilities. The audit statement also needs a defined scope: which workloads, which control families, and what counts as critical. Until those boundaries are approved, an architect should preserve the wording and flag the missing acceptance detail instead of inventing a threshold.
+
+The technical lead's choices have different evidentiary status. Dual-homed links may be a reasonable response to an availability requirement, but the case does not state a failure objective or show that a single link is a measured bottleneck. Deduplication may improve usable capacity for some data patterns, but no capacity profile or latency tolerance is supplied. Automated tags can enable consistent ownership and cost reports, but the team needs a controlled taxonomy and a reconciliation owner. A product capability alone does not demonstrate business value.
+
+Resolve the conflict through a traceability review. Keep the two business outcomes as sponsor-owned statements. Ask the infrastructure lead to write candidate capabilities with measurable thresholds and identify the specific business requirement each supports. Then ask finance and compliance to approve the cost baseline and audit evidence. If a candidate has no parent outcome, remove it from the mandatory requirement set or label it as a design option for later evaluation. This prevents a useful technology choice from being mistaken for a promise the business never made.
+
+:::exam-lens Exam focus
 On the 2V0-13.25 exam, scenario questions for `vmware-vcf-arch-1.1` routinely mix stakeholder quotes and ask you to classify a single statement as a business requirement, a technical requirement, or a specific design choice. Watch for these clues:
 
 - Statements citing **revenue, regulatory penalties, audit passage, merger timelines, budget reductions, or customer SLA promises** are business requirements.
 - Statements citing **bandwidth, latency, encryption protocols, directory integration, automated tagging, uptime percentages translated to cluster design, or API endpoints** are technical requirements.
 - Statements naming **specific VLAN IDs, IP subnets, switch SKUs, or exact disk group layouts** go beyond requirements into physical design choices unless framed as an unchangeable constraint.
 - Expect multi-step reasoning where you identify which technical requirement satisfies a stated business goal without violating cost or timeline priorities. Always select the answer that maintains strict traceability between business outcomes and platform capabilities.
+:::
 
 ## Summary
 

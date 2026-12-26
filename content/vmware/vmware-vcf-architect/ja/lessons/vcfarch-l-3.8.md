@@ -1,17 +1,46 @@
 ---
 id: vcfarch-l-3.8
 exam: vmware-vcf-architect
+exam_version: 2V0-13.25 Exam Guide, November 2026
 lang: ja
-title: "復旧性の設計"
-summary: "VMware Cloud Foundation でビジネスの RPO および RTO 目標を満たすバックアップ、リストア、レプリケーション、災害復旧戦略を計画します。"
-scenario: "地域医療機関が、ランサムウェア障害後の VCF 管理コンポーネントと臨床ワークロード双方について、文書化された復旧設計を求めています。"
+objective_ids:
+- vmware-vcf-arch-3.8
+title: 復旧性の設計
+summary: VMware Cloud Foundation でビジネスの RPO および RTO 目標を満たすバックアップ、リストア、レプリケーション、災害復旧戦略を計画します。
+scenario: 地域医療機関が、ランサムウェア障害後の VCF 管理コンポーネントと臨床ワークロード双方について、文書化された復旧設計を求めています。
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/10/28/application-versus-infrastructure-level-high-availability-with-vsan-in-vmware-cloud-foundation/
+  title: Application Versus Infrastructure-Level High Availability with vSAN in VMware Cloud Foundation
+  checked: 2026-12-18
+  expect:
+  - fault domain
+- url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modern-infrastructure-operations-vcf-9-0/
+  title: 'Operations in VMware Cloud Foundation 9.0: The Modern Way to Build and Manage Your Private Cloud'
+  checked: 2026-12-18
+  expect:
+  - a vcf fleet is a new vcf 9.0 term
+  - multiple instances of vcf can be deployed
+- url: https://blogs.vmware.com/cloud-foundation/2025/12/18/upgrading-vmware-cloud-foundation-5-2-to-9-0-the-top-10-questions-answered/
+  title: 'Upgrading VMware Cloud Foundation 5.2 to 9.0: The Top 10 Questions Answered'
+  checked: 2026-12-18
+  expect:
+  - check hardware and firmware compatibility with 9.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 四半期ごとのリスクレビューにおいて、地域医療機関はプラットフォーム設計チームに対し、VMware Cloud Foundation (VCF) プライベートクラウドの復旧性の再設計を依頼しました。2か月前、ストレージファームウェアの不具合により共有データストアが破損し、セカンダリサイトで6時間の遅延が発生しました。経営層は現在、インフラ管理コンポーネントとテナントワークロードの双方を対象とした正式な復旧設計を求めています。
 
 ビジネス部門のステークホルダーは2つの復旧ティアを定義しています。Tier 1 の臨床アプリケーションは、目標復旧時点 (RPO) 15分、目標復旧時間 (RTO) 1時間を必要とします。Tier 2 の管理系ワークロードは、RPO 4時間、RTO 8時間を許容します。セキュリティチームはさらに3つ目の要件を追加しています。バックアップは、プライマリ本番サイトでの認証情報侵害やランサムウェア暗号化に耐えられる必要があります。アーキテクトはこれらの要件を明確な VCF 復旧設計の意思決定に落とし込み、fault domain の境界を文書化し、複数の VCF インスタンスが広域な復旧トポロジにどう適合するかを整理しなければなりません。
+:::
 
 ## 知っておくべきこと
 
@@ -67,17 +96,20 @@ VCF の復旧性設計は、依存関係マップとティア別復旧カタロ�
 
 医療機関の変更ウィンドウでは、アーキテクトが明確なエスカレーションルールを文書化します。アップグレード前バックアップの検証に失敗した場合、変更は実施しません。ホストファームウェア更新でストレージの不安定化が発生し、30分以内に戻せない場合は、現場判断で粘らずにロールバック計画を発動します。
 
-## よくある誤り
+:::predict Tier 1 の臨床ワークロードには、RPO 15分、RTO 1時間が求められています。ランサムウェア対応中に、セカンダリサイトのレプリケートデータも暗号化されました。残る証拠上の不足に対処する復旧設計要素は何ですか？
+回答: 分離されたイミュータブルなポイントインタイムバックアップと、検証済みのリストア経路を維持し、時間を計測する復旧演習に管理プレーンの依存関係も含めます。レプリケーションだけでは論理破損も複製先へ伝わり、サービスを RTO 内に復元できる証明にはなりません。
+:::
 
+:::warning よくある誤り
 - **レプリケーションとバックアップを混同する。** 同期レプリケーションは、誤削除、破損ブロック、ランサムウェア書き込みもセカンダリサイトへ即座に複製します。レプリケーションは必ずポイントインタイムのイミュータブルバックアップと併用してください。
 - **管理プレーンの依存関係を無視する。** vCenter、NSX、ID サービスがすでに稼働している前提で、検証クラスタへのアプリケーション VM リストアだけをテストするケースは多く見られます。実際のサイト喪失では、管理コンポーネントが戻るまで復旧が止まります。
 - **帯域幅やリストア速度を測らずに RPO と RTO を設定する。** 逼迫した WAN 回線で RPO 15分を約束すると確実に目標未達になります。同様に、低スループットのアーカイブストレージから数 TB のデータベースをリストアすると RTO 1時間を超過しやすくなります。
 - **アップグレード前の互換性確認を省略する。** ハードウェアとファームウェアの互換性を確認せずにソフトウェアを更新すると、ホストがクラスタに再参加できなくなり、計画メンテナンスが予定外の復旧事案に変わります。
 - **復旧認証情報を障害対象環境内に保管する。** ランブック、パスワード保管庫、ブレイクグラストークンをプライマリクラスタ内の VM だけに保存すると、全損時に循環依存が発生します。
 - **VM の電源投入だけをテストする。** OS が起動してもサービスが復旧したことにはなりません。検証にはデータベース整合性チェック、ネットワーク到達性、証明書の有効性、エンドユーザーのログインテストを含める必要があります。
+:::
 
-## 試験で問われる点
-
+:::exam-lens 試験で問われる点
 試験 `2V0-13.25` の出題範囲 `vmware-vcf-arch-3.8` では、ビジネス要件と制約に適合する復旧技術を選択するシナリオ問題が想定されます。
 
 - **可用性** (個別障害時の停止防止) と **復旧性** (重大障害、論理破損、サイト障害後の復元) を区別する。
@@ -88,6 +120,7 @@ VCF の復旧性設計は、依存関係マップとティア別復旧カタロ�
 - コスト、帯域幅、ストレージ容量、運用複雑性のトレードオフで設計判断を説明し、ギャップは緩和策付きのリスクとして記録する。
 
 限られた WAN 帯域、単一サイトの予算上限、コンプライアンス保持ルールなど、シナリオ内の細かな制約を見落とさないようにしましょう。最も適切な回答は、余分な複雑性を持ち込まずに提示された全要件を満たします。
+:::
 
 ## まとめ
 

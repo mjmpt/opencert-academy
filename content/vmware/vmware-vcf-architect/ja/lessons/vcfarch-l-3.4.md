@@ -1,17 +1,47 @@
 ---
 id: vcfarch-l-3.4
 exam: vmware-vcf-architect
+exam_version: 2V0-13.25 Exam Guide, November 2026
 lang: ja
-title: "VMware Cloud Foundation (VCF) の物理設計を作成する"
-summary: "承認済みの VCF 論理設計を、調達と展開にすぐ使える具体的なハードウェア、ストレージ、ネットワーク、ケーブリング、IP アドレッシング仕様へ変換する方法を学びます。"
-scenario: "ハードウェア見積もりの提出期限が 2 週間後に迫り、データセンターエンジニアリングチームがコンピュートホスト、NVMe ストレージデバイス、vSAN ネットワークトラフィック分離、VLAN、ラックレイアウトの正確な仕様を求めています。"
+objective_ids:
+- vmware-vcf-arch-3.4
+title: VMware Cloud Foundation (VCF) の物理設計を作成する
+summary: 承認済みの VCF 論理設計を、調達と展開にすぐ使える具体的なハードウェア、ストレージ、ネットワーク、ケーブリング、IP アドレッシング仕様へ変換する方法を学びます。
+scenario: ハードウェア見積もりの提出期限が 2 週間後に迫り、データセンターエンジニアリングチームがコンピュートホスト、NVMe ストレージデバイス、vSAN ネットワークトラフィック分離、VLAN、ラックレイアウトの正確な仕様を求めています。
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2026/10/16/why-vsan-esa-only-supports-nvme-solid-state-storage-devices/
+  title: Why vSAN ESA Only Supports NVMe Solid State Storage Devices
+  checked: 2026-12-18
+  expect:
+  - support of vsan osa on all-flash configurations continues
+- url: https://blogs.vmware.com/cloud-foundation/2025/06/19/network-traffic-separation-in-vsan-storage-clusters-for-vcf-9-0/
+  title: Network Traffic Separation in vSAN Storage Clusters for VCF 9.0
+  checked: 2026-12-18
+  expect:
+  - the network traffic separation feature is only available
+  - it is not available when a vsan hci deployment option has been selected
+- url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modernize-networking-in-vcf-9-0/
+  title: VMware Cloud Foundation 9.0 Networking Re-imagines the Cloud Operating Model for Private Clouds
+  checked: 2026-12-18
+  expect:
+  - full compatibility with existing vsphere vds vlan-based networking architectures
+  - isolated, policy-driven virtual networks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 先月、アーキテクチャ審査委員会が VCF 論理設計を承認しました。プロジェクトは調達と構築準備のフェーズに入ります。データセンターエンジニアリングチームから、ベンダー見積もりの有効期限である 10 営業日以内に VCF 物理設計仕様書を完成させてほしいという変更要求が届きました。
 
 ネットワークチームは、top-of-rack スイッチ向けの正確な VLAN ID、BGP ASN、MTU 設定、アップリンクポート割り当てを求めています。サーバーチームは、CPU ソケット数、ホストあたり RAM 容量、NIC 速度、ブートデバイス仕様を必要としています。ストレージチームからは、新規クラスターを vSAN Express Storage Architecture (ESA) 向けに NVMe ドライブで標準化すべきか、既存の all-flash SATA/SAS サーバーを再利用して vSAN Original Storage Architecture (OSA) で稼働させるべきか質問が来ています。同時にファシリティ担当者は、各 fault domain が真に独立した電源とスイッチ基盤上に配置されるよう、消費電力、冷却負荷、ラック配置図を求めています。
+:::
 
 ## 知っておくべきこと
 
@@ -75,17 +105,20 @@ VCF 9.0 の分離構成 (disaggregated) vSAN ストレージクラスターで�
 6. **物理的な fault domain の独立性を検証する**: ラック実装図と A/B 電源系統、上流スイッチのアップリンクを突き合わせ、1 つの電源タップやラックスイッチ障害が複数の fault domain に影響しないことを確認します。
 7. **構築前準備レビューを実施する**: ネットワーク、ストレージ、サーバー、ファシリティの各担当者と一緒にパッケージを確認します。最初のラックに通電する前に、ケーブル長不足、光モジュールの不一致、ファイアウォールルールの漏れを解消します。
 
-## よくある誤り
+:::predict VCF 9.0の構築レビューで、提案されたストレージクラスターはリモートコンピュート専用でNVMeデバイスを使用し、HCI案は却下されました。ネットワークエンジニアがクライアントストレージトラフィックとvSANバックエンドトラフィックの分離を求めています。どの物理設計方針が適切ですか。また、発注前に何を検証すべきですか？
+証拠から分離構成のトポロジーであり、HCIが明示的に却下されているため、専用vSANストレージクラスターでネットワークトラフィック分離を計画します。発注前に、提案するサーバー、NVMeデバイス、NIC、ファームウェア、トランシーバーが対象リリースの互換性ガイダンスに適合することを確認し、意図した分離を実現できる物理経路とサブネットも検証します。一般的なHCI設計では、ハードウェアが似ていても、この機能に必要なトポロジー条件を満たしません。トポロジーの判断とデバイス互換性は別々の確認事項であり、一方で他方を代替することはできません。
+:::
 
+:::warning よくある誤り
 - **vSAN ESA 計画クラスター向けに SATA/SAS ドライブを発注する**: vSAN ESA は NVMe ソリッドステートストレージデバイスを必須とします。搬入後に非互換メディアが発覚すると、展開が数週間単位で遅延します。
 - **vSAN network traffic separation が HCI クラスターでも使えると思い込む**: 標準の vSAN HCI クラスターで VCF 9.0 の network traffic separation を構成しようとしても、専用 vSAN ストレージクラスター限定機能のため利用できません。
 - **物理経路全体での MTU 不一致**: ホストの vDS と VMkernel を MTU 9000 に設定したまま、上流のトランクポート 1 か所が 1500 のままになっていると、パケット断片化が起きて vSAN やオーバーレイ性能が大きく劣化します。
 - **すべてのアップリンクを 1 枚のマルチポート NIC に集約する**: デュアルポート冗長はケーブルやスイッチ障害を防ぎますが、両ポートが同じ PCIe カード上にあると、カード 1 枚の故障でホスト全体が切断されます。
 - **物理的な fault domain 分離の欠如**: 論理的に 3 つの fault domain を定義しても、すべてのホストを同じ top-of-rack スイッチや単一の UPS 系統に接続していては、ラックレベル可用性が成立しません。
 - **DNS および NTP 計画の不備**: 事前に検証済みの正引き/逆引き DNS レコードと正確な NTP 同期なしに VCF を展開すると、変更ウィンドウ中に証明書検証エラーや bring-up 遅延が発生します。
+:::
 
-## 試験で問われる点
-
+:::exam-lens 試験で問われる点
 試験目標 `vmware-vcf-arch-3.4` では、論理要件を正確な物理インフラ制約にマッピングし、非互換構成を回避できるかが問われます。次のトピックに備えてください。
 
 - ハードウェア互換性確認とメディア要件。特に vSAN ESA が NVMe ソリッドステートストレージデバイスのみをサポートする理由と、vSAN OSA all-flash のサポート継続。
@@ -93,6 +126,7 @@ VCF 9.0 の分離構成 (disaggregated) vSAN ストレージクラスターで�
 - VCF 9.0 の vSAN network traffic separation が適用可能な条件 (専用ストレージクラスターであり、HCI 展開オプションではないこと)。
 - ラック、電源系統、top-of-rack スイッチにまたがる論理 fault domain の物理実現。
 - 物理スイッチとホスト層における、VDS VLAN ベースネットワークアーキテクチャおよび分離されたポリシー駆動仮想ネットワークの両立。
+:::
 
 ## まとめ
 

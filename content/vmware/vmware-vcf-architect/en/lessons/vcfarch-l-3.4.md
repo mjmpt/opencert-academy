@@ -27,11 +27,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 The architecture review board approved your VCF logical design last month. Now the project moves into procurement and build readiness. A change request arrives from data center engineering with a firm deadline: produce the VCF physical design specification before the vendor quote expires in ten business days.
 
 The network team wants exact VLAN IDs, BGP autonomous system numbers, MTU settings, and uplink port mappings for top-of-rack switches. The server team needs CPU socket counts, RAM capacity per host, NIC speeds, and boot device specifications. The storage team asks whether the new cluster should standardize on NVMe drives for vSAN Express Storage Architecture (ESA) or reuse existing all-flash SATA/SAS servers running vSAN Original Storage Architecture (OSA). Meanwhile, facility engineers need power draw, cooling load, and rack placement diagrams so each fault domain truly sits on independent power and switching infrastructure.
+:::
 
 ## What you need to know
 
@@ -95,17 +95,20 @@ When building a VCF physical design package with engineering teams, execute thes
 6. **Verify physical fault domain independence**: Cross-check rack elevations with electrical A/B feeds and upstream switch uplinks so no single power strip or rack switch failure takes out more than one fault domain.
 7. **Run a pre-build readiness review**: Walk through the package with network, storage, server, and facilities engineers. Resolve missing cable lengths, optic mismatches, or firewall rules before the first rack is powered on.
 
-## Common pitfalls
+:::predict During a VCF 9.0 build review, the proposed storage cluster is dedicated to remote compute and uses NVMe devices, while the HCI option was rejected; a network engineer asks to separate client storage traffic from backend vSAN traffic; which physical design path fits, and what should be verified before ordering?
+Plan for network traffic separation on the dedicated vSAN storage cluster, because the evidence identifies a disaggregated topology and explicitly rejects HCI. Before ordering, validate the proposed server, NVMe devices, NICs, firmware, and transceivers against the compatibility guidance for the target release, then confirm the physical paths and subnets can implement the intended separation. A general HCI design would not meet the stated topology condition for this feature, even if it had similar hardware. The topology decision and device compatibility are separate checks, so one does not substitute for the other.
+:::
 
+:::warning Common pitfalls
 - **Ordering SATA/SAS drives for a planned vSAN ESA cluster**: vSAN ESA requires NVMe solid-state storage devices. Discovering incompatible media on the loading dock delays the deployment by weeks.
 - **Assuming vSAN network traffic separation works on HCI clusters**: Attempting to configure VCF 9.0 network traffic separation on a standard vSAN HCI cluster fails because the feature is restricted to dedicated vSAN storage clusters.
 - **Mismatched MTU settings across the physical path**: Setting MTU 9000 on host vDS and VMkernel interfaces while leaving one upstream trunk port at 1500 causes silent packet fragmentation and severe vSAN or overlay performance degradation.
 - **Putting all uplinks on a single multi-port NIC**: Dual-port redundancy protects against a cable or switch failure, but if both ports live on one PCIe card, a single hardware card failure disconnects the entire host.
 - **Missing physical fault domain separation**: Defining three logical fault domains while cabling hosts in all three domains to the same top-of-rack switch or single UPS branch defeats rack-level availability.
 - **Incomplete DNS and NTP planning**: Deploying VCF without pre-verified forward/reverse DNS records and accurate NTP synchronization causes certificate validation failures and delayed bring-up during the change window.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 For objective `vmware-vcf-arch-3.4`, focus on mapping logical requirements to exact physical infrastructure constraints and avoiding incompatible configurations. Expect questions covering:
 
 - Hardware compatibility checks and media requirements, especially why vSAN ESA only supports NVMe solid-state storage devices while vSAN OSA all-flash support continues.
@@ -113,6 +116,7 @@ For objective `vmware-vcf-arch-3.4`, focus on mapping logical requirements to ex
 - Identifying when VCF 9.0 vSAN network traffic separation applies (dedicated storage clusters, not HCI deployment options).
 - Physical realization of logical fault domains across racks, power feeds, and top-of-rack switches.
 - Supporting both VDS VLAN-based networking architectures and isolated policy-driven virtual networks at the physical switch and host layer.
+:::
 
 ## Summary
 

@@ -23,11 +23,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Following an internal audit, a financial services firm asks its architecture team to redesign security controls across its VMware Cloud Foundation (VCF) environment. Auditors identified three major gaps. First, developers share broad network access between test and production segments, creating an unacceptable risk of lateral movement. Second, tenant teams sometimes receive excessive infrastructure privileges when requesting resources. Third, quarterly manual hardening checks miss unauthorized file changes and configuration drift between audit cycles.
 
 The firm needs a documented security architecture that applies least privilege, isolates tenant organizations inside VCF Automation, enforces micro-segmentation with NSX, encrypts sensitive data at rest and in transit, and uses continuous compliance enforcement that detects drift and auto-remediates approved baselines without interrupting regulated trading hours.
+:::
 
 ## What you need to know
 
@@ -80,17 +80,20 @@ Approach a VCF security design systematically from governance down to workload e
 
 In the financial services firm's remediation rollout, the architect keeps production payment apps in monitor-only firewall mode for two weeks to catalog batch jobs and monitoring agents. Only after application owners sign off on the flow map does the security team enforce default-deny east-west rules.
 
-## Common pitfalls
+:::predict Auditors find unauthorized file changes two hours after a quarterly scan, while a trading workload has an approved configuration exception until the next maintenance window. What control design detects the change without blindly disrupting the exception?
+Answer: Apply continuous compliance monitoring with an explicitly scoped, owned, expiring exception, and route the finding through the approved remediation workflow. The exception must not suppress unrelated drift or become permanent.
+:::
 
+:::warning Common pitfalls
 - **Granting broad vCenter or NSX access to tenant admins.** Handing infrastructure admin roles to application teams bypasses Organization guardrails and undermines audit separation of duties. Delegate tenant tasks to an Org Admin instead.
 - **Turning on default-deny rules without baselining traffic.** Enforcing strict NSX distributed firewall policies before mapping application dependencies, backups, and monitoring flows causes immediate production outages.
 - **Relying only on annual or quarterly compliance scans.** Static audits miss unauthorized file changes and drift that occur days after an assessment. Continuous monitoring and controlled auto-remediation close that exposure window.
 - **Co-locating key management inside the encrypted cluster.** Placing the sole KMS server on storage that requires that KMS to decrypt creates an unrecoverable startup deadlock after a full power event.
 - **Sharing administrative accounts.** Using a single root or admin login across multiple engineers breaks non-repudiation and complicates forensic investigations after an incident.
 - **Auto-remediating without exception management.** Enforcing global configuration remediation on legacy workloads that require documented deviations can interrupt critical business processes during peak hours.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 For exam `2V0-13.25` objective `vmware-vcf-arch-3.9`, prepare for scenario questions that evaluate architectural security decisions and AMPRS trade-offs:
 
 - Apply **least privilege** and **separation of duties** when designing RBAC across management domains, workload domains, and VCF Automation Organizations.
@@ -101,6 +104,7 @@ For exam `2V0-13.25` objective `vmware-vcf-arch-3.9`, prepare for scenario quest
 - Evaluate trade-offs between security rigor, operational manageability, and performance impact, and document any risk acceptance with compensating controls.
 
 Look for constraints in the exam prompt such as compliance mandates, multi-tenant requirements, or limited security staff. Select the design that reduces attack surface systematically while remaining maintainable.
+:::
 
 ## Summary
 
