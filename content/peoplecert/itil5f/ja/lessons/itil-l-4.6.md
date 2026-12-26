@@ -61,8 +61,8 @@ status: draft
   "id": "itil-l-4-6-ci-model",
   "mode": "flow",
   "platform": "ITIL (Version 5) Continual Improvement Model",
-  "title": "7段階のContinual Improvement loop",
-  "caption": "visionとbaselineから始め、実結果を確認し、改善を日常業務に定着させます。",
+  "title": "7段階の継続的改善のループ",
+  "caption": "ビジョンと基準値から始め、実結果を確認し、改善を日常業務に定着させます。",
   "trademark": "説明用のサービス管理演習。ITILはPeopleCertの登録商標です。OpenCert AcademyはPeopleCertと提携または承認されていません。",
   "nodes": [
     {
@@ -100,12 +100,12 @@ status: draft
     {
       "from": "now",
       "to": "tgt",
-      "label": "baselineとの差"
+      "label": "基準値との差"
     },
     {
       "from": "tgt",
       "to": "plan",
-      "label": "owner付きaction"
+      "label": "責任者付き対応"
     },
     {
       "from": "plan",
@@ -116,45 +116,45 @@ status: draft
   "steps": [
     {
       "label": "戦略意図を明確にする",
-      "note": "改善をvision、mission、goal、stakeholder valueへ結び付けます。",
+      "note": "改善をビジョン、使命、目標、利害関係者 価値へ結び付けます。",
       "badge": "大きな苦情だけを追わない。",
       "activeNodes": [
         "vis"
       ],
       "states": {
-        "vis": "visionを整合"
+        "vis": "ビジョンを整合"
       }
     },
     {
-      "label": "正直なbaselineを測る",
-      "note": "変更前のoutcome、cost、risk、experienceを測定します。",
-      "badge": "baselineなしでは改善を検証できない。",
+      "label": "正直な基準値を測る",
+      "note": "変更前の成果、コスト、リスク、利用体験を測定します。",
+      "badge": "基準値なしでは改善を検証できない。",
       "activeNodes": [
         "vis",
         "now"
       ],
       "activeEdge": "vis->now",
       "states": {
-        "now": "baselineを記録"
+        "now": "基準値を記録"
       }
     },
     {
-      "label": "測定可能なtargetを決める",
+      "label": "測定可能な目標値を決める",
       "note": "CSFとKPI、現実的な期限を定めます。",
-      "badge": "targetは検証する仮説。",
+      "badge": "目標値は検証する仮説。",
       "activeNodes": [
         "now",
         "tgt"
       ],
       "activeEdge": "now->tgt",
       "states": {
-        "tgt": "測定可能なtarget"
+        "tgt": "測定可能な目標値"
       }
     },
     {
-      "label": "計画を立てactionを実行",
-      "note": "ownerとfundingを付け、通常のgovernanceで進めます。",
-      "badge": "launch日だけでは改善を証明しない。",
+      "label": "計画を立て対応を実行",
+      "note": "責任者と予算を付け、通常のガバナンスで進めます。",
+      "badge": "導入した日付だけでは改善を証明できません。",
       "activeNodes": [
         "tgt",
         "plan"
@@ -166,8 +166,8 @@ status: draft
     },
     {
       "label": "結果を検証し勢いを維持",
-      "note": "live metricをbaselineと比較し、成功を手順に定着させます。",
-      "badge": "old failureの再発を防ぎ次cycleへ。",
+      "note": "運用中の実績を基準値と比較し、効果のあった方法を標準手順に組み込みます。",
+      "badge": "同じ失敗を防ぎ、次の改善につなげます。",
       "activeNodes": [
         "plan",
         "chk"
@@ -221,8 +221,8 @@ status: draft
 - **ローンチ時に勝利を宣言すること。** チェック済みの実アウトカムが改善を証明し、提供日が証明するのではありません。
 - **アクションを所有されていないままにすること。** 孤立したアクションは、次の忘れられた取り組みのバーストに加わります。
 
-:::predict teamが2週間節約するためprovisioning errorのbaseline測定を省き、新しいorder画面をdeployしました。checkout職員が見た目を評価しただけで大幅改善と宣言しています。どの2段階に違反していますか？
-第2段階「現在はどこか」でbaselineを測ることと、第6段階「目標に届いたか」でbaselineとtargetに対して変更後の結果を客観確認することです。launch日の印象だけでは定量改善を証明できません。
+:::predict 通信会社のチームは2週間を節約するため、開通処理のエラー率を測定せずに新しい注文画面を導入しました。窓口担当者が見た目を評価しただけで、大幅に改善したと報告しています。どの2段階が抜けていますか？
+第2段階（`Where are we now?`）で現状を測って基準値を定め、第6段階（`Did we get there?`）で変更後の実績を基準値と目標値の両方と比較します。導入初日の印象だけでは、エラー率が下がったかどうかは分かりません。
 :::
 
 :::exam-lens 試験のポイント

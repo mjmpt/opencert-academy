@@ -61,8 +61,8 @@ status: draft
   "id": "itil-l-1-3-interactions",
   "mode": "flow",
   "platform": "ITIL (Version 5) Service Interactions",
-  "title": "職場のservice interactionを追跡する",
-  "caption": "利用者の困りごとから専門team、hardware vendorまで、handoffと責任を示します。",
+  "title": "職場のサービスのやり取りを追跡する",
+  "caption": "利用者の困りごとから専門チーム、機器ベンダーまで、引き継ぎと責任を示します。",
   "trademark": "説明用のサービス管理演習。ITILはPeopleCertの登録商標です。OpenCert AcademyはPeopleCertと提携または承認されていません。",
   "nodes": [
     {
@@ -72,41 +72,41 @@ status: draft
     },
     {
       "id": "desk",
-      "role": "Service Desk",
+      "role": "サービスデスク",
       "label": "利用者経路を担当"
     },
     {
       "id": "idteam",
-      "role": "Identity team",
-      "label": "badgeとSSOを確認"
+      "role": "ID管理チーム",
+      "label": "社員証とSSOを確認"
     },
     {
       "id": "vendor",
-      "role": "vendor",
-      "label": "hardwareを修理"
+      "role": "ベンダー",
+      "label": "機器を修理"
     }
   ],
   "edges": [
     {
       "from": "user",
       "to": "desk",
-      "label": "利用者からService Desk"
+      "label": "利用者からサービスデスク"
     },
     {
       "from": "desk",
       "to": "idteam",
-      "label": "Service DeskからIdentity team"
+      "label": "サービスデスクからID管理チーム"
     },
     {
       "from": "idteam",
       "to": "vendor",
-      "label": "Identity teamからvendor"
+      "label": "ID管理チームからベンダー"
     }
   ],
   "steps": [
     {
       "label": "給与処理の停止を受付",
-      "note": "Service Deskが利用者への連絡と進捗を所有します。",
+      "note": "サービスデスクが利用者への連絡と進捗を所有します。",
       "badge": "利用者への説明責任を引き継がない。",
       "activeNodes": [
         "user",
@@ -119,29 +119,29 @@ status: draft
       }
     },
     {
-      "label": "badgeとSSOを確認",
-      "note": "Identity teamがaccessの原因を特定します。",
-      "badge": "必要な専門teamへ適切にescalate。",
+      "label": "社員証とSSOを確認",
+      "note": "ID管理チームがアクセスの原因を特定します。",
+      "badge": "必要な専門チームへ適切にエスカレーションする。",
       "activeNodes": [
         "desk",
         "idteam"
       ],
       "activeEdge": "desk->idteam",
       "states": {
-        "idteam": "badgeとSSOを確認"
+        "idteam": "社員証とSSOを確認"
       }
     },
     {
-      "label": "hardwareを修理",
-      "note": "vendorが機器を修理し、Service Deskへ結果を返します。",
-      "badge": "外部handoffにもownerを置く。",
+      "label": "機器を修理",
+      "note": "ベンダーが機器を修理し、サービスデスクへ結果を返します。",
+      "badge": "外部引き継ぎにも責任者を置く。",
       "activeNodes": [
         "idteam",
         "vendor"
       ],
       "activeEdge": "idteam->vendor",
       "states": {
-        "vendor": "hardwareを修理"
+        "vendor": "機器を修理"
       }
     }
   ]
@@ -165,7 +165,7 @@ status: draft
 - 目標は、従業員が遅滞なくサインインし、給与関連書類を印刷できること。
 - 認証障害の調査、印刷キューへのアクセス、機器ベンダーへの出動依頼を含む。
 - 自宅の私物プリンターは対象外。
-- Service Desk が解決まで利用者への連絡とエスカレーション期限の管理を担う。
+- サービスデスクが解決まで利用者への連絡とエスカレーション期限の管理を担う。
 ```
 
 この記述は、デバイス修理をより広い職場のアウトカムから分けることで、サプライヤーの紛争を決着させます。引き渡しの所有者は、専門家チームが修理作業を行う場合でも、ユーザーの経路を所有します。試験のシナリオは、その分離を評価します。パートナーがサービスの内部で実際の仕事を行っていることを否定することなく、説明責任がどこにあるかを示すためです。
@@ -176,8 +176,8 @@ status: draft
 | 相互作用の経路 | 価値はどう移動するか | 引き渡しで証拠と時間が失われる |
 | 役割の見方 | ここで誰が提供し、誰が消費するか | 説明責任が建物をたどる |
 
-:::predict printer supplierはhardware修理SLAを4時間で守りましたが、printer ID不足のticketがITとFacilities間を往復し、地域職員は2日待ちました。利用者体験全体を直す責任者は誰ですか？
-社内service providerと指名されたService Ownerです。supplierは契約範囲の修理を果たしましたが、capabilityとhandoffをまとめてconsumer outcomeを実現するのはworkplace service providerの責任です。
+:::predict プリンターの供給業者は機器修理SLAを4時間で守りましたが、プリンターID不足のチケットがITと施設管理部門間を往復し、地域職員は2日待ちました。利用者体験全体を直す責任者は誰ですか？
+社内サービス提供者と指名されたサービス責任者です。供給業者は契約範囲の修理を果たしましたが、能力と引き継ぎをまとめて利用者の成果を実現するのは職場サービス提供者の責任です。
 :::
 
 :::warning よくある落とし穴

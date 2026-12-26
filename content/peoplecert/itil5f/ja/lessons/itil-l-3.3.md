@@ -60,43 +60,43 @@ status: draft
 {
   "id": "itil-l-3-3-acquire-branch",
   "type": "branch",
-  "title": "route planningの調達方式を統制する",
-  "prompt": "lifecycle valueと運用準備を守るAcquire & Build判断を続けて2回行います。",
+  "title": "経路計画システムの調達方式を統制する",
+  "prompt": "ライフサイクル全体の価値と運用準備を守る、調達と構築の判断を続けて2回行います。",
   "trademark": "説明用のサービス管理演習。ITILはPeopleCertの登録商標です。OpenCert AcademyはPeopleCertと提携または承認されていません。",
   "start": "a1",
   "nodes": {
     "a1": {
-      "prompt": "最安のSaaSは初年度licenseが安い一方、depot managerはlegacy sheetの癖に合わせvendor module14個の書き換えを求めています。何を勧めますか？",
+      "prompt": "最安のSaaSは初年度の利用料が安い一方、車庫管理者は旧式の表計算の癖に合わせて供給業者の14個の機能を書き換えるよう求めています。何を勧めますか？",
       "choices": [
         {
-          "label": "TCOを比較し、法令やoutcome上必要な場合だけ標準productをconfigureし、1 depotでpilotする",
-          "outcome": "標準適合とlifecycle valueを守る",
+          "label": "総保有コストを比較し、法令や成果の達成に必要な場合だけ標準製品を設定変更して、1か所の車庫で試験導入する",
+          "outcome": "標準への適合とライフサイクル全体の価値を守る",
           "verdict": "best",
-          "explain": "configurationとpilotでupgrade、support、運用適合を確認できます。",
+          "explain": "設定変更と試験導入で、アップグレード、サポート、運用への適合を確認できます。",
           "next": "a2"
         },
         {
-          "label": "最安のyear 1 licenseを契約し、legacy workflow14件を深くcustomizeする",
-          "outcome": "upgrade経路を壊し費用を隠す",
+          "label": "1年目の最安利用料で契約し、旧式の業務手順14件に合わせて大幅に作り替える",
+          "outcome": "アップグレードの道筋を損ない、費用を見えにくくする",
           "verdict": "avoid",
-          "explain": "深いcustomizationはupgradeを損ね、support費を増やします。"
+          "explain": "大幅な作り替えはアップグレードを妨げ、サポート費用を増やします。"
         }
       ]
     },
     "a2": {
-      "prompt": "機能は2週間早く完成しましたが、monitoring、runbook、rollbackは未構築・未testです。来週月曜にTransitionへ進みますか？",
+      "prompt": "機能は2週間早く完成しましたが、監視、手順書、切り戻しは未構築で、試験も済んでいません。来週月曜に移行しますか？",
       "choices": [
         {
-          "label": "unit testが合格したので直ちにTransitionし、runbookはgo-live後に作る",
-          "outcome": "運用不能なserviceを渡す",
+          "label": "単体試験に合格したので直ちに移行し、手順書は本番稼働後に作る",
+          "outcome": "運用できないサービスを引き渡す",
           "verdict": "avoid",
-          "explain": "monitoringやrollbackなしではlaunchがincidentの原因になります。"
+          "explain": "監視や切り戻しがなければ、立ち上げが障害の原因になります。"
         },
         {
-          "label": "運用artifactとtraining済みdesk handoverを機能と共に検証するまでgateを閉じる",
-          "outcome": "operabilityを組み込む",
+          "label": "運用資料と研修済み窓口への引き継ぎを機能と合わせて検証するまで、ゲートを閉じておく",
+          "outcome": "運用性を組み込む",
           "verdict": "best",
-          "explain": "Acquire & Buildの成果には最初からoperabilityとTransition準備を含めます。"
+          "explain": "調達と構築の成果には、初めから運用性と移行準備を含めます。"
         }
       ]
     }
@@ -116,12 +116,12 @@ status: draft
 6. 移行準備、運用可能性、終了条件が同じレコードに揃った後にのみ署名します。
 
 ```text
-Acquire & Build終了記録 (route-planning platform):
-- sourcing構成: 9 depot向けに標準SaaS coreを設定し、3 depot向けにpartner cold-chain moduleを利用
-- ライフサイクルコスト: 3年間のTCOをモデル化 (license、API統合、training、exit時data export条項)
-- customization: legacy spreadsheetの癖14件中12件を廃止し、法定cold-chainルール2件を設定
-- operability: alert閾値、検証済みrollback (< 15 min)、depot runbookをpilotで確認
-- gateルール: 14日pilotがoperabilityとdispatch SLAを通過した後に限り、複数depotへのTransitionを開始
+調達と構築の完了記録 (経路計画プラットフォーム):
+- 調達構成: 9か所の車庫向けに標準SaaS基盤を設定し、3か所では提携先の低温物流機能を利用
+- ライフサイクルコスト: 3年間の総保有コストを算出 (利用料、API連携、研修、終了時のデータ書き出し条項)
+- 個別改修: 旧式の表計算に関する癖14件のうち12件を廃止し、法定の低温物流規則2件を設定
+- 運用性: アラートのしきい値、検証済みの切り戻し (< 15 min)、車庫の手順書を試験導入で確認
+- ゲート規則: 14日間の試験導入で運用性と配車SLAを満たした後に限り、複数の車庫への移行を開始
 ```
 
 このレコードは、価格物色をライフサイクル判断に置き換えます。最も安いライセンスも、統合と終了コストが入ると負けることがあります。パートナー選択肢は、適応の深さとサポート条件が明示的であるため、公正な検討を得ます。運用は、ベンダーのデモンストレーションよりもパイロットの証拠を信頼します。
@@ -140,8 +140,8 @@ Acquire & Build終了記録 (route-planning platform):
 - **パイロットを省くこと。** 拠点の現実は、営業資料が隠す適合問題を露呈させます。
 - **終了コストを無視すること。** ロックイン条件は、その後のすべての交渉と置き換えを形作ります。
 
-:::predict 標準configurationと小さなprocess変更で同じoutcomeを達成できるのに、取得したoff-the-shelf productを大幅customizeすべきでないのはなぜですか？
-大幅customizationは標準upgrade経路を壊し、vendor patchごとのregression test費を増やし、vendor標準supportを弱めます。結果として、安価な購入が恒常的な保守負債に変わります。
+:::predict 標準設定と小規模な業務手順の変更で同じ成果を達成できるのに、取得した既製品を大幅に作り替えるべきでないのはなぜですか？
+大幅な作り替えは標準アップグレードの道筋を損ない、供給業者の修正プログラムごとに回帰試験の費用を増やし、供給業者の標準サポートを弱めます。その結果、安価な購入が恒常的な保守負担に変わります。
 :::
 
 :::exam-lens 試験のポイント

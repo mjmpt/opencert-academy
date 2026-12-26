@@ -66,11 +66,11 @@ DevOpsスタイルの所有は、プロダクトチームが、監視、ラン�
 6. 構築、運用、サプライヤーの各部分全体にわたってアウトカムについて説明責任を担う、指名されたサービスオーナーを保ちます。
 
 ```text
-連動するDevOps + ITIL release契約:
-- service目標: Service Ownerが定めたcheckout SLO 99.9%と月次error budget
-- pipeline証拠: 自動test、security scan、peer review、rollback確認
-- change rule: pipeline合格かつerror budget > 20%ならstandard tierを自動承認
-- feedback loop: P1/P2 incidentとProblem recordを次sprint backlogへ自動link
+DevOpsとITILを連携させたリリース契約:
+- サービス目標: Service Ownerが定めた会計SLO 99.9%と月次エラー予算
+- パイプラインの証拠: 自動テスト、セキュリティ検査、相互レビュー、切り戻し確認
+- 変更規則: パイプライン合格かつエラー予算 > 20%なら標準区分を自動承認
+- フィードバックの仕組み: P1/P2インシデントとProblem recordを次のスプリントの作業一覧へ自動で関連付け
 ```
 
 パターンを再読みします。DevOpsはライフサイクル内部で速く、証拠に基づくフィードバックを供給します。ITILは、そのフィードバックを信頼できるサービスアウトカムに変える目標、ガバナンス、プラクティスを供給します。シナリオは噛み合い地点を評価します。変更への証拠、バックログへの失敗、テストへの目標です。シナリオは引き渡しの壁とプロセスのライバル意識を罰します。どちらも学習を遅らせ、その間に消費者は遅延を感じるためです。
@@ -81,8 +81,8 @@ DevOpsスタイルの所有は、プロダクトチームが、監視、ラン�
 | 信頼性 | 可観測性と速いロールバック | サービス目標とエラーバジェット |
 | 学習ループ | 責任なきレビューと迅速フィードバック | 問題マネジメントと継続的改善 |
 
-:::predict continuous deploymentで週20回releaseするteamでcheckout failureが2倍になりました。reliability error budgetを無視しmonitoring dashboardも省略していました。DevOps + ITILのどちらが欠けていますか？
-ITIL service governanceとreliability objective (SLO、error budget、operability基準、Problem Management feedback) です。automationはbuild/deployを反復可能にし、ITIL governanceはrelease前にpipelineが証明すべきoutcome thresholdとrisk controlを定義します。
+:::predict 継続的デプロイで週20回リリースするチームで、会計障害が2倍になりました。信頼性のエラー予算を無視し、監視画面も省いていました。DevOpsとITILのどちらが欠けていますか？
+ITILのサービスガバナンスと信頼性目標 (SLO、エラー予算、運用可能性の基準、Problem Managementからのフィードバック) です。自動化は構築とデプロイを再現可能にし、ITILガバナンスはリリース前にパイプラインが証明すべき成果のしきい値とリスク管理を定めます。
 :::
 
 :::warning よくある落とし穴

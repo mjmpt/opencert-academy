@@ -61,34 +61,34 @@ status: draft
   "id": "itil-l-5-2-vsm-flow",
   "mode": "flow",
   "platform": "ITIL (Version 5) Value Stream Mapping & Management",
-  "title": "病院退院value streamで待ちと手戻りを可視化",
-  "caption": "作業時間、queue待ち、戻りを分け、退院の真の制約を特定します。",
+  "title": "退院までの流れから待ち時間と手戻りを見つける",
+  "caption": "作業時間、待ち時間、差し戻しを分けて、退院を遅らせる工程を特定します。",
   "trademark": "説明用のサービス管理演習。ITILはPeopleCertの登録商標です。OpenCert AcademyはPeopleCertと提携または承認されていません。",
   "nodes": [
     {
       "id": "trig",
-      "role": "trigger",
+      "role": "きっかけ",
       "label": "医師の退院決定"
     },
     {
       "id": "ward",
-      "role": "第1段階 (ward)",
+      "role": "第1段階 (病棟)",
       "label": "退院要約"
     },
     {
       "id": "pharm",
-      "role": "第2段階 (pharmacy)",
+      "role": "第2段階 (薬剤部)",
       "label": "薬剤準備"
     },
     {
       "id": "trans",
-      "role": "第3段階 (supplier)",
-      "label": "患者transport"
+      "role": "第3段階 (供給業者)",
+      "label": "患者搬送"
     },
     {
       "id": "bed",
-      "role": "outcome",
-      "label": "bed解放"
+      "role": "成果",
+      "label": "病床解放"
     }
   ],
   "edges": [
@@ -115,9 +115,9 @@ status: draft
   ],
   "steps": [
     {
-      "label": "triggerと現状を測定",
-      "note": "直近20件の退院をtimestampで追い、work分とwait分を分けます。",
-      "badge": "測定のないmapは意見にすぎない。",
+      "label": "きっかけと現状を測定",
+      "note": "直近20件の退院記録から各工程の時刻を追い、作業時間と待ち時間を分けて集計します。",
+      "badge": "測定のない図は意見にすぎない。",
       "activeNodes": [
         "trig",
         "ward"
@@ -130,41 +130,41 @@ status: draft
     },
     {
       "label": "制約と手戻りを可視化",
-      "note": "ward要約の38%がsignature不足でpharmacyから戻り、95分超の遅延を生みます。",
-      "badge": "入力の完全性を直すとqueueが減る。",
+      "note": "病棟要約の38%が署名不足で薬剤部から戻り、95分超の遅延を生みます。",
+      "badge": "入力の完全性を直すと待ち行列が減る。",
       "activeNodes": [
         "ward",
         "pharm"
       ],
       "activeEdge": "ward->pharm",
       "states": {
-        "pharm": "手戻りloopを確認"
+        "pharm": "繰り返し発生する手戻りを調べる"
       }
     },
     {
-      "label": "supplier handoffも含める",
-      "note": "患者transportのownerとwait timeもmapに含めます。",
-      "badge": "supplierを除くと実際の待ちが隠れる。",
+      "label": "供給業者への引き継ぎも含める",
+      "note": "患者搬送の責任者と待ち時間も図に含めます。",
+      "badge": "供給業者を除くと実際の待ち時間が隠れます。",
       "activeNodes": [
         "pharm",
         "trans"
       ],
       "activeEdge": "pharm->trans",
       "states": {
-        "trans": "supplier SLAを追跡"
+        "trans": "供給業者のSLAを追跡"
       }
     },
     {
-      "label": "future stateを毎週管理",
-      "note": "Stream Ownerがflow time、差し戻し率、bed解放をレビューします。",
-      "badge": "制約の移動に合わせmapを更新。",
+      "label": "将来の状態を毎週管理",
+      "note": "Stream Ownerが処理時間、差し戻し率、病床の解放を見直します。",
+      "badge": "制約の移動に合わせて図を更新。",
       "activeNodes": [
         "trans",
         "bed"
       ],
       "activeEdge": "trans->bed",
       "states": {
-        "bed": "毎週VSMをreview"
+        "bed": "毎週VSMを見直す"
       }
     }
   ]
@@ -183,11 +183,11 @@ status: draft
 6. 各変更の後にマップを更新し、次の制約決定が新鮮な指標を使うようにします。
 
 ```text
-病院退院VSMの週次scorecard:
-- flow time: 医師の退院指示 -> bed解放 (baseline 265m -> 現在175m)
-- 手戻り (%C&A): ward -> pharmacyの初回通過率 (baseline 62% -> 現在91%)
-- 移動する待ち: pharmacy -> transportの待ち (16:00の交代時に95mへ増加)
-- safety guardrail: 7日以内の予定外再入院率を安定維持 (早すぎる退院なし)
+病院退院VSMの週次評価表:
+- 処理時間: 医師の退院指示 -> 病床解放 (基準値 265m -> 現在175m)
+- 手戻り (%C&A): 病棟 -> 薬局の初回通過率 (基準値 62% -> 現在91%)
+- 移動する待ち: 薬局 -> 搬送の待ち (16:00の交代時に95mへ増加)
+- 安全上の下限: 7日以内の予定外再入院率を安定維持 (早すぎる退院なし)
 ```
 
 要素がどのようにポスターを道具に変えるかを見ます。所有者はステップを行動可能にし、待ち指標は実際の制約を露呈させ、週次マネジメントリズムは制約が移動してもマップを正直に保ちます。その関係が試験にとって重要です。マッピングは診断し、マネジメントは維持します。1回限りのマッピング演習を賞賛しながら、流れを決してレビューしないシナリオは、不完全な価値ストリームマネジメントを表しています。
@@ -207,8 +207,8 @@ status: draft
 - **すべてを一度に再設計すること。** 測定された制約で変更をテストし、学び、次に広げます。
 - **サプライヤーをマップから外すこと。** 外部引き渡しが実際の待ちと跳ね返り率を設定します。
 
-:::predict Value Stream Mappingで各段階のactive work timeとqueue wait timeを分けるのはなぜですか？
-ITとservice workflowでは、handoff queueでの待ちが総経過flow timeの大半を占める場合が多いためです。workとwaitを混ぜるとidle queueが隠れ、managerはhandoff待ちや再作業ではなく入力作業だけを速めてしまいます。
+:::predict Value Stream Mappingで各段階の実作業時間と待ち行列の待機時間を分けるのはなぜですか？
+ITとサービスの作業の流れでは、引き継ぎ待ちが総処理時間の大半を占める場合が多いためです。作業と待ちを一緒にすると、何も進まない待ち行列が隠れ、管理者は引き継ぎ待ちややり直しでなく入力作業だけを速めてしまいます。
 :::
 
 :::exam-lens 試験のポイント

@@ -61,8 +61,8 @@ status: draft
   "id": "itil-l-3-1-lifecycle-flow",
   "mode": "flow",
   "platform": "ITIL (Version 5) Product and Service Lifecycle",
-  "title": "productとserviceのlifecycleを反復的に進める",
-  "caption": "feedbackとriskに合わせてstageを反復し、責任をproject終了後も維持します。",
+  "title": "製品とサービスのライフサイクルを反復して進める",
+  "caption": "フィードバックとリスクに応じて段階を繰り返し、プロジェクト終了後も責任を保ちます。",
   "trademark": "説明用のサービス管理演習。ITILはPeopleCertの登録商標です。OpenCert AcademyはPeopleCertと提携または承認されていません。",
   "nodes": [
     {
@@ -73,22 +73,22 @@ status: draft
     {
       "id": "build",
       "role": "取得と構築",
-      "label": "運用可能なincrement"
+      "label": "運用可能な増分"
     },
     {
       "id": "trans",
-      "role": "Transition",
-      "label": "readinessを確認"
+      "role": "移行",
+      "label": "準備状況を確認"
     },
     {
       "id": "ops",
-      "role": "運用、提供、support",
-      "label": "serviceをliveで提供"
+      "role": "運用、提供、サポート",
+      "label": "サービスを本番環境で提供"
     },
     {
       "id": "ret",
       "role": "改善または廃止",
-      "label": "反復かretireを判断"
+      "label": "繰り返すか終了するかを判断"
     }
   ],
   "edges": [
@@ -100,24 +100,24 @@ status: draft
     {
       "from": "build",
       "to": "trans",
-      "label": "運用可能なrelease"
+      "label": "運用可能なリリース"
     },
     {
       "from": "trans",
       "to": "ops",
-      "label": "readiness gate"
+      "label": "準備判定ゲート"
     },
     {
       "from": "ops",
       "to": "ret",
-      "label": "live evidence"
+      "label": "稼働中の証拠"
     }
   ],
   "steps": [
     {
       "label": "需要と制約を確認",
-      "note": "利用者需要、accessibility、予算を確認します。",
-      "badge": "stageに合うevidenceを使う。",
+      "note": "利用者のニーズ、利用しやすさ、予算を確認します。",
+      "badge": "段階に合った証拠を使う。",
       "activeNodes": [
         "disc"
       ],
@@ -126,22 +126,22 @@ status: draft
       }
     },
     {
-      "label": "運用可能なincrementを作る",
-      "note": "監視、runbook、rollbackを最初から含めます。",
-      "badge": "project終了後もlifecycle責任は続く。",
+      "label": "運用できる単位を作る",
+      "note": "監視、手順書、切り戻しを最初から含めます。",
+      "badge": "プロジェクト終了後もライフサイクルの責任は続く。",
       "activeNodes": [
         "disc",
         "build"
       ],
       "activeEdge": "disc->build",
       "states": {
-        "build": "運用可能なincrement"
+        "build": "運用できる単位"
       }
     },
     {
-      "label": "安全にTransitionする",
-      "note": "riskとrollback可能性に応じてgateを調整します。",
-      "badge": "変更速度をriskに合わせる。",
+      "label": "安全に移行する",
+      "note": "リスクと切り戻しのしやすさに応じてゲートを調整します。",
+      "badge": "変更の速さをリスクに合わせる。",
       "activeNodes": [
         "build",
         "trans",
@@ -149,21 +149,21 @@ status: draft
       ],
       "activeEdge": "trans->ops",
       "states": {
-        "trans": "readinessを確認",
-        "ops": "serviceをliveで提供"
+        "trans": "準備状況を確認",
+        "ops": "サービスを稼働環境で提供"
       }
     },
     {
-      "label": "live feedbackで改善またはretire",
-      "note": "運用evidenceを次の改善へ戻します。",
-      "badge": "重複channelの廃止も計画する。",
+      "label": "稼働中のフィードバックを基に改善または廃止",
+      "note": "運用の証拠を次の改善に反映します。",
+      "badge": "重複する経路の廃止も計画する。",
       "activeNodes": [
         "ops",
         "ret"
       ],
       "activeEdge": "ops->ret",
       "states": {
-        "ret": "反復かretireを判断"
+        "ret": "継続か廃止かを判断"
       }
     }
   ]
@@ -183,11 +183,11 @@ status: draft
 
 ```text
 交通プラットフォームのライフサイクルガバナンス記録:
-- Service Owner: Passenger Information Service Owner (supplier横断の責任)
-- 迅速なループ (毎週): 時刻表feed -> schema/rollback自動確認 -> Transition -> 稼働
-- gate付きループ (大規模変更): accessibility/supplier契約変更 -> Discover/Design -> 完全な準備gate
-- feedbackループ: supportの傾向とalert見落としログを隔週で確認し、Design backlogへ反映
-- 廃止対応: 重複するlegacy SMS alert feedをQ3に、利用者通知後に廃止予定
+- サービス責任者: Passenger Information Service Owner (複数の供給業者を横断する責任)
+- 迅速な反復 (毎週): 時刻表データ -> スキーマと切り戻しを自動確認 -> 移行 -> 稼働
+- ゲート付きの反復 (大規模変更): 利用しやすさや供給業者との契約変更 -> 探索と設計 -> 完全な準備ゲート
+- フィードバックの反映: サポートの傾向とアラート見落としの記録を隔週で確認し、設計の未対応項目に反映
+- 廃止対応: 重複する旧式のSMS通知データ連携をQ3に、利用者への通知後に廃止予定
 ```
 
 このマップは、再起動の習慣を終わらせます。週次変更は、四半期の危機ではなく、運用内部の計画された反復となります。遅い決定は保証経路を保持します。レコードが、個人的な記憶ではなく提供物の履歴を担うため、段階所有権はサプライヤー変更後も存続します。
@@ -199,8 +199,8 @@ status: draft
 | 移行 | 実利用へのリリース | 準備状況とロールバック計画 |
 | 運用とサポート | 運用と改善 | アウトカムとエクスペリエンス指標 |
 
-:::predict transport managerが毎週のbus時刻表更新にも、数百万ドルのticketing supplier交換と同じ8週間のgovernance boardを求めました。どのlifecycle原則に反しますか？
-iteration速度をriskとreversibilityに合わせる原則です。週次の時刻表更新は頻繁で低risk、容易に戻せるため、標準化された迅速loopが適切です。重いassuranceはaccessibility変更やsupplier契約など高riskで戻しにくい変更に使います。
+:::predict 交通管理者は、毎週のバス時刻表更新にも、数百万ドル規模の発券供給業者の切り替えと同じ8週間の統治委員会審査を求めました。どのライフサイクル原則に反しますか？
+反復の速さをリスクと元に戻しやすさに合わせる原則です。週次の時刻表更新は頻度が高く、リスクが低く、容易に元に戻せるため、標準化された迅速な反復が適切です。厳格な保証手続きは、利用しやすさの変更や供給業者との契約など、リスクが高く元に戻しにくい変更に適用します。
 :::
 
 :::warning よくある落とし穴

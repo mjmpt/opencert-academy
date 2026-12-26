@@ -66,11 +66,11 @@ status: draft
 6. シンプルで実践的に保ち、次に、証明された安定したステップだけを最適化し、自動化します。
 
 ```text
-請求書照合pilot記録 (7原則を適用):
-- Focus on value: supplier支払サイクル短縮とaudit例外ゼロを目標にする
-- Start where you are: 19手順を観察し、法定check 6件を維持、冗長なsign-off 7件を削減
-- Iterate + Visibility: supplier区分1つで14日pilotを行い、例外logを毎日auditに公開
-- Holistic + Optimize: RPA照合ruleを設定する前に、supplier PDF受付を標準化
+請求書照合の試行記録（7つの原則を適用）:
+- Focus on value: 仕入先への支払い期間の短縮と監査上の例外ゼロを目標にする
+- Start where you are: 19の手順を観察し、法定確認6件を維持して、冗長な承認7件を削減する
+- Iterate + Visibility: 仕入先区分を1つ選んで14日間試行し、例外記録を毎日監査担当者に公開する
+- Holistic + Optimize: RPAの照合ルールを設定する前に、仕入先からのPDF受付を標準化する
 ```
 
 この根拠は、スローガンの取引ではなく順序付けを示します。価値への焦点は制御ニーズを消せないため、パイロットは監査可視性の中で実施されます。自動化は、簡素化されたプロセスが安定していることが証明されるまで待ちます。その順序は、展開の不確実性の間に反復に主導役割を与えながら、すべてのプリンシプルを尊重します。
@@ -85,8 +85,8 @@ status: draft
 | シンプルで実践的に保つ | 不要なステップを取り除く | 安定した作業を自動化する |
 | 最適化し自動化する | 証明されたステップを自動化する | 変更後のフィードバック |
 
-:::predict 再作業率35%でmanager署名が3回ある19段階の請求承認へ、直ちにRPAを導入する案です。順序が誤りと示すGuiding Principlesはどれですか？
-Keep it simple and practical と Optimize and automate です。自動化前にworkflowを最適化・簡素化し、冗長承認と再作業原因を除きます。壊れたprocessの自動化はerrorを速く増やします。
+:::predict 手戻り率が35%で、管理者の署名が3回必要な19段階の請求承認に、ただちにRPAを導入する案です。この順序が誤りだと示す指針となる原則はどれですか？
+Keep it simple and practical と Optimize and automate です。自動化の前に作業手順を最適化して簡素化し、冗長な承認と手戻りの原因を取り除きます。問題のあるプロセスを自動化すると、誤りが速く増えます。
 :::
 
 :::warning よくある落とし穴
