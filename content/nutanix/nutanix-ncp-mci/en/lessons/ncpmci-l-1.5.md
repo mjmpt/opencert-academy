@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Following an internal compliance audit, your team receives four remediation items for a production Nutanix cluster: replace default self-signed SSL certificates on Prism, enforce centralized authentication with Role-Based Access Control (RBAC), enable cluster lockdown with SSH key authentication, and prepare data-at-rest encryption for regulated customer records. Because production VMs run around the clock, each security hardening step must be tested and sequenced carefully to avoid locking out operators or breaking cluster services.
+:::
 
 ## What you need to know
 
@@ -80,20 +80,80 @@ Sequence cluster security hardening carefully during a planned maintenance windo
 
 After completing all steps, verify Prism Central registration, backup schedules, and alert delivery remain healthy before closing the change record.
 
-## Common pitfalls
+### Resolve the audit findings by dependency, not by appearance
 
+The audit lists four visible problems, but they do not have equal dependencies. A browser warning is easy to reproduce, so it may attract attention first. The more serious operational risk is enabling encryption or lockdown before confirming recovery and administrator access. Treat the findings as separate control objectives and establish a baseline for each: who can authenticate, which role is granted, whether the certificate name matches the address operators use, how host access is constrained, and how encryption keys remain available.
+
+Suppose the ticket records three named engineers using one local administrator account, a certificate warning at the Prism Central virtual address, and password SSH from a management subnet. A reviewer might initially blame the warning on an expired certificate. Check the certificate dates and subject alternative names before concluding that. If it is valid but names only a node address, the mismatch with the virtual address explains the browser result. Renewing a valid certificate without correcting names would not resolve it. Likewise, a successful directory login does not prove least privilege. Test with a mapped non-admin group and inspect which administrative pages and actions it can reach.
+
+Use staged evidence. Record current cluster health, identity-provider reachability, certificate details, SSH access path, key ownership, and encryption state. Then change one control family at a time and repeat the same checks. If a directory outage occurs during the change, the vaulted break-glass account should provide controlled recovery. If a certificate replacement disrupts an API client, the recorded endpoint and trust chain help identify whether the issue is hostname validation or missing CA trust. If SSH key login fails, do not enable lockdown; correct key placement and permissions first.
+
+A compliant result is not simply four green settings. It is an operating state where approved staff can perform assigned tasks, emergency access is documented, management traffic is trusted, shell access is restricted, and encryption key recovery has been rehearsed. Record exceptions with an owner and review date. This evidence lets the next shift distinguish an intentional compatibility exception from unnoticed drift, while minimizing changes to running workloads.
+
+:::predict The Prism Central certificate is within its validity dates, but users connecting to the cluster virtual address receive a name mismatch. The certificate lists only a node FQDN. What should the administrator verify and correct?
+Check that the certificate subject alternative names include the exact virtual address operators use, then issue and install a CA-signed certificate with that name and a trusted chain. The valid dates rule out expiry, while the node-only name explains hostname validation failure. Recheck browser and API trust after installation.
+:::
+
+```oca-lab
+{
+  "id": "nutanix-ncpmci-15-audit-triage",
+  "title": "Sequence cluster security remediation",
+  "type": "branch",
+  "start": "identity",
+  "nodes": {
+    "identity": {
+      "prompt": "The audit ticket names three engineers sharing a local admin account. Directory login works for a test user, but that user has not been assigned a role. What is the next review action?",
+      "choices": [
+        {
+          "label": "Give the test user cluster administrator rights and remove every local account immediately.",
+          "verdict": "avoid",
+          "outcome": "Privilege expands without a recovery check.",
+          "explain": "This grants more access than the ticket requires and removes the documented fallback before directory role behavior has been validated."
+        },
+        {
+          "label": "Map a least-privilege group, test permitted tasks, and retain a vaulted break-glass account.",
+          "verdict": "best",
+          "outcome": "Identity and recovery are both testable.",
+          "explain": "A successful login proves authentication only. Group mapping and task checks establish authorization, while the break-glass credential covers an identity-provider outage.",
+          "next": "lockdown"
+        }
+      ]
+    },
+    "lockdown": {
+      "prompt": "Approved SSH keys have been uploaded, but the change record contains no successful bastion login test. What should happen before lockdown is enabled?",
+      "choices": [
+        {
+          "label": "Test key-based access from the approved bastion, record the result, then enable lockdown.",
+          "verdict": "best",
+          "outcome": "The access change has a verified recovery path.",
+          "explain": "A successful test validates the actual route and credentials before password access is disabled. The evidence supports a controlled change."
+        },
+        {
+          "label": "Enable lockdown now because key upload confirms the host can use the key.",
+          "verdict": "avoid",
+          "outcome": "Operator access remains unproven.",
+          "explain": "Key presence does not prove the intended operator, path, and key combination works. Enabling lockdown now could block the maintenance team."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Enabling cluster lockdown before testing SSH keys.** Disabling password login without a working key locks operators out of host and CVM shells during emergencies.
 - **Forgetting to back up encryption keys.** Losing access to KMS or LKM keys can make encrypted cluster data unrecoverable after hardware maintenance or power loss.
 - **Using a single certificate without the cluster VIP SAN.** Certificate hostname mismatches break automated scripts and trigger persistent browser warnings.
 - **Granting cluster admin rights to every operator.** Over-privileged accounts increase both insider risk and accidental destructive changes.
 - **Keeping audit logs only on the cluster.** If a cluster is compromised or offline, local logs may be lost; forward events to an external SIEM.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know how RBAC, LDAPS/SAML, and break-glass accounts work together to secure Prism access.
 - Understand what cluster lockdown mode does and why SSH public keys must be verified first.
 - Distinguish between self-encrypting drives (SEDs) and software-based data-at-rest encryption, and explain the role of KMS and LKM.
 - Recognize the purpose of CA-signed TLS certificates, remote syslog forwarding, and SCMA baseline enforcement.
+:::
 
 ## Summary
 

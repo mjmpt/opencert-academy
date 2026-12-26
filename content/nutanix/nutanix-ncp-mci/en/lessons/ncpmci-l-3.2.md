@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A financial services firm operates two datacenters connected by a high-speed WAN link. An audit mandates 15-minute or better RPO for its core payment application and 1-hour RPO for its internal reporting suite, plus automated boot ordering so database servers start before web servers during a failover. Managing individual VM lists manually caused drift whenever new servers launched. You will build Prism Central-based Disaster Recovery using Availability Zones, category-driven Protection Policies, and orchestrated Recovery Plans.
+:::
 
 ## What you need to know
 
@@ -85,20 +85,36 @@ Build and validate Prism Central-based DR for the payment application:
 6. Create a Recovery Plan referencing the protected category. Place databases in Stage 1, middleware in Stage 2, and web servers in Stage 3 with appropriate interstage delays. Map both Production and isolated Test networks.
 7. Run a **Test Failover** into the isolated test network during business hours, verify application boot order and database connectivity, record observed RTO, and clean up the test VMs afterward.
 
-## Common pitfalls
+### Match policy behavior to the recovery objective
 
+RPO and RTO describe different business outcomes. A replication policy can meet its recovery point schedule while a recovery plan still takes too long to start dependencies in the right order. Conversely, an efficient boot sequence cannot recover data that was never replicated or that is older than the approved tolerance. Review both measurements with the application owner. Record the observed age of the latest recovery point and the elapsed time until the service passed its agreed validation checks.
+
+Use the payment and reporting workloads as separate planning cases. The payment service has a tighter recovery point requirement, so its selected replication mode must be supported by measured site latency and sufficient WAN capacity. The reporting suite can tolerate an hourly point, which may permit a different schedule. It is not safe to select synchronous replication merely because it sounds strongest: if latency is unsuitable, writes can be delayed or the configuration may not be viable. Compare actual round-trip measurements and the documented requirements before selecting a mode. Confirm that the replication health view shows current points at the recovery site after initial seeding.
+
+Category-driven selection reduces manual list drift only when category ownership is reliable. Review membership against the current application inventory, including recently added VMs and attached Volume Groups. If the policy selects a payment category but one database VM lacks it, a healthy policy status will not protect that missing member. If an unrelated workload receives the category, it may consume capacity or enter an inappropriate recovery sequence. Assign an owner to category changes and reconcile membership before each planned exercise.
+
+Recovery plan order should reflect actual dependency evidence. Starting a database before a web tier is often sensible, but a database may depend on name resolution, directory services, or a storage attachment that must be available first. Confirm the application’s startup requirements with service owners and test the planned stages on an isolated network. Measure when the service becomes usable, not only when the VM reports powered on. A VM can be running while its database is still recovering or while its application endpoint is unreachable.
+
+Test failover is a controlled validation activity. Check that the selected test mapping is isolated from production, that cloned systems cannot send production writes, and that cleanup removes temporary test instances after results are captured. If a test cannot reach a dependency, identify whether the issue is the plan’s network mapping, an intentionally unavailable production-only service, or a missing replicated resource. Document which condition applies and repeat the test when a change is made. Do not silently relax isolation to make the test pass.
+
+:::predict A recovery plan starts every VM in its configured stage order, but the application validation fails because the database Volume Group is absent from the recovery set. Does adding a longer delay between stages fix the evidence-backed problem?
+No. The evidence identifies a missing protected resource, not a timing issue. Confirm that the Volume Group is included in the applicable Protection Policy and consistency group, wait for a current recovery point, then repeat the isolated test before changing stage delays.
+:::
+
+:::warning Common pitfalls
 - **Selecting Synchronous Replication over a high-latency WAN link.** Sync replication requires very low RTT; excess latency degrades primary write performance or blocks policy creation.
 - **Mapping Test Failover onto the live production VLAN.** Booting cloned test VMs on the production subnet creates immediate IP conflicts and outages.
 - **Forgetting Volume Groups in multi-tier Protection Policies.** Recovering database VMs without their replicated Volume Groups leaves applications missing data at startup.
 - **Skipping NGT on VMs requiring automated IP reassignment.** Without NGT, failover VMs may keep unreachable source-site IP addresses.
 - **Never running a Test Failover.** Untested Recovery Plans frequently hide DNS, startup-order, or firewall gaps until a real emergency occurs.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish Protection Policies (RPO, replication, retention) from Recovery Plans (RTO, staging, network mapping, scripting).
 - Compare Synchronous (0s), NearSync (1-15 min), and Asynchronous (1h+) replication requirements.
 - Explain how Availability Zones, categories, and consistency groups simplify scalable DR for VMs and Volume Groups.
 - Know the difference between Test Failover, Planned Failover, and Unplanned Failover.
+:::
 
 ## Summary
 

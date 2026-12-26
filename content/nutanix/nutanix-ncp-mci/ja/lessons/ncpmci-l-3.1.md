@@ -1,14 +1,42 @@
 ---
 id: ncpmci-l-3.1
 exam: nutanix-ncp-mci
+exam_version: NCP-MCI 7.5
+objective_ids:
+- ncpmci-3.1
 lang: ja
-title: "Prism Central を保護して復旧する"
-summary: "クラスターやサイト障害から管理プレーンのメタデータ、Categories、ポリシー、Recovery Plans を守るため、Prism Central のバックアップと災害復旧を構成します。"
+title: Prism Central を保護して復旧する
+summary: クラスターやサイト障害から管理プレーンのメタデータ、Categories、ポリシー、Recovery Plans を守るため、Prism Central のバックアップと災害復旧を構成します。
+scenario: A DR readiness audit discovers that while all application VMs replicate across datacenters, Prism Central itself has no backup target
+  configured. You must enable Prism Central protection and document a tested recovery procedure.
+origin: ai-draft
+sources:
+- url: https://www.nutanix.com/products/prism
+  title: Nutanix Prism
+  checked: 2026-12-18
+  expect:
+  - native encryption
+  - multi-cluster management
+  - single console
+- url: https://www.nutanix.com/library/datasheets/nutanix-prism
+  title: Nutanix Prism Datasheet
+  checked: 2026-12-18
+  expect:
+  - prism central management plane
+  - prism element is for single cluster operations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 災害復旧の机上演習で、すべてのアプリ VM はデータセンター間でレプリケーションされているものの、Prism Central 自体にバックアップ先が設定されていないことが判明しました。Prism Central は全本番クラスターを管理する Categories、Flow セキュリティポリシー、RBAC 割り当て、Protection Policies、Recovery Plans を保持しています。プライマリクラスターが停止した際に別環境で確実に復元できるよう、ネイティブ Prism Central バックアップを有効化し、手順を文書化します。
+:::
 
 ## 知っておくべきこと
 
@@ -63,20 +91,86 @@ Prism Central バックアップ状態のアラートを定期確認します。
 6. DR 手順書にターゲット位置、必要 IP/VIP、DNS 切替手順、ボルト保管した認証情報の参照 ID、復元後検証項目を記載します。
 7. 復旧時はターゲットクラスターで Prism Central 復元ワークフローを起動し、バックアップ先を指定してサービス起動を待ち、登録クラスター、Categories、Flow ポリシー、Recovery Plans が戻ったことを確認します。
 
-## よくある誤り
+### 復元証拠から復旧準備を確認する
 
+ネイティブバックアップの状態、ターゲット、復元結果を一組の証拠として扱います。ジョブ成功はコピー完了を示しますが、想定する障害領域を生き残ることや、必要な管理状態を復元できることまでは証明しません。復旧シナリオに合わせて別の障害領域を選び、復元演習で登録クラスター、Category、ポリシー、権限、DR 計画を確認します。
+
+Prism Central の最新バックアップが正常終了していても、唯一の保存先が同じデータセンター内のクラスターなら、データセンター喪失を想定する監査要件は満たしません。承認済みの別障害領域を保存先に設定し、そこに最新の復旧点が存在することを確認してから指摘を閉じます。
+
+復旧先の空き容量、バックアップ保存先への接続、復元に必要なアドレスとアクセス権を事前に確認します。直近の復旧点の時刻と保存先を記録し、事業継続計画の目標と比較します。管理 VM が現在正常でも、同じサイトの障害に耐えられるとは限りません。
+
+Prism Central が停止してもゲスト VM は稼働を続ける場合があります。一方、カテゴリ、ポリシー、オーケストレーションの集中管理に支障が出る可能性があります。緊急時に Prism Element からローカル操作を行う手順と、Prism Central 自体を復元する手順を分けます。実際の担当者と一緒に順序を検証します。
+
+バックアップ失敗時はスケジュールを変更する前に、失敗時刻を認証情報の更新、オブジェクトストアの空き容量、クラスターの状態、ネットワークの到達性、設定変更と突き合わせます。保存先に到達できても認証情報の期限切れで拒否されることがあります。認証に成功しても容量不足で書き込めない場合があります。イベントと変更履歴から原因を絞り、承認された手順で修正して新しい復旧点を確認します。予定した保護に空白があれば、以前の成功記録を最新の証拠として扱えません。
+
+復元後はログイン画面だけで判断しません。想定したクラスターが登録され、代表的な Category とポリシーが存在し、必要な管理作業を行えるユーザーロールがあり、Recovery Plan が意図した対象を参照していることを確認します。サービス状態と関連アラートも確認します。演習中に判明した機能固有の制約を記録し、推測ではなく実測結果に基づいて次回の手順書を更新します。
+
+:::predict 最新の Prism Central バックアップは正常終了しましたが、保存先は Prism Central と同じデータセンター内のクラスターだけです。監査シナリオはそのデータセンターの喪失です。このバックアップ証拠で指摘を解消できますか？
+いいえ。正常状態はコピー完了を示しますが、想定されたサイト障害から保護されることは示しません。承認済みの別障害領域に保存先を構成し、指摘を閉じる前にそこに最新復旧点があることを確認します。
+:::
+
+```oca-lab
+{
+  "id": "ncpmci-31-prism-central-recovery-branch",
+  "type": "branch",
+  "title": "Prism Central の復旧範囲を検証する",
+  "prompt": "監査対象の保存先と復元時の観測結果から、安全な是正策を選びます。",
+  "start": "target",
+  "nodes": {
+    "target": {
+      "prompt": "監査シナリオはプライマリデータセンターの喪失です。最近の Prism Central バックアップは成功していますが、登録済みターゲットクラスターは同じデータセンター内です。担当者はどうしますか？",
+      "choices": [
+        {
+          "label": "指摘を未解決のままにし、承認済みの別障害領域にターゲットを構成して、そこに最新コピーがあることを確認する。",
+          "verdict": "best",
+          "outcome": "保護先が検証対象の障害シナリオに合致します。",
+          "explain": "脅威対象のデータセンター内にある正常コピーは、サイト喪失への保護を証明しません。別の保存先と確認済み復旧点により、監査証拠の具体的な不足に対応します。",
+          "next": "restore"
+        },
+        {
+          "label": "バックアップジョブが正常で、現在クラスターも健全なので指摘を閉じる。",
+          "verdict": "avoid",
+          "outcome": "現在の健全性を復旧範囲と取り違えています。",
+          "explain": "想定シナリオでは同じサイトの保存先にアクセスできなくなります。正常なジョブ状態はデータセンター喪失後もコピーが残ることを示さないため、指摘は未解決です。"
+        }
+      ]
+    },
+    "restore": {
+      "prompt": "復旧演習で、復元後に Prism Central の画面は応答しますが、想定したクラスターが一つ登録されず、代表的な Flow ポリシーも欠落しています。チームは何を記録すべきですか？",
+      "choices": [
+        {
+          "label": "演習を継続し、復旧点とサービス上の所見を記録して、手順書に照らして登録とポリシー復元を調査する。",
+          "verdict": "best",
+          "outcome": "運用状態を基準に復旧の完全性を測定します。",
+          "explain": "画面が動作しても、想定したクラスターとポリシーが戻った証明にはなりません。具体的な不足を記録すれば手順を修正し、検証を再実施する根拠になります。"
+        },
+        {
+          "label": "ログイン画面が応答したため復旧完了と宣言し、演習を閉じてから不足項目を調査する。",
+          "verdict": "avoid",
+          "outcome": "部分的なサービスを完全復旧として記録しています。",
+          "explain": "欠落したクラスターとポリシーは管理プレーンの重要な確認項目です。ログイン画面だけで演習を閉じると復旧上の不足が隠れ、担当者は期待した中央管理を行えません。"
+        }
+      ]
+    }
+  },
+  "trademark": "Prism Central 復旧演習の例です。Nutanix と Prism Central は Nutanix, Inc. の商標です。OpenCert Academy は Nutanix と提携していません。"
+}
+```
+
+:::warning よくある誤り
 - **アプリ VM だけ保護して Prism Central を保護しない。** Prism Central 喪失は実際の災害時に中央可視性、Categories、Recovery Plans を失わせます。
 - **Prism Central と同じクラスターだけにバックアップする。** そのクラスターが停止すると必要な時にバックアップが使えません。
 - **失効した S3 キーや満杯ターゲットを放置する。** サイレント失敗で復旧ポイントが古くなり、障害時に気づくことになります。
 - **手順書に認証情報を平文で書く。** オブジェクトストアキーや緊急パスワードは承認済みボルトで管理し、手順書にはシークレット ID だけ記載します。
 - **Prism Central 再起動でゲスト VM が停止すると誤解する。** 稼働中 VM と AOS ストレージは継続動作し、ローカル作業は Prism Element で実行可能です。
+:::
 
-## 試験で注目する点
-
+:::exam-lens 試験で注目する点
 - ローカル VM スナップショットではなくネイティブ Prism Central バックアップが必要な理由を理解します。
 - 対応バックアップ先（リモート登録済み PE クラスター、S3 互換オブジェクトストア）を特定します。
 - Prism Central 停止中に継続するものと一時停止するものを区別します。
 - 復元前提条件（ターゲット容量、到達可能なバックアップ先、DNS/IP 準備、ボルト保管認証情報）を押さえます。
+:::
 
 ## まとめ
 

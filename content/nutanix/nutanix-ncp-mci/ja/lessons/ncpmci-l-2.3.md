@@ -1,14 +1,42 @@
 ---
 id: ncpmci-l-2.3
 exam: nutanix-ncp-mci
+exam_version: NCP-MCI 7.5
+objective_ids:
+- ncpmci-2.3
 lang: ja
-title: "ワークロードストレージを管理する"
-summary: "エンタープライズワークロード向けに、VM 仮想ディスク、Nutanix Volumes の iSCSI Volume Group、ディスクバス種別、スナップショット、外部ストレージ接続を管理します。"
+title: ワークロードストレージを管理する
+summary: エンタープライズワークロード向けに、VM 仮想ディスク、Nutanix Volumes の iSCSI Volume Group、ディスクバス種別、スナップショット、外部ストレージ接続を管理します。
+scenario: A SQL failover cluster requires shared block storage accessible simultaneously from multiple VMs, while an existing application VM needs
+  an online disk expansion and improved storage performance.
+origin: ai-draft
+sources:
+- url: https://www.nutanix.com/products/volumes
+  title: Nutanix Volumes
+  checked: 2026-12-18
+  expect:
+  - block storage
+  - iscsi
+  - access block storage resources from vms and iscsi simultaneously
+- url: https://www.nutanix.com/library/datasheets/nus
+  title: Nutanix Unified Storage (NUS)
+  checked: 2026-12-18
+  expect:
+  - block, file, and object storage
+  - s3-compatible, smb, or nfs and iscsi protocols
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 週末の保守ウィンドウで二つの業務アプリケーションにストレージ変更を行います。一つ目は、データ領域が不足している Web 分析 VM の無停止 vDisk 拡張です。二つ目は、Microsoft SQL Server Always On Failover Cluster Instance（FCI）の両ノードから同時参照できる共有ブロックストレージの提供です。接続方式を誤ったり iSCSI セキュリティ制御を忘れたりすると、フェイルオーバー失敗や拡張領域未認識につながります。
+:::
 
 ## 知っておくべきこと
 
@@ -65,20 +93,36 @@ VM ディスク拡張と 2 ノード SQL クラスタ用共有 Volume Group 作�
 6. 両 SQL ノードで iSCSI イニシエーターをクラスター DSIP へ接続し、永続ターゲット設定を確認したうえで、クラスタマネージャー側からのみ共有ディスクをオンラインにします。
 7. クラスタロールを Node 1 から Node 2 へ切り替えるフェイルオーバーテストを行い、共有 Volume Group への継続的な読み書きを確認します。
 
-## よくある誤り
+### ディスク容量の症状と共有ストレージ要件を分ける
 
+週末の依頼には、独立した二つのチケットがあります。分析 VM は所有するディスクの容量を増やす必要があります。SQL フェイルオーバーペアは、承認された両ノードがクラスター制御下でアクセスできる共有ブロックデバイスを必要とします。両方に同じ接続方式を使うと、前者を複雑にし、後者にリスクを加えます。各依頼について、アプリケーション所有者、保守時間、現在の空き容量、ゲスト OS、ロールバック計画を確認します。
+
+分析 VM では、現在の仮想ディスク容量とゲストのパーティションおよびファイルシステム構成を記録します。Prism の値が大きくなっても、拡張されたのは仮想デバイスだけです。再スキャン後もゲストのファイルシステムが以前の容量を示す場合、デバイスの再スキャン不足、途中にあるパーティション、OS 固有の拡張手順の未実施が考えられます。再スキャン後のゲスト側デバイスとファイルシステムの情報を Prism のディスク容量と比較すれば判断できます。既存データを保護し、後片付け目的でその場縮小を試みないでください。オンライン拡張できない場合は、Prism の編集だけで依頼が完了したとせず、サポートされるゲスト手順を計画します。
+
+SQL では、両ノードの IQN、接続先 Data Services IP、ネットワーク到達性、サポート対象の共有ディスク構成を記録します。一方のノードだけでターゲットが見える場合、Volume Group を作り直す前に、見えないノードの認可とイニシエーター経路を確認します。両方で検出できてもクラスターが使えないなら、検出できることと安全な同時所有は別です。共有接続とクラスター対応ディスク管理を確認します。独立したファイルシステムを二つの無関係なゲストで読み書きマウントすると、データが破損する可能性があります。アプリケーションが通常の共有フォルダーを必要とするだけなら、ブロックストレージよりファイルサービスが適する場合もあります。
+
+ストレージ変更にはセキュリティ確認も含めます。イニシエーターを承認済み IQN または接続許可項目に限定し、ポリシーで求められる場合は CHAP を適用します。TCP 3260 が意図したネットワーク経路だけで許可されていることを確認します。ファイアウォールを広く開ければ試験は通るかもしれませんが、アクセス権のないシステムにも検出を許すことになります。認証情報をチケットに記載せず、認可と接続性の証明に必要な証拠だけを記録します。
+
+ディスク拡張後は、ゲストが想定容量を認識し、アプリケーションが対象マウントポイントへ書き込めることを確認します。Volume Group の準備後は、両ノードで想定ディスクが見えることを確かめ、アプリケーション所有者の承認を得て管理されたロール切り替えを実行します。試験中はレイテンシとエラーを監視します。ゲストのサイズ変更成功は共有ストレージのフェイルオーバーを証明せず、フェイルオーバー成功も分析 VM のファイルシステムを証明しません。それぞれのチケットに個別の変更前後の証拠を添えて完了します。
+
+:::predict Prism では分析用 vDisk が新しいサイズになっていますが、変更後もゲストのファイルシステムは以前の容量を示します。完了に必要な手順のうち、何が抜けていますか？
+ゲスト内でストレージを再スキャンし、その OS でサポートされる手順に従ってパーティションとファイルシステムを拡張します。Prism が変更したのは仮想デバイスのサイズだけです。ゲストのファイルシステムに新容量が反映され、アプリケーションが利用できることを確認します。
+:::
+
+:::warning よくある誤り
 - **非クラスタ構成のスタンドアロン VM 2 台に同じ Volume Group を接続する。** クラスタ対応ファイルシステム（WSFC/CSV など）なしの同時書込はデータを即座に破損させます。
 - **Prism で vDisk を拡張した後にゲスト OS 側作業を忘れる。** ゲスト内で再スキャンと拡張を行うまで増分領域は未割り当てのままです。
 - **iSCSI Volume Group で IQN や CHAP 認証を省略する。** 未制限の検出は不正ホストからのマウントや上書きを招きます。
 - **本番 DB ディスクで IDE を使う。** 性能とホットアド対応のため、常に SCSI（Windows では VirtIO ドライバー付き）を優先します。
 - **Prism で vDisk の直接縮小を期待する。** その場縮小は危険なため、新しく接続した小さいディスクへデータ移行します。
+:::
 
-## 試験で注目する点
-
+:::exam-lens 試験で注目する点
 - AHV の SCSI、PCI、IDE バス種別を比較します。
 - 標準 vDisk、Volume Group（Direct Attach または iSCSI）、Nutanix Files/Objects を使い分けます。
 - Nutanix Volumes における Data Services IP、IQN 承認、CHAP 認証の役割を理解します。
 - vDisk 拡張には Prism 側とゲスト OS 側の両方の作業が必要であることを覚えます。
+:::
 
 ## まとめ
 

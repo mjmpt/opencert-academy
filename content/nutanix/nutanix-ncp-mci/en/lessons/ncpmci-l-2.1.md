@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An enterprise platform team is consolidating dozens of manually built application servers onto AHV. A service request asks for two database VMs that must never run on the same physical host, a web tier built from a repeatable golden image, and verified guest tooling so application-consistent snapshots and Disaster Recovery IP reconfiguration work reliably. Ad hoc VM creation without clear placement rules, resource sizing, and lifecycle templates leads to inconsistent builds and avoidable downtime during host patching.
+:::
 
 ## What you need to know
 
@@ -83,20 +83,36 @@ Follow this standard workflow when provisioning a highly available two-node data
 6. Test a controlled live migration of one VM to a third healthy host to confirm network connectivity, storage access, and anti-affinity compliance remain intact.
 7. Confirm both VMs appear in backups/protection policies and document their names, categories, and assigned policies in the ticket.
 
-## Common pitfalls
+### Diagnose placement and guest integration separately
 
+A VM request can combine several goals that require different controls. Host separation is a placement requirement. Repeatable configuration is a provisioning requirement. Restart after host loss is an availability requirement. Guest-aware snapshot or recovery actions depend on guest integration. Treating all four as a template problem creates a polished but incomplete deployment. A template can standardize virtual hardware and selected configuration, but it does not by itself guarantee anti-affinity, validate application recovery, or prove that guest tools work.
+
+For the database pair, first confirm the policy applies to both named VMs and that its scope matches the intended cluster. Check actual host placement after initial power-on and after maintenance. A policy that exists but does not cover one VM is not evidence of separation. If both VMs appear on one host, plausible causes include an incorrect policy scope, a disabled or incompatible rule, or a placement state that has not converged. Do not infer success from the policy label alone. Capture VM names, host names, policy membership, and the time of the observation in the change record.
+
+For the web tier, compare the deployed VM with the approved template: image version, CPU, memory, disk layout, network, and any required VirtIO package. If a VM behaves differently, distinguish a stale image from a guest-specific failure. A clean deployment from the current template provides a comparison point, but it should not overwrite a working production VM before the application owner approves the change. Track image ownership and patch dates so a template remains a controlled baseline rather than a copied legacy state.
+
+HA and live migration answer different questions. Migration moves a running VM during planned work when the source and destination can support it. HA responds to host failure by restarting affected VMs elsewhere, which involves interruption while the guest boots. Therefore, a successful migration test does not prove application recovery after host loss. Validate resource headroom, restart priority, guest boot behavior, and application health through an approved maintenance exercise. Keep the scope small and confirm monitoring and backup jobs remain healthy afterward.
+
+NGT evidence should also be specific. Confirm the guest reports the expected IP information and that the required snapshot or recovery integration is available for that operating system. If an application-consistent snapshot fails, possible causes include absent or unhealthy guest tooling, an application writer problem, or a policy that requests a different consistency method. Review the guest and platform status before reinstalling tools blindly. This diagnostic separation shortens outages and avoids changing a healthy template to solve a guest-local issue.
+
+:::predict Both database VMs are powered on, but Prism shows them on the same host after maintenance. The anti-affinity policy lists only one VM. What should be corrected before declaring host separation restored?
+Correct the policy membership so both database VMs are in scope, then verify their host placement after the policy takes effect. A policy name or a one-VM membership cannot establish separation. Record the two VM-to-host mappings before closing the maintenance ticket.
+:::
+
+:::warning Common pitfalls
 - **Using snapshots as permanent backups.** Snapshots share the cluster fate and should not replace off-cluster replication or backup policies.
 - **Over-allocating vCPUs to solve slow performance.** Assigning unnecessary vCPUs increases host scheduling latency rather than speeding up single-threaded apps.
 - **Forgetting VirtIO drivers in Windows builds.** Missing drivers block disk detection during setup or degrade storage and network performance.
 - **Ignoring anti-affinity rules after hardware maintenance.** Always verify paired critical VMs land on separate hosts after host restarts or evacuations.
 - **Skipping NGT installation for DR-protected VMs.** Missing NGT prevents automated post-failover IP scripts and application-consistent VSS snapshots.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know the roles of the Image Service, VM templates, VirtIO drivers, and Nutanix Guest Tools (NGT).
 - Explain how AHV High Availability (HA) differs from live migration.
 - Distinguish VM-Host affinity from VM-VM anti-affinity and choose the right policy for licensing versus resiliency scenarios.
 - Understand why Prism Central categories should be applied consistently during VM provisioning.
+:::
 
 ## Summary
 
