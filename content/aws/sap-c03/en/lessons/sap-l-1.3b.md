@@ -33,9 +33,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A media archive holds 400 TB of video on premises with a small local team. Editors in the studio need fast access to recent files, finance wants the archive protected off site, and a producer wants to process new footage with cloud transcoding. The network link is busy during the day and quiet at night. You need placement choices for existing data, new data and processing that respect both access speed and link capacity.
+:::
 
 ## What you need to know
 
@@ -84,23 +84,29 @@ Step 4: test the failure behaviours. Disconnect the WAN during an edit session a
 | Cloud processing beside S3 | Large data would otherwise cross the link repeatedly | Egress and derivative return traffic still cost |
 | Outposts or edge placement | Local operation must survive WAN loss | Finite local capacity ordered in advance |
 
-The table is the decision shortcut for this lesson. Read the scenario back against it and name the row that matches the constraint stated in the ticket, not the row that sounds most familiar.
+### Worked review: align the movement schedule with the editor's working set
 
-## Common pitfalls
+The 400 TB archive is not one access pattern. Editors repeatedly open a relatively small active set, while completed projects need durable off-site protection and new footage needs compute-heavy transcoding. Measure the active working set and current cache misses before sizing a File Gateway cache; choosing a cache from total archive size would be wasteful, while undersizing it would leave editors waiting on recalls. Schedule bulk DataSync movement for the quiet night window and review task completion and transfer errors before marking the copy complete. Keep the S3 copy and its lifecycle policy as the durable archive path, and process new footage beside that copy in AWS so intermediate media does not cross the busy daytime link. Return only approved derivatives to the studio and include that egress in the estimate. During validation, disconnect the WAN in a controlled rehearsal and observe which cached files remain available, then restore a deleted completed project from the cloud copy. The ticket is met only when local access, off-site protection, and processing throughput each have evidence.
 
+:::predict Studio editors report misses on current projects while the daytime link is saturated, and finance requires an off-site copy of the 400 TB archive; which placement and transfer plan fits?
+Keep the measured active working set in a right-sized File Gateway cache, schedule bulk DataSync movement to S3 during the quiet night window, and transcode beside the S3 copy in AWS. Verify cache miss and upload-lag behavior, task completion, restore evidence, and the cost of returning finished derivatives.
+:::
+
+:::warning Common pitfalls
 - Assuming a file gateway makes the cloud copy synchronous, when uploads and cache behaviour are asynchronous.
 - Scheduling bulk transfers during business hours on a busy link without throttling.
 - Moving raw data to the cloud for processing and then moving intermediates back, instead of processing beside the data.
 - Designing edge operation with no local authentication, patching or logging behaviour for outage periods.
 - Ordering physical transfer devices without confirming current availability for new customers.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match the gateway type to protocol and durability needs, and size caches from the working set.
 - Use DataSync schedules and throttling to respect constrained links and verify transfers.
 - Place processing beside the largest data copy to avoid repeated wide area movement.
 - State edge capacity, degradation order and outage behaviour explicitly.
 - Confirm current availability before depending on physical transfer devices.
+:::
 
 ## Summary
 

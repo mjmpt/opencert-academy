@@ -1,14 +1,61 @@
 ---
 id: sap-l-1.5b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-1.5
 lang: pt-br
-title: "Padrões de arquitetura de dados: replicação, particionamento e recuperação de armazenamentos"
-summary: "Multi AZ protege a zona, réplicas escalam as leituras. A replicação assíncrona sempre carrega uma janela de perda de dados. O projeto da chave decide se um armazenamento distribuído escala de forma uniforme. Backups respondem a erros lógicos que a replicação copia fielmente. Objetivos de recuperação só são reais quando uma restauração foi cronometrada."
+title: 'Padrões de arquitetura de dados: replicação, particionamento e recuperação de armazenamentos'
+summary: Multi AZ protege a zona, réplicas escalam as leituras. A replicação assíncrona sempre carrega uma janela de perda de dados. O projeto
+  da chave decide se um armazenamento distribuído escala de forma uniforme. Backups respondem a erros lógicos que a replicação copia fielmente.
+  Objetivos de recuperação só são reais quando uma restauração foi cronometrada.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html
+  title: What is Amazon Relational Database Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - relational database service
+  - amazon rds
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Welcome.html
+  title: Amazon Aurora (AWS)
+  checked: 2026-12-10
+  expect:
+  - amazon aurora
+  - aurora
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.html
+  title: 'Amazon DynamoDB: How it works (AWS)'
+  checked: 2026-12-10
+  expect:
+  - amazon dynamodb
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html
+  title: Replicating objects (Amazon S3)
+  checked: 2026-12-10
+  expect:
+  - replication
+- url: https://docs.aws.amazon.com/aws-backup/latest/devguide/what-is-backup.html
+  title: What is AWS Backup (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws backup
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html
+  title: Managing the lifecycle of objects (Amazon S3)
+  checked: 2026-12-10
+  expect:
+  - lifecycle
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um serviço em crescimento armazena pedidos em um banco de dados relacional. Relatórios de fim de mês deixam o checkout lento, uma campanha de marketing satura a primária, e o teste de recuperação de desastres mostra que backups existem, mas ninguém cronometrou uma restauração completa para uma conta limpa. A liderança quer escalonamento de leituras, proteção contra uma falha de zona e uma história de recuperação testada, com limites claros para perda de dados e indisponibilidade. Você precisa de padrões de replicação e recuperação com as garantias exatas de cada um.
+:::
 
 ## O que você precisa saber
 
@@ -57,23 +104,25 @@ Passo 4: ensaie a recuperação. Restaure o banco de dados e uma tabela DynamoDB
 | Restauração point-in-time | Corrupção lógica antes de um momento escolhido | Recuperação instantânea, a restauração leva tempo para terminar |
 | Versionamento do S3 e Object Lock | Sobrescrita de objeto e resistência a adulteração | Disponibilidade da própria camada de aplicativo |
 
-A tabela é o atalho de decisão desta lição. Releia o cenário confrontando-o com ela e nomeie a linha que corresponde à restrição declarada no chamado, e não a linha que parece mais familiar.
+:::predict A réplica de relatórios apresenta um atraso de 14 minutos durante o pico de marketing, enquanto a liderança pergunta se o backup da noite passada comprova a prontidão para recuperação. Quais evidências respondem a cada preocupação?
+A medição do atraso responde pela atualidade dos dados da carga de relatórios. A equipe deve confirmar se os relatórios toleram essa demora e ajustar o caminho de leitura ou a capacidade caso não tolerem. Isso não comprova a prontidão para recuperação. Uma restauração cronometrada em uma conta isolada, medida em relação aos objetivos de ponto de recuperação e tempo de recuperação, fornece essa evidência. A replicação pode copiar uma exclusão acidental, portanto o teste de restauração do backup deve incluir um ponto anterior ao erro simulado. Registre o atraso observado, a duração da restauração, o horário dos dados recuperados e as alterações necessárias no aplicativo para reconectá-lo. Essas medições revelam limites que o simples status da tarefa de backup não mostra.
+:::
 
-## Armadilhas comuns
-
+:::warning Armadilhas comuns
 - Chamar uma réplica de leitura de solução de alta disponibilidade para gravações, quando a primária ainda aceita todas as gravações sozinha.
 - Esperar zero perda de dados de uma réplica assíncrona entre Regions durante uma falha súbita de Region.
 - Projetar chaves do DynamoDB a partir de um registro de data/hora que concentra todas as gravações em partições quentes.
 - Manter backups apenas na mesma conta e Region dos dados de produção, sem teste isolado de restauração.
 - Replicar dados excluídos logicamente e se surpreender que a replicação não protege contra erros.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Distinga disponibilidade Multi AZ, réplicas de leitura para vazão e cópias entre Regions para recuperação de desastres.
 - Declare o comportamento de perda de dados e de atraso para todo mecanismo assíncrono.
 - Projete chaves de distribuição a partir do padrão de consulta para evitar partições quentes.
 - Use backups e restauração point-in-time para perda lógica, testados por restaurações cronometradas.
 - Quantifique ponto de recuperação e tempo de recuperação para cada armazenamento de dados.
+:::
 
 ## Resumo
 

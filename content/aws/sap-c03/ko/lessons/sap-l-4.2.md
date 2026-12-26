@@ -1,14 +1,55 @@
 ---
 id: sap-l-4.2
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-4.2
 lang: ko
-title: "재난 복구 아키텍처 설계: RTO, RPO 및 4가지 DR 전략"
-summary: "RTO는 다운타임을 제한하고, RPO는 데이터 손실을 제한합니다. 더 저렴한 전략은 낮은 실행 비용과 더 긴 복구를 맞바꿉니다. 파일럿 라이트, 웜 스탠바이, 액티브 액티브가 비용 스펙트럼을 만듭니다. 지연 측정이 정직한 RPO를 정합니다. 테스트하지 않은 DR은 가정한 DR이며 전혀 DR이 아닙니다."
+title: '재난 복구 아키텍처 설계: RTO, RPO 및 4가지 DR 전략'
+summary: RTO는 다운타임을 제한하고, RPO는 데이터 손실을 제한합니다. 더 저렴한 전략은 낮은 실행 비용과 더 긴 복구를 맞바꿉니다. 파일럿 라이트, 웜 스탠바이, 액티브 액티브가 비용 스펙트럼을 만듭니다. 지연 측정이 정직한 RPO를 정합니다.
+  테스트하지 않은 DR은 가정한 DR이며 전혀 DR이 아닙니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-backup/latest/devguide/what-is-backup.html
+  title: What is AWS Backup (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws backup
+- url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html
+  title: Creating Amazon Route 53 health checks (AWS)
+  checked: 2026-12-10
+  expect:
+  - health checks
+  - failover
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Welcome.html
+  title: Amazon Aurora (AWS)
+  checked: 2026-12-10
+  expect:
+  - amazon aurora
+  - aurora
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html
+  title: Replicating objects (Amazon S3)
+  checked: 2026-12-10
+  expect:
+  - replication
+- url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+  title: AWS Well-Architected Framework (AWS)
+  checked: 2026-12-10
+  expect:
+  - well-architected framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 결제 플랫폼이 리전 하나 운영합니다. 리더십은 규제 조사 결과 뒤 복구 목표를 정합니다. 핵심 결제 서비스는 데이터 손실 최대 15분으로 4시간 안에 복구하고 보고 시스템은 하루 허용합니다. 현재 백업 계획은 데이터베이스 복원에 9시간 걸리고 테스트한 적 없습니다. 복구 시간과 복구 시점 목표에 워크로드별 맞춘 DR 전략이 필요합니다. 목표가 요구하는 곳에만 오르는 비용과 함께입니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -58,23 +99,25 @@ aws backup describe-recovery-point --recovery-point-arn arn:aws:backup:us-west-2
 | 웜 스탠바이 | 분부터 수십 분 | 축소 기능 환경 |
 | 다중 사이트 액티브 액티브 | 거의 제로 다운타임, 초 데이터 손실 위험 | 모든 곳 거의 중복 프로덕션 |
 
-표는 이 레슨의 결정 지름길입니다. 시나리오를 표와 대조해 읽고, 익숙하게 들리는 행이 아니라 티켓에 명시된 제약에 맞는 행을 명시하십시오.
+:::predict 결제 서비스의 RTO는 4시간, RPO는 15분이며 최근 복구 훈련에는 9시간이 걸렸습니다. 보고 계층은 하루의 복구 시간을 허용합니다. 각 워크로드에 어떤 전략을 마련해야 할까요?
+각 워크로드의 목표를 충족하는 복구 전략을 사용하세요. 결제 계층에는 검증된 백업 및 복원 계획보다 빠른 복구 경로가 필요하므로, 지속적 복제와 15분 미만의 측정된 지연을 갖춘 웜 스탠바이를 검토하세요. 복원 시간이 목표에 맞고 백업 주기도 하루 기준을 충족한다면 보고 계층에는 백업 및 복원을 유지하세요. 월간 비용을 기록하고 시간 측정 훈련으로 결제 복구 경로를 입증하세요. 목표상 필요하다는 근거 없이 비용과 일관성 관리 작업을 늘리는 액티브-액티브를 기본 선택으로 삼지 마세요.
+:::
 
-## 흔한 실수
-
+:::warning 흔한 실수
 - 명시 목표 관계없이 모든 워크로드 액티브 액티브 선택합니다.
 - 프로덕션 부하 측정 지연 아닌 복제 마케팅에서 RPO 인용합니다.
 - 뒤에 배포 가능 애플리케이션 티어나 DNS 장애 조치 없는 대안 데이터베이스 유지합니다.
 - 시간 복원 연습 없이 백업 존재를 복구 증명 취급합니다.
 - 대안 환경을 프로덕션 AMI, 스키마, 구성에서 드리프트하게 둡니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - RTO와 RPO 값에서 워크로드별 전략 도출합니다.
 - 데이터 복제 지연을 RPO에 맞추고 지속 측정합니다.
 - 프로덕션 같은 템플릿으로 복구 환경 배포합니다.
 - 상태 검사와 짧은 TTL 값으로 사용자 장애 조치합니다.
 - 시간 연습으로 목표를 증명하고 발견 틈을 닫습니다.
+:::
 
 ## 요약
 

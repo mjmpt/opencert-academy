@@ -1,14 +1,62 @@
 ---
 id: sap-l-3.4
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-3.4
 lang: pt-br
-title: "Otimizar custos de armazenamento e de banco de dados: ciclos de vida, classes e economia de mecanismos"
-summary: "O preço da classe de armazenamento sozinho nunca decide o custo total. Regras de ciclo de vida devem respeitar durações mínimas de cobrança. Snapshots e volumes órfãos são valor puro sem retorno. O Aurora otimizado para E/S troca o preço do armazenamento por zero de taxas de E/S. O modo de cobrança do DynamoDB segue a previsibilidade do tráfego."
+title: 'Otimizar custos de armazenamento e de banco de dados: ciclos de vida, classes e economia de mecanismos'
+summary: O preço da classe de armazenamento sozinho nunca decide o custo total. Regras de ciclo de vida devem respeitar durações mínimas de cobrança.
+  Snapshots e volumes órfãos são valor puro sem retorno. O Aurora otimizado para E/S troca o preço do armazenamento por zero de taxas de E/S.
+  O modo de cobrança do DynamoDB segue a previsibilidade do tráfego.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+  title: Understanding and managing Amazon S3 storage classes (AWS)
+  checked: 2026-12-10
+  expect:
+  - storage class
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html
+  title: Managing the lifecycle of objects (Amazon S3)
+  checked: 2026-12-10
+  expect:
+  - lifecycle
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html
+  title: What is Amazon Relational Database Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - relational database service
+  - amazon rds
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Welcome.html
+  title: Amazon Aurora (AWS)
+  checked: 2026-12-10
+  expect:
+  - amazon aurora
+  - aurora
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Welcome.html
+  title: Amazon DynamoDB (AWS)
+  checked: 2026-12-10
+  expect:
+  - dynamodb
+- url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html
+  title: Amazon EBS volumes (AWS)
+  checked: 2026-12-10
+  expect:
+  - ebs volumes
+  - amazon ebs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Cobranças de armazenamento e de banco de dados agora excedem a computação. Um bucket S3 guarda sete anos de objetos na classe de acesso frequente, milhares de snapshots EBS desanexados se acumulam, uma tabela DynamoDB paga taxas sob demanda para um tráfego plano e estável, e as cobranças de E/S do Aurora surpreendem a revisão financeira. Você precisa de economia de ciclo de vida e de mecanismos que alinhe cada conjunto de dados ao comportamento de armazenamento correto mais barato.
+:::
 
 ## O que você precisa saber
 
@@ -58,23 +106,72 @@ Passo 4: repreço os bancos de dados: teste o Aurora otimizado para E/S para o c
 | Cluster Aurora pesado em E/S | Opção de preço otimizado para E/S | Cruzamento entre a alta do preço do armazenamento e a economia de E/S |
 | DynamoDB estável de alto volume | Modo provisionado com escalonamento automático | Picos com throttling sem planejamento de margem |
 
-A tabela é o atalho de decisão desta lição. Releia o cenário confrontando-o com ela e nomeie a linha que corresponde à restrição declarada no chamado, e não a linha que parece mais familiar.
+:::predict Um inventário do S3 mostra que muitos objetos não são lidos há meses, mas a equipe da aplicação não mediu o requisito de tempo de restauração e alguns objetos podem ser recuperados durante auditorias. O que a pessoa responsável pelo armazenamento deve fazer antes de movê-los?
+Meça as necessidades de acesso e retenção com os responsáveis pela aplicação e auditoria; depois compare as classes de armazenamento candidatas, incluindo tarifas de recuperação e durações mínimas de armazenamento. Faça um piloto de uma regra de ciclo de vida delimitada e valide o comportamento de recuperação antes de aplicá-la amplamente.
+:::
 
-## Armadilhas comuns
+```oca-lab
+{
+  "id": "sap-l-3.4-branch",
+  "type": "branch",
+  "title": "Revise a proposta de ciclo de vida",
+  "prompt": "Leia as evidências em cada ponto de decisão e escolha a ação correspondente.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "O inventário mostra um grupo de objetos lidos com pouca frequência, mas as necessidades de recuperação para auditoria e o tempo de restauração não estão documentados. O que a pessoa responsável pelo armazenamento deve fazer?",
+      "choices": [
+        {
+          "label": "Mova imediatamente o bucket inteiro para uma classe de arquivamento porque os objetos são antigos.",
+          "verdict": "avoid",
+          "outcome": "A mudança em todo o bucket pode gerar custos de recuperação ou ignorar necessidades de acesso de auditoria ainda não estabelecidas.",
+          "explain": "A idade do objeto, sozinha, não mostra a frequência de recuperação, as obrigações de retenção nem os requisitos de tempo de restauração; confirme esses pontos antes de escolher uma classe."
+        },
+        {
+          "label": "Confirme os requisitos de retenção e recuperação, compare todos os custos de armazenamento e recuperação e faça um piloto de regra de ciclo de vida com escopo limitado.",
+          "verdict": "best",
+          "outcome": "Um piloto limitado testa o custo e o comportamento de recuperação em relação aos requisitos conhecidos antes de uma transição mais ampla.",
+          "explain": "Inclua os custos de armazenamento, recuperação, duração mínima e exclusão antecipada; depois valide a regra em um grupo delimitado de objetos.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Vários snapshots não têm responsável listado, mas um plano de recuperação depende de uma cadeia recente de snapshots. Que ação a pessoa responsável deve tomar antes de expirar qualquer snapshot?",
+      "choices": [
+        {
+          "label": "Exclua agora os snapshots sem responsável listado para reduzir o custo de armazenamento.",
+          "verdict": "avoid",
+          "outcome": "Um snapshot sem responsável ainda pode dar suporte ao plano de recuperação de uma carga de trabalho; excluí-lo imediatamente pode remover um ponto de restauração necessário.",
+          "explain": "Associe os snapshots às cargas de trabalho e aos objetivos de recuperação, valide os pontos de restauração necessários e confirme a responsabilidade antes de expirar candidatos órfãos."
+        },
+        {
+          "label": "Associe os snapshots às cargas de trabalho e aos objetivos de recuperação, valide os pontos de restauração necessários e confirme a responsabilidade antes de expirar candidatos órfãos.",
+          "verdict": "best",
+          "outcome": "A cadeia de snapshots necessária para recuperação permanece protegida, enquanto candidatos realmente órfãos podem ser avaliados para expiração.",
+          "explain": "Valide os pontos de restauração e a responsabilidade com base no plano de recuperação antes de aplicar uma política de expiração."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Armadilhas comuns
 - Mover objetos para classes de arquivo em um cronograma presumido, enquanto as taxas de recuperação excedem a economia.
 - Esquecer uploads multipart incompletos e versões não atuais que cobram invisivelmente.
 - Manter todo snapshot para sempre porque excluir parece arriscado, sem nenhuma política de expiração.
 - Pagar taxas sob demanda do DynamoDB para tráfego plano que as reservas de capacidade descontariam.
 - Aplicar Multi AZ e réplicas por hábito a cargas de desenvolvimento que não precisam de nenhum dos dois.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Meça padrões de acesso antes de escrever transições de ciclo de vida.
 - Inclua taxas de recuperação, durações mínimas e efeitos de exclusão prematura na conta do armazenamento.
 - Expire por política volumes, snapshots, versões órfãos e uploads multipart.
 - Escolha opções de preço de banco de dados a partir da E/S e dos formatos de tráfego medidos.
 - Dimensione corretamente volumes em bloco e nós de cache a partir dos dados de utilização.
+:::
 
 ## Resumo
 

@@ -1,14 +1,58 @@
 ---
 id: sap-l-2.4b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.4
 lang: ko
-title: "규제 워크로드 준수 아키텍처: 프레임워크, 데이터 보호 및 수명 주기"
-summary: "감사 범위는 복사본이 도착하는 모든 곳의 규제 데이터를 따릅니다. Macie는 민감 데이터가 실제로 어디 있는지 답합니다. 공유 중앙 도구는 별도 규제 범위를 서비스할 수 있습니다. 보존과 폐기는 집안일이 아니라 증거를 갖춘 제어입니다. 비상 경로에는 증명 가능하게 유지되도록 알람과 검토가 필요합니다."
+title: '규제 워크로드 준수 아키텍처: 프레임워크, 데이터 보호 및 수명 주기'
+summary: 감사 범위는 복사본이 도착하는 모든 곳의 규제 데이터를 따릅니다. Macie는 민감 데이터가 실제로 어디 있는지 답합니다. 공유 중앙 도구는 별도 규제 범위를 서비스할 수 있습니다. 보존과 폐기는 집안일이 아니라 증거를 갖춘 제어입니다.
+  비상 경로에는 증명 가능하게 유지되도록 알람과 검토가 필요합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html
+  title: What is Amazon Macie (AWS)
+  checked: 2026-12-10
+  expect:
+  - macie
+- url: https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html
+  title: Amazon Inspector (AWS)
+  checked: 2026-12-10
+  expect:
+  - inspector
+- url: https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html
+  title: What is Amazon GuardDuty (AWS)
+  checked: 2026-12-10
+  expect:
+  - guardduty
+- url: https://docs.aws.amazon.com/detective/latest/adminguide/what-is-detective.html
+  title: What is Amazon Detective (AWS)
+  checked: 2026-12-10
+  expect:
+  - detective
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html
+  title: Managing the lifecycle of objects (Amazon S3)
+  checked: 2026-12-10
+  expect:
+  - lifecycle
+- url: https://docs.aws.amazon.com/aws-backup/latest/devguide/what-is-backup.html
+  title: What is AWS Backup (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws backup
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 헬스 기술 제공업체와 카드 결제 처리업체가 플랫폼 팀 하나를 공유합니다. 둘 다 외부 감사를 받는데 하나는 건강 데이터 처리, 다른 하나는 결제 카드 제어를 위한 것이고, 둘 다 일반 애플리케이션 데이터와 같은 계정에 규제 데이터를 저장합니다. 팀은 분리, 민감 데이터 발견, 취약점 증거, 두 개의 다른 감사 일정을 만족하는 보존이 필요합니다. 전체 플랫폼을 복제하지 않고 규제 범위를 분리하는 준수 아키텍처가 필요합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -59,23 +103,71 @@ aws macie2 get-macie-session --region us-east-1
 | 취약점 처리 | 위험 분석 및 패치 증거 | 분기 내부 외부 스캔 증거 |
 | 데이터 수명 주기 | 보존 및 폐기 절차 | 보존 한도와 안전한 폐기 증명 |
 
-표는 이 레슨의 결정 지름길입니다. 시나리오를 표와 대조해 읽고, 익숙하게 들리는 행이 아니라 티켓에 명시된 제약에 맞는 행을 명시하십시오.
+:::predict Macie 조사 결과 일반 용도 버킷에서 결제 카드 번호가 발견됐습니다. 버킷은 암호화되어 있고 공개 접근도 없습니다. 다음 규정 준수 조치는 무엇입니까?
+암호화와 비공개 통제가 활성화되어 있어도 범위 밖 데이터 배치 문제로 처리하십시오. 데이터 집합 소유자를 확인하고 객체를 전용 규제 계정으로 옮겨야 하는지 또는 보존 정책에 따라 삭제해야 하는지 결정한 다음, 책임자와 기한을 지정해 처리 결과를 기록하십시오. 조치 후 다시 검색하고 결과를 증거로 보존하십시오. 암호화는 노출을 줄이지만 계정 분리를 복원하거나 감사 범위를 좁히지는 않습니다. 백업 사본과 복제본도 같은 승인된 위치 규칙을 따르는지 확인한 다음 데이터 목록을 갱신해 이후 검사에서 의도한 경계를 확인할 수 있게 하십시오.
+:::
 
-## 흔한 실수
+```oca-lab
+{
+  "id": "sap-c03-macie-data-disposition",
+  "type": "branch",
+  "title": "민감한 데이터를 적절히 처리하고 규제 경계를 입증하십시오",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Macie가 범용 S3 버킷에서 결제 카드 번호를 찾았습니다. 버킷은 암호화되어 있고 공개 접근도 없습니다. 데이터 소유자는 다음으로 무엇을 해야 합니까?",
+      "choices": [
+        {
+          "label": "암호화와 공개 접근 차단만으로 충분하다고 보고 규정 준수로 조사 결과를 종결합니다.",
+          "verdict": "avoid",
+          "outcome": "민감한 객체가 의도한 규제 경계 밖의 계정과 버킷에 그대로 남습니다.",
+          "explain": "암호화와 공개 접근 통제는 노출을 줄이지만 데이터 배치나 감사 범위 문제를 해결하지 않습니다. 소유자를 확인하고 정책상 객체를 옮기거나 삭제해야 하는지 결정하십시오."
+        },
+        {
+          "label": "데이터 집합 소유자를 확인하고 정책에 따라 이동 또는 삭제를 결정한 뒤 처리 결과와 기한을 기록합니다.",
+          "verdict": "best",
+          "outcome": "책임 있는 결정에 따라 객체를 승인된 범위에 포함하거나 보존 규칙에 따라 제거합니다.",
+          "explain": "Macie는 민감한 데이터가 있는 위치를 찾아냅니다. 소유자는 보존 및 계정 경계에 관한 결정을 적용해야 합니다. 조치를 확인할 수 있도록 처리 결과를 기록하십시오.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "객체를 옮기거나 삭제했습니다. 조사 결과를 종결하기 전에 규정 준수 책임자는 어떤 증거를 확인해야 합니까?",
+      "choices": [
+        {
+          "label": "검색을 다시 수행하고 백업과 복제본이 동일한 승인 위치 및 보존 규칙을 따르는지 확인하십시오.",
+          "verdict": "best",
+          "outcome": "소유자는 원래 조사 결과가 해결됐으며 사본에 같은 범위 공백이 남지 않았는지 확인합니다.",
+          "explain": "백업이나 복제본이 여전히 승인된 경계 밖에 데이터를 두고 있다면 처리가 완료된 것이 아닙니다. 후속 검색 결과와 사본 위치 증거를 보존하십시오."
+        },
+        {
+          "label": "원래 버킷에서 기본 객체가 더는 보이지 않는 즉시 조사 결과를 종결합니다.",
+          "verdict": "avoid",
+          "outcome": "팀이 보존된 사본을 놓치거나 최종 처리가 정책을 따랐다는 증거를 확보하지 못할 수 있습니다.",
+          "explain": "단일 객체만 살펴봐서는 사본 전체의 검색 결과가 깨끗한지 또는 필요한 보존 조치를 기록했는지 입증할 수 없습니다. 종결 전에 처리 결과를 확인하고 증거를 보존하십시오."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 흔한 실수
 - 규제와 일반 데이터를 공유 버킷에 섞어 감사 범위를 모든 것으로 확장합니다.
 - 감사 전 한 번만 데이터 발견을 실행해 나중에 도착한 민감 데이터를 놓칩니다.
 - 조사 결과가 감사 기한 너머 오래되는 채 취약점 스캔 보고서를 교정 취급합니다.
 - 주 지점은 범위 안에 두면서 백업과 복제본을 승인 리전 밖에 유지합니다.
 - 알람이나 사용 후 검토 없이 비상 액세스를 일상 사용합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 더 엄격한 예방 제어를 갖춘 전용 계정으로 규제 데이터를 분리합니다.
 - 각 프레임워크 요구를 메커니즘, 탐지 제어 및 보존 증거에 매핑합니다.
 - Macie 발견을 지속 실행하고 범위 밖 민감 데이터를 교정합니다.
 - 데이터셋별 보존, Object Lock, 백업 복사본 및 안전한 삭제를 거버넌스합니다.
 - 감사가 프로젝트를 촉발하지 않고 이력을 표본 선택하도록 증거를 지속적으로 유지합니다.
+:::
 
 ## 요약
 

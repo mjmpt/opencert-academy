@@ -1,13 +1,52 @@
 ---
 id: sap-l-4.1
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-4.1
 lang: ja
-title: "AWS フレームワークを用いた移行戦略の設計：MAP、7 Rs、レディネス評価"
-summary: "MAP は、資金付きゲートを持つ評価、動員、移行フェーズです。 パターンはアプリケーションごとに、リタイアやリホストからリファクターまで及びます。 依存関係マッピングがウェーブ順序を決定します。 パイロットウェーブはスケール前に仕組みを証明します。 アプリケーションのリタイアが最も安い移行です。"
+title: AWS フレームワークを用いた移行戦略の設計：MAP、7 Rs、レディネス評価
+summary: MAP は、資金付きゲートを持つ評価、動員、移行フェーズです。 パターンはアプリケーションごとに、リタイアやリホストからリファクターまで及びます。 依存関係マッピングがウェーブ順序を決定します。 パイロットウェーブはスケール前に仕組みを証明します。 アプリケーションのリタイアが最も安い移行です。
+origin: ai-draft
+sources:
+- url: https://aws.amazon.com/migration-acceleration-program/
+  title: AWS Migration Acceleration Program (AWS)
+  checked: 2026-12-10
+  expect:
+  - migration acceleration program
+- url: https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html
+  title: AWS Certified Solutions Architect Professional (SAP-C03) exam guide (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws certified solutions architect
+  - sap-c03
+- url: https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html
+  title: What is AWS Database Migration Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - database migration service
+- url: https://docs.aws.amazon.com/mgn/latest/ug/getting-started.html
+  title: AWS Transform MGN getting started (AWS)
+  checked: 2026-12-10
+  expect:
+  - migration
+- url: https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html
+  title: What is AWS DataSync (AWS)
+  checked: 2026-12-10
+  expect:
+  - datasync
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## シナリオ
-
+:::brief シナリオ
 80 アプリケーションを持つある小売業者は、18 か月で自社データセンターを撤退する計画です。プログラムチームはサーバーのスプレッドシートを持ち、合意した移行パターンはなく、すべてを一度に書き換える熱意があります。財務はマイルストーンに結び付いた資金を持つフェーズ計画を求めています。評価、アプリケーションごとのパターン選択、基盤をコミットする前にウェーブを証明する資金付き動員に基づく移行戦略が必要です。
+:::
 
 ## 押さえておくべきこと
 
@@ -58,23 +97,72 @@ aws dms describe-replication-tasks --region us-east-1
 | Refactor | 差別化製品がクラウドパターンで失敗する場合 | 最高投資。価値スライスでフェーズ化する |
 | Retire または Retain | 冗長であるか規制で制約される場合 | Retain は再検討日を運び、Retire は即時スコープ削減である |
 
-この表がこのレッスンの意思決定の近道です。シナリオを表に照らして読み直し、チケットに記載された制約に合う行の名前を挙げてください。最も聞き慣れた行ではありません。
+:::predict データセンター撤退期限のあるアプリケーションをポートフォリオ調査で発見しましたが、上流依存関係が未解決で、ランディングゾーンの試験移行ではロールバックをまだ検証していません。次回の本番移行波に含めるべきですか。
+まだ本番移行波に含めてはいけません。依存関係の証拠を更新し、代表的な試験環境でランディングゾーンとロールバックの根拠を完成させてから、アプリケーションの移行方式を選んで正当化し、所有者の承認を移行波の開始条件にします。
+:::
 
-## よくある落とし穴
+```oca-lab
+{
+  "id": "sap-l-4.1-branch",
+  "type": "branch",
+  "title": "移行波の開始条件を設定する",
+  "prompt": "各判断点の証拠を読み、それに合った対応を選びます。",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "調査では依存関係が未解決のアプリケーションが見つかりました。ランディングゾーンの試験移行ではロールバックを検証していません。本番移行に進めるべきですか。",
+      "choices": [
+        {
+          "label": "データセンター撤退期限は移行波の準備証拠より重要なので、今すぐレプリケーションを開始する。",
+          "verdict": "avoid",
+          "outcome": "依存関係とロールバック準備が未解決のまま、レプリケーションを始めてしまいます。",
+          "explain": "期限があっても依存関係の調査や代表的なロールバック試験の代わりにはなりません。移行波の開始条件を満たすまでワークロードを保留します。"
+        },
+        {
+          "label": "本番移行波から外し、依存関係を更新し、代表的な試行とロールバックの証拠を先に完成させます。",
+          "verdict": "best",
+          "outcome": "依存関係とロールバック経路を理解するまで、アプリケーションは本番移行に進みません。",
+          "explain": "本番移行波を承認する前に依存関係図を更新し、試行移行とロールバックの結果を収集します。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "試行移行でランディングゾーンが検証されました。所有者はアプリケーションが安定しており、再設計による差別化の根拠はないと確認しましたが、撤退期限が迫っています。どの移行提案が適切ですか。",
+      "choices": [
+        {
+          "label": "移行後の適正化作業一覧を文書化し、所有者の承認を開始条件としたリホストを行います。",
+          "verdict": "best",
+          "outcome": "現在の再設計理由がなく撤退期限が迫る安定したアプリケーションにはリホストが合います。適正化は追跡対象の後続作業として残せます。",
+          "explain": "移行速度を優先して後の改善作業を消してしまわないよう、適正化作業一覧と所有者の承認条件を記録します。"
+        },
+        {
+          "label": "差別化の必要もなく期限も迫っているのに、移行前にアプリケーションをリファクタリングする。",
+          "verdict": "avoid",
+          "outcome": "不要な再設計は、迫った撤退期限を支える証拠もないまま範囲と所要時間を増やします。",
+          "explain": "リファクタリングは業務または技術上の差別化根拠がある場合に選びます。提示された証拠は範囲を絞ったリホスト案を支持します。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning よくある落とし穴
 - 発見、ランディングゾーン、ウェーブ依存関係計画が存在する前にサーバーレプリケーションを開始すること。
 - クラウドネイティブがモダンに聞こえるという理由で、すべてのアプリケーションに Refactor を割り当てること。
 - 無料でウェーブと資金ニーズを縮小する Retire 候補を無視すること。
 - パイロットウェーブを飛ばし、未証明ファクトリーを本番アプリケーションへ拡張すること。
 - 依存関係マッピングなしにサーバーリスト順でウェーブをスケジュールすること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 移動開始前に基盤を評価し、ビジネスケースを構築します。
 - 証拠付きで 7 Rs からアプリケーションごとの移行パターンを選択します。
 - ランディングゾーン、スキル、ツーリングを動員し、次にパイロットウェーブで証明します。
 - レディネスゲート付き移行ファクトリーを通して繰り返し可能ウェーブを実行します。
 - 失うのではなく、Rehost ワークロード向け最適化を明示的に延期します。
+:::
 
 ## まとめ
 

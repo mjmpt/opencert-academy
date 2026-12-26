@@ -1,14 +1,54 @@
 ---
 id: sap-l-4.1
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-4.1
 lang: ko
-title: "AWS 프레임워크로 마이그레이션 전략 설계: MAP, 7 Rs 및 준비 평가"
-summary: "MAP는 자금 게이트와 평가, 동원, 마이그레이션을 단계화합니다. 패턴은 애플리케이션별 은퇴와 리호스트부터 리팩터까지 다양합니다. 의존성 매핑이 웨이브 순서를 결정합니다. 시범 웨이브는 규모 전에 기계를 증명합니다. 애플리케이션 은퇴가 가장 저렴한 마이그레이션입니다."
+title: 'AWS 프레임워크로 마이그레이션 전략 설계: MAP, 7 Rs 및 준비 평가'
+summary: MAP는 자금 게이트와 평가, 동원, 마이그레이션을 단계화합니다. 패턴은 애플리케이션별 은퇴와 리호스트부터 리팩터까지 다양합니다. 의존성 매핑이 웨이브 순서를 결정합니다. 시범 웨이브는 규모 전에 기계를 증명합니다. 애플리케이션 은퇴가 가장
+  저렴한 마이그레이션입니다.
+origin: ai-draft
+sources:
+- url: https://aws.amazon.com/migration-acceleration-program/
+  title: AWS Migration Acceleration Program (AWS)
+  checked: 2026-12-10
+  expect:
+  - migration acceleration program
+- url: https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html
+  title: AWS Certified Solutions Architect Professional (SAP-C03) exam guide (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws certified solutions architect
+  - sap-c03
+- url: https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html
+  title: What is AWS Database Migration Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - database migration service
+- url: https://docs.aws.amazon.com/mgn/latest/ug/getting-started.html
+  title: AWS Transform MGN getting started (AWS)
+  checked: 2026-12-10
+  expect:
+  - migration
+- url: https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html
+  title: What is AWS DataSync (AWS)
+  checked: 2026-12-10
+  expect:
+  - datasync
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 애플리케이션 80개를 가진 소매 업체가 18개월 안에 데이터 센터를 이탈할 계획입니다. 프로그램 팀은 서버 스프레드시트, 합의 마이그레이션 패턴 없음, 전부 한 번에 재작성 열광을 갖습니다. 재무는 마일스톤에 연결한 자금 단계 계획을 원합니다. 평가, 애플리케이션별 패턴 선택, 환경을 약정하기 전에 웨이브를 증명하는 자금 동원으로 구축한 마이그레이션 전략이 필요합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -59,23 +99,72 @@ aws dms describe-replication-tasks --region us-east-1
 | Refactor | 차별화 제품이 클라우드 패턴에서 실패 | 가치 슬라이스별 단계 최고 투자 |
 | Retire 또는 Retain | 중복 또는 규제 제약 | Retain은 재방문 날짜, Retire는 즉각 범위 축소 |
 
-표는 이 레슨의 결정 지름길입니다. 시나리오를 표와 대조해 읽고, 익숙하게 들리는 행이 아니라 티켓에 명시된 제약에 맞는 행을 명시하십시오.
+:::predict 포트폴리오 조사에서 데이터센터 퇴거 기한이 있고 상위 의존성이 해결되지 않았으며 랜딩 존 시범에서 롤백을 아직 시험하지 않은 애플리케이션이 발견되었다. 이 애플리케이션을 다음 운영 배포 웨이브에 넣어야 하는가?
+아직 운영 배포 웨이브에 넣지 않는다. 의존성 증거를 갱신하고 대표성 있는 시범 환경에서 랜딩 존과 롤백을 검증한 다음 애플리케이션의 마이그레이션 방식을 선택하고 근거를 기록하며 소유자 승인을 웨이브 통과 조건으로 둔다.
+:::
 
-## 흔한 실수
+```oca-lab
+{
+  "id": "sap-l-4.1-branch",
+  "type": "branch",
+  "title": "마이그레이션 웨이브 승인 기준 설정",
+  "prompt": "각 의사 결정 지점의 증거를 읽고 그에 맞는 조치를 선택한다.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "조사 결과 애플리케이션에 해결되지 않은 의존성이 있다. 랜딩 존 시범에서 롤백을 시험하지 않았다. 운영 마이그레이션을 진행해야 하는가?",
+      "choices": [
+        {
+          "label": "웨이브 준비 증거보다 데이터센터 퇴거 기한이 더 중요하므로 지금 복제를 시작한다.",
+          "verdict": "avoid",
+          "outcome": "의존성과 롤백 준비 상태가 해결되지 않은 채 복제가 시작된다.",
+          "explain": "기한이 의존성 조사나 대표성 있는 롤백 테스트를 대신하지 않는다. 웨이브 통과 기준을 충족할 때까지 워크로드를 보류한다."
+        },
+        {
+          "label": "운영 웨이브에서 보류하고 의존성을 갱신하며 대표성 있는 시범과 롤백 증거를 먼저 완료한다.",
+          "verdict": "best",
+          "outcome": "의존성과 롤백 경로를 파악할 때까지 애플리케이션은 운영 마이그레이션 대상에서 제외된다.",
+          "explain": "운영 웨이브를 승인하기 전에 의존성 지도를 갱신하고 시범 및 롤백 결과를 수집한다.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "시범에서 랜딩 존이 검증된 뒤 소유자는 애플리케이션이 안정적이고 재설계 차별화 근거가 없다고 확인했지만 퇴거 기한은 가깝다. 어떤 마이그레이션 제안이 적절한가?",
+      "choices": [
+        {
+          "label": "마이그레이션 후 최적화 백로그를 문서화하고 소유자 승인 관문을 둔 채 리호스트한다.",
+          "verdict": "best",
+          "outcome": "현재 재설계 근거가 없는 안정적 애플리케이션에 퇴거 기한도 가까우므로 리호스트가 적합하며 최적화는 추적 가능한 후속 작업으로 남긴다.",
+          "explain": "마이그레이션 속도가 이후 개선 작업을 없애지 않도록 최적화 백로그와 소유자 승인 관문을 기록한다."
+        },
+        {
+          "label": "차별화 필요가 없고 기한도 가깝지만 마이그레이션 전에 애플리케이션을 리팩터링한다.",
+          "verdict": "avoid",
+          "outcome": "필요하지 않은 재설계는 가까운 퇴거 기한을 지원한다는 증거 없이 범위와 일정을 늘린다.",
+          "explain": "비즈니스 또는 기술 차별화 근거가 있으면 리팩터링을 선택한다. 제시된 증거는 범위가 제한된 리호스트 제안을 뒷받침한다."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 흔한 실수
 - 발견, 랜딩존, 웨이브 의존성 계획 존재 전에 서버 복제를 시작합니다.
 - 클라우드 네이티브가 현대적으로 들린다고 모든 애플리케이션에 Refactor를 할당합니다.
 - 웨이브와 자금 필요를 공짜로 줄이는 Retire 후보를 무시합니다.
 - 시범 웨이브 건너뛰고 미입증 팩토리를 프로덕션 애플리케이션으로 규모 조정합니다.
 - 의존성 매핑 없이 서버 목록 순서로 웨이브 일정 조정합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 이동 시작 전에 환경을 평가하고 비즈니스 케이스를 구축합니다.
 - 증거와 함께 7 Rs에서 애플리케이션별 마이그레이션 패턴을 선택합니다.
 - 랜딩존, 기술, 도구를 동원한 뒤 시범 웨이브로 증명합니다.
 - 준비 게이트를 갖춘 마이그레이션 팩토리로 반복 웨이브 실행합니다.
 - 최적화를 잃지 말고 리호스트 워크로드 최적화를 명시 연기합니다.
+:::
 
 ## 요약
 

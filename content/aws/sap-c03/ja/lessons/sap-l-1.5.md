@@ -1,13 +1,60 @@
 ---
 id: sap-l-1.5
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-1.5
 lang: ja
-title: "アクセスパターンによるストレージおよびデータベースサービスの選択"
-summary: "S3 はオブジェクト、EBS はブロック、EFS と FSx は共有ファイルです。 RDS と Aurora はリレーショナルワークロードに対応し、DynamoDB は大規模なキーアクセスに対応します。 検索、グラフ、文書、ウェアハウジング向けに用途特化ストアが存在します。 レプリカ遅延とパーティションホットスポットは驚きではなく設計制約です。 問題文のアクセスパターンが、慣れではなくサービスを決定します。"
+title: アクセスパターンによるストレージおよびデータベースサービスの選択
+summary: S3 はオブジェクト、EBS はブロック、EFS と FSx は共有ファイルです。 RDS と Aurora はリレーショナルワークロードに対応し、DynamoDB は大規模なキーアクセスに対応します。 検索、グラフ、文書、ウェアハウジング向けに用途特化ストアが存在します。
+  レプリカ遅延とパーティションホットスポットは驚きではなく設計制約です。 問題文のアクセスパターンが、慣れではなくサービスを決定します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+  title: Understanding and managing Amazon S3 storage classes (AWS)
+  checked: 2026-12-10
+  expect:
+  - storage class
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html
+  title: What is Amazon Relational Database Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - relational database service
+  - amazon rds
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Welcome.html
+  title: Amazon Aurora (AWS)
+  checked: 2026-12-10
+  expect:
+  - amazon aurora
+  - aurora
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Welcome.html
+  title: Amazon DynamoDB (AWS)
+  checked: 2026-12-10
+  expect:
+  - dynamodb
+- url: https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html
+  title: What is Amazon Elastic File System (AWS)
+  checked: 2026-12-10
+  expect:
+  - elastic file system
+- url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html
+  title: Amazon EBS volumes (AWS)
+  checked: 2026-12-10
+  expect:
+  - ebs volumes
+  - amazon ebs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## シナリオ
-
+:::brief シナリオ
 あるプラットフォームは、製品カタログ、ユーザーセッション、夜間レポート、レガシーファイル共有、混在した読み取りを持つ顧客向け API を支えています。現在の設計はすべてを 1 つのリレーショナルインスタンスと 1 つの大きなファイルサーバーに置いています。レポートが API を遅らせ、ファイルロックが編集者を止め、セッション読み取りは本来より高くついています。慣れではなくアクセスパターンで駆動されるサービス選択が必要です。
+:::
 
 ## 押さえておくべきこと
 
@@ -55,23 +102,29 @@ aws dynamodb create-table --table-name sessions --attribute-definitions Attribut
 | 任意スケールのキーバリュー検索 | DynamoDB | プライマリキーによるサーバーレスアイテムアクセス |
 | 全文本検索とログ分析 | OpenSearch Service | リレーショナルスキャンではかなわない転置インデックス検索 |
 
-この表がこのレッスンの意思決定の近道です。シナリオを表に照らして読み直し、チケットに記載された制約に合う行の名前を挙げてください。最も聞き慣れた行ではありません。
+### レビュー例: トランザクション経路を、それぞれを支えるアクセスパターンから切り分ける
 
-## よくある落とし穴
+プラットフォームの症状は、アクセスの特性ではなく、インフラの都合に合わせてサービスが選ばれていることを示しています。まず短い一覧を作ります。セッション読み取りにはキー指定の低遅延経路、カタログAPIにはトランザクション処理を担う信頼できるデータストア、編集者には共有ファイルの仕組み、レポートには分析用スキャンが必要です。従来のファイル共有には、移行するか互換性を維持するかの判断が必要です。キー設計、有効期限、セッションが存在しない場合の動作を定めてから、セッションデータを移行します。リレーショナルな一貫性や結合が必要なトランザクションはRDSまたはAuroraに残し、APIのピーク時間に同じプライマリへレポート用スキャンを送らないようにします。読み取りレプリカまたはデータウェアハウスのコピーでレポートを処理し、鮮度に関する業務要件を記録します。EFSまたは適切なFSxの選択肢は、S3オブジェクトストレージとは異なる方法で複数利用者のファイルアクセスに対応します。ライフサイクル階層を使うと、完了済み成果物のコストを抑えられますが、取得時の特性も計画に含めます。ElastiCacheは、実測で頻繁に読み取られるデータに限って追加し、キャッシュにない場合にデータベースへ戻る経路をテストします。移行後は、アクセスパターンごとにAPIの遅延、ロック競合、レプリカの遅延、キャッシュヒット率、コストを確認します。
 
+:::predict レポート用スキャンで顧客向けAPIが遅くなり、ファイルロックで編集者の作業が止まり、セッション検索でリレーショナルデータベースのプライマリに負荷がかかっています。アーキテクチャレビューでは、どのようなサービス構成を提案すべきですか。
+アクセスパターンを分けます。リレーショナルなトランザクションはRDSまたはAuroraに維持し、レポートはレプリカまたはデータウェアハウスのコピーで処理します。共有ファイルにはEFSまたは適切なFSxサービスを使い、キー指定のセッションは用途に合ったDynamoDB構成へ移します。ElastiCacheは実測で頻繁に読み取られるデータに限って検討し、キャッシュにない場合の動作を検証します。
+:::
+
+:::warning よくある落とし穴
 - チームが SQL を知っているという理由で、すべてのアクセスパターンを 1 つのリレーショナルインスタンスに押し込むこと。
 - ロッキングとディレクトリセマンティクスが必要なファイルを S3 オブジェクトとして直接保存すること。
 - 1 つの EBS ボリュームを多数インスタンスにマウントし、共有ファイル挙動を期待すること。
 - 主側が必要な自分で書いたものを読むフローに、非同期レプリカから読み取ること。
 - 実際のトラフィック形状下のホットパーティションを考慮せずに DynamoDB キーを設計すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - インターフェース、共有モデル、ライフサイクル挙動でストレージを合わせます。
 - 支配的なクエリパターンでデータベースを合わせます。キー、関係、検索、グラフ、スキャンです。
 - 分析読み取りをトランザクション主側から分離します。
 - レプリカ遅延やパーティション分布のようなサービスパフォーマンス挙動を尊重します。
 - ホットな読み取りをアプリケーションの近くにキャッシュし、キャッシュミス経路をテストします。
+:::
 
 ## まとめ
 

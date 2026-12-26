@@ -1,13 +1,63 @@
 ---
 id: sap-l-4.1b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-4.1
 lang: ja
-title: "移行実行：レプリケーションツール、データ移行、カットオーバー計画"
-summary: "テストカットオーバーが移行であり、本番カットオーバーは繰り返し公演です。 DMS は全量ロード後、変更レプリケーションを通してターゲットを最新に保ちます。 DataSync スケジューリングは制約のあるリンクを守ります。 正本はカットオーバー時に正確に 1 回移動します。 ロールバックは受容が記録されるまで利用可能なままです。"
+title: 移行実行：レプリケーションツール、データ移行、カットオーバー計画
+summary: テストカットオーバーが移行であり、本番カットオーバーは繰り返し公演です。 DMS は全量ロード後、変更レプリケーションを通してターゲットを最新に保ちます。 DataSync スケジューリングは制約のあるリンクを守ります。 正本はカットオーバー時に正確に 1 回移動します。
+  ロールバックは受容が記録されるまで利用可能なままです。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/mgn/latest/ug/getting-started.html
+  title: AWS Transform MGN getting started (AWS)
+  checked: 2026-12-10
+  expect:
+  - migration
+- url: https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html
+  title: What is AWS Database Migration Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - database migration service
+- url: https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html
+  title: What is AWS DataSync (AWS)
+  checked: 2026-12-10
+  expect:
+  - datasync
+- url: https://docs.aws.amazon.com/snowball/latest/developer-guide/what-is-AWS-Snowball.html
+  title: What is Snowball Edge (AWS Snowball Edge Developer Guide)
+  checked: 2026-12-10
+  expect:
+  - snowball edge
+- url: https://docs.aws.amazon.com/snowball/latest/developer-guide/snowball-edge-availability-change.html
+  title: AWS Snowball Edge availability change
+  checked: 2026-12-23
+  expect:
+  - no longer available to new customers
+  - Data Transfer Terminal
+- url: https://aws.amazon.com/data-transfer-terminal/
+  title: AWS Data Transfer Terminal (AWS)
+  checked: 2026-12-10
+  expect:
+  - data transfer terminal
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+  title: Understanding and managing Amazon S3 storage classes (AWS)
+  checked: 2026-12-10
+  expect:
+  - storage class
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## シナリオ
-
+:::brief シナリオ
 ある製造業者は、40 台のサーバーと 6 TB データベースを 3 ウェーブで AWS へ移行します。ネットワークリンクは最初のレプリケーションテスト中に飽和し、データベースカットオーバー計画はリハーサルなしの週末を前提とし、ファイル共有は整合性チェックなしに到来します。サーバーレプリケーション、データベース移行、ファイルデータ移動向け実行設計と、ウェーブごとの演習済みカットオーバーとロールバックが必要です。
+:::
 
 ## 押さえておくべきこと
 
@@ -58,23 +108,25 @@ aws datasync list-task-executions --task-arn arn:aws:datasync:us-east-1:11112222
 | 非常に大きなオフライン転送 | 現在が確認された物理転送オプション | 設計時にチェックしたデバイス可用性 |
 | ウェーブロールバック | 受容合格まで保持されるソース | 時間計測ステップで演習したロールバック |
 
-この表がこのレッスンの意思決定の近道です。シナリオを表に照らして読み直し、チケットに記載された制約に合う行の名前を挙げてください。最も聞き慣れた行ではありません。
+:::predict データベースのリハーサルではレプリケーション遅延がゼロではなく、アプリケーション所有者は移行先のスモークテストを終えていません。移行元はまだ利用可能です。本番トラフィックを切り替えるべきですか。
+いいえ。移行元を正式な稼働元のままにし、レプリケーション遅延を解消または考慮し、リハーサルで所有者のスモークテストを完了します。合意した遅延、検証、ロールバックの各ゲートを通過してから切り替え、所有者の受け入れ確認までは移行元を保持します。
+:::
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - 所有者出席で演習されていない週末計画で本番を切り替えること。
 - 業務時間中にスロットリングなし初期レプリケーションで本番リンクを飽和させること。
 - 移行中にソースデータベーススキーマを変更し、レプリケーションタスクを壊すこと。
 - 数やチェックサム検証なしにジョブステータスから転送成功を宣言すること。
 - 新しい設計向けに古い教材から物理転送デバイス可用性を仮定すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 継続レプリケーションし、ウェーブごとにテストカットオーバーを演習します。
 - データベース向けに検証付き変更キャプチャを加えた DMS 全量ロードを使用します。
 - 継続デルタとは別に初期ロード向け帯域幅を予算します。
 - 数、チェックサム、所有者スモークテストで整合性を検証します。
 - 遅延、リハーサル、ロールバック証拠でカットオーバーをゲートします。
+:::
 
 ## まとめ
 

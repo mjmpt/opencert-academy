@@ -1,13 +1,53 @@
 ---
 id: sap-l-5.1b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-5.1
 lang: ja
-title: "Infrastructure as Code の運用：ドリフト、更新、置換、マルチアカウントデプロイ"
-summary: "ドリフトはリソース状態だけでなくプロセスシグナルです。 置換挙動はステートフルリソースについてプレビューしなければなりません。 パーセントロールアウトはインフラストラクチャ影響範囲を制限します。 スタック削除はデータガバナンス判断です。 コンソール経路が制限されるとき、パイプラインは権威的です。"
+title: Infrastructure as Code の運用：ドリフト、更新、置換、マルチアカウントデプロイ
+summary: ドリフトはリソース状態だけでなくプロセスシグナルです。 置換挙動はステートフルリソースについてプレビューしなければなりません。 パーセントロールアウトはインフラストラクチャ影響範囲を制限します。 スタック削除はデータガバナンス判断です。 コンソール経路が制限されるとき、パイプラインは権威的です。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html
+  title: CloudFormation StackSets concepts (AWS)
+  checked: 2026-12-10
+  expect:
+  - stacksets
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html
+  title: What is CloudFormation (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudformation
+- url: https://docs.aws.amazon.com/config/latest/developerguide/config-essentials.html
+  title: AWS Config (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws config
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+  title: Security best practices in IAM (AWS)
+  checked: 2026-12-10
+  expect:
+  - security best practices in iam
+  - least privilege
+- url: https://docs.aws.amazon.com/cdk/v2/guide/home.html
+  title: What is the AWS CDK (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws cdk
+  - cloud development kit
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## シナリオ
-
+:::brief シナリオ
 あるプラットフォームチームはテンプレートを採用し、次に 3 つのライブ問題を発見します。インシデント修正がコンソールで行われたためドリフトアラートが週次発火し、スタック更新が本番データベースを置換しようとし、ネットワーク修正を 40 アカウントへロールアウトすることは 40 件の手作業デプロイメントを意味します。ドリフトを扱い、ステートフルリソースを守り、アカウントをまたいで 1 つの管理された運用としてデプロイする IaC 運用が必要です。
+:::
 
 ## 押さえておくべきこと
 
@@ -58,23 +98,25 @@ aws cloudformation create-change-set --stack-name prod-data --change-set-name re
 | 削除および置換ポリシー | 更新や除去時偶発データ損失 | リソース意図ごとの保持、スナップショット、ブロック |
 | パイプラインのみ本番アクセス | 時間圧力下のレビュー迂回 | 緊急時記録付き IAM 制限 |
 
-この表がこのレッスンの意思決定の近道です。シナリオを表に照らして読み直し、チケットに記載された制約に合う行の名前を挙げてください。最も聞き慣れた行ではありません。
+:::predict スタックのドリフト確認で、本番データベースがコンソールから手動でサイズ変更されており、テンプレートの更新案ではデータベースを置き換えると分かりました。適用前に運用担当者は何をすべきですか？
+更新を止め、デプロイ済みの状態を意図したテンプレートと照合します。変更セットと、ステートフルなデータベースの置換動作を確認し、バックアップと復旧の証拠を検証します。置換が必要なら、責任者から作業時間帯の承認を得ます。リソースに適した保護と段階的な展開を使い、管理されたテンプレート経路でドリフトを修正します。データを保持するインフラの置換につながる可能性があるため、ドリフト修正を無害な作業と見なさないでください。承認済みの目標状態を記録し、デプロイ後に検証します。
+:::
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - 意図を是正する代わりに週次ドリフトを背景ノイズとして受け入れること。
 - 変更セットプレビューなしに本番データベースへテンプレート更新を直接適用すること。
 - カナリアスコープなしに完全同時性で 40 アカウントへネットワークテンプレートをデプロイすること。
 - データ保持と依存スタックが決してチェックされなかったスタックを削除すること。
 - スタックを所有する本番アカウントでの日常コンソール変更を許可すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - スケジュールでドリフトを検出し、習慣ではなく判断で是正します。
 - 変更セットと置換ポリシーでステートフルスタック変更をプレビューします。
 - 段階パーセントで StackSets によりベースラインをファンアウトします。
 - 記録された緊急例外付きパイプラインへ本番変更を制限します。
 - 緊急コンソール変更を符号化するか巻き戻してインシデントループを閉じます。
+:::
 
 ## まとめ
 

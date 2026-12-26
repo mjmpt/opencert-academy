@@ -1,14 +1,55 @@
 ---
 id: sap-l-4.1
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-4.1
 lang: es
-title: "Diseño de estrategias de migración con marcos de AWS: MAP, las 7 R y evaluación de preparación"
-summary: "MAP estructura evaluación, movilización y migración con puertas financiadas. Los patrones van de retirar y rehost a refactor por aplicación. El mapeo de dependencias decide el orden de olas. Una ola piloto prueba la maquinaria antes de escalar. Retirar aplicaciones es la migración más barata."
+title: 'Diseño de estrategias de migración con marcos de AWS: MAP, las 7 R y evaluación de preparación'
+summary: MAP estructura evaluación, movilización y migración con puertas financiadas. Los patrones van de retirar y rehost a refactor por aplicación.
+  El mapeo de dependencias decide el orden de olas. Una ola piloto prueba la maquinaria antes de escalar. Retirar aplicaciones es la migración
+  más barata.
+origin: ai-draft
+sources:
+- url: https://aws.amazon.com/migration-acceleration-program/
+  title: AWS Migration Acceleration Program (AWS)
+  checked: 2026-12-10
+  expect:
+  - migration acceleration program
+- url: https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html
+  title: AWS Certified Solutions Architect Professional (SAP-C03) exam guide (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws certified solutions architect
+  - sap-c03
+- url: https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html
+  title: What is AWS Database Migration Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - database migration service
+- url: https://docs.aws.amazon.com/mgn/latest/ug/getting-started.html
+  title: AWS Transform MGN getting started (AWS)
+  checked: 2026-12-10
+  expect:
+  - migration
+- url: https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html
+  title: What is AWS DataSync (AWS)
+  checked: 2026-12-10
+  expect:
+  - datasync
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un minorista con 80 aplicaciones planea salir de su centro de datos en dieciocho meses. El equipo del programa tiene una hoja de cálculo de servidores, ningún patrón de migración acordado, y entusiasmo por reescribir todo a la vez. Finanzas quiere un plan por fases con financiación ligada a hitos. Usted necesita una estrategia de migración construida sobre evaluación, selección de patrones por aplicación y una movilización financiada que pruebe olas antes de comprometer el entorno.
+:::
 
 ## Lo que necesita saber
 
@@ -59,23 +100,72 @@ Paso 4: ejecute olas de producción mediante la fábrica, someta cada ola a puer
 | Refactor | Un producto diferenciador falla a patrones en la nube | Mayor inversión, por fases según porciones de valor |
 | Retire o retain | Redundante o limitado por regulación | Retain lleva fecha de revisión, retire es reducción inmediata de ámbito |
 
-La tabla es el atajo de decisión de esta lección. Vuelva a leer el escenario contra ella y nombre la fila que coincide con la restricción indicada en el ticket, no la fila que suena más familiar.
+:::predict La evaluación de cartera descubre una aplicación con una fecha límite para salir del centro de datos, dependencias ascendentes sin resolver y una prueba piloto de zona de aterrizaje que aún no ha probado la reversión. ¿Debe pasar a la próxima ola de producción?
+Todavía no la incluya en una ola de producción. Actualice las pruebas de dependencias, complete en una prueba piloto representativa la zona de aterrizaje y la evidencia de reversión; después, seleccione y justifique el patrón de migración y condicione la ola a la aceptación del responsable.
+:::
 
-## Errores comunes
+```oca-lab
+{
+  "id": "sap-l-4.1-branch",
+  "type": "branch",
+  "title": "Establecer la puerta de control de la ola de migración",
+  "prompt": "Revise las pruebas en cada punto de decisión y elija la acción que corresponda.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "La evaluación detecta una aplicación con dependencias sin resolver. La prueba piloto de la zona de aterrizaje no ha probado la reversión. ¿Debe avanzar a la migración de producción?",
+      "choices": [
+        {
+          "label": "Inicie la replicación ahora porque la fecha límite de salida del centro de datos importa más que las pruebas de preparación de la ola.",
+          "verdict": "avoid",
+          "outcome": "La replicación comenzaría mientras las dependencias y la preparación para revertir siguen sin resolverse.",
+          "explain": "Una fecha límite no reemplaza el descubrimiento de dependencias ni una prueba representativa de reversión; mantenga la carga de trabajo en espera hasta cumplir la puerta de control."
+        },
+        {
+          "label": "Manténgala fuera de la ola de producción, actualice las dependencias y complete primero pruebas representativas del piloto y la reversión.",
+          "verdict": "best",
+          "outcome": "La aplicación queda fuera de la migración de producción hasta que se entiendan sus dependencias y su ruta de reversión.",
+          "explain": "Actualice el mapa de dependencias y recopile resultados del piloto y la reversión antes de aprobar la ola de producción.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Después de que el piloto valida la zona de aterrizaje, el responsable confirma que la aplicación es estable y no hay motivo de diferenciación para rediseñarla, pero la fecha límite está cerca. ¿Qué propuesta de migración corresponde?",
+      "choices": [
+        {
+          "label": "Realojarla con una lista documentada de optimizaciones posteriores a la migración y una puerta de aceptación del responsable.",
+          "verdict": "best",
+          "outcome": "El realojamiento corresponde a una aplicación estable sin necesidad actual de rediseño y con una fecha límite cercana, manteniendo las optimizaciones como trabajo de seguimiento registrado.",
+          "explain": "Registre la lista de optimizaciones y la puerta de aceptación del responsable para que la rapidez de la migración no elimine el trabajo de mejora posterior."
+        },
+        {
+          "label": "Refactorice la aplicación antes de migrar, pese a que no hay necesidad de diferenciación y la fecha límite está próxima.",
+          "verdict": "avoid",
+          "outcome": "Un rediseño innecesario añade alcance y tiempo sin pruebas de que ayude a cumplir la fecha límite cercana.",
+          "explain": "Elija la refactorización cuando exista una razón de negocio o técnica; las pruebas indicadas favorecen una propuesta de realojamiento acotada."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Errores comunes
 - Empezar la replicación de servidores antes de que existan descubrimiento, landing zone y planificación de dependencias de ola.
 - Asignar refactor a cada aplicación porque cloud native suena moderno.
 - Ignorar candidatas a retire, que reducen olas y necesidades de financiación gratis.
 - Saltarse una ola piloto y escalar una fábrica no probada a aplicaciones de producción.
 - Programar olas por orden de lista de servidores sin mapeo de dependencias.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Evalúe el entorno y construya el caso de negocio antes de que empiece el movimiento.
 - Seleccione un patrón de migración por aplicación de las 7 R con evidencia.
 - Movilice landing zone, habilidades y herramientas, luego pruébelo con una ola piloto.
 - Ejecute olas repetibles mediante una fábrica de migración con puertas de preparación.
 - Aplace explícitamente la optimización para cargas rehosteadas en lugar de perderla.
+:::
 
 ## Resumen
 

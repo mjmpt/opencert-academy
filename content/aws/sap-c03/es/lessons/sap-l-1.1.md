@@ -1,14 +1,46 @@
 ---
 id: sap-l-1.1
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-1.1
 lang: es
-title: "Diseño de arquitecturas pensadas para la nube: principios y Well-Architected Framework"
-summary: "El diseño en la nube sustituye la capacidad fija para picos por capacidad elástica que sigue la demanda. Los niveles sin estado, las comprobaciones de estado y varias Availability Zones hacen soportable el fallo de un componente. Los pilares de Well-Architected estructuran la revisión en operaciones, seguridad, confiablidad, rendimiento, coste y sostenibilidad. Las copias de seguridad solo cuentan cuando una restauración se ha probado y cronometrado. Infrastructure as code convierte la reconstrucción en una segunda Region en un procedimiento, no en un proyecto."
+title: 'Diseño de arquitecturas pensadas para la nube: principios y Well-Architected Framework'
+summary: El diseño en la nube sustituye la capacidad fija para picos por capacidad elástica que sigue la demanda. Los niveles sin estado, las
+  comprobaciones de estado y varias Availability Zones hacen soportable el fallo de un componente. Los pilares de Well-Architected estructuran
+  la revisión en operaciones, seguridad, confiablidad, rendimiento, coste y sostenibilidad. Las copias de seguridad solo cuentan cuando una restauración
+  se ha probado y cronometrado. Infrastructure as code convierte la reconstrucción en una segunda Region en un procedimiento, no en un proyecto.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+  title: AWS Well-Architected Framework (AWS)
+  checked: 2026-12-10
+  expect:
+  - well-architected framework
+- url: https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html
+  title: AWS Certified Solutions Architect Professional (SAP-C03) exam guide (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws certified solutions architect
+  - sap-c03
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html
+  title: What is CloudFormation (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudformation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un grupo minorista ejecuta un portal de clientes en dos servidores físicos en una oficina. En cada promoción de diciembre el sitio se ralentiza hasta casi detenerse, un único fallo de disco dejó el catálogo fuera de servicio un día, y el equipo compra hardware nuevo en febrero que luego permanece inactivo diez meses. La dirección pide un diseño en la nube que atienda el tráfico máximo sin capacidad permanente excedente, que sobreviva al fallo de un componente sin un incidente con pérdida de datos, y que pueda reconstruirse en una segunda Region si la primera queda no disponible. Usted necesita explicar qué principios de diseño impulsan esos resultados y cómo revisar el resultado.
+:::
 
 ## Lo que necesita saber
 
@@ -57,23 +89,29 @@ Paso 4: revise el diseño pilar por pilar y registre un elemento de evidencia po
 | Reconstruir en una segunda Region | Infrastructure as code con plantillas regionales | Tiempo de despliegue de la plantilla y resultado de la prueba de humo |
 | Evitar el coste de capacidad inactiva | Capacidad que se contrae tras el pico | Coste por unidad de negocio en semanas tranquilas y de pico |
 
-La tabla es el atajo de decisión de esta lección. Vuelva a leer el escenario contra ella y nombre la fila que coincide con la restricción indicada en el ticket, no la fila que suena más familiar.
+### Revisión resuelta: separar el pico estacional del objetivo de recuperación
 
-## Errores comunes
+La desaceleración de diciembre y los servidores inactivos durante todo el año de la tienda minorista señalan dos requisitos de diseño distintos. El escalado atiende el aumento previsible, pero por sí solo no hace inocua una falla de disco ni crea una ruta de recuperación en otra Region. Registra un objetivo para el tiempo de respuesta durante el pico y otro objetivo de recuperación para el catálogo y sus datos. Después, prueba el diseño con evidencia de fallas: una comprobación de estado debe retirar una instancia de aplicación que no esté sana, la capacidad de reemplazo debe iniciarse en otra Availability Zone y una copia restaurada de la base de datos debe poder usarse en un entorno de recuperación aislado. Para el asunto estacional, compara la actividad de escalado y la latencia en el pico medido con la capacidad y el costo de febrero. Un diseño que supera la prueba del pico pero mantiene capacidad fija todo el año no cumple el requisito de costo. Una copia de seguridad que existe pero nunca se ha restaurado no demuestra que sea posible recuperarse. Por eso, la revisión debe vincular la disponibilidad, la evidencia de restauración y las mediciones de costo con el ticket original, en vez de aceptar un diagrama como prueba.
 
+:::predict El tráfico de diciembre multiplica varias veces el nivel de febrero, y la única base de datos del catálogo está en un disco de la oficina. ¿Qué evidencia debe exigir la revisión del diseño antes de considerar que la propuesta es resiliente y elástica?
+Exige una prueba de carga que demuestre que la capa de aplicación se escala entre varias Availability Zones y mantiene el tiempo de respuesta dentro del objetivo acordado. Añade una prueba de restauración desde copias de seguridad administradas y un procedimiento documentado para reconstruir en una segunda Region, con una prueba rápida del catálogo completada con éxito. Compara la capacidad y el costo de los períodos de máxima y baja actividad para confirmar que la capacidad se reduce después de la promoción.
+:::
+
+:::warning Errores comunes
 - Diseñar para la carga media y comprar capacidad de pico de forma permanente, lo que recrea el problema del servidor inactivo en la nube.
 - Tratar una programación de copias como prueba de recuperabilidad sin realizar nunca una restauración.
 - Añadir una cola, una segunda Region o una reescritura sin servidor a cada problema, aun cuando el requisito es una simple colocación Multi AZ.
 - Revisar solo el pilar Reliability e ignorar Operational Excellence, así nadie es responsable de alarmas, control de cambios ni aprendizaje de incidentes.
 - Suponer que un servicio administrado elimina la necesidad de comprobaciones de estado, límites de capacidad y alarmas de coste.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Explique cómo dejar de adivinar capacidad más la automatización cambia un diseño para tráfico máximo.
 - Asigne cada requisito al pilar responsable y nombre el mecanismo y la evidencia.
 - Distinga un servidor alojado en la nube de una arquitectura diseñada para la nube.
 - Indique las consecuencias en tiempo y punto de recuperación cuando se propone una segunda Region.
 - Elija el mecanismo menos complejo que cumpla el objetivo indicado.
+:::
 
 ## Resumen
 

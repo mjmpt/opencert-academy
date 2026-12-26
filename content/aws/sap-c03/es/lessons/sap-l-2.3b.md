@@ -1,14 +1,54 @@
 ---
 id: sap-l-2.3b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.3
 lang: es
-title: "Operaciones de gobernanza: Config, Security Hub, Audit Manager y administración delegada"
-summary: "Config registra el historial de estado; CloudTrail registra la actividad de API. Security Hub unifica hallazgos y puntúa cuentas frente a estándares. La administración delegada mantiene la gobernanza diaria fuera de la cuenta de gestión. La evidencia debe conservarse donde las personas administradoras de carga no puedan manipularla. La propiedad de hallazgos y las fechas límite convierten paneles en remediación."
+title: 'Operaciones de gobernanza: Config, Security Hub, Audit Manager y administración delegada'
+summary: Config registra el historial de estado; CloudTrail registra la actividad de API. Security Hub unifica hallazgos y puntúa cuentas frente
+  a estándares. La administración delegada mantiene la gobernanza diaria fuera de la cuenta de gestión. La evidencia debe conservarse donde las
+  personas administradoras de carga no puedan manipularla. La propiedad de hallazgos y las fechas límite convierten paneles en remediación.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/config/latest/developerguide/config-essentials.html
+  title: AWS Config (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws config
+- url: https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html
+  title: Introduction to AWS Security Hub CSPM (AWS)
+  checked: 2026-12-10
+  expect:
+  - security hub
+- url: https://docs.aws.amazon.com/audit-manager/latest/userguide/what-is.html
+  title: What is AWS Audit Manager (AWS)
+  checked: 2026-12-10
+  expect:
+  - audit manager
+- url: https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html
+  title: What is Amazon GuardDuty (AWS)
+  checked: 2026-12-10
+  expect:
+  - guardduty
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/what-is-aws-organizations.html
+  title: AWS Organizations (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws organizations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un equipo de seguridad recibe hallazgos desde cuatro consolas distintas y aun así no puede responder una pregunta simple de auditoría: qué cuentas guardan datos de tarjetas, si están cifradas, y quién cambió las reglas de red el mes pasado. Cada cuenta de carga ejecuta sus propios scripts. Usted necesita operaciones centrales de gobernanza con un solo rastro de evidencia, comprobaciones continuas de configuración y administración delegada que no exija la cuenta de gestión para el trabajo diario.
+:::
 
 ## Lo que necesita saber
 
@@ -59,23 +99,71 @@ Paso 4: construya la vista de evidencia de auditoría en Audit Manager desde con
 | GuardDuty e Inspector | Si algo es malicioso o vulnerable | Los hallazgos fluyen a Security Hub |
 | Audit Manager | Si podemos probar controles a una persona auditora | Evaluaciones construidas desde evidencia automática |
 
-La tabla es el atajo de decisión de esta lección. Vuelva a leer el escenario contra ella y nombre la fila que coincide con la restricción indicada en el ticket, no la fila que suena más familiar.
+:::predict Un panel de migración muestra que disminuye el retraso de replicación, pero el equipo de aplicaciones no ha validado las escrituras durante el cambio ni confirmado el tiempo de reversión. ¿Está listo el cambio?
+No. La disminución del retraso es una señal de preparación, no una prueba de que la aplicación pueda cambiar de punto de conexión con seguridad. Confirma que el estado de replicación está dentro del umbral acordado, pausa o controla las escrituras según lo requiera el método de migración, valida datos representativos y el comportamiento de la aplicación, y ensaya el cambio de punto de conexión y la reversión dentro de la ventana de cambio. Registra quién es responsable de la decisión de continuar o detenerse y qué métrica activa la reversión. Mantén disponible la ruta de datos original hasta que la nueva ruta supere la validación. La migración solo está lista cuando se demuestran la corrección de los datos, la conectividad de la aplicación y una ruta de recuperación cronometrada dentro de la ventana acordada.
+:::
 
-## Errores comunes
+```oca-lab
+{
+  "id": "sap-c03-governance-cutover-evidence",
+  "type": "branch",
+  "title": "Condiciona el cambio a la evidencia y conserva una decisión auditable",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Un panel de migración muestra que disminuye el retraso de replicación, pero el equipo de aplicaciones no ha validado las escrituras durante el cambio ni confirmado el tiempo de reversión. ¿Está listo el cambio?",
+      "choices": [
+        {
+          "label": "Detén el cambio, valida escrituras representativas y ensaya una reversión cronometrada con una persona responsable designada para decidir si continuar o detenerse.",
+          "verdict": "best",
+          "outcome": "El cambio sigue bloqueado hasta que se demuestren el comportamiento de los datos y una ruta de recuperación práctica.",
+          "explain": "Registra el umbral de retraso aceptado, la validación de escrituras, la duración de la reversión, la persona responsable de la decisión y el desencadenante de la reversión. Mantén disponible la ruta original hasta que el destino supere las comprobaciones acordadas.",
+          "next": "second"
+        },
+        {
+          "label": "Aprueba el cambio porque la disminución del retraso demuestra que el destino está listo.",
+          "verdict": "avoid",
+          "outcome": "El equipo desviaría el tráfico sin demostrar que las escrituras son correctas ni que existe una ruta de recuperación cronometrada.",
+          "explain": "El retraso es una señal. No demuestra que funcionen escrituras representativas en el destino ni que la reversión quepa en la ventana de cambio. Detén el cambio hasta que se superen los controles de validación y reversión."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Después del ensayo, la persona responsable del control aprueba el cambio. ¿Cómo debería conservar el equipo la evidencia para poder revisar la decisión más adelante?",
+      "choices": [
+        {
+          "label": "Guarda una captura de pantalla en el chat del equipo de cargas de trabajo y cierra el ticket de cambio después de mover el tráfico.",
+          "verdict": "avoid",
+          "outcome": "La evidencia carece de un registro de control duradero y puede modificarse o perderse junto con el chat.",
+          "explain": "Una captura de pantalla temporal no constituye un registro conservado y revisable del control y la decisión. Vincula los resultados medidos y la aprobación de la persona responsable con el registro del cambio y el almacén de evidencia protegido."
+        },
+        {
+          "label": "Almacena los resultados de validación, la medición del retraso, la aprobación y la evidencia de reversión en el archivo central, sin acceso de escritura para workload-admin.",
+          "verdict": "best",
+          "outcome": "El registro de revisión vincula el resultado operativo con una aprobación atribuible y permanece protegido frente al equipo de cargas de trabajo.",
+          "explain": "La evidencia de gobernanza necesita una persona responsable y un periodo de conservación en una ubicación que los administradores de cargas de trabajo no puedan modificar. La recopilación delegada central y un archivo protegido permiten tomar muestras para auditorías posteriores."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Errores comunes
 - Visitar cuarenta cuentas a mano para responder una pregunta de auditoría sobre cifrado y cambios.
 - Recolectar hallazgos sin responsable, fecha límite ni ruta de tickets, así las puntuaciones nunca se mueven.
 - Autorremediar con permisos amplios que crean una nueva ruta de escalada.
 - Permitir que personas administradoras de carga alteren el bucket de evidencia que prueba su conformidad.
 - Tratar Config como un log de API, lo que pierde el detalle de quién y cuándo que aporta CloudTrail.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Agregue centralmente el historial de Config y evalúe líneas base con paquetes de conformidad.
 - Centralice hallazgos en Security Hub bajo administración delegada y puntúe estándares.
 - Enrute hallazgos a equipos dueños con seguimiento de remediación.
 - Construya evidencia de auditoría desde fuentes automáticas con retención inmutable.
 - Use administradoras delegadas para que la gobernanza corra sin la cuenta de gestión.
+:::
 
 ## Resumen
 

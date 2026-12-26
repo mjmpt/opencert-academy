@@ -37,9 +37,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Storage and database charges now exceed compute. One S3 bucket holds seven years of objects in the frequent access class, thousands of unattached EBS snapshots accumulate, a DynamoDB table pays on demand rates for flat steady traffic, and Aurora I/O charges surprise the finance review. You need lifecycle and engine economics that align each dataset with the cheapest correct storage behaviour.
+:::
 
 ## What you need to know
 
@@ -89,23 +89,72 @@ Step 4: reprice databases: test Aurora I/O optimized for the I/O heavy cluster, 
 | I/O heavy Aurora cluster | I/O optimized pricing option | Storage price rise versus I/O savings crossover |
 | Steady high volume DynamoDB | Provisioned mode with auto scaling | Spikes throttled without headroom planning |
 
-The table is the decision shortcut for this lesson. Read the scenario back against it and name the row that matches the constraint stated in the ticket, not the row that sounds most familiar.
+:::predict An S3 inventory shows many objects have not been read for months, but the application team has no measured restore-time requirement and some objects may be retrieved during audits. What should the storage owner do before transitioning them?
+Measure access and retention needs with the application and audit owners, then compare candidate storage classes including retrieval charges and minimum storage durations. Pilot a scoped lifecycle rule and validate retrieval behavior before applying it broadly.
+:::
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "sap-l-3.4-branch",
+  "type": "branch",
+  "title": "Review the lifecycle proposal",
+  "prompt": "Read the evidence at each decision point and choose the action that matches it.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Inventory shows a group of objects with infrequent reads, but audit retrieval needs and restore timing are not documented. What should the storage owner do?",
+      "choices": [
+        {
+          "label": "Transition the entire bucket to an archive class immediately because the objects are old.",
+          "verdict": "avoid",
+          "outcome": "The bucket-wide change could add retrieval costs or miss audit access needs that have not been established.",
+          "explain": "Object age alone does not show retrieval frequency, retention duties, or restore-time needs; confirm those before selecting a class."
+        },
+        {
+          "label": "Confirm retention and retrieval requirements, compare full storage and retrieval costs, then pilot a scoped lifecycle rule.",
+          "verdict": "best",
+          "outcome": "A limited pilot tests cost and retrieval behavior against known requirements before wider transition.",
+          "explain": "Include storage, retrieval, minimum-duration, and early-deletion costs, then validate the rule on a scoped object group.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Several snapshots have no listed owner, but one recovery plan depends on a recent snapshot chain. Which action should the owner take before expiring any snapshot?",
+      "choices": [
+        {
+          "label": "Delete snapshots without listed owners to cut storage cost now.",
+          "verdict": "avoid",
+          "outcome": "An unowned snapshot may still support a workload recovery plan, so immediate deletion risks losing a required restore point.",
+          "explain": "Map snapshots to workloads and recovery objectives, validate required restore points, and confirm ownership before expiring orphan candidates."
+        },
+        {
+          "label": "Map snapshots to workloads and recovery objectives, validate required restore points, and confirm ownership before expiring orphan candidates.",
+          "verdict": "best",
+          "outcome": "The recovery-dependent snapshot chain stays protected while genuinely orphaned candidates can be reviewed for expiry.",
+          "explain": "Validate restore points and ownership against the recovery plan before applying an expiry policy."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Moving objects to archive classes on a guessed schedule while retrieval fees exceed the savings.
 - Forgetting incomplete multipart uploads and noncurrent versions that bill invisibly.
 - Keeping every snapshot forever because deletion feels risky, with no expiry policy.
 - Paying on demand DynamoDB rates for flat traffic that capacity reservations would discount.
 - Applying Multi AZ and replicas by habit to dev workloads that need neither.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Measure access patterns before writing lifecycle transitions.
 - Include retrieval fees, minimum durations and early deletion effects in storage math.
 - Expire orphaned volumes, snapshots, versions and multipart uploads by policy.
 - Choose database pricing options from measured I/O and traffic shapes.
 - Rightsize block volumes and cache nodes from utilisation data.
+:::
 
 ## Summary
 

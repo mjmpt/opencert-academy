@@ -1,14 +1,53 @@
 ---
 id: sap-l-1.3b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-1.3
 lang: ko
-title: "하이브리드 데이터 및 워크로드 배치: Storage Gateway, DataSync 및 엣지 운영"
-summary: "File Gateway는 캐싱을 통해 로컬 속도와 S3 내구성을 유지합니다. DataSync 일정 조정과 스로틀링은 제약된 링크를 대량 이동에 쓸 수 있게 합니다. 처리는 데이터로 이동해야 하며 데이터가 처리로 이동해서는 안 됩니다. 엣지 배치는 탄성을 지연과 자율성과 맞바꿉니다. 캐시 크기와 업로드 지연은 게이트웨이 설계의 사용자 경험 메트릭입니다."
+title: '하이브리드 데이터 및 워크로드 배치: Storage Gateway, DataSync 및 엣지 운영'
+summary: File Gateway는 캐싱을 통해 로컬 속도와 S3 내구성을 유지합니다. DataSync 일정 조정과 스로틀링은 제약된 링크를 대량 이동에 쓸 수 있게 합니다. 처리는 데이터로 이동해야 하며 데이터가 처리로 이동해서는 안 됩니다. 엣지
+  배치는 탄성을 지연과 자율성과 맞바꿉니다. 캐시 크기와 업로드 지연은 게이트웨이 설계의 사용자 경험 메트릭입니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/storagegateway/latest/userguide/Welcome.html
+  title: AWS Storage Gateway (AWS)
+  checked: 2026-12-10
+  expect:
+  - storage gateway
+- url: https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html
+  title: What is AWS DataSync (AWS)
+  checked: 2026-12-10
+  expect:
+  - datasync
+- url: https://docs.aws.amazon.com/fsx/latest/WindowsGuide/Welcome.html
+  title: Amazon FSx for Windows File Server (AWS)
+  checked: 2026-12-10
+  expect:
+  - fsx for windows
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+  title: Understanding and managing Amazon S3 storage classes (AWS)
+  checked: 2026-12-10
+  expect:
+  - storage class
+- url: https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html
+  title: What is AWS Outposts (AWS)
+  checked: 2026-12-10
+  expect:
+  - outposts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 미디어 아카이브가 소규모 로컬 팀과 함께 온프레미스에 비디오 400TB를 보유합니다. 스튜디오의 편집자는 최근 파일에 빠르게 액세스해야 하고, 재무는 아카이브가 원격지에서 보호되기를 원하며, 프로듀서는 새 영상을 클라우드 트랜스코딩으로 처리하기를 원합니다. 네트워크 링크는 낮에는 바쁘고 밤에는 조용합니다. 액세스 속도와 링크 용량을 모두 존중하는 기존 데이터, 새 데이터 및 처리에 대한 배치 선택이 필요합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -57,23 +96,29 @@ aws datasync describe-task --task-arn arn:aws:datasync:us-east-1:111122223333:ta
 | S3 옆 클라우드 처리 | 큰 데이터가 링크를 반복해서 건너야 함 | 송출과 파생물 반환 트래픽에도 비용 발생 |
 | Outposts 또는 엣지 배치 | 로컬 운영이 WAN 손실을 견뎌야 함 | 사전 주문하는 유한한 로컬 용량 |
 
-표는 이 레슨의 결정 지름길입니다. 시나리오를 표와 대조해 읽고, 익숙하게 들리는 행이 아니라 티켓에 명시된 제약에 맞는 행을 명시하십시오.
+### 검토 예제: 이동 일정을 편집자의 작업 집합에 맞춘다
 
-## 흔한 실수
+400 TB 아카이브는 하나의 접근 패턴이 아니다. 편집자는 작은 활성 집합을 반복해서 열고 완료 프로젝트는 오프사이트 보호가 필요하며 새 영상에는 트랜스코딩이 필요하다. File Gateway 캐시 크기를 정하기 전에 활성 작업 집합과 캐시 미스를 측정한다. 전체 아카이브 크기만으로 캐시를 고르면 낭비이고 너무 작으면 편집자가 복원을 기다린다. 대량 DataSync 이동은 조용한 야간 시간대로 예약하고 사본 완료 표시 전에 작업 완료와 전송 오류를 확인한다. S3 사본과 수명 주기 정책을 아카이브 경로로 유지하고 새 영상은 AWS에서 처리해 중간 미디어가 바쁜 주간 링크를 넘지 않게 한다. 완성된 파생물만 승인 후 스튜디오로 반환하고 이그레스 비용을 추정에 포함한다. 통제된 리허설에서 WAN을 끊고 캐시에 남은 파일을 확인한 다음 완료 프로젝트를 클라우드 사본에서 복원한다. 로컬 접근, 오프사이트 보호, 처리량 각각에 증거가 있어야 한다.
 
+:::predict 스튜디오 편집자는 현재 프로젝트의 캐시 미스를 보고하고 주간 링크가 포화 상태이며 재무팀은 400 TB 아카이브의 오프사이트 사본을 요구한다. 어떤 배치 및 전송 계획이 적절한가?
+측정한 활성 집합을 적절한 File Gateway 캐시에 두고 대량 DataSync 이동은 야간에 S3로 예약하며 S3 사본 가까이 AWS에서 트랜스코딩한다. 캐시 미스와 업로드 지연, 작업 완료, 복원 증거, 완성 파생물 반환 비용을 검증한다.
+:::
+
+:::warning 흔한 실수
 - 업로드와 캐시 동작이 비동기인데 파일 게이트웨이가 클라우드 복사본을 동기식으로 만든다고 가정합니다.
 - 바쁜 링크에서 스로틀링 없이 업무 시간에 대량 전송을 일정 조정합니다.
 - 데이터 옆에서 처리하는 대신 원본 데이터를 처리하려고 클라우드로 옮기고 중간 결과를 되돌려 보냅니다.
 - 중단 기간용 로컬 인증, 패칭 또는 로깅 동작 없이 엣지 운영을 설계합니다.
 - 신규 고객 현재 가용성을 확인하지 않고 물리 전송 장치를 주문합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 게이트웨이 유형을 프로토콜과 내구성 요구에 맞추고 작업 집합으로 캐시를 크기 조정합니다.
 - DataSync 일정과 스로틀링으로 제약된 링크를 존중하고 전송을 검증합니다.
 - 반복적인 광역 이동을 피하려고 처리를 가장 큰 데이터 복사본 옆에 배치합니다.
 - 엣지 용량, 저하 순서 및 중단 동작을 명시합니다.
 - 물리 전송 장치에 의존하기 전에 현재 가용성을 확인합니다.
+:::
 
 ## 요약
 

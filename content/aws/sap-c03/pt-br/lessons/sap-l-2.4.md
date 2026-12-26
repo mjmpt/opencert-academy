@@ -1,14 +1,61 @@
 ---
 id: sap-l-2.4
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.4
 lang: pt-br
-title: "Projetar arquiteturas para atender a requisitos de conformidade: logging, residência e evidência"
-summary: "Trilhas centrais sobrevivem ao comprometimento da conta de carga. Prevenção, detecção e evidência são três camadas separadas. A residência inclui toda cópia dos dados, e não só a primária. Eventos de dados são delimitados a armazenamentos sensíveis para controlar o custo. A retenção deve cobrir a janela de auditoria ou a evidência desaparece."
+title: 'Projetar arquiteturas para atender a requisitos de conformidade: logging, residência e evidência'
+summary: Trilhas centrais sobrevivem ao comprometimento da conta de carga. Prevenção, detecção e evidência são três camadas separadas. A residência
+  inclui toda cópia dos dados, e não só a primária. Eventos de dados são delimitados a armazenamentos sensíveis para controlar o custo. A retenção
+  deve cobrir a janela de auditoria ou a evidência desaparece.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/what_is_cloudtrail.html
+  title: What is AWS CloudTrail (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudtrail
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.html
+  title: CloudTrail concepts (AWS)
+  checked: 2026-12-10
+  expect:
+  - management events
+  - data events
+- url: https://docs.aws.amazon.com/config/latest/developerguide/config-essentials.html
+  title: AWS Config (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws config
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+  title: Blocking public access to Amazon S3 storage (AWS)
+  checked: 2026-12-10
+  expect:
+  - block public access
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-endpoints.html
+  title: VPC endpoints and PrivateLink concepts (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - vpc endpoints
+  - privatelink
+- url: https://docs.aws.amazon.com/audit-manager/latest/userguide/what-is.html
+  title: What is AWS Audit Manager (AWS)
+  checked: 2026-12-10
+  expect:
+  - audit manager
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa de pagamentos deve provar ao regulador que administradores são autenticados com MFA, a atividade de API é registrada por um ano na Region, os dados de titulares de cartão nunca saem de Regions aprovadas, e a exposição pública do armazenamento é impossível por política. Auditores vão amostrar contas sem aviso. Você precisa de uma arquitetura em que os controles de conformidade sejam preventivos, detectivos e probatórios ao mesmo tempo.
+:::
 
 ## O que você precisa saber
 
@@ -58,23 +105,25 @@ Passo 4: ative pacotes de conformidade do Config e padrões do Security Hub em u
 | Sem caminhos de contorno de exfiltração | Políticas de endpoint e de bucket por organização | Eventos de dados do CloudTrail em armazenamentos sensíveis |
 | Amostragem do auditor sem correria | Retenção alinhada à janela de auditoria | Avaliações do Audit Manager a partir de evidência automatizada |
 
-A tabela é o atalho de decisão desta lição. Releia o cenário confrontando-o com ela e nomeie a linha que corresponde à restrição declarada no chamado, e não a linha que parece mais familiar.
+:::predict O auditor solicita provas de que um bucket de armazenamento permaneceu privado durante todo o trimestre. A configuração atual está em conformidade, mas uma conta não tem histórico de configuração retido. Que lacuna de evidência permanece?
+O estado atual comprova apenas a configuração presente. Sem histórico retido, não é possível determinar o estado do bucket em datas anteriores selecionadas para amostragem. Habilite e retenha o registro do AWS Config para os tipos de recursos relevantes, agregue esse histórico de forma centralizada e preserve no arquivo de logs as evidências do CloudTrail sobre alterações de API. Use um controle preventivo, como uma SCP ou o Block Public Access, para reduzir a possibilidade de exposição pública, enquanto uma regra de detecção informa desvios. Valide o período de retenção e os controles de acesso do próprio repositório de evidências. Assim, o auditor poderá comparar estados de configuração amostrados com eventos de alteração e demonstrar prevenção e detecção ao longo do tempo.
+:::
 
-## Armadilhas comuns
-
+:::warning Armadilhas comuns
 - Registrar em um bucket na mesma conta de carga que um administrador sob investigação pode alterar.
 - Contar a Region do recurso primário para residência e esquecer backups, réplicas e cópias de log.
 - Ativar regras detectivas sem nenhuma SCP preventiva, de modo que estados não conformes são criados livremente e encontrados depois.
 - Ativar eventos de dados para todo armazenamento a um custo alto em vez de delimitá-los a dados sensíveis.
 - Deixar exceções viverem em conversas de chat, sem dono, expiração ou visibilidade no Config.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Registre centralmente sob administração delegada, com validação de integridade e retenção imutável.
 - Previna estados não conformes com SCPs, Block Public Access e políticas de endpoint.
 - Governe toda cópia de dados quanto à residência, incluindo backups e logs.
 - Prove controles com evidência do Config, do Security Hub e do Audit Manager.
 - Trate exceções como dispensas registradas e expirantes, com controles compensatórios.
+:::
 
 ## Resumo
 

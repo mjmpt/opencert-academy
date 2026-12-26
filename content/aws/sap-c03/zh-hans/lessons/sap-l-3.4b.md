@@ -1,14 +1,58 @@
 ---
 id: sap-l-3.4b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-3.4
 lang: zh-hans
-title: "存储和数据库成本架构：端到端分层系统"
-summary: "分层把保留时间与访问频率结合。 每副本位置属于同一矩阵。 闲置仓库和开发容量是调度浪费。 备份副本像主副本一样需要生命周期和到期。 按期删除是成本和风险控制。"
+title: 存储和数据库成本架构：端到端分层系统
+summary: 分层把保留时间与访问频率结合。 每副本位置属于同一矩阵。 闲置仓库和开发容量是调度浪费。 备份副本像主副本一样需要生命周期和到期。 按期删除是成本和风险控制。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html
+  title: Managing the lifecycle of objects (Amazon S3)
+  checked: 2026-12-10
+  expect:
+  - lifecycle
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+  title: Understanding and managing Amazon S3 storage classes (AWS)
+  checked: 2026-12-10
+  expect:
+  - storage class
+- url: https://docs.aws.amazon.com/aws-backup/latest/devguide/what-is-backup.html
+  title: What is AWS Backup (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws backup
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html
+  title: What is Amazon Relational Database Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - relational database service
+  - amazon rds
+- url: https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html
+  title: What is Amazon Redshift (AWS)
+  checked: 2026-12-10
+  expect:
+  - redshift
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Welcome.html
+  title: Amazon DynamoDB (AWS)
+  checked: 2026-12-10
+  expect:
+  - dynamodb
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一个数据平台把原始文件落到 S3，热存七年，每夜复制到始终开启集群的 Redshift，跨 Region 双重备份每快照，自事务数据库服务报表 API。总存储和数据库支出增长，却无人能说每数据集保留需要。您需要端到端分层设计，每层以所述保留和访问需要赚得其成本。
+:::
 
 ## 核心知识
 
@@ -57,23 +101,25 @@ aws backup list-backup-plans --region us-east-1
 | 逐数据集备份 | 与恢复目标匹配的保管库生命周期 | 恢复测试证明更冷路径可行 |
 | 过期数据 | 每副本位置计划删除 | 无需评审，删除即政策 |
 
-该表是本课的决策捷径。请对照场景重读此表，并写出与工单中所述约束匹配的那一行，而不是最熟悉的那一行。
+:::predict 备份检查发现数个旧快照没有连结的工作负载负责人，但一个生产系统的恢复计划仍需要近期恢复点。安全的成本措施是什么？
+将每个快照对应到工作负载与恢复需求，保留批准政策要求的恢复点，并在让未连结副本到期前请负责人确认。先以恢复测试确认保留的快照链符合恢复目标，再套用生命周期控制。
+:::
 
-## 常见误区
-
+:::warning 常见误区
 - 分层主存储桶，而被遗忘跨 Region 备份副本持续计费。
 - 夜间报表集群全天候运行，包括闲置夜晚。
 - 非生产数据库因惯性按生产尺寸和调度保留。
 - 从未在任何位置计划删除，超保留期保留数据。
 - 选归档层，却不证明恢复路径和检索时间。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 建一张保留和访问矩阵，覆盖主、仓库、备份和副本。
 - 以生命周期规则、备份保管库策略和容量调度强制层。
 - 按实际使用窗口为仓库和数据库容量定价。
 - 保留结束时每位置到期数据。
 - 证明冷恢复，使归档节省真实。
+:::
 
 ## 总结
 

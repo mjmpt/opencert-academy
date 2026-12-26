@@ -1,14 +1,55 @@
 ---
 id: sap-l-2.1b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.1
 lang: zh-hans
-title: "策略评估、权限边界与服务控制策略深入"
-summary: "显式拒绝永远胜过任何允许。 边界和 SCP 封顶权限，永不授予权限。 跨账户访问通常两端都需允许。 条件可把匹配的允许变为拒绝。 护栏需要测试和受保护的例外路径。"
+title: 策略评估、权限边界与服务控制策略深入
+summary: 显式拒绝永远胜过任何允许。 边界和 SCP 封顶权限，永不授予权限。 跨账户访问通常两端都需允许。 条件可把匹配的允许变为拒绝。 护栏需要测试和受保护的例外路径。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html
+  title: Policy evaluation logic (AWS IAM)
+  checked: 2026-12-10
+  expect:
+  - policy evaluation logic
+  - explicit deny
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html
+  title: Permissions boundaries for IAM entities (AWS)
+  checked: 2026-12-10
+  expect:
+  - permissions boundaries
+  - permissions boundary
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+  title: Service control policies (AWS Organizations)
+  checked: 2026-12-10
+  expect:
+  - service control polic
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+  title: Security best practices in IAM (AWS)
+  checked: 2026-12-10
+  expect:
+  - security best practices in iam
+  - least privilege
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/what-is-aws-organizations.html
+  title: AWS Organizations (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws organizations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 两起事故困扰平台团队。一名带 Allow 策略的开发人员在生产账户仍收到 AccessDenied，一名安全团队成员改了角色策略期待更宽访问却无效果。另有，管理层担心工作负载账户管理员可能停用日志。您需要解释身份策略、资源策略、边界、会话策略和服务控制策略如何组合，并设计封顶账户却不授予访问的护栏。
+:::
 
 ## 核心知识
 
@@ -61,23 +102,25 @@ aws iam simulate-principal-policy \
 | 服务控制策略 | 组织、OU 或账户 | 封顶账户范围内全部主体 |
 | 会话策略 | 单个临时会话 | 把该会话收窄到角色最大值之下 |
 
-该表是本课的决策捷径。请对照场景重读此表，并写出与工单中所述约束匹配的那一行，而不是最熟悉的那一行。
+:::predict 部署角色可以向一个制品存储桶写入数据，但其信任策略接受来自整个外部组织的会话。审查时应首先更改什么？
+首先将信任策略收紧到预期的工作负载身份和可验证上下文，例如获批的代码库和部署分支，然后在发布前测试生成的角色会话。权限策略已经限制了目标操作，但并未确认哪些外部工作负载可以担任该角色。分别审查两侧：信任策略决定谁能进入，权限策略决定会话能做什么。让角色使用较短的有效期，通过 CloudTrail 记录角色担任和使用情况，并指定策略更改负责人。如果外部系统无法提供所需声明，应记录例外，并采用独立且受限的集成路径，而不要放宽所有部署角色。
+:::
 
-## 常见误区
-
+:::warning 常见误区
 - 为修显式拒绝或边界上限造成的拒绝加 Allow 策略，毫无帮助。
 - 把 SCP 或边界当授予，并困惑为何无人能行动。
 - 未经沙箱测试把拒绝一切的 SCP 附加到生产，造成中断。
 - 忘记跨账户访问存储桶或密钥需要的资源端允许。
 - 让工作负载管理员修改约束他们的护栏。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 按序走评估：隐式拒绝、显式拒绝、上限，再允许和条件。
 - 用 SCP 封顶账户、边界封顶主体，身份策略来授予。
 - 多数跨账户调用要求两端都允许。
 - 在沙箱 OU 测试 SCP 后再上生产，并保护护栏动作。
 - 从 CloudTrail 和模拟证据逐层诊断拒绝。
+:::
 
 ## 总结
 

@@ -1,13 +1,59 @@
 ---
 id: sap-l-4.2b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-4.2
 lang: ja
-title: "災害復旧実装：DNS フェイルオーバー、リージョン間データ、復旧ランブック"
-summary: "DNS TTL が、クライアントがフェイルオーバーに従う速さを決定します。 ヘルスチェックはポート開放ではなく、本物のレディネスをプローブしなければなりません。 フェンシングなしの昇格はスプリットブレインデータのリスクを負います。 変更管理下のランブックは即興復旧に勝ります。 主リージョンへの復帰は設計の一部です。"
+title: 災害復旧実装：DNS フェイルオーバー、リージョン間データ、復旧ランブック
+summary: DNS TTL が、クライアントがフェイルオーバーに従う速さを決定します。 ヘルスチェックはポート開放ではなく、本物のレディネスをプローブしなければなりません。 フェンシングなしの昇格はスプリットブレインデータのリスクを負います。 変更管理下のランブックは即興復旧に勝ります。
+  主リージョンへの復帰は設計の一部です。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html
+  title: Creating Amazon Route 53 health checks (AWS)
+  checked: 2026-12-10
+  expect:
+  - health checks
+  - failover
+- url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html
+  title: Choosing a routing policy (Amazon Route 53)
+  checked: 2026-12-10
+  expect:
+  - routing policy
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Welcome.html
+  title: Amazon Aurora (AWS)
+  checked: 2026-12-10
+  expect:
+  - amazon aurora
+  - aurora
+- url: https://docs.aws.amazon.com/aws-backup/latest/devguide/what-is-backup.html
+  title: What is AWS Backup (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws backup
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html
+  title: Replicating objects (Amazon S3)
+  checked: 2026-12-10
+  expect:
+  - replication
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-automation.html
+  title: AWS Systems Manager Automation (AWS)
+  checked: 2026-12-10
+  expect:
+  - automation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## シナリオ
-
+:::brief シナリオ
 2 つ目のリージョンに Warm Standby 設計が紙上に存在します。年次演習中、DNS は 20 分間障害した主を指し続け、スタンバイデータベースは本番からのスキーマ変更に遅れ、オペレーターはチャットメッセージから昇格ステップを即興しました。復旧を演習済み手順にする、トラフィックフェイルオーバー、データ昇格、自動ランブック向け実装規律が必要です。
+:::
 
 ## 押さえておくべきこと
 
@@ -57,23 +103,71 @@ aws route53 create-health-check --caller-reference payments-primary-2026 --healt
 | 両リージョン同一パイプライン | スタンバイでのスキーマドリフト | デプロイバージョンパリティレポート |
 | 自動昇格ランブック | 圧力下の即興ステップ | 時間計測ランブック実行ログ |
 
-この表がこのレッスンの意思決定の近道です。シナリオを表に照らして読み直し、チケットに記載された制約に合う行の名前を挙げてください。最も聞き慣れた行ではありません。
+:::predict リージョン訓練で、待機系のポートが開いているため Route 53 のヘルスチェックは成功しましたが、アプリケーションの準備状態は不明で、レプリケーション遅延は 22分で、RPO は 15分です。運用担当者は待機系へ切り替えるべきですか？
+いいえ。ポートが開いていてもアプリケーションの準備が整った証拠にはならず、測定された遅延は許容されるデータ損失目標を超えています。チームがアプリケーションの準備状態を確認し、遅延を調査する間、プライマリを正規の書き込み元として維持します。運用手順書の中止基準を使い、切り替え前に旧プライマリを隔離します。データ所有者が RPO 条件内の測定済み状態を承認してから切り替えます。検知、判断、切り替え、クライアント復旧の時間をそれぞれ記録します。DNS の変更だけでは、危険なデータ切り替えを安全にはできません。
+:::
 
-## よくある落とし穴
+```oca-lab
+{
+  "id": "sap-c03-dns-recovery-gate",
+  "type": "branch",
+  "title": "準備状態とデータの安全性を条件にリージョン切り替えを行う",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "待機系のポートは応答しますが、準備状態のエンドポイントは未確認で、レプリケーション遅延は 22分で、RPO は 15分です。インシデント責任者は何をすべきですか？",
+      "choices": [
+        {
+          "label": "プライマリを正規の書き込み元として維持し、アプリケーションの準備状態を確認して、RPO 条件内の遅延を解消するか明示的に受け入れます。",
+          "verdict": "best",
+          "outcome": "チームは、サービスの準備状態と測定済みの復旧時点を確認する間、既知のデータ所有元を維持できます。",
+          "explain": "切り替えには、アプリケーションの準備状態と承認済みのデータ状態の両方が必要です。測定された遅延を RPO のしきい値と比べ、進める前に責任者の判断を記録します。",
+          "next": "second"
+        },
+        {
+          "label": "DNS ヘルスチェックでポートが開いていると分かったので、すぐに切り替えます。",
+          "verdict": "avoid",
+          "outcome": "許容されるデータ損失の時間幅を超えたまま、準備のできていないアプリケーションにトラフィックが届くおそれがあります。",
+          "explain": "ポートの確認だけではアプリケーションの準備状態は分かりません。また、22分の遅延は RPO の 15分を超えています。運用手順書の条件を満たすまで切り替えを保留します。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "運用担当者が待機系への切り替えを準備している間に、元のプライマリリージョンが再び応答し始めました。待機系が書き込みを受け付ける前に何を行う必要がありますか？",
+      "choices": [
+        {
+          "label": "承認済みの隔離手順で旧プライマリを隔離してから、切り替え手順書に従い、新しい書き込み元を確認します。",
+          "verdict": "best",
+          "outcome": "移行中に書き込みを受け付けるリージョンは、承認されたもの一つだけになります。",
+          "explain": "復帰したもののネットワーク分断状態にあるプライマリは、書き込みの不一致を生む可能性があります。手順書では、待機系へ切り替える前に旧書き込み元を隔離し、その後、選択した書き込み元とアプリケーション経路を確認する必要があります。"
+        },
+        {
+          "label": "DNS キャッシュの有効期限が切れるまで両方のリージョンで書き込みを許可し、その後、記録を比較します。",
+          "verdict": "avoid",
+          "outcome": "クライアントが 一つのエンドポイントに収束する前に、復旧処理によってスプリットブレインのデータが生じる可能性があります。",
+          "explain": "DNS TTL ではデータベースの書き込み元を隔離できません。切り替え前に承認済みの隔離手順を実施し、同時書き込みを防ぎます。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning よくある落とし穴
 - フェイルオーバーレコードに長い TTL を設定し、ユーザーが障害エンドポイントに留まるとき DNS を責めること。
 - 未適用移行でスキーマが本番に遅れるスタンバイを昇格すること。
 - 分断された主をフェンシングせずに昇格し、分岐書き込みを作ること。
 - バージョン管理ランブックではなくチャットメッセージに昇格ステップを保つこと。
 - DNS とアプリケーションスケーリングが未テストのまま、データベースリストアだけを演習すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ヘルスチェックと短い TTL 値でトラフィックフェイルオーバーを駆動します。
 - ドリフトを防ぐために、1 パイプラインから両リージョンをデプロイし移行します。
 - スタンバイを昇格する前に古い主をフェンシングします。
 - 自動化ランブックに昇格、スモークテスト、通知を符号化します。
 - 完全な経路を演習し、フェーズごとに達成目標を記録します。
+:::
 
 ## まとめ
 

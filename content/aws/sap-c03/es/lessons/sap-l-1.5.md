@@ -1,14 +1,62 @@
 ---
 id: sap-l-1.5
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-1.5
 lang: es
-title: "Elección de servicios de almacenamiento y bases de datos según el patrón de acceso"
-summary: "S3 es objetos, EBS es bloque, EFS y FSx son archivos compartidos. RDS y Aurora sirven cargas relacionales; DynamoDB sirve acceso por clave a escala. Existen almacenes específicos para búsqueda, grafos, documentos y warehousing. El retardo de réplica y los puntos calientes de partición son restricciones de diseño, no sorpresas. El patrón de acceso en el enunciado decide el servicio, no la familiaridad."
+title: Elección de servicios de almacenamiento y bases de datos según el patrón de acceso
+summary: S3 es objetos, EBS es bloque, EFS y FSx son archivos compartidos. RDS y Aurora sirven cargas relacionales; DynamoDB sirve acceso por
+  clave a escala. Existen almacenes específicos para búsqueda, grafos, documentos y warehousing. El retardo de réplica y los puntos calientes
+  de partición son restricciones de diseño, no sorpresas. El patrón de acceso en el enunciado decide el servicio, no la familiaridad.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+  title: Understanding and managing Amazon S3 storage classes (AWS)
+  checked: 2026-12-10
+  expect:
+  - storage class
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html
+  title: What is Amazon Relational Database Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - relational database service
+  - amazon rds
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Welcome.html
+  title: Amazon Aurora (AWS)
+  checked: 2026-12-10
+  expect:
+  - amazon aurora
+  - aurora
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Welcome.html
+  title: Amazon DynamoDB (AWS)
+  checked: 2026-12-10
+  expect:
+  - dynamodb
+- url: https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html
+  title: What is Amazon Elastic File System (AWS)
+  checked: 2026-12-10
+  expect:
+  - elastic file system
+- url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html
+  title: Amazon EBS volumes (AWS)
+  checked: 2026-12-10
+  expect:
+  - ebs volumes
+  - amazon ebs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una plataforma admite un catálogo de productos, sesiones de usuarias, informes nocturnos, un recurso compartido heredado de archivos y una API de cara al cliente con lecturas mixtas. El diseño actual coloca todo en una sola instancia relacional y un servidor de archivos grande. Los informes ralentizan la API, los bloqueos de archivos detienen a personas editoras, y las lecturas de sesión cuestan más de lo debido. Usted necesita elecciones de servicio guiadas por patrones de acceso en lugar de familiaridad.
+:::
 
 ## Lo que necesita saber
 
@@ -56,23 +104,29 @@ Paso 4: mueva las lecturas de informes fuera del primario transaccional hacia un
 | Búsquedas clave valor a cualquier escala | DynamoDB | Acceso sin servidor a elementos por clave primaria |
 | Búsqueda de texto completo y analítica de logs | OpenSearch Service | Búsqueda por índice invertido que los escaneos relacionales no igualan |
 
-La tabla es el atajo de decisión de esta lección. Vuelva a leer el escenario contra ella y nombre la fila que coincide con la restricción indicada en el ticket, no la fila que suena más familiar.
+### Revisión guiada: separa la ruta de las transacciones de cada patrón complementario
 
-## Errores comunes
+Los síntomas de la plataforma indican que sus servicios se eligieron por conveniencia de infraestructura y no según el comportamiento de acceso. Empieza con un inventario breve: las lecturas de sesiones necesitan una ruta de baja latencia basada en claves; la API del catálogo necesita un sistema transaccional de registro; los editores necesitan semántica de archivos compartidos; los informes necesitan lecturas analíticas; y el recurso compartido de archivos heredado necesita una decisión de migración o compatibilidad. Traslada los datos de sesión solo después de definir el diseño de claves, la caducidad y el comportamiento cuando no existe una sesión. Mantén las transacciones en RDS o Aurora cuando se necesiten coherencia relacional y combinaciones, y evita enviar lecturas analíticas al mismo nodo principal durante las horas punta de la API. Una réplica de lectura o una copia en un almacén de datos puede atender los informes; registra las expectativas empresariales sobre la actualidad de los datos. EFS o una opción adecuada de FSx resuelve el acceso concurrente a archivos de forma distinta al almacenamiento de objetos de S3; los niveles de ciclo de vida pueden reducir el costo de los artefactos terminados, pero el plan debe incluir cómo se recuperan. Añade ElastiCache solo para lecturas frecuentes medidas y prueba la ruta de fallo de caché de vuelta a la base de datos. Tras la migración, revisa la latencia de la API, la contención de bloqueos, el retraso de la réplica, la tasa de aciertos de caché y el costo según el patrón de acceso.
 
+:::predict Una lectura analítica ralentiza la API de clientes, los bloqueos de archivos paralizan a los editores y las consultas de sesiones cargan el nodo principal relacional. ¿Qué mapa de servicios debería proponer la revisión de arquitectura?
+Separa los patrones: mantén las transacciones relacionales en RDS o Aurora, atiende los informes mediante una réplica o una copia en un almacén de datos, usa EFS o un servicio FSx adecuado para archivos compartidos y traslada las sesiones basadas en claves a un patrón de DynamoDB diseñado para ese fin. Considera ElastiCache solo para lecturas frecuentes medidas y verifica el comportamiento cuando no hay aciertos.
+:::
+
+:::warning Errores comunes
 - Forzar cada patrón de acceso sobre una sola instancia relacional porque el equipo conoce SQL.
 - Guardar archivos que necesitan bloqueo y semántica de directorio directo como objetos S3.
 - Montar un volumen EBS en muchas instancias esperando comportamiento de archivo compartido.
 - Leer desde una réplica asíncrona para flujos de leer lo que se escribió que necesitan el primario.
 - Diseñar claves de DynamoDB sin considerar particiones calientes bajo la forma real del tráfico.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Asigne almacenamiento según interfaz, modelo de uso compartido y comportamiento de ciclo de vida.
 - Asigne bases de datos según el patrón dominante de consulta: claves, relaciones, búsqueda, grafos o escaneos.
 - Separe lecturas analíticas de primarios transaccionales.
 - Respete el comportamiento de rendimiento de servicios como retardo de réplica y distribución de particiones.
 - Cachee lecturas calientes cerca de la aplicación y pruebe la ruta de fallo de caché.
+:::
 
 ## Resumen
 

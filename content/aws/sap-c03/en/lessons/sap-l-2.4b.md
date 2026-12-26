@@ -37,9 +37,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A health technology provider and a card payment processor share one platform team. Both face external audits, one for health data handling and one for payment card controls, and both store regulated data in the same accounts as ordinary application data. The team needs segregation, discovery of sensitive data, vulnerability evidence and retention that satisfies two different audit calendars. You need a compliance architecture that separates regulated scopes without duplicating the whole platform.
+:::
 
 ## What you need to know
 
@@ -90,23 +90,71 @@ Step 4: apply lifecycle and Object Lock policies per dataset with retention alig
 | Vulnerability handling | Risk analysis and patching evidence | Quarterly internal and external scan evidence |
 | Data lifecycle | Retention and disposal procedures | Retention limits and secure disposal proof |
 
-The table is the decision shortcut for this lesson. Read the scenario back against it and name the row that matches the constraint stated in the ticket, not the row that sounds most familiar.
+:::predict A Macie finding places a payment card number in a general purpose bucket. The bucket is encrypted and has no public access. What is the next compliance action?
+Treat the finding as an out of scope data placement issue even though encryption and privacy controls are enabled. Identify the dataset owner, determine whether the object must move into the dedicated regulated account or be deleted under the retention policy, and record the disposition with an owner and due date. Recheck discovery after remediation and retain the result as evidence. Encryption reduces exposure but does not restore account segregation or narrow the audit scope. Also verify that backup copies and replicas follow the same approved location rules, then update the data inventory so future scans can confirm the intended boundary.
+:::
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "sap-c03-macie-data-disposition",
+  "type": "branch",
+  "title": "Disposition sensitive data and prove the regulated boundary",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Macie finds a payment card number in a general-purpose S3 bucket. The bucket is encrypted and has no public access. What should the data owner do next?",
+      "choices": [
+        {
+          "label": "Treat encryption and blocked public access as sufficient, then close the finding as compliant.",
+          "verdict": "avoid",
+          "outcome": "The sensitive object remains in an account and bucket outside the intended regulated boundary.",
+          "explain": "Encryption and public-access controls reduce exposure but do not resolve data placement or audit scope. Identify the owner and decide whether policy requires moving or deleting the object."
+        },
+        {
+          "label": "Identify the dataset owner, choose a policy-based move or deletion, and record the disposition and due date.",
+          "verdict": "best",
+          "outcome": "The finding has an accountable decision that brings the object into approved scope or removes it under retention rules.",
+          "explain": "Macie identifies where sensitive data exists; the owner must apply the retention and account-boundary decision. Record the disposition so remediation can be verified.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The object has been moved or deleted. What evidence should the compliance owner check before closing the finding?",
+      "choices": [
+        {
+          "label": "Repeat discovery and verify that backups and replicas follow the same approved location and retention rules.",
+          "verdict": "best",
+          "outcome": "The owner verifies the original finding is resolved and that copies have not preserved the same scope gap.",
+          "explain": "A disposition is incomplete if a backup or replica still places the data outside the approved boundary. Retain the follow-up discovery result and copy-location evidence."
+        },
+        {
+          "label": "Close the finding as soon as the primary object is no longer visible in the original bucket.",
+          "verdict": "avoid",
+          "outcome": "The team may miss retained copies or lack evidence that the final disposition followed policy.",
+          "explain": "A single object view does not prove that discovery is clear across copies or that the required retention action was recorded. Verify the disposition and retain evidence before closure."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Mixing regulated and ordinary data in shared buckets, which expands audit scope to everything.
 - Running data discovery once before an audit and missing sensitive data that arrives later.
 - Treating a vulnerability scan report as remediation, with findings ageing past audit deadlines.
 - Keeping backups and replicas outside the approved Regions while the primary stays in scope.
 - Using break glass access routinely with no alarm or post use review.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Segregate regulated data into dedicated accounts with stricter preventive controls.
 - Map each framework requirement to a mechanism, a detective control and retained evidence.
 - Run Macie discovery continuously and remediate out of scope sensitive data.
 - Govern retention, Object Lock, backup copies and secure deletion per dataset.
 - Keep evidence continuous so audits sample history instead of triggering projects.
+:::
 
 ## Summary
 

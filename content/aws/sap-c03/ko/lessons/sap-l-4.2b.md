@@ -1,14 +1,60 @@
 ---
 id: sap-l-4.2b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-4.2
 lang: ko
-title: "재난 복구 구현: DNS 장애 조치, 리전 간 데이터 및 복구 런북"
-summary: "DNS TTL은 클라이언트가 장애 조치를 존중하는 속도를 결정합니다. 상태 검사는 포트 열림이 아닌 실제 준비를 프로브해야 합니다. 펜싱 없는 승격은 분리 뇌 데이터 위험을 만듭니다. 변경 제어 런북이 즉흥 복구를 이깁니다. 주 리전 복귀가 설계 일부입니다."
+title: '재난 복구 구현: DNS 장애 조치, 리전 간 데이터 및 복구 런북'
+summary: DNS TTL은 클라이언트가 장애 조치를 존중하는 속도를 결정합니다. 상태 검사는 포트 열림이 아닌 실제 준비를 프로브해야 합니다. 펜싱 없는 승격은 분리 뇌 데이터 위험을 만듭니다. 변경 제어 런북이 즉흥 복구를 이깁니다. 주 리전 복귀가
+  설계 일부입니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html
+  title: Creating Amazon Route 53 health checks (AWS)
+  checked: 2026-12-10
+  expect:
+  - health checks
+  - failover
+- url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html
+  title: Choosing a routing policy (Amazon Route 53)
+  checked: 2026-12-10
+  expect:
+  - routing policy
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Welcome.html
+  title: Amazon Aurora (AWS)
+  checked: 2026-12-10
+  expect:
+  - amazon aurora
+  - aurora
+- url: https://docs.aws.amazon.com/aws-backup/latest/devguide/what-is-backup.html
+  title: What is AWS Backup (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws backup
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html
+  title: Replicating objects (Amazon S3)
+  checked: 2026-12-10
+  expect:
+  - replication
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-automation.html
+  title: AWS Systems Manager Automation (AWS)
+  checked: 2026-12-10
+  expect:
+  - automation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 두 번째 리전 웜 스탠바이 설계가 종이에 존재합니다. 연례 연습 중 DNS는 장애 주 지점을 20분간 가리켰고, 대안 데이터베이스는 프로덕션 스키마 변경에 뒤처졌으며, 운영자는 채팅 메시지에서 승격 단계를 즉흥으로 했습니다. 복구를 연습한 절차로 만드는 트래픽 장애 조치, 데이터 승격, 자동 런북 구현 규율이 필요합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -58,23 +104,71 @@ aws route53 create-health-check --caller-reference payments-primary-2026 --healt
 | 양쪽 리전 같은 파이프라인 | 대안 스키마 드리프트 | 배포 버전 패리티 보고서 |
 | 자동 승격 런북 | 압박 아래 즉흥 단계 | 시간 런북 실행 로그 |
 
-표는 이 레슨의 결정 지름길입니다. 시나리오를 표와 대조해 읽고, 익숙하게 들리는 행이 아니라 티켓에 명시된 제약에 맞는 행을 명시하십시오.
+:::predict 리전 훈련 중 스탠바이 포트가 열려 있어 Route 53 상태 확인은 통과했지만, 애플리케이션 준비 상태는 확인되지 않았고 복제 지연은 RPO 15분에 비해 22분입니다. 운영자는 스탠바이를 승격해야 할까요?
+아니요. 포트가 열렸다고 애플리케이션이 준비된 것은 아니며, 측정된 지연이 허용된 데이터 손실 목표를 초과합니다. 팀이 애플리케이션 준비 상태를 확인하고 지연 원인을 조사하는 동안 기본 시스템을 권위 있는 원본으로 유지하세요. 런북의 중단 기준을 적용하고, 승격 전에 이전 기본 시스템을 격리하세요. 데이터 소유자가 RPO 기준을 충족하는 측정 상태를 승인한 뒤에만 승격하세요. 감지, 결정, 승격, 클라이언트 복구 시간을 각각 기록하세요. DNS 변경만으로 위험한 데이터 승격이 안전해지지는 않습니다.
+:::
 
-## 흔한 실수
+```oca-lab
+{
+  "id": "sap-c03-dns-recovery-gate",
+  "type": "branch",
+  "title": "준비 상태와 데이터 안전성을 기준으로 리전 승격을 통제하세요",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "스탠바이 포트는 응답하지만 준비 상태 엔드포인트는 확인하지 않았고, 복제 지연은 RPO 15분에 비해 22분입니다. 사고 책임자는 어떻게 해야 할까요?",
+      "choices": [
+        {
+          "label": "기본 시스템을 권위 있는 원본으로 유지하고 애플리케이션 준비 상태를 확인한 다음, RPO 기준 안에서 지연을 해소하거나 명시적으로 승인하세요.",
+          "verdict": "best",
+          "outcome": "팀은 서비스 준비 상태와 측정된 복구 지점을 확인하는 동안 데이터의 권위 있는 원본을 분명하게 유지합니다.",
+          "explain": "승격에는 애플리케이션 준비 상태와 승인된 데이터 상태가 모두 필요합니다. 측정된 지연을 RPO 임계값과 비교하고 진행 전에 소유자의 결정을 기록하세요.",
+          "next": "second"
+        },
+        {
+          "label": "DNS 상태 확인에서 포트가 열려 있으므로 지금 승격하세요.",
+          "verdict": "avoid",
+          "outcome": "승격이 허용된 데이터 손실 범위를 넘는 동안 트래픽이 준비되지 않은 애플리케이션에 도달할 수 있습니다.",
+          "explain": "포트 확인은 애플리케이션 준비 상태를 입증하지 못하며, 22분의 지연은 RPO 15분을 벗어납니다. 런북 기준을 충족할 때까지 승격을 보류하세요."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "운영자가 스탠바이를 준비하는 동안 기본 리전이 다시 응답하기 시작했습니다. 스탠바이가 쓰기를 받기 전에 무엇을 해야 할까요?",
+      "choices": [
+        {
+          "label": "승인된 격리 절차로 이전 기본 시스템을 차단한 다음 승격 런북을 따르고 새 쓰기 시스템을 확인하세요.",
+          "verdict": "best",
+          "outcome": "전환 중 쓰기를 받을 권한이 있는 리전은 하나만 유지됩니다.",
+          "explain": "분리된 상태로 돌아온 기본 시스템은 서로 다른 쓰기를 만들 수 있습니다. 런북에 따라 스탠바이를 승격하기 전에 이전 쓰기 시스템을 격리한 다음 선택된 쓰기 시스템과 애플리케이션 경로를 확인해야 합니다."
+        },
+        {
+          "label": "DNS 캐시가 만료될 때까지 두 리전 모두 쓰기를 받게 한 다음 레코드를 비교하세요.",
+          "verdict": "avoid",
+          "outcome": "복구 과정에서 클라이언트가 하나의 엔드포인트로 모이기 전에 데이터가 분리될 수 있습니다.",
+          "explain": "DNS TTL은 데이터베이스 쓰기 시스템을 차단하지 않습니다. 승격 전에 승인된 격리 절차로 동시 쓰기를 막으세요."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 흔한 실수
 - 장애 조치 레코드 긴 TTL을 정하고 사용자가 장애 엔드포인트에 머무르면 DNS 탓합니다.
 - 적용 안 된 마이그레이션으로 프로덕션보다 스키마 뒤처진 대안 승격합니다.
 - 분할 주 지점 펜싱 없이 승격해 분기 쓰기를 만듭니다.
 - 버전 관리 런북 대신 채팅 메시지에 승격 단계를 유지합니다.
 - DNS와 애플리케이션 스케일링 테스트 안 되고 데이터베이스 복원만 연습합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 상태 검사와 짧은 TTL 값으로 트래픽 장애 조치를 구동합니다.
 - 드리프트 방지를 위해 하나의 파이프라인으로 양쪽 리전 배포하고 마이그레이션합니다.
 - 대안 승격 전에 옛 주 지점을 펜싱합니다.
 - 승격, 스모크 테스트, 알림을 자동 런북에 인코딩합니다.
 - 전체 경로 연습하고 단계별 달성 목표를 기록합니다.
+:::
 
 ## 요약
 

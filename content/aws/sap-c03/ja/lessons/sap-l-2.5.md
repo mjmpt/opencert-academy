@@ -1,13 +1,54 @@
 ---
 id: sap-l-2.5
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.5
 lang: ja
-title: "セキュリティと責任ある AI 制御：ガードレール、データ保護、モデルアクセス"
-summary: "ガードレールはプロンプトの外でポリシーを強制します。 機密データフィルタは両方向で識別子をマスクします。 テナント分離は検索、キャッシュ、ログで保たれなければなりません。 呼び出しログ記録は保持設計を必要とする機密ストアです。 モデルアクセスには、特権 API と同じ IAM 規律が必要です。"
+title: セキュリティと責任ある AI 制御：ガードレール、データ保護、モデルアクセス
+summary: ガードレールはプロンプトの外でポリシーを強制します。 機密データフィルタは両方向で識別子をマスクします。 テナント分離は検索、キャッシュ、ログで保たれなければなりません。 呼び出しログ記録は保持設計を必要とする機密ストアです。 モデルアクセスには、特権 API と同じ
+  IAM 規律が必要です。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html
+  title: Amazon Bedrock Guardrails (AWS)
+  checked: 2026-12-10
+  expect:
+  - guardrails
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+  title: Amazon Bedrock overview (AWS)
+  checked: 2026-12-10
+  expect:
+  - bedrock
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/overview.html
+  title: AWS Key Management Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws key management service
+  - aws kms
+- url: https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html
+  title: What is IAM Identity Center (AWS)
+  checked: 2026-12-10
+  expect:
+  - iam identity center
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html
+  title: AWS WAF (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws waf
+  - firewall manager
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## シナリオ
-
+:::brief シナリオ
 ある銀行は基盤モデル上に構築した顧客チャットアシスタントをパイロットしています。コンプライアンスは、モデルが顧客データを別の顧客へ漏らしたり、与えるべきでない有害な、あるいは投資助言を生んだり、プロンプトをログへ漏らしたりすることを心配しています。パイロットはユーザーテキストをサードパーティモデルプロバイダーへ送ります。データを守り、出力を制約し、監査トレイルを残すモデルコール周辺の制御が必要です。
+:::
 
 ## 押さえておくべきこと
 
@@ -58,23 +99,25 @@ aws bedrock-runtime invoke-model --cli-binary-format raw-in-base64-out --model-i
 | 文書内プロンプトインジェクション | コードでの指示階層とツール検証 | 敵対的評価セット結果 |
 | エンドポイントを通じたコスト悪用 | テナントごとのスロットルと支出アラーム | テナントとモデルバージョンごとの使用量記録 |
 
-この表がこのレッスンの意思決定の近道です。シナリオを表に照らして読み直し、チケットに記載された制約に合う行の名前を挙げてください。最も聞き慣れた行ではありません。
+:::predict アシスタントのガードレールはモデル出力内の顧客識別情報をマスクしますが、アプリケーションログには元のプロンプトが広く読めるバケットに保存されています。どの統制上の問題を修正すべきですか？
+プロンプトログを独立した機密データ保管先として扱います。可能であれば呼び出し前に識別情報を最小化またはマスクし、ログへのアクセスを必要とする運用ロールに制限して、保管先を暗号化し、承認済みの期間だけ保持します。この用途で呼び出しログが必要か確認し、メタデータや伏字化した記録で監査要件を満たせるなら、プロンプト全文を保管しないようにします。出力フィルターは顧客に見える内容を保護しますが、アプリケーションが書き込んだコピーを後から保護するものではありません。検索とログ記録でテナント分離を検証し、不要な顧客テキストを露出させずにモデルとガードレールのバージョンを監査記録に残します。
+:::
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - 有害または規制出力に対する唯一の制御としてシステムプロンプトに頼ること。
 - 広い読み取りアクセスを持つ一般バケットへプロンプトと応答全体を記録すること。
 - テナントをまたいで検索コンテキストやキャッシュをフィルタリングなしに共有すること。
 - 本番で開発ロールへモデル呼び出し権を広く付与すること。
 - キルスイッチ、ロールバックバージョン、敵対的テストセットなしに起動すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Bedrock Guardrails でコンテンツ、トピック、機密データ、グラウンディングポリシーを強制します。
 - IAM でモデルアクセスを特定モデル、ガードレール、サービスロールへスコープします。
 - モデルへ送るデータを最小化しマスクし、ログ保持を意図的に管理します。
 - テナントごとにスロットリングし、支出とガードレール介入にアラームを付けます。
 - 敵対的およびテナント間ケースをテストし、ロールバックキルスイッチを保持します。
+:::
 
 ## まとめ
 

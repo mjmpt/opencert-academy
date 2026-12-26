@@ -1,13 +1,55 @@
 ---
 id: sap-l-1.4b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-1.4
 lang: ja
-title: "安全なネットワーク設計：セグメンテーション、ロードバランシング、DNS"
-summary: "セキュリティグループはグループを参照し、NACL はサブネットを順序でフィルタリングします。 ALB は HTTP を賢くルーティングし、NLB は大規模に TCP と UDP を転送します。 負荷テストとヘルスチェックのパスは、実際のアプリケーション準備状態を反映しなければなりません。 フェイルオーバールーティングは、TTL 値がクライアントの迅速な移動を可能にする場合にのみ役立ちます。 管理は開いたポートではなく、マネージドセッションアクセスの背後に置かれます。"
+title: 安全なネットワーク設計：セグメンテーション、ロードバランシング、DNS
+summary: セキュリティグループはグループを参照し、NACL はサブネットを順序でフィルタリングします。 ALB は HTTP を賢くルーティングし、NLB は大規模に TCP と UDP を転送します。 負荷テストとヘルスチェックのパスは、実際のアプリケーション準備状態を反映しなければなりません。
+  フェイルオーバールーティングは、TTL 値がクライアントの迅速な移動を可能にする場合にのみ役立ちます。 管理は開いたポートではなく、マネージドセッションアクセスの背後に置かれます。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/what-is-load-balancer.html
+  title: Application Load Balancer (Elastic Load Balancing)
+  checked: 2026-12-10
+  expect:
+  - elastic load balancing
+- url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html
+  title: Choosing a routing policy (Amazon Route 53)
+  checked: 2026-12-10
+  expect:
+  - routing policy
+- url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html
+  title: Creating Amazon Route 53 health checks (AWS)
+  checked: 2026-12-10
+  expect:
+  - health checks
+  - failover
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html
+  title: What is Amazon VPC (AWS)
+  checked: 2026-12-10
+  expect:
+  - virtual private cloud
+  - amazon vpc
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html
+  title: AWS WAF (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws waf
+  - firewall manager
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## シナリオ
-
+:::brief シナリオ
 あるプラットフォームチームは、すべてのサーバーが他のすべてのサーバーに到達でき、データベースが VPC 全体からの接続を受け付け、パブリック Web 層がパブリックアドレスを持つ単一インスタンスを通して露出していることを発見します。トラフィックのスパイクがサイトを停止させます。ロードバランサーがないためです。2 大陸のユーザーは 1 つのオリジンから遅い応答を受け取ります。層設計に合うセグメンテーション、ロードバランシング、DNS ベースのトラフィック誘導が必要です。
+:::
 
 ## 押さえておくべきこと
 
@@ -56,23 +98,29 @@ aws route53 create-health-check --caller-reference primary-web-2026-12 \
 | Network Load Balancer | レイヤー 4、TCP と UDP | 極端な接続率と送信元 IP のニーズ |
 | Route 53 フェイルオーバーポリシー | ヘルスチェックで駆動される DNS 回答 | ユーザーを障害エンドポイントから離す誘導 |
 
-この表がこのレッスンの意思決定の近道です。シナリオを表に照らして読み直し、チケットに記載された制約に合う行の名前を挙げてください。最も聞き慣れた行ではありません。
+### レビュー例: 各層に、その層で理解できる境界を適用させる
 
-## よくある落とし穴
+プラットフォームの証拠から、内部通信が無制限であること、データベースルールの範囲が広すぎること、そして大陸をまたぐ利用者に単一の公開インスタンスでサービスを提供していることが分かります。これらを別々のレビュー指摘として扱います。ステートフルなワークロード間の関係はセキュリティグループで表します。アプリケーショングループはロードバランサーグループからの通信を受け取り、データベースグループはアプリケーショングループからのデータベースポートへの通信を受け入れます。ネットワークACLは、戻り通信への影響も含めた、サブネット単位の大まかなステートレス制御に限って使います。HTTPのパスルーティング、ターゲットのヘルスチェック、WAF連携が必要なら、WebサービスをApplication Load Balancerの背後に配置します。ターゲットを複数のゾーンに分散し、管理された負荷テストでターゲットの健全性とスケーリングの動作を確認します。地域間の要件には、実際の目的に合うRoute 53ルーティングポリシーを選びます。利用できないエンドポイントへのヘルスチェックによるフェイルオーバーか、地域間の利用者遅延が問題なら適切なレイテンシーベースの振り分けを選択します。DNSのヘルスチェック応答だけでは不健全なオリジンは修復されないため、ヘルスチェックと代替デプロイ先を検証します。ロードバランサーだけでグローバルな可用性が解決したと主張するのではなく、ルールの確認、健全なターゲットの証拠、地域ごとの応答時間を添えてチケットを完了します。
 
+:::predict データベースはすべてのVPCホストからの接続を受け入れ、唯一の公開Webサーバーはトラフィック急増で停止し、遠隔地の利用者から応答が遅いと報告されています。レビューでは何を変更し、何を検証すべきですか。
+データベースへの受信通信をアプリケーションセキュリティグループに限定し、健全なアプリケーションターゲットを複数ゾーンのApplication Load Balancerの背後に配置します。ヘルスチェック済みのエンドポイントや地域別の遅延データを使い、適切なRoute 53ポリシーを選びます。ターゲットの健全性、意図しないデータベース経路が拒否されること、両地域での利用者応答を検証します。
+:::
+
+:::warning よくある落とし穴
 - ネットワーク ACL に属する広いサブネットブロックにセキュリティグループを使い、あるいは逆の層を習慣で使うこと。
 - セキュリティグループがチュートリアルからコピーされたため、データベースが VPC 全体から到達可能なままにすること。
 - 状態の外部化を避けるためにスティッキーセッションを選択し、インスタンスの自由な置換を失うこと。
 - フェイルオーバーレコードに長い DNS TTL 値を設定すること。ヘルスチェックがトリップした後もユーザーが障害エンドポイントに留まります。
 - ヘルスチェックを持つロードバランサーを前に置く代わりに、単独インスタンスをパブリックに露出させること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 層ルールにはステートフルなセキュリティグループを、サブネットガードレールにはステートレスな NACL を使ってセグメント化します。
 - HTTP レイヤー 7 のニーズには ALB、レイヤー 4 スケールには NLB、アプライアンス挿入には GWLB を選択します。
 - ロードバランサーに意味のあるヘルスチェックと、ゾーンをまたぐターゲットグループを与えます。
 - Route 53 ルーティングポリシーを、ヘルスチェックと短いフェイルオーバー TTL 値と併用します。
 - レイヤー 7 の Web 攻撃保護のために、ロードバランサーに WAF をアタッチします。
+:::
 
 ## まとめ
 

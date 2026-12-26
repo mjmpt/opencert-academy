@@ -33,9 +33,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 An order processing platform polls a database every minute to find new orders. At month end the poller falls behind, duplicate orders appear when two workers read the same row, and a slow payment provider blocks the whole flow because every step waits in one synchronous chain. The team wants the platform to absorb bursts, process each order once, and let a downstream failure in one step retry without stopping unrelated orders. You need a design that scales horizontally and decouples the steps.
+:::
 
 ## What you need to know
 
@@ -88,23 +88,75 @@ Step 4: test the failure cases that motivated the redesign. Stop the payment ste
 | Orchestrated workflow | Many steps with retries and a visible history | State size limits and long running step design |
 | Database polling | Legacy constraint leaves no alternative | Wasted queries and duplicate reads |
 
-The table is the decision shortcut for this lesson. Read the scenario back against it and name the row that matches the constraint stated in the ticket, not the row that sounds most familiar.
+### Worked review: verify the order boundary at every handoff
 
-## Common pitfalls
+The reported duplicate is evidence that the present database poll does not define a safe ownership boundary. A queue can absorb a burst and let payment work retry independently, but message delivery alone does not guarantee that a business effect occurs once. Give each order a stable identifier, make the consumer record or check that identifier before applying the effect, and make a repeated delivery return the already known result. In a staging rehearsal, pause the payment dependency while continuing to accept new orders; queue depth and oldest-message age should rise visibly, while unrelated orders remain accepted. Restore the dependency and verify workers drain the backlog without creating duplicate charges. Also inspect the dead-letter path for a deliberately invalid message and confirm an operator can identify, correct, and replay it under the documented procedure. These checks connect horizontal scaling and decoupling to observable behavior. They avoid treating a queue, retry setting, or workflow diagram as proof of exactly-once business processing.
 
+:::predict At month end the order queue grows while payment calls time out, and replaying one message creates a second order record; what should the team change and measure before rollout?
+Give every order a stable idempotency key and make the consumer detect an already completed effect before writing or charging again. Keep payment retries isolated from intake, monitor oldest-message age and queue depth, and rehearse a dependency outage followed by backlog recovery to confirm unrelated orders continue and duplicates do not recur.
+:::
+
+```oca-lab
+{
+  "id": "sap-c03-order-decoupling-recovery",
+  "type": "branch",
+  "title": "Keep order intake available during a payment outage",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The monthly import raises order volume, payment requests time out, and database polling has begun to lag. What is the first design action?",
+      "choices": [
+        {
+          "label": "Put accepted orders on a queue with stable order IDs, then let payment workers retry independently.",
+          "verdict": "best",
+          "outcome": "Intake can acknowledge durable work while a payment slowdown is isolated to its consumer backlog.",
+          "explain": "A queue absorbs bursts and separates the caller from a downstream dependency. Stable IDs are needed because retries or duplicate delivery can still occur.",
+          "next": "second"
+        },
+        {
+          "label": "Increase the polling rate and extend the synchronous request timeout so each order waits for payment.",
+          "verdict": "avoid",
+          "outcome": "More database reads add pressure while callers remain coupled to the provider that is already timing out.",
+          "explain": "Faster polling does not fix contention between workers and longer waits do not isolate payment failure. Decoupled work and controlled retries address the evidence."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "After queueing, the same order message is delivered again during recovery. Which verification belongs in the consumer?",
+      "choices": [
+        {
+          "label": "Assume the queue guarantees one delivery and close the incident if the message is acknowledged.",
+          "verdict": "avoid",
+          "outcome": "A duplicate can still reach the consumer, and an acknowledgement does not prove that the order was processed once.",
+          "explain": "The application must tolerate duplicate delivery rather than infer an exactly-once business result from queue acknowledgement. Verify the effect and its idempotency record."
+        },
+        {
+          "label": "Check a stable idempotency record before applying the order or payment effect, and inspect backlog age during replay.",
+          "verdict": "best",
+          "outcome": "The repeat delivery does not repeat the business effect, and operators can see whether recovery is draining the queue.",
+          "explain": "Queue delivery and retries can repeat a message. The consumer must make repeated processing safe, while age and depth show the state of recovery."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Keeping session or uploaded files on local disk, which blocks horizontal scaling and loses data when an instance is replaced.
 - Assuming a standard queue delivers exactly once. It does not, so non idempotent consumers create duplicate orders.
 - Setting a visibility timeout shorter than processing time, which redelivers a message while it is still being worked on.
 - Scaling only on CPU and missing the real signal, which is queue depth and age.
 - Letting a slow downstream step block intake, instead of isolating it behind its own queue with retries.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Make application tiers stateless so instances can be added, removed and replaced freely.
 - Use queues to absorb bursts and topics or event buses to fan out without coupling publishers to consumers.
 - Design idempotent consumers, dead letter queues and visibility timeouts for message systems.
 - Scale consumers from queue signals and web tiers from request load, with cost protecting maximums.
 - Reserve synchronous calls for interactions where the caller truly needs the answer.
+:::
 
 ## Summary
 

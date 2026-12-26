@@ -29,9 +29,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Engineers build each environment by hand in the console. Production was patched in place during an incident, staging differs from production in undocumented ways, and a new account takes six weeks of tickets to reach a known state. You need infrastructure as code design with reviewed templates, parameterised environments and reusable modules that make environments reproducible.
+:::
 
 ## What you need to know
 
@@ -81,23 +81,25 @@ Step 4: enable drift detection on a schedule, alert on drift, and correct drift 
 | Change sets and scanning | Preview and policy check before applying | Surprise destructive updates to production |
 | Scheduled drift detection | Console edits become visible defects | Production patched in place and forgotten |
 
-The table is the decision shortcut for this lesson. Read the scenario back against it and name the row that matches the constraint stated in the ticket, not the row that sounds most familiar.
+:::predict A reviewed template change proposes a public storage setting and embeds a database password as a parameter default. What should the reviewer require before approving the infrastructure change?
+Reject the public exposure unless an approved requirement justifies it, and remove the password from the template. Put the secret in a managed secrets store and grant the deployment or workload role only the access it needs. Review the change set for its actual resource impact, validate the template and policy checks, then promote the same reviewed artefact through the environments. Parameters should express non-secret environment variation. The template and its change history remain the auditable source of truth.
+:::
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Building production in the console and documenting it afterwards from memory.
 - Forking a template per environment until staging and production encode different systems.
 - Storing database passwords as plain template parameters in version control.
 - Applying stack updates without change sets on stateful production resources.
 - Accepting drift as normal instead of correcting it through the template.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define infrastructure in reviewed, parameterised templates under version control.
 - Compose stacks by layer with outputs flowing to consuming stacks.
 - Deploy baselines across accounts and Regions with StackSets.
 - Validate, scan and preview changes with change sets before applying.
 - Detect and correct drift on a schedule.
+:::
 
 ## Summary
 

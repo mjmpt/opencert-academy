@@ -1,13 +1,60 @@
 ---
 id: sap-l-3.4
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-3.4
 lang: ja
-title: "ストレージとデータベースコストの最適化：ライフサイクル、クラス、エンジン経済学"
-summary: "ストレージクラス価格単独では総コストを決して決定しません。 ライフサイクルルールは最低課金期間を尊重しなければなりません。 孤立したスナップショットとボリュームは純粋に請求されるだけで価値のないものです。 Aurora I/O Optimized は I/O 料金ゼロと引き換えにストレージ価格をトレードオフします。 DynamoDB 課金モードはトラフィック予測可能性に従います。"
+title: ストレージとデータベースコストの最適化：ライフサイクル、クラス、エンジン経済学
+summary: ストレージクラス価格単独では総コストを決して決定しません。 ライフサイクルルールは最低課金期間を尊重しなければなりません。 孤立したスナップショットとボリュームは純粋に請求されるだけで価値のないものです。 Aurora I/O Optimized は I/O 料金ゼロと引き換えにストレージ価格をトレードオフします。
+  DynamoDB 課金モードはトラフィック予測可能性に従います。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+  title: Understanding and managing Amazon S3 storage classes (AWS)
+  checked: 2026-12-10
+  expect:
+  - storage class
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html
+  title: Managing the lifecycle of objects (Amazon S3)
+  checked: 2026-12-10
+  expect:
+  - lifecycle
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html
+  title: What is Amazon Relational Database Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - relational database service
+  - amazon rds
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Welcome.html
+  title: Amazon Aurora (AWS)
+  checked: 2026-12-10
+  expect:
+  - amazon aurora
+  - aurora
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Welcome.html
+  title: Amazon DynamoDB (AWS)
+  checked: 2026-12-10
+  expect:
+  - dynamodb
+- url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html
+  title: Amazon EBS volumes (AWS)
+  checked: 2026-12-10
+  expect:
+  - ebs volumes
+  - amazon ebs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## シナリオ
-
+:::brief シナリオ
 ストレージとデータベース料金が今やコンピューティングを超えています。1 つの S3 バケットが頻繁アクセス クラスに 7 年分オブジェクトを保持し、数千の未アタッチ EBS スナップショットが蓄積し、DynamoDB テーブルは平坦で安定したトラフィックにオンデマンド料金を支払い、Aurora I/O 料金が財務レビューを驚かせています。各データセットを最も安く正しいストレージ挙動に合わせるライフサイクルとエンジン経済学が必要です。
+:::
 
 ## 押さえておくべきこと
 
@@ -57,23 +104,72 @@ aws s3api put-bucket-lifecycle-configuration --bucket example-archive --lifecycl
 | I/O 重い Aurora クラスター | I/O Optimized 価格オプション | ストレージ価格上昇対 I/O 節約クロスオーバー |
 | 安定した高ボリューム DynamoDB | 自動スケーリング付きプロビジョンドモード | 余裕計画なしスパイクのスロットリング |
 
-この表がこのレッスンの意思決定の近道です。シナリオを表に照らして読み直し、チケットに記載された制約に合う行の名前を挙げてください。最も聞き慣れた行ではありません。
+:::predict S3 の一覧には数か月間読み取られていないオブジェクトが多数ありますが、アプリケーションチームは復元時間要件を測定しておらず、一部のオブジェクトは監査で取得される可能性があります。移行する前にストレージ所有者は何をすべきですか。
+アプリケーションおよび監査の所有者とアクセスと保持の要件を測定し、取得料金と最小保存期間を含めて候補ストレージクラスを比較します。対象を限定したライフサイクル規則を試験し、広く適用する前に取得動作を確認します。
+:::
 
-## よくある落とし穴
+```oca-lab
+{
+  "id": "sap-l-3.4-branch",
+  "type": "branch",
+  "title": "ライフサイクル提案を確認する",
+  "prompt": "各判断点の証拠を読み、それに合った対応を選びます。",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "一覧では読み取り頻度の低いオブジェクト群が示されていますが、監査時の取得要件と復元時間は文書化されていません。ストレージ所有者はどうすべきですか。",
+      "choices": [
+        {
+          "label": "オブジェクトが古いため、ただちにバケット全体をアーカイブクラスへ移行する。",
+          "verdict": "avoid",
+          "outcome": "バケット全体の変更により、未確認の監査アクセス要件を満たせなかったり、取得料金が発生したりする可能性があります。",
+          "explain": "オブジェクトの経過期間だけでは、取得頻度、保持義務、復元時間要件は分かりません。クラスを選ぶ前に確認します。"
+        },
+        {
+          "label": "保持要件と取得要件を確認し、保存と取得の総費用を比較した後、範囲を限定したライフサイクル規則を試験します。",
+          "verdict": "best",
+          "outcome": "限定的な試験により、広い移行の前に既知の要件に照らして費用と取得動作を確認できます。",
+          "explain": "保存、取得、最小期間、早期削除の費用を含め、対象を絞ったオブジェクト群で規則を検証します。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "いくつかのスナップショットには所有者が記載されていませんが、ある復旧計画は最近のスナップショット連鎖に依存しています。スナップショットを期限切れにする前に、所有者は何をすべきですか。",
+      "choices": [
+        {
+          "label": "所有者が記載されていないスナップショットを削除して、すぐにストレージ費用を削減する。",
+          "verdict": "avoid",
+          "outcome": "所有者不明のスナップショットもワークロードの復旧計画を支える可能性があるため、即時削除では必要な復元ポイントを失うおそれがあります。",
+          "explain": "スナップショットをワークロードと復旧目標に対応付け、必要な復元ポイントを検証し、孤立候補を期限切れにする前に所有者を確認します。"
+        },
+        {
+          "label": "スナップショットをワークロードと復旧目標に対応付け、必要な復元ポイントを検証し、孤立候補を期限切れにする前に所有者を確認します。",
+          "verdict": "best",
+          "outcome": "復旧に必要なスナップショット連鎖は保護され、実際に孤立した候補だけが期限切れ検討の対象になります。",
+          "explain": "期限切れポリシーを適用する前に、復旧計画に照らして復元ポイントと所有者を確認します。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning よくある落とし穴
 - 推測スケジュールでオブジェクトをアーカイブクラスへ移し、取得料金が節約を超えること。
 - 不可視に課金される未完了マルチパートアップロードと非現行バージョンを忘れること。
 - 削除が危険に感じられるため、期限ポリシーなしにすべてのスナップショットを永久保持すること。
 - 容量予約が割り引く平坦トラフィックにオンデマンド DynamoDB 料金を支払うこと。
 - どちらも必要としない dev ワークロードに習慣で Multi-AZ とレプリカを適用すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ライフサイクル遷移を書く前にアクセスパターンを測定します。
 - ストレージ計算に取得料金、最低期間、早期削除影響を含めます。
 - ポリシーごとに孤立ボリューム、スナップショット、バージョン、マルチパートアップロードを期限切れにします。
 - 計測した I/O とトラフィック形状からデータベース価格オプションを選択します。
 - 利用データからブロックボリュームとキャッシュノードをライツサイズします。
+:::
 
 ## まとめ
 

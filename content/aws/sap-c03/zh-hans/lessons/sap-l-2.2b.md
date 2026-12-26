@@ -1,14 +1,54 @@
 ---
 id: sap-l-2.2b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.2
 lang: zh-hans
-title: "证书、机密与传输中加密：ACM、Secrets Manager 与 TLS"
-summary: "ACM 免除 AWS 资源上手工证书续期。 Secrets Manager 轮换凭证，应用运行时获取它们。 轮换只有客户端可靠刷新凭证时才有效。 传输中加密须覆盖内部段而非仅边缘。 Parameter Store 适合配置，Secrets Manager 适合轮换凭证。"
+title: 证书、机密与传输中加密：ACM、Secrets Manager 与 TLS
+summary: ACM 免除 AWS 资源上手工证书续期。 Secrets Manager 轮换凭证，应用运行时获取它们。 轮换只有客户端可靠刷新凭证时才有效。 传输中加密须覆盖内部段而非仅边缘。 Parameter Store 适合配置，Secrets Manager 适合轮换凭证。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html
+  title: What is AWS Certificate Manager (AWS)
+  checked: 2026-12-10
+  expect:
+  - certificate manager
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html
+  title: What is AWS Secrets Manager (AWS)
+  checked: 2026-12-10
+  expect:
+  - secrets manager
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/overview.html
+  title: AWS Key Management Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws key management service
+  - aws kms
+- url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html
+  title: What is Amazon CloudFront (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudfront
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html
+  title: AWS WAF (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws waf
+  - firewall manager
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一个客户门户以复制到每台 Web 服务器的证书文件终止 TLS。上季度过期证书引发中断，数据库密码在部署包的属性文件中，内部 API 在服务间仍接受 HTTP 调用。您需要证书生命周期、机密轮换和传输加密设计，免除手工文件处理。
+:::
 
 ## 核心知识
 
@@ -58,23 +98,25 @@ aws secretsmanager create-secret --name finance/prod/db --description "Finance p
 | 内部服务加密 | 经校验证书和严格策略的 HTTPS | 假定 VPC 内明文安全 |
 | 混合链路保护 | VPN IPsec 或私有 Direct Connect 路径 | 互联网明文路径上的敏感流量 |
 
-该表是本课的决策捷径。请对照场景重读此表，并写出与工单中所述约束匹配的那一行，而不是最熟悉的那一行。
+:::predict 中央出站流量检查账户报告设备运行正常，但某工作负载子网的路由表将新流量直接发送到 NAT 网关。操作人员应从哪里着手？
+从工作负载路由表入手，追踪发往目标地址的实际路径。设备运行正常并不能证明子网使用了检查路径。对照路由表、网关或传输连接，以及返回路由，再按获批的回退方案进行受控路由修正。确认返回流量路径对称，并在变更后检查流量记录。仅在有记录说明其用途时保留 NAT 网关，并确保它无法绕过预期的检查边界。证据应标明源子网、目标类别、下一跳和观测到的路径，以便团队证明架构落实了获批的出站流量设计。
+:::
 
-## 常见误区
-
+:::warning 常见误区
 - 逐服务器手工续期证书，直到一次到期引发中断。
 - 引入机密存储后仍在部署包保留数据库密码。
 - 轮换机密却不设计池化客户端连接如何学习新值。
 - 边缘终止 TLS 就称全路径加密，而内部调用仍是明文。
 - 给每应用角色在全部机密授宽泛 secretsmanager:GetSecretValue。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 在负载均衡器和分发上用 ACM 托管证书，配现代 TLS 策略。
 - 在 Secrets Manager 存凭证，带 KMS 保护和经测试轮换。
 - 按 IAM 角色作用域机密取回，每应用一个机密。
 - 为每段设计传输中加密，包括内部调用。
 - 监控导入证书到期和轮换失败。
+:::
 
 ## 总结
 

@@ -1,14 +1,54 @@
 ---
 id: sap-l-5.2
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-5.2
 lang: es
-title: "Diseño de canalizaciones CI/CD: etapas, estrategias de despliegue y reversión"
-summary: "CI construye procedencia; CD promueve el artefacto probado. Blue green intercambia entornos completos; canary desplaza porcentajes medidos. Las rutas de reversión difieren por estrategia y deben diseñarse. Las alarmas, no los temporizadores, deben guiar la progresión canary. El diseño de esquema decide si la reversión es real."
+title: 'Diseño de canalizaciones CI/CD: etapas, estrategias de despliegue y reversión'
+summary: CI construye procedencia; CD promueve el artefacto probado. Blue green intercambia entornos completos; canary desplaza porcentajes medidos.
+  Las rutas de reversión difieren por estrategia y deben diseñarse. Las alarmas, no los temporizadores, deben guiar la progresión canary. El diseño
+  de esquema decide si la reversión es real.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html
+  title: What is AWS CodePipeline (AWS)
+  checked: 2026-12-10
+  expect:
+  - codepipeline
+- url: https://docs.aws.amazon.com/codebuild/latest/userguide/welcome.html
+  title: AWS CodeBuild (AWS)
+  checked: 2026-12-10
+  expect:
+  - codebuild
+- url: https://docs.aws.amazon.com/codedeploy/latest/userguide/welcome.html
+  title: What is CodeDeploy (AWS)
+  checked: 2026-12-10
+  expect:
+  - codedeploy
+- url: https://docs.aws.amazon.com/codeartifact/latest/ug/welcome.html
+  title: AWS CodeArtifact (AWS)
+  checked: 2026-12-10
+  expect:
+  - codeartifact
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html
+  title: What is Amazon API Gateway (AWS)
+  checked: 2026-12-10
+  expect:
+  - api gateway
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Las liberaciones son cargas manuales a servidores los viernes por la tarde. Las construcciones ocurren en un portátil de desarrollo, la reversión significa restaurar la copia de la semana pasada del sistema de archivos del servidor, y una liberación mala llegó a cada cliente a la vez. Usted necesita un diseño de canalización con construcción y pruebas automáticas, estrategias de despliegue por etapas y reversión medida que vuelvan la liberación rutinaria y reversible.
+:::
 
 ## Lo que necesita saber
 
@@ -58,23 +98,71 @@ Paso 4: limite roles de canalización y despliegue por etapa, firme o verifique 
 | Alias Lambda ponderado | Enrutamiento por porcentaje entre versiones | Desplazar pesos de vuelta al instante |
 | Carga manual big bang | Todo cambia para todas a la vez | Restauración de copia del sistema de archivos bajo presión |
 
-La tabla es el atajo de decisión de esta lección. Vuelva a leer el escenario contra ella y nombre la fila que coincide con la restricción indicada en el ticket, no la fila que suena más familiar.
+:::predict Una compilación piloto supera las pruebas, pero la alarma de errores de producción rebasa el umbral acordado durante el primer segmento de tráfico. ¿Debería la canalización avanzar al siguiente porcentaje cuando venza un temporizador?
+No. Detenga la promoción e inicie la reversión diseñada o el retorno del tráfico según la alarma. Conserve la procedencia de la compilación, la marca del despliegue y el intervalo de la alarma para que el equipo compare el candidato con el artefacto anterior. Avance solo cuando el candidato supere las condiciones de estado definidas con tráfico representativo. Confirme que los cambios en los esquemas de bases de datos y mensajes sigan siendo compatibles con la ruta de reversión, ya que revertir la aplicación no puede deshacer un cambio de datos incompatible. Un temporizador mide el tiempo transcurrido, no el estado del servicio.
+:::
 
-## Errores comunes
+```oca-lab
+{
+  "id": "sap-c03-canary-rollback-gates",
+  "type": "branch",
+  "title": "Detenga la promoción piloto cuando fallen las pruebas de estado",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "El primer segmento piloto de producción rebasa la alarma de errores acordada, aunque la compilación y sus pruebas hayan pasado. ¿Debería la canalización avanzar al vencer el temporizador?",
+      "choices": [
+        {
+          "label": "Avanzar según el calendario porque el candidato superó CI y el piloto se ejecutó durante el tiempo previsto.",
+          "verdict": "avoid",
+          "outcome": "Más personas usuarias reciben un candidato que ya incumple la condición de estado de producción.",
+          "explain": "El tiempo transcurrido y el éxito de CI no anulan una alarma de producción que está fallando. Detenga la promoción y use la reversión diseñada o devuelva el tráfico."
+        },
+        {
+          "label": "Detenga la promoción, conserve las pruebas de la alarma y el despliegue, y devuelva el tráfico mediante la ruta de reversión probada.",
+          "verdict": "best",
+          "outcome": "El piloto permanece acotado y el equipo conserva pruebas para diagnosticar el candidato.",
+          "explain": "La progresión piloto se rige por el estado medido. Conserve la procedencia de la compilación, la marca del despliegue y el intervalo de la alarma; investigue antes de otra promoción.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "La reversión de la aplicación está lista, pero el candidato también cambió un esquema de base de datos. ¿Qué condición debería verificar la persona responsable de la versión?",
+      "choices": [
+        {
+          "label": "Suponer que la reversión de la canalización restaura automáticamente la base de datos junto con el artefacto de la aplicación.",
+          "verdict": "avoid",
+          "outcome": "La versión podría dejar la aplicación anterior frente a un esquema que no puede usar.",
+          "explain": "Revertir el artefacto no implica revertir la base de datos. El diseño de la versión debe especificar por separado la compatibilidad del esquema y la recuperación de datos."
+        },
+        {
+          "label": "Confirme que el esquema siga siendo compatible con la versión anterior de la aplicación o que exista una ruta probada de recuperación de datos.",
+          "verdict": "best",
+          "outcome": "El plan de reversión contempla tanto el código de la aplicación como la estructura de datos que este lee.",
+          "explain": "Una reversión de la aplicación no puede deshacer por sí sola y de forma segura un esquema incompatible. Use un cambio de esquema gradual y compatible o demuestre una ruta de recuperación probada antes de la versión."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Errores comunes
 - Reconstruir el artefacto por entorno para que producción ejecute bits no probados.
 - Elegir blue green para una migración de base de datos cuyo cambio de esquema no puede revertirse por tráfico.
 - Promover canaries sin umbrales de alarma, así la progresión es un temporizador en lugar de evidencia.
 - Dar a la canalización un rol amplio de administradora compartido entre cada etapa.
 - Liberar el viernes desde un portátil con reversión definida como restauración de copia del servidor.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Construya una vez y promueva el artefacto idéntico entre etapas.
 - Asigne la estrategia de despliegue a necesidades de reversión y observación.
 - Someta la progresión a puertas de alarmas de error y latencia, con aprobación donde el riesgo exige.
 - Limite la identidad de canalización por etapa y proteja el linaje de artefactos.
 - Mantenga cambios de bases de datos compatibles hacia atrás para que la reversión de código siga siendo viable.
+:::
 
 ## Resumen
 

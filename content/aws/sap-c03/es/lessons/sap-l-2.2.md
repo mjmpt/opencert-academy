@@ -1,14 +1,50 @@
 ---
 id: sap-l-2.2
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.2
 lang: es
-title: "Cifrado y gestión de claves con AWS KMS: claves, grants y cifrado en sobre"
-summary: "Las claves KMS cifran claves de datos; las claves de datos cifran datos. La política de clave más la política de IAM deciden juntas el acceso de descifrado. La rotación automática recifra claves de datos sin cambios en la aplicación. Desactivar una clave vuelve sus datos no disponibles hasta reactivarla. Las claves separadas preservan límites de entorno y clasificación."
+title: 'Cifrado y gestión de claves con AWS KMS: claves, grants y cifrado en sobre'
+summary: Las claves KMS cifran claves de datos; las claves de datos cifran datos. La política de clave más la política de IAM deciden juntas el
+  acceso de descifrado. La rotación automática recifra claves de datos sin cambios en la aplicación. Desactivar una clave vuelve sus datos no
+  disponibles hasta reactivarla. Las claves separadas preservan límites de entorno y clasificación.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/overview.html
+  title: AWS Key Management Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws key management service
+  - aws kms
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html
+  title: AWS KMS concepts (AWS)
+  checked: 2026-12-10
+  expect:
+  - kms keys
+- url: https://docs.aws.amazon.com/cloudhsm/latest/userguide/overview.html
+  title: AWS CloudHSM (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudhsm
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html
+  title: What is AWS Secrets Manager (AWS)
+  checked: 2026-12-10
+  expect:
+  - secrets manager
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un sistema financiero guarda tokens adyacentes a tarjetas en RDS y archivos en S3. El ajuste de cifrado por defecto existe en algunos recursos pero no en otros, el equipo de aplicación comparte una clave KMS entre desarrollo y producción, y una persona auditora pregunta quién puede descifrar, cómo rotan las claves y qué ocurre si una clave se desactiva durante un incidente. Usted necesita un diseño de gestión de claves que separe entornos, imponga el mínimo privilegio sobre claves y explique el cifrado en sobre.
+:::
 
 ## Lo que necesita saber
 
@@ -59,23 +95,71 @@ Paso 4: ensaye la ruta de incidente. Desactive la clave de staging en un game da
 | Almacén externo de claves | Material de clave externo con interfaz KMS | Custodia ligada a un entorno externo de HSM |
 | Clave compartida entre entornos | Nada útil | Evítela: colapsa la separación de entornos |
 
-La tabla es el atajo de decisión de esta lección. Vuelva a leer el escenario contra ella y nombre la fila que coincide con la restricción indicada en el ticket, no la fila que suena más familiar.
+:::predict La aplicación necesita una conexión privada a un servicio de AWS y la solicitud de cambio propone una nueva puerta de enlace NAT y una ruta pública. ¿Qué diseño debería evaluar la persona revisora?
+Evalúa primero un punto de conexión VPC del servicio, ya que puede ofrecer acceso privado al servicio sin enviar ese tráfico por una puerta de enlace de Internet ni por una ruta NAT. Comprueba si el servicio y el tipo de punto de conexión admiten las operaciones requeridas. Después, limita la política del punto de conexión y el grupo de seguridad o la tabla de rutas a la aplicación. Incluye la resolución de DNS y la accesibilidad del punto de conexión en el plan de validación. Puede que aún se necesite una puerta de enlace NAT para destinos salientes aprobados, pero añadirla no hace necesaria una ruta pública para la conexión al servicio. Antes de aprobar el cambio, la revisión debe verificar las rutas efectivas, la política del punto de conexión, las reglas del grupo de seguridad y los registros de flujo de la subred de la aplicación.
+:::
 
-## Errores comunes
+```oca-lab
+{
+  "id": "sap-c03-private-kms-access",
+  "type": "branch",
+  "title": "Mantén privado y restringido el acceso a KMS",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Una aplicación necesita llamar a AWS KMS desde una subred privada. El cambio propone una puerta de enlace NAT y una ruta pública para ese tráfico. ¿Qué diseño debería aprobar la persona revisora?",
+      "choices": [
+        {
+          "label": "Evalúa un punto de conexión VPC de interfaz para KMS, limítalo a la aplicación y prueba la resolución privada de nombres y la accesibilidad.",
+          "verdict": "best",
+          "outcome": "La aplicación puede acceder a KMS mediante una ruta privada al servicio sin añadir una ruta pública para esas llamadas.",
+          "explain": "Un punto de conexión de interfaz proporciona conectividad privada con el servicio compatible. Su política y su grupo de seguridad también deben limitarse según el principio de privilegio mínimo, y el equipo debe verificar DNS y la accesibilidad efectiva.",
+          "next": "second"
+        },
+        {
+          "label": "Envía las solicitudes a KMS por la nueva puerta de enlace NAT y añade una ruta pública desde la subred de la aplicación.",
+          "verdict": "avoid",
+          "outcome": "El tráfico de KMS usaría la ruta de salida propuesta aunque el requisito sea el acceso privado al servicio.",
+          "explain": "Una puerta de enlace NAT ofrece conectividad saliente; no convierte la ruta en privada. En su lugar, evalúa un punto de conexión VPC de interfaz para KMS y valida su DNS privado, grupo de seguridad, política del punto de conexión y accesibilidad mediante las rutas."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Se puede acceder al punto de conexión, pero el rol de la aplicación recibe AccessDenied al llamar a Decrypt en la clave de producción. ¿Qué debería revisar la persona responsable de la clave?",
+      "choices": [
+        {
+          "label": "Comprueba la política de la clave y la autorización de IAM del rol para la operación requerida sobre esa clave específica.",
+          "verdict": "best",
+          "outcome": "La revisión comprueba tanto el control de la clave como la autorización de quien llama para la operación denegada.",
+          "explain": "La política de la clave es el control de acceso principal para una clave de KMS. En el uso entre cuentas, tanto la política de la clave como la política de IAM de quien llama deben permitir la operación específica. Ampliar permisos que no guardan relación no permitiría diagnosticar esta denegación."
+        },
+        {
+          "label": "Asigna kms:* al rol de la aplicación y vuelve a intentarlo sin revisar la política de la clave.",
+          "verdict": "avoid",
+          "outcome": "El rol obtiene permisos amplios de KMS, mientras que la denegación del lado de la clave puede seguir igual.",
+          "explain": "Una acción amplia de IAM no sustituye la política de la clave ni explica qué comprobación de autorización denegó Decrypt. Antes de cambiar el acceso, revisa la clave, la operación y las políticas de quien llama."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Errores comunes
 - Compartir una clave KMS entre desarrollo y producción para datos sensibles.
 - Conceder kms:* a roles de aplicación cuando solo se necesitan GenerateDataKey y Decrypt sobre una clave.
 - Desactivar una clave de producción como primera respuesta a ransomware sin entender los efectos de no disponibilidad del cifrado.
 - Cifrar en reposo e ignorar el texto claro en tránsito o en llamadas internas de servicios.
 - Crear copias entre cuentas sin planificar la disponibilidad de claves en la cuenta destino.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Use cifrado en sobre y permita que los servicios generen claves de datos bajo claves KMS.
 - Controle claves con políticas de clave y grants estrechos por rol de servicio.
 - Separe claves por entorno y clasificación de datos, con rotación activada.
 - Asigne necesidades de custodia a opciones administradas, administradas por el cliente o CloudHSM.
 - Planifique disponibilidad de claves para rutas de restauración, replicación y recuperación ante incidentes.
+:::
 
 ## Resumen
 

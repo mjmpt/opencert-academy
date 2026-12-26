@@ -33,9 +33,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A support organisation wants a chat assistant that answers from its own manuals and can check an order status by calling an internal API. Leadership asks for a design that does not train a model on company data, that cites sources, that refuses questions outside the manuals, and that can swap the underlying model without rebuilding the application. You need to place retrieval, tool calling and safety controls around a foundation model.
+:::
 
 ## What you need to know
 
@@ -88,23 +88,75 @@ Step 4: run the evaluation set against the staging deployment. Promote a model o
 | Fine tuning a model | Style or format must be deeply learned | Cost and drift, rarely needed for factual grounding |
 | Human escalation path | Question is out of scope or low confidence | Silent wrong answers instead of refusal |
 
-The table is the decision shortcut for this lesson. Read the scenario back against it and name the row that matches the constraint stated in the ticket, not the row that sounds most familiar.
+### Worked review: make evidence and authority visible at the assistant boundary
 
-## Common pitfalls
+The support assistant has two distinct responsibilities: answer a manual question from retrieved material and look up a customer's order through an internal tool. Keep those paths explicit. Retrieve chunks with product, version, and access-group metadata, then filter by the signed-in user's allowed group before the model receives any context. The answer should cite the retrieved source identifiers so a reviewer can check whether its statement is grounded in the right manual revision. Tool invocation needs a separate allowlist and schema validation: the model may propose an order identifier, but the application checks the caller's authorization and validates the identifier before calling the internal API. Return only the minimum status fields needed for support. Define refusal behavior for a question with no applicable chunk or a low-confidence retrieval, and test that the assistant says it cannot substantiate the answer instead of improvising. Keep evaluation cases for stale manual versions, cross-group queries, malformed tool arguments, and model swaps. This makes source accuracy and access control independent acceptance criteria.
 
+:::predict A support agent asks for an order outside their assigned customer group, while retrieval returns a relevant manual chunk and the model proposes an internal API call; what should the application allow?
+It may use the manual only if that chunk is permitted for the signed-in user's access group. It must independently authorize the order lookup and validate the tool arguments before calling the API; relevant retrieval does not grant customer-record access. If either check fails, refuse or escalate and record the reason for evaluation.
+:::
+
+```oca-lab
+{
+  "id": "sap-c03-grounded-support-assistant",
+  "type": "branch",
+  "title": "Ground support answers in authorized evidence",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The assistant retrieves an order manual chunk, but its metadata marks the chunk for a different support access group. What should the retrieval layer do?",
+      "choices": [
+        {
+          "label": "Keep the chunk because it is relevant and rely on the model to avoid repeating sensitive details.",
+          "verdict": "avoid",
+          "outcome": "Unauthorized content has already entered the model context, so answer phrasing cannot restore the access boundary.",
+          "explain": "Apply authorization during retrieval. Prompt instructions are not a substitute for filtering chunks by the caller’s access group."
+        },
+        {
+          "label": "Filter the chunk out for this user, then answer only from permitted material or state that evidence is unavailable.",
+          "verdict": "best",
+          "outcome": "The assistant does not disclose a cross-group manual excerpt and can clearly signal when it lacks authorized evidence.",
+          "explain": "Retrieval must enforce access-group metadata before context reaches the model. A relevant passage is not automatically authorized for every signed-in user.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A permitted manual answer is ready, and the model proposes an order-status API call with an order ID. What check must precede the call?",
+      "choices": [
+        {
+          "label": "Call the API because the manual retrieval succeeded and the model supplied a syntactically plausible ID.",
+          "verdict": "avoid",
+          "outcome": "A valid-looking identifier and authorized documentation do not establish permission to inspect a customer order.",
+          "explain": "Manual retrieval and order access are separate decisions. Enforce the API’s caller authorization and input schema before making the request."
+        },
+        {
+          "label": "Validate the tool argument and independently authorize the caller for that order before invoking the internal API.",
+          "verdict": "best",
+          "outcome": "The internal lookup is limited to a validated request the signed-in support user may perform.",
+          "explain": "Tool calling does not transfer authorization to the model. The application validates the proposed argument and checks the caller’s rights before the lookup."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Stuffing entire manuals into every prompt, which raises cost and latency while burying the relevant passage.
 - Retrieving documents without tenant filtering, which can place another customer data in the prompt context.
 - Letting the model execute tools directly with application credentials and no argument validation.
 - Promoting a new model on marketing claims instead of a fixed evaluation set with the previous version kept for rollback.
 - Treating a timeout or empty retrieval as a reason to improvise an answer.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Use Bedrock to call foundation models without training or hosting them.
 - Ground factual answers with retrieval over chunked, access filtered documents and require citations.
 - Validate every tool call in code and run tools under the application role, never model supplied credentials.
 - Evaluate model and prompt changes on a fixed test set before promotion.
 - Design cost through context size, caching and model routing, and log model version per answer.
+:::
 
 ## Summary
 

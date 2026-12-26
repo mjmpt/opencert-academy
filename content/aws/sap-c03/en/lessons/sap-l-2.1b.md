@@ -33,9 +33,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Two incidents confuse a platform team. A developer with an Allow policy still receives AccessDenied in a production account, and a security team member changes a role policy expecting wider access with no effect. Separately, leadership worries that a workload account administrator could disable logging. You need to explain how identity policies, resource policies, boundaries, session policies and service control policies combine, and design guardrails that cap accounts without granting access.
+:::
 
 ## What you need to know
 
@@ -88,23 +88,25 @@ Step 4: remove the broad allow that was added during the incident, keep the prec
 | Service control policy | Organisation, OU or account | Caps all principals in the account scope |
 | Session policy | One temporary session | Narrows that session below the role maximum |
 
-The table is the decision shortcut for this lesson. Read the scenario back against it and name the row that matches the constraint stated in the ticket, not the row that sounds most familiar.
+:::predict A deployment role can write one artifact bucket, but its trust policy accepts sessions from an entire external organization. What should the review change first?
+Narrow the trust policy to the intended workload identity and verifiable context, such as the approved repository and deployment branch, then test the resulting role session before rollout. The permission policy already limits the destination action, but it does not establish which external workload may assume the role. Review both sides independently: the trust policy determines who can enter, while the permissions policy determines what the session can do. Keep the role short lived, log assumption and use through CloudTrail, and assign an owner for changes to either policy. If the external system cannot provide the required claims, document the exception and use a separate, restricted integration path rather than broadening every deployment role.
+:::
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Adding an Allow policy to fix a denial caused by an explicit deny or a boundary cap, which cannot help.
 - Treating an SCP or boundary as a grant and wondering why nobody can act.
 - Attaching a deny everything SCP to production without a sandbox test, creating an outage.
 - Forgetting the resource side allow for cross account access to a bucket or key.
 - Letting workload administrators modify the guardrails that constrain them.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Walk evaluation in order: implicit deny, explicit deny, caps, then allows and conditions.
 - Use SCPs to cap accounts and boundaries to cap principals, identity policies to grant.
 - Require both sides to allow for most cross account calls.
 - Test SCPs in a sandbox OU before production and protect the guardrail actions.
 - Diagnose denials from CloudTrail and simulation evidence, layer by layer.
+:::
 
 ## Summary
 

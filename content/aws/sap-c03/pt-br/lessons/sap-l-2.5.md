@@ -1,14 +1,56 @@
 ---
 id: sap-l-2.5
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.5
 lang: pt-br
-title: "Controles de segurança e de IA responsável: barreiras, proteção de dados e acesso a modelos"
-summary: "Barreiras impõem política fora do prompt. Filtros de dados sensíveis mascaram identificadores nas duas direções. O isolamento entre tenants deve se manter na recuperação, no cache e nos logs. O logging de invocação é um armazenamento sensível que precisa de projeto de retenção. O acesso a modelos exige a mesma disciplina de IAM de qualquer API privilegiada."
+title: 'Controles de segurança e de IA responsável: barreiras, proteção de dados e acesso a modelos'
+summary: Barreiras impõem política fora do prompt. Filtros de dados sensíveis mascaram identificadores nas duas direções. O isolamento entre tenants
+  deve se manter na recuperação, no cache e nos logs. O logging de invocação é um armazenamento sensível que precisa de projeto de retenção. O
+  acesso a modelos exige a mesma disciplina de IAM de qualquer API privilegiada.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html
+  title: Amazon Bedrock Guardrails (AWS)
+  checked: 2026-12-10
+  expect:
+  - guardrails
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+  title: Amazon Bedrock overview (AWS)
+  checked: 2026-12-10
+  expect:
+  - bedrock
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/overview.html
+  title: AWS Key Management Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws key management service
+  - aws kms
+- url: https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html
+  title: What is IAM Identity Center (AWS)
+  checked: 2026-12-10
+  expect:
+  - iam identity center
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html
+  title: AWS WAF (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws waf
+  - firewall manager
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um banco pilota um assistente de chat ao cliente construído sobre um modelo de base. A área de conformidade se preocupa que o modelo revele os dados de um cliente a outro, produza orientação prejudicial ou de investimento que não deveria dar, ou vaze prompts para logs. O piloto também envia texto do usuário a um provedor de modelo de terceiros. Você precisa de controles em torno da chamada ao modelo que protejam os dados, restrinjam a saída e deixem uma trilha de auditoria.
+:::
 
 ## O que você precisa saber
 
@@ -59,23 +101,25 @@ Passo 4: teste casos adversariais antes do lançamento: tentativas de recuperaç
 | Injeção de prompt em documentos | Hierarquia de instruções e validação de ferramentas no código | Resultados do conjunto adversarial de avaliação |
 | Abuso de custo pelo endpoint | Throttles por tenant e alarmes de gasto | Registros de uso por tenant e versão do modelo |
 
-A tabela é o atalho de decisão desta lição. Releia o cenário confrontando-o com ela e nomeie a linha que corresponde à restrição declarada no chamado, e não a linha que parece mais familiar.
+:::predict A proteção do assistente oculta identificadores de clientes na saída do modelo, mas um log do aplicativo armazena o prompt original em um bucket de amplo acesso de leitura. Qual lacuna de controle deve ser corrigida?
+Trate o log de prompts como um repositório separado de dados confidenciais. Sempre que possível, minimize ou oculte identificadores antes da chamada. Em seguida, restrinja o acesso aos logs às funções operacionais que precisam dele, criptografe o repositório e defina a retenção para o período aprovado. Confirme se o registro das chamadas é necessário neste caso de uso e evite reter o conteúdo completo dos prompts quando metadados ou registros com dados ocultos atenderem à necessidade de auditoria. O filtro de saída protege o que o cliente vê, mas não protege retroativamente as cópias gravadas pelo aplicativo. Valide o isolamento entre clientes na recuperação e nos logs, e mantenha as versões do modelo e da proteção no registro de auditoria sem expor texto desnecessário dos clientes.
+:::
 
-## Armadilhas comuns
-
+:::warning Armadilhas comuns
 - Confiar em um prompt de sistema como único controle contra saída prejudicial ou regulada.
 - Registrar prompts e respostas completos em um bucket geral com acesso amplo de leitura.
 - Compartilhar contexto recuperado ou caches entre tenants sem filtragem.
 - Conceder direitos de invocação do modelo amplamente a funções de desenvolvedor em produção.
 - Lançar sem interruptor de emergência, versão de reversão ou conjunto adversarial de testes.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Imponha política de conteúdo, de tópicos, de dados sensíveis e de fundamentação com as Bedrock Guardrails.
 - Delimite o acesso ao modelo pelo IAM a modelos, barreiras e funções de serviço específicos.
 - Minimize e mascare os dados enviados aos modelos e governe a retenção de logs deliberadamente.
 - Aplique throttling por tenant e alarme sobre gastos e intervenções das barreiras.
 - Teste casos adversariais e entre tenants, e mantenha um interruptor de emergência de reversão.
+:::
 
 ## Resumo
 

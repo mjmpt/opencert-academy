@@ -33,9 +33,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A platform survives single server failures but a deployment error once propagated to every account, a downstream dependency outage cascaded into checkout failures, and one noisy tenant consumed shared capacity for everyone. Leadership asks for continuity requirements that limit blast radius by design, degrade gracefully under dependency failure, and isolate tenants. You need resilience patterns beyond simple redundancy.
+:::
 
 ## What you need to know
 
@@ -85,23 +85,25 @@ Step 4: run a game day that kills a downstream dependency and a tenant overload 
 | Queue intake during outage | Downstream processing failure | Acceptable delay communicated to customers |
 | Stale cache serving | Data tier degradation | Maximum staleness the business accepts |
 
-The table is the decision shortcut for this lesson. Read the scenario back against it and name the row that matches the constraint stated in the ticket, not the row that sounds most familiar.
+:::predict A deployment error reached every account at once, and one tenant's retries consumed the shared database pool during a downstream outage. Which resilience boundaries should the platform team change first?
+Limit the blast radius at both change and request boundaries. Roll out through a canary account or cell, observe the user-facing error and saturation signals, and stop or roll back before wider promotion if the change degrades service. Add per-tenant rate limits and connection-pool budgets so one tenant cannot consume shared capacity. Define which checkout functions degrade gracefully when the downstream dependency is unavailable. Redundancy alone would not have contained either the estate-wide deployment or the noisy-neighbour load.
+:::
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Releasing one change to every account and Region simultaneously with no error budget gate.
 - Retrying a failing dependency aggressively until both systems collapse together.
 - Sharing one capacity pool across tenants with no per tenant limits.
 - Inventing degradation priorities during an incident instead of deciding them in advance.
 - Claiming resilience from redundancy diagrams without controlled failure exercises.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Shrink blast radius by zone, account, cell, tenant and deployment scope.
 - Deliver changes progressively with automated rollback on error signals.
 - Bound every dependency call with timeouts, retry budgets and circuit breakers.
 - Predefine graceful degradation per dependency and traffic class.
 - Verify resilience with game days against steady state hypotheses.
+:::
 
 ## Summary
 

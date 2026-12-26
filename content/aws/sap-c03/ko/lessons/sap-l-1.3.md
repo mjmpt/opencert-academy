@@ -1,14 +1,59 @@
 ---
 id: sap-l-1.3
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-1.3
 lang: ko
-title: "하이브리드 클라우드 통합: 연결, 아이덴티티 및 일관된 운영"
-summary: "VPN은 빠르고 인터넷 기반이며, Direct Connect는 프라이빗하고 예측 가능합니다. Transit Gateway 허브는 분할된 라우팅 테이블로 많은 VPC와 사이트를 확장합니다. 하이브리드 링크는 트래픽을 운반하며 스스로 신뢰를 부여하지 않습니다. 사람은 Identity Center로 페더레이션하고, 워크로드는 역할을 사용합니다. 모든 워크로드는 링크 장애 시 정의된 동작이 필요합니다."
+title: '하이브리드 클라우드 통합: 연결, 아이덴티티 및 일관된 운영'
+summary: VPN은 빠르고 인터넷 기반이며, Direct Connect는 프라이빗하고 예측 가능합니다. Transit Gateway 허브는 분할된 라우팅 테이블로 많은 VPC와 사이트를 확장합니다. 하이브리드 링크는 트래픽을 운반하며 스스로 신뢰를
+  부여하지 않습니다. 사람은 Identity Center로 페더레이션하고, 워크로드는 역할을 사용합니다. 모든 워크로드는 링크 장애 시 정의된 동작이 필요합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html
+  title: What is Direct Connect (AWS)
+  checked: 2026-12-10
+  expect:
+  - direct connect
+- url: https://docs.aws.amazon.com/vpn/latest/s2svpn/what-is-vpn.html
+  title: AWS Site-to-Site VPN (AWS)
+  checked: 2026-12-10
+  expect:
+  - site-to-site vpn
+- url: https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html
+  title: What is AWS Outposts (AWS)
+  checked: 2026-12-10
+  expect:
+  - outposts
+- url: https://docs.aws.amazon.com/vpc/latest/tgw/how-transit-gateways-work.html
+  title: How AWS Transit Gateway works (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - transit gateway
+- url: https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html
+  title: What is IAM Identity Center (AWS)
+  checked: 2026-12-10
+  expect:
+  - iam identity center
+- url: https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html
+  title: AWS Certified Solutions Architect Professional (SAP-C03) exam guide (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws certified solutions architect
+  - sap-c03
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 제조 그룹은 인터넷 중단 중에도 로컬 운영이 필요해 공장 제어 시스템을 온프레미스에 유지합니다. 재무 시스템은 이미 AWS에서 실행 중이며, 회사는 제어 트래픽을 옮기지 않고 공장 애플리케이션이 클라우드 분석을 사용하고, 하나의 로그인 경험을 공유하며, 양쪽 모두에 같은 로깅과 패칭 규율을 적용하기를 원합니다. 연결, 아이덴티티 및 운영에 대한 의도적인 선택을 갖춘 하이브리드 설계가 필요합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -61,23 +106,29 @@ aws ec2 create-vpn-connection \
 | Outposts 또는 로컬 운영 | WAN 중단 중에도 실행해야 하는 워크로드 | 용량과 서비스 부분집합 계획 |
 | Identity Center 페더레이션 | 계정 전반에 걸친 사람들의 단일 로그인 | 권한 집합에도 여전히 최소 권한 설계 필요 |
 
-표는 이 레슨의 결정 지름길입니다. 시나리오를 표와 대조해 읽고, 익숙하게 들리는 행이 아니라 티켓에 명시된 제약에 맞는 행을 명시하십시오.
+### 검토 예제: 워크로드 이동 전에 하이브리드 경계를 입증한다
 
-## 흔한 실수
+공장 요구는 WAN 장애 중에도 현장 서비스가 계속되는 것이므로 모든 기능이 AWS 연결에 의존한다고 가정하지 않는다. 미래 예약 범위를 포함해 공장 및 VPC CIDR 범위를 조사하고 겹치지 않는지 확인한다. 분석 내보내기와 승인된 애플리케이션 요청만 하이브리드 경로를 사용하게 하고 제어 트래픽은 현장에 둔다. 주 Direct Connect가 안정 트래픽을 맡고 Site-to-Site VPN은 별도 백업 경로를 제공할 수 있다. 라우팅 동작은 가정하지 말고 리허설한다. 애플리케이션이 실제 사용하는 도메인의 양방향 이름 확인을 검증한다. 연합 인증에는 직무별 권한 집합을 쓰고 오프라인에도 운영해야 하는 서비스에는 문서화된 로컬 절차를 둔다. 네트워크, ID, 인벤토리, 애플리케이션 로그를 중앙 운영 화면에 모으고 링크 손실을 시험한다. 링크가 복구되면 현장 제어가 유지되고 클라우드 분석이 재개되며 운영자가 우회 권한을 넓히지 않고 중단을 식별할 수 있다는 증거를 남긴다.
 
+:::predict 두 공장 CIDR 범위가 계획된 VPC 범위와 겹치고 WAN이 없어도 공장 제어 시스템이 운영되어야 한다. 검토에서 먼저 해결할 것은 무엇인가?
+피어링이나 Transit Gateway 경로를 만들기 전에 주소 중복을 해결하고 장애 중 중요한 제어 워크로드는 현장에 둔다. 겹치지 않는 계획을 세운 뒤 주 및 백업 링크의 분석 경로를 시험하고 링크 손실 리허설 중에도 로컬 운영이 계속되는지 확인한다.
+:::
+
+:::warning 흔한 실수
 - CIDR 겹침을 고치기 전에 하이브리드 링크를 구축한 뒤 피어링과 Transit 연결이 범위를 거부함을 발견합니다.
 - 프라이빗 링크를 신뢰 경계로 취급하여 기본으로 넓은 공장 대 클라우드 트래픽을 허용합니다.
 - 임시 자격 증명을 갖춘 역할 대신 장기 액세스 키를 온프레미스 서버에 복사합니다.
 - AWS 쪽만 모니터링하면 사이트 문제의 첫 징후가 로컬 맥락 없는 클라우드 알람이 됩니다.
 - WAN 중단 동작이 정의되지 않은 채 지연에 민감한 제어 워크로드를 클라우드에 배치합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 속도와 백업에 VPN, 안정적이고 예측 가능한 대역폭에 Direct Connect, 확장에 Transit Gateway를 선택합니다.
 - 연결하기 전에 겹치지 않는 CIDR 범위를 계획합니다.
 - 사람 아이덴티티는 Identity Center로 페더레이션하고 워크로드에는 임시 자격 증명을 갖춘 역할을 부여합니다.
 - 하이브리드 트래픽을 의도적으로 분할하고 하이브리드 DNS를 일관되게 해석합니다.
 - 공유 로깅과 패칭, 연습한 링크 장애 동작으로 양쪽을 운영합니다.
+:::
 
 ## 요약
 

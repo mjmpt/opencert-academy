@@ -1,14 +1,48 @@
 ---
 id: sap-l-5.1
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-5.1
 lang: ko
-title: "Infrastructure as code 설계: 템플릿, 모듈 및 재사용 패턴"
-summary: "템플릿은 감사 가능한 단일 진실 원천입니다. 매개변수는 환경 변형을 운반하고 모듈은 재사용을 운반합니다. 변경 집합은 실행 전 영향을 미리 봅니다. 드리프트 탐지는 수동 편집을 보이게 합니다. 시크릿은 템플릿이 아닌 시크릿 스토어에 속합니다."
+title: 'Infrastructure as code 설계: 템플릿, 모듈 및 재사용 패턴'
+summary: 템플릿은 감사 가능한 단일 진실 원천입니다. 매개변수는 환경 변형을 운반하고 모듈은 재사용을 운반합니다. 변경 집합은 실행 전 영향을 미리 봅니다. 드리프트 탐지는 수동 편집을 보이게 합니다. 시크릿은 템플릿이 아닌 시크릿 스토어에 속합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html
+  title: What is CloudFormation (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudformation
+- url: https://docs.aws.amazon.com/cdk/v2/guide/home.html
+  title: What is the AWS CDK (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws cdk
+  - cloud development kit
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html
+  title: CloudFormation StackSets concepts (AWS)
+  checked: 2026-12-10
+  expect:
+  - stacksets
+- url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+  title: AWS Well-Architected Framework (AWS)
+  checked: 2026-12-10
+  expect:
+  - well-architected framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 엔지니어는 각 환경을 콘솔에서 손으로 구축합니다. 프로덕션은 사고 중 제자리 패치됐고, 스테이징은 문서화 안 된 방식으로 프로덕션과 다르고, 새 계정은 알려진 상태에 도달하려고 티켓 6주가 걸립니다. 검토 템플릿, 매개변수 환경, 재사용 모듈로 환경을 재현 가능하게 만드는 Infrastructure as code 설계가 필요합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -58,23 +92,25 @@ aws cloudformation create-stack --stack-name prod-network --template-body file:/
 | 변경 집합과 스캔 | 적용 전 미리보기 정책 검사 | 프로덕션 놀라운 파괴 업데이트 |
 | 일정 드리프트 탐지 | 콘솔 편집 보이는 결함이 됨 | 제자리 패치 잊힌 프로덕션 |
 
-표는 이 레슨의 결정 지름길입니다. 시나리오를 표와 대조해 읽고, 익숙하게 들리는 행이 아니라 티켓에 명시된 제약에 맞는 행을 명시하십시오.
+:::predict 검토된 템플릿 변경안이 공개 스토리지 설정을 제안하고 데이터베이스 암호를 매개변수 기본값에 포함합니다. 인프라 변경을 승인하기 전에 검토자는 무엇을 요구해야 할까요?
+승인된 요구 사항으로 정당화되지 않는 공개 노출은 거부하고 템플릿에서 암호를 제거하세요. 비밀 값은 관리형 비밀 저장소에 넣고 배포 역할이나 워크로드 역할에는 필요한 권한만 부여하세요. 변경 집합에서 실제 리소스 영향을 검토하고 템플릿과 정책 검사를 검증한 다음 검토된 동일 산출물을 환경별로 승격하세요. 매개변수는 비밀이 아닌 환경별 차이를 표현해야 합니다. 템플릿과 변경 이력은 감사 가능한 기준 기록으로 유지됩니다.
+:::
 
-## 흔한 실수
-
+:::warning 흔한 실수
 - 프로덕션 콘솔 구축하고 기억에서 뒤 문서화합니다.
 - 환경별 템플릿 분기하여 스테이징과 프로덕션이 다른 시스템 인코딩할 때까지 둡니다.
 - 데이터베이스 비밀번호를 버전 관리 평문 템플릿 매개변수로 저장합니다.
 - 상태 저장 프로덕션 리소스 변경 집합 없이 스택 업데이트 적용합니다.
 - 템플릿 교정 아닌 드리프트를 정상 수용합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 버전 관리 아래 검토 매개변수 템플릿으로 인프라 정의합니다.
 - 소비 스택으로 흐르는 출력과 함께 계층별 스택 구성합니다.
 - StackSets로 계정과 리전 전반 기준선 배포합니다.
 - 적용 전 변경 집합으로 변경 검증 스캔 미리보기합니다.
 - 일정에 드리프트 탐지 교정합니다.
+:::
 
 ## 요약
 

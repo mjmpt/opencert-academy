@@ -1,14 +1,54 @@
 ---
 id: sap-l-5.2b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-5.2
 lang: es
-title: "Canalizaciones DevSecOps: escaneo, firma, puertas de política y tratamiento de secretos"
-summary: "La etapa accionable más temprana es dueña de cada comprobación. Un secreto subido en un commit se rota, no solo se retira del último commit. Los registros privados y la firma protegen las entradas de construcción. Las barandillas en tiempo de ejecución respaldan las puertas de canalización, no las sustituyen. Las excepciones necesitan responsables y fechas de caducidad."
+title: 'Canalizaciones DevSecOps: escaneo, firma, puertas de política y tratamiento de secretos'
+summary: La etapa accionable más temprana es dueña de cada comprobación. Un secreto subido en un commit se rota, no solo se retira del último
+  commit. Los registros privados y la firma protegen las entradas de construcción. Las barandillas en tiempo de ejecución respaldan las puertas
+  de canalización, no las sustituyen. Las excepciones necesitan responsables y fechas de caducidad.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/codebuild/latest/userguide/welcome.html
+  title: AWS CodeBuild (AWS)
+  checked: 2026-12-10
+  expect:
+  - codebuild
+- url: https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html
+  title: What is AWS CodePipeline (AWS)
+  checked: 2026-12-10
+  expect:
+  - codepipeline
+- url: https://docs.aws.amazon.com/codeartifact/latest/ug/welcome.html
+  title: AWS CodeArtifact (AWS)
+  checked: 2026-12-10
+  expect:
+  - codeartifact
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html
+  title: What is AWS Secrets Manager (AWS)
+  checked: 2026-12-10
+  expect:
+  - secrets manager
+- url: https://docs.aws.amazon.com/config/latest/developerguide/config-essentials.html
+  title: AWS Config (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws config
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una canalización despliega en minutos pero no escanea nada. Una biblioteca vulnerable llegó a producción, una persona desarrolladora subió una clave API en un commit que la canalización envió fielmente, y una plantilla de infraestructura abrió el almacenamiento a internet hasta que una regla de Config lo notó semanas después. Usted necesita controles DevSecOps colocados en la canalización donde detienen defectos, con barandillas en tiempo de ejecución como respaldo en lugar de primera línea.
+:::
 
 ## Lo que necesita saber
 
@@ -59,23 +99,25 @@ Paso 4: enrute hallazgos de producción de Inspector y Security Hub al backlog d
 | Firma de artefactos y registros privados | Entradas de construcción manipuladas o no aprobadas | Limitación de roles de despliegue y auditoría CloudTrail |
 | Puertas de aprobación en cambios arriesgados | Impacto en producción no revisado | Previsualización de conjunto de cambios y alarmas de despliegue |
 
-La tabla es el atajo de decisión de esta lección. Vuelva a leer el escenario contra ella y nombre la fila que coincide con la restricción indicada en el ticket, no la fila que suena más familiar.
+:::predict Un escáner encuentra una credencial de nube en un archivo de compilación confirmado en el repositorio, y la confirmación más reciente elimina la cadena. ¿Qué debe hacer la persona responsable de la canalización antes de dar por resuelto el hallazgo?
+Suponga que la credencial pudo quedar expuesta. Revoque o rote la credencial en el servicio emisor, revise las pruebas de uso y traslade la recuperación futura de secretos a un almacén aprobado bajo una función limitada a la etapa. Eliminar la cadena más reciente no borra la confirmación anterior ni invalida la credencial. Registre a la persona responsable del incidente y el vencimiento de cualquier excepción; después añada pronto una barrera de análisis de secretos para impedir que otra credencial entre en el historial. Mantenga en la canalización la firma de artefactos y los controles del registro para conservar la procedencia de la compilación.
+:::
 
-## Errores comunes
-
+:::warning Errores comunes
 - Escanear mensualmente tras el despliegue y llamar control al informe.
 - Guardar credenciales de despliegue en variables de entorno de construcción visibles en logs.
 - Bloquear cada hallazgo de baja gravedad hasta que los equipos eluden la canalización para enviar.
 - Aceptar hallazgos de escáneres de plantillas públicas como excepciones sin caducidad.
 - Proteger la canalización con un solo rol amplio de administradora para cada etapa.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Someta la promoción a puertas según escaneo en tiempo de construcción de código, dependencias, secretos e imágenes.
 - Mantenga secretos de canalización en un almacén de secretos bajo roles limitados por etapa.
 - Verifique la procedencia de artefactos con firma y registros privados.
 - Imponga política de infraestructura como código en revisión, con respaldos de SCP y Config.
 - Retroalimente hallazgos en tiempo de ejecución al backlog de canalización con métricas de envejecimiento.
+:::
 
 ## Resumen
 

@@ -1,14 +1,58 @@
 ---
 id: sap-l-1.4b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-1.4
 lang: es
-title: "Diseño seguro de red: segmentación, balanceo de carga y DNS"
-summary: "Los security groups referencian grupos; las NACL filtran subredes en orden. ALB enruta HTTP con inteligencia; NLB reenvía TCP y UDP a escala. Las rutas de pruebas de carga y comprobaciones de estado deben reflejar la condición real de preparación de la aplicación. El enrutamiento de conmutación solo ayuda cuando los valores TTL permiten mover clientes rápido. La administración pertenece tras acceso de sesión administrado, no tras puertos abiertos."
+title: 'Diseño seguro de red: segmentación, balanceo de carga y DNS'
+summary: Los security groups referencian grupos; las NACL filtran subredes en orden. ALB enruta HTTP con inteligencia; NLB reenvía TCP y UDP a
+  escala. Las rutas de pruebas de carga y comprobaciones de estado deben reflejar la condición real de preparación de la aplicación. El enrutamiento
+  de conmutación solo ayuda cuando los valores TTL permiten mover clientes rápido. La administración pertenece tras acceso de sesión administrado,
+  no tras puertos abiertos.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/what-is-load-balancer.html
+  title: Application Load Balancer (Elastic Load Balancing)
+  checked: 2026-12-10
+  expect:
+  - elastic load balancing
+- url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html
+  title: Choosing a routing policy (Amazon Route 53)
+  checked: 2026-12-10
+  expect:
+  - routing policy
+- url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html
+  title: Creating Amazon Route 53 health checks (AWS)
+  checked: 2026-12-10
+  expect:
+  - health checks
+  - failover
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html
+  title: What is Amazon VPC (AWS)
+  checked: 2026-12-10
+  expect:
+  - virtual private cloud
+  - amazon vpc
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html
+  title: AWS WAF (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws waf
+  - firewall manager
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un equipo de plataforma descubre que cada servidor puede llegar a cada otro servidor, la base de datos acepta conexiones desde toda la VPC, y un nivel web público está expuesto mediante una sola instancia con dirección pública. Los picos de tráfico tumban el sitio porque no hay balanceador de carga, y personas usuarias en dos continentes reciben respuestas lentas desde un solo origen. Usted necesita segmentación, balanceo de carga y dirección de tráfico basada en DNS que coincidan con el diseño por niveles.
+:::
 
 ## Lo que necesita saber
 
@@ -57,23 +101,29 @@ Paso 4: publique el nombre público como alias al balanceador, adjunte una compr
 | Network Load Balancer | Capa 4, TCP y UDP | Tasas extremas de conexión y necesidades de IP origen |
 | Política de conmutación de Route 53 | Respuestas DNS impulsadas por comprobaciones de estado | Dirigir personas usuarias lejos de un endpoint fallido |
 
-La tabla es el atajo de decisión de esta lección. Vuelva a leer el escenario contra ella y nombre la fila que coincide con la restricción indicada en el ticket, no la fila que suena más familiar.
+### Revisión guiada: haz que cada capa aplique el límite que le corresponde
 
-## Errores comunes
+Las evidencias de la plataforma muestran acceso lateral sin restricciones, una regla de base de datos demasiado amplia y una sola instancia pública que atiende a usuarios de distintos continentes. Trátalos como hallazgos separados de la revisión. Usa grupos de seguridad para expresar relaciones con estado entre cargas de trabajo: el grupo de aplicaciones recibe tráfico del grupo del balanceador y el grupo de la base de datos acepta su puerto de base de datos desde el grupo de aplicaciones. Usa ACL de red solo como barreras generales sin estado a nivel de subred, teniendo en cuenta las implicaciones para el tráfico de respuesta. Coloca el servicio web detrás de un Application Load Balancer cuando se necesiten enrutamiento por rutas HTTP, estado de los destinos e integración con WAF. Distribuye los destinos entre zonas y comprueba su estado y el comportamiento del escalado durante una prueba de carga controlada. Para la distribución geográfica, elige una política de enrutamiento de Route 53 acorde con la necesidad real: conmutación por error mediante comprobaciones de estado si un punto de conexión deja de estar disponible, o una dirección basada en latencia si preocupa la latencia de usuarios entre regiones. Las respuestas DNS de estado no reparan un origen defectuoso, así que valida la comprobación de estado y el despliegue alternativo. Cierra el ticket con la inspección de reglas, evidencias de destinos en buen estado y mediciones de respuesta regional, en vez de afirmar que un balanceador por sí solo resolvió la disponibilidad global.
 
+:::predict La base de datos acepta conexiones desde todos los equipos de la VPC, el único servidor web público falla con un pico de tráfico y los usuarios lejanos informan respuestas lentas. ¿Qué debería cambiar y verificar la revisión?
+Limita el tráfico entrante a la base de datos al grupo de seguridad de aplicaciones, coloca destinos de aplicaciones en buen estado detrás de un Application Load Balancer multizona y usa una política adecuada de Route 53 con puntos de comprobación de estado verificados o evidencias de latencia regional. Verifica el estado de los destinos, la denegación de rutas no previstas a la base de datos y la respuesta a usuarios en ambas regiones.
+:::
+
+:::warning Errores comunes
 - Usar security groups para bloqueos amplios de subred que pertenecen a network ACL, o la capa contraria por hábito.
 - Dejar la base de datos alcanzable desde toda la VPC porque los security groups se copiaron de un tutorial.
 - Elegir sesiones persistentes para evitar externalizar estado, y perder después la sustitución libre de instancias.
 - Ajustar valores TTL largos en registros de conmutación, así las personas usuarias permanecen en endpoints fallidos tras activarse las comprobaciones de estado.
 - Exponer una instancia aislada en público en lugar de colocar un balanceador con comprobaciones de estado delante.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Segmente con security groups con estado para reglas entre niveles y NACL sin estado como barandillas de subred.
 - Elija ALB para necesidades HTTP de capa 7, NLB para escala de capa 4, GWLB para inserción de appliances.
 - Dé a los balanceadores comprobaciones de estado significativas y grupos de destinos entre zonas.
 - Use políticas de enrutamiento de Route 53 con comprobaciones de estado y valores TTL cortos de conmutación.
 - Adjunte WAF al balanceador para protección de ataques web en capa 7.
+:::
 
 ## Resumen
 

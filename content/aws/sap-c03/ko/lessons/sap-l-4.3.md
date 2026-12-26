@@ -1,14 +1,52 @@
 ---
 id: sap-l-4.3
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-4.3
 lang: ko
-title: "비즈니스 연속성과 복원력 요구: 폭발 범위, 장애 격리 및 우아한 저하"
-summary: "격리 없는 중복은 여전히 운명을 공유합니다. 변경은 폭발 범위 제어가 필요한 실패 클래스입니다. 예산 없는 재시도는 중단을 증폭합니다. 저하 우선순위는 미리 정한 제품 결정입니다. 통제 장애는 복원력 주장을 측정으로 바꿉니다."
+title: '비즈니스 연속성과 복원력 요구: 폭발 범위, 장애 격리 및 우아한 저하'
+summary: 격리 없는 중복은 여전히 운명을 공유합니다. 변경은 폭발 범위 제어가 필요한 실패 클래스입니다. 예산 없는 재시도는 중단을 증폭합니다. 저하 우선순위는 미리 정한 제품 결정입니다. 통제 장애는 복원력 주장을 측정으로 바꿉니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+  title: AWS Well-Architected Framework (AWS)
+  checked: 2026-12-10
+  expect:
+  - well-architected framework
+- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-what-ec2-auto-scaling.html
+  title: Amazon EC2 Auto Scaling (AWS)
+  checked: 2026-12-10
+  expect:
+  - auto scaling
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html
+  title: Replicating objects (Amazon S3)
+  checked: 2026-12-10
+  expect:
+  - replication
+- url: https://docs.aws.amazon.com/aws-backup/latest/devguide/what-is-backup.html
+  title: What is AWS Backup (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws backup
+- url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html
+  title: Choosing a routing policy (Amazon Route 53)
+  checked: 2026-12-10
+  expect:
+  - routing policy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 플랫폼은 단일 서버 장애는 견디지만 배포 오류 한 번이 모든 계정으로 전파되고, 하류 의존성 중단이 결제 실패로 연쇄하며, 시끄러운 테넌트 하나가 모두를 위해 공유 용량을 소비했습니다. 리더십은 설계상 폭발 범위를 제한하고 의존성 장애 아래 우아하게 저하하며 테넌트를 격리하는 연속성 요구를 요청합니다. 단순 중복 너머 복원력 패턴이 필요합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -58,23 +96,25 @@ aws cloudwatch put-metric-alarm --alarm-name checkout-error-budget-burn --namesp
 | 중단 중 대기열 인테이크 | 하류 처리 실패 | 고객에 소통 허용 지연 |
 | 오래된 캐시 서비스 | 데이터 티어 저하 | 비즈니스 수용 최대 오래됨 |
 
-표는 이 레슨의 결정 지름길입니다. 시나리오를 표와 대조해 읽고, 익숙하게 들리는 행이 아니라 티켓에 명시된 제약에 맞는 행을 명시하십시오.
+:::predict 배포 오류가 모든 계정에 동시에 적용되었고, 다운스트림 장애 중 한 테넌트의 재시도가 공유 데이터베이스 풀을 소진했습니다. 플랫폼 팀은 어떤 복원력 경계를 먼저 바꿔야 할까요?
+변경과 요청 양쪽 경계에서 장애 범위를 제한하세요. 카나리 계정이나 셀을 통해 배포하고 사용자에게 보이는 오류와 포화 신호를 관찰하세요. 변경으로 서비스가 저하되면 더 넓게 적용하기 전에 중단하거나 롤백하세요. 테넌트별 요청률 제한과 연결 풀 예산을 설정해 한 테넌트가 공유 용량을 독점하지 못하게 하세요. 다운스트림 의존성을 사용할 수 없을 때 어떤 체크아웃 기능을 정상적으로 저하할지 정하세요. 중복성만으로는 전체 환경에 적용된 배포나 과도한 이웃 부하를 제한할 수 없습니다.
+:::
 
-## 흔한 실수
-
+:::warning 흔한 실수
 - 오류 예산 게이트 없이 변경 하나를 모든 계정과 리전에 동시 출시합니다.
 - 양쪽 시스템 함께 무너질 때까지 실패 의존성을 적극 재시도합니다.
 - 테넌트별 제한 없이 테넌트 전반 공유 용량 풀을 나눕니다.
 - 미리 결정 대신 사고 중 저하 우선순위를 발명합니다.
 - 통제 장애 연습 없이 중복 다이어그램으로 복원력 주장합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 존, 계정, 셀, 테넌트, 배포 범위별 폭발 범위를 줄입니다.
 - 오류 신호 롤백 자동화와 함께 변경을 점진 전달합니다.
 - 시간 초과, 재시도 예산, 서킷 브레이커로 모든 의존성 호출을 제한합니다.
 - 의존성과 트래픽 클래스별 우아한 저하를 사전 정의합니다.
 - 정상 상태 가설 게임데이로 복원력을 검증합니다.
+:::
 
 ## 요약
 

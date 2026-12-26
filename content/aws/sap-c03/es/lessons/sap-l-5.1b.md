@@ -1,14 +1,56 @@
 ---
 id: sap-l-5.1b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-5.1
 lang: es
-title: "Operación de infraestructura como código: deriva, actualizaciones, sustitución y despliegue multicuenta"
-summary: "La deriva es una señal de proceso, no solo un estado de recurso. El comportamiento de sustitución debe previsualizarse para recursos con estado. Los despliegues por porcentaje acotan el radio de explosión de infraestructura. Eliminar una pila es una decisión de gobernanza de datos. Las canalizaciones permanecen autoritativas cuando las rutas de consola están restringidas."
+title: 'Operación de infraestructura como código: deriva, actualizaciones, sustitución y despliegue multicuenta'
+summary: La deriva es una señal de proceso, no solo un estado de recurso. El comportamiento de sustitución debe previsualizarse para recursos
+  con estado. Los despliegues por porcentaje acotan el radio de explosión de infraestructura. Eliminar una pila es una decisión de gobernanza
+  de datos. Las canalizaciones permanecen autoritativas cuando las rutas de consola están restringidas.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html
+  title: CloudFormation StackSets concepts (AWS)
+  checked: 2026-12-10
+  expect:
+  - stacksets
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html
+  title: What is CloudFormation (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudformation
+- url: https://docs.aws.amazon.com/config/latest/developerguide/config-essentials.html
+  title: AWS Config (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws config
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+  title: Security best practices in IAM (AWS)
+  checked: 2026-12-10
+  expect:
+  - security best practices in iam
+  - least privilege
+- url: https://docs.aws.amazon.com/cdk/v2/guide/home.html
+  title: What is the AWS CDK (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws cdk
+  - cloud development kit
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un equipo de plataforma adopta plantillas, y luego descubre tres problemas vivos. Las alertas de deriva se disparan semanalmente porque correcciones de incidentes se hicieron en la consola, una actualización de pila intenta sustituir una base de datos de producción, y desplegar una corrección de red a 40 cuentas significa cuarenta despliegues manuales. Usted necesita operaciones IaC que gestionen deriva, protejan recursos con estado, y desplieguen entre cuentas como una sola operación controlada.
+:::
 
 ## Lo que necesita saber
 
@@ -59,23 +101,25 @@ Paso 4: tras cada corrección en consola de un incidente, archive la corrección
 | Políticas de eliminación y sustitución | Pérdida accidental de datos al actualizar o retirar | Retener, snapshot o bloquear según intención por recurso |
 | Acceso de producción solo por canalización | Eludir la revisión bajo presión de tiempo | Restricción IAM con registro break glass |
 
-La tabla es el atajo de decisión de esta lección. Vuelva a leer el escenario contra ella y nombre la fila que coincide con la restricción indicada en el ticket, no la fila que suena más familiar.
+:::predict Una comprobación de desviación de la pila detecta que se cambió manualmente el tamaño de una base de datos de producción desde la consola, y la actualización propuesta de la plantilla indica que reemplazará la base de datos. ¿Qué debería hacer la persona operadora antes de aplicar la actualización?
+Pausar la actualización y conciliar el estado desplegado con la plantilla prevista. Inspeccione el conjunto de cambios y el comportamiento de reemplazo de la base de datos con estado, confirme las pruebas de copia de seguridad y recuperación, y obtenga la aprobación de la persona responsable para cualquier ventana de reemplazo necesaria. Corrija la desviación mediante la ruta de plantilla gobernada, con protecciones y un despliegue gradual adecuados al recurso. No considere inocua la corrección de desviaciones si puede reemplazar infraestructura que contiene datos. Registre el estado objetivo aprobado y verifíquelo después del despliegue.
+:::
 
-## Errores comunes
-
+:::warning Errores comunes
 - Aceptar la deriva semanal como ruido de fondo en lugar de corregir la intención.
 - Aplicar actualizaciones de plantillas directo a bases de datos de producción sin previsualización de conjunto de cambios.
 - Desplegar una plantilla de red a cuarenta cuentas con concurrencia total sin ámbito canary.
 - Eliminar pilas cuya retención de datos y pilas dependientes nunca se comprobaron.
 - Permitir la mutación rutinaria en consola en cuentas de producción que poseen pilas.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Detecte deriva en una programación y corríjala por decisión, no por hábito.
 - Previsualice cambios de pilas con estado con conjuntos de cambios y políticas de sustitución.
 - Despliegue líneas base en abanico con StackSets en porcentajes por etapas.
 - Restrinja la mutación de producción a canalizaciones con excepciones break glass registradas.
 - Cierre bucles de incidentes codificando o revirtiendo cambios de emergencia en consola.
+:::
 
 ## Resumen
 

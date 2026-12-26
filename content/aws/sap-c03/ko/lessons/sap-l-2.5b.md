@@ -1,14 +1,53 @@
 ---
 id: sap-l-2.5b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.5
 lang: ko
-title: "책임 있는 AI 거버넌스: ML 시스템을 위한 평가, 모니터링 및 사람 감독"
-summary: "공정성 메트릭은 승인에서 정확도 메트릭 옆에 속합니다. 드리프트 모니터링은 상태 검사가 놓치는 세계 변화를 탐지합니다. 재정의는 결함이 아닌 학습 신호이자 거버넌스 증거입니다. 섀도우 스코어링은 후보 모델이 결정하기 전에 증명합니다. 과거 결정 재현은 버전 관리 모델과 데이터를 요구합니다."
+title: '책임 있는 AI 거버넌스: ML 시스템을 위한 평가, 모니터링 및 사람 감독'
+summary: 공정성 메트릭은 승인에서 정확도 메트릭 옆에 속합니다. 드리프트 모니터링은 상태 검사가 놓치는 세계 변화를 탐지합니다. 재정의는 결함이 아닌 학습 신호이자 거버넌스 증거입니다. 섀도우 스코어링은 후보 모델이 결정하기 전에 증명합니다. 과거
+  결정 재현은 버전 관리 모델과 데이터를 요구합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html
+  title: What is Amazon SageMaker AI (AWS)
+  checked: 2026-12-10
+  expect:
+  - sagemaker
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+  title: Amazon Bedrock overview (AWS)
+  checked: 2026-12-10
+  expect:
+  - bedrock
+- url: https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html
+  title: What is Amazon Comprehend (AWS)
+  checked: 2026-12-10
+  expect:
+  - comprehend
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+  title: What is Amazon CloudWatch (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudwatch
+- url: https://docs.aws.amazon.com/audit-manager/latest/userguide/what-is.html
+  title: What is AWS Audit Manager (AWS)
+  checked: 2026-12-10
+  expect:
+  - audit manager
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 대출업체는 신청서를 검토 플래그로 표시하는 데 머신러닝 모델을 사용합니다. 규제자는 모델이 보호 그룹 전반 편향을 어떻게 테스트했는지, 입력 데이터가 드리프트하면 무슨 일이 일어나는지, 누가 플래그를 재정의할 수 있는지, 신청자가 사람 결정을 어떻게 얻는지 묻습니다. 데이터 과학 팀은 노트북과 배포 엔드포인트는 있지만 정식 모니터링이나 검토 트레일은 없습니다. 학습 데이터부터 재정의 동작까지 모델 수명 주기를 커버하는 거버넌스가 필요합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -59,23 +98,25 @@ aws sagemaker describe-endpoint --endpoint-name lending-review --region us-east-
 | 사람 감독 | 이유 코드, 검토자 재정의, 항소 경로 | 근거 및 검토자 재정의 로그 |
 | 정기 보장 | 독립 소유자 일정 재검증 | 재검증 보고서 및 변경 승인 |
 
-표는 이 레슨의 결정 지름길입니다. 시나리오를 표와 대조해 읽고, 익숙하게 들리는 행이 아니라 티켓에 명시된 제약에 맞는 행을 명시하십시오.
+:::predict 대출 모델의 전반적인 정확도는 안정적이지만, Model Monitor에서 입력 분포가 학습 기준선과 다른 새 신청 채널이 감지되었고 해당 채널에서 검토자의 재정의가 늘고 있다. 자동 결정을 허용하기 전에 위험 관리 담당자는 무엇을 해야 하는가?
+영향을 받는 채널의 자동 결정을 중지하고 사례를 사람 검토로 보내며 모델과 입력 증거를 보존하고 분포 변화와 재정의 패턴을 조사한다. 수정된 모델을 섀도 비교 후 복귀시킬지 결정하기 전에 대표성 있는 최신 데이터로 품질과 하위 그룹별 공정성을 다시 검증한다.
+:::
 
-## 흔한 실수
-
+:::warning 흔한 실수
 - 보호 그룹 결과를 절대 측정하지 않고 평균 정확도로 배포합니다.
 - 서버 건강만 모니터링하여 입력 드리프트가 결정을 조용히 저하시킵니다.
 - 이유 코드, 사람 검토, 항소 경로 없이 모델이 자동 거부하게 둡니다.
 - 새 버전 편향 평가를 반복하지 않고 최근 데이터로 재학습합니다.
 - 조사용으로 모델 버전과 학습 스냅샷을 복구할 수 없게 유지합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 승인 전에 대표 보류 데이터로 편향, 설명 가능성 및 정확도를 평가합니다.
 - 알람 대응 플레이북과 함께 프로덕션 드리프트와 예측 품질을 모니터링합니다.
 - 결정 설계에 사람 검토, 이유 코드 및 항소 경로를 유지합니다.
 - 어떤 역사 결정도 재현할 수 있도록 모델과 데이터를 버전 관리합니다.
 - 독립 모델 위험 소유권과 정기 재검증을 할당합니다.
+:::
 
 ## 요약
 

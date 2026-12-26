@@ -1,14 +1,55 @@
 ---
 id: sap-l-1.4c
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-1.4
 lang: ko
-title: "확장 연결성: Transit Gateway, PrivateLink 및 허브 앤 스포크 설계"
-summary: "Transit Gateway는 분할 라우팅 테이블을 갖춘 허브 라우터입니다. 피어링은 쌍만 연결하고 전이적으로 라우팅하지 않습니다. PrivateLink는 엔드포인트를 통해 프라이빗 제공자 소비자 액세스를 제공합니다. 게이트웨이 엔드포인트는 라우팅 테이블을 통해 S3와 DynamoDB를 서비스합니다. 라우팅 테이블 설계가 허브 네트워크에서 누가 누구에게 도달할 수 있는지를 결정합니다."
+title: '확장 연결성: Transit Gateway, PrivateLink 및 허브 앤 스포크 설계'
+summary: Transit Gateway는 분할 라우팅 테이블을 갖춘 허브 라우터입니다. 피어링은 쌍만 연결하고 전이적으로 라우팅하지 않습니다. PrivateLink는 엔드포인트를 통해 프라이빗 제공자 소비자 액세스를 제공합니다. 게이트웨이 엔드포인트는
+  라우팅 테이블을 통해 S3와 DynamoDB를 서비스합니다. 라우팅 테이블 설계가 허브 네트워크에서 누가 누구에게 도달할 수 있는지를 결정합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/vpc/latest/tgw/how-transit-gateways-work.html
+  title: How AWS Transit Gateway works (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - transit gateway
+- url: https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html
+  title: AWS PrivateLink concepts (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - privatelink
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-endpoints.html
+  title: VPC endpoints and PrivateLink concepts (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - vpc endpoints
+  - privatelink
+- url: https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html
+  title: What is Direct Connect (AWS)
+  checked: 2026-12-10
+  expect:
+  - direct connect
+- url: https://docs.aws.amazon.com/ram/latest/userguide/what-is.html
+  title: AWS Resource Access Manager (AWS)
+  checked: 2026-12-10
+  expect:
+  - resource access manager
+  - ram
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 그룹이 계정 세 개 전반 40개 VPC로 성장합니다. 엔지니어는 VPC 피어링 연결을 손으로 더하며 아무도 네트워크를 그릴 수 없게 되고, 어떤 VPC 쌍은 피어링이 전이적이지 않아 대화할 수 없으며, 공유 보고 데이터베이스는 퍼블릭에 노출하지 않고 모든 VPC에서 도달 가능해야 합니다. 확장하고, 계정을 분할하며, 많은 네트워크에서 프라이빗 서비스 액세스를 제공하는 허브 설계가 필요합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -60,23 +101,75 @@ aws ec2 create-transit-gateway-vpc-attachment \
 | S3 및 DynamoDB용 게이트웨이 엔드포인트 | 두 AWS 서비스로 가는 라우팅 테이블 항목 | S3 또는 DynamoDB 트래픽이 인터넷 경로에서 벗어나야 함 |
 | Direct Connect 또는 VPN 연결 | 온프레미스 네트워크가 허브에 합류 | 하이브리드 사이트가 VPC처럼 허브 라우팅이 필요함 |
 
-표는 이 레슨의 결정 지름길입니다. 시나리오를 표와 대조해 읽고, 익숙하게 들리는 행이 아니라 티켓에 명시된 제약에 맞는 행을 명시하십시오.
+### 검토 예제: 허브 라우팅과 서비스 노출을 의도적으로 선택한다
 
-## 흔한 실수
+VPC가 40개인 환경에서 수작업 전체 메시는 새 쌍이 추가될 때마다 운영 부담이 커지고 피어링은 전이적으로 전달되지 않는다. Transit Gateway는 연결과 라우팅 테이블 분할을 중앙화할 수 있지만 테이블이 의도한 경계를 표현해야만 허브가 유용하다. 운영, 비운영, 공유 서비스 라우팅 도메인을 나누고 어떤 연결이 어느 테이블을 사용하는지, 어떤 경로를 전파하거나 명시적으로 추가할지 문서화한다. 대체 경로가 시험되기 전에 오래된 피어링 경로를 제거하면 장애가 날 수 있다. 보고 데이터베이스의 요구는 다르다. 소비자는 공급자 VPC 전체의 IP 연결이 아니라 한 공급자 서비스에 프라이빗 연결이 필요하다. 엔드포인트 서비스를 게시하고 의도된 소비자 계정의 인터페이스 엔드포인트를 승인하며 해당 계정으로 엔드포인트 정책을 제한한다. 대표 소비자 VPC에서 시험하고 승인되지 않은 계정이 연결할 수 없는지 확인한다. 흐름 로그와 연결 라우팅 테이블에서 의도하지 않은 경로를 검토한다. 허브의 전이 역할과 PrivateLink의 서비스별 접근을 별도 제어로 유지하고 수작업 피어링 대신 반복 가능한 온보딩 점검표를 제공한다.
 
+:::predict 분할된 연결이 필요한 마흔 개의 VPC가 있고 모든 계정은 공급자 VPC 전체에 접근하지 않고 보고 데이터베이스 하나에 프라이빗하게 접근해야 한다. 어떤 설계를 검토해야 하는가?
+Transit Gateway 라우팅 테이블로 전이적 VPC 연결을 분할하고 승인된 인터페이스 엔드포인트 및 범위가 제한된 엔드포인트 정책을 통해 보고 서비스를 노출한다. 대표 경로와 소비자 접근을 검증하고 대체 연결 검사가 통과한 뒤 기존 피어링 경로를 제거한다.
+:::
+
+```oca-lab
+{
+  "id": "sap-c03-transit-private-service-review",
+  "type": "branch",
+  "title": "VPC 네트워크 확장과 프라이빗 보고 접근",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "마흔 개의 VPC에 문서화되지 않은 피어링 메시가 있고 새 계정에는 분할된 연결이 필요하다. 먼저 어떤 설계 단계를 진행해야 하는가?",
+      "choices": [
+        {
+          "label": "누락된 모든 VPC 피어링 쌍을 추가하고 메시가 다른 VPC로 트래픽을 전달한다고 가정한다.",
+          "verdict": "avoid",
+          "outcome": "메시는 운영하기 더 어려워지며 여전히 피어를 통한 전이 라우팅을 제공할 수 없다.",
+          "explain": "VPC 피어링은 전이가 없는 직접 쌍 연결이다. 피어를 늘려도 확장 가능한 라우팅 허브나 명확한 보안 도메인은 생기지 않는다."
+        },
+        {
+          "label": "스포크를 연결하기 전에 운영, 비운영, 공유 서비스용 Transit Gateway 라우팅 테이블 도메인을 정의한다.",
+          "verdict": "best",
+          "outcome": "허브는 각 계정이 참여할 때 검토할 수 있는 명시적 라우팅 경계부터 시작한다.",
+          "explain": "Transit Gateway는 허브 앤 스포크 라우팅을 지원하지만 연결과 전파 설정이 분할을 결정한다. 기존 경로를 옮기기 전에 규칙을 정한다.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "공유 보고 데이터베이스는 공급자 네트워크를 넓게 노출하지 않고 승인된 소비자 VPC에 서비스를 제공해야 한다. 서비스를 어떻게 제공해야 하는가?",
+      "choices": [
+        {
+          "label": "모든 소비자에서 공급자 VPC로 경로를 전파하고 공급자 서브넷의 모든 목적지를 허용한다.",
+          "verdict": "avoid",
+          "outcome": "이 경로는 단일 보고 서비스에 필요한 범위보다 넓은 네트워크 접근성을 허용한다.",
+          "explain": "요구 사항은 일반 네트워크 접근이 아니라 서비스 접근이다. 엔드포인트 서비스를 사용하고 승인된 소비자 엔드포인트만 접근 가능한지 검증한다."
+        },
+        {
+          "label": "엔드포인트 서비스를 게시하고 의도한 계정의 인터페이스 엔드포인트를 승인하며 정책 범위를 제한한다.",
+          "verdict": "best",
+          "outcome": "소비자는 프라이빗한 서비스별 접근을 얻고 공급자 VPC는 일반 라우팅 네트워크로 노출되지 않는다.",
+          "explain": "PrivateLink는 공급자 VPC에 넓은 라우팅을 요구하지 않고 소비자에게 프라이빗 서비스 접근을 제공한다. 승인과 정책 범위로 사용자를 제한한다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 실수
 - 피어링이 전이적이라고 가정하고 피어링한 허브 VPC를 통해 스포크 간 트래픽을 라우팅합니다.
 - 모든 연결을 Transit Gateway 기본 라우팅 테이블 하나에 두어 모든 것을 모든 것과 연결합니다.
 - 요구를 채울 라우팅 항목 게이트웨이 엔드포인트 대신 S3용 인터페이스 엔드포인트를 구축합니다.
 - 프로덕션과 비프로덕션 계정 사이의 라우팅 분할 없이 Transit Gateway를 공유합니다.
 - Transit Gateway 연결에서 존마다 서브넷 하나를 잊어 존 로컬 도달 가능성을 깹니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 중앙 분할과 함께 많은 VPC가 전이 라우팅이 필요한 곳에 Transit Gateway를 사용합니다.
 - 피어링은 소수 직접 쌍에 예약하고 비전이 제한을 명시합니다.
 - 허브 라우팅 없이 많은 소비자 VPC에 서비스를 프라이빗하게 제공하는 데 PrivateLink를 사용합니다.
 - VPC 라우팅 테이블 안 S3와 DynamoDB 서비스 트래픽에 게이트웨이 엔드포인트를 사용합니다.
 - Transit Gateway 라우팅 테이블을 사후 생각이 아닌 네트워크 정책으로 설계합니다.
+:::
 
 ## 요약
 

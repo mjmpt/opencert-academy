@@ -1,14 +1,56 @@
 ---
 id: sap-l-3.2b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-3.2
 lang: es
-title: "Patrones de arquitectura de costes de red: egress centralizado, inspección y ubicación de endpoints"
-summary: "La centralización general cobra a cada flujo por una inspección que pocos necesitan. Los gateway endpoints son la ruta correcta y barata para S3 y DynamoDB. Los endpoints de interfaz cuestan por hora por zona más procesamiento. La clasificación de flujos es la habilidad central de arquitectura de costes de red. La atribución de costes prueba si las reglas de diseño sobrevivieron al contacto con el uso."
+title: 'Patrones de arquitectura de costes de red: egress centralizado, inspección y ubicación de endpoints'
+summary: La centralización general cobra a cada flujo por una inspección que pocos necesitan. Los gateway endpoints son la ruta correcta y barata
+  para S3 y DynamoDB. Los endpoints de interfaz cuestan por hora por zona más procesamiento. La clasificación de flujos es la habilidad central
+  de arquitectura de costes de red. La atribución de costes prueba si las reglas de diseño sobrevivieron al contacto con el uso.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/vpc/latest/tgw/how-transit-gateways-work.html
+  title: How AWS Transit Gateway works (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - transit gateway
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html
+  title: NAT gateways (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - nat gateway
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-endpoints.html
+  title: VPC endpoints and PrivateLink concepts (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - vpc endpoints
+  - privatelink
+- url: https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html
+  title: AWS PrivateLink concepts (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - privatelink
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html
+  title: AWS WAF (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws waf
+  - firewall manager
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un grupo regulado fuerza cada egress de VPC mediante un cortafuegos en una cuenta central. La latencia y el coste de procesamiento NAT suben, los equipos de desarrollo se quejan de que descargas aprobadas de paquetes atraviesan tres zonas, y una revisión posterior halla que el tráfico a S3 también hacía horquilla por la ruta de inspección. Usted necesita un diseño de costes de red que mantenga la inspección obligatoria donde la política la exige y deje de pagar peajes de tránsito por tráfico que debe permanecer local o en rutas de servicios de AWS.
+:::
 
 ## Lo que necesita saber
 
@@ -58,23 +100,25 @@ Paso 4: instrumente GB procesados por NAT, procesamiento transit y procesamiento
 | Tráfico este oeste entre niveles | Dentro de security groups de la VPC | Sin peaje de tránsito ni inspección |
 | Replicación híbrida por línea arrendada | Adjunto Direct Connect | El tratamiento de transferencia difiere del egress a internet |
 
-La tabla es el atajo de decisión de esta lección. Vuelva a leer el escenario contra ella y nombre la fila que coincide con la restricción indicada en el ticket, no la fila que suena más familiar.
+:::predict Una VPC central de inspección gestiona la mayor parte del tráfico saliente, pero la factura muestra mucho procesamiento de NAT y accesos repetidos a S3 desde cargas de trabajo privadas. ¿Qué debería evaluar primero el equipo de red?
+Separe la salida a Internet necesaria del tráfico a servicios, cuantifique cada flujo y su ruta, y evalúe endpoints de gateway para S3 cuando corresponda. Mantenga la inspección para los flujos que la necesiten y compare la ruta de datos revisada y el volumen de procesamiento medido antes de cambiar el enrutamiento compartido.
+:::
 
-## Errores comunes
-
+:::warning Errores comunes
 - Forzar todo el tráfico, incluidas llamadas a servicios de AWS, por inspección central.
 - Colocar endpoints de interfaz en cada zona de cada VPC sin una necesidad de flujo.
 - Ahorrar coste horario NAT con un gateway compartido y pagar más en transferencia entre zonas.
 - Inspeccionar tráfico a S3 mediante cortafuegos que añaden latencia y coste de procesamiento.
 - Centralizar egress sin atribución de costes por VPC para probar qué flujo paga.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Clasifique flujos antes de elegir rutas e inspección.
 - Mantenga el tráfico a servicios AWS en endpoints y fuera de rutas NAT.
 - Pague peajes de endpoint de interfaz solo donde privacidad o política lo exigen.
 - Inspeccione clases obligatorias de egress y deje en paz las clases locales.
 - Atribuya procesamiento NAT, transit y de endpoints por VPC para revisión.
+:::
 
 ## Resumen
 

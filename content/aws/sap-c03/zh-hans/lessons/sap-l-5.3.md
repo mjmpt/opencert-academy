@@ -1,14 +1,53 @@
 ---
 id: sap-l-5.3
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-5.3
 lang: zh-hans
-title: "设计可观测性和监控方案：指标、日志、链路追踪与 SLO"
-summary: "症状胜基础设施体征作寻呼。 日志须在产生实例后存续。 链路追踪定位指标只怀疑的依赖。 错误预算把可靠性转为发布调节器。 可观测信号是定价架构，和任何工作负载一样。"
+title: 设计可观测性和监控方案：指标、日志、链路追踪与 SLO
+summary: 症状胜基础设施体征作寻呼。 日志须在产生实例后存续。 链路追踪定位指标只怀疑的依赖。 错误预算把可靠性转为发布调节器。 可观测信号是定价架构，和任何工作负载一样。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+  title: What is Amazon CloudWatch (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudwatch
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html
+  title: What is CloudWatch Logs (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudwatch logs
+- url: https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html
+  title: What is AWS X-Ray (AWS)
+  checked: 2026-12-10
+  expect:
+  - x-ray
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.html
+  title: CloudTrail concepts (AWS)
+  checked: 2026-12-10
+  expect:
+  - management events
+  - data events
+- url: https://docs.aws.amazon.com/config/latest/developerguide/config-essentials.html
+  title: AWS Config (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws config
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 结账服务缓慢失败四十分钟，仪表板却显示服务器全绿。CPU 正常，无人追踪哪下游变慢，应用日志坐在已被替换实例上，首个客户信号是社交媒体帖子。您需要跨指标、日志和链路追踪的可观测设计，带服务水平目标告诉运维用户实际体验什么。
+:::
 
 ## 核心知识
 
@@ -63,23 +102,71 @@ aws logs describe-log-groups --log-group-name-prefix /checkout --region us-east-
 | CloudTrail 和流日志 | 谁调用什么、流量流向何处 | 数据事件范围和查询量 |
 | SLO 燃烧率告警 | 是否危险花错误预算 | 无负责人仪表板蔓延 |
 
-该表是本课的决策捷径。请对照场景重读此表，并写出与工单中所述约束匹配的那一行，而不是最熟悉的那一行。
+:::predict 结账延迟持续升高了 40 分钟，服务器 CPU 保持正常，而被替换的实例已不再保存相关应用日志。值班团队应使用什么来定位用户可见故障？
+从结账错误率和延迟百分位数等症状信号入手，然后检查跟踪数据，找出耗时较长的下游环节。按跟踪标识符或关联标识符搜索集中式结构化日志，并将受影响请求与部署标记进行比较。主机 CPU 正常并不能排除依赖项阻塞、连接池饱和或重试放大。设置与 SLO 关联的消耗速率告警，并让日志保留时间超过实例生命周期，以便继续获取事件证据。在告警中附上服务负责人和运行手册。
+:::
 
-## 常见误区
+```oca-lab
+{
+  "id": "sap-c03-checkout-observability-triage",
+  "type": "branch",
+  "title": "通过多个信号追踪结账症状",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "结账延迟升高，但主机 CPU 保持正常。值班人员应首先检查哪些证据，以定位用户可见故障？",
+      "choices": [
+        {
+          "label": "比较结账延迟和错误率信号，然后检查跟踪数据，找出耗时较长的下游环节。",
+          "verdict": "best",
+          "outcome": "调查从客户症状开始，沿请求路径追踪消耗时间的依赖项。",
+          "explain": "主机 CPU 正常并不能排除依赖项缓慢或连接池饱和。与 SLO 关联的延迟和错误信号可以确认影响，跟踪数据则能找出耗时环节。",
+          "next": "second"
+        },
+        {
+          "label": "等 CPU 超过阈值后再打开应用遥测数据。",
+          "verdict": "avoid",
+          "outcome": "值班人员可能会漏掉未造成主机 CPU 饱和但影响用户的故障。",
+          "explain": "基础设施利用率只能提供诊断背景，不能替代面向用户的延迟和错误信号。趁症状仍在时追踪受影响的请求路径。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "受影响的实例已被替换，本地日志也已丢失。团队应如何调查超过延迟目标的请求？",
+      "choices": [
+        {
+          "label": "重启其余实例，并依靠新采集的本地日志样本。",
+          "verdict": "avoid",
+          "outcome": "原始事件证据仍然无法获取，重启还可能抹去更多诊断线索。",
+          "explain": "本地日志无法可靠地跨实例替换保留。应保留带关联标识符的集中式结构化日志，以便团队查找缓慢跟踪对应的记录。"
+        },
+        {
+          "label": "按跟踪标识符或关联标识符查询集中式结构化日志，并将受影响请求与部署标记进行比较。",
+          "verdict": "best",
+          "outcome": "团队可以将保留的请求详情与缓慢的依赖项和近期变更关联起来。",
+          "explain": "集中式日志保留可让证据在实例生命周期结束后仍然可用。关联标识符可将日志与跟踪数据连接起来，部署标记则有助于区分变更导致的事件和依赖项问题。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常见误区
 - 主机 CPU 告警，而面向用户错误和延迟信号未测。
 - 应用日志留在 Auto Scaling 事故中替换实例上。
 - 逐用户或逐订单高基数自定义指标，无洞见爆成本。
 - 每路径全采样追踪，不顾量和预算。
 - 建告警无负责人、手册或服务团队路由。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - SLO 推导用户症状指标告警。
 - 中心发结构化日志，关联标识和保留层。
 - 跨服务追踪请求找慢跳。
 - 每告警路由负责人，附手册链接。
 - 为成本和洞见设计信号保留和基数。
+:::
 
 ## 总结
 

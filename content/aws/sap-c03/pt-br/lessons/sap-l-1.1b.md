@@ -1,14 +1,55 @@
 ---
 id: sap-l-1.1b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-1.1
 lang: pt-br
-title: "Arquiteturas escaláveis e com baixo acoplamento: elasticidade, desacoplamento e projeto sem estado"
-summary: "Instâncias sem estado podem ser substituídas e adicionadas sem perder o trabalho dos usuários. Filas transformam rajadas em trabalho pendente que os consumidores eliminam no próprio ritmo. A entrega pelo menos uma vez exige que cada consumidor trate duplicatas com segurança. Dead letter queues impedem que mensagens problemáticas parem o fluxo. A idade e a profundidade da fila são sinais de escalonamento, e não só a CPU."
+title: 'Arquiteturas escaláveis e com baixo acoplamento: elasticidade, desacoplamento e projeto sem estado'
+summary: Instâncias sem estado podem ser substituídas e adicionadas sem perder o trabalho dos usuários. Filas transformam rajadas em trabalho
+  pendente que os consumidores eliminam no próprio ritmo. A entrega pelo menos uma vez exige que cada consumidor trate duplicatas com segurança.
+  Dead letter queues impedem que mensagens problemáticas parem o fluxo. A idade e a profundidade da fila são sinais de escalonamento, e não só
+  a CPU.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-what-ec2-auto-scaling.html
+  title: Amazon EC2 Auto Scaling (AWS)
+  checked: 2026-12-10
+  expect:
+  - auto scaling
+- url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html
+  title: What is Amazon Simple Queue Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - simple queue service
+- url: https://docs.aws.amazon.com/sns/latest/dg/welcome.html
+  title: What is Amazon Simple Notification Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - simple notification service
+- url: https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html
+  title: What is Step Functions (AWS)
+  checked: 2026-12-10
+  expect:
+  - step functions
+- url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+  title: AWS Well-Architected Framework (AWS)
+  checked: 2026-12-10
+  expect:
+  - well-architected framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma plataforma de processamento de pedidos consulta um banco de dados a cada minuto para buscar pedidos novos. No fim do mês o consultor atrasa, aparecem pedidos duplicados quando dois trabalhadores leem a mesma linha, e um provedor de pagamentos lento bloqueia todo o fluxo porque cada etapa espera em uma única cadeia síncrona. A equipe quer que a plataforma absorva rajadas, processe cada pedido uma vez e permita que uma falha posterior em uma etapa tente de novo sem parar pedidos alheios. Você precisa de um projeto que escale horizontalmente e desacople as etapas.
+:::
 
 ## O que você precisa saber
 
@@ -61,23 +102,75 @@ Passo 4: teste os casos de falha que motivaram o redesenho. Pare a etapa de paga
 | Fluxo de trabalho orquestrado | Muitas etapas com novas tentativas e um histórico visível | Limites de tamanho de estado e projeto de etapas longas |
 | Consulta ao banco de dados | Uma restrição legada não deixa alternativa | Consultas desperdiçadas e leituras duplicadas |
 
-A tabela é o atalho de decisão desta lição. Releia o cenário confrontando-o com ela e nomeie a linha que corresponde à restrição declarada no chamado, e não a linha que parece mais familiar.
+### Análise guiada: verifique o limite do pedido em cada transferência
 
-## Armadilhas comuns
+A duplicação relatada mostra que a consulta atual ao banco de dados não define um limite seguro de responsabilidade. Uma fila pode absorver um pico e permitir que o processamento de pagamentos seja repetido de forma independente, mas a entrega de uma mensagem, por si só, não garante que um efeito comercial ocorra uma única vez. Atribua a cada pedido um identificador estável, faça o consumidor registrar ou consultar esse identificador antes de aplicar o efeito e configure uma nova entrega para retornar o resultado já conhecido. Em um ensaio no ambiente de preparação, pause a dependência de pagamento e continue aceitando pedidos; a profundidade da fila e a idade da mensagem mais antiga devem aumentar de forma visível, enquanto os pedidos sem relação com o pagamento continuam sendo aceitos. Restabeleça a dependência e verifique se os processos esvaziam o acúmulo sem criar cobranças duplicadas. Inspecione também o caminho de mensagens não entregues usando uma mensagem deliberadamente inválida e confirme que um operador consegue identificá-la, corrigi-la e reproduzi-la conforme o procedimento documentado. Essas verificações relacionam o dimensionamento horizontal e o desacoplamento a comportamentos observáveis. Elas evitam tratar uma fila, uma configuração de repetição ou um diagrama de fluxo como prova de processamento comercial exatamente uma vez.
 
+:::predict No fim do mês, a fila de pedidos cresce enquanto as chamadas de pagamento expiram, e a reprodução de uma mensagem cria um segundo registro do pedido. O que a equipe deve mudar e medir antes da implantação?
+Atribua a cada pedido uma chave de idempotência estável e faça o consumidor detectar um efeito já concluído antes de gravar ou cobrar novamente. Isole as novas tentativas de pagamento da entrada de pedidos, monitore a idade da mensagem mais antiga e a profundidade da fila e ensaie uma interrupção da dependência seguida da recuperação do acúmulo. Confirme que os pedidos sem relação com a falha continuam e que as duplicações não voltam a ocorrer.
+:::
+
+```oca-lab
+{
+  "id": "sap-c03-order-decoupling-recovery",
+  "type": "branch",
+  "title": "Mantenha a entrada de pedidos disponível durante uma interrupção no pagamento",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A importação mensal aumenta o volume de pedidos, as solicitações de pagamento expiram e a consulta ao banco de dados começou a atrasar. Qual é a primeira ação de arquitetura?",
+      "choices": [
+        {
+          "label": "Coloque os pedidos aceitos em uma fila com IDs estáveis e deixe os processos de pagamento fazerem novas tentativas de forma independente.",
+          "verdict": "best",
+          "outcome": "A entrada pode confirmar o recebimento do trabalho persistido enquanto a lentidão no pagamento fica isolada no acúmulo do consumidor.",
+          "explain": "Uma fila absorve picos e separa quem faz a chamada de uma dependência posterior. IDs estáveis são necessários porque ainda podem ocorrer novas tentativas ou entregas duplicadas.",
+          "next": "second"
+        },
+        {
+          "label": "Aumente a frequência das consultas e prolongue o tempo limite da solicitação síncrona para que cada pedido aguarde o pagamento.",
+          "verdict": "avoid",
+          "outcome": "Mais leituras do banco de dados aumentam a pressão, enquanto quem faz a chamada continua dependendo do provedor que já está expirando.",
+          "explain": "Consultas mais frequentes não eliminam a contenção entre processos, e esperas mais longas não isolam a falha de pagamento. O trabalho desacoplado e as novas tentativas controladas respondem às evidências."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Depois que o pedido entra na fila, a mesma mensagem é entregue de novo durante a recuperação. Que verificação deve ser feita no consumidor?",
+      "choices": [
+        {
+          "label": "Presuma que a fila garante uma única entrega e encerre o incidente se a mensagem for confirmada.",
+          "verdict": "avoid",
+          "outcome": "Uma mensagem duplicada ainda pode chegar ao consumidor, e a confirmação de recebimento não prova que o pedido foi processado uma única vez.",
+          "explain": "A aplicação precisa tolerar entregas duplicadas, em vez de concluir que o resultado comercial ocorreu uma única vez com base na confirmação da fila. Verifique o efeito e o respectivo registro de idempotência."
+        },
+        {
+          "label": "Consulte um registro estável de idempotência antes de aplicar o efeito do pedido ou do pagamento e verifique a idade do acúmulo durante a reprodução.",
+          "verdict": "best",
+          "outcome": "A entrega repetida não repete o efeito comercial, e os operadores conseguem ver se a recuperação está esvaziando a fila.",
+          "explain": "A entrega pela fila e as novas tentativas podem repetir uma mensagem. O consumidor precisa tornar seguro o processamento repetido, enquanto a idade e a profundidade mostram o andamento da recuperação."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - Manter sessão ou arquivos enviados em disco local, o que bloqueia o escalonamento horizontal e perde dados quando uma instância é substituída.
 - Partir do princípio de que uma fila padrão entrega exatamente uma vez. Não entrega, então consumidores não idempotentes criam pedidos duplicados.
 - Definir um tempo de visibilidade menor que o tempo de processamento, o que reentrega uma mensagem enquanto ainda se trabalha nela.
 - Escalar só pela CPU e perder o sinal real, que é a profundidade e a idade da fila.
 - Permitir que uma etapa posterior lenta bloqueie a entrada, em vez de isolá-la atrás da própria fila com novas tentativas.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Torne as camadas de aplicativo sem estado para poder adicionar, remover e substituir instâncias livremente.
 - Use filas para absorver rajadas e tópicos ou barramentos de eventos para distribuir sem acoplar publicadores a consumidores.
 - Projete consumidores idempotentes, dead letter queues e tempos de visibilidade para sistemas de mensagens.
 - Escale consumidores a partir de sinais de fila e camadas web a partir da carga de requisições, com máximos que protejam o custo.
 - Reserve chamadas síncronas para interações em que quem chama realmente precisa da resposta.
+:::
 
 ## Resumo
 

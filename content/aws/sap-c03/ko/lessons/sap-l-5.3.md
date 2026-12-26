@@ -1,14 +1,54 @@
 ---
 id: sap-l-5.3
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-5.3
 lang: ko
-title: "관측 가능성 및 모니터링 솔루션 설계: 메트릭, 로그, 트레이스 및 SLO"
-summary: "증상은 페이징에서 인프라 활력 지표보다 낫습니다. 로그는 로그를 만든 인스턴스를 견뎌야 합니다. 트레이스는 메트릭이 의심만 하는 의존성을 찾습니다. 오류 예산은 신뢰도를 릴리스 거버너로 바꿉니다. 관측 가능성 신호는 다른 워크로드처럼 가격 아키텍처입니다."
+title: '관측 가능성 및 모니터링 솔루션 설계: 메트릭, 로그, 트레이스 및 SLO'
+summary: 증상은 페이징에서 인프라 활력 지표보다 낫습니다. 로그는 로그를 만든 인스턴스를 견뎌야 합니다. 트레이스는 메트릭이 의심만 하는 의존성을 찾습니다. 오류 예산은 신뢰도를 릴리스 거버너로 바꿉니다. 관측 가능성 신호는 다른 워크로드처럼 가격
+  아키텍처입니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+  title: What is Amazon CloudWatch (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudwatch
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html
+  title: What is CloudWatch Logs (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudwatch logs
+- url: https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html
+  title: What is AWS X-Ray (AWS)
+  checked: 2026-12-10
+  expect:
+  - x-ray
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.html
+  title: CloudTrail concepts (AWS)
+  checked: 2026-12-10
+  expect:
+  - management events
+  - data events
+- url: https://docs.aws.amazon.com/config/latest/developerguide/config-essentials.html
+  title: AWS Config (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws config
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 결제 서비스가 대시보드 녹색 서버 동안 40분 천천히 실패합니다. CPU 정상이고 어느 하류가 느려졌는지 추적하는 사람 없으며 애플리케이션 로그는 교체된 인스턴스에 앉고 첫 고객 신호는 소셜 미디어 게시물입니다. 사용자가 실제로 경험하는 것을 운영자에게 말하는 서비스 수준 목표와 함께 메트릭, 로그, 트레이스 전반 관측 가능성 설계가 필요합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -63,23 +103,71 @@ aws logs describe-log-groups --log-group-name-prefix /checkout --region us-east-
 | CloudTrail과 플로우 로그 | 누가 무엇을 호출했고 트래픽 어디 흘렀는가 | 데이터 이벤트 범위와 쿼리 볼륨 |
 | SLO 소진율 알람 | 오류 예산 위험하게 쓰고 있는가 | 소유자 없는 대시보드 확산 |
 
-표는 이 레슨의 결정 지름길입니다. 시나리오를 표와 대조해 읽고, 익숙하게 들리는 행이 아니라 티켓에 명시된 제약에 맞는 행을 명시하십시오.
+:::predict 서버 CPU는 정상인데 체크아웃 지연이 40분 동안 증가했고 교체된 인스턴스에는 관련 애플리케이션 로그가 더 이상 없습니다. 온콜 팀은 사용자가 겪는 장애를 찾기 위해 무엇을 사용해야 할까요?
+체크아웃 오류 비율과 지연 시간 백분위수 같은 증상 신호부터 살펴본 다음 추적 정보에서 지연되는 다운스트림 구간을 확인하세요. 중앙 집중식 구조화 로그를 추적 ID나 상관관계 ID로 검색하고 영향받은 요청을 배포 표식과 비교하세요. 호스트 CPU가 정상이어도 의존성 차단, 연결 풀 포화, 재시도 증폭 가능성은 남습니다. SLO와 연결된 소진 경보를 정의하고 인스턴스 수명보다 오래 로그를 보존해 사고 근거를 계속 사용할 수 있도록 하세요. 경보에 서비스 소유자와 런북을 연결하세요.
+:::
 
-## 흔한 실수
+```oca-lab
+{
+  "id": "sap-c03-checkout-observability-triage",
+  "type": "branch",
+  "title": "여러 신호를 따라 체크아웃 증상을 추적하세요",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "호스트 CPU는 정상인데 체크아웃 지연이 높습니다. 온콜 담당자는 사용자가 겪는 장애를 찾기 위해 어떤 근거를 먼저 확인해야 할까요?",
+      "choices": [
+        {
+          "label": "체크아웃 지연과 오류율 신호를 비교한 다음 추적 정보에서 지연되는 다운스트림 구간을 확인하세요.",
+          "verdict": "best",
+          "outcome": "고객 증상에서 조사를 시작해 요청이 시간을 소비하는 의존성까지 따라갑니다.",
+          "explain": "호스트 CPU가 정상이어도 느린 의존성이나 연결 풀 포화일 수 있습니다. SLO와 연결된 지연 및 오류 신호로 영향을 확인하고 추적 정보로 느린 구간을 찾으세요.",
+          "next": "second"
+        },
+        {
+          "label": "CPU가 임계값을 넘을 때까지 기다렸다가 애플리케이션 원격 측정을 여세요.",
+          "verdict": "avoid",
+          "outcome": "호스트 CPU를 포화시키지 않는 사용자 영향 장애를 온콜 담당자가 놓칠 수 있습니다.",
+          "explain": "인프라 사용률은 진단 맥락을 제공하지만 사용자가 겪는 지연 및 오류 신호를 대신하지 않습니다. 증상이 지속되는 동안 영향받은 요청 경로를 추적하세요."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "영향받은 인스턴스가 교체되어 로컬 로그가 사라졌습니다. 지연 목표를 초과한 요청을 팀은 어떻게 조사해야 할까요?",
+      "choices": [
+        {
+          "label": "남은 인스턴스를 다시 시작하고 새 로컬 로그 표본에 의존하세요.",
+          "verdict": "avoid",
+          "outcome": "원래 사고의 근거는 계속 확인할 수 없고 재시작으로 진단 맥락이 더 사라질 수 있습니다.",
+          "explain": "로컬 로그는 인스턴스 교체 후 안정적으로 남지 않습니다. 느린 추적 정보에 해당하는 기록을 찾도록 상관관계 ID가 포함된 중앙 구조화 로그를 보존해야 합니다."
+        },
+        {
+          "label": "추적 ID나 상관관계 ID로 중앙 구조화 로그를 조회하고 영향받은 요청을 배포 표식과 비교하세요.",
+          "verdict": "best",
+          "outcome": "팀은 보존된 요청 세부 정보와 느린 의존성 및 최근 변경 사항을 연결할 수 있습니다.",
+          "explain": "중앙 로그 보존으로 인스턴스 수명이 끝난 뒤에도 근거를 사용할 수 있습니다. 상관관계 ID로 로그와 추적 정보를 연결하고 배포 표식으로 변경 관련 사고인지 의존성 문제인지 구분할 수 있습니다."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 흔한 실수
 - 사용자 대면 오류와 지연 신호 측정 안 된 채 호스트 CPU에 알람합니다.
 - 사고 중 Auto Scaling이 교체하는 인스턴스에 애플리케이션 로그 둡니다.
 - 인사이트 없이 비용 폭발하는 사용자나 주문별 높은 카디널리티 사용자 지정 메트릭 만듭니다.
 - 볼륨과 예산 관계없이 모든 경로 전체 표본 트레이싱합니다.
 - 소유자, 런북, 서비스 팀 라우팅 없는 알람 만듭니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - SLO에서 도출한 사용자 증상 메트릭에 알람합니다.
 - 상관 식별자와 보존 티어와 함께 구조 로그를 중앙 전송합니다.
 - 느린 홉 찾으려고 서비스 전반 요청을 트레이싱합니다.
 - 모든 알람을 런북 링크와 함께 소유자에게 라우팅합니다.
 - 인사이트뿐 아니라 비용용 신호 보존과 카디널리티 설계합니다.
+:::
 
 ## 요약
 

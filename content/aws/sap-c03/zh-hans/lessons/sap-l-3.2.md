@@ -1,14 +1,53 @@
 ---
 id: sap-l-3.2
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-3.2
 lang: zh-hans
-title: "优化数据传输和网络成本：出口路径、NAT 与端点"
-summary: "路径比量本身更决定价格。 网关端点使 S3 流量避开 NAT 和互联网路径。 NAT 按小时加每 GB 处理收费。 CloudFront 把重复出口转为边缘缓存命中。 跨可用区和跨 Region 流各有自己转移计量。"
+title: 优化数据传输和网络成本：出口路径、NAT 与端点
+summary: 路径比量本身更决定价格。 网关端点使 S3 流量避开 NAT 和互联网路径。 NAT 按小时加每 GB 处理收费。 CloudFront 把重复出口转为边缘缓存命中。 跨可用区和跨 Region 流各有自己转移计量。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html
+  title: NAT gateways (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - nat gateway
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-endpoints.html
+  title: VPC endpoints and PrivateLink concepts (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - vpc endpoints
+  - privatelink
+- url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html
+  title: What is Amazon CloudFront (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudfront
+- url: https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html
+  title: What is AWS Global Accelerator (AWS)
+  checked: 2026-12-10
+  expect:
+  - global accelerator
+- url: https://aws.amazon.com/pricing/
+  title: AWS pricing (AWS)
+  checked: 2026-12-10
+  expect:
+  - pricing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一个工作负载每月从 S3 向客户移出 60 TB，私有子网 Web 服务器经 NAT 网关取补丁，财务看到无人能解释的区域转移、NAT 处理和互联网出口分开收费。一项好意设计把所有 S3 流量经每区 NAT 网关路由。您需要数据路径设计，让每流走最便宜正确路由。
+:::
 
 ## 核心知识
 
@@ -58,23 +97,72 @@ aws ec2 create-vpc-endpoint --vpc-id vpc-0123456789abcdef0 --vpc-endpoint-type G
 | 跨区话多层 | 每调用跨可用区转移 | 区本地放置或合并层 |
 | 跨 Region 备份副本 | 默认持续全量复制 | 与恢复目标匹配的备份副本 |
 
-该表是本课的决策捷径。请对照场景重读此表，并写出与工单中所述约束匹配的那一行，而不是最熟悉的那一行。
+:::predict 私有应用程序实例通过 NAT 网关反复从 S3 检索相同对象，客户下载静态文件也反复产生源站传输。哪两项路径变更能对应这些证据？
+将私有 S3 访问改走 S3 网关 VPC 端点，让这些请求避开 NAT 路径。可缓存的客户下载通过 CloudFront 提供并以 S3 为来源，之后检查缓存命中率与传输费用以确认设计。
+:::
 
-## 常见误区
+```oca-lab
+{
+  "id": "sap-l-3.2-branch",
+  "type": "branch",
+  "title": "追查私有 S3 路径",
+  "prompt": "阅读各决策点的证据，选择符合证据的行动。",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "私有子网络通过 NAT 检索 S3 对象，账单显示处理字节数偏高。架构师应评估哪种路由设计？",
+      "choices": [
+        {
+          "label": "在相关路由表使用 S3 网关 VPC 端点，并确认应用程序路径与 NAT 使用量。",
+          "verdict": "best",
+          "outcome": "S3 请求可以改走网关端点而非 NAT 路径，直接处理已测得的处理字节数问题。",
+          "explain": "确认路由表关联，并比较变更后的 NAT 处理字节数，同时确认应用程序仍能读取对象。",
+          "next": "second"
+        },
+        {
+          "label": "增加 NAT 容量，让相同的 S3 流量继续走公开出口路径。",
+          "verdict": "avoid",
+          "outcome": "增加 NAT 容量仍会让 S3 请求使用相同的计费路径。",
+          "explain": "问题是 S3 流量反复经过 NAT；增加容量不会移除该路径或其处理费用。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "静态下载文件持续由 S3 提供给多个地点的客户。团队应测量哪项交付路径变更？",
+      "choices": [
+        {
+          "label": "继续直接从 S3 提供静态文件，等源站传输量进一步增加后再变更交付路径。",
+          "verdict": "avoid",
+          "outcome": "没有测试缓存路径，客户重复下载仍会连到来源。",
+          "explain": "对于在多个地点重复提供的内容，测量边缘缓存是否能减少源站传输并改善交付。"
+        },
+        {
+          "label": "以 S3 为来源使用 CloudFront，并在推出后检查缓存命中与源站传输量。",
+          "verdict": "best",
+          "outcome": "此部署可测试边缘缓存命中是否会减少重复的 S3 源站传输。",
+          "explain": "在限定范围推出后，比较该静态内容的缓存命中率与来源字节数。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常见误区
 - 私有子网默认路由指向那里，就把 S3 流量经 NAT 网关路由。
 - 网关端点已够用，却为 S3 和 DynamoDB 建接口端点。
 - 为检查中心化 NAT，不为处理集中定价。
 - 每请求把可缓存下载自源站直供远方客户。
 - 计划备份已满足恢复目标，却持续跨 Region 复制。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 重设计路由前按路径和计量清点每流。
 - 私有子网 S3 与 DynamoDB 流量用网关端点。
 - CloudFront 削减可分发内容的源站出口。
 - 区级 NAT 留给真出口并缩小其处理量。
 - 复制量与恢复目标匹配，而不是默认最大值。
+:::
 
 ## 总结
 

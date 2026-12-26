@@ -33,9 +33,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A service passes its availability review on paper: two zones, automated backups, and a runbook. A real zone evacuation then shows the surviving zone at 95 percent capacity, a backup restore takes six hours because nobody rehearsed it, and the on call engineer lacks permission to scale the standby account. You need operational resilience design where headroom, restore proof and access are engineered before they are needed.
+:::
 
 ## What you need to know
 
@@ -86,23 +86,71 @@ Step 4: pre authorise on call permission sets for production and standby account
 | Decision and communication templates | Named owners for failover and status | Exercise timeline reviewed by stakeholders |
 | Quota headroom | Dependency and service limits raised pre peak | Quota inventory with review dates |
 
-The table is the decision shortcut for this lesson. Read the scenario back against it and name the row that matches the constraint stated in the ticket, not the row that sounds most familiar.
+:::predict After an Availability Zone loss, the remaining fleet operates at 92 percent of tested capacity and a restore exercise cannot decrypt its backup in the recovery account. What should the continuity owner do before declaring the design ready?
+Treat both results as readiness gaps. Size and validate enough headroom for the stated component-loss scenario, and confirm the recovery account has the required key access before the next restore exercise. Test a representative restore into the intended account and Region, then record achieved recovery time, data point, and service checks. Keep deletion and key-change permissions scoped to trusted roles. A written backup schedule or nominal capacity figure does not prove that the recovery path works.
+:::
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "sap-c03-continuity-capacity-restore",
+  "type": "branch",
+  "title": "Prove capacity and backup recovery under failure",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "After an Availability Zone loss, the remaining fleet reaches 92 percent of tested capacity. What should the continuity owner do before calling the design ready?",
+      "choices": [
+        {
+          "label": "Accept the result because the service stayed online during this exercise.",
+          "verdict": "avoid",
+          "outcome": "The design has little demonstrated headroom for a further increase in demand or another component failure.",
+          "explain": "Survival in one exercise does not prove sufficient capacity for the stated failure scenario. Compare the observed load with the required demand and validate a safe headroom target."
+        },
+        {
+          "label": "Measure the surviving capacity against the required load, set a headroom target, and repeat the loss test.",
+          "verdict": "best",
+          "outcome": "The team can show whether the remaining fleet supports the required service level after the tested loss.",
+          "explain": "Headroom must be sized for the failure the design claims to survive. Record the test load, remaining capacity, and user-facing result, then verify the revised target in an exercise.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A backup exists, but the previous restore exercise could not decrypt it in the recovery account. What is the next proof point?",
+      "choices": [
+        {
+          "label": "Close the gap after confirming the backup job completed successfully.",
+          "verdict": "avoid",
+          "outcome": "The team still has no evidence that the recovery account can decrypt or restore the data.",
+          "explain": "A successful backup job does not test recovery permissions, key access, restore duration, or application usability. The failed restore condition must be retested and documented."
+        },
+        {
+          "label": "Restore a representative copy in the intended account and Region, validate key access and service checks, and record recovery time.",
+          "verdict": "best",
+          "outcome": "The team tests the full recovery path, including the key dependency and a usable service result.",
+          "explain": "A backup policy is not proof of recovery. Confirm the recovery identity can use the required key, perform the restore, and record the achieved recovery time and validation evidence."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Sizing minimum capacity for average load so the surviving zone overloads after an evacuation.
 - Counting backup jobs as recovery proof with no timed restore into an isolated account.
 - Discovering during an incident that on call lacks permission in the standby account.
 - Letting workload administrators delete backups and vault copies in the same account.
 - Raising third party and service quotas only after the peak incident begins.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Size capacity for the survivor scenario, not for averages.
 - Prove recovery with timed restores into isolated accounts.
 - Pre authorise incident access across production and standby accounts.
 - Protect backups centrally from the teams whose compromise they guard against.
 - Exercise evacuation, access and communication together.
+:::
 
 ## Summary
 

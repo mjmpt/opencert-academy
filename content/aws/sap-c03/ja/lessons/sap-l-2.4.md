@@ -1,13 +1,58 @@
 ---
 id: sap-l-2.4
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.4
 lang: ja
-title: "コンプライアンス要件を満たすアーキテクチャの設計：ログ記録、レジデンシー、証拠"
-summary: "中央トレイルはワークロードアカウントの侵害を乗り越えます。 防止、検出、証拠は 3 つの別層です。 レジデンシーには主コピーだけでなくデータのすべてのコピーが含まれます。 データイベントはコスト制御のため機密ストアにスコープされます。 保持は監査ウィンドウをカバーしなければならず、さもなければ証拠が消えます。"
+title: コンプライアンス要件を満たすアーキテクチャの設計：ログ記録、レジデンシー、証拠
+summary: 中央トレイルはワークロードアカウントの侵害を乗り越えます。 防止、検出、証拠は 3 つの別層です。 レジデンシーには主コピーだけでなくデータのすべてのコピーが含まれます。 データイベントはコスト制御のため機密ストアにスコープされます。 保持は監査ウィンドウをカバーしなければならず、さもなければ証拠が消えます。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/what_is_cloudtrail.html
+  title: What is AWS CloudTrail (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudtrail
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.html
+  title: CloudTrail concepts (AWS)
+  checked: 2026-12-10
+  expect:
+  - management events
+  - data events
+- url: https://docs.aws.amazon.com/config/latest/developerguide/config-essentials.html
+  title: AWS Config (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws config
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+  title: Blocking public access to Amazon S3 storage (AWS)
+  checked: 2026-12-10
+  expect:
+  - block public access
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-endpoints.html
+  title: VPC endpoints and PrivateLink concepts (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - vpc endpoints
+  - privatelink
+- url: https://docs.aws.amazon.com/audit-manager/latest/userguide/what-is.html
+  title: What is AWS Audit Manager (AWS)
+  checked: 2026-12-10
+  expect:
+  - audit manager
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## シナリオ
-
+:::brief シナリオ
 ある決済会社は、規制当局に対して、管理者が MFA で認証されていること、API アクティビティがリージョン内で 1 年記録されていること、カード保有者データが承認リージョンを離れないこと、ストレージのパブリック露出がポリシー上不可能であることを証明しなければなりません。監査担当は予告なしにアカウントをサンプリングします。コンプライアンス制御が予防的、検出型、証拠的であるアーキテクチャが必要です。
+:::
 
 ## 押さえておくべきこと
 
@@ -57,23 +102,25 @@ aws cloudtrail create-trail --name org-trail --s3-bucket-name audit-log-archive-
 | 持ち出し迂回経路なし | 組織によるエンドポイントとバケットポリシー | 機密ストア上の CloudTrail データイベント |
 | 慌てずに監査サンプリング | 監査ウィンドウに合わせた保持 | 自動証拠からの Audit Manager 評価 |
 
-この表がこのレッスンの意思決定の近道です。シナリオを表に照らして読み直し、チケットに記載された制約に合う行の名前を挙げてください。最も聞き慣れた行ではありません。
+:::predict 監査担当者が、四半期を通じてストレージバケットがプライベートだった証拠を求めています。現在の設定は準拠していますが、あるアカウントには設定履歴が保管されていません。どの証拠が不足していますか？
+現在の状態から証明できるのは現時点の設定だけです。履歴を保管していなければ、過去の抽出日にバケットがどの状態だったかは立証できません。対象リソース種別についてAWS Configの記録を有効にして履歴を保持し、その履歴を中央で集約します。また、API変更を示すCloudTrailの証拠をログアーカイブに保管します。SCPやBlock Public Accessなどの予防的統制で公開の可能性を下げ、検知ルールで設定逸脱を報告します。証拠保管先自体の保持期間とアクセス制御も検証します。こうすれば監査担当者は抽出した設定状態と変更イベントを照合し、時間の経過に伴う予防と検知の両方を示せます。
+:::
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - 調査対象の管理者が変更できる、同じワークロードアカウント内のバケットへ記録すること。
 - レジデンシー向け主リソースリージョンだけを数え、バックアップ、レプリカ、ログコピーを忘れること。
 - 予防的 SCP なしに検出型ルールを有効にすること。そのため非準拠状態が自由に作成され、後で見つかります。
 - 機密データにスコープする代わりに、すべてのストアで高コストにデータイベントをオンにすること。
 - 所有者、期限、Config 可視性なしに、例外をチャットスレッドに住まわせること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 委任管理下で中央に、整合性検証と不変保持付きで記録します。
 - SCP、Block Public Access、エンドポイントポリシーで非準拠状態を防ぎます。
 - バックアップとログを含め、すべてのデータコピーについてレジデンシーを管理します。
 - Config、Security Hub、Audit Manager 証拠で制御を証明します。
 - 例外を記録され期限切れになる免除として、補償制御付きで扱います。
+:::
 
 ## まとめ
 

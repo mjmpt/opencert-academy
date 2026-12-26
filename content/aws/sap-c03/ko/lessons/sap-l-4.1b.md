@@ -1,14 +1,64 @@
 ---
 id: sap-l-4.1b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-4.1
 lang: ko
-title: "마이그레이션 실행: 복제 도구, 데이터 마이그레이션 및 컷오버 계획"
-summary: "테스트 컷오버가 마이그레이션이고 프로덕션 컷오버가 반복 공연입니다. DMS는 전체 로드 뒤 변경 복제로 대상을 최신으로 유지합니다. DataSync 일정 조정은 제약 링크를 보호합니다. 단일 진실 원천은 컷오버에서 정확히 한 번 이동합니다. 롤백은 수용이 기록될 때까지 사용할 수 있게 남습니다."
+title: '마이그레이션 실행: 복제 도구, 데이터 마이그레이션 및 컷오버 계획'
+summary: 테스트 컷오버가 마이그레이션이고 프로덕션 컷오버가 반복 공연입니다. DMS는 전체 로드 뒤 변경 복제로 대상을 최신으로 유지합니다. DataSync 일정 조정은 제약 링크를 보호합니다. 단일 진실 원천은 컷오버에서 정확히 한 번 이동합니다.
+  롤백은 수용이 기록될 때까지 사용할 수 있게 남습니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/mgn/latest/ug/getting-started.html
+  title: AWS Transform MGN getting started (AWS)
+  checked: 2026-12-10
+  expect:
+  - migration
+- url: https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html
+  title: What is AWS Database Migration Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - database migration service
+- url: https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html
+  title: What is AWS DataSync (AWS)
+  checked: 2026-12-10
+  expect:
+  - datasync
+- url: https://docs.aws.amazon.com/snowball/latest/developer-guide/what-is-AWS-Snowball.html
+  title: What is Snowball Edge (AWS Snowball Edge Developer Guide)
+  checked: 2026-12-10
+  expect:
+  - snowball edge
+- url: https://docs.aws.amazon.com/snowball/latest/developer-guide/snowball-edge-availability-change.html
+  title: AWS Snowball Edge availability change
+  checked: 2026-12-23
+  expect:
+  - no longer available to new customers
+  - Data Transfer Terminal
+- url: https://aws.amazon.com/data-transfer-terminal/
+  title: AWS Data Transfer Terminal (AWS)
+  checked: 2026-12-10
+  expect:
+  - data transfer terminal
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+  title: Understanding and managing Amazon S3 storage classes (AWS)
+  checked: 2026-12-10
+  expect:
+  - storage class
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 제조업체가 서버 40대와 데이터베이스 6TB를 웨이브 셋으로 AWS에 마이그레이션합니다. 네트워크 링크가 첫 복제 테스트 중 포화되고, 데이터베이스 컷오버 계획은 리허설 없는 주말을 가정하며, 파일 공유는 무결성 검사 없이 도착합니다. 웨이브별 리허설 컷오버와 롤백을 갖춘 서버 복제, 데이터베이스 마이그레이션, 파일 데이터 이동 실행 설계가 필요합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -59,23 +109,25 @@ aws datasync list-task-executions --task-arn arn:aws:datasync:us-east-1:11112222
 | 매우 큰 오프라인 전송 | 현재 확인 물리 전송 옵션 | 설계 시 장치 가용성 검사 |
 | 웨이브 롤백 | 수용 통과까지 소스 유지 | 시간 단계 롤백 리허설 |
 
-표는 이 레슨의 결정 지름길입니다. 시나리오를 표와 대조해 읽고, 익숙하게 들리는 행이 아니라 티켓에 명시된 제약에 맞는 행을 명시하십시오.
+:::predict 데이터베이스 리허설에서 복제 지연이 기록되었고 애플리케이션 소유자는 대상 환경 스모크 테스트를 마치지 않았으며 원본은 계속 사용할 수 있다. 팀은 운영 트래픽을 전환해야 하는가?
+아니다. 원본을 권위 있는 환경으로 유지하고 복제 지연을 해결하거나 고려하며 리허설에서 소유자 스모크 테스트를 완료한다. 합의된 지연, 검증, 롤백 기준을 통과한 경우에만 전환하고 승인될 때까지 원본을 유지한다.
+:::
 
-## 흔한 실수
-
+:::warning 흔한 실수
 - 소유자 참석 리허설한 적 없는 주말 계획으로 프로덕션 컷오버합니다.
 - 업무 시간 스로틀 없는 초기 복제로 프로덕션 링크 포화시킵니다.
 - 마이그레이션 중간 소스 데이터베이스 스키마 변경해 복제 작업을 깹니다.
 - 수나 체크섬 검증 없이 작업 상태 성공 선언합니다.
 - 새 설계 옛 자료에서 물리 전송 장치 가용성을 가정합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 지속 복제하고 웨이브별 테스트 컷오버 리허설합니다.
 - 데이터베이스용 검증과 함께 DMS 전체 로드 더하기 변경 캡처 사용합니다.
 - 초기 로드와 지속 델타 별도 대역폭 예산 정합니다.
 - 수, 체크섬, 소유자 스모크 테스트로 무결성 검증합니다.
 - 지연, 리허설, 롤백 증거로 컷오버 게이트합니다.
+:::
 
 ## 요약
 

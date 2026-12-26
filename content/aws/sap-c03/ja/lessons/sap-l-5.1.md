@@ -1,13 +1,47 @@
 ---
 id: sap-l-5.1
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-5.1
 lang: ja
-title: "Infrastructure as Code の設計：テンプレート、モジュール、再利用可能なパターン"
-summary: "テンプレートは監査可能な正本です。 パラメーターは環境差異を運び、モジュールは再利用を運びます。 変更セットは実行前に影響をプレビューします。 ドリフト検出により手作業編集が可視になります。 シークレットはテンプレートではなくシークレットストアに属します。"
+title: Infrastructure as Code の設計：テンプレート、モジュール、再利用可能なパターン
+summary: テンプレートは監査可能な正本です。 パラメーターは環境差異を運び、モジュールは再利用を運びます。 変更セットは実行前に影響をプレビューします。 ドリフト検出により手作業編集が可視になります。 シークレットはテンプレートではなくシークレットストアに属します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html
+  title: What is CloudFormation (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudformation
+- url: https://docs.aws.amazon.com/cdk/v2/guide/home.html
+  title: What is the AWS CDK (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws cdk
+  - cloud development kit
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html
+  title: CloudFormation StackSets concepts (AWS)
+  checked: 2026-12-10
+  expect:
+  - stacksets
+- url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+  title: AWS Well-Architected Framework (AWS)
+  checked: 2026-12-10
+  expect:
+  - well-architected framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## シナリオ
-
+:::brief シナリオ
 エンジニアはコンソールで各環境を手作業で構築します。本番はインシデント中にその場でパッチされ、ステージングは文書化されていない形で本番と異なり、新しいアカウントが既知状態に到達するのに 6 週間チケットがかかります。レビュー済みテンプレート、パラメーター化環境、再利用可能モジュールを持ち環境を再現可能にする Infrastructure as Code 設計が必要です。
+:::
 
 ## 押さえておくべきこと
 
@@ -57,23 +91,25 @@ aws cloudformation create-stack --stack-name prod-network --template-body file:/
 | 変更セットとスキャン | 適用前プレビューとポリシーチェック | 本番への意外な破壊的更新 |
 | スケジュールドリフト検出 | コンソール編集が可視欠陥になる | その場でパッチされた本番を忘れる |
 
-この表がこのレッスンの意思決定の近道です。シナリオを表に照らして読み直し、チケットに記載された制約に合う行の名前を挙げてください。最も聞き慣れた行ではありません。
+:::predict レビュー済みテンプレートの変更案で、ストレージを公開する設定と、データベースのパスワードをパラメーターの既定値に埋め込む設定が提案されています。インフラ変更を承認する前に、レビュー担当者は何を求めるべきですか？
+承認済みの要件で正当化されない限り、公開を拒否し、テンプレートからパスワードを削除します。シークレットは管理対象のシークレットストアに置き、デプロイまたはワークロードのロールには必要なアクセスだけを許可します。変更セットで実際のリソースへの影響を確認し、テンプレートとポリシーの検査を行ってから、同じレビュー済み成果物を各環境へ昇格させます。パラメーターには、シークレットではない環境ごとの差を指定します。テンプレートと変更履歴を監査可能な正本として維持します。
+:::
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - コンソールで本番を構築し、後で記憶から文書化すること。
 - 環境ごとにテンプレートを分岐させ、ステージングと本番が異なるシステムを符号化することになること。
 - データベースパスワードをバージョン管理内の平文テンプレートパラメーターとして保存すること。
 - ステートフルな本番リソースで変更セットなしにスタック更新を適用すること。
 - ドリフトを正常として受け入れ、テンプレートで是正しないこと。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - バージョン管理下でレビュー済みパラメーター化テンプレートにインフラストラクチャを定義します。
 - 出力が消費スタックへ流れるよう、層ごとにスタックを構成します。
 - StackSets でベースラインをアカウントとリージョンをまたいでデプロイします。
 - 適用前に変更セットで変更を検証、スキャン、プレビューします。
 - スケジュールでドリフトを検出し是正します。
+:::
 
 ## まとめ
 

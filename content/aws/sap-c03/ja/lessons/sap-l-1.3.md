@@ -1,13 +1,58 @@
 ---
 id: sap-l-1.3
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-1.3
 lang: ja
-title: "ハイブリッドクラウド統合：接続性、アイデンティティ、一貫した運用"
-summary: "VPN は迅速でインターネットベースであり、Direct Connect はプライベートで予測可能です。 Transit Gateway ハブは、セグメント化されたルートテーブルにより多数の VPC とサイトに拡張できます。 ハイブリッドリンクはトラフィックを運びますが、それ自体では信頼を付与しません。 人は Identity Center を通してフェデレーションし、ワークロードはロールを使用します。 すべてのワークロードには、リンク障害時の定義された挙動が必要です。"
+title: ハイブリッドクラウド統合：接続性、アイデンティティ、一貫した運用
+summary: VPN は迅速でインターネットベースであり、Direct Connect はプライベートで予測可能です。 Transit Gateway ハブは、セグメント化されたルートテーブルにより多数の VPC とサイトに拡張できます。 ハイブリッドリンクはトラフィックを運びますが、それ自体では信頼を付与しません。
+  人は Identity Center を通してフェデレーションし、ワークロードはロールを使用します。 すべてのワークロードには、リンク障害時の定義された挙動が必要です。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html
+  title: What is Direct Connect (AWS)
+  checked: 2026-12-10
+  expect:
+  - direct connect
+- url: https://docs.aws.amazon.com/vpn/latest/s2svpn/what-is-vpn.html
+  title: AWS Site-to-Site VPN (AWS)
+  checked: 2026-12-10
+  expect:
+  - site-to-site vpn
+- url: https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html
+  title: What is AWS Outposts (AWS)
+  checked: 2026-12-10
+  expect:
+  - outposts
+- url: https://docs.aws.amazon.com/vpc/latest/tgw/how-transit-gateways-work.html
+  title: How AWS Transit Gateway works (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - transit gateway
+- url: https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html
+  title: What is IAM Identity Center (AWS)
+  checked: 2026-12-10
+  expect:
+  - iam identity center
+- url: https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html
+  title: AWS Certified Solutions Architect Professional (SAP-C03) exam guide (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws certified solutions architect
+  - sap-c03
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## シナリオ
-
+:::brief シナリオ
 ある製造グループは、インターネット障害時にもローカル運用が必要なため、工場制御システムをオンプレミスに保持しています。財務システムはすでに AWS で稼働しており、同社は制御トラフィックを移さずに工場アプリケーションでクラウド分析を使用すること、1 つのサインイン体験を共有すること、両側に同じログ記録とパッチ適用の規律を適用することを求めています。接続性、アイデンティティ、運用について意図的な選択を持つハイブリッド設計が必要です。
+:::
 
 ## 押さえておくべきこと
 
@@ -60,23 +105,29 @@ aws ec2 create-vpn-connection \
 | Outposts またはローカル運用 | WAN 障害時にも実行しなければならないワークロード | 容量とサービスサブセットの計画 |
 | Identity Center フェデレーション | アカウントをまたぐ人の 1 つのサインイン | 権限セットにも最小権限の設計が必要 |
 
-この表がこのレッスンの意思決定の近道です。シナリオを表に照らして読み直し、チケットに記載された制約に合う行の名前を挙げてください。最も聞き慣れた行ではありません。
+### レビュー例: ワークロード移行前にハイブリッド環境の境界を実証する
 
-## よくある落とし穴
+工場の要件はWAN停止中も現地で運用を継続することなので、すべての工場機能がAWS接続に依存する設計にしない。まず工場とVPCのCIDR範囲を、将来用に予約した範囲も含めて棚卸しし、重複がないことを確認する。次に境界を越えてよいトラフィックを決める。分析データのエクスポートと承認済みアプリケーション要求にはハイブリッド経路を使えるが、制御トラフィックは現地に残す。プロビジョニングとコストが要件に合えば、主経路にDirect Connectを使い、Site-to-Site VPNを別系統のバックアップ経路として用意する。経路制御の動作は想定で済ませず、訓練で確かめる。アプリケーションが実際に使うドメインについて、双方向の名前解決を検証する。フェデレーションで職務に応じた権限セットを使う一元的なサインイン経路を用意する一方、オフラインでも継続が必要な現地サービスには、文書化されたローカル運用手順を残す。最後に、ネットワーク、ID、棚卸し、アプリケーションのログを合意済みの一元運用ビューに送り、回線断を訓練する。工場の制御サービスが現地で利用可能なままであること、回線復旧後にクラウド分析が再開すること、迂回のためにアクセスを広げずとも担当者が中断を特定できることを証拠で示す。
 
+:::predict 工場のCIDR範囲二つが計画中のVPC範囲と重複しており、WANが利用できなくても工場制御システムは動作を続ける必要がある。アーキテクチャレビューで最初に解決すべきことは何か。
+ピアリングやTransit経路を作る前にアドレス範囲の重複を解消し、停止時に不可欠な制御ワークロードは現地に残す。重複しないアドレス計画を定義し、承認済みの分析経路が主回線とバックアップ回線を通ることを試験する。さらに、回線断を実際に訓練して現地運用の継続を確認する。
+:::
+
+:::warning よくある落とし穴
 - CIDR の重なりを修正する前にハイブリッドリンクを構築すること。ピアリングと Transit アタッチメントがこれらの範囲を拒否することを発見します。
 - プライベートリンクを信頼境界として扱い、工場からクラウドへの広範なトラフィックをデフォルトで許可すること。
 - 一時認証情報を持つロールの代わりに、長期間アクセスキーをオンプレミスサーバーにコピーすること。
 - AWS 側だけを監視すること。その場合、サイト問題の最初の兆候はローカルの文脈を持たないクラウドアラームになります。
 - WAN 障害時の挙動を定義せずに、レイテンシーに敏感な制御ワークロードをクラウドに配置すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 迅速さとバックアップには VPN、安定した予測可能な帯域幅には Direct Connect、スケールには Transit Gateway を選択します。
 - 何かを接続する前に、重ならない CIDR 範囲を計画します。
 - 人間のアイデンティティは Identity Center を通してフェデレーションし、ワークロードには一時認証情報を持つロールを与えます。
 - ハイブリッドトラフィックを意図的にセグメント化し、ハイブリッド DNS を一貫して解決します。
 - 両側を、共有ログ、パッチ適用、演習済みリンク障害挙動で運用します。
+:::
 
 ## まとめ
 

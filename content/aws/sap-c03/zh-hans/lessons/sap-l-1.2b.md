@@ -1,14 +1,52 @@
 ---
 id: sap-l-1.2b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-1.2
 lang: zh-hans
-title: "用 Amazon Bedrock 构建生成式 AI 架构：检索、工具与模型选择"
-summary: "Bedrock 通过统一 API 提供第三方基础模型。 检索提供公司事实和引文，这是模型本身所没有的。 工具调用由模型提出，但由您的代码校验和执行。 评估集能发现准确性、引文和拒绝行为的退化。 租户过滤必须在检索时发生，早于上下文到达模型。"
+title: 用 Amazon Bedrock 构建生成式 AI 架构：检索、工具与模型选择
+summary: Bedrock 通过统一 API 提供第三方基础模型。 检索提供公司事实和引文，这是模型本身所没有的。 工具调用由模型提出，但由您的代码校验和执行。 评估集能发现准确性、引文和拒绝行为的退化。 租户过滤必须在检索时发生，早于上下文到达模型。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+  title: Amazon Bedrock overview (AWS)
+  checked: 2026-12-10
+  expect:
+  - bedrock
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html
+  title: Amazon Bedrock Guardrails (AWS)
+  checked: 2026-12-10
+  expect:
+  - guardrails
+- url: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html
+  title: What is Amazon OpenSearch Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - opensearch service
+- url: https://docs.aws.amazon.com/lambda/latest/dg/welcome.html
+  title: What is AWS Lambda (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws lambda
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html
+  title: What is Amazon API Gateway (AWS)
+  checked: 2026-12-10
+  expect:
+  - api gateway
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家支持机构希望有一个聊天助手，能依据自有手册回答问题，并能调用内部 API 查询订单状态。管理层要求的设计是：不在公司数据上训练模型、引用来源、对手册之外的问题拒绝，并且能在不重建应用的情况下更换底层模型。您需要围绕基础模型放置检索、工具调用和安全控制。
+:::
 
 ## 核心知识
 
@@ -61,23 +99,75 @@ cat request.json
 | 微调模型 | 风格或格式须深度学习 | 成本与漂移，事实根据很少需要 |
 | 人工升级路径 | 问题超范围或置信度低 | 以沉默错误答案代替拒绝 |
 
-该表是本课的决策捷径。请对照场景重读此表，并写出与工单中所述约束匹配的那一行，而不是最熟悉的那一行。
+### 复盘示例：在助手边界处明确证据和授权
 
-## 常见误区
+支持助手有两项不同职责：根据检索到的资料回答手册问题，以及通过内部工具查询客户订单。应明确区分这两条路径。检索内容块时附上产品、版本和访问组元数据，然后在模型收到任何上下文前，按已登录用户获准访问的组进行筛选。回答应引用检索到的来源标识，以便审核者检查陈述是否依据正确版本的手册。调用工具需要单独的允许列表和架构校验：模型可以提出订单标识，但应用程序必须先检查调用者的授权并核验标识，再调用内部 API。只返回支持工作所需的最少状态字段。对于没有适用内容块或检索置信度较低的问题，应定义拒答行为并进行测试，确认助手会说明无法用证据证实答案，而不是自行编造。保留针对过期手册版本、跨组查询、格式错误的工具参数以及模型更换的评估案例。这样，来源准确性和访问控制就成为彼此独立的验收标准。
 
+:::predict 一名支持专员询问其负责客户组以外的订单，检索结果却返回了相关的手册内容块，模型还提出调用内部 API。应用程序应允许什么操作？
+只有当该内容块获准供已登录用户所在的访问组使用时，才可以引用手册。查询订单前，必须单独检查授权并核验工具参数；检索到相关资料并不代表有权访问客户记录。任一检查未通过时，都应拒绝请求或升级处理，并记录供评估的原因。
+:::
+
+```oca-lab
+{
+  "id": "sap-c03-grounded-support-assistant",
+  "type": "branch",
+  "title": "让支持答复以获准使用的证据为依据",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "助手检索到一段订单手册内容，但其元数据表明该内容属于另一个支持访问组。检索层应怎么做？",
+      "choices": [
+        {
+          "label": "保留这段内容，因为它相关，并依赖模型避免复述敏感细节。",
+          "verdict": "avoid",
+          "outcome": "未经授权的内容已经进入模型上下文，调整答复措辞无法恢复访问边界。",
+          "explain": "在检索时执行授权检查。提示词指令不能替代按调用者的访问组筛选内容块。"
+        },
+        {
+          "label": "为该用户排除这段内容，然后只根据获准资料回答，或说明目前没有可用证据。",
+          "verdict": "best",
+          "outcome": "助手不会披露其他组的手册摘录，并能清楚说明何时缺少获准使用的证据。",
+          "explain": "检索必须在内容进入模型上下文前依据访问组元数据执行访问控制。内容相关，并不表示每位已登录用户都有权查看。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "一条获准引用手册的答复已准备好，模型还提出使用订单 ID 调用订单状态 API。调用前必须检查什么？",
+      "choices": [
+        {
+          "label": "手册检索成功，而且模型提供了语法上看似有效的 ID，因此调用 API。",
+          "verdict": "avoid",
+          "outcome": "看似有效的标识符和获准访问的文档，都不能证明有权查看客户订单。",
+          "explain": "检索手册和访问订单是两个独立的决定。发出请求前，应执行 API 调用者授权检查并核验输入架构。"
+        },
+        {
+          "label": "核验工具参数，并单独确认调用者获准访问该订单，然后再调用内部 API。",
+          "verdict": "best",
+          "outcome": "内部查询仅限于已核验且该已登录支持用户有权执行的请求。",
+          "explain": "调用工具不会把授权权力转交给模型。应用程序必须核验模型提出的参数，并在查询前检查调用者的权限。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见误区
 - 把整本手册塞进每个提示词，这抬高成本和延迟，并淹没相关段落。
 - 检索文档不按租户过滤，可能把另一客户数据放入提示词上下文。
 - 让模型以应用凭证直接执行工具，无参数校验。
 - 按营销说法晋级新模型，而非用固定评估集，并保留先前版本以便回滚。
 - 把超时或空检索当作即兴作答的理由。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 用 Bedrock 调用基础模型，无需训练或托管它们。
 - 用检索对切块、经访问过滤的文档为事实答案提供根据，并要求引文。
 - 在代码中校验每次工具调用，并在应用角色下运行工具，绝不用模型提供的凭证。
 - 晋级前在固定测试集上评估模型和提示词变更。
 - 通过上下文大小、缓存和模型路由控制成本，并按答案记录模型版本。
+:::
 
 ## 总结
 

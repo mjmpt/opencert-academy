@@ -1,14 +1,63 @@
 ---
 id: sap-l-4.1b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-4.1
 lang: zh-hans
-title: "迁移执行：复制工具、数据迁移与切换规划"
-summary: "测试切换就是迁移，生产切换是重复表演。 DMS 全量后经变更复制保持目标最新。 DataSync 调度保护受限链路。 事实来源切换时恰好移动一次。 回滚在接受记录前保持可用。"
+title: 迁移执行：复制工具、数据迁移与切换规划
+summary: 测试切换就是迁移，生产切换是重复表演。 DMS 全量后经变更复制保持目标最新。 DataSync 调度保护受限链路。 事实来源切换时恰好移动一次。 回滚在接受记录前保持可用。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/mgn/latest/ug/getting-started.html
+  title: AWS Transform MGN getting started (AWS)
+  checked: 2026-12-10
+  expect:
+  - migration
+- url: https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html
+  title: What is AWS Database Migration Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - database migration service
+- url: https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html
+  title: What is AWS DataSync (AWS)
+  checked: 2026-12-10
+  expect:
+  - datasync
+- url: https://docs.aws.amazon.com/snowball/latest/developer-guide/what-is-AWS-Snowball.html
+  title: What is Snowball Edge (AWS Snowball Edge Developer Guide)
+  checked: 2026-12-10
+  expect:
+  - snowball edge
+- url: https://docs.aws.amazon.com/snowball/latest/developer-guide/snowball-edge-availability-change.html
+  title: AWS Snowball Edge availability change
+  checked: 2026-12-23
+  expect:
+  - no longer available to new customers
+  - Data Transfer Terminal
+- url: https://aws.amazon.com/data-transfer-terminal/
+  title: AWS Data Transfer Terminal (AWS)
+  checked: 2026-12-10
+  expect:
+  - data transfer terminal
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+  title: Understanding and managing Amazon S3 storage classes (AWS)
+  checked: 2026-12-10
+  expect:
+  - storage class
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家制造商三波次把 40 台服务器和 6 TB 数据库迁移到 AWS。首次复制测试链路饱和，数据库切换计划假定无演练周末，文件共享到达时无完整性校验。您需要服务器复制、数据库迁移和文件数据搬运的执行设计，每波次带演练切换和回滚。
+:::
 
 ## 核心知识
 
@@ -59,23 +108,25 @@ aws datasync list-task-executions --task-arn arn:aws:datasync:us-east-1:11112222
 | 极大离线转移 | 确认当前物理转移选项 | 设计时查设备可用性 |
 | 波次回滚 | 源保留到接受通过 | 计时步骤演练回滚 |
 
-该表是本课的决策捷径。请对照场景重读此表，并写出与工单中所述约束匹配的那一行，而不是最熟悉的那一行。
+:::predict 数据库演练记录到非零复制延迟，应用程序负责人尚未完成目标端冒烟测试，而源端仍可用。团队应切换正式流量吗？
+不应。保持源端为正式权威来源，处理或纳入复制延迟的考量，并在演练中完成负责人的冒烟测试。只有在约定的延迟、验证与回滚关卡都通过后才切换，并保留源端直到验收完成。
+:::
 
-## 常见误区
-
+:::warning 常见误区
 - 未带负责人演练就按周末计划把生产切走。
 - 业务时段无限流初始复制饱和生产链路。
 - 迁移中途改源数据库模式，破坏复制任务。
 - 凭任务状态宣称转移成功，无计数或校验和验证。
 - 新设计从旧材料假定物理转移设备可用。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 持续复制，并逐波次演练测试切换。
 - 数据库用 DMS 全量加变更捕获并验证。
 - 初始加载带宽与持续增量分开预算。
 - 以计数、校验和和负责人冒烟测试验证完整性。
 - 按滞后、演练和回滚证据设切换门。
+:::
 
 ## 总结
 

@@ -1,14 +1,60 @@
 ---
 id: sap-l-1.5b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-1.5
 lang: ko
-title: "데이터 아키텍처 패턴: 데이터 스토어 복제, 분할 및 복구"
-summary: "Multi AZ는 존을 보호하고, 복제본은 읽기를 확장합니다. 비동기 복제는 항상 데이터 손실 창을 운반합니다. 키 설계는 분산 스토어가 균등하게 확장할지를 결정합니다. 백업은 복제가 충실히 복사하는 논리적 실수에 답합니다. 복구 목표는 복원 시간이 측정되었을 때만 실현됩니다."
+title: '데이터 아키텍처 패턴: 데이터 스토어 복제, 분할 및 복구'
+summary: Multi AZ는 존을 보호하고, 복제본은 읽기를 확장합니다. 비동기 복제는 항상 데이터 손실 창을 운반합니다. 키 설계는 분산 스토어가 균등하게 확장할지를 결정합니다. 백업은 복제가 충실히 복사하는 논리적 실수에 답합니다. 복구 목표는
+  복원 시간이 측정되었을 때만 실현됩니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html
+  title: What is Amazon Relational Database Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - relational database service
+  - amazon rds
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Welcome.html
+  title: Amazon Aurora (AWS)
+  checked: 2026-12-10
+  expect:
+  - amazon aurora
+  - aurora
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.html
+  title: 'Amazon DynamoDB: How it works (AWS)'
+  checked: 2026-12-10
+  expect:
+  - amazon dynamodb
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html
+  title: Replicating objects (Amazon S3)
+  checked: 2026-12-10
+  expect:
+  - replication
+- url: https://docs.aws.amazon.com/aws-backup/latest/devguide/what-is-backup.html
+  title: What is AWS Backup (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws backup
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html
+  title: Managing the lifecycle of objects (Amazon S3)
+  checked: 2026-12-10
+  expect:
+  - lifecycle
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 성장하는 서비스가 관계형 데이터베이스에 주문을 저장합니다. 월말 보고가 결제를 느리게 하고, 마케팅 발송이 주 지점을 포화시키며, 재난 복구 테스트는 백업이 존재하지만 깨끗한 계정으로 전체 복원을 측정한 사람이 없음을 보여 줍니다. 리더십은 읽기 스케일링, 존 장애 보호, 데이터 손실과 다운타임에 대한 명확한 한계를 가진 테스트한 복구 이야기를 원합니다. 정확한 보장을 갖춘 복제와 복구 패턴이 필요합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -57,23 +103,25 @@ aws rds create-db-instance-read-replica --db-instance-identifier orders-reportin
 | 시점 복원 | 선택한 모멘트 전 논리 손상 | 즉각 복구, 복원 완료에 시간 소요 |
 | S3 버전 관리와 Object Lock | 객체 덮어쓰기와 변조 저항 | 애플리케이션 티어 자체 가용성 |
 
-표는 이 레슨의 결정 지름길입니다. 시나리오를 표와 대조해 읽고, 익숙하게 들리는 행이 아니라 티켓에 명시된 제약에 맞는 행을 명시하십시오.
+:::predict 보고용 복제본은 마케팅 트래픽이 급증하는 동안 14분 지연되고 있습니다. 경영진은 어젯밤 백업으로 복구 준비 상태를 입증할 수 있는지 묻습니다. 각 우려에 답하는 증거는 무엇입니까?
+지연 측정값은 보고 업무의 최신성을 보여주므로, 팀은 보고서가 해당 지연을 허용하는지 확인하고 그렇지 않다면 읽기 경로나 용량을 조정해야 합니다. 이 측정값은 복구 준비 상태를 입증하지 않습니다. 격리된 계정으로 시간을 재며 복원하고 복구 시점 목표와 복구 시간 목표에 비추어 측정하면 그 증거를 얻을 수 있습니다. 복제는 실수로 삭제한 내용까지 복사할 수 있으므로 백업 복원 시험에는 모의 오류가 발생하기 전 시점의 복구 지점이 포함되어야 합니다. 관측된 지연, 복원 시간, 복구된 시각, 다시 연결하는 데 필요한 애플리케이션 변경 사항을 기록하십시오. 이 측정값은 백업 작업 상태만으로는 알 수 없는 한계를 드러냅니다.
+:::
 
-## 흔한 실수
-
+:::warning 흔한 실수
 - 주 지점이 여전히 모든 쓰기를 홀로 허용하는데 읽기 복제본을 쓰기 고가용성 솔루션이라 부릅니다.
 - 갑작스러운 리전 장애 중 비동기 리전 간 복제본에서 제로 데이터 손실을 기대합니다.
 - 모든 쓰기를 핫 파티션에 집중하는 타임스탬프로 DynamoDB 키를 설계합니다.
 - 격리 복원 테스트 없이 프로덕션 데이터와 같은 계정과 리전에만 백업을 유지합니다.
 - 논리 삭제한 데이터를 복제하고 복제가 실수를 보호하지 않는 데 놀랍니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - Multi AZ 가용성, 처리량용 읽기 복제본, 재난 복구용 리전 간 복사본을 구분합니다.
 - 모든 비동기 메커니즘의 데이터 손실과 지연 동작을 명시합니다.
 - 핫 파티션을 피하려고 쿼리 패턴에서 분산 키를 설계합니다.
 - 시간 측정한 복원으로 테스트한 백업과 시점 복원을 논리 손실에 사용합니다.
 - 각 데이터 스토어의 복구 시점과 복구 시간을 정량화합니다.
+:::
 
 ## 요약
 

@@ -1,14 +1,54 @@
 ---
 id: sap-l-5.4
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-5.4
 lang: pt-br
-title: "Projetar automação operacional e sistemas resilientes: runbooks, autocura e resposta orientada a eventos"
-summary: "Runbooks são código operacional revisado. Limites de tentativas impedem que ciclos de cura amplifiquem interrupções. Funções delimitadas limitam o raio de impacto da automação. A substituição sem diagnóstico oculta defeitos. Humanos mantêm as decisões novas, a automação mantém a repetição."
+title: 'Projetar automação operacional e sistemas resilientes: runbooks, autocura e resposta orientada a eventos'
+summary: Runbooks são código operacional revisado. Limites de tentativas impedem que ciclos de cura amplifiquem interrupções. Funções delimitadas
+  limitam o raio de impacto da automação. A substituição sem diagnóstico oculta defeitos. Humanos mantêm as decisões novas, a automação mantém
+  a repetição.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-automation.html
+  title: AWS Systems Manager Automation (AWS)
+  checked: 2026-12-10
+  expect:
+  - automation
+- url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html
+  title: What is Amazon EventBridge (AWS)
+  checked: 2026-12-10
+  expect:
+  - eventbridge
+- url: https://docs.aws.amazon.com/lambda/latest/dg/welcome.html
+  title: What is AWS Lambda (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws lambda
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+  title: What is Amazon CloudWatch (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudwatch
+- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-what-ec2-auto-scaling.html
+  title: Amazon EC2 Auto Scaling (AWS)
+  checked: 2026-12-10
+  expect:
+  - auto scaling
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Operadores repetem à mão as mesmas etapas de incidente: reiniciar um serviço travado, rotacionar um certificado expirado, drenar uma fila, e corrigir uma frota entre contas. Scripts vivem no notebook de uma pessoa, e cada execução depende de quem está de plantão. Você precisa de automação operacional que codifique runbooks, cure falhas conhecidas com segurança, e deixe aos humanos as decisões novas.
+:::
 
 ## O que você precisa saber
 
@@ -59,23 +99,25 @@ Passo 4: meça mensalmente o sucesso da automação, o tempo médio de remediaç
 | Escalonamento orientado a eventos | Profundidade de fila e demanda baseada em cronograma | Concorrência máxima e alarmes de custo |
 | Interruptores de recurso (feature flags) | Caminho defeituoso de recurso em produção | Auditoria de mudança de flag e revisão do dono |
 
-A tabela é o atalho de decisão desta lição. Releia o cenário confrontando-o com ela e nomeie a linha que corresponde à restrição declarada no chamado, e não a linha que parece mais familiar.
+:::predict Uma correção automática acionada por um alarme reinicia um serviço com falha a cada minuto, mas a taxa de erros não cai e a capacidade de substituição continua crescendo. Que mudança o responsável pela automação deve fazer?
+Interrompa a ação repetida e limite o runbook com um número máximo de tentativas, um limite de simultaneidade e uma condição clara de escalonamento. Verifique se um defeito de implantação ou uma falha de dependência está causando o sinal de integridade antes de reiniciar mais instâncias. Use uma função de escopo restrito e tags de destino, registre cada execução no histórico de auditoria e deixe explícito o comportamento de reversão ou interrupção. Encaminhe o incidente não resolvido a uma pessoa, junto com o painel e o contexto do runbook vinculados. A correção automática deve tratar um modo de falha conhecido, não ampliar um problema desconhecido.
+:::
 
-## Armadilhas comuns
-
+:::warning Armadilhas comuns
 - Automatizar um ciclo de reinicialização sem limite de tentativas contra uma implantação defeituosa.
 - Rodar runbooks sob funções amplas de administrador, em todas as contas.
 - Curar instâncias enquanto se oculta o defeito de implantação que continua falhando nas verificações de integridade.
 - Manter runbooks como scripts de notebook, fora do controle de versão e da auditoria.
 - Acionar automação destrutiva a partir de alarmes, sem aprovação nem condição de parada.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Codifique procedimentos repetidos como runbooks versionados de automação, com funções delimitadas.
 - Acione remediações seguras a partir de alarmes e cronogramas, pelo EventBridge.
 - Limite toda automação com limites de tentativas, tetos de concorrência e escalonamento.
 - Combine a autocura com sinais de reversão, para que os defeitos apareçam em vez de movimentar.
 - Meça o tempo de remediação e promova etapas manuais repetidas a runbooks.
+:::
 
 ## Resumo
 

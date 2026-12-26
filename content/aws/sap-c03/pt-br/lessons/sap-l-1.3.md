@@ -1,14 +1,60 @@
 ---
 id: sap-l-1.3
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-1.3
 lang: pt-br
-title: "Integração híbrida em nuvem: conectividade, identidade e operações consistentes"
-summary: "VPN é rápida e baseada na internet, Direct Connect é privado e previsível. Um hub de transit gateway escala muitas VPCs e locais com tabelas de rotas segmentadas. Links híbridos carregam tráfego, eles não concedem confiança por si sós. Pessoas se federam pelo Identity Center, cargas de trabalho usam funções. Toda carga de trabalho precisa de um comportamento definido quando o link falha."
+title: 'Integração híbrida em nuvem: conectividade, identidade e operações consistentes'
+summary: VPN é rápida e baseada na internet, Direct Connect é privado e previsível. Um hub de transit gateway escala muitas VPCs e locais com
+  tabelas de rotas segmentadas. Links híbridos carregam tráfego, eles não concedem confiança por si sós. Pessoas se federam pelo Identity Center,
+  cargas de trabalho usam funções. Toda carga de trabalho precisa de um comportamento definido quando o link falha.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html
+  title: What is Direct Connect (AWS)
+  checked: 2026-12-10
+  expect:
+  - direct connect
+- url: https://docs.aws.amazon.com/vpn/latest/s2svpn/what-is-vpn.html
+  title: AWS Site-to-Site VPN (AWS)
+  checked: 2026-12-10
+  expect:
+  - site-to-site vpn
+- url: https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html
+  title: What is AWS Outposts (AWS)
+  checked: 2026-12-10
+  expect:
+  - outposts
+- url: https://docs.aws.amazon.com/vpc/latest/tgw/how-transit-gateways-work.html
+  title: How AWS Transit Gateway works (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - transit gateway
+- url: https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html
+  title: What is IAM Identity Center (AWS)
+  checked: 2026-12-10
+  expect:
+  - iam identity center
+- url: https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html
+  title: AWS Certified Solutions Architect Professional (SAP-C03) exam guide (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws certified solutions architect
+  - sap-c03
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um grupo industrial mantém sistemas de controle de fábrica no local porque eles precisam de operação local durante interrupções de internet. Sistemas financeiros já rodam na AWS, e a empresa quer que os aplicativos da planta usem análise em nuvem sem mover o tráfego de controle, que compartilhem uma única experiência de login e que apliquem a mesma disciplina de logging e correção nos dois lados. Você precisa de um projeto híbrido com escolhas deliberadas de conectividade, identidade e operações.
+:::
 
 ## O que você precisa saber
 
@@ -61,23 +107,29 @@ Passo 4: envie logs e inventário dos dois lados para a conta central. Configure
 | Outposts ou operação local | Cargas devem rodar durante interrupções de WAN | Planejamento de capacidade e de subconjunto de serviços |
 | Federação pelo Identity Center | Um único login para pessoas em várias contas | Os conjuntos de permissões ainda precisam de projeto de privilégio mínimo |
 
-A tabela é o atalho de decisão desta lição. Releia o cenário confrontando-o com ela e nomeie a linha que corresponde à restrição declarada no chamado, e não a linha que parece mais familiar.
+### Análise guiada: comprove o limite híbrido antes de mover cargas de trabalho
 
-## Armadilhas comuns
+A fábrica precisa manter a continuidade local durante uma interrupção da WAN. Portanto, não projete a solução como se toda função da fábrica pudesse depender da conectividade com a AWS. Primeiro, inventarie as faixas CIDR da fábrica e da VPC, incluindo as faixas futuras reservadas, e confirme que não há sobreposição. Em seguida, decida qual tráfego pode cruzar esse limite: exportações de análise e solicitações de aplicação aprovadas podem usar o caminho híbrido, enquanto o tráfego de controle permanece local. Um caminho principal do Direct Connect pode atender ao tráfego estável quando o provisionamento e o custo forem adequados. Uma Site-to-Site VPN pode oferecer uma rota de backup separada, mas o comportamento do roteamento deve ser ensaiado, não presumido. Valide a resolução de nomes nos dois sentidos para os domínios realmente usados pelas aplicações. A federação deve oferecer às pessoas um caminho centralizado de entrada com conjuntos de permissões definidos pela função de trabalho, enquanto os serviços locais que precisam continuar funcionando sem conexão devem ter um procedimento operacional local documentado. Por fim, envie os logs de rede, identidade, inventário e aplicação para a visão operacional central acordada e ensaie a perda do link. As evidências devem mostrar que o serviço de controle da fábrica continua disponível localmente, que a análise na nuvem é retomada quando o link volta e que os operadores conseguem identificar a interrupção sem ampliar o acesso como solução improvisada.
 
+:::predict Duas faixas CIDR da fábrica se sobrepõem a uma faixa de VPC planejada, e o sistema de controle da fábrica precisa continuar funcionando quando a WAN estiver indisponível. O que a análise da arquitetura deve resolver primeiro?
+Resolva a sobreposição de endereços antes de criar conexões de emparelhamento ou rotas de trânsito e mantenha local a carga de trabalho de controle necessária durante interrupções. Defina um plano sem sobreposição, teste o caminho de análise aprovado pelo link principal e pelo backup e verifique também se a operação local continua durante um ensaio real de perda do link.
+:::
+
+:::warning Armadilhas comuns
 - Construir links híbridos antes de corrigir sobreposições de CIDR e depois descobrir que peering e anexações ao transit recusam os intervalos.
 - Tratar o link privado como uma fronteira de confiança e permitir tráfego amplo da fábrica para a nuvem por padrão.
 - Copiar chaves de acesso de longa duração para servidores no local em vez de usar funções com credenciais temporárias.
 - Monitorar apenas o lado da AWS, de modo que o primeiro sinal de um problema no local é um alarme em nuvem sem contexto local.
 - Colocar cargas de controle sensíveis à latência na nuvem sem um comportamento definido para uma interrupção de WAN.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Escolha VPN para velocidade e backup, Direct Connect para largura de banda estável e previsível, transit gateway para escala.
 - Planeje intervalos CIDR não sobrepostos antes de conectar qualquer coisa.
 - Federar a identidade humana pelo Identity Center e dar às cargas funções com credenciais temporárias.
 - Segmente o tráfego híbrido deliberadamente e resolva o DNS híbrido de forma consistente.
 - Opere os dois lados com logging, correção compartilhados e um comportamento de falha de link ensaiado.
+:::
 
 ## Resumo
 

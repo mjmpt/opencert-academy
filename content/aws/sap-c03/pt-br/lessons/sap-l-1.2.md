@@ -1,14 +1,60 @@
 ---
 id: sap-l-1.2
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-1.2
 lang: pt-br
-title: "Integrar serviços gerenciados de IA e ML em arquiteturas de produção"
-summary: "Serviços gerenciados de IA transformam tarefas padrão de extração e análise em chamadas de API. O SageMaker é para modelos personalizados treinados com os seus dados e implantados como endpoints. Limites de confiança e filas de revisão humana protegem a qualidade em entradas incertas. Armazenar as saídas uma vez evita custo repetido de chamada e torna os resultados reproduzíveis. Projeto de custo e privacidade pertence à integração, e não ao depois dela."
+title: Integrar serviços gerenciados de IA e ML em arquiteturas de produção
+summary: Serviços gerenciados de IA transformam tarefas padrão de extração e análise em chamadas de API. O SageMaker é para modelos personalizados
+  treinados com os seus dados e implantados como endpoints. Limites de confiança e filas de revisão humana protegem a qualidade em entradas incertas.
+  Armazenar as saídas uma vez evita custo repetido de chamada e torna os resultados reproduzíveis. Projeto de custo e privacidade pertence à integração,
+  e não ao depois dela.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html
+  title: What is Amazon Comprehend (AWS)
+  checked: 2026-12-10
+  expect:
+  - comprehend
+- url: https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html
+  title: What is Amazon Rekognition (AWS)
+  checked: 2026-12-10
+  expect:
+  - rekognition
+- url: https://docs.aws.amazon.com/textract/latest/dg/what-is.html
+  title: What is Amazon Textract (AWS)
+  checked: 2026-12-10
+  expect:
+  - textract
+- url: https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html
+  title: What is Amazon Transcribe (AWS)
+  checked: 2026-12-10
+  expect:
+  - transcribe
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html
+  title: What is Amazon SageMaker AI (AWS)
+  checked: 2026-12-10
+  expect:
+  - sagemaker
+- url: https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html
+  title: What is Amazon Lex V2 (AWS)
+  checked: 2026-12-10
+  expect:
+  - lex v2
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa de logística recebe e-mails de clientes, documentos alfandegários como imagens e gravações de chamadas. Analistas abrem cada item à mão, copiam campos para uma planilha e marcam o sentimento para um relatório mensal. A empresa quer automação para extração de campos de documentos, marcação de sentimento e entidades, detecção de rótulos em imagens de encomendas danificadas e conversão de fala em texto nas chamadas, sem construir modelos por conta própria. Você precisa de uma arquitetura que chame serviços gerenciados de IA dentro do fluxo existente do aplicativo e trate falhas, custo e privacidade com sensatez.
+:::
 
 ## O que você precisa saber
 
@@ -57,23 +103,29 @@ Passo 4: a geração do relatório lê as saídas validadas e armazenadas em vez
 | Fala em texto para gravações | API gerenciada do Amazon Transcribe | Vocabulário ou regras de oradores precisam de personalização |
 | Uma previsão proprietária a partir dos seus dados | Serviço gerenciado não vai bastar | Treinamento no SageMaker e hospedagem de endpoint |
 
-A tabela é o atalho de decisão desta lição. Releia o cenário confrontando-o com ela e nomeie a linha que corresponde à restrição declarada no chamado, e não a linha que parece mais familiar.
+### Análise guiada: mantenha a saída do serviço separada dos dados comerciais aprovados
 
-## Armadilhas comuns
+No fluxo de logística, cada tipo de entrada combina com um serviço gerenciado diferente: formulários alfandegários digitalizados precisam de extração de campos, gravações precisam de transcrição, imagens de encomendas precisam de identificação de objetos e o texto de e-mails pode ser classificado por sentimento ou entidades. A decisão operacional não se resume a escolher qual API chamar. Preserve o objeto de origem e sua identidade, armazene a resposta do serviço como resultado derivado e valide os campos obrigatórios antes que a planilha ou o relatório os utilize. Em caso de tempo limite, faça uma nova tentativa para o mesmo item em uma etapa de fluxo limitada, em vez de reiniciar todo o lote diário. Um resultado de baixa confiança ou malformado deve ir para uma fila de análise humana com a referência à origem e o motivo, sem se tornar silenciosamente um campo confiável. Acompanhe o volume de solicitações, o custo por tipo de documento, a taxa de novas tentativas e o percentual encaminhado para análise. Para proteger a privacidade, restrinja as entradas e saídas brutas ao grupo operacional. Crie uma cópia de análise com controle separado e oculte dados pessoais quando necessário. Isso permite rastrear o processo quando um analista contesta um campo e impede que uma resposta do serviço se torne oficial sem validação.
 
+:::predict Uma digitalização alfandegária é processada duas vezes após um tempo limite temporário, e o relatório gerado agora mostra duas entradas de remessa. Como o fluxo deve impedir que dados incorretos cheguem ao relatório?
+Use o objeto de origem e o ID do manifesto como chave estável de processamento, torne idempotentes as novas tentativas e armazene separadamente a saída bruta do serviço e os campos validados. Exija verificações de esquema e confiança antes de publicar um resultado. Encaminhe extrações ambíguas ou malformadas para análise humana e faça os relatórios consultarem somente a saída validada.
+:::
+
+:::warning Armadilhas comuns
 - Chamar um serviço gerenciado de IA e gravar a saída bruta dele direto no sistema de registro, sem verificação de confiança nem caminho de revisão humana.
 - Enviar dados pessoais não classificados para um armazenamento analítico porque o serviço de extração os devolveu, em vez de mascarar e separar as cópias.
 - Reexecutar chamadas de IA a cada geração de relatório em vez de armazenar as saídas uma vez.
 - Implantar um endpoint personalizado do SageMaker sem monitoramento de deriva, de modo que a qualidade decai sem ninguém perceber.
 - Ignorar as diferenças de custo entre lote e síncrono em estoques grandes.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Associe tarefas padrão a serviços gerenciados de IA e reserve o SageMaker para modelos personalizados.
 - Projete preparação de entrada, validação, limites de confiança e revisão humana em torno de toda chamada de IA.
 - Armazene entradas, saídas e versão do serviço juntas, para que qualquer resultado possa ser reproduzido e auditado.
 - Controle o custo com modos em lote, deduplicação, cache e resultados armazenados.
 - Use funções do IAM, criptografia e minimização de dados para cargas que processam dados de negócio em serviços de IA.
+:::
 
 ## Resumo
 

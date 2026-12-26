@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A retail group runs a customer portal on two physical servers in one office. Every December promotion the site slows to a crawl, a single disk failure once took the catalogue offline for a day, and the team buys new hardware in February that then sits idle for ten months. Management asks for a cloud design that handles peak traffic without permanent excess capacity, survives a component failure without a data loss incident, and can be rebuilt in a second Region if the first becomes unavailable. You need to explain which design principles drive those outcomes and how to review the result.
+:::
 
 ## What you need to know
 
@@ -76,23 +76,29 @@ Step 4: review the design pillar by pillar and record one evidence item per pill
 | Rebuild in a second Region | Infrastructure as code with regional templates | Template deployment time and smoke test result |
 | Avoid idle capacity cost | Capacity that contracts after the peak | Cost per business unit for quiet and peak weeks |
 
-The table is the decision shortcut for this lesson. Read the scenario back against it and name the row that matches the constraint stated in the ticket, not the row that sounds most familiar.
+### Worked review: separate the seasonal spike from the recovery objective
 
-## Common pitfalls
+The retailer's December slowdown and year round idle servers point to two different design requirements. Scaling addresses the predictable surge; it does not by itself make a disk failure harmless or create a recovery path in another Region. Record a target for peak response time and a separate recovery objective for the catalogue and its data. Then test the design against failure evidence: a health check should remove an unhealthy application instance, replacement capacity should launch in another Availability Zone, and a restored database copy should be usable in an isolated recovery environment. For the seasonal concern, compare scaling activity and latency at the measured peak with February capacity and cost. A design that passes the peak test but leaves fixed capacity running all year has not answered the cost requirement. A backup that exists but has never been restored has not demonstrated recovery. The review should therefore join availability, restore evidence, and cost measurements to the original ticket rather than accepting a diagram as proof.
 
+:::predict December traffic is several times the February baseline, and the only catalogue database is on a disk in the office; which evidence should the design review require before calling the proposal resilient and elastic?
+Require a load test showing the application tier scales across multiple Availability Zones while response time remains within the agreed objective, plus a restore test from managed backups and a documented second Region rebuild with a successful catalogue smoke test. Compare peak and quiet-period capacity and cost to confirm that capacity contracts after the promotion.
+:::
+
+:::warning Common pitfalls
 - Designing for the average load and buying peak capacity permanently, which recreates the idle server problem in the cloud.
 - Treating a backup schedule as proof of recoverability without ever performing a restore.
 - Adding a queue, a second Region or a serverless rewrite to every problem, even when the requirement is a simple Multi AZ placement.
 - Reviewing only the Reliability pillar and ignoring Operational Excellence, so nobody owns alarms, change control or incident learning.
 - Assuming a managed service removes the need for health checks, capacity limits and cost alarms.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how stopping guessing capacity plus automation changes a peak traffic design.
 - Map each requirement to the pillar that owns it and name the mechanism and the evidence.
 - Distinguish a cloud hosted server from a cloud designed architecture.
 - State recovery time and recovery point consequences when a second Region is proposed.
 - Choose the least complex mechanism that meets the stated objective.
+:::
 
 ## Summary
 

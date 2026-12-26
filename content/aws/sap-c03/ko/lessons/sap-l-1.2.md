@@ -1,14 +1,58 @@
 ---
 id: sap-l-1.2
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-1.2
 lang: ko
-title: "프로덕션 아키텍처에 관리형 AI 및 ML 서비스 통합하기"
-summary: "관리형 AI 서비스는 표준 추출 및 분석 작업을 API 호출로 바꿉니다. SageMaker는 내 데이터로 학습한 사용자 지정 모델을 엔드포인트로 배포하는 용도입니다. 신뢰도 임계값과 사람 검토 대기열은 불확실한 입력의 품질을 보호합니다. 출력을 한 번 저장하면 반복 호출 비용을 피하고 결과를 재현할 수 있습니다. 비용과 개인정보 설계는 통합 후가 아니라 통합 안에 포함됩니다."
+title: 프로덕션 아키텍처에 관리형 AI 및 ML 서비스 통합하기
+summary: 관리형 AI 서비스는 표준 추출 및 분석 작업을 API 호출로 바꿉니다. SageMaker는 내 데이터로 학습한 사용자 지정 모델을 엔드포인트로 배포하는 용도입니다. 신뢰도 임계값과 사람 검토 대기열은 불확실한 입력의 품질을 보호합니다.
+  출력을 한 번 저장하면 반복 호출 비용을 피하고 결과를 재현할 수 있습니다. 비용과 개인정보 설계는 통합 후가 아니라 통합 안에 포함됩니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html
+  title: What is Amazon Comprehend (AWS)
+  checked: 2026-12-10
+  expect:
+  - comprehend
+- url: https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html
+  title: What is Amazon Rekognition (AWS)
+  checked: 2026-12-10
+  expect:
+  - rekognition
+- url: https://docs.aws.amazon.com/textract/latest/dg/what-is.html
+  title: What is Amazon Textract (AWS)
+  checked: 2026-12-10
+  expect:
+  - textract
+- url: https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html
+  title: What is Amazon Transcribe (AWS)
+  checked: 2026-12-10
+  expect:
+  - transcribe
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html
+  title: What is Amazon SageMaker AI (AWS)
+  checked: 2026-12-10
+  expect:
+  - sagemaker
+- url: https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html
+  title: What is Amazon Lex V2 (AWS)
+  checked: 2026-12-10
+  expect:
+  - lex v2
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 물류 회사가 고객 이메일, 이미지 형태의 통관 문서, 통화 녹음을 받습니다. 분석가는 각 항목을 손으로 열고, 필드를 스프레드시트에 복사하며, 월간 보고서용 감정을 태그합니다. 회사는 모델을 직접 구축하지 않고 문서 필드 추출, 감정 및 엔티티 태깅, 파손된 소포의 이미지 레이블 탐지 및 통화의 음성 텍스트화를 자동화하기를 원합니다. 기존 애플리케이션 흐름 안에서 관리형 AI 서비스를 호출하고 장애, 비용 및 개인정보를 합리적으로 처리하는 아키텍처가 필요합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -57,23 +101,29 @@ aws comprehend detect-sentiment --text "The parcel arrived damaged and nobody re
 | 녹음의 음성 텍스트화 | Amazon Transcribe 관리형 API | 어휘나 화자 규칙에 사용자 지정이 필요함 |
 | 내 데이터 기반 독점 예측 | 관리형 서비스로는 맞지 않음 | SageMaker 학습 및 엔드포인트 호스팅 |
 
-표는 이 레슨의 결정 지름길입니다. 시나리오를 표와 대조해 읽고, 익숙하게 들리는 행이 아니라 티켓에 명시된 제약에 맞는 행을 명시하십시오.
+### 검토 예제: 서비스 출력과 승인된 비즈니스 데이터를 분리한다
 
-## 흔한 실수
+물류 워크플로의 입력 종류마다 관리형 서비스에 적합한 작업이 다르다. 스캔한 통관 양식에는 필드 추출, 녹음에는 전사, 소포 이미지에는 라벨 분류, 이메일 텍스트에는 감정이나 개체 분류를 적용할 수 있다. 운영 결정은 어떤 API를 호출할지에 그치지 않는다. 원본 객체와 식별자를 보존하고 서비스 응답은 파생 결과로 저장하며 스프레드시트나 보고서가 소비하기 전에 필수 필드를 검증한다. 시간 초과 시 일일 전체 배치를 다시 시작하지 말고 제한된 워크플로 단계에서 같은 항목을 재시도한다. 신뢰도가 낮거나 형식이 잘못된 결과는 출처 참조와 이유를 포함해 사람 검토 대기열로 보내고 검증된 필드인 양 조용히 기록하지 않는다. 요청량, 문서 유형별 비용, 재시도율, 검토로 넘어가는 비율을 추적한다. 개인정보 보호를 위해 원시 입력과 출력 접근은 운영 그룹으로 제한하고 필요한 경우 개인정보를 가린 별도 분석 사본을 만든다. 이를 통해 분석가가 필드에 이의를 제기할 때 추적할 수 있고 검증 없이 서비스 응답이 권위 있는 데이터가 되는 일을 막는다.
 
+:::predict 일시적 시간 초과 뒤 통관 스캔이 두 번 처리되어 생성된 보고서에 배송 건이 두 개 표시된다. 잘못된 데이터가 보고서에 도달하지 않게 워크플로를 어떻게 설계해야 하는가?
+원본 객체와 매니페스트 ID를 안정적인 처리 키로 사용하고 재시도를 멱등하게 만들며 원시 서비스 출력은 검증된 필드와 별도로 저장한다. 게시 전에 스키마와 신뢰도 검사를 요구하고 모호하거나 잘못된 추출은 사람 검토로 보내며 보고서는 검증된 출력만 읽게 한다.
+:::
+
+:::warning 흔한 실수
 - 관리형 AI 서비스를 호출하고 원본 출력을 신뢰도 검사나 사람 검토 경로 없이 곧바로 기록 시스템에 쓰는 실수입니다.
 - 추출 서비스가 반환했다는 이유로 분류하지 않은 개인정보를 분석 스토어에 보내는 실수입니다. 마스킹하고 복사본을 분리해야 합니다.
 - 보고서를 만들 때마다 출력을 한 번 저장하는 대신 AI 호출을 재실행합니다.
 - 드리프트 모니터링 없이 사용자 지정 SageMaker 엔드포인트를 배포하여 품질 저하를 알아차리지 못합니다.
 - 대규모 백로그에서 배치와 동기 비용 차이를 무시합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 표준 작업을 관리형 AI 서비스에 맞추고 SageMaker는 사용자 지정 모델에 예약합니다.
 - 모든 AI 호출 주변에 입력 준비, 검증, 신뢰도 임계값 및 사람 검토를 설계합니다.
 - 어떤 결과도 재현하고 감사할 수 있도록 입력, 출력 및 서비스 버전을 함께 저장합니다.
 - 배치 모드, 중복 제거, 캐싱 및 저장 결과로 비용을 제어합니다.
 - AI 서비스로 비즈니스 데이터를 처리하는 작업로드에 IAM 역할, 암호화 및 데이터 최소화를 사용합니다.
+:::
 
 ## 요약
 

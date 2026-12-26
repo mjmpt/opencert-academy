@@ -33,9 +33,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Operators repeat the same incident steps by hand: restart a hung service, rotate an expired certificate, drain a queue, and patch a fleet across accounts. Scripts live on one laptop and every execution depends on who is on call. You need operational automation that encodes runbooks, heals known failures safely, and leaves humans the novel decisions.
+:::
 
 ## What you need to know
 
@@ -86,23 +86,25 @@ Step 4: measure automation success, mean time to remediate and manual interventi
 | Event driven scaling | Queue depth and schedule based demand | Maximum concurrency and cost alarms |
 | Kill switch feature flags | Broken feature path in production | Flag change audit and owner review |
 
-The table is the decision shortcut for this lesson. Read the scenario back against it and name the row that matches the constraint stated in the ticket, not the row that sounds most familiar.
+:::predict An alarm-triggered remediation restarts a failing service every minute, but the error rate does not fall and the replacement capacity keeps growing. What change should the automation owner make?
+Stop the repeated action and bound the runbook with an attempt limit, concurrency cap, and a clear escalation condition. Check whether a deployment defect or dependency failure is causing the health signal before restarting more instances. Use a scoped role and target tags, capture each execution in the audit history, and make rollback or stop behaviour explicit. Route the unresolved incident to a human with the linked dashboard and runbook context. Healing should address a known failure mode, not amplify an unknown one.
+:::
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Automating a restart loop with no attempt limit against a defective deployment.
 - Running runbooks under broad administrator roles across every account.
 - Healing instances while hiding the deployment defect that keeps failing health checks.
 - Keeping runbooks as laptop scripts outside version control and audit.
 - Triggering destructive automation from alarms with no approval or stop condition.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Encode repeat procedures as versioned Automation runbooks with scoped roles.
 - Trigger safe remediations from alarms and schedules through EventBridge.
 - Bound every automation with attempt limits, concurrency caps and escalation.
 - Pair self healing with rollback signals so defects surface instead of churning.
 - Measure remediation time and promote repeat manual steps into runbooks.
+:::
 
 ## Summary
 

@@ -1,13 +1,52 @@
 ---
 id: sap-l-5.2b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-5.2
 lang: ja
-title: "DevSecOps パイプライン：スキャン、署名、ポリシーゲート、シークレット取り扱い"
-summary: "最も早く行動可能なステージが各チェックを所有します。 コミットされたシークレットは、最新コミットから取り除くだけでなくローテーションしなければなりません。 プライベートレジストリと署名がビルド入力を守ります。 ランタイムガードレールはパイプラインゲートをバックストップし、置き換えません。 例外には所有者と期限が必要です。"
+title: DevSecOps パイプライン：スキャン、署名、ポリシーゲート、シークレット取り扱い
+summary: 最も早く行動可能なステージが各チェックを所有します。 コミットされたシークレットは、最新コミットから取り除くだけでなくローテーションしなければなりません。 プライベートレジストリと署名がビルド入力を守ります。 ランタイムガードレールはパイプラインゲートをバックストップし、置き換えません。
+  例外には所有者と期限が必要です。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/codebuild/latest/userguide/welcome.html
+  title: AWS CodeBuild (AWS)
+  checked: 2026-12-10
+  expect:
+  - codebuild
+- url: https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html
+  title: What is AWS CodePipeline (AWS)
+  checked: 2026-12-10
+  expect:
+  - codepipeline
+- url: https://docs.aws.amazon.com/codeartifact/latest/ug/welcome.html
+  title: AWS CodeArtifact (AWS)
+  checked: 2026-12-10
+  expect:
+  - codeartifact
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html
+  title: What is AWS Secrets Manager (AWS)
+  checked: 2026-12-10
+  expect:
+  - secrets manager
+- url: https://docs.aws.amazon.com/config/latest/developerguide/config-essentials.html
+  title: AWS Config (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws config
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## シナリオ
-
+:::brief シナリオ
 あるパイプラインは数分でデプロイしますが、何もスキャンしません。脆弱なライブラリが本番に到達し、開発者がコミットした API キーをパイプラインが忠実に出荷し、インフラストラクチャテンプレートがストレージをインターネットに開き、Config ルールが数週間後に気づくまでその状態でした。欠陥を止める場所にパイプラインへ置かれた DevSecOps 制御が必要です。ランタイムガードレールは第一線ではなくバックストップとして機能します。
+:::
 
 ## 押さえておくべきこと
 
@@ -58,23 +97,25 @@ aws codeartifact list-packages --domain example-domain --repository orders-deps 
 | 成果物署名とプライベートレジストリ | 改ざんあるいは未承認ビルド入力 | デプロイメントロールスコープと CloudTrail 監査 |
 | リスク変更向け承認ゲート | 未レビュー本番影響 | 変更セットプレビューとデプロイメントアラーム |
 
-この表がこのレッスンの意思決定の近道です。シナリオを表に照らして読み直し、チケットに記載された制約に合う行の名前を挙げてください。最も聞き慣れた行ではありません。
+:::predict スキャナーがコミット済みのビルドファイル内にクラウド認証情報を検出しました。最新のコミットでは文字列が削除されています。検出を解決済みとする前に、パイプライン責任者は何をすべきですか？
+認証情報が漏えいした可能性があるものとして扱います。発行元サービスで無効化またはローテーションし、利用状況の証拠を確認します。今後のシークレット取得先は、ステージに限定したロールで承認済みのシークレットストアにします。最新の文字列を削除しても、以前のコミットは消えず、認証情報も無効になりません。例外がある場合はインシデント責任者と期限を記録し、認証情報が履歴に入る前に止められるよう、早い段階にシークレットスキャンのゲートを追加します。ビルドの来歴を保つため、パイプラインで成果物の署名とレジストリの制御も維持します。
+:::
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - デプロイ後に月次スキャンし、レポートを制御と呼ぶこと。
 - ログで可視なビルド環境変数にデプロイメント認証情報を保存すること。
 - 低重大度検出結果すべてをブロックし、出荷するためにチームがパイプラインを迂回することになること。
 - 期限なしに例外としてパブリックテンプレートスキャナ検出結果を受け入れること。
 - すべてのステージ向け 1 つの広い管理者ロールでパイプラインを守ること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - コード、依存関係、シークレット、イメージ向けビルド時スキャンで昇格をゲートします。
 - ステージスコープロール下でパイプラインシークレットをシークレットストアに保ちます。
 - 署名とプライベートレジストリで成果物来歴を検証します。
 - レビューでインフラストラクチャポリシーをコードとして強制し、SCP と Config バックストップを持たせます。
 - 経年メトリクス付きでランタイム検出結果をパイプラインバックログへフィードバックします。
+:::
 
 ## まとめ
 

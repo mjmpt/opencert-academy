@@ -1,14 +1,55 @@
 ---
 id: sap-l-3.1b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-3.1
 lang: es
-title: "Modelos de precios más allá del cómputo: licencias, precios de servicios administrados y estrategia de compromisos"
-summary: "Servicios distintos cobran con medidores distintos. El coste de licencias puede dominar el coste total de una base de datos. Los compromisos siguen medidores estables probados, revisados por servicio. La transferencia y el procesamiento NAT son diseños de coste de primer orden. El showback con precios efectivos cambia el comportamiento de los equipos."
+title: 'Modelos de precios más allá del cómputo: licencias, precios de servicios administrados y estrategia de compromisos'
+summary: Servicios distintos cobran con medidores distintos. El coste de licencias puede dominar el coste total de una base de datos. Los compromisos
+  siguen medidores estables probados, revisados por servicio. La transferencia y el procesamiento NAT son diseños de coste de primer orden. El
+  showback con precios efectivos cambia el comportamiento de los equipos.
+origin: ai-draft
+sources:
+- url: https://aws.amazon.com/pricing/
+  title: AWS pricing (AWS)
+  checked: 2026-12-10
+  expect:
+  - pricing
+- url: https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html
+  title: What are Savings Plans (AWS)
+  checked: 2026-12-10
+  expect:
+  - savings plans
+- url: https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html
+  title: Cost and usage reports (AWS Data Exports)
+  checked: 2026-12-10
+  expect:
+  - cost and usage reports
+- url: https://aws.amazon.com/ec2/pricing/on-demand/
+  title: Amazon EC2 On-Demand pricing (AWS)
+  checked: 2026-12-10
+  expect:
+  - on-demand
+  - pricing
+- url: https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html
+  title: Managing costs with AWS Budgets (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws budgets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Finanzas revisa una factura en la nube que creció más rápido que los ingresos. Los descuentos de cómputo cubren solo parte del entorno, las licencias premium de bases de datos dominan una carga, los cargos por transferencia de datos sorprenden a dos equipos, y nadie puede explicar qué compromisos aplican a qué cuentas. Usted necesita una revisión de arquitectura de precios que se extienda más allá de instancias EC2 hacia licencias, servicios administrados y partidas de transferencia, con una estrategia sobre qué comprometer y qué mantener flexible.
+:::
 
 ## Lo que necesita saber
 
@@ -58,23 +99,25 @@ Paso 4: fije presupuestos y alertas de anomalías por cuenta y etiqueta, publiqu
 | Transferencia de datos y procesamiento NAT | Diseño de rutas con endpoints y caché | Fije rutas antes de comprometer cualquier otra cosa |
 | Solicitudes y GB segundos en sin servidor | Volumen de solicitudes y dimensionamiento de memoria | Análisis de cruce de cómputo, no migración ciega |
 
-La tabla es el atajo de decisión de esta lección. Vuelva a leer el escenario contra ella y nombre la fila que coincide con la restricción indicada en el ticket, no la fila que suena más familiar.
+:::predict Una base de datos funciona de manera continua con demanda predecible, mientras que una flota de desarrollo solo se usa durante el horario laboral y puede detenerse. ¿Qué plan de compra se ajusta mejor a estas pruebas?
+Evalúe un compromiso para la línea base estable de la base de datos después de confirmar el motor, la región y el dimensionamiento. Programe la detención de la flota de desarrollo fuera del horario laboral y mida la reducción del uso antes de adquirir otro compromiso.
+:::
 
-## Errores comunes
-
+:::warning Errores comunes
 - Descontar horas EC2 mientras los precios de bases de datos pesadas en licencias dominan la factura sin tocarse.
 - Comprometer un servicio que la hoja de ruta del producto abandona el año que viene.
 - Optimizar precio de instancia ignorando medidores de transferencia de datos y procesamiento NAT.
 - Dejar descuentos varados en cuentas cuyo uso se movió, sin revisión de cobertura.
 - Migrar a sin servidor por eslogan sin calcular el cruce de volumen de solicitudes.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Lea el medidor de precios de cada servicio antes de elegir una palanca.
 - Incluya elecciones de motor conscientes de licencias en la arquitectura de costes.
 - Comprometa centralmente frente a uso estable probado por servicio.
 - Moldee consumo por ciclo de vida, escalado a cero y patrones por lotes.
 - Revise cobertura, desperdicio y medidores principales en cadencia trimestral.
+:::
 
 ## Resumen
 

@@ -1,14 +1,57 @@
 ---
 id: sap-l-2.1b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.1
 lang: es
-title: "Evaluación de políticas, límites y políticas de control de servicios en profundidad"
-summary: "La denegación explícita siempre gana sobre cualquier permiso. Los límites y las SCP fijan permisos; nunca los conceden. El acceso entre cuentas suele necesitar permisos en ambos lados. Las condiciones pueden convertir un permiso coincidente en una denegación. Las barandillas necesitan pruebas y rutas de excepción protegidas."
+title: Evaluación de políticas, límites y políticas de control de servicios en profundidad
+summary: La denegación explícita siempre gana sobre cualquier permiso. Los límites y las SCP fijan permisos; nunca los conceden. El acceso entre
+  cuentas suele necesitar permisos en ambos lados. Las condiciones pueden convertir un permiso coincidente en una denegación. Las barandillas
+  necesitan pruebas y rutas de excepción protegidas.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html
+  title: Policy evaluation logic (AWS IAM)
+  checked: 2026-12-10
+  expect:
+  - policy evaluation logic
+  - explicit deny
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html
+  title: Permissions boundaries for IAM entities (AWS)
+  checked: 2026-12-10
+  expect:
+  - permissions boundaries
+  - permissions boundary
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+  title: Service control policies (AWS Organizations)
+  checked: 2026-12-10
+  expect:
+  - service control polic
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+  title: Security best practices in IAM (AWS)
+  checked: 2026-12-10
+  expect:
+  - security best practices in iam
+  - least privilege
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/what-is-aws-organizations.html
+  title: AWS Organizations (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws organizations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Dos incidentes confunden a un equipo de plataforma. Una persona desarrolladora con una política Allow sigue recibiendo AccessDenied en una cuenta de producción, y una persona del equipo de seguridad cambia una política de rol esperando un acceso más amplio sin efecto. Por separado, la dirección teme que una persona administradora de una cuenta de carga pueda desactivar el registro. Usted necesita explicar cómo se combinan políticas de identidad, políticas de recursos, límites, políticas de sesión y políticas de control de servicios, y diseñar barandillas que fijen cuentas sin conceder acceso.
+:::
 
 ## Lo que necesita saber
 
@@ -61,23 +104,25 @@ Paso 4: retire el permiso amplio añadido durante el incidente, conserve el perm
 | Política de control de servicios | Organización, UO o cuenta | Fija todos los principales en el ámbito de la cuenta |
 | Política de sesión | Una sesión temporal | Acota esa sesión por debajo del máximo del rol |
 
-La tabla es el atajo de decisión de esta lección. Vuelva a leer el escenario contra ella y nombre la fila que coincide con la restricción indicada en el ticket, no la fila que suena más familiar.
+:::predict Un rol de implementación puede escribir en un bucket de artefactos, pero su política de confianza acepta sesiones de toda una organización externa. ¿Qué debería cambiar primero la revisión?
+Restringe la política de confianza a la identidad de la carga de trabajo prevista y a un contexto verificable, como el repositorio y la rama de implementación aprobados. Después, prueba la sesión resultante del rol antes del despliegue. La política de permisos ya limita la acción de destino, pero no determina qué carga de trabajo externa puede asumir el rol. Revisa ambos lados por separado: la política de confianza determina quién puede acceder, mientras que la política de permisos determina qué puede hacer la sesión. Mantén el rol con duración breve, registra su asunción y uso en CloudTrail, y asigna una persona responsable de los cambios en cualquiera de las políticas. Si el sistema externo no puede proporcionar las afirmaciones requeridas, documenta la excepción y usa una vía de integración independiente y restringida, en vez de ampliar todos los roles de implementación.
+:::
 
-## Errores comunes
-
+:::warning Errores comunes
 - Añadir una política Allow para corregir una denegación causada por una denegación explícita o un límite, lo que no puede ayudar.
 - Tratar una SCP o un límite como concesión y preguntarse por qué nadie puede actuar.
 - Adjuntar una SCP que deniega todo a producción sin una prueba en sandbox, creando una interrupción.
 - Olvidar el permiso del lado del recurso para acceso entre cuentas a un bucket o clave.
 - Permitir que personas administradoras de carga modifiquen las barandillas que las constriñen.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Recorra la evaluación en orden: denegación implícita, denegación explícita, límites, luego permisos y condiciones.
 - Use SCP para fijar cuentas y límites para fijar principales; políticas de identidad para conceder.
 - Exija que ambos lados permitan en la mayoría de llamadas entre cuentas.
 - Pruebe SCP en una UO sandbox antes de producción y proteja las acciones de la barandilla.
 - Diagnostique denegaciones desde evidencia de CloudTrail y simulación, capa por capa.
+:::
 
 ## Resumen
 

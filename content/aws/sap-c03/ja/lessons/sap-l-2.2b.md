@@ -1,13 +1,54 @@
 ---
 id: sap-l-2.2b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.2
 lang: ja
-title: "証明書、シークレット、転送時暗号化：ACM、Secrets Manager、TLS"
-summary: "ACM は AWS リソース上の手作業の証明書更新を取り除きます。 Secrets Manager は認証情報をローテーションし、アプリケーションは実行時にそれを取得します。 ローテーションはクライアントが認証情報を確実にリフレッシュする場合にのみ機能します。 転送時暗号化はエッジだけでなく社内セグメントもカバーしなければなりません。 Parameter Store は設定に適し、Secrets Manager はローテーション認証情報に適しています。"
+title: 証明書、シークレット、転送時暗号化：ACM、Secrets Manager、TLS
+summary: ACM は AWS リソース上の手作業の証明書更新を取り除きます。 Secrets Manager は認証情報をローテーションし、アプリケーションは実行時にそれを取得します。 ローテーションはクライアントが認証情報を確実にリフレッシュする場合にのみ機能します。 転送時暗号化はエッジだけでなく社内セグメントもカバーしなければなりません。
+  Parameter Store は設定に適し、Secrets Manager はローテーション認証情報に適しています。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html
+  title: What is AWS Certificate Manager (AWS)
+  checked: 2026-12-10
+  expect:
+  - certificate manager
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html
+  title: What is AWS Secrets Manager (AWS)
+  checked: 2026-12-10
+  expect:
+  - secrets manager
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/overview.html
+  title: AWS Key Management Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws key management service
+  - aws kms
+- url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html
+  title: What is Amazon CloudFront (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudfront
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html
+  title: AWS WAF (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws waf
+  - firewall manager
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## シナリオ
-
+:::brief シナリオ
 ある顧客ポータルは、各 Web サーバーにコピーした証明書ファイルで TLS を終端しています。期限切れ証明書が先四半期に障害を起こし、データベースパスワードはデプロイメントパッケージのプロパティファイルに置かれ、社内 API はいまだにサービス間 HTTP コールを受け付けています。手作業ファイル処理を取り除く、証明書ライフサイクル、シークレットローテーション、転送時暗号化の設計が必要です。
+:::
 
 ## 押さえておくべきこと
 
@@ -57,23 +98,25 @@ aws secretsmanager create-secret --name finance/prod/db --description "Finance p
 | 社内サービス暗号化 | 検証済み証明書と厳しいポリシーを持つ HTTPS | VPC 内平文の仮定された安全 |
 | ハイブリッドリンク保護 | VPN IPsec またはプライベート Direct Connect 経路 | 平文インターネット経路上の機密トラフィック |
 
-この表がこのレッスンの意思決定の近道です。シナリオを表に照らして読み直し、チケットに記載された制約に合う行の名前を挙げてください。最も聞き慣れた行ではありません。
+:::predict 中央の外向き通信検査アカウントでは装置が正常と報告されていますが、ワークロードサブネットのルートテーブルは新しいトラフィックをNAT ゲートウェイへ直接送っています。運用担当者はどこから調査すべきですか？
+ワークロードのルートテーブルから調査を始め、宛先までの実際の経路を追跡します。装置が正常でも、そのサブネットが検査経路を使っている証明にはなりません。ルートテーブル、ゲートウェイまたはTransit接続、戻り経路を照合し、承認済みのロールバック手順を用意して計画的にルーティングを修正します。戻りトラフィックが対称経路を通ることを確認し、変更後にフローログを調べます。文書化された用途がある場合に限ってNAT ゲートウェイを残し、意図した検査境界を迂回できないようにします。証拠には送信元サブネット、宛先の分類、次の転送先、観測した経路を記録し、承認済みの外向き通信設計が適用されていることを示します。
+:::
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - 1 つの期限切れで障害が起きるまで、各サーバーで手作業により証明書を更新すること。
 - シークレットストア導入後も、デプロイメントパッケージにデータベースパスワードを保持すること。
 - プールされたクライアント接続が新しい値をどう学ぶかを設計せずにシークレットをローテーションすること。
 - エッジで TLS を終端し、社内コールが平文のままであるのに経路全体を暗号化と呼ぶこと。
 - すべてのアプリケーショーロールにすべてのシークレットに対する広い secretsmanager:GetSecretValue を付与すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ロードバランサーとディストリビューションにモダン TLS ポリシー付き ACM マネージド証明書を使用します。
 - KMS 保護とテスト済みローテーション付きで認証情報を Secrets Manager に保存します。
 - IAM ロールでシークレット取得をアプリケーションごとに 1 シークレットへスコープします。
 - 社内コールを含め、すべてのセグメント向け転送時暗号化を設計します。
 - インポート証明書の期限とローテーション失敗を監視します。
+:::
 
 ## まとめ
 

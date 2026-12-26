@@ -1,14 +1,52 @@
 ---
 id: sap-l-5.4
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-5.4
 lang: zh-hans
-title: "设计运维自动化和弹性系统：手册、自愈和事件驱动响应"
-summary: "手册是经评审运维代码。 尝试上限防自愈回路放大中断。 作用域角色界定自动化影响半径。 无诊断替换隐藏缺陷。 人留新颖决定，自动化留重复。"
+title: 设计运维自动化和弹性系统：手册、自愈和事件驱动响应
+summary: 手册是经评审运维代码。 尝试上限防自愈回路放大中断。 作用域角色界定自动化影响半径。 无诊断替换隐藏缺陷。 人留新颖决定，自动化留重复。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-automation.html
+  title: AWS Systems Manager Automation (AWS)
+  checked: 2026-12-10
+  expect:
+  - automation
+- url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html
+  title: What is Amazon EventBridge (AWS)
+  checked: 2026-12-10
+  expect:
+  - eventbridge
+- url: https://docs.aws.amazon.com/lambda/latest/dg/welcome.html
+  title: What is AWS Lambda (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws lambda
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+  title: What is Amazon CloudWatch (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudwatch
+- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-what-ec2-auto-scaling.html
+  title: Amazon EC2 Auto Scaling (AWS)
+  checked: 2026-12-10
+  expect:
+  - auto scaling
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 运维手工重复同样事故步骤：重启挂起服务、轮换过期证书、排空队列、跨账户给机队打补丁。脚本活在一台笔记本，每执行依赖谁值班。您需要编码手册、安全自愈已知故障、把新颖决定留给人的运维自动化。
+:::
 
 ## 核心知识
 
@@ -59,23 +97,25 @@ aws events put-rule --name checkout-auto-remediation --event-pattern file://patt
 | 事件驱动扩缩 | 队列深度和计划需求 | 最大并发和成本告警 |
 | 熔断功能开关 | 生产坏功能路径 | 标志变更审计和负责人评审 |
 
-该表是本课的决策捷径。请对照场景重读此表，并写出与工单中所述约束匹配的那一行，而不是最熟悉的那一行。
+:::predict 告警触发的修复操作每分钟重启一次故障服务，但错误率没有下降，替换实例数量还在不断增加。自动化负责人应做什么调整？
+停止重复操作，并为运行手册设置尝试次数上限、并发上限和明确的升级处理条件。在继续重启更多实例前，检查健康信号是否由部署缺陷或依赖项故障引起。使用权限范围受限的角色和目标标签，在审计历史中记录每次执行，并明确回滚或停止行为。将尚未解决的事件连同相关仪表板和运行手册信息转交人工处理。自动修复应处理已知故障模式，而不是放大未知问题。
+:::
 
-## 常见误区
-
+:::warning 常见误区
 - 坏部署无尝试上限自动化重启回路。
 - 每账户宽泛管理员角色运行手册。
 - 自愈实例而隐藏持续健康检查失败的部署缺陷。
 - 手册作笔记本脚本版本控制和审计外保留。
 - 无批准或停条件从告警触发破坏性自动化。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 重复程序编码为带作用域角色版本化 Automation 手册。
 - 经 EventBridge 从告警和调度触发安全修复。
 - 每自动化以尝试上限、并发上限和升级界定。
 - 自愈配回滚信号，使缺陷浮现而非搅动。
 - 测修复时间，把重复手工步骤晋级手册。
+:::
 
 ## 总结
 

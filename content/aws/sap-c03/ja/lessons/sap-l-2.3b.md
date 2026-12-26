@@ -1,13 +1,52 @@
 ---
 id: sap-l-2.3b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.3
 lang: ja
-title: "ガバナンス運用：Config、Security Hub、Audit Manager、委任管理"
-summary: "Config は状態履歴を記録し、CloudTrail は API アクティビティを記録します。 Security Hub は検出結果を統一し、基準に対してアカウントをスコア付けします。 委任管理は、日次ガバナンスを管理アカウントから遠ざけます。 証拠はワークロード管理者が改ざんできない場所に保持しなければなりません。 検出結果の所有権と期限が、ダッシュボードを是正に変えます。"
+title: ガバナンス運用：Config、Security Hub、Audit Manager、委任管理
+summary: Config は状態履歴を記録し、CloudTrail は API アクティビティを記録します。 Security Hub は検出結果を統一し、基準に対してアカウントをスコア付けします。 委任管理は、日次ガバナンスを管理アカウントから遠ざけます。 証拠はワークロード管理者が改ざんできない場所に保持しなければなりません。
+  検出結果の所有権と期限が、ダッシュボードを是正に変えます。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/config/latest/developerguide/config-essentials.html
+  title: AWS Config (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws config
+- url: https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html
+  title: Introduction to AWS Security Hub CSPM (AWS)
+  checked: 2026-12-10
+  expect:
+  - security hub
+- url: https://docs.aws.amazon.com/audit-manager/latest/userguide/what-is.html
+  title: What is AWS Audit Manager (AWS)
+  checked: 2026-12-10
+  expect:
+  - audit manager
+- url: https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html
+  title: What is Amazon GuardDuty (AWS)
+  checked: 2026-12-10
+  expect:
+  - guardduty
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/what-is-aws-organizations.html
+  title: AWS Organizations (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws organizations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## シナリオ
-
+:::brief シナリオ
 あるセキュリティチームは 4 つの異なるコンソールから検出結果を受け取るのに、単純な監査担当の質問に答えられません。どのアカウントがカード保有者データを保存しているか、それらは暗号化されているか、先月誰がネットワークルールを変更したか、です。各ワークロードアカウントは独自スクリプトを実行しています。1 つの証拠トレイル、継続設定チェック、管理アカウントを必要としない委任管理を持つ中央ガバナンス運用が必要です。
+:::
 
 ## 押さえておくべきこと
 
@@ -58,23 +97,71 @@ aws securityhub get-findings --max-results 20 --region us-east-1
 | GuardDuty と Inspector | 何か悪意あるものや脆弱なものがあるか | Security Hub へ流れる検出結果 |
 | Audit Manager | 監査担当向けに制御を証明できるか | 自動証拠から構築される評価 |
 
-この表がこのレッスンの意思決定の近道です。シナリオを表に照らして読み直し、チケットに記載された制約に合う行の名前を挙げてください。最も聞き慣れた行ではありません。
+:::predict 移行ダッシュボードではレプリケーション遅延が減っていますが、アプリケーションチームは切り替え時の書き込みを検証しておらず、ロールバック所要時間も確認していません。この変更を実施できる状態ですか？
+いいえ。遅延の減少は準備状況を示す指標の一つであり、アプリケーションが安全に接続先を変更できる証明ではありません。レプリケーション状態が合意したしきい値内であることを確認し、移行方式に応じて書き込みを一時停止または制御します。代表的なデータとアプリケーションの動作を検証し、変更時間内に接続先の切り替えとロールバックをリハーサルします。実施可否の判断責任者と、ロールバックを開始するメトリクスを記録します。新しい経路が検証に合格するまで、元のデータ経路を利用可能な状態に保ちます。合意した時間内にデータの正確性、アプリケーション接続、時間を計測した復旧経路のすべてを実証できた場合に限り、移行の準備が整ったと判断します。
+:::
 
-## よくある落とし穴
+```oca-lab
+{
+  "id": "sap-c03-governance-cutover-evidence",
+  "type": "branch",
+  "title": "証拠を条件に切り替えを判断し、監査可能な記録を保管する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "移行ダッシュボードではレプリケーション遅延が減っていますが、アプリケーションチームは切り替え時の書き込みを検証しておらず、ロールバック所要時間も確認していません。この変更を実施できる状態ですか？",
+      "choices": [
+        {
+          "label": "切り替えを保留し、代表的な書き込みを検証して、実施可否の責任者を明確にしたうえで時間を計測したロールバックをリハーサルします。",
+          "verdict": "best",
+          "outcome": "データの動作と実行可能な復旧経路が実証されるまで、変更の実施を保留します。",
+          "explain": "許容する遅延のしきい値、書き込み検証、ロールバック所要時間、判断責任者、ロールバック開始条件を記録します。移行先が合意済みの確認項目に合格するまで、元の経路を利用可能に保ちます。",
+          "next": "second"
+        },
+        {
+          "label": "遅延が減っているため移行先の準備が整ったと判断し、切り替えを承認する。",
+          "verdict": "avoid",
+          "outcome": "書き込みの正確性も時間を計測した復旧経路も証明しないまま、トラフィックを移すことになります。",
+          "explain": "遅延は判断材料の一つです。移行先で代表的な書き込みが成功することも、ロールバックが変更時間内に収まることも示しません。検証とロールバックの条件に合格するまで切り替えを保留します。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "リハーサル後、統制責任者が切り替えを承認しました。後から判断をレビューできるよう、証拠をどのように保管すべきですか？",
+      "choices": [
+        {
+          "label": "ワークロードチームのチャットにスクリーンショットを保存し、トラフィックを移したら変更チケットを終了する。",
+          "verdict": "avoid",
+          "outcome": "証拠に永続的な統制記録がなく、チャットとともに変更または失われる可能性があります。",
+          "explain": "一時的なスクリーンショットでは、統制と判断の記録を保管し、レビューできることが保証されません。測定結果と責任者の承認を変更記録および保護された証拠保管先に関連付けます。"
+        },
+        {
+          "label": "検証結果、遅延の測定値、承認、ロールバックの証拠を中央アーカイブに保管し、ワークロード管理者の書き込み権限を外します。",
+          "verdict": "best",
+          "outcome": "レビュー記録によって運用結果と説明責任を負う承認が結び付けられ、ワークロードチームによる改変からも保護されます。",
+          "explain": "ガバナンスの証拠には責任者の明確化と、ワークロード管理者が変更できない場所での保管が必要です。委任された中央収集と保護されたアーカイブにより、後日の監査サンプル確認に対応できます。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning よくある落とし穴
 - 暗号化と変更に関する監査担当の質問 1 つに答えるために、アカウントを 40 件手作業で訪問すること。
 - 所有者、期限、チケット経路なしに検出結果を集めること。そのためスコアは動きません。
 - 新しい昇格経路を作る広い権限で自動是正すること。
 - ワークロード管理者に、自らの準拠を証明する証拠バケットを変更させること。
 - Config を API ログとして扱うこと。CloudTrail が提供する誰と、いつという詳細が失われます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Config 履歴を中央に集約し、コンフォーマンスパックでベースラインを評価します。
 - 委任管理下で Security Hub に検出結果を集約し、基準をスコア付けします。
 - 是正追跡付きで検出結果を所有チームへルーティングします。
 - 不変保持付きで自動供給源から監査証拠を構築します。
 - 管理アカウントなしにガバナンスが実行できるよう委任管理者を使用します。
+:::
 
 ## まとめ
 

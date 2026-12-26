@@ -1,14 +1,52 @@
 ---
 id: sap-l-4.3
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-4.3
 lang: zh-hans
-title: "业务连续性和弹性要求：影响半径、故障隔离与优雅降级"
-summary: "无隔离冗余仍共命运。 变更是需要影响半径控制的故障类。 无预算重试放大中断。 降级优先级是预先做出的产品决定。 受控故障把弹性主张转为测量。"
+title: 业务连续性和弹性要求：影响半径、故障隔离与优雅降级
+summary: 无隔离冗余仍共命运。 变更是需要影响半径控制的故障类。 无预算重试放大中断。 降级优先级是预先做出的产品决定。 受控故障把弹性主张转为测量。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+  title: AWS Well-Architected Framework (AWS)
+  checked: 2026-12-10
+  expect:
+  - well-architected framework
+- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-what-ec2-auto-scaling.html
+  title: Amazon EC2 Auto Scaling (AWS)
+  checked: 2026-12-10
+  expect:
+  - auto scaling
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html
+  title: Replicating objects (Amazon S3)
+  checked: 2026-12-10
+  expect:
+  - replication
+- url: https://docs.aws.amazon.com/aws-backup/latest/devguide/what-is-backup.html
+  title: What is AWS Backup (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws backup
+- url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html
+  title: Choosing a routing policy (Amazon Route 53)
+  checked: 2026-12-10
+  expect:
+  - routing policy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一个平台能承受单服务器故障，但一次部署错误曾传播到每账户，下游依赖中断级联为结账失败，嘈杂租户消耗共享容量给全员。管理层要求以设计限制影响半径、依赖故障时优雅降级、隔离租户的连续性要求。您需要超越简单冗余的弹性模式。
+:::
 
 ## 核心知识
 
@@ -58,23 +96,25 @@ aws cloudwatch put-metric-alarm --alarm-name checkout-error-budget-burn --namesp
 | 中断期间队列接收 | 下游处理失败 | 向客户沟通的可接受延迟 |
 | 陈旧缓存服务 | 数据层降级 | 业务接受的最大陈旧度 |
 
-该表是本课的决策捷径。请对照场景重读此表，并写出与工单中所述约束匹配的那一行，而不是最熟悉的那一行。
+:::predict 一次部署错误同时影响了所有账户，下游服务中断时，一个租户的重试又耗尽了共享数据库连接池。平台团队应首先调整哪些韧性边界？
+在变更边界和请求边界同时限制故障影响范围。先通过金丝雀账户或单元逐步发布，观察面向用户的错误和资源饱和信号；若变更导致服务退化，应在扩大范围前停止或回滚。添加每租户速率限制和连接池配额，避免单个租户耗尽共享容量。明确下游依赖不可用时哪些结账功能可以优雅降级。仅增加冗余无法控制影响整个环境的部署，也无法限制嘈杂邻居造成的负载。
+:::
 
-## 常见误区
-
+:::warning 常见误区
 - 同步把一次变更发布每账户和 Region，无错误预算门。
 - 激进重试失败依赖，直至两系统一起崩溃。
 - 租户无逐租户限额共享一容量池。
 - 事故中编降级优先级，而非预先决定。
 - 无受控故障练习，仅以冗余图宣称弹性。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 按区、账户、单元、租户和部署作用域缩小影响半径。
 - 错误信号自动回滚、渐进交付变更。
 - 以超时、重试预算和断路器界定每依赖调用。
 - 逐依赖和流量类预定义优雅降级。
 - 以对稳态假设的演习日验证弹性。
+:::
 
 ## 总结
 

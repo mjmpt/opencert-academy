@@ -1,14 +1,52 @@
 ---
 id: sap-l-5.4
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-5.4
 lang: ko
-title: "운영 자동화와 복원력 시스템 설계: 런북, 자가 치유 및 이벤트 기반 대응"
-summary: "런북은 검토한 운영 코드입니다. 시도 제한은 치유 루프가 중단을 증폭하지 않게 멈춥니다. 범위 지정 역할은 자동화 폭발 범위를 제한합니다. 진단 없는 교체는 결함을 숨깁니다. 사람은 새로운 결정을 유지하고 자동화는 반복을 유지합니다."
+title: '운영 자동화와 복원력 시스템 설계: 런북, 자가 치유 및 이벤트 기반 대응'
+summary: 런북은 검토한 운영 코드입니다. 시도 제한은 치유 루프가 중단을 증폭하지 않게 멈춥니다. 범위 지정 역할은 자동화 폭발 범위를 제한합니다. 진단 없는 교체는 결함을 숨깁니다. 사람은 새로운 결정을 유지하고 자동화는 반복을 유지합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-automation.html
+  title: AWS Systems Manager Automation (AWS)
+  checked: 2026-12-10
+  expect:
+  - automation
+- url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html
+  title: What is Amazon EventBridge (AWS)
+  checked: 2026-12-10
+  expect:
+  - eventbridge
+- url: https://docs.aws.amazon.com/lambda/latest/dg/welcome.html
+  title: What is AWS Lambda (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws lambda
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+  title: What is Amazon CloudWatch (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudwatch
+- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-what-ec2-auto-scaling.html
+  title: Amazon EC2 Auto Scaling (AWS)
+  checked: 2026-12-10
+  expect:
+  - auto scaling
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 운영자는 같은 사고 단계를 손으로 반복합니다. 중단 서비스 재시작, 만료 인증서 교체, 대기열 드레이닝, 계정 전반 플릿 패치입니다. 스크립트는 노트북 하나에 살고 모든 실행은 온콜 누구인지에 달렸습니다. 런북을 인코딩하고 알려진 실패를 안전하게 치유하며 새로운 결정을 사람에게 남기는 운영 자동화가 필요합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -59,23 +97,25 @@ aws events put-rule --name checkout-auto-remediation --event-pattern file://patt
 | 이벤트 기반 스케일링 | 대기열 깊이와 일정 기반 수요 | 최대 동시성과 비용 알람 |
 | 킬 스위치 피처 플래그 | 프로덕션 깨진 피처 경로 | 플래그 변경 감사와 소유자 검토 |
 
-표는 이 레슨의 결정 지름길입니다. 시나리오를 표와 대조해 읽고, 익숙하게 들리는 행이 아니라 티켓에 명시된 제약에 맞는 행을 명시하십시오.
+:::predict 경보로 시작된 자동 조치가 장애 서비스를 매분 재시작하지만 오류율은 줄지 않고 대체 용량은 계속 늘어납니다. 자동화 책임자는 무엇을 바꿔야 할까요?
+반복 조치를 중단하고 런북에 시도 횟수 제한, 동시 실행 상한, 명확한 에스컬레이션 조건을 설정하세요. 인스턴스를 더 재시작하기 전에 배포 결함이나 의존성 장애가 상태 신호를 일으켰는지 확인하세요. 범위가 제한된 역할과 대상 태그를 사용하고 각 실행을 감사 이력에 기록하며 롤백 또는 중단 동작을 명시하세요. 해결되지 않은 사고는 연결된 대시보드와 런북 맥락을 포함해 담당자에게 전달하세요. 자동 복구는 알려진 장애 유형을 해결해야 하며 원인을 모르는 상태를 증폭해서는 안 됩니다.
+:::
 
-## 흔한 실수
-
+:::warning 흔한 실수
 - 결함 배포 대비 시도 제한 없이 재시작 루프 자동화합니다.
 - 모든 계정 넓은 관리자 역할 아래 런북 실행합니다.
 - 상태 검사 계속 실패시키는 배포 결함 숨기면서 인스턴스 치유합니다.
 - 버전 관리와 감사 밖 노트북 스크립트로 런북 유지합니다.
 - 승인이나 중단 조건 없이 알람에서 파괴 자동화 촉발합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 범위 지정 역할과 함께 반복 절차를 버전 관리 Automation 런북으로 인코딩합니다.
 - EventBridge를 통해 알람과 일정에서 안전 교정을 촉발합니다.
 - 시도 제한, 동시성 상한, 에스컬레이션으로 모든 자동화를 제한합니다.
 - 결함이 churn 아닌 표면화되도록 롤백 신호와 자가 치유를 짝짓습니다.
 - 교정 시간 측정하고 반복 수동 단계를 런북으로 승격합니다.
+:::
 
 ## 요약
 

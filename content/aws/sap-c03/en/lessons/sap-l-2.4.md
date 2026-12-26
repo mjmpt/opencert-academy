@@ -37,9 +37,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A payments company must prove to its regulator that administrators are authenticated with MFA, API activity is logged for a year in Region, cardholder data never leaves approved Regions, and public exposure of storage is impossible by policy. Auditors will sample accounts without warning. You need an architecture where compliance controls are preventive, detective and evidentiary at once.
+:::
 
 ## What you need to know
 
@@ -89,23 +89,25 @@ Step 4: enable Config conformance packs and Security Hub standards in a delegate
 | No exfiltration bypass paths | Endpoint and bucket policies by organisation | CloudTrail data events on sensitive stores |
 | Auditor sampling without scramble | Retention aligned to audit window | Audit Manager assessments from automated evidence |
 
-The table is the decision shortcut for this lesson. Read the scenario back against it and name the row that matches the constraint stated in the ticket, not the row that sounds most familiar.
+:::predict The auditor requests proof that a storage bucket stayed private throughout the quarter. Today’s configuration is compliant, but one account has no retained configuration history. What evidence gap remains?
+The current state proves only the present configuration. It cannot establish the bucket’s state during earlier sampled dates without retained history. Enable and retain AWS Config recording for the relevant resource types, aggregate that history centrally, and preserve CloudTrail evidence of API changes in the log archive. Use a preventive control such as an SCP or Block Public Access to reduce the chance of public exposure, while a detective rule reports drift. Validate the retention period and access controls on the evidence store itself. The auditor can then compare sampled configuration states with change events and demonstrate both prevention and detection over time.
+:::
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Logging into a bucket in the same workload account that an administrator being investigated can alter.
 - Counting the primary resource Region for residency and forgetting backups, replicas and log copies.
 - Enabling detective rules with no preventive SCP, so non compliant states are created freely and found later.
 - Turning on data events for every store at high cost instead of scoping them to sensitive data.
 - Letting exceptions live in chat threads with no owner, expiry or Config visibility.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Log centrally under delegated administration with integrity validation and immutable retention.
 - Prevent non compliant states with SCPs, Block Public Access and endpoint policies.
 - Govern every data copy for residency, including backups and logs.
 - Prove controls with Config, Security Hub and Audit Manager evidence.
 - Handle exceptions as recorded, expiring waivers with compensating controls.
+:::
 
 ## Summary
 

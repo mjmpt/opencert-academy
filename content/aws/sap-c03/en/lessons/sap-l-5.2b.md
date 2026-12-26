@@ -33,9 +33,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A pipeline deploys in minutes but scans nothing. A vulnerable library reached production, a developer committed an API key that the pipeline faithfully shipped, and an infrastructure template opened storage to the internet until a Config rule noticed weeks later. You need DevSecOps controls placed in the pipeline where they stop defects, with runtime guardrails as the backstop rather than the first line.
+:::
 
 ## What you need to know
 
@@ -86,23 +86,25 @@ Step 4: route production findings from Inspector and Security Hub into the ownin
 | Artefact signing and private registries | Tampered or unapproved build inputs | Deployment role scoping and CloudTrail audit |
 | Approval gates on risky changes | Unreviewed production impact | Change set preview and deployment alarms |
 
-The table is the decision shortcut for this lesson. Read the scenario back against it and name the row that matches the constraint stated in the ticket, not the row that sounds most familiar.
+:::predict A scanner finds a cloud credential in a committed build file, and the latest commit removes the string. What must the pipeline owner do before treating the finding as resolved?
+Assume the credential may have been exposed. Revoke or rotate it at the issuing service, review its use evidence, and move future secret retrieval to an approved secrets store under a stage-scoped role. Removing the latest string does not erase the earlier commit or invalidate the credential. Record the incident owner and expiry for any exception, then add a secret scan gate early enough to stop another credential from entering history. Keep artifact signing and registry controls in the pipeline for build provenance.
+:::
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Scanning monthly after deployment and calling the report a control.
 - Storing deployment credentials in build environment variables visible in logs.
 - Blocking every low severity finding until teams bypass the pipeline to ship.
 - Accepting public template scanner findings as exceptions without expiry.
 - Protecting the pipeline with one broad administrator role for every stage.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Gate promotion on build time scanning for code, dependencies, secrets and images.
 - Keep pipeline secrets in a secrets store under stage scoped roles.
 - Verify artefact provenance with signing and private registries.
 - Enforce infrastructure policy as code in review, with SCP and Config backstops.
 - Feed runtime findings back into the pipeline backlog with ageing metrics.
+:::
 
 ## Summary
 

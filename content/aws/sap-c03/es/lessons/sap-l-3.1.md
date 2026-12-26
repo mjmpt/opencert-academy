@@ -1,14 +1,50 @@
 ---
 id: sap-l-3.1
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-3.1
 lang: es
-title: "Diseño según modelos de precios de AWS para cómputo: On-Demand, Reserved, Savings Plans y Spot"
-summary: "On-Demand compra flexibilidad; los compromisos compran líneas base con descuento. Spot solo es seguro donde la interrupción está diseñada. Savings Plans comprometen dólares de cómputo; Reserved Instances comprometen formas. El dimensionamiento correcto debe preceder al compromiso o los descuentos fijan el desperdicio. La cobertura y el desperdicio son métricas recurrentes de gobernanza."
+title: 'Diseño según modelos de precios de AWS para cómputo: On-Demand, Reserved, Savings Plans y Spot'
+summary: On-Demand compra flexibilidad; los compromisos compran líneas base con descuento. Spot solo es seguro donde la interrupción está diseñada.
+  Savings Plans comprometen dólares de cómputo; Reserved Instances comprometen formas. El dimensionamiento correcto debe preceder al compromiso
+  o los descuentos fijan el desperdicio. La cobertura y el desperdicio son métricas recurrentes de gobernanza.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html
+  title: What are Savings Plans (AWS)
+  checked: 2026-12-10
+  expect:
+  - savings plans
+- url: https://aws.amazon.com/ec2/pricing/on-demand/
+  title: Amazon EC2 On-Demand pricing (AWS)
+  checked: 2026-12-10
+  expect:
+  - on-demand
+  - pricing
+- url: https://aws.amazon.com/pricing/
+  title: AWS pricing (AWS)
+  checked: 2026-12-10
+  expect:
+  - pricing
+- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-what-ec2-auto-scaling.html
+  title: Amazon EC2 Auto Scaling (AWS)
+  checked: 2026-12-10
+  expect:
+  - auto scaling
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una plataforma ejecuta 120 instancias EC2 en línea base estable más un lote nocturno que sube a 300. Cada instancia es On-Demand, finanzas pregunta por qué la línea base estable paga precio completo por años de uso predecible, y un intento de ahorrar moviendo todo a Spot causó fallos en lotes durante interrupciones de capacidad. Usted necesita un diseño de compra de cómputo que ajuste el compromiso a la predictibilidad y el riesgo de capacidad a la tolerancia de la carga.
+:::
 
 ## Lo que necesita saber
 
@@ -58,23 +94,72 @@ Paso 4: centralice la autoridad de compra, alarme sobre cobertura y desperdicio,
 | Nivel web mixto | Línea base comprometida más ráfaga On-Demand | Auto Scaling entre zonas en un nivel sin estado |
 | Formas de instancia que cambian rápido | Savings Plans frente a formas Reserved rígidas | Flexibilidad entre familia, tamaño y Region |
 
-La tabla es el atajo de decisión de esta lección. Vuelva a leer el escenario contra ella y nombre la fila que coincide con la restricción indicada en el ticket, no la fila que suena más familiar.
+:::predict Una revisión de ajuste de capacidad muestra que una flota de cómputo ha funcionado cerca de la misma línea base durante seis meses, pero el compromiso propuesto cubre el pico y se prevé cambiar los tamaños de las instancias recientes. ¿A qué debería comprometerse ahora el comprador?
+Comprométase solo con la línea base estable medida después del ajuste de capacidad y la revisión de compatibilidad. Mantenga el pico incierto en capacidad flexible On-Demand y vuelva a evaluar la cobertura después del cambio de instancias, en vez de fijar el pico actual.
+:::
 
-## Errores comunes
+```oca-lab
+{
+  "id": "sap-l-3.1-branch",
+  "type": "branch",
+  "title": "Elegir el alcance del compromiso",
+  "prompt": "Revise las pruebas en cada punto de decisión y elija la acción que corresponda.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Los datos de costos muestran una línea base estable, un pico estacional y un próximo cambio de familia de instancias. ¿Qué decisión de compra debería aprobar el responsable de FinOps para esta revisión?",
+      "choices": [
+        {
+          "label": "Comprometerse con la línea base estable ajustada y cubrir con flexibilidad la demanda máxima incierta hasta medir el cambio de familia.",
+          "verdict": "best",
+          "outcome": "La compra cubre la demanda estable medida sin pagar tarifas de compromiso por un pico estacional.",
+          "explain": "Mantener flexible el pico incierto y volver a revisar el compromiso después de medir el cambio de familia de instancias.",
+          "next": "second"
+        },
+        {
+          "label": "Comprometerse con el pico actual usando reservas rígidas de instancias antes de validar el cambio de familia previsto.",
+          "verdict": "avoid",
+          "outcome": "La reserva fijaría capacidad de pico mientras la demanda y el ajuste a la familia de instancias siguen siendo inciertos.",
+          "explain": "Una configuración rígida puede dejar compromiso sin usar después del ajuste de capacidad o la migración; primero verifique la línea base y la compatibilidad."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "El ajuste de capacidad redujo la línea base estable y el uso se mantiene por debajo de la previsión original. ¿Qué debe comprobar el responsable antes de renovar la cobertura?",
+      "choices": [
+        {
+          "label": "Vuelva a calcular la cobertura a partir del uso actual y la compatibilidad, y comprométase solo con la línea base verificada.",
+          "verdict": "best",
+          "outcome": "La compra revisada refleja la línea base estable más pequeña y la compatibilidad actual de la familia.",
+          "explain": "Use las pruebas actuales de uso y compatibilidad antes de renovar un compromiso; mantenga flexible la demanda incierta."
+        },
+        {
+          "label": "Renovar el compromiso previsto original sin comprobar el uso actual ni el ajuste a la familia de instancias.",
+          "verdict": "avoid",
+          "outcome": "Esto renovaría capacidad que el ajuste de capacidad ya mostró que quizá no se necesita.",
+          "explain": "La previsión original es anterior a la reducción medida y al cambio de familia previsto, por lo que no es una base sólida para renovar."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Errores comunes
 - Comprometer tres años con instancias sobredimensionadas y descontar desperdicio a escala.
 - Ejecutar servicios predecibles con estado en Spot sin tratamiento de interrupciones.
 - Comprar formas Reserved rígidas para una flota a punto de migrar a contenedores.
 - Mezclar modelos de compra sin leer la utilización por familia y etiqueta desde datos de coste.
 - Permitir que cada cuenta compre compromisos sin revisión central de cobertura ni desperdicio.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Asigne modelos de precios según predictibilidad y tolerancia a interrupciones.
 - Dimensione correctamente antes de comprometerse, incluidas opciones Graviton donde sean compatibles.
 - Use Savings Plans para compromiso flexible de línea base y Spot para tolerancia a fallos diseñada.
 - Prevea cobertura desde datos de coste y uso y revise trimestralmente.
 - Centralice la autoridad de compra y alarme sobre cobertura y desperdicio.
+:::
 
 ## Resumen
 

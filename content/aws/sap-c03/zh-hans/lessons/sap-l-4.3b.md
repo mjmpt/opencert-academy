@@ -1,14 +1,52 @@
 ---
 id: sap-l-4.3b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-4.3
 lang: zh-hans
-title: "弹性运维：容量余量、可用的备份和连续性程序"
-summary: "余量按其须承受的故障定尺寸。 恢复演练把备份政策转为恢复证据。 预先准备的访问决定事故速度。 备份删除权是安全边界。 连续性程序是运维，不是文档。"
+title: 弹性运维：容量余量、可用的备份和连续性程序
+summary: 余量按其须承受的故障定尺寸。 恢复演练把备份政策转为恢复证据。 预先准备的访问决定事故速度。 备份删除权是安全边界。 连续性程序是运维，不是文档。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-backup/latest/devguide/what-is-backup.html
+  title: What is AWS Backup (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws backup
+- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-what-ec2-auto-scaling.html
+  title: Amazon EC2 Auto Scaling (AWS)
+  checked: 2026-12-10
+  expect:
+  - auto scaling
+- url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+  title: AWS Well-Architected Framework (AWS)
+  checked: 2026-12-10
+  expect:
+  - well-architected framework
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+  title: What is Amazon CloudWatch (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudwatch
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-automation.html
+  title: AWS Systems Manager Automation (AWS)
+  checked: 2026-12-10
+  expect:
+  - automation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一项服务纸面通过可用性评审：两区、自动备份和手册。真实区撤离随后显示幸存区容量百分之九十五，备份恢复要六小时因为无人演练过，值班工程师无权限扩待机账户。您需要余量、恢复证明和访问在需要前就工程化的运维弹性设计。
+:::
 
 ## 核心知识
 
@@ -59,23 +97,71 @@ aws backup describe-backup-vault --backup-vault-name payments-vault --region us-
 | 决定和沟通模板 | 故障转移和状态具名负责人 | 相关方评审演练时间线 |
 | 配额余量 | 峰前提高依赖和服务限额 | 带评审日的配额清册 |
 
-该表是本课的决策捷径。请对照场景重读此表，并写出与工单中所述约束匹配的那一行，而不是最熟悉的那一行。
+:::predict 一个可用区故障后，剩余服务器群的运行量达到已测试容量的 92%；恢复演练又无法在恢复账户中解密备份。宣布设计已就绪前，连续性负责人应怎么做？
+将两项结果都视为就绪缺口。针对所述组件故障场景规划并验证足够的余量，并在下次恢复演练前确认恢复账户具备所需密钥访问权限。在目标账户和区域中测试有代表性的还原，然后记录实际恢复时间、恢复数据点和服务检查结果。将删除和密钥变更权限限制给受信任角色。备份计划或名义容量数字不能证明恢复路径有效。
+:::
 
-## 常见误区
+```oca-lab
+{
+  "id": "sap-c03-continuity-capacity-restore",
+  "type": "branch",
+  "title": "在故障情况下验证容量和备份恢复",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "一个可用区故障后，剩余服务器群达到已测试容量的 92%。连续性负责人在认定设计就绪前应怎么做？",
+      "choices": [
+        {
+          "label": "接受结果，因为本次演练期间服务仍在线。",
+          "verdict": "avoid",
+          "outcome": "对于需求进一步增加或另一个组件故障，设计已验证的余量很小。",
+          "explain": "在一次演练中存活下来，不能证明其容量足以应对所述故障场景。将观测负载与所需需求比较，并验证安全余量目标。"
+        },
+        {
+          "label": "根据所需负载评估剩余容量，设定余量目标，并再次进行故障测试。",
+          "verdict": "best",
+          "outcome": "团队可以证明剩余服务器群在经过测试的故障后是否仍能达到所需服务水平。",
+          "explain": "余量应按设计声称能够承受的故障来规划。记录测试负载、剩余容量和面向用户的结果，然后在演练中验证修订后的目标。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "备份已经存在，但上次恢复演练无法在恢复账户中解密。下一项验证应是什么？",
+      "choices": [
+        {
+          "label": "确认备份作业成功完成后，就认为缺口已关闭。",
+          "verdict": "avoid",
+          "outcome": "团队仍没有证据证明恢复账户可以解密或还原数据。",
+          "explain": "备份作业成功并未验证恢复权限、密钥访问、还原时长或应用可用性。必须重新测试并记录导致还原失败的条件。"
+        },
+        {
+          "label": "在目标账户和区域还原一份有代表性的副本，验证密钥访问和服务检查，并记录恢复时间。",
+          "verdict": "best",
+          "outcome": "团队测试完整恢复路径，包括密钥依赖项和可用的服务结果。",
+          "explain": "备份策略不等于恢复证明。确认恢复身份可以使用所需密钥，执行还原，并记录实际恢复时间和验证证据。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常见误区
 - 按平均负载定最小容量，撤离后幸存区过载。
 - 无隔离账户计时恢复，备份任务当恢复证明。
 - 事故中发现值班无待机账户权限。
 - 让工作负载管理员同账户删备份和保管库副本。
 - 峰值事故开始后才提高第三方和服务配额。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 按幸存者情形而非平均值定容量尺寸。
 - 以隔离账户计时恢复证明恢复。
 - 跨生产和待机账户预授权事故访问。
 - 中心保护备份，防其所守护被攻破的团队。
 - 一起演练撤离、访问和沟通。
+:::
 
 ## 总结
 

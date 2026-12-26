@@ -1,14 +1,49 @@
 ---
 id: sap-l-1.4
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-1.4
 lang: zh-hans
-title: "设计 VPC 网络架构：CIDR、子网与路由"
-summary: "子网只有在路由表能到达互联网网关时才算公共子网。 可重复的按区 CIDR 切分可防止增长和重叠故障。 NAT 网关按可用区存在，因此私有层在每个使用的区都需要一个。 数据层应放在完全没有互联网路径的路由上。 决定流量去向的是路由表，不是名称。"
+title: 设计 VPC 网络架构：CIDR、子网与路由
+summary: 子网只有在路由表能到达互联网网关时才算公共子网。 可重复的按区 CIDR 切分可防止增长和重叠故障。 NAT 网关按可用区存在，因此私有层在每个使用的区都需要一个。 数据层应放在完全没有互联网路径的路由上。 决定流量去向的是路由表，不是名称。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html
+  title: What is Amazon VPC (AWS)
+  checked: 2026-12-10
+  expect:
+  - virtual private cloud
+  - amazon vpc
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html
+  title: Configure subnets (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - subnet
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html
+  title: NAT gateways (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - nat gateway
+- url: https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html
+  title: AWS Certified Solutions Architect Professional (SAP-C03) exam guide (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws certified solutions architect
+  - sap-c03
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家公司在一个可用区里用一个大子网启动第一个生产 VPC。数据库与 Web 服务器在同一子网，管理员为访问实例把 SSH 对全世界打开，一次失败的过账运行后来表明数据库从下一层根本不可达。您需要一种 VPC 设计，地址空间有规划，按层和按区分离子网，并以路由表达预期的流量路径。
+:::
 
 ## 核心知识
 
@@ -60,23 +95,75 @@ aws ec2 attach-internet-gateway --vpc-id vpc-0123456789abcdef0 --internet-gatewa
 | 名为公共 | 无互联网网关路由 | 设计错误：实例没有互联网路径 |
 | 隔离 | 无互联网或 NAT 路由 | 敏感数据层，仅端点访问 |
 
-该表是本课的决策捷径。请对照场景重读此表，并写出与工单中所述约束匹配的那一行，而不是最熟悉的那一行。
+### 案例复盘：分别追踪路由路径和权限控制
 
-## 常见误区
+该事件同时存在网络拓扑缺陷和访问控制缺陷。数据库与 Web 服务器共用一个子网，缺少清晰的分层边界；对公网开放的 SSH 规则则暴露了管理入口，即使原本打算将实例设为私有也一样。首先重新规划地址，为每一层和可用区预留互不重叠的地址段，并记录分配结果，避免后续团队意外造成地址重叠。为公有负载均衡器子网、私有应用子网和隔离数据子网分别配置路由表。私有应用层可以使用同一可用区内的 NAT 网关执行必要的出站更新，同时不接受新的互联网入站连接；数据子网则不需要默认路由。另行使用安全组引用，将数据库端口的入站流量限制为仅接受来自应用安全组的流量。逐层追踪预期路径，并验证允许和拒绝的流量。路由可以让目标地址可达，但不能替代安全组规则；同样，限制严格的安全组也无法补上缺失的路由。在变更记录中记载这两项控制及其证据。
 
+:::predict 第一个 VPC 只有一个可用区中的一个子网，数据库与 Web 主机共用该子网，而且 SSH 对 0.0.0.0/0 开放；替代设计应建立什么？
+规划跨至少两个可用区且互不重叠的分层地址段，将负载均衡器放入公有子网，将应用放入私有子网，将数据放入隔离子网。把数据库入站流量限制为仅来自应用安全组，并移除公有 SSH 访问；分别验证路由和安全组行为。
+:::
+
+```oca-lab
+{
+  "id": "sap-c03-tiered-vpc-route-review",
+  "type": "branch",
+  "title": "修复生产 VPC 分层并验证网络路径",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "生产 VPC 只有一个子网，数据库紧邻 Web 主机，而且 SSH 对所有来源开放。变更计划首先应做什么？",
+      "choices": [
+        {
+          "label": "将数据库移到同一可用区的新子网，并继续让现有地址规划处于未记录状态。",
+          "verdict": "avoid",
+          "outcome": "数据库获得了一些隔离，但单可用区布局和未记录的地址范围问题仍未解决。",
+          "explain": "只迁移部分子网无法满足题目要求的多可用区韧性，也不能避免未来地址重叠。部署前先记录地址分配和分层规划。"
+        },
+        {
+          "label": "为公有层、应用层和数据层规划跨多个可用区且互不重叠的地址段，然后按层配置路由表。",
+          "verdict": "best",
+          "outcome": "变更从明确且具备韧性的布局开始，并为每一层设置可供审核的路由策略。",
+          "explain": "地址规划和分层隔离先确立网络拓扑，再迁移路由和工作负载。拆分到不同可用区可应对当前设计中的单可用区故障。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "建立分层布局后，应用必须能够访问数据库，同时必须阻止互联网直接发起连接。哪些证据可以作为变更完成的依据？",
+      "choices": [
+        {
+          "label": "确认数据库没有公有 IP，然后不检查路由或安全组就宣布它已隔离。",
+          "verdict": "avoid",
+          "outcome": "仅仅没有公有地址，并不能证明数据库无法被 VPC 中非预期的来源访问。",
+          "explain": "工单要求验证只有应用能够访问数据库。检查路由表和数据库安全组入站规则，然后测试允许和拒绝的流量。"
+        },
+        {
+          "label": "追踪路由表，并测试来自应用安全组的数据库入站流量，然后确认互联网发起的连接和直接数据库访问均被拒绝。",
+          "verdict": "best",
+          "outcome": "审核结果应证明预期路径可用，也应证明必须保持关闭的边界确实关闭。",
+          "explain": "路由表决定网络路径，安全组控制允许的流量。分别测试两者，避免把路由可达误当成已获授权。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见误区
 - 子网因实例得到公共 IP 就命名为公共，即使路由表没有互联网网关路由。
 - 跨区共用一个 NAT 网关，增加故障点和跨区转移成本。
 - 选无增长空间的小子网范围，层扩张时迫使重新编址。
 - 因直接访问方便就把数据库放应用子网。
 - 切分与本地范围重叠的 CIDR，阻塞日后混合路由。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 建子网前按区、按层规划 CIDR 空间，留增长空间且不重叠。
 - 按路由定义公共和私有，并在至少两个可用区重复各层。
 - 为每个私有子网在自区提供 NAT 网关以便出站访问。
 - 数据层不设互联网路由，只从应用层可达。
 - 经追踪路由和读流日志验证设计，不要信任子网名称。
+:::
 
 ## 总结
 

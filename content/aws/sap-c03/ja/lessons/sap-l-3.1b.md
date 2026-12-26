@@ -1,13 +1,52 @@
 ---
 id: sap-l-3.1b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-3.1
 lang: ja
-title: "コンピューティングを超える価格モデル：ライセンス、マネージドサービス価格、コミットメント戦略"
-summary: "サービスごとに異なるメーターで課金されます。 ライセンスコストはデータベース総コストを支配する場合があります。 コミットメントは証明済みで安定したメーターに従い、サービスごとにレビューされます。 転送と NAT 処理は第一級のコスト設計です。 実効価格付きショーバックがチームの挙動を変えます。"
+title: コンピューティングを超える価格モデル：ライセンス、マネージドサービス価格、コミットメント戦略
+summary: サービスごとに異なるメーターで課金されます。 ライセンスコストはデータベース総コストを支配する場合があります。 コミットメントは証明済みで安定したメーターに従い、サービスごとにレビューされます。 転送と NAT 処理は第一級のコスト設計です。 実効価格付きショーバックがチームの挙動を変えます。
+origin: ai-draft
+sources:
+- url: https://aws.amazon.com/pricing/
+  title: AWS pricing (AWS)
+  checked: 2026-12-10
+  expect:
+  - pricing
+- url: https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html
+  title: What are Savings Plans (AWS)
+  checked: 2026-12-10
+  expect:
+  - savings plans
+- url: https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html
+  title: Cost and usage reports (AWS Data Exports)
+  checked: 2026-12-10
+  expect:
+  - cost and usage reports
+- url: https://aws.amazon.com/ec2/pricing/on-demand/
+  title: Amazon EC2 On-Demand pricing (AWS)
+  checked: 2026-12-10
+  expect:
+  - on-demand
+  - pricing
+- url: https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html
+  title: Managing costs with AWS Budgets (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws budgets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## シナリオ
-
+:::brief シナリオ
 財務部門は、収益より速く成長したクラウド請求書をレビューしています。コンピューティング割引は基盤の一部しかカバーせず、プレミアムデータベースライセンスが 1 ワークロードを支配し、データ転送料金が 2 チームを驚かせ、どのコミットメントがどのアカウントに適用されるか誰も説明できません。EC2 インスタンスを超えて、ライセンス、マネージドサービス、転送明細項目へ拡張し、何をコミットし何を柔軟に保つかの戦略を持つ価格アーキテクチャレビューが必要です。
+:::
 
 ## 押さえておくべきこと
 
@@ -57,23 +96,25 @@ aws ce get-cost-and-usage --time-period Start=2026-11-01,End=2026-12-01 --granul
 | データ転送と NAT 処理 | エンドポイントとキャッシュ付き経路設計 | 他をコミットする前に経路を固定する |
 | サーバーレスでのリクエストと GB 秒 | リクエストボリュームとメモリサイズ | 盲目的移行ではなくコンピューティングクロスオーバー分析 |
 
-この表がこのレッスンの意思決定の近道です。シナリオを表に照らして読み直し、チケットに記載された制約に合う行の名前を挙げてください。最も聞き慣れた行ではありません。
+:::predict データベースは継続稼働し需要が予測可能ですが、開発処理群は営業時間中だけ使われ、停止できます。この証拠に最も合う購入計画は何ですか。
+エンジン、リージョン、サイズの前提を確認した後、安定したデータベース基準負荷に対する契約を評価します。開発処理群は営業時間外に停止するよう予定し、使用量の減少を測定してから追加の契約を購入します。
+:::
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - EC2 時間を割り引く一方で、ライセンス重いデータベース価格が請求を手付かずに支配すること。
 - 製品ロードマップが来年出口するサービスへコミットすること。
 - データ転送と NAT 処理メーターを無視してインスタンス価格を最適化すること。
 - 使用量が移動したアカウントに割引を立ち往生させ、カバレッジレビューなしにすること。
 - リクエストボリュームクロスオーバーを計算せずにスローガンでサーバーレスへ移行すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - レバーを選択する前に各サービスの価格メーターを読みます。
 - コストアーキテクチャにライセンス意識エンジン選択を含めます。
 - サービスごとの証明済み安定使用に対して中央コミットします。
 - ライフサイクル、ゼロスケール、バッチパターンで消費をシェーピングします。
 - 四半期頻度でカバレッジ、無駄、上位メーターをレビューします。
+:::
 
 ## まとめ
 

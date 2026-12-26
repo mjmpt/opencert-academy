@@ -1,14 +1,54 @@
 ---
 id: sap-l-2.3b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.3
 lang: pt-br
-title: "Operação de governança: Config, Security Hub, Audit Manager e administração delegada"
-summary: "O Config registra o histórico de estado, o CloudTrail registra a atividade de API. O Security Hub unifica achados e pontua contas em relação a padrões. A administração delegada mantém a governança diária fora da conta de gerenciamento. A evidência deve ser retida onde administradores de carga não possam adulterá-la. Propriedade e prazos dos achados transformam painéis em remediação."
+title: 'Operação de governança: Config, Security Hub, Audit Manager e administração delegada'
+summary: O Config registra o histórico de estado, o CloudTrail registra a atividade de API. O Security Hub unifica achados e pontua contas em
+  relação a padrões. A administração delegada mantém a governança diária fora da conta de gerenciamento. A evidência deve ser retida onde administradores
+  de carga não possam adulterá-la. Propriedade e prazos dos achados transformam painéis em remediação.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/config/latest/developerguide/config-essentials.html
+  title: AWS Config (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws config
+- url: https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html
+  title: Introduction to AWS Security Hub CSPM (AWS)
+  checked: 2026-12-10
+  expect:
+  - security hub
+- url: https://docs.aws.amazon.com/audit-manager/latest/userguide/what-is.html
+  title: What is AWS Audit Manager (AWS)
+  checked: 2026-12-10
+  expect:
+  - audit manager
+- url: https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html
+  title: What is Amazon GuardDuty (AWS)
+  checked: 2026-12-10
+  expect:
+  - guardduty
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/what-is-aws-organizations.html
+  title: AWS Organizations (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws organizations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe de segurança recebe achados de quatro consoles diferentes e ainda não consegue responder a uma pergunta simples do auditor: quais contas armazenam dados de titulares de cartão, elas estão criptografadas, e quem mudou as regras de rede no mês passado. Cada conta de carga roda os próprios scripts. Você precisa de operação central de governança, com uma única trilha de evidência, verificações contínuas de configuração e administração delegada que não exija a conta de gerenciamento para o trabalho diário.
+:::
 
 ## O que você precisa saber
 
@@ -59,23 +99,71 @@ Passo 4: monte a visão de evidência de auditoria no Audit Manager a partir dos
 | GuardDuty e Inspector | Algo é malicioso ou vulnerável | Achados fluem para o Security Hub |
 | Audit Manager | Conseguimos provar controles para um auditor | Avaliações construídas a partir de evidência automatizada |
 
-A tabela é o atalho de decisão desta lição. Releia o cenário confrontando-o com ela e nomeie a linha que corresponde à restrição declarada no chamado, e não a linha que parece mais familiar.
+:::predict Um painel de migração mostra que o atraso da replicação está diminuindo, mas a equipe do aplicativo ainda não validou gravações durante a transferência nem confirmou o tempo de reversão. A alteração está pronta?
+Não. A redução do atraso é um sinal de prontidão, não uma prova de que o aplicativo pode trocar de endpoint com segurança. Confirme que o estado da replicação está dentro do limite acordado, pause ou controle as gravações conforme o método de migração exigir, valide dados representativos e o comportamento do aplicativo e ensaie a troca de endpoint e a reversão dentro da janela de alteração. Registre quem é responsável pela decisão de prosseguir ou não e qual métrica aciona a reversão. Mantenha o caminho de dados original disponível até que o novo caminho passe na validação. A migração só está pronta quando a correção dos dados, a conectividade do aplicativo e um caminho de recuperação cronometrado forem demonstrados dentro da janela acordada.
+:::
 
-## Armadilhas comuns
+```oca-lab
+{
+  "id": "sap-c03-governance-cutover-evidence",
+  "type": "branch",
+  "title": "Condicione a transferência às evidências e mantenha uma decisão auditável",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Um painel de migração mostra que o atraso da replicação está diminuindo, mas a equipe do aplicativo ainda não validou gravações durante a transferência nem confirmou o tempo de reversão. A alteração está pronta?",
+      "choices": [
+        {
+          "label": "Suspenda a troca, valide gravações representativas e ensaie uma reversão cronometrada com um responsável definido pela decisão de prosseguir ou não.",
+          "verdict": "best",
+          "outcome": "A alteração permanece bloqueada até que o comportamento dos dados e um caminho prático de recuperação sejam demonstrados.",
+          "explain": "Registre o limite de atraso aceito, a validação de gravações, a duração da reversão, o responsável pela decisão e o gatilho de reversão. Mantenha o caminho original disponível até que o destino passe nas verificações acordadas.",
+          "next": "second"
+        },
+        {
+          "label": "Aprove a troca porque a redução do atraso mostra que o destino está pronto.",
+          "verdict": "avoid",
+          "outcome": "A equipe desviaria o tráfego sem comprovar a correção das gravações nem um caminho de recuperação cronometrado.",
+          "explain": "O atraso é um sinal. Ele não demonstra que gravações representativas funcionam no destino nem que a reversão cabe na janela de alteração. Suspenda a transferência até que as etapas de validação e reversão sejam aprovadas."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Após o ensaio, o responsável pelo controle aprova a transferência. Como a equipe deve guardar as evidências para que a decisão possa ser revisada depois?",
+      "choices": [
+        {
+          "label": "Guarde uma captura de tela no chat da equipe da carga de trabalho e encerre o chamado de alteração depois que o tráfego for transferido.",
+          "verdict": "avoid",
+          "outcome": "As evidências não ficam em um registro de controle duradouro e revisável, além de poderem ser alteradas ou perdidas junto com o chat.",
+          "explain": "Uma captura de tela temporária não estabelece um registro retido e revisável do controle e da decisão. Vincule os resultados medidos e a aprovação do responsável ao registro da alteração e ao repositório protegido de evidências."
+        },
+        {
+          "label": "Armazene os resultados da validação, a medição do atraso, a aprovação e as evidências da reversão no arquivo central, sem acesso de gravação para administradores da carga de trabalho.",
+          "verdict": "best",
+          "outcome": "O registro da revisão vincula o resultado operacional a uma aprovação atribuída a um responsável e permanece protegido contra a equipe da carga de trabalho.",
+          "explain": "As evidências de governança precisam ter um responsável e retenção em um local que os administradores da carga de trabalho não possam alterar. A coleta delegada centralizada e um arquivo protegido permitem amostragens futuras de auditoria."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Armadilhas comuns
 - Visitar quarenta contas à mão para responder a uma pergunta do auditor sobre criptografia e mudanças.
 - Coletar achados sem dono, prazo ou caminho de chamado, de modo que as pontuações nunca se movem.
 - Autorremediar com permissões amplas que criam um novo caminho de escalação.
 - Permitir que administradores de carga alterem o bucket de evidência que prova a conformidade deles.
 - Tratar o Config como um log de API, o que perde o detalhe de quem e quando que o CloudTrail oferece.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Agregue o histórico do Config centralmente e avalie linhas de base com pacotes de conformidade.
 - Centralize achados no Security Hub sob administração delegada e pontue padrões.
 - Roteie achados para as equipes donas, com rastreamento de remediação.
 - Monte evidência de auditoria a partir de fontes automatizadas, com retenção imutável.
 - Use administradores delegados para que a governança rode sem a conta de gerenciamento.
+:::
 
 ## Resumo
 

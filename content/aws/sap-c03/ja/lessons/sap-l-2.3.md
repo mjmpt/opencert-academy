@@ -1,13 +1,54 @@
 ---
 id: sap-l-2.3
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.3
 lang: ja
-title: "AWS Organizations と Control Tower ランディングゾーンによるマルチアカウントガバナンス"
-summary: "AWS Organizations はアカウントを SCP で管理される OU 下にグループ化します。 Control Tower はランディングゾーンのガードレールとベースラインを自動化します。 予防的制御は拒否し、検出型制御はドリフトを報告します。 アカウントベンディングは、ログ、アイデンティティ、タグを自動的に適用しなければなりません。 管理アカウントは組織内で最も機密なアカウントです。"
+title: AWS Organizations と Control Tower ランディングゾーンによるマルチアカウントガバナンス
+summary: AWS Organizations はアカウントを SCP で管理される OU 下にグループ化します。 Control Tower はランディングゾーンのガードレールとベースラインを自動化します。 予防的制御は拒否し、検出型制御はドリフトを報告します。 アカウントベンディングは、ログ、アイデンティティ、タグを自動的に適用しなければなりません。
+  管理アカウントは組織内で最も機密なアカウントです。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/what-is-aws-organizations.html
+  title: AWS Organizations (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws organizations
+- url: https://docs.aws.amazon.com/controltower/latest/userguide/welcome.html
+  title: AWS Control Tower (AWS)
+  checked: 2026-12-10
+  expect:
+  - control tower
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+  title: Service control policies (AWS Organizations)
+  checked: 2026-12-10
+  expect:
+  - service control polic
+- url: https://docs.aws.amazon.com/ram/latest/userguide/what-is.html
+  title: AWS Resource Access Manager (AWS)
+  checked: 2026-12-10
+  expect:
+  - resource access manager
+  - ram
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html
+  title: Policy evaluation logic (AWS IAM)
+  checked: 2026-12-10
+  expect:
+  - policy evaluation logic
+  - explicit deny
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## シナリオ
-
+:::brief シナリオ
 あるグループは 2 年間で異なるチームが作成した 40 アカウントへ 1 アカウントから拡大します。どのアカウントが本番データを保持するか誰も言えず、ログ記録がアカウントごとに異なり、3 チームがそれぞれ独自のタグ付けと名前付け規則を発明しました。リーダーシップは、中央ガードレール、委任管理、準拠して到着するアカウント作成の繰り返し可能な方法を持つランディングゾーンを求めています。組織単位と予防的制御を中心に構築した組織設計が必要です。
+:::
 
 ## 押さえておくべきこと
 
@@ -58,23 +99,25 @@ aws organizations list-organizational-units --parent-id r-ab12
 | Control Tower ガードレール | ベースライン予防的および検出型制御 | 登録されたすべてのアカウントへの必須制御 |
 | アカウントファクトリー | 繰り返し可能な準拠アカウント作成 | ベンディング時に適用される権限セット、ログ記録、タグ |
 
-この表がこのレッスンの意思決定の近道です。シナリオを表に照らして読み直し、チケットに記載された制約に合う行の名前を挙げてください。最も聞き慣れた行ではありません。
+:::predict リリース後に断続的なタイムアウトが起きているとアプリケーションチームから報告がありました。CloudWatchではターゲット応答時間が急増していますが、CPUは安定し、ターゲットのヘルスチェックも成功しています。インシデント責任者は次に何を調べるべきですか？
+該当時間帯のリクエストトレースと依存先のメトリクスを調べ、ロードバランサーのターゲット応答時間をアプリケーションおよび下流サービスの遅延と比較します。ヘルスチェックの成功と安定したCPUだけでは、データベース呼び出しの遅延、接続プールの枯渇、依存先キューの滞留を否定できません。相関するログとトレースで待ち時間の原因を特定し、容量を変える前にリリースの変更記録を確認します。証拠が下流のボトルネックを示すなら、その依存先を拡張または修復し、エンドツーエンドの遅延を検証します。次の容量判断がCPUだけの想定ではなく観測結果に基づくよう、アラーム、トレースのサンプル、復旧時刻をインシデント記録に残します。
+:::
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - ルートがほとんどのガードレールを迂回するという理由で、管理アカウントに本番ワークロードを実行すること。
 - SCP ニーズがリスクと環境に従うのに、チーム名を映すよう OU を設計すること。
 - カスタマイズやドリフト是正なしに、Control Tower 登録を自動準拠として扱うこと。
 - 毎回異なるログ記録とタグ付けでアカウントを手作業作成すること。
 - 予防的 SCP ガードレールなしに検出型 Config ルールをデプロイすること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ガバナンススコープでアカウントを OU に構造化し、管理アカウントを空に保ちます。
 - セキュリティアカウントのようなメンバーアカウントへサービスごとに管理を委任します。
 - Control Tower ガードレールとアカウントファクトリーベンディングで準拠アカウントを生まれさせます。
 - 検出型 Config と Security Hub ベースラインで予防的 SCP を層化します。
 - アカウントごとに複製する代わりに、RAM でリソースを中央共有します。
+:::
 
 ## まとめ
 

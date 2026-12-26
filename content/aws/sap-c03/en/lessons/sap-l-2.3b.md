@@ -33,9 +33,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A security team receives findings from four different consoles and still cannot answer a simple auditor question: which accounts store cardholder data, are they encrypted, and who changed the network rules last month. Each workload account runs its own scripts. You need central governance operations with one evidence trail, continuous configuration checks and delegated administration that does not require the management account for daily work.
+:::
 
 ## What you need to know
 
@@ -86,23 +86,71 @@ Step 4: build the audit evidence view in Audit Manager from Config and Security 
 | GuardDuty and Inspector | Is something malicious or vulnerable | Findings flow into Security Hub |
 | Audit Manager | Can we prove controls for an auditor | Assessments built from automated evidence |
 
-The table is the decision shortcut for this lesson. Read the scenario back against it and name the row that matches the constraint stated in the ticket, not the row that sounds most familiar.
+:::predict A migration dashboard shows that replication lag is falling, but the application team has not validated writes during cutover or confirmed rollback time. Is the change ready?
+No. Falling lag is one readiness signal, not proof that the application can safely change endpoints. Confirm the replication state is within the agreed threshold, pause or control writes as required by the migration method, validate representative data and application behaviour, and rehearse the endpoint switch and rollback within the change window. Record who owns the go or no-go decision and which metric triggers rollback. Keep the original data path available until the new path passes validation. A migration is ready only when data correctness, application connectivity and a timed recovery path are all demonstrated against the agreed window.
+:::
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "sap-c03-governance-cutover-evidence",
+  "type": "branch",
+  "title": "Gate cutover on evidence and retain an auditable decision",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A migration dashboard shows replication lag falling, but the application team has not validated writes during cutover or confirmed rollback time. Is the change ready?",
+      "choices": [
+        {
+          "label": "Hold the switch, validate representative writes, and rehearse a timed rollback with named go/no-go ownership.",
+          "verdict": "best",
+          "outcome": "The change remains gated until data behaviour and a practical recovery path are demonstrated.",
+          "explain": "Record the accepted lag threshold, write validation, rollback duration, decision owner, and rollback trigger. Keep the original path available until the target passes the agreed checks.",
+          "next": "second"
+        },
+        {
+          "label": "Approve the switch because the falling lag shows that the target is ready.",
+          "verdict": "avoid",
+          "outcome": "The team would move traffic without proving write correctness or a timed recovery path.",
+          "explain": "Lag is one signal. It does not show that representative writes work at the target or that rollback fits the change window. Hold the cutover until validation and rollback gates pass."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "After the rehearsal, the control owner approves cutover. How should the team retain evidence so the decision can be reviewed later?",
+      "choices": [
+        {
+          "label": "Keep a screenshot in the workload team chat and close the change ticket after traffic moves.",
+          "verdict": "avoid",
+          "outcome": "The evidence lacks a durable control record and can be changed or lost with the chat.",
+          "explain": "A transient screenshot does not establish a retained, reviewable record of the control and decision. Link the measured results and owner approval to the change record and protected evidence store."
+        },
+        {
+          "label": "Store the validation results, lag measurement, approval, and rollback evidence in the central archive with workload-admin write access removed.",
+          "verdict": "best",
+          "outcome": "The review record links the operational result to an accountable approval and remains protected from the workload team.",
+          "explain": "Governance evidence needs ownership and retention in a location workload administrators cannot alter. Central delegated collection and a protected archive support later audit sampling."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Visiting forty accounts by hand to answer one auditor question about encryption and changes.
 - Collecting findings with no owner, due date or ticketing path, so scores never move.
 - Auto remediating with broad permissions that create a new escalation path.
 - Letting workload administrators alter the evidence bucket that proves their compliance.
 - Treating Config as an API log, which loses the who and when detail CloudTrail provides.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Aggregate Config history centrally and evaluate baselines with conformance packs.
 - Centralise findings in Security Hub under delegated administration and score standards.
 - Route findings to owning teams with remediation tracking.
 - Build audit evidence from automated sources with immutable retention.
 - Use delegated administrators so governance runs without the management account.
+:::
 
 ## Summary
 

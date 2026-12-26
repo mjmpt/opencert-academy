@@ -33,9 +33,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A company with 300 staff and 20 AWS accounts still uses one shared administrator access key per project, stored in a wiki. Former contractors retain working keys months after leaving, and a developer who can create roles can grant a role full administrator rights. Leadership requires single sign in for people, short lived credentials for workloads, and permissions limited to each job. You need an identity architecture that removes standing keys and prevents privilege escalation.
+:::
 
 ## What you need to know
 
@@ -85,23 +85,71 @@ Step 4: apply a permissions boundary to delegated role creators so created roles
 | IAM role session | Workloads on EC2, ECS, Lambda and CI systems | Temporary credentials rotate automatically |
 | IAM user with keys | Legacy exception with owner and expiry | Long lived, rotate and monitor or remove |
 
-The table is the decision shortcut for this lesson. Read the scenario back against it and name the row that matches the constraint stated in the ticket, not the row that sounds most familiar.
+:::predict The contractor account is disabled in the corporate identity provider, but an old IAM access key still appears in the account inventory. What should the administrator do, and how should future staff access work?
+Disable and remove the contractor key, then confirm CloudTrail and credential reports show no remaining use that requires an exception. Route staff through IAM Identity Center permission sets mapped to job groups, with MFA enforced by the identity provider. Workloads should assume narrowly scoped roles and receive temporary credentials. A role permissions boundary should cap delegated role creation, and only a separate trusted team should change that boundary. This closes both observed gaps: offboarding becomes central, and creating a role no longer grants unrestricted authority. Review last used data and policy activity after migration to trim permissions that the job does not need.
+:::
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "sap-c03-identity-key-offboarding",
+  "type": "branch",
+  "title": "Close the offboarding gap and constrain delegated roles",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The corporate identity provider shows a contractor as disabled, but an IAM access key for that person is still active in the account inventory. What should the administrator do first?",
+      "choices": [
+        {
+          "label": "Disable the key now, preserve its use evidence, check for any approved dependency, and remove it once the check is complete.",
+          "verdict": "best",
+          "outcome": "The former contractor can no longer use the active key while the team records whether any legitimate workload still depends on it.",
+          "explain": "A disabled identity-provider account does not deactivate a separate IAM access key. Disable the key, investigate CloudTrail and credential-use evidence, and remove the credential after resolving any documented dependency.",
+          "next": "second"
+        },
+        {
+          "label": "Leave the key active until the next routine rotation because the identity-provider account is already disabled.",
+          "verdict": "avoid",
+          "outcome": "The offboarded person still has a usable credential that is outside the identity-provider disable action.",
+          "explain": "IAM access keys authenticate directly to AWS and may remain usable after the federated identity is disabled. The key needs its own immediate control and an evidence-based removal."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A team may create application roles, and the design requires a permissions boundary to limit those roles. Who should be able to change the boundary itself?",
+      "choices": [
+        {
+          "label": "Allow each role creator to edit or remove the boundary when a deployment needs more permissions.",
+          "verdict": "avoid",
+          "outcome": "A delegated role creator could remove the cap that is supposed to limit the permissions they can grant.",
+          "explain": "If the same principal can change the boundary, the guardrail does not constrain delegated role creation. Keep boundary changes under a separate trusted security role and review them."
+        },
+        {
+          "label": "Keep boundary changes with a separate trusted team, and verify newly created roles remain within the approved cap.",
+          "verdict": "best",
+          "outcome": "The application team can create bounded roles while a separate authority controls changes to the guardrail.",
+          "explain": "A permissions boundary limits the maximum permissions a role can receive. Separate authority over the boundary preserves that limit, and review confirms the deployed role still observes it."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Sharing one administrator key per project in a wiki, which survives staff changes and cannot be attributed.
 - Letting role creators attach any policy, which turns role creation into administrator creation.
 - Storing access keys in code, container images or instance user data.
 - Granting a broad job policy and never reviewing last used data to prune it.
 - Federating sign in but granting an administrator permission set to every group by default.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Keep the root user keyless, MFA protected and reserved for break glass tasks.
 - Federate people through Identity Center with permission sets per account and job.
 - Run workloads on roles with temporary credentials and scoped trust policies.
 - Achieve least privilege with Access Analyzer, conditions, boundaries and review loops.
 - Control escalation actions around role creation and policy attachment.
+:::
 
 ## Summary
 

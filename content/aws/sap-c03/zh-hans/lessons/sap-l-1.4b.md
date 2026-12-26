@@ -1,14 +1,55 @@
 ---
 id: sap-l-1.4b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-1.4
 lang: zh-hans
-title: "安全网络设计：分段、负载均衡与 DNS"
-summary: "安全组引用组，NACL 按序过滤子网。 ALB 智能路由 HTTP，NLB 大规模转发 TCP 与 UDP。 负载测试与健康检查路径必须反映应用真实就绪条件。 故障转移路由只有 TTL 让客户端快速迁移时才有帮助。 管理应放在托管会话访问后，而不是开放端口。"
+title: 安全网络设计：分段、负载均衡与 DNS
+summary: 安全组引用组，NACL 按序过滤子网。 ALB 智能路由 HTTP，NLB 大规模转发 TCP 与 UDP。 负载测试与健康检查路径必须反映应用真实就绪条件。 故障转移路由只有 TTL 让客户端快速迁移时才有帮助。 管理应放在托管会话访问后，而不是开放端口。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/what-is-load-balancer.html
+  title: Application Load Balancer (Elastic Load Balancing)
+  checked: 2026-12-10
+  expect:
+  - elastic load balancing
+- url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html
+  title: Choosing a routing policy (Amazon Route 53)
+  checked: 2026-12-10
+  expect:
+  - routing policy
+- url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html
+  title: Creating Amazon Route 53 health checks (AWS)
+  checked: 2026-12-10
+  expect:
+  - health checks
+  - failover
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html
+  title: What is Amazon VPC (AWS)
+  checked: 2026-12-10
+  expect:
+  - virtual private cloud
+  - amazon vpc
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html
+  title: AWS WAF (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws waf
+  - firewall manager
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一个平台团队发现每台服务器都能访问其他所有服务器，数据库接受整个 VPC 的连接，公共 Web 层通过带公共地址的单个实例暴露。流量尖峰使站点瘫痪，因为没有负载均衡器，两个大洲的用户从单个源站得到缓慢响应。您需要与分层设计匹配的分段、负载均衡和基于 DNS 的流量导向。
+:::
 
 ## 核心知识
 
@@ -57,23 +98,29 @@ aws route53 create-health-check --caller-reference primary-web-2026-12 \
 | Network Load Balancer | 第 4 层、TCP 与 UDP | 极高连接率和源 IP 需求 |
 | Route 53 故障转移策略 | 由健康检查驱动的 DNS 应答 | 把用户导离故障端点 |
 
-该表是本课的决策捷径。请对照场景重读此表，并写出与工单中所述约束匹配的那一行，而不是最熟悉的那一行。
+### 案例复盘：让每一层执行自己负责的边界控制
 
-## 常见误区
+平台证据显示东西向访问未受限制、数据库规则范围过宽，而且一台公有实例要为各大洲的用户提供服务。应将它们作为不同的审核发现分别处理。使用安全组表达有状态的工作负载关系：应用安全组接收来自负载均衡器安全组的流量，数据库安全组则只允许应用安全组访问数据库端口。网络 ACL 仅用于子网级别的粗粒度无状态防护，并纳入返回流量的影响。在需要 HTTP 路径路由、目标运行状况检查和 WAF 集成时，将 Web 服务置于 Application Load Balancer 后方。让目标分布在多个可用区，并在受控负载测试期间检查目标运行状况和扩缩容行为。对于地理流量，根据实际需求选择 Route 53 路由策略：端点不可用时使用运行状况检查故障转移；关注用户跨区域延迟时使用合适的基于延迟的路由。DNS 运行状况应答不会修复不健康的源站，因此要验证运行状况检查和备用部署。通过检查规则、确认目标健康的证据以及各区域的响应测量来关闭工单，不要仅凭负载均衡器就声称全球可用性问题已解决。
 
+:::predict 数据库接受来自所有 VPC 主机的连接，唯一的公有 Web 服务器在流量激增时发生故障，远处的用户也反映响应缓慢；审核应如何调整设计并验证结果？
+将数据库入站流量限制为仅来自应用安全组，让健康的应用目标分布在多个可用区的 Application Load Balancer 后方，并选择合适的 Route 53 策略，检查运行状况端点或区域延迟证据。验证目标运行状况、非预期数据库路径被拒绝，并测量两个区域用户的响应情况。
+:::
+
+:::warning 常见误区
 - 用安全组做本属网络 ACL 的宽泛子网阻断，或反过来凭习惯错层。
 - 因安全组从教程复制，数据库在整个 VPC 可达。
 - 为免外置状态而选粘性会话，随后失去自由替换实例的能力。
 - 在故障转移记录设长 DNS TTL，健康检查触发后用户仍留在故障端点。
 - 把单实例公开暴露，而非在负载均衡器带健康检查置前。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 用有状态安全组做层规则、用无状态 NACL 作子网护栏进行分段。
 - HTTP 第 7 层需求选 ALB，第 4 层规模选 NLB，设备插入选 GWLB。
 - 为负载均衡器提供有意义的健康检查和跨区目标组。
 - 用 Route 53 路由策略配健康检查和短故障转移 TTL。
 - 在负载均衡器附加 WAF 做第 7 层 Web 攻击防护。
+:::
 
 ## 总结
 

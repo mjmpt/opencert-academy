@@ -1,14 +1,44 @@
 ---
 id: sap-l-1.1
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-1.1
 lang: zh-hans
-title: "为云构建架构：原则与 Well-Architected Framework"
-summary: "云设计以随需求变化的弹性容量取代固定峰值容量。 无状态层、健康检查和多个可用区使组件故障可承受。 Well-Architected 支柱按运营、安全、可靠性、性能、成本和可持续性组织评审。 备份只有在恢复经过测试并计时后才算数。 基础设施即代码使第二个 Region 的重建成为流程而非项目。"
+title: 为云构建架构：原则与 Well-Architected Framework
+summary: 云设计以随需求变化的弹性容量取代固定峰值容量。 无状态层、健康检查和多个可用区使组件故障可承受。 Well-Architected 支柱按运营、安全、可靠性、性能、成本和可持续性组织评审。 备份只有在恢复经过测试并计时后才算数。 基础设施即代码使第二个 Region
+  的重建成为流程而非项目。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+  title: AWS Well-Architected Framework (AWS)
+  checked: 2026-12-10
+  expect:
+  - well-architected framework
+- url: https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html
+  title: AWS Certified Solutions Architect Professional (SAP-C03) exam guide (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws certified solutions architect
+  - sap-c03
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html
+  title: What is CloudFormation (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudformation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家零售集团在办公室的两台物理服务器上运行客户门户。每年 12 月促销期间，网站慢得几乎无法使用，一次单个磁盘故障曾使目录离线一整天，团队 2 月买入的新硬件随后闲置十个月。管理层要求一种云设计：既能在不保留永久冗余容量的情况下应对峰值流量，又能在组件故障时不引发数据丢失事件，还能在第一个 Region 不可用时在第二个 Region 重建。您需要解释哪些设计原则带来这些结果，以及如何评审最终结果。
+:::
 
 ## 核心知识
 
@@ -57,23 +87,29 @@ aws wellarchitected get-workload --workload-id retail-portal-review --region us-
 | 在第二个 Region 重建 | 带区域模板的基础设施即代码 | 模板部署时间和冒烟测试结果 |
 | 避免闲置容量成本 | 峰值后自动收缩的容量 | 安静周与峰值周的每个业务单元成本 |
 
-该表是本课的决策捷径。请对照场景重读此表，并写出与工单中所述约束匹配的那一行，而不是最熟悉的那一行。
+### 复盘示例：区分季节性流量峰值与恢复目标
 
-## 常见误区
+零售商 十二月业务放缓时段的流量，以及全年闲置的服务器，反映了两种不同的设计要求。扩展能力可以应对可预测的流量激增，但这本身无法消除磁盘故障的影响，也不会在另一个 Region 建立恢复路径。应分别记录峰值响应时间目标，以及针对商品目录及其数据的恢复目标。然后依据故障证据检验设计：运行状况检查应能移除不健康的应用实例，替代容量应能在另一个 Availability Zone 启动，恢复的数据库副本应能在隔离的恢复环境中使用。针对季节性需求，应将实测峰值时的扩展活动和延迟，与 二月的容量和成本进行比较。设计即使通过峰值测试，但若全年都运行固定容量，也没有满足成本要求。备份即使存在，但从未恢复过，也不能证明具备恢复能力。因此，评审应将可用性、恢复证据和成本测量结果关联到原始工单，不能把架构图当作证明。
 
+:::predict 十二月流量是 二月基准流量的数倍，而且唯一的商品目录数据库位于办公室的一块磁盘上。设计评审在认定方案具备弹性和恢复能力前，应要求提供哪些证据？
+要求提供负载测试，证明应用层可跨多个 Availability Zone 扩展，同时响应时间保持在约定目标以内；还要提供托管备份的恢复测试，以及记录完整的第二个 Region 重建过程，并成功完成商品目录冒烟测试。比较高峰时段和低峰时段的容量与成本，确认促销结束后容量会缩减。
+:::
+
+:::warning 常见误区
 - 按平均负载设计并永久购买峰值容量，这只是在云中重现闲置服务器问题。
 - 把备份计划当作可恢复的证明，却从未执行过恢复。
 - 对每个问题都加队列、第二个 Region 或无服务器重写，哪怕需求只是简单的 Multi AZ 放置。
 - 只评审可靠性支柱而忽略运营卓越，以致无人负责告警、变更控制或事故学习。
 - 假定托管服务免除了健康检查、容量限制和成本告警的需要。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 解释停止猜测容量加自动化如何改变峰值流量设计。
 - 将每项需求映射到负责它的支柱，并写明机制和证据。
 - 区分仅托管在云上的服务器与为云设计的架构。
 - 在提出第二个 Region 时，说明恢复时间和恢复点的后果。
 - 选择满足所述目标的最简单机制。
+:::
 
 ## 总结
 

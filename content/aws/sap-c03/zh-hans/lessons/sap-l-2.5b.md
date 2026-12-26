@@ -1,14 +1,52 @@
 ---
 id: sap-l-2.5b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.5
 lang: zh-hans
-title: "负责任 AI 治理：ML 系统的评估、监控与人工监督"
-summary: "公平指标应与准确性指标并列于批准。 漂移监控检测健康检查漏掉的世界变化。 覆盖是训练信号和治理证据，不是缺陷。 影子评分在候选模型决定前证明它。 过去决策可复现需版本化模型和数据。"
+title: 负责任 AI 治理：ML 系统的评估、监控与人工监督
+summary: 公平指标应与准确性指标并列于批准。 漂移监控检测健康检查漏掉的世界变化。 覆盖是训练信号和治理证据，不是缺陷。 影子评分在候选模型决定前证明它。 过去决策可复现需版本化模型和数据。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html
+  title: What is Amazon SageMaker AI (AWS)
+  checked: 2026-12-10
+  expect:
+  - sagemaker
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+  title: Amazon Bedrock overview (AWS)
+  checked: 2026-12-10
+  expect:
+  - bedrock
+- url: https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html
+  title: What is Amazon Comprehend (AWS)
+  checked: 2026-12-10
+  expect:
+  - comprehend
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+  title: What is Amazon CloudWatch (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudwatch
+- url: https://docs.aws.amazon.com/audit-manager/latest/userguide/what-is.html
+  title: What is AWS Audit Manager (AWS)
+  checked: 2026-12-10
+  expect:
+  - audit manager
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家放贷机构用机器学习模型标记待评审的申请。监管机构问模型如何跨受保护群体测试偏见、输入数据漂移时发生什么、谁可覆盖标记，以及申请人如何得到人工决定。数据科学团队有笔记本和已部署端点，却无正式监控或评审轨迹。您需要覆盖从训练数据到覆盖行为的模型生命周期的治理。
+:::
 
 ## 核心知识
 
@@ -59,23 +97,25 @@ aws sagemaker describe-endpoint --endpoint-name lending-review --region us-east-
 | 人工监督 | 原因码、评审覆盖、申诉路径 | 带理由和评审员的覆盖日志 |
 | 定期保证 | 独立负责人计划再验证 | 再验证报告和变更批准 |
 
-该表是本课的决策捷径。请对照场景重读此表，并写出与工单中所述约束匹配的那一行，而不是最熟悉的那一行。
+:::predict 融资模型的整体准确度稳定，但 Model Monitor 发现新的申请渠道，其输入分布与训练基准不同，而且该渠道的审核人员人工改判次数正在增加。风险负责人在允许自动决策前应怎么做？
+暂停受影响渠道的自动决策，将案件转交人工审查，保留模型与输入证据，并调查分布漂移和改判趋势。在代表近期情况的数据上重新验证质量与子群公平性，再决定修正后的模型是否能通过影子比较恢复使用。
+:::
 
-## 常见误区
-
+:::warning 常见误区
 - 按平均准确性部署，却从不测量受保护群体结果。
 - 只监控服务器健康，输入漂移悄无声息降低决定质量。
 - 让模型无原因码、人工评审或申诉路径自动拒绝。
 - 以近期数据重训却不为新版本重复偏见评估。
 - 模型版本和训练快照保留到调查不可恢复。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 批准前在有代表性的留出数据上评估偏见、可解释性和准确性。
 - 生产中监控漂移和预测质量，带告警响应手册。
 - 决定设计中保留人工评审、原因码和申诉路径。
 - 版本化模型和数据，使任一历史决定可复现。
 - 分配独立模型风险归属和定期再验证。
+:::
 
 ## 总结
 

@@ -33,9 +33,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A regulated group forces every VPC egress through a firewall in a central account. Latency and NAT processing cost climb, development teams complain that approved package downloads traverse three zones, and a later review finds S3 traffic was hairpinning through the inspection path as well. You need a network cost design that keeps mandatory inspection where policy requires it and stops paying transit tolls on traffic that should stay local or on AWS service paths.
+:::
 
 ## What you need to know
 
@@ -85,23 +85,25 @@ Step 4: instrument NAT processed GB, transit processing and endpoint processing 
 | East west tier traffic | Inside VPC security groups | No transit or inspection toll |
 | Hybrid replication over leased line | Direct Connect attachment | Transfer treatment differs from internet egress |
 
-The table is the decision shortcut for this lesson. Read the scenario back against it and name the row that matches the constraint stated in the ticket, not the row that sounds most familiar.
+:::predict A central inspection VPC handles most outbound traffic, but the bill shows high NAT processing and repeated S3 access from private workloads. What should the network team assess first?
+Separate required internet egress from service traffic, quantify each flow and its path, and assess gateway endpoints for S3 where appropriate. Keep inspection for flows that need it, then compare the revised data path and measured processing volume before changing shared routing.
+:::
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Forcing all traffic including AWS service calls through central inspection.
 - Placing interface endpoints in every zone of every VPC without a flow need.
 - Saving NAT hourly cost with one shared gateway and paying more in cross zone transfer.
 - Inspecting S3 traffic through firewalls that add latency and processing cost.
 - Centralising egress with no per VPC cost attribution to prove which flow pays.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Classify flows before choosing paths and inspection.
 - Keep AWS service traffic on endpoints and off NAT paths.
 - Pay interface endpoint tolls only where privacy or policy requires.
 - Inspect mandated egress classes and leave local classes alone.
 - Attribute NAT, transit and endpoint processing per VPC for review.
+:::
 
 ## Summary
 

@@ -1,14 +1,48 @@
 ---
 id: sap-l-3.1
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-3.1
 lang: zh-hans
-title: "围绕 AWS 计算定价模型设计：On-Demand、Reserved、Savings Plans 与 Spot"
-summary: "On-Demand 买灵活性，承诺买折扣基线。 Spot 只在中断已设计时安全。 Savings Plans 承诺计算金额，Reserved Instances 承诺形态。 承诺前必须右尺寸，否则折扣锁定浪费。 覆盖与浪费是反复的治理指标。"
+title: 围绕 AWS 计算定价模型设计：On-Demand、Reserved、Savings Plans 与 Spot
+summary: On-Demand 买灵活性，承诺买折扣基线。 Spot 只在中断已设计时安全。 Savings Plans 承诺计算金额，Reserved Instances 承诺形态。 承诺前必须右尺寸，否则折扣锁定浪费。 覆盖与浪费是反复的治理指标。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html
+  title: What are Savings Plans (AWS)
+  checked: 2026-12-10
+  expect:
+  - savings plans
+- url: https://aws.amazon.com/ec2/pricing/on-demand/
+  title: Amazon EC2 On-Demand pricing (AWS)
+  checked: 2026-12-10
+  expect:
+  - on-demand
+  - pricing
+- url: https://aws.amazon.com/pricing/
+  title: AWS pricing (AWS)
+  checked: 2026-12-10
+  expect:
+  - pricing
+- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-what-ec2-auto-scaling.html
+  title: Amazon EC2 Auto Scaling (AWS)
+  checked: 2026-12-10
+  expect:
+  - auto scaling
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一个平台以稳态基线运行 120 台 EC2 实例，夜间批处理突发到 300 台。每台都是 On-Demand，财务问为何稳态基线为多年可预测使用付全价，把一切迁到 Spot 省钱的尝试在容量中断期间引发批处理失败。您需要一种计算采购设计，把承诺匹配到可预测性，把容量风险匹配到工作负载容忍度。
+:::
 
 ## 核心知识
 
@@ -58,23 +92,72 @@ aws autoscaling create-auto-scaling-group --auto-scaling-group-name orders-web -
 | 混合 Web 层 | 承诺基线加 On-Demand 突发 | 无状态层跨区 Auto Scaling |
 | 快速变更实例形态 | Savings Plans 而非僵硬 Reserved 形态 | 跨家族、尺寸、Region 灵活 |
 
-该表是本课的决策捷径。请对照场景重读此表，并写出与工单中所述约束匹配的那一行，而不是最熟悉的那一行。
+:::predict 调整规模检查显示，计算集群六个月来都在相近的基准水平运行，但建议的承诺涵盖峰值需求，而近期实例规格也预计变更。采购人员现在应承诺哪一部分？
+只有在完成调整规模与兼容性检查后测得的稳定基准用量才纳入承诺。不确定的峰值改用弹性的按需容量，并在实例变更后重新评估覆盖率，不要把目前的峰值固定下来。
+:::
 
-## 常见误区
+```oca-lab
+{
+  "id": "sap-l-3.1-branch",
+  "type": "branch",
+  "title": "选择承诺范围",
+  "prompt": "阅读各决策点的证据，选择符合证据的行动。",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "成本数据显示稳定基准用量、季节性峰值，以及即将变更的实例系列。FinOps 负责人本次评估应批准哪项采购决策？",
+      "choices": [
+        {
+          "label": "只承诺调整规模后的稳定基准用量；在测得系列变更的影响前，弹性处理不确定的峰值需求。",
+          "verdict": "best",
+          "outcome": "采购涵盖已测得的稳定需求，不必为季节性峰值支付承诺费率。",
+          "explain": "先让不确定的峰值保持弹性，再于测得实例系列变更后重新检查承诺。",
+          "next": "second"
+        },
+        {
+          "label": "在验证规划中的系列变更前，先以固定实例预留承诺目前的峰值容量。",
+          "verdict": "avoid",
+          "outcome": "需求和实例系列是否适用都尚未确定，预留却会先固定峰值容量。",
+          "explain": "调整规模或迁移后，固定规格可能留下未使用的承诺容量；先确认基准用量和兼容性。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "调整规模后，稳定基准用量已下降，使用量也持续低于原先预测。负责人在续约覆盖量前应检查什么？",
+      "choices": [
+        {
+          "label": "根据目前使用量与兼容性重新计算覆盖率，并且只承诺已验证的基准用量。",
+          "verdict": "best",
+          "outcome": "调整后的采购反映较小的稳定基准用量与目前的系列兼容性。",
+          "explain": "续约承诺前先使用目前的使用量和兼容性证据；不确定的需求维持弹性。"
+        },
+        {
+          "label": "不检查目前使用量或实例系列适配情况，就续约原先预测的承诺。",
+          "verdict": "avoid",
+          "outcome": "这会续约一部分已经由调整规模结果显示可能不需要的容量。",
+          "explain": "原先预测早于已测得的用量下降与规划中的系列变更，因此不适合作为续约依据。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常见误区
 - 向过尺寸实例承诺三年，大规模折扣浪费。
 - 可预测有状态服务跑 Spot 且无中断处理。
 - 为即将迁容器的机队买僵硬 Reserved 形态。
 - 不从成本数据读家族和标签利用率就混采购模型。
 - 任账户无中心覆盖或浪费评审地买承诺。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 按可预测性和中断容忍匹配定价模型。
 - 兼容处含 Graviton 选项，承诺前右尺寸。
 - 灵活基线承诺用 Savings Plans，设计容错用 Spot。
 - 从成本和使用数据预测覆盖，季度评审。
 - 集中采购权，对覆盖和浪费告警。
+:::
 
 ## 总结
 

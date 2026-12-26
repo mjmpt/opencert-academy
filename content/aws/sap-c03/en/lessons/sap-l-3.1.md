@@ -29,9 +29,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A platform runs 120 EC2 instances at steady baseline plus nightly batch that bursts to 300. Every instance is On-Demand, finance asks why the steady baseline pays full price for years of predictable use, and an attempt to save money by moving everything to Spot caused batch failures during capacity interruptions. You need a compute purchasing design that matches commitment to predictability and capacity risk to workload tolerance.
+:::
 
 ## What you need to know
 
@@ -81,23 +81,72 @@ Step 4: centralise purchasing authority, alarm on coverage and waste, and review
 | Mixed web tier | Committed baseline plus On-Demand burst | Auto Scaling across zones in a stateless tier |
 | Rapidly changing instance shapes | Savings Plans over rigid Reserved shapes | Flexibility across family, size and Region |
 
-The table is the decision shortcut for this lesson. Read the scenario back against it and name the row that matches the constraint stated in the ticket, not the row that sounds most familiar.
+:::predict A rightsizing review shows a compute fleet has run near the same baseline for six months, but the proposed commitment covers its peak and recent instance sizes are scheduled to change. What should the purchaser commit to now?
+Commit only to the measured, stable baseline after rightsizing and compatibility review. Keep the uncertain peak on flexible On-Demand capacity, then reassess coverage after the instance change rather than locking in the current peak.
+:::
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "sap-l-3.1-branch",
+  "type": "branch",
+  "title": "Choose the commitment scope",
+  "prompt": "Read the evidence at each decision point and choose the action that matches it.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Cost data shows a stable baseline, a seasonal peak, and an upcoming instance family change. Which purchase decision should the FinOps owner approve for this review?",
+      "choices": [
+        {
+          "label": "Commit to the rightsized stable baseline and cover uncertain peak demand flexibly until the family change is measured.",
+          "verdict": "best",
+          "outcome": "The purchase covers the measured steady demand without paying commitment rates for a seasonal peak.",
+          "explain": "Keep the uncertain peak flexible, then revisit the commitment after the instance family change is measured.",
+          "next": "second"
+        },
+        {
+          "label": "Commit to the current peak using rigid instance reservations before validating the planned family change.",
+          "verdict": "avoid",
+          "outcome": "The reservation would lock in peak capacity while both demand and instance-family fit remain uncertain.",
+          "explain": "A rigid shape can leave unused commitment after rightsizing or migration; verify the baseline and compatibility first."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Rightsizing has reduced the stable baseline, and usage remains steady below the original forecast. What should the owner check before renewing coverage?",
+      "choices": [
+        {
+          "label": "Recalculate coverage from current usage and compatibility, then commit only to the verified baseline.",
+          "verdict": "best",
+          "outcome": "The revised purchase reflects the smaller steady baseline and current family compatibility.",
+          "explain": "Use current usage and compatibility evidence before renewing a commitment; keep uncertain demand flexible."
+        },
+        {
+          "label": "Renew the original forecasted commitment without checking current usage or instance-family fit.",
+          "verdict": "avoid",
+          "outcome": "This would renew capacity that rightsizing has already shown may not be needed.",
+          "explain": "The original forecast predates the measured reduction and planned family change, so it is not a sound renewal basis."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Committing three years to oversized instances and discounting waste at scale.
 - Running predictable stateful services on Spot with no interruption handling.
 - Buying rigid Reserved shapes for a fleet about to migrate to containers.
 - Mixing purchase models without reading utilisation by family and tag from cost data.
 - Letting every account buy commitments with no central coverage or waste review.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match pricing models to predictability and interruption tolerance.
 - Rightsize before committing, including Graviton options where compatible.
 - Use Savings Plans for flexible baseline commitment and Spot for designed fault tolerance.
 - Forecast coverage from cost and usage data and review quarterly.
 - Centralise purchase authority and alarm on coverage and waste.
+:::
 
 ## Summary
 

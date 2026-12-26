@@ -1,14 +1,53 @@
 ---
 id: sap-l-4.1
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-4.1
 lang: zh-hans
-title: "用 AWS 框架设计迁移策略：MAP、7 Rs 和就绪评估"
-summary: "MAP 以资金门关分评估、动员和迁移阶段。 模式从退役与搬迁到重构，逐应用而异。 依赖映射决定波次顺序。 试点波次在大规模前证明机制。 退役应用是最便宜迁移。"
+title: 用 AWS 框架设计迁移策略：MAP、7 Rs 和就绪评估
+summary: MAP 以资金门关分评估、动员和迁移阶段。 模式从退役与搬迁到重构，逐应用而异。 依赖映射决定波次顺序。 试点波次在大规模前证明机制。 退役应用是最便宜迁移。
+origin: ai-draft
+sources:
+- url: https://aws.amazon.com/migration-acceleration-program/
+  title: AWS Migration Acceleration Program (AWS)
+  checked: 2026-12-10
+  expect:
+  - migration acceleration program
+- url: https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html
+  title: AWS Certified Solutions Architect Professional (SAP-C03) exam guide (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws certified solutions architect
+  - sap-c03
+- url: https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html
+  title: What is AWS Database Migration Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - database migration service
+- url: https://docs.aws.amazon.com/mgn/latest/ug/getting-started.html
+  title: AWS Transform MGN getting started (AWS)
+  checked: 2026-12-10
+  expect:
+  - migration
+- url: https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html
+  title: What is AWS DataSync (AWS)
+  checked: 2026-12-10
+  expect:
+  - datasync
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家有 80 应用的零售商计划十八个月内退出数据中心。计划团队有服务器电子表格，无商定迁移模式，热情于一次性重写一切。财务要以里程碑挂钩资金的分阶段计划。您需要一种基于评估、逐应用模式选择和先证明波次再承诺全域的资助动员的迁移策略。
+:::
 
 ## 核心知识
 
@@ -59,23 +98,72 @@ aws dms describe-replication-tasks --region us-east-1
 | Refactor | 差异化产品在云模式失败 | 最高投资，按价值片分阶段 |
 | Retire 或 retain | 冗余或法规约束 | Retain 带再评审日，retire 立即缩范围 |
 
-该表是本课的决策捷径。请对照场景重读此表，并写出与工单中所述约束匹配的那一行，而不是最熟悉的那一行。
+:::predict 投资组合探索发现某应用程序有数据中心退出期限、尚未厘清的上游依赖关系，而且着陆区试点尚未测试回滚。它应进入下一波生产迁移吗？
+现在先不要将它放入生产迁移批次。更新依赖关系证据，在具代表性的试点环境完成着陆区与回滚验证，再选定并说明该应用程序的迁移模式，并以负责人验收作为波次批准条件。
+:::
 
-## 常见误区
+```oca-lab
+{
+  "id": "sap-l-4.1-branch",
+  "type": "branch",
+  "title": "设定迁移批次的关卡",
+  "prompt": "阅读各决策点的证据，选择符合证据的行动。",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "探索清单列出一个依赖关系尚未厘清的应用程序，其着陆区试点也未测试回滚。是否应进行正式迁移？",
+      "choices": [
+        {
+          "label": "数据中心退出期限比迁移批次的准备证据重要，因此立即开始复制。",
+          "verdict": "avoid",
+          "outcome": "在依赖关系和回滚准备都尚未解决时就开始复制。",
+          "explain": "期限不能取代依赖关系探索或具代表性的回滚测试；在波次关卡达成前先暂停该工作负载。"
+        },
+        {
+          "label": "先暂停纳入生产迁移批次，更新依赖关系，并先完成具代表性的试点与回滚证据。",
+          "verdict": "best",
+          "outcome": "在了解依赖关系和回滚路径之前，该应用程序不会进入生产迁移。",
+          "explain": "批准生产迁移批次前，更新依赖关系图并收集试点与回滚结果。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "试点已证明着陆区可用，负责人确认应用程序稳定且没有重新设计以创造差异化的理由，但退出期限接近。哪项迁移提案最合适？",
+      "choices": [
+        {
+          "label": "采用重新托管，并记录迁移后的优化待办清单及负责人验收关卡。",
+          "verdict": "best",
+          "outcome": "重新托管适合稳定、目前没有重新设计理由且退出期限接近的应用程序，同时保留优化作为有追踪的后续工作。",
+          "explain": "记录优化待办清单与负责人关卡，避免迁移速度让后续改善工作消失。"
+        },
+        {
+          "label": "没有差异化需求且期限接近，仍在迁移前重构应用程序。",
+          "verdict": "avoid",
+          "outcome": "没有证据显示不必要的重新设计能支持迫近的退出期限，只会增加范围和时间。",
+          "explain": "只有在业务或技术上的差异化理由支持时才选择重构；目前证据支持范围受限的重新托管提案。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常见误区
 - 发现、落地基线和波次依赖规划存在前就开始服务器复制。
 - 因云原生听着现代就给每应用指派 refactor。
 - 忽视退役候选，它们免费缩小波次和资金需求。
 - 跳过试点波次，把未证明工厂扩到生产应用。
 - 按服务器清单顺序排波次，无依赖映射。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 移动开始前评估环境并构建商业案例。
 - 以证据从 7 Rs 逐应用选迁移模式。
 - 动员落地基线、技能和工具，再以试点波次证明。
 - 经带就绪门的迁移工厂运行可重复波次。
 - 对 rehost 工作负载明确延期优化，而不是丢失。
+:::
 
 ## 总结
 

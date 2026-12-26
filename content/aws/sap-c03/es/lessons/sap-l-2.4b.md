@@ -1,14 +1,59 @@
 ---
 id: sap-l-2.4b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.4
 lang: es
-title: "Arquitecturas de cumplimiento para cargas reguladas: marcos, protección de datos y ciclo de vida"
-summary: "El ámbito de auditoría sigue a los datos regulados dondequiera que aterricen las copias. Macie responde dónde están realmente los datos sensibles. Las herramientas centrales compartidas pueden servir ámbitos regulados separados. La retención y la eliminación son controles con evidencia, no limpieza doméstica. Las rutas break glass necesitan alarmas y revisión para seguir siendo demostrables."
+title: 'Arquitecturas de cumplimiento para cargas reguladas: marcos, protección de datos y ciclo de vida'
+summary: El ámbito de auditoría sigue a los datos regulados dondequiera que aterricen las copias. Macie responde dónde están realmente los datos
+  sensibles. Las herramientas centrales compartidas pueden servir ámbitos regulados separados. La retención y la eliminación son controles con
+  evidencia, no limpieza doméstica. Las rutas break glass necesitan alarmas y revisión para seguir siendo demostrables.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html
+  title: What is Amazon Macie (AWS)
+  checked: 2026-12-10
+  expect:
+  - macie
+- url: https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html
+  title: Amazon Inspector (AWS)
+  checked: 2026-12-10
+  expect:
+  - inspector
+- url: https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html
+  title: What is Amazon GuardDuty (AWS)
+  checked: 2026-12-10
+  expect:
+  - guardduty
+- url: https://docs.aws.amazon.com/detective/latest/adminguide/what-is-detective.html
+  title: What is Amazon Detective (AWS)
+  checked: 2026-12-10
+  expect:
+  - detective
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html
+  title: Managing the lifecycle of objects (Amazon S3)
+  checked: 2026-12-10
+  expect:
+  - lifecycle
+- url: https://docs.aws.amazon.com/aws-backup/latest/devguide/what-is-backup.html
+  title: What is AWS Backup (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws backup
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un proveedor de tecnología sanitaria y una procesadora de pagos con tarjeta comparten un equipo de plataforma. Ambas enfrentan auditorías externas, una por tratamiento de datos sanitarios y otra por controles de tarjetas de pago, y ambas guardan datos regulados en las mismas cuentas que datos ordinarios de aplicación. El equipo necesita segregación, descubrimiento de datos sensibles, evidencia de vulnerabilidades y retención que satisfaga dos calendarios de auditoría distintos. Usted necesita una arquitectura de cumplimiento que separe ámbitos regulados sin duplicar toda la plataforma.
+:::
 
 ## Lo que necesita saber
 
@@ -59,23 +104,71 @@ Paso 4: aplique políticas de ciclo de vida y Object Lock por conjunto de datos 
 | Tratamiento de vulnerabilidades | Análisis de riesgos y evidencia de parcheo | Evidencia de escaneo trimestral interno y externo |
 | Ciclo de vida de datos | Procedimientos de retención y eliminación | Límites de retención y prueba de eliminación segura |
 
-La tabla es el atajo de decisión de esta lección. Vuelva a leer el escenario contra ella y nombre la fila que coincide con la restricción indicada en el ticket, no la fila que suena más familiar.
+:::predict Un hallazgo de Macie detecta un número de tarjeta de pago en un bucket de uso general. El bucket está cifrado y no tiene acceso público. ¿Cuál es la siguiente medida de cumplimiento?
+Trata el hallazgo como un problema de ubicación de datos fuera del alcance previsto, aunque estén habilitados el cifrado y los controles de privacidad. Identifica a la persona responsable del conjunto de datos, determina si el objeto debe trasladarse a la cuenta regulada dedicada o eliminarse conforme a la política de conservación, y registra la decisión con una persona responsable y una fecha límite. Repite la detección tras la corrección y conserva el resultado como evidencia. El cifrado reduce la exposición, pero no restablece la separación entre cuentas ni reduce el alcance de la auditoría. Verifica también que las copias de seguridad y las réplicas sigan las mismas reglas de ubicación aprobadas. Después, actualiza el inventario de datos para que los análisis futuros puedan confirmar el límite previsto.
+:::
 
-## Errores comunes
+```oca-lab
+{
+  "id": "sap-c03-macie-data-disposition",
+  "type": "branch",
+  "title": "Resuelve la ubicación de los datos sensibles y demuestra el límite regulado",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Macie encuentra un número de tarjeta de pago en un bucket de S3 de uso general. El bucket está cifrado y no tiene acceso público. ¿Qué debería hacer a continuación la persona responsable de los datos?",
+      "choices": [
+        {
+          "label": "Considera suficientes el cifrado y el bloqueo del acceso público y cierra el hallazgo como conforme.",
+          "verdict": "avoid",
+          "outcome": "El objeto sensible sigue en una cuenta y un bucket fuera del límite regulado previsto.",
+          "explain": "El cifrado y los controles de acceso público reducen la exposición, pero no resuelven la ubicación de los datos ni el alcance de la auditoría. Identifica a la persona responsable y decide si la política exige trasladar o eliminar el objeto."
+        },
+        {
+          "label": "Identifica a la persona responsable del conjunto de datos, elige entre trasladarlo o eliminarlo según la política y registra la decisión y la fecha límite.",
+          "verdict": "best",
+          "outcome": "El hallazgo tiene una decisión atribuible que incorpora el objeto al alcance aprobado o lo elimina conforme a las reglas de conservación.",
+          "explain": "Macie identifica dónde existen datos sensibles; la persona responsable debe aplicar la decisión sobre conservación y límites de cuenta. Registra la decisión para poder verificar la corrección.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "El objeto se ha trasladado o eliminado. ¿Qué evidencia debería revisar la persona responsable del cumplimiento antes de cerrar el hallazgo?",
+      "choices": [
+        {
+          "label": "Repite la detección y verifica que las copias de seguridad y las réplicas cumplan las mismas reglas aprobadas de ubicación y conservación.",
+          "verdict": "best",
+          "outcome": "La persona responsable verifica que el hallazgo original esté resuelto y que las copias no mantengan la misma brecha de alcance.",
+          "explain": "La resolución está incompleta si una copia de seguridad o una réplica todavía ubica los datos fuera del límite aprobado. Conserva el resultado de la detección posterior y la evidencia de ubicación de las copias."
+        },
+        {
+          "label": "Cierra el hallazgo en cuanto el objeto principal deje de aparecer en el bucket original.",
+          "verdict": "avoid",
+          "outcome": "El equipo podría pasar por alto copias conservadas o carecer de pruebas de que la decisión final cumplió la política.",
+          "explain": "La vista de un solo objeto no demuestra que la detección esté libre de hallazgos en todas las copias ni que se haya registrado la medida de conservación requerida. Verifica la decisión y conserva la evidencia antes de cerrar."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Errores comunes
 - Mezclar datos regulados y ordinarios en buckets compartidos, lo que expande el ámbito de auditoría a todo.
 - Ejecutar el descubrimiento de datos una vez antes de una auditoría y perder datos sensibles que llegan después.
 - Tratar un informe de escaneo de vulnerabilidades como remediación, con hallazgos envejeciendo más allá de plazos de auditoría.
 - Mantener copias de seguridad y réplicas fuera de las Regions aprobadas mientras el principal permanece en alcance.
 - Usar el acceso break glass rutinariamente sin alarma ni revisión tras el uso.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Segregue datos regulados en cuentas dedicadas con controles preventivos más estrictos.
 - Asigne cada requisito de marco a un mecanismo, un control detectivo y evidencia retenida.
 - Ejecute el descubrimiento con Macie continuamente y remedie datos sensibles fuera de alcance.
 - Gobierne retención, Object Lock, copias de seguridad y eliminación segura por conjunto de datos.
 - Mantenga la evidencia continua para que las auditorías muestreen historial en lugar de activar proyectos.
+:::
 
 ## Resumen
 

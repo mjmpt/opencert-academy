@@ -1,14 +1,56 @@
 ---
 id: sap-l-2.3
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.3
 lang: pt-br
-title: "Governança multi-conta com AWS Organizations e landing zones do Control Tower"
-summary: "O AWS Organizations agrupa contas sob OUs governadas por SCPs. O Control Tower automatiza barreiras e linhas de base de landing zone. Controles preventivos negam, controles detectivos relatam deriva. A criação de contas deve aplicar logging, identidade e tags automaticamente. A conta de gerenciamento é a conta mais sensível da organização."
+title: Governança multi-conta com AWS Organizations e landing zones do Control Tower
+summary: O AWS Organizations agrupa contas sob OUs governadas por SCPs. O Control Tower automatiza barreiras e linhas de base de landing zone.
+  Controles preventivos negam, controles detectivos relatam deriva. A criação de contas deve aplicar logging, identidade e tags automaticamente.
+  A conta de gerenciamento é a conta mais sensível da organização.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/what-is-aws-organizations.html
+  title: AWS Organizations (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws organizations
+- url: https://docs.aws.amazon.com/controltower/latest/userguide/welcome.html
+  title: AWS Control Tower (AWS)
+  checked: 2026-12-10
+  expect:
+  - control tower
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+  title: Service control policies (AWS Organizations)
+  checked: 2026-12-10
+  expect:
+  - service control polic
+- url: https://docs.aws.amazon.com/ram/latest/userguide/what-is.html
+  title: AWS Resource Access Manager (AWS)
+  checked: 2026-12-10
+  expect:
+  - resource access manager
+  - ram
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html
+  title: Policy evaluation logic (AWS IAM)
+  checked: 2026-12-10
+  expect:
+  - policy evaluation logic
+  - explicit deny
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um grupo expande de uma conta para 40 contas criadas por equipes diferentes ao longo de dois anos. Ninguém consegue dizer quais contas guardam dados de produção, o logging difere por conta, e três equipes inventaram cada uma as próprias regras de tags e nomenclatura. A liderança quer uma landing zone com barreiras centrais, administração delegada, e um jeito repetível de criar contas que já nasçam em conformidade. Você precisa de um projeto de organização construído em torno de unidades organizacionais e controles preventivos.
+:::
 
 ## O que você precisa saber
 
@@ -59,23 +101,25 @@ Passo 4: implemente a provisão por fábrica de contas, com conjuntos de permiss
 | Barreiras do Control Tower | Controles preventivos e detectivos de linha de base | Controles obrigatórios em toda conta inscrita |
 | Fábrica de contas | Criação repetível e conforme de contas | Conjuntos de permissões, logging e tags aplicados na provisão |
 
-A tabela é o atalho de decisão desta lição. Releia o cenário confrontando-o com ela e nomeie a linha que corresponde à restrição declarada no chamado, e não a linha que parece mais familiar.
+:::predict Uma equipe de aplicativos relata tempos limite intermitentes após uma versão. O CloudWatch mostra um aumento acentuado no tempo de resposta dos destinos, enquanto a CPU permanece estável e as verificações de integridade dos destinos passam. O que o responsável pelo incidente deve inspecionar em seguida?
+Inspecione os rastreamentos de solicitações e as métricas das dependências no período afetado. Depois, compare o tempo de resposta dos destinos no balanceador de carga com a latência do aplicativo e dos serviços subsequentes. Verificações aprovadas e CPU estável não descartam uma chamada lenta ao banco de dados, esgotamento do conjunto de conexões ou fila de uma dependência. Use logs e rastreamentos correlacionados para localizar a espera e revise o registro da alteração da versão antes de modificar a capacidade. Se as evidências apontarem para um gargalo em um serviço subsequente, amplie ou repare essa dependência e valide a latência de ponta a ponta. Registre o alarme, a amostra de rastreamento e o tempo de recuperação no histórico do incidente para que a próxima decisão de capacidade se baseie no comportamento observado, e não apenas na CPU.
+:::
 
-## Armadilhas comuns
-
+:::warning Armadilhas comuns
 - Rodar cargas de produção na conta de gerenciamento porque o root dela contorna a maioria das barreiras.
 - Projetar OUs para espelhar nomes de equipes enquanto as necessidades de SCP seguem risco e ambiente.
 - Tratar a inscrição no Control Tower como conformidade automática, sem customizações nem remediação de deriva.
 - Criar contas manualmente com logging e tags diferentes a cada vez.
 - Implantar regras detectivas do Config sem nenhuma barreira preventiva de SCP.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Estruture as contas em OUs por escopo de governança e mantenha a conta de gerenciamento vazia.
 - Delegue a administração por serviço a contas membro, como a conta de segurança.
 - Use as barreiras do Control Tower e a provisão por fábrica de contas para contas que nascem conformes.
 - Combine SCPs preventivas com linhas de base detectivas do Config e do Security Hub.
 - Compartilhe recursos centralmente com o RAM em vez de duplicá-los por conta.
+:::
 
 ## Resumo
 

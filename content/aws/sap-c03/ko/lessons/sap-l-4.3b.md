@@ -1,14 +1,52 @@
 ---
 id: sap-l-4.3b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-4.3
 lang: ko
-title: "복원력 운영: 용량 여유, 동작 백업 및 연속성 절차"
-summary: "여유는 견뎌야 할 장애로 크기 정합니다. 복원 연습은 백업 정책을 복구 증거로 바꿉니다. 사전 준비 액세스가 사고 속도를 결정합니다. 백업 삭제 권한은 보안 경계입니다. 연속성 절차는 문서가 아닌 운영입니다."
+title: '복원력 운영: 용량 여유, 동작 백업 및 연속성 절차'
+summary: 여유는 견뎌야 할 장애로 크기 정합니다. 복원 연습은 백업 정책을 복구 증거로 바꿉니다. 사전 준비 액세스가 사고 속도를 결정합니다. 백업 삭제 권한은 보안 경계입니다. 연속성 절차는 문서가 아닌 운영입니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-backup/latest/devguide/what-is-backup.html
+  title: What is AWS Backup (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws backup
+- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-what-ec2-auto-scaling.html
+  title: Amazon EC2 Auto Scaling (AWS)
+  checked: 2026-12-10
+  expect:
+  - auto scaling
+- url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+  title: AWS Well-Architected Framework (AWS)
+  checked: 2026-12-10
+  expect:
+  - well-architected framework
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+  title: What is Amazon CloudWatch (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudwatch
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-automation.html
+  title: AWS Systems Manager Automation (AWS)
+  checked: 2026-12-10
+  expect:
+  - automation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 서비스가 종이 가용성 검토를 통과합니다. 존 둘, 자동 백업, 런북입니다. 실제 존 대피는 생존 존 용량 95퍼센트, 아무도 리허설하지 않아 백업 복원에 6시간, 온콜 엔지니어 대안 계정 스케일링 권한 없음를 보여 줍니다. 필요해지기 전에 여유, 복원 증명, 액세스를 엔지니어링한 운영 복원력 설계가 필요합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -59,23 +97,71 @@ aws backup describe-backup-vault --backup-vault-name payments-vault --region us-
 | 결정과 소통 템플릿 | 장애 조치와 상태 명명 소유자 | 이해관계자 검토 연습 타임라인 |
 | 할당량 여유 | 피크 전 높인 의존성과 서비스 한도 | 검토 날짜 할당량 인벤토리 |
 
-표는 이 레슨의 결정 지름길입니다. 시나리오를 표와 대조해 읽고, 익숙하게 들리는 행이 아니라 티켓에 명시된 제약에 맞는 행을 명시하십시오.
+:::predict 가용 영역이 손실된 뒤 남은 인프라는 검증된 용량의 92%로 운영되고, 복원 훈련에서는 복구 계정이 백업을 복호화하지 못했습니다. 연속성 책임자는 설계가 준비되었다고 선언하기 전에 무엇을 해야 할까요?
+두 결과 모두 준비 상태의 공백으로 다루세요. 명시된 구성 요소 손실 시나리오에 충분한 여유 용량을 산정하고 검증하세요. 다음 복원 훈련 전에 복구 계정에 필요한 키 접근 권한이 있는지 확인하세요. 대상 계정과 리전에 대표 데이터를 복원해 보고, 달성한 복구 시간과 데이터 시점, 서비스 확인 결과를 기록하세요. 삭제 및 키 변경 권한은 신뢰된 역할에만 부여하세요. 문서에 적힌 백업 일정이나 명목 용량 수치만으로 복구 경로가 작동한다고 입증되지는 않습니다.
+:::
 
-## 흔한 실수
+```oca-lab
+{
+  "id": "sap-c03-continuity-capacity-restore",
+  "type": "branch",
+  "title": "장애 상황에서 용량과 백업 복구를 입증하세요",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "가용 영역이 손실된 뒤 남은 인프라가 검증된 용량의 92%에 도달했습니다. 설계가 준비되었다고 판단하기 전에 연속성 책임자는 무엇을 해야 할까요?",
+      "choices": [
+        {
+          "label": "이번 훈련에서 서비스가 계속 온라인이었으므로 결과를 승인하세요.",
+          "verdict": "avoid",
+          "outcome": "수요가 더 증가하거나 구성 요소가 추가로 고장 날 때를 대비해 입증된 여유 용량이 거의 없습니다.",
+          "explain": "한 번의 훈련에서 살아남았다고 명시된 장애 시나리오에 필요한 용량이 충분하다는 뜻은 아닙니다. 관측된 부하를 필요한 수요와 비교하고 안전한 여유 용량 목표를 검증하세요."
+        },
+        {
+          "label": "남은 용량을 필요한 부하와 비교해 측정하고 여유 용량 목표를 정한 뒤 손실 시험을 다시 수행하세요.",
+          "verdict": "best",
+          "outcome": "팀은 남은 인프라가 시험된 손실 이후 필요한 서비스 수준을 지원하는지 보여줄 수 있습니다.",
+          "explain": "여유 용량은 설계가 견딘다고 주장하는 장애에 맞춰 산정해야 합니다. 시험 부하, 남은 용량, 사용자에게 보인 결과를 기록한 다음 훈련에서 수정된 목표를 확인하세요.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "백업은 있지만 이전 복원 훈련에서 복구 계정이 이를 복호화하지 못했습니다. 다음으로 무엇을 입증해야 할까요?",
+      "choices": [
+        {
+          "label": "백업 작업이 성공적으로 끝난 것을 확인한 뒤 공백을 해소하세요.",
+          "verdict": "avoid",
+          "outcome": "복구 계정이 데이터를 복호화하거나 복원할 수 있다는 근거가 아직 없습니다.",
+          "explain": "백업 작업 성공만으로 복구 권한, 키 접근, 복원 시간 또는 애플리케이션 사용 가능 여부가 검증되지는 않습니다. 실패한 복원 조건을 다시 시험하고 기록해야 합니다."
+        },
+        {
+          "label": "대상 계정과 리전에 대표 사본을 복원하고 키 접근과 서비스 확인을 검증한 다음 복구 시간을 기록하세요.",
+          "verdict": "best",
+          "outcome": "팀은 키 의존성과 사용 가능한 서비스 결과를 포함한 전체 복구 경로를 시험합니다.",
+          "explain": "백업 정책은 복구 입증 자료가 아닙니다. 복구 역할이 필요한 키를 사용할 수 있는지 확인하고 복원한 뒤 달성한 복구 시간과 검증 근거를 기록하세요."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 흔한 실수
 - 평균 부하 최소 용량 크기 정하여 대피 뒤 생존 존 과부하시킵니다.
 - 격리 계정 시간 복원 없이 백업 작업을 복구 증명으로 셉니다.
 - 사고 중 대안 계정 온콜 권한 없음을 발견합니다.
 - 워크로드 관리자가 같은 계정 백업과 볼트 복사본 삭제하게 둡니다.
 - 피크 사고 시작 뒤에만 서드파티와 서비스 할당량 높입니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 평균이 아닌 생존 시나리오에 용량을 크기 조정합니다.
 - 격리 계정 시간 복원으로 복구를 증명합니다.
 - 프로덕션과 대안 계정 전반 사고 액세스를 사전 승인합니다.
 - 침해를 지키는 팀에서 중앙 백업을 보호합니다.
 - 대피, 액세스, 소통 함께 연습합니다.
+:::
 
 ## 요약
 

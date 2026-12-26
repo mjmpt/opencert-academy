@@ -1,13 +1,57 @@
 ---
 id: sap-l-3.4b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-3.4
 lang: ja
-title: "ストレージとデータベースのコストアーキテクチャ：エンドツーエンドのシステム階層化"
-summary: "階層化は保持時間とアクセス頻度を結合します。 すべてのコピー場所が同じマトリクスに属します。 アイドルなウェアハウスと開発容量はスケジューリング無駄です。 バックアップコピーには主コピーと同様にライフサイクルと期限が必要です。 スケジュールどおりの削除はコストとリスクの制御です。"
+title: ストレージとデータベースのコストアーキテクチャ：エンドツーエンドのシステム階層化
+summary: 階層化は保持時間とアクセス頻度を結合します。 すべてのコピー場所が同じマトリクスに属します。 アイドルなウェアハウスと開発容量はスケジューリング無駄です。 バックアップコピーには主コピーと同様にライフサイクルと期限が必要です。 スケジュールどおりの削除はコストとリスクの制御です。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html
+  title: Managing the lifecycle of objects (Amazon S3)
+  checked: 2026-12-10
+  expect:
+  - lifecycle
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+  title: Understanding and managing Amazon S3 storage classes (AWS)
+  checked: 2026-12-10
+  expect:
+  - storage class
+- url: https://docs.aws.amazon.com/aws-backup/latest/devguide/what-is-backup.html
+  title: What is AWS Backup (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws backup
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html
+  title: What is Amazon Relational Database Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - relational database service
+  - amazon rds
+- url: https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html
+  title: What is Amazon Redshift (AWS)
+  checked: 2026-12-10
+  expect:
+  - redshift
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Welcome.html
+  title: Amazon DynamoDB (AWS)
+  checked: 2026-12-10
+  expect:
+  - dynamodb
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## シナリオ
-
+:::brief シナリオ
 あるデータプラットフォームは生ファイルを S3 に着地させ、7 年間ホットに保ち、常時オンクラスターで夜間に Redshift へコピーし、すべてのスナップショットをリージョンをまたいで 2 回バックアップし、トランザクションデータベースからレポート API に対応しています。誰もデータセットごとの保持ニーズを述べられない一方で、総ストレージとデータベース支出が成長しています。各層が、述べた保持とアクセスニーズでそのコストを稼ぐエンドツーエンド階層化設計が必要です。
+:::
 
 ## 押さえておくべきこと
 
@@ -58,23 +102,25 @@ aws backup list-backup-plans --region us-east-1
 | データセットごとのバックアップ | 復旧目標に合わせた保管庫ライフサイクル | リストアテストがよりコールドな経路が機能することを証明する |
 | 期限切れデータ | すべてのコピー場所でのスケジュール削除 | レビュー不要。削除がポリシーである |
 
-この表がこのレッスンの意思決定の近道です。シナリオを表に照らして読み直し、チケットに記載された制約に合う行の名前を挙げてください。最も聞き慣れた行ではありません。
+:::predict バックアップレビューでは、ワークロード所有者との関連付けがない古いスナップショットが複数見つかりました。一方、本番システム1台の復旧計画では、最近の復元ポイントが引き続き必要です。安全なコスト対応は何ですか。
+各スナップショットをワークロードと復旧要件に対応付け、承認済みポリシーで必要な復元ポイントを保持し、未関連のコピーを期限切れにする前に所有者へ確認します。保持する連鎖が復旧目標を満たすことを復元試験で確認してから、ライフサイクル管理策を適用します。
+:::
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - 主バケットだけを階層化し、忘れ去られたリージョン間バックアップコピーが課金し続けること。
 - アイドルな夜を含め、夜間レポートクラスターを 24 時間稼働させること。
 - 慣性により非本番データベースを本番サイズとスケジュールで保持すること。
 - 削除がどこにもスケジュールされなかったため保持を超えてデータを保持すること。
 - リストア経路とその取得時間を証明せずにアーカイブ層を選択すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 主コピー、ウェアハウス、バックアップ、コピーをカバーする 1 つの保持とアクセスのマトリクスを構築します。
 - ライフサイクルルール、バックアップ保管庫ポリシー、容量スケジュールで層を強制します。
 - 実際の使用ウィンドウごとにウェアハウスとデータベース容量を価格付けします。
 - 保持が終わったとき、すべての場所でデータを期限切れにします。
 - アーカイブ節約が現実であるよう、コールドリストアを証明します。
+:::
 
 ## まとめ
 

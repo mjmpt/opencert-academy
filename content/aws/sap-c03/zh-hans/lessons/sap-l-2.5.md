@@ -1,14 +1,54 @@
 ---
 id: sap-l-2.5
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.5
 lang: zh-hans
-title: "安全与负责任 AI 控制：护栏、数据保护与模型访问"
-summary: "护栏在提示词之外强制政策。 敏感数据过滤双向掩码标识符。 租户隔离必须在检索、缓存和日志中成立。 调用日志是敏感存储，需要保留设计。 模型访问需要与任何特权 API 相同的 IAM 纪律。"
+title: 安全与负责任 AI 控制：护栏、数据保护与模型访问
+summary: 护栏在提示词之外强制政策。 敏感数据过滤双向掩码标识符。 租户隔离必须在检索、缓存和日志中成立。 调用日志是敏感存储，需要保留设计。 模型访问需要与任何特权 API 相同的 IAM 纪律。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html
+  title: Amazon Bedrock Guardrails (AWS)
+  checked: 2026-12-10
+  expect:
+  - guardrails
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+  title: Amazon Bedrock overview (AWS)
+  checked: 2026-12-10
+  expect:
+  - bedrock
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/overview.html
+  title: AWS Key Management Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws key management service
+  - aws kms
+- url: https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html
+  title: What is IAM Identity Center (AWS)
+  checked: 2026-12-10
+  expect:
+  - iam identity center
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html
+  title: AWS WAF (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws waf
+  - firewall manager
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家银行试点基于基础模型的客户聊天助手。合规担心模型可能把一位客户数据泄露给另一位，给出不应给的有害或投资建议，或把提示词漏进日志。试点还把用户文本送给第三方模型提供商。您需要模型调用周边的控制，保护数据、约束输出并留下审计轨迹。
+:::
 
 ## 核心知识
 
@@ -59,23 +99,25 @@ aws bedrock-runtime invoke-model --cli-binary-format raw-in-base64-out --model-i
 | 文档内提示词注入 | 指令层级和代码中工具校验 | 对抗评估集结果 |
 | 经端点成本滥用 | 按租户节流和支出告警 | 按租户和模型版本的用量记录 |
 
-该表是本课的决策捷径。请对照场景重读此表，并写出与工单中所述约束匹配的那一行，而不是最熟悉的那一行。
+:::predict 助手的护栏会在模型输出中遮盖客户标识符，但应用程序日志却将原始提示词存入广泛可读的存储桶。应修复哪项控制缺口？
+将提示词日志视为独立的敏感数据存储。尽可能在调用前减少或遮盖标识符，然后将日志访问限制给确有需要的运维角色，对存储加密，并按获批期限设置保留时间。确认此用例是否确实需要记录调用日志；如果元数据或脱敏记录已能满足审计需求，就不要留存完整提示词。输出筛选器能保护客户看到的内容，却无法追溯保护应用程序写入的副本。验证检索和日志记录中的租户隔离，并在审计记录中保留模型与护栏版本，同时避免暴露不必要的客户文本。
+:::
 
-## 常见误区
-
+:::warning 常见误区
 - 把系统提示词作为防有害或受监管输出的唯一控制。
 - 把完整提示词和响应记入读访问宽泛的通用存储桶。
 - 共享检索上下文或缓存跨租户而不过滤。
 - 生产中给开发角色宽泛授予模型调用权。
 - 无熔断开关、回滚版本或对抗测试集即上线。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 用 Bedrock Guardrails 强制内容、主题、敏感数据和根据政策。
 - 按 IAM 把模型访问作用域到具体模型、护栏和服务角色。
 - 最小化和掩码发给模型的数据，有意治理日志保留。
 - 按租户节流，对支出和护栏干预告警。
 - 测试对抗和跨租户情形，保留回滚熔断开关。
+:::
 
 ## 总结
 

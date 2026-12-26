@@ -1,14 +1,65 @@
 ---
 id: sap-l-4.1b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-4.1
 lang: pt-br
-title: "Execução de migração: ferramentas de replicação, migração de dados e planejamento de virada"
-summary: "Viradas de teste são a migração, a virada de produção é a repetição do desempenho. O DMS mantém os destinos atuais por replicação de mudanças após a carga completa. O agendamento do DataSync protege links restritos. A fonte da verdade se move exatamente uma vez, na virada. A reversão permanece disponível até a aceitação ser registrada."
+title: 'Execução de migração: ferramentas de replicação, migração de dados e planejamento de virada'
+summary: Viradas de teste são a migração, a virada de produção é a repetição do desempenho. O DMS mantém os destinos atuais por replicação de
+  mudanças após a carga completa. O agendamento do DataSync protege links restritos. A fonte da verdade se move exatamente uma vez, na virada.
+  A reversão permanece disponível até a aceitação ser registrada.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/mgn/latest/ug/getting-started.html
+  title: AWS Transform MGN getting started (AWS)
+  checked: 2026-12-10
+  expect:
+  - migration
+- url: https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html
+  title: What is AWS Database Migration Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - database migration service
+- url: https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html
+  title: What is AWS DataSync (AWS)
+  checked: 2026-12-10
+  expect:
+  - datasync
+- url: https://docs.aws.amazon.com/snowball/latest/developer-guide/what-is-AWS-Snowball.html
+  title: What is Snowball Edge (AWS Snowball Edge Developer Guide)
+  checked: 2026-12-10
+  expect:
+  - snowball edge
+- url: https://docs.aws.amazon.com/snowball/latest/developer-guide/snowball-edge-availability-change.html
+  title: AWS Snowball Edge availability change
+  checked: 2026-12-23
+  expect:
+  - no longer available to new customers
+  - Data Transfer Terminal
+- url: https://aws.amazon.com/data-transfer-terminal/
+  title: AWS Data Transfer Terminal (AWS)
+  checked: 2026-12-10
+  expect:
+  - data transfer terminal
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+  title: Understanding and managing Amazon S3 storage classes (AWS)
+  checked: 2026-12-10
+  expect:
+  - storage class
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um fabricante migra 40 servidores e um banco de dados de 6 TB para a AWS em três ondas. O link de rede satura durante o primeiro teste de replicação, o plano de virada do banco de dados presume um fim de semana sem ensaios, e compartilhamentos de arquivos chegam sem verificações de integridade. Você precisa de projeto de execução para replicação de servidores, migração de banco de dados e movimentação de dados de arquivos, com virada e reversão ensaiadas por onda.
+:::
 
 ## O que você precisa saber
 
@@ -59,23 +110,25 @@ Passo 4: mantenha a reversão até que a aceitação de negócio passe e a janel
 | Transferência offline muito grande | Opção de transferência física confirmada como atual | Disponibilidade do dispositivo verificada no momento do projeto |
 | Reversão de onda | Origem retida até a aceitação passar | Reversão ensaiada, com etapas cronometradas |
 
-A tabela é o atalho de decisão desta lição. Releia o cenário confrontando-o com ela e nomeie a linha que corresponde à restrição declarada no chamado, e não a linha que parece mais familiar.
+:::predict Um ensaio do banco de dados registra atraso de replicação diferente de zero, a pessoa responsável pela aplicação não concluiu os testes smoke no destino e a origem continua disponível. A equipe deve transferir o tráfego de produção?
+Não. Mantenha a origem como referência, resolva ou considere o atraso de replicação e conclua os testes smoke da pessoa responsável em um ensaio. Faça o cutover somente quando os gates acordados de atraso, validação e rollback forem aprovados, mantendo a origem até a aprovação.
+:::
 
-## Armadilhas comuns
-
+:::warning Armadilhas comuns
 - Virar a produção em um plano de fim de semana que nunca foi ensaiado com os donos presentes.
 - Saturar o link de produção com replicação inicial sem throttling durante o horário comercial.
 - Mudar o esquema do banco de dados de origem no meio da migração e quebrar tarefas de replicação.
 - Declarar sucesso de transferência pelo status do trabalho, sem validação por contagens ou checksums.
 - Partir da disponibilidade de dispositivos de transferência física, com base em material antigo, para um projeto novo.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Replique continuamente e ensaie viradas de teste por onda.
 - Use carga completa do DMS mais captura de mudanças, com validação, para bancos de dados.
 - Orçe a largura de banda para cargas iniciais separadamente dos deltas contínuos.
 - Verifique a integridade por contagens, checksums e testes de fumaça do dono.
 - Condicione a virada à evidência de atraso, ensaio e reversão.
+:::
 
 ## Resumo
 

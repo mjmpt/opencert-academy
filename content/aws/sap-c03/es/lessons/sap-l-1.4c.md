@@ -1,14 +1,56 @@
 ---
 id: sap-l-1.4c
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-1.4
 lang: es
-title: "Conectividad a escala: Transit Gateway, PrivateLink y diseño hub and spoke"
-summary: "Transit Gateway es un router central con tablas de rutas segmentadas. El peering conecta solo pares y nunca enruta de forma transitiva. PrivateLink ofrece acceso privado proveedor consumidor mediante endpoints. Los gateway endpoints sirven S3 y DynamoDB mediante tablas de rutas. El diseño de tablas de rutas decide quién puede llegar a quién en una red central."
+title: 'Conectividad a escala: Transit Gateway, PrivateLink y diseño hub and spoke'
+summary: Transit Gateway es un router central con tablas de rutas segmentadas. El peering conecta solo pares y nunca enruta de forma transitiva.
+  PrivateLink ofrece acceso privado proveedor consumidor mediante endpoints. Los gateway endpoints sirven S3 y DynamoDB mediante tablas de rutas.
+  El diseño de tablas de rutas decide quién puede llegar a quién en una red central.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/vpc/latest/tgw/how-transit-gateways-work.html
+  title: How AWS Transit Gateway works (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - transit gateway
+- url: https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html
+  title: AWS PrivateLink concepts (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - privatelink
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-endpoints.html
+  title: VPC endpoints and PrivateLink concepts (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - vpc endpoints
+  - privatelink
+- url: https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html
+  title: What is Direct Connect (AWS)
+  checked: 2026-12-10
+  expect:
+  - direct connect
+- url: https://docs.aws.amazon.com/ram/latest/userguide/what-is.html
+  title: AWS Resource Access Manager (AWS)
+  checked: 2026-12-10
+  expect:
+  - resource access manager
+  - ram
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un grupo crece a 40 VPC en tres cuentas. La ingeniería añade conexiones de peering entre VPC a mano hasta que nadie puede dibujar la red, algunos pares de VPC no pueden comunicarse porque el peering no es transitivo, y una base de datos compartida de informes debe ser alcanzable desde cada VPC sin exponerla en público. Usted necesita un diseño central que escale, segmente cuentas y ofrezca acceso privado a servicios desde muchas redes.
+:::
 
 ## Lo que necesita saber
 
@@ -60,23 +102,75 @@ Paso 4: publique el servicio compartido de base de datos como servicio de endpoi
 | Gateway endpoint para S3 y DynamoDB | Entrada de tabla de rutas a dos servicios de AWS | El tráfico a S3 o DynamoDB debe permanecer fuera de rutas de internet |
 | Adjunto Direct Connect o VPN | Redes locales se unen al centro | Sitios híbridos necesitan enrutamiento central como las VPC |
 
-La tabla es el atajo de decisión de esta lección. Vuelva a leer el escenario contra ella y nombre la fila que coincide con la restricción indicada en el ticket, no la fila que suena más familiar.
+### Revisión guiada: decide deliberadamente el enrutamiento del núcleo y la exposición de servicios
 
-## Errores comunes
+Con 40 VPC, una malla completa construida a mano genera una carga operativa que aumenta con cada nuevo par, y el emparejamiento de VPC no reenvía tráfico de forma transitiva. Transit Gateway puede centralizar las conexiones y la segmentación mediante tablas de rutas, pero el núcleo solo resulta útil si sus tablas expresan los límites previstos. Separa los dominios de enrutamiento de producción, no producción y servicios compartidos; luego documenta qué conexiones se asocian a cada tabla y qué rutas se propagan o se añaden explícitamente. Elimina las rutas de emparejamientos obsoletos solo después de probar la ruta de reemplazo, ya que la limpieza podría causar una interrupción. La base de datos de informes tiene otra necesidad: los consumidores requieren una conexión privada a un único servicio del proveedor, no acceso IP amplio a la VPC del proveedor. Publica un servicio de punto de conexión y aprueba puntos de conexión de interfaz para las cuentas consumidoras previstas, con políticas de punto de conexión limitadas a esas cuentas. Prueba desde VPC consumidoras representativas y confirma que una cuenta no aprobada no pueda conectarse. Revisa los registros de flujo y las tablas de rutas de las conexiones para detectar rutas no previstas. Así se distinguen el tránsito del núcleo y el acceso específico al servicio de PrivateLink, y el equipo de redes obtiene una lista de incorporación repetible en vez de otro emparejamiento manual.
 
+:::predict Se necesitan conexiones segmentadas para cuarenta VPC, y cada cuenta requiere acceso privado a una base de datos de informes sin llegar en general a la VPC del proveedor. ¿Qué diseño se debe revisar?
+Usa las tablas de rutas de Transit Gateway para segmentar la conectividad transitiva entre VPC y expón el servicio de informes mediante un servicio de punto de conexión, con puntos de conexión de interfaz aprobados y políticas de punto de conexión limitadas. Verifica rutas representativas y el acceso de los consumidores, y elimina las rutas de emparejamiento antiguas solo después de que la ruta de reemplazo supere las comprobaciones de conectividad.
+:::
+
+```oca-lab
+{
+  "id": "sap-c03-transit-private-service-review",
+  "type": "branch",
+  "title": "Amplía la red de VPC y mantén privado el acceso a los informes",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Cuarenta VPC tienen una malla de emparejamientos sin documentar y las cuentas nuevas necesitan conectividad segmentada. ¿Qué paso de diseño debe realizarse primero?",
+      "choices": [
+        {
+          "label": "Añade todos los pares de emparejamiento de VPC que falten y confía en que la malla reenvíe tráfico para las demás VPC.",
+          "verdict": "avoid",
+          "outcome": "La malla se vuelve más difícil de operar y sigue sin poder proporcionar enrutamiento transitivo a través de un par.",
+          "explain": "El emparejamiento de VPC es una conexión directa entre dos redes, sin tránsito. Añadir más pares no crea un núcleo enrutado escalable ni dominios de seguridad claros."
+        },
+        {
+          "label": "Define dominios de tablas de rutas de Transit Gateway para producción, no producción y servicios compartidos antes de conectar las redes satélite.",
+          "verdict": "best",
+          "outcome": "El núcleo empieza con límites de enrutamiento explícitos que se pueden revisar a medida que se incorpora cada cuenta.",
+          "explain": "Transit Gateway admite el enrutamiento de núcleo y redes satélite, pero las asociaciones y la propagación de las tablas de rutas determinan la segmentación. Establece esas reglas antes de migrar las rutas existentes.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Una base de datos compartida de informes debe atender a VPC consumidoras aprobadas sin exponer ampliamente la red del proveedor. ¿Cómo se debe ofrecer el servicio?",
+      "choices": [
+        {
+          "label": "Propaga una ruta desde cada consumidor a la VPC del proveedor y permite todos los destinos de las subredes del proveedor.",
+          "verdict": "avoid",
+          "outcome": "La ruta concede un acceso a la red más amplio del que necesita el único servicio de informes.",
+          "explain": "El requisito es acceder al servicio, no a la red en general. Usa un servicio de punto de conexión y verifica que solo puedan acceder los puntos de conexión de consumidores aprobados."
+        },
+        {
+          "label": "Publica un servicio de punto de conexión y aprueba puntos de conexión de interfaz para las cuentas previstas, con políticas de punto de conexión limitadas.",
+          "verdict": "best",
+          "outcome": "Los consumidores obtienen acceso privado y específico al servicio, mientras la VPC del proveedor permanece sin exposición como red enrutada general.",
+          "explain": "PrivateLink ofrece a los consumidores acceso privado a un servicio sin requerir enrutamiento amplio hacia la VPC del proveedor. La aprobación y el alcance de las políticas limitan quién puede usarlo."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - Suponer que el peering es transitivo y enrutar tráfico spoke a spoke mediante una VPC central con peering.
 - Colocar cada adjunto en una sola tabla de rutas por defecto del transit gateway, lo que conecta todo con todo.
 - Construir endpoints de interfaz donde un gateway endpoint para S3 satisfaría el requisito con una entrada de ruta.
 - Compartir un transit gateway sin segmentación de rutas entre cuentas de producción y no producción.
 - Olvidar una subred por zona en un adjunto de transit gateway, lo que rompe la alcanzabilidad local por zona.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Use Transit Gateway donde muchas VPC necesitan enrutamiento transitivo con segmentación central.
 - Reserve el peering para un número pequeño de pares directos e indique su límite no transitivo.
 - Use PrivateLink para ofrecer un servicio en privado a muchas VPC consumidoras sin enrutamiento central.
 - Use gateway endpoints para el tráfico de servicios de S3 y DynamoDB dentro de tablas de rutas de VPC.
 - Diseñe las tablas de rutas del transit gateway como la política de red, no como un añadido posterior.
+:::
 
 ## Resumen
 

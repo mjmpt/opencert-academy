@@ -1,14 +1,55 @@
 ---
 id: sap-l-2.3
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.3
 lang: ko
-title: "AWS Organizations와 Control Tower 랜딩존을 이용한 다중 계정 거버넌스"
-summary: "AWS Organizations는 SCP 거버넌스 OU 아래 계정을 그룹화합니다. Control Tower는 랜딩존 가드레일과 기준선을 자동화합니다. 예방 제어는 거부하고 탐지 제어는 드리프트를 보고합니다. 계정 벤딩은 로깅, 아이덴티티 및 태그를 자동으로 적용해야 합니다. 관리 계정은 조직에서 가장 민감한 계정입니다."
+title: AWS Organizations와 Control Tower 랜딩존을 이용한 다중 계정 거버넌스
+summary: AWS Organizations는 SCP 거버넌스 OU 아래 계정을 그룹화합니다. Control Tower는 랜딩존 가드레일과 기준선을 자동화합니다. 예방 제어는 거부하고 탐지 제어는 드리프트를 보고합니다. 계정 벤딩은 로깅, 아이덴티티
+  및 태그를 자동으로 적용해야 합니다. 관리 계정은 조직에서 가장 민감한 계정입니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/what-is-aws-organizations.html
+  title: AWS Organizations (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws organizations
+- url: https://docs.aws.amazon.com/controltower/latest/userguide/welcome.html
+  title: AWS Control Tower (AWS)
+  checked: 2026-12-10
+  expect:
+  - control tower
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+  title: Service control policies (AWS Organizations)
+  checked: 2026-12-10
+  expect:
+  - service control polic
+- url: https://docs.aws.amazon.com/ram/latest/userguide/what-is.html
+  title: AWS Resource Access Manager (AWS)
+  checked: 2026-12-10
+  expect:
+  - resource access manager
+  - ram
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html
+  title: Policy evaluation logic (AWS IAM)
+  checked: 2026-12-10
+  expect:
+  - policy evaluation logic
+  - explicit deny
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 그룹이 2년간 다른 팀이 만든 계정 40개로 계정 하나에서 확장합니다. 어느 계정이 프로덕션 데이터를 보유하는지 말할 수 없고, 로깅은 계정마다 다르며, 세 팀이 각자 태깅 및 명명 규칙을 발명했습니다. 리더십은 중앙 가드레일, 위임 관리, 준수 상태로 도착하는 계정 생성의 반복 방식을 갖춘 랜딩존을 원합니다. 조직 단위와 예방 제어를 중심으로 구축한 조직 설계가 필요합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -59,23 +100,25 @@ aws organizations list-organizational-units --parent-id r-ab12
 | Control Tower 가드레일 | 기준선 예방 및 탐지 제어 | 등록 계정마다 필수 제어 |
 | 계정 팩터리 | 반복 가능한 준수 계정 생성 | 벤딩 시 적용 권한 집합, 로깅 및 태그 |
 
-표는 이 레슨의 결정 지름길입니다. 시나리오를 표와 대조해 읽고, 익숙하게 들리는 행이 아니라 티켓에 명시된 제약에 맞는 행을 명시하십시오.
+:::predict 출시 후 애플리케이션 팀에서 간헐적인 시간 초과를 보고합니다. CloudWatch에서 대상 응답 시간이 급격히 늘었지만 CPU는 안정적이고 대상 상태 검사도 통과합니다. 사고 책임자는 다음으로 무엇을 살펴봐야 합니까?
+문제가 발생한 시간대의 요청 추적과 종속 서비스 지표를 살펴본 다음, 로드 밸런서의 대상 응답 시간을 애플리케이션 및 하위 서비스 지연과 비교하십시오. 상태 검사 통과와 안정된 CPU만으로 느린 데이터베이스 호출, 연결 풀 고갈, 종속 서비스 대기열 문제를 배제할 수 없습니다. 상관관계가 있는 로그와 추적으로 대기 지점을 찾고, 용량을 바꾸기 전에 출시 변경 기록을 검토하십시오. 증거가 하위 서비스 병목을 가리키면 해당 종속 서비스를 확장하거나 복구하고 처음부터 끝까지 지연을 검증하십시오. 경보, 추적 표본, 복구 시간을 사고 기록에 남겨 다음 용량 결정이 CPU만 보는 추정이 아니라 관측 결과를 따르게 하십시오.
+:::
 
-## 흔한 실수
-
+:::warning 흔한 실수
 - 루트가 대부분 가드레일을 우회한다고 관리 계정에 프로덕션 워크로드를 실행합니다.
 - SCP 요구가 위험과 환경을 따르는데 팀 이름을 미러링하도록 OU를 설계합니다.
 - 사용자 지정이나 드리프트 교정 없이 Control Tower 등록을 자동 준수 취급합니다.
 - 매번 다른 로깅과 태깅으로 계정을 수동 생성합니다.
 - 예방 SCP 가드레일 없이 탐지 Config 규칙만 배포합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 거버넌스 범위별 OU로 계정을 구조화하고 관리 계정을 비워 둡니다.
 - 보안 계정 같은 회원 계정에 서비스별 관리를 위임합니다.
 - 준수 상태로 태어나는 계정을 위해 Control Tower 가드레일과 계정 팩터리 벤딩을 사용합니다.
 - 탐지 Config 및 Security Hub 기준선과 예방 SCP를 계층화합니다.
 - 계정마다 복제 대신 RAM으로 리소스를 중앙 공유합니다.
+:::
 
 ## 요약
 

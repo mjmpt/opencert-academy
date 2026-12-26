@@ -1,14 +1,55 @@
 ---
 id: sap-l-4.1
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-4.1
 lang: pt-br
-title: "Projetar estratégias de migração usando frameworks da AWS: MAP, os 7 Rs e avaliação de prontidão"
-summary: "O MAP faseia avaliação, mobilização e migração, com portões financiados. Os padrões vão de aposentar e re-hospedar a refatorar, por aplicativo. O mapeamento de dependências decide a ordem das ondas. Uma onda piloto prova o maquinário antes da escala. Aposentar aplicativos é a migração mais barata."
+title: 'Projetar estratégias de migração usando frameworks da AWS: MAP, os 7 Rs e avaliação de prontidão'
+summary: O MAP faseia avaliação, mobilização e migração, com portões financiados. Os padrões vão de aposentar e re-hospedar a refatorar, por aplicativo.
+  O mapeamento de dependências decide a ordem das ondas. Uma onda piloto prova o maquinário antes da escala. Aposentar aplicativos é a migração
+  mais barata.
+origin: ai-draft
+sources:
+- url: https://aws.amazon.com/migration-acceleration-program/
+  title: AWS Migration Acceleration Program (AWS)
+  checked: 2026-12-10
+  expect:
+  - migration acceleration program
+- url: https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html
+  title: AWS Certified Solutions Architect Professional (SAP-C03) exam guide (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws certified solutions architect
+  - sap-c03
+- url: https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html
+  title: What is AWS Database Migration Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - database migration service
+- url: https://docs.aws.amazon.com/mgn/latest/ug/getting-started.html
+  title: AWS Transform MGN getting started (AWS)
+  checked: 2026-12-10
+  expect:
+  - migration
+- url: https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html
+  title: What is AWS DataSync (AWS)
+  checked: 2026-12-10
+  expect:
+  - datasync
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um varejista com 80 aplicativos planeja sair do seu data center em dezoito meses. A equipe do programa tem uma planilha de servidores, nenhum padrão de migração acordado, e entusiasmo por reescrever tudo de uma vez. O financeiro quer um plano faseado, com financiamento atrelado a marcos. Você precisa de uma estratégia de migração construída sobre avaliação, seleção de padrão por aplicativo e uma mobilização financiada que prove as ondas antes de comprometer o ambiente.
+:::
 
 ## O que você precisa saber
 
@@ -59,23 +100,72 @@ Passo 4: execute as ondas de produção pela fábrica, condicione cada onda aos 
 | Refactor | O produto diferenciador falha nos padrões | Maior investimento, faseado por fatias de valor |
 | Retire ou retain | Redundante ou restringido por regulamentação | O retain carrega uma data de revisão, o retire é redução imediata de escopo |
 
-A tabela é o atalho de decisão desta lição. Releia o cenário confrontando-o com ela e nomeie a linha que corresponde à restrição declarada no chamado, e não a linha que parece mais familiar.
+:::predict A descoberta do portfólio encontra uma aplicação com prazo para sair do data center, dependências upstream não resolvidas e um piloto da landing zone que ainda não testou o rollback. Ela deve entrar na próxima onda de produção?
+Ainda não a coloque em uma onda de produção. Atualize as evidências das dependências, conclua a validação da landing zone e do rollback em um piloto representativo, selecione e justifique o padrão de migração da aplicação e condicione a onda à aprovação do responsável.
+:::
 
-## Armadilhas comuns
+```oca-lab
+{
+  "id": "sap-l-4.1-branch",
+  "type": "branch",
+  "title": "Estabeleça o gate da onda de migração",
+  "prompt": "Leia as evidências em cada ponto de decisão e escolha a ação correspondente.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A descoberta lista uma aplicação com dependências não resolvidas. O piloto da landing zone não testou o rollback. Ela deve avançar para a migração de produção?",
+      "choices": [
+        {
+          "label": "Inicie a replicação agora porque o prazo de saída do data center é mais importante que as evidências de prontidão da onda.",
+          "verdict": "avoid",
+          "outcome": "A replicação começaria enquanto as dependências e a prontidão para rollback ainda não foram resolvidas.",
+          "explain": "Um prazo não substitui a descoberta de dependências nem um teste representativo de rollback; mantenha a carga de trabalho fora da onda até cumprir o gate."
+        },
+        {
+          "label": "Mantenha-a fora da onda de produção, atualize as dependências e primeiro conclua as evidências do piloto representativo e do rollback.",
+          "verdict": "best",
+          "outcome": "A aplicação fica fora da migração de produção até que suas dependências e seu caminho de rollback sejam compreendidos.",
+          "explain": "Atualize o mapa de dependências e colete os resultados do piloto e do rollback antes de aprovar uma onda de produção.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Depois que o piloto comprova a landing zone, a pessoa responsável confirma que a aplicação está estável e não há justificativa de diferenciação para redesenhá-la, mas o prazo de saída está próximo. Qual proposta de migração se encaixa?",
+      "choices": [
+        {
+          "label": "Faça rehost, com um backlog de otimização pós-migração documentado e um gate de aceitação pela pessoa responsável.",
+          "verdict": "best",
+          "outcome": "O rehost se encaixa em uma aplicação estável, sem justificativa atual para redesenho e com prazo de saída próximo, mantendo a otimização como trabalho de acompanhamento rastreado.",
+          "explain": "Registre o backlog de otimização e o gate da pessoa responsável para que a rapidez da migração não apague o trabalho de melhoria posterior."
+        },
+        {
+          "label": "Refatore a aplicação antes da migração, apesar de não haver necessidade de diferenciação e de o prazo estar próximo.",
+          "verdict": "avoid",
+          "outcome": "Um redesenho desnecessário amplia o escopo e o prazo sem evidências de que ajude a cumprir a data próxima de saída.",
+          "explain": "Escolha refatorar quando houver justificativa de diferenciação de negócio ou técnica; as evidências apresentadas favorecem uma proposta de rehost delimitada."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Armadilhas comuns
 - Começar a replicação de servidores antes que descoberta, landing zone e planejamento de dependências das ondas existam.
 - Atribuir refactor a todo aplicativo porque nativo em nuvem parece moderno.
 - Ignorar candidatos a retire, que encolhem ondas e necessidades de financiamento de graça.
 - Pular uma onda piloto e escalar uma fábrica não comprovada para aplicativos de produção.
 - Agendar ondas pela ordem de uma lista de servidores, sem mapeamento de dependências.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Avalie o ambiente e monte o caso de negócio antes que a movimentação comece.
 - Selecione um padrão de migração por aplicativo a partir dos 7 Rs, com evidência.
 - Mobilize landing zone, habilidades e ferramentas, e depois prove-as com uma onda piloto.
 - Execute ondas repetíveis por uma fábrica de migração, com portões de prontidão.
 - Adie a otimização explicitamente para cargas re-hospedadas, em vez de perdê-la.
+:::
 
 ## Resumo
 

@@ -1,14 +1,56 @@
 ---
 id: sap-l-3.3
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-3.3
 lang: pt-br
-title: "Alocação de custos e visibilidade: tags, relatórios, orçamentos e projeto de rateio"
-summary: "A alocação começa com tags impostas, e não com estimativas de planilha. O CUR mostra preços efetivos por linha após os descontos. Orçamentos e detecção de anomalias tornam o mês corrigível. Serviços compartilhados precisam de regras explícitas de alocação. Visibilidade sem dono da remediação não muda nada."
+title: 'Alocação de custos e visibilidade: tags, relatórios, orçamentos e projeto de rateio'
+summary: A alocação começa com tags impostas, e não com estimativas de planilha. O CUR mostra preços efetivos por linha após os descontos. Orçamentos
+  e detecção de anomalias tornam o mês corrigível. Serviços compartilhados precisam de regras explícitas de alocação. Visibilidade sem dono da
+  remediação não muda nada.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html
+  title: Cost and usage reports (AWS Data Exports)
+  checked: 2026-12-10
+  expect:
+  - cost and usage reports
+- url: https://docs.aws.amazon.com/cost-management/latest/userguide/what-is-ce.html
+  title: AWS Cost Management and Cost Explorer (AWS)
+  checked: 2026-12-10
+  expect:
+  - cost management
+  - aws cost
+- url: https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html
+  title: Managing costs with AWS Budgets (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws budgets
+- url: https://aws.amazon.com/pricing/
+  title: AWS pricing (AWS)
+  checked: 2026-12-10
+  expect:
+  - pricing
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+  title: Security best practices in IAM (AWS)
+  checked: 2026-12-10
+  expect:
+  - security best practices in iam
+  - least privilege
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 O financeiro recebe uma única fatura combinada de 40 contas e pergunta a cada equipe quanto ela gastou. Engenheiros respondem com palpites, três contas compartilham um conjunto de tags, e um balanceador de carga descontrolado em uma conta sandbox chega à revisão mensal depois que o dinheiro acabou. Você precisa de um projeto de alocação de custos construído sobre tags, relatórios detalhados e orçamentos, que atribua cada dólar a um dono enquanto o mês ainda é corrigível.
+:::
 
 ## O que você precisa saber
 
@@ -58,23 +100,25 @@ Passo 4: documente regras de alocação para NAT gateways, balanceadores de carg
 | Detecção de anomalias | O que disparou inesperadamente esta semana | Investigar a dimensão amanhã |
 | Relatório de gasto sem tag | Cujo custo não pode ser atribuído | Marcar com tag ou atribuir propriedade em dias |
 
-A tabela é o atalho de decisão desta lição. Releia o cenário confrontando-o com ela e nomeie a linha que corresponde à restrição declarada no chamado, e não a linha que parece mais familiar.
+:::predict Um relatório mensal de custos mostra que os gastos de um projeto dobraram, mas muitos recursos não têm tag de responsável e a fatura os agrupa como não alocados. Qual é a primeira ação corretiva?
+Use os dados de custo e uso para identificar os recursos e as contas por trás do aumento; depois atribua responsáveis e corrija as tags de alocação pelo processo de provisionamento. Defina um orçamento ou alerta de anomalia e verifique se o próximo relatório reflete a atribuição corrigida.
+:::
 
-## Armadilhas comuns
-
+:::warning Armadilhas comuns
 - Permitir que as equipes inventem chaves de tag por conta, de modo que os dados de alocação não possam ser unidos.
 - Revisar uma única fatura organizacional combinada mensalmente e descobrir fugas de sandbox após o pagamento.
 - Alocar custos compartilhados de NAT e de balanceador de carga sem um fator documentado, causando disputas de rateio.
 - Comprar painéis dos quais ninguém é dono, com achados de recursos ociosos envelhecendo sem revisão.
 - Relatar preços sem desconto às equipes enquanto o financeiro paga preços efetivos combinados, corroendo a confiança.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Imponha uma taxonomia de tags, com políticas de tags e linhas de base de provisão de contas.
 - Entregue os dados do CUR centralmente e consulte-os por recurso e tag.
 - Dê ao financeiro, à plataforma e às equipes de produto visões separadas.
 - Faça orçamentos por conta e tag, com alertas de anomalia dentro do mês.
 - Documente fatores de alocação de custos compartilhados e feche o ciclo semanal de remediação.
+:::
 
 ## Resumo
 

@@ -37,9 +37,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A logistics company receives customer emails, customs documents as images, and call recordings. Analysts open each item by hand, copy fields into a spreadsheet, and tag sentiment for a monthly report. The company wants automation for document field extraction, sentiment and entity tagging, image label detection for damaged parcels, and speech to text for calls, without building models itself. You need an architecture that calls managed AI services inside the existing application flow and handles failures, cost and privacy sensibly.
+:::
 
 ## What you need to know
 
@@ -88,23 +88,29 @@ Step 4: report generation reads the validated, stored outputs rather than callin
 | Speech to text for recordings | Amazon Transcribe managed API | Vocabulary or speaker rules need customisation |
 | A proprietary prediction from your data | Managed service will not fit | SageMaker training and endpoint hosting |
 
-The table is the decision shortcut for this lesson. Read the scenario back against it and name the row that matches the constraint stated in the ticket, not the row that sounds most familiar.
+### Worked review: keep service output separate from approved business data
 
-## Common pitfalls
+For the logistics workflow, each input type has a different managed service fit: scanned customs forms need field extraction, recordings need transcription, parcel images need labels, and email text can be classified for sentiment or entities. The operational decision is not merely which API to call. Preserve the source object and its identity, store the service response as a derived result, and validate required fields before the spreadsheet or report consumes it. A timeout should retry the same item through a bounded workflow step rather than cause the entire daily batch to restart. A low-confidence or malformed result should go to a human review queue with the source reference and reason, not silently become a trusted field. Track request volume, cost by document type, retry rate, and the percentage escalated for review. For privacy, restrict raw inputs and raw outputs to the operational group; create a separately controlled analytics copy with personal data masked where required. This provides traceability when an analyst disputes a field and keeps a service response from becoming authoritative without validation.
 
+:::predict A customs scan is processed twice after a transient timeout, and the generated report now shows two shipment entries; how should the workflow prevent bad data from reaching the report?
+Use the source object and manifest ID as a stable processing key, make retries idempotent, and store raw service output separately from validated fields. Require schema and confidence checks before publishing a result; route ambiguous or malformed extraction to human review, and have reports read only the validated output.
+:::
+
+:::warning Common pitfalls
 - Calling a managed AI service and writing its raw output straight into the system of record, with no confidence check or human review path.
 - Sending unclassified personal data to an analytics store because the extraction service returned it, instead of masking and separating copies.
 - Re-running AI calls on every report generation instead of storing outputs once.
 - Deploying a custom SageMaker endpoint with no drift monitoring, so quality decays unnoticed.
 - Ignoring batch versus synchronous cost differences for large backlogs.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match standard tasks to managed AI services and reserve SageMaker for custom models.
 - Design input preparation, validation, confidence thresholds and human review around every AI call.
 - Store inputs, outputs and service version together so any result can be reproduced and audited.
 - Control cost with batch modes, deduplication, caching and stored results.
 - Use IAM roles, encryption and data minimisation for workloads that process business data through AI services.
+:::
 
 ## Summary
 

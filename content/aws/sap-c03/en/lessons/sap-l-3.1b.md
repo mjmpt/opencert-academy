@@ -33,9 +33,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Finance reviews a cloud bill that grew faster than revenue. Compute discounts cover only part of the estate, premium database licences dominate one workload, data transfer charges surprise two teams, and nobody can explain which commitments apply to which accounts. You need a pricing architecture review that extends beyond EC2 instances to licences, managed services and transfer line items, with a strategy for what to commit and what to keep flexible.
+:::
 
 ## What you need to know
 
@@ -85,23 +85,25 @@ Step 4: set Budgets and anomaly alerts per account and tag, publish showback wit
 | Data transfer and NAT processing | Path design with endpoints and caching | Fix paths before committing anything else |
 | Requests and GB seconds in serverless | Request volume and memory sizing | Compute crossover analysis, not blind migration |
 
-The table is the decision shortcut for this lesson. Read the scenario back against it and name the row that matches the constraint stated in the ticket, not the row that sounds most familiar.
+:::predict A database runs continuously with predictable demand, while a development fleet is used only during business hours and can be stopped. Which purchasing plan best fits this evidence?
+Evaluate a commitment for the steady database baseline after confirming engine, region, and sizing assumptions. Schedule the development fleet to stop outside working hours and measure the reduced usage before buying any additional commitment.
+:::
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Discounting EC2 hours while licence heavy database pricing dominates the bill untouched.
 - Committing to a service the product roadmap exits next year.
 - Optimising instance price while ignoring data transfer and NAT processing meters.
 - Stranding discounts in accounts whose usage moved, with no coverage review.
 - Migrating to serverless by slogan without computing the request volume crossover.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Read the pricing meter of each service before choosing a lever.
 - Include licence aware engine choices in cost architecture.
 - Commit centrally against proven steady usage per service.
 - Shape consumption by lifecycle, scale to zero and batch patterns.
 - Review coverage, waste and top meters on a quarterly cadence.
+:::
 
 ## Summary
 

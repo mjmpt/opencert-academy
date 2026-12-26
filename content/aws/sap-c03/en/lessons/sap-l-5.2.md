@@ -33,9 +33,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Releases are manual uploads to servers on Friday afternoons. Builds happen on one developer laptop, rollback means restoring last week backup of the server filesystem, and a bad release reached every customer at once. You need a pipeline design with automated build and test, staged deployment strategies and measured rollback that makes releasing routine and reversible.
+:::
 
 ## What you need to know
 
@@ -85,23 +85,71 @@ Step 4: scope pipeline and deployment roles per stage, sign or hash verify artef
 | Lambda alias weighted | Percentage routing between versions | Shift weights back instantly |
 | Big bang manual upload | Everything changes for everyone at once | Filesystem backup restoration under pressure |
 
-The table is the decision shortcut for this lesson. Read the scenario back against it and name the row that matches the constraint stated in the ticket, not the row that sounds most familiar.
+:::predict A canary build passes tests, but its production error alarm breaches the agreed threshold during the first traffic slice. Should the pipeline advance to the next percentage on a timer?
+No. Stop promotion and invoke the designed rollback or traffic return based on the alarm. Preserve the build provenance, deployment marker, and alarm window so the team can compare the candidate with the prior artefact. Advance only after the candidate passes the defined health gates on representative traffic. Confirm that database and message schema changes remain compatible with the rollback path, since application rollback cannot reverse an incompatible data change. A timer measures elapsed time, not service health.
+:::
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "sap-c03-canary-rollback-gates",
+  "type": "branch",
+  "title": "Stop canary promotion when health evidence fails",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The first production canary slice breaches the agreed error alarm, although its build and tests passed. Should the pipeline advance when the timer expires?",
+      "choices": [
+        {
+          "label": "Advance on schedule because the candidate passed CI and the canary has run for the planned time.",
+          "verdict": "avoid",
+          "outcome": "More users receive a candidate that is already breaching the production health gate.",
+          "explain": "Elapsed time and CI success do not override a failing production alarm. Stop promotion and use the designed rollback or traffic return."
+        },
+        {
+          "label": "Stop promotion, preserve the alarm and deployment evidence, and return traffic using the tested rollback path.",
+          "verdict": "best",
+          "outcome": "The canary remains bounded while the team retains evidence to diagnose the candidate.",
+          "explain": "Canary progression is governed by measured health. Keep the build provenance, deployment marker, and alarm window, then investigate before another promotion.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The application rollback is ready, but the candidate also changed a database schema. What condition should the release owner verify?",
+      "choices": [
+        {
+          "label": "Assume the pipeline rollback restores the database automatically with the application artifact.",
+          "verdict": "avoid",
+          "outcome": "The release may leave the prior application facing a schema it cannot use.",
+          "explain": "Artifact rollback does not imply database rollback. The release design must specify schema compatibility and data recovery separately."
+        },
+        {
+          "label": "Confirm the schema remains compatible with the prior application version or has a tested data recovery path.",
+          "verdict": "best",
+          "outcome": "The rollback plan accounts for both application code and the data shape it reads.",
+          "explain": "An application rollback cannot safely reverse an incompatible schema by itself. Use a compatible staged schema change or demonstrate a tested recovery path before release."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Rebuilding the artefact per environment so production runs untested bits.
 - Choosing blue green for a database migration whose schema change cannot roll back by traffic.
 - Promoting canaries with no alarm thresholds, so progression is a timer rather than evidence.
 - Giving the pipeline a broad administrator role shared across every stage.
 - Releasing on Friday from a laptop with rollback defined as server backup restoration.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Build once and promote the identical artefact across stages.
 - Match deployment strategy to rollback and observation needs.
 - Gate progression on error and latency alarms, with approval where risk requires.
 - Scope pipeline identity per stage and protect artefact lineage.
 - Keep database changes backward compatible so code rollback remains viable.
+:::
 
 ## Summary
 

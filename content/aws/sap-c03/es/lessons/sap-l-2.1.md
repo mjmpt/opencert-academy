@@ -1,14 +1,55 @@
 ---
 id: sap-l-2.1
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.1
 lang: es
-title: "Diseño de arquitecturas de seguridad de identidad: principales, federación y mínimo privilegio"
-summary: "Las personas se federan, las cargas asumen roles, las claves son excepciones. Las credenciales temporales caducan y limitan el daño de una fuga. Los conjuntos de permisos asignan puestos a cuentas de forma central. Los límites impiden que administradoras delegadas acuñen derechos excesivos. El acceso sin uso hallado por Access Analyzer debe retirarse, no archivarse."
+title: 'Diseño de arquitecturas de seguridad de identidad: principales, federación y mínimo privilegio'
+summary: Las personas se federan, las cargas asumen roles, las claves son excepciones. Las credenciales temporales caducan y limitan el daño de
+  una fuga. Los conjuntos de permisos asignan puestos a cuentas de forma central. Los límites impiden que administradoras delegadas acuñen derechos
+  excesivos. El acceso sin uso hallado por Access Analyzer debe retirarse, no archivarse.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+  title: Security best practices in IAM (AWS)
+  checked: 2026-12-10
+  expect:
+  - security best practices in iam
+  - least privilege
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html
+  title: IAM roles (AWS)
+  checked: 2026-12-10
+  expect:
+  - iam roles
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html
+  title: AWS multi-factor authentication in IAM (AWS)
+  checked: 2026-12-10
+  expect:
+  - multi-factor authentication
+- url: https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html
+  title: What is IAM Identity Center (AWS)
+  checked: 2026-12-10
+  expect:
+  - iam identity center
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html
+  title: Access keys for IAM users (AWS)
+  checked: 2026-12-10
+  expect:
+  - access keys
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa con 300 personas y 20 cuentas de AWS aún usa una clave de acceso compartida de administradora por proyecto, guardada en una wiki. Antiguas personas contratistas conservan claves funcionales meses después de marcharse, y una persona desarrolladora que puede crear roles puede conceder a un rol derechos completos de administración. La dirección exige inicio único para personas, credenciales de corta duración para cargas, y permisos limitados a cada puesto. Usted necesita una arquitectura de identidad que elimine claves permanentes y evite la escalada de privilegios.
+:::
 
 ## Lo que necesita saber
 
@@ -58,23 +99,71 @@ Paso 4: aplique un límite de permisos a quienes crean roles por delegación par
 | Sesión de rol de IAM | Cargas en EC2, ECS, Lambda y sistemas CI | Las credenciales temporales rotan automáticamente |
 | Usuario de IAM con claves | Excepción heredada con responsable y caducidad | Larga duración, rote y supervise o retire |
 
-La tabla es el atajo de decisión de esta lección. Vuelva a leer el escenario contra ella y nombre la fila que coincide con la restricción indicada en el ticket, no la fila que suena más familiar.
+:::predict La cuenta del contratista está deshabilitada en el proveedor de identidad corporativo, pero una antigua clave de acceso de IAM todavía aparece en el inventario de la cuenta. ¿Qué debe hacer el administrador y cómo debería funcionar el acceso futuro del personal?
+Deshabilita y elimina la clave del contratista. Después, confirma que CloudTrail y los informes de credenciales no muestran usos pendientes que requieran una excepción. Dirige al personal mediante conjuntos de permisos de IAM Identity Center asignados a grupos de trabajo, con MFA aplicado por el proveedor de identidad. Las cargas de trabajo deben asumir roles con permisos limitados y recibir credenciales temporales. Un límite de permisos de rol debe restringir la creación delegada de roles, y solo otro equipo de confianza debe poder cambiar ese límite. Así se cierran las dos brechas observadas: la baja del personal queda centralizada y la creación de un rol deja de otorgar autoridad sin restricciones. Tras la migración, revisa los datos de último uso y la actividad de las políticas para eliminar los permisos que el trabajo no necesita.
+:::
 
-## Errores comunes
+```oca-lab
+{
+  "id": "sap-c03-identity-key-offboarding",
+  "type": "branch",
+  "title": "Cierra la brecha en las bajas y limita los roles delegados",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "El proveedor de identidad corporativo muestra que un contratista está deshabilitado, pero una clave de acceso de IAM de esa persona sigue activa en el inventario de la cuenta. ¿Qué debe hacer primero el administrador?",
+      "choices": [
+        {
+          "label": "Deshabilita la clave ahora, conserva la evidencia de uso, comprueba si existe alguna dependencia aprobada y elimínala al terminar la comprobación.",
+          "verdict": "best",
+          "outcome": "El antiguo contratista ya no puede usar la clave activa, mientras el equipo registra si alguna carga de trabajo legítima aún depende de ella.",
+          "explain": "Deshabilitar una cuenta en el proveedor de identidad no desactiva una clave de acceso de IAM independiente. Deshabilita la clave, investiga la evidencia de CloudTrail y del uso de credenciales, y elimina la credencial después de resolver cualquier dependencia documentada.",
+          "next": "second"
+        },
+        {
+          "label": "Deja activa la clave hasta la próxima rotación rutinaria porque la cuenta del proveedor de identidad ya está deshabilitada.",
+          "verdict": "avoid",
+          "outcome": "La persona dada de baja todavía tiene una credencial utilizable que no queda afectada por la acción de deshabilitarla en el proveedor de identidad.",
+          "explain": "Las claves de acceso de IAM se autentican directamente en AWS y pueden seguir utilizándose después de deshabilitar la identidad federada. La clave requiere una medida de control propia e inmediata y una eliminación basada en evidencia."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Un equipo puede crear roles de aplicación y el diseño exige un límite de permisos para restringirlos. ¿Quién debería poder cambiar el propio límite?",
+      "choices": [
+        {
+          "label": "Permite que cada creador de roles edite o quite el límite cuando una implementación necesite más permisos.",
+          "verdict": "avoid",
+          "outcome": "Un creador delegado de roles podría quitar el tope que debería limitar los permisos que puede conceder.",
+          "explain": "Si la misma identidad principal puede cambiar el límite, la protección no restringe la creación delegada de roles. Deja los cambios del límite a un rol de seguridad de confianza independiente y revísalos."
+        },
+        {
+          "label": "Deja los cambios del límite a otro equipo de confianza y verifica que los roles recién creados no superen el tope aprobado.",
+          "verdict": "best",
+          "outcome": "El equipo de aplicaciones puede crear roles sujetos a límites, mientras otra autoridad controla los cambios de esa protección.",
+          "explain": "Un límite de permisos restringe el máximo de permisos que puede recibir un rol. Separar la autoridad sobre el límite mantiene esa restricción, y la revisión confirma que el rol implementado aún la cumple."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Errores comunes
 - Compartir una clave de administradora por proyecto en una wiki, que sobrevive a cambios de personal y no puede atribuirse.
 - Permitir que quien crea roles adjunte cualquier política, lo que convierte la creación de roles en creación de administradoras.
 - Guardar claves de acceso en código, imágenes de contenedor o user data de instancia.
 - Conceder una política laboral amplia y no revisar nunca los datos de último uso para podarla.
 - Federar el inicio pero conceder un conjunto de permisos de administradora a cada grupo por defecto.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Mantenga el usuario raíz sin claves, protegido con MFA y reservado para tareas break glass.
 - Federe a las personas mediante Identity Center con conjuntos de permisos por cuenta y puesto.
 - Ejecute cargas con roles, credenciales temporales y políticas de confianza limitadas.
 - Logre el mínimo privilegio con Access Analyzer, condiciones, límites y bucles de revisión.
 - Controle las acciones de escalada en torno a creación de roles y adjunción de políticas.
+:::
 
 ## Resumen
 

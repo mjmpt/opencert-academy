@@ -1,14 +1,52 @@
 ---
 id: sap-l-1.3b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-1.3
 lang: zh-hans
-title: "混合数据与工作负载放置：存储网关、DataSync 与边缘运行"
-summary: "File Gateway 通过缓存兼顾本地速度与 S3 持久性。 DataSync 调度和限流使受限链路段能用于大批量搬运。 处理应移到数据处，而不是数据移到处理处。 边缘放置以弹性换取延迟和自主性。 缓存大小和上传滞后是网关设计的用户体验指标。"
+title: 混合数据与工作负载放置：存储网关、DataSync 与边缘运行
+summary: File Gateway 通过缓存兼顾本地速度与 S3 持久性。 DataSync 调度和限流使受限链路段能用于大批量搬运。 处理应移到数据处，而不是数据移到处理处。 边缘放置以弹性换取延迟和自主性。 缓存大小和上传滞后是网关设计的用户体验指标。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/storagegateway/latest/userguide/Welcome.html
+  title: AWS Storage Gateway (AWS)
+  checked: 2026-12-10
+  expect:
+  - storage gateway
+- url: https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html
+  title: What is AWS DataSync (AWS)
+  checked: 2026-12-10
+  expect:
+  - datasync
+- url: https://docs.aws.amazon.com/fsx/latest/WindowsGuide/Welcome.html
+  title: Amazon FSx for Windows File Server (AWS)
+  checked: 2026-12-10
+  expect:
+  - fsx for windows
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+  title: Understanding and managing Amazon S3 storage classes (AWS)
+  checked: 2026-12-10
+  expect:
+  - storage class
+- url: https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html
+  title: What is AWS Outposts (AWS)
+  checked: 2026-12-10
+  expect:
+  - outposts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家媒体档案馆在本地持有 400 TB 视频，本地团队很小。工作室剪辑人员需要快速访问近期文件，财务希望档案在异地受保护，制作人希望用云转码处理新素材。网络链路白天繁忙、夜里安静。您需要为现有数据、新数据和处理做放置选择，同时尊重访问速度和链路容量。
+:::
 
 ## 核心知识
 
@@ -57,23 +95,29 @@ aws datasync describe-task --task-arn arn:aws:datasync:us-east-1:111122223333:ta
 | S3 旁的云处理 | 大数据否则需反复跨链路 | 出口和衍生件回送流量仍有成本 |
 | Outposts 或边缘放置 | 本地运行须承受 WAN 丢失 | 需预订的有限本地容量 |
 
-该表是本课的决策捷径。请对照场景重读此表，并写出与工单中所述约束匹配的那一行，而不是最熟悉的那一行。
+### 复盘示例：按照编辑人员的工作集安排数据迁移
 
-## 常见误区
+400 TB 的归档并非只有一种访问模式。编辑人员会反复打开相对较小的活跃文件集，已完成的项目需要可靠的异地保护，新素材则需要大量计算资源进行转码。确定 File Gateway 缓存大小前，应测量活跃工作集和当前缓存未命中情况；按整个归档大小选择缓存会造成浪费，缓存过小则会让编辑人员等待文件调取。在夜间低峰时段安排 DataSync 批量传输，并在将副本标记为完成前检查任务完成情况和传输错误。将 S3 副本及其生命周期策略作为可靠的归档路径，并在 AWS 中靠近该副本处理新素材，避免中间媒体占用白天繁忙的链路。只将获准的衍生文件传回工作室，并把这部分出站流量计入估算。验证时，受控预演断开 WAN，观察哪些缓存文件仍可用，然后从云端副本恢复一个已删除的完工项目。只有本地访问、异地保护和处理吞吐量各自都有证据，工单要求才算满足。
 
+:::predict 工作室编辑人员报告当前项目文件未命中缓存，而白天链路已饱和；财务部门还要求为 400 TB 归档保存异地副本。哪种存放和传输方案合适？
+将测得的活跃工作集放入大小合适的 File Gateway 缓存，在夜间低峰时段安排 DataSync 批量传输到 S3，并在 AWS 中靠近 S3 副本进行转码。核验缓存未命中和上传延迟情况、任务完成状态、恢复证据，以及传回完工衍生文件的成本。
+:::
+
+:::warning 常见误区
 - 假定文件网关使云副本同步，而事实上上传和缓存行为是异步的。
 - 在繁忙链路的业务时段安排大批量转移且无限流。
 - 把原始数据搬到云处理，再把中间件搬回，而不是在数据旁处理。
 - 设计边缘运行却没有本地身份验证、补丁或中断期间的日志行为。
 - 未确认新客户当前可用性就订购物理转移设备。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 按协议和持久性需求匹配网关类型，并按工作集定缓存尺寸。
 - 用 DataSync 调度和限流尊重受限链路并校验转移。
 - 把处理放在最大数据副本旁，避免反复广域搬运。
 - 明确写出边缘容量、降级顺序和中断行为。
 - 依赖物理转移设备前确认当前可用性。
+:::
 
 ## 总结
 

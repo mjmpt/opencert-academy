@@ -1,14 +1,52 @@
 ---
 id: sap-l-1.1b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-1.1
 lang: zh-hans
-title: "可扩缩与松耦合架构：弹性、解耦和无状态设计"
-summary: "无状态实例可以替换和增减而不丢失用户工作。 队列把突发量转为待办积压，消费者按自己的节奏清理。 至少一次投递意味着每个消费者都必须安全处理重复。 死信队列使有毒消息不停滞流程。 队列时长和深度是扩缩信号，而不只是 CPU。"
+title: 可扩缩与松耦合架构：弹性、解耦和无状态设计
+summary: 无状态实例可以替换和增减而不丢失用户工作。 队列把突发量转为待办积压，消费者按自己的节奏清理。 至少一次投递意味着每个消费者都必须安全处理重复。 死信队列使有毒消息不停滞流程。 队列时长和深度是扩缩信号，而不只是 CPU。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-what-ec2-auto-scaling.html
+  title: Amazon EC2 Auto Scaling (AWS)
+  checked: 2026-12-10
+  expect:
+  - auto scaling
+- url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html
+  title: What is Amazon Simple Queue Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - simple queue service
+- url: https://docs.aws.amazon.com/sns/latest/dg/welcome.html
+  title: What is Amazon Simple Notification Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - simple notification service
+- url: https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html
+  title: What is Step Functions (AWS)
+  checked: 2026-12-10
+  expect:
+  - step functions
+- url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+  title: AWS Well-Architected Framework (AWS)
+  checked: 2026-12-10
+  expect:
+  - well-architected framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一个订单处理平台每分钟轮询数据库以查找新订单。月末轮询器跟不上进度，两个工作进程读到同一行时会产生重复订单，缓慢的支付提供商会阻塞整个流程，因为每个步骤都在一条同步链中等待。团队希望平台能吸收突发量，每笔订单只处理一次，并且某一步骤下游故障时可重试而不停止无关订单。您需要一种可水平扩缩并解耦各步骤的设计。
+:::
 
 ## 核心知识
 
@@ -61,23 +99,75 @@ aws sqs create-queue --queue-name orders.fifo --attributes FifoQueue=true,Conten
 | 编排工作流 | 多步骤且带重试和可见历史 | 状态大小限制和长时间运行步骤的设计 |
 | 数据库轮询 | 遗留约束别无选择 | 浪费查询和重复读取 |
 
-该表是本课的决策捷径。请对照场景重读此表，并写出与工单中所述约束匹配的那一行，而不是最熟悉的那一行。
+### 复盘示例：在每次交接时核实订单边界
 
-## 常见误区
+报告中出现重复订单，说明当前数据库轮询没有定义安全的处理责任边界。队列可以吸收突发流量，让支付工作独立重试，但消息送达本身不能保证业务效果只发生一次。为每个订单分配稳定标识，让使用者在执行操作前记录或检查该标识，并让重复送达返回已知结果。在预演环境中暂停支付依赖，同时继续接收新订单；队列深度和最旧消息的等待时间应明显上升，而其他订单仍可被接收。恢复该依赖后，确认工作进程能清空积压且不会重复扣款。还要检查死信路径，发送一条刻意构造的无效消息，并确认操作人员能按记录的流程识别、修正和重新处理该消息。这些检查将横向扩展和解耦与可观察行为联系起来，避免把队列、重试设置或工作流图当作业务处理恰好一次的证明。
 
+:::predict 月底时订单队列持续增长，支付调用超时，重新处理一条消息还会新增一条订单记录。上线前团队应更改什么，并测量哪些指标？
+为每笔订单设置稳定的幂等键，并让使用者在再次写入或扣款前识别已完成的操作。将支付重试与订单接收隔离，监控最旧消息的等待时间和队列深度，并预演依赖中断及积压恢复，确认其他订单仍可继续处理且不会再次出现重复订单。
+:::
+
+```oca-lab
+{
+  "id": "sap-c03-order-decoupling-recovery",
+  "type": "branch",
+  "title": "在支付服务中断时保持订单接收可用",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "每月导入使订单量上升，支付请求超时，数据库轮询也开始滞后。首先应采取什么设计措施？",
+      "choices": [
+        {
+          "label": "将已接收的订单放入队列，并为订单使用稳定 ID，再让支付工作进程独立重试。",
+          "verdict": "best",
+          "outcome": "接收端可以确认已持久保存的工作，同时将支付变慢的影响限制在使用者的积压队列中。",
+          "explain": "队列可以吸收突发流量，并将调用方与下游依赖分开。由于仍可能发生重试或重复送达，因此需要稳定 ID。",
+          "next": "second"
+        },
+        {
+          "label": "提高轮询频率并延长同步请求超时时间，让每笔订单都等待支付完成。",
+          "verdict": "avoid",
+          "outcome": "增加数据库读取会加重负载，而调用方仍与已经超时的服务提供方相互依赖。",
+          "explain": "加快轮询无法解决工作进程之间的争用，延长等待也无法隔离支付故障。根据现有证据，应采用解耦的工作处理和受控重试。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "接入队列后，同一条订单消息在恢复期间再次送达。使用者应执行哪项核验？",
+      "choices": [
+        {
+          "label": "假定队列保证消息只送达一次，只要消息得到确认就关闭事件。",
+          "verdict": "avoid",
+          "outcome": "重复消息仍可能到达使用者，而且确认消息并不能证明订单只处理了一次。",
+          "explain": "应用程序必须能够容忍重复送达，不能根据队列确认推断业务操作只发生了一次。应核验操作结果及其幂等记录。"
+        },
+        {
+          "label": "执行订单或支付操作前检查稳定的幂等记录，并在重新处理期间检查积压消息的等待时间。",
+          "verdict": "best",
+          "outcome": "重复送达不会再次触发业务操作，操作人员也能看到队列积压是否正在恢复消退。",
+          "explain": "队列送达和重试都可能造成消息重复。使用者必须让重复处理保持安全，同时通过等待时间和队列深度显示恢复状态。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见误区
 - 把会话或上传文件留在本地磁盘，这阻碍水平扩缩，并在实例被替换时丢失数据。
 - 假定标准队列恰好一次投递。事实并非如此，非幂等消费者会造成重复订单。
 - 把可见性超时设得短于处理时间，导致消息仍在处理时被重复投递。
 - 只按 CPU 扩缩而错过真正信号，即队列深度和时长。
 - 让缓慢的下游步骤阻塞接收，而不是把它隔离到自带队列和重试之后。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 使应用层无状态，以便实例可自由增减和替换。
 - 用队列吸收突发量，用主题或事件总线扇出，避免发布者与消费者耦合。
 - 为消息系统设计幂等消费者、死信队列和可见性超时。
 - 按队列信号扩缩消费者，按请求负载扩缩 Web 层，并以最大值保护成本。
 - 同步调用只留给调用方真正需要答案的交互。
+:::
 
 ## 总结
 

@@ -1,14 +1,53 @@
 ---
 id: sap-l-3.1b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-3.1
 lang: ko
-title: "컴퓨팅 너머 가격 모델: 라이선스, 관리형 서비스 가격 및 약정 전략"
-summary: "서비스마다 다른 미터로 요금을 부과합니다. 라이선스 비용이 데이터베이스 총비용을 지배할 수 있습니다. 약정은 입증된 정상 미터를 따르며 서비스별로 검토합니다. 전송과 NAT 처리는 일급 비용 설계입니다. 유효 가격 쇼백은 팀 행동을 바꿉니다."
+title: '컴퓨팅 너머 가격 모델: 라이선스, 관리형 서비스 가격 및 약정 전략'
+summary: 서비스마다 다른 미터로 요금을 부과합니다. 라이선스 비용이 데이터베이스 총비용을 지배할 수 있습니다. 약정은 입증된 정상 미터를 따르며 서비스별로 검토합니다. 전송과 NAT 처리는 일급 비용 설계입니다. 유효 가격 쇼백은 팀 행동을 바꿉니다.
+origin: ai-draft
+sources:
+- url: https://aws.amazon.com/pricing/
+  title: AWS pricing (AWS)
+  checked: 2026-12-10
+  expect:
+  - pricing
+- url: https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html
+  title: What are Savings Plans (AWS)
+  checked: 2026-12-10
+  expect:
+  - savings plans
+- url: https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html
+  title: Cost and usage reports (AWS Data Exports)
+  checked: 2026-12-10
+  expect:
+  - cost and usage reports
+- url: https://aws.amazon.com/ec2/pricing/on-demand/
+  title: Amazon EC2 On-Demand pricing (AWS)
+  checked: 2026-12-10
+  expect:
+  - on-demand
+  - pricing
+- url: https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html
+  title: Managing costs with AWS Budgets (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws budgets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 재무는 매출보다 빠르게 커진 클라우드 청구서를 검토합니다. 컴퓨팅 할인은 환경 일부만 커버하고, 프리미엄 데이터베이스 라이선스가 워크로드 하나를 지배하며, 데이터 전송 요금이 팀 둘을 놀래키고, 어느 약정이 어느 계정에 적용되는지 설명할 수 있는 사람이 없습니다. EC2 인스턴스를 넘어 라이선스, 관리형 서비스, 전송 품목으로 확장한 가격 아키텍처 검토가 필요합니다. 무엇을 약정하고 무엇을 유연하게 유지할 전략과 함께입니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -58,23 +97,25 @@ aws ce get-cost-and-usage --time-period Start=2026-11-01,End=2026-12-01 --granul
 | 데이터 전송과 NAT 처리 | 엔드포인트와 캐싱 경로 설계 | 다른 것 약정 전에 경로 고정 |
 | 서버리스 요청과 GB 초 | 요청 볼륨과 메모리 크기 | 맹목 마이그레이션 아닌 컴퓨팅 교차 분석 |
 
-표는 이 레슨의 결정 지름길입니다. 시나리오를 표와 대조해 읽고, 익숙하게 들리는 행이 아니라 티켓에 명시된 제약에 맞는 행을 명시하십시오.
+:::predict 데이터베이스는 예측 가능한 수요로 계속 실행되지만 개발용 인스턴스는 업무 시간에만 사용되고 중지할 수 있다. 이 증거에 가장 적합한 구매 계획은 무엇인가?
+엔진, 리전, 크기 가정을 확인한 뒤 안정적인 데이터베이스 기준 부하에 대한 약정을 검토한다. 개발 인스턴스는 업무 시간 외에 중지하도록 예약하고 사용량 감소를 측정한 다음 추가 약정 여부를 결정한다.
+:::
 
-## 흔한 실수
-
+:::warning 흔한 실수
 - EC2 시간을 할인하면서 라이선스 무거운 데이터베이스 가격이 손대지 않은 채 청구서를 지배합니다.
 - 제품 로드맵이 내년에 이탈할 서비스에 약정합니다.
 - 데이터 전송과 NAT 처리 미터를 무시하고 인스턴스 가격을 최적화합니다.
 - 사용이 이동한 계정에 할인을 고립시키고 커버리지 검토가 없습니다.
 - 요청 볼륨 교차를 계산하지 않고 구호처럼 서버리스로 마이그레이션합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 레버를 선택하기 전에 각 서비스 가격 미터를 읽습니다.
 - 비용 아키텍처에 라이선스 인식 엔진 선택을 포함합니다.
 - 입증 정상 사용 대비 서비스별로 중앙 약정합니다.
 - 수명 주기, 제로 스케일링, 배치 패턴으로 소비를 형성합니다.
 - 커버리지, 낭비, 상위 미터를 분기 주기로 검토합니다.
+:::
 
 ## 요약
 

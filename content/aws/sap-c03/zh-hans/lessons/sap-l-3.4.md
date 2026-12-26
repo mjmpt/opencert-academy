@@ -1,14 +1,60 @@
 ---
 id: sap-l-3.4
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-3.4
 lang: zh-hans
-title: "优化存储和数据库成本：生命周期、存储类和引擎经济"
-summary: "存储类价格本身从不决定总成本。 生命周期规则必须尊重最短收费期。 孤儿快照和卷是纯浪费。 Aurora I/O 优化以存储价换零 I/O 费。 DynamoDB 计费模式跟随流量可预测性。"
+title: 优化存储和数据库成本：生命周期、存储类和引擎经济
+summary: 存储类价格本身从不决定总成本。 生命周期规则必须尊重最短收费期。 孤儿快照和卷是纯浪费。 Aurora I/O 优化以存储价换零 I/O 费。 DynamoDB 计费模式跟随流量可预测性。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+  title: Understanding and managing Amazon S3 storage classes (AWS)
+  checked: 2026-12-10
+  expect:
+  - storage class
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html
+  title: Managing the lifecycle of objects (Amazon S3)
+  checked: 2026-12-10
+  expect:
+  - lifecycle
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html
+  title: What is Amazon Relational Database Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - relational database service
+  - amazon rds
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Welcome.html
+  title: Amazon Aurora (AWS)
+  checked: 2026-12-10
+  expect:
+  - amazon aurora
+  - aurora
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Welcome.html
+  title: Amazon DynamoDB (AWS)
+  checked: 2026-12-10
+  expect:
+  - dynamodb
+- url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html
+  title: Amazon EBS volumes (AWS)
+  checked: 2026-12-10
+  expect:
+  - ebs volumes
+  - amazon ebs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 存储和数据库收费现超计算。一个 S3 存储桶在频繁访问类持有七年对象，数千未附加 EBS 快照累积，DynamoDB 表为平稳流量付按需费率，Aurora I/O 收费让财务评审吃惊。您需要生命周期和引擎经济，把每数据集对齐到最便宜正确存储行为。
+:::
 
 ## 核心知识
 
@@ -58,23 +104,72 @@ aws s3api put-bucket-lifecycle-configuration --bucket example-archive --lifecycl
 | I/O 繁重 Aurora 集群 | I/O 优化定价选项 | 存储价升与 I/O 省交叉点 |
 | 稳态高量 DynamoDB | 带自动扩缩预置模式 | 无余量规划时尖峰节流 |
 
-该表是本课的决策捷径。请对照场景重读此表，并写出与工单中所述约束匹配的那一行，而不是最熟悉的那一行。
+:::predict S3 清单显示许多对象数月未读取，但应用程序团队没有量测恢复时间需求，有些对象也可能在审计时被检索。转换之前，存储负责人应怎么做？
+与应用程序及审计负责人量测访问与保留需求，再比较候选存储类别，包括检索费用和最低存储期间。先试点范围受限的生命周期规则，确认检索行为后再广泛套用。
+:::
 
-## 常见误区
+```oca-lab
+{
+  "id": "sap-l-3.4-branch",
+  "type": "branch",
+  "title": "检查生命周期提案",
+  "prompt": "阅读各决策点的证据，选择符合证据的行动。",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "清单显示一组对象很少读取，但审计检索需求与恢复时间尚未记录。存储负责人应怎么做？",
+      "choices": [
+        {
+          "label": "因为对象年代久远，立即将整个存储桶转换为归档存储类别。",
+          "verdict": "avoid",
+          "outcome": "整个存储桶的变更可能增加检索费用，或无法满足尚未确认的审计访问需求。",
+          "explain": "只看对象年限，无法得知检索频率、保留义务或恢复时间需求；选择类别前应先确认。"
+        },
+        {
+          "label": "确认保留和检索需求，比较完整的存储与检索成本，再试点范围受限的生命周期规则。",
+          "verdict": "best",
+          "outcome": "有限范围试点可依已知需求检验成本与检索行为，再决定是否扩大转换。",
+          "explain": "纳入存储、检索、最低期间和提前删除成本，再于范围受限的对象群验证规则。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "数个快照没有列出负责人，但一份恢复计划依赖最近的快照链。到期任何快照之前，负责人应先采取哪项行动？",
+      "choices": [
+        {
+          "label": "删除没有列出负责人的快照，立即降低存储成本。",
+          "verdict": "avoid",
+          "outcome": "没有负责人的快照仍可能支持工作负载恢复计划，立即删除可能失去必要的恢复点。",
+          "explain": "将快照对应到工作负载与恢复目标，验证必要恢复点，并在让孤立候选到期前确认负责人。"
+        },
+        {
+          "label": "将快照对应到工作负载与恢复目标，验证必要恢复点，并在让孤立候选到期前确认负责人。",
+          "verdict": "best",
+          "outcome": "恢复所需的快照链会受到保护，真正孤立的候选快照则可进一步检查是否到期。",
+          "explain": "套用到期政策前，依据恢复计划验证恢复点并确认负责人。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常见误区
 - 按猜测时间表把对象移归档类，检索费超过节省。
 - 忘记未完成分段上传和非现版本，它们不可见计费。
 - 因删除感风险永远保留每快照，无到期策略。
 - 平稳流量付按需 DynamoDB 费率，容量预留本可折扣。
 - 凭习惯把 Multi AZ 和副本应用于不需要的开发工作负载。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 写生命周期转移前测量访问模式。
 - 存储计算纳入检索费、最短收费期和提前删除影响。
 - 按策略到期孤儿卷、快照、版本和分段上传。
 - 按实测 I/O 和流量形态选数据库定价选项。
 - 按利用率数据右尺寸块卷和缓存节点。
+:::
 
 ## 总结
 

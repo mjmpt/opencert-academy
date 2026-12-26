@@ -1,14 +1,55 @@
 ---
 id: sap-l-2.5
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.5
 lang: ko
-title: "보안 및 책임 있는 AI 제어: 가드레일, 데이터 보호 및 모델 액세스"
-summary: "가드레일은 프롬프트 밖에서 정책을 강제합니다. 민감 데이터 필터는 양방향 식별자를 마스킹합니다. 테넌트 격리는 검색, 캐싱 및 로그에서 지켜져야 합니다. 호출 로깅은 보존 설계가 필요한 민감 스토어입니다. 모델 액세스에는 특권 API와 같은 IAM 규율이 필요합니다."
+title: '보안 및 책임 있는 AI 제어: 가드레일, 데이터 보호 및 모델 액세스'
+summary: 가드레일은 프롬프트 밖에서 정책을 강제합니다. 민감 데이터 필터는 양방향 식별자를 마스킹합니다. 테넌트 격리는 검색, 캐싱 및 로그에서 지켜져야 합니다. 호출 로깅은 보존 설계가 필요한 민감 스토어입니다. 모델 액세스에는 특권 API와 같은
+  IAM 규율이 필요합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html
+  title: Amazon Bedrock Guardrails (AWS)
+  checked: 2026-12-10
+  expect:
+  - guardrails
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+  title: Amazon Bedrock overview (AWS)
+  checked: 2026-12-10
+  expect:
+  - bedrock
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/overview.html
+  title: AWS Key Management Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws key management service
+  - aws kms
+- url: https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html
+  title: What is IAM Identity Center (AWS)
+  checked: 2026-12-10
+  expect:
+  - iam identity center
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html
+  title: AWS WAF (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws waf
+  - firewall manager
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 은행이 파운데이션 모델로 구축한 고객 채팅 어시스턴트를 시범 운영합니다. 준수는 모델이 한 고객 데이터를 다른 고객에게 드러내거나, 해로운 또는 투자 조언을 주지 말아야 할 것을 만들거나, 프롬프트를 로그로 유출할지 우려합니다. 시범은 사용자 텍스트를 서드파티 모델 제공업체로도 보냅니다. 데이터를 보호하고 출력을 제약하며 감사 트레일을 남기는 모델 호출 주변 제어가 필요합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -59,23 +100,25 @@ aws bedrock-runtime invoke-model --cli-binary-format raw-in-base64-out --model-i
 | 문서 내 프롬프트 인젝션 | 코드 지침 계층 및 도구 검증 | 적대 평가 집합 결과 |
 | 엔드포인트 비용 남용 | 테넌트별 스로틀 및 지출 알람 | 테넌트 및 모델 버전별 사용량 기록 |
 
-표는 이 레슨의 결정 지름길입니다. 시나리오를 표와 대조해 읽고, 익숙하게 들리는 행이 아니라 티켓에 명시된 제약에 맞는 행을 명시하십시오.
+:::predict 어시스턴트의 안전장치는 모델 출력에서 고객 식별자를 가리지만, 애플리케이션 로그에는 원래 입력문이 광범위하게 읽을 수 있는 버킷에 저장됩니다. 어떤 통제 공백을 해결해야 합니까?
+입력문 로그를 별도의 민감 데이터 저장소로 취급하십시오. 가능한 경우 호출 전에 식별자를 최소화하거나 가린 다음, 필요한 운영 역할로 로그 접근을 제한하고 저장소를 암호화하며 승인된 기간 동안만 보존하십시오. 이 사용 사례에서 호출 기록이 필요한지 확인하고, 메타데이터나 가린 기록으로 감사 요구를 충족할 수 있다면 전체 입력문을 보존하지 마십시오. 출력 필터는 고객에게 보이는 내용을 보호하지만 애플리케이션이 기록한 사본을 사후에 보호하지는 않습니다. 검색과 로깅에서 테넌트 격리를 검증하고, 불필요한 고객 문장을 노출하지 않으면서 모델 및 안전장치 버전을 감사 기록에 남기십시오.
+:::
 
-## 흔한 실수
-
+:::warning 흔한 실수
 - 해로운 또는 규제 출력에 대한 유일 제어로 시스템 프롬프트에 의존합니다.
 - 넓은 읽기 액세스를 갖춘 일반 버킷에 전체 프롬프트와 응답을 로깅합니다.
 - 필터링 없이 테넌트 간 검색 맥락이나 캐시를 공유합니다.
 - 프로덕션 개발자 역할에 모델 호출 권한을 넓게 부여합니다.
 - 킬 스위치, 롤백 버전 또는 적대 테스트 집합 없이 출시합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - Bedrock Guardrails로 콘텐츠, 주제, 민감 데이터 및 근거 정책을 강제합니다.
 - 특정 모델, 가드레일 및 서비스 역할로 IAM 모델 액세스를 범위 지정합니다.
 - 모델에 보내는 데이터를 최소화하고 마스킹하며 로그 보존을 의도적으로 거버넌스합니다.
 - 테넌트별로 스로틀하고 지출과 가드레일 개입에 알람을 겁니다.
 - 적대 및 테넌트 간 사례를 테스트하고 롤백 킬 스위치를 유지합니다.
+:::
 
 ## 요약
 
