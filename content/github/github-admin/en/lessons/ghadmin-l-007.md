@@ -29,8 +29,9 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A regional health analytics company has twelve repositories and three engineering groups. A new platform team needs access to deployment code, while a privacy response team must remain unlisted to ordinary organization members. The administrator must create a structure that grants useful access without accidentally giving every child group the parent team’s broad permissions.
+:::
 
 ## What you need to know
 
@@ -80,20 +81,74 @@ Before nesting existing teams, inventory each team’s direct membership and rep
 
 After rollout, verify with a representative member of each team and inspect the repository’s access list. Ask whether the person can read, contribute, or administer as intended. Test a mention or review request in a low-risk repository if notification routing is part of the change. Record the owner, membership source, repository grant, and review date in the access register. Revisit the design when a group’s service boundary changes.
 
-## Common pitfalls
+A repository owner sees that a departing contractor still appears in a team that grants write access to six repositories. The team is also used for issue routing and has nested project responsibilities, so deleting it would break useful coordination. The competing explanation is that the team itself is the problem, or that removing one person from the source group is sufficient. Trace membership and grants separately: confirm the person’s organization membership, the team’s member list, the repositories and roles attached to the team, and whether membership is synchronized from an identity provider. Preserve the team for its valid operational purpose while correcting the individual’s membership through the authoritative management path. Then inspect effective access in each repository, including any direct grant that could remain after team removal. Have the team owner confirm that the contractor has no remaining project duty. Validate that the contractor is absent from the team and that the team’s required members retain their existing repository access. Do not broadly downgrade the team to read as a shortcut; that would disrupt current contributors without addressing other direct grants. Record the owner, source of membership, repositories in scope, and completion evidence. The resolution is a narrow identity lifecycle correction plus a review for alternate access paths.
 
+```oca-lab
+{
+  "id": "github-admin-l-007-case",
+  "type": "branch",
+  "title": "Team membership and repository grants",
+  "prompt": "Use the evidence visible in each node to select the best administrative action.",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "A contractor is confirmed in a write team granting access to six repositories. The team is valid, but the contractor assignment ended. What is the narrowest first action?",
+      "choices": [
+        {
+          "label": "Downgrade the team to read in all six repositories.",
+          "verdict": "avoid",
+          "outcome": "Active contributors lose needed access",
+          "explain": "A broad downgrade disrupts everyone and does not remove the individual assignment."
+        },
+        {
+          "label": "Remove the contractor through the authoritative team membership process, then check for direct grants in the six repositories.",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "The individual assignment is addressed while valid team access remains",
+          "explain": "This preserves the team and checks for alternate direct access paths."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "The contractor is absent from the team but remains listed as a direct collaborator in one repository. What closes the review?",
+      "choices": [
+        {
+          "label": "Remove the direct collaborator grant through the approved process and verify the current access view.",
+          "verdict": "best",
+          "outcome": "Both team and direct access paths are reviewed",
+          "explain": "The current view must confirm removal of the independent grant."
+        },
+        {
+          "label": "Close the ticket because team removal proves there is no remaining access.",
+          "verdict": "avoid",
+          "outcome": "A direct grant remains active",
+          "explain": "The direct collaborator entry is an independent access path."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative GitHub administration exercise. GitHub is a trademark of GitHub, Inc. OpenCert Academy is not affiliated with or endorsed by GitHub."
+}
+```
+
+:::predict A contractor leaves the team. Which access checks are still needed before the sponsor closes the ticket?
+Remove the contractor through the authoritative team process and inspect direct repository grants before closing the review.
+:::
+
+:::warning Common pitfalls
 - **Giving a parent broad write access without checking descendants.** Calculate the effective membership first and grant only what is safe for all descendants.
 - **Trying to nest a secret team.** Secret teams cannot have parents or children. Keep a sensitive roster independent.
 - **Treating a team mention as proof of repository access.** Check the team’s actual repository role and the requested review requirements.
 - **Adding outside collaborators to a team.** They cannot be organization team members. Use the approved individual access workflow.
 - **Assuming a child’s members are direct parent members.** Distinguish inherited access from direct membership in audit records.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select independent or nested teams based on hierarchy and permission inheritance.
 - Predict which descendant members receive a parent team’s repository grant.
 - Distinguish team visibility from repository authorization.
 - Choose an appropriate route for organization members and outside collaborators.
+:::
 
 ## Summary
 

@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional payments company finds that several repositories use third-party workflow actions that have not passed supplier review. Teams still need GitHub Actions for builds, but security requires a known action set and predictable trigger permissions. You are asked to establish organization policy without breaking the approved release workflows.
+:::
 
 ## What you need to know
 
@@ -105,22 +105,77 @@ For rollout, test a representative pull request, a normal push build, and the co
 | Actor rule | Who may initiate sensitive workflows? | Role and release process | Untrusted users can start privileged work |
 | Event rule | Which event is allowed to run each workflow? | Trigger inventory and test results | Untrusted event data can reach privileged logic |
 
-## Common pitfalls
+:::predict The failed workflow uses `vendor/build@v3`, which is absent from the organization allowlist. A working repository uses an approved full commit SHA. What should the administrator do before changing central policy?
+After an organization changes its Actions policy, one repository can still run an approved build while another reports that a third-party action is blocked. The evidence must be interpreted with the alert, policy, identity, or network context described above. The administrator should choose the narrowest supported correction, preserve the relevant audit evidence, and verify the outcome against the original symptom. The specific resolution in this case follows from the observed record, not from assumptions about what usually fails.
+:::
 
+```oca-lab
+{
+  "id": "github-admin-028-case-branch",
+  "type": "branch",
+  "title": "Diagnose the Actions policy block",
+  "prompt": "Read the complete evidence at each node before choosing. Each decision has one best action and one action to avoid.",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "The failed workflow references `vendor/build@v3`, absent from the organization allowlist. A working workflow uses an approved full commit SHA. What should happen first?",
+      "choices": [
+        {
+          "label": "Keep the central restriction. Route the exact action reference through the organization’s review process and validate the approved reference in a limited repository.",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "The blocked action goes through review while the restriction stays active.",
+          "explain": "The evidence identifies one unapproved reference; a broad policy relaxation is not needed to investigate it."
+        },
+        {
+          "label": "Disable the organization restriction so both workflows can run while the dependency is reviewed.",
+          "verdict": "avoid",
+          "outcome": "Other repositories can now run actions outside the approved list.",
+          "explain": "Removing the restriction expands execution sources organization-wide to resolve one dependency."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "The action is reviewed and approved at a full commit SHA. The limited repository succeeds, while an unrelated repository remains blocked by its own trigger policy. What should the administrator verify next?",
+      "choices": [
+        {
+          "label": "Treat action approval as proof that any repository and actor can trigger workflows safely.",
+          "verdict": "avoid",
+          "outcome": "An unreviewed trigger can still run the workflow.",
+          "explain": "An allowed action reference does not remove trigger protections or determine who can start a workflow."
+        },
+        {
+          "label": "Confirm the allowed action and trigger controls independently, then record the tested scope and approved reference.",
+          "verdict": "best",
+          "outcome": "The team verifies the dependency and trigger policy separately.",
+          "explain": "Dependency source approval and trigger authorization govern different decisions and both need verification."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Selecting organization-only sources without checking dependencies.** This blocks GitHub-authored actions that teams may rely on. Inventory first, then include required approved sources.
 - **Treating a tag as an immutable version.** A tag can move. Use reviewed full commit SHAs when the policy requires them.
 - **Adding a tag allowlist entry while workflows use lockfiles.** The policy may evaluate the locked SHA instead. Match the reference mechanism actually in use.
 - **Disabling Actions to solve an allowlist problem.** A full disable stops all workflows in scope. Restrict sources or repositories when execution must continue.
 - **Letting repository owners bypass central intent.** Check enterprise-level controls and apply organization policy centrally.
 - **Testing only the default branch.** Pull request and manual events can be governed differently. Exercise each necessary trigger before enforcement.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Separate service availability, repository scope, action source, actor, and event decisions.
 - Predict why an organization-only source policy can block GitHub-authored actions.
 - Recognize the security and maintenance tradeoff between tags and full commit SHAs.
 - Identify when an enterprise policy overrides an organization setting.
 - Choose a narrow trigger policy that preserves required CI and release paths.
+:::
+
+## Worked case: evidence to decision
+
+After an organization changes its Actions policy, one repository can still run an approved build while another reports that a third-party action is blocked. A team proposes disabling the central restriction temporarily. The administrator compares the enterprise policy, organization allowlist, repository setting, workflow reference, and trigger context. Evidence shows the failing workflow references a tag that is absent from the organization’s approved action set, while the successful workflow uses an approved full commit SHA. The control is working as configured. The action owner submits the dependency for review, including the repository need and requested version. After approval, the organization updates its policy deliberately and validates the workflow in a limited repository before broader use. Trigger permissions are reviewed separately because allowing an action source does not establish which events or actors may trigger a workflow. The administrator keeps the policy in place during the review and communicates the exact blocked reference to the owner. This avoids turning a narrow dependency issue into organization-wide execution exposure. The change record captures the action, version, scope, approver, and test result so future reviews can distinguish an approved dependency from a similarly named unreviewed one.
 
 ## Summary
 

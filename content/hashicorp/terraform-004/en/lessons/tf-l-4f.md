@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A release team provisions an application service and a separate access policy attachment. The service resource does not consume any attribute from the attachment, but the service must not be created before the policy is attached. A maintenance change also includes resources that already pass attributes between each other, and reviewers need to decide where explicit ordering is actually justified.
+:::
 
 ## What you need to know
 
@@ -92,20 +92,88 @@ The example uses a generic provider schema to show the Terraform relationship. V
 | Whole module must wait | Module-level `depends_on` only when necessary | Broad effect across module objects |
 | Blocks appear in a chosen file order | No dependency created | Source order is not graph ordering |
 
-## Common pitfalls
+### Diagnostic follow-up
 
+A service resource depends on a separate policy attachment, but the plan graph does not show the service waiting for that attachment. Check whether the service consumes an attachment attribute. If it does, use that reference and remove redundant ordering metadata. If the provider exposes no value argument, the hidden prerequisite may justify a narrow `depends_on` on the attachment. Then inspect the graph and planned actions. Avoid making the entire module wait when only one resource requires the prerequisite; broad edges can delay unrelated work and conceal the true relationship.
+
+:::predict The service must wait for a policy attachment that it does not reference. What graph evidence and dependency scope should be reviewed before applying?
+Inspect whether any service argument consumes an attachment attribute and review the plan graph. If no data reference can express the real prerequisite, add a narrow explicit dependency on that attachment, then confirm the service waits without blocking unrelated module resources.
+:::
+
+```oca-lab
+{
+  "id": "tf-l-4f-add-only-a-real-hidden-d",
+  "type": "branch",
+  "title": "Add only a real hidden dependency",
+  "prompt": "Use the graph and service contract to select a narrow ordering edge.",
+  "trademark": "Illustrative Terraform administration exercise based on Terraform documentation. OpenCert Academy is independent of HashiCorp.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The service must wait for a policy attachment, but no service argument consumes its ID. What should be confirmed?",
+      "choices": [
+        {
+          "label": "Confirm the provider exposes no usable attachment attribute and inspect the plan graph for the missing prerequisite.",
+          "verdict": "best",
+          "outcome": "The review establishes that the relationship is genuinely hidden.",
+          "explain": "A value reference is preferred when the service can consume one.",
+          "next": "second"
+        },
+        {
+          "label": "Add module-level depends_on to the whole platform module.",
+          "verdict": "avoid",
+          "outcome": "The edge blocks unrelated objects and obscures the narrow prerequisite.",
+          "explain": "Use the smallest graph edge that models the relationship."
+        },
+        {
+          "label": "Rely on source block order because attachment is written first.",
+          "verdict": "avoid",
+          "outcome": "HCL source order does not create graph order.",
+          "explain": "Make the dependency explicit in data flow or metadata."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The provider has no attachment argument, and the graph confirms this service alone requires the attachment first. What is the next change?",
+      "choices": [
+        {
+          "label": "Add depends_on to every resource in the module.",
+          "verdict": "avoid",
+          "outcome": "The unnecessarily broad graph can slow and obscure operations.",
+          "explain": "Scope the edge to the service resource."
+        },
+        {
+          "label": "Add a resource-level depends_on on the policy attachment, then verify the graph and plan scope.",
+          "verdict": "best",
+          "outcome": "The edge captures the hidden prerequisite without delaying unrelated resources.",
+          "explain": "Inspect planned changes and ensure the service now waits for attachment completion."
+        },
+        {
+          "label": "Create a dummy output solely to force unrelated ordering.",
+          "verdict": "avoid",
+          "outcome": "An invented value does not model a real provider contract.",
+          "explain": "Keep the graph tied to actual dependencies."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Assuming source file order controls operations causes unsafe plans. Terraform uses graph edges, not block position.
 - Adding `depends_on` beside an existing value reference is redundant. Let the input reference express the prerequisite.
 - Depending on an entire module for one object creates an unnecessarily broad edge. Depend on the narrow prerequisite.
 - Treating ordering as a readiness probe confuses provider operation completion with application health. Model health separately.
 - Leaving a hard-coded identifier while adding ordering preserves the wrong data flow. Reference the actual required value.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish implicit dependencies from explicit `depends_on`.
 - Choose the narrowest prerequisite when an edge is not inferable from a value reference.
 - Explain why source order does not control graph order.
 - Understand that dependency order is not an end-to-end readiness guarantee.
+:::
 
 ## Summary
 

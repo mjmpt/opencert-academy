@@ -29,9 +29,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A company is preparing its annual GitHub Enterprise renewal and has also seen Actions storage grow. The administrator must recommend practical changes while preserving access for active staff and keeping required workflows reliable. The review covers unique-user licenses and metered resource use separately.
+:::
 
 ## What you need to know
 
@@ -79,21 +79,25 @@ Resource controls should have an owner and a review date. A budget can alert adm
 
 For licenses, include the identity team when matching duplicate-looking accounts across deployments. A mistaken merge or removal can disrupt a person’s access, while an unsynchronized record can distort the count. Keep the evidence limited to authorized administrators and record the reason for an access change. The strongest optimization is one that can be explained, tested, and reversed without disrupting a valid development or security process.
 
-## Common pitfalls
+:::predict The enterprise license view shows 100 users currently consuming licenses and 108 unique users during the billing cycle. Separately, a metered report shows artifact storage growth in one repository after a release. The repository owner confirms the artifacts are retained for audit retrieval. What is the evidence-based recommendation?
+Do not label the eight-user difference as waste: current consumption and unique users during a billing cycle are distinct measures, and the evidence does not identify stale access. Reconcile identity and cycle rules before making a license claim. For storage, the repository is a specific contributor, but the owner's audit requirement means a blanket retention reduction is not justified. Ask the owner to identify which artifacts must remain retrievable and assess whether any identified outputs are redundant under that requirement. Establish a baseline and test one approved, reversible adjustment only if the owner confirms the retention need is met. Review storage and retrieval outcomes afterward. Keep the license investigation and resource optimization separate because their measures and decision owners differ.
+:::
 
+:::warning Common pitfalls
 - **Counting each organization membership as another person.** Enterprise license measurement uses unique users across deployments. Reconcile identity and synchronization.
 - **Treating current consumption as the whole billing period.** A snapshot can differ from billable usage accumulated during the cycle. Check the billing model and dates.
 - **Removing access to force a desired invoice.** Access revocation and billing adjustments follow separate rules. Confirm the cycle behavior before making a cost claim.
 - **Mixing seats and metered resources.** Licenses and Actions usage have different units and reports. Analyze them independently.
 - **Reducing retention without checking obligations.** Artifacts may be evidence needed for release or audit processes. Confirm policy before changing retention.
 - **Applying a broad runner change.** A configuration that lowers measured usage may increase queue time or failures. Pilot it and retain a rollback path.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish unique-user licensing from metered product usage.
 - Explain why consumed and billable license counts may differ during a cycle.
 - Choose a targeted license or resource optimization supported by evidence.
 - Preserve access, reliability, and retention requirements while testing a change.
+:::
 
 ## Summary
 

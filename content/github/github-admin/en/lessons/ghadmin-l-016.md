@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company’s finance team sees its GitHub Enterprise Cloud license count rise after a merger. The platform team also runs GitHub Enterprise Server for a restricted development group. Finance asks whether duplicate accounts, invitations, or the Server deployment explain the change before the next renewal forecast is prepared.
+:::
 
 ## What you need to know
 
@@ -94,20 +94,34 @@ Follow-up: download a new report after license sync
 
 This process deliberately separates measurement, identity matching, access authorization, and billing interpretation. Each step has its own owner. It also gives finance a repeatable comparison: report date against report date, same account scope, and known Server synchronization status.
 
-## Common pitfalls
+### Evidence review: two accounts appear to consume two seats
 
+An administrator reviews an enterprise licensing report and sees two accounts that appear to belong to one employee. The employee says one is used for daily work and the other for an acquired organization. The report shows both identities in the enterprise view, while a manager’s spreadsheet lists the person only once. The mismatch is not enough to conclude that the report is wrong or that one account can be removed safely.
+
+The administrator compares the account identities and associated email addresses, checks whether the person participates in multiple organizations, and reviews the documented enterprise license troubleshooting guidance. One explanation is that separate accounts are being associated with the same person in a way that affects consumption. Another is that the spreadsheet is stale or scoped to only one organization. A third is that the second identity has a legitimate access need that would be disrupted by cleanup. The report is current evidence of consumption; it is not, by itself, a people directory or an authorization to delete access.
+
+The response begins with an owner confirmed account mapping. The employee and identity team verify which accounts are active, what each is used for, and whether the same email address is associated with the accounts as required by the cited troubleshooting material. The enterprise owner compares the licensing report before and after any approved identity correction. If one account is no longer needed, its access is removed through the normal identity and repository ownership process, then the report is checked again. If both remain necessary, the organization records why rather than treating the second seat as waste.
+
+For forecasting, the administrator separates confirmed users from unresolved identities and reports the time of each observation. A change in the count after cleanup is useful evidence, but it does not prove that the earlier report was defective. It reflects the state observed at each point. A controlled reconciliation preserves access continuity and gives finance a defensible number instead of a speculative savings estimate.
+
+:::predict ghadmin-l-016-predict What must be verified before the administrator removes the second account shown for one employee?
+Verify the account mapping, associated email information, active use, and repository or organization access with the employee and identity owner. The licensing report proves both accounts are counted in its view, but it does not establish that either account is unnecessary. Remove access only through the approved identity process.
+:::
+
+:::warning Common pitfalls
 - **Treating a count as a list of people to remove.** Use an access review and confirm business ownership before changing memberships.
 - **Comparing different billing measures.** Record whether the page shows usage-based billing or volume billing and explain what the figure represents.
 - **Ignoring an old Server sync.** Confirm the synchronization status and refresh the evidence before claiming a combined count.
 - **Matching users by display name.** Follow the documented email and verified-domain checks instead of guessing from similar names.
 - **Assuming the owner can inspect all account details.** Respect the privacy boundary and use permitted identity workflows.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Find enterprise license use through Billing and licensing, then Licensing.
 - Explain why Cloud and Server usage needs synchronization for a combined view.
 - Interpret sync timestamps and account identity mismatches as possible causes of unexpected consumption.
 - Distinguish usage estimates from available volume licenses and from a final bill.
+:::
 
 ## Summary
 

@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A data engineering group has checked out an infrastructure repository on a new build runner. The configuration declares a provider and a reusable module, but no dependency cache exists. The first job fails because it invokes validation before preparing the directory. The runbook needs a repeatable initialization step and a clear rule for dependency changes.
+:::
 
 ## What you need to know
 
@@ -103,22 +103,37 @@ Suppose a backend endpoint changed because a team is moving state to a new appro
 | Plugin cache | Faster access to previously downloaded providers | Cache is optional and not a substitute for declarations |
 | Upgrade request | New eligible provider selections | Lock file diff and compatibility testing |
 
-## Common pitfalls
 
+### Diagnostic review
+
+### Worked diagnostic: initialization fails at the backend boundary
+
+A new CI runner reports that `terraform init` cannot access the configured remote backend. The diagnostic names an authorization failure for the state container. The provider registry is reachable, and no provider download error appears. A developer proposes deleting `.terraform` and rerunning initialization with a broader cloud role. The evidence points to backend access, but deleting local metadata or widening permissions would not establish which identity the job should use.
+
+Capture the runner identity, backend address and settings, workspace key, Terraform CLI version, exact diagnostic, and initialization log with secret values redacted. Compare the identity used by the successful pipeline run and check the backend service’s audit record for the denied operation. Confirm that the job is in the intended repository and environment and that its identity has only the required backend permissions. If the backend configuration changed, review that change and follow the migration procedure rather than silently initializing against a different state location. If credentials are missing or expired, repair the approved identity reference without printing or committing secret values.
+
+After correcting the specific access issue, rerun initialization and confirm it connects to the intended backend and workspace. Then inspect state context before planning. Initialization may install providers and modules and configure backend access, but it does not create resources. Keep registry errors, module-source errors, and backend errors separate in the runbook because each belongs to a different dependency and owner.
+A useful comparison is to run the same backend initialization from the approved CI identity in a non-mutating diagnostic step and compare only the redacted endpoint, workspace key, and audit result. If local initialization works but CI does not, focus on runner identity and injected configuration rather than the state contents. If both fail with the same backend response, the backend owner should confirm service reachability and configuration. Keep provider installation status separate: a cached provider plugin can make one machine appear healthy while backend access remains broken. Do not copy a local `.terraform` directory into another runner as a substitute for reproducible initialization.
+
+:::predict Evidence: `terraform init` reports a denied request to the configured state container, while provider downloads succeed. What should be inspected before changing permissions or deleting local metadata?
+Check the runner identity, backend settings, workspace key, and backend audit event against a known-good run. Correct only the approved identity or configuration issue, then verify the intended state context.
+:::
+:::warning Common pitfalls
 - **Running validation before initialization on a fresh checkout.** Initialize the intended root directory so provider and module schemas are available.
 - **Assuming the version constraint is the installed version.** Review `.terraform.lock.hcl` to see selected provider versions and checksums.
 - **Using `-upgrade` in every deployment job.** Reserve upgrades for planned dependency changes and review the resulting selections.
 - **Treating reconfiguration as state migration.** Confirm whether state should move and choose the backend action that matches that decision.
 - **Letting a local cache mask incomplete dependency declarations.** Test from a clean runner with repository-controlled inputs.
 - **Ignoring the backend selected by initialization.** Verify state location and environment before planning.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - State the purpose of `terraform init` and place it before validation or planning in a new directory.
 - Distinguish provider constraints from selected versions recorded in the lock file.
 - Identify provider and module retrieval as initialization work.
 - Explain why backend migration and reconfiguration have different effects.
 - Recognize that initialization does not provision infrastructure or establish plan safety.
+:::
 
 ## Summary
 

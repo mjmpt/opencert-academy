@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A consulting group needs a repeatable baseline for a cloud sandbox, a SaaS identity tenant, and an on-premises monitoring endpoint. The teams use different APIs and credentials, but operations wants one review process and clear ownership for each integration. The architect needs to explain how a Terraform workflow spans these environments without claiming that every system behaves identically.
+:::
 
 ## What you need to know
 
@@ -79,18 +79,31 @@ When choosing a split, weigh independent ownership and failure recovery against 
 
 A cross-provider dependency also changes failure handling. If one side succeeds and the other fails, use each provider's read path to establish what exists before rerunning. Terraform state records only objects bound to that root, while the other platform may have completed an operation whose response was lost. Record both outcomes and choose whether to continue, import, or clean up based on ownership and desired state.
 
-## Common pitfalls
 
+### Diagnostic review
+
+### Worked diagnostic: a cross-provider dependency fails after creation
+
+A root module creates an audit role in one provider and then configures a SaaS integration through another. The plan shows the integration depends on an output from the role resource. During apply, the first provider reports success, but the SaaS provider receives an authorization error when it attempts to use the new role. The graph established operation order; it did not prove that the first service had propagated the permission or that the second identity had the required access.
+
+Preserve the Terraform address, provider alias, request identifier, timestamps, and both provider diagnostics. Check the first service’s audit record to establish whether the role exists and which identity created it. Check the SaaS API response and its documented propagation behavior. Do not repeat the whole apply with broader credentials before determining which operation completed. If the permission is still propagating, follow the service’s documented retry or wait behavior. If the identity is wrong, correct the provider configuration or credential reference through review. If the role was created but the second operation failed, run a new plan from current state after diagnosis.
+
+Review the boundary between the two systems: separate provider configurations, credential owners, API permissions, and recovery procedures. Keep the provider alias names aligned with actual account or tenant identity checks. A successful cloud-side API call is not proof of SaaS-side readiness. Record both outcomes under one change identifier so the next operator can tell what was created, what remains, and which owner should act.
+:::predict Evidence: the first provider created the audit role, but the second provider returned an authorization error. What should be checked before retrying?
+Inspect the first provider’s audit evidence, the second provider’s identity and API diagnostic, and documented propagation behavior. Avoid repeating completed operations or broadening credentials until the failure layer is known.
+:::
+:::warning Common pitfalls
 - **Assuming providers make APIs identical.** Authentication, limits, and lifecycle behavior differ.
 - **Expecting cross-provider atomic rollback.** A failed apply may leave successful earlier actions recorded.
 - **Embedding secrets in provider blocks.** Prefer supported environment or identity mechanisms.
 - **Ignoring API ordering.** Express dependencies through references where Terraform needs them.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe the role of providers across cloud and service environments.
 - Recognize shared workflow stages and provider-specific behavior.
 - Explain why a multi-provider apply can partially succeed.
+:::
 
 ## Summary
 

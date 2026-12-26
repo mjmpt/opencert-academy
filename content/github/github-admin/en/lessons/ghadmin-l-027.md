@@ -40,9 +40,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An enterprise maintains several application repositories with similar build, test, and release workflows. Each repository has drifted: one still publishes artifacts on pull requests, another passes a broad token, and a third silently uses an outdated deployment workflow. The platform team wants a shared workflow that repository owners can call without hiding its inputs, secrets, permissions, or version.
+:::
 
 ## What you need to know
 
@@ -121,21 +121,29 @@ The example uses a tag for readability. For production, the team can pin the reu
 | Composite action | A step with `uses` | Callers follow their selected action reference | Step behavior and action dependency pinning |
 | Workflow template | Copied into a repository | Each repository owns its copy | Template updates and local drift |
 
-## Common pitfalls
+:::predict The called workflow is accessible at the pinned reference. The caller grants only read permission, while the deployment job requires write access and the target environment is awaiting approval. What is the correct diagnosis?
+A central platform team publishes a reusable deployment workflow. The evidence must be interpreted with the alert, policy, identity, or network context described above. The administrator should choose the narrowest supported correction, preserve the relevant audit evidence, and verify the outcome against the original symptom. The specific resolution in this case follows from the observed record, not from assumptions about what usually fails.
+:::
 
+:::warning Common pitfalls
 - **Calling a workflow inside `steps`.** Reusable workflows are called at job level; actions run as steps.
 - **Assuming a private workflow is automatically visible.** Configure access in the called repository and allow usage in the caller.
 - **Inheriting every secret by convenience.** Pass only the values the called workflow needs.
 - **Expecting a called workflow to add token permissions.** Its `GITHUB_TOKEN` permissions can only stay the same or become more restrictive.
 - **Using a moving branch without change control.** Pin an approved reference or define how reference updates are reviewed.
 - **Giving deployment credentials to pull request tests.** Separate untrusted validation from privileged jobs and protected environments.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Configure `workflow_call`, inputs, secrets, and caller job-level `uses` correctly.
 - Distinguish a reusable workflow from a composite action and a workflow template.
 - Check access policy, workflow reference, runner availability, and caller context.
 - Pass only required secrets and constrain `GITHUB_TOKEN` permissions.
+:::
+
+## Worked case: evidence to decision
+
+A central platform team publishes a reusable deployment workflow. The first caller repository runs successfully, but a second repository fails when the called workflow tries to access a deployment environment. The team has two competing theories: the reusable workflow reference is unavailable to that repository, or the caller’s permissions and environment rules do not provide the access the job expects. The administrator checks the called repository’s access settings, the exact workflow reference, and the caller’s effective permissions. They compare the failing job’s requested permissions with the caller grant and inspect environment protection requirements. The evidence shows the workflow is available, but the caller does not grant the required deployment permission and the environment requires an approval that the test run never received. The platform owner updates the documented interface and asks the repository owner to grant only the needed permission and complete the environment review. They test with a non-production deployment target before using the production environment. The shared workflow is versioned to a reviewed reference, and callers receive a clear contract describing required inputs and permissions. This prevents a one-repository success from being mistaken for proof that every caller has equivalent authority.
 
 ## Summary
 

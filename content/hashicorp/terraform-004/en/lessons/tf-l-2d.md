@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform team receives an alert after a runner stops during an infrastructure apply. The cloud account contains the new database, but the next plan proposes creating another one. The on-call engineer needs to understand what state records, where it is stored, and why it must be handled as sensitive operational data before taking another action.
+:::
 
 ## What you need to know
 
@@ -91,22 +91,35 @@ In this incident, the backend history shows that the apply's state write did not
 | Plan | Proposed actions from current inputs and state | Whether the proposed ownership decision is approved |
 | Backend history | Which state revisions were stored | Whether a partially completed API operation occurred |
 
-## Common pitfalls
 
+### Diagnostic review
+
+### Worked diagnostic: state points to the wrong workspace
+
+An operator expects a plan to update a managed subnet, but Terraform proposes creating the subnet and several related objects as new. `terraform state list` in the active context does not show their addresses. A teammate’s run record shows that the objects were previously managed from a different workspace using the same configuration. The symptom is consistent with a different state mapping, not proof that the live objects disappeared. Applying this plan could create duplicates or collide with existing names.
+
+Stop before apply. Record the repository revision, backend identity, workspace, state lineage and serial where available through supported commands, provider account identity, and resource addresses from the prior run. Compare the current state context with the team’s authoritative run record. Use read-only cloud inventory to confirm whether the remote objects still exist and who owns them. Do not run `state rm`, `state push`, or import commands as a guess. If the active workspace is wrong, select the authorized workspace and plan again. If state migration or import is genuinely required, follow the documented process with a backup and explicit ownership approval.
+
+Once the mapping is restored, create a fresh plan and confirm the resources are treated as the existing managed objects with only the requested changes. State connects Terraform addresses to remote identifiers; it is not a full live inventory and should be handled as sensitive data. Keep workspace and backend details visible in the run record so the next operator can reproduce the context without exposing state contents.
+:::predict Evidence: the current state lists no subnet addresses, a prior run used another workspace, and live inventory shows the subnet still exists. What should be checked before planning a create?
+Verify the authoritative backend and workspace against the prior run, then use read-only inventory to confirm ownership. Select the correct context or follow an approved state reconciliation process before producing a new plan.
+:::
+:::warning Common pitfalls
 - **Assuming the cloud console is Terraform's inventory.** Compare remote objects with the selected state and configuration addresses separately.
 - **Retrying after an interrupted apply without checking outcomes.** Verify process status, backend history, and remote side effects before another operation.
 - **Inspecting the wrong state file.** Confirm backend and workspace before interpreting local files or state commands.
 - **Hand-editing state JSON.** Use supported Terraform state workflows, preserve a backup, and review the plan afterward.
 - **Sharing raw state for convenience.** State may contain sensitive attributes; provide restricted, minimal evidence instead.
 - **Using force operations to clear uncertainty.** Coordinate with state owners and understand the lock or lineage issue before any override.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe state as the mapping between configured resource instances and remote objects.
 - Distinguish configuration, state, and the platform's full inventory.
 - Predict why missing state can make Terraform propose creation for an existing object.
 - Identify backend and workspace as necessary context for state inspection.
 - Treat import and other state edits as controlled operations followed by plan review.
+:::
 
 ## Summary
 

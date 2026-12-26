@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A developer requests an integration that can label issues across two repositories. A second request is for an OAuth App that wants access to private organization repositories. The security policy requires an owner to review every app that reaches organization data. The administrator must distinguish the request types, compare access with policy, and approve or deny each one with a reason.
+:::
 
 ## What you need to know
 
@@ -107,21 +107,76 @@ For a denied OAuth request, record the missing evidence or excessive scope, noti
 | Typical reviewer | Organization owner | Organization owner or authorized installer under policy |
 | Removal action | Remove organization access and review user authorization and artifacts | Suspend, narrow, or uninstall the installation |
 
-## Common pitfalls
+:::predict The GitHub App request names one repository and asks for issue read plus checks write. The stated task is issue triage, and the requester cannot explain checks write. What should the organization owner decide now?
+An organization owner sees two app requests. The evidence must be interpreted with the alert, policy, identity, or network context described above. The administrator should choose the narrowest supported correction, preserve the relevant audit evidence, and verify the outcome against the original symptom. The specific resolution in this case follows from the observed record, not from assumptions about what usually fails.
+:::
 
+```oca-lab
+{
+  "id": "github-admin-026-case-branch",
+  "type": "branch",
+  "title": "Review the app permission request",
+  "prompt": "Read the complete evidence at each node before choosing. Each decision has one best action and one action to avoid.",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "The GitHub App asks for issue read and checks write in one named repository. The request says its purpose is issue triage, and the requester cannot explain checks write. Choose the review decision.",
+      "choices": [
+        {
+          "label": "Do not approve the request as submitted. Ask for a justified permission set or deny it, retaining only the documented issue access need.",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "The installation waits for a narrower request.",
+          "explain": "Repository selection narrows where access applies but does not justify an unrelated write permission."
+        },
+        {
+          "label": "Approve all requested permissions because the app is limited to one repository.",
+          "verdict": "avoid",
+          "outcome": "The app receives unnecessary permissions on the selected repository.",
+          "explain": "The permission lacks a task justification, so repository scope alone is insufficient."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "The requester revises the request to issue read only, identifies the repository owner, and explains the triage workflow. What is the next review step?",
+      "choices": [
+        {
+          "label": "Verify the revised permission and repository against organization policy, then approve only if the stated owner and need are confirmed.",
+          "verdict": "best",
+          "outcome": "The approved access matches both scope and policy.",
+          "explain": "The revised scope is more appropriate, but approval still requires policy and business need review."
+        },
+        {
+          "label": "Approve without checking policy because the requested permission is now read only.",
+          "verdict": "avoid",
+          "outcome": "Read access may still violate the organization policy.",
+          "explain": "A read-only permission can still expose organization data, so policy review remains necessary."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating personal authorization as organization approval.** Check the organization’s OAuth restriction and request status.
 - **Confusing OAuth approval with GitHub App installation.** Identify the app type before reviewing scope.
 - **Approving every repository by default.** Choose the smallest repository set that supports the approved purpose.
 - **Disabling policy to clear a queue.** Review requests individually or adjust request intake without opening organization data.
 - **Assuming denial of a new request revokes an existing grant.** Review previously approved apps separately.
 - **Forgetting app-created resources during removal.** Check webhooks and dependencies with the app owner.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the app type and the organization access policy that governs it.
 - Compare requested access with the business purpose and repository boundary.
 - Distinguish request intake settings from existing approvals.
 - Choose an appropriate approve, deny, restrict, suspend, or remove action.
+:::
+
+## Worked case: evidence to decision
+
+An organization owner sees two app requests. A GitHub App asks to be installed in one repository and lists read access to issues plus write access to checks. An OAuth App request asks to pass the organization’s access restriction and includes a developer’s explanation that it is needed for a personal editor. These requests are not equivalent: one concerns installation and repository selection, while the other concerns authorization under the organization’s OAuth policy. The owner checks the requested permissions against the business task and confirms which repository the GitHub App needs. The issue triage team needs issue reads, but no evidence supports write access to checks, so the owner requests clarification or denies the installation as submitted. The OAuth request has no team owner, approved use case, or evidence that organization data is needed. It is denied under the organization policy, with a concise reason and direction to submit a scoped business request if the need is legitimate. The owner records the decision and checks whether any existing authorization should be removed. No approval is granted merely because a developer already authorized an app personally; personal consent does not replace organization approval. The review remains focused on documented permissions and scope, not the vendor’s marketing claims.
 
 ## Summary
 

@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional operations team changes a production network module to add a subnet for a new application tier. The pull request is approved, but the release engineer must prove that the proposed run changes only the intended network objects. A speculative plan supports review, while a saved plan is appropriate when a controlled pipeline must apply the reviewed operations.
+:::
 
 ## What you need to know
 
@@ -89,13 +89,85 @@ A useful review separates the operation count from the significance of each oper
 | terraform show FILE | Displays a saved plan in readable form | Artifact inspection |
 | terraform apply FILE | Executes operations recorded in that saved plan | Approved deployment |
 
-## Common pitfalls
 
+### Diagnostic review
+
+### Worked diagnostic: the saved plan targets the wrong workspace
+
+A reviewer approved a saved plan for the staging network. The deployment job is configured to apply the file, but the run log shows the workspace is `production`. The plan summary includes a subnet deletion and no staging resource addresses. A saved plan is an executable record of previously calculated operations; the operator should not assume that a friendly filename or approval comment changes its target. The workspace discrepancy is a stop condition.
+
+Prevent the apply and preserve the plan digest, run ID, source commit, backend identity, workspace output, variable-file identity, and rendered `terraform show` output. Verify the plan’s target through the workflow records and compare it with the staging change ticket. Do not attempt to alter the saved plan or add planning flags to the apply command. If the plan was created in production by mistake, quarantine it and notify the reviewer. Select the staging context, generate a fresh plan, inspect all resource actions, and bind approval to that new artifact. Ensure the apply job uses the same source revision and context and cannot substitute another file.
+
+A plan review should include environment identity, important addresses, action markers, and artifact identity. Store the saved plan in a restricted location because it may contain sensitive values. After apply, verify the intended staging objects through both Terraform state and provider inspection. If the plan and workspace cannot be tied together confidently, the correct decision is to stop and reproduce the evidence, not to infer the target from its filename.
+:::predict Evidence: the approved file is called `staging.tfplan`, but the apply job log says workspace `production` and the plan shows a subnet deletion. What should happen next?
+Block apply and preserve the plan and run context. Verify where it was created; quarantine a mismatched artifact, then generate and review a new plan in staging and bind apply to that exact file.
+:::
+
+```oca-lab
+{
+  "id": "tf-l-3d-saved-plan-wrong-workspace",
+  "type": "branch",
+  "title": "Stop a saved plan with the wrong target context",
+  "prompt": "Use the run record and plan contents to establish the correct target before execution.",
+  "start": "workspace",
+  "nodes": {
+    "workspace": {
+      "prompt": "The approved file is named `staging.tfplan`, but the deployment log says workspace `production` and its plan shows a subnet deletion. What should the operator do?",
+      "choices": [
+        {
+          "label": "Apply because the filename and approval comment both say staging.",
+          "verdict": "avoid",
+          "outcome": "The verified execution context contradicts the filename.",
+          "explain": "Names and comments do not prove which state and operations the saved plan contains."
+        },
+        {
+          "label": "Add `-var-file=staging.tfvars` to `terraform apply` to override the plan context.",
+          "verdict": "avoid",
+          "outcome": "Saved-plan apply executes recorded operations and does not accept fresh planning decisions.",
+          "explain": "Do not try to repair an artifact by adding planning options at apply time."
+        },
+        {
+          "label": "Block execution, preserve the plan and context, verify its origin, then create a fresh staging plan if needed.",
+          "verdict": "best",
+          "outcome": "No destructive operation proceeds while target identity is inconsistent.",
+          "explain": "Bind approval to the exact plan artifact and verified workspace.",
+          "next": "artifact"
+        }
+      ]
+    },
+    "artifact": {
+      "prompt": "A new staging plan is generated. What must be checked before the gated apply consumes it?",
+      "choices": [
+        {
+          "label": "Its source revision, backend, workspace, inputs, resource actions, and digest match the reviewed run.",
+          "verdict": "best",
+          "outcome": "The apply job is tied to the exact reviewed operations and environment.",
+          "explain": "Protect the artifact and prevent substitution between review and execution."
+        },
+        {
+          "label": "The filename matches the prior plan, regardless of digest.",
+          "verdict": "avoid",
+          "outcome": "A reused filename can identify different contents.",
+          "explain": "Use immutable run and artifact identity, not a local name alone."
+        },
+        {
+          "label": "Only that `terraform show` exits successfully.",
+          "verdict": "avoid",
+          "outcome": "Readable output does not establish correct target or acceptable actions.",
+          "explain": "Review the target and each consequential operation against the approved request."
+        }
+      ]
+    }
+  }
+}
+```
+:::warning Common pitfalls
 A speculative plan is useful during code review because it describes the effect of a revision without applying it. It can become stale when configuration, inputs, state, provider behavior, or remote objects change. A saved plan created with -out is the artifact an automation workflow can review and pass to apply. Inspect it with terraform show, protect it because it may contain sensitive data, and bind approval to the same revision and context.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 For an unexpected deletion, follow the resource address into its configuration and compare the relevant key or lifecycle argument with prior state. A rename can appear as destroy plus create unless Terraform can associate the old and new addresses. Decide whether this is a real migration, a key change, or a wrong workspace before approval. The plan's action symbol is a prompt for investigation, not a substitute for impact analysis.
+:::
 
 ## Summary
 

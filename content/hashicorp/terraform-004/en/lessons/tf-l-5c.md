@@ -32,9 +32,10 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional platform team has repeated the same private network and application stack in development, staging, and production. Small hand-edited differences have accumulated, and reviewers cannot tell which values are intentional. The team wants reusable child modules, stable environment keys, and a root module that composes each network with its matching application while keeping separate plans understandable.
+:::
+
 ## What you need to know
 
 ### A module block creates a reusable child configuration
@@ -108,21 +109,89 @@ The authoring sequence is straightforward. Define module interfaces first, call 
 | Local source | Developing modules in one repository | Does CI check out the same layout? |
 | Registry source | Consuming a published release | Is the namespace and version trusted? |
 
-## Common pitfalls
+### Diagnostic follow-up
 
+The plan proposes destroying `module.service["staging"]` and creating a new service instance after the network map gained a `preprod` key. Compare the keys and values of both module `for_each` maps. The service instance set should reflect the intended environments, and each service should consume the network output with the matching key. A missing or renamed key can change addresses or leave a module instance without a corresponding network. Correct the input map or module composition, then inspect every module-prefixed action. Do not apply a plan that accidentally pairs staging with production subnet IDs.
+
+:::predict A module plan replaces the staging service after environment keys changed, and the service consumes network outputs by key. What should be compared before approval?
+Compare both module `for_each` key sets, the network output lookup for each key, and all changed module addresses. Ensure each service maps to its matching network. Review any key migration and reject cross-environment pairings before apply.
+:::
+
+```oca-lab
+{
+  "id": "tf-l-5c-keep-paired-module-insta",
+  "type": "branch",
+  "title": "Keep paired module instances aligned",
+  "prompt": "Review keyed module addresses and outputs before approving environment changes.",
+  "trademark": "Illustrative Terraform administration exercise based on Terraform documentation. OpenCert Academy is independent of HashiCorp.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Network and service modules both use for_each, but the service plan replaces staging after keys changed. What should be compared?",
+      "choices": [
+        {
+          "label": "Replace for_each with count so both modules use the same numeric positions.",
+          "verdict": "avoid",
+          "outcome": "Index identity can shift and obscure environment matching.",
+          "explain": "Stable environment keys make intended pairing visible."
+        },
+        {
+          "label": "Compare key sets, module addresses, and each service lookup of module.network[each.key].private_subnet_id.",
+          "verdict": "best",
+          "outcome": "The check follows identity and matching output across both modules.",
+          "explain": "A renamed or missing key can create a different instance address.",
+          "next": "second"
+        },
+        {
+          "label": "Pass the first network output to every service instance.",
+          "verdict": "avoid",
+          "outcome": "The change can connect environments to the wrong network.",
+          "explain": "Use the matching key for each environment."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The `preprod` network key is new and no service environment is approved for it yet. What should be changed before the plan is applied?",
+      "choices": [
+        {
+          "label": "Apply the network-only change and let Terraform infer service intent.",
+          "verdict": "avoid",
+          "outcome": "Terraform cannot infer business approval from a map key.",
+          "explain": "Make the intended service instance set explicit."
+        },
+        {
+          "label": "Ignore the destroy because the input values appear similar.",
+          "verdict": "avoid",
+          "outcome": "Address changes can affect managed objects even when values look similar.",
+          "explain": "Review state identity and migration needs."
+        },
+        {
+          "label": "Align the service and network key sets with the approved environments, then review the resulting module-prefixed plan for creates, destroys, and correct output pairings.",
+          "verdict": "best",
+          "outcome": "The plan matches only approved environments and makes each dependency visible.",
+          "explain": "Do not apply until staging and production keep their intended network IDs."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Forgetting to initialize after adding a remote module.** Run `terraform init` so Terraform downloads the source.
 - **Assuming module calls apply independently.** They are part of the same Terraform graph and plan unless separated into configurations.
 - **Passing internal resource names across modules.** Export a value through an output and consume it through the module address.
 - **Using unstable `for_each` keys.** Key changes can alter resource addresses. Choose keys that represent durable identities.
 - **Running `-upgrade` without reviewing changes.** New module code can change planned actions. Inspect the plan before applying.
 - **Creating a module for every small block.** A module adds interface and maintenance work. Use it where reuse or ownership justifies the boundary.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Read a module block and identify its source, label, and inputs.
 - Explain how output references connect child modules in the dependency graph.
 - Distinguish repeated module instances created with `count` and `for_each`.
 - Describe initialization and plan review after changing a module source.
+:::
 
 ## Summary
 

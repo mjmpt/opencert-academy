@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software company has six GitHub organizations. A new audit finding says repository administrators can disable certain security features in some organizations, while teams in another organization need a documented exception during a migration. The enterprise owner must set a consistent baseline without interrupting approved work or confusing policy availability with feature activation.
+:::
 
 ## What you need to know
 
@@ -100,20 +100,81 @@ A policy change can have side effects beyond the original request. The owner che
 
 This method is useful beyond one security control. The same sequence applies to base permissions, repository creation, Actions, and other enterprise policies: define the requirement, inspect current configuration, identify scope and authority, select enforcement behavior, make the change, then prove the intended result. The interface and policy options differ by setting, so administrators must use the matching feature documentation rather than assume every policy has identical choices.
 
-## Common pitfalls
+### Evidence review: a policy change with mixed organization settings
 
+An enterprise security owner is asked to require a security feature across four organizations. The current configuration view shows that two organizations already use the feature, one permits local administrators to enable it, and one has a local configuration that differs from the requested enterprise baseline. The request asks for consistent protection, but the owner must understand how the policy will interact with current state before changing it.
+
+One explanation is that the enterprise policy can establish a common boundary while leaving already enabled repository features active. Another is that the policy change may constrain future organization choices without enabling the feature everywhere. A third is that some organization settings need separate review because the enterprise policy allows local configuration. The evidence does not support a claim that applying a policy alone will remediate alerts or create complete repository coverage.
+
+The enterprise owner inventories current configurations, confirms the relevant policy behavior in the cited documentation, and consults each organization owner about exceptions and rollout timing. The change proposal states which decisions are controlled centrally, which remain local, and how existing enabled features are treated. After approval, the owner applies the policy and revisits the organization configuration view. Repository level enablement and alert state are then checked with the responsible security managers. A small pilot can expose an unexpected interaction before all organizations are affected.
+
+If the organization with a differing local setting cannot meet the baseline immediately, the owner records the reason, accountable owner, and review date. The exception stays visible and bounded. The policy report should distinguish “policy applied,” “feature enabled,” and “finding remediated.” Those are separate outcomes. Security operations can then measure actual coverage rather than counting a policy toggle as completed protection.
+
+:::predict ghadmin-l-017-predict After the enterprise policy is applied, which evidence is needed before reporting that all four organizations have the feature active?
+Recheck each organization’s current configuration and repository level enablement with its responsible owner. The policy establishes governance scope, but it does not prove that every repository has the feature enabled or that existing findings are remediated.
+:::
+
+```oca-lab
+{
+  "id": "github-admin-017-security-policy-scope",
+  "type": "branch",
+  "title": "Apply an enterprise security policy with verified scope",
+  "prompt": "Use the organization configuration evidence to choose a policy rollout and verify the resulting coverage.",
+  "start": "inventory",
+  "nodes": {
+    "inventory": {
+      "prompt": "Four organizations have mixed security feature settings. Two already use it, one permits local enablement, and one differs from the requested baseline. What should the enterprise owner do first?",
+      "choices": [
+        {
+          "label": "Apply the policy immediately and report that all repositories are protected because the enterprise setting is enabled.",
+          "verdict": "avoid",
+          "outcome": "Governance is confused with repository coverage",
+          "explain": "Applying a policy does not prove feature activation in every repository or remediation of alerts. The current view already shows differing local states."
+        },
+        {
+          "label": "Review the current configurations with organization owners and document the intended central policy, local choices, and exceptions before applying it.",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "Policy scope and current state are understood",
+          "explain": "The evidence shows mixed configurations. The owner needs to understand existing state and documented policy behavior before concluding what the enterprise setting will enforce."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "The policy is approved and applied. What evidence supports a defensible coverage report?",
+      "choices": [
+        {
+          "label": "Use the enterprise policy change record as the only evidence and close the rollout task.",
+          "verdict": "avoid",
+          "outcome": "Repository state remains unverified",
+          "explain": "The policy record proves a governance change, not the state of each organization or repository. The configuration view and owner checks remain necessary."
+        },
+        {
+          "label": "Check each organization’s current configuration and repository enablement, record exceptions, and assign owners to any uncovered repositories.",
+          "verdict": "best",
+          "outcome": "Policy and operational coverage are reported separately",
+          "explain": "The report must confirm actual enablement and identify ownership gaps. Policy status alone cannot establish repository coverage or alert remediation."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Assuming the enterprise default is enforced.** Review the actual policy state because enterprise policies are unenforced by default.
 - **Treating a permitted feature as an enabled feature.** Verify activation and prerequisites separately.
 - **Overstating which roles are blocked.** Read the role-specific limits of the selected policy and document retained authority.
 - **Changing policy before reviewing organization settings.** Inspect current configurations and plan communication before enforcement.
 - **Leaving exceptions without an owner or review date.** Bound the exception and remove or reapprove it at review.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish an unenforced policy from an enterprise-enforced value.
 - Determine whether a policy governs availability, configuration authority, or actual feature state.
 - Identify the role and organization scope affected by a policy.
 - Use current configuration review and post-change validation to manage impact.
+:::
 
 ## Summary
 

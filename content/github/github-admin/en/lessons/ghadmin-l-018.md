@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail company’s security team finds an exposed credential report and several repositories with overdue code alerts. The enterprise owner needs a defensible way to find the affected repositories, determine whether missing results mean missing risk or missing coverage, and assign remediation without exposing repository details to people who lack access.
+:::
 
 ## What you need to know
 
@@ -91,20 +91,34 @@ Finding: alert type, owner, due date, and incident reference if needed
 Evidence: dated export or audit log reference
 ```
 
-## Common pitfalls
+### Evidence review: an empty security view is not a clean bill of health
 
+In a monthly review, a security manager sees no active alerts for a production repository. The repository inventory marks it as critical, but the manager’s view omits some repository detail. A second repository appears with an alert total of zero, although its code scanning setup was recently changed. A third has a visible secret scanning alert assigned to an owner. These observations are not equivalent. One is an access limitation, one is uncertain coverage, and one is visible remediation work.
+
+The team considers competing explanations for the first empty result. The repository may have no active alerts. The feature may not be enabled, the manager may lack a role that exposes detail, or a filter may hide the repository. For the second, a changed setup may not yet have produced a successful analysis. The owner checks repository inventory, role scope, filters, feature state, and analysis status. A zero in a view is recorded as “no active alert shown under these conditions” until those checks establish broader coverage.
+
+The visible secret alert is routed to its repository owner and handled through the credential response process. The security manager does not place alert content in a broad report. The enterprise owner avoids granting blanket access just to simplify the dashboard; the relevant organization security manager can validate repositories outside the current role. This keeps access proportionate while closing the evidence gap.
+
+For reporting, the team saves the selected filters, viewing role, observation time, and export. It explains that historical metrics can change as repository and alert state changes. When an auditor needs a stable record of a past administrative action, the team uses the appropriate audit evidence rather than treating a dashboard snapshot as immutable. The case therefore produces three separate outcomes: one access question, one feature coverage check, and one alert remediation assignment. Only after those are resolved can the organization characterize coverage with confidence.
+
+:::predict ghadmin-l-018-predict What should the manager verify before interpreting the zero alert count for the recently changed repository as evidence of coverage?
+Verify that the repository is in scope, the manager’s access and filters expose it, the feature is enabled, and a successful current analysis is present. A zero alert count without those checks describes only what the current view shows, not whether the repository was scanned.
+:::
+
+:::warning Common pitfalls
 - **Calling a repository safe because no alert appears.** Confirm feature coverage, permissions, filters, and default-branch scope.
 - **Treating the dashboard as a fixed audit ledger.** Use audit logs for consistent compliance evidence when historical metrics can change.
 - **Giving broad access to explain a missing row.** Check organization roles and route detail review to an authorized security manager.
 - **Assuming a policy activates or fixes a feature.** Verify policy, product availability, enablement, and actual scan activity separately.
 - **Closing an exposed-secret alert without rotating the credential.** Complete containment and rotation through the credential owner’s systems.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Use security overview to find and prioritize repositories with active findings.
 - Recognize that no alert can mean missing coverage or limited visibility.
 - Account for role-based access, filters, and default-branch scope when interpreting dashboards.
 - Separate enterprise policy, feature enablement, detection, and remediation evidence.
+:::
 
 ## Summary
 

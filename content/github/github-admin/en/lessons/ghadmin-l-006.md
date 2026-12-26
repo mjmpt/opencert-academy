@@ -39,9 +39,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A medical-device company is reorganizing its GitHub teams before an audit. A release coordinator needs to manage issues and pull requests in one repository, a security team needs visibility across organizational alerts, and a finance analyst needs billing access without organization administration. The administrator must assign roles at the correct scope and confirm that inherited or direct access does not quietly exceed the request.
+:::
 
 ## What you need to know
 
@@ -61,7 +61,7 @@ Other predefined roles delegate a narrow category. Security managers can view se
 
 Repository roles provide an ordered range for members, outside collaborators, and teams. Read supports viewing and discussion. Triage adds proactive issue, discussion, and pull request management without write access. Moderate provides additional moderation actions without repository write access. Write is for contributors who push to a project. Maintain supports project management without certain sensitive or destructive actions. Admin includes full project access, including sensitive settings and deletion.
 
-The requested task determines the least suitable role, not the person's job title. A coordinator who must label, assign, close, and request reviews may need Triage. A contributor who must push code requires Write. A project manager who changes routine project configuration but should not manage security or delete the repository may fit Maintain. Repository Admin is reserved for people who need the sensitive actions it includes. Check the current permissions table when a task depends on an exact action, because a role label alone is not a complete permission inventory.
+The requested task determines the least privileged suitable role, not the person's job title. A coordinator who must label, assign, close, and request reviews may need Triage. A contributor who must push code requires Write. A project manager who changes routine project configuration but should not manage security or delete the repository may fit Maintain. Repository Admin is reserved for people who need the sensitive actions it includes. Check the current permissions table when a task depends on an exact action, because a role label alone is not a complete permission inventory.
 
 Organization owners can set base repository permissions for all organization members. A base permission can provide access before a team-specific grant is considered. Teams can then organize access across multiple repositories. Direct grants and team-derived grants may overlap. GitHub can flag conflicting access as “Mixed roles,” so an administrator must inspect the sources rather than assuming that the lower-looking assignment controls.
 
@@ -98,21 +98,27 @@ Access review sequence
 
 Offboarding follows the same scope logic. Remove direct repository access and review team membership or organization membership. Removing a person from a team may remove one path while a direct repository grant remains. Conversely, removing organization membership does not automatically erase every credential that can access a repository. The repository documentation warns that a deploy key's private key can continue to read or write according to its settings even after its holder leaves the organization. Include keys and app installations in a complete access review when relevant.
 
-## Common pitfalls
+An operations coordinator needs to label and assign issues in three repositories, but does not need to push code or change repository settings. A team member proposes organization owner access because the coordinator supports multiple projects. That explanation confuses breadth of work with required privilege. Map each requested task to the narrowest role and scope that supports it. Triage can support issue and pull request management without write access, while repository settings and access management require stronger authority. Check whether the duties are performed in every repository or can be granted through a team. Review any existing direct and team grants so the effective access is understood before changing membership. Ask the repository owners to confirm the requested tasks and whether moderation capabilities are needed. Apply the smallest suitable assignment, then validate by viewing the access roster and having the coordinator perform an approved non-destructive task. Do not test permissions by attempting a destructive change. If a task is unavailable, identify the exact missing capability and adjust only that assignment. Record the reason, approver, scope, and review date. The result should let the coordinator complete issue triage while keeping code changes and administrative settings with their owners.
 
+:::predict The coordinator must label and assign issues in three repositories without pushing code. Does that require organization ownership?
+Start with Triage on the three repositories. Check existing team and direct grants, then verify that the coordinator can assign a test issue without gaining permission to push code.
+:::
+
+:::warning Common pitfalls
 - **Granting organization owner for a repository task.** Use a repository role unless the person truly needs organization administration.
 - **Confusing Triage with Write.** Triage manages project conversations but does not allow pushing code.
 - **Assigning security manager without considering source visibility.** The role includes read access to all organization repositories.
 - **Assuming billing roles are interchangeable at organization and enterprise scope.** Assign the role at the account that owns the billing settings.
 - **Assuming offboarding removes credentials such as deploy keys.** Review keys and integrations separately from user roles.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish enterprise, organization, team, and repository role scopes.
 - Match billing, security, moderation, project management, and code contribution duties to roles.
 - Compare Triage, Write, Maintain, and Admin by the actions they allow.
 - Analyze base permissions, team membership, direct grants, and mixed roles.
 - Recognize that removing a user does not necessarily remove every credential-based access path.
+:::
 
 ## Summary
 

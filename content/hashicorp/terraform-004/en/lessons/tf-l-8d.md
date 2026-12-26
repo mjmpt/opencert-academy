@@ -31,8 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A software company wants every infrastructure change reviewed through pull requests. Its first HCP Terraform workspace was created from the UI and receives manual configuration uploads. Engineers now need a repeatable connection to GitHub, while the security team requires narrowly scoped repository access and predictable run behavior. The platform engineer must connect the repository, select the correct working directory and branch behavior, and understand which events create speculative plans or runs.
+:::
 
 ## What you need to know
 
@@ -87,22 +88,30 @@ This checklist is operational documentation, not provider configuration syntax. 
 | Notification integration | Sends run or event information to another service | Who receives failures, and can they act on them? |
 | Policy or run task integration | Adds governance evaluation or external lifecycle checks | What does it evaluate, and what happens when it fails? |
 
-## Common pitfalls
+### Worked diagnostic: locate a missing VCS-triggered run
 
+A pull request changes the payments configuration, but the expected workspace run does not appear. The workspace is connected to the correct repository, while its working directory points to the repository root instead of `services/payments/terraform`. In a monorepo, that path determines which configuration is associated with the workspace. Verify repository authorization, workspace VCS settings, branch selection, and working directory before reconnecting credentials. Correct the directory through the reviewed workspace settings, then use a small approved change to confirm that the intended workspace detects it. Check the plan's account and resource addresses before any merge or apply. A successful connection alone does not establish that the workspace watches the intended root module.
+
+:::predict The VCS connection points to the right repository and branch, but no payments run appears after a change under `services/payments/terraform`. The workspace working directory is the repository root. Which setting should be checked first?
+Check and correct the workspace working directory so it points to the payments Terraform root. Then verify repository authorization and branch behavior with an approved test change, and inspect the resulting plan's target before applying.
+:::
+
+:::warning Common pitfalls
 - **Authorizing every repository by default.** Broad access increases exposure. Grant the narrowest supported scope and review it periodically.
 - **Connecting a repository without setting its working directory.** Monorepos need the path to the intended root module.
 - **Assuming VCS automatically means safe auto-apply.** Review workspace run behavior and approval controls explicitly.
 - **Using an unprotected production branch.** A connection faithfully follows repository changes, including changes lacking proper review.
 - **Confusing notifications with governance.** A message reports an event; it does not block a noncompliant plan unless a blocking control is configured.
 - **Debugging only the provider token.** Wrong branch, repository, directory, or workspace variables can produce the same symptom of an unexpected or missing run.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe how a VCS provider connection associates repository changes with HCP Terraform workspaces.
 - Select the correct repository, branch, and working directory for a workspace.
 - Distinguish VCS-driven runs from CLI-driven workflows.
 - Match VCS, notification, policy, and run task integrations to their distinct roles.
 - Include authorization scope and review behavior in integration design.
+:::
 
 ## Summary
 

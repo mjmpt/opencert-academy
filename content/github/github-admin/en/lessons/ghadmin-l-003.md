@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company uses an identity provider to manage employee access to GitHub Enterprise Cloud. When a new developer joins, the IdP creates the managed account, but the developer cannot see the platform team’s private repositories. An administrator proposes enabling SCIM and assumes this will automatically map all directory groups to GitHub teams. The access team needs to distinguish user provisioning from group-to-team synchronization and establish the right troubleshooting path.
+:::
 
 ## What you need to know
 
@@ -86,21 +86,75 @@ When configuring the mapping, navigate to the enterprise's identity provider gro
 
 When offboarding, determine how the person became an organization member. If an administrator added them manually, the organization membership may require manual removal. If group membership supplied access, remove them from all mapped IdP groups associated with that organization. Suspending the managed account and removing organizational membership are related but distinct actions. Confirm that repository access has ended and preserve the audit trail according to the organization's process.
 
-## Common pitfalls
+A departed employee remains in a GitHub team after the IdP account was disabled. The directory team says provisioning is enabled, while the repository owner believes team synchronization should remove the membership. These are two lifecycle paths with different responsibilities. First inspect whether the organization uses Enterprise Managed Users and whether its supported IdP SCIM integration is configured for provisioning. Then inspect whether the team in question is synchronized from the IdP or maintained directly in GitHub. A successful SAML sign-in proves authentication, not that deprovisioning or group membership synchronization completed. Record the IdP user state, provisioning event status, GitHub account state, team sync indicator, and current repository access. If the person remains an active GitHub organization member, follow the configured lifecycle workflow and verify the resulting membership after the change. If the team is not synchronized, correct the source group or the team’s management model instead of expecting SCIM to repair a manually maintained list. Preserve a before-and-after access record for the owner. The resolution is complete only when the identity lifecycle action and the effective repository membership agree. This case also shows why authentication, account provisioning, and team synchronization need separate health checks.
 
+```oca-lab
+{
+  "id": "github-admin-l-003-case",
+  "type": "branch",
+  "title": "Provisioning and team synchronization",
+  "prompt": "Use the evidence visible in each node to select the best administrative action.",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "The IdP account is disabled, but GitHub still lists the user. The affected team is marked synchronized. What should be verified first?",
+      "choices": [
+        {
+          "label": "Delete the entire team because synchronized teams cannot retain useful membership.",
+          "verdict": "avoid",
+          "outcome": "Unrelated team access is disrupted",
+          "explain": "Deleting the team does not diagnose the user lifecycle event."
+        },
+        {
+          "label": "Inspect the provisioning event and account lifecycle status, then verify team membership after the lifecycle action.",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "Downstream lifecycle evidence is checked",
+          "explain": "A disabled source account alone does not establish that downstream changes completed."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "Provisioning reports success, but the user remains in a second manually managed team with repository access. What resolves the remaining exposure?",
+      "choices": [
+        {
+          "label": "Remove the user through the approved access workflow and inspect direct grants plus manual team membership.",
+          "verdict": "best",
+          "outcome": "Remaining access paths are reviewed",
+          "explain": "The second team is manual, so verify and remove that membership and any direct grants."
+        },
+        {
+          "label": "Repeat the IdP disable and assume every GitHub access path will update.",
+          "verdict": "avoid",
+          "outcome": "Manual membership remains unchecked",
+          "explain": "Provisioning success does not establish that a separate manual team changed."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative GitHub administration exercise. GitHub is a trademark of GitHub, Inc. OpenCert Academy is not affiliated with or endorsed by GitHub."
+}
+```
+
+:::predict Provisioning succeeded, but a manual team still grants repository access. What will close this gap?
+A successful provisioning event cannot remove membership from a separate manually managed team; remove and verify that remaining access path.
+:::
+
+:::warning Common pitfalls
 - **Treating SCIM as a sign-in protocol.** SCIM provisions identity data; SAML or OIDC handles authentication.
 - **Assuming a provisioned account belongs to every team.** Group membership and team mapping must also be correct.
 - **Editing IdP-managed team membership in GitHub.** Make the change in the IdP group that is the source of truth.
 - **Ignoring reconciliation behavior.** Review audit events and allow the documented reconciliation process to update membership.
 - **Connecting a nested team without redesign.** IdP-mapped teams cannot be parent or child teams.
 - **Removing a user from one group only.** Check all mapped groups and any separate manual membership path.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish user lifecycle provisioning from SAML or OIDC authentication.
 - Explain how SCIM-delivered groups synchronize GitHub team and organization membership.
 - Identify where to investigate an account, sign-in, team, or repository access problem.
 - Recognize membership removal behavior and structural limitations of mapped teams.
+:::
 
 ## Summary
 

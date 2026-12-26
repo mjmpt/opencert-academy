@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A release engineering team is moving a package publication credential out of workflow files. The credential belongs to one repository today, while a signing service credential is shared by three approved repositories. The administrator must create both secrets, connect them to the intended jobs, and verify access without exposing either value during the change.
+:::
 
 ## What you need to know
 
@@ -103,21 +103,71 @@ The workflow does not print the variable. Before merging the change, a reviewer 
 
 The administrator validates configuration by listing secret names and scopes, not by trying to read values. A controlled workflow run can confirm that a required secret exists by testing for a non-empty environment variable and emitting only a pass or fail result. The run log is then reviewed for accidental output. If the destination reports authentication failure, rotate or re-enter the value through the approved channel rather than adding a debug `echo`. Finally, record the owner, scope, permitted repositories, workflow reference, and next review date in the credential inventory.
 
-## Common pitfalls
+:::predict A deployment workflow in repository `release-api` reports an empty value for `secrets.DEPLOY_KEY`. The organization secret exists, its repository access policy lists `release-api`, and a separate allowed repository resolves the same secret reference. The failing workflow is a reusable workflow called by a job. What should the administrator verify before recreating or widening the secret?
+Verify explicit secret passing at the reusable workflow call. Secrets are not automatically passed to reusable workflows, so organization policy and the valid reference alone do not prove the called workflow receives the value. Compare the caller's `secrets` mapping with the called workflow's expected secret name, then inspect the run configuration without printing or exposing the value. Recreating the secret risks replacing a correct value, and widening organization access increases exposure without addressing the handoff. The other repository's successful use is evidence that the stored secret and organization policy can work, but it does not prove that this caller passes it. Make the smallest mapping correction, rerun the approved deployment path, and verify successful consumption without logging the secret itself.
+:::
 
+```oca-lab
+{
+  "id": "github-admin-033-case-branch",
+  "type": "branch",
+  "start": "handoff",
+  "nodes": {
+    "handoff": {
+      "prompt": "Evidence: organization secret exists, policy allows `release-api`, another allowed repository resolves it, but a reusable workflow called by `release-api` receives an empty value. What should be checked first?",
+      "choices": [
+        {
+          "label": "Change the organization secret policy to allow every repository.",
+          "outcome": "The change broadens exposure without addressing the missing reusable-workflow handoff.",
+          "verdict": "avoid",
+          "explain": "The current repository is already allowed, so policy breadth does not explain the empty value."
+        },
+        {
+          "label": "Inspect the caller's explicit secret mapping to the reusable workflow and match the expected secret name.",
+          "next": "verify",
+          "outcome": "The check targets the missing handoff while preserving the existing secret and access policy.",
+          "verdict": "best",
+          "explain": "Reusable workflows do not automatically receive secrets. Existing policy and another successful caller make recreation premature."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "Evidence: the caller mapping now names the existing secret, and the deployment run completes without revealing the value in logs. Which verification is appropriate?",
+      "choices": [
+        {
+          "label": "Print the secret in a diagnostic step to prove the value is correct.",
+          "outcome": "The diagnostic would disclose sensitive material and is unnecessary.",
+          "verdict": "avoid",
+          "explain": "Successful consumption can be verified without displaying the credential."
+        },
+        {
+          "label": "Record successful consumption and confirm the secret value was not emitted in logs.",
+          "outcome": "The fix is verified while preserving confidentiality.",
+          "verdict": "best",
+          "explain": "A successful run confirms the handoff; checking logs confirms the value was not exposed."
+        }
+      ]
+    }
+  },
+  "title": "Trace a secret through a reusable workflow"
+}
+```
+
+:::warning Common pitfalls
 - **Typing the value into a command argument.** Use the interactive prompt or another protected input method.
 - **Forgetting the CLI repository context.** Confirm the active repository before setting a repository-level secret.
 - **Granting an organization secret to all repositories by default.** Choose and verify the smallest supported repository access policy.
 - **Referencing a misspelled secret name.** Validate the configured name and fail safely when the value is empty.
 - **Printing environment variables to debug a job.** Emit a presence check or sanitized status instead.
 - **Assuming successful encryption means appropriate access.** Review who can write workflows and which repositories can receive the value.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select the correct UI location or `gh secret set` scope for repository and organization secrets.
 - Configure and verify an organization secret's repository access policy.
 - Use a secret reference in a job or step without printing the value.
 - Diagnose a missing or unavailable secret from its name, scope, and triggering event.
+:::
 
 ## Summary
 

@@ -41,9 +41,9 @@
   "status": "draft"
 }
 ---
-## Scenario
-
+:::brief Scenario
 A regional operations team inherits a production object storage bucket created years ago through a cloud console. A new Terraform configuration must manage it without replacing the bucket or losing its existing data. The change ticket requires an inventory, an import, and a reviewed plan before any normal apply.
+:::
 
 ## What you need to know
 
@@ -107,20 +107,28 @@ A declarative import block associates an existing object with a Terraform resour
 | State move | Changes an existing state address | The object is already tracked at another address |
 | Apply | Creates or updates remote infrastructure | The reviewed plan is approved for mutation |
 
-## Common pitfalls
+### Worked diagnostic: confirm the state owner before import
 
+A production bucket exists in the provider account, but `terraform state list` in the candidate workspace returns no matching address. That absence is limited to the currently selected state; another workspace or tool may own the bucket. Check the provider identifier and query the platform's ownership inventory before importing. If no other owner exists and the team approves adoption, add a resource block at the exact intended address, perform the import with the provider-specific identifier, and inspect the first plan for updates or replacement. Do not treat import success as proof that the HCL matches the bucket's current settings. If another workspace owns it, use a coordinated ownership transfer rather than creating a second state binding.
+
+:::predict `terraform state list` in a new workspace has no bucket address, but the bucket exists in the provider account. Can the team import it immediately?
+Not yet. State absence in this workspace does not prove that the object is unowned. Check the ownership inventory and provider identifier. If adoption is approved, add the resource configuration, import to the exact Terraform address, and review the first plan before applying.
+:::
+
+:::warning Common pitfalls
 - Assuming import also writes a complete resource block. Add and review configuration separately.
 - Using a human-friendly label when the provider requires a different import identifier. Check the resource documentation.
 - Importing to the wrong module path or instance key. Confirm the full Terraform address first.
 - Applying immediately after import without reviewing replacement and update actions. Inspect the plan.
 - Importing an object that another workspace already manages. Establish ownership and inspect state first.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish importing an existing object from creating one.
 - Map the provider-specific identifier to the exact Terraform resource address.
 - Explain why configuration and a post-import plan are still required.
 - Choose import, data source, or state move based on current ownership.
+:::
 
 ## Summary
 

@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A finance analyst receives an invoice that is higher than last month. They need to explain whether the change came from a product, repository, SKU, or usage quantity before asking teams to alter builds. The administrator must reconcile report totals and distinguish gross activity from the amount billed.
+:::
 
 ## What you need to know
 
@@ -91,21 +91,71 @@ A finance review benefits from a small audit trail. Save the report request date
 
 Treat values as reported facts and estimates as estimates. If a team projects next month from recent usage, label the forecast and state the assumption. Do not copy sample prices from a documentation example into a budget; rates, allowances, and agreements can vary. The lesson is to read fields and reconcile scope, not to infer a universal cost from a sample row. Escalate unresolved discrepancies with the reproducible report context so finance or GitHub Support can investigate the same facts.
 
-## Common pitfalls
+:::predict Two reports appear to disagree. The invoice covers the enterprise billing cycle. A detailed usage export is filtered to one organization and calendar month; its rows show 120 minutes, a gross usage amount of 8.00, discount amount 5.00, and net amount 3.00. The summary API query covers the enterprise cycle. Which comparison is valid, and what does the sample row establish?
+The row arithmetic reconciles because 8.00 minus 5.00 equals 3.00, but it cannot be compared directly with the enterprise-cycle summary: account scope and date window differ. Re-run or filter reports so both cover the same billing account and UTC dates, then compare compatible product, SKU, and unit values. The sample establishes only the relationship among those reported amounts; it does not establish the invoice total or a universal rate. Keep minutes separate from storage units and do not infer a workflow cause from a charge row alone. If the aligned totals still differ, retain the exact filters and report context for finance follow-up.
+:::
 
+```oca-lab
+{
+  "id": "github-admin-038-case-branch",
+  "type": "branch",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "Evidence: invoice is enterprise-wide for a billing cycle. Detailed rows cover one organization and a calendar month; summary API covers the enterprise billing cycle. What must be aligned before comparing totals?",
+      "choices": [
+        {
+          "label": "Match account scope and UTC date window, then compare compatible product, SKU, and unit rows.",
+          "next": "amounts",
+          "outcome": "The comparison uses equivalent populations, periods, and units.",
+          "verdict": "best",
+          "explain": "The current reports differ in both account scope and time window."
+        },
+        {
+          "label": "Compare the displayed totals directly because both reports concern GitHub usage.",
+          "outcome": "Different scopes can produce different totals even when each report is correct.",
+          "verdict": "avoid",
+          "explain": "A shared service name does not make the underlying populations or dates equivalent."
+        }
+      ]
+    },
+    "amounts": {
+      "prompt": "Evidence: one detailed row reports gross 8.00, discount 5.00, net 3.00, and quantity 120 minutes. What conclusion is supported?",
+      "choices": [
+        {
+          "label": "The row's arithmetic reconciles, but it does not establish the full invoice total or a universal rate.",
+          "outcome": "The conclusion stays within what the line item proves.",
+          "verdict": "best",
+          "explain": "Gross minus discount equals net for this row; broader totals need aligned report scope."
+        },
+        {
+          "label": "The enterprise owes 3.00 for all usage because that is the row's net amount.",
+          "outcome": "A single filtered line item is incorrectly generalized to the enterprise.",
+          "verdict": "avoid",
+          "explain": "The row is limited to its own scope, period, SKU, and unit."
+        }
+      ]
+    }
+  },
+  "title": "Reconcile the billing period and account scope"
+}
+```
+
+:::warning Common pitfalls
 - **Reading gross usage as the amount due.** Discounts affect the billed net amount. Reconcile gross, discount, and net fields.
 - **Adding quantities with different units.** Minutes, storage-hours, and other SKU units cannot be summed meaningfully. Group by product and unit.
 - **Comparing different date scopes.** Usage dates use UTC and a chart may not align with the billing cycle. Match the report period first.
 - **Assuming the REST endpoint contains every detailed row.** GitHub documents the detailed report as web-interface data. Use the supported report for line-item reconciliation.
 - **Treating a high-use repository as waste.** Usage could be justified by tests or releases. Inspect the workflow and confirm the owner’s requirements.
 - **Ignoring account scope or discounts.** Enterprise and organization views can cover different populations. Keep the scope fixed during reconciliation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify quantity, unit, SKU, gross, discount, and net fields in a usage record.
 - Select summarized or detailed reporting based on the investigation.
 - Reconcile date range, account scope, units, and discounts before explaining a charge.
 - Recognize that detailed reports and REST summaries have different availability.
+:::
 
 ## Summary
 

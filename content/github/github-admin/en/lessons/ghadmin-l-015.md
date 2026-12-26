@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail company adds two acquired engineering organizations to its GitHub Enterprise account. Finance sees a higher invoice and assumes each organization creates a separate license charge. The Actions team also reports increased build usage, while security has assigned additional product licenses to a subset of maintainers. You must explain which costs are license consumption, which are metered usage, and how to verify the reports.
+:::
 
 ## What you need to know
 
@@ -83,20 +83,34 @@ A useful forecast identifies a driver for each line item. A growing engineering 
 
 Assign one owner to review license population and another to investigate metered product trends. Share reports with Finance using the same account scope and dates. If the interface exposes filters or grouped views, save the selections with the report. Ask product owners to explain spikes before making changes that reduce required build coverage or security controls. An optimization is sound only when the service remains fit for its intended engineering and compliance use.
 
-## Common pitfalls
+### Evidence review: explain the invoice before forecasting it
 
+At month end, a finance partner sees a higher GitHub invoice than the prior month. The billing view shows an increase in unique users and separate metered product usage. A project lead also reports that a team enabled an add on, while the infrastructure team incurred customer hosted costs for an Enterprise Server environment. The invoice is one total, but these observations belong to different cost categories. Treating every increase as additional Enterprise user licenses would make the explanation inaccurate.
+
+The billing administrator first compares the license count with the unique users associated with the enterprise, then reviews metered product consumption and any add on license use in their respective views. The administrator asks the project owner for the date and scope of the enablement and compares it with the usage period. For the Server environment, the infrastructure owner supplies the relevant customer cost records because those costs are not transformed into GitHub metered product usage simply by appearing in the same budget discussion.
+
+Several explanations remain plausible until reconciled: new users may account for license growth; a metered feature may account for consumption growth; an add on may have changed its license count; or the apparent difference may reflect billing period boundaries. The evidence should be labeled with the period and source. If an account appears across multiple organizations, the admin checks how unique users are counted before summing organization numbers. A duplicate organization total is not automatically a new enterprise license.
+
+The final report shows the categories separately, names the source view and period for each, and marks any item still awaiting confirmation. Finance can then compare like with like and forecast the appropriate driver. The administrator does not infer a rate or contract commitment from an unexplained total. The billing contact confirms commercial terms through the organization’s approved records. This approach makes the explanation reproducible and helps engineering understand which behavior affected which cost line.
+
+:::predict ghadmin-l-015-predict Which records should the administrator reconcile first to determine whether the increase came from Enterprise licenses or metered consumption?
+Compare the enterprise unique user license count with the billing period’s metered product usage in their separate billing views. Then reconcile the add on report and the Server infrastructure records independently. A single invoice total cannot identify which category changed.
+:::
+
+:::warning Common pitfalls
 - **Counting organization memberships as separate licenses.** Enterprise licensing is based on unique users across the enterprise model.
 - **Combining all charges into a seat estimate.** Separate licenses, metered use, and purchased add-ons.
 - **Comparing different time periods.** Align dates and account scope before drawing a conclusion.
 - **Using a Cloud usage page for Server license reporting.** Select the Server-specific usage report where applicable.
 - **Treating an allowance as unlimited usage.** Check actual usage and the plan’s included allowance for that product.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish unique-user license consumption from organization or repository counts.
 - Separate Enterprise license billing from metered product usage and add-on licenses.
 - Identify the roles and views used to inspect usage data.
 - Recognize that billing models and Server reporting can differ by agreement and deployment.
+:::
 
 ## Summary
 

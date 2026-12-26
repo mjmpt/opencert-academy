@@ -29,8 +29,9 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A software supplier is preparing evidence for a customer audit after two engineers changed teams and a contractor finished a migration. The audit asks who can administer the release repository, when a collaborator was added, and whether access was removed. The administrator must build a defensible picture from current access assignments and recorded events, without treating either source as a complete substitute for the other.
+:::
 
 ## What you need to know
 
@@ -82,20 +83,74 @@ For an unexplained action, avoid jumping from an IP address to an attribution. C
 
 For recurring reviews, schedule a consistent export or stream to an access-controlled log platform. Assign an owner to verify that delivery remains healthy and that the destination retains data for the required period. Limit analysts to the access they need because logs can contain sensitive operational details. Document any API collection’s credential scope, request time, pagination handling, and error state. A partial fetch must not be presented as a complete enterprise review.
 
-## Common pitfalls
+During quarterly review, a manager asks why a former employee appears in an audit event from last month even though the current repository access view shows no access. The security analyst also sees an outside collaborator with current access but no recent event in the selected audit window. These facts are not contradictory: an audit event describes activity at a time, while an access view describes current assignments. First establish the review time range and the repositories in scope. Inspect current direct and team-based grants, then review the relevant audit events with actor, action, repository, and timestamp. Confirm whether the former employee’s event occurred before access removal. Investigate the outside collaborator’s sponsor and business need even if no selected-window event appears; absence of an event is not proof of no access or no risk. Use the appropriate account and organization context, and retain evidence without treating a historical event as a current grant. If a direct grant remains, remove it through the approved access process and verify the current view afterward. If the event predates removal and no access remains, document that timeline rather than reopening access controls speculatively. The review outcome should distinguish current reachability from historical activity and state the time boundary for each finding.
 
+```oca-lab
+{
+  "id": "github-admin-l-008-case",
+  "type": "branch",
+  "title": "Current access and historical activity",
+  "prompt": "Use the evidence visible in each node to select the best administrative action.",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "A former employee has an audit event from last month, but no current repository grant. An outside collaborator has current access and no event in the selected audit window. What distinction should lead the review?",
+      "choices": [
+        {
+          "label": "Treat the former employee event as historical activity and separately confirm the outside collaborator’s sponsor and current need.",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "Historical activity and current access are assessed separately",
+          "explain": "An event records an action at a time; the access view describes current grants. Missing events do not prove missing access."
+        },
+        {
+          "label": "Restore the former employee’s access so the historical event can be reproduced.",
+          "verdict": "avoid",
+          "outcome": "Unneeded access would be reintroduced",
+          "explain": "Historical evidence does not justify restoring access."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "The former employee’s event predates removal, and the outside collaborator’s sponsor confirms a current need. What should the report state?",
+      "choices": [
+        {
+          "label": "State that the audit event proves the former employee can still access the repository.",
+          "verdict": "avoid",
+          "outcome": "The report confuses past activity with present authorization",
+          "explain": "The current access view shows no grant, and the event predates removal."
+        },
+        {
+          "label": "Record the event time and removal evidence, then document the collaborator’s current grant, sponsor, and review window.",
+          "verdict": "best",
+          "outcome": "The report preserves the time boundary for each finding",
+          "explain": "The report separates historical action from current reachability and records the relevant access justification."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative GitHub administration exercise. GitHub is a trademark of GitHub, Inc. OpenCert Academy is not affiliated with or endorsed by GitHub."
+}
+```
+
+:::predict An audit event predates employee removal, but a collaborator still has a direct grant. Which evidence describes access today?
+The former employee event is historical because it predates removal; review the collaborator’s current grant and sponsor independently.
+:::
+
+:::warning Common pitfalls
 - **Using only current access rows to answer historical questions.** Pair current state with scoped audit events.
 - **Treating an audit export as a complete permission snapshot.** Trace base permissions, nested teams, owners, and credential paths.
 - **Assuming a missing event proves an action never happened.** Check event coverage, scope, retention, and query filters.
 - **Attributing an account from a source IP alone.** Treat IP as context and corroborate with identity and token evidence.
 - **Removing team membership but overlooking direct access.** Recheck all permission paths after each remediation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish current authorization evidence from historical audit evidence.
 - Choose search, export, streaming, or API retrieval for the review need.
 - Trace direct, team, inherited, base, and owner access paths.
 - Explain what an audit log can establish and what it cannot prove alone.
+:::
 
 ## Summary
 

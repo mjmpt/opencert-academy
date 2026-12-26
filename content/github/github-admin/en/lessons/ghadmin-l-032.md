@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A company maintains twelve repositories, but only two deploy a service to production. A shared organization secret currently contains a production credential and is available to every repository. The security administrator must narrow access without breaking the approved deployment workflow or assuming that encryption alone prevents misuse.
+:::
 
 ## What you need to know
 
@@ -100,22 +100,26 @@ The example uses a placeholder name, not a credential value. The administrator v
 
 For `release-tools`, the team decides the workflow needs a separate credential, not the same production key. It creates a repository secret with the minimum permissions supported by the destination service. The secret inventory records an owner, purpose, rotation contact, repository, and last review date. The organization secret policy for unrelated test credentials is changed to the specific repositories that still require them. After a successful deployment test, the old shared credential is revoked at its destination and removed from GitHub. Removing a stored value alone does not invalidate a credential already copied elsewhere.
 
-## Common pitfalls
+:::predict A test deployment succeeded, but the production deployment has not started. The production job references the production environment; the environment requires reviewers and holds the deployment secret. The run is waiting for approval, and the workflow has no repository-level copy of that secret. What is the best explanation for the missing value at this point?
+The evidence points to the environment approval gate, not to an absent repository secret. Environment secrets are available to jobs that use that environment, subject to its protection rules. Since the run is waiting for approval, the administrator should verify the deployment's approval state and environment association before changing scope. A repository secret copy would broaden availability and could bypass the intended boundary. Once approved, confirm the job proceeds and that the secret is referenced through the secrets context. If it still is not available, inspect the exact environment name and workflow reference, then compare the job's context use. The test job succeeding does not establish that production should use the same secret scope; it may be using a different environment or no protected value at all.
+:::
 
+:::warning Common pitfalls
 - **Putting every credential at organization scope for convenience.** Use organization scope only when multiple authorized repositories truly need the same value.
 - **Assuming encrypted storage limits workflow access.** Review who can write workflow code and which actions receive the value.
 - **Using a repository secret for a production-only stage.** An environment secret and protection rule can express the release boundary more clearly.
 - **Expecting forked pull requests to receive secrets.** Test untrusted changes without deployment credentials.
 - **Assuming reusable workflows inherit secrets.** Pass only the required values explicitly and review the called workflow.
 - **Relying entirely on automatic masking.** Avoid printing secrets and account for transformed values.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare repository, environment, and organization secret boundaries.
 - Determine how organization repository-access policies constrain a shared value.
 - Explain when environment protection rules gate access to environment secrets.
 - Recognize trigger and reusable-workflow cases where secrets are unavailable or not inherited.
 - Separate stored-secret scope from `GITHUB_TOKEN` permissions.
+:::
 
 ## Summary
 

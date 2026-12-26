@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An operations team has three application tiers with different subnet counts and tags. Earlier changes copied an almost identical resource block for each tier, and one tier missed a security update. The team wants a single input structure that preserves each tier's identity while keeping Terraform's expected data shape clear.
+:::
 
 ## What you need to know
 
@@ -100,20 +100,28 @@ The map key becomes the instance identity. The object value groups the CIDR with
 | `map(object(...))` | Named records | Explicit string keys |
 | `tuple([string, number])` | Fixed positions | Position and per-slot type matter |
 
-## Common pitfalls
+### Diagnostic follow-up
 
+A map of subnet objects produces an unexpected destroy and create for a tier even though its CIDR is unchanged. Compare the old and new `for_each` keys and inspect the full resource addresses in the plan. Terraform uses map keys as instance identity; renaming `stage` to `staging` changes the address and may appear as replacement. Confirm whether the rename is intentional, and use an approved state address migration when preserving the existing object is the goal. Do not switch to list indices as a shortcut, because reordering can move identity between tiers. Validate CIDR overlap separately from address identity.
+
+:::predict A subnet's CIDR is unchanged, but changing a map key from `stage` to `staging` proposes destroy/create. What should be verified before applying?
+Inspect the old and new instance addresses and confirm whether the key rename is intentional. `for_each` keys define identity, so a key change can change the address despite identical values. If the same object should remain managed, plan an approved state address migration and separately validate network values.
+:::
+
+:::warning Common pitfalls
 - Using parallel lists for names and CIDRs risks mismatching elements. Store related attributes in one object per stable key.
 - Relying on list position as durable identity can cause instance address churn. Use `for_each` with meaningful keys when identity is named.
 - Choosing a set when output order matters makes assumptions about ordering. Use a list for ordered data.
 - Assuming a string type validates its semantic format leaves invalid CIDRs to fail later. Add suitable validation.
 - Overusing optional attributes makes the module contract hard to scan. Keep required and optional fields intentional.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish list, set, and map semantics.
 - Read object and tuple constraints by their named or positional fields.
 - Select `count` or `for_each` based on identity requirements.
 - Explain why map keys help stabilize named repeated resources.
+:::
 
 ## Summary
 

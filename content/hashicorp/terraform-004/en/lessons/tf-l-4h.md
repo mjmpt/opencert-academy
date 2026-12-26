@@ -32,9 +32,10 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 During a security review, an engineer finds a database password in a saved plan attached to a ticket. The plan is about to be copied into a broad project archive. The team already operates Vault and can issue short-lived credentials for deployments. The change owner must stop distributing the exposed artifact, choose how Terraform receives the credential, and understand which values remain in plan or state so access controls can be set before the next run.
+:::
+
 ## What you need to know
 
 ### Marking a value sensitive controls display
@@ -110,21 +111,35 @@ Use a saved plan only within the controlled change system. Keep the plan and sta
 | Write-only argument | Avoids retaining the argument value in state | Hides the value from the provider or remote API |
 | Vault secret engine | Controls issuance, access, and lifecycle | Prevents Terraform from persisting a fetched value |
 
-## Common pitfalls
+### Review the attached plan
 
+The release ticket contains two attachments. One is a screenshot of a redacted proposal. The other is the saved plan that the deployment runner will use. A reviewer argues that the screenshot proves both files are safe. The incident lead asks for a decision before the ticket is copied to a wider support group.
+
+Start with the artifact inventory. Identify which job produced the plan, where that job stored it, and which groups could retrieve a copy. Ask the ticket owner to restrict access under the incident procedure. Preserve the access record without printing a credential or attaching another copy. A reviewer who needs to understand the planned infrastructure changes can use a separate, reviewed summary. Leave the executable plan in the controlled deployment system.
+
+The job used a temporary credential. Check its validity period with the credential owner and follow the response process if exposure is suspected. Expiry limits the lifetime of that credential. It cannot remove other sensitive values already recorded in an artifact. Review the state storage permissions and artifact retention rules independently.
+
+For the next run, trace the input through its destination argument. Confirm whether the selected Terraform and provider versions support a nonpersistent path for that argument. Where persistence is necessary, document who can read the stored artifact and how long it remains available. Test the revised workflow with synthetic data before handling another production plan.
+
+:::predict A screenshot hides the password, but the job also uploaded its saved plan to a shared ticket. Can the support team forward both attachments?
+No. Redaction describes what the screenshot shows. The plan can contain the underlying value. Restrict access to the plan, review the exposure with the credential owner and share only a reviewed summary of the relevant changes.
+:::
+
+:::warning Common pitfalls
 - **Equating redaction with non-persistence.** Sensitive marking primarily controls display. Inspect whether the destination argument is persisted.
 - **Committing a Vault token in a variable file.** The token becomes another leaked credential. Use an approved runtime authentication path.
 - **Assuming remote state needs no protection.** Remote backends still require tight read permissions and protected backups.
 - **Passing long-lived cloud keys to every run.** Prefer scoped, time-limited credentials when the platform supports them.
 - **Ignoring provider state behavior.** Trace credentials through data sources and resource arguments before deciding that Vault alone solves exposure.
 - **Printing secrets during troubleshooting.** Verify identity and credential metadata without showing the actual value.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish sensitive display redaction from state and plan persistence.
 - Recognize the use of ephemeral values and write-only arguments where supported.
 - Explain how Vault can supply secrets or dynamic credentials to Terraform.
 - Trace the exposure path from authentication to provider argument and state.
+:::
 
 ## Summary
 

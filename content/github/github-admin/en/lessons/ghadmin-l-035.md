@@ -24,9 +24,9 @@ sources:
   - API endpoints for enterprise audit logs
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company receives a report that a team was removed from a sensitive repository shortly before a release branch changed. The security administrator must establish what happened, who initiated it, and whether the same actor changed other access. A separate service owner asks why an integration began receiving API rate-limit responses. The administrator needs to use the audit trail and usage data as evidence without treating either as a complete record of every system action.
+:::
 
 ## What you need to know
 
@@ -81,22 +81,72 @@ This is case documentation, not a GitHub command or prescribed schema. Keep sens
 
 After the immediate review, define a recurring collection schedule based on the organization's response needs and API limits. Alert on collection gaps and permission failures. Review access to the collector credential and evidence store. Revisit the list of monitored event types when GitHub adds or changes documented audit coverage. A reliable report states both what the records establish and what they do not establish.
 
-## Common pitfalls
+:::predict An access review ticket reports that team `release-maintainers` disappeared from repository `mobile-app` at 14:12 UTC. The enterprise audit search shows a team removal event at 14:12 UTC by an organization owner. A branch update occurred at 14:18 UTC, but no audit event links the same actor to that update. An API integration reports rate-limit responses during the same hour. What can the administrator conclude now?
+The evidence supports that an organization owner removed the team at 14:12 UTC. It does not establish that this actor made the 14:18 branch update or caused the API rate-limit responses. Keep those as separate leads. Export or retain the bounded audit search and its UTC range, then search the branch event with its own actor and repository context. For the API issue, inspect the documented API usage information for the relevant integration and period. An absence of a matching event in one filtered view is not proof that no related action occurred; the query may not cover the event class or time boundary. The next step is to expand each search only enough to answer its own question, preserve the actor and timestamps, and report confirmed facts separately from unresolved correlation.
+:::
 
+```oca-lab
+{
+  "id": "github-admin-035-case-branch",
+  "type": "branch",
+  "start": "event",
+  "nodes": {
+    "event": {
+      "prompt": "Evidence: audit search shows an organization owner removed `release-maintainers` at 14:12 UTC. A branch update occurred at 14:18 UTC, with no evidence yet linking the actor. What is established?",
+      "choices": [
+        {
+          "label": "Attribute both actions to the owner because they occurred six minutes apart.",
+          "outcome": "The conclusion relies on timing alone and assigns unsupported attribution.",
+          "verdict": "avoid",
+          "explain": "Temporal proximity is not evidence that the same actor performed both actions."
+        },
+        {
+          "label": "Record the team removal and actor as confirmed, then search the branch update as a separate event.",
+          "next": "api",
+          "outcome": "Confirmed facts are separated from an unresolved correlation.",
+          "verdict": "best",
+          "explain": "The audit event supports the removal, but the available evidence does not link that actor to the later update."
+        }
+      ]
+    },
+    "api": {
+      "prompt": "Evidence: the integration reports rate-limit responses during that hour. The audit event search concerns repository access changes and contains no API usage measurement. What is the right next evidence source?",
+      "choices": [
+        {
+          "label": "Review the documented API usage information for the integration and matching period.",
+          "outcome": "The rate-limit question is investigated with evidence relevant to API use.",
+          "verdict": "best",
+          "explain": "An access-change audit search cannot by itself establish API consumption or rate-limit cause."
+        },
+        {
+          "label": "Use the team-removal event as proof that the integration exceeded its API allowance.",
+          "outcome": "The evidence types do not support that inference.",
+          "verdict": "avoid",
+          "explain": "The audit event records an access change, not the integration's API usage."
+        }
+      ]
+    }
+  },
+  "title": "Verify a team removal against the audit log"
+}
+```
+
+:::warning Common pitfalls
 - Searching only by a display name when the event records a different actor identifier. Check the event fields and use multiple identifiers.
 - Treating no results as proof of no change. Recheck the time zone, filters, event coverage, and time range.
 - Forgetting to paginate API results. Track pages and flag incomplete retrievals.
 - Treating Git events as equivalent to repository audit events. Request and label the correct evidence stream.
 - Interpreting API request volume without checking client retries, endpoint, and authentication type.
 - Increasing token permissions to address throttling. Reduce needless requests and use caching or backoff first.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose the audit log UI for targeted investigation and API collection for repeatable structured retrieval.
 - Identify actor, action, target, and time as core fields while checking event-specific details.
 - Distinguish administrative audit records from Git activity and client API telemetry.
 - Explain why missing results or high request counts do not prove a complete causal story.
 - Preserve query parameters, time zones, pagination status, and original exports as evidence.
+:::
 
 ## Summary
 

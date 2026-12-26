@@ -32,9 +32,10 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An application team calls a network module and expects the private subnet IDs to appear automatically in the root module. The plan fails because the child requires a region and CIDR inputs, and the application module cannot refer to an internal child resource address. The team needs a clear module contract that passes required values in and exports only the subnet identifiers the caller needs.
+:::
+
 ## What you need to know
 
 ### Each module has its own namespace
@@ -120,21 +121,29 @@ When troubleshooting, inspect the child module's variable declarations and outpu
 | Provider routing | Provider configuration and mapping | `providers` meta-argument | Selects provider instance |
 | Internal resource | Resource block in child | No direct parent reference | Private implementation detail |
 
-## Common pitfalls
+### Diagnostic follow-up
 
+A child module is deploying into the wrong cloud account even though the root passes the expected account name as a variable. Inspect the provider configuration and any alias mapping in the module call. Provider selection is separate from ordinary input variables; passing an account label does not route provider credentials. Confirm the root provider alias and the child `providers` mapping, then review the plan's target account and region before apply. Do not pass credentials as child variables or assume a child can access a root resource by name. Keep the module's data interface separate from provider routing.
+
+:::predict The child module receives the expected account-name input but the plan targets another account. What provider evidence should be inspected?
+Check the configured provider instance, alias, and module `providers` mapping, then confirm the plan's account and region. Ordinary variables carry data; they do not select provider credentials or routing. Avoid passing secrets through module inputs.
+:::
+
+:::warning Common pitfalls
 - **Expecting automatic variable inheritance.** Pass every required child input in the module block.
 - **Referencing a child resource from the root.** Export it with an output, then use `module.label.output`.
 - **Confusing module arguments with provider configuration.** Route provider instances through provider mappings, not credential variables.
 - **Adding outputs for every internal detail.** Export only what callers need to keep the module interface stable.
 - **Assuming a sensitive output is absent from state.** Sensitivity redacts display; state access still requires protection.
 - **Renaming a required variable without checking callers.** Update every call site and review the resulting plan.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace values from a caller argument to a child input variable.
 - Identify why a parent cannot access a child resource directly.
 - Use module outputs to expose selected child values.
 - Distinguish input and output scope from provider configuration mapping.
+:::
 
 ## Summary
 

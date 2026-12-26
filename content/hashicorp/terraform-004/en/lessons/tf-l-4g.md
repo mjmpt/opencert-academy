@@ -32,9 +32,10 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A change request proposes a database subnet at 0.0.0.0/0 and sets the production application tier to one node to reduce cost. The configuration parses, and the cloud provider accepts both values. During review, the platform engineer asks how to make the team's network and availability requirements executable before the deployment window. The change needs checks attached to the right inputs and resources, with clear failure behavior for the approver.
+:::
+
 ## What you need to know
 
 ### Validation is attached to the decision it protects
@@ -118,21 +119,89 @@ Review the plan as a change artifact after conditions pass. `terraform validate`
 | Postconditions | Result property | Blocks dependent work | After result is known |
 | Check block | Ongoing assertion | Warning, operation continues | End of plan or apply |
 
-## Common pitfalls
+### Diagnostic follow-up
 
+The production input `app_nodes = 1` passes variable validation, while the output precondition reports that production requires at least three nodes. Check the diagnostic stage and the rule attached to each decision. The variable rule only permits a broad numeric range, while the precondition encodes the production relationship. If the requirement is a caller input contract, move or add a suitable validation that can evaluate the environment and node count together. If it is a resource-specific assumption, keep a precondition on the relevant resource. Do not replace a blocking rule with a `check` block: a failed check warns and continues.
+
+:::predict A production plan accepts `app_nodes = 1` at variable validation but fails a precondition requiring three nodes. Which contract and rule should be reviewed, and why is a check block not equivalent?
+Compare the environment and node-count input validation with the object precondition and decide where the requirement belongs. A `check` failure only warns and lets the operation continue, so it cannot replace a blocking input rule or precondition.
+:::
+
+```oca-lab
+{
+  "id": "tf-l-4g-choose-a-blocking-terraf",
+  "type": "branch",
+  "title": "Choose a blocking Terraform condition",
+  "prompt": "Distinguish a warning check from a condition that protects a required input.",
+  "trademark": "Illustrative Terraform administration exercise based on Terraform documentation. OpenCert Academy is independent of HashiCorp.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Production with one node passes input validation but fails a precondition. What should be checked?",
+      "choices": [
+        {
+          "label": "Replace the precondition with a check because both contain condition expressions.",
+          "verdict": "avoid",
+          "outcome": "A failed check warns and the operation continues.",
+          "explain": "Keep a blocking mechanism for a required constraint."
+        },
+        {
+          "label": "Remove the rule because the provider accepted the configuration.",
+          "verdict": "avoid",
+          "outcome": "Provider acceptance does not satisfy the team's availability requirement.",
+          "explain": "Make the requirement executable at the appropriate stage."
+        },
+        {
+          "label": "Review the combined environment and node contract and decide whether validation or a resource precondition owns the blocking rule.",
+          "verdict": "best",
+          "outcome": "The reviewer attaches the requirement to the right decision boundary.",
+          "explain": "A check block is warning-only and cannot enforce this requirement.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The rule is a caller contract requiring at least three nodes in production. What should the module do?",
+      "choices": [
+        {
+          "label": "Validate the environment and node count as caller inputs with a clear error, and retain separate resource conditions only for resource-specific assumptions.",
+          "verdict": "best",
+          "outcome": "The failure occurs at the interface where the caller supplied invalid values.",
+          "explain": "Plan again and confirm the blocking diagnostic occurs before provider changes."
+        },
+        {
+          "label": "Move it to a warning-only check and rely on the approver to notice.",
+          "verdict": "avoid",
+          "outcome": "The infrastructure can proceed with an explicitly invalid request.",
+          "explain": "Use variable validation for a blocking input contract."
+        },
+        {
+          "label": "Hard-code three nodes in every resource without validating input.",
+          "verdict": "avoid",
+          "outcome": "The caller contract stays unclear and may be bypassed elsewhere.",
+          "explain": "Validate the provided configuration explicitly."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Putting a resource result rule in variable validation.** Variables may not contain the remote result. Attach a postcondition to the resource or data source that produces it.
 - **Treating a check warning as an enforcement control.** Checks do not stop the operation. Use a precondition or postcondition when a failed assertion must block work.
 - **Assuming every rule runs during plan.** Unknown values can postpone evaluation. Read the diagnostic stage and determine which attributes were available.
 - **Writing vague error messages.** “Invalid configuration” does not help the caller. Name the violated contract without including sensitive values.
 - **Expecting postconditions to undo prior changes.** They can stop downstream work, but already completed provider actions are not automatically reversed.
 - **Using `terraform validate` as a substitute for a plan.** Validation checks syntax and internal consistency. A plan evaluates configuration in a particular run context.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match variable validation, preconditions, postconditions, and checks to their evaluation target.
 - Distinguish blocking failures from warning-only check failures.
 - Identify why an unknown value can defer a rule until apply.
 - Select a condition mechanism that enforces the intended assumption or guarantee.
+:::
 
 ## Summary
 

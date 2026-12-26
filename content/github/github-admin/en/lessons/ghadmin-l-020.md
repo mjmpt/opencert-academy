@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A financial services engineering group has 40 GitHub repositories with different languages and ownership teams. An audit finds that several repositories have no code scanning configuration, and a developer accidentally commits a cloud credential to a test branch. The GitHub administrator needs a rollout that detects code weaknesses and secrets, blocks supported leaks before they land, and gives repository teams a clear way to validate coverage.
+:::
 
 ## What you need to know
 
@@ -85,22 +85,36 @@ Use a test plan that checks settings, workflow results, alert routing, and docum
 | Push protection | Blocks supported secret pushes before they reach the repository | Confirm policy and developer response procedure |
 | Dependabot alerts | Vulnerable dependencies represented in the dependency graph | Confirm graph visibility and alert ownership |
 
-## Common pitfalls
+### Evidence review: enabled scanning with incomplete coverage
 
+The administrator’s rollout report shows that CodeQL default setup is enabled in a repository, but its latest analysis reports a low percentage of files scanned. The repository contains more than one language, and the team recently changed its build process. Separately, secret scanning reports a supported credential alert in a test branch, while Dependabot shows a vulnerable dependency alert. A manager proposes closing all three items after the CodeQL setting is switched on. The evidence shows configuration, coverage, and findings that need separate handling.
+
+For the code scanning gap, the team checks the proposed languages, query suite, initial workflow result, and file coverage information. One explanation is that default setup did not include a language or files needed by the repository. Another is that the changed build process requires a tailored advanced setup. The owner reviews the analysis status and repository requirements before selecting a setup path. The current evidence does not justify claiming complete scanning from the enabled setting alone.
+
+For the credential alert, the credential owner determines whether the value is real and whether it crossed a trusted boundary. If exposed, removing it from the branch is only code cleanup; the owner also revokes or rotates it at the issuing service and follows the incident process. The team does not use a real credential to test push protection. For the dependency alert, the package owner checks the affected dependency and remediation path. These tasks have different owners and different evidence of completion.
+
+The final rollout record has one row per control and finding. Code scanning is marked healthy only after a successful analysis with understood coverage. Secret scanning records alert disposition and credential containment where applicable. Dependency work records an update or justified disposition. The dashboard can now communicate what the controls detected and what remains unresolved. It cannot convert an enabled setting into proof that the repository is secure, nor can a closed alert alone establish that an exposed credential is no longer usable.
+
+:::predict ghadmin-l-020-predict What evidence must the administrator review before marking the enabled CodeQL default setup as adequate for this repository?
+Review the initial workflow result, configured languages and query suite, analysis status, and percentage of files scanned against the repository’s languages and build needs. The enabled setting alone does not establish that the intended source was analyzed.
+:::
+
+:::warning Common pitfalls
 - Assuming an enabled CodeQL configuration means every file was analyzed. Review scan status, language coverage, and errors.
 - Switching setup modes without understanding that default setup can override an existing advanced configuration. Review the transition warning and preserve required workflow behavior.
 - Treating push protection as universal secret detection. It covers supported patterns and surfaces, so maintain other prevention and response controls.
 - Removing an exposed token without revoking it. Rotate or revoke any credential that may have left its trusted boundary.
 - Using a real credential to test detection. Use safe validation methods that cannot expose production access.
 - Treating dependency alerts as code scanning findings. Route them to package and dependency owners with an update or documented disposition.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match a security need to source-code scanning, secret scanning, push protection, or dependency alerts.
 - Select default or advanced CodeQL setup based on repository language and configuration needs.
 - Verify that analyses run and cover the intended code.
 - Explain why push protection blocks a supported secret and how bypasses should be reviewed.
 - Route a detected exposed credential to revocation or rotation, not only code cleanup.
+:::
 
 ## Summary
 

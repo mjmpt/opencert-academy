@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An operations team is adding a firewall rule to an application stack that must use an existing virtual network. The network is owned by a central team and must not be recreated or deleted by the application stack. The author needs a resource for the rule and a data source to look up the shared network, with a clear boundary between ownership and reference.
+:::
 
 ## What you need to know
 
@@ -96,13 +96,21 @@ Ownership decisions should be written down when multiple teams share an environm
 
 This distinction keeps ownership decisions visible in reviews and prevents accidental adoption.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+The plan shows a read for `data.example_network.shared` and a create for `example_firewall_rule.app_ingress`. The application team is expected to own only the rule. Confirm the data lookup resolves the central network name and resource group, and verify the planned rule consumes that exact ID. If the plan proposes replacing or destroying the network, stop: the configuration should be a data block for this ownership model. Check the addresses and state owner rather than assuming that an existing object is already managed by this workspace.
+
+:::predict The plan reads the shared network and creates the rule, but a reviewer sees a proposed network replacement. What should be checked before approval?
+Confirm whether the network is declared as a resource in this workspace or only read as data, and inspect the address and state ownership. For this scenario the shared network stays a data source; the application stack should manage only its firewall rule. A read does not transfer lifecycle ownership.
+:::
+
+:::warning Common pitfalls
 A resource block declares an object whose lifecycle Terraform manages; a data block reads information that another system or configuration owns. If an operator asks Terraform to adopt an existing network, a data source is not a substitute for import because it does not create a managed binding. Conversely, declaring a resource for an object that should remain externally owned can create an unwanted lifecycle claim.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 Data-source results may depend on values that are unknown until apply, so a lookup can be deferred and its attributes remain unknown during planning. A plan that cannot show the final identifier may still be valid, but the dependency should be understood. Prefer a direct resource reference when Terraform manages the producer, and use a data source when querying an independently owned object through the provider's documented lookup.
+:::
 
 ## Summary
 

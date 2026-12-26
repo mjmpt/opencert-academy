@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform group is turning a one-off staging configuration into a reusable module. The current file embeds a CIDR, a project label, and an operator-facing endpoint ID in several places. Reviewers cannot tell which values are caller choices and which are implementation details, so the team needs a clear input and output contract.
+:::
 
 ## What you need to know
 
@@ -101,20 +101,28 @@ The root declares and supplies its own variables, while the child declares varia
 | `output` | Module to caller | Publish a chosen result |
 | `sensitive` | Display behavior | Redact ordinary CLI presentation, not encrypt state |
 
-## Common pitfalls
+### Diagnostic follow-up
 
+A child module reports an unsupported argument after the root caller adds `cidr_block`. Compare the child module's declared variables with the names passed in the module block; root variables are not automatically visible inside the child. Also inspect whether the child output used by the root is actually declared. Correct the interface at the intended boundary, then validate and plan. Do not make the child read a root variable by name or expose internal resources merely to silence the error. Keep any sensitive input out of ordinary output because display redaction does not remove a value from state.
+
+:::predict The module call passes `cidr_block`, but validation says the child does not accept it. What files and contract elements should be compared?
+Compare the module block argument with the child's variable declarations, then inspect the child outputs referenced by the caller. Parent values cross scope only through declared arguments, and child results through declared outputs. Correct the contract and plan before applying.
+:::
+
+:::warning Common pitfalls
 - Assuming root variables are visible in children leads to undeclared values. Pass each input through the module block.
 - Using a default for an environment-specific network can apply the wrong range quietly. Require the caller to choose it.
 - Treating `sensitive` as encryption gives a false security boundary. Protect state and runtime inputs separately.
 - Publishing every resource attribute makes a module interface unstable. Export only values callers use.
 - Setting a variable description without a type leaves the accepted shape unclear. Declare a suitable type constraint.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify how root and child variables receive values.
 - Choose between required inputs and safe defaults.
 - Read a module output reference from a caller.
 - Explain the display limits of sensitive variables and outputs.
+:::
 
 ## Summary
 

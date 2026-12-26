@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software company runs GitHub Enterprise Server on a clustered appliance. Git operations became slow after a storage alert, and Support asks for diagnostic data. The administrator must choose the correct bundle method, protect the production service during collection, and associate the archive with the open case.
+:::
 
 ## What you need to know
 
@@ -91,22 +91,83 @@ After generation, verify that the archive exists and note its size and timestamp
 
 The objective is to generate useful diagnostic data, not to maximize collection. Choose the narrowest bundle that answers the incident question, while preserving the data Support requested. For a production system, the collection plan belongs in the incident record because it may affect resource usage.
 
-## Common pitfalls
+### Evidence review: storage pressure during collection
 
+Consider a ticket from a three node Enterprise Server cluster. At 09:10 UTC, users report slow page loads. The monitoring record shows low free space under `/data/user/tmp` on one node, while the other nodes have more room. The service owner reports that the slowdown began before the support bundle was requested. Support asks for diagnostic data covering the cluster, and the incident lead has approved a collection window after the morning deployment finishes. These facts point to a real operational constraint, but they do not prove that the low space caused the original slowdown.
+
+The admin compares three explanations. First, the bundle may fail because its temporary working area lacks space. Second, collection may add enough I/O pressure to worsen an existing slowdown. Third, the slowdown may have another cause, such as a service or database condition that the requested diagnostics can help investigate. A standard bundle might use fewer resources, but choosing it would conflict with Support’s request for cluster wide evidence. An extended bundle might provide more historical material, yet it also adds collection cost and should not be selected simply because it sounds more complete.
+
+The resolution is to preserve the requested scope while controlling timing and verifying prerequisites. The administrator checks the exact release and topology specific command guidance, confirms available temporary space on the relevant nodes, and asks Support whether the requested cluster bundle needs a particular option. The incident lead coordinates the lower traffic window. The admin records the command or console method, start time, completion result, archive size, ticket association, and destination. If space is still insufficient, collection pauses while the incident lead and Support decide how to proceed. The admin does not delete unrelated files or change production settings to make the bundle fit without an approved plan.
+
+This evidence changes what can be claimed. The low temporary space is an observed risk to collection, not proof of the service outage. A successful bundle means the requested archive was generated, not that the root cause was found. The incident report should distinguish the service symptoms, the per node space observation, the collection outcome, and any warnings. This separation helps Support interpret the material and prevents a diagnostic action from being mistaken for a remediation.
+
+:::predict ghadmin-l-011-predict What should the administrator verify before starting the requested cluster bundle, given low temporary space on one node and a slowdown that predates collection?
+The administrator should confirm the release specific cluster collection procedure and usable temporary space on the relevant nodes, then coordinate the approved low traffic window with the incident lead and Support. The space finding threatens bundle generation, while the earlier onset means the collection cannot explain the original slowdown. Preserve the requested cluster scope unless Support changes it, and record any collection limitation.
+:::
+
+```oca-lab
+{
+  "id": "github-admin-011-support-bundle-decision",
+  "type": "branch",
+  "title": "Resolve a constrained cluster diagnostic request",
+  "prompt": "Use the supplied support request, topology, and capacity evidence to choose the next administrative action.",
+  "start": "capacity",
+  "nodes": {
+    "capacity": {
+      "prompt": "Support requests a cluster bundle for a three node GHES cluster. One node has low free space in /data/user/tmp, and the slowdown began before collection. What is the best next step?",
+      "choices": [
+        {
+          "label": "Run the standalone standard bundle immediately on the node with the most free space and report that the cluster was captured.",
+          "verdict": "avoid",
+          "outcome": "The requested scope is not captured",
+          "explain": "A standalone bundle is not equivalent to the cluster collection Support requested. Choosing a node for convenience can omit cluster evidence and does not resolve the temporary space risk on the relevant nodes."
+        },
+        {
+          "label": "Check the release specific cluster procedure and temporary space on the relevant nodes, then coordinate a collection window with Support and the incident lead.",
+          "next": "scope",
+          "verdict": "best",
+          "outcome": "Collection prerequisites and outage timing are separated",
+          "explain": "The topology and release determine the supported procedure. Low temporary space can prevent collection, and the earlier slowdown means collection is not the initiating cause. Confirm capacity and timing before proceeding."
+        }
+      ]
+    },
+    "scope": {
+      "prompt": "The documented cluster procedure is confirmed, but the constrained node still lacks enough temporary space. What should the administrator do?",
+      "choices": [
+        {
+          "label": "Tell the incident lead and Support that the prerequisite is unmet, preserve the current evidence, and agree on an approved next step before collection.",
+          "verdict": "best",
+          "outcome": "The collection limitation is explicit and reviewable",
+          "explain": "The admin should not silently change scope or remove files. Support and the incident lead can decide whether capacity can be safely restored or whether another approved collection plan is appropriate."
+        },
+        {
+          "label": "Delete old files from the temporary area and retry until the archive completes.",
+          "verdict": "avoid",
+          "outcome": "Unapproved cleanup could affect evidence or operations",
+          "explain": "The available evidence does not establish that the files are disposable. Removing them without an approved plan risks operational impact and weakens evidence handling."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Running a standalone bundle command on a cluster. Use the cluster-aware utility for cluster or geo-replication configurations.
 - Generating an extended bundle before checking disk space. Confirm capacity in `/data/user/tmp` first.
 - Assuming the utility exists on every patch release. Verify the release-specific minimum patch requirements.
 - Collecting the biggest archive without a diagnostic reason. Ask Support which period and type they need.
 - Treating low-priority collection as zero impact. Schedule appropriately and monitor production health.
 - Placing the archive in a broadly accessible folder. Limit access and use the approved support channel.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain what information a GHES support bundle can contain and why it is collected.
 - Distinguish standard and extended bundles by diagnostic coverage and operational cost.
 - Choose cluster-aware collection for cluster or geo-replication deployments.
 - Check version requirements and temporary disk capacity before generation.
 - Associate the requested diagnostics with the correct Support ticket and protect the artifact.
+:::
 
 ## Summary
 

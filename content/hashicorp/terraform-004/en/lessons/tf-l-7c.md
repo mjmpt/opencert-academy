@@ -41,9 +41,9 @@
   "status": "draft"
 }
 ---
-## Scenario
-
+:::brief Scenario
 A CI job reports that a provider operation failed, but the normal error does not explain whether Terraform, the provider plugin, or a request path caused it. The on-call engineer needs a short diagnostic capture, must avoid leaving trace logging enabled, and must keep potentially sensitive details out of the public job log.
+:::
 
 ## What you need to know
 
@@ -109,20 +109,28 @@ Enable detailed logs only for a bounded reproduction. Set `TF_LOG` to the requir
 | TF_LOG_PATH | Selects a persistent log destination | Requires TF_LOG to be enabled |
 | Normal CLI output | Reports routine workflow results | Use first for ordinary failures |
 
-## Common pitfalls
+### Worked diagnostic: distinguish a log path from enabled logging
 
+A provider failure occurs, but the expected debug file is empty. The CI job set `TF_LOG_PATH` to an access-restricted file and never set `TF_LOG`. The path controls persistence; it does not enable detailed logging by itself. Reproduce the failure with the narrowest non-mutating command, set the required verbosity for that single run, and capture the exit status. Unset both variables afterward so later commands do not continue producing detailed output. Treat the log as potentially sensitive even if Terraform marks a value sensitive in normal output. Review it under the team's access and retention rules, redact only according to policy, and remove temporary copies when no longer needed.
+
+:::predict A CI job sets `TF_LOG_PATH` to a protected file, but the file stays empty during a provider error. What setting is missing, and what cleanup is required after a bounded reproduction?
+`TF_LOG` enables detailed logging; `TF_LOG_PATH` only selects the persistent destination. Set the approved verbosity for the smallest non-mutating reproduction, record the result, then unset both variables and handle the log as sensitive data under policy.
+:::
+
+:::warning Common pitfalls
 - Setting TF_LOG_PATH and expecting logs without TF_LOG. Enable logging separately.
 - Leaving TRACE in a developer shell or CI environment. Scope it and unset it.
 - Treating logs as safe because a value is marked sensitive. Review and restrict them.
 - Running apply in production just to capture a failure. Reproduce with a non-mutating operation.
 - Uploading raw logs to unrestricted artifacts. Redact and limit retention.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain the purpose of TF_LOG and TF_LOG_PATH.
 - Choose an appropriate diagnostic scope and verbosity.
 - Treat log files as potentially sensitive.
 - Distinguish diagnostic evidence from a safe infrastructure change.
+:::
 
 ## Summary
 

@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A publishing platform uses a personal access token to refresh metadata for 90 repositories. During a release, the job receives intermittent `403` responses even though its dashboard estimates that it is below the hourly allowance. The platform team proposes replacing the token with a GitHub App and expects a single larger request pool. The administrator must explain which limit applies, how to inspect current status, and why changing credentials alone may not fix the incident.
+:::
 
 ## What you need to know
 
@@ -84,20 +84,28 @@ The release job records the response headers from a failing request. The `x-rate
 
 If the headers instead show `x-ratelimit-remaining: 0`, the job should wait until the UTC time in `x-ratelimit-reset` rather than retrying immediately. If the job uses a GitHub App user token, inspect other PAT and app activity made on behalf of that same user. That distinction prevents teams from blaming a GitHub App installation or raising a support request when the requests actually share a personal budget.
 
-## Common pitfalls
+:::predict Three workers share one GitHub App installation. During a response burst, they retry immediately after rate limit responses, and the logs show repeated identical requests. What change should the integration owner make first?
+A reporting integration begins returning rate limit responses during the morning close. The evidence must be interpreted with the alert, policy, identity, or network context described above. The administrator should choose the narrowest supported correction, preserve the relevant audit evidence, and verify the outcome against the original symptom. The specific resolution in this case follows from the observed record, not from assumptions about what usually fails.
+:::
 
+:::warning Common pitfalls
 - **Equating a higher app limit with unlimited throughput.** Secondary limits still apply to request patterns.
 - **Assuming all GitHub App tokens have installation budgets.** User access tokens follow the user's shared budget.
 - **Using dashboard estimates over response headers.** Use the headers from the actual response for current primary status.
 - **Retrying every `403` immediately.** Distinguish primary exhaustion from secondary throttling and back off.
 - **Adding a GitHub App without reducing waste.** Caching and concurrency controls address the request pattern itself.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare PAT, GitHub App user token, and installation token budget behavior.
 - Interpret rate-limit headers and choose a safe retry time.
 - Recognize that primary and secondary limits are different controls.
 - Recommend workload controls and authentication changes without increasing permissions unnecessarily.
+:::
+
+## Worked case: evidence to decision
+
+A reporting integration begins returning rate limit responses during the morning close. The team initially blames a single user token, but response headers show requests are authenticated as an installed GitHub App. The logs also show bursts from three workers and a retry loop that resends immediately. A separate possibility is a secondary limit caused by request behavior rather than exhaustion of the primary allowance. The administrator correlates timestamps, authentication identity, status, and available rate limit response headers before changing capacity. The records show the workers share an installation identity and retries amplify the burst. The owner adds bounded backoff that respects the response guidance and coordinates polling so workers do not repeat the same request. The team then compares primary and secondary limit evidence on a controlled run. It does not rotate credentials or create extra identities to evade limits. The next business close completes with fewer duplicate requests and no immediate retry storm. The incident record includes before and after request volume and the relevant response evidence. This makes the improvement measurable and gives operators a clear signal if future demand grows enough to justify an architectural change.
 
 ## Summary
 

@@ -32,8 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A retail company runs separate production, staging, and sandbox Terraform configurations. Its HCP Terraform organization has grown from four workspaces to forty, and teams now choose names inconsistently. A production run was queued from a staging directory because two workspaces had nearly identical names. The platform lead must establish boundaries that let teams find their work, apply shared controls, and still keep each independent state and run history distinct.
+:::
 
 ## What you need to know
 
@@ -88,22 +89,57 @@ This text is an inventory convention, not a Terraform configuration file. The op
 | HCP Terraform workspace | Configuration, state, variables, runs, and settings | What lifecycle is planned and applied together |
 | Terraform CLI workspace | A state selection for one CLI configuration | Whether one directory intentionally manages multiple states |
 
-## Common pitfalls
+### Worked diagnostic: move the workspace without moving its state
 
+The commerce team wants `commerce-staging` grouped under a new `commerce` project. Its inventory already records the owner, VCS repository, working directory, branch, and current workspace state. This is an organizational move, not a request to merge state or change the configuration. Move one low-risk workspace, then inspect its project assignment, run history, state identity, integrations, and effective team permissions. Validate access with an intended user and a user who should not have access. Run a speculative plan through the established workflow and compare account, region, and addresses with the change record. If any target differs, stop before approval and correct the workspace settings or ownership record.
+
+```oca-lab
+{
+  "id": "tf-l-8c-project-organization",
+  "type": "branch",
+  "title": "Reorganize a workspace without changing its state",
+  "prompt": "Confirm ownership and integrations before validating the workspace after a move.",
+  "start": "move",
+  "nodes": {
+    "move": {
+      "prompt": "The inventory identifies `commerce-staging` as owned by the commerce team, with its repository, branch, and workspace state recorded. The request is to group it under the `commerce` project. What is the appropriate first change?",
+      "choices": [
+        {"label": "Move the workspace to the project and merge its state with `commerce-prod` so the project has one state boundary.", "verdict": "avoid", "outcome": "Confuse project grouping with state ownership", "explain": "Projects group workspaces; each HCP Terraform workspace retains its own state. The requested organization change does not authorize merging state."},
+        {"label": "Move only the low-risk workspace into the project and preserve its existing configuration and state association.", "next": "verify", "verdict": "best", "outcome": "Apply the requested organizational change only", "explain": "The inventory supports the owner and destination project. Keeping state and configuration unchanged isolates the move from infrastructure changes."}
+      ]
+    },
+    "verify": {
+      "prompt": "The workspace appears in the project. What evidence should be checked before calling the reorganization complete?",
+      "choices": [
+        {"label": "Confirm workspace state and run history, repository and branch, permissions, integrations, and a speculative plan targeting the expected account and addresses.", "verdict": "best", "outcome": "Validate both governance and run context", "explain": "A project move should not alter operational targeting, but settings and access need verification. The plan confirms the configuration still points at the intended infrastructure."},
+        {"label": "Approve the next production run because the workspace name and project now look correct.", "verdict": "avoid", "outcome": "Use display names as proof of target and access", "explain": "Names do not establish effective permissions, repository settings, or target account. Review those settings and the plan before approval."}
+      ]
+    }
+  },
+  "trademark": "Illustrative, simulated HCP Terraform workspace organization exercise."
+}
+```
+
+:::predict The approved inventory maps `commerce-staging` to the commerce team, repository path, and branch. The goal is to group it in the `commerce` project. Should the operator also rename the workspace and change its state during the move?
+No. Change one organizational boundary at a time. Move the workspace to the project, then verify its state, run history, configuration source, branch, integrations, and permissions. Confirm a speculative plan still targets the expected account and addresses before approving a run.
+:::
+
+:::warning Common pitfalls
 - **Treating the two workspace features as the same thing.** HCP Terraform workspaces are remote operational units; CLI workspaces select states in a directory. Identify which feature a task describes.
 - **Assuming a project is a state boundary.** State belongs to each workspace. Project grouping does not combine it.
 - **Using names as access control.** A `prod` suffix does not deny access. Inspect actual permissions.
 - **Creating too many tiny workspaces.** Fragmentation adds coordination and cross-workspace data paths. Align boundaries with independent ownership and lifecycle.
 - **Moving workspaces without checking integrations.** Revisit configuration source, variables, permissions, and consumers after organizational changes.
 - **Trusting a familiar display name before a run.** Confirm the workspace, account, region, and planned addresses in the run details.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish HCP Terraform workspaces from CLI workspaces.
 - Use projects to group related workspaces by portfolio or ownership.
 - Keep independent state and lifecycles in separate HCP Terraform workspaces.
 - Explain why project placement and workspace naming do not replace permission checks.
 - Select a boundary based on ownership, change cadence, and acceptable blast radius.
+:::
 
 ## Summary
 

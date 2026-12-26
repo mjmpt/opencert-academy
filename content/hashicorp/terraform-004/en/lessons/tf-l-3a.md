@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A network operations team must add a private subnet for a service migration. The ticket requires a peer-reviewed preview and a recorded apply result. The operator needs to distinguish authoring, initialization, validation, planning, and applying so that a successful command is not mistaken for proof that the change is safe or complete.
+:::
 
 ## What you need to know
 
@@ -90,16 +90,28 @@ After approval, the authorized operator applies according to the team's standard
 | Plan | What would Terraform change in this context? | Plan with revision and inputs | Approval to make those changes |
 | Apply and verify | Did the approved operation complete and meet service needs? | Apply result plus operational checks | Permanent health after the change |
 
-## Common pitfalls
 
+### Diagnostic review
+
+### Worked diagnostic: a plan was reviewed but a different revision was applied
+
+A change record contains an approved plan for commit `6c8120a`. The deployment log shows that `terraform apply` ran from commit `6c8120b`, which includes an additional variable change. The apply completed, but the service now has a larger instance count than the approved request. The workflow crossed the review boundary: the executed configuration and inputs do not match the evidence that received approval. Success status does not retroactively approve that difference.
+
+Preserve both commits, the reviewed plan artifact and its digest, the run log, workspace, backend, variable-file identity, and resulting state attributes. Check whether the apply was an interactive fresh plan or a saved-plan operation. Identify exactly which operations completed and verify the remote instance count using read-only tooling. Do not rerun apply or manually reduce capacity until the actual state and approved intent are reconciled. The change owner should decide whether a corrective plan is needed; generate it from the current state and the intended revision, then obtain review for the new actions.
+
+Repair the pipeline so the plan and apply jobs use the same immutable revision and variable inputs, and the apply job consumes the exact approved plan artifact when that is the workflow. Make the commit and artifact identifiers visible in logs. A new source commit requires a new plan and review. Keep initialization, formatting, validation, planning, and applying as distinct steps so a successful earlier gate is not mistaken for authorization of later operations.
+:::predict Evidence: approval is for commit `6c8120a`, but the completed apply ran from `6c8120b` with an extra variable change. What should be verified before any corrective action?
+Preserve both revisions, the approved plan, run context, and resulting state. Determine which operations completed, compare them with approved intent, then create and review a fresh corrective plan from current state.
+:::
+:::warning Common pitfalls
 - **Treating a successful validation as deployment approval.** Generate and review a plan in the correct backend and identity context.
 - **Planning with different inputs from the approved change.** Record revision, variables, workspace, and provider identity alongside review evidence.
 - **Ignoring deletions or replacements in a mostly additive plan.** Inspect every action, including dependencies outside the resource named in the ticket.
 - **Applying after the source changed.** Re-plan and obtain fresh review when configuration or material inputs differ.
 - **Assuming successful apply means the service works.** Check the resulting network and application connectivity using operational tests.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Order authoring, initialization, validation, planning, review, and apply by their purpose.
 - Distinguish structural checks from proposed remote actions.
 - Read plan actions for additions, changes, replacements, and deletions.
@@ -107,6 +119,7 @@ After approval, the authorized operator applies according to the team's standard
 - Explain why post-apply operational verification remains necessary.
 
 The operator also records the exact variable source and workspace in the ticket. Reviewers can then distinguish a change to the network design from a run that accidentally selected another environment.
+:::
 
 ## Summary
 

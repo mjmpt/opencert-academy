@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A finance team has three administrators creating nearly identical test networks by hand. Names drift, required tags are missed, and a cleanup request depends on whoever remembers the original setup. The team wants reusable patterns, visible changes, and a controlled way to make exceptions without turning every environment into a bespoke script.
+:::
 
 ## What you need to know
 
@@ -79,18 +79,91 @@ At closeout, record the resulting run identifier or command output and confirm t
 
 For example, a reviewer comparing two proposed plans should first confirm that both were generated from the same commit, workspace, and variable inputs. If those match but the actions differ, inspect state freshness and provider selection next. This comparison turns a vague disagreement into a testable cause. Keep the final approval attached to the plan that the deployment job will consume, and verify the applied revision after the run finishes.
 
-## Common pitfalls
 
+### Diagnostic review
+
+### Worked diagnostic: two operators receive different plans
+
+Two administrators report different results for the same pull request. One plan proposes three changes in the staging account. The other shows several resources as new and proposes deletion of an existing address range. Both ran `terraform plan`, but one command used `staging.tfvars` and the staging workspace while the other used a default variable set and a different backend configuration. The source commit is the same; the execution context is not. Comparing the summaries as if they were equivalent would hide the actual cause.
+
+Stop apply and collect each run's commit, Terraform version, provider lock selection, backend and workspace identity, variable-file names, provider identity result, and plan artifact. Keep secret values out of the comparison. Confirm which context is authorized for the requested change. Then rerun from a clean working directory with the intended inputs and lock file, and bind the plan artifact to that run. Compare resource addresses and actions, not just the operation totals. If two plans still differ under the same recorded inputs, inspect state freshness, external data sources, and provider responses before approval.
+
+For collaboration, define a canonical plan command or pipeline interface and make the target context visible in run output. A module version or branch approval alone does not establish which state will be changed. Keep state locking and one authoritative apply path so separate branches cannot race against the same remote record. The team should be able to reproduce the reviewed plan from the recorded revision and nonsecret inputs.
+:::predict The same commit produced a staging plan for one operator and a production replacement plan for another; their workspaces and variable files differ. Which result can be reviewed?
+Neither plan is interchangeable. Establish the authorized target, rerun with the intended backend, workspace, variables, Terraform version, and locked providers, then review and apply only that plan artifact.
+:::
+
+```oca-lab
+{
+  "id": "tf-l-1b-plan-context-mismatch",
+  "type": "branch",
+  "title": "Compare plans from matching contexts",
+  "prompt": "Resolve a plan disagreement by checking the context that produced each artifact.",
+  "start": "contexts",
+  "nodes": {
+    "contexts": {
+      "prompt": "Two plans for one commit differ. One used staging state and `staging.tfvars`; the other used a default workspace and inputs and proposes replacement. What should happen first?",
+      "choices": [
+        {
+          "label": "Use the smaller plan because fewer operations are usually safer.",
+          "verdict": "avoid",
+          "outcome": "The operation count does not establish the correct target or intent.",
+          "explain": "A small plan can still affect the wrong environment or an important resource."
+        },
+        {
+          "label": "Apply the staging plan because the pull request names staging, even if its run context is unverified.",
+          "verdict": "avoid",
+          "outcome": "The plan artifact may not match the authorized backend and inputs.",
+          "explain": "Verify the actual workspace, backend, inputs, and provider identity recorded for the run."
+        },
+        {
+          "label": "Stop both applies, establish the authorized target, and regenerate one plan with matching recorded inputs and state context.",
+          "verdict": "best",
+          "outcome": "Review proceeds from a single reproducible target.",
+          "explain": "Attach approval to the plan produced for the intended environment and exact revision.",
+          "next": "repro"
+        }
+      ]
+    },
+    "repro": {
+      "prompt": "The intended workspace and inputs are confirmed. What should the team compare before approving the regenerated plan?",
+      "choices": [
+        {
+          "label": "Resource addresses, actions, changed attributes, and provider target against the ticket.",
+          "verdict": "best",
+          "outcome": "The review checks operational scope as well as plan totals.",
+          "explain": "Confirm replacements and deletions individually and preserve the artifact and context record."
+        },
+        {
+          "label": "Only the total count of changes.",
+          "verdict": "avoid",
+          "outcome": "A consequential replacement can be hidden in a small count.",
+          "explain": "Review the action and attributes for each important address."
+        },
+        {
+          "label": "Only the HCL diff, because the plan was generated from the same commit.",
+          "verdict": "avoid",
+          "outcome": "Provider behavior, inputs, and state can change the proposed result.",
+          "explain": "The plan is separate evidence and must be inspected in its actual context."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Copying a module for each environment.** That creates drift; use inputs for intended variation.
 - **Assuming version control prevents concurrent applies.** Protect state and define an apply policy.
 - **Treating a green plan as a guarantee.** Review replacements, dependencies, and external changes.
 - **Using broad inputs without validation.** Reject invalid names or ranges near the module boundary.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain consistency and repeatability benefits of reusable configuration.
 - Recognize review history and plans as collaboration controls.
 - Identify limits involving drift, state, and concurrent operation.
+:::
 
 ## Summary
 

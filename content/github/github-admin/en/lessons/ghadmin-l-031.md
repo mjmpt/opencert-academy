@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional software company reports that its release workflow now takes forty minutes, although the build usually finishes in twelve. Developers see jobs waiting and assume the compiler is slow. The Actions administrator must distinguish queue delay, workflow-step delay, and runner host trouble before changing capacity.
+:::
 
 ## What you need to know
 
@@ -78,21 +78,71 @@ The incident record names the time range, runner labels, affected job, and evide
 
 For a hosted-runner comparison, inspect the setup step and the tool inventory link. If the workflow installs a large dependency on every run, measure that installation step separately. A cache or artifact strategy may help, but should be evaluated with correctness and cache-key boundaries in mind. Record before-and-after runs on comparable commits. Avoid attributing an improvement to a configuration edit when other variables changed at the same time.
 
-## Common pitfalls
+:::predict A release workflow shows 18 minutes queued, then a 4 minute checkout and a 31 minute test step. The self-hosted runner diagnostic log records the runner as connected and ready throughout. A second run on the same runner has a 2 minute queue and the same long test step. Which delay should the administrator investigate first, and what evidence rules out a persistent runner disconnection?
+The first run's unusually long queue is the immediate anomaly, while the connected and ready record argues against a persistent disconnected runner. The 31 minute test step is a separate execution-time concern because it also appears after the second run's short queue. Compare the affected job's timestamps and step logs with the successful run, then inspect the runner diagnostic logs for the queue interval. Do not label all 31 minutes as queue delay or treat one slow run as proof of host capacity failure. The evidence supports two bounded questions: why dispatch waited once, and why the test itself takes roughly the same time on both runs. The runner owner can compare workload and host observations for that interval before changing runner assignment or capacity.
+:::
 
+```oca-lab
+{
+  "id": "github-admin-031-case-branch",
+  "type": "branch",
+  "start": "queue",
+  "nodes": {
+    "queue": {
+      "prompt": "Evidence: one run queued 18 minutes; runner diagnostics show connected and ready throughout. The next run queued 2 minutes. Both runs show the test step lasting 31 minutes. What is the best first diagnosis?",
+      "choices": [
+        {
+          "label": "Replace the runner pool because the test took 31 minutes.",
+          "outcome": "The action confuses execution duration with queue delay and is unsupported by the comparison.",
+          "verdict": "avoid",
+          "explain": "Both runs have the same test duration, so that value does not explain the one-run queue spike."
+        },
+        {
+          "label": "Separate the one-run queue delay from the repeated test duration, then inspect timestamps and runner diagnostics for the queue interval.",
+          "next": "test",
+          "outcome": "The investigation stays tied to the measured queue interval and does not misclassify job execution time.",
+          "verdict": "best",
+          "explain": "The runner was ready and the second queue was short. Investigate the anomalous wait separately from the consistently long test."
+        }
+      ]
+    },
+    "test": {
+      "prompt": "Evidence: the test step is 31 minutes on both runs, while queue time is 18 minutes once and 2 minutes once. What should the administrator ask the workflow owner to compare next?",
+      "choices": [
+        {
+          "label": "Compare the test step logs and workload inputs across the two runs, then check runner host observations during execution.",
+          "outcome": "The follow-up distinguishes a repeatable workload cost from a host-specific execution issue.",
+          "verdict": "best",
+          "explain": "Matching step duration directs attention to test work and host evidence, not dispatch delay."
+        },
+        {
+          "label": "Treat the second run as proof the first run was a permanent runner outage.",
+          "outcome": "The conclusion overstates a single transient queue observation.",
+          "verdict": "avoid",
+          "explain": "The ready state and successful second dispatch do not support a persistent outage."
+        }
+      ]
+    }
+  },
+  "title": "Separate queue delay from job duration"
+}
+```
+
+:::warning Common pitfalls
 - **Treating total run duration as runner execution time.** Compare queue timestamps, job duration, and individual step durations.
 - **Scaling before checking eligibility.** Confirm labels, concurrency, approvals, and available runner status first.
 - **Using an old run as the only baseline.** Compare the same branch, similar input size, and compatible runner image.
 - **Discarding ephemeral diagnostics.** Forward the needed runner logs before the machine is removed.
 - **Turning off TLS verification to make a check pass.** Repair certificate trust or network policy instead.
 - **Posting full logs in a broad channel.** Review logs for sensitive values and share the minimum evidence needed.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish time waiting for an eligible runner from time spent in a job step.
 - Interpret Idle, Active, and Offline self-hosted runner states.
 - Select run logs, runner diagnostics, or host checks based on the observed symptom.
 - Recommend a measured capacity or workflow change only after isolating the delay.
+:::
 
 ## Summary
 
