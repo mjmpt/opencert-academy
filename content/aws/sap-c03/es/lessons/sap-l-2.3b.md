@@ -111,7 +111,7 @@ No. La disminución del retraso es una señal de preparación, no una prueba de 
   "start": "first",
   "nodes": {
     "first": {
-      "prompt": "Un panel de migración muestra que disminuye el retraso de replicación, pero el equipo de aplicaciones no ha validado las escrituras durante el cambio ni confirmado el tiempo de reversión. ¿Está listo el cambio?",
+      "prompt": "El retraso de replicación ya está por debajo del límite acordado. El ticket de migración no incluye resultados de escritura en el destino y el tiempo estimado de reversión supera la ventana restante. ¿Qué debe hacer el responsable del cambio?",
       "choices": [
         {
           "label": "Detén el cambio, valida escrituras representativas y ensaya una reversión cronometrada con una persona responsable designada para decidir si continuar o detenerse.",

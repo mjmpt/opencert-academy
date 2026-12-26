@@ -111,7 +111,7 @@ Não. A redução do atraso é um sinal de prontidão, não uma prova de que o a
   "start": "first",
   "nodes": {
     "first": {
-      "prompt": "Um painel de migração mostra que o atraso da replicação está diminuindo, mas a equipe do aplicativo ainda não validou gravações durante a transferência nem confirmou o tempo de reversão. A alteração está pronta?",
+      "prompt": "O atraso de replicação caiu abaixo do limite acordado. O chamado de migração não contém resultados de gravação no destino, e o tempo estimado de reversão excede o tempo restante da janela. O que o responsável pela mudança deve fazer?",
       "choices": [
         {
           "label": "Suspenda a troca, valide gravações representativas e ensaie uma reversão cronometrada com um responsável definido pela decisão de prosseguir ou não.",

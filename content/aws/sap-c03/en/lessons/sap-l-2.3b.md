@@ -98,7 +98,7 @@ No. Falling lag is one readiness signal, not proof that the application can safe
   "start": "first",
   "nodes": {
     "first": {
-      "prompt": "A migration dashboard shows replication lag falling, but the application team has not validated writes during cutover or confirmed rollback time. Is the change ready?",
+      "prompt": "Replication lag has fallen below the agreed limit. The migration ticket has no target write results, and the rollback estimate exceeds the remaining window. What should the change owner do?",
       "choices": [
         {
           "label": "Hold the switch, validate representative writes, and rehearse a timed rollback with named go/no-go ownership.",
