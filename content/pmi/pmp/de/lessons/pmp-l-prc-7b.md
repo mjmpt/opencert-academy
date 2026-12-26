@@ -65,12 +65,12 @@ Optimieren Sie die Qualitätskosten des Dashboards, schließen Sie die Ablagelü
 6. Messen Sie das Kostenbuch im nächsten Quartal erneut und streichen Sie unwirtschaftliche Aktivitäten.
 
 ```text
-cost of quality ledger (extract, annual)
-prevention 20000, appraisal 30000, internal failure 45000, external failure 60000
-total 155000, external failure is 39 percent of total
-decision: add 15000 prevention, automated flag and reconstruction checks
-sustainability: avoided repeat runs and clinician hours logged per release
-compliance: change history migrated, gate filing check live
+Qualitätskostenbuch (Auszug, jährlich)
+Prävention 20000, Bewertung 30000, interner Fehler 45000, externer Fehler 60000
+Gesamt 155000, externer Fehler 39 Prozent des Gesamtwerts
+Entscheidung: 15000 zusätzliche Prävention, automatisches Kennzeichen und Rekonstruktionsprüfungen
+Nachhaltigkeit: vermiedene Wiederholungsläufe und Klinikstunden je Release protokolliert
+Compliance: Änderungshistorie migriert, Prüfablage des Gates aktiv
 ```
 
 Das Kostenbuch macht die Optimierung arithmetisch statt rhetorisch. Externe Fehler von 60000 gegen 50000 für Prävention und Prüfung belegen, dass Fehler derzeit teuer eingekauft werden. Die Umschichtung von 15000 wird im nächsten Quartal am selben Kostenbuch geprüft. Die Migration der Änderungshistorie schließt den Auditbefund an der Ursache.

@@ -63,12 +63,12 @@ Assicuri la conoscenza sulla stagione delle tempeste dai due operatori in pensio
 6. Registri la conoscenza residua incompleta come rischio tracciato, con sessioni nominate di richiamo come mitigazione.
 
 ```text
-critical knowledge log (extract)
-storm pump sequencing: consequence flooding, holders 2, retirement day 35
-fallback on telemetry loss: consequence service loss, drill passed by 3 successors
-oldest section valve quirks: consequence unsafe operation, partially explored
-mitigation: call back sessions booked, paired shifts through storm season
-glossary: 84 terms confirmed by both operators
+registro conoscenza critica (estratto)
+sequenziamento pompe storm: conseguenza allagamento, holder 2, ritiro giorno 35
+fallback in caso di perdita telemetry: conseguenza perdita servizio, drill superata da 3 successori
+anomalie valvole sezione più vecchia: conseguenza operation non sicura, esplorata in parte
+mitigazione: sessioni di richiamo fissate, turni in coppia durante la stagione storm
+glossario: 84 termini confermati da entrambi gli operatori
 ```
 
 Il registro concentra lo sforzo per conseguenza, così la conoscenza di prevenzione delle alluvioni è trasferita prima e collaudata più duramente. Il risultato dell'esercitazione conta più dei conteggi documentali: i successori hanno eseguito il fallback senza aiuto nello strumento reale. L'elemento valvola parzialmente esplorato resta visibile come rischio invece di essere nascosto dietro una milestone di passaggio completata e le sessioni di richiamo danno al progetto una mitigazione datata.

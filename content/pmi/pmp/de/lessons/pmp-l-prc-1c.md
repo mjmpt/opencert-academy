@@ -65,12 +65,12 @@ Führen Sie Lieferrhythmus und Entscheidungsdatenset für das Museumsprogramm ei
 6. Prüfen Sie die Rückverfolgbarkeit: Ziehen Sie fünf aktuelle Entscheidungen als Stichprobe und bestätigen Sie jede in einer aktualisierten Planzeile.
 
 ```text
-decision pack (extract, month 4)
-decision 1: exhibit dwell time 40 percent below target
- options: redesign interaction (cost 85k, 6 weeks), reallocate space, accept with events
-recommendation: redesign, funded from retained contingency
-definition check: spend on commitment basis, finance and build aligned
-action: integrated plan v4 issued, budget baseline updated
+Entscheidungspaket (Auszug, Monat 4)
+Entscheidung 1: Verweildauer an der Ausstellung 40 Prozent unter Ziel
+Optionen: Interaktion neu gestalten (Kosten 85k, 6 Wochen), Fläche neu zuweisen, oder mit Veranstaltungen akzeptieren
+Empfehlung: neu gestalten, aus der zurückgehaltenen Reserve finanziert
+Definitionsprüfung: Ausgaben auf Verpflichtungsbasis, Finance und Bau abgestimmt
+Maßnahme: integrierten Plan v4 ausgeben, Budgetbaseline aktualisieren
 ```
 
 Das Paket verwandelt drei widersprüchliche Anekdoten in eine einzige nachvollziehbare Entscheidung. Die Abweichung der Verweildauer trifft mit Ursachen und bepreisten Optionen ein, sodass der Sponsor auswählt statt bloß reagiert. Die Definitionsprüfung beendet den Ausgabenstreit dauerhaft über das Datenwörterbuch. Die Neuausgabe als Version v4 beweist, dass die Entscheidung tatsächlich im Plan angekommen ist.

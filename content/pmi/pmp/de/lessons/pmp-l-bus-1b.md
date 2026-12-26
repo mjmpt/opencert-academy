@@ -69,12 +69,12 @@ Bauen Sie Eskalationspfade und Schwellenwerte für das Eisenbahnprogramm auf und
 6. Überprüfen Sie Eskalationskennzahlen vierteljährlich und verschärfen Sie Schwellenwerte bei wiederholt verspäteten Meldungen.
 
 ```text
-escalation thresholds (extract)
-schedule: gate predecessor variance over 5 working days, escalate region to programme in 5 days
-cost: control account variance over 2 percent, escalate with forecast
-safety evidence: any gap at gate, same day to programme board and regulator liaison
-quality: defect escapes above agreed rate for 2 consecutive weeks
-replay: equipment shortage triggers at week 2, options priced before week 4 accounts
+Eskalationsschwellen (Auszug)
+Terminplan: Abweichung eines Gate-Vorgängers um mehr als 5 Arbeitstage, Eskalation von der Region an das Programm innerhalb von 5 Tagen
+Kosten: Abweichung des Kostenkontos über 2 Prozent, Eskalation mit Prognose
+Sicherheitsnachweise: jede Lücke am Gate noch am selben Tag an das Program Board und die zuständige Aufsichtskontaktstelle melden
+Qualität: durchgerutschte Fehler über der vereinbarten Rate in 2 aufeinanderfolgenden Wochen
+Neubewertung: Geräteknappheit löst in Woche 2 aus, Optionen vor der Abrechnung in Woche 4 bepreisen
 ```
 
 Die Nachstellung beziffert die Verbesserung der Governance: Derselbe Mangel tritt vier Wochen früher zutage, solange Umsetzung und Miete noch bewertet und verfügbar sind. Dimensionsspezifische Schwellenwerte respektieren, dass Sicherheitsnachweise keine Toleranzbänder abwarten können, während Kostenabweichungen verhältnismäßig behandelt werden. Die Messung der Zeit von der Erkennung bis zur Entscheidung macht Eskalation selbst überprüfbar. So erkannte der Vorstand, dass sein grünes Paket Schweigen statt Gesundheit gemeldet hatte.

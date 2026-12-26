@@ -65,12 +65,12 @@ Preparare la rappresentazione direttiva e condurre la sessione di risoluzione pr
 6. Concordare questa settimana una norma di supporto visibile, come riepiloghi scritti o orari flessibili, e pubblicarla al team.
 
 ```text
-steering note (team voice, week 12)
-estimate: fraud screening 6 to 10 weeks, driver is vendor test environment
-request: environment 3 weeks earlier, anonymised data v1
-session decision: anonymise early sample, compliance check day 2
-criteria: date risk first, regulatory safety as gate
-support norm: written summaries within 1 hour of decisions
+nota steering (voce del team, settimana 12)
+stima: fraud screening 6 to 10 settimane, driver ambiente di test vendor
+richiesta: ambiente 3 settimane prima, dati anonimizzati v1
+decisione sessione: sample anticipato anonimizzato, compliance check giorno 2
+criteri: prima il rischio data, sicurezza regolamentare come gate
+norma supporto: riepiloghi scritti entro 1 ora dalle decisioni
 ```
 
 La nota direttiva preserva l'intervallo e la dipendenza, rendendo la decisione dello sponsor informata anziché teatrale. La decisione della sessione unisce l'osservazione della tester junior alla verifica di conformità senior, risultato che nessun gruppo avrebbe raggiunto da solo. La norma di supporto converte bisogni diversi in una regola pubblicata, così che i membri possano contarvi senza negoziare eccezioni private.

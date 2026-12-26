@@ -65,12 +65,12 @@ Costruire il registro di conformità per la linea di confezionamento: requisiti,
 6. Riesaminare il registro ai gate progettuali e aggiornare le minacce man mano che fornitori e modelli di organico si consolidano.
 
 ```text
-compliance register (extract)
-food safety hygiene: legal, design review by specialist, threat late equipment cleanability
-labelling and allergens: legal, artwork approval gate, threat retailer artwork later than approval
-machinery conformity: regulatory, documentation language in purchase clause
-agency working time: legal, shift pattern approval by labour advisor
-retailer audit code: contractual in effect, traceability records designed into line
+registro di conformità (estratto)
+igiene sicurezza alimentare: legale, design review dello specialista, rischio di pulibilità tardiva dell’attrezzatura
+etichette e allergeni: legale, gate di approvazione artwork, rischio di artwork retail successivo all’approvazione
+conformità macchinari: regolamentare, lingua della documentazione inserita nella clausola di acquisto
+orario di lavoro del personale interinale: legale, pattern turni approvato dal consulente del lavoro
+codice audit retailer: contrattuale e in vigore, record di tracciabilità progettati nella linea
 ```
 
 Il registro tratta il codice del distributore al suo peso reale. Funzionando come licenza commerciale, riceve un'azione progettuale anziché un'improvvisazione nella settimana dell'audit. Ogni minaccia nomina il meccanismo, come le clausole d'acquisto che omettono la lingua documentale, trasformando la prevenzione in una modifica d'appalto invece che in uno slogan formativo. La classificazione per conseguenza permette al team di concentrare gli specialisti dove si concentrano davvero sanzioni e ricavi.

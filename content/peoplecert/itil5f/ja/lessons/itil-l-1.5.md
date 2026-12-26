@@ -1,14 +1,30 @@
 ---
 id: itil-l-1.5
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.5]
 lang: ja
 title: "サービスの関係と関係者の役割"
 summary: "サービスの関係と、その内部で説明責任を担う役割を説明します。"
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Digital product and service management concepts", "value creation"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["A shared understanding of how value is defined and delivered", "Measurable performance and informed decision-making"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief ケース
 病院グループが3つのクリニックITチームを1つのサービス組織に統合しています。各クリニックのスーパーユーザーは依然としてお気に入りの技術者に電話し、財務パートナーはリスクの高い週末変更を受け入れたのは誰かを尋ね、サプライヤーのアカウントマネージャーは、コントラクトマネージャーが誰も追跡できない遅延を引き起こしたと主張しています。新しいサービスディレクターには、プレッシャーの中でも崩れない役割の明確さが必要です。決定がすべてのグループを一度に横切るとき、誰が提供し、誰が消費し、誰がスポンサーとなり、誰が供給し、アウトカムを所有するのは誰かを示す必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -50,11 +66,14 @@ summary: "サービスの関係と、その内部で説明責任を担う役割�
 6. そのマップをサービスレコードに公開し、紛争中の変更決定をそこにリンクします。
 
 ```text
-service: clinic workplace and scheduling support
-consumer: clinic users and managers
-provider: merged IT service organisation
-supplier: device and network vendors
-owner: named service owner accepts risk
+病院統合後の診療予約サービスの役割分担
+- サービスは診療所の業務環境と患者予約のサポート。
+- 利用者は地域の診療所の職員と運営責任者。
+- 提供者は統合後の病院の IT サービス部門。
+- 供給者は通信事業者と医療用端末のベンダー。
+- 最高執行責任者がスポンサーとして年間予算を承認する。
+- 運用変更のリスクを受容できるのは臨床システムの Service Owner のみ。
+- 隔週で成果を共同評価し、週末の変更については承認を記録する。
 ```
 
 このマップは、説明責任ある経路を可視化することで、お気に入りの技術者パターンを終わらせます。横の会話は助言として依然として有用ですが、決定は指名された役割を通じて移動します。週末変更に関する財務の質問は、リスクの受け入れが、その場にいた者ではなく役割に属するため、追跡可能な答えを得ます。
@@ -66,20 +85,24 @@ owner: named service owner accepts risk
 | サプライヤー | 契約された要素を供給する | サービスオーナーと間違えられる |
 | サービスオーナー | アウトカムとリスクの判断を所有する | 支援役割の間に埋没する |
 
-## よくある落とし穴
+:::predict 金曜午後のoutageでworkstation vendorが月曜までaudit logを迂回するtemporary workaroundを提案しました。vendor account managerが病院の代わりに承認できますか？
+いいえ。supplierは案と技術影響を提示できますが、運用とcompliance riskを受け入れる権限は社内のaccountable Service Ownerにあります。必要に応じてclinicalとgovernanceの関係者に相談します。
+:::
 
+:::warning よくある落とし穴
 - **個人的なネットワークが役割に置き換わること。** お気に入りの連絡先は監督を壊し、証拠を残しません。
 - **サプライヤーとプロバイダーを混同すること。** 契約された要素は消費者のアウトカムを所有しません。
 - **リスクの受け入れを隠すこと。** 週末の決定には、消費者のリスクを受け入れた指名された役割が必要です。
 - **期待を文書化しないこと。** 真実の私的なバージョンは、インシデント中に紛争として表面化します。
 - **年次だけをレビューすること。** 遅いドリフトは、年次会議が気づく前に高くつきます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 行動を判断する前に、プロバイダー、消費者、サプライヤー、スポンサー、オーナーの役割を列挙します。
 - 最も声の大きい参加者ではなく、サービスオーナーの役割にリスクの受け入れを割り当てます。
 - レビューのリズムと共有指標を備えた管理資産として、関係レコードを扱います。
 - シナリオが追跡可能性を強調するときは、横道の決定を退けます。
+:::
 
 ## まとめ
 

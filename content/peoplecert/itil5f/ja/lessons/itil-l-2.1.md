@@ -1,14 +1,30 @@
 ---
 id: itil-l-2.1
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-2.1]
 lang: ja
 title: "4つのディメンションと全体的なマネジメント"
 summary: "プロダクトとサービスのマネジメントの4つのディメンションと、全体的なアプローチを説明します。"
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["four dimensions", "Organizations and People"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The ITIL Value System and its role in translating opportunity and demand into value", "The four dimensions shaping digital product and service management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief ケース
 小売チェーンが新しいアプリを通じてセルフチェックアウト修理をローンチしましたが、店舗では依然として紙のフォームが並び、技術者は部品を欠き、サプライヤーのヘルプデスクは異なるチケットコードを使っています。売上が1週間改善しましたが、その後苦情が戻ってきました。オペレーションディレクターは、健全なアプリがなぜ店舗で失敗したのかを尋ね、改善リードは、答えには別のアプリパッチではなく、人、ワークフロー、テクノロジー、パートナーが共に関与していると主張しています。このレビューでは、次のインシデントのための実践的なチェックリストとして、4つのディメンションが必要です。
+:::
 
 ## 知っておくべきこと
 
@@ -38,6 +54,56 @@ summary: "プロダクトとサービスのマネジメントの4つのディメ
 
 検証には、行ったばかりの変更に関する記憶ではなく、新鮮な観察が必要です。小売の4ディメンションレビューに関するチケットレコードを再度開き、変更前の値、実施したアクション、変更後の値を同じフィールドで比較します。直後の結果だけでなく、永続性も確認します。間違った場所に保存された設定、間違ったグループに付与されたロール、間違ったサービスレコードにリンクされた文書は、ざっと目にしただけでは合格してしまい、次の監査や次のインシデントで失敗します。隣接する項目も横目で確認します。サプライヤーレコードが変更されたなら、サービスの消費者レコードが現在有効な契約を指していることを確認します。価値ストリームマップが変更されたなら、所有者と現在のステップ数がチームのボードと依然として一致していることを確認します。プラクティスガイドが更新されたなら、ローカルの手順が新しいバージョンを指しており、もはや誰も所有していないダウンロード済みのコピーを指していないことを確認します。参照した正確な情報源、日付、成功を証明したフィールドを記録しておくことで、レビュアーは再度ログインを求めることなく、その確認を繰り返すことができます。その習慣によって、もっともらしい回答が証拠に変わります。証拠こそ、2つの選択肢がどちらも役立ちそうに聞こえても、提示された目標、範囲、制約に一致するのが1つだけである場合に、試験の選択肢が評価するものです。
 
+## インタラクティブな判断演習
+
+```oca-lab
+{
+  "id": "itil-l-2-1-four-dim-branch",
+  "type": "branch",
+  "title": "4つのdimensionを均衡させる",
+  "prompt": "store self-checkout修理を1つのsystemとして改善する判断を2回行います。",
+  "trademark": "説明用のサービス管理演習。ITILはPeopleCertの登録商標です。OpenCert AcademyはPeopleCertと提携または承認されていません。",
+  "start": "d1",
+  "nodes": {
+    "d1": {
+      "prompt": "complaintが増え、mobile UIを30秒速くする案が出ています。一方、技術者に部品がなく、vendor故障codeも拒否されています。どう対応しますか？",
+      "choices": [
+        {
+          "label": "store operation、app engineering、dispatch、parts supplierを集め、初回修理完了を共有目標にして4 dimensionの弱点を同時に直す",
+          "outcome": "dimension横断の復旧",
+          "verdict": "best",
+          "explain": "UIだけを最適化してもstaffing、dispatch、supplier mismatchは解消しません。",
+          "next": "d2"
+        },
+        {
+          "label": "先にmobile UIを資金化し、紙formを即時停止する",
+          "outcome": "技術だけの局所最適",
+          "verdict": "avoid",
+          "explain": "部品遅延とcode拒否が続くため、storeはworkaroundを続けます。"
+        }
+      ]
+    },
+    "d2": {
+      "prompt": "4つのdimensionごとに独立した部署とKPIを設ける案です。採用しますか？",
+      "choices": [
+        {
+          "label": "はい。4つの部署が各自のmetricを最適化する",
+          "outcome": "組織siloを再現",
+          "verdict": "avoid",
+          "explain": "dimensionは診断の視点であり、別組織ではありません。"
+        },
+        {
+          "label": "いいえ。Service Ownerがoutcomeを所有し、4 dimensionでteam横断reviewする",
+          "outcome": "system全体のgovernance",
+          "verdict": "best",
+          "explain": "securityとspeedなどのtrade-offをtotal valueに照らして明示的に決めます。"
+        }
+      ]
+    }
+  }
+}
+```
+
 ## 実践での進め方
 
 小売インシデントレビューを4つのディメンションすべてに通して実施し、1つの共同アクション一覧を作成します。
@@ -50,11 +116,12 @@ summary: "プロダクトとサービスのマネジメントの4つのディメ
 6. 共有アウトカム指標とレビュー日を備えた、弱いディメンションごとに1つの共同修正を合意します。
 
 ```text
-outcome: repair completed at first visit
-people: store cover and technician skills
-process: ticket codes and parts flow aligned
-technology: app records visible to technicians
-partners: parts and help desk commitments checked
+四次元checkout復旧記録:
+- 組織と人材: ピークシフトに15分の再教育を実施し、シフトごとに店舗triage leadを指名
+- 情報と技術: 技術者向けmobile viewに、直近3件の店舗故障とlive asset IDを表示
+- partnerとsupplier: 12種類の故障コードを統一し、地域hubに予備scannerを事前配置
+- value streamとprocess: ticket triage時に自動起動する単一の受付から部品dispatchまでの流れ
+- 共有アウトカムの証拠: 初回訪問修理率 >= 85%、紙のworkaroundフォーム廃止
 ```
 
 このレビューは、アプリだけの物語を止めます。各ディメンションが、1つの検証可能な弱さと1つの修正を提供し、すべて初回訪問完了に結び付けられます。その共有アウトカムにより、店舗にキューが残る間にディメンション所有者が勝利を宣言することを防げます。
@@ -74,12 +141,16 @@ partners: parts and help desk commitments checked
 - **抵抗について店舗を責めること。** 抵抗は、しばしば実際のディメンションの弱さを報告しています。
 - **ディメンションを別々にレビューすること。** ディメンション間の相互作用が、ほとんどのサービスの失敗を引き起こします。
 
-## 試験のポイント
+:::predict security認証を強めてcompliance scoreは100%改善しましたが、rush hourの手動login画面が4つ増え、storeのcheckout queueは2倍になりました。4 dimensionを均衡させた管理ですか？
+いいえ。Information and Technologyのsecurityだけを局所最適化し、PeopleとValue Streamsのoutcomeを損ねています。SSO badge tapなどでsecurityを保ち、忙しい職員へ過度な遅延を転嫁しない設計が必要です。
+:::
 
+:::exam-lens 試験のポイント
 - 4つのディメンションすべてを名指し、修正を選ぶ前に各ディメンションにおける失敗を特定します。
 - 単一ディメンションの指標ではなく、総アウトカムで選択肢を判断します。
 - ディメンション全体を通して、アウトカムの所有権をサービスオーナーに留めます。
 - ディメンションのサイロを、誤答のパターンとして扱います。
+:::
 
 ## まとめ
 

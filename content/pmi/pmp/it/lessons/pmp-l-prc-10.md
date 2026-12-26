@@ -63,12 +63,12 @@ Chiuda la fase uno di digitalizzazione rispetto a criteri scritti, con validazio
 6. Archivi i record, tenga la retrospettiva e trasferisca le lezioni negli atti dei processi aziendali.
 
 ```text
-closure checklist (extract, phase 1)
-criteria met: scanning volumes accepted, portal live, defects below threshold
-conditions: 2 operator posts to fill by month 2, metadata format agreed day 30
-approval: sponsor signed, operations signed with staffing condition, users accepted
-transition rehearsal: support playbook run, metadata sample consumed by phase 2 team
-concluded: supplier settled, accounts reconciled, records archived, retrospective held
+checklist chiusura (estratto, fase 1)
+criteri soddisfatti: volumi scansione accettati, portal live, difetti sotto soglia
+condizioni: 2 posizioni operator da coprire entro mese 2, formato metadata concordato giorno 30
+approvazione: sponsor firmato, operations firmato con condizione staffing, utenti accettato
+prova transizione: playbook supporto eseguito, sample metadata usato dal team phase 2
+concluso: supplier saldato, account riconciliati, record archiviati, retrospective svolta
 ```
 
 La checklist mostra la chiusura come verifica invece che cerimonia. Le condizioni sono esplicite e datate, così il rischio di personale operativo è posseduto prima che la pressione del go live culmini. La prova generale di transizione dimostra che i riceventi possono operare e consumare, cosa che i soli documenti non dimostrano mai. La conclusione finanziaria e di approvvigionamento sta accanto all'approvazione, prevenendo la coda comune in cui un progetto chiuso continua a generare fatture e richieste di record per anni.

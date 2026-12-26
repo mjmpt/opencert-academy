@@ -65,12 +65,13 @@ Definieren Sie den Umfang der Patientenakte, testen Sie seine Grenzen mit den St
 6. Prüfen Sie die ersten drei Ergänzungswünsche gegen die Basislinie und dokumentieren Sie die Ergebnisse im Umfangsprotokoll.
 
 ```text
-scope baseline v1 (extract)
-included: registration, scheduling, clinic notes, 2 named interfaces
- excluded: waiting room displays, billing prompts, referral letters, text reminders
-assumptions: clinic workstations ready, network capacity per survey dated March
-acceptance: sponsor, 4 clinic leads, supplier, dated week 7
-borderline test: 10 items classified, 3 moved from assumed included to excluded
+Scope-Baseline v1 (Auszug)
+Enthalten: Registrierung, Terminplanung, Kliniknotizen, 2 benannte Schnittstellen
+Ausgeschlossen: Wartezimmeranzeigen, Abrechnungshinweise, Überweisungsschreiben, Erinnerungen per Kurznachricht
+Annahmen: Klinikarbeitsplätze bereit, Netzwerkkapazität gemäß Erhebung vom März
+Abnahme: Sponsor, 4 Klinikleitungen, Lieferant, datiert auf Woche 7
+Grenzfallprüfung: 10 Punkte klassifiziert, 3 von angenommen enthalten zu ausgeschlossen verschoben
+
 ```
 
 Die Basislinie verwandelt den Streit aus Monat neun in ein Nachschlagen in Woche sieben. Die Ausschlussliste ist der schützende Kern: Jede beliebte Ergänzung wurde vorab benannt und ausgegrenzt, sodass Anfragen nun ehrlich als Änderung mit Optionen eingehen. Die Zahl der Grenztests beweist, dass die Einigung konkret geprüft wurde. Datierte Freigaben aller drei Entscheidungsrollen machen die Basislinie belastbar.

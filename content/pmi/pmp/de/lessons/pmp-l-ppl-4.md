@@ -65,13 +65,13 @@ Bauen Sie Identifikation, Analyse und maßgeschneiderte Einbindung für das Hoch
 6. Überprüfen Sie die Analyse am Entwurfs-Gate und dokumentieren Sie jede Prioritätsänderung mit Begründung.
 
 ```text
-stakeholder analysis (extract, gate 2)
-water utility asset manager: power high, interest high, need design data access
-tailor: engineering workshop, asset data on table, monthly
-farmers union spokesperson: power medium, interest high, need field maps and compensation
-tailor: evening sessions, plain language maps, answers before modelling
-regulator case officer: power gate, interest low, need evidence pack
-tailor: statutory submission timetable
+Stakeholderanalyse (Auszug, Gate 2)
+Asset Manager des Wasserwerks: hoher Einfluss, hohes Interesse, benötigt Zugriff auf Designdaten
+Ansprache: Engineering-Workshop, Assetdaten auf dem Tisch, monatlich
+Sprecher der Bauernvereinigung: mittlerer Einfluss, hohes Interesse, benötigt Feldkarten und Entschädigung
+Ansprache: Abendsitzungen, Karten in einfacher Sprache, Antworten vor der Modellierung
+Fallbearbeitung der Regulierungsbehörde: Gate-Einfluss, geringes Interesse, benötigt Nachweispaket
+Ansprache: gesetzlicher Einreichungsterminplan
 ```
 
 Die Analyse löst Organisationsnamen in verantwortliche Personen mit klaren Bedürfnissen auf. Der Eintrag zum Versorger erklärt, warum Junior-Teilnahme scheiterte: Der Kanal erreichte das Entscheidungsrecht nie. Der Eintrag zu den Landwirten verbindet hohen Bedarf mit einem erreichbaren Format, während die Aufsichtsbehörde den Genehmigungstakt schützt.

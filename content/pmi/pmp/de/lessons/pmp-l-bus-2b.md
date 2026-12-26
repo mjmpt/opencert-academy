@@ -65,12 +65,12 @@ Reagieren Sie auf die Voraudit-Lücken der Verpackungslinie mit Folgenanalyse, K
 6. Schließen und testen Sie jede Lücke erneut, bis alle Restpunkte bei null oder einer genehmigten Ausnahme liegen.
 
 ```text
-compliance measurement (extract, pre opening)
-requirements sampled: 42, fully evidenced 35, partial with dates 5, noncompliant 2
-traceability: mock recall 6 hours to identify pallets, target 2, line held from operation
-labelling: 1 family artwork pending approval, family held from listing
-roster: 2 weeks breach calculated, pattern revised, system alert live
-residuals: 3 items under interim controls with expiry dates
+Compliance-Messung (Auszug, vor der Eröffnung)
+Stichprobe der Anforderungen: 42, vollständig belegt 35, teilweise mit Terminen 5, nicht konform 2
+Rückverfolgbarkeit: Probe-Rückruf brauchte 6 Stunden, um Paletten zu finden; Ziel 2; Linie bleibt außer Betrieb
+Kennzeichnung: Freigabe für 1 Artwork-Familie ausstehend, Familie bleibt von der Listung ausgeschlossen
+Dienstplan: Überschreitung über 2 Wochen berechnet, Muster überarbeitet, Systemwarnung aktiv
+Restpunkte: 3 Punkte mit befristeten Kontrollen und Ablaufdaten
 ```
 
 Die Messung ersetzt Eröffnungsoptimismus durch einen belegten Stand. Die Zeit des simulierten Rückrufs macht Rückverfolgbarkeit zu einem Nachweisurteil statt zu einer Entwurfsabsicht, und das Zurückhalten der Linie folgt konsequent aus der Folgenanalyse. Übergangskontrollen halten Restrisiken gesteuert und terminiert statt vergessen. Der Vorstand entscheidet mit offenen Augen: 35 Anforderungen belegt, sieben Punkte nach Folgen gewichtet gesteuert, null Punkte verborgen.

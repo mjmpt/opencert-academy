@@ -65,12 +65,12 @@ Bereiten Sie die Vertretung im Lenkungsausschuss vor und leiten Sie die Probleml
 6. Vereinbaren Sie diese Woche eine sichtbare Unterstützungsnorm wie schriftliche Zusammenfassungen und veröffentlichen Sie sie im Team.
 
 ```text
-steering note (team voice, week 12)
-estimate: fraud screening 6 to 10 weeks, driver is vendor test environment
-request: environment 3 weeks earlier, anonymised data v1
-session decision: anonymise early sample, compliance check day 2
-criteria: date risk first, regulatory safety as gate
-support norm: written summaries within 1 hour of decisions
+Lenkungsausschussnotiz (Teamstimme, Woche 12)
+Schätzung: Betrugsprüfung 6 bis 10 Wochen, Treiber ist die Testumgebung des Lieferanten
+Antrag: Umgebung 3 Wochen früher, anonymisierte Daten v1
+Sitzungsentscheidung: frühe Stichprobe anonymisieren, Compliance-Prüfung an Tag 2
+Kriterien: Terminrisiko zuerst, regulatorische Sicherheit als Gate
+Supportregel: schriftliche Zusammenfassungen innerhalb von 1 Stunde nach Entscheidungen
 ```
 
 Die Lenkungsnotiz bewahrt Bandbreite und Abhängigkeit, wodurch die Entscheidung des Sponsors fundiert statt inszeniert ist. Die Sitzungsentscheidung verbindet die Beobachtung des jungen Testers mit der Compliance-Prüfung der erfahrenen Kräfte. Die Unterstützungsnorm macht unterschiedliche Bedürfnisse zu einer veröffentlichten Regel statt zu geheimen Ausnahmen.

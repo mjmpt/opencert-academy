@@ -1,14 +1,30 @@
 ---
 id: itil-l-3.4
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-3.4]
 lang: ja
 title: "移行の活動"
 summary: "提供物を安全に実利用へ移す移行の仕事を説明します。"
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["The product and service lifecycle", "operation, delivery and support"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief ケース
 学校グループが、夏休み中に試験時間割を新しいプラットフォームへ移行しています。構築は5月にテストに合格し、職員のトレーニングは6月に終わり、サプライヤーは7月に準備完了を宣言しています。8月の登録では、欠けた教室データ、テストされていないアクセシビリティチェック、旧システム向けに書かれたヘルプデスクスクリプトが露呈します。移行マネージャーは、機能のテストがサービスの移行と同義ではなかった理由と、どの準備証拠が実稼働日をゲートすべきだったかを説明しなければなりません。
+:::
 
 ## 知っておくべきこと
 
@@ -50,11 +66,12 @@ summary: "提供物を安全に実利用へ移す移行の仕事を説明しま�
 6. 登録を通して早期ライフサポートを毎日人員配置し、その後アウトカム指標に照らして逓減させます。
 
 ```text
-gate evidence: data reconciled, accessibility passed, support trained
-peak test: registration volumes and scripts
-rollback: rehearsed trigger and owner
-supplier cover: confirmed for registration window
-early life: daily checks until outcomes stable
+再構築したTransition準備checklist (試験時間割):
+- data gate: 教室と受験者のtableを100%照合し、学校registrarが署名
+- peakとaccess: 登録ピークの2倍で負荷試験し、支援screen readerの確認に合格
+- support gate: 新しいhelp desk scriptを稼働し、上位10件のincident訓練を実施
+- rollback gate: fallback triggerを訓練し、go/no-go権限を持つService Ownerを指名
+- early life: 登録週に毎日ELS huddleを行い、安定5日後にのみ縮小
 ```
 
 再構築された計画は、準備をディメンション全体にわたる証拠として扱います。データ、人、プロセス、テクノロジー、パートナーのカバーが、それぞれその日付をゲートします。早期ライフサポートは、最初の登録週を公的な失敗ではなく監督付き学習に変え、学校が最もプレッシャーのかかる瞬間に使うサービスへの信頼を守ります。
@@ -66,20 +83,24 @@ early life: daily checks until outcomes stable
 | プロセス | 現在のスクリプトとロールバック | 古い回避策の復活 |
 | パートナー | 確認されたピークカバー | サプライヤーエスカレーション遅延 |
 
-## よくある落とし穴
+:::predict vendor QAが機能test 100%合格したため、launch前のsupport script更新とrollback訓練は不要だとsponsorは主張します。不足している準備領域を2つ挙げてください。
+People/Process準備 (support script更新とdesk訓練) とTransition risk control (rollback triggerとownerの訓練) です。機能testだけでは繁忙時の利用者復旧やfallbackをsupportが実行できる証拠になりません。
+:::
 
+:::warning よくある落とし穴
 - **機能テストと準備を同一視すること。** 実利用には、データ、人、プロセス、パートナーの証拠も必要です。
 - **カレンダーにゲートを上書きさせること。** 証拠のない日付は、楽観主義を実稼働リスクに変換します。
 - **ユーザーを訓練してサポートを訓練しないこと。** スクリプトが新しいサービスに遅れると、ヘルプデスクは公に失敗します。
 - **ロールバックリハーサルを省くこと。** リハーサルされていないロールバックは、ピーク需要時に即興となります。
 - **ローンチ時に注意を終わらせること。** 早期ライフサポートは、不信が定着する前に移行ノイズを捕らえます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - すべてのシナリオで、移行準備と構築テストを分けます。
 - 人、プロセス、情報、テクノロジー、パートナー全体にわたる証拠で実稼働日をゲートします。
 - ロールバックをリハーサルし、そのトリガーと所有者を名指します。
 - リスクと利用ピークに合わせた早期ライフサポートに資金を付けます。
+:::
 
 ## まとめ
 

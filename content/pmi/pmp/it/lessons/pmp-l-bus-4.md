@@ -65,13 +65,13 @@ Rimuovere gli impedimenti dell'automazione di laboratorio e convertire i rischi 
 6. Chiudere le criticità solo su evidenza che l'impatto è terminato e aggiornare il registro rischi con le conseguenze effettive.
 
 ```text
-impediment and issue board (extract)
-P1 environment access 9 days: standard environments pre approved, wait under 1 day
-driver: vendor analyser spec, escalation via account manager, date day 10
-P1 integration engineer leave: borrowed capacity 3 days weekly, cross training started
-issue I-07 consumables: split order placed, second supplier qualifying
-issue I-08 engineer absence: workstream replanned around cover roster
-weekly reassessment: flow impact ranked, 2 interventions replaced
+board impedimenti e issue (estratto)
+P1 accesso ambiente, 9 giorni: ambienti standard pre-approvati, attesa sotto 1 giorno
+driver: specifica vendor analyser, escalation tramite account manager, data giorno 10
+P1 assenza integration engineer: capacità presa in prestito 3 giorni a settimana, cross-training avviato
+issue I-07 consumabili: ordine diviso, secondo supplier in qualifica
+issue I-08 assenza engineer: workstream ripianificato attorno alla turnazione di copertura
+rivalutazione settimanale: impatto sul flow classificato, 2 interventi sostituiti
 ```
 
 La bacheca mostra una gestione basata sull'impatto sul flusso anziché sul volume di reclami. La riforma degli ambienti attacca il blocco moltiplicatore con un cambio di processo, chiudendo gli eroismi per singola richiesta. La voce del fornitore scala tramite leva commerciale con una data precisa, coerente con il suo tipo di dipendenza. I rischi materializzati diventano criticità con workaround concordati dagli stakeholder che dovranno conviverci, e la chiusura attende le evidenze. Il riesame settimanale impedisce agli interventi falliti di diventare rituali permanenti.

@@ -63,12 +63,12 @@ Pianifichi la strategia di approvvigionamento del trasporto pazienti, il mix con
 6. Progetti la soluzione di consegna: timeline di mobilizzazione, ruolo responsabile contratti, misure di servizio, reporting, step in e uscita.
 
 ```text
-procurement strategy (extract)
-vehicles: fixed price supply to specification, risk on supplier defects
-core trips: fixed price per completed trip, service credits for response breaches
-surge cover: reimbursable against audited costs, rate card agreed
-cleaning: measurable standard, monthly audit, credit regime
-award basis: total value score, established operator, scoring record retained
+strategia procurement (estratto)
+veicoli: fornitura a prezzo fisso secondo specifica, rischio difetti sul supplier
+viaggi core: prezzo fisso per viaggio completato, service credit per violazioni tempi risposta
+copertura surge: rimborso costi auditati, rate card concordata
+pulizia: standard misurabile, audit mensile, regime credit
+base award: punteggio valore totale, operatore affermato, record scoring conservato
 ```
 
 La strategia rifiuta una forma contrattuale unica per rischi dissimili. La fornitura veicoli può essere fissa perché la specifica è stabile, mentre la domanda di picco resta rimborsabile perché nessuno può prevedere onestamente i picchi invernali. Valutare i viaggi con crediti di servizio converte le promesse di risposta in incentivi comportati. Il punteggio conservato protegge la decisione del comitato che l'offerta più economica ha perso su resilienza e prove di audit, che è il tipo di decisione che gli audit esistono per verificare.

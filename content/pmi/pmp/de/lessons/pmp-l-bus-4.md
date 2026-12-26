@@ -65,13 +65,13 @@ Beseitigen Sie die Hindernisse der Laborautomatisierung und überführen Sie ein
 6. Schließen Sie Probleme erst mit Nachweis über das Ende der Auswirkung und aktualisieren Sie das Risikoregister mit den tatsächlichen Folgen.
 
 ```text
-impediment and issue board (extract)
-P1 environment access 9 days: standard environments pre approved, wait under 1 day
-driver: vendor analyser spec, escalation via account manager, date day 10
-P1 integration engineer leave: borrowed capacity 3 days weekly, cross training started
-issue I-07 consumables: split order placed, second supplier qualifying
-issue I-08 engineer absence: workstream replanned around cover roster
-weekly reassessment: flow impact ranked, 2 interventions replaced
+Board für Hindernisse und Probleme (Auszug)
+P1 Umgebungszugriff 9 Tage: Standardumgebungen vorab genehmigt, Wartezeit unter 1 Tag
+Ursache: Spezifikation des Lieferanten-Analysators, Eskalation über Account Manager, Termin Tag 10
+P1 Integrationsingenieur abwesend: Kapazität 3 Tage pro Woche ausgeliehen, Cross-Training gestartet
+Problem I-07 Verbrauchsmaterial: Teilbestellung platziert, zweiter Lieferant wird qualifiziert
+Problem I-08 Ingenieur fehlt: Arbeitsstrom um den Vertretungsplan herum neu geplant
+Wöchentliche Neubewertung: Flow-Auswirkung geordnet, 2 Maßnahmen ersetzt
 ```
 
 Das Board zeigt Steuerung nach Flusswirkung statt nach Beschwerdevolumen. Die Umgebungsreform greift den Multiplikator-Blocker mit einer Prozessänderung an und beendet Einzelfall-Eskalationen. Die Lieferantenanforderung eskaliert über vertraglichen Hebel mit Frist, passend zum Abhängigkeitstyp. Eingetretene Risiken werden zu Problemen mit Workarounds, denen die betroffenen Stakeholder zugestimmt haben, und der Abschluss wartet auf Nachweise. Wöchentliche Neubewertung verhindert, dass wirkungslose Maßnahmen zu Ritualen werden.

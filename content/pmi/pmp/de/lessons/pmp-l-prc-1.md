@@ -65,12 +65,12 @@ Bewerten Sie die Museumskomponenten und entwerfen Sie Ansatz- und Umsetzungsstra
 6. Legen Sie die Empfehlung als knappe Entscheidungsvorlage mit Optionen, Begründung und gewünschter Entscheidung vor.
 
 ```text
-approach recommendation (extract)
-gallery build: predictive, consent + weather windows fixed, baseline schedule
-visitor exhibits: adaptive, backlog + demo every 3 weeks
-exhibit power and mounts: hybrid, predictive shell dates, adaptive fit
-critical info: sustainability report quarterly, accessibility standard EN 301 549
-integration checkpoints: shell ready month 14, exhibits fit months 15 to 20
+Empfehlung zum Vorgehen (Auszug)
+Galeriebau: prädiktiv, Zustimmung und Wetterfenster festgelegt, Terminplan-Baseline
+Besucherausstellungen: adaptiv, Backlog plus Demo alle 3 Wochen
+Stromversorgung und Halterungen der Ausstellung: hybrid, prädiktive Rohbautermine, adaptive Anpassung
+Wichtige Information: Nachhaltigkeitsbericht vierteljährlich, Barrierefreiheitsstandard EN 301 549
+Integrationsprüfpunkte: Rohbau bereit in Monat 14, Ausstellungselemente passend in Monat 15 bis 20
 ```
 
 Die Empfehlung überzeugt den Sponsor, weil die Begründung je Komponente sichtbar ist. Die hybride Nahtstelle bei Strom und Befestigungen ist der Punkt, an dem Programme meist still scheitern, weil beide Seiten sie bei der anderen vermuten. Ihre Benennung als eigene Komponente verhindert genau diese Lücke. Nachhaltigkeit und Barrierefreiheit fließen ab Monat eins ein statt erst im Audit.

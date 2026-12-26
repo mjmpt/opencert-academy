@@ -1,14 +1,30 @@
 ---
 id: itil-l-5.1
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-5.1]
 lang: ja
 title: "価値ストリーム: 中核、イネーブルメント、複雑性"
 summary: "価値ストリームを定義し、中核ストリームとイネーブルメントストリームを分け、複雑性の考えをワークフロー設計に適用します。"
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Value Stream Mapping and Management", "identify, map, and manage value streams"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The ITIL Value System and its role in translating opportunity and demand into value", "The four dimensions shaping digital product and service management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief ケース
 貸し手が、与信チームに速く働けと伝えることで承認時間を修正します。承認時間はほとんど動きません。遅延が、文書追跡、システムキュー、チーム外の引き渡しに位置するためです。改善リードは作業を価値ストリームとして再描画します。最初の接触から決定までリクエストがたどるステップと、データ、アクセス、専門チェックを供給する支援ストリームです。そのときにのみ制約ステップが可視化され、そのときにのみ貸し手は人々を督励するのではなくフローを改善できます。
+:::
 
 ## 知っておくべきこと
 
@@ -50,11 +66,12 @@ summary: "価値ストリームを定義し、中核ストリームとイネー�
 6. 変更後にエンドツーエンドフロー時間を再測定し、そのマップを週次レビュー下に保ちます。
 
 ```text
-stream: loan application to decision
-core steps: intake, assessment, decision, offer
-Enabling steps: identity data, document service, credit bureau feed
-largest delay block: document chase between intake and assessment
-first change: completeness checklist at entry
+融資承認の流れ
+- 主な工程は申請受付 → 信用審査 → 融資判断 → 条件提示。
+- 本人確認（KYC）、書類検証サービス、信用情報機関の API が各工程を支える。
+- 受付後に不足書類を取り寄せるため、審査開始までに待ち時間が生じている。
+- まず審査に回す前に、受付で必要書類がそろっていることを必ず確認する。
+- 差し戻しが減り、審査担当者を急がせずに借り手の待ち時間を短縮できる。
 ```
 
 この例が機能するのは、最初の変更が、中核ストリームを枯渇させていたイネーブルメントステップに位置するためです。価値ストリームの考え方は、組織図ではなく需要をたどることで、その種の原因を見つけます。また、複雑性の考え方がここに属する理由も説明します。フロー時間へのフィードバックは事例バッチの後に届くため、チームには短い測定サイクルと、一度に1つの制約を変える規律が必要です。
@@ -65,20 +82,24 @@ first change: completeness checklist at entry
 | イネーブルメント価値ストリーム | 中核ステップにデータ、アクセス、容量を供給する | 入口品質とサプライヤーターンアラウンドを修正する |
 | 価値ストリームマネジメント | マップを時間とともに測定し、改善し続ける | フロー指標をレビューし、一度に1つの制約を調整する |
 
-## よくある落とし穴
+:::predict credit underwritingを30%速くしても、借り手の全体待ち時間が減らなかったのはなぜですか？
+systemの制約はunderwritingではなく、書類不備による繰り返し差し戻しという前段のinput/handoffにありました。value streamの制約でない工程を速めても次queueへworkが移るだけでend-to-end flow timeは改善しません。
+:::
 
+:::warning よくある落とし穴
 - **フローではなく忙しいチームを最適化すること。** 総時間は、制約ブロックが改善したときのみ低下します。
 - **マップをポスターとして扱うこと。** 測定されていないマップは数週間で老朽化し、改善選択を誤らせます。
 - **イネーブルメントストリームを無視すること。** 支援ステップはしばしば、中核ストリームの容量上限を設定します。
 - **複雑な流れを固定された詳細で予測すること。** 短いフィードバックループは、複雑性の下で長い予測に勝ちます。
 - **あらゆる場所に容量を加えること。** 制約外の余分な容量は、フローを加えずにコストを加えます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 価値ストリーム、中核価値ストリーム、イネーブルメント価値ストリームを、各1文で定義します。
 - 短いフィードバックループと小バッチを正当化するために、複雑性の考え方を使います。
 - 遅延を、イネーブルメントステップを含め、それを引き起こすストリームステップにたどります。
 - シナリオが両者を混ぜるときは、マッピング証拠とマネジメント行動を分けます。
+:::
 
 ## まとめ
 

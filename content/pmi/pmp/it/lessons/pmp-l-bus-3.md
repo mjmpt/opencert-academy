@@ -65,14 +65,14 @@ Istituire il controllo delle modifiche per la migrazione bibliotecaria e process
 6. Comunicare l'esito deciso e la data di consegna al richiedente e ai team coinvolti.
 
 ```text
-change record CR-014 (extract)
-request: exam invigilation reporting module, examinations office, week 28
-full request estimate: +3 weeks, $42,000, analyst diverted from testing, timetable data risk
-cumulative: 9th change this phase, milestone float now 4 days
-decision: change board approves reduced scope; sponsor authority for the data commitment to be checked
-reduced-scope forecast: +1 week for analysis, revised supplier estimate pending
-authorization pending: proposed contract variation 7, revised schedule and funding decision
-reserve release: none recorded
+record change CR-014 (estratto)
+richiesta: modulo reporting sorveglianza esami, ufficio esami, settimana 28
+stima richiesta completa: +3 settimane, $42,000, analyst sottratto ai test, rischio sui dati di timetable
+cumulativo: 9° change di questa fase, float milestone ora 4 giorni
+decisione: change board approva scope ridotto; verificare autorità sponsor per l’impegno sui dati
+previsione scope ridotto: +1 settimana per analysis, stima supplier aggiornata in attesa
+autorizzazione in attesa: contract variation proposta 7, schedule rivista e decisione di funding
+rilascio reserve: nessuno registrato
 ```
 
 Il record collega la richiesta al suo effetto sulla capacità dell'analista e sul rischio dei dati degli orari. Esaminare le modifiche accumulate rende visibili i quattro giorni di scorrimento residuo prima che il lavoro venga autorizzato. Acquisti, scheduler e finanza devono riconciliare ambito, schedulazione e budget autorizzato prima di emettere un ordine di lavoro.

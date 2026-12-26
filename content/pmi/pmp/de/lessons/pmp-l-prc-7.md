@@ -65,12 +65,12 @@ Planen Sie die Qualität für das Dashboard über Stakeholder-Anforderungen, Pro
 6. Liefern Sie das Release mit versionsgebundenem Nachweispaket zur Abnahme an die Krankenhäuser aus.
 
 ```text
-quality plan gate evidence (extract)
-flag convention: design review signed, 2 colour faults fixed before build
-audit trail: reconstruction test 40 of 40 amendments traced, evidence linked release 2.1
-calibration: gate record per instrument, release blocked until complete
-turnaround: control chart by hour, variance traced to night shift staffing
-acceptance: hospitals accept release with evidence pack
+Qualitätsplan: Gate-Nachweise (Auszug)
+Kennzeichnungskonvention: Designprüfung unterschrieben, 2 Farbfehler vor Baubeginn behoben
+Auditpfad: Rekonstruktionstest 40 von 40 Änderungen rückverfolgt, Nachweise mit Release 2.1 verknüpft
+Kalibrierung: Gate-Protokoll je Instrument, Release bis zum Abschluss blockiert
+Durchlaufzeit: Regelkarte nach Stunde, Abweichung auf Nachtbesetzung zurückgeführt
+Abnahme: Krankenhäuser nehmen das Release mit Nachweispaket an
 ```
 
 Die Gate-Nachweise zeigen Qualität in der Entwicklung statt Behauptungen danach. Die Entwurfsprüfung fand das Farbschema früh, als die Korrektur Stunden statt einer Ablehnung kostete. Der Rekonstruktionstest belegt die Prüfanforderung mit einer Zahl statt einer Meinung. Die Verknüpfung mit Release 2.1 erlaubt später eine präzise Antwort auf jede Rückfrage.

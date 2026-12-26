@@ -65,12 +65,12 @@ Ricostruire aspettative di team, ruoli e autorità decisionale per il team pagam
 6. Riesaminare matrice e aspettative con i nuovi arrivati alla seconda settimana adeguando i nomi, non gli standard.
 
 ```text
-team expectations (drafted by team, day 5)
-no silent rework: flag overlap in standup same day
-blockers raised within 1 hour, reviews within 1 working day
-decision owners: schema, release, incident, vendor (chart v1 posted)
-team decides alone: sprint sequencing, implementation approach
-gated: schema change and production release (regulatory)
+aspettative team (redatte dal team, giorno 5)
+no rework silenzioso: segnalare sovrapposizione allo standup dello stesso giorno
+blocker segnalati entro 1 ora, review entro 1 giorno lavorativo
+owner decisione: schema, release, incident, vendor (chart v1 pubblicato)
+decisioni autonome del team: sequenziamento sprint, approccio implementation
+con gate: change schema e production release (regolamentare)
 ```
 
 Usi le prime due settimane dopo la pubblicazione della matrice v1 come test dei nuovi guardrails. Quando un normale scambio di attività riguarda solo il sequenziamento dello sprint, lo squad decide e registra la modifica senza attendere il project manager. Quando una proposta tocca lo schema del database o un rilascio in produzione, l'approvatore nominato riceve le evidenze e assume la decisione al gate. Monitori lavoro duplicato e blocchi senza proprietario sulla board di team, poi riesamini lo schema con gli undici membri storici e gli otto nuovi al checkpoint concordato. Se gli stessi due lead continuano a rifare il lavoro reciproco, verifichi se la matrice assegni un solo proprietario responsabile o elenchi entrambi come contributori. Modifichi la mappatura quando le evidenze rivelano una lacuna di instradamento, mantenendo stabili gli standard comportamentali condivisi.

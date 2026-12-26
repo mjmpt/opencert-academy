@@ -63,12 +63,12 @@ Ottimizzi il costo qualità della dashboard, chiuda la lacuna di archiviazione d
 6. Rimisuri il registro il trimestre successivo e ritiri le attività di qualità che non si ripagano più.
 
 ```text
-cost of quality ledger (extract, annual)
-prevention 20000, appraisal 30000, internal failure 45000, external failure 60000
-total 155000, external failure is 39 percent of total
-decision: add 15000 prevention, automated flag and reconstruction checks
-sustainability: avoided repeat runs and clinician hours logged per release
-compliance: change history migrated, gate filing check live
+ledger costo qualità (estratto, annuale)
+prevenzione 20000, appraisal 30000, failure interno 45000, failure esterno 60000
+totale 155000, failure esterno pari al 39 percento del totale
+decisione: aggiungere 15000 alla prevenzione, flag automatico e controlli di ricostruzione
+sostenibilità: run ripetuti evitati e ore cliniche registrate per release
+compliance: cronologia change migrata, controllo filing gate attivo
 ```
 
 Il registro rende l'argomento di ottimizzazione aritmetica invece che retorica. Il fallimento esterno a sessantamila rispetto a cinquantamila di prevenzione e valutazione dimostra che l'equilibrio corrente compra il fallimento costoso. Lo spostamento di quindicimila è giustificato dalla categoria che attacca e la rimisurazione del trimestre successivo verificherà l'affermazione. Migrare la cronologia modifiche chiude il finding di audit alla sua radice sistemica invece che scusandosi per l'archiviazione via posta.

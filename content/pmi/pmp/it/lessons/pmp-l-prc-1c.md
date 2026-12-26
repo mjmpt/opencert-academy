@@ -63,12 +63,12 @@ Installi la cadenza di consegna e l'insieme di dati decisionali per il programma
 6. Verifichi la tracciabilità: campioni cinque decisioni recenti e confermi che ciascuna compaia in una riga aggiornata del piano.
 
 ```text
-decision pack (extract, month 4)
-decision 1: exhibit dwell time 40 percent below target
- options: redesign interaction (cost 85k, 6 weeks), reallocate space, accept with events
-recommendation: redesign, funded from retained contingency
-definition check: spend on commitment basis, finance and build aligned
-action: integrated plan v4 issued, budget baseline updated
+decision pack (estratto, mese 4)
+decisione 1: tempo permanenza mostra 40 percento sotto il target
+opzioni: riprogettare interazione (costo 85k, 6 settimane), riallocare spazio, accettare con eventi
+raccomandazione: riprogettare, finanziato dalla contingency trattenuta
+check definizione: spesa su base commitment, finance e build allineati
+action: piano integrato v4 emesso, baseline budget aggiornata
 ```
 
 Il pacchetto converte tre aneddoti confliggenti in una decisione tracciabile. La varianza del tempo di permanenza arriva con cause e opzioni valutate, così lo sponsor sceglie invece di reagire. Il controllo delle definizioni pone fine all'argomento sulla spesa permanentemente fissando la base di misura nel dizionario. La riemissione v4 dimostra che la decisione è entrata nel piano, che è ciò che separa la gestione dal verbalizzare.

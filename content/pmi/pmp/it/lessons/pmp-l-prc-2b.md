@@ -63,12 +63,12 @@ Scomponga l'ambito della cartella clinica in pacchetti, scriva il dizionario ed 
 6. Valuti la funzionalità esclusa delle lettere di riferimento come opzione di fase due con impatto su costo e programmazione.
 
 ```text
-work breakdown roll up (extract)
-1.1 registration: matching, consent, check in, owner clinic ops, milestone week 20
-1.2 clinic notes: triage record, prescribing support, typed letters, owner clinical lead
- dictionary fixes boundary, estimate revised from 3 team totals to 1
-control account 1: budget 1.4m, gate at notes acceptance week 26
-excluded dependency: referral templates out of scope, phase 2 priced option 180k
+roll-up work breakdown (estratto)
+1.1 registrazione: matching, consenso, check-in, owner clinic ops, milestone settimana 20
+1.2 note cliniche: record triage, supporto prescrizione, lettere digitate, owner clinical lead
+correzioni dictionary del confine, stima rivista da 3 totali team a 1
+control account 1: budget 1.4m, gate per accettazione note settimana 26
+dipendenza esclusa: template referral fuori scope, opzione phase 2 stimata 180k
 ```
 
 La scomposizione espone la dipendenza nascosta tra note e modelli di riferimento esclusi prima che la costruzione vi si impegni. Un confine unico di dizionario sostituisce tre stime incompatibili, che è il guadagno pratico della scomposizione. La riga del conto di controllo collega ambito a denaro e a un gate datato, così lo sponsor può vedere a cosa l'accettazione del pacchetto note impegna il budget. L'opzione valutata di fase due mantiene onestamente viva la funzionalità esclusa invece di introdurla furtivamente.

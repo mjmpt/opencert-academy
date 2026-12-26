@@ -65,12 +65,12 @@ Zerlegen Sie den Umfang der Patientenakte in Arbeitspakete, schreiben Sie das Ve
 6. Bepreisen Sie die ausgeschlossenen Überweisungsbriefe als Option für Phase zwei mit Kosten- und Terminfolge.
 
 ```text
-work breakdown roll up (extract)
-1.1 registration: matching, consent, check in, owner clinic ops, milestone week 20
-1.2 clinic notes: triage record, prescribing support, typed letters, owner clinical lead
- dictionary fixes boundary, estimate revised from 3 team totals to 1
-control account 1: budget 1.4m, gate at notes acceptance week 26
-excluded dependency: referral templates out of scope, phase 2 priced option 180k
+Roll-up des Projektstrukturplans (Auszug)
+1.1 Registrierung: Abgleich, Einwilligung, Check-in, Owner Klinikbetrieb, Meilenstein Woche 20
+1.2 Kliniknotizen: Triage-Eintrag, Unterstützung bei Verschreibungen, getippte Schreiben, Owner klinische Leitung
+Dictionary-Korrekturen klärten die Grenze, Schätzung von 3 Teamsummen auf 1 überarbeitet
+Kostenkonto 1: Budget 1.4m, Gate bei Abnahme der Notizen in Woche 26
+Ausgeschlossene Abhängigkeit: Überweisungsvorlagen außerhalb des Umfangs, bepreiste Option Phase 2 180k
 ```
 
 Die Zerlegung macht die verborgene Abhängigkeit zwischen Notizen und ausgeschlossenen Überweisungsvorlagen sichtbar, bevor die Entwicklung feststeht. Eine gemeinsame Verzeichnisgrenze ersetzt drei unvereinbare Schätzungen. Das Kontrollkonto verbindet Umfang mit Budget und datiertem Gate, damit der Sponsor sieht, was die Abnahme bindet. Die bepreiste Option für Phase zwei hält die ausgeschlossene Funktion ehrlich offen.

@@ -65,12 +65,13 @@ Gestalten Sie Kommunikationsstrategie, Rückkopplungsschleifen und Berichtsprodu
 6. Prüfen Sie die Schleifenschließung wöchentlich stichprobenartig und veröffentlichen Sie Antwortquote sowie Vorlagenänderungen.
 
 ```text
-communication matrix (extract)
-union representatives: duty patterns, 4 weeks ahead, formal pack, monthly session, answer in minutes
-depot managers: roster pack, 2 weeks ahead, system plus email, comment in system, answer 2 days
-drivers: personal change notice, 48 hours ahead, text message, short code reply, answer same shift
-steering pack: monthly, fixed template, decisions page first
-loop sample week 6: 94 percent answered within norm
+Kommunikationsmatrix (Auszug)
+Gewerkschaftsvertretungen: Schichtmuster, 4 Wochen vorher, formelles Paket, Monatssitzung, Antwort im Protokoll
+Depotleitungen: Dienstplanpaket, 2 Wochen vorher, System plus E-Mail, Kommentar im System, Antwort in 2 Tagen
+Fahrer: persönliche Änderungsmitteilung, 48 Stunden vorher, Kurznachricht, Antwort per Kurzcode, Antwort in derselben Schicht
+Lenkungsausschusspaket: monatlich, festes Template, Entscheidungsseite zuerst
+Stichprobe der Rückkopplung in Woche 6: 94 Prozent innerhalb der Norm beantwortet
+
 ```
 
 Die Matrix ersetzt das ungelesene Wochen-PDF durch entscheidungstaktete Produkte je Zielgruppe. Vorlaufzeiten folgen den echten Entscheidungen, nicht der Bequemlichkeit des Projektteams. Die Stichprobe beweist, dass Rückkopplung fristgerecht schließt, und die Korrektur der SMS-Vorlage zeigt die Wirkung öffentlich.

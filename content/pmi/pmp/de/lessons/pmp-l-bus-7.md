@@ -65,12 +65,12 @@ Bewerten Sie die Fusionskultur der Bankmigration und bauen Sie die Maßnahmen in
 6. Verfolgen Sie Entscheidungsdauer und Rückmeldungen nach dem Produktivstart, bis das neue Muster stabil ist.
 
 ```text
-culture and impact assessment (extract)
-legacy A: committee paper decisions, latency 10 working days
-legacy B: corridor decisions, latency same day, unrecorded
-impact actions: recorded decisions within 1 day, schedule buffer +5 days per gate, retention for 14 scarce advisors
-communication: branch review facts published fortnightly, dates stated
-reinforcement metric: decision latency weekly, target 2 days by month 6
+Kultur- und Wirkungsanalyse (Auszug)
+Altes Muster A: Entscheidungen in Ausschusspapieren, Verzögerung 10 Arbeitstage
+Altes Muster B: Flurentscheidungen, Verzögerung am selben Tag, nicht protokolliert
+Wirkungsmaßnahmen: Entscheidungen innerhalb von 1 Tag protokollieren, Terminpuffer +5 Tage je Gate, 14 knappe Fachberatende halten
+Kommunikation: Fakten aus den Niederlassungsprüfungen alle zwei Wochen veröffentlichen, Termine nennen
+Verstärkungskennzahl: Entscheidungsdauer wöchentlich, Ziel 2 Tage bis Monat 6
 ```
 
 Die Bewertung behandelt Kultur als messbare Betriebsrealität statt als vage Stimmung. Die Entscheidungsdauer je Gruppe erklärt den Termindruck, den der Plan erlitten hat, und bemisst den Puffer realistisch. Flurentscheidungen zu protokollieren bewahrt Geschwindigkeit und schafft zugleich eine Prüfspur. Vierzehntägliche datierte Fakten konkurrieren planmäßig mit Gerüchten. Die Kennzahl nach dem Start zeigt, ob wirklich ein gemeinsames Betriebsmuster entsteht.

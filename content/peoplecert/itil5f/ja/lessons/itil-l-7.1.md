@@ -1,14 +1,30 @@
 ---
 id: itil-l-7.1
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-7.1]
 lang: ja
 title: "DevOpsと共にあるITIL"
 summary: "ITILとDevOpsがプロダクトとサービスのライフサイクル全体にわたって、どのように互いを補完するか説明します。"
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["works alongside frameworks such as PRINCE2", "governance, project management, and delivery frameworks"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The guiding principles that inform practical decision-making", "The practices that enable digital product and service delivery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief ケース
 ソフトウェアグループが日次ビルドを出荷する一方で、サービス運用は依然として月次変更ボードと紙の承認を運用しています。リリースは開発を円滑に通過しますが、監視、サポートガイダンス、ロールバック計画が遅れて届くため、サービス導入で停滞します。2人のリードは、どちらのプロセスが勝つかについての議論を止めます。DevOpsプラクティスがITILプラクティスに供給する1つのライフサイクルをマッピングします。パイプラインが証拠を生み、運用がサービス目標を設定し、インシデントが責任追及ではなくプロダクト修正として戻ります。
+:::
 
 ## 知っておくべきこと
 
@@ -50,11 +66,11 @@ DevOpsスタイルの所有は、プロダクトチームが、監視、ラン�
 6. 構築、運用、サプライヤーの各部分全体にわたってアウトカムについて説明責任を担う、指名されたサービスオーナーを保ちます。
 
 ```text
-service objectives: availability, response, error budget
-pipeline evidence: tests, review, deploy history
-change decision: evidence plus risk tier
-feedback: incidents and problems into backlog
-review: delivery metrics with service outcomes
+連動するDevOps + ITIL release契約:
+- service目標: Service Ownerが定めたcheckout SLO 99.9%と月次error budget
+- pipeline証拠: 自動test、security scan、peer review、rollback確認
+- change rule: pipeline合格かつerror budget > 20%ならstandard tierを自動承認
+- feedback loop: P1/P2 incidentとProblem recordを次sprint backlogへ自動link
 ```
 
 パターンを再読みします。DevOpsはライフサイクル内部で速く、証拠に基づくフィードバックを供給します。ITILは、そのフィードバックを信頼できるサービスアウトカムに変える目標、ガバナンス、プラクティスを供給します。シナリオは噛み合い地点を評価します。変更への証拠、バックログへの失敗、テストへの目標です。シナリオは引き渡しの壁とプロセスのライバル意識を罰します。どちらも学習を遅らせ、その間に消費者は遅延を感じるためです。
@@ -65,20 +81,24 @@ review: delivery metrics with service outcomes
 | 信頼性 | 可観測性と速いロールバック | サービス目標とエラーバジェット |
 | 学習ループ | 責任なきレビューと迅速フィードバック | 問題マネジメントと継続的改善 |
 
-## よくある落とし穴
+:::predict continuous deploymentで週20回releaseするteamでcheckout failureが2倍になりました。reliability error budgetを無視しmonitoring dashboardも省略していました。DevOps + ITILのどちらが欠けていますか？
+ITIL service governanceとreliability objective (SLO、error budget、operability基準、Problem Management feedback) です。automationはbuild/deployを反復可能にし、ITIL governanceはrelease前にpipelineが証明すべきoutcome thresholdとrisk controlを定義します。
+:::
 
+:::warning よくある落とし穴
 - **ITILかDevOpsを勝者として枠付けること。** ライフサイクルには、フィードバック速度とサービスの規律が共に必要です。
 - **パイプライン証拠よりも紙の変更ボードを優先すること。** 証拠に基づく決定は、より速く、より監査可能です。
 - **壁の向こうへ完成ビルドを渡すこと。** 所有権は最初のスプリントから運用可能性を含まなければなりません。
 - **展開数だけを測ること。** 提供指標を、サービスアウトカムとエクスペリエンスにペアにします。
 - **インシデントをチケットの中で死なせること。** 反復失敗は、問題マネジメントを通じてバックログ修正にならなければなりません。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 補完性を説明します。DevOpsフィードバック速度とITILサービスの規律です。
 - 具体的な噛み合いを名指します。変更への証拠、バックログへのインシデント、テストへの目標です。
 - 引き渡しの壁よりも、共有所有と共同目標を優先します。
 - 自動化を、統治アウトカムと閾値にペアにします。
+:::
 
 ## まとめ
 

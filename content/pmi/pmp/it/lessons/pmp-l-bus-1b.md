@@ -69,12 +69,12 @@ Costruire percorsi e soglie di escalation per il programma ferroviario e metterl
 6. Riesaminare trimestralmente le metriche di escalation e stringere le soglie dove emergono ritardi.
 
 ```text
-escalation thresholds (extract)
-schedule: gate predecessor variance over 5 working days, escalate region to programme in 5 days
-cost: control account variance over 2 percent, escalate with forecast
-safety evidence: any gap at gate, same day to programme board and regulator liaison
-quality: defect escapes above agreed rate for 2 consecutive weeks
-replay: equipment shortage triggers at week 2, options priced before week 4 accounts
+soglie di escalation (estratto)
+schedule: varianza del predecessor gate oltre 5 giorni lavorativi, escalation dalla regione al programma entro 5 giorni
+costo: varianza del control account oltre il 2 percento, escalation con previsione aggiornata
+evidenze di sicurezza: qualsiasi lacuna al gate, segnalazione lo stesso giorno al programme board e al liaison del regulator
+qualità: difetti sfuggiti oltre il tasso concordato per 2 settimane consecutive
+replay: carenza di attrezzatura rilevata alla settimana 2, opzioni con costo prima della settimana 4 accounts
 ```
 
 La simulazione retrospettiva quantifica il miglioramento della governance: la stessa carenza emerge quattro settimane prima, mentre trasferimento e noleggio restano opzioni valutate e disponibili. Le soglie specifiche per dimensione rispettano il fatto che le evidenze di sicurezza non possono attendere fasce di tolleranza, mentre lo scostamento di costo merita una risposta proporzionata. Riesaminare i tempi da individuazione a decisione rende l'escalation stessa misurabile, ed è così che il consiglio ha scoperto che il pacchetto verde stava riferendo il silenzio anziché la salute.

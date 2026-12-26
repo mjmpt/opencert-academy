@@ -71,12 +71,12 @@ Presenti al comitato finanza varianza, indici, previsione e decisione sulle rise
 6. Registri la decisione del comitato e aggiorni di conseguenza baseline e piano di tracciamento.
 
 ```text
-finance committee pack (extract, month 18)
+pacchetto finance committee (estratto, mese 18)
 PV 100000, EV 85000, AC 95000, BAC 400000
 CV -10000 (85000-95000), SV -15000 (85000-100000)
 CPI 85000/95000 = 0.895, SPI 85000/100000 = 0.850
 EAC 400000/(85000/95000) ≈ 447059, ETC 352059, VAC -47059
-decision requested: release contingency for ground risk, committee decision on residual
+decisione richiesta: rilasciare contingency per rischio terreno, committee decide il residuo
 ```
 
 Il pacchetto dà al comitato aritmetica verificabile in minuti. Varianze separate mostrano problemi del terreno che rallentano e costano, il che punta al rimedio invece che a esortazione generica. La previsione all'efficienza dimostrata resta onesta permettendo ancora al comitato di pesare se il rischio rimanente giustifica un'assunzione mista. Saldi delle riserve accanto alla previsione trasformano la decisione in governance: contingenza per il rischio valutato che è accaduto, giudizio del comitato per il resto.

@@ -1,14 +1,30 @@
 ---
 id: itil-l-3.3
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-3.3]
 lang: ja
 title: "調達と構築の活動"
 summary: "作るか、買うか、パートナーとするかを含め、提供物の調達と構築を説明します。"
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["The product and service lifecycle", "operation, delivery and support", "management practices", "official practice guides support consistent"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (ITIL)"
+    checked: 2026-12-12
+    expect: ["product and service lifecycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief ケース
 物流グループは、拠点全体にわたる経路計画ツールを置き換えなければなりません。あるベンダーは、ローカルのルールが弱い標準プロダクトを提供し、内部チームはカスタム構築を提案し、地域パートナーはそのプラットフォームを3拠点向けに適応させることを提案しています。財務は3つの価格を見て、運用は3つのリスクプロファイルを見て、スポンサーは、アウトカム適合、総コスト、速度、スキル、出口コストを測る決定ルールを望んでいます。誰も署名する前にです。ライフサイクル段階は調達と構築であり、レコードはその選択を証明しなければなりません。
+:::
 
 ## 知っておくべきこと
 
@@ -38,6 +54,56 @@ summary: "作るか、買うか、パートナーとするかを含め、提供�
 
 検証には、行ったばかりの変更に関する記憶ではなく、新鮮な観察が必要です。経路計画の調達決定に関するチケットレコードを再度開き、変更前の値、実施したアクション、変更後の値を同じフィールドで比較します。直後の結果だけでなく、永続性も確認します。間違った場所に保存された設定、間違ったグループに付与されたロール、間違ったサービスレコードにリンクされた文書は、ざっと目にしただけでは合格してしまい、次の監査や次のインシデントで失敗します。隣接する項目も横目で確認します。サプライヤーレコードが変更されたなら、サービスの消費者レコードが現在有効な契約を指していることを確認します。価値ストリームマップが変更されたなら、所有者と現在のステップ数がチームのボードと依然として一致していることを確認します。プラクティスガイドが更新されたなら、ローカルの手順が新しいバージョンを指しており、もはや誰も所有していないダウンロード済みのコピーを指していないことを確認します。参照した正確な情報源、日付、成功を証明したフィールドを記録しておくことで、レビュアーは再度ログインを求めることなく、その確認を繰り返すことができます。その習慣によって、もっともらしい回答が証拠に変わります。証拠こそ、2つの選択肢がどちらも役立ちそうに聞こえても、提示された目標、範囲、制約に一致するのが1つだけである場合に、試験の選択肢が評価するものです。
 
+## インタラクティブな判断演習
+
+```oca-lab
+{
+  "id": "itil-l-3-3-acquire-branch",
+  "type": "branch",
+  "title": "route planningの調達方式を統制する",
+  "prompt": "lifecycle valueと運用準備を守るAcquire & Build判断を続けて2回行います。",
+  "trademark": "説明用のサービス管理演習。ITILはPeopleCertの登録商標です。OpenCert AcademyはPeopleCertと提携または承認されていません。",
+  "start": "a1",
+  "nodes": {
+    "a1": {
+      "prompt": "最安のSaaSは初年度licenseが安い一方、depot managerはlegacy sheetの癖に合わせvendor module14個の書き換えを求めています。何を勧めますか？",
+      "choices": [
+        {
+          "label": "TCOを比較し、法令やoutcome上必要な場合だけ標準productをconfigureし、1 depotでpilotする",
+          "outcome": "標準適合とlifecycle valueを守る",
+          "verdict": "best",
+          "explain": "configurationとpilotでupgrade、support、運用適合を確認できます。",
+          "next": "a2"
+        },
+        {
+          "label": "最安のyear 1 licenseを契約し、legacy workflow14件を深くcustomizeする",
+          "outcome": "upgrade経路を壊し費用を隠す",
+          "verdict": "avoid",
+          "explain": "深いcustomizationはupgradeを損ね、support費を増やします。"
+        }
+      ]
+    },
+    "a2": {
+      "prompt": "機能は2週間早く完成しましたが、monitoring、runbook、rollbackは未構築・未testです。来週月曜にTransitionへ進みますか？",
+      "choices": [
+        {
+          "label": "unit testが合格したので直ちにTransitionし、runbookはgo-live後に作る",
+          "outcome": "運用不能なserviceを渡す",
+          "verdict": "avoid",
+          "explain": "monitoringやrollbackなしではlaunchがincidentの原因になります。"
+        },
+        {
+          "label": "運用artifactとtraining済みdesk handoverを機能と共に検証するまでgateを閉じる",
+          "outcome": "operabilityを組み込む",
+          "verdict": "best",
+          "explain": "Acquire & Buildの成果には最初からoperabilityとTransition準備を含めます。"
+        }
+      ]
+    }
+  }
+}
+```
+
 ## 実践での進め方
 
 財務と運用の両方が信頼する1つの決定レコードを使って、3つの経路計画選択肢を比較します。
@@ -50,11 +116,12 @@ summary: "作るか、買うか、パートナーとするかを含め、提供�
 6. 移行準備、運用可能性、終了条件が同じレコードに揃った後にのみ署名します。
 
 ```text
-options: standard product, custom build, partner platform
-cost span: licence/build, integration, training, support, exit
-fit test: local rules, legal limits, depot variation
-operability: monitoring, run books, trained support
-decision proof: pilot outcome and support load
+Acquire & Build終了記録 (route-planning platform):
+- sourcing構成: 9 depot向けに標準SaaS coreを設定し、3 depot向けにpartner cold-chain moduleを利用
+- ライフサイクルコスト: 3年間のTCOをモデル化 (license、API統合、training、exit時data export条項)
+- customization: legacy spreadsheetの癖14件中12件を廃止し、法定cold-chainルール2件を設定
+- operability: alert閾値、検証済みrollback (< 15 min)、depot runbookをpilotで確認
+- gateルール: 14日pilotがoperabilityとdispatch SLAを通過した後に限り、複数depotへのTransitionを開始
 ```
 
 このレコードは、価格物色をライフサイクル判断に置き換えます。最も安いライセンスも、統合と終了コストが入ると負けることがあります。パートナー選択肢は、適応の深さとサポート条件が明示的であるため、公正な検討を得ます。運用は、ベンダーのデモンストレーションよりもパイロットの証拠を信頼します。
@@ -73,12 +140,16 @@ decision proof: pilot outcome and support load
 - **パイロットを省くこと。** 拠点の現実は、営業資料が隠す適合問題を露呈させます。
 - **終了コストを無視すること。** ロックイン条件は、その後のすべての交渉と置き換えを形作ります。
 
-## 試験のポイント
+:::predict 標準configurationと小さなprocess変更で同じoutcomeを達成できるのに、取得したoff-the-shelf productを大幅customizeすべきでないのはなぜですか？
+大幅customizationは標準upgrade経路を壊し、vendor patchごとのregression test費を増やし、vendor標準supportを弱めます。結果として、安価な購入が恒常的な保守負債に変わります。
+:::
 
+:::exam-lens 試験のポイント
 - 作るか、買うか、パートナーとするかの選択肢を、適合、総コスト、リスク、速度、終了で比較します。
 - 見出しコストの横に、統合、トレーニング、サポート、終了を価格付けします。
 - 設定の規律を通じて、標準プロダクトの価値を守ります。
 - 移行承認前に、運用可能性の証拠を求めます。
+:::
 
 ## まとめ
 

@@ -65,12 +65,12 @@ Bauen Sie Teamerwartungen, Rollen und Entscheidungsbefugnis für das fusionierte
 6. Prüfen Sie Matrix und Erwartungen in Woche zwei mit neuen Mitgliedern und passen Sie Namen an, nicht Standards.
 
 ```text
-team expectations (drafted by team, day 5)
-no silent rework: flag overlap in standup same day
-blockers raised within 1 hour, reviews within 1 working day
-decision owners: schema, release, incident, vendor (chart v1 posted)
-team decides alone: sprint sequencing, implementation approach
-gated: schema change and production release (regulatory)
+Teamerwartungen (vom Team formuliert, Tag 5)
+Keine stille Nacharbeit: Überschneidungen noch am selben Tag im Daily ansprechen
+Blocker innerhalb von 1 Stunde melden, Reviews innerhalb von 1 Arbeitstag
+Entscheidungsverantwortliche: Schema, Release, Incident, Lieferant (Chart v1 veröffentlicht)
+Team entscheidet selbst: Sprint-Reihenfolge, Implementierungsansatz
+Gate-pflichtig: Schemaänderung und Produktionsrelease (regulatorisch)
 ```
 
 Nutzen Sie die ersten zwei Wochen nach Veröffentlichung von Matrix v1 als Test der neuen Leitplanken. Betrifft ein routinemäßiger Aufgabentausch nur die Sprintreihenfolge, entscheidet das Team selbst und protokolliert es ohne auf die Projektleitung zu warten. Ändert ein Vorschlag das Datenbankschema oder ein Produktionsrelease, erhält die benannte Genehmigungsstelle die Nachweise und entscheidet am Gate. Verfolgen Sie Doppelarbeit und herrenlose Blocker auf dem Board und besprechen Sie das Muster mit den elf bisherigen und acht neuen Mitgliedern. Arbeiten dieselben beiden Leitungen weiter doppelt, prüfen Sie, ob die Matrix wirklich genau eine verantwortliche Person benennt.

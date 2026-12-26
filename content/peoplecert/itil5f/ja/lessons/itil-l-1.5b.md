@@ -1,14 +1,30 @@
 ---
 id: itil-l-1.5b
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.5]
 lang: ja
 title: "顧客、ユーザー、スポンサー、パートナー"
 summary: "サービスの関係に関する決定において、顧客、ユーザー、スポンサー、パートナーを区別します。"
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Who is ITIL (Version 5) aimed at overall", "continual improvement"]
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Digital product and service management concepts", "value creation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief ケース
 大学が、博士課程候補者が利用し、学部予算で購入され、副学長がスポンサーとなり、外部クラウドパートナーと運用される研究コンピューティングサービスを導入しています。ストレージ割り当ての変更はスポンサーを喜ばせ、大量利用者を怒らせ、誰も声に出して読まなかったパートナーサポート条項に抵触しています。サービスオーナーは、誰が支払い、誰が利用し、誰が決定し、誰が供給するかを分けなければなりません。なぜなら、インシデントレビューではそれらの声が混ざり合い、説明責任のある決定のない怒った会議が続いているためです。
+:::
 
 ## 知っておくべきこと
 
@@ -50,11 +66,12 @@ summary: "サービスの関係に関する決定において、顧客、ユー�
 6. 後日のレビューが、どの役割の判断が決定を駆動したかを見られるように、レコードを公開します。
 
 ```text
-users: doctoral candidates, task impact listed
-customer: faculties, cost effect listed
-sponsor: deputy vice chancellor, rationale recorded
-partner: cloud provider, clause checked
-decision owner: research service owner
+利害関係者のトレードオフ記録 (研究storage quota変更):
+- ユーザー (博士課程研究者): 実行中jobの中断を防ぐため、30日間のアーカイブ移行経路が必要
+- customer (学部): 研究室ごとの予測可能なstorage課金区分が必要
+- sponsor (Deputy VC): 四半期ごとのstorageコスト12%削減が必要
+- partner (cloud provider): 最低利用契約により、tier引き下げ前に45日前通知が必要
+- 責任者: Research Service Ownerがjob損失ゼロで段階的rolloutを調整
 ```
 
 このレコードは、熱を帯びたレビュー中の役割の混同を防ぎます。スポンサーの喜びは実際の証拠として残りますが、その量によってユーザーのタスク失敗を打ち消すことはできません。約束が固まる前にパートナーの条件が読まれます。説明責任のあるオーナーは、公然とトレードオフを行い、ユーザーがまだサービスを信頼している間に緩和へ資金を付けることができるようになります。
@@ -66,20 +83,24 @@ decision owner: research service owner
 | スポンサー | 戦略的適合と説明責任 | 投資を推進する |
 | パートナー | 共同アウトカムの条件 | パートナーシップの条件の下で同意する |
 
-## よくある落とし穴
+:::predict faculty budget holderが博士課程利用者に相談せず夜間chat supportを終了し、2か月後に研究者が無許可の外部compute creditを購入しました。どのgovernance errorですか？
+明示的なtrade-offや緩和策なしに、budget権限がuser experienceを上書きしました。利用者の実際のtaskを無視すると、cost管理とgovernanceを損なうshadow workaroundが生まれます。
+:::
 
+:::warning よくある落とし穴
 - **支払い者にユーザーの代わりに語らせること。** 予算の承認は、日々のタスクの成功を証明しません。
 - **ユーザーに予算トレードオフだけを決めさせること。** エクスペリエンスも重要ですが、資金の選択は顧客の役割に属します。
 - **パートナー条項を無視すること。** 協働の条件にも、拘束力のある通知と同意のルールが含まれます。
 - **スポンサーとオーナーを統合すること。** スポンサーシップは決定に資金を提供し、サービスオーナーは運用リスクを担います。
 - **対立を隠すこと。** 記録されていないトレードオフは、後に採用の失敗とシャドー支出として戻ってきます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 証拠を測る前に、ユーザー、顧客、スポンサー、サプライヤーまたはパートナーを分けます。
 - シナリオの各判断を、それを行う資格のある役割に照らして照合します。
 - スポンサーとユーザーの対立を明示的に表面化させ、トレードオフの所有者を割り当てます。
 - 変更日を約束する前に、パートナーシップまたはサプライヤーの条件を確認します。
+:::
 
 ## まとめ
 

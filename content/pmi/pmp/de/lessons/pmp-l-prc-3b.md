@@ -69,12 +69,12 @@ Bauen Sie das Nutzenmesssystem für die Spendenplattform auf und bewerten Sie di
 6. Testen Sie die Storytelling-Neugestaltung auf einem Segment als Pilot und knüpfen Sie die Vollfinanzierung an gemessene Resonanz.
 
 ```text
-benefits and earned value review (extract)
-conversion: 41 to 48 percent, same traffic definition, complaints flat
-recurring: new monthly donors plus 640, label switching excluded by cohort check
-earned value: PV 100000, EV 85000, AC 95000
+Nutzen- und Earned-Value-Prüfung (Auszug)
+Conversion: 41 auf 48 Prozent, gleiche Traffic-Definition, Beschwerden unverändert
+Wiederkehrend: plus 640 neue monatliche Spender, Labelwechsel durch Kohortenprüfung ausgeschlossen
+Earned Value: PV 100000, EV 85000, AC 95000
 CV -10000, SV -15000, CPI 0.89, SPI 0.85
-EAC 447059 against BAC 400000, forecast overrun about 47059 at current efficiency
+EAC 447059 gegenüber BAC 400000, prognostizierte Überschreitung etwa 47059 bei aktueller Effizienz
 ```
 
 Die Prüfung beantwortet die Ursachenfrage des Vorstands ehrlich durch konstante Definitionen und Kohortenprüfung. Etikettenwechsel wird per Daten ausgeschlossen statt bloß bestritten. Earned Value zeigt, dass die Liefereffizienz hinter dem Nutzenerfolg zurückbleibt; der Vorstand sieht beide Wahrheiten gleichzeitig vor einer Ausweitung in Phase zwei.

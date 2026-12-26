@@ -65,11 +65,11 @@ Mappare il conflitto della digitalizzazione prima della riunione direttiva e pre
 6. Informare separatamente entrambi i responsabili sul percorso di escalation, così che la riunione direttiva ascolti opzioni e non ultimatum.
 
 ```text
-conflict log entry 14
-source: standard (retention rule) plus authority (charter clauses 3 and 7 conflict)
-context: grant milestone in 9 days, migration step irreversible
-decision right: data protection lead interprets retention, sponsor decides schedule trade off
-ground rule test: concern raised in log within 1 working day
+voce conflict log 14
+fonte: standard (regola retention) più authority (clausole charter 3 e 7 in conflitto)
+contesto: milestone grant tra 9 giorni, passo migration irreversibile
+diritto decisionale: data protection lead interpreta la retention, sponsor decide il trade-off schedule
+test ground rule: registrare il dubbio nel log entro 1 giorno lavorativo
 ```
 
 Prima della riunione direttiva tra tre giorni, chieda al responsabile protezione dati di indicare la clausola di conservazione applicabile e fornire l'interpretazione per iscritto. Mantenga sospeso il passaggio di migrazione finché l'interpretazione resta aperta, poiché lo scenario lo definisce irreversibile. In parallelo, chieda al responsabile della delivery di valorizzare la conseguenza di schedulazione rispetto alla scadenza del finanziamento a nove giorni e preparare un'opzione di riprogrammazione per lo sponsor. Chi interpreta lo standard non deve essere spinto a barattarlo, né lo specialista deve decidere il compromesso di finanziamento. La decisione direttiva può quindi registrare due fatti distinti: il percorso conforme alla conservazione e la scelta di schedulazione dello sponsor. Aggiunga data, proprietario e prossimo controllo al registro affinché i team vedano che la disputa è passata dalle voci di corridoio a una decisione responsabile.

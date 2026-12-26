@@ -63,12 +63,12 @@ Costruisca il tracciamento duale delle aspettative dei clienti e il ciclo mensil
 6. Riesamini entrambe le dashboard mensilmente e registri ciascuna aspettativa come soddisfatta, a rischio o aggiustata con prove.
 
 ```text
-expectation tracker (extract, month 4)
-residents: decision in 15 days wanted, charter 20 days, current median 17
-measure: survey 82 percent satisfied, form abandonment 6 percent
-staff: duplicate entry removed, current status interim macro shipped
-measure: rework loops down from 31 to 19 per week
-next response: full fix in release 2, date published
+tracker aspettative (estratto, mese 4)
+residenti: richiesta decisione in 15 giorni, charter 20 giorni, mediana corrente 17
+misura: soddisfazione survey 82 percento, abbandono form 6 percento
+staff: doppio inserimento rimosso, stato corrente macro provvisoria distribuita
+misura: loop di rework da 31 a 19 a settimana
+prossima risposta: fix completa nella release 2, data pubblicata
 ```
 
 Il tracker mantiene i due gruppi di clienti visibili fianco a fianco, cosa che il punteggio misto aveva nascosto. I residenti vedono una mediana onesta rispetto a una cifra onesta della charter invece di una promessa che il sistema non può ancora mantenere. Il personale vede la sua principale frustrazione rispondere con un'azione intermedia datata e un impegno di release. Misure comportamentali, abbandono e loop di rilavorazione, catturano ciò che la cortesia nelle indagini nasconde.

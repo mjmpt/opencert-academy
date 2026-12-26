@@ -1,14 +1,30 @@
 ---
 id: itil-l-6.1
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-6.1]
 lang: ja
 title: "AIとプロダクトとサービスのライフサイクル"
 summary: "AI、AI成熟度、GenAI、エージェンティックAIを定義し、AIがライフサイクルの仕事と自動化をどう支援するか説明します。"
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["AI-enabled environments", "manage digital products and services"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["automate work, enhance decision-making", "designing, delivering, managing, and improving"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief ケース
 小売業者が、インシデントを要約し、ナレッジ記事を起草し、過去レコードから可能性の高い原因を提案するサポートコパイロットをパイロットしています。初期結果は初回応答品質を上げますが、同じツールは、基盤レコードが薄いときに自信満々に誤った回答をチケットに書きます。サービスオーナーは、AIがどこで起草できるか、どこで行動できるか、どこで人が決めなければならないかについてのルールを作成します。教訓は実践的です。AIは特定の場所でライフサイクル活動を支援し、価値はモデル単体ではなく、データ品質、監督設計、利用の成熟度に依存します。
+:::
 
 ## 知っておくべきこと
 
@@ -50,11 +66,12 @@ AIは、需要をクラスタリングし、チケットとフィードバック
 6. コパイロットに、所有者、インシデント経路、指名された人が所有するキルスイッチを与えます。
 
 ```text
-assist: ticket summary draft (source linked)
-auto-accept: low risk, high confidence, reversible
-review queue: low confidence or consumer affecting
-measure: accuracy sample, minutes saved, error causes
-guardrail: owner, audit log, kill switch
+小売業のコパイロット運用ルール
+- 社内チケットの要約とナレッジ記事の下書きに限定し、出典リンクを必須とする。
+- 自動処理は下書きの読み取り専用プレビューに限る。完了済みチケットに直接書き込まない。
+- 顧客向けの返信や正式な記録の更新は、担当者が毎回確認する。
+- 毎週、標本調査による正確性、短縮できた時間（分）、データ不足の根本原因を確認する。
+- Service Owner を明記し、全プロンプトと操作を記録する。緊急停止手順を文書化する。
 ```
 
 覚えるべきパターンは、支援、閾値、証拠です。AIは、ガードレール内部での測定済みパフォーマンスにより、より広い範囲を獲得し、活動ごとにそうします。そのパターンもバリューチェーンを守ります。運用とサポートは、要約とトリアージから速度を得て、説明責任は、レコード、コミットメント、消費者のアウトカムを変える決定について指名された人々に留まります。
@@ -65,20 +82,24 @@ guardrail: owner, audit log, kill switch
 | 設計と構築 | 仕様、テスト、リリースノートを起草する | コンテンツが公式になる前に承認する |
 | 運用とサポート | トリアージし、イベントを相関させ、レコードを要約する | 消費者の決定と例外を所有する |
 
-## よくある落とし穴
+:::predict IT directorが最新frontier AIのenterprise licenseを買い、会社の「AI maturityが高い」と宣言しました。この主張が誤りなのはなぜですか？
+AI maturityはsoftware購入ではなく組織capabilityです。高いmaturityには、value streamでの統制されたroutine利用、approved data標準、訓練済み職員、sampled quality metric、人の責任、失敗時のincident対応が必要です。
+:::
 
+:::warning よくある落とし穴
 - **起草に決定の信用を与えること。** 生成産出は提案します。説明責任のある人が処分します。
 - **測定する前に自動化すること。** 測定されていない自動化は、勝利と同じ効率で誤りをスケールします。
 - **ソースリンクを省くこと。** 検証できない起草はエージェントを遅くし、レコードを汚します。
 - **パイロットを成熟した利用と呼ぶこと。** 成熟度には、デモではなく、標準、指標、所有者が必要です。
 - **エージェントに公式レコードを無チェックで書かせること。** 監査証跡と閾値は、静かな汚染を防ぎます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - AI、GenAI、エージェンティックAI、AI成熟度を、範囲を混ぜることなく定義します。
 - AI支援を正しいライフサイクル活動に配置し、残る人間の決定を名指します。
 - ガードレールを選びます。閾値、レビューキュー、ソースリンク、監査証跡です。
 - 成熟度を、ツール購入ではなく、統治された定常利用と測定済み結果で判断します。
+:::
 
 ## まとめ
 

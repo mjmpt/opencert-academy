@@ -65,12 +65,12 @@ Erstellen Sie den Finanzplan für den Laboranbau: Bedarf, Reserven, Verfolgungsr
 6. Definieren Sie drei Berichtsprodukte für Team, Finanzausschuss und Förderstelle mit Vorlagen und Terminen.
 
 ```text
-financial plan (extract)
-construction baseline: 6.2m across 3 funding streams, conditions mapped per stream
-contingency: 420k quantified from risk register, held inside baseline, release by project board
-management reserve: 250k held by finance committee, release by decision only
-operating costs from month 31: excluded from grant, university budget paper due month 18
-tracking: weekly commitments, monthly earned value, quarterly grant checks
+Finanzplan (Auszug)
+Baukostenbaseline: 6.2m aus 3 Finanzierungsquellen, Bedingungen je Quelle zugeordnet
+Contingency: 420k aus dem Risikoregister quantifiziert, innerhalb der Baseline gehalten, Freigabe durch Project Board
+Managementreserve: 250k beim Finanzausschuss gehalten, Freigabe nur per Beschluss
+Betriebskosten ab Monat 31: nicht in der Förderung enthalten, Uni-Budgetvorlage fällig in Monat 18
+Nachverfolgung: Verpflichtungen wöchentlich, Earned Value monatlich, Fördermittelprüfungen vierteljährlich
 ```
 
 Der Plan macht den Schutz sichtbar. Die aus Risiken bezifferte Risikovorsorge lässt sich Zeile für Zeile begründen, während die getrennt geführte Managementreserve ungesteuerte Entnahmen verhindert. Die Zeile zu Betriebskosten verhindert ein eröffnetes Gebäude ohne bezahltes Personal.

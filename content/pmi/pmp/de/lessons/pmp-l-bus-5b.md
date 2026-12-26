@@ -65,12 +65,12 @@ Beurteilen Sie die Sichtbarkeit danach, ob Sekundärrisiken und Restexposition i
 6. Dokumentieren Sie realisierte Chancen mit Nachweisen im selben Statusbericht neben Bedrohungen.
 
 ```text
-risk status report (extract, month 15)
-steel: dual source 2 months behind, residual EMV still about 60000, fallback slots held
-surge: design absorbed, cost +38000 inside contingency, exposure retired
-labour: yard utilisation trigger 1 month from activation, fallback cost 55000
-secondary: supplier quality variance, inspection resource added
-board decision: approve fallback envelope, winter date credibility restated
+Risikostatusbericht (Auszug, Monat 15)
+Stahl: Zweitquelle 2 Monate im Rückstand, verbleibende EMV weiterhin etwa 60000, Ausweichslots reserviert
+Sturmflut: im Design berücksichtigt, Kosten +38000 innerhalb der Reserve, Risiko beseitigt
+Arbeitskräfte: Auslöser für Werftauslastung 1 Monat nach Aktivierung, Ausweichkosten 55000
+Sekundäres Risiko: Lieferantenqualität schwankt, Prüfkapazität ergänzt
+Vorstandsentscheidung: Ausweichrahmen genehmigen, Glaubwürdigkeit des Wintertermins erneut bestätigen
 ```
 
 Der Bericht lehnt aktivitätsbasierte Beruhigung ab. Ausgegebenes Budget ohne Qualifizierungsfortschritt lässt die Exposition unverändert, und genau das steht im Status. Der Abbau des Sturmflutrisikos gibt Reservebegründung frei, die der Vorstand bewusst neu einsetzen kann. Der nahende Arbeitskräfteauslöser wird samt Rückfallkosten gemeldet, bevor er greift, sodass der Gemeinderat die Winterfrage klären kann, solange Optionen bestehen. Das Sekundärrisiko aus der Zweitquelle wandert sofort ins Register.

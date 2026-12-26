@@ -65,12 +65,12 @@ Steuern Sie den Transportlieferanten durch das ungleichmäßige erste Quartal un
 6. Dokumentieren Sie Nachbesserungspläne mit Nachaudit-Terminen für künftige Vergabeentscheidungen.
 
 ```text
-supplier performance record (extract, quarter 1)
-response: weekday 94 percent in target, weekend evenings 71 percent, credits applied
-cleaning: 7 sites pass, 2 sites fail repeat audit, remedial plan day 30
-negotiation outcome: discharge ready notification protocol, midday service trimmed to fund weekend premium
-verification: sampled 120 trips, objective met at 7 of 9 sites
-next gate: re audit failed sites, contract review month 6
+Lieferantenleistungsprotokoll (Auszug, Quartal 1)
+Reaktion: werktags 94 Prozent im Ziel, am Wochenende abends 71 Prozent, Gutschriften angewandt
+Reinigung: 7 Standorte bestanden, 2 Standorte scheiterten erneut im Audit, Sanierungsplan Tag 30
+Verhandlungsergebnis: Protokoll zur Meldung der Entladebereitschaft, Mittagsservice gekürzt, um Wochenendaufschlag zu finanzieren
+Verifikation: Stichprobe 120 Fahrten, Ziel an 7 von 9 Standorten erreicht
+Nächstes Gate: fehlgeschlagene Standorte erneut prüfen, Vertragsreview Monat 6
 ```
 
 Der Bericht segmentiert die Leistung, sodass Wochenendfehler nicht in Wochentagsdurchschnitten verschwinden. Wie vereinbart angewandte Gutschriften zeigen, dass der Vertrag greift. Die Verhandlung tauscht Interessen statt verhärteter Positionen. Stichprobenfahrten halten das Urteil des Vorstands an realen Standortergebnissen fest.

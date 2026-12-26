@@ -63,12 +63,12 @@ Riottimizzi le risorse dell'emittente per l'assenza per incidente e la dimission
 6. Registri allocazioni riviste, responsabili e date di review e informi presto il regolatore di qualsiasi cambio di milestone.
 
 ```text
-reoptimisation record (extract, week 17)
-lead engineer: incident cover weeks 17 to 19, protected commissioning week 20
-snagging: resequenced to weeks 20 to 22 inside float, owner studio lead
-archive throughput: rebaselined from 800 to 520 items per week on survey evidence
-archivist shortfall options: premium contract, retiree consultancy, resequence with regulator notice
-governance decision due: week 18, options paper issued
+record di riottimizzazione (estratto, settimana 17)
+lead engineer: copertura incident settimane 17 to 19, commissioning settimana 20 protetto
+snagging: risequenziato settimane 20 to 22 entro il float, owner studio lead
+throughput archivio: rebaseline da 800 a 520 elementi a settimana sulla base della survey
+carenza archivisti, opzioni: contratto premium, consulenza pensionato, risequenziare con notifica regulator
+decisione governance dovuta: settimana 18, options paper emesso
 ```
 
 Il record mostra l'ottimizzazione come ripianificazione basata su prove invece che esortazione. Il throughput cade al tasso rilevato, il che rende onesta la successiva conversazione sulla milestone. Affiancamenti e slot protetti moltiplicano l'ingegnere scarso invece di spostare meramente la carenza in giro. Il documento di opzioni pone la conseguenza della dimissione di fronte alla governance mentre tre risposte restano disponibili, che è l'ultimo momento in cui la scelta è ancora economica.

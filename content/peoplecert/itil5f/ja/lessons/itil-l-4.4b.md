@@ -1,14 +1,30 @@
 ---
 id: itil-l-4.4b
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.4]
 lang: ja
 title: "バリューチェーン活動と指標"
 summary: "フロー、アウトカム、改善を証明するバリューチェーン指標を説明します。"
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["ITIL Value System", "value chain activities"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["A shared understanding of how value is defined and delivered", "Measurable performance and informed decision-making"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief ケース
 住宅ローン貸し手は、すべてのチームを局所産出で測っています。処理された申込み、応えられた電話、追跡された文書です。申込みからオファーまでの総時間は依然として40日に伸び、やり直しがチーム間を循環し、申込者は無言として表すジャーニーを放棄しています。品質リードは、1つの申込みをエンドツーエンドでたどるチェーン指標を提案しています。フロー時間、一回での正確さ、引き渡し遅延、アウトカム成功、成功オファーあたりコストであり、毎月共にレビューされます。
+:::
 
 ## 知っておくべきこと
 
@@ -56,11 +72,11 @@ summary: "フロー、アウトカム、改善を証明するバリューチェ�
 6. 月次レビューを実施し、局所容量増加の前に最大の引き渡し遅延修正に資金を付けます。
 
 ```text
-flow time: application to offer elapsed days
-handoff delay: waiting between activities
-first time correctness: pass without return
-outcome cost: total cost per successful offer
-experience: abandonment and silence complaints
+均衡した住宅ローンvalue-chain scorecard (毎月レビュー):
+- flow: end-to-end日数 (目標 <= 15d) | handoff待ち比率 (目標 < 35%)
+- quality: 初回正確な受付からunderwriting合格への率 (目標 >= 90%)
+- outcome: 完了offerあたりコスト (手戻りと催促電話を含む)
+- experience: 申請者の離脱率と、更新なしの空白 > 3営業日
 ```
 
 この指標セットは、議論をチームの労力からチェーンの振る舞いへ変えます。申込者は1つの流れを経験するため、貸し手は次に1つの流れを管理します。最大の遅延修正は局所採用に先立って資金を獲得します。40日を支配するのは作業ではなく待ちであることを証拠が示すためです。成功オファーあたりコストは、安いやり直しが効率を装うことを止めます。
@@ -72,20 +88,24 @@ experience: abandonment and silence complaints
 | アウトカムとコスト | 何がどのコストで成功するか | 成功オファーあたりコスト |
 | エクスペリエンス | どのように感じられるか | 放棄と無言への苦情 |
 
-## よくある落とし穴
+:::predict underwriterを4人増やして審査作業を2日から1日に短縮しましたが、住宅ローン全体は40日から39日しか短縮しません。誤ったbottleneckへの投資を防ぐ指標は何ですか？
+handoff遅延と再作業率に分解したend-to-end flow timeです。30日超がhandoff queueと不完全な受付の往復に費やされていたため、局所2日工程のcapacityを増やしてもconsumerの40日待ちはほぼ動きません。
+:::
 
+:::warning よくある落とし穴
 - **局所処理時間を合計すること。** 活動間のキューは、その算術から消えます。
 - **スループットだけを祝うこと。** 項目を横へ移動しても、アウトカムを枯渇させることがあります。
 - **1つの見出し指標を使うこと。** 単一指標はごまかしを招き、品質損失を隠します。
 - **所有者なしに指標をレビューすること。** 所有されていないばらつきは、月次評論となります。
 - **放棄を無視すること。** 申込者は、マネージャーがアンケートを読む前に、エクスペリエンスに投票します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - フロー時間、引き渡し遅延、一回での正確さを共に測ります。
 - スループットを、成功アウトカムと成功アウトカムあたりコストにペアにします。
 - 指名された指標所有者を備えて、フロー、品質、コスト、エクスペリエンスのバランスを取ります。
 - 局所容量を加える前に、最大のチェーン遅延に資金を付けます。
+:::
 
 ## まとめ
 

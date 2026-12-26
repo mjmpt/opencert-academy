@@ -63,12 +63,12 @@ Valuti lo stato del rollout di bigliettazione in quaranta stazioni e riconcili g
 6. Riesamini quali artefatti guadagnano il loro mantenimento e ritiri o aggiunga di conseguenza.
 
 ```text
-reconciliation extract (station group north)
-delivery notes: 40 gate sets, invoices suggest duplicate charge on 3
-site survey: 34 installed, 6 in depot awaiting power connections
-training: tracker 3 weeks stale, 11 stations under 90 percent threshold
-status decision: 3 stations red, activation paused, duplicate invoice disputed
-artifact fixes: weekly tracker update owner named, power surveys for 6 stations
+estratto riconciliazione (gruppo stazioni nord)
+bolle consegna: 40 gate set, fatture suggeriscono doppio addebito su 3
+survey sito: 34 installati, 6 in deposito in attesa collegamenti elettrici
+training: tracker indietro di 3 settimane, 11 stazioni sotto soglia 90 percento
+decisione stato: 3 stazioni rosse, attivazione sospesa, fattura duplicata contestata
+correzioni artefatti: owner nominato per aggiornare tracker settimanale, survey elettrica per 6 stazioni
 ```
 
 La riconciliazione spiega il fallimento del pacchetto verde in una vista unica. L'hardware esiste ma sta senza alimentazione, le prove di formazione sono obsolete esattamente dove il rischio si concentra e gli artefatti finanziari catturano un duplicato che le note di consegna nascondono. Ciascuna discrepanza porta un responsabile e una conseguenza sullo stato, specialmente la pausa di attivazione legata alla soglia concordata di formazione. Il comitato riceve decisioni invece che colore, che è lo scopo stesso del valutare lo stato.

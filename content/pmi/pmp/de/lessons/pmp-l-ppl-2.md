@@ -65,11 +65,11 @@ Kartieren Sie den Digitalisierungskonflikt vor der Lenkungssitzung und erstellen
 6. Informieren Sie beide Leitungen getrennt über den Eskalationsweg, damit die Lenkungssitzung Optionen statt Ultimaten hört.
 
 ```text
-conflict log entry 14
-source: standard (retention rule) plus authority (charter clauses 3 and 7 conflict)
-context: grant milestone in 9 days, migration step irreversible
-decision right: data protection lead interprets retention, sponsor decides schedule trade off
-ground rule test: concern raised in log within 1 working day
+Eintrag im Konfliktregister 14
+Quelle: Standard (Aufbewahrungsregel) plus Autorität (Widerspruch zwischen den Charter-Klauseln 3 und 7)
+Kontext: Meilenstein der Förderung in 9 Tagen, Migrationsschritt unumkehrbar
+Entscheidungsrecht: Datenschutzleitung interpretiert die Aufbewahrung, Sponsor entscheidet über den Termin-Zielkonflikt
+Prüfung der Teamregel: Anliegen innerhalb von 1 Arbeitstag im Register erfassen
 ```
 
 Bitten Sie die Datenschutzleitung vor der Lenkungssitzung in drei Tagen, die anwendbare Aufbewahrungsklausel schriftlich auszulegen. Halten Sie den Migrationsschritt pausiert, solange diese Auslegung offen ist, weil der Schritt laut Szenario unumkehrbar ist. Bitten Sie parallel die Lieferleitung, die Terminfolge des neuntägigen Förderstichtags zu beziffern und eine Umplanungsoption für den Sponsor vorzubereiten. Die Fachleitung sollte nicht unter Druck gesetzt werden, den Standard aufzugeben, und nicht gezwungen werden, den Finanzierungskonflikt zu entscheiden. So trennt der Lenkungsausschuss sauber den datenschutzkonformen Pfad von der Terminentscheidung des Sponsors.

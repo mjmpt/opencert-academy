@@ -63,12 +63,12 @@ Definisca e pianifichi le risorse per la migrazione playout dell'emittente in tu
 6. Ottenga impegni scritti di disponibilità dai capi reparto per ogni risorsa interna nominata.
 
 ```text
-resource plan (extract, month 4 peak)
-studio fit out: 3 engineers demanded weeks 15 to 20
-transmission links: same 3 engineers demanded weeks 15 to 20
-resolution: studio snagging moved weeks 21 to 22, owner programme manager
-archive: 2 specialists contracted month 1, start month 5, successors paired from month 1
-deputy named: transmission commissioning, deputy starts month 2
+piano risorse (estratto, picco mese 4)
+allestimento studio: richiesti 3 engineer settimane 15 to 20
+collegamenti trasmissione: stessi 3 engineer richiesti settimane 15 to 20
+risoluzione: snagging studio spostato settimane 21 to 22, owner programme manager
+archivio: 2 specialisti ingaggiati mese 1, inizio mese 5, successori in coppia dal mese 1
+deputy nominato: commissioning trasmissione, deputy inizia mese 2
 ```
 
 L'estratto trasforma una collisione nascosta in una decisione datata. Sequenziare la rifinitura dopo protegge la milestone di trasmissione, che porta la conseguenza regolamentare. Contrattare gli archivisti quattro mesi prima onora i loro vincoli di preavviso, mentre abbinare i successori dal mese uno trasferisce la conoscenza in pensionamento prima che se ne vada. Il sostituto nominato pone fine al singolo punto di fallimento che un piano a conteggio teste avrebbe nascosto.

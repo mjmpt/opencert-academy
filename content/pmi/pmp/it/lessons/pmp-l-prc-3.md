@@ -63,12 +63,12 @@ Identifichi i componenti di valore della piattaforma di donazioni e produca l'or
 6. Fissi una review mensile di riprioritizzazione legata a prove su conversione, fiducia e riconciliazione.
 
 ```text
-value components (extract)
-trust restored: fraud loss rate and chargeback count, owner finance lead
-conversion recovered: checkout completion percent, owner product lead
-recurring giving: new monthly donors per month, owner fundraising lead
-priority 1: fraud fixes, trust value high, unblocks appeal
-priority 2: checkout speed slice, conversion proof in 3 weeks
+componenti di valore (estratto)
+fiducia ripristinata: tasso perdita frode e conteggio chargeback, owner finance lead
+conversion recuperata: percentuale completamento checkout, owner product lead
+donazioni ricorrenti: nuovi donatori mensili per mese, owner fundraising lead
+priorità 1: fix frode, valore trust alto, sblocca appeal
+priorità 2: slice velocità checkout, prova conversion in 3 settimane
 ```
 
 La classificazione del comitato ora poggia su esiti posseduti invece che su preferenza di presentazione. La riparazione antifrode guida perché il suo componente di valore, fiducia ripristinata, protegge ogni sterlina successiva degli appelli. La porzione checkout è dimensionata per dimostrare il movimento di conversione entro tre settimane, trasformando un'ipotesi di valore in prova prima dell'investimento più pesante sulle donazioni mensili. Ciascun componente porta lo stakeholder che lo giudicherà, il che mantiene onesta la prioritizzazione quando le opinioni divergono.

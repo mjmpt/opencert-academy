@@ -65,12 +65,12 @@ Costruire il ciclo di miglioramento continuo attraverso i quaranta contratti di 
 6. Riprogettare o ritirare i miglioramenti che falliscono la verifica e riesaminare annualmente la validità degli asset.
 
 ```text
-improvement loop register (extract)
-lesson L-118: meetings without actions log lose commitments, 3 contracts affected
-asset update: playbook clause, log within 1 working day, version 4.2
-process fix: quarterly pattern review owner named, template cut to 1 page
-verification sample: 6 new contracts, log compliance 5 of 6, missed actions down 40 percent
-next: promote estimating guide change from pattern P-09
+registro improvement loop (estratto)
+lesson L-118: riunioni senza action log perdono gli impegni, 3 contratti interessati
+aggiornamento asset: clausola playbook, log entro 1 giorno lavorativo, versione 4.2
+correzione processo: owner nominato per review trimestrale dei pattern, template ridotto a 1 pagina
+campione verifica: 6 nuovi contratti, conformità log 5 su 6, action mancate ridotte del 40 percento
+prossimo passo: promuovere il change della guida estimating dal pattern P-09
 ```
 
 Il registro traccia una lezione dal problema contrattuale all'asset di portafoglio fino al cambio di comportamento misurato. L'aggregazione tra contratti è ciò che fa emergere lo schema; nessun singolo team possedeva abbastanza evidenze per agire da solo. Il linguaggio versionato del playbook rende la lezione ereditabile da team che non hanno mai incontrato il cliente originale. Il campionamento di verifica evita che gli aggiornamenti degli asset restino decorazione da scaffale, e la riduzione del quaranta percento conferisce credibilità al ciclo per la promozione successiva.

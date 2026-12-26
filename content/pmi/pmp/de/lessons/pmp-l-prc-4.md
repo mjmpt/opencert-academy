@@ -65,12 +65,12 @@ Definieren und planen Sie die Ressourcen für den Umzug der Sendeabwicklung übe
 6. Holen Sie schriftliche Verfügbarkeitszusagen der Abteilungsleitungen für jede benannte interne Ressource ein.
 
 ```text
-resource plan (extract, month 4 peak)
-studio fit out: 3 engineers demanded weeks 15 to 20
-transmission links: same 3 engineers demanded weeks 15 to 20
-resolution: studio snagging moved weeks 21 to 22, owner programme manager
-archive: 2 specialists contracted month 1, start month 5, successors paired from month 1
-deputy named: transmission commissioning, deputy starts month 2
+Ressourcenplan (Auszug, Spitzenbedarf Monat 4)
+Studioausbau: Bedarf 3 Ingenieure in den Wochen 15 bis 20
+Übertragungsstrecken: dieselben 3 Ingenieure in den Wochen 15 bis 20 benötigt
+Lösung: Studio-Mängelbeseitigung auf Wochen 21 bis 22 verschoben, innerhalb des Puffers, Owner Programmleitung
+Archiv: 2 Spezialisten in Monat 1 beauftragt, Start Monat 5, Nachfolger ab Monat 1 im Tandem
+Stellvertretung benannt: Inbetriebnahme Übertragung, Stellvertretung startet in Monat 2
 ```
 
 Der Auszug verwandelt eine versteckte Kollision in eine datierte Entscheidung. Das Verschieben der Studio-Nacharbeiten schützt den Übertragungsmeilenstein mit seinen regulatorischen Folgen. Die Beauftragung der Archivkräfte vier Monate vorab achtet deren Kündigungsfristen, während die Kopplung mit Nachfolgenden ab Monat eins das Wissen vor dem Ausscheiden sichert. Die benannte Vertretung beendet den Single Point of Failure.

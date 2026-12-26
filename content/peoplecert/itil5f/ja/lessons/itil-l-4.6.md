@@ -1,14 +1,30 @@
 ---
 id: itil-l-4.6
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.6]
 lang: ja
 title: "継続的改善モデル"
 summary: "継続的改善モデルと、バリューシステム全体におけるその役割を説明します。"
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["continual improvement model's step-by-step approach", "Continual improvement"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["Alignment between governance, practices and continual improvement", "Holistic thinking across people, technology and partners"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief ケース
 通信小売業者が年次プロジェクトのバーストによってサービスを改善しています。チームは最も大きな苦情を修正し、ローンチを祝い、次に、指標、所有者、フォローアップレビューが設定されなかったため、同じ失敗が6か月後に戻るのを見ます。サービスディレクターは、継続的改善を恒常的なシステム構成要素として望んでいます。ビジョンと現在の現実から始め、目標状態を定義し、アクションを計画し、実行し、作業が終わったと決して宣言しないループで結果を確認するモデルです。
+:::
 
 ## 知っておくべきこと
 
@@ -38,6 +54,133 @@ summary: "継続的改善モデルと、バリューシステム全体におけ�
 
 検証には、行ったばかりの変更に関する記憶ではなく、新鮮な観察が必要です。通信改善ループに関するチケットレコードを再度開き、変更前の値、実施したアクション、変更後の値を同じフィールドで比較します。直後の結果だけでなく、永続性も確認します。間違った場所に保存された設定、間違ったグループに付与されたロール、間違ったサービスレコードにリンクされた文書は、ざっと目にしただけでは合格してしまい、次の監査や次のインシデントで失敗します。隣接する項目も横目で確認します。サプライヤーレコードが変更されたなら、サービスの消費者レコードが現在有効な契約を指していることを確認します。価値ストリームマップが変更されたなら、所有者と現在のステップ数がチームのボードと依然として一致していることを確認します。プラクティスガイドが更新されたなら、ローカルの手順が新しいバージョンを指しており、もはや誰も所有していないダウンロード済みのコピーを指していないことを確認します。参照した正確な情報源、日付、成功を証明したフィールドを記録しておくことで、レビュアーは再度ログインを求めることなく、その確認を繰り返すことができます。その習慣によって、もっともらしい回答が証拠に変わります。証拠こそ、2つの選択肢がどちらも役立ちそうに聞こえても、提示された目標、範囲、制約に一致するのが1つだけである場合に、試験の選択肢が評価するものです。
 
+## インタラクティブな学習図
+
+```oca-walkthrough
+{
+  "id": "itil-l-4-6-ci-model",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Continual Improvement Model",
+  "title": "7段階のContinual Improvement loop",
+  "caption": "visionとbaselineから始め、実結果を確認し、改善を日常業務に定着させます。",
+  "trademark": "説明用のサービス管理演習。ITILはPeopleCertの登録商標です。OpenCert AcademyはPeopleCertと提携または承認されていません。",
+  "nodes": [
+    {
+      "id": "vis",
+      "role": "第1段階",
+      "label": "ビジョンは何か"
+    },
+    {
+      "id": "now",
+      "role": "第2段階",
+      "label": "現在はどこか"
+    },
+    {
+      "id": "tgt",
+      "role": "第3段階",
+      "label": "どこを目指すか"
+    },
+    {
+      "id": "plan",
+      "role": "第4、5段階",
+      "label": "計画して実行"
+    },
+    {
+      "id": "chk",
+      "role": "第6、7段階",
+      "label": "検証して継続"
+    }
+  ],
+  "edges": [
+    {
+      "from": "vis",
+      "to": "now",
+      "label": "目標を整合"
+    },
+    {
+      "from": "now",
+      "to": "tgt",
+      "label": "baselineとの差"
+    },
+    {
+      "from": "tgt",
+      "to": "plan",
+      "label": "owner付きaction"
+    },
+    {
+      "from": "plan",
+      "to": "chk",
+      "label": "結果を確認し反復"
+    }
+  ],
+  "steps": [
+    {
+      "label": "戦略意図を明確にする",
+      "note": "改善をvision、mission、goal、stakeholder valueへ結び付けます。",
+      "badge": "大きな苦情だけを追わない。",
+      "activeNodes": [
+        "vis"
+      ],
+      "states": {
+        "vis": "visionを整合"
+      }
+    },
+    {
+      "label": "正直なbaselineを測る",
+      "note": "変更前のoutcome、cost、risk、experienceを測定します。",
+      "badge": "baselineなしでは改善を検証できない。",
+      "activeNodes": [
+        "vis",
+        "now"
+      ],
+      "activeEdge": "vis->now",
+      "states": {
+        "now": "baselineを記録"
+      }
+    },
+    {
+      "label": "測定可能なtargetを決める",
+      "note": "CSFとKPI、現実的な期限を定めます。",
+      "badge": "targetは検証する仮説。",
+      "activeNodes": [
+        "now",
+        "tgt"
+      ],
+      "activeEdge": "now->tgt",
+      "states": {
+        "tgt": "測定可能なtarget"
+      }
+    },
+    {
+      "label": "計画を立てactionを実行",
+      "note": "ownerとfundingを付け、通常のgovernanceで進めます。",
+      "badge": "launch日だけでは改善を証明しない。",
+      "activeNodes": [
+        "tgt",
+        "plan"
+      ],
+      "activeEdge": "tgt->plan",
+      "states": {
+        "plan": "反復的に実行"
+      }
+    },
+    {
+      "label": "結果を検証し勢いを維持",
+      "note": "live metricをbaselineと比較し、成功を手順に定着させます。",
+      "badge": "old failureの再発を防ぎ次cycleへ。",
+      "activeNodes": [
+        "plan",
+        "chk"
+      ],
+      "activeEdge": "plan->chk",
+      "states": {
+        "chk": "検証し定着"
+      }
+    }
+  ]
+}
+```
+
 ## 実践での進め方
 
 モデル順序を使って、1つのサービスのための継続的改善ループを設定します。
@@ -49,13 +192,17 @@ summary: "継続的改善モデルと、バリューシステム全体におけ�
 5. 定着後に、通常ガバナンスを通じて実行し、実条件の下で再測定します。
 6. ベースラインを新しい結果に対してレビューし、目標を改訂し、残ったアクションを次サイクルへ転がします。
 
-```text
-intent: vision and goals recorded
-baseline: outcome, cost, risk, experience measured
-target state: measurable levels and horizon
-actions: prioritised, owned, resourced
-execution and check: live measures compared to baseline
-```
+### 7つのpassageで通信checkoutの失敗を改善する
+
+通信小売サービスのownerは、checkoutとSIM開通の失敗を秋の一斉対応で終わらせず、継続的改善モデルに沿って扱います。
+
+1. **ビジョンは何か。** 店舗戦略に合わせ、顧客が支援窓口に問い合わせず、self-service注文を確実に完了してSIMを有効化できる状態を目指します。
+2. **現在はどの状態か。** コード変更前に、稼働telemetryを2週間測定します。checkout失敗率は11.4%、2時間を超えるprovisioning遅延は38%、曖昧なerror codeに関連するsupport callは週620件です。
+3. **どこを目指すか。** 90日後の測定目標を設定します。checkout失敗率を3%未満にし、注文の98%でprovisioningを15分以内に完了させ、不正リスクを増やさずprovisioning関連callを半減します。
+4. **どう到達するか。** Continual Improvement Register (CIR)で3つのactionを優先します。住所validationの修正、支払retry errorの明確化、provisioning status alertの自動化です。それぞれにownerとchange windowを割り当てます。
+5. **実行する。** 通常のChange Enablement windowで3つの修正を段階的にdeployし、秋の一斉rolloutを待たずに各release後のerror logを確認します。
+6. **目標に届いたか。** 変更後4週間のlive trafficを測ります。checkout失敗率は2.7%に下がり、provisioning callは54%減少しました。日付付きのpassage 2 baselineと比較して改善を確認します。
+7. **どう勢いを維持するか。** checkout support runbookと自動regression testを更新し、検証済み結果をretail operationと共有します。次のCIR候補としてSIM swap verificationの摩擦を減らします。
 
 このループは、改善をバーストから運用現実に変えます。ベースラインの規律は、物事が良くなったかどうかについての議論を終わらせます。目標改訂は、条件が動いても野心を正直に保ちます。実践的には、同じ順序がチケットキューの修正にもポートフォリオの転換にも機能します。これが、試験シナリオが変更の規模ではなく順序を検証する理由です。
 
@@ -74,12 +221,16 @@ execution and check: live measures compared to baseline
 - **ローンチ時に勝利を宣言すること。** チェック済みの実アウトカムが改善を証明し、提供日が証明するのではありません。
 - **アクションを所有されていないままにすること。** 孤立したアクションは、次の忘れられた取り組みのバーストに加わります。
 
-## 試験のポイント
+:::predict teamが2週間節約するためprovisioning errorのbaseline測定を省き、新しいorder画面をdeployしました。checkout職員が見た目を評価しただけで大幅改善と宣言しています。どの2段階に違反していますか？
+第2段階「現在はどこか」でbaselineを測ることと、第6段階「目標に届いたか」でbaselineとtargetに対して変更後の結果を客観確認することです。launch日の印象だけでは定量改善を証明できません。
+:::
 
+:::exam-lens 試験のポイント
 - 意図、ベースライン、目標、計画、実行、チェックを通じて改善をたどります。
 - 進展の主張を受け入れる前に、ベースライン証拠を求めます。
 - すべての改善アクションに、所有者、リソース、レビューリズムを割り当てます。
 - 実結果を比較し、目標を改訂することで、ループを閉じます。
+:::
 
 ## まとめ
 

@@ -1,14 +1,30 @@
 ---
 id: itil-l-4.2
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.2]
 lang: ja
 title: "7つのガイディングプリンシプル"
 summary: "7つのガイディングプリンシプルと、決定においてそれらがどのように相互作用するか説明します。"
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["ITIL Guiding Principles", "make better decisions"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The guiding principles that inform practical decision-making", "The practices that enable digital product and service delivery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief ケース
 財務共有サービスが自動請求書照合を導入しています。あるチームは、価値に焦点を当てるプリンシプルを引用して速いプロセスを正当化し、別のチームは、物事をシンプルに保つことを引用して古い手作業チェックを擁護し、第三のチームは、監査人が節約を受け入れる前に進展が見えなければならないと警告しています。サービスオーナーには、7つのプリンシプルすべてを平易に述べ、どの場面でどのプリンシプルが主導し、プリンシプルをお気に入りプロジェクトのためのスローガンに変えることなく、対立をどう解決するかのガイダンスが必要です。
+:::
 
 ## 知っておくべきこと
 
@@ -50,12 +66,11 @@ summary: "7つのガイディングプリンシプルと、決定においてそ
 6. シンプルで実践的に保ち、次に、証明された安定したステップだけを最適化し、自動化します。
 
 ```text
-focus on value: trusted saved effort
-start where you are: current checks inventoried
-iterate: pilot one family, feedback first
-visibility: measures shared with audit and suppliers
-holistic: payment risk and month end included
-simple then automate: stable steps only
+請求書照合pilot記録 (7原則を適用):
+- Focus on value: supplier支払サイクル短縮とaudit例外ゼロを目標にする
+- Start where you are: 19手順を観察し、法定check 6件を維持、冗長なsign-off 7件を削減
+- Iterate + Visibility: supplier区分1つで14日pilotを行い、例外logを毎日auditに公開
+- Holistic + Optimize: RPA照合ruleを設定する前に、supplier PDF受付を標準化
 ```
 
 この根拠は、スローガンの取引ではなく順序付けを示します。価値への焦点は制御ニーズを消せないため、パイロットは監査可視性の中で実施されます。自動化は、簡素化されたプロセスが安定していることが証明されるまで待ちます。その順序は、展開の不確実性の間に反復に主導役割を与えながら、すべてのプリンシプルを尊重します。
@@ -70,20 +85,24 @@ simple then automate: stable steps only
 | シンプルで実践的に保つ | 不要なステップを取り除く | 安定した作業を自動化する |
 | 最適化し自動化する | 証明されたステップを自動化する | 変更後のフィードバック |
 
-## よくある落とし穴
+:::predict 再作業率35%でmanager署名が3回ある19段階の請求承認へ、直ちにRPAを導入する案です。順序が誤りと示すGuiding Principlesはどれですか？
+Keep it simple and practical と Optimize and automate です。自動化前にworkflowを最適化・簡素化し、冗長承認と再作業原因を除きます。壊れたprocessの自動化はerrorを速く増やします。
+:::
 
+:::warning よくある落とし穴
 - **行動なきスローガンを暗記すること。** 試験シナリオは暗唱ではなく観察可能な行動を検証します。
 - **1つのプリンシプルに他のすべてを拒否させること。** プリンシプルは相互作用するため、順序付けは通常、絶対主義に勝ちます。
 - **簡素化より前に自動化すること。** 乱雑なプロセスの自動化は、乱雑さをより速い速度で保存します。
 - **パイロット結果を隠すこと。** 可視性こそ、監査人とパートナーが反復を信頼できるようにするものです。
 - **出発点を無視すること。** 現在の制御は、設計が尊重しなければならない法的な理由で存在することがあります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 7つのプリンシプルを正確に暗唱し、各名称に行動を1つ結び付けます。
 - 支配的なリスクに一致するプリンシプルで主導し、残りをチェックとして適用します。
 - 効率シナリオでは、自動化の前に簡素化を順序付けます。
 - 可視性とフィードバックを使って、プリンシプルの対立を解決します。
+:::
 
 ## まとめ
 

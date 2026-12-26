@@ -1,14 +1,30 @@
 ---
 id: itil-l-1.4b
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.4]
 lang: ja
 title: "実践における価値の共創"
 summary: "サービスの利用、フィードバック、共同改善の決定に価値の共創を適用します。"
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Discover how value is co-created", "Value co-creation", "Digital product and service management concepts", "value creation"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (ITIL)"
+    checked: 2026-12-12
+    expect: ["product and service lifecycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief ケース
 給付金管理サービスが、大規模な雇用主のために登録と給与控除を処理しています。エラーは各キャンペーンの最初の週に集中します。人事担当職員が古いデータを貼り付け、マネージャーが承認を遅らせ、従業員はどの確認が最終か分かりません。プロバイダーは毎月アプリケーションを調整しますが、エラー率はほとんど動きません。サービスオーナーは代わりに、共同の運用リズムを提案しています。合意された投入期限、より明確な確認、週次の欠陥ハドル、そして一回で正しい登録のための1つの共有指標です。
+:::
 
 ## 知っておくべきこと
 
@@ -38,6 +54,56 @@ summary: "サービスの利用、フィードバック、共同改善の決定�
 
 検証には、行ったばかりの変更に関する記憶ではなく、新鮮な観察が必要です。登録キャンペーンの運用リズムに関するチケットレコードを再度開き、変更前の値、実施したアクション、変更後の値を同じフィールドで比較します。直後の結果だけでなく、永続性も確認します。間違った場所に保存された設定、間違ったグループに付与されたロール、間違ったサービスレコードにリンクされた文書は、ざっと目にしただけでは合格してしまい、次の監査や次のインシデントで失敗します。隣接する項目も横目で確認します。サプライヤーレコードが変更されたなら、サービスの消費者レコードが現在有効な契約を指していることを確認します。価値ストリームマップが変更されたなら、所有者と現在のステップ数がチームのボードと依然として一致していることを確認します。プラクティスガイドが更新されたなら、ローカルの手順が新しいバージョンを指しており、もはや誰も所有していないダウンロード済みのコピーを指していないことを確認します。参照した正確な情報源、日付、成功を証明したフィールドを記録しておくことで、レビュアーは再度ログインを求めることなく、その確認を繰り返すことができます。その習慣によって、もっともらしい回答が証拠に変わります。証拠こそ、2つの選択肢がどちらも役立ちそうに聞こえても、提示された目標、範囲、制約に一致するのが1つだけである場合に、試験の選択肢が評価するものです。
 
+## インタラクティブな判断演習
+
+```oca-lab
+{
+  "id": "itil-l-1-4b-cocreation-branch",
+  "type": "branch",
+  "title": "価値共創を運用に組み込む",
+  "prompt": "providerとconsumerが共同で価値を作るため、続けて2つの判断を行います。",
+  "trademark": "説明用のサービス管理演習。ITILはPeopleCertの登録商標です。OpenCert AcademyはPeopleCertと提携または承認されていません。",
+  "start": "s1",
+  "nodes": {
+    "s1": {
+      "prompt": "2か月のserver調整後も初週の登録errorは14%です。半数は古いHR sheetとmanager承認遅れ、残りは分かりにくい確認画面が原因です。次に何を提案しますか？",
+      "choices": [
+        {
+          "label": "HR締切と確認担当、明確な最終確認、初回正確登録を追う週次共同reviewを定める",
+          "outcome": "共同のco-creation運用",
+          "verdict": "best",
+          "explain": "providerとconsumer双方の貢献を1つのoutcome metricとfeedback loopで管理します。",
+          "next": "s2"
+        },
+        {
+          "label": "server capacityを増やし、ticket closure SLAを8時間から4時間に短縮する",
+          "outcome": "片側だけの局所最適",
+          "verdict": "avoid",
+          "explain": "古いconsumer dataや曖昧な確認画面は直らず、登録精度は改善しません。"
+        }
+      ]
+    },
+    "s2": {
+      "prompt": "campaign週にdeveloperがbatch処理を90秒短縮するため最終確認を消そうとしています。従業員には確定した送信が分からなくなります。どう決めますか？",
+      "choices": [
+        {
+          "label": "処理throughputを上げるため確認を削除する",
+          "outcome": "信頼を損ない重複作業を生む",
+          "verdict": "avoid",
+          "explain": "曖昧なpayroll確認は重複送信とsupport問い合わせにつながります。"
+        },
+        {
+          "label": "明確な最終確認を残し、重複送信が減ったか測定する",
+          "outcome": "利用時点の信頼を守る",
+          "verdict": "best",
+          "explain": "明確な最終状態は利用者の信頼を守り、ticketを防ぎます。"
+        }
+      ]
+    }
+  }
+}
+```
+
 ## 実践での進め方
 
 1回の登録キャンペーンのための共同運用リズムを構築し、既知のエラーパターンに照らして検証します。
@@ -50,11 +116,12 @@ summary: "サービスの利用、フィードバック、共同改善の決定�
 6. 新しいリズムが置き換えるスプレッドシート回避策を廃止して、キャンペーンを閉じます。
 
 ```text
-shared measure: first time correct enrolments
-consumer practice: cutoff, checker, on time approvals
-provider practice: clear final confirmation, same day fixes
-weekly review: top defect causes, joint actions
-proof: error rate falls, duplicates retire
+登録の共同作成運用ログ (第1週の確認):
+- 共有アウトカム: 初回で正しい登録が86%から97%へ上昇
+- providerの修正: 単一の最終確認バッジと適用日を3日目までに公開
+- consumerの修正: T-48hのHR事前確認で、import前に古いスプレッドシート行22件を検出
+- 信頼指標: 従業員による重複再送信を70%削減
+- 次回レビュー: キャンペーン終了後5営業日以内に振り返り
 ```
 
 このリズムは、共創を可視化します。各側は他方が観察できる行動を所有し、共有指標は、誤った投入を速く処理したことに基づく勝利の主張を防ぎます。確認の書き直しは、従業員がサービス全体を判断するその瞬間に信頼を守ります。
@@ -73,12 +140,16 @@ proof: error rate falls, duplicates retire
 - **四半期レビューを待つこと。** 週次ループは、修正がまだ安い間にキャンペーン欠陥を捕らえます。
 - **実践を文書化しないこと。** 忙しい週は、書かれたリズムか古い習慣に従い、善意に従うことはまれです。
 
-## 試験のポイント
+:::predict IT ticket解決速度とHR data精度を別々に測ると、なぜ登録errorが毎年残るのですか？
+別々のactivity metricでは各groupが自分のsiloを最適化し、handoff、承認遅れ、確認の曖昧さの相互作用が見えません。初回正確登録という共有outcome metricが、双方にroot causeの共同修正を促します。
+:::
 
+:::exam-lens 試験のポイント
 - すべての共創シナリオで、プロバイダーと消費者の観察可能な貢献を名指します。
 - 共同の学びを強制するために、1つの共有アウトカム指標を使います。
 - 従業員が実際に判断する確認の瞬間に、信頼を守ります。
 - 同じ欠陥の証拠から両側を変更します。
+:::
 
 ## まとめ
 

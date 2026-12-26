@@ -63,12 +63,12 @@ Esegua l'allineamento delle aspettative per la sostituzione del sistema di magaz
 6. Rivisiti il registro a ogni rollout di deposito e registri la deriva delle aspettative prima che diventi resistenza.
 
 ```text
-expectations register (extract)
-HQ standard process: core steps identical at all depots, owner process lead
-depot variation: sanctioned for layout steps only, 3 variants listed
-_driver expectation: under 12 scans per pallet, no retyping of registration
-finance: licence count down by month 12, condition depot consolidation
-status: variants agreed in workshop day 4, mentoring pairs active
+registro aspettative (estratto)
+processo standard HQ: passi core identici in tutti i depot, owner process lead
+variazione depot: autorizzata solo per passi layout, 3 varianti elencate
+aspettativa driver: meno di 12 scansioni per pallet, nessuna nuova digitazione della registrazione
+finance: conteggio licenze ridotto entro il mese 12, condizione: consolidamento depot
+stato: varianti concordate nel workshop giorno 4, coppie di mentoring attive
 ```
 
 Il registro converte quattro speranze ragionevoli ma concorrenti in posizioni datate e possedute. La formulazione delle varianti approvate conta: la variazione sopravvive dove il layout lo richiede, dentro uno standard che la sede può verificare. L'aspettativa degli autisti ora è misurabile sul dispositivo, così il collaudo di accettazione può dimostrarla. Le coppie di mentoring mantengono lo standard concordato onesto rispetto ai picchi stagionali che il team di progettazione non ha mai lavorato.
