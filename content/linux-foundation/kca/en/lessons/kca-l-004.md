@@ -30,9 +30,13 @@ status: draft
 exam_version: Current public KCA domains and competencies; no outline revision date stated
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company sees a workload manifest pass local checks but fail when a developer submits it to a production cluster. The platform team needs to explain which component receives the API request, when Kyverno can inspect it, and why a policy denial appears before a Pod exists. That explanation helps the on-call engineer distinguish admission policy from scheduling or runtime failure.
+:::
+
+:::predict KCA case: A Pod create request is accepted even though the policy team expected a denial. Evidence: authentication and authorization succeeded, the API server recorded an admission request, the Kyverno webhook endpoint had no ready endpoints at that moment, and no policy result appears. Which layer should the responder investigate first?
+Investigate the admission webhook service and its endpoints, then correlate timestamps with Kyverno controller readiness and API server events. The request passed authentication and authorization, so those stages do not explain the missing policy result. An absent ready endpoint is a concrete lead, but confirm whether the webhook configuration applied to this request and whether failure behavior allowed continuation. Do not infer that the policy condition evaluated successfully when there is no policy result.
+:::
 
 ## What you need to know
 
@@ -84,22 +88,22 @@ A policy that uses enforcement should be introduced with a clear change window a
 
 Admission availability is part of control-plane reliability. If a webhook cannot respond, the API server follows the webhook configuration's failure policy. Operators should know whether matching requests fail open or fail closed, and which resources are affected. Monitor Kyverno deployments, endpoints, certificates, and request errors. A healthy API server alone does not prove every webhook is healthy; test the end-to-end admission path with a harmless object in a safe namespace.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Calling an admission denial a scheduling problem.** A rejected request is not yet a stored Pod for the scheduler to place.
 - **Confusing RBAC with policy.** Authorization decides whether the caller may act; Kyverno evaluates object policy.
 - **Assuming only human requests are checked.** Controllers submit API requests too, and these can pass through admission.
 - **Treating a ClusterPolicy as a match for every resource.** Inspect the rule selectors and exclusions.
 - **Assuming a background scan is request-time enforcement.** Understand whether the result comes from admission or background evaluation.
 - **Ignoring webhook availability behavior.** Check health and failure policy for the resources covered by the webhook.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Put admission after authentication and authorization in the API request flow.
 - Distinguish API admission from scheduling, reconciliation, and container startup.
 - Explain how Kyverno receives and evaluates matching requests through admission integration.
 - Separate authorization failures from policy denials.
 - Recognize that controllers can trigger API requests subject to admission.
+:::
 
 ## Summary
 

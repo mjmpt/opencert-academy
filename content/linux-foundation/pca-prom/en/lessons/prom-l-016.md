@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional operations team reviews a storage gateway's queue depth after users report slow uploads during a maintenance window. The dashboard currently shows only the latest queue sample, so the review cannot tell whether the queue was usually small or had a sustained backlog. The team wants a time-window average, the worst observed sample, and a sample count to identify gaps in collection. It must not confuse these per-series time summaries with a request rate.
+:::
 
 ## What you need to know
 
@@ -117,22 +117,27 @@ This first handles resets on each source counter, then sums the estimated increa
 | `quantile_over_time` | Float samples and quantile | Quantile of observed values | What was an upper or lower sampled percentile? |
 | `increase` | Counter samples | Estimated counter growth across range | How many events occurred approximately? |
 
-## Common pitfalls
+:::predict During a 30-minute storage maintenance review, west queue samples are mostly 2 to 5, then 31, 34, 29, and 7; the latest value is 4. East has sparse samples and no matching spike. Which time aggregations distinguish typical level, peak, and collection coverage?
 
+Use `avg_over_time`, `max_over_time`, and `count_over_time` per series. The average captures typical sampled level, the maximum exposes the burst, and count reveals sparse collection. Compare raw samples with the maintenance timestamps. Repeated high samples in the west align with the window and the later value of 7 shows recovery. Equal sample weighting does not establish how long each value persisted, and this is not a request rate.
+:::
+
+:::warning Common pitfalls
 - **Assuming the average is time-weighted.** Each sample has equal weight. Check scrape gaps and irregular intervals when they affect the decision.
 - **Reading a maximum as a continuous peak.** It is the highest observed sample. A brief event between scrapes may be missed.
 - **Using `sum_over_time` on a cumulative counter.** That adds snapshots. Use `increase` for estimated counter growth.
 - **Expecting `_over_time` to combine instances.** It computes per input series. Add an outer aggregation when a cross-series rollup is intended.
 - **Dropping labels too early.** Keep region and instance during diagnosis so the affected gateway remains identifiable.
 - **Treating missing samples as zeros.** A lower sample count signals less evidence, not necessarily a healthy empty queue.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select a time aggregation function based on whether the question asks for an average, maximum, count, or quantile.
 - Explain that `_over_time` functions operate per time series over a range vector.
 - Distinguish the query window from the range-query evaluation step.
 - Recognize equal weighting of samples despite uneven spacing.
 - Separate counter growth via `increase` or `rate` from statistics over gauge samples.
+:::
 
 ## Summary
 

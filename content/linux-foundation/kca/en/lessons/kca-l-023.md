@@ -32,9 +32,9 @@ status: draft
 exam_version: Current public KCA domains and competencies; no outline revision date stated
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform team supports application teams that create Deployments through GitOps. An admission policy must add a standard annotation to each incoming Pod and a targeted patch must update one key in a ConfigMap without overwriting its other data. The team also wants the Pod rule to cover controller-created Pods, so it needs to know when Kyverno generates controller rules and when it does not.
+:::
 
 ## What you need to know
 
@@ -111,22 +111,74 @@ For a ConfigMap key, a path might be `/data/maintenance-window`. Use `add` if th
 | Modify an existing stored object later | Mutate-existing workflow | Admission mutation only handles evaluated requests |
 | Apply a Pod pattern to supported controllers | Pod rule with eligible mutation method | Kyverno derives template rules under documented conditions |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "kca-l-023-evidence-branch",
+  "type": "branch",
+  "title": "Diagnose the mutation evidence",
+  "prompt": "Use the supplied evidence to choose a narrow, verifiable administrative response.",
+  "start": "step1",
+  "nodes": {
+    "step1": {
+      "prompt": "A GitOps Deployment template lacks `platform.example/owner`. Policy status shows a generated strategic merge controller rule, but no generated JSON Patch rule; direct Pod mutation succeeds. What is the next check?",
+      "choices": [
+        {
+          "label": "Assume the generated rule must exist and repeatedly restart Kyverno without checking policy status.",
+          "verdict": "avoid",
+          "outcome": "Restarts leave the generated rule unverified.",
+          "explain": "The different results map to mutation method support. Policy status and a controlled admission test distinguish generation from controller health."
+        },
+        {
+          "label": "Inspect rule matching and generated rule status, then test the strategic merge rule against a fresh Deployment template and verify admission output.",
+          "verdict": "best",
+          "outcome": "Policy generation and template behavior are verified from evidence.",
+          "explain": "The different results map to mutation method support. Policy status and a controlled admission test distinguish generation from controller health.",
+          "next": "step2"
+        }
+      ]
+    },
+    "step2": {
+      "prompt": "The Deployment still has the old template after policy creation. The generated strategic merge rule is active, but the JSON Patch rule is absent. Which change best provides supported controller coverage while preserving precise path behavior where needed?",
+      "choices": [
+        {
+          "label": "Keep the strategic merge rule for the simple template annotation and write explicit controller variants for the field that requires JSON Patch precision, then test each resource kind.",
+          "verdict": "best",
+          "outcome": "Coverage is explicit and the patch semantics remain testable.",
+          "explain": "JSON Patch Pod rules are not auto-generated. Explicit kinds provide coverage, while existing objects still need a supported reconciliation or resubmission path."
+        },
+        {
+          "label": "Replace the policy with a broad cluster mutation and assume it updates all existing Deployments.",
+          "verdict": "avoid",
+          "outcome": "The change affects unrelated workloads and still leaves existing templates unverified.",
+          "explain": "JSON Patch Pod rules are not auto-generated. Explicit kinds provide coverage, while existing objects still need a supported reconciliation or resubmission path."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Kyverno administration exercise. Kyverno is a trademark of the Kyverno project. OpenCert Academy is not affiliated with or endorsed by the project."
+}
+```
 
+:::predict A Deployment submitted by GitOps has no `platform.example/owner` annotation. A Pod-only strategic merge mutation adds the annotation in the template, but a separate Pod JSON Patch rule is not visible in generated controller rules. The controller template remains unchanged. Which evidence points to the cause, and what should be checked before rollout?
+The missing generated variant is consistent with the JSON Patch exception to Pod rule auto-generation. First inspect policy status and generated rules, then confirm the mutation method and rule matching. Do not infer that every Pod rule is converted. If controller coverage is required, use an eligible Pod-only strategic merge rule for the template mutation or author explicit controller rules when JSON Patch precision is necessary. Test both a directly created Pod and the Deployment template in an isolated namespace. Confirm the final admitted workload and avoid assuming policy creation retroactively patches existing objects.
+:::
+
+:::warning Common pitfalls
 - **Treating `replace` like an upsert.** It requires an existing target. Use `add` when the member may be missing, then test both cases.
 - **Forgetting JSON Pointer escaping.** A slash in a key must be encoded as `~1`. Verify the resulting key literally.
 - **Assuming missing parents appear automatically.** Add parent objects safely or select a patch form that represents the nested map.
 - **Expecting JSON Patch Pod rules to auto-generate.** Write explicit controller variants when that mutation method is required.
 - **Matching Pod plus another kind and expecting auto-generation.** Keep eligible Pod rules isolated, or write each intended kind explicitly.
 - **Expecting policy creation to rewrite stored resources.** Use mutate-existing or another controlled reconciliation process for existing objects.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose between JSON Patch and strategic merge based on path precision, list behavior, and conditional anchors.
 - Recognize `add`, `replace`, and `remove`, including their target-existence implications.
 - Explain when Pod policy rules generate controller variants and where those variants appear.
 - Identify the JSON Patch exception to automatic controller generation.
 - Check scope and immutable fields before proposing a mutation.
+:::
 
 ## Summary
 

@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional retailer’s Kyverno reports controller is falling behind after a policy rollout. The platform team proposes raising a worker-related setting and also wants to change the metrics endpoint. Before editing the release values, the administrator must identify which controller owns each setting, how the chart delivers it, and how to verify the result without weakening admission controls.
+:::
 
 ## What you need to know
 
@@ -98,22 +98,27 @@ Use a change record that connects the request to observable evidence:
 
 After rollout, verify the actual process arguments rather than assuming a Helm command changed them. Confirm controller readiness, review logs for parse errors, and observe the expected functional signal. For the reports controller, confirm reports continue to appear and monitoring can scrape the expected endpoint. Compare results with the baseline, then close the change only when the operational objective is met.
 
-## Common pitfalls
+:::predict A change ticket proposes adding a Kyverno controller flag because policy reports stopped appearing after a rollout. Evidence: the controller Pod is Ready, its arguments contain the old value, and the same release has a new ConfigMap key but no documented flag change in the ticket. The deployment manifest and chart values disagree. Which evidence should you inspect first to distinguish an unapplied configuration change from a flag that does not control report delivery?
 
+Compare the rendered workload arguments and mounted configuration with the documented flag for the exact controller and release. A Ready Pod proves only that the process is running. It does not show that the new setting reached the process or that the selected flag governs report delivery. The disagreement between values and the live Pod makes rendering and rollout propagation the leading explanation. Check the release-specific chart output, then inspect the controller arguments and relevant configuration source. If the proposed flag is absent from the documented interface, do not add it based on a guessed name. Trace report delivery through the relevant controller and configuration before changing anything. Record the observed inputs, rendered output, Pod arguments, and report behavior in the ticket. This creates a reversible diagnosis and avoids treating a healthy readiness probe as proof that every feature is configured.
+:::
+
+:::warning Common pitfalls
 - **Putting a flag on the wrong controller.** Use the applicability column in the version-matched reference.
 - **Guessing a Helm key from a CLI flag.** Verify the chart’s values schema and rendered output.
 - **Changing a running pod directly.** Update reviewed release configuration so the desired state survives reconciliation.
 - **Assuming a default is universal across versions.** Confirm the installed Kyverno and chart versions.
 - **Using insecure registry behavior to hide certificate problems.** Repair trust and connectivity; reserve documented testing behavior for isolated tests.
 - **Changing a metrics flag without its consumers.** Coordinate the container port, Service, scrape configuration, and network access.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain that controller flags are process arguments and may have controller-specific applicability.
 - Distinguish CLI flags, Helm values, ConfigMap keys, and Kubernetes Service settings.
 - Use a version-matched reference to verify a flag’s default, scope, and effect.
 - Identify safe verification signals after changing a controller configuration.
 - Recognize that insecure registry settings bypass certificate checks and are for testing only.
+:::
 
 ## Summary
 

@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer has a checkout latency alert, but the metric dashboard only shows that the 95th percentile rose after a release. The service owner needs to find whether time is spent in the web handler, inventory lookup, or payment call. The operations team also needs a clear explanation of what Prometheus can establish and what requires trace data.
+:::
 
 ## What you need to know
 
@@ -86,21 +86,25 @@ If the payment span is missing, the team checks context propagation and instrume
 
 An incident note records the metric time range, the trace identifiers selected under the team's access policy, the affected release, and the next validation step. The trace is useful only if its source and sampling behavior are understood. If the sample is incomplete, engineers report that limitation rather than concluding the missing service was not involved.
 
-## Common pitfalls
+:::predict A checkout trace has a 2.8 second total duration. The front-end span lasts 2.8 seconds, a payment child span lasts 2.4 seconds, and the inventory child span lasts 90 ms. Logs show retries in the payment client. Where is the strongest current lead, and what evidence is still needed before changing service configuration?
+The payment child span and retry messages are the strongest lead because they account for most of the observed request time. Confirm the pattern across several sampled traces and compare affected requests with healthy ones. Inspect payment dependency status, timeout and retry configuration, and whether retries amplify load. One trace is an example, not a population estimate, and parent and child durations can overlap rather than add as independent costs. Check whether the front end waited on payment or performed other work concurrently. Make any change through a reviewed, reversible plan and define a rollback signal. Avoid raising timeouts reflexively, since that can keep requests waiting longer without fixing the dependency.
+:::
 
+:::warning Common pitfalls
 - **Expecting Prometheus to show a span tree.** Use metrics to identify broad behavior and a tracing system to inspect request paths.
 - **Treating a trace as a complete traffic census.** Check sampling and instrumentation before generalizing from selected traces.
 - **Adding trace IDs as metric labels.** Keep metric dimensions bounded and correlate through trace-aware workflows instead.
 - **Creating spans without useful boundaries.** Instrument meaningful operations and verify context propagation at service boundaries.
 - **Summing overlapping child durations.** Inspect dependencies and the critical path rather than treating every duration as sequential.
 - **Recording sensitive attributes.** Review captured fields, use templates instead of raw identifiers, and restrict access appropriately.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain that a trace connects spans representing timed operations across services.
 - Recognize that context propagation is needed to connect work across boundaries.
 - Choose metrics for aggregate trends and traces for a request's path and timing.
 - Describe how sampling and instrumentation affect trace visibility.
+:::
 
 ## Summary
 

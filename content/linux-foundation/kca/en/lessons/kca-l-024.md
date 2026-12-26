@@ -31,9 +31,9 @@ status: draft
 exam_version: Current public KCA domains and competencies; no outline revision date stated
 ---
 
-## Scenario
-
+:::brief Scenario
 A research organization runs short-lived preview Deployments in a shared Kubernetes cluster. Engineers sometimes forget to remove previews after a trial, but an overly broad cleanup job could delete production workloads. The platform operator needs a scheduled policy whose scope, selectors, and conditions can be reviewed before it is allowed to delete anything.
+:::
 
 ## What you need to know
 
@@ -122,22 +122,26 @@ This means four hours from Kyverno observing the label, not a calendar deadline 
 | `ClusterCleanupPolicy` | Cluster-scoped selector, exclusions, optional conditions | Cron schedule | Centrally clean an explicitly labeled class across namespaces |
 | `cleanup.kyverno.io/ttl` label | One labeled resource | Absolute time or duration from observation | Expire a specific object |
 
-## Common pitfalls
+:::predict A cleanup policy is scheduled for preview resources. At the review window, the selector matches 18 objects, including two with the `keep=true` label; the dry inspection shows one object owned by a team that still has an active ticket. The policy has no owner annotation and the controller reports no deletion errors. Should the administrator let the scheduled run proceed?
+No. A successful controller signal only shows that the controller is operating; it does not prove that the selected set is safe. Pause the change through the approved operational control, establish why the two protected resources match, and verify the selector and conditions against the live object fields. Confirm ownership and retention with the ticket owner. Add a narrow exclusion or correct the selection, record an accountable owner and review point, then inspect the candidate set again before allowing deletion. Keep a record of what was selected and why.
+:::
 
+:::warning Common pitfalls
 - **Using a cluster-wide match without a positive ownership label.** Add a narrow selector and test it against a complete inventory.
 - **Treating cleanup as admission-time behavior.** It evaluates existing resources on a schedule; admission operations do not trigger it.
 - **Using RBAC that is too broad.** Grant the cleanup controller only required verbs on required resource kinds.
 - **Confusing TTL duration with creation time.** Relative TTL is based on when Kyverno observes the label. Use an absolute time when that is the requirement.
 - **Assuming a policy install is harmless.** A valid policy can begin deleting on its schedule. Review candidates before activation.
 - **Ignoring dependencies and recoverability.** Check deletion propagation and backups before targeting resources that hold data or own dependents.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish namespaced `CleanupPolicy` from cluster-scoped `ClusterCleanupPolicy`.
 - Explain how `match`, `exclude`, conditions, context, and cron schedule work together.
 - Recognize that cleanup runs against existing resources and is schedule-triggered.
 - Compare policy-based selection with the reserved TTL label.
 - Identify the least privilege permissions and safeguards needed for deletion.
+:::
 
 ## Summary
 

@@ -31,9 +31,9 @@ status: draft
 exam_version: Current public KCA domains and competencies; no outline revision date stated
 ---
 
-## Scenario
-
+:::brief Scenario
 A software delivery team is preparing a Deployment manifest for a payments service. A policy requires an approved image registry and a resource request, but the test cluster is shared with another team. The release engineer needs to evaluate the candidate YAML without changing cluster state, then decide when a cluster-backed check is justified.
+:::
 
 ## What you need to know
 
@@ -75,7 +75,7 @@ The `kyverno test` command reads test cases from a local folder or remote Git re
 Suppose a repository contains `policies/approved-image.yaml` and `manifests/payments.yaml`. The pipeline can run the CLI against those files before deployment:
 
 ```sh
-kyverno apply policies/approved-image.yaml \\
+kyverno apply policies/approved-image.yaml \
   --resource manifests/payments.yaml
 ```
 
@@ -92,8 +92,8 @@ The test manifest describes expected results. A regression run can reveal whethe
 When a check must use the cluster, first inspect the selected context through the team's standard kubeconfig process. Then use an explicit context if required by the runbook:
 
 ```sh
-kyverno apply policies/approved-image.yaml \\
-  --cluster \\
+kyverno apply policies/approved-image.yaml \
+  --cluster \
   --context staging-west
 ```
 
@@ -101,22 +101,27 @@ The cluster mode evaluates against the current context, and an explicit context 
 
 A useful pipeline record includes the CLI version, repository revision, policy paths, resource paths, evaluation mode, context name when applicable, and result. Avoid recording kubeconfig contents or credentials. On a failure, keep the failing fixture and diagnostic with the code review so another operator can reproduce it.
 
-## Common pitfalls
+:::predict A pull request runs local policy evaluation and reports one denied Deployment. Evidence: the input file contains the new object, the local policy directory is pinned to the reviewed commit, and the CI job has no cluster credentials. A reviewer says the cluster webhook must be down. Which conclusion does the evidence support?
 
+The evidence supports a local policy evaluation result, not a webhook outage. The command evaluated files in the repository without cluster credentials, so it cannot establish live webhook health. First inspect the denied resource and matching rule, then confirm the expected scope and local CLI version. If live admission is in question, use a separately authorized cluster health check and inspect the deployed policy and webhook status through the normal operations process. Keep the local finding actionable by linking the exact resource and rule. Do not add credentials to the pull request job simply to turn a local check into a cluster check.
+:::
+
+:::warning Common pitfalls
 - **Assuming local `apply` creates or updates resources.** It evaluates supplied inputs; deployment remains a separate operation.
 - **Running `--cluster` without checking the context.** Confirm the destination before a context-dependent evaluation.
 - **Treating a pass as complete release approval.** It covers the evaluated policies and resources, not the whole runtime system.
 - **Ignoring errors and skips.** A policy may not have been evaluated successfully for every intended resource.
 - **Testing only positive cases.** Include representative rejected inputs so policy regressions are visible.
 - **Using a moving CLI version in CI.** Control the binary version so a result can be reproduced and compared.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select `kyverno apply` for policy evaluation against local resource files.
 - Recognize `--cluster` as evaluation against resources in the current Kubernetes context.
 - Explain how CLI checks fit into CI and GitOps workflows before cluster deployment.
 - Distinguish applying a policy for evaluation from creating a workload in Kubernetes.
 - Interpret results in light of the supplied policies, resources, and context.
+:::
 
 ## Summary
 

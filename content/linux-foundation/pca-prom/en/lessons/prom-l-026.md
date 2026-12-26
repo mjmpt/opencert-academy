@@ -34,9 +34,9 @@ exam_version: Current PCA outline on Linux Foundation certification page, checke
   stated.
 ---
 
-## Scenario
-
+:::brief Scenario
 A payment platform has occasional five-second bursts of server errors during routine deployments. Each burst creates an alert and wakes an engineer, although the customer impact is negligible. The operations lead asks for a rule that detects a sustained error fraction, identifies the affected service, and gives responders a useful starting point without encoding a notification policy in the rule itself.
+:::
 
 ## What you need to know
 
@@ -109,22 +109,76 @@ A successful syntax check means the file parsed. It does not prove the alert wil
 
 Prometheus then sends alert state information to Alertmanager, which owns notification grouping and delivery. The platform team tests the full route with a controlled non-production condition. The operational change record notes the chosen threshold, the `for` period, expected owner, and runbook. This makes later tuning evidence-based: if alerts occur without impact, responders can compare the actual signal and customer effect before changing the condition.
 
-## Common pitfalls
+## Worked incident: evidence before action
 
+A proposed payment alert follows two 20-second crossings of a 3 percent error ratio during deployment. Synthetics remained healthy. In a separate interval, one region stayed above 3 percent for 18 minutes and synthetics repeatedly failed. Competing interpretations are that the threshold is too low, every crossing deserves a page, or aggregation hides scope. The operator checks numerator and denominator labels and evaluates the expression by service and region. The short bursts belong on a dashboard; the sustained regional symptom merits a rule with persistence matched to the response target. The team validates syntax with promtool check rules and inspects representative evaluation and pending-to-firing timing before loading it. Labels retain region and service; annotations describe evidence and link a runbook without claiming a cause. Alertmanager handles receivers separately. This preserves a meaningful signal without paging on every transient or suppressing all errors. The service owner reviews the threshold against ordinary peaks and controlled scenarios.
+
+:::predict Two 20-second crossings of a 3 percent error ratio had healthy synthetics; a separate region stayed above 3 percent for 18 minutes with repeated synthetic failures. Should the rule page on each crossing without a persistence period?
+No. Requiring persistence can filter the two brief spikes. Test the rule against the sustained regional failure as well. Choose a duration that still leaves enough time to respond within the service objective.
+:::
+
+```oca-lab
+{
+  "id": "pca-prom-026-decision-branch",
+  "type": "branch",
+  "title": "Test the alert persistence window",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "prompt": "Two 20-second crossings of a 3 percent error ratio had healthy synthetics; a separate region stayed above 3 percent for 18 minutes with repeated synthetic failures. Should the rule page on each crossing without a persistence period?",
+      "choices": [
+        {
+          "label": "Replay both spikes and the sustained regional failure with a pending interval.",
+          "verdict": "best",
+          "outcome": "The test distinguishes short crossings from sustained failures.",
+          "explain": "The alert should give the team time to respond while avoiding repeated pages on brief spikes.",
+          "next": "resolution"
+        },
+        {
+          "label": "Page on every threshold crossing in any region.",
+          "verdict": "avoid",
+          "outcome": "Both brief crossings cause pages.",
+          "explain": "The short crossings ended with successful synthetic checks and no sustained symptoms."
+        }
+      ]
+    },
+    "resolution": {
+      "prompt": "A proposed rule uses a 30-minute pending interval. An 18-minute incident would end before the rule fires. What would you test next?",
+      "choices": [
+        {
+          "label": "Try a shorter interval and verify the firing time against the response objective.",
+          "verdict": "best",
+          "outcome": "The test measures detection delay for the sustained failure.",
+          "explain": "Evaluate the interval alongside the query window and rule evaluation frequency."
+        },
+        {
+          "label": "Keep 30 minutes because neither brief spike triggers a page.",
+          "verdict": "avoid",
+          "outcome": "The regional incident is also missed.",
+          "explain": "A quiet pager does not establish that the rule detects the failure it was designed for."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Alerting on an instantaneous spike without considering duration.** Use `for` when the operational requirement calls for a sustained condition.
 - **Assuming `for` controls notification frequency.** It controls when an alert transitions from pending to firing; notification delivery belongs to Alertmanager.
 - **Using mismatched aggregations in a ratio.** Align label sets on numerator and denominator, then inspect the resulting series.
 - **Treating a successful `promtool` check as semantic validation.** Test the expression against actual metrics and expected incidents.
 - **Adding volatile labels.** Labels define alert instances and can fragment routing or grouping. Keep descriptive changing text in annotations.
 - **Assuming Prometheus sends the page itself.** Configure and test Alertmanager as the notification component.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the role of the alert expression, `for`, labels, and annotations.
 - Distinguish pending from firing and explain how a cleared expression affects state.
 - Select a sustained condition that reflects operational impact rather than a brief fluctuation.
 - Validate rule syntax with `promtool check rules` and separately test expression behavior.
 - Separate Prometheus rule evaluation from Alertmanager notification handling.
+:::
 
 ## Summary
 

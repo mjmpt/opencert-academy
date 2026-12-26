@@ -31,9 +31,13 @@ status: draft
 exam_version: Current public KCA domains and competencies; no outline revision date stated
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health network has started managing Kubernetes controls as code. During a review, an engineer submits a policy that appears to require an owner label, but the policy matches Namespaces while the label is nested under the Pod template. The platform operator must read the manifest structure before deciding whether the rule expresses the ticket correctly.
+:::
+
+:::predict KCA case: A reviewed YAML policy appears to target the right namespace, but its test Pod is unaffected. Evidence: metadata.name is unique, the resource is a namespaced Policy, and the rule match selects namespace team-a while the Pod is created in team-b. Which manifest field should be checked first, and what evidence would distinguish a scope mismatch from a malformed policy?
+Compare the rule match namespace with the test Pod namespace first. The evidence already shows team-a versus team-b, which is a direct scope mismatch. Confirm the submitted object namespace as well as the rule selector, then inspect policy status and events. A malformed manifest usually produces an API or policy error rather than silently selecting a different namespace. Keep identity fields, policy scope, and rule resource matching separate during review.
+:::
 
 ## What you need to know
 
@@ -127,22 +131,22 @@ A Deployment instead places Pod labels under its Pod template. Copying the Names
 
 When a policy is rejected at apply time, classify the failure. A YAML parser error points to syntax. An unknown kind or API version points to resource availability. A schema error points to invalid field placement or type. A policy that installs but produces unexpected outcomes may have a structurally valid but semantically wrong match or pattern. Distinguishing these cases avoids changing the wrong layer.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating YAML validity as schema validity.** Parse the document, then validate it against the target cluster's served API.
 - **Misreading indentation.** Trace nested keys from `spec` down instead of scanning names without their parent fields.
 - **Changing a list into a scalar.** Preserve list dashes under `rules`, `kinds`, and other sequence fields.
 - **Checking the wrong resource path.** A Namespace label and a Pod template label are stored in different branches.
 - **Assuming ClusterPolicy means every object matches.** Inspect the rule's `match` selectors and resource kind.
 - **Copying an old API version without checking.** Confirm the CRD and API version for the installed Kyverno release.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the standard identity fields in a Kubernetes manifest.
 - Trace nested fields and list entries in a Kyverno policy YAML document.
 - Distinguish a policy's broad type from the resources selected by its rule.
 - Match a validation path to the corresponding field in the target Kubernetes object.
 - Recognize why syntactically valid YAML can still fail API schema validation.
+:::
 
 ## Summary
 

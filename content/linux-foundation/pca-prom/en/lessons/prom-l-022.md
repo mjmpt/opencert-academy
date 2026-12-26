@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A payment platform has an online authorization API and a nightly settlement job. The on-call team sees more customer complaints but cannot tell whether requests are slow, failing, or waiting on a downstream processor. The settlement owner also needs a signal when a scheduled run stops succeeding. You must add metrics that describe both workloads without turning every transaction into a separate time series.
+:::
 
 ## What you need to know
 
@@ -92,22 +92,76 @@ After deploying, verify that the target is present and healthy, then inspect rep
 
 For the batch signal, alerting should account for the job schedule. A missing successful-run update is meaningful only after the expected completion window has passed. A timestamp metric makes that decision possible, but the schedule and grace period belong to operational policy. Do not embed a guessed schedule into the instrumentation itself.
 
-## Common pitfalls
+## Worked incident: evidence before action
 
+The settlement run began 40 minutes ago, yet its last-success timestamp is 23 hours old. Source and destination counts both stop at 82,000 against an expected 100,000. The API dashboard, by contrast, records 2,400 requests, a 0.4 percent error ratio, and 180 ms p95 latency. These facts produce competing explanations: a batch stage may have stopped early, a transfer may have failed, or the API may be healthy while the offline path is not. Since source and destination counts match, the shortfall is upstream of transfer. The stale success marker confirms that launch did not mean completion. The operator checks stage counters and the success-marker update path before changing code. The revised instrumentation counts accepted and completed records by stable stage, observes processing duration, and updates last-success time only after full commit. It avoids per-transaction labels, which would create unbounded series and expose identifiers. The API measurements remain useful for the online path, but cannot establish settlement completion. A next responder can compare stage counts and completion time, then inspect the specific stage where progress stopped.
+
+:::predict The API recorded 2,400 requests, a 0.4 percent error ratio, and 180 ms p95 latency. The batch success timestamp is 23 hours old; a run started 40 minutes ago, and source and destination counts both stop at 82,000 against an expected 100,000. Is this evidence enough to mark the batch successful?
+No. Both counts are 18,000 short. The timestamp may describe the previous run. Check the current run's completion record and source completeness before marking the batch successful. Good API latency says nothing about batch completion.
+:::
+
+```oca-lab
+{
+  "id": "pca-prom-022-decision-branch",
+  "type": "branch",
+  "title": "Verify the batch before reporting success",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "prompt": "The API recorded 2,400 requests, a 0.4 percent error ratio, and 180 ms p95 latency. The batch success timestamp is 23 hours old; a run started 40 minutes ago, and source and destination counts both stop at 82,000 against an expected 100,000. Is this evidence enough to mark the batch successful?",
+      "choices": [
+        {
+          "label": "Compare the current run ID, completion marker and expected record count.",
+          "verdict": "best",
+          "outcome": "The last success belongs to yesterday.",
+          "explain": "A fresh start timestamp cannot establish that the current job finished.",
+          "next": "resolution"
+        },
+        {
+          "label": "Report success because both systems show 82,000 records.",
+          "verdict": "avoid",
+          "outcome": "The report ignores 18,000 expected records.",
+          "explain": "The same incomplete set can appear on both sides of a transfer."
+        }
+      ]
+    },
+    "resolution": {
+      "prompt": "The job is still running. Which measure should change only after validation succeeds?",
+      "choices": [
+        {
+          "label": "Update the last-success timestamp after all required records are reconciled.",
+          "verdict": "best",
+          "outcome": "The timestamp continues to identify a verified run.",
+          "explain": "A separate progress measure can track rows processed during the active run."
+        },
+        {
+          "label": "Update last success whenever a new batch starts.",
+          "verdict": "avoid",
+          "outcome": "An incomplete run appears successful.",
+          "explain": "Starting and completing a batch are distinct events."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Counting requests at entry while recording errors and latency only at completion. Choose one consistent event boundary.
 - Measuring only request volume. Include outcomes and latency to distinguish a busy healthy service from a failing one.
 - Using a local stage timestamp to infer end-to-end pipeline freshness. Follow a heartbeat through the path when propagation delay matters.
 - Treating a batch job as continuously scrapeable when it exits quickly. Publish job gauges through Pushgateway and consider pull scraping for long runs.
 - Exporting customer or transaction identifiers as labels. Keep high-cardinality detail in logs or traces.
 - Mixing milliseconds and seconds in one metric family. Use one base unit and encode it in the name.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish online-serving, offline-processing, and batch workloads by how they execute.
 - Select request, error, latency, in-progress, throughput, heartbeat, or last-success measurements for the operational question.
 - Explain why batch job gauges are commonly pushed and when a long-running job can also be scraped.
 - Recognize that a heartbeat can reveal end-to-end propagation delay better than a local timestamp.
 - Apply unit and label conventions to make metrics interpretable and keep series cardinality controlled.
+:::
 
 ## Summary
 

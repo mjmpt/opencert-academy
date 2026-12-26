@@ -128,15 +128,15 @@ For correlation, retain the resource identity, operation, deployment, trace cont
         {
           "label": "Filter the metric by preview operation and deployment, then compare affected and healthy traces.",
           "next": "second",
-          "outcome": "The evidence is narrowed to the relevant operation and configuration boundary.",
+          "outcome": "Preview timeouts become visible in the affected release.",
           "verdict": "best",
-          "explain": "This check tests the leading distinction without assigning an unsupported cause."
+          "explain": "Pooling preview and other invoice operations can hide a regression in the smaller group."
         },
         {
           "label": "Restart every service and treat any improvement as proof the document service failed.",
-          "outcome": "The original evidence remains ambiguous and the investigation gains risk or noise.",
+          "outcome": "The restart changes every comparison group.",
           "verdict": "avoid",
-          "explain": "This action either changes several variables or mistakes a signal boundary for end-to-end proof."
+          "explain": "Recovery after a broad restart cannot identify which dependency or retry policy contributed."
         }
       ]
     },
@@ -145,15 +145,15 @@ For correlation, retain the resource identity, operation, deployment, trace cont
       "choices": [
         {
           "label": "Declare the downstream service the root cause from the slow child span alone.",
-          "outcome": "The conclusion is not supported by the available evidence.",
+          "outcome": "The trace locates time spent waiting.",
           "verdict": "avoid",
-          "explain": "Duration location, mismatched operation outcomes, and span naming each have limits that this choice ignores."
+          "explain": "The caller may have repeated a healthy downstream operation. Check the sequence and duration of attempts."
         },
         {
           "label": "Compare both versions with a controlled staging request and inspect retry behavior before naming the cause.",
-          "outcome": "The finding stays bounded to tested behavior and a verified telemetry path.",
+          "outcome": "The replay isolates the effect of retries.",
           "verdict": "best",
-          "explain": "A controlled comparison distinguishes competing explanations and validates what the signal can establish."
+          "explain": "Use the same input on each release. Compare downstream attempt counts and elapsed time before changing the timeout."
         }
       ]
     }

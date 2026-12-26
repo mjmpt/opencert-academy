@@ -32,9 +32,13 @@ sources:
   - All policy types below use
 ---
 
-## Scenario
-
+:::brief Scenario
 A managed Kubernetes provider team receives two requests: add a standard cost-center label to newly created workloads, and reject a workload whose image is outside the approved registry. The administrator must explain why these are different policy rules, how Kyverno evaluates policy resources, and what should be verified before a policy change reaches a cluster. The key is to map each requested outcome to one rule action and then review the scope and evaluation sequence.
+:::
+
+:::predict KCA case: A namespace owner asks to add a missing label automatically, while a separate control must reject workloads that omit a required security setting. Evidence: the label can be added during admission, but the security setting must be present in the submitted object and violations must fail. Which actions fit these two distinct requirements?
+Use mutation for the label that Kyverno can add, then use validation to evaluate the resulting resource against the required security setting. Keep the two responsibilities explicit, since a rule has one action. Verify the supported policy API and ordering for the installed release. Do not select generate because the request concerns the submitted workload, not creation of a separate resource. Do not use audit when the stated requirement is to reject a violation.
+:::
 
 ## What you need to know
 
@@ -127,22 +131,68 @@ During rollout, first verify matching with representative manifests and inspect 
 | `verifyImages` | Check image signatures or attestations | Trust configuration and representative image evidence |
 | CEL policy type | Use the newer policy API family | Its API group, schema, release support, and migration guidance |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "kca-002-branch",
+  "type": "branch",
+  "title": "Select a Kyverno action from the requirement and evidence",
+  "start": "action-evidence",
+  "nodes": {
+    "action-evidence": {
+      "prompt": "The label is absent on incoming Pods and can be added at admission. A second rule must reject a Pod missing a required security setting. Which action mapping should the change use?",
+      "choices": [
+        {
+          "label": "Use mutation to add the label, then validation to reject the missing required setting.",
+          "outcome": "The proposed actions match the two requirements.",
+          "verdict": "best",
+          "explain": "Mutation changes the admitted object; validation checks a requirement and can reject a violation.",
+          "next": "action-check"
+        },
+        {
+          "label": "Use generation for the label and audit for the required setting.",
+          "outcome": "The selected actions do not meet the stated behavior.",
+          "verdict": "avoid",
+          "explain": "Generation concerns a separate resource, and audit does not reject the violating request."
+        }
+      ]
+    },
+    "action-check": {
+      "prompt": "The release documentation confirms the selected policy API supports these actions, and the test request shows the label is added before validation evaluates the resource. What should the reviewer approve?",
+      "choices": [
+        {
+          "label": "Approve after recording a staging test for both the changed label and a rejected invalid Pod.",
+          "outcome": "Both desired outcomes have direct evidence.",
+          "verdict": "best",
+          "explain": "Verify the mutation result and the validation denial in the target release before promotion."
+        },
+        {
+          "label": "Approve based only on the YAML action names because the API accepts the policy.",
+          "outcome": "The evidence is incomplete.",
+          "verdict": "avoid",
+          "explain": "API acceptance does not demonstrate runtime behavior for the two requirements."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - **Choosing an action from a vague ticket.** Define the expected resource change or decision before selecting an action.
 - **Assuming validation always blocks.** Confirm the failure mode and admission behavior explicitly.
 - **Putting two actions in one legacy rule.** Use separate rules, each with one action declaration.
 - **Depending on cross-policy ordering.** Kyverno does not promise a general ordering across policies. Test dependencies and design them deliberately.
 - **Ignoring mutation side effects.** Test existing values as well as missing values to verify preservation behavior.
 - **Applying legacy fields to a CEL policy.** Identify the API group and use the matching documentation and schema.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match a requested policy outcome to validate, mutate, generate, or image verification.
 - Read a rule as selection criteria plus one action declaration.
 - Explain that admission mutation occurs before validation and that separate policies do not have a general order.
 - Distinguish cluster-wide and namespaced scope from the narrower rule match.
 - Recognize the newer CEL policy API family and avoid mixing its schema with legacy ClusterPolicy syntax.
+:::
 
 ## Summary
 

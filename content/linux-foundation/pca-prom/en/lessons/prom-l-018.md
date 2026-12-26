@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare scheduling platform sees a rise in checkout errors but cannot tell whether one request path is failing disproportionately. Its dashboard has an error-rate vector labeled by service, route, and status code, and a request-rate vector labeled by service and route. An engineer divides the vectors and gets an empty graph, then considers adding a broad grouping modifier to make the query return something.
+:::
 
 ## What you need to know
 
@@ -107,21 +107,72 @@ Here the left vector is the many-side because it has multiple codes per service 
 
 Before deploying a recording rule or dashboard expression, run each side independently and inspect labels and values. Confirm the chosen key has the expected uniqueness. Check that empty output comes from a missing partner rather than an overly narrow selector, absent scrape, or label mismatch. If a comparison should retain only violating series, omit `bool`; if the dashboard needs a numeric 0 or 1 for matched series, use `bool` deliberately. Neither behavior changes the vector-matching key.
 
-## Common pitfalls
+:::predict A checkout error numerator has service, route, code, instance, and pod labels. The denominator is grouped by service and route. Both sides return samples, but division is empty. What should be checked and changed first?
 
+Inspect both label sets, then aggregate the error rate by service and route so both operands have compatible identities. Sum error rates after applying `rate`, removing code only for the numerator total. Do not add `group_left` blindly. The aligned ratio returns for `/pay` and `/cart` and retains route diagnosis. Directly checking both vectors ruled out absent denominator traffic.
+:::
+
+```oca-lab
+{
+  "id": "pca-prom-018-case-branch",
+  "type": "branch",
+  "title": "Investigate the 018 incident evidence",
+  "start": "empty",
+  "nodes": {
+    "empty": {
+      "prompt": "The numerator has service, route, code, pod, and instance. The denominator has service and route. Both return samples but division is empty. Choose the next step.",
+      "choices": [
+        {
+          "label": "Inspect both label sets and aggregate numerator by service and route after rate",
+          "next": "ratio",
+          "outcome": "The numerator now has one compatible series per service and route.",
+          "verdict": "best",
+          "explain": "Make the intended one-to-one relationship explicit by aligning labels."
+        },
+        {
+          "label": "Add group_left without checking which side has multiple matches",
+          "outcome": "The query may still be invalid or create ambiguous relationships.",
+          "verdict": "avoid",
+          "explain": "Many-to-one modifiers require a verified cardinality relationship."
+        }
+      ]
+    },
+    "ratio": {
+      "prompt": "The aligned numerator and denominator both contain service and route labels. Traffic exists on /pay and /cart. Choose the final check.",
+      "choices": [
+        {
+          "label": "Divide aligned vectors and verify one result for each route with nonzero traffic",
+          "outcome": "A route-level error ratio appears and preserves the incident dimension.",
+          "verdict": "best",
+          "explain": "Confirm both output values and label identity against the source queries."
+        },
+        {
+          "label": "Drop route from both sides and publish a single global ratio immediately",
+          "outcome": "The ratio may hide the specific route causing the incident.",
+          "verdict": "avoid",
+          "explain": "Aggregation should retain dimensions needed for this ticket."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Assuming equal metric names are enough.** Matching depends on label sets, not just names. Inspect labels on each side.
 - **Using `on()` with the wrong key.** Omitting a label can combine unrelated service instances or routes. Use the actual shared identity.
 - **Adding `group_left` to silence an error.** Verify that the right-side key is unique and the left side legitimately has multiple rows.
 - **Expecting unmatched series to become zero.** Default vector arithmetic drops entries without a partner. A missing measurement is not equivalent to a measured zero.
 - **Using a set operator for arithmetic.** `and`, `or`, and `unless` decide which series are present; they do not divide or add sample values.
 - **Confusing `bool` with a join modifier.** `bool` changes comparison values for matched series. It does not relax label matching.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Predict which instant-vector entries match under default matching, `on`, or `ignoring`.
 - Recognize why unmatched series are absent from arithmetic results.
 - Select `group_left` or `group_right` only for a verified many-to-one relationship.
 - Distinguish numeric binary operators from set operators and comparison filtering.
+:::
 
 ## Summary
 

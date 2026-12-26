@@ -30,9 +30,9 @@ status: draft
 exam_version: Current public KCA domains and competencies; no outline revision date stated
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional hospital runs a cluster policy that requires every production Deployment to carry an approved release label. During a vendor outage, the integration team must restart one legacy adapter whose manifest is maintained by the vendor. The policy owner accepts a temporary exception for that specific Deployment, but the security lead requires the normal rule to remain in force for every other workload and wants a clear expiry review.
+:::
 
 ## What you need to know
 
@@ -98,22 +98,26 @@ At the end of the change window, the service owner confirms whether the vendor h
 | PolicyException | Separate namespaced resource referencing policy and rule | Operational bypass managed by a different team | Is the match narrow, approved, and reviewable? |
 | PolicyReport result | Generated observation, not an exclusion control | Confirming evaluation outcomes | Does the report represent a skip, failure, or another result? |
 
-## Common pitfalls
+:::predict A PolicyException is intended for Deployment `adapter-v1` in namespace `integration` and policy `release-labels`. The live exception instead matches every Deployment in that namespace; its owner field is empty and the adapter outage ticket is closed. The policy remains active for other namespaces. What must be resolved before treating this as an approved exception?
+The resource match is broader than the stated need, and the closed ticket plus missing owner leaves no accountable review. Verify the policy reference and exception namespace, narrow the CEL match to the intended resource identity, and confirm the compensating validation if one is required. Ask the designated policy owner to confirm the operational need and record the reason, approver, owner, and review date in the approved change record. Recheck PolicyReports to confirm only the intended resource is skipped. Do not accept the namespace-wide bypass on the strength of the original narrow request.
+:::
 
+:::warning Common pitfalls
 - Creating an exception before enabling the feature. Confirm both the enable flag and permitted namespaces.
 - Allowing every application namespace to create exceptions. Restrict create and update permissions with Kubernetes RBAC.
 - Matching a whole namespace when only one workload needs relief. Start with exact resource identity and test a neighboring resource.
 - Referencing a policy name but not confirming its kind or rule. Compare the reference with the installed policy object.
 - Treating `skip` as proof of approval. A skip reports evaluation behavior; approval and rationale belong in controlled records.
 - Assuming the exception expires automatically. Assign an owner and review date, then remove or renew it through change control.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain why PolicyException separates selected bypasses from policy authoring.
 - Identify the namespace and policy reference as part of exception scope.
 - Recognize the feature must be enabled and the allowed namespaces specified.
 - Interpret a matching exception as a skipped policy evaluation in reports.
 - Choose narrow conditions and independent access controls for safe administration.
+:::
 
 ## Summary
 

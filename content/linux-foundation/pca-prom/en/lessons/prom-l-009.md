@@ -33,9 +33,9 @@ exam_version: Current PCA outline on Linux Foundation certification page, checke
   stated.
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer has moved its checkout service into a small Kubernetes cluster. The operations ticket says the checkout dashboard is blank, but the application team sees requests completing normally. You need to trace the monitoring path and identify which component to inspect before changing the application.
+:::
 
 ## What you need to know
 
@@ -93,21 +93,25 @@ This sample asks the server to scrape its own metrics endpoint. It is a teaching
 
 During incident handoff, record the observed boundary: target missing, scrape failing, metric absent, query empty, rule inactive, or notification not delivered. State the target labels and time range used. That detail lets the next operator reproduce the diagnosis and avoids conflating an application fault with a monitoring pipeline fault.
 
-## Common pitfalls
+:::predict A team sees no new samples in its dashboard. The target page shows Prometheus as healthy, but the application team says the exporter process restarted at 14:02. Other jobs still have fresh samples. Should the operator begin by adding a remote storage backend, restarting Prometheus, or checking the target endpoint and its returned metrics?
+Start with the affected target and endpoint. A healthy Prometheus process and fresh samples from other jobs make a server-wide outage less likely. The exporter restart is relevant evidence, but it does not prove whether the process is listening, serving the expected path, or returning valid metrics. Check target health, endpoint response, and scrape error before changing storage or restarting the server.
+:::
 
+:::warning Common pitfalls
 - **Treating a dashboard as the collector.** Verify the Prometheus query result before changing dashboard panels.
 - **Assuming target up means instrumentation is complete.** Check the specific metric name and endpoint output.
 - **Expecting Prometheus to push to every target.** Confirm the server can reach the endpoint for a pull scrape.
 - **Treating Alertmanager as the rule evaluator.** Check rule state in Prometheus, then notification routing in Alertmanager.
 - **Sending every short job through Pushgateway.** Use it only when job lifetime makes normal scraping unsuitable.
 - **Adding unique identifiers as labels.** Prefer bounded dimensions and keep request-specific detail in logs or traces.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe the server’s roles in scraping, storage, querying, and rule evaluation.
 - Distinguish an application, exporter, Pushgateway, dashboard, and Alertmanager.
 - Trace the path from a target endpoint to a stored time series.
 - Explain why a successful scrape and a delivered notification are different checks.
+:::
 
 ## Summary
 

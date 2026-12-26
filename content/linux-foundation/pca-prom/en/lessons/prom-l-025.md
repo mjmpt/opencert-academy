@@ -38,9 +38,9 @@ exam_version: Current PCA outline on Linux Foundation certification page, checke
   stated.
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer has a service dashboard that shows CPU and memory for every pod, but the on-call engineer cannot tell whether customers are experiencing failed requests. During a deployment, a short error spike appears and disappears between page refreshes. The platform team needs a view that answers whether the service is reachable, how much traffic it handles, what fraction fails, and whether latency is worsening.
+:::
 
 ## What you need to know
 
@@ -87,22 +87,30 @@ The finished dashboard has a top row with request rate, error fraction, and p95 
 
 When a spike is reported, the operator expands the time range and checks whether the range-query step is sufficient to show the event. They compare the graph with `up` and target health, then inspect route-level rates. If the data is absent, they distinguish “no samples” from a numeric zero. A missing series can result from no matching label set, a scrape problem, or an instrumentation gap. It should not be silently presented as proof of health.
 
-## Common pitfalls
+## Worked incident: evidence before action
 
+At 09:12, checkout support reports slow confirmations. CPU is 42 percent, traffic is steady, one replica is missing, and one region error ratio has risen from 0.3 to 4.8 percent. Aggregated p95 latency increased from 240 milliseconds to 1.7 seconds. Responders offer competing causes: deployment regression, regional dependency, or a query that hides scope. Healthy CPU does not refute customer impact. The operator checks matching labels and expands the query by region. This shows errors concentrated in one region. Target health confirms one missing replica, while remaining replicas report high latency. That is evidence of impact and a target problem, but not proof of the root cause. The dashboard is revised to place traffic, error ratio, and latency together, with region selection and target health. A range query shows when the trend began; an instant query checks current state. The deployment marker is a useful correlation point, not causal proof. Responders can investigate while preserving uncertainty.
+
+:::predict One region error ratio rises from 0.3 to 4.8 percent and p95 from 240 ms to 1.7 s; CPU is 42 percent and one replica is missing. Does healthy CPU rule out a customer-facing incident?
+No. Requests in this region are failing more often and taking longer. Compare the affected route with another region, check traffic and remaining replica readiness, and investigate the missing replica without assuming it caused the incident.
+:::
+
+:::warning Common pitfalls
 - **Treating `up` as application health.** It reports scrape success for a target. Pair it with application-level request or synthetic health signals.
 - **Graphing a counter directly as a rate.** Use a rate function over an appropriate range for per-second traffic.
 - **Aggregating away required labels too early.** Keep histogram bucket labels for quantile calculation and matching dimensions for ratios.
 - **Using mismatched numerator and denominator groups.** Align their label sets before division, then inspect the output series.
 - **Reading absence as zero.** A missing result and a measured zero have different meanings. Show missing telemetry clearly.
 - **Selecting a range step without considering event duration.** Validate short incidents at a suitable resolution and avoid unnecessary over-querying.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish an instant query from a range query and identify which interface view uses each.
 - Select a dashboard tool for persistent multi-panel visualization and use Prometheus’s expression browser for ad hoc debugging.
 - Choose useful signals for availability, traffic, errors, and latency instead of relying on host metrics alone.
 - Explain how labels affect series count, aggregation, and dashboard interpretation.
 - Recognize why counters need rate-oriented queries and why histogram bucket labels matter for quantiles.
+:::
 
 ## Summary
 

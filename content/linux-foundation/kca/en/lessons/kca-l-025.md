@@ -31,9 +31,9 @@ review:
     date: ''
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health provider is standardizing workload labels after an audit found that teams used different names for the same cost center. The platform team wants new Deployments to carry a nonempty `cost-center` label, but the rule must not reject unrelated resources or silently accept missing metadata. The team will first validate the expression against representative manifests, then roll it out through its reviewed policy delivery process.
+:::
 
 ## What you need to know
 
@@ -104,22 +104,26 @@ The author saves the manifest in the platform policy repository and runs the pro
 
 Next, the team deploys the policy with audit behavior and watches the generated results and relevant admission telemetry. Reports can reveal existing noncompliant Deployments, but they are not a historical record of every attempted request. Once the responsible application teams have remediated the existing workloads, the platform owner reviews the change and considers whether denial should be enabled. That decision belongs in a controlled change with a rollback plan.
 
-## Common pitfalls
+:::predict A CEL validation rejects a Deployment that the team believes is compliant. The request evidence shows the label value is the string `"true"`, while the expression compares the field with boolean `true`; a second test with the label absent produces an evaluation error. What should be corrected first?
+Treat the two observations separately. The label is a string, so compare it with the string value expected by the Kubernetes object rather than a boolean. The absent-field case needs a guarded expression or a deliberate missing-field rule so evaluation remains defined. Reproduce both requests in policy tests, inspect the validation action and match scope, then verify the resulting pass or fail state. Do not weaken the rule globally to silence an expression error. Keep the condition typed to the actual object schema and cover absent and present values.
+:::
 
+:::warning Common pitfalls
 - **Mixing CEL with legacy variable syntax.** Check the policy `apiVersion` and `kind`, then use the matching authoring guide.
 - **Assuming the expression selects resources.** Keep resource matching explicit and test out-of-scope kinds.
 - **Dereferencing optional fields blindly.** Test absent maps and keys, and use documented presence patterns.
 - **Treating a nonempty check as a format check.** Add separate validation for whitespace, allowed values, or naming conventions.
 - **Starting with denial on a broad policy.** Measure impact in audit mode and stage enforcement after remediation.
 - **Trusting a successful parse as proof of behavior.** Evaluate positive, negative, and scope-boundary fixtures.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recognize CEL as the expression language used by current Kyverno policy types.
 - Select a validating policy for an assertion about a Kubernetes object.
 - Distinguish CEL expressions from legacy JMESPath variable substitution.
 - Explain why resource matching and enforcement behavior are separate from expression logic.
 - Identify missing-field cases that need explicit testing.
+:::
 
 ## Summary
 

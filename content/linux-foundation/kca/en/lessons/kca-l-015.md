@@ -29,9 +29,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional logistics company has a Kubernetes platform team and several application teams. The security team approves a policy requiring a workload owner label, but the platform team must roll it out without interrupting existing deployments. You need to install the policy resource, understand where enforcement happens, and confirm the resulting behavior before the next change window.
+:::
 
 ## What you need to know
 
@@ -88,22 +88,26 @@ If the policy is present but admissions appear unaffected, check that the submit
 
 Use the path that answers the operational question. Pipelines give developers early feedback. Admission enforcement is the cluster guardrail. Reports help find older resources that were not submitted after policy installation.
 
-## Common pitfalls
+:::predict At 09:10 the platform team applies `require-owner` to the staging cluster; the API accepts it and `kubectl get clusterpolicy` shows the object, but a test Deployment without `owner` is admitted. A second test in another namespace behaves the same. The policy condition is reported healthy, while a previously saved CLI evaluation of the same manifest fails as expected. Which evidence should you inspect first to resolve the apparent mismatch?
+The object being stored proves only that the API accepted the policy resource. Compare the test Deployment's apiVersion, kind, namespace, labels, and operation with the rule match and exclusions, then inspect the admission response and Kyverno rule result for the live request. The CLI result proves the supplied policy and input can produce a failure in that evaluation context; it does not prove that the cluster loaded the same revision or that the live request matched. If the resource does match, check the installed policy kind and version, webhook coverage, and controller health. Reproduce in a controlled namespace with one minimal matching object and one object that should be outside scope. Do not switch a broad policy to enforcement until the match and observed behavior agree with the reviewed intent.
+:::
 
+:::warning Common pitfalls
 - Treating policy creation as proof of coverage. Verify a matching request and inspect the resulting evidence.
 - Confusing CLI policy evaluation with cluster admission. Keep the two paths and their inputs explicit.
 - Enabling enforcement before measuring existing violations. Start with a reviewed audit period where practical.
 - Assuming a cluster-scoped policy automatically selects every desired object. Inspect the rule filters and exclusions.
 - Applying examples from a different Kyverno release. Check the API version and installed documentation before using a manifest.
 - Testing a deny rule against a live workload first. Use a disposable namespace and a representative test object.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish applying a policy custom resource from evaluating resource YAML with the CLI.
 - Explain how Kyverno participates in Kubernetes admission and how an enforced validation affects requests.
 - Identify the difference between namespaced and cluster-scoped policy resources.
 - Choose evidence appropriate to admission behavior, background findings, and pipeline checks.
 - Diagnose schema or RBAC failures separately from a rule that simply does not match.
+:::
 
 ## Summary
 

@@ -32,9 +32,9 @@ exam_version: Current PCA outline on Linux Foundation certification page, checke
   stated.
 ---
 
-## Scenario
-
+:::brief Scenario
 A managed hosting provider has added two checkout instances behind a load balancer. The monitoring change request asks for both instances to appear independently in Prometheus so an unhealthy node does not disappear behind an aggregate endpoint. You must update discovery and scrape settings while preserving the existing job identity and avoiding an accidental scrape storm.
+:::
 
 ## What you need to know
 
@@ -99,22 +99,72 @@ For dynamic discovery, evaluate the target labels before writing relabeling rule
 
 Record the rollout evidence in the change ticket: configuration revision, number of discovered targets, last scrape result, representative metric query, and any removed target labels. This establishes that the settings were loaded and the intended endpoints were actually scraped.
 
-## Common pitfalls
+:::predict A scrape job is configured for 15-second intervals and targets a service on `/metrics`. After a network change, the target page reports connection refused for `10.4.8.21:9100`; the same job has two other healthy targets, and a direct request from the Prometheus host to `10.4.8.21:9100/metrics` also fails. Is the strongest next step to rewrite YAML relabeling, raise the scrape timeout, or verify the service listener and network path?
+The evidence points to reachability at the target address and port. Other targets in the job are healthy, and a request from the Prometheus host fails before a metrics response exists. Verify the service listener, bind address, port, and approved network path. Relabeling changes target labels, and a longer timeout cannot fix a refused connection.
+:::
 
+```oca-lab
+{
+  "id": "pca-prom-010-decision",
+  "type": "branch",
+  "title": "Triage the refused scrape",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "Two targets in the job are healthy. The affected target at 10.4.8.21:9100 reports connection refused, and a request from the Prometheus host to `/metrics` also fails. Which first action fits the evidence?",
+      "choices": [
+        {
+          "label": "Verify the exporter listener, bind address, port, and approved network path on the affected host.",
+          "next": "resolution",
+          "verdict": "best",
+          "outcome": "Target path is checked",
+          "explain": "A refused connection occurs before exposition parsing. Healthy peers narrow the check to this target path."
+        },
+        {
+          "label": "Increase the scrape timeout and change relabeling for every target in the job.",
+          "verdict": "avoid",
+          "outcome": "Unrelated job-wide changes avoided",
+          "explain": "A timeout cannot make a refused port accept connections, and healthy targets argue against broad relabeling changes."
+        }
+      ]
+    },
+    "resolution": {
+      "prompt": "The service owner confirms the exporter is listening only on loopback after a restart. The approved scrape design expects Prometheus to connect to the host address on port 9100. What should happen next?",
+      "choices": [
+        {
+          "label": "Restore the approved bind configuration through the service change, then verify the listener and scrape from the Prometheus host.",
+          "verdict": "best",
+          "outcome": "Approved path is restored and checked",
+          "explain": "This addresses the observed mismatch and validates the full path with the same vantage point."
+        },
+        {
+          "label": "Expose the exporter on every interface without checking the host firewall or approved access scope.",
+          "verdict": "avoid",
+          "outcome": "Broad exposure is avoided",
+          "explain": "The listener needs the intended reachable address, but broad exposure bypasses access review."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Scraping only a load balancer when node-level visibility is required.** Discover or list the individual backends.
 - **Setting an interval below the target’s ability to respond.** Choose a cadence with the request cost and timeout in view.
 - **Testing reachability only from an administrator workstation.** Check DNS, routing, and ACLs from the Prometheus host.
 - **Confusing `up` with application correctness.** Add and inspect service metrics for user-facing behavior.
 - **Using dynamic metadata as unrestricted labels.** Retain bounded, useful dimensions and drop the rest.
 - **Assuming a file edit has reloaded the running server.** Use the deployment’s documented reload method and verify active targets.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the global and per-job configuration responsibilities.
 - Choose static or dynamic discovery based on target stability and environment.
 - Explain scrape intervals, target reachability, and the `up` health series.
 - Interpret common endpoint failures without conflating scrape health and service health.
 - Describe how labels and relabeling affect target identity and time-series growth.
+:::
 
 ## Summary
 

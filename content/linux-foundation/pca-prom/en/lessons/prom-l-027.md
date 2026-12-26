@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional payment platform opens an incident after a network change cuts database access for several application nodes. Prometheus produces one alert per affected node, and the on-call engineer receives dozens of near-identical pages. You need to make the notification useful while preserving the affected instance details for investigation.
+:::
 
 ## What you need to know
 
@@ -112,22 +112,76 @@ Treat the example as a routing shape, not a complete production mail setup. In a
 
 For the database outage, the responders can add an inhibition rule relating `ClusterUnavailable` to dependent alerts by the shared `cluster` label. They can create a silence for the planned maintenance label set and give it an end time. After the change, inspect the Alerts page and active silences. Verify that the source alert still fires, the intended dependent notifications are suppressed, and unrelated clusters still page. During a real outage, inspect both the Prometheus alert state and Alertmanager's grouped notification state. This locates whether the failure lies in detection, routing, suppression, or external delivery.
 
-## Common pitfalls
+## Worked incident: evidence before action
 
+Eighteen DatabaseConnectionFailed alerts arrive from three nodes in west, alongside a ClusterUnreachable alert. East has one database alert and no cluster alert. Responders suggest grouping by alert name, suppressing all database alerts, or applying a broad silence. Grouping by name alone could combine clusters; a global silence would hide east. Inspection shows west alerts share cluster=west and retain distinct instance labels. The route groups by cluster and alert name, preserving member details. A narrow inhibition relates the west source and dependent symptoms through the shared cluster label. The source remains visible and east remains independent. A planned maintenance silence, if needed, uses narrow matchers, a ticket, and an expiry. The operator separately verifies Prometheus alert state and delivery. The result is one useful west notification with node detail and a separate east notification. This lowers repeated pages while retaining evidence needed for diagnosis.
+
+:::predict Eighteen node alerts share cluster=west with a firing cluster-unreachable alert; one separate database alert is in cluster=east without a cluster alert. Should a global silence suppress all database alerts?
+No. The west cluster condition cannot explain the east database alert. Limit inhibition to dependent alerts whose cluster label matches the firing parent, and investigate the east alert separately.
+:::
+
+```oca-lab
+{
+  "id": "pca-prom-027-decision-branch",
+  "type": "branch",
+  "title": "Limit inhibition to the affected cluster",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "prompt": "Eighteen node alerts share cluster=west with a firing cluster-unreachable alert; one separate database alert is in cluster=east without a cluster alert. Should a global silence suppress all database alerts?",
+      "choices": [
+        {
+          "label": "Silence every database notification.",
+          "verdict": "avoid",
+          "outcome": "The unrelated east failure disappears from the notification stream.",
+          "explain": "A broad silence ignores the cluster boundary."
+        },
+        {
+          "label": "Match dependent alerts to the firing parent by cluster.",
+          "verdict": "best",
+          "outcome": "Only matching west notifications are suppressed.",
+          "explain": "The east database has no matching parent alert and needs its own response.",
+          "next": "resolution"
+        }
+      ]
+    },
+    "resolution": {
+      "prompt": "West recovers. One node alert is still firing after the parent clears. What should the test verify?",
+      "choices": [
+        {
+          "label": "Check that the remaining node alert becomes eligible for routing again.",
+          "verdict": "best",
+          "outcome": "The child alert can reach the responsible team.",
+          "explain": "Inhibition depends on a matching firing source. Group timing still affects delivery."
+        },
+        {
+          "label": "Mark the node recovered because the cluster alert cleared.",
+          "verdict": "avoid",
+          "outcome": "A continuing node failure is overlooked.",
+          "explain": "The parent clearing removes the inhibition condition. It does not resolve an independent child alert."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Grouping on every instance label:** this produces a separate group per target. Group on incident-relevant dimensions, then retain instance labels in the grouped alert details.
 - **Treating a silence as a fix:** the alert condition continues. Track the work, set an expiry, and confirm the alert clears after remediation.
 - **Using inhibition as deletion:** inhibition affects notifications only. Keep the underlying signal available for diagnosis.
 - **Matching labels that are not present:** check actual alert labels from Prometheus before writing route or inhibition matchers.
 - **Putting a load balancer in front of clustered Alertmanagers:** configure Prometheus with every Alertmanager address so each receives alerts.
 - **Making the default route overly broad:** start with a safe default destination, then add narrow child routes and test which one matches.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Separate Prometheus rule evaluation from Alertmanager notification handling.
 - Select grouping labels that collapse incident noise while preserving diagnostic detail.
 - Distinguish a time-bounded silence from dependency-based inhibition.
 - Read a route tree and determine which receiver handles a labeled alert.
 - Recognize the direct list-of-instances pattern for Prometheus and highly available Alertmanager deployments.
+:::
 
 ## Summary
 

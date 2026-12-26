@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company creates namespaces through a central service catalog. Each new namespace needs a standard `ResourceQuota` and a `NetworkPolicy` before an application team deploys workloads. The platform group wants Kyverno to create those support objects from an approved policy definition. They also need to decide whether later edits to generated objects should be preserved or corrected automatically.
+:::
 
 ## What you need to know
 
@@ -104,22 +104,26 @@ For preexisting namespaces, plan separately. Use the supported generate-existing
 
 Mutation is the better tool for a default on an incoming Pod. For example, a mutate rule can set `imagePullPolicy` on matching containers, then validation evaluates the modified Pod. Generation is the better tool when the namespace itself needs a distinct ResourceQuota object. Keeping these cases separate helps reviewers reason about the affected object and the controller permissions needed.
 
-## Common pitfalls
+:::predict A namespace creation triggers a generated `ResourceQuota` with `synchronize: true`. Minutes later, an operator raises the quota manually during an incident, and a subsequent policy reconciliation restores the earlier values. The namespace still exists and the source policy data is unchanged. Which ownership behavior explains the observation, and what should the incident owner do next?
+Synchronized generation keeps the generated resource tied to the policy source and trigger. A manual edit to the generated quota can therefore be overwritten by reconciliation. The evidence does not indicate that namespace creation failed or that the policy source changed. Check the generated resource's current values, policy rule, synchronization setting, and controller status. Record the required temporary capacity change through the approved policy or source-of-truth change process, with an expiry or rollback plan, instead of repeatedly editing the generated object. If the quota is intended to become independently managed after creation, review whether synchronization should be disabled and assess the consequences before changing it. Verify the resulting resource and workload behavior after the authorized change.
+:::
 
+:::warning Common pitfalls
 - **Using mutate to create a separate object.** Mutation edits the matched resource; use generation for supporting resources.
 - **Expecting a rule for new triggers to cover old namespaces.** Plan generate-existing evaluation or a controlled migration.
 - **Enabling synchronization without lifecycle review.** It can revert manual edits and remove output when the trigger no longer matches.
 - **Using `data` and `clone` together.** They are alternative source forms in one generate rule.
 - **Ignoring controller RBAC.** Confirm the background controller can create the target kind and namespace-scoped object.
 - **Applying a deprecated policy example unchanged.** Check the current policy API and version guidance before creating a production resource.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose mutation when the matching resource itself needs a field changed.
 - Choose generation when a trigger should cause creation of a separate resource.
 - Distinguish rule-defined `data` from a cloned source object.
 - Explain standard generation versus behavior for preexisting trigger resources.
 - Predict synchronization effects on source changes, manual edits, and trigger deletion.
+:::
 
 ## Summary
 

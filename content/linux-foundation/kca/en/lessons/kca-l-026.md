@@ -32,9 +32,9 @@ review:
     date: ''
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company enabled an audit policy requiring approved image registries across its production namespaces. The security team sees several failed results and wants to know which workloads need changes, while an application lead assumes a green report proves that no request was ever blocked. The on-call administrator must explain what the report represents, identify the affected resources, and send precise findings to the workload owners.
+:::
 
 ## What you need to know
 
@@ -99,22 +99,74 @@ Suppose a report shows a failed image policy for `payments/api` in `production`.
 
 If the team sees an `error`, it checks policy evaluation details and Kyverno health rather than closing the finding as compliant. If it sees `skip`, it confirms whether an approved exception applies and whether its scope is expected. If an operator reports that a request was rejected but the reports show no matching failure, the administrator examines admission events and metrics because the rejected object may not exist to be represented as a report subject.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "kca-l-026-evidence-branch",
+  "type": "branch",
+  "title": "Diagnose the report evidence",
+  "prompt": "Use the supplied evidence to choose a narrow, verifiable administrative response.",
+  "start": "step1",
+  "nodes": {
+    "step1": {
+      "prompt": "A Pod create was denied at 10:03. It is absent from the API. An Event names rule `approved-image`; a current PolicyReport has no matching entry. What evidence should be examined first?",
+      "choices": [
+        {
+          "label": "Use the Event and request details to inspect the failed rule, then correlate its timestamp with admission metrics and retained logs.",
+          "verdict": "best",
+          "outcome": "The investigation uses evidence for a request that never became a stored resource.",
+          "explain": "Reports describe current persisted resources. Admission Events and retained telemetry are better evidence for a denied create.",
+          "next": "step2"
+        },
+        {
+          "label": "Treat the missing report item as proof that the request passed.",
+          "verdict": "avoid",
+          "outcome": "The failed admission is omitted from the investigation.",
+          "explain": "Reports describe current persisted resources. Admission Events and retained telemetry are better evidence for a denied create."
+        }
+      ]
+    },
+    "step2": {
+      "prompt": "The Event captures the denied image and the rule condition. Metrics show admission duration rose after rollout, while background duration stayed flat. What is the safest next action?",
+      "choices": [
+        {
+          "label": "Reproduce the request in an isolated namespace, compare the policy change and image value, and verify a corrected request before wider policy edits.",
+          "verdict": "best",
+          "outcome": "A controlled reproduction tests the suspected rule without removing protection elsewhere.",
+          "explain": "The signals isolate admission work but do not justify broad disablement. A targeted reproduction can confirm the cause and the corrected path."
+        },
+        {
+          "label": "Disable the policy cluster-wide because the aggregate latency increased.",
+          "verdict": "avoid",
+          "outcome": "Every namespace loses the control before the slow rule is identified.",
+          "explain": "The signals isolate admission work but do not justify broad disablement. A targeted reproduction can confirm the cause and the corrected path."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Kyverno administration exercise. Kyverno is a trademark of the Kyverno project. OpenCert Academy is not affiliated with or endorsed by the project."
+}
+```
 
+:::predict A team reports a denied Pod create at 10:03. The Pod does not exist afterward. A current PolicyReport for the namespace has no entry for it, while an admission Event names rule `approved-image` and says the registry check failed. Is the empty report evidence that admission passed?
+No. A denied admission object may not persist as a report subject, so the current report cannot establish that the request passed. The Event is direct evidence of the rejected request and identifies the rule to inspect. Check the submitted image and policy condition, correlate the timestamp with controller metrics or retained logs, and have the owner correct the manifest through the normal release path. Then observe a new admission result and inspect the report for the persisted resource if one is created. Keep current state separate from historical request evidence.
+:::
+
+:::warning Common pitfalls
 - **Treating reports as an audit log.** They track current resource state; use retained logging for historical investigations.
 - **Treating `skip` as `pass`.** Confirm the exception or bypass reason before accepting the outcome.
 - **Treating `error` as compliant.** Investigate evaluation errors because no normal result was produced.
 - **Searching only namespaced reports.** Query cluster-scoped reports separately when relevant.
 - **Expecting a denied request in the report.** Investigate Events and metrics for blocked admission attempts.
 - **Assuming no report means a pass.** Check policy selection, report coverage, and resource scope.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish `PolicyReport` from `ClusterPolicyReport` by the resource scope they describe.
 - Interpret `pass`, `fail`, `skip`, `warn`, and `error` without conflating them.
 - Explain the difference between admission results and background scan results.
 - Use Kubernetes queries to locate and inspect report details.
 - Identify when Events or metrics are more appropriate than reports.
+:::
 
 ## Summary
 

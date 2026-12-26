@@ -32,9 +32,9 @@ status: draft
 exam_version: Current public KCA domains and competencies; no outline revision date stated
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare platform team is adding a policy that requires every production Deployment to carry an owner label. A pull request adds three manifests, and the team wants to catch omissions before they reach admission in the shared cluster. The policy author needs tests that show both successful and unsuccessful cases, so a change to the rule cannot quietly weaken the control.
+:::
 
 ## What you need to know
 
@@ -121,22 +121,74 @@ The last row must match the actual policy design. If all namespaces are in scope
 
 For pull request checks against changing manifests, teams may also use `kyverno apply` with local policy and resource paths. That is a different command path from `kyverno test`: apply evaluates policies against resources, while test runs a set of declared test cases. Choose the command that fits the question being asked. Avoid adding `--cluster` when the purpose is to keep the check local and independent of cluster credentials. A cluster test can be appropriate for a separate, controlled integration stage, but its context and permissions must be intentional.
 
-## Common pitfalls
+:::predict A policy regression suite becomes green after a test expectation is changed from fail to pass. Evidence: the fixture still lacks the required `owner` label, the policy diff only changes its message text, and no scope change was intended. Should the reviewer accept the new expected result?
 
+No. The fixture still represents the prohibited missing-label case, and the policy change shown only alters the message. The expectation change would hide a behavior regression or an unrelated test wiring problem. Restore the intended failing expectation, then inspect the test mapping, policy path, and CLI output to find why the case is now passing. Confirm that the test actually loads the expected policy and resource and that the case is not excluded by a changed match condition. Update an expected result only after the policy intent itself has been reviewed and deliberately changed. Keep the before-and-after evidence in the pull request.
+:::
+
+```oca-lab
+{
+  "id": "kca-013-decision",
+  "type": "branch",
+  "title": "Protect the regression expectation",
+  "prompt": "Use the fixture and policy diff to decide whether the test expectation should change.",
+  "start": "fixture",
+  "nodes": {
+    "fixture": {
+      "prompt": "Use the fixture and policy diff to decide whether the test expectation should change. Evidence: A policy regression suite becomes green after a test expectation is changed from fail to pass. Evidence: the fixture still lacks the required `owner` label, the policy diff only changes its message text, and no scope change was intended. Should the reviewer accept the new expected result?",
+      "choices": [
+        {
+          "label": "Accept the passing expectation because the suite is green and rerun it later.",
+          "verdict": "avoid",
+          "outcome": "A green status replaces an intent check",
+          "explain": "The test result conflicts with the fixture and policy intent. Rerunning without diagnosis does not explain the behavior change."
+        },
+        {
+          "label": "Keep the expected failure and inspect test-to-policy wiring and match scope because the fixture still lacks the required label.",
+          "next": "expectation_check",
+          "verdict": "best",
+          "outcome": "The regression signal remains meaningful",
+          "explain": "The policy diff changes only the message. The fixture still exercises the missing-label condition, so changing the result would hide a discrepancy."
+        }
+      ]
+    },
+    "expectation_check": {
+      "prompt": "The test loads the intended policy and fixture. What should happen next?",
+      "choices": [
+        {
+          "label": "Change the policy to reject every Deployment so the fixture fails again.",
+          "verdict": "avoid",
+          "outcome": "Unrelated compliant workloads would be rejected",
+          "explain": "Broadening policy behavior to satisfy a test introduces a new operational risk. Fix test wiring or the actual scoped rule based on evidence."
+        },
+        {
+          "label": "Inspect the test definition, loaded policy path, and match conditions, then rerun the case with its original fail expectation.",
+          "verdict": "best",
+          "outcome": "The unexpected pass is traced while preserving intent",
+          "explain": "These checks determine whether the suite evaluated the intended policy and resource without weakening the assertion."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Testing only the compliant resource.** Include a negative case so the suite proves that the rule detects the missing control.
 - **Treating a local result as proof of cluster admission behavior.** Verify installed policy, webhook health, and cluster configuration through separate operational checks.
 - **Changing expected results to silence a failing check.** Review the policy intent and resource fixture first, then update the expectation only when the intended behavior changed.
 - **Running an unpinned CLI in continuous integration.** Pin the release and make upgrades deliberate so a new binary does not silently alter feedback.
 - **Using ambiguous fixture names.** Name cases after the behavior under test so maintainers can understand coverage without reconstructing the original ticket.
 - **Confusing `apply` and `test`.** Use `apply` for policy evaluation against resources and `test` for declared test cases with expected outcomes.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how the Kyverno CLI tests policy behavior before resources reach a cluster.
 - Distinguish testing changing resources against known policies from regression tests with fixed expected results.
 - Identify the boundary between local evaluation and live cluster admission.
 - Select a test approach that makes policy intent and expected outcomes reviewable.
 - Recognize why CI should use a controlled CLI version and fail on unexpected test results.
+:::
 
 ## Summary
 

@@ -123,15 +123,15 @@ When applying a convention, identify the operation boundary, the source of each 
         {
           "label": "Compare operation boundaries and inspect correlated evidence for one affected request.",
           "next": "second",
-          "outcome": "The evidence is narrowed to the relevant operation and configuration boundary.",
+          "outcome": "The trace connects two different operation results.",
           "verdict": "best",
-          "explain": "This check tests the leading distinction without assigning an unsupported cause."
+          "explain": "The edge can accept a request before the inventory worker processes it. Compare each result with its own operation."
         },
         {
           "label": "Treat the edge accepted response as proof that inventory completed.",
-          "outcome": "The original evidence remains ambiguous and the investigation gains risk or noise.",
+          "outcome": "The failed inventory work is excluded.",
           "verdict": "avoid",
-          "explain": "This action either changes several variables or mistakes a signal boundary for end-to-end proof."
+          "explain": "An accepted request confirms intake. Completion requires an outcome from the inventory operation."
         }
       ]
     },
@@ -140,15 +140,15 @@ When applying a convention, identify the operation boundary, the source of each 
       "choices": [
         {
           "label": "Combine accepted requests and completed inventory into one success measure.",
-          "outcome": "The conclusion is not supported by the available evidence.",
+          "outcome": "The combined ratio hides lost work.",
           "verdict": "avoid",
-          "explain": "Duration location, mismatched operation outcomes, and span naming each have limits that this choice ignores."
+          "explain": "One request could contribute both an accepted and a failed result to the same ratio."
         },
         {
           "label": "Measure asynchronous completion separately and test a known inventory failure against the corrected query.",
-          "outcome": "The finding stays bounded to tested behavior and a verified telemetry path.",
+          "outcome": "The test separates acceptance from completion.",
           "verdict": "best",
-          "explain": "A controlled comparison distinguishes competing explanations and validates what the signal can establish."
+          "explain": "A known failure should leave the edge acceptance measure intact while reducing inventory success."
         }
       ]
     }

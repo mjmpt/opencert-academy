@@ -134,15 +134,15 @@ The rollout starts on a small instance group. Engineers compare the new duration
         {
           "label": "Verify SDK provider registration and the configured processing or reader and exporter path.",
           "next": "second",
-          "outcome": "The evidence is narrowed to the relevant operation and configuration boundary.",
+          "outcome": "The check follows the span from creation to export.",
           "verdict": "best",
-          "explain": "This check tests the leading distinction without assigning an unsupported cause."
+          "explain": "Find the tracer provider used by the running application, then inspect its processor and exporter."
         },
         {
           "label": "Add a unique request identifier to every metric and wait for a new series.",
-          "outcome": "The original evidence remains ambiguous and the investigation gains risk or noise.",
+          "outcome": "Metric cardinality grows while the span remains missing.",
           "verdict": "avoid",
-          "explain": "This action either changes several variables or mistakes a signal boundary for end-to-end proof."
+          "explain": "Request identifiers create extra time series and do not configure span processing."
         }
       ]
     },
@@ -151,15 +151,15 @@ The rollout starts on a small instance group. Engineers compare the new duration
       "choices": [
         {
           "label": "Rename the span repeatedly because naming controls whether it is exported.",
-          "outcome": "The conclusion is not supported by the available evidence.",
+          "outcome": "The missing span remains unexplained.",
           "verdict": "avoid",
-          "explain": "Duration location, mismatched operation outcomes, and span naming each have limits that this choice ignores."
+          "explain": "Renaming the operation cannot repair an unexecuted path or a missing provider."
         },
         {
           "label": "Confirm the instrumented code path runs, then inspect sampling, processor or reader behavior, and exporter diagnostics.",
-          "outcome": "The finding stays bounded to tested behavior and a verified telemetry path.",
+          "outcome": "The test identifies where the span disappears.",
           "verdict": "best",
-          "explain": "A controlled comparison distinguishes competing explanations and validates what the signal can establish."
+          "explain": "Check execution, sampling, span completion and processor output before investigating the exporter."
         }
       ]
     }

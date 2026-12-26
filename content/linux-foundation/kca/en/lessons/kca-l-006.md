@@ -32,9 +32,13 @@ status: draft
 exam_version: Current public KCA domains and competencies; no outline revision date stated
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional retailer is adding policy admission checks to its Kubernetes production cluster. The operations ticket requests Helm installation, but the draft command uses the application version as the chart version and places Kyverno in the shared system namespace. The change reviewer must correct the release selection, choose a dedicated namespace, and plan controller settings that match the cluster's availability needs.
+:::
+
+:::predict KCA case: A Helm change reports success, but Kyverno policy requests fail intermittently in the target cluster. Evidence: the release is in namespace kyverno, the chart version is pinned, two admission replicas are configured, and the Service currently has only one ready endpoint while one pod is restarting. What should the administrator inspect before increasing replica counts?
+Inspect pod readiness, restart reason, events, and controller logs, then verify how the Service endpoints change as the failing pod recovers. Two configured replicas do not establish that two endpoints are ready. The current evidence points to a health or scheduling issue that more replicas may not solve. Compare chart values with the pinned release and review resource pressure before modifying sizing. Confirm webhook reachability in the change environment before enabling additional enforcing policies.
+:::
 
 ## What you need to know
 
@@ -106,22 +110,68 @@ The final command is a human inspection aid, not a readiness test by itself. Che
 
 If the organization chooses a YAML manifest rather than Helm, obtain it from a tagged Kyverno release. The installation guide states that only YAML manifests from a tagged release are supported. The manifest method can be appropriate for a constrained workflow, but Helm remains the recommended production method because of its configuration flexibility. An experimental manifest from the development branch is for testing only.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "kca-006-branch",
+  "type": "branch",
+  "title": "Diagnose Helm readiness before changing Kyverno capacity",
+  "start": "endpoint-check",
+  "nodes": {
+    "endpoint-check": {
+      "prompt": "The Helm release is pinned in namespace kyverno and configures two admission replicas. One pod restarts and the Service exposes one ready endpoint. What should be examined first?",
+      "choices": [
+        {
+          "label": "Read the restarting pod events and logs, then check readiness and endpoint changes.",
+          "outcome": "The active failure evidence is investigated.",
+          "verdict": "best",
+          "explain": "Configured replicas do not equal ready endpoints. Establish why a pod is unhealthy before sizing.",
+          "next": "release-check"
+        },
+        {
+          "label": "Immediately double all controller replica counts and rerun Helm.",
+          "outcome": "Capacity changes may obscure the health issue.",
+          "verdict": "avoid",
+          "explain": "The evidence identifies a restarting pod, not a demonstrated shortage of replicas."
+        }
+      ]
+    },
+    "release-check": {
+      "prompt": "Events show the restarting pod is failing its readiness probe after a release-specific values change. The chart version is pinned. What is the safest next action?",
+      "choices": [
+        {
+          "label": "Compare the changed values with the pinned chart documentation, correct the readiness cause in staging, and verify two ready endpoints.",
+          "outcome": "The release-specific health issue is addressed and checked.",
+          "verdict": "best",
+          "explain": "Use the chart documentation for that exact version and confirm service readiness before relying on admission."
+        },
+        {
+          "label": "Disable the Kyverno webhook so requests always proceed while leaving the unhealthy release unchanged.",
+          "outcome": "Policy evaluation is bypassed without resolving the fault.",
+          "verdict": "avoid",
+          "explain": "Changing webhook behavior can weaken controls and does not repair controller readiness."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - **Confusing chart and application versions.** Check the chart metadata and confirm that its `appVersion` is the intended Kyverno release.
 - **Installing into a shared namespace.** Create and use a dedicated `kyverno` namespace.
 - **Applying example values without reviewing defaults.** Inspect the chart README for the exact pinned release.
 - **Assuming more replicas always improve throughput.** Measure policy workload and controller behavior in the target environment.
 - **Using a development branch manifest in production.** Select a tagged, supported release artifact.
 - **Declaring success after Helm returns.** Verify controller readiness, services, CRDs, and webhook operation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain why Helm is the recommended production installation method.
 - Identify the dedicated namespace requirement and version matching step.
 - Distinguish the required admission controller from optional supporting controllers.
 - Select replica settings as a controller-level availability decision.
 - Recognize that chart defaults and compatibility are release-specific.
+:::
 
 ## Summary
 

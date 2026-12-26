@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer receives a ticket that checkout became slow after a new release. The support team sees user reports but cannot tell whether request volume increased, errors rose, or response time changed. The service team needs measurements that can be compared over time and filtered by route without turning every customer into a separate series.
+:::
 
 ## What you need to know
 
@@ -87,20 +87,71 @@ Third, interpret histogram buckets cumulatively. The bucket with `le="0.25"` inc
 
 Finally, check series identity. `route="checkout"` is a bounded label. A label such as `customer_id="c-8347201"` is not suitable for this service metric because each customer could create a distinct series. If customer-specific debugging is needed, use an appropriately controlled trace or log workflow instead of turning every identifier into a metric dimension.
 
-## Common pitfalls
+:::predict The checkout service dashboard shows request rate steady at 42 per second, error ratio rising from 0.2% to 7%, p95 latency rising from 180 ms to 1.4 s, and CPU utilization at 38%. Which signal should guide the first investigation, and what competing explanation should you test before attributing the customer impact to saturation?
+Start with the correlated rise in error ratio and tail latency, then compare the affected route and instances with the steady request rate and moderate CPU. This weakens a simple capacity saturation explanation but does not rule out downstream dependency delay, a bad deployment, or a subset of unhealthy instances. Inspect labels and time ranges consistently, compare successful and failed requests, and correlate the change window with deployment evidence. A dashboard aggregate can hide a single bad instance, so split by bounded instance or route labels before deciding. Preserve the observed interval and query in the incident record. Do not infer causation from a single graph or add a new high-cardinality label to capture individual requests.
+:::
 
+```oca-lab
+{
+  "id": "pca-prom-001-series-evidence",
+  "type": "branch",
+  "title": "Triage the checkout signal",
+  "start": "inspect",
+  "nodes": {
+    "inspect": {
+      "prompt": "Checkout errors reach 7% and p95 rises to 1.4 seconds. Traffic is steady and CPU is at 38%. Which comparison comes first?",
+      "choices": [
+        {
+          "label": "Add CPU capacity to every checkout replica.",
+          "verdict": "avoid",
+          "outcome": "The payment route still times out.",
+          "explain": "The CPU reading alone gives no evidence that additional CPU will relieve this wait."
+        },
+        {
+          "label": "Compare errors and latency by route and downstream dependency.",
+          "verdict": "best",
+          "outcome": "Failures concentrate on the payment route.",
+          "explain": "The stable overall rate could hide a failing dependency on just one path.",
+          "next": "resolve"
+        }
+      ]
+    },
+    "resolve": {
+      "prompt": "Only calls to the payment provider time out. Which observation would support recovery?",
+      "choices": [
+        {
+          "label": "Close the incident once CPU falls below 30%.",
+          "verdict": "avoid",
+          "outcome": "Customers still report failed payments.",
+          "explain": "Lower utilization could mean fewer completed requests. It does not show payment recovery."
+        },
+        {
+          "label": "Check payment success and p95 during a comparable traffic interval.",
+          "verdict": "best",
+          "outcome": "Successful payments return to their baseline and the delay falls.",
+          "explain": "Both the customer outcome and time spent waiting have improved."
+        }
+      ]
+    }
+  },
+  "trademark": "Prometheus is a trademark of The Linux Foundation. OpenCert Academy is not affiliated with or endorsed by The Linux Foundation."
+}
+```
+
+:::warning Common pitfalls
 - **Treating a counter as a current rate.** Use a range-based counter function and include the time window in the interpretation.
 - **Using a counter for a value that can decrease.** Choose a gauge for current queue depth or active connections.
 - **Calling a histogram average a latency distribution.** A sum and count can yield an average, but they do not reveal tail behavior by themselves.
 - **Adding unbounded labels.** Avoid request IDs, user IDs, and raw URLs with arbitrary path values.
 - **Ignoring units.** Use one consistent unit and a clear suffix, then verify dashboards use that same unit.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain that a time series is identified by its metric name and label set.
 - Select counters for cumulative events and gauges for values that can move in either direction.
 - Describe what histogram buckets, sum, and count represent.
 - Identify how unbounded labels affect the number of time series.
+:::
 
 ## Summary
 

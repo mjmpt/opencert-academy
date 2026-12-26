@@ -40,9 +40,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company has started instrumenting its dispatch API. Its first dashboard needs request volume by service, route, and response class. A code review finds labels for full request paths, customer account numbers, and build timestamps, so the series count changes sharply with every deployment. The monitoring lead needs a stable model that answers operational questions without creating a separate series for each request or release.
+:::
 
 ## What you need to know
 
@@ -104,22 +104,26 @@ Next, estimate combinations before deploying. Suppose there are 8 route template
 
 Validate metric meaning as well. The request counter increases as requests complete and ends in `_total`. Duration is expressed in seconds. Queue capacity and depth stay separate because combining them has no useful interpretation. Group by `route` for route-level errors and by `region` for regional behavior.
 
-## Common pitfalls
+:::predict Two Prometheus servers scrape the same three application targets. One server is restarted for maintenance, and its dashboards have a gap; the other continues collecting fresh samples. An operator proposes that the servers must share a distributed storage cluster to avoid this gap. What does the evidence support about the collection architecture and the maintenance risk?
+The observations fit standalone Prometheus servers with independent collection and storage. The second server continuing to scrape does not fill the first server’s historical gap automatically. Treat the servers as separate failure and retention domains, and plan maintenance around the data each one collects. Do not claim shared distributed storage from this evidence.
+:::
 
+:::warning Common pitfalls
 - **Treating a label as ordinary metadata.** Its value contributes to series identity. Keep it when it enables a bounded operational question.
 - **Using raw URLs or identifiers as labels.** Normalize paths and move per-request identifiers to logs or traces.
 - **Putting timestamps in labels.** Timestamps belong to samples; a timestamp label creates a new series identity.
 - **Mixing measurements in one metric.** Keep one quantity and unit per metric so aggregation remains meaningful.
 - **Assuming the metric name alone identifies a series.** Every label key and value also participates in identity.
 - **Removing useful labels to reduce all cost.** Retain bounded dimensions needed for diagnosis and test the schema's expected combinations.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify a series using its metric name and complete label set.
 - Distinguish a sample timestamp from a label that forms part of series identity.
 - Predict how adding a high-cardinality label affects the number of series.
 - Choose metric names and units that describe one quantity consistently.
 - Select bounded labels that support concrete aggregation and filtering needs.
+:::
 
 ## Summary
 
