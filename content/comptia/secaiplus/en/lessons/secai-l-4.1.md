@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Three business units at a mid-sized logistics company launched separate AI pilots over the past quarter: marketing bought a third-party copywriting tool, engineering deployed an open-weight coding assistant on cloud GPUs, and customer support connected an external chatbot to order history. When the board asks who approved those tools, who monitors bias and data exposure, and who owns incident response if a model leaks customer addresses, every department points to someone else. You are asked to propose a formal organizational governance structure, draft core policies and procedures, and define role responsibilities across ten specialized AI roles.
+:::
 
 ## What you need to know
 
@@ -110,19 +110,33 @@ def can_promote_to_prod(requester: str, approvers: dict, checks_passed: bool) ->
 
 Third, publish a clear two-page Acceptable AI Use Policy linked from the company SSO portal: it points staff directly to the CoE's approved enterprise chat and coding tools while banning customer PII in unvetted consumer apps.
 
-## Common pitfalls
+:::predict The chatbot team reports that an order address appeared in a generated answer, but the vendor says it does not train on customer prompts; what evidence should governance request before assigning a cause or closing the incident?
+Request the affected request and response, retrieval source and access logs, index scope, application permissions, provider retention and processing records, and the incident timeline. The no-training statement narrows one hypothesis but does not explain internal retrieval exposure or logging behavior.
+:::
 
+:::warning Common pitfalls
 - **Setting up an AI Center of Excellence that only says "no" without offering sanctioned tools.** When governance teams block pilots without providing a fast, vetted internal platform, employees simply move to shadow AI on personal credit cards.
 - **Letting the ML engineer or data scientist serve as the sole AI auditor.** Self-auditing creates a conflict of interest and misses blind spots in bias, privacy, and documentation. Keep the AI auditor independent.
 - **Confusing the data engineer, ML engineer, and MLOps engineer roles.** Data pipelines (data engineer), model training optimization (ML engineer), and automated lifecycle CI/CD/monitoring (MLOps engineer) require distinct controls and permissions.
 - **Writing vague high-level AI principles with no enforceable procedures.** Saying "We commit to safe AI" means nothing until AI governance engineers and security architects translate principles into intake gates, DLP rules, and model-card templates.
 - **Leaving third-party SaaS tools with embedded AI outside the AI inventory.** Vendors constantly add generative features to HR, CRM, and ticketing suites; procurement and AI risk analysts must review embedded AI features too.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain the purpose of an **AI Center of Excellence (CoE)** (cross-functional guidance, reusable patterns, approved catalog, alignment) and **AI policies and procedures** (acceptable use, data rules, procurement, review cadence).
 - Match every **AI role** to its exact duties: **data engineer** (pipelines/storage), **data scientist** (modeling/experiments/metrics), **ML engineer** (production model code/optimization), **AI architect** (end-to-end AI system design), **platform engineer** (compute/GPU/infrastructure), **MLOps engineer** (automated deployment, registries, drift ops), **AI security architect** (AI controls/threat modeling), **AI governance engineer** (operationalizing frameworks into policy-as-code), **AI risk analyst** (scoring/tracking AI risks), and **AI auditor** (independent control verification).
 - Recognize why **separation of duties** keeps auditors and risk/security reviewers independent from builders.
+:::
+
+### Assigning ownership from observable evidence
+
+In the logistics scenario, each pilot has a different operational boundary. Marketing's copywriting service is a procurement and data-use question. The coding assistant on cloud GPUs involves platform configuration, model lifecycle, and security review. The customer-support chatbot has access to order history, so data minimization, access scope, and incident ownership must be explicit. A single generic approval does not answer all three cases. Record each use case separately in the inventory, including business owner, provider, data classes, model or service version, intended users, and the team that can suspend access.
+
+Role names are less important than decision rights and evidence. A data engineer can document where order fields enter a retrieval index, but the data owner decides whether those fields are necessary for the support task. An AI security architect can specify access and logging controls, while the platform engineer implements them. A risk analyst tracks residual risk and due dates; an independent auditor checks whether controls operate as stated. The model builder should provide artifacts and respond to findings, but should not be the only person who accepts their own control evidence.
+
+When a concern is reported, route it to the person who can contain the relevant exposure and to the accountable business owner. If a customer address appears in an output, preserve the affected request and response under approved evidence handling, identify which data source and access path were used, and suspend or narrow the feature if policy requires. Do not assume the provider caused the event simply because an external service is involved. A retrieval permission mistake, overly broad internal index, logging configuration, or vendor retention behavior are competing explanations. The incident lead coordinates the investigation, while privacy, security, and legal functions assess their respective obligations. Keep the chronology and decision owner visible in the record.
+
+Governance is effective when it reduces ambiguity during ordinary operation and during an incident. A useful policy defines who can accept a use case, who can approve an exception, what evidence is required before release, and how to revisit a decision after a material change. The CoE can maintain standard intake forms and approved patterns, but local service owners remain responsible for their systems. A catalog entry without an owner or review date is not meaningful oversight. Similarly, a committee meeting does not replace operational alerting or a tested escalation path.
 
 ## Summary
 

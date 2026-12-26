@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An internal security assistant answers analyst questions by pulling runbooks, incident post-mortems, and HR policy PDFs from a shared document repository into a retrieval-augmented generation (RAG) knowledge base. During a pilot test, a junior analyst asks about onboarding checklists and receives fragments of an executive disciplinary memo that was never meant for general staff. Two weeks later, the data team discovers that a scraped public dataset imported for classifier fine-tuning contained corrupted labels and duplicate rows. You are assigned to audit the data pipeline, trace where the unauthorized records originated, and establish data security controls across both training and RAG workflows.
+:::
 
 ## What you need to know
 
@@ -123,20 +123,84 @@ def query_vector_store(index_client, query_embedding, user_groups: list[str], to
 
 Notice why filtering happens inside the vector query rather than asking the LLM to "ignore unauthorized documents." Relying on prompt instructions for authorization fails whenever a prompt injection convinces the model to reveal its full context window. Filtering at the vector database guarantees restricted chunks never enter the model context.
 
-## Common pitfalls
+:::predict A general analyst's query returns one chunk from the executive memo. The source repository denies that analyst access, but the chunk metadata lists only the ingestion service account. What should the administrator correct first?
+Restore document-level authorization metadata and enforce the analyst's group filter in retrieval before context reaches the model. The service account's read permission explains how ingestion could copy the memo, but it does not authorize analysts to retrieve it. Re-index or repair affected chunks, then verify the same query as both the analyst and an authorized reviewer.
+:::
 
+```oca-lab
+{
+  "id": "secaiplus-1-2-rag-data-review",
+  "type": "branch",
+  "title": "Triage the RAG and dataset findings",
+  "prompt": "Use the incident evidence at each stage to choose a containment and verification action.",
+  "start": "memo",
+  "nodes": {
+    "memo": {
+      "prompt": "The onboarding query returned an executive memo chunk. The source ACL denies the analyst, and the chunk has no allowed_groups field. What is the first corrective action?",
+      "choices": [
+        {
+          "label": "Add a system prompt telling the model not to reveal executive material and leave the index unchanged.",
+          "verdict": "avoid",
+          "outcome": "The unauthorized chunk can still enter the model context.",
+          "explain": "Natural-language instructions do not enforce the repository ACL. The retrieval layer must exclude the memo for the analyst before generation."
+        },
+        {
+          "label": "Repair the chunk ACL metadata and enforce the caller's group filter during retrieval, then test with analyst and HR identities.",
+          "next": "dataset",
+          "verdict": "best",
+          "outcome": "Containment is tied to the failed authorization boundary.",
+          "explain": "The missing allowed_groups value means retrieval cannot reliably apply the source policy. Restore the mapping, block unauthorized chunks before generation, and verify both denied and permitted access paths."
+        }
+      ]
+    },
+    "dataset": {
+      "prompt": "The training snapshot hash matches its manifest, but review finds duplicated rows and inconsistent labels in the public dataset. What should happen before another model release?",
+      "choices": [
+        {
+          "label": "Keep the snapshot because the matching hash proves the labels are trustworthy, then train again.",
+          "verdict": "avoid",
+          "outcome": "Integrity was mistaken for data quality.",
+          "explain": "The hash supports byte integrity relative to the manifest. It cannot validate labels or remove duplicates, so the disputed data needs review and quarantine."
+        },
+        {
+          "label": "Quarantine the snapshot, inspect provenance and label quality, trace dependent model versions, and evaluate affected releases before promotion.",
+          "verdict": "best",
+          "outcome": "The training issue is contained and its downstream scope is known.",
+          "explain": "The evidence identifies a quality defect despite an intact artifact. Provenance review and lineage tracing establish which models may need fresh evaluation before release."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating embeddings as harmless anonymous numbers.** Embeddings encode semantic meaning and can leak sensitive text if stolen or inverted. Protect vector stores with encryption at rest, network isolation, and RBAC just like relational databases.
 - **Indexing shared folders without preserving source ACLs.** Flattening SharePoint, Confluence, or S3 permissions into a single public vector index is the fastest way to leak executive or HR files to every employee.
 - **Skipping provenance and lineage tracking for third-party datasets.** Training on unverified public archives risks hidden label poisoning, malware strings, and license violations that are impossible to untangle later without lineage logs.
 - **Letting the LLM enforce document permissions in the system prompt.** Access checks belong in deterministic database filters before retrieval, never in natural-language instructions.
 - **Neglecting unstructured document sanitization.** Hidden text layers in PDFs or unescaped markup in ingested tickets can smuggle indirect prompt injections straight into every future RAG response.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Differentiate **data lineage** (tracking transformations and usage paths across the pipeline), **data provenance** (origin and chain of custody), **data integrity** (verifying no unauthorized modification), and **data verification** (validating schema, quality, and labels).
 - Distinguish **structured**, **semi-structured**, and **unstructured** data formats and match each to appropriate cleansing, balancing, and augmentation steps.
 - Explain **watermarking** as a mechanism for tracing ownership and provenance of training datasets or AI-generated outputs.
 - Describe how **RAG** retrieves **embeddings** from **vector storage** and identify key risks: cross-tenant leakage, missing ACL metadata filters, vector inversion, and poisoned knowledge-base documents.
+:::
+
+
+### Investigating the two data failures
+
+The executive memo appearing in an onboarding answer and the corrupted training labels are separate symptoms. The first points to retrieval authorization or indexing boundaries. The second points to data quality, provenance, or transformation controls. Treating them as one generic model-quality issue would send the response to the wrong owner. Preserve the affected query identifiers, source document identifiers, index version, ingestion time, and caller group claims so the retrieval path can be reconstructed without copying confidential text into a broad incident channel.
+
+For the memo, inspect the source repository permission, the identity used by the ingestion job, and the ACL metadata attached to each chunk. A service identity that can read every department folder may be appropriate for ingestion, but it must not grant every user access to every retrieved chunk. Confirm whether filtering is applied inside the retrieval query before context is returned. Check that authorization metadata survives chunking, re-indexing, and document updates. A prompt instruction to avoid HR content is not a permission check. After correcting the filter, test with a general analyst and an authorized HR reviewer, using the same query and verifying that only the reviewer receives permitted memo content.
+
+The public training set requires a different investigation. Compare its published source and license record with the internal manifest, then compare the downloaded artifact hash with the recorded value. A matching hash proves that the file has not changed since that reference was recorded. It does not prove that labels are correct or that the source is trustworthy. Inspect duplicate rates, label distributions, schema changes, and a sample of disputed records. Trace the transformation jobs and model versions that consumed the set. If provenance is missing, quarantine the affected artifact and mark dependent model versions for evaluation before continued use.
+
+Watermarks can help identify ownership or trace reuse, but they do not replace access controls, integrity checks, or source review. A watermark may be removed by transformation, and a detected watermark does not tell an operator whether a record is licensed for the present purpose. Similarly, an embedding is not an anonymization boundary. Limit access to vector indexes, apply retention rules to source and derived data, and treat embedding exports as potentially sensitive. Build an inventory that connects each indexed chunk to its source, ACL, retention class, and ingestion job.
+
+A useful operational separation is to record four questions for every dataset change: where did the material originate, what transformations were applied, who approved its use, and which outputs depend on it? Provenance answers origin and custody. Lineage answers transformations and downstream use. Verification checks whether content meets expected schema and quality rules. Integrity checks whether bytes changed without authorization. These controls support different decisions, so a single green checksum field cannot stand in for all of them.
 
 ## Summary
 

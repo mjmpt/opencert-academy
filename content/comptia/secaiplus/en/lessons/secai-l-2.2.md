@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An enterprise banking team builds a document-analysis portal that lets customers upload PDF statements and ask natural-language questions through an AI gateway. During pre-launch penetration testing, testers submit a 12 MB text payload that spikes compute latency for all users, upload an image hidden inside a multipart request to bypass a text-only filter, and embed a jailbreak instruction that causes the chatbot to generate prohibited financial advice. You are handed the requirements ticket to design defense-in-depth controls at both the model layer and the AI gateway, then prove those controls work before go-live.
+:::
 
 ## What you need to know
 
@@ -144,19 +144,31 @@ for tc in TEST_CASES:
 
 Notice how each layer handles a distinct failure mode: the gateway rejects the 5,000-character payload deterministically at low cost, the prompt firewall and denied-topic guardrail catch the jailbreak attempt, and the benign question succeeds cleanly.
 
-## Common pitfalls
+:::predict A 12 MB request passes the gateway, tokenization consumes most of its latency, and quota lookup times out before any model call. Which control gap should be fixed first?
+Fix pre-inference resource enforcement and quota timeout behavior at the gateway. Apply a tested request-size ceiling before tokenization and make quota lookup fail closed or use a bounded, documented fallback. The log shows inference never began, so model prompting and response filters do not address this latency. Verify the change with request IDs, rejection reasons, and representative peak-load measurements.
+:::
 
+:::warning Common pitfalls
 - **Setting rate limits without token limits or input byte quotas.** An attacker sending 10 requests per minute at 100,000 tokens each can still saturate GPU queues and drive up billing without tripping a simple request-count limit.
 - **Leaving raw backend model endpoints reachable on the network.** If developers or attackers discover the underlying inference URL and bypass the AI gateway, every prompt firewall, quota, and logging rule is skipped.
 - **Allowing all modalities by default.** Multimodal models accept images and audio unless explicitly restricted; attackers hide text instructions inside screenshots to evade text-only prompt filters.
 - **Deploying guardrails in "log-only" mode and forgetting to switch to enforce.** Always verify active blocking behavior during pre-production validation.
 - **Setting filter thresholds to maximum without testing benign domain terminology.** Overly strict filters break legitimate cybersecurity, healthcare, or compliance workflows and tempt teams to disable guardrails entirely.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match each requirement to the right control: **prompt firewalls** for jailbreaks and indirect prompt injection, **rate limits** for request-frequency abuse, **token limits** for generation/context exhaustion, **input quotas** for payload data size and item quantity, **modality limits** to block unneeded file/media types, and **endpoint access controls** to prevent gateway bypass.
 - Distinguish deterministic gateway controls (quotas, rate limits, modality allowlists, IAM auth) from probabilistic model/firewall controls (content filters, prompt attack classifiers, grounding checks).
 - Explain why **guardrail testing and validation** must measure both attack block rates and false-positive impact on valid prompts.
+:::
+
+### Read the gateway evidence before tuning the model
+
+The banking test report contains three separate signals. A large request raised latency, an image passed a path described as text-only, and a response entered a prohibited advice area. Do not label all three as prompt injection. The first can be a resource-control gap, the second a parser or modality validation gap, and the third an input or output policy gap. Compare request IDs, byte and token counts, queue depth, retries, content-type decisions, model version, filter version, and response disposition. Protect customer content while collecting these details. A restricted troubleshooting record should not become a second ungoverned copy of a statement.
+
+The latency has competing explanations: missing size limits, an upstream retry loop, or ordinary peak demand overlapping the test. If the gateway accepted the oversized payload and tokenization consumed the time before any inference call, a model prompt change cannot fix the observed delay. Enforce byte, page, image dimension, token, concurrency, and identity rate limits before expensive processing. Define quota timeout behavior explicitly. Return a bounded error with a request identifier. For the image, inspect the decoded multipart parts and server-side parsing path. Validate actual content types, reject unsupported modalities before inference, and independently test any approved image pathway. A user-interface label does not prove that the API rejects image data.
+
+For prohibited advice, consider both a genuinely unsafe request and a benign question incorrectly blocked by an overly broad filter. Maintain versioned evaluation examples for both. Test template construction, input screening, generation, output screening, and display as one chain. Check the whole answer, not only its opening sentence. Record false positives and false negatives by policy and version, and define an owner and rollback threshold. A release should demonstrate that oversized requests are stopped before model invocation, unsupported content is rejected, and ordinary supported requests remain usable. This is stronger evidence than citing the existence of a guardrail feature.
 
 ## Summary
 

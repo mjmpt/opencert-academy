@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A global software company wants to sell an AI-powered candidate-screening feature to European and North American enterprise buyers while allowing internal engineers to adopt coding assistants. During procurement due diligence, a European customer asks how the product classifies under the EU AI Act, requests evidence of ISO/IEC 42001 governance alignment, and sends a 90-question third-party AI vendor assessment. Meanwhile, a network proxy report reveals 60 employees uploading internal spreadsheets to unsanctioned public AI websites. You need to summarize how international laws, voluntary standards, internal corporate policies, and vendor assessments constrain and guide AI development and business use.
+:::
 
 ## What you need to know
 
@@ -115,19 +115,33 @@ def evaluate_ai_vendor(responses: dict) -> tuple[str, list[str]]:
 
 Third, pair your CASB/SWG proxy alert blocking unsanctioned public AI sites with an internal self-service portal offering a sanctioned private enterprise LLM instance so engineers stop pasting spreadsheets into consumer websites.
 
-## Common pitfalls
+:::predict A vendor submits an ISO/IEC 42001 certificate and answers “no” to model training on customer inputs, but its service schedule lists a support subprocessor and does not specify prompt retention; what remains unresolved before onboarding?
+Verify the certificate scope and dates, obtain binding retention and deletion terms covering prompts and support access, review the subprocessor's role and data location, and reconcile the contract with deployed settings. The certificate and no-training answer do not settle retention or processing scope.
+:::
 
+:::warning Common pitfalls
 - **Assuming the EU AI Act applies only to companies headquartered in Europe.** Like GDPR, the EU AI Act covers providers and deployers outside the EU whenever their AI system's outputs are placed on or used in the EU market.
 - **Treating compliance as a one-time legal checkbox before launch.** High-risk systems and ISO/IEC 42001 AIMS require continuous post-market monitoring, bias re-testing, incident reporting, and management reviews across the entire lifecycle.
 - **Banning all public AI tools without providing a sanctioned enterprise option.** Hard proxy blocks with zero sanctioned alternatives drive staff to personal devices and cellular hotspots, worsening shadow AI blindness.
 - **Skipping third-party AI reviews for existing SaaS vendors.** A CRM or HR platform you vetted three years ago may quietly activate generative features that ship your tenant data to an unapproved LLM subprocessor unless contracts require opt-in review.
 - **Assuming private hosting alone solves compliance.** Moving a biased or undocumented hiring model onto a private VPC protects data confidentiality, but it does not satisfy EU AI Act transparency, human oversight, or fairness requirements.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish the four key external frameworks: **EU AI Act** (binding risk-based law with prohibited, high-risk, limited-risk, and minimal-risk tiers plus GPAI rules), **OECD standards** (intergovernmental trustworthy AI principles), **ISO AI standards** (certifiable AIMS via **ISO/IEC 42001** and risk guidance via **ISO/IEC 23894**), and **NIST AI RMF** (voluntary **Govern, Map, Measure, Manage** framework).
 - Contrast **corporate policy** decisions: **sanctioned vs. unsanctioned** tools (controlling shadow AI), **private vs. public models** (isolating regulated workloads), and **sensitive data governance** (classification, retention, training opt-outs).
 - Explain the purpose of **third-party compliance evaluations** in verifying vendor retention, training opt-outs, residency, subprocessors, and independent attestations before adoption.
+:::
+
+### Build a traceable compliance decision
+
+The screening feature in the opening case should not be approved because a vendor questionnaire has been completed or because an internal team labels the product “responsible.” Start with the actual intended use, affected people, market, provider and deployer responsibilities, and system behavior. The European Commission material describes the AI Act's risk-based framework; the organization's legal and compliance owners must determine how current requirements apply to the specific product and role. A feature used to support candidate selection raises a different level of concern from an internal tool that reformats public marketing text. Preserve the rationale and source used for the classification so a later reviewer can see what facts informed it.
+
+Standards and frameworks answer different questions. NIST AI RMF provides a lifecycle structure for governing and managing risks. ISO/IEC 42001 describes an AI management system that can organize responsibilities and continual improvement. OECD principles provide policy guidance. None of these, by itself, proves that a particular product meets every binding legal obligation. A certificate or framework mapping is useful evidence of a management practice, but the reviewer should check scope, covered entities, exclusions, dates, and the controls relevant to the specific service. A certificate for a corporate management system does not establish that a particular hiring model has appropriate data or human review.
+
+The 90-question assessment should become a set of verifiable claims, not a score alone. For each answer, record its evidence owner, source document, scope, date, and any exception. Confirm whether the vendor's no-training statement covers prompts, uploaded files, telemetry, and support access. Check retention and deletion commitments, subprocessors, regional processing, incident notice, access logs, and the contract language that makes these commitments enforceable. A sales response and a product setting can conflict; resolve that conflict with the contract owner and technical service owner before approval. A missing answer is an open risk, not an affirmative control.
+
+The proxy report showing sixty uploads requires parallel operational handling. Identify which sites and accounts were involved, which classifications were present, and whether any approved enterprise endpoint was used. A block list may reduce direct access but does not show whether data was already uploaded or whether browser extensions and embedded SaaS features create other paths. Provide a sanctioned tool with clear data rules, then monitor and review the specific events through approved channels. The compliance file should connect policy, vendor evidence, deployment settings, user notice, and follow-up review triggers. Reassess when intended use, model, data, contract, or region changes.
 
 ## Summary
 

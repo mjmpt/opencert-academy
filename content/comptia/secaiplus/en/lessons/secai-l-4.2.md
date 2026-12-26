@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An insurance carrier deploys an automated claims-triage model and a generative marketing assistant. Within a month, three problems surface: an internal audit discovers that claim rejection rates are significantly higher for applicants in older ZIP codes; a junior underwriter pastes confidential policyholder claim notes into a public AI tool that later surfaces fragments to external users; and legal flags that the marketing assistant generated product copy closely mimicking a competitor's copyrighted handbook. You need to map these failures to Responsible AI principles and present an enterprise AI risk breakdown to the risk committee.
+:::
 
 ## What you need to know
 
@@ -105,19 +105,79 @@ responsible_ai_controls:
 
 Third, capture human-readable explanations (such as top contributing claim factors and cited policy clauses) for every automated decision so compliance teams and customers receive clear, auditable reasoning.
 
-## Common pitfalls
+:::predict The claims dashboard shows rejection rates of 18% for one ZIP-code cohort and 11% for another, but the cohorts differ in sample size and claim type; what is the defensible first response?
+Pause or limit the affected automated decision path under policy, validate cohort definitions and sample sizes, compare like claim types, and investigate proxy features and data quality with qualified reviewers. The disparity warrants review but does not by itself establish the cause or justify a specific feature change.
+:::
 
+```oca-lab
+{
+  "id": "secaiplus-4-2-claims-review",
+  "type": "branch",
+  "title": "Review a claims disparity and disclosure report",
+  "start": "rates",
+  "nodes": {
+    "rates": {
+      "prompt": "The claims dashboard reports 18% rejection in one ZIP-code cohort and 11% in another, with different sample sizes and claim types. What should the risk analyst do first?",
+      "choices": [
+        {
+          "label": "Remove ZIP code from the model immediately and report that the disparity is resolved",
+          "verdict": "avoid",
+          "outcome": "A feature change is made without showing that ZIP code caused the difference or that outcomes improved.",
+          "explain": "Different claim types and sample sizes are unresolved evidence. Removing one field may leave correlated proxies or create a new performance issue."
+        },
+        {
+          "label": "Validate cohort definitions and sample sizes, compare like claim types, and open a documented fairness review",
+          "next": "address",
+          "verdict": "best",
+          "outcome": "The concern is tracked while the team tests whether the difference persists in comparable data.",
+          "explain": "The observed gap warrants review, but its cause is not established. A controlled comparison supports a defensible decision and preserves accountability."
+        }
+      ]
+    },
+    "address": {
+      "prompt": "During the review, an underwriter also reports pasting claim notes into a public AI site; the endpoint and retention terms are not yet confirmed. What is the next response?",
+      "choices": [
+        {
+          "label": "Ask the underwriter to paste the same notes into another chatbot to see whether they reappear",
+          "verdict": "avoid",
+          "outcome": "The proposed check could disclose more claim information and does not establish the original data path.",
+          "explain": "Do not repeat sensitive content in another tool. Use approved logs, account records, and provider documentation to investigate the reported event."
+        },
+        {
+          "label": "Preserve the incident records through approved handling, identify the endpoint and data path, and follow the privacy and security escalation process",
+          "verdict": "best",
+          "outcome": "The disclosure concern is investigated without assuming an unverified retention explanation.",
+          "explain": "The public site report is concrete, while the endpoint settings and data handling remain unknown. Evidence preservation and escalation let the responsible teams contain and assess exposure."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Assuming removing a protected column (like race or gender) eliminates bias.** Models easily infer protected attributes from correlated proxy features such as ZIP codes, school names, or purchase patterns. Measure actual outcome parity across groups instead.
 - **Confusing transparency with explainability.** **Transparency** means disclosing that AI is used, what its limits are, and how data is handled; **explainability** means showing *why* the model produced a specific output for a given input.
 - **Treating Responsible AI as an ethics committee exercise disconnected from engineering.** Unless fairness thresholds, explainability logs, and DLP blocks live inside CI/CD and gateway tooling, principles stay on paper.
 - **Overlooking IP provenance on third-party models and generated code.** Using open-source models trained on unclear licenses or merging AI-generated code without license scanning exposes companies to copyright litigation.
 - **Granting autonomous systems unchecked execution authority.** Even a highly accurate model makes occasional rare errors; without hard limits and kill switches, autonomous execution turns rare edge cases into catastrophic outages.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define and distinguish all eight **Responsible AI** principles: **fairness**, **reliability and safety**, **transparency**, **privacy and security**, **explainability**, **inclusiveness**, **accountability**, and **consistency**.
 - Identify the six core **AI risks**: **introduction of bias**, **accidental data leakage**, **reputational loss**, **accuracy and performance**, **IP-related risks**, and **autonomous systems**.
 - Recognize how proxy variables introduce bias even when protected attributes are omitted, and why human accountability remains mandatory regardless of automation level.
+:::
+
+### Weighing competing risk explanations
+
+The claims scenario contains three separate signals, and each requires evidence suited to its risk. A higher rejection rate in older ZIP codes may reflect a proxy relationship, but it could also reflect a change in claim mix, a regional data pipeline defect, or a legitimate policy difference applied inconsistently. The observed disparity is a reason to pause the affected decision path and investigate, not proof by itself of a specific causal feature. Compare comparable claim cohorts, validate that group labels and outcome definitions are correct, inspect features and missingness, and have qualified reviewers assess the decision process. Report sample size and uncertainty so a small or skewed sample is not presented as conclusive.
+
+For the pasted claim notes, distinguish the employee action from later model behavior. The fact that fragments appeared externally raises a serious disclosure concern, but the route could involve prompt retention, account sharing, an integration, or a separate source. Preserve the relevant account and request records through approved procedures, follow the incident process, and determine whether the endpoint was sanctioned and what its contract and settings actually promise. Avoid copying additional sensitive text into investigative tools. For the generated marketing copy, similarity is a signal for review rather than a complete legal conclusion. Retain the output, prompt context, source materials, and product version, then ask the authorized IP reviewer to assess provenance and permitted use.
+
+These distinctions connect principles to controls. Fairness requires measuring outcomes and investigating disparities. Explainability requires evidence that helps a reviewer understand a particular decision, while transparency tells affected people how AI is involved and what limits apply. Privacy and security govern data handling, and accountability identifies who must act when a control fails. Reliability and consistency concern performance across relevant conditions and versions. A control can support more than one principle, but a DLP block does not demonstrate fairness, and an explanation does not establish that the underlying decision is justified.
+
+Use a risk register that names the system, harm, affected population, evidence, owner, mitigation, residual risk, and review trigger. A generic entry such as “bias possible” cannot direct a team. For the claims model, specify which outcome comparison raised the concern and who validates the data. For leakage, identify the endpoint, data class, retention terms, and containment owner. For IP, record the output and review status without declaring infringement before qualified assessment. Recheck after a model, data, prompt, retrieval index, or vendor setting changes, because each can alter behavior independently.
 
 ## Summary
 
