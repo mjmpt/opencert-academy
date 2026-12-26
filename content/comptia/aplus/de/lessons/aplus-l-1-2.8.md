@@ -1,14 +1,34 @@
 ---
 id: aplus-l-1-2.8
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-2.8]
 lang: de
 title: "Netzwerkwerkzeuge: Kabeltester, Tongeneratoren, Crimpzangen, WLAN-Analyzer und Befehlszeilenprüfungen"
 summary: "Welche Handwerkzeuge und Software-Tools Technikerinnen und Techniker verwenden, um Netzwerkverkabelungen aufzubauen und zu prüfen sowie Konnektivitätsprobleme zu diagnostizieren, und wie Sie diese in einer logischen Reihenfolge einsetzen."
+origin: ai-draft
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping
+    title: "ping (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["ping"]
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tracert
+    title: "tracert (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["tracert"]
+  - url: https://www.ieee802.org/3/
+    title: "IEEE 802.3 Ethernet Working Group"
+    checked: 2026-11-24
+    expect: ["ethernet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Büro wird umgestaltet. Die Haustechnik hat Schreibtische verschoben, und nun sind sechs Wanddosen tot, zwei arbeiten nur mit 100 Mbit/s, und niemand weiß, welcher Patchpanel-Port zu welcher Dose führt. Der PC einer Benutzerin stellt zwar eine Verbindung her, kann aber nichts laden. Ihr Werkzeugkoffer enthält eine Crimpzange, ein Auflegewerkzeug (Punchdown-Tool), einen Kabeltester, einen Tongenerator samt Empfänger, einen Loopback-Stecker, eine WLAN-Analyzer-App und einen Laptop. Diese Lektion zeigt, welches Werkzeug für welches Problem geeignet ist.
+:::
 
 ## Was Sie wissen müssen
 
@@ -94,20 +114,66 @@ Das Netzwerk funktioniert, aber DNS schlägt fehl. Auf dem PC ist ein manuell ei
 
 **Langsames WLAN in einer Ecke.** Ein WLAN-Analyzer zeigt dort ein Signal des Access Points von -78 dBm und ein Nachbarnetzwerk auf demselben Kanal. Versetzen Sie den Access Point oder ergänzen Sie einen weiteren, und ändern Sie den Kanal.
 
-## Häufige Fehler
+Wählen Sie das Werkzeug passend zur nächsten Frage. Tongenerator und Empfänger identifizieren eine Kabelstrecke, beweisen aber nicht, dass sie korrekt aufgelegt ist. Ein einfacher Kabeltester kann Fehler in der Adernbelegung aufdecken, zertifiziert jedoch nicht die Leistung für eine bestimmte Kategorie. Ein Loopback-Stecker kann helfen, Port oder Netzwerkkarte vom restlichen Pfad abzugrenzen. Er zeigt nicht, ob ein entfernter Switch oder Dienst funktioniert. Ein WLAN-Analyzer beschreibt die Funkumgebung an seinem Messort. Eine fehlerhafte Kupferterminierung am Schreibtisch kann er nicht diagnostizieren. Notieren Sie Werkzeug und genaues Ergebnis, damit eine andere Fachkraft die Prüfung wiederholen kann.
 
+### Diagnoseübung: tote Dose oder Namensdienst?
+
+Im Ticket zur Büro-Neuordnung meldet eine Benutzerin, dass der PC eine Verbindung herstellt, die Inventarwebsite aber nicht lädt. Sie erfassen:
+
+| Prüfung | Ergebnis |
+|---|---|
+| Link-LEDs an Netzwerkkarte und Switch | Ein |
+| Kabeltester an der Wandstrecke | Adernbelegung OK, 38 m |
+| `ipconfig /all` | 10.0.5.88, Gateway 10.0.5.1, DNS 10.0.5.10 |
+| `ping 10.0.5.1` | Antworten |
+| `ping 1.1.1.1` | Antworten |
+| `nslookup inventory.example` | DNS request timed out |
+| Derselbe Name von einem nahen PC | Wird aufgelöst |
+
+Die physische Strecke besteht die einfache Prüfung der Adernbelegung, und der PC erreicht Gateway sowie externe IP-Adresse. Das zertifiziert weder die Kabelkategorie noch prüft es die Inventaranwendung. Die Belege sprechen aber gegen eine vollständig tote Dose. Der Fehler liegt bei der Namensabfrage, während ein PC in der Nähe erfolgreich ist. Vergleichen Sie DNS-Server und lokale Konfiguration beider PCs. Ist der DNS-Wert dieses PCs veraltet, stellen Sie die genehmigte Konfiguration wieder her und wiederholen die Abfrage. Legen Sie eine bestandene Strecke nicht erneut auf und tauschen Sie nicht zuerst den Switch wegen eines DNS-Timeouts.
+
+Sobald der Name aufgelöst wird, testen Sie die Inventarwebsite selbst. Wird die Adresse aufgelöst, aber die Anwendung scheitert weiterhin, notieren Sie die zurückgegebene Adresse und den genauen Anwendungsfehler. Prüfen Sie dann die Erreichbarkeit des Dienstes. Ein erfolgreicher `ping` beweist nicht, dass der Anwendungsport verfügbar ist. Ein fehlgeschlagener Ping allein beweist ebenfalls keinen Ausfall, da ICMP blockiert sein kann. Verwenden Sie für den nächsten Schritt ein Werkzeug, das den benötigten Dienst und das Protokoll prüft. Halten Sie die Reihenfolge ein: physischer Pfad, lokale Konfiguration, Gateway, externe Erreichbarkeit, Namensauflösung und anschließend der Dienst.
+
+Vergleichen Sie bei den beiden langsamen Arbeitsplätzen mit 100 Mbps die physischen Testergebnisse mit einem funktionierenden Platz. Eine einfache Adernprüfung erkennt ein offenes oder getrenntes Paar. Beheben Sie nur den gefundenen Fehler, verwenden Sie an beiden Enden denselben T568-Standard und testen Sie erneut. Prüfen Sie anschließend die ausgehandelte Verbindungsgeschwindigkeit am Endgerät. Meldet der Tester eine korrekte Belegung, bleibt die Verbindung aber langsam, reicht der Test möglicherweise nicht zur Erkennung des Leistungsproblems. Verwenden Sie einen passenden Zertifizierungstest oder prüfen Sie weitere Komponenten der Strecke, bevor Sie Teile auf Verdacht austauschen.
+
+:::predict Der PC besteht die Adernprüfung der Wandstrecke, antwortet auf Gateway- und externe IP-Pings, aber seine Namensabfrage läuft in einen Timeout, während ein naher PC denselben Namen auflöst. Welcher Vergleich ist als Nächstes am nützlichsten, und was lässt sich aus dem Kabeltest nicht ableiten?
+Vergleichen Sie die DNS-Konfiguration des betroffenen PCs mit der des funktionierenden PCs in der Nähe. Eine bestandene einfache Adernprüfung zertifiziert weder die Leistung der Kabelkategorie noch erklärt sie einen DNS-Timeout.
+:::
+
+```oca-lab
+{
+  "id": "aplus-l-1-2-8-layered-fault-isolation",
+  "type": "branch",
+  "title": "Belegen vom Wandanschluss folgen",
+  "prompt": "Wählen Sie anhand der erfassten Ergebnisse den nächsten Schritt zur Fehlersuche.",
+  "trademark": "Originale Diagnoseübung. Windows ist eine Marke der Microsoft Corporation. OpenCert Academy ist unabhängig von Microsoft.",
+  "start": "physical",
+  "nodes": {
+    "physical": {
+      "prompt": "Die Link-LEDs leuchten und der Kabeltester meldet eine korrekte Adernbelegung. Der PC hat ein Gateway und erreicht eine externe IP per Ping, aber eine Namensabfrage läuft in einen Timeout. Was vergleichen Sie als Nächstes?",
+      "choices": [
+        {"label": "DNS-Konfiguration dieses PCs mit einem funktionierenden PC in der Nähe vergleichen.", "verdict": "best", "outcome": "Der Fehler liegt bei der Namensauflösung.", "explain": "Pfad- und IP-Erreichbarkeitstests waren erfolgreich. Vergleichen Sie die Resolver-Einstellungen, bevor Sie Verkabelung oder Website-Eintrag ändern."},
+        {"label": "Wandkabel und Switch sofort austauschen.", "verdict": "avoid", "outcome": "Die Belege grenzen keinen physischen Fehler ein.", "explain": "Der Tester meldete eine korrekte Adernbelegung, und der PC erreichte Gateway und externe IP. Das zertifiziert nicht die Kabelleistung, rechtfertigt aber keinen Austausch des Pfads vor einer DNS-Prüfung."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Häufige Fehler
 - **Zu weites Aufdrehen der Adern am Stecker.** Dies verursacht Übersprechen und lässt die Zertifizierung scheitern. Behalten Sie die Verdrillung so nah wie möglich an der Kontaktstelle bei.
 - **Mischen von T568A und T568B an den beiden Enden** eines Kabels, das als Straight-Through gedacht ist.
 - **Einen Dienst allein anhand von Ping beurteilen.** Viele Firewalls blockieren ICMP; ein fehlgeschlagener Ping bedeutet nicht immer, dass der Host ausgefallen ist.
 - **Die physikalische Schicht überspringen.** Prüfen Sie LEDs und Kabel, bevor Sie Einstellungen ändern.
 - **Fehlende Beschriftung.** Jedes verfolgte Kabel sollte am Ende an beiden Enden beschriftet sein.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Das richtige Werkzeug wählen: Crimpzange, Abisolierwerkzeug, Auflegewerkzeug, Kabeltester, Tongenerator und Empfänger, Loopback-Stecker, Tap, WLAN-Analyzer.
 - Befehlszeilenwerkzeuge einsetzen, um ein Problem Schicht für Schicht einzugrenzen.
 - Fehler in der Adernbelegung und Symptome bei der Geschwindigkeitsaushandlung erkennen.
 - Die Standards T568A und T568B beim Auflegen und Crimpen anwenden.
+:::
 
 ## Zusammenfassung
 

@@ -87,7 +87,7 @@ status: draft
 3. **変更の確認**: デプロイの履歴から、金曜日の17:30に構成のリリースがあったことがわかります。
 
 ```
--- Log Analytics: errors by revision over the last 6 hours
+-- Log Analytics: 過去6時間のリビジョン別エラー
 SELECT resource.labels.revision_name AS rev,
        COUNTIF(severity = 'ERROR') AS errors, COUNT(*) AS total
 FROM `ops-logs.global._Default._AllLogs`

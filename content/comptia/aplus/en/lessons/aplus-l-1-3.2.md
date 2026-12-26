@@ -20,15 +20,19 @@ sources:
     title: "CompTIA A+ Core 1 (V15) exam page"
     checked: 2026-11-24
     expect: ["220-1201"]
+  - url: https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-physicalmemory
+    title: "Win32_PhysicalMemory class (Microsoft Learn)"
+    checked: 2026-12-26
+    expect: ["BankLabel", "Capacity"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A video editor's workstation has 16 GB of RAM in two slots and freezes when exporting 4K projects. Task Manager shows memory at 98 percent. The PC has four DIMM slots. A colleague brought two "spare 8 GB sticks" from an old PC and suggests adding them. Meanwhile, a developer asks for more memory in a laptop so she can run several virtual machines. You need to decide what memory each machine can take and how to install it so it actually helps.
+:::
 
 ## What you need to know
 
@@ -86,7 +90,7 @@ BANK 1     8589934592   3200  CT8G4DFRA32A
 BANK 3     8589934592   3200  CT8G4DFRA32A
 ```
 
-The editor's PC uses DDR4-3200 in two of four slots. The "spare" sticks turn out to be DDR3, which will not fit. Order two matching 16 GB DDR4-3200 modules to reach 48 GB, or replace all four slots with 4 x 16 GB for 64 GB.
+The service record identifies DDR4-3200 in two of four slots. The spare modules are DDR3 and will not fit. If the board supports these configurations, adding two 16 GB modules to the existing pair gives 48 GB. Replacing the pair with four 16 GB modules gives 64 GB. Check the population diagram and supported combinations before buying either set.
 
 **Install.**
 
@@ -100,7 +104,7 @@ The editor's PC uses DDR4-3200 in two of four slots. The "spare" sticks turn out
 7. Run Windows Memory Diagnostic (mdsched.exe) if there are any errors
 ```
 
-The developer's laptop has 16 GB soldered and one empty SODIMM slot that takes DDR5. Adding a 16 GB DDR5 SODIMM gives 32 GB, enough for two or three small VMs alongside her tools. Note that unequal amounts per channel may run partly in single-channel mode.
+The developer's laptop has 16 GB soldered and one empty DDR5 SODIMM slot. The service manual confirms support for another 16 GB. The resulting 32 GB must cover the host, development tools and all active virtual machines. Check their combined peak demand before promising a particular VM count.
 
 ### Troubleshooting a memory install
 
@@ -110,21 +114,31 @@ If the PC does not boot after a memory install, the most common causes are a mod
 
 Update the asset record with the new memory total, module part numbers and date. If the upgrade fixed a performance ticket, note the before and after memory use from Task Manager during the same task, for example a 4K export. That evidence helps justify similar upgrades for other users.
 
-## Common pitfalls
+### Reconcile the purchase order with the installed memory
 
+The supplier quotes a kit described as “32 GB, two modules.” The editor expects the machine to contain 64 GB when the technician finishes. Check the quote against the two lines in the inventory. Windows reports `Capacity` in bytes. Divide 8,589,934,592 by 1,073,741,824 to get 8 GiB for each installed module. The pair accounts for the original 16 GB shown on the equipment label.
+
+:::predict If the technician removes both old modules and installs just the quoted kit, what capacity should appear at startup?
+Expect 32 GB. The kit label describes the total across both modules. The old pair contributes nothing once removed. To reach the requested 64 GB with 16 GB modules, the technician needs four supported modules and approval for the revised cost.
+:::
+
+Before the change, save the export settings and measure the same project twice. After installation, check the firmware inventory before starting the editor. Repeat the export with the same source clips and compare completion, peak memory use and errors. If the export still freezes, keep the incident open even when the expected capacity appears.
+
+:::warning Common pitfalls
 - **Mixing DDR generations.** They do not physically fit; check the type first.
 - **Wrong slots.** Modules in the same channel lose dual-channel bandwidth.
 - **Mismatched kits.** Different brands or timings may run slower or be unstable.
 - **Expecting RAM to fix everything.** If the CPU or disk is the bottleneck, more RAM will not help.
 - **Forgetting soldered memory.** Many thin laptops cannot be upgraded at all.
 - **Skipping ESD protection.** Static can damage modules without visible signs.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose memory by type (DDR4, DDR5), form factor (DIMM, SODIMM) and capacity for a scenario.
 - Configure single, dual and multichannel memory.
 - Explain ECC, registered memory and virtual memory.
 - Verify an install in firmware and the OS and troubleshoot a failed upgrade.
+:::
 
 ## Summary
 

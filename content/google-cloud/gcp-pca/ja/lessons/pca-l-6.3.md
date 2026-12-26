@@ -135,17 +135,17 @@ Google Cloudでは、GKEとCloud Runのカナリアと検証を伴う**Cloud Dep
 }
 ```
 
-## Automate rollback triggers using error-budget and health metrics
+## エラーバジェットと健全性メトリクスでロールバックを自動化する
 
-The architect's release design:
+アーキテクトが設計したリリース:
 
-1. **Pipeline**: Cloud Build builds once; Cloud Deploy promotes the release through dev, staging and prod.
-2. **Production strategy**: canary at 5 percent for 20 minutes, 25 percent for 20 minutes, then 100 percent; verification jobs check payment success rate and latency SLOs at each step and roll back automatically on failure.
-3. **City launches**: features ship behind flags keyed by city; operations turn a feature on in Lisbon, watch metrics for a day, then enable more cities.
-4. **Database rule**: schema changes only by expand and contract, reviewed by a database owner; destructive changes wait at least two releases.
-5. **Freeze**: no feature releases during New Year's Eve and major events; fixes allowed with approval.
+1. **パイプライン**: Cloud Buildで一度ビルドし、Cloud Deployでdev、staging、prodへリリースを昇格させます。
+2. **本番戦略**: 5パーセントで20分、25パーセントで20分、その後100パーセントへカナリア展開します。各段階で検証ジョブが決済成功率とレイテンシSLOを確認し、失敗時は自動でロールバックします。
+3. **都市ごとの展開**: 都市をキーにしたフラグの後ろで機能をリリースします。運用担当者はリスボンで機能を有効にし、1日メトリクスを確認してから、他の都市でも有効にします。
+4. **データベースのルール**: スキーマ変更には拡張と縮小のみを使い、データベース責任者がレビューします。破壊的な変更は少なくとも2回のリリースが完了するまで延期します。
+5. **凍結期間**: 大晦日や大規模イベント中は機能をリリースしません。承認を得た修正は許可します。
 
-Cloud Run traffic shifting used during an incident:
+インシデント中にCloud Runのトラフィックを切り替える例:
 
 ```bash
 # Send all traffic back to the previous good revision

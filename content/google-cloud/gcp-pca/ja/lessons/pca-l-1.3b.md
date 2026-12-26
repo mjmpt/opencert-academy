@@ -137,21 +137,21 @@ status: draft
 }
 ```
 
-## Choose consistency, latency, and scale characteristics accurately
+## 一貫性、レイテンシ、スケーラビリティの特性を適切に選ぶ
 
-The architect's storage map for the connected-car platform:
+コネクテッドカー基盤におけるアーキテクトのストレージ構成:
 
-| Data | Volume and pattern | Choice | Reason |
+| データ | 量とアクセスパターン | 選択肢 | 理由 |
 |---|---|---|---|
-| Vehicle telemetry | 200,000 writes per second, read by vehicle and time range | Bigtable, row key `vehicleId#reverseTimestamp` | Huge write throughput, fast range scans |
-| Accounts and subscriptions | Relational, moderate volume, one region | Cloud SQL for PostgreSQL with HA | Familiar, managed, transactional |
-| Global parts ordering | Transactions from three continents, strong consistency on stock | Spanner multi-region | Global consistent transactions |
-| Software images | Large files, downloaded worldwide | Cloud Storage multi-region with Cloud CDN | Durable, global distribution |
-| Five years of driving data | Petabytes, analytical SQL | BigQuery, partitioned by date, clustered by vehicle model | Serverless analytics |
-| Mobile app user settings | Documents, offline sync | Firestore | Mobile SDKs, real-time updates |
-| API cache | Hot reads | Memorystore | Sub-millisecond latency |
+| 車両テレメトリ | 毎秒200,000件の書き込み。車両と時間範囲で読み取り | Bigtable、行キー `vehicleId#reverseTimestamp` | 大量の書き込みに対応し、範囲検索が高速 |
+| アカウントとサブスクリプション | リレーショナル、中程度の量、単一リージョン | HA構成のCloud SQL for PostgreSQL | 使い慣れたマネージドサービスで、トランザクションに対応 |
+| グローバルな部品注文 | 三大陸からのトランザクション。在庫には強い一貫性が必要 | Spannerのマルチリージョン構成 | グローバルで一貫性のあるトランザクション |
+| ソフトウェアイメージ | 大容量ファイルを世界各地からダウンロード | マルチリージョンのCloud StorageとCloud CDN | 耐久性が高く、グローバルに配信できる |
+| 五年分の走行データ | ペタバイト規模、分析用SQL | 日付でパーティション分割し、車種でクラスタ化したBigQuery | サーバーレス分析 |
+| モバイルアプリのユーザー設定 | ドキュメント形式、オフライン同期 | Firestore | モバイルSDKとリアルタイム更新 |
+| APIキャッシュ | 頻繁に読み取るデータ | Memorystore | ミリ秒未満のレイテンシ |
 
-Telemetry also streams to BigQuery through Pub/Sub and Dataflow for analytics. A Bigtable table with a garbage collection rule keeps raw telemetry for 90 days:
+分析用のテレメトリはPub/SubとDataflowを介してBigQueryにもストリーミングします。Bigtableテーブルにガベージコレクションルールを設定し、生のテレメトリを90日間保持します:
 
 ```bash
 cbt -instance=telemetry createtable vehicle_metrics families=m:maxage=90d

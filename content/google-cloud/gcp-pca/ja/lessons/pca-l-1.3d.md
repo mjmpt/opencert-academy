@@ -145,16 +145,16 @@ AI機能にも、ほかの機能と同じく受け入れテストが必要です
 }
 ```
 
-## Connect ingestion, transformation, warehousing, and serving
+## 取り込み、変換、データウェアハウス、提供をつなぐ
 
-The architect's recommendations:
+アーキテクトの推奨構成:
 
-1. **Customer chat assistant**: a Gemini model with **grounding** on the back catalog stored in Cloud Storage and indexed for search, built as an agent on Gemini Enterprise Agent Platform. No custom training. Model Armor screens prompts and responses, and answers cite the source article.
-2. **Article tagging**: a batch job that sends article text to a Gemini model with a structured prompt and a fixed tag taxonomy, run as Cloud Run jobs in parallel. A sample of 1,000 articles is reviewed by editors before the full run. Cost is estimated per million tokens before approval.
-3. **Recommendations**: start with **BigQuery ML** matrix factorization on reading history, because the data is already in BigQuery and the team knows SQL. Move to a custom model on GPUs only if results are not good enough.
-4. **Reading analytics**: the app publishes reading events to Pub/Sub; Dataflow streams them into BigQuery partitioned tables; dashboards query BigQuery.
+1. **顧客向けチャットアシスタント**: Cloud Storageに保存して検索用インデックスを作成したバックカタログを**grounding**に使うGeminiモデルを、Gemini Enterprise Agent Platform上のエージェントとして構築します。独自のモデル学習は行いません。Model Armorでプロンプトと応答を検査し、回答には出典の記事を示します。
+2. **記事のタグ付け**: 記事本文をGeminiモデルに送り、構造化プロンプトと固定のタグ分類体系で処理するバッチジョブを、Cloud Run jobsで並列実行します。全件処理の前に、1,000件のサンプルを編集者が確認します。承認前に、百万トークンあたりの費用を見積もります。
+3. **レコメンデーション**: 読書履歴の行列因子分解を**BigQuery ML**で始めます。データがすでにBigQueryにあり、チームがSQLに習熟しているためです。結果が不十分な場合に限り、GPU上のカスタムモデルへ移行します。
+4. **読書分析**: アプリからPub/Subに読書イベントを発行し、DataflowでBigQueryのパーティション分割テーブルにストリーミングします。ダッシュボードはBigQueryを検索します。
 
-A BigQuery ML model, trained where the data lives:
+データのある場所で学習させるBigQuery MLモデル:
 
 ```sql
 CREATE OR REPLACE MODEL `pub.reco_mf`

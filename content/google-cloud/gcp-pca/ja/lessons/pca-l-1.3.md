@@ -143,18 +143,18 @@ GKEクラスタは、**VPCネイティブ**（セカンダリ範囲からのエ�
 }
 ```
 
-## Route service-to-service traffic privately without overlapping CIDRs
+## CIDRを重複させずにサービス間通信をプライベートにルーティングする
 
-The bank's design:
+銀行の設計:
 
-1. **Organization structure**: a networking folder with a host project `net-prod-host` and `net-nonprod-host`; application projects in team folders.
-2. **Shared VPC**: `vpc-prod` with subnets per region and per team (`snet-payments-ew1`, `snet-lending-ew1`), each team granted `networkUser` only on its subnets.
-3. **Firewall**: a hierarchical firewall policy at the organization blocks inbound SSH and RDP from the internet and allows IAP ranges for admin access; network firewall policies in the host project define allowed east-west flows using service accounts.
-4. **Hybrid**: Cloud Interconnect to the data centers terminates in the host project with Cloud Router (covered in the hybrid lesson).
-5. **Partner service**: a **PSC endpoint** in `vpc-prod` targets the payment partner's service attachment, so applications reach it at `10.20.0.5` with no internet path.
-6. **Bank API for partners**: published with a PSC service attachment behind an internal Application Load Balancer, so partners consume it privately from their own VPCs.
+1. **組織構造**: ネットワーク用フォルダにホストプロジェクト`net-prod-host`と`net-nonprod-host`を置き、アプリケーションプロジェクトはチーム別フォルダに配置します。
+2. **Shared VPC**: `vpc-prod`にリージョン別、チーム別のサブネット（`snet-payments-ew1`、`snet-lending-ew1`）を作成し、各チームには自身のサブネットに対する`networkUser`のみを付与します。
+3. **ファイアウォール**: 組織レベルの階層型ファイアウォールポリシーで、インターネットからのSSHとRDPの受信を遮断し、管理アクセス用にIAPの範囲を許可します。ホストプロジェクトのネットワークファイアウォールポリシーでは、サービスアカウントを使って許可する東西方向の通信を定義します。
+4. **ハイブリッド接続**: データセンターへのCloud InterconnectをCloud Routerとともにホストプロジェクトで終端します（ハイブリッド接続のレッスンで扱います）。
+5. **パートナーサービス**: `vpc-prod`の**PSCエンドポイント**を決済パートナーのサービスアタッチメントに接続します。これにより、アプリケーションはインターネットを経由せず`10.20.0.5`で接続できます。
+6. **パートナー向け銀行API**: 内部Application Load Balancerの背後にPSCサービスアタッチメントを公開し、パートナーが自身のVPCからプライベートに利用できるようにします。
 
-Creating a PSC endpoint to a published service:
+公開サービスへのPSCエンドポイントを作成する:
 
 ```bash
 gcloud compute addresses create psc-partner-pay \

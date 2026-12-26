@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company issues new phones to 40 drivers. Each phone needs company email, a route app, a VPN to the dispatch system and the ability to share its data connection with a rugged tablet in the truck. Two drivers report that email works at the depot but not on the road, and one says his phone "says SOS only". The IT team also wants to wipe a phone remotely if it is lost. This lesson covers the connectivity and management settings behind all of these requests.
+:::
 
 ## What you need to know
 
@@ -42,10 +42,10 @@ Phones connect to mobile networks through a **SIM**, either a physical card or a
 Key settings and terms:
 
 - **Mobile data** on or off, and per-app mobile data permissions.
-- **Data roaming**: using another carrier's network, often outside the home country, with extra charges. Usually off by default.
-- **Airplane mode**: turns off all radios; Wi-Fi and Bluetooth can then be turned back on individually.
+- **Data roaming**: using another carrier's network, often outside the home country, with possible extra charges. The default setting depends on the device and carrier.
+- **Airplane mode** disables cellular connectivity and may change other radio settings. On many devices, Wi-Fi and Bluetooth can be enabled again individually; confirm the device behavior.
 - **APN (Access Point Name)**: carrier settings that tell the phone how to reach the data network. Wrong APN settings mean voice works but data does not.
-- **"SOS only" or "No service"**: the phone can reach emergency services but has no service from the carrier. Check the SIM, the account status and coverage.
+- **"SOS only" or "No service"** indicates that normal carrier service is unavailable or limited. Emergency-calling behavior depends on the device, network, and location. Check the SIM or eSIM, line status, and coverage.
 
 ### Sharing a connection: hotspot and tethering
 
@@ -67,7 +67,7 @@ Mobile devices sync mail, contacts and calendars with services such as Microsoft
 
 ### Mobile device management (MDM)
 
-Organizations manage phones with **MDM** or **unified endpoint management (UEM)** tools such as Microsoft Intune. MDM can:
+Organizations manage phones with mobile device management (MDM) or unified endpoint management (UEM) tools such as Microsoft Intune. Available actions depend on platform, enrollment type, and policy. MDM can:
 
 - Enroll devices (corporate-owned or bring your own device).
 - Push Wi-Fi, VPN and email profiles, and install required apps.
@@ -87,7 +87,21 @@ Organizations manage phones with **MDM** or **unified endpoint management (UEM)*
 
 ### Mobile apps and permissions
 
-Business apps need the right permissions to work. Modern mobile operating systems ask the user to allow access to the camera, microphone, location, contacts, notifications and files, and the user can change these choices later in settings. A scanning app without camera permission fails silently, and a route app with location set to "never" cannot track a delivery. On managed devices, MDM can install apps silently from the vendor's app store, configure them with app configuration settings, and block apps from unknown sources. Updates matter too: an out-of-date app can stop syncing when the back-end service changes its API. When a user reports "the app does not work", the quick checklist is network access (Wi-Fi or mobile data allowed for the app), permissions, app version, OS version, storage space, and whether the user is signed in to the right account. Record each check in the ticket so the next technician does not repeat it.
+Business apps need the right permissions to work. Modern mobile operating systems ask the user to allow access to the camera, microphone, location, contacts, notifications and files, and the user can change these choices later in settings. A scanning app without camera permission fails silently, and a route app with location set to "never" cannot track a delivery. On supported managed devices, MDM can deploy or configure apps and restrict installation sources according to the platform and organization policy. Updates matter too: an out-of-date app can stop syncing when the back-end service changes its API. When a user reports "the app does not work", the quick checklist is network access (Wi-Fi or mobile data allowed for the app), permissions, app version, OS version, storage space, and whether the user is signed in to the right account. Record each check in the ticket so the next technician does not repeat it.
+
+### Separate coverage, account, and device problems
+
+When a phone loses service, establish whether the fault follows the location, the account, the SIM or eSIM, or the device. Compare the affected phone with another device on the same carrier and check whether the issue occurs indoors, outdoors, and in a known coverage area. If other users have service at the same place, inspect the affected line's active status, mobile-data setting, SIM seating, and any recent carrier or device changes. Do not edit APN values by guesswork. Use the carrier's documented settings and record the previous configuration before an approved change.
+
+A phone that works on Wi-Fi but not on cellular may have per-app mobile data disabled, a data saver restriction, an account or plan issue, or a carrier configuration problem. Test a simple browser request and the business app separately. If basic mobile data works but mail does not, focus on the app's account, sync state, permissions, and work profile rather than resetting cellular settings. If neither works, verify the line and network path before reinstalling applications. The sequence makes the ticket easier to hand off because each test narrows the failing layer.
+
+Hotspot troubleshooting follows the same method. Confirm that the carrier plan permits tethering, mobile data works on the phone, and the receiving device joins the correct network with the current password. If it connects without internet, compare the phone's own browsing result with the tablet's result. Check data limits and carrier restrictions before changing security modes. Use a strong password and disable the hotspot when it is no longer needed. A hotspot is a shared path to a mobile account, not a replacement for the organization's approved VPN or device security controls.
+
+### Manage lost devices and work data carefully
+
+Before using a remote lock or wipe action, verify the device identity, owner, last check-in, and incident approval process. A device that is offline may not receive the action until it reconnects. Record who authorized the action and what the management console reports, but never record the user's password, recovery code, or message content. For a personally owned device, use the organization's supported selective-removal process when available. Explain to the user what company data or access will be removed and what personal data should remain. For corporate-owned devices, follow the organization's full wipe and reassignment procedure.
+
+MDM status is evidence about enrollment and policy, not proof that every app or network path is healthy. Check whether the phone is enrolled, compliant, and receiving the intended profile. Then test mail, VPN, route app, and hotspot independently. A profile can be present while a credential is expired or an app is blocked by a separate permission. After changes, ask the driver to confirm the business task works in the actual road-use scenario, while keeping the test within a safe, parked setting.
 
 ## How it works in practice
 
@@ -109,21 +123,25 @@ For the driver with email only at the depot, the fix is in **Settings > Mobile d
 
 On Android, the hotspot is under **Settings > Network & internet > Hotspot & tethering**. On iPhone it is **Settings > Personal Hotspot**.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Leaving hotspot passwords weak or open.** Anyone nearby can use the data and reach connected devices.
 - **Forgetting per-app mobile data settings.** Apps that work only on Wi-Fi usually have mobile data blocked.
 - **Enabling data roaming by default.** It can create large bills.
 - **Full wipe on a personal device.** Use selective wipe for BYOD so you do not erase personal photos.
 - **Wrong APN after a carrier change.** Voice works, data does not.
+:::
 
-## Exam focus
+:::predict A driver's mail works on depot Wi-Fi but fails on cellular. The phone opens a browser over mobile data, while the mail app's per-app mobile-data setting is off. Should you change the APN or reset the mail account first?
+No. The phone's successful browser test shows that cellular data is working, and the app-specific setting explains the difference. Enable mobile data for the managed mail app under the approved device settings, retest sync, and note the result. If mail still fails, continue with account and synchronization checks before touching carrier configuration.
+:::
 
+:::exam-lens Exam focus
 - Configure cellular data, roaming, airplane mode, hotspot and tethering.
 - Explain synchronization of mail, calendars and contacts and fix common sync failures.
 - Describe what MDM does: enrollment, profiles, compliance, remote lock and wipe.
 - Compare corporate-owned and BYOD management choices.
 - Configure location services and app permissions for business apps.
+:::
 
 ## Summary
 

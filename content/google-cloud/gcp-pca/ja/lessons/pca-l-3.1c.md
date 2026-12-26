@@ -41,7 +41,7 @@ status: draft
 **VPC Service Controls**は、プロジェクトとGoogleが管理するサービス(BigQuery、Cloud Storageなど多数)の周囲に**サービス境界**を作ります。境界の内側では、外部からの保護されたサービスへのリクエストはブロックされます。また、IAMの権限を持つユーザーであっても、内側から外側のリソースへデータをコピーできません。これは、内部の人によるデータの**持ち出し(exfiltration)**、盗まれた認証情報、設定ミスに対処します。
 
 - **アクセスレベル**(Access Context Managerで定義します)は、条件を満たす場合に境界の外からのリクエストを許可します。条件は、企業のIPアドレス範囲、デバイスのポリシー、IDなどです。
-- **イングレスとエグレスのルール**は、境界をまたぐ特定の管理された通信を許可します。例えば、パートナーのプロジェクトが1つのデータセットを読めるようにする場合です。
+- **イングレスとエグレスのルール**は、境界をまたぐ特定の管理された通信を許可します。例えば、パートナーのプロジェクトが一つのデータセットを読めるようにする場合です。
 - **境界のブリッジ**は、データを共有する必要がある境界同士をつなぎます。
 - **ドライランモード**は、強制する前に何がブロックされるかを示します。パイプラインを壊さないために不可欠です。
 
@@ -139,15 +139,15 @@ VPC Service Controlsは段階的に導入します。機密データを持つプ
 }
 ```
 
-## Prevent unauthorized API egress beyond trusted project perimeters
+## 信頼されたプロジェクト境界の外への不正なAPI送信を防ぐ
 
-The architect's design:
+アーキテクトの設計:
 
-1. **Perimeter** `trials-prod` containing the clinical data projects, protecting BigQuery, Cloud Storage and related services, first in dry-run mode for four weeks to find legitimate flows.
-2. **Access level** `corp-managed`: requests from the corporate IP ranges or from company-managed devices with disk encryption and screen lock, evaluated by Access Context Manager.
-3. **Ingress rule** allowing the analytics pipeline service account in the `trials-analytics` project to read one dataset; **egress** to outside projects denied.
-4. **IAP** with context-aware access in front of internal web apps: managed laptops pass, personal devices are refused.
-5. **Audit**: Data Access logs enabled for BigQuery and Cloud Storage in the perimeter projects; an aggregated sink sends all audit logs to a locked log bucket kept for six years; Policy Denied logs alert the security team.
+1. 臨床データのプロジェクトを含む `trials-prod` **境界**でBigQuery、Cloud Storageおよび関連サービスを保護します。正当な通信経路を特定するため、最初の四週間はドライランモードで運用します。
+2. **アクセスレベル** `corp-managed`: 企業のIP範囲、またはディスク暗号化と画面ロックが有効な会社管理デバイスからのリクエストをAccess Context Managerで評価します。
+3. `trials-analytics`プロジェクトの分析パイプライン用サービスアカウントに一つのデータセットの読み取りを許可する**イングレスルール**を設定し、外部プロジェクトへの**エグレス**を拒否します。
+4. 社内Webアプリの前段にコンテキストアウェアアクセスを適用した**IAP**を配置します。管理対象ノートPCからのアクセスは許可し、個人デバイスからは拒否します。
+5. **監査**: 境界内のプロジェクトでBigQueryとCloud Storageのデータアクセスログを有効にします。集約シンクですべての監査ログをロックされたログバケットに送り、六年間保持します。Policy Deniedログでセキュリティチームに通知します。
 
 ```bash
 gcloud access-context-manager perimeters dry-run create trials-prod \

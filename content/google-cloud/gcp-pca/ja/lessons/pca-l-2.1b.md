@@ -150,19 +150,19 @@ status: draft
 }
 ```
 
-## Separate public ingress from private outbound access
+## パブリックな受信とプライベートな送信アクセスを分離する
 
-The architect's redesign:
+アーキテクトによる再設計:
 
-1. **Remove external IPs**: an organization policy denies external IPs on VMs except for an approved list (none needed after the redesign).
-2. **Outbound**: Cloud NAT on each region's router for update downloads; Private Google Access on all subnets.
-3. **Admin access**: IAP TCP forwarding with OS Login; a hierarchical rule allows TCP 22 and 3389 only from the IAP range `35.235.240.0/20` and denies them from everywhere else.
-4. **Firewall policy model**: a hierarchical policy at the organization for baseline denies, a global network firewall policy per Shared VPC with rules targeting secure tags (`app=web`, `app=api`, `app=db`).
-5. **Web front end**: global external Application Load Balancer with a Cloud Armor policy using preconfigured WAF rules, rate limiting per client IP and adaptive protection.
-6. **IPS**: Cloud NGFW Enterprise inspection for traffic between the web and API tiers.
-7. **Perimeter**: VPC Service Controls around projects that store patient data.
+1. **外部IPを削除する**: 組織ポリシーで、承認リストに含まれるVMを除き、VMへの外部IP割り当てを拒否します。再設計後は承認対象も不要です。
+2. **送信**: 更新のダウンロード用に各リージョンのルーターでCloud NATを構成し、すべてのサブネットでPrivate Google Accessを有効にします。
+3. **管理アクセス**: IAP TCP転送とOS Loginを使います。階層型ルールでIAP範囲 `35.235.240.0/20` からのTCP 22と3389だけを許可し、それ以外からは拒否します。
+4. **ファイアウォールポリシーモデル**: 組織レベルの階層型ポリシーで基本の拒否を適用し、Shared VPCごとにグローバルネットワークファイアウォールポリシーを設定します。ルールの対象にはセキュアタグ (`app=web`、`app=api`、`app=db`) を指定します。
+5. **Webフロントエンド**: グローバル外部Application Load BalancerにCloud Armorポリシーを設定し、事前構成済みWAFルール、クライアントIPごとのレート制限、適応型保護を使います。
+6. **IPS**: Web層とAPI層の間のトラフィックをCloud NGFW Enterpriseで検査します。
+7. **境界**: 患者データを保存するプロジェクトをVPC Service Controlsで囲みます。
 
-Hierarchical firewall rule for admin access through IAP:
+IAP経由の管理アクセスを許可する階層型ファイアウォールルール:
 
 ```bash
 gcloud compute firewall-policies rules create 1000 \

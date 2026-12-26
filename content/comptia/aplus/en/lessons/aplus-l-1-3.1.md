@@ -20,15 +20,19 @@ sources:
     title: "CompTIA A+ Core 1 (V15) exam page"
     checked: 2026-11-24
     expect: ["220-1201"]
+  - url: https://support.microsoft.com/en-us/windows/hardware/usb/fix-usb-c-problems-in-windows
+    title: "Fix USB-C problems in Windows (Microsoft Support)"
+    checked: 2026-12-26
+    expect: ["DisplayPort Alternate Mode"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A law firm is replacing old desktops with small form factor PCs and new 4K monitors. The old monitors used VGA and DVI, the conference room projector has only HDMI, the receptionist's label printer has a USB-B port, and the server closet has a mix of copper and fiber uplinks. The project lead hands you a box of cables and adapters and asks you to work out what goes where before the move on Saturday.
+:::
 
 ## What you need to know
 
@@ -87,7 +91,7 @@ Conference projector:    HDMI only
 Label printer:           USB-B
   -> USB-A to USB-B cable (printer cable)
 Closet uplinks:          switch SFP+ ports, multimode fiber to the floor switch
-  -> LC-LC multimode patch cords; keep dust caps on
+  -> LC-LC multimode patch cords; keep dust caps on until connection
 Old VGA projector in training room:
   -> HDMI to VGA active adapter until it is replaced
 ```
@@ -104,22 +108,32 @@ Good cable management is part of the job. Route cables away from walkways, use c
 
 After the move, walk each desk with the user, confirm both monitors and the dock work, and note any cable or adapter you swapped in the ticket so the inventory stays correct.
 
-## Common pitfalls
+### Qualify the visitor kit
 
+Two visitors bring laptops with identical USB-C sockets. The projector works over HDMI from the conference PC. With the same cable and the same adapter, the first laptop displays its desktop. The second laptop charges from a USB-C power supply but never detects the projector. The adapter in the kit requires DisplayPort Alt Mode.
+
+:::predict Should the receptionist replace the HDMI cable before the next meeting?
+Leave the working cable in the kit. Check the second laptop's port specifications and match the port on the chassis to the manual. A charging test establishes only that the laptop can receive power there. If a different port supports video, move the adapter there and repeat the presentation test. If none does, offer the conference PC.
+:::
+
+Write the tested signal direction on the kit label. Include the required source capability and the HDMI destination. At handover, ask a colleague to connect a compatible laptop using only that label. Confirm that the projector displays the presentation while the speaker sees private notes on the laptop.
+
+:::warning Common pitfalls
 - **Using VGA on a 4K monitor.** Analog VGA cannot carry 4K and looks blurry; use DisplayPort or HDMI.
 - **Assuming any USB-C cable carries video.** Charge-only and USB 2.0 cables do not.
 - **Mixing single-mode and multimode fiber.** The link will not work or will be unreliable.
 - **Exceeding 100 m on copper Ethernet.** Signal degrades; use fiber or add a switch.
 - **Buying passive adapters for analog targets.** HDMI to VGA needs an active converter.
 - **Bending fiber too tightly.** Exceeding the bend radius damages the fiber or increases loss.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify network cables and connectors: Cat 5e/6/6A/8, RJ45, coax with F-type, fiber with LC, SC and ST.
 - Know single-mode versus multimode fiber.
 - Identify video connectors: HDMI, DisplayPort, DVI, VGA, USB-C.
 - Identify USB types, Lightning, Thunderbolt, serial, SATA, eSATA, Molex and M.2.
 - Choose the right adapter or converter for a scenario.
+:::
 
 ## Summary
 

@@ -127,21 +127,21 @@ status: draft
 }
 ```
 
-## Trace constraints directly to Google Cloud design choices
+## 制約をGoogle Cloudの設計判断に直接結び付ける
 
-Take a short invented case in the same style (not one of Google's): "TerraFresh, a meal-kit company, runs its order system on two on-premises servers with MySQL. Marketing wants recommendations based on purchase history. The IT team has four people. Orders spike before holidays. Customer data must stay in the EU."
+Googleのものではない、同じ形式の短い架空事例を考えます。「ミールキット企業のTerraFreshは、オンプレミスのMySQLサーバー複数台で注文システムを運用しています。マーケティング部門は購入履歴に基づくおすすめ機能を求めています。ITチームは少人数です。祝日前には注文が急増します。顧客データはEU内に保持する必要があります。」
 
-The architect's extraction:
+アーキテクトが要件を整理すると、次のようになります。
 
-| Requirement | Type | Design implication |
+| 要件 | 種類 | 設計への影響 |
 |---|---|---|
-| Four-person IT team | Business / constraint | Prefer managed services |
-| Holiday spikes | Technical | Autoscaling compute, managed database with read replicas |
-| EU data residency | Compliance | EU regions only; organization policy to restrict resource locations |
-| Recommendations from history | Business | BigQuery for analytics, a recommendation model or Gemini-based personalization |
-| Existing MySQL | Existing environment | Migrate to Cloud SQL for MySQL with Database Migration Service |
+| 少人数のITチーム | ビジネス / 制約 | マネージドサービスを優先する |
+| 祝日前の急増 | 技術 | 自動スケーリングするコンピューティング、読み取りレプリカを備えたマネージドデータベース |
+| EU内のデータ所在地 | コンプライアンス | EUリージョンのみを使用し、組織ポリシーでリソースの配置場所を制限する |
+| 履歴に基づくおすすめ | ビジネス | 分析にはBigQueryを使い、おすすめモデルまたはGeminiによるパーソナライズを使う |
+| 既存のMySQL | 既存環境 | Database Migration Serviceを使ってCloud SQL for MySQLへ移行する |
 
-A possible design: the web and API tier on Cloud Run in `europe-west1`, Cloud SQL for MySQL with high availability, order events published to Pub/Sub and loaded into BigQuery, recommendations computed in BigQuery and served through the API, and an organization policy that restricts resource locations to EU regions:
+設計案: `europe-west1`のCloud RunにWeb層とAPI層を配置し、高可用性のCloud SQL for MySQLを使います。注文イベントをPub/Subに発行してBigQueryに読み込み、BigQueryでおすすめを計算してAPI経由で提供します。また、組織ポリシーでリソースの配置場所をEUリージョンに制限します。
 
 ```bash
 gcloud resource-manager org-policies allow \
