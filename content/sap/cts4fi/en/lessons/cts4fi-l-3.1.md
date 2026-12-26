@@ -52,11 +52,6 @@ Tax codes on lines determine tax postings through account determination, while p
 
 Tax codes and terms are posting decisions, not decoration.
 
-### Resolve competing explanations from the record
-
-The posted open item and payment block A resolve it. Parking is ruled out because the parked list is empty and the item has posted status. The due date is in scope, so investigate the block reason and authorized release process before rerunning proposal selection. Keep the evidence attached to the configuration or posting record, including the company code, relevant date, document identity when one exists, and the display used. A successful save message proves only that the interface accepted an action. It does not prove that the correct company code, account type, period, or control was used. Reproduce the result with a read-only display and compare the smallest set of facts that can separate the plausible causes. If a correction is necessary, make it through the approved configuration or accounting process and preserve the original document trail.
-
-
 :::predict AP reports that invoice 510083 is absent from the payment proposal. The invoice display shows a posted open vendor item with payment block A; the parked-document list is empty, and the due date is within the run selection. Which fact resolves the competing explanations?
 
 The posted open item and payment block A resolve it. Parking is ruled out because the parked list is empty and the item has posted status. The due date is in scope, so investigate the block reason and authorized release process before rerunning proposal selection.
@@ -88,6 +83,11 @@ Integrated posting proves proposal discipline from purchasing data. Parking demo
 | Payment blocked | Open but excluded from payment | Investigate and release |
 | Cleared | Closed by payment clearing document | Archive in history |
 
+### Worked example: keep a quantity variance under review
+
+A supplier invoice arrives for network switches, but the goods receipt contains fewer units than the invoice. The AP accountant compares the purchase order, receipt, invoice lines, vendor, tax code, and payment terms. The quantity difference has not been approved, so the accountant enters the available invoice data and parks the document for review instead of creating a payable. The parked-document display confirms that the work is saved. The vendor open-item display shows no posted liability from this parked entry.
+
+Purchasing later confirms the missing delivery and approves the invoice amount. The accountant reopens the parked record, reviews the expense or GR/IR proposal and tax code, and posts it. The resulting open vendor item is checked for amount, due date, and discount terms. If invoice verification adds a payment block, that is documented as a separate payment-stage control; it does not change the document's posted status into a parked status. The incident record links the purchase order, receipt evidence, parked record, posted invoice, and reviewer. This lifecycle separates entry completeness, posting authorization, and payment readiness. If the receipt remains disputed, the parked record stays available for follow-up and does not create an open payable. The accountant avoids using a block as a substitute for parking because the two states have different balance effects and different downstream evidence.
 :::warning Common pitfalls
 - **Posting disputed invoices live.** Park until evidence completes. Protect balances.
 - **Overriding blocks reflexively.** Blocks signal verification issues. Investigate causes.

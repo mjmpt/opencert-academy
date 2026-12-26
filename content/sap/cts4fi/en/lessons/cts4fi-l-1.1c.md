@@ -52,11 +52,6 @@ Posting failures citing periods almost always mean variant assignment, period ma
 
 Period failures read variant, maintenance, authorizations in order.
 
-### Resolve competing explanations from the record
-
-Compare the account-type-specific period row and the user authorization group for G/L posting. The successful vendor posting argues against a general variant assignment failure. The evidence narrows the issue to the S account-type row or authorization for the relevant group; inspect both before changing period openness. Keep the evidence attached to the configuration or posting record, including the company code, relevant date, document identity when one exists, and the display used. A successful save message proves only that the interface accepted an action. It does not prove that the correct company code, account type, period, or control was used. Reproduce the result with a read-only display and compare the smallest set of facts that can separate the plausible causes. If a correction is necessary, make it through the approved configuration or accounting process and preserve the original document trail.
-
-
 :::predict A user receives a posting period error for date 2026-12-29 in company code F230. The period variant display shows December open for account type S, the company code is assigned to that variant, and the same user can post a vendor line but not a G/L line. What should the administrator compare next?
 
 Compare the account-type-specific period row and the user authorization group for G/L posting. The successful vendor posting argues against a general variant assignment failure. The evidence narrows the issue to the S account-type row or authorization for the relevant group; inspect both before changing period openness.
@@ -88,6 +83,11 @@ Variant maintenance in OB52 controls period openness per account type group. Ass
 | Authorization group | User security objects | Who may post where |
 | Posting type rows | Special period handling | Year end adjustment access |
 
+### Worked example: open only the required go-live period
+
+Company code F231 is assigned to posting period variant P231. An accountant tries to post a service invoice dated 3 January 2027, and the system returns a period message. The consultant records the company code, date, account type, role, and full error text before adjusting settings. The period display shows December 2026 open for ordinary G/L posting but does not show January 2027. The calendar owner confirms January is the approved first operating period. The administrator opens only the required normal period for the relevant account types and verifies the saved range in the display.
+
+A small test is run with the ordinary accountant role. A separate controlled test confirms that special periods remain available only to the closing role. The team does not open all future months as a shortcut. It records the authorized period, account types, role used, and result. If the display already showed the expected period, the next investigation would compare the user's authorization and account type rather than widening the variant. This workflow separates calendar maintenance from privileged posting access and ensures the correction matches the actual error. The audit evidence includes before and after displays so reviewers can see that the change was narrow and tied to the go-live requirement.
 :::warning Common pitfalls
 - **Assuming new codes post freely.** Variants start closed by design. Open go-live periods deliberately.
 - **Opening all periods forever.** Backposting chaos follows. Open current, control specials.

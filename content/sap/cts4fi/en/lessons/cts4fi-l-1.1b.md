@@ -52,11 +52,6 @@ Establishment procedures list assignments systematically: chart, fiscal variant,
 
 Checklists with display evidence beat memory during establishment.
 
-### Resolve competing explanations from the record
-
-The blank controlling area is the strongest cause because the failure is specific to CO integration while FI posting authorization is present. Verify the intended controlling area and chart compatibility with the approved group template, then inspect the assignment after correction and retest a controlled cost object posting. Keep the evidence attached to the configuration or posting record, including the company code, relevant date, document identity when one exists, and the display used. A successful save message proves only that the interface accepted an action. It does not prove that the correct company code, account type, period, or control was used. Reproduce the result with a read-only display and compare the smallest set of facts that can separate the plausible causes. If a correction is necessary, make it through the approved configuration or accounting process and preserve the original document trail.
-
-
 :::predict At close, company code F220 can post FI expense lines but cost center assignment fails. The company code display shows chart INT1; the assignment report has a blank controlling area, while the user role has the expected FI posting authorization. What is the strongest diagnosis and next evidence check?
 
 The blank controlling area is the strongest cause because the failure is specific to CO integration while FI posting authorization is present. Verify the intended controlling area and chart compatibility with the approved group template, then inspect the assignment after correction and retest a controlled cost object posting.
@@ -87,6 +82,11 @@ Assignment transactions write cross module links the bare company code record ca
 | Ledger setup | Parallel valuation views | Group translation surprises |
 | Chart and variant | Accounts and periods | Posting blocks |
 
+### Worked example: verify cross-module assignment before allocation
+
+Company code F221 posts an ordinary expense invoice successfully, but a later allocation to cost center CC410 is rejected. The consultant saves the document number and exact message, checks that CC410 is valid in the requested period, and opens the company-code assignment display. The display shows chart INT1 but no controlling area. The approved group template names CA20. Before changing the link, the consultant confirms that F221 and INT1 are compatible with CA20 and that the controlling area has the intended company-code scope. A controlled test then posts a small expense carrying CC410. The result is checked in both FI and CO views rather than inferred from the FI document alone.
+
+This test does not complete the entire assignment checklist. The credit control area is checked separately against the regional customer process, and the leading ledger plus parallel currencies are confirmed with group accounting. Each result gets its own display evidence and owner. If the CO test works but customer credit data is unavailable, the team has localized the remaining gap instead of undoing a valid controlling link. A close checklist marks assignments independently so success in one integration path does not stand in for all company-code setup. The evidence distinguishes configuration state, test result, and outstanding work, which helps avoid structural changes based on a generic “posting failed” report.
 :::warning Common pitfalls
 - **Creation equals completion mindset.** Assignments remain after the code exists. Work the checklist.
 - **Controlling area forgotten.** CO postings fail mysteriously. Assign during establishment.

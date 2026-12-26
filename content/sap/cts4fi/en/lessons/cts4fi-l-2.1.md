@@ -52,11 +52,6 @@ Control data selects whether reference number and document header text are requi
 
 Required header fields encode traceability discipline by type.
 
-### Resolve competing explanations from the record
-
-Display the saved document header to establish the actual type, company code, year, and number. Then inspect ZV definition and the interval assignment for F240. A standard type in the header points to entry selection or type availability; ZV in the header with an unexpected number points to interval assignment or buffering. Do not infer the cause from the number alone. Keep the evidence attached to the configuration or posting record, including the company code, relevant date, document identity when one exists, and the display used. A successful save message proves only that the interface accepted an action. It does not prove that the correct company code, account type, period, or control was used. Reproduce the result with a read-only display and compare the smallest set of facts that can separate the plausible causes. If a correction is necessary, make it through the approved configuration or accounting process and preserve the original document trail.
-
-
 :::predict A test invoice for company code F240 receives document number 190004812, although the ticket expects the new type ZV and its reserved interval 19. What evidence separates a missing type assignment from a number range interval issue?
 
 Display the saved document header to establish the actual type, company code, year, and number. Then inspect ZV definition and the interval assignment for F240. A standard type in the header points to entry selection or type availability; ZV in the header with an unexpected number points to interval assignment or buffering. Do not infer the cause from the number alone.
@@ -88,6 +83,11 @@ Document type maintenance in customising writes client level definitions copied 
 | Account types allowed | Client type definition | Malformed line combinations post |
 | Required header fields | Client type definition | Source references lost |
 
+### Worked example: follow the document type to its number interval
+
+A travel expense document is expected to use type ZT, but the saved test header displays SA. The accountant reports that the number came from the general interval. The consultant first checks the transaction input and saved header because the displayed type is the direct evidence of what was posted. The consultant then verifies that ZT is defined at client level, allows the intended G/L account types, and has an interval assigned for company code F241 and the relevant fiscal year. These are separate checks: a correct interval does not prove that the entry used ZT, and a correct type does not prove its interval is available.
+
+In the sandbox, the team enters a small test using ZT and displays the saved header. The document type, company code, fiscal year, and number are recorded together. If the header still shows SA, the entry default or selection must be corrected. If it shows ZT but the number is outside the reserved range, inspect interval assignment and current number status. The team does not reassign the live interval until the ownership and non-overlap checks are complete. A second reviewer confirms the test in the document display. This evidence-based split avoids solving a selection error by changing number range configuration, which could affect unrelated postings.
 :::warning Common pitfalls
 - **Defining types per company code.** Types are client level. Define once, inherit everywhere.
 - **Overlapping number intervals.** Document identity collides. Partition intervals carefully.

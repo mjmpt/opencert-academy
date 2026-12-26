@@ -52,11 +52,6 @@ Company code global parameters collect essentials: local currency, language, add
 
 Global settings are defaults everywhere. Incomplete setup poisons later documents.
 
-### Resolve competing explanations from the record
-
-Compare the requested period calendar with the assigned fiscal year variant and inspect the posting error text. A mismatch in period derivation supports the variant explanation; an authorization denial with a correctly derived open period supports the role explanation. Confirm the company code assignment display before changing either. Keep the evidence attached to the configuration or posting record, including the company code, relevant date, document identity when one exists, and the display used. A successful save message proves only that the interface accepted an action. It does not prove that the correct company code, account type, period, or control was used. Reproduce the result with a read-only display and compare the smallest set of facts that can separate the plausible causes. If a correction is necessary, make it through the approved configuration or accounting process and preserve the original document trail.
-
-
 :::predict A company code proposal fails its first posting. The setup display shows company code F210, local currency EUR, chart INT1, and fiscal year variant K4, while the ticket requests local calendar year periods and chart INT1. Which evidence should you compare first, and what finding would distinguish a wrong fiscal year variant from a posting authorization failure?
 
 Compare the requested period calendar with the assigned fiscal year variant and inspect the posting error text. A mismatch in period derivation supports the variant explanation; an authorization denial with a correctly derived open period supports the role explanation. Confirm the company code assignment display before changing either.
@@ -87,6 +82,9 @@ The IMG path creates the structural unit before any account or posting exists. C
 | Fiscal year variant | Periods and closing dates | Postings blocked at period ends |
 | Local currency | Document default currency | Silent currency errors |
 
+### Worked example: validate a separate legal unit
+
+A Swiss subsidiary plans a first quarter close under company code F260. The approved design names CHF as local currency, INT1 as the group operating chart, and K4 as its fiscal year variant. The consultant checks those values against the legal entity request and group accounting template before opening the creation transaction. A related German code is not copied blindly because its local currency and year-end requirements may differ. After creation, the company code display is compared field by field with the request. The G/L account search confirms expected INT1 accounts are available in F260, and the period display shows the opening period that the close team expects. The consultant also checks that the name and address are complete because those defaults appear in documents and reports. Evidence includes the saved record, chart assignment, fiscal variant, currency, and display date. If a mismatch appears, the team corrects the structural setup before posting balances rather than compensating with duplicate accounts or manual date workarounds. The test record includes the approver for any exception, so later staff can distinguish an intentional local variation from an unnoticed setup error. This example demonstrates how a legal entity request becomes an auditable FI unit before transactional data is introduced.
 :::warning Common pitfalls
 - **One company code per department.** Legal units fragment wrongly. Map codes to legal entities.
 - **Chart assigned after postings.** Accounts missing at first entry. Assign structurally first.
