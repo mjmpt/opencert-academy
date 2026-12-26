@@ -1,14 +1,41 @@
 ---
 id: vcfadm-l-4.4f
 exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
 lang: ja
-title: "Workflow と Supervisor Service で自動化を拡張する"
-summary: "Event-driven Extensibility、Orchestrator Workflow、Supervisor Service の使い分けを学びます。"
+objective_ids:
+- vmware-vcf-admin-4.4
+title: Workflow と Supervisor Service で自動化を拡張する
+summary: Event-driven Extensibility、Orchestrator Workflow、Supervisor Service の使い分けを学びます。
+scenario: An application team wants a catalog request to provision a VM, register it, and offer Kubernetes services under platform governance.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2024/10/28/vmware-cloud-foundation-automation-to-provide-iaas-via-a-self-service-catalog/
+  title: 'VMware Cloud Foundation: Automation to Provide IaaS via a Self-Service Catalog'
+  checked: 2026-12-18
+  expect:
+  - extensibility via workflows and scripts
+  - posts deployment
+  - supervisor services
+- url: https://blogs.vmware.com/cloud-foundation/2025/08/01/modern-applications-on-vmware-cloud-foundation-9-0/
+  title: Modern Applications on VMware Cloud Foundation 9.0
+  checked: 2026-12-18
+  expect:
+  - vSphere Supervisor
+  - self-service for catalog
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 プラットフォームチームは、VM を作成し、アプリケーション Inventory に登録し、開発者へ Kubernetes Service を提供する Catalog Offering を求められました。運用者は手動の引き継ぎを減らしたい一方、インフラ自動化と vSphere Supervisor 上で動く Service の責任範囲を明確にする必要があります。管理者は Catalog Workflow、Event-driven 拡張、Supervisor Service のそれぞれに適した処理を判断します。
+:::
 
 ## 知っておくべきこと
 
@@ -58,21 +85,27 @@ Platform Administrator は、機能を Infrastructure Catalog、Supervisor Servi
 
 この設計では Native Platform Service と狭い範囲の Integration を組み合わせます。Catalog は Consumer Request を定義し、Supervisor は対応 Service の Lifecycle を所有し、Event と Workflow は外部登録を行います。それぞれに担当者と検証方法があります。
 
-## よくある落とし穴
+台帳への書き込み後、応答を返す前にワークフローがタイムアウトする場合があります。先に台帳で展開 ID を検索します。記録があれば照合し、なければ承認済みの手順で対応できる場合に限り登録だけを再試行します。
 
+:::predict VM は正常で、Inventory 登録中に Workflow が Timeout しました。Kubernetes Service は利用可能です。VM を削除して Request 全体を再実行すべきですか？
+いいえ。成功した VM は維持し、Correlation ID に対応する Workflow Run を調べます。文書化された復旧手順に従い、登録ステップだけを再試行または照合します。
+:::
+
+:::warning よくある落とし穴
 - 対応済み Supervisor Service を Custom Script で置き換える。要件を満たすなら Platform 統合 Service を使います。
 - すべての連携で広範な Administrator Credential を使う。Scope を絞った Service Identity で Secret を保護します。
 - Event が必ず一度だけ実行されると思う。Retry と重複検出に対応します。
 - デプロイ後の処理に失敗しても成功と報告する。部分完了と復旧方法を明示します。
 - Credential や機密 Input を Log に出力する。Log と Secret の扱いをレビューします。
 - Workflow Subscription の編集を無制限に許す。1つの Event が複数 Consumer に影響するため、編集者を限定し変更をレビューします。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Catalog Request、Orchestrator Workflow、Event Subscription、External Integration、Supervisor Service を区別します。
 - 適切な VM または Kubernetes 利用に対応済み Supervisor Service を選びます。
 - Extensibility Workflow の Trigger、Action、Permission、Failure Handling の流れを説明します。
 - 拡張機能に最小権限、Secret 保護、Retry 安全性、監視を適用します。
+:::
 
 ## まとめ
 

@@ -1,16 +1,46 @@
 ---
 id: vcfadm-l-2.3e
 exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
 lang: ja
-title: "vSAN の容量効率を説明する"
-summary: "容量削減の指標を読み、重複排除と圧縮が有効な場合を判断します。"
+objective_ids:
+- vmware-vcf-admin-2.3
+title: vSAN の容量効率を説明する
+summary: 容量削減の指標を読み、重複排除と圧縮が有効な場合を判断します。
+scenario: A platform report shows that a vSAN cluster stores more logical VM data than its raw capacity. A finance manager asks whether the number
+  proves the cluster can accept another workload. The storage administrator must explain data reduction, resilience overhead, and the limits of
+  an efficiency ratio.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/06/19/global-deduplication-in-vsan-esa-for-vmware-cloud-foundation-9-0/
+  title: Global Deduplication in vSAN ESA for VMware Cloud Foundation 9.0
+  checked: 2026-12-18
+  expect:
+  - deduplication in esa is a post processing activity
+  - cluster-wide deduplication
+  - 2x data reduction means that consumption is just 50%
+- url: https://blogs.vmware.com/cloud-foundation/2025/08/20/save-costs-and-scale-efficiently-with-vsan-deduplication-in-vmware-cloud-foundation-9-0/
+  title: Save Costs and Scale Efficiently with vSAN Deduplication in VMware Cloud Foundation 9.0
+  checked: 2026-12-18
+  expect:
+  - deduplication effectiveness is typically expressed as a ratio
+  - likeness of data
+  - characteristics of data and workloads
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 容量レポートでは、vSAN クラスターがデバイスの生容量より多くの論理 VM データを格納していると表示されます。財務マネージャーは、この数値で新しいワークロードを受け入れられると判断できるか質問します。ストレージ管理者は、申請を承認する前に、データ削減、耐障害性のオーバーヘッド、効率比の限界を説明する必要があります。
 
 容量効率機能は、適したデータに必要な物理容量を減らせます。しかし、ポリシーのオーバーヘッド、成長、再構築、スナップショット、運用上の余裕を計画しなくてよいわけではありません。管理者は単一の目立つ比率ではなく、現行の実効容量ビューとワークロード固有の証拠を使います。
+:::
 
 ## 知っておくべきこと
 
@@ -67,21 +97,71 @@ summary: "容量削減の指標を読み、重複排除と圧縮が有効な場�
 
 テストデータが独自内容または既に圧縮されたデータなら、現行レポートの 2x より削減が少ない可能性があります。新しい論理テラバイトが常に物理 0.5 TB で済むと仮定せず、その可能性を計画に含めます。
 
-## よくある誤り
+:::predict レポートでは論理データ 10 TB、物理使用量 5 TB ですが、提案された 2 TB のワークロードは一意で暗号化されています。計画上、物理使用量を 1 TB と見込めますか？
+いいえ。観測された 2x 比率は現在のデータセットの値です。一意な暗号化データでは削減が小さい可能性があるため、ワークロード固有の証拠、ポリシーのオーバーヘッド、運用予約を使って見積もり、代表的な展開後に測定します。
+:::
 
+```oca-lab
+{
+  "id": "vcfadm-23e-capacity-estimate",
+  "type": "branch",
+  "title": "vSAN の効率性に関する主張を確認する",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "クラスターのレポートは論理使用量 10 TB、物理使用量 5 TB です。提案された 2 TB のワークロードは独自データで暗号化されています。物理使用量を 1 TB と予測できますか。",
+      "choices": [
+        {
+          "label": "レポートがクラスター全体を対象としているため、すべての新規ワークロードに既存の 2x 比率を適用する。",
+          "verdict": "avoid",
+          "outcome": "観測結果を根拠のない保証にする",
+          "explain": "クラスター全体が対象でも、異なるデータ特性が同じになるわけではありません。予測にはワークロード固有の証拠と予約容量が必要です。"
+        },
+        {
+          "label": "2x は観測済みの比率として扱い、新しいワークロードのデータ特性とポリシーのオーバーヘッドを使って保守的に見積もる。",
+          "next": "evidence",
+          "verdict": "best",
+          "outcome": "予測にワークロードの違いを反映",
+          "explain": "独自の暗号化データは一致するブロックが少ない可能性があります。現在のクラスターでの削減実績は、このワークロードの削減量を示すものではありません。"
+        }
+      ]
+    },
+    "evidence": {
+      "prompt": "保守的な見積もりでは、運用予約容量を維持できる場合に限り受け入れ可能です。配置を承認するためにどの証拠を確認しますか。",
+      "choices": [
+        {
+          "label": "2x という見出しと物理容量を根拠に承認し、アラートが出た場合だけ見直す。",
+          "verdict": "avoid",
+          "outcome": "現在の運用可能容量を無視した判断",
+          "explain": "物理容量と見出しの比率だけでは、ポリシー要件や保守作業に対応できるか分かりません。"
+        },
+        {
+          "label": "ポリシー要件、現在の空き容量、健全性、再同期の状況を確認し、見積もりと予約容量を記録する。",
+          "verdict": "best",
+          "outcome": "運用上の余裕を考慮して配置",
+          "explain": "効率性はポリシーのオーバーヘッドや運用に必要な領域を代替しません。これらの確認で予測を現在のクラスター状態と結び付けます。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある誤り
 - 測定比率を保証容量倍率として扱う。ワークロード固有の観測と保守的な予測を使います。
 - すべてのデータを重複排除できると思う。データ類似性、暗号化、アプリケーション圧縮を確認します。
 - データ削減の定義が異なる製品の比率を直接比較する。測定方法を調べます。
 - ストレージポリシーと耐障害性のオーバーヘッドを無視する。容量が実際の VM ポリシーを満たす必要があります。
 - 生容量だけで配置を承認する。空き容量、健全性、予約を確認します。
 - セキュリティと所有者の承認なしに比率改善のため暗号化や保護を変更する。サービス要件を維持します。
+:::
 
-## 試験で問われる点
-
+:::exam-lens 試験で問われる点
 - 重複排除と圧縮が物理ストレージ使用量に与える影響を説明する。
 - データ削減率を将来保証とみなさず解釈する。
 - 容量判断に耐障害性ポリシーと運用予約を含める。
 - ワークロード固有の容量見積もりを支える証拠を選ぶ。
+:::
 
 ## まとめ
 

@@ -1,16 +1,45 @@
 ---
 id: vcfadm-l-2.2c
 exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
 lang: ja
-title: "VCF の VM プロビジョニングとライフサイクルを管理する"
-summary: "VM のプロビジョニング方法を選び、所有、構成、廃止を管理します。"
+objective_ids:
+- vmware-vcf-admin-2.2
+title: VCF の VM プロビジョニングとライフサイクルを管理する
+summary: VM のプロビジョニング方法を選び、所有、構成、廃止を管理します。
+scenario: An application team asks for test VMs more often than the platform team can build them. Existing templates have inconsistent patches
+  and no retirement owner. The team must improve delivery while keeping images approved and VM lifecycle visible.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/08/21/modern-vm-provisioning-on-vmware-cloud-foundation-9-0/
+  title: Modern VM Provisioning on VMware Cloud Foundation 9.0
+  checked: 2026-12-18
+  expect:
+  - templates have a tendency of proliferating
+  - there is no life-cycle management included with the template method
+  - self-service ui
+- url: https://blogs.vmware.com/cloud-foundation/2025/07/16/vmware-cloud-foundation-9-0-purpose-built-for-app-modernization/
+  title: 'VMware Cloud Foundation 9.0: Purpose-Built for App Modernization'
+  checked: 2026-12-18
+  expect:
+  - vm service in vcf 9.0 provides a kubernetes-native method
+  - content libraries
+  - full lifecycle operations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 アプリケーションチームは週に何度もテスト用 VM を申請します。プラットフォームチームは手作業で保守するテンプレートを使い、展開ごとにチケット処理が必要です。一部テンプレートのパッチは古く、完了したプロジェクトの VM も廃止責任者が決まらないまま残っています。プラットフォームリーダーは、承認済みイメージ、アクセス、削除の管理を保ったまま提供を改善する必要があります。
 
 VM のライフサイクルは作成だけではありません。元イメージの選択、展開と構成、所有者の割り当て、承認済み変更、監視、不要になった後の廃止を含みます。プロビジョニング経路を選ぶときは、これらの責任を明確にします。
+:::
 
 ## 知っておくべきこと
 
@@ -70,21 +99,71 @@ CPU、メモリ、ディスク、ネットワーク、ゲスト設定、ソフ�
 
 たとえば、ポータルチームがリリース候補の検証用に 2 週間の VM を申請します。申請にはアプリケーション所有者、テスト目的、承認済み Linux イメージ、ネットワーク、ストレージポリシー、レビュー日を記載します。プラットフォーム担当者は、イメージの所有者が最新であること、選択したクラスターでネットワークを利用できること、テストデータにストレージポリシーが合うことを確認します。プロビジョニング後、申請者とゲストアクセスおよび監視を検証します。チケットには VM 識別子と有効期限を記録します。レビュー日に所有者は理由を添えて延長するか、保持手順に沿って VM とテストデータを削除できることを確認します。この例では、申請インターフェースが組織の変更管理を置き換えると考えずに、展開と廃止を監査可能にしています。
 
-## よくある誤り
+:::predict テスト VM テンプレートのパッチレベルにばらつきがあり、廃止責任者も決まっていません。この不足を直す前にプロビジョニング量を増やすべきですか？
+いいえ。承認済みテンプレートの保守基準を整え、各リクエストに所有者と廃止日を定めてから提供量を増やします。テンプレート品質とライフサイクル責任が未解決のままでは、構成のばらつきや放置 VM が増えるおそれがあります。
+:::
 
+```oca-lab
+{
+  "id": "vcfadm-22c-vm-lifecycle",
+  "type": "branch",
+  "title": "VM プロビジョニングのライフサイクルを管理する",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "テスト VM のテンプレートでパッチレベルにばらつきがあり、申請には廃止責任者が記載されていません。最初に確立すべき管理策は何ですか。",
+      "choices": [
+        {
+          "label": "最新のテンプレートをすぐに複製し、廃止日は各チームが後で決める。",
+          "verdict": "avoid",
+          "outcome": "テンプレート品質とライフサイクルの担当が不明",
+          "explain": "最新のテンプレートが承認済みで一貫しているとは限りません。担当を先送りすると、放置 VM が発生しやすくなります。"
+        },
+        {
+          "label": "維持管理された承認済みテンプレートの基準を公開し、各申請で担当者と廃止日を必須にする。",
+          "next": "evidence",
+          "verdict": "best",
+          "outcome": "管理された基準からプロビジョニングを開始",
+          "explain": "確認済みのテンプレートのずれと廃止責任者の不在は、直接的なライフサイクル上の欠落です。提供規模を拡大する前に解消します。"
+        }
+      ]
+    },
+    "evidence": {
+      "prompt": "承認済みテンプレートが公開され、申請にはサービス所有者と廃止日が記載されています。プロビジョニング記録を完了する証拠は何ですか。",
+      "choices": [
+        {
+          "label": "VM の初回起動時に、テンプレートや担当者を記録せず申請を完了する。",
+          "verdict": "avoid",
+          "outcome": "起動済み VM をライフサイクル完了と誤認",
+          "explain": "電源状態だけでは、構成の由来、運用担当、廃止手順を確認できません。"
+        },
+        {
+          "label": "展開したテンプレートのバージョン、割り当てた担当者、パッチ計画、確認済みの廃止タスクまたは日付を記録する。",
+          "verdict": "best",
+          "outcome": "追跡可能なライフサイクルを持つ VM",
+          "explain": "これらの項目により、展開済みインスタンスと承認済み基準が結び付き、保守と廃止を実行可能になります。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある誤り
 - 小さな違いごとに新規テンプレートを作る。適切な場合は標準イメージと文書化したカスタマイズを使います。
 - 展開した時点でライフサイクル管理が終わると考える。所有者を割り当て、変更、レビュー、廃止手順を定義します。
 - テンプレートやカスタマイズデータに認証情報を含める。承認済みのシークレット管理方法を使います。
 - 期限切れテスト VM はレビューなしで削除できると考える。所有者と保持要件を確認します。
 - チームの運用方法やプラットフォーム設計を確認せず、利用可能だからという理由で VM Service を選ぶ。
 - VM が作成される速さだけを測る。ゲスト、アプリケーション、アクセス、監視も検証します。
+:::
 
-## 試験で問われる点
-
+:::exam-lens 試験で問われる点
 - 環境と運用モデルに基づいてテンプレート、自動化、VM Service を選ぶ。
 - イメージ、自動化ワークフロー、ゲストカスタマイズが担うプロビジョニング部分を特定する。
 - 展開後も VM の所有、構成、運用状態を追跡する。
 - 用途、所有者、データ保持要件に基づいて安全な廃止方法を選ぶ。
+:::
 
 ## まとめ
 

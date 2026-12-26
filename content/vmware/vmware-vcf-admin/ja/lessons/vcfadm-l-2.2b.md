@@ -1,16 +1,44 @@
 ---
 id: vcfadm-l-2.2b
 exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
 lang: ja
-title: "ワークロード要件に合わせて vSphere クラスターを構成する"
-summary: "可用性とネットワーク要件をクラスター構成計画に反映します。"
+objective_ids:
+- vmware-vcf-admin-2.2
+title: ワークロード要件に合わせて vSphere クラスターを構成する
+summary: 可用性とネットワーク要件をクラスター構成計画に反映します。
+scenario: A service team asks for a new vSphere cluster for a customer portal. The ticket mentions high availability and a distributed switch
+  but leaves host placement, network preparation, and validation undefined. The administrator must turn the request into a safe cluster change.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/07/15/vcf-edge-9-0-single-host-edge-site-deployment/
+  title: 'VCF Edge 9.0: Single Host Edge Site Deployment'
+  checked: 2026-12-18
+  expect:
+  - enable drs and ha
+  - select the esx image and complete the cluster creation
+  - provide the name for vds and configure the adapter
+- url: https://blogs.vmware.com/cloud-foundation/2025/09/18/10-vmware-cloud-foundation-9-enhancements-simplifying-your-day-2-operations/
+  title: '10 VMware Cloud Foundation 9.0 Enhancements: Simplifying Your Day 2 Operations'
+  checked: 2026-12-18
+  expect:
+  - hosts and clusters -> datacenter object -> new cluster -> new sddc cluster
+  - in vcf 9.0 creation and expansion of clusters is performed through vcenter
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 サービスチームは顧客ポータル用に新しい vSphere クラスターを申請しました。チケットには高可用性と分散スイッチが必要とありますが、参加するホスト、準備済みのネットワークサービス、ポータル展開前の検証方法が定義されていません。管理者は、この依頼を構成計画に具体化する必要があります。
 
 VCF 9 では、クラスターの作成と拡張を vCenter から行います。オペレーターは、コンピュート、ネットワーク、ストレージ、ライフサイクルの各選択肢をまとめて計画します。依存要件を確認せずに機能を有効にすると、クラスターが表示されてもワークロードを実行する準備ができない場合があります。
+:::
 
 ## 知っておくべきこと
 
@@ -72,21 +100,25 @@ VCF Edge の手順では、クラスター設定の一部として管理者が v
 
 クラスターが前提条件を満たさない場合は停止し、変更計画を更新します。未審査のホストやネットワークにワークロードを配置して回避してはいけません。
 
-## よくある誤り
+:::predict ポータル用クラスターのチケットには HA と分散スイッチが記載されていますが、ホスト配置とネットワーク検証がありません。ワークロードの受け入れを止める根拠となる確認事項は何ですか？
+ホスト配置、一貫した分散スイッチ接続、HA の動作、クラスター健全性を検証するまで、ワークロードの受け入れを保留します。「HA」と「分散スイッチ」という記載だけでは、構成がポータルのサービス要件を満たす証明になりません。
+:::
 
+:::warning よくある誤り
 - 誤った vCenter やデータセンターにクラスターを作る。先にインベントリの移行先を確認します。
 - ホスト障害時にアプリケーションが必要とする動作を決めずに HA を有効にする。アプリケーションレベルで検証します。
 - 物理アップリンクと VLAN 経路を確認せずに分散スイッチを適用する。各ホストのネットワーク設計を確認します。
 - 互換性やハードウェアコンポーネントを見ずに ESX イメージを選ぶ。修復前に準拠状況を調べます。
 - ストレージとネットワークアクセスを確認する前にワークロードを追加する。サービス展開前に経路を検証します。
 - ウィザードが完了すれば準備完了と思い込む。クラスター検査を確認し、ワークロードをテストします。
+:::
 
-## 試験で問われる点
-
+:::exam-lens 試験で問われる点
 - ワークロードと VCF 設計に基づいてクラスター設定を選ぶ。
 - VCF 9 でクラスターを作成、拡張する vCenter ワークフローを認識する。
 - DRS、HA、ネットワーク、ライフサイクルの各構成上の考慮点を区別する。
 - 検証証跡を使い、クラスターがワークロードに使える状態か判断する。
+:::
 
 ## まとめ
 

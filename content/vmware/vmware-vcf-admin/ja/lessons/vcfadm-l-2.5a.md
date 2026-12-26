@@ -1,16 +1,45 @@
 ---
 id: vcfadm-l-2.5a
 exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
 lang: ja
+objective_ids:
+- vmware-vcf-admin-2.5
 title: vSphere Supervisorとサービス境界を説明する
 summary: vSphereサービス、名前空間、VKSのKubernetes制御プレーンとしてSupervisorを説明します。
+scenario: A platform team is asked to let developers create Kubernetes clusters and VMs without granting vCenter administrator access. The infrastructure
+  lead wants shared governance, resource limits, and a consistent view of both workload types.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/07/16/vmware-cloud-foundation-9-0-purpose-built-for-app-modernization/
+  title: 'VMware Cloud Foundation 9.0: Purpose-Built for App Modernization'
+  checked: 2026-12-18
+  expect:
+  - the vsphere supervisor, an embedded runtime
+  - virtualmachine resource
+  - same namespace and management fabric
+- url: https://blogs.vmware.com/cloud-foundation/2026/08/13/operationalizing-vmware-cloud-foundation-control-plane-for-kubernetes-workloads/
+  title: Operationalizing VMware Cloud Foundation Control Plane for Kubernetes Workloads
+  checked: 2026-12-18
+  expect:
+  - control plan, referred to as the vsphere supervisor
+  - vsphere namespaces
+  - resource boundaries
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 プラットフォームチームは、開発者にvCenter管理者権限を与えずにKubernetesクラスタとVMを作成させたいと考えています。インフラ責任者は両方のワークロードに一貫した運用ビューを使い、リソース制限と共有ガバナンスを適用したいと考えています。
 
 vSphere SupervisorはvSphereと統合されたKubernetes制御プレーンを提供します。既存のvSphere基盤と並行してプラットフォームサービスとKubernetes APIを利用できます。管理者がリソースとアクセスの境界を定義し、開発者はその範囲内でKubernetesツールと宣言的リソースを使ってサービスを利用します。VKSはこのプラットフォーム上にKubernetesワークロードクラスタを提供します。VM ServiceはKubernetesネイティブなVMライフサイクル管理を行います。そのためSupervisorはコンテナと従来型VMアプリケーションの両方を実行するチームに利用できます。
+:::
 
 ## 知っておくこと
 
@@ -61,21 +90,72 @@ VKSはKubernetesクラスタを展開、管理するKubernetesランタイムで
 
 VKSクラスタ作成がリソースエラーで失敗した場合、ユーザーロールを変える前に名前空間上限とクラスタ容量を調べます。VKSクラスタが正常でもアプリケーションnamespaceが見つからない場合は、ワークロードクラスタのKubernetes構成を調査します。リソースを所有する層に基づいて障害を分類します。
 
-## よくある誤り
+:::predict 開発者はリソース制限付きでVMとKubernetesクラスタを作成する必要がありますが、vCenter管理者権限は付与できません。どのプラットフォーム境界が適切ですか？
+vSphere Supervisorとその名前空間ガバナンス境界を使い、開発者グループに必要なリソース権限とサービス権限を割り当てます。SupervisorはvSphereサービスと統合されたKubernetes制御プレーンを提供します。広範なvCenter管理権限は要件を超え、求められている限定的なガバナンスも実現しません。
+:::
 
+```oca-lab
+{
+  "id": "vcfadm-25a-namespace-governance-branch",
+  "title": "Supervisorで開発者アクセスの範囲を定める",
+  "prompt": "KubernetesとVMのセルフサービス要求に対し、統制されたプラットフォーム境界を選択します。",
+  "start": "access-request",
+  "nodes": {
+    "access-request": {
+      "prompt": "開発者はリソース上限付きでKubernetesクラスタとVMを必要としていますが、vCenter管理者権限は与えられません。プラットフォームチームはどの境界を定義すべきですか？",
+      "choices": [
+        {
+          "label": "両方のリソースを利用できるよう、開発者をvCenter Administratorsグループに追加する。",
+          "verdict": "avoid",
+          "outcome": "権限の範囲が要求を超えている",
+          "explain": "管理者グループへの追加は意図したリソース境界を迂回し、プロジェクトのクォータやサービスアクセスも記録しません。チケットではvCenter管理者権限を避けるよう明記されています。"
+        },
+        {
+          "label": "適切なSupervisor名前空間のガバナンスを設定し、開発者グループに範囲を限定した権限、クォータ、サービスを割り当てる。",
+          "verdict": "best",
+          "outcome": "要求に合う範囲限定のサービス境界になる",
+          "explain": "SupervisorはKubernetes制御プレーンを通じて統合vSphereサービスを提供します。名前空間の権限とリソース上限を使えば、プラットフォーム全体の管理権限を与えずに、要求されたセルフサービス範囲を設定できます。",
+          "next": "verify-scope"
+        }
+      ]
+    },
+    "verify-scope": {
+      "prompt": "名前空間を作成し、開発者がVMを要求できるようになりました。同じプロジェクトでクラスタ作成を有効にする前に、運用担当者は何を確認すべきですか？",
+      "choices": [
+        {
+          "label": "VM作成に成功したので、追加のサービス確認なしでKubernetesクラスタも作成できると判断する。",
+          "verdict": "avoid",
+          "outcome": "一方のリソース成功だけでは、もう一方の経路を検証できない",
+          "explain": "VM要求の成功だけでは、VKSクラスタに必要なKubernetes制御プレーン、ストレージ、ネットワークサービスが名前空間で利用可能だとは確認できません。"
+        },
+        {
+          "label": "VM要求とKubernetes要求の両方について、名前空間に割り当てたサービス、リソース上限、権限、必要なストレージとネットワークポリシーを確認する。",
+          "verdict": "best",
+          "outcome": "両方のリソース経路が統制され、利用可能になる",
+          "explain": "同じ名前空間から両種類のリソースを提供できますが、それぞれに設定済みサービスと容量が必要です。この確認で、チケットが求めた境界を検証できます。"
+        }
+      ]
+    }
+  },
+  "type": "branch"
+}
+```
+
+:::warning よくある誤り
 - VKSワークロードクラスタを「Supervisor」と呼ぶ。Supervisorはサービスを提供するプラットフォーム制御プレーンです。
 - vSphere Namespaceとワークロードクラスタ内のKubernetes namespaceを混同する。
 - Supervisorサービス権限を設定する代わりに、広範なvCenterロールを付与する。
 - 制御プレーン、ワーカー、ストレージ、アップグレード用の余裕を考慮せずクォータを決める。
 - VM ServiceがVMをKubernetes Podへ変えると思う。VMはKubernetesネイティブリソースで管理されるVMです。
 - 所有者とリソース要件を確認せず追加のSupervisorサービスを有効化する。
+:::
 
-## 試験で確認する点
-
+:::exam-lens 試験で確認する点
 - vSphere統合Kubernetesプラットフォーム制御プレーンとしてのSupervisorの役割を説明する。
 - Supervisor、vSphere Namespace、VKSクラスタ、Kubernetes namespaceを区別する。
 - 権限、クォータ、ストレージポリシー、サービスを名前空間境界へ対応付ける。
 - KubernetesネイティブVM管理とコンテナ管理を区別する。
+:::
 
 ## まとめ
 

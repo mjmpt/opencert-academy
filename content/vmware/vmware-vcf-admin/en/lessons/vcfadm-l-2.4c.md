@@ -23,11 +23,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An application VPC must reach a shared services network and a partner API. The change ticket asks for high availability but does not state whether NSX Edge services are required. The administrator must select the external connectivity model and prepare routing inputs with the physical network team.
 
 VCF 9 provides centralized and distributed Transit Gateway connectivity. Both connect VPC gateways northbound, but the path and available network functions differ. Select the topology based on required services, resiliency, address advertisement, throughput, and physical design. A request that says only “provide external access” is not enough to decide.
+:::
 
 ## What you need to know
 
@@ -77,8 +77,58 @@ The ticket needs a VPC application to reach an external partner over BGP. The ap
 
 If the requirement changes to direct connectivity with no centralized gateway services, reassess distributed connectivity. Confirm the shared VLAN, host reachability, and physical route ownership before changing the Transit Gateway attachment. A design change affects where packets are forwarded and which services can inspect them.
 
-## Common pitfalls
+:::predict The ticket requests partner API access and high availability but does not identify any Edge service requirement. What must be established before choosing centralized or distributed Transit Gateway connectivity?
+Clarify the required network services and physical routing design with the application and network owners. Centralized connectivity uses an Edge and Tier-0 path, while distributed connectivity avoids Edge VMs and Tier-0 gateways. The service need and route advertisement requirements decide the model; the phrase “high availability” alone does not.
+:::
 
+```oca-lab
+{
+  "id": "vcfadm-24c-partner-route-branch",
+  "title": "Choose the partner connectivity path",
+  "prompt": "Use the partner API request and missing Edge service decision to establish the routing path.",
+  "start": "service-need",
+  "nodes": {
+    "service-need": {
+      "prompt": "The application VPC needs a partner API route. The ticket mentions high availability but names no Edge service. What should the administrator do first?",
+      "choices": [
+        {
+          "label": "Confirm required network functions, resiliency expectations, and route advertisement with application and physical network owners before selecting a Transit Gateway mode.",
+          "verdict": "best",
+          "outcome": "The path decision has usable requirements",
+          "explain": "The supplied evidence does not establish whether centralized Edge services are necessary. Confirming requirements resolves the ambiguity and gives the physical network team the inputs needed for routing.",
+          "next": "route-review"
+        },
+        {
+          "label": "Select distributed connectivity immediately because the ticket says high availability.",
+          "verdict": "avoid",
+          "outcome": "The topology is selected from an incomplete phrase",
+          "explain": "High availability does not identify service needs or route behavior. Distributed connectivity avoids Edge VMs and Tier-0 gateways, so choosing it without checking requirements could omit a needed function."
+        }
+      ]
+    },
+    "route-review": {
+      "prompt": "The owners confirm that the partner route requires centralized Edge connectivity and provide the physical handoff and advertisement details. What should be recorded before deployment?",
+      "choices": [
+        {
+          "label": "Create a route entry from the VPC prefix alone and ask the network team to infer the partner next hop after deployment.",
+          "verdict": "avoid",
+          "outcome": "A required route dependency remains undefined",
+          "explain": "A VPC prefix does not identify the partner handoff or advertisement. Leaving that dependency until after deployment risks a built VPC with no usable northbound path."
+        },
+        {
+          "label": "Record the centralized Edge and Tier-0 path, confirmed route inputs, and the owners who will validate reachability after the change.",
+          "verdict": "best",
+          "outcome": "The intended path and validation responsibility are explicit",
+          "explain": "This records the service path and the physical dependencies that the initial ticket omitted. The post-change check can now compare expected and observed partner reachability."
+        }
+      ]
+    }
+  },
+  "type": "branch"
+}
+```
+
+:::warning Common pitfalls
 - Choosing distributed connectivity while expecting services that require a centralized Tier-0 path.
 - Deploying Edge VMs before confirming compute placement, MTU, teaming, and physical uplink readiness.
 - Treating a BGP session as proof that the correct application subnet is advertised or reachable.
@@ -86,13 +136,14 @@ If the requirement changes to direct connectivity with no centralized gateway se
 - Advertising private Transit Gateway addresses to external routers when they are scoped to the project.
 - Validating only from one ESX host or one workload.
 - Assuming two Edge VMs guarantee high availability without confirming service mode and upstream path failover.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace VPC subnet traffic through its VPC gateway and Transit Gateway.
 - Distinguish centralized Tier-0 and Edge routing from direct distributed VLAN connectivity.
 - Identify Edge deployment, BGP, VLAN, and address pool inputs.
 - Match topology to required services and test route behavior across failure conditions.
+:::
 
 ## Summary
 

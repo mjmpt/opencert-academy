@@ -1,16 +1,44 @@
 ---
 id: vcfadm-l-2.3c
 exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
 lang: ja
-title: "検証済み設計に基づいて vSAN クラスターを展開する"
-summary: "vSAN データストアの作成前にホスト、ネットワーク、デバイス、容量の要件を計画します。"
+objective_ids:
+- vmware-vcf-admin-2.3
+title: 検証済み設計に基づいて vSAN クラスターを展開する
+summary: vSAN データストアの作成前にホスト、ネットワーク、デバイス、容量の要件を計画します。
+scenario: A platform team is preparing a new vSAN cluster for a remote office. The change ticket lists servers but omits their storage devices,
+  uplink design, capacity target, and failure requirements. The administrator must turn the request into a validated deployment plan.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/06/19/network-traffic-separation-in-vsan-storage-clusters-for-vcf-9-0/
+  title: Network Traffic Separation in vSAN Storage Clusters for VMware Cloud Foundation 9.0
+  checked: 2026-12-18
+  expect:
+  - vSAN storage clusters in vcf 9.0
+  - the network traffic separation feature is only available
+- url: https://blogs.vmware.com/cloud-foundation/2025/07/15/vcf-edge-9-0-single-host-edge-site-deployment/
+  title: 'VCF Edge 9.0: Single Host Edge Site Deployment'
+  checked: 2026-12-18
+  expect:
+  - login to the workload domain vcenter and create a new cluster for the edge site
+  - enable drs and ha, select the esx image
+  - provide the name for vds and configure the adapter
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 プラットフォームチームは遠隔オフィスに vSAN クラスターを用意します。変更チケットにはサーバーモデルが記載されていますが、ストレージデバイス、アップリンク設計、必要容量、耐えるべき障害が定義されていません。運用リーダーは、サーバーを稼働させる前に依頼を検証済み展開計画にまとめる必要があります。
 
 vSAN クラスターの展開は、コンピュート、ストレージ、ネットワークを組み合わせた作業です。管理者はハードウェアサポート、デバイス適格性、ネットワーク接続、クラスターのメンバー、想定する障害動作を確認します。vCenter でクラスターを作成できても、依存要件に不足があれば本番には不適切です。
+:::
 
 ## 知っておくべきこと
 
@@ -70,21 +98,71 @@ vSAN トラフィックには、クラスターのホスト間で使えるネッ
 
 データストアの容量が想定と異なる場合や健全性チェックに障害がある場合、本番配置を止めます。続行前にデバイスインベントリとポリシーのオーバーヘッドを承認済み設計と照合します。
 
-## よくある誤り
+:::predict リモートオフィスのホストモデルは一覧にありますが、デバイスの適格性、アップリンク、容量目標、障害要件がありません。サーバー名が記載されているだけで展開を進めるべきですか？
+いいえ。クラスター作成前に、サポート対象ハードウェアとデバイス、ネットワークとアップリンク、使用可能容量の見積もり、障害要件を確認します。サーバーモデルの一覧だけでは、実現可能な vSAN 設計とはいえません。
+:::
 
+```oca-lab
+{
+  "id": "vcfadm-23c-vsan-deployment",
+  "type": "branch",
+  "title": "リモート vSAN 設計を検証する",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "遠隔オフィスのチケットにはホストモデルが記載されていますが、ストレージデバイス、アップリンク、容量目標、障害要件がありません。クラスター作成前に何を行いますか。",
+      "choices": [
+        {
+          "label": "既定値でクラスターを作成し、不足設計は後から健全性警告で見つける。",
+          "verdict": "avoid",
+          "outcome": "不明な要件を本番変更に持ち込む",
+          "explain": "健全性チェックでは容量目標、サポート対象デバイス設計、定義済みの障害目標を代替できません。"
+        },
+        {
+          "label": "ハードウェアとデバイスの適格性を確認し、アップリンクを記録し、使用可能容量を見積もり、障害時の目標を定義する。",
+          "next": "evidence",
+          "verdict": "best",
+          "outcome": "設計依存項目の証拠がそろう",
+          "explain": "各不足項目は、クラスターのサポート可否とサービス要件の達成に影響します。展開前に検証します。"
+        }
+      ]
+    },
+    "evidence": {
+      "prompt": "設計レビューでサポート対象デバイス、予定アップリンク、必要な容量予約を確認しました。次の展開ゲートは何ですか。",
+      "choices": [
+        {
+          "label": "先にレポート用ワークロードを追加し、初期データストア配置から容量を推定する。",
+          "verdict": "avoid",
+          "outcome": "受け入れ確認より先にワークロードを配置",
+          "explain": "初期配置だけでは、予約容量、障害時の動作、意図したポリシーでのクラスター健全性を確認できません。"
+        },
+        {
+          "label": "承認済み設計に従ってクラスターを作成、構成し、ワークロードを受け入れる前に健全性と使用可能容量を検証する。",
+          "verdict": "best",
+          "outcome": "実装を計画と照合",
+          "explain": "構成後の健全性と容量の証拠により、展開したクラスターがレビュー済み設計を満たすか確認できます。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある誤り
 - 役割を定義せずクラスターを作成する。コンピュートとストレージを兼ねるのか、他クラスターに共有ストレージを提供するのか決めます。
 - 現在の用途を見ずにデバイスを割り当てる。vSAN で使えるディスクか確認します。
 - デバイスの生容量から利用可能容量を見積もる。選択したポリシーと運用上の余裕を含めます。
 - 一部ホストだけ vSAN ネットワークを構成する。クラスター全体のアップリンクと経路を検証します。
 - クラスター作成だけで健全だと判断する。vSAN 健全性、データストア表示、ポリシー準拠を確認します。
 - 容量とアラートの責任者を決めない。本番ワークロードの前に運用チームを割り当てます。
+:::
 
-## 試験で問われる点
-
+:::exam-lens 試験で問われる点
 - vSAN クラスター展開前に必要な設計入力を特定する。
 - ストレージサービスに合うクラスター役割と展開オプションを選ぶ。
 - ハードウェア、デバイス、ファームウェア、ネットワーク、容量要件を確認する。
 - クラスター健全性とポリシー準拠から本番配置の可否を判断する。
+:::
 
 ## まとめ
 

@@ -23,11 +23,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A release team needs automatic addressing, outbound access to package repositories, inbound access to one published service, and separation between application tiers. The VPC can use centralized external connectivity, but the service mode is not selected. The administrator must map each requirement to a supported function and verify the service path.
 
 VCF VPC networking combines subnet connectivity with network and security services. The services are not interchangeable. DHCP provides addresses, NAT translates addresses, a Gateway Firewall filters gateway traffic, and a Distributed Firewall applies workload-level segmentation. Load balancing publishes and distributes application traffic. The chosen Transit Gateway mode affects which services can be used.
+:::
 
 ## What you need to know
 
@@ -80,8 +80,11 @@ The release VPC uses a private subnet for web and application VMs. The web tier 
 
 If the package repository request fails, check in order: guest route, VPC gateway, Transit Gateway attachment, external route, NAT mapping, and firewall policy. This sequence distinguishes a missing route from a translation or policy problem. For inbound access, also verify that the return path is symmetric enough for the selected stateful services and that the external address is allocated from the intended block.
 
-## Common pitfalls
+:::predict A VPC needs DHCP, outbound package access, an inbound application endpoint, and tier separation. Which evidence shows these are separate service requirements rather than one firewall change?
+The request names address assignment, outbound translation, inbound publication, and east-west segmentation. Map them respectively to DHCP, the applicable NAT function, load balancing or published connectivity, and workload firewall policy. Confirm which functions the selected centralized mode supports before implementing; a Gateway Firewall rule does not assign addresses or publish an application.
+:::
 
+:::warning Common pitfalls
 - Treating NAT as a firewall allow rule. Translation and authorization are separate decisions.
 - Configuring both platform DHCP and relay assumptions without checking which server owns the lease.
 - Using a Gateway Firewall for every east-west segmentation requirement instead of a workload-level DFW policy.
@@ -89,13 +92,14 @@ If the package repository request fails, check in order: guest route, VPC gatewa
 - Assuming an NSX or Avi load-balancer feature is available in every connectivity mode.
 - Selecting active/active for a Supervisor deployment despite the documented Centralized Active/Standby requirement.
 - Testing only successful connections and failing to verify prohibited flows.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish DHCP, relay, SNAT, 1:1 NAT, Gateway Firewall, DFW, and load balancing.
 - Match Gateway Firewall to gateway traffic and DFW to workload-level segmentation.
 - Check the service matrix before choosing centralized service mode.
 - Validate address assignment, translations, routes, and both allowed and denied flows.
+:::
 
 ## Summary
 

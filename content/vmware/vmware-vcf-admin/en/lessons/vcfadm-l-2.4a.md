@@ -23,11 +23,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An application team asks for an isolated network with access to a shared database and an external API. The ticket mentions a Virtual Private Cloud (VPC) but does not identify which gateway provides external connectivity or where physical VLANs are needed. The administrator must map the VCF networking components before selecting a connectivity model.
 
 VCF 9 networking combines logical networks with the physical network fabric. Each component has a role. Confusing a VPC gateway with a Transit Gateway can produce the wrong routing boundary or expose a network that should remain private.
+:::
 
 ## What you need to know
 
@@ -83,21 +83,25 @@ For the API request, the administrator writes the path before using vCenter or N
 
 The administrator records the path and its owner in the change ticket. This gives the application team a concrete network boundary and lets operations trace a failed connection without guessing which gateway should carry it.
 
-## Common pitfalls
+:::predict The application needs an isolated subnet, another VPC’s database, and an external API. Which boundaries and connectivity evidence must the administrator map before configuring routes?
+Map the application VPC and subnet, its VPC Gateway, the project Transit Gateway path to the database VPC, and the approved external path through Tier-0 and NSX Edge or the distributed VLAN design. Confirm policies and physical connectivity with their owners before adding routes.
+:::
 
+:::warning Common pitfalls
 - Treating VPC Gateway and Transit Gateway as synonyms. One routes within a VPC. The other connects VPCs and external paths.
 - Assuming logical subnet creation requires one physical VLAN per subnet. Map the selected fabric and physical uplink design.
 - Choosing distributed external connectivity without checking service needs. Review which services require centralized Edge routing.
 - Forgetting the physical networking team. Confirm VLAN, uplink, IP, and routing coordination.
 - Adding a broad route because an application needs one external API. Define the exact flow and policy boundary.
 - Troubleshooting only the VM subnet when the missing route is at the Transit Gateway or external edge.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the role of VPCs, subnets, VPC Gateways, Transit Gateways, Tier-0, NSX Edge, vDS, and physical VLANs.
 - Trace a workload flow to another subnet, VPC, or external network.
 - Select centralized or distributed connectivity based on the services and physical connection required.
 - Identify which team or component owns each segment of the path.
+:::
 
 ## Summary
 

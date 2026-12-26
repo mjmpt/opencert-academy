@@ -23,11 +23,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform team is onboarding two application groups that use overlapping private IP ranges. One group needs isolated self-service subnets. The other needs a simple connection to a legacy VLAN. The network administrator must choose the fabric and configure the required boundary without creating IP conflicts or exposing one group's traffic to the other.
 
 VCF 9 supports VPC consumption alongside existing vSphere Distributed Switch (vDS) VLAN-based networking. The choice is not a forced migration from VLANs to VPCs. Select a model based on the workload's isolation, service, and physical connectivity needs.
+:::
 
 ## What you need to know
 
@@ -79,21 +79,25 @@ The two application groups have a shared `10.20.0.0/16` address plan, but they m
 
 The administrator records the address pools, VLAN path, project owner, and policy owner. This makes later troubleshooting and IP allocation review repeatable.
 
-## Common pitfalls
+:::predict The application teams report overlapping RFC 1918 ranges. One asks for self-service isolated subnets, while the other only needs an existing legacy VLAN. Should both be moved to VPC networking to standardize the platform?
+No. Keep the VLAN-connected group on the vDS VLAN model if that meets its simple connectivity need. Use a VPC for the isolated self-service group, and verify its custom addressing and policy boundary. The documented coexistence of VPC and VLAN architectures means standardization does not require an unnecessary migration.
+:::
 
+:::warning Common pitfalls
 - Migrating every VLAN workload to VPC without a workload reason. VCF 9 continues to support vDS VLAN networking.
 - Assuming VPC isolation means all external routes are blocked or automatically safe. Configure access mode, route, and policy explicitly.
 - Reusing an address pool that must be advertised externally. Check route scope and address overlap.
 - Creating a VLAN port group without confirming the VLAN exists on the physical path. Validate switch and uplink configuration.
 - Giving VPC administrators broader access than the project boundary permits. Use delegated roles and quotas.
 - Connecting overlapping IP ranges through a shared router without keeping their routing domains isolated.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose VPC or vDS VLAN networking based on isolation, delegation, and existing physical connectivity.
 - Configure address, subnet, access mode, and policy boundaries for a VPC.
 - Identify when physical VLAN and uplink coordination is required.
 - Verify virtual and physical fabric alignment before connecting a workload.
+:::
 
 ## Summary
 

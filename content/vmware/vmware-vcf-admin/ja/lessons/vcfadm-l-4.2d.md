@@ -1,16 +1,45 @@
 ---
 id: vcfadm-l-4.2d
 exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
 lang: ja
+objective_ids:
+- vmware-vcf-admin-4.2
 title: Fleetライフサイクル更新を計画する
 summary: VCF Operationsライフサイクルワークフローでコンポーネント順序、保守時間帯、更新後確認を計画します。
+scenario: A security advisory requires a patch across two VCF instances and several workload domains. The maintenance window is six hours, and
+  an application owner requires the database cluster to remain available. The administrator must build and review an update plan before execution.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modern-infrastructure-operations-vcf-9-0/
+  title: 'Operations in VMware Cloud Foundation 9.0: The Modern Way to Build and Manage Your Private Cloud'
+  checked: 2026-12-18
+  expect:
+  - unifying day 2 tasks under a single vcf operations ui
+  - orchestrating upgrades
+  - automated upgrades across multiple clusters
+- url: https://blogs.vmware.com/cloud-foundation/2025/06/17/whats-new-in-vmware-cloud-foundation-9-0/
+  title: What's New in VMware Cloud Foundation 9.0
+  checked: 2026-12-18
+  expect:
+  - fleet-wide health
+  - upgrades to patching
+  - configuration drift
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 セキュリティアドバイザリに対応するため、2つのVCFインスタンスと複数Workload Domainにパッチを適用します。保守時間帯は6時間で、アプリケーション所有者はデータベースクラスタの可用性維持を求めています。管理者は実行前に更新計画を作成、レビューします。
 
 VCF 9はVCF OperationsにDay 2ライフサイクル作業を集約し、バージョン管理とアップグレードオーケストレーションを提供します。中央オーケストレーションはFleetを調整しやすくしますが、依存関係、対象範囲、アプリケーション要件を理解する必要があります。保守時間帯の前に対象バージョン、コンポーネント順序、事前確認、クラスタグループ、所要時間、検証条件を更新計画へ含めます。
+:::
 
 ## 知っておくこと
 
@@ -67,8 +96,11 @@ VCF 9 Operationsの記事は、単一VCF Operations UIへのDay 2ライフサイ
 
 ホスト再起動に想定以上の時間がかかった場合、次のクラスタを始める前に残り時間を再計算します。元の見積もりを承認時間帯超過の根拠にしないでください。段階計画と明確な予備時間が復旧時間を守ります。
 
-## よくある誤り
+:::predict 依存する管理サービスの健全性が低下した直後、ワークロード所有者からメンテナンス作業を急ぐよう求められました。作業開始前に何を確認しますか？
+サービスの影響、依存関係、冗長性を確認し、承認済み変更計画の開始条件と停止条件に照らします。健全性低下が許容条件を外れる場合は作業を延期し、担当者と復旧経路を明確にします。
+:::
 
+:::warning よくある誤り
 - ライフサイクルオーケストレーションをアプリケーション影響評価完了の証拠とする。
 - 各インスタンスのソースから目標までの更新経路を確認せず対象バージョンを適用する。
 - アクティブアラーム、失敗タスク、古いバックアップ、容量不足を残したまま開始する。
@@ -76,13 +108,14 @@ VCF 9 Operationsの記事は、単一VCF Operations UIへのDay 2ライフサイ
 - 容量、依存関係、復旧方法を確認せず最大並列度を使う。
 - コンポーネントまたはアプリケーション健全性試験失敗後も続行する。
 - ワークフローログと復旧ガイダンスを保存せず再試行または手動でバージョン変更する。
+:::
 
-## 試験で確認する点
-
+:::exam-lens 試験で確認する点
 - VCF Operationsの統合Fleetライフサイクル管理を説明する。
 - 更新対象範囲を定め、対応コンポーネント更新経路を検証する。
 - 実行前に前提条件、バックアップ、容量、保守順序、停止条件を準備する。
 - ワークフロー後にコンポーネント準拠とアプリケーション健全性を確認する。
+:::
 
 ## まとめ
 

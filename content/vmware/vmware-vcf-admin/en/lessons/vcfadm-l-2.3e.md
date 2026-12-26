@@ -23,11 +23,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A capacity report shows that a vSAN cluster stores more logical VM data than its raw device capacity. A finance manager asks whether the number proves that the cluster can accept another workload. The storage administrator must explain data reduction, resilience overhead, and the limits of an efficiency ratio before approving the request.
 
 Space efficiency can reduce the physical capacity needed for suitable data. It does not remove the need to plan for policy overhead, growth, rebuilds, snapshots, or operational headroom. The administrator should use the current effective-capacity view and workload-specific evidence, not a single headline ratio.
+:::
 
 ## What you need to know
 
@@ -84,21 +84,71 @@ The cluster report shows 10 TB of logical VM data and 5 TB of physical consumpti
 
 If the test set is unique or already compressed, the cluster may see less reduction than the current 2x report. The administrator should plan for that possibility instead of assuming that every new logical terabyte consumes only half a terabyte physically.
 
-## Common pitfalls
+:::predict The report shows 10 TB logical data and 5 TB physical use, but the proposed 2 TB workload is encrypted and unique. Can planning assume it will consume 1 TB?
+No. The observed 2x ratio describes the current dataset. Unique encrypted data may reduce less, so estimate using workload-specific evidence, policy overhead, and operational reserve, then measure a representative deployment.
+:::
 
+```oca-lab
+{
+  "id": "vcfadm-23e-capacity-estimate",
+  "type": "branch",
+  "title": "Review a vSAN efficiency claim",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "The cluster reports 10 TB logical and 5 TB physical use. The proposed 2 TB workload is unique and encrypted. Can the team forecast 1 TB physical use?",
+      "choices": [
+        {
+          "label": "Multiply every new workload by the existing 2x ratio because the report is cluster-wide.",
+          "verdict": "avoid",
+          "outcome": "An observed result becomes an unsupported guarantee",
+          "explain": "Cluster-wide scope does not make different data patterns identical. The forecast needs workload-specific evidence and reserve."
+        },
+        {
+          "label": "Treat 2x as an observed ratio only and estimate the new workload conservatively using its data profile and policy overhead.",
+          "next": "evidence",
+          "verdict": "best",
+          "outcome": "The forecast reflects workload differences",
+          "explain": "Unique encrypted data may have few matching blocks. Current cluster savings do not establish this workload’s reduction."
+        }
+      ]
+    },
+    "evidence": {
+      "prompt": "The conservative estimate fits only if operational reserve remains available. What evidence should authorize placement?",
+      "choices": [
+        {
+          "label": "Approve based on the 2x headline and raw capacity, then revisit only if an alert fires.",
+          "verdict": "avoid",
+          "outcome": "The decision ignores current operational capacity",
+          "explain": "Raw capacity and a headline ratio do not show whether policy and maintenance needs can be met."
+        },
+        {
+          "label": "Check policy requirements, current free capacity, health, and resynchronization activity, then document the estimate and reserve.",
+          "verdict": "best",
+          "outcome": "Placement accounts for operating headroom",
+          "explain": "Efficiency does not replace policy overhead or space needed for operations. These checks connect the forecast to current cluster conditions."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Treating a measured ratio as a guaranteed capacity multiplier. Use workload-specific observations and conservative forecasts.
 - Assuming all data can be deduplicated. Check data similarity, encryption, and application compression.
 - Comparing ratios from products that define data reduction differently. Review the measurement method.
 - Ignoring storage policy and resilience overhead. Capacity must satisfy the actual VM policy.
 - Approving placement using raw capacity alone. Review free capacity, health, and reserve.
 - Changing workload encryption or protection to improve a ratio without security and owner approval. Preserve service requirements.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how deduplication and compression affect physical storage use.
 - Interpret a data reduction ratio without treating it as a guaranteed future value.
 - Include resilience policy and operational reserve in capacity decisions.
 - Select evidence that supports a workload-specific capacity estimate.
+:::
 
 ## Summary
 

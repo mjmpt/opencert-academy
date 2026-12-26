@@ -23,11 +23,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An organization approved a new VCF instance for a production site. The architect must choose the appliance model and make sure management services have the compute and network capacity they need before the first workload domain is added.
 
 A VCF instance includes a management domain and can include one or more VI workload domains. The management domain hosts the components that build and manage the environment. Workload domains isolate virtual infrastructure capacity for application workloads. Plan both layers before deployment because the management domain supports the lifecycle and operations of the environment that depends on it.
+:::
 
 ## What you need to know
 
@@ -79,8 +79,11 @@ The organization chooses the production High Availability Model for a new instan
 
 If the management deployment completes but VCF Operations does not discover the expected inventory, check registration and management connectivity before creating workload domains. Do not continue scaling on a partially registered platform. Correct the management-plane integration and verify the fleet view first.
 
-## Common pitfalls
+:::predict The production plan selects the High Availability Model, but the management domain has no reserved storage for additional appliances or recovery. Is the model choice alone sufficient readiness evidence?
+No. The selected model must be supported for the installed release and backed by compute, storage, network, placement, and recovery capacity. Production guidance recommends the High Availability Model, but that recommendation does not establish that the site can host and recover its components.
+:::
 
+:::warning Common pitfalls
 - Choosing an appliance model based only on initial resource cost rather than availability requirements.
 - Treating the management domain as an ordinary workload domain.
 - Assuming appliance counts from an older article apply unchanged to every release.
@@ -88,13 +91,14 @@ If the management deployment completes but VCF Operations does not discover the 
 - Starting the installer with incomplete DNS, network, storage, or certificate inputs.
 - Treating installer completion as proof that backups, access controls, or inventory registration are ready.
 - Adding workload domains before validating management component health.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain the role of the management domain and its relationship to workload domains.
 - Select an appliance model based on availability and production requirements.
 - Identify validation and sequencing steps for a new VCF instance.
 - Verify component health and management registration after deployment.
+:::
 
 ## Summary
 

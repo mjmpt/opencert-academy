@@ -23,11 +23,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A security advisory requires a patch across two VCF instances and several workload domains. The maintenance window is six hours, and an application owner requires the database cluster to remain available. The administrator must build and review an update plan before execution.
 
 VCF 9 consolidates Day 2 lifecycle tasks in VCF Operations and supports version management and orchestrated upgrades. Central orchestration helps coordinate a fleet, but it does not remove the need to understand dependencies, scope, and application requirements. An update plan should identify target versions, component order, prechecks, cluster groups, duration, and verification criteria before the maintenance window begins.
+:::
 
 ## What you need to know
 
@@ -84,8 +84,11 @@ The update applies to a management domain and three workload domains. One domain
 
 If a host reboot takes longer than expected, recalculate remaining time before beginning another cluster. Do not treat the original estimate as authority to exceed the approved window. A staged plan and explicit reserve protect recovery time.
 
-## Common pitfalls
+:::predict The lifecycle plan lists a target version, but one component reports an unmet prerequisite and the maintenance window is short. What is the correct next decision?
+Treat the prerequisite and the approved maintenance objective as stop conditions. Verify the supported workflow, component order, backup and recovery readiness, and whether the window can accommodate the plan. A target version alone is not evidence that the update is ready.
+:::
 
+:::warning Common pitfalls
 - Treating lifecycle orchestration as proof that all application impact has been assessed.
 - Applying a target version without verifying the source-to-target path for every instance.
 - Starting with active alarms, failed tasks, stale backups, or insufficient capacity.
@@ -93,13 +96,14 @@ If a host reboot takes longer than expected, recalculate remaining time before b
 - Using maximum parallelism without checking capacity, dependencies, and recovery options.
 - Continuing after a component or application health check fails.
 - Retrying or manually changing component versions without preserving workflow logs and recovery guidance.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain unified fleet lifecycle management in VCF Operations.
 - Scope targets and verify supported component upgrade paths.
 - Prepare prerequisites, backups, capacity, maintenance order, and stop conditions.
 - Validate component compliance and application health after the workflow.
+:::
 
 ## Summary
 

@@ -23,11 +23,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A service team requests a new vSphere cluster for a customer portal. The ticket asks for high availability and a distributed switch. It does not specify which hosts will join, which network services are ready, or how the team will validate the cluster before deploying the portal. The administrator must turn the request into a configuration plan.
 
 In VCF 9, cluster creation and expansion are performed through vCenter. The operator should plan the cluster as a set of compute, network, storage, and lifecycle choices. Enabling a feature without checking its dependencies can leave the cluster visible but not ready for the workload.
+:::
 
 ## What you need to know
 
@@ -89,21 +89,25 @@ The administrator prepares the portal cluster in a change window:
 
 If the cluster cannot meet a prerequisite, stop and update the change plan. Do not work around the problem by placing the workload on an unreviewed host or network.
 
-## Common pitfalls
+:::predict The portal cluster ticket says HA and a distributed switch, but gives no host placement or network validation. What evidence should block workload admission?
+Hold workload admission until host placement, consistent distributed switch connectivity, HA behavior, and cluster health are validated. The labels “HA” and “distributed switch” do not prove that the configured cluster meets the portal service requirements.
+:::
 
+:::warning Common pitfalls
 - Creating a cluster in the wrong vCenter or datacenter. Confirm the inventory destination first.
 - Enabling HA without defining what the application requires after a host failure. Include an application-level validation.
 - Applying a distributed switch without checking physical uplinks and VLAN paths. Verify the network design on each host.
 - Selecting an ESX image without checking compatibility and hardware components. Review image compliance before remediation.
 - Adding workloads before confirming storage and network access. Validate paths before service deployment.
 - Treating a completed wizard as proof of readiness. Review cluster checks and test the workload.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select cluster settings based on the workload and VCF design.
 - Recognize the VCF 9 vCenter workflow for cluster creation and expansion.
 - Distinguish DRS, HA, networking, and lifecycle configuration concerns.
 - Decide whether a cluster is ready for workloads using validation evidence.
+:::
 
 ## Summary
 

@@ -1,14 +1,41 @@
 ---
 id: vcfadm-l-4.4e
 exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
 lang: ja
-title: "Policy で Catalog Content をガバナンスする"
-summary: "Organization のセルフサービスを有効にする前に、再利用 Content を管理し Policy Guardrail を適用します。"
+objective_ids:
+- vmware-vcf-admin-4.4
+title: Policy で Catalog Content をガバナンスする
+summary: Organization のセルフサービスを有効にする前に、再利用 Content を管理し Policy Guardrail を適用します。
+scenario: An organization needs reusable VM images and workflows while preventing unsafe sizes and unapproved network placement.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/06/17/unified-cloud-consumption-experience-with-vcf-9-0/
+  title: 'Private Cloud Redefined: Deliver a Unified Cloud Consumption Experience with VMware Cloud Foundation 9.0'
+  checked: 2026-12-18
+  expect:
+  - policy as code
+  - content hub
+  - blueprints, and orchestrator workflows
+- url: https://blogs.vmware.com/cloud-foundation/2024/10/28/vmware-cloud-foundation-automation-to-provide-iaas-via-a-self-service-catalog/
+  title: 'VMware Cloud Foundation: Automation to Provide IaaS via a Self-Service Catalog'
+  checked: 2026-12-18
+  expect:
+  - extensibility via workflows and scripts
+  - self-service catalog
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 プラットフォームチームは3つのアプリケーショングループ向けにセルフサービス Catalog を準備しています。各グループには承認済み VM Image と Deployment Workflow が必要です。Security チームは、以前の Catalog が過大な VM を許可し、開発 Project に本番 Network を使わせていたと報告しました。Organization Administrator は有用な再利用 Content を提供すると同時に、強制可能な Guardrail を追加します。口頭指示を運用者が記憶する方式ではなく、Policy を再現可能な形で管理する方針です。
+:::
 
 ## 知っておくべきこと
 
@@ -58,21 +85,74 @@ Organization は Finance 向け強化済み Linux VM と、Engineering 向け開
 
 申請が失敗した場合、制御を変更する前に結果を調べます。Quota Error はリソース割り当てを示します。Policy Denial は Request 条件を示します。Catalog Item の欠落は Content の割り当てまたは公開範囲の問題かもしれません。デプロイは成功するが依存先に到達できない場合、Image または Network 構成を調べます。実際の問題を隠すために権限を広げることを避けられます。
 
-## よくある落とし穴
+サイズだけが異なる二つの申請を再現します。プロジェクト、申請者、イメージ、対象ネットワークを揃えます。どちらも拒否された場合は、それぞれに適用されたポリシーを記録し、評価された条件と予定したサイズ上限を比較します。
 
+:::predict Engineering の過大な Request は拒否されましたが、同じ Policy が承認済み Sandbox Size も拒否しています。Scope を調べる前に Policy を削除すべきですか？
+いいえ。両方の Request Record と Policy Condition、Project Scope を比較します。有効な拒否は維持し、限定的な不一致を修正します。
+:::
+
+```oca-lab
+{
+  "id": "vcfadm-l-4-4e-catalog-guardrail",
+  "type": "branch",
+  "title": "Catalog のガードレールを検証",
+  "prompt": "記録されたケースの根拠を使い、次に行う管理操作を選択してください。",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Engineering からのサイズ超過の本番 Network Request は拒否されましたが、承認済み Sandbox Size も予期せず拒否されています。管理者は何を行うべきですか？",
+      "choices": [
+        {
+          "label": "Engineering の Policy をすべて削除し、制限なしで Catalog を再公開する。",
+          "verdict": "avoid",
+          "outcome": "本番環境の制限まで解除されます。",
+          "explain": "二つの申請では期待される結果が異なります。ポリシーの削除では必要な拒否を維持できません。"
+        },
+        {
+          "label": "有効な本番 Network の拒否を維持しながら、両方の Request Record と Policy Scope、Condition を比較する。",
+          "verdict": "best",
+          "next": "second",
+          "outcome": "想定した拒否とサンドボックスの不具合を分けて調査できます。",
+          "explain": "有効な拒否と誤った拒否が同時にある場合は、範囲を絞って Policy を修正し、両方のケースを再テストします。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "新しい根拠：修正後、Sandbox Size は成功し、サイズ超過の本番 Request は引き続き拒否されます。次に何をするのが適切ですか？",
+      "choices": [
+        {
+          "label": "サイズ超過の Request を完了できるように Engineering の Quota を増やす。",
+          "verdict": "avoid",
+          "outcome": "拒否すべき申請を通すためにクォータを変更してしまいます。",
+          "explain": "過大な申請は予定どおり拒否されました。クォータを増やしても合格済みのサンドボックスのテスト結果は改善しません。"
+        },
+        {
+          "label": "両方の結果を記録し、Policy Version と Project Scope を Change Evidence に残す。",
+          "verdict": "best",
+          "outcome": "二つのテスト結果と修正したポリシーが対応付けられます。",
+          "explain": "観測された違いは総 Quota ではなく Request の適格性です。再テストでガードレールの動作を確認できます。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - Owner や更新手順のない Image を公開する。Consumer が依存する前に責任者を割り当てます。
 - Catalog 説明を強制制御と扱う。制限には対応する Policy と Access Control を使います。
 - Quota と Policy を混同する。総容量と Request 適格性のどちらが失敗原因か確認します。
 - 別 Version の Policy Syntax をコピーする。導入 Version の対応 Schema と Field を確認します。
 - Project への影響をテストせず広範な Policy を適用する。代表 User で許可と拒否の両方を試します。
 - 廃止 Content を公開したままにする。文書化した Lifecycle 手順で削除または置換します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Content Hub と Library が Image および自動化 Artifact の管理された再利用をどう支援するか説明します。
 - Content 割り当て、Catalog 公開、Policy、Approval、Quota を区別します。
 - Policy Scope を選び、実際の動作を検証します。
 - セルフサービスの信頼性に必要な Content Owner と Lifecycle Control を特定します。
+:::
 
 ## まとめ
 

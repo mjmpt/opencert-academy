@@ -1,16 +1,43 @@
 ---
 id: vcfadm-l-4.3b
 exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
 lang: ja
-title: "Metric、Property、View、Report、Dashboard を解釈する"
-summary: "Object の文脈と時間をそろえた証拠から、VCF Operations のデータを運用判断に結び付けます。"
+objective_ids:
+- vmware-vcf-admin-4.3
+title: Metric、Property、View、Report、Dashboard を解釈する
+summary: Object の文脈と時間をそろえた証拠から、VCF Operations のデータを運用判断に結び付けます。
+scenario: A service owner reports slow application response after a workload move. The operations team must determine whether host contention,
+  datastore pressure, or a stale dashboard explains the symptoms.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modern-infrastructure-operations-vcf-9-0/
+  title: 'Operations in VMware Cloud Foundation 9.0: The Modern Way to Build and Manage Your Private Cloud'
+  checked: 2026-12-18
+  expect:
+  - a vcf fleet is a new vcf 9.0 term
+  - multiple instances of vcf can be deployed
+- url: https://blogs.vmware.com/cloud-foundation/2025/07/28/planning-a-successful-vmware-cloud-foundation-9-0-deployment/
+  title: Planning a Successful VMware Cloud Foundation 9.0 Deployment
+  checked: 2026-12-18
+  expect:
+  - each workload domain is built with its own vcenter server
+  - a single instance of vcf operations and a single instance of vcf automation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 Service Owner から、Workload を別の Workload Domain に移動した後に Application の応答が遅くなったと連絡がありました。Operations チームが開いた Dashboard には赤い指標がいくつか表示されていますが、Chart の時間範囲は申告された障害時刻より前に終わっています。Ticket では、Host の競合、Datastore の負荷、または古い Dashboard のどれが遅延を説明するか調べ、変更レビュー用の証拠を提示するよう求めています。
 
 運用者は、監視対象 Object と時間が一致するデータから、説明を組み立てる必要があります。Metric は時間に沿った測定値です。Property は Object の現在または検出済みの特徴です。View は目的に合わせてデータを選択し提示します。Report は選択した情報を記録または配布します。Dashboard は複数の可視化をまとめ、状況をすばやく把握できるようにします。これらは関連しますが、答える質問は異なります。
+:::
 
 ## 知っておくべきこと
 
@@ -67,21 +94,71 @@ Dashboard は状況をすばやく把握できますが、Widget ごとに Objec
 
 この手順は、広範な監視データを追跡可能な調査に変えます。また、データ品質の問題を早く発見できます。Object の取り違え、古い収集、Chart Scope の不一致があれば、診断を一時停止し、修復を提案する前に証拠を整えます。
 
-## よくある落とし穴
+:::predict 10時15分に1台のVMで遅延が増加しました。ホスト全体の平均値は変わらず、同じデータストア上の別VMでも同様の遅延増加が見られます。証拠から最も妥当に導ける次の手順は何ですか？
+両VMとデータストアに共通する経路やリソースを調べ、同じ時間帯の詳細メトリック、プロパティ、イベントを照合します。ホスト平均が安定していることだけで問題を否定せず、共通依存先に原因を絞れる証拠を集めてから変更します。
+:::
 
+```oca-lab
+{
+  "id": "vcfadm-43b-metric-triage-branch",
+  "title": "共有Latencyの仮説を検証する",
+  "type": "branch",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "10:15にVM app-17のLatencyが上昇しました。同じDatastore ds-04上のPeer VMでも同時に上昇し、Hostの平均値は安定しています。次に何を比較しますか？",
+      "choices": [
+        {
+          "label": "Hostが原因とみなして、直ちにapp-17を別のHostへ移動する。",
+          "verdict": "avoid",
+          "outcome": "Host平均が安定している中で、証拠確認を省いて対応します。",
+          "explain": "現在の観測ではHostに原因を特定できません。原因を確認せず配置を変更するとリスクが増します。"
+        },
+        {
+          "label": "両方のVMの識別情報を検証し、同じ時間範囲と集計方法でds-04のLatencyと容量を比較する。",
+          "verdict": "best",
+          "outcome": "証拠の条件をそろえて共有依存関係の仮説を検証できます。",
+          "explain": "Peerにも同じ傾向があるため、次の確認範囲としてDatastoreが有用です。識別情報と時間をそろえ、誤解を招く比較を防ぎます。",
+          "next": "conclusion"
+        }
+      ]
+    },
+    "conclusion": {
+      "prompt": "条件をそろえたChartでは、両方のVMでds-04のLatencyが上昇し、他のDatastoreは安定しています。障害記録にはどのような結論を記載しますか？",
+      "choices": [
+        {
+          "label": "障害時間帯にds-04を使用するVMでLatencyが上昇したと記録し、原因を調べるため該当パスを調査する。",
+          "verdict": "best",
+          "outcome": "証拠の強さに沿った記述で、焦点を絞った次の手順を示します。",
+          "explain": "この傾向は共有パスの調査を支持しますが、ds-04がアプリケーションLatencyの原因だとは証明しません。"
+        },
+        {
+          "label": "ds-04が障害を引き起こしたと断定し、調査を終了する。",
+          "verdict": "avoid",
+          "outcome": "相関を因果関係として過大に解釈しています。",
+          "explain": "Chartが示すのは時間的な一致と関連性です。原因を確定するには、他のComponentに関する証拠が必要です。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - 単位、集計、Scope、時間範囲を確認せず Metric を読む。比較前にそろえます。
 - 構成 Property を現在の測定値として扱う。構成情報と時系列観測を区別します。
 - Scope の混在や古い Widget を含む Dashboard を使う。Label と時間をそろえてから詳細へ進みます。
 - 相関だけで根本原因を断定する。比較対象と関連 Component を確認し、証拠が支持する範囲で述べます。
 - Filter が対象 Object を黙って除外する View を作る。既知のテスト Object で除外を検証します。
 - 配布先と情報取扱いを確かめず Report を送る。配布範囲を限定し、Parameter を記録します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Metric と Object Property を区別し、どちらも選択した Inventory Scope に対応付けます。
 - 運用上の問いに応じて View、Report、Dashboard を選びます。
 - 結論を出す前に Timestamp、単位、集計、Filter、Object 関係を確認します。
 - 相関した観測値を調査に利用しつつ、因果関係を誇張しません。
+:::
 
 ## まとめ
 

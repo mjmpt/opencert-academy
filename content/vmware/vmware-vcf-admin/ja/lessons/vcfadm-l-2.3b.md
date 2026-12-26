@@ -1,16 +1,49 @@
 ---
 id: vcfadm-l-2.3b
 exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
 lang: ja
-title: "vSAN ESA と OSA を選択する"
-summary: "ハードウェア、性能、容量、ライフサイクル要件に基づいて 2 つの vSAN アーキテクチャを比較します。"
+objective_ids:
+- vmware-vcf-admin-2.3
+title: vSAN ESA と OSA を選択する
+summary: ハードウェア、性能、容量、ライフサイクル要件に基づいて 2 つの vSAN アーキテクチャを比較します。
+scenario: An organization plans a VCF 9 refresh for a cluster whose existing storage devices are still supported. A new server proposal uses a
+  different device layout. The storage lead must decide whether to retain vSAN OSA or move the new cluster to ESA.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/12/18/upgrading-vmware-cloud-foundation-5-2-to-9-0-the-top-10-questions-answered/
+  title: 'Upgrading VMware Cloud Foundation 5.2 to 9.0: The Top 10 Questions Answered'
+  checked: 2026-12-18
+  expect:
+  - hardware requirements for the vsan express storage architecture (esa) are significantly different
+  - check hardware and firmware compatibility with 9.0
+- url: https://blogs.vmware.com/cloud-foundation/2026/10/16/why-vsan-esa-only-supports-nvme-solid-state-storage-devices/
+  title: Why vSAN ESA Only Supports NVMe Solid State Storage Devices
+  checked: 2026-12-18
+  expect:
+  - support of vsan osa on all-flash configurations continues
+  - deprecation of hybrid clusters in vsan osa was announced in the vcf 9.0 release notes
+- url: https://blogs.vmware.com/cloud-foundation/2025/06/17/announcing-availability-of-vsan-9-0/
+  title: Modernize Storage with VMware vSAN in VMware Cloud Foundation 9.0
+  checked: 2026-12-18
+  expect:
+  - next-generation express storage architecture
+  - vmfs and nfs datastore types
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある組織では、既存ストレージデバイスが引き続きサポート対象であるクラスターを VCF 9 に更新します。新しいサーバー案では異なるデバイス構成を使用します。ストレージリーダーは、既存クラスターで vSAN Original Storage Architecture (OSA) を維持するか、新しいクラスターで vSAN Express Storage Architecture (ESA) を選ぶか決める必要があります。この判断は、ハードウェア認定、容量計画、ポリシーの動作、アップグレード経路に影響します。
 
 2 つのアーキテクチャを単純に旧式と新式として切り替えるわけではありません。VMware の 2026 年 10 月のガイダンスによると、vSAN OSA のオールフラッシュ構成は引き続きサポートされます。一方、OSA ハイブリッドクラスターの非推奨は VCF 9.0 のリリースノートで発表されました。ESA はハードウェア要件と設計特性が異なります。管理者は現在の OSA デバイス構成とライフサイクル状態を確認してから VCF 9 の更新を計画します。
+:::
 
 ## 知っておくべきこと
 
@@ -69,21 +102,25 @@ ESA を選ぶ前に、サーバーモデル、ストレージコントローラ�
 
 既存 OSA ハードウェアがサポートされ、サービス目標を満たせば、そのまま運用しながら ESA 刷新を別途計画できます。提案した ESA ハードウェアがサポートされない場合は、発注や展開前に設計を修正します。
 
-## よくある誤り
+:::predict 既存の OSA オールフラッシュデバイスは引き続きサポート対象で、新しいサーバー案は異なる構成です。この情報だけで既存クラスターを ESA に変換する必要がありますか？
+いいえ。既存のサポート状況と新しいサーバーの設計を分けて評価します。変換が必要だと結論付ける前に、ワークロード、デバイス、ファームウェア、ライフサイクル要件を確認します。
+:::
 
+:::warning よくある誤り
 - すべての OSA 構成のライフサイクル状態が同じと思い込む。オールフラッシュとハイブリッドを区別し、現行情報を確認します。
 - ESA の機能比較だけでハードウェア認定ができると思う。サーバー、デバイス、コントローラー、ファームウェアの全組み合わせを検証します。
 - OSA と ESA を同じクラスターの別名として扱う。アーキテクチャサポートとポリシー動作を確認します。
 - 適用ルールを確認せずストレージポリシーを再利用する。対象アーキテクチャでの準拠状況を確認します。
 - 容量と復旧計画を見ずにワークロードを移行する。余裕容量を見積もり、バックアップを先に検証します。
 - 新しいアーキテクチャを利用するだけのためにサポート対象ハードウェアを交換する。ワークロード要件とサポート対象設計に結び付けます。
+:::
 
-## 試験で問われる点
-
+:::exam-lens 試験で問われる点
 - ワークロード、サポート対象ハードウェア、ライフサイクル要件に基づいて ESA と OSA を選ぶ。
 - OSA オールフラッシュ構成の継続サポートと、VCF 9.0 での OSA ハイブリッドクラスターの非推奨を区別する。
 - 使用するアーキテクチャに対するストレージポリシールールを確認する。
 - 互換性、移行、検証証跡を含むアーキテクチャ変更を計画する。
+:::
 
 ## まとめ
 

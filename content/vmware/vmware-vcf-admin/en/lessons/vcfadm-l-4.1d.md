@@ -23,11 +23,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An existing VCF instance is ready to add an application workload domain. The hosts appear as unassigned in vCenter, but their network pools and target vCenter configuration are not yet approved. The operator must prepare the hosts and select a supported creation path.
 
 In VCF 9, adding workload capacity involves more than creating a vSphere cluster. A workload domain has its own vCenter Server and a defined host, storage, and network scope. The operator must ensure the intended hosts are available, prepare networking, create the domain through the supported workflow, and verify that the resulting inventory is managed by the expected VCF instance.
+:::
 
 ## What you need to know
 
@@ -82,8 +82,11 @@ The team will add a four-host application domain to an existing VCF instance. Th
 
 If the workload domain is missing a network pool, stop before commissioning additional hosts. Check the vCenter network pool view, required SSO and linking state, and the pool's IP configuration. If the domain was created but is not in the Fleet inventory, resolve registration and workflow state rather than creating a duplicate domain.
 
-## Common pitfalls
+:::predict A commissioning record shows two hosts in the proposed workload domain, but the third host still appears assigned to a different cluster. Which fact must be resolved before the domain creation change proceeds?
+Confirm host ownership and readiness for all proposed hosts, then reconcile the third host with its current cluster owner. Inventory visibility does not make a host available for a new domain. Stale inventory is a competing explanation, so validate current assignment and discovery before treating the record as proof of availability.
+:::
 
+:::warning Common pitfalls
 - Creating a vSphere cluster and assuming it is automatically a VCF workload domain.
 - Starting domain deployment before confirming host ownership and network readiness.
 - Using older SDDC Manager paths for tasks moved to VCF Operations or vCenter in VCF 9.
@@ -91,13 +94,14 @@ If the workload domain is missing a network pool, stop before commissioning addi
 - Assigning hosts with inconsistent uplink or storage configuration without validating the design.
 - Confusing host commissioning with workload domain creation. They are separate workflow steps.
 - Closing the change before VCF Operations and vCenter show consistent inventory and health.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify which VCF 9 interface initiates workload domain deployment.
 - Distinguish workload domain deployment from host commissioning and network pool tasks.
 - Validate host, network, storage, and vCenter relationship prerequisites.
 - Verify domain registration and inventory after creation.
+:::
 
 ## Summary
 

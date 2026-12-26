@@ -23,11 +23,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 At 02:10, the on-call administrator receives an alert that a host in a production cluster has lost connectivity to a management endpoint. At 02:14, a separate notification reports that a newly onboarded workload domain no longer matches an expected configuration policy. The service desk asks whether to fail over workloads, correct the configuration, or wait for more evidence.
 
 The operator should not treat every notification as the same kind of failure. A policy defines a desired condition or evaluation rule. An alert signals that a condition has crossed a configured threshold or generated an operational finding. A log event records an occurrence from a component or service. Correlating these records can establish sequence and scope, but a notification alone does not establish impact or authorize a change.
+:::
 
 ## What you need to know
 
@@ -81,21 +81,25 @@ The host connectivity alert and policy finding arrive within minutes of each oth
 
 This process avoids two common extremes: changing a production environment on the basis of one notification, and ignoring a real outage because a policy warning looks routine. It turns policies into context, alerts into assigned work, and logs into a timeline.
 
-## Common pitfalls
+:::predict A host connectivity alert begins at 02:10. A policy finding appears at 02:14 on a newly onboarded domain, but its inventory refresh time is 01:50. What should the operator establish before remediation?
+Confirm the alert object and current connectivity, then validate policy target scope and refresh evidence to determine whether the finding is current. Close timing may connect the records, but stale inventory and separate object scope are competing explanations. Preserve timestamps and follow the production runbook before a change.
+:::
 
+:::warning Common pitfalls
 - Applying one policy identically to environments with different approved baselines. Scope and document exceptions.
 - Treating an alert as a root-cause statement. Correlate object relationships, metrics, events, and logs.
 - Acknowledging an alert as if acknowledgment fixed it. Retain ownership until resolution or documented closure.
 - Suppressing repeated notifications without investigating their cause. Determine whether they reflect a real intermittent condition or bad tuning.
 - Building timelines from unsynchronized timestamps. Verify time settings and normalize sources.
 - Correcting a policy finding before checking discovery and object scope. Confirm the finding is current and applies to the intended object.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish a policy evaluation, an alert, an event, and a log record.
 - Prioritize alerts by severity, service impact, redundancy, and ownership.
 - Correlate timestamps and object relationships to build a useful event sequence.
 - Choose whether to investigate, remediate, escalate, or document an exception.
+:::
 
 ## Summary
 

@@ -23,11 +23,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An infrastructure team operates two VCF instances in separate regions. Leadership wants shared identity, lifecycle, license, and configuration oversight while preserving workload-domain ownership. The administrator must identify the fleet boundary and the components that operate across it.
 
 VCF administration uses several nested scopes. ESX hosts form clusters managed by vCenter. Workload domains group virtual infrastructure under their own vCenter. A VCF instance contains a management domain and can contain multiple workload domains. A VCF Fleet groups one or more VCF instances under fleet-level management. A VCF Private Cloud is a broader consumption and management grouping that can contain multiple fleets. Identify the scope before applying a change or assigning ownership.
+:::
 
 ## What you need to know
 
@@ -81,21 +81,25 @@ Two VCF instances run in two regions and leadership wants a single fleet-level v
 
 If the second instance appears in inventory but fleet-wide services are incomplete, check onboarding status, identity integration, certificates, and component health. Avoid making local domain changes to compensate for an incomplete fleet registration.
 
-## Common pitfalls
+:::predict An operator is about to apply a configuration change and sees two similarly named objects, one under each VCF instance. What should they verify before selecting the target?
+Verify the instance, parent hierarchy, and intended workload domain in the target selector against the change record. Similar names do not establish shared scope. A fleet view can show multiple instances, but the action must be grounded in the selected instance and resource boundary.
+:::
 
+:::warning Common pitfalls
 - Treating a fleet and a VCF instance as interchangeable names for the same scope.
 - Assuming fleet-wide administration removes workload-domain vCenter boundaries.
 - Applying a fleet-level change without checking the selected fleet and target instances.
 - Adding a remote instance before validating central connectivity and identity trust.
 - Duplicating fleet components in a way that conflicts with the documented architecture.
 - Using similar instance or domain names without a region and owner mapping.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain the relationship between clusters, workload domains, VCF instances, fleets, and private clouds.
 - Identify which components and administrative functions operate at fleet level.
 - Distinguish shared management services from instance and workload-domain resources.
 - Validate target scope before applying fleet or instance changes.
+:::
 
 ## Summary
 

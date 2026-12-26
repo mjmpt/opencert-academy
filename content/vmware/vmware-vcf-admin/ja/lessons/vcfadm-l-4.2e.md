@@ -1,16 +1,44 @@
 ---
 id: vcfadm-l-4.2e
 exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
 lang: ja
+objective_ids:
+- vmware-vcf-admin-4.2
 title: Fleet構成、タグ、ライセンスを管理する
 summary: Fleetインベントリと管理ビューを使い、構成、リソース分類、使用権を追跡します。
+scenario: An audit finds inconsistent environment tags across two VCF instances and an uncertain license count after adding vSAN capacity. The
+  platform lead must reconcile the fleet inventory, correct classification, and confirm entitlements without changing running workloads.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modern-infrastructure-operations-vcf-9-0/
+  title: 'Operations in VMware Cloud Foundation 9.0: The Modern Way to Build and Manage Your Private Cloud'
+  checked: 2026-12-18
+  expect:
+  - configuration management
+  - vcf operations is now the license manager for the entire vcf stack
+- url: https://blogs.vmware.com/cloud-foundation/2025/07/28/planning-a-successful-vmware-cloud-foundation-9-0-deployment/
+  title: Planning a Successful VMware Cloud Foundation 9.0 Deployment
+  checked: 2026-12-18
+  expect:
+  - configuration management
+  - tag management
+  - license management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 監査で2つのVCFインスタンス間の環境タグが不一致であり、vSAN容量追加後のライセンス数も不明と判明しました。プラットフォーム責任者は稼働中ワークロードを変更せず、Fleetインベントリを照合し、分類を修正して使用権を確認します。
 
 VCF OperationsはFleet構成管理、タグ、ライセンス機能を備えます。これらの機能で管理者は一貫性を維持し、デプロイ状況を把握できます。目的は異なります。構成管理は設定を追跡、比較し、タグはインベントリを管理/レポート用に分類し、ライセンス管理は使用権と利用状況を記録します。信頼できるレビューは正しいFleetとインスタンス範囲の選択から始まります。
+:::
 
 ## 知っておくこと
 
@@ -65,8 +93,57 @@ westとeastのVCFインスタンスで環境タグが不一致です。ハード
 
 ライセンスレポートにストレージ追加が反映されない場合、まずインベントリ更新とメトリック基準を確認します。使用権自体が変わったと思い込まないでください。タグ整理がレポートへ影響する場合は、修正前エクスポートを保持し、ラベル修正と基盤変更を監査で区別できるようにします。
 
-## よくある誤り
+:::predict Fleetレポートに構成差異が示され、ライセンス数は検出済みワークロード数を下回っています。どちらの所見を先に対応しますか？
+まずライセンスの使用権と割り当てを照合し、実際の不足とインベントリや集計の遅延を区別します。構成差異は基準値、範囲、承認済み例外と比較して影響を評価します。業務影響と是正期限に基づいて優先順位を決め、数値だけで結論を出しません。
+:::
 
+```oca-lab
+{
+  "id": "vcfadm-42e-license-reconcile-branch",
+  "title": "Fleetの指摘事項を照合する",
+  "type": "branch",
+  "start": "license",
+  "nodes": {
+    "license": {
+      "prompt": "Fleetビューには検出済みワークロードが14件、割り当て済みEntitlementが12件と表示されています。サービス記録では、このライセンスの対象は10ワークロードです。何を確認しますか？",
+      "choices": [
+        {
+          "label": "14件が12件を上回るため、Entitlementを2件追加購入する。",
+          "verdict": "avoid",
+          "outcome": "検出件数だけに基づく対応になります。",
+          "explain": "サービス記録では対象は10ワークロードです。Fleet全体の件数だけでは必要容量の不足を示せません。"
+        },
+        {
+          "label": "Entitlementの定義と割り当てを、対象10ワークロードの範囲および責任者の記録と照合する。",
+          "verdict": "best",
+          "outcome": "実際のEntitlement境界に照らして件数を評価できます。",
+          "explain": "検出対象には、このEntitlementを消費しないワークロードが含まれる場合があります。不足と判断する前に範囲を照合します。",
+          "next": "drift"
+        }
+      ]
+    },
+    "drift": {
+      "prompt": "レポートでは、対象範囲内のワークロード1件にも構成差が示されています。その変更記録には、金曜日まで有効な承認済み例外が記載されています。適切な対応は何ですか？",
+      "choices": [
+        {
+          "label": "直ちにワークロードを上書きしてBaselineに一致させる。",
+          "verdict": "avoid",
+          "outcome": "承認済み変更を有効期間中に取り消すおそれがあります。",
+          "explain": "例外は金曜日まで有効です。直ちに収束させると、承認済みメンテナンスと衝突する可能性があります。"
+        },
+        {
+          "label": "例外の責任者と期限を確認して証拠を保管し、金曜日以降の再評価を予定する。",
+          "verdict": "best",
+          "outcome": "期限付きのレビューを追跡できる状態で差異を記録します。",
+          "explain": "変更記録は別の説明となる可能性があります。指摘を黙って消さず、有効性を確認します。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある誤り
 - 承認済みリージョン例外を確認せず構成差をドリフトと判断する。
 - タグを認可制御として使ったり、統制されない値を増やしたりする。
 - ライセンスインベントリレポートを組織の使用権証拠の代わりとする。
@@ -74,13 +151,14 @@ westとeastのVCFインスタンスで環境タグが不一致です。ハード
 - ホストまたはストレージ追加後にコア/vSAN容量を照合しない。
 - ライフサイクル所有者を確認せずローカル画面で構成修正する。
 - タグ、構成、ライセンスの指摘を正しい担当者に割り当てず1つの変更にまとめる。
+:::
 
-## 試験で確認する点
-
+:::exam-lens 試験で確認する点
 - Fleet範囲での構成、タグ、ライセンス管理を説明する。
 - 基準と許容例外を使って構成ドリフトをレビューする。
 - 権限と混同せずタグでインベントリを分類する。
 - 対応ライセンスワークフローからデプロイメトリックと使用権を照合する。
+:::
 
 ## まとめ
 

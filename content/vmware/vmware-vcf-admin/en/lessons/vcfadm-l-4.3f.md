@@ -23,9 +23,9 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An application owner reports that database requests have become slower. At the same time, a capacity review shows that the vSAN cluster is approaching its planned operating threshold. The storage administrator must determine whether the latency symptom is related to storage health, performance, workload demand, or capacity pressure. The change team also wants to know whether it should rebalance workloads, add storage, or wait for further evidence.
+:::
 
 ## What you need to know
 
@@ -76,21 +76,27 @@ A database VM reports higher write latency, and the cluster's capacity trend has
 
 For example, if the dashboard shows a capacity trend but no correlated health issue, and several VMs exhibit similar latency during a known workload peak, the team should investigate demand and reserve planning before attributing the issue to a failed disk. If one object reports a health finding and the affected VM shares that object, the administrator can focus on the specific storage condition and follow the documented remediation guidance.
 
-## Common pitfalls
+Plot the VM’s write latency beside that of a peer using the same storage during the complaint. Check the write rate, outstanding operations and recent workload changes. Record the capacity forecast separately so a genuine planning issue is tracked even if it does not explain today’s latency.
 
+:::predict One VM reports slow writes, while cluster latency and health remain stable and capacity is near the planning threshold. Is immediate cluster remediation supported?
+No. Investigate the VM workload and guest path for the current incident, while opening a separate capacity plan based on the observed trend.
+:::
+
+:::warning Common pitfalls
 - Treating capacity, performance, and health as interchangeable. Review each view and correlate findings.
 - Using a single snapshot to explain a trend. Compare the incident window with a representative baseline.
 - Assuming high IOPS always means a fault. Relate demand to the workload and latency.
 - Changing a storage policy just to clear a compliance signal. Preserve the workload's intended protection requirements.
 - Waiting until capacity is exhausted to plan expansion. Review trends and reserve early.
 - Taking destructive cleanup action without owner approval. Verify object ownership and recovery impact.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Locate vSAN health, IOPS, latency, and capacity information in VCF Operations.
 - Correlate storage metrics with workload symptoms and recent activity.
 - Distinguish capacity planning from performance troubleshooting.
 - Choose evidence-led actions and validate them with the affected workload.
+:::
 
 ## Summary
 

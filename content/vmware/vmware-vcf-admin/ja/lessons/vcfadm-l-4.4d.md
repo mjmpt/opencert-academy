@@ -1,14 +1,41 @@
 ---
 id: vcfadm-l-4.4d
 exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
 lang: ja
-title: "Organization と Project Network を管理する"
-summary: "委任された Organization 管理を構成し、適切な Project 範囲で Network 選択肢を公開します。"
+objective_ids:
+- vmware-vcf-admin-4.4
+title: Organization と Project Network を管理する
+summary: 委任された Organization 管理を構成し、適切な Project 範囲で Network 選択肢を公開します。
+scenario: An organization administrator must onboard an application team without exposing a production network to unrelated projects.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/11/07/vmware-cloud-foundation-automation-all-apps-organization-configurations/
+  title: 'VMware Cloud Foundation Automation: All Apps Organization Configurations'
+  checked: 2026-12-18
+  expect:
+  - org admin
+  - networking plumbing is in place
+  - organization
+- url: https://blogs.vmware.com/cloud-foundation/2025/06/17/unified-cloud-consumption-experience-with-vcf-9-0/
+  title: 'Private Cloud Redefined: Deliver a Unified Cloud Consumption Experience with VMware Cloud Foundation 9.0'
+  checked: 2026-12-18
+  expect:
+  - organization portal
+  - projects, namespaces, policies, and users
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 プラットフォーム Provider が新しい Organization をアプリケーショングループに引き渡しました。Organization Administrator は、規制対象の決済サービス用 Project と開発用 Project を作成します。どちらのチームにもセルフサービスが必要ですが、本番 Network に接続できるのは決済 Project だけです。Provider は Region と Network Service を準備済みです。Organization Administrator は Provider インフラを変更せず、Project 名をセキュリティ境界とみなさずに、委任されたアクセスを構成します。
+:::
 
 ## 知っておくべきこと
 
@@ -56,21 +83,27 @@ Organization Administration も Provider 依存関係をなくすものではあ
 
 たとえば開発 VM の起動後、チームは Network Adapter と割り当て Address を確認します。想定する内部サービス名を名前解決し、文書化した Sandbox 依存先だけに接続を試します。別の決済テストでは依存サービスへの Route を確認します。開発 VM から制限対象の本番 Endpoint を名前解決または接続できる場合、Entitlement または Firewall の欠陥として扱い、オンボーディングを止めます。Network 名を変更したり Catalog 説明を隠したりするだけでは解決しません。
 
-## よくある落とし穴
+受け入れ記録に表示対象と対象外のネットワークを明記します。プロジェクトメンバーのロールでテストします。組織管理者には追加の選択肢が表示される場合があり、その画面だけでは申請者が何を選べるかを判断できません。
 
+:::predict 新しい Project では Sandbox Network が見えますが Production は見えません。Ticket が求めているのは Sandbox Access だけです。選択肢を揃えるため Production も公開すべきですか？
+いいえ。現在の Project View は申請内容に合っています。境界を維持し、Sandbox Deployment Path を検証します。
+:::
+
+:::warning よくある落とし穴
 - Organization Administrator を Provider Administrator と同じ権限とみなす。委任タスクを Organization 範囲に限定します。
 - Project 名で分離できると思う。Membership、Policy、Network Entitlement を検証します。
 - Network が表示されるだけで Routing が正しいと思う。デプロイ後の Address、DNS、到達性を試します。
 - すべての User にすべての Project を許可する。アプリケーションの責任に合わせて Membership を設定します。
 - Provider Service 不足を広範な権限付与で解決する。Provider に依頼し、Role の境界を維持します。
 - デプロイ成功だけを試す。禁止された User が制限 Network を選択または利用できないことも確認します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Organization Administrator に委任される責任を説明します。
 - Organization Membership、Project Membership、Network Entitlement、Routing、Firewall Policy を区別します。
 - Project 要件と Provider の提供状況に応じて Network を選びます。
 - Consumer 登録前に許可操作と拒否操作の両方を検証します。
+:::
 
 ## まとめ
 

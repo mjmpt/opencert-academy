@@ -1,16 +1,45 @@
 ---
 id: vcfadm-l-4.1c
 exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
 lang: ja
+objective_ids:
+- vmware-vcf-admin-4.1
 title: VCFインスタンスとManagement Domainを構築する
 summary: アプライアンスモデルを選び、Management Domainのデプロイ順序を検証します。
+scenario: An organization approved a new VCF instance for a production site. The architect must choose the appliance model and make sure management
+  services have the compute and network capacity they need before the first workload domain is added.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/07/03/vcf-9-0-deployment-pathways/
+  title: Deployment Pathways for VMware Cloud Foundation 9
+  checked: 2026-12-18
+  expect:
+  - a high availability model is recommended for production environments
+  - sddc manager 9 is installed or upgraded
+  - management domain
+- url: https://blogs.vmware.com/cloud-foundation/2025/07/28/planning-a-successful-vmware-cloud-foundation-9-0-deployment/
+  title: Planning a Successful VMware Cloud Foundation 9.0 Deployment
+  checked: 2026-12-18
+  expect:
+  - each workload domain is built with its own vcenter server
+  - a vcf fleet can comprise of multiple vcf instances
+  - a high availability model is recommended for production environments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 組織は本番サイトに新しいVCFインスタンスを導入することを承認しました。アーキテクトはアプライアンスモデルを選び、最初のWorkload Domainを追加する前に管理サービス用のコンピュートとネットワーク容量を確保します。
 
 VCFインスタンスはManagement Domainを含み、1つ以上のVI Workload Domainを持つことができます。Management Domainは環境を構築、管理するコンポーネントをホストします。Workload Domainはアプリケーション用の仮想インフラ容量を分離します。Management Domainはそれに依存する環境のライフサイクルと運用を支えるため、デプロイ前に両方の層を計画します。
+:::
 
 ## 知っておくこと
 
@@ -62,8 +91,11 @@ VCF Installerはデプロイパラメータを収集、検証し、選択した�
 
 Management Domainデプロイが完了してもVCF Operationsに想定インベントリが表示されない場合、Workload Domainを作成する前に登録と管理接続を確認します。部分的に登録されたプラットフォームで拡張を続けず、管理プレーン統合を修正してFleetビューを検証します。
 
-## よくある誤り
+:::predict 本番計画ではHigh Availability Modelを選択しましたが、Management Domainには追加アプライアンスや復旧用のストレージが予約されていません。モデル選択だけで準備完了の根拠になりますか？
+いいえ。選択したモデルが導入リリースでサポートされ、コンピュート、ストレージ、ネットワーク、配置、復旧の容量で支えられる必要があります。本番向けガイダンスはHigh Availability Modelを推奨しますが、その推奨だけではサイトが各コンポーネントを収容し、復旧できることは証明されません。
+:::
 
+:::warning よくある誤り
 - 可用性要件ではなく初期リソースコストだけを基にアプライアンスモデルを選ぶ。
 - Management Domainを通常のWorkload Domainとして扱う。
 - 古い記事のアプライアンス数が全リリースにそのまま適用されると思う。
@@ -71,13 +103,14 @@ Management Domainデプロイが完了してもVCF Operationsに想定インベ�
 - DNS、ネットワーク、ストレージ、証明書入力が未完成のままInstallerを開始する。
 - Installer完了をバックアップ、アクセス制御、インベントリ登録完了の証拠とする。
 - 管理コンポーネントの健全性を確認せずWorkload Domainを追加する。
+:::
 
-## 試験で確認する点
-
+:::exam-lens 試験で確認する点
 - Management Domainの役割とWorkload Domainとの関係を説明する。
 - 可用性と本番要件に合わせたアプライアンスモデルを選択する。
 - 新規VCFインスタンスの検証とデプロイ順序を特定する。
 - デプロイ後にコンポーネント健全性と管理登録を検証する。
+:::
 
 ## まとめ
 

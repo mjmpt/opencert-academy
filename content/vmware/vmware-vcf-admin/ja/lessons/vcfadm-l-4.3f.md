@@ -1,14 +1,42 @@
 ---
 id: vcfadm-l-4.3f
 exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
 lang: ja
-title: "VCF Operations で vSAN Storage を運用する"
-summary: "vSAN の健全性、Performance、Capacity を関連付けて Storage Operation を計画します。"
+objective_ids:
+- vmware-vcf-admin-4.3
+title: VCF Operations で vSAN Storage を運用する
+summary: vSAN の健全性、Performance、Capacity を関連付けて Storage Operation を計画します。
+scenario: An application reports increased latency while a vSAN cluster is approaching a capacity threshold.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/08/07/holistic-views-for-vsan-clusters-using-vcf-operations/
+  title: Holistic Views for vSAN Clusters using VCF Operations
+  checked: 2026-12-18
+  expect:
+  - monitor vSAN storage
+  - new views and dashboards
+  - performance viewing capabilities
+- url: https://blogs.vmware.com/cloud-foundation/2026/02/06/why-vcf-9-0-improves-it-operations-and-management/
+  title: Why VCF 9.0 Improves IT Operations and Management
+  checked: 2026-12-18
+  expect:
+  - vSAN cluster health
+  - IOPS and latency
+  - capacity
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 Application Owner から Database Request が遅くなったと報告されました。同時に Capacity Review では vSAN Cluster が計画上の運用閾値に近づいています。Storage Administrator は、Latency が Storage Health、Performance、Workload Demand、Capacity 圧迫のどれに関係するか判断する必要があります。Change Team は Workload の再配置、Storage 増設、または追加根拠の待機のいずれが妥当か知りたがっています。
+:::
 
 ## 知っておくべきこと
 
@@ -59,21 +87,27 @@ Database VM が書き込み Latency の上昇を報告し、Cluster の Capacity
 
 たとえば Dashboard に Capacity Trend が見えるものの相関する Health Issue はなく、複数 VM が既知の Workload Peak 中に同様の Latency を示す場合、Disk Failure と断定せず Demand と予備計画を調べます。1つの Object に Health Finding があり、影響 VM もその Object を共有しているなら、その Storage Condition を対象に文書化された修正手順に従います。
 
-## よくある落とし穴
+申告された時間帯に同じストレージを使った別の VM と書き込み遅延を比較します。書き込み頻度、未完了の処理、直近の負荷変化も確認します。容量の予測は別に記録し、今回の遅延と無関係でも計画上の課題として追跡します。
 
+:::predict 1台の VM で Write が遅い一方、Cluster Latency と Health は安定し、Capacity は計画上の閾値に近づいています。直ちに Cluster を修復する根拠がありますか？
+ありません。現在の Incident については VM Workload と Guest Path を調査し、観測された傾向に基づく Capacity Plan は別途開始します。
+:::
+
+:::warning よくある落とし穴
 - Capacity、Performance、Health を同じものと扱う。それぞれの View を確認し Finding を照合します。
 - 単一 Snapshot で傾向を判断する。Incident 時間帯と代表 Baseline を比較します。
 - IOPS が高ければ必ず障害と考える。Workload Demand と Latency を照合します。
 - Compliance 表示を消すために Storage Policy を変更する。意図した保護要件を維持します。
 - Capacity が枯渇するまで増設計画を先送りする。Trend と運用予備を早めに確認します。
 - Owner 承認なしで破壊的な整理を行う。Object 所有者と Recovery 影響を確認します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - VCF Operations で vSAN Health、IOPS、Latency、Capacity を見つけます。
 - Storage Metric を Workload 症状や最近の Activity と関連付けます。
 - Capacity Planning と Performance Troubleshooting を区別します。
 - 根拠に基づく対策を選び、影響 Workload で検証します。
+:::
 
 ## まとめ
 

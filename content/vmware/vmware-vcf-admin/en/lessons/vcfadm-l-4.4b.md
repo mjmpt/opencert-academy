@@ -23,9 +23,9 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A service provider is onboarding Finance and Engineering into a shared VCF Automation environment. Finance requires predictable capacity for a payment service and strict visibility boundaries. Engineering needs a sandbox that can grow and shrink during development. Both groups must use approved network services, but the platform team wants a common operating model. The provider administrator must decide how regions and tenant allocations represent the service before creating projects.
+:::
 
 ## What you need to know
 
@@ -86,21 +86,27 @@ The provider does not turn the remaining 75 units into an untracked promise. It 
 
 The administrator then tests the boundary in a non-production project. A request that fits the approved size and network should proceed. A request for an unavailable size should produce the expected policy or capacity response. A user from Engineering should not see or select Finance's production network. The team records the outcome, the user identity, and the request details in the change ticket. If the behavior does not match the design, the team corrects the quota, policy, or entitlement before onboarding consumers. It does not solve the mismatch by granting provider administrator privileges to tenant users.
 
-## Common pitfalls
+Keep allocation and consumption in separate columns. Available quota describes how much the tenant may consume. The list of selectable networks reflects which resources the provider and organization have made available to this project. Check the intended tenant boundary before copying another project’s settings.
 
+:::predict Tenant North has remaining quota, but its project cannot select the required network. Tenant South can select it. Should North receive more quota?
+No. The evidence identifies network availability or project exposure as the immediate gap. Confirm provider readiness and North’s project configuration before adjusting allocation.
+:::
+
+:::warning Common pitfalls
 - Creating a region for every project. Regions describe provider supply, while projects organize tenant work.
 - Treating quota as a security control. It manages capacity and does not replace identity, network, or policy controls.
 - Allocating all available capacity. Keep operational reserve and account for existing commitments.
 - Assuming tenant administrators can modify provider allocations. Define a provider change path.
 - Publishing a region without documenting its services and support owner. Consumers need to know what they can request and where incidents go.
 - Relying on project names for isolation. Verify membership, policies, and network entitlements.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain the different scope of region, organization, and project.
 - Relate quotas to capacity allocation, not authorization.
 - Identify provider and tenant responsibilities during onboarding.
 - Validate that network and identity controls match the intended tenant boundary.
+:::
 
 ## Summary
 

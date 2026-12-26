@@ -27,11 +27,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An organization plans a VCF 9 refresh for a cluster whose existing storage devices remain supported. A new server proposal uses a different device layout. The storage lead must decide whether to retain vSAN Original Storage Architecture (OSA) or use vSAN Express Storage Architecture (ESA) for the new cluster. The decision affects hardware qualification, capacity planning, policy behavior, and the upgrade path.
 
 The two architectures are not a simple old versus new switch. VMware's October 2026 guidance says support for vSAN OSA all-flash configurations continues, while deprecation of OSA hybrid clusters was announced in the VCF 9.0 release notes. ESA has different hardware requirements and design characteristics. The administrator must identify the current OSA device layout and check the applicable lifecycle status before planning a VCF 9 refresh.
+:::
 
 ## What you need to know
 
@@ -90,21 +90,25 @@ The team compares its existing OSA cluster with a proposed ESA refresh:
 
 If the current OSA hardware is supported and meets the service objectives, the team can keep it while planning an ESA refresh separately. If the proposed ESA hardware is not supported, revise the design before ordering or deployment.
 
-## Common pitfalls
+:::predict The existing OSA all-flash devices remain supported, while the proposed new servers have a different layout. Does this evidence require converting the existing cluster to ESA?
+No. It supports evaluating the existing OSA all-flash cluster separately from the new server design. Check ESA hardware qualification and lifecycle guidance for the new cluster, and do not infer a mandatory conversion from a different proposed device layout.
+:::
 
+:::warning Common pitfalls
 - Assuming all OSA configurations have the same lifecycle status. Distinguish all-flash from hybrid and check the current vendor notice.
 - Assuming an ESA feature comparison is enough to qualify hardware. Validate the full server, device, controller, and firmware combination.
 - Treating OSA and ESA as just different labels for the same cluster. Check architecture support and policy behavior.
 - Reusing storage policies without reviewing their applicable rules. Confirm policy compliance on the target architecture.
 - Migrating workloads without checking capacity and recovery plans. Estimate headroom and validate backups first.
 - Replacing supported hardware just to use a newer architecture. Tie the change to workload needs and a supported design.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose between ESA and OSA based on workload, supported hardware, and lifecycle requirements.
 - Distinguish continued OSA all-flash support from the VCF 9.0 deprecation of OSA hybrid clusters.
 - Review storage policy rules for the architecture in use.
 - Plan architecture changes with compatibility, migration, and validation evidence.
+:::
 
 ## Summary
 

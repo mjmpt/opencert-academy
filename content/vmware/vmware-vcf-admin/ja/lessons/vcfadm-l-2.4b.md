@@ -1,16 +1,46 @@
 ---
 id: vcfadm-l-2.4b
 exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
 lang: ja
+objective_ids:
+- vmware-vcf-admin-2.4
 title: 仮想ネットワークファブリックを構成する
 summary: ワークロードの要件に応じてVPCネットワークとvSphere VLAN接続を選択します。
+scenario: A platform team is onboarding two application groups that use overlapping private IP ranges. One group needs isolated self-service subnets.
+  The other needs a simple connection to a legacy VLAN. The network administrator must choose the fabric and configure the required boundary without
+  creating IP conflicts.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modernize-networking-in-vcf-9-0/
+  title: VMware Cloud Foundation 9.0 Networking Re-imagines the Cloud Operating Model for Private Clouds
+  checked: 2026-12-18
+  expect:
+  - virtual private cloud (vpc)-ready out of the box
+  - full compatibility with existing vsphere vds vlan-based networking architectures
+  - isolated, policy-driven virtual networks
+- url: https://blogs.vmware.com/cloud-foundation/2025/07/02/vmware-virtual-private-cloud/
+  title: 'VMware Virtual Private Cloud in VMware Cloud Foundation 9.0: A New Era of Private Cloud Networking'
+  checked: 2026-12-18
+  expect:
+  - custom ip addressing, routing, and security policies
+  - subnet access mode
+  - private and isolated
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 プラットフォームチームが、IP範囲の重複する2つのアプリケーショングループを受け入れます。一方は分離されたセルフサービスサブネットを必要とし、もう一方は既存VLANへの単純な接続を必要とします。ネットワーク管理者はIP競合を避けてファブリックを選択し、境界を構成する必要があります。
 
 VCF 9では、VPCによるネットワーク利用と既存のvSphere Distributed Switch（vDS）VLANネットワークを併用できます。VLANからVPCへの一律な移行は必要ありません。分離、サービス、物理接続の要件から選びます。
+:::
 
 ## 知っておくこと
 
@@ -62,21 +92,25 @@ VPCでは、プロジェクト、IPブロック、サブネット、アクセス
 
 管理者はアドレスプール、VLAN経路、プロジェクト責任者、ポリシー責任者を記録します。これにより、後日のトラブル対応とIP割り当て確認を再現可能にできます。
 
-## よくある誤り
+:::predict RFC 1918のアドレス範囲が重複しています。一方のチームはセルフサービスで分離されたサブネットを求め、もう一方は既存のレガシーVLANだけを必要としています。基盤を標準化するため、両方をVPCネットワークへ移行すべきですか？
+いいえ。単純な接続要件を満たすなら、VLAN接続が必要なチームはvDS VLANモデルを継続できます。分離されたセルフサービスを求めるチームにはVPCを使用し、独自のアドレス設計とポリシー境界を確認します。VPCとVLANの共存が文書化されているため、標準化のためだけに不要な移行を行う必要はありません。
+:::
 
+:::warning よくある誤り
 - 理由なくすべてのVLANワークロードをVPCへ移行する。VCF 9でもvDS VLANネットワークを使用できます。
 - VPC分離によって外部経路が自動的に遮断され、安全になると思い込む。アクセスモード、経路、ポリシーを明示します。
 - 外部広告が必要なアドレスプールを別用途に再利用する。経路範囲と重複を確認します。
 - 物理経路でVLANが使えるか確認せずにポートグループを作成する。スイッチとアップリンクを検証します。
 - プロジェクト境界を超える権限をVPC管理者へ与える。委任ロールとクォータを使います。
 - ルーティング境界を分離せずに重複IP範囲を共通ルーターへ接続する。
+:::
 
-## 試験で確認する点
-
+:::exam-lens 試験で確認する点
 - 分離、委任、既存の物理接続要件に基づいてVPCまたはvDS VLANを選択する。
 - VPCのアドレス、サブネット、アクセスモード、ポリシー境界を構成する。
 - 物理VLANやアップリンクの調整が必要な状況を特定する。
 - ワークロード接続前に物理と仮想のファブリックが一致することを検証する。
+:::
 
 ## まとめ
 

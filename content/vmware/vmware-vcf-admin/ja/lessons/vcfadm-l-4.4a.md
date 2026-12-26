@@ -1,16 +1,44 @@
 ---
 id: vcfadm-l-4.4a
 exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
 lang: ja
-title: "VCF Automation の提供モデルを選択する"
-summary: "Provider、Organization、Consumer の責任を VCF Automation のサービスモデルに対応付けます。"
+objective_ids:
+- vmware-vcf-admin-4.4
+title: VCF Automation の提供モデルを選択する
+summary: Provider、Organization、Consumer の責任を VCF Automation のサービスモデルに対応付けます。
+scenario: An infrastructure team is replacing email-based VM requests with governed self-service across two business units.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/06/17/unified-cloud-consumption-experience-with-vcf-9-0/
+  title: 'Private Cloud Redefined: Deliver a Unified Cloud Consumption Experience with VMware Cloud Foundation 9.0'
+  checked: 2026-12-18
+  expect:
+  - the org admin can track
+  - content hub is used to manage content
+  - policy as code
+- url: https://blogs.vmware.com/cloud-foundation/2025/11/07/vmware-cloud-foundation-automation-all-apps-organization-configurations/
+  title: 'VMware Cloud Foundation Automation: All Apps Organization Configurations'
+  checked: 2026-12-18
+  expect:
+  - region quota has been allocated
+  - networking plumbing is in place
+  - org admin
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 インフラチームは、メールによる仮想マシン申請を、2つの事業部門向けのガバナンス付きセルフサービスに置き換えます。各部門には個別のカタログ、異なるネットワークアクセス、明確な月次リソース上限が必要です。プラットフォームチームは物理環境を所有していますが、通常のデプロイを毎回承認したくありません。変更チケットでは、管理者に自動化モデルを選び、各レイヤーの構成担当者を明確にするよう求めています。
 
 設計を成功させるには、Provider の制御を維持しながら、Consumer が迅速に作業できる必要があります。Provider Portal、Organization、Region、Project、Consumer Catalog を関連する境界として理解します。また、この環境で自動化が意味するものを定めます。ポータルを追加すると手動手順の窓口は便利になりますが、有用なプライベートクラウドでは申請がリソース割り当て、ポリシー、ライフサイクル操作、運用状況につながります。
+:::
 
 ## 知っておくべきこと
 
@@ -63,21 +91,27 @@ Provider チームに Finance と Engineering のオンボーディング依頼�
 
 この手順は、非公式な引き継ぎを確認可能なサービス契約に変えます。Provider はプラットフォーム容量と共有基盤を所有します。Organization Administrator は割り当てられた範囲でテナント構成を担当します。Consumer は組織の運用ルールを反映した申請経路を使います。
 
-## よくある落とし穴
+ログインした利用者からプロジェクト所属、公開済みカタログ項目まで順に追跡します。両プロジェクトの動作が一致する最後の地点を記録します。申請前の表示の違いと、承認後のプロビジョニング失敗では調査箇所が異なります。
 
+:::predict ある Project User は、別 Project で見える承認済み VM Item を表示できません。Provider は Region の準備完了を確認しています。Provider 全体の Permission を広げるべきですか？
+いいえ。該当 User の Organization、Project、Catalog Publication Scope を確認し、必要な範囲に限って修正します。
+:::
+
+:::warning よくある落とし穴
 - Region を Project と同じものとして扱う。Region は Provider の容量とサービス範囲を示し、Project は Organization 内の利用を整理します。
 - 構成を簡単にするため Organization Administrator に Provider レベルのアクセスを付与する。委任作業を完了するために必要な最小の Role を割り当てます。
 - Network とライフサイクルの前提を検証せず Image を公開する。代表的なデプロイを先に試します。
 - Quota を承認 Policy とみなす。Quota は利用量を制限し、承認 Policy は申請の可否を制御します。
 - Catalog をインフラ用語だけで構成する。Consumer が得る結果、所有者、ライフサイクルを説明します。
 - エスカレーション経路を決めずに Organization を引き継ぐ。共有インフラ障害とテナント構成の担当チームを記録します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Provider、Organization、Project、Policy、Catalog の責任範囲を区別します。
 - 組織のサポート体制とガバナンス境界に適した委任モデルを選びます。
 - Region と Quota がテナントのリソース利用にどう関係するか説明します。
 - Consumer の要求が Catalog、Policy、リソース配置を通過する流れを説明します。
+:::
 
 ## まとめ
 

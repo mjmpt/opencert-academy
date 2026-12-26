@@ -1,16 +1,44 @@
 ---
 id: vcfadm-l-2.2a
 exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
 lang: ja
-title: "VCF のコンピュートに向けて ESX ホストと vCenter を準備する"
-summary: "コンピュート容量の追加前に、管理関係とライフサイクル方式を確認します。"
+objective_ids:
+- vmware-vcf-admin-2.2
+title: VCF のコンピュートに向けて ESX ホストと vCenter を準備する
+summary: コンピュート容量の追加前に、管理関係とライフサイクル方式を確認します。
+scenario: An infrastructure team plans to add three ESX hosts to a VCF workload cluster. The hosts run a supported release, but the ticket does
+  not identify their managing vCenter or the cluster lifecycle method. The team must confirm the compute control plane before adding the hosts.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/06/23/vsphere-in-vcf-9-0-whats-new/
+  title: What's New with vSphere in VMware Cloud Foundation 9.0?
+  checked: 2026-12-18
+  expect:
+  - the minimum supported esx version that vcenter 9.0 can manage is esx 8.0
+  - clusters and hosts must use image-based lifecycle management
+  - vcenter version must be higher or equal to the target esx version
+- url: https://blogs.vmware.com/cloud-foundation/2025/07/28/planning-a-successful-vmware-cloud-foundation-9-0-deployment/
+  title: Planning a Successful VMware Cloud Foundation 9.0 Deployment
+  checked: 2026-12-18
+  expect:
+  - each esx host is configured as part of a cluster
+  - each workload domain is built with its own vcenter server
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 インフラチームは、変更時間帯に 3 台の ESX ホストを VMware Cloud Foundation (VCF) Workload Domain のクラスターへ追加します。ホストはインストール済みで、インベントリにも登録されています。しかし、チケットには管理先の vCenter Server と、クラスターがイメージ方式または従来のベースライン方式のどちらで管理されるかが書かれていません。変更担当者は、本番容量に追加する前に両方を確認する必要があります。
 
 これは単なるホストのインストール作業ではなく、コンピュートの管理方式に関する判断です。ホストは vCenter とクラスターのライフサイクル構成に適合する必要があります。クラスターを変更する前に、管理関係、対象バージョン、イメージ方式を確認します。
+:::
 
 ## 知っておくべきこと
 
@@ -67,22 +95,72 @@ vCenter への接続が成功しただけで、ホストの準備が完了した
 
 変更責任者は最終的なホストバージョンとクラスターの準拠状態を記録します。これにより、後続のライフサイクル作業を監査し、問題を調査しやすくなります。
 
-## よくある誤り
+:::predict 3 台の ESX ホストはサポート対象バージョンですが、チケットには管理する vCenter とクラスターのライフサイクル方式がありません。バージョン確認だけで追加してよいですか？
+いいえ。まず対象の vCenter とクラスターのライフサイクル方式を確認し、その管理プレーンに対する互換性とホスト構成を検証します。サポート対象バージョンだけでは、そのホストがこのクラスターに属する根拠になりません。
+:::
 
+```oca-lab
+{
+  "id": "vcfadm-22a-host-readiness",
+  "type": "branch",
+  "title": "ホスト追加の可否を判定する",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "3 台のホストはサポート対象リリースを報告していますが、チケットには管理用 vCenter とクラスターのライフサイクル方式がありません。次に行う管理作業を選んでください。",
+      "choices": [
+        {
+          "label": "最初に接続できた vCenter にホストを追加し、ライフサイクル警告は後で解決する。",
+          "verdict": "avoid",
+          "outcome": "インベントリの所有先を推測",
+          "explain": "誤った管理プレーンにホストを配置し、回避できるライフサイクルのずれを生む可能性があります。接続可能であることは、意図した所有先の根拠になりません。"
+        },
+        {
+          "label": "対象の vCenter とライフサイクル方式を確認し、追加前にホストのバージョンと構成をそのクラスターと照合する。",
+          "next": "evidence",
+          "verdict": "best",
+          "outcome": "管理プレーンと互換性を確認",
+          "explain": "サポート対象リリースであることは必要ですが、管理対象インベントリやライフサイクルの管理元は特定できません。両方を確認してからホスト構成を検証します。"
+        }
+      ]
+    },
+    "evidence": {
+      "prompt": "対象の vCenter が確認され、ホストはクラスター互換性レビューに合格しました。追加を完了する前に変更責任者が記録すべき内容は何ですか。",
+      "choices": [
+        {
+          "label": "3 台すべてがオンラインで、リリース番号が一致したことだけを記録する。",
+          "verdict": "avoid",
+          "outcome": "重要な構成証拠が不足",
+          "explain": "オンライン状態とリリースの一致だけでは、ライフサイクルの整合性やクラスター構成の健全性は確認できません。"
+        },
+        {
+          "label": "対象クラスター、ライフサイクルの基準、ホスト構成の確認、追加後の健全性結果を変更チケットに記録する。",
+          "verdict": "best",
+          "outcome": "監査可能な基準を伴う追加",
+          "explain": "チケットに 3 台のホストと承認済みクラスターの対応関係が記録され、変更後に比較できる証拠が残ります。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある誤り
 - 管理用 vCenter を特定する前にホストを追加する。先に Workload Domain と移行先クラスターを確認します。
 - ホストに到達できれば互換性があると思い込む。サポート対象のバージョン関係と相互運用情報を確認します。
 - イメージ方式とベースライン方式を混同する。vSphere 9 への更新前に必要な移行を計画します。
 - ホストのインストールだけで構成が完了したと考える。管理ネットワーク、ストレージ到達性、イメージ準拠を確認します。
 - イメージのコンポーネントとハードウェアサポートを無視する。サーバーモデルとベンダーアドオンを照合します。
 - 事前チェックに失敗しても続行する。ホストをワークロードに使用する前に原因を調査します。
+:::
 
-## 試験で問われる点
-
+:::exam-lens 試験で問われる点
 - ホストを管理すべき vCenter とクラスターを特定する。
 - ホストの追加や更新前に vCenter と ESX のバージョン関係を確認する。
 - vSphere 9 でイメージ方式のライフサイクル管理が必要なことを認識する。
 - vCenter のインベントリ所有権とクラスターのライフサイクル構成を区別する。
 - 準拠状況と事前チェックの結果から、本番利用の準備が整っているか判断する。
+:::
 
 ## まとめ
 

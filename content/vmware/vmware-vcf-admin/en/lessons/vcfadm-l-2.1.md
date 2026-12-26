@@ -23,11 +23,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional healthcare provider needs test environments for a new patient scheduling service. App teams open tickets for each virtual machine, network, and storage request. The queue delays testing by several days. The infrastructure lead proposes a self-service catalog, but the security team needs the same approval controls and audit records it uses today.
 
 The team should first define the service and its guardrails. Private cloud is a way to deliver shared infrastructure through controlled, on-demand services. It does not mean every request is automatically approved. VMware Cloud Foundation (VCF) provides an integrated platform that can support this operating model. The design still depends on the organization's workload, service requirements, and operating skills.
+:::
 
 ## What you need to know
 
@@ -83,21 +83,25 @@ The healthcare provider has a change window to publish its first development ser
 
 The team should not publish a service until it can explain who supports it and how to retire it. A catalog entry without an owner creates a new queue in a different place.
 
-## Common pitfalls
+:::predict The healthcare provider needs self-service test provisioning, central identity, network controls, and audit records. Which operating model fits the evidence, and what must remain centrally governed?
+A private cloud operating model fits because it can offer self-service provisioning while retaining central platform governance. Keep identity, network boundaries, service standards, and audit ownership explicit; self-service does not mean unmanaged infrastructure.
+:::
 
+:::warning Common pitfalls
 - Treating a virtualized environment as a private cloud by itself. Define the consumer service and the policies behind it.
 - Assuming self-service means unrestricted access. Expose a short list of approved choices and enforce identity and quotas.
 - Promising lower cost without measuring usage. Track utilization, idle systems, and the staff time spent fulfilling requests.
 - Applying one service to test and production workloads. Split services when approval, recovery, or data rules differ.
 - Forgetting lifecycle ownership. Decide who patches, backs up, scales, and deletes each class of resource.
 - Counting faster provisioning as the only success measure. Check policy exceptions, reliability, capacity, and audit evidence too.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish the private cloud service model from virtualization alone.
 - Identify when self-service with central policy controls addresses a workload requirement.
 - Relate VCF capabilities to service delivery without assuming that software alone defines the operating model.
 - Choose measures that show whether the service improves operations while retaining governance.
+:::
 
 ## Summary
 

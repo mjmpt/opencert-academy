@@ -1,16 +1,45 @@
 ---
 id: vcfadm-l-4.2a
 exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
 lang: ja
+objective_ids:
+- vmware-vcf-admin-4.2
 title: VCF Fleetの範囲と管理コンポーネントを説明する
 summary: 管理計画でクラスタ、ドメイン、インスタンス、Fleet、Private Cloudを区別します。
+scenario: An infrastructure team operates two VCF instances in separate regions. Leadership wants shared identity, lifecycle, license, and configuration
+  oversight while preserving workload-domain ownership. The administrator must identify the fleet boundary and the components that operate across
+  it.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/07/28/planning-a-successful-vmware-cloud-foundation-9-0-deployment/
+  title: Planning a Successful VMware Cloud Foundation 9.0 Deployment
+  checked: 2026-12-18
+  expect:
+  - a vcf fleet can be comprised of one or more vcf instances
+  - a single instance of vcf operations and a single instance of vcf automation
+  - each workload domain is built with its own vcenter server
+- url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modern-infrastructure-operations-vcf-9-0/
+  title: 'Operations in VMware Cloud Foundation 9.0: The Modern Way to Build and Manage Your Private Cloud'
+  checked: 2026-12-18
+  expect:
+  - a vcf fleet is a new vcf 9.0 term
+  - multiple instances of vcf can be deployed
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 インフラチームは別々のリージョンで2つのVCFインスタンスを運用しています。経営陣はWorkload Domainの所有権を維持しつつ、ID、ライフサイクル、ライセンス、構成を共通管理したいと考えています。管理者はFleet境界と複数環境に適用されるコンポーネントを特定します。
 
 VCF管理には入れ子になった複数の範囲があります。ESXホストがクラスタを構成し、vCenterが管理します。Workload Domainは独自vCenterの下に仮想インフラをまとめます。VCFインスタンスはManagement Domainを持ち、複数Workload Domainを含められます。VCF Fleetは1つ以上のVCFインスタンスをFleet管理下にまとめます。VCF Private Cloudは複数Fleetを含む、さらに広い利用/管理グループです。変更や所有者割当の前に対象範囲を確認します。
+:::
 
 ## 知っておくこと
 
@@ -64,21 +93,25 @@ Fleet操作の前に選択したFleetと影響対象VCFインスタンスを確�
 
 2つ目のインスタンスがインベントリに表示されてもFleetサービスが不完全なら、オンボーディング状態、ID統合、証明書、コンポーネント健全性を調査します。不完全なFleet登録を補うためにローカルドメインを変更しないでください。
 
-## よくある誤り
+:::predict 運用者が構成変更を適用しようとしたところ、名前が似たオブジェクトが2つ表示されました。それぞれ別のVCFインスタンス配下にあります。対象を選ぶ前に何を確認しますか？
+変更要求に記載されたVCFインスタンス、Workload Domain、オブジェクトの親範囲を照合し、対象の識別情報と変更権限を確認します。表示名だけで選ばず、正しい管理境界にあることを確かめてから変更します。
+:::
 
+:::warning よくある誤り
 - FleetとVCFインスタンスを同じ範囲の別名として扱う。
 - Fleet横断管理でWorkload DomainのvCenter境界がなくなると思う。
 - 対象Fleetとインスタンスを確認せずFleetレベル変更を適用する。
 - 中央接続とID信頼を検証せずリモートインスタンスを追加する。
 - 文書化された構成に反してFleetコンポーネントを重複させる。
 - リージョンと所有者を対応付けず似たインスタンス名/ドメイン名を使う。
+:::
 
-## 試験で確認する点
-
+:::exam-lens 試験で確認する点
 - クラスタ、Workload Domain、VCFインスタンス、Fleet、Private Cloudの関係を説明する。
 - Fleetレベルで動作するコンポーネントと管理機能を特定する。
 - 共有管理サービスとインスタンス/Workload Domainリソースを区別する。
 - Fleetまたはインスタンス変更の前に対象範囲を確認する。
+:::
 
 ## まとめ
 

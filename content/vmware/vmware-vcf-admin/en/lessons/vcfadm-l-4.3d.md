@@ -23,11 +23,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 During a payroll processing window, users report intermittent failures. The platform operator sees a health finding for a workload-domain component and an application monitoring view shows a rise in response time. The incident lead must decide whether to restart a component, roll back a recent change, or gather more evidence. Payroll has a narrow processing window, so an unnecessary platform action could extend the outage.
 
 Health, diagnostics, and application monitoring provide different evidence. Health assessment highlights conditions that may need attention. Diagnostics help narrow the condition to a component, object, or dependency. Application monitoring relates infrastructure behavior to a service or application view. None of these replaces incident ownership or proves root cause alone. The operator should work from service impact toward the relevant infrastructure, keeping scope and time aligned.
+:::
 
 ## What you need to know
 
@@ -84,21 +84,27 @@ The payroll application reports longer response times during a maintenance windo
 
 This approach prevents a platform symptom from being mistaken for the whole incident. It also avoids declaring success solely because a health indicator changed color. The operational outcome is a verified service state, supported by infrastructure and application evidence.
 
-## Common pitfalls
+Before accepting a quiet chart as evidence, check the collection interval and look for missing samples. Compare the affected transaction with another application on the same host and a payroll transaction on another host. This separates shared infrastructure from a dependency that follows payroll across hosts.
 
+:::predict Which evidence should lead the next step? At 09:12 payroll errors begin, at 09:18 a host health finding appears, and peer workloads show no matching latency. Should the team remediate the host immediately?
+No. Preserve the timeline and investigate payroll-specific dependencies alongside the host signal. The later, isolated finding is not enough to explain the earlier application errors.
+:::
+
+:::warning Common pitfalls
 - Treating a health summary as a root-cause diagnosis. Open details and follow dependencies.
 - Restarting a component because a recommendation exists. Check impact, prerequisites, and rollback first.
 - Comparing health and application signals from different time ranges. Align the interval and collection freshness.
 - Assuming an application view fully maps to VCF inventory. Confirm object relationships and integration coverage.
 - Closing an incident when platform health recovers but service checks still fail. Verify the business outcome.
 - Running disruptive diagnostics during a critical window without approval. Use read-only evidence first where appropriate.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Interpret health status as an investigation entry point and confirm its scope and freshness.
 - Use diagnostics and object relationships to test infrastructure hypotheses.
 - Correlate application impact with platform evidence without claiming unsupported causation.
 - Select safe next actions and verify service recovery after remediation.
+:::
 
 ## Summary
 

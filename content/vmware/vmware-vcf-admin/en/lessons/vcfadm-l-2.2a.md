@@ -23,11 +23,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An infrastructure team has a change window to add three ESX hosts to a VMware Cloud Foundation (VCF) workload cluster. The hosts have been installed and inventoried. The ticket does not identify which vCenter Server will manage them or whether the cluster is managed with an image or legacy baselines. The change lead needs to confirm both points before the hosts join production capacity.
 
 This is a compute management decision, not just a host installation task. A host must be compatible with its vCenter and cluster lifecycle configuration. The team should verify the management relationship, target version, and image model before it changes the cluster.
+:::
 
 ## What you need to know
 
@@ -84,22 +84,72 @@ The team prepares the three hosts in a change record before adding them:
 
 The change owner then records the final host versions and cluster compliance state. This makes later lifecycle work easier to audit and troubleshoot.
 
-## Common pitfalls
+:::predict Three ESX hosts show a supported release, but the ticket does not name their managing vCenter or cluster lifecycle method. Is the release check enough to add them?
+No. Confirm the intended vCenter and cluster lifecycle model first, then verify compatibility and host configuration against that control plane. A supported version alone does not establish that the hosts belong in this cluster.
+:::
 
+```oca-lab
+{
+  "id": "vcfadm-22a-host-readiness",
+  "type": "branch",
+  "title": "Gate ESX host admission",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "The three hosts report a supported release, but the ticket omits their managing vCenter and cluster lifecycle method. Choose the next administrative action.",
+      "choices": [
+        {
+          "label": "Add the hosts to the first reachable vCenter and resolve lifecycle warnings later.",
+          "verdict": "avoid",
+          "outcome": "Inventory ownership is guessed",
+          "explain": "This can place hosts under the wrong control plane and create avoidable lifecycle drift. Reachability is not evidence of intended ownership."
+        },
+        {
+          "label": "Verify the target vCenter and lifecycle method, then compare host versions and configuration against that cluster before admission.",
+          "next": "evidence",
+          "verdict": "best",
+          "outcome": "Control plane and compatibility are established",
+          "explain": "A supported release is necessary but does not identify the managing inventory or lifecycle authority. Confirm both, then validate the host configuration."
+        }
+      ]
+    },
+    "evidence": {
+      "prompt": "The intended vCenter is confirmed and the hosts pass the cluster compatibility review. What should the change owner record before completing admission?",
+      "choices": [
+        {
+          "label": "Record only that all three hosts are online because their release number matched.",
+          "verdict": "avoid",
+          "outcome": "Key configuration evidence is missing",
+          "explain": "Online state and release match do not show lifecycle alignment or a healthy cluster configuration."
+        },
+        {
+          "label": "Record the target cluster, lifecycle baseline, host configuration checks, and post-add health result in the change ticket.",
+          "verdict": "best",
+          "outcome": "Admission has an auditable baseline",
+          "explain": "The ticket now ties the three hosts to the approved cluster and captures evidence that can be compared after the change."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Adding a host before identifying the managing vCenter. Confirm the workload domain and destination cluster first.
 - Assuming a reachable host is a compatible host. Check the supported version relationship and interoperability data.
 - Mixing image-based and baseline lifecycle assumptions. Plan the required transition before upgrading to vSphere 9.
 - Treating host installation as complete configuration. Verify management networking, storage reachability, and cluster image compliance.
 - Ignoring image components and hardware support. Check the full desired image against the server model and vendor add-ons.
 - Continuing after a pre-check failure. Investigate the failed condition before admitting the host to workloads.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify which vCenter and cluster should manage a host.
 - Check the vCenter and ESX version relationship before adding or upgrading hosts.
 - Recognize the image-based lifecycle requirement in vSphere 9.
 - Separate vCenter inventory ownership from cluster lifecycle configuration.
 - Use compliance and pre-check results to decide whether a host is ready for production.
+:::
 
 ## Summary
 

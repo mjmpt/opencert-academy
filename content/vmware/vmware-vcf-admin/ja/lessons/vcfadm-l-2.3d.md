@@ -1,16 +1,46 @@
 ---
 id: vcfadm-l-2.3d
 exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
 lang: ja
-title: "耐障害性を満たす vSAN ストレージポリシーを設定する"
-summary: "アプリケーションの障害要件をポリシーに反映し、準拠状況と容量への影響を確認します。"
+objective_ids:
+- vmware-vcf-admin-2.3
+title: 耐障害性を満たす vSAN ストレージポリシーを設定する
+summary: アプリケーションの障害要件をポリシーに反映し、準拠状況と容量への影響を確認します。
+scenario: A finance team hosts a reporting database on vSAN. The service owner asks that the database survive a host failure, while the infrastructure
+  team is planning capacity for a second site. The administrator must decide which protection belongs in the VM storage policy and which needs
+  an application or site-level design.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/10/28/application-versus-infrastructure-level-high-availability-with-vsan-in-vmware-cloud-foundation/
+  title: Application Versus Infrastructure-Level High Availability with vSAN in VMware Cloud Foundation
+  checked: 2026-12-18
+  expect:
+  - vSAN ensures data reliability and availability
+  - vSAN can tolerate failures of discrete storage devices
+  - fault domain
+- url: https://blogs.vmware.com/cloud-foundation/2026/06/12/modernize-with-virtualized-storage/
+  title: Modernize with Virtualized Storage
+  checked: 2026-12-18
+  expect:
+  - vSAN uses these policies to define the storage characteristics
+  - tolerance of a single failure
+  - policies are not static
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 財務チームは vSAN 上でレポート用データベースを実行しています。サービス所有者はホスト障害後の復旧を求めています。インフラチームは災害復旧用のセカンドサイトも検討しています。管理者は VM ストレージポリシーで設定する保護と、アプリケーションまたはサイトレベルの設計が必要な保護を区別します。
 
 サービス所有者は「高可用性」と表現していますが、耐えるべき障害が定義されていません。vSAN ポリシーは VM オブジェクトのデータ耐障害性を定義できます。アプリケーションクラスター、vSphere HA、サイトレベル設計は、それぞれ復旧の別の部分を担います。一般的な名称ではなく、文書化した障害目標に合わせてポリシーを決めます。
+:::
 
 ## 知っておくべきこと
 
@@ -68,21 +98,25 @@ vSAN ポリシーはデータ配置と耐障害性を定義します。ミラー
 
 この計画はホストレベルポリシーでサイト全体を保護できるとは説明していません。現在のクラスターで保護される範囲と、別の設計が必要な範囲を記録しています。
 
-## よくある誤り
+:::predict レポート用データベースにはホスト障害への耐性が必要で、別サイトは検討段階です。ホストレベルの vSAN ポリシーでサイト復旧要件も満たせますか？
+いいえ。ホスト障害の目標に合うポリシーを選び、準拠状況と容量への影響を確認します。別サイトでの復旧は、要件が定義されテストされるまで、独立したサイトおよびアプリケーション復旧設計として扱います。
+:::
 
+:::warning よくある誤り
 - 「高可用性」を完全な要件と見なす。デバイス、ホスト、アプリケーション、サイトのどの障害か特定します。
 - VM ストレージの耐障害性がアプリケーションも再起動すると考える。vSphere HA とアプリケーション復旧を別々に確認します。
 - 必要なクラスター構成なしにサイト保護を選ぶ。サポート対象の stretched cluster 設計を確認します。
 - アーキテクチャ対応と容量影響を確認せずミラーリングまたは erasure coding を選ぶ。ポリシーとオーバーヘッドを検証します。
 - オブジェクト準拠を見ずにポリシーを適用する。変更後に VM とディスクの状態を確認します。
 - 再同期状況を見ずにメンテナンス中に複数ポリシーを変更する。容量と時間帯を先に計画します。
+:::
 
-## 試験で問われる点
-
+:::exam-lens 試験で問われる点
 - ワークロード障害目標をストレージポリシーとクラスター構成に結び付ける。
 - デバイス、ホスト、サイト、アプリケーションレベルの可用性を区別する。
 - アーキテクチャに対するサポート済みのデータ配置と耐障害性を選ぶ。
 - ポリシー変更の前後に準拠と容量を検証する。
+:::
 
 ## まとめ
 

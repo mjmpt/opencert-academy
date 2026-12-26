@@ -1,14 +1,41 @@
 ---
 id: vcfadm-l-4.3e
 exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
 lang: ja
-title: "VCF Network を運用、トラブルシューティングする"
-summary: "VCF Operations の可視性と段階的な障害調査で Network Service Incident を解決します。"
+objective_ids:
+- vmware-vcf-admin-4.3
+title: VCF Network を運用、トラブルシューティングする
+summary: VCF Operations の可視性と段階的な障害調査で Network Service Incident を解決します。
+scenario: An application team reports intermittent access to an internal service after a network change.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2026/02/06/why-vcf-9-0-improves-it-operations-and-management/
+  title: Why VCF 9.0 Improves IT Operations and Management
+  checked: 2026-12-18
+  expect:
+  - network operations
+  - transport nodes
+  - network metrics and properties
+- url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modernize-networking-in-vcf-9-0/
+  title: VMware Cloud Foundation 9.0 Networking Re-imagines the Cloud Operating Model for Private Clouds
+  checked: 2026-12-18
+  expect:
+  - agile operations and monitoring
+  - troubleshooting
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 Service Desk に、アプリケーション VM が内部 API に断続的に接続できないという Ticket が届きました。Application Owner は Network Change の後に発生したと報告しましたが、VM、Virtual Network、NSX Transport Path、Physical Uplink のどこが影響したか分かりません。当番管理者は VCF Operations の Network View を活用し、次の変更を行う前に根拠を集める必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -57,21 +84,74 @@ Network Incident では迅速な変更を求められます。まず現状を記
 
 この方法は観測と結論を分けます。Dashboard Alert は疑わしい Component の特定に役立ちます。Workload Test は Service が復旧したかを確認します。運用者は障害経路を説明し、修正が妥当な理由を提示できます。
 
-## よくある落とし穴
+失敗した接続の送信元、宛先、ポート、時刻を記録し、拒否カウンターが増えた通信と照合します。同じ規則が複数のアプリケーションに適用される場合があるため、合計値の増加だけでは失敗した要求を特定できません。
 
+:::predict Network 変更後、1つの Project で Deployment Probe が失敗します。DNS は正しい Address を返し、Gateway は応答し、宛先の Policy Counter は Deny を記録しています。Policy Match を確認する前に Route を広げるべきですか？
+いいえ。根拠は宛先での Enforcement を示しています。意図した Project Rule と記録された Match を比較し、不一致を確認してから承認済みの範囲限定修正を行います。
+:::
+
+```oca-lab
+{
+  "id": "vcfadm-l-4-3e-network-path",
+  "type": "branch",
+  "title": "ネットワーク障害の切り分け",
+  "prompt": "記録されたケースの根拠を使い、次に行う管理操作を選択してください。",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "障害が発生したクライアントは想定どおりのアドレスを解決し、承認済みのネットワーク変更後に宛先の Policy が拒否を記録しています。管理者は何を行うべきですか？",
+      "choices": [
+        {
+          "label": "Probe を成功させるために Route を拡張し、宛先の制御を無効にする。",
+          "verdict": "avoid",
+          "outcome": "原因が不明なまま宛先の保護が失われます。",
+          "explain": "意図しないポリシーの一致は経路変更では直りません。制御を外すとテスト条件も変わります。"
+        },
+        {
+          "label": "Policy の Match を意図した Project Rule と比較し、不一致を確認してから Scope を限定して変更する。",
+          "verdict": "best",
+          "next": "second",
+          "outcome": "拒否と対象プロジェクトの規則が対応付けられます。",
+          "explain": "宛先で記録された拒否は、Route に関する仮説より強い根拠です。広範な変更は制御境界を失わせます。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "新しい根拠：Rule は意図した Project に一致していますが、宛先 Service のローカル Health Check も失敗しています。次に何をするのが適切ですか？",
+      "choices": [
+        {
+          "label": "Network 構成を維持し、拒否の根拠を保全したうえで、Service Owner にローカル Health Check の調査を依頼する。",
+          "verdict": "best",
+          "outcome": "ローカルサービスの障害が担当者に引き継がれます。",
+          "explain": "Route と Policy の根拠は、さらなる Network 変更を正当化しません。ローカル Service の兆候はその Owner が調査する必要があります。"
+        },
+        {
+          "label": "Application Probe が成功するまで Network の編集を繰り返す。",
+          "verdict": "avoid",
+          "outcome": "ローカルの確認は失敗したままです。",
+          "explain": "ローカルの障害はプロジェクトネットワークを通らずに発生します。再度ネットワークを変更する前にサービスを調査します。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - Dashboard が正常なら Application Flow も動くと考える。実際の Source から Destination への Transaction を試します。
 - すべての Traffic が Edge Cluster を通ると思う。導入済み Topology に沿って経路を確認します。
 - Source、Destination、Protocol、Scope を特定する前に Firewall Rule を変更する。先に Flow 情報を集めます。
 - DNS または Destination Service の停止を Network のせいにする。各層を個別に試します。
 - 複数の変更を同時に行う。原因を切り分け、Rollback 手段を残します。
 - トラブルシューティングで広範な Traffic を取得する。Incident に必要な承認済み根拠のみを収集します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - VCF Operations View で Network Component と Metric を見つけます。
 - Workload、Logical Network、NSX、Edge、Physical Uplink、Destination の各層で障害を追います。
 - Monitoring Signal を Change と Application Evidence に関連付けます。
 - 制御された変更を行い、End-to-End で復旧を確認します。
+:::
 
 ## まとめ
 

@@ -1,14 +1,41 @@
 ---
 id: vcfadm-l-4.4c
 exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
 lang: ja
-title: "Provider Network と共有 Content を準備する"
-summary: "Organization Catalog の公開前に、Provider Network Service と再利用可能な Image を整えます。"
+objective_ids:
+- vmware-vcf-admin-4.4
+title: Provider Network と共有 Content を準備する
+summary: Organization Catalog の公開前に、Provider Network Service と再利用可能な Image を整えます。
+scenario: A provider is onboarding application teams and needs consistent images and network options across its service regions.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/06/17/unified-cloud-consumption-experience-with-vcf-9-0/
+  title: 'Private Cloud Redefined: Deliver a Unified Cloud Consumption Experience with VMware Cloud Foundation 9.0'
+  checked: 2026-12-18
+  expect:
+  - content libraries
+  - allocate it to one or more organizations
+  - content hub
+- url: https://blogs.vmware.com/cloud-foundation/2025/07/02/vmware-virtual-private-cloud/
+  title: 'VMware Virtual Private Cloud in VMware Cloud Foundation 9.0: A New Era of Private Cloud Networking'
+  checked: 2026-12-18
+  expect:
+  - source nat (snat) for outbound access from private networks
+  - virtual private cloud
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 Provider は Finance と Engineering をセルフサービス型のプライベートクラウドに追加します。両グループは承認済み VM Image を必要としますが、Finance のワークロードは制御された本番 Network を使い、Engineering は Sandbox Network を使います。基盤となる VCF Network はプラットフォームチームが運用しています。管理者は Automation でどの Network を公開するか、また vCenter ごとに一貫性のない Image Copy を作らずに信頼できる Content をどう配布するか判断します。
+:::
 
 ## 知っておくべきこと
 
@@ -55,21 +82,74 @@ Network と Content の変更は多くの Project に影響する可能性があ
 
 外部向け通信でプライベートワークロードに想定した変換後 Address を使う場合、Provider は Source NAT を必要とすることがあります。その場合も、適切な Firewall Rule を追加し、宛先までの経路を検証します。NAT Rule が成功しても通信許可が確認できたことにはなりません。Catalog に Network が見えても、必要な Service が機能する証明にはなりません。
 
-## よくある落とし穴
+利用開始時の受け入れテストを二つに分けます。対象プロジェクトの利用者が承認済みのイメージバージョンを選べるか確認します。次に、同じ利用者が展開先として許可されたネットワークを選べるかを調べます。結果を分けて記録すれば、プロバイダー側のどの依存先に問題があるかを特定できます。
 
+:::predict Library に承認済み Image がありますが、新しい Organization から見えません。Project には Network の選択肢が表示されています。最初に何を確認しますか？
+Library Content がその Organization に割り当てられ、公開されているか確認します。観測された事象は Project Network の障害を示していません。
+:::
+
+```oca-lab
+{
+  "id": "vcfadm-l-4-4c-provider-ready",
+  "type": "branch",
+  "title": "Provider のオンボーディング準備",
+  "prompt": "記録されたケースの根拠を使い、次に行う管理操作を選択してください。",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "承認済み Image は Content Library にありますが、新しい Organization から見えません。その Project には意図した Network の選択肢がすでに表示されています。管理者は何を行うべきですか？",
+      "choices": [
+        {
+          "label": "Project Network を変更する前に、Library Content の Organization への割り当てと公開状態を確認する。",
+          "verdict": "best",
+          "next": "second",
+          "outcome": "不足しているコンテンツの利用権限を確認できます。",
+          "explain": "根拠が示しているのは Content の可視性です。Network の公開範囲を広げても Library の割り当て問題は解決しません。"
+        },
+        {
+          "label": "Image を見えるようにするため、すべての Provider Network を Organization に公開する。",
+          "verdict": "avoid",
+          "outcome": "イメージが公開されないまま追加のネットワークが表示されます。",
+          "explain": "ライブラリの公開とネットワークの提供は別々に決めます。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "新しい根拠：Organization から Image が見えるようになりましたが、Project に承認済み Network の選択肢がないため、Deployment Request はまだ失敗します。次に何をするのが適切ですか？",
+      "choices": [
+        {
+          "label": "Provider Network の準備状態と、その Organization への Project 公開範囲を確認し、承認済みの選択肢をテストする。",
+          "verdict": "best",
+          "outcome": "対象ネットワークを含めて展開をテストできます。",
+          "explain": "可視性の問題は解決しました。新しい失敗は Image の完全性ではなく、Network の利用資格に関係します。"
+        },
+        {
+          "label": "Deployment の失敗は Image の破損を示すため、Image を置き換える。",
+          "verdict": "avoid",
+          "outcome": "正常なイメージを誤って交換しかねません。",
+          "explain": "イメージは表示されるようになりました。残るネットワーク要件は個別に検証します。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - Catalog の Network 名だけで接続性や分離が成立すると考える。実際の Network Service、Policy、経路を確認します。
 - NAT を Firewall の許可 Rule と考える。Address 変換と通信認可は別の機能です。
 - すべての Organization にすべての Content Library を見せる。テナント要件に基づいて割り当てます。
 - 所有者や更新手順のない Image を公開する。Baseline、レビュー担当、廃止手順を記録します。
 - 共有 Image を更新しても代表的ワークロードをテストしない。Boot、Network、DNS、アプリケーション動作を確認します。
 - 正本を決めずに Library を複製する。Content 管理と同期の方法を定義します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Organization に提供する Network Service の準備における Provider の役割を説明します。
 - Routing、NAT、Firewall Policy の役割を区別します。
 - 管理された Content 配布における Library と Content Hub の用途を説明します。
 - テナントと Project の範囲に合う Network と Image を選びます。
+:::
 
 ## まとめ
 

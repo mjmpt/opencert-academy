@@ -1,16 +1,44 @@
 ---
 id: vcfadm-l-4.2c
 exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
 lang: ja
+objective_ids:
+- vmware-vcf-admin-4.2
 title: Fleet証明書とパスワードを管理する
 summary: 集中証明書/パスワードビューを使い、信頼、依存関係、復旧確認を伴う変更を計画します。
+scenario: An audit finds certificates approaching expiration on several VCF components and a service account password nearing its rotation date.
+  The administrator must coordinate updates without breaking component communication or losing management access.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modern-infrastructure-operations-vcf-9-0/
+  title: 'Operations in VMware Cloud Foundation 9.0: The Modern Way to Build and Manage Your Private Cloud'
+  checked: 2026-12-18
+  expect:
+  - automatic renewals with multiple certificate authorities
+  - import externally signed certificates
+  - password status and management functionalities
+- url: https://blogs.vmware.com/cloud-foundation/2025/09/18/10-vmware-cloud-foundation-9-enhancements-simplifying-your-day-2-operations/
+  title: '10 VMware Cloud Foundation 9.0 Enhancements: Simplifying Your Day 2 Operations'
+  checked: 2026-12-18
+  expect:
+  - including new auto-renewal functionality
+  - in vcf 9.0, password management occurs in vcf operations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 監査で複数VCFコンポーネントの証明書期限が近く、サービスアカウントのパスワードもローテーション時期に近いと判明しました。管理者はコンポーネント通信を壊したり管理アクセスを失ったりせず更新を調整する必要があります。
 
 VCF 9はVCF Operationsに証明書とパスワード管理を集約します。中央で状態を把握すると保守計画が簡素化しますが、コンポーネント間の依存関係は残ります。更新が認証、API呼び出し、統合、信頼関係に影響することがあります。本番コンポーネントを変更する前に対象サービスを棚卸しし、置換証明書やパスワードの準備を確認します。
+:::
 
 ## 知っておくこと
 
@@ -62,8 +90,11 @@ VCF Operationsは管理コンポーネント証明書の21日後の期限と、�
 
 コンポーネントの証明書更新が成功してもピアが拒否する場合は、ピアのCA信頼チェーンと名前検証を調べます。パスワードローテーション後にバックアップジョブが失敗する場合は、再度ローテーションする前に利用者が古い資格情報を使っていないか確認します。依存関係を個別に修正して再試験します。
 
-## よくある誤り
+:::predict 6時間の変更時間帯で更新を予定しています。依存関係のある管理コンポーネントの1つが事前健全性チェックに失敗しました。次に取るべき対応は何ですか？
+承認済みの停止条件に従い、更新を開始せず失敗したチェックと依存関係を調査します。健全性が回復し、必要な検証と復旧余裕を含む変更計画を再承認するまで延期します。
+:::
 
+:::warning よくある誤り
 - 集中管理を、利用コンポーネントすべてが置換証明書を信頼する証拠とする。
 - サービスエンドポイント名に一致しないFQDN/SANの証明書をImportする。
 - スクリプト、統合、バックアップ、監視での利用を探さずパスワードをローテーションする。
@@ -71,13 +102,14 @@ VCF Operationsは管理コンポーネント証明書の21日後の期限と、�
 - 証明書、パスワード、ID設定を同時に変更し、個別検証をしない。
 - アカウントロックや利用者構成を調べず資格情報変更を繰り返す。
 - 期限切れ直前までCA、所有者、保守支援を依頼しない。
+:::
 
-## 試験で確認する点
-
+:::exam-lens 試験で確認する点
 - VCF Operationsによる集中証明書/パスワード管理を説明する。
 - 証明書ローテーション前にCA、信頼、名前、利用者、対応手順を確認する。
 - 依存サービスと承認済み秘密情報保管を考慮してパスワード変更を計画する。
 - 変更後にコンポーネント健全性と依存統合を検証する。
+:::
 
 ## まとめ
 

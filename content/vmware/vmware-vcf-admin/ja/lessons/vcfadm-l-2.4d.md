@@ -1,16 +1,47 @@
 ---
 id: vcfadm-l-2.4d
 exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
 lang: ja
+objective_ids:
+- vmware-vcf-admin-2.4
 title: VPCネットワークサービスとセキュリティサービスを構成する
 summary: DHCP、NAT、ファイアウォール、ロードバランシングをVPC接続モードに合わせます。
+scenario: A release team needs automatic addressing, outbound access to package repositories, inbound access to one published service, and separation
+  between application tiers. The VPC can use centralized external connectivity, but the service mode is not selected. The administrator must map
+  each requirement to a supported function and verify the service path.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/07/02/vmware-virtual-private-cloud/
+  title: 'VMware Virtual Private Cloud in VMware Cloud Foundation 9.0: A New Era of Private Cloud Networking'
+  checked: 2026-12-18
+  expect:
+  - dhcp and dhcp relay
+  - source nat (snat)
+  - gateway firewall
+  - vdefend distributed firewall
+- url: https://blogs.vmware.com/cloud-foundation/2025/06/25/vpc-centralized-network-connectivity-with-guided-edge-deployment/
+  title: 'VCF 9.0 Networking: VPC Centralized Network Connectivity with Guided Edge Deployment'
+  checked: 2026-12-18
+  expect:
+  - centralized active/standby
+  - vcf automation all apps and vcenter supervisor require centralized active/standby
+  - nsx lb l4-vip for supervisor/vks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 リリースチームは自動アドレス割り当て、パッケージリポジトリへの外向き接続、公開するサービスへの内向き接続、アプリケーション層の分離を必要としています。VPCは集中型外部接続を使用できますが、サービスモードは未選択です。管理者は各要件に対応する機能を決め、サービス経路を検証します。
 
 VCFのVPCネットワークは、サブネット接続とネットワーク/セキュリティサービスを組み合わせます。各サービスの役割は異なります。DHCPはアドレスを割り当て、NATはアドレスを変換します。ゲートウェイファイアウォールはゲートウェイトラフィックをフィルタリングし、Distributed Firewallはワークロード単位の分離を行います。ロードバランシングはアプリケーショントラフィックを公開し、振り分けます。Transit Gatewayのモードによって利用できるサービスが変わります。
+:::
 
 ## 知っておくこと
 
@@ -63,8 +94,11 @@ vDefend Distributed Firewall（DFW）は、ワークロードの仮想ネット�
 
 パッケージリポジトリへの接続に失敗した場合は、ゲスト経路、VPCゲートウェイ、Transit Gateway接続、外部経路、NATマッピング、ファイアウォールポリシーの順に調べます。この順序で不足する経路、変換、ポリシーの問題を切り分けられます。内向き接続では、選択したステートフルサービスに適した戻り経路であることと、外部アドレスが意図したブロックから割り当てられていることも検証します。
 
-## よくある誤り
+:::predict VPCではDHCP、外部パッケージリポジトリへの送信接続、アプリケーションの受信エンドポイント、階層分離が必要です。これらが単一のファイアウォール変更ではなく、個別のサービス要件であることを示す証拠は何ですか？
+要件にはアドレス割り当て、送信元変換、受信公開、東西トラフィックの分離が含まれます。それぞれDHCP、該当するNAT機能、ロードバランシングまたは公開接続、ワークロードファイアウォールポリシーに対応付けます。実装前に選択した集中型モードが各機能をサポートすることを確認します。Gateway Firewallのルールだけではアドレス割り当てもアプリケーション公開もできません。
+:::
 
+:::warning よくある誤り
 - NATをファイアウォールの許可ルールとして扱う。変換と認可は別の判断です。
 - リース管理者を確認せず、プラットフォームDHCPとリレーを併用する。
 - すべての東西分離にゲートウェイファイアウォールを使い、ワークロード単位のDFWを考慮しない。
@@ -72,13 +106,14 @@ vDefend Distributed Firewall（DFW）は、ワークロードの仮想ネット�
 - すべての接続モードでNSXまたはAviロードバランサーを利用できると思う。
 - Supervisorの文書化された要件に反して、アクティブ/アクティブを選択する。
 - 成功する通信だけを試験し、禁止する通信を確認しない。
+:::
 
-## 試験で確認する点
-
+:::exam-lens 試験で確認する点
 - DHCP、リレー、SNAT、1対1 NAT、ゲートウェイファイアウォール、DFW、ロードバランシングを区別する。
 - ゲートウェイファイアウォールをゲートウェイ通信に、DFWをワークロード分離に対応付ける。
 - 集中型サービスモードを選ぶ前に対応表を確認する。
 - アドレス割り当て、変換、経路、許可通信と拒否通信を検証する。
+:::
 
 ## まとめ
 

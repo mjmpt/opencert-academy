@@ -1,16 +1,44 @@
 ---
 id: vcfadm-l-4.2b
 exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
 lang: ja
+objective_ids:
+- vmware-vcf-admin-4.2
 title: Fleet IDと委任アクセスを管理する
 summary: 対象範囲、ロール対応、復旧アクセスを明確にして集中IDを構成します。
+scenario: A second VCF instance is joining a fleet. Operators need single sign-on, while regional teams must retain access only to their own workload
+  domains. The identity team is changing an identity source during a planned maintenance window.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modern-infrastructure-operations-vcf-9-0/
+  title: 'Operations in VMware Cloud Foundation 9.0: The Modern Way to Build and Manage Your Private Cloud'
+  checked: 2026-12-18
+  expect:
+  - single sign-on and centralized identity management
+  - supports diverse identity solutions
+  - identity source management
+- url: https://blogs.vmware.com/cloud-foundation/2025/07/28/planning-a-successful-vmware-cloud-foundation-9-0-deployment/
+  title: Planning a Successful VMware Cloud Foundation 9.0 Deployment
+  checked: 2026-12-18
+  expect:
+  - single sign-on and centralized identity management
+  - a single instance of vcf operations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 2つ目のVCFインスタンスがFleetに参加します。運用者はシングルサインオンを必要とし、リージョンチームは各自のWorkload Domainだけにアクセスする必要があります。IDチームは計画済み保守時間帯にIDソースを変更します。
 
 集中IDはVCFコンポーネント間のアクセス管理を簡素化しますが、すべての利用者にグローバル管理者権限を与えるという意味ではありません。アクセスを有効にする前にIDソース、認証経路、ロール対応、対象範囲を定義します。最小権限の運用アカウントを試験し、管理アクセスの復旧経路を記録します。
+:::
 
 ## 知っておくこと
 
@@ -66,8 +94,57 @@ Fleetは企業IDプロバイダーを使います。新しいリージョンプ�
 
 リージョン利用者がサインインできてもDomainを表示できない場合、資格情報をリセットする前に認可と対象範囲対応を調査します。Fleet利用者が認証できない場合はプロバイダー到達性、証明書有効性、DNS、時刻、サービス健全性を確認します。認証失敗と権限不足を区別し、誤ったチームにアクセス変更を依頼しないようにします。
 
-## よくある誤り
+:::predict 新たに統合したインスタンスでは中央IDサービスによる認証に成功しますが、委任された運用者はそのWorkload Domainを管理できません。調査ではどの違いを軸にしますか？
+認証と認可範囲を分けて調べます。ログイン成功はID確認が通ったことを示しますが、対象Domainに必要なロールが割り当てられた証拠にはなりません。グループ対応、ロール、スコープ、対象インスタンスとの関連を検証します。
+:::
 
+```oca-lab
+{
+  "id": "vcfadm-42b-delegated-access-branch",
+  "title": "委任アクセスを安全に追跡する",
+  "type": "branch",
+  "start": "authn",
+  "nodes": {
+    "authn": {
+      "prompt": "運用者は中央SSOでサインインできますが、Workload Domain wd-east でアクセス拒否になります。最初に何を確認しますか？",
+      "choices": [
+        {
+          "label": "想定されたIDであることを確認しながら、wd-east に対するマッピング済みロールとその範囲を調べる。",
+          "verdict": "best",
+          "outcome": "認証と認可の証拠を分けて確認できます。",
+          "explain": "サインイン成功は認証を示します。操作の拒否は、ロールマッピングまたはリソース範囲の問題を示しています。",
+          "next": "scope"
+        },
+        {
+          "label": "中央SSOを無効にし、広範なローカル管理者ロールを付与する。",
+          "verdict": "avoid",
+          "outcome": "拒否の原因を調べずにアクセス範囲を広げてしまいます。",
+          "explain": "ID経路を変更して広い権限を付与すると、既存マッピングに対象範囲がないのか判断しにくくなります。"
+        }
+      ]
+    },
+    "scope": {
+      "prompt": "ロールマッピングは存在しますが、範囲にはwd-westが設定されています。承認済みチケットにはwd-eastとあります。管理された次の手順は何ですか？",
+      "choices": [
+        {
+          "label": "再び拒否されないように、wd-eastと他のすべてのWorkload Domainを追加する。",
+          "verdict": "avoid",
+          "outcome": "ロールの範囲が依頼と最小権限の境界を超えます。",
+          "explain": "チケットで承認されているのはwd-eastだけです。無関係なドメインは承認済みアクセス範囲に含まれません。"
+        },
+        {
+          "label": "認可されたID管理者に、承認済みのwd-eastの範囲へマッピングを修正してもらい、アクセスを検証して復旧用アクセスを維持する。",
+          "verdict": "best",
+          "outcome": "ロール変更が承認済みリソース境界に一致します。",
+          "explain": "証拠から具体的な不一致が分かります。管理者を通じて該当マッピングを修正し、依頼された操作をテストします。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある誤り
 - SSO認証成功を利用者のコンポーネント権限が正しい証拠とみなす。
 - 利便性のため全IDグループをFleet管理者に対応させる。
 - すべてのVCFリリースでIDプロバイダー設定とプロトコルが同じと思う。
@@ -75,13 +152,14 @@ Fleetは企業IDプロバイダーを使います。新しいリージョンプ�
 - 復旧経路とロールバック計画を試験せずIDソースを変更する。
 - 最小権限レビューでネストグループと継承権限を無視する。
 - 緊急アカウントを文書化または監視しない。
+:::
 
-## 試験で確認する点
-
+:::exam-lens 試験で確認する点
 - Fleet管理における集中IDとSSOを説明する。
 - 認証と認可、ロール範囲を区別する。
 - 利用者をFleet、インスタンス、Workload Domainの責任へ対応させる。
 - 変更前にIDプロバイダー接続性と復旧方法を検証する。
+:::
 
 ## まとめ
 

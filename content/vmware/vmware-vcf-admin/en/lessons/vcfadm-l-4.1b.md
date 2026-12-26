@@ -23,11 +23,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A deployment team has a change window to create a VCF 9 instance. The host list is complete, but the network worksheet has two unresolved VLAN assignments and no confirmed DNS records. The team must decide whether the environment is ready to deploy.
 
 VCF deployment is an orchestrated workflow across physical hosts, vSphere, storage, network, identity, and management components. The installer cannot compensate for missing physical connectivity or inconsistent host data. Resolve design questions and validate inputs before the deployment window. A clean readiness review reduces retries that consume the maintenance period or leave inventory in a partial state.
+:::
 
 ## What you need to know
 
@@ -79,8 +79,58 @@ The team will deploy a new VCF instance with a four-host management cluster. Two
 
 If the change window arrives before DNS and storage are confirmed, move the deployment rather than substituting temporary values into the production design. Unplanned substitutions create records and dependencies that later lifecycle operations must preserve. A repeatable deployment begins with controlled inputs, not with improvised values in the wizard.
 
-## Common pitfalls
+:::predict The host list is complete, but two VLAN assignments and DNS records remain unconfirmed. Should the team use temporary values to preserve the change window?
+No. Hold deployment until the network and DNS inputs are confirmed and tested from the deployment network. Temporary substitutions can create persistent host and appliance dependencies. Retain the completed worksheet and validation evidence so the installer receives values aligned with physical connectivity and name services.
+:::
 
+```oca-lab
+{
+  "id": "vcfadm-41b-deployment-readiness-branch",
+  "title": "Decide whether the deployment inputs are ready",
+  "prompt": "Use the unresolved VLAN and DNS evidence to decide how to handle the change window.",
+  "start": "readiness-gate",
+  "nodes": {
+    "readiness-gate": {
+      "prompt": "The new VCF host list is complete, but two VLAN assignments and required DNS records are unconfirmed. What is the safe readiness decision?",
+      "choices": [
+        {
+          "label": "Mark the unresolved network and DNS inputs as blockers, confirm them with owners, and test resolution from the deployment network before running the installer.",
+          "verdict": "best",
+          "outcome": "The gate reflects actual dependencies",
+          "explain": "The host inventory does not establish physical connectivity or name-service readiness. The deployment guidance calls for planning and configuration checks, so these unresolved values are material blockers.",
+          "next": "evidence-review"
+        },
+        {
+          "label": "Enter temporary VLAN IDs and host names so the installer can begin during the reserved window.",
+          "verdict": "avoid",
+          "outcome": "Temporary values can become platform dependencies",
+          "explain": "Installer progress does not validate the physical switch configuration or DNS. Substitutions can persist in appliance and host configuration and complicate later operations."
+        }
+      ]
+    },
+    "evidence-review": {
+      "prompt": "The network owner confirms VLAN mappings and DNS records. Which evidence should the change record retain before deployment?",
+      "choices": [
+        {
+          "label": "Keep only a screenshot of the completed installer parameter page.",
+          "verdict": "avoid",
+          "outcome": "The parameter page does not prove dependency readiness",
+          "explain": "Entered values can still be wrong or unreachable. A screenshot does not establish DNS answers or that the physical VLAN assignments match the design."
+        },
+        {
+          "label": "Keep the reviewed network worksheet, forward and reverse resolution results from the deployment network, and confirmed owner sign-off with the other readiness checks.",
+          "verdict": "best",
+          "outcome": "The inputs can be traced and rechecked",
+          "explain": "The worksheet documents intended values, while resolver checks test the path the installer will use. Owner confirmation connects logical assignments to the physical environment."
+        }
+      ]
+    }
+  },
+  "type": "branch"
+}
+```
+
+:::warning Common pitfalls
 - Choosing an installer path before confirming whether the target is a new instance, a converted environment, or an imported workload domain.
 - Assuming hardware compatibility from ESX installation alone.
 - Reusing a four-host minimum from a new management-domain design for another pathway without checking its requirements.
@@ -88,13 +138,14 @@ If the change window arrives before DNS and storage are confirmed, move the depl
 - Using storage that has not been validated for path, permissions, capacity, and supported topology.
 - Mixing software versions or retaining unverified installation media.
 - Treating a completed worksheet as proof that physical network and storage teams have completed their work.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match deployment path to the current environment and intended VCF ownership.
 - Identify host, storage, network, name service, and software readiness checks.
 - Understand why management-domain minimums and pathway requirements must be verified for the chosen design.
 - Use an approved parameter worksheet and validation results before deployment.
+:::
 
 ## Summary
 
