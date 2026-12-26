@@ -2,9 +2,38 @@
 id: itil-l-5.2
 exam: itil5f
 lang: zh-hans
-title: "价值流映射与管理"
-summary: "解释映射与管理的目的、两者关系，以及有用地图的要素。"
+title: 价值流映射与管理
+summary: 解释映射与管理的目的、两者关系，以及有用地图的要素。
+exam_version: syllabus version 5.0 (February 2026), exam launched 12 February 2026
+objective_ids:
+- itil-5.2
+origin: ai-draft
+sources:
+- url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+  title: ITIL Foundation (Version 5) (PeopleCert)
+  checked: 2026-12-11
+  expect:
+  - Value Stream Mapping and Management
+  - identify, map, and manage value streams
+- url: https://www.peoplecert.org/help-and-support/faq-itil
+  title: ITIL FAQ (PeopleCert)
+  checked: 2026-12-11
+  expect:
+  - What is ITIL Foundation (Version 5) and who is it for?
+  - value system and guiding principles
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
+
+:::brief 案例重点
+一个医院出院团队在经历了一个冬季的推车等待后，在白板上绘制了其流程。这张图显示十二个步骤和三个队列，但无人记录时间、负责人，或出院摘要在哪里因纠正而被退回。两个月后，海报已过时，等待位于不同的位置。运营经理重新认真开展这项工作：以测量的步骤时间映射当前状态，商定未来状态，然后每周按流动衡量指标管理该流，使地图成为工作工具而不是墙面装饰。
+:::
 
 ## 场景
 
@@ -50,11 +79,11 @@ summary: "解释映射与管理的目的、两者关系，以及有用地图的�
 6. 每项变更后更新地图，使下一次约束决策使用新衡量指标。
 
 ```text
-trigger: decision to discharge
-steps: summary, pharmacy, transport, bed release (owners recorded)
-measure per step: work minutes, queue minutes, bounce back rate
-outcome measures: total flow time, discharges per day, readmission watch
-review: weekly, stream owner accountable
+医院出院价值流每周记分卡：
+- 流动时间：临床人员下达出院指令 -> 床位释放（基线 265 分钟 -> 当前 175 分钟）
+- 返工（完整准确率）：病区 -> 药房一次通过率（基线 62% -> 当前 91%）
+- 等待迁移：药房 -> 转运等待（16:00 交班时段升至 95 分钟）
+- 安全护栏：7 天内非计划再入院率保持稳定（不得过早让患者出院）
 ```
 
 请注意这些要素如何将海报转化为工具。负责人使步骤可行动，等待衡量指标暴露真正的约束，每周管理节奏使约束移动时地图保持诚实。这种关系对考试很重要：映射负责诊断，管理负责维持。那些赞扬一次性映射练习却从不评审流动的场景，描述的是不完整的价值流管理。
@@ -81,6 +110,129 @@ review: weekly, stream owner accountable
 - 列出地图要素，并将每个要素与它所支持的决策匹配。
 - 优先选择消除测量的约束，而不是笼统呼吁更快工作。
 
+
+:::predict 预测后再查看：服务请求从提出到完成要经过 7 个步骤，等待累计 265 分钟，实际处理只有 175 分钟。首要分析方向是什么？
+区分处理时间与等待时间，定位等待和返工来源，并验证改动是否缩短端到端交付时间且不损害质量。
+:::
+
+
+## 交互练习
+
+```oca-walkthrough
+{
+  "id": "itil-l-5-2-vsm-flow",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Value Stream Mapping & Management",
+  "title": "医院出院价值流：揭示隐性等待和返工循环",
+  "caption": "将工作时间与排队等待和退回返工分开，可以揭示出院流程的真正约束，帮助每周管理聚焦正确步骤。",
+  "trademark": "服务管理示意图。ITIL 是 PeopleCert 的注册商标。OpenCert Academy 与 PeopleCert 无关联，也未获其认可。",
+  "nodes": [
+    {
+      "id": "trig",
+      "role": "Trigger",
+      "label": "出院决定"
+    },
+    {
+      "id": "ward",
+      "role": "步骤 1（病区）",
+      "label": "出院摘要"
+    },
+    {
+      "id": "pharm",
+      "role": "步骤 2（药房）",
+      "label": "药品发放"
+    },
+    {
+      "id": "trans",
+      "role": "步骤 3（供应商）",
+      "label": "患者转运"
+    },
+    {
+      "id": "bed",
+      "role": "成果",
+      "label": "床位释放"
+    }
+  ],
+  "edges": [
+    {
+      "from": "trig",
+      "to": "ward",
+      "label": "等待 25 分钟"
+    },
+    {
+      "from": "ward",
+      "to": "pharm",
+      "label": "38% 退回"
+    },
+    {
+      "from": "pharm",
+      "to": "trans",
+      "label": "等待 95 分钟"
+    },
+    {
+      "from": "trans",
+      "to": "bed",
+      "label": "完成并结清"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. 以触发事件和当前实测状态为映射起点",
+      "note": "使用真实系统时间戳检查最近 20 例出院，而非凭猜测。分别记录每个步骤的实际工作分钟数和队列等待分钟数。",
+      "activeNodes": [
+        "trig",
+        "ward"
+      ],
+      "activeEdge": "trig->ward",
+      "states": {
+        "trig": "临床人员签署",
+        "ward": "工作 15 分钟 / 等待 25 分钟"
+      },
+      "badge": "没有实测时间的方框只是意见，不是流程图"
+    },
+    {
+      "label": "2. 揭示实测约束和返工循环",
+      "note": "测量发现，38% 的病区摘要因缺少签名而被药房退回，重新排队并增加 95 分钟以上的下游延迟。",
+      "activeNodes": [
+        "ward",
+        "pharm"
+      ],
+      "activeEdge": "ward->pharm",
+      "states": {
+        "pharm": "已发现返工循环"
+      },
+      "badge": "修复病区录入完整性可快速减少药房队列"
+    },
+    {
+      "label": "3. 纳入外部供应商和支持性交接",
+      "note": "将外部患者转运安排及其负责人和等待时间纳入映射，使外部瓶颈与医院内部病区的问题一样清晰可见。",
+      "activeNodes": [
+        "pharm",
+        "trans"
+      ],
+      "activeEdge": "pharm->trans",
+      "states": {
+        "trans": "已跟踪供应商 SLA"
+      },
+      "badge": "不把供应商纳入映射会掩盖消费者的真实等待"
+    },
+    {
+      "label": "4. 每周管理未来状态并跟踪约束迁移",
+      "note": "价值流负责人每周评审总流动时间、退回率和床位释放吞吐量，并在瓶颈从药房转移至转运时更新映射。",
+      "activeNodes": [
+        "trans",
+        "bed"
+      ],
+      "activeEdge": "trans->bed",
+      "states": {
+        "bed": "每周价值流管理评审"
+      },
+      "badge": "映射用于诊断，管理持续改善流动"
+    }
+  ]
+}
+```
+
 ## 摘要
 
 - 医院出院流：从所陈述的成果出发，明确负责人，并检查证明结果的记录。
@@ -89,3 +241,11 @@ review: weekly, stream owner accountable
 - **一张有用的价值流地图的要素**：一张可用的地图应显示触发事件、按顺序的每个步骤、每一步骤的负责人、队列规模或等待时间、工作时间、交接环节及其失败率，以及最终的成果衡量指标。
 - **未来状态设计跟随测量的约束**：当前状态被衡量后，团队设计一个攻击约束块的未来状态，用进入标准和工作限额保护它，并说明预期流动时间收益。
 - 只有当新检查与目标一致且证据已写入记录时，才关闭工单。
+
+
+
+:::exam-lens ITIL Foundation Version 5，目标 itil-5.2
+- 先识别场景中的责任人、目标成果、约束和证据。
+- 选择能端到端管理价值、风险和资源的方案。
+- 区分可观察的输出指标与消费者实际实现的成果。
+:::

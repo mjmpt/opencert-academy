@@ -2,9 +2,38 @@
 id: itil-l-1.3
 exam: itil5f
 lang: zh-hans
-title: "服务产品与服务互动"
-summary: "解释服务产品，以及连接提供方、消费者和合作伙伴的互动。"
+title: 服务产品与服务互动
+summary: 解释服务产品，以及连接提供方、消费者和合作伙伴的互动。
+exam_version: syllabus version 5.0 (February 2026), exam launched 12 February 2026
+objective_ids:
+- itil-1.3
+origin: ai-draft
+sources:
+- url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+  title: ITIL Foundation (Version 5) (PeopleCert)
+  checked: 2026-12-11
+  expect:
+  - Discover how value is co-created
+  - Value co-creation
+- url: https://www.peoplecert.org/help-and-support/faq-itil
+  title: ITIL FAQ (PeopleCert)
+  checked: 2026-12-11
+  expect:
+  - Who is ITIL (Version 5) aimed at overall
+  - continual improvement
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
+
+:::brief 案例重点
+一个设施与信息技术团队为区域办公室支持一项共享的打印和身份服务。办公室经理抱怨工单在团队之间反复弹跳，而供应商则表示其合同仅涵盖设备。用户经历登录失败、账户锁定，以及在工资发放周打印机故障。服务负责人必须用各方都能据此行动的语言描述该产品，说明谁提供什么、谁消费什么，以及每个交接环节在哪里可能损失时间或责任。
+:::
 
 ## 场景
 
@@ -50,11 +79,12 @@ summary: "解释服务产品，以及连接提供方、消费者和合作伙伴�
 6. 将说明发布到请求方和供应商都能阅读的位置，并从服务记录链接它。
 
 ```text
-offering: workplace sign in and printing for regional offices
-consumer outcome: staff work without access delay
-included: identity support, print repair, guided requests
-excluded: personal device repair (separate offering)
-handoff owner: service desk for user facing path
+区域办公室登录与打印服务说明
+- 服务使用者：区域办公室员工。
+- 预期成果：员工能及时登录系统并打印工资资料。
+- 服务范围：排查身份验证故障、开通打印队列访问权限、安排硬件供应商上门。
+- 范围以外：员工家中的个人打印机。
+- 交接责任：服务台负责全程联系用户并跟踪升级时限。
 ```
 
 该说明通过将设备维修与更广的工作场所成果分开，解决了供应商争议。交接负责人负责用户路径，即使由专家团队完成维修工作。考试场景奖励这种区分，因为它表明责任所在，同时不否认合作伙伴在服务内部完成了实际工作。
@@ -80,6 +110,106 @@ handoff owner: service desk for user facing path
 - 按每次互动固定提供方和消费者角色，而不是按部门组织图固定。
 - 选择负责交接的负责人，而不是最近的专家团队。
 
+
+:::predict 预测后再查看：供应商交付了门户，但员工仍须致电服务台才能完成访问申请。门户交付是否足以证明服务交付成功？
+不够。应从消费者角度检查服务交互是否让人顺利获得所需结果，并查明阻碍来自产品、流程还是支持安排。
+:::
+
+
+## 交互练习
+
+```oca-walkthrough
+{
+  "id": "itil-l-1-3-interactions",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Service Interactions",
+  "title": "通过明确负责的服务交互路径减少工单退回",
+  "caption": "当角色、交接证据和面向用户的单点责任连接服务提供方、内部团队及签约供应商时，价值才能顺畅流动。",
+  "trademark": "服务管理示意图。ITIL 是 PeopleCert 的注册商标。OpenCert Academy 与 PeopleCert 无关联，也未获其认可。",
+  "nodes": [
+    {
+      "id": "user",
+      "role": "消费者",
+      "label": "区域员工"
+    },
+    {
+      "id": "desk",
+      "role": "交接负责人",
+      "label": "服务台"
+    },
+    {
+      "id": "idteam",
+      "role": "内部提供方",
+      "label": "身份团队"
+    },
+    {
+      "id": "vendor",
+      "role": "供应商",
+      "label": "打印供应商"
+    }
+  ],
+  "edges": [
+    {
+      "from": "user",
+      "to": "desk",
+      "label": "统一受理"
+    },
+    {
+      "from": "desk",
+      "to": "idteam",
+      "label": "身份验证"
+    },
+    {
+      "from": "idteam",
+      "to": "vendor",
+      "label": "设备派修"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. 消费者通过清晰的服务入口提出需求",
+      "note": "区域员工在发薪周遇到打印登录故障时，通过已公布的办公服务入口报告，无需猜测该找 IT 还是设施部门。",
+      "activeNodes": [
+        "user",
+        "desk"
+      ],
+      "activeEdge": "user->desk",
+      "states": {
+        "user": "工资流程受阻",
+        "desk": "负责用户处理路径"
+      },
+      "badge": "服务台对消费者处理路径端到端负责"
+    },
+    {
+      "label": "2. 结构化证据随内部交接传递",
+      "note": "服务台一次性记录用户 ID、打印机 ID 和登录错误代码，再按明确的升级时限转交身份团队。",
+      "activeNodes": [
+        "desk",
+        "idteam"
+      ],
+      "activeEdge": "desk->idteam",
+      "states": {
+        "idteam": "验证工牌或 SSO"
+      },
+      "badge": "清晰的交接证据避免反复询问已经着急的员工"
+    },
+    {
+      "label": "3. 签约供应商按约定范围维修硬件",
+      "note": "身份团队确认凭证有效后，设备故障按供应商合同派修，服务台同时跟踪办公室服务的整体恢复时间。",
+      "activeNodes": [
+        "idteam",
+        "vendor"
+      ],
+      "activeEdge": "idteam->vendor",
+      "states": {
+        "vendor": "维修硬件"
+      },
+      "badge": "设备合同支持服务供给，服务提供方对消费者成果负责"
+    }
+  ]
+}
+```
+
 ## 摘要
 
 - 共享工作场所产品说明：从所陈述的成果出发，明确负责人，并检查证明结果的记录。
@@ -88,3 +218,14 @@ handoff owner: service desk for user facing path
 - **产品围绕消费者需求打包**：服务产品围绕消费者需求设计，而不是围绕提供方的内部目录。
 - **消费者和提供方是角色，而不是建筑**：同一团队可以向上是提供方，向下是消费者。
 - 只有当新检查与目标一致且证据已写入记录时，才关闭工单。
+
+
+:::warning 常见管理误区
+- 服务提供方与消费者是交互中的角色，不能只按组织图固定。识别供应商和端到端服务责任人。
+:::
+
+:::exam-lens ITIL Foundation Version 5，目标 itil-1.3
+- 先识别场景中的责任人、目标成果、约束和证据。
+- 选择能端到端管理价值、风险和资源的方案。
+- 区分可观察的输出指标与消费者实际实现的成果。
+:::

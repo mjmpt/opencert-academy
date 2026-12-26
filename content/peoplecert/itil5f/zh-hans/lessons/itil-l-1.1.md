@@ -2,9 +2,38 @@
 id: itil-l-1.1
 exam: itil5f
 lang: zh-hans
-title: "产品与服务管理概念"
-summary: "以简明的运营术语定义产品、服务以及产品与服务管理。"
+title: 产品与服务管理概念
+summary: 以简明的运营术语定义产品、服务以及产品与服务管理。
+exam_version: syllabus version 5.0 (February 2026), exam launched 12 February 2026
+objective_ids:
+- itil-1.1
+origin: ai-draft
+sources:
+- url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+  title: ITIL Foundation (Version 5) (PeopleCert)
+  checked: 2026-12-11
+  expect:
+  - Digital product and service management concepts
+  - value creation
+- url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+  title: ITIL Foundation (Version 5) (itil.com)
+  checked: 2026-12-11
+  expect:
+  - A shared understanding of how value is defined and delivered
+  - Measurable performance and informed decision-making
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
+
+:::brief 案例重点
+一位服务台经理在三个团队用三种不同方式描述同一平台后启动了一次评审。应用团队称其为产品，因为他们构建和发布该产品。支持团队称其为服务，因为用户每天都依赖它。财务部门询问，为什么许可证成本记在产品名下，而人员成本却记在服务名下。经理需要一套共同定义，将所构建的东西、所体验的价值，以及使两者长期保持有用的管理工作区分开来，同时又不在每次讨论时都增加一层审批链。
+:::
 
 ## 场景
 
@@ -44,12 +73,13 @@ summary: "以简明的运营术语定义产品、服务以及产品与服务管�
 6. 最后将该页面链接到现行工单，使下一位评审人员阅读的是证据而非意见。
 
 ```text
-offering: payroll platform
-product: application, hosting tenant, reports
-service: pay run support, access help, incident recovery
-outcome: staff paid correctly on payday
-owner: service owner
-next review: end of quarter
+服务供给：工资平台
+产品：工资应用、报表模块、托管租户
+服务：发薪运行支持、访问管理、事件恢复
+成果：员工在发薪日准确收到工资
+资源：0.5 个全职当量的支持轮值、供应商许可费、人力资源数据源质量
+决策负责人：工资服务负责人
+下次生命周期评审：本季度末
 ```
 
 该备注将评审中混淆的层次区分开来。财务人员可以在不同行中看到产品成本和服务成本。支持人员可以看到他们的排班表保护了哪项成果。负责人一行终结了将受欢迎的产品当作受欢迎本身就证明价值的习惯。评审人员现在可以询问，成本或风险是否已经发生了足以改变决策的变化。
@@ -76,6 +106,152 @@ next review: end of quarter
 - 当场景涉及长期价值时，应拒绝止步于上线、采购或受欢迎程度的答案。
 - 当计划听起来毫无成本时，请选择写明负责人和稀缺资源的选项。
 
+
+:::predict 预测后再查看：工资平台正常运行率达到 99.95%，每天有 10,000 次登录，但团队仍需频繁手工修正账单。高可用率能证明服务价值很高吗？
+不能。可用率只是产品的技术输出，登录量也可能来自强制使用。应检查消费者是否以可接受的成本、风险和体验实现了目标成果。
+:::
+
+
+## 交互练习
+
+```oca-walkthrough
+{
+  "id": "itil-l-1-1-lifecycle",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Value Lifecycle",
+  "title": "产品与服务管理如何将构建决策连接到持续价值",
+  "caption": "价值创造要求从构想到退役都具备可衡量的成果和明确责任，而不只关注上线。",
+  "trademark": "服务管理示意图。ITIL 是 PeopleCert 的注册商标。OpenCert Academy 与 PeopleCert 无关联，也未获其认可。",
+  "nodes": [
+    {
+      "id": "plan",
+      "role": "决策",
+      "label": "范围与资源"
+    },
+    {
+      "id": "build",
+      "role": "创建",
+      "label": "产品发布"
+    },
+    {
+      "id": "run",
+      "role": "运营",
+      "label": "服务交付"
+    },
+    {
+      "id": "eval",
+      "role": "治理",
+      "label": "衡量与退役"
+    }
+  ],
+  "edges": [
+    {
+      "from": "plan",
+      "to": "build",
+      "label": "预算与负责人"
+    },
+    {
+      "from": "build",
+      "to": "run",
+      "label": "过渡"
+    },
+    {
+      "from": "run",
+      "to": "eval",
+      "label": "成果指标"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. 预先明确成果、负责人和稀缺资源",
+      "note": "在构建前记录人员、供应商费用和目标成果，避免计划假设员工时间没有上限。",
+      "activeNodes": [
+        "plan"
+      ],
+      "states": {
+        "plan": "负责人和预算已确定"
+      },
+      "badge": "避免支持交接没有经费"
+    },
+    {
+      "label": "2. 交付产品并过渡到正式服务",
+      "note": "缺少监测和运行手册的低成本构建，可能在上线后带来多年高昂的支持工作。",
+      "activeNodes": [
+        "build",
+        "run"
+      ],
+      "activeEdge": "build->run",
+      "states": {
+        "build": "应用已发布",
+        "run": "支持已就绪"
+      },
+      "badge": "产品只有融入持续服务才能创造价值"
+    },
+    {
+      "label": "3. 衡量成果并决定继续、改进或退役",
+      "note": "使用成本、风险、用户体验和成果等可衡量绩效，在整个生命周期内治理服务供给。",
+      "activeNodes": [
+        "run",
+        "eval"
+      ],
+      "activeEdge": "run->eval",
+      "states": {
+        "eval": "季度评审"
+      },
+      "badge": "价值由成果证明，而非上线喝彩或使用量证明"
+    }
+  ]
+}
+```
+
+```oca-lab
+{
+  "id": "itil-l-1-1-branch",
+  "type": "branch",
+  "title": "解决工资平台产品与服务责任分散的问题",
+  "prompt": "连续作出两项治理决策，建立可衡量的价值和清晰的生命周期责任。",
+  "trademark": "管理场景示例。ITIL 是 PeopleCert 的注册商标。",
+  "start": "n1",
+  "nodes": {
+    "n1": {
+      "prompt": "第 1 步：工程团队认为工资应用按期上线且没有发布缺陷，自己的管理工作就结束了。支持团队报告每次发薪都会收到 40 个紧急工单。服务台经理应提出什么建议？",
+      "choices": [
+        {
+          "label": "建立一份共享服务记录，由具名负责人统筹产品发布、持续支持、稀缺资源和发薪日成果",
+          "outcome": "有力的生命周期治理",
+          "verdict": "best",
+          "explain": "产品与服务管理涵盖构建、运营、改进和退役。将发布与持续支持成本及消费者成果联系起来，可以消除构建与运营脱节。",
+          "next": "n2"
+        },
+        {
+          "label": "批准独立预算，工程团队只跟踪上线指标，支持团队只跟踪工单数量",
+          "outcome": "加剧组织孤岛",
+          "verdict": "avoid",
+          "explain": "将构建指标与运营成果分开，会掩盖低成本上线带来的重复支持工作及其真实成本。"
+        }
+      ]
+    },
+    "n2": {
+      "prompt": "第 2 步：六个月后，所有员工都必须登录查看工资单，因此使用量很高。但手工绕行每月耗费 30 个员工工时，并可能导致申报延迟。财务部门询问平台是否创造了强劲价值。负责人应如何回答？",
+      "choices": [
+        {
+          "label": "报告称登录量高就证明价值高，并把变更推迟到明年",
+          "outcome": "把强制使用误当成价值",
+          "verdict": "avoid",
+          "explain": "受欢迎或强制使用都不能证明价值。运营成本上升、手工劳动和合规风险说明价值正在下降。"
+        },
+        {
+          "label": "提供可衡量的成果、成本、风险和员工工时证据，以决定改进或替换平台",
+          "outcome": "基于证据的生命周期决策",
+          "verdict": "best",
+          "explain": "ITIL Version 5 强调综合成本、风险、体验和可持续性的可衡量绩效与知情决策，以判断应继续、改进还是退役。"
+        }
+      ]
+    }
+  }
+}
+```
+
 ## 摘要
 
 - 产品与服务评审：从所陈述的成果出发，明确负责人，并检查证明结果的记录。
@@ -83,3 +259,14 @@ next review: end of quarter
 - **贯穿完整跨度的管理**：管理不是上线时的一次批准。
 - **货物、服务与资源一图看清**：许多产品将货物与服务混合在一起。
 - 只有当新检查与目标一致且证据已写入记录时，才关闭工单。
+
+
+:::warning 常见管理误区
+- 产品正常不代表服务可靠；上线也不代表生命周期结束。用成果、成本、风险和体验验证价值，并明确负责人。
+:::
+
+:::exam-lens ITIL Foundation Version 5，目标 itil-1.1
+- 先识别场景中的责任人、目标成果、约束和证据。
+- 选择能端到端管理价值、风险和资源的方案。
+- 区分可观察的输出指标与消费者实际实现的成果。
+:::

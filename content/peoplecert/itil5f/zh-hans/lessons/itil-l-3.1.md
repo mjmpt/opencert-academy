@@ -2,9 +2,38 @@
 id: itil-l-3.1
 exam: itil5f
 lang: zh-hans
-title: "产品与服务生命周期"
-summary: "解释生命周期、其阶段，以及它在管理决策中的迭代使用。"
+title: 产品与服务生命周期
+summary: 解释生命周期、其阶段，以及它在管理决策中的迭代使用。
+exam_version: syllabus version 5.0 (February 2026), exam launched 12 February 2026
+objective_ids:
+- itil-3.1
+origin: ai-draft
+sources:
+- url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+  title: ITIL Foundation (Version 5) (PeopleCert)
+  checked: 2026-12-11
+  expect:
+  - The product and service lifecycle
+  - operation, delivery and support
+- url: https://www.peoplecert.org/help-and-support/faq-itil
+  title: ITIL FAQ (PeopleCert)
+  checked: 2026-12-11
+  expect:
+  - What is ITIL Foundation (Version 5) and who is it for?
+  - value system and guiding principles
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
+
+:::brief 案例重点
+一家交通管理机构运营一项乘客信息服务，该服务起初只是一个单城市试点。五年后，时刻表、警报、售票链接和无障碍指南来自不同供应商，没有团队能说出该服务生命周期中的下一阶段。一项重大时刻表变更迫使每周发布，但重大事件仍预期按季度规划周期处理。服务负责人必须展示完整生命周期，解释迭代在其中何处发生，并停止把每次发布都当作重启或危机。
+:::
 
 ## 场景
 
@@ -50,11 +79,12 @@ summary: "解释生命周期、其阶段，以及它在管理决策中的迭代�
 6. 将生命周期图发布在服务记录中，并在每次季度规划会议上评审它。
 
 ```text
-stages: discover, design, acquire/build, transition, operate/deliver/support, improve, retire
-weekly loop: data check, small release, notice, watch
-slow loop: accessibility, supplier terms, assurance
-retire candidates: duplicate alert channels
-owner: passenger information service owner
+交通平台生命周期治理记录：
+- 服务负责人：乘客信息服务负责人（对跨供应商事项负责）
+- 快速循环（每周）：时刻表数据源 -> 自动架构和回滚检查 -> 过渡 -> 正式服务
+- 受控循环（重大变更）：无障碍或供应商合同变更 -> 发现与设计 -> 完整就绪关卡
+- 反馈循环：每两周评审支持主题和漏发提醒日志，并反馈至设计待办
+- 退役行动：向用户通知后，计划在第 Q3 季度停用重复的旧短信提醒数据源
 ```
 
 该图终结了重启习惯。每周变更成为运营内部一项计划中的迭代，而不是季度危机。缓慢决策保留其保障路径。由于记录而非个人记忆承载了产品历史，阶段所有权在供应商变更后仍存续。
@@ -81,6 +111,128 @@ owner: passenger information service owner
 - 在所有阶段保持所有权和退役标准附着。
 - 在场景选项中拒绝仅单程的生命周期描述。
 
+
+:::predict 预测后再查看：产品已上线但没有明确支持负责人、监测指标或退役计划。生命周期管理是否已经结束？
+没有。生命周期涵盖发现、设计、构建或获取、过渡、运营支持、改进以及退役。上线只是其中一个阶段。
+:::
+
+
+## 交互练习
+
+```oca-walkthrough
+{
+  "id": "itil-l-3-1-lifecycle-flow",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Product and Service Lifecycle",
+  "title": "产品与服务生命周期中的迭代阶段",
+  "caption": "各阶段会根据运营反馈和风险重叠并迭代，而不是沿着僵化的直线只执行一次。",
+  "trademark": "服务管理示意图。ITIL 是 PeopleCert 的注册商标。OpenCert Academy 与 PeopleCert 无关联，也未获其认可。",
+  "nodes": [
+    {
+      "id": "disc",
+      "role": "阶段 1",
+      "label": "发现与设计"
+    },
+    {
+      "id": "build",
+      "role": "阶段 2",
+      "label": "获取与构建"
+    },
+    {
+      "id": "trans",
+      "role": "阶段 3",
+      "label": "过渡"
+    },
+    {
+      "id": "ops",
+      "role": "阶段 4",
+      "label": "运营、交付与支持"
+    },
+    {
+      "id": "ret",
+      "role": "阶段 5",
+      "label": "改进或退役"
+    }
+  ],
+  "edges": [
+    {
+      "from": "disc",
+      "to": "build",
+      "label": "已验证的范围"
+    },
+    {
+      "from": "build",
+      "to": "trans",
+      "label": "可运营的发布"
+    },
+    {
+      "from": "trans",
+      "to": "ops",
+      "label": "就绪关卡"
+    },
+    {
+      "from": "ops",
+      "to": "ret",
+      "label": "线上证据"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. 发现真实需求并明确约束",
+      "note": "投入工程或采购经费前，先验证乘客需求、无障碍法规和资金范围。",
+      "activeNodes": [
+        "disc"
+      ],
+      "states": {
+        "disc": "需求与设计已确定"
+      },
+      "badge": "阶段指标错误会导致审批错误"
+    },
+    {
+      "label": "2. 获取或构建可运营的增量",
+      "note": "构建时刻表数据源更新或采购合作方模块时，从第一天起就纳入监测、运行手册和回滚标准。",
+      "activeNodes": [
+        "disc",
+        "build"
+      ],
+      "activeEdge": "disc->build",
+      "states": {
+        "build": "增量已构建"
+      },
+      "badge": "项目会结束，生命周期责任仍将持续"
+    },
+    {
+      "label": "3. 安全过渡到正式使用",
+      "note": "让保证工作速度与风险相匹配：可逆的每周时刻表更新使用快速自动检查，重大的无障碍或合同变更则设置更深入的就绪关卡。",
+      "activeNodes": [
+        "build",
+        "trans",
+        "ops"
+      ],
+      "activeEdge": "trans->ops",
+      "states": {
+        "trans": "关卡已通过",
+        "ops": "正式服务"
+      },
+      "badge": "迭代速度与可逆性及风险相匹配"
+    },
+    {
+      "label": "4. 根据线上反馈迭代或退役重复渠道",
+      "note": "运营证据会反馈至发现与设计阶段以推动改进，也可能触发有计划地退役重叠的旧提醒渠道。",
+      "activeNodes": [
+        "ops",
+        "ret"
+      ],
+      "activeEdge": "ops->ret",
+      "states": {
+        "ret": "迭代或退役"
+      },
+      "badge": "退役冗余渠道可降低成本并减少用户困惑"
+    }
+  ]
+}
+```
+
 ## 摘要
 
 - 乘客信息生命周期图：从所陈述的成果出发，明确负责人，并检查证明结果的记录。
@@ -89,3 +241,14 @@ owner: passenger information service owner
 - **生命周期所有权超越项目结束而存续**：项目会结束，产品和服务持续存在。
 - **生命周期防止无人负责的所有权**：当构建团队在上线时解散、运营者继承未经文档记录的选择时，便会出现无人负责的孤儿服务。
 - 只有当新检查与目标一致且证据已写入记录时，才关闭工单。
+
+
+:::warning 常见管理误区
+- 迭代不等于跳过治理。根据可逆性、失败后果和反馈速度匹配验证深度与审批路径。
+:::
+
+:::exam-lens ITIL Foundation Version 5，目标 itil-3.1
+- 先识别场景中的责任人、目标成果、约束和证据。
+- 选择能端到端管理价值、风险和资源的方案。
+- 区分可观察的输出指标与消费者实际实现的成果。
+:::

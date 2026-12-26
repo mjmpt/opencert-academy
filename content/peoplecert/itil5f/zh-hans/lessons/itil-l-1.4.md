@@ -2,9 +2,38 @@
 id: itil-l-1.4
 exam: itil5f
 lang: zh-hans
-title: "价值与价值共创"
-summary: "解释价值及其组成部分，并说明提供方和消费者如何共同创造价值。"
+title: 价值与价值共创
+summary: 解释价值及其组成部分，并说明提供方和消费者如何共同创造价值。
+exam_version: syllabus version 5.0 (February 2026), exam launched 12 February 2026
+objective_ids:
+- itil-1.4
+origin: ai-draft
+sources:
+- url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+  title: ITIL Foundation (Version 5) (PeopleCert)
+  checked: 2026-12-11
+  expect:
+  - Discover how value is co-created
+  - Value co-creation
+- url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+  title: ITIL Foundation (Version 5) (itil.com)
+  checked: 2026-12-11
+  expect:
+  - A shared understanding of how value is defined and delivered
+  - Measurable performance and informed decision-making
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
+
+:::brief 案例重点
+一位报表服务负责人展示了一个由分析团队按精确规格构建的仪表板。经理们仍将数据导出到电子表格，手工修正合计，并将自己的版本发送给财务总监。构建满足了每项书面要求，但每月董事会材料包仍迟迟未到，而且没有人两次信任同一数字。负责人必须解释为什么一次正确交付只产生了很少的价值，以及在使用过程中消费者的实践如何保护或破坏提供方意图的收益。
+:::
 
 ## 场景
 
@@ -50,11 +79,11 @@ summary: "解释价值及其组成部分，并说明提供方和消费者如何�
 6. 在一个月度周期后重新衡量，以成果的及时性和电子表格退役作为证明。
 
 ```text
-outcome: trusted board pack on schedule
-provider contributes: clean data, guided checks, support
-consumer contributes: timely inputs, agreed review
-value risk: parallel spreadsheets, manual corrections
-proof: one number, on time, no private copies
+价值报告诊断（提供方与消费者共享记录）：
+- 目标成果：  每月按时交付一份可信的董事会报告
+- 提供方行动：公布公式来源，修复导出舍入问题，并安排结账周支持
+- 消费者行动：执行 T-2 输入截止时间，停止使用私人调整表格
+- 价值证据：  连续 2 个周期没有冲突总数，也没有并行报告表格
 ```
 
 评审将责备转化为联合实践清单。构建质量仍然重要，但它只是贡献之一。退役电子表格成为共同的证明点，因为它表明消费者在实际压力下信任该路径，并且提供方已消除变通办法存在的原因。
@@ -80,6 +109,11 @@ proof: one number, on time, no private copies
 - 将变通办法视为已实现价值的证据，而不是用户固执的表现。
 - 要求在正常压力下提供成果证据，而不是上线日的热情。
 
+
+:::predict 预测后再查看：仪表板显示平台达到 99.9% 可用率，但客户任务完成率下降且投诉增加。应把哪个信号当作价值判断的核心？
+应评估消费者是否实现目标成果，并结合成本、风险和体验。可用率是有用的输出指标，但单独不能证明共同创造了价值。
+:::
+
 ## 摘要
 
 - 报表价值评审：从所陈述的成果出发，明确负责人，并检查证明结果的记录。
@@ -88,3 +122,14 @@ proof: one number, on time, no private copies
 - **价值随时间判断，而不是在上线时判断**：价值评估会过期。
 - **没有成果的使用是弱证据**：高使用量可能表明依赖、义务或缺乏选择。
 - 只有当新检查与目标一致且证据已写入记录时，才关闭工单。
+
+
+:::warning 常见管理误区
+- 价值来自提供方与消费者的共同贡献。不要把技术输出、满意度或单一成本指标当成完整价值证据。
+:::
+
+:::exam-lens ITIL Foundation Version 5，目标 itil-1.4
+- 先识别场景中的责任人、目标成果、约束和证据。
+- 选择能端到端管理价值、风险和资源的方案。
+- 区分可观察的输出指标与消费者实际实现的成果。
+:::

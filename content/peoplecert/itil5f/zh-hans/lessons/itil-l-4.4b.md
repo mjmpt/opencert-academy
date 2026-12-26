@@ -2,9 +2,38 @@
 id: itil-l-4.4b
 exam: itil5f
 lang: zh-hans
-title: "价值链活动与衡量指标"
-summary: "解释能证明流动、成果和改进的价值链衡量指标。"
+title: 价值链活动与衡量指标
+summary: 解释能证明流动、成果和改进的价值链衡量指标。
+exam_version: syllabus version 5.0 (February 2026), exam launched 12 February 2026
+objective_ids:
+- itil-4.4
+origin: ai-draft
+sources:
+- url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+  title: ITIL Foundation (Version 5) (PeopleCert)
+  checked: 2026-12-11
+  expect:
+  - ITIL Value System
+  - value chain activities
+- url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+  title: ITIL Foundation (Version 5) (itil.com)
+  checked: 2026-12-11
+  expect:
+  - A shared understanding of how value is defined and delivered
+  - Measurable performance and informed decision-making
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
+
+:::brief 案例重点
+一家抵押贷款放款机构按本地产出衡量每个团队：已处理申请、已接听电话、已追踪文档。从申请到报价的总时间仍拉长到四十天，返工在团队之间循环，申请人放弃了他们形容为无声的旅程。质量负责人提议采用贯穿一项申请全过程的价值链衡量指标：流动时间、一次正确性、交接延迟、成果成功率和每项成功报价的成本，每月一起评审。
+:::
 
 ## 场景
 
@@ -56,11 +85,11 @@ summary: "解释能证明流动、成果和改进的价值链衡量指标。"
 6. 每月评审，并在增加本地容量之前为最大的交接延迟修复提供资金。
 
 ```text
-flow time: application to offer elapsed days
-handoff delay: waiting between activities
-first time correctness: pass without return
-outcome cost: total cost per successful offer
-experience: abandonment and silence complaints
+平衡的抵押贷款价值链记分卡（每月评审）：
+- 流动：端到端用时（目标不超过 15 天）| 交接等待占比（目标低于 35%）
+- 质量：首次提交正确率 -> 通过承保的比例（目标不低于 90%）
+- 成果：每份已完成贷款方案的成本（含返工和电话催办）
+- 体验：申请人放弃率，以及超过 3 个工作日没有更新的情况
 ```
 
 该衡量指标集将对话从团队投入转变为价值链行为。申请人体验的是一个流动，因此放款机构现在管理一个流动。证据表明主导四十天的是等待而非工作，因此最大的延迟修复在本地招聘之前获得资金。每项成功报价的成本阻止廉价返工冒充效率。
@@ -87,6 +116,11 @@ experience: abandonment and silence complaints
 - 以具名衡量指标负责人平衡流动、质量、成本和体验。
 - 在增加本地容量之前，先为最大的价值链延迟提供资金。
 
+
+:::predict 预测后再查看：发布次数增加，但等待时间、返工和客户失败率也上升。只提高发布频率是否等于价值链绩效改善？
+不等于。结合流动、质量、结果和风险指标评估活动，并追踪瓶颈与跨团队交接的影响。
+:::
+
 ## 摘要
 
 - 抵押贷款价值链衡量指标集：从所陈述的成果出发，明确负责人，并检查证明结果的记录。
@@ -96,3 +130,14 @@ experience: abandonment and silence complaints
 - **成对评审衡量指标，绝不单独评审**：成对评审可以避免经典的扭曲。
 - **衡量指标集需要平衡和负责人**：一套有用的价值链衡量指标集应平衡流动、质量、成果、成本和体验，每项衡量指标有一位负责人，并有能根据证据行动的评审节奏。
 - 只有当新检查与目标一致且证据已写入记录时，才关闭工单。
+
+
+:::warning 常见管理误区
+- 发布或活动数量不是价值。同时评估流动、质量、成果、体验、成本和风险。
+:::
+
+:::exam-lens ITIL Foundation Version 5，目标 itil-4.4
+- 先识别场景中的责任人、目标成果、约束和证据。
+- 选择能端到端管理价值、风险和资源的方案。
+- 区分可观察的输出指标与消费者实际实现的成果。
+:::

@@ -2,9 +2,39 @@
 id: itil-l-5.1
 exam: itil5f
 lang: zh-hans
-title: "价值流：核心、使能与复杂性"
-summary: "定义价值流，区分核心流与使能流，并将复杂性思维应用于工作流设计。"
+title: 价值流：核心、使能与复杂性
+summary: 定义价值流，区分核心流与使能流，并将复杂性思维应用于工作流设计。
+exam_version: syllabus version 5.0 (February 2026), exam launched 12 February 2026
+objective_ids:
+- itil-5.1
+origin: ai-draft
+sources:
+- url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+  title: ITIL Foundation (Version 5) (PeopleCert)
+  checked: 2026-12-11
+  expect:
+  - Value Stream Mapping and Management
+  - identify, map, and manage value streams
+- url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+  title: ITIL Foundation (Version 5) (itil.com)
+  checked: 2026-12-11
+  expect:
+  - The ITIL Value System and its role in translating opportunity and demand into
+    value
+  - The four dimensions shaping digital product and service management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
+
+:::brief 案例重点
+一家放款机构告诉信用团队更快速地工作，以缩短审批时间。审批时间几乎不动，因为延误存在于文档追踪、系统队列和团队之外的交接环节中。改进负责人将工作重新绘制为一条价值流：从首次接触到决策，一项请求所经历的步骤，加上提供数据、访问和专家检查的支撑流。只有到这时约束步骤才变得可见，也只有到这时，放款机构才能改善流动，而不是勉励员工。
+:::
 
 ## 场景
 
@@ -50,11 +80,12 @@ summary: "定义价值流，区分核心流与使能流，并将复杂性思维�
 6. 变更后重新衡量端到端流动时间，并使地图保持每周评审。
 
 ```text
-stream: loan application to decision
-core steps: intake, assessment, decision, offer
-Enabling steps: identity data, document service, credit bureau feed
-largest delay block: document chase between intake and assessment
-first change: completeness checklist at entry
+贷款审批价值流
+- 核心步骤：受理 -> 信用评估 -> 决策 -> 发出贷款要约。
+- 支持服务：KYC 身份核查、文件验证和征信机构 API。
+- 实测瓶颈：受理和评估之间反复补交文件，原因是输入资料不完整。
+- 首项改进：移交信用评估前必须检查文件是否齐全。
+- 预期成果：退件次数下降，借款人的总等待时间缩短，无须催促信贷审核员。
 ```
 
 该示例之所以有效，是因为第一项变更位于一个使核心流挨饿的使能步骤中。价值流思维通过跟随需求而非组织图来找到这类成因。它还解释了复杂性思维为何属于这里：流动时间的反馈在批量案例之后才到达，因此团队需要短测量周期，并有纪律地一次改变一个约束。
@@ -80,6 +111,11 @@ first change: completeness checklist at entry
 - 将延误追溯到导致它的流步骤，包括使能步骤。
 - 当场景混合两者时，区分映射证据与管理行动。
 
+
+:::predict 预测后再查看：关键审批人每周可用时间只有 12 小时，而新价值流预计需要 15 小时审批。能否仅通过增加自动通知解决？
+不能。应映射需求、步骤、等待和容量，检查瓶颈与约束，再与相关人员共同设计可行改进。
+:::
+
 ## 摘要
 
 - 贷款审批流：从所陈述的成果出发，明确负责人，并检查证明结果的记录。
@@ -88,3 +124,14 @@ first change: completeness checklist at entry
 - **复杂性思维改变工作流的管理方式**：复杂性思维将价值流视为一个系统，其中小变化可能产生不均衡的影响、反馈迟到，同一干预在不同环境中效果不同。
 - **在优化其步骤之前先优化该流**：如果约束位于别处，改善单个步骤可能使总流动时间不变。
 - 只有当新检查与目标一致且证据已写入记录时，才关闭工单。
+
+
+:::warning 常见管理误区
+- 价值流不是孤立流程图。显示触发、结果、步骤、等待、依赖和负责人。
+:::
+
+:::exam-lens ITIL Foundation Version 5，目标 itil-5.1
+- 先识别场景中的责任人、目标成果、约束和证据。
+- 选择能端到端管理价值、风险和资源的方案。
+- 区分可观察的输出指标与消费者实际实现的成果。
+:::

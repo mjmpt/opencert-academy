@@ -2,9 +2,39 @@
 id: itil-l-6.2
 exam: itil5f
 lang: zh-hans
-title: "AI 治理与能力"
-summary: "解释 AI 治理，并使用能力评估在价值体系内负责任地扩大 AI 使用。"
+title: AI 治理与能力
+summary: 解释 AI 治理，并使用能力评估在价值体系内负责任地扩大 AI 使用。
+exam_version: syllabus version 5.0 (February 2026), exam launched 12 February 2026
+objective_ids:
+- itil-6.2
+origin: ai-draft
+sources:
+- url: https://www.peoplecert.org/help-and-support/faq-itil
+  title: ITIL FAQ (PeopleCert)
+  checked: 2026-12-11
+  expect:
+  - AI governance does not operate in isolation
+  - Complexity-Ready ITIL (Version 5)
+  - automate work, enhance decision-making
+  - designing, delivering, managing, and improving
+- url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+  title: ITIL Foundation (Version 5) (ITIL)
+  checked: 2026-12-12
+  expect:
+  - product and service lifecycle
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
+
+:::brief 案例重点
+一家银行允许业务部门快速采用 AI 助手。一个季度内，一个部门未经评审就起草客户信函，另一个将合同数据送入未经批准的工具，第三个报告了无人能审计的良好时间节省。首席风险官没有禁止 AI。相反，银行建立了 AI 治理：已批准用例、数据规则、人类问责、风险分级，以及每个部门的能力证据。AI 使用继续，但每个部门现在必须证明其安全运行用例的能力，然后才能扩大范围。
+:::
 
 ## 场景
 
@@ -50,11 +80,11 @@ AI 治理活动分布在价值体系中。指导原则使使用与价值和风�
 6. 每季度评审登记册：退役失败用法、扩大已证明的用法、发布证据。
 
 ```text
-register: use case, owner, data, risk tier
-rules per tier: auto-run, review, sign-off
-capability baseline: accountability, data, tooling, skills, measurement
-weakest element funded first
-evidence: quality samples, incident log, quarterly review
+区域银行 AI 用例登记册（第 Q2 季度治理评审）：
+- UC-01 内部运营摘要：低风险 | 负责人：运营负责人 | 准确率 96% -> 扩大访问
+- UC-02 采购条款检查：中风险 | 负责人：法务负责人 | 已强制使用批准的端点 -> 继续监测
+- UC-03 客户贷款函件：高风险 | 负责人：信贷总监 | 已启用强制人工签字关卡
+- UC-04 抵押贷款建议助手：暂缓 | 数据薄弱且没有抽样 -> 扩展前先修复数据
 ```
 
 银行示例表明治理是使能者而不是刹车。分级规则使低风险起草能快速推进，而影响客户的用法则通过能力证据赢得信任。能力评估给出顺序：修复最薄弱的元素，用抽样证明它，然后扩大范围。这一顺序镜像了持续改进，使 AI 增长保持在价值体系之内而不是在其旁边。
@@ -80,6 +110,62 @@ evidence: quality samples, incident log, quarterly review
 - 将 AI 控制置于治理、价值链活动、实践和改进之中。
 - 要求登记册、抽样和评审作为信任的证据基础。
 
+
+:::predict 预测后再查看：AI 预测的准确率达到 96%，但数据漂移与审批责任不明。准确率足以证明治理有效吗？
+不足。明确数据、模型、人工监督和决策责任，监测偏差与风险，并设定可审计的升级和回退条件。
+:::
+
+
+## 交互练习
+
+```oca-lab
+{
+  "id": "itil-l-6-2-aigov-branch",
+  "type": "branch",
+  "title": "建立分级 AI 治理并评估能力就绪情况",
+  "prompt": "连续作出两项治理决策，在控制 AI 风险的同时不妨碍合理的业务价值。",
+  "trademark": "治理练习示例。ITIL 是 PeopleCert 的注册商标。OpenCert Academy 与 PeopleCert 无关联，也未获其认可。",
+  "start": "g1",
+  "nodes": {
+    "g1": {
+      "prompt": "第 1 步：得知一个团队把供应商合同粘贴到未经批准的公共工具中，另一个团队发送了未经审核的 AI 客户函件后，首席风险官应引入什么治理模式？",
+      "choices": [
+        {
+          "label": "建立统一的 AI 用例登记册，明确风险等级（低风险内部草稿与高风险客户或受监管输出），规定获准使用的数据，指定负责人，并在现有价值系统实践中抽样评审质量",
+          "outcome": "平衡且支持业务的 AI 治理",
+          "verdict": "best",
+          "explain": "分级治理既保护受监管数据和客户，又让低风险内部辅助快速推进，避免鲁莽暴露和影子 AI 绕行。",
+          "next": "g2"
+        },
+        {
+          "label": "无限期禁止全公司使用所有 AI 工具，直到新设的独立 AI 部门能逐条人工审批所有提示",
+          "outcome": "催生影子 AI 并阻碍价值实现",
+          "verdict": "avoid",
+          "explain": "一刀切禁令和集中逐条审批的瓶颈会促使团队转向未经批准的个人工具，同时阻断安全且可验证的效率提升。"
+        }
+      ]
+    },
+    "g2": {
+      "prompt": "第 2 步：某业务部门希望下月将 AI 助手扩展到受监管的抵押贷款建议领域。ITIL AI 能力评估显示工具良好、领导层积极，但数据质量差且从未抽样检查准确性。扩展决策应由什么原则指导？",
+      "choices": [
+        {
+          "label": "立即批准扩展，因为软件供应商的基准测试显示准确率为 96%，且领导层支持该项目",
+          "outcome": "扩展速度超过最薄弱能力环节",
+          "verdict": "avoid",
+          "explain": "供应商基准不能替代对自身数据质量和准确性的抽样检查。在数据薄弱时扩展会放大受监管领域的合规故障。"
+        },
+        {
+          "label": "暂缓扩展到受监管建议领域，先为最薄弱的能力项（数据质量和输出抽样）提供资源，只有线上证据确认表现安全后才扩大范围",
+          "outcome": "依据证据逐步提升能力",
+          "verdict": "best",
+          "explain": "ITIL AI 能力模型要求先强化评估中最薄弱的环节，包括问责、数据、工具、技能或衡量，再扩展到风险更高的用例。"
+        }
+      ]
+    }
+  }
+}
+```
+
 ## 摘要
 
 - 银行 AI 治理推广：从所陈述的成果出发，明确负责人，并检查证明结果的记录。
@@ -88,3 +174,11 @@ evidence: quality samples, incident log, quarterly review
 - **治理接入价值体系**：AI 治理活动分布在价值体系中。
 - **证据使 AI 使用值得信任**：值得信任的 AI 使用会产生证据：用例清单、风险分级决策、准确性抽样、AI 故障的事件记录和定期能力评审。
 - 只有当新检查与目标一致且证据已写入记录时，才关闭工单。
+
+
+
+:::exam-lens ITIL Foundation Version 5，目标 itil-6.2
+- 先识别场景中的责任人、目标成果、约束和证据。
+- 选择能端到端管理价值、风险和资源的方案。
+- 区分可观察的输出指标与消费者实际实现的成果。
+:::

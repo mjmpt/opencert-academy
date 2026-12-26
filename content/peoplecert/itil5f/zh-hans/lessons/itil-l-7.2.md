@@ -2,9 +2,39 @@
 id: itil-l-7.2
 exam: itil5f
 lang: zh-hans
-title: "ITIL 与 PRINCE2 及项目管理"
-summary: "解释为何项目管理在 ITIL 中重要，以及 PRINCE2 如何与产品和服务生命周期互补。"
+title: ITIL 与 PRINCE2 及项目管理
+summary: 解释为何项目管理在 ITIL 中重要，以及 PRINCE2 如何与产品和服务生命周期互补。
+exam_version: syllabus version 5.0 (February 2026), exam launched 12 February 2026
+objective_ids:
+- itil-7.2
+origin: ai-draft
+sources:
+- url: https://www.peoplecert.org/help-and-support/faq-itil
+  title: ITIL FAQ (PeopleCert)
+  checked: 2026-12-11
+  expect:
+  - works alongside frameworks such as PRINCE2
+  - governance, project management, and delivery frameworks
+  - What is ITIL Foundation (Version 5) and who is it for?
+  - value system and guiding principles
+- url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+  title: ITIL Foundation (Version 5) (ITIL)
+  checked: 2026-12-12
+  expect:
+  - product and service lifecycle
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
+
+:::brief 案例重点
+一个议会将一项案例管理升级资助为一个九个月项目，范围固定，并在上线时设有阶段关口。上线三个月后，服务团队发现新工作流与人员排班冲突，培训因预算平衡而被跳过，效益案例假定的效率无人衡量。项目按时交付了其产出。服务从未获得其成果。随后的评审将项目纪律和服务管理置于同一生命周期中：项目创建或变更服务，而服务管理证明该变更是否交付了价值。
+:::
 
 ## 场景
 
@@ -50,11 +80,12 @@ PRINCE2 提供一种结构化项目方法：组织、计划、风险和进展等
 6. 通过持续改进，将运营教训反馈到下一次项目简报中。
 
 ```text
-business case: service outcomes and measures
-stage gate evidence: readiness, training, support
-tolerances: cost, time, scope, quality bounds
-closing: products and risks to service owner
-benefits review: baseline versus live outcomes
+PRINCE2 与 ITIL 综合治理衔接（案件管理升级）：
+- 商业论证：记录当前案件周期和成本基线，并将项目论证与线上服务成果联系起来
+- 阶段关卡：培训、支持运行手册和轮班安排适配情况均为强制关卡交付物
+- 容差：成本、时间或范围阈值触发例外升级，避免以削弱可运营性来应对
+- 项目结项：将服务、开放风险登记册和效益评审计划正式移交服务负责人
+- 结项后：按基线开展 90 天和 180 天效益评审；将经验反馈至持续改进
 ```
 
 考试模式在于接缝工作。PRINCE2 以阶段、容忍度和负责角色控制有界项目工作。ITIL 确保变更后的服务落入一个受管理的生命周期，附带所有权、衡量指标和改进。在上线时止步的答案错过了这一搭配的要点，因为价值只有在运营运行该变更且效益证据确认商业案例时才出现。
@@ -80,6 +111,11 @@ benefits review: baseline versus live outcomes
 - 将故事完整走过关闭之后：移交至服务所有权和效益评审。
 - 将项目治理与服务成果和持续改进教训连接起来。
 
+
+:::predict 预测后再查看：项目提前两周且低于预算 5% 交付薪资平台，却删掉回滚测试并推迟服务台培训。项目结项时能宣称价值已实现吗？
+不能。项目输出不等于运营成果。服务负责人需确认运营准备就绪，并在上线后依据基线评估效益。
+:::
+
 ## 摘要
 
 - 议会案例管理升级：从所陈述的成果出发，明确负责人，并检查证明结果的记录。
@@ -88,3 +124,14 @@ benefits review: baseline versus live outcomes
 - **项目在移交时结束，服务证明价值**：互补性在于移交。
 - **治理连接项目和服务决策**：共同治理可避免项目和服务世界相互优化相抵。
 - 只有当新检查与目标一致且证据已写入记录时，才关闭工单。
+
+
+:::warning 常见管理误区
+- 项目交付输出，服务运营持续实现成果。结项前要移交责任，之后依据基线评估效益。
+:::
+
+:::exam-lens ITIL Foundation Version 5，目标 itil-7.2
+- 先识别场景中的责任人、目标成果、约束和证据。
+- 选择能端到端管理价值、风险和资源的方案。
+- 区分可观察的输出指标与消费者实际实现的成果。
+:::

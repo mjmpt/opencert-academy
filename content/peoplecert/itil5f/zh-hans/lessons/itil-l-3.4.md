@@ -2,9 +2,38 @@
 id: itil-l-3.4
 exam: itil5f
 lang: zh-hans
-title: "移交活动"
-summary: "解释将产品安全地移入实际使用的移交工作。"
+title: 移交活动
+summary: 解释将产品安全地移入实际使用的移交工作。
+exam_version: syllabus version 5.0 (February 2026), exam launched 12 February 2026
+objective_ids:
+- itil-3.4
+origin: ai-draft
+sources:
+- url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+  title: ITIL Foundation (Version 5) (PeopleCert)
+  checked: 2026-12-11
+  expect:
+  - The product and service lifecycle
+  - operation, delivery and support
+- url: https://www.peoplecert.org/help-and-support/faq-itil
+  title: ITIL FAQ (PeopleCert)
+  checked: 2026-12-11
+  expect:
+  - What is ITIL Foundation (Version 5) and who is it for?
+  - value system and guiding principles
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
+
+:::brief 案例重点
+一个学校集团在暑假期间将考试排课迁移到新平台。构建在五月通过测试，员工培训在六月完成，供应商在七月宣布就绪。八月注册随后暴露出教室数据缺失、无障碍检查未测试，以及服务台话术仍为旧系统编写。移交经理必须解释为什么测试功能从来不等于移交一项服务，以及哪些就绪证据本应决定上线日期。
+:::
 
 ## 场景
 
@@ -50,11 +79,12 @@ summary: "解释将产品安全地移入实际使用的移交工作。"
 6. 在注册期间每日配置早期生命支持，然后按成果衡量指标逐步减少。
 
 ```text
-gate evidence: data reconciled, accessibility passed, support trained
-peak test: registration volumes and scripts
-rollback: rehearsed trigger and owner
-supplier cover: confirmed for registration window
-early life: daily checks until outcomes stable
+考试排程重建后的过渡就绪检查清单：
+- 数据关卡：100% 的考场和考生表已核对，并由学校注册负责人签字
+- 高峰与无障碍：按报名高峰的 2 倍负载测试，并通过辅助屏幕阅读器检查
+- 支持关卡：新的服务台脚本已上线；演练最常见的 10 类事件
+- 回滚关卡：演练后备触发条件，并明确服务负责人拥有上线或暂停决定权
+- 早期支持：报名周每天召开早期生命支持会议；稳定 5 天后才逐步减少
 ```
 
 重建后的计划将就绪视为横跨各维度的证据。数据、人员、流程、技术和合作伙伴覆盖分别决定日期。早期生命支持将注册第一周转化为受监督的学习，而不是公开失败，这保护了学校在最紧张时刻对一项服务的信任。
@@ -81,6 +111,11 @@ early life: daily checks until outcomes stable
 - 演练回滚，并指明其触发器和负责人。
 - 按风险和使用峰值出资早期生命支持。
 
+
+:::predict 预测后再查看：新版本已部署，但服务台没有培训，回滚路径也未经演练。过渡阶段是否完成？
+没有。过渡要确认人员、信息、技术和支持准备就绪，并验证风险控制与回退安排。
+:::
+
 ## 摘要
 
 - 学校移交就绪关口：从所陈述的成果出发，明确负责人，并检查证明结果的记录。
@@ -89,3 +124,14 @@ early life: daily checks until outcomes stable
 - **移交从早期实际证据中学习**：早期生命支持存在的理由是，实际条件总能教给我们测试环境遗漏的东西。
 - **早期生命支持闭合回路**：早期生命支持在移交后提供高度关注：额外人员、快速缺陷分诊、每日成果检查，以及向构建者明确升级。
 - 只有当新检查与目标一致且证据已写入记录时，才关闭工单。
+
+
+:::warning 常见管理误区
+- 部署成功不等于过渡完成。培训、数据、支持、监测和回滚准备都要有验证证据。
+:::
+
+:::exam-lens ITIL Foundation Version 5，目标 itil-3.4
+- 先识别场景中的责任人、目标成果、约束和证据。
+- 选择能端到端管理价值、风险和资源的方案。
+- 区分可观察的输出指标与消费者实际实现的成果。
+:::

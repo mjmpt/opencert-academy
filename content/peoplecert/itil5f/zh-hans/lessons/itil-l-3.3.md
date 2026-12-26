@@ -2,9 +2,39 @@
 id: itil-l-3.3
 exam: itil5f
 lang: zh-hans
-title: "采购与构建活动"
-summary: "解释采购和构建产品，包括自建、购买和合作伙伴选择。"
+title: 采购与构建活动
+summary: 解释采购和构建产品，包括自建、购买和合作伙伴选择。
+exam_version: syllabus version 5.0 (February 2026), exam launched 12 February 2026
+objective_ids:
+- itil-3.3
+origin: ai-draft
+sources:
+- url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+  title: ITIL Foundation (Version 5) (PeopleCert)
+  checked: 2026-12-11
+  expect:
+  - The product and service lifecycle
+  - operation, delivery and support
+  - management practices
+  - official practice guides support consistent
+- url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+  title: ITIL Foundation (Version 5) (ITIL)
+  checked: 2026-12-12
+  expect:
+  - product and service lifecycle
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
+
+:::brief 案例重点
+一家物流集团必须更换各仓库的路线规划工具。一家供应商提供一款本地规则薄弱的标准产品，一个内部团队提议定制构建，一家区域合作伙伴建议为三个仓库改编其平台。财务看到三个价格，运营看到三种风险画像，发起人希望在任何人签字前，有一条能权衡成果适配、总成本、速度、技能和退出成本的决策规则。生命周期阶段是采购与构建，记录必须证明该选择。
+:::
 
 ## 场景
 
@@ -50,11 +80,12 @@ summary: "解释采购和构建产品，包括自建、购买和合作伙伴选�
 6. 只有当移交就绪、可运营性和退出条款同处一份记录时才签字。
 
 ```text
-options: standard product, custom build, partner platform
-cost span: licence/build, integration, training, support, exit
-fit test: local rules, legal limits, depot variation
-operability: monitoring, run books, trained support
-decision proof: pilot outcome and support load
+路线规划平台获取与构建出口记录：
+- 采购组合：为 9 个车场配置标准 SaaS 核心，并为 3 个车场采购合作方冷链模块
+- 生命周期成本：建立 3 年总拥有成本模型（许可、API 集成、培训和退出数据导出条款）
+- 定制：放弃 14 项旧电子表格习惯中的 12 项，只配置 2 项法定冷链规则
+- 可运营性：在试点中验证告警阈值、已测试的回滚方案（小于 15 分钟）和车场运行手册
+- 关卡规则：只有 14 天试点通过可运营性和派送 SLA 检查后，才开放多车场过渡
 ```
 
 该记录以生命周期判断取代比价购物。最便宜的许可证在集成和退出成本计入后可能落败。合作伙伴选项得到公平听证，因为改编深度和支持条款已明确。运营比供应商演示更信任试点证据。
@@ -80,6 +111,62 @@ decision proof: pilot outcome and support load
 - 通过配置纪律保护标准产品价值。
 - 在移交批准之前要求可运营性证据。
 
+
+:::predict 预测后再查看：自动化构建通过测试，但安全配置、回滚步骤和支持文档尚未验证。可以直接把变更视为可交付吗？
+不能。获取与构建活动要形成可验证的产品，并满足安全、质量和可运营性要求，之后才能安全过渡。
+:::
+
+
+## 交互练习
+
+```oca-lab
+{
+  "id": "itil-l-3-3-acquire-branch",
+  "type": "branch",
+  "title": "治理路线规划系统的自建、采购或合作决策",
+  "prompt": "连续作出两项获取与构建决策，保护整体生命周期价值和运营就绪状态。",
+  "trademark": "治理练习示例。ITIL 是 PeopleCert 的注册商标。OpenCert Academy 与 PeopleCert 无关联，也未获其认可。",
+  "start": "a1",
+  "nodes": {
+    "a1": {
+      "prompt": "第 1 步：现成 SaaS 供应商的首年许可费最低，但车场经理要求重写供应商的 14 个核心模块，使软件模仿旧电子表格的各种做法。服务负责人应建议什么？",
+      "choices": [
+        {
+          "label": "比较各方案的总生命周期成本，包括集成、培训、支持和退出成本；仅为真正的法规或成果要求配置标准产品，并在一个车场试点后再推广",
+          "outcome": "保护标准适配性和生命周期价值",
+          "verdict": "best",
+          "explain": "配置可以保留供应商支持和未来升级能力，同时如实计算生命周期总成本。单个车场试点能在签署多车场承诺前发现运营适配问题。",
+          "next": "a2"
+        },
+        {
+          "label": "立即签署首年最便宜的 SaaS 许可，并额外付费让供应商深度定制全部 14 个旧车场流程",
+          "outcome": "破坏升级路径并掩盖生命周期成本",
+          "verdict": "avoid",
+          "explain": "深度定制标准产品会妨碍未来升级、推高持续支持费用，并抹去采购标准软件的成本优势。"
+        }
+      ]
+    },
+    "a2": {
+      "prompt": "第 2 步：路线优化功能提前两周完成，但监测告警、车场支持运行手册和回滚流程都尚未构建或测试。工程团队希望下周一直接进入过渡阶段。你应如何决定？",
+      "choices": [
+        {
+          "label": "立即批准进入过渡阶段，因为所有功能都通过了单元测试，支持团队可以在上线后再编写运行手册",
+          "outcome": "将不可运营的服务交给过渡阶段",
+          "verdict": "avoid",
+          "explain": "功能齐全的构建若缺少监测、运行手册、访问控制或已测试的回滚方案，就会让上线日变成事件频发日。"
+        },
+        {
+          "label": "先暂缓出口关卡；除功能外，还要验证可运营性材料，包括监测仪表板、已测试的回滚方案、支持运行手册和经过培训的服务台交接",
+          "outcome": "落实内建可运营性",
+          "verdict": "best",
+          "explain": "获取与构建的交付物从一开始就包括可运营性和过渡就绪材料，而不只是可运行代码或已配置的界面。"
+        }
+      ]
+    }
+  }
+}
+```
+
 ## 摘要
 
 - 路线规划采购决策：从所陈述的成果出发，明确负责人，并检查证明结果的记录。
@@ -88,3 +175,11 @@ decision proof: pilot outcome and support load
 - **构建输出必须证明移交就绪**：构建工作产生的不仅仅是一个已配置的服务。
 - **构建工作从一开始就需要可运营性**：构建包括编码、配置、测试、文档、培训材料和运营就绪。
 - 只有当新检查与目标一致且证据已写入记录时，才关闭工单。
+
+
+
+:::exam-lens ITIL Foundation Version 5，目标 itil-3.3
+- 先识别场景中的责任人、目标成果、约束和证据。
+- 选择能端到端管理价值、风险和资源的方案。
+- 区分可观察的输出指标与消费者实际实现的成果。
+:::

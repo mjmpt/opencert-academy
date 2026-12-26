@@ -2,9 +2,38 @@
 id: itil-l-7.1
 exam: itil5f
 lang: zh-hans
-title: "ITIL 与 DevOps"
-summary: "解释 ITIL 和 DevOps 如何在产品与服务生命周期中互补。"
+title: ITIL 与 DevOps
+summary: 解释 ITIL 和 DevOps 如何在产品与服务生命周期中互补。
+exam_version: syllabus version 5.0 (February 2026), exam launched 12 February 2026
+objective_ids:
+- itil-7.1
+origin: ai-draft
+sources:
+- url: https://www.peoplecert.org/help-and-support/faq-itil
+  title: ITIL FAQ (PeopleCert)
+  checked: 2026-12-11
+  expect:
+  - works alongside frameworks such as PRINCE2
+  - governance, project management, and delivery frameworks
+- url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+  title: ITIL Foundation (Version 5) (itil.com)
+  checked: 2026-12-11
+  expect:
+  - The guiding principles that inform practical decision-making
+  - The practices that enable digital product and service delivery
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
+
+:::brief 案例重点
+一个软件集团每日发布构建，而服务运营仍运行每月变更委员会和纸质批准。发布顺利通过开发，然后在服务引入时停滞，因为监控、支持指导和回滚计划到达太晚。两位负责人不再争论谁的流程获胜。他们映射一个生命周期，其中 DevOps 实践为 ITIL 实践供能：流水线产生证据，运营设定服务目标，事件作为产品修复而非责备回流。
+:::
 
 ## 场景
 
@@ -50,11 +79,11 @@ DevOps 式所有权意味着产品团队将服务连同内置的监控、操作�
 6. 保持一位具名服务负责人对构建、运行和供应商部分的成果负责。
 
 ```text
-service objectives: availability, response, error budget
-pipeline evidence: tests, review, deploy history
-change decision: evidence plus risk tier
-feedback: incidents and problems into backlog
-review: delivery metrics with service outcomes
+DevOps 与 ITIL 联动发布约定：
+- 服务目标：结账 SLO 为 99.9%，并由服务负责人定义每月错误预算
+- 流水线证据：自动测试、安全扫描、同行评审和回滚均已验证
+- 变更规则：流水线通过且错误预算大于 20% 时，标准等级自动授权
+- 反馈循环：P1/P2 事件和问题记录自动关联至下一迭代的待办清单
 ```
 
 再次阅读这一模式：DevOps 在生命周期内部提供快速、有证据的反馈。ITIL 提供目标、治理和实践，将该反馈转化为可信的服务成果。场景奖励衔接点：证据进入变更、故障进入待办清单、目标进入测试。场景惩罚交接墙壁和流程竞争，因为两者都会减慢学习，而消费者感受到延迟。
@@ -80,6 +109,11 @@ review: delivery metrics with service outcomes
 - 优先选择共同所有权和联合目标，而非交接墙壁。
 - 将自动化与受治理的成果和阈值配对。
 
+
+:::predict 预测后再查看：团队每周发布 20 次，但忽略可靠性目标后结账失败翻倍。DevOps 与 ITIL 的协作缺了什么？
+缺少服务治理和可靠性控制，例如服务级别目标、错误预算、可运营性标准，以及问题管理对产品待办的反馈。
+:::
+
 ## 摘要
 
 - 软件集团发布停滞：从所陈述的成果出发，明确负责人，并检查证明结果的记录。
@@ -88,3 +122,14 @@ review: delivery metrics with service outcomes
 - **共同责任胜过交接墙壁**：DevOps 式所有权意味着产品团队将服务连同内置的监控、操作手册和支持就绪一起带入运营。
 - **自动化服务于受治理的成果**：流水线自动化擅长可重复的机械工作：构建、测试、部署和回滚。
 - 只有当新检查与目标一致且证据已写入记录时，才关闭工单。
+
+
+:::warning 常见管理误区
+- ITIL 与 DevOps 互补。高发布频率必须受服务目标、错误预算和可运营性约束。
+:::
+
+:::exam-lens ITIL Foundation Version 5，目标 itil-7.1
+- 先识别场景中的责任人、目标成果、约束和证据。
+- 选择能端到端管理价值、风险和资源的方案。
+- 区分可观察的输出指标与消费者实际实现的成果。
+:::
