@@ -89,10 +89,10 @@ result = chain.invoke({'evidence': 'passages go here', 'question': 'what changed
 
 薄いフレームワークグルーは、エンドポイント、インデックス、実験設定を明示的に保ち、失敗を点検可能にします。
 
-retrieverは正しいtextとdocument IDを返します。formatting stepがtext stringを結合してIDを捨てます。retrievalは成功しても応答に使えるcitationがありません。既知のdocumentを2件使ってformatterをtestし、各passageがpromptまでidentifier付きで届くことをassertします。同じidentifierとparsed responseを照合します。
+検索機能は正しい文章と文書IDを返します。書式処理の段階で文章を連結し、IDを捨ててしまいます。検索には成功しているのに、回答には利用できる出典情報がありません。既知の二つの文書を使って書式処理をテストし、各文章がプロンプトに届く時点でも識別子を保持していることを確認してください。解析後の回答も、同じ識別子と照合してください。
 
-:::predict マニュアル chain には Databricks model endpoint 呼び出し、vector index 照会、MLflow spans 出力が必要です。試作は外部 API キーをコードに直書きし、検索 trace がありません。最初に何を直すべきですか？
-対応する Databricks endpoint と検索器コンポーネントを使い、承認済み構成へ移して直書き認証情報を削除し、フレームワークの MLflow tracing 連携を有効化します。設計を拡張する前に小さなエンドツーエンド実行で chain、検索、モデル呼び出しの spans を確認します。
+:::predict マニュアル処理のチェーンでは、Databricksモデルエンドポイントを呼び出し、ベクトルインデックスを検索し、MLflowのスパンを出力する必要があります。試作では外部APIキーがコードに直書きされ、検索トレースもありません。最初に何を修正すべきですか？
+サポート対象のDatabricksエンドポイントと検索コンポーネントを使い、承認済みの設定を通じてコードに直書きされた認証情報を取り除き、フレームワークのMLflow tracing連携を有効にします。設計を拡張する前に、小規模な一連の実行でチェーン、検索、モデル呼び出しのスパンを確認します。
 :::
 
 :::warning よくある落とし穴

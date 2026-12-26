@@ -81,10 +81,10 @@ LIMIT 20;
 
 ライブログは、要求ごと根拠で検索、生成、運用故障を分けます。
 
-policy更新後に古い回答が出たとuserが報告します。承認済みidentifierと時間範囲を使ってrequestを特定します。処理したapplication versionと、利用可能recordにretrieved passageが含まれるかを調べます。questionとfinal answerだけのrecordでは、選択documentを特定できません。許可されたtrace evidenceでstale retrievalと誤ったsynthesisを区別します。不足した観測項目をlogging要件に記録し、追加fieldを収集する前にprivacy影響をreviewします。その判断に必要な証拠だけを保存します。
+方針更新後に古い回答が出たと利用者から報告されます。承認済みの識別子と時間範囲を使って要求を特定します。どのアプリケーション版が応答し、取得した段落を記録に含むか確認します。記録に質問と最終回答しかなければ、どの文書が選ばれたかを立証できません。許可された追跡記録の根拠を使い、古い検索結果と誤った要約を区別します。その判断に必要な観測項目の不足をログ要件として記録し、項目を追加収集する前にプライバシーへの影響を確認します。その判断に必要な根拠だけを保持します。
 
-:::predict corpus refresh後に古い回答が報告されました。endpoint logにはrequestはありますが、どのpassageがretrieved/citedされたか記録されていません。inference loggingで何を調べますか？
-live input、retrieved passage IDとversion、output、関連するtimingをtraceし、古い証拠がsource admission、index sync、retrieval、generationのどこから来たか判定します。所見をcorpus変更と結び、確認済みcaseをevaluationに追加します。
+:::predict コーパス更新後、利用者から古い回答が報告されました。エンドポイントのログには要求が記録されていますが、どの文章が検索または引用されたかは分かりません。推論ログからエンジニアは何を調べるべきですか。
+実際の入力、検索された文章の識別子と版、出力、関連する処理時間を追跡します。古い根拠が情報源の採用、索引同期、検索、生成のどこで生じたかを特定してください。調査結果をコーパスの変更と結び付け、確認済みの事例を評価セットに加えます。
 :::
 
 :::warning よくある落とし穴

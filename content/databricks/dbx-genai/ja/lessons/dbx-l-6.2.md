@@ -78,10 +78,10 @@ SCENARIO_METRICS = {
 
 指標集合はシナリオ固有です。約束と決定が展開ごとに異なるためです。
 
-support assistantでは、error率が低くても放棄conversationが増えることがあります。request categoryごとに最初の有用回答までの時間、引き継ぎ頻度、確認済み解決率を比較します。短いconversationを効率改善と解釈する前に、放棄sessionのsampleをsupport teamと確認します。同じservice時間帯のbaselineと比較します。
+サポートアシスタントでは、誤り率が低くても途中で離脱する会話が増えることがあります。問い合わせ分類ごとに、最初の有用な回答までの時間、担当者への引き継ぎ頻度、確認済みの解決率を比較します。短い会話を効率向上と判断する前に、サポートチームと離脱セッションの一部を確認します。同じサービス時間帯の基準値と比較します。
 
-:::predict public chat assistant、夜間batch classifier、coding helperが1つのsatisfaction widgetを共有しています。latency incident、batch failure、cost急増を見落としています。必要なmonitoring変更は何ですか？
-deploymentごとにmetricを定めます。chatではinteractive latency、error、安全性、batchではcompletion、quality、cost、coding assistanceではtask success、tool validity、安全性を追跡します。有用な共通信号は共有しても、1つの平均値で異なる運用リスクを表さないでください。
+:::predict 公開チャットアシスタント、夜間の一括分類処理、コーディング支援ツールが、同じ満足度入力欄を共有しています。遅延の問題、一括処理の失敗、費用の急増が見えません。どのように監視を変える必要がありますか。
+導入先ごとに指標を定義します。チャットでは対話時の遅延、エラー、安全性、一括処理では完了状況、品質、費用、コーディング支援では作業の達成状況、ツールの妥当性、安全性を測ります。共通の指標は有用な範囲で共有しつつ、異なる運用リスクを一つの平均値で表さないでください。
 :::
 
 :::warning よくある落とし穴

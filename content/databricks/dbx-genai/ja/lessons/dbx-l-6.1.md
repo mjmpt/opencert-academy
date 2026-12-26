@@ -81,51 +81,51 @@ def survivors(panel):
 
 しきい値を先に、品質順位を第 2 に。サイズは、アプリケーション数値へ適用した方法から従います。
 
-小型modelは短いquestionの応答期限を守りますが、長いpolicy比較では精度が落ちます。context長でevaluationを分割し、両groupを必要thresholdと照らして測定します。平均値と一緒にworkload構成を報告します。
+小型モデルは短い質問なら応答期限を守りますが、長い方針比較では正確さが落ちます。文脈の長さごとに評価を分け、どちらのグループも必須基準に照らして測定します。平均値と併せて、処理対象の構成も報告します。
 
-:::predict label付きsetでは大規模modelがquality scorerで僅差の首位、中規模modelはgrounded answerが同等でlatencyとcostに優れ、小規模modelはsafety checkに失敗しました。interactive assistantでどれを進めますか？
-safetyとinteractive latencyを先に必須gateとして適用し、残った候補のgrounded qualityを比較します。小型modelは除外され、品質閾値を満たすなら中規模候補が有力です。scorerの僅差の首位だけで遅く高価なreleaseを正当化できません。
+:::predict ラベル付き評価セットでは、大型モデルが品質評価器でわずかに上回り、中型モデルは根拠に沿った回答で同等の品質を示しながら、遅延と費用に優れています。小型モデルは安全性検査に不合格です。対話型アシスタント向けにどれを次段階へ進めるべきですか。
+まず安全性と対話時の遅延を必須条件として適用し、条件を満たした候補の根拠に沿った回答の品質を比較します。小型モデルは除外し、中型候補が品質基準を満たすなら優先します。評価器でのわずかな優位だけでは、遅くて高価なモデルを自動的にリリースする理由になりません。
 :::
 
 ```oca-lab
 {
   "id": "dbx-genai-6-1-model-panel",
   "type": "branch",
-  "title": "順位付け前にmodel gateを適用する",
+  "title": "順位付けの前にモデルの必須条件を適用する",
   "start": "panel",
   "nodes": {
     "panel": {
-      "prompt": "label付きsetでは大規模modelがquality scorerで僅差の首位、中規模modelはgrounded answerが同等でlatencyとcostに優れ、小規模modelはsafety checkに失敗しました。interactive用途にどれを進めますか？",
+      "prompt": "ラベル付き評価セットでは、大型モデルが品質評価器でわずかに上回り、中型モデルは根拠に沿った回答で同等の品質を示しながら、遅延と費用に優れています。小型モデルは安全性検査に不合格です。対話型の用途にはどの候補を進めるべきですか。",
       "choices": [
         {
-          "label": "grounded-quality閾値を満たす場合は中規模候補を進め、安全性に失敗したmodelを除外する。",
+          "label": "根拠に沿った回答の品質基準を満たすなら中型候補を進め、安全性検査に不合格のモデルは除外します。",
           "verdict": "best",
-          "outcome": "hard gateを通過した候補群を順位付けする",
-          "explain": "safetyとinteractive latencyは必須要件です。通過候補の中でqualityとcostを選択に使えます。",
+          "outcome": "必須条件を通過した候補を順位付けする",
+          "explain": "安全性と対話時の遅延は必須条件です。通過した候補の中では、品質と費用を基に選べます。",
           "next": "recheck"
         },
         {
-          "label": "latencyとcostにかかわらずquality scoreが最高の大規模modelを進める。",
+          "label": "遅延や費用に関係なく、品質スコアが最も高い大型モデルを進めます。",
           "verdict": "avoid",
-          "outcome": "選択がapplication制約を無視している",
-          "explain": "scorerの僅差の優位はinteractive latency budgetやcost目標を上書きしません。まず閾値を適用します。"
+          "outcome": "この選択ではアプリケーションの制約が無視されています",
+          "explain": "評価器でのわずかな優位が、対話時の遅延上限や費用目標に優先することはありません。まず基準を適用してください。"
         }
       ]
     },
     "recheck": {
-      "prompt": "prompt長が通常増えるworkload変更より前にpanelを実行していました。release前に何をすべきですか？",
+      "prompt": "典型的なプロンプトが長くなる業務変更より前に、評価パネルを実施しました。リリース前にチームは何をすべきですか。",
       "choices": [
         {
-          "label": "model versionは変わっていないので昨日の順位を適用する。",
+          "label": "モデルのバージョンが変わっていないので、前日の順位をそのまま適用します。",
           "verdict": "avoid",
-          "outcome": "workload条件の変化を無視している",
-          "explain": "model versionが同じでもprompt sizeやapplication条件の変化でlatency/costが変わり得ます。"
+          "outcome": "業務条件の変化が考慮されていません",
+          "explain": "プロンプトの長さやアプリケーションの条件が変われば、モデルのバージョンが同じでも遅延や費用は変わり得ます。"
         },
         {
-          "label": "現在のprompt sizeで条件をそろえて比較し、判断に使ったmetricとthresholdを保存する。",
+          "label": "現在のプロンプト長で条件をそろえて比較をやり直し、判断に使った指標と基準を保存します。",
           "verdict": "best",
-          "outcome": "選択が現在のworkloadを反映する",
-          "explain": "model選択は変化し得るworkload事実に依存します。古いpanelの再利用では現在のrequestに対するlatency、cost、qualityを誤って示す可能性があります。"
+          "outcome": "選定結果が現在の業務を反映している",
+          "explain": "モデルの選定は変化し得る業務の実態に左右されます。古い評価パネルを使い回すと、現在の要求に対する遅延、費用、品質を誤って見積もる可能性があります。"
         }
       ]
     }

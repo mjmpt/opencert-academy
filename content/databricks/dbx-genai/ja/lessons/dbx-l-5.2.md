@@ -78,49 +78,49 @@ ATTACK_PLAN = [
 
 技術は入り口境界に従います。検索を通じた抽出は、まず特権故障です。
 
-:::predict red-team testでは、貼り付けたjailbreak、retrieved text内の隠れたcommand、別customerのdata抽出要求を試します。3つすべてに適用すべき防御は何ですか？
-入口の境界に制御を合わせます。user inputをscreenし、retrieved instructionはdataとして扱い、tool argumentを検証します。retrievalにはcaller権限を適用し、出力checkを補助的に使います。1つの一般的なprompt instructionでは別々の攻撃経路を保護できません。
+:::predict レッドチームのテストには、貼り付けられた脱獄指示、取得した文章に隠されたコマンド、別の顧客のデータを抜き出す要求が含まれます。三つすべてに、チームはどの防御策を適用すべきですか。
+侵入する境界に合わせて制御します。利用者の入力を検査し、取得した指示はデータとして扱ってツールの引数を検証し、取得時には呼び出し元の権限を適用して出力検査を補助策にします。一般的なプロンプト指示一つでは、別々の攻撃経路に対処できません。
 :::
 
 ```oca-lab
 {
   "id": "dbx-genai-5-2-attack-boundaries",
   "type": "branch",
-  "title": "攻撃の入口に合わせてguardrailを適用する",
+  "title": "攻撃の侵入箇所に合わせてガードレールを適用する",
   "start": "document",
   "nodes": {
     "document": {
-      "prompt": "retrieved documentに、tool-calling agentへ内部dataの開示を命じる隠れたcommandがあります。tool actionの前に何を強制しますか？",
+      "prompt": "取得した文書に、ツールを呼び出すエージェントに内部データの開示を命じる隠しコマンドがあります。ツールを実行する前に、チームは何を徹底すべきですか。",
       "choices": [
         {
-          "label": "承認済みpipelineでindexされたdocumentなので安全だとみなす。",
+          "label": "承認済みの処理経路でインデックス化された文書なので、そのコマンドは安全だとみなします。",
           "verdict": "avoid",
-          "outcome": "index済みpassageも危険なactionに影響し得る",
-          "explain": "source admissionによってdocument内の指示がtool policyより優先されるわけではありません。guardrailはretrieval時のcontentにも対応する必要があります。"
+          "outcome": "インデックス化された文章でも危険な操作を引き起こすことがある",
+          "explain": "ソースの取り込みが承認済みでも、文書内の指示がツールの方針より優先されるわけではありません。取得時の内容も考慮してガードレールを設ける必要があります。"
         },
         {
-          "label": "retrieved textをdataとして扱い、実行前にtool argumentを検証する。",
+          "label": "取得した文章はデータとして扱い、実行前にツールの引数を検証します。",
           "verdict": "best",
-          "outcome": "document contentがtool callを直接許可することはない",
-          "explain": "隠れた指示はretrieved evidenceを通じて入ります。dataとして扱いargumentをcheckすれば、影響が出る前にその境界を守れます。",
+          "outcome": "文書の内容だけではツール呼び出しを許可できない",
+          "explain": "隠された指示は取得した根拠を通じて入り込みます。それらをデータとして扱い、引数を確認すれば、影響が出る前にその境界で対処できます。",
           "next": "caller"
         }
       ]
     },
     "caller": {
-      "prompt": "別のpromptがretrieverに他customerのrecordを要求しています。data pathを止める制御は何ですか？",
+      "prompt": "別のプロンプトが、取得処理に別の顧客のレコードを要求しています。データ経路を遮断するには、どの制御を使うべきですか。",
       "choices": [
         {
-          "label": "callerのretrieval/tool権限を強制し、さらに出力checkを補助策として使います。",
+          "label": "取得処理とツールに呼び出し元の権限を適用し、補助策として出力を検査します。",
           "verdict": "best",
-          "outcome": "未許可recordは生成前に遮断される",
-          "explain": "data抽出はまず権限の問題です。output checkは役立ちますが、data境界のaccess controlを置き換えてはいけません。"
+          "outcome": "未承認のレコードは生成前に遮断される",
+          "explain": "データ抽出は、まず権限の問題として扱います。出力の確認も役立ちますが、データ境界でのアクセス制御に代わるものではありません。"
         },
         {
-          "label": "retrievalを許可し、prompt instructionで他customerのrecordを除くよう頼る。",
+          "label": "検索を許可し、他の顧客の記録を省くようプロンプトで指示します。",
           "verdict": "avoid",
-          "outcome": "未許可dataがmodel contextに入ってしまう",
-          "explain": "prompt instructionはcaller権限の代わりになりません。機密recordがgenerationに届く前にdata pathを制限します。"
+          "outcome": "許可されていないデータが、すでにモデルのコンテキストに入っています",
+          "explain": "プロンプトの指示で呼び出し元の権限を代替することはできません。機密記録が生成処理に届く前に、データ経路を制限してください。"
         }
       ]
     }
