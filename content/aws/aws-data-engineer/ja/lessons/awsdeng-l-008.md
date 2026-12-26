@@ -1,14 +1,42 @@
 ---
-exam: aws-data-engineer
-lang: ja
 id: awsdeng-l-008
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ingest-4
+lang: ja
 title: Python SDKのページネーションと処理量の制限
 summary: 大規模な結果セットを漏れなく取得し、明示的なチェックポイントと障害処理を用いて処理します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain1.html
+  title: 'DEA-C01 Domain 1: Data Ingestion and Transformation'
+  checked: '2026-12-13'
+  expect:
+  - 'Task 1.4: Apply programming concepts.'
+- url: https://docs.aws.amazon.com/boto3/latest/guide/paginators.html
+  title: Paginators in Boto3
+  checked: '2026-12-13'
+  expect:
+  - Paginators are a feature of boto3 that act as an abstraction over the process of iterating over an entire result set of a truncated API operation.
+- url: https://docs.aws.amazon.com/lambda/latest/dg/invocation-retries.html
+  title: Understanding retry behavior in Lambda Event Functions
+  checked: '2026-12-13'
+  expect:
+  - retry behavior
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 データプラットフォームチームは、数千の顧客プレフィックス配下にあるオブジェクトを一覧表示し、不足しているパーティションの修復をスケジュールするPythonの保守タスクを作成します。最初のバージョンはAWS APIを1回呼び出して正常終了を報告しますが、最初の応答ページ以降の項目をひそかに無視しています。タスクが途中でタイムアウトすると、手動で再実行した際に一部の修復が繰り返されます。チームには、完全なページネーション、処理量の制限、チェックポイント戦略が必要です。
+:::
 
 ## 知っておくべきこと
 
@@ -73,22 +101,72 @@ s3 = boto3.client("s3")
 
 最後に、結果を独立して検証してください。予想されるパーティションの集合と、完了と記録された集合を比較し、修復済みの出力をサンプルで確認します。API呼び出しが例外なく戻ったからといって、業務上の目標を達成したとは限りません。意味のある成功条件は、対象となるすべての作業単位について結果が記録され、失敗が確認可能で再処理できることです。
 
-## よくある落とし穴
+:::predict Python処理がプレフィックスをページ単位で一覧します。半ページを書いたところで停止しましたが、保存済みチェックポイントは次のページを指しています。再起動で何が抜けますか？
+未書き込みの半分を飛ばす可能性があります。ページの処理が永続化されてからチェックポイントを進めるか、完了項目を確実に記録します。最後の書き込みからチェックポイント更新までの障害も試します。その場合は同じページが再度届くため、重複処理に安全性が必要です。
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-008-review",
+  "type": "branch",
+  "title": "ページ分割された走査を再開する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "処理時間はあと2秒で、未処理のページが丸ごと1つあります。安全に完了できません。何を保存しますか？",
+      "choices": [
+        {
+          "label": "新しいページの後の位置を保存する。",
+          "verdict": "avoid",
+          "outcome": "次回実行で未処理オブジェクトを飛ばせます。",
+          "explain": "未完了なのに完了済みと記録されます。"
+        },
+        {
+          "label": "最後に確認できた継続位置を保つ。",
+          "verdict": "best",
+          "outcome": "次回実行で未処理ページを取得できます。",
+          "explain": "ページ取得だけでは内容は確定していません。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "再試行で、出力先にすでに記録されたオブジェクトが見つかりました。再度書くかどうかは何で決めますか？",
+      "choices": [
+        {
+          "label": "最初に一致した時点でページ全体を捨てる。",
+          "verdict": "avoid",
+          "outcome": "未書き込み項目まで失われる恐れがあります。",
+          "explain": "一致1件が示すのは、その項目1件の完了だけです。"
+        },
+        {
+          "label": "各不変項目IDを確定済み結果と照合する。",
+          "verdict": "best",
+          "outcome": "完了項目を個別に識別できます。",
+          "explain": "途中まで処理されたページには状態の異なる項目があります。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **応答を1ページしか読まない。** 対応する操作では、ページネーターまたは明示的な継続ループを使用します。
 - **要求したページサイズが保証されると思い込む。** ページネーターを最後まで反復処理します。
 - **すべての結果をメモリに保持する。** 各ページを制限された作業セットで処理します。
 - **副作用の完了前にチェックポイントを記録する。** 作業単位が永続化された後にのみ進捗を記録します。
 - **一時的でないエラーを際限なく再試行する。** 失敗を分類し、再試行回数に上限を設けます。
 - **測定せずに同時実行数を増やす。** スロットリング、レイテンシ、メモリ、後続処理の容量を監視します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - APIの結果が途中で切れていることを見分け、ページネーションを使ってすべての結果を処理する。
 - データ量がメモリや実行時間の上限を超える場合に、処理量を制限する。
 - ページネーションの進捗と、永続化された業務処理の完了を分けて考える。
 - 再試行される作業を冪等に設計し、一時的なエラーと恒久的なエラーを区別する。
 - 件数と後続データの確認によって結果を検証する。
+:::
 
 ## まとめ
 

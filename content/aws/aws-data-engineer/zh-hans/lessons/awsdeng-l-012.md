@@ -1,14 +1,45 @@
 ---
-exam: aws-data-engineer
-lang: zh-hans
 id: awsdeng-l-012
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-store-2
+lang: zh-hans
 title: 运营受治理的数据目录
 summary: 管理 Glue 发现、稳定的元数据接口以及跨区域的目录访问。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/add-crawler.html
+  title: Using crawlers to populate the Data Catalog
+  checked: '2026-12-13'
+  expect:
+  - populate the AWS Glue Data Catalog with databases and tables
+  - determines the root of a table
+- url: https://docs.aws.amazon.com/lake-formation/latest/dg/lf-permissions-overview.html
+  title: Overview of Lake Formation permissions
+  checked: '2026-12-13'
+  expect:
+  - pass permission checks by both IAM and Lake Formation
+  - apply only in the Region in which they were granted
+- url: https://docs.aws.amazon.com/glue/latest/dg/components-overview.html
+  title: AWS Glue components
+  checked: '2026-12-13'
+  expect:
+  - one AWS Glue Data Catalog per AWS Region
+  - Amazon Athena
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家全国性零售商有多个分析团队使用 AWS Glue、Athena 和 Amazon Redshift Spectrum。一次季节性爬网程序在目录命名更改后创建了重复表，而一名新分析师能看到表名，却无法查询其中的数据。平台团队需要建立目录运营模式，以保持元数据稳定、限定发现范围，并让授权失败易于诊断。
+:::
 
 ## 你需要了解的内容
 
@@ -56,22 +87,72 @@ AWS Glue Data Catalog 为数据使用者提供了一种共享方式，用于查�
 为爬网程序失败和意外输出变更设置运营警报。跟踪表数量、架构差异和分区发现情况。由数据所有者批准会造成不兼容的变更，并在修改共享接口前通知使用者。将数据复制到另一个区域时，应定义如何在该区域创建元数据和授权。在一个区域成功运行爬网程序，不会创建全局可见的表，也不会在其他区域授予权限。
 
 
-## 常见陷阱
+:::predict 两个团队发布了名为 daily sales 的表。一张排除了退货，另一张包含退货。向财务部门提出建议前，应先查看哪些目录证据？
+将定义、负责人、源头沿袭、刷新日期以及退货处理方式与所需指标进行比较。在选定表中核对一笔已知退款，并在两个表的描述中说明区别。
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-012-review",
+  "type": "branch",
+  "title": "解决销售定义差异",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "财务部门需要净销售额。一张表标记为热门，另一张有经过审核的退款规则。数据管理员应测试什么？",
+      "choices": [
+        {
+          "label": "按照经过审核的规则核对一笔退款订单。",
+          "verdict": "best",
+          "outcome": "该示例测试了所需指标。",
+          "explain": "热门程度反映了多种用途下的使用情况。",
+          "next": "second"
+        },
+        {
+          "label": "选择查询次数最多的表。",
+          "verdict": "avoid",
+          "outcome": "退款处理方式仍不确定。",
+          "explain": "查询次数无法说明业务定义。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "现有报表需要两张表。数据管理员应如何防止进一步混淆？",
+      "choices": [
+        {
+          "label": "立即删除毛额表。",
+          "verdict": "avoid",
+          "outcome": "现有报表可能会失败。",
+          "explain": "停用前，使用者需要先审查依赖关系。"
+        },
+        {
+          "label": "记录毛额和净额定义、负责人及数据沿袭。",
+          "verdict": "best",
+          "outcome": "读者可以选择所需的指标。",
+          "explain": "这两种数据产品服务于不同的报表需求。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见陷阱
 - **将爬网程序视为发布审批方。** 使用爬网程序发现元数据，然后验证契约和使用者。
 - **使用范围过宽的目标。** 将爬网程序范围和执行权限限制在预期源内。
 - **假设目录是全局的。** 按区域规划元数据和授权。
 - **将表可见性等同于数据访问权限。** 检查服务 IAM、Lake Formation、S3 和加密路径。
 - **为修复查询而授予广泛的直接 S3 访问权限。** 保持表治理模式，并找出被拒绝的权限层面。
 - **未经影响分析就删除重复表。** 清理前搜索使用者并明确所有权。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 说明 Glue 数据库、表、爬网程序和分区如何协同工作。
 - 识别爬网程序的边界，以及审查推断元数据的必要性。
 - 诊断目录可见性与底层数据访问权限之间的差异。
 - 将 IAM 和 Lake Formation 的职责应用于数据发现和查询。
 - 规划目录和授权时考虑区域范围。
+:::
 
 ## 总结
 

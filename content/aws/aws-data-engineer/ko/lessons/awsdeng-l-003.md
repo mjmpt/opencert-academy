@@ -1,14 +1,39 @@
 ---
-exam: aws-data-engineer
-lang: ko
 id: awsdeng-l-003
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ingest-1
+lang: ko
 title: AWS DMS를 사용해 관계형 데이터 변경 사항을 Amazon S3에 적재
 summary: DMS 전체 로드 및 CDC 적재 설계를 계획한 다음, 다운스트림 작업이 변경 파일을 현재 상태로 변환하는 방법을 정의합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Target.S3.html
+  title: Using Amazon S3 as a target for AWS DMS
+  checked: '2026-12-13'
+  expect:
+  - both full load and change data capture (CDC) data is written to comma-separated value (.csv) format by default
+  - AWS DMS names CDC files using timestamps
+- url: https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html
+  title: Data sources for AWS DMS
+  checked: '2026-12-13'
+  expect:
+  - migrates existing data and then updates the target database based on changes to the source database
+  - ongoing replication or change data capture (CDC)
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 소매업체가 보고 데이터베이스를 교체하려 하지만 마이그레이션 중 주문 입력을 중단할 수 없습니다. 분석팀은 소스가 활성 상태인 동안 기존 테이블의 사본과 삽입, 업데이트, 삭제를 지속적으로 전달하는 피드가 필요합니다. 야간 내보내기는 점점 커지는 격차를 남기고, 일회성 대량 복사는 전환 전에 오래된 데이터가 됩니다. 데이터 엔지니어는 마이그레이션 데이터를 Amazon S3에 안전하게 적재하고 다운스트림 변환이 현재 테이블을 구성하는 데 필요한 컨텍스트를 제공해야 합니다.
+:::
 
 ## 알아야 할 사항
 
@@ -49,8 +74,11 @@ S3 엔드포인트 구성은 대상 버킷과 폴더 동작을 제어합니다. 
 
 전환 전에 팀은 관리 대상 테이블의 소스 및 대상 건수를 비교하고 대표 키와 최근 변경 사항을 확인하며 작업 지연 시간과 오류를 검토하고 지속적인 변경 사항이 대상에 도달하는지 검증합니다. 애플리케이션에 정확한 전환 경계가 필요한 경우 짧은 쓰기 중지 또는 다른 조정 절차를 예약합니다. 작업 상태가 녹색이라는 이유만으로 성공을 선언하지 않습니다. 애플리케이션 트래픽이 전환된 후 운영자는 복제 지연, 버킷 전송, 변환 최신성, 오류 건수를 모니터링합니다. 소스는 합의된 롤백 기간이 끝날 때까지 사용할 수 있게 유지합니다.
 
-## 흔한 문제
+:::predict 초기 주문 내보내기의 개수가 소스와 일치한다. 복사 중 고객이 주문을 취소했지만 데이터 레이크에는 여전히 활성 주문으로 표시된다. 전환 전에 무엇을 확인해야 하는가?
+변경 데이터 캡처와 다운스트림 적용 단계에서 취소가 어떻게 전달되는지 추적한다. 공통 기준 시점의 최종 상태를 비교한다. 개수가 같아도 기존 주문의 업데이트가 숨겨질 수 있다.
+:::
 
+:::warning 흔한 문제
 - CDC 작업을 적용하지 않고 DMS S3 출력을 현재 상태 테이블로 취급함.
 - 업데이트와 삭제가 중요한 테이블에 삽입 전용 피드를 구성함.
 - 도착 타임스탬프나 파일 이름만으로 모든 비즈니스 변경의 순서를 안전하게 정할 수 있다고 가정함.
@@ -59,12 +87,13 @@ S3 엔드포인트 구성은 대상 버킷과 폴더 동작을 제어합니다. 
 - 복제 작업에 데이터 레이크 전체에 대한 제한 없는 쓰기 권한을 부여함.
 - 원시 파일을 즉시 폐기해 실용적인 재처리 경로를 남기지 않음.
 - 대상 전송, 지연, 소스와 대상의 조정을 확인하지 않고 작업 상태만 신뢰함.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 대상 최신성 요구 사항에 따라 전체 로드, 지속적 복제 또는 둘 다를 선택합니다.
 - 업데이트와 삭제를 적용할 때 스냅샷 행과 변경 레코드를 구분합니다.
 - 현재 상태 뷰를 만들기 전에 소비자가 재처리된 변경 사항을 식별하는 방법을 설명합니다.
+:::
 
 ## 요약
 

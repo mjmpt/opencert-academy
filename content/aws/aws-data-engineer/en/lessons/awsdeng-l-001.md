@@ -35,9 +35,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional grocery delivery company receives order events from mobile apps and checkout services. Operations needs a near-real-time count of delayed orders, while the analytics team needs a durable history for later correction and reporting. The current service writes local files and uploads them every hour, so a failed host can leave gaps that are difficult to identify.
+:::
 
 ## What you need to know
 
@@ -99,22 +99,26 @@ The on-call runbook checks three distinct signals: whether producers can write, 
 
 Before go-live, test an interrupted consumer and a destination outage in a nonproduction account. Confirm that retry behavior does not duplicate business effects, that raw data remains available for the intended recovery period, and that alerts distinguish a quiet source from a blocked destination. Document who can replay data and how a replay avoids contaminating current aggregates.
 
-## Common pitfalls
+:::predict A checkout event reaches the order dashboard in seconds. A new consumer needs yesterday's events to rebuild a projection. Does the dashboard latency establish that a replay is possible?
+Check how far back the retained stream or archive reaches and how the consumer selects its starting position. Test a known order across that boundary. Fast delivery alone says nothing about recovery history.
+:::
 
+:::warning Common pitfalls
 - **Calling every frequent file feed streaming.** Choose based on freshness, replay, and reader requirements, not on how often a file arrives.
 - **Assuming successful ingestion means successful delivery.** Monitor producer writes, consumer progress, and destination freshness separately.
 - **Building non-idempotent side effects.** Retries can repeat work; key writes by stable business identifiers.
 - **Using unique output names for every retry.** That can preserve duplicate results; define replacement or deduplication behavior.
 - **Reducing buffers without checking analytics impact.** Smaller objects may lower delay but increase file counts and scan overhead.
 - **Treating a stream as permanent archival storage.** Set an explicit retention and raw-data landing plan for required replay and audit needs.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match batch or streaming ingestion to freshness and source characteristics.
 - Distinguish a shared event stream from managed delivery to a destination.
 - Recognize why producer and consumer retries can create duplicate processing.
 - Choose stable event keys and idempotent destination behavior.
 - Evaluate buffering against latency, object size, and destination capacity.
+:::
 
 ## Summary
 

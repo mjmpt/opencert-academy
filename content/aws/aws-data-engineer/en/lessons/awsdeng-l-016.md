@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A utilities company stores hourly meter readings in an Apache Iceberg table queried through Amazon Athena. A new ingestion feed adds a quality indicator, and analysts also want the reading time renamed to match a shared data contract. The data engineer must stage the change while keeping historical records interpretable and avoiding the false assumption that a metadata change rewrites old files.
+:::
 
 ## What you need to know
 
@@ -92,22 +92,72 @@ This syntax is an Athena example for an Iceberg table. The team separately evalu
 
 Schema conversion during migration needs the same discipline. When converting a source schema to a target, inspect mappings for precision loss, unsupported types, nullability, and generated defaults. Run representative records through the conversion tool, compare source and target values, then retain rejected rows for investigation. A conversion that succeeds technically can still change business meaning.
 
-## Common pitfalls
+:::predict The new meter column is visible in the table definition. Older rows still have no value for it. Does adding the column finish the historical correction?
+Check how readers handle historical rows and whether the business requires a backfill. Test an old partition and a new one. A schema change can expose a field without reconstructing past measurements.
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-016-review",
+  "type": "branch",
+  "title": "Review a table change",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "An old meter row has no calibration value. Zero means a measured offset of zero. How should the report handle missing history?",
+      "choices": [
+        {
+          "label": "Substitute zero for every missing value.",
+          "verdict": "avoid",
+          "outcome": "The report implies a measurement was made.",
+          "explain": "The historical source does not support that claim."
+        },
+        {
+          "label": "Represent unknown calibration explicitly.",
+          "verdict": "best",
+          "outcome": "Users can distinguish absence from a measurement.",
+          "explain": "Zero has a specific business meaning.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The owner supplies a dated calibration register. How should the backfill be tested?",
+      "choices": [
+        {
+          "label": "Copy the latest setting to all dates.",
+          "verdict": "avoid",
+          "outcome": "Historical readings inherit today's setting.",
+          "explain": "A current value may postdate the measurement."
+        },
+        {
+          "label": "Match meter and effective period on a sample across changes.",
+          "verdict": "best",
+          "outcome": "The sample checks historical applicability.",
+          "explain": "Calibration can change over the life of a meter."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Assuming a metadata update edits existing files.** Determine whether historical records need a separate backfill and document how readers interpret the absent field.
 - **Treating a rename as harmless.** Preserve both names during a transition and verify the actual table format and reader behavior with old files.
 - **Changing meaning without changing the contract.** Use a new field or a documented conversion so old and new values cannot be confused.
 - **Applying DDL across formats by analogy.** Check the Athena operations documented for the exact table format, and test in a nonproduction table.
 - **Forgetting partition metadata.** For formats with per-partition catalog properties, verify affected partitions instead of assuming table-level changes propagate.
 - **Backfilling without a defensible rule.** Preserve null or unknown values when the source evidence cannot establish a historical value.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the difference between schema metadata and the contents of existing data files.
 - Choose an evolution path based on additions, removals, renames, type changes, and semantic changes.
 - Validate old and new records through the intended query engines and catalog paths.
 - Recognize that DDL support differs by storage format and partition representation.
 - Plan schema conversion and historical backfills with explicit validation and recovery steps.
+:::
 
 ## Summary
 

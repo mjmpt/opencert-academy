@@ -1,14 +1,44 @@
 ---
-exam: aws-data-engineer
-lang: ja
 id: awsdeng-l-026
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-security-3
+lang: ja
 title: Lake Formation のフィルターと安全なマスキングパターンを適用する
 summary: 行フィルターと列フィルターでアナリストのビューを制限し、クエリ時のフィルタリングとデータ準備時の永続的なマスキングを区別します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/lake-formation/latest/dg/data-filtering.html
+  title: Data filtering and cell-level security in Lake Formation
+  checked: '2026-12-13'
+  expect:
+  - column-level security, row-level security, and cell-level security
+  - Filters apply only to read operations
+- url: https://docs.aws.amazon.com/lake-formation/latest/dg/creating-data-filters.html
+  title: Creating a data filter
+  checked: '2026-12-13'
+  expect:
+  - Create new filter
+  - Row filter expression
+- url: https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain4.html
+  title: 'Content Domain 4: Data Security and Governance'
+  checked: '2026-12-13'
+  expect:
+  - 'Task 4.3: Ensure data encryption and masking'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 全国規模の配送会社では、地域の配送チームと中央の不正対策グループが使用する注文テーブルがあります。配送担当者には割り当てられた地域の注文を表示する必要がありますが、顧客の電話番号は表示してはなりません。不正対策アナリストにはより広い地域のデータが必要ですが、電話番号へのアクセスには別途承認が必要です。データエンジニアは、同期が取れなくなる可能性のある手動フィルター付き抽出データを大量に作成せずに、これらのビューを提供する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -49,11 +79,11 @@ Lake Formation のフィルタリング動作は、統合サービス、デー�
 データ所有者は `orders.customer_phone` を制限対象として分類し、配送担当者にそれぞれ 1 つの地域を割り当てます。Data Catalog テーブルにフィルターを作成し、そのフィルターを指定して適切な Lake Formation の `SELECT` 権限を付与します。北部地域の配送グループ向けの概念的なポリシーは次のとおりです。
 
 ```text
-Target: operations.orders
-Columns: include order_id, status, region_code, promised_date
-Rows: region_code = 'NORTH'
-Principal: DispatchNorthRole
-Permission: SELECT with the named data filter
+対象: operations.orders
+対象列: order_id, status, region_code, promised_date
+行条件: region_code = 'NORTH'
+プリンシパル: DispatchNorthRole
+権限: 指定のデータフィルターを適用した SELECT
 ```
 
 式と列の選択は、実際のテーブルスキーマと Lake Formation の構文に従う必要があります。コンソールで **Lake Formation** を開き、**Data filters** を選択してから、**Create new filter** を選び、データベース、テーブル、列アクセス、行の式を指定します。そのフィルターをプリンシパルのテーブル権限に関連付けます。不正対策アナリストの承認済みビューには、別のフィルターを定義できます。両グループに広範な許可を付与し、ユーザー自身が安全な `WHERE` 句を書くことに依存してはいけません。
@@ -70,22 +100,26 @@ Permission: SELECT with the named data filter
 | 変換時のマスキング | はい、出力コピー内で | 永続的に縮小または変換されたデータセットを公開する | 別のコピーに対するデータリネージ、保持期間、アクセス管理の責任が生じる |
 | 暗号化 | 意味上のデータ変更なし | 保存されたバイト列とキーで制御された利用を保護する | 許可された読み取りユーザーは、許可された平文を引き続き参照できる |
 
-## よくある落とし穴
+:::predict 地域の配車担当者には担当の地域だけが表示されますが、顧客の電話番号が全桁見えています。承認条件のどこを満たしていませんか。
+検証した地域では行の制限が機能しています。許可された列と承認済みのマスキング表示を別々に確認します。チケットを閉じる前に、代表的な行で配車担当者のロールを試します。
+:::
 
+:::warning よくある落とし穴
 - 行フィルターをオブジェクトレベルの S3 制御として扱う。直接 S3 に至る経路を確認し、クエリビューをポリシー境界とする場合はその経路を制限します。
 - 列の除外を永続的なマスキングと呼ぶ。基盤となるデータは変更されません。
 - ネストされた構造内の機密フィールドを見落とす。スキーマを再帰的に調べ、ネストされたフィールドへのアクセスをテストします。
 - 広範な `SELECT` を付与し、ユーザーが安全な述語を追加すると期待する。権限付与時にフィルターを適用します。
 - フィルターが書き込みやエクスポートにも適用されると想定する。フィルターが制御するのはサポートされる読み取りであるため、下流のコピーは別途確認します。
 - スキーマの進化後にフィルターを見直さない。新しく追加されたフィールドによって、テーブルの機密性が変わる場合があります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 行レベル、列レベル、セルレベルのフィルタリングを区別する。
 - Lake Formation のデータフィルターはカタログテーブルに関連付けられ、`SELECT` 許可とともに使用されることを理解する。
 - クエリ時の可視性制御と、マスキング済み出力データを作成する変換を区別する。
 - クエリ時のフィルタリングを回避する可能性のある経路として、直接 S3 アクセスを特定する。
 - 詳細な制御に依存する前に、サポートされるエンジンの動作とスキーマの制約を検証する。
+:::
 
 ## まとめ
 

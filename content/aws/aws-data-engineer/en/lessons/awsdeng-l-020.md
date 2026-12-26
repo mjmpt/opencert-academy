@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A subscription company sees a sudden increase in the runtime of its daily revenue report. An analyst runs a query in Redshift Query Editor v2, but the result tab shows only the first page and a colleague cannot see a temporary table created in another tab. The team needs to distinguish display behavior, SQL performance evidence, and session isolation.
+:::
 
 ## What you need to know
 
@@ -91,20 +91,70 @@ An explain plan is a useful comparison tool after a query change. Review whether
 
 The editor’s saved query and history features help with analysis continuity, but they do not by themselves establish change approval. Keep the reviewed SQL in version control or the team’s governed query repository when it drives a business report. Record parameter values and the intended connection target. If a query creates temporary objects, document the session requirement so another analyst can reproduce it. This separates a useful exploratory result from a repeatable production calculation and makes later investigation less dependent on one person’s browser tabs.
 
-## Common pitfalls
+:::predict The revenue report took twenty minutes today. The query details show eighteen minutes waiting and two minutes executing. Which diagnosis should precede a rewrite?
+Compare queue time and concurrent workload with a normal run. Investigate execution changes separately if the actual processing time also grew.
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-020-review",
+  "type": "branch",
+  "title": "Investigate a slow report",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The report overlaps a new batch load. How can the owner test the contention hypothesis?",
+      "choices": [
+        {
+          "label": "Compare wait and execution times with and without the overlap.",
+          "verdict": "best",
+          "outcome": "The comparison separates queue delay from query work.",
+          "explain": "Elapsed time alone combines both intervals.",
+          "next": "second"
+        },
+        {
+          "label": "Change the report's revenue formula.",
+          "verdict": "avoid",
+          "outcome": "The result can change without reducing the wait.",
+          "explain": "A business rule is unrelated to queue placement."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A schedule change shortens the wait. The report now runs before the load completes. What should govern the schedule?",
+      "choices": [
+        {
+          "label": "Require a successful load for the reporting date before the report runs.",
+          "verdict": "best",
+          "outcome": "The report uses a complete input window.",
+          "explain": "A short wait is useful only with current data."
+        },
+        {
+          "label": "Keep the earliest start time regardless of load status.",
+          "verdict": "avoid",
+          "outcome": "The report may omit the most recent sales.",
+          "explain": "The timing change moved the query ahead of its inputs."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Confusing editor row display with total query output.** Check SQL limits and result controls separately.
 - **Treating Explain as proof of actual elapsed time.** Compare plan shape with query execution details.
 - **Expecting temporary objects to cross isolated sessions.** Confirm that tabs share the same session context.
 - **Assuming editor history contains every warehouse query.** Use broader audit sources for account-wide review.
 - **Reopening a saved query against an unverified database.** Confirm target connection before execution.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Use Query Editor v2 to run SQL and inspect result and query details.
 - Distinguish editor result display limits from SQL semantics and query work.
 - Use Explain output as plan evidence and pair it with runtime observations.
 - Recognize isolated and shared session behavior across editor tabs.
+:::
 
 ## Summary
 - Query Editor v2 is a client for Redshift, not the warehouse engine; distinguish its result display controls from SQL semantics and execution.

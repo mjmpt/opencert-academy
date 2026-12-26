@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional food distributor is replacing a service that reads shipment status from a relational database. Dispatch staff need a shipment's latest state, while support staff need its event history and auditors need to locate shipments by carrier reference. The team is considering DynamoDB and must design around these reads before choosing keys or adding indexes.
+:::
 
 ## What you need to know
 
@@ -96,22 +96,26 @@ The resulting comparison helps the team explain why each key exists:
 
 Before production, the team verifies that no required screen depends on a table scan. A scan may be suitable for controlled administration or infrequent analysis, but it reads broadly and is a poor fit for a latency-sensitive lookup that can be represented as a key query. They also confirm that the GSI's eventual consistency behavior is acceptable for the support workflow, since GSIs do not provide strongly consistent reads. If support requires immediate read-after-write behavior, the workflow may need to read the base item or use another design.
 
-## Common pitfalls
+:::predict Dispatchers know the shipment ID when they check status. A new screen asks for every open shipment at one depot in departure order. Will a direct shipment lookup support the new screen efficiently?
+The depot screen starts with different information. Define the depot and status access pattern, then test a key or index design that orders the matching departures. Measure traffic at the busiest depot before rollout.
+:::
 
+:::warning Common pitfalls
 - **Copying normalized tables without access patterns.** Write the required reads first, then decide whether entity types should share a table.
 - **Using a low-cardinality partition key for a busy workload.** Estimate key frequency and choose a value that distributes requests across many keys.
 - **Expecting a sort key to support a table-wide search.** A query still needs a partition key; add a suitable index for an alternate lookup.
 - **Adding a GSI for every report.** Confirm the read is operationally needed and account for index write work, storage, and projection.
 - **Treating a flexible item shape as a contract.** Define item types, attribute types, missing-value meaning, and producer responsibilities.
 - **Embedding large files or unbounded history in one item.** Store large objects in S3 and represent event history as bounded, queryable records.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Translate read patterns into partition-key and sort-key choices.
 - Distinguish a base-table key from an alternate access path provided by a secondary index.
 - Recognize why high-cardinality partition keys help distribute workload.
 - Choose item collections for one-to-many data that is retrieved together.
 - Identify when an S3 object reference or index is a better fit than oversized or scanned data.
+:::
 
 ## Summary
 

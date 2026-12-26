@@ -1,14 +1,39 @@
 ---
-exam: aws-data-engineer
-lang: zh-hans
 id: awsdeng-l-027
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-security-4
+lang: zh-hans
 title: 为数据平台活动构建审计跟踪
 summary: 选择并连接 AWS 日志记录服务，使调查人员能够追踪账户操作、数据访问和应用程序事件。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html
+  title: What Is AWS CloudTrail?
+  checked: '2026-12-13'
+  expect:
+  - Actions taken by a user, role, or an AWS service are recorded as events
+  - Trails capture a record of AWS activities
+- url: https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html
+  title: What is AWS Lake Formation?
+  checked: '2026-12-13'
+  expect:
+  - Lake Formation permissions are enforced using granular controls at the column, row, and cell-levels across AWS analytics and machine learning
+    services
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域零售商发现，在导出作业失败前不久，一个陌生角色查询了敏感销售表。安全团队需要查明发出请求的身份、发生了哪些 AWS API 更改，以及应用程序在故障期间记录了什么。你的任务是设计一条实用的审计跟踪和查询路径，为后续审查保留足够的上下文。
+:::
 
 ## 需要了解的内容
 
@@ -74,22 +99,72 @@ ORDER BY eventTime;
 
 团队会在事件记录中关联 CloudTrail 事件、Lake Formation 访问记录和管道运行。他们记录查询时间范围、账户、区域、主体和来源日志位置。如果未找到某个事件，他们会使用受控的非敏感操作测试配置、确认选择器覆盖范围，并验证事件是否已传送。他们不会仅仅因为某个控制台视图没有返回匹配项，就推断没有发生任何活动。
 
-## 常见误区
+:::predict 报表查询中出现了一个不熟悉的角色。多个获批作业共用该角色。什么证据可以将查询关联到某一次具体运行？
+关联角色会话、查询标识符、时间戳和作业执行记录。得出结论前检查时区和账户。仅凭共享角色名称无法确定发起查询的工作负载。
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-027-review",
+  "type": "branch",
+  "title": "重建一次报表运行",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "两个作业在同一小时内使用了该角色。只有一个执行日志包含查询 ID。审查人员应先检查哪条记录？",
+      "choices": [
+        {
+          "label": "将查询归给最先启动的作业。",
+          "verdict": "avoid",
+          "outcome": "归属判断依赖于计划启动顺序。",
+          "explain": "两个作业都可能在重叠时段发出查询。"
+        },
+        {
+          "label": "将查询 ID 与会话和执行时间进行匹配。",
+          "verdict": "best",
+          "outcome": "审查从具体关联证据入手。",
+          "explain": "匹配标识符比处于同一小时内更能作为证据。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "查询已有记录。另一个导出操作没有匹配的运行记录。审查人员应如何结案？",
+      "choices": [
+        {
+          "label": "记录已核实的查询，并单独调查导出操作。",
+          "verdict": "best",
+          "outcome": "尚未解决的操作仍保持可见。",
+          "explain": "匹配查询无法说明另一个操作。"
+        },
+        {
+          "label": "将该角色执行的所有操作都标记为已解释。",
+          "verdict": "avoid",
+          "outcome": "导出操作将失去审查轨迹。",
+          "explain": "角色复用时，每个有争议的操作都需要各自的证据。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见误区
 - **只依赖事件历史记录。** 它适用于查看近期事件，但不是完整的长期存档。请配置跟踪传送或事件数据存储，以满足保留要求。
 - **记录管理事件，却期望获得对象级证据。** 请检查是否为相关资源和账户选中了相应的数据事件。
 - **假定 CloudTrail 包含应用程序详情。** 添加安全的结构化应用程序日志，并使用作业或请求标识符进行关联。
 - **让工作负载管理员控制其日志的唯一副本。** 将存档放在由单独账户管理的位置，并限制删除权限。
 - **将跟踪状态正常视为覆盖范围的证明。** 检查选择器、目标位置、权限和近期传送证据。
 - **将完整负载写入日志。** 仅记录必要的上下文，并避免在常规诊断中记录凭证和敏感数据。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 选择 CloudTrail 来跟踪 AWS API 活动，并识别主体、操作和资源。
 - 根据保留和分析需求区分事件历史记录、跟踪和 CloudTrail Lake。
 - 使用 CloudWatch Logs 记录应用程序日志，不要用它代替账户 API 历史记录。
 - 了解数据事件和管理事件的覆盖范围为何不同。
 - 当调查既需要授权上下文又需要处理详情时，将 Lake Formation 访问审计与工作负载日志结合使用。
+:::
 
 ## 总结
 

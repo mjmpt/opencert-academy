@@ -1,14 +1,38 @@
 ---
-exam: aws-data-engineer
-lang: ja
 id: awsdeng-l-006
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ingest-3
+lang: ja
 title: ETLワークフローにおける依存関係と復旧の管理
 summary: ワークフロートリガーと実行メタデータを使って、依存するETLタスクを制御し、失敗したバッチから復旧します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain1.html
+  title: 'DEA-C01 Domain 1: Data Ingestion and Transformation'
+  checked: '2026-12-13'
+  expect:
+  - Use orchestration services to build workflows for data ETL pipelines
+- url: https://docs.aws.amazon.com/glue/latest/dg/workflows_overview.html
+  title: AWS Glue workflows overview
+  checked: '2026-12-13'
+  expect:
+  - The dynamic view is a runtime view that includes the latest run information
+  - Upon successful completion of both jobs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 給与処理システムは毎朝、従業員の変更と勤務時間の2つのソース抽出データを取り込みます。最終的な給与データセットが有効になるのは、両方の変換が正常に完了した後だけです。先週、あるオペレーターが勤務時間ジョブだけを再起動し、誤って前日の従業員ファイルを含む混在バッチを公開してしまいました。チームには、各実行を1つの業務日付に結び付けたままにする依存関係のルールと復旧手順が必要です。
+:::
 
 ## 知っておくべきこと
 
@@ -56,22 +80,72 @@ ETLワークフローでは、別のタスクが開始する前にどの上流�
 
 チームが過去の日付のデータを再構築する場合は、明示的なリプレイパラメーターと分離された出力場所を使います。本番パーティションを置き換える前に、下流の保持要件と利用者の動作を確認します。バックフィルは通常の日次スケジュールと重なることがあるため、同時実行数を制限するか、日付パーティションを分けます。通常の実行を確認できる状態に保ち、バックフィルによって遅延した場合は通知します。これらの制御により、1回限りの修復を繰り返し実行できる運用手順にできます。
 
-## よくある落とし穴
+:::predict 従業員データの取り込み後、給与日を修正した勤怠ファイルが遅れて届きました。各フォルダーの最新ファイルを使って給与結合を再開しますか？
+両入力の対象期間と承認済み改訂版を確認します。対応する組を使って実行し、検証に合格するまでは前回公開した結果を利用可能に保ちます。
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-006-review",
+  "type": "branch",
+  "title": "給与データ結合を復旧する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "従業員情報は金曜日分ですが、勤怠記録は木曜日分です。どうしますか？",
+      "choices": [
+        {
+          "label": "従業員IDだけで結合する。",
+          "verdict": "avoid",
+          "outcome": "異なる期間の行が結び付きます。",
+          "explain": "従業員は両日に記録される場合があります。"
+        },
+        {
+          "label": "一致するファイルを待ち、入力元の担当者に連絡する。",
+          "verdict": "best",
+          "outcome": "結合結果はまだ公開しません。",
+          "explain": "両入力が承認済みの給与期間を表す必要があります。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "失敗した試行が一部の出力を書いた後、金曜日のファイルが届きました。再試行では何を使いますか？",
+      "choices": [
+        {
+          "label": "金曜日分を空の一時領域に作り、照合する。",
+          "verdict": "best",
+          "outcome": "一部だけの行は公開対象に入りません。",
+          "explain": "置換前に完成した結果を確認できます。"
+        },
+        {
+          "label": "再試行結果を途中までのファイルに追加する。",
+          "verdict": "avoid",
+          "outcome": "従業員が重複する可能性があります。",
+          "explain": "最初の試行ですでに行が出力されています。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **過去のいずれかの成功を条件にトリガーする。** 上流の結果を現在のバッチ識別子に関連付けます。
 - **一部の入力だけで黙って公開する。** 遅延ソースの方針を定義し、条件が満たされるまでパーティションを保留します。
 - **すべてのステージを自動的にリプレイする。** 冪等でない副作用を特定し、その出力を分離します。
 - **複数の日付で変更可能な共有出力パスを使う。** 出力をバッチごとにパーティション分割し、重複する書き込みを制御します。
 - **スケジュールがファイル到着の証明だと考える。** コストの高い変換を開始する前に、必要なオブジェクトを検証します。
 - **ワークフローレベルの成功アラームだけに頼る。** 期限、データ品質、利用者側の準備状況も監視します。
+:::
 
-## 試験の重点
-
+:::exam-lens 試験の重点
 - スケジュール、上流イベント、前提条件を表すトリガーを選択する。
 - 独立したタスクと依存するタスクの間で実行コンテキストを保持する。
 - 安全な単一タスクの再試行と、副作用を伴うワークフローのリプレイを区別する。
 - ワークフロー実行とジョブの詳細を使って、失敗したステージを診断する。
 - 不完全または混在したバッチが利用者に届かないようにする。
+:::
 
 ## まとめ
 

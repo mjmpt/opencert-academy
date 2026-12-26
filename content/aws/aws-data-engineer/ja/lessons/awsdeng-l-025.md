@@ -1,14 +1,44 @@
 ---
-exam: aws-data-engineer
-lang: ja
 id: awsdeng-l-025
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-security-2
+lang: ja
 title: KMS暗号化とプライバシー制御でデータを保護する
 summary: S3データレイクの暗号化設定を選択し、データを書き込むサービスと読み取るサービスが選択したキーを使用できることを確認します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/lake-formation/latest/dg/encryption-at-rest.html
+  title: Encryption at Rest in Lake Formation
+  checked: '2026-12-13'
+  expect:
+  - Lake Formation supports data encryption with AWS Key Management Service (AWS KMS)
+  - The AWS Glue Data Catalog
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html
+  title: Key policies in AWS KMS
+  checked: '2026-12-13'
+  expect:
+  - Key policies are the primary way to control access to KMS keys
+  - every KMS key must have a key policy
+- url: https://docs.aws.amazon.com/lake-formation/latest/dg/storage-permissions.html
+  title: Storage access management
+  checked: '2026-12-13'
+  expect:
+  - The registered IAM role must have all required access to the Amazon S3 location including AWS KMS keys
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 医療分析チームが、日次の請求データフィードをS3データレイクに移行しています。セキュリティ要件では、カスタマーマネージドKMSキーによる保存時の暗号化と、転送中の暗号化接続が求められています。変更後、テストアカウントではGlueの書き込みが成功しますが、本番環境ではAthenaのロールが新しいオブジェクトを読み取れません。チームは、キーのポリシーや、登録済みロケーションに対してLake Formationが使用するロールを含め、暗号化経路全体を確認する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -51,20 +81,20 @@ S3コンソールで、バケットのデフォルト暗号化設定とオブジ
 以下は確認用チェックリストであり、完全なポリシーテンプレートではありません。
 
 ```text
-Producer identity: claims-export-role
-Glue job role: claims-curation-role
-S3 location: s3://analytics-prod/claims/curated/
-Lake Formation registration role: lakeformation-claims-location-role
-KMS key: alias/claims-lake-prod
-Query path: Athena through Lake Formation
+生成元の ID: claims-export-role
+Glue ジョブのロール: claims-curation-role
+S3 の場所: s3://analytics-prod/claims/curated/
+Lake Formation の登録ロール: lakeformation-claims-location-role
+KMS キー: alias/claims-lake-prod
+クエリ経路: Lake Formation 経由の Athena
 
-Verify:
-  each writer uses the intended encryption configuration
-  the registered-location role can access the prefix and use the key
-  the query principal has catalog and Lake Formation permissions
-  the query service path can decrypt the object as designed
-  direct S3 access is limited to approved operations roles
-  transport uses the approved TLS endpoint
+確認項目:
+  各書き込み元が所定の暗号化設定を使用している
+  登録場所のロールがプレフィックスにアクセスし、キーを使用できる
+  クエリのプリンシパルにカタログと Lake Formation の権限がある
+  クエリサービスの経路で設計どおりにオブジェクトを復号できる
+  S3 への直接アクセスは承認済みの運用ロールに限定されている
+  通信に承認済みの TLS エンドポイントを使っている
 ```
 
 Glueが暗号化オブジェクトを書き込めてもAthenaが失敗する場合、近道として暗号化を無効にしないでください。失敗しているプリンシパルがAthenaの実行経路、Lake Formationのサービスロール、登録済みロケーション用ロールのいずれかを特定します。そのプリンシパルに対するキーポリシーとIAM権限を確認します。キーまたはバケットの設定変更後に問題が始まった場合は、新しいオブジェクトと既存のオブジェクトを別々にテストします。監査証跡のために、正確なリクエスト、キーARN、ロールセッション、タイムスタンプを記録します。
@@ -77,22 +107,26 @@ Glueが暗号化オブジェクトを書き込めてもAthenaが失敗する場�
 | Glue Data Catalogの暗号化 | カタログメタデータ | Glueのセキュリティ設定とメタデータのアクセス経路 |
 | プライバシーフィルタリングまたは最小化 | ユーザーが閲覧できる機微な値 | データ分類、クエリ権限、出力の取り扱い |
 
-## よくある落とし穴
+:::predict 請求データの書き込み担当者が新しいオブジェクトを保存できました。テーブルの閲覧を許可された利用者はそれを復号できません。アップロードの成功で利用者の鍵へのアクセス権を証明できますか。
+読み取りに使う実際の ID、オブジェクトの暗号化メタデータ、鍵に適用される権限を追跡します。想定したサービス経路で承認済みの読み取りを検証します。書き込みと読み取りでは ID が異なる場合があります。
+:::
 
+:::warning よくある落とし穴
 - 保存時の暗号化をTLSの代わりとして扱う。ストレージと転送を個別に確認してください。
 - S3の暗号化設定がGlue Data Catalogのメタデータも保護すると考える。それぞれのストレージ領域を確認してください。
 - アナリストロールに広範なKMS権限を追加する。暗号化リクエストを行うサービスロールを特定し、そのロールに権限を限定してください。
 - 開発用のキーとロールだけでテストする。本番アカウントと実際のワークロードアイデンティティを使って検証を繰り返してください。
 - 暗号化されたデータは認可済みユーザーにも非公開だと考える。データの最小化とクエリレベルの制限を別の制御として適用してください。
 - 依存関係を分析せずにキーを無効化したり、削除をスケジュールしたりする。まず利用者を洗い出し、復旧計画を立ててください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 保存時の暗号化と転送中の暗号化を区別する。
 - S3レイクオブジェクトとGlue Data Catalogメタデータで暗号化の対象範囲が異なることを認識する。
 - KMSキーポリシーがキーの認可の中心であり、IAM権限やグラントと併用されることを理解する。
 - Glue、Lake Formationの登録済みロケーション用ロール、クエリサービスを通じたキーの使用をたどる。
 - 暗号化がプライバシーの最小化やきめ細かな認可の代わりにならない理由を説明する。
+:::
 
 ## まとめ
 

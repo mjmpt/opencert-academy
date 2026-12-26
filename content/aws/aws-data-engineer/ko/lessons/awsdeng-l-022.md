@@ -1,14 +1,39 @@
 ---
-exam: aws-data-engineer
-lang: ko
 id: awsdeng-l-022
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ops-4
+lang: ko
 title: 데이터 품질 기대치를 통제된 검사로 전환
 summary: 카탈로그 또는 ETL 단계에서 품질 규칙을 정의하고 평가한 다음, 실패한 결과를 조사하도록 전달합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html
+  title: AWS Glue Data Quality
+  checked: '2026-12-13'
+  expect:
+  - Data Quality Definition Language (DQDL)
+  - The percentage of data quality rules that pass (result in true)
+- url: https://docs.aws.amazon.com/glue/latest/dg/data-quality-getting-started.html
+  title: Getting started with AWS Glue Data Quality for the Data Catalog
+  checked: '2026-12-13'
+  expect:
+  - calculates a data quality score
+  - Publish metrics to Amazon CloudWatch
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 보건 서비스 분석팀은 여러 진료소에서 매일 예약 데이터를 추출해 받습니다. 새 데이터 소스에서 진료소 식별자가 비어 있고 예약 키가 중복된 데이터를 보내기 시작했지만, 추출 데이터는 여전히 데이터 레이크에 적재됩니다. 데이터 관리자는 분석가가 테이블을 사용하기 전에 결함을 감지하는 검사가 필요하고, 플랫폼 엔지니어는 수정을 위해 소스 데이터를 보존하는 실패 처리 경로가 필요합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -58,22 +83,72 @@ Rules = [
 
 쓰기 전에 유효하지 않은 레코드를 분리해야 하는 변환에서는 Glue ETL 워크플로에 데이터 품질 평가를 추가합니다. 실패한 레코드는 접근이 제한된 격리 위치로 보내고, 유효한 레코드는 정제된 대상에 보냅니다. 입력 수, 승인 수, 거부 수, 평가 실행 식별자를 기록하는 조정 단계를 추가합니다. 변환에 문서화된 필터링 규칙에 따라 수치가 일치해야 합니다. 이 수치는 운영자가 실제 품질 문제와 코드에서 발생한 우발적 데이터 손실을 구분하는 데 도움이 됩니다.
 
-## 흔히 발생하는 문제
+:::predict 클리닉의 일일 파일이 행 수 임계값을 충족한다. 모든 예약 시간이 비어 있다. 어떤 검사가 파일의 일정 보고서 유입을 막아야 하는가?
+예약 시간이 있어야 하는 예약에서 필수 시간 필드의 완전성을 확인한다. 클리닉과 날짜별 실패를 기록한다. 문서화된 예외는 별도로 검증한다.
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-022-review",
+  "type": "branch",
+  "title": "품질 게이트 정의",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "취소된 방문은 시간이 없을 수 있다. 활성 방문에는 시간이 있어야 한다. 어떤 검사가 규칙을 따르는가?",
+      "choices": [
+        {
+          "label": "빈칸을 모두 자정으로 채운다.",
+          "verdict": "avoid",
+          "outcome": "가짜 예약이 보고서에 들어간다.",
+          "explain": "자리 표시자가 실제 시간처럼 보인다."
+        },
+        {
+          "label": "활성 방문의 시간 완전성을 테스트하고 취소 건은 별도로 센다.",
+          "verdict": "best",
+          "outcome": "결과에서 조치가 필요한 결함을 확인할 수 있다.",
+          "explain": "요건은 방문 상태에 따라 달라진다.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "한 클리닉이 활성 방문 검사를 통과하지 못했지만 나머지는 통과했다. 완전한 일일 보고서가 필요하다. 어떻게 해야 하는가?",
+      "choices": [
+        {
+          "label": "통과한 클리닉만으로 하루 전체 보고서를 게시한다.",
+          "verdict": "avoid",
+          "outcome": "보고된 합계에서 한 클리닉이 제외된다.",
+          "explain": "보고서는 전체 일일 데이터를 약속한다."
+        },
+        {
+          "label": "완전한 보고서 게시를 보류하고 해당 클리닉에 수정된 추출 파일을 요청한다.",
+          "verdict": "best",
+          "outcome": "필수 입력이 모두 도착할 때까지 릴리스를 기다린다.",
+          "explain": "통과한 클리닉 데이터로 누락된 예약을 채울 수는 없다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔히 발생하는 문제
 - **권장 사항을 정책으로 취급합니다.** 제안된 모든 제약 조건을 데이터 소유자 및 소비자와 확인하세요.
 - **점수를 행 정확도 비율로 해석합니다.** 개별 규칙과 그 영향을 살펴보세요.
 - **게시 후에만 모든 검사를 수행합니다.** 소비자가 승인되지 않은 파티션을 읽기 전에 중요한 검사를 실행하세요.
 - **계보 정보 없이 실패한 레코드를 버립니다.** 소스 참조, 규칙 결과, 통제된 수정 경로를 보존하세요.
 - **행 수준 거부가 필요한데 카탈로그 평가를 사용합니다.** 파이프라인에서 잘못된 레코드를 식별하거나 전달해야 한다면 ETL 평가를 선택하세요.
 - **평가 권한이 자동으로 부여된다고 가정합니다.** 제공된 IAM 역할의 테이블, S3, CloudWatch, 암호화 접근 권한을 확인하세요.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 비즈니스 기대치를 명시적인 DQDL 검사로 변환합니다.
 - 실패한 데이터를 언제, 어떻게 처리해야 하는지에 따라 카탈로그 평가 또는 ETL 평가를 선택합니다.
 - 품질 점수를 규칙 통과 비율로 해석하고 개별 결과를 살펴봅니다.
 - 최소 권한 접근으로 알림, 결과 저장, 격리 조치를 설계합니다.
 - 발견된 권장 사항은 소유자의 검증이 필요한 후보로 취급합니다.
+:::
 
 ## 요약
 

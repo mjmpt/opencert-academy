@@ -1,14 +1,38 @@
 ---
-exam: aws-data-engineer
-lang: ja
 id: awsdeng-l-021
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ops-3
+lang: ja
 title: 観測可能なシグナルを通じてデータパイプラインを運用する
 summary: 実行ステータス、サービスメトリクス、ログ、鮮度シグナルを使ってパイプラインの障害を検出し、安全な復旧を導きます。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/monitor-profile-glue-job-cloudwatch-metrics.html
+  title: Job monitoring and debugging (AWS Glue)
+  checked: '2026-12-13'
+  expect:
+  - You can collect metrics about AWS Glue jobs and visualize them on the AWS Glue and Amazon CloudWatch consoles to identify and fix issues
+  - Narrow down the root cause using the identified metric
+- url: https://docs.aws.amazon.com/firehose/latest/dev/monitoring-with-cloudwatch-metrics.html
+  title: Monitor Amazon Data Firehose with CloudWatch metrics
+  checked: '2026-12-13'
+  expect:
+  - monitor the IncomingBytes and IncomingRecords metrics to keep track of data ingested into Amazon Data Firehose
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の食品卸売業者は、注文ファイルを Amazon S3 で受け取り、AWS Glue で変換して、分析用バケットに加工済みデータを配信しています。月曜日、Glue ジョブは成功を報告しているものの、ダッシュボードには昨日のパーティションが表示されています。データ運用エンジニアは、取り込みが停止したのか、処理が遅れているのか、配信に失敗したのかを判断し、欠落した期間を隠すことなくサービスを復旧する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -57,22 +81,26 @@ Glue のプロファイリングでは、運用手順は次のとおりです。
 
 Firehose では、CloudWatch Metrics を開き、Firehose 名前空間を選択して、ストリームまたは宛先のメトリクスを選びます。受信量を宛先への配信メトリクスや鮮度メトリクスと併せて確認します。レコードを受信しているのに配信鮮度が上がっているストリームでは、宛先側を調査する必要があります。受信レコードがないストリームでは、プロデューサーまたはソースを確認します。`ThrottledRecords` が継続的に増加している場合、容量を変更する前に、設定済みのスループットと実際のストリームパターンを確認します。
 
-## よくある落とし穴
+:::predict 変換ジョブはすべて正常ですが、配車担当者に表示される最新注文は6時間前です。運用担当者へ通知すべき指標は？
+最新公開済み業務タイムスタンプと納品目標を比較します。その期間の到着、変換、公開を追います。ジョブ状態だけでは上流欠落や古い公開参照先を見逃します。
+:::
 
+:::warning よくある落とし穴
 - **ジョブが正常ならデータプロダクトも完全だとみなす。** 業務上の鮮度、想定パーティション、意味のある出力測定値を確認します。
 - **個別のインシデントに集計メトリクスを使う。** ジョブ名、実行 ID、ストリーム、宛先で絞り込み、無関係なトラフィックで障害が見えなくならないようにします。
 - **対応手段のないメトリクスに対してアラートを設定する。** 誰が対応するのか、どの証拠を確認するのか、安全な復旧方法は何かを明確にします。
 - **短時間のトラフィックバーストは1分間のグラフに必ず表示されると思い込む。** メトリクスの集計で短い時間帯が見えなくなる場合は、ソースレコードまたはログを確認します。
 - **部分的な出力を確認する前に再試行する。** 再実行の前に、上書き、追記、ブックマーク、チェックポイントの動作を理解します。
 - **クリーンアップ中に証拠を削除する。** 診断と監査のため、実行履歴、ログ、タイムスタンプ、影響を受けたパーティションを保持します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - パイプラインサービスのステータスと、データの鮮度や完全性を区別する。
 - Glue の実行または Firehose の宛先を特定できるメトリクスとログを選ぶ。
 - プロデューサーと配信のシグナルを使って、障害が発生したパイプライン境界を特定する。
 - 明確な運用対応に結び付くアラートを選ぶ。
 - パイプラインが重複出力や部分出力をどう処理するかを確認してから、再実行を計画する。
+:::
 
 ## まとめ
 

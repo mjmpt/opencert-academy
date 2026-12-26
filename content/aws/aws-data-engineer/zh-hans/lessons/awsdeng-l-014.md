@@ -1,14 +1,39 @@
 ---
-exam: aws-data-engineer
-lang: zh-hans
 id: awsdeng-l-014
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-store-4
+lang: zh-hans
 title: 管理生产者和消费者之间的架构变更
 summary: 使用版本控制和兼容性规则，安全地发布数据契约变更。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/schema-registry.html
+  title: AWS Glue Schema Registry
+  checked: '2026-12-13'
+  expect:
+  - Requests to register new schema versions are checked against this rule
+  - This compatibility choice is recommended because it allows consumers to read both the current and the previous schema version.
+- url: https://docs.aws.amazon.com/glue/latest/dg/schema-registry-integrations.html
+  title: Integrating with AWS Glue Schema Registry
+  checked: '2026-12-13'
+  expect:
+  - Review the differences between the current and new schema
+  - When the schema in the AWS Glue Schema Registry changes, you need to restart
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家公用事业公司通过 Amazon Kinesis Data Streams 接收电表读数。一个生产者团队想要添加一个可空的 `quality_code` 字段，而另一个团队维护着一个将记录转换为精选表的消费者。此前一次未通知的字段重命名导致作业失败，因此数据平台团队需要一套受控的版本管理和发布流程。
+:::
 
 ## 需要了解的内容
 
@@ -74,22 +99,72 @@ AWS Glue Data Catalog 可以引用 Schema Registry 架构。根据现有架构�
 
 验收清单应记录字段含义、所有权、保留期限、隐私分类以及任何历史数据回填。表示形式稳定并不意味着业务含义稳定。
 
-## 常见陷阱
+:::predict 生产者为计量读数增加了一个必填单位字段。新消息可以解析，但重放昨天的数据流会失败。缺少了什么测试？
+让新消费者处理不含该字段的保留记录。定义如何处理旧格式，而不凭空编造单位。更改生产读取器之前，检查两个版本。
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-014-review",
+  "type": "branch",
+  "title": "读取混合数据流",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "一些旧计量表使用不同单位。旧事件没有单位。哪种响应可以保护计费计算？",
+      "choices": [
+        {
+          "label": "假设所有缺失单位都是最新的默认值。",
+          "verdict": "avoid",
+          "outcome": "旧读数可能会被错误计价。",
+          "explain": "历史设备群使用过不止一种单位。"
+        },
+        {
+          "label": "使用经过验证的计量表映射，或将事件暂存以供审核。",
+          "verdict": "best",
+          "outcome": "未解决的值不会进入计费。",
+          "explain": "设备历史决定转换是否有效。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "映射已审核。重放应证明什么？",
+      "choices": [
+        {
+          "label": "确认流程可以启动。",
+          "verdict": "avoid",
+          "outcome": "没有任何保留读数经过检查。",
+          "explain": "启动并未测试历史格式。"
+        },
+        {
+          "label": "将两种格式的已知读数与预期总数核对。",
+          "verdict": "best",
+          "outcome": "测试覆盖了解析和转换。",
+          "explain": "解析出的值仍可能代表错误的数量。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见陷阱
 - **把架构注册成功当成所有消费者都能正常工作的证明。** 运行集成测试，并更新引用该版本的目录表和作业。
 - **混淆向后兼容性和向前兼容性。** 根据哪一方先部署，以及正在运行的每个消费者能理解哪个架构，确定兼容性模式。
 - **就地重命名字段。** 将其按删除再添加来规划，并在消费者的部署时间不同时采用分阶段过渡。
 - **添加必填字段却没有发布方案。** 考虑可选性和默认值，然后测试旧版和新版生产者及消费者。
 - **假定目录或流式作业会自动更新。** 检查目录版本，并在集成要求时重启 Glue 流式作业。
 - **保留字段名称和类型，却改变字段含义。** 跟踪单位和语义，并使用明确的转换或新的字段名称。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 说明生产者提交新版本时，架构注册表会检查什么。
 - 根据生产者和消费者的发布顺序选择向后、向前或完全兼容性。
 - 识别必填字段、删除、重命名和语义变更带来的风险。
 - 区分注册表版本、Glue Data Catalog 表版本和正在运行的作业配置。
 - 在演进计划中纳入集成测试、部署顺序、监控和回滚。
+:::
 
 ## 总结
 

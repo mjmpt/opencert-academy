@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company receives partner exports in an S3 landing bucket. A small Lambda function validates each new object and writes a record to a processing queue. A handler that assumes every event has one record fails on batched notifications, while an unhandled duplicate can enqueue the same object twice. The team needs code that validates the event shape and treats repeated delivery as normal.
+:::
 
 ## What you need to know
 
@@ -102,22 +102,26 @@ The function validates all records before reporting acceptance. In a real implem
 
 Test with one record, multiple records, a missing field, an encoded key containing spaces, an unexpected bucket, and a repeated event. Confirm that the function rejects unauthorized prefixes, creates one durable work item for duplicate delivery, and emits no sensitive object contents to logs. Monitor errors and throttling as operational signals, and alert on age of unprocessed objects so accepted events do not disappear into a stalled downstream queue.
 
-## Common pitfalls
+:::predict A partner uploads a correction under yesterday's object key. The handler ignores it because that key is marked complete. How should the team distinguish a retry from a new delivery?
+Define the delivery identity with the partner. If the bucket preserves versions, use the bucket, key and object version to identify the exact input. Otherwise require an immutable delivery reference that changes with each correction. Record completion only after durable output is available. Test by sending the original notification twice and then a correction with the same key. The first pair should produce one result. The correction should enter the agreed replacement process, with a record of which earlier result it supersedes.
+:::
 
+:::warning Common pitfalls
 - **Assuming the event has one record.** Iterate over the documented list and test multiple-record input.
 - **Using the encoded S3 key directly.** Decode the event key before looking up the object.
 - **Using process memory for deduplication.** Use durable storage with an atomic idempotency operation.
 - **Catching all errors and returning success.** Let retryable or actionable failures remain visible.
 - **Reading an entire large file into memory.** Pass the object reference to a service designed for the workload.
 - **Logging the complete event.** Log safe identifiers and correlation data only.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match code assumptions to the event source's documented schema.
 - Validate input before triggering downstream processing.
 - Account for retries and duplicates with durable idempotency.
 - Keep large data processing separate from lightweight event coordination.
 - Use execution roles and safe logs to protect data access.
+:::
 
 ## Summary
 

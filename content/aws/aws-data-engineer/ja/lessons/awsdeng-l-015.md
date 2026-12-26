@@ -1,14 +1,39 @@
 ---
-exam: aws-data-engineer
-lang: ja
 id: awsdeng-l-015
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-store-3
+lang: ja
 title: 関連する読み取りに合わせて DynamoDB のエンティティを設計する
 summary: リレーショナルモデリングと、DynamoDB のアイテムコレクション、インデックス、意図的な重複を比較する。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/data-modeling.html
+  title: Data modeling for DynamoDB tables
+  checked: '2026-12-13'
+  expect:
+  - high cardinality and horizontally scalable attribute as a partition key
+  - secondary indexes are often needed to support additional query patterns
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-modeling-nosql.html
+  title: Best practices for modeling data in DynamoDB
+  checked: '2026-12-13'
+  expect:
+  - identify the access patterns
+  - Single-table design works well when entities have high access correlation and similar operational characteristics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の機器レンタル会社が、予約データをリレーショナルデータベースから DynamoDB に移行しています。配車アプリケーションでは、予約とその明細項目をまとめて表示する必要があります。また、運用レポートでは支店と日付を指定して予約を検索します。移行チームは、テーブルスキャンが必要な設計を作らずに、結合、属性の重複、インデックスのどれを採用するか決める必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -44,7 +69,7 @@ DynamoDB の設計では、リクエスト時の結合を避けるために小�
 レンタル会社は、予約とその明細項目の取得、支店と日付による予約の検索、時間範囲を指定した特定の予約の監査イベント取得という3つのアクセスパターンを挙げます。移行前に、チームはキーの対応図を作成します。
 
 ```text
-Base table
+ベーステーブル
 PK                         SK                                      entity
 RESERVATION#r-782          META                                    Reservation
 RESERVATION#r-782          LINE#01                                 ReservationLine
@@ -74,22 +99,26 @@ BRANCH#b-19                DAY#2026-12-13#RESERVATION#r-782
 | 支店と日付による予約の取得 | GSI1 の支店パーティションと日付ソートキー | 予約概要 | 負荷の高い支店とインデックスの書き込みコストをテストする |
 | 予約の監査イベント | ベースのパーティションキーとイベント時間範囲 | 1件の予約のイベント | 時刻形式とタイブレーカーを定義する |
 
-## よくある落とし穴
+:::predict ある予約画面では契約と機材の明細を、別の画面では指定期間の品目別予約一覧を表示します。キー選定前に設計者が整理すべきことは？
+各読み取りで要求時点に使える識別子、必要な並び順、最大件数を列挙します。契約単位のグループ化は最初の画面向け、次は機材識別子と時刻から始まります。
+:::
 
+:::warning よくある落とし穴
 - **正規化されたテーブルをそのまま1対1で複製する。** エンティティごとにテーブルを作ると、1回のクエリで済む読み取りに複数のリクエストが必要になることがあります。具体的な読み取りから始め、アクセスと運用の要件に基づいて境界を選びます。
 - **ソートキーで全体を検索できると思い込む。** ソートキーで並べ替えられるのは、同じパーティションキーを持つアイテムだけです。パーティションをまたぐ検索には、適切なインデックスまたは別の読み取りモデルを追加します。
 - **頻繁なレポートにスキャンを使う。** フィルターで減るのは返されるアイテム数であり、調査が必要なデータ量ではありません。繰り返し実行するクエリにはキー経路をモデル化し、スキャンは対象が限定された作業に使います。
 - **所有者を決めずに変更可能な値を重複させる。** どのレコードが正本か、依存するコピーとインデックスエントリをどのように修正するかを定義します。
 - **平均トラフィックだけを基にインデックスを構築する。** 特定の支店やテナントに大半のリクエストが集中することがあります。代表的な負荷で偏りをテストし、スロットリングを監視します。
 - **すべての属性をインデックスに投影する。** 投影を増やすと、ストレージとインデックスのメンテナンスが増加します。インデックスを使った読み取りで返す必要があるフィールドだけを含めます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 指定された読み取りパターンをパーティションキー、ソートキー、インデックスの要件に置き換える。
 - アイテムコレクションとグローバル検索経路を区別する。
 - クエリに GSI が必要な場合と、スキャンが非効率な場合を見分ける。
 - 属性の重複に伴う一貫性とメンテナンスのコストを説明する。
 - アクセスと運用の要件から、シングルテーブルと複数テーブルの境界を選ぶ。
+:::
 
 ## まとめ
 

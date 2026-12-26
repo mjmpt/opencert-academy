@@ -1,14 +1,45 @@
 ---
-exam: aws-data-engineer
-lang: ko
 id: awsdeng-l-023
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ops-3
+lang: ko
 title: 명시적 종속성을 사용해 Glue 파이프라인 복구 오케스트레이션
 summary: 다운스트림 종속성과 출력 무결성을 유지하면서 적절한 노드부터 실패한 Glue 워크플로 작업을 재개합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/orchestrate-using-workflows.html
+  title: Orchestrating AWS Glue jobs with workflows
+  checked: '2026-12-13'
+  expect:
+  - design a complex multi-job, multi-crawler ETL process that AWS Glue can run and track as single entity
+  - Repairing and resuming a workflow run
+- url: https://docs.aws.amazon.com/step-functions/latest/dg/connect-glue.html
+  title: Start an AWS Glue job with Step Functions
+  checked: '2026-12-13'
+  expect:
+  - The Run a Job (.sync) integration pattern is available
+  - arn:aws:states:::glue:startJobRun.sync
+- url: https://docs.aws.amazon.com/glue/latest/dg/resuming-workflow.html
+  title: Repairing and resuming a workflow run
+  checked: '2026-12-13'
+  expect:
+  - selected nodes and all nodes that are downstream from those nodes are then run
+  - Restarting a node does not reset its state
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 미디어 회사가 파트너 파일을 매일 받아 카탈로그화하고, 스키마를 검증한 다음, 서로 독립적인 세 가지 변환을 실행하고 통합 테이블을 게시합니다. 현재 일정은 각 작업을 고정된 시간에 시작합니다. 수집이 느린 날에는 크롤러가 완료되기 전에 변환이 시작되어 전날의 메타데이터를 사용합니다. 변환 하나가 실패하면 운영자가 전체 체인을 수동으로 다시 실행하며, 이미 성공한 작업의 출력이 중복되는 경우도 있습니다. 팀은 명시적 종속성과 실패한 노드 및 그 다운스트림 작업을 식별하는 복구 절차가 필요합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -53,8 +84,11 @@ Glue 워크플로 재개에는 구체적인 동작 방식이 있습니다. 근�
 
 대신 Lambda 알림과 계정 간 승인이 프로세스에 포함되어 팀이 Step Functions를 사용한다면, 후속 상태가 완료를 기다리도록 Glue 태스크에서 최적화된 `.sync` 통합을 사용합니다. 제한된 재시도는 선택된 일시적 오류를 처리합니다. 캐치 경로는 실패 컨텍스트를 기록하고 담당자에게 알립니다. 이 경로는 배치를 완료로 표시하거나 프로덕션 포인터를 다음 단계로 이동시키지 않습니다. 팀은 비프로덕션 상태 머신에서 성공 및 실패 분기를 모두 테스트하고 실행 역할이 필요한 접근 권한만 갖는지 확인합니다.
 
-## 흔히 발생하는 문제
+:::predict 파트너가 카탈로그 등록은 성공했지만 검증은 실패한 후 소스 파일을 수정한다. 마지막 게시 단계부터 복구를 시작해도 되는가?
+오래된 버전을 사용한 단계가 어디인지 확인한다. 형식이 바뀌었다면 관련 메타데이터를 새로 고치고, 수정된 입력을 검증한 다음 종속 출력을 다시 만든다. 검증된 개정본만 게시한다.
+:::
 
+:::warning 흔히 발생하는 문제
 - 종속 작업의 시작 시각을 간격을 두고 예약하면서 업스트림 단계가 항상 제시간에 끝날 것이라고 가정합니다.
 - 워크플로 수준의 `COMPLETED`를 그래프의 모든 노드가 성공했다는 증거로 취급합니다.
 - 비동기 작업 시작 요청 직후 다운스트림 작업을 시작합니다.
@@ -64,12 +98,13 @@ Glue 워크플로 재개에는 구체적인 동작 방식이 있습니다. 근�
 - 전체 그래프를 다시 실행해 이전 작업의 유효한 부수 효과를 중복 생성합니다.
 - Glue 워크플로와 Step Functions가 서로 경쟁하며 재시도 결정을 내리도록 합니다.
 - 로그, 알림, 출력 위치에서 배치 식별자와 실행 ID를 누락합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 워크플로 재개 지점을 선택하기 전에 실패한 작업의 종속성을 추적합니다.
 - 재사용 가능한 업스트림 결과와 다시 계산해야 하는 출력을 구분합니다.
 - 다운스트림 테이블과 소비자를 위해 재실행을 안전하게 만드는 검사 항목을 식별합니다.
+:::
 
 ## 요약
 

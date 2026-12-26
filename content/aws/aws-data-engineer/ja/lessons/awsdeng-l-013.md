@@ -1,14 +1,39 @@
 ---
-exam: aws-data-engineer
-lang: ja
 id: awsdeng-l-013
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-store-3
+lang: ja
 title: アクセスパターンに基づいて DynamoDB のデータモデルを設計する
 summary: アプリケーションが処理する必要のある読み取りに基づいて、キー、アイテムコレクション、インデックスを選択します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/data-modeling.html
+  title: Data modeling for DynamoDB tables
+  checked: '2026-12-13'
+  expect:
+  - high cardinality and horizontally scalable attribute as a partition key
+  - secondary indexes are often needed to support additional query patterns
+- url: https://docs.aws.amazon.com/prescriptive-guidance/latest/dynamodb-data-modeling/best-practices.html
+  title: Best practices for DynamoDB data modeling
+  checked: '2026-12-13'
+  expect:
+  - Use a high-cardinality partition key to distribute load evenly
+  - Store only metadata inside the table
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の食品卸売業者は、リレーショナルデータベースから出荷状況を読み取るサービスを置き換えようとしています。配送担当者は出荷の最新状態を必要とし、サポート担当者はイベント履歴を必要とします。また監査担当者は、運送会社の参照番号で出荷を検索する必要があります。チームは DynamoDB を検討しており、キーを選んだりインデックスを追加したりする前に、これらの読み取りを中心に設計する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -40,7 +65,7 @@ DynamoDB では、キー以外の属性をアイテムごとに変えること�
 卸売業者は3つの読み取りを文書化します。出荷 ID による出荷メタデータの取得、その出荷について2つのタイムスタンプの間に発生したイベントの取得、運送会社の参照番号による出荷の検索です。チームは最初の2つのパターンに複合プライマリキーを選び、3つ目には GSI を選びます。以下のレコードはキーの形状を示しています。属性名と値はアプリケーション側の規則であり、DynamoDB の予約構文ではありません。
 
 ```text
-Base table
+ベーステーブル
 PK                  SK                                      itemType
 SHIPMENT#s-1048     META                                    Shipment
 SHIPMENT#s-1048     EVENT#2026-12-13T09:10:00Z#e-391        Event
@@ -71,22 +96,26 @@ CARRIER#c-77        SHIPMENT#s-1048                          Shipment
 
 本番環境に移行する前に、必要な画面がテーブルスキャンに依存していないことを確認します。スキャンは、管理者による制御された操作や頻度の低い分析には適する場合がありますが、広範囲のデータを読み取るため、キーのクエリで表現できるレイテンシー重視の検索には適しません。また、GSI は強い整合性のある読み取りを提供しないため、サポート業務で GSI の結果整合性が許容されることも確認します。サポート業務で書き込み直後の読み取りを直ちに反映する必要がある場合は、ベースアイテムを読み取るか、別の設計を使う必要があります。
 
-## よくある落とし穴
+:::predict 配車担当者は状況確認時に配送IDを知っています。新画面は1拠点の未完了配送すべてを出発順に求めます。配送ID直接検索で新画面を効率よく支えられますか？
+拠点画面は別の情報から検索を始めます。拠点と状態の検索パターンを定義し、該当出発を並べるキーまたはインデックスを試します。展開前に最繁忙拠点の負荷を測ります。
+:::
 
+:::warning よくある落とし穴
 - **アクセスパターンを考えずに正規化されたテーブルを複製する。** 必要な読み取りを先に書き出してから、エンティティタイプを同じテーブルに格納するかどうかを決めます。
 - **負荷の高いワークロードにカーディナリティの低いパーティションキーを使う。** キーの使用頻度を見積もり、多数のキーにリクエストを分散できる値を選びます。
 - **ソートキーでテーブル全体を検索できると期待する。** クエリにはパーティションキーが必要です。別の検索には適切なインデックスを追加します。
 - **あらゆるレポートに GSI を追加する。** その読み取りが業務上必要であることを確認し、インデックスの書き込み処理、ストレージ、射影を考慮します。
 - **柔軟なアイテム構造をデータ契約として扱う。** アイテムタイプ、属性の型、値がない場合の意味、プロデューサーの責任を定義します。
 - **大きなファイルや無制限の履歴を1つのアイテムに埋め込む。** 大きなオブジェクトは S3 に保存し、イベント履歴は範囲を限定したクエリ可能なレコードとして表します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 読み取りパターンをパーティションキーとソートキーの選択に結び付ける。
 - ベーステーブルのキーと、セカンダリインデックスが提供する別のアクセス経路を区別する。
 - カーディナリティの高いパーティションキーがワークロードの分散に役立つ理由を理解する。
 - まとめて取得する一対多データに適したアイテムコレクションを選ぶ。
 - サイズが大きすぎるデータやスキャン対象データより、S3 オブジェクト参照やインデックスが適切な場合を見極める。
+:::
 
 ## まとめ
 

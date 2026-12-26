@@ -1,14 +1,38 @@
 ---
-exam: aws-data-engineer
-lang: zh-hans
 id: awsdeng-l-006
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ingest-3
+lang: zh-hans
 title: 在 ETL 工作流中管理依赖关系和恢复
 summary: 使用工作流触发器和运行元数据来控制存在依赖关系的 ETL 任务，并恢复失败的批次。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain1.html
+  title: 'DEA-C01 Domain 1: Data Ingestion and Transformation'
+  checked: '2026-12-13'
+  expect:
+  - Use orchestration services to build workflows for data ETL pipelines
+- url: https://docs.aws.amazon.com/glue/latest/dg/workflows_overview.html
+  title: AWS Glue workflows overview
+  checked: '2026-12-13'
+  expect:
+  - The dynamic view is a runtime view that includes the latest run information
+  - Upon successful completion of both jobs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某薪资处理机构每天早晨都会摄取两份源数据提取文件：员工变更和工时记录。只有在两项转换都成功完成后，最终薪资数据集才有效。上周，一名操作员单独重启了工时记录作业，随后意外发布了一个混合批次，其中包含前一天的员工文件。团队需要依赖规则和恢复流程，确保每次运行都与同一个业务日期关联。
+:::
 
 ## 需要了解的内容
 
@@ -56,22 +80,72 @@ ETL 工作流应明确哪些上游任务必须完成后，另一项任务才能�
 
 团队需要重建历史日期的数据时，会使用明确的重新播放参数和隔离的输出位置。在替换生产分区之前，团队会验证下游保留策略和使用者行为。回填可能与正常的每日计划重叠，因此应限制并发，或使用互不重叠的日期分区。确保常规运行仍然可见，并在回填导致其延迟时发出警报。这些控制措施可以将一次性修复转化为可重复的运维流程。
 
-## 常见陷阱
+:::predict 员工数据提取成功了。工时文件稍后到达，其中包含修订后的发薪日期。工资单联接是否应使用每个文件夹中最新的文件继续运行？
+检查两个输入的业务期间和获批修订版本。将本次运行绑定到匹配的一对输入，并在验证通过前保留先前已发布的结果。
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-006-review",
+  "type": "branch",
+  "title": "恢复工资单联接",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "员工变更覆盖星期五。工时条目仍是星期四的。应如何处理？",
+      "choices": [
+        {
+          "label": "仅按员工 ID 联接。",
+          "verdict": "avoid",
+          "outcome": "不同期间的行会匹配。",
+          "explain": "同一员工可能在两天都出现。"
+        },
+        {
+          "label": "等待匹配的提取文件，并通知输入负责人。",
+          "verdict": "best",
+          "outcome": "联接结果暂不发布。",
+          "explain": "两个输入都必须描述获批的工资期间。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "星期五的文件在失败尝试写入部分输出后到达。重试应使用什么？",
+      "choices": [
+        {
+          "label": "为星期五的运行暂存干净结果并进行核对。",
+          "verdict": "best",
+          "outcome": "部分行不会进入发布结果。",
+          "explain": "可以先检查完整结果，再进行替换。"
+        },
+        {
+          "label": "将重试结果追加到部分文件。",
+          "verdict": "avoid",
+          "outcome": "部分员工可能出现两次。",
+          "explain": "第一次尝试已经生成了行。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见陷阱
 - **基于任何历史成功运行触发。** 将上游结果与当前批次标识符关联。
 - **悄然发布不完整输入。** 定义延迟源数据处理策略，并在满足策略前锁定分区。
 - **自动重新播放每个阶段。** 识别非幂等副作用，并隔离其输出。
 - **并发日期共用可变输出路径。** 按批次对输出分区，并控制重叠写入。
 - **将计划时间视为文件已到达的证明。** 在启动耗费资源的转换前验证必需对象。
 - **仅依赖工作流级成功警报。** 同时监控截止时间、数据质量和使用者就绪状态。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 选择能够表示计划、上游事件和先决条件的触发器。
 - 在独立任务和依赖任务之间保留运行上下文。
 - 区分重试单个安全任务与重新播放包含副作用的工作流。
 - 使用工作流运行和作业详细信息诊断失败阶段。
 - 防止不完整或混合的批次到达使用者。
+:::
 
 ## 总结
 

@@ -1,14 +1,45 @@
 ---
-exam: aws-data-engineer
-lang: ja
 id: awsdeng-l-028
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-security-5
+lang: ja
 title: 機密データを発見から共有までガバナンスする
 summary: 発見、カタログ制御、プライバシー境界、リージョン保護策を適用し、分析データをガバナンスします。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html
+  title: What is Amazon Macie?
+  checked: '2026-12-13'
+  expect:
+  - discovers sensitive data by using machine learning and pattern matching
+  - If Macie detects sensitive data in an S3 object
+- url: https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html
+  title: What is AWS Lake Formation?
+  checked: '2026-12-13'
+  expect:
+  - centrally govern, secure, and globally share data
+  - restrict access to data at the database, table, column, row, and cell levels
+- url: https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html
+  title: Data discovery and cataloging in AWS Glue
+  checked: '2026-12-13'
+  expect:
+  - central metadata hub for your data
+  - fine-grained access control of Data Catalog resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 医療分析チームが、数年分の運用データのエクスポートを Amazon S3 データレイクにコピーしました。新しい研究グループはレコードの一部を必要としていますが、プライバシー部門は機密フィールドを利用できない状態に保つことを求め、規制対象データを一部のリージョンに保存することを禁止しています。データエンジニアは、機密情報が含まれる可能性のあるオブジェクトを見つけ、ガバナンスされたアクセスを定義し、共有、コピー、データの保存場所に関する制御を確立する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -53,23 +84,27 @@ AWS Glue Data Catalog は、データの保存場所、スキーマ、関連す�
 
 最後にエンジニアは、ソースのエクスポートからキュレーション済みテーブルまでのリネージを記録し、カタログに分類を記載します。ランブックには、アナリスト向けのアクセス申請方法と、運用担当者向けの Macie 検出結果、Config の変更、認可失敗への対応方法を記載します。定期レビューでは、許可、プロジェクトメンバー、保持設定、レプリケーション設定が承認済みの目的に引き続き合致しているかを確認します。これにより、発見、適用、証跡が一つの運用プロセスにまとまります。
 
-## よくある落とし穴
+:::predict 部門が共有を希望している過去のエクスポートに識別情報が見つかりました。分析に必要なのは月別件数だけです。データ所有者は何を承認しますか。
+必要な項目だけで確認済みの集計を作ります。少人数の集団についても組織の開示規則を満たすか確認し、受け手のアクセス権を承認済みの目的と照合します。元のエクスポートには引き続き制限をかけます。
+:::
 
+:::warning よくある落とし穴
 - **Macie の検出結果を完全なデータ目録とみなす。** 検出範囲とデータ形式をレビューし、重要な分類はデータ所有者に確認します。
 - **Lake Formation が IAM に取って代わると考える。** ID レベルのサービスアクセスとデータレベルの許可の両方を確認します。
 - **ガバナンス対象のクエリアクセスと併せて広範な S3 アクセスを許可する。** 意図したカタログ制御を迂回できる別の経路を確認します。
 - **仮名化されたデータを匿名データと呼ぶ。** 他の情報との照合可能性を評価し、対応表やキーを保護します。
 - **AWS Config を予防的なブロックとして使う。** ブロックが要件で必要なら、検出的な評価と予防的なポリシーを組み合わせます。
 - **プライマリリージョンだけを確認する。** データフローのレビューにバックアップ、レプリカ、エクスポート、下流のコピーを含めます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Macie を機密データの検出および S3 のセキュリティ検出結果と関連付けます。
 - Lake Formation と IAM が異なる権限チェックをどのように担うか説明します。
 - 共有要件に応じて、カタログレベルまたはきめ細かな制御を選択します。
 - 設定履歴による検出と、予防的な制限を区別します。
 - データ主権の判断にバックアップ、レプリケーション、エクスポート先を含めます。
 - データ共有を、受信者と取り消し方法が定義された承認済みのライフサイクルとして扱います。
+:::
 
 ## まとめ
 

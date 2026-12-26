@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional food distributor receives order files in Amazon S3, transforms them with AWS Glue, and delivers a curated feed to an analytics bucket. On Monday, the dashboard shows yesterday’s partition, although the Glue job reports success. The data operations engineer must determine whether ingestion stopped, processing lagged, or delivery failed, then restore service without concealing the missing interval.
+:::
 
 ## What you need to know
 
@@ -82,22 +82,26 @@ For Glue profiling, the operational sequence is straightforward:
 
 For Firehose, open CloudWatch Metrics, choose the Firehose namespace, and select the stream or destination metrics. Review incoming volume alongside destination delivery and freshness metrics. A stream with incoming records but rising delivery freshness needs destination-side investigation. A stream with no incoming records requires checking the producer or source. A sustained `ThrottledRecords` increase calls for checking configured throughput and the actual stream pattern before changing capacity.
 
-## Common pitfalls
+:::predict All transformation jobs are green. The newest order visible to dispatch is six hours old. Which signal should page the operator?
+Compare the latest published business timestamp with the delivery target. Trace arrival, transformation and publication for that interval. Job status alone misses an upstream gap or a stale published pointer.
+:::
 
+:::warning Common pitfalls
 - **Treating a green job as a complete data product.** Check business freshness, expected partitions, and meaningful output measures.
 - **Using aggregate metrics for a single incident.** Filter by job name, run ID, stream, and destination so unrelated traffic does not obscure the failure.
 - **Alerting on a metric without an action.** State who responds, what evidence they inspect, and the safe recovery path.
 - **Assuming a short traffic burst must appear in a one-minute graph.** Check source records or logs when metric aggregation can hide a brief interval.
 - **Retrying before checking partial output.** Understand overwrite, append, bookmark, and checkpoint behavior before replay.
 - **Deleting evidence during cleanup.** Preserve run history, logs, timestamps, and affected partitions for diagnosis and audit.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish pipeline service status from data freshness and completeness.
 - Select metrics and logs that isolate a Glue run or Firehose destination.
 - Use producer and delivery signals to locate the failed pipeline boundary.
 - Choose an alert that corresponds to a clear operational response.
 - Plan a replay only after checking how the pipeline handles duplicate or partial output.
+:::
 
 ## Summary
 

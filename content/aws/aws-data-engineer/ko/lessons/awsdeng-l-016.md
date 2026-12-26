@@ -1,14 +1,39 @@
 ---
-exam: aws-data-engineer
-lang: ko
 id: awsdeng-l-016
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-store-4
+lang: ko
 title: 데이터 레이크 테이블 스키마를 가정을 다시 쓰지 않고 진화시키기
 summary: Iceberg 스키마 변경을 계획하고 테이블 메타데이터 업데이트와 파일 재작성을 구분합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/athena/latest/ug/querying-iceberg-evolving-table-schema.html
+  title: Evolving the Iceberg table schema
+  checked: '2026-12-13'
+  expect:
+  - Iceberg schema updates are metadata-only changes.
+  - The Iceberg format supports the following schema evolution changes
+- url: https://docs.aws.amazon.com/athena/latest/ug/handling-schema-updates-chapter.html
+  title: Handling schema updates in Athena
+  checked: '2026-12-13'
+  expect:
+  - Supported schema update operations by data format
+  - SerDe properties are not automatically propagated to each partition.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 공공 서비스 회사가 Amazon Athena로 쿼리하는 Apache Iceberg 테이블에 시간별 계량기 측정값을 저장합니다. 새 수집 피드에 품질 지표가 추가되고, 분석가들은 공유 데이터 계약에 맞추기 위해 측정 시각의 이름도 변경하고자 합니다. 데이터 엔지니어는 과거 레코드를 해석할 수 있도록 유지하고 메타데이터 변경이 기존 파일을 다시 쓴다는 잘못된 가정을 피하면서 변경을 단계적으로 적용해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -67,22 +92,72 @@ ADD COLUMNS (quality_code string);
 
 마이그레이션 중 스키마 변환에도 같은 수준의 주의가 필요합니다. 원본 스키마를 대상 스키마로 변환할 때 정밀도 손실, 지원되지 않는 유형, null 허용 여부, 생성된 기본값에 관한 매핑을 살펴보세요. 대표 레코드를 변환 도구에 넣고 원본 값과 대상 값을 비교한 다음, 거부된 행을 조사할 수 있도록 보존하세요. 기술적으로 성공한 변환도 비즈니스 의미를 바꿀 수 있습니다.
 
-## 흔한 문제
+:::predict 새 미터 열이 테이블 정의에 표시된다. 이전 행에는 여전히 값이 없다. 열을 추가하는 것으로 과거 데이터 수정이 완료되는가?
+리더가 과거 행을 처리하는 방법과 업무상 백필이 필요한지 확인한다. 이전 파티션과 새 파티션을 테스트한다. 스키마 변경으로 필드가 표시되어도 과거 측정값이 복원되는 것은 아니다.
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-016-review",
+  "type": "branch",
+  "title": "테이블 변경 검토",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "이전 미터 행에는 보정 값이 없다. 영은 측정된 오프셋이 영임을 뜻한다. 보고서에서 과거 데이터 누락을 어떻게 처리해야 하는가?",
+      "choices": [
+        {
+          "label": "누락된 모든 값을 영으로 대체한다.",
+          "verdict": "avoid",
+          "outcome": "보고서가 측정이 수행되었다고 암시한다.",
+          "explain": "과거 소스는 그러한 주장을 뒷받침하지 않는다."
+        },
+        {
+          "label": "알 수 없는 보정 상태를 명시적으로 나타낸다.",
+          "verdict": "best",
+          "outcome": "사용자가 측정값과 데이터 부재를 구분할 수 있다.",
+          "explain": "영에는 구체적인 업무 의미가 있다.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "담당자가 날짜가 지정된 보정 기록부를 제공한다. 백필을 어떻게 테스트해야 하는가?",
+      "choices": [
+        {
+          "label": "최신 설정을 모든 날짜에 복사한다.",
+          "verdict": "avoid",
+          "outcome": "과거 판독값에 오늘의 설정이 적용된다.",
+          "explain": "현재 값은 측정 이후에 정해졌을 수 있다."
+        },
+        {
+          "label": "변경 시점을 포함해 샘플의 미터와 유효 기간을 일치시킨다.",
+          "verdict": "best",
+          "outcome": "샘플이 과거 적용 가능성을 확인한다.",
+          "explain": "미터 수명 동안 보정값은 변경될 수 있다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 문제
 - **메타데이터 업데이트가 기존 파일을 편집한다고 가정합니다.** 과거 레코드에 별도의 백필이 필요한지 판단하고, 독자가 필드 부재를 어떻게 해석하는지 문서화하세요.
 - **이름 변경을 무해한 변경으로 취급합니다.** 전환 중에는 두 이름을 모두 보존하고 실제 테이블 형식과 독자의 과거 파일 처리 동작을 검증하세요.
 - **계약을 바꾸지 않고 의미를 변경합니다.** 새 필드나 문서화된 변환을 사용해 이전 값과 새 값이 혼동되지 않도록 하세요.
 - **유사성을 근거로 형식 간에 DDL을 적용합니다.** 정확한 테이블 형식에 대해 문서화된 Athena 작업을 확인하고 프로덕션이 아닌 테이블에서 테스트하세요.
 - **파티션 메타데이터를 잊습니다.** 파티션별 카탈로그 속성이 있는 형식에서는 테이블 수준 변경이 전파된다고 가정하지 말고 영향을 받는 파티션을 확인하세요.
 - **근거가 타당하지 않은 규칙으로 백필합니다.** 원본 근거로 과거 값을 확정할 수 없다면 null 또는 알 수 없는 값으로 보존하세요.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 스키마 메타데이터와 기존 데이터 파일 내용의 차이를 파악합니다.
 - 추가, 제거, 이름 변경, 유형 변경, 의미 변경에 따라 진화 경로를 선택합니다.
 - 의도한 쿼리 엔진과 카탈로그 경로에서 이전 및 새 레코드를 검증합니다.
 - DDL 지원이 저장 형식과 파티션 표현 방식에 따라 달라짐을 이해합니다.
 - 명시적인 검증 및 복구 단계를 포함해 스키마 변환과 과거 데이터 백필을 계획합니다.
+:::
 
 ## 요약
 

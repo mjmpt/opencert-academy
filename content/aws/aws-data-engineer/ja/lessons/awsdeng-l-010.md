@@ -1,14 +1,45 @@
 ---
-exam: aws-data-engineer
-lang: ja
 id: awsdeng-l-010
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-store-2
+lang: ja
 title: AWS Glue メタデータを使用したカタログデータ
 summary: AWS Glue Data Catalog とクローラーを使用して、メタデータを検出し、管理します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/components-overview.html
+  title: AWS Glue components
+  checked: '2026-12-13'
+  expect:
+  - persistent technical metadata store
+  - Each AWS account has one AWS Glue Data Catalog per AWS Region
+- url: https://docs.aws.amazon.com/glue/latest/dg/define-crawler.html
+  title: Configuring a crawler
+  checked: '2026-12-13'
+  expect:
+  - identifies metadata
+  - creates table definitions in the AWS Glue Data Catalog
+- url: https://docs.aws.amazon.com/lake-formation/latest/dg/granting-catalog-permissions.html
+  title: Granting permissions on Data Catalog resources
+  checked: '2026-12-13'
+  expect:
+  - grant Data permissions to principals
+  - columns or rows
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるメディア企業には、Amazon S3 に保存された動画イベントログ、ライセンスシステムから抽出したリレーショナルデータ、パートナーから届いた新しいデータセットがあります。アナリスト間で、テーブル名、フィールドの意味、本番用として承認されたフィードに該当するファイルについて合意できていません。データプラットフォームの責任者は、検索可能なメタデータ層と、データ検証と混同せずにスキーマを検出できる、管理された方法を用意するよう求めています。
+:::
 
 ## 知っておくべきこと
 
@@ -56,22 +87,72 @@ Lake Formation のアクセス許可は、すべてのレガシー構成で自�
 最後に、更新プロセスを確立します。クローラーはスケジュールに従って実行することも、ワークフローの一部として実行することもできますが、実行が成功したからといって、推定された変更がすべて安全とは限りません。スキーマ変更は所有者に確認してもらいましょう。クローラーの失敗や予期しないテーブル数の変化を通知してください。下流の利用者が依存している場合は、以前のインターフェイスを安定した状態に保ってください。ソース形式が変わった場合は、新しい契約を計画的に公開し、本番の利用者を切り替える前に、影響を受ける ETL ジョブとクエリをテストしてください。
 
 
-## よくある落とし穴
+:::predict 収集処理が新しい動画プレフィックスを見つけましたが、分析クエリの再生時間列はnullです。発見できたことだけで新パーティションを受け入れられますか？
+そのパーティションの実データ、推定列型、期待単位を比較します。既知イベントを検索し、パーティションをレポートに開放する前に再生時間を元データと照合します。
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-010-review",
+  "type": "branch",
+  "title": "カタログ項目を確認する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "元データで再生時間が整数から単位付き文字列へ変わりました。何を見直しますか？",
+      "choices": [
+        {
+          "label": "同じクエリをもっと頻繁に実行する。",
+          "verdict": "avoid",
+          "outcome": "解析値の信頼性は変わりません。",
+          "explain": "実行頻度を増やしても型の不一致は解消しません。"
+        },
+        {
+          "label": "データ生成側の仕様とカタログ型を比較する。",
+          "verdict": "best",
+          "outcome": "互換性を壊した変更を特定できます。",
+          "explain": "保存形式に文字列が加わりました。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "新しいファイルを秒単位に正規化します。受け入れ試験に何を含めますか？",
+      "choices": [
+        {
+          "label": "新しいファイル数だけを数える。",
+          "verdict": "avoid",
+          "outcome": "単位は未検証です。",
+          "explain": "ファイル数では再生時間を確認できません。"
+        },
+        {
+          "label": "旧・新パーティションの既知イベントを確認する。",
+          "verdict": "best",
+          "outcome": "表現形式の切り替わりを試験します。",
+          "explain": "両期間のデータが1つのレポートに入ります。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **カタログテーブルをデータそのものとみなす。** テーブルはソースを記述します。保存場所とアクセス経路は別途確認してください。
 - **推定スキーマをビジネス契約とみなす。** データ生成元とともに、型、意味、null の扱い、単位を検証してください。
 - **クローラーをバケット全体に向ける。** 対象は安定したプレフィックスに絞り、ロールのアクセス許可を確認してください。
 - **クローラーの変更をすべて自動公開する。** 予期しないスキーマ変更やテーブル変更を確認する手順を加えてください。
 - **IAM アクセスを付与すれば Lake Formation は関係ないと思い込む。** Lake Formation がリソースを管理している場合は、両方の認可層を確認してください。
 - **リージョンの配置を無視する。** Data Catalog はリージョン単位なので、利用者が意図したリージョンを使用していることを確認してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Glue Data Catalog のデータベースとテーブルが、基盤データセットのメタデータをどのように表すか説明する。
 - クローラーを使った繰り返し可能なスキーマ検出を選び、その限界も認識する。
 - メタデータ検出とデータ品質、ビジネス上の定義を区別する。
 - カタログとデータへのアクセスにおける IAM と Lake Formation の役割を特定する。
 - 名前付け、所有権、スキーマ変更の管理方法を適用し、アセットを見つけやすく信頼できるものにする。
+:::
 
 ## まとめ
 

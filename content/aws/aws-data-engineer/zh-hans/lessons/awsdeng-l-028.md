@@ -1,14 +1,45 @@
 ---
-exam: aws-data-engineer
-lang: zh-hans
 id: awsdeng-l-028
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-security-5
+lang: zh-hans
 title: 从发现到共享治理敏感数据
 summary: 对受治理的分析数据应用发现、目录控制、隐私边界和区域保护措施。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html
+  title: What is Amazon Macie?
+  checked: '2026-12-13'
+  expect:
+  - discovers sensitive data by using machine learning and pattern matching
+  - If Macie detects sensitive data in an S3 object
+- url: https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html
+  title: What is AWS Lake Formation?
+  checked: '2026-12-13'
+  expect:
+  - centrally govern, secure, and globally share data
+  - restrict access to data at the database, table, column, row, and cell levels
+- url: https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html
+  title: Data discovery and cataloging in AWS Glue
+  checked: '2026-12-13'
+  expect:
+  - central metadata hub for your data
+  - fine-grained access control of Data Catalog resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某医疗保健分析团队已将数年的运营数据导出文件复制到 S3 数据湖。一个新的研究小组需要一部分记录，而隐私办公室要求敏感字段保持不可用，并禁止在某些区域存储受监管数据。数据工程师必须查找可能包含敏感数据的对象、定义受治理的访问权限，并围绕共享、复制和位置建立控制措施。
+:::
 
 ## 你需要了解的内容
 
@@ -53,23 +84,27 @@ AWS Glue Data Catalog 用于描述数据位置、架构及相关元数据，帮�
 
 最后，工程师记录从源导出文件到精选表的数据沿袭，并在目录中注明其分类。运维手册会告知分析人员如何申请访问权限，并指导运维人员如何处理 Macie 调查发现、Config 变更或授权失败。定期审查会检查授权、项目成员、保留期限和复制设置是否仍符合已批准的用途。这样便将发现、强制执行和证据整合到一个运维流程中。
 
-## 常见误区
+:::predict 数据发现流程在历史导出中找到了标识符，某部门希望共享该数据。所需分析只需要每月计数。数据负责人应批准什么？
+准备一份经过审查、仅包含必需字段的汇总数据。检查小群体是否符合组织的披露规则，并根据获批用途验证接收方的访问权限。底层导出文件继续保持受限。
+:::
 
+:::warning 常见误区
 - **将 Macie 调查发现当作完整清单。** 审查检测范围和格式，并通过数据所有者确认重要分类。
 - **认为 Lake Formation 可以取代 IAM。** 同时检查身份级服务访问权限和数据级授权。
 - **在受治理的查询访问之外授予宽泛的 S3 访问权限。** 审查可能绕过预期目录控制的其他访问路径。
 - **将假名化数据称为匿名数据。** 评估数据可关联性，并保护任何映射密钥。
 - **将 AWS Config 用作预防性阻止机制。** 如果要求阻止相关操作，应将检测性评估与预防性策略结合使用。
 - **只检查主区域。** 在数据流审查中纳入备份、副本、导出和下游副本。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 将 Macie 与敏感数据发现和 S3 安全调查发现对应起来。
 - 说明 Lake Formation 和 IAM 如何执行不同的权限检查。
 - 根据共享需求选择目录级或细粒度控制。
 - 区分检测性配置历史记录和预防性限制。
 - 在数据主权决策中纳入备份、复制和导出目的地。
 - 将数据共享视为具有明确接收方和撤销流程的已批准生命周期。
+:::
 
 ## 总结
 

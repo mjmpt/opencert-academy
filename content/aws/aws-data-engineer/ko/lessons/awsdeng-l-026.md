@@ -1,14 +1,44 @@
 ---
-exam: aws-data-engineer
-lang: ko
 id: awsdeng-l-026
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-security-3
+lang: ko
 title: Lake Formation 필터와 안전한 마스킹 패턴 적용
 summary: 행 및 열 필터로 분석가 뷰를 제한하고, 쿼리 시점 필터링과 데이터 준비 중 적용하는 영구 마스킹을 구분합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/lake-formation/latest/dg/data-filtering.html
+  title: Data filtering and cell-level security in Lake Formation
+  checked: '2026-12-13'
+  expect:
+  - column-level security, row-level security, and cell-level security
+  - Filters apply only to read operations
+- url: https://docs.aws.amazon.com/lake-formation/latest/dg/creating-data-filters.html
+  title: Creating a data filter
+  checked: '2026-12-13'
+  expect:
+  - Create new filter
+  - Row filter expression
+- url: https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain4.html
+  title: 'Content Domain 4: Data Security and Governance'
+  checked: '2026-12-13'
+  expect:
+  - 'Task 4.3: Ensure data encryption and masking'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 전국 배송 회사에서 지역 배송팀과 중앙 사기 대응 그룹이 주문 테이블을 사용합니다. 배송 담당자는 자신에게 배정된 지역의 주문을 볼 수 있어야 하지만 고객 전화번호는 볼 수 없어야 합니다. 사기 분석가는 더 넓은 지역의 데이터를 확인해야 하며, 전화번호에 액세스하려면 별도 승인이 필요합니다. 데이터 엔지니어는 동기화가 중단될 수 있는 수동 필터링 추출 데이터를 여러 개 만들지 않고 이러한 뷰를 제공해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -49,11 +79,11 @@ Lake Formation 필터링 동작은 통합 서비스, 데이터 형식 및 테이
 데이터 소유자는 `orders.customer_phone`을 제한 데이터로 분류하고 배송 담당자마다 하나의 지역을 배정합니다. Data Catalog 테이블에 필터를 생성한 다음 해당 필터를 지정해 적절한 Lake Formation `SELECT` 권한을 부여합니다. 북부 배송 그룹에 적용할 수 있는 개념적 정책은 다음과 같습니다.
 
 ```text
-Target: operations.orders
-Columns: include order_id, status, region_code, promised_date
-Rows: region_code = 'NORTH'
-Principal: DispatchNorthRole
-Permission: SELECT with the named data filter
+대상: operations.orders
+포함할 열: order_id, status, region_code, promised_date
+행 조건: region_code = 'NORTH'
+주체: DispatchNorthRole
+권한: 지정된 데이터 필터를 적용한 SELECT
 ```
 
 표현식과 열 선택은 실제 테이블 스키마와 Lake Formation 구문을 따라야 합니다. 콘솔에서 **Lake Formation**을 열고 **Data filters**를 선택한 다음 **Create new filter**를 선택하여 데이터베이스, 테이블, 열 액세스 및 행 표현식을 지정합니다. 해당 필터를 주체의 테이블 권한에 연결합니다. 사기 분석가에게 승인된 뷰를 정의하는 별도의 필터를 만들 수 있습니다. 두 그룹에 광범위한 권한을 부여하고 사용자가 직접 안전한 `WHERE` 절을 작성하기를 기대하지 마세요.
@@ -70,22 +100,26 @@ Permission: SELECT with the named data filter
 | 변환 시점 마스킹 | 예, 출력 사본에서 | 영구적으로 축소되거나 변환된 데이터 세트 게시 | 다른 사본에 대한 계보, 보존 및 액세스 관리 책임이 생김 |
 | 암호화 | 데이터의 의미에는 변경 없음 | 저장된 바이트와 키로 제어되는 사용 보호 | 권한이 있는 독자는 허용된 평문을 계속 볼 수 있음 |
 
-## 일반적인 실수
+:::predict 현장 배차 담당자는 올바른 리전의 행만 보지만 고객 전화번호 전체를 볼 수 있다. 승인 요건 중 어느 부분이 충족되지 않았는가?
+테스트한 리전의 행 제한은 작동한다. 허용된 열과 승인된 마스킹 표현을 별도로 확인한다. 티켓을 닫기 전에 대표 행에 대해 배차 담당자 역할을 테스트한다.
+:::
 
+:::warning 일반적인 실수
 - 행 필터를 객체 수준의 S3 제어로 간주함. 쿼리 뷰가 정책 경계라면 직접 S3 경로를 검토하고 이를 제한합니다.
 - 열 제외를 영구 마스킹이라고 부름. 기반 데이터는 변경되지 않습니다.
 - 중첩 구조 안에 있는 민감한 필드를 잊음. 스키마를 재귀적으로 검사하고 중첩 액세스를 테스트합니다.
 - 광범위한 `SELECT`을 부여하고 사용자가 안전한 조건자를 추가할 것으로 기대함. 권한 부여 시 필터를 적용합니다.
 - 필터가 쓰기나 내보내기에도 적용된다고 가정함. 필터는 지원되는 읽기를 제어하므로 다운스트림 사본을 별도로 검토합니다.
 - 스키마가 발전한 뒤 필터를 다시 검토하지 않음. 새로 추가된 필드가 테이블의 민감도에 영향을 줄 수 있습니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 행 수준, 열 수준 및 셀 수준 필터링을 구분합니다.
 - Lake Formation 데이터 필터가 카탈로그 테이블과 연결되며 `SELECT` 권한 부여와 함께 사용된다는 점을 파악합니다.
 - 쿼리 시점의 표시 제어와 마스킹된 출력 데이터를 생성하는 변환을 구분합니다.
 - 쿼리 시점 필터링을 우회할 수 있는 경로로 직접 S3 액세스를 식별합니다.
 - 세분화된 제어에 의존하기 전에 지원되는 엔진 동작과 스키마 제한 사항을 검증합니다.
+:::
 
 ## 요약
 

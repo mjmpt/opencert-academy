@@ -1,14 +1,45 @@
 ---
-exam: aws-data-engineer
-lang: ko
 id: awsdeng-l-010
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-store-2
+lang: ko
 title: AWS Glue 메타데이터를 사용한 카탈로그 데이터
 summary: AWS Glue Data Catalog와 크롤러를 사용하여 메타데이터를 검색하고 관리합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/components-overview.html
+  title: AWS Glue components
+  checked: '2026-12-13'
+  expect:
+  - persistent technical metadata store
+  - Each AWS account has one AWS Glue Data Catalog per AWS Region
+- url: https://docs.aws.amazon.com/glue/latest/dg/define-crawler.html
+  title: Configuring a crawler
+  checked: '2026-12-13'
+  expect:
+  - identifies metadata
+  - creates table definitions in the AWS Glue Data Catalog
+- url: https://docs.aws.amazon.com/lake-formation/latest/dg/granting-catalog-permissions.html
+  title: Granting permissions on Data Catalog resources
+  checked: '2026-12-13'
+  expect:
+  - grant Data permissions to principals
+  - columns or rows
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 미디어 회사에 Amazon S3의 비디오 이벤트 로그, 라이선스 시스템의 관계형 데이터 추출본, 파트너가 제공한 새 데이터 세트가 있습니다. 분석가들은 테이블 이름, 필드의 의미, 승인된 프로덕션 피드를 나타내는 파일이 무엇인지 합의하지 못합니다. 데이터 플랫폼 책임자는 검색 가능한 메타데이터 계층과, 데이터 검증으로 간주하지 않으면서 스키마를 탐색할 수 있는 제어된 방법을 마련해 달라고 요청합니다.
+:::
 
 ## 알아야 할 사항
 
@@ -56,22 +87,72 @@ Lake Formation 권한은 모든 기존 구성에서 자동으로 적용되는 �
 마지막으로 업데이트 프로세스를 수립합니다. 크롤러는 일정에 따라 또는 워크플로의 일부로 실행할 수 있지만, 실행 성공이 추론된 모든 변경 사항이 안전하다는 뜻은 아닙니다. 스키마 변경 사항을 담당자에게 전달합니다. 크롤러 실패와 예상치 못한 테이블 수 변경에 대해 알림을 설정합니다. 다운스트림 사용자가 기존 인터페이스에 의존한다면 이를 안정적으로 유지합니다. 소스 형식이 변경되면 새 계약을 의도적으로 게시하고, 프로덕션 사용자에게 제공하기 전에 영향을 받는 ETL 작업과 쿼리를 테스트합니다.
 
 
-## 흔히 발생하는 문제
+:::predict 크롤러가 새 비디오 접두사를 찾았지만 분석가의 쿼리에서 duration 필드가 null로 반환된다. 검색만으로 새 파티션을 수락해도 되는가?
+해당 파티션의 실제 레코드, 추론된 열 유형 및 예상 단위를 비교한다. 알려진 이벤트를 쿼리하고 보고서에 파티션을 공개하기 전에 소스와 기간을 대조한다.
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-010-review",
+  "type": "branch",
+  "title": "카탈로그 항목 확인",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "소스에서 duration이 정수에서 단위가 포함된 문자열로 바뀌었다. 무엇을 검토해야 하는가?",
+      "choices": [
+        {
+          "label": "같은 쿼리를 더 자주 실행한다.",
+          "verdict": "avoid",
+          "outcome": "파싱된 값은 여전히 신뢰할 수 없다.",
+          "explain": "쿼리 빈도를 높여도 유형 불일치는 해결되지 않는다."
+        },
+        {
+          "label": "프로듀서 계약과 카탈로그 유형을 비교한다.",
+          "verdict": "best",
+          "outcome": "팀이 호환되지 않는 변경을 확인할 수 있다.",
+          "explain": "저장된 표현에 이제 텍스트가 포함된다.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "팀이 새 파일을 초 단위로 정규화한다. 수락 테스트에는 무엇이 포함되어야 하는가?",
+      "choices": [
+        {
+          "label": "새 파일만 센다.",
+          "verdict": "avoid",
+          "outcome": "단위가 여전히 검증되지 않았다.",
+          "explain": "파일 개수에는 기간 증거가 없다."
+        },
+        {
+          "label": "이전 파티션과 새 파티션의 알려진 이벤트를 확인한다.",
+          "verdict": "best",
+          "outcome": "테스트가 표현 형식의 전환을 다룬다.",
+          "explain": "두 기간 모두 하나의 보고서에 사용된다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔히 발생하는 문제
 - **카탈로그 테이블을 데이터 자체로 취급.** 테이블은 소스를 설명합니다. 위치와 액세스 경로를 별도로 확인하세요.
 - **추론된 스키마를 비즈니스 계약으로 가정.** 생산자와 함께 유형, 의미, null 처리, 단위를 검증하세요.
 - **버킷 전체를 크롤러 대상으로 지정.** 대상을 안정적인 접두사로 한정하고 역할 권한을 검토하세요.
 - **모든 크롤러 변경 사항을 자동으로 게시.** 예상치 못한 스키마 또는 테이블 변경에 대한 검토 절차를 추가하세요.
 - **IAM 액세스 권한을 부여한 뒤 Lake Formation은 무관하다고 가정.** Lake Formation이 리소스를 관리한다면 두 권한 부여 계층을 모두 확인하세요.
 - **리전 배치를 무시.** Data Catalog는 리전별로 제공되므로 사용자가 의도한 리전을 사용하는지 확인하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - Glue Data Catalog의 데이터베이스와 테이블이 기본 데이터 세트의 메타데이터를 어떻게 나타내는지 설명합니다.
 - 반복 가능한 스키마 탐색을 위해 크롤러를 선택하되 그 한계도 파악합니다.
 - 메타데이터 탐색과 데이터 품질 및 비즈니스 정의를 구분합니다.
 - 카탈로그 및 데이터 액세스에서 IAM과 Lake Formation의 역할을 식별합니다.
 - 데이터 자산을 검색하고 신뢰할 수 있도록 이름 지정, 소유권, 스키마 변경 관행을 적용합니다.
+:::
 
 ## 요약
 

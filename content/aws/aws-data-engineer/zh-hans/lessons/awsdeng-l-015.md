@@ -1,14 +1,39 @@
 ---
-exam: aws-data-engineer
-lang: zh-hans
 id: awsdeng-l-015
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-store-3
+lang: zh-hans
 title: 为相关读取设计 DynamoDB 实体
 summary: 比较关系建模与 DynamoDB 项目集合、索引和有意的数据重复。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/data-modeling.html
+  title: Data modeling for DynamoDB tables
+  checked: '2026-12-13'
+  expect:
+  - high cardinality and horizontally scalable attribute as a partition key
+  - secondary indexes are often needed to support additional query patterns
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-modeling-nosql.html
+  title: Best practices for modeling data in DynamoDB
+  checked: '2026-12-13'
+  expect:
+  - identify the access patterns
+  - Single-table design works well when entities have high access correlation and similar operational characteristics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域性设备租赁公司正将预订数据从关系数据库迁移到 DynamoDB。调度应用必须同时显示一条预订及其明细项，而运营报告需要按分店和日期查找预订。迁移团队需要在联接、重复属性和索引之间做出选择，同时避免采用需要执行表扫描的设计。
+:::
 
 ## 需要了解的内容
 
@@ -44,7 +69,7 @@ DynamoDB 设计通常会重复一个小属性，以避免在请求时执行联�
 这家租赁公司列出了三种访问模式：检索一条预订及其明细项、查找某分店某日的预订，以及按时间范围检索一条预订的审计事件。迁移记录前，团队先绘制键映射：
 
 ```text
-Base table
+基表
 PK                         SK                                      entity
 RESERVATION#r-782          META                                    Reservation
 RESERVATION#r-782          LINE#01                                 ReservationLine
@@ -74,22 +99,26 @@ BRANCH#b-19                DAY#2026-12-13#RESERVATION#r-782
 | 按分店和日期查找预订 | GSI1 分店分区键和日期排序键 | 预订摘要 | 测试热点分店和索引写入成本 |
 | 获取预订的审计事件 | 基表分区键加事件时间范围 | 一条预订的事件 | 定义时间格式和平局判定键 |
 
-## 常见陷阱
+:::predict 预订页面需要一份协议及其设备明细。另一个页面需要某个日期范围内所有涉及指定物品的预订。选择键之前，设计人员应记录什么？
+对于每种读取操作，列出请求时可用的标识符、所需排序方式和最大结果数量。按协议分组有助于第一个页面。第二个页面从设备标识和时间开始。
+:::
 
+:::warning 常见陷阱
 - **逐一照搬规范化表。** 每个实体一张表，可能会迫使应用为原本一次查询即可完成的读取发出多个请求。应从具体读取需求开始，并根据访问和运维需求选择边界。
 - **误以为排序键可以全局搜索。** 排序键只会在一个分区键内对项目排序。跨分区查找需要添加合适的索引或单独的读取模型。
 - **使用扫描执行频繁报告。** 筛选条件会减少返回的项目，但不会减少必须检查的数据量。应为重复运行的查询设计键访问路径，并将扫描留给范围有界的工作。
 - **重复可变值却没有明确责任方。** 应明确哪个记录具有权威性，以及如何更正依赖副本和索引条目。
 - **仅根据平均流量构建索引。** 大多数请求可能集中在单个分店或租户。应测试流量倾斜，并在具有代表性的负载下监控限流情况。
 - **将所有属性都投影到索引中。** 额外投影会增加存储和索引维护成本。只包含索引读取必须返回的字段。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 将给定的读取模式转换为分区键、排序键和索引需求。
 - 区分项目集合和全局查找路径。
 - 判断何时需要 GSI，以及何时扫描效率低下。
 - 说明重复属性的一致性和维护成本。
 - 根据访问和运维需求选择单表或多表边界。
+:::
 
 ## 总结
 

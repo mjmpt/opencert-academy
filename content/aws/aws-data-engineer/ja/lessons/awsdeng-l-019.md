@@ -1,14 +1,39 @@
 ---
-exam: aws-data-engineer
-lang: ja
 id: awsdeng-l-019
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ops-2
+lang: ja
 title: Athenaワークグループを使用してS3のデータを分析する
 summary: Athenaワークグループ、クエリ結果、範囲を限定したSQLを使用して、運用上の制御を適用しながらS3のデータを分析します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/athena/latest/ug/workgroups-manage-queries-control-costs.html
+  title: Use workgroups to control query access and costs
+  checked: '2026-12-13'
+  expect:
+  - query results location in Amazon S3
+  - per-query and per-workgroup data usage controls
+- url: https://docs.aws.amazon.com/athena/latest/ug/specify-wkgroup-to-athena-in-which-to-run-queries.html
+  title: Specify a workgroup for queries
+  checked: '2026-12-13'
+  expect:
+  - you must have permissions to the workgroup
+  - specify the workgroup name in the API action
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 小売分析チームは、S3にパーティション化されたファイルとして保存されている配送遅延を一度だけ分析する必要があります。アナリストはデフォルトのAthenaワークグループを共有しているため、結果が予期しないバケットに保存され、プラットフォームチームはクエリアクティビティの発生元を特定できません。チームには、ワークグループを明確に選択し、運用範囲を制限した、再現可能な分析が必要です。
+:::
 
 ## 知っておくべきこと
 
@@ -68,20 +93,24 @@ ORDER BY event_date;
 
 ワークグループの制御は、所有者が異なるチームやワークロードに合わせて設定すると最も効果的です。結果の保持、アクセス、使用量の制限が異なる場合は、アナリストによる調査と定期レポートを分けます。ワークグループをテーブル権限の代わりとして使わないでください。クエリの認可と基盤データへのアクセスには、引き続き意図的なポリシー設定が必要です。クエリを本番用ワークグループに移す前に、プリンシパルがデータベース、カタログメタデータ、ソースオブジェクト、結果の保存先にアクセスできることを検証します。いずれかの層で失敗すると、アナリストには一般的なクエリの問題に見えることがあります。
 
-## よくある落とし穴
+:::predict 1日分のAthenaレポートが月次版とほぼ同量を走査します。クエリはタイムスタンプで絞りますがテーブルは別の納品日パーティションです。分析者が試すことは？
+必要なレポート期間に合うパーティション条件を追加します。同じワークグループ設定で走査バイトと納品IDを元クエリと比べ、日付境界をまたぐ納品も考慮します。
+:::
 
+:::warning よくある落とし穴
 - **デフォルトのワークグループが常に選択されていると思い込む。** 実行前にワークグループとデータベースを確認してください。
 - **LIMITをスキャンコストの制御として扱う。** 入力を減らすには、パーティションと列をフィルターしてください。
 - **S3の出力先のアクセス許可を確認せずに結果を共有する。** 結果オブジェクトはソースファイルとは別に保護してください。
 - **最近のデータが見つからないときにパーティション登録を無視する。** カタログメタデータとパーティションレイアウトを確認してください。
 - **配送やレポート期間の定義が異なる集計を比較する。** 指標の意味と時間境界を明示してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ワークグループがクエリアクセスと設定をどのように制御するか説明する。
 - コンソールまたはAPIリクエストで対象のワークグループを選択する。
 - S3のソースデータとクエリ結果の出力を区別する。
 - パーティションと必要な列だけの選択を使い、必要なデータ範囲を分析する。
+:::
 
 ## まとめ
 - Athena はカタログテーブルを通じて S3 のデータをクエリします。データベース、テーブル、ワークグループ、場所、パーティション登録を確認します。

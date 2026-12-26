@@ -1,14 +1,45 @@
 ---
-exam: aws-data-engineer
-lang: ko
 id: awsdeng-l-028
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-security-5
+lang: ko
 title: 민감한 데이터를 검색부터 공유까지 관리
 summary: 관리 대상 분석 데이터에 검색, 카탈로그 제어, 개인정보 보호 경계 및 리전별 보호 조치를 적용합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html
+  title: What is Amazon Macie?
+  checked: '2026-12-13'
+  expect:
+  - discovers sensitive data by using machine learning and pattern matching
+  - If Macie detects sensitive data in an S3 object
+- url: https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html
+  title: What is AWS Lake Formation?
+  checked: '2026-12-13'
+  expect:
+  - centrally govern, secure, and globally share data
+  - restrict access to data at the database, table, column, row, and cell levels
+- url: https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html
+  title: Data discovery and cataloging in AWS Glue
+  checked: '2026-12-13'
+  expect:
+  - central metadata hub for your data
+  - fine-grained access control of Data Catalog resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 의료 분석 팀이 수년간의 운영 데이터를 내보내 S3 데이터 레이크에 복사했습니다. 새로운 연구 그룹은 일부 레코드가 필요하지만, 개인정보 보호 부서는 민감한 필드를 사용할 수 없도록 하고 규제 대상 데이터를 일부 리전에 저장하지 못하도록 요구합니다. 데이터 엔지니어는 민감할 가능성이 있는 객체를 찾고, 관리 대상 액세스를 정의하며, 공유, 복사 및 위치에 대한 제어를 마련해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -53,23 +84,27 @@ AWS Glue Data Catalog는 데이터 위치, 스키마 및 관련 메타데이터�
 
 마지막으로 엔지니어는 원본 내보내기 데이터부터 정제된 테이블까지의 계보를 기록하고 카탈로그에 분류를 문서화합니다. 운영 지침서에는 분석가가 액세스를 요청하는 방법과 운영자가 Macie 검색 결과, Config 변경 또는 인증 실패에 대응하는 방법을 안내합니다. 정기 검토를 통해 권한, 프로젝트 구성원, 보존 및 복제 설정이 승인된 목적에 계속 부합하는지 확인합니다. 이렇게 검색, 적용 및 증거를 하나의 운영 프로세스로 연결합니다.
 
-## 흔히 발생하는 문제
+:::predict 검색에서 부서가 공유하려는 과거 내보내기 파일에 식별자가 발견된다. 요청된 분석에는 월별 집계만 필요하다. 데이터 소유자는 무엇을 승인해야 하는가?
+필요한 필드만 포함하는 검토된 집계 데이터를 준비한다. 작은 그룹이 조직의 공개 규칙을 충족하는지 확인하고 승인된 목적에 맞게 수신자 액세스를 검증한다. 원본 내보내기 파일은 접근을 제한한 상태로 유지한다.
+:::
 
+:::warning 흔히 발생하는 문제
 - **Macie 검색 결과를 완전한 목록으로 취급합니다.** 탐지 범위와 형식을 검토하고 중요한 분류는 데이터 소유자가 확인하도록 합니다.
 - **Lake Formation이 IAM을 대체한다고 가정합니다.** 자격 증명 수준의 서비스 액세스와 데이터 수준 권한을 모두 확인합니다.
 - **관리 대상 쿼리 액세스와 함께 광범위한 S3 액세스를 부여합니다.** 의도한 카탈로그 제어를 우회할 수 있는 대체 경로를 검토합니다.
 - **가명 처리된 데이터를 익명 데이터라고 부릅니다.** 연결 가능성을 평가하고 매핑 키를 보호합니다.
 - **AWS Config를 예방 차단으로 사용합니다.** 차단이 요구되는 경우 탐지 평가와 예방 정책을 함께 적용합니다.
 - **기본 리전만 확인합니다.** 데이터 흐름 검토에 백업, 복제본, 내보내기 및 후속 사본을 포함합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - Macie를 민감한 데이터 검색 및 S3 보안 검색 결과와 연결합니다.
 - Lake Formation과 IAM이 서로 다른 권한 검사를 수행하는 방식을 설명합니다.
 - 공유 요구 사항에 따라 카탈로그 수준 또는 세분화된 제어를 선택합니다.
 - 구성 기록을 통한 탐지와 예방 제한을 구분합니다.
 - 데이터 주권 결정에 백업, 복제 및 내보내기 대상 위치를 포함합니다.
 - 데이터 공유를 수신자와 권한 취소가 정의된 승인된 수명 주기로 취급합니다.
+:::
 
 ## 요약
 

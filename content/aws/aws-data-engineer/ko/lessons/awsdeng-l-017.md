@@ -1,14 +1,39 @@
 ---
-exam: aws-data-engineer
-lang: ko
 id: awsdeng-l-017
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ops-1
+lang: ko
 title: 신뢰할 수 있는 도착 이벤트를 기반으로 데이터 처리를 시작합니다
 summary: AWS Glue 워크플로와 EventBridge를 사용해 데이터 도착에 대응하고, 중복 및 누락 이벤트에 대비하도록 설계합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/starting-workflow-eventbridge.html
+  title: Starting a workflow with an EventBridge event
+  checked: '2026-12-13'
+  expect:
+  - AWS Glue does not provide guaranteed delivery of EventBridge messages
+  - You must manage idempotency based on your use case
+- url: https://docs.aws.amazon.com/glue/latest/dg/workflows_overview.html
+  title: Overview of workflows in AWS Glue
+  checked: '2026-12-13'
+  expect:
+  - Any EventBridge event type can start a workflow
+  - maximum number of concurrent workflow runs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 지역 보험사가 여러 파트너 시스템에서 예측할 수 없는 시간에 보험금 청구 데이터를 받습니다. 현재 당직팀은 S3 접두사를 수동으로 확인하고 크롤러와 ETL 작업을 시작하므로, 파일이 늦게 도착하면 아침 보고서가 지연됩니다. 데이터 플랫폼 팀은 명확한 중복 처리 계획을 갖춘 도착 기반 처리가 필요합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -70,20 +95,24 @@ AWS는 Glue가 EventBridge 메시지 전달을 보장하지 않으며 중복을 
 
 통제된 재생에는 범위가 제한되지 않은 접두사 검색 대신 명시적인 매니페스트나 객체 버전을 사용해야 합니다. 재생은 일반 도착 처리와 동일한 코드 및 매개변수로 검증과 변환을 호출해야 합니다. 재생이 기존 출력을 대체하는지 새 개정판을 만드는지 기록합니다. 고객에게 공개되는 보고서는 검증을 통해 예상 날짜 범위와 행 수 검사가 확인된 후에만 게시합니다. 이렇게 하면 이벤트 워크플로를 일반적인 전달과 복구 상황 모두에서 실용적으로 운영할 수 있습니다.
 
-## 흔히 발생하는 문제
+:::predict 청구 파일 하나가 누락되었는데 한 클레임 파일에 대한 알림이 세 개 도착한다. 알림 수만으로 전체 배치를 시작해도 되는가?
+고유한 전달 ID를 필수 매니페스트와 대조한다. 동일 입력에 대한 반복 알림을 기록하고 누락된 전달 또는 승인된 예외를 기다린다.
+:::
 
+:::warning 흔히 발생하는 문제
 - **EventBridge 이벤트를 객체가 완성되었다는 증거로 취급합니다.** 생산자의 완료 표시자를 요구하거나 변환 전에 객체를 검증합니다.
 - **계정의 모든 S3 이벤트를 일치시킵니다.** 이벤트 패턴의 범위를 대상 버킷과 작업으로 좁힙니다.
 - **Glue가 중복 이벤트를 제거한다고 가정합니다.** 출력 쓰기와 실행 기록에 멱등성을 구현합니다.
 - **유휴 피드를 고려하지 않고 배치 처리합니다.** 최신성 목표에 최대 대기 시간을 포함합니다.
 - **후반 단계에서 실패한 뒤 앞선 출력을 확인하지 않고 전체 워크플로를 재생합니다.** 단계별 복구 동작을 정의합니다.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 데이터가 사용 가능해지는 시점에 따라 이벤트, 일정, 온디맨드 시작을 선택합니다.
 - CloudTrail, EventBridge, Glue 트리거, 워크플로 작업을 거치는 S3 데이터 이벤트의 흐름을 추적합니다.
 - 중복 처리를 애플리케이션 및 데이터 설계에서 담당해야 하는 이유를 설명합니다.
 - 이벤트 배치 처리 및 워크플로 동시 실행을 지연 시간 및 용량과 연관 짓습니다.
+:::
 
 ## 요약
 - CloudTrail S3 데이터 이벤트와 범위를 좁힌 EventBridge 규칙을 사용해 확정된 데이터가 도착할 때 Glue 워크플로를 시작합니다.

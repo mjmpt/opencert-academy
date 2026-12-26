@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare analytics team has copied several years of operational exports into an S3 data lake. A new research group needs a subset of records, while the privacy office requires sensitive fields to remain unavailable and prohibits storing regulated data in some Regions. The data engineer must find likely sensitive objects, define governed access, and establish controls around sharing, copies, and location.
+:::
 
 ## What you need to know
 
@@ -84,23 +84,27 @@ For regional controls, the platform team maps allowed Regions to the data classi
 
 Finally, the engineer records lineage from the source export to the curated table and documents its classification in the catalog. The runbook tells analysts how to request access and tells operators how to respond to a Macie finding, a Config change, or a failed authorization. Periodic review checks that grants, project membership, retention, and replication settings still match the approved purpose. This joins discovery, enforcement, and evidence into one operational process.
 
-## Common pitfalls
+:::predict Discovery finds identifiers in a historical export that a department wants to share. The requested analysis needs only monthly counts. What should the data owner approve?
+Prepare a reviewed aggregate containing only the required fields. Check that small groups meet the organization's disclosure rules and verify recipient access against the approved purpose. Keep the underlying export restricted.
+:::
 
+:::warning Common pitfalls
 - **Treating a Macie finding as a complete inventory.** Review detection scope and formats, and use data-owner validation for important classifications.
 - **Assuming Lake Formation replaces IAM.** Check both identity-level service access and data-level grants.
 - **Granting broad S3 access alongside governed query access.** Review alternate paths that may bypass intended catalog controls.
 - **Calling pseudonymized data anonymous.** Evaluate linkability and protect any mapping key.
 - **Using AWS Config as a preventive block.** Pair detective evaluation with preventive policy where the requirement demands blocking.
 - **Checking only the primary Region.** Include backups, replicas, exports, and downstream copies in the data flow review.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match Macie to sensitive-data discovery and S3 security findings.
 - Explain how Lake Formation and IAM contribute different permission checks.
 - Select catalog-level or fine-grained controls according to the sharing need.
 - Distinguish detective configuration history from preventive restrictions.
 - Include backup, replication, and export destinations in data sovereignty decisions.
 - Treat data sharing as an approved lifecycle with defined recipients and revocation.
+:::
 
 ## Summary
 

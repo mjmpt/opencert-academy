@@ -1,14 +1,39 @@
 ---
-exam: aws-data-engineer
-lang: ja
 id: awsdeng-l-018
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ops-1
+lang: ja
 title: Step FunctionsでETLジョブを調整する
 summary: Step Functionsのサービス統合を使用してGlueジョブを順番に実行し、オーケストレーションの状態を可視化します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/step-functions/latest/dg/connect-glue.html
+  title: Start an AWS Glue job with Step Functions
+  checked: '2026-12-13'
+  expect:
+  - The Run a Job (.sync) integration pattern is available
+  - glue:GetJobRun
+- url: https://docs.aws.amazon.com/step-functions/latest/dg/service-integration-iam-templates.html
+  title: IAM policies for integrated services
+  checked: '2026-12-13'
+  expect:
+  - Additional permissions for tasks using .sync
+  - glue:GetJobRun
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある物流会社には、マニフェストを検証し、Glue変換処理を実行し、出力が行数のしきい値を満たしているか確認する日次パイプラインがあります。現在は、Lambda関数がジョブを開始し、独自の再試行コードでステータスをポーリングしています。チームは、ワークフローの状態を明示し、失敗を読み取りやすくし、検証へと制御された形で進める方法を求めています。
+:::
 
 ## 知っておくべきこと
 
@@ -67,20 +92,70 @@ Glue統合はStartJobRun APIを使用します。Step Functionsの定義では�
 
 実行時間の長いジョブでは、Step Functionsの実行とGlueの実行の両方を確認する手順をオペレーター向けに用意します。実行が停滞しているように見える場合は、再起動する前に両者のタイムスタンプと状態を比較します。最初の実行の出力とキャンセル状態を把握するまでは、2回目の実行を開始しないでください。ジョブに渡す実行識別子は、ログの関連付けや、複数の試行が同じパーティションに同時に書き込むことの防止に役立ちます。こうした確認により、ワークフローの可視性は、単に緑か赤かを表示するダッシュボードではなく、復旧に使えるツールになります。
 
-## よくある落とし穴
+:::predict ワークフローは変換を開始するとすぐ前日のマニフェストを公開しました。開始要求は成功しています。公開への遷移を何で制御しますか？
+対象実行の正常完了を待ち、日付付き出力を検証します。状態遷移を通じて実行IDを保ちます。開始要求の受理は完了の証明ではありません。
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-018-review",
+  "type": "branch",
+  "title": "マニフェストの処理手順を進める",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "変換は実行中ですが昨日の出力プレフィックスがあります。ワークフローは何を待つべきですか？",
+      "choices": [
+        {
+          "label": "空でない出力ディレクトリなら何でもよい。",
+          "verdict": "avoid",
+          "outcome": "昨日のデータを公開する可能性があります。",
+          "explain": "既存ファイルは照合しない限り実行中実行と無関係です。"
+        },
+        {
+          "label": "今日の実行成功と期待ファイルを確認する。",
+          "verdict": "best",
+          "outcome": "判断を稼働中処理に結び付けます。",
+          "explain": "再利用プレフィックスには古い結果があるかもしれません。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "変換終了後、検証レポートが配送記録を1件拒否。どうしますか？",
+      "choices": [
+        {
+          "label": "合意済み品質規則に従い公開を保留する。",
+          "verdict": "best",
+          "outcome": "拒否された配送を調査できます。",
+          "explain": "技術的完了と業務受入は別の確認です。"
+        },
+        {
+          "label": "ジョブ完了を理由にレポートを有効とする。",
+          "verdict": "avoid",
+          "outcome": "利用者へ未解決差異が渡ります。",
+          "explain": "ジョブは品質失敗を報告しました。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **後続の状態がジョブの完了を必要とするのに、非同期タスクを使う。** 完了を明示的にモデル化するか、サポートされている.sync統合を使います。
 - **StartJobRunを許可しても、ステータスポーリング権限を付与しない。** 実行ロールに監視アクションが含まれていることを確認します。
 - **Step FunctionsのタイムアウトでGlueの処理も必ずキャンセルされると思い込む。** 後続の実行を確認し、クリーンアップを定義します。
 - **決定的なデータエラーを一時的なエラーとして再試行する。** 形式が不正な入力は確認用のパスに送ります。
 - **レコード全体をワークフローの状態に渡す。** オブジェクト参照と少量の制御値を渡します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 最適化されたGlue StartJobRun統合と.syncの動作を見分ける。
 - Step Functionsのサービスタスクパラメータでパスカルケースのフィールドを使う。
 - 同期Glueジョブの監視に必要な追加のIAM権限を特定する。
 - オーケストレーションの判断とETL変換ロジックを分ける。
+:::
 
 ## まとめ
 - Step Functions でワークフローの状態を調整し、AWS Glue で ETL を実行します。最適化された `glue:startJobRun.sync` タスクはジョブ完了を待ちます。

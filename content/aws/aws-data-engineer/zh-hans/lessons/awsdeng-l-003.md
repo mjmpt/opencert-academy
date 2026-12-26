@@ -1,14 +1,39 @@
 ---
-exam: aws-data-engineer
-lang: zh-hans
 id: awsdeng-l-003
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ingest-1
+lang: zh-hans
 title: 通过 AWS DMS 将关系型数据变更写入 Amazon S3
 summary: 规划 DMS 全量加载和 CDC 落地设计，然后定义下游作业如何将变更文件转换为当前状态。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Target.S3.html
+  title: Using Amazon S3 as a target for AWS DMS
+  checked: '2026-12-13'
+  expect:
+  - both full load and change data capture (CDC) data is written to comma-separated value (.csv) format by default
+  - AWS DMS names CDC files using timestamps
+- url: https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html
+  title: Data sources for AWS DMS
+  checked: '2026-12-13'
+  expect:
+  - migrates existing data and then updates the target database based on changes to the source database
+  - ongoing replication or change data capture (CDC)
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家零售商正在更换报表数据库，但迁移期间无法暂停订单录入。分析团队需要复制现有表，并在源数据库保持活动状态时持续获取插入、更新和删除操作。夜间导出会造成不断扩大的数据缺口，而一次性批量复制的数据在切换前就会过时。数据工程师必须将迁移数据安全地写入 Amazon S3，并为下游转换提供足够的上下文，以构建当前表。
+:::
 
 ## 需要了解的内容
 
@@ -49,8 +74,11 @@ S3 端点配置控制目标存储桶和文件夹行为。DMS 会为记录创建�
 
 切换前，团队会针对一组受控表比较源端和目标端的行数，检查代表性键和近期变更，审查任务延迟和错误，并确认持续变更已送达目标端。如果应用程序要求精确的切换边界，团队会安排短暂的写入冻结或采用其他协调流程。团队不会仅凭任务状态显示为正常就宣布迁移成功。应用流量切换后，运维人员会监控复制延迟、存储桶交付情况、转换数据的新鲜度和错误计数。源端会保留到约定的回滚期结束。
 
-## 常见陷阱
+:::predict 初始订单导出与源计数一致。复制期间有客户取消了订单，而数据湖仍显示该订单为有效状态。切换前必须检查什么？
+沿着变更捕获和下游应用步骤跟踪取消操作。在共同的截止时间点比较最终状态。计数一致仍可能掩盖现有订单的更新。
+:::
 
+:::warning 常见陷阱
 - 将 DMS 在 S3 中的输出视为当前状态表，却没有应用 CDC 操作。
 - 为更新和删除操作很重要的表配置仅包含插入操作的数据流。
 - 认为仅凭到达时间戳或文件名就能安全地排列所有业务变更。
@@ -59,12 +87,13 @@ S3 端点配置控制目标存储桶和文件夹行为。DMS 会为记录创建�
 - 授予复制任务对数据湖的无限制写入权限。
 - 立即丢弃原始文件，导致没有可行的重放途径。
 - 只相信任务状态，却不检查目标交付、延迟以及源端到目标端的协调验证。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 根据目标数据新鲜度要求，选择全量加载、持续复制或两者兼用。
 - 应用更新和删除时，区分快照行与变更记录。
 - 说明使用者如何在构建当前状态视图之前识别重放的变更。
+:::
 
 ## 总结
 

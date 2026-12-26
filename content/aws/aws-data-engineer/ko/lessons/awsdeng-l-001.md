@@ -1,14 +1,43 @@
 ---
-exam: aws-data-engineer
-lang: ko
 id: awsdeng-l-001
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ingest-1
+lang: ko
 title: 실시간 원격 측정 데이터를 위한 신뢰할 수 있는 수집 경로 선택
 summary: 직접 스트림 소비와 관리형 전송을 비교하고 재시도, 중복 및 재생을 고려해 설계하세요.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/streams/latest/dev/introduction.html
+  title: What is Amazon Kinesis Data Streams? (AWS)
+  checked: '2026-12-13'
+  expect:
+  - collect and process large streams of data records in real time
+- url: https://docs.aws.amazon.com/streams/latest/dev/kinesis-record-processor-duplicates.html
+  title: Handle duplicate records (AWS)
+  checked: '2026-12-13'
+  expect:
+  - producer retries and consumer retries
+  - Your application must anticipate and appropriately handle processing individual records multiple times
+- url: https://docs.aws.amazon.com/firehose/latest/dev/basic-deliver.html
+  title: Understand data delivery in Amazon Data Firehose (AWS)
+  checked: '2026-12-13'
+  expect:
+  - automatically delivered to your chosen destination
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 지역 식료품 배달 회사가 모바일 앱과 결제 서비스에서 주문 이벤트를 받습니다. 운영팀은 지연된 주문을 거의 실시간으로 집계해야 하고, 분석팀은 나중에 수정 및 보고에 사용할 수 있도록 영구적인 기록이 필요합니다. 현재 서비스는 로컬 파일을 작성해 매시간 업로드하므로, 호스트에 장애가 발생하면 파악하기 어려운 누락이 생길 수 있습니다.
+:::
 
 ## 알아야 할 내용
 
@@ -70,22 +99,26 @@ Firehose는 전송 전에 데이터를 버퍼링합니다. 버퍼 크기나 시�
 
 실서비스 적용 전에 비운영 계정에서 소비자 중단과 대상 서비스 중단을 테스트하세요. 재시도 동작이 비즈니스 효과를 중복시키지 않는지, 원시 데이터를 의도한 복구 기간 동안 사용할 수 있는지, 알림이 데이터가 없는 소스와 막힌 대상을 구분하는지 확인하세요. 데이터를 재생할 수 있는 담당자와 재생 데이터가 현재 집계를 오염시키지 않도록 하는 방법을 문서화하세요.
 
-## 일반적인 실수
+:::predict 체크아웃 이벤트가 몇 초 안에 주문 대시보드에 도달한다. 새 소비자가 프로젝션을 다시 만들기 위해 어제의 이벤트를 필요로 한다. 대시보드 지연 시간이 재생 가능성을 입증하는가?
+보존된 스트림 또는 아카이브가 얼마나 과거까지 제공되는지, 소비자가 시작 위치를 어떻게 선택하는지 확인한다. 경계 구간에 있는 알려진 주문을 테스트한다. 빠른 전달만으로 복구 이력을 알 수는 없다.
+:::
 
+:::warning 일반적인 실수
 - **자주 도착하는 모든 파일 피드를 스트리밍이라고 부르기.** 파일 도착 빈도가 아니라 최신성, 재생 및 리더 요구 사항을 기준으로 선택하세요.
 - **수집에 성공하면 전송에도 성공했다고 가정하기.** 프로듀서 쓰기, 소비자 진행 상황 및 대상 최신성을 각각 모니터링하세요.
 - **멱등성이 없는 부작용을 만들기.** 재시도로 작업이 반복될 수 있으므로 안정적인 비즈니스 식별자를 키로 사용해 기록하세요.
 - **재시도마다 고유한 출력 이름 사용하기.** 중복 결과가 남을 수 있으므로 대체 또는 중복 제거 동작을 정의하세요.
 - **분석에 미치는 영향을 확인하지 않고 버퍼 줄이기.** 작은 객체는 지연을 줄일 수 있지만 파일 수와 스캔 오버헤드를 늘릴 수 있습니다.
 - **스트림을 영구 아카이브 스토리지로 취급하기.** 필요한 재생 및 감사 요구 사항에 맞는 명시적인 보존 기간과 원시 데이터 랜딩 계획을 수립하세요.
+:::
 
-## 시험 중점 사항
-
+:::exam-lens 시험 중점 사항
 - 최신성 및 소스 특성에 맞는 배치 또는 스트리밍 수집을 선택합니다.
 - 공유 이벤트 스트림과 대상에 대한 관리형 전송을 구분합니다.
 - 프로듀서와 소비자 재시도가 중복 처리를 일으킬 수 있는 이유를 파악합니다.
 - 안정적인 이벤트 키와 멱등성 있는 대상 동작을 선택합니다.
 - 지연 시간, 객체 크기 및 대상 용량을 고려해 버퍼링을 평가합니다.
+:::
 
 ## 요약
 

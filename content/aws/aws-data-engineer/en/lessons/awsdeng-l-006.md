@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A payroll processor ingests two source extracts each morning: employee changes and time entries. A final payroll dataset is valid only after both transformations finish successfully. Last week, an operator restarted the time-entry job alone, then accidentally published a mixed batch containing yesterday's employee file. The team needs dependency rules and a recovery procedure that keeps every run tied to one business date.
+:::
 
 ## What you need to know
 
@@ -80,22 +80,72 @@ For a failed time-entry transform, an operator checks the failed run's date, inp
 
 When the team must rebuild a historical date, it uses an explicit replay parameter and isolated output location. It verifies downstream retention and consumer behavior before replacing a production partition. A backfill can overlap the normal daily schedule, so limit concurrency or use disjoint date partitions. Keep the regular run visible and alert if it is delayed by the backfill. These controls turn a one-off repair into a repeatable operational procedure.
 
-## Common pitfalls
+:::predict The employee extract succeeded. The time file arrived later with a revised pay date. Should the payroll join resume using the latest file from each folder?
+Check the business period and approved revision of both inputs. Bind the run to a matching pair and keep the previous published result available until validation passes.
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-006-review",
+  "type": "branch",
+  "title": "Recover a payroll join",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Employee changes cover Friday. Time entries are still for Thursday. What should happen?",
+      "choices": [
+        {
+          "label": "Join on employee ID alone.",
+          "verdict": "avoid",
+          "outcome": "Rows match across different periods.",
+          "explain": "An employee can appear on both days."
+        },
+        {
+          "label": "Wait for the matching extract and notify the input owner.",
+          "verdict": "best",
+          "outcome": "The join remains unpublished.",
+          "explain": "Both inputs must describe the approved payroll period.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The Friday file arrives after a failed attempt wrote partial output. What should the retry use?",
+      "choices": [
+        {
+          "label": "Stage a clean result for the Friday run and reconcile it.",
+          "verdict": "best",
+          "outcome": "Partial rows stay out of publication.",
+          "explain": "A complete result can be checked before replacement."
+        },
+        {
+          "label": "Append the retry to the partial file.",
+          "verdict": "avoid",
+          "outcome": "Some employees may appear twice.",
+          "explain": "The first attempt already produced rows."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Triggering on any prior success.** Correlate upstream results with the current batch identifier.
 - **Publishing partial input silently.** Define the late-source policy and hold the partition until it is met.
 - **Replaying every stage automatically.** Identify non-idempotent side effects and isolate their outputs.
 - **Using a mutable shared output path for concurrent dates.** Partition output by batch and control overlapping writes.
 - **Treating a schedule as proof that files arrived.** Validate required objects before starting expensive transforms.
 - **Relying only on a workflow-level success alarm.** Monitor deadline, data quality, and consumer readiness too.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose triggers that represent schedules, upstream events, and prerequisite conditions.
 - Preserve run context across independent and dependent tasks.
 - Distinguish retrying one safe task from replaying a workflow with side effects.
 - Use workflow run and job details to diagnose the failed stage.
 - Keep incomplete or mixed batches from reaching consumers.
+:::
 
 ## Summary
 

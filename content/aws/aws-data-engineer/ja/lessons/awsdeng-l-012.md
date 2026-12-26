@@ -1,14 +1,45 @@
 ---
-exam: aws-data-engineer
-lang: ja
 id: awsdeng-l-012
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-store-2
+lang: ja
 title: 統制されたデータカタログを運用する
 summary: Glueによる検出、安定したメタデータインターフェイス、リージョン間のカタログアクセスを管理します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/add-crawler.html
+  title: Using crawlers to populate the Data Catalog
+  checked: '2026-12-13'
+  expect:
+  - populate the AWS Glue Data Catalog with databases and tables
+  - determines the root of a table
+- url: https://docs.aws.amazon.com/lake-formation/latest/dg/lf-permissions-overview.html
+  title: Overview of Lake Formation permissions
+  checked: '2026-12-13'
+  expect:
+  - pass permission checks by both IAM and Lake Formation
+  - apply only in the Region in which they were granted
+- url: https://docs.aws.amazon.com/glue/latest/dg/components-overview.html
+  title: AWS Glue components
+  checked: '2026-12-13'
+  expect:
+  - one AWS Glue Data Catalog per AWS Region
+  - Amazon Athena
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある全国規模の小売業者では、複数の分析チームが AWS Glue、Athena、Amazon Redshift Spectrum を使用しています。季節商品のクローラーが、ディレクトリ名の変更後に重複テーブルを作成しました。また、新しいアナリストはテーブル名を確認できますが、そのデータをクエリできません。プラットフォームチームは、メタデータを安定させ、検出範囲を限定し、認可エラーを診断可能にするカタログ運用モデルを必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -56,22 +87,72 @@ AWS Glue Data Catalog は、データ利用者がデータセットの技術的�
 クローラーの失敗や予期しない出力変更に対する運用アラートを設定します。テーブル数、スキーマの差異、パーティションの検出状況を追跡します。共有インターフェイスを変更する前に、データ所有者に互換性を損なう変更を承認してもらい、利用者に通知します。データを別のリージョンにコピーする場合は、そこでメタデータと許可をどのように作成するか定めます。あるリージョンでクローラーが正常に動作しても、グローバルに表示されるテーブルが作成されたり、他のリージョンに許可が付与されたりするわけではありません。
 
 
-## よくある落とし穴
+:::predict 2 チームが「日次売上」というテーブルを公開しています。一方は返品を除外し、もう一方は含めます。財務へ推奨する前にカタログの何を確認しますか？
+定義、責任者、元データ系統、更新日、返品処理を依頼された指標と比較します。選んだテーブルで既知の返金を確認し、両方の説明に違いを記します。
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-012-review",
+  "type": "branch",
+  "title": "売上定義を整理する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "財務は純売上を求めています。一方は人気テーブル、もう一方は返品処理確認済みです。管理者が試すべきことは？",
+      "choices": [
+        {
+          "label": "確認済みルールで返金済み注文を照合する。",
+          "verdict": "best",
+          "outcome": "例が依頼された指標を試します。",
+          "explain": "人気は複数用途で使われることを示すだけです。",
+          "next": "second"
+        },
+        {
+          "label": "最も頻繁にクエリされるテーブルを選ぶ。",
+          "verdict": "avoid",
+          "outcome": "返品の扱いは不明なままです。",
+          "explain": "クエリ数だけでは業務定義は決まりません。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "既存レポートでは両テーブルが必要です。混乱を防ぐには？",
+      "choices": [
+        {
+          "label": "総売上テーブルを直ちに削除する。",
+          "verdict": "avoid",
+          "outcome": "既存レポートが失敗する可能性があります。",
+          "explain": "廃止前に利用者との依存関係を確認します。"
+        },
+        {
+          "label": "総売上と純売上の定義、責任者、データ系統を記録する。",
+          "verdict": "best",
+          "outcome": "利用者は必要な指標を選べます。",
+          "explain": "2つの生成物は異なるレポート要件に応えます。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **クローラーを公開の決定権者として扱う。** メタデータの検出に使用した後、契約と利用者を検証します。
 - **対象範囲を広げすぎる。** クローラーの対象範囲と実行権限を意図したソースに限定します。
 - **カタログがグローバルだと思い込む。** メタデータと許可をリージョンごとに計画します。
 - **テーブルの可視性とデータアクセスを同一視する。** サービスの IAM、Lake Formation、S3、暗号化の経路を確認します。
 - **クエリを修正するために直接の S3 アクセスを広範に許可する。** テーブルのガバナンスモデルを維持し、拒否された層を特定します。
 - **影響分析なしに重複テーブルを削除する。** クリーンアップの前に利用者を検索し、所有権を明確にします。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Glue のデータベース、テーブル、クローラー、パーティションがどのように連携するか説明する。
 - クローラーの境界と、推測されたメタデータをレビューする必要性を認識する。
 - カタログの可視性と基盤データへのアクセスの違いを診断する。
 - データ検出とクエリに対する IAM と Lake Formation の役割を適用する。
 - カタログと許可を計画する際にリージョンの範囲を考慮する。
+:::
 
 ## 要約
 

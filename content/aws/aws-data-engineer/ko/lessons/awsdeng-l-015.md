@@ -1,14 +1,39 @@
 ---
-exam: aws-data-engineer
-lang: ko
 id: awsdeng-l-015
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-store-3
+lang: ko
 title: 관련 읽기 작업에 맞춰 DynamoDB 엔터티 구성하기
 summary: 관계형 모델링과 DynamoDB 항목 컬렉션, 인덱스, 의도적인 중복을 비교합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/data-modeling.html
+  title: Data modeling for DynamoDB tables
+  checked: '2026-12-13'
+  expect:
+  - high cardinality and horizontally scalable attribute as a partition key
+  - secondary indexes are often needed to support additional query patterns
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-modeling-nosql.html
+  title: Best practices for modeling data in DynamoDB
+  checked: '2026-12-13'
+  expect:
+  - identify the access patterns
+  - Single-table design works well when entities have high access correlation and similar operational characteristics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 지역 장비 대여 업체가 예약 데이터를 관계형 데이터베이스에서 DynamoDB로 이전하고 있습니다. 배차 애플리케이션은 예약과 해당 예약의 품목을 함께 표시해야 하며, 운영 보고서는 지점과 날짜별로 예약을 찾아야 합니다. 마이그레이션 팀은 테이블 스캔이 필요한 설계를 만들지 않으면서 조인, 속성 중복, 인덱스 중에서 선택해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -44,7 +69,7 @@ DynamoDB 설계에서는 요청 시점의 조인을 피하기 위해 작은 속�
 대여 업체는 세 가지 액세스 패턴을 나열합니다. 예약과 그 품목 가져오기, 지점과 날짜로 예약 찾기, 시간 범위로 특정 예약의 감사 이벤트 가져오기입니다. 팀은 레코드를 이전하기 전에 키 맵을 작성합니다.
 
 ```text
-Base table
+기본 테이블
 PK                         SK                                      entity
 RESERVATION#r-782          META                                    Reservation
 RESERVATION#r-782          LINE#01                                 ReservationLine
@@ -74,22 +99,26 @@ BRANCH#b-19                DAY#2026-12-13#RESERVATION#r-782
 | 지점 및 날짜별 예약 조회 | GSI1 지점 파티션 및 날짜 정렬 키 | 예약 요약 | 트래픽이 많은 지점과 인덱스 쓰기 비용 테스트 |
 | 예약의 감사 이벤트 조회 | 기본 파티션 키와 이벤트 시간 범위 | 예약 하나의 이벤트 | 시간 형식과 타이브레이커 정의 |
 
-## 흔히 발생하는 문제
+:::predict 예약 페이지에는 계약 하나와 장비 항목이 필요하다. 다른 페이지에는 날짜 범위 내 특정 품목의 모든 예약이 필요하다. 키를 선택하기 전에 설계자가 기록해야 할 사항은 무엇인가?
+각 읽기 작업에서 요청 시점에 이용 가능한 식별자, 필요한 정렬 순서 및 최대 결과 크기를 나열한다. 계약별 그룹화는 첫 번째 페이지에 적합하다. 두 번째 페이지는 장비 ID와 시간으로 시작한다.
+:::
 
+:::warning 흔히 발생하는 문제
 - **정규화된 테이블을 하나씩 그대로 복사합니다.** 엔터티마다 테이블을 만들면 한 번의 쿼리로 처리해야 하는 읽기에 여러 요청이 필요할 수 있습니다. 구체적인 읽기 작업부터 정리하고 액세스 및 운영 요구 사항에 따라 경계를 선택하세요.
 - **정렬 키를 전역 검색에 사용할 수 있다고 가정합니다.** 정렬 키는 파티션 키 내에서만 항목을 정렬합니다. 파티션 간 조회에는 적절한 인덱스나 별도의 읽기 모델을 추가하세요.
 - **자주 실행되는 보고서에 스캔을 사용합니다.** 필터는 반환되는 항목 수를 줄여도 데이터를 확인해야 하는 작업 자체를 없애지 않습니다. 반복 쿼리에는 키 경로를 모델링하고, 범위가 제한된 작업에만 스캔을 사용하세요.
 - **책임 주체 없이 변경 가능한 값을 중복 저장합니다.** 어떤 레코드가 기준인지, 종속 사본과 인덱스 항목을 어떻게 수정할지 정의하세요.
 - **평균 트래픽만으로 인덱스를 만듭니다.** 요청 대부분이 특정 지점이나 테넌트에 집중될 수 있습니다. 대표적인 부하에서 트래픽 편중을 테스트하고 스로틀링을 모니터링하세요.
 - **모든 속성을 인덱스에 프로젝션합니다.** 프로젝션이 늘어나면 저장 공간과 인덱스 유지 관리 비용도 증가합니다. 인덱스 읽기에서 반환해야 하는 필드만 포함하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 명시된 읽기 패턴을 파티션 키, 정렬 키, 인덱스 요구 사항으로 변환합니다.
 - 항목 컬렉션과 전역 조회 경로를 구분합니다.
 - 쿼리에 GSI가 필요한 경우와 스캔이 비효율적인 경우를 파악합니다.
 - 중복 속성의 일관성 및 유지 관리 비용을 설명합니다.
 - 액세스 및 운영 요구 사항을 바탕으로 단일 테이블 또는 여러 테이블 경계를 선택합니다.
+:::
 
 ## 요약
 

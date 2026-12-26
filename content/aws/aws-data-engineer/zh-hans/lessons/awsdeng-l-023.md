@@ -1,14 +1,45 @@
 ---
-exam: aws-data-engineer
-lang: zh-hans
 id: awsdeng-l-023
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ops-3
+lang: zh-hans
 title: 使用显式依赖编排 Glue 管道恢复
 summary: 从正确的节点恢复失败的 Glue 工作流，同时保留下游依赖关系和输出完整性。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/orchestrate-using-workflows.html
+  title: Orchestrating AWS Glue jobs with workflows
+  checked: '2026-12-13'
+  expect:
+  - design a complex multi-job, multi-crawler ETL process that AWS Glue can run and track as single entity
+  - Repairing and resuming a workflow run
+- url: https://docs.aws.amazon.com/step-functions/latest/dg/connect-glue.html
+  title: Start an AWS Glue job with Step Functions
+  checked: '2026-12-13'
+  expect:
+  - The Run a Job (.sync) integration pattern is available
+  - arn:aws:states:::glue:startJobRun.sync
+- url: https://docs.aws.amazon.com/glue/latest/dg/resuming-workflow.html
+  title: Repairing and resuming a workflow run
+  checked: '2026-12-13'
+  expect:
+  - selected nodes and all nodes that are downstream from those nodes are then run
+  - Restarting a node does not reset its state
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家媒体公司每天接收合作伙伴文件，对其编目，验证其架构，运行三个相互独立的转换，然后发布一个整合后的表。当前计划会在固定时间启动每个作业。在摄取速度较慢的日子里，爬网程序尚未完成，转换就已开始，并使用了昨天的元数据。当某个转换失败时，操作员会手动重新运行整个链，有时会重复生成已成功作业的输出。团队需要明确的依赖关系和一套恢复流程，以识别失败节点及其下游工作。
+:::
 
 ## 需要了解的内容
 
@@ -53,8 +84,11 @@ Glue 工作流恢复有特定行为。修正根本原因后，操作员可以选
 
 如果团队因流程还包含 Lambda 通知和跨账户审批而改用 Step Functions，其 Glue 任务会使用优化的 `.sync` 集成，确保后续状态等待作业完成。有限次数的重试用于处理选定的暂时性错误。捕获路径会记录失败上下文并通知负责人，但不会将批次标记为完成，也不会推进生产指针。团队会在非生产状态机中测试成功和失败分支，并确认执行角色仅具有所需的访问权限。
 
-## 常见陷阱
+:::predict 合作方在目录编制成功、但验证失败后更正了源文件。能否从最后的发布步骤开始恢复？
+确认哪些阶段使用了旧版本。如果格式改变，则刷新受影响的元数据，验证更正后的输入，并重建依赖输出。只发布已验证的修订版本。
+:::
 
+:::warning 常见陷阱
 - 将依赖作业安排在不同时间启动，并假设上游阶段总能按时完成。
 - 将工作流级 `COMPLETED` 当作所有图节点均已成功的证明。
 - 在异步作业启动请求后立即开始下游工作。
@@ -64,12 +98,13 @@ Glue 工作流恢复有特定行为。修正根本原因后，操作员可以选
 - 重新运行整个图，导致早期作业已产生的有效副作用重复发生。
 - 允许 Glue 工作流和 Step Functions 同时做出相互冲突的重试决定。
 - 未在日志、警报和输出位置中包含批次标识符和运行 ID。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 选择工作流恢复点之前，先追踪失败作业的依赖关系。
 - 区分可复用的上游结果和必须重新计算的输出。
 - 识别可确保安全重放的检查措施，保护下游表和使用方。
+:::
 
 ## 总结
 

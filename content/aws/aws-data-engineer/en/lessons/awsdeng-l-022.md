@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A health services analytics team receives daily appointment extracts from several clinics. A new source begins sending blank clinic identifiers and duplicate appointment keys, but the extract still lands in the data lake. The data steward needs checks that detect the defects before analysts use the table, and the platform engineer needs a failure path that preserves the source for correction.
+:::
 
 ## What you need to know
 
@@ -83,22 +83,72 @@ Suppose the run reports that `IsComplete "clinic_id"` failed and `IsUnique "appo
 
 For a transformation that must separate invalid records before writing, add data quality evaluation in the Glue ETL workflow. Route failed records to a restricted quarantine location and valid records to the curated target. Add a reconciliation step that records input count, accepted count, rejected count, and the evaluation run identifier. The counts should reconcile according to the transformation’s documented filtering rules. They help operators distinguish a genuine quality issue from an accidental loss in code.
 
-## Common pitfalls
+:::predict A clinic's daily file meets its row-count threshold. Every appointment time is blank. Which check should prevent the file from reaching the scheduling report?
+Check completeness of the required time field for appointments that must have a scheduled time. Record failures by clinic and date. Validate any documented exceptions separately.
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-022-review",
+  "type": "branch",
+  "title": "Define a quality gate",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Cancelled visits may omit times. Active visits may not. Which check follows the rule?",
+      "choices": [
+        {
+          "label": "Fill every blank with midnight.",
+          "verdict": "avoid",
+          "outcome": "Invented appointments enter the report.",
+          "explain": "A placeholder looks like a real time."
+        },
+        {
+          "label": "Test time completeness on active visits and count cancellations separately.",
+          "verdict": "best",
+          "outcome": "The result identifies actionable defects.",
+          "explain": "The requirement depends on visit status.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "One clinic fails the active-visit check. Other clinics pass. A complete daily report is required. What should happen?",
+      "choices": [
+        {
+          "label": "Publish the passing clinics as a complete day.",
+          "verdict": "avoid",
+          "outcome": "The reported total excludes one clinic.",
+          "explain": "The report promises full daily coverage."
+        },
+        {
+          "label": "Hold the complete report and request a corrected clinic extract.",
+          "verdict": "best",
+          "outcome": "The release waits for all required inputs.",
+          "explain": "Passing clinics cannot supply the missing appointments."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating recommendations as policy.** Confirm every suggested constraint with the data owner and consumer.
 - **Reading the score as a row accuracy percentage.** Inspect the individual rules and their impact.
 - **Putting all checks after publication.** Run critical checks before consumers can read an unapproved partition.
 - **Dropping failed records without lineage.** Keep source references, rule outcomes, and a controlled remediation path.
 - **Using catalog evaluation when row-level rejection is required.** Select ETL evaluation when the pipeline must identify or route bad records.
 - **Assuming evaluation permissions are automatic.** Verify table, S3, CloudWatch, and encryption access for the supplied IAM role.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Translate business expectations into explicit DQDL checks.
 - Select catalog or ETL evaluation based on when and how failed data must be handled.
 - Interpret a quality score as a rule pass ratio and inspect individual outcomes.
 - Design alerts, result storage, and quarantine actions with least-privilege access.
 - Treat discovered recommendations as candidates that require owner validation.
+:::
 
 ## Summary
 

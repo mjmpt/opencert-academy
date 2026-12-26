@@ -1,14 +1,39 @@
 ---
-exam: aws-data-engineer
-lang: ja
 id: awsdeng-l-027
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-security-4
+lang: ja
 title: データプラットフォームのアクティビティの監査証跡を構築する
 summary: 調査担当者がアカウント操作、データアクセス、アプリケーションイベントを追跡できるよう、AWSのログ記録サービスを選択して接続します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html
+  title: What Is AWS CloudTrail?
+  checked: '2026-12-13'
+  expect:
+  - Actions taken by a user, role, or an AWS service are recorded as events
+  - Trails capture a record of AWS activities
+- url: https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html
+  title: What is AWS Lake Formation?
+  checked: '2026-12-13'
+  expect:
+  - Lake Formation permissions are enforced using granular controls at the column, row, and cell-levels across AWS analytics and machine learning
+    services
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域小売業者で、機密性の高い売上テーブルが、エクスポートジョブの失敗直前に見慣れないロールによってクエリされていたことが判明しました。セキュリティチームは、どのアイデンティティがリクエストを行ったのか、どのようなAWS APIの変更が発生したのか、失敗時にアプリケーションが何を記録したのかを特定する必要があります。あなたの課題は、後日のレビューに十分なコンテキストを保持する、実用的な監査証跡とクエリ経路を設計することです。
+:::
 
 ## 知っておくべきこと
 
@@ -74,22 +99,72 @@ ORDER BY eventTime;
 
 チームはCloudTrailイベント、Lake Formationのアクセスレコード、パイプラインの実行をインシデント記録内で関連付けます。クエリの時間範囲、アカウント、リージョン、プリンシパル、ソースログの場所を記録します。イベントが見つからない場合は、機密性のない操作を制御された環境で実行して設定をテストし、セレクターのカバレッジを確認して、配信を検証します。1つのコンソール画面に一致する結果がなかったというだけで、アクティビティがなかったと推論しません。
 
-## よくある落とし穴
+:::predict レポートのクエリに見慣れないロールが使われています。承認済みの複数のジョブがこのロールを共有しています。特定の実行とクエリをどう結び付けますか。
+ロールセッション、クエリ ID、タイムスタンプ、ジョブの実行記録を照合します。結論を出す前にタイムゾーンとアカウントを確認します。共有ロール名だけでは発行元の処理を特定できません。
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-027-review",
+  "type": "branch",
+  "title": "レポート実行時の状況を再現する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "同じ時間帯に二つのジョブがロールを使いました。クエリ ID がある実行ログは一つだけです。どの記録を先に調べますか。",
+      "choices": [
+        {
+          "label": "先に開始したジョブがクエリを発行したと判断する。",
+          "verdict": "avoid",
+          "outcome": "スケジュール順で発行元を決めることになります。",
+          "explain": "実行時間が重なっている間はどちらもクエリを出せます。"
+        },
+        {
+          "label": "クエリ ID をセッションと実行時刻に照合する。",
+          "verdict": "best",
+          "outcome": "具体的な識別子から確認を始められます。",
+          "explain": "同じ時間帯に動いたという事実よりも、識別子の一致が有力な証拠です。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "クエリの発行元は判明しましたが、別のエクスポートには一致する実行記録がありません。調査結果をどう扱いますか。",
+      "choices": [
+        {
+          "label": "確認済みのクエリを記録し、エクスポートは別に調査する。",
+          "verdict": "best",
+          "outcome": "未解決の操作が記録に残ります。",
+          "explain": "クエリの一致だけでは別の操作を説明できません。"
+        },
+        {
+          "label": "そのロールの全操作を確認済みとする。",
+          "verdict": "avoid",
+          "outcome": "エクスポートの調査履歴が失われます。",
+          "explain": "ロールを共有している場合、疑問が残る操作ごとに証拠が必要です。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **イベント履歴だけに頼る。** 最近のイベントを確認するには便利ですが、完全な長期アーカイブではありません。必要な保持期間に対応する証跡配信またはイベントデータストアを設定します。
 - **オブジェクトレベルの証拠を期待しながら管理イベントを記録する。** 対象のリソースとアカウントで、関連するデータイベントが選択されているか確認します。
 - **CloudTrailにアプリケーションの詳細が含まれると想定する。** 安全な構造化アプリケーションログを追加し、ジョブまたはリクエストの識別子で関連付けます。
 - **ワークロード管理者がログの唯一のコピーを管理できるようにする。** アーカイブは別のアカウントに配置し、削除を制限します。
 - **証跡ステータスが正常であればカバレッジが証明されたと扱う。** セレクター、送信先、アクセス許可、最近の配信証拠を確認します。
 - **ペイロード全体をログに書き込む。** 必要最小限のコンテキストを記録し、通常の診断ログに認証情報や機密データを含めないようにします。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - AWS APIアクティビティを追跡し、プリンシパル、アクション、リソースを特定するにはCloudTrailを選びます。
 - 保持と分析の必要性に応じて、イベント履歴、証跡、CloudTrail Lakeを使い分けます。
 - アプリケーションログにはCloudWatch Logsを使用し、アカウントのAPI履歴の代わりにはしません。
 - データイベントと管理イベントでカバレッジが異なる理由を理解します。
 - 認可のコンテキストと処理の詳細の両方が必要な調査では、Lake Formationのアクセス監査とワークロードログを組み合わせます。
+:::
 
 ## まとめ
 

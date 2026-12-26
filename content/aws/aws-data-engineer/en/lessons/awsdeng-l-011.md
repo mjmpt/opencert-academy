@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare analytics team receives compressed encounter files, operational appointment updates, and periodic extracts for regulatory reporting. The architect has selected Amazon S3 for every dataset, but the appointment application now misses its response target when it reads and rewrites whole objects. Meanwhile, analysts scan years of files to answer routine questions. You need to refine the store design around record access, analytical queries, and durable source retention.
+:::
 
 ## What you need to know
 
@@ -86,22 +86,26 @@ If the appointment service instead requires a simple high-volume key lookup with
 
 Storage class selection follows the access and retrieval contract. New source objects that are queried often may remain in Standard while they are current. Older objects may transition only after measuring access and confirming the retrieval window. If archived objects are used for regulator requests, assign an owner to perform and monitor restores. Document expected access delay in the incident procedure. A low storage rate does not make an archive suitable when a legal request requires immediate retrieval.
 
-## Common pitfalls
+:::predict A dashboard reads yesterday's appointment snapshot. A receptionist needs to confirm whether a slot is still open. Can the snapshot support that decision?
+Use the current scheduling system and its reservation controls. Keep the dated copy for trend analysis. A correct historical snapshot can omit a booking made minutes ago.
+:::
 
+:::warning Common pitfalls
 - **Putting all data in one service.** Split responsibilities when access patterns and failure consequences differ.
 - **Treating SQL as proof that a workload belongs in a warehouse.** Compare row-level transactions with broad analytical scans.
 - **Selecting DynamoDB before writing down queries.** Build the key model from required operations, not from an entity diagram alone.
 - **Ignoring derived-data freshness.** State the refresh contract and reconcile source and output totals.
 - **Moving records to archive tiers without a restore owner.** Match retrieval delays to compliance and operational commitments.
 - **Assuming managed services remove all operational duties.** Teams still own schema, access, recovery, monitoring, and cost decisions.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish transactional, key-value, analytical, and object-storage workloads.
 - Select relational or NoSQL patterns from the operations and relationships required.
 - Recognize why a warehouse is suitable for large analytical queries and not every application request.
 - Compare S3 classes using retrieval behavior and resilience, not storage cost alone.
 - Identify when separate raw, operational, and analytical representations are justified.
+:::
 
 ## Summary
 

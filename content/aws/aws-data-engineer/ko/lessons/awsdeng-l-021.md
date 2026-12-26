@@ -1,14 +1,38 @@
 ---
-exam: aws-data-engineer
-lang: ko
 id: awsdeng-l-021
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ops-3
+lang: ko
 title: 관찰 가능한 신호를 통해 데이터 파이프라인 운영하기
 summary: 실행 상태, 서비스 지표, 로그, 최신성 신호를 사용해 파이프라인 장애를 감지하고 안전한 복구를 안내합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/monitor-profile-glue-job-cloudwatch-metrics.html
+  title: Job monitoring and debugging (AWS Glue)
+  checked: '2026-12-13'
+  expect:
+  - You can collect metrics about AWS Glue jobs and visualize them on the AWS Glue and Amazon CloudWatch consoles to identify and fix issues
+  - Narrow down the root cause using the identified metric
+- url: https://docs.aws.amazon.com/firehose/latest/dev/monitoring-with-cloudwatch-metrics.html
+  title: Monitor Amazon Data Firehose with CloudWatch metrics
+  checked: '2026-12-13'
+  expect:
+  - monitor the IncomingBytes and IncomingRecords metrics to keep track of data ingested into Amazon Data Firehose
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 지역 식품 유통업체가 Amazon S3로 주문 파일을 받고 AWS Glue로 변환한 다음, 선별된 피드를 분석 버킷으로 전달합니다. 월요일 대시보드에는 Glue 작업이 성공으로 보고되었는데도 전날의 파티션이 표시됩니다. 데이터 운영 엔지니어는 수집이 중단되었는지, 처리가 지연되었는지, 전달이 실패했는지 파악한 다음 누락된 구간을 숨기지 않고 서비스를 복구해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -57,22 +81,26 @@ Glue 프로파일링의 운영 순서는 다음과 같습니다.
 
 Firehose의 경우 CloudWatch Metrics를 열고 Firehose 네임스페이스를 선택한 다음 스트림 또는 대상 지표를 선택합니다. 수신 볼륨을 대상 전달 및 최신성 지표와 함께 검토합니다. 수신 레코드는 있지만 전달 최신성이 증가하는 스트림은 대상 측 조사가 필요합니다. 수신 레코드가 없는 스트림은 생산자 또는 원본을 확인해야 합니다. `ThrottledRecords`가 지속적으로 증가하면 용량을 변경하기 전에 구성된 처리량과 실제 스트림 패턴을 확인합니다.
 
-## 흔한 함정
+:::predict 모든 변환 작업이 정상 상태다. 배차에서 보이는 최신 주문은 여섯 시간 전 데이터다. 어떤 신호가 운영자 호출을 발생시켜야 하는가?
+마지막으로 게시된 업무 타임스탬프를 전달 목표와 비교한다. 해당 구간의 도착, 변환 및 게시를 추적한다. 작업 상태만으로는 상류 누락이나 오래된 게시 포인터를 찾지 못한다.
+:::
 
+:::warning 흔한 함정
 - **작업이 정상이라는 이유로 완전한 데이터 제품이라고 판단하기.** 비즈니스 데이터 최신성, 예상 파티션, 의미 있는 출력 측정값을 확인하세요.
 - **단일 사고를 파악하는 데 집계 지표 사용하기.** 작업 이름, 실행 ID, 스트림, 대상별로 필터링해 관련 없는 트래픽이 장애를 가리지 않도록 합니다.
 - **조치 없이 지표만 경보하기.** 누가 대응하는지, 어떤 근거를 확인하는지, 안전한 복구 경로가 무엇인지 명시하세요.
 - **짧은 트래픽 급증은 1분 그래프에 반드시 표시된다고 가정하기.** 지표 집계가 짧은 구간을 감출 수 있으므로 원본 레코드나 로그를 확인하세요.
 - **부분 출력을 확인하기 전에 재시도하기.** 재생 전에 덮어쓰기, 추가, 북마크, 체크포인트 동작을 파악하세요.
 - **정리 과정에서 근거 삭제하기.** 진단 및 감사를 위해 실행 기록, 로그, 타임스탬프, 영향을 받은 파티션을 보존하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 파이프라인 서비스 상태와 데이터 최신성 및 완전성을 구분합니다.
 - Glue 실행 또는 Firehose 대상을 분리해서 확인할 수 있는 지표와 로그를 선택합니다.
 - 생산자 및 전달 신호를 사용해 장애가 발생한 파이프라인 경계를 찾습니다.
 - 명확한 운영 대응으로 이어지는 경보를 선택합니다.
 - 파이프라인의 중복 또는 부분 출력 처리 방식을 확인한 뒤에만 재생을 계획합니다.
+:::
 
 ## 요약
 

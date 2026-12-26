@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional equipment rental company is moving reservation data from a relational database to DynamoDB. The dispatch application must show a reservation and its line items together, while an operations report finds reservations by branch and day. The migration team needs to choose between joins, duplicated attributes, and indexes without creating a design that requires table scans.
+:::
 
 ## What you need to know
 
@@ -99,22 +99,26 @@ The data team follows this design review:
 | Reservations by branch and day | GSI1 branch partition and day sort key | Reservation summaries | Test hot branches and index write costs |
 | Audit events for reservation | Base partition key plus event time range | Events for one reservation | Define time format and tie breaker |
 
-## Common pitfalls
+:::predict The reservation page needs one agreement and its equipment lines. Another page needs all reservations for an item over a date range. What should the designer write down before choosing keys?
+For each read, list the identifiers available at request time, the required ordering and the maximum result size. Grouping by agreement helps the first page. The second begins with equipment identity and time.
+:::
 
+:::warning Common pitfalls
 - **Copying normalized tables one for one.** A table per entity can force multiple requests for a read that should be one query. Start with concrete reads and choose boundaries from access and operational needs.
 - **Assuming the sort key is globally searchable.** It only orders items within a partition key. Add an appropriate index or a separate read model for cross-partition lookup.
 - **Using a scan for a frequent report.** A filter reduces returned items, not the need to examine data. Model a key path for recurring queries and reserve scans for bounded work.
 - **Duplicating mutable values without an owner.** Define which record is authoritative and how dependent copies and index entries are corrected.
 - **Building an index from average traffic alone.** A single branch or tenant may receive most requests. Test skew and monitor throttling under representative load.
 - **Projecting every attribute into an index.** Extra projection increases storage and index maintenance. Include only fields the indexed read must return.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Turn stated read patterns into partition keys, sort keys, and index requirements.
 - Distinguish item collections from global lookup paths.
 - Recognize when a query needs a GSI and when a scan is inefficient.
 - Explain the consistency and maintenance cost of duplicated attributes.
 - Select single-table or multiple-table boundaries from access and operational requirements.
+:::
 
 ## Summary
 

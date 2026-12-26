@@ -1,14 +1,39 @@
 ---
-exam: aws-data-engineer
-lang: ja
 id: awsdeng-l-003
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ingest-1
+lang: ja
 title: AWS DMSを使用してリレーショナルデータの変更をAmazon S3に取り込む
 summary: DMSのフルロードとCDCのランディング設計を計画し、後続ジョブが変更ファイルをどのようにして最新状態に変換するかを定義します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Target.S3.html
+  title: Using Amazon S3 as a target for AWS DMS
+  checked: '2026-12-13'
+  expect:
+  - both full load and change data capture (CDC) data is written to comma-separated value (.csv) format by default
+  - AWS DMS names CDC files using timestamps
+- url: https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html
+  title: Data sources for AWS DMS
+  checked: '2026-12-13'
+  expect:
+  - migrates existing data and then updates the target database based on changes to the source database
+  - ongoing replication or change data capture (CDC)
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある小売業者はレポート用データベースを置き換えようとしていますが、移行中に受注処理を停止できません。分析チームは、既存テーブルのコピーと、ソースが稼働したまま継続する挿入、更新、削除のフィードを必要としています。夜間エクスポートでは拡大し続ける差分が残り、一度限りの一括コピーでは切り替え前に古くなります。データエンジニアは移行データをAmazon S3に安全に取り込み、後続の変換処理が最新のテーブルを形成できるだけのコンテキストを提供する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -49,8 +74,11 @@ S3エンドポイントの設定で、ターゲットバケットとフォルダ
 
 切り替え前に、チームは管理対象の一連のテーブルについてソースとターゲットの件数を比較し、代表的なキーと最近の変更を確認し、タスクの遅延とエラーをレビューし、継続中の変更がターゲットに届いていることを検証します。アプリケーションが厳密な切り替え境界を必要とする場合は、短時間の書き込み停止または別の照合手順を予定します。タスク状態が正常というだけで成功を宣言しません。アプリケーションのトラフィックを切り替えた後、運用担当者はレプリケーション遅延、バケットへの配信、変換データの鮮度、エラー件数を監視します。合意したロールバック期間が終了するまで、ソースは利用可能な状態に保ちます。
 
-## よくある落とし穴
+:::predict 最初の注文書き出しは元データの件数と一致しました。コピー中に顧客が注文を取り消しましたが、データレイクでは有効のままです。切り替え前に何を確認しますか？
+変更取り込みから下流への反映まで、取消がどう伝わるか追跡します。同じ締め時点で最終状態を比較します。件数が合っていても、既存注文の更新漏れは隠れます。
+:::
 
+:::warning よくある落とし穴
 - CDCの操作を適用せずに、DMSのS3出力を最新状態のテーブルとして扱う。
 - 更新と削除が重要なテーブルに、挿入のみのフィードを設定する。
 - 到着タイムスタンプまたはファイル名だけで、すべての業務変更を安全に順序付けできると思い込む。
@@ -59,12 +87,13 @@ S3エンドポイントの設定で、ターゲットバケットとフォルダ
 - レプリケーションタスクにデータレイクへの無制限の書き込みアクセスを与える。
 - rawファイルをすぐに破棄し、実用的な再実行手段をなくす。
 - ターゲットへの配信、遅延、ソースとターゲットの照合を確認せず、タスクの状態を信頼する。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ターゲットの鮮度要件から、フルロード、継続的なレプリケーション、または両方を選択する。
 - 更新と削除を適用する際に、スナップショットの行と変更レコードを区別する。
 - 最新状態のビューを作成する前に、コンシューマーが再実行された変更をどのように認識するかを説明する。
+:::
 
 ## まとめ
 

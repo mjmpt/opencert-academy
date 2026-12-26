@@ -1,14 +1,42 @@
 ---
-exam: aws-data-engineer
-lang: zh-hans
 id: awsdeng-l-008
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ingest-4
+lang: zh-hans
 title: 使用 Python SDK 分页和有界处理
 summary: 完整检索大型结果集，并通过明确的检查点和故障处理来处理结果。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain1.html
+  title: 'DEA-C01 Domain 1: Data Ingestion and Transformation'
+  checked: '2026-12-13'
+  expect:
+  - 'Task 1.4: Apply programming concepts.'
+- url: https://docs.aws.amazon.com/boto3/latest/guide/paginators.html
+  title: Paginators in Boto3
+  checked: '2026-12-13'
+  expect:
+  - Paginators are a feature of boto3 that act as an abstraction over the process of iterating over an entire result set of a truncated API operation.
+- url: https://docs.aws.amazon.com/lambda/latest/dg/invocation-retries.html
+  title: Understanding retry behavior in Lambda Event Functions
+  checked: '2026-12-13'
+  expect:
+  - retry behavior
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某数据平台团队编写了一项 Python 维护任务，用于列出数千个客户前缀下的对象，并安排修复缺失分区。第一个版本只调用一次 AWS API，并报告任务运行正常，但会悄无声息地忽略第一页响应之后的项目。任务中途超时后，手动重新运行会重复进行部分修复。团队需要完整分页、有界工作量和检查点策略。
+:::
 
 ## 需要了解的内容
 
@@ -73,22 +101,72 @@ s3 = boto3.client("s3")
 
 最后，应独立验证结果。将预期的分区集合与标记为完成的集合进行比较，并抽查修复后的输出。API 调用没有异常返回，并不能证明业务目标已经实现。一个有意义的成功条件是：每个符合条件的工作单元都有已记录的结果，失败项清晰可见且可以重新处理。
 
-## 常见陷阱
+:::predict 一个 Python 任务按页列出前缀。进程在写入半页后停止，但已保存的检查点指向下一页。重启时会漏掉什么？
+它可能跳过尚未写入的那一半。只有在页面内容已可靠处理后才推进检查点，或者维护可靠的已完成项目记录。还要测试最后一次写入与检查点更新之间发生故障的情况。此时同一页可能再次返回，因此重复处理必须安全。
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-008-review",
+  "type": "branch",
+  "title": "恢复分页扫描",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "作业还剩两秒，且还有一个完整页面可用。它无法安全处理完该页。应保存什么？",
+      "choices": [
+        {
+          "label": "保存新页面之后的位置。",
+          "verdict": "avoid",
+          "outcome": "下一次运行可能跳过待处理对象。",
+          "explain": "检查点会错误地表示工作已经完成。"
+        },
+        {
+          "label": "保留最后一个已确认的续传位置。",
+          "verdict": "best",
+          "outcome": "下一次运行可以获取尚未处理的页面。",
+          "explain": "获取页面并不等于提交其内容。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "重试时发现目标端已有记录的对象。应根据什么决定是否再次写入？",
+      "choices": [
+        {
+          "label": "第一次匹配时就丢弃整个页面。",
+          "verdict": "avoid",
+          "outcome": "尚未写入的项目可能丢失。",
+          "explain": "一个匹配项只能证明该项已完成。"
+        },
+        {
+          "label": "将每个不可变项目标识与已提交结果逐一比较。",
+          "verdict": "best",
+          "outcome": "可以逐项识别已完成项目。",
+          "explain": "部分处理过的页面包含多种状态。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见陷阱
 - **只读取一次响应。** 对于受支持的操作，请使用分页器或显式延续循环。
 - **假定请求的页面大小有保证。** 持续迭代，直至分页器耗尽。
 - **将所有结果保留在内存中。** 使用有界工作集处理每一页。
 - **在副作用完成前设置检查点。** 仅在工作单元持久化后记录进度。
 - **无限重试非暂时性错误。** 对失败进行分类并限制重试次数。
 - **未经测量就提高并发。** 监控限流、延迟、内存和下游容量。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 识别被截断的 API 结果，并使用分页处理完整结果集。
 - 当数据量超过内存或运行时限制时，保持处理有界。
 - 将分页进度与持久化的业务完成状态分开。
 - 设计可安全重试的幂等工作，并区分暂时性错误和永久性错误。
 - 通过计数和下游数据检查验证结果。
+:::
 
 ## 总结
 

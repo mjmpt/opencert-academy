@@ -1,14 +1,39 @@
 ---
-exam: aws-data-engineer
-lang: ko
 id: awsdeng-l-020
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ops-2
+lang: ko
 title: Redshift 쿼리 편집기 v2에서 웨어하우스 쿼리 조사
 summary: 쿼리 편집기 v2를 사용하여 쿼리 결과, 실행 계획, 기록 및 연결 동작을 검사합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/redshift/latest/mgmt/query-editor-v2-open.html
+  title: Opening query editor v2
+  checked: '2026-12-13'
+  expect:
+  - execute SQL queries against your data warehouse cluster
+  - The maximum query result size is 100 MB
+- url: https://docs.aws.amazon.com/redshift/latest/mgmt/query-editor-v2-query-run.html
+  title: Authoring queries with Amazon Redshift
+  checked: '2026-12-13'
+  expect:
+  - By default, Limit 100 is set
+  - turn on Explain
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 구독 회사에서 일일 매출 보고서의 실행 시간이 갑자기 늘어났습니다. 한 분석가가 Redshift 쿼리 편집기 v2에서 쿼리를 실행했지만 결과 탭에는 첫 페이지만 표시되고, 동료는 다른 탭에서 만든 임시 테이블을 볼 수 없습니다. 팀은 표시 동작, SQL 성능 증거, 세션 격리를 구분해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -66,20 +91,70 @@ GROUP BY customer_segment;
 
 편집기의 저장 쿼리 및 기록 기능은 분석의 연속성을 돕지만, 그 자체로 변경 승인을 입증하지는 않습니다. 비즈니스 보고서를 구동하는 경우 검토한 SQL을 버전 제어 또는 팀이 관리하는 쿼리 저장소에 보관합니다. 매개변수 값과 의도한 연결 대상을 기록합니다. 쿼리가 임시 객체를 만드는 경우 다른 분석가가 재현할 수 있도록 필요한 세션을 문서화합니다. 이렇게 하면 탐색에 유용한 결과와 반복 가능한 프로덕션 계산을 구분할 수 있으며, 이후 조사가 한 사람의 브라우저 탭에 덜 의존하게 됩니다.
 
-## 흔한 함정
+:::predict 오늘 매출 보고서는 스무 분 걸렸다. 쿼리 세부 정보에는 대기 시간이 열여덟 분, 실행 시간이 두 분으로 나타난다. 다시 작성하기 전에 어떤 진단을 해야 하는가?
+정상 실행과 대기 시간 및 동시 작업량을 비교한다. 실제 처리 시간도 늘어난 경우에는 실행 변화도 별도로 조사한다.
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-020-review",
+  "type": "branch",
+  "title": "느린 보고서 조사",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "보고서가 새 배치 로드와 겹친다. 담당자는 경합 가설을 어떻게 테스트할 수 있는가?",
+      "choices": [
+        {
+          "label": "겹치는 경우와 그렇지 않은 경우의 대기 시간 및 실행 시간을 비교한다.",
+          "verdict": "best",
+          "outcome": "비교를 통해 대기 지연과 쿼리 작업을 구분한다.",
+          "explain": "경과 시간만으로는 두 구간을 구분할 수 없다.",
+          "next": "second"
+        },
+        {
+          "label": "보고서의 매출 계산식을 바꾼다.",
+          "verdict": "avoid",
+          "outcome": "대기 시간은 줄지 않은 채 결과만 바뀔 수 있다.",
+          "explain": "업무 규칙은 큐 배치와 관련이 없다."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "일정을 바꾸니 대기 시간은 줄었다. 하지만 이제 로드가 끝나기 전에 보고서가 실행된다. 일정을 무엇이 결정해야 하는가?",
+      "choices": [
+        {
+          "label": "보고서를 실행하기 전에 해당 보고 날짜의 로드가 성공하도록 요구한다.",
+          "verdict": "best",
+          "outcome": "보고서가 완전한 입력 기간을 사용한다.",
+          "explain": "데이터가 최신일 때만 짧은 대기가 유용하다."
+        },
+        {
+          "label": "로드 상태와 무관하게 가장 이른 시작 시간을 유지한다.",
+          "verdict": "avoid",
+          "outcome": "보고서에서 최신 매출이 누락될 수 있다.",
+          "explain": "시간 변경으로 쿼리가 입력보다 먼저 실행된다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 함정
 - **편집기의 행 표시를 쿼리 전체 출력과 혼동.** SQL 제한과 결과 컨트롤을 각각 확인합니다.
 - **Explain을 실제 경과 시간의 증거로 취급.** 계획의 형태를 쿼리 실행 세부 정보와 비교합니다.
 - **임시 객체가 격리된 세션을 넘나들 것으로 기대.** 탭이 같은 세션 컨텍스트를 공유하는지 확인합니다.
 - **편집기 기록에 웨어하우스의 모든 쿼리가 담긴다고 가정.** 계정 전체 검토에는 더 폭넓은 감사 소스를 사용합니다.
 - **저장한 쿼리를 확인되지 않은 데이터베이스 대상으로 다시 열기.** 실행 전에 대상 연결을 확인합니다.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 쿼리 편집기 v2를 사용해 SQL을 실행하고 결과 및 쿼리 세부 정보를 검사합니다.
 - 편집기의 결과 표시 제한을 SQL 의미 및 쿼리 작업량과 구분합니다.
 - Explain 출력을 계획 증거로 사용하고 실행 시간 관측값과 함께 검토합니다.
 - 편집기 탭 간 격리 및 공유 세션 동작을 파악합니다.
+:::
 
 ## 요약
 - Query Editor v2는 Redshift 클라이언트이지 웨어하우스 엔진이 아닙니다. 결과 표시 설정과 SQL 의미 및 실행을 구분합니다.

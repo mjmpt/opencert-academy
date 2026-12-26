@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A national retailer has several analytics teams using AWS Glue, Athena, and Amazon Redshift Spectrum. A seasonal crawler created duplicate tables after a directory naming change, and a new analyst can see a table name but cannot query its data. The platform team needs a catalog operating model that keeps metadata stable, scopes discovery, and makes authorization failures diagnosable.
+:::
 
 ## What you need to know
 
@@ -87,22 +87,72 @@ For the analyst's access issue, test the exact role used by the query. First con
 Set an operational alert for crawler failures and unexpected output changes. Track table counts, schema differences, and partition discovery. Have the data owner approve breaking changes and notify consumers before modifying a shared interface. When data is copied into another Region, define how metadata and grants are created there. A successful crawler in one Region does not create a globally visible table or grant permissions elsewhere.
 
 
-## Common pitfalls
+:::predict Two teams publish tables named daily sales. One excludes returns and the other includes them. Which catalog evidence should precede a recommendation to finance?
+Compare definitions, owners, source lineage, refresh dates and treatment of returns with the requested measure. Confirm a known refund in the selected table and publish the distinction in both descriptions.
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-012-review",
+  "type": "branch",
+  "title": "Resolve a sales definition",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Finance wants net sales. One table is marked popular and one has a reviewed refund rule. What should the steward test?",
+      "choices": [
+        {
+          "label": "Reconcile a refunded order under the reviewed rule.",
+          "verdict": "best",
+          "outcome": "The example tests the requested measure.",
+          "explain": "Popularity reflects use across many purposes.",
+          "next": "second"
+        },
+        {
+          "label": "Select the most frequently queried table.",
+          "verdict": "avoid",
+          "outcome": "The treatment of refunds stays uncertain.",
+          "explain": "Query counts cannot specify a business definition."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Both tables are needed for existing reports. How should the steward prevent further confusion?",
+      "choices": [
+        {
+          "label": "Delete the gross table immediately.",
+          "verdict": "avoid",
+          "outcome": "Existing reports may fail.",
+          "explain": "Consumers need a dependency review before retirement."
+        },
+        {
+          "label": "Document gross and net definitions with owners and lineage.",
+          "verdict": "best",
+          "outcome": "Readers can choose the measure they need.",
+          "explain": "The two products serve distinct reporting requirements."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating a crawler as a publishing authority.** Use it to discover metadata, then validate contract and consumers.
 - **Using an overbroad target.** Limit crawler scope and execution permissions to the intended source.
 - **Assuming the catalog is global.** Plan metadata and grants per Region.
 - **Equating table visibility with data access.** Check service IAM, Lake Formation, S3, and encryption paths.
 - **Granting broad direct S3 access to fix a query.** Preserve the table governance model and find the denied layer.
 - **Deleting duplicate tables without impact analysis.** Search consumers and establish ownership before cleanup.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how Glue databases, tables, crawlers, and partitions fit together.
 - Recognize crawler boundaries and the need to review inferred metadata.
 - Diagnose the difference between catalog visibility and underlying data access.
 - Apply IAM and Lake Formation responsibilities to data discovery and querying.
 - Account for regional scope when planning catalogs and grants.
+:::
 
 ## Summary
 

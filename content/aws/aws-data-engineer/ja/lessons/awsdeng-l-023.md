@@ -1,14 +1,45 @@
 ---
-exam: aws-data-engineer
-lang: ja
 id: awsdeng-l-023
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ops-3
+lang: ja
 title: 依存関係を明示して Glue パイプラインの復旧をオーケストレーションする
 summary: 下流の依存関係と出力の整合性を保ちながら、適切なノードから失敗した Glue ワークフローの処理を再開します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/orchestrate-using-workflows.html
+  title: Orchestrating AWS Glue jobs with workflows
+  checked: '2026-12-13'
+  expect:
+  - design a complex multi-job, multi-crawler ETL process that AWS Glue can run and track as single entity
+  - Repairing and resuming a workflow run
+- url: https://docs.aws.amazon.com/step-functions/latest/dg/connect-glue.html
+  title: Start an AWS Glue job with Step Functions
+  checked: '2026-12-13'
+  expect:
+  - The Run a Job (.sync) integration pattern is available
+  - arn:aws:states:::glue:startJobRun.sync
+- url: https://docs.aws.amazon.com/glue/latest/dg/resuming-workflow.html
+  title: Repairing and resuming a workflow run
+  checked: '2026-12-13'
+  expect:
+  - selected nodes and all nodes that are downstream from those nodes are then run
+  - Restarting a node does not reset its state
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるメディア企業は、パートナーから毎日ファイルを受け取り、カタログ化してスキーマを検証し、互いに独立した3つの変換処理を実行した後、統合テーブルを公開しています。現在のスケジュールでは、各ジョブが固定時刻に開始します。取り込みに時間がかかった日には、クローラーの完了前に変換処理が始まり、前日のメタデータを使用します。変換処理の1つが失敗すると、オペレーターはチェーン全体を手動で再実行するため、すでに成功したジョブの出力が重複することがあります。チームには、明示的な依存関係と、失敗したノードおよびその下流処理を特定する復旧手順が必要です。
+:::
 
 ## 知っておくべきこと
 
@@ -53,8 +84,11 @@ Glue ワークフローの再開には、固有の動作があります。根本
 
 チームが Lambda 通知とアカウント間の承認もプロセスに含めるため Step Functions を使用する場合、Glue タスクでは最適化された `.sync` 統合を使用し、後続のステートが完了を待つようにします。上限付きの再試行で、指定した一時エラーに対処します。キャッチ経路では失敗コンテキストを記録し、担当者にアラートを送信します。バッチを完了済みとしてマークしたり、本番ポインターを進めたりはしません。チームは、本番以外のステートマシンで成功分岐と失敗分岐の両方をテストし、実行ロールに必要なアクセスだけが設定されていることを確認します。
 
-## よくある落とし穴
+:::predict カタログへの登録後に検証が失敗し、取引先が元ファイルを訂正しました。最終の公開処理から再開できますか。
+旧版を使った工程を特定します。形式が変わった場合は該当するメタデータを更新し、訂正後の入力を検証して、依存する出力を作り直します。検証済みの版だけを公開します。
+:::
 
+:::warning よくある落とし穴
 - 依存するジョブを時間差でスケジュールし、上流段階が常に時間内に完了すると想定する。
 - ワークフロー全体の `COMPLETED` を、グラフ内のすべてのノードが成功した証拠として扱う。
 - 非同期のジョブ開始リクエストの直後に下流処理を開始する。
@@ -64,12 +98,13 @@ Glue ワークフローの再開には、固有の動作があります。根本
 - グラフ全体を再実行し、先行ジョブが生成した有効な副作用を重複させる。
 - Glue ワークフローと Step Functions の両方に、互いに競合する再試行判断をさせる。
 - ログ、アラート、出力場所にバッチ識別子と実行 ID を含めない。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ワークフローの再開地点を選ぶ前に、失敗したジョブの依存関係をたどる。
 - 再利用できる上流の結果と、再計算が必要な出力を区別する。
 - 下流テーブルと利用者に対する再実行を安全にするチェックを特定する。
+:::
 
 ## まとめ
 

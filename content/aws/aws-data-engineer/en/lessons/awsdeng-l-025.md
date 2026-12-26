@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare analytics team is moving a daily claims feed into an S3 data lake. Security requires encryption at rest with a customer managed KMS key and encrypted connections in transit. After the change, Glue writes succeed in the test account, but the Athena role cannot read the new objects in production. The team must check the complete encryption path, including the key policy and the role Lake Formation uses for the registered location.
+:::
 
 ## What you need to know
 
@@ -108,22 +108,26 @@ If Glue writes encrypted objects but Athena fails, do not disable encryption as 
 | Glue Data Catalog encryption | Catalog metadata | Glue security configuration and metadata access path |
 | Privacy filtering or minimization | Which sensitive values users can inspect | Data classification, query permissions and output handling |
 
-## Common pitfalls
+:::predict A claims writer can store a new object. A reader authorized for the table cannot decrypt it. Does the successful upload prove that the reader has the required key access?
+Trace the actual read identity, object encryption metadata and applicable key permissions. Verify the approved read through its intended service path. The identity that writes an object can differ from the one that reads it.
+:::
 
+:::warning Common pitfalls
 - Treating encryption at rest as a substitute for TLS. Check storage and transport independently.
 - Assuming S3 encryption settings also cover Glue Data Catalog metadata. Verify each storage surface.
 - Adding a broad KMS permission to an analyst role. Find the service role making the cryptographic request and scope the permission there.
 - Testing only with a development key and role. Repeat validation using the production account and exact workload identities.
 - Assuming encrypted data is private from authorized users. Apply data minimization and query-level restrictions as separate controls.
 - Disabling or scheduling deletion of a key without dependency analysis. Inventory consumers and establish a recovery plan first.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish encryption at rest from encryption in transit.
 - Recognize the separate encryption scope for S3 lake objects and Glue Data Catalog metadata.
 - Understand that KMS key policies are central to key authorization and coexist with IAM permissions and grants.
 - Trace key use through Glue, Lake Formation registered-location roles, and the query service.
 - Explain why encryption does not replace privacy minimization or fine-grained authorization.
+:::
 
 ## Summary
 

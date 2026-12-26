@@ -1,14 +1,39 @@
 ---
-exam: aws-data-engineer
-lang: ja
 id: awsdeng-l-004
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ingest-2
+lang: ja
 title: パーティションを考慮した変換で AWS Glue ETL のスキャンを削減する
 summary: パーティションを考慮したレイアウトで分析時のスキャン作業を減らし、クエリの実測動作で効果を検証します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl-partitions.html
+  title: Managing partitions for ETL output in AWS Glue
+  checked: '2026-12-13'
+  expect:
+  - loads only the partitions in the Data Catalog that satisfy the predicate expression
+  - catalogPartitionPredicate option that uses partition indexes
+- url: https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-pushdown.html
+  title: Optimizing reads with pushdown in AWS Glue ETL
+  checked: '2026-12-13'
+  expect:
+  - push_down_predicate
+  - DynamicFrame methods do not perform Amazon S3 projection pushdown
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある旅行会社は、`year`、`month`、`day` パーティションの下に、数年分の旅行イベントを Amazon S3 に保存しています。AWS Glue ジョブは前日の不正検知用特徴量を作成しますが、全履歴を読み込んでからフィルタリングしています。データ量が増えるにつれ、ジョブのコストが増大し、レポートの締め切りに間に合わなくなっています。エンジニアは、該当レコードの条件を変えずに入力処理を減らし、後続のクエリで効率よく利用できる出力を公開する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -51,8 +76,57 @@ AWS Glue の DynamicFrame シンクは、`partitionKeys` によるネイティ�
 
 ランブックでは、インシデント責任者の承認がない限り、再試行時にオペレーターが指定された業務日付を変更できないようにします。再試行では、文書化された置き換え方法を使い、同じ日付専用の出力先に書き込みます。チームは、出力テーブルに新しいパーティションが反映されていることを検証し、ファイル数とサイズを確認し、代表的な後続クエリがその日のデータを1つのバージョンだけ認識することを確かめます。パーティションレイアウトを変更する場合は、カタログと利用側の前提も同時に更新します。
 
-## よくある落とし穴
+:::predict 1日分の処理は正しい配送記録を出しますが、1年分を読み込んでいます。変換処理の後に日付で絞っています。読み込み過多と変換の遅さを区別するには、どんな試験をしますか？
+読み込み元で対象日のパーティションだけを選び、同じ日の入力ファイル数、読み込み量、出力キーを比較します。結果を保ったまま入力データ量が減れば、読み込み過多の見立てを支持します。
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-004-review",
+  "type": "branch",
+  "title": "パーティション変更を確認する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "読み込み元のパスには年、月、日があります。提案条件は日付の「12」だけを選びます。重要な確認は何ですか？",
+      "choices": [
+        {
+          "label": "複数の月にまたがる選択パスを調べる。",
+          "verdict": "best",
+          "outcome": "繰り返し現れる日番号が分かります。",
+          "explain": "日番号だけでは暦上の日付を特定できません。",
+          "next": "second"
+        },
+        {
+          "label": "処理に割り当てたworker数を数える。",
+          "verdict": "avoid",
+          "outcome": "対象日が何日かは依然分かりません。",
+          "explain": "worker数は実行能力に影響します。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "完全な日付を指定するとファイル数は減りましたが、遅れて届いた配送記録がありません。担当者は何を確認しますか？",
+      "choices": [
+        {
+          "label": "到着日パーティションと配送時刻を比較する。",
+          "verdict": "best",
+          "outcome": "必要な遅延到着の期間を特定できます。",
+          "explain": "保存上の日付と業務上の日付は異なる場合があります。"
+        },
+        {
+          "label": "読み込み量の節約だけで変更を承認する。",
+          "verdict": "avoid",
+          "outcome": "正しい配送記録がレポートから抜けます。",
+          "explain": "読み込み費用が下がっても、結果の完全性が必要です。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - 全データを読み込んだ後に Spark フィルタを適用し、それをパーティションプルーニングと呼ぶ。
 - 遅れて到着するレコードを考慮せず、取り込み時刻のパーティションに対してイベント日付の述語を使う。
 - `push_down_predicate` の Spark SQL 構文を `catalogPartitionPredicate` にそのままコピーする。
@@ -61,12 +135,13 @@ AWS Glue の DynamicFrame シンクは、`partitionKeys` によるネイティ�
 - パーティションを公開しても、クエリ利用者がメタデータを参照できる状態にしない。
 - 追記方式の書き込みを再試行し、その日の出力を気付かないうちに重複させる。
 - カタログ列挙、ファイル入力、変換、書き込みの各段階を分けず、ジョブ全体の時間だけを測定する。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 一般的な述語に合致し、パーティション数が過剰にならないキーを選ぶ。
 - 読み取り時のパーティションフィルタリングと、スキャン後の行フィルタリングを区別する。
 - 読み取りバイト数、行数、経過時間を使って、最適化前後のジョブを比較する。
+:::
 
 ## まとめ
 

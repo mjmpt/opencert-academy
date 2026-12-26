@@ -1,14 +1,39 @@
 ---
-exam: aws-data-engineer
-lang: ko
 id: awsdeng-l-009
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-store-1
+lang: ko
 title: 워크로드 요구 사항에 따라 데이터 저장소 선택
 summary: 분석 및 운영 데이터 액세스 패턴을 적절한 AWS 스토리지 서비스에 맞추세요.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+  title: Understanding and managing Amazon S3 storage classes
+  checked: '2026-12-13'
+  expect:
+  - Each object in Amazon S3 has a storage class associated with it
+  - S3 Intelligent-Tiering
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html
+  title: What is Amazon DynamoDB?
+  checked: '2026-12-13'
+  expect:
+  - serverless, fully managed, distributed NoSQL database
+  - DynamoDB doesn't support a JOIN operator
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 지역 소매업체가 일일 매출 내보내기 작업을 AWS 데이터 플랫폼으로 대체하고 있습니다. 판매 시점 시스템은 거래 레코드를 생성하고, 분석가는 임시 과거 데이터 쿼리를 실행하며, 사기 탐지 서비스는 각 계정의 소규모 현재 상태 레코드를 읽습니다. 팀은 모든 데이터세트에 고객 식별자가 포함되어 있다는 이유로 세 가지 워크로드를 모두 하나의 데이터베이스에 넣자고 제안했습니다. 액세스 패턴, 지연 시간, 일관성, 구조, 보존 기간 및 운영 책임에 따라 저장소를 선택해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -56,22 +81,26 @@ Amazon DynamoDB는 키-값 및 문서 데이터 모델을 지원하는 관리형
 
 마지막으로 각 경계에서 소유권을 정하세요. 수집 팀은 변경 불가 원시 저장소와 재생 절차를 소유합니다. 데이터 플랫폼 팀은 선별된 변환과 웨어하우스 로드를 소유합니다. 애플리케이션 팀은 운영 레코드와 쓰기 의미를 소유합니다. 늦게 도착한 이벤트, 중복 배치 및 스키마 변경이 각 저장소에 미치는 영향을 정의하세요. 이러한 규칙이 없으면 기술적으로 유효한 설계도 일관되지 않은 합계나 오래된 사용자 대상 의사 결정을 초래할 수 있습니다.
 
-## 흔히 발생하는 문제
+:::predict 계산대 직원은 엄격한 지연 시간 목표 내에 ID로 현재 주문을 조회해야 한다. 재무팀은 한 달에 한 번 삼 년치 주문을 스캔한다. 운영 스토어의 기준은 어떤 벤치마크여야 하는가?
+최대 체크아웃 트래픽에서 조회 및 업데이트 지연 시간을 측정한다. 합의된 최신성 목표에 따라 분석용 사본에서 과거 데이터 스캔을 별도로 평가한다. 두 작업의 평균은 체크아웃 지연을 감춘다.
+:::
 
+:::warning 흔히 발생하는 문제
 - **파일 형식만으로 선택하기.** Parquet 파일도 서로 다른 액세스 패턴을 지원할 수 있습니다. 워크로드 요구 사항에 따라 저장소와 쿼리 경로를 선택하세요.
 - **웨어하우스를 애플리케이션 데이터베이스처럼 취급하기.** 광범위한 분석 스캔과 키를 지정한 트랜잭션 요청에는 서로 다른 요구 사항이 있습니다. 두 가지가 모두 있으면 경로를 분리하세요.
 - **키 중심 모델 없이 DynamoDB 사용하기.** 테이블을 만들기 전에 정확한 액세스 패턴과 인덱스를 정의하세요.
 - **즉시 검색이 필요한 데이터를 아카이브하기.** 아카이브 계층을 활성화하기 전에 복원 동작과 지연 시간을 확인하세요.
 - **관리형이면 복구 설계가 필요 없다고 가정하기.** 백업, 재생, 보존 및 리전 복구 책임을 확인하세요.
 - **모든 복사본을 한 소유자에게 맡기기.** 각 파생 저장소의 기준 쓰기 경로와 새로 고침 계약을 문서화하세요.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 액세스 패턴, 지연 시간, 데이터 모델, 분석 및 운영 동작에 따라 데이터 저장소를 선택합니다.
 - S3 객체 스토리지와 관계형, NoSQL 및 웨어하우스 서비스를 구분합니다.
 - 액세스 빈도, 검색 및 복원력 요구 사항을 기준으로 S3 클래스를 비교합니다.
 - DynamoDB에 키 기반 액세스 설계가 필요한 이유와 관계형 조인을 제공하지 않는다는 점을 파악합니다.
 - 원시 데이터, 선별된 데이터 및 운영 데이터를 분리하면 워크로드 충돌을 줄일 수 있는 경우를 식별합니다.
+:::
 
 ## 요약
 

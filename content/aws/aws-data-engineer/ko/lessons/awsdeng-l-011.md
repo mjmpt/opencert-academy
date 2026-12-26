@@ -1,14 +1,45 @@
 ---
-exam: aws-data-engineer
-lang: ko
 id: awsdeng-l-011
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-store-1
+lang: ko
 title: 운영 스토리지와 분석 스토리지 분리
 summary: 데이터 플랫폼에서 트랜잭션, 키-값, 웨어하우스, 객체 스토리지의 역할을 구분합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/redshift/latest/dg/welcome.html
+  title: Introduction to Amazon Redshift
+  checked: '2026-12-13'
+  expect:
+  - fully managed, petabyte-scale data warehouse service
+  - create and manage a data warehouse
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html
+  title: What is Amazon DynamoDB?
+  checked: '2026-12-13'
+  expect:
+  - operational workloads
+  - DynamoDB doesn't support a JOIN operator
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+  title: Understanding and managing Amazon S3 storage classes
+  checked: '2026-12-13'
+  expect:
+  - By default, objects in S3 are stored in the S3 Standard storage class
+  - first need to restore
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 의료 분석팀은 압축된 진료 파일, 운영 예약 업데이트, 규제 보고용 정기 추출 데이터를 받습니다. 아키텍트는 모든 데이터셋에 Amazon S3를 선택했지만, 예약 애플리케이션은 이제 전체 객체를 읽고 다시 쓸 때 응답 목표를 충족하지 못합니다. 한편 분석가는 일상적인 질문에 답하려고 수년치 파일을 스캔합니다. 레코드 액세스, 분석 쿼리, 내구성 있는 원본 보존을 고려해 스토리지 설계를 개선해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -55,22 +86,26 @@ DynamoDB는 관계형 JOIN 연산자를 제공하지 않습니다. 애플리케�
 
 스토리지 클래스 선택은 액세스 및 검색 계약을 따릅니다. 자주 쿼리하는 신규 원본 객체는 최신 상태인 동안 Standard에 둘 수 있습니다. 오래된 객체는 액세스를 측정하고 검색 기간을 확인한 뒤에만 전환할 수 있습니다. 규제 기관의 요청에 아카이브 객체를 사용한다면 복원을 수행하고 모니터링할 담당자를 지정하세요. 인시던트 절차에 예상 액세스 지연을 문서화합니다. 법적 요청이 즉시 검색을 요구한다면 낮은 스토리지 요금만으로 아카이브가 적합해지는 것은 아닙니다.
 
-## 흔한 문제
+:::predict 대시보드가 어제의 예약 스냅샷을 읽는다. 접수 담당자는 해당 시간대가 여전히 비어 있는지 확인해야 한다. 스냅샷이 이 결정을 뒷받침할 수 있는가?
+현재 예약 시스템과 예약 제어를 사용한다. 날짜가 표시된 사본은 추세 분석용으로 유지한다. 과거 스냅샷이 정확해도 몇 분 전에 생성된 예약은 빠질 수 있다.
+:::
 
+:::warning 흔한 문제
 - **모든 데이터를 한 서비스에 넣기.** 액세스 패턴과 장애 결과가 다르면 책임을 분리하세요.
 - **SQL을 사용한다는 이유로 워크로드가 웨어하우스에 속한다고 판단하기.** 행 단위 트랜잭션과 광범위한 분석 스캔을 비교하세요.
 - **쿼리를 작성하기 전에 DynamoDB를 선택하기.** 엔터티 다이어그램만으로 판단하지 말고 필요한 작업을 기준으로 키 모델을 만드세요.
 - **파생 데이터의 최신성을 무시하기.** 새로 고침 계약을 명시하고 소스와 출력의 합계를 대조하세요.
 - **복원 담당자 없이 레코드를 아카이브 계층으로 이동하기.** 검색 지연을 규정 준수 및 운영 약속에 맞추세요.
 - **관리형 서비스가 모든 운영 업무를 없애 준다고 가정하기.** 팀은 여전히 스키마, 액세스, 복구, 모니터링, 비용을 관리해야 합니다.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 트랜잭션, 키-값, 분석, 객체 스토리지 워크로드를 구분합니다.
 - 필요한 작업과 관계를 기준으로 관계형 또는 NoSQL 패턴을 선택합니다.
 - 웨어하우스가 대규모 분석 쿼리에 적합하고 모든 애플리케이션 요청에 적합한 것은 아닌 이유를 파악합니다.
 - 스토리지 비용만이 아니라 검색 동작과 복원력을 기준으로 S3 클래스를 비교합니다.
 - 원시, 운영, 분석 표현을 분리하는 것이 타당한 경우를 식별합니다.
+:::
 
 ## 요약
 

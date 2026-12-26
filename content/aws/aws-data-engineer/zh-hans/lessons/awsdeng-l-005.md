@@ -1,14 +1,42 @@
 ---
-exam: aws-data-engineer
-lang: zh-hans
 id: awsdeng-l-005
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ingest-3
+lang: zh-hans
 title: 使用 Step Functions 编排批处理管道
 summary: 将提取、转换、验证和发布协调为可观测的工作流阶段。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain1.html
+  title: 'DEA-C01 Domain 1: Data Ingestion and Transformation'
+  checked: '2026-12-13'
+  expect:
+  - 'Task 1.3: Orchestrate data pipelines.'
+- url: https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html
+  title: What is AWS Step Functions?
+  checked: '2026-12-13'
+  expect:
+  - a series of event-driven steps
+- url: https://docs.aws.amazon.com/glue/latest/dg/workflows_overview.html
+  title: AWS Glue workflows overview
+  checked: '2026-12-13'
+  expect:
+  - The static view indicates the design of the workflow.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域零售商每晚都会收到各门店发送的压缩销售文件。一个 Glue 作业会将这些文件转换为分区 Parquet 格式，但分析人员有时会在分区质量检查完成前查询该分区。数据团队需要一个明确的工作流，确保等待每个阶段完成、在失败时停止发布，并保留足够的执行历史以诊断漏传文件的问题。
+:::
 
 ## 需要了解的内容
 
@@ -76,22 +104,26 @@ AWS Glue 工作流可以围绕 Glue ETL 活动编排 Glue 作业、爬网程序�
 
 启用事件触发器之前，使用有效文件、缺少预期字段的文件、Glue 运行失败以及重复事件来测试工作流。确认无效情况无法到达 `PublishReady`。检查执行历史，查看哪个状态失败，以及传入了哪些经过清理的输入。避免在状态数据中嵌入客户记录或凭证；应改为传递引用和运行元数据。
 
-## 常见陷阱
+:::predict 所有计划作业都成功完成，但清单列出的门店比已发布报告多一家。应由什么条件控制发布？
+发布前，将预期门店 ID 与已验证的输入和输出进行核对。单独报告缺少的门店。已成功处理收到的文件，并不能证明所有门店都已上报。
+:::
 
+:::warning 常见陷阱
 - **将转换完成视为数据已通过验证。** 应单独检查数据集契约和业务约束。
 - **未等待依赖项就启动下游工作。** 使用能够等待完成的集成，或明确检查状态。
 - **重试所有失败。** 对暂时性故障进行重试，并将无效输入路由至终止失败路径。
 - **通过状态数据传递大型记录。** 将文件保留在存储中，并传递对象标识符和少量元数据。
 - **在目录或质量阶段就绪前发布分区。** 将发布安排在所有必需关卡之后。
 - **假设触发器只会传递一次事件。** 使任务能够容忍重复启动，或检测批次是否已处理。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 判断何时需要工作流服务来协调存在依赖关系的阶段。
 - 区分广泛的服务编排与以 Glue 为中心的 ETL 工作流协调。
 - 将验证和发布安排在转换成功之后。
 - 根据暂时性故障设置重试行为，并确保重复副作用安全。
 - 使用执行历史和运行标识符追踪失败阶段。
+:::
 
 ## 总结
 

@@ -1,14 +1,39 @@
 ---
-exam: aws-data-engineer
-lang: zh-hans
 id: awsdeng-l-016
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-store-4
+lang: zh-hans
 title: 在不重写假设的情况下演进湖表架构
 summary: 规划 Iceberg 架构变更，并区分表元数据更新与文件重写。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/athena/latest/ug/querying-iceberg-evolving-table-schema.html
+  title: Evolving the Iceberg table schema
+  checked: '2026-12-13'
+  expect:
+  - Iceberg schema updates are metadata-only changes.
+  - The Iceberg format supports the following schema evolution changes
+- url: https://docs.aws.amazon.com/athena/latest/ug/handling-schema-updates-chapter.html
+  title: Handling schema updates in Athena
+  checked: '2026-12-13'
+  expect:
+  - Supported schema update operations by data format
+  - SerDe properties are not automatically propagated to each partition.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家公用事业公司将每小时的电表读数存储在 Apache Iceberg 表中，并通过 Amazon Athena 查询。新的数据摄取源新增了质量指标，分析人员还希望重命名读数时间，以符合共享数据契约。数据工程师必须分阶段实施变更，同时确保历史记录仍可解释，并避免误以为元数据变更会重写旧文件。
+:::
 
 ## 需要了解的内容
 
@@ -67,22 +92,72 @@ ADD COLUMNS (quality_code string);
 
 迁移期间进行架构转换也需要遵循同样的规范。从源架构转换到目标架构时，应检查映射是否会造成精度损失、不支持的类型、可空性问题和生成默认值问题。让代表性记录通过转换工具，比较源值和目标值，然后保留被拒绝的行以供调查。转换在技术上成功，仍可能改变业务含义。
 
-## 常见陷阱
+:::predict 新计量表列已显示在表定义中。旧行仍然没有该列的值。添加列是否就完成了历史数据修正？
+检查读取器如何处理历史行，以及业务是否需要回填。测试一个旧分区和一个新分区。架构变更可以显示字段，但不会重建过去的测量值。
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-016-review",
+  "type": "branch",
+  "title": "审查表变更",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "一条旧计量表记录没有校准值。零表示测得的偏移量为零。报表应如何处理缺失的历史数据？",
+      "choices": [
+        {
+          "label": "将每个缺失值替换为零。",
+          "verdict": "avoid",
+          "outcome": "报表会暗示曾进行过测量。",
+          "explain": "历史源数据不支持这一说法。"
+        },
+        {
+          "label": "明确表示校准状态未知。",
+          "verdict": "best",
+          "outcome": "用户可以区分缺失值和测量值。",
+          "explain": "零有明确的业务含义。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "负责人提供了一份带日期的校准登记表。应如何测试回填？",
+      "choices": [
+        {
+          "label": "将最新设置复制到所有日期。",
+          "verdict": "avoid",
+          "outcome": "历史读数会继承今天的设置。",
+          "explain": "当前值可能晚于测量时间。"
+        },
+        {
+          "label": "抽取跨越不同变更时期的样本，按计量表和生效期间匹配。",
+          "verdict": "best",
+          "outcome": "样本检查了历史适用性。",
+          "explain": "计量表的校准值可能在其使用期内发生变化。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见陷阱
 - **假定元数据更新会编辑现有文件。** 判断历史记录是否需要单独回填，并记录读者如何解释缺失字段。
 - **认为重命名没有风险。** 在过渡期间保留两个名称，并通过旧文件验证实际表格式和读者行为。
 - **更改含义却不更新契约。** 使用新字段或有文档记录的转换，以免新旧值混淆。
 - **类推并跨格式应用 DDL。** 核对 Athena 针对确切表格式记录的操作，并在非生产表中测试。
 - **忘记分区元数据。** 对于具有分区级目录属性的格式，应核实受影响的分区，而不是假定表级变更会传播。
 - **没有合理规则就进行回填。** 如果来源证据无法确定历史值，则保留 null 或未知值。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 识别架构元数据与现有数据文件内容之间的区别。
 - 根据新增、删除、重命名、类型更改和语义更改选择演进路径。
 - 通过预期的查询引擎和目录路径验证新旧记录。
 - 了解 DDL 支持因存储格式和分区表示方式而异。
 - 使用明确的验证和恢复步骤规划架构转换及历史回填。
+:::
 
 ## 总结
 

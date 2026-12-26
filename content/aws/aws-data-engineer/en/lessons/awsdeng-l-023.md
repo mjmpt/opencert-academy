@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company receives daily partner files, catalogs them, validates their schema, runs three independent transformations, and then publishes a consolidated table. The current schedule starts each job at a fixed time. On a slow-ingestion day, transforms begin before the crawler finishes and use yesterday’s metadata. When one transformation fails, an operator reruns the entire chain manually, sometimes duplicating output from jobs that had already succeeded. The team needs explicit dependencies and a recovery procedure that identifies the failed node and its downstream work.
+:::
 
 ## What you need to know
 
@@ -85,8 +85,11 @@ On Tuesday, transform two fails because a source column changed type. The operat
 
 If the team instead uses Step Functions because a Lambda notification and a cross-account approval are also part of the process, its Glue task uses the optimized `.sync` integration so subsequent states wait for completion. A bounded retry handles selected transient errors. A catch path records the failure context and alerts the owner. It does not mark the batch complete or advance the production pointer. The team tests both the success and failure branches in a nonproduction state machine and confirms the execution role has only required access.
 
-## Common pitfalls
+:::predict A partner corrects a source file after cataloging succeeds but validation fails. Can recovery begin at the final publish step?
+Identify which stages consumed the old version. Refresh affected metadata if the format changed, validate the corrected input and rebuild dependent outputs. Publish only the validated revision.
+:::
 
+:::warning Common pitfalls
 - Scheduling dependent jobs at offsets and assuming the upstream stage will always finish on time.
 - Treating workflow-level `COMPLETED` as proof that every graph node succeeded.
 - Starting downstream work immediately after an asynchronous job-start request.
@@ -96,12 +99,13 @@ If the team instead uses Step Functions because a Lambda notification and a cros
 - Rerunning the entire graph and duplicating valid side effects from earlier jobs.
 - Allowing both Glue workflows and Step Functions to make competing retry decisions.
 - Omitting batch identifiers and run IDs from logs, alerts, and output locations.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace the dependencies of a failed job before choosing a workflow resume point.
 - Separate reusable upstream results from outputs that require recomputation.
 - Identify the checks that make replay safe for downstream tables and consumers.
+:::
 
 ## Summary
 

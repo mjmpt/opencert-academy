@@ -1,14 +1,44 @@
 ---
-exam: aws-data-engineer
-lang: zh-hans
 id: awsdeng-l-026
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-security-3
+lang: zh-hans
 title: 应用 Lake Formation 过滤器和安全脱敏模式
 summary: 使用行和列过滤器限制分析人员可见的数据视图，并区分查询时过滤与数据准备期间的持久脱敏。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/lake-formation/latest/dg/data-filtering.html
+  title: Data filtering and cell-level security in Lake Formation
+  checked: '2026-12-13'
+  expect:
+  - column-level security, row-level security, and cell-level security
+  - Filters apply only to read operations
+- url: https://docs.aws.amazon.com/lake-formation/latest/dg/creating-data-filters.html
+  title: Creating a data filter
+  checked: '2026-12-13'
+  expect:
+  - Create new filter
+  - Row filter expression
+- url: https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain4.html
+  title: 'Content Domain 4: Data Security and Governance'
+  checked: '2026-12-13'
+  expect:
+  - 'Task 4.3: Ensure data encryption and masking'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家全国性配送公司有一个订单表，供本地调度团队和中央欺诈调查组使用。调度员应只能查看分配给其所在区域的订单，但不得查看客户电话号码。欺诈分析师需要覆盖更广的区域，而访问电话号码则需要单独审批。数据工程师必须提供这些视图，同时避免创建一批可能不同步的手动过滤数据集。
+:::
 
 ## 需要了解的内容
 
@@ -49,11 +79,11 @@ Lake Formation 的过滤行为取决于集成服务、数据格式和表功能�
 数据所有者将 `orders.customer_phone` 分类为受限数据，并为每位调度员分配一个区域。在 Data Catalog 表上创建过滤器，然后使用该过滤器授予相应的 Lake Formation `SELECT` 权限。北区调度群组的一项概念性策略如下：
 
 ```text
-Target: operations.orders
-Columns: include order_id, status, region_code, promised_date
-Rows: region_code = 'NORTH'
-Principal: DispatchNorthRole
-Permission: SELECT with the named data filter
+目标: operations.orders
+包含的列: order_id, status, region_code, promised_date
+行条件: region_code = 'NORTH'
+主体: DispatchNorthRole
+权限: 应用指定数据筛选器的 SELECT
 ```
 
 表达式和列选择必须遵循实际表架构和 Lake Formation 语法。在控制台中，打开 **Lake Formation**，然后选择 **Data filters**，再选择 **Create new filter**，并指定数据库、表、列访问权限和行表达式。将该过滤器与主体的表权限关联。可以使用单独的过滤器定义欺诈分析师获批的视图。避免向两个群组授予宽泛权限，并指望用户自行编写安全的 `WHERE` 子句。
@@ -70,22 +100,26 @@ Permission: SELECT with the named data filter
 | 转换时脱敏 | 是，在输出副本中 | 发布经过持久精简或转换的数据集 | 为另一个副本带来数据血缘、保留和访问管理职责 |
 | 加密 | 不会更改数据的语义内容 | 保护存储的字节，并通过密钥控制使用 | 获得授权的读取者仍可查看获准的明文 |
 
-## 常见陷阱
+:::predict 本地调度员只能看到正确的地区，但仍能看到完整的客户电话号码。批准要求还有哪一项未满足？
+针对所测地区的行限制有效。应另行验证允许访问的列和获批的脱敏表示。在关闭工单前，用代表性行测试调度员角色。
+:::
 
+:::warning 常见陷阱
 - 将行过滤器当作对象级 S3 控制。检查直接 S3 访问路径；如果查询视图是策略边界，就应限制这些路径。
 - 将排除某列称为永久脱敏。底层数据仍未更改。
 - 忽略嵌套结构中的敏感字段。递归检查架构并测试嵌套字段访问。
 - 授予宽泛的 `SELECT`，并指望用户自行添加安全谓词。应通过权限授权强制应用过滤器。
 - 假设过滤器适用于写入或导出。过滤器控制的是受支持的读取，因此应单独审核下游副本。
 - 架构演变后未重新检查过滤器。新增字段可能改变表的敏感程度。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分行级、列级和单元格级过滤。
 - 识别 Lake Formation 数据过滤器与目录表相关联，并与 `SELECT` 授权配合使用。
 - 区分查询时可见性控制与创建脱敏输出数据的转换。
 - 识别直接 S3 访问可能绕过查询时过滤。
 - 依赖精细访问控制之前，先验证受支持的引擎行为和架构限制。
+:::
 
 ## 总结
 

@@ -1,14 +1,43 @@
 ---
-exam: aws-data-engineer
-lang: ja
 id: awsdeng-l-001
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ingest-1
+lang: ja
 title: ライブテレメトリに適した信頼性の高い取り込み経路を選択する
 summary: ストリームを直接消費する方法とマネージド配信を比較し、再試行、重複、再生を考慮して設計します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/streams/latest/dev/introduction.html
+  title: What is Amazon Kinesis Data Streams? (AWS)
+  checked: '2026-12-13'
+  expect:
+  - collect and process large streams of data records in real time
+- url: https://docs.aws.amazon.com/streams/latest/dev/kinesis-record-processor-duplicates.html
+  title: Handle duplicate records (AWS)
+  checked: '2026-12-13'
+  expect:
+  - producer retries and consumer retries
+  - Your application must anticipate and appropriately handle processing individual records multiple times
+- url: https://docs.aws.amazon.com/firehose/latest/dev/basic-deliver.html
+  title: Understand data delivery in Amazon Data Firehose (AWS)
+  checked: '2026-12-13'
+  expect:
+  - automatically delivered to your chosen destination
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 地域の食料品配送会社は、モバイルアプリとチェックアウトサービスから注文イベントを受け取っています。運用チームは遅延注文の件数をほぼリアルタイムで把握する必要があり、分析チームは後日の修正やレポート作成に使える永続的な履歴を必要としています。現在のサービスはローカルファイルを書き出して1時間ごとにアップロードしているため、ホストに障害が起きると、特定が難しいデータの欠落が生じる可能性があります。
+:::
 
 ## 知っておくべきこと
 
@@ -70,22 +99,26 @@ Firehose は配信前にデータをバッファーします。バッファー�
 
 本番稼働の前に、本番以外のアカウントでコンシューマーの中断と宛先の停止をテストします。再試行によって業務上の副作用が重複しないこと、意図した復旧期間にわたって生データが利用可能であること、アラートがソースの無通信と宛先の停止を区別できることを確認します。誰がデータを再生できるか、再生によって現在の集計が汚染されないようにする方法も文書化します。
 
-## よくある落とし穴
+:::predict 注文イベントは数秒で注文ダッシュボードに届きます。新しい利用側は、表示用データを再構築するため昨日のイベントを必要としています。ダッシュボードの遅延時間だけで再生可能と判断できますか？
+保存されたストリームやアーカイブがどこまで遡れるか、利用側が開始位置をどう選ぶか確認します。その境界にある既知の注文で試します。配信が速いだけでは、復旧に必要な履歴があるか分かりません。
+:::
 
+:::warning よくある落とし穴
 - **頻繁に届くファイルフィードをすべてストリーミングと呼ぶ。** ファイルが届く頻度ではなく、鮮度、再生、リーダーの要件に基づいて選択します。
 - **取り込みが成功すれば配信も成功したと思い込む。** プロデューサーの書き込み、コンシューマーの処理状況、宛先の鮮度をそれぞれ監視します。
 - **冪等でない副作用を構築する。** 再試行によって処理が繰り返されることがあるため、安定した業務識別子をキーにして書き込みます。
 - **再試行ごとに一意の出力名を使う。** 重複した結果が残る可能性があるため、置換または重複排除の動作を定義します。
 - **分析への影響を確認せずにバッファーを小さくする。** オブジェクトが小さくなると遅延を抑えられる場合がありますが、ファイル数とスキャンのオーバーヘッドが増加します。
 - **ストリームを恒久的なアーカイブストレージとして扱う。** 必要な再生と監査の要件に応じて、保持期間と生データのランディング計画を明示的に定めます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 鮮度とソースの特性に応じて、バッチまたはストリーミングの取り込みを選ぶ。
 - 共有イベントストリームと宛先へのマネージド配信を区別する。
 - プロデューサーとコンシューマーの再試行が、重複処理を生み得る理由を理解する。
 - 安定したイベントキーと冪等な宛先動作を選択する。
 - 遅延、オブジェクトサイズ、宛先の処理能力を考慮してバッファーを評価する。
+:::
 
 ## まとめ
 

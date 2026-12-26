@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A utility company receives meter readings through Amazon Kinesis Data Streams. One producer team wants to add a nullable `quality_code` field, while a second team maintains a consumer that transforms records into a curated table. A previous unannounced field rename caused a job failure, so the data platform team needs a controlled versioning and rollout process.
+:::
 
 ## What you need to know
 
@@ -100,22 +100,72 @@ The team uses this release sequence:
 
 The acceptance checklist records field meaning, ownership, retention, privacy classification, and any historical backfill. Stable representation does not guarantee stable business meaning.
 
-## Common pitfalls
+:::predict A producer adds a mandatory unit field to meter readings. New messages parse, but replaying yesterday's stream fails. Which test was missing?
+Exercise the new consumer against retained records that lack the field. Define how to handle the older format without inventing a unit. Check both versions before changing the production reader.
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-014-review",
+  "type": "branch",
+  "title": "Read a mixed stream",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Some older meters report different units. An old event has no unit. Which response protects the billing calculation?",
+      "choices": [
+        {
+          "label": "Assume every missing unit is the newest default.",
+          "verdict": "avoid",
+          "outcome": "Older readings can be mispriced.",
+          "explain": "The historical fleet used more than one unit."
+        },
+        {
+          "label": "Use a verified meter mapping or hold the event for review.",
+          "verdict": "best",
+          "outcome": "Unresolved values stay out of billing.",
+          "explain": "The device history determines whether a conversion is valid.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The mapping has been reviewed. What should the replay demonstrate?",
+      "choices": [
+        {
+          "label": "Confirm that the process starts.",
+          "verdict": "avoid",
+          "outcome": "No retained reading has been checked.",
+          "explain": "Startup does not exercise the historical format."
+        },
+        {
+          "label": "Reconcile known readings from both formats with expected totals.",
+          "verdict": "best",
+          "outcome": "The test covers parsing and conversion.",
+          "explain": "A parsed value can still represent the wrong quantity."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating a successful schema registration as proof that all consumers work.** Run integration tests and update catalog tables and jobs that reference the version.
 - **Confusing backward and forward compatibility.** Map the mode to which side deploys first and which schema each running consumer understands.
 - **Renaming a field in place.** Plan it as removal plus addition and keep a staged transition when consumers deploy at different times.
 - **Adding a required field without a rollout path.** Consider optionality and defaults, then test old and new producers and consumers.
 - **Assuming the catalog or streaming job updates automatically.** Review the catalog version and restart Glue streaming jobs when required by the integration.
 - **Changing a field's meaning while preserving its name and type.** Track units and semantics, and use an explicit transformation or new field name.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain what a schema registry checks when a producer submits a new version.
 - Select backward, forward, or full compatibility from producer and consumer rollout order.
 - Recognize the risk of required fields, removals, renames, and semantic changes.
 - Distinguish a registry version from a Glue Data Catalog table version and running job configuration.
 - Include integration tests, deployment sequencing, monitoring, and rollback in an evolution plan.
+:::
 
 ## Summary
 

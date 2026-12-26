@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A travel company stores years of trip events in Amazon S3 under `year`, `month`, and `day` partitions. An AWS Glue job builds yesterday’s fraud features but reads the entire history and filters after loading. The job is expensive and misses its reporting window as data volume grows. The engineer needs to reduce input work without changing which records qualify, then publish output that downstream queries can use efficiently.
+:::
 
 ## What you need to know
 
@@ -77,8 +77,57 @@ Before deployment, the engineer compares the optimized result with the former fu
 
 The runbook prevents an operator from changing the requested business date during a retry unless the incident owner approves a backfill. A retry writes to the same date-specific destination with a documented replacement approach. The team validates that the output table exposes the new partition, checks file count and size, and confirms that a representative downstream query sees only one version of the day. If the partition layout changes, the catalog and consumer expectations are updated together.
 
-## Common pitfalls
+:::predict A one-day job produces the right trips but reads a year of data. The transformation filters the date after loading the source. What experiment would distinguish a scan problem from a slow transformation?
+Select the intended date partitions at the source, then compare input files, bytes and output keys on the same day. Fewer input bytes with identical results support the scan diagnosis.
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-004-review",
+  "type": "branch",
+  "title": "Check a partition change",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The source path includes year, month and day. A proposed predicate selects only day 12. Which test matters?",
+      "choices": [
+        {
+          "label": "Inspect selected paths across multiple months.",
+          "verdict": "best",
+          "outcome": "Repeated day numbers become visible.",
+          "explain": "The day alone cannot identify one calendar date.",
+          "next": "second"
+        },
+        {
+          "label": "Count the workers assigned to the job.",
+          "verdict": "avoid",
+          "outcome": "The selected dates remain unknown.",
+          "explain": "Worker count affects execution capacity."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The full date selects fewer files, but a late trip is missing. What must the owner establish?",
+      "choices": [
+        {
+          "label": "Compare arrival partitions with the trip timestamp.",
+          "verdict": "best",
+          "outcome": "The team can identify the needed late-arrival window.",
+          "explain": "Storage dates and business dates may differ."
+        },
+        {
+          "label": "Approve the change on scan savings alone.",
+          "verdict": "avoid",
+          "outcome": "The report omits a valid trip.",
+          "explain": "A cheaper scan still needs complete results."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Applying a Spark filter after a full read and calling that partition pruning.
 - Using event date predicates against ingestion-time partitions without accounting for late records.
 - Copying Spark SQL syntax from `push_down_predicate` into `catalogPartitionPredicate` unchanged.
@@ -87,12 +136,13 @@ The runbook prevents an operator from changing the requested business date durin
 - Publishing a partition but failing to make its metadata visible to the query consumer.
 - Retrying an append-style write and silently duplicating the day’s output.
 - Measuring only total job time, without separating catalog listing, file input, transformation, and write stages.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose partition keys that match common predicates and avoid excessive partition counts.
 - Distinguish filtering partitions during the read from filtering rows after the scan.
 - Use bytes read, row counts and elapsed time to compare the original and revised jobs.
+:::
 
 ## Summary
 

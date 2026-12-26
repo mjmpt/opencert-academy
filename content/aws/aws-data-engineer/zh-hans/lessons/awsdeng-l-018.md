@@ -1,14 +1,39 @@
 ---
-exam: aws-data-engineer
-lang: zh-hans
 id: awsdeng-l-018
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ops-1
+lang: zh-hans
 title: 使用 Step Functions 协调 ETL 作业
 summary: 使用 Step Functions 服务集成按顺序运行 Glue 作业，并使编排状态可观察。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/step-functions/latest/dg/connect-glue.html
+  title: Start an AWS Glue job with Step Functions
+  checked: '2026-12-13'
+  expect:
+  - The Run a Job (.sync) integration pattern is available
+  - glue:GetJobRun
+- url: https://docs.aws.amazon.com/step-functions/latest/dg/service-integration-iam-templates.html
+  title: IAM policies for integrated services
+  checked: '2026-12-13'
+  expect:
+  - Additional permissions for tasks using .sync
+  - glue:GetJobRun
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家物流公司有一个每日流水线，用于验证清单、运行 Glue 转换，并检查输出是否达到行数阈值。目前，Lambda 函数会启动作业，并使用自定义重试代码轮询其状态。团队希望获得明确的工作流状态、易读的失败信息，以及可控的验证流程。
+:::
 
 ## 需要了解的内容
 
@@ -67,20 +92,70 @@ Glue 集成使用 StartJobRun API。在 Step Functions 定义中，优化集成�
 
 对于长时间运行的作业，应制定操作人员流程，同时检查 Step Functions 执行和 Glue 运行。如果执行似乎停滞，应先比较两者的时间戳和状态，再重新启动。在了解第一次运行的输出和取消状态之前，避免启动第二次执行。传递给作业的运行标识符有助于关联日志，并防止两次尝试同时写入同一分区。这些检查让工作流可见性成为恢复工具，而不是只显示绿色或红色的仪表板。
 
-## 常见陷阱
+:::predict 工作流启动了转换，并立即发布了前一天的清单。启动请求已成功。什么应控制进入发布阶段？
+等待目标运行成功完成，并验证带日期的输出。在各状态转换中传递运行标识。启动请求被接受并不能证明任务已完成。
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-018-review",
+  "type": "branch",
+  "title": "推进清单工作流",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "转换仍在运行。昨天的输出前缀已存在。工作流应等待什么证据？",
+      "choices": [
+        {
+          "label": "任何非空输出目录。",
+          "verdict": "avoid",
+          "outcome": "工作流可能会发布昨天的数据。",
+          "explain": "除非经过核对，现有文件与当前运行无关。"
+        },
+        {
+          "label": "今天的运行成功完成且生成预期文件。",
+          "verdict": "best",
+          "outcome": "该决定依据当前执行状态。",
+          "explain": "复用的前缀可能包含旧结果。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "转换完成，但验证报告拒绝了一条货件记录。应如何处理？",
+      "choices": [
+        {
+          "label": "根据约定的质量规则暂缓发布。",
+          "verdict": "best",
+          "outcome": "可以调查被拒绝的货件记录。",
+          "explain": "技术完成与业务验收是不同的检查。"
+        },
+        {
+          "label": "因为作业已完成，所以将报告标记为有效。",
+          "verdict": "avoid",
+          "outcome": "使用者会收到尚未解决的差异。",
+          "explain": "作业报告了质量失败。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见陷阱
 - **后续状态需要作业完成时仍使用非同步任务。** 明确建模完成状态，或使用受支持的 .sync 集成。
 - **授予 StartJobRun 权限，却遗漏状态轮询权限。** 检查执行角色是否具有监控操作权限。
 - **假设 Step Functions 超时必然会取消 Glue 工作。** 验证下游运行状态并定义清理流程。
 - **将确定性数据错误当作临时错误重试。** 将格式错误的输入路由到审核流程。
 - **通过工作流状态传递完整记录。** 传递对象引用和少量控制值。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 识别优化的 Glue StartJobRun 集成及 .sync 行为。
 - 在 Step Functions 服务任务参数中使用 PascalCase 字段。
 - 识别监控同步 Glue 作业所需的额外 IAM 权限。
 - 将编排决策与 ETL 转换逻辑分开。
+:::
 
 ## 总结
 - 使用 Step Functions 协调工作流状态，由 AWS Glue 执行 ETL；优化的 `glue:startJobRun.sync` 任务会等待作业完成。
