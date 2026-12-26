@@ -1,14 +1,45 @@
 ---
-exam: google-cloud-network-engineer
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 lang: ja
+exam: google-cloud-network-engineer
+exam_version: Course based on Professional Cloud Network Engineer exam guide v2.6
 id: gcpnet-l-012
+objective_ids:
+- gcp-nw-2.2
 title: ルート優先度と内部ロードバランサの次ホップを安全に適用する
 summary: 競合するルートを解決し、内部ロードバランサの次ホップを選択して、順方向と戻り方向の両方のトラフィックを検証します。
+sources:
+- url: https://cloud.google.com/vpc/docs/routes
+  title: Routes
+  checked: '2026-12-13'
+  expect:
+  - routing order
+  - eventually consistent design
+- url: https://cloud.google.com/vpc/docs/policy-based-routes
+  title: Policy-based routes
+  checked: '2026-12-13'
+  expect:
+  - backend VM instances
+  - IP forwarding enabled
+  - unique priorities
+- url: https://cloud.google.com/network-connectivity/docs/router/concepts/overview
+  title: Cloud Router overview
+  checked: '2026-12-13'
+  expect:
+  - Border Gateway Protocol
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるオンライン小売業者は、データセンターへの冗長な Cloud VPN トンネルと、内部パススルー Network Load Balancer の背後にある 2 台の検査アプライアンスを運用しています。メンテナンス変更後、あるワークロードサブネットからデータセンターへ直接到達するようになり、検査を迂回しています。インシデント対応チームは、ルートの選択理由を説明し、意図した経路を復旧させ、無関係なワークロードの転送先を変えずにバックアップルートを維持する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -51,20 +82,72 @@ summary: 競合するルートを解決し、内部ロードバランサの次�
 | 宛先に加えて送信元とプロトコルを使ってトラフィックを選択する | ポリシーベースルート | 適用条件、固有の優先度、内部パススルーロードバランサ |
 | 転送パケットを検査する | 転送アプライアンスのバックエンドを使うロードバランサの次ホップ | バックエンドのヘルス、IP 転送、ファイアウォール、対称な戻り経路 |
 
-## よくある落とし穴
+```oca-lab
+{
+  "id": "gcpnet-l-012-route-return",
+  "type": "branch",
+  "title": "検査対象のルート経路を解決する",
+  "prompt": "提示された運用上の証拠に基づいて、安全な管理操作を選び、検証してください。",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "リクエストは検査用のネクストホップを通りますが、応答はステートフル アプライアンスを迂回しています。最初に何をしますか？",
+      "choices": [
+        {
+          "label": "すべての VPC ルートの優先度を下げる。",
+          "verdict": "avoid",
+          "outcome": "無関係な宛先への通信にも影響が及ぶおそれがあります。",
+          "explain": "関係のない宛先まで別の経路に転送される可能性があります。"
+        },
+        {
+          "label": "有効な順方向と戻り方向のルートを比較し、承認済みの検査設計に沿うよう戻り経路を調整する。",
+          "next": "resolution",
+          "verdict": "best",
+          "outcome": "復路で検査装置を迂回する箇所を特定できます。",
+          "explain": "観測された問題は順方向ルートの欠落ではなく、経路の非対称性です。"
+        }
+      ]
+    },
+    "resolution": {
+      "prompt": "修正後、担当者はどのように変更を完了しますか？",
+      "choices": [
+        {
+          "label": "代表的なリクエストと応答をテストし、両方が意図した経路を通ることを確認して、有効なルートとアプライアンスの健全性を記録する。",
+          "verdict": "best",
+          "outcome": "端末からの試験で往復とも検査装置を通ると確認できます。",
+          "explain": "双方向のテストで、インシデントに関係する動作を確認できます。"
+        },
+        {
+          "label": "ルート エントリが存在することだけを確認する。",
+          "verdict": "avoid",
+          "outcome": "経路の登録だけでは実際の転送は未検証です。",
+          "explain": "エントリが存在しても、適用条件や転送動作が正しいとは限りません。"
+        }
+      ]
+    }
+  },
+  "trademark": "Google Cloud のネットワーク管理を題材にした演習です。Google Cloud は Google LLC の商標です。OpenCert Academy は Google LLC と提携または承認関係にありません。"
+}
+```
 
+:::warning よくある落とし穴
 - ルートの評価順序とタイプを確認せずに、数値の優先度だけを読む。
 - ロードバランサが正常なら、アプライアンスの転送設定も正しいと考える。
 - 戻りルートがステートフルアプライアンスを迂回し、セッションを切断する可能性を見落とす。
 - 同じ優先度のポリシーベースルートを使い、プレフィックスの具体性で選択されると期待する。
 - 意図したフェイルオーバーを妨げる広範な静的ルートで動的ルートを置き換える。
+:::
 
-## 試験のポイント
+:::predict リクエストは検査アプライアンスを通過しますが、応答はそこを迂回し、ステートフルセッションが失敗します。変更担当者は何を検証すべきでしょうか。
+順方向と戻り方向の有効なルートを比較し、承認済みの検査設計に沿うよう戻り経路を整合させます。リクエストはすでに意図したネクストホップに到達しているため、順方向の優先度を再変更しても、観測された非対称性は解消しません。
+:::
 
+:::exam-lens 試験のポイント
 - 送信元、宛先、プロトコル、タグ、ルートタイプに照らして候補ルートを分析する。
 - 経路の選択に使われる情報に基づいて、静的ルーティング、Cloud Router BGP、ポリシーベースルーティングを比較する。
 - 内部パススルーロードバランサと、そのバックエンドの転送設定を検証する。
 - 順方向と戻り方向の経路を確認し、一致する送信元と一致しない送信元をテストする。
+:::
 
 ## まとめ
 

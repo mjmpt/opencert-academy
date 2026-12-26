@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A managed services provider receives an audit finding after an analyst cannot determine which identity read sensitive service data. The project has Admin Activity entries, but the investigator expected records of data reads. The network operations lead must enable the right audit category, preserve visibility for responders, and avoid confusing API audit evidence with packet flow records.
+:::
 
 ## What you need to know
 
@@ -80,20 +80,24 @@ For network operations, correlate audit events with a maintenance window and the
 | VPC Flow Logs | Which network flows were observed? | Source and destination addresses and traffic metadata |
 | Firewall rule log | Which logged firewall rule matched traffic? | Allow or deny decision associated with a rule |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Expecting Data Access entries without enabling them. Verify the service category and effective policy scope.
 - Assuming project configuration overrides organization policy. Check inherited settings and exemptions.
 - Granting broad project roles to investigators. Use an appropriate least-privilege log viewing role.
 - Treating VPC Flow Logs as an identity audit trail. Use audit logs for API principal evidence.
 - Enabling every category without estimating volume. Scope the requirement and plan routing and retention.
+:::
 
-## Exam focus
+:::predict An investigator sees an Admin Activity event for a service configuration change but no record of a later API data read; the service Data Access category is not enabled at the project. Does the missing read entry establish that nobody accessed the data?
+No. Data Access logging is disabled by default for most services, so the absence of an entry is not evidence that no read occurred. Check effective organization, folder, and project audit policy, including exemptions, and enable the required category for future evidence. Confirm the investigator has permission to view private Data Access entries. Use application evidence for the earlier period and state the logging gap clearly in the incident record.
+:::
 
+:::exam-lens Exam focus
 - Identify Data Access logs when a scenario concerns API reads or writes of user data.
 - Recognize the default disabled state for most services.
 - Understand that organization, folder, and project configuration scopes can interact.
 - Match viewer permissions to private Data Access log visibility.
+:::
 
 ## Summary
 

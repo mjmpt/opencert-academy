@@ -37,9 +37,9 @@ sources:
   - independent of Identity and Access Management
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare analytics team moves batch workers into private subnets with no external addresses. Jobs must read approved Cloud Storage data and call selected APIs, while the security team wants to reduce the chance of data moving into unapproved projects. A developer VM succeeds, but production fails. The network engineer must isolate network, API, IAM, and perimeter causes before approving a narrow change.
+:::
 
 ## What you need to know
 
@@ -83,20 +83,24 @@ For a managed service that should use a private consumer endpoint, the team eval
 | VPC Service Controls | Limits access to supported services and resources across perimeters | IAM or VPC firewall rules |
 | Subnet expansion | Adds address allocation capacity in a containing range | Address conflict review or workload renumbering |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Treating a TCP connection as proof that an API operation is authorized.
 - Assuming Private Google Access enables every API or arbitrary internet egress.
 - Using broad firewall changes to address an IAM denial or perimeter violation.
 - Removing a service perimeter during diagnosis instead of identifying the violated rule and approved exception.
 - Expanding a range without checking route exchange with hybrid and peered networks.
+:::
 
-## Exam focus
+:::predict A VM without an external IP reaches a Google API endpoint, but the object read returns an authorization error. Should the team broaden the firewall rule?
+No. Network reachability is already demonstrated. Capture the caller identity and denied action, then check IAM, API enablement, and any VPC Service Controls decision for that resource. Private Google Access supplies a network path for eligible traffic; it does not grant permission to read data.
+:::
 
+:::exam-lens Exam focus
 - Trace access through DNS, routes, firewall, API enablement, IAM, and perimeter controls.
 - Recognize that Private Google Access is per subnet and serves eligible VMs without external addresses.
 - Differentiate Private Service Connect from Private Google Access and VPC Service Controls.
 - Plan subnet growth against connected address spaces and application migration requirements.
+:::
 
 ## Summary
 

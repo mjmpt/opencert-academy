@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software publisher runs build workers in private subnets. The workers must download signed packages from a vendor, but auditors require stable public source addresses for the vendor allowlist and centralized control over web destinations. The current team proposes Public Cloud NAT and an egress proxy. You must determine which service translates addresses, which service evaluates web requests, how to size and assign NAT addresses, and how to prevent direct egress from bypassing the proxy.
+:::
 
 ## What you need to know
 
@@ -90,22 +90,72 @@ During acceptance, confirm the vendor sees one of the assigned NAT IPs, proxy lo
 | External IP on each VM | Give a VM direct public addressing | Does not provide centralized web destination policy |
 | VPC firewall egress rule | Allow or deny network flows | Does not provide full HTTP hostname and URL policy |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "gcpnet-l-039-egress-path-branch",
+  "title": "Separate proxy enforcement from NAT identity",
+  "start": "bypass",
+  "nodes": {
+    "bypass": {
+      "prompt": "Build workers have approved proxy logs, but one worker reaches an unapproved HTTPS destination directly. NAT reports no errors. What should the operator investigate first?",
+      "choices": [
+        {
+          "label": "Review routes and egress firewall controls for direct web paths, then test that only the proxy path is available.",
+          "verdict": "best",
+          "next": "address",
+          "outcome": "The web policy bypass is addressed at the path boundary",
+          "explain": "Proxy logs prove some requests used the proxy, not that all requests must use it. NAT translates qualifying traffic and does not enforce proxy use."
+        },
+        {
+          "label": "Increase the manual NAT address pool because a larger pool will force clients through Secure Web Proxy.",
+          "verdict": "avoid",
+          "outcome": "Address capacity does not enforce application routing",
+          "explain": "Pool sizing affects translation capacity, not proxy selection. Restrict the direct path with the supported route and firewall design."
+        }
+      ]
+    },
+    "address": {
+      "prompt": "After direct egress is blocked, the vendor still reports changing source IPs, although NAT has no allocation errors. A fixed allowlist is mandatory. What should the change plan specify?",
+      "choices": [
+        {
+          "label": "Use reserved regional external addresses with manual assignment, size for observed peak concurrency, and verify every address with the partner.",
+          "verdict": "best",
+          "outcome": "Predictable source identity is planned independently",
+          "explain": "Manual assignment provides the predictable pool needed for allowlisting, while capacity and partner confirmation prevent a rollout that works only at low load."
+        },
+        {
+          "label": "Keep automatic allocation and ask the partner to allow the currently visible address only.",
+          "verdict": "avoid",
+          "outcome": "The allowlist depends on an address that may change",
+          "explain": "Automatic addresses are not guaranteed stable. A currently observed address does not establish a durable partner identity."
+        }
+      ]
+    }
+  },
+  "type": "branch"
+}
+```
 
+:::warning Common pitfalls
 - **Expecting NAT to accept new inbound sessions.** Use an appropriate ingress design for inbound services.
 - **Allowlisting automatic NAT addresses.** Automatic allocation is not predictable; use manual addresses when fixed identities are required.
 - **Under-sizing a manual pool.** Monitor port use and errors, then plan capacity for bursts and deployment overlap.
 - **Assuming NAT forces proxy use.** Configure clients and block direct egress paths that bypass the proxy.
 - **Using a proxy for every protocol.** Secure Web Proxy covers web traffic; govern other protocols separately.
 - **Allowing all vendor IP space for convenience.** Prefer tested hostname policy and maintain it as dependencies change.
+:::
 
-## Exam focus
+:::predict Build workers show proxy logs for approved package hostnames, but a worker can also open a direct HTTPS connection to an unapproved external address. The partner sees a changing source IP and NAT reports no allocation errors. Which issue explains the policy bypass, and which separate design choice addresses source stability?
+The direct connection shows that client proxy settings are not enforced by the network path. Restrict direct web egress with the approved firewall and route design, while allowing the proxy endpoint. The changing partner-visible address is a separate NAT allocation issue: use reserved regional external addresses with manual assignment when fixed source addresses are required, and confirm pool capacity and partner allowlisting. NAT health does not prove proxy enforcement.
+:::
 
+:::exam-lens Exam focus
 - Select Public NAT for outbound connectivity from resources without external IPv4 addresses.
 - Distinguish address translation from application-layer web policy.
 - Choose manual IP assignment when an external partner requires predictable source addresses.
 - Recognize that Secure Web Proxy requires traffic to be directed through it.
 - Plan capacity, logging, identity, and firewall controls to prevent egress bypass.
+:::
 
 ## Summary
 

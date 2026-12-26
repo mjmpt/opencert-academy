@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A publisher serves product images and public release notes to customers in several countries. The current service sends every request to a regional origin, creating avoidable latency. The team wants edge caching for public assets while keeping personalized account responses out of shared caches. You need to choose an origin pattern and define cache behavior the content team can operate safely.
+:::
 
 ## What you need to know
 
@@ -83,21 +83,25 @@ When a release note changes unexpectedly, first confirm the origin object is cor
 
 For a restricted download, generate a signed URL with a short validity appropriate to the workflow. Deliver it through an authenticated application and avoid logging the full query string where possible. If the link is exposed, rotate or revoke the relevant signing configuration according to the documented procedure. Test both a valid request and an expired or altered URL before relying on the control.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Caching a personalized response as public. Classify content and inspect headers before enabling shared caching.
 - Using a long TTL for mutable content without an update plan. Version files or use targeted invalidation.
 - Invalidating a broad wildcard after every change. Narrow the path to limit origin load.
 - Ignoring query parameters that change the representation. Align cache-key behavior with application semantics.
 - Treating a signed URL as a secret that cannot leak. Limit validity and protect it as a bearer credential.
+:::
 
-## Exam focus
+:::predict An image varies by a size query parameter, while account responses are personalized. Which cache decision is needed before rollout?
+Preserve the size parameter in the image cache key when it changes the representation, and keep personalized responses out of shared caching unless isolation is proven. These are separate content classes.
+:::
 
+:::exam-lens Exam focus
 - Choose a backend bucket or backend service based on origin type.
 - Determine which content is safe for shared caching.
 - Use invalidation and object versioning for changed content.
 - Recognize signed URL authorization and exposure risks.
 - Identify external backend requirements and monitoring needs.
+:::
 
 ## Summary
 

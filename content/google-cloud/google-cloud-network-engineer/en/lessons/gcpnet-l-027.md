@@ -29,9 +29,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A company connects two data centers to a shared VPC. Both sites can reach the same application subnet, but one site also receives a development aggregate that should remain private. The network engineer must control the prefixes exchanged with BGP peers and understand how learned routes become VPC routes.
+:::
 
 ## What you need to know
 
@@ -89,22 +89,72 @@ These are example ranges. After an advertisement update, verify the peer's recei
 
 For a peer that cannot advertise a required static prefix, a custom learned route may be appropriate. Tie it to the correct peer and set the prefix and priority deliberately. Since the custom learned route is withdrawn when the associated BGP session goes down, test that withdrawal behavior in a controlled environment and ensure an alternate path exists if service continuity requires it. Do not use a custom learned route as a substitute for a route advertisement that the remote operator can and should maintain.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "gcpnet-027-cloud-router-prefix-review",
+  "type": "branch",
+  "title": "Resolve a missing advertised prefix",
+  "start": "start",
+  "nodes": {
+    "start": {
+      "prompt": "BGP is established, the VPC route exists, and the peer cannot see `10.80.0.0/16`; a broader aggregate is advertised. What should you inspect before changing configuration?",
+      "choices": [
+        {
+          "label": "Reset the BGP session because an established session cannot omit a valid VPC route.",
+          "verdict": "avoid",
+          "outcome": "Resolve a missing advertised prefix: start decision 2 misses the evidence requirement",
+          "explain": "A healthy BGP session can omit a prefix because of advertisement or policy settings."
+        },
+        {
+          "label": "Compare Cloud Router advertised prefixes and policy with the peer import policy and learned routes for the exact subnet.",
+          "verdict": "best",
+          "outcome": "Resolve a missing advertised prefix: start decision 1 meets the evidence requirement",
+          "explain": "This separates advertisement from acceptance and keeps the review tied to the missing prefix.",
+          "next": "validate"
+        }
+      ]
+    },
+    "validate": {
+      "prompt": "The exact subnet is absent from the Cloud Router advertisement list, while the peer accepts that prefix length. What is the next controlled step?",
+      "choices": [
+        {
+          "label": "Add the approved subnet to the Cloud Router advertisement configuration and verify both route tables after propagation.",
+          "verdict": "best",
+          "outcome": "Resolve a missing advertised prefix: validate decision 2 meets the evidence requirement",
+          "explain": "The evidence isolates the Cloud Router advertisement list; validate the result on both sides."
+        },
+        {
+          "label": "Update the approved advertisement configuration for the required subnet, then verify the peer learned route and return route.",
+          "verdict": "avoid",
+          "outcome": "Resolve a missing advertised prefix: validate decision 1 misses the evidence requirement",
+          "explain": "The peer policy is not the cause; this choice leaves the missing Cloud Router advertisement uncorrected."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - **Assuming Cloud Router forwards packets.** It manages BGP; Google's network performs forwarding.
 - **Expecting learned routes to be re-advertised to other peers automatically.** That requires the supported NCC data-transfer design.
 - **Advertising a broad aggregate without validating ownership.** Limit the route set to documented destinations.
 - **Treating BGP established as proof that routes are correct.** Inspect advertised, learned, and installed VPC routes.
 - **Ignoring dynamic routing mode.** Check route visibility in each workload region.
 - **Using custom learned routes without a peer relationship plan.** Confirm the route is attached to the intended BGP peer and understand withdrawal behavior.
+:::
 
-## Exam focus
+:::predict A Cloud Router peer is established, but the on-premises team cannot see `10.80.0.0/16`; the VPC route table contains that subnet and a separate `10.0.0.0/8` aggregate is advertised. Which evidence should be checked before changing the peer session?
+Inspect the Cloud Router advertised route configuration and policy for the exact subnet, then inspect the remote peer import policy and learned routes. The established session and VPC route establish neither advertisement nor acceptance. The broad aggregate may also affect what the peer installs, so confirm the intended prefix set with the change owner before altering it. Change only the route policy implicated by the evidence and verify both directions.
+:::
 
+:::exam-lens Exam focus
 - Distinguish BGP advertised routes from learned routes and VPC forwarding entries.
 - Explain Cloud Router's control-plane role and what it does not do.
 - Select regional or global dynamic routing based on route visibility needs.
 - Use route filters and policies to constrain exchanged prefixes.
 - Recognize that route propagation between peers requires the supported NCC design.
+:::
 
 ## Summary
 

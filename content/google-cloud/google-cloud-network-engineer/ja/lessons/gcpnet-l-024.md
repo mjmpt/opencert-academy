@@ -1,14 +1,37 @@
 ---
-exam: google-cloud-network-engineer
-lang: ja
 id: gcpnet-l-024
+exam: google-cloud-network-engineer
+exam_version: Course based on Professional Cloud Network Engineer exam guide v2.6
+objective_ids:
+- gcp-nw-4.1
+lang: ja
 title: Interconnect の可用性とクロスクラウド運用
 summary: 対象となるトポロジ、障害ドメイン、復旧の証拠から Interconnect の回復性を評価します。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/network-connectivity/docs/interconnect/concepts/dedicated-overview
+  title: Dedicated Interconnect overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Dedicated Interconnect provides direct physical connections between your on-premises network and Google's network
+- url: https://cloud.google.com/network-connectivity/docs/interconnect/concepts/overview
+  title: Cloud Interconnect overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Traffic between your networks doesn't traverse the public internet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある決済プラットフォームには Google Cloud への Interconnect 経路が 2 つありますが、どちらも同じ顧客エッジルーターを経由して終端しています。この共有依存関係が保守作業中のインシデントで明らかになった後、ネットワーク責任者はトポロジが復旧目標を満たしているかどうかを尋ねています。障害ドメインを特定し、該当する可用性要件を確認して、安全なフェイルオーバーテストを定義する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -82,18 +105,68 @@ and the application transaction that proves recovery.
 | BGP の撤回と復旧テスト | 残存経路上でのルート収束 | アプリケーションの確認なしでのアプリケーション復旧 |
 | 最新の SLA 適用条件レビュー | トポロジが公開済みのサービス条件を満たすこと | エンドツーエンドのサービス可用性 |
 
-## よくある落とし穴
+```oca-lab
+{
+  "id": "gcpnet-024-interconnect-failure-domains",
+  "type": "branch",
+  "title": "Interconnect 経路の独立性を確認する",
+  "start": "start",
+  "nodes": {
+    "start": {
+      "prompt": "2 つの VLAN アタッチメントは別々のエッジ可用性ドメインを使いますが、顧客側のルーターと電源を共有しています。変更レビューで最初に行うことは何ですか。",
+      "choices": [
+        {
+          "label": "2 つのアタッチメントがあればエンドツーエンドの独立性が常に成立するため、設計を承認する。",
+          "verdict": "avoid",
+          "outcome": "Interconnect 経路の独立性を確認する: 開始判断 2 は証拠要件を満たしません",
+          "explain": "明示されている共有ルーターと電源への依存を見落としています。"
+        },
+        {
+          "label": "エンドツーエンドの依存関係を図示し、共有ルーターと電源を共通障害ドメインとして記録してから可用性の主張を評価する。",
+          "verdict": "best",
+          "outcome": "Interconnect 経路の独立性を確認する: 開始判断 1 は証拠要件を満たします",
+          "explain": "アタッチメントを分けても、顧客側に共有依存関係があれば取り除かれません。",
+          "next": "validate"
+        }
+      ]
+    },
+    "validate": {
+      "prompt": "サービス担当者は共有ルーターが一時的な制約として許容されることを確認し、復旧計画の記録を求めています。レビューを完了する証拠は何ですか。",
+      "choices": [
+        {
+          "label": "アタッチメントが別々のエッジドメインにあるため、サービスを完全冗長と記録する。",
+          "verdict": "avoid",
+          "outcome": "Interconnect 経路の独立性を確認する: 検証判断 2 は証拠要件を満たしません",
+          "explain": "その主張は、記録された顧客側の共通障害ドメインと矛盾します。"
+        },
+        {
+          "label": "依存関係、担当者、復旧手順、検証基準を記録し、残る可用性上の不足を是正対象として明示する。",
+          "verdict": "best",
+          "outcome": "Interconnect 経路の独立性を確認する: 検証判断 1 は証拠要件を満たします",
+          "explain": "例外が明示され、担当者と検証可能な復旧基準が定められています。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning よくある落とし穴
 - 2 つのアタッチメントを 2 つの物理経路と同一視すること。実際に共有している障害ドメインを特定します。
 - 対象トポロジを確認せずに SLA を引用すること。最新の要件を確認します。
 - 順方向のルートだけを検証すること。戻り経路とアプリケーショントランザクションも確認します。
 - テスト中に広範なプレフィックスを広告すること。承認済みの限定的なルートセットを使います。
+:::
 
-## 試験のポイント
+:::predict 2つの VLAN アタッチメントは別々のエッジ可用性ドメインを使っていますが、どちらも1台の顧客側ルーターと1つの電源系統に依存しています。アタッチメント数だけで、目標とする高可用性を満たすと判断できますか？
+いいえ。共通のルーターと電源系統が、引き続き共通の障害ドメインになります。設計を承認する前に、顧客側機器からプロバイダーエッジ、アタッチメント、Cloud Router、ワークロードまでの経路全体を整理してください。アタッチメントを分けても、目標に対して依存関係が十分に独立している場合に限り可用性が向上します。単一ルーターへの依存を記録し、顧客ネットワークの担当者と解消するか、受け入れるサービス上の制約として文書化してください。
+:::
 
+:::exam-lens 試験のポイント
 - 可用性目標をサポート対象のトポロジ要件と関連付ける。
 - Google のサービス保証とエンドツーエンドの可用性を区別する。
 - 変更管理の下でルート交換、障害、復旧をテストする。
+:::
 
 ## まとめ
 

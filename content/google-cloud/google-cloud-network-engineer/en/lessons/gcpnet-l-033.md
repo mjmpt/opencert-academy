@@ -31,9 +31,9 @@ status: draft
 exam_version: Course based on Professional Cloud Network Engineer exam guide v2.6
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional application team is replacing a group of virtual machine backends during a scheduled patch window. A maintenance script currently stops each VM as soon as the deployment begins, and users report interrupted uploads. The network engineer must stop assigning new requests to a backend, allow existing work to finish within a bounded period, and confirm the replacement is serving traffic before closing the change.
+:::
 
 ## What you need to know
 
@@ -90,21 +90,25 @@ Use the applicable regional command for a regional service. The command adjusts 
 
 The operator watches the deployment and checks the backend service after each instance transition. If active requests complete quickly, traffic should move to the remaining healthy backends. If requests exceed the planned interval, the team can pause the rollout and investigate duration or application shutdown behavior. It should not repeatedly increase the timeout without checking whether requests are stuck. At the end, verify that all intended backends are healthy and run an application-level transaction from a representative client path.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating a failed health check as graceful shutdown.** A failed probe removes eligibility for new traffic but does not tell the application to finish work. Use an intentional drain and shutdown sequence.
 - **Removing capacity before the replacement is healthy.** Confirm the new backend's health and service response before starting removal.
 - **Setting the timeout to the maximum automatically.** Base the interval on measured request duration and acceptable deployment time.
 - **Assuming the drain moves local session state.** Check whether the workload stores session or upload state on the VM and design recovery separately.
 - **Checking only the deployment exit code.** Review health, errors, latency, and an application transaction before closing the change.
 - **Changing the wrong service scope.** Identify whether the backend service is global or regional before describing or updating it.
+:::
 
-## Exam focus
+:::predict A backend replacement is underway. The health check reports the old backend unhealthy, but established upload sessions still show bytes in application logs. The change ticket proposes immediate instance deletion because the probe failed. Which evidence should decide whether to wait for connection draining or terminate now?
+The active upload evidence means the health check and connection draining answer different questions. The failed probe makes the backend ineligible for new traffic, but it does not prove existing work has completed. Check the configured drain interval, connection state and application shutdown behavior, then preserve the old backend long enough for the supported drain process unless an urgent safety condition requires termination. Do not equate unhealthy with idle. Record the remaining session outcome before closing the change.
+:::
 
+:::exam-lens Exam focus
 - Distinguish backend health checking from connection draining.
 - Select a bounded draining period for planned backend removal.
 - Order capacity addition, health validation, drain, and instance shutdown safely.
 - Recognize that draining does not migrate application state or guarantee completion of arbitrarily long requests.
+:::
 
 ## Summary
 

@@ -1,14 +1,45 @@
 ---
-exam: google-cloud-network-engineer
-lang: ja
 id: gcpnet-l-036
+exam: google-cloud-network-engineer
+objective_ids:
+- gcp-nw-5.3
+lang: ja
 title: 構成とトラフィックに関する所見を優先する
 summary: Network Analyzer、Firewall Insights、Flow Analyzer を使用して、ネットワークの所見を対象範囲を限定したレビュー済みの修正につなげます。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/network-intelligence-center/docs/network-analyzer/overview
+  title: Network Analyzer overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Network Analyzer automatically monitors your Virtual Private Cloud (VPC) network configurations
+  - It identifies network failures, provides root cause information, and suggests possible resolutions
+- url: https://cloud.google.com/network-intelligence-center/docs/firewall-insights/concepts/overview
+  title: Firewall Insights overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Firewall Insights helps you understand and optimize your firewall rules
+  - insights, recommendations, and metrics about how your firewall rules are being used
+- url: https://cloud.google.com/network-intelligence-center/docs/flow-analyzer/overview
+  title: Flow Analyzer overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Flow Analyzer lets you quickly and efficiently understand your Virtual Private Cloud (VPC) traffic flows
+  - without the need to write complex SQL queries for analyzing VPC Flow Logs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Course based on Professional Cloud Network Engineer exam guide v2.6
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある小売プラットフォームには、ローンチ時に追加された広範なイングレスルールを持つ顧客向けサービスがあります。数か月後、新しいサブネットからマネージドサービスに接続できなくなり、セキュリティチームはルールの範囲を狭められるか確認を求めています。ネットワークエンジニアは、接続経路の問題として考えられる原因を特定し、ルールの使用状況を把握するとともに、自動生成された推奨事項と検証済みの変更要求を区別する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -55,21 +86,25 @@ Flow Analyzer を使うと、VPC Flow Logs に対する複雑な SQL クエリ�
 
 変更後は、Connectivity Test と管理されたアプリケーションリクエストを再度実行します。Flow Analyzer で期待されるトラフィックを確認し、無関係なサービスに影響がなかったことを確かめます。最終的なルール、所有者の承認、ロールバックポイント、観測期間、検証結果を記録します。これにより、分析上の所見と、責任の所在が明確な運用上の判断を結び付けられます。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **レビューせずにアナライザーの提案を適用する。** リソースの所有者、サービス要件、変更承認を確認してください。
 - **ヒット数が少ないという理由でルールを削除する。** 測定期間、まれにしか使われない作業、フェイルオーバーの必要性、ロギングの対象範囲を確認してください。
 - **フロークエリをパケットキャプチャとして扱う。** パケットの内容や通信の正確な動作を調べるには、パケットレベルの検査を使ってください。
 - **フローがないことを、トラフィックがなかった証拠とみなす。** サンプリング、集約、保持期間、選択したリソース範囲を確認してください。
 - **報告された構成が唯一の問題だと思い込む。** 正確な経路をテストし、アプリケーションサービスを個別に検証してください。
 - **ロールバックの証拠を残さずに共有ポリシーを変更する。** デプロイ前に現在の構成を保存し、ロールバック条件を定義してください。
+:::
 
-## 試験のポイント
+:::predict 失敗した接続について Flow Analyzer にレコードがなく、Network Analyzer はルート状態を報告しています。障害中にサブネットの Flow Logs サンプリングは減らされていました。チームはルート状態が障害原因と結論づけるべきですか？
+まだ結論づけるべきではありません。ルートの指摘は仮説であり、サンプリングが減っていたためフローレコードがないことは判断材料として不十分です。Connectivity Tests で送信元、宛先、プロトコル、ポートを正確に再現し、有効なルートとファイアウォール判定を確認して、宛先サービスが待ち受けていたか調べます。今後の診断に十分なログ範囲を確保します。モデルと実際の経路証拠がインシデントと一致してから、ルートを原因と判断します。
+:::
 
+:::exam-lens 試験のポイント
 - 継続的な構成と依存関係の検出には Network Analyzer を選択します。
 - Firewall Insights でルールの使用状況を確認し、編集前に業務上の必要性を検証します。
 - 複雑な SQL を記述せずに VPC Flow Logs を調査するには Flow Analyzer を使います。
 - 欠落または少量の証拠を解釈する際は、ロギングの対象範囲とサンプリングを考慮します。
+:::
 
 ## まとめ
 

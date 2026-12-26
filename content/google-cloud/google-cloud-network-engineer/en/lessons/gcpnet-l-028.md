@@ -29,9 +29,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A payment platform has redundant Interconnect links. During maintenance, traffic keeps using a link that the team intended as standby, and failure detection takes longer than expected. The engineer must choose supported BGP controls, understand best-path selection scope, and avoid enabling a feature on an unsupported connection type.
+:::
 
 ## What you need to know
 
@@ -88,22 +88,26 @@ Capture before-and-after route information for the exact prefix. A BGP session d
 
 Use a maintenance window for disruptive attribute or BFD tests. Define the stop condition before starting, such as a failed health check or failure to restore the preferred route. Keep an out-of-band management path so that a routing change cannot lock operators out. Roll back the attribute or BFD configuration and verify the original route state. Do not perform a failure injection against production services without the service owner's approval and a recovery plan.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Using AS path prepending without checking the VPC best-path mode.** Confirm the selection behavior across all Cloud Routers.
 - **Assuming MED always compares across different ASNs.** Check the configured MED comparison setting.
 - **Enabling BFD on HA VPN.** Cloud Router BFD supports VLAN attachments, not HA VPN tunnels.
 - **Ignoring Dataplane version.** BFD requires a provisioned VLAN attachment using Interconnect Dataplane v2.
 - **Using BFD to set primary and backup preference.** Use route attributes and policy for preference; BFD detects path failure.
 - **Changing timers without peer coordination.** Agree compatible values and test convergence in a controlled window.
+:::
 
-## Exam focus
+:::predict Two Interconnect BGP paths carry the same prefix; the preferred path has a shorter AS path, while the backup is reporting intermittent forwarding loss and BFD is not enabled. Should an AS-path change be the first response?
+No. First confirm the installed route and investigate the forwarding loss independently from preference. BFD can detect eligible forwarding failures on supported VLAN attachment sessions using Interconnect Dataplane v2, while route attributes influence path selection. Check platform eligibility and peer coordination before considering BFD. After recovery detection is addressed, validate the desired preference with the applicable best-path behavior and route evidence.
+:::
 
+:::exam-lens Exam focus
 - Explain how AS path, origin, and MED participate in Cloud Router best-path processing.
 - Distinguish legacy and standard best path behavior and understand VPC-wide scope.
 - Select BFD only for supported VLAN attachment sessions and eligible dataplane versions.
 - Separate route preference engineering from failure detection.
 - Verify exact prefix attributes, installed route, and application result after a change.
+:::
 
 ## Summary
 

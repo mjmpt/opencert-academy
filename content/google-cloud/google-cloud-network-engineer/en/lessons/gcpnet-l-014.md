@@ -30,8 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A logistics company connects its warehouse VPC and central services VPC through an NCC hub. After a network cleanup, warehouse workloads can reach a database but cannot reach a shared DNS forwarder. The routing team sees both spokes as attached and needs to locate whether the fault is route export, import filtering, firewall policy, or DNS configuration.
+:::
 
 ## What you need to know
 ### Troubleshoot by layers
@@ -77,18 +78,72 @@ When the route is restored, ask the application owner to repeat the original fai
 ### Confirming the operational outcome
 For a change affecting several application teams, notify each route owner before the window and agree on a small set of representative test destinations. This avoids treating one successful VM probe as proof that every consumer is healthy. Keep the approved route list with the change, then compare it with the post-change state. If an unrelated prefix appears, stop rollout and identify its source before adding more configuration. A scoped review protects teams that share the same hub and makes the eventual audit trail understandable to an operator who did not attend the change meeting.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "gcpnet-l-014-ncc-spoke-trace",
+  "type": "branch",
+  "title": "Trace the missing spoke route",
+  "prompt": "Use the supplied operational evidence to select and verify a safe administrative action.",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "The prefix appears in the hub, but a reachability check marks a spoke segment blocked. What should be inspected?",
+      "choices": [
+        {
+          "label": "Inspect the spoke effective route and the firewall rule at the blocked segment.",
+          "next": "resolution",
+          "verdict": "best",
+          "outcome": "The team can locate the blocked spoke segment.",
+          "explain": "The hub view does not prove spoke applicability or permission."
+        },
+        {
+          "label": "Delete and recreate the hub.",
+          "verdict": "avoid",
+          "outcome": "Working spokes may lose connectivity during the rebuild.",
+          "explain": "The evidence localizes a spoke fault; rebuilding shared connectivity is unjustified."
+        }
+      ]
+    },
+    "resolution": {
+      "prompt": "The spoke route applies, but firewall policy denies the intended flow. What is the next change?",
+      "choices": [
+        {
+          "label": "Add another broad route to the destination.",
+          "verdict": "avoid",
+          "outcome": "The firewall denial still applies to the destination.",
+          "explain": "A route cannot override a firewall denial."
+        },
+        {
+          "label": "Add the narrow approved firewall allowance, then rerun the reachability check and workload test.",
+          "verdict": "best",
+          "outcome": "The retest checks the permitted flow at the former denial point.",
+          "explain": "Route presence is established; the observed deny is the remaining supported cause."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Google Cloud network administration exercise. Google Cloud is a trademark of Google LLC. OpenCert Academy is not affiliated with or endorsed by Google LLC."
+}
+```
+
+:::warning Common pitfalls
 - Stopping when the spoke reports active. Confirm the specific route and data path.
 - Using a test source from another subnet. Match the affected workload's network context.
 - Changing firewall rules before confirming route existence. A firewall cannot create a route.
 - Treating an `NXDOMAIN` response like a packet timeout. They point to different DNS behaviors.
 - Removing a broad prefix without checking dependent sites. Validate consumers before narrowing filters.
+:::
 
-## Exam focus
+:::predict A destination route appears in the hub, but the spoke VM fails and reachability marks a spoke segment blocked. What evidence should guide the next step?
+Inspect the spoke effective route and the firewall rule at the blocked segment. Hub visibility does not prove spoke applicability or permission. Avoid editing hub filters until the failing segment is identified.
+:::
+
+:::exam-lens Exam focus
 - Trace NCC route visibility through spoke exports and imports.
 - Use route evidence and Connectivity Tests to isolate routing from policy failures.
 - Recognize when a hybrid spoke's placement or backing resource affects propagation.
 - Choose a narrow corrective action and verify both directions.
+:::
 
 ## Summary
 - A healthy spoke does not prove that a required prefix is propagated.

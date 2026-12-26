@@ -37,9 +37,9 @@ status: draft
 exam_version: Course based on Professional Cloud Network Engineer exam guide v2.6
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company moved a transcoding worker to a new subnet, and jobs can no longer reach a private storage service. The team sees no obvious outage in its VPN dashboard and asks whether the cause is a missing route, a firewall rule, or packet loss on a Google Cloud path. The network engineer needs a repeatable diagnostic that separates the configured forwarding path from live performance observations.
+:::
 
 ## What you need to know
 
@@ -83,21 +83,25 @@ Then use Performance Dashboard for the incident time range. Compare latency and 
 
 Finally, have the application owner repeat the same request and verify a successful job operation. Capture the diagnostic test definition, relevant result, topology observation, performance time range, and application outcome in the ticket. If you changed configuration, rerun the test after the change and retain before-and-after evidence. This makes later regression analysis possible and prevents a dashboard screenshot from becoming the only incident record.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating a test result as a full application check.** Confirm the real request and service health with the application owner.
 - **Using the wrong protocol or port in the test.** Derive the tuple from a failing request or service definition.
 - **Reading Network Topology as a packet trace.** Follow the diagram with route and policy checks for the exact flow.
 - **Looking at performance outside the incident window.** Align the dashboard time range with the reported failure and compare a baseline.
 - **Assuming normal metrics rule out configuration errors.** A wrong route or firewall policy can affect one subnet without regional degradation.
 - **Changing settings before recording the diagnostic result.** Preserve the initial test and configuration evidence for the change review.
+:::
 
-## Exam focus
+:::predict A Connectivity Test for the exact VM, destination and TCP port models a viable path. During the reported window, Performance Dashboard shows a regional latency increase, while Network Topology still shows the expected connectivity relationship. Does this prove the application is healthy, and what competing explanation should be tested?
+No. The modeled path establishes expected configuration reachability, not that the live application accepted the request. The latency increase supports a performance problem, while an application listener, host policy or workload saturation remains plausible. Correlate a real request and timestamp with workload metrics and application logs, then compare a known healthy endpoint. Keep the topology view as context and do not treat it as per-flow proof.
+:::
 
+:::exam-lens Exam focus
 - Match a diagnostic tool to a reachability, topology, or performance question.
 - Build a Connectivity Test from the actual source, destination, protocol, and port.
 - Use Network Topology to orient investigation of VPC and hybrid relationships.
 - Use Performance Dashboard for measured latency and packet loss trends, then correlate with workload evidence.
+:::
 
 ## Summary
 

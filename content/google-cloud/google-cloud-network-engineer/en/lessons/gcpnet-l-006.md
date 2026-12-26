@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company is moving a service to GKE. Its team has a fixed VPC address plan, private worker nodes, separate development and production pools, and administrators on corporate networks. The first design reserves a node range but leaves little room for Pod growth. The team must size ranges, choose access controls, and plan traffic before creating the cluster.
+:::
 
 ## What you need to know
 
@@ -95,22 +95,26 @@ node_range_need = planned_nodes + subnet_reserved_addresses
 
 This worksheet is a planning aid, not a substitute for exact allocation behavior. Final values must reflect the configured maximum Pods per node, cluster mode, address family, and documented reservation behavior. Recheck the calculation whenever pool size or Pod density changes.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Putting nodes, Pods, and Services in one mental bucket.** Track primary and secondary ranges separately, and identify the Service allocation method.
 - **Sizing only for current nodes.** Include autoscaling and planned pools in both node and Pod capacity calculations.
 - **Treating a private node as a private control plane.** Review node exposure and API endpoint access as separate settings.
 - **Disabling external node addresses without planning egress.** Provide Cloud NAT or another suitable egress path for required destinations.
 - **Allowlisting unstable administrator addresses.** Use stable corporate ranges or an endpoint and identity pattern suited to changing client locations.
 - **Assuming successful `kubectl` access proves application connectivity.** Test ingress, backend health, firewall behavior, and workload egress independently.
+:::
 
-## Exam focus
+:::predict The GKE subnet has room for more nodes, but Pod creation fails as the cluster approaches its planned maximum. Which allocation should the team inspect before expanding the node subnet?
+Inspect the Pod secondary range and its sizing assumptions, including maximum Pods per node and node pool growth. Node addresses and Pod addresses use different allocations. A larger primary range does not resolve Pod range exhaustion; verify service range capacity separately as well.
+:::
 
+:::exam-lens Exam focus
 - Map node, Pod, and Service addresses to their allocation sources.
 - Size primary and secondary ranges for node pool growth and Pod density.
 - Distinguish control plane endpoint access from node addressability and workload egress.
 - Choose network isolation and authorized network controls that preserve administrator access.
 - Plan a load-balancing path and IPv4 or IPv6 mode from client and workload requirements.
+:::
 
 ## Summary
 

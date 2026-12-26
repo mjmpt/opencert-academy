@@ -1,14 +1,37 @@
 ---
-exam: google-cloud-network-engineer
-lang: ja
 id: gcpnet-l-026
+exam: google-cloud-network-engineer
+exam_version: Course based on Professional Cloud Network Engineer exam guide v2.6
+objective_ids:
+- gcp-nw-4.2
+lang: ja
 title: Classic VPN を運用し、安全な HA 移行を計画する
 summary: Classic VPN を運用し、安全な HA 移行を計画します。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/network-connectivity/docs/vpn/concepts/overview
+  title: Cloud VPN overview
+  checked: '2026-12-13'
+  expect:
+  - Only static (policy-based, route-based) routing
+- url: https://cloud.google.com/network-connectivity/docs/vpn/how-to/creating-ha-vpn
+  title: Create an HA VPN gateway to a peer VPN gateway
+  checked: '2026-12-13'
+  expect:
+  - Make sure that your peer VPN gateway supports Border Gateway Protocol
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある製造拠点では、今も静的ルートを使用する Classic VPN が稼働しています。新たな監査でフェイルオーバー動作の明確化を求められましたが、拠点は急いだゲートウェイの置き換えに耐えられません。エンジニアは、Classic VPN のルーティングモードを理解し、ルート交換と暗号化トンネルの状態を混同せずに HA VPN への移行を段階的に進める必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -54,21 +77,25 @@ Classic VPN ゲートウェイ、トンネル、ピアアドレス、転送ル�
 
 Classic VPN のみを使う環境でも、同じ段階的な方法を維持します。ローカルとリモートのセレクターまたはルートベースの範囲を確認し、外部アドレスと転送ルールの設定を確認して、静的ルートが意図したトンネルを指していることを確かめます。両ネットワークのファイアウォールルールがテスト対象のプロトコルを許可していることを確認します。状態確認には、トラフィックの証拠も組み合わせる必要があります。トンネルがダウンしている場合は、まずエンドポイントアドレスと IKE パラメータを確認し、次にピアへの到達性と、デバイスがサポートする診断機能を使ってネゴシエートされたセキュリティパラメータを調べます。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **Cloud Router が存在するため、Classic VPN に BGP があると思い込む。** Classic VPN がサポートするのは静的ルーティングモードです。この状況における Cloud Router の BGP の役割は任意です。
 - **置き換え経路の準備ができる前にピアを変更する。** 現在動作している経路を保持しながら、新しい設計を構築してテストします。
 - **優先度を計画せずにルートを重複させる。** どのルートでトラフィックを転送するか、古いルートをどのように削除するかを決めます。
 - **一方向のトラフィックだけをテストする。** 順方向の経路だけでなく、戻りルーティングとセレクターも確認します。
 - **IPsec トンネルの確立を移行完了とみなす。** ルート交換または静的ルート、ファイアウォールポリシー、アプリケーションの稼働状態を確認します。
 - **切り替え手順と同時に古いゲートウェイを削除する。** トラフィックの移行とクリーンアップを分け、ロールバック手段を維持します。
+:::
 
-## 試験のポイント
+:::predict Classic VPN の台帳には、正常なトンネルと静的ルートが記載されています。一方、移行案では HA VPN に移行すれば同じルート動作が自動的に得られると想定しています。この想定で承認できますか？
+いいえ。正常な Classic VPN トンネルとその静的ルートが示すのは現状であり、移行先の HA VPN ルーティング設計ではありません。ピア設定、アドレス範囲、ルートの所有者、アプリケーションの依存関係を洗い出します。HA VPN ゲートウェイ、トンネル、Cloud Router、BGP 交換を計画し、管理された移行中に両方向のルートを検証してください。新しい経路とロールバック条件を確認するまで、既存経路を利用可能な状態に保ちます。
+:::
 
+:::exam-lens 試験のポイント
 - Classic VPN が静的ルーティングであり、HA VPN には BGP が必要であることを特定する。
 - ゲートウェイアドレスと転送ルールに関する責任を比較する。
 - ルートの管理主体とロールバックを明確にした段階的な移行を計画する。
 - トンネルの確立と、アプリケーションが実際に到達可能であることの違いを診断する。
+:::
 
 ## まとめ
 

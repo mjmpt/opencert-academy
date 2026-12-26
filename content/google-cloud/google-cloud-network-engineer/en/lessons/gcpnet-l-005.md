@@ -39,9 +39,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health services company is connecting its Google Cloud analytics VPC to two clinics and a second cloud provider. A primary private circuit carries routine traffic, while encrypted VPN paths provide recovery connectivity. The network team also wants selected sites to reach one another through Google Cloud, but must prevent route leaks and address overlap before enabling that path.
+:::
 
 ## What you need to know
 
@@ -101,22 +101,26 @@ A practical change record might contain the following checks:
 
 During a maintenance exercise, the team shuts down the primary BGP session in a controlled window. It observes route withdrawal, validates that the backup route becomes usable, and restores the session. A one-way ping is not sufficient evidence. The test should include application probes in both directions and logs or route state from each boundary. After restoring service, the operator confirms the preferred path returned and records any convergence time observed, without treating that observation as a universal service guarantee.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating a BGP session as proof of end-to-end reachability.** Check advertised and learned prefixes, route selection, firewall policy, and return routes.
 - **Assuming Interconnect encrypts traffic.** Decide whether encryption is required and design HA VPN over Interconnect when appropriate.
 - **Mixing resource types in one hybrid spoke.** Keep each spoke's backing connectivity resources consistent with the documented type requirement.
 - **Enabling site-to-site transfer before checking the routing VPC.** Confirm participating spokes meet the common VPC constraint.
 - **Ignoring address overlap until rollout.** Compare all connected ranges in a central inventory before choosing subnet allocations.
 - **Testing only small packets.** Validate large payload behavior and MTU across encapsulated paths.
+:::
 
-## Exam focus
+:::predict A branch has two VPN tunnels, but both terminate on one on-premises router. Does this meet the logistics company’s stated requirement for resilience to a router failure?
+No. Two tunnels do not remove their shared router failure domain. Document the required failure scenarios, add independent termination and path diversity where required, inspect BGP route behavior, and test failover while observing both forward and return routes.
+:::
 
+:::exam-lens Exam focus
 - Select a hybrid connectivity pattern from requirements for encryption, private transport, routing, and redundancy.
 - Distinguish HA VPN dynamic routing from Classic VPN static routing.
 - Explain Cloud Router's role in BGP route exchange.
 - Plan address ranges and route filters to avoid overlap and unintended propagation.
 - Recognize NCC hybrid spoke constraints and site-to-site data transfer requirements.
+:::
 
 ## Summary
 

@@ -38,9 +38,9 @@ status: draft
 exam_version: Course based on Professional Cloud Network Engineer exam guide v2.6
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail platform has a customer-facing service with a broad ingress rule that was added during a launch. Months later, a new subnet cannot reach a managed service, and the security team asks whether the rule can be narrowed. The network engineer needs to identify the likely path issue, understand how rules are used, and distinguish an automated recommendation from a validated change request.
+:::
 
 ## What you need to know
 
@@ -87,21 +87,25 @@ Review Firewall Insights for the broad ingress rule. Inspect its usage evidence 
 
 After the change, repeat the Connectivity Test and controlled application request. Review Flow Analyzer for expected traffic and confirm no unrelated service was affected. Record the final rule, owner approval, rollback point, observation period, and validation result. This creates a link between an analytical insight and an accountable operational decision.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Applying an analyzer suggestion without review.** Confirm resource ownership, service requirements, and change approval.
 - **Deleting a rule because it had few hits.** Check the measurement window, rare workflows, failover needs, and logging coverage.
 - **Treating a flow query as packet capture.** Use packet-level inspection for packet contents or exact exchange behavior.
 - **Reading an absent flow as proof of no traffic.** Verify sampling, aggregation, retention, and the selected resource scope.
 - **Assuming the reported configuration is the only issue.** Test the exact path and validate the application service independently.
 - **Changing shared policy without rollback evidence.** Save the current configuration and define a rollback condition before deployment.
+:::
 
-## Exam focus
+:::predict A Flow Analyzer view shows no records for a failed connection, Network Analyzer reports a route condition, and the subnet’s Flow Logs sampling was reduced during the incident. Should the team conclude that the route condition caused the outage?
+Not yet. The route finding is a hypothesis, while missing sampled flow records are inconclusive because logging coverage was reduced. Reproduce the exact source, destination, protocol and port with Connectivity Tests, inspect the effective route and firewall decision, and verify whether the destination service was listening. Restore suitable logging coverage for future diagnosis. Treat the route as causal only if the modeled and observed path evidence aligns with the incident.
+:::
 
+:::exam-lens Exam focus
 - Select Network Analyzer for ongoing configuration and dependency findings.
 - Use Firewall Insights to review rule usage while validating business need before edits.
 - Use Flow Analyzer to explore VPC Flow Logs without writing complex SQL.
 - Account for logging coverage and sampling when interpreting missing or low-volume evidence.
+:::
 
 ## Summary
 

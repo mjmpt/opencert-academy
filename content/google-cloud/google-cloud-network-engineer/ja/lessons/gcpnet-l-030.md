@@ -1,14 +1,38 @@
 ---
-exam: google-cloud-network-engineer
-lang: ja
 id: gcpnet-l-030
+exam: google-cloud-network-engineer
+exam_version: Course based on Professional Cloud Network Engineer exam guide v2.6
+objective_ids:
+- gcp-nw-5.1
+lang: ja
 title: 運用上の証拠としてネットワーク監査ログを有効にする
 summary: Data Access 監査ログを意図的に有効にし、ログへのアクセスを維持するとともに、API 監査の証拠とネットワークフローテレメトリを区別します。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/logging/docs/audit/configure-data-access
+  title: Enable Data Access audit logs
+  checked: '2026-12-13'
+  expect:
+  - Data Access audit logs are disabled by default
+  - Private Logs Viewer
+- url: https://cloud.google.com/logging/docs/audit
+  title: Cloud Audit Logs overview
+  checked: '2026-12-13'
+  expect:
+  - Admin Activity
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるマネージドサービスプロバイダーで、アナリストが機密性の高いサービスデータを読み取った ID を特定できず、監査指摘を受けました。プロジェクトには Admin Activity のエントリがありますが、調査担当者が期待していたのはデータ読み取りの記録でした。ネットワーク運用責任者は、適切な監査カテゴリを有効にし、対応担当者がログを確認できる状態を維持するとともに、API 監査の証拠とパケットフローの記録を混同しないようにする必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -55,20 +79,24 @@ VPC Flow Logs は、対応するリソースのネットワークフローテレ
 | VPC Flow Logs | どのネットワークフローが観測されたか | 送信元と宛先のアドレス、トラフィックメタデータ |
 | ファイアウォールルールログ | ログ対象のどのファイアウォールルールがトラフィックに一致したか | ルールに関連付けられた許可または拒否の判定 |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - 有効化していないのに Data Access エントリが記録されると期待する。サービスカテゴリと有効なポリシースコープを確認してください。
 - プロジェクトの構成が組織ポリシーを上書きすると考える。継承された設定と除外を確認してください。
 - 調査担当者に広範なプロジェクトロールを付与する。最小権限に適したログ閲覧ロールを使用してください。
 - VPC Flow Logs を ID の監査証跡として扱う。API のプリンシパルを示す証拠には監査ログを使用してください。
 - ログ量を見積もらずにすべてのカテゴリを有効にする。要件のスコープを定め、転送と保持を計画してください。
+:::
 
-## 試験のポイント
+:::predict 調査担当者がサービス構成の変更を示す Admin Activity イベントを確認しましたが、その後の API データ読み取り記録はありません。そのプロジェクトではサービスの Data Access カテゴリが有効になっていません。読み取り記録がないことから、誰もデータにアクセスしなかったと判断できますか？
+いいえ。ほとんどのサービスでは Data Access ロギングがデフォルトで無効です。そのため、記録がないことは読み取りがなかった証拠になりません。除外設定も含め、組織、フォルダ、プロジェクトで有効な監査ポリシーを確認し、今後の証拠を得るために必要なカテゴリを有効にします。調査担当者がプライベートな Data Access エントリを表示する権限を持つことも確認してください。過去の期間についてはアプリケーション側の証拠を使い、インシデント記録にロギングの空白期間を明記します。
+:::
 
+:::exam-lens 試験のポイント
 - シナリオがユーザーデータの API 読み取りまたは書き込みに関する場合は、Data Access ログを選ぶ。
 - ほとんどのサービスでデフォルトでは無効であることを理解する。
 - 組織、フォルダ、プロジェクトの構成スコープが相互に影響することを理解する。
 - プライベートな Data Access ログを表示するために必要な閲覧権限を特定する。
+:::
 
 ## まとめ
 

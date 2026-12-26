@@ -1,14 +1,38 @@
 ---
-exam: google-cloud-network-engineer
-lang: ja
 id: gcpnet-l-023
+exam: google-cloud-network-engineer
+exam_version: Course based on Professional Cloud Network Engineer exam guide v2.6
+objective_ids:
+- gcp-nw-4.1
+lang: ja
 title: Cloud Interconnect と VLAN アタッチメントの選択
 summary: Interconnect モデルを選択し、そのアタッチメントと BGP ルート交換を稼働させます。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/network-connectivity/docs/interconnect/concepts/overview
+  title: Cloud Interconnect overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Dedicated Interconnect provides connectivity between your on-premises and VPC networks through a direct physical connection
+- url: https://cloud.google.com/network-connectivity/docs/interconnect/concepts/partner-overview
+  title: Partner Interconnect overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Partner Interconnect provides connectivity between your on-premises network and your Virtual Private Cloud (VPC) network through a supported
+    service provider
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある製造会社は、データセンターから Google Cloud へ本番データを移行する計画です。既存のキャリア経路では必要な容量を満たせず、運用チームは各プロビジョニング手順の明確な担当者を必要としています。Interconnect モデルを選択し、接続と VLAN アタッチメントをプロビジョニングし、ルート交換を確立して、コンポーネントに障害が発生した場合の動作を文書化する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -64,21 +88,25 @@ gcloud compute routers get-status ROUTER_NAME --region=REGION
 | Cross-Cloud Interconnect | Google と別のクラウドプロバイダ間の直接物理接続 | クラウドエンドポイントの準備状況と両側のルート交換 |
 | Partner Cross-Cloud Interconnect | 対応するプロバイダがクラウドネットワークを接続 | プロバイダの提供状況と各クラウド側の引き渡しに関する責任 |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - コロケーション施設へのアクセスと機器の準備状況を確認せずに Dedicated を選択する。まず物理的な前提条件を検証します。
 - プロバイダのプロビジョニング完了を、Google のアタッチメントと BGP セッションの準備完了とみなす。それぞれの状態を個別に確認します。
 - 承認されていないチャネルでペアリングキーを共有する。プロバイダの管理された手順を使用します。
 - BGP セッションの確立を、正しいルートが交換された証拠とみなす。学習済みプレフィックスとアドバタイズ済みプレフィックスを承認済み計画と照合します。
 - 独立した物理障害ドメインではなく、アタッチメントの数を数える。共有するルーター、施設、キャリア、電源をたどって確認します。
 - 現行の構成要件を確認せずに可用性保証を引用する。適用される SLA とトポロジーの前提条件を記録します。
+:::
 
-## 試験のポイント
+:::predict ある拠点が Google Cloud へのプライベート接続を必要としています。設計レビューで、顧客側ルーターが、サポート対象の Google Point of Presence に到達できるコロケーション施設にあると分かりました。最初にどの Interconnect モデルを評価すべきですか？
+Dedicated Interconnect を最初に評価します。顧客側の機器からサポート対象の Point of Presence に直接到達できるためです。選定前に、物理的な到達性、容量、冗長性、納期、運用の担当範囲を確認してください。この物理条件または提供形態が適合しない場合は、サポート対象プロバイダーを介した Partner Interconnect を評価します。一般的なサービスの好みより、エンドポイントの条件を根拠にモデルを選ぶ方が確実です。
+:::
 
+:::exam-lens 試験のポイント
 - エンドポイントと物理的な到達範囲に基づいて、Dedicated、Partner、Cross-Cloud、Partner Cross-Cloud を選択する。
 - VLAN アタッチメントが VPC ネットワークを Interconnect に接続する方法と、Cloud Router がルートを交換する方法を説明する。
 - リソースのプロビジョニング、アタッチメントの準備状況、BGP の状態、利用可能なルート交換を区別する。
 - 独立した障害ドメインに基づいて耐障害性を評価し、残存経路をテストする。
+:::
 
 ## まとめ
 

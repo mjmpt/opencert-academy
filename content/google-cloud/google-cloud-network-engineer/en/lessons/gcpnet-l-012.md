@@ -38,9 +38,9 @@ sources:
   - Border Gateway Protocol
 ---
 
-## Scenario
-
+:::brief Scenario
 An online retailer has redundant Cloud VPN tunnels to a data center and a pair of inspection appliances behind an internal passthrough Network Load Balancer. After a maintenance change, one workload subnet reaches the data center directly and bypasses inspection. The incident team must explain the route choice, restore the intended path, and preserve the backup route without redirecting unrelated workloads.
+:::
 
 ## What you need to know
 
@@ -83,20 +83,72 @@ The team preserves the redundant VPN route and validates failover with the prima
 | Select traffic using source and protocol as well as destination | Policy-based route | Applicability, unique priority, internal passthrough load balancer |
 | Inspect forwarded packets | Load balancer next hop with forwarding appliance backends | Backend health, IP forwarding, firewall, and symmetric return path |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "gcpnet-l-012-route-return",
+  "type": "branch",
+  "title": "Resolve the inspected route path",
+  "prompt": "Use the supplied operational evidence to select and verify a safe administrative action.",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "The request uses the inspection next hop, but replies bypass the stateful appliance. What comes first?",
+      "choices": [
+        {
+          "label": "Lower every VPC route priority.",
+          "verdict": "avoid",
+          "outcome": "Traffic to unrelated destinations may move as well.",
+          "explain": "This can redirect unrelated destinations."
+        },
+        {
+          "label": "Compare effective forward and return routes, then align the return path with the approved inspection design.",
+          "next": "resolution",
+          "verdict": "best",
+          "outcome": "The review identifies the bypass on the return path.",
+          "explain": "The observed fault is asymmetry, not a missing forward route."
+        }
+      ]
+    },
+    "resolution": {
+      "prompt": "After correction, how should the owner close the change?",
+      "choices": [
+        {
+          "label": "Test a representative request and reply, confirm both traverse the intended path, and record effective routes and appliance health.",
+          "verdict": "best",
+          "outcome": "Both directions now pass through inspection in the client test.",
+          "explain": "A two-way test proves the behavior involved in the incident."
+        },
+        {
+          "label": "Confirm only that a route entry exists.",
+          "verdict": "avoid",
+          "outcome": "Forwarding remains untested despite the route entry.",
+          "explain": "Entry presence does not prove applicability or forwarding."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Google Cloud network administration exercise. Google Cloud is a trademark of Google LLC. OpenCert Academy is not affiliated with or endorsed by Google LLC."
+}
+```
 
+:::warning Common pitfalls
 - Reading numeric priority without checking route order and type.
 - Assuming a healthy load balancer proves appliance forwarding is configured correctly.
 - Forgetting that a return route can bypass a stateful appliance and break a session.
 - Using equal policy-based route priorities and expecting prefix specificity to decide.
 - Replacing a dynamic route with a broad static route that prevents intended failover.
+:::
 
-## Exam focus
+:::predict The request crosses the inspection appliance, but replies bypass it and stateful sessions fail. What should the change owner validate?
+Compare effective forward and return routes, then align the return path with the approved inspection design. The request already reaches the intended next hop, so changing forward priority again does not address the observed asymmetry.
+:::
 
+:::exam-lens Exam focus
 - Analyze the candidate route against source, destination, protocol, tags, and route type.
 - Compare static routing, Cloud Router BGP, and policy-based routing by the information each uses to choose a path.
 - Verify the internal passthrough load balancer and its backend forwarding configuration.
 - Check forward and return paths and test matching and nonmatching sources.
+:::
 
 ## Summary
 

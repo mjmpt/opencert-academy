@@ -1,14 +1,40 @@
 ---
-exam: google-cloud-network-engineer
-lang: ja
 id: gcpnet-l-006
+exam: google-cloud-network-engineer
+exam_version: Course based on Professional Cloud Network Engineer exam guide v2.6
+objective_ids:
+- gcp-nw-1.4
+lang: ja
 title: GKE のアドレス範囲とアクセスを計画する
 summary: クラスタ作成前に、GKE のネットワーク範囲、コントロールプレーンへのアクセス、ノードの送信トラフィック、負荷分散、拡張を計画します。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/kubernetes-engine/docs/concepts/alias-ips
+  title: VPC-native clusters (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - single subnet secondary IPv4 address range
+  - VPC-native is the default network mode
+- url: https://cloud.google.com/kubernetes-engine/docs/concepts/network-isolation
+  title: About network isolation in GKE (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - customize network access for the control plane and nodes
+  - Use only the DNS-based endpoint
+  - private nodes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるメディア企業がサービスを GKE に移行しています。チームには固定の VPC アドレス計画、プライベートワーカーノード、開発用と本番用に分けたプール、社内ネットワーク上の管理者があります。最初の設計ではノード範囲を確保していますが、Pod の拡張余地がほとんどありません。チームはクラスタ作成前に、範囲のサイズを決め、アクセス制御を選択し、トラフィックを計画する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -69,22 +95,26 @@ node_range_need = planned_nodes + subnet_reserved_addresses
 
 このワークシートは計画を補助するものであり、正確な割り当て動作の代わりにはなりません。最終値には、設定したノードあたりの最大 Pod 数、クラスタモード、アドレスファミリー、文書化された予約動作を反映する必要があります。プールのサイズや Pod 密度が変わるたびに計算を見直してください。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **ノード、Pod、Service を一括りに考える。** プライマリ範囲とセカンダリ範囲を別々に記録し、Service の割り当て方法を明確にしてください。
 - **現在のノード数だけを基準にサイズを決める。** ノードと Pod の容量計算には、自動スケーリングと予定しているプールを含めてください。
 - **プライベートノードをプライベートコントロールプレーンと同一視する。** ノードの公開範囲と API エンドポイントへのアクセスは別々の設定として確認してください。
 - **送信トラフィックを計画せずにノードの外部アドレスを無効にする。** 必要な宛先には Cloud NAT または別の適切な送信経路を用意してください。
 - **変動する管理者アドレスを許可リストに登録する。** 安定した社内範囲、または変化するクライアントの場所に適したエンドポイントと ID のパターンを使用してください。
 - **`kubectl` アクセスの成功でアプリケーションの接続性も証明されたと考える。** イングレス、バックエンドの健全性、ファイアウォールの動作、ワークロードの送信トラフィックを個別にテストしてください。
+:::
 
-## 試験のポイント
+:::predict GKE サブネットにはノードを増やす空きがありますが、クラスターが計画最大数に近づくと Pod 作成に失敗します。ノードサブネットを拡張する前に、どの割り当てを確認しますか？
+Pod 用に割り当てたセカンダリ範囲の空き容量と、ノード数に対する Pod アドレス需要を確認します。ノードサブネットの空きは Pod 範囲の容量を示しません。
+:::
 
+:::exam-lens 試験のポイント
 - ノード、Pod、Service のアドレスと、それぞれの割り当て元を対応付ける。
 - ノードプールの拡張と Pod 密度に合わせて、プライマリ範囲とセカンダリ範囲のサイズを決める。
 - コントロールプレーンエンドポイントへのアクセス、ノードのアドレス指定、ワークロードの送信トラフィックを区別する。
 - 管理者のアクセスを維持できるネットワーク分離と許可ネットワークの制御を選択する。
 - クライアントとワークロードの要件に基づいて、負荷分散の経路と IPv4 または IPv6 のモードを計画する。
+:::
 
 ## まとめ
 

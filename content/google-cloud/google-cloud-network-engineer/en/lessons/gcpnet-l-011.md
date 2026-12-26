@@ -37,9 +37,9 @@ sources:
   - Border Gateway Protocol
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company sends application traffic from Google Cloud to two on-premises data centers. A new inspection appliance must receive a selected source subnet’s traffic, while other destinations continue over the preferred BGP link. A static default route was proposed as a quick fix, but it would redirect far more traffic than the ticket allows. The network engineer must select the narrowest suitable routing mechanism and prove the resulting path.
+:::
 
 ## What you need to know
 
@@ -82,21 +82,25 @@ The rollout starts on a test subnet. Because policy-based routes are not exporte
 | Dynamic route | Destination prefix learned or advertised through BGP | Cloud Router | BGP state, advertisements, mode, and installed route |
 | Policy-based route | Source, destination, protocol, and applicability | Network administrator | Unique priority and valid internal passthrough load balancer |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Assuming an established BGP session guarantees the required prefix is advertised and installed.
 - Adding a default static route to solve a problem limited to one destination prefix.
 - Expecting a policy-based route to match on TCP or UDP port.
 - Using equal priorities and relying on longest-prefix matching among policy-based routes.
 - Expecting policy-based routes to be exchanged over peering or NCC.
 - Ignoring return-path symmetry and IP forwarding on appliance backend VMs.
+:::
 
-## Exam focus
+:::predict The BGP session is established, but the partner prefix is absent from installed routes; should the team add a default static route?
+No. Verify the peer advertisement and Cloud Router acceptance for the specific partner prefix, then confirm applicability to the source VM. An established session proves adjacency, not that this destination was advertised. A default route would redirect destinations beyond the approved range.
+:::
 
+:::exam-lens Exam focus
 - Identify route type and applicability before comparing candidates.
 - Distinguish route priority from destination prefix specificity.
 - Know that policy-based routes precede subnet and custom routes and target an internal passthrough Network Load Balancer.
 - Use BGP evidence to diagnose dynamic routing and verify route advertisements.
+:::
 
 ## Summary
 

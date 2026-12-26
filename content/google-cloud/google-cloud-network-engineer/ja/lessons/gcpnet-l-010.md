@@ -1,14 +1,44 @@
 ---
-exam: google-cloud-network-engineer
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 lang: ja
+exam: google-cloud-network-engineer
+exam_version: Course based on Professional Cloud Network Engineer exam guide v2.6
 id: gcpnet-l-010
+objective_ids:
+- gcp-nw-2.1
 title: VPC ワークロードから Google サービスへのアクセスを制御する
 summary: ネットワーク到達性と ID 認証を明確に分けて、サービスアクセス設定と VPC Service Controls を適用します。
+sources:
+- url: https://cloud.google.com/vpc/docs/configure-private-google-access
+  title: Configure Private Google Access
+  checked: '2026-12-13'
+  expect:
+  - VM interface does not have an external IP address
+  - enable the API
+- url: https://cloud.google.com/vpc/docs/private-access-options
+  title: Private access options for services
+  checked: '2026-12-13'
+  expect:
+  - Private Service Connect
+- url: https://cloud.google.com/vpc-service-controls/docs/overview
+  title: Overview of VPC Service Controls
+  checked: '2026-12-13'
+  expect:
+  - service perimeter
+  - independent of Identity and Access Management
 ---
 
-## シナリオ
-
+:::brief シナリオ
 医療分析チームは、外部アドレスを持たないプライベート サブネットにバッチ ワーカーを移行します。ジョブは承認済みの Cloud Storage データを読み取り、選択した API を呼び出す必要があります。一方、セキュリティ チームは、承認されていないプロジェクトにデータが移動する可能性を減らしたいと考えています。開発者 VM では成功しますが、本番環境では失敗します。ネットワーク エンジニアは、範囲を絞った変更を承認する前に、ネットワーク、API、IAM、境界に関する原因を切り分ける必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -52,20 +82,24 @@ Private Service Connect は、サポート対象の Google API 用のコンシ�
 | VPC Service Controls | 境界をまたぐサポート対象サービスとリソースへのアクセスを制限する | IAM または VPC ファイアウォール ルール |
 | サブネットの拡張 | 既存範囲を含む範囲内でアドレス割り当て容量を増やす | アドレス競合の確認またはワークロードのアドレス変更 |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - TCP 接続を API 操作が認可された証拠として扱う。
 - Private Google Access がすべての API や任意のインターネット向け通信を有効にすると考える。
 - IAM による拒否や境界違反に対処するため、範囲の広いファイアウォール変更を行う。
 - 違反したルールと承認済みの例外を特定せず、診断中にサービス境界を削除する。
 - ハイブリッド ネットワークやピアリング ネットワークとのルート交換を確認せずに範囲を拡張する。
+:::
 
-## 試験のポイント
+:::predict 外部 IP のない VM が Google API エンドポイントに到達しますが、オブジェクト読み取りは認可エラーになります。ファイアウォールルールを広げるべきですか？
+いいえ。ネットワーク到達性は確認できています。呼び出し元の ID と拒否された操作を記録し、IAM、API の有効化、対象リソースに対する VPC Service Controls の判定を確認します。Private Google Access は対象トラフィックの経路を提供しますが、データ読み取り権限は付与しません。
+:::
 
+:::exam-lens 試験のポイント
 - DNS、ルート、ファイアウォール、API の有効化、IAM、境界コントロールの順にアクセスをたどる。
 - Private Google Access はサブネット単位の設定であり、外部アドレスを持たない対象 VM に利用されることを理解する。
 - Private Service Connect、Private Google Access、VPC Service Controls の違いを見分ける。
 - 接続先のアドレス空間とアプリケーションの移行要件を踏まえて、サブネットの拡張を計画する。
+:::
 
 ## まとめ
 

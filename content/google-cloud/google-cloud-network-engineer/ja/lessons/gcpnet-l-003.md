@@ -1,13 +1,39 @@
 ---
-exam: google-cloud-network-engineer
-lang: ja
 id: gcpnet-l-003
+exam: google-cloud-network-engineer
+exam_version: Course based on Professional Cloud Network Engineer exam guide v2.6
+objective_ids:
+- gcp-nw-1.2
+lang: ja
 title: 安全に拡張できるアドレス計画を策定する
 summary: 重複しないリージョン範囲を予約し、デプロイ前にサブネットの拡張を評価します。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/vpc/docs/subnets
+  title: VPC subnet ranges
+  checked: '2026-12-13'
+  expect:
+  - subnet ranges
+  - secondary IPv4 ranges
+- url: https://cloud.google.com/vpc/docs/using-vpc
+  title: Using VPC networks
+  checked: '2026-12-13'
+  expect:
+  - secondary IPv4 ranges
+  - subnet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
+:::brief シナリオ
 ある物流会社が、倉庫アプリケーションと新しい GKE クラスタを 2 つの Google Cloud リージョンに導入しようとしています。最初に提案されたサブネットは、買収した企業のデータセンターで使われているブロックと重複しています。また、クラスタチームは見積もりに Pod の増加を含めていません。ネットワークアーキテクトは、現在の要件を満たし、ルートやワークロードが拡大しても使い続けられる範囲を割り当てる必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -72,20 +98,24 @@ Candidate parent allocation
 | 広範なチームで共有する範囲 | 初期割り当てが簡単 | 所有権とポリシーの境界が分かりにくくなる |
 | GKE 専用のセカンダリ範囲 | Pod またはサービスのアドレス計画を分離できる | クラスタの規模に関する前提を含める必要がある |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **対象 VPC だけを確認する。** 接続済みネットワークと予約済みネットワークすべてと照合します。
 - **現在の VM だけに合わせてサイズを決める。** 自動スケーリング、GKE の範囲、マネージド サービス、移行期間中の重複稼働を含めます。
 - **ルート フィルタで重複が解消すると考える。** ルートを隠せる場合はありますが、衝突するアドレスを一意にはできません。
 - **利用者を確認せずに拡張する。** ピア、VPN、ファイアウォール、許可リスト、モニタリングの依存関係を更新します。
 - **割り当てを個人のメモに残す。** 所有者と用途を含む正式な棚卸し情報を維持します。
+:::
 
-## 試験のポイント
+:::predict 倉庫サブネット案の 10.44.8.0/21 は買収したデータセンターの範囲と重複し、GKE の見積もりには Pod アドレスが含まれていません。重複ルートを隠すことを承認条件にしても安全ですか？
+いいえ。重複しない承認済み範囲を選び、ノードと Pod の両方の需要を含めて容量を見積もります。ルートを隠してもアドレス競合は解消せず、到達性を不明確にします。
+:::
 
+:::exam-lens 試験のポイント
 - 相互接続パターンを選ぶ前に、範囲の重複を検出します。
 - リージョン サブネット範囲とグローバルな VPC スコープを区別します。
 - VPC ネイティブ GKE のアドレス計画に Pod とサービスの要件を含めます。
 - サブネット拡張の前に、成長と接続ルートへの影響を評価します。
+:::
 
 ## まとめ
 

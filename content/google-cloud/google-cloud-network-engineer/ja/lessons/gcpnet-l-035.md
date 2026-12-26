@@ -1,14 +1,44 @@
 ---
-exam: google-cloud-network-engineer
-lang: ja
 id: gcpnet-l-035
+exam: google-cloud-network-engineer
+objective_ids:
+- gcp-nw-5.3
+lang: ja
 title: Network Intelligence Center で失敗した経路をトレースする
 summary: Connectivity Tests、Network Topology、Performance Dashboard を組み合わせ、設定上の到達可能性と観測されたネットワーク性能を切り分けます。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/network-intelligence-center/docs/connectivity-tests/concepts/overview
+  title: Connectivity Tests overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - simulates the expected forwarding path of a packet
+  - For continuous monitoring of connectivity and packet loss, use Performance Dashboard
+- url: https://cloud.google.com/network-intelligence-center/docs/network-topology/concepts/overview
+  title: Network Topology overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Network Topology shows the Cloud VPN gateway connections
+- url: https://cloud.google.com/network-intelligence-center/docs/performance-dashboard/concepts/overview
+  title: Performance Dashboard overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - latency
+  - packet loss
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Course based on Professional Cloud Network Engineer exam guide v2.6
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるメディア企業がトランスコードワーカーを新しいサブネットに移行したところ、ジョブからプライベートストレージサービスに到達できなくなりました。チームは VPN ダッシュボードに明らかな障害が見当たらないため、原因がルートの欠落、ファイアウォールルール、Google Cloud の経路上のパケット損失のどれなのかを尋ねています。ネットワークエンジニアには、設定された転送経路と稼働中に観測された性能を切り分けられる、再現可能な診断が必要です。
+:::
 
 ## 知っておくべきこと
 
@@ -52,21 +82,25 @@ Network Intelligence Center で Connectivity Tests を開き、アプリケー�
 
 最後に、アプリケーション担当者に同じリクエストを再実行してもらい、ジョブが正常に実行されることを確認します。診断テストの定義、関連する結果、トポロジでの観察内容、性能を確認した時間範囲、アプリケーションの結果をチケットに記録します。設定を変更した場合は、変更後にテストを再実行し、変更前と変更後の証拠を保存します。これにより、後から回帰分析ができ、ダッシュボードのスクリーンショットだけがインシデント記録として残る事態を防げます。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **テスト結果をアプリケーション全体の検証として扱う。** アプリケーション担当者と実際のリクエストおよびサービスの健全性を確認します。
 - **テストで誤ったプロトコルまたはポートを使う。** 失敗したリクエストまたはサービス定義から通信条件を特定します。
 - **Network Topology をパケットトレースとして読み取る。** 図を確認した後、正確なフローについてルートとポリシーを確認します。
 - **インシデントの時間帯以外の性能を確認する。** ダッシュボードの時間範囲を報告された障害に合わせ、ベースラインと比較します。
 - **指標が正常なら設定エラーはないと考える。** ルートやファイアウォールポリシーの誤りは、リージョン全体の性能低下を伴わずに 1 つのサブネットへ影響することがあります。
 - **診断結果を記録する前に設定を変更する。** 変更レビューに備え、最初のテストと設定の証拠を保存します。
+:::
 
-## 試験のポイント
+:::predict 失敗した接続について Flow Analyzer に記録がなく、Network Analyzer はルートに関する状態を報告しています。障害発生中にサブネットの Flow Logs サンプリングは減らされていました。ルート状態が障害原因と結論づけるべきですか？
+まだ判断できません。ルートの指摘は仮説であり、ログ記録範囲が縮小されていたため、サンプリングされたフローレコードがないことは決定的ではありません。Connectivity Tests で正確な送信元、宛先、プロトコル、ポートを再現し、有効なルートとファイアウォール判定を調べ、宛先サービスが待ち受けていたか確認します。今後の診断に適したログ範囲を戻します。モデル化および観測された経路の証拠が障害と一致した場合に限り、ルートを原因と判断します。
+:::
 
+:::exam-lens 試験のポイント
 - 到達可能性、トポロジ、性能に関する問いに、適切な診断ツールを対応させる。
 - 実際の送信元、宛先、プロトコル、ポートを使って Connectivity Test を作成する。
 - VPC とハイブリッド接続の関係を調査する際、Network Topology で全体像を把握する。
 - Performance Dashboard で測定されたレイテンシとパケット損失の傾向を確認し、ワークロードの証拠と照合する。
+:::
 
 ## まとめ
 

@@ -29,8 +29,9 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A regional health network has separate VPCs for its claims application, analytics platform, and a newly acquired clinic. A change request asks the network team to connect them without adding a mesh of individual peerings. The team must define route exchange deliberately and confirm the participating projects and ranges before production traffic moves.
+:::
 
 ## What you need to know
 ### Hub and spoke roles
@@ -71,18 +72,24 @@ Test from a nonproduction VM first when the address plan permits it. Confirm the
 
 
 
-## Common pitfalls
+:::warning Common pitfalls
 - Attaching a spoke and assuming every route is automatically useful. Verify exported and imported prefixes in the affected VPC.
 - Treating route filters as security policy. Apply firewall controls separately and test the application flow.
 - Ignoring overlapping ranges. Resolve address conflicts before expecting reliable route selection.
 - Mixing VPN tunnels and VLAN attachments in one hybrid spoke. Group compatible backing resources as the product requires.
 - Checking only forward reachability. Verify the return route and firewall decision too.
+:::
 
-## Exam focus
+:::predict Both VPC spokes are attached to the hub, but a workload cannot reach the other spoke subnet. What should be checked first?
+Check that the relevant subnet route is exported and imported through the hub and that spoke configuration permits the exchange. Attachment alone does not establish visibility of this particular route.
+:::
+
+:::exam-lens Exam focus
 - Distinguish the global hub from the spoke and its backing network resource.
 - Predict which subnet routes VPC spokes exchange and how export filters constrain them.
 - Identify placement requirements for hybrid spokes and site-to-site transfer.
 - Separate route propagation from firewall authorization and application testing.
+:::
 
 ## Summary
 - NCC centralizes connectivity orchestration through hubs and attached spokes.

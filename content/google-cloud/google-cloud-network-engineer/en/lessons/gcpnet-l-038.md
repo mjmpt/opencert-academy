@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare analytics organization has twelve Google Cloud projects managed by separate product teams. An audit finds that one project allows broad administrative access to VM management ports, while teams maintain inconsistent VPC firewall rules. The network group needs organization-wide guardrails, controlled exceptions for approved service accounts, and Layer 7 inspection for selected egress traffic. The design must preserve central authority without creating an invisible rule that blocks every application.
+:::
 
 ## What you need to know
 
@@ -87,22 +87,26 @@ Keep migration evidence with the ticket: old rule export, new policy revision, t
 | `goto_next` action | Delegates evaluation downward | Central policy allows lower-level decisions for a traffic class |
 | Layer 7 security profile | Inspects supported application traffic | URL or threat-aware decisions are required beyond ports |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Assuming a created policy is active.** Confirm association with the intended organization or folder.
 - **Expecting a lower-level allow to defeat a central deny.** Design the exception at the authoritative level.
 - **Migrating network tags literally.** Hierarchical rules use supported network and service account targets instead.
 - **Treating TCP 443 as an approved web destination.** Port filtering does not validate hostname or URL policy.
 - **Applying inspection without checking support.** Confirm the service, region, tier, and traffic path first.
 - **Logging every rule without a plan.** Identify the audit questions and expected log volume before enabling collection.
+:::
 
-## Exam focus
+:::predict A project owner says an allowed VPC firewall rule should permit a service flow. The effective evaluation shows a matching organization-level hierarchical policy deny, and the lower-level rule has `goto_next` only for a different traffic class. Which decision controls the flow, and what evidence justifies the next change?
+The matching higher-level deny controls this flow. The project rule does not override it, and the delegation applies only to its defined traffic class. Confirm the organization policy scope, exact tuple, priority and business owner approval, then propose the narrowest policy adjustment consistent with the boundary. Do not broaden the project rule or assume that a local allow defeats inherited policy. Validate the effective result after an authorized change.
+:::
 
+:::exam-lens Exam focus
 - Compare VPC rules with hierarchical and network firewall policies by scope.
 - Predict how resource hierarchy and `goto_next` affect rule evaluation.
 - Select supported target identities during a tag-based migration.
 - Distinguish Layer 3 and Layer 4 control from Layer 7 inspection.
 - Stage policy association and use logging to verify effective behavior.
+:::
 
 ## Summary
 

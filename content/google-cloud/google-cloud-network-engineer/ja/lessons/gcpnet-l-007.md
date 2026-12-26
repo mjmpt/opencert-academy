@@ -1,14 +1,52 @@
 ---
-exam: google-cloud-network-engineer
-lang: ja
 id: gcpnet-l-007
+exam: google-cloud-network-engineer
+exam_version: Course based on Professional Cloud Network Engineer exam guide v2.6
+objective_ids:
+- gcp-nw-1.3
+lang: ja
 title: ハイブリッドDNS、サービス範囲、パケット動作を計画する
 summary: 重複しないルート、互換性のあるMTU、明示的な暗号化制御とあわせて、ハイブリッド名前解決とプライベートサービスアクセスを設計します。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/dns/docs/best-practices
+  title: Best practices for Cloud DNS
+  checked: '2026-12-13'
+  expect:
+  - We recommend using a hybrid approach with two authoritative DNS systems
+  - How to set up forwarding between environments using private zones and DNS forwarding
+- url: https://docs.cloud.google.com/vpc/docs/configure-private-services-access
+  title: Configure private services access
+  checked: '2026-12-13'
+  expect:
+  - Create an allocated range
+  - The private connection uses VPC Network Peering
+  - Check the service producer documentation to see if they have any requirements
+- url: https://docs.cloud.google.com/network-connectivity/docs/vpn/concepts/mtu-considerations
+  title: MTU considerations for Cloud VPN
+  checked: '2026-12-13'
+  expect:
+  - Cloud VPN differentiates between the Cloud VPN gateway MTU and the Cloud VPN payload MTU
+  - Cloud VPN uses MSS clamping
+- url: https://docs.cloud.google.com/network-connectivity/docs/interconnect/support/faq
+  title: Cloud Interconnect FAQ
+  checked: '2026-12-13'
+  expect:
+  - If you need encryption at the IP layer, the recommended solution is to deploy HA VPN over Cloud Interconnect
+  - MACsec for Cloud Interconnect
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある製造会社は、冗長化されたInterconnectアタッチメントを介して、本社をGoogle Cloudの分析用VPCに接続しています。買収した2社では、引き続きオンプレミスで権威DNSが稼働しています。複数のプロジェクトでは、プライベートサービスアクセスを通じてマネージドデータベースサービスも利用しています。新しいアプリケーションはクラウドデータベース名を解決できますが、パートナーサービス名を解決できず、VPNのバックアップ経路では大容量転送が停止します。設計レビューでは、名前解決、割り当て済みプレフィックス、MTUの動作、そして組織が転送中の暗号化をどう定義するかを取り上げる必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -58,21 +96,72 @@ VPNのバックアップ経路で、原因不明のスループット低下が�
 
 変更記録には、権威DNSの所有者、転送方向、VPCアタッチメント、割り当て済みサービス範囲、アドバタイズされるプレフィックス、MTU値、暗号化レイヤー、検証テストを含めます。これにより、後のマルチクラウド拡張をレビューできるようになります。新しいネットワークを接続する際は、ルート交換を有効にする前に、IPAMでの重複とDNSの所有権を確認します。
 
-## よくある落とし穴
+```oca-lab
+{
+  "id": "dns-forwarding-evidence",
+  "type": "branch",
+  "title": "データベース名の問い合わせを追跡する",
+  "start": "diagnose",
+  "nodes": {
+    "diagnose": {
+      "prompt": "Cloud側ではデータベース名を名前解決できますが、クライアントの問い合わせはタイムアウトします。転送先への経路は存在し、DNSサーバーのログには問い合わせがありません。",
+      "choices": [
+        {
+          "label": "ホスト名はすでにDNSにあるため、データベースのIAM権限を変更する。",
+          "verdict": "avoid",
+          "outcome": "DNS リスナーに要求は届きません。",
+          "explain": "DNSサーバーログに問い合わせがないことは、IAMでは説明できません。"
+        },
+        {
+          "label": "転送された DNS クエリを宛先のリスナーまで追跡し、戻り経路も確認する。",
+          "verdict": "best",
+          "outcome": "DNS クエリが途切れる場所を特定できます。",
+          "explain": "サーバーログに記録がないため、問い合わせがリスナーに届いていない可能性があります。データベース層を調べる前に、転送とDNS通信を検証してください。",
+          "next": "confirm"
+        }
+      ]
+    },
+    "confirm": {
+      "prompt": "サーバーログに問い合わせが記録され、想定どおりのアドレスが返るようになりましたが、データベース接続はまだタイムアウトします。次にどの層を検証しますか？",
+      "choices": [
+        {
+          "label": "残る症状はネットワークタイムアウトだが、データベースのIAM権限を変更する。",
+          "verdict": "avoid",
+          "outcome": "権限変更後もデータベースへの経路は未検証です。",
+          "explain": "DNSが想定どおりのアドレスを返した後に発生する通信タイムアウトは、IAMの変更では修復できません。"
+        },
+        {
+          "label": "DNS応答を確認した後、Cloudクライアントからデータベースリスナーへの到達性と戻り経路を確認する。",
+          "verdict": "best",
+          "outcome": "解決されたデータベースのアドレスへの通信を試せます。",
+          "explain": "問い合わせはDNSに届き、アドレスも返されています。残るタイムアウトはアプリケーション経路に関するものです。"
+        }
+      ]
+    }
+  },
+  "trademark": "Google Cloudネットワーク管理の例題です。Google CloudはGoogle LLCの商標です。OpenCert AcademyはGoogleと提携または推奨関係にありません。"
+}
+```
 
+:::warning よくある落とし穴
 - **DNSピアリングをVPC接続とみなす。** DNSピアリングで共有されるのは名前空間の名前解決であり、パケットルートではありません。
 - **プライベートサービスアクセスが推移的だと思い込む。** すべてのハイブリッド経路について、接続先とルートのアドバタイズを確認します。
 - **未使用のアドレス空間から、重複を確認せずにサービス範囲を割り当てる。** IPAMレビューには、将来のサブネットと接続ネットワークを含めます。
 - **小さなパケットだけでテストする。** 小さなプローブでは見つからないパスMTUの問題が、大きなパケットで明らかになることがあります。
 - **Interconnectがすべてのトラフィックを暗号化すると考える。** 必要な境界に応じて、MACsec、HA VPN over Interconnect、またはアプリケーションTLSを選択します。
 - **一方向だけに転送を設定する。** クラウドとオンプレミスの両方のクライアントからクエリをテストします。
+:::
 
-## 試験のポイント
+:::predict クラウドクライアントはデータセンターのデータベース名を解決しますが、クエリはタイムアウトします。フォワーディング先へのルートは到達可能で、サーバーログにはクエリがありません。次に何を確認しますか？
+DNS クエリがリスナーに届いていない可能性があるため、フォワーディング設定と DNS トランスポートを確認します。サーバーログに記録されない段階では、データベース IAM を変更しても説明できません。
+:::
 
+:::exam-lens 試験のポイント
 - 権威を持つ名前空間とクエリの方向に基づいて、Cloud DNS転送、インバウンド転送、ピアリングを選択します。
 - 重複しないプロデューサー範囲を予約し、プライベートサービスアクセスのピアリング制限を考慮します。
 - カプセル化、ICMPの動作、ペイロードサイズを使って、パスMTUの問題を診断します。
 - プライベート接続と、リンクレベル、IPレイヤー、アプリケーションレイヤーの暗号化を区別します。
+:::
 
 ## まとめ
 

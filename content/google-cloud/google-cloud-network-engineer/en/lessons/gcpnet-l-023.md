@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A manufacturing company plans to move production data from its data center to Google Cloud. The existing carrier path cannot meet the required capacity, and the operations team needs a clear owner for each provisioning step. You must select an Interconnect model, provision the connection and VLAN attachment, establish route exchange, and document what happens if a component fails.
+:::
 
 ## What you need to know
 
@@ -88,21 +88,25 @@ The team then runs a permitted application transaction from a test workload and 
 | Cross-Cloud Interconnect | Direct physical connection between Google and another cloud provider | Cloud endpoint readiness and route exchange on both sides |
 | Partner Cross-Cloud Interconnect | Supported provider connects the cloud networks | Provider availability and ownership of each cloud-side handoff |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Choosing Dedicated without confirming colocation access and equipment readiness. Validate physical prerequisites first.
 - Treating provider provisioning as proof that the Google attachment and BGP session are ready. Check each state separately.
 - Sharing a pairing key through an unapproved channel. Use the provider's controlled workflow.
 - Assuming an established BGP session means the correct routes are exchanged. Compare learned and advertised prefixes with the approved plan.
 - Counting attachments instead of independent physical failure domains. Trace shared routers, facilities, carriers, and power.
 - Quoting an availability commitment without checking its current configuration requirements. Record the applicable SLA and topology assumptions.
+:::
 
-## Exam focus
+:::predict A site needs a private connection to Google Cloud, and the design review shows the customer router is in a colocation facility that can reach a supported Google point of presence. Which Interconnect model should be evaluated first?
+Evaluate Dedicated Interconnect first because the customer equipment can reach a supported point of presence directly. Confirm physical reach, capacity, redundancy, lead time, and operational ownership before choosing it. If that physical condition or delivery model does not fit, evaluate Partner Interconnect through a supported service provider. The endpoint evidence distinguishes the models more reliably than a generic preference for one service.
+:::
 
+:::exam-lens Exam focus
 - Select Dedicated, Partner, Cross-Cloud, or Partner Cross-Cloud based on endpoints and physical reach.
 - Explain how VLAN attachments connect VPC networks to Interconnect and how Cloud Router exchanges routes.
 - Separate resource provisioning, attachment readiness, BGP state, and usable route exchange.
 - Assess resilience through independent failure domains and test the surviving path.
+:::
 
 ## Summary
 

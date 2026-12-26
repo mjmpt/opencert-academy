@@ -1,13 +1,37 @@
 ---
-exam: google-cloud-network-engineer
-lang: ja
 id: gcpnet-l-016
+exam: google-cloud-network-engineer
+exam_version: Course based on Professional Cloud Network Engineer exam guide v2.6
+objective_ids:
+- gcp-nw-2.4
+lang: ja
 title: GKE コントロールプレーンへのアクセスを保護する
 summary: 管理者アクセスを維持できるよう、プライベートクラスタのエンドポイントと承認済みネットワークの制御を選択します。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/kubernetes-engine/docs/how-to/private-clusters
+  title: Customize your network isolation in GKE
+  checked: '2026-12-13'
+  expect:
+  - You can customize external access, limited access, or unrestricted access
+- url: https://cloud.google.com/kubernetes-engine/docs/concepts/alias-ips
+  title: VPC-native clusters
+  checked: '2026-12-13'
+  expect:
+  - VPC-native is the default network mode
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
+:::brief シナリオ
 ある小売企業は、決済サービスで使用するプライベート GKE クラスタを運用しています。セキュリティレビューで、管理されていないネットワークから管理者がパブリックのコントロールプレーンエンドポイントに到達できることが判明しました。チームはアクセスを制限しつつ、リージョン規模のインシデント発生時にも、管理対象のビルドランナーと緊急運用スタッフがクラスタを管理できるようにする必要があります。
+:::
 
 ## 知っておくべきこと
 ### コントロールプレーンとワークロードの公開範囲を分ける
@@ -53,18 +77,24 @@ GKE は DNS ベースと IP ベースのコントロールプレーンエンド�
 
 
 インシデント演習では、別の管理対象運用拠点からエンドポイントを復旧する手順を練習し、テスト済みの手順を記録します。これにより、障害が起きる前に古い範囲を見つけられます。
-## よくある落とし穴
+:::warning よくある落とし穴
 - プライベートノードにすれば、コントロールプレーンも自動的にプライベートになると思い込む。エンドポイント設定を個別に確認してください。
 - 利便性のために広い送信元範囲を許可リストに追加する。検証済みの管理用送信範囲を使用してください。
 - ネットワークアクセスとクラスタの認可を混同する。ID と Kubernetes の権限を別々にテストしてください。
 - サブネットの拡張後にアクセス範囲を更新し忘れる。新しいノードが登録に失敗することがあります。
 - Cloud NAT を受信管理の解決策として使う。NAT が対応するのは送信トラフィックの変換です。
+:::
 
-## 試験のポイント
+:::predict 管理者は社内のアドレス範囲からプライベート コントロール プレーンに接続できますが、外部のビルドランナーからは接続できません。ワークロードサービスは正常です。何を確認すべきでしょうか。
+エンドポイントモードと、ランナーの実際の送信元アドレスに対する認可ネットワークの範囲を確認し、管理用の接続経路も検証します。ワークロードが正常でも、コントロールプレーンへの到達性があるとは限りません。
+:::
+
+:::exam-lens 試験のポイント
 - コントロールプレーンエンドポイントへのアクセスと、ノードおよびワークロードの公開範囲を区別する。
 - IP ベースの承認済みネットワークと DNS ベースのエンドポイントアクセス制御を比較する。
 - プライベートノードが Private Google Access または Cloud NAT を必要とする状況を特定する。
 - 管理者アクセスを維持しながら公開範囲を縮小し、認可を検証する。
+:::
 
 ## まとめ
 - GKE のコントロールプレーンアクセスとワークロードの公開範囲は、別々に設計する。

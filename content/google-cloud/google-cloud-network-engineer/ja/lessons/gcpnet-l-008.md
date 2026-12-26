@@ -1,14 +1,52 @@
 ---
-exam: google-cloud-network-engineer
-lang: ja
 id: gcpnet-l-008
+exam: google-cloud-network-engineer
+exam_version: Course based on Professional Cloud Network Engineer exam guide v2.6
+objective_ids:
+- gcp-nw-1.4
+lang: ja
 title: GKEのアドレスファミリーとノードプールの拡張を計画する
 summary: GKEのIPv4およびIPv6クラスタモード、Pod範囲、ノードプール、ロードバランサのアドレスファミリーを、ワークロードの拡張とクライアントの到達性に合わせます。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/kubernetes-engine/docs/concepts/alias-ips
+  title: VPC-native clusters and IP allocation
+  checked: '2026-12-13'
+  expect:
+  - For Pods and nodes, GKE allocates both IPv4 and IPv6 addresses
+  - Dual-stack networking is only available for VPC-native clusters clusters with GKE Dataplane V2 enabled
+  - Dual-stack Services are supported
+- url: https://docs.cloud.google.com/kubernetes-engine/docs/how-to/flexible-pod-cidr
+  title: Configure maximum Pods per node
+  checked: '2026-12-13'
+  expect:
+  - When you create a cluster, the size of the secondary IP address range for Pods is immutable
+  - Reducing the maximum number of Pods per node allows each node to have a smaller Pod CIDR range
+- url: https://docs.cloud.google.com/kubernetes-engine/docs/how-to/multi-pod-cidr
+  title: Adding Pod IPv4 address ranges
+  checked: '2026-12-13'
+  expect:
+  - Node pool custom Pod IPv4 address range managed by GKE
+  - additional Pod IPv4 address ranges
+- url: https://docs.cloud.google.com/kubernetes-engine/docs/concepts/service-load-balancer-parameters
+  title: LoadBalancer Service parameters
+  checked: '2026-12-13'
+  expect:
+  - The IPv6 access type of the subnet that provides the load balancer's IP address must match the type of load balancer
+  - GKE supports this feature on both single-stack IPv6 clusters and dual-stack clusters, provided that the Service is single-stack IPv6
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるメディア企業は、IPv4のみのクラスタから、従来のクライアントと新しいIPv6対応パートナーの両方が利用するGKEリージョンクラスタへサービスを移行しています。チームは、Standardノードプール3つから、バッチ処理用とレイテンシに敏感な処理用の別々のプールへ拡張する計画です。サブネットのIPv4アドレス空間は限られていますが、パートナーは選択したサービスへのIPv6接続を必要としています。アーキテクトは、クラスタのアドレスファミリーを選択し、Podの容量を確保し、各サービスのロードバランサを接続対象のクライアントに合わせる必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -59,21 +97,25 @@ IPv6対応パートナー向けAPIは、IPv6の`LoadBalancer` Serviceを通じ�
 
 リリース前に、プラットフォームエンジニアはテスト期間中に各プールをドレインしてアップグレードし、利用可能なアドレスとPodのスケジューリングを監視します。自動スケーリングによってPod CIDRが枯渇せず、設計したノード数に達することを確認します。クラスタのデプロイが成功したことを外部からの到達性の証明と見なさず、ロードバランサの転送ルールとバックエンドの正常性を調べます。設計記録には、ノード、Pod、フロントエンドのアドレスを提供するサブネット、各サービスのアドレスファミリー、プールの拡張上限、IPv6運用の責任者を記載します。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **デュアルスタックのクラスタネットワーキングとデュアルスタックServiceを同一視する。** 各Serviceのアドレスファミリーを明示的に設定してください。
 - **IPv6がすべての依存先でIPv4を置き換えると考える。** DNS、送信トラフィック、テレメトリ、API、クライアントの対応をエンドツーエンドで検証してください。
 - **起動日のノード数だけを基に見積もる。** ノードあたりの最大Pod数、自動スケーリング、プールの拡張、アップグレード時の余裕を含めてください。
 - **ノードプールを分離境界として扱う。** 分離には明示的なネットワークポリシーとID制御を使用してください。
 - **任意のIPv6サブネットをロードバランサに再利用する。** サブネットのIPv6アクセス種別を内部または外部フロントエンドに合わせてください。
 - **不変性を確認せず、作成後にアドレス設定を変更する。** クラスタとノードプールのどの割り当て設定が作成時に決まるのか確認してください。
+:::
 
-## 試験のポイント
+:::predict デュアルスタック展開で Pod に IPv6 アドレスが割り当てられましたが、レガシークライアントはサービスに接続できません。Pod のデュアルスタック割り当てだけで、そのクライアントからサービスに到達できると判断できますか？
+いいえ。Pod のアドレス割り当てだけでは、クライアントからサービスへの到達性は証明されません。クライアントのアドレスファミリー、DNS 応答、ロードバランサ、ルート、ファイアウォール、バックエンドの対応状況を経路全体で確認します。
+:::
 
+:::exam-lens 試験のポイント
 - サポートされるGKEモードとクライアント要件に応じて、IPv4、デュアルスタック、IPv6のみのネットワーキングを選択する。
 - プール規模、Pod密度、自動スケーリングの上限から、ノードとPodのアドレス需要を算出する。
 - 共有またはノードプール専用のPod範囲を選び、作成時の制約を理解する。
 - ServiceのIPファミリーとロードバランサのサブネットアクセス種別を、対象クライアントに合わせる。
+:::
 
 ## まとめ
 

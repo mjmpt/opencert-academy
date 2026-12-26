@@ -1,14 +1,39 @@
 ---
-exam: google-cloud-network-engineer
-lang: ja
 id: gcpnet-l-017
+exam: google-cloud-network-engineer
+exam_version: Course based on Professional Cloud Network Engineer exam guide v2.6
+objective_ids:
+- gcp-nw-3.1
+lang: ja
 title: クライアント経路に適したロードバランサを選択する
 summary: ロードバランサのスコープとプロキシ動作を、サービスのクライアント要件とバックエンド要件に合わせます。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/load-balancing/docs/load-balancing-overview
+  title: Google Cloud load balancing overview
+  checked: '2026-12-13'
+  expect:
+  - global external Application Load Balancer
+  - regional external Application Load Balancer
+- url: https://cloud.google.com/load-balancing/docs/https
+  title: Set up a global external Application Load Balancer
+  checked: '2026-12-13'
+  expect:
+  - backend services
+  - URL map
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 小売プラットフォームがグローバルな顧客ポータルを開設しています。セキュリティチームは Google Cloud での HTTPS 終端を求めています。一方、アプリケーションチームは 2 つのリージョンで Web バックエンドを運用しています。変更チケットでは、単一のグローバルフロントエンドと、制御されたリージョン間フェイルオーバー計画が求められています。クライアントプロトコルと想定する障害境界に適した負荷分散アーキテクチャを選択する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -65,20 +90,72 @@ Customer browser -> DNS name -> global frontend address
 
 最後に、段階的な手順で検証します。パブリック名を名前解決し、想定するホスト名で接続し、証明書を確認して、代表的なパスにリクエストを送り、バックエンドのヘルスとロードバランサの指標を観測します。テスト期間中に制御されたバックエンド障害を発生させ、想定どおりフェイルオーバーすることを確認します。変更内容に応じて、以前の URL マップまたは DNS ターゲットを復元する手順を含め、ロールバック手順を記録します。
 
-## よくある落とし穴
+```oca-lab
+{
+  "id": "gcpnet-l-017-regional-client-path",
+  "type": "branch",
+  "title": "サービス依存関係に合わせてスコープを選ぶ",
+  "prompt": "提示された運用上の証拠に基づいて、安全な管理操作を選び、検証してください。",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "クライアントは広域に分散していますが、サービスはリージョン内のシステムに依存し、リージョン内のフロントエンドを必要とします。候補を決める要件は何ですか？",
+      "choices": [
+        {
+          "label": "クライアントの地理的な分布だけを根拠にグローバル スコープを選ぶ。",
+          "verdict": "avoid",
+          "outcome": "必要なリージョン構成を選べなくなるおそれがあります。",
+          "explain": "これはサービスの必須依存関係を無視しています。"
+        },
+        {
+          "label": "リージョン内の依存関係を優先し、その後にプロトコルとプロキシの互換性を確認する。",
+          "next": "resolution",
+          "verdict": "best",
+          "outcome": "リージョン要件を満たす候補に絞り込めます。",
+          "explain": "チケットにはリージョンの制約が明記されており、クライアントの地理的な分布によって制約はなくなりません。"
+        }
+      ]
+    },
+    "resolution": {
+      "prompt": "リージョン内の候補がプロトコルをサポートし、ヘルスチェックにも合格しました。トラフィックを広範囲に移す前に何をしますか？",
+      "choices": [
+        {
+          "label": "カナリア経路とアプリケーションの動作を検証し、健全性を監視しながら変更計画に従ってトラフィックを移す。",
+          "verdict": "best",
+          "outcome": "拡大前に少数の端末からアプリケーションを試せます。",
+          "explain": "カナリアによって、ヘルスプローブを超えたクライアント経路をテストできます。"
+        },
+        {
+          "label": "ヘルスチェックが正常なので、すべてのトラフィックを移す。",
+          "verdict": "avoid",
+          "outcome": "プローブで見落とした障害に全利用者がさらされます。",
+          "explain": "プローブだけでは、すべてのクライアントの動作を確認できません。"
+        }
+      ]
+    }
+  },
+  "trademark": "Google Cloud のネットワーク管理を題材にした演習です。Google Cloud は Google LLC の商標です。OpenCert Academy は Google LLC と提携または承認関係にありません。"
+}
+```
 
+:::warning よくある落とし穴
 - リージョン分離が必須要件なのに、グローバルフロントエンドを選ぶ。リソースを構築する前に、スコープをポリシーに合わせてください。
 - 正常なプローブを、顧客向けアプリケーションのワークフロー全体が機能する証拠とみなす。アプリケーションの依存関係は別途テストしてください。
 - DNS ルーティングと URL マップによるルーティングを混同する。DNS はフロントエンドに到達させ、URL マップは HTTP リクエストをルーティングします。
 - フロントエンドでの HTTPS によってバックエンドまで HTTPS になると思い込む。両方の通信区間を文書化して検証してください。
 - プローブ用のファイアウォールアクセスを広く開放する。ドキュメントに記載されたヘルスチェックの送信元と必要なサービスポートのみを許可してください。
+:::
 
-## 試験のポイント
+:::predict クライアントは世界各地にいますが、サービスのフロントエンドとバックエンドは同じリージョンに配置する必要があります。最初の選択を決める要件はどれでしょうか。
+リージョンに関する制約です。必要なプロトコルとプロキシ動作に合う、サポート対象のリージョン設計を選択します。クライアントが世界各地にいることは、明示されたリージョン制約に優先しません。
+:::
 
+:::exam-lens 試験のポイント
 - クライアントの到達性、プロトコル、スコープの要件からロードバランサファミリーを選択する。
 - 外部サービス経路と内部サービス経路を区別する。
 - バックエンドサービスとヘルスチェックが、処理可能なバックエンド容量にどのように影響するか説明する。
 - ホストルーティングとパスルーティングにおける URL マップの役割を特定する。
+:::
 
 ## まとめ
 

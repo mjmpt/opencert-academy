@@ -31,8 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A logistics company is onboarding a warehouse application and a new GKE cluster in two Google Cloud regions. Its first proposed subnet overlaps a block used by an acquired company's data center, and the cluster team has not included pod growth in its estimate. The network architect must assign ranges that work today and remain usable as routes and workloads expand.
+:::
 
 ## What you need to know
 
@@ -97,20 +98,24 @@ If a later expansion is requested, reviewers compare the requested block with th
 | Shared range across broad teams | Simple initial allocation | Ownership and policy boundaries become harder |
 | Dedicated GKE secondary ranges | Separates pod or service address planning | Must include cluster scale assumptions |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Checking only the target VPC.** Compare with every connected and reserved network.
 - **Sizing only for current VMs.** Include autoscaling, GKE ranges, managed services, and migration overlap.
 - **Assuming a route filter resolves overlap.** It may hide routes but does not make colliding addresses unique.
 - **Expanding without reviewing consumers.** Update peer, VPN, firewall, allowlist, and monitoring dependencies.
 - **Leaving allocations in personal notes.** Maintain an authoritative inventory with owner and purpose.
+:::
 
-## Exam focus
+:::predict The warehouse subnet proposal uses 10.44.8.0/21, which overlaps an acquired data center range, and the GKE estimate omits Pod addresses. Is hiding the overlapping route a safe approval condition?
+No. A route filter cannot make colliding addresses unique. Reallocate a nonoverlapping block after inventorying connected prefixes, then size distinct node, Pod, and Service allocations for current and planned cluster scale. Validate advertised routes and return paths after deployment.
+:::
 
+:::exam-lens Exam focus
 - Detect overlapping ranges before choosing an interconnection pattern.
 - Distinguish regional subnet ranges from global VPC scope.
 - Include pod and service needs in VPC-native GKE address planning.
 - Evaluate growth and connected-route impacts before subnet expansion.
+:::
 
 ## Summary
 

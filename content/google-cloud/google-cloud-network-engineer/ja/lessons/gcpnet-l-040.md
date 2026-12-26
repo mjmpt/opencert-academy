@@ -1,14 +1,51 @@
 ---
-exam: google-cloud-network-engineer
-lang: ja
 id: gcpnet-l-040
+exam: google-cloud-network-engineer
+exam_version: Course based on Professional Cloud Network Engineer exam guide v2.6
+objective_ids:
+- gcp-nw-6.4
+lang: ja
 title: トラフィック経路を失わずにネットワーク検査を挿入する
 summary: 複数NICルーティングアプライアンス、ポリシーベースルート、Network Security Integration、Packet Mirroring、Cloud IDSの中から、防御目的の検査に使うものを選択します。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/vpc/docs/multiple-interfaces-concepts
+  title: Multiple network interfaces (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Software running within the guest OS of a multi-NIC instance can perform packet inspection
+  - Within the guest OS of each multi-NIC instance, you must configure route policies and local route tables
+- url: https://docs.cloud.google.com/vpc/docs/policy-based-routes
+  title: Policy-based routes (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Matching traffic is redirected to an internal passthrough Network Load Balancer
+  - Policy-based routes are evaluated before subnet routes, static routes, and dynamic routes
+- url: https://docs.cloud.google.com/network-security-integration/docs/nsi-overview?hl=en
+  title: Network Security Integration overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - without changing routes in the VPC network
+  - network appliance VM decides whether to allow or block the packets
+- url: https://docs.cloud.google.com/intrusion-detection-system/docs/configuring-ids
+  title: Configure Cloud IDS (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - configure packet mirroring
+  - monitor Virtual Private Cloud (VPC) communication for malicious activity
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の決済処理業者は、アプリケーションサブネットとパートナーネットワーク間のトラフィックを検査する必要があります。セキュリティチームは、限定されたフローに対するインラインブロックと、選択したワークロード全体に対するパッシブな脅威検出を必要としています。既存のルートは本番トラフィックをサポートしているため、関係のないサービスをリダイレクトせずに変更をテストする必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -57,22 +94,26 @@ PBRでは、チームは送信元、宛先、プロトコル、スコープ、�
 
 段階的なロールアウトはテスト用サブネットから始めます。運用担当者はパケットカウンター、アプライアンスの健全性、ルーティング、アプリケーションの応答経路を確認します。その後、変更時間帯に本番の送信元範囲を1つ追加します。ロールバックでは関連付けまたはルートポリシーを削除し、通常のルーティングが再開することを確認します。監査用にログ、ポリシー識別子、送信元範囲、承認記録を保持します。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **複数NIC VMがデフォルトで透過ブリッジとして動作すると考える。** ゲストルーティングを設定し、対称な戻り経路を検証します。
 - **PBRのネクストホップにVMのIPを指定する。** 必須の内部パススルーNetwork Load Balancer転送ルールを使用します。
 - **一致するPBRルールに同じ優先度を設定する。** 一意の優先度を割り当て、ロールアウト前に条件の重複をテストします。
 - **PBRでポートを照合できると期待する。** 照合対象はサポートされているアドレスとプロトコルのフィールドであり、宛先ポートではありません。
 - **Packet Mirroringですべてのインターフェースがキャプチャされると考える。** VMが使用する各VPCネットワークインターフェースにポリシーがあることを確認します。
 - **Cloud IDSがパケットをブロックすると期待する。** ミラーリングされたトラフィックに対するマネージド検出として扱い、強制制御にはインライン制御を使用します。
+:::
 
-## 試験のポイント
+:::predict 決済処理業者は、限定された送信元と宛先のフローをインラインでブロックし、より広いワークロード範囲ではパッシブな脅威検出を必要としています。Cloud IDS が検出結果を報告しましたが、元の接続は成功しています。IDSの異常でしょうか。ブロックはどの制御が担うべきですか？
+この証拠は、ミラーリングされたトラフィックを分析して検出結果を報告する一方、インラインで破棄する位置にはならないCloud IDSのアウトオブバンド動作と一致します。パッシブな範囲にはCloud IDSを使い、限定フローの強制要件は承認済みインバンド検査設計など、サポートされるインラインアプライアンス経路に担わせます。テストフローで対象送信元インターフェース、対称なルート、アプライアンスの健全性を検証します。検出アラートをパケットがブロックされた証拠と取り違えないでください。
+:::
 
+:::exam-lens 試験のポイント
 - 要件がインラインでの許可またはブロック判定なのか、コピーのパッシブ分析なのかを判断します。
 - PBRのネクストホップが内部パススルーNetwork Load Balancerであることを特定します。
 - 複数NICアプライアンスにはゲストのルートポリシーと正しい戻り経路が必要だと認識します。
 - マネージドのCloud IDS検出と、カスタムのセルフマネージド検査アプライアンスを区別します。
 - VMの個別インターフェースも含め、ミラーリングポリシーのスコープとフィルターを確認します。
+:::
 
 ## まとめ
 

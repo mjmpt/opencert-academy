@@ -1,14 +1,37 @@
 ---
-exam: google-cloud-network-engineer
-lang: ja
 id: gcpnet-l-021
+exam: google-cloud-network-engineer
+exam_version: Course based on Professional Cloud Network Engineer exam guide v2.6
+objective_ids:
+- gcp-nw-3.3
+lang: ja
 title: Cloud DNS ゾーン、レコード、移行
 summary: ゾーンの可視性、権威の所有権、元に戻せる DNS 切り替えを計画します。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/dns/docs/overview
+  title: Cloud DNS overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Cloud DNS is a high-performance, resilient, global Domain Name System (DNS) service
+- url: https://cloud.google.com/dns/docs/zones
+  title: Create, modify, and delete zones (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Each managed zone that you create is associated with a Google Cloud project
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 SaaS の運用者が顧客向けサービスを新しいエンドポイントに移行する一方、プライベートユーザーとパブリックユーザーには異なる名前解決経路を維持します。デプロイレビューで、現在の名前解決の所有権とロールバック手順が不明確であることが判明しました。適切なクライアントから参照でき、安全に検証できる Cloud DNS の変更を設計する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -79,18 +102,22 @@ TTL の動作によって、クライアントごとに観測結果が異なる�
 | プライベートゾーン | バインドされた VPC ネットワークが内部名を必要とする | 認可されたネットワークと認可されていないネットワークからの名前解決 |
 | フォワーディングゾーン | 別のリゾルバーが引き続き権威を持つ | ターゲットへの到達性とサフィックスの適用範囲 |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - 内部アドレスをパブリックゾーンに公開する。内部レコードはプライベートビューに置き、パブリック応答をテストしてください。
 - プライベートゾーンを作成すればプライベート接続ができると思い込む。ルートとファイアウォールポリシーを別途確認してください。
 - 委任設定を確認せずに権威レコードを変更する。親と権威サーバーにクエリしてください。
 - AAAA など、別タイプにある古いレコードを無視する。名前全体とアプリケーションの動作を確認してください。
+:::
 
-## 試験のポイント
+:::predict 移行チケットでは、あるリゾルバーが `api.example.net` に新しいアドレスを返す一方、別のリゾルバーは古いアドレスを返し続けており、そのキャッシュ TTL はまだ期限切れになっていません。この情報だけで、権威 DNS レコードを直ちにロールバックすべきですか？
+この情報だけでは判断できません。まず権威サーバーの応答、2つ目のリゾルバーのキャッシュ、レコードの TTL を比較します。権威ゾーンが承認済みの新しい値を一貫して返し、再帰リゾルバーのキャッシュだけが TTL 内で古い場合は、期限切れを待って再テストします。権威サーバーの応答が異なる場合やレコードセットが誤っている場合は、移行を止めてゾーンを修正します。伝播の遅延をゾーン設定の誤りと取り違えないよう、クエリ名、リゾルバー、応答、時刻を記録してください。
+:::
 
+:::exam-lens 試験のポイント
 - パブリックゾーンとプライベートゾーンの可視性を区別する。
 - リゾルバーの所有関係に基づいてフォワーディングまたはピアリングを選択する。
 - 委任、TTL、ロールバックの確認を含む DNS 移行を計画する。
+:::
 
 ## まとめ
 

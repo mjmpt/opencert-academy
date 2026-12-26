@@ -1,14 +1,50 @@
 ---
-exam: google-cloud-network-engineer
-lang: ja
 id: gcpnet-l-034
+exam: google-cloud-network-engineer
+objective_ids:
+- gcp-nw-5.2
+lang: ja
 title: 階層的な証拠を使ってハイブリッド ネットワークの障害を診断する
 summary: VPN、BGP、フローログ、ファイアウォール、パケットの各証拠を関連付けて、ハイブリッド接続の障害箇所を特定します。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/network-connectivity/docs/vpn/concepts/overview
+  title: Cloud VPN overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - HA VPN is a high-availability (HA) Cloud VPN solution that lets you securely connect your on-premises network to your VPC network through
+    an IPsec VPN connection
+  - Network Topology is a visualization tool that shows the topology of your VPC networks
+- url: https://cloud.google.com/network-connectivity/docs/router/concepts/overview
+  title: Cloud Router overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Cloud Router overview
+  - BGP sessions
+- url: https://cloud.google.com/vpc/docs/flow-logs
+  title: VPC Flow Logs (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - VPC Flow Logs
+- url: https://cloud.google.com/vpc/docs/packet-mirroring
+  title: Packet Mirroring (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Packet Mirroring copies traffic from mirrored sources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Course based on Professional Cloud Network Engineer exam guide v2.6
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域病院から、スケジューリング アプリケーションが Google Cloud VPC 内のデータベースに断続的にしか接続できないと報告がありました。サイト間 VPN ダッシュボードでは 1 つのトンネルが確立済みと表示されていますが、アプリケーション チームは新しいオンプレミス サブネットからのタイムアウトを確認しています。ネットワーク エンジニアは、障害がトンネルの状態、ルート交換、パケット フィルタリング、アプリケーション パスのどこにあるかを特定し、保守レビューに必要な証拠を十分に保存する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -54,21 +90,71 @@ Network Topology は、VPC とハイブリッド接続の関係、および VPN 
 
 修正後は、元の送信元から同じテストを繰り返し、逆方向も確認します。観測期間中はトンネルとルートの状態を監視し、変更したルートまたはポリシー、テスト タプル、使用した証拠、アプリケーション所有者の確認を記録します。これにより、次の担当者は「VPN を修正した」という曖昧なメモではなく、正常な状態の基準を参照できます。
 
-## よくある落とし穴
+```oca-lab
+{
+  "id": "gcpnet-l-034-hybrid-evidence-branch",
+  "title": "病院接続の原因を切り分ける",
+  "start": "route",
+  "type": "branch",
+  "nodes": {
+    "route": {
+      "prompt": "10.61.7.24 からデータベースへの病院のテストがタイムアウトします。VPN と BGP は稼働中で、両方のルートテーブルに病院のプレフィックスがあります。オペレーターは次にどの証拠を突き合わせるべきですか？",
+      "choices": [
+        {
+          "label": "フローの証拠を収集する前に、VPN のルート優先度を上げ、両方のトンネル設定を変更する。",
+          "verdict": "avoid",
+          "outcome": "根拠のないルート変更は無関係なトラフィックを移動させるおそれがあります",
+          "explain": "選択されたルートが誤っていることを示す証拠はありません。優先度やトンネル設定を変える前に、現在の状態を保存し、実際の処理結果を特定します。"
+        },
+        {
+          "label": "正確な通信条件と UTC タイムスタンプでフローログとファイアウォールログを検索し、有効なポリシーを確認する。",
+          "verdict": "best",
+          "next": "policy",
+          "outcome": "次の確認でポリシーとワークロード障害を区別できます",
+          "explain": "ルートの証拠から、広告の欠落である可能性は低くなっています。記録を突き合わせることで、拒否されたか、トラフィックが宛先経路まで到達したかを確認できます。"
+        }
+      ]
+    },
+    "policy": {
+      "prompt": "該当するフローにファイアウォール拒否の記録があり、ルート状態は有効なままです。ポリシーを変更する前に何をすべきですか？",
+      "choices": [
+        {
+          "label": "データベースの所有者とともに、継承されたポリシーと VPC ポリシーの範囲、対象、方向、プロトコル、ポートを確認し、限定的な変更案を作成する。",
+          "verdict": "best",
+          "outcome": "実際のポリシー範囲に沿って拒否を扱います",
+          "explain": "拒否の記録から、現在の阻害要因がポリシーだと分かります。有効なポリシーと所有者の承認を確認すれば、過度に広い例外を避けられます。"
+        },
+        {
+          "label": "ファイアウォール拒否では常にパケットキャプチャが必要なので、病院の全トラフィックを無期限にミラーリングする。",
+          "verdict": "avoid",
+          "outcome": "キャプチャ範囲が証拠の必要性を超えています",
+          "explain": "ファイアウォールログですでに処理結果が分かっています。後からパケットの証拠が必要になった場合は、期間と保持計画を定め、承認済みの限定的なキャプチャを実施します。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning よくある落とし穴
 - **トンネルが稼働中ならエンドツーエンドでも成功していると判断する。** ルート交換、有効なルート、ポリシー、アプリケーション リスナーを確認します。
 - **BGP セッションの状態だけを確認する。** 学習、アドバタイズ、フィルタリング、選択された正確なプレフィックスを確認します。
 - **フローログに記録がなければパケットは存在しなかったと考える。** ロギング範囲、サンプリング、集約、クエリ範囲を確認します。
 - **選択されたパスを追跡する前にルートの優先度を変更する。** 現在のルート状態を保存し、まず実際の次ホップを特定します。
 - **制御せずに広範囲のパケット データをキャプチャする。** 承認済みの保持とアクセスのもとで、ソースと時間範囲を限定します。
 - **一方向の接続が戻った時点でインシデントを終了する。** 元のクライアントから応答パスとアプリケーション トランザクションをテストします。
+:::
 
-## 試験のポイント
+:::predict 対象VM、宛先、TCPポートを指定した Connectivity Test では、経路が利用可能とモデル化されています。報告された時間帯に Performance Dashboard はリージョン全体のレイテンシ上昇を示し、Network Topology には想定どおりの接続関係が表示されています。これでアプリケーションが正常と証明できますか。また、どの競合する説明を検証しますか？
+いいえ。モデル化された経路は、想定構成で到達可能であることを示しますが、実際のアプリケーションが要求を受け付けた証明にはなりません。レイテンシ上昇は性能問題を示唆しますが、アプリケーションのリスナー、ホストポリシー、ワークロードの飽和も考えられます。実要求と時刻をワークロード指標およびアプリケーションログと照合し、正常なエンドポイントと比較します。Topology ビューは状況把握に使い、フロー単位の証拠として扱わないでください。
+:::
 
+:::exam-lens 試験のポイント
 - IPsec トンネルの状態、BGP ルート交換、アプリケーションへの到達性を区別します。
 - 既知のフロー タプルとタイムスタンプを、フローログおよびファイアウォール ログ間で関連付けます。
 - パケット レベルの証拠が必要なときは Packet Mirroring を選び、その範囲を意図的に構成します。
 - 優先度やポリシーを変更する前に、順方向と戻り方向のルーティングを確認します。
+:::
 
 ## まとめ
 

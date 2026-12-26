@@ -29,9 +29,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A manufacturing site still uses a Classic VPN with static routes. A new audit asks for clearer failover behavior, but the site cannot tolerate a rushed gateway replacement. The engineer must understand Classic VPN routing modes and stage an HA VPN migration without confusing route exchange with encrypted tunnel state.
+:::
 
 ## What you need to know
 
@@ -77,21 +77,25 @@ Use tunnel status to confirm IPsec negotiation. Use Cloud Router status to confi
 
 For a Classic-only environment, keep the same layered method. Confirm the local and remote selectors or route-based ranges, verify the external address and forwarding rule configuration, and ensure the static route points to the intended tunnel. Check that firewall rules on both networks allow the tested protocol. A status check must be paired with traffic evidence. If a tunnel is down, first confirm endpoint addresses and IKE parameters, then inspect peer reachability and negotiated security parameters using the device's supported diagnostics.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Assuming Classic VPN has BGP because Cloud Router exists.** Classic VPN supports static routing modes; Cloud Router's BGP role is optional in that context.
 - **Changing the peer before the replacement path is ready.** Build and test the new design while retaining the current working path.
 - **Leaving duplicate routes without a preference plan.** Decide which route should carry traffic and how the old route will be removed.
 - **Testing only one traffic direction.** Verify return routing and selectors as well as the forward path.
 - **Treating a successful IPsec tunnel as a completed migration.** Check route exchange or static routes, firewall policy, and application health.
 - **Deleting the old gateway in the same cutover step.** Separate traffic migration from cleanup so rollback remains available.
+:::
 
-## Exam focus
+:::predict A Classic VPN inventory shows a healthy tunnel and static route, while a migration proposal assumes the same route behavior will appear automatically after moving to HA VPN. Is that assumption sufficient for approval?
+No. A healthy Classic VPN tunnel and its static route describe current state, not the target HA VPN routing design. Inventory peer configuration, address ranges, route ownership, and application dependencies. Plan the HA VPN gateways, tunnels, Cloud Router and BGP exchange, then validate routes in both directions during a controlled migration. Keep the existing path available until the new path and rollback criteria are verified.
+:::
 
+:::exam-lens Exam focus
 - Identify the static routing nature of Classic VPN and the BGP requirement for HA VPN.
 - Compare the gateway address and forwarding-rule responsibilities.
 - Plan a staged migration with explicit route ownership and rollback.
 - Diagnose the difference between tunnel establishment and usable application reachability.
+:::
 
 ## Summary
 

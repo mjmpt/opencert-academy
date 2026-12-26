@@ -1,13 +1,37 @@
 ---
-exam: google-cloud-network-engineer
-lang: ja
 id: gcpnet-l-015
+exam: google-cloud-network-engineer
+exam_version: Course based on Professional Cloud Network Engineer exam guide v2.6
+objective_ids:
+- gcp-nw-2.4
+lang: ja
 title: VPC ネイティブ GKE のアドレス範囲を計画する
 summary: 拡張を考慮しながら、GKE ノード、Pod、Service 用のサブネットのプライマリ範囲とセカンダリ範囲を割り当てます。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/kubernetes-engine/docs/concepts/alias-ips
+  title: VPC-native clusters
+  checked: '2026-12-13'
+  expect:
+  - Pod IP addresses are natively routable
+- url: https://cloud.google.com/kubernetes-engine/docs/how-to/private-clusters
+  title: Customize your network isolation in GKE
+  checked: '2026-12-13'
+  expect:
+  - Pod IP addresses and Service IP addresses come from two subnet secondary IP address ranges
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
+:::brief シナリオ
 あるメディア企業は、バッチ処理プラットフォームを Shared VPC 内の Standard GKE クラスタに移行しています。中央ネットワークチームがサブネット範囲を割り当て、プラットフォームチームがノードプールと Pod 密度を管理します。容量のレビューで、提案された Pod 範囲では計画されたノード数をサポートできないことが判明しました。そのため、クラスタ作成前に両チームで明確な割り当てと所有権のモデルが必要です。
+:::
 
 ## 知っておくべきこと
 ### VPC ネイティブ アドレス指定
@@ -46,18 +70,24 @@ Shared VPC では、ホスト プロジェクトが VPC とサブネットを所
 
 
 
-## よくある落とし穴
+:::warning よくある落とし穴
 - 現在実行中の Pod 数を基準に Pod 範囲のサイズを決める。容量は設定された上限に従い、ノードごとに予約されます。
 - Pod と Service の両方に同じセカンダリ範囲を再利用する。それぞれ別の範囲に割り当てます。
 - 接続済みネットワークを忘れる。ハイブリッド接続を通じて Pod 範囲が広告されたり、到達可能になったりすることがあります。
 - サブネットの総サイズをノードに使用できる容量と見なす。予約済みアドレスと計画中の拡張を考慮します。
 - Shared VPC のデフォルトがスタンドアロン VPC の動作と同じだと思い込む。ホスト サブネットの権限とサービス設定を確認します。
+:::
 
-## 試験の重点項目
+:::predict 予測される Pod の需要が残りの Pod 範囲を超えていますが、ノード容量には余裕があります。どのアドレスプールを拡張すべきでしょうか。
+Pod のセカンダリ範囲です。ノード容量やノード用プライマリ範囲を増やしても、Pod アドレスは増えません。サポートされる拡張を計画する前に、このセカンダリ範囲に対する割り当てと増加分を再計算します。
+:::
+
+:::exam-lens 試験の重点項目
 - VPC ネイティブ クラスタにおけるサブネットのプライマリ範囲とセカンダリ範囲の役割を見分ける。
 - ノード数とノードあたりの割り当ての前提から Pod アドレス容量を計算する。
 - Shared VPC と接続済みネットワーク全体で重複しない範囲を計画する。
 - プロビジョニング後にクラスタ構成とアドレス割り当てを確認する。
+:::
 
 ## まとめ
 - VPC ネイティブ クラスタでは、ノード、Pod、Service に VPC サブネット範囲を使用します。

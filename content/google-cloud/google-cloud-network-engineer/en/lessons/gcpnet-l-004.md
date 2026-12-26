@@ -30,8 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A media company reports that small API requests pass between Google Cloud and its data center, but large file transfers stall after a VPN redesign. A separate security ticket asks that selected traffic pass through a managed inspection appliance before reaching a legacy segment. The network team must check packet sizing and routing symmetry before changing production paths.
+:::
 
 ## What you need to know
 
@@ -84,20 +85,71 @@ During implementation, the team captures route state before and after the change
 | Policy-based route | Only selected traffic should use an appliance | Verify match conditions, priority, and supported next hop |
 | Direct route around inspection | Inspection is not required for that flow | Confirm the exception is approved and documented |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "mtu-appliance-review",
+  "type": "branch",
+  "title": "Review the media transfer path",
+  "start": "diagnose",
+  "nodes": {
+    "diagnose": {
+      "prompt": "Small requests pass; large transfers stall across a VPN. The inspection appliance records only one direction. Choose the next review action.",
+      "choices": [
+        {
+          "label": "Measure path MTU and tunnel overhead and compare both directions through the inspection appliance.",
+          "verdict": "best",
+          "outcome": "The team can distinguish packet size limits from asymmetric routing.",
+          "explain": "A one-sided capture makes appliance asymmetry plausible, while size-dependent failure supports an MTU hypothesis. Gather both forms of evidence before changing production.",
+          "next": "confirm"
+        },
+        {
+          "label": "Reduce the sender MTU and close the incident without checking the return path.",
+          "verdict": "avoid",
+          "outcome": "The missing direction remains unexplained.",
+          "explain": "A smaller MTU might mask one symptom while leaving the missing return path unresolved."
+        }
+      ]
+    },
+    "confirm": {
+      "prompt": "Both directions now traverse the appliance, and the measured path MTU is lower than the sender assumes. What should the change record require before closure?",
+      "choices": [
+        {
+          "label": "Accept small request success as proof that large transfers and appliance return routing are fixed.",
+          "verdict": "avoid",
+          "outcome": "Large transfers remain untested.",
+          "explain": "Small requests do not validate path MTU for large transfers, and they do not prove symmetric appliance routing."
+        },
+        {
+          "label": "Record both-direction appliance evidence and the measured path MTU, then require a controlled large-transfer retest.",
+          "verdict": "best",
+          "outcome": "The handoff records both the path correction and the size limit.",
+          "explain": "The measurements support two distinct causes; preserve both in the change record and verify the repaired end-to-end flow."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Google Cloud network administration exercise. Google Cloud is a trademark of Google LLC. OpenCert Academy is not affiliated with or endorsed by Google."
+}
+```
 
+:::warning Common pitfalls
 - **Increasing only the VPC MTU.** The smallest connected link still constrains the path.
 - **Testing only small packets.** Validate large transfers and the actual application protocol.
 - **Routing through an appliance in one direction.** Stateful inspection may fail on asymmetric traffic.
 - **Ignoring forwarding and health checks.** A route to an unready appliance can black-hole traffic.
 - **Changing broad route behavior for a narrow flow.** Scope and test the policy against known destinations.
+:::
 
-## Exam focus
+:::predict Small requests pass across the redesigned VPN, but large transfers stall. The VPC MTU is 1460 bytes and the appliance sees only one direction of the test flow. Which two findings should guide the change review?
+Treat the symptoms as evidence for both an end-to-end MTU mismatch and asymmetric appliance routing. Compare effective MTU and tunnel overhead across every segment, then confirm both directions traverse the intended appliance and return path. Change one controlled variable at a time and retest small and large flows.
+:::
 
+:::exam-lens Exam focus
 - Trace a packet-size problem across tunnel and network boundaries.
 - Recognize why small packets can pass while large transfers fail.
 - Select route or policy mechanisms for intentional appliance insertion.
 - Evaluate return-path symmetry, health, capacity, and failure behavior.
+:::
 
 ## Summary
 

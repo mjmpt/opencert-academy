@@ -45,9 +45,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A manufacturer connects its headquarters to a Google Cloud analytics VPC over redundant Interconnect attachments. Two acquired companies still host authoritative DNS on premises. Several projects also consume managed database services through private services access. A new application can resolve its cloud database name but cannot resolve a partner service, and large transfers stall over a VPN backup path. The design review must cover name resolution, allocated prefixes, MTU behavior, and what the organization means by encryption in transit.
+:::
 
 ## What you need to know
 
@@ -97,21 +97,72 @@ The VPN backup path has an unexplained throughput drop. Engineers compare the VP
 
 A change record includes the authoritative DNS owner, forwarding direction, VPC attachment, allocated service ranges, advertised prefixes, MTU values, encryption layer, and validation tests. This makes later multicloud expansion reviewable. When a new network is attached, IPAM overlap and DNS ownership are checked before route exchange is enabled.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "dns-forwarding-evidence",
+  "type": "branch",
+  "title": "Trace the database name query",
+  "start": "diagnose",
+  "nodes": {
+    "diagnose": {
+      "prompt": "Cloud resolves the database name, but a client query times out. The forwarding target route exists and the DNS server log has no query.",
+      "choices": [
+        {
+          "label": "Change the database IAM grant because the hostname is already present in DNS.",
+          "verdict": "avoid",
+          "outcome": "The DNS listener still receives no request.",
+          "explain": "IAM cannot explain a DNS query absent from the DNS server log."
+        },
+        {
+          "label": "Trace the forwarded DNS query to the target listener and check its return path.",
+          "verdict": "best",
+          "outcome": "The operator can identify where the DNS query stops.",
+          "explain": "No server log entry means the query may not reach the listener. Validate forwarding and DNS transport before the database layer.",
+          "next": "confirm"
+        }
+      ]
+    },
+    "confirm": {
+      "prompt": "The server log now records the query and returns the expected address, but the database connection still times out. What is the next layer to validate?",
+      "choices": [
+        {
+          "label": "Change the database IAM grant even though the remaining symptom is a network timeout.",
+          "verdict": "avoid",
+          "outcome": "The database path remains unverified after the permission change.",
+          "explain": "An IAM change cannot repair a transport timeout after DNS has returned the expected address."
+        },
+        {
+          "label": "Check database listener reachability and return routing from the cloud client after confirming the DNS response.",
+          "verdict": "best",
+          "outcome": "The team can test transport to the resolved database address.",
+          "explain": "The query now reaches DNS and returns the address, so the remaining timeout belongs to the application path."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Google Cloud network administration exercise. Google Cloud is a trademark of Google LLC. OpenCert Academy is not affiliated with or endorsed by Google."
+}
+```
 
+:::warning Common pitfalls
 - **Treating DNS peering as VPC connectivity.** It shares name resolution for a namespace, not packet routes.
 - **Assuming private services access is transitive.** Verify attachment and route advertisement for every hybrid path.
 - **Allocating a service range from unused space without an overlap check.** Include future subnets and connected networks in IPAM review.
 - **Testing only short packets.** Larger packets can expose a path MTU problem that small probes miss.
 - **Assuming Interconnect encrypts all traffic.** Select MACsec, HA VPN over Interconnect, or application TLS according to the required boundary.
 - **Configuring forwarding in only one direction.** Test queries initiated from both cloud and on-premises clients.
+:::
 
-## Exam focus
+:::predict Cloud clients resolve the data center database name, but queries time out. The forwarding target is reachable by route and the server log shows no query. What should the next check cover?
+Check the forwarding zone association and authorized VPC, the effective forwarding source and server allowlist, and firewall permission for both UDP and TCP port 53. Route reachability alone does not prove DNS queries reach the listener. Keep name resolution distinct from later database routing and authorization checks.
+:::
 
+:::exam-lens Exam focus
 - Choose Cloud DNS forwarding, inbound forwarding, and peering based on the authoritative namespace and query direction.
 - Reserve nonoverlapping producer ranges and account for private services access peering limitations.
 - Diagnose path MTU problems using encapsulation, ICMP behavior, and payload size.
 - Distinguish private connectivity from link-level, IP-layer, and application-layer encryption.
+:::
 
 ## Summary
 

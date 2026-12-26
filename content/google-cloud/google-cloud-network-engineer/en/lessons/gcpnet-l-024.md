@@ -29,9 +29,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A payment platform has two Interconnect paths into Google Cloud, but both terminate through the same customer edge router. After a maintenance incident exposed this shared dependency, the network lead asks whether the topology meets its recovery target. You must map failure domains, check the applicable availability requirements, and define a safe failover test.
+:::
 
 ## What you need to know
 
@@ -105,18 +105,68 @@ Include the customer router and provider handoff in the recovery diagram. Test r
 | BGP withdrawal and recovery test | Route convergence on surviving paths | Application recovery without an application check |
 | Current SLA eligibility review | Topology meets published service conditions | End-to-end service availability |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "gcpnet-024-interconnect-failure-domains",
+  "type": "branch",
+  "title": "Review Interconnect path independence",
+  "start": "start",
+  "nodes": {
+    "start": {
+      "prompt": "Two VLAN attachments use separate edge availability domains but share one customer router and power feed. What should the change review do first?",
+      "choices": [
+        {
+          "label": "Approve the design because two attachments always establish end-to-end independence.",
+          "verdict": "avoid",
+          "outcome": "Review Interconnect path independence: start decision 2 misses the evidence requirement",
+          "explain": "This overlooks the explicitly shared router and power dependency."
+        },
+        {
+          "label": "Map the end-to-end dependencies and record the router and power feed as common failure domains before accepting the availability claim.",
+          "verdict": "best",
+          "outcome": "Review Interconnect path independence: start decision 1 meets the evidence requirement",
+          "explain": "Attachment separation alone does not remove shared customer-side dependencies.",
+          "next": "validate"
+        }
+      ]
+    },
+    "validate": {
+      "prompt": "The service owner confirms the shared router is an accepted temporary limitation and requests a documented recovery plan. What evidence should close the review?",
+      "choices": [
+        {
+          "label": "Mark the service fully redundant because the attachments occupy distinct edge domains.",
+          "verdict": "avoid",
+          "outcome": "Review Interconnect path independence: validate decision 2 misses the evidence requirement",
+          "explain": "That claim contradicts the documented shared customer-side failure domain."
+        },
+        {
+          "label": "Record the dependency, owner, recovery steps, and validation criteria, then label the remaining availability gap for remediation.",
+          "verdict": "best",
+          "outcome": "Review Interconnect path independence: validate decision 1 meets the evidence requirement",
+          "explain": "The exception is explicit and has an owner and verifiable recovery criteria."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Equating two attachments with two physical paths. Map the actual shared failure domains.
 - Quoting an SLA without checking its eligible topology. Read the current requirements.
 - Validating only the forward route. Check the return path and application transaction.
 - Advertising broad prefixes during a test. Use an approved limited route set.
+:::
 
-## Exam focus
+:::predict Two VLAN attachments use separate edge availability domains, yet both depend on one customer router and one power feed. Does the attachment count establish the intended high availability?
+No. The shared router and power feed remain common failure domains. Map the full path from customer equipment through provider edge, attachment, Cloud Router, and workload before accepting the design. Separate attachments improve availability only when their dependencies are sufficiently independent for the target. Record the single-router dependency and resolve it with the customer network owner, or document the accepted service limitation.
+:::
 
+:::exam-lens Exam focus
 - Relate availability targets to supported topology requirements.
 - Distinguish Google service commitments from end-to-end availability.
 - Test route exchange, failure, and restoration under change control.
+:::
 
 ## Summary
 
