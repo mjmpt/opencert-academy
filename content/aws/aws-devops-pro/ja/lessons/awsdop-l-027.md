@@ -1,14 +1,39 @@
 ---
-exam: aws-devops-pro
-lang: ja
 id: awsdop-l-027
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-4-3
+lang: ja
 title: アカウント間で運用イベントをルーティングする
 summary: イベントプロデューサーと運用コンシューマーを分離するEventBridgeルーティングを設計します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain4.html
+  title: DOP-C02 Domain 4 task statements (AWS)
+  checked: '2026-12-13'
+  expect:
+  - Automate monitoring and event management of complex environments
+  - Event-driven, asynchronous design patterns
+- url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html
+  title: What Is Amazon EventBridge? (AWS)
+  checked: '2026-12-13'
+  expect:
+  - loosely-coupled software systems
+  - zero or more targets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 小売プラットフォームでは、6つのAWSアカウントで注文サービスを運用しています。各チームが独自のアラートLambdaを作成しているため、インシデントルールを何度もコピーして更新する必要があります。運用グループは、アプリケーションチーム同士を依存させずに、対応担当者への通知と作業項目の作成ができる、管理された単一のイベント経路を必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -65,21 +90,71 @@ EventBridge Pipesは別の形式の処理に対応します。パイプは1つ�
 | 配信前のフィルタリングと変換 | ルールパターンとターゲット入力変換 | フィルタリング、エンリッチメント、変換 |
 | アカウント間イベントの一元受信 | 一般的なイベントバス設計 | ターゲットとしてバスに送信可能 |
 
-## よくある落とし穴
+:::predict ワークロードアカウントはデプロイイベントを運用バスへ発行しルールも一致しますが、チケットターゲットに新作業項目がありません。運用担当者はどこを調べますか？
+イベントパターンとは別にターゲット配信状態と権限を確認します。ターゲットロール/リソースポリシー、呼び出し失敗記録、設定済みdead-letter先を調べます。ルール一致は振り分け対象として選ばれたことを示すだけで、チケットシステムで完了した証明ではありません。
+:::
 
+```oca-lab
+{
+  "id": "awsdop-027-branch",
+  "type": "branch",
+  "title": "イベント配送を確認する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "EventBridge ルールはデプロイイベントに一致しますが運用ターゲットに完了作業項目がありません。担当者は何を調べますか？",
+      "choices": [
+        {
+          "label": "より多くのデプロイイベントに一致するようイベントパターンを広げる。",
+          "verdict": "avoid",
+          "outcome": "より多くのイベントがターゲットに届かないまま一致する可能性があります。",
+          "explain": "観測イベントは既に一致しています。ルール拡張では権限/配信失敗が未解決です。"
+        },
+        {
+          "label": "ターゲット権限と配信失敗を確認し、失敗先設定と後続処理完了も調べる。",
+          "verdict": "best",
+          "outcome": "配信がどこで止まったか特定できる。",
+          "explain": "一致はイベント選択を示します。呼び出し成功はターゲット権限/失敗記録で確認します。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "ターゲット呼び出しは成功しましたがチケットシステムに作業項目がありません。担当者は次に何を確認しますか？",
+      "choices": [
+        {
+          "label": "ターゲット呼び出しとは別に下流の受領確認と完了を確認する。",
+          "verdict": "best",
+          "outcome": "欠落箇所を後続処理に限定できる。",
+          "explain": "受領確認と作成チケットで受信側処理の完了を確認します。"
+        },
+        {
+          "label": "呼び出し成功をチケット作成の証明とみなす。",
+          "verdict": "avoid",
+          "outcome": "呼び出しは後続完了を確認しません。",
+          "explain": "ターゲットが要求を受け取ってもチケット作成手順は失敗し得ます。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **ルールへの一致を処理の成功と見なす。** ターゲットの失敗と下流処理の完了を別々に追跡します。
 - **広範な発行権限を付与する。** バスポリシーを必要なアカウントとイベントクラスに限定します。
 - **例のペイロードがどこでも共通だと思い込む。** サービスとリージョンから実際のイベントを取得してテストします。
 - **すべてのイベントをページ通知に送る。** 対応が必要な条件に絞り、通常のレコードは別の経路に送ります。
 - **重複を無視する。** コンシューマーを冪等にするか、安定したイベント識別子で重複排除します。
 - **失敗した配信の担当者を決めない。** デッドレターキューにアラームを設定し、再実行手順を定義します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 多対多のルーティングにはバス、ポイントツーポイントの統合にはパイプを選びます。
 - イベントパターンがイベントを選択し、ターゲットが下流処理を行うことを説明します。
 - イベントバスと宛先の両方で必要な権限を特定します。
 - 再試行、永続的なバッファリング、監視可能な障害を備えた非同期処理を設計します。
+:::
 
 ## まとめ
 

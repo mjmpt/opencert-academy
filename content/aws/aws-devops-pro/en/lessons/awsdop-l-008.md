@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail platform runs a customer API on an EC2 Auto Scaling group, an ECS service, and a Lambda function. A release caused increased errors, and the team discovered that each platform had a different traffic-shift mechanism. The release manager needs choices that limit impact, define health evidence, and provide a rollback path across these platforms.
+:::
 
 ## What you need to know
 
@@ -93,22 +93,30 @@ Test rollback outside production. Include health checks, routing, data compatibi
 
 
 
-## Common pitfalls
+### Platform-specific rollout evidence
 
+A service update contains an EC2 application change and a container task definition change. The team defines a health signal for each target: instance health and application checks for EC2, and task health plus service-level request results for the container service. Deployment progression waits for the relevant signal rather than assuming that a successful API response means the new code is healthy. The change owner also confirms the rollback path before starting. If the container health check fails while EC2 remains healthy, the container rollout pauses or rolls back according to its deployment configuration. The evidence is kept separate because each platform reports different states and has different recovery behavior. A shared dashboard can summarize both, but the underlying gate must preserve the meaning of each platform’s status.
+
+:::predict Evidence: An EC2 rollout reports healthy instances while a container task health check is failing in the same service release. Should the team use the EC2 health result to authorize the full rollout?
+No. Evaluate health using the signal for each platform and stop the affected rollout until its service-specific health check passes or the deployment is rolled back.
+:::
+
+:::warning Common pitfalls
 - **Choosing a strategy by name alone.** Check platform-specific behavior, capacity, and success criteria.
 - **Assuming rollback reverses data changes.** Plan for schema and external side-effect compatibility.
 - **Using weak or unversioned health signals.** Make alarms identify the release being evaluated.
 - **Treating a Lambda weight as an exact request count.** Routing is probabilistic, especially at low volume.
 - **Updating EC2 hosts without checking agent and hook health.** Validate deployment prerequisites before rollout.
 - **Removing the old environment immediately.** Retain a known-good rollback target for the defined observation window.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare mutable in-place changes with immutable replacement environments.
 - Select EC2, ECS, or Lambda deployment controls appropriate to the target compute platform.
 - Relate canary, linear, and all-at-once traffic behavior to risk and observation needs.
 - Identify the role of health alarms, deployment permissions, and agents in a safe rollout.
 - Account for storage and data compatibility when planning rollback.
+:::
 
 ## Summary
 

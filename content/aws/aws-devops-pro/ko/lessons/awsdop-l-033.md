@@ -1,13 +1,43 @@
 ---
-exam: aws-devops-pro
-lang: ko
 id: awsdop-l-033
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-5-3
+lang: ko
 title: EC2 연결 가능성을 장애 계층별로 진단하기
 summary: 호스트, 인스턴스, 애플리케이션 증상을 구분한 다음, 인스턴스를 변경하기 전에 증거를 수집합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain5.html
+  title: DOP-C02 Domain 5 task statements
+  checked: '2026-12-13'
+  expect:
+  - Troubleshoot system and application failures
+- url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html
+  title: Status checks for Amazon EC2 instances
+  checked: '2026-12-13'
+  expect:
+  - system status checks
+  - instance status checks
+- url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-console.html
+  title: EC2 instance console
+  checked: '2026-12-13'
+  expect:
+  - serial console
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
+:::brief 시나리오
 물류 회사에서 Linux 애플리케이션 호스트가 릴리스 직후 요청을 받지 못하기 시작했다고 보고합니다. EC2 콘솔에는 인스턴스가 계속 실행 중으로 표시되지만, 상태 대시보드에는 장애가 보고됩니다. 운영 엔지니어는 재부팅으로 진단 증거가 사라지기 전에 문제가 AWS 호스트, 게스트 운영 체제, 네트워크 경로 또는 애플리케이션 중 어디에 있는지 판단해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -60,21 +90,25 @@ aws ec2 describe-instance-status \
 
 상태 확인을 변경한 후에는 대상이 안정적인지 판단할 수 있을 만큼 충분한 요청을 관찰합니다. 지속적인 장애를 감추기 위해 대상을 반복적으로 등록 해제하고 다시 등록하지 마세요. 트래픽을 전환한다면 남은 용량으로 부하를 감당할 수 있는지 확인합니다. 인시던트 검토에서 특정 위치에 국한된 네트워크 또는 배포 패턴을 식별할 수 있도록 영향을 받은 가용 영역과 대상 상태를 기록합니다.
 
-## 일반적인 실수
+:::predict 한 서비스에서 배포 후 지연 시간이 증가했지만 종속 서비스는 정상입니다. 롤백 여부는 무엇을 기준으로 판단해야 할까요?
+배포 시간과 요청 지연 및 오류를 연관 분석한 다음 변경된 버전이 성능 저하를 일으켰는지 확인합니다.
+:::
 
+:::warning 일반적인 실수
 - **실행 중을 정상 상태와 동일시하기.** 인스턴스 연결 가능성과 애플리케이션 동작을 각각 확인합니다.
 - **모든 상태 확인 실패를 동일하게 취급하기.** 실패한 계층에 맞춰 조사합니다.
 - **증거를 수집하기 전에 재부팅하기.** 가능한 경우 로그, 상태 및 변경 컨텍스트를 수집합니다.
 - **콘솔 출력이 완전하다고 가정하기.** 다른 로그와 함께 하나의 증거 출처로 사용합니다.
 - **서로 다른 호스트를 비교하기.** 동일한 역할과 트래픽 경로를 가진 정상 피어를 선택합니다.
 - **EC2 복구에서 조사를 끝내기.** 조치 후 애플리케이션과 종속성을 확인합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - AWS 호스트, 게스트, 스토리지, 네트워크 및 애플리케이션 증상을 구분합니다.
 - 실패한 계층에 맞는 증거 출처를 선택합니다.
 - 최근 변경 사항을 평가하고 동등한 리소스를 비교합니다.
 - 인스턴스 수준 조치 후 서비스가 복구되었는지 확인합니다.
+:::
 
 ## 요약
 

@@ -1,14 +1,42 @@
 ---
-exam: aws-devops-pro
-lang: zh-hans
 id: awsdop-l-008
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-4
+lang: zh-hans
 title: 按平台选择部署策略
 summary: 将流量切换行为、健康证据和回滚设计与 EC2、ECS 和 Lambda 相匹配。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain1.html
+  title: 'DOP-C02 Domain 1: SDLC Automation'
+  checked: '2026-12-13'
+  expect:
+  - Implement deployment strategies for instance, container, and serverless environments
+- url: https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html
+  title: Working with deployment configurations in CodeDeploy
+  checked: '2026-12-13'
+  expect:
+  - minimum healthy hosts
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuring-alias-routing.html
+  title: Implement Lambda canary deployments using a weighted alias
+  checked: '2026-12-13'
+  expect:
+  - distribute the traffic between the two function versions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某零售平台在 EC2 Auto Scaling 组、ECS 服务和 Lambda 函数上运行客户 API。一次发布导致错误增多，团队发现每个平台的流量切换机制都不相同。发布经理需要为这些平台选择能够限制影响、明确健康证据并提供回滚路径的方案。
+:::
 
 ## 需要掌握的知识
 
@@ -65,22 +93,30 @@ aws lambda update-alias \
 
 
 
-## 常见陷阱
+### 特定平台的发布证据
 
+一次服务更新包含 EC2 应用程序变更和容器任务定义变更。团队为每类目标定义健康信号：EC2 使用实例健康状态和应用检查；容器服务使用任务健康状态和服务级请求结果。部署推进要等待相关信号，而不能假设 API 响应成功就代表新代码健康。变更负责人还会在开始前确认回滚路径。如果容器健康检查失败而 EC2 仍健康，则根据部署配置暂停或回滚容器发布。证据分开保留，因为每个平台报告的状态不同，恢复行为也不同。共享仪表板可以汇总两者，但底层关卡必须保留每个平台状态的含义。
+
+:::predict 证据：同一服务发布中，EC2 发布报告实例健康，但容器任务健康检查失败。团队能否依据 EC2 健康结果批准完整发布？
+不能。使用各平台对应的信号分别评估健康状况，并暂停受影响的发布，直到该服务专属健康检查通过或部署已回滚。
+:::
+
+:::warning 常见陷阱
 - **只根据策略名称作出选择。** 检查平台特定行为、容量和成功条件。
 - **认为回滚会撤销数据变更。** 规划架构兼容性和外部副作用兼容性。
 - **使用薄弱或未标明版本的健康信号。** 让警报能够识别正在评估的发布版本。
 - **将 Lambda 权重视为精确的请求数量。** 路由采用概率分配，流量较低时尤其如此。
 - **更新 EC2 主机时不检查代理和钩子的运行状况。** 在推出前验证部署的前置条件。
 - **立即移除旧环境。** 在规定的观察窗口内保留一个已知良好的回滚目标。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 比较可变的原地变更与不可变的替换环境。
 - 根据目标计算平台选择合适的 EC2、ECS 或 Lambda 部署控制方式。
 - 将金丝雀、线性和一次性流量切换行为与风险及观察需求联系起来。
 - 识别运行状况警报、部署权限和代理在安全发布中的作用。
 - 规划回滚时考虑存储和数据兼容性。
+:::
 
 ## 总结
 

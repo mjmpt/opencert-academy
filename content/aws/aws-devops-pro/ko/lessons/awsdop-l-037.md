@@ -1,14 +1,45 @@
 ---
-exam: aws-devops-pro
-lang: ko
 id: awsdop-l-037
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-6-2
+lang: ko
 title: 계정 전반의 보안 제어 자동화
 summary: 위임 관리, AWS Config, 단계적 수정 조치를 활용해 조직 전체에 보안 기준을 적용합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain6.html
+  title: DOP-C02 Domain 6 task statements
+  checked: '2026-12-13'
+  expect:
+  - Automating the application of security controls in multi-account and multi-Region environments
+  - Combining security controls to apply defense in depth
+- url: https://docs.aws.amazon.com/config/latest/developerguide/remediation.html
+  title: Remediating noncompliant resources with AWS Config
+  checked: '2026-12-13'
+  expect:
+  - AWS Config applies remediation using AWS Systems Manager Automation documents
+  - You can also create and associate custom automation documents
+- url: https://docs.aws.amazon.com/securityhub/latest/userguide/orgs-policies-and-central-config.html
+  title: Declarative policies and central configuration in Security Hub CSPM
+  checked: '2026-12-13'
+  expect:
+  - The two mechanisms are mutually exclusive
+  - move from central configuration to declarative policies
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 의료 소프트웨어 제공업체가 개발, 프로덕션, 공유 서비스 전반에 걸쳐 AWS 계정 40개를 운영할 정도로 성장했습니다. 계정마다 보안 기준이 다르며, 새 계정에서 필수 제어가 활성화되기까지 며칠이 걸리기도 합니다. 보안 팀은 중앙에서 할당하는 제어, 리소스 규정 준수에 대한 증거, 그리고 알려진 일부 잘못된 구성에 대한 안전한 수정을 필요로 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -56,22 +87,71 @@ Macie 조사 결과가 발생하면 인시던트 대기열이 버킷과 객체 �
 
 리전을 확장할 때 팀은 서비스 사용 가능 여부와 계정 옵트인 상태를 확인하고, 선택한 리전을 구성한 다음, 조직 정책이 해당 리전을 포함하는지 확인합니다. 그런 다음 Config 레코더 상태와 조사 결과 집계를 검증합니다. 홈 리전의 콘솔에 표시되는 초록색 상태만으로 연결된 리전과 새로 생성된 계정에 동일한 제어가 적용되었다고 입증하기에는 부족합니다. 계정과 리전 매트릭스를 사용한 다음, 실제 리소스 평가를 표본 검사하세요.
 
-## 흔한 문제
+:::predict 새 계정에 기준 구성과 Config 준수 기록이 없습니다. 집계기 화면이 비어 있으면 준수 상태가 입증되나요?
+아니요. 소스 계정에서 등록, 할당, 기록, 규칙 배포를 확인한 다음 데이터 전달을 검증합니다.
+:::
+```oca-lab
+{
+  "id": "awsdop-37-branch-01",
+  "type": "branch",
+  "title": "계정 온보딩 확인",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "새 계정에 할당된 기준 구성이나 Config 데이터가 없습니다. 먼저 무엇을 해야 할까요?",
+      "choices": [
+        {
+          "label": "등록 및 기준 구성 할당을 확인한 다음 해당 소스 계정의 기록과 규칙을 점검합니다.",
+          "verdict": "best",
+          "outcome": "온보딩 공백을 소스에서 확인합니다.",
+          "explain": "집계기는 데이터를 보고하지만 제어 기능을 배포하지는 않습니다.",
+          "next": "second"
+        },
+        {
+          "label": "집계기 화면이 비어 있는 것을 준수 증거로 간주합니다.",
+          "verdict": "avoid",
+          "outcome": "관측되지 않은 계정에는 준수 증거가 없습니다.",
+          "explain": "데이터가 없으면 소스 측을 확인해야 합니다."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "기준 구성이 할당되고 기록이 시작되었습니다. 집계가 작동함을 무엇으로 입증할 수 있을까요?",
+      "choices": [
+        {
+          "label": "계정과 리전의 최신 규칙 평가를 해당 집계기 항목과 대조합니다.",
+          "verdict": "best",
+          "outcome": "운영자가 소스와 보고 경로를 검증합니다.",
+          "explain": "특정 평가를 대조하면 최신 증거가 중앙 화면에 도달했음을 확인할 수 있습니다."
+        },
+        {
+          "label": "조직에 계정 이름이 표시되는 것만 신뢰합니다.",
+          "verdict": "avoid",
+          "outcome": "준수 보고는 아직 검증되지 않았습니다.",
+          "explain": "조직에 계정이 속해 있다고 해서 규칙 실행이나 결과 집계가 입증되지는 않습니다."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 흔한 문제
 - **보안 대시보드가 전체 제어 플레인이라고 간주합니다.** Config 기록, 조직 할당, 리소스 범위를 각각 확인하세요.
 - **결과를 테스트하기 전에 자동 수정을 활성화합니다.** 처음에는 수동으로 시작한 뒤, 범위가 좁고 되돌릴 수 있는 사례를 자동화하세요.
 - **오래된 규정 준수 데이터를 무시합니다.** 서비스 중단을 일으킬 수 있는 조치를 수행하기 전에 대상을 다시 확인하세요.
 - **자동화에 광범위한 관리자 액세스 권한을 부여합니다.** 해당 문서에 필요한 API 작업만 수행하도록 역할 범위를 제한하세요.
 - **Security Hub 관리 모델을 혼용합니다.** 마이그레이션 경로를 따르고 레거시 중앙 구성과 선언적 정책이 공존한다고 가정하지 마세요.
 - **Macie가 탐지된 데이터 노출을 수정한다고 가정합니다.** 조사 결과를 담당자에게 전달하고, 검색 기능을 명시적인 액세스 및 보호 제어와 함께 사용하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 다중 계정 조직을 위한 중앙 계정 및 리전 제어를 선택합니다.
 - Security Hub CSPM 조사 결과와 AWS Config 기록 및 평가를 구분합니다.
 - 위험과 예측 가능성을 기준으로 수동 또는 자동 수정을 선택합니다.
 - Systems Manager Automation이 Config 수정을 실행하는 방식을 파악합니다.
 - 심층 방어를 위해 네트워크, 구성, 데이터 검색 제어를 결합합니다.
+:::
 
 ## 요약
 

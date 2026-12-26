@@ -1,14 +1,42 @@
 ---
-exam: aws-devops-pro
-lang: ja
 id: awsdop-l-008
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-4
+lang: ja
 title: プラットフォームに応じたデプロイ戦略を選択する
 summary: ロールアウトの動作、健全性を示す証拠、ロールバック設計を、EC2、ECS、Lambda に合わせます。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain1.html
+  title: 'DOP-C02 Domain 1: SDLC Automation'
+  checked: '2026-12-13'
+  expect:
+  - Implement deployment strategies for instance, container, and serverless environments
+- url: https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html
+  title: Working with deployment configurations in CodeDeploy
+  checked: '2026-12-13'
+  expect:
+  - minimum healthy hosts
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuring-alias-routing.html
+  title: Implement Lambda canary deployments using a weighted alias
+  checked: '2026-12-13'
+  expect:
+  - distribute the traffic between the two function versions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 小売プラットフォームでは、EC2 Auto Scaling グループ、ECS サービス、Lambda 関数上で顧客向け API を実行しています。リリースによってエラーが増加し、チームはプラットフォームごとにトラフィックの切り替え方法が異なることに気付きました。リリースマネージャーは、影響を限定し、健全性を示す証拠を定義し、これらのプラットフォーム全体でロールバックの経路を確保できる選択肢を必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -65,22 +93,30 @@ aws lambda update-alias \
 
 
 
-## よくある落とし穴
+### プラットフォーム固有の展開証拠
 
+サービス更新にはEC2 アプリケーション変更とコンテナタスク定義変更が含まれます。チームは各対象に健全性信号を定義します。EC2ではインスタンス健全性とアプリケーション確認、コンテナサービスではタスク健全性とサービス水準のリクエスト結果です。デプロイ進行は関連信号を待ち、API応答成功だけで新コードが健全と仮定しません。開始前に変更担当者はロールバック経路も確認します。EC2は正常でもコンテナ健全性確認が失敗するならデプロイ設定に従いコンテナ展開を一時停止またはロールバックします。各プラットフォームの状態の意味と復旧挙動が異なるため証拠を分けます。共通ダッシュボードに要約しても、基盤となる判定条件では各プラットフォームの状態の意味を保ちます。
+
+:::predict 証拠: 同じサービスリリースでEC2 展開は正常インスタンスを報告しますがコンテナタスク健全性確認は失敗しています。チームはEC2 健全性結果を使って展開全体を承認すべきですか？
+いいえ。各プラットフォームに対応する信号で健全性を評価し、サービス固有健全性確認に合格するかデプロイをロールバックするまで影響範囲の展開を停止します。
+:::
+
+:::warning よくある落とし穴
 - **名前だけで戦略を選ぶ。** プラットフォーム固有の動作、キャパシティ、成功条件を確認します。
 - **ロールバックでデータ変更も元に戻ると思い込む。** スキーマと外部への副作用の互換性を計画します。
 - **弱い、またはバージョンを識別できない健全性シグナルを使う。** 評価対象のリリースをアラームで特定できるようにします。
 - **Lambda の重みを正確なリクエスト数として扱う。** ルーティングは確率的であり、特に呼び出し量が少ない場合にばらつきます。
 - **エージェントとフックの健全性を確認せずに EC2 ホストを更新する。** ロールアウト前にデプロイの前提条件を検証します。
 - **古い環境をすぐに削除する。** 定義した監視期間中、正常と確認済みのロールバック先を保持します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ミュータブルなインプレース変更と、イミュータブルな置き換え環境を比較する。
 - 対象のコンピューティングプラットフォームに適した EC2、ECS、Lambda のデプロイ制御を選択する。
 - カナリア、リニア、一括のトラフィック動作をリスクと監視要件に関連付ける。
 - 安全なロールアウトにおける健全性アラーム、デプロイ権限、エージェントの役割を特定する。
 - ロールバックを計画する際にストレージとデータの互換性を考慮する。
+:::
 
 ## まとめ
 

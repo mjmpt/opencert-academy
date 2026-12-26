@@ -39,9 +39,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company sees a slow rise in image-processing latency every weekday afternoon. A fixed alarm threshold has not fired because the baseline is already higher during that period, yet the support queue shows growing delays. The operations engineer needs to identify when behavior departs from its normal pattern and verify the affected job types in logs before paging the storage team.
+:::
 
 ## What you need to know
 
@@ -91,21 +91,25 @@ The team reviews the anomaly alarm's history and the event timeline together. It
 
 Before closing the incident, the engineer verifies whether logs continued arriving throughout the event. A gap in one log stream prompts a check of the agent status and ingestion permissions. The team records its query, dashboard period, alarm state changes, affected Region, and release identifier. The follow-up task adds a bounded job class dimension to the latency metric and defines an owner for changes to its schema.
 
-## Common pitfalls
+:::predict A weekday afternoon latency metric rises above its anomaly band, but request volume also doubled during a planned campaign and the error rate is unchanged. Should the on-call engineer page the storage team?
+Not from the anomaly alone. Compare latency by workload class and release, inspect queue age and storage signals, and check the campaign context. Escalate to storage only if correlated evidence points there; the model flags deviation, not cause or business impact.
+:::
 
+:::warning Common pitfalls
 - **Treating anomaly detection as a business rule.** Validate an unusual metric against service objectives and release context.
 - **Raising a static threshold to silence recurring alerts.** Check whether a baseline model or a better normalized metric fits the workload.
 - **Assuming the alarm explains root cause.** Use logs, traces, and audit evidence to test possible causes.
 - **Reading an empty query as proof of no events.** Confirm groups, time range, schema, account, Region, and access.
 - **Comparing averages without distribution context.** Check tail latency or class-specific behavior when a small group can cause impact.
 - **Ignoring missing metric points.** Verify collection and delivery health before interpreting the gap.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish a known operational threshold from a learned expected range.
 - Use anomaly detection as a signal for investigation, not proof of failure.
 - Analyze log fields over a relevant time window to test a telemetry hypothesis.
 - Check collection gaps and metric dimensions before concluding that a workload is healthy.
+:::
 
 ## Summary
 

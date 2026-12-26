@@ -41,9 +41,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A financial analytics service operates in one AWS Region and serves customers in several countries. Its business impact analysis states that a full regional failure must not lose more than fifteen minutes of committed data, and customer traffic should return within two hours. The current system has a warm application stack in another Region, but nobody has tested database promotion, DNS behavior, or whether the secondary environment has enough capacity. The architecture team must decide how to validate the recovery model and avoid confusing high availability with disaster recovery.
+:::
 
 ## What you need to know
 
@@ -88,22 +88,26 @@ During a quarterly exercise, the team uses a controlled test hostname and repres
 
 The team also tests failback separately. Failback can require copying newer data back, changing writer roles, draining traffic, and monitoring for errors. It should not be an automatic reversal triggered merely because the primary Region appears reachable again. The recovery owner decides when the original environment is safe and current enough to resume production.
 
-## Common pitfalls
+:::predict The secondary Region has a warm application stack, but the latest restore exercise took three hours and recovered data was older than the stated fifteen-minute limit. Is the current design within the business objectives?
+No. The observed recovery exceeds both the two-hour service restoration target and the maximum data loss interval. Identify whether the gap comes from backup frequency, replication lag, capacity startup, dependencies, or the runbook. Update the recovery pattern or operating procedure, then repeat a timed exercise that measures committed-data age and customer-visible service restoration. DNS configuration alone cannot make an unready application or stale data meet either objective.
+:::
 
+:::warning Common pitfalls
 - **Using RTO and RPO as labels only.** Measure end-to-end recovery and actual data age during exercises.
 - **Assuming warm standby meets an objective by definition.** Verify its capacity, data freshness, and promotion steps.
 - **Switching DNS before the data service is ready.** Put database and application readiness gates before routing changes.
 - **Depending on primary-Region resources during failover.** Replicate artifacts, secrets, and operational dependencies needed by the secondary.
 - **Forgetting resolver and connection caching.** Measure client-visible traffic movement instead of assuming instant DNS convergence.
 - **Automatically failing back when the primary returns.** Reconcile data and authorize a controlled return procedure.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Interpret RTO and RPO as measurable recovery requirements.
 - Compare backup and restore, pilot light, warm standby, and active-active patterns.
 - Identify dependencies that can invalidate a secondary Region during an outage.
 - Place health validation and data readiness before traffic failover.
 - Treat failback and recovery testing as explicit parts of the operational plan.
+:::
 
 ## Summary
 

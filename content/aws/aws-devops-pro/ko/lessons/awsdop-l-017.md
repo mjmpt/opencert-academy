@@ -1,14 +1,47 @@
 ---
-exam: aws-devops-pro
-lang: ko
 id: awsdop-l-017
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-3-1
+lang: ko
 title: AZ 간 애플리케이션 및 데이터베이스 가용성
 summary: 비즈니스 복구 요구 사항에 맞게 설계를 조정하면서 애플리케이션 및 데이터베이스 경로의 특정 AZ에 종속된 단일 장애 지점을 제거합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain3.html
+  title: 'Content Domain 3: Resilient Cloud Solutions'
+  checked: '2026-12-13'
+  expect:
+  - Configuring applications and related services to support multiple Availability Zones and AWS Regions
+- url: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html
+  title: What is an Application Load Balancer?
+  checked: '2026-12-13'
+  expect:
+  - Elastic Load Balancing automatically distributes your incoming traffic across multiple targets
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html
+  title: Configuring and managing a Multi-AZ deployment for Amazon RDS
+  checked: '2026-12-13'
+  expect:
+  - A Multi-AZ DB instance deployment has one standby DB instance that provides failover support, but doesn’t serve read traffic
+- url: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html
+  title: Health checks for Application Load Balancer target groups
+  checked: '2026-12-13'
+  expect:
+  - If a target group contains only unhealthy registered targets, the load balancer routes requests to all those targets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 전국 소매업체가 Amazon RDS 데이터베이스를 백엔드로 사용하는 결제 API를 운영합니다. 한 Availability Zone에서 유지 관리 작업이 진행되는 동안 애플리케이션 계층과 데이터베이스 엔드포인트가 단일 AZ 구성 요소로 취급되어 해당 AZ의 고객에게 오류가 발생합니다. 서비스 책임자는 AZ 장애에 대해 4시간 복구 시간 목표를 충족하고, 개별 애플리케이션 호스트가 비정상 상태가 되어도 일반 트래픽을 계속 처리해야 합니다. 비즈니스 영향 분석에 따르면 현재는 완전한 다중 리전 설계가 필요하지 않습니다.
+:::
 
 ## 알아야 할 내용
 
@@ -54,22 +87,71 @@ ALB 대상 그룹은 프로세스가 의도된 요청 유형을 처리할 수 �
 
 승인 전에 책임자는 남은 AZ의 할당량, 서브넷, 보안 그룹, 라우팅 및 종속성을 확인합니다. 컴퓨팅 인스턴스만 여러 AZ에 걸쳐 있고 필요한 데이터베이스, 파일 공유 또는 아웃바운드 종속성이 한 AZ에 묶여 있다면 복원력이 있는 설계가 아닙니다. 어떤 제어가 자동으로 작동하고 어떤 제어에 운영자 조치가 필요한지 문서화하세요. 이러한 구분을 통해 복구 시간을 현실적으로 추정할 수 있습니다.
 
-## 흔히 저지르는 실수
+:::predict 애플리케이션 로드 밸런서는 두 가용 영역의 대상이 정상이라고 보고하지만 계획된 유지 관리 동안 RDS 데이터베이스는 단일 가용 영역으로 구성됩니다. 정상 대상 수가 명시된 가용 영역 복구 목표를 충족하나요?
+아니요. 대상 상태는 애플리케이션 엔드포인트를 나타낼 뿐 데이터베이스 사용 가능성을 나타내지 않습니다. 복구 목표에 따라 데이터베이스 배포와 장애 조치 동작을 확인하고 장애 조치 후 애플리케이션이 데이터베이스 엔드포인트에 다시 연결되는지 테스트합니다. 유지 관리 연습 중 연결 재시도 동작과 종단 간 요청 상태를 검토합니다. 전체 요청 경로를 계속 사용할 수 있거나 합의된 시간 안에 복구된 경우에만 서비스 담당자가 복구 목표 달성으로 간주해야 합니다.
+:::
+```oca-lab
+{
+  "id": "awsdop-017-zonal-branch",
+  "type": "branch",
+  "title": "가용 영역 서비스 복구 검증",
+  "start": "health-signal",
+  "nodes": {
+    "health-signal": {
+      "prompt": "가용 영역 유지 관리 중 로드 밸런서 대상은 정상 상태지만 데이터베이스 엔드포인트를 사용할 수 없을 때 결제 요청이 실패합니다. 운영자는 어떤 결론을 내려야 할까요?",
+      "choices": [
+        {
+          "label": "로드 밸런서 대상이 정상이므로 복구 성공으로 선언합니다.",
+          "verdict": "avoid",
+          "outcome": "고객이 겪는 장애를 가용성 평가에서 제외합니다.",
+          "explain": "서비스 목표는 대상 상태만이 아니라 완료된 요청에 관한 것입니다."
+        },
+        {
+          "label": "대상 상태 신호만으로 데이터베이스 경로의 가용성을 입증할 수 없습니다.",
+          "verdict": "best",
+          "outcome": "복구 점검에 결제에 영향을 주는 종속 서비스가 포함됩니다.",
+          "explain": "데이터베이스를 사용할 수 없으면 정상 애플리케이션 대상도 요청을 처리하지 못할 수 있습니다.",
+          "next": "recovery-test"
+        }
+      ]
+    },
+    "recovery-test": {
+      "prompt": "데이터베이스에 Multi-AZ 장애 조치 구성이 있습니다. 서비스 담당자는 연습에서 어떤 증거를 수집해야 할까요?",
+      "choices": [
+        {
+          "label": "종단 간 요청 복구를 측정하고 클라이언트가 데이터베이스 엔드포인트를 통해 재연결되는지 확인합니다.",
+          "verdict": "best",
+          "outcome": "연습에서 애플리케이션 및 데이터베이스 복구 경로를 측정합니다.",
+          "explain": "장애 조치 구성을 실제 서비스 동작과 대조해 검증해야 합니다."
+        },
+        {
+          "label": "대기 데이터베이스가 존재한다는 사실만 기록합니다.",
+          "verdict": "avoid",
+          "outcome": "기록만으로는 결제가 제시간에 복구되었는지 알 수 없습니다.",
+          "explain": "대기 데이터베이스가 구성되어 있다는 것만으로 복구 목표 달성을 입증할 수 없습니다."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 흔히 저지르는 실수
 - **로드 밸런서를 애플리케이션 이중화로 간주하기.** 독립된 AZ에 정상 대상이 있는지, 앱이 호스트 로컬 상태에 의존하지 않는지 확인하세요.
 - **Multi-AZ 대기 용량이 읽기를 처리한다고 가정하기.** RDS 배포 유형과 리더 동작을 확인하세요.
 - **남은 AZ의 용량 무시하기.** 한 AZ를 서비스에서 제외한 뒤 최대 부하를 시험하세요.
 - **프로세스 생존 여부만 확인하는 엔드포인트 사용하기.** 상태 확인은 대상이 요청을 처리할 수 있는지를 반영해야 합니다.
 - **Multi-AZ가 리전 중단까지 해결한다고 가정하기.** 비즈니스 요구 사항의 장애 범위에 아키텍처를 맞추세요.
 - **모든 상태 확인 실패를 트래픽 격리로 간주하기.** 등록된 모든 대상이 비정상 상태이면 ALB는 페일 오픈됩니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 명시된 복구 및 가용성 요구 사항을 장애 범위로 구체화합니다.
 - 컴퓨팅, 데이터 및 네트워크 종속성 전반의 단일 장애 지점을 식별합니다.
 - RDS Multi-AZ DB 인스턴스와 Multi-AZ DB 클러스터의 동작 차이를 구분합니다.
 - 의미 있는 대상 상태 확인으로 AZ 간 로드 밸런싱을 구성합니다.
 - 리전 수준 설계가 필요한 경우와 운영 측면에서 추가되는 사항을 파악합니다.
+:::
 
 ## 요약
 

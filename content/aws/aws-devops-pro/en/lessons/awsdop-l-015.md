@@ -40,9 +40,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional healthcare software provider has 280 EC2 instances across development, staging, and production accounts. A quarterly audit finds inconsistent agent versions, missing endpoint protection on several hosts, and patch records that arrive days after a change window. Operators currently run separate shell scripts from jump hosts. The platform team needs a repeatable, centrally visible way to inventory nodes and maintain approved configuration without granting broad interactive access.
+:::
 
 ## What you need to know
 
@@ -88,22 +88,26 @@ For patching, the change owner defines the approved baseline and Quick Setup pat
 
 A useful operational record includes the association identifier, document version, target expression, schedule, execution status, and change ticket. For audit, retain the compliance view and the approval that authorized the patch baseline. Do not copy secret values or full instance state into a ticket. Use IAM roles for service access and scope permissions to the intended nodes, documents, and output locations.
 
-## Common pitfalls
+:::predict A quarterly fleet review finds several managed instances missing the required monitoring agent, while inventory data is current for only part of the fleet. What should the operator do before enforcing the desired state broadly?
+First establish which instances are managed and whether the inventory gap reflects missing associations, access, or reporting delay. Compare the known instance population with the inventory and compliance records, then test the State Manager association on a representative nonproduction cohort. Confirm that the association installs or maintains the intended agent version and that failures are visible. Expand only after the team can account for the missing records and has a safe response for failed instances.
+:::
 
+:::warning Common pitfalls
 - **Treating Inventory as live telemetry.** Use it for metadata discovery and account for collection and reporting delay.
 - **Targeting every production node immediately.** Validate on a canary cohort, then expand with explicit gates.
 - **Assuming an association runs only at its next schedule.** By default, creation triggers an immediate run; set the delayed behavior when needed.
 - **Using State Manager for every time-bound operation.** Prefer a Maintenance Window when the task must execute during a named period.
 - **Confusing missing patches with patch installation.** Decide whether the run scans only or installs, and review the baseline first.
 - **Calling a completed command proof of service health.** Check application signals separately and halt rollout on regression.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match Inventory, State Manager, Patch Manager, Run Command, and Automation to their operational roles.
 - Design tag-based targets and staged changes for a large managed-node fleet.
 - Explain the difference between recurring desired-state enforcement and a scheduled maintenance task.
 - Recognize that inventory is metadata with a collection interval, not instantaneous monitoring.
 - Include permissions, compliance evidence, and a canary gate in a safe automation design.
+:::
 
 ## Summary
 

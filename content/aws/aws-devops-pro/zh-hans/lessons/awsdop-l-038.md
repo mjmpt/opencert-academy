@@ -1,14 +1,51 @@
 ---
-exam: aws-devops-pro
-lang: zh-hans
 id: awsdop-l-038
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-6-2
+lang: zh-hans
 title: 保护机密、对象和加密密钥
 summary: 使用 KMS、Secrets Manager、S3 Object Lock 以及感知生命周期的访问控制来自动化数据保护。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain6.html
+  title: DOP-C02 Domain 6 task statements
+  checked: '2026-12-13'
+  expect:
+  - Certificates and public key infrastructure
+  - Data management
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/security-encryption.html
+  title: Secret encryption and decryption in AWS Secrets Manager
+  checked: '2026-12-13'
+  expect:
+  - Secrets Manager uses envelope encryption with AWS KMS keys and data keys
+  - Secrets Manager does not use the KMS key to encrypt the secret value directly
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html
+  title: Locking objects with Object Lock
+  checked: '2026-12-13'
+  expect:
+  - S3 Object Lock can help prevent Amazon S3 objects from being deleted or overwritten
+  - Object Lock works only in buckets that have S3 Versioning enabled
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/configuring-awsconfig-rules.html
+  title: Monitor Secrets Manager secrets for compliance by using AWS Config
+  checked: '2026-12-13'
+  expect:
+  - AWS Config to evaluate your secrets
+  - secretsmanager-rotation-enabled-check
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家薪资服务提供商在 AWS 中存储数据库凭证、员工导出文件和签名审计报告。最近的一次审查发现，加密选择不一致、轮换计划无人监控，并且无法确定管理员能否删除保留中的报告。平台团队需要自动化保护，在确保应用程序能够访问数据的同时，防止审计数据被意外删除。
+:::
 
 ## 需要了解的内容
 
@@ -58,23 +95,27 @@ S3 Object Lock 使用保留期限或法律保留来保护对象版本。它只�
 
 收到数据保护问题后，响应人员在更改策略前会确认资源、分类、负责人和当前应用程序依赖项。KMS 拒绝规则或存储桶锁定既可能中断生产，也可能阻止攻击者。应分阶段更改策略、验证读取路径，并在保留控制允许的情况下保留经审计的回滚计划。合规模式下的 Object Lock 保留期限不能作为普通回滚步骤缩短。
 
-## 常见陷阱
+:::predict 检测到一个公开的生产设置，但其负责人未知。应自动修复吗？
+不应。先确认账户、区域、资源和责任人，然后执行范围狭窄的已批准修复，或转交审查。
+:::
 
+:::warning 常见陷阱
 - **认为加密可以消除访问风险。** 除了检查加密状态，还要审查数据策略和 KMS 策略。
 - **未测试使用方就进行轮换。** 同时验证数据库更新和应用程序重新连接。
 - **混淆已启用轮换与轮换成功。** 监控最近一次成功轮换以及失败情况。
 - **将删除标记视为数据擦除。** 检查对象版本及其保留元数据。
 - **将合规模式用于可逆测试。** 在强制不可变保留之前，先测试治理模式行为或非生产存储桶。
 - **未清点依赖项就禁用或删除 KMS 密钥。** 更改密钥生命周期前，先识别加密数据和服务依赖项。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 解释信封加密，以及为什么检索机密时还需要 KMS 授权。
 - 选择合适的 Secrets Manager 轮换和 Config 评估模式。
 - 比较 S3 Object Lock 的治理、合规和法律保留控制。
 - 识别版本控制在 Object Lock 保护中的作用。
 - 对受支持的证书端点使用 ACM 集成和托管续订。
 - 根据数据分类匹配访问、保留、加密和恢复要求。
+:::
 
 ## 总结
 

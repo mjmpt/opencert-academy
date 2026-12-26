@@ -1,14 +1,39 @@
 ---
-exam: aws-devops-pro
-lang: ko
 id: awsdop-l-001
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-1
+lang: ko
 title: 통제된 소스 변경을 중심으로 파이프라인 설계
 summary: 버전이 지정된 소스, 빌드 작업, 환경 단계를 연결해 반복 가능한 배포 경로를 구성합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain1.html
+  title: 'Content Domain 1: SDLC Automation'
+  checked: '2026-12-13'
+  expect:
+  - Implement CI/CD pipelines
+  - Using version control to integrate pipelines with application environments
+- url: https://docs.aws.amazon.com/codepipeline/latest/userguide/pipeline-types.html
+  title: Pipeline types
+  checked: '2026-12-13'
+  expect:
+  - V2 type pipelines have the same structure as a V1 type
+  - additional parameters for release safety and trigger configuration
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 지역 보험 회사가 공유 저장소에서 보험금 청구 API를 릴리스합니다. 개발자들은 현재 각자의 노트북에서 빌드한 다음 패키지를 별도의 테스트 계정과 프로덕션 계정에 복사합니다. 한 번은 프로덕션 패치가 검토 절차를 우회했고, 팀은 실행 중인 패키지를 어떤 소스 리비전으로 만들었는지 확인할 수 없습니다. 플랫폼 리드는 소스 리비전, 빌드 출력, 환경 승격 과정을 추적할 수 있는 파이프라인이 필요합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -45,20 +70,28 @@ API 저장소가 보호된 `main` 브랜치를 사용한다고 가정해 보겠�
 
 파이프라인 정의를 변경할 때는 YAML 또는 JSON 구조와 함께 권한 및 트리거 범위를 검토합니다. 애플리케이션 코드를 건드리지 않더라도 프로덕션 작업을 추가하는 변경에는 운영상 영향이 있습니다. 파이프라인 구성도 변경 검토를 거치고, 새로운 경로는 위험이 낮은 환경에서 테스트합니다. 파이프라인 소유자, 신뢰하는 브랜치, 승격하는 아티팩트, 롤백 절차를 기록합니다. 이 문서는 다른 작업자가 릴리스 구성 방식을 추측하지 않고 사고에 대응하는 데 도움이 됩니다.
 
-## 흔한 문제
+### 통제된 승격 기록
 
+검토 후 claims API 팀이 리비전 `8f31c2a`를 받습니다. Pull request 검사가 통과하면 릴리스 파이프라인이 패키지 하나를 빌드하고 커밋 및 빌드 ID를 기록합니다. 테스트 작업은 해당 패키지를 스테이징에 배포하고 claims API에 대한 계약 검사를 수행합니다. 프로덕션 단계는 브랜치에서 다시 빌드하지 않고 같은 아티팩트를 사용합니다. 승인 전에 검토자는 대상 계정, 변경 시간대, 테스트 결과, 배포 역할을 확인합니다. 배포 상태 검사가 실패하면 운영자는 정확한 아티팩트를 식별하고 마지막 승인 릴리스로 되돌릴 수 있습니다. 이 증거는 변경 가능한 브랜치 이름에 의존하지 않고 소스, 빌드, 테스트, 승격을 연결합니다.
+
+:::predict 증거: pull request가 빌드 정의를 변경하고 프로덕션 배포 작업의 범위를 넓힙니다. 소스 리비전은 검토되었지만 낮은 위험의 환경에서 파이프라인 구성을 실행해 보지 않았습니다. 릴리스를 프로덕션에 바로 진행해야 할까요?
+아니요. 변경된 파이프라인 경로를 위험이 낮은 대상으로 실행하고 작업 권한과 트리거 범위를 확인합니다. 테스트된 아티팩트와 리비전이 기록된 후에만 승격합니다.
+:::
+
+:::warning 흔한 문제
 - **각 계정에서 별도로 빌드하기.** 출력이 달라질 수 있습니다. 가능한 경우 한 번 빌드한 다음 식별된 아티팩트를 승격합니다.
 - **브랜치 이름을 변경 불가능한 릴리스 식별자로 취급하기.** 브랜치는 바뀝니다. 소스 리비전과 빌드 식별자를 기록합니다.
 - **파이프라인에 광범위한 관리자 권한 부여하기.** 서비스 역할을 파이프라인에 필요한 작업, 아티팩트, 대상 리소스로 제한합니다.
 - **유용한 맥락 없이 수동 승인 추가하기.** 변경 사항, 대상, 검증 결과, 리비전을 제시해 충분한 정보를 바탕으로 승인하도록 합니다.
 - **성공한 작업이 서비스 상태를 보장한다고 가정하기.** 애플리케이션에 의미 있는 테스트와 배포 후 검사를 정의합니다.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 소스, 빌드, 배포 작업 전반에서 소스 리비전을 추적합니다.
 - 환경 및 접근 요구 사항에 맞는 단계 경계를 선택합니다.
 - 파이프라인 구조와 트리거 및 릴리스 안전성 구성을 구분합니다.
 - 각 작업에 필요한 역할 및 아티팩트 권한을 식별합니다.
+:::
 
 ## 요약
 

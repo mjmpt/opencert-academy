@@ -1,14 +1,49 @@
 ---
-exam: aws-devops-pro
-lang: ko
 id: awsdop-l-023
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-4-1
+lang: ko
 title: 계정 전반에서 로그와 지표를 수집하고 라우팅
 summary: 운영자가 필요로 하는 신호를 중심으로 CloudWatch 수집, 중앙 집중화, 보존 및 내보내기를 설계합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain4.html
+  title: DOP-C02 Domain 4 task statements
+  checked: '2026-12-13'
+  expect:
+  - Configure the collection, aggregation, and storage of logs and metrics.
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html
+  title: What is Amazon CloudWatch Logs?
+  checked: '2026-12-13'
+  expect:
+  - centralize the logs from all of your systems
+  - Log retention
+  - Centralize logs across accounts and regions
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Install-CloudWatch-Agent.html
+  title: Collect metrics, logs, and traces using the CloudWatch agent
+  checked: '2026-12-13'
+  expect:
+  - collects metrics, logs, and traces
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Metric-Streams.html
+  title: Use metric streams
+  checked: '2026-12-13'
+  expect:
+  - continually stream CloudWatch metrics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 지역 의료 서비스 회사가 12개의 AWS 계정에서 환자 예약 서비스를 운영합니다. 릴리스 후 지원팀은 간헐적인 5xx 응답을 확인하지만, 애플리케이션 로그는 개별 EC2 인스턴스에 남아 있고 플랫폼 팀에는 공유된 모니터링 화면이 없습니다. 변경 티켓은 검색 가능한 중앙 로그, 호스트 메모리 지표, 그리고 불필요한 데이터를 수집하지 않으면서 인시던트 검토를 지원하는 보존 정책을 요청합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -72,21 +107,25 @@ CloudWatch Logs 중앙 집중화는 로그를 계정 간 및 리전 간에 중�
 | 지속적인 지표 내보내기 | CloudWatch 지표 스트림 | 대상 전송 및 포함할 지표 선택 검증 |
 | 이벤트 처리 또는 라우팅 | Logs 구독 필터 | 대상, 역할, 재시도, 제한을 고려해 용량을 산정하고 모니터링 |
 
-## 흔히 발생하는 문제
+:::predict 중앙 대시보드에 열두 계정의 애플리케이션 오류가 표시되지만 두 계정의 EC2 메모리 시계열이 없고 사고 검토 기간 전에 로그가 만료됩니다. 운영자는 먼저 무엇을 검증해야 할까요?
+두 소스 계정에서 CloudWatch 에이전트 배포와 권한을 확인한 다음 중앙 계정 액세스 경로를 검증합니다. 로그 보존 기간을 승인된 검토 기간으로 설정하고 소스 로그 그룹에서 확인합니다. 대시보드로 수집 누락이나 짧은 보존 기간을 보완할 수는 없습니다.
+:::
 
+:::warning 흔히 발생하는 문제
 - **기본 EC2 지표에 메모리가 포함된다고 가정합니다.** 운영 체제 지표가 필요하면 에이전트를 설치하고 구성하세요.
 - **로그 보존을 기본값으로 둡니다.** 문서화된 요구 사항에 맞는 기간을 선택하고 확인하세요.
 - **로그 구독을 아카이브 계획으로 사용합니다.** 이벤트 처리와 별도로 보존 및 내구성 있는 저장소를 설계하세요.
 - **고유 식별자를 지표 차원으로 추가합니다.** 차원 값의 범위를 제한하고 요청별 세부 정보는 로그나 트레이스로 옮기세요.
 - **새 지표 필터가 과거 이벤트를 분석할 것으로 기대합니다.** 새로 도착한 이벤트로 검증하거나 과거 분석에는 보존된 로그를 쿼리하세요.
 - **소스 ID 없이 중앙 집중화합니다.** 계정, 리전, 서비스, 환경 맥락을 유지해 알림의 담당자가 조치할 수 있도록 하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 상세한 호스트 측정값이나 파일 수집이 필요하면 CloudWatch 에이전트를 선택합니다.
 - 지표 필터, 지표 스트림, 로그 구독이 생성하거나 전달하는 데이터를 구분합니다.
 - 기본 수명 주기를 가정하지 말고 CloudWatch Logs 그룹의 보존 및 액세스를 계획합니다.
 - 다중 계정 모니터링 설계에서 계정 및 리전 집계 요구 사항을 파악합니다.
+:::
 
 ## 요약
 

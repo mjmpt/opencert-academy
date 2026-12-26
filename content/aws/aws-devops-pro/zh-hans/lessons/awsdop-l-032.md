@@ -1,13 +1,43 @@
 ---
-exam: aws-devops-pro
-lang: zh-hans
 id: awsdop-l-032
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-5-2
+lang: zh-hans
 title: 选择并诊断 EC2 自动恢复
 summary: 将 EC2 状态信号与适当的恢复操作匹配，并调查故障。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain5.html
+  title: DOP-C02 Domain 5 task statements
+  checked: '2026-12-13'
+  expect:
+  - Implement configuration changes in response to events
+- url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/cloudwatch-recovery.html
+  title: Configure CloudWatch action based recovery on an EC2 instance
+  checked: '2026-12-13'
+  expect:
+  - StatusCheckFailed_System
+  - instance is in the running state
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-actions.html
+  title: CloudWatch alarm actions
+  checked: '2026-12-13'
+  expect:
+  - actions happen only on state transitions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
+:::brief 场景
 一家媒体公司运行着一个有状态的报告实例，在主机出现问题时必须保留其实例 ID 和网络身份。在一次维护审查中，运维人员发现某个告警监控的是通用 CPU 指标，并且每当主机繁忙时就尝试恢复。他们需要区分主机故障与客户机操作系统故障，并配置与实际信号相匹配的响应。
+:::
 
 ## 需要了解的内容
 
@@ -56,21 +86,70 @@ aws ec2 describe-instance-status \
 
 记录恢复目标以及该操作会保留或丢失的内容。恢复会保留 AWS 所述的实例身份和地址，但内存中的数据会丢失。对于有状态工作负载，请确认持久性存储和应用程序恢复流程已妥善应对这一后果。如果工作负载位于 Auto Scaling 组中，请考虑是否已提供替换行为，以及单实例恢复操作是否会与集群设计冲突。
 
-## 常见陷阱
+:::predict 实例必须保留身份；系统状态异常，实例状态健康。哪个信号应触发恢复？
+使用系统状态检查失败。CPU 压力并不能证明主机发生故障。
+:::
+```oca-lab
+{
+  "id": "awsdop-32-branch-01",
+  "type": "branch",
+  "title": "检查 EC2 恢复",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "主机出现问题时，实例必须保留身份。哪种信号适合触发恢复？",
+      "choices": [
+        {
+          "label": "根据 CPU 负载触发恢复。",
+          "verdict": "avoid",
+          "outcome": "健康的主机可能会在繁忙时段重启。",
+          "explain": "CPU 压力并不能证明主机状态异常。"
+        },
+        {
+          "label": "使用系统状态检查失败。",
+          "verdict": "best",
+          "outcome": "恢复依据主机信号进行，并保留实例身份。",
+          "explain": "系统状态是匹配的主机信号。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "恢复后系统检查通过。操作员应如何验证应用已恢复？",
+      "choices": [
+        {
+          "label": "CPU 图表恢复正常后就关闭工单。",
+          "verdict": "avoid",
+          "outcome": "工作负载可能仍不可用。",
+          "explain": "仅凭 CPU 使用率无法证明预期实例正在处理请求。"
+        },
+        {
+          "label": "将实例 ID 与原实例匹配并运行应用健康检查。",
+          "verdict": "best",
+          "outcome": "实例身份和服务行为均已验证。",
+          "explain": "健康的主机仍可能运行未能启动的应用。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常见陷阱
 - **使用 `StatusCheckFailed_Instance` 进行主机恢复。** 选择系统状态指标来执行主机级恢复。
 - **将 CPU 饱和视为主机故障的证据。** 应分别调查工作负载压力和应用程序指标。
 - **假设恢复一定成功。** 验证支持情况、运行状态、服务事件、容量和尝试次数限制。
 - **将运行中的实例视为运行正常的服务。** 恢复后确认应用程序端点和依赖项。
 - **将缺失指标视为检查失败。** 配置缺失数据处理方式，避免数据缺口触发有风险的操作。
 - **忽略内存数据丢失。** 规划主机迁移和重启期间易失性应用程序状态的处理方式。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 将系统状态指标与 EC2 恢复操作相匹配。
 - 区分主机、客户机、存储和应用程序故障。
 - 识别适用条件以及自动恢复的限制。
 - 基础设施操作完成后验证服务运行状况。
+:::
 
 ## 总结
 

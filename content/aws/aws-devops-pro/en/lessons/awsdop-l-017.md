@@ -42,9 +42,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A national retailer operates a checkout API backed by an Amazon RDS database. During a maintenance event in one Availability Zone, customers in that zone experience errors because the application tier and database endpoint were treated as single-AZ components. The service owner needs to meet a four-hour recovery time objective for a zonal failure and keep ordinary traffic available when an individual application host becomes unhealthy. A full multi-Region design is not currently required by the business impact analysis.
+:::
 
 ## What you need to know
 
@@ -90,22 +90,71 @@ For the database, the team selects the required Multi-AZ deployment type based o
 
 Before approval, the owner checks remaining-zone quotas, subnets, security groups, routing, and dependencies. A design is not resilient if only the compute instances span zones while the required database, file share, or outbound dependency remains tied to one zone. Document which controls are automatic and which require operator action. That distinction makes the recovery estimate honest.
 
-## Common pitfalls
+:::predict The application load balancer reports healthy targets in both Availability Zones, but the RDS database is configured for a single Availability Zone during planned maintenance. Does the healthy target count meet the stated zonal recovery goal?
+No. Target health describes the application endpoints, not database availability. Confirm the database deployment and failover behavior against the recovery objective, and test that the application reconnects through the database endpoint after a failover. Review connection retry behavior and end-to-end request health during the maintenance exercise. The service owner should count the recovery goal as met only when the full request path remains available or recovers within the agreed window.
+:::
+```oca-lab
+{
+  "id": "awsdop-017-zonal-branch",
+  "type": "branch",
+  "title": "Verify zonal service recovery",
+  "start": "health-signal",
+  "nodes": {
+    "health-signal": {
+      "prompt": "During zonal maintenance, load balancer targets remain healthy but checkout requests fail when the database endpoint is unavailable. What should the operator conclude?",
+      "choices": [
+        {
+          "label": "Declare recovery successful because the load balancer has healthy targets.",
+          "verdict": "avoid",
+          "outcome": "The customer-facing failure is excluded from the availability assessment.",
+          "explain": "The service objective concerns completed requests, not only target status."
+        },
+        {
+          "label": "The target health signal does not prove the database path is available.",
+          "verdict": "best",
+          "outcome": "The recovery check now includes the dependency affecting checkout.",
+          "explain": "A healthy application target can still fail when its database is unavailable.",
+          "next": "recovery-test"
+        }
+      ]
+    },
+    "recovery-test": {
+      "prompt": "The database has a Multi-AZ failover configuration. What evidence should the service owner collect in the exercise?",
+      "choices": [
+        {
+          "label": "Measure end-to-end request recovery and confirm clients reconnect through the database endpoint.",
+          "verdict": "best",
+          "outcome": "The exercise measures the application and database recovery path.",
+          "explain": "Failover configuration needs validation against observed service behavior."
+        },
+        {
+          "label": "Record only that the standby database exists.",
+          "verdict": "avoid",
+          "outcome": "The record does not show whether checkout recovered in time.",
+          "explain": "A configured standby alone does not demonstrate the recovery objective."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - **Treating a load balancer as application redundancy.** Ensure healthy targets exist in independent zones and the app does not depend on host-local state.
 - **Assuming Multi-AZ standby capacity serves reads.** Confirm the RDS deployment type and its reader behavior.
 - **Ignoring surviving-zone capacity.** Test peak load after removing one zone from service.
 - **Using an endpoint that checks only process liveness.** Make the health check reflect whether the target can serve requests.
 - **Assuming Multi-AZ covers a Region outage.** Match the architecture to the failure boundary in the business requirement.
 - **Treating all-unhealthy health checks as traffic isolation.** ALB fails open when all registered targets are unhealthy.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Translate the stated recovery and availability needs into a failure boundary.
 - Identify single points of failure across compute, data, and network dependencies.
 - Distinguish RDS Multi-AZ DB instance and Multi-AZ DB cluster behavior.
 - Configure cross-AZ load balancing with meaningful target health checks.
 - Recognize when a Region-level design is required and what it adds operationally.
+:::
 
 ## Summary
 

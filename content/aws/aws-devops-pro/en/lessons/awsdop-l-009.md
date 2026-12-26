@@ -42,11 +42,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 The release team at a regional payments company has a change window for its transaction API. The service runs from a container image in Amazon ECR. The team pushes a candidate every weekday, uses a human-readable release tag in its deployment manifest, and replicates production images to a recovery Region. During an earlier incident, an engineer pushed a rebuilt image over the same release tag. The digest changed, so the rollback procedure no longer identified the image that had passed approval. Separately, a cleanup rule expired an older image that the recovery team still expected to use.
 
 The operations manager asks for evidence before approving the next release: which images a cleanup policy would remove, whether approved tags can be replaced, and whether the known-good image is present in the recovery Region. The team needs to treat image retention as part of release safety. A repository existing in two Regions is not enough evidence, and a tag that looks stable is not necessarily immutable.
+:::
 
 ## What you need to know
 
@@ -115,22 +115,72 @@ For a release change, the approval packet now contains four connected records: t
 
 If the next cleanup preview selects an older rollback image, the team evaluates whether the support and recovery window has ended. If it has not, the policy is revised or the image is moved into a deliberately retained release repository before the cleanup action. The team records the outcome rather than removing the rule's preview evidence. If an image must be deleted, the change owner also checks whether delete replication is enabled and assesses the impact on the recovery copy. That sequence prevents cleanup from silently defeating the rollback plan.
 
-## Common pitfalls
+:::predict Evidence: A lifecycle preview selects the digest used by the currently supported rollback release, while a similarly named tag remains in the repository. Should the team apply the policy?
+No. Treat the digest as the release identity, revise the retention rule, and preview again until the supported rollback artifact is preserved.
+:::
 
+```oca-lab
+{
+  "id": "awsdop-009-branch",
+  "type": "branch",
+  "title": "Choose the next release control",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A lifecycle preview marks a digest that supports an active rollback release. What should the reviewer do?",
+      "choices": [
+        {
+          "label": "Apply the rule because the tag still appears in the repository.",
+          "verdict": "avoid",
+          "outcome": "The selected image may expire despite the familiar tag.",
+          "explain": "Review the image identity and preview action. "
+        },
+        {
+          "label": "Revise the rule and preview again until the supported digest is retained.",
+          "verdict": "best",
+          "outcome": "The cleanup plan preserves required recovery content.",
+          "explain": "The preview exposes the exact impact before application.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The retained image exists in the primary Region, but the recovery copy is not visible yet. Is the recovery deployment ready?",
+      "choices": [
+        {
+          "label": "Assume the successful source push proves the copy is ready.",
+          "verdict": "avoid",
+          "outcome": "The destination image has not been verified.",
+          "explain": "A source result does not prove destination availability."
+        },
+        {
+          "label": "Wait for and verify the matching destination digest and its repository controls.",
+          "verdict": "best",
+          "outcome": "The recovery path is based on confirmed destination evidence.",
+          "explain": "Replication is asynchronous and settings need separate review."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Applying a policy without previewing it.** Run the lifecycle preview and inspect individual digests that support current and rollback releases.
 - **Treating a familiar tag as permanent.** Verify tag mutability and record the digest; a mutable label can point to different content later.
 - **Assuming immutability prevents deletion.** It blocks overwriting an existing tag under the active setting, but retention and permissions still control availability.
 - **Using a source push as proof of disaster recovery.** Check the target Region for the same digest and wait for replication evidence before relying on it.
 - **Expecting repository controls to replicate with the image.** Verify destination tag mutability, encryption, permissions, and lifecycle policy independently or through configured creation templates.
 - **Ignoring delete replication.** Check the replication rule before cleanup or manual deletion, because enabled delete replication can remove the destination copy too.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose lifecycle policy preview as the validation step before applying rules that could expire or archive required artifacts.
 - Distinguish mutable convenience tags from immutable release tags, and use the image digest to identify exact content.
 - Design retention around the rollback window so cleanup does not remove a still-supported release.
 - Recognize that cross-Region replication is asynchronous and verify the destination image rather than inferring readiness from a successful push.
 - Account for separate destination governance and the possible effect of replicated deletes on recovery artifacts.
+:::
 
 ## Summary
 

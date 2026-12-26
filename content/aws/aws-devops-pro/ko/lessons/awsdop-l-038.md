@@ -1,14 +1,51 @@
 ---
-exam: aws-devops-pro
-lang: ko
 id: awsdop-l-038
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-6-2
+lang: ko
 title: 비밀 정보, 객체 및 암호화 키 보호
 summary: KMS, Secrets Manager, S3 Object Lock 및 수명 주기를 고려한 액세스 제어로 데이터 보호를 자동화합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain6.html
+  title: DOP-C02 Domain 6 task statements
+  checked: '2026-12-13'
+  expect:
+  - Certificates and public key infrastructure
+  - Data management
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/security-encryption.html
+  title: Secret encryption and decryption in AWS Secrets Manager
+  checked: '2026-12-13'
+  expect:
+  - Secrets Manager uses envelope encryption with AWS KMS keys and data keys
+  - Secrets Manager does not use the KMS key to encrypt the secret value directly
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html
+  title: Locking objects with Object Lock
+  checked: '2026-12-13'
+  expect:
+  - S3 Object Lock can help prevent Amazon S3 objects from being deleted or overwritten
+  - Object Lock works only in buckets that have S3 Versioning enabled
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/configuring-awsconfig-rules.html
+  title: Monitor Secrets Manager secrets for compliance by using AWS Config
+  checked: '2026-12-13'
+  expect:
+  - AWS Config to evaluate your secrets
+  - secretsmanager-rotation-enabled-check
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 급여 서비스 제공업체가 AWS에 데이터베이스 자격 증명, 직원 데이터 내보내기 파일, 서명된 감사 보고서를 저장합니다. 최근 검토에서 일관되지 않은 암호화 방식, 아무도 모니터링하지 않는 키 교체 일정, 관리자가 보존 중인 보고서를 삭제할 수 있는지에 대한 불확실성이 발견되었습니다. 플랫폼 팀은 애플리케이션의 액세스를 유지하면서 감사 데이터가 실수로 삭제되지 않도록 하는 자동화된 보호가 필요합니다.
+:::
 
 ## 알아야 할 사항
 
@@ -58,23 +95,27 @@ TLS 인증서의 경우 팀은 애플리케이션 도메인에 대해 ACM을 통
 
 데이터 보호 관련 문제가 접수되면 대응 담당자는 정책을 변경하기 전에 리소스, 분류, 소유자 및 현재 애플리케이션 종속성을 확인합니다. KMS 거부나 버킷 잠금은 공격자뿐 아니라 프로덕션 환경에도 영향을 줄 수 있습니다. 단계적으로 정책을 변경하고 읽기 경로를 확인하며, 보존 제어에서 허용하는 경우 감사 가능한 롤백 계획을 유지합니다. Object Lock 규정 준수 보존 기간은 일반적인 롤백 절차로 단축할 수 없습니다.
 
-## 흔히 발생하는 문제
+:::predict 프로덕션 리소스의 공개 설정이 감지되었지만 소유자를 모릅니다. 자동 수정을 실행해야 할까요?
+아니요. 계정, 리전, 리소스, 소유자를 확인한 다음 범위가 제한된 승인된 수정 절차를 사용하거나 검토로 전달합니다.
+:::
 
+:::warning 흔히 발생하는 문제
 - **암호화로 액세스 위험이 사라진다고 가정합니다.** 암호화 상태와 함께 데이터 정책 및 KMS 정책도 검토합니다.
 - **사용자를 테스트하지 않고 교체합니다.** 데이터베이스 업데이트와 애플리케이션 재연결을 함께 검증합니다.
 - **교체 활성화와 교체 성공을 혼동합니다.** 마지막으로 성공한 교체와 실패를 모니터링합니다.
 - **삭제 마커를 삭제로 간주합니다.** 객체 버전과 보존 메타데이터를 확인합니다.
 - **되돌릴 수 있는 테스트에 규정 준수 모드를 사용합니다.** 변경 불가능한 보존을 적용하기 전에 거버넌스 모드의 동작이나 비프로덕션 버킷을 테스트합니다.
 - **인벤토리 확인 없이 KMS 키를 비활성화하거나 삭제합니다.** 키 수명 주기를 변경하기 전에 암호화된 데이터와 서비스 종속성을 파악합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 봉투 암호화와 비밀 검색에 KMS 권한이 필요한 이유를 설명합니다.
 - 적절한 Secrets Manager 교체 및 Config 평가 패턴을 선택합니다.
 - S3 Object Lock의 거버넌스, 규정 준수 및 법적 보존 조치를 비교합니다.
 - Object Lock 보호에서 버전 관리의 역할을 파악합니다.
 - 지원되는 인증서 엔드포인트에 ACM 통합 및 관리형 갱신을 사용합니다.
 - 데이터 분류를 액세스, 보존, 암호화 및 복구 요건에 맞춥니다.
+:::
 
 ## 요약
 

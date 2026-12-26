@@ -1,14 +1,51 @@
 ---
-exam: aws-devops-pro
-lang: zh-hans
 id: awsdop-l-036
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-6-1
+lang: zh-hans
 title: 机器身份的护栏与凭证
 summary: 限制委派的 IAM 管理权限，并为工作负载提供可控轮换的临时凭证。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain6.html
+  title: DOP-C02 Domain 6 task statements
+  checked: '2026-12-13'
+  expect:
+  - Permission management delegation by using IAM permissions boundaries
+  - Automating credential rotation for machine identities
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html
+  title: Policies and permissions in IAM
+  checked: '2026-12-13'
+  expect:
+  - A permissions boundary is an advanced feature in which you set the maximum permissions
+  - defines the maximum permissions that the identity-based policies can grant
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+  title: Service control policies
+  checked: '2026-12-13'
+  expect:
+  - SCPs do not grant permissions to the IAM users and IAM roles
+  - An SCP defines a permission guardrail
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html
+  title: Rotate AWS Secrets Manager secrets
+  checked: '2026-12-13'
+  expect:
+  - Rotation is the process of periodically updating a secret
+  - Secrets Manager rotation uses a Lambda function
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家软件公司允许应用团队在各自的 AWS 账户中创建部署角色。一次审查发现，一个团队创建了权限过于宽泛的角色，并将数据库密码放在环境文件中。云安全团队需要为委派角色设定权限上限，并建立一种不会在源代码管理中暴露静态密码的凭证流程。
+:::
 
 ## 需要了解的内容
 
@@ -54,22 +91,26 @@ SCP 可应用于组织、根、组织单元（OU）或账户层。各层级的�
 
 如果团队之后需要新的 API 操作，就会在代码中更新角色策略，检查权限边界是否允许该操作，并提交变更供安全审查。如果身份策略已允许该操作，但请求仍然失败，团队会检查权限边界、SCP 层级、资源策略和显式拒绝。按此顺序排查，可以避免操作人员在未确定哪个策略层阻止请求时，就通过附加管理员访问权限来响应拒绝。
 
-## 常见陷阱
+:::predict 只有金丝雀版本错误增多，基线健康，并且告警周期已完成。下一步是什么？
+应用已配置的停止或回滚条件，保留指标和部署 ID，然后验证恢复情况。
+:::
 
+:::warning 常见陷阱
 - **将 SCP 当作允许策略使用。** SCP 定义组织级限制；应另外添加身份策略或资源策略授予权限。
 - **误以为权限边界会授予权限。** 确认身份策略中存在允许规则，并确认权限边界允许该权限。
 - **忽略父级 OU。** 应评估所有继承的组织策略，而不只是账户上附加的策略。
 - **在工作负载中重复使用开发人员的密钥。** 应附加范围严格受限的角色，并使用临时凭证。
 - **只轮换密钥存储中的值。** 目标数据库或服务也必须接受新凭证。
 - **选择客户 KMS 密钥时不审查权限。** 确认密钥策略和 IAM 权限允许执行密钥操作。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分身份策略授予权限、权限边界、SCP 和资源策略。
 - 选择权限边界来限制委派的 IAM 角色创建。
 - 识别 SCP 的限制及其适用的成员账户范围。
 - 为 AWS 工作负载选择基于角色的临时凭证。
 - 描述安全自动轮换密钥所需的组成部分。
+:::
 
 ## 总结
 

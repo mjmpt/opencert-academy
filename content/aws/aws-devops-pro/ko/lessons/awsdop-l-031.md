@@ -1,13 +1,38 @@
 ---
-exam: aws-devops-pro
-lang: ko
 id: awsdop-l-031
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-5-2
+lang: ko
 title: 통제된 인프라 변경으로 이벤트에 대응하기
 summary: 이벤트 컨텍스트, 범위가 제한된 권한, 제한된 Automation을 사용해 인프라를 안전하게 변경합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain5.html
+  title: DOP-C02 Domain 5 task statements
+  checked: '2026-12-13'
+  expect:
+  - Implement configuration changes in response to events
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-troubleshooting.html
+  title: Troubleshooting Systems Manager Automation
+  checked: '2026-12-13'
+  expect:
+  - get-automation-execution
+  - FailureMessage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
+:::brief 시나리오
 지역 결제팀이 작업자 플릿의 승인된 디스크 임계값이 초과되었다는 경보를 받습니다. 서비스 소유자는 데이터 볼륨을 확장하고 작업을 기록하는, 범위가 엄격히 제한된 해결 조치를 허용합니다. 기존 대응 스크립트는 때때로 두 번 실행되고 가끔 잘못된 환경을 대상으로 하므로, 팀에는 실행 증거가 명확히 남는 통제된 이벤트 경로가 필요합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -43,12 +68,12 @@ AWS 운영에서는 Amazon EventBridge가 이벤트를 일치시키고 대상에
 안전한 런북의 단계 순서는 개념적으로 다음과 같습니다.
 
 ```text
-1. Read the instance and attached volume metadata.
-2. Assert account, Region, environment tag, and volume identity.
-3. Compare current capacity with the approved target.
-4. If current capacity is lower, request the increase.
-5. Wait for the volume modification state to settle.
-6. Record the execution result and notify the service owner.
+1. 인스턴스와 연결된 볼륨 메타데이터를 읽습니다.
+2. 계정, 리전, 환경 태그, 볼륨 ID를 검증합니다.
+3. 현재 용량을 승인된 목표와 비교합니다.
+4. 현재 용량이 더 작으면 증설을 요청합니다.
+5. 볼륨 수정 상태가 안정될 때까지 기다립니다.
+6. 실행 결과를 기록하고 서비스 담당자에게 알립니다.
 ```
 
 이 순서는 설계 예시이며 바로 붙여 넣어 실행할 수 있는 런북은 아닙니다. 정확한 Automation 작업 스키마와 API 파라미터는 선택한 AWS 문서 및 서비스 API와 일치해야 합니다. 승인된 목표 크기는 임의의 이벤트 설명이 아니라 검증된 파라미터나 통제된 구성에 둡니다. 배포 문서에 따라 런북에 실행 역할을 부여하고, 해당 역할의 신뢰 정책을 Systems Manager 서비스로 제한합니다.
@@ -62,21 +87,25 @@ AWS 운영에서는 Amazon EventBridge가 이벤트를 일치시키고 대상에
 
 서비스가 지원하는 경우 드라이런이나 미리 보기 단계를 사용합니다. 지원하지 않는 경우에는 먼저 읽기 전용 검사를 수행하고 대상 조건을 제한합니다. 가정이 충족되지 않으면 런북은 중지해야 하며, 점점 범위를 넓혀 작업을 시도해서는 안 됩니다. 프로덕션 중단을 나타내는 이벤트에는 즉각적인 인프라 변경보다 진단 정보가 포함된 OpsItem이 더 안전할 수 있습니다.
 
-## 흔히 발생하는 문제
+:::predict 디스크 경보에 승인된 계정, 리전, 환경 태그, 볼륨 식별자가 포함되어 있지만 전달 로그에는 같은 이벤트가 두 번 표시됩니다. 스토리지를 확장하기 전에 대응 워크플로에서 무엇을 해야 할까요?
+허용 목록과 대조해 리소스를 검증하고, 멱등성 키나 실행 기록을 사용해 중복 이벤트가 변경을 반복하지 못하도록 한 다음 결과를 기록합니다.
+:::
 
+:::warning 흔히 발생하는 문제
 - **넓은 이벤트 소스만으로 일치시키기.** 관련 없는 이벤트가 대상을 호출하지 않도록 계정, 리전, 리소스, 상태 조건을 추가합니다.
 - **시작 역할이 모든 단계를 수행한다고 가정하기.** Automation 시작 권한과 실행 역할의 권한을 모두 확인합니다.
 - **이벤트 텍스트를 작업 파라미터로 신뢰하기.** 리소스 ID와 승인된 값을 통제된 출처와 대조해 검증합니다.
 - **반복 전달을 무시하기.** 작업을 멱등하게 만들고 중복 동시 실행을 방지합니다.
 - **원격 측정 데이터 누락에 파괴적인 대응을 사용하기.** 누락된 데이터를 별도로 처리하고 영향이 큰 조치 전에 명확한 증거를 요구합니다.
 - **감사 추적을 생략하기.** 이벤트 및 Automation 실행 세부 정보를 인시던트 기록에 저장합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 이벤트 감지, 일치, 해결 조치를 구분합니다.
 - 대응에 감사 가능한 AWS 작업 순서가 필요하면 Automation을 선택합니다.
 - 런북 입력값과 맡겨지는 실행 역할의 권한을 제한합니다.
 - 유해한 변경을 반복하지 않고 재시도를 견디도록 대응을 설계합니다.
+:::
 
 ## 요약
 

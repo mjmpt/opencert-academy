@@ -35,8 +35,9 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A logistics company reports that a Linux application host stopped accepting requests shortly after a release. The EC2 console shows the instance still running, while a health dashboard reports failures. The operations engineer must determine whether the fault is in the AWS host, guest operating system, network path, or application before rebooting and losing diagnostic evidence.
+:::
 
 ## What you need to know
 
@@ -89,21 +90,25 @@ A health check can fail because the check itself is misconfigured. Confirm its p
 
 After changing a health check, observe enough requests to determine whether the target is stable. Avoid repeatedly deregistering and registering a target to hide a persistent fault. If traffic is shifted, confirm the remaining capacity can carry the load. Record the affected availability zone and target state so the incident review can identify a localized network or deployment pattern.
 
-## Common pitfalls
+:::predict Latency rises after deployment in one service while its dependency is healthy. What should guide rollback?
+Correlate deployment time with request latency and errors, then confirm the changed version caused the regression.
+:::
 
+:::warning Common pitfalls
 - **Equating running with healthy.** Check instance reachability and application behavior separately.
 - **Treating all status failures alike.** Match the investigation to the failed layer.
 - **Rebooting before collecting evidence.** Capture logs, status, and change context where feasible.
 - **Assuming console output is complete.** Use it as one evidence source alongside other logs.
 - **Comparing unlike hosts.** Choose a healthy peer with the same role and traffic path.
 - **Stopping at EC2 recovery.** Verify the application and its dependencies after the action.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Separate AWS host, guest, storage, network, and application symptoms.
 - Choose evidence sources that fit the failed layer.
 - Evaluate recent changes and compare equivalent resources.
 - Verify service recovery after an instance-level action.
+:::
 
 ## Summary
 

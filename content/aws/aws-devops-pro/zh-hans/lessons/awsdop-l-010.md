@@ -1,16 +1,50 @@
 ---
-exam: aws-devops-pro
-lang: zh-hans
 id: awsdop-l-010
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-4
+lang: zh-hans
 title: 通过受控金丝雀发布 Lambda 版本
 summary: 使用加权别名、CodeDeploy 流量转移、CloudWatch 警报和自动回滚来降低发布风险。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/us_en/lambda/latest/dg/configuring-alias-routing.html
+  title: Implement Lambda canary deployments using a weighted alias
+  checked: '2026-12-13'
+  expect:
+  - You can use a weighted alias to split traffic between two different versions
+  - Both versions must be published
+  - The weighted alias routing configuration is the underlying capability
+- url: https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html
+  title: Working with deployment configurations in CodeDeploy
+  checked: '2026-12-13'
+  expect:
+  - CodeDeployDefault.LambdaCanary10Percent5Minutes
+  - Shifts 10 percent of traffic in the first increment
+  - The remaining 90 percent is deployed five minutes later
+- url: https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-groups-configure-advanced-options.html
+  title: Configure advanced options for a deployment group
+  checked: '2026-12-13'
+  expect:
+  - You can create an alarm for errors in a Lambda function
+  - Roll back when alarm thresholds are met
+  - CodeDeploy will redeploy the last known good revision
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家送餐公司运行一个用于计算配送费的 Lambda 函数。新版本改变了函数处理偏远郊区的方式，并增加了对定价表的查询。单元测试通过，暂存环境测试也成功，但生产流量包含不常见的地址格式，并且晚餐时段会出现流量突增。发布经理希望只让一小部分生产请求使用新代码，在变更窗口内监控错误信号，并在信号超过阈值时自动将流量切回稳定版本。
 
 该函数已经发布了版本 42，并由 `live` 提供访问。发布流水线将发布版本 43，然后要求 CodeDeploy 以金丝雀方式转移流量。运维目标是为调用方保留一条稳定的调用路径，在真实负载下评估候选版本，并使回滚决策不依赖有人盯着仪表板。团队还必须了解警报状态的含义，以及 CodeDeploy 检测到该状态后会执行什么操作。
+:::
 
 ## 需要了解的内容
 
@@ -75,22 +109,26 @@ aws lambda get-alias \
 
 回滚是一次新部署，因此警报触发后应检查回滚状态和别名路由。确认先前版本正在接收流量、候选版本不再接收预期的生产流量占比，并检查重试或排队事件是否造成了第二种症状。保留日志、警报历史记录和两次部署记录，以便诊断。修复缺陷后，应发布修正版本并运行新的受控部署，而不是尝试编辑旧的已发布版本，因为它无法更改。
 
-## 常见问题
+:::predict 证据：Lambda 金丝雀发布期间，配置的告警在五分钟间隔结束前进入 ALARM。部署组已启用告警监控和阈值回滚。操作员下一步应验证什么？
+验证 CodeDeploy 已停止发布推进并启动回滚，然后检查回滚部署和别名路由，确认版本 42 正在为预期流量提供服务。
+:::
 
+:::warning 常见问题
 - **将别名路由到 `$LATEST`。** 先发布两个版本。加权路由要求使用已发布版本，不能使用 `$LATEST`。
 - **期望样本流量恰好为百分之十。** 流量分配是概率性的。应使用足够的流量和观察时间来判断候选版本的信号。
 - **添加警报却遗漏回滚。** 确认部署组同时启用了警报监控和针对警报阈值的回滚条件。
 - **使用无法反映候选版本健康状况的警报。** 选择与不可接受的服务影响相关的指标和阈值，并验证其维度和评估窗口。
 - **允许第二个流程在 CodeDeploy 部署期间更新别名。** 让一个部署控制器负责管理流量权重，避免更新冲突。
 - **把部署停止当成服务已恢复的证明。** 检查回滚部署，并确认别名现在将流量路由到已知良好版本。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 当 Lambda 发布需要在已发布版本之间进行部分生产流量曝光时，选择加权别名路由。
 - 根据流量转移进度和观察点，区分金丝雀、线性和一次性流量模式。
 - 理解 CloudWatch 警报状态如何导致 CodeDeploy 停止部署，以及自动回滚行为需要单独配置。
 - 了解别名的前提条件，包括两个已发布版本，以及兼容的执行角色和死信队列配置。
 - 评估金丝雀时，要考虑路由的概率性，以及对充足流量和观察时间的需求。
+:::
 
 ## 总结
 

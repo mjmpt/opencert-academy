@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail platform runs order services in six AWS accounts. Each team has created its own alert Lambda, so an incident rule must be copied and updated repeatedly. The operations group needs one managed event path that can notify responders and open a work item without making the application teams depend on one another.
+:::
 
 ## What you need to know
 
@@ -90,21 +90,71 @@ For high-volume sources, avoid sending every low-value event to a human channel.
 | Filter and transform before delivery | Rule patterns and target input transformation | Filtering, enrichment, and transformation |
 | Central cross-account event intake | Common event-bus design | Can feed a bus as a target |
 
-## Common pitfalls
+:::predict A workload account publishes deployment events to the operations bus, and the rule matches, but the ticket target has no new work item. Where should the operator investigate?
+Inspect target delivery status and permissions independently from the event pattern. Check the target role or resource policy, failed invocation records, and any configured dead-letter destination. A successful rule match establishes routing eligibility, not completion by the ticket system.
+:::
 
+```oca-lab
+{
+  "id": "awsdop-027-branch",
+  "type": "branch",
+  "title": "Event delivery",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "An EventBridge rule matches a deployment event, but the operations target reports no completed work item. What should the owner inspect?",
+      "choices": [
+        {
+          "label": "Broaden the event pattern to match more deployment events.",
+          "verdict": "avoid",
+          "outcome": "More events may match without reaching the target.",
+          "explain": "The observed event already matched. Expanding the rule leaves permissions and delivery failures unresolved."
+        },
+        {
+          "label": "Check target permissions and delivery failures, then review the configured failure destination and downstream completion.",
+          "verdict": "best",
+          "outcome": "The operator can identify where delivery stopped.",
+          "explain": "A match establishes event selection. Target permissions and failure records establish whether invocation succeeded.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Target invocation is now successful, but the ticket system still has no work item. What should the owner check next?",
+      "choices": [
+        {
+          "label": "Check downstream acknowledgement and completion separately from target invocation.",
+          "verdict": "best",
+          "outcome": "The gap is localized to downstream processing.",
+          "explain": "The acknowledgement and resulting ticket identify whether the receiving system completed its work."
+        },
+        {
+          "label": "Treat successful invocation as proof the ticket was created.",
+          "verdict": "avoid",
+          "outcome": "Invocation does not confirm downstream completion.",
+          "explain": "A target can accept a request while its ticket creation step fails."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating a rule match as successful processing.** Track target failures and downstream completion separately.
 - **Granting broad publish permissions.** Limit bus policies to required accounts and event classes.
 - **Assuming the example payload is universal.** Capture and test actual events from the service and Region.
 - **Sending every event to a pager.** Filter for actionable conditions and route routine records elsewhere.
 - **Ignoring duplicates.** Make consumers idempotent or deduplicate by a stable event identifier.
 - **Leaving failed delivery without an owner.** Alarm on dead-letter queues and define a replay procedure.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select a bus for many-to-many routing and a pipe for point-to-point integration.
 - Explain how event patterns select events and targets perform downstream work.
 - Identify permissions required at both the event bus and destination.
 - Design asynchronous handling with retries, durable buffering, and observable failures.
+:::
 
 ## Summary
 

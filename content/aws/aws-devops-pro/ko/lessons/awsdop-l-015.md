@@ -1,14 +1,47 @@
 ---
-exam: aws-devops-pro
-lang: ko
 id: awsdop-l-015
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-2-3
+lang: ko
 title: 관리형 플릿 전체의 인벤토리와 원하는 상태
 summary: Systems Manager Inventory와 State Manager를 사용해 플릿 구성을 파악하고 승인된 설정을 유지합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain2.html
+  title: 'Content Domain 2: Configuration Management and IaC'
+  checked: '2026-12-13'
+  expect:
+  - Automating system inventory, configuration, and patch management
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-inventory.html
+  title: AWS Systems Manager Inventory
+  checked: '2026-12-13'
+  expect:
+  - The shortest collection interval is every 30 minutes
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-state.html
+  title: AWS Systems Manager State Manager
+  checked: '2026-12-13'
+  expect:
+  - State Manager is a secure and scalable configuration management service
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html
+  title: AWS Systems Manager Patch Manager
+  checked: '2026-12-13'
+  expect:
+  - Using patch policies is the recommended method for configuring your patching operations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 지역 의료 소프트웨어 제공업체는 개발, 스테이징, 프로덕션 계정 전반에 280개의 EC2 인스턴스를 운영합니다. 분기별 감사에서 에이전트 버전이 일관되지 않고, 일부 호스트에는 엔드포인트 보호 기능이 없으며, 변경 기간이 지난 뒤 며칠이 지나서야 패치 기록이 도착하는 문제가 발견됩니다. 운영자는 현재 점프 호스트에서 별도의 셸 스크립트를 실행합니다. 플랫폼 팀은 광범위한 대화형 액세스 권한을 부여하지 않고도 노드를 인벤토리화하고 승인된 구성을 유지할 수 있는, 반복 가능하고 중앙에서 확인 가능한 방법이 필요합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -54,22 +87,26 @@ State Manager와 Maintenance Windows는 모두 노드 작업을 조정할 수 �
 
 유용한 운영 기록에는 연결 식별자, 문서 버전, 대상 표현식, 일정, 실행 상태, 변경 티켓이 포함됩니다. 감사를 위해 규정 준수 뷰와 패치 기준선을 승인한 기록을 보존합니다. 비밀 값이나 전체 인스턴스 상태를 티켓에 복사하지 마세요. 서비스 액세스에는 IAM 역할을 사용하고, 권한 범위는 대상 노드, 문서, 출력 위치로 제한하세요.
 
-## 일반적인 실수
+:::predict 분기별 플릿 검토에서 여러 관리형 인스턴스에 필수 모니터링 에이전트가 없고 인벤토리 데이터는 플릿 일부에서만 최신 상태입니다. 목표 상태를 광범위하게 적용하기 전에 운영자가 해야 할 일은 무엇인가요?
+먼저 어떤 인스턴스가 관리 대상인지 파악하고 인벤토리 공백이 연결 누락, 액세스 문제 또는 보고 지연 중 무엇을 반영하는지 확인합니다. 알려진 인스턴스 전체를 인벤토리 및 준수 기록과 비교한 뒤 대표적인 비프로덕션 그룹에서 State Manager 연결을 테스트합니다. 연결이 의도한 에이전트 버전을 설치하거나 유지하고 실패가 관측되는지 확인합니다. 누락된 기록을 설명하고 실패 인스턴스에 안전하게 대응할 방법을 마련한 후에만 확장합니다.
+:::
 
+:::warning 일반적인 실수
 - **Inventory를 실시간 원격 측정 데이터로 취급.** 메타데이터 검색에 사용하고 수집 및 보고 지연을 고려하세요.
 - **모든 프로덕션 노드를 즉시 대상으로 지정.** 카나리 그룹에서 검증한 다음 명시적인 관문을 두고 범위를 확대하세요.
 - **연결이 다음 예약 시점에만 실행된다고 가정.** 기본적으로 생성 시 즉시 실행되므로, 필요하면 지연 동작을 설정하세요.
 - **시간이 정해진 모든 작업에 State Manager 사용.** 지정된 기간에 작업을 실행해야 한다면 Maintenance Window를 우선 사용하세요.
 - **누락된 패치와 패치 설치를 혼동.** 실행이 검색만 할지 설치도 할지 결정하고, 먼저 기준선을 검토하세요.
 - **완료된 명령을 서비스 상태의 증거로 간주.** 애플리케이션 신호를 별도로 확인하고 회귀가 발생하면 배포를 중단하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - Inventory, State Manager, Patch Manager, Run Command, Automation을 각 운영 역할에 맞게 구분합니다.
 - 대규모 관리형 노드 플릿을 위한 태그 기반 대상과 단계적 변경을 설계합니다.
 - 반복적인 원하는 상태 적용과 예약된 유지 관리 작업의 차이를 설명합니다.
 - Inventory는 수집 간격이 있는 메타데이터이며 즉각적인 모니터링이 아님을 인식합니다.
 - 안전한 자동화 설계에 권한, 규정 준수 증거, 카나리 관문을 포함합니다.
+:::
 
 ## 요약
 

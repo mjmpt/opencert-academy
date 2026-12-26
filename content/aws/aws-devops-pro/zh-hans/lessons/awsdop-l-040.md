@@ -1,14 +1,51 @@
 ---
-exam: aws-devops-pro
-lang: zh-hans
 id: awsdop-l-040
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-6-3
+lang: zh-hans
 title: 将安全发现和审计轨迹纳入运营流程
 summary: 将安全发现和审计轨迹纳入运营流程。涵盖审计覆盖范围、发现项和调查工作流。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain6.html
+  title: 'Content Domain 6: Security and Compliance'
+  checked: '2026-12-13'
+  expect:
+  - Implement security monitoring and auditing solutions
+  - Analyzing logs, metrics, and security findings
+- url: https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_findings_eventbridge.html
+  title: Processing GuardDuty findings with Amazon EventBridge
+  checked: '2026-12-13'
+  expect:
+  - create an EventBridge rule for GuardDuty findings
+  - automatically archived with Suppression rules
+- url: https://docs.aws.amazon.com/guardduty/latest/ug/findings_suppression-rule.html
+  title: Suppression rules in GuardDuty
+  checked: '2026-12-13'
+  expect:
+  - not sent to AWS Security Hub CSPM
+  - Suppressed findings are not sent to AWS Security Hub CSPM, Amazon Simple Storage Service, Amazon Detective, or Amazon EventBridge
+- url: https://docs.aws.amazon.com/config/latest/developerguide/config-concepts.html
+  title: AWS Config terminology and concepts
+  checked: '2026-12-13'
+  expect:
+  - read-only view into the source accounts
+  - read-only view
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某区域支付平台在一次部署更改 IAM 策略并暴露管理端点后，反复收到安全发现。值班团队在多个账户中看到警报，却无法判断哪些需要采取行动；与此同时，审计人员需要配置和 API 历史记录作为证据。本课将把发现项纳入受控工作流，保留有效信号、关联证据并限制响应权限。
+:::
 
 ## 需要了解的内容
 
@@ -78,20 +115,24 @@ CloudTrail 回答记录了什么 API 请求以及由谁发起。AWS Config 回�
 | 调查 | CloudTrail 事件和 Config 历史记录 | 已确认哪些活动和资源变更 |
 | 遏制 | 经批准的运行手册和范围受限的响应角色 | 采取了什么可逆操作以及由谁授权 |
 
-## 常见问题
+:::predict 广泛抑制后，案例队列中不再显示某个调查发现，但它仍被归档。应检查什么？
+检查抑制规则是否匹配该发现。被抑制的发现不会到达 EventBridge；修改规则前先审查使用者。
+:::
 
+:::warning 常见问题
 - 根据未经验证的发现项自动隔离资源。应先确认账户、区域、资源和影响。
 - 将监控角色用于遏制操作。只授予响应自动化运行手册所需的操作权限。
 - 将严重性视为完整的业务优先级。在分流时添加工作负载负责人和暴露情况的背景信息。
 - 关闭案例时未保存事件标识符和调查查询。保留足够详细的信息，以便另一名响应人员重现结论。
 - 只测试成功的事件交付。在非生产测试中纳入重复和格式错误的载荷。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 通过 EventBridge 将 GuardDuty 发现项路由到有明确负责人的通知或案例目标。
 - 在分流过程中保留账户、区域、发现项、资源和时间戳标识符。
 - 在修复前，将发现项与 CloudTrail 活动和 AWS Config 历史记录关联。
 - 限定自动响应权限，并要求对影响范围广或不可逆的操作进行审批。
+:::
 
 ## 总结
 

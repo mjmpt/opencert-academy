@@ -1,14 +1,45 @@
 ---
-exam: aws-devops-pro
-lang: zh-hans
 id: awsdop-l-003
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-1
+lang: zh-hans
 title: 在账户和区域之间提升发布版本
 summary: 协调环境交付所需的管道身份、构件访问权限和目标账户角色。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain1.html
+  title: 'Content Domain 1: SDLC Automation'
+  checked: '2026-12-13'
+  expect:
+  - Pipeline deployment patterns for single- and multi-account environments
+  - Configuring code, image, and artifact repositories
+- url: https://docs.aws.amazon.com/codepipeline/latest/userguide/pipelines-create-cross-account.html
+  title: Create a pipeline in CodePipeline that uses resources from another AWS account
+  checked: '2026-12-13'
+  expect:
+  - create an AWS Key Management Service (AWS KMS) key to use
+  - must configure your actions so that they can still access artifacts
+- url: https://docs.aws.amazon.com/codepipeline/latest/userguide/actions-create-cross-region.html
+  title: Add a cross-region action in CodePipeline
+  checked: '2026-12-13'
+  expect:
+  - one artifact bucket per Region
+  - CodePipeline handles the copying of artifacts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家软件公司运营一个共享工具账户，以及分别用于开发、暂存和生产环境的账户。发布管道可以部署到开发环境，但在生产操作尝试读取软件包时失败。团队已在目标账户中创建 IAM 角色，但尚未处理构件加密或信任关系。发布负责人需要一条明确的跨账户路径，使构件访问和部署权限都可审计。
+:::
 
 ## 需要了解的内容
 
@@ -47,20 +78,28 @@ summary: 协调环境交付所需的管道身份、构件访问权限和目标�
 
 策略更新导致失败时，不要为了快速修复而附加范围宽泛的托管策略。找出遭拒绝的 API 调用以及发起调用的主体。检查拒绝是否来自身份策略、资源策略、权限边界、组织控制措施或密钥策略。记录所需的最小权限，在较低环境中进行测试，并删除临时诊断授权。这可以保持管道的协调职责与执行部署的应用角色之间的分离。完善记录的最小权限模型可以缩短后续事件响应时间，因为每个账户所有者都能核实信任链中由自己负责的部分。
 
-## 常见陷阱
+### 跨账户发布交接
 
+平台账户拥有流水线和构件存储。预发布账户拥有部署目标。流水线操作会在预发布账户中代入一个受信任的角色，该角色信任所需的流水线身份。构件保持加密状态，因此团队在执行前要验证目标角色对构件位置的访问权限以及 KMS 密钥策略。对于其他区域中的操作，流水线还需要该区域的存储桶，并能够将所需构件复制到那里。变更记录要注明源修订、构件、目标账户、区域和角色。操作失败时，分别检查这些边界：构件复制、密钥访问、角色代入，然后是目标服务权限。这样可以避免在交接链中的某个环节缺失时，扩大所有权限。
+
+:::predict 证据：跨区域部署操作已准备就绪，但构件存储桶和加密密钥权限只在流水线账户中配置。目标操作能可靠地使用该构件吗？
+不能。部署前确认区域构件副本、存储桶访问权限以及操作角色和目标账户的 KMS 密钥权限。
+:::
+
+:::warning 常见陷阱
 - **只配置角色代入关系的一侧。** 调用方需要权限，目标角色也需要匹配的信任策略。
 - **授予 S3 访问权限但遗漏 KMS 访问权限。** 加密对象除了需要存储桶权限外，还需要兼容的密钥权限。
 - **无必要地信任整个账户。** 将信任范围限制为管道角色和预期操作。
 - **混淆跨账户设置与跨区域设置。** 账户角色和区域构件存储解决的是不同问题。
 - **在两个非管道账户之间直接传递构件。** 在 CodePipeline 的构件限制范围内设计交接流程。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 识别跨账户操作所需的角色和策略。
 - 沿着 S3 存储桶权限和 KMS 密钥权限追踪构件读取过程。
 - 区分跨账户角色设置与跨区域构件存储。
 - 分别诊断信任关系、操作权限和构件访问故障。
+:::
 
 ## 总结
 

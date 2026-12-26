@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software team runs unit tests in AWS CodeBuild after every merge. The build log shows that a command completed, but reviewers cannot see which test cases failed or whether coverage changed. Audit staff also need test evidence after the console report has aged out. The platform engineer must configure reports, preserve raw results for the required retention period, and ensure the build status still reflects a failed test.
+:::
 
 ## What you need to know
 
@@ -99,22 +99,30 @@ The team also handles partial test failures. Test commands should exit nonzero w
 | Exported raw result file | Original machine-readable result data | Can be retained in S3 without report expiry |
 | Pipeline artifact | Files passed to later actions | Useful for tested packages and downstream stages |
 
-## Common pitfalls
+### Following one report to its source
 
+A build runs a unit test command that writes `reports/unit.xml`. The buildspec report group must point to that generated file and use the expected report format. The operator checks the command exit status, the report path, the CodeBuild report result, and the retained build logs. If the command passes but the report is absent, the team fixes discovery before using the report as audit evidence. The test command and report configuration are different responsibilities: one creates results, and the other tells CodeBuild how to find and publish them. The pipeline should fail when test execution fails, while the report helps reviewers inspect individual cases and trends. Retention also matters. The team exports longer-lived evidence to its approved record system when the CodeBuild report lifetime does not meet its audit window.
+
+:::predict Evidence: A CodeBuild run exits successfully, but the report group contains no new test report. The buildspec points to a report path that differs from the generated filename. Should the pipeline treat this as verified test evidence?
+No. Correct the report discovery path and rerun the build. A successful command does not prove that the configured report was found or retained.
+:::
+
+:::warning Common pitfalls
 - **Assuming the test command creates a CodeBuild report automatically.** Configure report files and format in the buildspec.
 - **Using a stale or incorrect output path.** Confirm the runner’s actual working directory and generated filenames.
 - **Keeping only the console report for a long audit period.** Export raw result files to an approved S3 bucket when longer retention is required.
 - **Forgetting the service role’s upload permission.** Test the report export with the project role and scope it to the approved destination.
 - **Allowing a wrapper to hide a failing exit status.** Test both passing and failing cases before enforcing the gate.
 - **Changing the buildspec through an unreviewed override.** Restrict pipeline configuration changes and use a trustworthy source location.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match a supported test-result format and file path to a CodeBuild report configuration.
 - Distinguish report generation from the test runner and from generic artifact storage.
 - Account for the 30-day report viewing period and use S3 export for longer raw-result retention.
 - Preserve failure status while collecting useful diagnostics.
 - Understand that the CodeBuild pipeline action executes buildspec commands in its container.
+:::
 
 ## Summary
 

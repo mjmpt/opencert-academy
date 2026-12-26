@@ -1,14 +1,51 @@
 ---
-exam: aws-devops-pro
-lang: ja
 id: awsdop-l-036
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-6-1
+lang: ja
 title: マシンアイデンティティのガードレールと認証情報
 summary: 委任された IAM 管理を制限し、制御されたシークレットローテーションによってワークロードに一時的な認証情報を付与します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain6.html
+  title: DOP-C02 Domain 6 task statements
+  checked: '2026-12-13'
+  expect:
+  - Permission management delegation by using IAM permissions boundaries
+  - Automating credential rotation for machine identities
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html
+  title: Policies and permissions in IAM
+  checked: '2026-12-13'
+  expect:
+  - A permissions boundary is an advanced feature in which you set the maximum permissions
+  - defines the maximum permissions that the identity-based policies can grant
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+  title: Service control policies
+  checked: '2026-12-13'
+  expect:
+  - SCPs do not grant permissions to the IAM users and IAM roles
+  - An SCP defines a permission guardrail
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html
+  title: Rotate AWS Secrets Manager secrets
+  checked: '2026-12-13'
+  expect:
+  - Rotation is the process of periodically updating a secret
+  - Secrets Manager rotation uses a Lambda function
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるソフトウェア会社では、アプリケーションチームが各自の AWS アカウントにデプロイロールを作成できます。レビューの結果、あるチームが広範な権限を持つロールを作成し、データベースのパスワードを環境ファイルに記載していたことが分かりました。クラウドセキュリティチームは、委任されたロールに上限を設けるとともに、ソース管理に静的パスワードを露出させない認証情報のプロセスを必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -54,22 +91,26 @@ SCP は組織、ルート、組織単位（OU）、またはアカウントの�
 
 チームが後から新しい API アクションを必要とする場合、コード内のロールポリシーを更新し、境界がそのアクションを許可しているか確認してから、セキュリティレビューに変更を提出します。アイデンティティポリシーで許可されているのにリクエストが失敗する場合は、境界、SCP の階層、リソースポリシー、明示的な拒否を調べます。この順序に従うことで、どのポリシーレイヤーがリクエストをブロックしたかを特定せずに、拒否への対応として管理者アクセスを付与してしまう事態を防げます。
 
-## よくある落とし穴
+:::predict カナリアバージョンだけエラーが増え、基準設定は正常でアラーム期間も完了しました。次に何をしますか？
+設定済み停止/ロールバック条件を適用し、指標とデプロイ IDを保全してから復旧を検証します。
+:::
 
+:::warning よくある落とし穴
 - **SCP を許可ポリシーとして使う。** SCP は組織の制限を定めます。別途、アイデンティティポリシーまたはリソースポリシーで許可を付与してください。
 - **境界がアクセス許可を付与すると考える。** アイデンティティポリシーでの許可と境界による上限の両方を確認してください。
 - **親 OU を無視する。** アカウントにアタッチされたポリシーだけでなく、継承されたすべての組織ポリシーを評価してください。
 - **ワークロードで開発者のキーを再利用する。** 範囲を限定したロールをアタッチし、一時的な認証情報を使用してください。
 - **シークレットストアの値だけをローテーションする。** 対象のデータベースまたはサービスでも新しい認証情報を受け入れる必要があります。
 - **アクセス許可を確認せずにカスタマー KMS キーを選択する。** シークレット操作に必要なキーポリシーと IAM アクセス許可を確認してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - アイデンティティポリシーの許可、アクセス許可境界、SCP、リソースポリシーを区別する。
 - 委任された IAM ロール作成を制限する境界を選択する。
 - SCP の制限と、SCP が適用されるメンバーアカウントの範囲を特定する。
 - AWS ワークロードにロールベースの一時的な認証情報を選択する。
 - 安全なシークレットの自動ローテーションに必要な構成要素を説明する。
+:::
 
 ## 要約
 

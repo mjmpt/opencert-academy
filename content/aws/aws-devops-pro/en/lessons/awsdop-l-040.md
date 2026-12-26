@@ -43,9 +43,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional payments platform receives repeated security findings after a deployment changes an IAM policy and exposes an administrative endpoint. The on-call team sees alerts in several accounts but cannot tell which are actionable, while audit staff need evidence of configuration and API history. This lesson turns findings into a controlled workflow that preserves signal, correlates evidence, and limits response permissions.
+:::
 
 ## What you need to know
 
@@ -115,20 +115,24 @@ A case is ready to close when the responder records the finding disposition, aff
 | Investigate | CloudTrail events and Config history | What activity and resource changes are confirmed |
 | Contain | Approved runbook and scoped response role | What reversible action was taken and who authorized it |
 
-## Common pitfalls
+:::predict A finding is absent from the case queue after broad suppression but remains archived. What should be checked?
+Check whether suppression matches it. Suppressed findings do not reach EventBridge; review consumers before changing the rule.
+:::
 
+:::warning Common pitfalls
 - Automatically isolating a resource from an unverified finding. Confirm account, Region, resource, and impact first.
 - Reusing the monitoring role for containment. Give response automation only the actions its runbook needs.
 - Treating severity as the complete business priority. Add workload ownership and exposure context to triage.
 - Closing a case without saving event identifiers and the investigation query. Preserve enough detail for a second responder to reproduce the conclusion.
 - Testing only successful event delivery. Include duplicate and malformed payloads in nonproduction tests.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Route GuardDuty findings through EventBridge to an owned notification or case target.
 - Preserve account, Region, finding, resource, and timestamp identifiers during triage.
 - Correlate a finding with CloudTrail activity and AWS Config history before remediation.
 - Scope automated response permissions and require approval for broad or irreversible actions.
+:::
 
 ## Summary
 

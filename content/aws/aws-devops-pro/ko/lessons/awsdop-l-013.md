@@ -1,14 +1,45 @@
 ---
-exam: aws-devops-pro
-lang: ko
 id: awsdop-l-013
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-2-1
+lang: ko
 title: 인프라 드리프트 감지 및 조정
 summary: CloudFormation 드리프트 감지와 통제된 업데이트를 사용하여 배포된 리소스를 재사용 가능한 인프라 정의에 맞게 유지합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html
+  title: Detect unmanaged configuration changes to stacks and resources with drift detection (AWS CloudFormation)
+  checked: '2026-12-13'
+  expect:
+  - Detect unmanaged configuration changes to stacks and resources with drift detection
+  - IN_SYNC
+  - NOT_CHECKED
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks.html
+  title: Update stacks directly (AWS CloudFormation)
+  checked: '2026-12-13'
+  expect:
+  - Update stacks directly
+  - Monitor stack progress
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html
+  title: Update CloudFormation stacks using change sets (AWS CloudFormation)
+  checked: '2026-12-13'
+  expect:
+  - change sets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 지역 의료 소프트웨어 제공업체는 애플리케이션 데이터베이스와 네트워크 제어에 CloudFormation 스택을 사용합니다. 긴급한 콘솔 수정 후 감사에서 데이터베이스 설정이 템플릿과 다르다는 사실이 발견되었으며, 다음 정기 업데이트에서 해당 설정을 덮어쓸 수 있습니다. 플랫폼 팀은 관찰 가능한 드리프트를 식별하고, 수정을 유지할지 결정한 다음, 승인된 결과를 반복 가능하게 만들어야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -61,22 +92,26 @@ aws cloudformation describe-stack-resource-drifts \
 
 드리프트를 확인할 수 없는 리소스에는 서비스 구성 기록이나 규정 준수 규칙 같은 다른 승인된 제어 수단을 사용하세요. 제한 사항을 기록하고 `NOT_CHECKED`을 규정 준수 또는 비준수로 해석하지 마세요. 대체 자료가 검토 중인 특정 속성을 관찰하는지 확인하세요. 이렇게 구분하면 범위가 좁은 CloudFormation 결과를 광범위한 보장으로 제시하는 일을 방지할 수 있습니다.
 
-## 흔한 실수
+:::predict 긴급 콘솔 편집으로 데이터베이스 속성이 변경되었으며, 정기 스택 업데이트 전에 드리프트 감지에서 리소스가 수정된 것으로 보고됩니다. 소유자가 먼저 확인해야 할 사항은 무엇인가요?
+편집한 이유와 변경된 속성이 CloudFormation에서 관측 및 관리되는지 확인합니다. 실제 값을 템플릿 및 변경 기록과 비교한 다음 원하는 상태를 선택하기 전에 서비스 담당자와 상의합니다. 승인된 긴급 수정이었다면 템플릿을 업데이트하고 변경 세트를 검토합니다. 실수로 변경했다면 통제된 조정을 계획합니다. 드리프트 보고를 없애기 위해서만 업데이트를 실행하지 않습니다.
+:::
 
+:::warning 흔한 실수
 - **`IN_SYNC`을 서비스 전체가 규정을 준수한다는 증거로 취급.** 해당 스택에서 CloudFormation이 확인한 속성만 다룹니다.
 - **`NOT_CHECKED`이면 드리프트가 없다고 가정.** 리소스 유형의 지원 여부를 확인하고 해당 속성을 위한 다른 자료를 선택하세요.
 - **긴급 수정을 조사하기 전에 템플릿 값을 복원.** 먼저 변경의 목적과 소유자를 확인하세요.
 - **템플릿 차이만 검토.** 변경 세트에서 교체와 종속 리소스에 미치는 영향을 확인하세요.
 - **하나의 리소스에 독립적인 컨트롤러 두 개를 실행.** 단일 수명 주기 소유자를 지정하고 예외를 문서화하세요.
 - **승인 후 오랜 시간이 지나 변경 세트 실행.** 환경이 변경되었을 수 있으면 대상 스택과 티켓을 다시 확인하세요.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 선언된 템플릿 값과 관찰된 리소스 구성을 구분합니다.
 - 드리프트 감지로 확인할 수 있는 사항과 확인할 수 없는 사항을 설명합니다.
 - 제안된 업데이트 작업의 검토가 필요할 때 변경 세트를 선택합니다.
 - 스택 업데이트를 실행하기 전에 교체와 서비스 영향을 평가합니다.
 - 드리프트 확인이 지원되지 않으면 적절한 보완 제어 수단을 사용합니다.
+:::
 
 ## 요약
 

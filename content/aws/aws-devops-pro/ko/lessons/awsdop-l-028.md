@@ -1,14 +1,39 @@
 ---
-exam: aws-devops-pro
-lang: ko
 id: awsdop-l-028
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-4-3
+lang: ko
 title: 신호를 범위가 제한된 운영 대응으로 연결
 summary: 알람과 상태 신호를 안전한 알림, 규모 조정, 복구 조치에 연결합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain4.html
+  title: DOP-C02 Domain 4 task statements (AWS)
+  checked: '2026-12-13'
+  expect:
+  - Alert notification and action capabilities
+  - Configuring health checks
+- url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html
+  title: What Is Amazon EventBridge? (AWS)
+  checked: '2026-12-13'
+  expect:
+  - filter, transform, and deliver events
+  - EventBridge Scheduler
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 구독 서비스에서 파트너 데이터 가져오기가 진행되는 동안 주기적으로 지연 시간이 급증합니다. 대기 중인 엔지니어는 서로 관련 없는 여러 알람을 받지만, 서비스 규모는 급증이 지나간 뒤에야 조정되는 경우가 있습니다. 신뢰성 팀은 의미 있는 신호에 대응을 연계하고, 고객 트래픽을 중단할 수 있는 조치에는 사람의 검토를 적용하려고 합니다.
+:::
 
 ## 알아야 할 사항
 
@@ -55,21 +80,25 @@ CloudWatch 대시보드에는 트리거를 발생시킨 지표, 관련 오류, �
 | 로드 밸런서 상태 확인 | 라우팅을 위한 대상 적격성 판단 | 잘못된 확인은 정상 대상을 제거할 수 있습니다 |
 | AWS Config 규칙 | 리소스 구성 규정 준수 | 감지와 복구는 서로 다른 단계입니다 |
 
-## 일반적인 실수
+:::predict 파트너 가져오기 이후 대기열 나이 경보가 발생하고 확장 작업으로 희망 용량이 증가했지만 새 인스턴스는 계속 비정상입니다. 대응 워크플로에서 무엇을 해야 할까요?
+설정된 한도에서 추가 확장을 보류하고 경보 및 상태 증거와 함께 운영자에게 알립니다. 워크로드가 추가 용량을 사용할 수 있는지, 대상 상태 확인이 실패하는 이유를 점검합니다. 희망 용량을 서비스 준비 완료의 증거로 간주하지 않습니다.
+:::
 
+:::warning 일반적인 실수
 - **약한 대리 지표 하나만으로 규모를 조정합니다.** 지표가 수요 및 실제 사용 가능한 용량과 상관관계가 있는지 확인합니다.
 - **용량이 제한 없이 증가하도록 둡니다.** 서비스 및 비용 한도를 설정하고 실제 정상 용량을 모니터링합니다.
 - **탐지 요청이 모든 백엔드에 의존하게 합니다.** 공유 종속성 문제로 전체 인스턴스가 제외될 수 있습니다.
 - **규정 준수 감지를 복구로 간주합니다.** 복구를 별도로 구성하고 범위를 제한하며 테스트합니다.
 - **보호 장치 없이 영향이 큰 변경을 자동화합니다.** 사전 조건을 확인하고 광범위한 영향을 주는 조치에는 검토를 요구합니다.
 - **원격 측정 데이터 부족을 무시합니다.** 데이터가 누락되면 페이지 알림을 보낼지, 상태를 유지할지, 조사를 시작할지 결정합니다.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 지표 조건은 알람에, 개별 이벤트는 이벤트 라우팅에 연결합니다.
 - 장애 유형에 따라 규모 조정, 알림, 상태 확인 또는 복구 조치를 선택합니다.
 - 감지와 수정 자동화를 분리하고 권한을 고려합니다.
 - 자동 조치의 범위를 제한하고 결과를 관찰할 수 있게 합니다.
+:::
 
 ## 요약
 

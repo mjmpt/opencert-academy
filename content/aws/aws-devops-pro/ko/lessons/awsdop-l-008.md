@@ -1,14 +1,42 @@
 ---
-exam: aws-devops-pro
-lang: ko
 id: awsdop-l-008
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-4
+lang: ko
 title: 플랫폼별 배포 전략 선택
 summary: EC2, ECS, Lambda에 맞춰 트래픽 전환 방식, 상태 확인 근거, 롤백 설계를 정하세요.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain1.html
+  title: 'DOP-C02 Domain 1: SDLC Automation'
+  checked: '2026-12-13'
+  expect:
+  - Implement deployment strategies for instance, container, and serverless environments
+- url: https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html
+  title: Working with deployment configurations in CodeDeploy
+  checked: '2026-12-13'
+  expect:
+  - minimum healthy hosts
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuring-alias-routing.html
+  title: Implement Lambda canary deployments using a weighted alias
+  checked: '2026-12-13'
+  expect:
+  - distribute the traffic between the two function versions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 소매 플랫폼은 EC2 Auto Scaling 그룹, ECS 서비스, Lambda 함수에서 고객 API를 실행합니다. 한 릴리스에서 오류가 증가했고, 팀은 각 플랫폼의 트래픽 전환 방식이 서로 다르다는 점을 발견했습니다. 릴리스 관리자는 영향을 제한하고, 상태 확인 근거를 정의하며, 이들 플랫폼에서 롤백 경로를 제공할 배포 방식을 선택해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -65,22 +93,30 @@ aws lambda update-alias \
 
 
 
-## 흔한 실수
+### 플랫폼별 롤아웃 증거
 
+서비스 업데이트에 EC2 애플리케이션 변경과 컨테이너 작업 정의 변경이 포함됩니다. 팀은 각 대상의 상태 신호를 정의합니다. EC2에는 인스턴스 상태와 애플리케이션 검사를 사용하고 컨테이너 서비스에는 작업 상태와 서비스 수준 요청 결과를 사용합니다. 성공적인 API 응답이 새 코드의 정상 상태를 의미한다고 가정하지 않고 관련 신호를 기다린 후 배포를 진행합니다. 변경 담당자는 시작 전에 롤백 경로도 확인합니다. EC2는 정상이지만 컨테이너 상태 검사가 실패하면 배포 구성에 따라 컨테이너 롤아웃을 일시 중지하거나 롤백합니다. 각 플랫폼은 서로 다른 상태를 보고하고 복구 방식도 다르므로 증거를 분리해 유지합니다. 공유 대시보드에서 둘을 요약할 수는 있지만 기본 게이트는 각 플랫폼 상태의 의미를 보존해야 합니다.
+
+:::predict 증거: 같은 서비스 릴리스에서 EC2 롤아웃은 인스턴스가 정상이라고 보고하지만 컨테이너 작업 상태 검사는 실패합니다. 팀은 EC2 상태 결과를 사용해 전체 롤아웃을 승인해야 할까요?
+아니요. 플랫폼별 신호를 사용해 상태를 평가하고 해당 서비스별 상태 검사가 통과하거나 배포가 롤백될 때까지 영향받은 롤아웃을 중지합니다.
+:::
+
+:::warning 흔한 실수
 - **이름만 보고 전략을 선택하기.** 플랫폼별 동작, 용량, 성공 기준을 확인하세요.
 - **롤백이 데이터 변경을 되돌린다고 가정하기.** 스키마 및 외부 부작용과의 호환성을 계획하세요.
 - **신뢰도가 낮거나 버전이 구분되지 않는 상태 신호 사용하기.** 경보가 평가 대상 릴리스를 식별하도록 하세요.
 - **Lambda 가중치를 정확한 요청 수로 간주하기.** 특히 호출량이 적을 때 라우팅은 확률적으로 이루어집니다.
 - **에이전트와 훅의 상태를 확인하지 않고 EC2 호스트 업데이트하기.** 배포 전제 조건을 검증한 다음 롤아웃하세요.
 - **이전 환경을 즉시 제거하기.** 정의된 관찰 기간 동안 정상 작동이 확인된 롤백 대상을 유지하세요.
+:::
 
-## 시험 중점 사항
-
+:::exam-lens 시험 중점 사항
 - 가변 인플레이스 변경과 불변 대체 환경을 비교합니다.
 - 대상 컴퓨팅 플랫폼에 적합한 EC2, ECS 또는 Lambda 배포 제어 방식을 선택합니다.
 - 카나리, 선형, 일괄 전환 방식의 트래픽 동작을 위험 및 관찰 요구 사항과 연관 짓습니다.
 - 안전한 롤아웃에서 상태 경보, 배포 권한, 에이전트의 역할을 파악합니다.
 - 롤백을 계획할 때 스토리지와 데이터 호환성을 고려합니다.
+:::
 
 ## 요약
 

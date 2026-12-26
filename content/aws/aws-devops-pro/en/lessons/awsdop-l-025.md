@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A national delivery company operates a checkout API in three AWS Regions and nine workload accounts. Each team emits logs, but leadership cannot compare failed dispatches across Regions without copying files and writing one-off scripts. The operations ticket asks for a common metric schema, account-aware dashboards, and a feed to the company data lake.
+:::
 
 ## What you need to know
 
@@ -103,21 +103,25 @@ For data science, the platform team creates a separate Metric Stream with a Fire
 
 Before expanding the schema, the reviewer compares the proposed dimensions with existing metric series. New dimensions can multiply the number of time series. The change ticket records why each dimension is bounded and how long the exported data is retained downstream. This keeps the central dashboard useful while allowing detailed event investigations through the log store.
 
-## Common pitfalls
+:::predict A new EMF event contains a unique request ID as a metric dimension, and the dashboard now shows thousands of separate series. What change should the team make?
+Remove the request ID from metric dimensions and retain it as a structured log field. Keep bounded dimensions such as service, Region, and result for useful aggregation. Validate that the intended metric is extracted from new events and that request-level investigation remains possible in logs.
+:::
 
+:::warning Common pitfalls
 - **Putting request identifiers into dimensions.** Keep per-request detail in logs and use bounded categories in metrics.
 - **Using inconsistent names across Regions.** Publish a shared schema and test it before fleet rollout.
 - **Assuming asynchronous extraction is immediate.** Validate the raw event and allow for the extraction path before diagnosing missing points.
 - **Using averages for bursty failures.** Inspect sums, rates, or percentiles that match the operational question.
 - **Treating a dashboard as collection.** Confirm every source is onboarded and authorized to publish or share data.
 - **Assuming a metric stream is a durable event archive.** Select log storage and retention separately when event-level history is required.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match EMF, custom metrics, metric streams, and log subscriptions to the required signal and destination.
 - Choose bounded dimensions that support useful aggregation without request-level cardinality.
 - Preserve account and Region context in centralized views.
 - Validate both metric extraction and downstream delivery as separate operational paths.
+:::
 
 ## Summary
 

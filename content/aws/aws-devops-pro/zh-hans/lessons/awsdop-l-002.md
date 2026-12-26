@@ -1,14 +1,39 @@
 ---
-exam: aws-devops-pro
-lang: zh-hans
 id: awsdop-l-002
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-1
+lang: zh-hans
 title: 使用受限访问构建可重复的流水线
 summary: 配置构建操作、buildspec 和机密访问，避免将凭证放入源代码或日志中。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain1.html
+  title: 'Content Domain 1: SDLC Automation'
+  checked: '2026-12-13'
+  expect:
+  - Setting up build processes
+  - Managing build and deployment secrets
+- url: https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html
+  title: Build specification reference for CodeBuild
+  checked: '2026-12-13'
+  expect:
+  - A buildspec is a collection of build commands
+  - We strongly discourage the storing of sensitive values in environment variables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一个医疗软件团队使用 CodePipeline 调用 CodeBuild 来编译服务并打包迁移包。构建在一位工程师的工作站上可以正常运行，但在托管环境中间歇性失败。buildspec 还包含一个故障排查期间复制进去的临时数据库密码。发布经理需要确定的构建步骤，以及一种安全方式，让构建仅在需要时获取凭证。
+:::
 
 ## 需要了解的内容
 
@@ -66,20 +91,74 @@ artifacts:
 
 为确保发布质量，应记录源修订、项目映像、构建标识符、测试报告和构建产物标识符。软件包在开发人员的 shell 环境中通过测试，却在 CodeBuild 中失败，这说明两个环境存在差异。比较运行时版本、环境变量、网络访问和依赖项解析情况。应修正已声明的构建环境，而不是引入未记录的手动步骤。这样可以让后续重新构建更可预测，也有助于调查事件。
 
-## 常见陷阱
+:::predict 证据：开发人员将令牌添加到 buildspec 环境变量后，CodeBuild 项目失败。构建日志中没有显示令牌，但该值以普通配置的形式存储。这个值可以继续保留在那里吗？
+不可以。从普通环境配置中移除该值；如果可能已经暴露，则轮换它；并通过已批准的密钥存储在运行时获取密钥，同时将项目访问范围限制到最低必要权限。
+:::
 
+```oca-lab
+{
+  "id": "awsdop-002-branch",
+  "type": "branch",
+  "title": "选择下一项发布控制",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "构建角色可以读取一个密钥，但构建日志包含打印其环境的命令。下一步应采取什么操作？",
+      "choices": [
+        {
+          "label": "因为项目是私有的，所以保留该命令。",
+          "verdict": "avoid",
+          "outcome": "凭据可能继续留在保留的日志中。",
+          "explain": "项目可见性并不意味着日志输出适合用作密钥传递渠道。"
+        },
+        {
+          "label": "移除输出，轮换已暴露的值，并将密钥访问限制给项目角色。",
+          "verdict": "best",
+          "outcome": "凭据不会再被打印，访问范围也受到限制。",
+          "explain": "如果构建主动将密钥写入日志，密钥存储就无法保护该值。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "构建还需要权限来发布一个预发布构件。负责人应授予什么范围？",
+      "choices": [
+        {
+          "label": "仅授予项目角色访问预发布构件位置和执行所需操作的权限。",
+          "verdict": "best",
+          "outcome": "构建可以发布输出，而不获得无关访问权限。",
+          "explain": "角色应与该操作的职责相匹配。"
+        },
+        {
+          "label": "授予管理员访问权限，以免未来构建失败。",
+          "verdict": "avoid",
+          "outcome": "构建身份将获得无关权限。",
+          "explain": "便利性不足以证明广泛权限合理。"
+        }
+      ]
+    }
+  }
+}
+```
+
+### 范围受控的构建密钥
+
+打包构建需要读取私有依赖项注册表。项目使用专用服务角色，并在运行时从配置的密钥存储中获取凭据。该角色只能读取这一个密钥，而单独的部署角色只能更新预发布服务。buildspec 指定密钥引用并运行打包命令，但不会打印密钥值，也不会将其放入源代码管理。构建失败后，项目负责人会检查构建日志和环境设置，因为即使配置本身受到保护，shell 跟踪或诊断输出仍可能泄露值。凭据轮换时，密钥值在中央位置更改，构建定义保持不变。这样可将凭据生命周期与应用修订分离，并限制构建身份遭入侵时的影响。
+
+:::warning 常见陷阱
 - **将凭证放入 buildspec YAML。** 将敏感值存储在机密服务中，并通过受限的角色权限引用它们。
 - **以为屏蔽能防止所有泄露。** 转换或拼接后的值可能与存储的机密字符串不匹配。
 - **向构建角色授予部署管理员权限。** 使用独立角色，并且只授予所需的发布或获取权限。
 - **忽略构建覆盖值。** 启动构建时提供的值可能优先于项目和 buildspec 中的值。
 - **声明并未创建的构建产物。** 确认输出路径和下游操作的输入名称。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 说明 CodeBuild 如何使用 buildspec 并生成构建产物或报告。
 - 区分流水线编排权限与构建时权限。
 - 为敏感值选择 Parameter Store 或 Secrets Manager 引用。
 - 诊断项目设置与存储库说明之间的配置漂移。
+:::
 
 ## 总结
 

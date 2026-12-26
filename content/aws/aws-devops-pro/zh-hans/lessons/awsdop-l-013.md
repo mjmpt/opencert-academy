@@ -1,14 +1,45 @@
 ---
-exam: aws-devops-pro
-lang: zh-hans
 id: awsdop-l-013
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-2-1
+lang: zh-hans
 title: 检测并协调基础设施漂移
 summary: 使用 CloudFormation 漂移检测和受控更新，使已部署资源与可复用的基础设施定义保持一致。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html
+  title: Detect unmanaged configuration changes to stacks and resources with drift detection (AWS CloudFormation)
+  checked: '2026-12-13'
+  expect:
+  - Detect unmanaged configuration changes to stacks and resources with drift detection
+  - IN_SYNC
+  - NOT_CHECKED
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks.html
+  title: Update stacks directly (AWS CloudFormation)
+  checked: '2026-12-13'
+  expect:
+  - Update stacks directly
+  - Monitor stack progress
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html
+  title: Update CloudFormation stacks using change sets (AWS CloudFormation)
+  checked: '2026-12-13'
+  expect:
+  - change sets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域性医疗软件提供商使用 CloudFormation 堆栈管理应用程序数据库和网络控制。一次紧急控制台编辑后，审计发现数据库设置与模板不一致，而且下一次例行更新可能会覆盖该设置。平台团队需要识别可观察到的漂移，决定是否保留此编辑，并使获批的结果能够重复实现。
+:::
 
 ## 需要了解的内容
 
@@ -61,22 +92,26 @@ aws cloudformation describe-stack-resource-drifts \
 
 对于无法进行漂移检查的资源，请使用另一项获批控制措施，例如服务配置历史记录或合规规则。记录此限制，不要将 `NOT_CHECKED` 解读为合规或不合规。确认替代数据源能够观察正在审查的特定属性。这一区别可以避免将范围有限的 CloudFormation 结果表述为广泛的保证。
 
-## 常见误区
+:::predict 一次紧急控制台编辑更改了数据库属性，漂移检测在常规堆栈更新前报告资源已修改。负责人首先应确认什么？
+确定为何进行该编辑，以及更改的属性是否可观测并由 CloudFormation 管理。将实时值与模板和变更记录进行比较，然后在选择目标状态前咨询服务负责人。如果变更是已批准的紧急修复，请更新模板并审查其变更集。如果是意外更改，则制定受控协调计划。不要仅为消除漂移报告而执行更新。
+:::
 
+:::warning 常见误区
 - **将 `IN_SYNC` 当作整个服务合规的证明。**它只涵盖 CloudFormation 针对该堆栈检查的属性。
 - **认为 `NOT_CHECKED` 表示没有漂移。**请确认资源类型是否受支持，并为该属性选择其他数据源。
 - **未调查紧急编辑就恢复模板值。**应先弄清更改的目的和负责人。
 - **只审查模板差异。**应检查变更集中的资源替换和依赖资源影响。
 - **让两个独立控制器管理同一资源。**指定唯一的生命周期负责人并记录例外情况。
 - **在获批很久以后才执行变更集。**如果环境可能已发生变化，请重新检查目标堆栈和工单。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分模板中声明的值与观察到的资源配置。
 - 说明漂移检测能够和不能够确认的内容。
 - 需要审查拟议更新操作时选择变更集。
 - 执行堆栈更新前评估资源替换和服务影响。
 - 将不受支持的漂移检查转交给合适的补充控制措施。
+:::
 
 ## 总结
 

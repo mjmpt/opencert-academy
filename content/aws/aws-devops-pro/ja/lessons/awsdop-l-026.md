@@ -1,14 +1,47 @@
 ---
-exam: aws-devops-pro
-lang: ja
 id: awsdop-l-026
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-4-2
+lang: ja
 title: 異常な動作を検出し、テレメトリの証拠を検証する
 summary: 異常検知バンド、アラーム、ログクエリを組み合わせ、データが結論を裏付けているか確認します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain4.html
+  title: DOP-C02 Domain 4 task statements
+  checked: '2026-12-13'
+  expect:
+  - Audit
+  - monitor
+  - and analyze logs and metrics to detect issues.
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Anomaly_Detection.html
+  title: Using CloudWatch anomaly detection
+  checked: '2026-12-13'
+  expect:
+  - continuously analyze metrics of systems and applications
+  - determine normal baselines
+  - expected range of values
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html
+  title: Analyzing log data with CloudWatch Logs Insights
+  checked: '2026-12-13'
+  expect:
+  - purpose-built Logs Insights query language
+  - Logs Insights QL
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるメディア企業では、平日の午後になると画像処理のレイテンシーが徐々に上昇します。その時間帯はベースラインがすでに高いため、固定のアラームしきい値には達していませんが、サポートキューでは遅延が増えています。運用エンジニアは、動作が通常のパターンからいつ外れたかを特定し、ストレージチームに連絡する前に、影響を受けたジョブタイプをログで確認する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -58,21 +91,25 @@ fields @timestamp, jobClass, result, release, durationMs
 
 インシデントを終了する前に、エンジニアはイベント中もログが継続して到着していたか確認します。あるログストリームに空白があれば、エージェントの状態と取り込み権限を確認します。チームはクエリ、ダッシュボードの期間、アラーム状態の変化、影響を受けたリージョン、リリース識別子を記録します。フォローアップタスクでは、レイテンシーメトリクスに上限付きのジョブクラスディメンションを追加し、そのスキーマの変更担当者を定めます。
 
-## よくある落とし穴
+:::predict 平日午後に遅延指標が異常帯域を超えましたが、計画キャンペーンでリクエスト量も2倍になりエラー率は変わりません。on-call 技術者はストレージチームへ呼び出し通知を送るべきですか？
+異常だけでは送りません。ワークロード class/リリース別遅延を比較し、キュー経過時間とストレージ信号を調べキャンペーン状況も確認します。相関証拠がストレージを示す場合だけエスカレーションします。モデルは逸脱を示すのであり、原因や業務影響を判断するものではありません。
+:::
 
+:::warning よくある落とし穴
 - **異常検知をビジネスルールとして扱う。** 異常なメトリクスをサービス目標やリリース状況と照らして検証します。
 - **繰り返し発生するアラートを止めるために静的しきい値を上げる。** ベースラインモデルや、より適切に正規化されたメトリクスがワークロードに合うか確認します。
 - **アラームが根本原因を説明すると考える。** ログ、トレース、監査証跡を使って原因候補を検証します。
 - **空のクエリ結果をイベントがなかった証拠と読む。** グループ、時間範囲、スキーマ、アカウント、リージョン、アクセス権を確認します。
 - **分布を考慮せず平均値を比較する。** 少数のグループが影響を引き起こす場合は、テールレイテンシーやクラス別の動作を確認します。
 - **メトリクス値の欠落を無視する。** 欠落を解釈する前に、収集と配信の状態を確認します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 既知の運用しきい値と、学習された予想範囲を区別する。
 - 異常検知は調査の信号として使い、障害の証明とはみなさない。
 - 関連する時間範囲でログフィールドを分析し、テレメトリに関する仮説を検証する。
 - ワークロードが健全だと結論付ける前に、収集の欠落とメトリクスのディメンションを確認する。
+:::
 
 ## まとめ
 

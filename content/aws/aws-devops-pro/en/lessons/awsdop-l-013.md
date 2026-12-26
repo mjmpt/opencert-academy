@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional healthcare software provider uses CloudFormation stacks for application databases and network controls. After an urgent console edit, an audit finds that a database setting differs from the template, and the next routine update could overwrite it. The platform team needs to identify observable drift, decide whether to retain the edit, and make the approved result repeatable.
+:::
 
 ## What you need to know
 
@@ -93,22 +93,26 @@ After editing the template, create a change set with a unique name and the selec
 
 For a resource that cannot be checked for drift, use another approved control such as service configuration history or a compliance rule. Record the limitation instead of interpreting `NOT_CHECKED` as either compliant or noncompliant. Confirm that the alternative source observes the specific property under review. This distinction keeps a narrow CloudFormation result from being presented as a broad assurance claim.
 
-## Common pitfalls
+:::predict An urgent console edit changed a database property, and drift detection reports the resource as modified before a routine stack update. What should the owner establish first?
+Determine why the edit was made and whether the changed property is observable and managed by CloudFormation. Compare the live value with the template and change record, then consult the service owner before choosing the desired state. If the change was an approved emergency correction, update the template and review its change set. If it was accidental, plan a controlled reconciliation. Do not execute an update simply to make the drift report disappear.
+:::
 
+:::warning Common pitfalls
 - **Treating `IN_SYNC` as proof that the whole service is compliant.** It only covers properties CloudFormation checked for that stack.
 - **Assuming `NOT_CHECKED` means no drift.** Confirm resource-type support and choose another source for that property.
 - **Restoring the template value before investigating an emergency edit.** Establish the change's purpose and owner first.
 - **Reviewing only the template diff.** Inspect the change set for replacement and dependent-resource effects.
 - **Running two independent controllers against one resource.** Assign a single lifecycle owner and document exceptions.
 - **Executing a change set long after approval.** Recheck the target stack and ticket when the environment may have changed.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish declared template values from observed resource configuration.
 - Explain what drift detection can and cannot establish.
 - Choose a change set when proposed update actions need review.
 - Evaluate replacement and service impact before executing a stack update.
 - Route unsupported drift checks to a suitable complementary control.
+:::
 
 ## Summary
 

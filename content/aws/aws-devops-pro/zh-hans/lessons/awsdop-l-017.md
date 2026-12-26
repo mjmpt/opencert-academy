@@ -1,14 +1,47 @@
 ---
-exam: aws-devops-pro
-lang: zh-hans
 id: awsdop-l-017
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-3-1
+lang: zh-hans
 title: 跨可用区的应用程序和数据库可用性
 summary: 消除应用程序和数据库路径中的可用区单点故障，同时使设计符合业务恢复需求。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain3.html
+  title: 'Content Domain 3: Resilient Cloud Solutions'
+  checked: '2026-12-13'
+  expect:
+  - Configuring applications and related services to support multiple Availability Zones and AWS Regions
+- url: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html
+  title: What is an Application Load Balancer?
+  checked: '2026-12-13'
+  expect:
+  - Elastic Load Balancing automatically distributes your incoming traffic across multiple targets
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html
+  title: Configuring and managing a Multi-AZ deployment for Amazon RDS
+  checked: '2026-12-13'
+  expect:
+  - A Multi-AZ DB instance deployment has one standby DB instance that provides failover support, but doesn’t serve read traffic
+- url: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html
+  title: Health checks for Application Load Balancer target groups
+  checked: '2026-12-13'
+  expect:
+  - If a target group contains only unhealthy registered targets, the load balancer routes requests to all those targets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家全国性零售商运营着一个由 Amazon RDS 数据库支持的结账 API。在某个可用区发生维护事件期间，该可用区的客户遇到错误，因为应用程序层和数据库端点被视为单可用区组件。服务负责人需要满足可用区故障时四小时的恢复时间目标，并在单个应用程序主机变得不健康时保持普通流量可用。根据业务影响分析，业务目前不要求完整的多区域设计。
+:::
 
 ## 你需要了解的内容
 
@@ -54,22 +87,71 @@ ALB 目标组会检查一个就绪端点。只有当进程能够处理预期类�
 
 在批准之前，负责人会检查剩余可用区中的配额、子网、安全组、路由和依赖项。如果只有计算实例跨可用区部署，而必需的数据库、文件共享或出站依赖项仍绑定在一个可用区，那么该设计就没有弹性。记录哪些控制会自动执行，哪些需要运维人员采取行动。这一区别能让恢复时间估算更可靠。
 
-## 常见陷阱
+:::predict 应用程序负载均衡器报告两个可用区中的目标均健康，但计划维护期间，RDS 数据库配置为单可用区。健康目标数量符合既定的可用区恢复目标吗？
+不符合。目标健康状态描述的是应用端点，不是数据库可用性。依据恢复目标确认数据库部署和故障转移行为，并测试故障转移后应用是否通过数据库端点重新连接。维护演练期间还要检查连接重试行为和端到端请求健康状况。只有完整请求路径保持可用，或在约定时间内恢复，服务负责人才能认定恢复目标达成。
+:::
+```oca-lab
+{
+  "id": "awsdop-017-zonal-branch",
+  "type": "branch",
+  "title": "验证可用区服务恢复",
+  "start": "health-signal",
+  "nodes": {
+    "health-signal": {
+      "prompt": "可用区维护期间，负载均衡器目标仍健康，但数据库端点不可用时，结账请求失败。操作员应得出什么结论？",
+      "choices": [
+        {
+          "label": "因为负载均衡器目标健康，所以宣布恢复成功。",
+          "verdict": "avoid",
+          "outcome": "面向客户的故障被排除在可用性评估之外。",
+          "explain": "服务目标关注已完成的请求，而不只是目标状态。"
+        },
+        {
+          "label": "目标健康信号并不能证明数据库路径可用。",
+          "verdict": "best",
+          "outcome": "恢复检查现在包括影响结账的依赖项。",
+          "explain": "数据库不可用时，健康的应用目标仍可能无法工作。",
+          "next": "recovery-test"
+        }
+      ]
+    },
+    "recovery-test": {
+      "prompt": "数据库配置了 Multi-AZ 故障转移。服务负责人在演练中应收集什么证据？",
+      "choices": [
+        {
+          "label": "测量端到端请求恢复情况，并确认客户端通过数据库端点重新连接。",
+          "verdict": "best",
+          "outcome": "演练测量应用程序和数据库的恢复路径。",
+          "explain": "需要依据观察到的服务行为验证故障转移配置。"
+        },
+        {
+          "label": "只记录备用数据库存在。",
+          "verdict": "avoid",
+          "outcome": "记录没有表明结账是否及时恢复。",
+          "explain": "仅配置备用数据库并不能证明恢复目标已实现。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常见陷阱
 - **把负载均衡器当作应用程序冗余。** 确保独立可用区中存在健康目标，并确保应用程序不依赖主机本地状态。
 - **假设 Multi-AZ 备用容量会处理读取请求。** 确认 RDS 部署类型及其读取器行为。
 - **忽略剩余可用区的容量。** 在一个可用区退出服务后测试峰值负载。
 - **使用只检查进程存活状态的端点。** 让运行状况检查反映目标是否能够处理请求。
 - **假设 Multi-AZ 能应对区域中断。** 使架构符合业务需求中定义的故障边界。
 - **把全部运行状况检查失败当作流量隔离。** 所有已注册目标都不健康时，ALB 会采用失效开放行为。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 将所述恢复和可用性需求转化为故障边界。
 - 识别计算、数据和网络依赖项中的单点故障。
 - 区分 RDS Multi-AZ DB instance 和 Multi-AZ DB cluster 的行为。
 - 配置跨可用区负载均衡，并设置有意义的目标运行状况检查。
 - 判断何时需要区域级设计，以及这种设计会增加哪些运维工作。
+:::
 
 ## 总结
 

@@ -1,14 +1,39 @@
 ---
-exam: aws-devops-pro
-lang: ja
 id: awsdop-l-028
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-4-3
+lang: ja
 title: シグナルを範囲の定まった運用対応に結び付ける
 summary: アラームとヘルスシグナルを、安全な通知、スケーリング、修復アクションに結び付けます。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain4.html
+  title: DOP-C02 Domain 4 task statements (AWS)
+  checked: '2026-12-13'
+  expect:
+  - Alert notification and action capabilities
+  - Configuring health checks
+- url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html
+  title: What Is Amazon EventBridge? (AWS)
+  checked: '2026-12-13'
+  expect:
+  - filter, transform, and deliver events
+  - EventBridge Scheduler
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 サブスクリプションサービスで、パートナーのデータインポート中に定期的なレイテンシの急増が発生します。オンコールエンジニアには互いに関係のない複数のアラームが届き、急増が収まった後にサービスがスケールすることもあります。信頼性チームは、意味のあるシグナルに対応を結び付け、顧客トラフィックを中断する可能性のあるアクションには人によるレビューを求めています。
+:::
 
 ## 知っておくべきこと
 
@@ -55,21 +80,25 @@ CloudWatchダッシュボードでは、トリガーとなったメトリクス�
 | ロードバランサーのヘルスチェック | ルーティング対象としてのターゲットの適格性 | 不適切なチェックは正常なターゲットを除外する可能性がある |
 | AWS Configルール | リソース設定の準拠 | 検出と修復は別々の手順である |
 
-## よくある落とし穴
+:::predict 連携先取り込み後にキュー-age アラームが発生しスケーリング対応で目標容量が増えましたが、新インスタンスは異常な状態のままです。対応ワークフローはどうすべきですか？
+設定済み上限で追加拡張増加を止め、アラームと健全性証拠を運用担当者へ通知します。ワークロードが追加容量を使えるか、ターゲットの健全性確認失敗理由を調べます。目標容量をサービス準備完了の証拠とみなしません。
+:::
 
+:::warning よくある落とし穴
 - **弱い代理メトリクスだけに基づくスケーリング。** メトリクスが需要や有効なキャパシティと相関することを確認します。
 - **キャパシティの無制限な増加。** サービスとコストの上限を設定し、実際に正常なキャパシティを監視します。
 - **すべてのバックエンドに依存するプローブ。** 共有依存関係の問題によって、フリート全体が除外される可能性があります。
 - **準拠違反の検出を修復とみなす。** 修復は別途設定、範囲指定、テストを行います。
 - **ガードレールのない高影響変更の自動化。** 前提条件を確認し、広範囲に影響する場合はレビューを必須にします。
 - **テレメトリ不足の無視。** データ欠損時にページングするか、状態を維持するか、調査を開始するかを決めます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - メトリクスの状態にはアラームを、個別のイベントにはイベントルーティングを対応させます。
 - 障害モードに基づいて、スケーリング、通知、ヘルスチェック、修復アクションを選択します。
 - 検出と修正のオートメーションを分け、権限を考慮します。
 - 自動アクションの範囲を限定し、結果を観測できるようにします。
+:::
 
 ## まとめ
 

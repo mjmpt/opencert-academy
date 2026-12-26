@@ -1,14 +1,46 @@
 ---
-exam: aws-devops-pro
-lang: zh-hans
 id: awsdop-l-025
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-4-1
+lang: zh-hans
 title: 汇总机群运维的自定义指标
 summary: 发布有用的应用程序指标，保留维度，并将选定的信号流式传输以进行集中分析。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain4.html
+  title: DOP-C02 Domain 4 task statements
+  checked: '2026-12-13'
+  expect:
+  - Configure the collection
+  - aggregation
+  - and storage of logs and metrics.
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Embedded_Metric_Format.html
+  title: Embedding metrics within logs
+  checked: '2026-12-13'
+  expect:
+  - asynchronously in the form of logs written to CloudWatch Logs
+  - automatically extracts the custom metrics
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Metric-Streams.html
+  title: Use metric streams
+  checked: '2026-12-13'
+  expect:
+  - continually stream CloudWatch metrics to a destination of your choice
+  - Amazon Data Firehose
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家全国性配送公司在三个 AWS 区域和九个工作负载账户中运行结账 API。每个团队都会发送日志，但如果不复制文件并编写一次性脚本，管理层就无法比较各区域的配送失败情况。运维工单要求制定通用指标架构、支持账户感知的仪表板，以及连接公司数据湖的数据流。
+:::
 
 ## 需要了解的内容
 
@@ -71,21 +103,25 @@ CloudWatch 接受标准服务指标和自定义指标。应用程序团队可以
 
 扩展架构前，审核人员会将拟议维度与现有指标时间序列进行比较。新增维度可能会使时间序列数量倍增。变更工单会记录每个维度为何数量有限，以及导出的数据会在下游保留多久。这样既能让集中式仪表板保持实用，也能通过日志存储进行详细事件调查。
 
-## 常见陷阱
+:::predict 一个新的 EMF 事件将唯一请求 ID 作为指标维度，仪表板现在显示数千条独立序列。团队应如何更改？
+从指标维度中移除请求 ID，并将其保留为结构化日志字段。保留服务、区域和结果等有界维度，以便聚合。验证能否从新事件中提取预期指标，并且仍可在日志中进行请求级调查。
+:::
 
+:::warning 常见陷阱
 - **将请求标识符放入维度。** 将单个请求的详细信息保留在日志中，并在指标中使用有限类别。
 - **各区域的名称不一致。** 发布共享架构，并在机群范围部署前进行测试。
 - **认为异步提取会立即完成。** 诊断数据点缺失时，先验证原始事件，并考虑提取路径所需的时间。
 - **对突发故障使用平均值。** 检查与运维问题相符的总和、速率或百分位数。
 - **将仪表板当作数据收集机制。** 确认每个源都已接入，并已获准发布或共享数据。
 - **认为指标流是持久的事件档案。** 如果需要事件级历史记录，应单独选择日志存储和保留期限。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 根据所需信号和目标，选择 EMF、自定义指标、指标流或日志订阅。
 - 选择支持有效聚合且不会产生请求级基数的有限维度。
 - 在集中视图中保留账户和区域上下文。
 - 将指标提取和下游传输视为独立的运维路径，分别进行验证。
+:::
 
 ## 总结
 

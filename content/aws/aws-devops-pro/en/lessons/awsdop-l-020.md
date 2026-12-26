@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company sees short bursts of image-processing work after each customer upload. Its current web servers process images inline, causing upload requests to time out and tying worker capacity to web traffic. The redesign must absorb bursts and protect shared dependencies.
+:::
 
 ## What you need to know
 
@@ -88,19 +88,23 @@ A useful scaling plan starts with the age of work the business can tolerate. Sup
 
 Keep a separate signal for work that fails repeatedly. A growing dead-letter queue can indicate invalid input, a code regression, or a downstream outage. Assign an owner to inspect representative messages, preserve enough context to reproduce the failure, and define whether messages are corrected, replayed, or discarded under an approved retention policy. Alerting on the count alone can miss an old single message, so combine count with age and successful processing rate. These signals help distinguish an ordinary burst from a queue that is no longer making progress.
 
-## Common pitfalls
+:::predict Upload traffic doubles for five minutes, while the image queue grows and oldest-message age remains below the eight-minute service limit. Worker errors also rise because the database is nearing its connection ceiling. Should the team raise worker concurrency to drain the queue faster?
+No. First protect the database and determine whether errors come from connection pressure, message content, or another dependency. Keep concurrency within the tested downstream limit, monitor queue age and successful completion rate, and use the approved backpressure or caller response if work approaches its age limit. After capacity or connection handling is corrected, run a controlled burst test and verify that the queue drains without repeated failures or lost work. A lower visible queue is not a successful outcome if processing damages the dependency or produces failed jobs.
+:::
 
+:::warning Common pitfalls
 - Assuming queues remove the need for capacity planning.
 - Increasing concurrency beyond database or partner limits.
 - Treating Lambda or containers as free of quotas.
 - Ignoring retries, duplicate delivery, or poison messages.
 - Deploying multiple Regions without a data and write strategy.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match EC2, ECS, Lambda, queue, and cache patterns to workload behavior.
 - Identify concurrency, quota, and downstream protection concerns.
 - Recognize when regional distribution requires a data design as well.
+:::
 
 ## Summary
 

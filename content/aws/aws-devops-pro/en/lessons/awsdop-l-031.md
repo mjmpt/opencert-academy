@@ -30,8 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A regional payments team receives an alert that a worker fleet has exhausted its approved disk threshold. The service owner permits a narrowly scoped remediation that expands a data volume and records the action. The existing response script sometimes runs twice and occasionally targets the wrong environment, so the team needs a controlled event path with visible execution evidence.
+:::
 
 ## What you need to know
 
@@ -86,21 +87,25 @@ Some operations are naturally monotonic, such as increasing a supported volume s
 
 Use a dry-run or preview step where the service supports one. Where it does not, first perform read-only checks and constrain the eligible targets. A runbook should stop when assumptions fail, rather than trying increasingly broad actions. For an event that indicates a production outage, an OpsItem with diagnostics may be safer than an immediate infrastructure mutation.
 
-## Common pitfalls
+:::predict The disk alert includes the approved account, Region, environment tag, and volume identifier, but the delivery log shows the same event twice. What should the response workflow do before expanding storage?
+Validate the resource against the allowlist and use an idempotency key or execution record so the duplicate cannot repeat the change; then record the outcome.
+:::
 
+:::warning Common pitfalls
 - **Matching only on a broad event source.** Add account, Region, resource, and state conditions so unrelated events do not invoke the target.
 - **Assuming the starter role performs every step.** Check both permission to start Automation and the execution role's permissions.
 - **Trusting event text as an operation parameter.** Validate resource IDs and approved values against controlled sources.
 - **Ignoring repeat delivery.** Make the operation idempotent and guard against duplicate concurrent executions.
 - **Using a destructive response for missing telemetry.** Treat missing data distinctly and require positive evidence before high impact actions.
 - **Skipping an audit trail.** Save the event and Automation execution details with the incident record.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Separate event detection, matching, and remediation action.
 - Choose Automation when a response needs an auditable sequence of AWS operations.
 - Restrict runbook inputs and the permissions of the assumed execution role.
 - Design responses to tolerate retries without repeating harmful changes.
+:::
 
 ## Summary
 

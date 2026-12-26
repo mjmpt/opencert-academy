@@ -1,14 +1,44 @@
 ---
-exam: aws-devops-pro
-lang: ko
 id: awsdop-l-019
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-3-2
+lang: ko
 title: 비즈니스 부하를 반영하는 확장 신호 선택
 summary: 비즈니스 부하를 반영하는 확장 신호를 선택합니다. 비즈니스 요구 사항을 지표, 용량 및 운영 제어에 적용합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html
+  title: Target tracking scaling policies for Amazon EC2 Auto Scaling
+  checked: '2026-12-13'
+  expect:
+  - automatically scales the capacity of your Auto Scaling group based on a target metric value
+  - The metric must be a valid utilization metric
+- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-using-sqs-queue.html
+  title: Scaling based on Amazon SQS
+  checked: '2026-12-13'
+  expect:
+  - backlog per instance
+  - acceptable latency value
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain3.html
+  title: 'Content Domain 3: Resilient Cloud Solutions (AWS Certification)'
+  checked: '2026-12-13'
+  expect:
+  - Implement solutions that are scalable to meet business requirements.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 티켓팅 서비스는 CPU 목표를 충족하지만 계절별 출시 기간에 응답 시간 목표를 달성하지 못합니다. 플랫폼 팀은 실제 작업량을 반영하면서 노이즈가 많은 지표와 고갈된 다운스트림 종속성에 대비한 보호 장치를 갖춘 확장 신호가 필요합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -53,19 +83,68 @@ EC2 Auto Scaling 대상 추적은 선택한 사용률 또는 처리량 목표를
 단계적으로 배포하세요. 대표적인 합성 트래픽을 받는 테스트 환경에서 시작합니다. 프로덕션 환경만 유효한 테스트 환경이라면 소규모로 통제된 증가를 적용하고 명시적인 롤백 임계값을 설정하세요. 운영자가 신속히 복구할 수 있도록 이전 정책 정의를 보관하세요. 배포 후 조정 활동을 확인하고 지연 시간, 오류 및 완료된 작업과 대조하세요. 정책이 작동해도 결과가 개선되지 않으면 최대 용량을 높이기 전에 용량 변경을 중단하고 병목 지점을 조사하세요. 확장은 제어 루프이므로 잘못 선택한 지표는 시스템을 반복적으로 잘못된 방향으로 움직일 수 있습니다.
 
 
-## 흔히 발생하는 문제
+:::predict 릴리스 트래픽이 급증하는 동안 CPU는 약 38퍼센트에 머물지만 p95 지연 시간은 증가하고 데이터베이스 연결 풀이 한계에 가까워집니다. 팀은 Auto Scaling 그룹의 최대값을 높여야 할까요?
+아직은 아닙니다. 증거는 데이터베이스 또는 연결 병목 가능성을 가리키며 웹 인스턴스를 추가하면 데이터베이스 동시 요청이 증가할 수 있습니다. 같은 구간의 대상별 요청 수, 연결 포화도, 데이터베이스 지연 시간, 완료된 트랜잭션을 비교합니다. 데이터베이스가 제약 요소라면 승인된 한도 내에서 연결 풀링 또는 데이터베이스 용량을 조정합니다. 대표 테스트에서 정상 인스턴스 추가가 종속 서비스를 고갈시키지 않고 서비스 목표를 개선하는 것으로 확인된 뒤에만 컴퓨팅 최대값을 높입니다.
+:::
+```oca-lab
+{
+  "id": "awsdop-019-scaling-branch",
+  "type": "branch",
+  "title": "확장 대응 선택",
+  "start": "latency-signal",
+  "nodes": {
+    "latency-signal": {
+      "prompt": "요청 급증으로 p95 지연 시간이 늘지만 CPU는 낮고 데이터베이스 연결은 한계에 가까워집니다. 팀은 먼저 무엇을 점검해야 할까요?",
+      "choices": [
+        {
+          "label": "즉시 그룹 최대값을 높이고 웹 인스턴스를 추가합니다.",
+          "verdict": "avoid",
+          "outcome": "인스턴스가 늘면 포화 상태인 데이터베이스의 부하가 더 커질 수 있습니다.",
+          "explain": "용량 변경은 측정된 병목을 해결해야 합니다."
+        },
+        {
+          "label": "대상별 요청 부하를 데이터베이스 연결 및 지연 시간과 연관 분석합니다.",
+          "verdict": "best",
+          "outcome": "팀은 컴퓨팅 또는 다운스트림 종속 서비스 중 무엇이 서비스를 제한하는지 확인합니다.",
+          "explain": "CPU가 낮고 연결이 포화된 상황에서 무분별한 수평 확장은 위험합니다.",
+          "next": "capacity-action"
+        }
+      ]
+    },
+    "capacity-action": {
+      "prompt": "각 웹 대상의 요청량은 테스트된 용량보다 낮지만 측정 결과 데이터베이스는 포화 상태입니다. 더 안전한 대응은 무엇인가요?",
+      "choices": [
+        {
+          "label": "지연 시간을 낮추기 위해 웹 용량 최대값을 제한 없이 설정합니다.",
+          "verdict": "avoid",
+          "outcome": "종속 서비스에 연결이 더 늘어 추가 장애가 발생할 수 있습니다.",
+          "explain": "확장 한도는 다운스트림 용량과 예산을 보호해야 합니다."
+        },
+        {
+          "label": "승인된 한도 내에서 연결 또는 데이터베이스 계획을 조정한 뒤 목표를 다시 측정합니다.",
+          "verdict": "best",
+          "outcome": "응답은 제약된 종속 서비스를 대상으로 하며 사용자에게 보이는 복구를 확인합니다.",
+          "explain": "웹 계층만 확장해도 데이터베이스 용량은 늘지 않습니다."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 흔히 발생하는 문제
 - 정책에 용량별 신호가 필요한데 총수요를 기준으로 확장하는 경우.
 - CPU를 사용자 경험의 보편적인 대리 지표로 취급하는 경우.
 - 지표 게시 지연과 인스턴스 웜업을 무시하는 경우.
 - 할당량이나 종속성을 확인하지 않고 최대 용량을 설정하는 경우.
 - 활성 작업을 정상적으로 종료하지 않고 축소하는 경우.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 용량별 사용률 또는 처리량을 나타내는 지표를 선택합니다.
 - 인스턴스를 추가해도 비즈니스 결과가 개선되지 않는 이유를 진단합니다.
 - 반응형, 예약형 및 예측 기반 용량 결정을 비교합니다.
+:::
 
 ## 요약
 

@@ -1,14 +1,47 @@
 ---
-exam: aws-devops-pro
-lang: ja
 id: awsdop-l-016
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-2-3
+lang: ja
 title: フリート規模で安全な運用をオーケストレーションする
 summary: 段階的で可観測性の高い自動化を構築し、アカウント、リージョン、マネージドノードにわたる部分的な障害に対処します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain2.html
+  title: 'Content Domain 2: Configuration Management and IaC'
+  checked: '2026-12-13'
+  expect:
+  - Developing AWS Lambda function automations for complex scenarios
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-state.html
+  title: AWS Systems Manager State Manager
+  checked: '2026-12-13'
+  expect:
+  - State Manager supports targeting AWS resources by using tags
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-inventory.html
+  title: AWS Systems Manager Inventory
+  checked: '2026-12-13'
+  expect:
+  - configure and view inventory data from multiple AWS Regions and AWS accounts by using Amazon Athena
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html
+  title: AWS Systems Manager Patch Manager
+  checked: '2026-12-13'
+  expect:
+  - You can scan instances to see only a report of missing patches
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある物流会社は、3つの AWS リージョンで EC2 上の配送指示サービスを運用しています。セキュリティ更新の後、チームは一部のサーバーで古い監視エージェントが稼働し、ほかのサーバーでは設定変更が適用されていないことに気づきました。既存の自動化はすべてのインスタンスに一度にコマンドを送信し、永続的なコンプライアンス状況を把握できず、リージョンのカナリアで失敗した後に処理を停止する明確な方法もありません。運用責任者は、日常的な修正がフリート全体の停止につながらないよう、拡張可能で制御された自動化設計を必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -56,22 +89,26 @@ Systems Manager Inventory はノードのメタデータを収集し、State Man
 
 有用なテスト計画には、重複イベント、オフラインノード、不正な形式のパラメータ、ディスク容量不足のノード、失敗したカナリアアラーム、部分的なリージョン停止を含めます。いずれの場合も、期待される動作を明確にします。ゲートの失敗後に対象を拡大しないこと、未解決の対象が残る間はフリート全体の完了を主張しないこと、冪等でないステップを黙って繰り返さないことです。こうすることで、最も重要な状況でも自動化の動作を予測できるようになります。
 
-## よくある落とし穴
+:::predict Systems Manager コマンドが3リージョンで開始しましたが、最初のグループは設定変更後にアプリケーションエラーの急増を報告しました。残り全インスタンスへのオーケストレーションを続けるべきですか？
+設定済み制御点で展開を停止または一時停止し、コマンドとターゲット状態を確認用に保全します。リージョン/グループ別の失敗を比較し、承認済み設定と変更を照合してからサービス健全性を確認し、ロールバックか修正か判断します。限定グループでエラー増加なしに意図した状態を示してから再開します。多数のノードにコマンドが届いたことは、結果サービス状態が健全な証明ではありません。
+:::
 
+:::warning よくある落とし穴
 - **単一のトリガーからフリート全体にコマンドを送信する。** 対象の検証、段階的なグループ分け、制限された同時実行数、停止条件を追加します。
 - **AWS API の成功をビジネス上の成功とみなす。** インフラストラクチャのアクション後にサービスレベルの健全性を検証します。
 - **重複イベントや遅延イベントを無視する。** イベント駆動のステップを冪等にし、実行識別子を記録します。
 - **管理責任者のいないタグを使う。** 対象タグの管理者を定め、値の欠落や競合をアラートします。
 - **ランブックに広範な管理者アクセス権を与える。** 実行ロールの権限を必要なアクションとリソースに限定します。
 - **部分的な実行を完了として報告する。** 変更を完了する前に、失敗した対象と到達不能な対象を照合します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 明確なトリガー、オーケストレーター、範囲を限定したアクション、証跡を備えた自動化を設計する。
 - Inventory、State Manager、Patch Manager をフィードバックおよび修復のコンポーネントとして使う。
 - 再試行、重複イベント、オフラインノード、部分的な障害、安全な停止条件を計画する。
 - フリート運用では、アカウントとリージョンごとに権限を分ける。
 - 技術的な実行状態とコンプライアンスおよびアプリケーションの健全性を区別する。
+:::
 
 ## まとめ
 

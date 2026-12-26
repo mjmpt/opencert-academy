@@ -1,13 +1,43 @@
 ---
-exam: aws-devops-pro
-lang: ja
 id: awsdop-l-032
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-5-2
+lang: ja
 title: EC2 の自動復旧を選択して診断する
 summary: EC2 のステータス信号を適切な復旧アクションに対応付け、障害を調査します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain5.html
+  title: DOP-C02 Domain 5 task statements
+  checked: '2026-12-13'
+  expect:
+  - Implement configuration changes in response to events
+- url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/cloudwatch-recovery.html
+  title: Configure CloudWatch action based recovery on an EC2 instance
+  checked: '2026-12-13'
+  expect:
+  - StatusCheckFailed_System
+  - instance is in the running state
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-actions.html
+  title: CloudWatch alarm actions
+  checked: '2026-12-13'
+  expect:
+  - actions happen only on state transitions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
+:::brief シナリオ
 あるメディア企業は、ホストに問題が発生した際もインスタンス ID とネットワーク ID を維持する必要がある、状態を保持するレポート用インスタンスを運用しています。メンテナンスレビューで、オペレーターは汎用的な CPU メトリクスを監視し、ホストが高負荷になるたびに復旧を試みるアラームが設定されていることを発見しました。ホストの障害とゲストオペレーティングシステムの障害を区別し、実際の信号に合った対応を設定する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -56,21 +86,70 @@ aws ec2 describe-instance-status \
 
 復旧目標と、アクションによって保持または失われるものを文書化します。AWS が記載するインスタンス ID とアドレスは復旧後も維持されますが、メモリ内のデータは失われます。状態を保持するワークロードの場合、この影響に対処できるよう、永続ストレージとアプリケーションの復旧手順を確認してください。ワークロードが Auto Scaling グループ内にある場合は、置き換え動作がすでに提供されているか、個別の復旧アクションがフリート設計と競合するかを検討します。
 
-## よくある落とし穴
+:::predict インスタンス IDは維持する必要があります。システム状態は異常、インスタンス状態は正常です。どの信号を復旧起動にしますか？
+システム状態確認失敗を使います。CPU負荷だけではホスト失敗を示しません。
+:::
+```oca-lab
+{
+  "id": "awsdop-32-branch-01",
+  "type": "branch",
+  "title": "EC2復旧を確認する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "ホスト障害時もインスタンス IDを維持する必要があります。復旧に適する信号は何ですか？",
+      "choices": [
+        {
+          "label": "CPU負荷で復旧を起動する。",
+          "verdict": "avoid",
+          "outcome": "負荷が高い時間帯に正常なホストが再起動する可能性がある。",
+          "explain": "CPU圧迫はホスト障害の証拠ではありません。"
+        },
+        {
+          "label": "システム状態確認失敗を使う。",
+          "verdict": "best",
+          "outcome": "ホスト信号に基づく復旧でインスタンス IDを維持する。",
+          "explain": "システム状態が対応するホスト信号です。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "復旧後にシステム確認は通過しました。運用担当者はアプリケーション復帰をどう検証しますか？",
+      "choices": [
+        {
+          "label": "CPU グラフが通常に戻ったらチケットを終了する。",
+          "verdict": "avoid",
+          "outcome": "ワークロードがまだ利用できない可能性がある。",
+          "explain": "CPU使用量だけでは期待インスタンスがリクエストを処理中と示せません。"
+        },
+        {
+          "label": "インスタンス IDが元と同じことを確認しアプリケーション健全性確認を実行する。",
+          "verdict": "best",
+          "outcome": "IDとサービス挙動の両方を検証できる。",
+          "explain": "正常なホストでも起動に失敗したアプリケーションを動かしている場合があります。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning よくある落とし穴
 - **ホストの復旧に `StatusCheckFailed_Instance` を使用する。** ホストレベルの復旧にはシステムステータスメトリクスを選択します。
 - **CPU の飽和をホスト障害の証拠とみなす。** ワークロードの負荷とアプリケーションメトリクスを別々に調査します。
 - **復旧が保証されると思い込む。** サポート状況、実行状態、サービスイベント、キャパシティ、試行回数の上限を確認します。
 - **実行中のインスタンスを正常なサービスとみなす。** 復旧後にアプリケーションのエンドポイントと依存先を確認します。
 - **欠損メトリクスをチェック失敗とみなす。** データの欠損が危険なアクションを引き起こさないように設定します。
 - **メモリ内データの損失を無視する。** ホストの移行や再起動中に失われるアプリケーションの揮発性状態に備えます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - システムステータスメトリクスを EC2 の復旧アクションに対応付ける。
 - ホスト、ゲスト、ストレージ、アプリケーションの障害を区別する。
 - 適用条件と自動復旧の制約を理解する。
 - インフラストラクチャのアクション完了後にサービスのヘルスを確認する。
+:::
 
 ## まとめ
 

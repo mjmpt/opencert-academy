@@ -1,14 +1,45 @@
 ---
-exam: aws-devops-pro
-lang: ja
 id: awsdop-l-030
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-5-1
+lang: ja
 title: サービスイベントをインシデントワークフローと関連付ける
 summary: AWS Healthと監査イベントを、責任者と証拠が明確な対応プロセスにルーティングします。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain5.html
+  title: DOP-C02 Domain 5 task statements (AWS)
+  checked: '2026-12-13'
+  expect:
+  - Integrating AWS event sources
+  - event-driven architectures
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/incident-manager.html
+  title: AWS Systems Manager Incident Manager (AWS)
+  checked: '2026-12-13'
+  expect:
+  - will no longer be open to new customers starting November 7, 2025
+  - response plans
+- url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html
+  title: What Is Amazon EventBridge? (AWS)
+  checked: '2026-12-13'
+  expect:
+  - AWS services
+  - zero or more targets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるメディア企業は、AWSサービスの問題が本番環境のリージョンに影響する可能性があるという通知を受け取ります。ほぼ同時に、デプロイロールが複数のAPI呼び出しを行い、アプリケーションがエラーを返し始めます。対応担当者は、プロバイダー側のイベントとアカウント内で行われた変更を区別し、証拠を保全してサービスオーナーに通知する必要があります。ただし、すべての通知を顧客への影響の証拠として扱ってはなりません。
+:::
 
 ## 知っておくべきこと
 
@@ -61,21 +92,25 @@ AWS Systems Manager Incident Managerは、対応計画、エンゲージメン�
 | CloudWatchメトリクスまたはログ | 測定された運用上の症状 | 症状の完全な原因 |
 | アプリケーショントレース | リクエスト経路と依存先の所要時間 | プロバイダー全体のサービス状態 |
 
-## よくある落とし穴
+:::predict AWS 健全性はリージョンサービス問題の可能性を報告し、CloudTrailではエラー増加の数分前にデプロイロールが負荷分散装置設定を変更しています。インシデント振り分けは対応者に何を伝えるべきですか？
+両記録を情報源 IDとタイムスタンプ付きで振り分けし、健全性イベント範囲を影響リソースと比較します。API変更をアプリケーション指標/ログに照合します。どちらの記録だけでも根本原因は証明できません。組み合わせた証拠から範囲を限定した対応を選びます。
+:::
 
+:::warning よくある落とし穴
 - **Healthの通知を影響の証拠として扱う。** 対象範囲をアカウント、リージョン、リソースと照合します。
 - **CloudTrailをアプリケーションログとして扱う。** サービスメトリクスやアプリケーションの証拠と関連付けます。
 - **すべてのイベントでページングする。** 収集を重要度やエスカレーションポリシーと分けます。
 - **すべてのアカウントで対応サービスを利用できると想定する。** 現在の登録状況とサービス提供状況を確認します。
 - **最新の変更を自動的にロールバックする。** 証拠を検証し、安全な承認境界を維持します。
 - **正規化時にソース識別子を破棄する。** 調査担当者が元の記録を見つけられる参照情報を保持します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - AWS Health、CloudTrail、アプリケーションイベント、CloudWatchのシグナルを区別する。
 - EventBridgeを通じて選択したイベントを通知先や処理ターゲットにルーティングする。
 - 証拠、責任者、確認を保持するインシデントワークフローを構築する。
 - 運用設計を選択する際にサービスの提供制約を考慮する。
+:::
 
 ## まとめ
 

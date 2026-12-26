@@ -1,14 +1,49 @@
 ---
-exam: aws-devops-pro
-lang: zh-hans
 id: awsdop-l-024
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-4-2
+lang: zh-hans
 title: 分析遥测数据以定位运营问题
 summary: 关联指标、日志、审计记录和配置证据，以检测并调查服务问题。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain4.html
+  title: DOP-C02 Domain 4 task statements
+  checked: '2026-12-13'
+  expect:
+  - Audit, monitor, and analyze logs and metrics to detect issues.
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+  title: What is Amazon CloudWatch?
+  checked: '2026-12-13'
+  expect:
+  - alarms that continuously monitor CloudWatch metrics
+  - CloudWatch Logs Insights
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html
+  title: Creating metrics from log events using filters
+  checked: '2026-12-13'
+  expect:
+  - turn log data into numerical CloudWatch metrics
+  - Filters do not retroactively filter data
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html
+  title: What is Amazon CloudWatch Logs?
+  checked: '2026-12-13'
+  expect:
+  - querying your logs with a powerful query language
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家软件公司在发布后不久发现结账失败次数激增。其仪表板显示 CPU 利用率正常，但客户报告错误，团队无法判断问题是仅发生在一个 Region，还是与近期 API 更改有关。运营负责人需要一种可重复的方法来关联指标、日志和审计事件，然后区分真实的服务回归与不完整的遥测信号。
+:::
 
 ## 需要了解的内容
 
@@ -63,21 +98,71 @@ fields @timestamp, requestId, route, status, release
 | AWS Config | 资源配置是否符合规则或记录的状态？ | 应用程序请求经历了什么 |
 | AWS X-Ray 跟踪 | 哪个已检测服务段导致了延迟或错误？ | 未被跟踪的请求行为 |
 
-## 常见误区
+:::predict 发布 8.4 版后，预订服务的 5xx 响应翻倍，而 CPU 保持平稳；Logs Insights 在一个账户中没有返回匹配记录。下一步应检查什么证据？
+首先验证该账户的查询时间范围、账户和区域、日志组、字段名称、摄取状态及权限。然后将发布时间戳与请求错误和依赖项遥测相关联。CPU 平稳并不能排除应用程序或下游故障。
+:::
 
+```oca-lab
+{
+  "id": "awsdop-024-branch",
+  "type": "branch",
+  "title": "遥测分诊",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "发布后 5xx 告警上升。CPU 稳定，但一个账户的查询没有返回记录。首先应检查什么？",
+      "choices": [
+        {
+          "label": "因为 CPU 稳定，所以宣布服务健康。",
+          "verdict": "avoid",
+          "outcome": "面向客户的错误原因仍未解释。",
+          "explain": "CPU 使用正常不能排除依赖项故障或日志采集缺失。"
+        },
+        {
+          "label": "验证账户、区域、日志组、查询窗口、摄取状态、架构和访问权限，然后与发布和依赖信号进行关联。",
+          "verdict": "best",
+          "outcome": "响应人员可以区分记录缺失和查询结果为空。",
+          "explain": "在将日志事件缺失视为健康证据之前，先验证查询和摄取路径。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "查询现在返回记录，确认错误在发布 8.4 版后开始。哪些证据应指导升级处理？",
+      "choices": [
+        {
+          "label": "在指出原因前，将错误记录与依赖项和发布证据进行关联。",
+          "verdict": "best",
+          "outcome": "依据相互印证的证据进行升级处理。",
+          "explain": "将错误时间戳和请求标识与依赖项指标匹配，可以缩小故障路径范围。"
+        },
+        {
+          "label": "仅凭发布时间就呼叫存储团队。",
+          "verdict": "avoid",
+          "outcome": "仅凭时间先后无法确定根本原因。",
+          "explain": "时间上同时发生的变化并不能证明存储故障。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见误区
 - **将 CPU 图表正常视为健康的证明。** 检查服务级错误、延迟、依赖项和日志。
 - **认为查询为空就表示没有发生故障。** 验证日志组、时间范围、架构、摄取情况和权限。
 - **将 CloudTrail 当作应用程序日志。** 使用它记录 AWS API 活动，并将其与应用程序证据关联。
 - **将警报视为根本原因。** 警报用于识别状况；应使用关联证据解释原因。
 - **比较不可比的时段或 Region。** 解读差异之前，考虑流量、发布版本和采样情况。
 - **在未验证访问权限的情况下构建中央仪表板。** 确认监控账户已关联，并获准查看源遥测数据。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 将 CloudWatch 指标和警报与运营阈值或变化的基线相匹配。
 - 使用 Logs Insights 或分析服务分析事件级证据。
 - 区分 CloudTrail API 审计、AWS Config 合规性评估和应用程序日志。
 - 关联账户、Region、资源和部署证据，以定位运营问题。
+:::
 
 ## 总结
 

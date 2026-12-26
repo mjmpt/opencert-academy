@@ -1,14 +1,47 @@
 ---
-exam: aws-devops-pro
-lang: ko
 id: awsdop-l-016
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-2-3
+lang: ko
 title: 대규모 플릿에서 안전한 운영 오케스트레이션
 summary: 계정, 리전, 관리형 노드 전반의 부분 실패를 처리하는 단계적이고 관찰 가능한 자동화를 구축합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain2.html
+  title: 'Content Domain 2: Configuration Management and IaC'
+  checked: '2026-12-13'
+  expect:
+  - Developing AWS Lambda function automations for complex scenarios
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-state.html
+  title: AWS Systems Manager State Manager
+  checked: '2026-12-13'
+  expect:
+  - State Manager supports targeting AWS resources by using tags
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-inventory.html
+  title: AWS Systems Manager Inventory
+  checked: '2026-12-13'
+  expect:
+  - configure and view inventory data from multiple AWS Regions and AWS accounts by using Amazon Athena
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html
+  title: AWS Systems Manager Patch Manager
+  checked: '2026-12-13'
+  expect:
+  - You can scan instances to see only a report of missing patches
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 물류 회사가 세 AWS 리전의 EC2에서 디스패치 서비스를 운영합니다. 보안 업데이트 후 팀은 일부 서버에서 오래된 모니터링 에이전트가 실행 중이고, 다른 서버에는 구성 변경이 적용되지 않았다는 사실을 발견합니다. 기존 자동화는 모든 인스턴스에 한 번에 명령을 보내고, 지속적으로 확인할 수 있는 규정 준수 현황이 없으며, 리전 카나리아 배포가 실패한 뒤 운영자가 중단할 명확한 방법도 제공하지 않습니다. 운영 책임자는 일상적인 수정 작업이 플릿 전체의 장애로 이어지지 않으면서 규모를 확장할 수 있는 통제된 자동화 설계가 필요합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -56,22 +89,26 @@ Systems Manager Inventory는 노드 메타데이터를 수집하고, State Manag
 
 유용한 테스트 계획에는 중복 이벤트, 오프라인 노드, 잘못된 매개변수, 디스크 공간이 부족한 노드, 실패한 카나리아 알람, 리전 일부 장애가 포함됩니다. 각 상황에서 기대 동작은 명확합니다. 게이트 실패 후 범위를 확대하지 않고, 해결되지 않은 대상이 남아 있을 때 플릿 전체 작업이 완료됐다고 주장하지 않으며, 멱등성이 없는 단계를 조용히 반복하지 않습니다. 이를 통해 가장 중요한 상황에서도 자동화가 예측 가능하게 작동합니다.
 
-## 흔히 발생하는 문제
+:::predict 세 리전에서 Systems Manager 명령이 시작되었지만 첫 그룹에서 구성 변경 후 애플리케이션 오류가 급증했다고 보고합니다. 오케스트레이션을 나머지 플릿으로 계속 진행해야 할까요?
+설정된 제어 지점에서 롤아웃을 중지하거나 일시 중지하고 검토할 수 있도록 명령 및 대상 상태를 보존합니다. 리전과 인스턴스 그룹별로 실패를 비교하고 승인된 구성과 변경 사항을 대조하며, 롤백 또는 변경 수정 여부를 결정하기 전에 서비스 상태를 확인합니다. 제한된 그룹에서 오류 증가 없이 의도한 상태가 확인된 후에만 재개합니다. 많은 노드에 명령이 도달했다고 해서 결과 서비스 상태가 정상이라는 증거는 아닙니다.
+:::
 
+:::warning 흔히 발생하는 문제
 - **단일 트리거로 플릿 전체에 명령 전송.** 대상 검증, 단계별 그룹, 제한된 동시성, 중단 조건을 추가하세요.
 - **AWS API 성공을 비즈니스 성공으로 간주.** 인프라 작업 후 서비스 수준 상태를 확인하세요.
 - **중복되거나 지연된 이벤트 무시.** 이벤트 기반 단계에 멱등성을 적용하고 실행 식별자를 기록하세요.
 - **관리 주체 없이 태그 사용.** 대상 태그를 관리할 담당자를 정하고 누락되거나 충돌하는 값을 알리세요.
 - **런북에 광범위한 관리자 액세스 부여.** 실행 역할을 필요한 작업과 리소스로 제한하세요.
 - **부분 실행을 완료로 보고.** 변경을 종료하기 전에 실패하거나 연결할 수 없는 대상을 대조하고 확인하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 명확한 트리거, 오케스트레이터, 범위가 제한된 작업, 증거 추적을 갖춘 자동화를 설계합니다.
 - Inventory, State Manager, Patch Manager를 피드백 및 수정 구성 요소로 사용합니다.
 - 재시도, 중복 이벤트, 오프라인 노드, 부분 실패, 안전한 중단 조건에 대비합니다.
 - 플릿 작업에는 별도의 계정 및 리전 권한을 사용합니다.
 - 기술적 실행 상태를 규정 준수 및 애플리케이션 상태와 구분합니다.
+:::
 
 ## 요약
 

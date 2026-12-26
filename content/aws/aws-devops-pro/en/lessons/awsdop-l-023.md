@@ -41,9 +41,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health services company runs patient scheduling across twelve AWS accounts. After a release, support sees intermittent 5xx responses, but the application logs stay on individual EC2 instances and the platform team has no shared view. The change ticket asks for searchable central logs, host memory metrics, and a retention policy that supports incident review without collecting unnecessary data.
+:::
 
 ## What you need to know
 
@@ -107,21 +107,25 @@ For trend analysis, the team creates a metric filter for a stable structured fie
 | Ongoing metric export | CloudWatch metric stream | Validate destination delivery and included metric selection |
 | Event processing or routing | Logs subscription filter | Size and monitor destination, role, retries, and throttling |
 
-## Common pitfalls
+:::predict A central dashboard shows application errors from all twelve accounts, but the EC2 memory series is absent for two accounts and logs expire before the incident review window. What should the operator verify first?
+Check CloudWatch agent deployment and permissions in the two source accounts, then verify the central account access path. Set log retention to the approved review period and confirm it on the source groups. The dashboard cannot compensate for missing collection or short retention.
+:::
 
+:::warning Common pitfalls
 - **Assuming basic EC2 metrics include memory.** Install and configure the agent when operating-system metrics are required.
 - **Leaving log retention at its default.** Choose and verify a period that meets the documented need.
 - **Using a log subscription as an archive plan.** Design retention and durable storage separately from event processing.
 - **Adding unique identifiers as metric dimensions.** Keep dimensions bounded and move per-request detail into logs or traces.
 - **Expecting a new metric filter to analyze old events.** Validate with new arrivals or use a query against retained logs for historical analysis.
 - **Centralizing without source identity.** Preserve account, Region, service, and environment context so an alert has an actionable owner.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select the CloudWatch agent when detailed host measurements or file collection are needed.
 - Distinguish metric filters, metric streams, and log subscriptions by the data they produce or deliver.
 - Plan CloudWatch Logs group retention and access instead of assuming a default lifecycle.
 - Identify account and Region aggregation needs in multi-account monitoring designs.
+:::
 
 ## Summary
 

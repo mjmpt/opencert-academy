@@ -1,14 +1,39 @@
 ---
-exam: aws-devops-pro
-lang: zh-hans
 id: awsdop-l-029
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-5-1
+lang: zh-hans
 title: 为事件处理路径构建事件信号
 summary: 选择 AWS 事件源，并将队列、主题、流和函数组合成可靠的工作流。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain5.html
+  title: DOP-C02 Domain 5 task statements (AWS)
+  checked: '2026-12-13'
+  expect:
+  - AWS services that generate, capture, and process events
+  - Building event processing workflows
+- url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html
+  title: What Is Amazon EventBridge? (AWS)
+  checked: '2026-12-13'
+  expect:
+  - ingest, filter, transform, and deliver events
+  - event buses and pipes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家托管服务提供商为多个业务部门运营服务。AWS Health 通知、部署失败和应用程序事件目前分别通过不同渠道到达，响应人员无法判断哪些事件需要立即处理。平台团队需要建立统一的接入路径，同时保留原始事件以供调查，并防止常规事件给值班轮值带来过多负担。
+:::
 
 ## 需要掌握的知识
 
@@ -61,21 +86,71 @@ Lambda 可以在无需管理服务器的情况下处理事件，但事件源集�
 | Kinesis Data Streams | 独立使用者需要保留的数据流 | 分片容量、排序范围和延迟 |
 | Step Functions | 响应包含多个可观察阶段 | 状态转换、超时和恢复 |
 
-## 常见陷阱
+:::predict 两个事件使用者都必须处理每个部署事件，但当前设计将事件发送到一个标准 SQS 队列，两者轮流收到消息。应采用哪种消息设计？
+采用扇出设计，为每个使用者提供独立的投递路径，例如通过 SNS 主题为每个使用者配置单独的队列订阅。共享标准队列会在使用者间分配工作，而不是向每个使用者提供副本。保留事件 ID，以便幂等处理重试。
+:::
 
+```oca-lab
+{
+  "id": "awsdop-029-branch",
+  "type": "branch",
+  "title": "使用者投递",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "两个团队都需要每个事件，但目前从一个标准队列读取并轮流收到记录。适合的设计是什么？",
+      "choices": [
+        {
+          "label": "增加同一队列的读取者数量。",
+          "verdict": "avoid",
+          "outcome": "读取者仍然在争用每条消息。",
+          "explain": "向一个队列添加读取者只会在使用者之间分配消息。每个团队都需要单独的投递路径。"
+        },
+        {
+          "label": "为每个团队提供独立订阅路径，例如一个主题为每个使用者配置一个队列，并保留稳定事件 ID。",
+          "verdict": "best",
+          "outcome": "每个团队都会收到独立副本。",
+          "explain": "独立订阅让每个团队都能处理和重试事件，而不会消费其他团队的副本。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "每个队列都收到一份副本，但一个使用者重试了失败记录。工作流应保留什么？",
+      "choices": [
+        {
+          "label": "使用稳定事件标识符和幂等处理，确保重试安全。",
+          "verdict": "best",
+          "outcome": "可以安全识别重复投递。",
+          "explain": "跟踪已完成的事件标识符，可以避免每个使用者重复执行副作用。"
+        },
+        {
+          "label": "处理前丢弃事件标识符。",
+          "verdict": "avoid",
+          "outcome": "重试可能重复产生副作用。",
+          "explain": "没有稳定标识符，使用者就无法可靠地识别先前事件的重试。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见陷阱
 - **将 CloudTrail 用作应用程序遥测。** API 审计记录无法说明每项业务操作的结果。
 - **将标准队列当作广播机制。** 使用者会相互竞争；如果每个使用者都需要副本，应采用扇出设计。
 - **为简单的积压工作选择数据流。** 应根据排序、重放和使用者需求匹配服务。
 - **忽略部分完成的工作。** 记录副作用并确保重试具有幂等性。
 - **转换时丢弃调查上下文。** 保留源标识符和受保护的审计引用。
 - **认为规则就能证明已交付。** 应分别监控目标失败和使用者积压。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分事件源、路由器、缓冲区、数据流和工作流编排器。
 - 根据交付和处理需求选择 SNS、SQS、Kinesis、Lambda 或 Step Functions。
 - 说明扇出、缓冲和独立使用者之间的权衡。
 - 在设计中纳入访问控制、重试行为、死信处理和可观测性。
+:::
 
 ## 总结
 

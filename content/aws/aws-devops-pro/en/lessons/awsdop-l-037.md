@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software provider has grown to 40 AWS accounts across development, production, and shared services. Each account has a different security baseline, and a new account sometimes runs for days before required controls are enabled. The security team needs centrally assigned controls, evidence of resource compliance, and safe correction of a narrow set of known misconfigurations.
+:::
 
 ## What you need to know
 
@@ -87,22 +87,71 @@ For a finding from Macie, the incident queue routes the bucket and object contex
 
 During a Region expansion, the team verifies service availability and account opt-in status, configures the selected Region, and confirms that the organization policy covers it. It then validates Config recorder status and finding aggregation. A green console in the home Region is insufficient proof that linked Regions and newly created accounts received the same controls. Use an account and Region matrix, then sample actual resource evaluations.
 
-## Common pitfalls
+:::predict A new account lacks a baseline and Config compliance records. Does an empty aggregator view prove compliance?
+No. Check enrollment, assignment, recording and rule deployment in the source account, then verify delivery.
+:::
+```oca-lab
+{
+  "id": "awsdop-37-branch-01",
+  "type": "branch",
+  "title": "Verify account onboarding",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A new account has no assigned baseline or Config data. What first?",
+      "choices": [
+        {
+          "label": "Confirm enrollment and baseline assignment, then check recording and rules in that source account.",
+          "verdict": "best",
+          "outcome": "The onboarding gap is checked at its source.",
+          "explain": "An aggregator reports data; it does not deploy controls.",
+          "next": "second"
+        },
+        {
+          "label": "Treat the empty aggregator view as proof of compliance.",
+          "verdict": "avoid",
+          "outcome": "An unobserved account has no compliance evidence.",
+          "explain": "Missing data calls for source-side checks."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The baseline is assigned and recording has started. What would demonstrate that aggregation is working?",
+      "choices": [
+        {
+          "label": "Match a current rule evaluation in the account and Region to the corresponding aggregator entry.",
+          "verdict": "best",
+          "outcome": "The operator verifies the source and its reporting path.",
+          "explain": "Matching a specific evaluation confirms that fresh evidence reaches the central view."
+        },
+        {
+          "label": "Rely on the account name appearing in the organization.",
+          "verdict": "avoid",
+          "outcome": "Compliance reporting is still unverified.",
+          "explain": "Membership does not demonstrate that a rule has run or that the result has been aggregated."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - **Treating a security dashboard as the entire control plane.** Verify Config recording, organization assignments, and resource coverage separately.
 - **Enabling auto-remediation before testing consequences.** Start manually, then automate narrow and reversible cases.
 - **Ignoring stale compliance data.** Recheck the target before a potentially disruptive action.
 - **Giving an automation broad administrator access.** Scope its role to the document's required API operations.
 - **Mixing Security Hub management models.** Follow the migration path and do not assume legacy central configuration and declarative policies coexist.
 - **Assuming Macie fixes detected data exposure.** Route findings to an owner and pair discovery with explicit access and protection controls.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select centralized account and Region controls for a multi-account organization.
 - Distinguish Security Hub CSPM findings from AWS Config recording and evaluation.
 - Choose manual or automatic remediation based on risk and predictability.
 - Identify how Systems Manager Automation executes Config remediation.
 - Combine network, configuration, and data discovery controls as defense in depth.
+:::
 
 ## Summary
 

@@ -1,14 +1,45 @@
 ---
-exam: aws-devops-pro
-lang: ja
 id: awsdop-l-013
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-2-1
+lang: ja
 title: インフラストラクチャのドリフトを検出して調整する
 summary: CloudFormation のドリフト検出と制御された更新を使用して、デプロイ済みリソースを再利用可能なインフラストラクチャ定義に一致させます。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html
+  title: Detect unmanaged configuration changes to stacks and resources with drift detection (AWS CloudFormation)
+  checked: '2026-12-13'
+  expect:
+  - Detect unmanaged configuration changes to stacks and resources with drift detection
+  - IN_SYNC
+  - NOT_CHECKED
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks.html
+  title: Update stacks directly (AWS CloudFormation)
+  checked: '2026-12-13'
+  expect:
+  - Update stacks directly
+  - Monitor stack progress
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html
+  title: Update CloudFormation stacks using change sets (AWS CloudFormation)
+  checked: '2026-12-13'
+  expect:
+  - change sets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 地域の医療ソフトウェアプロバイダーは、アプリケーションデータベースとネットワーク制御に CloudFormation スタックを使用しています。緊急のコンソール編集後、監査でデータベース設定がテンプレートと異なることが判明し、次回の定期更新でその設定が上書きされる可能性があります。プラットフォームチームは、観測可能なドリフトを特定し、編集内容を保持するか判断して、承認された結果を再現可能にする必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -61,22 +92,26 @@ aws cloudformation describe-stack-resource-drifts \
 
 ドリフトをチェックできないリソースには、サービス設定履歴やコンプライアンスルールなど、別の承認済み制御を使用してください。`NOT_CHECKED` を準拠または非準拠のどちらかと解釈せず、その制約を記録します。代替の情報源が、確認対象の特定のプロパティを観測していることを確認してください。この区別により、範囲の狭い CloudFormation の結果を、広範な保証として提示することを防げます。
 
-## よくある落とし穴
+:::predict 緊急のコンソール編集でデータベースプロパティが変更され、通常スタック更新前にドリフト検出がリソース変更を報告しました。担当者はまず何を確かめるべきですか？
+編集理由と、変更プロパティがCloudFormationで観測/管理されるかを確認します。実環境の値をテンプレートと変更記録に照合し、望ましい状態を決める前にサービス担当者へ相談します。承認済み緊急修正ならテンプレートを更新し変更セットを確認します。誤操作なら管理された照合を計画します。ドリフト報告を消すためだけに更新を実行しません。
+:::
 
+:::warning よくある落とし穴
 - **`IN_SYNC` をサービス全体が準拠している証拠とみなす。** そのスタックで CloudFormation が確認したプロパティのみを対象としています。
 - **`NOT_CHECKED` はドリフトがないという意味だと思い込む。** リソースタイプがサポート対象か確認し、そのプロパティには別の情報源を選んでください。
 - **緊急編集を調査する前にテンプレートの値に戻す。** まず変更の目的と所有者を確認してください。
 - **テンプレートの差分だけをレビューする。** 変更セットで置き換えや依存リソースへの影響を確認してください。
 - **1つのリソースに対して独立したコントローラーを2つ実行する。** ライフサイクルの所有者を1つに定め、例外を記録してください。
 - **承認から長時間経過した変更セットを実行する。** 環境が変わった可能性がある場合は、対象スタックとチケットを再確認してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 宣言されたテンプレート値と、観測されたリソース設定を区別する。
 - ドリフト検出で確認できることと、確認できないことを説明する。
 - 更新で提案されるアクションのレビューが必要な場合に、変更セットを選択する。
 - スタック更新の実行前に、置き換えとサービスへの影響を評価する。
 - ドリフトチェックがサポートされていない場合は、適切な補完的制御に回す。
+:::
 
 ## まとめ
 

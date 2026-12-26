@@ -1,13 +1,43 @@
 ---
-exam: aws-devops-pro
-lang: zh-hans
 id: awsdop-l-033
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-5-3
+lang: zh-hans
 title: 按故障层级诊断 EC2 可达性
 summary: 区分主机、实例和应用症状，然后在更改实例之前收集证据。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain5.html
+  title: DOP-C02 Domain 5 task statements
+  checked: '2026-12-13'
+  expect:
+  - Troubleshoot system and application failures
+- url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html
+  title: Status checks for Amazon EC2 instances
+  checked: '2026-12-13'
+  expect:
+  - system status checks
+  - instance status checks
+- url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-console.html
+  title: EC2 instance console
+  checked: '2026-12-13'
+  expect:
+  - serial console
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
+:::brief 场景
 一家物流公司报告称，某 Linux 应用主机在一次发布后不久停止接受请求。EC2 控制台显示实例仍在运行，而运行状况仪表板报告了故障。运维工程师必须先确定故障位于 AWS 主机、客户操作系统、网络路径还是应用，然后再重启，以免丢失诊断证据。
+:::
 
 ## 需要了解的内容
 
@@ -60,21 +90,25 @@ aws ec2 describe-instance-status \
 
 更改运行状况检查后，应观察足够多的请求，以确定目标是否稳定。避免反复注销再注册目标来掩盖持续存在的故障。如果流量发生转移，应确认剩余容量能够承载负载。记录受影响的可用区和目标状态，以便事件复盘识别局部网络或部署模式。
 
-## 常见陷阱
+:::predict 一个服务在部署后延迟上升，而其依赖项健康。什么应指导回滚决策？
+将请求延迟和错误与部署时间相关联，然后确认回归是否由已更改版本导致。
+:::
 
+:::warning 常见陷阱
 - **将运行状态等同于运行状况良好。** 分别检查实例可达性和应用行为。
 - **将所有状态失败一概而论。** 根据失败的层级匹配调查方向。
 - **未收集证据就重启。** 在可行时收集日志、状态和更改背景。
 - **假定控制台输出完整。** 将其作为证据来源之一，并结合其他日志。
 - **比较不同类型的主机。** 选择角色和流量路径相同的正常主机作为对照。
 - **EC2 恢复后就停止检查。** 操作后验证应用及其依赖项。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分 AWS 主机、客户机、存储、网络和应用症状。
 - 选择适合故障层级的证据来源。
 - 评估近期更改并比较等效资源。
 - 实例级操作后验证服务是否恢复。
+:::
 
 ## 总结
 

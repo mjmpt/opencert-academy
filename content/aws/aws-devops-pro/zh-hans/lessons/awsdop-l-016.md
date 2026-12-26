@@ -1,14 +1,47 @@
 ---
-exam: aws-devops-pro
-lang: zh-hans
 id: awsdop-l-016
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-2-3
+lang: zh-hans
 title: 在整个资源集规模上编排安全操作
 summary: 构建分阶段、可观测的自动化流程，以处理跨账户、区域和托管节点的部分故障。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain2.html
+  title: 'Content Domain 2: Configuration Management and IaC'
+  checked: '2026-12-13'
+  expect:
+  - Developing AWS Lambda function automations for complex scenarios
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-state.html
+  title: AWS Systems Manager State Manager
+  checked: '2026-12-13'
+  expect:
+  - State Manager supports targeting AWS resources by using tags
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-inventory.html
+  title: AWS Systems Manager Inventory
+  checked: '2026-12-13'
+  expect:
+  - configure and view inventory data from multiple AWS Regions and AWS accounts by using Amazon Athena
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html
+  title: AWS Systems Manager Patch Manager
+  checked: '2026-12-13'
+  expect:
+  - You can scan instances to see only a report of missing patches
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家物流公司在三个 AWS 区域的 EC2 上运行调度服务。安全更新后，团队发现部分服务器运行着旧版监控代理，另一些服务器则漏掉了一项配置更改。现有自动化会同时向每个实例发送一条命令，没有持久化的合规性视图，也没有明确的方式让操作人员在区域金丝雀测试失败后停止流程。运维负责人需要一种受控的自动化设计，既能扩展，又不会让常规修正演变成整个资源集的服务中断。
+:::
 
 ## 需要了解的内容
 
@@ -56,22 +89,26 @@ Systems Manager Inventory 会收集节点元数据，而 State Manager 关联会
 
 有用的测试计划应覆盖重复事件、离线节点、格式错误的参数、磁盘空间不足的节点、失败的金丝雀警报以及部分区域中断。每种情况下的预期行为都应明确：门槛检查失败后不得扩大范围；目标仍未解决时不得宣称整个资源集已完成；不得悄悄重复执行非幂等步骤。这样，自动化在最重要的条件下也能保持可预测。
 
-## 常见陷阱
+:::predict Systems Manager 命令已在三个区域启动，但配置更改后，首批实例报告应用错误激增。编排是否应继续应用到其余机群？
+在配置的控制点停止或暂停发布，并保留命令和目标状态供审查。按区域和实例批次比较故障，依据已批准配置检查变更，并在决定回滚或修正前验证服务运行状况。只有在有限批次证明目标状态已达成且错误未增加后才恢复发布。命令触达许多节点并不能证明最终服务状态健康。
+:::
 
+:::warning 常见陷阱
 - **从单个触发器向整个资源集发送命令。** 添加目标验证、分阶段目标组、有限并发和停止条件。
 - **将 AWS API 成功视为业务成功。** 基础设施操作完成后，验证服务级运行状况。
 - **忽略重复或延迟的事件。** 使事件驱动步骤具备幂等性，并记录执行标识符。
 - **使用无人维护的标签。** 明确由谁维护目标标签，并针对缺失或冲突的值发出警报。
 - **向运行手册授予宽泛的管理员权限。** 将执行角色限定为所需操作和资源。
 - **将部分运行报告为已完成。** 关闭变更前，核对失败和不可达的目标。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 设计自动化时，明确触发器、编排器、范围有限的操作和证据链。
 - 将 Inventory、State Manager 和 Patch Manager 用作反馈和修正组件。
 - 为重试、重复事件、离线节点、部分故障和安全停止条件做好规划。
 - 为整个资源集的运维使用独立的账户和区域权限。
 - 区分技术执行状态、合规性和应用程序运行状况。
+:::
 
 ## 总结
 

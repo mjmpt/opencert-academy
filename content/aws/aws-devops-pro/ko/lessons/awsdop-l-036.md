@@ -1,14 +1,51 @@
 ---
-exam: aws-devops-pro
-lang: ko
 id: awsdop-l-036
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-6-1
+lang: ko
 title: 머신 ID를 위한 가드레일과 자격 증명
 summary: 위임된 IAM 관리를 제한하고 통제된 시크릿 교체를 통해 워크로드에 임시 자격 증명을 제공합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain6.html
+  title: DOP-C02 Domain 6 task statements
+  checked: '2026-12-13'
+  expect:
+  - Permission management delegation by using IAM permissions boundaries
+  - Automating credential rotation for machine identities
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html
+  title: Policies and permissions in IAM
+  checked: '2026-12-13'
+  expect:
+  - A permissions boundary is an advanced feature in which you set the maximum permissions
+  - defines the maximum permissions that the identity-based policies can grant
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+  title: Service control policies
+  checked: '2026-12-13'
+  expect:
+  - SCPs do not grant permissions to the IAM users and IAM roles
+  - An SCP defines a permission guardrail
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html
+  title: Rotate AWS Secrets Manager secrets
+  checked: '2026-12-13'
+  expect:
+  - Rotation is the process of periodically updating a secret
+  - Secrets Manager rotation uses a Lambda function
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 소프트웨어 회사는 애플리케이션 팀이 각자의 AWS 계정에서 배포 역할을 만들도록 허용합니다. 검토 과정에서 한 팀이 광범위한 권한을 가진 역할을 만들고 데이터베이스 암호를 환경 파일에 저장한 사실이 발견됩니다. 클라우드 보안 팀은 위임된 역할의 권한 상한과 소스 제어에 정적 암호를 노출하지 않는 자격 증명 프로세스를 마련해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -54,22 +91,26 @@ SCP는 조직, 루트, 조직 단위(OU) 또는 계정 계층에 적용됩니다
 
 팀에 나중에 새 API 작업이 필요해지면 코드에서 역할 정책을 업데이트하고, 권한 경계가 해당 작업을 허용하는지 확인한 뒤, 보안 검토를 위해 변경 사항을 제출합니다. ID 정책에서 허용했는데도 요청이 실패하면 권한 경계, SCP 계층 구조, 리소스 정책, 명시적 거부를 살펴봅니다. 이 순서를 따르면 작업자가 요청을 거부한 정책 계층을 파악하지 않은 채 관리자 권한을 연결해 대응하는 일을 막을 수 있습니다.
 
-## 흔히 발생하는 문제
+:::predict 카나리 버전에서만 오류가 늘고 기준 버전은 정상이며 경보 구간이 끝났습니다. 다음 단계는 무엇인가요?
+설정된 중지 또는 롤백 조건을 적용하고 지표와 배포 ID를 보존한 다음 복구를 검증합니다.
+:::
 
+:::warning 흔히 발생하는 문제
 - **SCP를 허용 정책으로 사용합니다.** SCP는 조직의 제한을 정의합니다. 별도의 ID 정책 또는 리소스 정책을 추가해 권한을 부여합니다.
 - **권한 경계가 권한을 부여한다고 가정합니다.** ID 정책의 허용과 권한 경계의 상한을 모두 확인합니다.
 - **상위 OU를 무시합니다.** 계정에 연결된 정책만이 아니라 상속된 모든 조직 정책을 평가합니다.
 - **워크로드에서 개발자 키를 재사용합니다.** 범위가 좁은 역할을 연결하고 임시 자격 증명을 사용합니다.
 - **시크릿 저장소 값만 교체합니다.** 대상 데이터베이스나 서비스도 새 자격 증명을 받아들여야 합니다.
 - **권한 검토 없이 고객 KMS 키를 선택합니다.** 시크릿 작업에 필요한 키 정책과 IAM 권한을 확인합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - ID 정책 권한 부여, 권한 경계, SCP, 리소스 정책을 구분합니다.
 - 위임된 IAM 역할 생성을 제한할 때 권한 경계를 선택합니다.
 - SCP의 한계와 멤버 계정 적용 범위를 파악합니다.
 - AWS 워크로드에 역할 기반 임시 자격 증명을 선택합니다.
 - 안전한 자동 시크릿 교체에 필요한 구성 요소를 설명합니다.
+:::
 
 ## 요약
 

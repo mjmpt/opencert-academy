@@ -1,14 +1,45 @@
 ---
-exam: aws-devops-pro
-lang: zh-hans
 id: awsdop-l-035
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-6-1
+lang: zh-hans
 title: 跨 AWS 账户的联合人类访问
 summary: 使用 IAM Identity Center、权限集和组织内的角色会话设计员工访问。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain6.html
+  title: DOP-C02 Domain 6 task statements
+  checked: '2026-12-13'
+  expect:
+  - Implement techniques for identity and access management at scale
+  - Identity federation techniques
+- url: https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsets.html
+  title: Create, manage, and delete permission sets
+  checked: '2026-12-13'
+  expect:
+  - Permission sets define the level of access that users and groups have to an AWS account
+  - Each permission set that you create and assign to your user appears as an available role
+- url: https://docs.aws.amazon.com/singlesignon/latest/userguide/assignusers.html
+  title: Assign user or group access to AWS accounts
+  checked: '2026-12-13'
+  expect:
+  - assign access directly to groups rather than to individual users
+  - the policies specified in the permission set are attached to the role
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家地区物流公司收购了三个业务部门，每个部门都有独立的 AWS 账户。工程师目前共用长期 IAM 用户，各账户的控制台权限也略有不同。平台团队需要统一的员工登录方式，并支持按账户配置访问权限，以便集中审查。
+:::
 
 ## 需要了解的内容
 
@@ -52,22 +83,26 @@ IAM 角色信任策略控制谁或什么可以代入该角色。附加到角色�
 
 在季度审查期间，导出分配信息，并与人员名册和账户负责人进行比对。调查直接分配给用户的权限、未使用的权限集，以及缺少当前工单依据的管理员授权。在从广泛使用的角色中移除操作之前，先在暂存账户中测试权限缩减后的权限集。这样可以让权限变更可预测，并为应用团队提供清晰的访问申请途径，无需继续保留共享凭证。
 
-## 常见陷阱
+:::predict 已部署构件摘要与已批准的发布记录不一致。可以晋级吗？
+停止晋级，并对照已批准记录调查来源和摘要差异。
+:::
 
+:::warning 常见陷阱
 - **将联合身份验证当作授权。** 身份验证用于确认身份；权限集和策略仍然决定允许执行的操作。
 - **默认授予宽泛的管理员角色。** 提供针对具体任务的角色，并要求使用能够满足工单需求的最低权限角色。
 - **逐个分配用户。** 尽可能使用受管理的组，以便转岗和离职时能一致地更新访问权限。
 - **忘记客户托管策略的前置条件。** 在分配权限集之前，先在每个目标账户中配置匹配的策略。
 - **混淆信任策略与权限策略。** 分别审查谁可以代入角色，以及会话可以执行哪些操作。
 - **为方便起见保留共享 IAM 用户。** 将人类用户迁移到联合身份验证的临时会话，并跟踪任何无法避免的旧版例外。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 选择联合身份验证和 IAM Identity Center，以集中管理跨账户的员工访问。
 - 说明权限集如何在分配的账户中生成 IAM 角色。
 - 区分身份验证、角色信任和会话权限。
 - 为转组场景选择基于组的最低权限分配方式。
 - 判断何时必须准备账户本地的客户托管策略。
+:::
 
 ## 总结
 

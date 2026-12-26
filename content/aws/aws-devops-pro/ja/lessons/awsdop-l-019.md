@@ -1,14 +1,44 @@
 ---
-exam: aws-devops-pro
-lang: ja
 id: awsdop-l-019
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-3-2
+lang: ja
 title: ビジネス負荷を反映するスケーリング指標を選択する
 summary: ビジネス負荷を反映するスケーリング指標を選択する。ビジネス要件をメトリクス、キャパシティ、運用上の制御に適用する。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html
+  title: Target tracking scaling policies for Amazon EC2 Auto Scaling
+  checked: '2026-12-13'
+  expect:
+  - automatically scales the capacity of your Auto Scaling group based on a target metric value
+  - The metric must be a valid utilization metric
+- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-using-sqs-queue.html
+  title: Scaling based on Amazon SQS
+  checked: '2026-12-13'
+  expect:
+  - backlog per instance
+  - acceptable latency value
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain3.html
+  title: 'Content Domain 3: Resilient Cloud Solutions (AWS Certification)'
+  checked: '2026-12-13'
+  expect:
+  - Implement solutions that are scalable to meet business requirements.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 チケット販売サービスは CPU の目標値を満たしていますが、季節限定リリース時に応答時間の目標を達成できません。プラットフォームチームは、実際の処理量を反映するスケーリング指標と、ノイズの多いメトリクスや下流依存先の枯渇を防ぐガードレールを必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -53,19 +83,68 @@ EC2 Auto Scaling のターゲット追跡は、選択した使用率またはス
 段階的にロールアウトします。実際のトラフィックを代表する合成トラフィックを受け取るテスト環境から始めます。本番環境しか有効なテスト環境がない場合は、小規模な制御された増加と明確なロールバックしきい値を用います。担当者がすぐに復元できるよう、以前のポリシー定義を保管します。ロールアウト後は、スケーリングアクティビティを調べ、レイテンシ、エラー、完了した作業と関連付けます。ポリシーが作動しても結果が改善しない場合は、最大値を引き上げる前にキャパシティ変更を一時停止し、ボトルネックを調査します。スケーリングは制御ループであるため、誤ったメトリクスを選ぶと、システムを繰り返し誤った方向に動かす可能性があります。
 
 
-## よくある落とし穴
+:::predict リリース急増中にCPUは約38 %で推移しますがp95 遅延は上昇し、データベース接続プールは上限に近づきます。チームはAuto スケーリンググループの最大値を増やすべきですか？
+まだです。証拠はデータベースまたは接続のボトルネックを示し、Web インスタンス追加でデータベースへの同時需要が増える可能性があります。同じ時間帯のターゲット当たりリクエスト、接続飽和、データベース遅延、完了取引を比較します。データベースが制約なら承認範囲内で接続プーリングまたはデータベース容量を調整します。代表テストで追加正常インスタンスが依存先を枯渇させずサービス目標を改善すると示された後に限り、コンピューティング上限を上げます。
+:::
+```oca-lab
+{
+  "id": "awsdop-019-scaling-branch",
+  "type": "branch",
+  "title": "スケーリング対応を選ぶ",
+  "start": "latency-signal",
+  "nodes": {
+    "latency-signal": {
+      "prompt": "チケット急増でp95 遅延が上がりますがCPUは低く、データベース接続は上限に近づいています。チームはまず何を調べるべきですか？",
+      "choices": [
+        {
+          "label": "直ちにグループ上限を上げWeb インスタンスを追加する。",
+          "verdict": "avoid",
+          "outcome": "インスタンス増加で飽和したデータベースへの需要がさらに高まる可能性がある。",
+          "explain": "容量変更は測定したボトルネックに対応させます。"
+        },
+        {
+          "label": "ターゲットごとのリクエスト負荷をデータベース接続/遅延と相関させる。",
+          "verdict": "best",
+          "outcome": "コンピューティングか下流依存先のどちらがサービスを制限するか確認する。",
+          "explain": "CPU低値と接続飽和があるため無差別なスケールアウトは危険です。",
+          "next": "capacity-action"
+        }
+      ]
+    },
+    "capacity-action": {
+      "prompt": "測定ではデータベースは飽和していますが、各Web ターゲットはテスト済みリクエスト容量未満です。より安全な対応は何ですか？",
+      "choices": [
+        {
+          "label": "遅延を下げるためWeb 容量の上限を無制限にする。",
+          "verdict": "avoid",
+          "outcome": "依存先への接続が増え、さらなる障害を招く。",
+          "explain": "スケーリング上限は下流容量と予算を保護すべきです。"
+        },
+        {
+          "label": "承認範囲内で接続またはデータベース計画を調整し、目標を再測定する。",
+          "verdict": "best",
+          "outcome": "制約のある依存先を対象にし、利用者から見た復旧を確認する。",
+          "explain": "Web層だけの拡張ではデータベース容量は増えません。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning よくある落とし穴
 - ポリシーにキャパシティ単位の指標が必要なのに、総需要に基づいてスケーリングする。
 - CPU をユーザー体験の普遍的な代替指標として扱う。
 - メトリクスの発行遅延とインスタンスのウォームアップを無視する。
 - クォータや依存先を確認せずに最大キャパシティを設定する。
 - アクティブな処理をドレインせずにスケールインする。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - キャパシティ単位の使用率またはスループットを表すメトリクスを選ぶ。
 - インスタンスを追加してもビジネス上の成果が改善しない理由を診断する。
 - リアクティブ、スケジュール型、予測に基づくキャパシティ判断を比較する。
+:::
 
 ## まとめ
 

@@ -1,14 +1,47 @@
 ---
-exam: aws-devops-pro
-lang: ko
 id: awsdop-l-018
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-3-1
+lang: ko
 title: 리전 복구 패턴 및 검증된 장애 조치
 summary: 명시된 RTO, RPO, 데이터 준비 상태 및 트래픽 전환 요구 사항에 따라 복구 패턴을 선택하고 검증합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain3.html
+  title: 'Content Domain 3: Resilient Cloud Solutions'
+  checked: '2026-12-13'
+  expect:
+  - Testing failover of Multi-AZ and multi-Region workloads
+- url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html
+  title: Creating Amazon Route 53 health checks
+  checked: '2026-12-13'
+  expect:
+  - Route 53 routes your traffic from an unhealthy resource to a healthy resource
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html
+  title: Configuring and managing a Multi-AZ deployment for Amazon RDS
+  checked: '2026-12-13'
+  expect:
+  - A Multi-AZ DB cluster deployment has standby DB instances that provide failover support and can also serve read traffic
+- url: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html
+  title: What is an Application Load Balancer?
+  checked: '2026-12-13'
+  expect:
+  - A load balancer serves as the single point of contact for clients
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 금융 분석 서비스가 하나의 AWS 리전에서 운영되며 여러 국가의 고객에게 서비스를 제공합니다. 비즈니스 영향 분석에 따르면 리전 전체 장애가 발생해도 커밋된 데이터를 15분을 초과해 손실해서는 안 되며, 고객 트래픽은 2시간 이내에 복구되어야 합니다. 현재 시스템에는 다른 리전에 웜 애플리케이션 스택이 있지만, 데이터베이스 승격, DNS 동작 또는 보조 환경의 충분한 용량을 테스트한 적이 없습니다. 아키텍처 팀은 복구 모델을 검증하고 고가용성과 재해 복구를 혼동하지 않는 방법을 결정해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -53,22 +86,26 @@ DNS 전환으로 모든 클라이언트의 연결이 즉시 변경되지는 않�
 
 팀은 장애 복구도 별도로 테스트합니다. 장애 복구에는 최신 데이터를 다시 복사하고, 쓰기 역할을 변경하고, 트래픽을 차단하며, 오류를 모니터링하는 작업이 필요할 수 있습니다. 기본 리전에 다시 연결할 수 있게 된 것만으로 자동으로 되돌려서는 안 됩니다. 복구 담당자가 원래 환경이 프로덕션을 재개할 만큼 안전하고 최신 상태인지 결정합니다.
 
-## 일반적인 실수
+:::predict 보조 리전에 웜 애플리케이션 스택이 있지만 최근 복원 연습에 세 시간이 걸렸고 복구된 데이터가 명시된 열다섯 분 제한보다 오래되었습니다. 현재 설계가 비즈니스 목표를 충족하나요?
+아니요. 관측된 복구 시간은 두 시간의 서비스 복구 목표와 최대 데이터 손실 간격을 모두 초과합니다. 백업 빈도, 복제 지연, 용량 시작, 종속 서비스 또는 실행 절차 중 무엇이 격차를 일으켰는지 파악합니다. 복구 패턴이나 운영 절차를 업데이트한 뒤 커밋된 데이터의 경과 시간과 고객에게 보이는 서비스 복구를 측정하는 시간 제한 연습을 반복합니다. DNS 구성만으로 준비되지 않은 애플리케이션이나 오래된 데이터가 목표를 충족하게 만들 수는 없습니다.
+:::
 
+:::warning 일반적인 실수
 - **RTO와 RPO를 명칭으로만 사용하는 것.** 연습 중 전체 복구 시간과 실제 데이터 경과 시간을 측정하세요.
 - **웜 스탠바이가 정의상 목표를 충족한다고 가정하는 것.** 용량, 데이터 최신성 및 승격 단계를 검증하세요.
 - **데이터 서비스가 준비되기 전에 DNS를 전환하는 것.** 라우팅 변경 전에 데이터베이스 및 애플리케이션 준비 상태를 확인하는 단계를 두세요.
 - **장애 조치 중 기본 리전 리소스에 의존하는 것.** 보조 환경에 필요한 아티팩트, 보안 암호 및 운영 종속 항목을 복제하세요.
 - **리졸버와 연결의 캐싱을 잊는 것.** DNS가 즉시 수렴한다고 가정하지 말고 클라이언트가 관찰하는 트래픽 이동을 측정하세요.
 - **기본 리전이 복구되면 자동으로 장애 복구하는 것.** 데이터를 조정하고 제어된 복귀 절차를 승인하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - RTO와 RPO를 측정 가능한 복구 요구 사항으로 해석합니다.
 - 백업 및 복원, 파일럿 라이트, 웜 스탠바이 및 액티브 액티브 패턴을 비교합니다.
 - 장애 중 보조 리전을 사용할 수 없게 만드는 종속 항목을 파악합니다.
 - 트래픽 장애 조치 전에 상태 검증 및 데이터 준비를 배치합니다.
 - 장애 복구와 복구 테스트를 운영 계획의 명시적인 부분으로 다룹니다.
+:::
 
 ## 요약
 

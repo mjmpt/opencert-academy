@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional payments company has six AWS accounts, and each team has built its own VPC, logging, and deployment roles. A security review finds inconsistent flow log retention and public subnet defaults. The platform team needs reusable infrastructure that teams can consume, while changes remain reviewable and recoverable through the resource lifecycle.
+:::
 
 ## What you need to know
 
@@ -115,22 +115,26 @@ Before execution, confirm the intended account and Region, compare the proposed 
 
 For shared components, establish a release process. The owner tests a new module or nested-template version, documents inputs and outputs, and publishes a new version. Consumer teams update their reference through code review. A rollback is not simply “use the old version” if the previous update changed data or replaced a resource. Check the resource’s reversibility and preservation settings before making a rollback plan.
 
-## Common pitfalls
+:::predict A change set proposes replacing the shared logging bucket while six accounts consume the component. What should the platform reviewer do before execution?
+Treat the replacement as a data and continuity risk. Check the bucket retention and deletion policies, consumer references, and the proposed replacement details. Confirm that existing logs remain available and that the replacement has been tested with representative parameters. If the change cannot preserve required data or service continuity, revise the component or plan a staged migration, then create and review a new change set tied to the approved version.
+:::
 
+:::warning Common pitfalls
 - **Treating a successful template validation as a successful deployment guarantee.** Validation checks template structure, while permissions, quotas, service constraints, and runtime conditions can still fail.
 - **Making every baseline behavior optional.** Required controls should not be easy to disable through casual parameters.
 - **Assuming a change set is a complete safety proof.** It previews actions but cannot predict every service-side failure.
 - **Changing logical IDs during a refactor without checking lifecycle effects.** A rename can cause replacement or removal and recreation.
 - **Using IaC as the only configuration control.** Node state, application settings, and drift detection may need Systems Manager, AppConfig, or AWS Config.
 - **Promoting mutable artifacts.** A reviewed deployment should identify the exact template or package version used.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose among CloudFormation, CDK, SAM, nested stacks, modules, and configuration services based on the work required.
 - Explain how reusable components encode standards while allowing controlled inputs.
 - Inspect change-set actions and identify replacement, deletion, and lifecycle risk.
 - Distinguish provisioning from ongoing configuration enforcement and compliance evaluation.
 - Preserve traceability between reviewed source, deployed artifact, and resulting stack state.
+:::
 
 ## Summary
 

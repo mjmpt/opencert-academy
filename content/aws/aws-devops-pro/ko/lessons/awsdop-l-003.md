@@ -1,14 +1,45 @@
 ---
-exam: aws-devops-pro
-lang: ko
 id: awsdop-l-003
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-1
+lang: ko
 title: 계정과 리전 간에 릴리스 승격
 summary: 환경 배포를 위해 파이프라인 ID, 아티팩트 액세스, 대상 계정 역할을 조정합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain1.html
+  title: 'Content Domain 1: SDLC Automation'
+  checked: '2026-12-13'
+  expect:
+  - Pipeline deployment patterns for single- and multi-account environments
+  - Configuring code, image, and artifact repositories
+- url: https://docs.aws.amazon.com/codepipeline/latest/userguide/pipelines-create-cross-account.html
+  title: Create a pipeline in CodePipeline that uses resources from another AWS account
+  checked: '2026-12-13'
+  expect:
+  - create an AWS Key Management Service (AWS KMS) key to use
+  - must configure your actions so that they can still access artifacts
+- url: https://docs.aws.amazon.com/codepipeline/latest/userguide/actions-create-cross-region.html
+  title: Add a cross-region action in CodePipeline
+  checked: '2026-12-13'
+  expect:
+  - one artifact bucket per Region
+  - CodePipeline handles the copying of artifacts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 소프트웨어 회사는 공유 도구 계정과 개발, 스테이징, 프로덕션 계정을 별도로 운영합니다. 릴리스 파이프라인은 개발 계정에는 배포할 수 있지만 프로덕션 작업에서 패키지를 읽으려 할 때 실패합니다. 팀은 대상 계정에 IAM 역할을 만들었지만 아티팩트 암호화나 신뢰 관계는 설정하지 않았습니다. 릴리스 책임자는 아티팩트 액세스와 배포 권한을 감사할 수 있도록 명시적인 계정 간 경로를 구성해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -47,20 +78,28 @@ summary: 환경 배포를 위해 파이프라인 ID, 아티팩트 액세스, 대
 
 정책 업데이트로 실패가 발생하면 빠른 해결책으로 광범위한 관리형 정책을 연결하지 마세요. 거부된 API 호출과 해당 호출을 수행한 보안 주체를 파악하세요. 거부 원인이 ID 정책, 리소스 정책, 권한 경계, 조직 제어 또는 키 정책인지 확인하세요. 필요한 최소 권한을 기록하고 하위 환경에서 테스트한 다음 임시 진단 권한을 제거하세요. 이렇게 하면 작업을 조정하는 파이프라인과 배포를 실행하는 애플리케이션 역할 간의 분리를 유지할 수 있습니다. 최소 권한 모델을 잘 문서화해 두면 각 계정 소유자가 신뢰 체인의 담당 부분을 확인할 수 있으므로 이후의 인시던트 대응이 빨라집니다.
 
-## 일반적인 실수
+### 계정 간 릴리스 인계
 
+플랫폼 계정이 파이프라인과 아티팩트 저장소를 소유합니다. 스테이징 계정에는 배포 대상이 있습니다. 파이프라인 작업은 필요한 파이프라인 ID를 신뢰하는 스테이징의 역할을 맡습니다. 아티팩트는 암호화된 상태이므로 실행 전에 대상 역할의 아티팩트 위치 액세스와 KMS 키 정책을 모두 확인합니다. 다른 리전에서 작업을 수행하는 경우 파이프라인에는 해당 리전의 버킷도 있으며 필요한 아티팩트를 그곳에 복사할 수 있습니다. 변경 기록에는 소스 리비전, 아티팩트, 대상 계정, 리전, 역할을 명시합니다. 작업이 실패하면 아티팩트 복사, 키 액세스, 역할 수임, 대상 서비스 권한의 경계를 각각 확인합니다. 이렇게 하면 인계 경로 중 한 연결에 문제가 있을 때 모든 권한 범위를 넓히지 않아도 됩니다.
+
+:::predict 증거: 리전 간 배포 작업이 준비되었지만 아티팩트 버킷과 암호화 키 권한은 파이프라인 계정에만 구성되어 있습니다. 대상 작업이 아티팩트를 안정적으로 사용할 수 있을까요?
+아니요. 배포 전에 해당 작업 역할과 대상 계정에 대한 리전별 아티팩트 복사본, 버킷 액세스, KMS 키 권한을 확인합니다.
+:::
+
+:::warning 일반적인 실수
 - **역할 맡기의 한쪽만 구성함.** 호출자에게 권한이 필요하며 대상 역할에는 이에 맞는 신뢰 정책이 필요합니다.
 - **KMS 액세스 없이 S3 액세스만 부여함.** 암호화된 객체에는 버킷 권한과 함께 호환되는 키 권한이 필요합니다.
 - **불필요하게 계정 전체를 신뢰함.** 파이프라인 역할과 의도한 작업으로 신뢰 범위를 제한하세요.
 - **계정 간 설정과 리전 간 설정을 혼동함.** 계정 역할과 리전별 아티팩트 저장소는 서로 다른 문제를 해결합니다.
 - **파이프라인 계정이 아닌 두 계정 간에 아티팩트를 직접 전달함.** CodePipeline의 아티팩트 제약에 맞게 전달 경로를 설계하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 계정 간 작업에 필요한 역할과 정책을 식별합니다.
 - S3 버킷 권한과 KMS 키 권한을 통해 아티팩트 읽기 경로를 추적합니다.
 - 계정 간 역할 설정과 리전 간 아티팩트 저장소를 구분합니다.
 - 신뢰, 작업 권한, 아티팩트 액세스 실패를 각각 진단합니다.
+:::
 
 ## 요약
 

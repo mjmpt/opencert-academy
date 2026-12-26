@@ -1,14 +1,54 @@
 ---
-exam: aws-devops-pro
-lang: ko
 id: awsdop-l-022
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-3-3
+lang: ko
 title: 복구 절차를 자동화하고 입증하기
 summary: 복구 절차를 자동화하고 입증합니다. 비즈니스 요구 사항을 지표, 용량 및 운영 제어에 적용합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/managing-backup-restore.html
+  title: Backing up and restoring your Amazon RDS DB instance
+  checked: '2026-12-13'
+  expect:
+  - Amazon RDS creates a new instance
+- url: https://docs.aws.amazon.com/aws-backup/latest/devguide/restore-testing.html
+  title: Restore testing with AWS Backup
+  checked: '2026-12-13'
+  expect:
+  - automated and periodic evaluation of restore viability
+  - monitors the time taken to complete the restore
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html
+  title: Replicating objects within and across Regions
+  checked: '2026-12-13'
+  expect:
+  - doesn't replicate any objects that existed in the bucket before you set up replication
+- url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-types.html
+  title: Active-active and active-passive failover
+  checked: '2026-12-13'
+  expect:
+  - active-passive failover
+  - stop including it when responding to queries
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain3.html
+  title: 'Content Domain 3: Resilient Cloud Solutions (AWS Certification)'
+  checked: '2026-12-13'
+  expect:
+  - Implement automated recovery processes to meet RTO and RPO requirements.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 지역 서비스에 문서화된 복구 런북이 있지만, 마지막 훈련은 백업 역할이 암호화된 스냅샷을 복원할 수 없다는 사실을 팀이 발견하면서 중단되었습니다. 운영 책임자는 반복 가능한 복원, 측정된 완료 시간, 트래픽을 전환하기 전 안전한 검증을 원합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -59,19 +99,69 @@ S3 복제 테스트에서는 비동기 동작을 고려해야 합니다. 대표 
 
 복원 액세스와 백업 생성 액세스를 별도로 검토합니다. 백업 운영자는 복구 지점을 만들 수 있지만 보호된 사본을 삭제할 수는 없을 수 있으며, 복구 역할에는 선택한 지점을 검색하고 복호화할 권한이 필요합니다. 실제 복구 절차를 사용해 이러한 역할을 테스트합니다. 액세스에 실패하면 역할, 리소스 정책, 키 정책, 계정 경계 중 무엇이 문제인지 훈련에서 파악해야 합니다. 원인을 해결하고 해당 단계를 반복해 다음 복구가 문서화되지 않은 긴급 액세스에 의존하지 않도록 합니다.
 
-## 일반적인 실수
+:::predict 복원 테스트는 완료되었지만 애플리케이션 역할이 복원된 암호화 데이터베이스를 읽지 못했고 서비스 사용 가능 시간도 기록되지 않았습니다. 복구 테스트가 성공한 건가요?
+아니요. 복구 목표 관점에서 테스트를 미완료로 기록합니다. 격리된 복구 환경에서 테스트 역할과 키 액세스를 수정 및 검증한 다음 경과 시간을 측정하면서 복원 및 애플리케이션 확인을 반복합니다. 테스트 정리는 태그가 지정된 테스트 리소스 범위로 제한합니다.
+:::
 
+```oca-lab
+{
+  "id": "awsdop-022-branch",
+  "type": "branch",
+  "title": "복원 검증",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "복구 연습에서 데이터베이스 복원 성공을 보고했지만 애플리케이션 검사가 실패했고 복원 완료 시점에 타이머가 멈췄습니다. 다음 안전한 단계는 무엇인가요?",
+      "choices": [
+        {
+          "label": "복원 API가 성공했으므로 티켓을 닫습니다.",
+          "verdict": "avoid",
+          "outcome": "애플리케이션 복구는 아직 검증되지 않았습니다.",
+          "explain": "데이터베이스는 복원되었지만 애플리케이션 테스트가 실패했습니다. 타이머도 너무 일찍 멈췄습니다."
+        },
+        {
+          "label": "복원 역할과 암호화 키 액세스를 확인한 뒤 격리된 테스트를 반복하고 애플리케이션 준비 완료 시점까지 측정합니다.",
+          "verdict": "best",
+          "outcome": "측정 구간에 애플리케이션 준비 시간이 포함됩니다.",
+          "explain": "격리 환경에서 액세스 및 복원 종속성을 확인한 다음 서비스 사용 가능 시점까지 측정합니다.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "반복 테스트에서 이제 애플리케이션 준비 확인은 통과했지만 경과 시간은 여전히 복구 목표를 초과합니다. 보고서에 무엇을 기록해야 할까요?",
+      "choices": [
+        {
+          "label": "복원이 완료되었으므로 목표를 달성했다고 표시합니다.",
+          "verdict": "avoid",
+          "outcome": "복구 목표 달성은 여전히 입증되지 않았습니다.",
+          "explain": "데이터를 사용할 수 있어도 목표 시간 이후에 완료되면 목표를 달성하지 못한 것입니다."
+        },
+        {
+          "label": "목표 달성을 주장하기 전에 측정된 격차를 기록하고 테스트할 개선 작업을 할당합니다.",
+          "verdict": "best",
+          "outcome": "보고서에 복구 성능이 정확히 반영됩니다.",
+          "explain": "측정된 초과 시간은 담당자가 개선하고 재테스트할 구체적인 복구 단계를 알려줍니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 일반적인 실수
 - 백업 완료를 복구 가능성의 증거로 간주함.
 - 애플리케이션 및 데이터 무결성을 검증하지 않고 복원 테스트를 수행함.
 - 선언된 사고 시점부터 서비스를 사용할 수 있게 될 때까지의 시간을 측정하지 않음.
 - 테스트 정리 작업이 프로덕션 리소스를 대상으로 하도록 허용함.
 - 복구 리전 구성이 현재 릴리스와 달라지도록 방치함.
+:::
 
-## 시험 중점 사항
-
+:::exam-lens 시험 중점 사항
 - 범위가 제한된 권한과 의사 결정 제어를 사용해 반복 가능한 복구 단계를 자동화합니다.
 - 완료된 백업과 검증된 복원의 차이를 구분합니다.
 - 복구 훈련으로 목표를 측정하고 구성 드리프트를 수정합니다.
+:::
 
 ## 요약
 

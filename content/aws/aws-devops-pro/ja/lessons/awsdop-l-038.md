@@ -1,14 +1,51 @@
 ---
-exam: aws-devops-pro
-lang: ja
 id: awsdop-l-038
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-6-2
+lang: ja
 title: シークレット、オブジェクト、暗号化キーの保護
 summary: KMS、Secrets Manager、S3 Object Lock、ライフサイクルを考慮したアクセス制御を使用して、データ保護を自動化します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain6.html
+  title: DOP-C02 Domain 6 task statements
+  checked: '2026-12-13'
+  expect:
+  - Certificates and public key infrastructure
+  - Data management
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/security-encryption.html
+  title: Secret encryption and decryption in AWS Secrets Manager
+  checked: '2026-12-13'
+  expect:
+  - Secrets Manager uses envelope encryption with AWS KMS keys and data keys
+  - Secrets Manager does not use the KMS key to encrypt the secret value directly
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html
+  title: Locking objects with Object Lock
+  checked: '2026-12-13'
+  expect:
+  - S3 Object Lock can help prevent Amazon S3 objects from being deleted or overwritten
+  - Object Lock works only in buckets that have S3 Versioning enabled
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/configuring-awsconfig-rules.html
+  title: Monitor Secrets Manager secrets for compliance by using AWS Config
+  checked: '2026-12-13'
+  expect:
+  - AWS Config to evaluate your secrets
+  - secretsmanager-rotation-enabled-check
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 給与計算サービスプロバイダーは、データベース認証情報、従業員データのエクスポート、署名済み監査レポートを AWS に保存しています。最近のレビューで、暗号化方式に一貫性がないこと、誰も監視していないローテーションスケジュールがあること、管理者が保持対象のレポートを削除できるか不明であることが判明しました。プラットフォームチームは、アプリケーションのアクセスを維持しながら、監査データを誤削除に強くする自動保護を必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -58,23 +95,27 @@ TLS 証明書について、チームはアプリケーションドメイン用�
 
 データ保護に関する指摘を受けた場合、対応担当者はポリシーを変更する前に、リソース、分類、所有者、現在のアプリケーション依存関係を特定します。KMS の拒否設定やバケットロックは、攻撃者だけでなく本番環境にも影響を与える可能性があります。段階的にポリシーを変更し、読み取り経路を検証して、保持制御で許される場合は監査可能なロールバック計画を用意します。Object Lock のコンプライアンス保持期間は、通常のロールバック手順で短縮できません。
 
-## よくある落とし穴
+:::predict 公開本番設定が検出されましたが担当者不明です。自動修復を実行すべきですか？
+いいえ。アカウント、リージョン、リソース、担当者を確認し、限定的で承認済みの修復を使うか確認へ回します。
+:::
 
+:::warning よくある落とし穴
 - **暗号化でアクセスリスクがなくなると思い込む。** 暗号化の状態に加えて、データポリシーと KMS ポリシーも確認します。
 - **利用側をテストせずにローテーションする。** データベースの更新とアプリケーションの再接続をまとめて検証します。
 - **ローテーションが有効であることと、成功していることを混同する。** 最後に成功したローテーションと失敗を監視します。
 - **削除マーカーを消去とみなす。** オブジェクトバージョンと保持メタデータを確認します。
 - **元に戻せるテストにコンプライアンスモードを使う。** 不変の保持を適用する前に、ガバナンスモードの動作または本番以外のバケットでテストします。
 - **インベントリを確認せずに KMS キーを無効化または削除する。** キーのライフサイクルを変更する前に、暗号化されたデータとサービスの依存関係を特定します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - エンベロープ暗号化と、シークレットの取得時に KMS の認可も必要な理由を説明する。
 - 適切な Secrets Manager のローテーション方式と Config 評価パターンを選択する。
 - S3 Object Lock のガバナンス、コンプライアンス、リーガルホールドの各制御を比較する。
 - Object Lock 保護におけるバージョニングの役割を特定する。
 - サポート対象の証明書エンドポイントには ACM 統合とマネージド更新を使用する。
 - データ分類をアクセス、保持、暗号化、復旧の要件に対応付ける。
+:::
 
 ## まとめ
 

@@ -1,14 +1,44 @@
 ---
-exam: aws-devops-pro
-lang: ja
 id: awsdop-l-011
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-2-1
+lang: ja
 title: 再利用可能なインフラストラクチャを構築し、そのライフサイクルを管理する
 summary: バージョン管理されたインフラストラクチャコンポーネントを組み合わせ、スタックの変更をレビューし、ライフサイクルタスクに適したAWS構成サービスを選択します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain2.html
+  title: DOP-C02 Domain 2 task statements
+  checked: '2026-12-13'
+  expect:
+  - Define cloud infrastructure and reusable components
+  - Composing and deploying IaC templates
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/modules.html
+  title: CloudFormation modules
+  checked: '2026-12-13'
+  expect:
+  - CloudFormation modules
+  - reusable resource configurations
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html
+  title: CloudFormation change sets
+  checked: '2026-12-13'
+  expect:
+  - change sets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域決済会社には6つのAWSアカウントがあり、各チームが独自のVPC、ログ記録、デプロイ用ロールを構築しています。セキュリティレビューで、フローログの保持期間とパブリックサブネットのデフォルト設定に一貫性がないことが判明しました。プラットフォームチームは、各チームが利用できる再利用可能なインフラストラクチャを必要としており、リソースのライフサイクル全体を通じて変更をレビューし、復旧できるようにする必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -84,22 +114,26 @@ aws cloudformation describe-change-set \
 
 共有コンポーネントには、リリースプロセスを確立します。所有者は、新しいモジュールまたはネストされたテンプレートのバージョンをテストし、入力と出力を文書化して、新しいバージョンを公開します。利用チームはコードレビューを通じて参照先を更新します。以前の更新でデータが変更されたり、リソースが置き換えられたりしている場合、ロールバックは単に「古いバージョンを使う」だけでは済みません。ロールバック計画を立てる前に、そのリソースの復旧可能性と保持設定を確認します。
 
-## よくある落とし穴
+:::predict 6つのアカウントが利用する共有ログ用バケットを置き換える変更セットが提案されています。実行前にプラットフォーム担当者は何をすべきですか？
+置き換えをデータと継続性のリスクとして扱います。バケットの保持/削除ポリシー、利用側の参照、置換案の詳細を確認します。既存ログが利用可能なままであること、代表的なパラメーターで置換版をテスト済みであることを確認します。必要データやサービス継続性を保てないなら、コンポーネントまたは計画を見直すか段階的移行を作成します。その後、承認済みバージョンに結び付く新しい変更セットを作成してレビューします。
+:::
 
+:::warning よくある落とし穴
 - **テンプレート検証に成功すれば、デプロイも必ず成功すると考える。** 検証で確認されるのはテンプレートの構造です。権限、クォータ、サービスの制約、実行時の条件によって失敗する可能性があります。
 - **ベースラインのすべての動作を任意にする。** 必須の制御を、安易なパラメータ設定で無効にできないようにします。
 - **変更セットを完全な安全性の証明だと考える。** 操作をプレビューしますが、サービス側で発生するあらゆる障害を予測することはできません。
 - **ライフサイクルへの影響を確認せず、リファクタリングで論理IDを変更する。** 名前の変更により、置き換え、または削除後の再作成が発生する可能性があります。
 - **IaCだけを構成制御に使う。** ノードの状態、アプリケーション設定、ドリフト検出には、Systems Manager、AppConfig、AWS Configが必要になる場合があります。
 - **変更可能なアーティファクトを昇格させる。** レビュー済みのデプロイでは、使用したテンプレートまたはパッケージの正確なバージョンを特定できるようにします。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 必要な作業に基づいて、CloudFormation、CDK、SAM、ネストされたスタック、モジュール、構成サービスから選択する。
 - 再利用可能なコンポーネントが、制御された入力を許容しながら標準を組み込む方法を説明する。
 - 変更セットの操作を確認し、置き換え、削除、ライフサイクルのリスクを特定する。
 - プロビジョニングと、継続的な構成の強制およびコンプライアンス評価を区別する。
 - レビュー済みのソース、デプロイ済みのアーティファクト、結果としてのスタック状態の間で追跡可能性を維持する。
+:::
 
 ## まとめ
 

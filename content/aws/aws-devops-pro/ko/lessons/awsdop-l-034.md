@@ -1,13 +1,42 @@
 ---
-exam: aws-devops-pro
-lang: ko
 id: awsdop-l-034
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-5-3
+lang: ko
 title: 로그와 종속성을 통해 애플리케이션 장애 추적
 summary: 로그, 지표, 배포 이력, 종속성 상태를 연관 분석하여 애플리케이션 장애를 격리합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain5.html
+  title: DOP-C02 Domain 5 task statements
+  checked: '2026-12-13'
+  expect:
+  - Troubleshoot system and application failures
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+  title: What is Amazon CloudWatch?
+  checked: '2026-12-13'
+  expect:
+  - Collect, store, and query logs
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html
+  title: Analyzing log data with CloudWatch Logs Insights
+  checked: '2026-12-13'
+  expect:
+  - CloudWatch Logs Insights
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
+:::brief 시나리오
 구독 서비스가 배포 후 간헐적으로 HTTP 5xx 응답을 반환하기 시작합니다. CPU와 인스턴스 상태는 정상으로 유지되므로 인프라 팀은 처음에 뚜렷한 호스트 장애를 발견하지 못합니다. 사고 책임자는 롤백 여부를 결정하기 전에 타임스탬프, 요청 식별자, 지표, 종속성 상태를 사용하여 장애 구성 요소를 격리해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -61,21 +90,70 @@ fields @timestamp, requestId, version, level, dependency, error
 
 텔레메트리 접근도 프로덕션 데이터 접근과 동일한 수준으로 주의해야 합니다. 팀의 필요에 따라 로그 그룹 권한을 제한하고, 전체 레코드를 공개 이슈 추적기에 내보내지 않으며, 민감한 필드가 운영에 필요하지 않다면 수집 단계에서 마스킹합니다. 정책에서 요구하는 보존 기간에 한해 사고 자료를 보관합니다. 유용한 상관 필드 자체가 민감하다면 그 값을 그대로 기록하는 대신 안정적인 불투명 식별자를 사용합니다.
 
-## 흔한 함정
+:::predict 릴리스 후 5xx 응답이 발생하고 호스트 확인은 정상이지만 종속 서비스 시간 초과가 늘어납니다. 책임자는 무엇을 조사해야 할까요?
+정상 상태인 전체 호스트를 원인으로 지목하기 전에 실패한 요청 ID와 시간 기록을 종속 서비스 시간 초과와 연관 분석합니다.
+:::
+```oca-lab
+{
+  "id": "awsdop-34-branch-01",
+  "type": "branch",
+  "title": "릴리스 오류 추적",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "호스트 확인이 정상이고 종속 서비스 시간 초과가 발생한 릴리스 후 5xx 응답이 나타납니다. 책임자는 무엇을 연관 분석해야 할까요?",
+      "choices": [
+        {
+          "label": "실패한 요청 ID와 시간을 종속 서비스 시간 초과 지표와 비교합니다.",
+          "verdict": "best",
+          "outcome": "증거를 통해 장애 경로를 좁힐 수 있습니다.",
+          "explain": "요청과 종속 서비스의 시간 흐름을 대조하면 증상을 연결할 수 있습니다.",
+          "next": "second"
+        },
+        {
+          "label": "전체 호스트를 즉시 재시작합니다.",
+          "verdict": "avoid",
+          "outcome": "대규모 재시작은 원인을 찾지 못한 채 서비스 중단을 늘립니다.",
+          "explain": "호스트 확인이 정상이므로 종속 서비스에 초점을 맞춰 조사하는 것이 적절합니다."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "시간 초과 급증이 새 릴리스에서만 발생합니다. 사고 책임자는 다음으로 무엇을 비교해야 할까요?",
+      "choices": [
+        {
+          "label": "이전 종속 서비스 설정과 새 설정을 비교하고 합의된 롤백 기준을 확인합니다.",
+          "verdict": "best",
+          "outcome": "팀은 특정 버전에 한정된 장애를 바탕으로 조치할 수 있습니다.",
+          "explain": "버전별 비교를 통해 클라이언트 설정 변경과 모든 호출자에 영향을 주는 종속 서비스 장애를 구분할 수 있습니다."
+        },
+        {
+          "label": "모든 시간 초과 값을 늘리고 릴리스가 정상이라고 선언합니다.",
+          "verdict": "avoid",
+          "outcome": "요청이 더 오래 막혀 있을 수 있습니다.",
+          "explain": "대기 시간을 늘리면 오류가 가려지는 동시에 종단 간 지연이 증가할 수 있습니다."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 흔한 함정
 - **배포를 원인의 증거로 간주.** 버전을 비교하고 가설을 구분할 수 있는 테스트를 수행합니다.
 - **오류 로그 하나만 따로 읽기.** 계층 전반에서 요청 ID와 타임스탬프를 연관 분석합니다.
 - **성공 트래픽 무시.** 차이를 찾기 위해 실패 경로와 성공 경로를 비교합니다.
 - **편의를 위해 민감한 데이터를 기록.** 비밀 정보나 페이로드가 아닌 식별자와 오류 맥락을 기록합니다.
 - **모든 종속성 오류에 재시도.** 재시도가 부하를 키우는지, 오류가 일시적인지 확인합니다.
 - **호스트 지표만 보고 복구 선언.** 사용자에게 보이는 요청 경로와 백로그 동작을 확인합니다.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 장애를 격리할 때 지표, 로그, 추적, 배포 이벤트를 함께 활용합니다.
 - 서비스 및 종속성 경계를 통과하는 요청을 추적합니다.
 - 민감한 데이터를 노출하지 않으면서 가설을 좁히는 쿼리를 선택합니다.
 - 라이브 서비스를 변경하기 전에 롤백 및 재시도 동작을 평가합니다.
+:::
 
 ## 요약
 

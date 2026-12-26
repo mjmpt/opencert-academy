@@ -1,13 +1,38 @@
 ---
-exam: aws-devops-pro
-lang: ja
 id: awsdop-l-031
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-5-2
+lang: ja
 title: イベントに対応して、統制されたインフラ変更を実施する
 summary: イベントのコンテキスト、範囲を限定した権限、および上限のあるAutomationを使用して、安全にインフラを変更します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain5.html
+  title: DOP-C02 Domain 5 task statements
+  checked: '2026-12-13'
+  expect:
+  - Implement configuration changes in response to events
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-troubleshooting.html
+  title: Troubleshooting Systems Manager Automation
+  checked: '2026-12-13'
+  expect:
+  - get-automation-execution
+  - FailureMessage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
+:::brief シナリオ
 ある地域の決済チームに、ワーカーフリートが承認済みのディスクしきい値を超えたというアラートが届きます。サービス所有者は、データボリュームを拡張して操作を記録する、範囲を厳密に限定した修復を許可しています。既存の対応スクリプトは二重に実行されることがあり、対象環境を誤ることもあるため、チームには実行の証跡を確認できる、統制されたイベント経路が必要です。
+:::
 
 ## 知っておくべきこと
 
@@ -43,12 +68,12 @@ AWSの運用では、Amazon EventBridgeでイベントを照合し、ターゲ�
 安全なランブックのシーケンスの概念例は次のとおりです。
 
 ```text
-1. Read the instance and attached volume metadata.
-2. Assert account, Region, environment tag, and volume identity.
-3. Compare current capacity with the approved target.
-4. If current capacity is lower, request the increase.
-5. Wait for the volume modification state to settle.
-6. Record the execution result and notify the service owner.
+1. インスタンスと接続ボリュームのメタデータを読む。
+2. アカウント、リージョン、環境 タグ、ボリューム IDを検証する。
+3. 現在の容量を承認済み目標と比較する。
+4. 現在の容量が低ければ増加を要求する。
+5. ボリューム変更状態が落ち着くまで待つ。
+6. 実行結果を記録しサービス 担当者に通知する。
 ```
 
 このシーケンスは設計の概略であり、そのまま貼り付けて実行できるランブックではありません。Automationアクションの正確なスキーマとAPIパラメータは、選択したAWSドキュメントおよびサービスAPIに合わせる必要があります。承認済みの目標サイズは、任意のイベント説明文ではなく、検証済みパラメータまたは統制された設定に保持してください。デプロイ環境向けにAWSで文書化されているとおり、ランブックに実行ロールを割り当て、その信頼ポリシーをSystems Managerサービスに限定します。
@@ -62,21 +87,25 @@ AWSの運用では、Amazon EventBridgeでイベントを照合し、ターゲ�
 
 サービスがサポートしている場合は、ドライランまたはプレビューのステップを使用してください。サポートされていない場合は、まず読み取り専用のチェックを行い、対象を制限します。前提が満たされない場合、ランブックは処理を停止する必要があります。対象範囲を徐々に広げて処理を試みてはいけません。本番環境の障害を示すイベントには、インフラを即座に変更するより、診断情報を含むOpsItemを作成するほうが安全な場合があります。
 
-## よくある落とし穴
+:::predict ディスクのアラートには承認済みアカウント、リージョン、環境タグ、ボリューム IDが含まれますが、配信ログには同じイベントが2回記録されています。ストレージを拡張する前に対応ワークフローは何をすべきですか？
+許可リストに照らしてリソースを検証し、冪等性キーまたは実行記録を使って重複が変更を再実行しないようにします。その後、結果を記録します。
+:::
 
+:::warning よくある落とし穴
 - **広範なイベントソースだけで照合する。** アカウント、リージョン、リソース、状態の条件を追加し、無関係なイベントがターゲットを起動しないようにします。
 - **開始ロールがすべてのステップを実行すると考える。** Automationを開始する権限と、実行ロールの権限の両方を確認します。
 - **イベントテキストを操作パラメータとして信頼する。** リソースIDと承認済みの値を、統制された情報源と照合して検証します。
 - **イベントの重複配信を無視する。** 操作を冪等にし、重複した同時実行を防ぎます。
 - **テレメトリがない場合に破壊的な対応を行う。** データがない状態を明確に区別し、影響の大きいアクションの前に確かな証拠を要求します。
 - **監査証跡を残さない。** イベントとAutomationの実行詳細をインシデント記録に保存します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - イベントの検出、照合、修復アクションを区別する。
 - 監査可能なAWS操作のシーケンスが必要な対応にはAutomationを選択する。
 - ランブック入力と、引き受ける実行ロールの権限を制限する。
 - 有害な変更を繰り返さずに再試行に耐えられるよう、対応を設計する。
+:::
 
 ## まとめ
 

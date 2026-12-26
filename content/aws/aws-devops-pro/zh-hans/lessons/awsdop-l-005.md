@@ -1,14 +1,45 @@
 ---
-exam: aws-devops-pro
-lang: zh-hans
 id: awsdop-l-005
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-2
+lang: zh-hans
 title: 配置 CodeBuild 测试报告并保留证据
 summary: 在 CodeBuild 中连接测试执行、报告发现和结果保留。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain1.html
+  title: 'Content Domain 1: SDLC Automation'
+  checked: '2026-12-13'
+  expect:
+  - automating unit tests and code coverage
+  - measuring application health based on application exit codes
+- url: https://docs.aws.amazon.com/codebuild/latest/userguide/test-reporting.html
+  title: Test reports in AWS CodeBuild
+  checked: '2026-12-13'
+  expect:
+  - create reports in CodeBuild
+  - A report expires 30 days after it was created
+- url: https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html
+  title: Build specification reference for CodeBuild
+  checked: '2026-12-13'
+  expect:
+  - report-group-name-or-arn
+  - 'version: 0.2'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某医疗软件团队在每次合并后都会在 AWS CodeBuild 中运行单元测试。构建日志显示命令已完成，但审查人员无法查看哪些测试用例失败，也无法确认覆盖率是否发生变化。审计人员还需要在控制台报告过期后继续获取测试证据。平台工程师必须配置报告，在规定的保留期限内保存原始结果，并确保测试失败时构建状态仍能反映失败。
+:::
 
 ## 需要了解的内容
 
@@ -68,22 +99,30 @@ reports:
 | 导出的原始结果文件 | 原始的机器可读结果数据 | 可保留在 S3 中，不受报告过期影响 |
 | 管道构件 | 传递给后续操作的文件 | 适用于经过测试的软件包和下游阶段 |
 
-## 常见陷阱
+### 沿一条报告路径追溯到源头
 
+构建会运行一个单元测试命令，该命令写入 `reports/unit.xml`。buildspec 报告组必须指向生成的文件，并使用预期报告格式。操作员检查命令退出状态、报告路径、CodeBuild 报告结果以及保留的构建日志。如果命令通过但报告不存在，团队应先修复报告发现配置，再将报告作为审计证据。测试命令与报告配置承担不同职责：一个生成结果，另一个告诉 CodeBuild 如何查找并发布结果。测试执行失败时，流水线应失败；报告则帮助审查人员检查单个案例和趋势。保留期限也很重要。如果 CodeBuild 报告的生命周期无法满足审计窗口，团队会将较长期证据导出到已批准的记录系统。
+
+:::predict 证据：CodeBuild 运行成功退出，但报告组没有新测试报告。buildspec 指向的报告路径与生成的文件名不同。流水线应将其视为已验证的测试证据吗？
+不应。修正报告发现路径并重新运行构建。命令成功并不能证明已找到或保留配置的报告。
+:::
+
+:::warning 常见陷阱
 - **认为测试命令会自动创建 CodeBuild 报告。** 请在 buildspec 中配置报告文件和格式。
 - **使用过时或错误的输出路径。** 确认运行器的实际工作目录和生成的文件名。
 - **长期审计期间只保留控制台报告。** 如需更长的保留期限，请将原始结果文件导出到经批准的 S3 存储桶。
 - **忘记服务角色的上传权限。** 使用项目角色测试报告导出，并将权限范围限制在经批准的目标位置。
 - **允许包装脚本掩盖失败的退出状态。** 在强制执行门禁前，测试通过和失败两种情况。
 - **通过未经审查的覆盖配置更改 buildspec。** 限制管道配置变更，并使用可信的源代码位置。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 将受支持的测试结果格式和文件路径与 CodeBuild 报告配置相匹配。
 - 区分报告生成、测试运行器和通用构件存储。
 - 考虑 30 天的报告查看期限，并使用 S3 导出来长期保留原始结果。
 - 收集有用诊断信息的同时保留失败状态。
 - 了解 CodeBuild 管道操作会在其容器中执行 buildspec 命令。
+:::
 
 ## 总结
 

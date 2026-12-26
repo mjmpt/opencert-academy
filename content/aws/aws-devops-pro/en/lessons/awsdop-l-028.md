@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A subscription service sees periodic latency spikes during a partner data import. The on-call engineer receives several unrelated alarms, while the service sometimes scales after the spike has passed. The reliability team wants responses tied to meaningful signals, with human review for actions that could interrupt customer traffic.
+:::
 
 ## What you need to know
 
@@ -80,21 +80,25 @@ CloudWatch dashboards can place the triggering metric, related errors, capacity,
 | Load balancer health check | Target eligibility for routing | A bad check can remove healthy targets |
 | AWS Config rule | Resource configuration compliance | Detection and remediation are distinct steps |
 
-## Common pitfalls
+:::predict A queue-age alarm fires after a partner import, and the scaling action raises desired capacity, but new instances remain unhealthy. What should the response workflow do?
+Hold further scale increases at the configured bound and notify the operator with the alarm and health evidence. Check whether the workload can use the added capacity and why targets fail health checks. Do not treat desired capacity as proof of ready service.
+:::
 
+:::warning Common pitfalls
 - **Scaling on a weak proxy metric alone.** Confirm the metric correlates with demand and useful capacity.
 - **Allowing unbounded capacity growth.** Set service and cost limits and monitor actual healthy capacity.
 - **Making a probe depend on every backend.** A shared dependency issue can remove the entire fleet.
 - **Treating compliance detection as remediation.** Configure, scope, and test the remediation separately.
 - **Automating high-impact changes without guardrails.** Verify preconditions and require review for broad effects.
 - **Ignoring insufficient telemetry.** Decide whether missing data should page, hold state, or trigger investigation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match metric conditions to alarms and discrete events to event routing.
 - Choose scaling, notification, health-check, or remediation actions based on the failure mode.
 - Separate detection from corrective automation and account for permissions.
 - Bound automated actions and make their outcomes observable.
+:::
 
 ## Summary
 

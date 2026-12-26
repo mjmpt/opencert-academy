@@ -43,9 +43,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A payroll provider stores database credentials, employee exports, and signed audit reports in AWS. A recent review found inconsistent encryption choices, a rotation schedule that nobody monitors, and uncertainty about whether an administrator can delete a retained report. The platform team needs automated protection that preserves access for applications while making audit data resistant to accidental deletion.
+:::
 
 ## What you need to know
 
@@ -95,23 +95,27 @@ For TLS certificates, the team requests a certificate through ACM for the applic
 
 When a data protection finding arrives, responders identify the resource, classification, owner, and current application dependency before changing policy. A KMS deny or bucket lock can interrupt production as well as an attacker. Use a staged policy change, verify a read path, and retain an audited rollback plan where the retention control permits one. Object Lock compliance retention itself cannot be shortened as an ordinary rollback step.
 
-## Common pitfalls
+:::predict A public production setting is detected, but its owner is unknown. Should automatic remediation run?
+No. Confirm account, Region, resource and ownership, then use narrow approved remediation or route for review.
+:::
 
+:::warning Common pitfalls
 - **Assuming encryption eliminates access risk.** Review the data policy and KMS policy as well as encryption status.
 - **Rotating without testing consumers.** Validate database update and application reconnection together.
 - **Confusing rotation enabled with rotation successful.** Monitor the last successful rotation and failures.
 - **Treating a delete marker as erasure.** Inspect object versions and their retention metadata.
 - **Using compliance mode for a reversible test.** Test governance-mode behavior or a nonproduction bucket before enforcing immutable retention.
 - **Disabling or deleting a KMS key without inventory.** Identify encrypted data and service dependencies before key lifecycle changes.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain envelope encryption and why KMS authorization accompanies secret retrieval.
 - Select an appropriate Secrets Manager rotation and Config evaluation pattern.
 - Compare S3 Object Lock governance, compliance, and legal hold controls.
 - Identify the role of versioning in Object Lock protection.
 - Use ACM integrations and managed renewal for supported certificate endpoints.
 - Match data classification to access, retention, encryption, and recovery requirements.
+:::
 
 ## Summary
 

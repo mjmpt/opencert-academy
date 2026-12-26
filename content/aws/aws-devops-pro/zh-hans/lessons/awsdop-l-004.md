@@ -1,14 +1,39 @@
 ---
-exam: aws-devops-pro
-lang: zh-hans
 id: awsdop-l-004
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-2
+lang: zh-hans
 title: 将测试放在能够快速提供有用反馈的位置
 summary: 根据成本、依赖项和可检测的风险选择测试阶段。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain1.html
+  title: 'Content Domain 1: SDLC Automation'
+  checked: '2026-12-13'
+  expect:
+  - different types of tests
+  - reasonable use of different types of tests
+- url: https://docs.aws.amazon.com/codepipeline/latest/userguide/action-reference-CodeBuild.html
+  title: AWS CodeBuild build and test action reference
+  checked: '2026-12-13'
+  expect:
+  - run builds and tests as part of your pipeline
+  - commands specified in the buildspec
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域性支付公司每天多次合并应用程序变更。目前的流水线会在每次提交合并前运行一套耗时很长的端到端测试，因此开发人员需要等待，同时还要重置其他团队共用的测试账户。生产环境中仍然出现了一个缺陷，因为测试套件没有覆盖新近变更的授权分支。发布经理要求制定分阶段测试计划，以便尽早发现常见缺陷，并将稀缺环境留给必须使用这些环境的检查。
+:::
 
 ## 需要了解的内容
 
@@ -43,11 +68,11 @@ CodePipeline 的 CodeBuild 操作会在 CodeBuild 容器中执行 buildspec 中�
 测试操作应使用预定用于下一阶段的确切工件或源代码修订版本。以下简化的阶段列表展示了决策路径：
 
 ```text
-Pull request: unit tests + static checks
-Merge:        integration tests + package artifact
-Release:      deploy artifact to staging
-Staging:      acceptance + bounded load test
-Promotion:    require all release gates to pass
+拉取请求：单元测试 + 静态检查
+合并：      集成测试 + 软件包构件
+发布：      将构件部署到预发布环境
+预发布：    验收 + 范围受控的负载测试
+晋级：      要求所有发布关卡均通过
 ```
 
 如果耗时较长的测试不稳定，不要在文档中的发布规则保持不变的同时，悄悄将该测试改为仅供参考。应确定故障来自应用程序、测试数据、外部依赖项还是环境容量。有用的测试结果应包含测试名称、修订版本、时间戳、日志，以及足以复现故障的上下文。重试策略应区分已知的暂时性环境故障和确定性的应用程序故障。反复重试可能掩盖回归问题并消耗构建容量。
@@ -64,21 +89,75 @@ Promotion:    require all release gates to pass
 | 负载或性能测试 | 系统是否达到工作负载目标？ | 发布候选版本 | 有代表性的容量和受控流量 |
 | 安全或配置扫描 | 代码或配置是否违反了定义的规则？ | 早期阶段和发布前 | 发现项分类和规则维护 |
 
-## 常见陷阱
+:::predict 证据：拉取请求包含一个快速单元测试和一个较慢的集成测试，后者需要共享测试服务。拟议修订版未通过单元测试。流水线仍应花时间配置集成测试环境吗？
+不应。先在快速单元测试阶段失败退出。低成本检查通过后再运行集成测试，并保留其服务依赖项和清理边界。
+:::
 
+```oca-lab
+{
+  "id": "awsdop-004-branch",
+  "type": "branch",
+  "title": "选择下一项发布控制",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "集成阶段会配置一个共享端点，但之前的单元测试已失败。流水线应如何处理？",
+      "choices": [
+        {
+          "label": "在失败的快速检查处停止，并报告失败的测试。",
+          "verdict": "best",
+          "outcome": "团队能尽早得到结果，并避免不必要的资源配置。",
+          "explain": "后续检查无法让失败的必需单元测试变得可接受。",
+          "next": "second"
+        },
+        {
+          "label": "继续配置端点并忽略单元测试结果。",
+          "verdict": "avoid",
+          "outcome": "必需的关卡已失败，流水线仍在耗费时间。",
+          "explain": "将必需检查保留为发布关卡。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "单元测试通过，但由于测试数据共享，集成端点返回不一致的结果。下一项改进是什么？",
+      "choices": [
+        {
+          "label": "隔离或重置测试数据，然后重新运行集成检查。",
+          "verdict": "best",
+          "outcome": "结果可以与受控测试条件关联。",
+          "explain": "共享的可变数据会使结果难以解释。"
+        },
+        {
+          "label": "由于单元测试通过，移除集成阶段。",
+          "verdict": "avoid",
+          "outcome": "真实端点契约仍未验证。",
+          "explain": "集成阶段覆盖单元测试未覆盖的行为。"
+        }
+      ]
+    }
+  }
+}
+```
+
+### 安排检查顺序以获得有用反馈
+
+一个服务团队更改了请求验证。流水线先运行不需要外部系统的格式检查和单元测试。通过后，再构建软件包并对受控测试端点运行集成测试。后续阶段将构件部署到有代表性的环境，并发送一条小型冒烟请求。这样的顺序能在预订较慢的环境之前暴露语法或逻辑故障。集成阶段仍然重要，因为模拟对象无法证明真实端点契约。只有端点版本、测试数据和清理过程受控时，其结果才有用。团队记录每个阶段能够检测哪类故障，并尽可能保持阶段相互独立。快速测试通过只是早期信号，不能替代覆盖网络行为或部署配置的检查。
+
+:::warning 常见陷阱
 - **将所有测试放在一个漫长的关卡中。** 根据测试提供的证据和所需依赖项拆分检查。
 - **将单元测试套件视为集成测试的证明。** 针对关键交互，在真实组件边界添加测试。
 - **针对共享的可变数据运行浏览器测试。** 为每次运行提供隔离记录或临时环境。
 - **晋级新构建的软件包。** 晋级通过测试且身份可识别的同一工件。
 - **不分类就重试所有故障。** 保留清晰的失败信息，并单独调查不稳定的基础设施。
 - **向拉取请求构建授予广泛的云权限。** 将测试凭证和资源限制在所需的最小范围内。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 根据单元测试、集成测试、验收测试、UI 测试、安全测试和性能测试各自能够检测的风险进行选择。
 - 将快速反馈放在靠近代码变更的位置，并在依赖项可用时运行依赖环境的检查。
 - 认识到流水线测试必须评估将要晋级的修订版本或工件。
 - 当检查会创建数据或基础设施时，使用隔离且可重复的测试环境。
+:::
 
 ## 总结
 

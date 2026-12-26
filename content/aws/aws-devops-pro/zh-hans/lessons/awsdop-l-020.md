@@ -1,14 +1,44 @@
 ---
-exam: aws-devops-pro
-lang: zh-hans
 id: awsdop-l-020
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-3-2
+lang: zh-hans
 title: 扩展解耦、无服务器和容器工作负载
 summary: 扩展解耦、无服务器和容器工作负载。将业务需求应用于指标、容量和运营控制。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html
+  title: Understanding Lambda function scaling
+  checked: '2026-12-13'
+  expect:
+  - concurrency scaling rate
+  - 1,000 execution environment instances every 10 seconds
+- url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-auto-scaling.html
+  title: Service auto scaling
+  checked: '2026-12-13'
+  expect:
+  - Amazon ECS service auto scaling
+  - target tracking scaling policies
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain3.html
+  title: 'Content Domain 3: Resilient Cloud Solutions (AWS Certification)'
+  checked: '2026-12-13'
+  expect:
+  - Implement solutions that are scalable to meet business requirements.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家媒体公司在每次客户上传后都会遇到短暂的图像处理工作高峰。当前的 Web 服务器会在上传请求过程中同步处理图像，导致请求超时，并使工作进程容量受 Web 流量制约。重新设计必须能够吸收突发流量并保护共享依赖项。
+:::
 
 ## 需要了解的内容
 
@@ -57,19 +87,23 @@ AWS Lambda 会根据事件需求扩展执行环境。并发是指同时执行的
 
 为反复失败的工作项设置独立信号。死信队列增长可能表示输入无效、代码回归或下游服务中断。应指定负责人检查有代表性的消息，保留足够上下文以重现故障，并确定消息是经过修正后重放，还是根据获批的保留策略丢弃。仅根据数量设置警报可能会漏掉一条等待已久的消息，因此应结合数量、等待时间和成功处理率进行监控。这些信号有助于区分正常突发流量与已停止取得进展的队列。
 
-## 常见陷阱
+:::predict 上传流量持续五分钟翻倍，图像队列增长，而最早消息的等待时间仍低于八分钟的服务限制。由于数据库接近连接上限，工作线程错误也在上升。团队应提高工作线程并发度以更快清空队列吗？
+不应。首先保护数据库，并确定错误来自连接压力、消息内容还是其他依赖项。将并发度保持在已测试的下游限制内，监控队列等待时间和成功完成率；如果工作接近时限，则采用已批准的反压或调用方响应。修复容量或连接处理后，执行受控突发测试，并验证队列能够清空且没有重复失败或工作丢失。如果处理过程损害依赖项或产生失败任务，即使可见队列变短，也不算成功。
+:::
 
+:::warning 常见陷阱
 - 认为队列可以免除容量规划的需要。
 - 将并发量提高到超出数据库或合作伙伴服务的限制。
 - 认为 Lambda 或容器没有配额限制。
 - 忽略重试、重复投递或毒消息。
 - 在没有数据和写入策略的情况下部署多个区域。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 根据工作负载行为匹配 EC2、ECS、Lambda、队列和缓存模式。
 - 识别并发、配额和下游保护方面的考量。
 - 认识到区域流量分配也需要相应的数据设计。
+:::
 
 ## 总结
 

@@ -1,14 +1,45 @@
 ---
-exam: aws-devops-pro
-lang: ko
 id: awsdop-l-005
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-2
+lang: ko
 title: CodeBuild 테스트 보고서 구성 및 증거 보존
 summary: CodeBuild에서 테스트 실행, 보고서 검색, 결과 보존을 연결합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain1.html
+  title: 'Content Domain 1: SDLC Automation'
+  checked: '2026-12-13'
+  expect:
+  - automating unit tests and code coverage
+  - measuring application health based on application exit codes
+- url: https://docs.aws.amazon.com/codebuild/latest/userguide/test-reporting.html
+  title: Test reports in AWS CodeBuild
+  checked: '2026-12-13'
+  expect:
+  - create reports in CodeBuild
+  - A report expires 30 days after it was created
+- url: https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html
+  title: Build specification reference for CodeBuild
+  checked: '2026-12-13'
+  expect:
+  - report-group-name-or-arn
+  - 'version: 0.2'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 의료 소프트웨어 팀은 병합할 때마다 AWS CodeBuild에서 단위 테스트를 실행합니다. 빌드 로그에는 명령이 완료된 것으로 표시되지만, 검토자는 어떤 테스트 사례가 실패했는지 또는 커버리지가 변경되었는지 확인할 수 없습니다. 감사 담당자는 콘솔 보고서가 만료된 뒤에도 테스트 증거가 필요합니다. 플랫폼 엔지니어는 보고서를 구성하고, 필요한 보존 기간 동안 원시 결과를 보존하며, 테스트 실패가 계속 빌드 상태에 반영되도록 해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -68,22 +99,30 @@ Git 리비전, 파이프라인 실행, 테스트 보고서 그룹, 출력 아티
 | 내보낸 원시 결과 파일 | 원본 기계 판독 가능 결과 데이터 | 보고서 만료와 관계없이 S3에 보존 가능 |
 | 파이프라인 아티팩트 | 후속 작업에 전달되는 파일 | 테스트된 패키지 및 다운스트림 단계에 유용 |
 
-## 흔히 발생하는 문제
+### 보고서 하나를 원본까지 추적
 
+빌드에서 단위 테스트 명령을 실행해 `reports/unit.xml`을 작성합니다. buildspec 보고서 그룹은 생성된 파일을 가리키고 예상 보고서 형식을 사용해야 합니다. 운영자는 명령 종료 상태, 보고서 경로, CodeBuild 보고서 결과, 보존된 빌드 로그를 확인합니다. 명령은 통과했지만 보고서가 없다면 감사 증거로 사용하기 전에 검색 설정을 수정합니다. 테스트 명령과 보고서 구성은 서로 다른 책임입니다. 전자는 결과를 만들고 후자는 CodeBuild에 결과를 찾고 게시하는 방법을 알려 줍니다. 테스트 실행이 실패하면 파이프라인도 실패해야 하며 보고서는 검토자가 개별 사례와 추세를 확인하는 데 도움이 됩니다. 보존 기간도 중요합니다. CodeBuild 보고서의 수명이 감사 기간을 충족하지 않으면 팀은 더 오래 보존할 증거를 승인된 기록 시스템으로 내보냅니다.
+
+:::predict 증거: CodeBuild 실행은 성공적으로 끝났지만 보고서 그룹에 새 테스트 보고서가 없습니다. buildspec이 생성된 파일 이름과 다른 보고서 경로를 가리킵니다. 파이프라인은 이를 검증된 테스트 증거로 간주해야 할까요?
+아니요. 보고서 검색 경로를 수정하고 빌드를 다시 실행합니다. 명령이 성공해도 구성된 보고서를 찾거나 보존했다는 증거가 되지는 않습니다.
+:::
+
+:::warning 흔히 발생하는 문제
 - **테스트 명령이 CodeBuild 보고서를 자동으로 만든다고 가정함.** 빌드 사양에서 보고서 파일과 형식을 구성하세요.
 - **오래되었거나 잘못된 출력 경로 사용.** 실행기의 실제 작업 디렉터리와 생성된 파일 이름을 확인하세요.
 - **장기간 감사 기간 동안 콘솔 보고서만 보관함.** 더 오래 보관해야 하는 경우 승인된 S3 버킷으로 원시 결과 파일을 내보내세요.
 - **서비스 역할의 업로드 권한을 잊음.** 프로젝트 역할로 보고서 내보내기를 테스트하고 승인된 대상에만 권한을 부여하세요.
 - **래퍼가 실패한 종료 상태를 숨기도록 허용함.** 게이트를 적용하기 전에 통과 사례와 실패 사례를 모두 테스트하세요.
 - **검토되지 않은 재정의로 빌드 사양을 변경함.** 파이프라인 구성 변경을 제한하고 신뢰할 수 있는 소스 위치를 사용하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 지원되는 테스트 결과 형식 및 파일 경로를 CodeBuild 보고서 구성에 맞춥니다.
 - 보고서 생성과 테스트 실행기 및 일반 아티팩트 저장을 구분합니다.
 - 보고서 조회 기간이 30일임을 고려하고, 원시 결과를 더 오래 보존하려면 S3 내보내기를 사용합니다.
 - 유용한 진단 정보를 수집하면서 실패 상태를 유지합니다.
 - CodeBuild 파이프라인 작업이 컨테이너에서 빌드 사양 명령을 실행한다는 점을 이해합니다.
+:::
 
 ## 요약
 

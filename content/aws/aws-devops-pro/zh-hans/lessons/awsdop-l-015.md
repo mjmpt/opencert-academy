@@ -1,14 +1,47 @@
 ---
-exam: aws-devops-pro
-lang: zh-hans
 id: awsdop-l-015
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-2-3
+lang: zh-hans
 title: 托管实例群的清单与期望状态
 summary: 使用 Systems Manager Inventory 和 State Manager 发现实例群配置，并维持已批准的设置。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain2.html
+  title: 'Content Domain 2: Configuration Management and IaC'
+  checked: '2026-12-13'
+  expect:
+  - Automating system inventory, configuration, and patch management
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-inventory.html
+  title: AWS Systems Manager Inventory
+  checked: '2026-12-13'
+  expect:
+  - The shortest collection interval is every 30 minutes
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-state.html
+  title: AWS Systems Manager State Manager
+  checked: '2026-12-13'
+  expect:
+  - State Manager is a secure and scalable configuration management service
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html
+  title: AWS Systems Manager Patch Manager
+  checked: '2026-12-13'
+  expect:
+  - Using patch policies is the recommended method for configuring your patching operations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域性医疗软件提供商在开发、预发布和生产账户中运行着 280 个 EC2 实例。季度审计发现代理版本不一致、多个主机缺少端点保护，以及补丁记录在变更窗口结束数天后才到达。运维人员目前从跳板主机运行各自独立的 shell 脚本。平台团队需要一种可重复且集中可见的方式来盘点节点并维护已批准的配置，同时无需授予广泛的交互式访问权限。
+:::
 
 ## 需要了解的内容
 
@@ -54,22 +87,26 @@ State Manager 和 Maintenance Windows 都可以协调节点操作。若目标是
 
 有用的运维记录应包含关联标识符、文档版本、目标表达式、计划、执行状态和变更工单。为审计保留合规视图以及授权补丁基准的审批记录。不要将机密值或完整实例状态复制到工单中。使用 IAM 角色访问服务，并将权限限定到预期节点、文档和输出位置。
 
-## 常见陷阱
+:::predict 季度机群审查发现若干受管实例缺少所需监控代理，而库存数据仅对部分机群保持最新。操作员在大范围强制执行目标状态之前应做什么？
+首先确认哪些实例受管，以及库存缺口是否源于缺少关联、访问权限或报告延迟。将已知实例总体与库存和合规记录进行比较，然后在有代表性的非生产批次中测试 State Manager 关联。确认关联会安装或维护目标代理版本，并且故障可见。只有在团队能解释缺失记录并为失败实例制定安全处理方式后才扩展。
+:::
 
+:::warning 常见陷阱
 - **将 Inventory 当作实时遥测。** 将其用于元数据发现，并考虑收集和报告延迟。
 - **立即面向所有生产节点。** 先在金丝雀批次验证，再通过明确的关卡逐步扩展。
 - **假设关联只会在下一个计划时间运行。** 默认情况下，创建关联会触发立即运行；需要时设置延迟应用行为。
 - **所有有时限的操作都使用 State Manager。** 如果任务必须在指定时段执行，请优先使用 Maintenance Window。
 - **混淆缺失补丁和补丁安装。** 决定本次运行是只扫描还是安装，并先审查基准。
 - **将命令完成视为服务运行状况正常的证明。** 单独检查应用程序信号，出现退化时暂停部署。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 将 Inventory、State Manager、Patch Manager、Run Command 和 Automation 与各自的运维职责相匹配。
 - 为大型托管节点实例群设计基于标签的目标和分阶段变更。
 - 说明持续执行期望状态与计划维护任务之间的区别。
 - 认识到 Inventory 提供的是有收集间隔的元数据，而非即时监控。
 - 在安全自动化设计中纳入权限、合规证据和金丝雀关卡。
+:::
 
 ## 总结
 

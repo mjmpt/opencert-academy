@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software team has a CodePipeline that invokes CodeBuild to compile a service and package a migration bundle. Builds work on one engineer's workstation but fail intermittently in the managed environment. The buildspec also contains a temporary database password copied during troubleshooting. The release manager needs deterministic build steps and a safe way for the build to retrieve credentials only when required.
+:::
 
 ## What you need to know
 
@@ -91,20 +91,74 @@ A common failure is a build role missing access to a parameter. Check the build 
 
 For release assurance, capture the source revision, project image, build identifier, test reports, and artifact identifier. A package that passes in a developer shell but fails in CodeBuild is evidence that the environments differ. Compare runtime versions, environment variables, network access, and dependency resolution. Correct the declared build environment instead of introducing undocumented manual steps. That makes later rebuilds more predictable and improves incident investigation.
 
-## Common pitfalls
+:::predict Evidence: A CodeBuild project fails after a developer adds a token to a buildspec environment variable. The build log shows no token, but the value is stored as ordinary configuration. Is the value safe to keep there?
+No. Remove it from ordinary environment configuration, rotate it if it may have been exposed, and retrieve the secret through an approved secret store with narrowly scoped project access.
+:::
 
+```oca-lab
+{
+  "id": "awsdop-002-branch",
+  "type": "branch",
+  "title": "Choose the next release control",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The build role can read a secret, but the build log contains a command that prints its environment. What is the next action?",
+      "choices": [
+        {
+          "label": "Keep the command because the project is private.",
+          "verdict": "avoid",
+          "outcome": "The credential can remain in retained logs.",
+          "explain": "Project visibility does not make log output an appropriate secret channel."
+        },
+        {
+          "label": "Remove the output, rotate the exposed value, and restrict secret access to the project role.",
+          "verdict": "best",
+          "outcome": "The credential is no longer printed and its access is bounded.",
+          "explain": "A secret store does not protect a value that the build deliberately writes to logs.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The build also needs permission to publish one staging artifact. Which scope should the owner grant?",
+      "choices": [
+        {
+          "label": "Grant the project role access to the staging artifact location and required operation only.",
+          "verdict": "best",
+          "outcome": "The build can publish its output without unrelated access.",
+          "explain": "The role should match the action responsibility."
+        },
+        {
+          "label": "Grant administrator access so future builds do not fail.",
+          "verdict": "avoid",
+          "outcome": "The build identity gains unrelated authority.",
+          "explain": "Convenience does not justify broad permissions."
+        }
+      ]
+    }
+  }
+}
+```
+
+### A scoped build secret
+
+A packaging build needs read access to a private dependency registry. The project uses a dedicated service role and retrieves the credential at runtime from the configured secret store. The role can read that one secret, while a separate deployment role can update only the staging service. The buildspec names the secret reference and runs the package command, but does not print the value or place it in source control. The project owner reviews build logs and environment settings after a failed run because shell tracing or diagnostic output can reveal values even when the configuration itself is protected. When the credential rotates, the secret value changes centrally and the build definition remains unchanged. This keeps credential lifecycle separate from application revisions and limits the impact of a compromised build identity.
+
+:::warning Common pitfalls
 - **Placing credentials in buildspec YAML.** Store sensitive values in a secret service and reference them through scoped role permissions.
 - **Assuming masking prevents every leak.** Transformed or concatenated values may not match the stored secret string.
 - **Granting the build role deployment administrator access.** Use separate roles and grant only the publishing or retrieval permissions needed.
 - **Ignoring build overrides.** Start-build values can take precedence over project and buildspec values.
 - **Declaring artifacts that are not created.** Confirm the output path and downstream action input names.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how CodeBuild uses a buildspec and produces artifacts or reports.
 - Separate pipeline orchestration permissions from build-time permissions.
 - Select Parameter Store or Secrets Manager references for sensitive values.
 - Diagnose configuration drift between project settings and repository instructions.
+:::
 
 ## Summary
 

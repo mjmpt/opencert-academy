@@ -41,9 +41,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company receives a spike in checkout failures shortly after a release. Its dashboard shows normal CPU utilization, but customers report errors and the team cannot tell whether the problem is isolated to one Region or tied to a recent API change. The operations lead needs a repeatable way to correlate metrics, logs, and audit events, then distinguish a real service regression from an incomplete telemetry signal.
+:::
 
 ## What you need to know
 
@@ -98,21 +98,71 @@ For multi-account analysis, the operations account uses CloudWatch cross-account
 | AWS Config | Does resource configuration match a rule or recorded state? | What an application request experienced |
 | AWS X-Ray traces | Which instrumented service segment contributed latency or error? | Behavior for requests that were not traced |
 
-## Common pitfalls
+:::predict After release 8.4, booking 5xx responses double while CPU stays flat; Logs Insights returns no matching records for one account. What is the next evidence check?
+First verify the query time range, account and Region, log group, field names, ingestion status, and permissions for that account. Then correlate the release timestamp with request errors and dependency telemetry. Flat CPU does not rule out an application or downstream failure.
+:::
 
+```oca-lab
+{
+  "id": "awsdop-024-branch",
+  "type": "branch",
+  "title": "Telemetry triage",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A 5xx alarm rises after a release. CPU is steady, and one account’s query returns no rows. What should be checked first?",
+      "choices": [
+        {
+          "label": "Declare the service healthy because CPU is steady.",
+          "verdict": "avoid",
+          "outcome": "Customer errors remain unexplained.",
+          "explain": "Normal CPU utilization cannot rule out failures in dependencies or missing log collection."
+        },
+        {
+          "label": "Verify the account, Region, log group, query window, ingestion, schema, and access, then correlate with release and dependency signals.",
+          "verdict": "best",
+          "outcome": "The responder can distinguish missing records from an empty result.",
+          "explain": "Verify the query and ingestion path before treating an absence of log events as evidence of health.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The query now returns records and confirms errors began after release 8.4. What evidence should guide escalation?",
+      "choices": [
+        {
+          "label": "Correlate the error records with dependency and release evidence before naming a cause.",
+          "verdict": "best",
+          "outcome": "Escalation follows corroborating evidence.",
+          "explain": "Matching error timestamps and request identifiers to dependency metrics narrows the failing path."
+        },
+        {
+          "label": "Page storage based only on the timing of the release.",
+          "verdict": "avoid",
+          "outcome": "Timing alone does not identify root cause.",
+          "explain": "A coincident timing change does not identify a storage failure."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating a normal CPU chart as proof of health.** Check service-level errors, latency, dependencies, and logs.
 - **Assuming an empty query means no failures occurred.** Verify the log group, time range, schema, ingestion, and permissions.
 - **Using CloudTrail as an application log.** Use it for AWS API activity and correlate it with application evidence.
 - **Treating an alarm as root cause.** An alarm identifies a condition; use correlated evidence to explain it.
 - **Comparing unlike periods or Regions.** Account for traffic, release version, and sampling before interpreting differences.
 - **Building a central dashboard without access validation.** Confirm that the monitoring account is linked and authorized to see the source telemetry.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match CloudWatch metrics and alarms to operational thresholds or changing baselines.
 - Use Logs Insights or analytics services to analyze event-level evidence.
 - Distinguish CloudTrail API auditing from AWS Config compliance evaluation and application logs.
 - Correlate account, Region, resource, and deployment evidence to isolate an operational issue.
+:::
 
 ## Summary
 

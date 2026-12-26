@@ -1,14 +1,45 @@
 ---
-exam: aws-devops-pro
-lang: ja
 id: awsdop-l-005
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-2
+lang: ja
 title: CodeBuild のテストレポートを設定し、証跡を保持する
 summary: CodeBuild でテストの実行、レポートの検出、結果の保持を連携させます。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain1.html
+  title: 'Content Domain 1: SDLC Automation'
+  checked: '2026-12-13'
+  expect:
+  - automating unit tests and code coverage
+  - measuring application health based on application exit codes
+- url: https://docs.aws.amazon.com/codebuild/latest/userguide/test-reporting.html
+  title: Test reports in AWS CodeBuild
+  checked: '2026-12-13'
+  expect:
+  - create reports in CodeBuild
+  - A report expires 30 days after it was created
+- url: https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html
+  title: Build specification reference for CodeBuild
+  checked: '2026-12-13'
+  expect:
+  - report-group-name-or-arn
+  - 'version: 0.2'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある医療ソフトウェアチームは、マージのたびに AWS CodeBuild で単体テストを実行します。ビルドログにはコマンドが完了したと表示されますが、レビュー担当者はどのテストケースが失敗したのか、カバレッジが変化したのかを確認できません。監査担当者は、コンソールでのレポート閲覧期間が終了した後もテストの証跡を必要としています。プラットフォームエンジニアは、レポートを設定し、必要な保持期間にわたって生の結果を保持し、テスト失敗がビルドのステータスに反映されるようにする必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -68,22 +99,30 @@ Git リビジョン、パイプライン実行、テストレポートグルー�
 | エクスポートされた生の結果ファイル | 元の機械可読な結果データ | レポートの閲覧期間が終了した後も S3 に保持可能 |
 | パイプラインアーティファクト | 後続のアクションに渡されるファイル | テスト済みのパッケージや後続のステージに役立つ |
 
-## よくある落とし穴
+### 報告を生成元まで追跡する
 
+ビルドは単体テストコマンドで`reports/unit.xml`を書き出します。buildspecのレポートグループは生成ファイルを指し、期待される報告書形式を使う必要があります。運用担当者はコマンドの終了状態、レポートパス、CodeBuild 報告書結果、保持ビルドログを確認します。コマンドが通っても報告書がないなら、監査証拠に使う前に検出設定を修正します。テストコマンドと報告書設定は別の責務です。前者は結果を作り、後者はCodeBuildに結果の検出/公開方法を伝えます。テスト実行失敗時パイプラインは失敗させ、報告書は確認担当者が個別ケースや傾向を確認する助けになります。保持期間も重要です。CodeBuild 報告書の保持期間が監査期間に足りなければ、承認済み記録システムへ長期証拠をエクスポートします。
+
+:::predict 証拠: CodeBuild 実行は正常終了しましたがレポートグループに新しいテスト報告書がありません。buildspecのレポートパスは生成ファイル名と異なります。パイプラインは検証済みテスト証拠として扱うべきですか？
+いいえ。報告書の検出パスを修正してビルドを再実行します。コマンド成功だけでは設定済み報告書が検出・保持された証明になりません。
+:::
+
+:::warning よくある落とし穴
 - **テストコマンドが CodeBuild レポートを自動作成すると考える。** buildspec でレポートファイルと形式を設定します。
 - **古い出力パスや誤った出力パスを使う。** テストランナーの実際の作業ディレクトリと生成ファイル名を確認します。
 - **長期の監査期間にコンソールレポートだけを保持する。** より長い保持が必要な場合は、生の結果ファイルを承認済みの S3 バケットにエクスポートします。
 - **サービスロールのアップロード権限を忘れる。** プロジェクトロールでレポートのエクスポートをテストし、承認済みの保存先に権限を限定します。
 - **ラッパーによって失敗の終了ステータスが隠される。** ゲートを適用する前に、成功ケースと失敗ケースの両方をテストします。
 - **レビューされていない上書きによって buildspec を変更する。** パイプライン設定の変更を制限し、信頼できるソースの場所を使用します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - サポートされるテスト結果形式とファイルパスを CodeBuild のレポート設定に対応付ける。
 - レポートの生成を、テストランナーおよび汎用アーティファクトの保存と区別する。
 - レポートの閲覧期間が 30 日であることを考慮し、生の結果を長期間保持するには S3 へのエクスポートを使う。
 - 有用な診断情報を収集しながら、失敗ステータスを維持する。
 - CodeBuild パイプラインアクションが、コンテナ内で buildspec のコマンドを実行することを理解する。
+:::
 
 ## まとめ
 

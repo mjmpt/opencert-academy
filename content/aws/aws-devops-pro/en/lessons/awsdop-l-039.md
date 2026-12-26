@@ -43,9 +43,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software company has grown from four AWS accounts to thirty. During an audit, responders discover that each account retained API activity differently, and one production Region has no centrally reviewed trail. The security lead needs evidence that covers account changes and a practical route from detection to investigation. This lesson builds a monitoring design with clear ownership, coverage checks, and response evidence.
+:::
 
 ## What you need to know
 
@@ -115,20 +115,69 @@ The objective asks you to implement security monitoring and auditing solutions. 
 | GuardDuty | Security findings from supported signals | Prioritize suspicious activity for investigation |
 | EventBridge | Matching service events | Route findings to a case or notification target |
 
-## Common pitfalls
+:::predict Trail evidence covers 29 of 30 listed accounts and misses a production Region. Is coverage complete?
+No. Verify configuration and delivery for the missing account and Region, and retain a harmless test event.
+:::
+```oca-lab
+{
+  "id": "awsdop-39-branch-01",
+  "type": "branch",
+  "title": "Check CloudTrail coverage",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Expected trail coverage is 30 accounts and all production Regions, but delivery evidence covers 29. What next?",
+      "choices": [
+        {
+          "label": "Find the missing account and Region, verify delivery, and run a harmless coverage check.",
+          "verdict": "best",
+          "outcome": "The gap becomes a testable work item.",
+          "explain": "Compare observed delivery to inventory and validate the missing path.",
+          "next": "second"
+        },
+        {
+          "label": "Mark the trail complete because most accounts deliver.",
+          "verdict": "avoid",
+          "outcome": "Evidence remains incomplete for the unverified account.",
+          "explain": "Every required account and Region needs evidence."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A read-only management event is generated in the missing Region. What proves that the expected trail delivered it?",
+      "choices": [
+        {
+          "label": "Find the matching event ID, account and Region in the configured destination.",
+          "verdict": "best",
+          "outcome": "The team verifies the previously missing delivery path.",
+          "explain": "The event identity links the controlled action to a record at the required destination."
+        },
+        {
+          "label": "Use a successful delivery from another Region in the same account.",
+          "verdict": "avoid",
+          "outcome": "The regional coverage gap remains open.",
+          "explain": "Evidence from another Region cannot establish that the specific test event reached storage."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Treating a trail that cannot deliver as complete coverage. Verify status and destination permissions.
 - Assuming a multi-Region trail automatically includes every opt-in Region. Check account Region enablement.
 - Using Config aggregation as if it could deploy rules or change source resources. Deploy controls separately.
 - Suppressing a finding class without checking downstream EventBridge consumers. Suppression can stop delivery.
 - Treating digest delivery as proof of file validation. Run the validation procedure and retain its result.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose CloudTrail for API activity, Config for recorded resource state, and GuardDuty for supported threat findings.
 - Design organization-wide collection with explicit account, Region, event selector, and destination checks.
 - Route findings with EventBridge and preserve enough identifiers for a responder to investigate.
 - Correlate findings with API events and configuration history; document telemetry gaps.
+:::
 
 ## Summary
 

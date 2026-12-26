@@ -1,14 +1,46 @@
 ---
-exam: aws-devops-pro
-lang: ko
 id: awsdop-l-006
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-2
+lang: ko
 title: 부하와 장애 상황에서도 테스트 게이트를 신뢰할 수 있게 만들기
 summary: 종료 상태, 범위가 제한된 규모 테스트, 최소 권한 AWS 테스트 통합을 사용합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain1.html
+  title: 'Content Domain 1: SDLC Automation'
+  checked: '2026-12-13'
+  expect:
+  - running load/stress tests
+  - measuring application health based on application exit codes
+  - invoking AWS services in a pipeline for testing
+- url: https://docs.aws.amazon.com/codepipeline/latest/userguide/action-reference-CodeBuild.html
+  title: AWS CodeBuild build and test action reference
+  checked: '2026-12-13'
+  expect:
+  - run builds and tests as part of your pipeline
+  - strongly discourage the use of environment variables to store sensitive values
+- url: https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html
+  title: Build specification reference for CodeBuild
+  checked: '2026-12-13'
+  expect:
+  - strongly discourage the storing of sensitive values
+  - secrets-manager
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 물류 회사가 여러 AWS 계정에 라우팅 서비스를 배포합니다. 단위 테스트는 통과하지만, 다운스트림 대기열 정책이 잘못되어 첫 번째 계절성 트래픽 급증 때 서비스가 실패합니다. 팀은 AWS API를 호출하는 스테이징 테스트와 범위가 제한된 부하 테스트를 추가하지만, 첫 버전은 광범위한 역할을 사용하고 셸 파이프라인이 테스트 프로세스의 종료 코드를 가려도 성공으로 보고합니다. 릴리스 담당자는 올바른 동작을 측정하고 필수 검사에서 닫힌 상태로 실패하는 안전한 게이트가 필요합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -72,22 +104,30 @@ AWS 통합 테스트를 활성화하기 전에 자격 증명과 대상 구성을
 | 보안 검사 | 정의된 정책에 따른 발견 항목 상태 | 버전이 지정된 규칙과 예외 검토 |
 | 정리 | 실행 후 남은 리소스 | 고유 실행 태그와 범위가 좁은 삭제 |
 
-## 흔한 문제
+### 범위가 제한된 서비스 테스트
 
+팀이 전용 스테이징 계정에서 새 대기열 소비자를 검증합니다. 테스트 계획에는 고정된 기간, 목표 메시지 속도, 합의된 중지 조건이 설정됩니다. CodeBuild 역할은 테스트 대기열에만 게시하고 실행에 필요한 지표만 읽을 수 있습니다. 스크립트는 관측된 처리 시간과 오류 수를 승인 한도와 비교한 다음 어느 한 한도를 넘거나 데이터가 불완전하면 실패를 나타내는 종료 상태를 반환합니다. 운영자는 테스트가 계획된 경계에서 중지되었고 다음 실행 전에 스테이징 대기열이 비워졌는지 확인합니다. 이렇게 하면 공유 서비스가 제한 없는 트래픽에 노출되지 않으면서 명확한 게이트 결과를 얻습니다. 지표가 없으면 테스트는 데이터를 정상으로 간주하지 않고 결론을 낼 수 없는 실패로 보고합니다. 실행 기록에는 안전하게 검사를 재현하는 데 필요한 구성과 관측값이 포함됩니다.
+
+:::predict 증거: 공유 스테이징 계정의 부하 테스트가 승인된 시간대를 넘어 트래픽을 생성하고 있으며 테스트 프로세스는 여전히 성공 종료 상태을 반환합니다. 파이프라인이 게이트를 정상으로 표시해야 할까요?
+아니요. 승인된 범위 내에서 중지하고 예상 부하와 서비스 상태 신호를 확인합니다. 테스트가 승인 기준을 입증할 수 없다면 실패 상태를 반환합니다.
+:::
+
+:::warning 흔한 문제
 - **실패 동작을 테스트하지 않고 성공 빌드를 신뢰하기.** 제어된 어설션 실패를 강제로 발생시키고 파이프라인이 승격을 차단하는지 확인합니다.
 - **래퍼에서 테스트 종료 코드를 가리기.** 진단 작업 후 테스트 프로세스 상태를 보존해 반환합니다.
 - **제어 없이 프로덕션에서 부하 테스트 실행하기.** 통제된 대상, 워크로드, 임계값, 중단 조건을 사용합니다.
 - **통합 테스트에 관리자 역할 부여하기.** 전용 비프로덕션 리소스로 역할 범위를 제한합니다.
 - **로그에서 마스킹된다는 이유로 비밀 값을 출력하기.** 명령 출력에 비밀 값을 포함하지 않고 변환된 값을 로그에 남기지 않습니다.
 - **동시 실행 간에 변경 가능한 테스트 리소스를 공유하기.** 고유 실행 식별자와 격리된 픽스처를 사용합니다.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 애플리케이션 종료 코드가 파이프라인 테스트 상태와 승격에 미치는 영향을 설명합니다.
 - 부하, 스트레스, 벤치마킹, 대규모 애플리케이션 테스트에 적합한 위치를 선택합니다.
 - 테스트가 AWS 서비스를 호출할 때 필요한 제어를 식별합니다.
 - 일반 텍스트 자격 증명과 광범위한 빌드 역할이 부적절한 테스트 설계인 이유를 파악합니다.
 - 실제 서비스 상태 결과와 테스트 생성기의 성공적인 완료를 구분합니다.
+:::
 
 ## 요약
 

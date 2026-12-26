@@ -48,9 +48,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A payroll provider must restore its service after a regional outage. Finance accepts a short period of lost transactions, but payroll processing must resume within a defined window. The platform team has backups, yet no one has shown that the alternate Region can meet either target.
+:::
 
 ## What you need to know
 
@@ -99,19 +99,23 @@ A recovery objective becomes useful when the team can measure it during an exerc
 
 Choose a test scope that exposes real dependencies while controlling customer impact. A tabletop can validate decision ownership and contact paths, while a nonproduction restore can validate access, encryption, and procedure steps. A failover exercise can test routing and application behavior, but it needs a rollback plan and a clear point at which the exercise stops. Capture failed steps as corrective work with an owner and retest date. A passed test only supports the tested configuration and scope; after a significant architecture or permission change, decide whether the evidence is still current.
 
-## Common pitfalls
+:::predict The alternate Region has current application artifacts, but the latest restore exercise took 74 minutes and the business recovery target is 45 minutes. What should the change review conclude?
+The current design has not demonstrated the required RTO. Treat the measured 74 minutes as a gap, identify which restore and validation steps consume time, then test a bounded improvement and measure from incident declaration through usable service. Do not claim compliance from the presence of backups or a warm environment.
+:::
 
+:::warning Common pitfalls
 - Treating RTO and RPO as interchangeable measures.
 - Selecting a recovery label without measuring actual workflow time.
 - Assuming asynchronous replicas contain the newest writes.
 - Forgetting identity, keys, quotas, and deployment artifacts in the recovery Region.
 - Assuming DNS changes instantly affect every client.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish RTO from RPO and derive both from business impact.
 - Compare backup and restore, pilot light, warm standby, and active-active.
 - Identify data replication and routing constraints in a regional recovery plan.
+:::
 
 ## Summary
 

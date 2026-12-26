@@ -1,14 +1,55 @@
 ---
-exam: aws-devops-pro
-lang: zh-hans
 id: awsdop-l-021
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-3-3
+lang: zh-hans
 title: 将 RTO 和 RPO 转化为恢复设计
 summary: 将 RTO 和 RPO 转化为恢复设计。将业务要求应用于指标、容量和运营控制。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/wellarchitected/2024-06-27/framework/rel-13.html
+  title: REL 13. How do you plan for disaster recovery (DR)?
+  checked: '2026-12-13'
+  expect:
+  - RTO and RPO are your objectives
+  - Automate recovery
+- url: https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-database-disaster-recovery/defining.html
+  title: Defining your disaster recovery strategy
+  checked: '2026-12-13'
+  expect:
+  - Pilot light
+  - Warm standby
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/managing-backup-restore.html
+  title: Backing up and restoring your Amazon RDS DB instance
+  checked: '2026-12-13'
+  expect:
+  - restore your database to any second within your backup retention period
+  - Amazon RDS creates a new instance
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html
+  title: Replicating objects within and across Regions
+  checked: '2026-12-13'
+  expect:
+  - doesn't replicate any objects that existed in the bucket before you set up replication
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain3.html
+  title: 'Content Domain 3: Resilient Cloud Solutions (AWS Certification)'
+  checked: '2026-12-13'
+  expect:
+  - Implement automated recovery processes to meet RTO and RPO requirements.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某薪资服务提供商必须在区域性中断后恢复服务。财务部门接受短时间的交易丢失，但薪资处理必须在规定时间内恢复。平台团队有备份，但没人证明备用区域能够满足任一目标。
+:::
 
 ## 你需要了解的内容
 
@@ -57,19 +98,23 @@ summary: 将 RTO 和 RPO 转化为恢复设计。将业务要求应用于指标�
 
 选择能够暴露实际依赖项、同时控制客户影响的测试范围。桌面演练可以验证决策责任归属和联系路径，非生产环境还原可以验证访问、加密和程序步骤。故障切换演练可以测试路由和应用程序行为，但需要回滚计划以及明确的演练停止节点。将失败步骤记录为纠正工作，并指定负责人和重新测试日期。测试通过只能证明受测配置和范围符合要求；发生重大架构或权限变更后，应判断现有证据是否仍然有效。
 
-## 常见误区
+:::predict 备用区域拥有最新的应用构件，但最近一次恢复演练耗时 74 分钟，而业务恢复目标是 45 分钟。变更审查应得出什么结论？
+当前设计尚未证明满足所需的 RTO。将实测的 74 分钟视为差距，找出哪些恢复和验证步骤耗时，然后测试一个范围受控的改进，并从事件声明开始到服务可用为止进行测量。不能仅凭存在备份或热备环境就宣称符合要求。
+:::
 
+:::warning 常见误区
 - 将 RTO 和 RPO 视为可互换的指标。
 - 未测量实际工作流耗时就选择恢复模式。
 - 假设异步副本包含最新写入。
 - 忽略恢复区域中的身份、密钥、配额和部署构件。
 - 假设 DNS 变更会立即影响所有客户端。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分 RTO 和 RPO，并根据业务影响推导两者。
 - 比较备份和还原、预置核心、温备和主动-主动模式。
 - 识别区域恢复计划中的数据复制和路由限制。
+:::
 
 ## 总结
 
