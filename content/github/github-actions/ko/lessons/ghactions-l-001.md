@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: ko
 id: ghactions-l-001
+exam: github-actions
+objective_ids:
+- gha-author-1
+lang: ko
 title: 워크플로 트리거를 선택하고 범위를 제어합니다
 summary: 저장소 이벤트, 필터, 수동 시작 및 예약 작업을 최소 권한 워크플로 설계에 매핑합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
+  title: Events that trigger workflows (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Workflow triggers are events that cause a workflow to run
+  - You can configure your workflows to run when specific activity on GitHub happens
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  title: Workflow syntax for GitHub Actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - A workflow is a configurable automated process made up of one or more jobs
+  - You must create a YAML file to define your workflow configuration
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## 시나리오
-
+:::brief 시나리오
 지역 의료 네트워크가 배포 도구용 비공개 저장소를 관리합니다. 서명된 릴리스 태그를 푸시하면 릴리스 작업이 실행되어야 하며, 풀 리퀘스트에서는 배포 자격 증명 없이 유효성 검사를 실행해야 합니다. 운영 책임자에게는 가끔 수동으로 복구를 실행하고 야간 보고서를 생성할 필요도 있습니다. 일상적인 코드 검토에서 권한이 높은 작업이 언제 시작되는지 예측할 수 있도록 워크플로에 이러한 시작 지점을 명확히 표현해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -96,20 +121,24 @@ jobs:
 
 워크플로가 실행되지 않는 것처럼 보일 때는 단계를 디버깅하기 전에 이벤트와 필터를 확인하세요. 워크플로 파일이 예상 브랜치에 있었는지 확인한 다음 푸시된 참조와 브랜치 및 태그 패턴을 비교하세요. 풀 리퀘스트의 경우 대상 브랜치와 변경된 경로를 확인하세요. 수동 실행의 경우 파일이 기본 브랜치에 있고 운영자에게 쓰기 권한이 있는지 확인하세요. 이러한 점검으로 트리거 선택 문제와 시작된 후 실패한 작업을 구분할 수 있습니다.
 
-## 흔한 문제
+:::predict 증거: pull request 검증은 배포 자격 증명 없이 실행되어야 하고, 릴리스 태그와 운영자가 시작한 복구 실행은 배포할 수 있습니다. 수동 워크플로 파일은 기본 브랜치에 있습니다. 어떤 트리거와 권한 설계가 이 증거에 맞습니까?
+답변: pull request 검증은 읽기 전용으로 분리합니다. 태그 필터가 있는 push와 배포용 `workflow_dispatch`를 사용하고, 수동 입력을 검증하며, 보호된 배포 environment를 통해 자격 증명 접근을 제어합니다.
+:::
 
+:::warning 흔한 문제
 - **태그 푸시를 브랜치 릴리스로 취급합니다.** 명시적인 태그 패턴을 추가하고 실제 이름 지정 규칙에 맞는지 테스트하세요.
 - **경로 필터가 권한을 제어한다고 가정합니다.** 경로 필터는 트리거 일치에만 영향을 줍니다. 권한과 시크릿 경계를 명확히 유지하세요.
 - **현지 시간으로 변환하지 않고 예약합니다.** 시간을 UTC로 변환하고 서머타임 동작을 검토하세요.
 - **풀 리퀘스트에 배포 시크릿을 노출합니다.** 배포 작업을 신뢰할 수 있는 워크플로나 권한이 제한된 보호 환경에 두세요.
 - **디스패치 페이로드를 신뢰합니다.** 이벤트 이름, 입력 선택 항목 및 데이터를 사용하기 전에 검증하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 이벤트 선언을 읽고 어떤 저장소 활동이 실행을 시작하는지 예측합니다.
 - 이벤트 필터와 작업 조건 및 권한 제어를 구분합니다.
 - 수동 디스패치를 사용할 수 있는 경우와 이를 호출할 수 있는 사용자를 파악합니다.
 - 예약, 외부 요청, 브랜치 또는 태그 기반 작업에 적절한 트리거를 선택합니다.
+:::
 
 ## 요약
 

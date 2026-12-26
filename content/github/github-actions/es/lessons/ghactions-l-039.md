@@ -1,13 +1,39 @@
 ---
-exam: github-actions
-lang: es
 id: ghactions-l-039
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-secure-7
+lang: es
 title: Establezca una política de acciones que coincida con el límite de confianza
 summary: Restrinja qué acciones pueden ejecutarse y, después, deje explícita y sujeta a revisión la vía de excepción.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository
+  title: Managing GitHub Actions settings for a repository (GitHub)
+  checked: '2026-12-13'
+  expect:
+  - require actions to be pinned to a full-length commit sha
+  - limit the actions and reusable workflows a workflow can run
+- url: https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization
+  title: Disabling or limiting GitHub Actions for your organization (GitHub)
+  checked: '2026-12-13'
+  expect:
+  - limit the actions and reusable workflows a workflow can run
+  - require actions to be pinned to a full-length commit sha
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
+:::brief Escenario
 Una empresa de servicios de salud encuentra una acción de terceros desconocida en una solicitud de incorporación de cambios de un repositorio de equipo. La acción solicita un token con permisos de escritura y no tiene un propietario documentado. El equipo de plataforma debe mantener disponible la automatización aprobada y, a la vez, impedir que se ejecuten acciones sin revisar en toda la organización.
+:::
 
 ## Lo que necesita saber
 
@@ -57,21 +83,78 @@ Cuando una ejecución indica que una acción está bloqueada, la persona respons
 | Verificación del editor | Una señal sobre la identidad del editor | Que la implementación aplique el principio de privilegio mínimo |
 | Permisos del token del trabajo | Qué recursos puede modificar el token del flujo de trabajo | Que el código de la acción no exponga otros secretos |
 
-## Errores frecuentes
+### Diagnóstico práctico: resolver una action bloqueada en el ámbito que rige la política
 
+Un workflow bloqueado antes de su primer step puede estar aplicando una política, no fallando dentro del código de la action. Registra repository, workflow, event, referencia exacta de action y error; después comprueba los ajustes enterprise y de organización antes de editar YAML. Una lista permitida a nivel de repository no puede anular un ajuste superior más restrictivo. Si la action es desconocida y solicita un token con permiso de escritura, no amplíes la política solo para conseguir una ejecución correcta.
+
+Para una solicitud legítima de dependencia, pide propósito, repository upstream, revisión exacta, permisos y evidencia de revisión. Verifica quién es la persona propietaria y el source; inspecciona la implementación de la action y su acceso a datos del job. Después, pide a quien posee la política que añada solo el patrón mínimo necesario. Vuelve a comprobar el ajuste efectivo y ejecuta un workflow representativo. Elimina la excepción cuando ningún workflow la necesite.
+
+:::predict Evidencia: una ejecución del repository queda bloqueada antes del primer step por la política de organización. No está documentada la persona propietaria de la action, el job del workflow tiene permiso de escritura y alguien mantenedor propone permitir toda action de cualquier propietario. ¿Debe quien posee la política añadir ese wildcard?
+No. Primero verifica el ámbito de la política aplicable y evalúa el source, propietario, revisión y permisos necesarios de la action exacta. Si se aprueba, añade una excepción reducida para la dependencia revisada y mantén los permisos del token del job con privilegio mínimo. Un wildcard amplio permitiría sources no relacionados sin establecer confianza.
+:::
+
+```oca-lab
+{
+  "id": "gha-039-action-policy-review",
+  "type": "branch",
+  "title": "Revisar una action bloqueada antes de conceder una excepción",
+  "prompt": "Solicitud de política sintética: una action desconocida está bloqueada antes del primer step. No está claro quién la mantiene, el workflow solicita un token con permiso de escritura y la política de plataforma solo permite referencias de actions revisadas. Elige el paso de revisión y después el cambio de política.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "¿Qué debe ocurrir antes de cambiar la lista permitida?",
+      "choices": [
+        {
+          "label": "Verifica el repository upstream y la revisión exactos, inspecciona el código y los permisos, y registra una revisión con responsable identificado.",
+          "verdict": "best",
+          "outcome": "Esto establece qué código se solicita y qué acceso necesita.",
+          "explain": "Una action bloqueada no es motivo para confiar en un source desconocido.",
+          "next": "second"
+        },
+        {
+          "label": "Permite todas las actions de todos los propietarios para que el workflow se ejecute.",
+          "verdict": "avoid",
+          "outcome": "Esto elimina el límite del source sin resolver dudas de propiedad ni permisos.",
+          "explain": "Revisa la dependencia exacta y mantén reducido su alcance."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "La action pasa la revisión y el workflow la necesita. ¿Qué respuesta de política encaja?",
+      "choices": [
+        {
+          "label": "Elimina la política de organización y deja que las personas mantenedoras de repositorios decidan por separado.",
+          "verdict": "avoid",
+          "outcome": "Eso amplía la confianza a workflows y repositorios no relacionados.",
+          "explain": "Mantén intacta la política aplicable."
+        },
+        {
+          "label": "Pide a quien posee la política que añada el patrón reducido del source o referencia revisados y después verifica los ajustes efectivos.",
+          "verdict": "best",
+          "outcome": "Una excepción acotada coincide con la dependencia aprobada y conserva el límite de política.",
+          "explain": "Registra la decisión y la fecha de revisión."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores frecuentes
 - **Tratar una insignia de Marketplace como una aprobación.** Revise el código fuente y la revisión exacta; después, registre la decisión.
 - **Permitir todas las acciones para desbloquear un flujo de trabajo.** Identifique la referencia que falló y conceda la excepción de política más acotada que esté justificada.
 - **Suponer que un SHA completo significa que el código es seguro.** Fijar la referencia la mantiene estable; una revisión humana o automatizada aún debe evaluar el comportamiento.
 - **Usar un comodín amplio para un propietario sin revisar quién es responsable.** Confirme quién puede publicar dentro de ese alcance y si la organización puede revisar los cambios.
 - **Olvidar los flujos de trabajo reutilizables.** Incluya sus fuentes en el inventario y el análisis de políticas, no solo las acciones individuales.
 - **Cambiar la configuración del repositorio sin comprobar la herencia.** Determine si los controles empresariales o de organización rigen la configuración efectiva.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Elija una política de acciones seleccionadas cuando una organización necesite una lista explícita de fuentes permitidas.
 - Explique la ventaja y la limitación de seguridad de fijar acciones a un SHA de confirmación de longitud completa.
 - Distinga las señales sobre la identidad del editor de una revisión de seguridad de la implementación.
 - Diagnostique una acción bloqueada comprobando el alcance de la política efectiva y la fuente referenciada.
+:::
 
 ## Resumen
 

@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A billing team has moved integration tests from a developer laptop to GitHub Actions. The tests expect PostgreSQL with a known database, username, and password. On some runs, the test process starts before PostgreSQL accepts connections, so the first connection fails and the suite reports a misleading application defect. The workflow currently installs PostgreSQL directly on the runner, leaving stale data and version differences between jobs. The team wants a fresh database for each job and a clear way to express its network and startup behavior. This lesson builds that job boundary and shows how to diagnose failures without weakening the application tests.
+:::
 
 ## What you need to know
 
@@ -110,22 +110,26 @@ If the test job instead uses `container: node:22`, update the connection host to
 
 For a failure review, capture the failing step, connection host and port, health status, and whether the run initialized the schema. Avoid replacing a readiness probe with a long fixed sleep. Keep test data deterministic and create it in each job. If tests run in parallel, use database fixtures safely or give tests distinct schemas.
 
-## Common pitfalls
+:::predict Evidence: the integration job runs directly on `ubuntu-latest`, PostgreSQL listens on container port 5432, and the health check has not passed when the first test connects to `localhost`. What should be verified before changing application retry logic?
+Answer: verify the service health state and the host-port mapping, then let the job wait for readiness; a runner-based job uses `localhost` and the mapped host port, while a container job would use the service label and container port.
+:::
 
+:::warning Common pitfalls
 - **Using `localhost` from a container job.** Use the service label and its internal port on the shared network.
 - **Assuming the container is ready when it starts.** Add a meaningful health probe and keep application connection checks.
 - **Mapping the wrong side of a port pair.** Distinguish the service's container port from the runner's host port.
 - **Using production credentials for tests.** Create disposable identities and keep secrets out of logs and source.
 - **Depending on state from a prior job.** Initialize data and schema for each job that declares the service.
 - **Treating a health check as full application validation.** Verify authentication, migrations, and fixtures in the test process.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select a service container for a database or other job dependency.
 - Determine when the job uses a service label versus `localhost`.
 - Interpret container and host ports in a port mapping.
 - Add a health check that waits for meaningful readiness.
 - Separate service environment configuration from step configuration.
+:::
 
 ## Summary
 

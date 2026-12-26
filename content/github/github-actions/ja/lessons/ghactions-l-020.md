@@ -1,14 +1,44 @@
 ---
-exam: github-actions
-lang: ja
 id: ghactions-l-020
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-actions-1
+lang: ja
 title: 作業に合ったカスタムアクションの種類を選択する
 summary: 実行環境とパッケージ化の要件に基づいて、JavaScript、Dockerコンテナー、コンポジットアクションを比較します。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/custom-actions
+  title: About custom actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Docker container, JavaScript, and composite actions
+  - metadata file to define the inputs, outputs, and runs configuration
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax
+  title: Metadata syntax reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - metadata file that uses YAML syntax
+  - runs configuration for your action
+- url: https://docs.github.com/en/actions/tutorials/create-actions/create-a-composite-action
+  title: Creating a composite action (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - series of workflow job steps into a single action
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるソフトウェアチームには、同じリリースノートのチェックを繰り返すリポジトリが3つあります。1つ目のチェックでは、ランナーにすでにあるシェルコマンドだけが必要です。2つ目では特定のシステムライブラリが必要で、3つ目ではGitHub APIを呼び出し、Linux、macOS、Windowsで実行する必要があります。プラットフォームエンジニアは、繰り返される各ステップを同じ実装上の問題として扱わず、それぞれの要件に適した方法でパッケージ化できるアクションの種類を選ぶ必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -73,21 +103,78 @@ runs:
 
 アクションが同じリポジトリにある場合、ワークフローのリファレンスではローカルパスを使用します。別途公開されている場合は、所有者/リポジトリの形式を使います。利用者は、ワークフローステップのまとまりを呼び出しているのか、ランタイム環境で実行されるコードを呼び出しているのかを把握しておく必要があります。実行に失敗した場合は、まずアクションの種類とメタデータを確認し、次に該当するエントリーポイント、Dockerfile、またはコンポジットのステップを確認します。
 
-## よくある落とし穴
+### 診断例: パッケージを実行環境の境界に合わせる
 
+シナリオにある 三つのリリースノートチェックは、それぞれ実行境界が異なる。選択したランナー上ですでに動作するシェルコマンドの再利用には複合アクションが適する。呼び出し元が引き続きランナーを指定し、複合アクションのステップはそこで実行される。バンドル化した Linux 環境が必要なシステムライブラリのチェックには Docker action が適するが、Windows や macOS のマトリックスバリエーションは対象にできない。三つすべてのホスト OS で使い、追加バイナリがある前提を置かない API 注釈ツールには、パッケージ化されたコードが外部バイナリの存在に依存しない JavaScript action が適する。
+
+単に「高速」と説明されているだけで JavaScript を選ばない。すべての対象イメージに一貫してインストールされていないネイティブプログラムに action が依存しているなら、JavaScript を選んでもそのプログラムは導入されない。同様に、この教材のプラットフォーム制約で Docker action が Linux ランナーに限られる場合、クロスプラットフォームのマトリックスに Docker を選ばない。選択した種類の metadata と実際のパッケージエントリーポイントを検証する。
+
+:::predict 証拠: チームは各ランナーですでに動作する 三つのシェルステップを繰り返している。別のチェックは Linux 用にバンドルした環境にあるシステムライブラリを必要とし、API 注釈ツールは追加バイナリを前提にせず Ubuntu、Windows、macOS で動く必要がある。各要件にどの action 種類が合うか。
+繰り返すランナーステップには複合アクション、Linux のシステムライブラリには Docker コンテナ action、クロスプラットフォームの API 注釈ツールには JavaScript action を使う。複合アクションのランナーは引き続き呼び出し元が選択する。Docker は Windows と macOS のバリエーションを対象にできず、JavaScript は追加バイナリ依存を避ける注釈ツールに適している。
+:::
+
+```oca-lab
+{
+  "id": "gha-020-action-type-selection",
+  "type": "branch",
+  "title": "必要な実行環境ごとに action 種類を選ぶ",
+  "prompt": "合成したチームの証拠: 各選択ランナーですでに動作するシェルコマンドの繰り返し、Linux 環境にバンドルされたシステムライブラリを必要とする別のチェック、追加バイナリを前提とせず Ubuntu、Windows、macOS で実行する必要がある API 注釈ツールがある。繰り返すステップに使う種類を選び、次にクロスプラットフォームの API ロジックに使う種類を選ぶ。",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "呼び出し元が選ぶランナーで実行すべき繰り返しシェル処理には、どの種類が合うか。",
+      "choices": [
+        {
+          "label": "すべての再利用可能な action には専用環境が必要なので Docker action。",
+          "verdict": "avoid",
+          "outcome": "Docker はコンテナ境界を追加し、この教材では Linux ランナーに限られる。",
+          "explain": "既存のランナーツールで要件を満たせるなら OS イメージを追加しない。"
+        },
+        {
+          "label": "既存のワークフローステップをまとめる複合アクション。",
+          "verdict": "best",
+          "outcome": "複合アクションはステップをまとめる一方、外側のジョブが引き続きランナーを選択する。",
+          "explain": "再利用単位がランナー上のステップ列なら複合アクションを使う。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "追加バイナリを前提とせず Ubuntu、Windows、macOS で動く API 注釈ツールには、どの種類が合うか。",
+      "choices": [
+        {
+          "label": "パッケージ化された純粋な JavaScript を含む JavaScript action。",
+          "verdict": "best",
+          "outcome": "提示された制約は、文書化されたクロスプラットフォーム JavaScript の用途に合っている。",
+          "explain": "実行時パッケージに、action が import する内容が含まれることを確認する。"
+        },
+        {
+          "label": "すべてのマトリックスバリエーションで Docker コンテナ action を使う。",
+          "verdict": "avoid",
+          "outcome": "Docker action は Linux ランナーでのみ実行されるため、Windows と macOS のバリエーションには対応できない。",
+          "explain": "action の種類を選ぶときはプラットフォーム境界を守る。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **クロスプラットフォームのジョブにDockerを選ぶ。** DockerコンテナーアクションにはLinuxランナーが必要です。Linuxだけで実行するか、別の設計を使ってください。
 - **コンポジットアクションがイメージを提供すると考える。** コンポジットアクションはステップをパッケージ化します。それらのステップは引き続きランナー上のツールに依存します。
 - **移植性のあるJavaScriptで外部バイナリに依存する。** 純粋なJavaScriptを使うか、ランタイム環境を明示的に制限して必要なものを用意してください。
 - **`required: true`を実行時の検証として扱う。** アクションのコードで入力を確認し、値が無効な場合は明確なエラーを返してください。
 - **バンドルされていないエントリーポイントをメタデータで指定する。** 宣言したメインファイルがパッケージ化されたアクションに存在することを確認してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - `runs`メタデータから、JavaScript、Dockerコンテナー、コンポジットアクションを特定する。
 - ホストランナー上で実行するワークフローステップをまとめる場合は、コンポジットアクションを選ぶ。
 - サポート対象のホステッドプラットフォームで直接実行するパッケージ済みコードには、JavaScriptアクションを選ぶ。
 - Dockerコンテナーアクションを選ぶ際は、Linuxのみという制約を考慮する。
 - メタデータのYAMLで入力、出力、実行設定をどのように定義するか説明する。
+:::
 
 ## まとめ
 

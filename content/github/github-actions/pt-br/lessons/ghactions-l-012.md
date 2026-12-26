@@ -1,15 +1,43 @@
 ---
-exam: github-actions
-lang: pt-br
 id: ghactions-l-012
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-12
+lang: pt-br
 title: Relatar resultados do workflow e proteger ambientes de implantação
-summary: Publique resumos úteis dos jobs e badges de status, depois coloque as credenciais de implantação atrás das regras
-  de proteção do ambiente.
+summary: Publique resumos úteis dos jobs e badges de status, depois coloque as credenciais de implantação atrás das regras de proteção do ambiente.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands
+  title: Workflow commands for GitHub Actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Adding a job summary
+  - GITHUB_STEP_SUMMARY
+- url: https://docs.github.com/en/actions/how-tos/monitor-workflows/add-a-status-badge
+  title: Adding a workflow status badge (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - A status badge shows whether a workflow is currently failing or passing
+- url: https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments
+  title: Managing environments for deployment (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - A job that references an environment must follow any protection rules
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 A equipe de aplicativos de uma varejista implanta em produção após uma compilação de release bem-sucedida. A equipe de operações quer um relatório de testes conciso visível na página da execução, um badge no repositório que reflita o workflow principal e uma aprovação humana obrigatória antes que as credenciais de produção fiquem disponíveis. Hoje, a execução contém logs longos, o badge do README acompanha a branch errada e o job de implantação usa um secret do repositório sem controle de ambiente.
+:::
 
 ## O que você precisa saber
 
@@ -107,21 +135,25 @@ O limite de aprovação só é útil se o job protegido for aquele que realiza a
 
 Depois que uma regra do ambiente for satisfeita, o job poderá continuar e acessar os secrets do ambiente. Isso permite que um revisor inspecione a execução proposta antes da ação sensível. Isso não substitui a revisão de código, as verificações de status obrigatórias nem o escopo adequado das credenciais. Esses controles tratam de decisões diferentes: se o código-fonte é aceitável, se a validação automatizada foi aprovada e se uma pessoa autorizada permite a implantação no destino.
 
-## Armadilhas comuns
+:::predict Evidência: um ambiente chamado `production` aparece em um job do workflow, o resumo da execução mostra o job aguardando aprovação e um selo informa o status do workflow. Qual evidência confirma o gate de aprovação e o que o selo, por si só, demonstra?
+Resposta: a configuração do job e o estado da execução demonstram que o gate de aprovação do ambiente está envolvido. O selo informa o status do workflow, mas sozinho não explica a política de aprovação nem comprova que uma implantação foi concluída.
+:::
 
+:::warning Armadilhas comuns
 - **Gravar em um arquivo comum em vez de usar o caminho do resumo.** Um arquivo Markdown no espaço de trabalho não é renderizado automaticamente na página da execução. Acrescente conteúdo a `GITHUB_STEP_SUMMARY`.
 - **Tratar resumos como armazenamento compartilhado por todo o workflow.** Cada job tem seu próprio resumo. Consolide os dados por meio de um job de relatório quando precisar de uma visão combinada.
 - **Presumir que um badge verde comprova a implantação.** Um badge reflete o status do workflow selecionado. Verifique quais jobs e qual branch ele representa.
 - **Deixar o badge na branch padrão sem querer.** Um README pode exibir a integridade da branch errada. Defina e verifique o filtro de branch.
 - **Confiar no nome de um job para exigir aprovação.** A proteção é aplicada quando o job faz referência a um ambiente configurado com regras.
 - **Armazenar credenciais de produção no escopo do repositório.** Secrets com escopo de ambiente estão sujeitos à proteção do ambiente antes de serem acessados pelo job que faz referência a eles.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Identifique o arquivo do runner usado para acrescentar um resumo de job e diferencie-o de logs e artefatos.
 - Explique qual branch e evento um badge de status representa.
 - Reconheça que as regras de proteção do ambiente controlam um job que faz referência a esse ambiente.
 - Armazene os secrets de implantação em produção e configure as aprovações no limite correto do ambiente.
+:::
 
 ## Resumo
 

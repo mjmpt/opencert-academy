@@ -1,15 +1,39 @@
 ---
-exam: github-actions
-lang: es
 id: ghactions-l-011
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-11
+lang: es
 title: Traslade de forma segura los resultados de compilación entre trabajos del flujo de trabajo
-summary: Elija outputs para valores pequeños y artefactos para archivos, y luego consuma cada uno a través del límite de trabajo
-  o paso correspondiente.
+summary: Elija outputs para valores pequeños y artefactos para archivos, y luego consuma cada uno a través del límite de trabajo o paso correspondiente.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/tutorials/store-and-share-data
+  title: Store and share data with workflow artifacts (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Use artifacts to share data between jobs in a workflow
+  - Passing data between jobs in a workflow
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands
+  title: Workflow commands for GitHub Actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - output values used by other actions
+  - GITHUB_OUTPUT
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de software compila una herramienta de línea de comandos en cada solicitud de incorporación de cambios. El trabajo de pruebas calcula una etiqueta de versión y genera un paquete, mientras que un trabajo de publicación posterior necesita ambos. El flujo de trabajo actual intenta leer un archivo directamente desde el ejecutor anterior y falla porque cada trabajo recibe un entorno de ejecución independiente.
+:::
 
 ## Lo que necesita saber
 
@@ -88,21 +112,73 @@ Para datos que deban permanecer dentro de un mismo trabajo, un output suele ser 
 | Poner una variable a disposición de pasos posteriores | `GITHUB_ENV` | Entorno local del trabajo para los pasos posteriores |
 | Reutilizar dependencias entre ejecuciones distintas | Caché | Datos de rendimiento seleccionados mediante una clave de caché |
 
-## Errores habituales
+:::predict Evidencia: el step `label` escribe `release_label=2.4.0` en `GITHUB_OUTPUT`, el job `prepare` asigna `steps.label.outputs.release_label` y `publish` declara `needs: [prepare, build]`. ¿Qué transporta la etiqueta y qué transporta el archivo del paquete?
+Respuesta: el output de job declarado transporta la etiqueta pequeña mediante `needs.prepare.outputs.release_label`. El artifact cargado transporta el archivo del paquete y el job consumidor debe descargarlo.
+:::
 
+```oca-lab
+{
+  "id": "ghactions-l-011-boundary-transfer",
+  "type": "branch",
+  "title": "Elegir el transporte para cada límite del workflow",
+  "prompt": "Una pipeline de build sintética debe entregar una etiqueta y un paquete probado a un job posterior. Asocia cada tipo de dato con un mecanismo explícito.",
+  "trademark": "Ejercicio ilustrativo de GitHub Actions con evidencia sintética de un equipo.",
+  "start": "label",
+  "nodes": {
+    "label": {
+      "prompt": "El step `prepare` tiene `id: label` y escribe `release_label=2.4.0` en `GITHUB_OUTPUT`. El job `publish` necesita esta cadena. ¿Qué debe declarar el workflow?",
+      "choices": [
+        {
+          "label": "Lee `steps.label.outputs.release_label` directamente desde el job publish.",
+          "verdict": "avoid",
+          "outcome": "El consumidor referencia un context de step que pertenece a otro job.",
+          "explain": "El acceso entre jobs usa un output de job asignado mediante el context `needs`."
+        },
+        {
+          "label": "Asigna el output del step como output del job `prepare` y enumera `prepare` en el `needs` del consumidor.",
+          "verdict": "best",
+          "outcome": "El valor corto queda expuesto explícitamente al cruzar el límite del job.",
+          "explain": "El output de un step pertenece a su job hasta que el job productor lo asigna para un consumidor dependiente.",
+          "next": "package"
+        }
+      ]
+    },
+    "package": {
+      "prompt": "El job build también produce `dist/cli.tar.gz`, que el job publish debe desplegar. ¿Qué transferencia corresponde al contenido del archivo?",
+      "choices": [
+        {
+          "label": "Carga el paquete seleccionado como artifact y después descarga ese artifact con nombre en el job publish.",
+          "verdict": "best",
+          "outcome": "El archivo exacto producido por la ejecución se transfiere a su consumidor.",
+          "explain": "Los artifacts llevan archivos entre jobs; los outputs de job llevan valores de texto pequeños."
+        },
+        {
+          "label": "Escribe los bytes del archivo como output de job e interpólalos en el comando de publicación.",
+          "verdict": "avoid",
+          "outcome": "Se fuerza un archivo en un canal de metadatos que no está diseñado para transportar su contenido.",
+          "explain": "Usa un artifact para el paquete y reserva los outputs para valores como una etiqueta de versión."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores habituales
 - **Suponer que el siguiente trabajo hereda el espacio de trabajo.** Los trabajos pueden ejecutarse en máquinas distintas. Cargue y descargue archivos al cruzar ese límite.
 - **Escribir en `GITHUB_OUTPUT` sin un ID de paso.** El ejecutor registra los valores de output, pero el flujo de trabajo no tiene un nombre de paso práctico para hacer referencia a ellos.
 - **Declarar un output de paso, pero no un output de trabajo.** Un trabajo posterior no puede usar el contexto de paso de otro trabajo. Asígnelo en el trabajo productor y declare la dependencia.
 - **Usar un output para un archivo binario.** Los outputs contienen cadenas. Cargue el paquete como artefacto y pase solo su nombre o los metadatos relacionados como output.
 - **Tratar `GITHUB_ENV` como almacenamiento entre trabajos.** Afecta a los pasos posteriores de su trabajo. Un trabajo dependiente necesita una transferencia explícita de output o artefacto.
 - **Cargar un directorio amplio sin comprobar su contenido.** Los directorios de compilación pueden contener archivos temporales o confidenciales. Seleccione las rutas deseadas y defina la retención de forma deliberada.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Elija un output de trabajo para un valor pequeño que necesite otro trabajo dependiente.
 - Elija un artefacto cuando un flujo de trabajo deba transferir uno o más archivos entre trabajos.
 - Siga el output del paso productor a través de la asignación del output de trabajo hasta `needs`.
 - Distinga el comportamiento de los archivos de entorno del almacenamiento de artefactos y el almacenamiento en caché.
+:::
 
 ## Resumen
 

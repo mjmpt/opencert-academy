@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: ko
 id: ghactions-l-014
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-consume-2
+lang: ko
 title: 워크플로에서 YAML 앵커와 별칭 확장
 summary: GitHub Actions 워크플로에서 문서화된 YAML 앵커와 별칭을 따라가고, 여러 작업에 미치는 영향을 검토합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations
+  title: Reusing workflow configurations (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - YAML anchors and aliases
+  - repeats that content in another location
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  title: Workflow syntax for GitHub Actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - workflow syntax
+  - jobs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 플랫폼 팀이 한 작업에서 공유 환경 맵을 정의하고 다른 두 작업에서 이를 참조하는 워크플로를 인계받습니다. 인시던트 검토 중 테스트 작업 근처에 값이 정의되어 있는데도 한 작업이 프로덕션 URL을 사용하는 것처럼 보입니다. 검토자는 해당 작업에 워크플로가 어떤 구성을 제공하는지 결정하기 전에 YAML 별칭을 따라가 유효한 값을 확인해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -70,22 +95,26 @@ GitHub는 앵커와 별칭으로 전체 작업을 재사용하는 방법도 문�
 
 풀 리퀘스트에서 앵커가 변경되면 워크플로 파일 전체에서 앵커 이름과 모든 별칭을 검색하세요. 기본 브랜치의 다른 사본이 아니라 검토 중인 커밋의 워크플로 리비전을 살펴보세요. 그런 다음 저장소의 워크플로 검증을 실행하고 변경 사항을 적용한 실행 결과를 확인하세요. 파싱은 구문 오류를 찾는 데 유용하며, 유효한 값을 검토하면 변경 범위와 의도를 확인할 수 있습니다.
 
-## 흔히 발생하는 실수
+:::predict 증거: workflow는 YAML anchor를 사용해 job 조각을 재사용합니다. 편집기는 문서를 파싱하지만 reviewer는 펼쳐진 alias가 키를 예상하지 못한 job 위치에 두는 것을 확인했습니다. 파싱 성공으로 무엇이 확인되며 다음에 무엇을 검증해야 합니까?
+답변: 파싱 성공은 YAML 문법이 유효하다는 뜻이지 GitHub workflow 구조나 동작이 올바르다는 뜻은 아닙니다. 펼쳐진 mapping을 workflow schema와 비교하고 GitHub 검증에서 결과 job 구성을 확인합니다.
+:::
 
+:::warning 흔히 발생하는 실수
 - 별칭을 리터럴 문자열로 취급합니다. `*name`를 따라 일치하는 `&name`를 찾아 참조된 YAML 값을 확장합니다.
 - 범용 YAML 파서가 문서를 받아들이면 워크플로 구문도 GitHub Actions가 지원한다고 가정합니다. 문서화된 앵커와 별칭 패턴을 사용하고 GitHub 전용 구문을 검증하세요.
 - `<<`을 워크플로 병합 방식으로 사용합니다. GitHub Actions 워크플로 구성에서 병합 키 동작에 의존하지 마세요.
 - 앵커가 정의된 작업만 검토합니다. 공유 값 변경이 여러 작업에 영향을 줄 수 있으므로 모든 별칭을 검색하세요.
 - 앵커를 재사용 가능한 워크플로나 복합 액션과 혼동합니다. 재사용이 하나의 YAML 문서 안에 머무는지, 다른 워크플로 파일을 호출하는지, 액션을 호출하는지 확인하세요.
 - 별칭이 시크릿이나 권한을 부여한다고 가정합니다. YAML 값을 확인한 다음 표현식 컨텍스트, 토큰 권한 및 환경 접근을 검토하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 앵커 정의를 찾고 별칭이 어떤 노드를 참조하는지 파악합니다.
 - 문서화된 환경 맵 및 전체 작업 별칭을 확장해 재사용되는 값을 설명합니다.
 - 공유 앵커 변경을 검토할 때 모든 별칭을 추적합니다.
 - 지원되는 GitHub Actions 앵커 및 별칭 패턴과 워크플로 구문으로 문서화되지 않은 일반 YAML 기능을 구분합니다.
 - YAML 노드 재사용과 재사용 가능한 워크플로 및 복합 액션을 구분합니다.
+:::
 
 ## 요약
 

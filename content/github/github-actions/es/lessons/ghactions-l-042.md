@@ -1,15 +1,51 @@
 ---
-exam: github-actions
-lang: es
 id: ghactions-l-042
+exam: github-actions
+objective_ids:
+- gha-secure-10
+lang: es
 title: Escale los flujos de trabajo sin multiplicar el desperdicio ni el riesgo
-summary: Mejore el rendimiento de los flujos de trabajo midiendo los cuellos de botella, eligiendo un paralelismo seguro y
-  conservando resultados útiles para tomar medidas.
+summary: Mejore el rendimiento de los flujos de trabajo midiendo los cuellos de botella, eligiendo un paralelismo seguro y conservando resultados
+  útiles para tomar medidas.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions
+  title: Workflow syntax for GitHub Actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - max-parallel
+  - fail-fast
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/dependency-caching
+  title: Dependency caching (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Caching these files can speed up your workflow runs
+  - a job should always be able to re-download or regenerate these files
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency
+  title: Control the concurrency of workflows and jobs (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - 'cancel-in-progress: True'
+  - same concurrency group
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts
+  title: Workflow artifacts (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - pass files between jobs in a workflow
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de dispositivos prueba cada versión en tres sistemas operativos y cuatro versiones del entorno de ejecución. Las solicitudes de incorporación de cambios ahora esperan tanto tiempo que los desarrolladores vuelven a ejecutar los trabajos, mientras que el grupo de ejecutores autohospedados está saturado durante el horario laboral. El equipo necesita reducir el tiempo de respuesta sin sobrecargar los ejecutores, ocultar fallos ni descartar las pruebas necesarias para diagnosticar una combinación defectuosa.
+:::
 
 ## Lo que necesita saber
 
@@ -80,22 +116,32 @@ Para las solicitudes de incorporación de cambios, un grupo de concurrencia basa
 | Cancelación por concurrencia | La validación nueva vuelve obsoletas las ejecuciones anteriores de una rama | La cancelación no es segura en algunas implementaciones |
 | Selección específica de pruebas | El impacto del cambio se puede determinar con precisión | Los filtros incorrectos pueden omitir comprobaciones necesarias |
 
-## Errores comunes
+### Diagnóstico práctico: optimizar la ruta crítica medida
 
+La matriz de dispositivos tiene tres sistemas operativos y cuatro versiones de runtime, así que crea doce combinaciones antes de reglas include o exclude. Antes de aumentar el paralelismo, compara tiempo en cola, tiempo de setup, duración de pruebas y transferencia de artifacts. Si el grupo self-hosted está saturado y la cola es el cuello de botella, añadir combinaciones simultáneas puede ralentizar la respuesta. Un límite de cuatro coincide con la capacidad cómoda indicada, aunque puede alargar el tiempo total de pared.
+
+Elige fail-fast según el propósito de la ejecución. Para pull requests normales, detener trabajo redundante de matriz después de un fallo concluyente puede conservar capacidad. Para calificar un release, completar todas las combinaciones puede compensar el coste porque se necesita una visión completa de compatibilidad. Mantén los checks de seguridad obligatorios en la ruta crítica. Usa la cancelación por concurrencia solo para validaciones sustituidas, no para un despliegue que quizá ya haya cambiado un sistema externo.
+
+:::predict Evidencia: una matriz de pruebas de doce combinaciones pasa la mayor parte del retraso en cola en un grupo self-hosted que ejecuta cómodamente cuatro jobs; el tiempo de ejecución es estable. ¿Aumentar max-parallel a doce resolvería el cuello de botella?
+No. El cuello de botella medido es la saturación de cola, así que aumentar el límite elevaría la demanda en vez de acortar la cola. Mantén un límite acorde con la capacidad medida y después investiga setup, cache, transferencia de artifacts o duración de pruebas como factores separados de la ruta crítica.
+:::
+
+:::warning Errores comunes
 - **Maximizar los trabajos paralelos sin comprobar la capacidad.** El tiempo en cola puede aumentar cuando la demanda supera la capacidad fija del grupo de ejecutores.
 - **Suponer que `needs` comparte archivos.** Ordena los trabajos. Cargue y descargue un artefacto para transferir los resultados.
 - **Cancelar todos los flujos de trabajo anteriores.** Es posible que una implementación ya tenga efectos secundarios que deban completarse de forma ordenada.
 - **Deshabilitar la cancelación rápida en todas las ejecuciones.** Las matrices completas consumen recursos. Reserve ese comportamiento para las ejecuciones que necesiten una cobertura de diagnóstico completa.
 - **Almacenar resultados en caché sin una clave fiable.** Incluya las dependencias y las entradas de plataforma, y conserve una ruta limpia cuando no haya una caché disponible.
 - **Filtrar las comprobaciones de forma demasiado estricta.** Los cambios en herramientas compartidas pueden afectar rutas que parecen no relacionadas. Conserve una cobertura de integración amplia.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Relacione el tiempo de la ruta crítica, el tiempo en cola y la capacidad de los ejecutores con la duración del flujo de trabajo.
 - Use el paralelismo de matriz para combinaciones independientes y limite su concurrencia con `max-parallel` cuando sea necesario.
 - Explique cómo `fail-fast` cambia el trabajo restante de la matriz tras un fallo.
 - Elija cachés para entradas reutilizables recuperables y artefactos para datos generados.
 - Aplique la cancelación por concurrencia solo cuando las ejecuciones anteriores estén realmente obsoletas.
+:::
 
 ## Resumen
 

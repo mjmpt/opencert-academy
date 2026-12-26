@@ -1,15 +1,40 @@
 ---
-exam: github-actions
-lang: es
 id: ghactions-l-036
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-secure-4
+lang: es
 title: Limitar los permisos del token del flujo de trabajo al trabajo
-summary: Comprenda el GITHUB_TOKEN de cada ejecución, conceda solo los permisos necesarios para el repositorio y elija una
-  GitHub App o un PAT cuando su autoridad sea insuficiente.
+summary: Comprenda el GITHUB_TOKEN de cada ejecución, conceda solo los permisos necesarios para el repositorio y elija una GitHub App o un PAT
+  cuando su autoridad sea insuficiente.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/tutorials/authenticate-with-github_token
+  title: Use GITHUB_TOKEN for authentication in workflows (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Use the permissions key in your workflow file to modify permissions for the GITHUB_TOKEN
+  - minimum required permissions
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  title: Workflow syntax for GitHub Actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - permissions
+  - The permissions are then adjusted based on any configuration within the workflow file
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un repositorio de documentación tiene un flujo de trabajo que comprueba enlaces y otro que etiqueta incidencias enviadas mediante un formulario de soporte. El comprobador de enlaces solo necesita acceso al contenido del repositorio, mientras que el trabajo de etiquetado debe poder escribir en las incidencias. El equipo de seguridad descubre que ambos trabajos heredan un amplio acceso al token y solicita una explicación clara del `GITHUB_TOKEN` integrado, su ciclo de vida y un diseño de permisos con privilegios mínimos.
+:::
 
 ## Lo que necesita saber
 
@@ -75,22 +100,32 @@ Si una solicitud no se puede realizar con el token integrado, documente qué ope
 | Token de instalación de GitHub App | Identidad de la aplicación con límites de instalación y permisos | Automatización administrada que requiere repositorios o integraciones seleccionados |
 | Token de acceso personal | Credencial vinculada a un usuario con acceso configurado a la cuenta o a los repositorios | Una operación específica para la que las alternativas aprobadas no sean adecuadas |
 
-## Errores habituales
+### Diagnóstico práctico: separar la autoridad del token de los dos jobs
 
+El comprobador de enlaces y quien etiqueta issues comparten workflow, pero eso no significa que necesiten los mismos permisos de token. El comprobador lee archivos rastreados y puede usar el permiso base de lectura de contents del workflow. Quien etiqueta necesita permiso de escritura en issues para añadir su etiqueta; no necesita escritura en contents. Revisa el mapa efectivo tanto a nivel de workflow como de job, porque un mapa de permisos a nivel de job cambia lo que recibe ese job y los permisos omitidos pasan a none.
+
+Inspecciona también el código que se ejecuta en cada job, no solo las entradas visibles del token. Una action puede acceder a github.token aunque el workflow no lo pase mediante with. Si se ejecuta una action no confiable en el job con capacidad de escritura de quien etiqueta, el acceso al token del job forma parte del riesgo. Separa los jobs o mueve la action no confiable a un job de solo lectura antes de ampliar permisos.
+
+:::predict Evidencia: check-docs solo lee archivos rastreados, mientras que label-issue debe añadir una etiqueta a una issue. Actualmente el workflow concede contents: write e issues: write a ambos jobs. ¿Qué cambio de permisos corresponde al trabajo indicado?
+Establece como base del workflow permisos de lectura para contents y luego concede issues: write solo a label-issue. El comprobador no necesita permisos de escritura y quien etiqueta no necesita contents: write. Revisa todas las actions del job con permisos de escritura porque pueden acceder a github.token mediante el context.
+:::
+
+:::warning Errores habituales
 - **Suponer que todos los trabajos necesitan el mismo acceso.** Establezca una base de solo lectura y conceda acceso adicional únicamente al trabajo que realiza una escritura.
 - **Utilizar `write-all` para resolver un error de permisos.** Identifique la operación de API que ha fallado y conceda el permiso específico correspondiente.
 - **Creer que una acción no puede ver el token si no se le pasa explícitamente.** Las acciones pueden acceder a `github.token`; considere cada acción del trabajo parte del límite de confianza del token.
 - **Utilizar un PAT para el trabajo habitual en el mismo repositorio.** Empiece con `GITHUB_TOKEN` y configure el permiso mínimo necesario.
 - **Tratar un PAT como si tuviera el alcance de una ejecución.** Tiene su propio ciclo de vida, propietario, alcance y necesidades de revocación.
 - **Suponer que el YAML del flujo de trabajo anula la política empresarial.** La configuración de la organización y del repositorio puede restringir los permisos disponibles para las ejecuciones.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Explique que `GITHUB_TOKEN` se proporciona para las operaciones del flujo de trabajo y que sus permisos se pueden configurar.
 - Identifique los mapas de permisos en el ámbito del flujo de trabajo y del trabajo, incluido el efecto de los permisos omitidos.
 - Relacione una operación de API con su permiso mínimo, como `issues: write` para modificar incidencias.
 - Distinga el token de la aplicación Actions de un PAT vinculado a un usuario y reconozca el riesgo asociado al ciclo de vida de las credenciales.
 - Recuerde que las acciones pueden acceder al token mediante el contexto aunque no tengan una entrada explícita.
+:::
 
 ## Resumen
 

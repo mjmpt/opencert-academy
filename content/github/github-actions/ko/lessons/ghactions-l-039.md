@@ -1,13 +1,39 @@
 ---
-exam: github-actions
-lang: ko
 id: ghactions-l-039
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-secure-7
+lang: ko
 title: 신뢰 경계에 맞는 액션 정책 설정
 summary: 실행할 수 있는 액션을 제한한 다음, 예외 절차를 명확하고 검토 가능하게 만드세요.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository
+  title: Managing GitHub Actions settings for a repository (GitHub)
+  checked: '2026-12-13'
+  expect:
+  - require actions to be pinned to a full-length commit sha
+  - limit the actions and reusable workflows a workflow can run
+- url: https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization
+  title: Disabling or limiting GitHub Actions for your organization (GitHub)
+  checked: '2026-12-13'
+  expect:
+  - limit the actions and reusable workflows a workflow can run
+  - require actions to be pinned to a full-length commit sha
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
+:::brief 시나리오
 한 의료 서비스 회사가 팀 저장소의 풀 리퀘스트에서 익숙하지 않은 타사 액션을 발견합니다. 해당 액션은 쓰기 권한이 있는 토큰을 요청하며 문서화된 소유자가 없습니다. 플랫폼 팀은 조직 전체에서 검토되지 않은 액션이 실행되지 않도록 하면서 승인된 자동화는 계속 사용할 수 있게 해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -57,21 +83,78 @@ steps:
 | 게시자 검증 | 게시자 신원에 관한 신호 | 구현이 최소 권한 원칙을 따른다는 점 |
 | 작업 토큰 권한 | 워크플로 토큰이 변경할 수 있는 리소스 | 액션 코드에 노출된 다른 비밀이 없다는 점 |
 
-## 흔히 발생하는 문제
+### 작동 진단: 정책이 관리되는 범위에서 차단된 action 해결하기
 
+첫 step 전에 차단된 workflow는 action 코드가 실패한 것이 아니라 정책을 적용하는 중일 수 있습니다. YAML을 수정하기 전에 repository, workflow, event, 정확한 action 참조, 오류를 기록하고 enterprise 및 조직 설정을 확인합니다. repository 수준 허용 목록은 더 제한적인 상위 설정을 무시할 수 없습니다. action을 알 수 없고 쓰기 권한 token을 요청한다면 녹색 실행을 위해 정책을 넓히지 마세요.
+
+정당한 dependency 요청에는 목적, upstream repository, 정확한 revision, 권한, 검토 증거를 요청합니다. 소유자와 source를 확인하고 action 구현과 job 데이터 접근을 살핀 다음 정책 소유자가 필요한 최소 pattern만 추가합니다. 유효 설정을 다시 확인하고 대표 workflow를 실행합니다. 어떤 workflow도 예외를 더 이상 사용하지 않으면 제거합니다.
+
+:::predict 증거: repository 실행이 첫 step 전에 조직 정책으로 차단됩니다. action 소유자는 문서화되지 않았고 workflow job은 쓰기 권한이 있으며 관리자는 모든 소유자의 모든 action을 허용하자고 제안합니다. 정책 소유자가 wildcard를 추가해야 합니까?
+아니요. 먼저 관리 정책 범위를 확인하고 정확한 action source, 소유자, revision, 필요 권한을 평가합니다. 승인되면 검토한 dependency에 대한 좁은 예외를 추가하고 job token 권한은 최소 권한으로 유지합니다. 광범위한 wildcard는 신뢰를 확인하지 않은 관련 없는 source도 허용합니다.
+:::
+
+```oca-lab
+{
+  "id": "gha-039-action-policy-review",
+  "type": "branch",
+  "title": "예외 허용 전에 차단된 action 검토하기",
+  "prompt": "가상 정책 요청: 낯선 action이 첫 step 전에 차단됩니다. 유지 관리자 정보가 불분명하고 workflow는 쓰기 권한 token을 요청하며 플랫폼 정책은 검토된 action 참조만 허용합니다. 검토 단계를 고른 다음 정책 변경을 선택하세요.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "허용 목록을 변경하기 전에 무엇을 해야 합니까?",
+      "choices": [
+        {
+          "label": "정확한 upstream repository와 revision을 확인하고 코드와 권한을 검사한 뒤 담당자가 명시된 검토를 기록합니다.",
+          "verdict": "best",
+          "outcome": "요청되는 코드와 필요한 접근 권한을 확인합니다.",
+          "explain": "차단된 action이 알 수 없는 source를 신뢰해야 하는 이유가 되지는 않습니다.",
+          "next": "second"
+        },
+        {
+          "label": "workflow가 실행되도록 모든 소유자의 모든 action을 허용합니다.",
+          "verdict": "avoid",
+          "outcome": "소유권이나 권한 문제를 해결하지 않고 source 경계를 없앱니다.",
+          "explain": "정확한 dependency를 검토하고 범위를 좁게 유지합니다."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "action이 검토를 통과했고 이 workflow에 필요합니다. 적절한 정책 대응은 무엇입니까?",
+      "choices": [
+        {
+          "label": "조직 정책을 제거하고 repository 관리자가 각자 결정하게 합니다.",
+          "verdict": "avoid",
+          "outcome": "관련 없는 workflow와 repository에 대한 신뢰 범위가 넓어집니다.",
+          "explain": "관리 정책을 유지합니다."
+        },
+        {
+          "label": "정책 소유자가 검토된 source 또는 참조 pattern을 좁게 추가한 다음 유효 설정을 확인합니다.",
+          "verdict": "best",
+          "outcome": "좁은 예외는 승인된 dependency에 맞으면서 정책 경계를 보존합니다.",
+          "explain": "결정과 검토 날짜를 기록합니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔히 발생하는 문제
 - **마켓플레이스 배지를 승인으로 간주함.** 소스와 정확한 리비전을 검토한 뒤 결정을 기록하세요.
 - **워크플로 하나를 통과시키려고 모든 액션을 허용함.** 실패한 참조를 확인하고 정당화되는 범위가 가장 좁은 정책 예외를 부여하세요.
 - **전체 SHA가 안전한 코드를 뜻한다고 가정함.** 고정하면 참조가 안정적으로 유지되지만, 동작을 평가하려면 사람 또는 자동화된 검토가 여전히 필요합니다.
 - **소유권 검토 없이 광범위한 소유자 와일드카드를 사용함.** 해당 범위에서 게시할 수 있는 사람과 조직이 변경 사항을 검토할 수 있는지 확인하세요.
 - **재사용 가능한 워크플로를 잊음.** 개별 액션뿐 아니라 재사용 가능한 워크플로 소스도 목록 및 정책 분석에 포함하세요.
 - **상속을 확인하지 않고 저장소 설정을 변경함.** 엔터프라이즈 또는 조직 제어가 실제 적용 설정을 관리하는지 확인하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 조직에 명시적인 소스 허용 목록이 필요하면 선택된 액션 정책을 선택하세요.
 - 전체 길이 커밋 SHA 고정의 보안상 이점과 한계를 설명하세요.
 - 게시자 신원 신호와 구현 보안 검토를 구분하세요.
 - 적용되는 정책 범위와 참조된 소스를 확인하여 차단된 액션의 원인을 진단하세요.
+:::
 
 ## 요약
 

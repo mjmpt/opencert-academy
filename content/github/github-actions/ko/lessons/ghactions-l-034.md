@@ -1,14 +1,45 @@
 ---
-exam: github-actions
-lang: ko
 id: ghactions-l-034
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-secure-2
+lang: ko
 title: 도입 전에 Marketplace 액션 평가
 summary: 워크플로에 허용하기 전에 액션의 출처, 유지 관리 상태, 권한, 릴리스 참조를 평가합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/security/secure-use
+  title: Secure use reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - significant risk in sourcing actions from third-party repositories
+  - always audit the source code
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/find-and-customize-actions
+  title: Using pre-written building blocks in your workflow (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - use a commit's full SHA value
+  - verify it is from the action's repository
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax
+  title: Metadata syntax reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Actions require a metadata file
+  - The preferred format is action.yml
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 플랫폼 팀이 40개 리포지토리의 릴리스 워크플로를 표준화하고 있습니다. 한 Marketplace 액션이 아티팩트 서명을 제공하지만, 팀은 해당 게시자를 사용해 본 적이 없습니다. 이 액션은 리포지토리 토큰을 요청하고 릴리스 파일을 처리하는 동일한 러너에서 코드를 실행합니다. 팀은 광범위하게 도입하기 전에 반복 가능한 검토 결정을 내려야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -75,22 +106,73 @@ jobs:
 | 소스 감사 | 선택한 리비전의 동작 검토 | 나중에 워크플로가 다른 참조를 사용할 때의 동작 |
 | 조직 허용 정책 | 실행할 수 있는 액션을 제한 | 허용된 모든 액션이 계속 안전하다는 보장 |
 
-## 흔한 함정
+:::predict 증거: signing action 목록에는 verified creator 배지가 있지만 workflow 참조는 이동 가능한 tag이고 action job에는 `contents: write`가 있습니다. 검토한 source에는 repository 읽기와 OIDC만 필요합니다. 도입 전에 플랫폼 팀은 무엇을 바꿔야 합니까?
+답변: 검토한 전체 commit SHA를 확인하고 고정하며 signing 흐름에 필요한 권한만 남기고 향후 업데이트 담당자를 지정합니다. 배지는 구현의 안전성을 입증하지 않습니다.
+:::
 
+```oca-lab
+{
+  "id": "ghactions-l-034-action-review",
+  "type": "branch",
+  "title": "광범위하게 사용하기 전에 action 검토하기",
+  "prompt": "가상 repository와 workflow 증거를 사용해 action이 조직 정책에 포함될 준비가 되었는지 판단하세요.",
+  "start": "source",
+  "nodes": {
+    "source": {
+      "prompt": "Marketplace 목록은 인기가 있고 verified creator 배지가 있지만 source repository 소유자는 workflow 참조와 다릅니다. 제안된 job에도 `contents: write`가 있습니다. reviewer는 어떻게 해야 합니까?",
+      "choices": [
+        {
+          "label": "도입을 보류하고 의도된 repository와 정확한 release source를 확인하며 구현 동작을 살핀 다음 검토된 필요에 맞게 권한을 줄입니다.",
+          "verdict": "best",
+          "outcome": "신뢰를 부여하기 전에 출처와 권한 문제를 해결합니다.",
+          "explain": "Marketplace 신호는 source 및 권한 검토를 대신하지 않습니다.",
+          "next": "reference"
+        },
+        {
+          "label": "인기와 배지가 안전성을 증명하므로 모든 repository에서 action을 허용합니다.",
+          "verdict": "avoid",
+          "outcome": "실행되는 코드의 신원을 확인하지 않은 채 광범위한 정책을 허용합니다.",
+          "explain": "인기나 verified creator 배지 어느 것도 구현을 인증하지 않습니다."
+        }
+      ]
+    },
+    "reference": {
+      "prompt": "publisher가 의도된 repository를 확인했고 팀은 `0123456789abcdef0123456789abcdef01234567` commit을 검토했습니다. release workflow는 이를 어떻게 참조하고 유지 관리해야 합니까?",
+      "choices": [
+        {
+          "label": "SHA를 이동 가능한 major tag로 바꾸고 검토된 코드와 같게 유지될 것이라고 가정합니다.",
+          "verdict": "avoid",
+          "outcome": "workflow가 검토된 revision과 다른 코드를 실행할 수 있습니다.",
+          "explain": "tag는 이동할 수 있습니다. 각 업데이트를 source와 정책에 대조해 검증합니다."
+        },
+        {
+          "label": "검증된 전체 commit SHA를 사용하고 담당자를 지정해 권고를 모니터링하고 의도된 업데이트를 검토합니다.",
+          "verdict": "best",
+          "outcome": "workflow가 검토된 revision을 선택하면서 업데이트 절차도 유지됩니다.",
+          "explain": "고정 SHA는 안정적이지만 이후 수정 사항을 자동으로 받지는 않습니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 함정
 - **Marketplace 등록을 보증으로 간주하기.** 소스 링크를 따라가 구현과 권한을 직접 검토하세요.
 - **검증된 배지를 코드 감사로 신뢰하기.** 배지는 신원 신호 중 하나로 활용한 다음 리포지토리, 릴리스, 동작을 검사하세요.
 - **검증되지 않은 포크의 SHA를 고정하기.** 커밋이 의도한 소스 리포지토리에 속하고 검토된 릴리스와 일치하는지 확인하세요.
 - **전체 SHA를 사용하고 업데이트를 잊기.** 권고를 추적하고 검토된 변경을 통해 고정값을 업데이트할 담당자를 지정하세요.
 - **설정을 단순화하려고 광범위한 토큰 권한을 부여하기.** 최소 권한 집합을 정하고 민감한 접근이 필요한 작업을 분리하세요.
 - **액션은 허용하면서 종속성은 무시하기.** 런타임 다운로드와 전이적 구성 요소를 검사하거나, 해당 종속성을 잠그고 검증하는 제어를 사용하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 신원 신호와 구현 동작에 관한 증거를 구분합니다.
 - 서드파티 액션이 작업 컨텍스트와 자격 증명에 접근할 수 있는 이유를 설명합니다.
 - 변경 불가능한 참조가 필요할 때 전체 길이의 소스 검증 SHA를 선택합니다.
 - 고정으로 인해 발생하는 업데이트 및 권고 추적 책임을 파악합니다.
 - 코드, 권한, 유지 관리를 검토하면서 조직 액션 정책을 적용합니다.
+:::
 
 ## 요약
 

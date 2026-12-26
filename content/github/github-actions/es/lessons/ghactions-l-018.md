@@ -1,15 +1,46 @@
 ---
-exam: github-actions
-lang: es
 id: ghactions-l-018
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-consume-6
+lang: es
 title: Distinga los flujos de trabajo iniciales, los flujos de trabajo reutilizables y las acciones compuestas
-summary: Clasifique cada componente de automatización compartida según dónde se almacena, cómo lo invoca un llamador y si
-  se copia o se ejecuta de forma centralizada.
+summary: Clasifique cada componente de automatización compartida según dónde se almacena, cómo lo invoca un llamador y si se copia o se ejecuta
+  de forma centralizada.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/reusing-workflow-configurations
+  title: Reusing workflow configurations (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Each reusable workflow is a single file
+  - action.yml file
+- url: https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows
+  title: Reuse workflows (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - workflow_call
+  - directly within a job
+- url: https://docs.github.com/en/actions/tutorials/create-actions/create-a-composite-action
+  title: Creating a composite action (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - single job step
+  - build a composite action
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de medios tiene tres tipos de automatización compartida en sus repositorios. Los proyectos nuevos seleccionan un flujo de trabajo de pruebas preconfigurado desde la página Actions. Los flujos de trabajo de lanzamiento llaman a una canalización de implementación mantenida de forma centralizada. Los trabajos individuales también reutilizan una pequeña secuencia de configuración que instala una herramienta de línea de comandos y escribe un resultado. Durante una auditoría, un ingeniero etiqueta los tres mecanismos como «plantillas de flujo de trabajo», lo que oculta quién es responsable de las actualizaciones y dónde se ejecuta cada uno.
+:::
 
 ## Lo que necesita saber
 
@@ -110,22 +141,79 @@ Esta clasificación asigna la responsabilidad tras un fallo. Compare un archivo 
 
 Antes de estandarizar, decida cuán centralizado debe ser el componente. Las plantillas permiten que los equipos personalicen libremente. Los flujos de trabajo reutilizables comparten trabajos, pero necesitan una interfaz estable y una política de referencias. Las acciones compuestas comparten pasos mientras los llamadores crean sus propios trabajos. Documente quién es responsable del origen y el proceso de cambios.
 
-## Errores frecuentes
+### Diagnóstico práctico: clasificar según lo que invoca el llamador
 
+La clasificación más rápida consiste en inspeccionar al llamador, no la extensión del archivo compartido. Un workflow elegido en la experiencia de configuración Actions es una plantilla inicial o de organización que se copia en un repository. Un job cuyo valor uses apunta a un workflow bajo .github/workflows y cuyo archivo declara workflow_call invoca un workflow reutilizable. Un step cuyo valor uses apunta a un directorio o repository de action invoca una action, incluida una composite action. Todos pueden contener YAML, así que el formato del archivo no basta.
+
+Esta distinción también ubica el límite de mantenimiento. La plantilla copiada se edita en cada destino. Un workflow reutilizable centraliza una secuencia de jobs mientras los llamadores proporcionan entradas y secrets mediante su interfaz. Una composite action empaqueta steps, pero deja intactos el runner y el grafo de jobs del llamador. Si una auditoría etiqueta una secuencia de setup como workflow reutilizable solo porque se comparte, comprueba si se llama bajo un job o dentro de los steps de un job.
+
+:::predict Evidencia: una auditoría encuentra un workflow copiado desde el selector de Actions, un job llamador con uses que apunta a media-platform/automation/.github/workflows/release.yml@v2, cuyo archivo declara workflow_call, y un paquete de setup invocado mediante uses dentro de steps. ¿Cuál es el workflow reutilizable?
+La llamada a nivel de job de media-platform/automation/.github/workflows/release.yml@v2 es el workflow reutilizable. El elemento del selector de Actions es una plantilla inicial copiada y la llamada a nivel de steps es una action, como una composite action. Clasifica cada componente según dónde y cómo lo invoca el llamador, no según si su implementación usa YAML.
+:::
+
+```oca-lab
+{
+  "id": "gha-018-reuse-boundary",
+  "type": "branch",
+  "title": "Clasificar la reutilización de workflows por el límite del llamador",
+  "prompt": "Evidencia sintética de auditoría: un workflow procede del selector de Actions y se commiteó como copia. Otro job llamador usa media-platform/automation/.github/workflows/release.yml@v2, cuyo archivo declara workflow_call. Un paquete de setup se invoca mediante uses dentro de la lista steps de un job. Elige qué mecanismo se ejecuta centralmente y después clasifica el paquete de steps.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "¿Cuál es el elemento que corresponde al workflow reutilizable?",
+      "choices": [
+        {
+          "label": "El workflow copiado desde el selector de Actions.",
+          "verdict": "avoid",
+          "outcome": "Tras seleccionarlo, el destino es propietario de un archivo de workflow copiado.",
+          "explain": "Una plantilla inicial prepara un repository; no se invoca como ejecución compartida."
+        },
+        {
+          "label": "El job llamador que usa media-platform/automation/.github/workflows/release.yml@v2, donde el destino declara workflow_call.",
+          "verdict": "best",
+          "outcome": "La llamada a nivel de job invoca el archivo workflow como parte de la ejecución del llamador.",
+          "explain": "uses a nivel de job y workflow_call identifican el límite del workflow reutilizable.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "¿Cómo se debe clasificar el paquete de setup invocado dentro de steps?",
+      "choices": [
+        {
+          "label": "Como una action a nivel de step, por ejemplo una composite action, porque el llamador la invoca dentro del job.",
+          "verdict": "best",
+          "outcome": "La action empaqueta steps mientras el llamador conserva su job y runner.",
+          "explain": "La ubicación de la invocación, no el formato YAML, identifica la unidad reutilizable."
+        },
+        {
+          "label": "Como otro workflow reutilizable porque lo comparten los repositorios.",
+          "verdict": "avoid",
+          "outcome": "Compartirlo no lo convierte en workflow; el llamador lo usa dentro de steps, no como job.",
+          "explain": "Usa la ubicación a nivel de job frente a nivel de step para distinguir los mecanismos."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores frecuentes
 - **Llamar plantilla a cada archivo reutilizable.** Compruebe si el archivo se copia durante la configuración o se invoca durante una ejecución.
 - **Confundir un paso de acción con un trabajo del flujo de trabajo.** Una acción compuesta pertenece a `steps`; un flujo de trabajo reutilizable pertenece a un trabajo.
 - **Esperar que las actualizaciones de las plantillas iniciales se propaguen.** Los repositorios existentes son responsables de las copias confirmadas y deben actualizarlas deliberadamente.
 - **Esperar que una acción compuesta cree el grafo completo de trabajos.** El flujo de trabajo que la rodea sigue eligiendo el ejecutor y las dependencias entre trabajos.
 - **Ignorar los valores de la interfaz.** Valide las entradas obligatorias, los tipos de datos, el envío de secretos y los resultados en el límite del flujo de trabajo.
 - **Suponer que YAML determina el tipo de componente.** Determine el mecanismo a partir de sus metadatos y la ubicación de invocación.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Inferir el tipo de componente a partir de un archivo de flujo de trabajo y su llamador.
 - Identificar `workflow_call` como la declaración de flujo de trabajo reutilizable.
 - Distinguir las llamadas a flujos de trabajo a nivel de trabajo de las llamadas a acciones a nivel de paso.
 - Explicar que las plantillas crean copias independientes de flujos de trabajo.
 - Elegir una acción compuesta para compartir pasos y un flujo de trabajo reutilizable para compartir trabajos.
+:::
 
 ## Resumen
 

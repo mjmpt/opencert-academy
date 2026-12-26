@@ -1,14 +1,37 @@
 ---
-exam: github-actions
-lang: pt-br
 id: ghactions-l-027
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-enterprise-2
+lang: pt-br
 title: Operação de executores hospedados e autohospedados
 summary: Escolha e gerencie a capacidade dos executores conforme as necessidades de confiança, conectividade e manutenção
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/runners/github-hosted-runners
+  title: GitHub-hosted runners reference
+  checked: '2026-12-13'
+  expect:
+  - The list of GitHub Actions IP addresses returned by the API is updated once a week
+- url: https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners
+  title: Adding self-hosted runners
+  checked: '2026-12-13'
+  expect:
+  - You can add a self-hosted runner to a repository, an organization, or an enterprise
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa de software de saúde executa verificações de solicitações de pull em executores Linux hospedados pelo GitHub. Seu fluxo de trabalho de implantação também precisa acessar um registro privado de pacotes e um serviço de migração de banco de dados. A pessoa responsável pela infraestrutura precisa escolher entre capacidade hospedada pelo GitHub e autohospedada, controlar a configuração das ferramentas e manter credenciais de produção longe dos trabalhos de teste gerais.
+:::
 
 ## O que você precisa saber
 
@@ -86,22 +109,73 @@ Para um executor autohospedado de implantação, use uma máquina efêmera ou um
 
 Uma análise de capacidade deve considerar o tempo de espera na fila dos executores, a quantidade de trabalhos ativos e a utilização. Se os trabalhos esperarem enquanto todos os executores estiverem ocupados, aumente a capacidade ou reduza a demanda de trabalhos após verificar a causa. Se os executores estiverem ociosos, mas os trabalhos permanecerem na fila, examine a correspondência dos rótulos e o acesso aos grupos. Um trabalho que solicita `linux` e `arm64` não pode usar um executor que tenha apenas `linux` e `x64`. O histórico de execuções e os diagnósticos dos executores ajudam a distinguir falta de capacidade de incompatibilidade de roteamento.
 
-## Erros comuns
+:::predict Evidência: pull requests públicos precisam executar testes comuns, enquanto um operador confiável precisa que um job de integração acesse um serviço interno de staging; o runner self-hosted mantém estado persistente. Qual limite de runner é adequado?
+Resposta: execute testes de pull requests não confiáveis em runners hospedados pelo GitHub e restrinja o grupo de runners self-hosted de staging a repositórios e operadores confiáveis, com execução limpa ou efêmera e sem credenciais de produção desnecessárias.
+:::
 
+```oca-lab
+{
+  "id": "ghactions-l-027-runner-trust-boundary",
+  "type": "branch",
+  "title": "Separe a validação pública da integração interna",
+  "prompt": "Use as evidências sintéticas de acesso ao runner e da carga de trabalho para escolher um limite de confiança.",
+  "start": "pool",
+  "nodes": {
+    "pool": {
+      "prompt": "Pull requests públicos precisam de testes comuns. Um operador confiável precisa de um job de integração na rede interna de staging, e o runner self-hosted mantém estado persistente. O que a equipe de plataforma deve fazer?",
+      "choices": [
+        {
+          "label": "Use runners hospedados pelo GitHub para testes de pull requests não confiáveis e um grupo self-hosted separado e restrito para o job confiável de staging.",
+          "verdict": "best",
+          "outcome": "O caminho para a rede interna não fica exposto a código arbitrário de pull requests.",
+          "explain": "Separe os pools de runner por nível de confiança e necessidade da carga de trabalho.",
+          "next": "route"
+        },
+        {
+          "label": "Execute as duas cargas no mesmo runner self-hosted porque ele já tem as ferramentas necessárias.",
+          "verdict": "avoid",
+          "outcome": "Código não confiável pode executar perto de conectividade interna e estado persistente.",
+          "explain": "Conveniência não justifica compartilhar um limite de runner privilegiado."
+        }
+      ]
+    },
+    "route": {
+      "prompt": "O job de staging continua na fila embora um runner self-hosted esteja online. O job solicita `linux`, `x64` e `staging-network`; o runner tem apenas `linux` e `x64`. O que deve ser verificado?",
+      "choices": [
+        {
+          "label": "Remover todos os rótulos e conceder a todos os repositórios acesso ao grupo de runners.",
+          "verdict": "avoid",
+          "outcome": "O job pode ser encaminhado de forma ampla sem comprovar a capacidade de staging nem a confiança.",
+          "explain": "Mantenha os rótulos de encaminhamento e o acesso dos repositórios restritos e alinhados."
+        },
+        {
+          "label": "Verifique se o runner está autorizado por meio do grupo e tem todos os rótulos solicitados, inclusive a capacidade de staging documentada.",
+          "verdict": "best",
+          "outcome": "O descompasso de encaminhamento e o limite de acesso ao repositório são revisados.",
+          "explain": "Todos os rótulos solicitados devem corresponder, e os rótulos não substituem a autorização do grupo de runners."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Erros comuns
 - Tratar rótulos como controle de acesso. Os rótulos selecionam máquinas compatíveis, enquanto os grupos de executores e as políticas do repositório controlam quem pode usá-las.
 - Executar código de bifurcações ou de solicitações de pull públicas em um executor interno persistente. Separe os limites de confiança e evite expor acesso à rede privada a trabalhos não confiáveis.
 - Presumir que as imagens hospedadas pelo GitHub são imutáveis. Selecione ou instale explicitamente as versões necessárias das ferramentas e confira a versão no registro do trabalho.
 - Instalar credenciais de produção em uma imagem de executor. Obtenha credenciais com escopo limitado durante a execução e prefira a federação de curta duração quando disponível.
 - Escalar a frota antes de medir as filas. Verifique se os executores compatíveis estão on-line e se os fluxos de trabalho solicitam os rótulos corretos.
 - Usar um único conjunto de executores para todos os ambientes. Separe o trabalho de implantação com alto nível de confiança do trabalho comum de compilação e teste.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Escolher execução hospedada ou autohospedada de acordo com os requisitos de gerenciamento, hardware e rede.
 - Explicar o que os rótulos `runs-on` fazem e por que não substituem controles de acesso.
 - Identificar as responsabilidades operacionais associadas aos executores autohospedados.
 - Selecionar o escopo e os grupos de executores para limitar o acesso dos repositórios.
 - Reconhecer por que máquinas efêmeras e conjuntos separados por nível de confiança reduzem a exposição entre trabalhos.
+:::
 
 ## Resumo
 

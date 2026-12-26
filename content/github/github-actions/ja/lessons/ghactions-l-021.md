@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: ja
 id: ghactions-l-021
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-actions-2
+lang: ja
 title: ランナー側から原因をたどってカスタムアクションの失敗を診断する
 summary: メタデータ、ランタイムのセットアップ、入力、実行、ログを順に確認し、失敗したカスタムアクションの原因をたどります。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/how-tos/troubleshoot-workflows
+  title: Troubleshooting workflows (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Each workflow run generates activity logs
+  - workflow execution involves any issues seen after the workflow was triggered
+- url: https://docs.github.com/en/actions/how-tos/monitor-workflows/enable-debug-logging
+  title: Enabling debug logging (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Step debug logging increases the verbosity
+  - runner diagnostic logging provides additional log files
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 リリースチームが、ビルドにタグを付けて概要を公開する JavaScript アクションを追加します。テスト用リポジトリでは動作しますが、本番実行では失敗します。オンコールエンジニアは、GitHub がアクションを読み込んだのか、ランタイムを開始したのか、コードからエラーが返されたのかを特定する必要があります。また、公開用トークンがログに出ないようにする必要もあります。
+:::
 
 ## 知っておくべきこと
 
@@ -76,21 +101,31 @@ runs:
 | 入力が空 | 呼び出し側の契約または検証 | `with` キー、入力 ID、アクションの検証 |
 | 後続ステップに値がない | 出力の受け渡し | 出力 ID、アクションの結果、ステップ ID の参照 |
 
-## よくある落とし穴
+### 診断例: パッケージ読み込み失敗と action コードの失敗を見分ける
 
+最初のエラーが、問題のありそうな境界を示す。action が最初のアプリケーションメッセージを出す前に Cannot find module が記録されるなら、runs.main とコミット済みパッケージを照合し、依存関係がバンドルされているか調べる。action が「tag name is empty」という検証エラーを出すなら、エントリーポイントは起動した可能性が高い。呼び出し元の with マッピングと入力 ID を調べる。後続ステップが出力を見つけられない場合は、ランタイムを変更する前に生成元の出力識別子と利用側の参照を照合する。
+
+正確な実行、コミット、ランナー、action 参照、最初に失敗した行を記録する。広範な環境ダンプを共有せず、シークレットを伏せる。通常ログで具体的な不足情報が分からない場合に限り、ステップまたはランナーの診断を有効にする。action レベルの検証出力があればコードまたは入力を調べる。ジョブ自体が開始されないならランナーの証拠が必要である。診断設定は運用上の情報量を増やすため、アクセスを制限し収集後は一時設定を無効にする。
+
+:::predict 証拠: publish-tag ステップは、最初のアプリケーションメッセージを出す前に Cannot find module で失敗し、metadata では runs.main が dist/index.js を指している。最初にどの境界を確認すべきか。また、どんな観測結果なら入力検証の問題を示すか。
+正確にコミットされた action パッケージに dist/index.js が含まれ、import される依存関係がバンドル済みか利用可能かを確認する。tag 名が空だという検証メッセージなら、エントリーポイントは起動した可能性が高い。その場合は呼び出し元の with キーと action が読み取る入力を照合する。
+:::
+
+:::warning よくある落とし穴
 - **最後の赤い行だけを読む。** 根本原因は、その前に現れることがよくあります。最初のエラーから確認し、前後の文脈も残します。
 - **アクションコードが実行されたと思い込む。** 読み込みやランタイムのセットアップで、エントリポイントより前に失敗することがあります。ビジネスロジックをデバッグする前に、アプリケーションのログマーカーがあるか確認します。
 - **ワークフローとアクションを同時に変更する。** 一度に1つの境界だけを変更し、再実行で明確な仮説を検証します。
 - **環境全体を出力する。** シークレットが漏れる可能性があります。問題の診断に必要な、機密情報ではない特定の入力名や状態だけを記録します。
 - **入力のタイプミスにランナー診断を有効にする。** 疑われるレイヤーに合ったログを使います。ランナープロセスのログは、ランナーの動作を調べるためのものです。
 - **ローカルテストの成功を、公開パッケージの証明とみなす。** 実際の ref に、CI で使われるランタイムファイルと依存関係が含まれていることを確認します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - トリガー、ランナーの割り当て、アクションの読み込み、ランタイム、入力、後続の出力に関する失敗を区別する。
 - JavaScript のランタイムとエントリファイルを選択するメタデータフィールドを特定する。
 - 失敗した境界に応じて、ステップのデバッグログまたはランナー診断を選択する。
 - シークレットを保護し、調査対象の変更を絞り込みながら、実行ログを証拠として使う。
+:::
 
 ## まとめ
 

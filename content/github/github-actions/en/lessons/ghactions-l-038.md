@@ -32,9 +32,9 @@ status: draft
 exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## Scenario
-
+:::brief Scenario
 A software publisher uses community actions to package releases and upload signed artifacts. A maintainer notices that one workflow points to a moving major-version tag, while another action is referenced through its default branch. The security owner needs a policy that makes the code reviewed today the code that runs tomorrow, without leaving dependencies frozen indefinitely.
+:::
 
 ## What you need to know
 
@@ -87,21 +87,31 @@ The team next adds a pull request check that rejects action references that fail
 
 A reviewer should be able to answer four questions from the change record: which upstream repository supplied the code, which exact commit runs, what changed from the prior approved revision, and what test covers the workflow path. This creates a traceable dependency decision without treating a hash as a security review.
 
-## Common pitfalls
+### Worked diagnostic: a stable pin still needs a maintenance path
 
+A full commit SHA keeps a workflow pointed at one action revision; it does not freeze the team's responsibility to review updates. In the publisher's inventory, distinguish external actions from local actions and record each upstream repository, exact commit, and associated release. If a security advisory affects the pinned revision, compare the candidate update with the current one and confirm the new SHA belongs to the intended upstream repository, not a similarly named fork.
+
+Avoid solving a stale pin by replacing it with a moving branch. That restores automatic movement but also removes the stable selection the policy was meant to provide. Test the reviewed update in a controlled workflow and keep the release label as human-readable context. The comment is not enforcement; the SHA identifies the selected code.
+
+:::predict Evidence: the action at a reviewed full SHA has an upstream security fix, but the team has not reviewed the new release. Should it replace the SHA with @main to obtain the fix immediately?
+No. A branch reference follows a moving branch tip and removes stable selection without reviewing the code. Review the upstream change, verify the new full SHA in the expected repository, test it in a controlled context, and update the pin through the team's dependency process.
+:::
+
+:::warning Common pitfalls
 - **Using a major tag as if it were immutable.** Tags are convenient labels, but the action owner can move them. Pin a full SHA when the policy requires stable code selection.
 - **Copying an abbreviated hash.** GitHub's guidance requires the full SHA value. Confirm the full commit identity in the upstream repository.
 - **Pinning a fork by mistake.** Verify the repository owner and source before approving the commit.
 - **Assuming a pin guarantees safety.** Review the selected revision, permissions, inputs, and secret handling.
 - **Never updating a pinned action.** A pin does not receive upstream fixes automatically. Review releases and advisories on a defined schedule.
 - **Enforcing pins before inventorying workflows.** Identify all dependencies and approved exceptions first, then test policy impact before enforcement.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain why a branch or tag may resolve to different code later.
 - Select a full commit SHA when stable action code selection is required.
 - Identify verification of the upstream repository as part of pin review.
 - Recognize the maintenance tradeoff: stable revisions require deliberate security updates.
+:::
 
 ## Summary
 

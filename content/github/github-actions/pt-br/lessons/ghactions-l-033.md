@@ -1,15 +1,39 @@
 ---
-exam: github-actions
-lang: pt-br
 id: ghactions-l-033
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-secure-1
+lang: pt-br
 title: Controlar implantações em produção com ambientes
-summary: Use regras de ambiente para exigir uma revisão independente e restringir quais trabalhos de fluxo de trabalho podem
-  acessar a produção.
+summary: Use regras de ambiente para exigir uma revisão independente e restringir quais trabalhos de fluxo de trabalho podem acessar a produção.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments
+  title: Deployments and environments (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - require specific conditions to pass
+  - users who initiate a deployment cannot approve
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/deployment-environments
+  title: Deployment environments (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - require approval for a job to proceed
+  - limit access to secrets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa de software implanta seu portal de clientes usando o GitHub Actions. Um engenheiro de lançamento mesclou uma alteração e o fluxo de trabalho está pronto para publicá-la, mas o responsável pelo serviço precisa inspecionar as notas da versão e confirmar primeiro a janela de manutenção. A equipe também quer que as credenciais de produção não estejam disponíveis para trabalhos de compilação e teste.
+:::
 
 ## O que você precisa saber
 
@@ -88,22 +112,26 @@ Um projeto operacional útil atribui responsabilidades distintas. Os trabalhos d
 | Temporizador de espera | Mantém o trabalho suspenso pelo intervalo configurado | Janelas de alteração ou períodos de observação | Por si só, não valida a prontidão |
 | Segredo de ambiente | Disponibiliza credenciais para os trabalhos que fazem referência ao ambiente após a aprovação das regras | Restringir as credenciais de implantação às tarefas de implantação | Um trabalho autorizado ainda pode usar indevidamente essas credenciais |
 
-## Erros comuns
+:::predict Evidência: o job de build passou, mas o job de deploy aguarda em `production`; as configurações mostram uma pessoa revisora obrigatória e a tag é permitida. Que evidências devem ser inspecionadas antes da aprovação?
+Resposta: inspecione o commit da execução, os checks, a identidade do artefato e o registro da alteração; depois aprove ou rejeite conforme o processo configurado. Uma tag correspondente, por si só, não prova que o artefato seja a release pretendida.
+:::
 
+:::warning Erros comuns
 - **Colocar o ambiente em todos os trabalhos.** Isso gera implantações pendentes desnecessárias e pode ampliar o acesso a segredos. Coloque-o no trabalho que realmente faz a implantação.
 - **Presumir que o YAML cria uma política de aprovação.** Ele apenas faz referência a um ambiente. Configure os revisores e as políticas nas definições do ambiente e confirme se o plano do repositório oferece suporte a eles.
 - **Permitir que quem iniciou a execução aprove por hábito.** Ative a opção de impedir a autoaprovação quando for necessária uma aprovação independente e teste a configuração com uma execução representativa.
 - **Tratar uma política de branch como revisão de código.** Ela restringe referências, mas não avalia o commit. Mantenha as verificações de status e os requisitos de revisão nos controles de branch do repositório.
 - **Recompilar após a aprovação.** Aprove e implante o mesmo artefato que passou nas verificações. Preserve a identidade do artefato e a execução do fluxo de trabalho no registro do lançamento.
 - **Fornecer segredos de produção aos trabalhos de compilação.** Mantenha as credenciais de implantação no ambiente e torne pequeno e explícito o trabalho que usa essas credenciais.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Identifique qual trabalho fica sujeito à aprovação por fazer referência a um ambiente.
 - Explique quando os segredos do ambiente ficam disponíveis para esse trabalho.
 - Diferencie revisores humanos, restrições de branch e temporizadores de espera.
 - Reconheça por que impedir a autoaprovação favorece uma aprovação independente.
 - Verifique o plano e a visibilidade do repositório antes de depender de um recurso de proteção.
+:::
 
 ## Resumo
 

@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: ko
 id: ghactions-l-021
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-actions-2
+lang: ko
 title: '진단: 러너부터 시작하는 커스텀 액션 실패'
 summary: 메타데이터, 런타임 설정, 입력값, 실행 및 로그를 따라 실패한 커스텀 액션을 추적합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/how-tos/troubleshoot-workflows
+  title: Troubleshooting workflows (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Each workflow run generates activity logs
+  - workflow execution involves any issues seen after the workflow was triggered
+- url: https://docs.github.com/en/actions/how-tos/monitor-workflows/enable-debug-logging
+  title: Enabling debug logging (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Step debug logging increases the verbosity
+  - runner diagnostic logging provides additional log files
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 릴리스 팀이 빌드에 태그를 지정하고 요약을 게시하는 JavaScript 액션을 추가합니다. 테스트 저장소에서는 작동하지만 프로덕션 실행은 실패합니다. 온콜 엔지니어는 GitHub가 액션을 로드했는지, 런타임을 시작했는지, 아니면 코드에서 오류를 받았는지 파악해야 합니다. 이때 게시 토큰이 로그에 노출되지 않도록 해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -76,21 +101,31 @@ runs:
 | 입력값이 비어 있음 | 호출자 계약 또는 검증 | `with` 키, 입력 ID, 액션 검증 |
 | 후속 단계에 값이 없음 | 출력 전달 | 출력 ID, 액션 결과, 단계 ID 참조 |
 
-## 흔히 발생하는 문제
+### 작동 진단: package 로딩 오류와 action 코드 오류 구분하기
 
+첫 오류가 실패한 경계를 알려줍니다. action이 첫 애플리케이션 메시지를 출력하기 전에 로그에 Cannot find module이 표시되면 runs.main과 commit된 package를 비교하고 dependency가 번들되었는지 확인합니다. action이 tag 이름이 비어 있다는 검증 오류를 출력하면 진입점은 시작된 것입니다. 호출자의 with 매핑과 정확한 입력 ID를 확인하세요. 후속 step에서 output을 찾지 못하면 런타임을 변경하기 전에 생산자의 output 식별자와 소비자 참조를 비교합니다.
+
+정확한 run, commit, runner, action 참조, 첫 실패 줄을 기록합니다. 광범위한 environment 덤프를 공유하지 말고 secret은 가립니다. 일반 로그에 구체적으로 확인할 공백이 있을 때만 step 또는 runner 진단을 켜세요. action 수준 검증 출력은 코드나 입력 검토를 요구하지만 시작하지 못한 job에는 runner 증거가 필요합니다. 진단 설정은 운영 정보를 늘리므로 접근을 제한하고 수집 후 임시 설정을 끕니다.
+
+:::predict 증거: publish-tag step은 첫 애플리케이션 메시지 전에 Cannot find module로 실패하며 metadata는 runs.main이 dist/index.js를 가리킨다고 합니다. 먼저 어떤 경계를 확인해야 하며 어떤 관찰이 입력 검증 문제를 가리킵니까?
+정확히 commit된 action package에 dist/index.js가 있는지, 가져오는 dependency가 번들되었거나 사용 가능한지 확인합니다. 빈 tag-name 검증 메시지가 보이면 진입점이 시작된 것이므로 호출자의 with 키와 action이 읽는 입력을 비교합니다.
+:::
+
+:::warning 흔히 발생하는 문제
 - **마지막 빨간 줄만 읽기.** 근본 원인은 보통 앞부분에 나타납니다. 첫 번째 오류부터 확인하고 주변 문맥을 보존하세요.
 - **액션 코드가 실행되었다고 가정하기.** 로드 또는 런타임 설정 오류는 진입점 실행 전에 발생할 수 있습니다. 비즈니스 로직을 디버깅하기 전에 애플리케이션 로그 표시가 있는지 확인하세요.
 - **워크플로와 액션을 동시에 변경하기.** 한 번에 하나의 경계만 변경해 재실행으로 명확한 가설을 검증하세요.
 - **전체 환경을 출력하기.** 시크릿이 노출될 수 있습니다. 결함 진단에 필요한 구체적이고 민감하지 않은 입력 이름이나 상태만 기록하세요.
 - **입력 오타에 러너 진단을 활성화하기.** 의심되는 계층에 맞는 로그를 사용하세요. 러너 프로세스 로그는 러너 동작을 확인하기 위한 것입니다.
 - **로컬 테스트 성공을 게시된 패키지의 증거로 간주하기.** 실제 ref에 CI에서 사용하는 런타임 파일과 종속성이 포함되어 있는지 확인하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 트리거, 러너 할당, 액션 로드, 런타임, 입력값, 후속 출력의 실패를 구분합니다.
 - JavaScript 런타임과 진입 파일을 선택하는 메타데이터 필드를 찾습니다.
 - 실패 경계에 따라 단계 디버그 로깅 또는 러너 진단을 선택합니다.
 - 시크릿을 보호하고 조사 대상을 좁히면서 실행 로그를 증거로 사용합니다.
+:::
 
 ## 요약
 

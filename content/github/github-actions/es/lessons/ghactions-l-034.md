@@ -1,15 +1,46 @@
 ---
-exam: github-actions
-lang: es
 id: ghactions-l-034
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-secure-2
+lang: es
 title: Evaluar las acciones de Marketplace antes de adoptarlas
-summary: Evalúe el origen, el mantenimiento, los permisos y la referencia de lanzamiento de una acción antes de permitir que
-  se incorpore a un flujo de trabajo.
+summary: Evalúe el origen, el mantenimiento, los permisos y la referencia de lanzamiento de una acción antes de permitir que se incorpore a un
+  flujo de trabajo.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/security/secure-use
+  title: Secure use reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - significant risk in sourcing actions from third-party repositories
+  - always audit the source code
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/find-and-customize-actions
+  title: Using pre-written building blocks in your workflow (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - use a commit's full SHA value
+  - verify it is from the action's repository
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax
+  title: Metadata syntax reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Actions require a metadata file
+  - The preferred format is action.yml
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un equipo de plataforma está estandarizando los flujos de trabajo de lanzamiento en cuarenta repositorios. Una acción de Marketplace promete firmar artefactos, pero el equipo no ha usado antes a su publicador. La acción solicita un token del repositorio y ejecuta código en el mismo ejecutor que maneja los archivos de lanzamiento. El equipo necesita una decisión de revisión repetible antes de aprobar una adopción amplia.
+:::
 
 ## Lo que necesita saber
 
@@ -76,22 +107,73 @@ El registro de revisión debe identificar el repositorio de la acción, la confi
 | Auditoría del código fuente | Revisión del comportamiento en una revisión elegida | Comportamiento futuro si el flujo de trabajo usa otra referencia más adelante |
 | Política de permitidos de la organización | Limita qué acciones pueden ejecutarse | Garantía de que todas las acciones permitidas sigan siendo seguras |
 
-## Errores frecuentes
+:::predict Evidencia: la ficha de la action de firma muestra una insignia de creador verificado, pero la referencia del workflow es una etiqueta móvil y el job de la action tiene `contents: write`; el source revisado solo necesita lectura del repository y OIDC. ¿Qué debe cambiar el equipo de plataforma antes de adoptarla?
+Respuesta: verifica y fija el SHA completo de commit inspeccionado, reduce los permisos a las capacidades que necesita el flujo de firma y asigna una persona responsable de futuras actualizaciones. La insignia no demuestra que la implementación sea segura.
+:::
 
+```oca-lab
+{
+  "id": "ghactions-l-034-action-review",
+  "type": "branch",
+  "title": "Revisar una action antes de usarla ampliamente",
+  "prompt": "Usa la evidencia sintética del repository y workflow para decidir si la action está preparada para una política de organización.",
+  "start": "source",
+  "nodes": {
+    "source": {
+      "prompt": "La ficha de Marketplace es popular y muestra un creador verificado, pero el propietario del repository source difiere del propietario de la referencia del workflow. El job propuesto también tiene `contents: write`. ¿Qué deben hacer quienes revisan?",
+      "choices": [
+        {
+          "label": "Pausa la adopción, verifica el repository previsto y el source exacto del release, inspecciona el comportamiento de la implementación y reduce los permisos a lo necesario según la revisión.",
+          "verdict": "best",
+          "outcome": "El equipo resuelve las dudas sobre procedencia y autoridad antes de otorgar confianza.",
+          "explain": "Las señales de Marketplace no sustituyen la revisión del source y los permisos.",
+          "next": "reference"
+        },
+        {
+          "label": "Permite la action en todos los repositorios porque su popularidad y la insignia demuestran que el código es seguro.",
+          "verdict": "avoid",
+          "outcome": "Se concede una política amplia sin establecer la identidad del código que se ejecutará.",
+          "explain": "Ni la popularidad ni una insignia de creador verificado certifican la implementación."
+        }
+      ]
+    },
+    "reference": {
+      "prompt": "La persona publicadora confirma el repository previsto y el equipo revisó el commit `0123456789abcdef0123456789abcdef01234567`. ¿Cómo debe referenciarlo y mantenerlo el workflow release?",
+      "choices": [
+        {
+          "label": "Sustituye el SHA por una etiqueta major móvil y supone que seguirá siendo idéntica al código revisado.",
+          "verdict": "avoid",
+          "outcome": "El workflow podría ejecutar código distinto de la revisión evaluada.",
+          "explain": "Las etiquetas pueden cambiar; verifica cada actualización frente al source y la política."
+        },
+        {
+          "label": "Usa el SHA completo de commit verificado y asigna a alguien que supervise avisos y revise las actualizaciones deliberadas.",
+          "verdict": "best",
+          "outcome": "El workflow selecciona la revisión evaluada y conserva un proceso de actualización.",
+          "explain": "Un SHA fijo es estable, pero no recibe automáticamente correcciones posteriores."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores frecuentes
 - **Tratar la presencia en Marketplace como un respaldo.** Siga el enlace al código fuente y revise por su cuenta la implementación y los permisos.
 - **Confiar en una insignia de verificación como si fuera una auditoría del código.** Úsela como una señal de identidad y luego inspeccione el repositorio, el lanzamiento y el comportamiento.
 - **Fijar el SHA de una bifurcación sin verificarlo.** Confirme que la confirmación pertenezca al repositorio de origen previsto y corresponda al lanzamiento revisado.
 - **Usar un SHA completo y olvidar las actualizaciones.** Asigne a alguien la responsabilidad de vigilar los avisos y actualizar las referencias fijadas mediante un cambio revisado.
 - **Conceder permisos amplios al token para simplificar la configuración.** Determine el conjunto mínimo de permisos y aísle los trabajos que necesiten acceso confidencial.
 - **Permitir una acción e ignorar sus dependencias.** Inspeccione las descargas en tiempo de ejecución y los componentes transitivos, o use un control que bloquee y verifique esas dependencias.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Distinga una señal de identidad de la evidencia sobre el comportamiento de la implementación.
 - Explique por qué las acciones de terceros pueden acceder al contexto y las credenciales del trabajo.
 - Elija un SHA de longitud completa verificado con el código fuente cuando se requiera una referencia inmutable.
 - Identifique la responsabilidad de actualizar y vigilar los avisos que conlleva fijar una referencia.
 - Aplique las políticas de acciones de la organización junto con la revisión del código, los permisos y el mantenimiento.
+:::
 
 ## Resumen
 

@@ -1,15 +1,41 @@
 ---
-exam: github-actions
-lang: es
 id: ghactions-l-030
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-enterprise-5
+lang: es
 title: Haga predecibles las cadenas de herramientas de los ejecutores alojados
-summary: Inspeccione la imagen exacta del ejecutor utilizada, fije las versiones de las herramientas importantes, instale
-  el software que falte durante la ejecución y reserve las imágenes personalizadas para los ejecutores de mayor tamaño.
+summary: Inspeccione la imagen exacta del ejecutor utilizada, fije las versiones de las herramientas importantes, instale el software que falte
+  durante la ejecución y reserve las imágenes personalizadas para los ejecutores de mayor tamaño.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/concepts/runners/github-hosted-runners
+  title: GitHub-hosted runners
+  checked: '2026-12-13'
+  expect:
+  - The software tools included in our GitHub-owned images are updated weekly
+  - Workflow logs include a link to the preinstalled tools on the exact runner
+  - You can also install additional software on GitHub-hosted runners
+- url: https://github.com/actions/runner-images/blob/main/README.md
+  title: GitHub Actions Runner Images README
+  checked: '2026-12-13'
+  expect:
+  - These labels point towards the newest stable OS version available
+  - users can specify a specific OS version in the yaml file
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa financiera observa que su conjunto de pruebas de integración en Linux pasa el lunes y falla el jueves debido a una discrepancia entre compiladores. El flujo de trabajo utiliza una imagen alojada por GitHub y depende del compilador que esté preinstalado en ese momento. El responsable de lanzamientos necesita encontrar la imagen que realmente se utilizó, estabilizar la cadena de herramientas requerida y decidir si se justifica una imagen personalizada.
+:::
 
 ## Lo que necesita saber
 
@@ -67,20 +93,71 @@ Un segundo servicio tiene 40 trabajos paralelos, cada uno de los cuales dedica v
 
 Ante un fallo inexplicable, conserve pruebas suficientes para reproducirlo: revisión del flujo de trabajo, etiqueta del ejecutor, registro exacto del software incluido en la imagen, versiones de las acciones de configuración y versiones de las herramientas impresas. Compare dos ejecuciones campo por campo. El archivo README actual de runner-images puede explicar la política general, pero no debe sustituir el enlace a la imagen de la ejecución exacta. Si existe un aviso de migración, compruebe si cambió el sistema operativo; si sigue siendo el mismo, revise a continuación la configuración de herramientas y el bloqueo de dependencias.
 
-## Errores comunes
+:::predict Evidencia: la ejecución del lunes usó `ubuntu-24.04` y el enlace de software incluido muestra compiler 13; la ejecución del jueves usó la misma etiqueta de SO, pero muestra compiler 14, y el workflow no tiene un step de configuración del compiler. ¿Qué debe estabilizar primero el equipo?
+Respuesta: selecciona e imprime en el workflow una versión explícita y compatible del compiler; después compara el registro exacto de la imagen y los logs de build. Fijar el SO no fija las herramientas preinstaladas.
+:::
 
+```oca-lab
+{
+  "id": "ghactions-l-030-toolchain-evidence",
+  "type": "branch",
+  "title": "Elegir un toolchain de runner reproducible",
+  "prompt": "Usa los registros sintéticos de ejecución para identificar la entrada que cambió y elegir una corrección proporcionada.",
+  "start": "runs",
+  "nodes": {
+    "runs": {
+      "prompt": "Dos ejecuciones Linux usan la misma revisión de source y `ubuntu-24.04`. El registro de imagen muestra compiler 13 en la ejecución correcta y compiler 14 en la fallida. El workflow depende del compiler preinstalado. ¿Cuál es el mejor paso siguiente?",
+      "choices": [
+        {
+          "label": "Cambia el workflow a `ubuntu-latest` y da por hecho que el compiler volverá a la versión 13.",
+          "verdict": "avoid",
+          "outcome": "El toolchain sigue implícito y puede volver a cambiar.",
+          "explain": "Una etiqueta de SO móvil no selecciona una versión del compiler."
+        },
+        {
+          "label": "Añade una selección explícita de compiler compatible y un step que imprima la versión; después vuelve a ejecutar la misma revisión.",
+          "verdict": "best",
+          "outcome": "La variable clave queda visible y controlada para la comparación.",
+          "explain": "La evidencia apunta a una herramienta preinstalada cambiante, mientras que la etiqueta de SO permanece igual.",
+          "next": "setup-cost"
+        }
+      ]
+    },
+    "setup-cost": {
+      "prompt": "Una flota aparte de 40 jobs repite seis minutos de setup de un SDK con licencia y certificados de sistema. La persona responsable puede mantener parches y releases de imágenes. ¿Qué opción encaja con la evidencia?",
+      "choices": [
+        {
+          "label": "Crea una imagen personalizada para cada workflow que instale una utilidad de línea de comandos pequeña.",
+          "verdict": "avoid",
+          "outcome": "La gestión de imágenes añade coste sin resolver una necesidad repetida a nivel de máquina.",
+          "explain": "Para una única utilidad suele ser más sencillo un step corto de instalación en runtime."
+        },
+        {
+          "label": "Evalúa una imagen personalizada versionada en un larger runner, con un proceso de parches y validación de jobs representativos.",
+          "verdict": "best",
+          "outcome": "El setup repetido a nivel de máquina se puede evaluar frente a costes explícitos de propiedad de la imagen.",
+          "explain": "El workload es repetido y de nivel de sistema, y hay una persona responsable de la imagen."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Tratar `-latest` como una imagen inmutable.** Identifica la imagen más reciente del sistema operativo estable y puede migrar. Fije una versión del sistema operativo cuando sea necesario controlar una migración.
 - **Suponer que fijar el sistema operativo congela los paquetes.** Esto acota la familia de imágenes, pero las herramientas de la imagen siguen recibiendo actualizaciones. Seleccione explícitamente las versiones de las herramientas críticas.
 - **Leer únicamente el README actual del repositorio.** Puede describir un despliegue posterior. Para el diagnóstico forense, utilice el registro `Included Software` de la ejecución.
 - **Instalar una herramienta sin registrar su versión.** Imprima la versión seleccionada y compruebe el origen de instalación para poder comparar fallos posteriores.
 - **Crear una imagen personalizada sin asignarle un responsable.** Las imágenes requieren aplicación de parches y gestión de su ciclo de vida. Defina un responsable y un proceso de validación antes de adoptarla ampliamente.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Localice en una ejecución del flujo de trabajo las pruebas exactas del software preinstalado.
 - Explique por qué pueden cambiar las imágenes de los ejecutores alojados y las etiquetas `-latest`.
 - Seleccione la instalación durante la ejecución para un requisito pequeño o específico de un trabajo.
 - Reconozca que las imágenes personalizadas requieren ejecutores de mayor tamaño y un proceso de mantenimiento de imágenes.
+:::
 
 ## Resumen
 

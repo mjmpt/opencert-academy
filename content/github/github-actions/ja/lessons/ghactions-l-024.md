@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: ja
 id: ghactions-l-024
+exam: github-actions
+objective_ids:
+- gha-actions-5
+lang: ja
 title: アクションの配布モデルを選択する
 summary: 対象ユーザー、アクセスモデル、リリースプロセスに合わせて、パブリック、プライベート、またはMarketplaceでの配布を選びます。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/creating-actions/about-custom-actions
+  title: About custom actions
+  checked: '2026-12-13'
+  expect:
+  - your repository must be public
+  - Actions can run directly on a machine or in a Docker container
+- url: https://docs.github.com/en/actions/creating-actions/publishing-actions-in-github-marketplace
+  title: Publishing actions in GitHub Marketplace
+  checked: '2026-12-13'
+  expect:
+  - action.yml
+  - GitHub Marketplace
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるソフトウェア会社が、標準ラベルを適用し、リリースメタデータを検証するアクションを作成しました。3つのグループがこのアクションの利用を希望しています。同じ組織内のチーム、選ばれたパートナーのリポジトリ、関係のない顧客です。プラットフォーム責任者は、Marketplaceへの掲載によってプライベートコードが公開されたり、パブリックリポジトリによって会社専用の依存関係にアクセスできたりすると想定せず、それぞれの用途に適した配布方法を選ぶ必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -56,22 +81,26 @@ GitHub Marketplaceは、条件を満たすパブリックアクションを見�
 
 インシデント発生時には、失敗した実行で使用された正確なアクション参照を特定してください。何のコードが実行されたかを再現するには、Marketplace上の名前だけでは不十分です。ワークフローファイルと実行メタデータから、リポジトリと参照先を特定できます。タグが移動されていた場合、完全なコミット参照のほうがコードのリビジョンをより確実に記録できます。重要なデプロイワークフローで承認済みの参照を記録し、予期しない変更は再実行前に確認してください。
 
-## よくある落とし穴
+:::predict 証拠: 社内チームは action を必要としており、選定したパートナーリポジトリには制御されたアクセスを許可する一方、無関係な顧客には別の再利用ツールを見つけられるようにしたい。action には社内限定の依存関係がある。対象ごとの境界を明示する配布判断はどれか。
+回答: 社内利用者と選定した利用者には承認済みアクセスを持つプライベートリポジトリを使う。ソースと依存関係が広く公開できる場合に限り、別個の公開 action を公開する。Marketplace の掲載によってプライベート依存関係へのアクセスが付与されるわけではない。
+:::
 
+:::warning よくある落とし穴
 - **再利用にはMarketplaceが必須だと思い込む。** Marketplaceに掲載しなくても、リポジトリ参照を使って再利用できます。
 - **プライベートリポジトリには自動的にアクセスできると考える。** 組織のポリシーと利用者のアクセス権を明示的に確認してください。
 - **パブリックアクションリポジトリに内部情報を公開する。** 機密情報が含まれていないか、ソース、例、エンドポイント、履歴を確認してください。
 - **メタデータをサブディレクトリだけに置いて、自動的にMarketplaceに掲載されると期待する。** Marketplaceの手順に従う場合は、掲載用メタデータをリポジトリのルートに置いてください。
 - **管理された本番依存関係で変動する参照を使用する。** 利用側の固定ポリシーに従い、選択したリビジョンを記録してください。
 - **Marketplaceへの掲載で安全性が認定されると思い込む。** コード、権限、メンテナー、依存関係、リリース履歴を確認してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - プライベートリポジトリを管理された社内再利用に対応付け、利用者のアクセスを検証する。
 - パブリックリポジトリでは、幅広い対象ユーザーがソースを確認できると理解する。
 - パブリックアクションのホスティングとMarketplaceでの発見を区別する。
 - Marketplaceでの公開に必要なルートメタデータを特定する。
 - 公開後もバージョン管理、ドキュメント、保守が必要な理由を説明する。
+:::
 
 ## まとめ
 

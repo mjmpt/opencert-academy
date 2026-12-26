@@ -29,9 +29,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A financial services team allows GitHub Actions to deploy to a vendor-hosted staging API. The vendor accepts traffic only from approved source addresses. The team first adds the published GitHub Actions IP ranges, then discovers that the list is large and changes over time. The network engineer must select a sustainable runner network design and verify that the allow list protects the intended direction of traffic.
+:::
 
 ## What you need to know
 
@@ -109,22 +109,26 @@ If the team instead uses standard hosted runners, it can retrieve the current Ac
 
 For Azure VNET injection, plan the subnet for maximum job concurrency and required address headroom. Connect the runner group to the intended network configuration, then verify private DNS and routes to the target. Do not add a public static IP allow rule as a substitute for private routing. GitHub's documented model uses VNET network policy and dynamic addresses for this configuration.
 
-## Common pitfalls
+:::predict Evidence: a vendor firewall requires a stable public source address, but standard GitHub-hosted Actions ranges are shared and change over time; the target is public staging. Which network design and verification fit the requirement?
+Answer: use an eligible larger runner with a configured static range or a self-hosted runner behind controlled NAT, restrict runner-group access, and confirm the source address seen in vendor firewall logs.
+:::
 
+:::warning Common pitfalls
 - Confusing a GitHub enterprise IP allow list with a vendor firewall allow list. Identify who receives the connection before changing either rule.
 - Treating the `actions` ranges from `GET /meta` as dedicated to one repository. The ranges are shared and can change.
 - Assuming all hosted Linux jobs originate from Azure. Eligible multi-cloud jobs may use another cloud provider.
 - Assuming Azure VNET private networking gives a static public IP. GitHub documents dynamic addresses for that mode.
 - Believing a static source address authenticates workflow code. Restrict runner group access and protect deployment identity separately.
 - Opening inbound ports to make a runner work. Diagnose its required outbound endpoints and restrict ingress.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish source egress allow lists from rules that restrict access to GitHub itself.
 - Choose static larger-runner ranges or controlled self-hosted egress when a stable source is required.
 - Recognize the broad, shared, changing nature of standard hosted runner IP ranges.
 - Select private networking when the requirement is private resource reachability and segmentation.
 - Pair network controls with runner group, environment, and token permissions.
+:::
 
 ## Summary
 

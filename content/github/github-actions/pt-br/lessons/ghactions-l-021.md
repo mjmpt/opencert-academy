@@ -1,15 +1,39 @@
 ---
-exam: github-actions
-lang: pt-br
 id: ghactions-l-021
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-actions-2
+lang: pt-br
 title: Diagnostique falhas em ações personalizadas começando pelo executor
-summary: Rastreie uma ação personalizada com falha por metadados, configuração do ambiente de execução, entradas, execução
-  e logs.
+summary: Rastreie uma ação personalizada com falha por metadados, configuração do ambiente de execução, entradas, execução e logs.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/how-tos/troubleshoot-workflows
+  title: Troubleshooting workflows (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Each workflow run generates activity logs
+  - workflow execution involves any issues seen after the workflow was triggered
+- url: https://docs.github.com/en/actions/how-tos/monitor-workflows/enable-debug-logging
+  title: Enabling debug logging (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Step debug logging increases the verbosity
+  - runner diagnostic logging provides additional log files
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe de lançamento adiciona uma ação JavaScript que marca uma compilação e publica um resumo. Ela funciona em um repositório de teste, mas a execução de produção falha. O engenheiro de plantão precisa identificar se o GitHub carregou a ação, iniciou seu ambiente de execução ou recebeu um erro do código, mantendo o token de publicação fora dos logs.
+:::
 
 ## O que você precisa saber
 
@@ -77,21 +101,31 @@ Para uma ação remota com falha, inspecione a referência `uses` e a disponibil
 | A entrada está vazia | Contrato de quem chama ou validação | Chaves `with`, ID da entrada, validação da ação |
 | Uma etapa posterior não tem um valor | Transferência de saída | ID da saída, resultado da ação, referência ao ID da etapa |
 
-## Armadilhas comuns
+### Diagnóstico guiado: diferenciar o carregamento do pacote da falha no código da action
 
+O primeiro erro localiza o limite provável. Se o log diz Cannot find module antes de a action imprimir sua primeira mensagem da aplicação, compare runs.main com o pacote enviado e verifique se as dependências estão empacotadas. Se a action imprime um erro de validação dizendo que o nome da tag está vazio, o ponto de entrada provavelmente iniciou; inspecione o mapeamento with do chamador e o ID exato da entrada. Se uma etapa posterior não encontra uma saída, compare o identificador de saída do produtor com a referência do consumidor antes de alterar o runtime.
+
+Registre a execução exata, o commit, o runner, a referência da action e a primeira linha com falha. Oculte os segredos em vez de compartilhar um despejo amplo do ambiente. Habilite diagnósticos de etapa ou runner somente quando os logs comuns deixarem uma lacuna específica: uma mensagem de validação da action pede inspeção do código ou da entrada, enquanto um job que nem inicia requer evidências do runner. As configurações de diagnóstico aumentam os detalhes operacionais; limite o acesso e desative as configurações temporárias depois da coleta.
+
+:::predict Evidência: a etapa publish-tag falha com Cannot find module antes da primeira mensagem da aplicação, e os metadados apontam runs.main para dist/index.js. Qual limite deve ser verificado primeiro e que observação apontaria, em vez disso, para validação de entrada?
+Verifique se o pacote exato da action incluído no commit contém dist/index.js e se as dependências importadas estão empacotadas ou disponíveis. Uma mensagem de validação informando que o nome da tag está vazio indicaria que o ponto de entrada provavelmente iniciou; nesse caso, compare a chave with do chamador com a leitura da entrada pela action.
+:::
+
+:::warning Armadilhas comuns
 - **Ler apenas a última linha vermelha.** A causa raiz costuma aparecer antes. Comece pelo primeiro erro e preserve o contexto ao redor.
 - **Presumir que o código da ação foi executado.** Um erro de carregamento ou configuração do ambiente de execução pode ocorrer antes do ponto de entrada. Procure um marcador de log da aplicação antes de depurar a lógica de negócio.
 - **Alterar o fluxo de trabalho e a ação ao mesmo tempo.** Altere um limite por vez para que a nova execução teste uma hipótese clara.
 - **Imprimir todo o ambiente.** Isso pode revelar segredos. Registre apenas o nome ou estado específico e não confidencial da entrada necessário para diagnosticar o defeito.
 - **Ativar o diagnóstico do executor para um erro de digitação na entrada.** Use logs que correspondam à camada suspeita. Os logs dos processos do executor servem para investigar o comportamento do executor.
 - **Tratar um teste local bem-sucedido como prova do pacote publicado.** Verifique se a referência real contém os arquivos do ambiente de execução e as dependências usados na integração contínua.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Diferencie falhas de acionamento, atribuição do executor, carregamento da ação, ambiente de execução, entrada e saída subsequente.
 - Localize os campos de metadados que selecionam um ambiente de execução JavaScript e um arquivo de entrada.
 - Escolha o registro de depuração das etapas ou o diagnóstico do executor de acordo com o limite da falha.
 - Use os logs da execução como evidência, protegendo os segredos e restringindo a alteração investigada.
+:::
 
 ## Resumo
 

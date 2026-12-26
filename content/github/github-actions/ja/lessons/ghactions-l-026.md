@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: ja
 id: ghactions-l-026
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-enterprise-1
+lang: ja
 title: 組織全体で共有ワークフローを統制する
 summary: 組織ポリシーとリポジトリアクセスを設定し、明確な境界の範囲内で共有自動化を再利用できるようにします。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization
+  title: Disabling or limiting GitHub Actions for your organization
+  checked: '2026-12-13'
+  expect:
+  - You can enable, disable, and limit GitHub Actions for an organization
+  - organization owners can enable, disable, and limit GitHub Actions
+- url: https://docs.github.com/en/actions/how-tos/reuse-automations/share-with-your-organization
+  title: Sharing actions and workflows with your organization
+  checked: '2026-12-13'
+  expect:
+  - You can share an action or reusable workflow with your organization without publishing the action or workflow publicly
+  - To grant access to other private repositories in the organization
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある医療ソフトウェア組織は、デプロイワークフローをプライベートなプラットフォームリポジトリに保管しています。製品チームは承認済みのワークフローを呼び出す必要があります。一方、セキュリティチームは外部アクションを限定された一覧に制限する必要があります。あるチームから、ワークフローファイルは有効なのに呼び出しに失敗するという報告がありました。プラットフォーム管理者は、組織ポリシーとプライベートワークフローリポジトリの共有設定を区別する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -69,22 +94,26 @@ jobs:
 
 コンポーネントが不要になったら、そのアクセス許可を削除し、呼び出し元をメンテナンスされている代替コンポーネントに更新します。その後、古い許可リストのルールがないか組織ポリシーを確認します。リポジトリ、コンポーネントのパス、サポート対象の ref、担当チーム、レビュー日を簡潔に記録してください。これにより、後の監査やインシデント対応を迅速に進められます。
 
-## よくある落とし穴
+:::predict 証拠: 組織ポリシーでは組織所有 action のみ許可されている。レビュー済みベンダー action が 一つ必要であり、プライベート共有 action リポジトリは社内の 二つのリポジトリだけに提供する必要がある。管理者は何を変更すべきか。
+回答: レビュー後、ベンダーに対する範囲の狭い例外を追加する。プライベートコンポーネントへのアクセスは、サポートされるアクセス設定の下で、対象の組織またはリポジトリだけに許可する。
+:::
 
+:::warning よくある落とし穴
 - **呼び出し元のファイルだけを変更する。** 有効な `uses` 行があっても、組織またはエンタープライズのポリシーを回避することはできません。参照を編集する前に、実効設定を確認してください。
 - **プライベートなら呼び出し元がアクセスできないと思い込む。** アクセス許可により取得が可能になり、外部コラボレーターが実行ログを閲覧できる場合があります。間接的な可視性の経路を確認してください。
 - **必要以上に広い範囲にアクセスを許可する。** 対象の組織またはエンタープライズに共有し、呼び出し元を確認してください。
 - **ブロックされた依存関係を解決するために、すべての公開アクションを許可する。** ポリシーで認められている場合は、レビュー済みの範囲を限定した許可リスト項目を使用してください。
 - **テンプレートと再利用可能なワークフローを混同する。** テンプレートは独立したコピーを作成します。再利用可能なワークフローは実行中に呼び出され、一元的にメンテナンスされます。
 - **エンタープライズによる上書きを見落とす。** 組織の制御は、組織より上位のレベルで制約される場合があります。ローカルで例外を試みる前に、実効ポリシーの所有者を確認してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 組織のアクションポリシーと、プライベートコンポーネントの共有アクセスを区別する。
 - 他のリポジトリにプライベートワークフローへのアクセスを許可するリポジトリ設定を特定する。
 - エンタープライズポリシーが組織設定をどのように制約するか説明する。
 - 再利用の境界に応じて、再利用可能なワークフロー、カスタムアクション、リポジトリテンプレートから選択する。
 - プライベートな自動化を共有するときに、ワークフローのログとスコープが限定されたダウンロードアクセスを考慮する。
+:::
 
 ## まとめ
 

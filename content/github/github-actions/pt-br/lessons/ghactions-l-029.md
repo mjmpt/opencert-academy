@@ -1,15 +1,40 @@
 ---
-exam: github-actions
-lang: pt-br
 id: ghactions-l-029
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-enterprise-4
+lang: pt-br
 title: Grupos de executores como limite de acesso
-summary: Restrinja os grupos de executores a repositórios aprovados e use o estado e os logs dos executores para isolar falhas
-  de agendamento, conectividade e serviço.
+summary: Restrinja os grupos de executores a repositórios aprovados e use o estado e os logs dos executores para isolar falhas de agendamento,
+  conectividade e serviço.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/manage-access
+  title: Managing access to self-hosted runners using groups
+  checked: '2026-12-13'
+  expect:
+  - You can use policies to limit access to self-hosted runners
+  - Assign a policy for repository access
+- url: https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/monitor-and-troubleshoot
+  title: Monitoring and troubleshooting self-hosted runners
+  checked: '2026-12-13'
+  expect:
+  - 'Idle: The runner is connected to GitHub and is ready to execute jobs'
+  - 'Offline: The runner is not connected to GitHub'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa de software médico mantém um conjunto de executores auto-hospedados que pode acessar uma rede de testes com registros sintéticos de pacientes. O fluxo de trabalho de um novo repositório permanece na fila, enquanto um desenvolvedor pede para adicionar todos os repositórios ao grupo por conveniência. A equipe da plataforma deve conceder apenas o acesso necessário e, em seguida, distinguir uma negação por política de um executor indisponível.
+:::
 
 ## O que você precisa saber
 
@@ -54,20 +79,34 @@ Em seguida, um segundo repositório informa que o mesmo fluxo de trabalho está 
 
 Em outro dia, o trabalho aprovado permanece na fila, embora o repositório esteja listado. O responsável verifica os rótulos dos executores e percebe que a única máquina tem o rótulo personalizado solicitado, mas está offline. A resposta é inspecionar o host do executor, seu serviço e seu caminho de rede, e não adicionar mais repositórios ao grupo. Se o estado for ocioso e o trabalho continuar aguardando, compare todos os requisitos de `runs-on` com os rótulos registrados e verifique se o grupo está disponível no nível da organização do repositório. Registre o estado observado e a alteração feita no chamado do incidente.
 
-## Erros comuns
+### Evidências antes de alterar o acesso
 
+Uma solicitação de runner deve incluir o repositório, o workflow, os rótulos, o alcance da rede e a finalidade de negócio. “O job está na fila” não comprova que a política do grupo está errada. No exemplo, a pessoa responsável pela plataforma verifica separadamente a lista de repositórios selecionados e o estado do runner. Isso evita que uma alteração de política substitua o diagnóstico de um host offline. A pessoa responsável também registra qual nível controla o grupo. O compartilhamento pelo enterprise pode adicionar uma restrição superior que a organização não consegue substituir localmente.
+
+Um ticket útil registra o estado inicial e a alteração pretendida. Inclua o slug do repositório, nome do grupo, política de acesso atual, rótulos solicitados, estado do runner e URL do job. Se o acesso for aprovado, registre quem aprovou e por que esse repositório precisa da rede isolada. Se for negado, indique um pool de runners com limite adequado para que o solicitante ainda possa executar builds comuns. Após uma alteração, verifique tanto o caminho permitido quanto um caminho representativo que deve ser negado. A segunda verificação ajuda a detectar uma configuração acidental para todos os repositórios ou uma política de enterprise mais ampla do que o previsto.
+
+O acesso ao grupo de runners não é um projeto completo de isolamento. Um workflow em um repositório autorizado ainda pode executar código com acesso ao workspace e à rede do runner. Limite o host do runner aos segmentos de rede necessários, evite armazenar nele credenciais sem relação e inclua o acesso de gravação ao repositório na revisão de confiança. Em repositórios públicos, workflows de forks exigem atenção especial porque colaboradores podem propor alterações. O acesso administrativo deve seguir os controles da organização para contribuições confiáveis e infraestrutura self-hosted.
+
+Quando um job estiver na fila, inspecione o valor exato de `runs-on` e compare todos os rótulos solicitados com os rótulos do runner. Depois verifique se o runner está online e ocioso e confirme a autorização do repositório para o grupo. Altere uma condição relevante por vez e tente novamente com um workflow controlado. Essa sequência registra uma causa e uma resolução úteis no incidente, em vez de apenas anotar que o job acabou sendo executado.
+
+:::predict Evidência: `octo-org/payments-deploy` aparece entre os repositórios selecionados para `integration-network`; o único runner correspondente está offline e o job na fila solicita `self-hosted`, `linux` e `integration`. O que a pessoa responsável deve investigar primeiro e que evidência justificaria ampliar o acesso aos repositórios?
+Resposta: investigue o serviço do host e o caminho de rede, pois o repositório já está autorizado e o runner correspondente está offline. Amplie o acesso somente se outro repositório tiver uma necessidade aprovada e a política do grupo for o bloqueio observado.
+:::
+
+:::warning Erros comuns
 - **Tratar rótulos como controles de acesso.** Os rótulos selecionam executores compatíveis, enquanto as políticas dos grupos limitam quais repositórios ou fluxos de trabalho podem usá-los. Verifique ambos.
 - **Deixar executores sensíveis no grupo padrão.** O registro pode colocar um executor no grupo padrão quando nenhum grupo é especificado. Revise o posicionamento durante a integração.
 - **Conceder acesso a todos os repositórios para esvaziar a fila rapidamente.** Primeiro, identifique o repositório necessário e revise o limite de confiança do código. O acesso amplo aumenta o número de pessoas que podem executar código de fluxo de trabalho na máquina.
 - **Depurar o código do fluxo de trabalho enquanto o executor está offline.** Confirme o estado e a conectividade do serviço antes de interpretar um trabalho que nunca começou.
 - **Excluir um grupo antes de esvaziá-lo.** Primeiro, mova ou remova os executores registrados e, em seguida, remova o grupo vazio.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Diferencie a política de repositórios do grupo de executores dos rótulos do executor e das permissões do fluxo de trabalho.
 - Determine se um trabalho na fila aponta para acesso ao grupo, correspondência de rótulos ou disponibilidade do executor.
 - Use o estado do executor e o log do trabalho para separar falhas de conectividade de falhas em etapas.
 - Escolha uma política restrita de repositórios selecionados para um conjunto de executores sensível.
+:::
 
 ## Resumo
 

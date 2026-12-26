@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: es
 id: ghactions-l-007
+exam: github-actions
+objective_ids:
+- gha-author-7
+lang: es
 title: Lea el contexto del flujo de trabajo y fije sus dependencias
 summary: Use los metadatos de ejecución en la etapa adecuada del flujo de trabajo y estabilice las referencias a las acciones.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/contexts
+  title: Contexts reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - The github context contains information about the workflow run and the event that triggered the run
+  - You can use most contexts at any point in your workflow
+- url: https://docs.github.com/en/actions/reference/security/secure-use
+  title: Secure use reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Pin actions to a full-length commit SHA
+  - Pin references to actions to a commit SHA in your workflow files
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## Escenario
-
+:::brief Escenario
 Un minorista regional ejecuta un flujo de trabajo de implementación después de inserciones y solicitudes de incorporación de cambios. Un registro de publicación debe identificar la confirmación y la rama que activaron el flujo, incluso cuando se fusiona una solicitud de incorporación de cambios. Una revisión de seguridad también detectó acciones referenciadas mediante etiquetas de versión que se pueden mover, por lo que el equipo necesita metadatos fiables y controles de dependencias antes de implementar en producción.
+:::
 
 ## Lo que necesita saber
 
@@ -73,22 +98,26 @@ Un registro de implementación debe permitir vincular la publicación de la apli
 
 La fijación de la acción es un control independiente. Confirme que el archivo contiene el SHA revisado y que ninguna otra invocación siga usando una etiqueta flotante. Si el repositorio adopta un archivo de bloqueo de dependencias, asegúrese de que se actualice en el mismo cambio revisado y de que las llamadas de flujo de trabajo requeridas estén fijadas según las reglas documentadas. Una ejecución correcta solo demuestra que esta ejecución se completó; no establece que el código fuente de una acción sea confiable ni que las actualizaciones futuras sigan siendo seguras.
 
-## Errores comunes
+:::predict Evidencia: production solo se despliega en un push donde `github.ref` es `refs/heads/main`; las pull requests también ejecutan el workflow y checkout usa actualmente una etiqueta de action móvil. ¿Qué comprobaciones mantienen deliberados el registro de ejecución y el source de la action?
+Respuesta: limita el despliegue con el nombre del evento y el ref completo de la rama, registra solo los metadatos necesarios de ejecución, como `github.sha`, y sustituye la etiqueta móvil de la action por un SHA completo de commit revisado del repositorio previsto.
+:::
 
+:::warning Errores comunes
 - **Tratar `github.ref` como un nombre de rama abreviado.** Compare la referencia completa y el tipo de evento para gestionar deliberadamente las etiquetas y las referencias de solicitudes de incorporación de cambios.
 - **Suponer que `github.sha` siempre significa la confirmación principal de un colaborador.** Interprételo según el evento que activó el flujo y capture el SHA principal por separado cuando la auditoría lo requiera.
 - **Confundir el ID de ejecución con la identidad del origen.** Mantenga el SHA de confirmación en el registro de implementación; el ID de ejecución identifica la ejecución del flujo de trabajo.
 - **Imprimir todo el contexto durante la depuración.** Seleccione los campos necesarios y evite exponer tokens o datos de eventos no confiables.
 - **Fijar a un SHA copiado de una bifurcación no relacionada.** Verifique su origen de repositorio y revise el código fuente correspondiente.
 - **Dejar una fijación obsoleta para siempre.** Programe actualizaciones revisadas para poder adoptar deliberadamente las correcciones y las versiones compatibles.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Seleccione una propiedad de contexto que responda a una pregunta sobre la ejecución, el evento, la rama, la revisión o el ejecutor.
 - Explique por qué la disponibilidad de contextos varía según la clave del flujo de trabajo y la etapa de ejecución.
 - Interprete las referencias de ramas, etiquetas, solicitudes de incorporación de cambios y ramas de destino de solicitudes de incorporación de cambios según el evento.
 - Distinga los identificadores de ejecución y los números de intento de la identidad de la confirmación.
 - Elija la fijación mediante SHA de confirmación completo para mantener estable el código de la acción y explique la revisión necesaria para actualizarlo.
+:::
 
 ## Resumen
 

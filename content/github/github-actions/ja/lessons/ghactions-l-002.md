@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: ja
 id: ghactions-l-002
+exam: github-actions
+objective_ids:
+- gha-author-2
+lang: ja
 title: 再利用可能なワークフローに型付き入力とシークレットを渡す
 summary: ディスパッチ入力と再利用可能なワークフローの契約を定義し、リリース設定と認証情報を明示します。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
+  title: Events that trigger workflows (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Workflow triggers are events that cause a workflow to run
+  - You can configure your workflows to run when specific activity on GitHub happens
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  title: Workflow syntax for GitHub Actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - A workflow is a configurable automated process made up of one or more jobs
+  - You must create a YAML file to define your workflow configuration
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるソフトウェア会社には、同じ署名済みパッケージ形式をリリースする製品リポジトリが6つあります。各リポジトリには手動リリースワークフローが必要ですが、セキュリティチームは署名手順を1つの中央ワークフローで管理したいと考えています。呼び出し元は、実装を各リポジトリに複製せずに、リリースチャネルと署名用認証情報を渡す必要があります。リリースに失敗した場合、呼び出し元が選択した値と、呼び出されたワークフローの契約をたどって原因を特定できる必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -103,21 +128,72 @@ jobs:
 
 呼び出し元で失敗した場合は、順番に契約を診断します。呼び出されるファイルで `workflow_call` が宣言されていること、`uses` が正しいリポジトリパスと参照先を示していること、必須入力がすべて宣言された型になっていることを確認します。次に、想定した名前でシークレットが渡されているかを確認します。最後に、ジョブの権限と環境保護を調べます。この順序で確認すると、構文の問題、値の不足、ポリシーによるブロックを切り分けられます。
 
-## よくある落とし穴
+:::predict 証拠: 六つのリポジトリが `channel` を `workflow_dispatch` の選択肢から渡して共有の `workflow_call` ワークフローを呼び出している。呼び出されるジョブでは `signing_key` が必須と宣言されているが、ある呼び出し元では値が空だと報告されている。メンテナーは何を調べるべきか。
+回答: 呼び出し元の `secrets.signing_key` の対応付けを、呼び出されるワークフローで宣言されたシークレット名と照合し、意図したスコープにシークレットが存在することを確認する。認証情報を表示したり、広範に継承させたりしない。
+:::
 
+```oca-lab
+{
+  "id": "ghactions-l-002-reusable-contract",
+  "type": "branch",
+  "title": "再利用可能なリリース契約をたどる",
+  "prompt": "合成したリリース呼び出しとシークレット宣言を使う。設定と認証情報をそれぞれ意図した経路に置く。",
+  "start": "call",
+  "nodes": {
+    "call": {
+      "prompt": "呼び出し元には型付きの `channel` 選択肢があり、`publish.yml` をジョブとして呼び出している。`channel` は `with` を通じて、署名用認証情報は `secrets` を通じて渡している。どの契約形式が有効か。",
+      "choices": [
+        {
+          "label": "`uses` を使ってワークフローをジョブとして呼び出し、通常の値は `with` の下で対応付け、名前付き認証情報は `secrets` の下で対応付ける。",
+          "verdict": "best",
+          "outcome": "呼び出し元と再利用可能なワークフローの間に、明示的でレビュー可能なインターフェースができる。",
+          "explain": "再利用可能なワークフロー呼び出しはジョブ境界であり、ステップの呼び出しではない。",
+          "next": "secret"
+        },
+        {
+          "label": "再利用可能なワークフローをステップとして呼び出し、両方の値を `env` に置く。",
+          "verdict": "avoid",
+          "outcome": "呼び出し元が、サポートされている再利用可能なワークフローの呼び出し形式を使っていない。",
+          "explain": "呼び出されるワークフローは、ジョブレベルで `uses`、`with`、`secrets` を使って呼び出す。"
+        }
+      ]
+    },
+    "secret": {
+      "prompt": "呼び出されるワークフローは `signing_key` を必須シークレットとして宣言しているが、リリースジョブには空の値が渡る。呼び出し元は `PACKAGE_SIGNING_KEY` を別のキー名で対応付けている。次に何を確認すべきか。",
+      "choices": [
+        {
+          "label": "呼び出し元の値を宣言済みの `signing_key` に対応付け、そのシークレットが意図したスコープにあることを確認し、ログには出さない。",
+          "verdict": "best",
+          "outcome": "値を露出せずに、名前付きシークレットの契約を満たせる。",
+          "explain": "必須宣言があっても、設定されたシークレットに値が入っているとは限らない。"
+        },
+        {
+          "label": "利用可能なすべての認証情報に `secrets: inherit` を使い、不一致を調べるため値を表示する。",
+          "verdict": "avoid",
+          "outcome": "不要な認証情報まで利用可能になり、シークレットが露出する。",
+          "explain": "必要なシークレットだけを名前で渡し、決して表示しない。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **再利用可能なワークフローをステップとして呼び出す。** `uses` を使ってジョブとして呼び出し、`with` と `secrets` はジョブレベルで指定します。
 - **習慣的にすべてのシークレットを渡す。** 継承が正当化され、適切に管理されている場合を除き、ワークフローに必要な認証情報だけを名前で指定します。
 - **`required: true` が空でないシークレットを保証すると考える。** 呼び出し境界で宣言を確認しますが、シークレットストアの値は確認しません。
 - **自由形式の入力をシェル行に埋め込む。** 許可される値を検証し、引用符で囲んだ環境変数を通じてデータを渡します。
 - **再利用可能なファイルを入れ子のディレクトリに置く。** `.github/workflows` の直下に保存します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 再利用可能なワークフローの宣言側と呼び出し側を見分ける。
 - 入力の型と、`with` を使った値の受け渡しを対応付ける。
 - シークレットを意図的に渡し、継承したシークレットの影響を説明する。
 - 環境保護が呼び出されるワークフロー内のジョブに適用されることを理解する。
 - 宣言の欠落、型の不一致、シークレットの欠落、保護ルールのいずれかに失敗の原因をたどる。
+:::
 
 ## まとめ
 

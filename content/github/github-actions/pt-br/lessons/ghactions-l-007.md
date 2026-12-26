@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: pt-br
 id: ghactions-l-007
+exam: github-actions
+objective_ids:
+- gha-author-7
+lang: pt-br
 title: Leia o contexto do fluxo de trabalho e fixe suas dependências
 summary: Use os metadados de execução na etapa correta do fluxo de trabalho e torne estáveis as referências às ações.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/contexts
+  title: Contexts reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - The github context contains information about the workflow run and the event that triggered the run
+  - You can use most contexts at any point in your workflow
+- url: https://docs.github.com/en/actions/reference/security/secure-use
+  title: Secure use reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Pin actions to a full-length commit SHA
+  - Pin references to actions to a commit SHA in your workflow files
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma varejista regional executa um fluxo de trabalho de implantação após envios de alterações e solicitações de pull. Um registro de lançamento deve identificar o commit e a ramificação que acionaram a execução, inclusive quando uma solicitação de pull é mesclada. Uma análise de segurança também constatou que as ações eram referenciadas por etiquetas de versão que podem ser movidas, portanto a equipe precisa de metadados confiáveis e controles de dependências antes da implantação em produção.
+:::
 
 ## O que você precisa saber
 
@@ -73,22 +98,26 @@ Um registro de implantação deve permitir associar o lançamento do aplicativo 
 
 A fixação da ação é um controle independente. Confirme se o arquivo contém o SHA revisado e se nenhuma outra invocação ainda usa uma etiqueta flutuante. Se o repositório adotar um arquivo de bloqueio de dependências, garanta que ele seja atualizado na mesma alteração revisada e que as chamadas exigidas a fluxos de trabalho estejam fixadas de acordo com as regras documentadas. Uma execução bem-sucedida só comprova que essa execução foi concluída; não estabelece que a origem de uma ação é confiável ou que futuras atualizações continuarão seguras.
 
-## Armadilhas comuns
+:::predict Evidência: a produção é implantada somente em um push no qual `github.ref` é `refs/heads/main`; os pull requests também executam o workflow e o checkout atualmente usa uma tag móvel de action. Quais verificações tornam deliberados o registro da execução e a origem do código da action?
+Resposta: condicione a implantação ao nome do evento e à referência completa do branch, registre apenas metadados necessários da execução, como `github.sha`, e substitua a tag móvel da action por um SHA de commit completo, revisado e pertencente ao repositório pretendido.
+:::
 
+:::warning Armadilhas comuns
 - **Tratar `github.ref` como o nome curto de uma ramificação.** Compare a referência completa e o tipo de evento para tratar ramificações, etiquetas e referências de solicitações de pull deliberadamente.
 - **Supor que `github.sha` sempre significa o commit principal do colaborador.** Interprete-o de acordo com o evento que iniciou a execução e capture o SHA principal separadamente quando a auditoria exigir.
 - **Confundir o ID da execução com a identidade da origem.** Mantenha o SHA do commit no registro de implantação; o ID identifica a execução do fluxo de trabalho.
 - **Imprimir todo o contexto durante a depuração.** Selecione os campos necessários e evite expor o token ou dados de eventos não confiáveis.
 - **Fixar em um SHA copiado de uma bifurcação sem relação.** Verifique sua origem no repositório e analise o código-fonte correspondente.
 - **Deixar uma fixação obsoleta para sempre.** Agende atualizações revisadas para que correções e lançamentos compatíveis possam ser adotados deliberadamente.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Selecionar uma propriedade de contexto que responda a uma pergunta sobre execução, evento, ramificação, revisão ou executor.
 - Explicar por que a disponibilidade de contextos varia conforme a chave e a etapa de execução do fluxo de trabalho.
 - Interpretar referências de ramificação, etiqueta, solicitação de pull e ramificação de destino da solicitação de pull de acordo com o evento.
 - Distinguir identificadores e números de tentativa de execução da identidade do commit.
 - Escolher a fixação por SHA completo de commit para estabilizar o código da ação e explicar a revisão necessária para atualizações.
+:::
 
 ## Resumo
 

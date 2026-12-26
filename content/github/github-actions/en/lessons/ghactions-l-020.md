@@ -36,9 +36,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software team has three repositories that repeat the same release-note checks. One check needs only shell commands already present on the runner. A second requires a specific system library, while a third calls GitHub APIs and must run on Linux, macOS, and Windows. The platform engineer must choose action types that package each requirement appropriately without treating every repeated step as the same implementation problem.
+:::
 
 ## What you need to know
 
@@ -103,21 +103,78 @@ Before sharing the action, the engineer reviews the boundary between caller and 
 
 The workflow reference uses a local path when the action lives in the same repository, or an owner/repository reference when it is published separately. Consumers should know whether they are invoking a workflow step bundle or code running in a runtime environment. When investigating a failing run, inspect the action type and metadata first, then inspect the relevant entry point, Dockerfile, or composite steps.
 
-## Common pitfalls
+### Worked diagnostic: match the package to the runtime boundary
 
+The three release-note checks in the scenario have different boundaries. Reusing existing shell commands on the selected runner fits a composite action; the caller still supplies the runner and the composite runs its steps there. A system-library check that needs a bundled Linux environment fits a Docker action, but it cannot cover Windows or macOS matrix variants. An API annotator intended for all three hosted operating systems fits a JavaScript action when its packaged code does not rely on extra binaries being present.
+
+Do not choose JavaScript merely because it is described as faster. If an action depends on a native program that is not consistently installed on all target images, selecting JavaScript does not install that program. Likewise, do not choose Docker for a cross-platform matrix when the lesson's stated platform constraint limits Docker actions to Linux runners. Validate the metadata and the actual package entry point for the selected type.
+
+:::predict Evidence: the team repeats three shell steps that already work on its runners, needs a system library available only in a bundled Linux image, and has an API annotator that must run on Ubuntu, Windows, and macOS without extra binary assumptions. Which action type fits each requirement?
+Use a composite action for the repeated runner steps, a Docker container action for the system library on Linux, and a JavaScript action for the cross-platform API annotator. The caller still selects a runner for the composite action, Docker does not cover the Windows and macOS variants, and JavaScript is suitable here because the annotator avoids extra binary dependencies.
+:::
+
+```oca-lab
+{
+  "id": "gha-020-action-type-selection",
+  "type": "branch",
+  "title": "Choose an action type for each runtime need",
+  "prompt": "Synthetic team evidence: repeated shell commands already work on each selected runner; another check needs a system library bundled in a Linux environment; an API annotator must run on Ubuntu, Windows, and macOS without extra binary assumptions. Choose a type for the repeated steps, then the cross-platform API logic.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Which type fits the repeated shell sequence that should run on the caller-selected runner?",
+      "choices": [
+        {
+          "label": "A Docker action, because every reusable action needs its own environment.",
+          "verdict": "avoid",
+          "outcome": "Docker adds a container boundary and is limited to Linux runners in this lesson.",
+          "explain": "Do not add an OS image when existing runner tools already meet the need."
+        },
+        {
+          "label": "A composite action that packages the existing workflow steps.",
+          "verdict": "best",
+          "outcome": "The composite groups steps while the outer job continues to select its runner.",
+          "explain": "Use a composite when the reusable unit is a sequence of runner steps.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Which type fits the API annotator across Ubuntu, Windows, and macOS with no extra binary assumptions?",
+      "choices": [
+        {
+          "label": "A JavaScript action with packaged pure JavaScript.",
+          "verdict": "best",
+          "outcome": "The supplied constraints match the documented cross-platform JavaScript fit.",
+          "explain": "Confirm that the runtime package contains what the action imports."
+        },
+        {
+          "label": "A Docker container action in every matrix variant.",
+          "verdict": "avoid",
+          "outcome": "Docker actions run only on Linux runners and cannot satisfy the Windows and macOS variants.",
+          "explain": "Respect the platform boundary when choosing the action type."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Choosing Docker for a cross-platform job.** Docker container actions require Linux runners, so isolate them to Linux or use another design.
 - **Assuming a composite action supplies an image.** It packages steps, and those steps still depend on runner tools.
 - **Relying on external binaries in portable JavaScript.** Use pure JavaScript or explicitly constrain and provision the runtime environment.
 - **Treating `required: true` as runtime validation.** Check inputs in action code and return a clear error for invalid values.
 - **Pointing metadata at an unbundled entry point.** Confirm the declared main file exists in the packaged action.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify JavaScript, Docker container, and composite actions from their `runs` metadata.
 - Choose composite actions to bundle workflow steps that run on the host runner.
 - Choose JavaScript for packaged code that should execute directly across supported hosted platforms.
 - Apply the Linux-only constraint when selecting Docker container actions.
 - Explain how the metadata YAML defines inputs, outputs, and execution configuration.
+:::
 
 ## Summary
 

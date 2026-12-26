@@ -1,15 +1,40 @@
 ---
-exam: github-actions
-lang: pt-br
 id: ghactions-l-016
+exam: github-actions
+objective_ids:
+- gha-consume-4
+lang: pt-br
 title: Diagnosticar execuções de fluxos de trabalho, registros e artefatos
-summary: Navegue de um resumo de execução até os registros de trabalhos e etapas e, em seguida, recupere e avalie artefatos
-  considerando a execução e o contexto de retenção.
+summary: Navegue de um resumo de execução até os registros de trabalhos e etapas e, em seguida, recupere e avalie artefatos considerando a execução
+  e o contexto de retenção.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/how-tos/monitor-workflows/use-workflow-run-logs
+  title: Using workflow run logs
+  checked: '2026-12-13'
+  expect:
+  - view, search, and download the logs for each job
+  - If the run failed, you can view and search the build logs
+- url: https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts
+  title: Downloading workflow artifacts
+  checked: '2026-12-13'
+  expect:
+  - You can download archived artifacts before they automatically expire
+  - By default, GitHub stores build logs and artifacts for 90 days
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe de aplicativos financeiros recebe um relato de que seu fluxo de trabalho noturno falhou depois de produzir um pacote de teste assinado. O engenheiro de plantão precisa localizar a etapa que falhou, distinguir a tentativa atual das tentativas anteriores e recuperar o pacote para uma investigação de lançamento. O repositório tem vários fluxos de trabalho com nomes semelhantes, portanto identificar a execução correta é importante antes de compartilhar registros ou artefatos.
+:::
 
 ## O que você precisa saber
 
@@ -65,22 +90,79 @@ Se a seção de artefatos estiver vazia, o engenheiro verifica o arquivo do flux
 
 Ao compartilhar evidências, o engenheiro copia um link permanente para a linha do registro com falha e anota o ID da execução, o trabalho, a tentativa, o commit e o nome do artefato. Um link pode agilizar a análise, mas não concede acesso. Para um revisor externo do incidente, a equipe segue seu processo de acesso em vez de colocar registros brutos ou pacotes em um local público não aprovado. Os registros podem conter detalhes operacionais, portanto o escopo do compartilhamento deve corresponder ao público do incidente.
 
-## Armadilhas comuns
+### Diagnóstico guiado: preservar o limite entre tentativas
 
+O alerta de release identifica a execução 8123456789, o job package e um erro de assinatura porque não foi possível ler um arquivo obrigatório. A etapa de build anterior passou. Comece por essa execução exata e pela primeira etapa com falha; não escolha o workflow mais recente com nome parecido. Confirme branch, evento, commit, job e tentativa para que o relatório se refira à mesma execução que produziu o pacote.
+
+Um artefato de relatório de teste não comprova que a assinatura foi concluída. Verifique se o envio ocorreu, registre o nome do artefato e o commit e mantenha-o separado dos logs. Se apenas jobs selecionados foram reexecutados, o arquivo da tentativa mais recente pode não incluir jobs executados em tentativas anteriores. Recupere os logs anteriores conforme necessário e preserve o contexto de cada tentativa. Um link permanente para a linha com falha ajuda um colega a iniciar a revisão, mas ainda é necessário ter acesso de leitura ao repositório.
+
+:::predict Evidência: a execução 8123456789 mostra que a etapa de build passou e a assinatura do pacote falhou porque não foi possível ler um arquivo obrigatório; há um artefato de relatório de teste de uma etapa anterior. O artefato comprova que existe um pacote de release assinado? O que a pessoa de plantão deve inspecionar em seguida?
+Não. O artefato é um relatório de teste e não comprova que a assinatura foi concluída. Inspecione a etapa de assinatura com falha e a configuração anterior, confirme o nome do artefato e o commit da execução e verifique se o envio realmente ocorreu. Se houve uma reexecução parcial, inclua os logs de tentativas anteriores antes de reconstruir o histórico completo.
+:::
+
+```oca-lab
+{
+  "id": "gha-016-run-artifact-boundary",
+  "type": "branch",
+  "title": "Rastreie uma execução de release com falha e seu artefato",
+  "prompt": "Evidência sintética do incidente: a execução 8123456789 falhou no job package durante a assinatura porque não foi possível ler um arquivo obrigatório. A etapa de build passou e há um artefato de relatório de teste. Escolha primeiro o que inspecionar e depois como lidar com uma reexecução parcial.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Qual é a primeira etapa útil da investigação?",
+      "choices": [
+        {
+          "label": "Abrir o workflow mais recente com nome parecido e baixar todos os artefatos.",
+          "verdict": "avoid",
+          "outcome": "Uma execução mais recente com nome parecido pode ter outro commit e não explica a falha de assinatura relatada.",
+          "explain": "Primeiro confira o repositório, o ID da execução, o evento, o commit, o job e a tentativa."
+        },
+        {
+          "label": "Abrir a execução exata, confirmar seu commit e tentativa e inspecionar a primeira etapa de assinatura com falha e a configuração anterior.",
+          "verdict": "best",
+          "outcome": "Isso segue as evidências da execução identificada até a primeira falha relevante sem presumir que o pacote foi assinado.",
+          "explain": "A identidade da execução e a evidência da primeira falha estabelecem qual execução está sendo revisada.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Apenas alguns jobs foram reexecutados, então o arquivo mais recente não tem outros jobs. O que o registro do incidente deve incluir?",
+      "choices": [
+        {
+          "label": "Tratar o arquivo mais recente como histórico completo porque o workflow já terminou.",
+          "verdict": "avoid",
+          "outcome": "Um arquivo de reexecução parcial pode omitir jobs de tentativas anteriores.",
+          "explain": "Preserve os limites entre tentativas ao reconstruir os logs."
+        },
+        {
+          "label": "Recupere logs de tentativas anteriores quando necessário e registre o ID da execução, o nome do artefato, o commit e a tentativa.",
+          "verdict": "best",
+          "outcome": "Isso rastreia o artefato do relatório de teste e recupera o contexto de log ausente sem afirmar que se trata de um pacote assinado.",
+          "explain": "Os logs explicam a execução; o nome do artefato e o commit identificam o arquivo retido."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - Abrir a execução mais recente sem verificar o commit pode levar à análise de uma alteração diferente. Compare a ramificação, o evento, o commit e o horário com o alerta.
 - Pesquisar nos registros antes de expandir a etapa relevante pode não retornar resultados. Expanda a etapa e pesquise novamente.
 - Tratar todo item vermelho como a causa raiz ignora falhas posteriores. Comece pela primeira etapa com falha no trabalho.
 - Esperar que o arquivo compactado de uma nova execução parcial inclua o histórico de todos os trabalhos deixa de fora tentativas anteriores. Baixe também os arquivos compactados das outras tentativas.
 - Presumir que um artefato está ausente porque o fluxo de trabalho falhou ignora a possibilidade de que o envio não tenha sido executado, a retenção tenha expirado ou o acesso esteja ausente.
 - Compartilhar um link permanente para um registro não concede acesso ao repositório. Confirme as permissões de leitura do destinatário.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Navegar da guia Actions de um repositório até uma execução, um trabalho e uma etapa específicos.
 - Usar os registros das etapas expandidas e o status de falha para identificar onde a execução foi interrompida.
 - Explicar por que o arquivo compactado de registros de uma nova execução parcial pode não conter os registros de outros trabalhos.
 - Diferenciar os registros de execução dos artefatos enviados pelo fluxo de trabalho.
 - Verificar a presença do artefato, as permissões e a retenção antes de concluir que a saída nunca foi produzida.
+:::
 
 ## Resumo
 

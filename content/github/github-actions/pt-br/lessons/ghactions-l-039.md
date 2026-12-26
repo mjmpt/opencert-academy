@@ -1,13 +1,39 @@
 ---
-exam: github-actions
-lang: pt-br
 id: ghactions-l-039
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-secure-7
+lang: pt-br
 title: Defina uma política de ações que corresponda ao limite de confiança
 summary: Restrinja quais ações podem ser executadas e, em seguida, torne explícito e passível de revisão o processo de exceção.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository
+  title: Managing GitHub Actions settings for a repository (GitHub)
+  checked: '2026-12-13'
+  expect:
+  - require actions to be pinned to a full-length commit sha
+  - limit the actions and reusable workflows a workflow can run
+- url: https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization
+  title: Disabling or limiting GitHub Actions for your organization (GitHub)
+  checked: '2026-12-13'
+  expect:
+  - limit the actions and reusable workflows a workflow can run
+  - require actions to be pinned to a full-length commit sha
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
+:::brief Cenário
 Uma empresa de serviços de saúde encontra uma ação de terceiros desconhecida em uma solicitação de pull de um repositório de equipe. A ação solicita um token com permissão de gravação e não tem um responsável documentado. A equipe da plataforma precisa manter a automação aprovada disponível e, ao mesmo tempo, impedir que ações não revisadas sejam executadas em toda a organização.
+:::
 
 ## O que você precisa saber
 
@@ -57,21 +83,78 @@ Quando uma execução informa que uma ação está bloqueada, o responsável pel
 | Verificação do publicador | Um sinal sobre a identidade do publicador | Que a implementação siga o princípio do menor privilégio |
 | Permissões do token do trabalho | Quais recursos o token do fluxo de trabalho pode alterar | Que o código da ação não tenha acesso a outros segredos expostos |
 
-## Armadilhas comuns
+### Diagnóstico guiado: resolver uma action bloqueada no escopo que a controla
 
+Um workflow bloqueado antes da primeira etapa pode estar sendo barrado pela política, e não falhando no código da action. Registre o repositório, workflow, evento, referência exata da action e erro; depois verifique as configurações de enterprise e organização antes de editar YAML. Uma lista de permissões no nível do repositório não pode substituir uma configuração superior mais restritiva. Se a action for desconhecida e solicitar um token com permissão de gravação, não amplie a política apenas para obter uma execução verde.
+
+Para uma solicitação legítima de dependência, peça a finalidade, o repositório upstream, a revisão exata, as permissões e as evidências de revisão. Verifique a pessoa ou equipe proprietária e a origem, inspecione a implementação da action e seu acesso aos dados do job; depois peça à pessoa responsável pela política que adicione somente o padrão restrito necessário. Confira novamente a configuração efetiva e execute um workflow representativo. Remova a exceção quando nenhum workflow precisar dela.
+
+:::predict Evidência: uma execução de repositório é bloqueada pela política da organização antes da primeira etapa. A pessoa responsável pela action não está documentada, o job do workflow tem permissão de gravação e uma pessoa mantenedora propõe permitir qualquer action de qualquer proprietário. A pessoa responsável pela política deve adicionar esse curinga?
+Não. Primeiro verifique o escopo da política controladora e avalie a origem exata da action, sua pessoa ou equipe proprietária, revisão e permissões necessárias. Se aprovada, adicione uma exceção restrita para a dependência revisada e mantenha as permissões do token do job no mínimo necessário. Um curinga amplo permitiria origens sem relação sem estabelecer confiança.
+:::
+
+```oca-lab
+{
+  "id": "gha-039-action-policy-review",
+  "type": "branch",
+  "title": "Revise uma action bloqueada antes de conceder uma exceção",
+  "prompt": "Solicitação sintética de política: uma action desconhecida é bloqueada antes da primeira etapa. A pessoa responsável não está clara, o workflow solicita um token com permissão de gravação e a política da plataforma permite apenas referências de actions revisadas. Escolha a etapa de revisão e depois a alteração de política.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "O que deve acontecer antes de qualquer alteração na lista de permissões?",
+      "choices": [
+        {
+          "label": "Verificar o repositório upstream e a revisão exatos, inspecionar o código e as permissões e registrar uma revisão com responsável identificado.",
+          "verdict": "best",
+          "outcome": "Isso estabelece qual código está sendo solicitado e de que acesso ele precisa.",
+          "explain": "Uma action bloqueada não é motivo para confiar em uma origem desconhecida.",
+          "next": "second"
+        },
+        {
+          "label": "Permitir todas as actions de todos os proprietários para que o workflow possa executar.",
+          "verdict": "avoid",
+          "outcome": "Isso remove o limite de origem sem resolver as dúvidas de propriedade ou permissão.",
+          "explain": "Revise a dependência exata e mantenha o escopo restrito."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A action passou pela revisão e é necessária para este workflow. Qual resposta de política é adequada?",
+      "choices": [
+        {
+          "label": "Remover a política da organização e deixar que as pessoas mantenedoras dos repositórios decidam independentemente.",
+          "verdict": "avoid",
+          "outcome": "Isso amplia a confiança para workflows e repositórios sem relação.",
+          "explain": "Mantenha a política controladora."
+        },
+        {
+          "label": "Peça à pessoa responsável pela política que adicione o padrão restrito da origem ou referência revisada e depois verifique as configurações efetivas.",
+          "verdict": "best",
+          "outcome": "Uma exceção restrita corresponde à dependência aprovada enquanto preserva o limite da política.",
+          "explain": "Registre a decisão e a data da revisão."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - **Tratar um selo do Marketplace como aprovação.** Revise o código-fonte e a revisão exata, depois registre a decisão.
 - **Permitir todas as ações para desbloquear um fluxo de trabalho.** Identifique a referência que falhou e conceda a exceção de política mais restrita que se justifique.
 - **Presumir que um SHA completo significa código seguro.** Fixar a referência a torna estável; ainda é necessário avaliar o comportamento por meio de revisão humana ou automatizada.
 - **Usar um curinga amplo de proprietário sem revisar a propriedade.** Confirme quem pode publicar dentro desse escopo e se a organização consegue revisar as alterações.
 - **Esquecer os fluxos de trabalho reutilizáveis.** Inclua as origens dos fluxos de trabalho reutilizáveis no inventário e na análise da política, não apenas as ações individuais.
 - **Alterar as configurações do repositório sem verificar a herança.** Determine se os controles da empresa ou da organização regem a configuração efetiva.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Escolha uma política de ações selecionadas quando uma organização precisar de uma lista explícita de origens permitidas.
 - Explique o benefício de segurança e a limitação de fixar ações em SHAs de commit completos.
 - Diferencie os sinais de identidade do publicador de uma revisão de segurança da implementação.
 - Diagnostique uma ação bloqueada verificando o escopo efetivo da política e a origem referenciada.
+:::
 
 ## Resumo
 

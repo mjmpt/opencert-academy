@@ -1,14 +1,45 @@
 ---
-exam: github-actions
-lang: ja
 id: ghactions-l-034
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-secure-2
+lang: ja
 title: Marketplace アクションを導入前に評価する
 summary: ワークフローへの導入を許可する前に、アクションの提供元、メンテナンス状況、権限、リリース参照を評価します。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/security/secure-use
+  title: Secure use reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - significant risk in sourcing actions from third-party repositories
+  - always audit the source code
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/find-and-customize-actions
+  title: Using pre-written building blocks in your workflow (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - use a commit's full SHA value
+  - verify it is from the action's repository
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax
+  title: Metadata syntax reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Actions require a metadata file
+  - The preferred format is action.yml
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 プラットフォームチームは、40 個のリポジトリでリリースワークフローを標準化しています。Marketplace のあるアクションは成果物への署名をうたっていますが、チームはその公開元をこれまで利用したことがありません。このアクションはリポジトリトークンを要求し、リリースファイルを扱うものと同じランナー上でコードを実行します。チームは、広範な導入を承認する前に、再現可能なレビュー判断を下す必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -75,22 +106,73 @@ jobs:
 | ソース監査 | 選択したリビジョンにおける動作のレビュー | ワークフローが後で別の参照先を使う場合の将来の動作 |
 | 組織の許可ポリシー | 実行可能なアクションの制限 | 許可されたすべてのアクションが安全な状態を保つという保証 |
 
-## よくある落とし穴
+:::predict 証拠: 署名 action の一覧には creator の認証バッジがあるが、ワークフロー参照は移動可能なタグで、action ジョブには `contents: write` がある。レビュー済みソースが必要としているのはリポジトリの読み取りと OIDC だけである。採用前にプラットフォームチームは何を変えるべきか。
+回答: 調査した完全コミット SHA を確認して固定し、署名フローに必要な機能まで権限を減らし、今後の更新担当者を記録する。バッジは実装の安全性を証明しない。
+:::
 
+```oca-lab
+{
+  "id": "ghactions-l-034-action-review",
+  "type": "branch",
+  "title": "広く使う前に action をレビューする",
+  "prompt": "合成したリポジトリとワークフローの証拠を使い、組織ポリシーへの採用準備ができているかを判断する。",
+  "start": "source",
+  "nodes": {
+    "source": {
+      "prompt": "Marketplace の掲載は人気があり creator 認証済みだが、ソースリポジトリの所有者はワークフロー参照と異なる。提案されたジョブには `contents: write` もある。レビュー担当者は何をすべきか。",
+      "choices": [
+        {
+          "label": "採用を一旦止め、意図したリポジトリと正確なリリースソースを確認し、実装の挙動を調べて、レビューで確認した必要最小限まで権限を減らす。",
+          "verdict": "best",
+          "outcome": "チームは信頼を付与する前に、出所と権限に関する疑問を解決する。",
+          "explain": "Marketplace のシグナルは、ソースと権限のレビューの代わりにならない。",
+          "next": "reference"
+        },
+        {
+          "label": "人気とバッジがコードの安全性を証明するため、すべてのリポジトリで action を許可する。",
+          "verdict": "avoid",
+          "outcome": "実行されるコードの識別情報を確定せずに、広範なポリシーを許可している。",
+          "explain": "人気も creator 認証バッジも実装を保証しない。"
+        }
+      ]
+    },
+    "reference": {
+      "prompt": "公開者が意図したリポジトリを確認し、チームはコミット `0123456789abcdef0123456789abcdef01234567` をレビューした。リリースワークフローはどう参照し、どう保守するべきか。",
+      "choices": [
+        {
+          "label": "SHA を浮動メジャータグに置き換え、レビュー済みコードと常に同じだと考える。",
+          "verdict": "avoid",
+          "outcome": "レビューしたリビジョンと異なるコードをワークフローが実行する可能性がある。",
+          "explain": "タグは移動することがある。各更新をソースとポリシーに照らして確認する。"
+        },
+        {
+          "label": "検証済みの完全コミット SHA を使い、注意情報を監視して意図的な更新をレビューする担当者を割り当てる。",
+          "verdict": "best",
+          "outcome": "ワークフローはレビュー済みリビジョンを選択しつつ、更新手順も維持する。",
+          "explain": "固定 SHA は安定しているが、以後の修正を自動では受け取らない。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **Marketplace に掲載されていることを推奨とみなす。** ソースへのリンクをたどり、自分で実装と権限をレビューしてください。
 - **認証済みバッジをコード監査とみなす。** バッジは身元を示すシグナルの一つとして扱い、リポジトリ、リリース、動作を確認してください。
 - **未検証のフォークの SHA を固定する。** コミットが意図したソースリポジトリに属し、レビュー済みリリースに一致することを確認してください。
 - **完全な SHA を使って更新を忘れる。** アドバイザリを追跡し、レビューを経た変更で固定先を更新する担当者を割り当ててください。
 - **設定を簡単にするためトークンに広範な権限を付与する。** 最小限の権限セットを特定し、機密アクセスが必要なジョブを分離してください。
 - **アクションを許可して依存関係を無視する。** 実行時のダウンロードと推移的なコンポーネントを調査するか、それらの依存関係を固定して検証する制御を使ってください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 身元を示すシグナルと、実装の動作に関する証拠を区別する。
 - サードパーティ製アクションがジョブのコンテキストや認証情報にアクセスできる理由を説明する。
 - 不変の参照が必要な場合に、完全な長さでソースを検証済みの SHA を選ぶ。
 - SHA の固定によって生じる更新とアドバイザリ追跡の責任を特定する。
 - コード、権限、メンテナンスのレビューと併せて、組織のアクションポリシーを適用する。
+:::
 
 ## まとめ
 

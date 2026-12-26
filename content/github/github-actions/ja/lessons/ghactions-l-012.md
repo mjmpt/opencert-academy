@@ -1,14 +1,43 @@
 ---
-exam: github-actions
-lang: ja
 id: ghactions-l-012
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-12
+lang: ja
 title: ワークフローの結果を報告し、デプロイ環境を保護する
 summary: 役立つジョブサマリーとステータスバッジを公開し、環境保護ルールによってデプロイ用認証情報を保護します。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands
+  title: Workflow commands for GitHub Actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Adding a job summary
+  - GITHUB_STEP_SUMMARY
+- url: https://docs.github.com/en/actions/how-tos/monitor-workflows/add-a-status-badge
+  title: Adding a workflow status badge (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - A status badge shows whether a workflow is currently failing or passing
+- url: https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments
+  title: Managing environments for deployment (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - A job that references an environment must follow any protection rules
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある小売業者のアプリケーションチームは、リリースビルドが成功した後に本番環境へデプロイします。運用チームは、実行ページで確認できる簡潔なテストレポート、メインのワークフローの状態を反映するリポジトリバッジ、本番用認証情報を利用可能にする前の必須の人による承認を求めています。現在は、実行ページに長いログが表示され、READMEのバッジは誤ったブランチを追跡し、デプロイジョブは環境ゲートのないリポジトリシークレットを使用しています。
+:::
 
 ## 知っておくべきこと
 
@@ -106,21 +135,25 @@ READMEのバッジでは、ワークフローファイルを指定し、対象�
 
 環境ルールを満たした後、ジョブは続行して環境のシークレットにアクセスできます。これにより、機密性の高い操作の前にレビュアーが実行予定の内容を確認できます。これはコードレビュー、必須ステータスチェック、適切な認証情報のスコープに代わるものではありません。これらの制御はそれぞれ異なる判断に対応します。ソースコードが許容できるか、自動検証に成功したか、権限を持つ人が対象環境へのデプロイを許可するか、という判断です。
 
-## よくある落とし穴
+:::predict 証拠: ワークフロージョブに `production` という環境が列挙され、実行概要ではそのジョブが承認待ちになっている。一方、バッジはワークフローの状態を示している。承認ゲートの存在を裏付ける証拠は何で、バッジだけで何が分かるか。
+回答: ジョブ設定と実行状態から、環境の承認ゲートが関係していると分かる。バッジはワークフローの状態を示すが、それだけでは承認ポリシーを説明できず、デプロイ完了の証明にもならない。
+:::
 
+:::warning よくある落とし穴
 - **サマリーのパスではなく通常のファイルに書き込む。** ワークスペース内のMarkdownファイルは、実行ページに自動的に表示されるわけではありません。`GITHUB_STEP_SUMMARY`に追記してください。
 - **サマリーをワークフロー全体で共有されるストレージとみなす。** ジョブごとにサマリーがあります。まとめた表示が必要な場合は、レポート用ジョブを使って統合します。
 - **緑色のバッジがデプロイを証明すると考える。** バッジは選択されたワークフローの状態を示します。どのジョブとブランチを表しているか確認してください。
 - **意図せずバッジをデフォルトブランチのままにする。** READMEに別のブランチの状態が表示されることがあります。ブランチフィルターを設定して確認します。
 - **ジョブ名だけで承認が適用されると考える。** 保護が適用されるのは、ルールを設定した環境をジョブが参照する場合です。
 - **本番用認証情報をリポジトリスコープに保存する。** 環境スコープのシークレットは、参照するジョブがアクセスする前に環境保護の対象となります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ジョブサマリーの追記に使うランナーファイルを特定し、ログや成果物と区別する。
 - ステータスバッジがどのブランチとイベントを表すか説明する。
 - 環境保護ルールは、その環境を参照するジョブの実行を制御すると理解する。
 - 本番デプロイのシークレットと承認を適切な環境境界に配置する。
+:::
 
 ## まとめ
 

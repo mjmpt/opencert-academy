@@ -1,13 +1,39 @@
 ---
-exam: github-actions
-lang: ja
 id: ghactions-l-039
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-secure-7
+lang: ja
 title: 信頼境界に合ったアクションポリシーを設定する
 summary: 実行できるアクションを制限し、例外申請の経路を明確にして、レビュー可能にします。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository
+  title: Managing GitHub Actions settings for a repository (GitHub)
+  checked: '2026-12-13'
+  expect:
+  - require actions to be pinned to a full-length commit sha
+  - limit the actions and reusable workflows a workflow can run
+- url: https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization
+  title: Disabling or limiting GitHub Actions for your organization (GitHub)
+  checked: '2026-12-13'
+  expect:
+  - limit the actions and reusable workflows a workflow can run
+  - require actions to be pinned to a full-length commit sha
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
+:::brief シナリオ
 ある医療サービス企業が、チームのリポジトリからのプルリクエスト内に見慣れないサードパーティ製アクションを見つけました。そのアクションは書き込み可能なトークンを要求し、文書化された所有者もいません。プラットフォームチームは、承認済みの自動化を利用可能な状態に保ちながら、未レビューのアクションが組織全体で実行されないようにする必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -57,21 +83,78 @@ steps:
 | 公開者の検証 | 公開者の本人確認に関する手がかり | 実装が最小権限に従っていること |
 | ジョブのトークン権限 | ワークフロートークンが変更できるリソース | アクションコードが他の公開されたシークレットを持たないこと |
 
-## よくある落とし穴
+### 診断例: 管理権限のあるスコープでブロックされた action を解決する
 
+最初のステップの前にブロックされたワークフローは、action コードの失敗ではなくポリシーを適用している可能性がある。YAML を編集する前に、リポジトリ、ワークフロー、イベント、正確な action 参照、エラーを記録し、Enterprise と組織の設定を確認する。リポジトリレベルの許可リストでは、それより上位にあるより制限的な設定を上書きできない。action の出所が不明で書き込み可能なトークンを要求しているなら、実行を成功させるためだけにポリシーを広げない。
+
+正当な依存関係の申請では、目的、上流リポジトリ、正確なリビジョン、権限、レビュー証拠を求める。所有者とソースを確認し、action の実装とジョブデータへのアクセスを調べてから、ポリシー所有者に必要最小限のパターンだけを追加してもらう。実効設定を再確認し、代表的なワークフローを実行する。例外がどのワークフローにも不要になったら削除する。
+
+:::predict 証拠: action が組織ポリシーによって最初のステップ前にブロックされた。所有者は文書化されておらず、ワークフローのジョブには書き込み権限があり、メンテナーはすべての所有者のすべての action を許可しようと提案している。ポリシー所有者はそのワイルドカードを追加すべきか。
+いいえ。まず管理権限のあるポリシースコープを確認し、正確な action のソース、所有者、リビジョン、必要権限を評価する。承認された場合はレビュー済み依存関係に対して範囲の狭い例外を追加し、ジョブのトークン権限を最小特権に保つ。広いワイルドカードは信頼を確立せず、無関係なソースも許可する。
+:::
+
+```oca-lab
+{
+  "id": "gha-039-action-policy-review",
+  "type": "branch",
+  "title": "例外を許可する前にブロックされた action をレビューする",
+  "prompt": "合成したポリシー申請: 見慣れない action が最初のステップ前にブロックされている。メンテナーは不明瞭で、ワークフローは書き込み可能なトークンを要求し、プラットフォームポリシーではレビュー済み action 参照のみ許可される。レビュー手順を選び、次にポリシー変更を選ぶ。",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "許可リストを変更する前に何をすべきか。",
+      "choices": [
+        {
+          "label": "正確な上流リポジトリとリビジョンを確認し、コードと権限を調べ、担当者名を含むレビューを記録する。",
+          "verdict": "best",
+          "outcome": "要求されるコードと、そのアクセス要件を特定できる。",
+          "explain": "action がブロックされても、出所不明のソースを信頼する理由にはならない。",
+          "next": "second"
+        },
+        {
+          "label": "ワークフローを実行するため、すべての所有者のすべての action を許可する。",
+          "verdict": "avoid",
+          "outcome": "所有者と権限の問題を解決せず、ソース境界を取り払う。",
+          "explain": "正確な依存関係をレビューし、範囲を狭く保つ。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "action はレビューに合格し、このワークフローに必要とされている。どのポリシー対応が適切か。",
+      "choices": [
+        {
+          "label": "組織ポリシーを削除し、各リポジトリのメンテナーに個別判断させる。",
+          "verdict": "avoid",
+          "outcome": "無関係なワークフローとリポジトリまで信頼範囲を広げてしまう。",
+          "explain": "管理権限を持つポリシーを維持する。"
+        },
+        {
+          "label": "ポリシー所有者がレビュー済みソースまたは参照パターンを限定して追加し、実効設定を検証する。",
+          "verdict": "best",
+          "outcome": "狭い例外なら、ポリシー境界を維持しながら承認済み依存関係に合致する。",
+          "explain": "判断とレビュー日を記録する。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **マーケットプレイスのバッジを承認とみなす。** ソースと正確なリビジョンを確認し、判断を記録してください。
 - **一つのワークフローのブロックを解除するために、すべてのアクションを許可する。** 失敗した参照を特定し、正当化できる範囲で最も限定的なポリシー例外を付与してください。
 - **完全なSHAならコードも安全だと思い込む。** 固定によって参照は安定しますが、動作の評価には人または自動化によるレビューが必要です。
 - **所有者の確認なしに広いワイルドカードを使う。** その範囲で誰が公開できるか、組織が変更をレビューできるかを確認してください。
 - **再利用可能なワークフローを忘れる。** 個別のアクションだけでなく、再利用可能なワークフローのソースも棚卸しとポリシー分析に含めてください。
 - **継承を確認せずにリポジトリ設定を変更する。** エンタープライズまたは組織の制御が有効な設定を決めているか確認してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 組織で明示的なソース許可リストが必要な場合は、選択したアクションのみを許可するポリシーを選びます。
 - 完全な長さのコミットSHAに固定することのセキュリティ上の利点と限界を説明します。
 - 公開者の本人確認に関する手がかりと、実装のセキュリティレビューを区別します。
 - 有効なポリシーの適用範囲と参照先のソースを確認して、ブロックされたアクションを診断します。
+:::
 
 ## まとめ
 

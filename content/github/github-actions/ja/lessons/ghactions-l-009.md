@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: ja
 id: ghactions-l-009
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-9
+lang: ja
 title: スキーマ対応ツールを使ったワークフローの編集
 summary: エディターの補完機能と YAML 検証を使い、変更をプッシュする前にワークフロー構造のエラーを見つけます。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/find-and-customize-actions
+  title: Using pre-written building blocks in your workflow
+  expect:
+  - workflow editor
+  - GitHub Marketplace sidebar
+  checked: '2026-12-13'
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  title: Workflow syntax for GitHub Actions
+  expect:
+  - workflow syntax
+  - A workflow is a configurable automated process made up of one or more jobs
+  checked: '2026-12-13'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある医療ソフトウェア会社は、リリースワークフローを `.github/workflows/release.yml` に移行しました。開発者がデプロイのステップを追加しましたが、キーのスペルミスと誤った位置にネストされた `with` ブロックにより、意図した設定が無視されるか、拒否されます。プラットフォームエンジニアは、リリースの実行前に構造上のエラーを見つけ、GitHub での動作も確認できるレビュー手順を必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -75,20 +100,72 @@ GitHub に注釈が表示されたら、編集する前にファイルパスと�
 
 チーム内で一貫性を保つため、必須のチェックをコントリビューションガイドに記載します。リポジトリでは継続的インテグレーションでリンターやワークフロー検証ツールを実行し、作成者は下書き中にエディターの補完機能を使うことができます。これらのチェックは互いに補完します。CI の結果は投稿されたリビジョンから得られる再現可能な証拠になり、エディターは入力中のフィードバックを早めます。変更が実行時の動作に影響する場合は、どちらを使っても実際の実行結果を確認する必要があります。
 
-## よくある落とし穴
+:::predict 証拠: YAML パーサーはワークフローを受理するが、エディターは `with` が `uses` と同じインデントにあると警告する。実行履歴に新しい試行はない。最初の修正ではどのチェックを手掛かりにし、ランナーの挙動を診断するにはどの証拠が必要か。
+回答: ワークフローのスキーマまたは GitHub の検証を使って、action 入力のネストを修正する。実行が始まるまではランナーの挙動を調べる材料がない。開始後はイベント、ジョブ、ステップのログを使って実行を診断する。
+:::
 
+```oca-lab
+{
+  "id": "ghactions-l-009-editor-validation",
+  "type": "branch",
+  "title": "ワークフロー構造と実行時の挙動を切り分ける",
+  "prompt": "合成したリリース変更では YAML の解析に成功しているが、ワークフロー形式に関するエディター診断が出ている。変更前に証拠をたどる。",
+  "trademark": "合成したチームの証拠を使う、GitHub Actions の学習用例。",
+  "start": "diagnostic",
+  "nodes": {
+    "diagnostic": {
+      "prompt": "診断では `with` がステップの下にネストされず、`uses` の横にあると示されている。このリビジョンの実行は記録されていない。レビュー担当者が最初に調べるべきことは何か。",
+      "choices": [
+        {
+          "label": "action ステップの周囲にあるワークフローのスキーマとネストを確認し、修正後の構造を構文リファレンスと照合する。",
+          "verdict": "best",
+          "outcome": "ランナーログを期待する前に、製品固有の構造エラーをレビューできる。",
+          "explain": "YAML の解析に成功しても、GitHub ワークフローのキーや配置が有効だとは確認できない。",
+          "next": "run-evidence"
+        },
+        {
+          "label": "ワークフローの実行記録がないので、ランナーラベルを変更する。",
+          "verdict": "avoid",
+          "outcome": "ジョブがディスパッチされた証拠がない段階で、実行設定を変更しようとしている。",
+          "explain": "実行記録がない場合と、ランナーステップが失敗した場合は状態が異なる。まずワークフロー検証の診断を解決する。"
+        }
+      ]
+    },
+    "run-evidence": {
+      "prompt": "ネストを修正した後、GitHub に実行が記録され、ビルドステップはツール不足のメッセージで失敗するようになった。運用上の問題に答えるには、今度はどの証拠を使うか。",
+      "choices": [
+        {
+          "label": "実行イベント、選択されたランナー、失敗したステップのログを使い、そのランナー環境で必要なツールを確認する。",
+          "verdict": "best",
+          "outcome": "調査の対象が静的な構造から、実際にステップを実行した環境へ移る。",
+          "explain": "実行ログから、どのステップが始まりランナーが何を報告したかが分かる。"
+        },
+        {
+          "label": "ランナーにツールが現れるまで YAML のインデントを変更し続ける。",
+          "verdict": "avoid",
+          "outcome": "構造の編集では、ランナーに不足しているソフトウェアの存在を確認したり導入したりできない。",
+          "explain": "実行開始後は実行の証拠を使い、スキーマの問題と実行時要件を見分ける。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **YAML の解析に成功したことをワークフローの検証とみなす。** ワークフロースキーマまたは GitHub の検証で、GitHub 固有のキーを確認します。
 - **補完候補の表示でアクション入力の存在が証明されたと思い込む。** アクションのメタデータと固定したリビジョンを確認します。
 - **Marketplace の構文を確認せずにコピーする。** ステップを追加する前に、ソースリポジトリとローカルポリシーを確認します。
 - **スキーマの警告と実行時エラーを混同する。** 実行が開始されたかどうかを実行ログで確認します。
 - **1 つのステップのためにワークフロー全体へ広範な権限を付与する。** 可能な場合は、範囲を絞った権限をジョブスコープに設定します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - YAML の解析とワークフロー対応の検証を区別する。
 - GitHub のワークフローエディターと Marketplace サイドバーが、ワークフローの作成にどう役立つかを把握する。
 - メタデータと構文リファレンスを使い、提案されたキーとアクション入力を確認する。
 - 静的検証ではランナーの動作やシークレットの利用可否をテストできないことを理解する。
+:::
 
 ## まとめ
 

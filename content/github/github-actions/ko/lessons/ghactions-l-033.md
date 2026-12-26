@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: ko
 id: ghactions-l-033
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-secure-1
+lang: ko
 title: 환경으로 프로덕션 배포를 통제하기
 summary: 환경 규칙을 사용해 독립적인 검토를 요구하고, 프로덕션에 접근할 수 있는 워크플로 작업을 제한합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments
+  title: Deployments and environments (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - require specific conditions to pass
+  - users who initiate a deployment cannot approve
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/deployment-environments
+  title: Deployment environments (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - require approval for a job to proceed
+  - limit access to secrets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 소프트웨어 회사가 GitHub Actions에서 고객 포털을 배포합니다. 릴리스 엔지니어가 변경 사항을 병합해 워크플로에서 게시할 준비가 되었지만, 서비스 소유자가 먼저 릴리스 노트를 검토하고 유지 관리 시간을 확인해야 합니다. 또한 팀은 빌드 및 테스트 작업에서 프로덕션 자격 증명을 사용할 수 없게 하려 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -87,22 +112,26 @@ jobs:
 | 대기 시간 | 설정된 기간 동안 작업을 보류 | 변경 시간대 또는 관찰 지연 | 그 자체로 준비 상태를 확인하지 않음 |
 | 환경 비밀 | 규칙 통과 후 해당 환경을 참조하는 작업에서 자격 증명을 사용할 수 있게 함 | 배포 작업에 배포 자격 증명 범위 지정 | 허용된 작업이 해당 자격 증명을 오용할 가능성은 있음 |
 
-## 일반적인 실수
+:::predict 증거: build job은 통과했지만 deploy job은 `production` 승인을 기다리고 있습니다. 설정에는 필수 reviewer가 있고 tag는 허용됩니다. 승인 전에 reviewer는 어떤 증거를 확인해야 합니까?
+답변: 실행의 commit, 검사 결과, artifact 식별 정보, 변경 기록을 확인한 다음 구성된 절차에 따라 승인하거나 거부합니다. tag가 일치한다고 해서 artifact가 의도한 릴리스임이 확인되지는 않습니다.
+:::
 
+:::warning 일반적인 실수
 - **모든 작업에 환경을 지정하기.** 불필요하게 배포가 대기 상태가 되고 비밀 접근 범위가 넓어질 수 있습니다. 실제로 배포하는 작업에 환경을 지정하세요.
 - **YAML이 승인 정책을 만든다고 가정하기.** YAML은 환경을 참조할 뿐입니다. 환경 설정에서 검토자와 정책을 구성한 다음 저장소 플랜이 해당 기능을 지원하는지 확인하세요.
 - **관행적으로 실행 시작자가 승인하도록 허용하기.** 독립적인 승인이 필요하면 자체 검토 방지를 활성화하고 대표적인 실행으로 설정을 테스트하세요.
 - **브랜치 정책을 코드 검토로 취급하기.** 브랜치 정책은 참조를 제한하지만 커밋을 평가하지는 않습니다. 저장소의 브랜치 제어 기능에서 상태 검사와 검토 요구 사항을 유지하세요.
 - **승인 후 다시 빌드하기.** 검사를 통과한 동일한 아티팩트를 승인하고 배포하세요. 릴리스 기록에 아티팩트 식별 정보와 워크플로 실행 정보를 보존하세요.
 - **빌드 작업에 프로덕션 비밀 제공하기.** 배포 자격 증명은 환경에 보관하고, 자격 증명을 사용하는 작업은 작고 명확하게 만드세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 환경 참조로 게이트가 적용되는 작업을 식별합니다.
 - 해당 작업에서 환경 비밀을 사용할 수 있게 되는 시점을 설명합니다.
 - 사람 검토자, 브랜치 제한, 대기 시간을 구분합니다.
 - 자체 검토 방지가 독립적인 승인을 뒷받침하는 이유를 파악합니다.
 - 보호 기능에 의존하기 전에 플랜과 저장소 공개 범위를 확인합니다.
+:::
 
 ## 요약
 

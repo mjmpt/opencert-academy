@@ -1,15 +1,40 @@
 ---
-exam: github-actions
-lang: pt-br
 id: ghactions-l-022
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-actions-3
+lang: pt-br
 title: Crie um contrato de ação com metadados e uma estrutura de arquivos clara
-summary: Defina os metadados da ação, as entradas, as saídas e os arquivos de execução para que os chamadores possam usar
-  um contrato estável.
+summary: Defina os metadados da ação, as entradas, as saídas e os arquivos de execução para que os chamadores possam usar um contrato estável.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax
+  title: Metadata syntax reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - action metadata files use YAML syntax
+  - the metadata filename must be either action.yml or action.yaml
+  - Specifies whether this is a JavaScript action, a composite action, or a Docker container action
+- url: https://docs.github.com/en/actions/tutorials/create-actions/create-a-javascript-action
+  title: Creating a JavaScript action (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Create a new file named action.yml
+  - basic components needed to create and use a packaged JavaScript action
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe de plataforma copiou uma etapa de rótulo de compilação para seis repositórios. Cada cópia aceita um nome de entrada diferente, e um repositório aponta para um arquivo JavaScript que não está incluído na versão. A equipe quer uma ação reutilizável, com uma estrutura de diretórios clara e uma interface que os chamadores possam entender e manter.
+:::
 
 ## O que você precisa saber
 
@@ -86,22 +111,26 @@ Se a equipe converter a ação composta para JavaScript posteriormente, os nomes
 | Etapas compostas | `runs.steps` | Executadas como uma única etapa em um job |
 | Orientações para pessoas | `README.md` | Explicam o uso, o comportamento e as suposições |
 
-## Armadilhas comuns
+:::predict Evidência: seis repositórios chamam a mesma action de rótulo de build, mas uma cópia usa um ID de entrada diferente e outra aponta `runs.main` para um arquivo ausente na referência de release selecionada. O que deve ser corrigido antes da migração dos chamadores?
+Resposta: padronize os IDs públicos de entradas e saídas, garanta que o arquivo de entrada dos metadados e os arquivos do runtime empacotado existam na referência selecionada e atualize o README e os chamadores para o mesmo contrato.
+:::
 
+:::warning Armadilhas comuns
 - **Tratar `action.yml` como um workflow.** Um workflow define jobs e gatilhos. Os metadados da ação definem entradas, saídas e a implementação da ação.
 - **Apontar os metadados para código-fonte que não foi incluído.** Confirme se o arquivo de entrada exato existe na referência selecionada, incluindo pacotes gerados.
 - **Presumir que as entradas compostas se tornam variáveis de ambiente automaticamente.** Leia-as pelo contexto `inputs` ou mapeie-as explicitamente em `env` para uma etapa.
 - **Declarar uma saída sem defini-la.** Verifique se a implementação grava a saída e se o chamador usa o ID correspondente.
 - **Tornar todas as entradas obrigatórias sem validação.** Os metadados comunicam a intenção, enquanto o código deve apresentar um erro útil quando os dados obrigatórios estiverem ausentes.
 - **Documentar uma interface diferente no README.** Mantenha os exemplos sincronizados com os IDs e os valores padrão dos metadados.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Identifique o nome de arquivo obrigatório dos metadados e a finalidade de `name`, `description`, `inputs`, `outputs` e `runs`.
 - Relacione os metadados JavaScript ao runtime e ao arquivo de entrada `main`.
 - Diferencie a estrutura de metadados das ações compostas daquela de uma ação JavaScript.
 - Acompanhe um identificador de entrada ou saída desde uma chamada de workflow até a implementação.
 - Escolha uma estrutura de diretórios e um layout de pacote adequados para uma ação local ou publicada.
+:::
 
 ## Resumo
 

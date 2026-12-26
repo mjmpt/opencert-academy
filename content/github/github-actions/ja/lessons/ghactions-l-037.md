@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: ja
 id: ghactions-l-037
+exam: github-actions
+objective_ids:
+- gha-secure-5
+lang: ja
 title: OIDCでデプロイ用IDをフェデレーションする
 summary: 制約されたGitHub ActionsのIDが信頼された後に発行される短期トークンに、保存済みのクラウド認証情報を置き換えます。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-cloud-providers
+  title: Configuring OpenID Connect in cloud providers (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - without having to store any credentials as long-lived GitHub secrets
+  - 'id-token: write'
+- url: https://docs.github.com/en/actions/reference/security/oidc
+  title: OpenID Connect reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Defines the subject claim that is to be validated by the cloud provider
+  - This setting only enables fetching and setting the OIDC token
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるメディア企業は、`release`ブランチからクラウドの本番アカウントにコンテナーイメージをデプロイしています。現在、ワークフローはリポジトリシークレットから静的なクラウドアクセスキーを読み取っており、プラットフォームチームは請負業者の交代ごとにキーをローテーションしなければなりません。セキュリティレビューでは、意図したリポジトリとデプロイコンテキストだけを信頼するフェデレーション認証が求められています。
+:::
 
 ## 知っておくべきこと
 
@@ -71,21 +96,78 @@ jobs:
 
 段階的な導入では、許可されたリリースコンテキストから実行し、プロバイダーの監査ログに想定したサブジェクトとロールが記録されることを確認します。次に、信頼されていないブランチまたはリポジトリから実行し、プロバイダーが交換を拒否することを確認します。承認を設計に含める場合、環境の承認前にジョブが本番用認証情報を取得できないことも確認してください。リポジトリの移管、名前変更、クレーム形式の変更が意図的なレビューのきっかけとなるよう、クレーム値とロールの境界を文書化してください。
 
-## よくある落とし穴
+### 診断例: トークン要求権限とクラウド認可を区別する
 
+OIDC には別々の 二つの判断がある。ジョブが GitHub ID トークンを要求するには id-token: write が必要である。その後、プロバイダーが設定された issuer、audience、subject、またはサポート対象の別クレームを評価し、クラウドアクセスを許可する。交換に失敗した場合、ワークフローが提示しようとしているトークンの ID とプロバイダーの信頼条件を比較する。交換に成功したのにデプロイが拒否された場合は、クラウドロールの権限を別に調べる。トークン要求権限はクラウドリソース権限ではない。
+
+本番環境では、条件を意図したリポジトリとデプロイコンテキストに結び付ける。プロバイダーポリシーが広い組織ワイルドカードを信頼し、本来デプロイすべきリリースリポジトリが 一つだけなら、ワークフローを有効にする前に条件を狭める。環境保護によって GitHub 側に承認境界を追加できるが、プロバイダー側の信頼確認の代わりにはならない。許可と拒否のテストケースを記録し、後の信頼ポリシー変更で本番境界が気付かれず拡大しないようにする。
+
+:::predict 証拠: 本番ジョブには id-token: write があるが、subject がリリース環境を示し、信頼ルールはブランチ subject を想定するためクラウドプロバイダーがトークンを拒否する。GITHUB_TOKEN にクラウド書き込み権限を追加すれば交換を修正できるか。
+いいえ。GITHUB_TOKEN のリポジトリ権限は OIDC プロバイダーの信頼とは別である。ワークフローの実際の ID クレームとプロバイダーが期待する subject を比較し、意図するリポジトリと環境の境界を設定する。id-token: write は ID トークンを要求するジョブだけに付与する。
+:::
+
+```oca-lab
+{
+  "id": "gha-037-oidc-trust-boundary",
+  "type": "branch",
+  "title": "OIDC クレームをクラウドの信頼条件に合わせる",
+  "prompt": "合成した本番ケース: デプロイできるのはリポジトリ acme/webapp のみで、保護された production 環境から実行する。ジョブには ID トークンが必要だが、現在のプロバイダー信頼ルールは repo:acme/*:ref:refs/heads/release を受け入れる。権限境界を選び、次にプロバイダー側の信頼境界を選ぶ。",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "ID トークンを要求するデプロイジョブには、どの GitHub 権限を付けるべきか。",
+      "choices": [
+        {
+          "label": "デプロイジョブに id-token: write を付与し、ほかの権限は最小限に保つ。",
+          "verdict": "best",
+          "outcome": "一般的なクラウド書き込み権限に変えることなくトークン要求を許可する。",
+          "explain": "クレームを信頼するかは引き続きプロバイダーが決める。",
+          "next": "second"
+        },
+        {
+          "label": "ジョブがクラウドへ到達できるよう write-all を付与する。",
+          "verdict": "avoid",
+          "outcome": "広範なリポジトリ権限を付けてもクラウド ID 交換は認可されず、必要範囲も超える。",
+          "explain": "id-token 権限とクラウドロール権限は別の制御である。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "示されたデプロイ境界に最も合う信頼条件はどれか。",
+      "choices": [
+        {
+          "label": "意図したリポジトリと保護された production 環境のクレームを照合し、得られるクラウドロールにはデプロイ権限だけを付与する。",
+          "verdict": "best",
+          "outcome": "この条件により、プロバイダーが信頼すべきリポジトリとデプロイコンテキストを特定する。",
+          "explain": "許可される ID と拒否される ID の両方を試す。"
+        },
+        {
+          "label": "すべてのリリースブランチは信頼できるため、広い acme ワイルドカードを維持する。",
+          "verdict": "avoid",
+          "outcome": "ワイルドカードは acme/webapp 以外のリポジトリも受け入れる可能性がある。",
+          "explain": "必要なリポジトリと環境まで信頼範囲を絞る。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **`id-token: write`をクラウド認可とみなす。** これはGitHubトークンの要求を可能にするだけです。認可は、プロバイダーの信頼ポリシーとロール権限によって判断されます。
 - **プロバイダーの条件を広いままにする。** すべてのブランチやリポジトリに一致する条件は、予定していないワークフローまで認可する可能性があります。IDクレームをデプロイ境界に合わせて制限してください。
 - **確認せずにコピーしたサブジェクト値を再利用する。** リポジトリで現在使われているクレーム形式と、プロバイダーの照合構文を確認してください。
 - **権限を不必要に広いスコープに設定する。** OIDCトークンへのアクセスは必要なデプロイジョブに付与し、その他の必要な権限も明示的に指定してください。
 - **OIDCで最小権限を実現できると思い込む。** クラウドロールのスコープは狭くし、トークンの有効期間とは別に権限を見直してください。
 - **拒否ケースのテストを省略する。** 許可されていないブランチ、環境、リポジトリがトークンを交換できないことを確認してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - GitHubのトークン要求権限とクラウド認可を区別する。
 - トークンのクレームに対するプロバイダーの信頼条件の役割を特定する。
 - ワークフローが保存済みの長期有効な認証情報なしでクラウドアクセスを必要とする場合に、OIDCフェデレーションを選択する。
 - 環境の保護、IDの信頼、クラウドロールの権限が別々の制御であることを理解する。
+:::
 
 ## まとめ
 

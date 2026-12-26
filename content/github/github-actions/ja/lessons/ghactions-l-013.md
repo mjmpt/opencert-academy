@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: ja
 id: ghactions-l-013
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-consume-1
+lang: ja
 title: トリガーと実行履歴を1つの記録として読む
 summary: イベント設定を実行の詳細およびリポジトリ履歴と照合し、ワークフローが実行された理由を再構成します。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
+  title: Events that trigger workflows (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - workflow_dispatch
+  - Last commit on the GITHUB_REF branch or tag
+- url: https://docs.github.com/en/actions/how-tos/troubleshoot-workflows
+  title: Troubleshooting workflows (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - 'review your workflow''s on: field'
+  - skipped if the commit message contains a skip annotation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 多忙な午前の後、リリースエンジニアは2つのデプロイ実行を確認しましたが、承認済みのリリースブランチに対応するのは1つだけです。また、開発者から、ドキュメントのみを変更したコミットの後にプルリクエストのチェックが表示されなかったとの報告がありました。ワークフローを変更する前に、どの設定とイベントがそれぞれの実行を発生させたのかを特定する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -77,20 +102,72 @@ jobs:
 | ジョブとステップのログ | 実行されたジョブが停止または失敗した箇所 | 実行記録が作成されなかった理由 |
 | 試行番号 | 表示中の試行ログを生成した実行 | 本番環境で安全に再実行できること |
 
-## よくある落とし穴
+:::predict 証拠: 実行記録ではイベントが `push`、ref が `refs/tags/v2.4.0`、コミットが `4e6a...` と表示される。ワークフローの `push` フィルターは `tags: ['v*']` で、`pull_request` の対象は `main` である。どの宣言がこの実行に一致し、公開成功を主張する前に何を確認する必要があるか。
+回答: タグの push が `push` フィルターに一致する。公開成功を主張する前に、実行のジョブとステップの結果、およびそのコミット時点のワークフローリビジョンを確認する。
+:::
 
+```oca-lab
+{
+  "id": "ghactions-l-013-trigger-evidence",
+  "type": "branch",
+  "title": "実行を説明し、存在しないチェックを調査する",
+  "prompt": "合成したイベントと実行の証拠を使い、一致したトリガーとワークフロー実行の欠落を区別する。",
+  "trademark": "合成したチームの証拠を使う、GitHub Actions の学習用例。",
+  "start": "tag-run",
+  "nodes": {
+    "tag-run": {
+      "prompt": "実行記録にはイベント `push`、ref `refs/tags/v2.4.0`、コミット `4e6a...` とある。ワークフローでは `push.tags: ['v*']` と `pull_request.branches: [main]` が宣言されている。この実行をどう分類するか。",
+      "choices": [
+        {
+          "label": "リリースが変更から生じたため、実行を `pull_request` ブランチフィルターに結び付ける。",
+          "verdict": "avoid",
+          "outcome": "その説明は、実行記録にあるイベントと矛盾している。",
+          "explain": "リポジトリ履歴からトリガーを推測せず、実行記録のイベントラベルと ref を使う。"
+        },
+        {
+          "label": "タグ ref を `push` タグフィルターに照合し、結果を確認するため実行のジョブとステップを調べる。",
+          "verdict": "best",
+          "outcome": "デプロイの成功を仮定せず、設定されたタグパターンでトリガーを説明できる。",
+          "explain": "イベントと ref から一致したトリガーが分かり、ジョブとステップの結果から実行結果が分かる。",
+          "next": "missing-check"
+        }
+      ]
+    },
+    "missing-check": {
+      "prompt": "`main` を対象にするドキュメント変更の pull request に実行記録がない。チームは変更パスもコミットメッセージもまだ確認していない。次に行う診断は何か。",
+      "choices": [
+        {
+          "label": "最新のデプロイ試行を再実行し、それを pull request トリガーの欠落を試す方法として扱う。",
+          "verdict": "avoid",
+          "outcome": "別のイベントの実行記録がない理由は、既存のデプロイ試行からは分からない。",
+          "explain": "ワークフローの利用可否、イベントフィルター、リポジトリの証拠からトリガーの欠落を診断する。"
+        },
+        {
+          "label": "デフォルトブランチ上のワークフローバージョンとイベントフィルターを pull request に照合し、パスとスキップ注釈も確認する。",
+          "verdict": "best",
+          "outcome": "設定を変える前に、実行がない場合の文書化された原因をチームが確認する。",
+          "explain": "フィルターやコミットのスキップ注釈によって実行されない場合がある。作成されなかった実行の理由はランナーログからは分からない。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - ブランチへのプッシュですべてのワークフローが開始すると考えること。イベントフィルターを確認し、ブランチへのプッシュとタグへのプッシュを区別してください。
 - 実行が見当たらないことをランナーの停止とみなすこと。まずスキップ注釈、マージコンフリクト、フィルター、無効状態、デフォルトブランチの要件を確認してください。
 - 現在のワークフローバージョンだけを読むこと。ワークフロー自体が変更されている可能性があるため、実行のコミットにおけるファイルを照合してください。
 - ジョブレベルの`if`スキップをトリガーの失敗と呼ぶこと。実行記録があり、1つのジョブだけが意図的にスキップされる場合があります。
 - 最初の失敗の証拠を保存する前に再実行すること。最初の試行のログを保存し、再試行の動作を変える可能性のある外部状態を特定してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 設定されたイベントのうち、特定の実行を発生させ得るものを推測する。
 - 実行のイベント、参照、コミットをワークフロー設定と照合する。
 - プッシュまたはプルリクエストによって実行が作成されなかった理由を診断する。
 - ワークフロー実行の欠落と、スキップされたジョブまたは失敗したステップを区別する。
+:::
 
 ## まとめ
 

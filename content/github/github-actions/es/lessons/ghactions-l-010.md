@@ -1,15 +1,46 @@
 ---
-exam: github-actions
-lang: es
 id: ghactions-l-010
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-10
+lang: es
 title: Elegir cachés y artefactos para los datos del flujo de trabajo
-summary: Elija el almacenamiento en caché para las entradas reutilizables, los artefactos para las salidas y la configuración
-  de retención para el historial de ejecuciones.
+summary: Elija el almacenamiento en caché para las entradas reutilizables, los artefactos para las salidas y la configuración de retención para
+  el historial de ejecuciones.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/dependency-caching
+  title: Dependency caching
+  expect:
+  - Artifacts versus dependency caching
+  - files you frequently use
+  checked: '2026-12-13'
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts
+  title: Workflow artifacts
+  expect:
+  - persist data after a job has completed
+  - workflow artifacts
+  checked: '2026-12-13'
+- url: https://docs.github.com/en/actions/how-tos/manage-workflow-runs/remove-workflow-artifacts
+  title: Removing workflow artifacts
+  expect:
+  - custom retention period
+  - By default, GitHub stores build logs and artifacts for 90 days
+  checked: '2026-12-13'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un equipo de plataforma de datos dedica varios minutos a descargar las mismas dependencias de paquetes en cada solicitud de incorporación de cambios. La compilación también debe pasar un paquete de pruebas compilado de un trabajo a otro trabajo de integración, y los auditores necesitan que el paquete final esté disponible después de la ejecución. La persona responsable del flujo de trabajo debe elegir qué archivos incluir en una caché y cuáles conservar como artefactos, y luego establecer un período de retención que se ajuste a la política de registros.
+:::
 
 ## Lo que necesita saber
 
@@ -72,21 +103,25 @@ La clave de caché incluye el hash del archivo de bloqueo porque una actualizaci
 
 En una solicitud de incorporación de cambios que ejecuta modificaciones no confiables, revise qué restaura y escribe el trabajo. Un flujo de trabajo con bajo nivel de confianza no debe guardar contenido de caché controlado por un atacante que luego vaya a considerar confiable un trabajo de publicación con mayores privilegios. Mantenga las salidas confidenciales fuera de las cachés, evite compartir cachés como medio para transportar secretos y use artefactos para transferencias explícitas entre ejecuciones. Asigne nombres claros a los artefactos para que quien los consuma pueda asociarlos con el trabajo que los produjo y el contenido previsto.
 
-## Errores habituales
+:::predict Evidencia: la clave de dependency cache incluye el sistema operativo y el hash del lockfile, mientras que el bundle probado `dist/` se carga con `retention-days: 14`. Un job de integración posterior necesita exactamente ese bundle probado. ¿Qué elemento almacenado sirve de transferencia y qué limita su disponibilidad?
+Respuesta: el artifact `dist/` sirve de transferencia porque es una salida específica de la ejecución. Su retención solicitada de catorce días está sujeta a los límites del repository o de la organización; la dependency cache solo acelera y permite reutilizar datos.
+:::
 
+:::warning Errores habituales
 - **Usar una caché para pasar un binario obligatorio.** Cargue y descargue un artefacto para que la transferencia quede vinculada a la ejecución.
 - **Suponer que siempre existe una caché.** Mantenga una ruta normal para descargar dependencias cuando no haya una entrada de caché.
 - **Almacenar secretos o credenciales en caché.** Guarde los secretos en las funciones de gestión de secretos de GitHub, nunca en rutas de caché.
 - **Establecer la retención sin comprobar los límites de la política.** Confirme primero los límites del repositorio y de la organización.
 - **Usar artefactos como archivo a largo plazo.** Traslade los registros duraderos al archivo aprobado antes de que venzan.
 - **Confiar en contenido restaurado desde un flujo de trabajo no confiable.** Limite las escrituras en caché y examine los límites de confianza.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Elija una caché para las dependencias reutilizables y un artefacto para las salidas de los trabajos o los resultados descargables.
 - Explique por qué un flujo de trabajo correcto debe gestionar los fallos de caché.
 - Identifique cómo una carga puede solicitar la retención de un artefacto y cómo la política del repositorio la limita.
 - Mantenga la información confidencial fuera de las cachés y elija los mecanismos de transferencia según su ciclo de vida.
+:::
 
 ## Resumen
 

@@ -1,13 +1,39 @@
 ---
-exam: github-actions
-lang: es
 id: ghactions-l-040
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-secure-8
+lang: es
 title: Verifique la procedencia del artefacto antes de la implementación
 summary: Cree una atestación del artefacto y exija una identidad verificable antes de aceptar un artefacto de lanzamiento.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations/using-artifact-attestations-to-establish-provenance-for-builds
+  title: Using artifact attestations to establish provenance for builds (GitHub)
+  checked: '2026-12-13'
+  expect:
+  - Artifact attestations enable you to increase the supply chain security of your builds by establishing where and how your software was built
+  - gh attestation verify
+- url: https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations/using-artifact-attestations-to-establish-provenance-for-builds#generating-artifact-attestations-for-binaries
+  title: Generating artifact attestations for binaries (GitHub)
+  checked: '2026-12-13'
+  expect:
+  - 'uses: actions/attest@v4'
+  - 'id-token: write'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
+:::brief Escenario
 Un proveedor de software entrega una utilidad de línea de comandos a un banco regional para instalarla en servidores controlados. Una suma de comprobación confirma que el archivo descargado coincide con el resumen publicado por el proveedor, pero el banco no puede saber qué flujo de trabajo del repositorio lo produjo. El equipo de lanzamiento quiere un vínculo verificable entre el artefacto, su repositorio de origen y el proceso de compilación antes de aprobar la implementación.
+:::
 
 ## Lo que necesita saber
 
@@ -71,21 +97,31 @@ Si falla una comprobación, conserve el artefacto y la salida del verificador pa
 | Aprobación de implementación protegida | ¿Quién autorizó que continuara una implementación? | No verifica de forma independiente el origen del artefacto |
 | Revisión del código fuente y comprobaciones de dependencias | ¿Se revisaron y evaluaron las entradas de compilación? | No puede garantizar que no exista ningún defecto |
 
-## Errores frecuentes
+### Diagnóstico práctico: verificar los bytes exactos que se desplegarán
 
+Un checksum y una attestation responden a preguntas distintas. El digest puede mostrar si los bytes candidatos coinciden con un digest de confianza, mientras que la attestation proporciona claims de procedencia firmados sobre el artifact y el contexto de build. Ninguno demuestra por sí solo que el source sea correcto o seguro. En el escenario bancario, identifica el archivo exacto producido por el workflow release y verifica que el gate de despliegue comprueba ese mismo subject y la identidad prevista del repository.
+
+Si la verificación informa de una discrepancia de subject, detente antes del despliegue y determina si el candidato se transformó, se volvió a empaquetar o se descargó de otra ejecución. No omitas el gate porque coincida un checksum. Registra el digest del artifact, la revisión del source, la ejecución del workflow y el resultado del verificador para poder rastrear el release. Si cambió una identidad legítima del workflow, actualiza la identidad aceptada mediante una política revisada y vuelve a verificar el candidato real.
+
+:::predict Evidencia: el banco descarga dist/agent desde una ejecución de release, pero gh attestation verify informa que el subject atestado es otro archivo de otra ejecución. El checksum del archivo descargado coincide con un digest de las notas de release. ¿Debe continuar el despliegue?
+No. La coincidencia del digest no demuestra que el artifact proceda del build esperado y el subject de attestation no coincide con el candidato. Mantén cerrado el gate de despliegue, identifica el artifact y la ejecución exactos, y verifica una attestation de los bytes y la identidad de repository que realmente se desplegarán.
+:::
+
+:::warning Errores frecuentes
 - **Tratar una suma de comprobación como prueba de origen.** Valide la identidad de procedencia además de la integridad de los bytes.
 - **Atestar un archivo previo al empaquetado e implementar una recompilación posterior.** Ateste el producto distribuible real o verifique cada transformación.
 - **Conceder permisos amplios al token para que funcione la atestación.** Limite los permisos del token a las necesidades del trabajo de atestación.
 - **Aceptar cualquier firma válida.** Restrinja la verificación al repositorio y la identidad de compilación esperados.
 - **Comprobar la procedencia después de la implementación.** Coloque la verificación en la puerta de implementación, antes de exponer las credenciales de producción.
 - **Suponer que la procedencia garantiza código seguro.** Mantenga la revisión del código fuente, la evaluación de dependencias y la protección del flujo de trabajo.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Distinga las comprobaciones de integridad del artefacto de la procedencia firmada de la compilación.
 - Identifique los permisos que necesita un flujo de trabajo de atestación y limite su alcance.
 - Seleccione una puerta de verificación que compruebe la identidad del repositorio esperado.
 - Explique por qué el artefacto exacto que se implementará debe ser el sujeto atestado.
+:::
 
 ## Resumen
 

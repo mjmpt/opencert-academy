@@ -1,14 +1,44 @@
 ---
-exam: github-actions
-lang: pt-br
 id: ghactions-l-020
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-actions-1
+lang: pt-br
 title: Selecione um tipo de ação personalizada para o trabalho
 summary: Compare ações JavaScript, de contêiner Docker e compostas pelas necessidades de runtime e empacotamento.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/custom-actions
+  title: About custom actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Docker container, JavaScript, and composite actions
+  - metadata file to define the inputs, outputs, and runs configuration
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax
+  title: Metadata syntax reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - metadata file that uses YAML syntax
+  - runs configuration for your action
+- url: https://docs.github.com/en/actions/tutorials/create-actions/create-a-composite-action
+  title: Creating a composite action (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - series of workflow job steps into a single action
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe de software tem três repositórios que repetem as mesmas verificações das notas de versão. Uma verificação precisa apenas de comandos do shell já presentes no executor. Uma segunda exige uma biblioteca específica do sistema, enquanto uma terceira chama APIs do GitHub e precisa ser executada em Linux, macOS e Windows. O engenheiro da plataforma deve escolher tipos de ação que empacotem cada requisito adequadamente, sem tratar cada etapa repetida como se fosse o mesmo problema de implementação.
+:::
 
 ## O que você precisa saber
 
@@ -73,21 +103,78 @@ Antes de compartilhar a ação, o engenheiro revisa o limite entre quem a chama 
 
 A referência do fluxo de trabalho usa um caminho local quando a ação está no mesmo repositório ou uma referência de proprietário/repositório quando ela é publicada separadamente. Quem consome a ação deve saber se está invocando um conjunto de etapas do fluxo de trabalho ou código executado em um ambiente de runtime. Ao investigar uma execução com falha, inspecione primeiro o tipo da ação e os metadados e, depois, o ponto de entrada, o Dockerfile ou as etapas compostas pertinentes.
 
-## Armadilhas comuns
+### Diagnóstico guiado: associar o pacote ao limite de runtime
 
+As três verificações de release notes do cenário têm limites diferentes. Reutilizar comandos de shell existentes no runner selecionado é adequado para uma composite action; o chamador continua fornecendo o runner e a composite executa as etapas nele. Uma verificação de biblioteca de sistema que precisa de um ambiente Linux empacotado é adequada para uma action de contêiner Docker, mas ela não cobre variantes da matriz Windows ou macOS. Um anotador de API destinado aos três sistemas operacionais hospedados é adequado para uma action JavaScript quando o código empacotado não depende da presença de binários adicionais.
+
+Não escolha JavaScript apenas porque é descrito como mais rápido. Se uma action depende de um programa nativo que não está instalado de forma consistente em todas as imagens de destino, selecionar JavaScript não instala esse programa. Da mesma forma, não escolha Docker para uma matriz multiplataforma quando a restrição de plataforma da lição limita actions Docker a runners Linux. Valide os metadados e o ponto de entrada real do pacote para o tipo escolhido.
+
+:::predict Evidência: a equipe repete três etapas de shell que já funcionam nos runners, precisa de uma biblioteca de sistema disponível apenas em uma imagem Linux empacotada e tem um anotador de API que deve executar em Ubuntu, Windows e macOS sem pressupor binários extras. Que tipo de action atende a cada requisito?
+Use uma composite action para as etapas repetidas do runner, uma action de contêiner Docker para a biblioteca de sistema no Linux e uma action JavaScript para o anotador de API multiplataforma. O chamador ainda seleciona o runner da composite; Docker não cobre as variantes Windows e macOS; JavaScript é adequado porque o anotador evita dependências de binários adicionais.
+:::
+
+```oca-lab
+{
+  "id": "gha-020-action-type-selection",
+  "type": "branch",
+  "title": "Escolha um tipo de action para cada necessidade de runtime",
+  "prompt": "Evidências sintéticas da equipe: comandos de shell repetidos já funcionam em cada runner selecionado; outra verificação precisa de uma biblioteca de sistema empacotada em um ambiente Linux; um anotador de API deve executar em Ubuntu, Windows e macOS sem pressupor binários adicionais. Escolha um tipo para as etapas repetidas e depois para a lógica de API multiplataforma.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Qual tipo atende à sequência de shell repetida que deve executar no runner escolhido pelo chamador?",
+      "choices": [
+        {
+          "label": "Uma action Docker, porque toda action reutilizável precisa de seu próprio ambiente.",
+          "verdict": "avoid",
+          "outcome": "Docker acrescenta um limite de contêiner e, nesta lição, fica restrito a runners Linux.",
+          "explain": "Não acrescente uma imagem de sistema operacional quando as ferramentas existentes no runner já atendem à necessidade."
+        },
+        {
+          "label": "Uma composite action que agrupa as etapas existentes do workflow.",
+          "verdict": "best",
+          "outcome": "A composite agrupa as etapas enquanto o job externo continua selecionando o runner.",
+          "explain": "Use uma composite quando a unidade reutilizável for uma sequência de etapas do runner.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Qual tipo atende ao anotador de API em Ubuntu, Windows e macOS sem pressupor binários adicionais?",
+      "choices": [
+        {
+          "label": "Uma action JavaScript com código JavaScript empacotado.",
+          "verdict": "best",
+          "outcome": "As restrições fornecidas correspondem ao uso multiplataforma documentado para JavaScript.",
+          "explain": "Confirme que o pacote de runtime contém o que a action importa."
+        },
+        {
+          "label": "Uma action de contêiner Docker em cada variante da matriz.",
+          "verdict": "avoid",
+          "outcome": "Actions Docker executam somente em runners Linux e não atendem às variantes Windows e macOS.",
+          "explain": "Respeite a restrição de plataforma ao escolher o tipo de action."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - **Escolher Docker para um trabalho multiplataforma.** Ações de contêiner Docker exigem executores Linux, portanto, limite-as ao Linux ou use outro design.
 - **Presumir que uma ação composta fornece uma imagem.** Ela empacota etapas, que continuam dependendo das ferramentas do executor.
 - **Depender de binários externos em JavaScript portátil.** Use JavaScript puro ou restrinja e provisione explicitamente o ambiente de runtime.
 - **Tratar `required: true` como validação em runtime.** Verifique as entradas no código da ação e retorne um erro claro para valores inválidos.
 - **Apontar os metadados para um ponto de entrada não empacotado.** Confirme se o arquivo principal declarado existe na ação empacotada.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Identifique ações JavaScript, de contêiner Docker e compostas pelos metadados `runs`.
 - Escolha ações compostas para agrupar etapas do fluxo de trabalho executadas no executor host.
 - Escolha JavaScript para código empacotado que deve ser executado diretamente nas plataformas hospedadas compatíveis.
 - Considere a restrição de Linux ao selecionar ações de contêiner Docker.
 - Explique como o YAML de metadados define entradas, saídas e configurações de execução.
+:::
 
 ## Resumo
 

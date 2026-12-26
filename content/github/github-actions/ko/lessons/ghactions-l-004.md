@@ -1,14 +1,38 @@
 ---
-exam: github-actions
-lang: ko
 id: ghactions-l-004
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-4
+lang: ko
 title: 워크플로 명령 및 환경 범위
 summary: 환경 파일, 출력값, 아티팩트를 사용해 계산된 값을 단계와 작업 사이에서 안전하게 전달합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  title: Workflow syntax for GitHub Actions
+  checked: '2026-12-13'
+  expect:
+  - jobs.<job_id>.needs
+  - if conditional
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands
+  title: Workflow commands for GitHub Actions
+  checked: '2026-12-13'
+  expect:
+  - GITHUB_ENV
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 물류 회사에서 컨테이너 이미지를 빌드하고 통합 테스트를 실행하는 워크플로를 운영합니다. 테스트는 현재 커밋에서 이미지 태그를 찾지만, 다음 단계에서 빈 값이 출력됩니다. 두 번째 워크플로 단계에서는 생성된 릴리스 노트 일부가 필요합니다. 관리자는 단계 내에서만 유효한 셸 변수와 이후 작업에 의도적으로 전달되는 값을 구분하고, 값이 하나의 작업 안에서만 필요한지 여러 작업에 걸쳐 필요한지 결정해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -69,21 +93,80 @@ jobs:
 | 한 작업에서 다른 작업으로 전달할 작은 값 | 작업 출력값에 매핑된 단계 출력값 | `needs`을 통한 종속 작업 |
 | 작업 간 파일 또는 디렉터리 전달 | 아티팩트 업로드 및 다운로드 | 명시적으로 전송하는 작업 |
 
-## 흔한 문제
+### 생산자에서 소비자까지 값 추적하기
 
+값이 비어 있으면 먼저 어디서 만들어지고 어떤 프로세스에 필요한지 파악하세요. `image_tag` 같은 Bash 변수는 값을 계산한 셸 프로세스에 속합니다. 다음 step은 별도의 프로세스이므로 같은 job에 있다는 이유만으로 변수를 자동으로 상속하지 않습니다. runner가 제공하는 `GITHUB_ENV` 파일에 값을 쓰면 해당 job의 이후 step에서 사용할 수 있습니다. 값을 쓴 step은 현재 변수를 계속 사용할 수 있지만, environment 파일의 항목이 자신의 environment를 소급해 바꾼다고 기대하면 안 됩니다.
+
+다음 job은 별도의 경계입니다. 소비자에게 태그 같은 작은 값이 필요하면 이름이 지정된 step output을 사용하고 job output으로 매핑하세요. 순서와 접근을 명시하려면 소비자 job의 `needs`에 생산자를 선언합니다. 소비자에게 이미지 바이트, 보고서 또는 다른 파일이 필요하면 artifact로 전달하거나 이미지 registry를 사용하세요. 단일 값 output은 메타데이터이지 파일 전달 수단이 아닙니다.
+
+값의 신뢰도와 민감도를 함께 검토하세요. 커밋에서 파생된 태그는 데이터이지만, event나 dispatch 입력에서 온 값이라면 매핑된 environment 변수로 전달하고 셸 코드에 삽입하지 말고 셸에서 변수 사용을 인용 처리하세요. 자격 증명을 `GITHUB_ENV`, job output, artifact에 쓰지 마세요. 다른 관리자가 runner environment를 덤프하지 않고 빈 값을 진단할 수 있도록 생산자, 소비자, 범위, 유형을 기록합니다.
+
+:::predict 증거: 첫 번째 Ubuntu step은 `GITHUB_SHA`에서 `image_tag`를 계산해 `GITHUB_ENV`에 추가합니다. 같은 job의 다음 step은 이 값을 읽지만 별도의 job도 태그가 필요합니다. 각 경계에서 어떤 전달 방식이 필요합니까?
+답변: `GITHUB_ENV`는 같은 job의 후속 step에서 값을 사용할 수 있게 합니다. 별도 job에는 step output을 job output으로 노출하고 소비자 job에서 생산자를 `needs`로 선언합니다.
+:::
+
+```oca-lab
+{
+  "id": "ghactions-l-004-value-scope",
+  "type": "branch",
+  "title": "계산된 이미지 태그를 안전하게 전달하기",
+  "prompt": "가상의 생산자와 소비자 증거를 사용하세요. 값 유형과 범위에 맞는 방법을 선택하세요.",
+  "start": "steps",
+  "nodes": {
+    "steps": {
+      "prompt": "Bash step이 `image_tag`를 계산하고 `GITHUB_ENV`에 씁니다. 같은 job의 다음 step은 값을 확인합니다. 별도 job도 태그가 필요합니다. 올바른 job 간 설계는 무엇입니까?",
+      "choices": [
+        {
+          "label": "이름이 지정된 step output을 job output으로 매핑하고 소비자 job에서 생산자를 `needs`로 선언합니다.",
+          "verdict": "best",
+          "outcome": "작은 단일 값이 선언된 메타데이터 경로를 통해 job 경계를 넘습니다.",
+          "explain": "`GITHUB_ENV`는 같은 job의 후속 step에 전달되며 다른 job에는 전달되지 않습니다.",
+          "next": "type"
+        },
+        {
+          "label": "runner environment가 workflow의 모든 job에서 공유된다고 가정합니다.",
+          "verdict": "avoid",
+          "outcome": "별도 job은 생산자의 runner 프로세스에 의존할 수 없습니다.",
+          "explain": "job은 별도의 runner 실행 컨텍스트를 사용합니다."
+        }
+      ]
+    },
+    "type": {
+      "prompt": "다른 소비자는 이제 태그 문자열이 아니라 이미지 archive 바이트가 필요합니다. 이 값을 전달할 방법은 무엇입니까?",
+      "choices": [
+        {
+          "label": "archive 바이트를 job output에 넣고 태그처럼 사용합니다.",
+          "verdict": "avoid",
+          "outcome": "잘못된 데이터 유형에 메타데이터 output을 사용합니다.",
+          "explain": "후속 job에 파일 내용이 필요하면 artifact나 registry를 사용합니다."
+        },
+        {
+          "label": "이미지를 registry 또는 artifact 방식으로 게시하거나 전달한 다음 소비자가 명시적으로 가져오게 합니다.",
+          "verdict": "best",
+          "outcome": "파일 내용은 artifact용 전달 방식으로 이동합니다.",
+          "explain": "job output은 작은 값에 적합하며 파일이나 디렉터리를 전달하는 데 적합하지 않습니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 문제
 - **셸 할당값이 단계 사이에서 유지될 것으로 기대함.** 각 단계는 별도 프로세스에서 실행됩니다. 해당 작업의 후속 단계에서 사용할 값은 `GITHUB_ENV`에 씁니다.
 - **`GITHUB_ENV`가 작업 경계를 넘을 것으로 기대함.** 그렇지 않습니다. 작은 값에는 작업 출력값을, 파일에는 아티팩트를 게시합니다.
 - **PowerShell에서 `$NAME`을 사용함.** PowerShell은 `$env:NAME`로 환경 변수를 읽습니다. 러너 셸에 맞춰 사용합니다.
 - **오케스트레이션 표현식에서 러너 변수를 사용함.** 작업 조건은 러너가 시작되기 전에 평가됩니다. 지원되는 컨텍스트나 작업 출력값을 사용합니다.
 - **일반 환경 변수를 보호된 비밀 저장소로 취급함.** 자격 증명에는 Secrets 컨텍스트를 사용하고 노출 위치를 제한합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 워크플로, 작업, 단계 환경 범위와 우선순위를 비교합니다.
 - `GITHUB_ENV`을 통해 쓴 값이 해당 작업의 후속 단계에서만 나타나는 이유를 설명합니다.
 - 작업 간에 전달할 작은 값에는 단계 출력값과 작업 출력값을 선택합니다.
 - 데이터가 파일일 때 출력값과 아티팩트를 구분합니다.
 - GitHub 표현식 평가와 셸 확장의 경계를 파악합니다.
+:::
 
 ## 요약
 

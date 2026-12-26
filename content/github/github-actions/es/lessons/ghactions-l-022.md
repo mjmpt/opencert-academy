@@ -1,15 +1,41 @@
 ---
-exam: github-actions
-lang: es
 id: ghactions-l-022
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-actions-3
+lang: es
 title: Cree un contrato de acción con metadatos y una estructura de archivos clara
-summary: Defina los metadatos, las entradas, las salidas y los archivos de tiempo de ejecución de la acción para que quienes
-  la llamen puedan usar un contrato estable.
+summary: Defina los metadatos, las entradas, las salidas y los archivos de tiempo de ejecución de la acción para que quienes la llamen puedan
+  usar un contrato estable.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax
+  title: Metadata syntax reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - action metadata files use YAML syntax
+  - the metadata filename must be either action.yml or action.yaml
+  - Specifies whether this is a JavaScript action, a composite action, or a Docker container action
+- url: https://docs.github.com/en/actions/tutorials/create-actions/create-a-javascript-action
+  title: Creating a JavaScript action (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Create a new file named action.yml
+  - basic components needed to create and use a packaged JavaScript action
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un equipo de plataforma ha copiado un paso para asignar etiquetas de compilación en seis repositorios. Cada copia acepta un nombre de entrada distinto, y un repositorio apunta a un archivo JavaScript que no está incluido en la versión publicada. El equipo quiere una acción reutilizable con una estructura de directorios clara y una interfaz que quienes la llamen puedan entender y mantener.
+:::
 
 ## Lo que necesita saber
 
@@ -86,22 +112,26 @@ Si más adelante el equipo convierte la acción compuesta en JavaScript, los nom
 | Pasos compuestos | `runs.steps` | Se ejecutan como un solo paso en un trabajo |
 | Orientación para las personas | `README.md` | Explica el uso, el comportamiento y las suposiciones |
 
-## Errores comunes
+:::predict Evidencia: seis repositorios llaman a la misma action de etiquetas de build, pero una copia usa un ID de entrada distinto y otra dirige `runs.main` a un archivo que no existe en el ref de release seleccionado. ¿Qué debe corregirse antes de migrar a los llamadores?
+Respuesta: estandariza los IDs públicos de entrada y salida, asegúrate de que el archivo de entrada de metadatos y los archivos de runtime empaquetados existan en el ref seleccionado, y actualiza el README y los llamadores para que usen el mismo contrato.
+:::
 
+:::warning Errores comunes
 - **Tratar `action.yml` como si fuera un flujo de trabajo.** Un flujo de trabajo define trabajos y desencadenadores. Los metadatos de la acción definen las entradas, las salidas y su implementación.
 - **Apuntar los metadatos a código fuente que no se distribuye.** Confirme que el archivo de entrada exacto exista en la referencia seleccionada, incluidos los paquetes generados.
 - **Suponer que las entradas compuestas se convierten automáticamente en variables de entorno.** Léalas mediante el contexto `inputs` o asígnelas explícitamente a `env` para un paso.
 - **Declarar una salida sin establecerla.** Verifique que la implementación escriba la salida y que quien llama a la acción use el ID correspondiente.
 - **Marcar todas las entradas como obligatorias sin validarlas.** Los metadatos comunican la intención, mientras que el código debe mostrar un error útil cuando falten datos necesarios.
 - **Documentar una interfaz distinta en el README.** Mantenga los ejemplos sincronizados con los ID y los valores predeterminados de los metadatos.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Identifique el nombre de archivo obligatorio de los metadatos y el propósito de `name`, `description`, `inputs`, `outputs` y `runs`.
 - Relacione los metadatos de JavaScript con su entorno de ejecución y archivo de entrada `main`.
 - Distinga la estructura de metadatos de las acciones compuestas de la de una acción JavaScript.
 - Siga un identificador de entrada o salida desde una llamada del flujo de trabajo hasta la implementación.
 - Elija una estructura de directorios y de empaquetado adecuada para una acción local o publicada.
+:::
 
 ## Resumen
 

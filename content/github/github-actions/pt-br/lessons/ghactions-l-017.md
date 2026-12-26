@@ -1,15 +1,46 @@
 ---
-exam: github-actions
-lang: pt-br
 id: ghactions-l-017
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-consume-5
+lang: pt-br
 title: Escolha modelos de fluxo de trabalho para configurar repositórios de forma repetível
-summary: Selecione modelos de fluxo de trabalho da organização, fluxos de trabalho iniciais públicos ou fluxos de trabalho
-  reutilizáveis conforme as equipes precisem de uma cópia, um ponto de partida ou uma execução mantida centralmente.
+summary: Selecione modelos de fluxo de trabalho da organização, fluxos de trabalho iniciais públicos ou fluxos de trabalho reutilizáveis conforme
+  as equipes precisem de uma cópia, um ponto de partida ou uma execução mantida centralmente.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/how-tos/reuse-automations/create-workflow-templates
+  title: Creating workflow templates for your organization (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - create a new repository named .github
+  - workflow-templates
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/use-workflow-templates
+  title: Using workflow templates (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Choose a workflow
+  - Click Configure
+- url: https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows
+  title: Reuse workflows (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - on must include workflow_call
+  - directly within a job
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um grupo de software tem 35 repositórios, e as novas equipes omitem repetidamente as mesmas configurações de teste e permissões ao criar fluxos de trabalho. A equipe de plataforma quer que uma configuração inicial aprovada apareça no fluxo de configuração do Actions. Ela também quer que a lógica de compilação compartilhada receba correções de bugs depois que as equipes a adotarem.
+:::
 
 ## O que você precisa saber
 
@@ -109,22 +140,32 @@ A referência mostrada é um exemplo de tag de lançamento. Para uma dependênci
 
 Durante a implementação, faça um inventário dos repositórios por finalidade e visibilidade. Mantenha o catálogo de modelos objetivo, use metadados claros e teste o fluxo de trabalho copiado em um repositório descartável. Teste separadamente o fluxo de trabalho reutilizável com chamadores representativos e entradas opcionais ausentes. Uma instalação bem-sucedida comprova que um arquivo foi criado, não que ele seja adequado para todos os projetos.
 
-## Armadilhas comuns
+### Diagnóstico guiado: diferenciar uma cópia inicial de uma execução compartilhada
 
+Um repositório novo seleciona o workflow inicial da equipe de plataforma, altera o comando de teste e envia o arquivo. Uma correção posterior no template original não atualiza a cópia desse repositório. Se a equipe precisa de uma sequência de validação de implantação mantida centralmente, alterar o template inicial não é o limite de manutenção correto. Coloque os jobs compartilhados em um workflow reutilizável e faça os chamadores usarem sua interface documentada. Mantenha o template para ajudar um repositório novo a criar seu workflow inicial.
+
+Antes de mover a lógica, identifique o que deve continuar local. O chamador ainda controla o gatilho e fornece entradas declaradas ou segredos obrigatórios. O workflow chamado controla sua sequência de jobs. Ao alterar o arquivo central, revise a revisão referenciada e a interface porque os chamadores dependem desse contrato. Uma composite action é mais adequada para uma sequência repetida de etapas dentro do job do chamador, não para controlar centralmente a sequência completa de jobs.
+
+:::predict Evidência: os repositórios copiaram um workflow inicial e depois personalizaram seus comandos de teste. Agora a equipe de plataforma quer que um job de validação de implantação receba correções centralmente. A equipe deve atualizar o template original? Qual limite reutilizável atende ao requisito?
+Não. Atualizar o template não reescreve as cópias já enviadas pelos repositórios. Mantenha o template para a configuração inicial e mova a sequência compartilhada de jobs de implantação para um workflow reutilizável chamado no nível do job. Documente suas entradas e seus segredos e faça cada chamador referenciar a revisão desejada.
+:::
+
+:::warning Armadilhas comuns
 - **Esperar que uma edição do modelo atualize cópias antigas.** Um modelo cria um fluxo de trabalho no destino. Use um fluxo de trabalho reutilizável quando correções centrais futuras precisarem ser executadas pelos chamadores.
 - **Colocar um fluxo de trabalho reutilizável em um diretório workflows aninhado.** Os arquivos de fluxos de trabalho reutilizáveis devem ficar diretamente em `.github/workflows`; subdiretórios nesse local não são aceitos.
 - **Chamar um fluxo de trabalho como uma etapa.** Coloque a referência `uses` do fluxo de trabalho reutilizável em um trabalho, pois ela representa um fluxo de trabalho de trabalho, não uma etapa de ação.
 - **Confundir um fluxo de trabalho inicial com um fluxo de trabalho reutilizável.** Fluxos de trabalho iniciais servem de base para um novo arquivo, enquanto fluxos de trabalho reutilizáveis são invocados durante a execução.
 - **Presumir que a visibilidade do repositório de modelos concede acesso em todos os lugares.** Verifique a compatibilidade de visibilidade documentada e as permissões de leitura para modelos privados ou internos.
 - **Deixar ocultas as suposições específicas do modelo.** Revise nomes de branches, rótulos de executores, comandos, segredos e permissões após configurar o arquivo copiado.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Decida se uma equipe precisa de um ponto de partida copiado ou de execução compartilhada.
 - Identifique o repositório `.github` e o diretório `workflow-templates` usados para modelos da organização.
 - Reconheça o par formado pelo fluxo de trabalho e pelo arquivo de metadados de um modelo da organização.
 - Explique quando o marcador de posição `$default-branch` é útil.
 - Diferencie a visibilidade do modelo das regras de acesso de uma referência a um fluxo de trabalho reutilizável.
+:::
 
 ## Resumo
 

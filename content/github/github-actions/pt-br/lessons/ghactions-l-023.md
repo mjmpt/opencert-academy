@@ -1,15 +1,39 @@
 ---
-exam: github-actions
-lang: pt-br
 id: ghactions-l-023
+exam: github-actions
+objective_ids:
+- gha-actions-4
+lang: pt-br
 title: Comandos de workflow dentro de uma action
-summary: Use a sintaxe de comandos de workflow e arquivos de ambiente para informar anotações, mascarar valores e transmitir
-  outputs com segurança.
+summary: Use a sintaxe de comandos de workflow e arquivos de ambiente para informar anotações, mascarar valores e transmitir outputs com segurança.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/using-workflows/workflow-commands-for-github-actions
+  title: Workflow commands for GitHub Actions
+  checked: '2026-12-13'
+  expect:
+  - add-mask
+  - GITHUB_OUTPUT
+- url: https://docs.github.com/en/actions/creating-actions/creating-a-composite-action
+  title: Creating a composite action
+  checked: '2026-12-13'
+  expect:
+  - GITHUB_OUTPUT
+  - composite
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe de plataforma mantém uma action composta que valida metadados de implantação. Um identificador de release malformado deve gerar uma anotação útil na execução de quem chama a action, enquanto um digest gerado deve estar disponível para uma etapa posterior. A action também lida com um valor de curta duração que não deve aparecer nos logs. A equipe precisa usar a interface de comandos do runner sem confundir texto de log, outputs de etapa e configurações persistentes de ambiente.
+:::
 
 ## O que você precisa saber
 
@@ -98,22 +122,73 @@ Uma falha deve ser deliberada. No exemplo, uma entrada inválida emite uma anota
 | Configurar etapas posteriores neste job | `GITHUB_ENV` | Aplica-se às etapas seguintes, não ao processo atual |
 | Reduzir a exposição acidental em logs | `::add-mask::` | Oculta nos logs, mas não protege arquivos ou processos |
 
-## Erros comuns
+:::predict Evidência: uma composite action precisa devolver um digest gerado a uma etapa posterior, sinalizar um rótulo de release malformado e lidar com um valor sensível de curta duração sem expô-lo nos logs. Quais mecanismos do runner têm o escopo correto?
+Resposta: valide e rejeite o rótulo malformado, grave o digest em `GITHUB_OUTPUT` e mantenha o valor sensível fora dos logs; `add-mask` pode reduzir a divulgação acidental nos logs, mas não é controle de acesso.
+:::
 
+```oca-lab
+{
+  "id": "ghactions-l-023-workflow-command-safety",
+  "type": "branch",
+  "title": "Retorne resultados da action sem expor dados de controle",
+  "prompt": "Use metadados de release sintéticos e evidências dos logs. Separe o status da action, o transporte da saída e o tratamento do segredo.",
+  "start": "label",
+  "nodes": {
+    "label": {
+      "prompt": "A action recebe `release-label` contendo uma quebra de linha seguida de texto parecido com um comando de workflow. O valor não é um rótulo de release válido. O que a action deve fazer?",
+      "choices": [
+        {
+          "label": "Gravar o valor bruto na saída padrão dentro de uma anotação e continuar.",
+          "verdict": "avoid",
+          "outcome": "O valor pode afetar a interpretação de comandos pelo runner e a operação inválida continua.",
+          "explain": "Validar e codificar o conteúdo do comando com segurança antes de enviá-lo ao runner."
+        },
+        {
+          "label": "Validar o rótulo conforme o formato permitido, emitir uma anotação de erro concisa com texto seguro e encerrar com status diferente de zero antes de usar o valor.",
+          "verdict": "best",
+          "outcome": "A entrada inválida falha deliberadamente sem se tornar sintaxe de comando do runner.",
+          "explain": "Texto não confiável não deve ser inserido diretamente em um comando de workflow.",
+          "next": "digest"
+        }
+      ]
+    },
+    "digest": {
+      "prompt": "Para um rótulo válido, uma etapa posterior do chamador precisa do digest gerado, e a action recebe uma credencial por pouco tempo. Qual tratamento é adequado?",
+      "choices": [
+        {
+          "label": "Imprimir a credencial uma vez, registrar uma máscara depois e colocar o digest em `GITHUB_ENV` para qualquer job futuro.",
+          "verdict": "avoid",
+          "outcome": "A credencial talvez já tenha sido exposta e o arquivo de ambiente não transfere dados entre jobs.",
+          "explain": "Registrar uma máscara depois não protege uma saída anterior; use saídas para resultados explícitos."
+        },
+        {
+          "label": "Gravar o digest em `GITHUB_OUTPUT`, manter a credencial fora dos logs e usar `add-mask` apenas como proteção adicional contra divulgação acidental.",
+          "verdict": "best",
+          "outcome": "O resultado é uma saída explícita da action e a credencial não é registrada intencionalmente.",
+          "explain": "A máscara oculta saídas posteriores nos logs, mas não protege arquivos ou processos."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Erros comuns
 - **Tratar um aviso como uma falha.** Uma anotação comunica a gravidade a uma pessoa; use o status de saída do processo para fazer a etapa falhar.
 - **Escrever em `GITHUB_ENV` e esperar que o shell atual mude.** O runner aplica a configuração às etapas posteriores. Defina uma variável do shell diretamente quando o mesmo processo precisar dela.
 - **Presumir que um output passa automaticamente entre jobs.** Mapeie o output da etapa nos outputs do job e consuma-o por meio de `needs`.
 - **Imprimir um segredo e depender do mascaramento.** Evite a divulgação desde a origem. O mascaramento é apenas uma proteção para logs e tem limitações de ordem e formato.
 - **Inserir uma entrada no código-fonte do shell.** Passe valores por variáveis de ambiente, valide-os e coloque as expansões entre aspas.
 - **Usar um delimitador multilinha fixo para conteúdo arbitrário.** O delimitador pode coincidir com os dados. Escolha um delimitador seguro ou use uma abordagem baseada em arquivo.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Diferencie comandos de workflow em stdout da comunicação por arquivos de ambiente.
 - Explique o escopo dos outputs de etapa e das variáveis de ambiente.
 - Escolha uma anotação e um status de saída que correspondam ao resultado operacional.
 - Descreva o que o mascaramento faz e por que ele não substitui a proteção de segredos.
 - Identifique construções inseguras de comandos que envolvam valores não confiáveis.
+:::
 
 ## Resumo
 

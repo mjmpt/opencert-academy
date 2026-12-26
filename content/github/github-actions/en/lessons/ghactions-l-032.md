@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A release workflow deploys a signed package to a repository environment. The team has migrated from a repository token to a production environment secret, and now wants to automate secret inventory across an organization. A recent workflow change also printed an unset token as an empty string, so the maintainers need to understand context access, availability, and API limitations before changing the pipeline.
+:::
 
 ## What you need to know
 
@@ -96,22 +96,81 @@ For inventory, an administrator can use an authenticated request to list organiz
 
 After changing scope, review a test workflow in one allowed repository and one repository that should not have access. Confirm the deployment step receives a value only in the intended environment. Keep workflow logs free of credentials, and remove access when a repository is archived or no longer deploys.
 
-## Common pitfalls
+### Maintain an inventory without exposing values
 
+Administration tasks should distinguish metadata from secret material. A list operation can help an owner confirm names, visibility, and update timestamps without retrieving credential values. A rotation workflow needs a trusted administrative identity, a reviewed encryption method, and a narrow repository scope. Keep that identity outside the repositories it manages so a workflow compromise cannot trivially expose both the automation and its authority. Record changes in an access-controlled inventory, including the business owner and next review date.
+
+When a value appears missing in a job, first check whether the job declares the expected environment and whether its protection rules have completed. Then verify that the secret or variable exists at the intended scope and that the caller is allowed to use it. A blank value can indicate scope or timing, not necessarily a bad credential. For a secret, test its validity through a controlled operation that does not print it. For a variable, inspect the resolved non-sensitive setting carefully because it may appear in logs.
+
+A safe rollout tests both positive and negative access. In an approved repository, confirm the intended job receives the expected configuration after the environment gate. In a repository that should not have access, confirm that the value is unavailable. For a production environment, exercise approval and rejection behavior with a low-risk change. Remove stale entries after consumers migrate, and coordinate credential rotation with the service owner so the old value is revoked after the new one is verified.
+
+:::predict Evidence: the `production` job declares `environment: production`, but its log says the credential is unavailable before reviewers approve; the environment secret exists and the build job has no environment. What should the operator verify next?
+Answer: verify the environment protection state and whether the job has started past the gate. Do not copy the credential into a repository secret; the intended environment scope should become available only when its rules allow the job to proceed.
+:::
+
+```oca-lab
+{
+  "id": "ghactions-l-032-config-scope",
+  "type": "branch",
+  "title": "Trace configuration scope safely",
+  "prompt": "Use the synthetic deployment record to separate an access boundary issue from a credential validity issue.",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "The `production` environment has a required reviewer. The release job declares that environment and is waiting; the environment secret is present. A build job has no environment. What should happen next?",
+      "choices": [
+        {
+          "label": "Keep the secret in the environment and wait for the configured approval before the release job uses it.",
+          "verdict": "best",
+          "outcome": "The credential remains attached to the intended deployment boundary.",
+          "explain": "The waiting state is consistent with the configured environment gate.",
+          "next": "inventory"
+        },
+        {
+          "label": "Copy the production secret to organization scope so every build can read it immediately.",
+          "verdict": "avoid",
+          "outcome": "Unrelated repositories and jobs may gain unnecessary credential access.",
+          "explain": "Broader scope does not resolve an approval gate and expands exposure."
+        }
+      ]
+    },
+    "inventory": {
+      "prompt": "The release was approved, but a later request reports an empty value. The secret inventory lists the name only, and the repository is selected for organization access. Which check is most useful?",
+      "choices": [
+        {
+          "label": "Print all process environment variables and copy the secret value into the ticket for comparison.",
+          "verdict": "avoid",
+          "outcome": "The diagnostic creates a new credential disclosure.",
+          "explain": "Use a controlled validity check and record metadata, never the secret itself."
+        },
+        {
+          "label": "Confirm the job actually declares the intended environment and has passed its protection rules, then test the credential without printing it.",
+          "verdict": "best",
+          "outcome": "The operator checks availability conditions before credential validity.",
+          "explain": "Metadata and scope evidence do not justify exposing the secret value."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Echoing a secret to confirm it exists.** Test only whether it is empty, and never print the value or transformed variants.
 - **Assuming a successful API update proves runtime access.** Verify through a minimal workflow in the intended repository and scope.
 - **Expecting REST list operations to return secret values.** API responses expose metadata, not recoverable cleartext.
 - **Using an organization secret with broad visibility for convenience.** Use selected repository access when only specific repositories require it.
 - **Passing a credential to every step in a job.** Scope it to the step that needs it and reduce the code that can read it.
 - **Treating an unset expression as a usable credential.** An unavailable secret can evaluate to an empty string. Validate required presence and stop safely.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Use the `secrets` and `vars` contexts for their respective value types.
 - Recognize that unavailable secrets can evaluate to empty strings and are restricted for fork-triggered workflows.
 - Describe the secret REST API's encrypted update process and metadata-only listing behavior.
 - Choose organization visibility and selected repository access deliberately.
 - Verify runtime use without printing credentials.
+:::
 
 ## Summary
 

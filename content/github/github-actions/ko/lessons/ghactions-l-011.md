@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: ko
 id: ghactions-l-011
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-11
+lang: ko
 title: 워크플로 작업 간 빌드 결과를 안전하게 전달하기
 summary: 작은 값에는 출력을, 파일에는 아티팩트를 선택한 다음, 각 값을 올바른 작업 또는 단계 경계를 통해 사용합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/tutorials/store-and-share-data
+  title: Store and share data with workflow artifacts (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Use artifacts to share data between jobs in a workflow
+  - Passing data between jobs in a workflow
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands
+  title: Workflow commands for GitHub Actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - output values used by other actions
+  - GITHUB_OUTPUT
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 소프트웨어 회사는 모든 풀 리퀘스트에서 명령줄 도구를 빌드합니다. 테스트 작업은 릴리스 레이블을 계산하고 패키지를 생성하며, 이후 게시 작업은 둘 다 필요로 합니다. 현재 워크플로는 이전 러너의 파일을 직접 읽으려 하지만, 각 작업이 별도의 러너 환경을 받기 때문에 실패합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -87,21 +112,73 @@ jobs:
 | 이후 단계에서 변수를 사용할 수 있게 하기 | `GITHUB_ENV` | 이후 단계에서 사용하는 작업별 환경 |
 | 서로 다른 실행 간에 종속성 재사용 | 캐시 | 캐시 키로 선택하는 성능 데이터 |
 
-## 흔히 발생하는 문제
+:::predict 증거: `label` step은 `release_label=2.4.0`을 `GITHUB_OUTPUT`에 쓰고 `prepare` job은 `steps.label.outputs.release_label`을 매핑하며 `publish`는 `needs: [prepare, build]`을 선언합니다. label과 package 파일은 각각 무엇으로 전달됩니까?
+답변: 선언된 job output이 작은 label을 `needs.prepare.outputs.release_label`로 전달합니다. 업로드한 artifact가 package 파일을 전달하며 소비자 job에서 다운로드해야 합니다.
+:::
 
+```oca-lab
+{
+  "id": "ghactions-l-011-boundary-transfer",
+  "type": "branch",
+  "title": "각 workflow 경계에 맞는 전달 수단 선택하기",
+  "prompt": "가상의 빌드 파이프라인은 label과 테스트된 package를 후속 job에 전달해야 합니다. 각 데이터 유형을 명시적인 방식과 연결하세요.",
+  "trademark": "가상의 팀 증거를 사용하는 GitHub Actions 학습 예제입니다.",
+  "start": "label",
+  "nodes": {
+    "label": {
+      "prompt": "`prepare` step의 `id: label`이고 `release_label=2.4.0`을 `GITHUB_OUTPUT`에 씁니다. `publish` job에 이 문자열이 필요합니다. workflow에서 무엇을 선언해야 합니까?",
+      "choices": [
+        {
+          "label": "publish job에서 `steps.label.outputs.release_label`을 직접 읽습니다.",
+          "verdict": "avoid",
+          "outcome": "소비자가 다른 job에 속한 step context를 참조합니다.",
+          "explain": "job 간 접근에는 `needs` context를 통해 매핑된 job output을 사용합니다."
+        },
+        {
+          "label": "step output을 `prepare` job output으로 매핑하고 소비자 job의 `needs`에 `prepare`를 나열합니다.",
+          "verdict": "best",
+          "outcome": "짧은 값이 job 경계를 넘어 명시적으로 노출됩니다.",
+          "explain": "생산 job이 종속 소비자를 위해 매핑할 때까지 step output은 해당 job 안에서만 사용할 수 있습니다.",
+          "next": "package"
+        }
+      ]
+    },
+    "package": {
+      "prompt": "build job은 `dist/cli.tar.gz`도 만들며 publish job은 이를 배포해야 합니다. 파일 내용을 전달하기에 적합한 방식은 무엇입니까?",
+      "choices": [
+        {
+          "label": "선택한 package를 artifact로 업로드한 다음 publish job에서 해당 이름의 artifact를 다운로드합니다.",
+          "verdict": "best",
+          "outcome": "현재 실행에서 만들어진 정확한 파일이 소비자에게 전달됩니다.",
+          "explain": "artifact는 job 간 파일을 전달하고 job output은 작은 문자열 값을 전달합니다."
+        },
+        {
+          "label": "archive 바이트를 job output으로 쓰고 publish 명령에 삽입합니다.",
+          "verdict": "avoid",
+          "outcome": "파일을 내용 전달용으로 설계되지 않은 메타데이터 채널에 억지로 넣습니다.",
+          "explain": "package에는 artifact를 사용하고 버전 label 같은 값에만 output을 사용합니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔히 발생하는 문제
 - **다음 작업이 작업 공간을 상속한다고 가정함.** 작업은 서로 다른 머신에서 실행될 수 있습니다. 경계를 넘어 파일을 전달하려면 업로드하고 다운로드하세요.
 - **단계 ID 없이 `GITHUB_OUTPUT`에 기록함.** 러너는 출력값을 기록하지만, 워크플로에는 이를 참조할 편리한 단계 이름이 없습니다.
 - **단계 출력을 선언했지만 작업 출력은 선언하지 않음.** 다운스트림 작업은 다른 작업의 단계 컨텍스트를 사용할 수 없습니다. 생산 작업에서 매핑하고 종속성을 선언하세요.
 - **바이너리 파일에 출력을 사용함.** 출력에는 문자열이 담깁니다. 패키지는 아티팩트로 업로드하고 이름이나 관련 메타데이터만 출력으로 전달하세요.
 - **`GITHUB_ENV`을 작업 간 저장소로 취급함.** 이는 해당 작업의 이후 단계에 적용됩니다. 종속 작업에는 명시적인 출력 또는 아티팩트 전송이 필요합니다.
 - **내용을 확인하지 않고 광범위한 디렉터리를 업로드함.** 빌드 디렉터리에는 임시 파일이나 민감한 파일이 들어 있을 수 있습니다. 대상 경로와 보존 기간을 신중하게 선택하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 다른 종속 작업에 필요한 작은 값에는 작업 출력을 선택합니다.
 - 워크플로에서 하나 이상의 파일을 작업 간에 전달해야 한다면 아티팩트를 선택합니다.
 - 생산 단계 출력을 작업 출력 매핑을 거쳐 `needs`까지 추적합니다.
 - 환경 파일의 동작을 아티팩트 저장 및 캐싱과 구분합니다.
+:::
 
 ## 요약
 

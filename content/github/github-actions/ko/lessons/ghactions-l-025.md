@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: ko
 id: ghactions-l-025
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-actions-6
+lang: ko
 title: 안정적인 버전 계약으로 액션 릴리스하기
 summary: 호환성을 전달하는 릴리스 태그를 선택한 다음, 사용자가 안전하게 도입할 수 있는 참조를 유지하세요.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/how-tos/create-and-publish-actions/using-immutable-releases-and-tags-to-manage-your-actions-releases
+  title: Using immutable releases and tags to manage your action's releases
+  checked: '2026-12-13'
+  expect:
+  - If your release contains breaking changes for existing workflows
+  - If your release contains new backwards-compatible functionality
+- url: https://docs.github.com/en/actions/how-tos/create-and-publish-actions/release-and-maintain-actions
+  title: Releasing and maintaining actions
+  checked: '2026-12-13'
+  expect:
+  - We recommend creating releases using semantically versioned tags
+  - Tagged releases can be published directly to GitHub Marketplace and consumed by workflows across GitHub
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 급여 플랫폼 팀은 서명된 빌드 파일을 업로드하는 액션을 유지 관리합니다. 여러 저장소에서 `uses: acme/build-upload@v2`를 통해 이 액션을 호출합니다. 제안된 변경 사항 하나는 입력 이름을 바꾸고 아티팩트 레이아웃을 변경하며, 다른 변경 사항은 재시도 조건만 수정합니다. 릴리스 담당자는 사용자가 의도한 업그레이드 동작을 선택하고 호환되지 않는 변경 사항을 알아볼 수 있게 해 주는 참조가 필요합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -79,21 +104,72 @@ steps:
 
 보안 수정을 릴리스할 때는 영향을 받는 릴리스 범위와 수정된 릴리스를 문서화하세요. SHA를 고정한 소비자는 명시적으로 업데이트해야 합니다. 이동 가능한 별칭을 사용하는 소비자는 다음 실행에서 수정을 받을 수 있지만, 그래도 릴리스 노트를 살펴보고 새 동작이 적절한지 확인해야 합니다. 변경 가능한 태그는 사고 관련 소통을 대신할 수 없습니다.
 
-## 일반적인 실수
+:::predict 증거: 소비자는 `@v2`를 참조하고 제안된 release는 기존 호출자를 깨뜨리는 필수 입력 변경을 포함합니다. 어떤 release 조치가 버전 계약을 지킵니까?
+답변: 호환되는 release에서는 `v2` 참조를 유지하고 검토 후 호환되지 않는 계약을 새 major 참조로 게시하며 변경 사항을 알립니다. 정확한 revision이 필요한 소비자는 검토한 전체 commit SHA를 고정할 수 있습니다.
+:::
 
+```oca-lab
+{
+  "id": "ghactions-l-025-release-contract",
+  "type": "branch",
+  "title": "새 계약 뒤에 호환되지 않는 action release 두기",
+  "prompt": "가상 소비자와 release tag 증거를 사용해 호환성을 유지하세요.",
+  "start": "breaking",
+  "nodes": {
+    "breaking": {
+      "prompt": "여러 repository가 `@v2`를 사용합니다. 제안된 action release는 필수 입력을 변경해 호출자를 깨뜨립니다. 게시자는 어떻게 처리해야 합니까?",
+      "choices": [
+        {
+          "label": "호환 가능한 release에 `v2` 별칭을 유지하고 검토 후 호환되지 않는 계약을 새 major 참조로 게시합니다.",
+          "verdict": "best",
+          "outcome": "기존 호출자는 예상한 계약을 유지하며 신규 도입자는 변경된 인터페이스를 선택할 수 있습니다.",
+          "explain": "tag는 소비자 인터페이스의 일부이므로 호환되지 않는 입력 변경에는 의도된 버전 경계가 필요합니다.",
+          "next": "pin"
+        },
+        {
+          "label": "호출자나 릴리스 노트를 갱신하지 않고 `v2`를 호환되지 않는 구현으로 이동합니다.",
+          "verdict": "avoid",
+          "outcome": "기존 workflow가 호출자 수정이나 명확한 이전 경로 없이 실패할 수 있습니다.",
+          "explain": "이동 가능한 별칭으로 계약을 조용히 바꾸면 안 됩니다."
+        }
+      ]
+    },
+    "pin": {
+      "prompt": "규제 대상 소비자는 승인된 업데이트 전까지 정확한 action revision을 안정적으로 유지해야 합니다. workflow에는 어떤 참조를 사용해야 합니까?",
+      "choices": [
+        {
+          "label": "항상 최신 구현을 제공하므로 `@main`을 사용합니다.",
+          "verdict": "avoid",
+          "outcome": "호출자 workflow를 수정하지 않아도 action source가 바뀔 수 있습니다.",
+          "explain": "branch 참조는 고정된 revision을 식별하지 않습니다."
+        },
+        {
+          "label": "의도한 action repository의 검토된 전체 commit SHA를 사용하고 일반 dependency 검토 절차로 갱신합니다.",
+          "verdict": "best",
+          "outcome": "workflow가 정확한 source revision을 요청하고 이후 변경은 의도적으로 이루어집니다.",
+          "explain": "SHA 출처를 확인하고 검토된 업데이트를 유지합니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 일반적인 실수
 - **호환성을 깨뜨리는 변경을 패치라고 부르기.** 입력 또는 출력 계약이 바뀌면 기존 워크플로가 실패할 수 있습니다. 호출자의 관점에서 분류하고 마이그레이션 경로를 제공하세요.
 - **버전처럼 보이는 태그는 이동할 수 없다고 가정하기.** 시맨틱 레이블만으로 불변성이 보장되지는 않습니다. 저장소의 릴리스 설정과 태그 제어를 확인하세요.
 - **릴리스 검증 전에 별칭을 이동하기.** 호출자가 검토되지 않은 코드를 실행할 수 있습니다. 검증 성공과 릴리스 승인을 태그 이동의 조건으로 설정하세요.
 - **이유 없이 프로덕션에 `main` 사용하기.** 실행마다 브랜치가 바뀔 수 있습니다. 로컬 정책에 맞는 검토된 릴리스 참조나 커밋 고정을 우선 사용하세요.
 - **정확한 계약 변경 사항 없이 릴리스 노트 게시하기.** 소비자는 업그레이드 영향을 판단할 수 없습니다. 변경된 입력, 출력, 권한과 마이그레이션 작업을 나열하세요.
 - **SHA를 신뢰의 증거로 취급하기.** SHA는 코드를 식별하지만 코드가 안전하다는 사실을 보장하지는 않습니다. 도입하기 전에 출처와 소스를 검토하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 기존 워크플로 호출자와의 호환성을 기준으로 변경을 메이저, 마이너 또는 패치로 분류합니다.
 - 릴리스별 태그와 유지 관리되는 메이저 및 마이너 별칭의 차이를 설명합니다.
 - 재현성이나 정책상 필요한 경우 고정된 커밋 참조를 선택합니다.
 - 실수로 태그가 이동하는 것을 방지하는 릴리스 제어를 설명합니다.
+:::
 
 ## 요약
 

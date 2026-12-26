@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: ja
 id: ghactions-l-031
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-enterprise-6
+lang: ja
 title: 設定を有用な範囲の中で最も狭いスコープに配置する
 summary: 暗号化されたシークレットと機密ではない変数には、組織、リポジトリ、環境のいずれかのスコープを選び、誰がそれらを使用できるかを確認します。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets
+  title: Using secrets in GitHub Actions
+  checked: '2026-12-13'
+  expect:
+  - create secrets at the repository, environment, and organization levels
+  - secrets are not passed to the runner when a workflow is triggered from a fork
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/variables
+  title: Variables
+  checked: '2026-12-13'
+  expect:
+  - non-sensitive configuration information
+  - organization, repository, or environment level
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるソフトウェア会社は、24 個のリポジトリでワークフローを実行しています。すべてのビルドで同じパッケージレジストリ URL が必要ですが、本番環境の認証情報を受け取るのは、デプロイ用の 2 つのリポジトリだけにする必要があります。また、ステージング環境と本番環境では異なるエンドポイントを使います。プラットフォームチームは、デプロイ用認証情報へのアクセスをすべてのリポジトリに与えずに、重複を減らすスコープ設計を必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -75,22 +100,26 @@ jobs:
 
 展開前に、各名前を使用するリポジトリと環境をすべて一覧にします。組織で適切な可視性が選択されていること、リポジトリの上書きが意図したものであること、本番ジョブで `environment: production` が宣言されていることを確認します。ステージングへのデプロイを実行し、ワークフローログに認証情報が誤って出力されていないか確認します。ログまたはソース履歴にすでに表示された認証情報はローテーションしてください。
 
-## よくある落とし穴
+:::predict 証拠: `PACKAGE_REGISTRY_URL` は package リポジトリに範囲を限定した組織変数だが、移行リポジトリには同じ名前のリポジトリレベル値がある。ジョブログには移行先 endpoint が表示される。オペレーターはどの値を想定し、何を文書化すべきか。
+回答: そのリポジトリではリポジトリレベルの値が優先される。意図した上書き、所有者、スコープを文書化し、組織のデフォルトを変更する前に実効コンテキストを確認する。
+:::
 
+:::warning よくある落とし穴
 - **認証情報を変数に入れる。** 変数は通常、出力で見える状態になります。機密値はシークレットとして保存し、それを受け取るステップを制限してください。
 - **デフォルトですべてのリポジトリに組織のシークレットを共有する。** 一部のリポジトリだけが認証情報を必要とする場合は、選択したリポジトリにアクセスを限定してください。
 - **環境のシークレットがすべてのジョブで利用できると思い込む。** ジョブで環境を指定する必要があり、その保護ルールによってアクセスが制御される場合があります。
 - **優先順位を記録せず、同じ変数を複数のスコープに作成する。** より狭いスコープの値が共有デフォルト値を上書きすることがあります。意図しない上書きを削除してください。
 - **マスキングされたシークレットなら公開しても問題ないと考える。** マスキングは、ワークフローによる値の送信や別形式でのエンコードを防ぎません。
 - **認可の問題をシークレットで解決しようとする。** シークレットは値を提供します。どの操作が認可されるかは、引き続きワークフローとトークンの権限で決まります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - リポジトリ間で制御しながら再利用する場合は、組織スコープを選択する。
 - 機密ではない構成変数と機密シークレットを区別する。
 - 値が 1 つのリポジトリに属する場合は、リポジトリスコープを選択する。
 - デプロイ固有の値には環境スコープを選択し、ジョブをその環境に関連付ける。
 - 組織のリポジトリアクセスポリシーと変数の優先順位を評価する。
+:::
 
 ## まとめ
 

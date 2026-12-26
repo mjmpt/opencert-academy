@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform team inherits a workflow that defines a shared environment map in one job and references it from two other jobs. During an incident review, one job appears to use a production URL even though the value is defined near a test job. The reviewer must follow the YAML alias and confirm the effective value before deciding what configuration the workflow presents to that job.
+:::
 
 ## What you need to know
 
@@ -95,22 +95,26 @@ A practical review record can list the source anchor, each alias location, and t
 
 When an anchor changes in a pull request, search the full workflow file for the anchor name and every alias. Inspect the workflow revision at the commit under review rather than a different copy from the default branch. Then run the repository's workflow validation and inspect the resulting run when the change is exercised. Parsing is useful for catching syntax errors, while review of effective values establishes the change's scope and intent.
 
-## Common pitfalls
+:::predict Evidence: a workflow uses a YAML anchor to reuse a job fragment, but the editor parses the document while a reviewer sees the expanded alias place a key in an unexpected job location. What does successful parsing establish, and what should the reviewer verify next?
+Answer: Successful parsing establishes valid YAML syntax, not correct GitHub workflow structure or behavior. Inspect the expanded mapping against the workflow schema and confirm the resulting job configuration in GitHub validation.
+:::
 
+:::warning Common pitfalls
 - Treating an alias as a literal string. Follow `*name` to the matching `&name` and expand the referenced YAML value.
 - Assuming a generic YAML parser proves that a workflow construct is supported by GitHub Actions. Use the documented anchor and alias patterns and validate GitHub-specific syntax.
 - Using `<<` as a workflow merge mechanism. Do not rely on merge-key behavior for GitHub Actions workflow configuration.
 - Reviewing only the job where an anchor is defined. Search every alias because a shared change can affect several jobs.
 - Confusing anchors with reusable workflows or composite actions. Identify whether reuse stays within one YAML document, calls another workflow file, or invokes an action.
 - Assuming that an alias grants secrets or permissions. Resolve the YAML value, then review expression context, token permissions, and environment access.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the anchor definition and determine which node an alias references.
 - Expand documented environment-map and whole-job aliases to describe the reused values.
 - Trace all aliases when reviewing a change to a shared anchor.
 - Distinguish supported GitHub Actions anchor and alias patterns from generic YAML features that are not documented as workflow syntax.
 - Distinguish YAML node reuse from reusable workflows and composite actions.
+:::
 
 ## Summary
 

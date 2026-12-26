@@ -31,8 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A software supplier delivers a command-line utility to a regional bank for installation on controlled servers. A checksum confirms that the downloaded file matches the supplier’s published digest, but the bank cannot tell which repository workflow produced it. The release team wants a verifiable link between the artifact, its source repository, and the build process before deployment approval.
+:::
 
 ## What you need to know
 
@@ -96,21 +97,31 @@ For a failed check, preserve the artifact and verifier output for investigation.
 | Protected deployment approval | Who authorized a deployment to proceed? | Does not independently verify artifact origin |
 | Source review and dependency checks | Was the build input reviewed and assessed? | Cannot guarantee absence of every defect |
 
-## Common pitfalls
+### Worked diagnostic: verify the exact bytes that will be deployed
 
+A checksum and an attestation answer different questions. The digest can show whether the candidate bytes match a trusted digest, while the attestation provides signed provenance claims about the artifact and build context. Neither alone proves that the source is correct or safe. In the bank scenario, identify the exact file produced by the release workflow and verify that the deployment gate checks that same subject and the expected repository identity.
+
+If verification reports a subject mismatch, stop before deployment and determine whether the candidate was transformed, repackaged, or downloaded from another run. Do not waive the gate because a checksum matches. Record the artifact digest, source revision, workflow run, and verifier result so the release can be traced. If a legitimate workflow identity changed, update the accepted identity through reviewed policy and verify the actual candidate again.
+
+:::predict Evidence: the bank downloads dist/agent from a release run, but gh attestation verify reports that the attested subject is a different file from another run. The downloaded file's checksum matches a digest in the release notes. Should deployment proceed?
+No. The digest match does not establish that the artifact came from the expected build, and the attestation subject does not match the candidate. Keep the deployment gate closed, identify the exact artifact and run, and verify an attestation for the bytes and repository identity that will actually be deployed.
+:::
+
+:::warning Common pitfalls
 - **Treating a checksum as proof of origin.** Validate provenance identity in addition to byte integrity.
 - **Attesting a pre-package file but deploying a later rebuild.** Attest the actual distributable or verify each transformation.
 - **Granting broad token permissions to make attestation work.** Scope token permissions to the needs of the attestation job.
 - **Accepting any valid signature.** Constrain verification to the expected repository and build identity.
 - **Checking provenance after deployment.** Place verification in the deployment gate before production credentials are exposed.
 - **Assuming provenance guarantees safe code.** Continue source review, dependency assessment, and workflow protection.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish artifact integrity checks from signed build provenance.
 - Identify the permissions needed by an attestation workflow and keep them scoped.
 - Select a verification gate that checks the expected repository identity.
 - Explain why the exact artifact being deployed must be the attested subject.
+:::
 
 ## Summary
 

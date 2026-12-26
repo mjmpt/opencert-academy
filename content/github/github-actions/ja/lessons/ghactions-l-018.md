@@ -1,14 +1,45 @@
 ---
-exam: github-actions
-lang: ja
 id: ghactions-l-018
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-consume-6
+lang: ja
 title: スターターワークフロー、再利用可能なワークフロー、複合アクションを見分ける
 summary: 各共有自動化コンポーネントを、保存場所、呼び出し方法、コピーされるか中央で実行されるかによって分類します。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/reusing-workflow-configurations
+  title: Reusing workflow configurations (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Each reusable workflow is a single file
+  - action.yml file
+- url: https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows
+  title: Reuse workflows (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - workflow_call
+  - directly within a job
+- url: https://docs.github.com/en/actions/tutorials/create-actions/create-a-composite-action
+  title: Creating a composite action (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - single job step
+  - build a composite action
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるメディア企業のリポジトリには、共有自動化が3種類あります。新しいプロジェクトでは、Actionsページから事前構築済みのテストワークフローを選択します。リリースワークフローは、中央で管理される1つのデプロイパイプラインを呼び出します。個々のジョブでは、コマンドラインツールをインストールして出力を書き込む短いセットアップ手順も再利用します。監査の際、あるエンジニアが3つの仕組みすべてを「ワークフローテンプレート」と呼んだため、更新の責任者と実行場所が分からなくなりました。
+:::
 
 ## 知っておくべきこと
 
@@ -109,22 +140,79 @@ jobs:
 
 標準化する前に、コンポーネントをどの程度中央管理するかを決めます。テンプレートでは、各チームが自由にカスタマイズできます。再利用可能なワークフローではジョブを共有できますが、安定したインターフェースと参照方針が必要です。複合アクションではステップを共有し、呼び出し側は独自のジョブを組み立てられます。ソースの所有者と変更手順を文書化してください。
 
-## よくある落とし穴
+### 診断例: 呼び出し元が何を呼ぶかで分類する
 
+最も簡単な分類方法は共有ファイルの拡張子ではなく、呼び出し元を調べることである。Actions のセットアップ画面で選んだワークフローは、リポジトリにコピーされるスターターまたは組織テンプレートである。uses の値が .github/workflows 配下のワークフローを指し、そのファイルが workflow_call を宣言するジョブは、再利用可能なワークフローを呼び出す。uses の値が action のディレクトリまたはリポジトリを指すステップは、複合アクションを含む action を呼び出す。どれも YAML を含み得るため、ファイル形式だけでは不十分である。
+
+この違いから保守境界も分かる。コピーされたテンプレートはコピー先ごとに編集する。再利用可能なワークフローはジョブ列を一元化し、呼び出し元はインターフェースを通じて入力とシークレットを渡す。複合アクションはステップをまとめるが、呼び出し元のランナーとジョブグラフはそのまま残る。監査で、共有されているという理由だけでセットアップ手順が再利用可能なワークフローと分類されていたら、ジョブとして呼ばれているのか、ジョブのステップ内で呼ばれているのかを確認する。
+
+:::predict 証拠: 監査では、Actions の選択画面からコピーされたワークフロー、workflow_call を宣言する media-platform/automation/.github/workflows/release.yml@v2 を uses で指す呼び出し元ジョブ、steps 内の uses で呼び出されるセットアップバンドルが見つかった。どれが再利用可能なワークフローか。
+media-platform/automation/.github/workflows/release.yml@v2 をジョブレベルで呼び出すものが再利用可能なワークフローである。Actions の選択画面からの項目はコピーされたスターターであり、ステップレベルの呼び出しは複合アクションなどの action である。実装に YAML が使われているかではなく、呼び出し元がどこでどう呼び出すかで各要素を分類する。
+:::
+
+```oca-lab
+{
+  "id": "gha-018-reuse-boundary",
+  "type": "branch",
+  "title": "呼び出し元の境界でワークフロー再利用を分類する",
+  "prompt": "合成した監査証拠: 一つのワークフローは Actions の選択画面から取得され、コピーとしてコミットされた。別の呼び出し元ジョブは workflow_call を宣言する media-platform/automation/.github/workflows/release.yml@v2 を使う。セットアップバンドルはジョブの steps リスト内で uses 経由により呼び出される。中央で実行される仕組みを選び、次にステップバンドルを分類する。",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "どれが再利用可能なワークフローか。",
+      "choices": [
+        {
+          "label": "Actions の選択画面からコピーされたワークフロー。",
+          "verdict": "avoid",
+          "outcome": "選択後はコピー先がコピー済みワークフローファイルを所有する。",
+          "explain": "スターターテンプレートはリポジトリの初期設定に使うものであり、共有実行として呼び出されない。"
+        },
+        {
+          "label": "workflow_call を宣言する media-platform/automation/.github/workflows/release.yml@v2 を使う呼び出し元ジョブ。",
+          "verdict": "best",
+          "outcome": "ジョブレベルの呼び出しによって、呼び出し元実行の一部としてワークフローファイルが起動する。",
+          "explain": "ジョブレベルの uses と workflow_call が再利用可能なワークフローの境界を示す。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "steps 内で呼び出されるセットアップバンドルをどう分類するか。",
+      "choices": [
+        {
+          "label": "呼び出し元がジョブ内で呼び出しているため、複合アクションなどのステップレベル action として分類する。",
+          "verdict": "best",
+          "outcome": "action はステップをまとめ、呼び出し元はジョブとランナーを維持する。",
+          "explain": "再利用単位を特定するのは YAML 形式ではなく、呼び出し位置である。"
+        },
+        {
+          "label": "リポジトリ間で共有されているため、別の再利用可能なワークフローとして扱う。",
+          "verdict": "avoid",
+          "outcome": "共有されているだけではワークフローにならない。呼び出し元はジョブではなく steps 内で呼び出している。",
+          "explain": "ジョブレベルとステップレベルの配置で仕組みを区別する。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **再利用可能なファイルをすべてテンプレートと呼ぶ。** セットアップ時にコピーされるのか、実行時に呼び出されるのかを確認します。
 - **アクションのステップをワークフローのジョブと取り違える。** 複合アクションは`steps`に配置し、再利用可能なワークフローはジョブに配置します。
 - **スターターテンプレートの更新が反映されると思い込む。** 既存のリポジトリはコミット済みのコピーを所有しており、意図的に更新する必要があります。
 - **複合アクションでジョブ構成全体を作れると思い込む。** 周囲のワークフローが引き続きランナーとジョブの依存関係を選択します。
 - **インターフェースの値を無視する。** ワークフロー境界で必須入力、データ型、シークレットの受け渡し、出力を検証します。
 - **YAMLでコンポーネントの種類が決まると思い込む。** メタデータと呼び出し位置から仕組みを判断します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ワークフローファイルとその呼び出し側からコンポーネントの種類を推測する。
 - 再利用可能なワークフローの宣言として`workflow_call`を特定する。
 - ジョブレベルのワークフロー呼び出しと、ステップレベルのアクション呼び出しを区別する。
 - テンプレートから独立したワークフローのコピーが作成されることを説明する。
 - 共有ステップには複合アクションを、共有ジョブには再利用可能なワークフローを選ぶ。
+:::
 
 ## まとめ
 

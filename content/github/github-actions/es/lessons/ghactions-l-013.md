@@ -1,15 +1,40 @@
 ---
-exam: github-actions
-lang: es
 id: ghactions-l-013
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-consume-1
+lang: es
 title: Lea los activadores y el historial de ejecuciones como un solo registro
-summary: Reconstruya por qué se ejecutó un flujo de trabajo relacionando la configuración del evento con los detalles de la
-  ejecución y el historial del repositorio.
+summary: Reconstruya por qué se ejecutó un flujo de trabajo relacionando la configuración del evento con los detalles de la ejecución y el historial
+  del repositorio.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
+  title: Events that trigger workflows (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - workflow_dispatch
+  - Last commit on the GITHUB_REF branch or tag
+- url: https://docs.github.com/en/actions/how-tos/troubleshoot-workflows
+  title: Troubleshooting workflows (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - 'review your workflow''s on: field'
+  - skipped if the commit message contains a skip annotation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un ingeniero de versiones ve dos ejecuciones de implementación después de una mañana ajetreada, pero solo una corresponde a la rama de versión aprobada. Un desarrollador también informa que no apareció una comprobación de solicitud de incorporación de cambios después de una confirmación que solo contenía documentación. El equipo necesita determinar qué configuración y evento produjeron cada ejecución antes de cambiar el flujo de trabajo.
+:::
 
 ## Lo que necesita saber
 
@@ -78,20 +103,72 @@ Anote los hallazgos antes de modificar los filtros. Si la causa fue una anotaci�
 | Registros del trabajo y de los pasos | Dónde se detuvo o falló un trabajo ejecutado | Por qué no se creó ninguna ejecución |
 | Número de intento | Qué ejecución produjo los registros visibles del intento | Que sea seguro volver a ejecutar en producción |
 
-## Errores comunes
+:::predict Evidencia: un registro de ejecución muestra el event `push`, el ref `refs/tags/v2.4.0` y el commit `4e6a...`; el filtro `push` del workflow es `tags: ['v*']`, mientras que `pull_request` apunta a `main`. ¿Qué declaración coincide con la ejecución y qué debe revisarse antes de afirmar que la publicación tuvo éxito?
+Respuesta: el push de etiqueta coincide con el filtro `push`. Inspecciona los resultados de jobs y steps de la ejecución y la revisión del workflow en ese commit antes de afirmar que la publicación tuvo éxito.
+:::
 
+```oca-lab
+{
+  "id": "ghactions-l-013-trigger-evidence",
+  "type": "branch",
+  "title": "Explicar una ejecución e investigar un check ausente",
+  "prompt": "Usa evidencia sintética de event y ejecución para distinguir un trigger coincidente de la falta de una ejecución.",
+  "trademark": "Ejercicio ilustrativo de GitHub Actions con evidencia sintética de un equipo.",
+  "start": "tag-run",
+  "nodes": {
+    "tag-run": {
+      "prompt": "El registro indica event `push`, ref `refs/tags/v2.4.0` y commit `4e6a...`. El workflow declara `push.tags: ['v*']` y `pull_request.branches: [main]`. ¿Cómo se debe clasificar la ejecución?",
+      "choices": [
+        {
+          "label": "Atribuye la ejecución al filtro de rama `pull_request` porque el release procede de un cambio.",
+          "verdict": "avoid",
+          "outcome": "La explicación contradice el event registrado en la ejecución.",
+          "explain": "Usa el nombre del event y el ref del registro en vez de inferir el trigger a partir del historial del repository."
+        },
+        {
+          "label": "Relaciona el ref de etiqueta con el filtro `push` para tags y después inspecciona los jobs y steps para conocer el resultado.",
+          "verdict": "best",
+          "outcome": "El patrón configurado de etiquetas explica el trigger sin suponer que el despliegue tuvo éxito.",
+          "explain": "El event y el ref identifican el trigger coincidente; los resultados de jobs y steps establecen el resultado de la ejecución.",
+          "next": "missing-check"
+        }
+      ]
+    },
+    "missing-check": {
+      "prompt": "Una pull request de documentación que apunta a `main` no tiene registro de ejecución. El equipo aún no ha comprobado las rutas modificadas ni el mensaje del commit. ¿Cuál es el siguiente paso de diagnóstico?",
+      "choices": [
+        {
+          "label": "Vuelve a ejecutar el último intento de despliegue y considéralo una prueba del trigger ausente de pull request.",
+          "verdict": "avoid",
+          "outcome": "Un intento de despliegue existente no explica por qué otro event no creó una ejecución.",
+          "explain": "Diagnostica el trigger ausente a partir de la disponibilidad del workflow, los filtros de event y la evidencia del repository."
+        },
+        {
+          "label": "Compara la versión del workflow en la rama predeterminada y sus filtros de event con la pull request; después comprueba las rutas y las anotaciones de omisión.",
+          "verdict": "best",
+          "outcome": "El equipo comprueba las causas documentadas de una ejecución ausente antes de cambiar la configuración.",
+          "explain": "Los filtros y las anotaciones de omisión del commit pueden impedir una ejecución; un log de runner no explica una ejecución que nunca se creó."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - Suponer que un push a una rama activa todos los flujos de trabajo. Compruebe los filtros de eventos y distinga entre un push a una rama y un push a una etiqueta.
 - Tratar la ausencia de una ejecución como una interrupción del ejecutor. Primero compruebe las anotaciones de omisión, los conflictos de combinación, los filtros, el estado de desactivación y los requisitos de la rama predeterminada.
 - Leer solo la versión actual del flujo de trabajo. Compare el archivo en la confirmación de la ejecución, ya que el propio flujo de trabajo puede haber cambiado.
 - Confundir la omisión de un trabajo a nivel de `if` con un fallo del activador. Puede existir una ejecución mientras se omite deliberadamente un trabajo.
 - Volver a ejecutar antes de guardar la evidencia del fallo original. Conserve los registros del primer intento e identifique cualquier estado externo que pueda hacer que un reintento se comporte de forma distinta.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Inferir qué eventos configurados pueden producir una ejecución determinada.
 - Relacionar el evento, la referencia y la confirmación de una ejecución con la configuración del flujo de trabajo.
 - Diagnosticar por qué un push o una solicitud de incorporación de cambios no creó una ejecución.
 - Distinguir entre la ausencia de una ejecución del flujo de trabajo y un trabajo omitido o un paso fallido.
+:::
 
 ## Resumen
 

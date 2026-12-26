@@ -36,9 +36,9 @@ status: draft
 exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## Scenario
-
+:::brief Scenario
 A software vendor accepts pull requests from community contributors and runs tests on each proposal. A workflow embeds the pull request title directly inside a shell command to label a test report. A crafted title could alter the command, and the team also wants a job condition based on changed metadata without starting a runner unnecessarily.
+:::
 
 ## What you need to know
 
@@ -107,22 +107,26 @@ When reviewing a workflow, classify each value by where it is consumed. A value 
 
 Trace every untrusted value from source to use. Check event payload fields, workflow dispatch inputs, and outputs from previous jobs. Ask whether the value is merely compared, displayed, used as a path, or interpreted as code. If a value controls a path, constrain it to a known directory and reject traversal forms. If a value appears in a command, use an environment boundary and shell quoting, then validate it. If it selects a deployment target, compare it against a fixed allowlist instead of accepting arbitrary user text.
 
-## Common pitfalls
+:::predict Evidence: a pull request title is copied into a `run:` script using `${{ github.event.pull_request.title }}`, while a job-level `if` checks `${{ github.event.pull_request.draft }}`. Which value is evaluated before runner allocation, and what must change before the title reaches a shell command?
+Answer: The job-level `if` is evaluated by Actions before the job is routed to a runner. Pass the title through an environment variable, quote its shell expansion, and validate it for the label format before use.
+:::
 
+:::warning Common pitfalls
 - **Assuming every `${{ }}` field runs on the runner.** Identify the workflow key and evaluation stage before relying on a value.
 - **Putting a title or branch directly into `run:`.** Pass it as data through an environment variable and quote it in the shell.
 - **Treating quoting alone as input validation.** Apply a format and length check that matches the consumer.
 - **Printing a context object to debug one field.** Log a safe, specific field and exclude tokens and secrets.
 - **Passing deployment credentials to pull request checks.** Keep untrusted validation least privileged and separate privileged deployment.
 - **Believing secret masking makes disclosure harmless.** Masking is a log safeguard, not permission to transmit or persist the secret.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish expression evaluation by GitHub from command execution on a runner.
 - Identify contexts available before a job is dispatched and consult per-key availability.
 - Recognize direct interpolation of untrusted event data into shell source as injection risk.
 - Choose environment variables, quoting, and input validation for safe data handling.
 - Scope secrets and token permissions to the smallest required workflow step.
+:::
 
 ## Summary
 

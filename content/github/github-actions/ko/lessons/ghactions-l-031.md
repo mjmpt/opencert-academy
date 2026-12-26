@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: ko
 id: ghactions-l-031
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-enterprise-6
+lang: ko
 title: 설정을 유용한 범위 중 가장 좁은 범위에 배치
 summary: 암호화된 비밀과 민감하지 않은 변수에 대해 조직, 리포지토리 또는 환경 범위를 선택한 다음, 누가 이를 사용할 수 있는지 검토합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets
+  title: Using secrets in GitHub Actions
+  checked: '2026-12-13'
+  expect:
+  - create secrets at the repository, environment, and organization levels
+  - secrets are not passed to the runner when a workflow is triggered from a fork
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/variables
+  title: Variables
+  checked: '2026-12-13'
+  expect:
+  - non-sensitive configuration information
+  - organization, repository, or environment level
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 소프트웨어 회사는 24개 리포지토리에서 워크플로를 실행합니다. 모든 빌드에는 동일한 패키지 레지스트리 URL이 필요하지만, 두 개의 배포 리포지토리만 프로덕션 자격 증명을 받아야 합니다. 스테이징과 프로덕션도 서로 다른 엔드포인트를 사용합니다. 플랫폼 팀은 중복을 줄이면서 모든 리포지토리에 배포 자격 증명에 대한 접근 권한을 부여하지 않는 범위 설계가 필요합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -75,22 +100,26 @@ jobs:
 
 배포 전에 각 이름을 사용하는 리포지토리와 환경의 목록을 작성하세요. 조직 공개 범위를 적절히 선택했는지, 리포지토리 재정의가 의도된 것인지, 프로덕션 작업에서 `environment: production`을 선언하는지 확인하세요. 스테이징 배포를 실행하고 워크플로 로그에서 자격 증명이 실수로 출력되지 않는지 살펴보세요. 이미 로그나 소스 이력에 노출된 자격 증명은 교체하세요.
 
-## 흔한 문제
+:::predict 증거: `PACKAGE_REGISTRY_URL`은 package repository로 제한된 조직 변수지만 migration repository에는 같은 이름의 repository 수준 값이 있습니다. job 로그는 migration endpoint를 보여줍니다. 운영자는 어떤 값을 예상해야 하며 무엇을 문서화해야 합니까?
+답변: 해당 repository에서는 repository 수준 값이 우선합니다. 의도된 재정의, 소유자, 범위를 문서화하고 조직 기본값을 변경하기 전에 유효한 context를 확인합니다.
+:::
 
+:::warning 흔한 문제
 - **자격 증명을 변수에 넣기.** 변수는 일반적으로 출력에 표시됩니다. 민감한 값은 비밀로 저장하고 이를 받는 단계를 제한하세요.
 - **기본적으로 조직 비밀을 모든 리포지토리와 공유하기.** 일부 리포지토리만 자격 증명이 필요하다면 선택한 리포지토리만 접근하도록 설정하세요.
 - **환경 비밀을 모든 작업에서 사용할 수 있다고 가정하기.** 작업은 환경을 대상으로 지정해야 하며, 보호 규칙이 접근을 제어할 수 있습니다.
 - **우선순위를 문서화하지 않은 채 여러 범위에 같은 변수를 만들기.** 더 좁은 범위의 값이 공유 기본값을 재정의할 수 있습니다. 의도하지 않은 재정의는 제거하세요.
 - **마스킹된 비밀은 노출되어도 무해하다고 여기기.** 마스킹은 워크플로가 값을 전송하거나 다른 형식으로 인코딩하는 것을 막지 않습니다.
 - **인증 문제를 해결하려고 비밀을 사용하기.** 비밀은 값을 제공합니다. 어떤 작업이 허용되는지는 여전히 워크플로와 토큰 권한이 결정합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 리포지토리 간에 제어된 재사용을 하려면 조직 범위를 선택합니다.
 - 민감하지 않은 구성 변수와 민감한 비밀을 구분합니다.
 - 하나의 리포지토리에 속하는 값에는 리포지토리 범위를 선택합니다.
 - 배포별 값에는 환경 범위를 선택하고 작업을 해당 환경에 연결합니다.
 - 조직의 리포지토리 접근 정책과 변수 우선순위를 평가합니다.
+:::
 
 ## 요약
 

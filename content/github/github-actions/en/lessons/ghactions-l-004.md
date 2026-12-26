@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company has a workflow that builds a container image and runs an integration test. The test discovers the image tag from the current commit, but the next step prints an empty value. A second workflow step needs a generated release note fragment. The administrator must distinguish a step-local shell variable from a value intentionally passed to later work, and decide whether the value belongs within one job or across jobs.
+:::
 
 ## What you need to know
 
@@ -93,21 +93,80 @@ Before merging, validate the value path end to end. Identify who creates it, whi
 | Small value from one job to another | Step output mapped to job output | Dependent jobs through `needs` |
 | File or directory between jobs | Artifact upload and download | Jobs that explicitly transfer it |
 
-## Common pitfalls
+### Trace a value from producer to consumer
 
+When a value appears empty, first identify where it is created and which process needs it. A Bash variable such as `image_tag` belongs to the shell process that calculated it. A later step is a separate process, so the variable is not automatically inherited just because the steps share one job. Writing the value to the runner-provided `GITHUB_ENV` file makes it available to subsequent steps in that job. The writing step can still use its current variable, but it should not expect the environment-file entry to change its own environment retroactively.
+
+A later job is a different boundary. Use an identified step output and map it to a job output when the consumer needs a small value such as a tag. Declare the producer in the consumer's `needs` so ordering and access are explicit. If the consumer needs image bytes, a report, or another file, transfer that artifact or use an image registry. A scalar output is metadata, not a file transport.
+
+Keep the value's trust and sensitivity in the same review. A commit-derived tag is data, but if a value comes from an event or dispatch input, pass it through a mapped environment variable and quote it in shell code rather than interpolating it into script text. Do not write credentials to `GITHUB_ENV`, job outputs, or artifacts. Record the producer, consumer, scope, and type so another maintainer can diagnose an empty value without dumping the runner environment.
+
+:::predict Evidence: the first Ubuntu step computes `image_tag` from `GITHUB_SHA` and appends it to `GITHUB_ENV`; a later step in the same job reads it, but a separate job needs the tag too. What transport is required at each boundary?
+Answer: `GITHUB_ENV` makes the value available to later steps in the same job; for the separate job, expose a step output as a job output and declare the producer in `needs`.
+:::
+
+```oca-lab
+{
+  "id": "ghactions-l-004-value-scope",
+  "type": "branch",
+  "title": "Move a computed image tag safely",
+  "prompt": "Use the synthetic producer and consumer evidence. Choose a mechanism that matches both value type and scope.",
+  "start": "steps",
+  "nodes": {
+    "steps": {
+      "prompt": "A Bash step calculates `image_tag` and writes it to `GITHUB_ENV`; the next step in the same job sees it. A separate job also needs the tag. What is the correct cross-job design?",
+      "choices": [
+        {
+          "label": "Map an identified step output to a job output and declare the producer in the consumer job’s `needs`.",
+          "verdict": "best",
+          "outcome": "The small scalar value crosses the job boundary through declared metadata.",
+          "explain": "`GITHUB_ENV` reaches later steps in the same job, not another job.",
+          "next": "type"
+        },
+        {
+          "label": "Assume the runner environment is shared by every job in the workflow.",
+          "verdict": "avoid",
+          "outcome": "The separate job cannot rely on the producer’s runner process.",
+          "explain": "Jobs use separate runner execution contexts."
+        }
+      ]
+    },
+    "type": {
+      "prompt": "A different consumer now needs the image archive bytes, not just the tag string. Which mechanism should carry that value?",
+      "choices": [
+        {
+          "label": "Put the archive bytes into a job output and treat it like the tag.",
+          "verdict": "avoid",
+          "outcome": "A metadata output is used for the wrong data type.",
+          "explain": "Use artifacts or a registry when a later job needs file content."
+        },
+        {
+          "label": "Publish or transfer the image through a registry or artifact mechanism, then have the consumer retrieve it explicitly.",
+          "verdict": "best",
+          "outcome": "The file content is transferred through a mechanism intended for artifacts.",
+          "explain": "Job outputs are suited to small values, not file or directory transport."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Expecting a shell assignment to persist between steps.** Each step runs in its own process. Write the value to `GITHUB_ENV` for later steps in that job.
 - **Expecting `GITHUB_ENV` to cross job boundaries.** It does not. Publish a job output for a small value or an artifact for files.
 - **Using `$NAME` in PowerShell.** PowerShell reads environment variables with `$env:NAME`; match the runner shell.
 - **Using runner variables in orchestration expressions.** A job condition is evaluated before runner startup. Use a supported context or job output.
 - **Treating a plain environment variable as protected secret storage.** Use the Secrets context for credentials and limit where they are exposed.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare workflow, job, and step environment scopes and their precedence.
 - Explain why a value written through `GITHUB_ENV` appears only in subsequent steps of that job.
 - Select step and job outputs for small cross-job values.
 - Distinguish outputs from artifacts when data is a file.
 - Recognize the boundary between GitHub expression evaluation and shell expansion.
+:::
 
 ## Summary
 

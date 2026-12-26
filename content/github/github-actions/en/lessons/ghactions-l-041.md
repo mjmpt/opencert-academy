@@ -37,9 +37,9 @@ status: draft
 exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company runs a test workflow on every pull request. Each clean hosted runner downloads the same package dependencies, while the release job uploads a signed build and test report for auditors. The team wants faster runs without making a cache a required input, and it needs a clear retention rule for release evidence.
+:::
 
 ## What you need to know
 
@@ -110,22 +110,79 @@ Use the run page to confirm that the cache step reports a hit or miss, then comp
 | Retain a temporary compiler download | Dependency cache | It is reusable and recoverable |
 | Store credentials for deployment | Neither | Secrets belong in protected secrets or an identity flow |
 
-## Common pitfalls
+### Worked diagnostic: check cache recoverability and artifact identity
 
+The test job's package download directory is reusable input, so it belongs in a dependency cache keyed to the lock file and relevant platform. The release package and test report are outputs of one run, so retain them as artifacts when downstream jobs or auditors need those exact files. Do not store credentials in either location. A cache hit is not proof of correctness; the package manager still needs to validate dependencies and the build must pass on a clean cache miss.
+
+Review the artifact path and run identity before using it downstream. A filename such as release-evidence is not enough if several commits have produced artifacts with similar names. Include a run or commit identifier where appropriate, inspect the downloaded file list, and confirm the retention period fits the audit need. Repository setting changes do not retroactively extend existing artifacts, so preserve required records through the approved archive process.
+
+:::predict Evidence: npm ci uses package-lock.json and can run normally without a cache; the release job must pass the exact tarball and JUnit report to an audit step. Which outputs should use a cache, and which should be retained as artifacts?
+Use a dependency cache for reusable package-manager downloads, keyed to the lock file and relevant platform. Retain the produced tarball and JUnit report as artifacts tied to the run. The install must still work on a cache miss, and the artifact name, source commit, and retention need to be recorded.
+:::
+
+```oca-lab
+{
+  "id": "gha-041-cache-artifact-boundary",
+  "type": "branch",
+  "title": "Separate dependency reuse from release evidence",
+  "prompt": "Synthetic run: npm ci reads package-lock.json and succeeds without cache data. The release job creates a tarball and JUnit report that an audit job must inspect. Choose the reusable input storage, then the output retention method.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "What should the team cache?",
+      "choices": [
+        {
+          "label": "Package-manager downloads keyed by the lock file and relevant platform.",
+          "verdict": "best",
+          "outcome": "This speeds repeat setup while allowing npm ci to resolve dependencies after a miss.",
+          "explain": "A cache is an optimization, not a required input.",
+          "next": "second"
+        },
+        {
+          "label": "The exact release tarball, so later runs can skip their build.",
+          "verdict": "avoid",
+          "outcome": "A cache is replaceable reusable input, not an archive for the exact release output.",
+          "explain": "Keep cache misses recoverable and rebuild from the lock file."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "How should the tarball and report be retained for the audit job?",
+      "choices": [
+        {
+          "label": "Put them in the dependency cache and assume they remain until the audit.",
+          "verdict": "avoid",
+          "outcome": "Cache entries can be replaced, evicted, or invalidated and do not provide the required release record.",
+          "explain": "Use artifacts for outputs that must be retained."
+        },
+        {
+          "label": "Upload them as run artifacts with traceable names and a retention period that fits the audit need.",
+          "verdict": "best",
+          "outcome": "Artifacts preserve outputs produced by this run for downstream use and review.",
+          "explain": "Record the run and commit associated with the files."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating a cache hit as proof of correctness.** The current source and lock file still need to be tested. Cache contents can be stale or untrusted.
 - **Saving build evidence in a cache.** A cache may be evicted or superseded. Upload the required output as an artifact.
 - **Using one key for changing dependency sets.** Include a relevant lock-file hash so updates naturally produce a new exact key.
 - **Caching secrets beside package files.** Cache readers can retrieve stored data. Keep credentials out and rotate any secret accidentally included.
 - **Increasing retention without checking policy limits.** Organization and enterprise settings can cap a repository's chosen period.
 - **Assuming policy changes affect old runs.** Retention configuration applies to newly created items; inspect existing evidence separately.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose a cache for reusable dependencies and an artifact for files produced by a run.
 - Explain why a workflow must remain correct when a cache misses.
 - Select a cache key that changes with dependency inputs.
 - Apply retention based on evidence needs, access, and configured limits.
 - Separate routine artifact access from administrative retention changes.
+:::
 
 ## Summary
 

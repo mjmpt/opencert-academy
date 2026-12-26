@@ -1,15 +1,44 @@
 ---
-exam: github-actions
-lang: es
 id: ghactions-l-012
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-12
+lang: es
 title: Informar los resultados del flujo de trabajo y proteger los entornos de implementación
-summary: Publique resúmenes de trabajos y distintivos de estado útiles; después, proteja las credenciales de implementación
-  mediante reglas de protección del entorno.
+summary: Publique resúmenes de trabajos y distintivos de estado útiles; después, proteja las credenciales de implementación mediante reglas de
+  protección del entorno.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands
+  title: Workflow commands for GitHub Actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Adding a job summary
+  - GITHUB_STEP_SUMMARY
+- url: https://docs.github.com/en/actions/how-tos/monitor-workflows/add-a-status-badge
+  title: Adding a workflow status badge (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - A status badge shows whether a workflow is currently failing or passing
+- url: https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments
+  title: Managing environments for deployment (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - A job that references an environment must follow any protection rules
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 El equipo de aplicaciones de un minorista implementa en producción después de que una compilación de lanzamiento finaliza correctamente. El equipo de operaciones quiere un informe de pruebas conciso visible en la página de ejecución, un distintivo del repositorio que refleje el flujo de trabajo principal y una aprobación humana obligatoria antes de que estén disponibles las credenciales de producción. Actualmente, la ejecución contiene registros extensos, el distintivo del README sigue la rama equivocada y el trabajo de implementación usa un secreto del repositorio sin una barrera de entorno.
+:::
 
 ## Lo que necesita saber
 
@@ -107,21 +136,25 @@ El límite de aprobación solo es útil si el trabajo protegido es el que realiz
 
 Una vez satisfecha una regla del entorno, el trabajo puede continuar y acceder a los secretos de ese entorno. Esto permite que un revisor inspeccione la ejecución propuesta antes de la acción confidencial. No sustituye la revisión de código, las comprobaciones de estado obligatorias ni la correcta limitación del alcance de las credenciales. Esos controles corresponden a decisiones distintas: si el código fuente es aceptable, si la validación automatizada se completó correctamente y si una persona autorizada permite la implementación en el destino.
 
-## Errores comunes
+:::predict Evidencia: un job del workflow incluye un environment llamado `production`, el resumen de ejecución muestra que espera aprobación y una insignia informa del estado del workflow. ¿Qué evidencia establece que interviene el gate de aprobación y qué establece por sí sola la insignia?
+Respuesta: la configuración del job y su estado de ejecución establecen que interviene el gate de aprobación del environment. La insignia informa del estado del workflow, pero no explica por sí misma la política de aprobación ni demuestra que el despliegue haya terminado.
+:::
 
+:::warning Errores comunes
 - **Escribir en un archivo normal en vez de en la ruta del resumen.** Un archivo Markdown en el espacio de trabajo no se muestra automáticamente en la página de ejecución. Agregue contenido a `GITHUB_STEP_SUMMARY`.
 - **Tratar los resúmenes como almacenamiento compartido para todo el flujo de trabajo.** Cada trabajo tiene su propio resumen. Cuando se necesite una vista unificada, consolide los datos mediante un trabajo de informes.
 - **Suponer que un distintivo verde demuestra que hubo una implementación.** El distintivo refleja el estado del flujo de trabajo seleccionado. Compruebe qué trabajos y qué rama representa.
 - **Dejar el distintivo en la rama predeterminada sin querer.** El README podría mostrar el estado de la rama equivocada. Establezca y verifique el filtro de rama.
 - **Confiar en el nombre de un trabajo para exigir una aprobación.** La protección se aplica cuando el trabajo hace referencia a un entorno configurado con reglas.
 - **Almacenar credenciales de producción en el ámbito del repositorio.** Los secretos específicos del entorno están sujetos a la protección del entorno antes de que el trabajo que hace referencia a este pueda acceder a ellos.
+:::
 
-## Temas del examen
-
+:::exam-lens Temas del examen
 - Identifique el archivo del ejecutor que se usa para agregar un resumen de trabajo y distíngalo de los registros y los artefactos.
 - Explique qué rama y qué evento representa un distintivo de estado.
 - Reconozca que las reglas de protección del entorno controlan el acceso de un trabajo que hace referencia a ese entorno.
 - Coloque los secretos de implementación en producción y las aprobaciones en el límite del entorno correspondiente.
+:::
 
 ## Resumen
 

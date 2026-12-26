@@ -1,14 +1,45 @@
 ---
-exam: github-actions
-lang: ko
 id: ghactions-l-010
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-10
+lang: ko
 title: 워크플로 데이터에 사용할 캐시와 아티팩트 선택
 summary: 재사용 가능한 입력에는 캐시를, 출력에는 아티팩트를 선택하고 실행 기록의 보존 설정을 지정합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/dependency-caching
+  title: Dependency caching
+  expect:
+  - Artifacts versus dependency caching
+  - files you frequently use
+  checked: '2026-12-13'
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts
+  title: Workflow artifacts
+  expect:
+  - persist data after a job has completed
+  - workflow artifacts
+  checked: '2026-12-13'
+- url: https://docs.github.com/en/actions/how-tos/manage-workflow-runs/remove-workflow-artifacts
+  title: Removing workflow artifacts
+  expect:
+  - custom retention period
+  - By default, GitHub stores build logs and artifacts for 90 days
+  checked: '2026-12-13'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 데이터 플랫폼 팀은 각 풀 리퀘스트마다 동일한 패키지 종속성을 다운로드하느라 몇 분씩 소비합니다. 빌드에서는 컴파일된 테스트 번들을 한 작업에서 별도의 통합 작업으로 전달해야 하며, 감사 담당자는 실행이 끝난 뒤에도 최종 패키지를 사용할 수 있어야 합니다. 워크플로 소유자는 캐시에 넣을 파일과 아티팩트로 보존할 파일을 선택한 다음, 기록 정책에 맞는 보존 기간을 설정해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -71,21 +102,25 @@ summary: 재사용 가능한 입력에는 캐시를, 출력에는 아티팩트�
 
 신뢰할 수 없는 변경 사항을 실행하는 풀 리퀘스트의 경우 작업이 무엇을 복원하고 기록하는지 검토하세요. 신뢰 수준이 낮은 워크플로는 공격자가 제어하는 캐시 콘텐츠를 저장하여 더 높은 권한의 릴리스 작업이 나중에 이를 신뢰하게 해서는 안 됩니다. 민감한 출력은 캐시에 넣지 말고, 캐시를 비밀 정보를 전달하는 수단으로 공유하지 않으며, 명시적인 실행 간 전달에는 아티팩트를 사용하세요. 소비자가 아티팩트를 생성 작업 및 의도한 콘텐츠와 연결할 수 있도록 이름을 명확히 지정하세요.
 
-## 흔히 발생하는 문제
+:::predict 증거: dependency cache key에는 운영 체제와 lockfile hash가 포함되고, 테스트된 `dist/` bundle은 `retention-days: 14`로 업로드됩니다. 이후 integration job에는 정확히 테스트된 bundle이 필요합니다. 어떤 저장 항목이 전달물이며 사용 가능 기간은 무엇이 제한합니까?
+답변: `dist/` artifact가 실행별 출력이므로 전달물입니다. 요청한 14일 보존 기간은 repository 또는 조직의 보존 한도에 영향을 받습니다. dependency cache는 재사용 가능한 실행 가속화 수단일 뿐입니다.
+:::
 
+:::warning 흔히 발생하는 문제
 - **캐시로 필수 바이너리를 전달.** 전달이 실행에 연결되도록 아티팩트를 업로드하고 다운로드하세요.
 - **캐시가 항상 있다고 가정.** 캐시 미스에 대비해 정상적인 종속성 다운로드 경로를 유지하세요.
 - **비밀 정보나 자격 증명을 캐시에 저장.** 비밀 정보는 GitHub의 비밀 정보 기능에 저장하고 캐시 경로에는 절대 넣지 마세요.
 - **정책 한도를 확인하지 않고 보존 기간 설정.** 먼저 리포지토리 및 조직의 한도를 확인하세요.
 - **아티팩트를 장기 보관소로 사용.** 만료 전에 장기 보존 기록을 승인된 보관소로 옮기세요.
 - **신뢰할 수 없는 워크플로에서 복원된 콘텐츠를 신뢰.** 캐시 기록을 제한하고 신뢰 경계를 점검하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 재사용 가능한 종속성에는 캐시를, 작업 출력이나 다운로드 가능한 결과에는 아티팩트를 선택합니다.
 - 올바른 워크플로가 캐시 미스에 대응해야 하는 이유를 설명합니다.
 - 업로드에서 아티팩트 보존 기간을 요청하는 방법과 리포지토리 정책이 이를 제한하는 방식을 파악합니다.
 - 민감한 정보는 캐시에 넣지 말고 수명 주기에 따라 전달 방식을 선택합니다.
+:::
 
 ## 요약
 

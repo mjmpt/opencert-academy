@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A documentation repository has one workflow that checks links and another that labels issues submitted through a support form. The link checker only needs repository contents, while the labeling job must write issues. The security team discovers both jobs inherit broad token access and asks for a clear explanation of the built-in `GITHUB_TOKEN`, its lifecycle, and a least-privilege permission design.
+:::
 
 ## What you need to know
 
@@ -100,22 +100,32 @@ If a request cannot be performed with the built-in token, write down which API o
 | GitHub App installation token | App identity with installation and permission boundaries | Managed automation requiring selected repositories or integrations |
 | Personal access token | User-linked credential with configured account or repository access | A specific operation where approved alternatives do not fit |
 
-## Common pitfalls
+### Worked diagnostic: separate the two jobs' token authority
 
+The link checker and issue labeler share a workflow, but that does not mean they need the same token permissions. The checker reads tracked files and can use the workflow's contents read baseline. The labeler needs issues write to add its label; it does not need contents write. Review the effective map at both workflow and job scope, because a job-level permissions map changes what that job receives and omitted permissions become none.
+
+Also inspect the code that runs in each job, not just visible token inputs. An action can access github.token even when the workflow does not pass it through with. If an untrusted action runs in the labeler's write-capable job, its access to the job token is part of the risk. Separate the jobs or move the untrusted action into a read-only job before broadening permissions.
+
+:::predict Evidence: check-docs only reads tracked files, while label-issue must add an issue label. The workflow currently grants contents: write and issues: write to both jobs. Which permission change fits the stated work?
+Set a read-only contents baseline for the workflow, then grant issues: write only to label-issue. The checker needs no write permission, and the labeler does not need contents: write. Review every action in the write-capable job because it may access github.token through the context.
+:::
+
+:::warning Common pitfalls
 - **Assuming every job needs the same access.** Set a read-only baseline and grant additional access only to the job that performs a write.
 - **Using `write-all` to resolve a permission error.** Identify the failed API operation and grant its specific permission.
 - **Believing an action cannot see the token unless it is passed explicitly.** Actions may access `github.token`; treat every action in the job as part of the token's trust boundary.
 - **Using a PAT for ordinary same-repository work.** Start with `GITHUB_TOKEN` and configure the minimum required permission.
 - **Treating a PAT as a run-scoped token.** It has its own lifecycle, owner, scope, and revocation needs.
 - **Assuming workflow YAML overrides enterprise policy.** Organization and repository settings can restrict the permissions available to runs.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain that `GITHUB_TOKEN` is supplied for workflow operations and is permission-configurable.
 - Identify workflow-level and job-level permission maps, including the effect of omitted permissions.
 - Match an API operation to its minimum permission, such as `issues: write` for issue changes.
 - Distinguish the Actions app token from a user-linked PAT and recognize credential lifecycle risk.
 - Remember that actions can access the token through the context even without an explicit input.
+:::
 
 ## Summary
 

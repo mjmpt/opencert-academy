@@ -1,15 +1,45 @@
 ---
-exam: github-actions
-lang: pt-br
 id: ghactions-l-010
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-10
+lang: pt-br
 title: Escolha de caches e artefatos para dados do fluxo de trabalho
-summary: Escolha o cache para entradas reutilizáveis, artefatos para saídas e configurações de retenção para o histórico de
-  execuções.
+summary: Escolha o cache para entradas reutilizáveis, artefatos para saídas e configurações de retenção para o histórico de execuções.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/dependency-caching
+  title: Dependency caching
+  expect:
+  - Artifacts versus dependency caching
+  - files you frequently use
+  checked: '2026-12-13'
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts
+  title: Workflow artifacts
+  expect:
+  - persist data after a job has completed
+  - workflow artifacts
+  checked: '2026-12-13'
+- url: https://docs.github.com/en/actions/how-tos/manage-workflow-runs/remove-workflow-artifacts
+  title: Removing workflow artifacts
+  expect:
+  - custom retention period
+  - By default, GitHub stores build logs and artifacts for 90 days
+  checked: '2026-12-13'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe de plataforma de dados gasta vários minutos baixando as mesmas dependências de pacotes em cada solicitação de pull. A compilação também precisa passar um pacote de testes compilado de um trabalho para um trabalho de integração separado, e os auditores precisam que o pacote final esteja disponível após a execução. A pessoa responsável pelo fluxo de trabalho precisa escolher quais arquivos pertencem a um cache e quais devem ser preservados como artefatos, e então definir um período de retenção que corresponda à política de registros.
+:::
 
 ## O que você precisa saber
 
@@ -72,21 +102,25 @@ A chave de cache inclui o hash do arquivo de bloqueio porque uma atualização d
 
 Em uma solicitação de pull que executa alterações não confiáveis, revise o que o trabalho restaura e grava. Um fluxo de trabalho com baixo nível de confiança não deve salvar conteúdo de cache controlado por um invasor que um trabalho de lançamento com mais privilégios confiará posteriormente. Mantenha saídas confidenciais fora dos caches, evite compartilhar caches como meio de transporte de segredos e use artefatos para transferências explícitas entre execuções. Dê nomes claros aos artefatos para que quem os consome possa relacioná-los ao trabalho que os produziu e ao conteúdo pretendido.
 
-## Erros comuns
+:::predict Evidência: a chave do cache de dependências inclui o sistema operacional e o hash do arquivo de lock, enquanto o pacote `dist/` testado é enviado com `retention-days: 14`. Um job de integração posterior precisa exatamente do pacote testado. Qual item armazenado faz a transferência e o que limita sua disponibilidade?
+Resposta: o artefato `dist/` faz a transferência porque é uma saída específica da execução. A retenção solicitada de quatorze dias está sujeita aos limites de retenção do repositório ou da organização; o cache de dependências serve apenas para acelerar execuções posteriores.
+:::
 
+:::warning Erros comuns
 - **Usar um cache para passar um binário obrigatório.** Envie e baixe um artefato para que a transferência fique vinculada à execução.
 - **Presumir que sempre existe um cache.** Mantenha um caminho normal de download de dependências para falhas de cache.
 - **Armazenar segredos ou credenciais em cache.** Armazene segredos nos recursos de segredos do GitHub e nunca em caminhos de cache.
 - **Definir retenção sem verificar os limites da política.** Confirme primeiro os limites do repositório e da organização.
 - **Usar artefatos como arquivo de longo prazo.** Transfira registros duradouros para o arquivo aprovado antes que expirem.
 - **Confiar em conteúdo restaurado de um fluxo de trabalho não confiável.** Limite as gravações no cache e examine o limite de confiança.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Escolha um cache para dependências reutilizáveis e um artefato para saídas de trabalhos ou resultados baixáveis.
 - Explique por que um fluxo de trabalho correto deve lidar com falhas de cache.
 - Identifique como um envio pode solicitar retenção de artefato e como a política do repositório a limita.
 - Mantenha informações confidenciais fora dos caches e selecione mecanismos de transferência de acordo com o ciclo de vida.
+:::
 
 ## Resumo
 

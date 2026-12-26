@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: ko
 id: ghactions-l-035
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-secure-3
+lang: ko
 title: 생성된 셸 코드에 풀 리퀘스트 텍스트를 넣지 마세요
 summary: 공격자가 제어하는 이벤트 필드는 데이터로 처리하고, 의도한 작업에 맞게 검증하며, 워크플로가 변경할 수 있는 범위를 제한하세요.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/security/secure-use
+  title: Secure use reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Use an intermediate environment variable
+  - doesn't interact with the script generation process
+- url: https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions
+  title: Workflow syntax for GitHub Actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - You can specify permissions at the top level of a workflow
+  - permissions key
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 소프트웨어 회사는 기여자가 풀 리퀘스트를 열거나 수정할 때마다 제목 검사를 실행합니다. 보안 검토에서 제목이 Bash 명령에 직접 삽입되어, 조작된 구두점이 러너에서 실행하는 명령을 바꿀 수 있다는 점이 발견되었습니다. 팀은 제목을 검사하되 데이터로 유지해야 하며, 워크플로에는 관련 없는 쓰기 권한이 없어야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -73,22 +98,36 @@ jobs:
 | 액션 입력으로 전달 | 유지 관리되는 액션이 해당 값을 처리하도록 설계됨 | 액션이 입력을 안전하게 처리하고 불필요한 권한을 피하는가? |
 | `run` 소스에서 표현식을 직접 사용 | 신뢰할 수 없는 이벤트 데이터에는 거의 적절하지 않음 | 조작된 값이 실행 전에 셸 구문을 바꿀 수 있는가? |
 
-## 흔한 실수
+### 전체 데이터 경로 검토하기
 
+environment 경계는 셸 source가 expression으로 직접 치환되는 일을 막지만 값은 여전히 workflow, 프로세스 environment, 후속 프로그램을 거칠 수 있습니다. 전체 경로를 검토하세요. event 값이 처음 job에 들어오는 위치, 받는 step, 인수나 파일 내용으로 변환되는지, 받는 도구에 자체 parser가 있는지 확인합니다. 한 경계에서 안전하게 전달해도 이후 모든 경계에서 안전하게 처리된다는 보장은 없습니다.
+
+title validator는 허용 형식을 명시하고 명확한 상태를 반환해야 합니다. 정규식이나 검증 로직을 repository가 관리하는 고정 코드에 두고 원본 제목을 되풀이하지 않으면서 유용한 오류 메시지를 만듭니다. 유효한 ticket 접두사, 접두사 누락, 따옴표, 세미콜론, 공백, 줄바꿈을 가상 입력으로 테스트하세요. 예상 결과는 문서화된 규칙을 충족하는 값만 통과하고 구두점은 실행되지 않는 데이터로 유지되는 것입니다. 향후 refactor에서 source 직접 삽입이 다시 생기지 않도록 작은 자동 테스트에 이 사례를 넣습니다.
+
+입력 처리와 함께 권한을 검토합니다. 이 예시의 workflow는 repository 내용을 읽으므로 넓은 쓰기 범위가 필요하지 않습니다. 나중에 job이 상태를 게시한다면 필요한 가장 작은 job으로 기능을 분리하고 상태 권한만 줍니다. title 검사에 secret을 전달하지 마세요. 기여자가 제어하는 content에서 시작되는 검증 workflow는 권한 있는 자격 증명으로 신뢰할 수 없는 코드를 checkout하고 실행하면 안 됩니다.
+
+로그도 데이터 경로의 일부입니다. 값이 셸 구문을 바꾸지 못해도 markup, 개인 정보 또는 혼란스러운 출력을 만드는 텍스트를 포함할 수 있습니다. 간결한 상태 메시지를 사용하고 편의를 위해 event payload 전체를 덤프하지 마세요. 디버깅에는 전체 environment를 출력하는 대신 가상 값과 표적 진단을 사용합니다. 적대적이거나 민감한 텍스트를 저장하지 않고도 수정을 검토하도록 workflow revision과 테스트한 입력 유형을 ticket에 보존합니다.
+
+:::predict 증거: title 검사는 `PR_TITLE`을 `env`로 전달하고 인용 처리하지만 후속 step은 값을 생성된 셸 script에 이어 붙입니다. job에는 `contents: write`가 있습니다. 관찰된 위험을 해결할 두 가지 변경은 무엇입니까?
+답변: 후속 작업에서도 안전한 인수 또는 입력 인터페이스를 사용해 제목을 데이터로 유지하고 형식을 검증하며 job token을 필요한 최소 읽기 권한으로 줄입니다. 처음 environment로 전달했다고 해서 이후 source 생성이 안전해지는 것은 아닙니다.
+:::
+
+:::warning 흔한 실수
 - **`run` 블록에서 표현식을 인용하기.** 표현식 보간은 셸 파싱 전에 발생합니다. 값을 `env`으로 옮기고 변수 참조를 인용하세요.
 - **환경 변수로 전달하면 모든 사용이 무해하다고 가정하기.** 다운스트림 유틸리티가 값을 패턴이나 쿼리로 해석할 수 있습니다. 해당 유틸리티의 인터페이스에 맞게 검증하세요.
 - **광범위한 정리 규칙을 검증으로 사용하기.** 구두점을 삭제하면 의미가 바뀔 수 있으며 안전하지 않은 형식이 남을 수도 있습니다. 허용되는 형식을 정의하고 그 밖의 값은 거부하세요.
 - **다른 작업에 필요하다는 이유로 린터에 쓰기 권한 부여하기.** 작업을 분리하고 각 작업에 필요한 권한만 할당하세요.
 - **실패 시 신뢰할 수 없는 값 전체를 출력하기.** 짧은 정책 메시지를 사용하세요. 도구에서 예상치 못한 정보 노출이 발생하는지 로그를 확인하세요.
 - **안전한 제목 검사를 권한 높은 트리거가 안전하다는 증거로 취급하기.** 체크아웃 동작, 트리거 컨텍스트, 비밀 및 토큰 범위를 각각 검토하세요.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 기여자가 제어할 수 있는 이벤트 컨텍스트 값은 신뢰할 수 없는 값으로 취급해야 함을 알아봅니다.
 - 이러한 값을 `run`에 보간하면 실행 전에 셸 프로그램이 바뀔 수 있는 이유를 설명합니다.
 - 스크립트 소스와 데이터를 분리해 전달하려면 환경 변수나 액션 입력을 선택합니다.
 - 의도한 입력 형식에 맞게 검증하고 셸 변수 확장을 인용합니다.
 - 토큰 권한을 제한하고 신뢰할 수 없는 기여를 처리하는 작업에 비밀을 노출하지 않습니다.
+:::
 
 ## 요약
 

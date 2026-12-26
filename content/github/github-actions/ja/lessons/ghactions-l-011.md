@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: ja
 id: ghactions-l-011
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-11
+lang: ja
 title: ワークフローのジョブ間でビルド結果を安全に受け渡す
 summary: 小さな値には出力を、ファイルにはアーティファクトを選び、それぞれを正しいジョブまたはステップの境界を通じて受け取ります。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/tutorials/store-and-share-data
+  title: Store and share data with workflow artifacts (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Use artifacts to share data between jobs in a workflow
+  - Passing data between jobs in a workflow
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands
+  title: Workflow commands for GitHub Actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - output values used by other actions
+  - GITHUB_OUTPUT
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるソフトウェア会社では、プルリクエストごとにコマンドラインツールをビルドしています。テストジョブはリリースラベルを計算してパッケージを生成し、その後の公開ジョブはその両方を必要とします。現在のワークフローは、前のランナー上のファイルを直接読み取ろうとして失敗します。各ジョブには別々のランナー環境が割り当てられるためです。
+:::
 
 ## 知っておくべきこと
 
@@ -87,21 +112,73 @@ jobs:
 | 後続ステップで変数を使用可能にする | `GITHUB_ENV` | 後続ステップで使うジョブ内の環境 |
 | 別々の実行間で依存関係を再利用する | キャッシュ | キャッシュキーで選択されるパフォーマンス用データ |
 
-## よくある落とし穴
+:::predict 証拠: `label` ステップは `release_label=2.4.0` を `GITHUB_OUTPUT` に書き込み、`prepare` ジョブは `steps.label.outputs.release_label` を対応付け、`publish` は `needs: [prepare, build]` を宣言している。ラベルとパッケージファイルをそれぞれ何で運ぶか。
+回答: 宣言されたジョブ出力が、小さなラベルを `needs.prepare.outputs.release_label` 経由で運ぶ。アップロードした artifact がパッケージファイルを運び、利用側のジョブでダウンロードする必要がある。
+:::
 
+```oca-lab
+{
+  "id": "ghactions-l-011-boundary-transfer",
+  "type": "branch",
+  "title": "ワークフローの境界ごとに転送方法を選ぶ",
+  "prompt": "合成したビルドパイプラインでは、ラベルとテスト済みパッケージを後続ジョブに渡す必要がある。データ型ごとに明示的な手段を対応させる。",
+  "trademark": "合成したチームの証拠を使う、GitHub Actions の学習用例。",
+  "start": "label",
+  "nodes": {
+    "label": {
+      "prompt": "`prepare` ステップには `id: label` があり、`release_label=2.4.0` を `GITHUB_OUTPUT` に書き込む。`publish` ジョブはこの文字列を必要としている。ワークフローで何を宣言する必要があるか。",
+      "choices": [
+        {
+          "label": "`steps.label.outputs.release_label` を publish ジョブから直接読む。",
+          "verdict": "avoid",
+          "outcome": "利用側が別のジョブに属するステップコンテキストを参照している。",
+          "explain": "ジョブをまたぐアクセスでは、`needs` コンテキストを通じて対応付けたジョブ出力を使う。"
+        },
+        {
+          "label": "ステップ出力を `prepare` ジョブ出力として対応付け、利用側の `prepare` を `needs` に列挙する。",
+          "verdict": "best",
+          "outcome": "短い値が、宣言された形で明示的にジョブ境界を越える。",
+          "explain": "ステップ出力は生成元のジョブ内に限定される。依存する利用側から参照できるようにするには、生成元のジョブで対応付ける。",
+          "next": "package"
+        }
+      ]
+    },
+    "package": {
+      "prompt": "ビルドジョブは `dist/cli.tar.gz` も生成し、publish ジョブはそれをデプロイする必要がある。ファイル内容に合う転送方法はどれか。",
+      "choices": [
+        {
+          "label": "選択したパッケージを artifact としてアップロードし、名前を指定して publish ジョブでダウンロードする。",
+          "verdict": "best",
+          "outcome": "実行で生成された正確なファイルが利用側に転送される。",
+          "explain": "artifact はジョブ間でファイルを運び、ジョブ出力は小さな文字列値を運ぶ。"
+        },
+        {
+          "label": "アーカイブのバイト列をジョブ出力に書き込み、publish コマンドに埋め込む。",
+          "verdict": "avoid",
+          "outcome": "ファイルを、その内容の転送を想定していないメタデータ経路に押し込んでいる。",
+          "explain": "パッケージには artifact を使い、バージョンラベルなどの値には出力を使う。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **次のジョブがワークスペースを引き継ぐと思い込む。** ジョブは別々のマシンで実行されることがあります。その境界を越えるときは、ファイルをアップロードしてダウンロードしてください。
 - **ステップIDなしで `GITHUB_OUTPUT` に書き込む。** ランナーは出力値を記録しますが、ワークフローから参照するための便利なステップ名がありません。
 - **ステップ出力を宣言しても、ジョブ出力を宣言しない。** 下流のジョブは、別のジョブのステップコンテキストを使用できません。生成側のジョブでマッピングし、依存関係を宣言してください。
 - **バイナリファイルに出力を使う。** 出力で渡せるのは文字列です。パッケージはアーティファクトとしてアップロードし、その名前や関連メタデータだけを出力として渡してください。
 - **`GITHUB_ENV` をジョブ間ストレージとして扱う。** これは同じジョブ内の後続ステップに影響します。依存するジョブには、明示的な出力またはアーティファクトの転送が必要です。
 - **内容を確認せず、広範囲のディレクトリをアップロードする。** ビルドディレクトリには一時ファイルや機密ファイルが含まれることがあります。対象のパスと保持期間を慎重に選んでください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 依存する別のジョブが必要とする小さな値には、ジョブ出力を選びます。
 - ワークフローでジョブ間のファイル転送が必要な場合は、アーティファクトを選びます。
 - 生成元のステップ出力から、ジョブ出力のマッピングを経て `needs` に至る流れを追います。
 - 環境ファイルの動作を、アーティファクトの保存やキャッシュと区別します。
+:::
 
 ## まとめ
 

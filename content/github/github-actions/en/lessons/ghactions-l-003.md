@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A medical scheduling company publishes a web application from a monorepo. Its current workflow runs unit tests, packages the application, and deploys a preview for every pull request. A packaging failure does not stop deployment because the jobs have no dependency relationship. The release manager needs tests to gate packaging, and packaging to gate preview deployment, while still running a diagnostic job after failures.
+:::
 
 ## What you need to know
 
@@ -105,21 +105,33 @@ A deployment often needs a branch or event condition in addition to job dependen
 | Keep optional analysis from blocking | `continue-on-error` | Record failure while allowing configured work to proceed |
 | Preserve files across jobs | Upload and download artifacts | Move data between isolated runner environments |
 
-## Common pitfalls
+### Review both paths through the dependency graph
 
+For the scheduling workflow, make a small run table before changing YAML. Record what should happen when tests pass, when tests fail, and when the run is cancelled. On success, the dependency chain permits packaging and then preview deployment. On test failure, the default dependency behavior prevents packaging, so preview cannot proceed. The diagnostics job has a different purpose and may run after the test result is known. Its condition should be narrow enough to collect evidence without becoming an alternate deployment route.
+
+A skipped job is not the same as a failed job. A required check that is skipped because a path filter or condition did not match may need different handling from a job that ran and returned a failure. Review the branch protection expectations alongside workflow conditions so a skipped release gate cannot be mistaken for successful validation. If a job uses outputs from `needs`, confirm that the producer actually ran and declared the output. If a later job needs a package file, transfer it with an artifact rather than assuming the dependency graph copied the runner workspace.
+
+After a change, inspect a success run and a controlled failure run in a non-production context. Confirm that diagnostics run as intended, preview stays blocked when the package job does not succeed, and no secret-bearing job is reachable through a condition intended only for reporting. This path review is more precise than testing only a green build.
+
+:::predict Evidence: `preview` needs `package`, `package` needs `test`, and `diagnostics` needs `test` with `if: ${{ always() }}`. When `test` fails, which jobs should proceed?
+Answer: `package` and `preview` remain gated by the unsuccessful prerequisite, while `diagnostics` may run after the test result to collect evidence; `always()` must not be added to deployment.
+:::
+
+:::warning Common pitfalls
 - **Assuming jobs run sequentially because YAML lists them in order.** Add `needs` for every required dependency; declaration order alone does not establish a job graph.
 - **Assuming `needs` carries a build directory forward.** Jobs can use different runners. Transfer files as artifacts or rebuild them deliberately.
 - **Using `always()` on deployment.** This can let later work proceed after a failed prerequisite. Restrict it to diagnostics or cleanup and guard the deployment with successful gates.
 - **Putting shell syntax in an Actions condition.** Conditions are expressions evaluated by Actions before runner dispatch. Use the correct context and expression operators.
 - **Setting `continue-on-error` on a required gate.** That changes whether a failure blocks downstream work. Keep mandatory checks blocking and document optional checks.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Read a workflow as a graph of jobs rather than as a top-to-bottom script.
 - Identify the role of `needs` and the metadata available through `needs`.
 - Predict whether `if` conditions run at workflow orchestration time or on the runner.
 - Distinguish a skipped or failed prerequisite from an artifact transfer.
 - Select a status function that supports diagnostics without bypassing a deployment gate.
+:::
 
 ## Summary
 

@@ -1,15 +1,39 @@
 ---
-exam: github-actions
-lang: es
 id: ghactions-l-003
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-3
+lang: es
 title: Dependencias entre trabajos y rutas condicionales del flujo de trabajo
-summary: Modele las dependencias y condiciones de los trabajos para que las comprobaciones obligatorias controlen las versiones
-  y los diagnósticos gestionen los fallos.
+summary: Modele las dependencias y condiciones de los trabajos para que las comprobaciones obligatorias controlen las versiones y los diagnósticos
+  gestionen los fallos.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  title: Workflow syntax for GitHub Actions
+  checked: '2026-12-13'
+  expect:
+  - jobs.<job_id>.needs
+  - if conditional
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/contexts
+  title: Contexts reference
+  checked: '2026-12-13'
+  expect:
+  - Contains the outputs of all jobs that are defined as a dependency
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de programación de citas médicas publica una aplicación web desde un monorepositorio. Su flujo de trabajo actual ejecuta pruebas unitarias, empaqueta la aplicación e implementa una versión preliminar para cada solicitud de incorporación de cambios. Un fallo de empaquetado no detiene la implementación porque los trabajos no tienen una relación de dependencia. El responsable de versiones necesita que las pruebas controlen el empaquetado y que el empaquetado controle la implementación de la versión preliminar, sin dejar de ejecutar un trabajo de diagnóstico después de los fallos.
+:::
 
 ## Lo que necesita saber
 
@@ -82,21 +106,33 @@ Una implementación suele necesitar una condición de rama o evento además de l
 | Evitar que el análisis opcional bloquee | `continue-on-error` | Registrar el fallo y permitir que continúe el trabajo configurado |
 | Conservar archivos entre trabajos | Cargar y descargar artefactos | Mover datos entre entornos aislados de ejecutores |
 
-## Errores habituales
+### Revisar ambos recorridos del grafo de dependencias
 
+Para el workflow de planificación, prepara una tabla breve de ejecuciones antes de cambiar YAML. Registra qué debe ocurrir cuando las pruebas pasan, fallan o se cancela la ejecución. Si todo sale bien, la cadena de dependencias permite empaquetar y después desplegar una vista previa. Si falla una prueba, el comportamiento predeterminado de las dependencias impide el empaquetado y, por tanto, la vista previa. El job de diagnóstico tiene otro propósito y puede ejecutarse cuando se conoce el resultado de las pruebas. Su condición debe ser lo bastante específica para recopilar evidencia sin convertirse en una ruta alternativa de despliegue.
+
+Un job omitido no equivale a uno fallido. Un check obligatorio que se omite porque no coincide un filtro de rutas o una condición puede requerir un tratamiento distinto de un job que se ejecutó y devolvió un error. Revisa las expectativas de protección de rama junto con las condiciones del workflow para que un gate de release omitido no se confunda con una validación correcta. Si un job usa outputs de `needs`, confirma que el productor se ejecutó y declaró el output. Si un job posterior necesita un archivo de paquete, pásalo mediante un artifact en vez de asumir que el grafo de dependencias copió el espacio de trabajo del runner.
+
+Después de un cambio, revisa una ejecución correcta y otra de fallo controlado en un contexto no productivo. Confirma que el diagnóstico se ejecuta según lo previsto, la vista previa sigue bloqueada si el job de empaquetado no tiene éxito y ninguna condición destinada solo a informar permite llegar a un job con secrets. Revisar estos recorridos es más preciso que probar solo una build correcta.
+
+:::predict Evidencia: `preview` necesita `package`, `package` necesita `test` y `diagnostics` necesita `test` con `if: ${{ always() }}`. Si `test` falla, ¿qué jobs deben continuar?
+Respuesta: `package` y `preview` siguen bloqueados por el prerrequisito fallido, mientras que `diagnostics` puede ejecutarse después del resultado de las pruebas para recopilar evidencia; no se debe añadir `always()` al despliegue.
+:::
+
+:::warning Errores habituales
 - **Suponer que los trabajos se ejecutan secuencialmente porque el YAML los enumera en orden.** Añada `needs` para cada dependencia requerida; el orden de declaración por sí solo no establece un grafo de trabajos.
 - **Suponer que `needs` conserva un directorio de compilación.** Los trabajos pueden usar distintos ejecutores. Transfiera los archivos como artefactos o vuelva a compilarlos deliberadamente.
 - **Usar `always()` en la implementación.** Esto puede permitir que el trabajo posterior continúe después de que falle un prerrequisito. Limítelo a los diagnósticos o la limpieza y proteja la implementación con puertas de control satisfactorias.
 - **Incluir sintaxis de shell en una condición de Actions.** Actions evalúa las condiciones antes de enviar el trabajo al ejecutor. Use el contexto y los operadores de expresión correctos.
 - **Establecer `continue-on-error` en una puerta de control obligatoria.** Esto cambia si un fallo bloquea el trabajo posterior. Mantenga bloqueantes las comprobaciones obligatorias y documente las opcionales.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Lea un flujo de trabajo como un grafo de trabajos, no como un script de arriba abajo.
 - Identifique la función de `needs` y los metadatos disponibles mediante `needs`.
 - Determine si las condiciones `if` se ejecutan durante la orquestación del flujo de trabajo o en el ejecutor.
 - Distinga un prerrequisito omitido o fallido de una transferencia de artefactos.
 - Seleccione una función de estado que permita los diagnósticos sin eludir una puerta de control de implementación.
+:::
 
 ## Resumen
 

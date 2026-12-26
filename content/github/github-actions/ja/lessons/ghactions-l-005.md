@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: ja
 id: ghactions-l-005
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-5
+lang: ja
 title: テスト依存関係としてのサービスコンテナ
 summary: サービスコンテナ、ポート、準備状況チェック、オプションを設定し、各ワークフロージョブに信頼性の高い使い捨ての依存関係を提供します。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/using-containerized-services/about-service-containers
+  title: About service containers (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - connect databases, web services, memory caches, and other tools to your workflow
+  - Steps in a job can communicate with all service containers that are part of the same job
+- url: https://docs.github.com/en/actions/using-containerized-services/creating-postgresql-service-containers
+  title: Creating PostgreSQL service containers (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - port 5432
+  - health-cmd
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 請求チームは、統合テストを開発者のノート PC から GitHub Actions に移しました。テストでは、既知のデータベース名、ユーザー名、パスワードを持つ PostgreSQL を想定しています。一部の実行では、PostgreSQL が接続を受け付ける前にテストプロセスが始まるため、最初の接続に失敗し、テストスイートが誤解を招くアプリケーションの不具合を報告します。現在のワークフローでは、ランナーに PostgreSQL を直接インストールしているため、ジョブ間で古いデータやバージョンの違いが残ります。チームは、ジョブごとに新しいデータベースを用意し、そのネットワークと起動時の動作を明確に記述する方法を求めています。このレッスンでは、そのジョブ境界を作り、アプリケーションテストを弱めずに障害を診断する方法を示します。
+:::
 
 ## 知っておくべきこと
 
@@ -84,22 +109,26 @@ jobs:
 
 障害を確認する際は、失敗したステップ、接続先ホストとポート、ヘルスステータス、実行中にスキーマが初期化されたかどうかを記録します。準備状況プローブを長い固定時間のスリープに置き換えないでください。テストデータは決定的なものにし、各ジョブ内で作成します。テストを並列実行する場合は、データベースフィクスチャを安全に使うか、テストごとに異なるスキーマを用意します。
 
-## よくある落とし穴
+:::predict 証拠: 統合ジョブは `ubuntu-latest` 上で直接実行され、PostgreSQL はコンテナポート 5432 で待ち受けている。最初のテストが `localhost` に接続した時点でヘルスチェックはまだ成功していない。アプリケーションの再試行ロジックを変える前に何を確認すべきか。
+回答: サービスのヘルス状態とホストポートのマッピングを確認し、準備ができるまでジョブを待たせる。ランナー上で直接実行するジョブは `localhost` とマップ済みホストポートを使う。コンテナジョブならサービスラベルとコンテナポートを使う。
+:::
 
+:::warning よくある落とし穴
 - **コンテナジョブで `localhost` を使う。** 共有ネットワーク上では、サービスラベルと内部ポートを使います。
 - **コンテナの起動と同時に準備も整ったと考える。** 意味のあるヘルスプローブを追加し、アプリケーションの接続確認も続けます。
 - **ポートペアのマッピングを誤る。** サービスのコンテナポートとランナーのホストポートを区別します。
 - **テストに本番用認証情報を使う。** 使い捨てのIDを作成し、シークレットをログやソースに含めないようにします。
 - **前のジョブの状態に依存する。** サービスを宣言する各ジョブで、データとスキーマを初期化します。
 - **ヘルスチェックをアプリケーション全体の検証として扱う。** テストプロセスで認証、マイグレーション、フィクスチャを検証します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - データベースやその他のジョブ依存関係にサービスコンテナを選択する。
 - ジョブでサービスラベルと `localhost` のどちらを使うか判断する。
 - ポートマッピングにおけるコンテナポートとホストポートを読み解く。
 - 意味のある準備完了を待つヘルスチェックを追加する。
 - サービスの環境設定とステップの設定を区別する。
+:::
 
 ## まとめ
 

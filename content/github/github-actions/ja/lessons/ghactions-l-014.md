@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: ja
 id: ghactions-l-014
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-consume-2
+lang: ja
 title: ワークフロー内のYAMLアンカーとエイリアスを展開する
 summary: GitHub Actionsワークフロー内の、ドキュメントに記載されたYAMLアンカーとエイリアスをたどり、ジョブ間での影響を確認します。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations
+  title: Reusing workflow configurations (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - YAML anchors and aliases
+  - repeats that content in another location
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  title: Workflow syntax for GitHub Actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - workflow syntax
+  - jobs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるプラットフォームチームが、1つのジョブで共有環境マップを定義し、ほかの2つのジョブから参照するワークフローを引き継ぎました。インシデントのレビュー中、あるジョブで、テストジョブの近くに値が定義されているにもかかわらず、本番環境のURLが使われているように見えます。レビュー担当者は、ワークフローがそのジョブに提示する設定を判断する前に、YAMLエイリアスをたどり、実際に適用される値を確認する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -70,22 +95,26 @@ GitHubでは、アンカーとエイリアスを使ってジョブ全体を再�
 
 プルリクエストでアンカーが変更されたら、ワークフローファイル全体からアンカー名とすべてのエイリアスを検索します。デフォルトブランチの別のコピーではなく、レビュー対象のコミットにあるワークフローのリビジョンを調べてください。その後、リポジトリのワークフロー検証を実行し、変更が実行された場合は、その実行結果を確認します。解析は構文エラーの検出に役立ちますが、実効値をレビューすることで変更の範囲と意図を把握できます。
 
-## よくある落とし穴
+:::predict 証拠: ワークフローは YAML アンカーを使ってジョブ断片を再利用している。エディターはドキュメントを解析できるが、レビュー担当者は展開後の alias によってキーが予期しないジョブ位置に置かれるのを確認した。解析の成功から何が分かり、次に何を検証すべきか。
+回答: 解析成功から分かるのは YAML 構文が有効なことだけであり、GitHub ワークフローの構造や動作が正しいとは限らない。展開後のマッピングをワークフロースキーマと照合し、GitHub の検証で最終的なジョブ設定を確認する。
+:::
 
+:::warning よくある落とし穴
 - エイリアスをリテラル文字列として扱う。`*name`をたどって一致する`&name`を見つけ、参照先のYAML値を展開してください。
 - 汎用YAMLパーサーが受け付けることを、ワークフロー構文がGitHub Actionsでサポートされている証拠とみなす。ドキュメントに記載されたアンカーとエイリアスのパターンを使い、GitHub固有の構文を検証してください。
 - `<<`をワークフローのマージ機能として使う。GitHub Actionsのワークフロー設定で、マージキーの動作に依存しないでください。
 - アンカーを定義したジョブだけをレビューする。共有値の変更は複数のジョブに影響することがあるため、すべてのエイリアスを検索してください。
 - アンカーを再利用可能なワークフローや複合アクションと混同する。再利用が1つのYAMLドキュメント内にとどまるのか、別のワークフローファイルを呼び出すのか、アクションを呼び出すのかを特定してください。
 - エイリアスによってシークレットや権限が付与されると思い込む。まずYAML値を解決し、その後で式のコンテキスト、トークン権限、環境へのアクセスを確認してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - アンカーの定義を特定し、エイリアスが参照するノードを判断する。
 - ドキュメントに記載された環境マップやジョブ全体のエイリアスを展開し、再利用される値を説明する。
 - 共有アンカーへの変更をレビューするとき、すべてのエイリアスをたどる。
 - サポートされているGitHub Actionsのアンカーとエイリアスのパターンと、ワークフロー構文として記載されていない汎用YAML機能を区別する。
 - YAMLノードの再利用と再利用可能なワークフロー、複合アクションを区別する。
+:::
 
 ## まとめ
 

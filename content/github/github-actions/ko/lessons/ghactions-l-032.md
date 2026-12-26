@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: ko
 id: ghactions-l-032
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-enterprise-7
+lang: ko
 title: 워크플로 구성 안전하게 사용 및 관리
 summary: 워크플로 컨텍스트에서 시크릿과 변수를 참조하고, 사용을 제한하며, 인증된 REST API 엔드포인트로 관리합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets
+  title: Using secrets in GitHub Actions
+  checked: '2026-12-13'
+  expect:
+  - use the secrets context to access secrets you've created in your repository
+  - secrets are not passed to the runner when a workflow is triggered from a fork
+- url: https://docs.github.com/en/rest/actions/secrets
+  title: REST API endpoints for GitHub Actions Secrets
+  checked: '2026-12-13'
+  expect:
+  - Lists all secrets available in an organization without revealing their encrypted values
+  - Encrypt your secret using LibSodium
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 릴리스 워크플로가 서명된 패키지를 저장소 환경에 배포합니다. 팀은 저장소 토큰에서 프로덕션 환경 시크릿으로 마이그레이션했으며, 이제 조직 전체의 시크릿 인벤토리를 자동화하려고 합니다. 최근 워크플로 변경으로 설정되지 않은 토큰이 빈 문자열로 출력되기도 했으므로, 유지 관리 담당자는 파이프라인을 변경하기 전에 컨텍스트 접근, 가용성 및 API 제한 사항을 이해해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -70,22 +95,81 @@ jobs:
 
 범위를 변경한 후에는 접근이 허용된 저장소 한 곳과 접근하면 안 되는 저장소 한 곳에서 테스트 워크플로를 검토하세요. 배포 단계가 의도한 환경에서만 값을 받는지 확인하세요. 워크플로 로그에 자격 증명이 남지 않도록 하고, 저장소가 보관 처리되거나 더 이상 배포하지 않으면 접근 권한을 제거하세요.
 
-## 일반적인 실수
+### 값을 노출하지 않고 inventory 유지하기
 
+관리 작업은 metadata와 secret 내용을 구분해야 합니다. 목록 조회로 자격 증명 값을 가져오지 않고도 이름, 표시 범위, 갱신 시간을 확인할 수 있습니다. rotation workflow에는 신뢰된 관리 신원, 검토된 암호화 방법, 좁은 repository 범위가 필요합니다. workflow 침해로 자동화와 권한을 함께 쉽게 노출하지 않도록 그 신원을 관리 대상 repository 밖에 둡니다. 업무 소유자와 다음 검토 날짜를 포함해 접근 제어된 inventory에 변경을 기록합니다.
+
+job에서 값이 누락된 것처럼 보이면 먼저 job이 예상 environment를 선언했는지와 보호 규칙이 완료되었는지 확인합니다. 그런 다음 secret 또는 variable이 의도한 범위에 있고 호출자가 사용할 수 있는지 검증하세요. 빈 값은 잘못된 자격 증명이 아니라 범위나 시점 문제일 수 있습니다. secret은 출력하지 않는 통제된 작업으로 유효성을 테스트합니다. variable은 로그에 나타날 수 있으므로 해석된 비민감 설정을 주의해 확인합니다.
+
+안전한 rollout은 허용과 거부 접근을 모두 테스트합니다. 승인된 repository에서는 environment gate를 통과한 뒤 의도한 job이 예상 구성을 받는지 확인합니다. 접근 권한이 없어야 하는 repository에서는 값을 사용할 수 없는지 확인합니다. production environment에서는 위험이 낮은 변경으로 승인과 거부 동작을 점검합니다. 소비자가 이전한 후 오래된 항목을 제거하고 새 값을 검증한 다음 이전 값을 취소할 수 있도록 service 담당자와 자격 증명 교체를 조정합니다.
+
+:::predict 증거: `production` job은 `environment: production`을 선언하지만 reviewer가 승인하기 전에 로그에는 자격 증명을 사용할 수 없다고 나옵니다. environment secret은 존재하고 build job에는 environment가 없습니다. 운영자는 다음에 무엇을 확인해야 합니까?
+답변: environment 보호 상태와 job이 gate를 통과해 시작되었는지 확인합니다. 자격 증명을 repository secret으로 복사하지 마세요. 의도한 environment 범위는 해당 규칙이 허용할 때만 사용 가능해야 합니다.
+:::
+
+```oca-lab
+{
+  "id": "ghactions-l-032-config-scope",
+  "type": "branch",
+  "title": "구성 범위를 안전하게 추적하기",
+  "prompt": "가상 배포 기록으로 접근 경계 문제와 자격 증명 유효성 문제를 구분하세요.",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "`production` environment에는 필수 reviewer가 있습니다. release job은 해당 environment를 선언하고 대기 중이며 environment secret도 있습니다. environment가 없는 build job이 있습니다. 다음에 무엇을 해야 합니까?",
+      "choices": [
+        {
+          "label": "secret을 environment에 두고 구성된 승인이 완료될 때까지 release job에서 사용하지 않습니다.",
+          "verdict": "best",
+          "outcome": "자격 증명이 의도된 배포 경계에 계속 묶입니다.",
+          "explain": "대기 상태는 구성된 environment gate와 일치합니다.",
+          "next": "inventory"
+        },
+        {
+          "label": "모든 build가 즉시 읽을 수 있도록 production secret을 조직 범위로 복사합니다.",
+          "verdict": "avoid",
+          "outcome": "관련 없는 repository와 job이 불필요하게 자격 증명에 접근할 수 있습니다.",
+          "explain": "범위를 넓혀도 승인 gate는 해결되지 않고 노출만 커집니다."
+        }
+      ]
+    },
+    "inventory": {
+      "prompt": "release가 승인된 뒤 나중에 빈 값이라는 보고가 있습니다. secret inventory에는 이름만 있고 repository는 조직 접근 대상으로 선택되어 있습니다. 가장 유용한 확인은 무엇입니까?",
+      "choices": [
+        {
+          "label": "모든 프로세스 environment 변수를 출력하고 비교를 위해 secret 값을 ticket에 복사합니다.",
+          "verdict": "avoid",
+          "outcome": "진단 과정에서 새로운 자격 증명 노출이 생깁니다.",
+          "explain": "통제된 유효성 검사를 사용하고 secret 자체가 아니라 metadata를 기록합니다."
+        },
+        {
+          "label": "job이 의도한 environment를 선언했고 보호 규칙을 통과했는지 확인한 다음 값을 출력하지 않고 자격 증명을 테스트합니다.",
+          "verdict": "best",
+          "outcome": "운영자가 자격 증명 유효성보다 사용 가능 조건을 먼저 확인합니다.",
+          "explain": "metadata와 범위 증거만으로 secret 값을 노출할 이유는 없습니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 일반적인 실수
 - **존재 확인을 위해 시크릿을 에코하는 것.** 값이 비었는지만 확인하고 값이나 변환된 값을 절대 출력하지 마세요.
 - **API 업데이트 성공이 런타임 접근을 입증한다고 가정하는 것.** 의도한 저장소와 범위에서 최소한의 워크플로로 검증하세요.
 - **REST 목록 작업이 시크릿 값을 반환한다고 기대하는 것.** API 응답에는 메타데이터만 있으며 복구 가능한 평문은 포함되지 않습니다.
 - **편의를 위해 공개 범위가 넓은 조직 시크릿을 사용하는 것.** 특정 저장소만 필요한 경우 선택된 저장소에만 접근을 허용하세요.
 - **작업 내 모든 단계에 자격 증명을 전달하는 것.** 필요한 단계에만 범위를 한정하고 이를 읽을 수 있는 코드를 줄이세요.
 - **설정되지 않은 표현식을 사용 가능한 자격 증명으로 취급하는 것.** 사용할 수 없는 시크릿은 빈 문자열로 평가될 수 있습니다. 필수 값의 존재 여부를 확인하고 안전하게 중단하세요.
+:::
 
-## 시험 중점 사항
-
+:::exam-lens 시험 중점 사항
 - 각 값 유형에 맞게 `secrets` 및 `vars` 컨텍스트를 사용합니다.
 - 사용할 수 없는 시크릿은 빈 문자열로 평가될 수 있으며 포크에서 트리거된 워크플로에서는 사용이 제한된다는 점을 파악합니다.
 - 시크릿 REST API의 암호화된 업데이트 절차와 메타데이터만 반환하는 목록 동작을 설명합니다.
 - 조직 공개 범위와 선택된 저장소 접근을 신중히 선택합니다.
 - 자격 증명을 출력하지 않고 런타임 사용을 검증합니다.
+:::
 
 ## 요약
 

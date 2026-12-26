@@ -1,15 +1,39 @@
 ---
-exam: github-actions
-lang: es
 id: ghactions-l-001
+exam: github-actions
+objective_ids:
+- gha-author-1
+lang: es
 title: Elegir los desencadenadores de flujos de trabajo y controlar su alcance
-summary: Asigne eventos del repositorio, filtros, inicios manuales y tareas programadas a un diseño de flujo de trabajo con
-  privilegios mínimos.
+summary: Asigne eventos del repositorio, filtros, inicios manuales y tareas programadas a un diseño de flujo de trabajo con privilegios mínimos.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
+  title: Events that trigger workflows (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Workflow triggers are events that cause a workflow to run
+  - You can configure your workflows to run when specific activity on GitHub happens
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  title: Workflow syntax for GitHub Actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - A workflow is a configurable automated process made up of one or more jobs
+  - You must create a YAML file to define your workflow configuration
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## Escenario
-
+:::brief Escenario
 Una red regional de salud mantiene un repositorio privado para herramientas de implementación. Su tarea de publicación debe ejecutarse cuando se inserte una etiqueta de publicación firmada, mientras que las solicitudes de incorporación de cambios deben ejecutar la validación sin credenciales de implementación. El responsable de operaciones también necesita una ejecución manual ocasional para recuperación y un informe nocturno. El flujo de trabajo debe expresar claramente esos puntos de entrada para que una revisión de código rutinaria permita prever cuándo empieza el trabajo privilegiado.
+:::
 
 ## Lo que necesita saber
 
@@ -97,20 +121,24 @@ Antes de usar este diseño, haga coincidir el entorno seleccionado con la entrad
 
 Cuando un flujo de trabajo parezca no ejecutarse, inspeccione el evento y los filtros antes de depurar sus pasos. Confirme que el archivo del flujo de trabajo estaba presente en la rama prevista y, a continuación, compare la referencia insertada con los patrones de ramas y etiquetas. Para una solicitud de incorporación de cambios, compruebe la rama de destino y las rutas modificadas. Para una ejecución manual, compruebe que el archivo esté en la rama predeterminada y que el operador tenga acceso de escritura. Estas comprobaciones permiten distinguir la selección del desencadenador de una tarea que se inició y luego falló.
 
-## Errores habituales
+:::predict Evidencia: una pull request debe ejecutar la validación sin credenciales de despliegue, mientras que una etiqueta de release y una ejecución de recuperación iniciada por un operador pueden desplegar; el archivo del workflow manual está en la rama predeterminada. ¿Qué diseño de triggers y permisos encaja con la evidencia?
+Respuesta: mantén separada la validación de pull request con permisos de solo lectura; usa un push filtrado por etiqueta junto con `workflow_dispatch` para el despliegue, valida la entrada manual y controla las credenciales mediante el environment de despliegue protegido.
+:::
 
+:::warning Errores habituales
 - **Tratar una inserción de etiqueta como una publicación de rama.** Añada un patrón de etiqueta explícito y pruébelo con la convención de nombres real.
 - **Suponer que un filtro de rutas controla la autorización.** Solo afecta a la coincidencia del desencadenador. Mantenga explícitos los permisos y los límites de los secretos.
 - **Programar según la hora local sin convertirla.** Convierta la hora prevista a UTC y revise el comportamiento durante el horario de verano.
 - **Exponer secretos de implementación a las solicitudes de incorporación de cambios.** Mantenga la implementación en un flujo de trabajo de confianza o en un entorno protegido con permisos limitados.
 - **Confiar en una carga útil de despacho.** Valide los nombres de eventos, las opciones de entrada y los datos antes de usarlos.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Lea una declaración de evento y prediga qué actividad del repositorio inicia una ejecución.
 - Distinga los filtros de eventos de las condiciones de las tareas y los controles de permisos.
 - Identifique cuándo está disponible el despacho manual y quién puede invocarlo.
 - Elija un desencadenador adecuado para el trabajo programado, externo, basado en ramas o basado en etiquetas.
+:::
 
 ## Resumen
 

@@ -1,14 +1,50 @@
 ---
-exam: github-actions
-lang: ja
 id: ghactions-l-042
+exam: github-actions
+objective_ids:
+- gha-secure-10
+lang: ja
 title: 無駄やリスクを増やさずにワークフローを拡張する
 summary: ボトルネックを測定し、安全な並列実行を選択し、実行可能な出力を保持して、ワークフローの処理能力を向上させます。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions
+  title: Workflow syntax for GitHub Actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - max-parallel
+  - fail-fast
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/dependency-caching
+  title: Dependency caching (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Caching these files can speed up your workflow runs
+  - a job should always be able to re-download or regenerate these files
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency
+  title: Control the concurrency of workflows and jobs (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - 'cancel-in-progress: True'
+  - same concurrency group
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts
+  title: Workflow artifacts (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - pass files between jobs in a workflow
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるデバイス企業は、各リリースを3つのオペレーティングシステムと4つのランタイムバージョンでテストしています。プルリクエストの待ち時間が長くなり、開発者がジョブを再実行する一方、営業時間中はセルフホストランナーのプールが飽和しています。チームには、ランナーに過剰な負荷をかけたり、失敗を見えにくくしたり、問題のある組み合わせの診断に必要な証拠を失ったりせずに、フィードバック時間を短縮する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -79,22 +115,32 @@ jobs:
 | コンカレンシーによるキャンセル | 新しい検証によって古いブランチ実行が不要になった | 一部のデプロイではキャンセルが安全でない |
 | 対象を絞ったテスト選択 | 変更の影響を正確に特定できる | 不適切なフィルターは必要なチェックを除外する可能性がある |
 
-## よくある落とし穴
+### 診断例: 測定したクリティカルパスを最適化する
 
+デバイスマトリックスは 三つの OS と 四つのランタイムバージョンを組み合わせるため、include または exclude の規則を適用する前は 十二通りになる。並列数を増やす前に、キュー待ち、セットアップ、テスト、artifact 転送の時間を比較する。セルフホストプールが飽和してキューがボトルネックなら、同時実行の組み合わせを増やすとフィードバックが遅くなる可能性がある。上限 四 は示された余裕のある容量に合うが、全体の経過時間は伸びることがある。
+
+fail-fast は実行目的に応じて選ぶ。通常の pull request では、決定的な失敗の後で余分なマトリックス作業を止め、容量を節約できる。リリース認定では、保守担当者が完全な互換性を確認する必要があるため、全組み合わせを完了する価値がある場合もある。必須のセキュリティチェックはクリティカルパスに残す。並行実行のキャンセルは置き換えられた検証にだけ使い、すでに外部システムを変更した可能性があるデプロイには使わない。
+
+:::predict 証拠: 十二通りのテストマトリックスで最も大きな遅延が、四ジョブを余裕を持って実行できるセルフホストプールのキュー待ちにある。実行時間は安定している。max-parallel を 十二に増やせばボトルネックは解決するか。
+いいえ。測定されたボトルネックはキュー飽和なので、上限を上げても需要が増え、待ち時間は短くならない。測定容量に合った上限を保ち、その後セットアップ、キャッシュ、artifact 転送、テスト時間をクリティカルパスの別要因として調査する。
+:::
+
+:::warning よくある落とし穴
 - **容量を確認せず、並列ジョブを最大化する。** 固定されたランナープールに過剰な負荷がかかると、キューの待ち時間が増えることがあります。
 - **`needs`がファイルを共有すると考える。** これはジョブの実行順序を決めます。出力を転送するには、アーティファクトをアップロードしてダウンロードしてください。
 - **古いワークフローをすべてキャンセルする。** デプロイでは、副作用がすでに発生していて、順序立てて完了させる必要がある場合があります。
 - **すべての実行でfail-fastを無効にする。** 完全なマトリックスはリソースを消費します。診断範囲を完全にする必要がある実行に限って、この動作を使います。
 - **信頼できるキーなしで出力をキャッシュする。** 依存関係とプラットフォームの入力を含め、キャッシュミス後もクリーンな実行経路を維持します。
 - **チェックを過度に絞り込む。** 共有ツールの変更は、一見無関係なパスにも影響することがあります。広範な統合テストの範囲を維持してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - クリティカルパスの時間、キューの待ち時間、ランナー容量をワークフローの所要時間に関連付ける。
 - 独立した組み合わせにマトリックスの並列実行を使い、必要に応じて`max-parallel`で上限を設ける。
 - `fail-fast`が失敗後に残りのマトリックス作業をどう変えるか説明する。
 - 再利用可能で復元可能な入力にはキャッシュを、生成データにはアーティファクトを選択する。
 - 以前の実行が本当に不要な場合に限り、コンカレンシーによるキャンセルを適用する。
+:::
 
 ## まとめ
 

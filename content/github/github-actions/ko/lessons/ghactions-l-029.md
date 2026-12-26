@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: ko
 id: ghactions-l-029
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-enterprise-4
+lang: ko
 title: 접근 경계로서의 러너 그룹
 summary: 승인된 리포지토리로 러너 그룹의 범위를 제한하고, 러너 상태와 로그를 사용해 스케줄링, 연결 및 서비스 장애를 구분하세요.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/manage-access
+  title: Managing access to self-hosted runners using groups
+  checked: '2026-12-13'
+  expect:
+  - You can use policies to limit access to self-hosted runners
+  - Assign a policy for repository access
+- url: https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/monitor-and-troubleshoot
+  title: Monitoring and troubleshooting self-hosted runners
+  checked: '2026-12-13'
+  expect:
+  - 'Idle: The runner is connected to GitHub and is ready to execute jobs'
+  - 'Offline: The runner is not connected to GitHub'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 의료 소프트웨어 회사에서 합성 환자 기록이 포함된 테스트 네트워크에 접근할 수 있는 셀프 호스티드 러너 풀을 운영합니다. 새 리포지토리의 워크플로는 계속 대기열에 있고, 한 개발자는 편의를 위해 모든 리포지토리를 그룹에 추가해 달라고 요청합니다. 플랫폼 팀은 필요한 접근 권한만 부여한 다음, 정책에 따른 거부와 사용 가능한 러너가 없는 상황을 구분해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -53,20 +78,34 @@ summary: 승인된 리포지토리로 러너 그룹의 범위를 제한하고, �
 
 다른 날, 승인된 작업이 대기열에 계속 남아 있지만 리포지토리는 목록에 있습니다. 담당자는 러너 레이블을 확인하고, 요청된 사용자 지정 레이블이 있지만 오프라인인 머신이 하나뿐임을 확인합니다. 이때는 그룹에 더 많은 리포지토리를 추가하지 말고 러너 호스트와 서비스 및 네트워크 경로를 점검합니다. 상태가 유휴인데도 작업이 계속 대기한다면 전체 `runs-on` 요구사항과 등록된 레이블을 비교하고, 리포지토리의 조직 수준에서 그룹을 사용할 수 있는지 확인합니다. 관찰된 상태와 적용한 변경 사항을 인시던트 티켓에 기록합니다.
 
-## 흔한 문제
+### 접근 변경 전 증거 수집
 
+runner 요청에는 repository, workflow, label, network 연결 범위, 업무 목적이 포함되어야 합니다. “job이 대기 중”이라는 사실만으로 group 정책이 잘못되었다고 볼 수 없습니다. 예시에서 플랫폼 담당자는 선택된 repository 목록과 runner 상태를 따로 확인합니다. 그러면 정책 변경이 offline host 진단을 대신하지 않습니다. 담당자는 group 소유 수준도 기록합니다. enterprise 공유에는 조직이 로컬에서 무시할 수 없는 상위 제한이 추가될 수 있습니다.
+
+유용한 ticket에는 시작 상태와 의도한 변경이 기록됩니다. repository slug, group 이름, 현재 접근 정책, 요청 label, runner 상태, job URL을 포함하세요. 접근이 승인되면 승인자와 이 repository에 격리 network가 필요한 이유를 기록합니다. 접근이 거부되면 요청자가 일반 빌드를 계속할 수 있도록 적절한 경계의 runner pool을 안내합니다. 변경 후에는 허용되는 경로와 대표적인 거부 경로를 모두 검증하세요. 두 번째 검사는 실수로 모든 repository를 허용하거나 의도보다 넓은 enterprise 정책을 설정하는 일을 찾는 데 도움이 됩니다.
+
+runner group 접근은 완전한 격리 설계가 아닙니다. 허용된 repository의 workflow도 runner 작업 공간과 network에 접근할 수 있는 코드를 실행할 수 있습니다. runner host를 필요한 network 구간으로 제한하고 관련 없는 자격 증명을 두지 않으며 repository 쓰기 권한도 신뢰 검토의 일부로 다룹니다. public repository의 fork workflow는 기여자가 workflow 변경을 제안할 수 있으므로 특별히 살펴야 합니다. 관리 접근은 신뢰된 기여와 self-hosted 인프라에 대한 조직 제어를 따라야 합니다.
+
+job이 대기 중이면 정확한 `runs-on` 값을 살펴보고 요청된 모든 label을 runner label과 비교합니다. 그다음 runner가 online이고 idle인지 확인하고 해당 group의 repository 승인을 검증합니다. 한 번에 관련 조건 하나만 바꾸고 통제된 workflow로 다시 시도합니다. 이 순서대로 하면 단지 결국 실행되었다고 기록하는 대신 사고 원인과 해결을 남길 수 있습니다.
+
+:::predict 증거: `octo-org/payments-deploy`는 `integration-network`의 선택된 repository 목록에 있습니다. 유일한 일치 runner는 offline이고 대기 중인 job은 `self-hosted`, `linux`, `integration`을 요청합니다. 담당자는 무엇을 먼저 조사해야 하며 repository 접근을 넓힐 근거는 어떤 증거입니까?
+답변: repository는 이미 승인되었고 일치 runner가 offline이므로 host service와 network 경로를 조사합니다. 별도의 repository에 승인된 필요가 있고 group 정책이 실제 장애 요인으로 확인될 때만 접근을 확대합니다.
+:::
+
+:::warning 흔한 문제
 - **레이블을 접근 제어로 취급함.** 레이블은 호환되는 러너를 선택하고, 그룹 정책은 어떤 리포지토리나 워크플로에서 러너를 사용할 수 있는지 제한합니다. 둘 다 확인하세요.
 - **민감한 러너를 기본 그룹에 둠.** 그룹을 지정하지 않으면 등록 과정에서 러너가 기본 그룹에 배치될 수 있습니다. 온보딩 중 배치를 검토하세요.
 - **대기열을 빨리 해소하려고 모든 리포지토리를 허용함.** 먼저 필요한 리포지토리를 확인하고 코드 신뢰 경계를 검토하세요. 접근 범위를 넓히면 해당 머신에서 워크플로 코드를 실행할 수 있는 주체가 늘어납니다.
 - **러너가 오프라인인데 워크플로 코드를 디버깅함.** 시작되지 않은 작업을 해석하기 전에 상태와 서비스 연결을 확인하세요.
 - **그룹을 비우기 전에 삭제함.** 먼저 등록된 러너를 이동하거나 제거한 다음 빈 그룹을 삭제하세요.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 러너 그룹의 리포지토리 정책과 러너 레이블 및 워크플로 권한을 구분합니다.
 - 대기 중인 작업의 원인이 그룹 접근, 레이블 일치 또는 러너 가용성 중 무엇인지 판단합니다.
 - 러너 상태와 작업 로그를 사용해 연결 실패와 단계 실패를 구분합니다.
 - 민감한 러너 풀에는 범위를 좁힌 선택 리포지토리 정책을 선택합니다.
+:::
 
 ## 요약
 

@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software group has 35 repositories, and new teams repeatedly omit the same test and permission settings when they create workflows. The platform team wants an approved starting configuration to appear in the Actions setup flow. It also wants shared build logic to receive bug fixes after teams have adopted it.
+:::
 
 ## What you need to know
 
@@ -140,22 +140,32 @@ The reference shown is a release tag example. For a security-sensitive dependenc
 
 During rollout, inventory repositories by purpose and visibility. Keep the template catalog focused, use clear metadata, and test the copied workflow in a disposable repository. Separately test the reusable workflow with representative callers and missing optional inputs. A successful installation proves that a file was created, not that it fits every project.
 
-## Common pitfalls
+### Worked diagnostic: distinguish a starter copy from shared execution
 
+A new repository selects the platform team's starter workflow, changes the test command, and commits the file. A later fix to the original template does not update that repository's copy. If the team needs a centrally maintained deployment validation sequence, changing the starter template is the wrong maintenance boundary. Put the shared jobs in a reusable workflow and have callers invoke its documented interface. Keep the starter for helping a new repository create its initial workflow.
+
+Before moving logic, identify what should remain local. The caller still owns its trigger and supplies declared inputs or required secrets. The called workflow owns its job sequence. Review the referenced revision and interface when changing the central file, because callers depend on that contract. A composite action is a better fit for a repeated sequence of steps inside a caller's job, not for central ownership of a full job sequence.
+
+:::predict Evidence: repositories copied a starter workflow and then customized their test commands. The platform team now wants one deployment validation job to receive fixes centrally. Should the team update the original template, and what reusable boundary fits the requirement?
+No. Updating the template will not rewrite copies already committed by repositories. Keep the template for initial setup and move the shared deployment job sequence into a reusable workflow called at job level. Document its inputs and secrets, and have each caller reference the intended revision.
+:::
+
+:::warning Common pitfalls
 - **Expecting a template edit to update old copies.** A template creates a destination workflow. Use a reusable workflow when later central fixes must run for callers.
 - **Putting a reusable workflow under a nested workflows directory.** Reusable workflow files belong directly in `.github/workflows`; subdirectories there are not supported.
 - **Calling a workflow as a step.** Put the reusable workflow `uses` reference on a job, because it represents a job workflow rather than an action step.
 - **Confusing a starter workflow with a reusable workflow.** Starter workflows seed a new file, while reusable workflows are invoked at run time.
 - **Assuming the template repository's visibility grants access everywhere.** Check the documented visibility compatibility and read permissions for private or internal templates.
 - **Leaving template-specific assumptions hidden.** Review branch names, runner labels, commands, secrets, and permissions after configuring the copied file.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Decide whether a team needs a copied starting point or shared execution.
 - Identify the `.github` repository and `workflow-templates` directory used for organization templates.
 - Recognize the workflow plus metadata file pairing for an organization template.
 - Explain when the `$default-branch` placeholder is useful.
 - Distinguish template visibility from the access rules of a reusable workflow reference.
+:::
 
 ## Summary
 

@@ -1,15 +1,40 @@
 ---
-exam: github-actions
-lang: pt-br
 id: ghactions-l-006
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-6
+lang: pt-br
 title: Estratégias de matriz para cobertura controlada
-summary: Expanda deliberadamente as variantes de trabalho, ajuste as combinações com include e exclude e controle o comportamento
-  de falhas e concorrência.
+summary: Expanda deliberadamente as variantes de trabalho, ajuste as combinações com include e exclude e controle o comportamento de falhas e
+  concorrência.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations
+  title: Running variations of jobs in a workflow (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - A matrix strategy lets you use variables in a single job definition
+  - use jobs.<job_id>.strategy.matrix.include
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  title: Workflow syntax for GitHub Actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - jobs.<job_id>.strategy.fail-fast
+  - jobs.<job_id>.strategy.max-parallel
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe de produto para desktop oferece suporte a três sistemas operacionais e duas versões do compilador. Atualmente, o fluxo de trabalho duplica seis trabalhos quase idênticos. Um sétimo trabalho é adicionado copiando um bloco, mas o nome do artefato ainda diz Linux, então o pacote de lançamento sobrescreve silenciosamente a saída errada. A equipe quer uma única definição de trabalho que expresse as combinações compatíveis, exclua um par não compatível, adicione uma compilação de diagnóstico especial e limite o uso de executores durante uma semana de lançamento movimentada. Também precisa saber se uma falha deve interromper as outras variantes. Uma estratégia de matriz trata disso de forma compacta, mas somente quando a equipe entende como as combinações são construídas e o que os controles de falha realmente significam.
+:::
 
 ## O que você precisa saber
 
@@ -85,22 +110,73 @@ O comando de shell do exemplo demonstra o uso do valor de compilador selecionado
 
 Quando uma matriz tem inesperadamente trabalhos demais, primeiro calcule o produto básico e depois considere as adições de include e as remoções de exclude. Quando tem trabalhos de menos, verifique exclusões amplas e objetos include que deveriam substituir um conflito. Trate a lista expandida de trabalhos como um artefato operacional: um revisor deve conseguir prever qual plataforma e cadeia de ferramentas cada execução cobre. Para um conjunto caro de testes de integração, considere dividir uma matriz grande de compatibilidade de uma matriz menor para solicitações de pull, preservando uma execução completa agendada.
 
-## Erros comuns
+:::predict Evidência: a matriz base cruza Ubuntu e Windows com Clang, GCC e MSVC; três combinações sem suporte são excluídas, uma linha de diagnóstico do macOS é incluída, `fail-fast` é false e `max-parallel` é 3. Que cobertura e concorrência a equipe deve esperar?
+Resposta: restam três combinações base compatíveis e o include conflitante do macOS acrescenta uma combinação de diagnóstico; as quatro são agendadas, no máximo três são executadas ao mesmo tempo e uma falha não cancela as demais.
+:::
 
+```oca-lab
+{
+  "id": "ghactions-l-006-matrix-review",
+  "type": "branch",
+  "title": "Preveja a expansão da matriz e o comportamento em caso de falha",
+  "prompt": "Use a lista sintética de plataformas compatíveis e os requisitos de release informados.",
+  "start": "expand",
+  "nodes": {
+    "expand": {
+      "prompt": "Os eixos base cruzam Ubuntu e Windows com Clang, GCC e MSVC. As exclusões removem Ubuntu/MSVC e Windows/Clang, além de Windows/GCC. Um include acrescenta macOS/Clang com `diagnostic: true`. Quantas combinações permanecem?",
+      "choices": [
+        {
+          "label": "Quatro: Ubuntu/Clang, Ubuntu/GCC, Windows/MSVC e a combinação adicional de diagnóstico macOS/Clang.",
+          "verdict": "best",
+          "outcome": "Os pares base compatíveis permanecem, e a inclusão de um sistema operacional conflitante acrescenta uma linha distinta.",
+          "explain": "O include não pode ser mesclado a uma linha base sem substituir o valor original do sistema operacional.",
+          "next": "failure"
+        },
+        {
+          "label": "Três, porque `include` substitui um dos sistemas operacionais originais.",
+          "verdict": "avoid",
+          "outcome": "A configuração extra de diagnóstico é omitida da contagem.",
+          "explain": "Um include conflitante pode acrescentar uma nova combinação à matriz em vez de substituir um valor de eixo."
+        }
+      ]
+    },
+    "failure": {
+      "prompt": "O workflow define `fail-fast: false` e `max-parallel: 3`. Um job obrigatório de compilador falha enquanto as quatro combinações estão agendadas. O que os operadores devem esperar?",
+      "choices": [
+        {
+          "label": "As outras combinações podem terminar; no máximo três jobs da matriz são executados simultaneamente e a combinação com falha continua marcada como falha.",
+          "verdict": "best",
+          "outcome": "A execução coleta um diagnóstico mais amplo sem ultrapassar o limite de concorrência.",
+          "explain": "`max-parallel` limita os jobs simultâneos, enquanto `fail-fast: false` evita cancelar as outras variantes."
+        },
+        {
+          "label": "A matriz para após três jobs porque `max-parallel` limita a quantidade total de jobs.",
+          "verdict": "avoid",
+          "outcome": "O limite de concorrência está sendo confundido com o limite de cobertura.",
+          "explain": "Todas as combinações agendadas permanecem; o limite controla apenas quantas são executadas ao mesmo tempo."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Erros comuns
 - **Supor que os eixos da matriz são pareados por posição.** Várias matrizes formam todas as combinações possíveis.
 - **Esperar que `include` substitua um valor conflitante de eixo.** Em vez disso, pode acrescentar uma nova configuração.
 - **Usar exclusões amplas sem verificar as correspondências.** Enumere as combinações restantes.
 - **Confundir fail-fast com sucesso nos testes.** Ele controla o cancelamento de outros trabalhos da matriz.
 - **Tratar `max-parallel` como um limite de quantidade de trabalhos.** Ele limita a concorrência enquanto todas as combinações continuam agendadas.
 - **Reutilizar nomes de artefatos entre variantes.** Inclua dimensões suficientes da matriz para tornar as saídas únicas.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Calcule o número de trabalhos produzidos por vários eixos de matriz.
 - Preveja quando `include` modifica uma combinação original ou adiciona uma nova.
 - Identifique quais configurações uma entrada `exclude` remove.
 - Escolha o comportamento fail-fast de acordo com a necessidade de diagnósticos completos.
 - Use `max-parallel` para adequar a capacidade dos executores sem reduzir a cobertura de testes.
+:::
 
 ## Resumo
 

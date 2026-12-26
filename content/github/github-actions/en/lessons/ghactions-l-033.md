@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company deploys its customer portal from GitHub Actions. A release engineer merged a change and the workflow is ready to publish it, but the service owner must inspect the release notes and confirm the maintenance window first. The team also wants production credentials unavailable to build and test jobs.
+:::
 
 ## What you need to know
 
@@ -112,22 +112,26 @@ A useful operational design assigns separate responsibilities. Build jobs produc
 | Wait timer | Holds the job for a configured interval | Change windows or observation delays | Does not validate readiness by itself |
 | Environment secret | Makes credentials available to referencing jobs after rules pass | Scope deployment credentials to deployment work | A permitted job can still misuse those credentials |
 
-## Common pitfalls
+:::predict Evidence: the build job has passed, but the deploy job is waiting on `production`; settings show a required reviewer and the tag is allowed. Which evidence should the reviewer inspect before approval?
+Answer: inspect the run's commit, checks, artifact identity, and change record, then approve or reject under the configured process. A matching tag alone does not establish that the artifact is the intended release.
+:::
 
+:::warning Common pitfalls
 - **Putting the environment on every job.** That causes unnecessary pending deployments and can broaden secret access. Put it on the job that actually deploys.
 - **Assuming the YAML creates an approval policy.** It only references an environment. Configure reviewers and policies in the environment settings, then confirm the repository plan supports them.
 - **Allowing the initiator to approve by habit.** Enable prevent self-review where independent approval is required and test the setting with a representative run.
 - **Treating a branch policy as code review.** It restricts refs but does not judge the commit. Keep status checks and review requirements in the repository's branch controls.
 - **Rebuilding after approval.** Approve and deploy the same artifact that passed checks. Preserve the artifact identity and workflow run in the release record.
 - **Giving build jobs production secrets.** Keep deployment credentials in the environment and make the credential-using job small and explicit.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify which job is gated by a referenced environment.
 - Explain when environment secrets become available to that job.
 - Distinguish human reviewers, branch restrictions, and wait timers.
 - Recognize why preventing self-review supports independent approval.
 - Check plan and repository visibility before depending on a protection feature.
+:::
 
 ## Summary
 

@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: ja
 id: ghactions-l-036
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-secure-4
+lang: ja
 title: ワークフロートークンの権限をジョブ単位で設定する
 summary: 実行ごとの GITHUB_TOKEN を理解し、必要なリポジトリ権限のみを付与し、その権限では不十分な場合は GitHub App または PAT を選択します。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/tutorials/authenticate-with-github_token
+  title: Use GITHUB_TOKEN for authentication in workflows (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Use the permissions key in your workflow file to modify permissions for the GITHUB_TOKEN
+  - minimum required permissions
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  title: Workflow syntax for GitHub Actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - permissions
+  - The permissions are then adjusted based on any configuration within the workflow file
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ドキュメントリポジトリには、リンクをチェックするワークフローと、サポートフォームから送信された Issue にラベルを付けるワークフローがあります。リンクチェッカーに必要なのはリポジトリのコンテンツへのアクセスだけですが、ラベル付けジョブには Issue への書き込み権限が必要です。セキュリティチームは、両方のジョブが広範なトークンアクセスを継承していることを発見し、組み込みの `GITHUB_TOKEN` とそのライフサイクル、および最小権限に基づく権限設計について明確な説明を求めています。
+:::
 
 ## 知っておくべきこと
 
@@ -74,22 +99,32 @@ jobs:
 | GitHub App のインストールトークン | インストール先と権限の境界を持つアプリ ID | 選択したリポジトリや連携機能を必要とする、管理された自動化 |
 | 個人アクセストークン | アカウントまたはリポジトリへのアクセスを設定した、ユーザーに紐づく認証情報 | 承認済みの代替手段では対応できない特定の操作 |
 
-## よくある落とし穴
+### 診断例: 二つのジョブのトークン権限を分ける
 
+リンクチェッカーと issue ラベラーは同じワークフローを共有しているが、同じトークン権限が必要とは限らない。チェッカーは追跡対象ファイルを読むため、ワークフローの contents: read 基本権限を使える。ラベラーはラベルを追加するため issues: write が必要だが、contents: write は不要である。ワークフローとジョブ両方のスコープで実効権限マップを確認する。ジョブレベルの権限マップによって受け取る権限が変わり、省略した権限はなしになる。
+
+目に見えるトークン入力だけでなく、各ジョブで動くコードも調べる。ワークフローから with を通じて渡していなくても、action は github.token にアクセスできる場合がある。書き込み可能なトークンを持つラベラージョブで信頼できない action を実行するなら、そのジョブトークンへのアクセスもリスクに含まれる。権限を広げる前にジョブを分離するか、信頼できない action を読み取り専用ジョブへ移す。
+
+:::predict 証拠: check-docs は追跡対象ファイルを読むだけだが、label-issue は issue ラベルを追加する必要がある。ワークフローは現在、両方のジョブに contents: write と issues: write を付与している。示された作業に合う権限変更はどれか。
+ワークフローに読み取り専用の contents 基本権限を設定し、issues: write は label-issue だけに付与する。チェッカーに書き込み権限は不要で、ラベラーにも contents: write は不要である。書き込み可能なジョブ内のすべての action がコンテキスト経由で github.token にアクセスし得るためレビューする。
+:::
+
+:::warning よくある落とし穴
 - **すべてのジョブに同じアクセス権が必要だと思い込む。** 読み取り専用を基準とし、書き込みを行うジョブにだけ追加権限を付与します。
 - **権限エラーを解決するために `write-all` を使う。** 失敗した API 操作を特定し、それに必要な権限を付与します。
 - **明示的に渡さない限り、アクションはトークンを参照できないと思い込む。** アクションは `github.token` にアクセスできる場合があります。ジョブ内のすべてのアクションをトークンの信頼境界に含めて考えてください。
 - **同一リポジトリ内の通常の作業に PAT を使う。** まず `GITHUB_TOKEN` を使い、必要最小限の権限を設定します。
 - **PAT を実行単位のトークンとして扱う。** PAT には独自のライフサイクル、所有者、スコープ、失効要件があります。
 - **ワークフロー YAML が企業ポリシーを上書きできると思い込む。** 組織とリポジトリの設定により、実行に利用可能な権限が制限される場合があります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - `GITHUB_TOKEN` がワークフロー操作に使われ、権限を設定できることを説明する。
 - ワークフロー単位とジョブ単位の権限マップ、および権限を省略した場合の効果を特定する。
 - Issue の変更に対する `issues: write` など、API 操作に必要な最小権限を対応付ける。
 - Actions アプリのトークンとユーザーに紐づく PAT の違いを説明し、認証情報のライフサイクルに伴うリスクを把握する。
 - 明示的な入力がなくても、アクションがコンテキストを通じてトークンにアクセスできることを覚えておく。
+:::
 
 ## まとめ
 

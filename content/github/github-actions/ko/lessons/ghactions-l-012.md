@@ -1,14 +1,43 @@
 ---
-exam: github-actions
-lang: ko
 id: ghactions-l-012
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-12
+lang: ko
 title: 보고 워크플로 결과 및 배포 환경 보호
 summary: 유용한 작업 요약과 상태 배지를 게시한 다음, 환경 보호 규칙으로 배포 자격 증명을 보호합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands
+  title: Workflow commands for GitHub Actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Adding a job summary
+  - GITHUB_STEP_SUMMARY
+- url: https://docs.github.com/en/actions/how-tos/monitor-workflows/add-a-status-badge
+  title: Adding a workflow status badge (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - A status badge shows whether a workflow is currently failing or passing
+- url: https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments
+  title: Managing environments for deployment (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - A job that references an environment must follow any protection rules
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 소매업체의 애플리케이션 팀은 릴리스 빌드가 성공하면 프로덕션에 배포합니다. 운영팀은 실행 페이지에서 간결한 테스트 보고서를 확인하고, 기본 워크플로를 반영하는 저장소 배지를 표시하며, 프로덕션 자격 증명을 사용할 수 있게 되기 전에 담당자의 승인을 받기를 원합니다. 현재 실행에는 긴 로그가 포함되어 있고, README 배지는 잘못된 브랜치를 추적하며, 배포 작업은 환경 게이트가 없는 저장소 시크릿을 사용합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -105,21 +134,25 @@ README 배지는 워크플로 파일을 가리키고 상태를 확인할 브랜�
 
 환경 규칙을 충족하면 작업이 계속 진행되어 환경의 시크릿에 접근할 수 있습니다. 이를 통해 담당자는 민감한 작업이 실행되기 전에 제안된 실행을 검토할 수 있습니다. 이것이 코드 검토, 필수 상태 검사, 적절한 자격 증명 범위를 대체하지는 않습니다. 이러한 제어는 서로 다른 결정을 다룹니다. 소스 코드가 적절한지, 자동 검증이 성공했는지, 권한 있는 사람이 대상 환경으로의 배포를 승인하는지에 관한 결정입니다.
 
-## 일반적인 문제
+:::predict 증거: workflow job에 `production`이라는 environment가 있고 실행 요약에는 해당 job이 승인을 기다리는 것으로 표시됩니다. 배지는 workflow 상태를 알려줍니다. 승인 게이트가 있다는 증거는 무엇이며 배지만으로 무엇을 알 수 있습니까?
+답변: job 구성과 실행 상태를 통해 environment 승인 게이트가 관련된다는 점을 확인할 수 있습니다. 배지는 workflow 상태를 보여주지만 승인 정책을 설명하거나 배포 완료를 증명하지는 않습니다.
+:::
 
+:::warning 일반적인 문제
 - **요약 경로 대신 일반 파일에 작성.** 작업 공간의 Markdown 파일은 실행 페이지에 자동으로 표시되지 않습니다. `GITHUB_STEP_SUMMARY`에 추가하세요.
 - **요약을 워크플로 전체에서 공유하는 저장소로 취급.** 각 작업에는 자체 요약이 있습니다. 통합된 내용이 필요하면 보고 작업을 통해 취합하세요.
 - **초록색 배지가 배포를 증명한다고 가정.** 배지는 선택한 워크플로의 상태를 반영합니다. 어떤 작업과 브랜치가 표시되는지 확인하세요.
 - **실수로 배지를 기본 브랜치에 그대로 둠.** README에 잘못된 브랜치의 상태가 표시될 수 있습니다. 브랜치 필터를 설정하고 확인하세요.
 - **작업 이름만으로 승인이 적용된다고 생각.** 보호는 작업이 규칙이 구성된 환경을 참조할 때 적용됩니다.
 - **프로덕션 자격 증명을 저장소 범위에 저장.** 환경 범위의 시크릿은 해당 환경을 참조하는 작업이 접근하기 전에 환경 보호 규칙의 적용을 받습니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 작업 요약을 추가하는 데 쓰이는 러너 파일을 파악하고 로그 및 아티팩트와 구분합니다.
 - 상태 배지가 어떤 브랜치와 이벤트를 나타내는지 설명합니다.
 - 환경 보호 규칙이 해당 환경을 참조하는 작업을 제어한다는 점을 파악합니다.
 - 프로덕션 배포 시크릿과 승인을 올바른 환경 경계에 둡니다.
+:::
 
 ## 요약
 

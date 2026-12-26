@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A medical software company has moved its release workflow into `.github/workflows/release.yml`. A developer adds a deployment step, but a misspelled key and a wrongly nested `with` block mean the intended setting is ignored or rejected. The platform engineer needs a review process that catches structure errors before a release run and still checks behavior in GitHub.
+:::
 
 ## What you need to know
 
@@ -100,20 +100,72 @@ When GitHub displays an annotation, capture the file path and line before editin
 
 For team consistency, document the required checks in the contribution guide. A repository may run a linter or a workflow validator in continuous integration, while authors use editor completions during drafting. These checks complement each other. The CI result gives reviewers repeatable evidence from the submitted revision, and the editor shortens the feedback loop while the author is typing. Neither removes the need to inspect actual run results after a change affects runtime behavior.
 
-## Common pitfalls
+:::predict Evidence: the YAML parser accepts a workflow, but the editor flags `with` at the same indentation as `uses`; the run history has no new attempt. Which check should guide the first correction, and what evidence would be needed to diagnose runner behavior?
+Answer: Use the workflow schema or GitHub validation to correct the action input nesting. There is no runner behavior to inspect until a run starts; then use its event, job, and step logs to diagnose execution.
+:::
 
+```oca-lab
+{
+  "id": "ghactions-l-009-editor-validation",
+  "type": "branch",
+  "title": "Separate workflow structure from run behavior",
+  "prompt": "A synthetic release change has a clean YAML parse but a workflow-shaped editor diagnostic. Follow the evidence before changing the workflow.",
+  "trademark": "Illustrative GitHub Actions learning exercise using synthetic team evidence.",
+  "start": "diagnostic",
+  "nodes": {
+    "diagnostic": {
+      "prompt": "The diagnostic marks `with` beside `uses` instead of nested under the step. No run is listed for this revision. What should the reviewer inspect first?",
+      "choices": [
+        {
+          "label": "Inspect the workflow schema and nesting around the action step, then compare the corrected structure with the syntax reference.",
+          "verdict": "best",
+          "outcome": "The review addresses the product-specific structure error before expecting a runner log.",
+          "explain": "A YAML parse does not validate GitHub workflow keys or their placement.",
+          "next": "run-evidence"
+        },
+        {
+          "label": "Change the runner label because the workflow has no run entry.",
+          "verdict": "avoid",
+          "outcome": "The edit targets execution before there is evidence that a job was dispatched.",
+          "explain": "A missing run and a failed runner step are different states; first resolve the workflow validation diagnostic."
+        }
+      ]
+    },
+    "run-evidence": {
+      "prompt": "After the nesting is corrected, GitHub records a run and the build step fails with a missing tool message. Which evidence now answers the operational question?",
+      "choices": [
+        {
+          "label": "Use the run event, selected runner, and failed step log to check the tool requirement against that runner environment.",
+          "verdict": "best",
+          "outcome": "The investigation moves from static structure to the environment that actually executed the step.",
+          "explain": "A run log can show which step began and what the runner reported."
+        },
+        {
+          "label": "Keep editing the YAML indentation until the tool appears on the runner.",
+          "verdict": "avoid",
+          "outcome": "A structural edit cannot establish or install the missing runner software.",
+          "explain": "Once execution begins, use the run evidence to distinguish schema issues from runtime requirements."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating a green YAML parse as workflow validation.** Check GitHub-specific keys with a workflow schema or GitHub validation.
 - **Assuming completion proves an action input exists.** Confirm the action metadata and pinned revision.
 - **Copying Marketplace syntax without review.** Inspect the source repository and local policy before adding the step.
 - **Confusing a schema warning with a runtime failure.** Use the run log to identify whether execution began.
 - **Giving a whole workflow broad permissions for one step.** Place the narrow permission at job scope when possible.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish YAML parsing from workflow-aware validation.
 - Identify where GitHub's workflow editor and Marketplace sidebar help author a workflow.
 - Use metadata and syntax references to confirm suggested keys and action inputs.
 - Recognize that static validation does not test runner behavior or secret availability.
+:::
 
 ## Summary
 

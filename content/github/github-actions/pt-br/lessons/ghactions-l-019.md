@@ -1,14 +1,38 @@
 ---
-exam: github-actions
-lang: pt-br
 id: ghactions-l-019
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-consume-7
+lang: pt-br
 title: Pausar um fluxo de trabalho sem perder sua definição
 summary: Desative um fluxo de trabalho para interromper novos acionamentos, mantendo seu arquivo e histórico no repositório.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows
+  title: Disabling and enabling a workflow (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - stop a workflow from being triggered
+  - doesn't cancel its existing runs
+- url: https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow
+  title: Manually running a workflow (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - workflow_dispatch
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma varejista regional descobre que seu fluxo de trabalho noturno de inventário está enviando atualizações duplicadas a um fornecedor após uma alteração na API. O arquivo do fluxo também contém o procedimento de recuperação aprovado, e a equipe espera restaurar a automação depois que o fornecedor confirmar a correção. A pessoa responsável pelo incidente precisa interromper novos acionamentos hoje, preservando a definição para análise e reativação posterior.
+:::
 
 ## O que você precisa saber
 
@@ -71,21 +95,31 @@ Se o fluxo de trabalho incluir `workflow_dispatch`, um operador autorizado poder
 
 O chamado deve informar qual fluxo de trabalho foi desativado, quem fez a alteração, por que novos acionamentos não eram seguros e qual condição permite reativá-lo. Registre separadamente as decisões sobre execuções ativas. Isso evita uma transferência ambígua em que uma equipe presume que o fluxo de trabalho está parado enquanto outra vê um trabalho ainda publicando dados.
 
-## Erros comuns
+### Diagnóstico guiado: separar a desativação do cancelamento
 
+Desativar supplier-sync.yml impede novos gatilhos, mas não comprova por si só que um job já enfileirado ou em execução parou. Durante o incidente, registre o workflow, a execução, o commit e a resposta do fornecedor antes de alterar o estado. Depois, verifique a lista de execuções ativas e considere os efeitos colaterais restantes. Cancele somente execuções cujas etapas restantes possam repetir a atualização incorreta. Mantenha essa decisão separada da definição do workflow, que continua disponível para revisão e recuperação posterior.
+
+A reativação também requer uma condição controlada. O responsável pela API do fornecedor deve confirmar que o comportamento de atualização duplicada foi corrigido e a alteração do workflow deve passar por revisão antes de a equipe agendar uma validação deliberada. Se workflow_dispatch estiver disponível e o operador tiver autorização, registre o commit e as entradas, acompanhe a execução até o fim e confirme uma atualização. O estado desativado não comprova que uma solicitação já em andamento foi desfeita.
+
+:::predict Evidência: supplier-sync.yml está desativado após atualizações duplicadas, mas a lista de execuções ainda mostra um job em andamento na etapa de atualização do fornecedor. Desativar o workflow confirma que essa atualização parou? O que a pessoa responsável pelo incidente deve fazer?
+Não. Desativar impede novos gatilhos, mas não estabelece que uma execução ativa foi interrompida. Inspecione as etapas restantes do job e os efeitos colaterais externos; cancele-o se continuar puder repetir a atualização. Registre separadamente a decisão sobre a execução ativa e não reative até confirmar a correção do fornecedor e as condições de recuperação controlada.
+:::
+
+:::warning Erros comuns
 - **Presumir que desativar cancela o trabalho em execução.** Inspecione o estado das execuções e cancele as específicas quando as etapas restantes forem inseguras.
 - **Excluir um arquivo para pausar um incidente breve.** Use o controle do fluxo de trabalho quando for importante preservar a definição e facilitar a recuperação.
 - **Tentar repetir uma execução enquanto o fluxo está desativado.** Reative o fluxo de trabalho antes de repetir uma execução ou um trabalho.
 - **Tratar a ausência de uma execução agendada como prova de desativação.** Verifique o estado do fluxo de trabalho, pois os agendamentos podem ser desativados automaticamente em casos documentados.
 - **Reativar sem uma pessoa responsável pela validação.** Combine a condição de recuperação e monitore a primeira execução com a pessoa responsável pelo serviço externo.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Diferencie o estado de ativação de um fluxo de trabalho da presença de sua definição YAML.
 - Escolha desativar para uma pausa temporária quando houver expectativa de reativação posterior.
 - Lembre-se de que desativar não cancela as execuções existentes.
 - Saiba que é necessário reativar o fluxo de trabalho antes de repetir uma execução.
 - Identifique a interface, a API REST e a GitHub CLI como meios de gerenciamento compatíveis.
+:::
 
 ## Resumo
 

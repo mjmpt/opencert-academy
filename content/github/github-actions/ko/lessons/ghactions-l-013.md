@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: ko
 id: ghactions-l-013
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-consume-1
+lang: ko
 title: 트리거와 실행 기록을 하나의 기록으로 읽기
 summary: 이벤트 설정을 실행 세부 정보 및 저장소 기록과 대조해 워크플로가 실행된 이유를 재구성합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
+  title: Events that trigger workflows (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - workflow_dispatch
+  - Last commit on the GITHUB_REF branch or tag
+- url: https://docs.github.com/en/actions/how-tos/troubleshoot-workflows
+  title: Troubleshooting workflows (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - 'review your workflow''s on: field'
+  - skipped if the commit message contains a skip annotation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 바쁜 오전이 지난 뒤 릴리스 엔지니어는 배포 실행 두 건을 확인하지만, 승인된 릴리스 브랜치에 해당하는 것은 하나뿐입니다. 또한 개발자는 문서만 변경한 커밋 이후 풀 리퀘스트 검사가 나타나지 않았다고 보고합니다. 팀은 워크플로를 변경하기 전에 각 실행을 일으킨 설정과 이벤트를 파악해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -77,20 +102,72 @@ jobs:
 | 작업 및 단계 로그 | 실행된 작업이 중단되거나 실패한 위치 | 실행이 생성되지 않은 이유 |
 | 시도 번호 | 표시된 시도 로그를 생성한 실행 | 재실행이 프로덕션에 안전한지 여부 |
 
-## 흔한 실수
+:::predict 증거: 실행 기록은 event가 `push`, ref가 `refs/tags/v2.4.0`, commit이 `4e6a...`라고 보여줍니다. workflow의 `push` 필터는 `tags: ['v*']`이고 `pull_request` 대상은 `main`입니다. 어떤 선언이 이 실행과 일치하며 게시 성공을 말하기 전에 무엇을 확인해야 합니까?
+답변: tag push는 `push` 필터와 일치합니다. 게시가 성공했다고 말하기 전에 해당 commit의 실행 job과 step 결과 및 workflow revision을 확인합니다.
+:::
 
+```oca-lab
+{
+  "id": "ghactions-l-013-trigger-evidence",
+  "type": "branch",
+  "title": "실행을 설명하고 누락된 검사를 조사하기",
+  "prompt": "가상의 event 및 실행 증거를 사용하여 트리거 일치와 실행 기록 부재를 구분하세요.",
+  "trademark": "가상의 팀 증거를 사용하는 GitHub Actions 학습 예제입니다.",
+  "start": "tag-run",
+  "nodes": {
+    "tag-run": {
+      "prompt": "실행 기록에는 event `push`, ref `refs/tags/v2.4.0`, commit `4e6a...`가 있습니다. workflow는 `push.tags: ['v*']`와 `pull_request.branches: [main]`을 선언합니다. 이 실행을 어떻게 분류해야 합니까?",
+      "choices": [
+        {
+          "label": "릴리스가 변경으로부터 나왔으므로 실행을 `pull_request` branch 필터에 귀속합니다.",
+          "verdict": "avoid",
+          "outcome": "설명이 실행 기록의 event와 충돌합니다.",
+          "explain": "repository 기록에서 트리거를 추측하지 말고 실행 기록의 event label과 ref를 사용합니다."
+        },
+        {
+          "label": "tag ref를 `push` tag 필터와 대조한 다음 실행 결과를 확인하기 위해 job과 step을 살핍니다.",
+          "verdict": "best",
+          "outcome": "배포 성공을 추정하지 않고 구성된 tag 패턴으로 트리거를 설명합니다.",
+          "explain": "event와 ref는 일치한 트리거를 식별하고 job과 step 결과는 실행 결과를 보여줍니다.",
+          "next": "missing-check"
+        }
+      ]
+    },
+    "missing-check": {
+      "prompt": "`main`을 대상으로 하는 문서 pull request에 실행 기록이 없습니다. 팀은 아직 변경 경로나 commit message를 확인하지 않았습니다. 다음 진단 단계는 무엇입니까?",
+      "choices": [
+        {
+          "label": "최신 배포 시도를 다시 실행하고 이를 누락된 pull request 트리거의 테스트로 간주합니다.",
+          "verdict": "avoid",
+          "outcome": "기존 배포 시도만으로는 다른 event가 실행 기록을 만들지 않은 이유를 알 수 없습니다.",
+          "explain": "workflow 사용 가능 여부, event 필터, repository 증거를 바탕으로 누락된 트리거를 진단합니다."
+        },
+        {
+          "label": "기본 브랜치의 workflow 버전과 event 필터를 pull request와 비교한 다음 경로와 skip annotation을 확인합니다.",
+          "verdict": "best",
+          "outcome": "설정을 바꾸기 전에 팀이 실행 부재의 문서화된 원인을 확인합니다.",
+          "explain": "필터와 commit skip annotation은 실행을 막을 수 있습니다. 생성되지 않은 실행은 runner 로그로 설명할 수 없습니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 실수
 - 브랜치 푸시가 모든 워크플로를 트리거한다고 가정합니다. 이벤트 필터를 확인하고 브랜치 푸시와 태그 푸시를 구분하세요.
 - 실행 누락을 러너 중단으로 간주합니다. 먼저 건너뛰기 주석, 병합 충돌, 필터, 비활성화 상태 및 기본 브랜치 요건을 확인하세요.
 - 워크플로의 현재 버전만 읽습니다. 워크플로 자체가 변경되었을 수 있으므로 실행의 커밋에 포함된 파일을 비교하세요.
 - 작업 수준 `if` 건너뛰기를 트리거 실패라고 부릅니다. 실행이 있어도 작업 하나가 의도적으로 건너뛰어질 수 있습니다.
 - 원래 실패의 증거를 저장하기 전에 재실행합니다. 첫 시도의 로그를 보존하고 재시도 시 동작이 달라질 수 있는 외부 상태를 파악하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 설정된 이벤트 중 특정 실행을 생성할 수 있는 이벤트를 추론합니다.
 - 실행의 이벤트, 참조 및 커밋을 워크플로 설정과 대조합니다.
 - 푸시 또는 풀 리퀘스트가 실행을 생성하지 않은 이유를 진단합니다.
 - 워크플로 실행 누락과 건너뛴 작업 또는 실패한 단계를 구별합니다.
+:::
 
 ## 요약
 

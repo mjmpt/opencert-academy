@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A finance company sees its Linux integration suite pass on Monday and fail on Thursday with a compiler mismatch. The workflow uses a GitHub-hosted image and relies on whatever compiler happens to be preinstalled. The release manager needs to find the image actually used, stabilize the required toolchain, and decide whether a custom image is justified.
+:::
 
 ## What you need to know
 
@@ -93,20 +93,71 @@ A second service has 40 parallel jobs that each spend several minutes configurin
 
 For an unexplained failure, retain enough evidence to reproduce it: workflow revision, runner label, exact image included-software record, setup action versions, and printed tool versions. Compare two runs field by field. A current runner-images README can explain general policy, but it should not be substituted for the exact run's image link. If a migration notice exists, check whether the OS changed; if the OS is the same, inspect the tool setup and dependency lock next.
 
-## Common pitfalls
+:::predict Evidence: Monday's run used `ubuntu-24.04` and the included-software link lists compiler 13; Thursday's run used the same OS label but lists compiler 14, while the workflow has no compiler setup step. What should the team stabilize first?
+Answer: select and print an explicit supported compiler version in the workflow, then compare the exact image record and build logs. Pinning the OS alone does not pin preinstalled tools.
+:::
 
+```oca-lab
+{
+  "id": "ghactions-l-030-toolchain-evidence",
+  "type": "branch",
+  "title": "Choose a reproducible runner toolchain",
+  "prompt": "Use the synthetic run records to identify the changing input and choose a proportionate correction.",
+  "start": "runs",
+  "nodes": {
+    "runs": {
+      "prompt": "Two Linux runs use the same source revision and `ubuntu-24.04`. The image record lists compiler 13 in the passing run and compiler 14 in the failing run. The workflow relies on the preinstalled compiler. What is the strongest next step?",
+      "choices": [
+        {
+          "label": "Change the workflow to `ubuntu-latest` and assume the compiler will return to version 13.",
+          "verdict": "avoid",
+          "outcome": "The toolchain remains implicit and may change again.",
+          "explain": "A moving OS label does not select a compiler version."
+        },
+        {
+          "label": "Add an explicit supported compiler selection and a version-printing step, then rerun the same revision.",
+          "verdict": "best",
+          "outcome": "The key variable becomes visible and controlled for the comparison.",
+          "explain": "The evidence points to a changing preinstalled tool, while the OS label remains the same.",
+          "next": "setup-cost"
+        }
+      ]
+    },
+    "setup-cost": {
+      "prompt": "A separate fleet of 40 jobs repeats six minutes of licensed SDK and system-certificate setup. The owner can maintain image patches and releases. Which option fits the evidence?",
+      "choices": [
+        {
+          "label": "Build a custom image for every workflow that installs one small command-line utility.",
+          "verdict": "avoid",
+          "outcome": "Image governance adds cost without addressing a repeated machine-level need.",
+          "explain": "A short runtime setup step is usually simpler for a single utility."
+        },
+        {
+          "label": "Evaluate a versioned custom image on a larger runner, including a patch process and representative job validation.",
+          "verdict": "best",
+          "outcome": "The repeated machine-level setup can be assessed against explicit image ownership costs.",
+          "explain": "The workload is repeated and system-level, and an image maintainer is available."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating `-latest` as a frozen image.** It identifies the newest stable OS image and can migrate. Pin an OS version when a migration must be controlled.
 - **Assuming an OS pin freezes packages.** It narrows the image family, while tools on the image still receive updates. Explicitly select critical tool versions.
 - **Reading only the repository's current README.** It may describe a later rollout. Use the run's `Included Software` record for forensic diagnosis.
 - **Installing a tool without recording its version.** Print the selected version and check the installation source so later failures can be compared.
 - **Creating a custom image without an owner.** Images require patching and lifecycle management. Define an owner and validation path before broad adoption.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Locate the exact preinstalled-software evidence in a workflow run.
 - Explain why hosted runner images and `-latest` labels can change.
 - Select runtime installation for a small or job-specific requirement.
 - Recognize that custom images require larger runners and an image maintenance process.
+:::
 
 ## Summary
 

@@ -1,15 +1,40 @@
 ---
-exam: github-actions
-lang: pt-br
 id: ghactions-l-002
+exam: github-actions
+objective_ids:
+- gha-author-2
+lang: pt-br
 title: Passar entradas tipadas e segredos para fluxos de trabalho reutilizáveis
-summary: Defina entradas de dispatch e contratos de fluxos de trabalho reutilizáveis que mantenham explícitas a configuração
-  de lançamento e as credenciais.
+summary: Defina entradas de dispatch e contratos de fluxos de trabalho reutilizáveis que mantenham explícitas a configuração de lançamento e as
+  credenciais.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
+  title: Events that trigger workflows (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Workflow triggers are events that cause a workflow to run
+  - You can configure your workflows to run when specific activity on GitHub happens
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  title: Workflow syntax for GitHub Actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - A workflow is a configurable automated process made up of one or more jobs
+  - You must create a YAML file to define your workflow configuration
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa de software tem seis repositórios de produtos que lançam o mesmo formato de pacote assinado. Cada repositório precisa de um fluxo de trabalho de lançamento manual, mas a equipe de segurança quer manter as etapas de assinatura em um fluxo de trabalho central. O fluxo chamador deve passar um canal de lançamento e uma credencial de assinatura sem copiar a implementação para cada repositório. Um lançamento com falha deve ser rastreável aos valores selecionados pelo chamador e ao contrato do fluxo de trabalho chamado.
+:::
 
 ## O que você precisa saber
 
@@ -104,21 +129,72 @@ Antes de habilitar o fluxo de trabalho, revise o acesso aos dois repositórios e
 
 Quando um chamador falhar, diagnostique seu contrato nesta ordem. Verifique se o arquivo chamado declara `workflow_call`, se `uses` aponta para o caminho e a referência corretos do repositório e se cada entrada obrigatória tem o tipo declarado. Em seguida, verifique se os segredos foram passados com os nomes esperados. Por fim, inspecione as permissões do job e a proteção do ambiente. Essa sequência separa problemas de sintaxe de valores ausentes e bloqueios de política.
 
-## Armadilhas comuns
+:::predict Evidência: seis repositórios passam `channel` por uma opção de `workflow_dispatch` e chamam um workflow compartilhado de `workflow_call`; o job chamado declara `signing_key` como obrigatório, mas um chamador informa que o valor está vazio. O que a pessoa responsável pela manutenção deve inspecionar?
+Resposta: compare o mapeamento de `secrets.signing_key` no chamador com o nome declarado do segredo no workflow chamado e confirme que o segredo existe no escopo pretendido; não imprima credenciais nem faça herança ampla delas.
+:::
 
+```oca-lab
+{
+  "id": "ghactions-l-002-reusable-contract",
+  "type": "branch",
+  "title": "Trace o contrato de release reutilizável",
+  "prompt": "Use a chamada de release sintética e a declaração do segredo. Mantenha a configuração e as credenciais em seus canais previstos.",
+  "start": "call",
+  "nodes": {
+    "call": {
+      "prompt": "O chamador tem uma opção `channel` tipada e invoca `publish.yml` como um job. Ele passa `channel` por `with` e uma credencial de assinatura por `secrets`. Qual formato de contrato é válido?",
+      "choices": [
+        {
+          "label": "Chame o workflow como um job com `uses`, mapeie o valor comum em `with` e a credencial nomeada em `secrets`.",
+          "verdict": "best",
+          "outcome": "O chamador e o workflow reutilizável têm uma interface explícita e fácil de revisar.",
+          "explain": "Uma chamada a um workflow reutilizável é um limite de job, não uma invocação de etapa.",
+          "next": "secret"
+        },
+        {
+          "label": "Invocar o workflow reutilizável como uma etapa e colocar os dois valores em `env`.",
+          "verdict": "avoid",
+          "outcome": "O chamador não usa o formato compatível de chamada de workflow reutilizável.",
+          "explain": "Um workflow chamado é invocado no nível do job com `uses`, `with` e `secrets`."
+        }
+      ]
+    },
+    "secret": {
+      "prompt": "O workflow chamado declara o segredo obrigatório `signing_key`, mas o job de release recebe um valor vazio. O chamador mapeia `PACKAGE_SIGNING_KEY` com uma chave diferente. O que deve ser verificado em seguida?",
+      "choices": [
+        {
+          "label": "Mapeie o valor do chamador para `signing_key`, confirme que o segredo existe no escopo pretendido e não o exponha nos logs.",
+          "verdict": "best",
+          "outcome": "O contrato do segredo nomeado pode ser atendido sem expor o valor.",
+          "explain": "Uma declaração de obrigatoriedade não comprova que o segredo configurado esteja preenchido."
+        },
+        {
+          "label": "Use `secrets: inherit` para todas as credenciais disponíveis e imprima o valor para depurar a divergência.",
+          "verdict": "avoid",
+          "outcome": "Credenciais desnecessárias ficam disponíveis e o segredo é exposto.",
+          "explain": "Transmita apenas o segredo necessário pelo nome e nunca o imprima."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - **Chamar um fluxo de trabalho reutilizável como uma etapa.** Ele é invocado como um job com `uses` e aceita `with` e `secrets` no nível do job.
 - **Passar todos os segredos por hábito.** Nomeie somente as credenciais exigidas pelo fluxo de trabalho, a menos que a herança seja justificada e controlada.
 - **Supor que `required: true` garante um segredo não vazio.** Ele verifica a declaração no limite da chamada, não o valor no armazenamento de segredos.
 - **Interpolar uma entrada de texto livre em uma linha do shell.** Valide os valores permitidos e passe os dados por variáveis de ambiente entre aspas.
 - **Colocar o arquivo reutilizável em um diretório aninhado.** Armazene-o diretamente em `.github/workflows`.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Identifique os lados de declaração e invocação de um fluxo de trabalho reutilizável.
 - Associe os tipos de entrada e passe valores com `with`.
 - Passe segredos de forma deliberada e explique o efeito dos segredos herdados.
 - Reconheça que a proteção do ambiente pertence a um job do fluxo de trabalho chamado.
 - Rastreie falhas até uma declaração ausente, incompatibilidade de tipos, segredo ausente ou regra de proteção.
+:::
 
 ## Resumo
 

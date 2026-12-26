@@ -1,14 +1,37 @@
 ---
-exam: github-actions
-lang: es
 id: ghactions-l-028
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-enterprise-3
+lang: es
 title: Diseño de listas de permitidas de IP y rutas de red para ejecutores
 summary: Adapte las redes de los ejecutores a los requisitos de direcciones de origen y al acceso a recursos privados
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/runners/larger-runners
+  title: Larger runners reference
+  checked: '2026-12-13'
+  expect:
+  - By default, larger runners receive a dynamic IP address that changes for each job run
+- url: https://docs.github.com/en/actions/concepts/runners/private-networking
+  title: Private networking with GitHub-hosted runners
+  checked: '2026-12-13'
+  expect:
+  - You can connect GitHub-hosted runners to resources on a private network
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un equipo de servicios financieros permite que GitHub Actions implemente en una API de pruebas alojada por un proveedor. El proveedor solo acepta tráfico procedente de direcciones de origen aprobadas. Primero, el equipo agrega los rangos de IP publicados de GitHub Actions y luego descubre que la lista es extensa y cambia con el tiempo. El ingeniero de redes debe seleccionar un diseño de red sostenible para los ejecutores y verificar que la lista de permitidas proteja la dirección de tráfico prevista.
+:::
 
 ## Lo que necesita saber
 
@@ -86,22 +109,26 @@ Si el equipo usa en cambio ejecutores alojados estándar, puede recuperar los ra
 
 Para la inserción en una VNET de Azure, planifique la subred para la concurrencia máxima de trabajos y el margen de direcciones necesario. Conecte el grupo de ejecutores a la configuración de red prevista y luego verifique el DNS privado y las rutas al destino. No agregue una regla de IP pública estática permitida como sustituto del enrutamiento privado. El modelo documentado de GitHub utiliza políticas de red de VNET y direcciones dinámicas para esta configuración.
 
-## Errores comunes
+:::predict Evidencia: el firewall de un proveedor exige una dirección pública de origen estable, pero los rangos estándar de GitHub-hosted Actions se comparten y cambian con el tiempo; el destino es staging público. ¿Qué diseño de red y verificación encajan con el requisito?
+Respuesta: usa un larger runner elegible con un rango estático configurado o un runner self-hosted detrás de NAT controlado, restringe el acceso al grupo de runners y confirma en los logs del firewall del proveedor la dirección de origen observada.
+:::
 
+:::warning Errores comunes
 - Confundir una lista de permitidas de IP de GitHub Enterprise con una lista de permitidas del firewall de un proveedor. Antes de cambiar cualquiera de las reglas, identifique quién recibe la conexión.
 - Tratar los rangos `actions` de `GET /meta` como dedicados a un repositorio. Los rangos son compartidos y pueden cambiar.
 - Suponer que todos los trabajos alojados de Linux se originan en Azure. Los trabajos multinube aptos pueden usar otro proveedor de nube.
 - Suponer que las redes privadas VNET de Azure proporcionan una IP pública estática. GitHub documenta direcciones dinámicas para ese modo.
 - Creer que una dirección de origen estática autentica el código del flujo de trabajo. Restrinja el acceso al grupo de ejecutores y proteja la identidad de implementación por separado.
 - Abrir puertos entrantes para que funcione un ejecutor. Diagnostique los puntos de conexión de salida necesarios y restrinja el tráfico entrante.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Distinga las listas de permitidas de salida de origen de las reglas que restringen el acceso al propio GitHub.
 - Elija rangos estáticos de ejecutores de mayor tamaño o salida controlada de ejecutores autohospedados cuando se requiera un origen estable.
 - Reconozca que los rangos de IP de ejecutores alojados estándar son amplios, compartidos y cambiantes.
 - Elija redes privadas cuando el requisito sea el acceso a recursos privados y la segmentación.
 - Combine los controles de red con los permisos de grupos de ejecutores, entornos y tokens.
+:::
 
 ## Resumen
 

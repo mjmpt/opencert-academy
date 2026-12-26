@@ -1,14 +1,45 @@
 ---
-exam: github-actions
-lang: ja
 id: ghactions-l-010
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-10
+lang: ja
 title: ワークフローデータに使うキャッシュとアーティファクトを選択する
 summary: 再利用する入力にはキャッシュ、出力にはアーティファクトを選び、実行履歴に合わせて保持期間を設定します。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/dependency-caching
+  title: Dependency caching
+  expect:
+  - Artifacts versus dependency caching
+  - files you frequently use
+  checked: '2026-12-13'
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts
+  title: Workflow artifacts
+  expect:
+  - persist data after a job has completed
+  - workflow artifacts
+  checked: '2026-12-13'
+- url: https://docs.github.com/en/actions/how-tos/manage-workflow-runs/remove-workflow-artifacts
+  title: Removing workflow artifacts
+  expect:
+  - custom retention period
+  - By default, GitHub stores build logs and artifacts for 90 days
+  checked: '2026-12-13'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 データプラットフォームチームでは、プルリクエストのたびに同じパッケージ依存関係をダウンロードするのに数分かかっています。また、ビルドではコンパイル済みのテストバンドルをあるジョブから別の統合ジョブに渡す必要があり、監査担当者は実行後も最終パッケージを利用できる必要があります。ワークフローの担当者は、どのファイルをキャッシュし、どのファイルをアーティファクトとして保持するかを選び、記録ポリシーに合った保持期間を設定しなければなりません。
+:::
 
 ## 知っておくべきこと
 
@@ -71,21 +102,25 @@ summary: 再利用する入力にはキャッシュ、出力にはアーティ�
 
 信頼できない変更を実行するプルリクエストでは、ジョブが何を復元し、何を書き込むかを確認してください。信頼度の低いワークフローで攻撃者が制御するキャッシュコンテンツを保存し、後から権限の強いリリースジョブがそれを信頼することがないようにします。機密性の高い出力をキャッシュに含めず、秘密情報の受け渡しにキャッシュを使わず、実行間の明示的な受け渡しにはアーティファクトを使います。利用側が生成元のジョブと意図した内容を特定できるよう、アーティファクトには明確な名前を付けてください。
 
-## よくある落とし穴
+:::predict 証拠: 依存関係キャッシュのキーには OS とロックファイルのハッシュが含まれ、テスト済みの `dist/` バンドルは `retention-days: 14` を指定してアップロードされている。後続の統合ジョブは、テスト済みのそのバンドルをそのまま必要としている。引き渡すのはどの保存項目で、利用可能期間を何が制限するか。
+回答: 実行固有の出力である `dist/` artifact が引き渡しに使われる。要求された 十四日間の保持期間は、リポジトリまたは組織の保持制限を受ける。依存関係キャッシュは再利用による高速化だけを目的とする。
+:::
 
+:::warning よくある落とし穴
 - **必須バイナリを渡すためにキャッシュを使う。** 引き渡しを実行に紐付けるため、アーティファクトをアップロードしてダウンロードしてください。
 - **キャッシュが常に存在すると考える。** キャッシュミスでも通常どおり依存関係をダウンロードできるようにしてください。
 - **秘密情報や認証情報をキャッシュする。** シークレットはGitHubのシークレット機能に保存し、キャッシュパスには決して保存しないでください。
 - **ポリシー上限を確認せずに保持期間を設定する。** まずリポジトリと組織の上限を確認してください。
 - **アーティファクトを長期アーカイブとして使う。** 期限切れになる前に、永続的な記録を承認済みのアーカイブに移してください。
 - **信頼できないワークフローから復元したコンテンツを信頼する。** キャッシュへの書き込みを制限し、信頼境界を確認してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 再利用可能な依存関係にはキャッシュを、ジョブの出力やダウンロード可能な結果にはアーティファクトを選びます。
 - 正しいワークフローでキャッシュミスに対処する必要がある理由を説明します。
 - アップロード時にアーティファクトの保持期間をリクエストする方法と、リポジトリのポリシーによる制約を説明します。
 - 機密情報をキャッシュに含めず、ライフサイクルに応じて引き渡し方法を選びます。
+:::
 
 ## まとめ
 

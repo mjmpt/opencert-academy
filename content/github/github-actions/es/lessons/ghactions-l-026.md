@@ -1,15 +1,40 @@
 ---
-exam: github-actions
-lang: es
 id: ghactions-l-026
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-enterprise-1
+lang: es
 title: Gobernar flujos de trabajo compartidos en toda una organización
-summary: Establezca la política de la organización y el acceso a los repositorios para que la automatización compartida pueda
-  reutilizarse dentro de límites explícitos.
+summary: Establezca la política de la organización y el acceso a los repositorios para que la automatización compartida pueda reutilizarse dentro
+  de límites explícitos.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization
+  title: Disabling or limiting GitHub Actions for your organization
+  checked: '2026-12-13'
+  expect:
+  - You can enable, disable, and limit GitHub Actions for an organization
+  - organization owners can enable, disable, and limit GitHub Actions
+- url: https://docs.github.com/en/actions/how-tos/reuse-automations/share-with-your-organization
+  title: Sharing actions and workflows with your organization
+  checked: '2026-12-13'
+  expect:
+  - You can share an action or reusable workflow with your organization without publishing the action or workflow publicly
+  - To grant access to other private repositories in the organization
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una organización de software sanitario mantiene los flujos de trabajo de implementación en un repositorio privado de la plataforma. Los equipos de producto necesitan llamar al flujo de trabajo aprobado, mientras que el equipo de seguridad exige una lista acotada de acciones externas. Un equipo informa que su llamada falla aunque el archivo del flujo de trabajo sea válido. El administrador de la plataforma debe distinguir la política de la organización de la configuración para compartir del repositorio privado del flujo de trabajo.
+:::
 
 ## Lo que necesita saber
 
@@ -70,22 +95,26 @@ A continuación, el propietario del repositorio de la plataforma concede acceso 
 
 Cuando ya no se necesite el componente, retire su concesión de acceso y actualice los llamadores para que usen una alternativa mantenida. Luego revise las entradas de la política de la organización para eliminar reglas obsoletas de la lista de permitidos. Mantenga un registro breve del repositorio, la ruta del componente, la referencia admitida, el equipo responsable y la fecha de revisión. Esto facilita las auditorías posteriores y la respuesta a incidentes.
 
-## Errores comunes
+:::predict Evidencia: la política de la organización solo permite actions propiedad de la organización, se necesita una action de proveedor revisada y un repository privado de action compartida debe atender solo a dos repositorios internos. ¿Qué deben cambiar los administradores?
+Respuesta: añade una excepción de proveedor de alcance reducido después de revisarla y concede al componente privado acceso solo a la organización o los repositorios previstos mediante los ajustes de acceso admitidos.
+:::
 
+:::warning Errores comunes
 - **Cambiar solo el archivo del llamador.** Una línea `uses` válida no puede eludir la política de la organización o de la empresa. Inspeccione la configuración efectiva antes de editar las referencias.
 - **Suponer que privado significa inaccesible para los llamadores.** Una concesión de acceso permite recuperar el componente, y los colaboradores externos pueden ver los registros de ejecución. Revise la vía de visibilidad indirecta.
 - **Conceder acceso a un alcance más amplio del necesario.** Comparta con la organización o empresa prevista y valide los llamadores.
 - **Permitir todas las acciones públicas para resolver una dependencia bloqueada.** Use una entrada acotada de la lista de permitidos, sujeta a revisión, cuando la política lo permita.
 - **Confundir una plantilla con un flujo de trabajo reutilizable.** Las plantillas crean copias independientes; los flujos de trabajo reutilizables se llaman durante una ejecución y se mantienen de forma centralizada.
 - **Ignorar las anulaciones empresariales.** Los controles de la organización pueden estar sujetos a restricciones de nivel superior. Determine quién es el responsable efectivo antes de intentar una excepción local.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Distinga la política de acciones de la organización del acceso para compartir componentes privados.
 - Identifique qué configuración del repositorio concede a otros repositorios acceso a un flujo de trabajo privado.
 - Explique cómo la política empresarial puede restringir la configuración de la organización.
 - Elija entre un flujo de trabajo reutilizable, una acción personalizada y una plantilla de repositorio según el alcance de reutilización.
 - Tenga en cuenta los registros de flujos de trabajo y el acceso de descarga con alcance limitado al compartir automatización privada.
+:::
 
 ## Resumen
 

@@ -1,14 +1,40 @@
 ---
-exam: github-actions
-lang: ja
 id: ghactions-l-022
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-actions-3
+lang: ja
 title: メタデータと明確なファイル構成でアクションの契約を構築する
 summary: アクションのメタデータ、入力、出力、実行時ファイルを定義し、呼び出し側が安定した契約を利用できるようにします。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax
+  title: Metadata syntax reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - action metadata files use YAML syntax
+  - the metadata filename must be either action.yml or action.yaml
+  - Specifies whether this is a JavaScript action, a composite action, or a Docker container action
+- url: https://docs.github.com/en/actions/tutorials/create-actions/create-a-javascript-action
+  title: Creating a JavaScript action (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Create a new file named action.yml
+  - basic components needed to create and use a packaged JavaScript action
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 プラットフォームチームは、ビルドラベルを設定するステップを6つのリポジトリにコピーしました。コピーごとに異なる入力名を受け付けており、あるリポジトリはリリースに含まれていないJavaScriptファイルを参照しています。チームは、明確なディレクトリ構成と、呼び出し側が理解し保守できるインターフェースを備えた再利用可能なアクションを求めています。
+:::
 
 ## 知っておくべきこと
 
@@ -85,22 +111,26 @@ runs:
 | 複合アクションのステップ | `runs.steps` | ジョブ内の1つのステップとして実行される |
 | 利用者向けガイダンス | `README.md` | 使い方、動作、前提条件を説明する |
 
-## よくある落とし穴
+:::predict 証拠: 六つのリポジトリが同じビルドラベル action を呼び出しているが、あるコピーでは異なる入力 ID が使われ、別のコピーでは選択したリリース ref に存在しないファイルを `runs.main` が指している。呼び出し元を移行する前に何を修正すべきか。
+回答: 公開する入力 ID と出力 ID を統一し、選択した ref に metadata のエントリーファイルとパッケージ化されたランタイムファイルが存在することを確認し、README と呼び出し元を同じ契約に更新する。
+:::
 
+:::warning よくある落とし穴
 - **`action.yml`をワークフローのように扱う。** ワークフローはジョブとトリガーを定義します。アクションのメタデータは、入力、出力、アクションの実装を定義します。
 - **配布されていないソースをメタデータから参照する。** 生成されたバンドルも含め、選択したrefに指定されたエントリーファイルが存在することを確認します。
 - **複合アクションの入力が自動的に環境変数になると思い込む。** 入力は`inputs`コンテキストを使って読み取るか、ステップ用の`env`に明示的に割り当てます。
 - **値を設定せずに出力を宣言する。** 実装が出力を書き込み、呼び出し側が一致するIDを使っていることを確認します。
 - **検証せずにすべての入力を必須にする。** メタデータで意図を伝え、必須データがない場合はコードで分かりやすいエラーを出すようにします。
 - **READMEに実際と異なるインターフェースを記載する。** 例をメタデータのIDや既定値と一致させます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 必須のメタデータファイル名と、`name`、`description`、`inputs`、`outputs`、`runs`の目的を特定する。
 - JavaScriptのメタデータを、そのランタイムと`main`エントリーファイルに対応させる。
 - 複合アクションとJavaScriptアクションのメタデータ構造を区別する。
 - ワークフロー呼び出しから実装まで、入力または出力の識別子を追跡する。
 - ローカルまたはリリース済みのアクションに適切なディレクトリとパッケージの構成を選ぶ。
+:::
 
 ## まとめ
 

@@ -1,14 +1,44 @@
 ---
-exam: github-actions
-lang: ko
 id: ghactions-l-020
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-actions-1
+lang: ko
 title: 작업에 사용할 사용자 지정 액션 유형 선택
 summary: JavaScript, Docker 컨테이너, 복합 액션을 런타임 및 패키징 요구 사항에 따라 비교합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/custom-actions
+  title: About custom actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Docker container, JavaScript, and composite actions
+  - metadata file to define the inputs, outputs, and runs configuration
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax
+  title: Metadata syntax reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - metadata file that uses YAML syntax
+  - runs configuration for your action
+- url: https://docs.github.com/en/actions/tutorials/create-actions/create-a-composite-action
+  title: Creating a composite action (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - series of workflow job steps into a single action
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 소프트웨어 팀의 세 저장소에서 동일한 릴리스 노트 검사를 반복합니다. 한 검사는 러너에 이미 있는 셸 명령만 필요합니다. 두 번째 검사는 특정 시스템 라이브러리가 필요하고, 세 번째는 GitHub API를 호출하며 Linux, macOS, Windows에서 실행되어야 합니다. 플랫폼 엔지니어는 각 요구 사항에 적절하게 패키징할 액션 유형을 선택해야 합니다. 반복되는 각 단계를 모두 같은 구현 문제로 취급해서는 안 됩니다.
+:::
 
 ## 알아야 할 내용
 
@@ -73,21 +103,78 @@ runs:
 
 액션이 같은 저장소에 있으면 워크플로 참조에 로컬 경로를 사용하고, 별도로 게시된 경우 소유자/저장소 참조를 사용합니다. 사용자는 워크플로 단계 묶음을 호출하는지, 런타임 환경에서 실행되는 코드를 호출하는지 알아야 합니다. 실행 실패를 조사할 때는 먼저 액션 유형과 메타데이터를 확인한 다음 관련 진입점, Dockerfile 또는 복합 단계를 살펴봅니다.
 
-## 흔히 발생하는 문제
+### 작동 진단: package를 런타임 경계와 연결하기
 
+시나리오의 릴리스 검사 세 가지는 경계가 서로 다릅니다. 선택된 runner에서 기존 셸 명령을 재사용하려면 composite action이 적합합니다. 호출자가 runner를 제공하고 composite가 그 안에서 step을 실행합니다. 번들로 제공된 Linux environment가 필요한 시스템 라이브러리 검사에는 Docker action이 적합하지만 Windows 또는 macOS matrix 변형은 지원하지 못합니다. 세 호스팅 운영 체제 모두에서 실행해야 하는 API annotation 도구는 추가 binary가 설치되어 있다는 가정 없이 패키징할 수 있다면 JavaScript action에 적합합니다.
+
+빠르다고 설명되어 있다는 이유만으로 JavaScript를 선택하지 마세요. action이 대상 image마다 일관되게 설치되지 않은 native 프로그램에 의존한다면 JavaScript를 선택해도 해당 프로그램이 설치되지 않습니다. 마찬가지로 이 단원에서 Docker action을 Linux runner로 제한한다고 했는데도 크로스 플랫폼 matrix에 Docker를 선택하지 마세요. 선택한 유형의 metadata와 실제 package 진입점을 검증합니다.
+
+:::predict 증거: 팀은 이미 선택한 runner에서 작동하는 셸 step 세 개를 반복합니다. 다른 검사에는 번들 Linux image에만 있는 시스템 라이브러리가 필요하고 API annotation 도구는 추가 binary를 가정하지 않고 Ubuntu, Windows, macOS에서 실행되어야 합니다. 각 요구 사항에 어떤 action 유형이 적합합니까?
+반복되는 runner step에는 composite action, Linux의 시스템 라이브러리에는 Docker container action, 크로스 플랫폼 API annotation에는 JavaScript action을 사용합니다. composite action의 runner는 호출자가 선택하며 Docker는 Windows와 macOS 변형을 지원하지 않습니다. annotation 도구가 추가 binary에 의존하지 않으므로 이 경우 JavaScript가 적합합니다.
+:::
+
+```oca-lab
+{
+  "id": "gha-020-action-type-selection",
+  "type": "branch",
+  "title": "각 런타임 요구에 맞는 action 유형 선택하기",
+  "prompt": "가상 팀 증거: 반복되는 셸 명령은 선택된 각 runner에서 이미 작동합니다. 다른 검사에는 Linux environment에 번들된 시스템 라이브러리가 필요합니다. API annotation 도구는 추가 binary를 가정하지 않고 Ubuntu, Windows, macOS에서 실행되어야 합니다. 반복 step 유형을 고른 다음 크로스 플랫폼 API 로직 유형을 선택하세요.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "호출자가 선택한 runner에서 실행할 반복 셸 순서에 맞는 유형은 무엇입니까?",
+      "choices": [
+        {
+          "label": "모든 재사용 action에 자체 environment가 필요하므로 Docker action입니다.",
+          "verdict": "avoid",
+          "outcome": "Docker는 container 경계를 추가하고 이 단원에서는 Linux runner로 제한됩니다.",
+          "explain": "기존 runner 도구가 요구 사항을 충족하면 OS image를 추가하지 마세요."
+        },
+        {
+          "label": "기존 workflow step을 묶는 composite action입니다.",
+          "verdict": "best",
+          "outcome": "composite는 step을 묶고 외부 job은 계속 runner를 선택합니다.",
+          "explain": "재사용 단위가 runner step 순서라면 composite를 사용합니다.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "추가 binary가 필요하지 않은 Ubuntu, Windows, macOS용 API annotation에는 어떤 유형이 적합합니까?",
+      "choices": [
+        {
+          "label": "패키징된 순수 JavaScript를 사용하는 JavaScript action입니다.",
+          "verdict": "best",
+          "outcome": "제시된 제약은 문서에 설명된 크로스 플랫폼 JavaScript 적합성에 맞습니다.",
+          "explain": "action이 가져오는 모듈이 런타임 package에 포함되어 있는지 확인합니다."
+        },
+        {
+          "label": "모든 matrix 변형에서 Docker container action을 사용합니다.",
+          "verdict": "avoid",
+          "outcome": "Docker action은 Linux runner에서만 실행되므로 Windows와 macOS 변형을 충족할 수 없습니다.",
+          "explain": "action 유형을 고를 때 플랫폼 경계를 지킵니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔히 발생하는 문제
 - **크로스 플랫폼 작업에 Docker를 선택합니다.** Docker 컨테이너 액션에는 Linux 러너가 필요하므로 Linux 작업에 한정하거나 다른 설계를 사용합니다.
 - **복합 액션이 이미지를 제공한다고 가정합니다.** 복합 액션은 단계를 패키징하며, 해당 단계는 여전히 러너 도구에 의존합니다.
 - **이식 가능한 JavaScript에서 외부 바이너리에 의존합니다.** 순수 JavaScript를 사용하거나 런타임 환경을 명시적으로 제한하고 준비합니다.
 - **`required: true`을 런타임 검증으로 취급합니다.** 액션 코드에서 입력을 확인하고 잘못된 값에 대해 명확한 오류를 반환합니다.
 - **메타데이터가 번들로 묶이지 않은 진입점을 가리킵니다.** 선언된 기본 파일이 패키징된 액션에 있는지 확인합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - `runs` 메타데이터로 JavaScript, Docker 컨테이너, 복합 액션을 식별합니다.
 - 호스트 러너에서 실행되는 워크플로 단계를 묶으려면 복합 액션을 선택합니다.
 - 지원되는 호스팅 플랫폼 전반에서 직접 실행할 패키징된 코드에는 JavaScript를 선택합니다.
 - Docker 컨테이너 액션을 선택할 때 Linux 전용 제약을 적용합니다.
 - 메타데이터 YAML이 입력, 출력 및 실행 구성을 정의하는 방식을 설명합니다.
+:::
 
 ## 요약
 

@@ -1,15 +1,39 @@
 ---
-exam: github-actions
-lang: pt-br
 id: ghactions-l-014
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-consume-2
+lang: pt-br
 title: Expandir âncoras e aliases YAML em fluxos de trabalho
-summary: Siga as âncoras e os aliases YAML documentados nos fluxos de trabalho do GitHub Actions e revise seus efeitos em
-  todos os trabalhos.
+summary: Siga as âncoras e os aliases YAML documentados nos fluxos de trabalho do GitHub Actions e revise seus efeitos em todos os trabalhos.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations
+  title: Reusing workflow configurations (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - YAML anchors and aliases
+  - repeats that content in another location
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  title: Workflow syntax for GitHub Actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - workflow syntax
+  - jobs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe de plataforma herda um fluxo de trabalho que define um mapa de ambiente em um trabalho e faz referência a ele em outros dois trabalhos. Durante a análise de um incidente, um trabalho parece usar uma URL de produção, embora o valor esteja definido perto de um trabalho de teste. O revisor precisa seguir o alias YAML e confirmar o valor efetivo antes de decidir qual configuração o fluxo de trabalho apresenta a esse trabalho.
+:::
 
 ## O que você precisa saber
 
@@ -71,22 +95,26 @@ Um registro prático de revisão pode listar a âncora de origem, cada local de 
 
 Quando uma âncora muda em uma solicitação de pull, pesquise o arquivo completo do fluxo de trabalho pelo nome da âncora e por cada alias. Inspecione a revisão do fluxo de trabalho no commit em análise, em vez de outra cópia da ramificação padrão. Em seguida, execute a validação de fluxo de trabalho do repositório e inspecione a execução resultante quando a alteração for exercitada. A análise sintática ajuda a detectar erros de sintaxe, enquanto a revisão dos valores efetivos estabelece o escopo e a intenção da alteração.
 
-## Armadilhas comuns
+:::predict Evidência: um workflow usa uma âncora YAML para reutilizar um fragmento de job. O editor analisa o documento, mas uma pessoa revisora vê que o alias expandido coloca uma chave em um local inesperado do job. O que uma análise bem-sucedida comprova e o que deve ser verificado em seguida?
+Resposta: uma análise bem-sucedida comprova sintaxe YAML válida, não a estrutura ou o comportamento corretos de um workflow do GitHub. Inspecione o mapeamento expandido em relação ao esquema do workflow e confirme a configuração resultante do job na validação do GitHub.
+:::
 
+:::warning Armadilhas comuns
 - Tratar um alias como uma string literal. Siga `*name` até a `&name` correspondente e expanda o valor YAML referenciado.
 - Presumir que um analisador YAML genérico comprova que o GitHub Actions oferece suporte a uma construção de fluxo de trabalho. Use os padrões documentados de âncoras e aliases e valide a sintaxe específica do GitHub.
 - Usar `<<` como mecanismo de mesclagem de fluxo de trabalho. Não dependa do comportamento da chave de mesclagem para configurar fluxos de trabalho do GitHub Actions.
 - Revisar apenas o trabalho em que uma âncora está definida. Pesquise todos os aliases, pois uma alteração compartilhada pode afetar vários trabalhos.
 - Confundir âncoras com fluxos de trabalho reutilizáveis ou ações compostas. Identifique se a reutilização permanece em um único documento YAML, chama outro arquivo de fluxo de trabalho ou invoca uma ação.
 - Presumir que um alias concede segredos ou permissões. Resolva o valor YAML e, em seguida, revise o contexto da expressão, as permissões do token e o acesso ao ambiente.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Identifique a definição da âncora e determine a qual nó um alias faz referência.
 - Expanda os aliases documentados de mapas de ambiente e de trabalhos inteiros para descrever os valores reutilizados.
 - Siga todos os aliases ao revisar uma alteração em uma âncora compartilhada.
 - Diferencie os padrões de âncoras e aliases compatíveis com o GitHub Actions dos recursos genéricos de YAML que não são documentados como sintaxe de fluxo de trabalho.
 - Diferencie a reutilização de nós YAML dos fluxos de trabalho reutilizáveis e das ações compostas.
+:::
 
 ## Resumo
 

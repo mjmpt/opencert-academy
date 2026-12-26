@@ -1,14 +1,39 @@
 ---
-exam: github-actions
-lang: ko
 id: ghactions-l-038
+exam: github-actions
+objective_ids:
+- gha-secure-6
+lang: ko
 title: 타사 액션을 변경 불가능한 리비전에 고정
 summary: 액션 참조를 검토된 커밋 식별자로 확인하고 업데이트 절차를 유지하여 공급망 위험을 줄입니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/reference/security/secure-use
+  title: Secure use reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Pin references to actions to a commit SHA in your workflow files
+  - verify it is from the action's repository and not a repository fork
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/find-and-customize-actions
+  title: Using pre-written building blocks in your workflow (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - You must use a commit's full SHA value, and not an abbreviated value
+  - SHAs are immutable and therefore more reliable than tags or branches
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
 ---
 
-## 시나리오
-
+:::brief 시나리오
 소프트웨어 게시자가 커뮤니티 액션을 사용해 릴리스를 패키징하고 서명된 아티팩트를 업로드합니다. 한 유지 관리자는 워크플로 하나가 변경 가능한 메이저 버전 태그를 가리키고, 다른 액션은 기본 브랜치를 통해 참조되는 것을 발견합니다. 보안 담당자는 오늘 검토한 코드가 내일 실행되도록 하는 동시에 종속성을 무기한 고정 상태로 두지 않는 정책이 필요합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -61,21 +86,31 @@ steps:
 
 검토자는 변경 기록을 통해 다음 네 가지 질문에 답할 수 있어야 합니다. 코드를 제공한 업스트림 저장소는 어디인가, 어떤 정확한 커밋이 실행되는가, 이전에 승인된 리비전과 비교해 무엇이 바뀌었는가, 워크플로 경로를 어떤 테스트로 확인하는가. 이를 통해 해시 자체를 보안 검토로 간주하지 않으면서 추적 가능한 종속성 결정을 내릴 수 있습니다.
 
-## 흔한 문제
+### 작동 진단: 안정적인 고정에도 유지 관리 경로가 필요함
 
+전체 commit SHA는 workflow가 하나의 action revision을 가리키게 하지만 업데이트 검토 책임까지 고정하지는 않습니다. 게시자 inventory에서 외부 action과 로컬 action을 구분하고 각 upstream repository, 정확한 commit, 관련 release를 기록합니다. 고정 revision에 보안 권고가 영향을 준다면 후보 업데이트를 현재 것과 비교하고 새 SHA가 이름이 비슷한 fork가 아니라 의도된 upstream repository에 속하는지 확인합니다.
+
+오래된 고정을 이동하는 branch로 바꾸어 해결하지 마세요. 자동 이동은 복원하지만 정책이 제공하려던 안정적인 선택을 없앱니다. 통제된 workflow에서 검토한 업데이트를 테스트하고 사람이 읽기 쉬운 context로 release label을 유지합니다. 주석은 강제 기능이 아니며 SHA가 선택한 코드를 식별합니다.
+
+:::predict 증거: 검토된 전체 SHA의 action에 upstream 보안 수정이 있지만 팀은 새 release를 검토하지 않았습니다. 수정 사항을 즉시 받으려고 SHA를 @main으로 바꿔야 합니까?
+아니요. branch 참조는 이동하는 branch 끝을 따라가며 코드를 검토하지 않은 채 안정적인 선택을 없앱니다. upstream 변경을 검토하고 예상 repository의 새 전체 SHA를 확인하며 통제된 context에서 테스트한 다음 팀의 dependency 절차를 통해 고정을 갱신합니다.
+:::
+
+:::warning 흔한 문제
 - **메이저 태그를 변경 불가능한 것처럼 사용.** 태그는 편리한 레이블이지만 액션 소유자가 이동할 수 있습니다. 정책에서 안정적인 코드 선택을 요구하면 전체 SHA를 고정하세요.
 - **축약된 해시 복사.** GitHub 지침은 전체 SHA 값을 요구합니다. 업스트림 저장소에서 전체 커밋 식별자를 확인하세요.
 - **실수로 포크 고정.** 커밋을 승인하기 전에 저장소 소유자와 소스를 확인하세요.
 - **고정하면 안전성이 보장된다고 가정.** 선택한 리비전, 권한, 입력값, 비밀 정보 처리를 검토하세요.
 - **고정한 액션을 업데이트하지 않음.** 고정된 액션은 업스트림 수정 사항을 자동으로 받지 않습니다. 정해진 일정에 따라 릴리스와 권고를 검토하세요.
 - **워크플로 목록화 전에 정책 적용.** 먼저 모든 종속성과 승인된 예외를 파악한 다음, 적용 전에 정책의 영향을 테스트하세요.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 브랜치나 태그가 나중에 다른 코드로 확인될 수 있는 이유를 설명합니다.
 - 안정적인 액션 코드 선택이 필요할 때 전체 커밋 SHA를 선택합니다.
 - 고정 검토 과정에서 업스트림 저장소 확인이 필요함을 파악합니다.
 - 유지 관리상의 고려 사항을 인식합니다. 안정적인 리비전을 사용하려면 의도적인 보안 업데이트가 필요합니다.
+:::
 
 ## 요약
 

@@ -1,14 +1,44 @@
 ---
-exam: github-actions
-lang: es
 id: ghactions-l-020
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-actions-1
+lang: es
 title: Seleccione un tipo de acción personalizada para el trabajo
 summary: Compare las acciones de JavaScript, contenedor de Docker y compuestas según sus necesidades de ejecución y empaquetado.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/custom-actions
+  title: About custom actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Docker container, JavaScript, and composite actions
+  - metadata file to define the inputs, outputs, and runs configuration
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax
+  title: Metadata syntax reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - metadata file that uses YAML syntax
+  - runs configuration for your action
+- url: https://docs.github.com/en/actions/tutorials/create-actions/create-a-composite-action
+  title: Creating a composite action (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - series of workflow job steps into a single action
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un equipo de software tiene tres repositorios que repiten las mismas comprobaciones de notas de la versión. Una comprobación solo necesita comandos de shell que ya están disponibles en el ejecutor. Una segunda requiere una biblioteca del sistema específica, mientras que una tercera llama a las API de GitHub y debe ejecutarse en Linux, macOS y Windows. El ingeniero de plataforma debe elegir tipos de acciones que empaqueten cada requisito de forma adecuada, sin tratar cada paso repetido como si planteara el mismo problema de implementación.
+:::
 
 ## Lo que necesita saber
 
@@ -73,21 +103,78 @@ Antes de compartir la acción, el ingeniero revisa el límite entre quien la inv
 
 La referencia del flujo de trabajo usa una ruta local cuando la acción está en el mismo repositorio, o una referencia a propietario/repositorio cuando se publica por separado. Los consumidores deben saber si están invocando un conjunto de pasos del flujo de trabajo o código que se ejecuta en un entorno de ejecución. Al investigar una ejecución fallida, primero revise el tipo de acción y sus metadatos; después, examine el punto de entrada, el Dockerfile o los pasos compuestos pertinentes.
 
-## Errores comunes
+### Diagnóstico práctico: relacionar el paquete con el límite de runtime
 
+Las tres comprobaciones de notas de release del escenario tienen límites distintos. Reutilizar comandos shell existentes en el runner seleccionado encaja con una composite action; el llamador sigue aportando el runner y la composite ejecuta allí sus steps. Una comprobación de biblioteca de sistema que necesita un environment Linux incluido encaja con una action Docker, pero no cubre las variantes de matriz Windows o macOS. Un anotador de API destinado a los tres sistemas operativos hosted encaja con una action JavaScript si su código empaquetado no depende de que haya binarios extra instalados.
+
+No elijas JavaScript solo porque se describa como más rápido. Si la action depende de un programa nativo que no está instalado de forma consistente en todas las imágenes objetivo, elegir JavaScript no lo instala. Del mismo modo, no elijas Docker para una matriz multiplataforma cuando la restricción de plataforma de esta lección limita las actions Docker a runners Linux. Valida los metadatos y el punto de entrada real del paquete elegido.
+
+:::predict Evidencia: el equipo repite tres steps shell que ya funcionan en sus runners, necesita una biblioteca de sistema disponible solo en una imagen Linux incluida y tiene un anotador de API que debe ejecutarse en Ubuntu, Windows y macOS sin suposiciones sobre binarios extra. ¿Qué tipo de action encaja con cada requisito?
+Usa una composite action para los steps repetidos del runner, una action Docker container para la biblioteca de sistema en Linux y una action JavaScript para el anotador de API multiplataforma. El llamador sigue seleccionando un runner para la composite, Docker no cubre las variantes Windows y macOS y JavaScript encaja porque el anotador no depende de binarios extra.
+:::
+
+```oca-lab
+{
+  "id": "gha-020-action-type-selection",
+  "type": "branch",
+  "title": "Elegir el tipo de action para cada necesidad de runtime",
+  "prompt": "Evidencia sintética del equipo: los comandos shell repetidos ya funcionan en cada runner seleccionado; otra comprobación necesita una biblioteca de sistema incluida en un environment Linux; un anotador de API debe ejecutarse en Ubuntu, Windows y macOS sin suposiciones sobre binarios extra. Elige el tipo para los steps repetidos y después para la lógica de API multiplataforma.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "¿Qué tipo encaja con la secuencia shell repetida que debe ejecutarse en el runner elegido por el llamador?",
+      "choices": [
+        {
+          "label": "Una action Docker, porque toda action reutilizable necesita su propio environment.",
+          "verdict": "avoid",
+          "outcome": "Docker añade un límite de container y en esta lección se limita a runners Linux.",
+          "explain": "No añadas una imagen de SO cuando las herramientas del runner existente ya cubren la necesidad."
+        },
+        {
+          "label": "Una composite action que empaqueta los steps existentes del workflow.",
+          "verdict": "best",
+          "outcome": "La composite agrupa steps mientras el job externo sigue seleccionando su runner.",
+          "explain": "Usa una composite cuando la unidad reutilizable sea una secuencia de steps del runner.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "¿Qué tipo encaja con el anotador de API en Ubuntu, Windows y macOS sin depender de binarios extra?",
+      "choices": [
+        {
+          "label": "Una action JavaScript con JavaScript puro empaquetado.",
+          "verdict": "best",
+          "outcome": "Las restricciones indicadas coinciden con el uso multiplataforma documentado de JavaScript.",
+          "explain": "Confirma que el paquete de runtime contiene lo que importa la action."
+        },
+        {
+          "label": "Una action Docker container en cada variante de matriz.",
+          "verdict": "avoid",
+          "outcome": "Las actions Docker solo se ejecutan en runners Linux y no pueden cubrir las variantes Windows y macOS.",
+          "explain": "Respeta el límite de plataforma al elegir el tipo de action."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Elegir Docker para un trabajo multiplataforma.** Las acciones de contenedor de Docker requieren ejecutores Linux, así que limítelas a Linux o use otro diseño.
 - **Suponer que una acción compuesta proporciona una imagen.** Agrupa pasos que siguen dependiendo de las herramientas del ejecutor.
 - **Depender de binarios externos en JavaScript portátil.** Use JavaScript puro o restrinja y aprovisione explícitamente el entorno de ejecución.
 - **Tratar `required: true` como validación en tiempo de ejecución.** Compruebe las entradas en el código de la acción y devuelva un error claro para los valores no válidos.
 - **Apuntar los metadatos a un punto de entrada sin agrupar.** Confirme que el archivo principal declarado exista en la acción empaquetada.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Identifique las acciones de JavaScript, contenedor de Docker y compuestas a partir de sus metadatos `runs`.
 - Elija acciones compuestas para agrupar pasos del flujo de trabajo que se ejecutan en el ejecutor anfitrión.
 - Elija JavaScript para código empaquetado que deba ejecutarse directamente en las plataformas alojadas admitidas.
 - Tenga en cuenta la restricción de Linux al seleccionar acciones de contenedor de Docker.
 - Explique cómo el YAML de metadatos define las entradas, las salidas y la configuración de ejecución.
+:::
 
 ## Resumen
 

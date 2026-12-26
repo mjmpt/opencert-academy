@@ -1,15 +1,40 @@
 ---
-exam: github-actions
-lang: pt-br
 id: ghactions-l-031
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-enterprise-6
+lang: pt-br
 title: Coloque a configuração no escopo mais restrito que seja útil
-summary: Escolha o escopo de organização, repositório ou ambiente para segredos criptografados e variáveis não confidenciais
-  e, em seguida, revise quem pode usá-los.
+summary: Escolha o escopo de organização, repositório ou ambiente para segredos criptografados e variáveis não confidenciais e, em seguida, revise
+  quem pode usá-los.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets
+  title: Using secrets in GitHub Actions
+  checked: '2026-12-13'
+  expect:
+  - create secrets at the repository, environment, and organization levels
+  - secrets are not passed to the runner when a workflow is triggered from a fork
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/variables
+  title: Variables
+  checked: '2026-12-13'
+  expect:
+  - non-sensitive configuration information
+  - organization, repository, or environment level
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa de software executa fluxos de trabalho em 24 repositórios. Cada compilação precisa do mesmo URL do registro de pacotes, mas apenas dois repositórios de implantação devem receber a credencial de produção. O ambiente de preparação e o de produção também usam endpoints diferentes. A equipe da plataforma precisa definir um escopo que reduza a duplicação sem conceder a todos os repositórios acesso às credenciais de implantação.
+:::
 
 ## O que você precisa saber
 
@@ -76,22 +101,26 @@ O exemplo passa valores por variáveis de ambiente da etapa, em vez de inseri-lo
 
 Antes da implementação, faça um inventário de cada repositório e ambiente que consome cada nome. Confirme se a visibilidade da organização foi configurada adequadamente, se as substituições no repositório são intencionais e se o trabalho de produção declara `environment: production`. Execute uma implantação de preparação e inspecione o registro do fluxo de trabalho para identificar qualquer exibição acidental de credenciais. Faça a rotação de qualquer credencial que já tenha aparecido em registros ou no histórico do código-fonte.
 
-## Erros comuns
+:::predict Evidência: `PACKAGE_REGISTRY_URL` é uma variável da organização limitada a repositórios de pacotes, mas um repositório de migração tem um valor no nível do repositório com o mesmo nome; o log do job mostra o endpoint de migração. Qual valor o operador deve esperar e o que deve ser documentado?
+Resposta: nesse repositório, o valor do nível do repositório tem precedência. Documente a substituição pretendida, a pessoa responsável e o escopo; verifique o contexto efetivo antes de alterar o padrão da organização.
+:::
 
+:::warning Erros comuns
 - **Colocar uma credencial em uma variável.** Em geral, as variáveis ficam visíveis na saída. Armazene valores confidenciais como segredos e restrinja as etapas que os recebem.
 - **Compartilhar um segredo da organização com todos os repositórios por padrão.** Escolha o acesso a repositórios selecionados quando apenas um subconjunto precisar da credencial.
 - **Supor que um segredo do ambiente está disponível para todos os trabalhos.** O trabalho deve ter como destino o ambiente, e as regras de proteção dele podem controlar o acesso.
 - **Criar a mesma variável em vários escopos sem documentar a precedência.** O valor mais restrito pode substituir o padrão compartilhado. Remova substituições não intencionais.
 - **Tratar um segredo mascarado como se fosse inofensivo quando exposto.** O mascaramento não impede que um fluxo de trabalho transmita um valor ou o codifique em outro formato.
 - **Usar um segredo para resolver um problema de autorização.** Um segredo fornece um valor. As permissões do fluxo de trabalho e do token ainda determinam quais ações são autorizadas.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Escolha o escopo da organização para reutilização controlada entre repositórios.
 - Diferencie variáveis de configuração não confidenciais de segredos confidenciais.
 - Selecione o escopo do repositório quando um valor pertencer a um único repositório.
 - Selecione o escopo do ambiente para valores específicos de implantação e vincule o trabalho ao ambiente.
 - Avalie as políticas de acesso da organização aos repositórios e a precedência das variáveis.
+:::
 
 ## Resumo
 
