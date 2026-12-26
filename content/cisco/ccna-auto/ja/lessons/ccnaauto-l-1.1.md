@@ -1,12 +1,52 @@
 ---
 id: ccnaauto-l-1.1
 exam: ccna-auto
+exam_version: v1.1
 lang: ja
-title: "構造化データ形式の選択と解析"
-summary: "JSON、YAML、XMLを選び、Pythonで解析した値を検証する方法を学びます。"
+objective_ids:
+- ccnaauto-1.1
+- ccnaauto-1.2
+title: 構造化データ形式の選択と解析
+summary: JSON、YAML、XMLを選び、Pythonで解析した値を検証する方法を学びます。
+scenario: A network team receives inventory exports in JSON, YAML, and XML. An automation job must validate the fields before it changes device
+  settings.
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc8259
+  title: 'RFC 8259: The JavaScript Object Notation (JSON) Data Interchange Format'
+  checked: 2026-12-19
+  expect:
+  - JSON
+  - object is an unordered collection
+- url: https://netascode.cisco.com/docs/guides/branch/03_understanding-nac/
+  title: Introduction to Cisco Network as Code
+  checked: 2026-12-19
+  expect:
+  - Declarative models can be represented in various formats, such as YAML, JSON, or XML
+  - YAML as the primary format
+- url: https://developer.cisco.com/docs/catalyst-center/quickstart/
+  title: Cisco Catalyst Center API quickstart
+  checked: 2026-12-19
+  expect:
+  - parsed and represented in Python using dictionaries
+- url: https://www.rfc-editor.org/rfc/rfc7303
+  title: 'RFC 7303: XML Media Types'
+  checked: 2026-12-19
+  expect:
+  - application/xml
+  - Extensible Markup Language (XML)
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+origin: ai-draft
+status: draft
 ---
-## シナリオ
+:::brief シナリオ
 ネットワーク運用チームは、複数のシステムから機器一覧を受け取ります。あるシステムはJSON、別のシステムはYAML、古いコントローラーはXMLを出力します。Pythonのジョブは各ファイルを読み、機器設定を変更する前に必須フィールドを検査します。値が欠けている場合に、設定を消去する指示として扱ってはいけません。
+:::
 
 ## 知っておくこと
 ### 構造化データは値と関係を表す
@@ -71,19 +111,25 @@ YAMLやXMLでも、独自の文字列分割や正規表現ではなく、保守�
 
 ネットワーク自動化では、運用上の境界も検証します。インターフェイス名の形式が正しくても、その機器に存在するとは限りません。拠点名が文字列でも、承認済みインベントリに登録されていない場合があります。信頼できる情報源と照合し、検証に失敗したら機器コマンドを生成する前に停止します。再試行を安全に行えるよう、どのレコードのどの規則が失敗したかを示し、トークン、共有シークレット、個人情報は伏せます。これによりデータ品質の問題と接続障害を分けて調査できます。
 
-## よくある誤り
+:::warning よくある誤り
 - 構文が正しければスキーマも正しいと考える。解析後に構造と意味を検証します。
 - JSONのオブジェクト項目の順序に依存する。キーで値を参照します。
 - 真偽値や数値に見えるYAML識別子を引用符なしで書く。文字列型が必要な値は引用します。
 - XMLの名前空間を考慮せず、タグ名だけで検索する。パーサーで名前空間とパスを指定します。
 - すべての値を文字列に変換する。真偽値、数値、リスト、nullは型を保ちます。
 - 解析直後に変更を適用する。信頼できる状態と照合し、変更承認を通します。
+:::
 
-## 試験で確認すること
+:::exam-lens 試験で確認すること
 - 個人の好みではなく、インターフェイスと用途に応じてJSON、YAML、XMLを選ぶ。
 - マッピング、シーケンス、入れ子の値、基本スカラー型を見分ける。
 - 解析とスキーマ検証が別の工程である理由を説明する。
 - 解析後にPythonで作られるデータ構造を読み取る。
+:::
+
+:::predict コントローラーのエクスポートでは、サイト `harbor-07` のVLAN IDが文字列の `"210"` ですが、承認済みスキーマは整数を要求し、隣接するJSONレコードでは `210` が使われています。機器を変更する前に、検証ステップは何を報告すべきですか？
+解析元の値を保持し、`harbor-07` の型不一致を報告します。スキーマに従って拒否するか明示的に正規化し、レコードが検証に合格するまで変更ワークフローを停止します。構文が正しいJSONでも、データ契約に違反することがあります。
+:::
 
 ## まとめ
 - 構造化形式は、画面配置に頼らずにプログラム間でデータを交換できます。

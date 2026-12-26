@@ -1,12 +1,40 @@
 ---
 id: ccnaauto-l-1.3
 exam: ccna-auto
+exam_version: v1.1
 lang: ja
-title: "自動化コードにテスト駆動開発を適用する"
-summary: "テストを先に書き、Python自動化の要件を小さな変更で検証する方法を学びます。"
+objective_ids:
+- ccnaauto-1.3
+title: 自動化コードにテスト駆動開発を適用する
+summary: テストを先に書き、Python自動化の要件を小さな変更で検証する方法を学びます。
+scenario: A network team is changing a Python function that decides whether a device is ready for maintenance. A recent edit treated an unreachable
+  device as ready, so the team wants a repeatable way to expose that failure before deploying the next change.
+sources:
+- url: https://blogs.cisco.com/networking/moving-towards-a-culture-of-systemic-software-quality-at-cisco
+  title: Moving Towards a Culture of Systemic Software Quality at Cisco
+  checked: 2026-12-19
+  expect:
+  - write the tests first
+  - write the code to pass the tests
+- url: https://developer.cisco.com/docs/pyats/introduction/
+  title: Introduction to pyATS and Genie
+  checked: 2026-12-19
+  expect:
+  - data-driven and reusable testing
+  - simple and linear test cases
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+origin: ai-draft
+status: draft
 ---
-## シナリオ
+:::brief シナリオ
 ネットワークチームは、機器がメンテナンス可能か判断するPython関数を変更しています。最近の編集で、到達不能な機器を準備完了として扱う不具合がありました。次の変更をデプロイする前に発見できるよう、チームは期待する動作を先にテストに表し、現在の問題を理由にテストが失敗することを確認します。
+:::
 
 ## 知っておくこと
 ### テストを実装より先にする
@@ -71,19 +99,50 @@ if __name__ == "__main__":
 
 ネットワークラボの統合テストでは、シミュレーターまたは専用のテスト機器に読み取り専用リクエストを送り、応答形式を検証できます。ステージングの受け入れテストでは、入力検証、変更プレビュー、変更後確認まで承認済みワークフローを実行します。設定変更を作るテストを、既定で本番に向けないでください。対象環境を明示し、承認されていない環境を拒否する安全策を設けます。
 
-## よくある誤り
+:::warning よくある誤り
 - 実装後にテストを書き、その順序をTDDと呼ぶ。期待する動作を先に書き、実装前の失敗を確認します。
 - テスト成功を、要件が正しい証明とみなす。承認済み依頼と現在のドキュメントから期待値を確認します。
 - 正常系だけを試す。判断に影響する到達不能、ブロック中、不完全、不明の状態を含めます。
 - 単体テストから本番APIに接続する。単体範囲では固定応答を使い、統合テストは管理された環境で実施します。
 - すべてをモックし、実際のコントローラーも同じように動くと考える。プロトコルとプラットフォームの動作には統合テストを残します。
 - 現在時刻や変化するインベントリに依存する。入力を固定し、コードや要件の変更が失敗の原因として分かるようにします。
+:::
 
-## 試験で確認すること
+:::exam-lens 試験で確認すること
 - red、green、refactorの順序と、実装前にテストを書く理由を説明する。
 - 検査する境界から単体、統合、受け入れテストを区別する。
 - 要件から期待動作を特定し、正常状態と失敗状態を含む入力を選ぶ。
 - TDDは繰り返し可能な検証を支援するが、レビュー、ドキュメント確認、代表的な環境でのテストを置き換えないと理解する。
+:::
+
+:::predict メンテナンス準備テストで、到達不能なルーターは `reachable=false` と `maintenance_window=true` を返しますが、編集後の関数は `ready=true` を返します。テストではどの結果を要求し、その失敗から何が分かりますか？
+`ready=false` を要求します。この失敗から、実装が到達不能なルーターに関する文書化された安全条件に違反していると分かります。それだけでテストランナーやfixtureが誤っているとは判断できません。assertionと入力を確認し、最小限の修正を行って対象テストを再実行します。
+:::
+
+```oca-lab
+{
+  "id": "ccnaauto-1-3-maintenance-readiness-branch",
+  "title": "メンテナンス準備テストの失敗を解決する",
+  "type": "branch",
+  "start": "inspect",
+  "nodes": {
+    "inspect": {
+      "prompt": "ルーター edge-17 のfixtureには reachable=false、maintenance_window=true と記録されています。テストは ready=false を期待しますが、関数は true を返します。次に行うべきことは何ですか？",
+      "choices": [
+        {"label": "失敗したassertionとfixtureを確認し、この入力をそのまま再現する", "verdict": "best", "outcome": "到達不能な機器のケースに不一致を絞り込めます。", "explain": "記録された入力と期待結果によって、再現可能な動作が定義されます。コードを変更する前にそれらを確認すると、本番ロジックの不具合と不正なテストを区別できます。", "next": "correct"},
+        {"label": "ほかの準備テストが通るため、このassertionを削除する", "verdict": "avoid", "outcome": "安全条件がテスト群で保護されなくなります。", "explain": "到達可能な機器のテストに合格しても、観測された edge-17 の条件は確認できません。assertionを削除すると、回帰の原因究明ではなく問題を隠すことになります。"}
+      ]
+    },
+    "correct": {
+      "prompt": "fixtureとassertionは正しく、到達不能な機器を準備完了としてはいけません。失敗を再現した後、担当者は何をすべきですか？",
+      "choices": [
+        {"label": "到達可能であることを準備条件に加え、対象テストと関連テストを実行する", "verdict": "best", "outcome": "安全規則を実装し、隣接するケースでも確認できます。", "explain": "範囲を絞った修正は明示された契約に従います。関連テストにより、有効なメンテナンス時間帯にある到達可能な機器が意図どおり動作することも確認できます。"},
+        {"label": "現在の関数が通るように期待値をtrueへ変更する", "verdict": "avoid", "outcome": "テストが安全でない動作を許容することになります。", "explain": "運用要件では、到達不能なルーターは準備未完了です。期待値を変えると、不具合を修正せず要件に反する内容を記録してしまいます。"}
+      ]
+    }
+  }
+}
+```
 
 ## まとめ
 - TDDでは、変更が必要な動作を自動テストで先に表します。

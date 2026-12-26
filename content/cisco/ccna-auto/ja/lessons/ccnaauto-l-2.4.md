@@ -1,12 +1,44 @@
 ---
 id: ccnaauto-l-2.4
 exam: ccna-auto
+exam_version: v1.1
 lang: ja
-title: "HTTP APIの一般的な応答コードを認識する"
-summary: "HTTPステータスに応じて要求、権限、再試行、サービス障害を見分けます。"
+objective_ids:
+- ccnaauto-2.4
+title: HTTP APIの一般的な応答コードを認識する
+summary: HTTPステータスに応じて要求、権限、再試行、サービス障害を見分けます。
+scenario: A network automation job receives different HTTP statuses while reading inventory and submitting a maintenance request. The operator
+  needs to decide whether to correct the request, check access, wait and retry, or investigate the service.
+sources:
+- url: https://developer.cisco.com/meraki/api-v1/errors/
+  title: Errors, Meraki Dashboard API v1
+  checked: 2026-12-19
+  expect:
+  - OK
+  - Too Many Requests
+- url: https://developer.cisco.com/docs/security-cloud-control/errors-and-troubleshooting/
+  title: Security Cloud Control API response codes and errors
+  checked: 2026-12-19
+  expect:
+  - Accepted
+  - No Content
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+origin: ai-draft
+status: draft
 ---
-## シナリオ
+:::brief シナリオ
 ネットワーク自動化ジョブはインベントリを読み、メンテナンス要求を送る途中で異なるHTTPステータスを受け取ります。オペレーターは要求を修正するか、アクセスを確認するか、待って再試行するか、サービスを調査するか判断する必要があります。ステータスコードは次の対応を絞り込みますが、操作固有の詳細はAPIドキュメントと応答ボディで確認します。
+:::
+
+:::predict 読み取り要求は機器配列を含む200を返し、その後の要求は文書化されたエラーボディを伴う429を返しました。どちらの応答を、どのように再試行すべきですか？
+200は読み取り成功として扱い、429はスロットリングとして扱います。文書化された待機時間またはバックオフの後に限り429を再試行し、要求範囲を保って即時再試行ループを避けます。
+:::
 
 ## 知っておくこと
 ### ステータスコードの分類から結果を推測する
@@ -68,19 +100,67 @@ HTTPステータスを受け取る前にHTTPクライアント自体が失敗す
 
 メンテナンス要求が202を返したら、機器変更済みと報告しません。文書化されたタスクIDを読み、最終状態を確認します。204ならAPI契約に従って成功と扱いますが、空の応答をJSONとして解析しません。400ではエラーボディを確認し、各フィールドを要求スキーマと比較します。
 
-## よくある誤り
+```oca-lab
+{
+  "id": "ccnaauto-2-4-http-response-path",
+  "type": "branch",
+  "title": "HTTP応答の判断手順",
+  "start": "ccnaauto-2-4-http-response-path-start",
+  "nodes": {
+    "ccnaauto-2-4-http-response-path-start": {
+      "prompt": "メンテナンス要求がタスク参照を含む202を返しました。変更完了として記録するか、状態の確認を続けるか判断してください。",
+      "choices": [
+        {
+          "label": "202は成功クラスなので、変更完了として記録する。",
+          "verdict": "avoid",
+          "outcome": "この対応は避ける",
+          "explain": "受付されたことは処理開始を示しますが、要求した変更の完了を示すものではありません。"
+        },
+        {
+          "label": "文書化されたタスク参照をたどり、最終状態を確認する。",
+          "verdict": "best",
+          "outcome": "次に取る最善の手順",
+          "explain": "タスクリソースが完了を示す根拠になります。最終結果が報告されるまで変更を保留にします。",
+          "next": "ccnaauto-2-4-http-response-path-followup"
+        }
+      ]
+    },
+    "ccnaauto-2-4-http-response-path-followup": {
+      "prompt": "その後、別の読み取り要求がAPIエラーボディを伴う429を返しました。クライアントはどうすべきですか？",
+      "choices": [
+        {
+          "label": "文書化された待機時間またはバックオフを適用し、操作ポリシーの範囲内で再試行する。",
+          "verdict": "best",
+          "outcome": "次に取る最善の手順",
+          "explain": "429はスロットリングを明示しています。再試行指示に従い、試行回数を上限付きで記録します。"
+        },
+        {
+          "label": "200が返るまで、要求をすぐに繰り返す。",
+          "verdict": "avoid",
+          "outcome": "この対応は避ける",
+          "explain": "スロットリング中に即時再試行すると負荷が増し、障害が長引くおそれがあります。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある誤り
 - すべての2xxを処理完了と考える。202は受付だけの場合があります。
 - ボディのない204をJSON解析する。デコード前に応答定義を確認します。
 - 401認証失敗と403認可拒否を混同する。先に認証を確認し、その後権限を確認します。
 - 要求を変えずに400を再試行する。無効値や形式を直します。
 - 429を即時再試行する。送信負荷を下げ、文書化された待機を適用します。
 - タイムアウトをHTTP 5xxや書き込み未実行の証拠とみなす。転送障害と操作の安全性を確認します。
+:::
 
-## 試験で確認すること
+:::exam-lens 試験で確認すること
 - 成功、リダイレクト、要求やクライアントの問題、サーバー問題に分類する。
 - ボディと処理完了の違いに基づき200、201、202、204を区別する。
 - 400、401、403、404、405、409、413、429、5xxの次の対応を選ぶ。
 - 再試行の前にAPI固有の応答説明とエラー詳細を使う。
+:::
 
 ## まとめ
 - ステータスコードは結果分類を示し、操作固有の意味はAPI契約に従います。

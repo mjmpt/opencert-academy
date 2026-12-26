@@ -1,12 +1,44 @@
 ---
 id: ccnaauto-l-4.3
 exam: ccna-auto
+exam_version: v1.1
 lang: ja
-title: "アプリケーションと通信経路を保護する"
-summary: "認証情報の保管方法やWebアプリケーションの保護策を選び、通信経路の各機器の役割を確認します。"
+objective_ids:
+- ccnaauto-4.8
+- ccnaauto-4.9
+- ccnaauto-4.10
+- ccnaauto-4.11
+- ccnaauto-4.12
+title: アプリケーションと通信経路を保護する
+summary: 認証情報の保管方法やWebアプリケーションの保護策を選び、通信経路の各機器の役割を確認します。
+scenario: A small Flask service reads device state and accepts approved change requests. Before deployment, the team must protect credentials
+  and data, limit web threats, understand the network path, and automate safe local setup with Bash.
+sources:
+- url: https://developer.cisco.com/docs/security-cloud-control/authentication/
+  title: Authentication, Cisco Security Cloud Control API
+  checked: 2026-12-19
+  expect:
+  - API keys, passwords, secrets, and tokens
+  - Never share your credentials
+- url: https://www.cisco.com/site/us/en/learn/topics/computing/what-is-devops.html
+  title: What Is DevOps? Cisco
+  checked: 2026-12-19
+  expect:
+  - CI/CD supports the objective
+  - frequent incremental updating
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+origin: ai-draft
+status: draft
 ---
-## シナリオ
+:::brief シナリオ
 小さなFlask serviceは機器状態を読み、承認済み変更要求を受け取ります。展開前に資格情報とdataを保護し、web脅威を制限し、network経路を理解し、安全なlocal setupをBashで自動化します。これらの制御は公開後の最終checkではなく設計と展開に組み込みます。
+:::
 
 ## 知っておくこと
 ### secretと機密dataをライフサイクル全体で保護する
@@ -62,7 +94,7 @@ local開発用Bash scriptはvirtual environmentを作り、必須設定を確認
 
 teamは変更をreviewし、CIでtestとsecurity checkを行い、小さな変更をdeployしてerror率とlatencyを監視します。health悪化時は文書化rollbackまたはforward-fixを実行します。結果を記録し次のiterationに反映します。これは実際のriskに合った制御を伴うDevOps feedback loopです。
 
-## よくある誤り
+:::warning よくある誤り
 - 環境変数を自動的に安全なsecret storageとみなす。
 - Git履歴、image、URL、shell出力にsecretを残す。
 - string連結でSQLやHTMLを作る。
@@ -71,13 +103,19 @@ teamは変更をreviewし、CIでtestとsecurity checkを行い、小さな変�
 - client指定proxy headerを信じるかbackendを直接公開する。
 - working directoryを決めつけ、command失敗を無視するBashを書く。
 - DevOpsをreview、test、変更管理の削除と解釈する。
+:::
 
-## 試験で確認すること
+:::exam-lens 試験で確認すること
 - secretを保護し、dataを適切に暗号化し、保存情報を最小化する。
 - XSS、SQL injection、CSRFを区別して対策を選ぶ。
 - firewall、DNS、load balancer、reverse proxyの役割を説明する。
 - Bashのquote、path、file、directory、環境変数を安全に使う。
 - DevOpsのfeedback、自動化、共同所有、段階的deliveryを説明する。
+:::
+
+:::predict Python ヘルパーは CSV 行からデバイス名を読み取り、コマンド文字列を組み立てます。テスト行の名前は「edge-west-02」です。スクリプトは期待どおりのコマンドを表示しますが、オプションのサイト欄が空の場合にヘルパーが末尾の 1 文字を削るため、デバイスがコマンドを拒否します。レビュー担当者はデバイス構文の変更を提案しますが、ネットワーク呼び出し前のテスト結果でも名前が切り詰められています。最も有力な診断は何ですか。どこを修正しますか？
+証拠から、問題はローカルの入力処理にあります。通信前に表示されたコマンドですでに名前が切り詰められています。デバイス構文は第一候補ではありません。CSV の解析または文字列の切り出しを修正し、オプション欄が空の場合と値を持つ場合のテストケースを追加します。デバイスに接続する前に、生成コマンドに完全なホスト名が含まれることをアサートします。
+:::
 
 ## まとめ
 - 資格情報はscopeを絞って保護、更新し、code、image、logから除きます。

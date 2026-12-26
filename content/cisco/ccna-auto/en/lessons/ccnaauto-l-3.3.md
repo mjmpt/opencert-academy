@@ -20,8 +20,9 @@ review: { expert: { by: "", date: "" }, second: { by: "", date: "" } }
 origin: ai-draft
 status: draft
 ---
-## Scenario
+:::brief Scenario
 Before a planned network change, an automation job creates a collaboration space, posts the approved change summary, and checks monitoring results. A separate security workflow may query policy or incident state. These actions touch different Cisco platforms and data types. The integration must request only the required permissions and avoid mixing collaboration content, telemetry, and security decisions.
+:::
 
 ## What you need to know
 ### Collaboration APIs support people and conversation workflows
@@ -65,7 +66,23 @@ For a change notification, first retrieve the approved change summary from the s
 
 Use sandbox or test tenant credentials for development. Test the denied-permission path, duplicate webhook, malformed payload, and rate-limit response. Verify that logs omit tokens and sensitive message or security content. In production, have an operator approve any policy change that the automation proposes unless the change workflow expressly permits automatic action.
 
-## Common pitfalls
+### Separate collaboration workflow from security state
+
+A change coordinator asks an automation job to create a Webex space, post an implementation notice, and confirm that a security event has been reviewed. The first draft uses one token and one generic “success” flag for all three actions. That design hides meaningful differences. A Webex API response can confirm a collaboration resource operation, while a security platform API has its own identity, resource model, and authorization. A message being posted does not establish that a security event was reviewed or that a policy decision was made.
+
+Build the workflow as explicit steps. Resolve the approved change ID and participant list. Create or locate the collaboration space using the documented Webex operation. Save its returned identifier, then post a message that contains only the operational details participants need. Separately query the security platform for the relevant event using its documented filters and permissions. If the platform returns an event identifier and status, preserve both. Do not copy sensitive event details into a broad collaboration space merely because the API returned them.
+
+The first competing explanation for a missing notification is that space creation failed. Check the response status and returned space ID before drawing that conclusion. If creation succeeded but posting returned an error, the failure is at the message operation. A 403 points toward permission or scope; a 429 points toward rate limiting; a timeout leaves the outcome uncertain. Before retrying a post after timeout, inspect the space or message history when the API supports a safe lookup. Otherwise use an approved correlation identifier or surface the uncertain state for an operator.
+
+Event delivery creates a separate evidence problem. A webhook may be delayed or repeated, so receiving the same event twice should not trigger duplicate remediation or duplicate announcements. Validate the event source using the documented mechanism, record its identifier, and make processing idempotent. If the event body is only a notification, fetch the current event state from the security platform before acting. The event may have changed since delivery, and event order may not match the order in which the system processes messages.
+
+Keep audit records scoped. Store service, operation, target ID, request ID, response status, and timestamp. Redact access tokens and avoid retaining personal or security details without a defined need. If the security lookup fails, the workflow can still create a collaboration space only if the change procedure allows that partial state. It must label the security check unresolved and prevent a message from claiming clearance. This is a workflow policy decision, not a transport success decision.
+
+:::predict A Webex space was created and the implementation notice posted. The security event lookup then timed out. The workflow currently marks the entire ticket “ready” because the collaboration calls returned success. What should the operator record and what must remain unresolved?
+Record the Webex operations as completed with their resource and request identifiers, and record the security lookup as unknown after timeout. Do not mark the ticket ready or claim the event was reviewed. Check the security platform's authoritative event state using the documented lookup before deciding whether the workflow may proceed.
+:::
+
+:::warning Common pitfalls
 - Using a personal developer token for a production Webex integration.
 - Assuming Webex, ThousandEyes, and security products share one permission model.
 - Posting sensitive change details into an unverified collaboration space.
@@ -73,13 +90,15 @@ Use sandbox or test tenant credentials for development. Test the denied-permissi
 - Acting on a security event without checking its source and context.
 - Ignoring rate limits shared by other applications using the same account.
 - Assuming correlated timestamps prove causation between a change and an alert.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
 - Match collaboration and security workflows to the relevant Cisco platform API.
 - Identify resource IDs, authorization, scope, and response validation requirements.
 - Distinguish event notification from retrieving current state.
 - Apply safe webhook processing, deduplication, and rate-limit handling.
 - Correlate observations across platforms without treating IDs or permissions as interchangeable.
+:::
 
 ## Summary
 - Webex APIs manage collaboration resources; security and monitoring services expose distinct data and operations.

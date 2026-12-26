@@ -20,8 +20,59 @@ review: { expert: { by: "", date: "" }, second: { by: "", date: "" } }
 origin: ai-draft
 status: draft
 ---
-## Scenario
+:::brief Scenario
 A network team wants its ticket service to learn about device reachability events without polling the controller every minute. The controller can send an HTTP notification to a registered endpoint, but the team must build a receiver that acknowledges quickly and handles repeated or delayed events safely. A webhook can reduce polling work, but it transfers responsibility for endpoint availability and event handling to the receiving system.
+:::
+
+:::predict The receiver log shows three deliveries with the same event identifier after a slow ticket database write. The sender expects a response in under two seconds and retries on failure. What should the receiver do?
+Validate and durably enqueue the event, return the required success response promptly, and make downstream ticket processing idempotent by recording the event identifier.
+:::
+
+```oca-lab
+{
+  "id": "ccnaauto-2-2-webhook-triage",
+  "type": "branch",
+  "title": "Webhook receiver triage",
+  "start": "ccnaauto-2-2-webhook-triage-start",
+  "nodes": {
+    "ccnaauto-2-2-webhook-triage-start": {
+      "prompt": "A reachability webhook arrives twice. The receiver took 2.4 seconds to respond, and the ticket store is intermittently slow. Choose the first operational response.",
+      "choices": [
+        {
+          "label": "Persist the event identifier to a durable queue and acknowledge promptly.",
+          "verdict": "best",
+          "outcome": "Best next step",
+          "explain": "A durable handoff protects the event while the receiver responds quickly. Continue processing asynchronously with duplicate detection.",
+          "next": "ccnaauto-2-2-webhook-triage-followup"
+        },
+        {
+          "label": "Increase the sender retry count and let the request wait for the ticket write.",
+          "verdict": "avoid",
+          "outcome": "Avoid this response",
+          "explain": "Longer synchronous work increases timeout risk and duplicates. Keep the receiver responsive and move durable processing behind the acknowledgement."
+        }
+      ]
+    },
+    "ccnaauto-2-2-webhook-triage-followup": {
+      "prompt": "Record the event identifier and compare delivery timestamps with the receiver acknowledgement log. Which processing safeguard is required before creating a ticket?",
+      "choices": [
+        {
+          "label": "Create a ticket for every delivery because retries prove distinct events.",
+          "verdict": "avoid",
+          "outcome": "Avoid this response",
+          "explain": "A retry can carry the same event. Creating a ticket for every delivery duplicates work."
+        },
+        {
+          "label": "Make ticket creation idempotent using the stored event identifier.",
+          "verdict": "best",
+          "outcome": "Best next step",
+          "explain": "A stable event identifier lets the worker recognize a redelivery and avoid a second ticket."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## What you need to know
 ### A webhook is a callback request triggered by an event
@@ -83,19 +134,21 @@ def receive_event():
 
 Test the receiver from the controller's network path. Send a documented test event, verify the expected acknowledgement, confirm the payload was stored once, and check that a duplicate does not duplicate downstream work. Test an invalid payload, unavailable storage, expired TLS certificate, and a slow receiver. Monitor the configured subscription after deployment because sustained delivery failures can cause some products to disable a receiver.
 
-## Common pitfalls
+:::warning Common pitfalls
 - Replacing polling with a webhook and assuming every event will be delivered exactly once. Handle retries, duplicates, and gaps.
 - Performing a long workflow before replying. Store or enqueue the event and acknowledge within the documented limit.
 - Trusting the event payload as current state. Confirm live device state before taking action.
 - Testing endpoint reachability only from a laptop. Verify routing, DNS, TLS, and firewall access from the publisher.
 - Returning success before persisting the event. A receiver crash can lose acknowledged work.
 - Letting a callback directly change production configuration. Validate input and apply separate authorization and change controls.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
 - Distinguish event-driven webhook callbacks from client polling.
 - Identify publisher, subscription, callback endpoint, payload, and acknowledgement roles.
 - Explain why retries require idempotent handling and why delayed events need state checks.
 - Select receiver checks for connectivity, TLS, payload validation, response timing, and health monitoring.
+:::
 
 ## Summary
 - A webhook is an HTTP callback sent after a subscribed event.

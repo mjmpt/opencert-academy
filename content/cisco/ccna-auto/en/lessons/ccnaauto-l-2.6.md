@@ -20,8 +20,59 @@ review: { expert: { by: "", date: "" }, second: { by: "", date: "" } }
 origin: ai-draft
 status: draft
 ---
-## Scenario
+:::brief Scenario
 An automation script receives a response that has a successful status but does not contain the device data it expected. The operator must inspect the full HTTP response to determine whether the API returned an empty result, an asynchronous task reference, an unexpected media type, or a structured error. Reading only the status code is not enough to decide what the client should do next.
+:::
+
+:::predict A Catalyst Center change call returns HTTP 202 and JSON containing a task identifier, but no final device state. What does the client do next?
+Treat 202 as accepted work, extract the documented task identifier, and query the task resource until it reaches a final state before reporting the change as complete.
+:::
+
+```oca-lab
+{
+  "id": "ccnaauto-2-6-response-inspection",
+  "type": "branch",
+  "title": "Inspect the full HTTP response",
+  "start": "ccnaauto-2-6-response-inspection-start",
+  "nodes": {
+    "ccnaauto-2-6-response-inspection-start": {
+      "prompt": "An API client reports success but cannot find device data. The captured response is HTTP 200, Content-Type application/json, with a task identifier in the JSON body.",
+      "choices": [
+        {
+          "label": "Assume the device list is empty because the status is 200.",
+          "verdict": "avoid",
+          "outcome": "Avoid this response",
+          "explain": "The task identifier indicates the body needs interpretation under the documented operation contract."
+        },
+        {
+          "label": "Read the documented task reference and inspect its state resource.",
+          "verdict": "best",
+          "outcome": "Best next step",
+          "explain": "The response body points to asynchronous work. Follow that reference before deciding whether device data is absent.",
+          "next": "ccnaauto-2-6-response-inspection-followup"
+        }
+      ]
+    },
+    "ccnaauto-2-6-response-inspection-followup": {
+      "prompt": "A later response has status 204 and no body. Which parsing behavior fits this evidence?",
+      "choices": [
+        {
+          "label": "Run the JSON decoder and treat its parse error as an API failure.",
+          "verdict": "avoid",
+          "outcome": "Avoid this response",
+          "explain": "A 204 response has no content to decode; a parser error would be a client handling defect."
+        },
+        {
+          "label": "Handle the response as bodyless and skip JSON decoding.",
+          "verdict": "best",
+          "outcome": "Best next step",
+          "explain": "The status and empty body agree. Continue according to the endpoint contract without parsing JSON."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## What you need to know
 ### An HTTP/1.1 response has a status line, headers, and optional body
@@ -80,19 +131,21 @@ if status >= 400:
 
 Production code should use the API's actual header names and schema. Check for redirects if the client follows them automatically, and do not log sensitive body content. For a task-based operation, extract the documented task identifier and poll the task resource according to its contract. For a normal device-list GET, confirm that the top-level response contains the expected collection and that pagination is complete.
 
-## Common pitfalls
+:::warning Common pitfalls
 - Looking only at the status code and ignoring task identifiers or error details in the body.
 - Parsing every body as JSON without checking `Content-Type` or whether a body exists.
 - Treating HTTP 200 with an empty collection as a failed transport. Check the filter and scope.
 - Treating HTTP 202 as completed work. Follow the task state until it reaches a final result.
 - Ignoring request IDs and retry headers that can support diagnosis or safe retry timing.
 - Logging the full body when it contains credentials, personal data, or sensitive device configuration.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
 - Identify the status line, response headers, and body in a response sample.
 - Use content type and status to determine how to parse or whether a body exists.
 - Distinguish a normal resource body, an empty success, an asynchronous task, and an error payload.
 - Combine code, headers, and body details to select the next client action.
+:::
 
 ## Summary
 - The status line gives the broad result, while headers and body provide context and operation data.

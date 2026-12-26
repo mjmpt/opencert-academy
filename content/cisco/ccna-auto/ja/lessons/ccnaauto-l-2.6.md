@@ -1,12 +1,45 @@
 ---
 id: ccnaauto-l-2.6
 exam: ccna-auto
+exam_version: v1.1
 lang: ja
-title: "HTTP応答のステータス、ヘッダー、ボディを解釈する"
-summary: "HTTP応答の各部分を読み、データ、非同期タスク、空の結果、エラーを見分けます。"
+objective_ids:
+- ccnaauto-2.6
+title: HTTP応答のステータス、ヘッダー、ボディを解釈する
+summary: HTTP応答の各部分を読み、データ、非同期タスク、空の結果、エラーを見分けます。
+scenario: An automation script receives a response that has a successful status but does not contain the device data it expected. The operator
+  must inspect the full HTTP response to determine whether the API returned an empty result, an asynchronous task reference, an unexpected media
+  type, or a structured error.
+sources:
+- url: https://developer.cisco.com/docs/catalyst-center/2-3-7-5/api-quick-start/
+  title: API Quick Start, Cisco Catalyst Center
+  checked: 2026-12-19
+  expect:
+  - task-based response architecture
+  - GET requests are in JSON format
+- url: https://www.rfc-editor.org/rfc/rfc9112.html
+  title: RFC 9112, HTTP/1.1 message syntax
+  checked: 2026-12-19
+  expect:
+  - status-line
+  - response to a HEAD request
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+origin: ai-draft
+status: draft
 ---
-## シナリオ
+:::brief シナリオ
 自動化スクリプトは成功ステータスの応答を受け取ったものの、期待した機器データがありません。オペレーターは完全なHTTP応答を確認し、空の結果、非同期タスク参照、予期しないメディアタイプ、構造化エラーのどれかを判断します。ステータスコードだけでは、クライアントの次の処理は決められません。
+:::
+
+:::predict Catalyst Centerの変更呼び出しがHTTP 202とタスク識別子を含むJSONを返しましたが、最終的な機器状態は含まれていません。クライアントは次に何をしますか？
+202を処理が受理された状態として扱い、文書化されたタスク識別子を取り出します。タスクリソースを最終状態になるまで確認してから、変更完了を報告します。
+:::
 
 ## 知っておくこと
 ### HTTP/1.1の応答はステータス行、ヘッダー、任意のボディから成る
@@ -65,19 +98,67 @@ if status >= 400:
 
 本番コードでは実APIのヘッダー名とスキーマを使います。クライアントが自動でリダイレクトを追う場合は動作を確認し、機密ボディをログに出しません。タスクベース操作では、文書化された識別子を取り出し、契約に沿ってタスクリソースを確認します。通常の機器一覧GETでは、想定コレクションとページング完了を確認します。
 
-## よくある誤り
+```oca-lab
+{
+  "id": "ccnaauto-2-6-response-inspection",
+  "type": "branch",
+  "title": "HTTP応答全体を確認する",
+  "start": "ccnaauto-2-6-response-inspection-start",
+  "nodes": {
+    "ccnaauto-2-6-response-inspection-start": {
+      "prompt": "APIクライアントは成功を報告しましたが、機器データが見つかりません。記録された応答はHTTP 200、Content-Typeはapplication/jsonで、JSONボディにタスク識別子が含まれています。",
+      "choices": [
+        {
+          "label": "ステータスが200なので、機器一覧は空だと判断する。",
+          "verdict": "avoid",
+          "outcome": "この対応は避ける",
+          "explain": "タスク識別子が示すとおり、文書化された操作仕様に従ってボディを解釈する必要があります。"
+        },
+        {
+          "label": "文書化されたタスク参照を読み取り、状態リソースを確認する。",
+          "verdict": "best",
+          "outcome": "次に取る最善の手順",
+          "explain": "応答ボディは非同期処理を示しています。機器データが存在しないと判断する前に、その参照先を確認します。",
+          "next": "ccnaauto-2-6-response-inspection-followup"
+        }
+      ]
+    },
+    "ccnaauto-2-6-response-inspection-followup": {
+      "prompt": "後続の応答はステータス204で、ボディがありません。この情報に合う解析方法はどれですか？",
+      "choices": [
+        {
+          "label": "JSONデコーダーを実行し、解析エラーをAPI障害として扱う。",
+          "verdict": "avoid",
+          "outcome": "この対応は避ける",
+          "explain": "204応答にはデコードする内容がありません。パーサーエラーはクライアント側の処理不備を示します。"
+        },
+        {
+          "label": "ボディなしの応答として処理し、JSONデコードを省略する。",
+          "verdict": "best",
+          "outcome": "次に取る最善の手順",
+          "explain": "ステータスと空のボディは一致しています。JSONを解析せず、エンドポイント仕様に沿って処理を続けます。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある誤り
 - ステータスだけ見て、ボディ中のタスク識別子やエラー詳細を無視する。
 - `Content-Type` やボディの有無を確認せず、すべてJSONとして解析する。
 - 空の200コレクションを転送失敗と考える。フィルターと範囲を調べます。
 - 202を処理完了と扱う。最終状態までタスクを確認します。
 - 診断や安全な再試行に役立つリクエストIDや再試行ヘッダーを無視する。
 - 認証情報、個人情報、機密設定を含むボディ全体をログに出す。
+:::
 
-## 試験で確認すること
+:::exam-lens 試験で確認すること
 - 応答例からステータス行、ヘッダー、ボディを特定する。
 - コンテンツ形式とステータスで、解析方法とボディの有無を判断する。
 - 通常のリソースボディ、空の成功、非同期タスク、エラーペイロードを区別する。
 - ステータス、ヘッダー、ボディを組み合わせて次の動作を決める。
+:::
 
 ## まとめ
 - ステータス行が大まかな結果を示し、ヘッダーとボディが文脈や操作データを提供します。

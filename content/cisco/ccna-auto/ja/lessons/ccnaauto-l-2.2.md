@@ -1,12 +1,45 @@
 ---
 id: ccnaauto-l-2.2
 exam: ccna-auto
+exam_version: v1.1
 lang: ja
-title: "イベント駆動ワークフローにWebhookを使う"
-summary: "Webhook通知の受信、応答、重複処理、状態確認を学びます。"
+objective_ids:
+- ccnaauto-2.2
+title: イベント駆動ワークフローにWebhookを使う
+summary: Webhook通知の受信、応答、重複処理、状態確認を学びます。
+scenario: A network team wants its ticket service to learn about device reachability events without polling the controller every minute. The controller
+  can send an HTTP notification to a registered endpoint, but the team must build a receiver that acknowledges quickly and handles repeated or
+  delayed events safely.
+sources:
+- url: https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/Catalyst-Center-Platform-Documentation/3-3-x/user-guide/cisco-catalyst-center-platform-ug-3-3-x/b-dnac-platform-ug-3-3-x-chapter-0111/t_work_with_event_notifications.html
+  title: Configure event notifications, Cisco Catalyst Center Platform 3.3.x
+  checked: 2026-12-23
+  expect:
+  - rest api endpoint
+  - webhook
+- url: https://developer.cisco.com/meraki/webhooks/introduction/
+  title: Meraki webhooks and sample webhook schemas
+  checked: 2026-12-19
+  expect:
+  - Webhook receivers must respond in under 2 seconds
+  - maximum of three attempts total
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+origin: ai-draft
+status: draft
 ---
-## シナリオ
+:::brief シナリオ
 ネットワークチームは、コントローラーへ毎分ポーリングせず、機器の到達性イベントをチケットサービスに知らせたいと考えています。コントローラーは登録済みエンドポイントへHTTP通知を送れますが、受信側には素早い応答と重複、遅延イベントへの安全な対処が必要です。Webhookでポーリングの負荷は減りますが、受信側システムがエンドポイント可用性とイベント処理を担います。
+:::
+
+:::predict チケットデータベースへの書き込みが遅れた後、受信側ログには同じイベントIDの配信が3回記録されています。送信側は2秒未満の応答を期待し、失敗時に再試行します。受信側はどうすべきですか？
+イベントを検証して永続キューに格納し、必要な成功応答を速やかに返します。イベントIDを記録し、後続のチケット処理を冪等にします。
+:::
 
 ## 知っておくこと
 ### Webhookはイベント発生時に送るコールバック
@@ -68,19 +101,67 @@ def receive_event():
 
 コントローラーのネットワーク経路から受信側をテストします。文書化されたテストイベントを送り、期待する応答を確認し、ペイロードが一度だけ保存され、重複で後続処理が重ならないことを確認します。無効なペイロード、ストレージ停止、期限切れTLS証明書、遅い受信側もテストします。継続的な配信失敗で一部製品が受信側を無効化する場合があるため、デプロイ後も購読を監視します。
 
-## よくある誤り
+```oca-lab
+{
+  "id": "ccnaauto-2-2-webhook-triage",
+  "type": "branch",
+  "title": "Webhook受信側のトリアージ",
+  "start": "ccnaauto-2-2-webhook-triage-start",
+  "nodes": {
+    "ccnaauto-2-2-webhook-triage-start": {
+      "prompt": "到達性Webhookが2回届きました。受信側の応答には2.4秒かかり、チケット保存先の応答も断続的に遅くなっています。最初に取る運用対応を選んでください。",
+      "choices": [
+        {
+          "label": "イベント識別子を永続キューに保存し、速やかに応答する。",
+          "verdict": "best",
+          "outcome": "次に取る最善の手順",
+          "explain": "永続性のある引き渡しにより、受信側が速やかに応答しながらイベントを保護できます。重複を検出しつつ、非同期で処理を続けます。",
+          "next": "ccnaauto-2-2-webhook-triage-followup"
+        },
+        {
+          "label": "送信側の再試行回数を増やし、チケット書き込みが終わるまで要求を待たせる。",
+          "verdict": "avoid",
+          "outcome": "この対応は避ける",
+          "explain": "同期処理を長引かせると、タイムアウトと重複のリスクが高まります。受信側の応答を速く保ち、永続化を伴う処理は応答後に回します。"
+        }
+      ]
+    },
+    "ccnaauto-2-2-webhook-triage-followup": {
+      "prompt": "イベント識別子を記録し、配信時刻を受信側の応答ログと比較します。チケット作成前に必要な処理上の保護策は何ですか？",
+      "choices": [
+        {
+          "label": "再試行は別イベントの証拠なので、配信ごとにチケットを作成する。",
+          "verdict": "avoid",
+          "outcome": "この対応は避ける",
+          "explain": "再試行で同じイベントが届くことがあります。配信ごとにチケットを作成すると、作業が重複します。"
+        },
+        {
+          "label": "保存したイベント識別子を使い、チケット作成を冪等にする。",
+          "verdict": "best",
+          "outcome": "次に取る最善の手順",
+          "explain": "安定したイベント識別子があれば、ワーカーは再配信を認識し、2つ目のチケット作成を防げます。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある誤り
 - ポーリングをWebhookへ置き換えれば各イベントが一度だけ届くと考える。再試行、重複、欠落に対処します。
 - 応答前に長いワークフローを実行する。イベントを保存またはキュー投入し、文書化された制限内に応答します。
 - イベントペイロードを現在状態として信頼する。操作前に機器の実状態を確認します。
 - ノートPCからの到達性だけを確認する。送信元からの経路、DNS、TLS、ファイアウォールを検証します。
 - イベントを永続化する前に成功応答を返す。受信側のクラッシュで処理を失う可能性があります。
 - コールバックに本番設定を直接変更させる。入力を検証し、別途認可と変更統制を適用します。
+:::
 
-## 試験で確認すること
+:::exam-lens 試験で確認すること
 - イベント駆動のWebhookとクライアントポーリングを区別する。
 - 送信元、購読、コールバックエンドポイント、ペイロード、応答の役割を特定する。
 - 再試行に冪等処理が必要な理由と、遅延イベントで状態確認が必要な理由を説明する。
 - 接続、TLS、ペイロード検証、応答時間、稼働監視に必要な受信側確認を選ぶ。
+:::
 
 ## まとめ
 - Webhookは購読イベント後に送られるHTTPコールバックです。

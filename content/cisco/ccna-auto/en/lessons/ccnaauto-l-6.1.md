@@ -20,8 +20,9 @@ review: { expert: { by: "", date: "" }, second: { by: "", date: "" } }
 origin: ai-draft
 status: draft
 ---
-## Scenario
+:::brief Scenario
 An automation host can contact its controller but cannot reach devices at a remote site. The diagram shows access switches, VLANs, a router, a firewall, and a management subnet. The engineer must trace the path from the automation host to a device, using Layer 2 membership, IP addressing, routing, and the intended management plane.
+:::
 
 ## What you need to know
 ### MAC addresses and VLANs identify local forwarding context
@@ -68,7 +69,7 @@ For a management reachability issue, compare the automation host address and pre
 
 Use a hop-by-hop method rather than changing credentials when no TCP connection reaches the endpoint. Record the source address observed at each routed boundary, especially if NAT is present. If API access works but a configuration task cannot reach a device, the controller's own management path may be different from the automation host's path. Validate both paths.
 
-## Common pitfalls
+:::warning Common pitfalls
 - Treating MAC addresses as globally routed identifiers.
 - Assuming an active switch port guarantees correct VLAN membership.
 - Ignoring the return route or firewall state when tracing one direction.
@@ -76,13 +77,40 @@ Use a hop-by-hop method rather than changing credentials when no TCP connection 
 - Confusing firewall filtering, routing, load balancing, and proxying.
 - Treating a topology line crossing as a connection without a junction symbol.
 - Assuming management-plane access proves data-plane forwarding works.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
 - Explain MAC learning, VLAN segmentation, and trunking context.
 - Interpret IP addresses, prefixes, gateways, and routes in a path.
 - Distinguish switch, router, firewall, and load balancer roles.
 - Trace a topology and identify likely failure boundaries.
 - Separate management, control, and data plane behavior.
+:::
+
+:::predict A device at 10.44.18.27/24 is reachable from a laptop in VLAN 318 but not from the automation host in VLAN 410. The host can reach its gateway at 10.44.10.1. The router has a route to 10.44.18.0/24, and the firewall log shows no session for the attempted SSH connection. A teammate proposes changing the device mask; another says inspect the switch trunk. Which check best separates these explanations?
+The existing route and absent firewall session make source-side forwarding or policy the immediate gap. First verify the automation host route, chosen source address, and VLAN 410 gateway path, then check whether the router forwards that source toward the firewall and whether policy should permit TCP 22. The device mask is not supported as the cause because a host in VLAN 318 already reaches it and its address belongs to the stated /24.
+:::
+
+## Decision lab
+
+```oca-lab
+{
+  "id": "ccnaauto-6-1-vlan-path-branch",
+  "type": "branch",
+  "title": "Trace the management path",
+  "start": "source",
+  "nodes": {
+    "source": {"prompt": "The host in VLAN 410 reaches 10.44.10.1, but the firewall has no SSH session. What evidence should you collect first?", "choices": [
+      {"label": "Check the host route, selected source address, and gateway forwarding path", "verdict": "best", "outcome": "Source path tested", "explain": "Gateway reachability proves only the local hop; source selection and onward forwarding remain unverified.", "next": "policy"},
+      {"label": "Change the target device mask to match VLAN 410", "verdict": "avoid", "outcome": "Unjustified endpoint change", "explain": "The device is in its stated /24 and already reachable from VLAN 318, so this change lacks supporting evidence."}
+    ]},
+    "policy": {"prompt": "Routing sends the host source toward the firewall, but policy has no rule for this management flow. What is the safe resolution?", "choices": [
+      {"label": "Permit all traffic from VLAN 410 to the device subnet", "verdict": "avoid", "outcome": "Scope too broad", "explain": "The evidence supports a specific management flow, not unrestricted access from the whole VLAN."},
+      {"label": "Request a narrowly scoped, approved SSH rule for the required source and device, then verify return traffic", "verdict": "best", "outcome": "Bounded path restored", "explain": "The rule matches the observed path and preserves least privilege while checking the response route."}
+    ]}
+  }
+}
+```
 
 ## Summary
 - VLAN and MAC learning govern local Layer 2 forwarding.

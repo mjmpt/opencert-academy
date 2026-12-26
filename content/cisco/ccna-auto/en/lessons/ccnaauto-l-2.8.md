@@ -20,8 +20,9 @@ review: { expert: { by: "", date: "" }, second: { by: "", date: "" } }
 origin: ai-draft
 status: draft
 ---
-## Scenario
+:::brief Scenario
 An operations portal needs to show current device inventory, ask a controller to deploy a template, and notify a service desk when a collaboration event occurs. These needs involve different interaction patterns. The portal should not treat every endpoint as a simple read, nor should it hold a browser request open for a long-running task.
+:::
 
 ## What you need to know
 ### REST describes resources and their representations
@@ -70,7 +71,23 @@ For a controller change that returns an asynchronous task, structure the client 
 
 For a user-facing inventory page, a synchronous `GET` can be appropriate if the controller responds within the page's latency budget. If a full inventory export takes several minutes, submit an export job and let the portal show progress. For a “new message” notification, a webhook avoids repeatedly asking the service whether anything changed. The service still needs a recovery process for missed notifications, such as a periodic reconciliation using a documented list operation.
 
-## Common pitfalls
+### Ticket evidence and competing explanations
+
+A campus operations ticket says that a template deployment returned HTTP 202, but the access point still shows its previous profile. The portal team argues that the controller API failed because the visible state did not change. The automation engineer argues that the request succeeded because the response was accepted. Both readings overstate what the evidence proves. The status code and task reference show that the controller accepted work for processing. They do not prove that the task completed or that the intended resource changed.
+
+The first diagnostic step is to preserve the task identifier and query the documented task resource. If the task is still running, the stale profile is consistent with normal asynchronous processing. If the task is terminal and reports a validation failure, the cause is the payload or a policy constraint. If the task reports success but a resource GET still shows the old profile, verify that the GET addresses the same device and profile scope. A cached portal view is another explanation, but it should be checked only after the authoritative API state. These checks resolve the disagreement by separating acceptance, execution, and observed resource state.
+
+A different ticket involves repeated creation of duplicate maintenance records after a client timeout. The team initially blames unreliable REST behavior. The stronger explanation is an uncertain write outcome: the server may have completed the POST while the response was lost. Retrying an operation is not automatically safe merely because the client did not receive a response. An idempotency key, a request correlation identifier, or a follow-up lookup can establish whether the first operation created a record. If the API does not provide such a facility, the workflow should stop for reconciliation rather than silently submit another create request.
+
+An event notification can also be confused with completion. A webhook that reports a configuration event is a separate delivery from the original call. A callback can be delayed, repeated, or arrive after a later event. Record the event identifier, validate the documented signature or source, and read current state when ordering matters. A webhook handler should acknowledge quickly and queue work; it should not hold the provider connection while a long controller task runs.
+
+When choosing a pattern, state what the caller needs to know and when. A synchronous resource read fits a bounded inventory query. An asynchronous task fits work with uncertain duration. RPC is useful when the contract is a named operation with defined arguments, while REST describes resource interaction. These dimensions can overlap: a REST POST can start an asynchronous task. The operation contract, response semantics, and failure recovery decide the design.
+
+:::predict A portal sent a documented REST POST to deploy a template and received HTTP 202 with a task URL. Two minutes later the device still shows its old profile. The portal team says the API failed, while the script owner says deployment is complete. What evidence should settle the ticket, and what does the 202 response establish?
+A 202 response establishes acceptance for processing, not successful deployment. Query the returned task URL until it reaches a documented terminal state, then read the exact device and profile resource to verify the resulting configuration. If the task failed, retain its error details. If it succeeded but state is unchanged, check target identity and scope before blaming cache or retrying the write.
+:::
+
+:::warning Common pitfalls
 - Treating REST and RPC as transport names instead of interface models.
 - Assuming every HTTP `POST` creates a resource or is safe to repeat.
 - Reporting an asynchronous request as complete when it only returned a task reference.
@@ -78,14 +95,16 @@ For a user-facing inventory page, a synchronous `GET` can be appropriate if the 
 - Assuming a synchronous timeout means that a write did not happen.
 - Trusting webhook payloads without authenticating the sender or validating the schema.
 - Treating REST, RPC, synchronous, and asynchronous as mutually exclusive labels.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
 - Distinguish resource-oriented REST from procedure-oriented RPC.
 - Identify when HTTP method and resource semantics must be checked in the API reference.
 - Explain caller waiting in synchronous calls and task tracking in asynchronous calls.
 - Interpret a task ID or acceptance response as a cue to check operation status.
 - Select polling or event notifications based on the documented interface and workload.
 - Recognize duplicate delivery, uncertain timeouts, and safe retry concerns.
+:::
 
 ## Summary
 - REST organizes access around resources and representations; RPC exposes named operations.

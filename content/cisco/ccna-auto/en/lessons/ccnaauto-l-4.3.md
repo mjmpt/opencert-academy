@@ -20,8 +20,9 @@ review: { expert: { by: "", date: "" }, second: { by: "", date: "" } }
 origin: ai-draft
 status: draft
 ---
-## Scenario
+:::brief Scenario
 A Flask service reads inventory and accepts an approved change request. It will run in a container behind a reverse proxy and firewall. The team must keep API credentials out of the image, protect user input and stored data, and provide a safe script for local development. These controls belong in design and deployment, not as a final checklist after the application is already exposed.
+:::
 
 ## What you need to know
 ### Protect secrets and sensitive data through their lifecycle
@@ -77,7 +78,7 @@ For local development, a Bash script creates a virtual environment, checks requi
 
 The team reviews changes, runs tests and security checks in CI, deploys a small change, and watches error rate and latency. If health degrades, it follows a documented rollback or forward-fix process. The operator records the outcome and feeds the evidence into the next iteration. This is a DevOps feedback loop with controls tied to the actual risk.
 
-## Common pitfalls
+:::warning Common pitfalls
 - Treating environment variables as automatically secure storage.
 - Leaving secrets in Git history, images, URLs, or shell output.
 - Using string concatenation to build SQL or HTML.
@@ -86,13 +87,19 @@ The team reviews changes, runs tests and security checks in CI, deploys a small 
 - Trusting client-supplied proxy headers or exposing the backend directly.
 - Writing Bash scripts that assume a working directory or ignore failed commands.
 - Interpreting DevOps as removal of review, test, and change controls.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
 - Protect secrets, encrypt data appropriately, and minimize stored information.
 - Distinguish XSS, SQL injection, and CSRF and select a suitable control.
 - Explain firewall, DNS, load balancer, and reverse proxy roles.
 - Use Bash quoting, paths, files, directories, and environment variables safely.
 - Describe DevOps feedback, automation, shared ownership, and incremental delivery.
+:::
+
+:::predict A Python helper reads a device name from a CSV row and builds a command string. For the test row, the name is “edge-west-02”. The script prints the expected command, yet the device rejects it because the helper strips the final character when the optional site field is empty. A reviewer suggests changing the device syntax; the test report shows the same truncated name before any network call. What is the strongest diagnosis, and where should the correction be made?
+The evidence locates the defect in local input handling: the name is already truncated in the printed command before transport. The device syntax is not the leading explanation. Correct the CSV parsing or string slicing, add cases for empty and populated optional fields, and assert the complete hostname in the generated command before any device interaction.
+:::
 
 ## Summary
 - Keep credentials scoped, protected, rotated, and out of code, images, and logs.

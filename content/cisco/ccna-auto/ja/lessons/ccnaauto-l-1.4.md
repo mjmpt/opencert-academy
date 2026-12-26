@@ -1,12 +1,41 @@
 ---
 id: ccnaauto-l-1.4
 exam: ccna-auto
+exam_version: v1.1
 lang: ja
-title: "ネットワーク自動化に適した開発手法を選ぶ"
-summary: "ウォーターフォール、アジャイル、リーンの特徴を比べ、要件や変更リスクに応じて使い分けます。"
+objective_ids:
+- ccnaauto-1.4
+title: ネットワーク自動化に適した開発手法を選ぶ
+summary: ウォーターフォール、アジャイル、リーンの特徴を比べ、要件や変更リスクに応じて使い分けます。
+scenario: An operations group must automate branch onboarding before a scheduled hardware refresh. Requirements are partly known, security review
+  is mandatory, and pilot sites will reveal missing details. The delivery lead must choose a way to plan the work without delaying feedback until
+  every branch is complete.
+sources:
+- url: https://developer.cisco.com/docs/network-automation-delivery-model/development-process/
+  title: Development process, Network Automation Delivery Model
+  checked: 2026-12-19
+  expect:
+  - Focusing on an agile software development methodology
+  - Waterfall
+- url: https://www.cisco.com/site/us/en/learn/topics/computing/what-is-devops.html
+  title: What is DevOps?
+  checked: 2026-12-19
+  expect:
+  - CI/CD supports the objective
+  - frequent incremental updating
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+origin: ai-draft
+status: draft
 ---
-## シナリオ
+:::brief シナリオ
 運用グループは、予定されたハードウェア更新までに拠点の導入を自動化する必要があります。要件の一部は決まっていますが、セキュリティレビューは必須で、試験導入で不足が見つかる可能性があります。納品責任者は、すべての拠点が完了するまでフィードバックを待たずに進める方法を選びます。手法は作業、コンプライアンス、チームの経験、変更の速さに合う場合に有効です。
+:::
 
 ## 知っておくこと
 ### ウォーターフォールは工程を順番に進める
@@ -57,19 +86,25 @@ summary: "ウォーターフォール、アジャイル、リーンの特徴を�
 
 試験導入の後、運用担当者と結果をレビューします。生成されたプレビューは分かりやすいか、誤ったインベントリを検出できたか、メンテナンス中にロールバック手順を使えるかを確認します。判断を記録し、次の段階を更新します。試験導入後に要件が安定したら、その後のデプロイ工程を承認ゲート付きの固定手順にすることもできます。不確実性の変化に合わせて計画方法を変えられます。
 
-## よくある誤り
+:::warning よくある誤り
 - ウォーターフォールを無計画または未検証の作業と同一視する。これは工程を段階化する計画方法であり、実装中のテストやレビューも可能です。
 - 短い会議を開くだけでアジャイルと呼ぶ。動作する小さな納品と、優先順位に反映されるフィードバックが必要です。
 - リーンを、すべてのレビューを削る目標と考える。安全でない変更を防ぐ統制は維持し、不要な遅れを減らします。
 - 忙しさを示すために同時作業を増やす。作業中の項目が多すぎると待ち時間が伸び、納品が遅れることがあります。
 - オペレーターに見せる前に自動化基盤全体を完成させる。小さなプレビューで早く前提を確認できます。
 - ネットワークプロジェクトの全作業に同じ方法を適用する。安定した承認工程と不確実な実装詳細では、別の計画方法が必要な場合があります。
+:::
 
-## 試験で確認すること
+:::exam-lens 試験で確認すること
 - ウォーターフォールの段階的な計画と、アジャイルの反復型納品やフィードバックを比較する。
 - 価値、無駄、待ち行列、継続的改善など、リーンの考え方を認識する。
 - 要件、承認、不確実性、運用リスクに手法の特徴を合わせる。
 - 手法を組み合わせながら、必須の変更統制を保つ場面を特定する。
+:::
+
+:::predict 拠点オンボーディング計画には承認済みセキュリティ要件がありますが、パイロットサイト `north-03` で管理サブネットが文書化済みのローカルサービスと競合すると分かりました。必須の承認ゲートを維持しながら、この証拠に最も適切に対処するデリバリー方法は何ですか？
+調査と実装を短いレビュー可能な単位で進め、サブネット競合を要件変更として記録し、セキュリティと本番の承認ゲートを維持します。パイロットで得た証拠に基づき次の単位を調整できますが、レビューを省略したり未検証の回避策を適用したりする権限にはなりません。
+:::
 
 ## まとめ
 - ウォーターフォールは作業を大工程に分けて順に計画し、安定した範囲や正式な引き継ぎに適します。

@@ -1,12 +1,39 @@
 ---
 id: ccnaauto-l-1.7
 exam: ccna-auto
+exam_version: v1.1
 lang: ja
-title: "バージョン管理で自動化変更を管理する"
-summary: "履歴、差分、ブランチを使って変更を追跡し、レビューや復旧に備えます。"
+objective_ids:
+- ccnaauto-1.7
+title: バージョン管理で自動化変更を管理する
+summary: 履歴、差分、ブランチを使って変更を追跡し、レビューや復旧に備えます。
+scenario: Two engineers are updating the same branch template. One change improves address validation, while the other adjusts a routing policy.
+  The team needs to see who changed each value, review both changes, and restore a known configuration if the combined result fails validation.
+sources:
+- url: https://netascode.cisco.com/docs/labs/vxlan/reference/understanding-git
+  title: A brief look at Git, Network as Code
+  checked: 2026-12-19
+  expect:
+  - track changes
+  - revert changes to the data model
+- url: https://developer.cisco.com/docs/network-automation-delivery-model/cicd/
+  title: CI/CD, Network Automation Delivery Model
+  checked: 2026-12-19
+  expect:
+  - trace where it came from and when a change was introduced
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+origin: ai-draft
+status: draft
 ---
-## シナリオ
+:::brief シナリオ
 二人のエンジニアが同じ拠点テンプレートを更新します。一方はアドレス検証を改善し、もう一方はルーティングポリシーを調整します。チームには、各値を誰が変えたか確認し、両方をレビューし、組み合わせた変更が検証に失敗した場合は既知の設定へ戻す手段が必要です。バージョン管理は提案と承認済み変更の履歴を保ち、比較、連携、意図した復旧を支援します。
+:::
 
 ## 知っておくこと
 ### リポジトリは管理対象ファイルの変更を記録する
@@ -66,19 +93,71 @@ git push -u origin fix/site-address-validation
 
 後から変更に問題が見つかった場合は、まず履歴と現在状態を確認します。修正commitを作るか、チームの承認済みrevert手順を使います。再度検証し、通常の変更管理で修正版をデプロイします。その後、実際の機器状態を意図した状態と比較します。後で復旧を説明できるよう、チケット、レビュー、commit、デプロイ結果を関連付けておきます。
 
-## よくある誤り
+:::warning よくある誤り
 - commitが本番への設定適用の証拠と考える。デプロイ記録と機器状態を確認します。
 - リポジトリのrevertで稼働中インフラも変わると考える。承認済みの修正をデプロイし、結果を検証します。
 - 無関係な変更を大きな一件にまとめる。レビュー担当者が影響を理解できるよう、提案を分けます。
 - ブランチで競合が防げると考える。重複編集をレビューし、統合後の動作をテストします。
 - 非公開ファイルだから認証情報をcommitしてよいと考える。秘密をバージョン管理の外に置き、露出した値をローテーションします。
 - 後続の有効な変更を調べず、古い全体スナップショットへ戻す。対象を絞った修正を優先し差分を確認します。
+:::
 
-## 試験で確認すること
+:::exam-lens 試験で確認すること
 - 履歴、diff、メタデータが変更追跡とレビューをどう支援するか説明する。
 - ブランチが並行作業を支援することと、競合が起こる理由を理解する。
 - リポジトリ復旧と稼働中ネットワークの復元を区別する。
 - バージョン管理をテスト、レビュー、アクセス制御、デプロイ記録と組み合わせる理由を特定する。
+:::
+
+:::predict レビュー済みの拠点テンプレートcommitで `west-02` の管理プレフィックスが変更され、デプロイ記録からそのrevisionが適用されたと分かります。検証失敗後、リポジトリ履歴から何を確認でき、復旧にはどの証拠がさらに必要ですか？
+履歴から、どの記録済み変更がプレフィックスを導入したかを確認でき、レビュー済みの修正revisionを準備できます。ただし、稼働中の機器が以前の状態に戻ったことまでは証明できません。運用担当者は承認済みデプロイワークフローを使い、機器状態とデプロイ結果を検証する必要があります。
+:::
+
+```oca-lab
+{
+  "id": "ccnaauto-1-7-prefix-history-recovery",
+  "title": "拠点プレフィックスの変更を追跡して修正する",
+  "type": "branch",
+  "start": "trace",
+  "nodes": {
+    "trace": {
+      "prompt": "west-02 の管理プレフィックス変更後に検証が失敗しました。チケットにはcommitが記載され、デプロイログには同じrevisionが記録されています。修正の根拠にすべき証拠は何ですか？",
+      "choices": [
+        {
+          "label": "対象を絞った修正案を作る前にcommitのdiff、レビュー記録、現在意図されているテンプレートを確認する",
+          "verdict": "best",
+          "outcome": "変更された値と意図する状態を追跡可能な証拠で比較できます。",
+          "explain": "commitとデプロイ記録により、リポジトリの内容と変更イベントを結び付けられます。現在の意図を確認すれば、古いスナップショットで後から加えられた有効な変更を消すことを防げます。",
+          "next": "recover"
+        },
+        {
+          "label": "途中の変更を調べず、リポジトリの最も古いスナップショットを復元する",
+          "verdict": "avoid",
+          "outcome": "後から承認された変更が意図する設定から失われる可能性があります。",
+          "explain": "古いスナップショットには、無関係で古くなった値が含まれていることがあります。報告された問題は特定のプレフィックスに関するものなので、修正を選ぶ前に周辺の変更を確認します。"
+        }
+      ]
+    },
+    "recover": {
+      "prompt": "diffで west-02 のプレフィックスが誤っていると確認できました。一方、後続commitには正しいDNS更新が含まれています。チームはどのように復旧すべきですか？",
+      "choices": [
+        {
+          "label": "機器を手動編集し、CLIがコマンドを受け付けた時点でチケットを閉じる",
+          "verdict": "avoid",
+          "outcome": "追跡可能な修正がないまま、リポジトリと機器の状態が食い違う可能性があります。",
+          "explain": "コマンドが成功しても、信頼できる情報源が更新されたことやサービス全体の検証が済んだことは証明されません。修正をバージョン管理に記録し、結果の状態を確認します。"
+        },
+        {
+          "label": "レビュー済みの対象限定revertまたは修正commitを作成し、変更管理を通じてデプロイして機器状態を確認する",
+          "verdict": "best",
+          "outcome": "有効なDNS変更を保ちながら、誤った意図を修正できます。",
+          "explain": "範囲を絞った修正で影響範囲を制限できます。デプロイ記録と機器確認によって、稼働状態が修正後のリポジトリの意図と一致するか判断できます。"
+        }
+      ]
+    }
+  }
+}
+```
 
 ## まとめ
 - バージョン管理は自動化コードと設定意図の改訂を記録し比較します。

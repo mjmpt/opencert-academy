@@ -20,8 +20,9 @@ review: { expert: { by: "", date: "" }, second: { by: "", date: "" } }
 origin: ai-draft
 status: draft
 ---
-## Scenario
+:::brief Scenario
 An engineer must update a network automation repository for a branch rollout. The work needs a separate branch, a reviewable diff, a commit, and a safe way to share and integrate the result with a teammate's change. The engineer should be able to explain what each Git operation changes so an unfinished edit is not mistaken for an approved deployment.
+:::
 
 ## What you need to know
 ### A local repository and a remote repository have different roles
@@ -85,19 +86,25 @@ git push -u origin change/branch-onboarding-validation
 
 The engineer opens the team's review request and waits for required approval and validation. If a teammate has updated the target branch, fetch or pull according to the repository policy. Resolve any conflict based on the desired configuration, not by accepting all changes from one side. Review the final diff and run tests on the combined branch. Only the approved deployment workflow applies the merged result to devices.
 
-## Common pitfalls
+:::warning Common pitfalls
 - Assuming `clone` continuously synchronizes files. It creates a local copy that must exchange commits explicitly.
 - Staging every file with `git add .` without checking status. Generated artifacts or secrets may enter the commit.
 - Treating `git rm --cached` as removal from all history. It only changes the index in a new revision.
 - Confusing `push` with approval or deployment. It shares commits with a remote.
 - Running `pull` without knowing whether the repository uses merge or rebase behavior. Follow team policy and inspect status.
 - Resolving a conflict by deleting markers without validating the resulting network intent. Review and test the combined content.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
 - Select clone, add, remove, commit, push, pull, branch, merge, or diff for the stated workflow stage.
 - Distinguish the working tree, staging area, local commit, and remote branch.
 - Explain why conflicts need manual resolution and follow-up validation.
 - Recognize that Git operations organize changes but do not grant production approval or perform a device deployment by themselves.
+:::
+
+:::predict The engineer has staged the branch onboarding template and test, while `git status` also lists an unrelated generated report and a teammate has pushed a change to the target branch; what sequence protects review scope and integration?
+Inspect the staged diff and status, commit only the intended files, then fetch and integrate the teammate's change according to repository policy. Resolve any conflict based on the combined intended configuration, review the final diff, and run the required checks before requesting integration. A successful push only shares commits.
+:::
 
 ## Summary
 - Clone creates a local repository copy, and a branch isolates a line of work.

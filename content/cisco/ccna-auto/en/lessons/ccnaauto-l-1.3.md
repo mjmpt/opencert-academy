@@ -20,8 +20,9 @@ review: { expert: { by: "", date: "" }, second: { by: "", date: "" } }
 origin: ai-draft
 status: draft
 ---
-## Scenario
+:::brief Scenario
 A network team is changing a Python function that decides whether a device is ready for maintenance. A recent edit treated an unreachable device as ready, so the team wants a repeatable way to expose that failure before deploying the next change. The team writes down the expected behavior first and checks that the test fails for the current reason.
+:::
 
 ## What you need to know
 ### The test leads the implementation
@@ -86,19 +87,50 @@ The example assumes both keys exist and hold booleans. A production workflow mus
 
 In a network lab, an integration test can send a read-only request to a simulated or dedicated test device and check the response shape. A staging acceptance test can exercise the approved workflow from input validation through change preview and post-change verification. Do not point a test designed to generate a configuration change at production by default. Make target selection explicit and have safeguards reject an unapproved environment.
 
-## Common pitfalls
+:::warning Common pitfalls
 - Writing the test after the code and calling the sequence TDD. Start with an expectation and observe the failing test before implementing it.
 - Treating a passing test as proof that the requirement is sound. Verify expected behavior against the approved request and current documentation.
 - Testing only the happy path. Include unreachable, blocked, incomplete, and unknown states when they affect the decision.
 - Allowing unit tests to contact production APIs. Use fixed responses for unit scope and a controlled environment for integration scope.
 - Mocking every boundary and then assuming the real controller behaves the same way. Retain integration tests for protocol and platform behavior.
 - Making a test depend on current time or changing inventory. Inject stable inputs so a failure points to a code or requirement change.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
 - Explain the red, green, refactor sequence and why the test is written before the implementation.
 - Distinguish unit tests from integration and acceptance tests by the boundary they exercise.
 - Identify expected behavior from requirements, then choose inputs that cover normal and failure states.
 - Recognize that TDD improves repeatability but does not replace review, documentation checks, or testing in a representative environment.
+:::
+
+:::predict In the maintenance readiness test, an unreachable router returns `reachable=false` and `maintenance_window=true`, but the edited function returns `ready=true`; which result should the test require, and what does the failure establish?
+Require `ready=false`. The failure establishes that the implementation violates the documented safety condition for an unreachable router. It does not by itself prove the test runner or fixture is wrong, so inspect the assertion and input, then make the smallest correction and rerun the focused test.
+:::
+
+```oca-lab
+{
+  "id": "ccnaauto-1-3-maintenance-readiness-branch",
+  "title": "Resolve a maintenance readiness test failure",
+  "type": "branch",
+  "start": "inspect",
+  "nodes": {
+    "inspect": {
+      "prompt": "The fixture for router edge-17 records reachable=false and maintenance_window=true. The test expects ready=false, but the function returns true. What is the next useful action?",
+      "choices": [
+        {"label": "Check the failing assertion and fixture, then reproduce this exact input", "verdict": "best", "outcome": "The mismatch is isolated to the unreachable-device case.", "explain": "The recorded inputs and expected result define a reproducible behavior. Confirming them distinguishes a production logic defect from a malformed test before editing code.", "next": "correct"},
+        {"label": "Delete the assertion because the other readiness tests pass", "verdict": "avoid", "outcome": "The safety condition is no longer protected by the suite.", "explain": "Passing tests for reachable devices do not cover the observed edge-17 condition. Removing the assertion hides the regression instead of diagnosing it."}
+      ]
+    },
+    "correct": {
+      "prompt": "The fixture and assertion are correct: unreachable devices must never be marked ready. What should the engineer do after reproducing the failure?",
+      "choices": [
+        {"label": "Change the readiness logic to require reachability, then run focused and related tests", "verdict": "best", "outcome": "The safety rule is implemented and checked against neighboring cases.", "explain": "A narrow correction follows the stated contract. Related tests check that reachable devices with a valid window still behave as intended."},
+        {"label": "Change the expected value to true so the current function passes", "verdict": "avoid", "outcome": "The test would encode the unsafe behavior as acceptable.", "explain": "The operational requirement says an unreachable router is not ready. Altering the expected value would contradict the requirement rather than fix the defect."}
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 - TDD starts with an automated test for a behavior that needs to change.

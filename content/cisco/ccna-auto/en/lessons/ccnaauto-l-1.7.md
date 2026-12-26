@@ -20,8 +20,9 @@ review: { expert: { by: "", date: "" }, second: { by: "", date: "" } }
 origin: ai-draft
 status: draft
 ---
-## Scenario
+:::brief Scenario
 Two engineers are updating the same branch template. One change improves address validation, while the other adjusts a routing policy. The team needs to see who changed each value, review both changes, and restore a known configuration if the combined result fails validation. Version control keeps a history of proposed and accepted changes so the team can compare, coordinate, and recover deliberately.
+:::
 
 ## What you need to know
 ### A repository records how managed files change
@@ -81,19 +82,71 @@ The team reviews the proposal, checks test output, and confirms that the change 
 
 If the change is later found to be wrong, inspect the history and current state first. Create a corrective commit or use the team's approved revert workflow. Run validation again and deploy the corrective revision through the normal change control. Then compare actual device state with the intended state. Keep the ticket, review, commit, and deployment result connected so recovery can be explained later.
 
-## Common pitfalls
+:::warning Common pitfalls
 - Treating a commit as proof that a configuration reached production. Check deployment records and device state.
 - Assuming a repository revert changes live infrastructure. Run an approved corrective deployment and verify the result.
 - Combining unrelated work into one large change. Keep proposals focused so reviewers can understand impact.
 - Assuming branches prevent conflicting work. Review overlapping edits and test the combined result.
 - Committing credentials because a file is private. Keep secrets outside version control and rotate anything exposed.
 - Restoring an old full snapshot without checking later valid changes. Prefer a targeted correction and inspect its diff.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
 - Explain how history, diffs, and metadata support change tracking and review.
 - Recognize how branches support parallel work and why conflicts still occur.
 - Distinguish repository recovery from restoring the live network.
 - Identify why version control should be combined with tests, review, access controls, and deployment records.
+:::
+
+:::predict A reviewed branch-template commit changes the `west-02` management prefix, and the deployment record shows that revision was applied; after validation fails, what does repository history establish and what recovery evidence is still required?
+History establishes which recorded change introduced the prefix and supports preparing a reviewed corrective revision. It does not establish that live devices have returned to the prior state. The operator must use the approved deployment workflow and verify device state and deployment results.
+:::
+
+```oca-lab
+{
+  "id": "ccnaauto-1-7-prefix-history-recovery",
+  "title": "Trace and correct a branch prefix change",
+  "type": "branch",
+  "start": "trace",
+  "nodes": {
+    "trace": {
+      "prompt": "Validation fails after the west-02 management prefix change. The ticket names a commit and the deployment log names the same revision. What evidence should guide the correction?",
+      "choices": [
+        {
+          "label": "Inspect the commit diff, review record, and current intended template before drafting a targeted correction",
+          "verdict": "best",
+          "outcome": "The changed value and intended state can be compared with traceable evidence.",
+          "explain": "The commit and deployment record connect repository content to the change event. Reviewing current intent prevents an old snapshot from erasing later valid edits.",
+          "next": "recover"
+        },
+        {
+          "label": "Restore the oldest repository snapshot without inspecting intervening changes",
+          "verdict": "avoid",
+          "outcome": "Later approved changes could be removed from the intended configuration.",
+          "explain": "An old snapshot may contain unrelated obsolete values. The reported failure concerns a specific prefix, so inspect its context before selecting a correction."
+        }
+      ]
+    },
+    "recover": {
+      "prompt": "The diff confirms the west-02 prefix is incorrect, while a later commit contains a valid DNS update. How should the team recover?",
+      "choices": [
+        {
+          "label": "Edit the device manually and close the ticket when the CLI accepts the command",
+          "verdict": "avoid",
+          "outcome": "The repository and device may diverge without a traceable correction.",
+          "explain": "A successful command response does not update the source of truth or prove full service validation. Record the correction in version control and verify the resulting state."
+        },
+        {
+          "label": "Create a reviewed targeted revert or corrective commit, deploy through change control, and verify device state",
+          "verdict": "best",
+          "outcome": "The faulty intent is corrected while preserving the valid DNS change.",
+          "explain": "A focused correction limits scope. Deployment records and device checks establish whether live state matches the corrected repository intent."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 - Version control records and compares revisions of automation code and configuration intent.

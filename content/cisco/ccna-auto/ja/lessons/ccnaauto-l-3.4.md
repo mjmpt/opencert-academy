@@ -1,12 +1,41 @@
 ---
 id: ccnaauto-l-3.4
 exam: ccna-auto
+exam_version: v1.1
 lang: ja
-title: "IOS XEとNX-OSのmodel-driven interfaceを使う"
-summary: "YANG、NETCONF、RESTCONFとCisco機器APIの違いを理解します。"
+objective_ids:
+- ccnaauto-3.6
+- ccnaauto-3.8
+title: IOS XEとNX-OSのmodel-driven interfaceを使う
+summary: YANG、NETCONF、RESTCONFとCisco機器APIの違いを理解します。
+scenario: An automation team must collect interface state and update a VLAN on IOS XE and NX-OS devices. It needs to decide when to use a controller
+  API, NETCONF, RESTCONF, or a platform-specific dynamic interface.
+sources:
+- url: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1717/b_1717_programmability_cg/m_1717_prog_restconf.html
+  title: RESTCONF Protocol, Cisco IOS XE 17.17.x
+  checked: 2026-12-23
+  expect:
+  - restconf protocol
+  - yang-defined data
+- url: https://developer.cisco.com/docs/cisco-netconf-and-rest-device-management-api-documentation/
+  title: Cisco NETCONF and REST Device Management API Documentation
+  checked: 2026-12-19
+  expect:
+  - 'NETCONF: XML'
+  - 'RESTCONF: XML/JSON'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+origin: ai-draft
+status: draft
 ---
-## シナリオ
+:::brief シナリオ
 自動化チームがIOS XEとNX-OS機器のinterface状態を集め、VLANを変更します。controller API、NETCONF、RESTCONF、platform固有のdynamic interfaceから使うものを選びます。
+:::
 
 ## 知っておくこと
 ### Model-driven programmabilityは構造化data modelを使う
@@ -53,7 +82,57 @@ interface一覧取得ではdevice capabilityと利用可能なYANG moduleを確�
 
 IOS XEとNX-OS混在fleetでは、platform、release、管理owner、対応interfaceをinventoryに記録します。hostnameから推測せず、そのデータでhandlerを選びます。各handlerは報告用に結果を正規化しても、診断用の元errorとdevice IDを保持します。capability検査失敗の機器をrollout結果から隠さないでください。
 
-## よくある誤り
+:::predict IOS XEルーターは必要なYANGモジュールを通知し、小さなRESTCONF PATCHを受け付けましたが、読み戻すと古いVLAN値のままです。同じスクリプトを使ったNX-OS機器は、そのモジュールを通知せず、未対応リソースエラーを返します。機器ごとに次に行う安全な診断は何ですか？
+IOS XEでは、正確な一覧キー、要求データの形式、データストアまたは確定手順、コントローラーの管理範囲を調べ、再試行前に対象リソースを読み戻します。PATCHの受理だけで変更完了とはしません。NX-OSでは未対応のモデルパスを送り続けず、製品と版に対応した接続方法を選びます。たとえば管理元コントローラーか、該当版で利用できる文書化済みNX-API操作を使います。二つの結果は別々の製品証拠として扱います。
+:::
+
+```oca-lab
+{
+  "id": "ccnaauto-3-4-model-capability-branch",
+  "type": "branch",
+  "title": "異なるデータモデル接続方法の対応状況を判定する",
+  "start": "router",
+  "nodes": {
+    "router": {
+      "prompt": "IOS XEルーターは想定したYANGモジュールを通知しています。小規模なRESTCONF PATCHは成功を返しましたが、読み戻すと古いVLAN値です。最初に何を確認すべきですか？",
+      "choices": [
+        {
+          "label": "再試行前に、正確な一覧キーと要求データの形式、データストアまたは確定処理の動作、処理結果、コントローラーの管理範囲を確認します。",
+          "next": "switch",
+          "verdict": "best",
+          "outcome": "受理された要求を正本の状態と照合する",
+          "explain": "成功応答だけでは、意図した値になったと確認できません。これらを調べることで、対象の誤り、要求形式の不一致、処理の状態、コントローラーによる再調整を切り分けられます。"
+        },
+        {
+          "label": "VLAN項目を無理に設定するため、推測した要求データで親リソース全体を置き換えます。",
+          "verdict": "avoid",
+          "outcome": "無関係な設定を上書きするおそれがある",
+          "explain": "全体を置き換えると、変更票の対象外の項目を書き換えたり、モデル上の誤った対象を指定したりするおそれがあります。まず正確な仕様を確認します。"
+        }
+      ]
+    },
+    "switch": {
+      "prompt": "NX-OSスイッチは必要なモジュールを通知せず、未対応リソースエラーを返します。処理をどう進めるべきですか？",
+      "choices": [
+        {
+          "label": "値が返るまで似たRESTCONFパスを試し続け、応答したパスで変更します。",
+          "verdict": "avoid",
+          "outcome": "パスの推測によって未対応の状態を見えにくくする",
+          "explain": "機能情報から、想定したモジュールが利用できないと分かります。パスを推測しても、対応した書き込み仕様を確認したことにはなりません。"
+        },
+        {
+          "label": "その版で文書化された接続方法を選びます。たとえば管理元コントローラーか、適用可能なNX-API操作を使い、その仕様を確認します。",
+          "verdict": "best",
+          "outcome": "製品の機能情報に基づいて処理方法を選ぶ",
+          "explain": "製品と版によって対応状況は異なります。この対象向けに文書化された接続方法を選び、IOS XEでの結果とは分けて扱います。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある誤り
 - CLI commandや別deviceのmodelからYANG pathを推測する。
 - XMLやJSONをschemaそのものと考える。
 - すべてのIOS XE、NX-OS releaseが同じinterfaceやmoduleを使うと思う。
@@ -61,13 +140,29 @@ IOS XEとNX-OS混在fleetでは、platform、release、管理owner、対応inter
 - NETCONFやRESTCONF成功応答をサービス正常の証拠と見なす。
 - controller管理値を直接変更してdriftを起こす。
 - 一台で確認する前にfleet全体へeditを適用する。
+:::
 
-## 試験で確認すること
+:::exam-lens 試験で確認すること
 - YANG、NETCONF、RESTCONFの役割を説明する。
 - modelの階層、key、container、leaf値を読み取る。
 - platform対応と範囲に応じcontroller、NETCONF、RESTCONF、NX-API、CLIを選ぶ。
 - device capabilityとrelease文書からinterface対応を検証する。
 - 状態を読み戻して設定変更を確認する。
+:::
+
+### データモデルと通信方式の不一致を診断する
+
+保守時間帯にIOS XEルーター2台とNX-OSスイッチ1台を扱います。両方のルーターからインターフェイス状態を読めますが、スイッチは未対応リソースを返します。最初に「全機器でYANGのパスが誤っている」と考えるのは適切ではありません。ルーターの結果は、その広すぎる結論に反する証拠です。機器ごとに製品、ソフトウェア版、通知された機能、データモデルの版を比べます。ある版で有効なパスが、別の版でも使えるとは限りません。通信方式のエラーと、モデル内に該当項目がない場合も区別します。
+
+書き込み前に、対象ごとの対応接続方法とデータモデルを検出します。NETCONFの機能交換では、サーバーが通知する操作やモジュールを確認できます。RESTCONFのリソース探索と製品文書から、利用可能なパスやデータ形式を確認できます。必要な操作に対してスイッチがNX-APIを公開し、想定したRESTCONFモジュールを持たないなら、文書化されたNX-APIの手順か管理元コントローラーを選びます。値が返るまで推測したYANGパスを変えて試してはいけません。製品の不一致を見えにくくし、変更のレビューも難しくします。
+
+別の事例ではPATCHが成功応答を返したのに、読み戻したVLAN値が変わりません。考えられる原因は、一覧項目のキー違い、別版のモデルにあるフィールドを使った要求、コントローラーによる再調整、受理されたものの確定していない書き込みです。正確な対象パス、応答本文、処理の扱い、設定の管理主体を調べます。候補データストアが関係するなら、文書化された確定手順に従います。設定をコントローラーが管理しているなら、その手順で変更し、展開状態を確認します。プロトコルの成功応答から分かるのは、その操作についてプロトコルが報告した内容までです。
+
+変更範囲をできるだけ小さくします。最初にインターフェイスの情報を読み、無関係な項目を保ったまま対象VLANの末端値を変更し、再度読み取ります。親リソース全体を置き換えると、変更票にない設定を消す可能性があります。変更前後の値を比較し、承認された運用確認でサービスの状態も確かめます。応答本文が空なら、選択したリソースと表現が正しいかを確認します。空の本文だけでは、変更されていないことや設定が存在しないことの証明になりません。
+
+管理機器の記録には、製品、版、管理主体、有効な通信方式、対応モジュールの版、最終検出時刻を保存します。この証拠に基づいて処理方法を選びます。検出情報が古い、または不完全なら、自動書き込みの対象外として、承認された手動確認を依頼します。一部の機器だけを処理した状態を完了に見せず、未対応機器も報告に残します。意味の異なるCLIや別の接続方法へ無言で切り替えるより安全です。
+
+管理境界も安全性と信頼性を左右します。保護された資格情報を使い、適用される箇所ではTLS証明書を検証し、管理接続先へのアクセスを制限して、必要最小限の権限を適用します。慣れていないモデルの動作は、テスト機器か承認済みラボで確認します。復旧手順は、対象プラットフォームがサポートする処理方式に合わせます。
 
 ## まとめ
 - YANGが構造化設定と状態を定義し、protocolがdataを運びます。

@@ -20,8 +20,13 @@ review: { expert: { by: "", date: "" }, second: { by: "", date: "" } }
 origin: ai-draft
 status: draft
 ---
-## Scenario
+:::brief Scenario
 An operations analyst needs a current device list for a change review. The team has API documentation for Cisco Meraki Dashboard but no approved script yet. The analyst must identify the exact operation, required path value, authentication header, and response format before writing a client. The request should be read-only and limited to the intended organization.
+:::
+
+:::predict A change reviewer needs devices in organization 88421. The documented GET path is /organizations/{organizationId}/devices, authorization is Bearer, and the response schema is a device array. Which request should the analyst validate first?
+Use GET /organizations/88421/devices with the documented Authorization: Bearer credential over HTTPS, then validate the returned device array and pagination against the specification.
+:::
 
 ## What you need to know
 ### Treat the API reference as the request contract
@@ -80,19 +85,21 @@ The request uses GET and the documented resource path. The path value comes from
 
 Before using the result in a change, compare the organization identifier with the change ticket. Confirm that the script targets the correct base URL and that its credentials have the needed read permission. Save only the information required for review. If the returned list is empty, record that as a valid empty result only after confirming the organization and permissions are correct.
 
-## Common pitfalls
+:::warning Common pitfalls
 - Sending the documentation placeholder literally, such as `:organizationId`. Substitute a validated identifier.
 - Putting an identifier in the query string when the documented path requires it, or the reverse. Follow the operation signature.
 - Guessing a query parameter or API version. Use names and values shown in the current API reference.
 - Sending a body with an operation that does not define one. Match the method and request schema.
 - Treating any HTTP response as a successful device list. Check the status and validate the body shape.
 - Logging the authorization header to debug a failed call. Log safe request context and redact credentials.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
 - Read an API operation and select its method, path, path values, query parameters, headers, and body.
 - Distinguish documentation placeholders from literal request text.
 - Use response schemas and pagination details to decide whether the result is complete and usable.
 - Match errors to the next action instead of retrying every request in the same way.
+:::
 
 ## Summary
 - API documentation is the contract for the operation and its request fields.

@@ -1,12 +1,40 @@
 ---
 id: ccnaauto-l-1.8
 exam: ccna-auto
+exam_version: v1.1
 lang: ja
-title: "Gitで変更を提案、確認、統合する"
-summary: "Gitの基本操作を使い、ネットワーク自動化変更を安全に共有し統合します。"
+objective_ids:
+- ccnaauto-1.8
+title: Gitで変更を提案、確認、統合する
+summary: Gitの基本操作を使い、ネットワーク自動化変更を安全に共有し統合します。
+scenario: An engineer must update a network automation repository for a branch rollout. The work needs a separate branch, a reviewable diff, a
+  commit, and a safe way to share and integrate the result with a teammate's change.
+sources:
+- url: https://netascode.cisco.com/docs/labs/vxlan/reference/understanding-git
+  title: A brief look at Git, Network as Code
+  checked: 2026-12-19
+  expect:
+  - distributed version control system
+  - changes can be merged together
+- url: https://developer.cisco.com/docs/network-automation-delivery-model/cicd/
+  title: CI/CD, Network Automation Delivery Model
+  checked: 2026-12-19
+  expect:
+  - version control system
+  - automated test and build system
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+origin: ai-draft
+status: draft
 ---
-## シナリオ
+:::brief シナリオ
 エンジニアは、拠点展開に向けてネットワーク自動化リポジトリを更新します。作業用の独立ブランチ、レビュー可能なdiff、commit、同僚の変更と安全に共有して統合する方法が必要です。Git操作ごとの効果を説明できれば、未完了編集を承認済みデプロイと誤認しにくくなります。
+:::
 
 ## 知っておくこと
 ### ローカルリポジトリとリモートの役割は異なる
@@ -70,19 +98,25 @@ git push -u origin change/branch-onboarding-validation
 
 エンジニアはチームのレビューリクエストを出し、必要な承認と検証を待ちます。同僚が対象ブランチを更新している場合、リポジトリ方針に従ってfetchまたはpullします。競合は片側の変更をすべて選ぶのではなく、望ましい設定に基づいて解決します。最終diffを確認し、統合後のブランチでテストします。承認済みデプロイ手順だけが、統合結果を機器へ適用します。
 
-## よくある誤り
+:::warning よくある誤り
 - `clone` がファイルを継続同期すると考える。commitを明示的に交換する必要があるローカルコピーです。
 - statusを見ずに `git add .` ですべてをstageする。生成物や秘密情報がcommitに入る場合があります。
 - `git rm --cached` で履歴全体から削除できると考える。新しい改訂でインデックスを変えるだけです。
 - `push` を承認やデプロイと混同する。リモートへのcommit共有です。
 - mergeとrebaseの方針を知らずに `pull` する。チームの手順に従い、状態を確認します。
 - 結果のネットワーク意図を検証せず、競合マーカーだけを消す。統合内容をレビューしてテストします。
+:::
 
-## 試験で確認すること
+:::exam-lens 試験で確認すること
 - ワークフローの段階に応じ、clone、add、remove、commit、push、pull、branch、merge、diffを選ぶ。
 - 作業ツリー、ステージング領域、ローカルcommit、リモートブランチを区別する。
 - 競合に手動解決と後続検証が必要な理由を説明する。
 - Git操作は変更を整理するが、本番承認や機器デプロイを自動では行わないと理解する。
+:::
+
+:::predict エンジニアは拠点オンボーディング用テンプレートとテストをstageしました。一方、`git status` には無関係な生成レポートも表示され、同僚は対象ブランチへ変更をpush済みです。レビュー範囲と統合を適切に保つ手順は何ですか？
+stage済みdiffとstatusを確認し、意図したファイルだけをcommitします。その後、リポジトリ方針に従ってfetchし、同僚の変更を統合します。競合があれば、統合後に意図する設定に基づいて解決し、最終diffをレビューして必要なチェックを実行してから統合を依頼します。push成功が意味するのはcommitの共有だけです。
+:::
 
 ## まとめ
 - cloneはローカルコピーを作り、ブランチは作業の流れを分けます。

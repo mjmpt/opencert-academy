@@ -1,12 +1,43 @@
 ---
 id: ccnaauto-l-6.2
 exam: ccna-auto
+exam_version: v1.1
 lang: ja
-title: "ネットワークサービスとアプリケーションの接続障害を診断する"
-summary: "DHCP、DNS、NAT、SNMP、NTPの役割を確認し、ポートやプロキシ、VPNの設定が通信に及ぼす影響を調べます。"
+objective_ids:
+- ccnaauto-6.6
+- ccnaauto-6.7
+- ccnaauto-6.8
+- ccnaauto-6.9
+title: ネットワークサービスとアプリケーションの接続障害を診断する
+summary: DHCP、DNS、NAT、SNMP、NTPの役割を確認し、ポートやプロキシ、VPNの設定が通信に及ぼす影響を調べます。
+scenario: A containerized automation service resolves its API hostname but times out during a change window. Operators have a firewall policy,
+  NAT boundary, corporate proxy, and remote-access VPN in the path.
+sources:
+- url: https://www.cisco.com/c/en/us/td/docs/security/firepower/70/configuration/guide/fpmc-config-guide-v70/security_internet_access_and_communication_ports.pdf
+  title: Security, Internet Access, and Communication Ports, Cisco
+  checked: 2026-12-19
+  expect:
+  - Synchronize time
+  - Allow access to MIBs via SNMP polling
+- url: https://www.cisco.com/site/us/en/learn/topics/computing/what-is-edge-computing.html
+  title: What Is Edge Computing? Cisco
+  checked: 2026-12-19
+  expect:
+  - bandwidth and latency
+  - reducing the volume of data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+origin: ai-draft
+status: draft
 ---
-## シナリオ
+:::brief シナリオ
 Container化した自動化serviceがAPI hostnameを解決できますが、変更window中にtimeoutします。経路にfirewall policy、NAT境界、企業proxy、remote access VPNがあります。
+:::
 
 ## 知っておくこと
 ### 一般的なnetwork serviceがapplication動作を支える
@@ -61,7 +92,7 @@ DNS失敗ならresolverとrecordを調べます。DNS成功後にTCP接続でき
 ## 実務での手順
 timeoutするcontainer内からhostnameを解決し、proxy環境を確認します。文書化controller portへのTCP接続を試し、TLSとsystem timeを検証します。container routeとsource addressを確認し、実際のegress経路にfirewall policyを照合します。proxy必須ならAPI hostを許可し期待証明書chainを通すか確認します。HTTP要求がAPIまで届いた後でtoken権限やschemaを調べます。
 
-## よくある誤り
+:::warning よくある誤り
 - DNS成功をservice port到達の証明にする。
 - すべての製品と展開で標準portが使われると思う。
 - containerやservice manager内のproxy variableを無視する。
@@ -70,13 +101,19 @@ timeoutするcontainer内からhostnameを解決し、proxy環境を確認しま
 - VPN tunnel接続で全remote prefixへ届くと考える。
 - 完了確認せずtimeoutしたwriteを再試行する。
 - 失敗network層の特定よりtimeoutや並行数を増やす。
+:::
 
-## 試験で確認すること
+:::exam-lens 試験で確認すること
 - DHCP、DNS、NAT、SNMP、NTP機能と一般transportを説明する。
 - 一般portを認識しつつ製品固有要件を確認する。
 - NAT、firewall、proxy、VPN越しの接続を診断する。
 - Latency、bandwidth、loss、MTUとapplication動作を関連付ける。
 - DNS、transport、TLS、HTTP、response schemaの失敗を分ける。
+:::
+
+:::predict コンテナは api.example.test を 192.0.2.44 に名前解決し、TLS ハンドシェイクも完了しますが、POST リクエストは 30 秒後にタイムアウトします。プロキシのアクセスログには POST と 31 秒後の 504 が記録されています。同じコンテナから API 状態エンドポイントへはすぐに応答があります。アプリケーション チームは DNS を疑い、ネットワーク チームはポート遮断を疑っています。運用担当者は次に何を調べるべきですか？
+状態確認リクエストの成功と記録された POST から、DNS 解決、TCP 接続、TLS、プロキシ転送は確認できています。プロキシのタイムアウト後に返る 504 は、API 処理の遅延、上流依存先、またはリクエスト固有のペイロード経路を示唆します。リクエスト ID を API ログと照合し、再試行前にタイムアウトした書き込みが完了していないか確認します。証拠なしに DNS を変更したり、別のポートを開いたりしないでください。
+:::
 
 ## まとめ
 - Network serviceはaddress、name、translation、monitoring、時刻を提供します。

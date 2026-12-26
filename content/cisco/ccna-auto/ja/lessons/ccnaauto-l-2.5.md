@@ -1,12 +1,44 @@
 ---
 id: ccnaauto-l-2.5
 exam: ccna-auto
+exam_version: v1.1
 lang: ja
-title: "証拠からREST APIの問題をトラブルシュートする"
-summary: "HTTP応答、要求内容、APIリファレンスを照合し、原因に合う診断を行います。"
+objective_ids:
+- ccnaauto-2.5
+title: 証拠からREST APIの問題をトラブルシュートする
+summary: HTTP応答、要求内容、APIリファレンスを照合し、原因に合う診断を行います。
+scenario: An inventory script that worked last week now fails when it requests one device by hostname. The operator has the HTTP status, request
+  parameters, response body, and API reference. The goal is to isolate the failed layer before changing credentials or retry behavior.
+sources:
+- url: https://developer.cisco.com/meraki/api-v1/errors/
+  title: Errors, Meraki Dashboard API v1
+  checked: 2026-12-19
+  expect:
+  - missing a required parameter
+  - check the JSON-format error messages
+- url: https://developer.cisco.com/docs/catalyst-center/devices/
+  title: Devices, Cisco Catalyst Center API
+  checked: 2026-12-19
+  expect:
+  - hostname
+  - device list
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+origin: ai-draft
+status: draft
 ---
-## シナリオ
+:::brief シナリオ
 先週まで動いていたインベントリスクリプトが、ホスト名で機器を要求すると失敗するようになりました。オペレーターはHTTPステータス、要求パラメーター、応答ボディ、APIリファレンスを確認できます。認証情報や再試行方式を変える前に、失敗箇所を切り分けます。認証や接続が正常でも、フィルター名や値だけが変わった可能性があります。
+:::
+
+:::predict ホスト名検索が、未対応のクエリパラメーターを示すJSONメッセージとともに400を返しました。同じホストと資格情報を使う別のインベントリ呼び出しは200を返します。最初に何を確認すべきですか？
+失敗した操作のパラメーター名と値を、その操作のAPIリファレンスと照合します。同じ資格情報を使う別の呼び出しが成功しているため、まず要求の形式を確認します。
+:::
 
 ## 知っておくこと
 ### 推測ではなく証拠から始める
@@ -58,19 +90,21 @@ curl --silent --show-error --include \
 
 このエンドポイントではAPIリファレンスが `hostname` を使っているか、値がそのコントローラーで想定される機器名か確認します。認証情報を変える前にステータスとエラーボディを読みます。フィルターなしGETが成功し、フィルター付きが400なら、クエリ名、値、エンコードに注目します。200で空リストなら、要求は有効でもホスト名や範囲が一致しない可能性があります。成功と報告する前に空の結果が妥当かを確認します。
 
-## よくある誤り
+:::warning よくある誤り
 - 要求フィールドを複数同時に変える。一つの文書化された値を変えて比較します。
 - 空の200と失敗要求を同一視する。フィルター条件に合う結果があるか検証します。
 - 再現用にトークンをログへ出す。秘密は安全な環境に置き、要求の記録をサニタイズします。
 - すべてのステータスを再試行する。決定的なクライアントエラーを修正し、一時失敗だけ制限付きで試します。
 - 404は常にAPI停止と考える。パス、バージョン、識別子、範囲を確認します。
 - タイムアウトした書き込みを完了確認せず再送する。状態または操作状況を先に調べます。
+:::
 
-## 試験で確認すること
+:::exam-lens 試験で確認すること
 - 応答コード、要求、APIドキュメントを組み合わせて原因を絞る。
 - 要求形式、認証、認可、範囲、レート、サーバー、転送の失敗を分ける。
 - 無関係な設定を変えず、安全な次の診断を選ぶ。
 - 再試行が適切か、書き込みがすでに成功した可能性があるか判断する。
+:::
 
 ## まとめ
 - トラブルシュート前に要求、応答、環境の安全な詳細を記録します。

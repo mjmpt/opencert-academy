@@ -20,8 +20,9 @@ review: { expert: { by: "", date: "" }, second: { by: "", date: "" } }
 origin: ai-draft
 status: draft
 ---
-## Scenario
+:::brief Scenario
 An operations dashboard shows device inventory and health events. A new requirement adds a filtered view and sends a notification when a site loses connectivity. The team wants both features without mixing display code, network state, and event delivery. Separating these responsibilities makes the change easier to test and less likely to break another consumer of the same inventory.
+:::
 
 ## What you need to know
 ### MVC divides an application's user interface roles
@@ -84,19 +85,25 @@ In a real integration, validate the event schema before passing it to listeners.
 
 Test each boundary with a separate goal. Check that the model represents inventory correctly. Verify that a view renders a model fixture. Confirm that a controller applies a filter without changing unrelated state. Test that the publisher notifies registered listeners. In an integration environment, confirm that the platform subscription sends an event with the documented fields. Include an unavailable listener and a repeated event if those conditions affect the operational response.
 
-## Common pitfalls
+:::warning Common pitfalls
 - Treating MVC as three separate servers. It is a responsibility pattern and can exist inside one process.
 - Letting every view keep its own inventory copy. Share an authoritative model or refresh through a defined service.
 - Making a controller or view perform hidden configuration changes. Keep write operations explicit and guarded.
 - Assuming an Observer notification is current, ordered, or delivered exactly once. Confirm platform guarantees and handle gaps or duplicates.
 - Using Observer for one fixed function call. A direct call may be simpler when consumers do not register independently.
 - Allowing one failing listener to silently prevent required audit or alert delivery. Define and test failure handling.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
 - Identify the model, view, and controller responsibilities in a user-facing workflow.
 - Explain why MVC can let different views reuse the same application state.
 - Identify a publisher and its observers in an event-notification workflow.
 - Compare the decoupling benefits with delivery, ordering, and listener-failure concerns.
+:::
+
+:::predict The dashboard's filtered inventory view shows the latest model state, but the event subscriber reports two identical `site-unreachable` notifications for `branch-14`; which responsibilities should handle the display and duplicate event separately?
+The view should render the model state selected through the controller, while the event handling path should identify or tolerate repeated notifications using the event identity or documented delivery behavior. A duplicate notification is not evidence that the view owns event delivery or that the model should be copied into a second store.
+:::
 
 ## Summary
 - MVC separates application state, presentation, and input coordination.

@@ -1,12 +1,40 @@
 ---
 id: ccnaauto-l-1.5
 exam: ccna-auto
+exam_version: v1.1
 lang: ja
-title: "関数、クラス、モジュールで自動化コードを整理する"
-summary: "責務を分け、再利用やテストがしやすいPythonネットワーク自動化コードを作ります。"
+objective_ids:
+- ccnaauto-1.5
+title: 関数、クラス、モジュールで自動化コードを整理する
+summary: 責務を分け、再利用やテストがしやすいPythonネットワーク自動化コードを作ります。
+scenario: An engineer's inventory script has grown into one file that logs in to controllers, parses device records, calculates changes, and writes
+  reports. A second engineer needs to reuse the parsing logic without copying the entire script.
+sources:
+- url: https://developer.cisco.com/docs/nx-os/languages-and-environments/
+  title: Languages and Environments, Open NX-OS
+  checked: 2026-12-19
+  expect:
+  - modularity supports using commands like pip
+  - Support for object-oriented constructs
+- url: https://developer.cisco.com/docs/catalyst-center/devices/
+  title: Devices, Cisco Catalyst Center API
+  checked: 2026-12-19
+  expect:
+  - coding without creating functions
+  - final code with functions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+origin: ai-draft
+status: draft
 ---
-## シナリオ
+:::brief シナリオ
 エンジニアのインベントリスクリプトは、コントローラーへのログイン、機器レコードの解析、変更計算、レポート作成を一つのファイルで行うようになりました。別のエンジニアは、スクリプト全体を複製せず解析ロジックを再利用したいと考えています。各責務を理解しやすい境界に分け、ネットワーク接続なしで変更判断をテストできるようにします。
+:::
 
 ## 知っておくこと
 ### 関数は作業に名前を付ける
@@ -80,19 +108,71 @@ class Device:
 
 ファイル間でコードを移動する前に、プロジェクトのルートと実ジョブの起動元からスクリプトを実行します。importが解決すること、必要なパッケージが実行環境にあること、モジュール名が標準ライブラリと衝突しないことを確認します。ジョブが使う公開関数をインポートする小さなテストを残します。呼び出し側が共通実装を使い、古い重複ロジックが削除されたらリファクタリング完了です。
 
-## よくある誤り
+:::warning よくある誤り
 - 取得、解析、判断、デプロイ、レポートを一つの関数に詰め込む。責務を分け、テストで判断を分離します。
 - 入力によって同じ結果の型を変える。関数の出力契約を定義します。
 - 認証情報や現在の機器にグローバルな可変状態を使う。必要な値を明示的に渡すか、制御された設定オブジェクトを使います。
 - あらゆるデータ構造をクラスにする。状態を伴う動作が不要なら辞書や関数を使います。
 - 無関係なコードを汎用モジュールに置く。一つの責務を表す名前を付け、importを理解しやすくします。
 - 作者の作業ディレクトリからだけimportを試す。スケジューラーやCIと同じ起動方法と環境を確認します。
+:::
 
-## 試験で確認すること
+:::exam-lens 試験で確認すること
 - 整理するコードや状態に基づき、関数、クラス、モジュールを区別する。
 - 判断を分離する関数が再利用とテストをどう改善するかを認識する。
 - モジュールが複数ファイル間で再利用できる名前空間を提供すると説明する。
 - 隠れた副作用、共有グローバル状態、不要なクラス階層のリスクを特定する。
+:::
+
+:::predict 保存済みのコントローラーレスポンスを使うとインベントリスクリプトのparserは動作しますが、モジュールをimportするとコントローラー接続も開始され、オフラインのunit testが失敗します。どのコード境界を変更すべきですか？
+保存済みレコードを入力として受け取る関数またはモジュールに解析処理を置き、コントローラー接続の作成は明示的なワークフロー境界の内側に移します。再利用する解析コードのimportでネットワーク副作用を起こしてはいけません。この分離により、スクリプト全体をコピーせずに決定的なテストと再利用ができます。
+:::
+
+```oca-lab
+{
+  "id": "ccnaauto-1-5-inventory-module-boundary",
+  "title": "インベントリ解析の安全なコード境界を選ぶ",
+  "type": "branch",
+  "start": "failure",
+  "nodes": {
+    "failure": {
+      "prompt": "保存済みのレコードを持つテストが `inventory.py` をimportしますが、import時にコントローラーへのログインも試みます。担当者は最初に何を調べるべきですか？",
+      "choices": [
+        {
+          "label": "単体テストのコントローラーログインに長いタイムアウトを設定する",
+          "verdict": "avoid",
+          "outcome": "テストは引き続きネットワークの可用性に依存します。",
+          "explain": "タイムアウトを延ばしてもimport時の副作用はなくなりません。オフラインテストではセッションを開かず、保存済み入力から解析を実行します。"
+        },
+        {
+          "label": "トップレベルの接続呼び出しを探し、parserの入力と出力を特定する",
+          "verdict": "best",
+          "outcome": "ネットワーク副作用と再利用可能な変換処理の境界を特定できます。",
+          "explain": "観測された失敗はparserのテスト実行前、import中に発生します。接続の作成箇所を見つけると、どの処理をオーケストレーション層に置くべきか明確になります。",
+          "next": "design"
+        }
+      ]
+    },
+    "design": {
+      "prompt": "parserに必要なのは保存済みの機器レコードだけで、正規化したオブジェクトを返します。この責務はどこに置くべきですか？",
+      "choices": [
+        {
+          "label": "解析をログイン処理の中に残し、各レポートに複製する",
+          "verdict": "avoid",
+          "outcome": "同じロジックのテストと保守が難しくなります。",
+          "explain": "レポートごとにparserのロジックをコピーすると、動作に差が生じる可能性があります。また、ネットワークアクセスを伴うワークフローに単体テストが依存したままになります。"
+        },
+        {
+          "label": "純粋な変換処理を再利用可能なモジュールに置き、明示的な収集ワークフローから呼び出す",
+          "verdict": "best",
+          "outcome": "解析を独立してテストでき、接続はワークフローが担当します。",
+          "explain": "モジュール境界をデータ変換に合わせます。オーケストレーションコードはレコードを収集してparserを呼び出し、接続エラーを個別に処理できます。"
+        }
+      ]
+    }
+  }
+}
+```
 
 ## まとめ
 - 関数は再利用可能な操作に名前を付け、判断のテストを容易にします。

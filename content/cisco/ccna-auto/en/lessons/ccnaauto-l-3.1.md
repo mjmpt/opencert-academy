@@ -20,8 +20,9 @@ review: { expert: { by: "", date: "" }, second: { by: "", date: "" } }
 origin: ai-draft
 status: draft
 ---
-## Scenario
+:::brief Scenario
 An engineer must automate a repeatable device-onboarding workflow. The controller API has many endpoints, and the development team would rather use a supported Python SDK than hand-build every HTTP request. A DevNet sandbox is available for experimentation. The engineer still needs to read the operation reference, verify the installed SDK version, and test the result in a safe environment.
+:::
 
 ## What you need to know
 ### An SDK wraps API operations, it does not replace the contract
@@ -70,7 +71,25 @@ For a Catalyst Center workflow, the developer installs the documented SDK packag
 
 If the sandbox returns a version error, stop and compare the controller release with the SDK's supported versions. Do not repeatedly change the script until the version contract is understood. If the request is unauthorized, verify the lab account and role. If the response is empty, confirm the lab data and query scope. Keep these failure paths distinct so a valid “no workflows” result is not misreported as a connection failure.
 
-## Common pitfalls
+### Choose resources by evidence, not popularity
+
+An onboarding task has three proposed starting points: a Catalyst Center SDK quickstart, a DevNet Sandbox reservation, and an older code fragment pasted into an internal wiki. The team prefers the fragment because it already contains a login call. That is not enough evidence to reuse it. First identify the required operation in the current API reference, then compare the SDK method and parameters with that operation. The quickstart can establish the SDK's intended use, but the operation reference remains the authority for request and response details. The wiki fragment is useful only after its version, endpoint, and assumptions are confirmed.
+
+The sandbox solves a different question. It provides a controlled environment for exercising behavior against a real or modeled product interface. It does not certify that the code is correct for production, that every release has identical behavior, or that a sample credential is appropriate outside the reservation. Record the sandbox type, reservation window, software version when available, and reachable services. If the API call works in a sandbox but fails in the production change window, compare identity, role, base URL, release, and enabled features before changing code.
+
+A useful review ties each observed behavior to evidence. For a read operation, record the method, documented path, input identifiers, and response fields. For an onboarding action, record whether the API returns a final result or a task reference. A successful SDK method return may only mean the HTTP exchange completed. Inspect the returned status and task details, then verify the device or inventory state. This avoids treating a convenient abstraction as proof of business outcome.
+
+When the SDK does not expose a documented operation, do not guess a method name or reach into private client internals. Check package documentation and supported versions. If direct HTTP is necessary, implement only the documented operation with explicit timeout, TLS verification, authentication, and response validation. Keep the two paths behind the same small interface so callers do not need to know whether the SDK or HTTP transport performed the request.
+
+For onboarding, separate discovery from mutation. Confirm that the target identity is unique and belongs to the approved lab or site. Read existing state before applying a change. Save the task identifier and the exact target in the run record. After completion, read the resource again and compare the required fields. If the API returns a conflict, do not immediately retry with broader permissions. Determine whether the resource already exists, is owned by another workflow, or has an incompatible state. These competing explanations demand different resolutions.
+
+A clean resource plan also limits unnecessary browsing. Use the API reference for contract details, the SDK guide for client construction, the sandbox page for environment access, and a versioned sample only as an implementation example. Each source answers a distinct question. Reusing the right source at the right stage is faster and safer than treating search results as interchangeable.
+
+:::predict The onboarding script works in a reserved DevNet Sandbox and returns a task identifier, but the production change fails with 403. The developer proposes changing the SDK call because the sample code is old. Which evidence should be checked first, and what does the sandbox success establish?
+Check the production identity, assigned role, target scope, base URL, and enabled operation against the current API contract before changing the SDK call. Sandbox success shows that the tested request worked in that reserved environment; it does not prove production authorization or identical release configuration. Preserve the 403 and request identifier for the access owner.
+:::
+
+:::warning Common pitfalls
 - Treating an SDK as proof that an operation is compatible with every controller release.
 - Calling a guessed method instead of locating it in the SDK reference.
 - Copying credentials or disabling TLS verification from a tutorial into production.
@@ -78,13 +97,15 @@ If the sandbox returns a version error, stop and compare the controller release 
 - Testing a destructive workflow against shared or production infrastructure.
 - Relying on an old example when the API reference has changed.
 - Using community advice as the final source for an API contract.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
 - Use Cisco SDK documentation to map an API task to the correct Python method.
 - Validate package and controller version compatibility.
 - Choose documentation, labs, examples, and sandboxes according to the task.
 - Identify safe testing and credential practices in sample code.
 - Verify an operation's response and final task state rather than relying on a successful method return.
+:::
 
 ## Summary
 - An SDK simplifies client code but still follows a versioned API contract.

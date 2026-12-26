@@ -24,8 +24,9 @@ review: { expert: { by: "", date: "" }, second: { by: "", date: "" } }
 origin: ai-draft
 status: draft
 ---
-## Scenario
+:::brief Scenario
 A maintenance workflow needs information from several Cisco services. It checks a device in Catalyst Center, reads organization inventory from Meraki Dashboard, and posts a concise status update to Webex. The code should present one clear workflow to the operator, while each API call follows its own documentation and authentication model.
+:::
 
 ## What you need to know
 ### Start from an explicit operation plan
@@ -73,7 +74,25 @@ The workflow first resolves the approved target in Catalyst Center and checks re
 
 If the write succeeds but Webex returns 429, the network change remains completed. The notification step should use bounded backoff and eventually create an operator-visible delivery failure, not repeat the network write. If the script times out while the controller is processing, it should look up the task or current resource before resubmitting. This is the difference between retrying a report and retrying an uncertain state change.
 
-## Common pitfalls
+### Preserve evidence across a multi-service workflow
+
+A scheduled change workflow reads a device from Catalyst Center, obtains organization inventory from Meraki Dashboard, submits a change, and posts a Webex update. The run log says “success” because the final notification was accepted. That conclusion is weak: the notification may have been sent even though the network task failed or the inventory was incomplete. A reliable report must preserve step-level evidence and derive the overall state from the required dependencies.
+
+Define a result record for each service operation. Include service name, operation, target identifier, request or task identifier, status, timestamps, and a safe summary of validated fields. Keep platform IDs separate even if two records share a hostname. A hostname can be renamed, duplicated across organizations, or returned in different formats. Resolve each target using the identifier expected by that service and retain the mapping that justified the association.
+
+Suppose the Catalyst Center task completes, but the Meraki inventory read returns a second page with HTTP 429. One explanation is that Meraki inventory is unavailable; another is that the first page was mistaken for a full result. The response evidence resolves this: the cursor indicates more records and rate limiting interrupted the collection. Mark inventory partial and follow the API's rate guidance with bounded retry. Do not proceed with a write whose target set depends on complete inventory. Do not restart the already completed Catalyst Center task unless the change state shows that it needs further action.
+
+Now suppose all network steps complete but Webex returns 429. This is a notification delivery failure, not a failed network change. Retry only the notification with bounded backoff. If the workflow restarts, load persisted step outcomes and verify the task state before considering a repeat write. A timeout after a write is uncertain; a 429 on a notification has a clearer retry boundary. Treating both failures identically can either duplicate a change or omit an important alert.
+
+Use distinct clients and credential scopes. Catalyst Center, Meraki Dashboard, and Webex each have separate base URLs, permissions, headers, schemas, and service limits. A common orchestrator can coordinate them, but it should not merge authentication assumptions. Configure finite timeouts and certificate validation. Redact secrets from exceptions and logs. Validate response shape before normalizing it. An empty list, a malformed object, and an access error are different states and should stay different in the run report.
+
+Before production use, exercise each operation with controlled responses and an approved sandbox or test organization. Verify pagination, malformed JSON, 401, 403, 429, server errors, timeout, and asynchronous task failure. A dry run should identify resolved targets and intended operations while stating which remote checks were skipped. It cannot claim a change would succeed merely because local validation passed. The final message should be concise and accurate: state what completed, what remains pending, and which request IDs support the report.
+
+:::predict A workflow has a completed Catalyst Center task, a Meraki inventory read that returned page one plus a next-page cursor before receiving HTTP 429 on page two, and a Webex post that also received HTTP 429. The run currently reports “all systems failed” and retries every step. What should the recovery record and retry plan say?
+Record the Catalyst Center task as completed and do not resubmit it without a state check. Mark Meraki inventory partial because the cursor proves page one was incomplete, then retry page two within the documented rate policy before any dependent write. Retry only the Webex notification with bounded backoff. Keep the overall workflow incomplete until its inventory dependency and required notification state are resolved.
+:::
+
+:::warning Common pitfalls
 - Reusing one platform's base URL, token, or resource ID with another API.
 - Coding from an endpoint name without checking its current schema and permissions.
 - Treating a method return or 202 response as completed configuration.
@@ -81,13 +100,15 @@ If the write succeeds but Webex returns 429, the network change remains complete
 - Repeating all steps after a partial failure instead of inspecting completed work.
 - Sending an unverified notification before the change is complete.
 - Testing write behavior with production credentials or uncontrolled targets.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
 - Translate Cisco API documentation into code for network and Webex tasks.
 - Keep product-specific authentication, resources, and response validation separate.
 - Use SDKs where supported and direct HTTP only for documented operations.
 - Handle long-running task state, pagination, rate limits, and partial failures.
 - Verify outputs and protect credentials in logs and messages.
+:::
 
 ## Summary
 - A cross-platform workflow is a sequence of separate API contracts.
