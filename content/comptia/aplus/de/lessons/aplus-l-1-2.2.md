@@ -1,14 +1,34 @@
 ---
 id: aplus-l-1-2.2
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-2.2]
 lang: de
 title: "Netzwerk-Hardware: Switches, Router, Access Points, Firewalls und mehr"
 summary: "Was jedes gängige Netzwerkgerät leistet, auf welcher Schicht es arbeitet und wie Sie zwischen Switches, Routern, Access Points, Firewalls, PoE, Patchfeldern und Modems in einem kleinen oder mittleren Büro wählen."
+origin: ai-draft
+sources:
+  - url: https://www.ieee802.org/3/
+    title: "IEEE 802.3 Ethernet Working Group"
+    checked: 2026-11-24
+    expect: ["ethernet"]
+  - url: https://www.ieee802.org/3/bt/
+    title: "IEEE 802.3bt DTE Power via MDI over 4-Pair Task Force"
+    checked: 2026-11-24
+    expect: ["power"]
+  - url: https://www.ieee802.org/1/pages/802.1Q.html
+    title: "IEEE 802.1Q Bridges and Bridged Networks (IEEE 802.1 WG)"
+    checked: 2026-11-24
+    expect: ["802.1q"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Eine Zahnarztpraxis zieht in ein neues Gebäude mit 20 PCs, 6 IP-Telefonen, 4 Decken-WLAN-Access-Points, 3 Sicherheitskameras und einem Röntgen-Arbeitsplatz um. Der Inhaber hat ein Angebot erhalten, in dem „ein gemanagter PoE-Switch, eine Firewall, ein Patchfeld und ein Kabelmodem“ aufgeführt sind, und fragt Sie, was jedes Teil tut und ob sie wirklich alles davon brauchen. Sie müssen jedes Gerät verständlich erklären und bestätigen, ob das Konzept sinnvoll ist.
+:::
 
 ## Was Sie wissen müssen
 
@@ -80,20 +100,30 @@ Name      Status  LinkSpeed
 Ethernet  Up      1 Gbps
 ```
 
-## Häufige Fehler
+### Angebot mit dem Grundriss abgleichen
 
+Der Anbieter schlägt einen Switch mit 48 Ports und insgesamt 125 W PoE-Leistung vor. Jedes Gerät hat eine eigene Leitung. Für 20 PCs, 6 Telefone, 4 Access Points, 3 Kameras und den Röntgenarbeitsplatz brauchen Sie 34 Ports. Reservieren Sie einen weiteren Port für die Verbindung zur Firewall. Das Patchfeld kennzeichnet die Leitungsenden. Es erhöht die Zahl der Switch-Ports nicht.
+
+:::predict Der Inhaber möchte einen fünften Access Point mit 15 W. Reichen die 13 freien Ports für die Freigabe aus?
+Der Gesamtbedarf steigt auf etwa 135 W. Schon vor der Reserve für Spitzenlast fehlen 10 W. Ein freier Port löst nur die Frage des Anschlusses. Lassen Sie sich ein ausreichendes Leistungsbudget anbieten und die zulässige Leistung pro PoE-Port bestätigen.
+:::
+
+Ordnen Sie vor der Abnahme je eine Kamera- und Telefondose dem jeweiligen Switch-Port zu. Prüfen Sie die Stromversorgung und das vorgesehene VLAN beider Geräte. Halten Sie die gemessene Leistung neben dem Planwert fest, damit der nächste Techniker eine weitere Anfrage beurteilen kann.
+
+:::warning Häufige Fehler
 - **Einen ungemanagten Switch für Telefone und Kameras kaufen.** Ohne VLANs oder QoS leiden Sprachqualität und Sicherheit.
 - **Das PoE-Budget ignorieren.** Geräte starten nicht oder booten zufällig neu, sobald das Budget überschritten wird.
 - **Ein Modem mit einem Router verwechseln.** Ein Modem verbindet mit dem Internetanbieter; es stellt nicht die Funktionen des lokalen Netzwerks bereit.
 - **Das Standard-Adminpasswort eines Consumer-Routers belassen.** Ändern Sie es und aktualisieren Sie die Firmware am ersten Tag.
 - **Endgeräte direkt am Switch patchen.** Ohne Patchfeld werden Umzüge und Fehlersuche unübersichtlich.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Ordnen Sie jedem Gerät seine Aufgabe zu: Switch, Router, AP, Firewall, Patchfeld, PoE-Switch oder PoE-Injektor, Modem, ONT, NIC.
 - Entscheiden Sie für ein Szenario zwischen gemanagtem und ungemanagtem Switch.
 - Erklären Sie PoE-Standards und das PoE-Budget.
 - Wissen Sie, wo eine Firewall platziert wird und was eine NGFW zusätzlich leistet.
+:::
 
 ## Zusammenfassung
 

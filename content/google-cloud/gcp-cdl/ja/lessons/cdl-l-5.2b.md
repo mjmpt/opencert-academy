@@ -115,21 +115,21 @@ complianceはmigration開始時に一度checkして終わりではありませ�
 ## ドイツ保険会社のlanding zoneを設計する
 
 ```text
-Connectivity:
-  HQ datacenter   -> Partner Interconnect (redundant dual links to europe-west3)
-  Branch offices  -> Cloud VPN (IPsec failover path)
+接続:
+  本社data center -> Partner Interconnect（europe-west3への冗長二重link）
+  支社            -> Cloud VPN（IPsec failover経路）
 
-Perimeter & networking:
-  1 global VPC; regional subnets strictly inside europe-west3 and europe-west4
-  Ingress firewall: deny all except HTTPS 443 from load balancer ranges
-  Public portal:    Application Load Balancer + Cloud Armor (DDoS + WAF)
-  TLS certs:        Certificate Manager with automated renewal
+境界とnetwork:
+  global VPCを1つ使用。regional subnetはeurope-west3とeurope-west4内に限定
+  ingress firewall: load balancer rangeからのHTTPS 443以外をすべて拒否
+  public portal:    Application Load Balancer + Cloud Armor（DDoS + WAF）
+  TLS certificate: Certificate Managerで自動更新
 
-Workforce & data:
-  Adjuster app:     Identity-Aware Proxy (managed devices + claims-adjusters group)
-  Non-prod data:    Sensitive Data Protection masks real policyholder PII
-  Audit & EU zone:  Cloud Logging (1-year archive) + Assured Workloads EU boundary
-                    ISO 27001 / SOC 2 reports pulled from Compliance Reports Manager
+従業員とdata:
+  損害査定app:     Identity-Aware Proxy（管理対象device + claims-adjusters group）
+  non-prod data:    Sensitive Data Protectionで実際の契約者PIIをmask
+  監査とEU zone:   Cloud Logging（1年間archive）+ Assured Workloads EU境界
+                    Compliance Reports ManagerからISO 27001 / SOC 2 reportを取得
 ```
 
 損害調査員はVPN clientをinstallせずbrowserから社内web appを使えます。EU residency boundaryにより、engineerがEurope外へbucketを誤作成することも防ぎます。

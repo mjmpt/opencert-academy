@@ -64,28 +64,28 @@ Uma empresa de educação online recebeu uma fatura 40% acima do orçamento por 
       "label": "1. Raiz da organização",
       "note": "Ligada ao domínio (example-edu.com). Defina regras globais uma vez, como regiões permitidas e bloqueio de buckets públicos.",
       "activeNodes": ["org"],
-      "badge": "Global root"
+      "badge": "Raiz global"
     },
     {
       "label": "2. Pastas estruturais",
       "note": "Agrupe departamentos ou ambientes (production, non-prod, data-science). Pastas propagam IAM automaticamente.",
       "activeNodes": ["org", "folder"],
       "activeEdge": "org->folder",
-      "badge": "Inheritance"
+      "badge": "Herança"
     },
     {
       "label": "3. Projetos isolam cobrança e APIs",
       "note": "Cotas, APIs e atribuição de custos pertencem a um projeto. Labels marcam dono e centro de custo.",
       "activeNodes": ["folder", "proj"],
       "activeEdge": "folder->proj",
-      "badge": "Owner & budget"
+      "badge": "Responsável e orçamento"
     },
     {
       "label": "4. Recursos individuais",
       "note": "VMs, buckets, datasets e GPUs residem em um único projeto e herdam todas as políticas acima.",
       "activeNodes": ["proj", "res"],
       "activeEdge": "proj->res",
-      "badge": "Full audit trail"
+      "badge": "Trilha de auditoria completa"
     }
   ]
 }
@@ -103,13 +103,13 @@ Uma empresa de educação online recebeu uma fatura 40% acima do orçamento por 
 | **Spot VMs** | Capacidade ociosa barata e preemptível | Jobs batch tolerantes |
 
 ```text
-Hierarchy:   example-edu.com -> folders: production, non-prod, data-science
-Labels:      mandatory owner + cost-center label on every project
-Budgets:     50%, 90%, 100% actual + 110% forecasted -> notify owner + FinOps lead
-Quotas:      lowered GPU quota on data-science; tight CPU cap on non-prod
-Scheduling:  stop non-prod VMs automatically at 20:00 and weekends
-Compute:     Dynamic Workload Scheduler + Spot VMs for retryable ML jobs
-Visibility:  Cloud Billing reports by label + BigQuery export for dashboards
+Hierarquia: example-edu.com -> pastas: produção, não produção, ciência de dados
+Labels:      labels owner e cost-center obrigatórias em cada projeto
+Orçamentos:  50%, 90%, 100% real + 110% previsto -> notificar responsável + líder FinOps
+Quotas:      quota de GPU reduzida em ciência de dados; limite rígido de CPU em não produção
+Agendamento: parar VMs de não produção automaticamente às 20:00 e nos fins de semana
+Computação:  Dynamic Workload Scheduler + Spot VMs para jobs de ML repetíveis
+Visibilidade: relatórios do Cloud Billing por label + exportação para BigQuery para dashboards
 ```
 
 

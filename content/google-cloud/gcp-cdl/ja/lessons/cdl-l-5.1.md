@@ -83,15 +83,15 @@ securityの会話では次の5要素を区別します。
 ## 薬局boardのrisk mapをGoogle Cloud safeguardへ対応づける
 
 ```text
-Risk                         Primary Google Cloud safeguard              Owner
+リスク                     Google Cloudの主な対策                         担当
 ---------------------------  ------------------------------------------  -------------
-Phishing -> ransomware       2-step verification, mail filtering, DR     IT / SecOps
-Public storage bucket        Org Policy blocks public access + SCC       Cloud team
-Cryptomining on leaked keys  Least privilege, no static keys, budgets    Cloud team
-DDoS on patient portal       Cloud Armor at Google's global edge         Cloud team
-Prescription data leakage    Sensitive Data Protection + default crypt   Data owner
-Physical datacenter disaster Multi-zone HA + cross-region backups        Cloud team
-Chatbot prompt injection     Model Armor prompt/output screening         AI team
+フィッシング -> ransomware  2段階認証、メールfiltering、DR             IT / SecOps
+公開storage bucket         Org Policyで公開accessを禁止 + SCC             cloud team
+漏えいkeyによるcryptomining 最小権限、static key禁止、budget               cloud team
+患者portalへのDDoS         Googleのglobal edgeでCloud Armor               cloud team
+処方dataの漏えい           Sensitive Data Protection + 既定encryption       data owner
+物理data centerの災害      multi-zone HA + cross-region backup             cloud team
+chatbotへのprompt injection Model Armorでprompt / outputをscreening           AI team
 ```
 
 CISOは、Google Cloudが地域server room単独より強いphysical security、速いpatch、既定encryptionを提供すると説明します。ただし薬局がidentity、MFA、configurationの役割を一貫して果たして初めて、移行後のsecurityは実際に強まります。

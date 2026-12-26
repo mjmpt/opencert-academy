@@ -20,15 +20,19 @@ sources:
     title: "netstat (Microsoft Learn)"
     checked: 2026-11-24
     expect: ["netstat"]
+  - url: https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection?view=windowsserver2025-ps
+    title: "Test-NetConnection (Microsoft Learn)"
+    checked: 2026-12-26
+    expect: ["TcpTestSucceeded"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A small accounting firm replaced its router over the weekend. On Monday, staff can browse the web, but the scanner cannot send email, nobody can connect to the remote desktop server from home, and the file share on the old NAS is unreachable from one branch. The new router's firewall allows only the most common ports by default. To fix it, you need to know which protocols use TCP or UDP, which port numbers they listen on, and how to confirm what is actually listening.
+:::
 
 ## What you need to know
 
@@ -112,20 +116,78 @@ TcpTestSucceeded : True
 
 On Linux, `ss -tulpn` lists listening TCP and UDP sockets with process names.
 
-## Common pitfalls
+### What the branch actually tested
 
+The branch technician attaches the successful PowerShell result above. The ticket also includes a screenshot of an access denial for the payroll share. The test was run at headquarters, where the technician had a wired connection. The screenshot came from a branch laptop. The two records name the same server.
+
+:::predict What can you conclude about the branch connection?
+The test proves that the machine at headquarters reached the named server on TCP 445 at that time. The server listing shows a local listener. Neither record establishes which address the branch laptop resolved or whether it could reach that address. Ask the user to repeat the test from the affected laptop while connected to the usual branch network. Capture the target address and time alongside the result.
+:::
+
+If the branch reaches the expected address, test the exact share with the affected user's account. An administrator opening a different folder cannot reproduce that user's access. Record the operation that failed, such as listing the directory or opening one file. Close the ticket only after the user repeats that operation successfully.
+
+```oca-lab
+{
+  "id": "aplus-l-1-2-1-share-path",
+  "type": "branch",
+  "title": "Trace a file share failure",
+  "prompt": "Choose the next check before requesting a firewall change.",
+  "trademark": "Original troubleshooting exercise. Windows and PowerShell are trademarks of Microsoft Corporation. OpenCert Academy is independent of Microsoft.",
+  "start": "path",
+  "nodes": {
+    "path": {
+      "prompt": "A branch laptop resolves fileserver01 to the expected address. TCP 445 fails there but succeeds at headquarters.",
+      "choices": [
+        {
+          "label": "Compare the branch route and VPN policy for this destination.",
+          "verdict": "best",
+          "outcome": "The two sites use different paths.",
+          "explain": "The server accepted a connection from headquarters. Check the branch path with the failed test time and destination.",
+          "next": "file"
+        },
+        {
+          "label": "Give the user write access to the folder.",
+          "verdict": "avoid",
+          "outcome": "The connection still fails.",
+          "explain": "Changing folder permissions cannot establish a TCP connection."
+        }
+      ]
+    },
+    "file": {
+      "prompt": "The path is repaired. TCP 445 now succeeds. The user can list the share but cannot open one report.",
+      "choices": [
+        {
+          "label": "Replace the branch router.",
+          "verdict": "avoid",
+          "outcome": "A file-specific failure remains.",
+          "explain": "The same client can already reach the share and list the directory."
+        },
+        {
+          "label": "Check effective access to that report with the affected account.",
+          "verdict": "best",
+          "outcome": "The test matches the failed operation.",
+          "explain": "Compare access to the report with a file the user can read. Verify the approved access level before changing permissions."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Opening RDP or SMB to the internet.** Both are frequent attack targets. Use a VPN or gateway instead.
 - **Assuming DNS is UDP only.** Large responses and zone transfers use TCP 53, so firewalls must allow both where needed.
 - **Mixing up POP3 and IMAP.** POP3 downloads mail to one device; IMAP keeps it synchronized across devices.
 - **Testing a UDP service with a TCP tool.** `Test-NetConnection -Port` tests TCP only; a UDP service such as SNMP needs a different check.
 - **Using unencrypted protocols for convenience.** Telnet, FTP and HTTP expose credentials; choose SSH, SFTP and HTTPS.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare TCP and UDP: connection-oriented versus connectionless, and which services use each.
 - Match common services to their port numbers and transport protocol.
 - Pick a secure replacement for an insecure protocol (SSH for Telnet, SFTP for FTP, HTTPS for HTTP).
 - Use port knowledge to decide which firewall rule a service needs.
+:::
 
 ## Summary
 

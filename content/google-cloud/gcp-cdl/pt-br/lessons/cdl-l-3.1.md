@@ -92,22 +92,22 @@ Um dashboard resume dados históricos com fórmulas determinísticas, ou seja, *
 ## Checklist de prontidão do banco antes de treinar
 
 ```text
-Initiative: Small-business lending decision support
-Scope:      ML risk score (repay/default) + gen AI summary of applicant packet
-Data base:  5 years of applications paired with verified repayment outcomes
+Iniciativa: apoio à decisão de crédito para pequenas empresas
+Escopo: pontuação de risco de ML (pagamento/inadimplência) + resumo generativo do pacote do solicitante
+Base de dados: 5 anos de solicitações associados a resultados de pagamento verificados
 
-Data quality remediation prior to training:
-  Completeness -> backfill verified revenue from tax returns or exclude field
-  Uniqueness   -> deduplicate applicant entities by tax identifier
-  Timeliness   -> pull live credit bureau refresh at submission time
-  Validity     -> standardize ISO dates; reject negative requested amounts
-  Consistency  -> designate CRM as master system of record for addresses
+Correção da qualidade dos dados antes do treinamento:
+  Completude -> preencher a receita verificada usando declarações fiscais ou excluir o campo
+  Unicidade -> remover duplicatas de solicitantes pelo identificador fiscal
+  Atualidade -> consultar dados atualizados da agência de crédito no envio
+  Validade -> padronizar datas ISO; rejeitar valores solicitados negativos
+  Consistência -> definir o CRM como sistema de referência para endereços
 
-Responsible AI guardrails:
-  Fairness testing across region and business age
-  Top driving factors displayed beside every underwriter score
-  Human officer approves or declines every application (appeal path documented)
-  Monthly monitoring tracking accuracy drift and complaint rates
+Proteções de IA responsável:
+  Testar a justiça entre regiões e tempo de atividade das empresas
+  Exibir os principais fatores determinantes junto a cada pontuação do analista
+  Um responsável aprova ou recusa cada solicitação (com processo de contestação documentado)
+  Monitoramento mensal da deriva de acurácia e das taxas de reclamação
 ```
 
 Com dados de melhor qualidade, o banco pode oferecer scores consistentes e resumos mais curtos para analistas, mantendo a responsabilidade pela decisão final com profissionais de crédito.

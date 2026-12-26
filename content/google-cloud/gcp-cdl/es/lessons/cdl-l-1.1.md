@@ -91,22 +91,22 @@ Cuando los ejecutivos comparan grandes proveedores, la guía del examen Cloud Di
 Un buen líder de nube traduce el mismo plan de modernización a las métricas exactas que cada ejecutivo gestiona:
 
 ```text
-Board memo: datacenter lease decision (18-month phased plan)
+Nota para la junta: decisión sobre el arrendamiento del centro de datos (plan gradual de 18 meses)
 
-Goal 1: Launch mobile photo-claims app in 6 months
-  Cloud benefit: agility and speed (managed services, zero hardware wait)
-Goal 2: Absorb sudden post-storm claims spikes smoothly
-  Cloud benefit: scalability (elastic auto-scaling, scale back post-event)
-Goal 3: Automate damage triage with human-in-the-loop review
-  Cloud benefit: data-driven insights and Google Cloud AI models
-Goal 4: Eliminate 5-year hardware refresh spikes
-  Cloud benefit: cost-effectiveness (consumption pricing, CapEx to OpEx)
+Objetivo 1: Lanzar la app móvil de reclamaciones con fotos en 6 meses
+  Beneficio de la nube: agilidad y rapidez (servicios administrados, sin espera por hardware)
+Objetivo 2: Absorber sin problemas los picos repentinos de reclamaciones tras una tormenta
+  Beneficio de la nube: escalabilidad (escalado automático elástico, reducción al terminar el evento)
+Objetivo 3: Automatizar la clasificación de daños con revisión humana
+  Beneficio de la nube: información basada en datos y modelos de IA de Google Cloud
+Objetivo 4: Eliminar los picos de renovación de hardware cada 5 años
+  Beneficio de la nube: rentabilidad (precios por consumo, de CapEx a OpEx)
 
-Hurdles and assigned owners:
-  Skills gap        -> HR + IT: role-based training and certification tracks
-  Legacy mainframe  -> Architecture: retain temporarily; reassess in Year 2
-  Cost governance   -> Finance + FinOps: budgets, labels, and alerts Day 1
-  Data residency    -> Legal: approve target regions prior to data copy
+Obstáculos y responsables asignados:
+  Falta de habilidades -> RR. HH. + TI: capacitación por rol y rutas de certificación
+  Mainframe heredado -> Arquitectura: conservar temporalmente; reevaluar en el año 2
+  Gobernanza de costos -> Finanzas + FinOps: presupuestos, etiquetas y alertas desde el día 1
+  Residencia de datos -> Legal: aprobar las regiones de destino antes de copiar los datos
 ```
 
 Observe cómo cada ejecutivo escucha lo que importa para su mandato: el **CFO** se enfoca en reemplazar compras de capital irregulares por gasto operativo predecible; el **director de reclamos** se enfoca en acelerar pagos; el **CISO** valora el cifrado por defecto, los registros de auditoría y el control centralizado con IAM. Anclar cada propuesta a resultados de negocio medibles (menor tiempo de resolución, mayor disponibilidad en picos, menor costo por póliza) asegura respaldo ejecutivo continuo mucho mejor que debatir especificaciones de servidores. Establezca puntos de revisión trimestrales claros para que negocio y TI sigan el avance real juntos.

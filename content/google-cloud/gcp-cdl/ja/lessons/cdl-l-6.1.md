@@ -59,19 +59,19 @@ Google Cloudはresourceを親子関係のあるhierarchyに整理し、**access 
   "id": "cdl-6-1-resource-hierarchy-flow",
   "mode": "flow",
   "title": "Google Cloud resource hierarchyと継承の流れ",
-  "caption": "IAM permission、policy、organization constraintはOrganization rootから請求対象resourceへ下位継承されます。",
+  "caption": "policy、IAM権限、organization制約はOrganization rootから個々の課金対象resourceへ継承されます。",
   "trademark": "Google Cloud Digital Leader向けhierarchy概念図。Google CloudとResource ManagerはGoogle LLCの商標です。OpenCert AcademyはGoogleと提携していません。",
   "nodes": [
-    { "id": "org", "label": "Organization node" },
+    { "id": "org", "label": "Organizationノード" },
     { "id": "folder", "label": "Folder（部門 / 環境）" },
     { "id": "proj", "label": "Project（請求単位）" },
     { "id": "res", "label": "Resource（VM / DB）" }
   ],
   "steps": [
-    { "label": "1. Organization root", "note": "企業domain（例: example-edu.com）にひも付きます。許可regionや公開storage禁止などのglobal ruleを一度設定します。", "activeNodes": ["org"], "badge": "global root" },
-    { "label": "2. Folderで構造化", "note": "部門やproduction / non-prod / data-science環境をまとめます。folderは入れ子にでき、IAM policyを下位へ自動継承します。", "activeNodes": ["org", "folder"], "activeEdge": "org->folder", "badge": "継承" },
-    { "label": "3. Projectで請求とAPIを分離", "note": "service有効化、quota、請求帰属はproject単位です。labelでownerとcost-centerを整理します。", "activeNodes": ["folder", "proj"], "activeEdge": "folder->proj", "badge": "ownerとbudget" },
-    { "label": "4. 個々の請求対象resource", "note": "VM、Cloud Storage bucket、BigQuery dataset、GPUは一つのproject内にあり、その上のruleを継承します。", "activeNodes": ["proj", "res"], "activeEdge": "proj->res", "badge": "監査履歴" }
+    { "label": "1. Organization root", "note": "会社のdomain（example-edu.com）に紐づきます。許可regionやpublic storageの禁止など、global ruleをここで一度設定します。", "activeNodes": ["org"], "badge": "global root" },
+    { "label": "2. Folderで構造化", "note": "部門や環境（production、non-prod、data-science）をまとめます。Folderは入れ子にでき、IAM policyを下位へ自動継承します。", "activeNodes": ["org", "folder"], "activeEdge": "org->folder", "badge": "継承" },
+    { "label": "3. Projectで請求とAPIを分離", "note": "serviceの有効化、quota、請求の帰属先は個々のprojectに紐づきます。labelでownerとcost-centerを明確にします。", "activeNodes": ["folder", "proj"], "activeEdge": "folder->proj", "badge": "ownerとbudget" },
+    { "label": "4. 個々の課金対象resource", "note": "VM、Cloud Storage bucket、BigQuery dataset、GPUはそれぞれ一つのproject内にあり、上位で設定したruleをすべて継承します。", "activeNodes": ["proj", "res"], "activeEdge": "proj->res", "badge": "完全な監査trail" }
   ]
 }
 ```
@@ -121,13 +121,13 @@ scorecardに簡単な自動cleanupも組み合わせます。未接続persistent
 ## 教育会社のFinOps planを実行する
 
 ```text
-Hierarchy:   example-edu.com -> folders: production, non-prod, data-science
-Labels:      mandatory owner + cost-center label on every project
-Budgets:     50%, 90%, 100% actual + 110% forecasted -> notify owner + FinOps lead
-Quotas:      lowered GPU quota on data-science; tight CPU cap on non-prod
-Scheduling:  stop non-prod VMs automatically at 20:00 and weekends
-Compute:     Dynamic Workload Scheduler + Spot VMs for retryable ML jobs
-Visibility:  Cloud Billing reports by label + BigQuery export for dashboards
+階層:       example-edu.com -> folder: production, non-prod, data-science
+label:      全projectにowner + cost-center labelを必須化
+budget:     実績50%、90%、100% + 予測110%でowner + FinOps leadに通知
+quota:      data-scienceのGPU quotaを引き下げ、non-prodのCPU上限を厳格化
+schedule:   non-prod VMを20:00以降と週末に自動停止
+compute:    再試行可能なML jobにDynamic Workload Scheduler + Spot VMを使用
+可視化:     label別Cloud Billing report + dashboard用BigQuery export
 ```
 
 翌月、月半ばの50% budget alertを受けdata science leadが価値の低い実験を早期に停止しました。月末の支出は予算の**5%以内**となり、大きなSKUごとに事業ownerを明確にしました。

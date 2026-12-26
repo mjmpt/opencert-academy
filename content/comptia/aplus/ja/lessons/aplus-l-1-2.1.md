@@ -1,14 +1,38 @@
 ---
 id: aplus-l-1-2.1
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-2.1]
 lang: ja
 title: "TCP、UDP、ポート、および技術者が日常的に扱うプロトコル"
 summary: "TCPとUDPの違い、ポート番号の役割、およびサポート技術者が日常的に構成、フィルタリング、トラブルシューティングを行う主なウェルノウンポートを解説します。"
+origin: ai-draft
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc9293
+    title: "RFC 9293 Transmission Control Protocol (TCP)"
+    checked: 2026-11-24
+    expect: ["transmission control protocol"]
+  - url: https://www.rfc-editor.org/rfc/rfc768
+    title: "RFC 768 User Datagram Protocol"
+    checked: 2026-11-24
+    expect: ["user datagram protocol"]
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat
+    title: "netstat (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["netstat"]
+  - url: https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection?view=windowsserver2025-ps
+    title: "Test-NetConnection (Microsoft Learn)"
+    checked: 2026-12-26
+    expect: ["TcpTestSucceeded"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある小規模な会計事務所が週末にルーターを交換しました。月曜日になると、スタッフはWeb閲覧はできるものの、スキャナーからメールが送信できず、自宅からリモートデスクトップサーバーに接続できず、さらに1つの支社から古いNASのファイル共有にアクセスできなくなりました。新しいルーターのファイアウォールは、既定で最も一般的なポートのみを許可しています。これを修正するには、どのプロトコルがTCPまたはUDPを使用するか、どのポート番号で待ち受けるか、そして実際に何が待ち受けているかをどう確認するかを知っている必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -92,20 +116,78 @@ TcpTestSucceeded : True
 
 Linuxでは、`ss -tulpn`によって待ち受け中のTCPおよびUDPソケットがプロセス名とともに一覧表示されます。
 
-## よくある落とし穴
+### 支店で何を確認できたか
 
+担当者は先ほどの PowerShell の成功結果をチケットに添付しました。給与計算用の共有フォルダーへのアクセスが拒否された画面も添付されています。担当者がテストを実行したのは本社の有線 LAN です。画面は支店のノート PC で撮影しました。どちらにも同じサーバー名が記録されています。
+
+:::predict 支店からの接続について何が分かりますか？
+テスト時点で本社の端末から対象サーバーの TCP 445 に接続できたことが分かります。サーバー側の一覧からはポートが待ち受け状態であることも確認できます。支店のノート PC が名前をどのアドレスに解決し、その宛先に接続できたかは未確認です。支店で普段使うネットワークに接続した状態で、利用者に同じ端末からテストを再実行してもらいます。宛先アドレス、時刻、結果を一緒に記録します。
+:::
+
+想定したアドレスに接続できたら、利用者本人のアカウントで問題の共有フォルダーを確認します。管理者が別のフォルダーを開いても、利用者の操作を再現できません。一覧表示で失敗するのか、特定のファイルを開くときに失敗するのかを記録します。本人が同じ操作を完了できたことを確認してからチケットを閉じます。
+
+```oca-lab
+{
+  "id": "aplus-l-1-2-1-share-path",
+  "type": "branch",
+  "title": "共有フォルダーへの接続障害を切り分ける",
+  "prompt": "ファイアウォールの変更を依頼する前に、次に確認する項目を選んでください。",
+  "trademark": "Original troubleshooting exercise. Windows and PowerShell are trademarks of Microsoft Corporation. OpenCert Academy is independent of Microsoft.",
+  "start": "path",
+  "nodes": {
+    "path": {
+      "prompt": "支店のノート PC で fileserver01 は正しいアドレスに解決されます。TCP 445 のテストは支店で失敗し、本社で成功します。",
+      "choices": [
+        {
+          "label": "宛先に対する支店の経路と VPN ポリシーを確認する。",
+          "verdict": "best",
+          "outcome": "拠点によって経路が異なります。",
+          "explain": "本社からの接続は成功しています。支店でテストに失敗した時刻と宛先を基に経路を調べます。",
+          "next": "file"
+        },
+        {
+          "label": "利用者にフォルダーへの書き込み権限を付与する。",
+          "verdict": "avoid",
+          "outcome": "接続障害は解消しません。",
+          "explain": "フォルダーの権限を変えても TCP 接続は確立できません。"
+        }
+      ]
+    },
+    "file": {
+      "prompt": "経路の修正後、TCP 445 に接続できました。利用者はファイル一覧を表示できますが、ある報告書だけ開けません。",
+      "choices": [
+        {
+          "label": "支店のルーターを交換する。",
+          "verdict": "avoid",
+          "outcome": "特定のファイルで問題が起きています。",
+          "explain": "同じ端末ですでに共有フォルダーに接続し、一覧を表示できています。"
+        },
+        {
+          "label": "利用者のアカウントで報告書に対する有効なアクセス許可を確認する。",
+          "verdict": "best",
+          "outcome": "失敗した操作を再現できます。",
+          "explain": "読めるファイルと報告書のアクセス許可を比較します。変更する前に、どこまでアクセスが承認されているかを確認します。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **RDPやSMBをインターネットに開放すること。** どちらも頻繁に攻撃対象になります。代わりにVPNまたはゲートウェイを使用してください。
 - **DNSはUDPのみだと思い込むこと。** 大きな応答とゾーン転送にはTCP 53が使われるため、必要な場所ではファイアウォールで両方を許可する必要があります。
 - **POP3とIMAPを混同すること。** POP3はメールを1台のデバイスにダウンロードし、IMAPは複数デバイス間で同期を保ちます。
 - **UDPサービスをTCPツールでテストすること。** `Test-NetConnection -Port` はTCPのみをテストするため、SNMPなどのUDPサービスには別の確認方法が必要です。
 - **便宜上、暗号化されていないプロトコルを使うこと。** Telnet、FTP、HTTPは認証情報を露出させるため、SSH、SFTP、HTTPSを選択してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - TCPとUDPを比較し（コネクション指向とコネクションレス）、どのサービスがそれぞれを使うかを把握します。
 - 一般的なサービスと、そのポート番号およびトランスポートプロトコルを一致させます。
 - 安全でないプロトコルの安全な代替手段（TelnetにはSSH、FTPにはSFTP、HTTPにはHTTPS）を選べるようにします。
 - ポートの知識を活用して、あるサービスにどのファイアウォールルールが必要かを判断できるようにします。
+:::
 
 ## まとめ
 

@@ -1,14 +1,38 @@
 ---
 id: aplus-l-1-2.4
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-2.4]
 lang: de
 title: "Dienste auf vernetzten Hosts: Server, Appliances sowie Legacy- und eingebettete Systeme"
 summary: "Was gängige Netzwerkserver leisten (DNS, DHCP, Datei, Druck, E-Mail, Web, AAA, Syslog, Proxy), was Internet-Appliances wie Load Balancer und UTM-Geräte ergänzen und wie Sie mit Legacy-, eingebetteten und IoT-Systemen umgehen."
+origin: ai-draft
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc2131
+    title: "RFC 2131 Dynamic Host Configuration Protocol"
+    checked: 2026-11-24
+    expect: ["dynamic host configuration protocol"]
+  - url: https://www.rfc-editor.org/rfc/rfc1034
+    title: "RFC 1034 Domain Names: Concepts and Facilities"
+    checked: 2026-11-24
+    expect: ["domain"]
+  - url: https://www.rfc-editor.org/rfc/rfc5424
+    title: "RFC 5424 The Syslog Protocol"
+    checked: 2026-11-24
+    expect: ["syslog"]
+  - url: https://www.rfc-editor.org/rfc/rfc2865
+    title: "RFC 2865 Remote Authentication Dial In User Service (RADIUS)"
+    checked: 2026-11-24
+    expect: ["radius"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Eine neue IT-Koordinatorin an einer Schule übernimmt einen kleinen Serverraum und eine Tabelle mit Einträgen wie „DC01, FS01, PRN01, ein Linux-Rechner namens ‚logs‘, ein Proxy, ein Load Balancer für die Website und ein alter PC, der die Schulklingel steuert“. Die Schulleitung möchte wissen, was jedes System tut, welche davon kritisch sind und ob der Klingel-PC mit Windows 7 ein Problem darstellt. Wenn Sie wissen, was jeder Dienst leistet, können Sie ihn sauber dokumentieren, schützen und entstören.
+:::
 
 ## Was Sie wissen müssen
 
@@ -81,20 +105,30 @@ Für den Klingel-PC mit Windows 7: Klären Sie mit dem Hersteller, ob eine unter
 
 Pflegen Sie dieses Inventar im zentralen Dokumentationssystem statt in der Tabelle einer einzelnen Person und überprüfen Sie es mindestens einmal jährlich oder nach jeder größeren Änderung im Serverraum.
 
-## Häufige Fehler
+### Den Vorfall am Morgen rekonstruieren
 
+Um 08:05 Uhr meldet eine Lehrkraft, dass sich der Klassenordner nicht öffnen lässt. Ein Kollege schlägt vor, DC01 neu zu starten, weil dessen Adresse zweimal in der Ausgabe steht. Trennen Sie zunächst die Beobachtungen. Der Client erhielt um 08:01 Uhr eine Lease. Die Namensabfrage lieferte die Adresse von FS01. Keiner der beiden Vorgänge prüft den Zugriff auf den Klassenordner. Erfassen Sie Zeitpunkt und Ausgangsrechner der Namensabfrage.
+
+:::predict Eine andere Lehrkraft öffnet denselben Ordner am Nachbartisch. Welcher Vergleich hilft vor einem Neustart eines gemeinsam genutzten Dienstes?
+Bitten Sie die betroffene Lehrkraft, sich an einem funktionierenden Rechner selbst anzumelden und denselben Ordner zu öffnen. Die Zugangsdaten gibt sie selbst ein. Folgt der Fehler dem Konto, klären Sie die Berechtigungen mit dem Ordnerverantwortlichen. Bleibt der Fehler am ersten Rechner, vergleichen Sie den gespeicherten Pfad und die aktuellen Netzwerkeinstellungen beider Geräte.
+:::
+
+Ergänzen Sie im Inventar die betroffene Gruppe, den Dienstverantwortlichen und das Testergebnis. So kann die nächste Schicht eine einzelne Zugriffsanfrage von einem größeren Ausfall des Dateidienstes unterscheiden.
+
+:::warning Häufige Fehler
 - **DHCP versehentlich auf zwei Geräten im selben Subnetz betreiben.** Clients erhalten falsche Gateways; ein im Büro eingesteckter Heimrouter ist eine häufige Ursache.
 - **Zeitsynchronisation ignorieren.** Zeitabweichungen stören Kerberos und machen Logs unbrauchbar.
 - **IoT-Geräte im Hauptnetz belassen.** Eine einzige kompromittierte Kamera kann alles im Netz erreichen.
 - **Einen Load Balancer als Backup betrachten.** Er verteilt Last; er schützt keine Daten.
 - **Protokollierung vergessen.** Ohne Syslog-Server werden Geräteprotokolle überschrieben und gehen verloren.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Beschreiben Sie die Aufgaben von DNS-, DHCP-, Datei-, Druck-, Mail-, Web-, Verzeichnis-, AAA-, Syslog- und Datenbankservern.
 - Erklären Sie UTM, Spam-Gateways, Load Balancer und Proxyserver.
 - Identifizieren Sie Legacy-, eingebettete, SCADA- und IoT-Systeme und wie Sie deren Risiko verringern.
 - Erkennen Sie typische Symptome, wenn ein Kerndienst ausfällt.
+:::
 
 ## Zusammenfassung
 

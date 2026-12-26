@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A dental practice is moving into a new building with 20 PCs, 6 IP phones, 4 ceiling Wi-Fi access points, 3 security cameras and an x-ray workstation. The owner received a quote listing "a managed PoE switch, a firewall, a patch panel and a cable modem" and asks you what each item does and whether they need all of it. You need to explain each device in plain words and confirm the design makes sense.
+:::
 
 ## What you need to know
 
@@ -100,20 +100,30 @@ Name      Status  LinkSpeed
 Ethernet  Up      1 Gbps
 ```
 
-## Common pitfalls
+### Check the quote against the floor plan
 
+The supplier offers a 48-port switch with a shared PoE budget of 125 W. Each device in this plan has a dedicated cable. Count 20 PCs, 6 phones, 4 access points, 3 cameras and the x-ray workstation. That uses 34 ports. Reserve one more for the link to the firewall. The patch panel labels where the cables terminate. It does not supply another set of switch ports.
+
+:::predict The owner wants a fifth access point rated at 15 W. Can you approve it because 13 ports are still free?
+The new load would be about 135 W. The quoted switch would be 10 W short even before allowing for peak demand. A spare socket solves only the physical connection. Have the supplier quote a suitable power budget and confirm the limit on each powered port.
+:::
+
+Before accepting the installation, map a camera jack and a phone jack to their respective switch ports. Confirm that both devices receive power and land in the intended VLAN. Record the observed power draw alongside the design allowance so a future technician can evaluate another request.
+
+:::warning Common pitfalls
 - **Buying an unmanaged switch for phones and cameras.** No VLANs or QoS means voice quality and security suffer.
 - **Ignoring the PoE budget.** Devices fail to power up or reboot randomly when the budget is exceeded.
 - **Confusing a modem with a router.** A modem connects to the ISP; it does not provide the local network features.
 - **Leaving a consumer router's default admin password.** Change it and update firmware on day one.
 - **Patching devices straight into the switch.** Without a patch panel, moves and troubleshooting become messy.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify what each device does: switch, router, AP, firewall, patch panel, PoE switch or injector, modem, ONT, NIC.
 - Choose managed or unmanaged switches for a scenario.
 - Explain PoE standards and the PoE budget.
 - Know where a firewall fits and what an NGFW adds.
+:::
 
 ## Summary
 

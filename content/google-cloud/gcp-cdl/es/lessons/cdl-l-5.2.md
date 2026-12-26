@@ -34,8 +34,8 @@ review:
 status: draft
 ---
 
-:::brief Tres ingenieros de seguridad protegiendo una startup sanitaria con IA
-Una startup de salud en rápido crecimiento cuenta con apenas tres ingenieros de seguridad para resguardar expedientes clínicos y un nuevo chatbot Gemini para pacientes. Cada semana llegan 4,000 alertas y un bucket de pruebas quedó público brevemente durante un día. El CISO pregunta a la junta: "No podemos contratar un SOC de treinta personas de la noche a la mañana. Cómo actúan las capas integradas y plataformas de seguridad de Google Cloud como multiplicadores de fuerza para nuestro equipo?"
+:::brief Tres ingenieros protegen los datos de una empresa de salud
+Una startup de salud en rápido crecimiento cuenta con apenas tres ingenieros de seguridad para resguardar expedientes clínicos y un nuevo chatbot Gemini para pacientes. Cada semana llegan 4000 alertas y un bucket de pruebas quedó expuesto al público durante un día. El CISO pregunta a la junta: "No podemos contratar un SOC de treinta personas de la noche a la mañana. ¿Cómo podemos usar las herramientas de Google Cloud para decidir qué alertas investigar primero?"
 :::
 
 ## Defensa en profundidad en infraestructura y pila de IA
@@ -101,10 +101,10 @@ La **defensa en profundidad** apila controles independientes para que un solo fa
 ## Una semana después de activar el plan en capas
 
 ```text
-Monday   SCC flags a new public test bucket within minutes; owner fixes same day
-Tuesday  Red-team prompt asks patient bot for other records; Model Armor blocks it
-Friday   Google SecOps condenses 4,000 raw alerts into 12 correlated cases;
-         Gemini summarizes each case so all 3 engineers review before lunch
+Lunes    SCC detecta un nuevo bucket de pruebas público en minutos; su responsable lo corrige ese mismo día
+Martes   Una solicitud de equipo rojo pide al bot de pacientes otros registros; Model Armor la bloquea
+Viernes  Google SecOps condensa 4000 alertas sin procesar en 12 casos correlacionados;
+         Gemini resume cada caso para que los 3 ingenieros los revisen antes del almuerzo
 ```
 
 ## Por dentro de la infraestructura segura desde el diseño de Google
@@ -132,11 +132,13 @@ Mida el retorno de la plataforma mediante cuatro indicadores sencillos: tiempo m
 
 En paralelo, capacite a desarrolladores y responsables de producto para que comprendan las fronteras de seguridad de sus propios modelos y agentes: nunca incruste secretos en prompts de sistema, aplique **Model Armor** antes de exponer endpoints **Gemini** al público y verifique regularmente hallazgos de **AI Protection** para mantener inventariados todos los activos generativos dentro de cada proyecto de Google Cloud. Complemente estas medidas con simulacros periódicos de respuesta a incidentes y revisiones ejecutivas de métricas clave para reforzar la preparación continua del equipo.
 
-:::predict Un ejecutivo pregunta la diferencia entre Security Command Center y Google Security Operations. Cómo lo resume en una frase?
+Para investigar el bucket de pruebas, el primer ingeniero identifica el recurso, el permiso que permitió el acceso público y el intervalo de exposición. El segundo revisa los registros disponibles en busca de lecturas durante ese intervalo. El tercero verifica que la corrección siga vigente y documenta qué datos faltan. Si no se registraron las lecturas, el informe debe indicar que se desconoce si alguien consultó los archivos.
+
+:::predict Un ejecutivo pregunta la diferencia entre Security Command Center y Google Security Operations. ¿Cómo lo resume en una frase?
 **Security Command Center** descubre y prioriza **riesgos y malas configuraciones de postura** dentro de Google Cloud, mientras **Google Security Operations** ofrece **SIEM y SOAR** unificados para detección y respuesta sobre logs de nube, endpoint, identidad y red.
 :::
 
-:::warning Los asistentes IA aceleran analistas sin reemplazar el criterio humano
+:::warning Las decisiones de contención requieren revisión humana
 **Gemini in Google SecOps** resume alertas y redacta consultas rápido, pero los ingenieros humanos siguen validando contenciones y escalamientos críticos.
 :::
 

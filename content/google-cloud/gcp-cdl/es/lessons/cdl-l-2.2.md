@@ -130,15 +130,15 @@ Crédito de las capturas ([Google BigQuery documentation](https://docs.cloud.goo
 Al presentar elecciones ante directivos no técnicos de la empresa de viajes, evite jerga y lidere directamente con capacidades de negocio:
 
 ```text
-System                 Product picked         One-line business justification
+Sistema                Producto elegido       Justificación empresarial en una línea
 ---------------------  ---------------------  ----------------------------------------------------
-Worldwide bookings     Spanner                Scales globally without splitting DBs by country
-Mobile itinerary app   Firestore              Syncs seamlessly offline when travelers board flights
-Flight telemetry feed  Bigtable               Ingests billions of sensor rows with ms reads
-Finance (PostgreSQL)   AlloyDB for PostgreSQL Keeps PostgreSQL skills with faster live reporting
-Regional back-office   Cloud SQL (MySQL)      Lowest friction, fully managed, zero OS patching
-10-year BI warehouse   BigQuery               One serverless SQL hub for finance and marketing
-Documents & images     Cloud Storage          Durable, low-cost object storage for any file size
+Reservas mundiales     Spanner                Escala globalmente sin dividir bases de datos por país
+App móvil de itinerario Firestore             Sincroniza sin problemas sin conexión al abordar vuelos
+Flujo de telemetría de vuelo Bigtable          Ingresa miles de millones de filas de sensores con lecturas en ms
+Finanzas (PostgreSQL)  AlloyDB for PostgreSQL Conserva las habilidades de PostgreSQL con informes en vivo más rápidos
+Operaciones regionales Cloud SQL (MySQL)      Menor fricción, totalmente administrado, sin aplicar parches al sistema operativo
+Almacén BI de 10 años  BigQuery               Un centro SQL sin servidor para finanzas y marketing
+Documentos e imágenes  Cloud Storage          Almacenamiento de objetos duradero y económico para archivos de cualquier tamaño
 ```
 
 Observe cómo separar **almacenes operativos** de **warehouses analíticos** evita picos de latencia frente al cliente. Los analistas que consultan diez años de reservas en **BigQuery** jamás ralentizan los cobros activos en **Spanner** o **Cloud SQL**.

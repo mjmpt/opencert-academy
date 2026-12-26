@@ -88,22 +88,22 @@ Un panel resume hechos históricos mediante fórmulas deterministas (**analític
 ## Lista de verificación de preparación IA del banco
 
 ```text
-Initiative: Small-business lending decision support
-Scope:      ML risk score (repay/default) + gen AI summary of applicant packet
-Data base:  5 years of applications paired with verified repayment outcomes
+Iniciativa: asistencia para decisiones de préstamos a pequeñas empresas
+Alcance:    puntuación de riesgo de ML (pago/incumplimiento) + resumen de IA generativa del expediente del solicitante
+Base de datos: 5 años de solicitudes emparejadas con resultados de pago verificados
 
-Data quality remediation prior to training:
-  Completeness -> backfill verified revenue from tax returns or exclude field
-  Uniqueness   -> deduplicate applicant entities by tax identifier
-  Timeliness   -> pull live credit bureau refresh at submission time
-  Validity     -> standardize ISO dates; reject negative requested amounts
-  Consistency  -> designate CRM as master system of record for addresses
+Corrección de calidad de datos antes del entrenamiento:
+  Integridad -> completar los ingresos verificados de declaraciones fiscales o excluir el campo
+  Unicidad   -> deduplicar entidades solicitantes por identificador fiscal
+  Oportunidad -> obtener una actualización del buró de crédito en el momento de la solicitud
+  Validez    -> estandarizar fechas ISO; rechazar importes solicitados negativos
+  Coherencia -> designar CRM como sistema maestro de registro de direcciones
 
-Responsible AI guardrails:
-  Fairness testing across region and business age
-  Top driving factors displayed beside every underwriter score
-  Human officer approves or declines every application (appeal path documented)
-  Monthly monitoring tracking accuracy drift and complaint rates
+Protecciones de IA responsable:
+  Pruebas de equidad por región y antigüedad de la empresa
+  Mostrar los principales factores determinantes junto a cada puntuación para el analista
+  Un responsable humano aprueba o rechaza cada solicitud (ruta de apelación documentada)
+  Supervisión mensual de la deriva de precisión y las tasas de quejas
 ```
 
 :::warning Nunca entrene con datos sucios ni automatice rechazos sensibles sin supervisión

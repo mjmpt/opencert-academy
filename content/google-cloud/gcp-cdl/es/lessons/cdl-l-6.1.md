@@ -129,13 +129,13 @@ Recuerde que **FinOps** no busca recortar inversión estratégica ni bloquear eq
 ## Aplicación del plan FinOps en la empresa educativa
 
 ```text
-Hierarchy:   example-edu.com -> folders: production, non-prod, data-science
-Labels:      mandatory owner + cost-center label on every project
-Budgets:     50%, 90%, 100% actual + 110% forecasted -> notify owner + FinOps lead
-Quotas:      lowered GPU quota on data-science; tight CPU cap on non-prod
-Scheduling:  stop non-prod VMs automatically at 20:00 and weekends
-Compute:     Dynamic Workload Scheduler + Spot VMs for retryable ML jobs
-Visibility:  Cloud Billing reports by label + BigQuery export for dashboards
+Jerarquía:   example-edu.com -> carpetas: production, non-prod, data-science
+Etiquetas:   etiqueta obligatoria de propietario + centro de costos en cada proyecto
+Presupuestos: 50%, 90%, 100% real + 110% previsto -> notificar al propietario + responsable de FinOps
+Cuotas:      cuota de GPU reducida en data-science; límite estricto de CPU en non-prod
+Programación: detener automáticamente las VMs no productivas a las 20:00 y los fines de semana
+Cómputo:     Dynamic Workload Scheduler + Spot VMs para trabajos de ML reintentables
+Visibilidad: informes de Cloud Billing por etiqueta + exportación a BigQuery para paneles
 ```
 
 :::predict Un equipo crea un presupuesto solo alerta de 10,000 USD en un proyecto sandbox y deja cuatro GPUs encendidas todo el fin de semana. Google Cloud apagará las VMs automáticamente al llegar a 10,000 USD?

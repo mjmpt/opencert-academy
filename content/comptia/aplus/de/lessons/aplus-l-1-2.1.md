@@ -1,14 +1,38 @@
 ---
 id: aplus-l-1-2.1
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-2.1]
 lang: de
 title: "TCP, UDP, Ports und die Protokolle im Technikeralltag"
 summary: "Wie sich TCP und UDP unterscheiden, was Portnummern bedeuten und welche bekannten Ports zu den Diensten gehören, die Sie im Support konfigurieren, filtern und entstören."
+origin: ai-draft
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc9293
+    title: "RFC 9293 Transmission Control Protocol (TCP)"
+    checked: 2026-11-24
+    expect: ["transmission control protocol"]
+  - url: https://www.rfc-editor.org/rfc/rfc768
+    title: "RFC 768 User Datagram Protocol"
+    checked: 2026-11-24
+    expect: ["user datagram protocol"]
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat
+    title: "netstat (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["netstat"]
+  - url: https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection?view=windowsserver2025-ps
+    title: "Test-NetConnection (Microsoft Learn)"
+    checked: 2026-12-26
+    expect: ["TcpTestSucceeded"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Eine kleine Steuerkanzlei hat am Wochenende ihren Router ausgetauscht. Am Montag können die Mitarbeiter im Web surfen, aber der Scanner kann keine E-Mails versenden, niemand erreicht von zu Hause aus den Remotedesktop-Server, und die Dateifreigabe auf dem alten NAS ist von einer Zweigstelle aus nicht erreichbar. Die Firewall des neuen Routers lässt standardmäßig nur die gebräuchlichsten Ports durch. Um das Problem zu beheben, müssen Sie wissen, welche Protokolle TCP oder UDP verwenden, auf welchen Portnummern sie lauschen und wie Sie prüfen, was tatsächlich aktiv ist.
+:::
 
 ## Was Sie wissen müssen
 
@@ -92,20 +116,78 @@ TcpTestSucceeded : True
 
 Unter Linux listet `ss -tulpn` lauschende TCP- und UDP-Sockets samt Prozessnamen auf.
 
-## Häufige Fehler
+### Was wurde in der Außenstelle tatsächlich geprüft?
 
+Der Techniker fügt das erfolgreiche PowerShell-Ergebnis aus dem Beispiel an das Ticket an. Auf einem Bildschirmfoto ist der Zugriff auf die Freigabe für die Lohnabrechnung verweigert worden. Der Techniker hat den Test über eine Kabelverbindung in der Zentrale ausgeführt. Das Foto stammt von einem Laptop in der Außenstelle. Beide Belege nennen denselben Server.
+
+:::predict Welche Aussage ist über die Verbindung der Außenstelle möglich?
+Der Rechner in der Zentrale konnte den genannten Server zum Testzeitpunkt über TCP 445 erreichen. Die Serverausgabe zeigt einen lokalen Empfangsport. Welche Adresse der Laptop in der Außenstelle ermittelt hat und ob er sie erreichen konnte, bleibt offen. Lassen Sie den Benutzer den Test am betroffenen Laptop im üblichen Netz der Außenstelle wiederholen. Halten Sie Zieladresse, Zeitpunkt und Ergebnis zusammen fest.
+:::
+
+Ist die erwartete Adresse erreichbar, testen Sie genau diese Freigabe mit dem betroffenen Benutzerkonto. Ein Administrator, der einen anderen Ordner öffnet, prüft einen anderen Zugriff. Halten Sie fest, ob bereits die Verzeichnisauflistung oder erst das Öffnen einer einzelnen Datei scheitert. Schließen Sie das Ticket erst, wenn der Benutzer diesen Vorgang erfolgreich wiederholt hat.
+
+```oca-lab
+{
+  "id": "aplus-l-1-2-1-share-path",
+  "type": "branch",
+  "title": "Fehler beim Zugriff auf eine Freigabe eingrenzen",
+  "prompt": "Wählen Sie die nächste Prüfung, bevor Sie eine Änderung der Firewall beantragen.",
+  "trademark": "Original troubleshooting exercise. Windows and PowerShell are trademarks of Microsoft Corporation. OpenCert Academy is independent of Microsoft.",
+  "start": "path",
+  "nodes": {
+    "path": {
+      "prompt": "Der Laptop in der Außenstelle löst fileserver01 korrekt auf. Der Test für TCP 445 scheitert dort und gelingt in der Zentrale.",
+      "choices": [
+        {
+          "label": "Route und VPN-Regeln der Außenstelle für dieses Ziel prüfen.",
+          "verdict": "best",
+          "outcome": "Die Standorte verwenden unterschiedliche Pfade.",
+          "explain": "Der Server hat die Verbindung aus der Zentrale angenommen. Prüfen Sie den Pfad der Außenstelle anhand der Uhrzeit und der Zieladresse des fehlgeschlagenen Tests.",
+          "next": "file"
+        },
+        {
+          "label": "Dem Benutzer Schreibrechte auf den Ordner geben.",
+          "verdict": "avoid",
+          "outcome": "Der Verbindungsfehler bleibt bestehen.",
+          "explain": "Ordnerberechtigungen stellen keine TCP-Verbindung her."
+        }
+      ]
+    },
+    "file": {
+      "prompt": "Der Pfad wurde repariert. TCP 445 ist erreichbar. Der Benutzer sieht die Dateien, kann aber einen Bericht nicht öffnen.",
+      "choices": [
+        {
+          "label": "Den Router der Außenstelle ersetzen.",
+          "verdict": "avoid",
+          "outcome": "Der Fehler betrifft eine bestimmte Datei.",
+          "explain": "Derselbe Rechner erreicht die Freigabe und kann das Verzeichnis auflisten."
+        },
+        {
+          "label": "Den effektiven Zugriff des betroffenen Kontos auf diesen Bericht prüfen.",
+          "verdict": "best",
+          "outcome": "Der Test bildet den Fehler nach.",
+          "explain": "Vergleichen Sie die Rechte für den Bericht mit denen für eine lesbare Datei. Prüfen Sie vor einer Änderung, welcher Zugriff genehmigt ist."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Häufige Fehler
 - **RDP oder SMB direkt ins Internet öffnen.** Beide sind häufige Angriffsziele. Nutzen Sie stattdessen ein VPN oder ein Gateway.
 - **Annehmen, DNS nutze nur UDP.** Große Antworten und Zonentransfers verwenden TCP 53, daher müssen Firewalls bei Bedarf beides zulassen.
 - **POP3 und IMAP verwechseln.** POP3 lädt E-Mails auf ein einzelnes Gerät herunter; IMAP hält sie auf allen Geräten synchron.
 - **Einen UDP-Dienst mit einem TCP-Tool testen.** `Test-NetConnection -Port` prüft ausschließlich TCP; ein UDP-Dienst wie SNMP erfordert eine andere Prüfung.
 - **Aus Bequemlichkeit unverschlüsselte Protokolle verwenden.** Telnet, FTP und HTTP legen Zugangsdaten offen; wählen Sie SSH, SFTP und HTTPS.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Vergleichen Sie TCP und UDP: verbindungsorientiert gegenüber verbindungslos und welche Dienste welches Protokoll nutzen.
 - Ordnen Sie gängige Dienste ihren Portnummern und dem Transportprotokoll zu.
 - Wählen Sie einen sicheren Ersatz für ein unsicheres Protokoll (SSH statt Telnet, SFTP statt FTP, HTTPS statt HTTP).
 - Entscheiden Sie anhand der Portkenntnisse, welche Firewall-Regel ein Dienst benötigt.
+:::
 
 ## Zusammenfassung
 

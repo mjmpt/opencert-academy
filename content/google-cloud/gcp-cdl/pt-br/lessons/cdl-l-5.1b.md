@@ -176,19 +176,19 @@ Reforce controles técnicos com exercícios de autenticação resistente a phish
 ## Fechando os três achados de auditoria
 
 ```text
-Finding 1 (12 Owners on prod):
-  Remove individual roles/owner bindings
-  Bind group:eng-prod-viewers -> roles/cloudsql.viewer
-  Bind group:eng-oncall       -> narrow predefined Cloud SQL/Run ops roles
-  Keep 1 break-glass Owner account locked behind FIDO2 security keys + alert
+Achado 1 (12 Owners em produção):
+  Remover papéis individuais e vínculos de Owner
+  Vincular group:eng-prod-viewers -> roles/cloudsql.viewer
+  Vincular group:eng-oncall -> papéis predefinidos restritos de operações do Cloud SQL/Run
+  Manter 1 conta Owner de emergência protegida por chaves de segurança FIDO2 + alerta
 
-Finding 2 (Ex-contractors active):
-  Disable departed accounts immediately; link HR offboarding to group removal
-  Enforce 2-step verification organization-wide
+Achado 2 (ex-contratados ativos):
+  Desativar imediatamente as contas de quem saiu; vincular o desligamento do RH à remoção dos grupos
+  Exigir verificação em 2 etapas em toda a organização
 
-Finding 3 (Missing backup deletion trail):
-  Query Admin Activity logs -> principal, IP, and timestamp found in < 2 minutes
-  Enable Data Access audit logs on production databases + quarterly access review
+Achado 3 (sem trilha de exclusão de backup):
+  Consultar logs de Admin Activity -> principal, IP e horário encontrados em < 2 minutos
+  Habilitar logs de auditoria de Data Access nos bancos de produção + revisão trimestral de acesso
 ```
 
 A correção remove concessões individuais amplas, coloca visualização do Cloud SQL no grupo apropriado e reserva permissões operacionais mais restritas para o plantão. A conta break-glass é excepcional e monitorada. O processo de desligamento remove as contas externas, e a equipe testa se a consulta do log identifica principal, IP e horário da exclusão.

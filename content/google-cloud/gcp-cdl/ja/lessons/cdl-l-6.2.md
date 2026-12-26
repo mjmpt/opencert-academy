@@ -46,11 +46,11 @@ status: draft
 food delivery appが土曜の夕食ピークに40分停止し、online上で苦情が広がりました。on-call engineerは最初の25分を、どのmicroserviceが故障したか探すことに費やしました。logは複数VMに散らばり、共通dashboardがありませんでした。incident後、engineering VPは3つの目標を示します。顧客がSNSに投稿する前に問題を検出すること、合意した信頼性目標を設定すること、単一障害で注文全体が止まらないserviceを設計することです。
 :::
 
-## Google Cloud Observability: 5つの連携tool
+## Google Cloud Observability: 連携する5つのツール
 
 **Google Cloud Observability**はmetric、log、trace、profile、errorを一つの運用platformに集約します。
 
-| Observability tool | 答える診断の問い | incidentでの利用例 |
+| Observabilityツール | 答える診断の問い | インシデントでの利用例 |
 |---|---|---|
 | **Cloud Monitoring** | 今serviceは健全か。pageすべきか | dashboard、uptime check、**SLO alert** |
 | **Cloud Logging** | いつ、どのeventが起きたか | service横断の検索可能なcentral log |
@@ -58,7 +58,7 @@ food delivery appが土曜の夕食ピークに40分停止し、online上で苦�
 | **Cloud Profiler** | どのcode functionがCPU / memoryを使うか | 低overheadでhotspotを継続最適化 |
 | **Error Reporting** | 新規または急増したcrashはどれか | stack traceをまとめregressionをalert |
 
-## 信頼性、回復力、4つのgolden signal
+## 信頼性、回復力、4つのゴールデンシグナル
 
 **Operational excellence**はautomation、明瞭なrunbook、blamelessなincident学習でsystemを改善し続けます。**Reliability**は期待する機能を一貫して提供すること、**high availability**はsingle point of failureを減らし停止を最小化することです。
 
@@ -75,7 +75,7 @@ Googleの**Site Reliability Engineering（SRE）**は利用者向けserviceを4�
 
 **DevOps**は開発と運用を連携させ、速く信頼できるdeliveryを目指します。**SRE**は定量的な信頼性合意を使い、software engineeringを運用課題へ適用します。利用者が成功したかを示すSLIを決めるときは、requestの母数、成功条件、計測windowを明確にします。例えばHTTP 2xx率だけでは遅いresponseを成功と数えるため、latency条件も加えます。SLOはそのSLIに対する目標を、期間とともに表します。
 
-| 用語 | 平易な意味 | 主な利用者 | delivery例 |
+| 用語 | 平易な意味 | 主な利用者 | デリバリーの例 |
 |---|---|---|---|
 | **SLI**（Indicator） | service healthの定量測定 | engineering | 500 ms未満で完了するHTTP 2xx order callの割合 |
 | **SLO**（Objective） | rolling期間の内部信頼性目標 | engineering、product | 直近30日間の有効な注文リクエストの99.9%が基準を満たす |
@@ -83,7 +83,7 @@ Googleの**Site Reliability Engineering（SRE）**は利用者向けserviceを4�
 
 SLOを意図的に**100%未満**にすると、許容する停止や失敗の範囲である**error budget**ができます。例として0.1%です。budgetが残る間はfeatureを速くreleaseし、重大incidentで使い切ったら危険なlaunchを止めてreliability改善へ投資します。
 
-## live incidentでObservability toolを連携する
+## 本番インシデントでObservabilityツールを連携する
 
 本番停止時にengineerが一つのtelemetry paneだけを見ることは稀です。各**Google Cloud Observability** serviceが次のtriage質問に答えます。
 
@@ -95,13 +95,13 @@ SLOを意図的に**100%未満**にすると、許容する停止や失敗の範
 
 個別VMからlogを中央の**Cloud Logging**へ集めると、複数serverへSSHする代わりに一つのconsoleから全serviceをqueryでき、incident対応の貴重な時間を節約します。
 
-## architectureとteam cultureの両方にresilienceを組み込む
+## アーキテクチャとチーム文化の両方に回復力を組み込む
 
 技術的redundancyはhardware faultを処理します。stateless computeを**複数zone**へ分散すれば単一zoneの停止に耐え、DBを**zoneまたはregion間**でreplicateすれば可用性を高め、**Cloud Load Balancingとautoscaling**でtraffic急増を吸収します。しかし**replicationだけではbackupの代わりになりません**。誤った `DROP TABLE` やransomwareがlive rowを壊すと、同期replicaも誤りをすぐ複製します。別に保存し、自動化し、**定期restore test済みのbackup**を保ちます。
 
 同様に重要なのは運用processです。alert内に03:00のon-call担当が対処commandをすぐ見つけられる簡潔な**runbook**を置き、持続可能な**on-call rotation**を行います。**staged rollout**（canary / blue-green）と、個人を責めずsystem改善に集中する**blameless post-incident review**も実施します。
 
-## error budgetがproductとengineeringをそろえる理由
+## エラーバジェットがプロダクトとエンジニアリングの足並みをそろえる理由
 
 エラーバジェットは、指標と同じ単位で表します。30日間の稼働時間を基準とする99.9%の目標では、許容停止時間は約43分です。一方、リクエストを数える99.9%の目標では、有効なリクエストのうち基準を外れてよい割合が0.1%です。アクセスが集中する時間帯の8分間の障害は、深夜の長い障害より多くの予算を消費することがあります。予算を使い切った場合の対応は事前に合意します。
 
@@ -110,20 +110,20 @@ engineering、product、executiveが見る共通の**reliability dashboard**を�
 ## `order-api`のObservabilityとresilienceを再構築する
 
 ```text
-Service: order-api
-  SLI:  Eligible order requests returning HTTP 2xx in < 500 ms / all eligible order requests
-  SLO:  At least 99.9% meet that indicator over the latest 30 days
-  SLA:  At least 99.5% meet the same indicator over 30 days
+サービス: order-api
+  SLI:  500 ms未満でHTTP 2xxを返す対象注文リクエスト数 / 対象注文リクエスト総数
+  SLO:  直近30日間に、その指標を満たす割合が99.9%以上
+  SLA:  30日間に、同じ指標を満たす割合が99.5%以上
 
-Golden signal alerting (Cloud Monitoring):
-  Latency    p95 > 800 ms for 5 min     -> page on-call
-  Errors     5xx > 1% for 5 min         -> page on-call
-  Traffic    drop > 50% vs. last week   -> page on-call (possible upstream outage)
-  Saturation CPU > 85% or deep queue    -> ticket for scaling review
+ゴールデンシグナルのアラート (Cloud Monitoring):
+  Latency    p95 > 800 ms、5分間継続 -> オンコール担当に通知
+  Errors     5xx > 1%、5分間継続         -> オンコール担当に通知
+  Traffic    先週比で50%超低下   -> オンコール担当に通知 (上流で障害の可能性)
+  Saturation CPU > 85% またはqueueが滞留 -> スケーリング確認のチケット
 
-Resilience:
-  3-zone load-balanced deployment with autoscaling; standby DB + tested daily backups
-  Blameless post-incident review within 48 hours of every page
+回復力:
+  3ゾーンに分散した負荷分散構成と自動スケーリング。待機DBと、復元テスト済みの日次バックアップ
+  ページ通知のたびに48時間以内に実施する、個人を責めないインシデント後レビュー
 ```
 
 翌月、決済の応答が遅くなりました。**Cloud Trace** で遅延の原因となった決済事業者を特定し、当番の担当者が予備の事業者へ切り替えました。障害は8分間続き、遅延または失敗した注文が800件増えました。直近30日間の有効なリクエストは200万件で、SLOが99.9%なら基準を外れてよいのは2,000件です。すでに1,000件を記録していたので、残りは200件です。障害時間は記録し、このエラーバジェットはリクエスト数で評価します。

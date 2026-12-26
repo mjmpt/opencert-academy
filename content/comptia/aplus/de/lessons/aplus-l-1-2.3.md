@@ -1,14 +1,34 @@
 ---
 id: aplus-l-1-2.3
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-2.3]
 lang: de
 title: "Drahtlosprotokolle: WLAN-Standards, Frequenzbänder, Kanäle, Bluetooth, NFC und RFID"
 summary: "Wie sich die 802.11-WLAN-Generationen unterscheiden, was die Bänder 2,4, 5 und 6 GHz für Reichweite und Geschwindigkeit bedeuten, wie Kanäle Störungen vermeiden und wo Bluetooth, NFC und RFID eingesetzt werden."
+origin: ai-draft
+sources:
+  - url: https://www.ieee802.org/11/
+    title: "IEEE 802.11 Wireless LAN Working Group"
+    checked: 2026-11-24
+    expect: ["802.11"]
+  - url: https://www.wi-fi.org/discover-wi-fi/wi-fi-certified-6
+    title: "Wi-Fi CERTIFIED 6 (Wi-Fi Alliance)"
+    checked: 2026-11-24
+    expect: ["wi-fi 6"]
+  - url: https://www.wi-fi.org/discover-wi-fi/wi-fi-certified-7
+    title: "Wi-Fi CERTIFIED 7 (Wi-Fi Alliance)"
+    checked: 2026-11-24
+    expect: ["wi-fi 7"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 In einem Coworking-Space gibt es Beschwerden, dass das WLAN im Obergeschoss „langsam ist und abbricht“. Eine Standortanalyse zeigt, dass die Access Points ausschließlich auf 2,4 GHz laufen, alle auf Kanal 6 und mit maximaler Sendeleistung. Dreißig Laptops und Dutzende Smartphones kämpfen um Sendezeit, und ein Nachbarnetzwerk funkt ebenfalls auf Kanal 6. Die Leitung fragt, ob der Kauf von „Wi-Fi 7“-Access-Points das Problem löst. Sie müssen zuerst die Standards, Bänder und Kanäle erklären, bevor Geld ausgegeben wird.
+:::
 
 ## Was Sie wissen müssen
 
@@ -82,20 +102,30 @@ C:\> netsh wlan show interfaces
 
 Bitten Sie nach der Umstellung dieselben Benutzer, zu einer geschäftigen Tageszeit an denselben Schreibtischen zu testen, und erfassen Sie Signal-, Kanal- und Geschwindigkeitswerte im Ticket, um sie mit der ursprünglichen Messung vergleichen zu können.
 
-## Häufige Fehler
+### Zur Hauptzeit unter vergleichbaren Bedingungen testen
 
+Um 08:00 Uhr misst ein Techniker direkt neben dem Access Point im Obergeschoss ein starkes Signal. Die Beschwerden beginnen um 12:30 Uhr, wenn die Besprechungsräume voll sind. Wiederholen Sie vor einer Bestellung die Messung am betroffenen Arbeitsplatz. Verwenden Sie denselben Laptop, dieselbe Konferenzanwendung und dasselbe Ziel. Erfassen Sie für jeden Durchlauf Access Point, Frequenzband, Kanal und Uhrzeit. Prüfen Sie vor der Umstellung, welche Bänder die vorhandenen Funkmodule unterstützen.
+
+:::predict Das Gespräch über Kabel bleibt mittags klar. Auf dem Laptop daneben stockt der Ton trotz starken WLAN-Signals. Was messen Sie als Nächstes?
+Prüfen Sie während des Gesprächs die Kanalauslastung und die Zahl der erneut übertragenen Frames. Der Laptop kann den Access Point gut empfangen und trotzdem häufig auf andere Geräte warten. Bei der Messung am ruhigen Morgen fällt das nicht auf.
+:::
+
+Ändern Sie im Testbereich eine Einstellung und gehen Sie mittags denselben Weg ab. Lassen Sie das Gespräch über Kabel zum Vergleich laufen. Fallen beide Verbindungen gleichzeitig aus, untersuchen Sie zunächst den gemeinsamen Netzpfad.
+
+:::warning Häufige Fehler
 - **Überlappende 2,4-GHz-Kanäle verwenden.** Nutzen Sie bei 20-MHz-Kanälen ausschließlich die Kanäle 1, 6 und 11.
 - **Überall maximale Sendeleistung einstellen.** Das verstärkt Störungen und sorgt für klebende Clients.
 - **Erwarten, dass neue APs alte Clients schneller machen.** Die Clients begrenzen, was tatsächlich genutzt werden kann.
 - **160-MHz-Kanäle in einem dicht belegten Gebäude nutzen.** Weniger verfügbare Kanäle bedeuten mehr Konkurrenz um das Medium.
 - **DFS-Kanalwechsel vergessen.** Radarerkennung kann einen AP zum Kanalwechsel zwingen und Clients kurzzeitig trennen.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Vergleichen Sie 802.11-Standards und ihre Frequenzbänder und ordnen Sie die Wi-Fi-Generationsnamen zu.
 - Erklären Sie Vor- und Nachteile von 2,4, 5 und 6 GHz sowie überlappungsfreie Kanäle.
 - Wählen Sie Kanalbreite und Platzierung so, dass Störungen reduziert werden.
 - Identifizieren Sie Bluetooth, NFC, RFID und weitere Kurzstreckenprotokolle sowie deren Einsatzgebiete.
+:::
 
 ## Zusammenfassung
 

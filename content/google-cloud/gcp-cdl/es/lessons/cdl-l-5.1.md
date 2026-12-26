@@ -92,15 +92,15 @@ Las juntas directivas y los reguladores no aceptan declaraciones vagas como "tod
 ## Mapa de riesgos de una página para la junta de farmacias
 
 ```text
-Risk                         Primary Google Cloud safeguard              Owner
+Riesgo                       Protección principal de Google Cloud             Responsable
 ---------------------------  ------------------------------------------  -------------
-Phishing -> ransomware       2-step verification, mail filtering, DR     IT / SecOps
-Public storage bucket        Org Policy blocks public access + SCC       Cloud team
-Cryptomining on leaked keys  Least privilege, no static keys, budgets    Cloud team
-DDoS on patient portal       Cloud Armor at Google's global edge         Cloud team
-Prescription data leakage    Sensitive Data Protection + default crypt   Data owner
-Physical datacenter disaster Multi-zone HA + cross-region backups        Cloud team
-Chatbot prompt injection     Model Armor prompt/output screening         AI team
+Phishing -> ransomware       Verificación en 2 pasos, filtrado de correo, DR Equipo de TI / SecOps
+Bucket de almacenamiento público La política de organización bloquea el acceso público + SCC Equipo de Cloud
+Minería de criptomonedas con claves filtradas Mínimo privilegio, sin claves estáticas, presupuestos Equipo de Cloud
+DDoS al portal de pacientes  Cloud Armor en el perímetro global de Google    Equipo de Cloud
+Filtración de datos de recetas Sensitive Data Protection + cifrado predeterminado Propietario de datos
+Desastre físico en centro de datos Alta disponibilidad multizona + copias entre regiones Equipo de Cloud
+Inyección de instrucciones al chatbot Filtrado de instrucciones y respuestas de Model Armor Equipo de IA
 ```
 
 Convierta estos conceptos en hábitos: aplique **Organization Policies** preventivas (bloquear buckets públicos y fijar regiones), adopte **CMEK** con Cloud KMS si la regulación lo exige, elimine claves estáticas JSON, revise hallazgos de **Security Command Center** semanalmente y practique simulacros de recuperación periódicos con una matriz clara de responsabilidad compartida.

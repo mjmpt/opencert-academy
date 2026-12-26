@@ -49,15 +49,15 @@ Ameaças incluem **DDoS**, **ransomware**, **cryptomining**, **malware**, **phis
 | **Em uso** | Memória CPU/RAM em processamento | **Confidential Computing** em hardware |
 
 ```text
-Risk                         Primary Google Cloud safeguard              Owner
+Risco                        Principal proteção do Google Cloud                Responsável
 ---------------------------  ------------------------------------------  -------------
-Phishing -> ransomware       2-step verification, mail filtering, DR     IT / SecOps
-Public storage bucket        Org Policy blocks public access + SCC       Cloud team
-Cryptomining on leaked keys  Least privilege, no static keys, budgets    Cloud team
-DDoS on patient portal       Cloud Armor at Google's global edge         Cloud team
-Prescription data leakage    Sensitive Data Protection + default crypt   Data owner
-Physical datacenter disaster Multi-zone HA + cross-region backups        Cloud team
-Chatbot prompt injection     Model Armor prompt/output screening         AI team
+Phishing -> ransomware       Verificação em 2 etapas, filtro de e-mail, recuperação de desastres  TI / SecOps
+Bucket de armazenamento público  Org Policy bloqueia acesso público + SCC          Equipe de nuvem
+Mineração de criptomoedas com chaves vazadas  Privilégio mínimo, sem chaves estáticas, orçamentos  Equipe de nuvem
+DDoS no portal de pacientes  Cloud Armor na borda global do Google             Equipe de nuvem
+Vazamento de dados de prescrição  Sensitive Data Protection + criptografia padrão  Responsável pelos dados
+Desastre físico no datacenter  Alta disponibilidade multizona + backups entre regiões  Equipe de nuvem
+Injeção de prompt no chatbot  Model Armor verifica prompts e respostas         Equipe de IA
 ```
 
 
