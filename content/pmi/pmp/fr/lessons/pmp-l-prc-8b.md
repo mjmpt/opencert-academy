@@ -92,6 +92,12 @@ Le quai consomme la moitié de la marge initiale mais ne déplace pas encore le 
 | Poste | Référence S42, prévision S42,6 | 17 jours relatifs, 27 avant porte |
 | Logiciel | Incréments alignés sur l’intégration | Option de phases |
 
+### Décider si une livraison express vaut son prix
+
+Le transporteur propose de gagner une semaine moyennant un supplément. Avant de soumettre la dépense au comité, comparez les deux dates nécessaires pour lancer le montage. Même si les pièces arrivent en semaine 35 au lieu de la semaine 36, le quai ne sera prêt qu’en semaine 38. Le montage commencera donc à la même date. La livraison express augmente la marge du transport sans avancer la mise en service.
+
+Demandez plutôt au responsable du quai quelle tâche limite son avancement. Si une équipe supplémentaire peut terminer le quai en semaine 37 sans compromettre les contrôles de sécurité, le montage pourrait commencer une semaine plus tôt. Vérifiez la disponibilité des monteurs et le créneau des essais avant de retenir cette option. Présentez son coût, les risques résiduels et la date prévue au comité. Consignez sa décision sans effacer la référence initiale.
+
 ## Erreurs courantes à éviter
 
 - **Suivre le retard le plus bruyant.** Remplacez le volume des plaintes par la logique réseau.

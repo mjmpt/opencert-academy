@@ -96,7 +96,7 @@ Avant le prochain jalon de conception, vérifiez que le responsable des actifs d
 {
   "id": "pmp-l-ppl-4-stakeholder-engagement",
   "mode": "flow",
-  "platform": "Mobiliserment des parties prenantes PMI",
+  "platform": "PMI Stakeholder Engagement",
   "title": "Cycle d’identification et de suivi des parties prenantes",
   "caption": "Processus continu pour cartographier les parties prenantes, planifier l’engagement et réduire les écarts d’attentes.",
   "trademark": "Simulation illustrative fondée sur l’ECO PMP (mise à jour de juillet 2026). PMP et PMI sont des marques déposées du Project Management Institute, Inc. OpenCert Academy n’est ni affiliée au PMI ni approuvée par celui-ci.",
@@ -124,28 +124,28 @@ Avant le prochain jalon de conception, vérifiez que le responsable des actifs d
   ],
   "steps": [
     {
-      "label": "1. Identifier Early",
+      "label": "1. Identifier les parties prenantes dès le départ",
       "note": "Consignez dans le registre chaque groupe touché, sponsor, utilisateur final et régulateur.",
       "activeNodes": [
         "id"
       ]
     },
     {
-      "label": "2. Analyser Influence",
+      "label": "2. Analyser leur influence",
       "note": "Évaluez pouvoir, intérêt, impact et niveaux actuel et souhaité d’engagement.",
       "activeNodes": [
         "ana"
       ]
     },
     {
-      "label": "3. Tailor Mobiliserment",
+      "label": "3. Adapter la mobilisation à chaque groupe",
       "note": "Collaborez activement avec les parties à fort pouvoir et informez de façon adaptée les groupes à faible impact.",
       "activeNodes": [
         "plan"
       ]
     },
     {
-      "label": "4. Suivre & Adapt",
+      "label": "4. Suivre et ajuster la démarche",
       "note": "Réévaluez les parties prenantes aux jalons et lors de changements majeurs pour ne pas manquer de nouvelles voix concernées.",
       "activeNodes": [
         "mon"
