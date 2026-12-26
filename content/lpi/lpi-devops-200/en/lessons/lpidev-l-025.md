@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional retailer receives an incident ticket for a checkout service in production. The on-call engineer has credentials for production, staging, and a disaster-recovery cluster in one kubeconfig file. Before changing or even describing resources, the engineer must establish which API server the client will contact and what identity the credentials represent.
+:::
 
 ## What you need to know
 
@@ -96,20 +96,28 @@ The first command scopes the request to a named context and namespace. The secon
 
 A team can reduce context mistakes by using separate kubeconfig files for unrelated trust boundaries and selecting them explicitly for a command. File separation does not remove the need to verify the endpoint, but it can reduce accidental credential mixing. Treat a kubeconfig supplied by another party as untrusted input. Its configuration may refer to executable credential plugins or remote files. Follow the organization’s process for validating configuration before using it with production credentials. Prefer short-lived credentials managed by the platform over manually distributing long-lived client keys.
 
-## Common pitfalls
+### Worked diagnostic: verify the target before reading resources
 
+The ticket authorizes a read of checkout Pods in staging, but `kubectl config current-context` shows `prod-west`. The engineer's account can read Pods in both environments. Authorization success would not make the selected target correct. Stop before issuing a write command, verify the context endpoint against the approved inventory, and use an explicit context and namespace for any authorized read. If access is missing, request the specific read permission through the access process rather than switching to a broad administrator identity. Record the context name and endpoint metadata without copying tokens or unrestricted kubeconfig content into the ticket. This separates identity, authorization, and target selection: all three must match the request before an action is safe.
+
+:::predict The ticket permits a read in staging, but the active context is `prod-west`; `kubectl auth can-i get pods -n checkout` returns yes. Is the read safe to run?
+No. The authorization result only confirms one permission, not the intended environment. Verify the context endpoint against the approved inventory and select the staging context explicitly before reading. Keep credentials and full kubeconfig output out of the ticket.
+:::
+
+:::warning Common pitfalls
 - **Trusting a context label.** Inspect the resolved cluster endpoint and compare it with the approved inventory.
 - **Assuming the default namespace.** Pass `-n` for namespaced work and check the context default when reviewing command history.
 - **Treating `can-i` as a general access test.** Query the exact verb, resource, and namespace needed.
 - **Sharing complete kubeconfig output.** It may contain credentials. Share redacted connection metadata instead.
 - **Confusing authorization with connectivity.** A forbidden response indicates an API authorization decision, while a timeout indicates a different failure path.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the API server, client, control plane, and worker-node roles.
 - Read a kubeconfig context as a combination of cluster, user, and optional namespace.
 - Distinguish namespaced resources from cluster-scoped resources.
 - Choose checks that confirm context, reachability, and a specific authorization decision.
+:::
 
 ## Summary
 

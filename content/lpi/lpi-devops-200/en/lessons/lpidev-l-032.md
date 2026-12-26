@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A university platform team standardizes deployments for several departments. A chart repository update unexpectedly changes the monitoring sidecar version in staging, while production has a separate override file. The administrator needs to understand chart contents, control the inputs, and make the installed release reproducible.
+:::
 
 ## What you need to know
 
@@ -74,9 +74,9 @@ The platform team reviews a web service chart before staging. It first checks me
 helm show chart ./charts/campus-web
 helm show values ./charts/campus-web
 helm dependency list ./charts/campus-web
-helm template campus-web ./charts/campus-web \\
-  --namespace campus \\
-  --values values/common.yaml \\
+helm template campus-web ./charts/campus-web \
+  --namespace campus \
+  --values values/common.yaml \
   --values values/staging.yaml
 ```
 
@@ -85,12 +85,12 @@ The team sees staging's replica count override the common value because its file
 For installation, use a named release, namespace, chart version, and ordered values files. For an existing release, use upgrade with the same explicit artifact identity.
 
 ```sh
-helm upgrade --install campus-web ./charts/campus-web \\
-  --namespace campus \\
-  --create-namespace \\
-  --version 2.4.1 \\
-  --values values/common.yaml \\
-  --values values/staging.yaml \\
+helm upgrade --install campus-web ./charts/campus-web \
+  --namespace campus \
+  --create-namespace \
+  --version 2.4.1 \
+  --values values/common.yaml \
+  --values values/staging.yaml \
   --wait --timeout 5m
 ```
 
@@ -98,20 +98,28 @@ For a chart repository, add the approved repository and refresh its index before
 
 If a dependency needs an update, change its declared version deliberately and rebuild the packaged chart through the release process. Review the new dependency artifact and rendered output before deployment. Avoid running dependency updates during an emergency from an unreviewed workstation, because the resulting package may differ from the one already approved in source control.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+The staging render uses the intended chart version, but the sidecar image differs from the value reviewed in the change. Inspect the ordered values files and command-line overrides, then compare the rendered manifest with the approved artifact. Later values inputs can replace earlier ones, and an unrecognized key can be ignored without changing the resource. Check the chart's supported values and schema where available; do not assume that a syntactically valid file changed the intended template. Record chart version, dependency identity, values revisions, and rendered output. If production uses an additional override, render that exact combination before promotion instead of assuming staging and production resolve the same configuration.
+
+:::predict The rendered staging sidecar image differs from the reviewed value even though the chart version is pinned. What should be traced before deployment?
+Inspect all values files in order, command-line overrides, supported chart keys, and dependency versions, then compare the rendered image with the approved artifact. Render the exact production inputs too; a pinned chart does not pin environment overrides.
+:::
+
+:::warning Common pitfalls
 - **Confusing chart version with application version.** Check both metadata fields and the rendered image.
 - **Assuming defaults are the effective configuration.** Account for every values file and command-line override.
 - **Using an unpinned repository reference.** Set an explicit version for repeatable deployments.
 - **Skipping dependency review.** Inspect dependency versions and their rendered resources.
 - **Treating `helm template` as a live test.** Follow rendering with cluster and application health checks after deployment.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the roles of `Chart.yaml`, `values.yaml`, templates, and dependencies.
 - Determine which override wins when multiple values files or flags set the same key.
 - Explain why chart and application versions describe different things.
 - Choose inspection and rendering steps before installing a release.
+:::
 
 ## Summary
 

@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A delivery platform has added OpenTelemetry SDKs to its API and worker, but the trace backend shows only a few API spans. The platform team needs to determine whether instrumentation, context propagation, Collector routing, or sampling explains the missing worker spans. At the same time, a sudden increase in telemetry volume is filling the team's storage quota.
+:::
 
 ## What you need to know
 
@@ -121,22 +121,57 @@ After the end-to-end path works, the team measures span volume and backend reten
 
 For rollout control, the team sends a limited workload to the new pipeline and compares application request counts with exported traces. It uses a canary route and checks exporter errors, Collector memory, and backend ingestion. It does not infer a 100 percent capture rate from a few successful examples. It documents the expected sampling fraction, exclusions, and retention behavior so incident responders know what an absent trace means.
 
-## Common pitfalls
+### Worked diagnostic: locate the break in the trace pipeline
 
+The application confirms that it created a server span, but the Collector's exporter shows no successful trace exports. The configuration defines an OTLP receiver and exporter, yet the `service.pipelines.traces` entry does not reference the receiver. A component definition alone does not make it part of an active pipeline. Verify that the installed Collector distribution supports the components and that the pipeline references the intended receiver, processors, and exporter. After correcting the reviewed configuration, send one identifiable request and check receive and export health. If the server span reaches the backend but the worker span is absent or unparented, investigate context injection and extraction at the queue boundary. Keep sampling as a separate question: head sampling cannot retain a trace based on an error that occurs later.
+
+```oca-lab
+{
+  "id": "lpidev-l-040-otel-pipeline-triage",
+  "type": "branch",
+  "title": "Trace spans through an OpenTelemetry pipeline",
+  "prompt": "Check component wiring before sampling and propagation.",
+  "start": "pipeline",
+  "nodes": {
+    "pipeline": {
+      "prompt": "The SDK creates a server span, but the Collector exports none. The OTLP receiver is defined but omitted from `service.pipelines.traces`. What is the next step?",
+      "choices": [
+        {"label": "Change the sampling ratio first so more spans are retained by a pipeline that is not receiving them.", "verdict": "avoid", "outcome": "Tune sampling before enabling the route", "explain": "The receiver is not referenced by the active traces pipeline. Sampling cannot preserve spans that never enter that pipeline."},
+        {"label": "Wire the supported receiver, processors, and exporter into the typed traces pipeline, then test receive and export health.", "next": "sampling", "verdict": "best", "outcome": "Enable and verify the configured pipeline", "explain": "Collector components must be referenced under `service.pipelines.traces` before they process trace data."}
+      ]
+    },
+    "sampling": {
+      "prompt": "The server span now exports, but payment failures are missing selectively. The service uses head sampling at request start. What should the team evaluate?",
+      "choices": [
+        {"label": "Check the sampling policy and whether complete spans reach a supported tail-sampling path; head sampling cannot choose based on a later payment error.", "verdict": "best", "outcome": "Match the sampling method to the retention requirement", "explain": "A head decision occurs before the later failure is known. Tail sampling can preserve selected outcomes only when the complete trace is routed and buffered for evaluation."},
+        {"label": "Increase the Collector receiver count and assume the missing error spans will appear without changing the sampling design.", "verdict": "avoid", "outcome": "Confuse ingestion capacity with selection policy", "explain": "A larger receiver does not change an early head-sampling decision. Verify the sampling stage and complete-trace handling separately."}
+      ]
+    }
+  },
+  "trademark": "Illustrative, simulated OpenTelemetry Collector operations exercise."
+}
+```
+
+:::predict The SDK creates a server span, but the Collector exports none. Its OTLP receiver is defined, while `service.pipelines.traces` does not reference it. What should be corrected first?
+Add the supported receiver to the intended typed traces pipeline, verify processors and exporter references, then test an identifiable request and inspect receive and export health. A defined component is not active until the service pipeline uses it.
+:::
+
+:::warning Common pitfalls
 - **Configuring a component but not enabling it.** Reference it in the correct typed pipeline under `service`.
 - **Assuming the Collector has every component.** Verify the distribution and supported component set.
 - **Using head sampling to retain future errors selectively.** Choose a decision point that can observe the needed outcome.
 - **Treating missing backend data as an instrumentation defect.** Trace the whole route from SDK through Collector to exporter.
 - **Opening a listener broadly during troubleshooting.** Restrict network reachability and use a controlled test client.
 - **Sampling without documenting gaps.** State what proportion and which classes of traces may be absent.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish application instrumentation, SDK, exporter, and Collector responsibilities.
 - Order receiver, processor, and exporter roles in a pipeline.
 - Recognize that configured Collector components must be enabled in `service.pipelines`.
 - Compare early head decisions with policies that inspect completed traces.
 - Troubleshoot span creation, propagation, reception, and export as separate stages.
+:::
 
 ## Summary
 

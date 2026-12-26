@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company uses the same API and worker services in a developer environment, staging, and production. The team has drifted into maintaining three copied Compose files, and a production port edit was accidentally repeated in a test deployment. The release owner wants one common service model with a small, reviewable layer for environment-specific settings and an explicit readiness policy.
+:::
 
 ## What you need to know
 
@@ -129,22 +129,30 @@ Before a rollout, the release owner checks the image tags and interpolation valu
 
 For a staging rehearsal, the team deliberately makes the queue health test fail and observes that the dependent worker does not start under the configured condition. Then the team restores the check and verifies that the worker starts when the queue becomes healthy. Finally, it stops the queue during an API request and confirms that the API reports a controlled dependency failure and reconnects. These are separate tests: one tests Compose startup coordination, and the other tests runtime resilience.
 
-## Common pitfalls
+### Worked diagnostic: inspect the merged model actually used
 
+The production change record expects the API to bind through the edge proxy's approved host interface, but the rendered configuration shows the base file's port mapping. The deploy script invoked `docker compose up -d` without the production override. The service may be running correctly for the base model and still be wrong for production. Run `docker compose -f compose.yaml -f compose.production.yaml config` from the intended project location, review the resolved port and environment values without copying secrets into a ticket, and make the deployment command encode both files in order. Then validate the merged model and the actual listener before deployment. Keep startup coordination separate: a healthy queue at initial startup does not guarantee that the API or worker can reconnect after a later dependency failure.
+
+:::predict The production record requires the override file's host binding, but the resolved configuration contains only the base API mapping. What should the operator check before rerunning deployment?
+Check the project directory and the complete ordered `-f` file list used by the deployment command. Render and review the merged configuration, taking care not to expose resolved secrets, then verify the approved binding before applying it. A bare `docker compose up` can select only the base model.
+:::
+
+:::warning Common pitfalls
 - **Assuming the last file completely replaces the first.** Review Compose's merged result because files overlay and combine according to merge rules.
 - **Using a relative path from the override's directory.** Resolve paths from the first file specified and verify the actual configuration.
 - **Treating a `.env` file as a secret manager.** Protect its permissions and use the approved production secret delivery mechanism.
 - **Assuming process start means readiness.** Use a health check tied to the dependency's actual service condition.
 - **Expecting health gating to handle later outages.** Add application timeouts, retry limits, and error handling.
 - **Deploying with an incomplete `-f` command.** Keep the exact file sequence in the deployment procedure and release automation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how ordered Compose files produce an environment-specific merged model.
 - Identify the base file as the reference point for relative paths in a multi-file invocation.
 - Distinguish interpolation values from variables passed into a container.
 - Choose a health-conditioned dependency when a service must wait for a readiness check.
 - Recognize why runtime retry behavior is still needed after initial startup.
+:::
 
 ## Summary
 

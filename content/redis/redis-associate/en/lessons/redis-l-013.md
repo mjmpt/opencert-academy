@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional parts distributor runs a Python API that searches a relational catalog by category, warehouse, and availability. Morning dispatch staff repeat the same searches, and the database team sees those identical queries dominate read traffic. The API team wants Redis to hold only requested result pages, while catalog edits become visible within a bounded time.
+:::
 
 ## What you need to know
 
@@ -73,7 +73,7 @@ Invalidation after a successful primary write is usually easier to reason about 
 
 ## How it works in practice
 
-For this example, the endpoint returns a list of product identifiers and quantities, and the response is safe to share across callers authorized for the same warehouse. The primary query is represented by a placeholder function so credentials and SQL details remain outside the caching example. The key uses a canonical parameter string and a SHA-256 digest. The code caches the empty list too, because an empty response is a valid result, and gives each entry a 45-second bound chosen for this endpoint’s stated freshness policy.
+For this example, the endpoint returns a list of product identifiers and quantities, and the response is safe to share across callers authorized for the same warehouse. The application-owned `query_catalog` function performs the primary lookup; its connection and SQL details remain outside this caching example. The key uses a canonical parameter string and a SHA-256 digest. The code caches the empty list too, because an empty response is a valid result, and gives each entry a 45-second bound chosen for this endpoint’s stated freshness policy.
 
 ```python
 import hashlib
@@ -107,21 +107,25 @@ The `is not None` check is important when an encoded empty list is stored as the
 
 After an administrator changes a product’s category or availability, the application may not know every search key that contains it. If the endpoint tolerates up to 45 seconds of stale search results, the TTL provides a bounded fallback. If immediate removal is required, use a result-family version or maintain a deliberate mapping of dependencies. A plain `DEL` of one product-detail key does not invalidate arbitrary search pages that contain that product.
 
-## Common pitfalls
+:::predict Dispatch reports that an East warehouse search for category `cables`, page 1, returned an item stocked only in the West warehouse. The cache key recorded in the request trace contains category, page, and page size, but no warehouse. A direct database query with the East filter returns a different list. Which competing explanation fits the evidence, and what should change?
+The missing warehouse component is the strongest explanation. The trace shows two requests with different result-changing inputs can share a cache key, while the authoritative query distinguishes them. Include warehouse in the canonical query identity, along with every other filter, ordering rule, page, page size, and access boundary that changes the result. Then expire or invalidate the affected incorrect entries using the application’s safe maintenance path. A database replica delay could explain a data difference in other circumstances, but it does not explain why the cache key omits a required filter. Preserve a clear distinction between cached empty results and misses, and test that otherwise identical East and West searches generate different keys. Avoid broad key deletion without confirming the affected namespace and operational impact.
+:::
 
+:::warning Common pitfalls
 - **Keying only by endpoint name.** Include all result-changing filters, pagination, sorting, and authorization scope.
 - **Treating a missing key and an empty result as identical.** Encode empty results and test the cache with zero-row queries.
 - **Using a long TTL without stating the freshness contract.** Tie expiry to a business tolerance and measure hit rate and staleness.
 - **Invalidating before the primary commit.** Commit authoritative data first, then invalidate, with TTL as a recovery bound.
 - **Caching caller-specific content under a shared key.** Include the permission boundary or avoid caching the result.
 - **Using cache keys as a database of every possible query.** Cache observed requests and monitor key growth.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace a cache-aside read from Redis hit through primary lookup and cache population.
 - Identify query parameters that must distinguish cached result keys.
 - Choose between TTL, explicit invalidation, and a versioned key family based on freshness needs.
 - Recognize why an empty result can be cached and why it must differ from a cache miss.
+:::
 
 ## Summary
 

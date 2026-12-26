@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A small software company is moving its nightly report service from a hand-maintained virtual machine to containers. The operations ticket asks why two hosts started different application versions even though both run a container named `report`. The team needs to distinguish the image, the container instance, and the runtime that creates and manages it, then make the deployment reproducible.
+:::
 
 ## What you need to know
 
@@ -93,20 +93,28 @@ For Podman, use the corresponding local image and container commands, such as `p
 | Main change path | Pull or build a replacement image | Recreate with chosen runtime settings |
 | Persistent records | Image layers are not application data storage | Writable layer is tied to container lifecycle |
 
-## Common pitfalls
+### Worked diagnostic: verify the artifact before launching it
 
+The release record names `registry.example.net/ops/report:2.4.1`, but the image list shows a digest that differs from the approved digest. The tag is a readable reference and may not identify immutable content. Do not start the candidate based on its tag alone. Inspect the local image's digest, labels, and entrypoint, then compare the resolved artifact with the approved registry record and source revision. If the identity does not match, pause the test and ask the release owner to reconcile the artifact record. Only after the exact image is confirmed should the operator create a named test container with reviewed settings. This isolates an artifact-selection problem from a runtime configuration or application failure.
+
+:::predict The approved record for `report:2.4.1` contains one digest, but `docker image ls --digests` shows another for that tag. Is the tag enough to proceed with a test launch?
+No. Inspect the image reference and digest and compare them with the approved release record. Resolve the mismatch with the release owner before launch. The tag alone does not establish that the local image is the approved content.
+:::
+
+:::warning Common pitfalls
 - **Using a mutable tag as proof of identical content.** Record a digest or enforce a controlled promotion process.
 - **Treating a container name as its software version.** Inspect the image reference and digest attached to that container.
 - **Assuming a stopped container disappeared.** Check all containers with `ps -a` before creating another instance.
 - **Putting credentials in a Dockerfile.** Supply credentials through approved runtime or build secret mechanisms.
 - **Sending an unnecessarily large build context.** Exclude local files and secrets with a reviewed `.dockerignore`.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish an image from a container created from that image.
 - Explain how a registry is used to retrieve and share images.
 - Recognize why a tag may not be a stable content identifier.
 - Identify runtime settings that belong to a container instance.
+:::
 
 ## Summary
 

@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A clinic scheduling service caches provider profiles to keep its appointment search responsive. A support ticket reports that a provider's new office phone appears in the staff portal but not in appointment search. The write path updates the database, yet its code does not remove the Redis copy. This lesson uses Python with redis-py, the selected client track for this batch, and focuses on invalidation decisions common to Redis applications.
+:::
 
 ## What you need to know
 
@@ -127,22 +127,73 @@ Use the Redis command `TTL clinic:provider:4821` during diagnosis to check wheth
 
 Close the lifecycle cleanly in short-lived tools and scripts. The redis-py guide demonstrates `r.close()` after use. Long-running applications generally keep a configured client for reuse and close it during orderly shutdown. Connection cleanup does not replace invalidation, but operational discipline reduces leaked resources in maintenance jobs that perform backfills or targeted cache repair.
 
-## Common pitfalls
+:::predict The provider database confirms that office phone `555-0148` was committed at 10:02. Redis still returns `555-0102` at 10:04, and the application log shows no invalidation call after the successful update. A 15-minute TTL is configured. What is the immediate correction, and what does the TTL guarantee?
+After confirming the committed primary update, invalidate the provider’s cache entry so the next read reloads the authoritative value. The TTL is a bound on how long that cached entry can remain without a refresh, subject to the configured expiration behavior. It does not make the value fresh immediately after the write. The missing invalidation log identifies a write-path gap, while the stale value is consistent with that gap. Keep the order explicit: commit the primary record, then invalidate. If invalidation fails, record the failure and rely on the documented TTL as a bounded fallback, or use a durable change mechanism when the business requirement needs stronger delivery. Do not delete the cache before a database transaction that might roll back, because a subsequent refill could restore the old primary value.
+:::
 
+```oca-lab
+{
+  "id": "redis-associate-012-profile-invalidation",
+  "type": "branch",
+  "title": "Resolve a stale provider profile",
+  "prompt": "Use the confirmed primary update and cache evidence to select a safe repair sequence.",
+  "start": "sequence",
+  "nodes": {
+    "sequence": {
+      "prompt": "The database commit for provider 42 succeeded at 10:02. Redis still holds phone 555-0102, while the primary has 555-0148. The update log has no invalidation event. What should the on-call engineer do?",
+      "choices": [
+        {
+          "label": "Invalidate the provider 42 cache entry after the confirmed commit, then read through the normal cache-aside path and verify 555-0148.",
+          "next": "followup",
+          "verdict": "best",
+          "outcome": "The stale copy is removed and the next read checks the source of truth",
+          "explain": "The primary commit is confirmed and the absent invalidation explains the stale response. The normal read path should repopulate from the authoritative record."
+        },
+        {
+          "label": "Change the Redis value directly to 555-0148 and leave the write path unchanged.",
+          "verdict": "avoid",
+          "outcome": "The visible symptom may clear while the defect remains",
+          "explain": "A manual cache edit does not repair the missing invalidation logic and can diverge from later primary changes."
+        }
+      ]
+    },
+    "followup": {
+      "prompt": "The next read returns 555-0148. The team also confirms the key has a 15-minute TTL. What is the proper incident conclusion?",
+      "choices": [
+        {
+          "label": "Conclude that a 15-minute TTL guarantees every profile remains current for 15 minutes after each update.",
+          "verdict": "avoid",
+          "outcome": "The freshness guarantee is reversed",
+          "explain": "A TTL can allow an old value to remain until expiry. It is not a freshness promise and does not replace write-path invalidation."
+        },
+        {
+          "label": "Record the missing post-commit invalidation as the cause and treat TTL as a maximum stale window, then add a monitored invalidation path.",
+          "verdict": "best",
+          "outcome": "The cause and recovery bound are both stated accurately",
+          "explain": "TTL limits persistence of an old entry but does not guarantee immediate freshness after a primary write. Monitoring makes future invalidation failures visible."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Deleting before committing the primary write.** Commit the database transaction first so a failed update cannot produce confusing state.
 - **Assuming deletion guarantees read-after-write consistency.** Consider overlapping readers that can repopulate an old value.
 - **Treating a cache delete error as a database rollback.** Track commit outcome and cache outcome separately.
 - **Relying only on TTL for important changes.** Set an explicit invalidation path where the freshness requirement demands it.
 - **Forgetting derived keys.** Inventory profile detail, search pages, and other cached representations that depend on the changed record.
 - **Scanning the whole keyspace on every update.** Design predictable key ownership or use a deliberate dependency mechanism.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose the primary-update-then-invalidate sequence for cache-aside writes.
 - Explain why deletion allows the next read to repopulate from the primary.
 - Identify stale-read races and the limits of TTL and simple invalidation.
 - Compare direct key deletion with TTL-only and cache rewrite approaches.
 - Use redis-py calls for key deletion, reads, writes with expiration, and clean shutdown.
+:::
 
 ## Summary
 

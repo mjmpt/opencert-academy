@@ -29,9 +29,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software team maintains a payment service and a set of deployment manifests. Two engineers need to change the same repository during a release week. The team lead wants each change isolated, reviewed, and integrated without losing the connection between the work and the tested release candidate.
+:::
 
 ## What you need to know
 
@@ -93,21 +93,33 @@ After approval, the host may merge the pull request using a merge commit, squash
 
 When an integration stops with conflicts, inspect the status and conflict markers. Understand the intended behavior on both sides before editing. Remove markers, preserve the required behavior, run focused tests, stage only resolved files, and continue or conclude the operation using the relevant command. If the conflict reflects a design disagreement rather than text overlap, ask the owners to decide before choosing a result. A syntactically valid resolution can still silently remove a required check or change.
 
-## Common pitfalls
 
+### Worked diagnostic: a rebase is requested on a shared branch
+
+A maintainer asks an engineer to rebase a feature branch after another commit appears in the remote history. The local branch contains three commits, and a teammate's review link points to one of their hashes. The remote branch also has new commits. The key evidence is that the branch has been shared and another person may have based work on it. Rebasing would create replacement commit IDs and can make the review and collaboration history confusing.
+
+Before acting, fetch the remote and compare local and remote history with a graph view. Check the branch policy, identify whether the new remote commit is a prerequisite or a conflicting change, and ask the branch owner to choose the integration method. If shared history should remain stable, merge the remote branch or use the team's approved integration workflow. If the branch is confirmed private and no one depends on its existing commits, a rebase may be appropriate, but preserve a backup reference and inspect the resulting diff before pushing. Resolve each conflict according to intended behavior, not by accepting one side wholesale.
+
+After integration, run targeted tests and inspect the commit graph and final patch. Explain any changed commit IDs in the review. The goal is to preserve a reliable collaboration record while incorporating the needed base change.
+:::predict Evidence: a teammate's review link references one local commit, and the remote branch now has new commits. What should be established before choosing rebase?
+Confirm who depends on the shared history and review the branch policy. For a shared branch, use the team's history-preserving integration path unless the owner explicitly coordinates a rewrite.
+:::
+
+:::warning Common pitfalls
 - **Treating a branch as a backup.** A branch is a name pointing to history. It does not replace an independent backup or remote copy.
 - **Rebasing shared commits without agreement.** Rewriting published identities disrupts collaborators. Confirm ownership and policy first.
 - **Merging without reviewing the combined behavior.** Both changes can pass separate tests and fail together. Run checks after integration.
 - **Assuming a pull request enforces policy by itself.** Configure required reviews and checks in the hosting service.
 - **Resolving conflicts by accepting one whole side.** Compare intent and tests because both sides may contain necessary changes.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish a branch pointer from a copied repository or backup.
 - Explain when a fast-forward or merge commit can result.
 - Compare merge and rebase by their effects on commit ancestry and identity.
 - Select a workflow that fits whether commits are private or already shared.
 - Recognize that review and required checks are hosting policy, not inherent branch behavior.
+:::
 
 ## Summary
 

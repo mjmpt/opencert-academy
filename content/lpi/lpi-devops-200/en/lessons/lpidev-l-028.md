@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional payroll provider receives a ticket after one of its API replicas disappears during a node maintenance window. The service should run three interchangeable copies, and the next release must replace the container image without an operator deleting Pods by hand. The on-call engineer needs to understand which Kubernetes object expresses that intent and how to inspect whether the controller has achieved it.
+:::
 
 ## What you need to know
 
@@ -115,22 +115,30 @@ For a release, update the image in the manifest and submit it through the normal
 
 To scale temporarily, change `spec.replicas` in the source of truth and apply the reviewed manifest. A direct `kubectl scale` changes the live object, but a later source-based apply can restore the value from the file. If an autoscaler owns the replica count, avoid having a separate manual process continuously overwrite its target. Establish one authoritative controller for each field.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+A Deployment requests three replicas and reports three updated replicas, but only two are available. The new Pod is `Running` and fails its readiness probe. This is not evidence that the controller forgot the desired replica count: it created the Pod, but the readiness contract prevents it from counting as available. Inspect the Pod events, probe configuration, and application response for the endpoint, then compare the deployed template with the last known healthy release. Do not delete the Pod repeatedly; the ReplicaSet will recreate the same failing template. If the probe or application changed in the release, use the reviewed source manifest and the normal rollout or rollback process. Confirm a ready replica count and representative request after remediation.
+
+:::predict The Deployment has three updated replicas but only two available; the third Pod is Running and fails readiness. What evidence should be checked before changing replica count?
+Inspect Pod conditions, readiness events, probe path and port, application logs, and the changed template. The controller already created the desired Pod. Fix or roll back the evidenced readiness defect, then verify availability and an application request.
+:::
+
+:::warning Common pitfalls
 - **Creating standalone Pods for a replicated service.** A Pod has no replacement controller. Define a Deployment when the service needs a maintained set of interchangeable replicas.
 - **Using a selector that does not match template labels.** The ReplicaSet cannot adopt the intended Pods. Compare the selector and template labels before applying.
 - **Treating `Running` as healthy.** A process can be running but not ready. Check readiness conditions and application behavior before declaring a rollout complete.
 - **Changing the image tag without checking what it resolves to.** A mutable tag can point to different content later. Record the release artifact consistently and verify the image policy.
 - **Deleting a failing Pod repeatedly.** A controller recreates it with the same configuration. Inspect events, logs, scheduling constraints, and probes to find the cause.
 - **Rolling back without checking persistent data changes.** The prior application may not understand a newer schema. Verify compatibility and the recovery plan first.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish a Pod's runtime role from the ReplicaSet's replica maintenance and the Deployment's rollout role.
 - Read a manifest to identify replica count, selector, template labels, and container image.
 - Explain why readiness affects whether a new replica is considered available for rollout.
 - Choose controller inspection commands that reveal desired versus observed state.
 - Recognize that deleting a controller-managed Pod does not change the desired replica count.
+:::
 
 ## Summary
 

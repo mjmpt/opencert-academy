@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A municipal permit portal caches search results for active applications. A deployment changes the cache refresh path, after which some entries remain longer than the approved freshness window while others vanish soon after a user update. The on-call engineer needs to identify which operations reset deadlines, choose a safe refresh policy, and avoid using expiration as a substitute for invalidation. The course scope is the Redis Associate Developer Python track with redis-py and shared Redis core concepts; Redis states the exam language as English, not Python.
+:::
 
 ## What you need to know
 
@@ -126,21 +126,81 @@ A false result is not proof of a particular cause. The key may be absent, or its
 | Remove an invalidated value | `DEL key` | Forces a miss and rebuild on the next read |
 | Make a value persistent | `PERSIST key` | Removes the timeout and may violate cache policy |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "redis-associate-016-decision-branch",
+  "type": "branch",
+  "title": "Resolve permit cache freshness",
+  "start": "writer",
+  "nodes": {
+    "writer": {
+      "prompt": "The key has the new payload, TTL is -1, and one refresh branch uses plain SET. What should be staged first?",
+      "choices": [
+        {
+          "label": "Restore SET with EX 600 in every refresh branch and verify a controlled key.",
+          "next": "update",
+          "verdict": "best",
+          "outcome": "Evidence interpreted",
+          "explain": "The payload is current, but the writer removed the deadline. Repair that path."
+        },
+        {
+          "label": "Apply EXPIRE with a guessed duration across the entire database.",
+          "verdict": "avoid",
+          "outcome": "Next diagnostic selected",
+          "explain": "One sample does not establish policy for unrelated keys."
+        }
+      ]
+    },
+    "update": {
+      "prompt": "After the writer fix, an accepted permit update must be visible immediately. What should the update path do?",
+      "choices": [
+        {
+          "label": "Set a very short TTL and leave the update path unchanged.",
+          "verdict": "avoid",
+          "outcome": "Operational result interpreted",
+          "explain": "Short expiry still does not guarantee immediate visibility."
+        },
+        {
+          "label": "Invalidate the affected result after the authoritative update commits, then verify the next read rebuilds it.",
+          "verdict": "best",
+          "outcome": "Safe action selected",
+          "explain": "Targeted invalidation handles the business event; TTL remains a fallback."
+        }
+      ]
+    }
+  },
+  "trademark": "Redis is a trademark of Redis Ltd. OpenCert Academy is not affiliated with or endorsed by Redis Ltd."
+}
+```
 
+### Worked incident: permit results diverge after deployment
+
+At 09:12, an analyst reports an outdated permit status. The database row changed at 09:04, the search cache refreshed at 09:08, and a sampled result now reports `TTL -1`. A second key in the same family reports 322 seconds. The deployment diff shows plain `SET` in one refresh branch and an expiration-bearing write in another. Two explanations compete: stale source data or deadline loss. The cached payload matches the newer database status, which weakens the stale-read explanation for this sample. Persistent TTL and branch-specific code support deadline loss.
+
+The team separates the requirements. Each successful refresh should start a fresh 600-second window, so both writer branches use the same value-plus-expiration operation. An accepted permit update must affect relevant searches promptly, so the update handler invalidates affected keys after the authoritative change commits. Expiration is retained as a fallback if invalidation is missed. The team does not sweep the database because the sample does not establish that every key belongs to this cache family.
+
+During the change window, the owner tests a normal refresh and an update independently. TTL is positive after refresh and decreases over time. The update removes the old result or selects a new versioned key, and the next miss rebuilds from current data. The incident record includes writer path, pattern, timestamps, and test evidence. This resolves both hypotheses without treating one TTL reading as a database-wide finding.
+
+:::predict A permit result has 480 seconds remaining. A refresh uses ordinary `SET`, and the next `TTL` is `-1`. The product needs a ten-minute bound and immediate visibility after updates. Which two policies address these requirements?
+Give every refresh a new 600-second expiration in the write, and separately invalidate or version affected results after the authoritative update commits. TTL bounds age but cannot ensure immediate visibility. `KEEPTTL` would carry the old deadline, while a broad expiration sweep is not justified by one sample.
+:::
+
+
+:::warning Common pitfalls
 - **Using expiration to meet an immediate freshness requirement.** Invalidation or versioning is needed when a source update must appear now.
 - **Assuming refresh means the same deadline policy everywhere.** Decide whether each refresh restarts, preserves, or conditionally changes the clock.
 - **Treating `TTL` as a safe precondition for a later operation.** The value is only a snapshot and concurrent clients can change the key.
 - **Forgetting that replacement clears expiry.** Audit `SET` calls and preserve or reset the lifetime intentionally.
 - **Applying bulk expiration without a reviewed target set.** Confirm key selection, expected result, and rollback plan before a production migration.
 - **Ignoring origin load after shortening TTLs.** Track misses and rebuild traffic as well as freshness.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose relative or absolute expiration based on the stated deadline requirement.
 - Determine how `SET`, `KEEPTTL`, `PERSIST`, and in-place updates affect a key's TTL.
 - Interpret `TTL` and `PTTL` outputs without confusing missing and persistent keys.
 - Distinguish bounded staleness from explicit invalidation and stampede prevention.
+:::
 
 ## Summary
 

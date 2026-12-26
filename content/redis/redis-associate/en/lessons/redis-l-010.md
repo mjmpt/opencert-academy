@@ -35,9 +35,9 @@ status: draft
 exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
 ---
 
-## Scenario
-
+:::brief Scenario
 A ticketing platform changes the shape of its cached ticket summary after a release. Old workers expect a text value, while new workers expect a Hash with separate fields. During a rolling deployment, the same key name cannot safely represent both formats. The team must choose a versioning convention and a discovery approach that support the rollout without making every key unwieldy.
+:::
 
 ## What you need to know
 
@@ -108,21 +108,25 @@ For recurring support queries, the team maintains an index of open ticket IDs pe
 
 Before release, tests assert exact key strings, reject delimiter-containing IDs, and verify that v1 and v2 cannot collide. A staging exercise checks the behavior when a record exists only in v1, only in v2, or in both. The operations runbook documents which version is current and when old keys may be deleted. This gives on-call staff a predictable path during a mixed-version deployment.
 
-## Common pitfalls
+:::predict During a rolling release, old workers read `ticket:42:summary` as a string while new workers expect a Hash. Redis reports a WRONGTYPE error for the new reader, and the deployment dashboard confirms both versions are active. Should the team convert the shared key in place immediately, or isolate the new representation while the rollout completes?
+The conflicting readers demonstrate a schema overlap, not evidence that the stored ticket is corrupt. Keep the existing representation available to old workers and give the new shape a distinct versioned key, for example `ticket:v2:42:summary`. Route new workers to that key, populate it from the authoritative record, and verify both versions during the rollout. Remove the old representation only after old workers are drained and the retention plan is satisfied. An in-place conversion can make the old worker fail again or overwrite the new representation. Versioning the meaning of a key gives operators a clear boundary; it does not automatically migrate data or make a deployment safe without reader and writer coordination.
+:::
 
+:::warning Common pitfalls
 - **Changing value type under the same name.** Use a controlled migration or separate versions for incompatible formats.
 - **Adding a version for every code release.** Version only a real representation or compatibility boundary.
 - **Using a key scan as an application index.** Maintain a collection when membership is a repeated product requirement.
 - **Putting mutable status in the identity.** Store status in the value or update an index deliberately.
 - **Assuming a versioned key expires by itself.** Define cleanup and retirement for the old format.
 - **Logging raw keys indiscriminately.** Names may reveal tenant or business information.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Decide when a key naming convention should distinguish incompatible stored representations.
 - Recognize that scanning patterns support discovery but do not create namespaces or access controls.
 - Choose an explicit Set or Sorted Set index when the application needs repeatable membership or ordering.
 - Keep mutable attributes in values or maintained indexes rather than unstable identity segments.
+:::
 
 ## Summary
 

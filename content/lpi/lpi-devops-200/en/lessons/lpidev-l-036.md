@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A SaaS operations team receives reports that the checkout dashboard shows a flat line during a busy period. The service metric is a counter, and each instance restarts during a rolling deployment. The on-call engineer must choose a PromQL expression that measures request throughput across instances and a time window, then explain why a raw counter value is not a request rate.
+:::
 
 ## What you need to know
 
@@ -103,22 +103,57 @@ Name panels with both the measured quantity and unit, such as “Checkout reques
 
 For alerting, avoid choosing a threshold merely because a graph looks high. Relate the rate to a service objective, error budget, or capacity test. A request rate alone does not tell whether the service is healthy. Pair it with latency, failures, saturation, and the user impact relevant to the service. PromQL calculates the expression; the operating procedure defines what action follows.
 
-## Common pitfalls
+### Worked diagnostic: calculate each counter rate before aggregation
 
+The dashboard graphs the fleet sum of `checkout_requests_total`. Its total falls when a container restarts, although other replicas continue receiving requests. This is expected counter behavior, not evidence that negative traffic occurred. Confirm that the selected series are counters and that the production labels match the active targets. Apply `rate` to each series over the chosen range, then aggregate the per-series rates by the dimension needed for the question, such as status. If the range returns no result, check the exact metric name, labels, scrape health, and whether enough samples exist. Keep the range and units visible in the panel title. A correct query can still be misleading if the scrape path is incomplete or a target disappeared.
+
+```oca-lab
+{
+  "id": "lpidev-l-036-counter-rate-triage",
+  "type": "branch",
+  "title": "Read a counter across a restart",
+  "prompt": "Separate process-local counter resets from service request rate.",
+  "start": "reset",
+  "nodes": {
+    "reset": {
+      "prompt": "The fleet sum of `checkout_requests_total` drops after one replica restarts, while the other replicas still serve requests. What should the operator do?",
+      "choices": [
+        {"label": "Treat the drop as negative traffic and page the application team for a sudden request-volume collapse.", "verdict": "avoid", "outcome": "Misread a reset as a traffic event", "explain": "The series is a counter, and one process restarted. A raw sum can fall when that replica begins a new counter lifecycle."},
+        {"label": "Check the production selector and calculate `rate` per series over a range before aggregating the result.", "next": "result", "verdict": "best", "outcome": "Measure counter change before combining replicas", "explain": "Per-series rate handles observed resets before aggregation. The selector and sample range still need validation."}
+      ]
+    },
+    "result": {
+      "prompt": "The rate query is empty for one expected replica, while other series return values. What should be checked before interpreting service throughput?",
+      "choices": [
+        {"label": "Verify that the replica is still a scrape target, that its metric name and labels match, and that the range has enough samples.", "verdict": "best", "outcome": "Check target and selector coverage", "explain": "An empty range result can reflect a missing scrape, label mismatch, or insufficient samples. It is not automatically zero traffic."},
+        {"label": "Use `rate` on a gauge from another panel and assume it represents the missing counter.", "verdict": "avoid", "outcome": "Substitute an unrelated metric type", "explain": "A gauge has different semantics from a monotonically increasing counter. Confirm the metric type and instrumentation before choosing a function."}
+      ]
+    }
+  },
+  "trademark": "Illustrative, simulated PromQL operations exercise."
+}
+```
+
+:::predict The sum of `checkout_requests_total` drops after one replica restarts, while other replicas remain active. Is request volume falling, and how should the query be changed?
+The raw counter sum can fall because one process restarted; it does not show negative traffic. Select the intended series, calculate `rate` per series over a suitable range, and then aggregate. Check target presence and scrape health before interpreting an empty or lower result.
+:::
+
+:::warning Common pitfalls
 - **Graphing a raw counter as throughput.** Use a counter rate for per-second change and label the unit clearly.
 - **Applying `rate` after summing counters.** Calculate the per-series rate first so individual resets are handled.
 - **Using `rate` on a gauge.** Confirm the metric type and use its current value or a suitable gauge function.
 - **Aggregating away the label needed for diagnosis.** Decide whether the panel answers a fleet or instance question.
 - **Assuming an empty result means zero.** Check metric spelling, labels, samples, and scrape status.
 - **Using an arbitrarily tiny range.** Ensure the window can include enough scraped samples for a stable estimate.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish instant vectors from range vectors and identify how selectors use labels.
 - Explain why counters need rate or increase functions for change over time.
 - Recognize reset handling and the reason to rate each series before aggregation.
 - Select grouping labels that preserve the dimension needed by an operational question.
 - Distinguish counter functions from gauge interpretation.
+:::
 
 ## Summary
 

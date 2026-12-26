@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional software company receives a ticket because its API image grew from 90 MB to 1.4 GB after a build-tool update. The runtime team also finds source files and test fixtures inside the deployed image. You need a repeatable Dockerfile that compiles the service, copies only its executable into a runtime stage, and makes the build inputs reviewable.
+:::
 
 ## What you need to know
 
@@ -121,22 +121,30 @@ Use an interactive or credential-helper-backed login in an authorized environmen
 | Mutable release tag | People need a readable version label | Record the resolved digest for exact identity |
 | Digest reference | Deployment must identify exact content | Updating requires an explicit digest change |
 
-## Common pitfalls
+### Worked diagnostic: trace an image finding to its content
 
+A scanner reports a critical library issue against `worker:5.7.0`, but the registry has several copies of that tag and the running workload records a digest. Match the finding to the deployed digest before deciding whether the service is affected. If it matches, trace the package to the base image or dependency input, update that input through review, rebuild, test, and scan the resulting digest. Do not treat a non-root setting as a package fix or remove scanner metadata to make the report disappear. If the finding has no available fix, record the digest, exposure assessment, compensating controls, owner, and review date in a narrow exception. The image identity, test result, scan timestamp, and deployment reference should remain linked so the next operator can verify what was accepted.
+
+:::predict A critical finding names `libexample` in tag `worker:5.7.0`, but the deployed workload references a digest and the registry has multiple tag copies. What must be established before choosing a remediation?
+Match the report to the exact deployed digest. If affected, trace the component to its build input, update and rebuild through review, then test and rescan the new digest. If no fix exists, document a narrow, owned, time-bound exception rather than suppressing by tag.
+:::
+
+:::warning Common pitfalls
 - **Sending the whole workstation context.** Exclude credentials, local output, and irrelevant files with `.dockerignore`.
 - **Putting a token in `ARG` or `ENV`.** Use a build secret mount when a build step must access a secret, and avoid persisting it in layers.
 - **Assuming `EXPOSE` opens a host port.** Publish a port with runtime configuration such as `-p` when required.
 - **Using `latest` as a production identity.** Prefer a controlled release tag and capture its digest.
 - **Copying a dynamically linked binary into an incompatible minimal base.** Verify required libraries and run the actual artifact in the target environment.
 - **Treating a scanner result as a complete security assessment.** Review provenance, update cadence, runtime privilege, and the exact scanned digest.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Read Dockerfile instructions and distinguish build-time from runtime effects.
 - Explain why `.dockerignore` limits unwanted context files.
 - Identify when multi-stage builds reduce final runtime contents.
 - Parse registry, repository, and tag components in an OCI image name.
 - Describe what an image scanner can and cannot establish.
+:::
 
 ## Summary
 

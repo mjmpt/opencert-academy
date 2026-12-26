@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional parts distributor serves a product detail API from a relational database. Morning traffic repeatedly requests the same popular items, and database read latency rises during inventory imports. The team wants Redis to hold only requested records, while the database remains authoritative. This lesson uses Python with redis-py, the selected client track for this batch, alongside Redis concepts common to all tracks.
+:::
 
 ## What you need to know
 
@@ -113,22 +113,26 @@ Test each branch with controlled data. Start with a known product absent from Re
 
 Observe TTL with `TTL catalog:product:4821` in a controlled environment. A nonnegative response indicates remaining seconds; Redis can also return special values when a key is absent or has no expiration. Use this check to diagnose policy behavior, not to make application correctness depend on a timing snapshot. Expiration can occur between a diagnostic read and the next request.
 
-## Common pitfalls
+:::predict At 09:10, an item detail request returns from Redis in 4 ms and the database query counter does not increase. At 09:12, a different item request misses Redis, the database returns the record, and a Redis write follows. At 09:13, Redis is unreachable and the API returns a database-backed record while logging a cache connection error. Which observations are hits, misses, and failures, and which one means the item does not exist?
+The first request is a cache hit. The second is a normal miss followed by a database load and cache population. The third is a Redis availability failure with a successful fallback. None of these observations alone means the item is absent. A genuine not-found result comes from the authoritative lookup after a miss, represented distinctly from a Redis connection error. Keep metrics separate for hit, miss, Redis error, database not-found, and cache-write failure. This lets the team see whether fallback is protecting users while increasing database load. Do not turn a connection exception into an empty record or negative-cache it as though the primary confirmed absence. The service’s fallback policy should also account for primary capacity during a prolonged Redis outage.
+:::
 
+:::warning Common pitfalls
 - **Treating a miss as a negative record.** Query the primary before returning not found. A cache miss says only that Redis has no cached value.
 - **Writing cache before the primary is authoritative.** In this read flow, populate only from a successfully read primary result.
 - **Storing values without TTL.** Use a deliberate expiration policy so abandoned entries do not persist indefinitely.
 - **Picking a TTL without a freshness requirement.** Ask how stale the response may be, then evaluate the resulting miss load.
 - **Assuming the cache is always reachable.** Define and test the Redis error path independently from a normal miss.
 - **Confusing bytes with text.** Set `decode_responses=True` for text values or decode bytes explicitly.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the cache lookup, primary fallback, cache population, and return sequence.
 - Explain why the database remains authoritative in cache-aside.
 - Select TTL behavior that reflects the application's tolerance for stale values.
 - Distinguish a Redis miss from a missing database record and a Redis error.
 - Recognize the redis-py response decoding behavior and its configuration.
+:::
 
 ## Summary
 

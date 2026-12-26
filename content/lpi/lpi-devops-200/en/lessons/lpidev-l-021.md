@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional clinic deploys an appointment API and a background reminder worker with Compose on a single Linux host. A security patch is ready for the API, but the worker is processing a queue and the database contains live appointments. The change owner must update the API, avoid an unnecessary dependency restart, and confirm the application is healthy before closing the maintenance ticket.
+:::
 
 ## What you need to know
 
@@ -108,22 +108,78 @@ Suppose the API starts but cannot authenticate to the database. The operator sho
 
 For a high-availability requirement on one host, ordinary Compose replacement may still involve an interruption while a container stops and its replacement starts. A service name and health check do not themselves create a rolling deployment across replicas or hosts. If the availability objective cannot accept that interval, use an architecture and deployment controller that provide the required rollout behavior, or design a compatible blue-green process with explicit routing and state handling.
 
-## Common pitfalls
+### Worked diagnostic: recreate the changed service, then verify consumers
 
+The `api` image was rebuilt from an approved commit, but `docker compose restart api` leaves the existing container configuration in place and does not apply the new image. Record the current service and image identity, then use the reviewed service update path to apply the built artifact. Use `--no-deps` only if linked dependencies are already running and suitable. After Compose replaces the API container, check its state and logs, issue a synthetic read-only request, and confirm that the worker can still reach it by service name. Existing TCP sessions can close across replacement even when the service name remains stable, so verify client reconnection. Keep the prior image and rollback plan available, and consider data-format changes before treating a tag reversal as a complete rollback.
+
+```oca-lab
+{
+  "id": "lpidev-l-021-compose-update",
+  "type": "branch",
+  "title": "Apply and verify a targeted Compose update",
+  "prompt": "Distinguish a restart from applying a changed image, then check the service path.",
+  "start": "image",
+  "nodes": {
+    "image": {
+      "prompt": "The API image was rebuilt from the approved commit, but `docker compose restart api` leaves the old image identity in place. What is the next operation?",
+      "choices": [
+        {
+          "label": "Restart the entire Compose project several times until the new image is detected.",
+          "verdict": "avoid",
+          "outcome": "Avoid a restart that keeps the old API image",
+          "explain": "`restart` starts the existing container with its existing image and configuration. It does not apply the rebuilt release artifact."
+        },
+        {
+          "label": "Use the reviewed targeted `docker compose up` workflow for the API, with `--no-deps` only if dependencies are already suitable.",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "Recreate only the API service from the reviewed model",
+          "explain": "Targeted `up` applies the changed service. Use `--no-deps` only after confirming linked dependencies already run and are suitable."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "The API container has been recreated and is running. What confirms the maintenance goal before closing the ticket?",
+      "choices": [
+        {
+          "label": "Check API logs and image identity, run a synthetic read-only request, and confirm the worker can still reach the API by service name.",
+          "verdict": "best",
+          "outcome": "Confirm the updated API answers and its worker reconnects",
+          "explain": "Inspect the new image and logs, run the approved read-only request, and verify the worker's service-name connection after container replacement."
+        },
+        {
+          "label": "Close the change because the Compose command returned successfully and the container is running.",
+          "verdict": "avoid",
+          "outcome": "Keep the change open until the service path is checked",
+          "explain": "A successful Compose command and running process do not confirm request handling or consumer reconnection. Collect those checks before closeout."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative, simulated Compose service update exercise."
+}
+```
+
+:::predict The API image changed, but `docker compose restart api` returns successfully and the container still reports the old image identity. What operation applies the changed service model, and what should be checked after it?
+Use the reviewed `docker compose up` path for the intended API service after building or pulling the approved image. Then inspect state and logs, test the API, verify dependent service connectivity and reconnection, and retain the known-good prior artifact for the planned rollback window.
+:::
+
+:::warning Common pitfalls
 - **Using `restart` to apply a changed image or environment.** Recreate the service with `up` after updating its model or image.
 - **Recreating every dependency for a small patch.** Target the intended service and use `--no-deps` only when dependencies are already suitable.
 - **Assuming the old container's writable layer survives.** Persist required state outside that container layer.
 - **Assuming stable DNS preserves existing TCP sessions.** Clients must reconnect after service replacement.
 - **Treating a running status as application acceptance.** Check health, logs, and a representative application operation.
 - **Planning rollback only as a tag reversal.** Consider schema changes, external effects, and backup restoration limits.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose build or pull according to where the service image comes from.
 - Use a targeted `up` operation to apply a service's changed image or configuration.
 - Distinguish restart behavior from recreation behavior.
 - Explain when `--no-deps` limits an update and what operational checks remain necessary.
 - Identify data persistence, reconnection, and rollback concerns during service replacement.
+:::
 
 ## Summary
 

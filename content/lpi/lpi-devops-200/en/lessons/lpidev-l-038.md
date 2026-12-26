@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A managed hosting provider has a service outage report with a ten-minute gap in application logs. Host logs continue to arrive, but application records are inconsistently parsed and the central search contains duplicate events. The operations lead needs a safe way to trace each record through collection, normalize useful fields, and set retention without losing evidence during a collector restart.
+:::
 
 ## What you need to know
 
@@ -100,22 +100,30 @@ For the audit stream, the team routes selected events to an OpenSearch pipeline 
 
 The incident runbook records the sequence of checks, query snippets, and escalation owner. It states how to distinguish a source outage from collector backlog and a search mismatch. The runbook also includes a safe synthetic event that operators can send after maintenance. A successful search for that unique event verifies the complete route without putting credentials or customer information into the test.
 
-## Common pitfalls
+### Worked diagnostic: separate parse loss from search mismatch
 
+A log query for checkout `upstream timeout` returns nothing after an application deployment. Source counts and collector input remain steady, while the collector's parse-failure count rises. Inspect a representative new record and compare its field shape with the parser's expected format. Route or count malformed records explicitly, then test the corrected parser against synthetic data in staging. If parse errors fall and the destination accepts records but the query still misses them, verify the stored `service` and `environment` labels and event timestamp before changing the query. Do not promote `request_id` to a Loki label to make one incident easier to find; keep request-level values in the event or structured metadata. This diagnosis distinguishes source delivery, parsing, and query selection.
+
+:::predict The query returns no checkout timeout events after a release. Source and collector input counts are stable, but parse failures rise. Should the operator widen Loki labels or inspect the new event format first?
+Inspect a representative event and compare its fields with the parser's expected format. Correct and test parsing in staging, while retaining a count or route for failures. Only after records are accepted should the operator check stored labels, timestamps, and query range.
+:::
+
+:::warning Common pitfalls
 - **Dropping parse failures silently.** Count and route malformed records so a format change cannot masquerade as an empty service.
 - **Using unbounded identifiers as labels.** Keep request-level values in event fields or structured metadata.
 - **Assuming process health proves delivery.** Check input, retries, queue age, destination acceptance, and searchable records.
 - **Treating buffering as infinite.** Know the capacity and configured behavior when the buffer fills.
 - **Using ingestion time as event time without checking.** Compare both when investigating delayed or out-of-order records.
 - **Setting retention only in documentation.** Test expiry at the storage layer and include replicas and backups in the policy review.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish parsing and enrichment from collection and storage.
 - Identify how Loki labels affect stream cardinality and query selection.
 - Trace log flow through Fluent Bit and an optional Data Prepper stage.
 - Diagnose gaps by checking source, collector, transport, destination, and query conditions.
 - Relate retention and search permissions to the class of log data.
+:::
 
 ## Summary
 

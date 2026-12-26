@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A reporting worker refreshes 400 independent product summaries after a catalog import. Its current code sends one Redis command per network round trip, so the refresh misses its deadline. Separately, a reservation endpoint reads a stock count, checks a threshold, and writes a new count. The team needs faster batching for the report and conflict protection for the reservation without confusing the two problems.
+:::
 
 ## What you need to know
 
@@ -119,22 +119,34 @@ The value conversion and quantity validation occur before the queued write. If t
 
 The pipeline context manager resets client-side pipeline state when the block ends. This matters when an exception occurs: a connection should not remain in a watched or transaction context and accidentally affect later application work. Keep each pipeline local to one operation. Do not share a mutable pipeline object between request handlers.
 
-## Common pitfalls
+### Worked case: separate a slow batch from a consistency defect
 
+A catalog import updates 400 independent product summaries, and the job misses its deadline. At the same time, a reservation endpoint occasionally sells the last item twice. The team initially suggests putting every command into one large transaction. Evidence shows two different problems. Import traces contain 400 sequential request-response pairs, while each product key is independent. Reservation traces show two workers reading stock 1, then both writing 0. Combining the commands would add no useful relationship between catalog records and would not by itself protect a decision made before the transaction begins.
+
+The import is changed to bounded pipeline chunks with `transaction=False`, because reducing round trips addresses its measured bottleneck and readers do not require a multi-key atomic snapshot. Results are checked against the number of submitted updates. The reservation uses `WATCH` on the stock key, reads the current value, checks it against the requested quantity, and executes a short transaction. A conflict triggers a fresh read and decision. In a canary, the import completes with fewer network exchanges, while the reservation produces one success and one rejection for the last item.
+
+The team separately evaluates whether readers need a consistent catalog generation. If they do, a chunked pipeline can expose partial progress, so a versioned snapshot and deliberate publication switch may be needed. That requirement is not inferred from the performance ticket. The final change note records command counts, result counts, batch size, conflict observations, and the consumer consistency requirement. This evidence-based split avoids treating pipeline, transaction, and optimistic locking as interchangeable labels.
+
+:::predict Case evidence: import traces show 400 sequential independent writes; reservation traces show two clients reading stock 1 before writing 0. Which tool fits each measured issue?
+Use bounded non-transactional pipeline chunks for independent import writes, and a `WATCH` transaction for the read-dependent reservation. The first reduces round trips; the second detects stale decisions. Verify the catalog reader's consistency requirement separately.
+:::
+
+:::warning Common pitfalls
 - **Treating pipeline as a synonym for transaction.** Decide whether you need fewer round trips, uninterrupted execution, or both.
 - **Disabling transactions without checking invariants.** `transaction=False` is suitable only when interleaving cannot break the operation's requirements.
 - **Assuming transactions roll back runtime failures.** Inspect every result and validate data before execution.
 - **Doing slow work after WATCH.** Keep the watch-to-execute window short to reduce conflict probability.
 - **Retrying without a limit.** Bound retries and expose contention to operations staff.
 - **Sharing pipeline objects across tasks.** Create a pipeline for one operation and reset it reliably.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain that pipelines primarily reduce communications while transactions prevent interleaving during execution.
 - Know that redis-py pipeline transactions are enabled by default and can be disabled explicitly.
 - Select `WATCH` when a write decision depends on a value that may change concurrently.
 - Identify `WatchError` as a conflict signal that requires rereading and recalculating.
 - Recognize transaction limits, including no rollback of successful commands after a runtime error.
+:::
 
 ## Summary
 

@@ -41,11 +41,11 @@ sources:
 exam_version: 2.0 (objectives 2.0.0)
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company receives uploaded product photos in bursts. A single Linux VM stores the files on its local disk and generates thumbnails in a background process. During the last campaign, the disk filled and the VM was replaced. The replacement restored the application but not the latest images.
 
 The redesign separates request handling, durable object storage, and background compute. The team must understand the cloud building blocks and their open source counterparts. It also needs to keep the image store private while allowing workers to retrieve only the objects they need.
+:::
 
 ## What you need to know
 
@@ -97,22 +97,34 @@ A production test removes a worker Pod while it is processing a large image. The
 | Shared files | Managed network file service | NFS server or distributed filesystem | Availability, locking, permissions, backup |
 | Message delivery | Managed queue | RabbitMQ or another queue service | Persistence, delivery guarantees, retry policy |
 
-## Common pitfalls
 
+### Worked diagnostic: replacement workers cannot mount persistent data
+
+After a worker pool replacement, new instances start but the application reports missing uploaded documents. Pod events show that the volume claim is pending in one namespace, while an older instance still has the expected mount. The application log alone could suggest a missing file, but the scheduler and claim state point to a storage attachment or provisioning path. First establish whether the claim is bound and which volume is attached before writing replacement data.
+
+Record the namespace, workload revision, claim name, volume status, scheduling events, storage class, and mount result. Compare the affected workload with a healthy instance without copying or exposing user files. Check whether the workload's claim template or access mode changed and whether the storage class supports the expected topology. If the claim is bound but the mount fails, inspect node and volume attachment events. If it is unbound, inspect provisioning events and capacity. Do not delete a claim as a retry; deletion may remove the durable data depending on the storage policy.
+
+When service returns, verify that the replacement can read known test records and that a controlled write persists through a restart. Confirm the backup and restore path independently. A running process is not proof of durable storage, and a mounted volume is not proof that the application is using the intended data.
+:::predict Evidence: the replacement worker has no documents, its claim is Pending, and an older instance still has a mount. What evidence should be collected before changing storage resources?
+Record the claim, workload, storage class, scheduling and provisioning events, and volume state. Check binding, topology, and access mode first. Do not delete the claim until its data-retention behavior is understood.
+:::
+
+:::warning Common pitfalls
 - Saving important output in a container's writable layer. Put durable data in an independently managed service.
 - Treating object storage as a mounted filesystem. Check the API and consistency behavior expected by the application.
 - Scaling workers on CPU when queue backlog is the actual service risk. Choose a signal tied to work completion.
 - Giving a worker broad cloud credentials for convenience. Scope identity to the required queue and object prefixes.
 - Assuming a local multi-container setup reproduces production identity, network, and failure behavior.
 - Calling a self-hosted object store equivalent to a managed service without planning disks, replication, upgrades, and restore operations.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match compute, block, file, object, database, and queue capabilities to their common workloads.
 - Explain how containers and Kubernetes provide repeatable packaging and desired-state scheduling.
 - Distinguish application state from replaceable compute instances and Pods.
 - Recognize that an open source counterpart requires an operating model for the infrastructure beneath it.
 - Evaluate network exposure and identity as part of the service architecture.
+:::
 
 ## Summary
 

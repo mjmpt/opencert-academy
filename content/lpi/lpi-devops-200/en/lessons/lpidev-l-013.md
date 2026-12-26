@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health software vendor is preparing an appliance image for customer sites. The image includes a command-line utility under MIT terms and a Java library under Apache License 2.0. The release checklist has a single field called “open source approved,” but no one has verified what the shipped image must contain.
+:::
 
 ## What you need to know
 
@@ -94,20 +94,32 @@ A clean rebuild is useful because developers sometimes copy a license file manua
 
 The team also checks whether documentation describes a dependency as included when it is only an optional plugin. This distinction helps support answer customer questions and keeps the inventory aligned with shipped code. When the plugin is downloaded separately, that separate delivery path still needs its own review.
 
-## Common pitfalls
 
+### Worked diagnostic: the notices bundle does not match the shipped image
+
+A release review finds that the appliance contains `wirecodec` version 4.2, but the attached notices bundle lists version 4.1. The source inventory for the release also lacks the digest of the final appliance. The build log shows that the package manager resolved a newer transitive version after the inventory was generated. This is a provenance and packaging mismatch. The current evidence does not establish which license materials or notices belong with the artifact that will reach customers.
+
+Hold the release and preserve the candidate appliance, package-manager resolution output, source revision, build run, artifact digest, and generated notices bundle. Reconstruct the resolved component list from the exact build inputs and compare it with the packaged filesystem. Check the upstream license and notice files for the exact component versions involved, recording their source references and checksums. Do not infer the contents from the previous release or replace a license file with a summary. If any license text, notice, or component provenance is missing or ambiguous, document the gap and escalate it to the designated legal reviewer before release.
+
+After the reviewer resolves the question, record the decision and the required artifact action in the release evidence. Rebuild the notices from versioned inputs, regenerate the artifact, and inspect the final package to verify the intended files travel with it. Record the new package digest and inventory together. The check is complete only when the evidence describes the artifact actually being distributed, not just the source repository or an earlier build.
+:::predict Evidence: the appliance contains `wirecodec` 4.2, but its notices bundle lists 4.1 and the final appliance digest is absent from the inventory. What should happen before publication?
+Hold release, preserve the candidate artifact and build evidence, reconstruct exact resolved components, and document the missing provenance. Escalate ambiguous license or notice questions to the designated legal reviewer.
+:::
+
+:::warning Common pitfalls
 - **Treating a permissive license as no-conditions.** Preserve required copyright and license notices.
 - **Keeping notices only in the source checkout.** Check the customer artifact after packaging.
 - **Assuming the root license covers vendored files.** Inventory components and inspect their own metadata.
 - **Dropping an upstream NOTICE file.** Check Apache-2.0 materials and carry applicable attributions.
 - **Trusting a scanner’s guessed license.** Confirm the license against the exact upstream revision.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish permissions from the conditions attached to those permissions.
 - Recognize that MIT and Apache-2.0 both allow broad reuse but have different notice workflows.
 - Identify the point where a recipient receives a copy as a key compliance control.
 - Explain why component-level provenance is needed in a product with multiple dependencies.
+:::
 
 ## Summary
 

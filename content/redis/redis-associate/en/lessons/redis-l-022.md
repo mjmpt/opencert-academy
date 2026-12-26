@@ -42,9 +42,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media platform changes its key namespace after a tenant identifier is normalized. The migration must publish the new key name without accidentally replacing another tenant's record. A separate developer proposes using `MOVE` to shift data into a new database, so the team must distinguish renaming a key from moving a key across logical databases.
+:::
 
 ## What you need to know
 
@@ -119,22 +119,78 @@ The source client must be connected to the database currently holding the key. T
 
 Before a namespace change, the team can deploy readers that understand both key formats, then migrate keys in a controlled way, and finally remove legacy reads after verification. The sequence depends on write traffic and consistency requirements. For a low-write maintenance operation, pausing writes may be simplest. For continuous service, use an explicit dual-read or dual-write design and measure how many legacy keys remain. Never infer completion only from the number of rename commands attempted, because source absence and destination conflicts affect the result.
 
-## Common pitfalls
+### Worked case: an alias cutover with a live destination
 
+At 09:10, the support team reports that a cache lookup still returns the previous customer's profile after an account merge. The change ticket says the canonical key should be `profile:customer:731`, while the legacy key is `profile:customer:old-731`. The operator captures three observations before touching data: `EXISTS profile:customer:731` returns 1, `GET profile:customer:731` returns the new account's JSON, and `GET profile:customer:old-731` returns the previous account's JSON. Application logs show that one older worker still requests the legacy name. These facts support two plausible explanations: the old worker is reading a stale alias, or an earlier rename overwrote the canonical record with legacy data.
+
+The timestamps resolve the ambiguity. The canonical value's audit marker is newer than the merge ticket, and the legacy value has the old account identifier. A plain `RENAME old new` would overwrite the valid destination, so it is unsafe here. `RENAMENX old new` also cannot perform the desired cutover while the destination exists. The safe response is to pause or redirect the legacy reader through the approved application change, preserve both values for review, then remove the obsolete key only after ownership confirms its contents. `MOVE` is irrelevant because it changes the logical database location rather than the key name. Record the observed return values and the reason no rename ran in the ticket.
+
+:::predict Case evidence: `EXISTS profile:customer:731` is 1, its value has the new account ID, and the legacy key has the old account ID. Which operation should the on-call engineer run now: `RENAME`, `RENAMENX`, or neither?
+Neither. Preserve the verified canonical key and stop the stale reader through the approved rollout. `RENAME` would overwrite the destination; `RENAMENX` would fail because that destination already exists. Recheck both values after the reader change, then remove the legacy key only under the data-retention procedure.
+:::
+
+```oca-lab
+{
+  "id": "redis-associate-022-key-cutover",
+  "type": "branch",
+  "start": "inspect",
+  "nodes": {
+    "inspect": {
+      "prompt": "Ticket evidence: destination exists and contains the confirmed current account; source exists and contains the previous account. Choose the safe next action.",
+      "choices": [
+        {
+          "label": "Pause the stale reader, preserve both keys, and verify ownership",
+          "next": "verify",
+          "outcome": "The valid destination remains intact while the old reader is addressed.",
+          "verdict": "best",
+          "explain": "The destination is already correct. A rename risks replacing it, so first remove the stale read path and preserve evidence."
+        },
+        {
+          "label": "Run RENAME from the source onto the destination",
+          "outcome": "The current destination is overwritten by legacy data.",
+          "verdict": "avoid",
+          "explain": "RENAME overwrites an existing destination. The observations make that destructive outcome predictable."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "After the reader change, logs show no legacy-key requests for the agreed observation window. Both keys still exist and their values match the recorded evidence. What should close the ticket?",
+      "choices": [
+        {
+          "label": "Record the checks, obtain data-owner confirmation, then remove the obsolete key under the approved procedure",
+          "outcome": "The stale path is retired with a traceable decision.",
+          "verdict": "best",
+          "explain": "The change is verified, ownership is confirmed, and cleanup remains controlled and auditable."
+        },
+        {
+          "label": "Delete the legacy key immediately without recording the check",
+          "outcome": "The evidence trail is lost and the cleanup is not auditable.",
+          "verdict": "avoid",
+          "explain": "A quiet interval alone is not a record. Cleanup must follow the retention and change procedure."
+        }
+      ]
+    }
+  },
+  "title": "Protect the current profile during a key migration"
+}
+```
+
+:::warning Common pitfalls
 - **Assuming RENAME refuses to replace a target.** It overwrites the destination. Use RENAMENX when preserving an existing target is required.
 - **Checking existence and then renaming.** Another client can alter the target between commands. Use the conditional command where it matches the requirement.
 - **Treating a key rename as a namespace-wide reference update.** Update indexes and external references in the application migration plan.
 - **Confusing MOVE with cross-server migration.** MOVE targets another logical database on the same Redis server.
 - **Ignoring deployment compatibility.** Redis Software and Redis Cloud standard deployments block shared-database commands such as MOVE.
 - **Discarding a false result.** It signals that conditions for the operation were not met and needs reconciliation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the overwrite behavior of RENAME and the guarded behavior of RENAMENX.
 - Interpret the result of RENAMENX or MOVE as a condition outcome.
 - Distinguish key-name changes from logical database changes.
 - Recognize that MOVE does not copy data to another Redis server.
 - Select redis-py methods that map to the intended Redis command.
+:::
 
 ## Summary
 

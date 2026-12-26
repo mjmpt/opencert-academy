@@ -35,9 +35,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A public transit software vendor runs two versions of its dispatch application during a rolling release. The new version expects a `route_code` column, while the old version still writes `route_name`. A rushed schema rename could stop dispatch or lose route descriptions. The release manager needs a migration sequence that tolerates both versions while the fleet is being updated.
+:::
 
 ## What you need to know
 
@@ -90,21 +90,33 @@ For user sessions, the application stores a random session identifier in an HTTP
 | Transactional database | Yes, under its durability configuration | Authoritative records and invariants | Schema evolution, backup, and contention |
 | Event or job store | Yes, under its durability configuration | Asynchronous work and progress | Duplicate delivery and eventual completion |
 
-## Common pitfalls
 
+### Worked diagnostic: a mixed-version migration stalls
+
+During the route migration, the dashboard shows that 8 percent of active route rows still have a null `route_code`. New application instances are healthy, but an older background worker remains in the deployment and continues to update `route_name`. A count query also shows that the null percentage stopped falling after the backfill job completed. This is not evidence that the new column itself is defective. It shows that at least one active writer is outside the assumed migration sequence, or that the backfill selection did not cover all eligible records.
+
+Pause the step that makes `route_code` mandatory. Record the migration version, application and worker versions, row counts, update timestamps, and database errors. Inspect the old worker's write path and the backfill predicate. Run a read-only sample query for rows that meet the intended eligibility rule but remain null. If the worker is an old writer, deploy a compatible version or drain it through the normal owner-approved process. If the backfill skipped valid rows, correct the batch selection and rerun it with progress and load monitoring. Do not fabricate a route code from a display label unless the data contract defines that mapping.
+
+After the null count reaches the expected value, compare samples against the source field and confirm the new reader's behavior. Continue only when all active writers are compatible and the verification query is repeatable. Keep removal of `route_name` as a later contract step.
+:::predict Evidence: `route_code` remains null for 8 percent of active records, and an older worker still writes `route_name`. Which migration gate should remain closed, and what should be inspected first?
+Do not require the new column yet. Identify active writers and verify the backfill predicate against eligible null rows. Resume only after compatible writers and the expected data coverage are demonstrated.
+:::
+
+:::warning Common pitfalls
 - **Renaming a column in one deployment.** Old processes may still reference it. Use a compatibility period and separate removal.
 - **Assuming rollback restores data.** Code rollback cannot recreate deleted values. Preserve recovery options and test restore procedures.
 - **Running a full-table backfill without measurement.** It may lock or overload production. Batch, throttle, observe, and record progress.
 - **Treating a cache as authoritative.** Eviction or outage can remove the only copy. Keep durable facts in an appropriate store.
 - **Expecting a transaction across remote services.** Local database guarantees do not cover a network workflow. Persist progress and define recovery.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish process-local state from durable backing-service data.
 - Explain session handling when requests can reach different instances.
 - Recognize why old and new application versions need schema compatibility.
 - Choose an expand and contract migration sequence for a rolling release.
 - Identify the limits of transactions across service boundaries.
+:::
 
 ## Summary
 

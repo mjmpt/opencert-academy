@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online shop receives reports that checkout sometimes takes four seconds, although its web server access log shows a fast response. The request travels through a checkout API, an inventory service, and a payment adapter. The operations team needs a shared record that shows where each request spent time and which downstream operation failed.
+:::
 
 ## What you need to know
 
@@ -96,21 +96,29 @@ The team adds a bounded `deployment.environment` attribute and uses a route temp
 
 For a manual review, check three things in sequence. First, confirm all spans belong to the same trace and inspect parent-child relationships. Second, compare start and end times to identify the operation that dominates latency. Third, inspect status, attributes, and timestamped events for evidence about the cause. This keeps investigation grounded in recorded data rather than assuming that the slowest service name is automatically at fault.
 
-## Common pitfalls
+### Worked diagnostic: identify the span that dominates one request
 
+The root checkout span lasts about four seconds. Its inventory child takes 67 ms, while the payment child takes almost the entire remaining interval and contains an upstream timeout event. This supports focusing on the payment call for this request. Confirm that all spans share the same trace ID and parent relationship, then compare the payment span with service logs or metrics at the same time. Inspect retry count and event time before assigning a cause to the downstream service. A single trace is a sample, not a fleet-wide latency distribution, and a span's status does not by itself identify why the operation failed. Preserve the trace ID under the approved access policy and avoid copying customer request content into the incident record.
+
+:::predict The checkout trace lasts 4.0 seconds; inventory takes 67 ms and the payment child accounts for nearly all remaining time with an upstream-timeout event. Which boundary is the best first investigation, and what should be confirmed before attributing cause?
+Investigate the payment call first. Confirm the shared trace and parent relationship, then correlate span timing, retry information, and timestamped payment logs or metrics. Treat this as evidence about one request, not proof that every payment request or the payment service has the same failure.
+:::
+
+:::warning Common pitfalls
 - **Treating a span as the whole trace.** A span covers one operation. Follow trace and parent identifiers to inspect related work.
 - **Confusing propagation with export.** Check request headers for context and exporter health for delivery as separate paths.
 - **Putting unique or sensitive values in attributes.** Use bounded operational fields and apply data handling policy.
 - **Modeling asynchronous work as a synchronous child.** Use a link when the causal relationship does not fit parent-child timing.
 - **Creating spans for every tiny function.** Instrument meaningful operations so the trace stays useful and affordable.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how span IDs and parent IDs organize spans under one trace ID.
 - Distinguish attributes, events, status, and links by the question each answers.
 - Recognize that context propagation carries correlation across service boundaries.
 - Separate propagation from telemetry export.
 - Identify data exposure risks when accepting or forwarding trace context.
+:::
 
 ## Summary
 

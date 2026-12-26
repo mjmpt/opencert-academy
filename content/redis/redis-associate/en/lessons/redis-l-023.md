@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company is moving a Python worker from a hand-built TCP protocol to Redis. During testing, the worker stores a value but displays an unexpected result type. The team needs to reason from the Redis command and response model through redis-py without confusing client syntax with server behavior.
+:::
 
 ## What you need to know
 
@@ -89,20 +89,30 @@ For a lower-level sanity check, issue the equivalent operations with `redis-cli`
 
 Do not use a production write as a protocol probe. A read-only command such as `PING` can confirm that a connection answers, but it does not prove that the application has the right permissions or that every feature is compatible. Test only with a known safe keyspace and representative data. Record the client version and connection options with the incident so another operator can reproduce the result.
 
-## Common pitfalls
+### Worked case: a response type incident
 
+A parcel-status endpoint begins returning an empty display after a client-library change. The stored Redis value is present, and a direct `GET` in the operator console returns `in_transit`. A developer's first theory is that Redis stored a null value. A second theory is that the application is reading the reply as bytes and comparing it with a Python string. The request trace narrows the cause: `GET parcel:481` was sent successfully, the reply length is 10, and the Python log prints `b'in_transit'`. A separate `SET` call returned `True`, which the handler mistakenly treated as the newly stored value.
+
+The command evidence rules out a missing key for this request. The bytes representation is consistent with redis-py returning byte responses when decoding is not enabled. The boolean-like result from `SET` indicates command success; it is not the stored value. The repair belongs at the client boundary or in deliberate decoding at the call site. If the service uses text values throughout, configure response decoding consistently and test consumers. If some keys contain packed binary payloads, keep byte handling for those paths rather than applying a global text assumption. After the change, verify one known text key, one missing key, and any binary path. Do not mask the symptom by converting every response with `str()`, because that can yield a string containing a bytes representation rather than the intended content.
+
+:::predict Case evidence: Redis has the expected text, `GET` returns `b'in_transit'`, and `SET` returned `True`. Which observation identifies the likely defect, and what should be checked first?
+The bytes reply indicates a decoding expectation mismatch, while `True` reports command success rather than the stored value. Confirm the client's decoding policy and the handler's expected type, then test text and binary consumers before changing shared configuration.
+:::
+
+:::warning Common pitfalls
 - **Assuming the library changes command semantics.** The server command remains the same; client options affect connection and returned representations.
 - **Treating a missing key as an empty string.** Check explicitly for `None` when absence matters.
 - **Confusing protocol fallback with application success.** Confirm whether the required feature needs RESP3 before accepting RESP2 fallback.
 - **Decoding arbitrary bytes as text.** Decode only values whose encoding is part of the application contract.
 - **Retrying every failed write automatically.** A lost reply can leave execution ambiguous for non-idempotent work.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Relate client calls to Redis commands and their server responses.
 - Identify the difference between response framing and Python-level decoding.
 - Choose when a bytes result or decoded string is appropriate.
 - Recognize why protocol negotiation and feature requirements must be considered together.
+:::
 
 ## Summary
 

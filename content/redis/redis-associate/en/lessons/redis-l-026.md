@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A ticketing platform deploys a new Python worker and sees a sharp rise in Redis TCP connections. The worker creates a client for every job, then leaves cleanup to process exit. During a brief network interruption, requests also fail and the on-call engineer is unsure whether to restart the service or retry commands. This lesson covers connection reuse, recovery, and shutdown for the Python `redis-py` client track of objective 4.2. The certification is delivered in English; Python identifies the selected client library track, not an exam language.
+:::
 
 ## What you need to know
 
@@ -108,22 +108,80 @@ The team should validate the behavior in a staging environment by simulating a s
 | Duplicate business effect after retry | Operation was not safely repeatable | Add idempotency or deduplication at the application layer |
 | Connections remain after worker exit | Lifecycle cleanup may be missing | Ensure shutdown closes resources owned by that process |
 
-## Common pitfalls
+### Worked case: connection growth during a worker rollout
 
+A ticketing service normally holds a stable number of Redis connections. After a worker rollout, the server reports a sharp increase, and some jobs fail with pool exhaustion. The deployment diff shows that a helper now constructs a new `Redis` client inside each job. A competing explanation is that a brief network interruption left server-side connections behind. The operator compares process counts, client construction metrics, and connection counts over time. New connections rise in step with job starts, while old processes drain normally. A controlled worker with one startup-created client and a bounded pool produces a stable connection pattern.
+
+The immediate corrective action is to restore application-lifecycle client reuse and measure concurrent demand before changing pool limits. Raising `max_connections` without that evidence could move pressure to the server and conceal the repeated-client defect. The team measures simultaneous commands and duration, configures a capacity consistent with that workload, and watches pool wait and failure metrics during a canary. A brief network interruption is tested separately. The application retries a read within its request deadline, but does not blindly repeat a write whose response was lost because the first write may already have executed.
+
+Shutdown evidence also matters. The worker first stops accepting new jobs, finishes active jobs, and then closes the client or owned pool. Closing a shared pool while other workers still use it would create avoidable failures. The change record distinguishes connection reuse, capacity, retry semantics, and shutdown ownership. Those are related operational concerns, but each has a different signal and remedy.
+
+:::predict Case evidence: connection count rises with job starts, and the diff constructs a client per job. A network interruption is also reported. What is the first corrective action?
+Restore one appropriately shared client per worker process and observe connection and pool metrics in a canary. Investigate interruption recovery separately; increasing capacity or retrying uncertain writes would not correct the demonstrated lifecycle defect.
+:::
+
+```oca-lab
+{
+  "id": "redis-associate-026-pool-recovery",
+  "type": "branch",
+  "start": "connections",
+  "nodes": {
+    "connections": {
+      "prompt": "Evidence: client construction occurs inside each job and connection count tracks job starts. Choose the first response.",
+      "choices": [
+        {
+          "label": "Move client creation to worker startup and measure pool demand",
+          "next": "write",
+          "outcome": "Connection creation follows worker lifecycle and can be evaluated against concurrency.",
+          "verdict": "best",
+          "explain": "The observed correlation matches repeated client creation. Correct lifecycle before tuning capacity."
+        },
+        {
+          "label": "Raise the pool maximum across all workers immediately",
+          "outcome": "The server may receive even more connections while the root cause remains.",
+          "verdict": "avoid",
+          "explain": "Capacity tuning without correcting per-job construction can amplify connection pressure."
+        }
+      ]
+    },
+    "write": {
+      "prompt": "A job's write timed out after dispatch. The caller cannot tell whether Redis applied it. What is the safe recovery decision?",
+      "choices": [
+        {
+          "label": "Use the operation's idempotency policy or reconcile state before any retry",
+          "outcome": "Recovery accounts for an uncertain execution result.",
+          "verdict": "best",
+          "explain": "The application must resolve uncertainty using operation semantics, idempotency, or observed state."
+        },
+        {
+          "label": "Retry the write immediately until a reply arrives",
+          "outcome": "The operation may be applied more than once.",
+          "verdict": "avoid",
+          "explain": "A lost reply does not prove the write failed. Blind retries can duplicate effects."
+        }
+      ]
+    }
+  },
+  "title": "Diagnose client growth and an uncertain write"
+}
+```
+
+:::warning Common pitfalls
 - **Creating a client for each job.** Reuse a client with a controlled pool for the process lifecycle.
 - **Assuming reconnection makes a write safe to retry.** Determine whether the command may have completed before its reply was lost.
 - **Combining unbounded retries at multiple layers.** Set an overall deadline and account for attempts across the stack.
 - **Increasing pool capacity without evidence.** Inspect concurrency, operation duration, and server connection pressure.
 - **Closing a shared pool from the wrong component.** Define ownership and close it only after dependent users stop.
 - **Using Redis availability as a liveness signal.** Separate readiness from process health to prevent restart cascades.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain why a long-lived client and pool reduce repeated connection setup.
 - Select a bounded recovery strategy that respects the command's semantics.
 - Recognize that a lost response leaves write completion uncertain.
 - Match client and pool closure to clear ownership during shutdown.
 - Distinguish readiness from liveness and pool exhaustion from network failure.
+:::
 
 ## Summary
 

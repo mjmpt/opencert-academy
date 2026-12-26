@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A medical scheduling vendor has a release ticket for its appointment service. The build passed tests, but the deployment team cannot tell whether `stable` refers to the tested image or a later push. A developer also used a personal registry account from a shared workstation. You must define an image naming and publication path that ties the tested artifact to a controlled repository and a traceable content digest.
+:::
 
 ## What you need to know
 
@@ -101,22 +101,30 @@ The example is intentionally not a complete application build. The script must a
 
 For an incident involving an overwritten tag, first identify the digest currently deployed and compare it with the approved release record. Quarantine or restrict the suspect repository if needed. Determine which identity pushed the changed tag through registry audit logs. If a credential was misused, revoke it and review other actions by that identity. Then republish only after source, build, and scan evidence point to the intended artifact. Do not silently retarget a production tag and claim the original release was restored without verifying its digest.
 
-## Common pitfalls
+### Worked diagnostic: reconcile registry evidence with the release record
 
+A production workload runs a digest that no longer matches the digest recorded for its release tag. The registry audit shows that the tag was updated after the release job, but the ticket contains no matching source revision or build identifier. Do not repoint the tag and call the release restored. Compare the deployed digest, release metadata, CI build record, and registry audit identity. If the push was unauthorized, revoke the credential through the approved process and review its other actions. Quarantine or restrict the suspect artifact as policy requires, then publish only after source, test, and scan evidence identify the intended build. Record the immutable digest beside the readable tag so later incidents can distinguish a moved pointer from a changed artifact.
+
+:::predict The deployed image digest differs from the release record, and registry audit shows a later tag update with no matching approved build. Should the operator move the tag back and close the incident?
+No. Identify the deployed and approved digests, review the registry audit and CI source/build records, and investigate the pushing identity. Revoke a suspected credential through the approved process. Republish only when source, test, and scan evidence verify the intended artifact, then record its digest.
+:::
+
+:::warning Common pitfalls
 - **Leaving the registry host implicit.** Use the fully qualified registry and repository in release commands.
 - **Treating a tag as permanent identity.** Record the pushed digest and deploy that exact content where possible.
 - **Using a personal account in CI.** Create a scoped workload identity with only the required repository permissions.
 - **Passing tokens through build arguments.** Use a secret mount for build-time access and keep push credentials in the CI secret integration.
 - **Assuming successful push means a valid release.** Verify source revision, tests, scan, destination, and digest.
 - **Deleting a leaked credential file in a later layer.** Revoke the credential and rebuild because earlier layers may retain the secret.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Parse registry host, repository path, and tag from image references.
 - Explain the difference between mutable tags and content digests.
 - Select safe authentication and authorization practices for publication.
 - Recognize why build arguments and environment variables are unsuitable for secrets.
 - Describe how scanner output and release records relate to an exact image.
+:::
 
 ## Summary
 

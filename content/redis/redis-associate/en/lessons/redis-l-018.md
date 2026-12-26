@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A subscription platform records entitlement changes in Redis while a durable account service remains authoritative. Its product owner accepts a small recovery gap but rejects losing an entire snapshot interval of updates. A storage engineer proposes AOF, while the application team worries about write latency and disk growth. They need to compare fsync choices and understand what an AOF rewrite changes.
+:::
 
 ## What you need to know
 
@@ -80,21 +80,81 @@ The final design may enable both RDB and AOF. Document which recovery path the r
 
 A good change review records baseline and post-change measurements. Compare p95 and p99 application latency, Redis persistence events, storage utilization, rewrite duration, and restart time under representative load. Define rollback criteria before enabling a stricter fsync policy. If the latency budget is exceeded, revisit the requirement with the product owner instead of silently weakening durability. If the recovery gap remains too wide, test a different policy or architecture with explicit approval.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "redis-associate-018-decision-branch",
+  "type": "branch",
+  "title": "Assess AOF recovery evidence",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "Writes were acknowledged, AOF uses fsync every second, the RDB file predates changes, and disk pressure occurred during rewrite. What conclusion is justified?",
+      "choices": [
+        {
+          "label": "Treat the exact recovered write boundary as unconfirmed; inspect persistence errors and storage, then reconcile with the authoritative service.",
+          "verdict": "best",
+          "outcome": "Evidence interpreted",
+          "explain": "The policy informs a possible loss window but does not prove a specific write was durable.",
+          "next": "files"
+        },
+        {
+          "label": "Assume every acknowledged write is durable because AOF is enabled.",
+          "verdict": "avoid",
+          "outcome": "Next diagnostic selected",
+          "explain": "AOF does not mean every write was synchronously persisted."
+        }
+      ]
+    },
+    "files": {
+      "prompt": "The runbook review finds disk pressure and an active rewrite. What is the safe next action?",
+      "choices": [
+        {
+          "label": "Preserve files, inspect status and capacity, and test the documented recovery path on an isolated copy.",
+          "verdict": "best",
+          "outcome": "Safe action selected",
+          "explain": "Redis-managed persistence and isolated restore checks preserve evidence."
+        },
+        {
+          "label": "Manually truncate the active AOF to free space, then restart Redis.",
+          "verdict": "avoid",
+          "outcome": "Operational result interpreted",
+          "explain": "Manual edits can destroy the recovery path."
+        }
+      ]
+    }
+  },
+  "trademark": "Redis is a trademark of Redis Ltd. OpenCert Academy is not affiliated with or endorsed by Redis Ltd."
+}
+```
 
+### Worked incident: entitlement recovery and rising disk use
+
+Several entitlement changes accepted shortly before a host restart are absent after recovery. The timeline shows AOF enabled with every-second fsync, an earlier RDB snapshot, and an AOF rewrite active during a disk alert. Application logs confirm successful write replies but do not prove which bytes reached durable storage. Free space was low. Competing explanations include a write gap consistent with synchronization policy, a persistence error caused by disk pressure, or recovery selecting an older file set. The evidence does not justify blaming rewrite alone.
+
+The operator preserves persistence files and logs, confirms the exact recovery files selected, and checks Redis persistence status for errors and rewrite completion. The owner compares affected identifiers with the authoritative account service. No one truncates the active AOF or deletes files to reclaim space. The team tests recovery from a copied dataset in isolation and measures replay duration, then reviews disk alert thresholds, rewrite headroom, backup retention, and the accepted recovery gap.
+
+The design records separate criteria for acceptable recent-write loss, request latency, free disk during rewrite, and restart duration. A stricter fsync setting is not selected by intuition because it can add I/O and latency. If RDB and AOF are both enabled, the runbook identifies the tested recovery path and evidence for a complete file set. The investigation narrows the incident while preserving recovery artifacts.
+
+:::predict An entitlement write succeeds, then the host fails before the next snapshot. AOF uses fsync every second and rewrite is running. What evidence should be checked before estimating the recoverable write window?
+Check configured fsync policy, persistence status and errors, storage health, and the recovery files selected by the deployment. The every-second policy narrows the expected loss window but does not prove a specific write reached durable storage. Preserve files, avoid manual edits, and validate recovery on an isolated copy against the authoritative account service.
+:::
+
+
+:::warning Common pitfalls
 - **Assuming AOF means every write is synchronously durable.** Inspect the configured fsync policy and storage behavior.
 - **Ignoring replay time.** Measure restart recovery using production-like data volume.
 - **Treating rewrite as a harmless maintenance event.** Observe CPU, memory, disk, and request latency.
 - **Manually editing or truncating the active log.** Use Redis-managed persistence behavior and preserve recovery files.
 - **Equating replicas with backups.** Retain independent historical copies for accidental changes and host loss.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how AOF reconstructs data by replaying logged writes.
 - Compare synchronization frequency against durability and latency needs.
 - Recognize why Redis rewrites an AOF and why that work consumes resources.
 - Distinguish persistence, replication, and backup retention.
 - Select RDB, AOF, combined, or disabled persistence from an explicit recovery requirement.
+:::
 
 ## Summary
 

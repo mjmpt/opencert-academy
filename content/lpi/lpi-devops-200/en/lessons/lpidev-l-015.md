@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A small observability company ships a server package every month. Each release pulls libraries from several package registries, and a customer audit found a missing copyright notice in the prior bundle. The engineering lead needs a release process that catches license and provenance gaps without asking developers to memorize every license.
+:::
 
 ## What you need to know
 
@@ -100,20 +100,91 @@ A mature workflow also tests the notice presentation. Legal text can be technica
 
 Finally, incident response needs a path for new information. If a rights holder disputes provenance or the team finds a mislabeled dependency, preserve the affected artifact and inventory, notify the responsible owner, and assess which releases contain the component. Correcting a current package without knowing the historical scope leaves customer support unable to answer what was shipped.
 
-## Common pitfalls
 
+### Worked diagnostic: a transitive component has no verified license evidence
+
+A dependency update adds `textshape` to the resolved package inventory. It is not a direct manifest entry. The final package contains its files, but the scanner reports an unknown license and the upstream URL in the lock file points to a mutable branch rather than a release. The notice bundle generated for the candidate does not include a verified text for this component. The component is part of the artifact that ships, so omitting it from a direct-dependency report does not remove the evidence gap.
+
+Keep the candidate package and inventory unchanged while investigating. Record the component name, resolved version or commit, checksum, package path, parent dependency, source URL, scanner output, and notice bundle state. Ask the dependency owner to identify the exact upstream source revision and provide the license and notice materials from that revision. Do not select a likely license based on neighboring files or copy a license from an earlier version. Escalate unresolved or conflicting evidence to the designated legal reviewer and keep the release decision pending.
+
+If the reviewer identifies an approved version or packaging action, update the inventory and release tasks with that exact instruction. Rebuild from pinned inputs, regenerate notices, inspect the final package, and attach its digest to the evidence record. If the gap cannot be resolved in the release window, the service owner can assess a previously approved dependency set through the normal change process, with the reviewer and release owner informed. Preserve the blocked candidate and decision trail for later audit. The workflow should make “unknown” visible and route it to a person rather than silently converting it to an approval.
+:::predict Evidence: a transitive package is present in the candidate artifact, but its source is a mutable branch and its license scan is unknown. What should be recorded and who should review it?
+Record the exact package path, parent, version or commit, checksum, source, scanner result, and notice state. Ask the dependency owner for pinned-source evidence and escalate unresolved license questions to the designated legal reviewer before release.
+:::
+
+```oca-lab
+{
+  "id": "lpidev-l-015-unknown-license-evidence",
+  "type": "branch",
+  "title": "Route an unresolved dependency record",
+  "prompt": "Document the artifact and use the review path when evidence is incomplete.",
+  "start": "unknown",
+  "nodes": {
+    "unknown": {
+      "prompt": "A transitive component is in the candidate package, its source points to a mutable branch, and its license evidence is unknown. What should happen first?",
+      "choices": [
+        {
+          "label": "Record the package path, parent, source, version evidence, checksum, scanner result, and notice state; hold the release and request exact upstream evidence.",
+          "verdict": "best",
+          "outcome": "The gap is traceable to both the dependency and candidate artifact.",
+          "explain": "Do not infer terms from a neighboring component or an earlier version.",
+          "next": "review"
+        },
+        {
+          "label": "Copy the license file from the previous release because the package name is unchanged.",
+          "verdict": "avoid",
+          "outcome": "The copied file may not correspond to this resolved version.",
+          "explain": "Tie evidence to the exact source revision and artifact inputs."
+        },
+        {
+          "label": "Change the scanner result from unknown to permissive so the pipeline can continue.",
+          "verdict": "avoid",
+          "outcome": "The inventory would hide an unresolved evidence gap.",
+          "explain": "Keep unknown visible and route it to the dependency owner and designated reviewer."
+        }
+      ]
+    },
+    "review": {
+      "prompt": "The dependency owner cannot establish the exact license evidence before the release cutoff. What is the safe workflow response?",
+      "choices": [
+        {
+          "label": "Escalate the documented component and artifact facts to the designated legal reviewer and keep the release decision pending.",
+          "verdict": "best",
+          "outcome": "The interpretation remains with the authorized reviewer and the candidate is not silently approved.",
+          "explain": "Preserve the candidate, inventory, and review record while waiting for the required response."
+        },
+        {
+          "label": "Use the package because it is only transitive and not directly named in the manifest.",
+          "verdict": "avoid",
+          "outcome": "The component remains present in the shipped artifact.",
+          "explain": "Record the resolved package set rather than relying only on direct declarations."
+        },
+        {
+          "label": "Remove its inventory entry and publish the existing artifact.",
+          "verdict": "avoid",
+          "outcome": "The evidence would no longer describe what ships.",
+          "explain": "Keep the inventory aligned with the candidate package and document any actual rebuild."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Scanning only direct dependencies.** Inspect the resolved and packaged dependency set.
 - **Treating a license identifier as proof.** Check actual upstream files and component scope.
 - **Generating notices without checking artifacts.** Inspect every published format.
 - **Failing open on unknown licenses.** Block or escalate until someone resolves the evidence gap.
 - **Keeping approval detached from versions.** Tie decisions to exact revisions and artifacts.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe the purpose and limits of an open source component inventory.
 - Match license conditions to practical distribution tasks such as retaining notices.
 - Explain why scanners support, but do not replace, compatibility analysis.
 - Connect provenance records to repeatable releases and audit response.
+:::
 
 ## Summary
 

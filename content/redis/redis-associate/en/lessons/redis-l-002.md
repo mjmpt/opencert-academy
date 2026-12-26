@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A facilities team runs an internal repair service. New jobs arrive throughout the day, dispatchers need to claim the next job, supervisors need to see which crews can handle each specialty, and managers want a prioritized view. The original Python service put all jobs in a JSON string and sorted them in application memory. A growing work queue now causes needless data transfer and makes duplicate specialty tags hard to notice.
+:::
 
 ## What you need to know
 
@@ -102,21 +102,89 @@ A safe rollout starts with a small sample in a non-production database. Seed a t
 | Supervisor ranking | Sorted set | Each member has a numeric score | Business meaning for score or lifecycle consistency |
 | Current job fields | Hash | Field-level reads and updates | Automatic queue/index maintenance |
 
-## Common pitfalls
+### Diagnostic follow-up
 
+A pending job appears twice in the list after a producer retry, while the crew set still reports one membership and the priority board has one member. The different outcomes are expected from the structures: a Set suppresses duplicate membership, while a List permits repeated entries. Before deleting list values, inspect the exact queue and determine whether both entries refer to one logical job or two valid attempts. Check the job hash state and any active claim record. Then make the producer idempotent or introduce a coordinated enqueue rule; do not assume that changing the priority score also removes duplicate queue entries. Test retries and cancellation against a disposable job before rollout.
+
+:::predict A producer retry creates two identical job IDs in the pending List, while the Set and sorted set each show one member. What does this tell the operator, and what should be verified before cleanup?
+List entries are ordered occurrences and may repeat; Set and sorted-set membership is unique per member. Inspect the specific queue positions, job state, and claim status to distinguish a duplicate enqueue from two intended attempts. Then correct producer idempotency and test the lifecycle.
+:::
+
+```oca-lab
+{
+  "id": "redis-l-002-repair-a-duplicate-pendin",
+  "type": "branch",
+  "title": "Repair a duplicate pending job",
+  "prompt": "Follow the data model evidence before changing queue state.",
+  "trademark": "Illustrative Redis administration exercise based on Redis documentation. OpenCert Academy is independent of Redis.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A job ID appears twice in the pending List, once in the crew Set, and once in the priority sorted set. What should be checked first?",
+      "choices": [
+        {
+          "label": "Inspect the exact list positions, job hash state, and claim status to determine whether this is one retried enqueue or two valid occurrences.",
+          "verdict": "best",
+          "outcome": "The operator establishes the lifecycle meaning before deleting data.",
+          "explain": "A List can contain duplicates while Set and sorted-set members are unique.",
+          "next": "second"
+        },
+        {
+          "label": "Delete every occurrence of the job ID immediately.",
+          "verdict": "avoid",
+          "outcome": "A valid pending job may be removed from dispatch.",
+          "explain": "Confirm the queue occurrence and job state before cleanup."
+        },
+        {
+          "label": "Rewrite the whole service data model into a JSON string.",
+          "verdict": "avoid",
+          "outcome": "The change does not establish the intended queue lifecycle and affects unrelated views.",
+          "explain": "Use the existing structure semantics to isolate the issue."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Evidence shows the same job was enqueued twice by a retried producer, and no worker has claimed it. What is the safe correction?",
+      "choices": [
+        {
+          "label": "Clear the entire pending queue and repopulate it from memory.",
+          "verdict": "avoid",
+          "outcome": "Other work can be lost and ordering may change.",
+          "explain": "Limit repair to the confirmed job occurrence."
+        },
+        {
+          "label": "Change the score so the job appears only once in the priority board.",
+          "verdict": "avoid",
+          "outcome": "A sorted-set score does not alter duplicate List entries.",
+          "explain": "Fix the producer/list lifecycle separately from ranking."
+        },
+        {
+          "label": "Remove only the confirmed duplicate occurrence through the approved procedure, then make producer enqueue idempotent and test retries with a disposable job.",
+          "verdict": "best",
+          "outcome": "The correction addresses the duplicate while preserving the valid queue entry.",
+          "explain": "Verify queue order, job state, and priority member after the test."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Mixing list ends across workers.** That silently changes FIFO to LIFO or another ordering. Document and test the direction.
 - **Expecting a list to deduplicate.** Use an idempotent application workflow or a structure that enforces unique membership.
 - **Using a set for a ranked result.** A set has no score ordering. Use a sorted set if rank is part of the query.
 - **Treating several client calls as one transaction.** A Python function boundary does not create Redis atomicity.
 - **Fetching all fields on every read.** Use field-specific commands when the caller needs only one value.
 - **Deleting suspicious production keys to resolve a model mismatch.** Inspect type, producer, and ownership before applying a correction.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Map sequence, membership, and rank requirements to lists, sets, and sorted sets.
 - Identify the difference between a job's record and its secondary indexes.
 - Reason about duplicate behavior and update lifecycle.
 - Read a redis-py example by the Redis operation it invokes.
+:::
 
 ## Summary
 

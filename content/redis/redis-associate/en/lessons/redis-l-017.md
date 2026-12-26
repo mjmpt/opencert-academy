@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional ticketing service stores short-lived seat holds and durable booking records in Redis. After a host restart, the team can rebuild holds from its booking system, but it needs a fast local recovery point for operational records. The on-call engineer must decide whether periodic RDB snapshots meet the recovery target and how to prove a snapshot completed.
+:::
 
 ## What you need to know
 
@@ -88,21 +88,34 @@ During review, compare snapshot age with the agreed recovery point. If the last 
 
 Treat persistence health as a service objective. Alert on stale last-save time, failed saves, low disk space, and backup-copy failures. Track restore test age separately from save success. A database can report successful snapshots while the off-host copy process fails. Likewise, a recent copy can still be unusable if no one has tested it. Assign separate owners for Redis health, backup transfer, and restore validation.
 
-## Common pitfalls
+### Worked incident: accepted checkpoint, missed recovery point
 
+At 02:10, the ticketing host restarts after a maintenance fault. The latest verified RDB artifact is timestamped 01:59. The service owner set a five-minute maximum loss window for reconstructible operational records. At 02:07, an operator issued `BGSAVE` and received a successful reply, but the dashboard still shows the previous completed save time and the managed backup location has no newer artifact. Competing explanations are a completed save with stale monitoring, a save still in progress, or a later failure. The evidence does not justify claiming that the recovery point is current.
+
+The operator checks persistence status and the managed backup job record without repeatedly starting saves. The save is still active, and free disk space has dropped during maintenance. The team waits for completion, then verifies artifact timestamp, size, and transfer status. It records the actual gap against the objective rather than calling the file recent. The backup owner confirms the off-host copy separately.
+
+After the host is stable, the owner restores the selected artifact in an isolated environment, measures startup time, and compares representative booking identifiers with the authoritative system. The snapshot cadence and monitoring did not meet the stated recovery point. The team reviews schedule, resource headroom, and alert thresholds through managed configuration. A request accepted, save completed, backup copied, and restore proven are separate evidence points.
+
+:::predict The last completed RDB file is eleven minutes old, but the recovery objective allows at most five minutes of lost reconstructible state. `BGSAVE` returned successfully three minutes ago. Is the objective met, and what evidence remains?
+It is not demonstrated. A successful reply means the background save was accepted, not that a newer usable backup completed and was copied. Check persistence status, artifact timestamp and size, protected transfer status, and compare the completed capture time with the five-minute objective. A restore exercise is still needed to demonstrate recovery readiness.
+:::
+
+
+:::warning Common pitfalls
 - **Treating a scheduled snapshot as zero-loss durability.** Measure the gap since the last completed snapshot and compare it with the agreed recovery point.
 - **Assuming `BGSAVE` completion validates a backup.** Check the artifact, copy it safely, and perform restore exercises.
 - **Keeping the only backup beside Redis.** Store protected copies in a separate failure domain.
 - **Ignoring fork resource impact.** Observe CPU, memory, and latency during representative saves.
 - **Using the same persistence policy for unlike data without review.** Revisit the dataset boundary when some records cannot be rebuilt.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recognize RDB as periodic point-in-time persistence.
 - Match compact backups and restart considerations to RDB strengths.
 - Identify the possible loss of writes made since the last successful snapshot.
 - Distinguish requesting a background save from validating and restoring a backup.
 - Compare RDB with AOF and no-persistence choices using workload recovery needs.
+:::
 
 ## Summary
 

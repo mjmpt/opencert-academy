@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A subscription service removes expired tenant workspaces during a maintenance window. Most workspace keys are small, but a few contain large sets and hashes that take noticeable time to free. The operator needs to select a deletion command that limits foreground work and then confirm exactly which keys were removed.
+:::
 
 ## What you need to know
 
@@ -105,22 +105,35 @@ If the tenant has a large number of generated keys, the operator should not issu
 
 A useful operational record includes the approved namespace, the exact environment, the writer pause time, each batch size, each returned count, errors, and final verification. The record should not include secret connection strings. This makes the work reviewable without exposing credentials. It also avoids a common audit gap where an operator stores only “cleanup succeeded,” with no indication of which database or key set was affected.
 
-## Common pitfalls
+### Worked incident: tenant retirement with an ambiguous count
 
+A retirement ticket authorizes removal of three exact keys: metadata hash, membership set, and cached report. The owner confirms that the tenant writer is paused. The report is large, so the operator chooses `UNLINK` to reduce foreground reclamation work on the latency-sensitive instance. Redis replies with a count of two. At nearly the same time, monitoring shows a short latency rise and memory use stays high. Competing explanations are that one key was already absent while reclamation continues asynchronously, or that a writer pause missed a worker and a key was recreated. The count alone cannot identify the cause.
+
+The operator retains the candidate list and checks the restricted lifecycle record. A read-only follow-up shows all three names absent, narrowing the count discrepancy to a key already missing when the command ran. The result is recorded with its timestamp because keyspace state is live. The team checks the writer control-plane status and confirms no matching tenant keys appear during a bounded follow-up inventory. It monitors latency and memory rather than treating the reply as proof that reclamation finished.
+
+The cleanup record includes environment, namespace, pause confirmation, exact names in the restricted ticket, command, reply, follow-up observations, and errors. It contains no connection secret. If a timeout occurred, the outcome would remain ambiguous even if the command completed; an idempotent retry could return zero without identifying the first result. The candidate evidence is therefore retained. `UNLINK` addresses foreground latency, while bounded discovery and reconciliation address lifecycle correctness.
+
+:::predict A cleanup batch contains three exact keys, including a large hash. `UNLINK` returns two and latency rises briefly while memory use stays high. What does the reply establish, and what should be investigated?
+Two keys were removed from the keyspace by that command. The reply does not identify which key was absent, and deferred reclamation still consumes resources. Preserve the candidate list, reconcile existence with approved evidence, check server health, and verify the namespace after writers are paused. Do not infer that the large hash was the removed key.
+:::
+
+
+:::warning Common pitfalls
 - **Choosing DEL solely because the batch has few keys.** One key may hold a large collection. Consider value size and latency sensitivity.
 - **Assuming UNLINK has no resource cost.** It defers allocation reclamation to background work, so monitor server health during large cleanup jobs.
 - **Passing a glob as a key.** `tenant:*` is a literal key argument. Discover names explicitly and delete bounded batches.
 - **Assuming the count names the missing keys.** The reply is only a count. Keep the candidate list if individual reconciliation matters.
 - **Treating a timeout as proof of failure.** The server may have completed the command. Retry idempotently and log ambiguous outcomes.
 - **Scanning while writers remain active.** Pause or redirect writers, or design a repeatable cleanup that accounts for concurrent creation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare foreground cleanup in `DEL` with deferred reclamation in `UNLINK`.
 - Interpret the integer reply as the number of keys removed.
 - Relate deletion cost to key count and collection cardinality.
 - Recognize why pattern-based namespace cleanup needs incremental discovery.
 - Use redis-py methods to issue the corresponding Redis commands.
+:::
 
 ## Summary
 

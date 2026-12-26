@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A subscription platform sees memory growth after a release that introduced a new `subscription:trial:` key family. The on-call engineer needs to determine whether keys have the expected types and whether a deployment created a second naming form. The audit must produce enough evidence for the application team while keeping values, customer identifiers, and command load under control.
+:::
 
 ## What you need to know
 
@@ -99,20 +99,33 @@ If a scan is interrupted, start a new iteration at cursor zero rather than claim
 
 For a proposed cleanup, require a separate approval that identifies the exact key family, expected count, exclusion rules, and recovery path. Use the owning service’s cleanup process where it exists. If direct deletion is approved, make a dry-run inventory first, bound the mutation batch, monitor application errors and latency, and stop on unexpected results. This lesson’s audit commands remain read-only by design.
 
-## Common pitfalls
+### Worked incident: type drift without exposing customer data
 
+After a subscription release, memory usage rises and the audit ticket asks whether a new trial-key family created duplicates. A read-only scan returns both `subscription:trial:<id>` and `subscription:trial:v2:<id>` forms. Type counts show that most of the first form are hashes, while the second form includes strings. A small sample includes one persistent key and several keys with positive TTLs. The application owner explains that the release supports a gradual migration and rollback readers may still consume the older form. Competing explanations include an abandoned old namespace, deliberate dual-read migration, and a writer bug that assigns the wrong type. The scan alone cannot distinguish them.
+
+The operator records the selected database, pattern, scan interval, completion cursor, and aggregate type counts. Sample names are redacted before the incident ticket is shared broadly. No values are dumped. The owner compares both name forms with deployed reader and writer versions, then checks write telemetry to see whether either form is still created. A staging dataset is used to inspect field shape because the structural question does not require production customer content. Evidence shows that the older form remains readable during rollback, so immediate deletion could break recovery.
+
+The team documents a migration gate: confirm that new writes use the canonical form, observe that older-form writes have stopped, verify that rollback compatibility is no longer required, and obtain separate cleanup approval. Any cleanup uses a bounded candidate inventory and post-change checks. The report states that the cursor pass was complete but not atomic, and that type counts are observations rather than proof of validity. This gives the application team useful evidence while limiting data exposure and avoiding an unsupported destructive conclusion.
+
+:::predict A completed scan found two naming forms and different Redis types. A reviewer asks for all stored values to decide which form is obsolete. What should the audit provide first?
+Report the database, pattern, cursor completion, time window, type counts, and redacted samples. Ask the owning service team to map each name form to its schema and lifecycle. Do not dump every value. If a structural question remains, use approved field-level reads or a sanitized staging dataset. A completed scan is not an atomic snapshot and does not establish that either form is safe to remove.
+:::
+
+
+:::warning Common pitfalls
 - **Treating a prefix as a namespace enforced by Redis.** It is a convention. Validate ownership with the service team.
 - **Reading every value to classify keys.** Start with names, types, and approved metadata. Minimize sensitive output.
 - **Assuming TTL answers the retention question.** Compare it with the application’s documented lifecycle.
 - **Sharing raw key names in broad incident channels.** Redact customer identifiers and keep evidence in an approved restricted location.
 - **Calling a completed scan a snapshot.** Report that concurrent changes may affect observed membership.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Use `TYPE` before selecting a type-specific inspection command.
 - Separate key discovery from validation and cleanup approval.
 - Explain what a matching prefix, type, and TTL can and cannot prove.
 - Apply redis-py decoding deliberately and close the client after use.
+:::
 
 ## Summary
 

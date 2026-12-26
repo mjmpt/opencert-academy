@@ -36,9 +36,9 @@ status: draft
 exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional property-management service stores tenants, buildings, and maintenance tickets in one Redis database. An incident review finds that two services both wrote a key named `status:42`, so one service overwrote the other's value. The team needs a naming convention that makes ownership and entity identity visible to Python developers and operators.
+:::
 
 ## What you need to know
 
@@ -106,21 +106,25 @@ Before rollout, the team inventories existing writers and searches for unqualifi
 
 For a support investigation, an operator can use a narrow scan pattern in a controlled environment to locate matching names. The pattern is a discovery aid, not a tenant authorization filter. Avoid using `KEYS` for broad production enumeration because it can block while examining the keyspace. For application requirements that need a full tenant inventory, maintain an explicit index or queryable structure with a defined update lifecycle.
 
-## Common pitfalls
+:::predict Two services report the same Redis database and both write `status:42`. A maintenance ticket changed from `open` to `closed`, but the building-status page now displays the ticket state. The key listing contains only one `status:42` entry. Is this evidence of Redis namespace isolation failing, or of an application naming collision, and what evidence should guide the correction?
+This is an application naming collision. Redis keys share one keyspace in the database; a colon is a naming convention and does not create an enforced namespace. The single key and the competing meanings show that both services used the same lookup name. Trace each caller’s key construction and value type, then assign names that include service ownership, resource type, and identifier, such as `property:building:42:status` and `maintenance:ticket:42:status`. Before renaming, check both read and write paths so the new key is used consistently. Do not infer isolation from a prefix or delete the shared key until the authoritative owners and recovery steps are known.
+:::
 
+:::warning Common pitfalls
 - **Treating a colon prefix as isolation.** It only organizes names. Enforce access boundaries separately.
 - **Using a display name as the permanent ID.** Names change. Prefer an immutable identifier.
 - **Building names differently in each service.** Centralize normalization and component rules.
 - **Putting secrets or personal details in keys.** Keys can surface in logs and operational tools.
 - **Assuming a prefix automatically lists its members.** Plan discovery or maintain an index.
 - **Changing a convention without a migration.** Identify old readers and writers before cutover.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain that Redis keys are unique names and colon-separated segments are an application convention.
 - Select a readable pattern that includes application, tenant, entity type, and stable identifier where useful.
 - Recognize that prefixes do not create access-control boundaries or server-side folders.
 - Keep key identity separate from the value's data structure and fields.
+:::
 
 ## Summary
 

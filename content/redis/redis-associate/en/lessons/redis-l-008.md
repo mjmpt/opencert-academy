@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A training platform shows a weekly leaderboard for maintenance teams. Each team should appear once, the platform must update a team’s score as new work closes, and operators need the top ten without downloading every score. A Python service currently stores score dictionaries in each web process. Different workers return different rankings because their local copies update at different times. A Redis Sorted Set gives the service one shared ranked collection with a score attached to each unique member.
+:::
 
 ## What you need to know
 
@@ -112,22 +112,73 @@ Before a migration, inspect a small known key in a non-production environment. C
 
 When a team disappears, remove its member with `zrem`. When a team changes score, update the existing member. If an old key has the wrong Redis type, commands return a wrong-type error rather than converting it. Treat that as a schema or deployment issue. Do not blindly delete a production key to make an exception disappear. First confirm ownership, capture the intended recovery plan, and test the repair against a copy or staging dataset.
 
-## Common pitfalls
+:::predict The dispatch dashboard shows team scores `north=42`, `south=42`, and `west=39`; the API’s top two sometimes returns south before north, while another worker returns north before south. The product owner says equal scores must be stable by team identifier. Which Redis behavior explains the difference, and what is the correct read to use?
+Equal scores are ordered lexicographically by member, so the two workers should not disagree if they read the same Sorted Set and use the same direction. Inspect whether one code path reads the highest scores while the other reads the lowest scores, and compare the exact member strings. Use a descending score range for the top-ranked teams, and document the tie ordering as part of the API contract. Do not add a tiny score fraction to force a desired order. That changes ranking meaning and can collide with legitimate score values. A stable presentation can use an explicit secondary sort in application code if the required tie rule differs from Redis’s member ordering.
+:::
 
+```oca-lab
+{
+  "id": "redis-associate-008-ranking-triage",
+  "type": "branch",
+  "title": "Triage a leaderboard discrepancy",
+  "prompt": "Use the observed scores and member identities to find a safe explanation and repair.",
+  "start": "inspect",
+  "nodes": {
+    "inspect": {
+      "prompt": "One shared leaderboard contains north=42, south=42, west=39. API logs show worker A used a descending range and worker B used an ascending range. What should the operator conclude first?",
+      "choices": [
+        {
+          "label": "The readers request opposite score directions; align both on the documented top-score range and verify the returned members.",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "A concrete read-path difference explains the mismatch",
+          "explain": "The evidence identifies different range directions. Fix the query consistently before changing stored scores or rebuilding the data."
+        },
+        {
+          "label": "Write a second copy of every member with a small score adjustment so both workers show the same order.",
+          "verdict": "avoid",
+          "outcome": "Ranking data is distorted and duplicates may be introduced",
+          "explain": "The stored scores already provide the ranking. Artificial offsets conceal a read-direction defect and can alter real score comparisons."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "Both workers now use the descending range. The response includes north then south at score 42, followed by west at 39. What should the team record?",
+      "choices": [
+        {
+          "label": "Treat the order of equal scores as random and tell support to retry until the display looks right.",
+          "verdict": "avoid",
+          "outcome": "The observed contract remains unexplained",
+          "explain": "Retries do not fix deterministic query differences. Equal-score ordering and requested direction should be understood and verified."
+        },
+        {
+          "label": "Record the range direction and equal-score member ordering in the API behavior, then retain a regression check using the observed values.",
+          "verdict": "best",
+          "outcome": "The repaired behavior is reproducible and interpretable",
+          "explain": "A small evidence-based check protects the ranking contract without inventing score precision or duplicating members."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Using a List for a live leaderboard.** Inserting at the correct rank requires application-side reordering. Store member scores in a Sorted Set.
 - **Reading ranks 0 through 10 for ten results.** Both endpoints are included. Use 0 through 9.
 - **Assuming equal scores follow insertion order.** Member value breaks ties lexicographically. Implement any different business policy explicitly.
 - **Incrementing on replayable events without deduplication.** Retries can count an event twice. Use idempotent totals or a deduplication design.
 - **Treating a score of zero as deletion.** The member remains present. Use `ZREM` when removal is intended.
 - **Expecting a Sorted Set to update another record automatically.** Maintain the index and source record through a consistency strategy.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify data that requires unique members with an associated ordering score.
 - Distinguish rank-based range queries from score-based filtering.
 - Apply ascending versus descending order to top or bottom ranking requests.
 - Recognize inclusive rank boundaries and deterministic tie handling.
 - Select overwrite, increment, or member removal according to update semantics.
+:::
 
 ## Summary
 

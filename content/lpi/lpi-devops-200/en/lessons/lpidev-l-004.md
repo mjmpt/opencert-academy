@@ -36,11 +36,11 @@ sources:
 exam_version: 2.0 (objectives 2.0.0)
 ---
 
-## Scenario
-
+:::brief Scenario
 The logistics team runs its API and PostgreSQL database on two virtual machines. Patching, failover, backups, and capacity planning consume the on-call rotation. The cloud proposal replaces the database with a managed database service and puts the API in a managed container platform. The board asks what work disappears, what remains, and whether the company can still recover without the original provider.
 
 The correct answer is not that managed means responsibility-free. The provider operates some layers. The application team still owns its configuration, data classification, identity choices, deployment process, and recovery evidence. The architecture must make those boundaries explicit before migration.
+:::
 
 ## What you need to know
 
@@ -97,22 +97,34 @@ Finally, the owner writes a provider exit runbook. It includes a tested data exp
 | Managed container platform | Platform control plane and some worker lifecycle | Images, deployment config, health, identity, application reliability | Teams want a managed runtime boundary |
 | Self-managed Kubernetes | Infrastructure provider only | Cluster lifecycle, network, upgrades, scheduling policy | Team has platform expertise and needs cluster control |
 
-## Common pitfalls
 
+### Worked diagnostic: managed database latency after maintenance
+
+The operations dashboard shows a rise in database p95 latency during the provider's announced maintenance window. Application request latency rose at the same time, while CPU on the application workers remains stable. Connection failures are concentrated in one region; the database service status page reports a maintenance event there. These signals support a provider-boundary investigation, but they do not prove that the application is uninvolved. A connection pool leak or burst of retries could amplify a provider slowdown.
+
+Capture the time range, affected region, request and database latency, connection-pool utilization, retry counts, and provider event identifier. Compare the affected region with a healthy region using the same workload and measurement window. Check whether error and retry rates rose before or after database latency. If retries climbed first, inspect application timeout and retry behavior before increasing capacity. If provider latency rose first while pool use stayed within its normal range, coordinate with the provider owner and use the documented continuity plan. Do not fail over solely because a status page is yellow; verify data replication health, write ownership, and failback criteria first.
+
+After recovery, update the service runbook with the ownership boundary: which team checks the application pool, which team contacts the provider, and who can authorize failover. Managed service operation reduces some infrastructure work but does not transfer application-level correctness or incident decisions automatically.
+:::predict Evidence: regional database p95 and application latency rose together during provider maintenance; application CPU is steady, but retry counts are not yet checked. What should be compared before failover?
+Compare retry and pool signals over the same time window in affected and healthy regions, then verify replication and write ownership before any approved failover. Provider status alone is not sufficient evidence.
+:::
+
+:::warning Common pitfalls
 - Treating a managed label as proof that backups are enabled. Verify settings and perform a restore.
 - Comparing only monthly infrastructure charges. Include staff time, incident exposure, migration work, and recovery exercises.
 - Assuming container packaging removes provider dependence. Inventory APIs, identity, storage, and data services too.
 - Choosing self-managed software because it is open source, then leaving no owner for patching or failover.
 - Calling an export format a complete exit plan. Test whether the application can run against the exported and restored data.
 - Confusing provider uptime commitments with application availability. The application can still fail through bad releases, exhausted quotas, or broken dependencies.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the operational tasks transferred to a platform service and those retained by the customer.
 - Compare a managed component with an open source counterpart using control, staff skill, recovery, and portability.
 - Recognize that containers improve packaging consistency but do not automatically make data or service integrations portable.
 - Select service boundaries based on workload requirements rather than assuming either managed or self-managed is always preferred.
 - Explain why backup configuration and a successful restore test are different evidence.
+:::
 
 ## Summary
 

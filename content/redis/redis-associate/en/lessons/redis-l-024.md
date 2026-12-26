@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A Python inventory service upgrades its Redis client. Most reads continue to work, but a proxy rejects a protocol negotiation command and the service logs warnings. A second code path expects text while another handles packed binary payloads. The maintainer must choose deliberate protocol and decoding behavior for each path.
+:::
 
 ## What you need to know
 
@@ -90,20 +90,32 @@ Use `redis-cli` only to isolate command behavior from client negotiation. Record
 
 Do not use a production write as a protocol probe. A read-only `PING` can confirm that a connection answers, but it does not prove protocol compatibility or permission for application commands. Record the client version, protocol setting, proxy path, and decoding policy so another operator can reproduce the result.
 
-## Common pitfalls
+### Worked case: isolating a protocol warning
 
+At 14:06, a service rollout produces intermittent warnings that a proxy rejected a protocol negotiation command. The direct Redis endpoint is healthy from the same host. Three separate observations are collected: a minimal command through the proxy succeeds after the warning, the proxy's allowlist names supported commands, and the same client configuration works against the direct endpoint. The application also has a text-only cache path and a binary payload path. One engineer proposes disabling TLS because the warning appeared during connection setup. Another wants to change every response to decoded text.
+
+Neither proposal follows the evidence. Successful commands after the warning and a working direct connection point toward a compatibility boundary on the proxy path, not proof of a TLS failure. The binary consumer makes global decoding risky. The operator compares client settings with the proxy's documented behavior, tests the supported protocol option in a canary, and captures connection logs without credentials. The canary no longer emits the negotiation warning, ordinary commands return the same values, and the binary test still receives bytes. The rollout proceeds only after these results are repeatable.
+
+This resolution keeps protocol selection and response decoding as separate decisions. A protocol warning concerns client-server interaction; a bytes-versus-text issue concerns how the Python client exposes replies. A healthy `PING` alone would not prove every command or data type works. The ticket therefore includes the exact endpoint path, warning, command results, client options, and canary comparison. Credentials and complete connection URLs are excluded from the record.
+
+:::predict Case evidence: the proxy path warns during negotiation but serves the command; direct access is clean; one consumer reads binary payloads. Should the team disable TLS or globally decode replies?
+Neither change is justified. Isolate the proxy compatibility option in a canary and preserve binary handling. Verify text and binary responses independently, and keep transport security settings aligned with the approved endpoint configuration.
+:::
+
+:::warning Common pitfalls
 - **Treating a warning as proof that every command failed.** Check whether negotiation failed while ordinary requests still work.
 - **Pinning RESP2 without checking feature requirements.** Client-side caching and other RESP3 capabilities need a compatible route.
 - **Enabling response decoding for opaque payloads.** Keep bytes for binary values and decode known text deliberately.
 - **Accepting either bytes or strings in one assertion.** That hides configuration drift and can break downstream comparisons.
 - **Testing only the server and not the proxy path.** Intermediaries can reject negotiation even when the Redis server supports it.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recognize automatic RESP3 negotiation and RESP2 fallback behavior in redis-py.
 - Decide whether a proxy path supports the protocol features the application needs.
 - Match `decode_responses` to text or binary payload requirements.
 - Separate negotiation failures, command errors, and transport failures.
+:::
 
 ## Summary
 

@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional retailer runs a checkout API and a nightly inventory exporter in one Kubernetes cluster. A security review finds that both Pods use the default ServiceAccount, and the exporter can read Secrets across its namespace. The platform team must restrict what a compromised container could do without breaking the exporter’s required API lookup.
+:::
 
 ## What you need to know
 
@@ -117,22 +117,30 @@ The change proceeds in a controlled sequence. Record the workload owner and API 
 
 For an incident response, rotate exposed credentials where the credential system supports it, remove unnecessary bindings, and inspect audit records for actions performed by the ServiceAccount. Restricting future access does not erase prior actions. Preserve evidence and check whether the identity accessed Secrets, changed workloads, or created additional credentials. Coordinate with the cloud provider if the workload also held cloud credentials, because Kubernetes RBAC does not govern those external permissions.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+The exporter starts failing after its broad Secret reader binding is removed. Audit evidence shows a denied `get` request for the named ConfigMap `export-settings`, not a Secret request. Do not restore the broad binding or grant cluster-admin. Check that the exporter uses the dedicated ServiceAccount, that its RoleBinding is in `inventory`, and that the Role names the correct API group, resource, object, and verb. Test the exact request with that identity, then inspect application logs during a controlled reconciliation. If the denied call is genuinely required, adjust the narrow rule; if the request differs from the documented API contract, correct the client instead. Review remaining bindings after recovery.
+
+:::predict The exporter fails after its Secret reader binding is removed, but audit evidence shows a denied `get` on ConfigMap `export-settings`. What should be verified before restoring permissions?
+Verify the Pod's ServiceAccount, namespace-scoped RoleBinding, and the Role's API group, ConfigMap name, and `get` verb. Test that exact operation as the workload identity. Do not restore Secret access for a ConfigMap denial.
+:::
+
+:::warning Common pitfalls
 - **Using the default ServiceAccount for every workload.** Create distinct identities so one application’s permissions do not silently become another’s.
 - **Treating a RoleBinding to a ClusterRole as cluster-wide.** Its grant remains limited to the RoleBinding namespace; inspect the binding kind and namespace.
 - **Granting wildcard resources or verbs to avoid debugging.** Identify the failed API operation and grant only the needed permission.
 - **Assuming namespace separation is a hard security boundary.** Restrict who can create Pods and which ServiceAccounts those Pods may use.
 - **Leaving tokens mounted in API-independent workloads.** Disable automatic mounting where the workload has no API dependency.
 - **Removing a binding without checking workload behavior.** Test the actual API request pattern and monitor the rollout.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish workload identity from the container’s operating system user.
 - Choose namespaced Role and RoleBinding permissions when cluster-wide access is unnecessary.
 - Recognize that workload creation can expose namespace resources or powerful ServiceAccounts.
 - Reduce credential exposure for workloads that do not call the Kubernetes API.
 - Explain why least privilege and periodic RBAC review reduce the impact of compromise.
+:::
 
 ## Summary
 
