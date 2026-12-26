@@ -32,9 +32,9 @@ status: draft
 id: tfadv-l-013
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health services company is moving a reporting worker into an existing cloud network managed by another team. The worker configuration must find the approved private subnet without taking ownership of it. Reviewers need to see the lookup criteria and confirm that the plan uses the expected network identifier before the worker is created.
+:::
 
 ## What you need to know
 
@@ -117,22 +117,34 @@ Next, create a plan with the same workspace and inputs intended for the change. 
 
 For a production rollout, use a stable plan artifact and the team's normal approval process. Do not treat an output from an earlier plan as proof about a later plan, because the remote object can change between runs. If a lookup fails, first check provider authentication, region or project context, read permissions, filter names, and whether the object exists. Do not broaden filters until you understand why the exact query failed. A broader query can make a broken change appear to work while selecting an unintended object.
 
-## Common pitfalls
+### Incident: a data source returns two plausible networks
 
+During incident INC-274, a deployment selected the wrong shared network even though the data source query returned successfully. The module filters networks by a short name fragment, and both `prod-app-east` and `prod-app-east-legacy` match. The deployment log shows the returned identifier belongs to the legacy network. One engineer argues that the provider returned stale data; another points out that the filter itself is not unique. The inventory record and the returned network name settle the question: the query selected a valid object under an ambiguous criterion. There is no evidence of a stale response.
+
+The team changes the selection contract to use an exact environment label and an owner tag that are maintained by the network group. It first checks the inventory for duplicate matches, then runs a plan with the intended environment input and reviews the resulting identifier in context. The module passes that identifier into the managed resource instead of copying a literal ID into multiple configurations. The data source remains a read of existing infrastructure; it does not create or repair the shared network. The owning team must resolve missing or duplicate inventory attributes before the consumer can safely select one object.
+
+A successful lookup proves only that the provider returned data for the configured query. It does not establish that the object is the one the ticket intended. For a useful query, record the criteria, expected owner, environment, and returned identifying attributes in the review. Avoid relying on display names that can be reused. If multiple matches are possible, make that ambiguity visible and tighten the criteria rather than choosing an arbitrary result. If no match is returned, investigate provider context and source inventory before inventing a replacement identifier.
+
+:::predict INC-274 shows a successful lookup whose returned name is `prod-app-east-legacy`, while the ticket calls for the active production network. What is the correct next step?
+Treat the successful response as a valid lookup of the wrong candidate. Tighten the data source criteria using the maintained environment and owner attributes, verify that the intended object is unique, and confirm the returned identity before planning dependent resources. A successful query does not certify that the selected object matches the ticket.
+:::
+
+:::warning Common pitfalls
 - Declaring an existing object as a resource merely to obtain its ID. Use a provider data source for a read-only lookup, or follow the documented import workflow if Terraform should adopt management.
 - Treating the local data label as a provider object name. The label only names the result inside the configuration.
 - Assuming all data sources accept the same filters. Check the provider documentation for the exact provider version.
 - Allowing a query to match several objects when the consuming argument expects one. Constrain the query or validate the result explicitly.
 - Expecting `terraform validate` to prove cloud access. It checks configuration consistency, not live API authorization or object existence.
 - Adding `depends_on` to every data block. Prefer references that expose dependencies naturally and add explicit ordering only for a real hidden dependency.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish a read-only data source from a managed resource.
 - Read a data address as provider type, local label, and returned attribute.
 - Recognize when known query arguments allow a read during planning.
 - Explain why computed arguments can defer a query until apply.
 - Trace a data attribute into a resource argument and identify the dependency.
+:::
 
 ## Summary
 

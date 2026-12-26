@@ -40,9 +40,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A finance operations group deploys a shared network module from a public registry. A release changed the module's defaults, and the next clean runner downloaded that release even though nobody intended to change the network design. The team needs an explicit module version policy and a safe process for changing the selected release.
+:::
 
 ## What you need to know
 
@@ -113,22 +113,74 @@ For a local module, the source can instead be a relative directory such as `../m
 | Local directory | Relative or absolute filesystem path | Current directory contents; registry version selection does not apply | Repository diff and path correctness |
 | Git repository | Repository address and source reference | Use the source's documented reference syntax | Ref identity, access, and immutable review evidence |
 
-## Common pitfalls
+:::predict The registry module constraint allows releases 3.2 and later. A clean runner downloads 3.8, while a developer with an existing initialized directory continues to use 3.4. The Terraform provider lock file is unchanged. Which mechanism accounts for the different module versions?
+The module version constraint and initialization history account for the difference. Terraform selects an acceptable module version during initialization, and the dependency lock file currently tracks provider dependencies rather than pinning registry module selections. The existing directory can retain its previously downloaded module until initialization updates it, while a clean directory selects the newest version that meets the constraint. Narrow the module constraint to the intended release when deterministic module selection is required, then run initialization and review the resulting configuration behavior. Do not treat an unchanged provider lock file as proof that the module code is unchanged. The evidence points to module selection, not provider drift, because the differing component is the registry module and its source declaration.
+:::
 
+```oca-lab
+{
+  "id": "terraform-advanced-024-branch",
+  "type": "branch",
+  "title": "Review module selection evidence",
+  "prompt": "A clean runner selects registry module 3.8 under a constraint permitting 3.2 and later. The existing initialized directory has 3.4, and the provider lock file has not changed. What should the team do for a reproducible release?",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "A clean runner selects registry module 3.8 under a constraint permitting 3.2 and later. The existing initialized directory has 3.4, and the provider lock file has not changed. What should the team do for a reproducible release?",
+      "choices": [
+        {
+          "label": "Constrain the registry module to the intended release and initialize the working directory deliberately.",
+          "verdict": "best",
+          "outcome": "Evidence-based response selected",
+          "explain": "The lock file tracks provider selections, and the broad module range permits a newer acceptable module.",
+          "next": "followup"
+        },
+        {
+          "label": "Delete the provider lock file and assume it pins the module release.",
+          "verdict": "avoid",
+          "outcome": "The operational risk remains",
+          "explain": "The provider lock file does not pin the registry module selection."
+        }
+      ]
+    },
+    "followup": {
+      "prompt": "The approved module release is 3.4. What evidence should the reviewer check after updating the constraint?",
+      "choices": [
+        {
+          "label": "Accept the plan because the provider lock file is unchanged.",
+          "verdict": "avoid",
+          "outcome": "The operational risk remains",
+          "explain": "Provider lock state is not evidence of the selected module version."
+        },
+        {
+          "label": "Review the module source and version constraint, then confirm the initialized module code and resulting plan match the release decision.",
+          "verdict": "best",
+          "outcome": "The review must verify module selection separately from provider selection.",
+          "explain": "An unchanged provider lock file does not establish which registry module version was selected."
+        }
+      ]
+    }
+  },
+  "trademark": "Terraform is a trademark of HashiCorp, Inc. OpenCert Academy is not affiliated with or endorsed by HashiCorp."
+}
+```
+
+:::warning Common pitfalls
 - **Assuming the provider lock file pins modules.** It records provider selections; declare and review registry module versions separately.
 - **Using a registry version as though it selected local files.** Local sources resolve to directory contents, so review the repository changes.
 - **Changing a module source without reinitializing.** Run `terraform init` again after source or registry version changes.
 - **Allowing a broad range without an upgrade process.** Define how new releases are tested, reviewed, and introduced.
 - **Using `-upgrade` as a routine deployment flag.** Treat it as a dependency refresh and review module and provider changes.
 - **Reviewing only the module version string.** Check new requirements, interfaces, provider constraints, and the resulting plan.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish module versions from Terraform CLI and provider versions.
 - Identify when a registry module uses a `version` constraint and when source type changes that behavior.
 - Explain why `.terraform.lock.hcl` does not pin remote module selections.
 - Decide whether an exact version or a range suits the stated release process.
 - Recognize when to reinitialize and when `-upgrade` refreshes installed module content.
+:::
 
 ## Summary
 

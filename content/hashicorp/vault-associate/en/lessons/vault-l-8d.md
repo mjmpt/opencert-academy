@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A financial services company serves applications from two regions using Vault Enterprise. A regional outage plan proposes one secondary cluster, but the application team also wants local reads in both regions to reduce latency. The architecture review must decide whether disaster recovery replication, performance replication, or both fit those separate goals, and what clients should expect during disconnection or promotion.
+:::
 
 ## What you need to know
 
@@ -93,22 +93,30 @@ During a test, record timestamps for a controlled non-sensitive update at the pr
 
 The review should include a failure-domain diagram showing primary region, DR location, performance locations, client routes, external seal dependencies, and operators authorized to promote. Attach owners to monitoring alerts and the promotion decision. Record whether applications must reauthenticate, how they discover the new endpoint, and what reconciliation is required for operations attempted during an outage. A diagram without these behaviors can hide a split-brain risk.
 
-## Common pitfalls
+### Worked diagnostic: regional latency and outage recovery are different needs
 
+A service owner reports slow reads from a distant region and asks for disaster recovery replication. The requirements record also says the service must continue local reads during normal operation and tolerate a primary outage. Latency and outage recovery are separate goals, and replication modes have different client behavior. Confirm whether the business needs an active regional read path, a standby that can be promoted after failure, or both. Then check documented support, replication lag expectations, write routing, promotion procedure, and client endpoint behavior for the selected mode. Do not promise zero lag or automatic failover from the word “replication.” Validate the plan in a non-production environment with representative reads, writes, and a controlled connectivity interruption.
+
+:::predict A team needs nearby reads during normal operation and a recoverable standby after a regional outage. What should be decided before choosing a replication mode?
+Separate the latency goal from the disaster-recovery goal, then compare the documented behavior and operational requirements of performance and DR replication. If both are needed, document the added clusters, routing, promotion, consistency, and recovery procedures. Measure lag and test client behavior rather than assuming instantaneous replication or automatic failover.
+:::
+
+:::warning Common pitfalls
 - **Using DR replication to reduce normal request latency.** A DR secondary is a standby. Use performance replication when regional request serving is the goal.
 - **Treating performance replication as a backup.** It is a serving architecture with specific replication behavior, not a replacement for backup and restore planning.
 - **Assuming every secondary read is current.** Asynchronous updates can create a brief stale-read window. Route consistency-sensitive reads appropriately.
 - **Expecting replicated writes to succeed while disconnected from the primary.** Writes to replicated storage require the primary connection.
 - **Promoting both sides during a partition.** Independent primaries can conflict. Define one promotion authority and a controlled failover sequence.
 - **Forgetting client identity after promotion.** Performance promotion requires clients to authenticate again on the new primary; plan endpoint and credential behavior.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish DR replication’s standby role from performance replication’s request-serving role.
 - Match each replication type to recovery or regional latency requirements.
 - Explain primary and secondary responsibilities and asynchronous update behavior.
 - Predict the effect of losing the primary connection on replicated writes and secondary reads.
 - Identify promotion, client routing, and split-brain risks in a recovery scenario.
+:::
 
 ## Summary
 

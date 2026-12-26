@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A contractor's migration account is no longer needed after a database cutover. The account was generated dynamically by Vault and still has hours on its lease. The operations lead needs the credential invalidated now, while avoiding a prefix revoke that could disrupt the production reporting service.
+:::
 
 ## What you need to know
 
@@ -100,22 +100,36 @@ Revocation is complete when the appropriate lease is invalidated, dependent serv
 | Prefix revoke | Matching lease IDs | Bulk cleanup with broader impact |
 | Force prefix revoke | Matching records removed despite engine failure | Recovery only; can desynchronize Vault and engine |
 
-## Common pitfalls
 
+### Diagnostic review
+
+### Worked diagnostic: a prefix would include an active service lease
+
+A contractor’s migration lease is confirmed as the cleanup target. A prefix preview assembled for the change also matches leases for the production reporting role because both share the same engine path. The ticket asks to remove only the contractor’s account, and the reporting service is still active. The broader prefix is not an acceptable substitute for a missing exact identifier.
+
+Preserve the requested lease ID, role and mount paths, owner mapping, expected affected count, and any non-mutating inventory evidence. Confirm the full lease ID against the contractor’s issuance record and use the exact-ID operation for an individual cleanup. If the exact ID is unavailable, ask the credential owner to reconcile the response or application record before proceeding. Do not issue a prefix revoke simply because the role path is known. A group cleanup needs a separate request that names the prefix, expected set, dependent owners, and impact approval.
+
+After the targeted action, verify the contractor credential’s status through an authorized administrative channel and confirm the reporting leases remain present. Keep the command result, audit reference, and target-system observation in the retirement record. If a normal revoke fails because the external account was already removed, verify that state before considering the documented recovery path; force removal is not a routine retry. This evidence-based scope check prevents a cleanup for one account from becoming an outage for other consumers.
+:::predict Evidence: a prefix for the contractor’s migration credential also matches active reporting leases, but the ticket covers one account. What should the operator do?
+Do not use the prefix. Confirm the contractor’s exact returned lease ID and target only that lease; if it is unavailable, pause and reconcile ownership before acting.
+:::
+
+:::warning Common pitfalls
 - **Using a broad prefix for one credential.** Use the exact lease ID to limit impact.
 - **Assuming revoke only removes Vault metadata.** Dynamic engines may disable external accounts and affect active clients.
 - **Using force as a retry shortcut.** First establish the external credential state and use force only for recovery.
 - **Confusing token revocation with lease revocation.** Identify the object and use its lifecycle command.
 - **Revoking before replacement is ready.** Plan a cutover unless immediate containment is required.
 - **Trusting a success message without operational verification.** Confirm the target credential's state through an authorized channel.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify when immediate lease revocation is warranted.
 - Select exact ID or prefix scope based on intended impact.
 - Explain how revocation affects the underlying dynamic secret.
 - Recognize force revocation as a recovery path with consistency risk.
 - Distinguish lease revocation from token revocation.
+:::
 
 ## Summary
 

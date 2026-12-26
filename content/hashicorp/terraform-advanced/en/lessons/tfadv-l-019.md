@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company is extracting its production network into a reusable Terraform module. Three application teams pass environment names, subnet ranges, and node settings in different forms. The platform team needs invalid inputs to fail before a provider can make a change.
+:::
 
 ## What you need to know
 
@@ -128,21 +128,33 @@ For deployment inputs, keep environment-specific values in a variable file that 
 | `object({...})` | A record has named fields with distinct types | Extra attributes may be discarded in conversion |
 | `default` | Omission is safe and predictable | An unsafe default can silently target the wrong environment |
 
-## Common pitfalls
+### Change ticket: reject a null production boundary
 
+A module accepts an environment and a map of subnet objects. In change CHG-5328, the production caller passes `environment = null` to avoid selecting a default. The plan then reports an unclear downstream failure when a naming expression uses the value. The module declared a default of `staging`, and the author assumed the default would also cover explicit null. The variable documentation and the caller's exact input settle the issue: a default applies when a value is omitted, while explicit null can be accepted unless the variable contract forbids it.
+
+The team declares the environment non-nullable and keeps the allowed values validation for `staging` and `production`. It also validates that at least one subnet is present. The map object type ensures each application entry has a CIDR string and zone string, but it does not prove that the CIDR is unused in the enterprise network. That claim requires an authoritative allocation process. Reviewers inspect the variable error messages and test both an omitted value and an explicit null in a safe validation run. Omission selects the documented safe default; explicit null is rejected at the module boundary.
+
+Good input contracts distinguish shape, presence, and organizational policy. A type constraint describes shape. `nullable = false` addresses the outer value's nullability. A `validation` block captures module-owned rules such as allowed environment names or a required nonempty map. Do not claim that a syntactically valid CIDR is available unless the module has authoritative evidence. Keep defaults conservative, especially when values select a production account, network, or identity. A failure at the boundary is easier to explain than a later provider error with less context.
+
+:::predict CHG-5328 passes an explicit null environment despite a staging default, then fails in a name expression. What input contract change directly rejects this caller value?
+Set `nullable = false` on the environment variable and retain validation for the allowed environment names. The default handles omission, while non-nullability rejects the explicit null shown in the ticket before downstream expressions use it.
+:::
+
+:::warning Common pitfalls
 - **Leaving a variable untyped.** Add a concrete type so malformed caller values fail at the interface.
 - **Assuming a default prevents null.** Use `nullable = false` when explicit null must be rejected.
 - **Using one broad object without documenting fields.** Declare the fields and their types in the object schema.
 - **Relying on collection order accidentally.** Choose list, set, or map according to the actual semantics.
 - **Overvalidating provider rules.** Validate module-owned requirements and let the provider report its own detailed constraints.
 - **Treating a sensitive flag as state encryption.** Restrict state access and avoid copying secrets into outputs or logs.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select a variable type that matches the caller's data shape and semantics.
 - Distinguish Terraform type checking from custom variable validation.
 - Predict how a default interacts with a nullable variable.
 - Recognize that sensitive marking redacts displays but does not automatically remove values from state.
+:::
 
 ## Summary
 
@@ -152,3 +164,51 @@ For deployment inputs, keep environment-specific values in a variable file that 
 - Validation expresses additional module rules and reports actionable errors during planning.
 - Collection choice communicates ordering, uniqueness, and key semantics.
 - Sensitive values still require careful state and output handling.
+
+```oca-lab
+{
+  "id": "terraform-advanced-019-null-input-branch",
+  "type": "branch",
+  "title": "Enforce the environment input contract",
+  "prompt": "Use the caller value and declared variable behavior to decide.",
+  "start": "input",
+  "nodes": {
+    "input": {
+      "prompt": "CHG-5328 explicitly passes null for environment although the variable has a staging default. What should the module change?",
+      "choices": [
+        {
+          "label": "Set nullable to false and keep validation for staging or production.",
+          "next": "confirm",
+          "verdict": "best",
+          "outcome": "Null is rejected at the interface",
+          "explain": "The default applies to omission. Non-nullability directly rejects the explicit null in the caller input."
+        },
+        {
+          "label": "Change the default to production so null resolves to the production value.",
+          "verdict": "avoid",
+          "outcome": "An unsafe environment choice is introduced",
+          "explain": "A default does not define explicit null behavior, and production is not a safe fallback for a missing boundary."
+        }
+      ]
+    },
+    "confirm": {
+      "prompt": "The revised contract rejects null. What does this prove about the subnet values?",
+      "choices": [
+        {
+          "label": "It proves every supplied CIDR is unused and safe to deploy.",
+          "verdict": "avoid",
+          "outcome": "The module claims evidence it does not have",
+          "explain": "A type and local validation can check shape and stated rules, but availability requires authoritative network allocation data."
+        },
+        {
+          "label": "It proves the environment boundary, while subnet availability still needs authoritative allocation evidence.",
+          "verdict": "best",
+          "outcome": "Input guarantees are not overstated",
+          "explain": "Non-nullability and type validation cannot establish that a syntactically valid CIDR is unused in the enterprise network."
+        }
+      ]
+    }
+  },
+  "trademark": "Terraform is a trademark of HashiCorp, Inc. OpenCert Academy is not affiliated with or endorsed by HashiCorp."
+}
+```

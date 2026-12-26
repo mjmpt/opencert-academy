@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A release controller requests a short-lived database credential for a worker that may not start for several minutes. The controller must not put the password in the job queue, because queue readers and diagnostic tools can inspect message bodies. The security engineer proposes response wrapping and needs to define how the worker validates, redeems, and recovers the handoff.
+:::
 
 ## What you need to know
 
@@ -92,22 +92,30 @@ The evidence for the change review is a trace containing the job identifier, req
 | Plain queue payload | The original credential or response | Simple consumer implementation | Queue readers, logs, or traces expose the value |
 | Encrypted application envelope | Ciphertext plus application key management | Application controls encryption format | Key distribution and envelope lifecycle become application duties |
 
-## Common pitfalls
+### Diagnostic follow-up
 
+The worker receives a wrapped response, but lookup metadata reports a creation path different from `database/creds/deploy-role`. Treat the mismatch as an invalid handoff, not a reason to unwrap and inspect the contents. Verify the job identifier, expected path, wrapping TTL, and trusted controller identity using safe metadata. Reject the token and route the event to the owner; do not put the wrapping token or credential in an issue. If the path matches but the TTL is too short, request a fresh credential and wrapping token through the approved flow. If unwrap already succeeded and the database connection failed, handle the resulting lease according to its owner and cleanup procedure.
+
+:::predict The worker's wrapped-response metadata names an unexpected creation path. What should happen before any unwrap attempt?
+Reject the handoff and compare safe job, expected path, TTL, and controller identity metadata. Do not inspect payload contents by unwrapping. Escalate the mismatch; request a fresh handoff only through the approved controller flow.
+:::
+
+:::warning Common pitfalls
 - **Treating the wrapping token as harmless metadata.** It is a bearer capability. Restrict access and redact it from logs.
 - **Unwrapping before validating the origin.** Check the trusted Vault endpoint and expected creation path first.
 - **Setting an unrealistically short TTL.** Measure queue delay and startup time, then define a replacement process for missed windows.
 - **Retrying after a successful unwrap.** Single-use consumption means a lost response needs a new request and cleanup decision.
 - **Confusing outer and inner token lifetimes.** The wrap TTL does not set the lifetime of a returned database lease or Vault token.
 - **Assuming wrapping replaces identity controls.** The worker still authenticates, and policy still governs allowed operations.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - State what response wrapping returns and where Vault keeps the original response.
 - Explain why the wrapping token must be protected despite the payload being hidden from the queue.
 - Use lookup metadata to validate creation time and path before unwrap.
 - Distinguish the wrapping token lifecycle from the credential or Vault token inside the response.
 - Select a recovery action for expiry, unexpected metadata, replay, or response loss.
+:::
 
 ## Summary
 

@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform team is preparing a production change in a repository used by engineers and a CI runner. Recent workstation and runner upgrades selected different provider releases, and a new Terraform CLI version is not yet approved. The team needs constraints that state compatibility clearly while keeping provider selections reviewable and repeatable.
+:::
 
 ## What you need to know
 
@@ -95,22 +95,26 @@ If a reusable module depends on AWS features available from version 5.2 onward, 
 | `.terraform.lock.hcl` | Provider selection | Selected package version and checksums | Commit it and initialize without `-upgrade` |
 | `terraform init -upgrade` | Provider selection refresh | Re-evaluate eligible versions | Intentional reviewed dependency change |
 
-## Common pitfalls
+:::predict A pull request changes the provider constraint from a bounded compatible range to a broad range. The lock file still selects the prior provider release, and CI reports that its Terraform CLI is outside the root module required_version constraint. An engineer proposes deleting the lock file to fix CI. What explains the failure?
+The CLI constraint explains the immediate failure. The root module required_version applies to the Terraform executable, while the provider constraint and lock file govern provider selection. Deleting the lock file cannot make an unsupported CLI satisfy required_version and would discard the recorded provider selection used for repeatable initialization. Keep the reviewed lock file, provision a runner with a CLI version inside the configured range, and inspect the provider constraint change as a separate compatibility decision. If the provider update is intended, regenerate the lock selection deliberately with the supported workflow and review the resulting diff. The evidence separates a runner image mismatch from a provider upgrade question, so changing both at once would obscure which decision fixed or introduced behavior.
+:::
 
+:::warning Common pitfalls
 - **Treating `required_version` as an installer.** Provision the CLI in the runner or workstation separately, then let the constraint reject unsupported binaries.
 - **Assuming the CLI constraint controls providers.** Declare provider sources and version constraints in `required_providers`.
 - **Reading `~> 5.4` as a patch-only range.** Check the number of components and resulting upper boundary before choosing it.
 - **Pinning every reusable module to a narrow maximum.** State a necessary minimum in shared modules and let root configurations manage overall upgrade policy.
 - **Leaving `.terraform.lock.hcl` out of source control.** Commit provider selections so new working directories use the reviewed versions.
 - **Running `terraform init -upgrade` in every deployment job.** Upgrade intentionally, review the lock file change, and test before using the updated selection.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the difference between the CLI version, a provider version constraint, and a selected provider package.
 - Place `required_version` and `required_providers` inside the `terraform` block.
 - Interpret `~>` using its component count and recognize combined bounds.
 - Explain how root and child module constraints combine during provider selection.
 - Recognize that the lock file records provider selections and checksums, while an upgrade run can change them.
+:::
 
 ## Summary
 

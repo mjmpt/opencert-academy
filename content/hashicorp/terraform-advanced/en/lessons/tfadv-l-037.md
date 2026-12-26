@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional healthcare software company uses HCP Terraform to manage its production network. A pull request updates a subnet route, and the platform team must show which revision was planned, whether policy checks passed, who authorized the change, and what Terraform actually applied. A prior incident involved an engineer reviewing one plan while a later commit triggered another run, so the team needs to connect each decision to its exact run.
+:::
 
 ## What you need to know
 
@@ -78,21 +78,31 @@ For a plan that violates a soft-mandatory policy, the team first identifies the 
 
 An operator investigating a stuck run should use its status and timeline before taking action. A run actively applying is different from a plan waiting for confirmation. Cancel is available for an active plan or apply. Force cancel is reserved for a run that could not be ended normally and requires workspace administrator access. Verify the resulting status before retrying work.
 
-## Common pitfalls
+### Reconstruct a run from its evidence
 
+A service owner reports that a merged change did not reach the cloud. The HCP Terraform workspace shows a run created from the expected commit, but its final status is errored. The team considers three explanations: the VCS trigger selected a different revision, a policy blocked the run, or the apply failed after a valid plan. The run details show the commit identifier matching the merge. The policy results passed, and the apply section contains a provider error for one resource. Those observations resolve the question: the run reached apply, so changing the VCS trigger or policy target would not address the failure.
+
+The operator records the workspace, commit, run stage, plan summary, policy result, and exact failing resource address. They compare the provider identity and configuration in that workspace with a successful sibling run. The sibling's success is useful only if its provider, inputs, and target environment are comparable. The team then reproduces the operation in a controlled environment and checks the remote service status before retrying. A new run is appropriate after the cause is understood and the configuration change has passed review. Re-running the same apply without examining partial effects can create confusion about which objects were already changed. The run timeline also clarifies where approvals and policy checks occurred, so the change record can distinguish an approval delay from a technical failure. For handoff, the incident note points to run evidence without copying secrets or assuming that a green plan guarantees a successful apply.
+
+:::predict The run matches the merged commit, policy results passed, and the timeline ends with a provider error during apply. Which stage should the incident owner investigate?
+Investigate the provider operation and any partial remote effects from apply. The matching commit rules out a wrong revision for this run, and the passing policy results show policy did not block it. Record the failing resource and compare provider identity and inputs before retrying. A new run should follow a reviewed correction, not an assumption that the first apply changed nothing.
+:::
+
+:::warning Common pitfalls
 - **Approving from a pull request status alone.** Open the production run and confirm its commit and workspace before deciding.
 - **Treating a plan as completed infrastructure work.** Confirm the run reached apply and inspect its final status.
 - **Reusing approval after a new commit.** Review the new run because its plan is a new proposal.
 - **Using an override to clear any policy failure.** Confirm it is soft-mandatory and verify the actor has override permission.
 - **Treating apply success as service health.** Run the agreed application or network checks and attach their evidence.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace a run from its trigger and configuration revision through planning and apply.
 - Distinguish a plan-only result from an applied change.
 - Interpret run status, timeline, commit, and initiating-user evidence.
 - Select run actions based on run state and access permissions.
 - Explain why a policy override and a service health check are separate decisions.
+:::
 
 ## Summary
 

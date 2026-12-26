@@ -36,9 +36,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare analytics team has a production object storage bucket created years ago by a deployment script. The bucket now needs encryption and lifecycle management through Terraform, but recreating it would interrupt data ingestion and risk retained records. In a separate cleanup, the team is renaming a Terraform resource to match a new module layout. Both changes require protecting the binding between a Terraform address and the existing remote object.
+:::
 
 ## What you need to know
 
@@ -112,21 +112,25 @@ The state command changes Terraform's binding; it does not rewrite the HCL. Ther
 
 Use the state command interface instead of editing the JSON file. The state format is an implementation detail, and HashiCorp says the CLI insulates operators from internal format changes. Record the before and after addresses in the change request, and keep the plan output and state version according to access controls. State and plan artifacts can contain sensitive attributes even when terminal display hides them.
 
-## Common pitfalls
+:::predict An existing bucket is present in the provider account, while the intended Terraform address is absent from state. A second workspace already lists the same bucket identifier. Is it safe to import into the first workspace?
+Not until ownership is resolved. Terraform expects a one-to-one binding, and the other workspace evidence suggests the object may already be managed. Confirm the authoritative workspace and configuration owner, then select an adoption or ownership transfer process that avoids binding the same remote object twice.
+:::
 
+:::warning Common pitfalls
 - **Assuming import writes complete HCL.** Define the intended resource and inspect a normal plan after import.
 - **Using an undocumented ID format.** Check the specific provider resource page before importing.
 - **Importing an already-managed object again.** Search state and confirm the owning workspace first.
 - **Treating a state move as an HCL edit.** Update configuration and verify both addresses in the resulting plan.
 - **Removing the old address without a migration.** Terraform may plan destruction and creation instead of recognizing a rename.
 - **Editing state JSON manually.** Use documented commands and preserve backend recovery points.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select import for an existing object that lacks a binding in the intended state.
 - Distinguish importing an object from generating or completing its desired configuration.
 - Explain why state moves preserve identity through resource and module refactors.
 - Recognize the risk of duplicate bindings or an unreviewed destroy and create plan.
+:::
 
 ## Summary
 

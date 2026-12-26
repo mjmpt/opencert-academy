@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A build platform needs a credential for a single deployment window. The release manager asks for read access to one configuration path, a short lifetime, and a way to audit the owner. The Vault administrator must choose token parameters without creating a reusable credential that outlives the change.
+:::
 
 ## What you need to know
 
@@ -93,22 +93,95 @@ Finally, distribute the token through the organization's secret injection path. 
 | Periodic token | Long-running workload with renewal support | Requires reliable renewal operations |
 | Token role | Repeated issuance with fixed constraints | Centralizes allowed creation parameters |
 
-## Common pitfalls
 
+### Diagnostic review
+
+### Worked diagnostic: the issued token is broader than the request
+
+A deployment request asks for `release-config-read` and a 20-minute TTL. The safe issuance response shows policies `default` and `platform-admin`, a 60-minute effective TTL, and a different display name. The requester is a same-namespace caller whose policies were inherited by the child token. The result does not match the reviewed requirement. Do not deliver the secret or test it against production paths to “see what it can do.”
+
+Preserve the request, issuer identity, token accessor, returned policy names, effective TTL, role or command path, and audit reference. Keep the token value protected and use the authorized lifecycle procedure to revoke the unintended credential if it has already been created. Determine whether the issuance path omitted explicit policies or used a role with broader defaults. Correct the role or issuance configuration through change review so it permits the intended policy and duration, then issue a replacement. Verify nonsecret metadata against the request and perform only a harmless read of the intended path plus an authorized denied-path check in a controlled environment.
+
+Assign an owner and cleanup event, and record only the accessor and required metadata. If the replacement still returns unexpected policy or TTL values, stop and inspect role constraints and auth-method limits before delivery. Token creation is not complete when the command succeeds; it is complete when the returned properties match the approved identity, policy, lifetime, and ownership requirements.
+:::predict Evidence: a request specifies `release-config-read` for 20 minutes, but returned metadata shows `default`, `platform-admin`, and a 60-minute TTL. What should happen before delivery?
+Do not deliver it. Protect and revoke the unintended token through the authorized lifecycle process, correct the issuance path, and issue a replacement whose safe metadata matches the request.
+:::
+
+```oca-lab
+{
+  "id": "vault-l-3f-issued-token-exceeds-request",
+  "type": "branch",
+  "title": "Check effective token parameters before delivery",
+  "prompt": "Compare the request with safe metadata before a credential reaches its workload.",
+  "start": "response",
+  "nodes": {
+    "response": {
+      "prompt": "The request is for `release-config-read` and 20 minutes, but the response shows `default`, `platform-admin`, and 60 minutes. What is the right response?",
+      "choices": [
+        {
+          "label": "Do not deliver it; protect and revoke the unintended credential through the authorized lifecycle path, then correct issuance.",
+          "verdict": "best",
+          "outcome": "The broader credential is contained before workload use.",
+          "explain": "Returned metadata is the evidence of effective policy and lifetime, not the request alone.",
+          "next": "replacement"
+        },
+        {
+          "label": "Deliver it temporarily because the deployment window is short.",
+          "verdict": "avoid",
+          "outcome": "The token carries broader access and duration than approved.",
+          "explain": "A short task does not make excess policy safe."
+        },
+        {
+          "label": "Use root to test every path the token can access.",
+          "verdict": "avoid",
+          "outcome": "The test expands exposure and uses unrestricted access unnecessarily.",
+          "explain": "Use safe metadata and narrowly scoped, non-production authorization checks."
+        }
+      ]
+    },
+    "replacement": {
+      "prompt": "A reviewed issuance path is corrected. What must be checked before its token is delivered?",
+      "choices": [
+        {
+          "label": "Returned policy names, effective TTL, renewable behavior, owner, and accessor match the approved requirement.",
+          "verdict": "best",
+          "outcome": "The effective credential properties are verified without exposing the secret.",
+          "explain": "Test intended access and a prohibited path safely, then record the cleanup owner."
+        },
+        {
+          "label": "Only that token creation returned success.",
+          "verdict": "avoid",
+          "outcome": "Success does not show that the result matches the request.",
+          "explain": "Compare response metadata with the requested policy and lifecycle."
+        },
+        {
+          "label": "That a token secret appears in the audit ticket for easy support.",
+          "verdict": "avoid",
+          "outcome": "The record becomes a bearer-credential store.",
+          "explain": "Keep only accessor and nonsecret metadata in controlled records."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Leaving inherited policies unchecked.** Compare returned policies with the task requirement before delivering the token.
 - **Confusing TTL and period.** A bounded TTL expires; a periodic token depends on renewal. Match this to runtime behavior.
 - **Using root for convenience.** Create a narrowly scoped policy and use an authorized limited issuer.
 - **Putting credentials in metadata or logs.** Metadata is audit context, not secret storage.
 - **Ignoring renewal failure.** Alert before expiry and define replacement behavior.
 - **Making a child orphan without a reason.** Preserve parent cleanup when it matches the ownership model.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select policies and lifecycle parameters from an explicit use case.
 - Understand default child-token parentage and policy inheritance.
 - Distinguish TTL tokens from periodic tokens.
 - Use roles to constrain repeated token issuance.
 - Protect delivery and retain accessor-based lifecycle records.
+:::
 
 ## Summary
 

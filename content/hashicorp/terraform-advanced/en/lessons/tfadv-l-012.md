@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform group maintains a module for internal database instances. Consumers must select an approved environment, a subnet lookup must return a network tagged for database use, and an endpoint health probe should report service trouble without stopping unrelated deployment work. The module author needs to put each assertion at the right evaluation point and communicate failures with useful messages.
+:::
 
 ## What you need to know
 
@@ -137,21 +137,33 @@ Before relying on this pattern, confirm that the HTTP provider is declared and t
 
 The author should test representative valid and invalid inputs. Use `terraform plan` with a disposable test configuration and values that exercise each branch. Confirm the diagnostic names the intended condition and that a failed postcondition does not mislead operators into expecting rollback. Review the plan and state in an isolated environment before applying changes to production.
 
-## Common pitfalls
+### Change ticket: where should a failing assumption live?
 
+A service module accepts a requested instance size, reads an image identifier from a data source, and exports the selected image for a downstream deployment. In a review of change CHG-4910, a variable validation rejects the caller's unsupported size before any provider lookup. A postcondition then rejects an image whose returned architecture does not match the module's declared target. A separate check reports that the image is older than the team's preferred baseline, but the plan remains reviewable. The team had first put all three rules in one check block. The check emitted warnings and allowed an unsupported size to reach resource planning, which was not the intended contract.
+
+The first explanation offered was that the check block was broken because the pipeline continued. The actual distinction is operational: check assertions report conditions and do not block operations. The size is an input contract and belongs in variable validation. The architecture requirement concerns a value returned after evaluation and belongs near the resource or output whose correctness depends on it. The age threshold is useful monitoring information, but the team has explicitly chosen not to block a plan over age alone. Keeping these meanings separate makes a failure understandable to the next operator.
+
+Before adding a condition, state what evidence it can inspect and what should happen when the condition is false. If the required value is available at input time, validate the input. If it becomes available only after a resource or data source is evaluated, use a precondition or postcondition at the relevant boundary. A check block suits an assertion that should be visible without blocking the operation. Write an error message that names the rejected value category and the corrective action, without printing sensitive input. Then test the condition with a known failing case and confirm the resulting behavior matches the ticket's policy.
+
+:::predict CHG-4910 requires an unsupported instance size to stop before resource planning, while an old but usable image should only be reported. Which condition placement matches both outcomes?
+Put the allowed-size rule in variable validation so an invalid caller value blocks progress early. Put the age observation in a check block because the team wants a report without blocking. The architecture guarantee belongs at the resource or output boundary where the returned image value is available and must satisfy the module promise.
+:::
+
+:::warning Common pitfalls
 - **Using variable validation for a property known only after lookup.** Validate caller input at the variable; validate a looked-up object's returned attributes with a postcondition.
 - **Using a check for a mandatory gate.** A failed check warns and continues. Put blocking requirements in an appropriate validation or precondition.
 - **Assuming a failed postcondition rolls back resources.** It can stop dependent work, but already completed provider actions are not undone.
 - **Writing messages that expose secret values.** Describe the failed requirement without interpolating credentials or tokens.
 - **Assuming every condition runs before apply.** Unknown values can defer evaluation until Terraform has obtained them.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match variable validation to constraints on caller-supplied values.
 - Distinguish preconditions from checks by whether failure must block progress.
 - Use postconditions to assert properties of computed or returned objects.
 - Predict when a condition can run based on value availability.
 - Explain why a failed postcondition is not an automatic rollback.
+:::
 
 ## Summary
 

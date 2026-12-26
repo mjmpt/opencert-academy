@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional finance team restarts a Vault cluster after planned patching. Two operators each submit an unseal share, but the service remains sealed because the configured threshold has not been reached. The change ticket says “the database is online,” while applications continue to receive sealed errors. The incident lead needs to explain Vault’s startup state and coordinate unsealing without treating shares as routine credentials.
+:::
 
 ## What you need to know
 
@@ -93,22 +93,60 @@ Unsealed status establishes that the barrier can operate; it does not prove ever
 
 The same distinction matters during emergency response. If an operator sees a sealed error, first determine whether the process restarted and whether the expected unseal path is available. If storage is unavailable, address storage. If an external KMS denies access, repair the permission or service connection through its owner. If a valid threshold has not been reached, contact the designated custodians. Avoid repeated process restarts: they can reset progress and extend the outage without solving the underlying dependency.
 
-## Common pitfalls
+### Worked diagnostic: two shares have not met the threshold
 
+A planned restart leaves the intended Vault node running with `sealed: true`. Its storage backend is reachable, and the protected initialization record says the Shamir configuration uses five shares with a threshold of three. Two authorized custodians have completed the approved entry step, so status still reports that another share is required. This is consistent with the evidence; it does not call for reinitialization, repeated service restarts, or changing storage. Confirm the endpoint and cluster identity, keep the submitted material out of tickets and terminal transcripts, and contact another designated custodian through the established procedure. When the threshold is met, verify the unsealed state and a low-privilege application health check. If the threshold cannot be met, escalate through the documented recovery process rather than improvising with key material.
+
+:::predict The verified cluster is healthy at storage, reports `sealed: true`, and needs one more share to meet its recorded threshold. What is the safe next action?
+Keep the cluster in the approved recovery process and contact an additional designated custodian through the protected channel. Do not reinitialize or record share values. Once the threshold is met, confirm unsealed status and test the dependent service with a least-privilege request.
+:::
+
+
+```oca-lab
+{
+  "id": "vault-l-7b-coordinate-threshold-readiness",
+  "type": "branch",
+  "title": "Coordinate threshold readiness",
+  "prompt": "Respond to sealed status using the recorded seal configuration and safe operational evidence.",
+  "trademark": "Illustrative Vault access administration exercise based on HashiCorp Vault documentation. OpenCert Academy is independent of HashiCorp.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The verified cluster is storage-healthy and sealed. Its approved record says five shares, threshold three; two authorized custodians have completed entry. What should the incident lead do?",
+      "choices": [
+        {"label": "Restart the node again and run initialization to create a fresh set of shares.", "verdict": "avoid", "outcome": "Reinitialization is not an unseal recovery step and risks changing cluster state.", "explain": "The existing cluster is initialized and needs its configured threshold."},
+        {"label": "Ask a designated custodian to join through the approved protected procedure, without copying share values into the ticket.", "verdict": "best", "outcome": "The remaining authorized share can satisfy the recorded threshold while preserving custody controls.", "explain": "Track completion status only, not key material.", "next": "second"},
+        {"label": "Ask one operator to search chat history for a previously pasted share.", "verdict": "avoid", "outcome": "Searching or reusing exposed key material increases risk and does not follow custody controls.", "explain": "Use assigned custodians and the approved entry path."}
+      ]
+    },
+    "second": {
+      "prompt": "The required threshold is reached and Vault reports unsealed. What confirms useful recovery?",
+      "choices": [
+        {"label": "Verify a least-privilege application health request and the dependent service's readiness.", "verdict": "best", "outcome": "This checks both Vault availability and the client's expected use.", "explain": "A status change alone does not prove application recovery."},
+        {"label": "Record the submitted shares in the incident ticket so the next shift can reuse them.", "verdict": "avoid", "outcome": "The ticket becomes an unsafe copy of sensitive key material.", "explain": "Record custodians and completion, never share values."},
+        {"label": "Declare all clients healthy based only on the Vault process being present.", "verdict": "avoid", "outcome": "A running process does not confirm unsealed status or client access.", "explain": "Check status and a scoped client request."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating a reachable backend as proof Vault is ready.** The server must also be unsealed and able to use its barrier. Check service status and a controlled client read.
 - **Entering fewer than the configured threshold and expecting success.** Compare progress with the initialized seal configuration, then involve the necessary custodians.
 - **Putting a share in command history.** Use the interactive prompt and approved secret-entry channels.
 - **Calling recovery keys unseal shares in an auto-unseal design.** Follow the configured method’s documented role for each key type.
 - **Repeating initialization during recovery.** Confirm whether the cluster is already initialized. Initialization is not an unseal shortcut.
 - **Blaming the seal when storage quorum is lost.** Check both seal status and storage health. They are separate readiness conditions.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain why a server starts sealed and what operations depend on unsealing.
 - Calculate whether a submitted number of Shamir shares meets a threshold.
 - Distinguish manual Shamir unsealing from an auto-unseal dependency.
 - Separate routine unseal material from recovery key functions in an auto-unseal design.
 - Diagnose sealed, stopped, and storage-unavailable states as different conditions.
+:::
 
 ## Summary
 

@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform team moves an application from a KV v1 mount named `secret` to a KV v2 mount named `team-kv`. The secret’s human-facing name remains `deploy/registry`, so the deployment engineer assumes the old policy will still match. The application receives a denial because KV v2 inserts API path segments that were absent from the previous request. The change review must translate the mount and engine version into the actual request path.
+:::
 
 ## What you need to know
 
@@ -99,22 +99,90 @@ After saving, the engineer checks the mounted engine version and runs tests with
 
 A controlled migration can keep service available without leaving excess grants behind. Deploy the new policy and client settings in a test environment, then move one worker and observe the expected data route. Verify a negative case against the payroll path. After production rollout, inspect use of the old mount and retire its policy stanza only when logs and owners confirm the previous client is gone. Document the removal date and rollback condition. A rollback should restore a known-good route, not a mount-wide wildcard.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+A deploy agent can read `team-kv/data/deploy/registry`, but its startup LIST against `team-kv/metadata/deploy` returns 403. The read grant is on the data route; enumeration uses the metadata route. Inspect the KV version, actual method, mount path, and policy read-back before editing. If listing deployment names is approved, add `list` only to the required metadata prefix and test that a payroll metadata path remains denied. Do not grant list on all of `team-kv/` or add write capability to solve an enumeration error. Keep actual secret values and tokens out of the ticket.
+
+:::predict The deploy read succeeds, but startup LIST on `team-kv/metadata/deploy` is denied. Which route and operation should be checked before policy change?
+Confirm KV v2, the `team-kv` mount, and that the request is LIST to the metadata route. If enumeration is approved, add only `list` to the required metadata prefix and verify an unrelated payroll path remains denied. Do not broaden the data read or mount-wide scope.
+:::
+
+```oca-lab
+{
+  "id": "vault-l-2b-repair-a-kv-v2-list-ro",
+  "type": "branch",
+  "title": "Repair a KV v2 list route narrowly",
+  "prompt": "Keep data reads and metadata enumeration on their correct routes.",
+  "trademark": "Illustrative Vault access administration exercise based on HashiCorp Vault documentation. OpenCert Academy is independent of HashiCorp.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Deploy read works on `team-kv/data/deploy/registry`, but LIST on `team-kv/metadata/deploy` is denied. What evidence guides the change?",
+      "choices": [
+        {
+          "label": "Add list and read to every path under the mount.",
+          "verdict": "avoid",
+          "outcome": "Mount-wide grants expose unrelated data and names.",
+          "explain": "Limit route and capability to approved operations."
+        },
+        {
+          "label": "Confirm the mount is KV v2 and the client sends LIST to the deployment metadata route.",
+          "verdict": "best",
+          "outcome": "This distinguishes an enumeration route from the successful data read.",
+          "explain": "Keep token and secret contents out of the evidence.",
+          "next": "second"
+        },
+        {
+          "label": "Change the credential read policy to write access.",
+          "verdict": "avoid",
+          "outcome": "Write does not address metadata enumeration.",
+          "explain": "Match the policy capability to the observed LIST request."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The owner confirms deployment-name enumeration is needed. What policy and test should follow?",
+      "choices": [
+        {
+          "label": "Grant list on all metadata and data paths for convenience.",
+          "verdict": "avoid",
+          "outcome": "This expands visibility beyond the deployment directory.",
+          "explain": "Use the narrow metadata prefix."
+        },
+        {
+          "label": "Disable the startup list and leave the failure undocumented.",
+          "verdict": "avoid",
+          "outcome": "The application contract remains unresolved and may fail unpredictably.",
+          "explain": "Either document the need and grant narrowly or change the client intentionally."
+        },
+        {
+          "label": "Grant list only on the approved metadata prefix, then test a successful deployment list and denied payroll metadata access.",
+          "verdict": "best",
+          "outcome": "The grant matches the route and proves the neighboring boundary remains closed.",
+          "explain": "Keep data read, list, and write permissions distinct."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Writing the UI secret name as the API route.** Add the engine mount and version-specific route segments shown by the request.
 - **Assuming KV v1 and KV v2 share path syntax.** Verify the enabled engine version before creating a stanza.
 - **Putting `*` in the middle of a path.** Vault’s glob must be at the end, so use `+` for a variable single segment.
 - **Using `+` to match a nested subtree.** It spans characters within one segment and stops at a slash.
 - **Forgetting that metadata listing differs from data reads.** Authorize the metadata route only when enumeration is required.
 - **Reading policy stanzas procedurally.** Evaluate specificity and explicit deny behavior instead of assuming later text overrides earlier text.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Translate a KV engine mount and version into its API route structure.
 - Distinguish exact path matching, trailing prefix globbing, and single-segment wildcard matching.
 - Determine whether a list operation needs a metadata prefix rather than a data path.
 - Predict which of several overlapping rules has priority and how explicit deny affects the result.
 - Identify the sibling routes that a broad prefix may unintentionally include.
+:::
 
 ## Summary
 

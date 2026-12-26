@@ -39,9 +39,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A finance company schedules a Terraform change to add an encrypted database in its production account. The pipeline fails before producing a plan, while a developer's local run succeeds. The platform team needs to determine whether the difference is provider installation, configuration, identity, API authorization, or a plugin defect before changing the deployment.
+:::
 
 ## What you need to know
 
@@ -98,22 +98,32 @@ For broader evidence, `TF_LOG=INFO` enables Terraform logging, while `TF_LOG_COR
 
 If the failure began after a provider upgrade, compare the selected version and lock-file change with the last successful run. Re-run with the team's reviewed lock file and the same inputs. If a minimal configuration still crashes with the same package, collect Terraform version, provider source and version, platform, architecture, and carefully redacted diagnostics. This gives maintainers enough context to investigate without exposing credentials or unrelated state.
 
-## Common pitfalls
+### Triage by failure boundary
 
+A failed provider operation is easier to diagnose when the team records the last successful boundary. One run fails before provider initialization because the configured source cannot be resolved. Another initializes but fails when refreshing a specific object. A third reaches planning and reports a remote authorization denial. These symptoms point to different evidence. The first calls for checking provider source and version configuration. The second calls for the exact resource address, provider version, and operation error. The third calls for the principal used by the run and the permission decision in the target service. Treating all three as “provider is broken” hides useful distinctions.
+
+In a case review, the platform team finds that a failed run began after a lock file update. One explanation is that the selected provider release contains a regression. A competing explanation is that the new version validates a previously accepted configuration differently. The team compares the lock file before and after, reads the provider release notes, and reproduces the failure with the candidate version in a safe root. It does not remove the lock file or widen constraints just to make initialization pass. A controlled comparison with the prior selection shows whether the result follows the version while keeping configuration constant. The plan is reviewed before any apply, and a production rollback is performed through a reviewed configuration change. The incident notes include stage, versions, resource address, redacted diagnostic, comparison outcome, and follow-up owner. That record lets another operator continue without repeating broad, risky changes.
+
+:::predict Initialization succeeds, but refresh fails on one resource with an authorization denial. The run audit event shows the intended principal, and another resource refresh succeeds. Which evidence separates this from a provider installation failure?
+The provider initialized and the audit event confirms the intended principal, so installation and identity selection succeeded. Investigate the denied API action, resource scope, and role permissions for that operation. The other resource's success does not prove all required permissions exist. Preserve the exact resource address and redacted diagnostic, then plan again after a narrowly justified permission correction.
+:::
+
+:::warning Common pitfalls
 - **Treating every provider error as an authentication issue.** Confirm whether the failure occurred during initialization, plugin startup, configuration, or an API request.
 - **Running `terraform init -upgrade` reflexively.** Keep the dependency selection stable while isolating a failure, then make upgrades deliberately.
 - **Deleting a lock file after checksum failure.** Verify the package and mirror provenance before accepting new checksums.
 - **Assuming an alias label identifies the account.** Confirm the provider arguments and the runtime principal independently.
 - **Treating `terraform validate` as an access test.** Use a controlled plan to exercise provider authentication and API permissions.
 - **Sharing unreviewed debug output.** Logs can include sensitive operational details; restrict, inspect, and redact them.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Classify whether a provider error occurs in initialization, configuration, plugin startup, or API access.
 - Use lock-file and checksum evidence to investigate installation failures.
 - Distinguish invalid provider arguments from insufficient runtime authorization.
 - Explain what aliases select and why their names do not prove cloud identity.
 - Choose bounded Terraform logging and protect its output.
+:::
 
 ## Summary
 

@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A payroll integrator authenticates successfully, then receives permission denied when it tries to read a credential from Vault. The on-call engineer sees a valid login response and assumes the application has broad access. The security review must trace how policy documents become permissions on the token, and show why the denied request has no grant.
+:::
 
 ## What you need to know
 
@@ -88,22 +88,30 @@ The observed results provide two different forms of evidence. The policy read-ba
 | Policy assignment | How did this token receive policy names? | Token and identity mapping metadata |
 | Request authorization | Does a grant match this path and operation? | Effective capabilities and safe request result |
 
-## Common pitfalls
+### Diagnostic follow-up
 
+The payroll token includes `payroll-runtime`, and the saved policy read-back grants `read` on `finance/data/payroll/processor/config`. The application request is to `finance/data/payroll/processor`. Compare the complete route segment by segment and check effective capabilities for the exact requested path. Do not add a wildcard or broad mount grant because the policy is already narrowly denying a different path. If the application route is correct, update the reviewed policy to that exact record, read it back, and test the approved record plus a sibling denial with a representative token. Preserve the existing limit on list, write, and delete operations.
+
+:::predict Policy read-back grants the exact `.../processor/config` path, but the app requests `.../processor` and receives denial. What should be changed and verified?
+Compare the route segments and confirm the application’s intended endpoint. If `.../processor` is correct, revise only that policy path, read back the stored document, check effective capability for the exact route, and verify a sibling path remains denied.
+:::
+
+:::warning Common pitfalls
 - **Treating a successful login as a permission grant.** Login proves the auth method accepted credentials; inspect the returned token’s policy context separately.
 - **Assuming the policy name on one token is the complete grant set.** Identity groups can contribute further permissions, so enumerate the applicable policy sources.
 - **Giving a workload a policy-management rule to fix a data read.** Separate administration of ACL documents from application access to secrets.
 - **Using root credentials for the verification request.** Root authority masks missing grants and cannot demonstrate workload behavior.
 - **Changing a shared policy before finding its consumers.** Map each token and identity that can receive the name, then stage the modification.
 - **Treating the UI’s combined action as one API capability.** Inspect the client’s actual requests and authorize each operation individually.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how an ACL document is stored by name and then associated with token or identity policy context.
 - Distinguish credential validation from the later path and capability decision.
 - Predict denial when a request lacks a matching path grant or operation capability.
 - Describe why inspecting only one policy may omit identity-derived permissions.
 - Recognize the blast radius of editing a named policy used by multiple clients.
+:::
 
 ## Summary
 

@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A municipal IT team stores baseline cloud-init settings and policy fragments beside its Terraform module. A planned server rollout needs to render one startup document per application tier. During a previous deployment, the team tried to read a file created by another Terraform resource in the same apply and discovered that the expression could not wait for that resource.
+:::
 
 ## What you need to know
 
@@ -119,22 +119,34 @@ Before rollout, inspect the rendered values in `terraform console` or a plan, th
 | Encode text as Base64 | `base64encode(text)` | Encoding does not provide confidentiality |
 | Depend on a file created during a run | Model the file with a dependency-aware resource or data source | Do not use `file` to imply a graph edge |
 
-## Common pitfalls
+### Change ticket: a generated file cannot depend on a resource
 
+In change CHG-5177, an operator uses `templatefile` to render cloud-init data from a template stored beside the Terraform configuration. A proposed revision creates that template with a resource and passes the expected path to `templatefile`. The plan fails because the function reads files that already exist when Terraform evaluates the configuration; the function does not wait for a resource to create a file. One reviewer suspects a path typo. Another suspects that a function call has no graph edge. The file is absent before the run, which supports the second explanation.
+
+The team keeps the template as a configuration input checked into the module and passes resource-derived values through the template variable object. The file itself is available at evaluation time, while values such as a selected endpoint can still be supplied as expressions. The rendered content is inspected in the plan where available, with sensitive values kept out of the template and logs. A local render in a scratch review confirms that expected fields appear once and that an optional field is omitted intentionally. The final plan then shows a change only to the intended instance configuration.
+
+File functions are not resource constructors and do not participate in Terraform's dependency graph. A dependency on the resource that would create a file cannot make a missing static input available to a function. `templatefile` also requires a supplied variable object; keep that interface explicit and avoid recursive template calls. If generated data must be produced during provisioning, choose an architecture that performs that work in the appropriate resource or provisioned process rather than assuming a Terraform expression will run after a resource action.
+
+:::predict CHG-5177 points `templatefile` at a path created by a resource in the same apply, and the file is absent before planning. What change addresses the actual evaluation problem?
+Keep the template file available in the configuration before Terraform evaluates the function, then pass changing values through the template variable object. A graph dependency cannot make `templatefile` wait for a resource-created file because the function does not participate in the dependency graph.
+:::
+
+:::warning Common pitfalls
 - Calling `file` on a path that a resource will create during the same apply. The function cannot wait for that resource.
 - Relying on the shell's working directory for a relative path. Anchor module files with `path.module`.
 - Treating `fileset` output as an ordered list. Use filename keys and sort only when presentation order matters.
 - Assuming `templatefile` validates the target format. Parse or validate the result with the intended consumer.
 - Hand-building JSON or YAML with string concatenation. Use `jsonencode` or `yamlencode` for structured values.
 - Treating Base64 as encryption. It is a reversible encoding and may still expose sensitive content in plans or state.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify which filesystem functions require files to exist before the run.
 - Explain why file reads do not create dependency graph edges.
 - Predict the result shape and identity implications of `fileset` with `for_each`.
 - Distinguish rendering with `templatefile` from serialization with `jsonencode` or `yamlencode`.
 - Select paths that behave consistently between a local run and a CI runner.
+:::
 
 ## Summary
 

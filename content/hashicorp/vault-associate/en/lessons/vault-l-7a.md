@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software company is reviewing a storage snapshot after a routine infrastructure audit. The storage team can read the backend files, so the security lead asks whether a copied disk image exposes the secrets. The Vault administrator must explain the encryption boundary, identify which keys protect which layers, and avoid promising that encryption removes every operational risk.
+:::
 
 ## What you need to know
 
@@ -91,22 +91,31 @@ Encryption at rest protects stored records from direct disclosure when the stora
 
 A common review mistake is to say “the backend is encrypted, therefore the database team cannot affect the secrets.” Confidentiality and integrity are separate. A person able to delete or replace backend data can cause an outage or recovery event even without obtaining plaintext. Use least privilege for backend credentials, restrict administrative access, keep protected backups, and rehearse recovery. Another mistake is to imply that Vault encrypts secrets before a client submits them. Vault protects data within its own storage flow; client-side exposure before the request and application-side exposure after retrieval need their own controls.
 
-## Common pitfalls
+### Worked diagnostic: storage is reachable while the barrier remains sealed
 
+After a maintenance restart, the storage team confirms that the backend is reachable and its records are present. Vault's status still reports `sealed: true`, and an application read cannot proceed. The evidence does not establish data loss: storage reachability and cryptographic availability are separate conditions. Confirm the responding cluster identity and seal type, then follow that deployment's authorized startup procedure. For Shamir seal, coordinate the configured custodians and threshold; for auto-unseal, check the configured external seal dependency and its access path. Once Vault reports unsealed, use a harmless least-privilege health request and review application readiness. Avoid restoring a snapshot or reinitializing a cluster simply because a sealed server cannot serve a request. Those actions address different failure modes and may create additional recovery risk.
+
+:::predict Storage health checks pass, but Vault status reports `sealed: true` and ordinary reads fail. What evidence should guide the next step?
+Confirm the cluster identity and configured seal method, then check whether the authorized unseal threshold or auto-unseal dependency is ready. Storage reachability alone does not clear the seal barrier. After the status changes, verify a least-privilege client request before calling the service ready.
+:::
+
+
+:::warning Common pitfalls
 - **Calling the unseal share the data encryption key.** Shares participate in the unseal arrangement. The barrier’s data encryption key performs data cryptography.
 - **Confusing root key and root token.** One belongs to internal key protection, the other authenticates API calls. Keep their inventories and handling procedures separate.
 - **Treating a backend copy as harmless.** It may not disclose plaintext directly, but it can reveal operational information or be deleted. Restrict and protect it.
 - **Assuming encryption proves policy correctness.** Only authenticated requests evaluated by policies establish caller access. Test the intended identity and path.
 - **Ignoring restore dependencies.** Encrypted backups need the correct seal arrangement and usable key services. Test recovery, not just snapshot creation.
 - **Claiming all plaintext stays inside Vault.** Clients receive values they request. Prevent application logs, shell history, and process output from becoming a second leak path.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain that Vault encrypts data before writing it to its storage backend.
 - Distinguish the barrier, data encryption key, root key, and unseal mechanism.
 - Separate the internal root key from a root token used for API authentication.
 - Recognize that encryption at rest does not replace policies, transport protection, audit, or backend access control.
 - Connect recovery readiness to both encrypted data and the ability to unseal the recovered service.
+:::
 
 ## Summary
 

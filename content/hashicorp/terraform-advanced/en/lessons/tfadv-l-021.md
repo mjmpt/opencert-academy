@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional hosting company is moving database configuration into Terraform. A pull request currently places a database password in a variable default, and the plan shown in a build log exposes it. The platform lead must reduce routine exposure while making clear to operators where the secret still exists.
+:::
 
 ## What you need to know
 
@@ -102,22 +102,74 @@ For rotation, the secret owner updates the value in the approved secret system a
 
 When a sensitive value is unexpectedly displayed, stop publishing the affected logs and artifacts. Determine whether the value is merely redacted differently or actually exposed, then rotate the credential if exposure is plausible. Review the pipeline’s shell tracing, provider diagnostics, and artifact retention. If a secret was committed, removing the current line is not enough because repository history and clones can retain it. Follow the organization’s credential incident procedure.
 
-## Common pitfalls
+:::predict At the release review, the plan output shows a redacted database password, while the saved plan artifact is readable by the build service and the state bucket has broad engineering access. One reviewer says the sensitive marker has removed the secret. Another says redaction only changes routine display and the artifacts still require access controls. Which explanation fits the evidence, and what should the team change first?
+The second explanation fits. A sensitive marker redacts routine CLI presentation and propagates through expressions, but it does not encrypt or remove the value from a saved plan or state. The evidence identifies two concrete exposure paths: broad state access and an overexposed plan artifact. Restrict both stores to the deployment identities and approved reviewers, remove the artifact from general build access, and rotate the password if the exposed artifact was accessible to unauthorized readers. Keep the variable marked sensitive so normal output stays useful without displaying the value. Confirm the revised access policy against the backend and artifact store, then run a plan and inspect only its redacted display. Do not claim the value is absent from state.
+:::
 
+```oca-lab
+{
+  "id": "terraform-advanced-021-branch",
+  "type": "branch",
+  "title": "Review the secret exposure ticket",
+  "prompt": "A plan display redacts the password, but the saved plan is readable by all build users and the state bucket permits broad engineering access. Choose the next response.",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "A plan display redacts the password, but the saved plan is readable by all build users and the state bucket permits broad engineering access. Choose the next response.",
+      "choices": [
+        {
+          "label": "Restrict state and saved plan access because sensitivity redacts routine output without removing stored values.",
+          "verdict": "best",
+          "outcome": "Evidence-based response selected",
+          "explain": "Broad artifact access preserves the exposure paths even though the terminal display is masked.",
+          "next": "followup"
+        },
+        {
+          "label": "Publish the artifacts broadly because the plan display is redacted.",
+          "verdict": "avoid",
+          "outcome": "The operational risk remains",
+          "explain": "A redacted display does not protect a broadly readable saved plan or state."
+        }
+      ]
+    },
+    "followup": {
+      "prompt": "After limiting artifact access, the password is confirmed downloaded by an unauthorized build user. What should the owner do?",
+      "choices": [
+        {
+          "label": "Keep the password and only change its Terraform variable name.",
+          "verdict": "avoid",
+          "outcome": "The operational risk remains",
+          "explain": "Renaming a variable does not revoke a credential exposed in an artifact."
+        },
+        {
+          "label": "Rotate the exposed password, revoke the old value, and verify the workload uses the replacement.",
+          "verdict": "best",
+          "outcome": "The credential exposure requires containment after the access-control fix.",
+          "explain": "A value name does not invalidate a credential accessible to an unauthorized reader."
+        }
+      ]
+    }
+  },
+  "trademark": "Terraform is a trademark of HashiCorp, Inc. OpenCert Academy is not affiliated with or endorsed by HashiCorp."
+}
+```
+
+:::warning Common pitfalls
 - **Treating `sensitive = true` as encryption.** It primarily changes normal display behavior. Protect the state and plan stores separately.
 - **Committing a default password for convenience.** Defaults live in configuration history. Pass secret material through a controlled runtime channel.
 - **Marking only a child input.** Review outputs and every module boundary that can expose the value.
 - **Sharing saved plans as ordinary build artifacts.** A plan can contain sensitive data even when its text display is redacted.
 - **Assuming a remote backend removes secret data.** It moves the state trust boundary; it does not remove Terraform’s need to track values.
 - **Using a later feature without checking the tested version.** Confirm language version and provider support before relying on ephemeral or write-only behavior.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish redaction from encryption and from non-persistence.
 - Mark sensitive input variables and outputs where secret values cross interfaces.
 - Include state and saved plans in the sensitive data inventory.
 - Choose access controls and artifact handling that match the actual storage location.
 - Check Terraform and provider version support before using newer secret-handling features.
+:::
 
 ## Summary
 

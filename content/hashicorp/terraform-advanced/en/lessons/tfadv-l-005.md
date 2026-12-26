@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health services company must add a private endpoint to a production storage account during a scheduled change window. The pull request is approved, but the platform team still needs to confirm which Terraform actions will run and who may authorize them. The on-call engineer wants a procedure that avoids applying a different set of actions from those reviewed.
+:::
 
 ## What you need to know
 
@@ -100,21 +100,25 @@ Use this only after the pipeline has enforced the organization’s approval poli
 
 A disciplined apply sequence has distinct decisions: verify context, inspect planned effects, authorize execution, observe completion, and verify service behavior. Assign one owner to each decision in the runbook. In a small team one person may hold more than one role, but the record should still show what was reviewed and when. If the plan contains actions outside the approved ticket, stop and request a new review. This simple boundary prevents urgency from converting an unrelated change into an implicit approval.
 
-## Common pitfalls
+:::predict A saved plan was reviewed yesterday. Since then, another approved run changed the same workspace state. Can the old plan be applied as the approved change?
+Do not assume it remains applicable. Recheck the plan against current state by creating and reviewing a fresh plan in the intended workspace. The intervening apply is relevant evidence that the earlier proposal may be stale or may no longer represent the requested transition.
+:::
 
+:::warning Common pitfalls
 - **Treating a green pipeline as proof of the right environment.** Confirm the backend, workspace, account, and inputs before authorizing a production stage.
 - **Using `-auto-approve` to avoid a slow review.** Build approval into the pipeline before enabling noninteractive execution.
 - **Assuming the saved plan is a harmless text report.** Restrict and protect it because it may include sensitive configuration values.
 - **Applying after the plan has gone stale.** Regenerate the plan and review its new actions instead of forcing the old approval.
 - **Reviewing only added resources.** Inspect replacements, deletes, and dependent resources as well as the object named in the ticket.
 - **Calling apply success a service acceptance test.** Check application access and operational health after Terraform finishes.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish an interactive apply that creates a plan from applying a saved plan file.
 - Explain why noninteractive approval requires safeguards outside the CLI prompt.
 - Identify context and input choices that can change the scope of an apply.
 - Recognize when stale plans or unexpected destructive actions require a new review.
+:::
 
 ## Summary
 

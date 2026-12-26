@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional healthcare provider runs a self-managed Vault cluster for application credentials. Its security review finds that one engineer can access every unseal key share, while the restart runbook assumes all custodians will be available at any hour. The team must understand what Shamir sharing protects, how the threshold affects recovery, and how to keep key material out of operational records.
+:::
 
 ## What you need to know
 
@@ -91,22 +91,60 @@ The runbook should list who contacts custodians, which system is the approved en
 
 For auto-unseal, recovery checks start with the configured external dependency. Verify that the Vault server can reach the key service, the workload identity remains valid, the relevant permission is present, and the key is enabled according to that service’s documentation. Then inspect Vault status and logs for the transition. A working network path alone does not prove authorization, and successful unseal does not prove that application policies work.
 
-## Common pitfalls
+### Worked diagnostic: custodians are unavailable for the planned window
 
+A protected initialization record lists five Shamir shares and a threshold of four. The maintenance schedule shows that only three designated custodians can attend the restart window. The storage and service teams are otherwise ready. That evidence predicts that the configured threshold cannot be reached during the window; it is an availability and coordination gap, not a reason to lower the threshold during an incident. Reschedule or arrange another authorized custodian under the existing custody process, then confirm who can perform the approved entry procedure. Do not collect shares centrally, copy them into the change ticket, or expose them to the person coordinating the window. After an approved restart, record only the completion state and verify Vault status plus an authorized application check.
+
+:::predict The seal record requires four of five shares, but only three designated custodians are available for the maintenance window. What should change before the restart is approved?
+Adjust the staffing or window so the configured threshold can be met through the existing custody process. Do not lower the threshold or gather share values into the ticket as a workaround. After the authorized procedure, verify unsealed state and an application health request.
+:::
+
+
+```oca-lab
+{
+  "id": "vault-l-8c-plan-custody-availability",
+  "type": "branch",
+  "title": "Plan a threshold-ready maintenance window",
+  "prompt": "Use the recorded threshold and custodian availability to make a safe readiness decision.",
+  "trademark": "Illustrative Vault access administration exercise based on HashiCorp Vault documentation. OpenCert Academy is independent of HashiCorp.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The protected record says four of five shares are required. Only three designated custodians are available for the proposed restart. What is the appropriate planning action?",
+      "choices": [
+        {"label": "Proceed and ask the three custodians to combine their shares in one shared terminal.", "verdict": "avoid", "outcome": "The threshold is not met, and pooling material weakens the custody procedure.", "explain": "Keep separate custodian responsibilities and the recorded threshold."},
+        {"label": "Temporarily lower the threshold in the maintenance ticket, then restore it after startup.", "verdict": "avoid", "outcome": "The ticket cannot change the configured seal design, and an incident-time redesign is unsafe.", "explain": "Resolve availability through approved staffing and change planning."},
+        {"label": "Move the window or arrange a fourth designated custodian through the established process before approval.", "verdict": "best", "outcome": "The plan can meet the configured threshold without changing key custody.", "explain": "Readiness includes people and protected procedure, not only infrastructure.", "next": "second"}
+      ]
+    },
+    "second": {
+      "prompt": "A fourth authorized custodian is scheduled and the restart completes. Which record and check are appropriate?",
+      "choices": [
+        {"label": "Record that the procedure completed, then verify unsealed status and an authorized application health request.", "verdict": "best", "outcome": "This documents operational completion and confirms client readiness without exposing key material.", "explain": "Store no share values in the ticket."},
+        {"label": "Attach all entered shares to the change record for audit completeness.", "verdict": "avoid", "outcome": "The change record becomes an additional copy of sensitive material.", "explain": "Audit the process and status, never the entered values."},
+        {"label": "Treat process startup as proof that the application is ready.", "verdict": "avoid", "outcome": "A running process can still be sealed or unavailable to the client.", "explain": "Check Vault state and a scoped client request."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Confusing share count with threshold.** The count controls how many shares are created. The threshold controls how many are needed together. Record both distinctly.
 - **Assuming the threshold is all-or-nothing for all custodians.** Any valid group that reaches the threshold can satisfy it. Design distribution and access procedures around that fact.
 - **Putting shares in operational evidence.** Tickets and shell history often have broader access and retention. Record completion, never the entered value.
 - **Using recovery keys as Shamir unseal shares.** Their role differs in auto-unseal configurations. Follow the configured seal type’s documentation.
 - **Treating a running process as an available Vault service.** Check sealed status, storage health, and an authorized client request independently.
 - **Repeating initialization during recovery.** Initialization establishes initial state. Diagnose the existing cluster before taking state-changing actions.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how Shamir sharing divides unseal authority and how a threshold is applied.
 - Calculate whether a set of available custodians can meet the configured threshold.
 - Distinguish a Shamir seal from an auto-unseal dependency.
 - Explain why recovery keys and unseal shares have different roles.
 - Identify safe handling practices for initialization output and unseal material.
+:::
 
 ## Summary
 

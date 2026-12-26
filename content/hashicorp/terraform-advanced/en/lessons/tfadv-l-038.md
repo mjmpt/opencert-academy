@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company has one large Terraform repository for its network, warehouse application, and monitoring stack. The network team needs to manage production routes, while application developers should plan changes to a development service without seeing production secrets or applying network changes. The company is moving to HCP Terraform and needs workspace boundaries and team permissions that reflect those responsibilities.
+:::
 
 ## What you need to know
 
@@ -82,22 +82,80 @@ Before granting production access, an administrator reviews organization, projec
 
 Workspace setup should include operational ownership. Record who can change variables, initiate runs, and approve production changes. A workspace lock temporarily prevents new runs; it does not erase state or make a workspace an archive. Before the first production plan, check the source branch, configuration path, variables, credentials, and team grants.
 
-## Common pitfalls
+### Workspace boundaries under a real change
 
+A central platform team owns shared network configuration, while application teams own separate service workspaces. During an access review, an application operator can view a production network run and can also start runs in a staging service workspace. The team initially suspects an overly broad team permission. A competing explanation is that the operator is correctly assigned to both projects for different responsibilities. The administrator compares team membership, project and workspace access, and the operator's required duties. The review finds that production network access was inherited through a broad project assignment, while staging run access is intentional.
+
+The platform owner narrows the production assignment and confirms the application team retains only the intended staging permissions. They then verify access from the user's perspective: the staging workspace remains available for its normal workflow, and the production network workspace no longer appears as an actionable target. Visibility and run permission are assessed separately because being able to inspect workspace information does not automatically mean the user should be able to change it. The team records the owner and reason for each retained assignment and schedules the next review with the service boundary in mind. It does not solve the incident by moving state or duplicating configuration, since neither action changes the authorization decision. A clear workspace inventory maps each workspace to an owning team, environment, state boundary, and expected run authority. This map helps distinguish intentional shared administration from accidental cross-environment access during later reviews.
+
+```oca-lab
+{
+  "id": "terraform-advanced-l-038-case-branch",
+  "type": "branch",
+  "title": "Scope workspace access",
+  "prompt": "Evidence: the operator needs to run staging service changes; a broad project grant also permits runs in the production network workspace.",
+  "start": "grant",
+  "nodes": {
+    "grant": {
+      "prompt": "Evidence: the operator needs to run staging service changes; a broad project grant also permits runs in the production network workspace.",
+      "choices": [
+        {
+          "label": "Remove the overbroad production network assignment and verify staging access still works.",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "Unneeded production run authority is removed",
+          "explain": "The change addresses the specific excess grant while preserving the evidenced staging duty."
+        },
+        {
+          "label": "Remove every assignment and ask the operator to share another user's credentials for staging.",
+          "verdict": "avoid",
+          "outcome": "Legitimate work is blocked and accountability is lost",
+          "explain": "The problem is one broad assignment. Shared credentials do not provide an auditable access boundary."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "Evidence: staging access remains available after narrowing the assignment; the production network workspace no longer offers the operator run authority. What closes the review?",
+      "choices": [
+        {
+          "label": "Restore the broad project grant so future workspace moves require no access changes.",
+          "verdict": "avoid",
+          "outcome": "Excess access is reintroduced",
+          "explain": "Convenience does not justify restoring production authority that the operator does not need."
+        },
+        {
+          "label": "Record the retained staging duty, removed production grant, workspace owner, and review date.",
+          "verdict": "best",
+          "outcome": "The access decision is auditable",
+          "explain": "The verification matches the intended boundary and its rationale is recorded for future review."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Terraform administration exercise. Terraform is a trademark of HashiCorp, Inc. OpenCert Academy is not affiliated with or endorsed by HashiCorp."
+}
+```
+
+:::predict An application operator should run staging service changes, but a broad project assignment also lets them start runs in the production network workspace. Which access change best matches the evidence?
+Narrow the production network assignment while preserving the separately justified staging workspace permission. Verify the operator can still perform the staging task and cannot start production network runs. Do not remove all project access because the evidence identifies one overbroad production grant, not a need to block the application workflow.
+:::
+
+:::warning Common pitfalls
 - **Confusing CLI workspaces with HCP Terraform workspaces.** Identify which feature is in use before reasoning about state and access.
 - **Using one workspace for unrelated owners.** Split components when lifecycle, secrets, or responsibilities differ materially.
 - **Assuming a project replaces workspace state.** Projects organize workspaces; each workspace retains its own execution context.
 - **Expecting a narrow workspace role to revoke broad grants.** Calculate effective access across organization, project, and workspace scopes.
 - **Treating sensitive variables as a complete access boundary.** Limit workspace management and inspect provider permissions separately.
 - **Creating a workspace without checking its source and inputs.** Verify branch, configuration path, variables, and credentials before production use.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish an HCP Terraform workspace from a Terraform CLI workspace.
 - Identify what configuration, variables, state, credentials, and history belong to a workspace.
 - Choose workspace boundaries based on ownership, lifecycle, and access needs.
 - Determine effective permissions when multiple scopes grant access.
 - Apply least privilege to teams and sensitive workspace operations.
+:::
 
 ## Summary
 

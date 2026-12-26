@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional hosting company sees a provider startup failure during a production plan. A new runner image was deployed overnight, while the Terraform configuration and remote state stayed unchanged. The on-call engineer needs to distinguish plugin installation, plugin startup, and cloud authentication before asking the platform team to roll back the runner.
+:::
 
 ## What you need to know
 
@@ -107,21 +107,79 @@ For an intentional upgrade, review the constraint, run `terraform init -upgrade`
 
 The on-call engineer compares the failed run with the previous runner image. Both use the same commit and lock file, but only the new image reports an executable startup error. That points to its package or platform architecture. The team restores the known image for the pending window, then tests the new image in a non-production workspace. Core and providers are distributed independently, so repeatable work requires a compatible CLI, provider requirement, lock file, platform, and runtime identity.
 
-## Common pitfalls
+### Separate an execution failure from a provider defect
 
+During a planned maintenance window, a team upgrades a provider and sees a failure while refreshing one resource. The incident report lists two plausible causes: Terraform Core cannot interpret the provider protocol response, or the provider cannot read the remote object with the supplied configuration. The operator first captures the exact Terraform and provider versions, the resource address, and the error stage. They compare those versions with the configuration and lock file, then reproduce the failure in an isolated non-production root using the same provider selection. A protocol or schema compatibility message points toward version compatibility. An authorization or remote API response points toward the provider operation or external permissions. The location and wording of an error are evidence, not proof by themselves.
+
+The team avoids changing Terraform Core, provider constraints, and resource configuration in one attempt. It tests one documented version adjustment at a time and reviews the resulting plan before any apply. If the provider schema changed, the release notes and provider documentation help explain whether configuration migration is required. If the failure occurs only for one resource, a successful operation on a different resource does not clear the provider or Core version; it only narrows the investigation. The run log is retained with sensitive values removed. A controlled reproduction records whether the same configuration works with the prior locked provider and whether the failure follows the provider version. That comparison supports a concrete escalation report without exposing credentials or making unsupported claims about which component is defective.
+
+```oca-lab
+{
+  "id": "terraform-advanced-l-033-case-branch",
+  "type": "branch",
+  "title": "Triage a provider failure",
+  "prompt": "Evidence: refresh fails with a protocol compatibility diagnostic; Core is unchanged; the prior locked provider succeeds with the same configuration in an isolated root.",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "Evidence: refresh fails with a protocol compatibility diagnostic; Core is unchanged; the prior locked provider succeeds with the same configuration in an isolated root.",
+      "choices": [
+        {
+          "label": "Record versions and diagnostic, check provider compatibility notes, and hold apply while testing a documented compatible selection.",
+          "next": "cause",
+          "verdict": "best",
+          "outcome": "Provider selection is the supported lead",
+          "explain": "The controlled comparison shows the failure follows the provider selection; a reviewed test can confirm remediation."
+        },
+        {
+          "label": "Change Terraform Core, provider constraints, and resource configuration together, then apply.",
+          "verdict": "avoid",
+          "outcome": "The cause becomes untraceable",
+          "explain": "Changing multiple variables destroys the controlled comparison and risks applying an unexplained plan."
+        }
+      ]
+    },
+    "cause": {
+      "prompt": "Evidence: release notes identify a compatibility correction in a later provider release, and a test plan with that release removes the protocol diagnostic without proposing unexpected changes. What next?",
+      "choices": [
+        {
+          "label": "Remove the lock file and accept whichever provider initializes first.",
+          "verdict": "avoid",
+          "outcome": "Dependency selection loses reproducibility",
+          "explain": "An unconstrained selection weakens repeatability and skips the reviewed version decision."
+        },
+        {
+          "label": "Have the reviewer inspect the changed selection and plan, then merge the single documented provider adjustment.",
+          "verdict": "best",
+          "outcome": "The fix is bounded and reviewable",
+          "explain": "The diagnostic is resolved with one controlled version change and the plan has no unexpected action."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Terraform administration exercise. Terraform is a trademark of HashiCorp, Inc. OpenCert Academy is not affiliated with or endorsed by HashiCorp."
+}
+```
+
+:::predict A provider operation fails during refresh with a protocol compatibility diagnostic. The same configuration works with the prior locked provider version in an isolated root, while the Terraform Core version is unchanged. Which explanation is best supported?
+The failure follows the candidate provider selection under a controlled comparison, so provider compatibility is better supported than a Core change or remote permission issue. Record the exact versions and diagnostic, check the provider release notes and compatibility requirements, and hold the apply. A documented compatible provider selection can be tested in a new plan. The comparison narrows the cause but should not be generalized to every resource or configuration.
+:::
+
+:::warning Common pitfalls
 - **Blaming credentials for every provider failure.** First identify whether Terraform installed and started the provider. Credentials are relevant only once the provider reaches the authentication path.
 - **Treating a local provider name as publisher identity.** Declare the complete provider source in `required_providers` and review its namespace.
 - **Deleting `.terraform.lock.hcl` to make initialization pass.** That can select another provider version. Diagnose the reported selection or checksum issue and change dependency state deliberately.
 - **Committing only the version constraint.** Commit the lock file for the root module so CI and colleagues use the reviewed selection.
 - **Putting credentials in provider arguments or logs.** Use the approved runtime identity flow and sanitize diagnostic output.
 - **Assuming the plugin is part of the Terraform executable.** Verify that the required provider package is installed for the runner platform and can start.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain the separate roles of Terraform Core and provider plugins.
 - Trace how a local provider name connects resources to a provider requirement and configuration.
 - Distinguish provider installation, process startup, configuration, authentication, and API authorization failures.
 - Explain why provider source identity, constraints, and lock selections all matter.
+:::
 
 ## Summary
 

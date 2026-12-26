@@ -36,9 +36,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company runs isolated review environments for pull requests and removes each environment after merge. The cleanup job must run without an interactive terminal, while production infrastructure remains protected in a separate workspace. The platform engineer needs a reliable plan and approval design that does not confuse unattended execution with safe execution.
+:::
 
 ## What you need to know
 
@@ -103,21 +103,25 @@ Some resources have retention requirements or external dependencies that Terrafo
 
 Avoid turning every cleanup rule into an exception list in a shared production configuration. If one resource must outlive a short-lived environment, it may belong in a different state or ownership boundary. Lifecycle rules can alter Terraform's response to changes, but they are not a general approval system. Choose the configuration model that reflects who owns and removes each object.
 
-## Common pitfalls
+:::predict An automated destroy plan is scoped to a workspace whose name resembles the short-lived test environment, but the backend account identifier in the run log is production. Should approval continue?
+No. The account evidence contradicts the intended environment. Stop the run, verify backend and workspace identity using the authorized operational records, and regenerate the destroy plan only after the target is unambiguous. A familiar workspace name does not override a production account identifier.
+:::
 
+:::warning Common pitfalls
 - **Equating non-interactive with authorized.** `-auto-approve` controls prompting only. Enforce identity, target selection, and policy separately.
 - **Applying a different plan after approval.** Bind the reviewed artifact to its environment and commit. Require fresh review if it becomes stale.
 - **Trusting a workspace name alone.** Confirm backend and cloud identity too. Names can be repeated across accounts.
 - **Sharing one state across unrelated lifecycles.** Separate resources with different owners or teardown schedules.
 - **Retrying partial cleanup blindly.** Inspect the current state and generate a new plan before retrying.
 - **Assuming the plan handles retention policy.** Confirm backups, exports, and service-owner approvals outside the resource graph.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain what `-auto-approve` changes and what controls remain external.
 - Compare direct destroy execution with a saved destroy plan followed by apply.
 - Select isolation boundaries that make lifecycle and access scope clear.
 - Recognize that provider errors or environmental changes may require a fresh reviewed plan.
+:::
 
 ## Summary
 

@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A finance reporting service can fetch a credential when it already knows the key name, but its startup process cannot discover the available connection entries. The application owner asks for “full read access” to fix the deployment. The access engineer must determine whether the client issues a `read` request, a `list` request, or both, and grant only the capabilities needed on the relevant routes.
+:::
 
 ## What you need to know
 
@@ -104,22 +104,30 @@ The acceptance evidence should show that the app can do its required work withou
 | Update a credential from the report token | Deny | No write capability was added |
 | Read the adjacent payroll route | Deny | Path scope remains bounded |
 
-## Common pitfalls
+### Diagnostic follow-up
 
+Capability inspection shows `read` on `reporting/data/connection/eu` and `deny` on `reporting/metadata/connection`. A redacted request log confirms startup sends LIST to the metadata route. The failure is not a missing read grant. Confirm that listing names is a documented application need, then grant `list` only on the approved metadata prefix. Test the actual request with synthetic values and verify an adjacent payroll path and a write remain denied. Remember that listing exposes key names even when values stay protected. Do not copy secret values or bearer tokens into diagnostics while gathering this evidence.
+
+:::predict Read capability exists on the data path, but the redacted request log shows LIST to metadata and capability is denied there. What is the narrow correction and what negative checks matter?
+Confirm that enumeration is required, then grant `list` only to the intended metadata prefix. Test the real list against synthetic data and verify an adjacent path and write remain denied. Data read capability does not imply metadata list permission.
+:::
+
+:::warning Common pitfalls
 - **Equating a business action with its capability name.** Check the Vault endpoint’s HTTP method and policy requirements.
 - **Treating `read` as permission to enumerate.** Test the separate LIST request and KV v2 metadata route.
 - **Assuming `create` and `update` always divide new and existing values.** Many Vault operations require both or allow creation through update.
 - **Adding `sudo` as a universal administrator switch.** It is for root-protected paths and commonly accompanies another capability.
 - **Using capability inspection as proof that a payload will work.** Parameter constraints and backend behavior need separate request tests.
 - **Granting delete because a broad example contains it.** Include deletion only when the workload has a documented removal task.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Map a Vault API operation to the corresponding capability while allowing for non-identical business semantics.
 - Separate reading known data from listing names or child paths.
 - Explain when `sudo` supplements an operation and why `deny` overrides grants.
 - Choose minimum capabilities for a workload’s documented request sequence.
 - State what token capability inspection proves and what it does not validate.
+:::
 
 ## Summary
 

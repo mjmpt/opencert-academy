@@ -32,9 +32,9 @@ status: draft
 id: tfadv-l-014
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company runs a central DNS zone and separate application accounts for staging and production. A new service must read the zone identifier from the central account, then create records in the application account. An earlier review found that a data lookup used the default provider and silently queried the wrong region, so the team now requires explicit provider context and a plan review of every returned identifier.
+:::
 
 ## What you need to know
 
@@ -109,22 +109,34 @@ Troubleshooting starts with context rather than syntax changes. A not-found resp
 
 When the lookup is inside a child module, trace provider passing from caller to module. The child module should declare the provider requirement and document any alias it needs. The parent module call should map the child provider name to the intended root alias. Review this mapping with the module source and version. A syntactically valid mapping can still send the query to an unintended account if the root alias is configured incorrectly.
 
-## Common pitfalls
+### Change ticket: the same query in the wrong account
 
+Change CHG-5032 reads a shared image and creates application instances in a separate environment. The plan fails to find the image. A prior successful run exists, so the first hypothesis is that the image was deleted. The platform inventory still lists the image, and its identifier is unchanged. Review of the provider configuration shows the data source is using the default provider configuration associated with the deployment account, while the shared image is visible through the explicitly configured catalog account. The evidence supports a context mismatch, not deletion.
+
+The team assigns the alternate provider configuration to the data source and leaves the resource provider mapping for the deployment account. It then verifies both contexts independently in the configuration and reviews the plan's selected image identifier before creating anything. A second possible explanation was timing: the image might be created in the same operation. That explanation does not fit this ticket because the image already exists and is managed by another team. If a data source must read a value created in the same configuration, Terraform may defer the read until apply when dependencies require it. That is a different situation from a persistent cross-account read failure.
+
+Provider context is part of the query's meaning. A correct filter sent to the wrong account or region can return no object, or a different object with a familiar name. Make the intended context visible in review and map it deliberately. Use explicit `depends_on` only when a real dependency is hidden from the expression, not to disguise an incorrect provider selection. If the query remains empty, compare the effective provider context, filter values, and authoritative inventory record. Do not copy an identifier from another environment simply to make the plan continue.
+
+:::predict CHG-5032 cannot find an inventoried image, and the data source uses the deployment account while the image belongs to the catalog account. Which configuration should change?
+Map the data source to the catalog account's provider configuration and retain the deployment account mapping for resources. Then review the returned image identity. The inventory evidence and distinct account ownership explain the failure; adding a dependency or substituting a remembered identifier would not correct the query context.
+:::
+
+:::warning Common pitfalls
 - Relying on the default provider in a multi-account root without checking its identity and region.
 - Assuming an alias name enforces an account boundary. Verify the authentication context independently.
 - Using a data source to rediscover an object created in the same graph. Reference the resource output where appropriate.
 - Ignoring a deferred read marker in the plan. Find which argument is unknown and assess review impact.
 - Adding a broad `depends_on` instead of referencing the value that creates the dependency.
 - Treating remote-state access as access to one isolated output. Review backend permissions and the producer-consumer contract.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how provider aliases affect data-source queries.
 - Identify when Terraform can read during planning and when it must defer.
 - Recognize that provider configuration and credentials determine the query context.
 - Choose an inferred reference dependency before adding an explicit dependency.
 - Evaluate the security and review implications of sharing values through state.
+:::
 
 ## Summary
 
@@ -133,3 +145,51 @@ When the lookup is inside a child module, trace provider passing from caller to 
 - Known arguments usually allow planning-time reads; unknown arguments can defer reads.
 - Direct references communicate dependencies and expose data flow.
 - Review provider context, result, downstream change, and state access as one operational decision.
+
+```oca-lab
+{
+  "id": "terraform-advanced-014-provider-context-branch",
+  "type": "branch",
+  "title": "Resolve the shared image lookup",
+  "prompt": "Use the inventory and provider context evidence at each decision.",
+  "start": "context",
+  "nodes": {
+    "context": {
+      "prompt": "CHG-5032 shows the image in the catalog account inventory, but the data source uses the deployment account. What should change?",
+      "choices": [
+        {
+          "label": "Add depends_on to the data source and keep the default provider.",
+          "verdict": "avoid",
+          "outcome": "The query still targets the wrong account",
+          "explain": "Ordering cannot correct provider context. The image already exists, so the evidence points to account selection rather than timing."
+        },
+        {
+          "label": "Assign the catalog provider configuration to the image data source, keeping resource creation mapped to deployment.",
+          "next": "plan",
+          "verdict": "best",
+          "outcome": "Read and create contexts are explicit",
+          "explain": "The inventory confirms the image exists in a different account. The data source must query that account while resources remain in their intended context."
+        }
+      ]
+    },
+    "plan": {
+      "prompt": "The query now returns an image ID. What evidence is needed before proceeding?",
+      "choices": [
+        {
+          "label": "Check the returned image identity against the catalog inventory and review the plan's selected ID.",
+          "verdict": "best",
+          "outcome": "The query result is matched to the request",
+          "explain": "A successful data query can still select the wrong object. Comparing identity and planned use verifies that the correction resolved the intended lookup."
+        },
+        {
+          "label": "Accept any nonempty ID and create the instances.",
+          "verdict": "avoid",
+          "outcome": "A plausible but wrong image may be used",
+          "explain": "Presence alone does not establish that the object is the approved catalog image. Verify its identity before dependent changes."
+        }
+      ]
+    }
+  },
+  "trademark": "Terraform is a trademark of HashiCorp, Inc. OpenCert Academy is not affiliated with or endorsed by HashiCorp."
+}
+```

@@ -29,9 +29,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A release engineering group is moving a deployment task from a shared shell host to an isolated runner. The old job uses an employee LDAP password stored in its environment. The architecture review asks which identity evidence the new runner can present, and who can withdraw it if the runner is compromised.
+:::
 
 ## What you need to know
 
@@ -94,22 +94,90 @@ During the change window, the team tests one intended login and confirms the res
 
 The runbook names the identity provider owner, Vault role owner, credential disable procedure, and alert path for rejected logins. If a future platform change alters claims, the team knows which dependency to review before deployment failures start.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+A release runner's JWT login fails after the delivery platform changes its assertion audience. The role still binds the expected project claim, but the observed non-production assertion names a different audience than the role configuration. Compare issuer, audience, subject, and project claim from the approved test evidence with the JWT role constraints. Do not loosen every bound claim or switch to an employee password as a quick fix. Ask the identity provider owner to confirm the intended audience, then update the specific role constraint through review and test both the intended assertion and a wrong-project assertion. If the platform cannot provide stable signed evidence, evaluate a dedicated AppRole and its protected SecretID lifecycle separately.
+
+:::predict A non-production runner assertion has the expected project claim but a different audience from the JWT role, and login is rejected. What should be compared before changing trust settings?
+Compare the observed issuer, audience, subject, and project claim with the role's exact constraints, using approved non-production evidence. Confirm the audience with the identity provider owner, then update only the justified constraint and test the intended and wrong-project cases. Do not remove unrelated bindings.
+:::
+
+```oca-lab
+{
+  "id": "vault-l-1b-trace-a-workload-login",
+  "type": "branch",
+  "title": "Trace a workload login trust mismatch",
+  "prompt": "Use approved non-production assertion evidence to isolate the role constraint.",
+  "trademark": "Illustrative Vault access administration exercise based on HashiCorp Vault documentation. OpenCert Academy is independent of HashiCorp.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A runner login fails. The non-production assertion has the expected project claim but an audience different from the role. What should be compared first?",
+      "choices": [
+        {
+          "label": "Remove all claim bindings so any runner can log in.",
+          "verdict": "avoid",
+          "outcome": "This would broaden the trust boundary beyond the approved project.",
+          "explain": "Keep unrelated issuer and project constraints intact."
+        },
+        {
+          "label": "Replace the runner identity with an employee password.",
+          "verdict": "avoid",
+          "outcome": "A human password does not provide an appropriate unattended workload lifecycle.",
+          "explain": "Use the platform's signed workload evidence or a dedicated AppRole design."
+        },
+        {
+          "label": "Compare observed issuer, audience, subject, and project claim with the exact JWT role constraints.",
+          "verdict": "best",
+          "outcome": "The check isolates the trust mismatch without weakening unrelated claims.",
+          "explain": "Confirm the expected audience with the identity provider owner.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The provider owner confirms the new audience is intended for this runner. What controlled validation should follow?",
+      "choices": [
+        {
+          "label": "Update only the audience constraint through review, then test the intended project assertion and a wrong-project assertion in non-production.",
+          "verdict": "best",
+          "outcome": "The change is narrow and includes positive and negative trust checks.",
+          "explain": "Record role and outcome metadata without saving the assertion or bearer token."
+        },
+        {
+          "label": "Remove project binding as well so rollout is less likely to fail.",
+          "verdict": "avoid",
+          "outcome": "The change authorizes unrelated projects without supporting evidence.",
+          "explain": "Preserve the project scope and test it explicitly."
+        },
+        {
+          "label": "Copy the assertion into the change ticket for later debugging.",
+          "verdict": "avoid",
+          "outcome": "Assertions can act as credentials and should not be retained in the ticket.",
+          "explain": "Record only safe claim names and test outcomes."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Choosing AppRole for every workload without checking for platform identity. Prefer evidence that is bound to the runtime when available.
 - Treating any decodable JWT as trusted. Signature verification and role constraints must match the configured issuer.
 - Choosing OIDC for a headless runner that cannot complete an interactive browser flow.
 - Assuming RoleID is a secret and neglecting SecretID controls. Protect the sensitive credential and its delivery path.
 - Giving a method role broad policy access because many jobs share the same runner. Scope the token to the specific task.
 - Forgetting to document who can revoke or rotate the evidence. A login design needs an owner and an exit path.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select methods by the identity evidence a client can present.
 - Compare AppRole bootstrap credentials with JWT or platform-issued evidence.
 - Distinguish interactive OIDC from noninteractive JWT login.
 - Identify issuer, audience, claims, or SecretID delivery as relevant trust checks.
 - Keep login constraints distinct from token policy permissions.
+:::
 
 ## Summary
 

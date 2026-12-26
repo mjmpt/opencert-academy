@@ -31,9 +31,9 @@ review:
     date: ''
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A software group asks for one Vault mount for three requests: store a deployment setting, issue database logins, and encrypt customer identifiers. The change ticket says “secrets” for all three, but operations differ. The reviewer must select an engine by its API behavior and name the system that owns each lifecycle.
+:::
 
 ## What you need to know
 
@@ -88,21 +88,89 @@ The reviewer records evidence without recording secrets. For KV, save the mount 
 
 If one test fails, isolate its boundary. A permission denial points first to identity, policy, and path. A database connection error points to engine configuration, network reachability, or database grants. A Transit failure may involve key selection, request encoding, or operation authorization. A timeout does not justify broadening a policy without evidence. Preserve the failing request shape with synthetic input and compare it with the API documentation.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+The change request groups three failures under one label, “Vault secrets.” The deployment setting is stored data, the database login is a generated lease, and the identifier operation is a cryptographic transform. Separate the observed API route and expected lifecycle for each request before selecting a mount. Confirm that the KV caller can read its one test value, the database role issues only the reviewed grant and cleans up its test account, and the Transit client handles synthetic ciphertext without exposing plaintext. Do not select one engine merely because all inputs are sensitive. Record the engine owner, consumer identity, and a safe acceptance result for each distinct workflow.
+
+:::predict The ticket asks for a stored deployment setting, a short-lived database login, and identifier encryption. Which evidence should guide engine selection?
+Match each observed operation and lifecycle: KV for storing/retrieving a value, database engine for role-based leased credentials with cleanup, and Transit for encryption/decryption while the application stores ciphertext. Validate each separately with synthetic data and a least-privilege identity.
+:::
+
+```oca-lab
+{
+  "id": "vault-l-5a-choose-an-engine-from-",
+  "type": "branch",
+  "title": "Choose an engine from its lifecycle evidence",
+  "prompt": "Separate storage, credential issuance, and cryptographic operations.",
+  "trademark": "Illustrative Vault administration exercise based on HashiCorp Vault documentation. OpenCert Academy is independent of HashiCorp.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The ticket requests a stored deployment setting, a generated database identity, and encryption of identifiers. What should be established first?",
+      "choices": [
+        {
+          "label": "Put all three requests on one KV mount because each involves sensitive information.",
+          "verdict": "avoid",
+          "outcome": "KV cannot provide database account lifecycle or Transit operations by itself.",
+          "explain": "Choose from requested operations and ownership."
+        },
+        {
+          "label": "Give one shared application identity access to every mounted engine.",
+          "verdict": "avoid",
+          "outcome": "Shared broad access obscures duties and increases blast radius.",
+          "explain": "Define a narrow identity per consumer workflow."
+        },
+        {
+          "label": "For each request, identify the API operation, data owner, consumer identity, and lifecycle outcome required.",
+          "verdict": "best",
+          "outcome": "The review separates three different contracts before choosing mounts.",
+          "explain": "Sensitive data does not imply the same engine behavior.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The tests confirm KV read, database lease cleanup, and Transit synthetic round-trip are each required. How should the design proceed?",
+      "choices": [
+        {
+          "label": "Select separate KV, database, and Transit contracts, assign least-privilege identities, and record safe acceptance evidence for each.",
+          "verdict": "best",
+          "outcome": "Each engine matches its operation and lifecycle.",
+          "explain": "Keep secrets and plaintext out of the evidence record."
+        },
+        {
+          "label": "Use Transit to store the deployment setting and the database password.",
+          "verdict": "avoid",
+          "outcome": "Transit performs cryptographic operations; it is not the storage lifecycle for these values.",
+          "explain": "Keep value storage and credential issuance distinct."
+        },
+        {
+          "label": "Enable all engines before confirming owners or policy paths.",
+          "verdict": "avoid",
+          "outcome": "Mount creation alone does not define authorization or lifecycle ownership.",
+          "explain": "Document mount, owner, identity, and required paths first."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Choosing an engine because its name sounds familiar. Translate the request into an API action and match that action to an engine.
 - Treating a mount path as an access control. Check the caller's policy separately.
 - Assuming KV history changes the source system. A previous version in Vault does not update a remote database password.
 - Granting broad database management statements to make issuance work. Restrict statements to the user lifecycle and privileges the application needs.
 - Letting the service decrypt merely because it can encrypt. Separate operation permissions where the threat model requires it.
 - Putting a wrapping token into a general queue. The token can authorize access to the wrapped response until it is consumed or expires.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Map a stated need to stored values, generated credentials, cryptographic operations, or a protected handoff.
 - Distinguish mount routing from policy authorization.
 - Identify external dependencies that affect issuance, rotation, or recovery.
 - Explain which system owns the data and which component manages its lifecycle.
+:::
 
 ## Summary
 

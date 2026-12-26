@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software team has a reviewed network module in a separate repository. The production root configuration must create two isolated application networks from that module, each with a different CIDR range and environment label. A downstream firewall configuration needs the resulting network IDs. The change reviewer must confirm that the source is reproducible, arguments match the child interface, and output references preserve Terraform's dependency graph.
+:::
 
 ## What you need to know
 
@@ -120,22 +120,26 @@ Plans show resource addresses with module path components. A resource inside the
 
 If a plan proposes replacement, inspect which input or provider attribute caused it and check the module's documentation. A module call does not make resource changes automatically safe. Its abstraction can simplify configuration, but the root still owns the decision to apply the plan. When changing a source revision, compare the module changes and resulting plan as one reviewed unit.
 
-## Common pitfalls
+:::predict A root calls the same local module twice with distinct CIDR and environment arguments. A firewall resource refers to the first call output, but a reviewer proposes hard-coding the network ID because the module call appears earlier in the file. What does the configuration evidence support?
+Keep the firewall argument connected to the module output. Terraform builds dependencies from references, so the output reference expresses that the firewall needs the network result regardless of the visual order of blocks. Hard-coding an identifier removes that relationship and can leave the firewall attached to a stale network after a replacement. The two module calls should have distinct local labels and explicit arguments, and each downstream resource should reference the matching call output. Confirm that the child module declares the input names and output value used by the root, then initialize after source changes. The evidence is the two separate call instances and their returned identifiers, not their position in the file.
+:::
 
+:::warning Common pitfalls
 - Using a moving source reference makes later initialization capable of retrieving different configuration. Pin a reviewed release or commit where reproducibility matters.
 - Assuming initialization applies infrastructure confuses module installation with resource lifecycle actions. Review the plan and apply separately.
 - Passing an argument that the child does not declare produces a validation error. Read the child variables before writing the call.
 - Guessing a child resource address couples the caller to implementation. Expose a purposeful output instead.
 - Reusing one module label for multiple calls is invalid within the same module. Give each call a unique local name.
 - Adding broad `depends_on` to hide missing data flow obscures the actual relationship. Prefer output references and reserve explicit dependencies for real hidden ordering needs.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Interpret the module label, source, input arguments, and output references.
 - Choose a source and revision that suit the distribution and reproducibility requirement.
 - Recognize that repeated calls share implementation but have distinct addresses and inputs.
 - Distinguish module initialization from planning and applying resources.
 - Trace output references as both data flow and dependency information.
+:::
 
 ## Summary
 

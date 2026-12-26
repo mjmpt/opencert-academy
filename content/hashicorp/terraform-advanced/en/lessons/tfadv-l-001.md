@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform team receives a pull request that adds a cloud provider to an existing network stack. The pipeline fails on a clean runner because the provider package is missing, while one engineer's laptop succeeds. The change manager needs a repeatable initialization process before reviewing the plan.
+:::
 
 ## What you need to know
 
@@ -120,22 +120,26 @@ If the provider package cannot be obtained, inspect the reported source address,
 
 The team then runs validation and planning as separate steps. Initialization must complete first because Terraform needs the provider plugin and module data to interpret the configuration. The plan is reviewed for its target workspace, resource actions, and expected scope. No apply should be inferred from init success. Record which revision and lock-file selection produced the reviewed plan so another operator can reproduce the setup.
 
-## Common pitfalls
+:::predict The provider constraint changed from the approved range, and a fresh runner has no cached provider package. The lock file still records the approved selection. What should the reviewer verify before initialization proceeds?
+Confirm the configured source and version constraint, then inspect the lock file and the proposed provider selection. A fresh runner must obtain the locked package when it satisfies the constraint. If the constraint excludes that selection, resolve the reviewed requirement change and regenerate the lock file intentionally. Do not remove the lock file to make initialization pass because that discards reproducibility evidence.
+:::
 
+:::warning Common pitfalls
 - **Using an ambiguous provider name.** Declare the correct source address so Terraform resolves the intended package.
 - **Treating a constraint as an exact pin.** Read its bounds and use the lock file to record the selected provider package.
 - **Running `-upgrade` on every pipeline execution.** Upgrade intentionally, review dependency changes, and calculate a fresh plan.
 - **Committing `.terraform` data.** Keep generated working data out of source control and commit the root lock file where team policy requires it.
 - **Assuming init proves account access.** Provider installation and provider authentication are different steps.
 - **Using backend flags to hide a state issue.** Confirm whether the workflow should reconfigure or migrate state before changing backend behavior.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the role of `terraform init` in preparing a working directory.
 - Distinguish provider source addresses, version constraints, and lock-file selections.
 - Decide when an intentional `-upgrade` is appropriate and what must be reviewed afterward.
 - Recognize that initialization installs dependencies but does not apply infrastructure changes.
 - Separate provider installation failures from provider authentication failures.
+:::
 
 ## Summary
 

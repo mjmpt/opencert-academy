@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A service team sees credentials expiring during a long maintenance window. The operator must distinguish a token TTL from renewal eligibility, periodic behavior, and an explicit maximum lifetime.
+:::
 
 ## What you need to know
 
@@ -92,19 +92,92 @@ Record the observed TTL, renewal outcome, and replacement route. Identify the ow
 | Renewable | TTL can extend under rules | Client must renew successfully |
 | Periodic | Renew on its configured cadence | Still subject to failure or explicit maximum TTL |
 
-## Common pitfalls
 
+### Diagnostic review
+
+### Worked diagnostic: the effective TTL is shorter than the job window
+
+A scheduled maintenance report is expected to run for 50 minutes. The token response shows an effective TTL of 30 minutes and `renewable: false`, even though the issuance request asked for a longer TTL. A prior test recorded the same effective duration. The request is not the authority for the client schedule; returned metadata is. Without a replacement route, the job may lose Vault access before it completes.
+
+Capture the safe token metadata, issue time, job duration samples, role or auth-method configuration, and the result of the prior test. Do not log the token. Determine which configured maximum or auth-method limit bounds the effective TTL. Check whether the workload can authenticate again through its approved method before its current token expires. If reauthentication is supported, test how the job safely changes credentials while preserving its checkpoint. If not, adjust the workload and issuance design through the owner-approved path before scheduling the operation. Do not assume that a requested TTL, periodic setting, or repeated renewal removes an applicable maximum lifetime.
+
+Set an alert threshold early enough to allow the tested recovery path, and distinguish expiry from a denied renewal or Vault connectivity failure in the runbook. In a controlled test, confirm that a long task either completes before expiry or obtains a valid replacement without repeating side effects. Record actual effective TTL and renewal results. This gives operators evidence about both credential lifetime and job behavior rather than relying on a configured request alone.
+:::predict Evidence: the report job takes 50 minutes, but its token metadata shows an effective 30-minute TTL and `renewable: false`. What must be established before the next maintenance run?
+Confirm the configured TTL limit and test an approved reauthentication or replacement path before expiry, or adjust the job to complete within the bounded window. Do not plan from the requested TTL alone.
+:::
+
+```oca-lab
+{
+  "id": "vault-l-3d-effective-ttl-window",
+  "type": "branch",
+  "title": "Match effective token lifetime to job duration",
+  "prompt": "Use returned metadata and measured runtime to select a safe lifecycle path.",
+  "start": "ttl",
+  "nodes": {
+    "ttl": {
+      "prompt": "A report job needs about 50 minutes. Its token metadata shows a 30-minute effective TTL and `renewable: false`. What should the owner do?",
+      "choices": [
+        {
+          "label": "Assume the original requested TTL controls and keep the schedule unchanged.",
+          "verdict": "avoid",
+          "outcome": "The client may lose access before the measured job completes.",
+          "explain": "Use returned effective metadata, not only requested configuration."
+        },
+        {
+          "label": "Retry renewal every minute until Vault accepts it.",
+          "verdict": "avoid",
+          "outcome": "A nonrenewable token does not gain a renewal path through repeated requests.",
+          "explain": "Use a supported replacement or reauthentication design."
+        },
+        {
+          "label": "Pause the next run until the owner tests a valid replacement path or bounds the job within the effective TTL.",
+          "verdict": "best",
+          "outcome": "The maintenance workflow will not depend on an unavailable lifecycle operation.",
+          "explain": "Check the limiting configuration and test recovery before the expiry window.",
+          "next": "test"
+        }
+      ]
+    },
+    "test": {
+      "prompt": "The approved auth method can issue a replacement before expiry. What should the controlled test verify?",
+      "choices": [
+        {
+          "label": "The job switches to the replacement safely, preserves its checkpoint, and does not repeat completed side effects.",
+          "verdict": "best",
+          "outcome": "The renewal or reauthentication boundary has a tested operational response.",
+          "explain": "Record timing and safe metadata while keeping token values out of logs."
+        },
+        {
+          "label": "That the token secret can be copied into a shared runbook for recovery.",
+          "verdict": "avoid",
+          "outcome": "The runbook would expose a bearer credential.",
+          "explain": "Document the method and owner, not the secret value."
+        },
+        {
+          "label": "That the job continues after expiry without recording whether the credential is valid.",
+          "verdict": "avoid",
+          "outcome": "The workflow would rely on unverified authorization state.",
+          "explain": "Stop or recover through the approved auth path before the token becomes invalid."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Treating a requested TTL as the effective duration. Inspect returned metadata.
 - Assuming renewal defeats every maximum TTL. Check configured limits.
 - Setting alerts at expiry. Allow time for recovery.
 - Treating expiration and revocation as the same event.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish current TTL, renewal, periodic behavior, and maximum TTL.
 - Predict what happens when a token expires or cannot renew.
 - Match token lifecycle to the client recovery path.
 - Read effective metadata rather than assuming requested duration.
+:::
 
 ## Summary
 

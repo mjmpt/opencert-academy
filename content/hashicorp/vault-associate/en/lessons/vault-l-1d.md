@@ -25,9 +25,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An engineering team has moved its help desk from LDAP login to OIDC. The first access review now shows two Vault records for a few engineers, while other accounts have inherited an unexpected team grant. The administrator must decide which aliases belong to the same person, then confirm how team membership contributes permissions.
+:::
 
 ## What you need to know
 
@@ -83,22 +83,90 @@ For an externally managed group, the team records the external alias and the nex
 
 Before remediation, the review spreadsheet contains two records for one employee and a stale alias from the retired LDAP mount. After verification, the approved aliases resolve to one entity, and the obsolete alias is removed only after the OIDC path succeeds. The entity belongs to the intended engineering group, and the effective test confirms read access to the team configuration path while a neighboring payroll path remains denied. This evidence demonstrates correlation and authorization separately.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+A reviewer finds two entity records for the same engineer and an unexpected inherited team policy. Before merging records, compare each alias's auth mount accessor and immutable source identifier with the directory and OIDC records. Confirm identity ownership with the approved identity owner; matching display names alone are not sufficient. Then trace group membership to the attached policy and test effective access with a representative low-privilege token. If merging is approved, preserve source and destination entity IDs and verify both intended read and neighboring-path denial afterward. Do not remove a retired alias until the replacement login path succeeds and the alias mapping is understood.
+
+:::predict Two Vault entities share an engineer's display name, and one has an unexpected group grant. What evidence should precede a merge or alias removal?
+Compare immutable source identifiers and mount accessors with the identity systems, confirm ownership, and trace group membership to policy attachment. Test effective access using a representative token. Keep the alias until the replacement login is verified; names alone do not prove identity equivalence.
+:::
+
+```oca-lab
+{
+  "id": "vault-l-1d-resolve-entity-and-gro",
+  "type": "branch",
+  "title": "Resolve entity and group evidence safely",
+  "prompt": "Confirm identity correlation before changing aliases or shared grants.",
+  "trademark": "Illustrative Vault access administration exercise based on HashiCorp Vault documentation. OpenCert Academy is independent of HashiCorp.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Two entities share the same display name, but their aliases use different mount accessors. What should be verified before merge?",
+      "choices": [
+        {
+          "label": "Compare immutable source identifiers and auth mount accessors with the identity systems and confirm ownership.",
+          "verdict": "best",
+          "outcome": "The evidence tests whether both records represent the same person.",
+          "explain": "Display name similarity is insufficient.",
+          "next": "second"
+        },
+        {
+          "label": "Merge immediately because the display names match.",
+          "verdict": "avoid",
+          "outcome": "Separate people or identity sources could be collapsed incorrectly.",
+          "explain": "Confirm source identifiers and owner approval first."
+        },
+        {
+          "label": "Delete the older entity and assume groups will follow.",
+          "verdict": "avoid",
+          "outcome": "Deleting before tracing aliases and policies can break access or hide provenance.",
+          "explain": "Map memberships and grants before a reviewed identity change."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Ownership is confirmed and the entities are approved as one person. What should be checked after the merge?",
+      "choices": [
+        {
+          "label": "Check only that the UI shows one display name.",
+          "verdict": "avoid",
+          "outcome": "A display label does not prove effective permission or correct alias mapping.",
+          "explain": "Test actual identity and access behavior."
+        },
+        {
+          "label": "Grant the team policy directly to the token to avoid group uncertainty.",
+          "verdict": "avoid",
+          "outcome": "Direct grants bypass the intended membership model and complicate lifecycle.",
+          "explain": "Validate the approved group path instead."
+        },
+        {
+          "label": "Verify intended alias resolution, group membership, effective team read, and denial on a neighboring sensitive path with a representative token.",
+          "verdict": "best",
+          "outcome": "The follow-up proves identity correlation and authorization separately.",
+          "explain": "Record entity IDs and safe results, not credentials."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Merging on display name alone.** Compare stable provider identifiers and mount context before changing an alias relationship.
 - **Assuming aliases from one mount can all belong to one entity.** Check the identity model's per-mount constraints before planning a merge.
 - **Treating a group as an authentication method.** The user still authenticates through a configured backend; the group affects authorization context.
 - **Expecting an external removal to take effect at once.** Account for refresh on a later login or renewal and consider the incident's urgency.
 - **Reviewing only token policies.** Entity and group policies can add grants, so inspect inherited membership too.
 - **Giving broad identity write access to simplify administration.** Restrict alias and membership changes because they can change effective privileges.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish an entity's consolidated identity from a backend-specific alias.
 - Explain why the mount accessor is part of alias identification.
 - Compare operator-managed internal membership with external group mapping.
 - Trace how entity and nested group policies contribute to a token's permissions.
 - Identify when identity changes can create an indirect authorization escalation.
+:::
 
 ## Summary
 

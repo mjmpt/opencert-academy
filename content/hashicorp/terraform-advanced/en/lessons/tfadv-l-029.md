@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional operations team repeatedly builds the same small web tier for internal services. Each deployment needs a security group and one virtual machine, but teams have copied slightly different versions of the configuration into separate repositories. An audit found inconsistent port rules and unclear ownership of the machine image input. The platform engineer will extract a child module with a narrow interface and test it from a root configuration.
+:::
 
 ## What you need to know
 
@@ -164,22 +164,74 @@ During review, run `terraform fmt -check` and `terraform validate` from the root
 | Output | A caller needs a stable result from the module | Exposing internals couples consumers to resources |
 | Separate child module | A resource collection has a clear owner and repeatable use | The module address becomes part of state identity |
 
-## Common pitfalls
+:::predict Three repositories contain nearly identical web-tier resources. Their security group rules differ, and each caller passes an image identifier through a differently named variable. The service owner wants to reuse the web tier but keep database policy independent. What module boundary best fits the evidence?
+A child module for the web tier is the fitting boundary. The repeated lifecycle includes the security group and virtual machine, and the inconsistent rules show why one reviewed implementation and typed input contract would help. Database policy has a separate owner and lifecycle, so including it would expand the module beyond the repeated operational unit. Define clear inputs for the image and approved network settings, manage the web resources inside the child module, and expose only outputs callers need. Then test the module through a root configuration. The evidence supports reuse around the repeated web service, not a generic module for every resource and not a wrapper around a single low-level object.
+:::
 
+```oca-lab
+{
+  "id": "terraform-advanced-029-branch",
+  "type": "branch",
+  "title": "Choose the module boundary",
+  "prompt": "Three teams repeat the same web-tier security group and virtual machine, but image input names and ingress rules differ. Database policy has a separate owner. Which design should the platform engineer propose?",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "Three teams repeat the same web-tier security group and virtual machine, but image input names and ingress rules differ. Database policy has a separate owner. Which design should the platform engineer propose?",
+      "choices": [
+        {
+          "label": "Create a web-tier child module with typed inputs for the image and approved network settings, and outputs callers need.",
+          "verdict": "best",
+          "outcome": "Evidence-based response selected",
+          "explain": "The repeated web lifecycle merits a common interface, while separate ownership argues against absorbing database policy.",
+          "next": "followup"
+        },
+        {
+          "label": "Put web resources and database policy into one broad module to maximize reuse.",
+          "verdict": "avoid",
+          "outcome": "The operational risk remains",
+          "explain": "The module declaration, rather than caller naming, defines its accepted interface."
+        }
+      ]
+    },
+    "followup": {
+      "prompt": "The child module is available and its declared input and output names are known. What should the root author verify before adoption?",
+      "choices": [
+        {
+          "label": "Rely on matching variable names in the caller without checking the child interface.",
+          "verdict": "avoid",
+          "outcome": "The operational risk remains",
+          "explain": "A caller cannot safely assume inputs that the child module does not declare."
+        },
+        {
+          "label": "Check that root arguments match declared child inputs and downstream references use declared outputs.",
+          "verdict": "best",
+          "outcome": "Module reuse depends on an explicit compatible interface.",
+          "explain": "The child module contract defines accepted arguments; caller naming alone does not prove a valid call."
+        }
+      ]
+    }
+  },
+  "trademark": "Terraform is a trademark of HashiCorp, Inc. OpenCert Academy is not affiliated with or endorsed by HashiCorp."
+}
+```
+
+:::warning Common pitfalls
 - Using loosely typed inputs makes errors harder to locate. Declare the narrowest practical type and document the expected meaning.
 - Adding validation that simply repeats a provider's entire schema creates maintenance work. Validate important module-level rules and let the provider validate provider-specific details.
 - Naming files as if they control execution order leads to false assumptions. Terraform loads the directory as one configuration.
 - Returning a resource's full set of attributes creates a brittle interface. Export only values consumers need.
 - Putting credentials in a module couples code to one account and risks disclosure. Let the root execution context provide authentication.
 - Extracting already-managed resources without considering their addresses can look like new resources to Terraform. Plan a state-aware refactor separately.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify when a group of resources forms a coherent reusable module.
 - Distinguish inputs, internal implementation, and outputs.
 - Recognize the conventional module file layout and that file names do not define evaluation order.
 - Keep provider requirements in the module while managing provider configuration at the appropriate caller boundary.
 - Review how a module address affects references and managed resource identity.
+:::
 
 ## Summary
 

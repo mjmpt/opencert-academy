@@ -25,9 +25,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A claims processing service stores encrypted customer identifiers in an external document database. The application team wants Vault to manage the cryptographic key while the database continues to hold the encrypted records. Transit provides an encryption service over the Vault API; the application sends data for cryptographic processing and stores the returned ciphertext itself.
+:::
 
 ## What you need to know
 
@@ -82,20 +82,28 @@ Key naming is part of the application contract. A database row containing cipher
 | Returned data | Ciphertext or decrypted payload | Stored field values |
 | Application responsibility | Store ciphertext and control decrypt use | Retrieve and protect returned values |
 
-## Common pitfalls
+### Diagnostic follow-up
 
+Encryption succeeds for a synthetic claim identifier, but the application stores ciphertext without recording which Transit mount and key name produced it. A later authorized reader cannot reliably select a decrypt endpoint. Verify the ciphertext response, non-sensitive key/mount metadata stored with the record, and the caller's separate encrypt and decrypt capabilities. Test a round trip in memory with synthetic input and compare only a pass/fail result. Do not fall back to plaintext if Vault is unavailable, and do not give the encrypt-only writer decrypt or key-administration access just to simplify the test. Define bounded retries and preserve database write intent without logging payloads.
+
+:::predict Transit encryption succeeds, but the stored record omits the mount and key name. What evidence should be added before relying on future decrypts?
+Record non-sensitive mount/key identifiers with the ciphertext and verify the authorized reader can use the corresponding decrypt route. Test a synthetic in-memory round trip and distinct encrypt/decrypt capabilities. Do not store plaintext or grant key administration to the application.
+:::
+
+:::warning Common pitfalls
 - Sending ordinary text where the API expects base64. Encode bytes before constructing the request.
 - Calling base64 encryption. Base64 is transport encoding and provides no confidentiality.
 - Expecting Vault to retain the application ciphertext. The client stores the returned value externally.
 - Giving every runtime component decrypt access. Separate capabilities according to actual data flows.
 - Logging plaintext, ciphertext, or complete request bodies during troubleshooting. Redact payloads and retain only safe metadata.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain Transit as a service for cryptographic operations with key material held by Vault.
 - Trace the base64 input, ciphertext response, and decrypt flow.
 - Compare Transit with a storage engine such as KV.
 - Identify that Transit does not store the application data it processes.
+:::
 
 ## Summary
 
